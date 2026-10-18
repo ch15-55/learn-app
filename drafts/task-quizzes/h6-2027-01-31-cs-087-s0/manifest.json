@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-087#0",
+  "assessmentId": "assess-h6-2027-01-31-cs-087-s0-v1",
+  "nodeId": "cs-087",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「线索」的本小节讲解与例题，题稿只测空指针域与线索化、tag 含义、中序线索树求后继、线索化不改变中序序列五点，不测树与森林的存储转换和森林遍历（属同一节点后续小步）。角度档位 1（定义与要素）。",
+  "scope": {
+    "fingerprint": "ab95fb9f575c",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-31",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年数据结构考研复习指导》",
+    "volume": "数据结构",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "数据结构 → 线索二叉树、树与森林",
+    "section": "「线索二叉树、树与森林」中「线索」的本小节讲解与例题",
+    "exercisesScope": "本小节基础例题或选择题，从第1题起做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "说明线索化的动机与空指针域来源：n 个结点的二叉链表有 n+1 个空指针域" },
+    { "id": "G2", "text": "解释 ltag/rtag 的取值含义，区分「指孩子」与「指前驱/后继」" },
+    { "id": "G3", "text": "按 rtag 是否为 0，分两种情形求中序线索树中结点的中序后继" },
+    { "id": "G4", "text": "理解线索化只改写空域、不删除孩子指针、不改变原遍历序列" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-31-cs-087-s0-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照显示 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本稿为预写稿，前序任务（cs-086 等）尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-31-cs-087-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-31-cs-087-s0-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-31-cs-087-s0-q4",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-31-cs-087-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G4", "G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（数据结构 → 线索二叉树、树与森林 → 「线索」小节）与节点目标自编；未引用纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "写临时 Python 脚本（v13_t1.py）实际建模：结点 A 为根、A 左 B 右 C、B 左 D 右 E、C 只右 F，跑中序遍历得 D,B,E,A,C,F；统计 6 个结点共 12 个指针域、孩子指针 5 条、空域 7 个，与 n+1=7 相符；再按「空 l 接前驱、空 r 接后继」做中序线索化，输出 E.rtag=1 且 E.rchild→A、F.rchild 为空；并沿 rchild 线索链从 D 出发走向后继，确认线索接续与中序序列一致。q2、q3 按 tag 语义逐项判定，q5 四条逐条对照线索化定义。",
+    "result": "脚本输出与题稿一致：q1 空域 n+1（题中 n 一般式，6 结点实例为 7）；q2 rtag=1 指后继；q3 后继为右子树最左下结点；q4 E 的后继为 A；q5 正确项为「只改空域不动孩子指针」与「不改变中序序列」",
+    "unverifiedFacts": [
+      "王道指南「线索」小节的页码与课后例题题号未核实，manifest 留空",
+      "该小节在纸书中的段落切分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-085#0",
+  "assessmentId": "assess-h6-2027-01-29-cs-085-s0-v1",
+  "nodeId": "cs-085",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「朴素匹配」，题稿只测逐趟对齐、失配回退、实际与最坏比较次数、O(nm) 的来源，不测 KMP、next 数组与前缀函数（后续小步内容）。",
+  "scope": {
+    "fingerprint": "161111318665",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-29",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年数据结构考研复习指导》",
+    "volume": "数据结构",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "数据结构 → 串与模式匹配",
+    "section": "「串与模式匹配」中「朴素匹配」的本小节讲解与例题",
+    "exercisesScope": "本小节基础例题或选择题，从第1题起只做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "说清失配后主串起点后移一位、模式串指针回到第 1 位的回退规则" },
+    { "id": "G2", "text": "能按给定主串与模式串逐趟数出实际字符比较次数" },
+    { "id": "G3", "text": "会算最坏情况下 m(n−m+1) 次比较，区分趟数与每趟次数" },
+    { "id": "G4", "text": "说清 O(nm) 的来历：起点上限 n−m+1 与每趟上限 m 相乘" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-29-cs-085-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题均为空，前序任务未确认完成，无已学证据；本稿为预写稿，不能把预计完成的前序任务当作既成事实。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-29-cs-085-s0-q2",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-29-cs-085-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-29-cs-085-s0-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-29-cs-085-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（数据结构 → 串与模式匹配 → 「朴素匹配」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 模拟朴素匹配）：q2 对 s=ababcabcacbab、t=abcac 逐趟计数，得 6 趟、每趟 3、1、5、1、1、5 次，合计 16 次，首次匹配位置 6，并核对 30（6×5 满算）、15（第 3 趟少 1 次）、11（只数相等字符）三个错源；q3 算 (20−4+1)×4=68，并核对 80（起点取 20）、64（起点取 n−m）、20（只算主串长）三个错源；q1 复核 i−j+2 的推导，确认 j=1 时它与 i+1 重合；q4 复核最坏界为 m(n−m+1) 的量级 O(nm)；q5 逐条判定，确认「不重复比较」与回退机制矛盾。",
+    "result": "5题答案与解析复核一致；q2 比较 16 次与 q3 最坏 68 次均由脚本逐趟模拟验证；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「朴素匹配」范围内",
+    "unverifiedFacts": [
+      "王道指南本小节的具体页码与课后例题题号未逐题核实，manifest 留空",
+      "「朴素匹配」在纸书中的准确段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

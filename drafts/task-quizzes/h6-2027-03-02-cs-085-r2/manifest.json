@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-085#r2",
+  "assessmentId": "assess-h6-2027-03-02-cs-085-r2-v1",
+  "nodeId": "cs-085",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写的二轮稿；本份按「成立条件与前提」角度写，围绕 next 数组的计算约定、主串指针不回退的前提、O(n+m) 的构成与两算法的适用差别，不重复基础稿的朴素匹配逐趟计数（模式串与主串全部换新）。",
+  "scope": {
+    "fingerprint": "6dc8088e3f82",
+    "scopeVersion": "v1",
+    "taskDate": "2027-03-02",
+    "taskMinutes": 60,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年数据结构考研复习指导》",
+    "volume": "数据结构",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "数据结构 → 串与模式匹配",
+    "section": "「串与模式匹配」的适用条件和易混点（回看本小节）",
+    "exercisesScope": "沿本小节做配套强化或综合练习",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "会按 next[1]=0、「最长相等前后缀长度+1」的约定逐位求出 next 数组" },
+    { "id": "G2", "text": "说清 next 只依赖模式串、主串指针可不回退的前提" },
+    { "id": "G3", "text": "说清 O(n+m) 的构成：主串扫描 n 次加模式串预处理与移动 m 次" },
+    { "id": "G4", "text": "辨析朴素匹配与 KMP 的适用差别，判断加速效果取决于模式串的重合程度" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-03-02-cs-085-r2-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题均为空；基础任务 h6:cs-085#0 在快照中未确认完成，二轮前提未成立，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-03-02-cs-085-r2-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-03-02-cs-085-r2-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-03-02-cs-085-r2-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G2", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-03-02-cs-085-r2-q5",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（回看「串与模式匹配」适用条件和易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 按 next[1]=0、next[j]=最长相等前后缀长度+1 的定义递推）：q1 对 ababaa 得 0、1、1、2、3、4，并核对 0,1,2,3,4,5（逐位递增）、0,0,1,1,2,3（整体错位一格）、0,1,1,2,3,2（末位只取最短前后缀）三个错源；q2 复核 next 与主串无关；q3 复核匹配阶段主串指针单调、模式串指针移动总量不超过 m，合计 O(n+m)；q4 逐条判定，确认「固定减半」不成立；q5 以模式串 aaaaab 的 next=0,1,2,3,4,5 说明每趟右移 5 位、重合越长加速越明显。",
+    "result": "5题答案与解析复核一致；q1 的 next=0,1,1,2,3,4 由脚本按定义递推验证；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在本节点「适用条件和易混点」范围",
+    "unverifiedFacts": [
+      "王道指南本小节的具体页码与配套练习题号未逐题核实，manifest 留空",
+      "二轮是否真正进入（基础任务 cs-085#0 是否完成）待当日记录确认"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}
