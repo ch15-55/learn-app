@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-065#0",
+  "assessmentId": "assess-h6-2027-02-10-math-065-s0-v1",
+  "nodeId": "math-065",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿。本小步只读「参数估计」中「矩估计」的本小节讲解与例题，题稿只测矩估计的思想、单参数与双参数的矩方程、二阶矩分母取 n，不测最大似然与估计量评价（属本节点后续小步）。",
+  "scope": {
+    "fingerprint": "a6ed49fd4784",
+    "scopeVersion": "v1",
+    "taskDate": "2027-02-10",
+    "taskMinutes": 90,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·概率论与数理统计分册》",
+    "volume": "概率论与数理统计",
+    "editionNote": "按用户所购分册目录定位，封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "概率论与数理统计 → 参数估计",
+    "section": "「参数估计」中「矩估计」的本小节讲解与例题",
+    "exercisesScope": "本小节基础例题/配套习题，从第1题起做12道，先遮住解答后核对",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "说出矩估计的思想：用样本原点矩替换总体原点矩并令同阶矩相等" },
+    { "id": "G2", "text": "由单参数分布的一阶矩反解出矩估计量（均匀、泊松、指数等）" },
+    { "id": "G3", "text": "双参数情形下用一阶、二阶矩联立求矩估计，并记住二阶中心矩分母取 n" },
+    { "id": "G4", "text": "认识矩估计可能不唯一、其依据是样本矩而非极值或中位数" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-02-10-math-065-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据：设备快照（startDate=2026-10-18）中 mastery、attempts、sessions、错题全为空，全部任务未开始；本稿为预写稿，前序任务 math-064 未确认完成，不能当作已学，故零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-02-10-math-065-s0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据：同上，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-02-10-math-065-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据：同上，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-02-10-math-065-s0-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据：同上，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-02-10-math-065-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G4", "G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据：同上，零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 的只读范围（参数估计 → 「矩估计」小节）与节点目标「矩估计、最大似然、估计量评价」自编；未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题用 Python + fractions.Fraction 精确复算（不比较浮点等值）：q2 对 0.6、1.8、2.4、1.2 求和得 6，均值 6/4=3/2，θ̂=2×(3/2)=3，并核对干扰项 1.5=X̄、6=ΣX、2.4=max X；q3 对 2、4、6、8 求均值 5，偏差平方和 9+1+1+9=20，σ̂²=20/4=5，无偏方差 20/3，开方 √5；q4 对 2、0、3、1、4 求和 10，均值 10/5=2，核对 10/4=5/2 与 1/X̄=1/2 两个错源；q1、q5 按矩估计的定义逐条判定方程阶数与替换对象。",
+    "result": "5 题答案与解析复核一致：q1=0、q2=1、q3=2、q4=3、q5=[0,1,2]；四选项互异，单选 4 题、多选 1 题与答案数一致；复算值与解析中列出的每个错源数值完全对得上（3/2、6、12/5、20/3、5/2）",
+    "unverifiedFacts": [
+      "该分册「参数估计」章中「矩估计」小节的页码与例题编号未核实，manifest 留空",
+      "纸书中矩估计例题所用分布类型以用户所购版本为准，本稿按通用题型自编"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

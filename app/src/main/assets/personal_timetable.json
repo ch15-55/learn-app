@@ -1,0 +1,28 @@
+{
+  "title":"2026–2027学年第一学期","semesterStart":"2026-09-07","clockConfirmed":true,
+  "periodPairs":[[510,605],[625,720],[840,935],[955,1050],[1140,1230]],
+  "timeSource":"用户确认整段起止时间；白天分组参考学校公开冬春季作息，可手动校正。晚课按用户确认19:00–20:30。",
+  "sourceUrl":"https://sme.xidian.edu.cn/html/xsyd/xueshengshiwu/",
+  "courses":[
+    {"id":"mon-db","name":"数据库系统-04","day":1,"from":3,"to":4,"room":"A-405","ranges":[[1,4,0],[6,17,0]]},
+    {"id":"mon-politics","name":"习近平新时代中国特色社会主义思想概论-49","day":1,"from":5,"to":6,"room":"信远I-221","ranges":[[1,4,0],[6,9,0]]},
+    {"id":"mon-network","name":"计算机通信与网络-10","day":1,"from":7,"to":8,"room":"B-503","ranges":[[1,4,0],[6,17,0]]},
+    {"id":"tue-organization","name":"计算机组成与结构(II)-04","day":2,"from":1,"to":2,"room":"A-427","ranges":[[1,7,0],[9,17,0]]},
+    {"id":"tue-embedded","name":"嵌入式操作系统-02","day":2,"from":5,"to":6,"room":"B-507","ranges":[[1,7,0],[9,9,0]]},
+    {"id":"tue-compiler","name":"编译原理-04","day":2,"from":7,"to":8,"room":"A-302","ranges":[[1,6,0]]},
+    {"id":"tue-ming","name":"大明王朝-01","day":2,"from":9,"to":10,"room":"A-405","ranges":[[3,7,0],[9,11,0]]},
+    {"id":"wed-sport","name":"大学体育(V)-75","day":3,"from":3,"to":4,"room":"","ranges":[[2,7,0],[9,17,0]]},
+    {"id":"wed-dao","name":"道家哲学与文化-01","day":3,"from":9,"to":10,"room":"A-411","ranges":[[3,7,0],[9,11,0]]},
+    {"id":"thu-compiler","name":"编译原理-04","day":4,"from":1,"to":2,"room":"A-305","ranges":[[1,3,0],[5,17,0]]},
+    {"id":"thu-embedded","name":"嵌入式操作系统-02","day":4,"from":3,"to":4,"room":"B-517","ranges":[[1,3,0],[5,17,0]]},
+    {"id":"thu-politics","name":"习近平新时代中国特色社会主义思想概论-49","day":4,"from":7,"to":8,"room":"信远I-221","ranges":[[1,3,0],[5,17,0]]},
+    {"id":"thu-novel","name":"小说里的中国：现当代文学经典选读-01","day":4,"from":9,"to":10,"room":"A-202","ranges":[[5,12,0]]},
+    {"id":"fri-db","name":"数据库系统-04","day":5,"from":1,"to":2,"room":"A-403","ranges":[[1,2,0],[5,10,0]]},
+    {"id":"fri-network","name":"计算机通信与网络-10","day":5,"from":3,"to":4,"room":"A-423","ranges":[[1,2,0],[5,12,0]]},
+    {"id":"fri-policy","name":"形势与政策(V)-22","day":5,"from":3,"to":4,"room":"A-323","ranges":[[13,16,0]]},
+    {"id":"fri-visualization","name":"数据可视化-02","day":5,"from":5,"to":6,"room":"A-402","ranges":[[1,2,0],[5,12,0]]},
+    {"id":"fri-dao","name":"道家哲学与文化-02","day":5,"from":9,"to":10,"room":"A-214","ranges":[[5,12,0]]},
+    {"id":"sat-design","name":"计算机组成与结构课程设计(II)-02","day":6,"from":5,"to":6,"room":"EII-312","ranges":[[9,13,1],[15,16,0]]},
+    {"id":"sun-practice","name":"程序设计综合实训-04","day":7,"from":1,"to":8,"room":"G-328","ranges":[[6,12,2],[15,15,0]]}
+  ]
+}

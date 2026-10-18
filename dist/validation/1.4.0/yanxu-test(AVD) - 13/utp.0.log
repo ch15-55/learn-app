@@ -1,0 +1,104 @@
+信息: Constructing runner from config.
+信息: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "cn.yanxu.study"
+    test_package: "cn.yanxu.study.test"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/cn.yanxu.study/additional_test_output"
+    }
+    args_map {
+      key: "class"
+      value: "cn.yanxu.study.RepositoryIntegrationTest,cn.yanxu.study.NavigationTest,cn.yanxu.study.TaskQuizDeviceTest,cn.yanxu.study.ScheduleDeviceTest"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+信息: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "F:\\yanxu-build\\743691007\\app\\outputs\\apk\\debug\\app-debug.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "F:\\yanxu-build\\743691007\\app\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+信息: No installables found in test fixture. Nothing to install.
+信息: Installing [F:\yanxu-build\743691007\app\outputs\apk\debug\app-debug.apk] on device emulator-5554.
+信息: Installing [F:\yanxu-build\743691007\app\outputs\apk\androidTest\debug\app-debug-androidTest.apk] on device emulator-5554.
+信息: Start logcat streaming.
+信息: Running Android Instrumentation driver.
+信息: Copying files from device to host: /sdcard/Android/media/cn.yanxu.study/additional_test_output to F:\yanxu-build\743691007\app\outputs\connected_android_test_additional_output\debugAndroidTest\connected\yanxu-test(AVD) - 13
+信息: Stop logcat streaming.
+信息: Uninstalling cn.yanxu.study for device emulator-5554.
+信息: Uninstalling cn.yanxu.study.test for device emulator-5554.
+信息: Execute cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.oldInstallationLoadsProvidedTimetableOnceAndKeepsUserChanges: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.multiPhotoCompletionWrongReviewAndRestart: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.quizRetakePersistsAcrossRestartAndProtectsTheTaskDuringReplan: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.replanKeepsEvidenceAndLearningHistory: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.planImportValidatesPreviewAndCanUndo: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.queuedStepUpdatesAndSubmissionKeepAllProgress: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.replanAtAfternoonKeepsCompletedWorkAndNeverAddsPastAssignments: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.courseCollisionCannotBeManuallySaved: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.personalTimetablePreservesWeekExceptionsAndAvoidsEveryClass: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.zipRoundTripAndPreviewDoesNotMutate: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.completionNeedsEvidenceOrExplicitReason: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.invalidBackupCannotWriteOutsideStaging: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks: PASSED
+信息: Execute cn.yanxu.study.RepositoryIntegrationTest.upgradeReplacesUntouchedOldForecastWithTinyBookTasksAndBacksThemUp: PASSED
+严重: Execute cn.yanxu.study.ScheduleDeviceTest.screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods: FAILED
+java.lang.AssertionError: java.lang.AssertionError: Failed: performScrollToNode(Text + InputText + EditableText contains '例题1 · PDF第8页' (ignoreCase: false))
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (ScrollToIndex is defined)
+Nodes found:
+1) Node #2931 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@e97ff6b'
+IsTraversalGroup = 'true'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=402.0, maxValue=502.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 11 children, 3 siblings
+2) Node #3004 at (l=0.0, t=210.0, r=1080.0, b=2209.0)px
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@cc7879e'
+IsTraversalGroup = 'true'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 2 siblings
+
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+at androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:281)
+at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:240)
+at cn.yanxu.study.ScheduleDeviceTest.screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods(ScheduleDeviceTest.kt:64)
+
+java.lang.AssertionError: Failed: performScrollToNode(Text + InputText + EditableText contains '例题1 · PDF第8页' (ignoreCase: false))
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (ScrollToIndex is defined)
+Nodes found:
+1) Node #2931 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@e97ff6b'
+IsTraversalGroup = 'true'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=402.0, maxValue=502.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 11 children, 3 siblings
+2) Node #3004 at (l=0.0, t=210.0, r=1080.0, b=2209.0)px
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@cc7879e'
+IsTraversalGroup = 'true'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 2 siblings
+
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+at androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:281)
+at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:240)
+at cn.yanxu.study.ScheduleDeviceTest.screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods(ScheduleDeviceTest.kt:64)
+信息: Execute cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment: PASSED

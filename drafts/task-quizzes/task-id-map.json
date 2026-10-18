@@ -1,0 +1,358 @@
+{
+  "format": "yanxu-task-quiz-map",
+  "version": 3,
+  "generatedAt": "2026-10-18",
+  "note": "安全目录名到原始 taskId 的映射；目录名只用字母、数字、下划线和连字符，JSON 中的原 taskId 保持不变（含冒号与井号）。当前收录 r6 计划 25 个任务（2026-10-18 至 2026-10-24）与 h6 全程计划首批 9 个任务（2026-10-25 至 2026-10-31，共 34 条）；后续 h6 任务按同一规范继续补写。",
+  "mappings": [
+    {
+      "dir": "r6-2026-10-18-cs-097",
+      "taskId": "r6:2026-10-18:cs-097:理解",
+      "assessmentId": "assess-r6-2026-10-18-cs-097-v1",
+      "nodeId": "cs-097",
+      "date": "2026-10-18",
+      "subject": "cs",
+      "minutes": 60
+    },
+    {
+      "dir": "r6-2026-10-18-english-134",
+      "taskId": "r6:2026-10-18:english-134:理解",
+      "assessmentId": "assess-r6-2026-10-18-english-134-v1",
+      "nodeId": "english-134",
+      "date": "2026-10-18",
+      "subject": "english",
+      "minutes": 30
+    },
+    {
+      "dir": "r6-2026-10-18-math-008",
+      "taskId": "r6:2026-10-18:math-008:理解",
+      "assessmentId": "assess-r6-2026-10-18-math-008-v1",
+      "nodeId": "math-008",
+      "date": "2026-10-18",
+      "subject": "math",
+      "minutes": 90
+    },
+    {
+      "dir": "r6-2026-10-19-cs-097",
+      "taskId": "r6:2026-10-19:cs-097:理解",
+      "assessmentId": "assess-r6-2026-10-19-cs-097-v1",
+      "nodeId": "cs-097",
+      "date": "2026-10-19",
+      "subject": "cs",
+      "minutes": 60,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-19-english-134",
+      "taskId": "r6:2026-10-19:english-134:理解",
+      "assessmentId": "assess-r6-2026-10-19-english-134-v1",
+      "nodeId": "english-134",
+      "date": "2026-10-19",
+      "subject": "english",
+      "minutes": 30,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-19-math-008",
+      "taskId": "r6:2026-10-19:math-008:理解",
+      "assessmentId": "assess-r6-2026-10-19-math-008-v1",
+      "nodeId": "math-008",
+      "date": "2026-10-19",
+      "subject": "math",
+      "minutes": 90,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-20-cpp-067",
+      "taskId": "r6:2026-10-20:cpp-067:理解",
+      "assessmentId": "assess-r6-2026-10-20-cpp-067-v1",
+      "nodeId": "cpp-067",
+      "date": "2026-10-20",
+      "subject": "cpp",
+      "minutes": 15,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-20-cs-118",
+      "taskId": "r6:2026-10-20:cs-118:理解",
+      "assessmentId": "assess-r6-2026-10-20-cs-118-v1",
+      "nodeId": "cs-118",
+      "date": "2026-10-20",
+      "subject": "cs",
+      "minutes": 60,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-20-english-134",
+      "taskId": "r6:2026-10-20:english-134:理解",
+      "assessmentId": "assess-r6-2026-10-20-english-134-v1",
+      "nodeId": "english-134",
+      "date": "2026-10-20",
+      "subject": "english",
+      "minutes": 15,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-20-math-008",
+      "taskId": "r6:2026-10-20:math-008:理解",
+      "assessmentId": "assess-r6-2026-10-20-math-008-v1",
+      "nodeId": "math-008",
+      "date": "2026-10-20",
+      "subject": "math",
+      "minutes": 90,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-21-cpp-067",
+      "taskId": "r6:2026-10-21:cpp-067:理解",
+      "assessmentId": "assess-r6-2026-10-21-cpp-067-v1",
+      "nodeId": "cpp-067",
+      "date": "2026-10-21",
+      "subject": "cpp",
+      "minutes": 15,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-21-cs-118",
+      "taskId": "r6:2026-10-21:cs-118:理解",
+      "assessmentId": "assess-r6-2026-10-21-cs-118-v1",
+      "nodeId": "cs-118",
+      "date": "2026-10-21",
+      "subject": "cs",
+      "minutes": 60,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-21-english-134",
+      "taskId": "r6:2026-10-21:english-134:理解",
+      "assessmentId": "assess-r6-2026-10-21-english-134-v1",
+      "nodeId": "english-134",
+      "date": "2026-10-21",
+      "subject": "english",
+      "minutes": 15,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-21-math-008",
+      "taskId": "r6:2026-10-21:math-008:理解",
+      "assessmentId": "assess-r6-2026-10-21-math-008-v1",
+      "nodeId": "math-008",
+      "date": "2026-10-21",
+      "subject": "math",
+      "minutes": 90,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-22-cpp-067",
+      "taskId": "r6:2026-10-22:cpp-067:理解",
+      "assessmentId": "assess-r6-2026-10-22-cpp-067-v1",
+      "nodeId": "cpp-067",
+      "date": "2026-10-22",
+      "subject": "cpp",
+      "minutes": 45,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-22-cs-097",
+      "taskId": "r6:2026-10-22:cs-097:理解",
+      "assessmentId": "assess-r6-2026-10-22-cs-097-v1",
+      "nodeId": "cs-097",
+      "date": "2026-10-22",
+      "subject": "cs",
+      "minutes": 30,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-22-english-134",
+      "taskId": "r6:2026-10-22:english-134:理解",
+      "assessmentId": "assess-r6-2026-10-22-english-134-v1",
+      "nodeId": "english-134",
+      "date": "2026-10-22",
+      "subject": "english",
+      "minutes": 15,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-22-math-008",
+      "taskId": "r6:2026-10-22:math-008:理解",
+      "assessmentId": "assess-r6-2026-10-22-math-008-v1",
+      "nodeId": "math-008",
+      "date": "2026-10-22",
+      "subject": "math",
+      "minutes": 90,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-23-cpp-067",
+      "taskId": "r6:2026-10-23:cpp-067:理解",
+      "assessmentId": "assess-r6-2026-10-23-cpp-067-v1",
+      "nodeId": "cpp-067",
+      "date": "2026-10-23",
+      "subject": "cpp",
+      "minutes": 45,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-23-cs-097",
+      "taskId": "r6:2026-10-23:cs-097:理解",
+      "assessmentId": "assess-r6-2026-10-23-cs-097-v1",
+      "nodeId": "cs-097",
+      "date": "2026-10-23",
+      "subject": "cs",
+      "minutes": 50,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-23-english-129",
+      "taskId": "r6:2026-10-23:english-129:理解",
+      "assessmentId": "assess-r6-2026-10-23-english-129-v1",
+      "nodeId": "english-129",
+      "date": "2026-10-23",
+      "subject": "english",
+      "minutes": 15,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-23-math-008",
+      "taskId": "r6:2026-10-23:math-008:理解",
+      "assessmentId": "assess-r6-2026-10-23-math-008-v1",
+      "nodeId": "math-008",
+      "date": "2026-10-23",
+      "subject": "math",
+      "minutes": 70,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-24-cs-097",
+      "taskId": "r6:2026-10-24:cs-097:理解",
+      "assessmentId": "assess-r6-2026-10-24-cs-097-v1",
+      "nodeId": "cs-097",
+      "date": "2026-10-24",
+      "subject": "cs",
+      "minutes": 45,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-24-english-129",
+      "taskId": "r6:2026-10-24:english-129:理解",
+      "assessmentId": "assess-r6-2026-10-24-english-129-v1",
+      "nodeId": "english-129",
+      "date": "2026-10-24",
+      "subject": "english",
+      "minutes": 45,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "r6-2026-10-24-math-008",
+      "taskId": "r6:2026-10-24:math-008:理解",
+      "assessmentId": "assess-r6-2026-10-24-math-008-v1",
+      "nodeId": "math-008",
+      "date": "2026-10-24",
+      "subject": "math",
+      "minutes": 90,
+      "prewritten": true,
+      "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+    },
+    {
+      "dir": "h6-2026-10-25-math-003",
+      "taskId": "h6:math-003#0",
+      "assessmentId": "assess-h6-2026-10-25-math-003-v1",
+      "nodeId": "math-003",
+      "date": "2026-10-25",
+      "subject": "math",
+      "minutes": 24
+    },
+    {
+      "dir": "h6-2026-10-25-english-129-r2",
+      "taskId": "h6:english-129#r2",
+      "assessmentId": "assess-h6-2026-10-25-english-129-r2-v1",
+      "nodeId": "english-129",
+      "date": "2026-10-25",
+      "subject": "english",
+      "minutes": 15
+    },
+    {
+      "dir": "h6-2026-10-26-cs-097-1",
+      "taskId": "h6:cs-097#1",
+      "assessmentId": "assess-h6-2026-10-26-cs-097-1-v1",
+      "nodeId": "cs-097",
+      "date": "2026-10-26",
+      "subject": "cs",
+      "minutes": 26
+    },
+    {
+      "dir": "h6-2026-10-26-english-vocab-keep-w44",
+      "taskId": "h6:english-vocabulary#keep#2026-W44",
+      "assessmentId": "assess-h6-2026-10-26-english-vocab-keep-w44-v1",
+      "nodeId": "english-129",
+      "date": "2026-10-26",
+      "subject": "english",
+      "minutes": 15
+    },
+    {
+      "dir": "h6-2026-10-27-math-004",
+      "taskId": "h6:math-004#0",
+      "assessmentId": "assess-h6-2026-10-27-math-004-v1",
+      "nodeId": "math-004",
+      "date": "2026-10-27",
+      "subject": "math",
+      "minutes": 43
+    },
+    {
+      "dir": "h6-2026-10-28-cs-118-1",
+      "taskId": "h6:cs-118#1",
+      "assessmentId": "assess-h6-2026-10-28-cs-118-1-v1",
+      "nodeId": "cs-118",
+      "date": "2026-10-28",
+      "subject": "cs",
+      "minutes": 45
+    },
+    {
+      "dir": "h6-2026-10-29-english-130",
+      "taskId": "h6:english-130#0",
+      "assessmentId": "assess-h6-2026-10-29-english-130-v1",
+      "nodeId": "english-130",
+      "date": "2026-10-29",
+      "subject": "english",
+      "minutes": 45
+    },
+    {
+      "dir": "h6-2026-10-30-cpp-069",
+      "taskId": "h6:cpp-069#0",
+      "assessmentId": "assess-h6-2026-10-30-cpp-069-v1",
+      "nodeId": "cpp-069",
+      "date": "2026-10-30",
+      "subject": "cpp",
+      "minutes": 45
+    },
+    {
+      "dir": "h6-2026-10-31-math-005",
+      "taskId": "h6:math-005#0",
+      "assessmentId": "assess-h6-2026-10-31-math-005-v1",
+      "nodeId": "math-005",
+      "date": "2026-10-31",
+      "subject": "math",
+      "minutes": 51
+    }
+  ]
+}

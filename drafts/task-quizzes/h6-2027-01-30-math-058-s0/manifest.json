@@ -1,0 +1,115 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-058#0",
+  "assessmentId": "assess-h6-2027-01-30-math-058-s0-v1",
+  "nodeId": "math-058",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿。本小步只读「独立性与重复试验」中「独立事件与伯努利模型」，题稿只测独立性定义、三事件相互独立的等式数目、n 重伯努利恰好 k 次的概率、并联结构的补事件算法与伯努利三要素；不测条件概率与全概率（前序节点 math-057 的范围），不测二项分布的期望方差（后续小节）。",
+  "scope": {
+    "fingerprint": "7f96365f8df3",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-30",
+    "taskMinutes": 90,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·概率论与数理统计分册》",
+    "volume": "概率论与数理统计",
+    "editionNote": "按用户所购分册目录定位，版本与适用考试年以用户确认记录为准",
+    "chapter": "概率论与数理统计 → 独立性与重复试验",
+    "section": "「独立性与重复试验」中「独立事件与伯努利模型」的本小节讲解与例题",
+    "exercisesScope": "本小节基础例题与配套习题，从第1题起只做12道，先遮住解答（不预写题号）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "用 P(AB)=P(A)P(B) 判断独立性，并把它与互斥、条件概率相等区分开" },
+    { "id": "G2", "text": "知道三个事件相互独立需 4 个等式，两两独立不足以推出三事件独立" },
+    { "id": "G3", "text": "写出并运用 n 重伯努利恰好 k 次的概率 C(n,k)p^k(1−p)^(n−k)" },
+    { "id": "G4", "text": "用补事件与独立性求「至少一个」类概率（并联结构）" },
+    { "id": "G5", "text": "说出伯努利试验的三要素：两个结果、相互独立、成功概率不变" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-30-math-058-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务（math-057 各小步）在档案中均未确认完成，不能当作已学，故零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-30-math-058-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-30-math-058-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-30-math-058-s0-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-30-math-058-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G3", "G5"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 的只读范围（独立性与重复试验 → 独立事件与伯努利模型）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 3 + fractions.Fraction，用精确分数而非浮点等值判断）：q1 以 P(A)=1/2、P(B)=2/5、P(AB)=1/5 验证 P(AB)=P(A)P(B) 成立，并核对另外三项各自的定义归属；q2 用四面体反例（三个事件两两独立但三事件不独立）核对两两独立不蕴含相互独立，并数出三事件独立需 C(3,2)+C(3,3)=4 个等式；q3 计算 C(4,3)×(4/5)³×(1/5)=4×64/125×1/5=256/625，并复算错源 64/625（漏组合数）、64/125（漏失败因子）、16/625（成败对调）；q4 计算 1−(1/10)³=999/1000，并复算 (9/10)³=729/1000 与 1−729/1000=271/1000；q5 逐项判定，确认 p 不必等于 1/2。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题；正确项下标 0、2、1、3 覆盖 4 个位置；q3 与 q4 的四个选项数值均可追溯到一类具体误算。",
+    "unverifiedFacts": [
+      "张宇分册中「独立事件与伯努利模型」的准确页码与例题编号未核实，manifest 留空",
+      "该小节在纸书中的段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

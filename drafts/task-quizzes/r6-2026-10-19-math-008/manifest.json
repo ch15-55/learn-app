@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "r6:2026-10-19:math-008:理解",
+  "assessmentId": "assess-r6-2026-10-19-math-008-v1",
+  "nodeId": "math-008",
+  "revision": 2,
+  "revisionNote": "范围回归修订：原 manifest 把节点级目标（收敛必有界、有界不收敛、单调有界准则）误列为当日核心目标，五题实际只覆盖其中一部分；本版核心目标改为与当日「邻近性」范围对应的目标，题目内容不变（本就落在定义范围内）。",
+  "scope": {
+    "fingerprint": "2a44afa63d2f",
+    "scopeVersion": "v1",
+    "taskDate": "2026-10-19",
+    "taskMinutes": 90,
+    "taskKind": "理解",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》",
+    "volume": "高等数学分册",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第2讲 函数、极限与连续 → 数列极限",
+    "section": "「邻近性」小节（ε-N 定义部分）讲解与例题",
+    "exercisesScope": "本小节基础例题/配套习题，从第1题起只做12道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "能用 ε-N 语言（量词顺序与不等式）准确表述数列极限的含义" },
+    { "id": "G2", "text": "能对有理数列按定义求出满足条件的最小 N" },
+    { "id": "G3", "text": "理解 N 的性质：只需存在、可放大，且约束的是 n>N 的全部项" },
+    { "id": "G4", "text": "理解单个 ε 不足以断言极限，必须对任意 ε>0 都成立" }
+  ],
+  "questions": [
+    {
+      "id": "r6-2026-10-19-math-008-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-19-math-008-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "r6-2026-10-19-math-008-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-19-math-008-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-19-math-008-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第2讲 数列极限「邻近性」小节）自编；未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算：q1 核对 N 的存在性与可放大性表述；q2 分数复算 |(2n+1)/(n+3)−2|=5/(n+3)<0.1 得 n>47、最小 N=47（n=47 处 5/50=0.1 取等失败，n=48 起 5/51≈0.09804 成立）；q3 核对「n>N 时」约束第 N+1 项起的全部项；q4 核对 aₙ=2+(−1)ⁿ 对 ε=3、N=1 满足 |aₙ−2|<3 却不收敛的反例；q5 逐项判定正确集合。",
+    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题全部落在当日「邻近性」范围内",
+    "unverifiedFacts": [
+      "张宇分册具体页码与例题题号未核实，manifest 留空",
+      "「邻近性」小节在纸书中的准确小节名以用户所购分册目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

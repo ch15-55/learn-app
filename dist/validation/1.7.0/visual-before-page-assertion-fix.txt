@@ -1,0 +1,21 @@
+
+cn.yanxu.study.Visual170DeviceTest:
+Error in homeBookCompletionAndNativePdfAreUsableOnTheRelease(cn.yanxu.study.Visual170DeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.Visual170DeviceTest.homeBookCompletionAndNativePdfAreUsableOnTheRelease(Visual170DeviceTest.kt:53)
+
+
+Time: 14.778
+There was 1 failure:
+1) homeBookCompletionAndNativePdfAreUsableOnTheRelease(cn.yanxu.study.Visual170DeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.Visual170DeviceTest.homeBookCompletionAndNativePdfAreUsableOnTheRelease(Visual170DeviceTest.kt:53)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

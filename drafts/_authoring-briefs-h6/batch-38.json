@@ -1,0 +1,44 @@
+{
+ "batchId": "batch-38",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 1,
+ "questionCount": 5,
+ "dateRange": [
+  "2027-07-07",
+  "2027-07-07"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:politics-150#0",
+   "date": "2027-07-07",
+   "nodeId": "politics-150",
+   "nodeTitle": "形势与政策",
+   "subjectId": "politics",
+   "minutes": 30,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "用户选定的当年合法教材；时政与政策必须按当年大纲更新 · 形势与政策 · 小步1",
+   "customSource": "书籍：用户选定的当年合法教材；时政与政策必须按当年大纲更新\n小步序号：1\n章节：思想政治理论 → 形势与政策\n今天只读：形势与政策：只读「考试年度与来源核验」1段\n今天只做：从书签题号开始完成4 道对应选择题 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：politics-150#0\n学习线：politics\n小节：形势与政策\n范围：形势与政策\n依赖：politics-149\n页码：教材版本与页码待核实，范围来自已配置知识点，没有编造章节\n目标：考试年度与来源核验、国内重大事件时间线、国际重大事件背景、政策主旨与条件、热点与基础理论联系、过期材料排除\n绑定：task-quiz:h6:politics-150#0",
+   "safeDir": "h6-2027-07-07-politics-150-s0",
+   "assessmentId": "assess-h6-2027-07-07-politics-150-s0-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-07-politics-150-s0-q1",
+    "h6-2027-07-07-politics-150-s0-q2",
+    "h6-2027-07-07-politics-150-s0-q3",
+    "h6-2027-07-07-politics-150-s0-q4",
+    "h6-2027-07-07-politics-150-s0-q5"
+   ],
+   "node": {
+    "chapter": "思想政治理论",
+    "objective": "考试年度与来源核验、国内重大事件时间线、国际重大事件背景、政策主旨与条件、热点与基础理论联系、过期材料排除",
+    "exercises": "手动添加当年权威来源；注明日期；不使用固化时政题",
+    "pitfalls": "易误判：发布日期与事件日期永远相同，无需核对。核对：时政材料应核对事件发生时间与来源发布日期。",
+    "resource": "用户选定的当年合法教材；时政与政策必须按当年大纲更新",
+    "verified": false
+   },
+   "fingerprint": "9fe4dc9b5123",
+   "siblings": []
+  }
+ ]
+}

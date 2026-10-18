@@ -1,0 +1,380 @@
+package cn.yanxu.study.data
+
+import android.content.Context
+import android.graphics.*
+import android.net.Uri
+import androidx.exifinterface.media.ExifInterface
+import androidx.room.withTransaction
+import com.google.gson.*
+import cn.yanxu.study.engine.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.temporal.ChronoUnit
+import java.util.UUID
+
+class Repository(val context: Context, val db: StudyDatabase) {
+    val dao = db.dao()
+    val gson: Gson = GsonBuilder().setPrettyPrinting().create()
+    val evidenceDir = File(context.filesDir, "evidence").apply { mkdirs() }
+    val curriculum: JsonObject by lazy { context.assets.open("curriculum.json").reader().use { JsonParser.parseReader(it).asJsonObject } }
+    val quizBank: QuizBank by lazy { context.assets.open("task_quizzes.json").bufferedReader().use{QuizBank.parse(it.readText())} }
+    val motivation by lazy { MotivationLibrary(context) }
+    val localStudyLibrary:LocalStudyLibrary by lazy { context.assets.open("local_study_materials.json").bufferedReader().use{gson.fromJson(it,LocalStudyLibrary::class.java)} }
+
+    suspend fun initialize(includePersonalSchedule: Boolean = true) = db.withTransaction {
+        if (dao.subjects().isEmpty()) {
+            dao.putSubjects(listOf(Subject("math", "数学一",135),Subject("cs","408",130),Subject("cpp","C++",0),Subject("english","英语一",75),Subject("politics","政治",70)))
+            dao.putNodes(curriculum.getAsJsonArray("nodes").map { gson.fromJson(it,SyllabusNode::class.java) })
+            dao.put(UserProfile()); dao.put(ExamGoal())
+            dao.putAvailability((1..7).flatMap { d -> listOf(StudyAvailability("$d-a",d,540,720),StudyAvailability("$d-b",d,840,1020),StudyAvailability("$d-c",d,1140,1260)) })
+            if(includePersonalSchedule) {
+                val preset=personalTimetable()
+                val pairs=preset.getAsJsonArray("periodPairs").map{val a=it.asJsonArray;PeriodTime(a[0].asInt,a[1].asInt)}
+                applyPersonalTimetable(pairs,preset["semesterStart"].asString)
+            }
+        } else {
+            val defaults=curriculum.getAsJsonArray("nodes").map{gson.fromJson(it,SyllabusNode::class.java)}.associateBy{it.id}
+            val legacy=listOf("高中数学复习资料：","高等数学教材：","线性代数教材：","概率论与数理统计教材：","数据结构教材：","计算机组成原理教材：","操作系统教材：","计算机网络教材：","合法词典、语法教材与自备英语一真题")
+            if(dao.versions().none{it.id=="repair:legacy-materials-v2"}) {
+                dao.putNodes(dao.nodes().filter{n->defaults.containsKey(n.id) && legacy.any{n.resource.startsWith(it)}}.map{it.copy(resource=defaults.getValue(it.id).resource)})
+            }
+            dao.profiles().firstOrNull()?.takeIf{it.semesterStart=="2026-08-31"}?.let{dao.put(it.copy(semesterStart="2026-09-07"))}
+        }
+        putRecord("repair:legacy-materials-v2",true)
+        if(includePersonalSchedule && dao.versions().none{it.id==PERSONAL_TIMETABLE_VERSION}) {
+            if(dao.courses().any{it.id.startsWith("personal:")}) {
+                dao.putVersions(listOf(StudyPlanVersion(PERSONAL_TIMETABLE_VERSION,System.currentTimeMillis(),Planner.RULE_VERSION,"已保留你提供的课表及后续校正")))
+            } else {
+                val preset=personalTimetable()
+                val pairs=preset.getAsJsonArray("periodPairs").map{val a=it.asJsonArray;PeriodTime(a[0].asInt,a[1].asInt)}
+                val semester=preset["semesterStart"].asString
+                if(!personalTimetableConflicts(snapshot(),personalCourses(pairs),semester))applyPersonalTimetable(pairs,semester)
+            }
+        }
+        if(includePersonalSchedule && dao.versions().none{it.id==StudyProgram.ID}) {
+            val p=dao.profiles().first()
+            // These two tracks are independent starting points, not inferred mastery.
+            dao.putNodes(dao.nodes().filter{(it.id=="math-008" && it.prerequisites=="math-007") || (it.id=="english-134" && it.prerequisites=="english-133")}.map{it.copy(prerequisites="")})
+            saveProgram(StudyProgram(startDate=maxOf(LocalDate.now(),LocalDate.parse(p.startDate)).toString()),replan=p.onboarded)
+        }
+        if(dao.versions().none{it.id=="repair:program-block-1.7.1"}) {
+            // 只记录"已提示过整块学习"，不改写用户已经选好的起步时长。
+            // 需要更多时间时，首页给一次可见的“切换到 180 分钟”按钮，由用户自己决定。
+            putRecord("repair:program-block-1.7.1",true)
+        }
+        if(dao.versions().none{it.id=="repair:wrong-merge-1.7.6"} || dao.versions().none{it.id=="repair:wrong-merge-1.7.7"}) {
+            val rows=dao.wrong()
+            if(dao.versions().none{it.id=="backup:wrong-rows-before-1.7.7"})putRecord("backup:wrong-rows-before-1.7.7",rows)
+            val merged=mergeWrongRows(rows)
+            if(merged.keep.isNotEmpty())dao.putWrong(merged.keep)
+            merged.deleteIds.forEach{dao.deleteWrong(it)}
+            putRecord("repair:wrong-merge-1.7.6",true)
+            putRecord("repair:wrong-merge-1.7.7",true)
+        }
+        if(dao.versions().none{it.id=="repair:identity-v2"}) {
+            dao.tasks().forEach{t->
+                if(dao.versions().none{it.id=="task-identity:${t.id}"})putRecord("task-identity:${t.id}",TaskIdentity(if(t.id.startsWith("r") && t.id.substringAfter(':').startsWith(t.date+":"+t.nodeId+":"))"generated" else "manual"))
+            }
+            putRecord("repair:identity-v2",true)
+        }
+        if(dao.versions().none{it.id=="repair:independent-tracks-v2"}) {
+            dao.putNodes(dao.nodes().filter{(it.id=="math-049" && it.prerequisites=="math-048") || (it.id=="math-057" && it.prerequisites=="math-056") || (it.id=="cs-081" && it.prerequisites=="cpp-080")}.map{it.copy(prerequisites=if(it.id=="math-057")"math-022" else "")})
+            putRecord("repair:independent-tracks-v2",true)
+        }
+        if(dao.versions().none{it.id=="repair:completion-v2"}) {
+            dao.putTasks(dao.tasks().filter{t->t.status=="需要巩固" && dao.attempts().any{it.taskId==t.id && it.mode !in setOf("知识点小测","应用小测")}}.map{it.copy(status="等待复习")})
+            putRecord("repair:completion-v2",true)
+        }
+        if(dao.versions().none{it.id=="repair:content-v3"}) {
+            val defaults=curriculum.getAsJsonArray("nodes").map{gson.fromJson(it,SyllabusNode::class.java)}.associateBy{it.id}
+            val upgrades=context.assets.open("content-upgrade.json").reader().use{JsonParser.parseReader(it).asJsonObject}
+            dao.putNodes(dao.nodes().map{n->
+                val upgrade=upgrades.getAsJsonObject(n.id)
+                n.copy(pitfalls=if(n.pitfalls.startsWith("先写适用条件与边界；"))defaults[n.id]?.pitfalls ?: n.pitfalls else n.pitfalls,
+                    objective=if(upgrade!=null && n.objective==upgrade["oldObjective"].asString)upgrade["objective"].asString else n.objective)
+            })
+            putRecord("repair:content-v3",true)
+        }
+    }
+
+    suspend fun snapshot(): StudySnapshot = db.withTransaction {
+        StudySnapshot(dao.profiles(),dao.goals(),dao.subjects(),dao.nodes(),dao.tasks(),dao.assignments(),dao.sessions(),dao.images(),dao.attempts(),dao.wrong(),dao.reviews(),dao.mastery(),dao.courses(),dao.availability(),dao.reflections(),dao.exams(),dao.versions())
+    }
+
+    suspend fun plan(from: LocalDate, days: Int = 7, recalculate: Boolean = false, now: LocalDateTime = LocalDateTime.now()) = db.withTransaction {
+        // 已有全程方案时，日常刷新不再调用近程生成器另补一套基础任务，也不越过一轮截止日。
+        if(snapshot().versions.any{it.id==FoundationHorizon.RECORD}){
+            if(recalculate)planFoundation(from,now)
+            return@withTransaction
+        }
+        val before=snapshot()
+        val today=now.toLocalDate()
+        val minute=if(from==today)((now.hour*60+now.minute+4)/5*5).coerceAtMost(1440) else 0
+        val generatedTasks=before.tasks.filter{before.identity(it).origin=="generated" && it.date>=from.toString()}
+        fun untouched(t:LearningTask)=before.replannable(t,from)
+        val program=StudyProgram.from(before)?.takeIf{it.enabled}
+        val overBudget=program!=null && generatedTasks.filter{it.status!="已延期"}.groupBy{it.date}.any{(date,tasks)->
+            tasks.any{untouched(it)} && tasks.sumOf{it.minutes}>program.minutes(before,LocalDate.parse(date),today)
+        }
+        val needsRepair=overBudget || generatedTasks.any{t->untouched(t) && (!t.id.startsWith("r${Planner.RULE_VERSION}:") ||
+            (t.date==today.toString() && (before.assignments.any{it.taskId==t.id && it.startMinute<minute} ||
+                before.nodes.find{it.id==t.nodeId}?.let{!Planner.prerequisitesMet(it,before.mastery)}==true)))}
+        val horizon=if(recalculate || needsRepair)maxOf(days,generatedTasks.maxOfOrNull{ChronoUnit.DAYS.between(from,LocalDate.parse(it.date)).toInt()+1} ?: days).coerceAtMost(84) else days
+        if (recalculate || needsRepair) {
+            val replaced=before.tasks.filter{before.replannable(it,from)}
+            removeCommitments(replaced);replaced.forEach{dao.deleteTask(it.id)}
+        }
+        if(recalculate) {
+            val current=snapshot()
+            current.tasks.filter{it.date>=from.toString() && current.identity(it).origin=="continuation" && current.replaceable(it,from)}.forEach{t->
+                val a=current.assignments.find{it.taskId==t.id}
+                if(a!=null && Planner.freeSlots(current.copy(assignments=current.assignments.filterNot{it.taskId==t.id}),LocalDate.parse(t.date)).none{a.startMinute>=it.start && a.endMinute<=it.end}) {
+                    enqueueContinuation(t,LocalDate.parse(t.date))
+                    putRecord("task-identity:${t.id}",current.identity(t).copy(origin="superseded"))
+                }
+            }
+        }
+        allocateContinuations(from,minute)
+        val s = snapshot()
+        val generated = Planner.generate(s, from, horizon, minute, today)
+        dao.putTasks(generated.tasks); dao.putAssignments(generated.assignments)
+        putRecord("plan-note:$from",generated.notes.joinToString("\n"))
+        generated.tasks.forEach{putRecord("task-identity:${it.id}",TaskIdentity("generated",step=StudyMaterials.fields(it.customSource)["小步序号"]?.toIntOrNull() ?: 1))}
+        if(from==today)confirmDay(today)
+    }
+
+    /** 近程 plan() 仍最多 84 天。全程计划只从这里进入，失败时事务回滚，旧任务还在。 */
+    suspend fun planFoundation(from: LocalDate, now: LocalDateTime = LocalDateTime.now()) = db.withTransaction {
+        val today=now.toLocalDate()
+        val minute=if(from==today)((now.hour*60+now.minute+4)/5*5).coerceAtMost(1440) else 0
+        val before=snapshot()
+        val probe=FoundationHorizon.project(before,from,minute)
+        val previous=before.record<FoundationSummary>(FoundationHorizon.RECORD)
+        if(probe.tasks.isEmpty() && !probe.summary.complete){
+            val drop=before.tasks.filter{FoundationHorizon.replaces(before,it,from)}
+            removeCommitments(drop)
+            drop.forEach{dao.deleteTask(it.id)}
+            putRecord(FoundationHorizon.RECORD,probe.summary.copy(previousEnd=previous?.foundationEnd ?: "",changedTasks=drop.size))
+            putRecord(FoundationHorizon.AUDIT,probe.audit)
+            if(from==today)confirmDay(today)
+            return@withTransaction
+        }
+        val drop=before.tasks.filter{FoundationHorizon.replaces(before,it,from)}
+        removeCommitments(drop)
+        drop.forEach{dao.deleteTask(it.id)}
+        allocateContinuations(from,minute)
+        val mid=snapshot()
+        val projected=FoundationHorizon.project(mid,from,minute)
+        if(projected.tasks.isEmpty() && !projected.summary.complete) error("续学占用后全程计划排不出基础任务，原计划已保留")
+        val protectedIds=mid.tasks.map{it.id}.toSet()
+        val protectedKeys=mid.tasks.filter{it.status!="已延期"}.map{Triple(it.date,it.nodeId,it.kind)}.toSet()
+        var memory=mid
+        val accepted=mutableListOf<LearningTask>()
+        val acceptedSlots=mutableListOf<TaskAssignment>()
+        projected.tasks.sortedBy{it.date}.forEach { t->
+            if(t.id in protectedIds)return@forEach
+            if(Triple(t.date,t.nodeId,t.kind) in protectedKeys)return@forEach
+            val a=projected.assignments.find{it.taskId==t.id} ?: return@forEach
+            val free=Planner.freeSlots(memory,LocalDate.parse(t.date))
+            if(free.none{a.startMinute>=it.start && a.endMinute<=it.end})return@forEach
+            accepted+=t
+            acceptedSlots+=a
+            memory=memory.copy(tasks=memory.tasks+t,assignments=memory.assignments+a)
+        }
+        if(accepted.size!=projected.tasks.size) error("全程计划与已保留任务的时段冲突，原计划已保留")
+        dao.putTasks(accepted);dao.putAssignments(acceptedSlots)
+        accepted.forEach { t->
+            val unit=FoundationHorizon.sourceField(t.customSource,"单元").ifBlank{t.id.removePrefix("h6:")}
+            val parts=unit.split('#')
+            val step=parts.getOrNull(2)?.toIntOrNull() ?: parts.getOrNull(1)?.toIntOrNull() ?: 1
+            putRecord("task-identity:${t.id}",TaskIdentity(FoundationHorizon.ORIGIN,unit,step))
+        }
+        val old=before.tasks.filter{before.identity(it).origin==FoundationHorizon.ORIGIN}.associateBy{it.id}
+        val changed=accepted.count{t->val o=old[t.id];o==null || o.date!=t.date || o.kind!=t.kind || o.customSource!=t.customSource}+drop.count{t->accepted.none{it.id==t.id}}
+        putRecord(FoundationHorizon.RECORD,projected.summary.copy(previousEnd=previous?.foundationEnd ?: "",changedTasks=changed))
+        putRecord(FoundationHorizon.AUDIT,projected.audit)
+        if(from==today)confirmDay(today)
+    }
+
+    suspend fun replanForward(from: LocalDate, now: LocalDateTime = LocalDateTime.now()) {
+        if(snapshot().versions.any{it.id==FoundationHorizon.RECORD})planFoundation(from,now)
+        else plan(from,recalculate=true,now=now)
+    }
+
+    suspend fun saveProfile(p: UserProfile, goal: ExamGoal, diagnostic: Map<String,Int> = emptyMap()) = db.withTransaction {
+        require(p.dailyMinutes in 20..600)
+        LocalDate.parse(p.startDate); require(LocalDate.parse(p.semesterStart).dayOfWeek.value==1){"学期第1周请填写周一日期"}; LocalDate.parse(p.politicsStart); LocalDate.parse(goal.examDate)
+        require(goal.math in 0..150 && goal.cs in 0..150 && goal.english in 0..100 && goal.politics in 0..100)
+        val intervals=p.reviewIntervals.split(',').map { it.trim().toInt() }
+        require(intervals.isNotEmpty() && intervals.all { it in 1..365 } && intervals.zipWithNext().all { it.first < it.second })
+        dao.put(p); dao.put(goal)
+        diagnostic.forEach { (id,independent) ->
+            require(dao.nodes().any { it.id==id })
+            dao.putMastery(listOf(MasteryRecord(id,if(independent==0)2 else 5,if(independent==0)80 else 0,independent,p.startDate,0,"摸底自评，尚需后续独立练习验证")))
+            dao.putReviews(listOf(ReviewSchedule(id,LocalDate.parse(p.startDate).plusDays(1).toString())))
+        }
+    }
+
+    suspend fun complete(task: LearningTask, accuracy: Int, independence: Int, waiver: String, mode: String, note: String, bookUpdate:BookProgress?=null) = db.withTransaction {
+        val s=snapshot()
+        val node=s.nodes.first { it.id==task.nodeId }
+        val current=s.tasks.first { it.id==task.id }
+        require(!current.finished()) { "这项任务已经提交，请通过复习任务记录下一次练习。" }
+        require(current.status!="已延期"){"这项任务已经顺延，请返回今日清单打开对应续学任务"}
+        require(Planner.prerequisitesMet(node,s.mastery)) { "请先完成前置知识或在知识树中确认已掌握。" }
+        require(s.images.any { it.taskId==task.id } || s.attempts.any{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")} || s.progress(task.nodeId).locator.isNotBlank() || waiver.isNotBlank()) { "请提交学习证据，或说明没有照片的原因。" }
+        val date=LocalDate.now()
+        require(LocalDate.parse(task.date)<=date) { "未来任务可预览，请调整到实际学习日期后再提交。" }
+        val result=Planner.review(s.mastery.find { it.nodeId==task.nodeId },task.nodeId,date,accuracy,independence,s.profile.reviewIntervals.split(',').map{it.trim().toInt()},mode,s.attempts)
+        dao.putAttempts(listOf(PracticeAttempt(UUID.randomUUID().toString(),task.id,task.nodeId,date.toString(),accuracy,independence,mode,note)))
+        dao.putMastery(listOf(result.mastery)); dao.putReviews(listOf(result.review))
+        val saved=s.progress(task.nodeId)
+        require(bookUpdate==null || (bookUpdate.nodeId==task.nodeId && bookUpdate.nextExercise.toIntOrNull()?.let{it>0}==true)){"请确认实际书签与下一题"}
+        require(!current.customSource.startsWith("书籍：") || node.subjectId=="cpp" || current.kind=="复习" || bookUpdate!=null){"请确认本次实际完成到哪一题，再保存学习结果"}
+        val sectionCount=cn.yanxu.study.engine.OwnedBooks.sectionCount(task.nodeId)
+        val base=if(bookUpdate==null) saved else saved.commitSection(bookUpdate.sectionIndex,bookUpdate.sectionFinished,sectionCount,bookUpdate.book,bookUpdate.edition,bookUpdate.locator,bookUpdate.nextExercise,bookUpdate.vocabulary,bookUpdate.passage)
+        val stored=base.copy(completedUnits=saved.completedUnits+1)
+        putRecord("book-progress:${task.nodeId}",stored)
+        if(node.subjectId=="english" && bookUpdate!=null)putRecord("book-cursor:english",stored)
+        if(node.id=="english-129") {
+            val learned=s.record<List<String>>("vocabulary-history").orEmpty()
+            putRecord("vocabulary-history",(learned+stored.wordPairs().map{it.first.lowercase()}).distinct())
+        }
+        dao.putTasks(listOf(current.copy(status="等待复习",evidenceWaiver=waiver,note=note)))
+    }
+
+    suspend fun toggleStep(taskId: String,step: Int) = db.withTransaction {
+        require(step in 0..4)
+        val current=dao.tasks().first{it.id==taskId}
+        dao.putTasks(listOf(current.copy(steps=current.steps xor (1 shl step))))
+    }
+
+    suspend fun saveSession(task: LearningTask, id: String, seconds: Long) {
+        require(seconds in 0..86400)
+        dao.putSessions(listOf(LearningSession(id,task.id,LocalDate.now().toString(),seconds,System.currentTimeMillis())))
+    }
+
+    suspend fun attach(taskId: String, uri: Uri, caption: String, correction: Boolean, asCode: Boolean = false) = withContext(Dispatchers.IO) {
+        val id=UUID.randomUUID().toString()
+        val name="$id.${if(asCode)"txt" else "jpg"}"
+        val output=File(evidenceDir,name)
+        try {
+            if(asCode) {
+                context.contentResolver.openInputStream(uri)!!.use { input ->
+                    val bytes=input.readBounded(2*1024*1024+1)
+                    require(bytes.size<=2*1024*1024) { "代码文件不能超过2MB" }; output.writeBytes(bytes)
+                }
+            } else {
+                val bounds=BitmapFactory.Options().apply { inJustDecodeBounds=true }
+                context.contentResolver.openInputStream(uri)!!.use { BitmapFactory.decodeStream(it,null,bounds) }
+                require(bounds.outWidth>0 && bounds.outHeight>0) { "无法读取此图片" }
+                var sample=1
+                while(maxOf(bounds.outWidth,bounds.outHeight)/sample>2400) sample*=2
+                val bitmap=context.contentResolver.openInputStream(uri)!!.use { BitmapFactory.decodeStream(it,null,BitmapFactory.Options().apply { inSampleSize=sample }) } ?: error("图片解码失败")
+                val orientation=context.contentResolver.openInputStream(uri)!!.use { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION,ExifInterface.ORIENTATION_NORMAL) }
+                val matrix=Matrix().apply {
+                    when(orientation) {
+                        ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> setScale(-1f,1f)
+                        ExifInterface.ORIENTATION_ROTATE_180 -> setRotate(180f)
+                        ExifInterface.ORIENTATION_FLIP_VERTICAL -> setScale(1f,-1f)
+                        ExifInterface.ORIENTATION_TRANSPOSE -> { setRotate(90f); postScale(-1f,1f) }
+                        ExifInterface.ORIENTATION_ROTATE_90 -> setRotate(90f)
+                        ExifInterface.ORIENTATION_TRANSVERSE -> { setRotate(-90f); postScale(-1f,1f) }
+                        ExifInterface.ORIENTATION_ROTATE_270 -> setRotate(-90f)
+                    }
+                }
+                val rotated=Bitmap.createBitmap(bitmap,0,0,bitmap.width,bitmap.height,matrix,true)
+                output.outputStream().use { rotated.compress(Bitmap.CompressFormat.JPEG,85,it) }
+                if(rotated!==bitmap) rotated.recycle(); bitmap.recycle()
+            }
+            db.withTransaction {
+                val task=dao.tasks().first { it.id==taskId }
+                dao.putImages(listOf(EvidenceImage(id,taskId,name,System.currentTimeMillis(),caption,correction,mime=if(asCode)"text/plain" else "image/jpeg")))
+                if(task.status !in listOf("已完成","等待复习","需要巩固","已延期")) dao.putTasks(listOf(task.copy(status="已提交证据")))
+            }
+        } catch(e: Exception) { output.delete(); throw e }
+    }
+
+    suspend fun removeImage(image: EvidenceImage) = withContext(Dispatchers.IO) {
+        dao.deleteImage(image.id)
+        if(dao.images().none { it.fileName==image.fileName }) File(evidenceDir,image.fileName).delete()
+    }
+
+    suspend fun addWrong(task: LearningTask, image: EvidenceImage?, type: String, reason: String, solution: String) = db.withTransaction {
+        require(reason.isNotBlank()) { "请记录出错原因" }
+        val due=LocalDate.now().plusDays(1).toString()
+        dao.putWrong(listOf(WrongQuestion(UUID.randomUUID().toString(),task.id,task.nodeId,image?.id,type,reason,solution,due)))
+        if(image!=null) dao.putImages(listOf(image.copy(hasError=true)))
+        dao.putReviews(listOf(ReviewSchedule(task.nodeId,due)))
+    }
+
+    suspend fun moveTask(task: LearningTask, day: LocalDate, start: Int, minutes: Int, title: String, note: String, source: String, allowOver: Boolean=false) = db.withTransaction {
+        val current=dao.tasks().firstOrNull{it.id==task.id} ?: error("任务已调整，请重新打开")
+        require(snapshot().canMove(current)){"已有学习记录，请保留原记录并创建续学任务"}
+        require(TaskLimits.valid(minutes) && start in 0..1439 && start+minutes<=1440 && title.isNotBlank()){ "请输入有效时间、标题和${TaskLimits.MIN}–${TaskLimits.MAX}分钟时长" }
+        val s=snapshot().let { it.copy(assignments=it.assignments.filterNot { a -> a.taskId==task.id }) }
+        require(Planner.freeSlots(s,day).any { start>=it.start && start+minutes<=it.end }) { "时段与课程、任务或不可学习时间冲突" }
+        require(s.tasks.none { it.id!=task.id && it.nodeId==task.nodeId && it.kind==task.kind && it.date==day.toString() }) { "该日已有相同知识点任务" }
+        val others=s.tasks.filter{it.date==day.toString() && it.id!=task.id && it.status!="已延期"}.distinctBy{it.id}.sumOf{it.minutes}
+        val before=s.tasks.filter{it.date==day.toString() && it.status!="已延期"}.distinctBy{it.id}.sumOf{it.minutes}
+        val after=others+minutes
+        val budget=Planner.suggestedMinutes(s,day)
+        if(!allowOver && after>before)require(after<=budget){"$day 全天已有 $others 分钟，再改为 $minutes 分钟会超过额度 $budget。勾选临时超额后才会保存。"}
+        dao.putTasks(listOf(current.copy(date=day.toString(),minutes=minutes,title=title,note=note,customSource=source)))
+        dao.putAssignments(listOf(TaskAssignment(task.id,task.id,day.toString(),start,start+minutes,true)))
+    }
+
+    suspend fun defer(task: LearningTask) = db.withTransaction {
+        val current=dao.tasks().firstOrNull{it.id==task.id} ?: error("任务已调整，请重新打开")
+        require(!current.finished() && current.status!="已延期"){"已完成或已延期的任务不能再次延期"}
+        val due=maxOf(LocalDate.now(),LocalDate.parse(current.date)).plusDays(1)
+        enqueueContinuation(current,due)
+        replanForward(due)
+    }
+
+    suspend fun deleteUnstarted(task: LearningTask) = db.withTransaction {
+        val s=snapshot();val current=s.tasks.first{it.id==task.id}
+        require(current.status=="未开始" && !s.hasWork(current)) { "已有学习记录，请使用延期以保留历史" }
+        // 删除一个预排时段不应顺带免除原来的学习内容：把这块承接的剩余量还给父任务队列。
+        val carried=s.record<Int>("continuation-work:${task.id}")
+        val parent=s.identity(current).parentId.takeIf{it.isNotBlank()}
+        if(carried!=null && carried>0 && parent!=null){
+            s.record<PendingWork>("pending-work:$parent")?.let{work->
+                putRecord("pending-work:$parent",work.copy(remainingMinutes=work.remainingMinutes+carried))
+            }
+            dao.versions().filter{it.id=="continuation-work:${task.id}"}.forEach{dao.deleteVersion(it.id)}
+        }
+        dao.deleteTask(task.id)
+    }
+
+    suspend fun saveNode(node: SyllabusNode) = db.withTransaction {
+        require(node.title.isNotBlank() && node.objective.isNotBlank() && node.exercises.isNotBlank() && node.syllabusYear in 2020..2100)
+        Planner.validateGraph(dao.nodes().filterNot{it.id==node.id}+node)
+        dao.putNodes(listOf(node))
+    }
+
+    suspend fun saveCourse(course: CourseSchedule) = db.withTransaction {
+        val s=snapshot()
+        require(course.dayOfWeek in 1..7 && course.startMinute in 0..1439 && course.endMinute in 1..1440 && course.startMinute<course.endMinute){"请检查课程星期和上下课时间"}
+        require(!s.courseConflict(course)){"与已有学习记录或手动安排的课前后15分钟缓冲冲突，请先调整任务"}
+        dao.putCourses(listOf(course))
+        if(s.profile.onboarded)replanForward(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)))
+    }
+
+    suspend fun importCourseImage(uri: Uri): String = withContext(Dispatchers.IO) {
+        val bytes=context.contentResolver.openInputStream(uri)!!.use { it.readBounded(16*1024*1024+1) }
+        require(bytes.size<=16*1024*1024) { "截图不能超过16MB" }
+        val bounds=BitmapFactory.Options().apply{inJustDecodeBounds=true}
+        BitmapFactory.decodeByteArray(bytes,0,bytes.size,bounds)
+        require(bounds.outWidth>0 && bounds.outHeight>0) { "无法读取截图" }
+        val file=File(evidenceDir,"course-${UUID.randomUUID()}.img")
+        var sample=1
+        while(maxOf(bounds.outWidth,bounds.outHeight)/sample>2400)sample*=2
+        val bitmap=BitmapFactory.decodeByteArray(bytes,0,bytes.size,BitmapFactory.Options().apply{inSampleSize=sample}) ?: error("无法读取截图")
+        file.outputStream().use{bitmap.compress(Bitmap.CompressFormat.JPEG,85,it)};bitmap.recycle();file.name
+    }
+}
+

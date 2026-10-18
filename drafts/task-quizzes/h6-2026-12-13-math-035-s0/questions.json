@@ -1,0 +1,83 @@
+{
+  "taskId": "h6:math-035#0",
+  "assessmentId": "assess-h6-2026-12-13-math-035-s0-v1",
+  "nodeId": "math-035",
+  "questions": [
+    {
+      "id": "h6-2026-12-13-math-035-s0-q1",
+      "prompt": "设 z=f(u,v) 可微，u=u(t)、v=v(t) 均可导，则 dz/dt 等于：",
+      "options": [
+        "f_u+f_v",
+        "f_u u′+f_v v′",
+        "f_u v′+f_v u′",
+        "f_u u′−f_v v′"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "z 通过 u、v 两条路径依赖 t，链式法则要求每条路径分别求导再相加：沿 u 这条路是 f_u 乘 u′，沿 v 这条路是 f_v 乘 v′，故 dz/dt=f_u u′+f_v v′。「f_u+f_v」漏掉了中间变量对 t 的导数 u′、v′，只有在 u′=v′=1 这种特殊情形才碰巧成立。「f_u v′+f_v u′」把两个中间变量的导数配错了对象，u 的变化率应配 f_u，v 的变化率应配 f_v。「f_u u′−f_v v′」把两条路径的和写成了差，链式法则是相加而不是相减。当前知识的作用点：先画依赖图 z←u、v←t，再对每条路径写「外层偏导 × 内层导数」，最后相加。复习定位：第13讲「多元复合与隐函数求导」·「链式法则」小节，对 z=f(u,v)、u=u(t)、v=v(t) 先画依赖图，再把两条路径的乘积并列写出来。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-12-13-math-035-s0-q2",
+      "prompt": "设 z=u²v，u=t²，v=cos t，则 dz/dt 等于：",
+      "options": [
+        "4t³cos t−t⁴sin t",
+        "4t³cos t+t⁴sin t",
+        "2t³cos t−t⁴sin t",
+        "4t³cos t−t³sin t"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "用链式法则：f_u=2uv=2t²cos t，u′=2t，第一条路径给 4t³cos t；f_v=u²=t⁴，v′=−sin t，第二条路径给 −t⁴sin t；相加得 dz/dt=4t³cos t−t⁴sin t。也可先代入得 z=t⁴cos t，按乘积法则求导，结果相同。「4t³cos t+t⁴sin t」把 v′=−sin t 的负号丢了，第二项符号错。「2t³cos t−t⁴sin t」第一条路径漏乘了 f_u 中的因子 2（2uv·u′=2t²cos t·2t=4t³cos t）。「4t³cos t−t³sin t」把 f_v=u²=t⁴ 错写成 t³，指数少了一次。当前知识的作用点：两条路径分别算完再合并，每一项都要把外层偏导与内层导数乘全。复习定位：第13讲「多元复合与隐函数求导」·「链式法则」小节，对 z=u²v、u=t²、v=cos t 分别写出 f_u u′ 与 f_v v′ 两行，再相加并检查每行的指数与符号。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-12-13-math-035-s0-q3",
+      "prompt": "设 z=x²y，其中 y=sin x，则 dz/dx 等于：",
+      "options": [
+        "2x cos x+x²sin x",
+        "2x sin x−x²cos x",
+        "2x sin x+x²cos x",
+        "x²cos x"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "这里 y 也依赖 x，z 最终只是 x 的一元函数，应用全导数公式 dz/dx=f_x+f_y·y′：f_x=2xy=2x sin x，f_y=x²，y′=cos x，故 dz/dx=2x sin x+x²cos x。「2x cos x+x²sin x」把 y=sin x 与 y′=cos x 用反了，第一项应是 2x·y 而不是 2x·y′。「2x sin x−x²cos x」把乘积法则中的加号写成了减号，两条路径是同向相加。「x²cos x」只保留了 y 这一条路径，漏掉 f_x=2x sin x，等于把 y 当成了与 x 无关的常数。当前知识的作用点：一元中间变量对应「全导数」，两项都要有，不能退化成只对一个变量求偏导。复习定位：第13讲「多元复合与隐函数求导」·「链式法则」小节，对 z=x²y、y=sin x 先写 dz/dx=f_x+f_y y′ 的框架，再把 f_x、f_y、y′ 分别填进去。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-12-13-math-035-s0-q4",
+      "prompt": "设 z=u²+v²，u=e^t，v=sin t，则 dz/dt 在 t=0 处的值为：",
+      "options": [
+        "0",
+        "1",
+        "2e",
+        "2"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "dz/dt=2u·u′+2v·v′=2e^t·e^t+2sin t·cos t=2e^{2t}+sin 2t。代入 t=0：2e⁰+sin0=2+0=2。「0」只代入了 sin0 这一项，把指数项 2e^{2t} 整项漏掉。「1」把 2e^{0} 算成了 1，丢了系数 2。「2e」把 e^{2t} 在 t=0 的值当成 e，指数代错（应为 e⁰=1）。当前知识的作用点：先按链式法则求出导函数，再代点；两个中间变量的贡献在 t=0 处分别给出 2 与 0。复习定位：第13讲「多元复合与隐函数求导」·「链式法则」小节，对 z=u²+v²、u=e^t、v=sin t 先写两行乘积，再统一代 t=0，不要边算边代。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-12-13-math-035-s0-q5",
+      "prompt": "关于多元复合函数的链式法则，下列表述正确的有：",
+      "options": [
+        "中间变量不止一个时，要对每条依赖路径分别求导再相加",
+        "∂z/∂x=f_u u_x+f_v v_x，v 不依赖 x 时该项为零",
+        "dz/dt=f_u+f_v，与中间变量对 t 的导数无关",
+        "复合函数求导时只需保留一条最主要的依赖路径"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "「中间变量不止一个时，要对每条依赖路径分别求导再相加」正确：这是链式法则的结构，路径图上有几条从 z 到自变量的通路就写几项。「∂z/∂x=f_u u_x+f_v v_x，v 不依赖 x 时该项为零」正确：v 与 x 无关时 v_x=0，该路径自然消失，公式仍成立。「dz/dt=f_u+f_v，与中间变量对 t 的导数无关」错：外层偏导只描述 z 对中间变量的敏感度，还必须乘上中间变量自身的变化率，否则量纲与数值都不对。「复合函数求导时只需保留一条最主要的依赖路径」错：只要存在依赖就必须计入，漏掉任何一条路径都会少项，例如 z=u²v 中漏掉 v 这条路就丢了 −t⁴sin t。当前知识的作用点：链式法则的本质是「沿所有路径求导后求和」，路径图是写公式的依据。复习定位：第13讲「多元复合与隐函数求导」·「链式法则」小节，对 z=f(u,v)、u=u(x,y)、v=v(x,y) 画依赖图，并在每条边上标出对应的偏导，再按路径求和。",
+      "materials": null
+    }
+  ]
+}

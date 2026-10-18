@@ -1,0 +1,84 @@
+{
+  "taskId": "h6:math-024#0",
+  "assessmentId": "assess-h6-2026-11-30-math-024-s0-v1",
+  "nodeId": "math-024",
+  "questions": [
+    {
+      "id": "h6-2026-11-30-math-024-s0-q1",
+      "prompt": "分部积分公式是：",
+      "options": [
+        "∫u dv=uv+∫v du",
+        "∫u dv=u′v−∫v du",
+        "∫u dv=uv−∫v′du",
+        "∫u dv=uv−∫v du"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "由乘积求导公式 (uv)′=u′v+uv′ 两边积分得 uv=∫v du+∫u dv，把 ∫v du 移到左边即得 ∫u dv=uv−∫v du，负号正是移项产生的。「∫u dv=uv+∫v du」错在移项时没有变号，把减号写成了加号；「∫u dv=u′v−∫v du」把乘积项 uv 写成了 u′v，公式里的乘积项应是 u 与 v 的乘积，而不是 u 的导数乘 v；「∫u dv=uv−∫v′du」把第二个积分写成了 ∫v′du，正确形式应对 v 求微分、对 u 积分，即 ∫v du。当前知识的作用点：公式不是背出来的，而是从 (uv)′ 移项得到的，符号与两个积分的角色都由这一步决定。复习定位：第9讲「分部积分与有理函数积分」·「分部公式」小节，从 (uv)′=u′v+uv′ 出发自己推一遍，再与公式逐项对照。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-30-math-024-s0-q2",
+      "prompt": "不定积分 ∫x e^x dx 等于：",
+      "options": [
+        "(x+1)e^x+C",
+        "x e^x+C",
+        "x e^x−e^x+C",
+        "x²e^x/2+C"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "取 u=x、dv=e^x dx，则 du=dx、v=e^x，代入公式得 ∫x e^x dx=x e^x−∫e^x dx=x e^x−e^x+C；求导回验：(x e^x−e^x)′=e^x+x e^x−e^x=x e^x。「(x+1)e^x+C」求导得 (x+2)e^x，比被积函数多一个 e^x；「x e^x+C」求导得 (x+1)e^x，漏掉了 −e^x 这一项，正是第二次积分 ∫e^x dx 被丢掉的结果；「x²e^x/2+C」求导得 (x²/2+x)e^x，出现了 x² 项，与 x e^x 不符。当前知识的作用点：第二次积分 ∫v du 中 v=e^x、du=dx，结果是 e^x，前面的减号必须保留。复习定位：第9讲「分部积分与有理函数积分」·「分部公式」小节，把 u、dv、v、du 四栏列成表再代公式，最后求导回验。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-30-math-024-s0-q3",
+      "prompt": "不定积分 ∫x cos x dx 等于：",
+      "options": [
+        "x sin x−cos x+C",
+        "x sin x+cos x+C",
+        "−x cos x+sin x+C",
+        "x cos x+sin x+C"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "取 u=x、dv=cos x dx，则 du=dx、v=sin x，代入公式得 x sin x−∫sin x dx=x sin x+cos x+C，最后一步因为 ∫sin x dx=−cos x，负负得正；求导回验：sin x+x cos x−sin x=x cos x。「x sin x−cos x+C」求导得 x cos x+2sin x，多出 2sin x，错在把 ∫sin x dx 写成了 +cos x；「−x cos x+sin x+C」求导得 x sin x，与 x cos x 完全不同，是选错了 v；「x cos x+sin x+C」求导得 2cos x−x sin x，既多出余弦项又变号。当前知识的作用点：v 由 dv 积分得到，第二次积分的符号要与 ∫sin x dx 的结果配合，不能凭印象写。复习定位：第9讲「分部积分与有理函数积分」·「分部公式」小节，先写 v=sin x 与 ∫sin x dx=−cos x 两行，再代公式。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-30-math-024-s0-q4",
+      "prompt": "计算 ∫x² ln x dx 时，按「反、对、幂、三、指」的选 u 顺序，应取：",
+      "options": [
+        "u=ln x，dv=x²dx",
+        "u=x²，dv=ln x dx",
+        "u=x²ln x，dv=dx",
+        "u=1，dv=x²ln x dx"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "被积式是对数函数与幂函数的乘积，按「反、对、幂、三、指」的顺序，对数函数排在幂函数之前，应取 u=ln x、dv=x²dx；于是 du=dx/x、v=x³/3，积分化为 x³ln x/3−(1/3)∫x²dx=x³ln x/3−x³/9+C，求导回验得 x²ln x。「u=x²，dv=ln x dx」把顺序取反，ln x 的原函数不易直接写出，反而把简单因子放进了 dv；「u=x²ln x，dv=dx」把整个被积函数当作 u，剩下的 ∫v du 只会更复杂；「u=1，dv=x²ln x dx」等于没有分部，原积分原样留在右边。当前知识的作用点：选 u 的标准是「求导后变简单、且 dv 容易积分」，对数函数求导后化为 1/x，正好满足。复习定位：第9讲「分部积分与有理函数积分」·「分部公式」小节，对 ∫x²ln x dx 与 ∫x³e^x dx 各写一次选 u 的理由。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-30-math-024-s0-q5",
+      "prompt": "关于分部积分，下列表述正确的有：",
+      "options": [
+        "使用公式前要先选定 u 与 dv，且 dv 必须容易求出 v",
+        "对 ∫x²e^x dx 可连续两次分部，每次把 x 的幂次降低一次",
+        "u 取求导后变简单的因子（如 ln x）通常更易算",
+        "公式中的 uv 项符号可正可负，可按需要随意改动"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "「使用公式前要先选定 u 与 dv，且 dv 必须容易求出 v」正确：分部积分把 ∫u dv 换成 uv−∫v du，若 v 求不出来，换完仍然无法积分。「对 ∫x²e^x dx 可连续两次分部，每次把 x 的幂次降低一次」正确：第一次取 u=x² 后 ∫v du 中只剩 x 的一次项，再分部一次即化为 ∫e^x dx。「u 取求导后变简单的因子（如 ln x）通常更易算」正确：ln x 求导得 1/x，把对数化为幂函数的倒数，积分难度下降。「公式中的 uv 项符号可正可负，可按需要随意改动」错：uv 前的符号固定为正，负号只出现在 −∫v du 上，来自 (uv)′ 的移项，不能随意调整。当前知识的作用点：分部公式的三处符号与 u、dv 的选择是绑定的，改动任何一处都会破坏等式。复习定位：第9讲「分部积分与有理函数积分」·「分部公式」小节，对 ∫x²e^x dx 连做两次分部，把每一步的 u、dv 与符号写全。",
+      "materials": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yanxu.local/schemas/plan-v1.json",
+  "title": "YanXu offline plan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "tasks"],
+  "properties": {
+    "format": { "const": "yanxu-plan" },
+    "version": { "const": 1 },
+    "tasks": {
+      "type": "array", "minItems": 1, "maxItems": 1000,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "nodeId", "date", "title", "minutes", "startMinute", "difficulty", "source"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9:_-]{1,120}$" },
+          "nodeId": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "format": "date" },
+          "title": { "type": "string", "minLength": 1 },
+          "minutes": { "type": "integer", "minimum": 5, "maximum": 60 },
+          "startMinute": { "type": "integer", "minimum": 0, "maximum": 1425 },
+          "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "source": { "type": "string" }
+        }
+      }
+    }
+  }
+}

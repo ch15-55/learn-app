@@ -1,0 +1,45 @@
+{
+  "name": "YanXu",
+  "version": "1.7.9",
+  "versionCode": 18,
+  "builtAt": "2026-10-18T20:51:05+08:00",
+  "apk": "YanXu.apk",
+  "legacyAlias": "YanXu-debug.apk",
+  "buildType": "release",
+  "debuggable": false,
+  "bytes": 16955101,
+  "sha256": "f0f681566b3fc276cc57a7ef39d1a02a14a4160fa6353e81554975682df0e6d8",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "signing": {
+    "alias": "androiddebugkey",
+    "v1": false,
+    "v2": true,
+    "v3": true,
+    "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
+  },
+  "tests": {
+    "unit": 190,
+    "unitFailed": 0,
+    "unitSkipped": 0,
+    "unitXmlAt": "2026-10-18T12:27:58Z",
+    "unitNote": "190 tests include FoundationHorizonTest 27. XML directory F:/yanxu-build/743691007/app/test-results/testDebugUnitTest.",
+    "android": "Horizon178DeviceTest 1 passed, 0 failed",
+    "androidXmlAt": "2026-10-18T12:47:21Z",
+    "androidNote": "Debug instrumentation on emulator yanxu-test(AVD) - 13. Not this release APK. Historical UI regressions were not re-run.",
+    "upgradeStages": 0,
+    "rebootStages": 0
+  },
+  "lint": {
+    "vital": "lintVitalRelease passed inside assembleRelease",
+    "lintDebug": "not run this version"
+  },
+  "sameCertificateAs160": true,
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+  "emulator": "yanxu-test(AVD) - 13, debug instrumentation only",
+  "offline": true,
+  "oppoPhysicalDeviceTested": false,
+  "android16RuntimeTested": false,
+  "packageValidation": false,
+  "notes": "1.7.9 round-one target 2027-03-31. Release APK was not installed on the emulator or a phone. package_validation.py was not run. Prior 1.7.8 APK hash remains in dist/validation/1.7.8."
+}

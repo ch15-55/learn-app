@@ -1,0 +1,123 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "r6:2026-10-18:english-134:理解",
+  "assessmentId": "assess-r6-2026-10-18-english-134-v1",
+  "nodeId": "english-134",
+  "revision": 1,
+  "scope": {
+    "fingerprint": "20ee36860a6c",
+    "scopeVersion": "v1",
+    "taskDate": "2026-10-18",
+    "taskMinutes": 30,
+    "taskKind": "理解",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析",
+    "volume": "英语一历年真题解析（2026年12月初试适用版）",
+    "editionNote": "任务文本记载「2026年12月初试适用版」；封面出版标注、适用考试年与目标考试年分别记录，不凭书名推断",
+    "chapter": "阅读理解 · 从所购真题册第一套的第1篇开始，之后沿书签继续 → 短篇阅读与定位",
+    "section": "沿上次书签精读4句（先找主干，再对照精读解析）；本篇阅读题从第1题继续，只做1道并回原文画证据",
+    "exercisesScope": "本篇阅读题从第1题起只做1道；本篇已做完就重看一道旧错题",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未提供真题册具体年份、套次与篇号，不编页码/题号；书签起点记为「第一套第1篇」"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "读完后能用一句话概括短文主旨" },
+    { "id": "G2", "text": "能根据题干关键词及其同义表达回文定位证据句" },
+    { "id": "G3", "text": "能判断某段落相对于全文的功能" },
+    { "id": "G4", "text": "能基于文中信息做一步合理推断" }
+  ],
+  "questions": [
+    {
+      "id": "r6-2026-10-18-english-134-q1",
+      "type": "单选",
+      "mode": "主旨",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据（词表旧词亦无记录）；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-18-english-134-q2",
+      "type": "单选",
+      "mode": "细节定位",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-18-english-134-q3",
+      "type": "单选",
+      "mode": "段落功能",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-18-english-134-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-18-english-134-q5",
+      "type": "多选",
+      "mode": "细节定位",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 5.5,
+  "sharedMaterial": {
+    "sharedTextId": "passage-ash-street-corners",
+    "sourceType": "自编短文",
+    "groupRelation": "五题共用同一篇短文；每题的 materials.sharedText 字段内嵌全文，sharedTextId 标明组关系；接入方必须保证五题展示时文本可见且为同一版本",
+    "appReadiness": "当前运行协议没有共享材料字段，本稿 questions.json 以每题内嵌全文的方式保证可见；未实现组关系渲染前，不得宣称本阅读小测已在App可用",
+    "text": "Ten years ago, the central library on Ash Street was the busiest building in the neighborhood, and its reading room was full by nine every morning. Today the building itself is quieter than ever, yet the library system has never reached more readers. The change did not come from a sudden drop in interest in books. It came from a decision to move part of the collection out of the building and into smaller reading corners attached to subway stations, hospitals and community centers.\n\nThe first of these corners opened in a subway station in 2019. Each corner holds about two hundred books, chosen to match the people who pass through every day: novels for commuters, picture books for children waiting at the hospital, and manuals for workers on night shifts. A librarian visits each corner twice a week to replace borrowed items and repair damaged ones. Because no staff member stays on site, readers borrow and return books by scanning a card, and they may keep each book for up to two weeks. The system records what is taken and when. Three years of records show that short books disappear fastest and that nearly forty percent of borrowers come back within a month — a rate the central library had never achieved."
+  },
+  "source": {
+    "type": "自编短文+自编题目",
+    "basis": "当日任务未提供黄皮书真题册第一套第1篇原文；依据节点 english-134 的 objective/exercises/pitfalls 与「短篇阅读与定位」范围自编短文并命题。该短文不是用户当天读过的纸书原文，不得作为真题或黄皮书原题使用",
+    "missingInputs": [
+      "黄皮书英语一真题册第一套第1篇原文（无文本则无法围绕当日真实阅读材料命题）",
+      "当前书签位置与实际精读的4句",
+      "个人词表（如有），用于按词表语境义命题"
+    ],
+    "materials": "见 sharedMaterial"
+  },
+  "independentReview": {
+    "method": "逐题回文核对：每题在短文中标出依据句；确认题干关键词与原文的同义转换关系；多选逐项独立判定；核对数字（two hundred / forty percent / twice a week）与否定句（no staff member stays on site）",
+    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选2项，与答案数一致；五题共用同一文本且组关系明确；答案均可从文本及一步合理推理得出",
+    "unverifiedFacts": [
+      "真题册年份、套次、篇号与书签位置未核实，manifest 留空",
+      "个人词表内容未提供，本稿未按词表命题"
+    ]
+  },
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用；若后续提供真题原文，应据原文重命题并升 revision",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-041#0",
+  "assessmentId": "assess-h6-2026-12-19-math-041-s0-v1",
+  "nodeId": "math-041",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第18讲「第一类曲线积分与曲面积分」中「弧长元」小节，题稿只测三种弧长元形式、由弧长元化定积分与方向无关性，不测面积元、曲面参数化与第一类曲面积分（同小节后续小步内容）。",
+  "scope": {
+    "fingerprint": "69f9295fbe62",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-19",
+    "taskMinutes": 90,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》",
+    "volume": "高等数学分册",
+    "editionNote": "2026年12月初试适用版（2027考研）；封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "高等数学 · 重积分与场积分 → 第18讲",
+    "section": "第18讲「第一类曲线积分与曲面积分」中「弧长元」的本小节讲解与例题",
+    "exercisesScope": "第18讲配套练习·本小节基础例题/配套习题，从第1题起只做12道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "写出参数方程、直角坐标、极坐标三种形式的弧长元 ds" },
+    { "id": "G2", "text": "用弧长元把第一类曲线积分化为定积分并算出积分值" },
+    { "id": "G3", "text": "明确 ds ≥ 0、第一类曲线积分与曲线方向无关，定积分上下限由小到大" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-19-math-041-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-19-math-041-s0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-19-math-041-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-19-math-041-s0-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G2", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-19-math-041-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第18讲「第一类曲线积分与曲面积分」→「弧长元」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 3，math + decimal.Decimal 高精度；定积分用中点法则 40 万段与解析式交叉核对）：q1 在 t=1 处 ds=√(1+1)=1.41421356237 与选项式一致；q2 用 ∫ds=2π·2=4π，4·4π=8π=25.132741228718344（Decimal 与 math.pi 各算一次）；q3 在 θ=π/3 处 √(2+2cosθ)=1.7320508075688772，与 2cos(π/6)=1.7320508075688774 一致；q4 数值积分得正向 1.4546989716613172、反向 −1.4546989716612813，确认方向不改变数值只改变定积分符号，另算 ds 漏平方的版本得 1.2847981958810832，与正确答案不同。",
+    "result": "5 题答案与解析复核一致：q1→[2]、q2→[1]、q3→[3]、q4→[0]、q5→[0,2,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选正确项覆盖 2、1、3、0 四个位置；五题均落在「弧长元」小节范围内。",
+    "unverifiedFacts": [
+      "张宇分册第18讲「弧长元」小节的页码与例题编号未核实，manifest 留空",
+      "配套练习共需做 12 道，具体题号以用户所购版本为准，未预写题号"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

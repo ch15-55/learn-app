@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:linear#keep#2027-W24",
+  "assessmentId": "assess-h6-2027-06-16-linear-keep-w24-v1",
+  "nodeId": "math-049",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿。二轮巩固只回看「行列式」已学范围，本稿按角度档位第 3 档（典型错误辨析）分工，只辨析副对角线符号、「零多即三角」误判、拆项范围、两次互换的符号记账；不测定义项数（W20 稿）、展开前提（W21 稿）、化三角数值流程（W25 稿）、计算路径选择（W27 稿）。",
+  "scope": {
+    "fingerprint": "1acc8ef14bce",
+    "scopeVersion": "v1",
+    "taskDate": "2027-06-16",
+    "taskMinutes": 30,
+    "taskKind": "二轮巩固",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·线性代数分册》",
+    "volume": "线性代数",
+    "editionNote": "按用户所购分册目录定位，版本与适用考试年以用户确认记录为准",
+    "chapter": "线性代数 → 行列式",
+    "section": "「行列式」小节中「副对角线行列式」「拆项性质」「三角形行列式」「互换两行」的本小节讲解与例题（二轮巩固只回看已学范围）",
+    "exercisesScope": "本小节基础例题与配套习题（二轮巩固：复看薄弱点与已有错题，不新增题量）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "掌握副对角线（反对角）行列式的符号规律：值 = (−1)^(n(n−1)/2) 乘副对角元之积" },
+    { "id": "G2", "text": "明确拆项性质的适用范围：只有该行为两组数之和、其余行不变时才能拆" },
+    { "id": "G3", "text": "分清「零元素多」与「三角行列式」：只有主对角一侧全零才能直接取对角元之积" },
+    { "id": "G4", "text": "会按互换次数记账符号：每交换一次两行变一次号，两次互换值复原" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-06-16-linear-keep-w24-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：档案 startDate=2026-10-18，mastery=0、attempts=0、sessions 与错题全空；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故无已学证据可援引。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-06-16-linear-keep-w24-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-06-16-linear-keep-w24-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-06-16-linear-keep-w24-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-06-16-linear-keep-w24-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 的二轮巩固范围（线性代数 · 行列式已学内容）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "用 Python + fractions.Fraction 独立复算：q1 对 [[0,0,3],[0,2,0],[1,0,0]] 精确求值得 −6，并按第一行单项展开复核 3·(+1)·(−2) = −6；q3 对 [[1,0,2],[0,3,0],[4,0,5]] 按第一行展开得 15 − 24 = −9；q4 记两次对换符号 (−1)² = +1；q5 用 2×2 反例 [[0,1],[1,0]]（|A| = −1）验证「对角元含零则行列式为零」不成立，并核对 n=2、3、4 的 (−1)^(n(n−1)/2) 依次为 −1、−1、+1。",
+    "result": "q1 = −6、q3 = −9（Fraction 精确复算，与手算一致）；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题全部落在「行列式」已学范围",
+    "unverifiedFacts": [
+      "张宇线性代数分册中「副对角线行列式」「拆项性质」的页码与例题编号未核实，manifest 留空",
+      "纸书对「反对角行列式」使用「副对角线」还是「次对角线」称呼，以用户所购版本为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

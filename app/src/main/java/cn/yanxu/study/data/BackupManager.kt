@@ -1,0 +1,344 @@
+package cn.yanxu.study.data
+
+import android.net.Uri
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.room.withTransaction
+import cn.yanxu.study.ui.settings
+import kotlinx.coroutines.flow.first
+import cn.yanxu.study.engine.*
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
+import java.io.File
+import java.security.MessageDigest
+import java.time.LocalDate
+import java.util.UUID
+import java.util.zip.*
+
+data class RestorePreview(val staging: File, val bundle: BackupBundle, val safetyNote: String = "", val omittedAttachments: List<String> = emptyList())
+data class ImportedPlan(val tasks: List<LearningTask>, val assignments: List<TaskAssignment>, val replacedIds:List<String> = emptyList(), val fingerprint:String="")
+data class StoredIdentity(val taskId: String, val identity: TaskIdentity)
+data class PlanUndo(val importedIds: List<String>, val tasks: List<LearningTask>, val assignments: List<TaskAssignment>, val identities: List<StoredIdentity>? = null, val confirmed: List<ConfirmedDay>? = null, val schema: Int = 0)
+class UndoBudgetException(val date: String, val minutes: Int, val budget: Int): IllegalArgumentException("$date 撤销后是 $minutes 分钟，当前每日额度是 $budget 分钟。确认后才会恢复，不会悄悄加量或截断。")
+
+fun backupEntryAllowed(name: String)=name=="data.json" || name=="checksums.json" || name=="preferences.json" || name=="safety-incomplete.json" || Regex("evidence/[A-Za-z0-9_.-]{1,100}").matches(name)
+
+/** 空表示可以接受。非法字符、重复 ID 和时间冲突分开说明。 */
+fun planTaskIdError(id: String, taken: Boolean): String? = when {
+    !Regex("[A-Za-z0-9:_#-]{1,120}").matches(id) -> "任务ID含有非法字符"
+    taken -> "任务ID冲突"
+    else -> null
+}
+
+private val planKinds = setOf("基础", "二轮", "二轮巩固", "巩固", "复习", "自定义")
+private val planRounds = setOf("基础", "二轮", "二轮巩固", "复习", "巩固")
+
+/** 版本 1 没有类型字段，仍按当时的自定义语义导入。版本 2 使用 kind，并要求它和材料轮次一致。不从正文猜测完成状态。 */
+fun planTaskKind(protocol: Int, kind: String?, source: String): String = when (protocol) {
+    1 -> "自定义"
+    2 -> {
+        require(!kind.isNullOrBlank() && kind in planKinds) { "任务类型无法识别" }
+        val round = cn.yanxu.study.engine.FoundationHorizon.sourceField(source, "轮次")
+        require(round !in planRounds || round == kind) { "任务类型与材料轮次不一致" }
+        kind
+    }
+    else -> throw IllegalArgumentException("计划格式或版本错误")
+}
+
+class BackupManager(private val repo: Repository) {
+    private val maxBytes=512L*1024*1024
+    private fun fingerprint(s:StudySnapshot)=digest(repo.gson.toJson(s).toByteArray())
+    private fun digest(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+
+    suspend fun export(uri: Uri,recordExport:Boolean=true) {
+        val s=repo.snapshot()
+        val bundle=BackupBundle(exportedAt=System.currentTimeMillis(),data=s)
+        val hashes=JsonObject()
+        val files=(s.images.map{it.fileName}+s.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct().map{name->
+            require(File(name).name==name){"无效附件路径"}
+            File(repo.evidenceDir,name).also{require(it.isFile){"附件丢失：$name"};require(it.length()<=32L*1024*1024){"单个附件超过32MB，请压缩后备份"}}
+        }
+        val data=repo.gson.toJson(bundle).toByteArray(Charsets.UTF_8)
+        val preferences=repo.exportPreferences().toByteArray(Charsets.UTF_8)
+        require(data.size<=32L*1024*1024 && preferences.size<=32L*1024*1024 && data.size+preferences.size+files.sumOf{it.length()}+2L*1024*1024<=maxBytes && files.size<=19999){"备份超过恢复容量限制，请先清理附件"}
+        repo.context.contentResolver.openOutputStream(uri,"wt")!!.use { stream -> ZipOutputStream(stream).use { zip ->
+            var written=0L
+            fun put(name: String, bytes: ByteArray) { written+=bytes.size;require(bytes.size<=32L*1024*1024 && written<=maxBytes){"备份超过恢复容量限制"};hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
+            put("data.json",data)
+            put("preferences.json",preferences)
+            files.forEach{put("evidence/${it.name}",it.readBytes())}
+            val manifest=hashes.toString().toByteArray();require(written+manifest.size<=maxBytes && manifest.size<=32L*1024*1024){"备份超过恢复容量限制"};zip.putNextEntry(ZipEntry("checksums.json")); zip.write(manifest); zip.closeEntry()
+        } }
+        if(recordExport)repo.putRecord("last-external-backup",System.currentTimeMillis())
+    }
+
+    fun discard(preview: RestorePreview) { preview.staging.deleteRecursively() }
+
+    /** 只认应用自己 files 目录里的 before-restore 压缩包。外部文件即使同名也不走旧格式。 */
+    internal fun internalBeforeRestore(uri: Uri): Boolean {
+        if(uri.scheme!="file")return false
+        val file=uri.path?.let{File(it)} ?: return false
+        val parent=file.parentFile ?: return false
+        return parent.canonicalPath==repo.context.filesDir.canonicalPath && file.name.startsWith("before-restore-") && file.name.endsWith(".zip")
+    }
+
+    fun preview(uri: Uri): RestorePreview {
+        val trustedLegacy=internalBeforeRestore(uri)
+        val stage=File(repo.context.cacheDir,"restore-${UUID.randomUUID()}").apply { mkdirs() }
+        try {
+            val seen=mutableSetOf<String>(); var total=0L
+            repo.context.contentResolver.openInputStream(uri)!!.use { input -> ZipInputStream(input).use { zip ->
+                while(true) {
+                    val entry=zip.nextEntry ?: break
+                    require(!entry.isDirectory && seen.add(entry.name) && seen.size<=20002) { "备份包含重复条目或过多文件" }
+                    if(entry.name=="incomplete.json")require(trustedLegacy){"备份包含不安全路径"}
+                    else require(backupEntryAllowed(entry.name)) { "备份包含不安全路径" }
+                    val dest=File(stage,entry.name)
+                    require(dest.canonicalPath.startsWith(stage.canonicalPath+File.separator))
+                    dest.parentFile!!.mkdirs()
+                    dest.outputStream().use { out ->
+                        val buffer=ByteArray(16384); var entryBytes=0L
+                        while(true) { val n=zip.read(buffer); if(n<0)break; total+=n; entryBytes+=n
+                            require(total<=maxBytes && entryBytes<=32L*1024*1024) { "备份体积超出限制" }; out.write(buffer,0,n) }
+                    }
+                    zip.closeEntry()
+                }
+            } }
+            val checksumFile=File(stage,"checksums.json")
+            if(checksumFile.isFile){
+                val sums=JsonParser.parseString(checksumFile.readText()).asJsonObject
+                require(sums.keySet()==seen.minus("checksums.json")) { "备份校验清单不完整" }
+                sums.entrySet().forEach { (name,hash) -> require(digest(File(stage,name).readBytes())==hash.asString) { "备份损坏：$name" } }
+            } else require(trustedLegacy){"备份校验清单不完整"}
+            val bundle=repo.gson.fromJson(File(stage,"data.json").readText(),BackupBundle::class.java)
+            require(bundle.format=="yanxu-backup" && bundle.version==1) { "不兼容的备份版本" }
+            validate(bundle.data)
+            File(stage,"preferences.json").takeIf{it.exists()}?.let{repo.validatePreferences(it.readText())}
+            val markerFile=File(stage,"safety-incomplete.json")
+            val legacyMarker=File(stage,"incomplete.json")
+            val listed=when{
+                markerFile.isFile -> {
+                    val marker=JsonParser.parseString(markerFile.readText()).asJsonObject
+                    require(marker.get("format")?.asString=="yanxu-safety-incomplete"){"缺损副本标记无法读取"}
+                    marker.getAsJsonArray("missing")?.map{it.asString}.orEmpty().filter{File(it).name==it}
+                }
+                trustedLegacy && legacyMarker.isFile -> {
+                    val marker=JsonParser.parseString(legacyMarker.readText()).asJsonObject
+                    marker.getAsJsonArray("missing")?.map{it.asString}.orEmpty().filter{File(it).name==it}
+                }
+                else -> emptyList()
+            }
+            val omitted=(bundle.data.images.map{it.fileName}+bundle.data.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct().filter{name->name in listed && !File(stage,"evidence/$name").isFile}
+            bundle.data.images.forEach { if(it.fileName !in omitted) require(File(stage,"evidence/${it.fileName}").isFile) { "备份缺少附件" } }
+            bundle.data.courses.filter{it.attachment.isNotBlank() && it.attachment !in omitted}.forEach{require(File(stage,"evidence/${it.attachment}").isFile) { "备份缺少课表截图" }}
+            val detached=bundle.data.wrong.count{w->bundle.data.images.any{it.id==w.evidenceId && it.fileName in omitted}}
+            val note=buildString{
+                if(!checksumFile.isFile)append("这是升级前保存在应用内部的安全副本，原文件会保留。它没有新版校验清单，只读取应用自己目录里的 before-restore 压缩包。")
+                if(omitted.isNotEmpty()){
+                    if(isNotEmpty())append(" ")
+                    append("这是缺损的恢复前副本，缺少附件：${omitted.joinToString("、")}。可以恢复其余学习记录；缺少的附件不会被编造。")
+                    if(detached>0)append("有 $detached 道错题指向缺失图片，恢复时保留错题正文和作答历史，并解除图片关联。")
+                }
+            }
+            return RestorePreview(stage,bundle,note,omitted)
+        } catch(e: Exception) { stage.deleteRecursively(); throw IllegalArgumentException("无法恢复：${e.message}",e) }
+    }
+
+    internal fun validate(s: StudySnapshot) = BackupRules.validate(s)
+
+    /** 完整安全副本与外部备份同一格式，可被恢复入口直接读取。缺损副本单独标记，并写明缺哪些附件。 */
+    private suspend fun exportSafety(file: File) {
+        val s=repo.snapshot()
+        val bundle=BackupBundle(exportedAt=System.currentTimeMillis(),data=s)
+        val data=repo.gson.toJson(bundle).toByteArray(Charsets.UTF_8)
+        val preferences=repo.exportPreferences().toByteArray(Charsets.UTF_8)
+        val names=(s.images.map{it.fileName}+s.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
+        val readable=names.mapNotNull{name->File(repo.evidenceDir,name).takeIf{it.isFile && File(name).name==name}}
+        val missing=names.filter{name->readable.none{it.name==name}}
+        file.outputStream().use { out-> ZipOutputStream(out).use { zip->
+            val hashes=com.google.gson.JsonObject()
+            fun put(name:String,bytes:ByteArray){ hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name));zip.write(bytes);zip.closeEntry() }
+            put("data.json",data)
+            put("preferences.json",preferences)
+            readable.forEach{put("evidence/${it.name}",it.readBytes())}
+            if(missing.isNotEmpty()){
+                val marker=com.google.gson.JsonObject().apply{
+                    addProperty("format","yanxu-safety-incomplete")
+                    addProperty("complete",false)
+                    add("missing",com.google.gson.JsonArray().apply{missing.forEach{add(it)}})
+                }.toString().toByteArray()
+                put("safety-incomplete.json",marker)
+            }
+            val manifest=hashes.toString().toByteArray()
+            zip.putNextEntry(ZipEntry("checksums.json"));zip.write(manifest);zip.closeEntry()
+        } }
+    }
+
+    /** 恢复偏好后同步真实后台调度：提醒开关/小时与顺延任务都必须按最终偏好重建。 */
+    private suspend fun resyncSchedules() {
+        val prefs=repo.context.settings.data.first()
+        val enabled=prefs[booleanPreferencesKey("reminders")] ?: false
+        val hour=prefs[intPreferencesKey("reminderHour")] ?: 19
+        cn.yanxu.study.ui.ReminderWorker.schedule(repo.context,enabled,hour)
+        cn.yanxu.study.ui.TaskRolloverWorker.schedule(repo.context,cn.yanxu.study.ui.TaskRolloverWorker.enabled(repo.context))
+    }
+
+    suspend fun restore(preview: RestorePreview) {
+        // Keep a local safety backup before replacing any existing records.
+        val safety=File(repo.context.filesDir,"before-restore-${System.currentTimeMillis()}.zip")
+        exportSafety(safety)
+        val created=mutableListOf<File>()
+        val oldPreferences=repo.exportPreferences()
+        var committed=false
+        try {
+            val omitted=preview.omittedAttachments.toSet()
+            val files=(preview.bundle.data.images.map{it.fileName}+preview.bundle.data.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct().filter{it !in omitted}
+            val renamed=files.associateWith { "${UUID.randomUUID()}.${it.substringAfterLast('.',"jpg")}" }
+            renamed.forEach { (old,new) -> File(repo.evidenceDir,new).also { created+=it; File(preview.staging,"evidence/$old").copyTo(it) } }
+            val s=preview.bundle.data.let { raw->
+                val images=raw.images.filter{img->img.fileName !in omitted}.map { img->img.copy(fileName=renamed.getValue(img.fileName)) }
+                val imageIds=images.map{it.id}.toSet()
+                raw.copy(
+                    images=images,
+                    courses=raw.courses.map{c->when{c.attachment.isBlank()->c;c.attachment in omitted->c.copy(attachment="");else->c.copy(attachment=renamed.getValue(c.attachment))}},
+                    wrong=raw.wrong.map{w->if(w.evidenceId!=null && w.evidenceId !in imageIds)w.copy(evidenceId=null) else w}
+                )
+            }
+            File(preview.staging,"preferences.json").takeIf{it.exists()}?.let{repo.restorePreferences(it.readText())}
+            repo.db.withTransaction {
+                val d=repo.dao
+                d.clearVersions(); d.clearTasks(); d.clearNodes(); d.clearSubjects(); d.clearCourses(); d.clearAvailability(); d.clearReflections(); d.clearExams(); d.clearProfiles(); d.clearGoals()
+                d.put(s.profile); d.put(s.goal); d.putSubjects(s.subjects); d.putNodes(s.nodes); d.putTasks(s.tasks); d.putAssignments(s.assignments)
+                d.putSessions(s.sessions); d.putImages(s.images); d.putAttempts(s.attempts); d.putWrong(s.wrong); d.putReviews(s.reviews); d.putMastery(s.mastery)
+                d.putCourses(s.courses); d.putAvailability(s.availability); d.putReflections(s.reflections); d.putExams(s.exams); d.putVersions(s.versions)
+                repo.initialize(includePersonalSchedule=false)
+            }
+            committed=true
+            resyncSchedules()
+            val referenced=(s.images.map{it.fileName}+s.courses.map{it.attachment}).toSet()
+            repo.evidenceDir.listFiles()?.filter{it.isFile && it.name !in referenced}?.forEach{it.delete()}
+            repo.context.filesDir.listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.drop(3)?.forEach{it.delete()}
+            discard(preview)
+        } catch(e: Exception) {
+            if(!committed){created.forEach{it.delete()};repo.restorePreferences(oldPreferences);resyncSchedules()}
+            throw e
+        }
+    }
+
+    suspend fun exportProgress(uri: Uri) {
+        val s=repo.snapshot()
+        val root=JsonObject().apply {
+            addProperty("format","yanxu-progress"); addProperty("version",1)
+            add("data",repo.gson.toJsonTree(s.copy(images=emptyList(),profiles=listOf(s.profile.copy(name="")),versions=s.versions.map{it.copy(undoJson="")})))
+            add("planTemplate",JsonObject().apply { addProperty("format","yanxu-plan"); addProperty("version",2); add("tasks",cn.yanxu.study.engine.FoundationHorizon.exportPlanTasks(s)) })
+        }
+        repo.context.contentResolver.openOutputStream(uri,"wt")!!.writer(Charsets.UTF_8).use { it.write(repo.gson.toJson(root)) }
+    }
+
+    suspend fun previewPlan(uri: Uri, acceptOverBudget: Boolean=false): ImportedPlan {
+        val text=repo.context.contentResolver.openInputStream(uri)!!.use { input -> val b=input.readBounded(2*1024*1024+1); require(b.size<=2*1024*1024); b.toString(Charsets.UTF_8) }
+        val root=JsonParser.parseString(text).asJsonObject
+        require(root.keySet()==setOf("format","version","tasks") && root["format"].isJsonPrimitive && root["format"].asJsonPrimitive.isString && root["format"].asString=="yanxu-plan" && root["version"].isJsonPrimitive && root["version"].asJsonPrimitive.isNumber) { "计划格式或版本错误" }
+        val protocol=when(root["version"].asBigDecimal.stripTrailingZeros().compareTo(java.math.BigDecimal.ONE)){
+            0->1
+            else->if(root["version"].asBigDecimal.stripTrailingZeros().compareTo(java.math.BigDecimal.valueOf(2))==0)2 else 0
+        }
+        require(protocol==1 || protocol==2) { "计划格式或版本错误" }
+        val s=repo.snapshot(); val tasks=mutableListOf<LearningTask>(); val slots=mutableListOf<TaskAssignment>()
+        val from=LocalDate.now(); val last=LocalDate.parse(s.goal.examDate).plusDays(180)
+        val newRecords=s.mastery.filter{it.state in 2..4}.map{it.nodeId}.toMutableSet()
+        val existing=s.tasks.filterNot { canReplace(it,s,from) }
+        val base=s.copy(tasks=existing,assignments=s.assignments.filter { a->existing.any{it.id==a.taskId} })
+        val entries=root.getAsJsonArray("tasks").toList().sortedBy { it.asJsonObject["date"].asString }
+        require(entries.size in 1..1000)
+        entries.forEach { entry ->
+            val o=entry.asJsonObject
+            val required=if(protocol==1)setOf("id","nodeId","date","title","minutes","startMinute","difficulty","source") else setOf("id","nodeId","date","title","minutes","startMinute","difficulty","source","kind")
+            require(o.keySet()==required) { "任务字段不符合 schema" }
+            listOf("id","nodeId","date","title","source").forEach { key->require(o[key].isJsonPrimitive && o[key].asJsonPrimitive.isString) { "$key 必须为字符串" } }
+            if(protocol==2)require(o["kind"].isJsonPrimitive && o["kind"].asJsonPrimitive.isString) { "kind 必须为字符串" }
+            listOf("minutes","startMinute","difficulty").forEach { key -> require(o[key].asJsonPrimitive.isNumber && o[key].asBigDecimal.stripTrailingZeros().scale()<=0) }
+            val id=o["id"].asString; val node=s.nodes.firstOrNull { it.id==o["nodeId"].asString } ?: error("知识点引用不存在")
+            val date=LocalDate.parse(o["date"].asString); val length=o["minutes"].asInt; val start=o["startMinute"].asInt
+            planTaskIdError(id, existing.any{it.id==id} || tasks.any{it.id==id})?.let { error(it) }
+            require(!date.isBefore(from) && !date.isAfter(last) && TaskLimits.valid(length) && o["difficulty"].asInt in 1..3 && o["title"].asString.isNotBlank())
+            require(node.prerequisites.split(',').filter{it.isNotBlank()}.all { p -> p in newRecords || tasks.any{it.nodeId==p && it.date<date.toString()} }) { "前置知识未安排" }
+            val combined=base.copy(assignments=base.assignments+slots,tasks=base.tasks+tasks)
+            require(Planner.freeSlots(combined,date).any { start>=it.start && start+length<=it.end }) { "时间冲突或超出可学习时段" }
+            val prior=(base.tasks+tasks).filter{it.date==date.toString()}
+            val dayTotal=prior.dayTotalMinutes(date.toString())+length
+            val done=prior.filter{it.status in setOf("已完成","等待复习")}.distinctBy{it.id}.sumOf{it.minutes}
+            val open=prior.occupiedMinutes(date.toString())
+            val budget=Planner.suggestedMinutes(s,date)
+            val remain=(budget-(dayTotal-length)).coerceAtLeast(0)
+            if(!acceptOverBudget)require(dayTotal<=budget) { "$date 全天已有 ${dayTotal-length} 分钟（已完成 $done，未完成 $open），再加 $length 分钟是 $dayTotal，额度 $budget，剩余可加 $remain。不会静默加量。" }
+            val kind=planTaskKind(protocol, if(protocol==2)o["kind"].asString else null, o["source"].asString)
+            require((base.tasks+tasks).none{it.date==date.toString() && it.nodeId==node.id && it.kind=="自定义"})
+            tasks+=LearningTask(id,node.id,date.toString(),o["title"].asString,length,kind,difficulty=o["difficulty"].asInt,customSource=o["source"].asString)
+            slots+=TaskAssignment(id,id,date.toString(),start,start+length)
+        }
+        return ImportedPlan(tasks,slots,s.tasks.filter{canReplace(it,s,from)}.map{it.id},fingerprint(s))
+    }
+
+    private fun canReplace(t:LearningTask,s:StudySnapshot,from:LocalDate)=s.replaceable(t,from)
+
+    suspend fun applyPlan(p: ImportedPlan) = repo.db.withTransaction {
+        val s=repo.snapshot()
+        require(p.fingerprint==fingerprint(s)){"课表或学习记录已变化，请重新预览计划"}
+        val replace=s.tasks.filter{it.id in p.replacedIds}
+        require(replace.all{canReplace(it,s,LocalDate.now())}){"记录已变化，请重新预览"}
+        require(p.tasks.all { t->s.tasks.none { it.id==t.id && it !in replace } }) { "记录已变化，请重新预览" }
+        val dates=(replace.map{it.date}+p.tasks.map{it.date}).distinct()
+        val undo=PlanUndo(p.tasks.map{it.id},replace,s.assignments.filter{a->replace.any{it.id==a.taskId}},replace.map{StoredIdentity(it.id,s.identity(it))},dates.mapNotNull{s.record<ConfirmedDay>("confirmed-day:$it")},2)
+        repo.removeCommitments(replace)
+        replace.forEach{repo.dao.deleteTask(it.id)}
+        repo.dao.putTasks(p.tasks); repo.dao.putAssignments(p.assignments)
+        p.tasks.forEach{t->
+            val unit=cn.yanxu.study.engine.FoundationHorizon.sourceField(t.customSource,"单元")
+            val origin=if(t.id.startsWith("h6:") && unit.isNotBlank()) cn.yanxu.study.engine.FoundationHorizon.ORIGIN else "import"
+            val parts=unit.split('#')
+            val step=parts.getOrNull(2)?.toIntOrNull() ?: parts.getOrNull(1)?.toIntOrNull() ?: 1
+            repo.putRecord("task-identity:${t.id}",TaskIdentity(origin, if(origin=="import") "" else unit, step))
+        }
+        repo.confirmDay(LocalDate.now())
+        repo.dao.putVersions(listOf(StudyPlanVersion(UUID.randomUUID().toString(),System.currentTimeMillis(),1,"导入 ${p.tasks.size} 项任务",repo.gson.toJson(undo))))
+    }
+
+    suspend fun undoPlan(acceptOverBudget: Boolean=false) = repo.db.withTransaction {
+        val s=repo.snapshot(); val v=s.versions.firstOrNull{it.undoJson.isNotEmpty()} ?: error("没有可撤销的计划")
+        val undo=repo.gson.fromJson(v.undoJson,PlanUndo::class.java)
+        require(s.tasks.filter { it.id in undo.importedIds }.all { canReplace(it,s,LocalDate.now()) }) { "导入的任务已有学习记录，不能撤销覆盖" }
+        val legacy=undo.schema<2 || undo.identities==null
+        if(legacy && undo.importedIds.any{id->undo.tasks.any{it.id==id}}) error("这份撤销记录没有保存任务来源。相同任务编号不能猜测恢复，请保留当前导入计划。")
+        val base=s.copy(tasks=s.tasks.filterNot{it.id in undo.importedIds},assignments=s.assignments.filterNot{it.taskId in undo.importedIds})
+        var checked=base
+        undo.assignments.forEach{a->require(Planner.freeSlots(checked,LocalDate.parse(a.date)).any{a.startMinute>=it.start && a.endMinute<=it.end}){"原计划与当前课表或休息冲突，请先调整课表"};checked=checked.copy(assignments=checked.assignments+a,tasks=checked.tasks+undo.tasks.filter{it.id==a.taskId})}
+        val restored=(s.tasks.filter{it.id !in undo.importedIds}+undo.tasks).distinctBy{it.id}
+        if(!acceptOverBudget){
+            val touched=(undo.tasks.map{it.date}+s.tasks.filter{it.id in undo.importedIds}.map{it.date}).distinct()
+            touched.forEach{date->
+                val before=s.tasks.dayTotalMinutes(date)
+                val after=restored.dayTotalMinutes(date)
+                if(after>before){
+                    val budget=Planner.suggestedMinutes(s,LocalDate.parse(date))
+                    if(after>budget) throw UndoBudgetException(date,after,budget)
+                }
+            }
+        }
+        undo.importedIds.forEach { repo.dao.deleteTask(it) }
+        repo.dao.putTasks(undo.tasks); repo.dao.putAssignments(undo.assignments)
+        val restoredIds=undo.tasks.map{it.id}.toSet(); val imported=undo.importedIds.toSet()
+        undo.identities.orEmpty().forEach{repo.putRecord("task-identity:${it.taskId}",it.identity)}
+        undo.importedIds.filter{it !in restoredIds}.forEach{repo.dao.deleteVersion("task-identity:$it")}
+        undo.confirmed.orEmpty().forEach{before->
+            val current=s.record<ConfirmedDay>("confirmed-day:${before.date}")
+            val kept=current?.taskIds.orEmpty().filter{it !in imported && it !in restoredIds}
+            val back=before.taskIds.filter{it in restoredIds}
+            repo.putRecord("confirmed-day:${before.date}",ConfirmedDay(before.date,(back+kept).distinct()))
+        }
+        repo.dao.putVersions(listOf(v.copy(description="已撤销：${v.description}",undoJson="")))
+    }
+}
+
+
+

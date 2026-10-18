@@ -1,0 +1,44 @@
+
+cn.yanxu.study.RepositoryIntegrationTest:..............
+Error in upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks(cn.yanxu.study.RepositoryIntegrationTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at org.junit.Assert.assertFalse(Assert.java:75)
+	at cn.yanxu.study.RepositoryIntegrationTest$upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks$1.invokeSuspend(RepositoryIntegrationTest.kt:274)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.RepositoryIntegrationTest.upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks(RepositoryIntegrationTest.kt:256)
+..
+cn.yanxu.study.RemediationDeviceTest:....................
+
+Time: 8.528
+There was 1 failure:
+1) upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks(cn.yanxu.study.RepositoryIntegrationTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at org.junit.Assert.assertFalse(Assert.java:75)
+	at cn.yanxu.study.RepositoryIntegrationTest$upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks$1.invokeSuspend(RepositoryIntegrationTest.kt:274)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.RepositoryIntegrationTest.upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks(RepositoryIntegrationTest.kt:256)
+
+FAILURES!!!
+Tests run: 37,  Failures: 1
+
+

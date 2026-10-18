@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="cn.yanxu.study.NavigationTest" tests="14" failures="0" errors="0" skipped="0" time="48.031" timestamp="2026-10-16T09:17:05" hostname="localhost">
+  <properties>
+    <property name="device" value="yanxu-test(AVD) - 13" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="onboardingTimerNavigationAndTheme" classname="cn.yanxu.study.NavigationTest" time="9.544" />
+  <testcase name="physicalTouchesInterceptAndThreeTimedExitRounds" classname="cn.yanxu.study.PhoneGuardDeviceTest" time="32.107" />
+  <testcase name="multiPhotoCompletionWrongReviewAndRestart" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.346" />
+  <testcase name="replanKeepsEvidenceAndLearningHistory" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.197" />
+  <testcase name="planImportValidatesPreviewAndCanUndo" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.199" />
+  <testcase name="queuedStepUpdatesAndSubmissionKeepAllProgress" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.137" />
+  <testcase name="replanAtAfternoonKeepsCompletedWorkAndNeverAddsPastAssignments" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.199" />
+  <testcase name="courseCollisionCannotBeManuallySaved" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.202" />
+  <testcase name="personalTimetablePreservesWeekExceptionsAndAvoidsEveryClass" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.508" />
+  <testcase name="zipRoundTripAndPreviewDoesNotMutate" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.338" />
+  <testcase name="completionNeedsEvidenceOrExplicitReason" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.106" />
+  <testcase name="invalidBackupCannotWriteOutsideStaging" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.137" />
+  <testcase name="upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.134" />
+  <testcase name="screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods" classname="cn.yanxu.study.ScheduleDeviceTest" time="3.036" />
+</testsuite>

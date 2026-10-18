@@ -1,0 +1,380 @@
+{
+ "batchId": "batch-35",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2026-12-11",
+  "2026-12-17"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:cpp-068#r2",
+   "date": "2026-12-11",
+   "nodeId": "cpp-068",
+   "nodeTitle": "变量、类型与表达式",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 变量、类型与表达式",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 变量、类型与表达式\n今天只读：回看「变量、类型与表达式」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「变量、类型与表达式」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-068#r2\n学习线：cpp\n小节：变量、类型与表达式\n范围：变量、类型与表达式\n依赖：cpp-068#0\n页码：页码待核实\n目标：整数浮点、类型转换和溢出\n绑定：task-quiz:h6:cpp-068#r2",
+   "safeDir": "h6-2026-12-11-cpp-068-r2",
+   "assessmentId": "assess-h6-2026-12-11-cpp-068-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-11-cpp-068-r2-q1",
+    "h6-2026-12-11-cpp-068-r2-q2",
+    "h6-2026-12-11-cpp-068-r2-q3",
+    "h6-2026-12-11-cpp-068-r2-q4",
+    "h6-2026-12-11-cpp-068-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "整数浮点、类型转换和溢出",
+    "exercises": "写3个类型转换实验；预测再验证整数除法与溢出边界",
+    "pitfalls": "易误判：整数表达式5/2的值为2.5。核对：整数表达式5/2的值为2。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "6f9e2ca728d9",
+   "siblings": []
+  },
+  {
+   "taskId": "h6:cpp-069#r2",
+   "date": "2026-12-12",
+   "nodeId": "cpp-069",
+   "nodeTitle": "条件与分支",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 条件与分支",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 条件与分支\n今天只读：回看「条件与分支」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「条件与分支」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-069#r2\n学习线：cpp\n小节：条件与分支\n范围：条件与分支\n依赖：cpp-069#0\n页码：页码待核实\n目标：布尔表达式、if与switch\n绑定：task-quiz:h6:cpp-069#r2",
+   "safeDir": "h6-2026-12-12-cpp-069-r2",
+   "assessmentId": "assess-h6-2026-12-12-cpp-069-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-12-cpp-069-r2-q1",
+    "h6-2026-12-12-cpp-069-r2-q2",
+    "h6-2026-12-12-cpp-069-r2-q3",
+    "h6-2026-12-12-cpp-069-r2-q4",
+    "h6-2026-12-12-cpp-069-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "布尔表达式、if与switch",
+    "exercises": "独立实现成绩分段和闰年判断；设计边界测试",
+    "pitfalls": "易误判：C++中=与==都只用于相等比较。核对：C++中==用于相等比较，=用于赋值。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "43b82efaffc8",
+   "siblings": []
+  },
+  {
+   "taskId": "h6:cpp-070#0",
+   "date": "2026-11-05",
+   "nodeId": "cpp-070",
+   "nodeTitle": "循环与循环不变量",
+   "subjectId": "cpp",
+   "minutes": 16,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 循环与循环不变量 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 循环与循环不变量\n今天只读：只看「for」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\nint main(){ int sum=0; for(int i=1;i<=5;++i)sum+=i; std::cout<<sum; }\n预期15；把上界改成0再检查。\n今天只做：用for累加1到5并输出，解释循环何时停止。 最后用2分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-070#0\n学习线：cpp\n小节：循环与循环不变量\n范围：循环与循环不变量\n依赖：cpp-069\n页码：页码待核实\n目标：for、while、终止条件与累计量\n绑定：task-quiz:h6:cpp-070#0",
+   "safeDir": "h6-2026-11-05-cpp-070-s0",
+   "assessmentId": "assess-h6-2026-11-05-cpp-070-s0-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-11-05-cpp-070-s0-q1",
+    "h6-2026-11-05-cpp-070-s0-q2",
+    "h6-2026-11-05-cpp-070-s0-q3",
+    "h6-2026-11-05-cpp-070-s0-q4",
+    "h6-2026-11-05-cpp-070-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "for、while、终止条件与累计量",
+    "exercises": "独立实现求和、素数判定；解释每轮循环保持的性质",
+    "pitfalls": "易误判：while无论条件如何都至少执行一次循环体。核对：while先判断条件再决定是否执行循环体。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "16479ec92df0",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-070#r2",
+     "date": "2026-12-13",
+     "safeDir": "h6-2026-12-13-cpp-070-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-070#r2",
+   "date": "2026-12-13",
+   "nodeId": "cpp-070",
+   "nodeTitle": "循环与循环不变量",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 循环与循环不变量",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 循环与循环不变量\n今天只读：回看「循环与循环不变量」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「循环与循环不变量」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-070#r2\n学习线：cpp\n小节：循环与循环不变量\n范围：循环与循环不变量\n依赖：cpp-070#0\n页码：页码待核实\n目标：for、while、终止条件与累计量\n绑定：task-quiz:h6:cpp-070#r2",
+   "safeDir": "h6-2026-12-13-cpp-070-r2",
+   "assessmentId": "assess-h6-2026-12-13-cpp-070-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-13-cpp-070-r2-q1",
+    "h6-2026-12-13-cpp-070-r2-q2",
+    "h6-2026-12-13-cpp-070-r2-q3",
+    "h6-2026-12-13-cpp-070-r2-q4",
+    "h6-2026-12-13-cpp-070-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "for、while、终止条件与累计量",
+    "exercises": "独立实现求和、素数判定；解释每轮循环保持的性质",
+    "pitfalls": "易误判：while无论条件如何都至少执行一次循环体。核对：while先判断条件再决定是否执行循环体。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "39d8b5fabcf0",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-070#0",
+     "date": "2026-11-05",
+     "safeDir": "h6-2026-11-05-cpp-070-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-071#0",
+   "date": "2026-11-06",
+   "nodeId": "cpp-071",
+   "nodeTitle": "函数与参数",
+   "subjectId": "cpp",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 函数与参数 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 函数与参数\n今天只读：只看「返回值」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\nint twice(int x){ return 2*x; }\nint main(){ int a=3; std::cout<<twice(a)<<' '<<a; }\n预期6 3。改成twice(0)验证；解释形参为何不改变a。\n今天只做：围绕「函数与参数」独立写一个最小代码片段，验证1组正常输入后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-071#0\n学习线：cpp\n小节：函数与参数\n范围：函数与参数\n依赖：cpp-070\n页码：页码待核实\n目标：返回值、值传递、作用域\n绑定：task-quiz:h6:cpp-071#0",
+   "safeDir": "h6-2026-11-06-cpp-071-s0",
+   "assessmentId": "assess-h6-2026-11-06-cpp-071-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-11-06-cpp-071-s0-q1",
+    "h6-2026-11-06-cpp-071-s0-q2",
+    "h6-2026-11-06-cpp-071-s0-q3",
+    "h6-2026-11-06-cpp-071-s0-q4",
+    "h6-2026-11-06-cpp-071-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "返回值、值传递、作用域",
+    "exercises": "把素数程序拆成函数；设计5个输入输出测试",
+    "pitfalls": "易误判：修改普通值形参一定会修改调用者变量。核对：值传递通常把实参值复制给形参。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "ab694ed99bec",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-071#r2",
+     "date": "2026-12-15",
+     "safeDir": "h6-2026-12-15-cpp-071-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-071#r2",
+   "date": "2026-12-15",
+   "nodeId": "cpp-071",
+   "nodeTitle": "函数与参数",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 函数与参数",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 函数与参数\n今天只读：回看「函数与参数」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「函数与参数」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-071#r2\n学习线：cpp\n小节：函数与参数\n范围：函数与参数\n依赖：cpp-071#0\n页码：页码待核实\n目标：返回值、值传递、作用域\n绑定：task-quiz:h6:cpp-071#r2",
+   "safeDir": "h6-2026-12-15-cpp-071-r2",
+   "assessmentId": "assess-h6-2026-12-15-cpp-071-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-15-cpp-071-r2-q1",
+    "h6-2026-12-15-cpp-071-r2-q2",
+    "h6-2026-12-15-cpp-071-r2-q3",
+    "h6-2026-12-15-cpp-071-r2-q4",
+    "h6-2026-12-15-cpp-071-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "返回值、值传递、作用域",
+    "exercises": "把素数程序拆成函数；设计5个输入输出测试",
+    "pitfalls": "易误判：修改普通值形参一定会修改调用者变量。核对：值传递通常把实参值复制给形参。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "2497d93a0e78",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-071#0",
+     "date": "2026-11-06",
+     "safeDir": "h6-2026-11-06-cpp-071-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-072#0",
+   "date": "2026-11-12",
+   "nodeId": "cpp-072",
+   "nodeTitle": "数组与越界",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 数组与越界 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 数组与越界\n今天只读：只看「连续存储」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\nint main(){ int a[3]={2,4,6}; for(int i=0;i<3;++i)std::cout<<a[i]<<' '; }\n预期2 4 6。写下合法下标0、1、2；不可运行a[3]，越界没有确定结果。\n今天只做：围绕「数组与越界」独立写一个最小代码片段，验证1组正常输入后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-072#0\n学习线：cpp\n小节：数组与越界\n范围：数组与越界\n依赖：cpp-071\n页码：页码待核实\n目标：连续存储、下标与边界\n绑定：task-quiz:h6:cpp-072#0",
+   "safeDir": "h6-2026-11-12-cpp-072-s0",
+   "assessmentId": "assess-h6-2026-11-12-cpp-072-s0-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2026-11-12-cpp-072-s0-q1",
+    "h6-2026-11-12-cpp-072-s0-q2",
+    "h6-2026-11-12-cpp-072-s0-q3",
+    "h6-2026-11-12-cpp-072-s0-q4",
+    "h6-2026-11-12-cpp-072-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "连续存储、下标与边界",
+    "exercises": "独立实现最大值与逆序；测试空数组和单元素",
+    "pitfalls": "易误判：长度n的内置数组有效下标为1至n。核对：长度n的内置数组有效下标为0至n−1。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "a142122879ee",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-072#r2",
+     "date": "2026-12-16",
+     "safeDir": "h6-2026-12-16-cpp-072-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-072#r2",
+   "date": "2026-12-16",
+   "nodeId": "cpp-072",
+   "nodeTitle": "数组与越界",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 数组与越界",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 数组与越界\n今天只读：回看「数组与越界」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「数组与越界」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-072#r2\n学习线：cpp\n小节：数组与越界\n范围：数组与越界\n依赖：cpp-072#0\n页码：页码待核实\n目标：连续存储、下标与边界\n绑定：task-quiz:h6:cpp-072#r2",
+   "safeDir": "h6-2026-12-16-cpp-072-r2",
+   "assessmentId": "assess-h6-2026-12-16-cpp-072-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-16-cpp-072-r2-q1",
+    "h6-2026-12-16-cpp-072-r2-q2",
+    "h6-2026-12-16-cpp-072-r2-q3",
+    "h6-2026-12-16-cpp-072-r2-q4",
+    "h6-2026-12-16-cpp-072-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "连续存储、下标与边界",
+    "exercises": "独立实现最大值与逆序；测试空数组和单元素",
+    "pitfalls": "易误判：长度n的内置数组有效下标为1至n。核对：长度n的内置数组有效下标为0至n−1。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "d72f7c98d0db",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-072#0",
+     "date": "2026-11-12",
+     "safeDir": "h6-2026-11-12-cpp-072-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-073#0",
+   "date": "2026-11-13",
+   "nodeId": "cpp-073",
+   "nodeTitle": "字符串基础",
+   "subjectId": "cpp",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 字符串基础 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 字符串基础\n今天只读：只看「std::string」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\n#include <string>\nint main(){ std::string s; std::getline(std::cin,s); std::cout<<s.size(); }\n输入a b，预期3；输入空行预期0。解释getline与cin>>s区别。\n今天只做：围绕「字符串基础」独立写一个最小代码片段，验证1组正常输入后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-073#0\n学习线：cpp\n小节：字符串基础\n范围：字符串基础\n依赖：cpp-072\n页码：页码待核实\n目标：std::string、字符、长度与输入\n绑定：task-quiz:h6:cpp-073#0",
+   "safeDir": "h6-2026-11-13-cpp-073-s0",
+   "assessmentId": "assess-h6-2026-11-13-cpp-073-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-11-13-cpp-073-s0-q1",
+    "h6-2026-11-13-cpp-073-s0-q2",
+    "h6-2026-11-13-cpp-073-s0-q3",
+    "h6-2026-11-13-cpp-073-s0-q4",
+    "h6-2026-11-13-cpp-073-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "std::string、字符、长度与输入",
+    "exercises": "编写回文判断与词频预处理；解释整行读取",
+    "pitfalls": "易误判：std::string::size()返回字符串首字符的编码。核对：std::string::size()返回字符串长度。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "e7f643a4b780",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-073#r2",
+     "date": "2026-12-17",
+     "safeDir": "h6-2026-12-17-cpp-073-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-073#r2",
+   "date": "2026-12-17",
+   "nodeId": "cpp-073",
+   "nodeTitle": "字符串基础",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 字符串基础",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 字符串基础\n今天只读：回看「字符串基础」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「字符串基础」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-073#r2\n学习线：cpp\n小节：字符串基础\n范围：字符串基础\n依赖：cpp-073#0\n页码：页码待核实\n目标：std::string、字符、长度与输入\n绑定：task-quiz:h6:cpp-073#r2",
+   "safeDir": "h6-2026-12-17-cpp-073-r2",
+   "assessmentId": "assess-h6-2026-12-17-cpp-073-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-17-cpp-073-r2-q1",
+    "h6-2026-12-17-cpp-073-r2-q2",
+    "h6-2026-12-17-cpp-073-r2-q3",
+    "h6-2026-12-17-cpp-073-r2-q4",
+    "h6-2026-12-17-cpp-073-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "std::string、字符、长度与输入",
+    "exercises": "编写回文判断与词频预处理；解释整行读取",
+    "pitfalls": "易误判：std::string::size()返回字符串首字符的编码。核对：std::string::size()返回字符串长度。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "c184be33fa66",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-073#0",
+     "date": "2026-11-13",
+     "safeDir": "h6-2026-11-13-cpp-073-s0"
+    }
+   ]
+  }
+ ]
+}

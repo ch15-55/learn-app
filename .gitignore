@@ -1,0 +1,38 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+*.iml
+*.jks
+*.keystore
+tools/.cache/
+
+# 大体积产物与外部素材（保留在磁盘，不纳入版本控制）
+.kotlin/
+dist/*.apk
+_backup/
+_review/
+_dsh_acl_report/
+学习资料/
+
+# 本机助手状态、凭据与用户数据不上传
+.workbuddy/
+.workbuddy-ai/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+**/*.apk
+dist/**/*.zip
+
+# 出题过程的重复备份保留在本地，正式题稿和复核脚本纳入 Git
+drafts/task-quizzes/_backup*/
+__pycache__/
+*.pyc

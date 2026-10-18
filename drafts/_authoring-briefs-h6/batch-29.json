@@ -1,0 +1,942 @@
+{
+ "batchId": "batch-29",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2027-04-03",
+  "2027-06-26"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:english-reading#keep#2027-W13",
+   "date": "2027-04-03",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W13\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W13",
+   "safeDir": "h6-2027-04-03-english-reading-keep-w13",
+   "assessmentId": "assess-h6-2027-04-03-english-reading-keep-w13-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-04-03-english-reading-keep-w13-q1",
+    "h6-2027-04-03-english-reading-keep-w13-q2",
+    "h6-2027-04-03-english-reading-keep-w13-q3",
+    "h6-2027-04-03-english-reading-keep-w13-q4",
+    "h6-2027-04-03-english-reading-keep-w13-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "0b9c1c9c5612",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-reading#keep#2027-W14",
+   "date": "2027-04-05",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W14\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W14",
+   "safeDir": "h6-2027-04-05-english-reading-keep-w14",
+   "assessmentId": "assess-h6-2027-04-05-english-reading-keep-w14-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-04-05-english-reading-keep-w14-q1",
+    "h6-2027-04-05-english-reading-keep-w14-q2",
+    "h6-2027-04-05-english-reading-keep-w14-q3",
+    "h6-2027-04-05-english-reading-keep-w14-q4",
+    "h6-2027-04-05-english-reading-keep-w14-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "63c37aaf7eda",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-reading#keep#2027-W15",
+   "date": "2027-04-17",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W15\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W15",
+   "safeDir": "h6-2027-04-17-english-reading-keep-w15",
+   "assessmentId": "assess-h6-2027-04-17-english-reading-keep-w15-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-04-17-english-reading-keep-w15-q1",
+    "h6-2027-04-17-english-reading-keep-w15-q2",
+    "h6-2027-04-17-english-reading-keep-w15-q3",
+    "h6-2027-04-17-english-reading-keep-w15-q4",
+    "h6-2027-04-17-english-reading-keep-w15-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "a9f57607103d",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-reading#keep#2027-W16",
+   "date": "2027-04-24",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W16\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W16",
+   "safeDir": "h6-2027-04-24-english-reading-keep-w16",
+   "assessmentId": "assess-h6-2027-04-24-english-reading-keep-w16-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-04-24-english-reading-keep-w16-q1",
+    "h6-2027-04-24-english-reading-keep-w16-q2",
+    "h6-2027-04-24-english-reading-keep-w16-q3",
+    "h6-2027-04-24-english-reading-keep-w16-q4",
+    "h6-2027-04-24-english-reading-keep-w16-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "8afd158f4757",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-reading#keep#2027-W19",
+   "date": "2027-05-15",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W19\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W19",
+   "safeDir": "h6-2027-05-15-english-reading-keep-w19",
+   "assessmentId": "assess-h6-2027-05-15-english-reading-keep-w19-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-15-english-reading-keep-w19-q1",
+    "h6-2027-05-15-english-reading-keep-w19-q2",
+    "h6-2027-05-15-english-reading-keep-w19-q3",
+    "h6-2027-05-15-english-reading-keep-w19-q4",
+    "h6-2027-05-15-english-reading-keep-w19-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "16bb98ff2aec",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-reading#keep#2027-W21",
+   "date": "2027-05-30",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W21\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W21",
+   "safeDir": "h6-2027-05-30-english-reading-keep-w21",
+   "assessmentId": "assess-h6-2027-05-30-english-reading-keep-w21-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-30-english-reading-keep-w21-q1",
+    "h6-2027-05-30-english-reading-keep-w21-q2",
+    "h6-2027-05-30-english-reading-keep-w21-q3",
+    "h6-2027-05-30-english-reading-keep-w21-q4",
+    "h6-2027-05-30-english-reading-keep-w21-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "554fe2e7cc70",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-reading#keep#2027-W22",
+   "date": "2027-06-05",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W22\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W22",
+   "safeDir": "h6-2027-06-05-english-reading-keep-w22",
+   "assessmentId": "assess-h6-2027-06-05-english-reading-keep-w22-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-05-english-reading-keep-w22-q1",
+    "h6-2027-06-05-english-reading-keep-w22-q2",
+    "h6-2027-06-05-english-reading-keep-w22-q3",
+    "h6-2027-06-05-english-reading-keep-w22-q4",
+    "h6-2027-06-05-english-reading-keep-w22-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "52ab43c4f74e",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-reading#keep#2027-W23",
+   "date": "2027-06-08",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W23\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W23",
+   "safeDir": "h6-2027-06-08-english-reading-keep-w23",
+   "assessmentId": "assess-h6-2027-06-08-english-reading-keep-w23-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-08-english-reading-keep-w23-q1",
+    "h6-2027-06-08-english-reading-keep-w23-q2",
+    "h6-2027-06-08-english-reading-keep-w23-q3",
+    "h6-2027-06-08-english-reading-keep-w23-q4",
+    "h6-2027-06-08-english-reading-keep-w23-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "9dffc0423556",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-reading#keep#2027-W24",
+   "date": "2027-06-14",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W24\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W24",
+   "safeDir": "h6-2027-06-14-english-reading-keep-w24",
+   "assessmentId": "assess-h6-2027-06-14-english-reading-keep-w24-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-14-english-reading-keep-w24-q1",
+    "h6-2027-06-14-english-reading-keep-w24-q2",
+    "h6-2027-06-14-english-reading-keep-w24-q3",
+    "h6-2027-06-14-english-reading-keep-w24-q4",
+    "h6-2027-06-14-english-reading-keep-w24-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "3aea75ad7703",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-reading#keep#2027-W25",
+   "date": "2027-06-26",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W25\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W25",
+   "safeDir": "h6-2027-06-26-english-reading-keep-w25",
+   "assessmentId": "assess-h6-2027-06-26-english-reading-keep-w25-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-26-english-reading-keep-w25-q1",
+    "h6-2027-06-26-english-reading-keep-w25-q2",
+    "h6-2027-06-26-english-reading-keep-w25-q3",
+    "h6-2027-06-26-english-reading-keep-w25-q4",
+    "h6-2027-06-26-english-reading-keep-w25-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "d50a799f4292",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W26",
+     "date": "2027-06-30",
+     "safeDir": "h6-2027-06-30-english-reading-keep-w26"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "r6:2026-10-23:cpp-067:理解",
+  "assessmentId": "assess-r6-2026-10-23-cpp-067-v1",
+  "nodeId": "cpp-067",
+  "revision": 1,
+  "scope": {
+    "fingerprint": "7aee0a138398",
+    "scopeVersion": "v1",
+    "taskDate": "2026-10-23",
+    "taskMinutes": 45,
+    "taskKind": "理解",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "volume": null,
+    "chapter": "C++基础 → 编译运行与输入输出",
+    "section": "「源文件到可执行程序」与任务给定最小示例",
+    "exercisesScope": "节点练习：独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未指定具体文档页码，按规范留空"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "能描述从 C++ 源文件到可执行程序的主要阶段" },
+    { "id": "G2", "text": "能区分编译错误与运行错误，并各举一例" },
+    { "id": "G3", "text": "能读懂任务给定的最小示例程序（cin 读入、cout 输出）" },
+    { "id": "G4", "text": "能根据给定输入预测程序的确定输出" },
+    { "id": "G5", "text": "知道源程序需经编译链接才能执行，仅修改扩展名不等于编译" }
+  ],
+  "questions": [
+    {
+      "id": "r6-2026-10-23-cpp-067-q1",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.25
+    },
+    {
+      "id": "r6-2026-10-23-cpp-067-q2",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.25
+    },
+    {
+      "id": "r6-2026-10-23-cpp-067-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-23-cpp-067-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G5"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-23-cpp-067-q5",
+      "type": "多选",
+      "mode": "概念综合",
+      "currentGoals": ["G1", "G2", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据节点 cpp-067 的 objective/exercises/pitfalls 与任务当日 customSource 范围自编；未引用任何教程原文，不冒充教材原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "用 Python 按整数算术独立复算代码追踪题：q1 输入 '3 4' → a=3,b=4 → 依次输出 a+b=7、空格、a*b=12，整行为 '7 12'；q2 输入 '-2 5' → a=-2,b=5 → '3 -10'；核对干扰项来源：'12 7' 与 '-10 3' 为两项互换、'7' 为漏掉乘积项、'34' 为字符拼接、'-3 10' 为两项同时取反、「编译错误」为虚假主张（cout 输出负整数合法），均不等于正确值。q3/q4/q5 为概念综合题，按事实库第 3、4、5、6 条逐项核对：分号缺失属编译期报告、改名不产生机器指令、运行错误以编译通过为前提、#include 属预处理、最小示例 2 3 输出 5。",
+    "result": "两道代码追踪题输出与蓝图一致（7 12、3 -10），Python 复算 PASS；5 题答案与解析复核一致；四选项互异；单选 1 项、多选 3 项，与答案数一致；五题覆盖所列 G1–G5 全部核心目标；无未学概念（仅用 cin/cout、整数算术、四阶段流程、错误分类、扩展名辨析）",
+    "unverifiedFacts": [
+      "cppreference 中文文档及自选教材的具体小节名与页码未核实，manifest 留空",
+      "本任务为未来日期预写稿，fingerprint 按 task-index.json 原样取用，当日实际范围以届时任务材料为准"
+    ]
+  },
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "prewritten": true,
+  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+}

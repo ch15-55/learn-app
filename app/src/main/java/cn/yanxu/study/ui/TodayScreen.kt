@@ -1,0 +1,311 @@
+package cn.yanxu.study.ui
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.*
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Timelapse
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import cn.yanxu.study.data.*
+import cn.yanxu.study.engine.FoundationHorizon
+import cn.yanxu.study.engine.Planner
+import cn.yanxu.study.engine.Encouragement
+import cn.yanxu.study.engine.StudyProgram
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+
+@Composable fun TodayScreen(vm: StudyViewModel,s: StudySnapshot,openQuiz:((String)->Unit)?=null,open: (String)->Unit) {
+    val context=LocalContext.current
+    var dateText by rememberSaveable { mutableStateOf(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)).toString()) }
+    val today by vm.today.collectAsState()
+    var lastToday by rememberSaveable{mutableStateOf(today)}
+    LaunchedEffect(today){if(dateText==lastToday)dateText=today;lastToday=today}
+    var filter by rememberSaveable { mutableIntStateOf(0) }
+    var timetablePreview by rememberSaveable { mutableStateOf(false) }
+    var programEdit by remember { mutableStateOf(false) }
+    val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->if(uri!=null)vm.act("完整备份已导出"){vm.backups.export(uri)}}
+    val date=LocalDate.parse(dateText)
+    val tasks=s.tasks.filter{it.date==dateText && s.shownInCurrentPlan(it)}.sortedBy { t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440 }
+    val active=tasks.filter{it.status!="已延期"}
+    val queued=s.pendingWork().filter{work->work.dueDate<=dateText && s.tasks.find{it.id==work.taskId}?.let{s.shownInCurrentPlan(it)}!=false}
+    val planned=active.sumOf{it.minutes}
+    val target=Planner.suggestedMinutes(s,date)
+    val classes=s.courses.filter{Planner.courseApplies(it,date,LocalDate.parse(s.profile.semesterStart))}.sortedBy{it.startMinute}
+    val actual=s.sessions.filter{it.date==dateText}.sumOf{it.seconds}/60
+    val completed=active.count{it.status in listOf("已完成","等待复习")}
+    val progress by animateFloatAsState(if(active.isEmpty())0f else completed.toFloat()/active.size,label="dailyProgress")
+    val nextTask=active.firstOrNull{!it.finished()}
+    val visibleTasks=tasks.filter{it.id!=nextTask?.id}.filter{when(filter){1->it.status !in listOf("已完成","等待复习","已延期");2->it.status in listOf("已完成","等待复习");else->true}}
+    val timerTask by vm.timerTask.collectAsState()
+    val days=ChronoUnit.DAYS.between(LocalDate.now(),LocalDate.parse(s.goal.examDate))
+    val conf=androidx.compose.ui.platform.LocalConfiguration.current
+    // 大字号或横屏时压缩头部，保证第一个任务仍在首屏可见。
+    val compact=conf.screenHeightDp<520 || conf.fontScale>=1.25f
+    LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(if(compact)16.dp else 24.dp),verticalArrangement=Arrangement.spacedBy(if(compact)12.dp else 18.dp)) {
+        item {
+            if(compact){
+                Text("研序 · ${date.format(DateTimeFormatter.ofPattern("M月d日 E",java.util.Locale.CHINA))}",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+            } else {
+                Text("研序 / YANXU",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.height(12.dp))
+                Text("把今天，学扎实。",style=MaterialTheme.typography.headlineMedium)
+                Text("${date.format(DateTimeFormatter.ofPattern("M月d日 E",java.util.Locale.CHINA))} · ${Planner.phase(s,LocalDate.now())} · 距${if(s.goal.provisional)"预计" else ""}初试 ${maxOf(0,days)} 天",Modifier.padding(top=8.dp),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        nextTask?.let{next->item{
+            val running=timerTask==next.id
+            val drafted=s.record<QuizDraft>("quiz-draft:${next.id}")?.selections?.any{it!=0}==true || s.versions.any{it.id=="task-note-draft:${next.id}"}
+            val label=if(running)"继续查看" else if(drafted)"继续刚才" else "开始专注"
+            FocusHero(next,s,compact=compact,primary=label,onStart={if(running || drafted)open(next.id) else {vm.startTimer(next);open(next.id)}},onOpen={open(next.id)},onQuiz=if(next.nodeId.startsWith("custom-"))null else openQuiz?.let{action->{action(next.id)}})
+        }}
+        if(nextTask==null && active.isNotEmpty() && active.all{it.finished()})item{SurfaceCard{
+            Text(if(date==LocalDate.now())"今天已完成" else "这一天的任务已完成",style=MaterialTheme.typography.titleMedium)
+            val tomorrow=s.tasks.filter{it.date==date.plusDays(1).toString() && it.status!="已延期" && s.shownInCurrentPlan(it)}.minByOrNull{t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440}
+            Text(tomorrow?.let{"明天接着：${it.title}"} ?: "明天还没有排上的任务。书签会在下一次安排时继续。")
+        }}
+        run {
+            val resume=active.firstOrNull{t->t.id!=nextTask?.id && !t.finished() && (s.record<QuizDraft>("quiz-draft:${t.id}")?.selections?.any{it!=0}==true || s.versions.any{it.id=="task-note-draft:${t.id}"})}
+            if(resume!=null)item{TextButton({open(resume.id)}){Text("继续刚才 · ${resume.title}")}}
+        }
+        item{MotivationPanel(vm,initial=if((context as? android.app.Activity)?.intent?.getBooleanExtra("show-roast",false)==true)Voice.ROAST else Voice.ENCOURAGEMENT,canSwitch=true)}
+        item{TextButton({programEdit=true}){Text("调整每日时长与增长节奏 · 目标${target}分钟")}}
+        val lastBackup=s.record<Long>("last-external-backup") ?: 0L
+        if(s.hasAnyLearning() && System.currentTimeMillis()-lastBackup>7L*86400000)item{SurfaceCard{
+            Text(if(lastBackup==0L)"学习记录值得留一份备份" else "距上次备份已超过7天",style=MaterialTheme.typography.titleMedium)
+            Text("完整ZIP包含照片、笔记、测验与书签。保存到设备外或云盘，换手机也能恢复。",style=MaterialTheme.typography.bodySmall)
+            TextButton({export.launch("YanXu-backup-${LocalDate.now()}.zip")}){Text("现在导出完整备份")}
+        }}
+        item {
+            DetailDisclosure("今日进度 · $completed / ${active.size}项 · $actual 分钟") {
+            Card(shape=RoundedCornerShape(28.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)) {
+                Column(Modifier.fillMaxWidth().padding(22.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
+                    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)) {
+                        Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                            Text(if(date==LocalDate.now())"今日学习节奏" else "当日学习节奏",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+                            Text(s.goal.school,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                        Box(Modifier.size(66.dp),contentAlignment=Alignment.Center) {
+                            CircularProgressIndicator(progress={progress},modifier=Modifier.fillMaxSize(),strokeWidth=5.dp,trackColor=MaterialTheme.colorScheme.primary.copy(alpha=.12f))
+                            Text("${(progress*100).toInt()}%",style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                        Metric("计划 · 分钟","$planned",Modifier.weight(1f))
+                        Metric("有效 · 分钟","$actual",Modifier.weight(1f))
+                        Metric("完成 · 任务","$completed / ${active.size}",Modifier.weight(1f))
+                    }
+                    Text("目标 $target 分钟 · 已完成 $completed / ${active.size} 项",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+                    StudyProgram.from(s)?.takeIf{it.enabled}?.let{Text("${it.initialMinutes}分钟起步 · 稳定后每天只加${it.dailyStep}分钟 · 目标${it.ceilingMinutes}分钟",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)}
+                }
+            }
+            }
+        }
+        item {
+            FilledTonalButton({context.startActivity(android.content.Intent(context,cn.yanxu.study.guard.FocusGuardActivity::class.java))},Modifier.fillMaxWidth(),contentPadding=PaddingValues(14.dp)) {
+                Icon(Icons.Outlined.Timelapse,null,Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text("手机管控 · 专注一小时")
+            }
+        }
+        val blockProgram=StudyProgram.from(s)?.takeIf{it.enabled}
+        if(blockProgram!=null && blockProgram.initialMinutes<90)item{DetailDisclosure("整块学习说明，不改变当前节奏"){
+            Text("现在是 ${blockProgram.initialMinutes} 分钟起步。数学块要 90 分钟、408 要 60 分钟才连得起来；当前预算排不出整块，只会按天轮换一科。")
+            TextButton({vm.act("已切换到整块学习：数学90 / 408 60 / 英语30"){
+                vm.repo.saveProgram(blockProgram.copy(initialMinutes=180,ceilingMinutes=maxOf(blockProgram.ceilingMinutes,600)))
+            }}){Text("切换到 180 分钟")}
+            Text("这是可选项。轻量模式会保留，随时可以改回。",style=MaterialTheme.typography.bodySmall)
+        }}
+        s.record<RolloverRecord>("task-notice:$dateText")?.let{notice->item{SurfaceCard{
+            Text("还有${notice.moved.size}项任务没完成",style=MaterialTheme.typography.titleMedium)
+            Text("自动顺延已关闭，原任务留在原日期，可继续学习或手动调整。")
+            MotivationPanel(vm,Voice.ROAST)
+        }}}
+        RolloverRecord.all(s).firstOrNull{it.date==dateText}?.let{record->item {SurfaceCard {
+            Text("昨日欠下的，今天接着做",style=MaterialTheme.typography.titleMedium)
+            Text("已保留 ${record.moved.size} 项续学记录，已排内容见今日清单。")
+            MotivationPanel(vm,Voice.ROAST)
+            if(!record.notified)Text("系统通知未开启，狠话已留在这里。可在「我的」开启通知。",style=MaterialTheme.typography.bodySmall)
+        } } }
+        s.record<String>("plan-note:$dateText")?.takeIf{it.isNotBlank() && s.versions.none{it.id==FoundationHorizon.RECORD}}?.let{note->item{SurfaceCard{
+            Text("今天放不下的复习",style=MaterialTheme.typography.titleMedium)
+            note.lineSequence().filter{it.isNotBlank()}.forEach{Text(it,style=MaterialTheme.typography.bodySmall)}
+            Text("这些复习没有丢，仍留在到期队列里，额度够时会再排。",style=MaterialTheme.typography.bodySmall)
+        }}}
+        if(queued.isNotEmpty() && dateText==LocalDate.now().toString())item{SurfaceCard{
+            val limit=s.record<Int>("recovery-limit:$dateText")
+            Text("积压 ${queued.size} 项 · ${queued.sumOf{it.remainingMinutes}} 分钟",style=MaterialTheme.typography.titleMedium)
+            Text(if(limit==null)"今天先做几项？其余留在待分配队列，不会删除，也不会被标成完成。" else "今天最多安排 $limit 项续学；其余仍保留在队列，随时可以再排。",style=MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                TextButton({vm.act("今天先安排 1 项续学"){vm.repo.resumeToday(1)}}){Text("先做 1 项")}
+                TextButton({vm.act("今天先安排 2 项续学"){vm.repo.resumeToday(2)}}){Text("2 项")}
+                TextButton({vm.act("已安排全部续学"){vm.repo.resumeToday(99)}}){Text("全部")}
+            }
+        }}
+        if(queued.isNotEmpty())item{SurfaceCard{
+            Text("待分配续学 · ${queued.sumOf{it.remainingMinutes}}分钟",style=MaterialTheme.typography.titleMedium)
+            Text("${queued.size}项内容尚未占用今日额度；额度或空闲不足时留到后续日期，不挤占课程和休息。")
+            DetailDisclosure("查看剩余内容"){queued.forEach{work->
+                val parent=s.tasks.firstOrNull{it.id==work.taskId}
+                TextButton({open(work.taskId)}){Text("${parent?.title ?: "原任务"} · 剩余${work.remainingMinutes}分钟 · ${work.dueDate}起待安排")}
+            }}
+        }}
+        item {
+            Surface(shape=RoundedCornerShape(18.dp),color=MaterialTheme.colorScheme.surfaceContainerLow) {
+                Row(Modifier.fillMaxWidth().padding(4.dp),verticalAlignment=Alignment.CenterVertically) {
+                    IconButton({dateText=date.minusDays(1).toString()}){Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft,"前一天")}
+                    AnimatedContent(date,Modifier.weight(1f),label="selectedDate") { day->
+                        Column(Modifier.fillMaxWidth(),horizontalAlignment=Alignment.CenterHorizontally) {
+                            Text(day.format(DateTimeFormatter.ofPattern("M 月 d 日 · EEEE",java.util.Locale.CHINA)),style=MaterialTheme.typography.titleSmall)
+                            if(day==LocalDate.now())Text("今天",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                    IconButton({dateText=date.plusDays(1).toString()}){Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight,"后一天")}
+                }
+            }
+            if(date!=LocalDate.now())TextButton({dateText=LocalDate.now().toString()}){Text("回到今天")}
+        }
+        if(s.courses.isNotEmpty())item { SurfaceCard { DetailDisclosure("今日课表 · ${classes.size} 项课程") {
+            val week=Math.floorDiv(ChronoUnit.DAYS.between(LocalDate.parse(s.profile.semesterStart),date),7)+1
+            Text("你的课表 · "+if(week>0)"第 $week 周" else "学期尚未开始",style=MaterialTheme.typography.titleMedium)
+            Text(if(s.courses.any{it.id.startsWith("personal:")})"已载入你提供的大学课表，学习任务避开课程与课前课后缓冲。" else "已按当前固定课程安排学习时间。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            classes.take(3).forEach{Text("${clock(it.startMinute)}–${clock(it.endMinute)}  ${it.name}",style=MaterialTheme.typography.bodyMedium)}
+            if(classes.isEmpty())Text("这一天没有固定课程，按自己的节奏学习与休息。",style=MaterialTheme.typography.bodySmall)
+            if(classes.size>3)DetailDisclosure("查看其余 ${classes.size-3} 项课程") {
+                classes.drop(3).forEach{Text("${clock(it.startMinute)}–${clock(it.endMinute)}  ${it.name}",style=MaterialTheme.typography.bodyMedium)}
+            }
+        } }
+        }
+        if(s.versions.none{it.id==PERSONAL_TIMETABLE_VERSION})item { SurfaceCard {
+            Text("你提供的课表已保存",style=MaterialTheme.typography.titleMedium)
+            Text("载入前需核对它与现有手动任务的时间冲突，已有学习记录会保留。",style=MaterialTheme.typography.bodySmall)
+            TextButton({timetablePreview=true}){Text("查看已提供的课表")}
+        } }
+        if(timerTask!=null)item {
+            Button({open(timerTask!!)},Modifier.fillMaxWidth()){Text("返回正在学习的任务")}
+        }
+        item {
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
+                Text("学习清单",style=MaterialTheme.typography.titleLarge)
+                Text("${active.size} 项安排",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                listOf("全部","未完成","已完成").forEachIndexed { i,label->
+                    FilterChip(filter==i,{filter=i},label={Text(label)},leadingIcon=if(i==2)({Icon(Icons.Outlined.CheckCircle,null,Modifier.size(16.dp))}) else null)
+                }
+            }
+        }
+        if(tasks.isEmpty())item { SurfaceCard {
+            Text("给今天留一点余地",style=MaterialTheme.typography.titleMedium)
+            Text(if(date<LocalDate.now())"这一天没有学习安排或记录。" else if(Planner.freeSlots(s,date).isEmpty())"这一天没有可学习时段，给自己留出休息。" else "为剩余可用时段安排具体的学习目标。",style=MaterialTheme.typography.bodyMedium)
+            if(date>=LocalDate.now())OutlinedButton({vm.act("计划已更新"){vm.repo.replanForward(date)}}){Text("生成本周任务")}
+        } }
+        else if(visibleTasks.isEmpty())item { SurfaceCard {
+            val remaining=active.count{!it.finished()}
+            val allDone=tasks.isNotEmpty() && remaining==0
+            Text(when{
+                filter==1 -> "「未完成」筛选下没有任务"
+                filter==2 && completed==0 -> "还没有已完成的任务"
+                filter==0 && nextTask!=null && !allDone -> "今天只需完成上面这一项"
+                allDone -> "今天的任务都完成了"
+                else -> "今天没有其他待办"
+            },style=MaterialTheme.typography.titleMedium)
+            Text(when{
+                filter==1 -> "切换到「全部」可以看到今天已完成的记录。"
+                filter==2 -> "完成一次学习后，记录会出现在这里。"
+                nextTask!=null && !allDone -> "上面那张焦点卡就是今天剩下的内容，不需要在清单里再找。"
+                allDone -> "可以结束今天，或去看看明天安排；不需要为了凑时长再加任务。"
+                else -> "切换到「全部」查看当天的学习记录。"
+            },style=MaterialTheme.typography.bodyMedium)
+            if(nextTask!=null && filter==0)TextButton({open(nextTask!!.id)}){Text("回到当前任务")}
+            if(filter!=0)TextButton({filter=0}){Text("查看全部任务")}
+        } }
+        visibleTasks.filterNot{it.id==nextTask?.id}.groupBy{task->s.assignments.find{it.taskId==task.id}?.startMinute?.let{when{it<720->"上午";it<1080->"下午";else->"晚上"}} ?: "待安排"}.forEach{(part,group)->
+            item { Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                Text(part,style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)
+                HorizontalDivider(Modifier.weight(1f),color=MaterialTheme.colorScheme.outlineVariant)
+                Text("${group.sumOf{it.minutes}} 分钟",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            } }
+            items(group,key={it.id}){task->
+                val previous=group.getOrNull(group.indexOf(task)-1)?.let{t->s.assignments.find{it.taskId==t.id}}
+                val assignment=s.assignments.find{it.taskId==task.id}
+                Column(Modifier.animateItem(),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                    if(previous!=null && assignment!=null && assignment.startMinute-previous.endMinute in 5..30)
+                        Text("休息 / 转换 ${assignment.startMinute-previous.endMinute} 分钟",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    TaskCard(task,s,onQuiz=if(task.nodeId.startsWith("custom-"))null else openQuiz?.let{action->{action(task.id)}}){open(task.id)}
+                }
+            }
+        }
+        item {
+            DetailDisclosure("时间分配与安排说明") {
+                Text("优先白天学数学、下午做编程、晚上学英语；有课时换到可用窗口。任务间休息至少5分钟，上课前后各留15分钟。",style=MaterialTheme.typography.bodySmall)
+                val allocation=active.groupBy{t->s.nodes.find{it.id==t.nodeId}?.subjectId}.entries.joinToString(" · "){(id,ts)->"${subjectNames[id] ?: "其他"} ${ts.sumOf{it.minutes}}分"}
+                if(allocation.isNotEmpty())Text(allocation,style=MaterialTheme.typography.bodySmall)
+                Text("未来安排会根据真实掌握情况重算，前置知识未达标时先补基础。休息和上课不计入备考时长。",style=MaterialTheme.typography.bodySmall)
+            }
+            if(planned<target)Text(if(s.availability.any{it.dayOfWeek==date.dayOfWeek.value && it.rest})"这一天设为休息日，不补塞任务。" else "少排 ${target-planned} 分钟：剩余连续时段或可接续内容不足。可调整学习窗口后重排。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            if(planned>target)Text("保留的学习记录或手动任务超过目标，请按精力调整；不会自动加量。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton({vm.act("已保留学习记录，重新安排未开始任务"){vm.repo.plan(maxOf(date,LocalDate.now(),LocalDate.parse(s.profile.startDate)),recalculate=true)}},Modifier.fillMaxWidth()){Text("从这一天重排剩余任务")}
+        }
+    }
+    if(programEdit)StudyProgramEditor(vm,s){programEdit=false}
+    if(timetablePreview)PersonalTimetableEditor(vm){timetablePreview=false}
+}
+
+@Composable
+private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,primary:String,onStart:()->Unit,onOpen:()->Unit,onQuiz:(()->Unit)?) {
+    val node=s.nodes.find{it.id==t.nodeId}
+    val a=s.assignments.find{it.taskId==t.id}
+    val book=cn.yanxu.study.engine.StudyMaterials.fields(t.customSource)
+    val short=t.title
+    val locator=book["章节"]?.takeIf{it.isNotBlank()} ?: t.customSource.lineSequence().firstOrNull{it.isNotBlank()}.orEmpty()
+    val range=book["范围"]?.takeIf{it.isNotBlank()} ?: book["今天只读"]?.lineSequence()?.firstOrNull()?.take(80).orEmpty()
+    Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
+    Text("现在只做这一件",style=MaterialTheme.typography.titleMedium)
+    Card(onOpen,shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)) {
+        Column(Modifier.fillMaxWidth().padding(if(compact)12.dp else 20.dp),verticalArrangement=Arrangement.spacedBy(if(compact)6.dp else 10.dp)) {
+            if(compact){
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {
+                    Button(onStart,Modifier.weight(1f).heightIn(min=48.dp)){Text(primary,maxLines=1)}
+                    if(onQuiz!=null)OutlinedButton(onQuiz,Modifier.weight(1f).heightIn(min=48.dp)){Text("做5道题",maxLines=1)}
+                }
+            }
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
+                Text(a?.let{"${clock(it.startMinute)}–${clock(it.endMinute)}"} ?: "待安排",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+                Text("${subjectNames[node?.subjectId] ?: "学习"} · ${t.minutes}分钟",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+            }
+            Text(short,style=if(compact)MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,maxLines=if(compact)1 else 3,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            if(locator.isNotBlank() && !compact)Text(locator,style=MaterialTheme.typography.bodySmall,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
+            if(range.isNotBlank() && !compact)Text(range,style=MaterialTheme.typography.bodySmall,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
+            if(!compact)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically) {
+                Button(onStart,Modifier.weight(1f)){Text(primary,maxLines=1)}
+                if(onQuiz!=null)OutlinedButton(onQuiz,Modifier.weight(1f)){Text("做5道题")}
+            }
+            DetailDisclosure("完整书名、版本与材料") {
+                Text(t.title,style=MaterialTheme.typography.bodyMedium)
+                Text(t.customSource,style=MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+    }
+}
+
+
+
+

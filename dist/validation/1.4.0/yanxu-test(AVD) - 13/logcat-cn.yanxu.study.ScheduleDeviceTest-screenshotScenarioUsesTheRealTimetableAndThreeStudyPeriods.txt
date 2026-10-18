@@ -1,0 +1,401 @@
+10-17 07:14:04.768  3802  3820 I TestRunner: started: screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods(cn.yanxu.study.ScheduleDeviceTest)
+10-17 07:14:04.770  3802  3820 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@d84d2e4]
+10-17 07:14:04.918  3802  3820 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+10-17 07:14:04.940   698   797 D SplashScreenView: Build android.window.SplashScreenView{8d2b0b6 V.E...... ......ID 0,0-0,0}
+10-17 07:14:04.940   698   797 D SplashScreenView: Icon: view: null drawable: null size: 0
+10-17 07:14:04.940   698   797 D SplashScreenView: Branding: view: android.view.View{650e1b7 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+10-17 07:14:04.944   698   892 W Parcel  : Expecting binder but got null!
+10-17 07:14:04.965   995   995 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+10-17 07:14:04.978  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@3ec8703 in: PRE_ON_CREATE
+10-17 07:14:04.978  3802  3802 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+10-17 07:14:04.986  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@3ec8703 in: CREATED
+10-17 07:14:04.986  3802  3802 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=cn.yanxu.study.MainActivity@3ec8703
+10-17 07:14:04.987  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@3ec8703 in: STARTED
+10-17 07:14:04.988  3802  3802 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=cn.yanxu.study.MainActivity@3ec8703
+10-17 07:14:04.990  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@3ec8703 in: RESUMED
+10-17 07:14:04.990  3802  3802 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=cn.yanxu.study.MainActivity@3ec8703
+10-17 07:14:05.004  3802  3831 W Parcel  : Expecting binder but got null!
+10-17 07:14:05.011   995  1386 D EGL_emulation: app_time_stats: avg=279.67ms min=5.85ms max=3023.90ms count=12
+10-17 07:14:05.017  3802  3802 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+10-17 07:14:05.140   698   892 D EGL_emulation: app_time_stats: avg=510.98ms min=3.52ms max=3211.29ms count=7
+10-17 07:14:05.153   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042790
+10-17 07:14:05.156   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+10-17 07:14:05.164   148   148 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+10-17 07:14:05.166   514  1588 W Gralloc4: allocator 4.x is not supported
+10-17 07:14:05.184   514   540 W ziparchive: Unable to open '/data/app/~~sPliaMmiPYkL9SP_mPh4kQ==/cn.yanxu.study-SOQ_nbiTlO0sT88IyyAVmA==/base.dm': No such file or directory
+10-17 07:14:05.186   514   540 I ActivityTaskManager: Displayed cn.yanxu.study/.MainActivity: +258ms
+10-17 07:14:05.194   514  3917 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:14:05.197   514  3917 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+10-17 07:14:05.199   514  3917 D EGL_emulation: eglCreateContext: 0x77cd51d49d50: maj 3 min 0 rcv 3
+10-17 07:14:05.204   514  3917 D EGL_emulation: eglMakeCurrent: 0x77cd51d49d50: ver 3 0 (tinfo 0x77cf6da0b100) (first time)
+10-17 07:14:05.206  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+10-17 07:14:05.214  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+10-17 07:14:05.214  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, false)
+10-17 07:14:05.214  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:14:05.218  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:14:05.264   514  1588 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:14:05.304   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040510
+10-17 07:14:05.304   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040390
+10-17 07:14:05.311   995  1476 D OneSearchSuggestProvider: Shut down the binder channel
+10-17 07:14:05.315   995  1014 I s.nexuslauncher: oneway function results for code 2 on binder at 0x77cce1d78660 will be dropped but finished with status UNKNOWN_TRANSACTION
+10-17 07:14:05.317  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+10-17 07:14:05.317  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[6]
+10-17 07:14:05.317  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[6]
+10-17 07:14:05.317  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[6]
+10-17 07:14:05.317  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+10-17 07:14:05.317  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+10-17 07:14:05.317  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+10-17 07:14:05.318  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+10-17 07:14:05.318  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: 2023011913_en[5]
+10-17 07:14:05.318  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: 2023011913_en[5]
+10-17 07:14:05.319  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[6]
+10-17 07:14:05.319  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[6]
+10-17 07:14:05.346   514   758 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:14:05.372   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042e50
+10-17 07:14:05.375   995   995 D MainContentCaptureSession: Flushing 3 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+10-17 07:14:05.375   995   995 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+10-17 07:14:05.403   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042610
+10-17 07:14:05.403   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca043510
+10-17 07:14:05.436   698   892 D EGL_emulation: app_time_stats: avg=172.40ms min=15.50ms max=1925.49ms count=14
+10-17 07:14:05.548   514  1671 W InputManager-JNI: Input channel object 'f11540f Splash Screen cn.yanxu.study (client)' was disposed without first being removed with the input manager!
+10-17 07:14:05.620   336   336 E android.hardware.power.stats@1.0-service-mock: Failed to getEnergyData
+10-17 07:14:05.730   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca044410
+10-17 07:14:05.730   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040270
+10-17 07:14:05.730   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca044590
+10-17 07:14:05.730   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca044590
+10-17 07:14:05.730   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040270
+10-17 07:14:06.436   698   892 D EGL_emulation: app_time_stats: avg=6.35ms min=1.00ms max=36.25ms count=55
+10-17 07:14:06.503  3873  3884 W anxu.study.test: Cleared Reference was only reachable from finalizer (only reported once)
+10-17 07:14:06.787  3802  3919 V UiAutomation: Init UiAutomation@a3c4bcd[id=1, flags=0]
+10-17 07:14:06.787  1253  1587 I AiAiEcho: Settings cha with uri: content://settings/secure/accessibility_enabled
+10-17 07:14:06.794  1253  1507 I AiAiEcho: Predicting[0]:
+10-17 07:14:06.794  1253  1507 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+10-17 07:14:06.795  1253  1507 I AiAiEcho: Predicting[0]:
+10-17 07:14:06.795  1253  1507 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+10-17 07:14:06.795  1253  1507 I AiAiEcho: Predicting[0]:
+10-17 07:14:06.795  1253  1507 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+10-17 07:14:06.798  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+10-17 07:14:06.799   382  1154 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=2000 => granted (114 us)
+10-17 07:14:06.801  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+10-17 07:14:06.801  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+10-17 07:14:06.810   382  1154 W ServiceManager: Permission failure: android.permission.CAPTURE_BLACKOUT_CONTENT from uid=2000 pid=3780
+10-17 07:14:06.810   382  1154 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=2000 => denied (341 us)
+10-17 07:14:06.823  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+10-17 07:14:06.823  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+10-17 07:14:06.826   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+10-17 07:14:06.826  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+10-17 07:14:06.827  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+10-17 07:14:06.827  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+10-17 07:14:06.828  3780  3800 I Gralloc4: mapper 4.x is not supported
+10-17 07:14:06.828  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+10-17 07:14:06.844   698   698 D SsMediaDataProvider: Forwarding Smartspace updates []
+10-17 07:14:06.849   698   698 D SsMediaDataProvider: Forwarding Smartspace updates []
+10-17 07:14:06.849   698   698 D SsMediaDataProvider: Forwarding Smartspace updates []
+10-17 07:14:06.861  1488  1749 I A       : NGA disabled due to not being eligible.
+10-17 07:14:06.888  3780  3800 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:14:06.900  3780  3923 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+10-17 07:14:06.902  3780  3923 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+10-17 07:14:06.907  3780  3923 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+10-17 07:14:06.928  3780  3923 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:14:06.931  3780  3923 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+10-17 07:14:06.933  3780  3923 D EGL_emulation: eglCreateContext: 0x731fa00a5d50: maj 3 min 0 rcv 3
+10-17 07:14:06.935  3780  3923 D EGL_emulation: eglMakeCurrent: 0x731fa00a5d50: ver 3 0 (tinfo 0x7321cdd2f080) (first time)
+10-17 07:14:07.310  3802  3831 D EGL_emulation: app_time_stats: avg=1068.44ms min=502.41ms max=1634.47ms count=2
+10-17 07:14:08.457  3780  3798 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+10-17 07:14:08.458  3780  3798 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+10-17 07:14:08.458  3780  3798 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+10-17 07:14:08.458  3780  3798 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+10-17 07:14:08.458  3780  3798 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+10-17 07:14:08.696  3802  3831 D EGL_emulation: app_time_stats: avg=692.76ms min=24.67ms max=1360.85ms count=2
+10-17 07:14:09.521   307  3925 I resolv  : GetAddrInfoHandler::run: {0 786432 0 983040 10119 0}
+10-17 07:14:09.524  1127  2580 W enyb    : [{0}] Failed to resolve name. status={1}
+10-17 07:14:10.249  1759  2201 I ProtoXDBBufferWrapper: ProtoXDBBufferWrapper.flushToStorage():153 Flushed 18 data item(s) to storage.
+10-17 07:14:10.418  3802  3831 D EGL_emulation: app_time_stats: avg=245.96ms min=25.56ms max=1426.31ms count=7
+10-17 07:14:10.474  1371  3928 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+10-17 07:14:10.497  1371  3928 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2627305025100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+10-17 07:14:10.510  1371  3928 I GmsDebugLogger: [73] 1801
+10-17 07:14:10.512  1371  3928 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+10-17 07:14:10.512  1371  3928 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:262730502100800],[MlkitOcrCommon.optional:231818100800]
+10-17 07:14:10.514  1371  3928 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+10-17 07:14:10.514  1371  3928 I GmsDebugLogger: [83] 1 [vision.ocr]
+10-17 07:14:10.515  1371  3927 W Vision  : Request for optional module download of ocr failed. Request again.
+10-17 07:14:10.518  1371  3927 W Vision  : Would have logged:
+10-17 07:14:10.518  1371  3927 W Vision  : # dsae@37884fe7
+10-17 07:14:10.518  1371  3927 I Vision  : Schedule retrying download ocr at 157518 with backoff 80 seconds
+10-17 07:14:11.868  3780  3798 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+10-17 07:14:11.868  3780  3798 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+10-17 07:14:11.868  3780  3798 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+10-17 07:14:11.868  3780  3798 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+10-17 07:14:11.868  3780  3798 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+10-17 07:14:11.868  3780  3798 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+10-17 07:14:11.868  3780  3798 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+10-17 07:14:11.868  3780  3798 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+10-17 07:14:11.868  3780  3798 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+10-17 07:14:11.868  3780  3798 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+10-17 07:14:12.106  3802  3831 D EGL_emulation: app_time_stats: avg=239.38ms min=11.16ms max=1344.37ms count=7
+10-17 07:14:12.317  3802  3802 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+10-17 07:14:12.317  3802  3802 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+10-17 07:14:13.895  3802  3831 D EGL_emulation: app_time_stats: avg=102.18ms min=10.49ms max=1292.36ms count=17
+10-17 07:14:14.501  3802  3802 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+10-17 07:14:14.501  3802  3802 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+10-17 07:14:14.952  3802  3831 D EGL_emulation: app_time_stats: avg=26.06ms min=6.84ms max=80.22ms count=35
+10-17 07:14:14.957  3802  3802 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+10-17 07:14:14.957  3802  3802 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+10-17 07:14:14.994  3802  3831 W Parcel  : Expecting binder but got null!
+10-17 07:14:15.053  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+10-17 07:14:15.214  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+10-17 07:14:15.218  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+10-17 07:14:15.218  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, false)
+10-17 07:14:15.218  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:14:15.226  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:14:15.407   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03ea10
+10-17 07:14:15.408   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca035710
+10-17 07:14:15.975  3802  3831 D EGL_emulation: app_time_stats: avg=15.03ms min=7.29ms max=66.46ms count=51
+10-17 07:14:16.364  3780  3798 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+10-17 07:14:16.364  3780  3798 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+10-17 07:14:16.364  3780  3798 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+10-17 07:14:16.364  3780  3798 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+10-17 07:14:16.364  3780  3798 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+10-17 07:14:16.364  3780  3798 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+10-17 07:14:16.365  3780  3798 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+10-17 07:14:16.365  3780  3798 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+10-17 07:14:16.365  3780  3798 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+10-17 07:14:16.365  3780  3798 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:272)
+10-17 07:14:16.665  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@3ec8703 in: PAUSED
+10-17 07:14:16.666  3802  3802 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=cn.yanxu.study.MainActivity@3ec8703
+10-17 07:14:16.666   698   797 D SplashScreenView: Build android.window.SplashScreenView{e1208a8 V.E...... ......ID 0,0-0,0}
+10-17 07:14:16.666   698   797 D SplashScreenView: Icon: view: null drawable: null size: 0
+10-17 07:14:16.666   698   797 D SplashScreenView: Branding: view: android.view.View{6410fc1 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+10-17 07:14:16.683   698   892 W Parcel  : Expecting binder but got null!
+10-17 07:14:16.707   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042f70
+10-17 07:14:16.707   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca043450
+10-17 07:14:16.738  3873  3892 W Parcel  : Expecting binder but got null!
+10-17 07:14:16.810   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca0433f0
+10-17 07:14:16.810   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca0433f0
+10-17 07:14:16.831   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040e10
+10-17 07:14:16.831   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042130
+10-17 07:14:16.840   995  1007 W System  : A resource failed to call release.
+10-17 07:14:16.843   995  1007 W System  : A resource failed to call release.
+10-17 07:14:16.846   995  1007 W System  : A resource failed to call release.
+10-17 07:14:16.856   514   540 W ziparchive: Unable to open '/data/app/~~VB_MS7uvn55NjBl271xGtg==/cn.yanxu.study.test-ZOfMhhPo9uMDy7uuQ5WYUA==/base.dm': No such file or directory
+10-17 07:14:16.858   514   540 I ActivityTaskManager: Displayed cn.yanxu.study.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +204ms
+10-17 07:14:16.882   698   892 D EGL_emulation: app_time_stats: avg=729.10ms min=3.14ms max=11006.09ms count=16
+10-17 07:14:16.929   995   995 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+10-17 07:14:16.946   514  1304 W AppSearchIcing: icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+10-17 07:14:16.948   995  1476 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=Q0{delegate=L0{logId=13, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=y1.J@96bc98f
+10-17 07:14:16.963   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042910
+10-17 07:14:16.963   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042910
+10-17 07:14:16.980  1253  1507 I AiAiEcho: Predicting[0]:
+10-17 07:14:16.982  1253  1507 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+10-17 07:14:16.983  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+10-17 07:14:16.993  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+10-17 07:14:16.995  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+10-17 07:14:17.014  1488  1488 I A       : Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+10-17 07:14:17.017  3802  3831 D EGL_emulation: app_time_stats: avg=13.94ms min=6.18ms max=35.92ms count=47
+10-17 07:14:17.037   995   995 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+10-17 07:14:17.037   995   995 D MainContentCaptureSession: Flushing 32 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+10-17 07:14:17.071   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03d870
+10-17 07:14:17.114   698   698 D SsMediaDataProvider: Forwarding Smartspace updates []
+10-17 07:14:17.115  1488  1488 W A       : Can't get WAA status for Mavatar!
+10-17 07:14:17.115  1488  1488 W A       : java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.apps.tiktok.dataservice.z.b(PG:1)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.apps.tiktok.dataservice.at.a(PG:1)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.apps.tiktok.tracing.ec.a(PG:2)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.aj.a(PG:2)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.ac.apply(PG:1)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.h.e(PG:2)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.j.run(PG:9)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.d.i(PG:1)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.d.l(PG:12)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.d.n(PG:2)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.i.f(PG:1)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.common.util.concurrent.j.run(PG:12)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+10-17 07:14:17.115  1488  1488 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:17.115  1488  1488 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+10-17 07:14:17.115  1488  1488 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+10-17 07:14:17.115  1488  1488 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:17.122   326   369 I RanchuHwc: validateDisplay: layer 40 CompositionType 1, fallback to client
+10-17 07:14:17.123   326   369 I RanchuHwc: validateDisplay: layer 38 CompositionType 1, fallback to client
+10-17 07:14:17.123   326   369 I RanchuHwc: validateDisplay: layer 41 CompositionType 1, fallback to client
+10-17 07:14:17.185   307  3946 I resolv  : GetAddrInfoHandler::run: {0 262144 0 983040 10120 0}
+10-17 07:14:17.192   326   369 I RanchuHwc: validateDisplay: layer 40 CompositionType 1, fallback to client
+10-17 07:14:17.192   326   369 I RanchuHwc: validateDisplay: layer 38 CompositionType 1, fallback to client
+10-17 07:14:17.192   326   369 I RanchuHwc: validateDisplay: layer 41 CompositionType 1, fallback to client
+10-17 07:14:17.203   307  3947 I resolv  : GetAddrInfoHandler::run: {0 262144 0 983040 10120 0}
+10-17 07:14:17.209   326   369 I RanchuHwc: validateDisplay: layer 40 CompositionType 1, fallback to client
+10-17 07:14:17.209   326   369 I RanchuHwc: validateDisplay: layer 38 CompositionType 1, fallback to client
+10-17 07:14:17.209   326   369 I RanchuHwc: validateDisplay: layer 41 CompositionType 1, fallback to client
+10-17 07:14:17.213  1488  1783 W A       : v2 eligibility check failed
+10-17 07:14:17.213  1488  1783 W A       : com.google.android.libraries.search.q.a.b: com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:17.213  1488  1783 W A       : 	at com.google.android.libraries.search.q.a.j.apply(PG:3)
+10-17 07:14:17.213  1488  1783 W A       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+10-17 07:14:17.213  1488  1783 W A       : 	at com.google.common.util.concurrent.a.e(PG:2)
+10-17 07:14:17.213  1488  1783 W A       : 	at com.google.common.util.concurrent.c.run(PG:12)
+10-17 07:14:17.213  1488  1783 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+10-17 07:14:17.213  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:17.213  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:17.213  1488  1783 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+10-17 07:14:17.213  1488  1783 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+10-17 07:14:17.213  1488  1783 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:17.213  1488  1783 W A       : Caused by: com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:17.213  1488  1783 W A       : 	at com.google.frameworks.client.data.android.y.run(PG:7)
+10-17 07:14:17.213  1488  1783 W A       : 	... 6 more
+10-17 07:14:17.213  1488  1783 W A       : Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+10-17 07:14:17.213  1488  1783 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+10-17 07:14:17.226  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+10-17 07:14:17.229  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+10-17 07:14:17.230   326   369 I RanchuHwc: validateDisplay: layer 40 CompositionType 1, fallback to client
+10-17 07:14:17.230   326   369 I RanchuHwc: validateDisplay: layer 38 CompositionType 1, fallback to client
+10-17 07:14:17.230   326   369 I RanchuHwc: validateDisplay: layer 41 CompositionType 1, fallback to client
+10-17 07:14:17.230   995   995 D MainContentCaptureSession: Flushing 0 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_ROOT
+10-17 07:14:17.234  1488  1783 W A       : unable to retrieve gws prefs while getting consent state
+10-17 07:14:17.234  1488  1783 W A       : com.google.android.libraries.search.q.a.b: com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:17.234  1488  1783 W A       : 	at com.google.android.libraries.search.q.a.j.apply(PG:3)
+10-17 07:14:17.234  1488  1783 W A       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+10-17 07:14:17.234  1488  1783 W A       : 	at com.google.common.util.concurrent.a.e(PG:2)
+10-17 07:14:17.234  1488  1783 W A       : 	at com.google.common.util.concurrent.c.run(PG:12)
+10-17 07:14:17.234  1488  1783 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+10-17 07:14:17.234  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:17.234  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:17.234  1488  1783 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+10-17 07:14:17.234  1488  1783 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+10-17 07:14:17.234  1488  1783 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:17.234  1488  1783 W A       : Caused by: com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:17.234  1488  1783 W A       : 	at com.google.frameworks.client.data.android.y.run(PG:7)
+10-17 07:14:17.234  1488  1783 W A       : 	... 6 more
+10-17 07:14:17.234  1488  1783 W A       : Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+10-17 07:14:17.234  1488  1783 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+10-17 07:14:17.234  1253  1253 W ContentCaptureService: handleSendEvents() received empty list of events
+10-17 07:14:17.237  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=-1 fieldName=null extras=null}, false)
+10-17 07:14:17.237  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:14:17.241  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:14:17.249  1488  1788 I A       : GMSCore Auth returned 0 accounts.
+10-17 07:14:17.249  1488  1788 I A       : GoogleOwnersProvider returned 0 accounts.
+10-17 07:14:17.254   326   369 I RanchuHwc: validateDisplay: layer 40 CompositionType 1, fallback to client
+10-17 07:14:17.254   326   369 I RanchuHwc: validateDisplay: layer 38 CompositionType 1, fallback to client
+10-17 07:14:17.254   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca0430f0
+10-17 07:14:17.265   698   892 D EGL_emulation: app_time_stats: avg=449.22ms min=3.62ms max=10005.85ms count=24
+10-17 07:14:17.274   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040390
+10-17 07:14:17.274   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040390
+10-17 07:14:17.275   326   369 I RanchuHwc: validateDisplay: layer 40 CompositionType 1, fallback to client
+10-17 07:14:17.275   326   369 I RanchuHwc: validateDisplay: layer 38 CompositionType 1, fallback to client
+10-17 07:14:17.301   514  1672 W InputManager-JNI: Input channel object '35741cb Splash Screen cn.yanxu.study.test (client)' was disposed without first being removed with the input manager!
+10-17 07:14:17.317  3802  3831 D OpenGLRenderer: endAllActiveAnimators on 0x77cdd1da1920 (UnprojectedRipple) with handle 0x77cce1d7ddf0
+10-17 07:14:17.327   307  3948 I resolv  : GetAddrInfoHandler::run: {0 262144 0 983040 10120 0}
+10-17 07:14:17.329   307  3949 I resolv  : GetAddrInfoHandler::run: {0 262144 0 983040 10120 0}
+10-17 07:14:17.351  1488  1783 W A       : GetSuggestions failed
+10-17 07:14:17.351  1488  1783 W A       : com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:17.351  1488  1783 W A       : 	at com.google.frameworks.client.data.android.y.run(PG:7)
+10-17 07:14:17.351  1488  1783 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+10-17 07:14:17.351  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:17.351  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:17.351  1488  1783 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+10-17 07:14:17.351  1488  1783 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+10-17 07:14:17.351  1488  1783 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:17.351  1488  1783 W A       : Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+10-17 07:14:17.351  1488  1783 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+10-17 07:14:17.353  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@3ec8703 in: STOPPED
+10-17 07:14:17.353  3802  3802 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=cn.yanxu.study.MainActivity@3ec8703
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: Unable to get suggestions from AGA
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: io.grpc.StatusRuntimeException: UNKNOWN
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: 	at k2.c.o(Unknown Source:72)
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: 	at io.grpc.internal.l.b(Unknown Source:32)
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: 	at io.grpc.internal.l.a(Unknown Source:14)
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: 	at io.grpc.internal.x.run(Unknown Source:6)
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: 	at io.grpc.internal.H1.run(Unknown Source:16)
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:17.354   995  3945 E OneSearchSuggestProvider: 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:17.386   514  1672 W InputManager-JNI: Input channel object 'fce602e cn.yanxu.study/cn.yanxu.study.MainActivity (client)' was disposed without first being removed with the input manager!
+10-17 07:14:17.404  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@3ec8703 in: DESTROYED
+10-17 07:14:17.404  3802  3802 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+10-17 07:14:17.422  3802  3820 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@d84d2e4]
+10-17 07:14:17.446   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca0422b0
+10-17 07:14:17.446   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03f070
+10-17 07:14:17.446   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03f070
+10-17 07:14:17.448   514  1672 W InputManager-JNI: Input channel object '6ded688 cn.yanxu.study/cn.yanxu.study.MainActivity (client)' was disposed without first being removed with the input manager!
+10-17 07:14:17.462  3802  3820 E TestRunner: failed: screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods(cn.yanxu.study.ScheduleDeviceTest)
+10-17 07:14:17.462  3802  3820 E TestRunner: ----- begin exception -----
+10-17 07:14:17.465  3802  3820 E TestRunner: java.lang.AssertionError: Failed: performScrollToNode(Text + InputText + EditableText contains '例题1 · PDF第8页' (ignoreCase: false))
+10-17 07:14:17.465  3802  3820 E TestRunner: Reason: Expected exactly '1' node but found '2' nodes that satisfy: (ScrollToIndex is defined)
+10-17 07:14:17.465  3802  3820 E TestRunner: Nodes found:
+10-17 07:14:17.465  3802  3820 E TestRunner: 1) Node #2931 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px
+10-17 07:14:17.465  3802  3820 E TestRunner: CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@e97ff6b'
+10-17 07:14:17.465  3802  3820 E TestRunner: IsTraversalGroup = 'true'
+10-17 07:14:17.465  3802  3820 E TestRunner: VerticalScrollAxisRange = 'ScrollAxisRange(value=402.0, maxValue=502.0, reverseScrolling=false)'
+10-17 07:14:17.465  3802  3820 E TestRunner: Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+10-17 07:14:17.465  3802  3820 E TestRunner: Has 11 children, 3 siblings
+10-17 07:14:17.465  3802  3820 E TestRunner: 2) Node #3004 at (l=0.0, t=210.0, r=1080.0, b=2209.0)px
+10-17 07:14:17.465  3802  3820 E TestRunner: CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@cc7879e'
+10-17 07:14:17.465  3802  3820 E TestRunner: IsTraversalGroup = 'true'
+10-17 07:14:17.465  3802  3820 E TestRunner: VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+10-17 07:14:17.465  3802  3820 E TestRunner: Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+10-17 07:14:17.465  3802  3820 E TestRunner: Has 5 children, 2 siblings
+10-17 07:14:17.465  3802  3820 E TestRunner:
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:281)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:240)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at cn.yanxu.study.ScheduleDeviceTest.screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods(ScheduleDeviceTest.kt:64)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:565)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:370)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:439)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:235)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:369)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:413)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:235)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:368)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:426)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:235)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:367)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.EspressoLink.withStrategy(EspressoLink.android.kt:69)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:366)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:148)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:365)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:139)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:364)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:295)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+10-17 07:14:17.465  3802  3820 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2361)
+10-17 07:14:17.465  3802  3820 E TestRunner: ----- end exception -----
+10-17 07:14:17.478   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042490
+10-17 07:14:17.478   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042190
+10-17 07:14:17.478   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca0423d0
+10-17 07:14:17.478   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042430
+10-17 07:14:17.478  3802  3820 I TestRunner: finished: screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods(cn.yanxu.study.ScheduleDeviceTest)

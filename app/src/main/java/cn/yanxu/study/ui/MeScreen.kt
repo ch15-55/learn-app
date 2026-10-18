@@ -1,0 +1,185 @@
+package cn.yanxu.study.ui
+
+import android.Manifest
+import android.app.Activity
+import android.os.Build
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.core.content.pm.PackageInfoCompat
+import cn.yanxu.study.data.*
+import cn.yanxu.study.engine.StudyProgram
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
+
+@Composable fun MeScreen(vm: StudyViewModel,s: StudySnapshot) {
+    val context=LocalContext.current
+    var edit by remember{mutableStateOf(false)}
+    var programEdit by remember{mutableStateOf(false)}
+    val program=remember(s.versions){StudyProgram.from(s)}
+    var restore by remember{mutableStateOf<RestorePreview?>(null)}
+    var plan by remember{mutableStateOf<ImportedPlan?>(null)}
+    var planOver by remember{mutableStateOf<Pair<android.net.Uri,String>?>(null)}
+    var undo by remember{mutableStateOf(false)}
+    var undoBudget by remember{mutableStateOf<String?>(null)}
+    var notificationAsked by rememberSaveable{mutableStateOf(false)}
+    val theme by vm.theme.collectAsState()
+    val reminders by vm.reminders.collectAsState()
+    val roastRollover by vm.roastRollover.collectAsState()
+    val hour by vm.reminderHour.collectAsState()
+    val roastNotify by vm.roastNotifications.collectAsState()
+    val rolloverMinute by vm.rolloverMinute.collectAsState()
+    var boundary by remember(rolloverMinute){mutableStateOf(clock(rolloverMinute))}
+    var hourText by remember(hour){mutableStateOf(hour.toString())}
+    val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->if(uri!=null)vm.act("完整备份已导出"){vm.backups.export(uri)}}
+    val load=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null)vm.act{
+        require(vm.timerTask.value==null){"请先暂停学习计时再恢复"}
+        val preview=vm.backups.preview(uri);withContext(Dispatchers.Main){restore=preview}
+    }}
+    val progress=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")){uri->if(uri!=null)vm.act("学习进度已导出，不包含原始照片"){vm.backups.exportProgress(uri)}}
+    val importPlan=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null)vm.actResult({
+        val preview=vm.backups.previewPlan(uri);withContext(Dispatchers.Main){plan=preview}
+    }){err->
+        if(err==null)Unit
+        else if(err.contains("全天已有"))planOver=uri to err
+        else vm.message.value=err
+    }}
+    val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->
+        notificationAsked=true
+        if(granted)vm.setReminders(true,hour) else vm.message.value="未授予通知权限。若系统不再询问，请打开系统通知设置"
+    }
+    val roastPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->vm.message.value=if(granted)"欠任务通知已就绪" else "狠话会保留在首页，任务仍会自动顺延"}
+    LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
+        item { Text("个人空间 / ME",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary);Spacer(Modifier.height(12.dp));Text("我的学习档案",style=MaterialTheme.typography.headlineMedium);Text("本地保存 · 无需登录 · 离线可用",Modifier.padding(top=8.dp),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant) }
+        item { SurfaceCard {
+            Text(s.goal.school,style=MaterialTheme.typography.titleLarge);Text(s.goal.major)
+            Text("${s.goal.subjects} · 目标 ${s.goal.math+s.goal.cs+s.goal.english+s.goal.politics} 分")
+            Text("${s.goal.examDate}${if(s.goal.provisional)"（预计日期，待官方公布）" else ""}")
+            Text(if(program?.enabled==true)"小步模式 · 今日目标 ${program.minutes(s,LocalDate.now())} 分钟" else "每天 ${s.profile.dailyMinutes} 分钟 · ${s.profile.startDate} 开始")
+            TextButton({edit=true}){Text("编辑目标与规划规则")}
+        } }
+        item { SurfaceCard {
+            Text("按你手头的书，小步推进",style=MaterialTheme.typography.titleMedium)
+            Text("张宇高数 · 王道计组和计网 · C++ · 黄皮书词汇与阅读")
+            Text(if(program?.enabled==true)"${program.initialMinutes} 分钟起步，稳定完成后每天总量加 ${program.dailyStep} 分钟，逐渐到 ${program.ceilingMinutes} 分钟。上课与休息优先。" else "小步模式已暂停，使用常规目标。",style=MaterialTheme.typography.bodySmall)
+            TextButton({programEdit=true}){Text("调整每日时长与增长节奏")}
+        } }
+        item { Section("手机管控","一小时专注；退出需三次确认，每次等待3秒。放行QQ、微信及必要系统界面。") {
+            Button({context.startActivity(android.content.Intent(context,cn.yanxu.study.guard.FocusGuardActivity::class.java))}) { Text("打开手机管控") }
+        } }
+        item { Section("显示与提醒") {
+            Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) { listOf("system" to "跟随系统","light" to "浅色","dark" to "深色").forEach{(key,label)->FilterChip(theme==key,{vm.setTheme(key)},label={Text(label)})} }
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text("每日学习 / 到期复习提醒",Modifier.weight(1f).padding(top=12.dp))
+                Switch(reminders,{enabled->if(enabled && Build.VERSION.SDK_INT>=33)permission.launch(Manifest.permission.POST_NOTIFICATIONS) else vm.setReminders(enabled,hour)})
+            }
+            Field("提醒时间（小时，0–23）",hourText,{hourText=it},numeric=true)
+            TextButton({val h=hourText.toIntOrNull();if(h!=null && h in 0..23)vm.setReminders(reminders,h) else vm.message.value="请输入0至23的小时"}){Text(if(hourText.toIntOrNull()==hour)"提醒时间已生效：${hour}时" else "保存提醒时间")}
+            Text(if(hourText.toIntOrNull()==hour)"当前生效的是 ${hour} 时。改数字后要点保存才会换时间。" else "输入的 ${hourText} 时还未保存，现在仍是 ${hour} 时。",style=MaterialTheme.typography.bodySmall)
+            val notificationsOn=if(Build.VERSION.SDK_INT>=33)ContextCompat.checkSelfPermission(context,Manifest.permission.POST_NOTIFICATIONS)==android.content.pm.PackageManager.PERMISSION_GRANTED else androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
+            val activity=context as? Activity
+            val permanent=notificationAsked && !notificationsOn && activity!=null && Build.VERSION.SDK_INT>=33 && !ActivityCompat.shouldShowRequestPermissionRationale(activity,Manifest.permission.POST_NOTIFICATIONS)
+            if(!notificationsOn){
+                Text(if(permanent)"通知权限已被永久拒绝，系统不会再弹出请求。" else "通知未开启时，提醒只留在页面里。",style=MaterialTheme.typography.bodySmall)
+                TextButton({context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,context.packageName))}){Text("打开系统通知设置")}
+            }
+        } }
+        item { Section("狠话督学与文案") {
+            Text("${vm.repo.motivation.size(Voice.ENCOURAGEMENT)}句鼓励 · ${vm.repo.motivation.size(Voice.ROAST)}句狠话，点文案换下一句；看过的句子本机记住，全部看完后停止切换。")
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text("未完成任务：自动顺延",Modifier.weight(1f).padding(top=12.dp))
+                Switch(roastRollover,{vm.setRoastRollover(it)})
+            }
+            Row{Text("未完成任务：发送狠话通知",Modifier.weight(1f));Switch(roastNotify,{vm.setRolloverPreferences(it,rolloverMinute)})}
+            Field("日结时间 HH:mm（00:00–07:00）",boundary,{boundary=it})
+            TextButton({vm.act{vm.setRolloverPreferences(roastNotify,parseClock(boundary))}}){Text("保存日结时间")}
+            Text("默认07:00静默结算，已设置的时间会保留。系统后台可能延后，打开App会补处理。通知与自动顺延分别控制，旧任务按当日额度分批续学。",style=MaterialTheme.typography.bodySmall)
+            TextButton({if(Build.VERSION.SDK_INT>=33)roastPermission.launch(Manifest.permission.POST_NOTIFICATIONS) else context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,context.packageName))}){Text("开启欠任务通知权限")}
+        } }
+        item { Section("数据备份与恢复","ZIP包含完整学习档案与附件。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。") {
+            Button({export.launch("YanXu-backup-${LocalDate.now()}.zip")}){Text("导出完整 ZIP 备份")}
+            OutlinedButton({load.launch(arrayOf("application/zip","application/octet-stream"))}){Text("选择备份并预览恢复")}
+            val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.take(3) ?: emptyList()
+            safety.forEach{file->TextButton({vm.act{val p=vm.backups.preview(android.net.Uri.fromFile(file));withContext(Dispatchers.Main){restore=p}}}){Text("恢复前安全副本：${java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(16)}")}}
+        } }
+        item { Section("与 Codex 协作","导出学习进度，请Codex根据JSON Schema生成新计划，确认差异后导入。无需云端API。") {
+            OutlinedButton({progress.launch("YanXu-progress-${LocalDate.now()}.json")}){Text("导出学习进度 JSON")}
+            OutlinedButton({importPlan.launch(arrayOf("application/json","text/plain","application/octet-stream"))}){Text("导入新计划并预览")}
+            TextButton({undo=true},enabled=s.versions.any{it.undoJson.isNotBlank()}){Text("撤销最近导入的计划")}
+            s.versions.filter{it.undoJson.isNotBlank() || it.id==PERSONAL_TIMETABLE_VERSION}.take(3).forEach{Text(it.description,style=MaterialTheme.typography.bodySmall)}
+        } }
+        item {
+            // longVersionCode 需要 API 28；用 androidx 兼容方法，API 26/27 上不再静默取空。
+            val appVersion=runCatching{context.packageManager.getPackageInfo(context.packageName,0).let{"${it.versionName}（${PackageInfoCompat.getLongVersionCode(it)}）"}}.getOrDefault("")
+            SurfaceCard { DetailDisclosure("研序 $appVersion · 关于你的数据") {
+            Text("学习照片仅保存在设备内。无广告、无账号、无API密钥，不上传学习资料。卸载将移除本地数据，请定期导出备份。")
+            Text("图片通过系统相机、照片选择器获取。自评与正确率用于安排复习，不提供自动批改或录取预测。",style=MaterialTheme.typography.bodySmall)
+            Text("教材版本是手头的2026年12月考试适用书，封面年份不是考试年份。知识结构参考年份写在各知识点上。考试日期是目标里的${s.goal.examDate}${if(s.goal.provisional)"，目前仍是预计日期" else ""}。",style=MaterialTheme.typography.bodySmall)
+        } } }
+    }
+    if(edit)ProfileEditor(vm,s){edit=false}
+    if(programEdit)StudyProgramEditor(vm,s){programEdit=false}
+    restore?.let{r->Confirm("恢复备份？","备份含 ${r.bundle.data.tasks.size} 项任务、${r.bundle.data.images.size} 份附件、${r.bundle.data.attempts.size} 次练习。当前数据将被替换；恢复前自动保存本地安全副本。${if(r.safetyNote.isBlank())"" else "\n\n"+r.safetyNote}",
+        {vm.act{vm.backups.discard(r)};restore=null},{vm.act("备份已恢复"){
+            require(vm.timerTask.value==null){"请先暂停计时"};vm.backups.restore(r);withContext(Dispatchers.Main){restore=null}
+        }})}
+    planOver?.let{(uri,text)->Confirm("这一天会超过全天额度",text+"\n\n确认后才导入，不会静默加量。",{planOver=null},{
+        vm.actResult({val preview=vm.backups.previewPlan(uri,true);withContext(Dispatchers.Main){plan=preview;planOver=null}}){err->if(err!=null)vm.message.value=err}
+    })}
+    plan?.let{p->
+        val replace=p.replacedIds.size
+        val detail=p.tasks.take(8).joinToString("\n"){t->"${t.date} ${p.assignments.find{it.taskId==t.id}?.let{clock(it.startMinute)} ?: ""} · ${t.title} · ${t.minutes}分钟"}
+        Confirm("应用新计划？","将替换 $replace 项未开始任务，导入 ${p.tasks.size} 项。学习记录会保留，可在开始学习前撤销。\n\n$detail${if(p.tasks.size>8)"\n其余${p.tasks.size-8}项" else ""}",{plan=null},{vm.act("新计划已导入"){vm.backups.applyPlan(p);withContext(Dispatchers.Main){plan=null}}})
+    }
+    if(undo)Confirm("撤销计划导入？","恢复导入前的未开始任务、时段和来源。若导入任务已有学习记录，将保留记录并拒绝覆盖。当前额度装不下时会先问你，不会悄悄加量或截断。",{undo=false},{
+        vm.actResult({vm.backups.undoPlan()}){err->
+            undo=false
+            if(err==null)vm.message.value="已撤销导入"
+            else if(err.contains("当前每日额度"))undoBudget=err
+            else vm.message.value=err
+        }
+    })
+    undoBudget?.let{text->Confirm("当前额度装不下原计划",text+"\n\n可以按原时长恢复，这一天会超过当前额度；也可以先不撤销。",{undoBudget=null},{
+        vm.act("已按原计划恢复，这一天超过当前额度"){vm.backups.undoPlan(true)}
+        undoBudget=null
+    })}
+}
+
+@Composable fun ProfileEditor(vm: StudyViewModel,s: StudySnapshot,close: ()->Unit) {
+    var school by remember{mutableStateOf(s.goal.school)};var major by remember{mutableStateOf(s.goal.major)};var date by remember{mutableStateOf(s.goal.examDate)}
+    var provisional by remember{mutableStateOf(s.goal.provisional)};var minutes by remember{mutableStateOf(s.profile.dailyMinutes.toString())}
+    var growth by remember{mutableStateOf(s.profile.willingToIncrease)};var start by remember{mutableStateOf(s.profile.startDate)};var semester by remember{mutableStateOf(s.profile.semesterStart)}
+    var politicsStart by remember{mutableStateOf(s.profile.politicsStart)};var intervals by remember{mutableStateOf(s.profile.reviewIntervals)}
+    var math by remember{mutableStateOf(s.goal.math.toString())};var cs by remember{mutableStateOf(s.goal.cs.toString())};var english by remember{mutableStateOf(s.goal.english.toString())};var politics by remember{mutableStateOf(s.goal.politics.toString())}
+    var subjects by remember{mutableStateOf(s.goal.subjects)};var alternatives by remember{mutableStateOf(s.goal.alternatives)}
+    AlertDialog(close,title={Text("目标与学习规则")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        Field("目标院校",school,{school=it});Field("专业方向",major,{major=it});Field("备选院校",alternatives,{alternatives=it},single=false)
+        Field("考试科目代码",subjects,{subjects=it});Text("内置课程按11408组织，改变科目后请同步调整学习材料。",style=MaterialTheme.typography.bodySmall)
+        Field("初试 YYYY-MM-DD",date,{date=it});Row{Checkbox(provisional,{provisional=it});Text("预计日期，尚待官方公布",Modifier.padding(top=12.dp))}
+        Field("数学目标（0–150）",math,{math=it},numeric=true);Field("408目标（0–150）",cs,{cs=it},numeric=true);Field("英语目标（0–100）",english,{english=it},numeric=true);Field("政治目标（0–100）",politics,{politics=it},numeric=true)
+        if(StudyProgram.from(s)?.enabled!=true)Field("常规模式每日目标分钟（20–600）",minutes,{minutes=it},numeric=true)
+        Field("学习开始 YYYY-MM-DD",start,{start=it});Field("学期第1周周一 YYYY-MM-DD",semester,{semester=it})
+        Field("政治开始 YYYY-MM-DD",politicsStart,{politicsStart=it});Field("复习间隔天数（递增，英文逗号分隔）",intervals,{intervals=it})
+        if(StudyProgram.from(s)?.enabled!=true)Row{Checkbox(growth,{growth=it});Text("近期完成稳定后，允许建议增加时长",Modifier.padding(top=12.dp))}
+        if(StudyProgram.from(s)?.enabled!=true)Text("默认增长阶段：120→150→180→210→240→300分钟，每阶段两周。未达稳定条件则维持当前时长。",style=MaterialTheme.typography.bodySmall)
+    }},confirmButton={TextButton({vm.act("目标已保存，后续计划已更新"){
+        require(school.isNotBlank() && major.isNotBlank())
+        vm.repo.saveProfile(s.profile.copy(startDate=start,dailyMinutes=minutes.toInt(),willingToIncrease=growth,semesterStart=semester,politicsStart=politicsStart,reviewIntervals=intervals),
+            s.goal.copy(school=school,major=major,examDate=date,provisional=provisional,math=math.toInt(),cs=cs.toInt(),english=english.toInt(),politics=politics.toInt(),subjects=subjects,alternatives=alternatives))
+        vm.repo.planFoundation(maxOf(LocalDate.now(),LocalDate.parse(start)))
+        withContext(Dispatchers.Main){close()}
+    }}){Text("保存并重排")}},dismissButton={TextButton(close){Text("取消")}})
+}
+
+

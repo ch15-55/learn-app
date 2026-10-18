@@ -1,0 +1,141 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-059#r2",
+  "assessmentId": "assess-h6-2027-03-13-math-059-r2-v1",
+  "nodeId": "math-059",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划二轮预写稿。本小步回看「一维随机变量及分布」的适用条件与易混点，题稿只测密度的非负与归一、单点概率为零、由密度求分布函数、离散分布律归一与 F 取值、离散与连续 F 的形态差别；分布函数的四条性质与跳跃高度已由同节点 math-059#0 覆盖，本稿换用新素材、不重复其数值。",
+  "scope": {
+    "fingerprint": "bf30d9f3f38f",
+    "scopeVersion": "v1",
+    "taskDate": "2027-03-13",
+    "taskMinutes": 90,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·概率论与数理统计分册》",
+    "volume": "概率论与数理统计",
+    "editionNote": "按用户所购分册目录定位，版本与适用考试年以用户确认记录为准",
+    "chapter": "概率论与数理统计 → 一维随机变量及分布",
+    "section": "「一维随机变量及分布」中分布函数、离散型与连续型分布的本小节讲解与例题（二轮回看适用条件与易混点）",
+    "exercisesScope": "沿本小节做配套强化与综合练习，先遮住解答（不预写题号）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "连续型密度的非负、归一与无上界，以及 P(X=a)=0 对一切 a 成立"
+    },
+    {
+      "id": "G2",
+      "text": "由密度全轴积分为 1 定常数，再用区间积分求概率"
+    },
+    {
+      "id": "G3",
+      "text": "离散型分布律归一化求未知概率，并按 F(x) 的累加上界取值"
+    },
+    {
+      "id": "G4",
+      "text": "由密度逐段积分求分布函数，并用端点值回代检验"
+    },
+    {
+      "id": "G5",
+      "text": "分清离散型阶梯与连续型连续曲线，理解 F 单调不减但不必严格递增"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-03-13-math-059-r2-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，依赖任务 math-059#0 在档案中尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-03-13-math-059-r2-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-03-13-math-059-r2-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-03-13-math-059-r2-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-03-13-math-059-r2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G5",
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 的二轮范围（一维随机变量及分布，回看适用条件与易混点）与节点目标自编；分段函数与数值均为自拟，未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 3.13 + fractions.Fraction，全程有理数精确运算）：q2 由 ∫_0^3 c x² dx=9c=1 得 c=1/9，P(1<X<2)=(1/9)(8/3−1/3)=7/27，并复算错源 (2−1)/3=1/3、c=1/3、F(2)=8/27；q3 由 0.2+a+0.3+0.1=1 得 a=0.4，F(1)=0.2+0.4=0.6，并复算 0.2（左极限）、0.9（F(2)）、0.5（不归一）；q4 由 ∫_0^x 3t²/8 dt=x³/8 得 F，回代 x=2 得 1；q5 逐项判定，用 f(x)=2x 在 x→1 处取 2 否证「密度不超过 1」。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题；单选正确项下标 2、2、0、3 覆盖 3 个位置；q3 的分布律之和与 q4 的 F(2)=1 均可作自洽校验。",
+    "unverifiedFacts": [
+      "张宇分册中「一维随机变量及分布」小节的准确页码与例题编号未核实，manifest 留空",
+      "该小节在纸书中的段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

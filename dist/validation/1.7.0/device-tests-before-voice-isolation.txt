@@ -1,0 +1,29 @@
+
+cn.yanxu.study.NavigationTest:.
+cn.yanxu.study.RepositoryIntegrationTest:.................
+cn.yanxu.study.RemediationDeviceTest:.....................
+cn.yanxu.study.ScheduleDeviceTest:.
+cn.yanxu.study.StudentVoiceDeviceTest:
+Error in tapChangesBothVoicesAndNotificationOpensTheRoastScreen(cn.yanxu.study.StudentVoiceDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.StudentVoiceDeviceTest.tapChangesBothVoicesAndNotificationOpensTheRoastScreen(StudentVoiceDeviceTest.kt:65)
+.
+cn.yanxu.study.StudyFlowDeviceTest:..
+cn.yanxu.study.SecondRemediationDeviceTest:...................
+cn.yanxu.study.PhoneGuardDeviceTest:.
+cn.yanxu.study.TaskQuizDeviceTest:.
+
+Time: 109.036
+There was 1 failure:
+1) tapChangesBothVoicesAndNotificationOpensTheRoastScreen(cn.yanxu.study.StudentVoiceDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 5000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.StudentVoiceDeviceTest.tapChangesBothVoicesAndNotificationOpensTheRoastScreen(StudentVoiceDeviceTest.kt:65)
+
+FAILURES!!!
+Tests run: 65,  Failures: 1
+
+

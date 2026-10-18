@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-038#0",
+  "assessmentId": "assess-h6-2026-12-16-math-038-s0-v1",
+  "nodeId": "math-038",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第14讲「二重积分与极坐标」中「区域描述」的2个讲解段，题稿只测不等式组描述、上下边界确定与积分次序改换，不测极坐标变换、面积元与积分计算。",
+  "scope": {
+    "fingerprint": "3afd1a8c7705",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-16",
+    "taskMinutes": 23,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》",
+    "volume": "高等数学分册",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "高等数学 · 重积分与场积分 → 第14讲",
+    "section": "「二重积分与极坐标」中「区域描述」的2个讲解段",
+    "exercisesScope": "第14讲配套练习·本小节基础例题/配套习题，从第1题起只做3道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "会用不等式组（X 型）描述由曲线与直线围成的平面区域" },
+    { "id": "G2", "text": "会由边界方程解出上、下边界，并用交点确定外层变量的取值范围" },
+    { "id": "G3", "text": "会把同一区域改写成 Y 型（先对 x 积分）的描述" },
+    { "id": "G4", "text": "理解 X 型区域的构成要素：竖线与区域交集为区间、上下限有序、边界可为曲线" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-16-math-038-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/wrong 全空，无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-16-math-038-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-16-math-038-s0-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-16-math-038-s0-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-16-math-038-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 3.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第14讲 重积分与场积分 → 二重积分与极坐标 → 「区域描述」的2个讲解段）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 3.13，fractions.Fraction 取样验证）：q1 解 x²=x 得交点 0、1，并对 x=1/10,3/10,1/2,7/10,9/10 逐点比较 x² 与 x，确认在 (0,1) 内 x²<x；q2 以 x²+y²=4 解出 y=√(4−x²)，检查 x=0、1、2 处的边界值；q3 求三线交点 (0,0)、(0,1)、(1,1)，按 y 分层验证 x∈[0,y]；q4 求 y=√x 与 y=0、x=4 的交点 (0,0)、(4,2)，按 x 分层验证 y∈[0,√x]；q5 逐项核对 X 型定义的三要素，并以 y=x² 与 y=x 为例说明边界可以不是直线。",
+    "result": "5题答案与解析复核一致：q1=[1]、q2=[2]、q3=[0]、q4=[0]、q5=[0,1,3]；四选项互异，单选4题、多选1题，与答案数一致；五题全部落在当日「区域描述」讲解段范围内",
+    "unverifiedFacts": [
+      "张宇分册第14讲具体页码与「区域描述」两段的段落划分未逐页核实，manifest 留空",
+      "配套练习第1题起的实际题号未核实，题稿不引用纸书题号"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

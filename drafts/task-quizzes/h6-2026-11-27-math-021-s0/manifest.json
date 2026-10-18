@@ -1,0 +1,116 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-021#0",
+  "assessmentId": "assess-h6-2026-11-27-math-021-s0-v1",
+  "nodeId": "math-021",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第5讲「曲率与弧微分」中「弧长变化和曲率定义」小节，题稿只测弧微分与曲率定义、曲率与曲率半径的计算，不测曲率圆与曲率中心、渐屈线，也不测用定积分求弧长（第10讲内容）。",
+  "scope": {
+    "fingerprint": "190f4d00c798",
+    "scopeVersion": "v1",
+    "taskDate": "2026-11-27",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》",
+    "volume": "高等数学分册",
+    "editionNote": "2026年12月初试适用版（2027考研）；封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "高等数学 · 一元函数微分学 → 第5讲 曲率与弧微分",
+    "section": "第5讲「曲率与弧微分」中「弧长变化和曲率定义」的本小节讲解与例题",
+    "exercisesScope": "第5讲配套练习·本小节基础例题/配套习题，从第1题起只做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "说出曲率的定义：切线倾角对弧长的变化率的绝对值" },
+    { "id": "G2", "text": "用 K=|y″|/(1+y′²)^(3/2) 计算给定点处的曲率" },
+    { "id": "G3", "text": "写出弧微分 ds=√(1+y′²)|dx|，并说明它就是弧长对 x 的变化率" },
+    { "id": "G4", "text": "由曲率求曲率半径 R=1/K" },
+    { "id": "G5", "text": "判断直线、圆的曲率与弯曲程度、切线斜率之间的关系" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-11-27-math-021-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-27-math-021-s0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-27-math-021-s0-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-11-27-math-021-s0-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-27-math-021-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G5", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第5讲 → 「曲率与弧微分」→「弧长变化和曲率定义」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 3.13，fractions.Fraction 与 decimal.Decimal，precision=40）：曲率一律按 K=|y″|/(1+y′²)^(3/2) 先算 1+y′²、再开方、再乘一次；q2 对 y=x² 取 y′(1)=2、y″=2，得 K=2/(5√5)=0.1788854382，与 2√5/25 的 40 位小数完全一致，并复算三个错源 √5/25=0.0894427191、2/5=0.4000000000、2√5/5=0.8944271910；q3 用 f(x)=x² 在 x=1.3 处求中心差分得 ds/dx=2.7856776554，与 √(1+(2x)²)=2.7856776554 逐位相同，验证 ds²=dx²+dy²；q4 对 y=ln x 取 y′(1)=1、y″(1)=−1，得 K=1/(2√2)=0.3535533906，R=2√2=2.8284271247，并复算干扰值 √2=1.4142135624、2、√2/2=0.7071067812；q1 由 α=arctan y′ 微分核对 K=|dα/ds|=|y″|/(1+y′²)^(3/2)，确认 |dα/dx| 少一个因子 √(1+y′²)；q5 用直线（dα=0）、圆（2π/2πR=1/R）、y=x² 在 (1,1)（R=5√5/2≈5.59 而斜率 2）三例逐项核对。",
+    "result": "5题答案与解析复核一致：q1→[0]、q2→[1]、q3→[2]、q4→[3]、q5→[0,1,2]；四选项互异；单选4题覆盖 0/1/2/3 四个位置，多选1题，与答案数一致；五题全部落在「弧长变化和曲率定义」小节范围内。",
+    "unverifiedFacts": [
+      "张宇分册第5讲本小节的页码与例题编号未核实，manifest 留空",
+      "「弧长变化和曲率定义」在纸书中的段落划分以用户所购版本目录为准",
+      "配套练习需做8道，具体题号以用户所购版本为准，未预写题号"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

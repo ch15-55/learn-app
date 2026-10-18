@@ -1,0 +1,43 @@
+
+cn.yanxu.study.RemediationDeviceTest:...............
+Error in manualDeferralsCannotEarnGrowth(cn.yanxu.study.RemediationDeviceTest):
+java.lang.AssertionError: expected:<25> but was:<27>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at cn.yanxu.study.RemediationDeviceTest$manualDeferralsCannotEarnGrowth$1.invokeSuspend(RemediationDeviceTest.kt:68)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.RemediationDeviceTest.manualDeferralsCannotEarnGrowth(RemediationDeviceTest.kt:64)
+.
+
+Time: 3.142
+There was 1 failure:
+1) manualDeferralsCannotEarnGrowth(cn.yanxu.study.RemediationDeviceTest)
+java.lang.AssertionError: expected:<25> but was:<27>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at cn.yanxu.study.RemediationDeviceTest$manualDeferralsCannotEarnGrowth$1.invokeSuspend(RemediationDeviceTest.kt:68)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.RemediationDeviceTest.manualDeferralsCannotEarnGrowth(RemediationDeviceTest.kt:64)
+
+FAILURES!!!
+Tests run: 17,  Failures: 1
+
+

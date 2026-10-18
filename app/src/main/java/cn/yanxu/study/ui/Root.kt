@@ -1,0 +1,109 @@
+package cn.yanxu.study.ui
+
+import android.app.Activity
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.NotificationManagerCompat
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.*
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.compose.*
+
+@Composable fun YanXuRoot(vm: StudyViewModel) {
+    val theme by vm.theme.collectAsStateWithLifecycle()
+    val dark=theme=="dark" || (theme=="system" && isSystemInDarkTheme())
+    val view=LocalView.current
+    SideEffect {
+        (view.context as? Activity)?.let { activity->
+            WindowCompat.getInsetsController(activity.window,view).apply {
+                isAppearanceLightStatusBars=!dark
+                isAppearanceLightNavigationBars=!dark
+            }
+        }
+    }
+    val colors=yanxuColorScheme(dark)
+    MaterialTheme(colorScheme=colors,typography=Typography(
+        headlineMedium=TextStyle(fontWeight=FontWeight.SemiBold,fontSize=28.sp,lineHeight=39.sp,letterSpacing=(-0.6).sp),
+        headlineSmall=TextStyle(fontWeight=FontWeight.SemiBold,fontSize=24.sp,lineHeight=34.sp,letterSpacing=(-0.4).sp),
+        titleLarge=TextStyle(fontWeight=FontWeight.SemiBold,fontSize=21.sp,lineHeight=30.sp),
+        titleMedium=TextStyle(fontWeight=FontWeight.Medium,fontSize=16.sp,lineHeight=25.sp),
+        bodyMedium=TextStyle(fontSize=14.sp,lineHeight=23.sp),bodySmall=TextStyle(fontSize=12.sp,lineHeight=19.sp)
+    ),shapes=Shapes(small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(18.dp),large=RoundedCornerShape(24.dp))) {
+        val s by vm.state.collectAsStateWithLifecycle()
+        val busy by vm.busy.collectAsStateWithLifecycle()
+        val msg by vm.message.collectAsStateWithLifecycle()
+        val roastEnabled by vm.roastNotifications.collectAsStateWithLifecycle()
+        val notificationPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->if(!granted)vm.message.value="通知未开启，欠任务狠话会保留在首页"}
+        LaunchedEffect(s?.profile?.onboarded,roastEnabled) {
+            val context=view.context
+            if(s?.profile?.onboarded==true && roastEnabled && Build.VERSION.SDK_INT>=33) {
+                val prefs=context.getSharedPreferences("motivation-history",android.content.Context.MODE_PRIVATE)
+                if(!prefs.getBoolean("notification-asked",false)) {
+                    prefs.edit().putBoolean("notification-asked",true).apply()
+                    if(!NotificationManagerCompat.from(context).areNotificationsEnabled())notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            }
+        }
+        val snackbar=remember{SnackbarHostState()}
+        LaunchedEffect(msg) { msg?.let { snackbar.showSnackbar(it); vm.message.value=null } }
+        val lifecycle=LocalLifecycleOwner.current
+        DisposableEffect(lifecycle) {
+            val observer=LifecycleEventObserver { _,e->
+                if(e==Lifecycle.Event.ON_START)vm.reconcileSchedule()
+            }
+            lifecycle.lifecycle.addObserver(observer); onDispose{lifecycle.lifecycle.removeObserver(observer)}
+        }
+        val nav=rememberNavController()
+        val entry by nav.currentBackStackEntryAsState()
+        val route=entry?.destination?.route ?: "today"
+        Scaffold(snackbarHost={SnackbarHost(snackbar)},bottomBar={
+            AnimatedVisibility(s?.profile?.onboarded==true && !route.startsWith("task") && !route.startsWith("quiz"),enter=fadeIn(tween(180))+expandVertically(tween(240)),exit=fadeOut(tween(120))+shrinkVertically(tween(240))) {
+            NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp) {
+                listOf(Triple("today","今日",Icons.Outlined.WbSunny),Triple("plan","计划",Icons.Outlined.CalendarMonth),Triple("review","复盘",Icons.Outlined.Insights),Triple("me","我的",Icons.Outlined.PersonOutline)).forEach { (r,label,icon)->
+                    NavigationBarItem(selected=route==r,onClick={if(route!=r)nav.navigate(r){popUpTo("today"){saveState=true};launchSingleTop=true;restoreState=true}},icon={Icon(icon,null)},label={Text(label)},colors=NavigationBarItemDefaults.colors(indicatorColor=MaterialTheme.colorScheme.primaryContainer,selectedIconColor=MaterialTheme.colorScheme.primary))
+                }
+            }
+            }
+        }) { padding ->
+            Box(Modifier.fillMaxSize().padding(padding)) {
+                val snapshot=s
+                if(snapshot==null)CircularProgressIndicator(Modifier.align(Alignment.Center))
+                else if(!snapshot.profile.onboarded)Onboarding(vm,snapshot)
+                else NavHost(nav,"today",enterTransition={
+                    val direction=if(listOf("today","plan","review","me").indexOf(targetState.destination.route)>=listOf("today","plan","review","me").indexOf(initialState.destination.route))1 else -1
+                    fadeIn(tween(240))+slideInHorizontally(tween(280)){it*direction/14}
+                },exitTransition={fadeOut(tween(160))},
+                    popEnterTransition={fadeIn(tween(240))+slideInHorizontally(tween(280)){-it/14}},
+                    popExitTransition={fadeOut(tween(160))}) {
+                    composable("today"){TodayScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
+                    composable("plan"){PlanScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
+                    composable("review"){ReviewScreen(vm,snapshot){nav.navigate(RouteIds.task(it))}}
+                    composable("me"){MeScreen(vm,snapshot)}
+                    composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id"))){nav.popBackStack()} }
+                    composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true){nav.popBackStack()} }
+                }
+                if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+            }
+        }
+    }
+}

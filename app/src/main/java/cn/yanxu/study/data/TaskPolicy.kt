@@ -1,0 +1,113 @@
+package cn.yanxu.study.data
+
+import cn.yanxu.study.engine.Planner
+import com.google.gson.Gson
+import java.time.LocalDate
+
+/** Typed auxiliary records live in the existing, backed-up version table. */
+data class TaskIdentity(val origin:String, val parentId:String="", val step:Int=1)
+data class BookProgress(val nodeId:String,val book:String="",val edition:String="",val locator:String="",val nextExercise:String="1",val completedUnits:Int=0,val sectionFinished:Boolean=false,val vocabulary:String="",val passage:String="",val sectionIndex:Int=0,val locatorSection:Int=0)
+data class PendingWork(val taskId:String,val dueDate:String,val remainingMinutes:Int)
+data class TaskNotice(val taskIds:List<String> = emptyList())
+data class ConfirmedDay(val date:String,val taskIds:List<String>)
+data class QuizDraft(val selections:List<Int> = List(5){0},val independence:Int=-1,val page:Int=0,val active:Boolean=false,val questions:List<cn.yanxu.study.engine.QuizQuestion> = emptyList())
+
+inline fun <reified T> StudySnapshot.record(id:String):T? = versions.firstOrNull{it.id==id}?.let{runCatching{Gson().fromJson<T>(it.description,object:com.google.gson.reflect.TypeToken<T>(){}.type)}.getOrNull()}
+suspend fun Repository.putRecord(id:String,value:Any) {
+    val text=gson.toJson(value)
+    if(dao.versions().none{it.id==id && it.description==text})dao.putVersions(listOf(StudyPlanVersion(id,System.currentTimeMillis(),Planner.RULE_VERSION,text)))
+}
+fun StudySnapshot.identity(t:LearningTask):TaskIdentity = record<TaskIdentity>("task-identity:${t.id}") ?: TaskIdentity("manual")
+
+/**
+ * 确认“当前纸书小节完成”后的推进规则，完成入口与书签入口共用。
+ * 最后一节完成时 sectionIndex 越过末节并保留 sectionFinished=true，表示整个知识点完成。
+ */
+fun BookProgress.afterSectionCompleted(sectionCount:Int):BookProgress {
+    val next=(sectionIndex+1).coerceAtMost(sectionCount)
+    return copy(sectionIndex=next,sectionFinished=next>=sectionCount,locatorSection=next)
+}
+
+/**
+ * 完成确认只对「当时看到的那一节」生效。
+ * 同一节重复保存、只改页码、或表单还留着上一节的勾选，都不再把下一节标完成。
+ */
+fun BookProgress.commitSection(confirmedSection:Int,markComplete:Boolean,sectionCount:Int,book:String=this.book,edition:String=this.edition,locator:String=this.locator,nextExercise:String=this.nextExercise,vocabulary:String=this.vocabulary,passage:String=this.passage):BookProgress {
+    val edited=copy(book=book,edition=edition,locator=locator,nextExercise=nextExercise,vocabulary=vocabulary,passage=passage)
+    val same=confirmedSection==sectionIndex
+    if(markComplete && same && sectionIndex<sectionCount)return edited.afterSectionCompleted(sectionCount)
+    val keepFinished=when {
+        !same -> sectionFinished
+        sectionIndex>=sectionCount -> sectionFinished || markComplete
+        else -> false
+    }
+    return edited.copy(sectionFinished=keepFinished,locatorSection=sectionIndex)
+}
+
+fun LearningTask.countsTowardDailyBudget()=status !in setOf("已延期","已完成","等待复习")
+fun List<LearningTask>.occupiedMinutes(date:String)=filter{it.date==date && it.countsTowardDailyBudget()}.distinctBy{it.id}.sumOf{it.minutes}
+/** 全天总量含已完成和等待复习，不含已延期。完成任务不会把这段时间退回额度。 */
+fun List<LearningTask>.dayTotalMinutes(date:String)=filter{it.date==date && it.status!="已延期"}.distinctBy{it.id}.sumOf{it.minutes}
+fun StudySnapshot.progress(nodeId:String):BookProgress =
+    record<BookProgress>("book-progress:$nodeId") ?: BookProgress(nodeId)
+fun StudySnapshot.pendingWork()=versions.filter{it.id.startsWith("pending-work:")}.mapNotNull{record<PendingWork>(it.id)}.filter{it.remainingMinutes>0 && tasks.any{t->t.id==it.taskId}}
+fun StudySnapshot.hasAnyLearning()=sessions.any{it.seconds>0} || attempts.isNotEmpty() || images.isNotEmpty() || tasks.any{it.steps!=0} || wrong.isNotEmpty()
+fun StudySnapshot.hasOpenContinuation(parentId:String,seen:Set<String> = emptySet()):Boolean {
+    if(parentId in seen)return false
+    return tasks.filter{identity(it).parentId==parentId}.any{child->
+        !child.finished() && (child.status!="已延期" || record<PendingWork>("pending-work:${child.id}")?.remainingMinutes?.let{it>0}==true || hasOpenContinuation(child.id,seen+parentId))
+    }
+}
+fun LearningTask.finished()=status in listOf("已完成","等待复习")
+/** 调用方可能拿着旧对象；步骤、状态、日期和备注以快照里同一 id 的任务为准。 */
+private fun StudySnapshot.stored(t:LearningTask)=tasks.find{it.id==t.id} ?: t
+
+/** 已发生的学习活动：步骤、附件、计时、作答/草稿、手动错题、笔记草稿。缺少任何一项都可能被重排或删除静默清掉。 */
+fun StudySnapshot.hasWork(t:LearningTask):Boolean {
+    val row=stored(t)
+    return row.steps!=0 ||
+        images.any{it.taskId==row.id} ||
+        sessions.any{it.taskId==row.id && it.seconds>0} ||
+        attempts.any{it.taskId==row.id} ||
+        wrong.any{it.taskId==row.id} ||
+        record<QuizDraft>("quiz-draft:${row.id}")?.selections?.any{it!=0}==true ||
+        versions.any{it.id=="task-note-draft:${row.id}"} ||
+        versions.any{it.id.startsWith("local-work:${row.id}:")} ||
+        versions.any{it.id.startsWith("local-draft:${row.id}:") && it.description.isNotBlank() && it.description!="\"\""}
+}
+fun StudySnapshot.replaceable(t:LearningTask,from:LocalDate):Boolean {
+    val row=stored(t)
+    return row.date>=from.toString() && row.status=="未开始" && row.note.isBlank() && !hasWork(row) && assignments.none{it.taskId==row.id && it.manuallyMoved}
+}
+fun StudySnapshot.replannable(t:LearningTask,from:LocalDate)=replaceable(t,from) && identity(stored(t)).origin in setOf("generated","horizon")
+
+/** 数据可以留下，但当前一轮不展示截止日之后的预排。用户手动安排和已完成记录仍可见。 */
+fun StudySnapshot.shownInCurrentPlan(t:LearningTask):Boolean {
+    if(t.date<=cn.yanxu.study.engine.FoundationHorizon.ROUND_ONE_END || t.finished())return true
+    return identity(t).origin !in setOf("horizon","generated","continuation")
+}
+fun StudySnapshot.courseConflict(course:CourseSchedule,semester:String=profile.semesterStart)=assignments.any{a->
+    val t=tasks.find{it.id==a.taskId}
+    val forecast=t!=null && replaceable(t,LocalDate.now()) && identity(t).origin in setOf("generated","horizon","continuation")
+    t!=null && t.status!="已延期" && t.date>=LocalDate.now().toString() && !forecast &&
+        Planner.courseApplies(course,LocalDate.parse(a.date),LocalDate.parse(semester)) && a.startMinute<course.endMinute+Planner.COURSE_BUFFER && a.endMinute>course.startMinute-Planner.COURSE_BUFFER
+}
+suspend fun Repository.confirmDay(date:LocalDate) {
+    val s=snapshot();val key="confirmed-day:$date"
+    val prior=s.record<ConfirmedDay>(key)?.taskIds.orEmpty().filter{id->s.tasks.none{it.id==id && s.identity(it).origin=="superseded"}}
+    putRecord(key,ConfirmedDay(date.toString(),(prior+s.tasks.filter{it.date==date.toString() && s.identity(it).origin!="superseded"}.map{it.id}).distinct()))
+}
+
+suspend fun Repository.removeCommitments(tasks:List<LearningTask>) {
+    val s=snapshot()
+    tasks.groupBy{it.date}.forEach{(date,rows)->
+        val day=s.record<ConfirmedDay>("confirmed-day:$date")
+        if(day!=null)putRecord("confirmed-day:$date",day.copy(taskIds=day.taskIds-rows.map{it.id}.toSet()))
+    }
+}
+
+/** 已有学习记录（含小测、草稿、手动错题、计时）的任务不能整体换成另一份材料。 */
+fun StudySnapshot.canMove(t:LearningTask):Boolean {
+    val row=stored(t)
+    return !row.finished() && row.status!="已延期" && !hasWork(row)
+}

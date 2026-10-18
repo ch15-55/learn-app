@@ -1,0 +1,707 @@
+{
+ "batchId": "batch-32",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2027-02-04",
+  "2027-01-07"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:english-140#r2",
+   "date": "2027-02-04",
+   "nodeId": "english-140",
+   "nodeTitle": "翻译",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 翻译",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 翻译\n今天只读：回看「翻译」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「翻译」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：english-140#r2\n学习线：english-reading\n小节：翻译\n范围：翻译\n依赖：english-140#0\n页码：页码待核实\n目标：结构分析、词义选择与中文表达\n绑定：task-quiz:h6:english-140#r2",
+   "safeDir": "h6-2027-02-04-english-140-r2",
+   "assessmentId": "assess-h6-2027-02-04-english-140-r2-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-04-english-140-r2-q1",
+    "h6-2027-02-04-english-140-r2-q2",
+    "h6-2027-02-04-english-140-r2-q3",
+    "h6-2027-02-04-english-140-r2-q4",
+    "h6-2027-02-04-english-140-r2-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "结构分析、词义选择与中文表达",
+    "exercises": "独立翻译3个句子；对照合法解析修改并说明原因",
+    "pitfalls": "易误判：翻译时可为使句子顺口而随意删掉否定词。核对：翻译应保留否定、数量和条件范围。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "a943e22ea5a2",
+   "siblings": [
+    {
+     "taskId": "h6:english-140#0",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-english-140-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-141#0",
+   "date": "2026-12-16",
+   "nodeId": "english-141",
+   "nodeTitle": "应用文写作",
+   "subjectId": "english",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张剑黄皮书·英语一历年真题解析 · 应用文写作 · 小步1",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 应用文写作\n今天只读：沿上次书签只精读4句：先找主干，再对照精读解析；读完一篇才换下一篇。\n今天只做：本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：english-141#0\n学习线：english-reading\n小节：应用文写作\n范围：应用文写作\n依赖：english-140\n页码：页码待核实\n目标：目的、称呼、段落功能与语体\n绑定：task-quiz:h6:english-141#0",
+   "safeDir": "h6-2026-12-16-english-141-s0",
+   "assessmentId": "assess-h6-2026-12-16-english-141-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-12-16-english-141-s0-q1",
+    "h6-2026-12-16-english-141-s0-q2",
+    "h6-2026-12-16-english-141-s0-q3",
+    "h6-2026-12-16-english-141-s0-q4",
+    "h6-2026-12-16-english-141-s0-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "目的、称呼、段落功能与语体",
+    "exercises": "独立写1封短信；检查内容点、语法与语气",
+    "pitfalls": "易误判：正式请求必须用Give me… now!表达尊重。核对：正式请求可使用I would appreciate it if…。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "81706869145f",
+   "siblings": [
+    {
+     "taskId": "h6:english-141#r2",
+     "date": "2027-02-05",
+     "safeDir": "h6-2027-02-05-english-141-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-141#r2",
+   "date": "2027-02-05",
+   "nodeId": "english-141",
+   "nodeTitle": "应用文写作",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 应用文写作",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 应用文写作\n今天只读：回看「应用文写作」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「应用文写作」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：english-141#r2\n学习线：english-reading\n小节：应用文写作\n范围：应用文写作\n依赖：english-141#0\n页码：页码待核实\n目标：目的、称呼、段落功能与语体\n绑定：task-quiz:h6:english-141#r2",
+   "safeDir": "h6-2027-02-05-english-141-r2",
+   "assessmentId": "assess-h6-2027-02-05-english-141-r2-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-05-english-141-r2-q1",
+    "h6-2027-02-05-english-141-r2-q2",
+    "h6-2027-02-05-english-141-r2-q3",
+    "h6-2027-02-05-english-141-r2-q4",
+    "h6-2027-02-05-english-141-r2-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "目的、称呼、段落功能与语体",
+    "exercises": "独立写1封短信；检查内容点、语法与语气",
+    "pitfalls": "易误判：正式请求必须用Give me… now!表达尊重。核对：正式请求可使用I would appreciate it if…。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "cc7eeffbb2f4",
+   "siblings": [
+    {
+     "taskId": "h6:english-141#0",
+     "date": "2026-12-16",
+     "safeDir": "h6-2026-12-16-english-141-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-142#0",
+   "date": "2026-12-17",
+   "nodeId": "english-142",
+   "nodeTitle": "图画作文与论证",
+   "subjectId": "english",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张剑黄皮书·英语一历年真题解析 · 图画作文与论证 · 小步1",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 图画作文与论证\n今天只读：沿上次书签只精读4句：先找主干，再对照精读解析；读完一篇才换下一篇。\n今天只做：本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：english-142#0\n学习线：english-reading\n小节：图画作文与论证\n范围：图画作文与论证\n依赖：english-141\n页码：页码待核实\n目标：描述、寓意、论证与行动建议\n绑定：task-quiz:h6:english-142#0",
+   "safeDir": "h6-2026-12-17-english-142-s0",
+   "assessmentId": "assess-h6-2026-12-17-english-142-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-12-17-english-142-s0-q1",
+    "h6-2026-12-17-english-142-s0-q2",
+    "h6-2026-12-17-english-142-s0-q3",
+    "h6-2026-12-17-english-142-s0-q4",
+    "h6-2026-12-17-english-142-s0-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "描述、寓意、论证与行动建议",
+    "exercises": "写1份提纲和1段正文；检查主题句与支撑关系",
+    "pitfalls": "易误判：图画描述可以随意编造图中没有的关键人物。核对：图画描述应先准确交代可见要素。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "115757951df1",
+   "siblings": [
+    {
+     "taskId": "h6:english-142#r2",
+     "date": "2027-02-06",
+     "safeDir": "h6-2027-02-06-english-142-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-142#r2",
+   "date": "2027-02-06",
+   "nodeId": "english-142",
+   "nodeTitle": "图画作文与论证",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 图画作文与论证",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 图画作文与论证\n今天只读：回看「图画作文与论证」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「图画作文与论证」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：english-142#r2\n学习线：english-reading\n小节：图画作文与论证\n范围：图画作文与论证\n依赖：english-142#0\n页码：页码待核实\n目标：描述、寓意、论证与行动建议\n绑定：task-quiz:h6:english-142#r2",
+   "safeDir": "h6-2027-02-06-english-142-r2",
+   "assessmentId": "assess-h6-2027-02-06-english-142-r2-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-06-english-142-r2-q1",
+    "h6-2027-02-06-english-142-r2-q2",
+    "h6-2027-02-06-english-142-r2-q3",
+    "h6-2027-02-06-english-142-r2-q4",
+    "h6-2027-02-06-english-142-r2-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "描述、寓意、论证与行动建议",
+    "exercises": "写1份提纲和1段正文；检查主题句与支撑关系",
+    "pitfalls": "易误判：图画描述可以随意编造图中没有的关键人物。核对：图画描述应先准确交代可见要素。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "83483b68cd22",
+   "siblings": [
+    {
+     "taskId": "h6:english-142#0",
+     "date": "2026-12-17",
+     "safeDir": "h6-2026-12-17-english-142-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-143#0",
+   "date": "2026-12-23",
+   "nodeId": "english-143",
+   "nodeTitle": "真题限时训练",
+   "subjectId": "english",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张剑黄皮书·英语一历年真题解析 · 真题限时训练 · 小步1",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 真题限时训练\n今天只读：沿上次书签只精读4句：先找主干，再对照精读解析；读完一篇才换下一篇。\n今天只做：本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：english-143#0\n学习线：english-reading\n小节：真题限时训练\n范围：真题限时训练\n依赖：english-142\n页码：页码待核实\n目标：严格计时、错因与二次复盘\n绑定：task-quiz:h6:english-143#0",
+   "safeDir": "h6-2026-12-23-english-143-s0",
+   "assessmentId": "assess-h6-2026-12-23-english-143-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-12-23-english-143-s0-q1",
+    "h6-2026-12-23-english-143-s0-q2",
+    "h6-2026-12-23-english-143-s0-q3",
+    "h6-2026-12-23-english-143-s0-q4",
+    "h6-2026-12-23-english-143-s0-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "严格计时、错因与二次复盘",
+    "exercises": "完成1个真题阅读模块；记录原始分数和用时并复做错题",
+    "pitfalls": "易误判：限时训练可以无限暂停却仍记为严格计时。核对：限时训练应记录实际用时及各部分分配。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "6caa3077a3e7",
+   "siblings": [
+    {
+     "taskId": "h6:english-143#r2",
+     "date": "2027-02-07",
+     "safeDir": "h6-2027-02-07-english-143-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-143#r2",
+   "date": "2027-02-07",
+   "nodeId": "english-143",
+   "nodeTitle": "真题限时训练",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 真题限时训练",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 真题限时训练\n今天只读：回看「真题限时训练」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「真题限时训练」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：english-143#r2\n学习线：english-reading\n小节：真题限时训练\n范围：真题限时训练\n依赖：english-143#0\n页码：页码待核实\n目标：严格计时、错因与二次复盘\n绑定：task-quiz:h6:english-143#r2",
+   "safeDir": "h6-2027-02-07-english-143-r2",
+   "assessmentId": "assess-h6-2027-02-07-english-143-r2-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-07-english-143-r2-q1",
+    "h6-2027-02-07-english-143-r2-q2",
+    "h6-2027-02-07-english-143-r2-q3",
+    "h6-2027-02-07-english-143-r2-q4",
+    "h6-2027-02-07-english-143-r2-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "严格计时、错因与二次复盘",
+    "exercises": "完成1个真题阅读模块；记录原始分数和用时并复做错题",
+    "pitfalls": "易误判：限时训练可以无限暂停却仍记为严格计时。核对：限时训练应记录实际用时及各部分分配。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "8a63db7b0a95",
+   "siblings": [
+    {
+     "taskId": "h6:english-143#0",
+     "date": "2026-12-23",
+     "safeDir": "h6-2026-12-23-english-143-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-067#r2",
+   "date": "2026-12-10",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 编译运行与输入输出",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 编译运行与输入输出\n今天只读：回看「编译运行与输入输出」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「编译运行与输入输出」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-067#r2\n学习线：cpp\n小节：编译运行与输入输出\n范围：编译运行与输入输出\n依赖：cpp-067#0\n页码：页码待核实\n目标：源文件到可执行程序、编译错误与运行错误\n绑定：task-quiz:h6:cpp-067#r2",
+   "safeDir": "h6-2026-12-10-cpp-067-r2",
+   "assessmentId": "assess-h6-2026-12-10-cpp-067-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-10-cpp-067-r2-q1",
+    "h6-2026-12-10-cpp-067-r2-q2",
+    "h6-2026-12-10-cpp-067-r2-q3",
+    "h6-2026-12-10-cpp-067-r2-q4",
+    "h6-2026-12-10-cpp-067-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "f9eadebf9a6f",
+   "siblings": [
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2026-W53",
+   "date": "2026-12-31",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2026-W53\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2026-W53",
+   "safeDir": "h6-2026-12-31-cpp-keep-w53",
+   "assessmentId": "assess-h6-2026-12-31-cpp-keep-w53-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2026-12-31-cpp-keep-w53-q1",
+    "h6-2026-12-31-cpp-keep-w53-q2",
+    "h6-2026-12-31-cpp-keep-w53-q3",
+    "h6-2026-12-31-cpp-keep-w53-q4",
+    "h6-2026-12-31-cpp-keep-w53-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "4d67a54a2065",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W1",
+   "date": "2027-01-07",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W1\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W1",
+   "safeDir": "h6-2027-01-07-cpp-keep-w1",
+   "assessmentId": "assess-h6-2027-01-07-cpp-keep-w1-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-01-07-cpp-keep-w1-q1",
+    "h6-2027-01-07-cpp-keep-w1-q2",
+    "h6-2027-01-07-cpp-keep-w1-q3",
+    "h6-2027-01-07-cpp-keep-w1-q4",
+    "h6-2027-01-07-cpp-keep-w1-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "506ecc1f22cb",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  }
+ ]
+}

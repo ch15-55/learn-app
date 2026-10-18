@@ -1,0 +1,49 @@
+package cn.yanxu.study.engine
+
+import com.google.gson.Gson
+
+data class QuizQuestion(val id:String,val prompt:String,val options:List<String>,val answers:List<Int>,val explanation:String,val applied:Boolean?=null,val coversCurrent:Boolean?=null) {
+    val multiple get()=answers.size>1
+    /** 新卷用显式 applied。旧题库没有该字段时，才退回历史上的题号标记，不能用题号片段给新卷分类。 */
+    fun isApplied()=applied ?: (id.contains(":applied:")||id.endsWith("-a1"))
+    fun correct(selection:Set<Int>)=selection==answers.toSet()
+    fun validate() { require(id.isNotBlank() && prompt.isNotBlank() && options.size==4 && options.distinct().size==4 && explanation.isNotBlank() && answers.isNotEmpty() && answers.distinct().size==answers.size && answers.all{it in options.indices}) }
+
+    /** 题目内容身份：题干+选项内容集合+正确选项内容；选项顺序变化仍视为同题，参数变化仍是不同变式。 */
+    fun stableKey():String {
+        val optionTexts=options.sorted()
+        val correctTexts=answers.map{options[it]}.sorted()
+        val raw=prompt+"\u0001"+optionTexts.joinToString("\u0001")+"\u0001"+correctTexts.joinToString("\u0001")
+        val digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+        return digest.take(8).joinToString(""){"%02x".format(it)}
+    }
+}
+data class QuizBank(val format:String,val version:Int,val nodes:Map<String,List<QuizQuestion>>) {
+    fun questions(nodeId:String,seed:Int=0):List<QuizQuestion> {
+        val all=nodes[nodeId].orEmpty()
+        if(seed==0)return all.take(5)
+        val random=kotlin.random.Random(seed)
+        val applications=all.filter{it.id.contains("-a")}.shuffled(random).take(1)
+        return applications+all.filter{!it.multiple && it !in applications}.shuffled(random).take(3-applications.size)+all.filter{it.multiple}.shuffled(random).take(2)
+    }
+    fun validate() {
+        require(format=="yanxu-quiz-bank" && version in 1..2)
+        require(nodes.values.flatten().map{it.id}.distinct().size==nodes.values.sumOf{it.size})
+        nodes.values.forEach { questions->
+            require(questions.size>=5 && questions.count{it.multiple}>=2 && questions.count{!it.multiple}>=3)
+            questions.forEach{it.validate()}
+        }
+    }
+    companion object {
+        fun parse(json:String)=Gson().fromJson(json,QuizBank::class.java).also{it.validate()}
+    }
+}
+data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val selections:List<List<Int>>,val independence:Int,val submittedAt:Long) {
+    val correctCount get()=questions.indices.count{questions[it].correct(selections[it].toSet())}
+    val accuracy get()=correctCount*100/questions.size
+    fun validate() {
+        require(version==1 && questions.size==5 && selections.size==5 && independence in 0..3 && submittedAt>=0 && questions.map{it.id}.distinct().size==5)
+        questions.forEachIndexed { i,q->q.validate();require(selections[i].isNotEmpty() && selections[i].distinct().size==selections[i].size && selections[i].all{it in q.options.indices} && (q.multiple || selections[i].size==1)) }
+    }
+    companion object { const val PREFIX="yanxu-quiz-v1:" }
+}

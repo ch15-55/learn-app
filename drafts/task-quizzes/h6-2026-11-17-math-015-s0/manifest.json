@@ -1,0 +1,115 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-015#0",
+  "assessmentId": "assess-h6-2026-11-17-math-015-s0-v1",
+  "nodeId": "math-015",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第3讲「微分与近似计算」中「可微」小节，题稿只测可微定义、A=f′(x₀)、dy 与 Δy 的区别、可微⇒连续与连续⇏可微，不测微分形式在近似计算中的具体套用（后续小步内容）。",
+  "scope": {
+    "fingerprint": "88c0fb43a370",
+    "scopeVersion": "v1",
+    "taskDate": "2026-11-17",
+    "taskMinutes": 85,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》",
+    "volume": "高等数学分册",
+    "editionNote": "2026年12月初试适用版（2027考研）；封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "高等数学 · 一元函数微分学 → 第3讲 微分与近似计算",
+    "section": "第3讲「微分与近似计算」中「可微」的本小节讲解与例题",
+    "exercisesScope": "第3讲配套练习·本小节基础例题/配套习题，从第1题起只做12道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "复述可微定义 Δy=AΔx+o(Δx)，明确 A 与 Δx 无关" },
+    { "id": "G2", "text": "说明一元函数可微与可导等价，且 A=f′(x₀)" },
+    { "id": "G3", "text": "计算指定点的微分 dy，并与实际增量 Δy 区分" },
+    { "id": "G4", "text": "由定义判断振荡型函数在一点的可微性" },
+    { "id": "G5", "text": "记住可微⇒连续、连续⇏可微，并能举反例" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-11-17-math-015-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-17-math-015-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G5"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-17-math-015-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-17-math-015-s0-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-17-math-015-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2", "G5"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第3讲「微分与近似计算」→「可微」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 3.13 + fractions.Fraction）：q3 用分数精确算 Δx=1/100 时 f(101/100)=−989699/1000000，Δy−=10301/1000000，而 dy=f′(1)Δx=1/100=0.01，确认两值不同；q4 取 h=10⁻⁶ 算 [f(h)−f(0)]/h=−3.5×10⁻⁷，与夹逼结论 0 一致；q2 左右差商分别取 1 与 −1；q1 由 Δy/Δx=A+o(1) 取极限得 A=f′(x₀)。",
+    "result": "5 题答案与解析复核一致：q1→[3]、q2→[1]、q3→[0]、q4→[2]、q5→[0,1,2]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在「可微」小节范围内。",
+    "unverifiedFacts": [
+      "张宇分册第3讲「可微」小节的页码与例题编号未核实，manifest 留空",
+      "配套练习需做 12 道，具体题号以用户所购版本为准，未预写题号"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

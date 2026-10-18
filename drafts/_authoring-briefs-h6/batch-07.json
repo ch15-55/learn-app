@@ -1,0 +1,517 @@
+{
+ "batchId": "batch-07",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2027-05-23",
+  "2027-01-28"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:linear#keep#2027-W20",
+   "date": "2027-05-23",
+   "nodeId": "math-049",
+   "nodeTitle": "行列式",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 线性代数",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：linear#keep#2027-W20\n学习线：linear\n小节：线性代数\n范围：线性代数\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:linear#keep#2027-W20",
+   "safeDir": "h6-2027-05-23-linear-keep-w20",
+   "assessmentId": "assess-h6-2027-05-23-linear-keep-w20-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-23-linear-keep-w20-q1",
+    "h6-2027-05-23-linear-keep-w20-q2",
+    "h6-2027-05-23-linear-keep-w20-q3",
+    "h6-2027-05-23-linear-keep-w20-q4",
+    "h6-2027-05-23-linear-keep-w20-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "性质、按行列展开与计算",
+    "exercises": "计算5个三四阶行列式；写明每次变换的符号影响",
+    "pitfalls": "易误判：交换行列式的两行使其值不变。核对：交换行列式的两行使其变号。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "e91724f9dac7",
+   "siblings": [
+    {
+     "taskId": "h6:math-049#0",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-math-049-s0"
+    },
+    {
+     "taskId": "h6:math-049#r2",
+     "date": "2027-03-08",
+     "safeDir": "h6-2027-03-08-math-049-r2"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W21",
+     "date": "2027-05-29",
+     "safeDir": "h6-2027-05-29-linear-keep-w21"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W24",
+     "date": "2027-06-16",
+     "safeDir": "h6-2027-06-16-linear-keep-w24"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W25",
+     "date": "2027-06-24",
+     "safeDir": "h6-2027-06-24-linear-keep-w25"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W27",
+     "date": "2027-07-06",
+     "safeDir": "h6-2027-07-06-linear-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:linear#keep#2027-W21",
+   "date": "2027-05-29",
+   "nodeId": "math-049",
+   "nodeTitle": "行列式",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 线性代数",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：linear#keep#2027-W21\n学习线：linear\n小节：线性代数\n范围：线性代数\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:linear#keep#2027-W21",
+   "safeDir": "h6-2027-05-29-linear-keep-w21",
+   "assessmentId": "assess-h6-2027-05-29-linear-keep-w21-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-29-linear-keep-w21-q1",
+    "h6-2027-05-29-linear-keep-w21-q2",
+    "h6-2027-05-29-linear-keep-w21-q3",
+    "h6-2027-05-29-linear-keep-w21-q4",
+    "h6-2027-05-29-linear-keep-w21-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "性质、按行列展开与计算",
+    "exercises": "计算5个三四阶行列式；写明每次变换的符号影响",
+    "pitfalls": "易误判：交换行列式的两行使其值不变。核对：交换行列式的两行使其变号。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "ace8860bf434",
+   "siblings": [
+    {
+     "taskId": "h6:math-049#0",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-math-049-s0"
+    },
+    {
+     "taskId": "h6:math-049#r2",
+     "date": "2027-03-08",
+     "safeDir": "h6-2027-03-08-math-049-r2"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W20",
+     "date": "2027-05-23",
+     "safeDir": "h6-2027-05-23-linear-keep-w20"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W24",
+     "date": "2027-06-16",
+     "safeDir": "h6-2027-06-16-linear-keep-w24"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W25",
+     "date": "2027-06-24",
+     "safeDir": "h6-2027-06-24-linear-keep-w25"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W27",
+     "date": "2027-07-06",
+     "safeDir": "h6-2027-07-06-linear-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:linear#keep#2027-W24",
+   "date": "2027-06-16",
+   "nodeId": "math-049",
+   "nodeTitle": "行列式",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 线性代数",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：linear#keep#2027-W24\n学习线：linear\n小节：线性代数\n范围：线性代数\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:linear#keep#2027-W24",
+   "safeDir": "h6-2027-06-16-linear-keep-w24",
+   "assessmentId": "assess-h6-2027-06-16-linear-keep-w24-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-16-linear-keep-w24-q1",
+    "h6-2027-06-16-linear-keep-w24-q2",
+    "h6-2027-06-16-linear-keep-w24-q3",
+    "h6-2027-06-16-linear-keep-w24-q4",
+    "h6-2027-06-16-linear-keep-w24-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "性质、按行列展开与计算",
+    "exercises": "计算5个三四阶行列式；写明每次变换的符号影响",
+    "pitfalls": "易误判：交换行列式的两行使其值不变。核对：交换行列式的两行使其变号。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "1acc8ef14bce",
+   "siblings": [
+    {
+     "taskId": "h6:math-049#0",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-math-049-s0"
+    },
+    {
+     "taskId": "h6:math-049#r2",
+     "date": "2027-03-08",
+     "safeDir": "h6-2027-03-08-math-049-r2"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W20",
+     "date": "2027-05-23",
+     "safeDir": "h6-2027-05-23-linear-keep-w20"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W21",
+     "date": "2027-05-29",
+     "safeDir": "h6-2027-05-29-linear-keep-w21"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W25",
+     "date": "2027-06-24",
+     "safeDir": "h6-2027-06-24-linear-keep-w25"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W27",
+     "date": "2027-07-06",
+     "safeDir": "h6-2027-07-06-linear-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:linear#keep#2027-W25",
+   "date": "2027-06-24",
+   "nodeId": "math-049",
+   "nodeTitle": "行列式",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 线性代数",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：linear#keep#2027-W25\n学习线：linear\n小节：线性代数\n范围：线性代数\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:linear#keep#2027-W25",
+   "safeDir": "h6-2027-06-24-linear-keep-w25",
+   "assessmentId": "assess-h6-2027-06-24-linear-keep-w25-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-24-linear-keep-w25-q1",
+    "h6-2027-06-24-linear-keep-w25-q2",
+    "h6-2027-06-24-linear-keep-w25-q3",
+    "h6-2027-06-24-linear-keep-w25-q4",
+    "h6-2027-06-24-linear-keep-w25-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "性质、按行列展开与计算",
+    "exercises": "计算5个三四阶行列式；写明每次变换的符号影响",
+    "pitfalls": "易误判：交换行列式的两行使其值不变。核对：交换行列式的两行使其变号。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "f6ce4d75c8d6",
+   "siblings": [
+    {
+     "taskId": "h6:math-049#0",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-math-049-s0"
+    },
+    {
+     "taskId": "h6:math-049#r2",
+     "date": "2027-03-08",
+     "safeDir": "h6-2027-03-08-math-049-r2"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W20",
+     "date": "2027-05-23",
+     "safeDir": "h6-2027-05-23-linear-keep-w20"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W21",
+     "date": "2027-05-29",
+     "safeDir": "h6-2027-05-29-linear-keep-w21"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W24",
+     "date": "2027-06-16",
+     "safeDir": "h6-2027-06-16-linear-keep-w24"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W27",
+     "date": "2027-07-06",
+     "safeDir": "h6-2027-07-06-linear-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:linear#keep#2027-W27",
+   "date": "2027-07-06",
+   "nodeId": "math-049",
+   "nodeTitle": "行列式",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 线性代数",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：linear#keep#2027-W27\n学习线：linear\n小节：线性代数\n范围：线性代数\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:linear#keep#2027-W27",
+   "safeDir": "h6-2027-07-06-linear-keep-w27",
+   "assessmentId": "assess-h6-2027-07-06-linear-keep-w27-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-06-linear-keep-w27-q1",
+    "h6-2027-07-06-linear-keep-w27-q2",
+    "h6-2027-07-06-linear-keep-w27-q3",
+    "h6-2027-07-06-linear-keep-w27-q4",
+    "h6-2027-07-06-linear-keep-w27-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "性质、按行列展开与计算",
+    "exercises": "计算5个三四阶行列式；写明每次变换的符号影响",
+    "pitfalls": "易误判：交换行列式的两行使其值不变。核对：交换行列式的两行使其变号。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "be56ce22c900",
+   "siblings": [
+    {
+     "taskId": "h6:math-049#0",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-math-049-s0"
+    },
+    {
+     "taskId": "h6:math-049#r2",
+     "date": "2027-03-08",
+     "safeDir": "h6-2027-03-08-math-049-r2"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W20",
+     "date": "2027-05-23",
+     "safeDir": "h6-2027-05-23-linear-keep-w20"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W21",
+     "date": "2027-05-29",
+     "safeDir": "h6-2027-05-29-linear-keep-w21"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W24",
+     "date": "2027-06-16",
+     "safeDir": "h6-2027-06-16-linear-keep-w24"
+    },
+    {
+     "taskId": "h6:linear#keep#2027-W25",
+     "date": "2027-06-24",
+     "safeDir": "h6-2027-06-24-linear-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:math-050#0",
+   "date": "2027-01-26",
+   "nodeId": "math-050",
+   "nodeTitle": "矩阵与逆矩阵",
+   "subjectId": "math",
+   "minutes": 90,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张宇《基础30讲·线性代数分册》 · 矩阵与逆矩阵 · 小步1",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数 → 矩阵与逆矩阵\n今天只读：打开「线性代数」中「矩阵与逆矩阵」小节，只读「矩阵运算」的本小节讲解与例题。\n今天只做：本小节基础例题/配套习题，从第1题开始只做12 道；先遮住解答，核对后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：math-050#0\n学习线：linear\n小节：矩阵与逆矩阵\n范围：矩阵与逆矩阵\n依赖：math-049\n页码：页码待核实\n目标：矩阵运算、初等变换、逆矩阵\n绑定：task-quiz:h6:math-050#0",
+   "safeDir": "h6-2027-01-26-math-050-s0",
+   "assessmentId": "assess-h6-2027-01-26-math-050-s0-v1",
+   "totalQuizMinutes": 9.0,
+   "qids": [
+    "h6-2027-01-26-math-050-s0-q1",
+    "h6-2027-01-26-math-050-s0-q2",
+    "h6-2027-01-26-math-050-s0-q3",
+    "h6-2027-01-26-math-050-s0-q4",
+    "h6-2027-01-26-math-050-s0-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "矩阵运算、初等变换、逆矩阵",
+    "exercises": "做4道乘法和3道求逆；检查可逆条件",
+    "pitfalls": "易误判：任意同阶矩阵都满足AB=BA。核对：矩阵乘法一般不满足交换律。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "7154e47f6ba7",
+   "siblings": [
+    {
+     "taskId": "h6:math-050#r2",
+     "date": "2027-03-12",
+     "safeDir": "h6-2027-03-12-math-050-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:math-050#r2",
+   "date": "2027-03-12",
+   "nodeId": "math-050",
+   "nodeTitle": "矩阵与逆矩阵",
+   "subjectId": "math",
+   "minutes": 90,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 矩阵与逆矩阵",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数 → 矩阵与逆矩阵\n今天只读：回看「矩阵与逆矩阵」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「矩阵与逆矩阵」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：math-050#r2\n学习线：linear\n小节：矩阵与逆矩阵\n范围：矩阵与逆矩阵\n依赖：math-050#0\n页码：页码待核实\n目标：矩阵运算、初等变换、逆矩阵\n绑定：task-quiz:h6:math-050#r2",
+   "safeDir": "h6-2027-03-12-math-050-r2",
+   "assessmentId": "assess-h6-2027-03-12-math-050-r2-v1",
+   "totalQuizMinutes": 9.0,
+   "qids": [
+    "h6-2027-03-12-math-050-r2-q1",
+    "h6-2027-03-12-math-050-r2-q2",
+    "h6-2027-03-12-math-050-r2-q3",
+    "h6-2027-03-12-math-050-r2-q4",
+    "h6-2027-03-12-math-050-r2-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "矩阵运算、初等变换、逆矩阵",
+    "exercises": "做4道乘法和3道求逆；检查可逆条件",
+    "pitfalls": "易误判：任意同阶矩阵都满足AB=BA。核对：矩阵乘法一般不满足交换律。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "43ca5c080039",
+   "siblings": [
+    {
+     "taskId": "h6:math-050#0",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-math-050-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:math-051#0",
+   "date": "2027-01-27",
+   "nodeId": "math-051",
+   "nodeTitle": "矩阵的秩",
+   "subjectId": "math",
+   "minutes": 90,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张宇《基础30讲·线性代数分册》 · 矩阵的秩 · 小步1",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数 → 矩阵的秩\n今天只读：打开「线性代数」中「矩阵的秩」小节，只读「行阶梯形与秩的不等式」的本小节讲解与例题。\n今天只做：本小节基础例题/配套习题，从第1题开始只做12 道；先遮住解答，核对后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：math-051#0\n学习线：linear\n小节：矩阵的秩\n范围：矩阵的秩\n依赖：math-050\n页码：页码待核实\n目标：行阶梯形与秩的不等式\n绑定：task-quiz:h6:math-051#0",
+   "safeDir": "h6-2027-01-27-math-051-s0",
+   "assessmentId": "assess-h6-2027-01-27-math-051-s0-v1",
+   "totalQuizMinutes": 9.0,
+   "qids": [
+    "h6-2027-01-27-math-051-s0-q1",
+    "h6-2027-01-27-math-051-s0-q2",
+    "h6-2027-01-27-math-051-s0-q3",
+    "h6-2027-01-27-math-051-s0-q4",
+    "h6-2027-01-27-math-051-s0-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "行阶梯形与秩的不等式",
+    "exercises": "求4个含参数矩阵的秩；讨论参数临界值",
+    "pitfalls": "易误判：矩阵的秩等于矩阵非零元素的个数。核对：矩阵的秩等于非零子式的最大阶数。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "5e5d8d35304e",
+   "siblings": [
+    {
+     "taskId": "h6:math-051#r2",
+     "date": "2027-03-20",
+     "safeDir": "h6-2027-03-20-math-051-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:math-051#r2",
+   "date": "2027-03-20",
+   "nodeId": "math-051",
+   "nodeTitle": "矩阵的秩",
+   "subjectId": "math",
+   "minutes": 90,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 矩阵的秩",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数 → 矩阵的秩\n今天只读：回看「矩阵的秩」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「矩阵的秩」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：math-051#r2\n学习线：linear\n小节：矩阵的秩\n范围：矩阵的秩\n依赖：math-051#0\n页码：页码待核实\n目标：行阶梯形与秩的不等式\n绑定：task-quiz:h6:math-051#r2",
+   "safeDir": "h6-2027-03-20-math-051-r2",
+   "assessmentId": "assess-h6-2027-03-20-math-051-r2-v1",
+   "totalQuizMinutes": 9.0,
+   "qids": [
+    "h6-2027-03-20-math-051-r2-q1",
+    "h6-2027-03-20-math-051-r2-q2",
+    "h6-2027-03-20-math-051-r2-q3",
+    "h6-2027-03-20-math-051-r2-q4",
+    "h6-2027-03-20-math-051-r2-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "行阶梯形与秩的不等式",
+    "exercises": "求4个含参数矩阵的秩；讨论参数临界值",
+    "pitfalls": "易误判：矩阵的秩等于矩阵非零元素的个数。核对：矩阵的秩等于非零子式的最大阶数。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "8a72d30cd8c5",
+   "siblings": [
+    {
+     "taskId": "h6:math-051#0",
+     "date": "2027-01-27",
+     "safeDir": "h6-2027-01-27-math-051-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:math-052#0",
+   "date": "2027-01-28",
+   "nodeId": "math-052",
+   "nodeTitle": "向量组与线性相关",
+   "subjectId": "math",
+   "minutes": 90,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张宇《基础30讲·线性代数分册》 · 向量组与线性相关 · 小步1",
+   "customSource": "书籍：张宇《基础30讲·线性代数分册》\n小步序号：1\n章节：线性代数 → 向量组与线性相关\n今天只读：打开「线性代数」中「向量组与线性相关」小节，只读「线性组合」的本小节讲解与例题。\n今天只做：本小节基础例题/配套习题，从第1题开始只做12 道；先遮住解答，核对后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：math-052#0\n学习线：linear\n小节：向量组与线性相关\n范围：向量组与线性相关\n依赖：math-051\n页码：页码待核实\n目标：线性组合、极大无关组与基\n绑定：task-quiz:h6:math-052#0",
+   "safeDir": "h6-2027-01-28-math-052-s0",
+   "assessmentId": "assess-h6-2027-01-28-math-052-s0-v1",
+   "totalQuizMinutes": 9.0,
+   "qids": [
+    "h6-2027-01-28-math-052-s0-q1",
+    "h6-2027-01-28-math-052-s0-q2",
+    "h6-2027-01-28-math-052-s0-q3",
+    "h6-2027-01-28-math-052-s0-q4",
+    "h6-2027-01-28-math-052-s0-q5"
+   ],
+   "node": {
+    "chapter": "线性代数",
+    "objective": "线性组合、极大无关组与基",
+    "exercises": "做5道相关性判断；求2组极大无关组",
+    "pitfalls": "易误判：向量组含零向量仍必线性无关。核对：向量组含零向量则线性相关。",
+    "resource": "张宇考研数学：线性代数（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "6e7e2ab12ee0",
+   "siblings": [
+    {
+     "taskId": "h6:math-052#r2",
+     "date": "2027-03-28",
+     "safeDir": "h6-2027-03-28-math-052-r2"
+    }
+   ]
+  }
+ ]
+}

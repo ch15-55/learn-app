@@ -1,0 +1,392 @@
+{
+ "batchId": "batch-36",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2026-11-19",
+  "2026-12-25"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:cpp-074#0",
+   "date": "2026-11-19",
+   "nodeId": "cpp-074",
+   "nodeTitle": "指针与地址",
+   "subjectId": "cpp",
+   "minutes": 44,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 指针与地址 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 指针与地址\n今天只读：只看「地址」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\nint main(){ int x=3; int* p=&x; *p=7; std::cout<<x; }\n预期7。画出p指向x，再将*p改成0；禁止解引用空指针。\n今天只做：围绕「指针与地址」独立写一个最小代码片段，验证1组正常输入后结束。 最后用5分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-074#0\n学习线：cpp\n小节：指针与地址\n范围：指针与地址\n依赖：cpp-073\n页码：页码待核实\n目标：地址、解引用、空指针和指针运算\n绑定：task-quiz:h6:cpp-074#0",
+   "safeDir": "h6-2026-11-19-cpp-074-s0",
+   "assessmentId": "assess-h6-2026-11-19-cpp-074-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-11-19-cpp-074-s0-q1",
+    "h6-2026-11-19-cpp-074-s0-q2",
+    "h6-2026-11-19-cpp-074-s0-q3",
+    "h6-2026-11-19-cpp-074-s0-q4",
+    "h6-2026-11-19-cpp-074-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "地址、解引用、空指针和指针运算",
+    "exercises": "画出变量指针的内存图；写交换函数并验证",
+    "pitfalls": "易误判：&x取得变量x的平方。核对：&x取得变量x的地址。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "7e0920e7f481",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-074#r2",
+     "date": "2026-12-18",
+     "safeDir": "h6-2026-12-18-cpp-074-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-074#r2",
+   "date": "2026-12-18",
+   "nodeId": "cpp-074",
+   "nodeTitle": "指针与地址",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 指针与地址",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 指针与地址\n今天只读：回看「指针与地址」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「指针与地址」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-074#r2\n学习线：cpp\n小节：指针与地址\n范围：指针与地址\n依赖：cpp-074#0\n页码：页码待核实\n目标：地址、解引用、空指针和指针运算\n绑定：task-quiz:h6:cpp-074#r2",
+   "safeDir": "h6-2026-12-18-cpp-074-r2",
+   "assessmentId": "assess-h6-2026-12-18-cpp-074-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-18-cpp-074-r2-q1",
+    "h6-2026-12-18-cpp-074-r2-q2",
+    "h6-2026-12-18-cpp-074-r2-q3",
+    "h6-2026-12-18-cpp-074-r2-q4",
+    "h6-2026-12-18-cpp-074-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "地址、解引用、空指针和指针运算",
+    "exercises": "画出变量指针的内存图；写交换函数并验证",
+    "pitfalls": "易误判：&x取得变量x的平方。核对：&x取得变量x的地址。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "d79163a86141",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-074#0",
+     "date": "2026-11-19",
+     "safeDir": "h6-2026-11-19-cpp-074-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-075#0",
+   "date": "2026-11-20",
+   "nodeId": "cpp-075",
+   "nodeTitle": "引用与参数传递",
+   "subjectId": "cpp",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 引用与参数传递 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 引用与参数传递\n今天只读：只看「别名」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\nvoid inc(int& x){ ++x; }\nint main(){ int a=3; inc(a); std::cout<<a; }\n预期4。把形参改成int x再预测3；比较引用与值传递。\n今天只做：围绕「引用与参数传递」独立写一个最小代码片段，验证1组正常输入后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-075#0\n学习线：cpp\n小节：引用与参数传递\n范围：引用与参数传递\n依赖：cpp-074\n页码：页码待核实\n目标：别名、const引用、悬空引用\n绑定：task-quiz:h6:cpp-075#0",
+   "safeDir": "h6-2026-11-20-cpp-075-s0",
+   "assessmentId": "assess-h6-2026-11-20-cpp-075-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-11-20-cpp-075-s0-q1",
+    "h6-2026-11-20-cpp-075-s0-q2",
+    "h6-2026-11-20-cpp-075-s0-q3",
+    "h6-2026-11-20-cpp-075-s0-q4",
+    "h6-2026-11-20-cpp-075-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "别名、const引用、悬空引用",
+    "exercises": "比较值、指针和引用传参；找出3段错误代码",
+    "pitfalls": "易误判：引用一经绑定就能重新绑定到任意其他对象。核对：引用是已有对象的别名。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "c67052297d8d",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-075#r2",
+     "date": "2026-12-19",
+     "safeDir": "h6-2026-12-19-cpp-075-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-075#r2",
+   "date": "2026-12-19",
+   "nodeId": "cpp-075",
+   "nodeTitle": "引用与参数传递",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 引用与参数传递",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 引用与参数传递\n今天只读：回看「引用与参数传递」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「引用与参数传递」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-075#r2\n学习线：cpp\n小节：引用与参数传递\n范围：引用与参数传递\n依赖：cpp-075#0\n页码：页码待核实\n目标：别名、const引用、悬空引用\n绑定：task-quiz:h6:cpp-075#r2",
+   "safeDir": "h6-2026-12-19-cpp-075-r2",
+   "assessmentId": "assess-h6-2026-12-19-cpp-075-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-19-cpp-075-r2-q1",
+    "h6-2026-12-19-cpp-075-r2-q2",
+    "h6-2026-12-19-cpp-075-r2-q3",
+    "h6-2026-12-19-cpp-075-r2-q4",
+    "h6-2026-12-19-cpp-075-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "别名、const引用、悬空引用",
+    "exercises": "比较值、指针和引用传参；找出3段错误代码",
+    "pitfalls": "易误判：引用一经绑定就能重新绑定到任意其他对象。核对：引用是已有对象的别名。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "b57625dea502",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-075#0",
+     "date": "2026-11-20",
+     "safeDir": "h6-2026-11-20-cpp-075-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-076#0",
+   "date": "2026-11-26",
+   "nodeId": "cpp-076",
+   "nodeTitle": "结构体与对象",
+   "subjectId": "cpp",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 结构体与对象 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 结构体与对象\n今天只读：只看「成员」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\nstruct Point { int x; int y; };\nint main(){ Point p{2,3}; std::cout<<p.x+p.y; }\n预期5。把p改为{0,0}验证0；说明对象与成员关系。\n今天只做：围绕「结构体与对象」独立写一个最小代码片段，验证1组正常输入后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-076#0\n学习线：cpp\n小节：结构体与对象\n范围：结构体与对象\n依赖：cpp-075\n页码：页码待核实\n目标：成员、构造与访问\n绑定：task-quiz:h6:cpp-076#0",
+   "safeDir": "h6-2026-11-26-cpp-076-s0",
+   "assessmentId": "assess-h6-2026-11-26-cpp-076-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-11-26-cpp-076-s0-q1",
+    "h6-2026-11-26-cpp-076-s0-q2",
+    "h6-2026-11-26-cpp-076-s0-q3",
+    "h6-2026-11-26-cpp-076-s0-q4",
+    "h6-2026-11-26-cpp-076-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "成员、构造与访问",
+    "exercises": "定义学生记录结构体；实现按成绩查找",
+    "pitfalls": "易误判：struct的成员默认访问权限为private。核对：struct的成员默认访问权限为public。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "07be114e7920",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-076#r2",
+     "date": "2026-12-21",
+     "safeDir": "h6-2026-12-21-cpp-076-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-076#r2",
+   "date": "2026-12-21",
+   "nodeId": "cpp-076",
+   "nodeTitle": "结构体与对象",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 结构体与对象",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 结构体与对象\n今天只读：回看「结构体与对象」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「结构体与对象」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-076#r2\n学习线：cpp\n小节：结构体与对象\n范围：结构体与对象\n依赖：cpp-076#0\n页码：页码待核实\n目标：成员、构造与访问\n绑定：task-quiz:h6:cpp-076#r2",
+   "safeDir": "h6-2026-12-21-cpp-076-r2",
+   "assessmentId": "assess-h6-2026-12-21-cpp-076-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-21-cpp-076-r2-q1",
+    "h6-2026-12-21-cpp-076-r2-q2",
+    "h6-2026-12-21-cpp-076-r2-q3",
+    "h6-2026-12-21-cpp-076-r2-q4",
+    "h6-2026-12-21-cpp-076-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "成员、构造与访问",
+    "exercises": "定义学生记录结构体；实现按成绩查找",
+    "pitfalls": "易误判：struct的成员默认访问权限为private。核对：struct的成员默认访问权限为public。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "98b34189c8a6",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-076#0",
+     "date": "2026-11-26",
+     "safeDir": "h6-2026-11-26-cpp-076-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-077#0",
+   "date": "2026-11-27",
+   "nodeId": "cpp-077",
+   "nodeTitle": "内存与生命周期",
+   "subjectId": "cpp",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 内存与生命周期 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 内存与生命周期\n今天只读：只看「栈堆」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\n#include <memory>\nint main(){ auto p=std::make_unique<int>(5); std::cout<<*p; }\nC++14编译，预期5。离开作用域自动释放；不要返回局部变量地址或重复delete。\n今天只做：围绕「内存与生命周期」独立写一个最小代码片段，验证1组正常输入后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-077#0\n学习线：cpp\n小节：内存与生命周期\n范围：内存与生命周期\n依赖：cpp-076\n页码：页码待核实\n目标：栈堆、对象生存期、RAII\n绑定：task-quiz:h6:cpp-077#0",
+   "safeDir": "h6-2026-11-27-cpp-077-s0",
+   "assessmentId": "assess-h6-2026-11-27-cpp-077-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-11-27-cpp-077-s0-q1",
+    "h6-2026-11-27-cpp-077-s0-q2",
+    "h6-2026-11-27-cpp-077-s0-q3",
+    "h6-2026-11-27-cpp-077-s0-q4",
+    "h6-2026-11-27-cpp-077-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "栈堆、对象生存期、RAII",
+    "exercises": "解释局部变量失效；用vector避免手动内存泄漏",
+    "pitfalls": "易误判：局部自动对象在函数结束后必一直有效。核对：局部自动对象通常在离开作用域时销毁。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "1df798cce3fe",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-077#r2",
+     "date": "2026-12-23",
+     "safeDir": "h6-2026-12-23-cpp-077-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-077#r2",
+   "date": "2026-12-23",
+   "nodeId": "cpp-077",
+   "nodeTitle": "内存与生命周期",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 内存与生命周期",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 内存与生命周期\n今天只读：回看「内存与生命周期」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「内存与生命周期」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-077#r2\n学习线：cpp\n小节：内存与生命周期\n范围：内存与生命周期\n依赖：cpp-077#0\n页码：页码待核实\n目标：栈堆、对象生存期、RAII\n绑定：task-quiz:h6:cpp-077#r2",
+   "safeDir": "h6-2026-12-23-cpp-077-r2",
+   "assessmentId": "assess-h6-2026-12-23-cpp-077-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-23-cpp-077-r2-q1",
+    "h6-2026-12-23-cpp-077-r2-q2",
+    "h6-2026-12-23-cpp-077-r2-q3",
+    "h6-2026-12-23-cpp-077-r2-q4",
+    "h6-2026-12-23-cpp-077-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "栈堆、对象生存期、RAII",
+    "exercises": "解释局部变量失效；用vector避免手动内存泄漏",
+    "pitfalls": "易误判：局部自动对象在函数结束后必一直有效。核对：局部自动对象通常在离开作用域时销毁。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "a67b2a63ecbe",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-077#0",
+     "date": "2026-11-27",
+     "safeDir": "h6-2026-11-27-cpp-077-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-078#0",
+   "date": "2026-12-03",
+   "nodeId": "cpp-078",
+   "nodeTitle": "递归与调用栈",
+   "subjectId": "cpp",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 递归与调用栈 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 递归与调用栈\n今天只读：只看「基例」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\nint sum(int n){ if(n==0)return 0; return n+sum(n-1); }\nint main(){ std::cout<<sum(3)<<' '<<sum(0); }\n预期6 0。手画3→2→1→0调用栈；本例前提n>=0。\n今天只做：围绕「递归与调用栈」独立写一个最小代码片段，验证1组正常输入后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-078#0\n学习线：cpp\n小节：递归与调用栈\n范围：递归与调用栈\n依赖：cpp-077\n页码：页码待核实\n目标：基例、递推、栈深与回溯\n绑定：task-quiz:h6:cpp-078#0",
+   "safeDir": "h6-2026-12-03-cpp-078-s0",
+   "assessmentId": "assess-h6-2026-12-03-cpp-078-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-12-03-cpp-078-s0-q1",
+    "h6-2026-12-03-cpp-078-s0-q2",
+    "h6-2026-12-03-cpp-078-s0-q3",
+    "h6-2026-12-03-cpp-078-s0-q4",
+    "h6-2026-12-03-cpp-078-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "基例、递推、栈深与回溯",
+    "exercises": "写递归求和与二分；手画一次调用栈",
+    "pitfalls": "易误判：递归只需不停调用自身就保证终止。核对：递归通常需基例及向基例推进的步骤。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "e0acffabee17",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-078#r2",
+     "date": "2026-12-25",
+     "safeDir": "h6-2026-12-25-cpp-078-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-078#r2",
+   "date": "2026-12-25",
+   "nodeId": "cpp-078",
+   "nodeTitle": "递归与调用栈",
+   "subjectId": "cpp",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 递归与调用栈",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 递归与调用栈\n今天只读：回看「递归与调用栈」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「递归与调用栈」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-078#r2\n学习线：cpp\n小节：递归与调用栈\n范围：递归与调用栈\n依赖：cpp-078#0\n页码：页码待核实\n目标：基例、递推、栈深与回溯\n绑定：task-quiz:h6:cpp-078#r2",
+   "safeDir": "h6-2026-12-25-cpp-078-r2",
+   "assessmentId": "assess-h6-2026-12-25-cpp-078-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-25-cpp-078-r2-q1",
+    "h6-2026-12-25-cpp-078-r2-q2",
+    "h6-2026-12-25-cpp-078-r2-q3",
+    "h6-2026-12-25-cpp-078-r2-q4",
+    "h6-2026-12-25-cpp-078-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "基例、递推、栈深与回溯",
+    "exercises": "写递归求和与二分；手画一次调用栈",
+    "pitfalls": "易误判：递归只需不停调用自身就保证终止。核对：递归通常需基例及向基例推进的步骤。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "c7852a487b2a",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-078#0",
+     "date": "2026-12-03",
+     "safeDir": "h6-2026-12-03-cpp-078-s0"
+    }
+   ]
+  }
+ ]
+}

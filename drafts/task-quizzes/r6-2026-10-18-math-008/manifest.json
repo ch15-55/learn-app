@@ -1,0 +1,112 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "r6:2026-10-18:math-008:理解",
+  "assessmentId": "assess-r6-2026-10-18-math-008-v1",
+  "nodeId": "math-008",
+  "revision": 2,
+  "revisionNote": "范围回归修订：原稿第3、4、5题考「收敛数列的有界性」与「单调有界准则」，超出当日 customSource 只读的「邻近性」小节；本版三天题目全部重限于 ε-N 定义范围内（表述、求 N、定义否定、日常说法辨析），核心目标同步改为当日实际范围对应的目标。原 revision 1 的事实错误（范围超界）已记录，未在使用中的历史作答需按 revision 2 题目重新开始。",
+  "scope": {
+    "fingerprint": "f697a82911d1",
+    "scopeVersion": "v1",
+    "taskDate": "2026-10-18",
+    "taskMinutes": 90,
+    "taskKind": "理解",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》",
+    "volume": "高等数学分册",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第2讲 函数、极限与连续 → 数列极限",
+    "section": "「邻近性」小节（ε-N 定义部分）讲解与例题",
+    "exercisesScope": "本小节基础例题/配套习题，从第1题起只做12道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "能用 ε-N 语言（量词顺序与严格不等式）准确表述数列极限的含义" },
+    { "id": "G2", "text": "能把 |aₙ−A| 化简并按定义求出满足条件的 N，区分最小 N 与可行 N" },
+    { "id": "G3", "text": "能用定义的否定（量词顺序颠倒）论证数列不收敛于某常数" },
+    { "id": "G4", "text": "能区分定义与「越来越接近」等日常说法，识别单个 ε 的滥用" }
+  ],
+  "questions": [
+    {
+      "id": "r6-2026-10-18-math-008-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-18-math-008-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "r6-2026-10-18-math-008-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "r6-2026-10-18-math-008-q4",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "r6-2026-10-18-math-008-q5",
+      "type": "多选",
+      "mode": "计算",
+      "currentGoals": ["G2", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第2讲 数列极限「邻近性」小节）自编；未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算：q1 核对 ε-N 定义量词顺序、逐项判定三个错误选项的反例（aₙ=2+(−1)ⁿ 对 ε=3、1/n 固定 N=1 后取 ε=10⁻³、1/n→0 而各项非 0）；q2 复算 1/(N+1)<0.01 得最小 N=100，并核对 N=9、99 在 n=10、100 处失败；q3 核对反例 A=0、aₙ=1+1/n（距离递减趋于 1）与振荡反例 A+(−1)ⁿ(1+1/n)；q4 复算 |aₙ|=(n+1)/n>1，取 ε=1/2 后定义否定三要素齐备；q5 复算 |aₙ−1|=1/(n+1)，ε=0.1 时最小 N=9、ε=0.01 时最小 N=99、N=100 可行，首项不影响尾部。",
+    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题全部落在当日「邻近性」范围内，未引入有界性、单调有界准则等当日未读内容",
+    "unverifiedFacts": [
+      "张宇分册具体页码与例题题号未核实，manifest 留空",
+      "「邻近性」小节在纸书中的准确小节名以用户所购分册目录为准"
+    ]
+  },
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

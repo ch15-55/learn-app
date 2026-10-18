@@ -1,0 +1,978 @@
+# proto-message: google.testing.platform.proto.api.core.TestSuiteResult
+# 2026-10-17T07:14:28.423557200Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 17
+  device {
+    id: "emulator-5554"
+    friendly_name: "primary"
+  }
+}
+test_status: FAILED
+test_result {
+  test_case {
+    test_class: "NavigationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "onboardingTimerNavigationAndTheme"
+    start_time {
+      seconds: 1792221229
+      nanos: 277000000
+    }
+    end_time {
+      seconds: 1792221244
+      nanos: 499000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.NavigationTest-onboardingTimerNavigationAndTheme.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "oldInstallationLoadsProvidedTimetableOnceAndKeepsUserChanges"
+    start_time {
+      seconds: 1792221244
+      nanos: 520000000
+    }
+    end_time {
+      seconds: 1792221244
+      nanos: 999000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-oldInstallationLoadsProvidedTimetableOnceAndKeepsUserChanges.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "multiPhotoCompletionWrongReviewAndRestart"
+    start_time {
+      seconds: 1792221245
+      nanos: 29000000
+    }
+    end_time {
+      seconds: 1792221245
+      nanos: 222000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-multiPhotoCompletionWrongReviewAndRestart.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "quizRetakePersistsAcrossRestartAndProtectsTheTaskDuringReplan"
+    start_time {
+      seconds: 1792221245
+      nanos: 226000000
+    }
+    end_time {
+      seconds: 1792221245
+      nanos: 410000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-quizRetakePersistsAcrossRestartAndProtectsTheTaskDuringReplan.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "replanKeepsEvidenceAndLearningHistory"
+    start_time {
+      seconds: 1792221245
+      nanos: 413000000
+    }
+    end_time {
+      seconds: 1792221245
+      nanos: 547000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-replanKeepsEvidenceAndLearningHistory.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "planImportValidatesPreviewAndCanUndo"
+    start_time {
+      seconds: 1792221245
+      nanos: 548000000
+    }
+    end_time {
+      seconds: 1792221245
+      nanos: 654000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-planImportValidatesPreviewAndCanUndo.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "queuedStepUpdatesAndSubmissionKeepAllProgress"
+    start_time {
+      seconds: 1792221245
+      nanos: 655000000
+    }
+    end_time {
+      seconds: 1792221245
+      nanos: 763000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-queuedStepUpdatesAndSubmissionKeepAllProgress.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "replanAtAfternoonKeepsCompletedWorkAndNeverAddsPastAssignments"
+    start_time {
+      seconds: 1792221245
+      nanos: 764000000
+    }
+    end_time {
+      seconds: 1792221245
+      nanos: 870000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-replanAtAfternoonKeepsCompletedWorkAndNeverAddsPastAssignments.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "courseCollisionCannotBeManuallySaved"
+    start_time {
+      seconds: 1792221245
+      nanos: 872000000
+    }
+    end_time {
+      seconds: 1792221245
+      nanos: 979000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-courseCollisionCannotBeManuallySaved.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "personalTimetablePreservesWeekExceptionsAndAvoidsEveryClass"
+    start_time {
+      seconds: 1792221245
+      nanos: 980000000
+    }
+    end_time {
+      seconds: 1792221246
+      nanos: 386000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-personalTimetablePreservesWeekExceptionsAndAvoidsEveryClass.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "zipRoundTripAndPreviewDoesNotMutate"
+    start_time {
+      seconds: 1792221246
+      nanos: 389000000
+    }
+    end_time {
+      seconds: 1792221246
+      nanos: 744000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-zipRoundTripAndPreviewDoesNotMutate.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "completionNeedsEvidenceOrExplicitReason"
+    start_time {
+      seconds: 1792221246
+      nanos: 755000000
+    }
+    end_time {
+      seconds: 1792221246
+      nanos: 913000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-completionNeedsEvidenceOrExplicitReason.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "invalidBackupCannotWriteOutsideStaging"
+    start_time {
+      seconds: 1792221246
+      nanos: 915000000
+    }
+    end_time {
+      seconds: 1792221247
+      nanos: 40000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-invalidBackupCannotWriteOutsideStaging.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks"
+    start_time {
+      seconds: 1792221247
+      nanos: 53000000
+    }
+    end_time {
+      seconds: 1792221247
+      nanos: 260000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "RepositoryIntegrationTest"
+    test_package: "cn.yanxu.study"
+    test_method: "upgradeReplacesUntouchedOldForecastWithTinyBookTasksAndBacksThemUp"
+    start_time {
+      seconds: 1792221247
+      nanos: 268000000
+    }
+    end_time {
+      seconds: 1792221247
+      nanos: 656000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.RepositoryIntegrationTest-upgradeReplacesUntouchedOldForecastWithTinyBookTasksAndBacksThemUp.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "ScheduleDeviceTest"
+    test_package: "cn.yanxu.study"
+    test_method: "screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods"
+    start_time {
+      seconds: 1792221247
+      nanos: 666000000
+    }
+    end_time {
+      seconds: 1792221260
+      nanos: 405000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: FAILED
+  error {
+    error_message: "java.lang.AssertionError: Failed: performScrollToNode(Text + InputText + EditableText contains \'\344\276\213\351\242\2301 \302\267 PDF\347\254\2548\351\241\265\' (ignoreCase: false))\nReason: Expected exactly \'1\' node but found \'2\' nodes that satisfy: (ScrollToIndex is defined)\nNodes found:\n1) Node #2931 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px\nCollectionInfo = \'androidx.compose.ui.semantics.CollectionInfo@e97ff6b\'\nIsTraversalGroup = \'true\'\nVerticalScrollAxisRange = \'ScrollAxisRange(value=402.0, maxValue=502.0, reverseScrolling=false)\'\nActions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]\nHas 11 children, 3 siblings\n2) Node #3004 at (l=0.0, t=210.0, r=1080.0, b=2209.0)px\nCollectionInfo = \'androidx.compose.ui.semantics.CollectionInfo@cc7879e\'\nIsTraversalGroup = \'true\'\nVerticalScrollAxisRange = \'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)\'\nActions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]\nHas 5 children, 2 siblings\n\nat androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)\nat androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)\nat androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)\nat androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:281)\nat androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:240)\nat cn.yanxu.study.ScheduleDeviceTest.screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods(ScheduleDeviceTest.kt:64)\n"
+    error_type: "java.lang.AssertionError"
+    stack_trace: "java.lang.AssertionError: Failed: performScrollToNode(Text + InputText + EditableText contains \'\344\276\213\351\242\2301 \302\267 PDF\347\254\2548\351\241\265\' (ignoreCase: false))\nReason: Expected exactly \'1\' node but found \'2\' nodes that satisfy: (ScrollToIndex is defined)\nNodes found:\n1) Node #2931 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px\nCollectionInfo = \'androidx.compose.ui.semantics.CollectionInfo@e97ff6b\'\nIsTraversalGroup = \'true\'\nVerticalScrollAxisRange = \'ScrollAxisRange(value=402.0, maxValue=502.0, reverseScrolling=false)\'\nActions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]\nHas 11 children, 3 siblings\n2) Node #3004 at (l=0.0, t=210.0, r=1080.0, b=2209.0)px\nCollectionInfo = \'androidx.compose.ui.semantics.CollectionInfo@cc7879e\'\nIsTraversalGroup = \'true\'\nVerticalScrollAxisRange = \'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)\'\nActions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]\nHas 5 children, 2 siblings\n\nat androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)\nat androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)\nat androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)\nat androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:281)\nat androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:240)\nat cn.yanxu.study.ScheduleDeviceTest.screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods(ScheduleDeviceTest.kt:64)\n"
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.ScheduleDeviceTest-screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "TaskQuizDeviceTest"
+    test_package: "cn.yanxu.study"
+    test_method: "fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment"
+    start_time {
+      seconds: 1792221260
+      nanos: 412000000
+    }
+    end_time {
+      seconds: 1792221267
+      nanos: 149000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\logcat-cn.yanxu.study.TaskQuizDeviceTest-fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "F:\\yanxu-build\\743691007\\app\\outputs\\androidTest-results\\connected\\debug\\yanxu-test(AVD) - 13\\testlog\\test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-097#1",
+  "assessmentId": "assess-h6-2026-10-26-cs-097-1-v1",
+  "nodeId": "cs-097",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本任务小步2只读「1.3 性能指标」中的「CPI」小节，题稿只测 CPI、时钟周期与 CPU 执行时间，不涉及层次结构等前序小步内容。",
+  "scope": {
+    "fingerprint": "2dc5783c3aee",
+    "scopeVersion": "v1",
+    "taskDate": "2026-10-26",
+    "taskMinutes": 26,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机组成原理考研复习指导》",
+    "volume": "计算机组成原理",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第1章 计算机系统概述 → 计算机系统与性能",
+    "section": "「1.3 性能指标」中「CPI」的本小节讲解与例题",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做3道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "会用 CPU 执行时间 = 指令条数 × 平均 CPI × 时钟周期 计算执行时间" },
+    { "id": "G2", "text": "理解时钟周期与主频互为倒数，能进行主频—周期换算" },
+    { "id": "G3", "text": "理解 CPI 的定义（时钟周期总数 ÷ 指令条数）及其与程序、硬件的关系" },
+    { "id": "G4", "text": "能识别「指令数 ÷ CPI × 主频」等性能公式误用，进行多因素性能比较" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-10-26-cs-097-1-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-10-26-cs-097-1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-10-26-cs-097-1-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-10-26-cs-097-1-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-10-26-cs-097-1-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 5.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第1章 计算机系统与性能 → 1.3 性能指标 → 「CPI」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python）：q1 复算 1e6×2×(1/1e9)=2e-3s=2ms，并复算三个干扰项的来源（漏乘 CPI 得 1ms、误用 ÷CPI 得 0.5ms、主频按 100MHz 得 20ms）；q2 复算 1/(500e6)=2e-9s=2ns，及 20ns/0.5ns/500ns 三个错源的频率取值；q3 复核 CPI 定义式与三个误述的量纲/方向；q4 复核三因素公式，确认「主频高 ⇒ 更快」不成立、「主频无关」也不成立；q5 复核公式、倒数关系、正比关系与易错句的量纲矛盾。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「CPI」小节范围内，未涉及层次结构等前序小步内容",
+    "unverifiedFacts": [
+      "王道指南具体页码与课后习题题号未核实，manifest 留空",
+      "「1.3 性能指标」小节名与「CPI」子段落在纸书中的准确划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

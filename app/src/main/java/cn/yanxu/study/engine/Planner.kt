@@ -1,0 +1,178 @@
+package cn.yanxu.study.engine
+
+import cn.yanxu.study.data.*
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+import kotlin.math.*
+
+data class MinuteSlot(val start: Int, val end: Int) { val duration get() = end - start }
+data class GeneratedPlan(val tasks: List<LearningTask>, val assignments: List<TaskAssignment>, val notes: List<String> = emptyList())
+data class ReviewResult(val mastery: MasteryRecord, val review: ReviewSchedule)
+
+object Planner {
+    const val RULE_VERSION = 6
+    const val BREAK_MINUTES = 5
+    const val COURSE_BUFFER = 15
+    private val growth = listOf(120, 150, 180, 210, 240, 300)
+    val masteryLabels = listOf("未学习", "初步理解", "基础掌握", "可以独立解题", "熟练应用", "需要重新巩固")
+    /** 自报的应用题型：用户在完成表单里自己选的类型，不等于系统核验。 */
+    val applicationModes = setOf("计算题", "算法题", "综合题")
+    /** 客观应用证据：小测中含应用变式，或按原题重做。 */
+    val objectiveApplicationModes = setOf("应用小测", "应用重做")
+
+    /** 应用层证据：历史/本次的应试题得分（自报类型也计入证据，但展示时会标注）。 */
+    fun hasApplicationEvidence(m: MasteryRecord?): Boolean =
+        m != null && (m.calculation > 0 || m.algorithm > 0 || m.comprehensive > 0)
+
+    /** 客观应用测验次数（含应用小测与按原题重做）。 */
+    fun objectiveReviewCount(s: StudySnapshot, nodeId: String): Int =
+        s.attempts.filter { it.nodeId == nodeId && it.mode in objectiveApplicationModes && it.independence == 0 && it.accuracy >= 80 }
+            .map { it.date }.distinct().size
+
+    /**
+     * 展示用状态：只对 3/4 的能力声明做证据降级；
+     * state 5“需要重新巩固”保留，不能在最该补基础时显示成“基础掌握”。
+     */
+    fun displayState(m: MasteryRecord?): Int {
+        val state = m?.state ?: 0
+        return if (state in 3..4 && !hasApplicationEvidence(m)) 2 else state
+    }
+
+    /** 30 天没有应用层复测的"会用/熟练"，展示为待验证。 */
+    fun needsVerification(s: StudySnapshot, m: MasteryRecord?, today: LocalDate = LocalDate.now()): Boolean {
+        if (m == null || m.state !in 3..4 || !hasApplicationEvidence(m)) return false
+        val last = s.attempts.filter { it.nodeId == m.nodeId && (it.mode in applicationModes || it.mode in objectiveApplicationModes) }
+            .maxOfOrNull { it.date } ?: m.lastDate.takeIf { it.isNotBlank() } ?: return true
+        return ChronoUnit.DAYS.between(LocalDate.parse(last), today) > 30
+    }
+
+    fun stateLabel(s: StudySnapshot, m: MasteryRecord?, today: LocalDate = LocalDate.now()): String {
+        val state = displayState(m)
+        val text = masteryLabels[state]
+        return when {
+            needsVerification(s, m, today) -> "$text（30 天未复测，待验证）"
+            // 有应用能力声明、但只有自报类型时，明确标出来。
+            state in 3..4 && objectiveReviewCount(s, m!!.nodeId) == 0 -> "$text（自评，无客观应用记录）"
+            else -> text
+        }
+    }
+
+    fun subtract(slots: List<MinuteSlot>, blocked: MinuteSlot): List<MinuteSlot> = slots.flatMap { s ->
+        if (blocked.end <= s.start || blocked.start >= s.end) listOf(s)
+        else listOf(MinuteSlot(s.start, min(s.end, blocked.start)), MinuteSlot(max(s.start, blocked.end), s.end)).filter { it.duration > 0 }
+    }
+
+    fun courseApplies(course: CourseSchedule, day: LocalDate, semesterStart: LocalDate): Boolean {
+        if (course.exactDate.isNotEmpty()) return course.exactDate == day.toString()
+        val week = Math.floorDiv(ChronoUnit.DAYS.between(semesterStart, day), 7).toInt() + 1
+        return course.dayOfWeek == day.dayOfWeek.value && week in course.firstWeek..course.lastWeek &&
+            (course.parity == 0 || week % 2 == course.parity % 2)
+    }
+
+    fun freeSlots(s: StudySnapshot, date: LocalDate): List<MinuteSlot> {
+        val avail = s.availability.filter { it.dayOfWeek == date.dayOfWeek.value }
+        if (avail.any { it.rest }) return emptyList()
+        var free = avail.sortedBy { it.startMinute }.fold(emptyList<MinuteSlot>()) { acc, a ->
+            // Merge touching/overlapping availability windows to prevent double booking.
+            val last = acc.lastOrNull()
+            if (last != null && last.end >= a.startMinute) acc.dropLast(1) + MinuteSlot(last.start, max(last.end, a.endMinute))
+            else acc + MinuteSlot(a.startMinute, a.endMinute)
+        }
+        s.courses.filter { courseApplies(it, date, LocalDate.parse(s.profile.semesterStart)) }.forEach {
+            free = subtract(free, MinuteSlot((it.startMinute-COURSE_BUFFER).coerceAtLeast(0), (it.endMinute+COURSE_BUFFER).coerceAtMost(1440)))
+        }
+        s.assignments.filter { it.date == date.toString() && s.tasks.any { t -> t.id == it.taskId && t.status != "已延期" } }.forEach {
+            free = subtract(free, MinuteSlot(it.startMinute-BREAK_MINUTES, it.endMinute+BREAK_MINUTES))
+        }
+        return free
+    }
+
+    fun suggestedMinutes(s: StudySnapshot, date: LocalDate): Int {
+        StudyProgram.from(s)?.takeIf{it.enabled}?.let{return it.minutes(s,date)}
+        val fortnight = (ChronoUnit.DAYS.between(LocalDate.parse(s.profile.startDate), date).coerceAtLeast(0) / 14).toInt().coerceAtMost(5)
+        val recent = s.tasks.filter { it.date >= date.minusDays(7).toString() && it.date < date.toString() && it.status != "已延期" }
+        val attempts = s.attempts.filter { it.date >= date.minusDays(7).toString() && it.date < date.toString() }
+        val stable = recent.size >= 10 && recent.count { it.status in listOf("已完成", "等待复习") }.toDouble() / recent.size >= .8 && attempts.isNotEmpty() && attempts.map { it.accuracy }.average() >= 80
+        return if (s.profile.willingToIncrease && stable) max(s.profile.dailyMinutes, growth[fortnight]) else s.profile.dailyMinutes
+    }
+
+    fun prerequisitesMet(node: SyllabusNode, records: List<MasteryRecord>): Boolean =
+        node.prerequisites.split(',').filter { it.isNotBlank() }.all { id -> records.any { it.nodeId == id && it.state in 2..4 } }
+
+    fun validateGraph(nodes: List<SyllabusNode>) {
+        val byId=nodes.associateBy{it.id}
+        require(byId.size==nodes.size) { "知识点ID重复" }
+        val visiting=mutableSetOf<String>();val done=mutableSetOf<String>()
+        fun visit(id: String) {
+            if(id in done)return
+            require(visiting.add(id)) { "前置知识形成循环" }
+            val n=byId[id] ?: error("前置知识不存在：$id")
+            n.prerequisites.split(',').filter{it.isNotBlank()}.forEach{visit(it)}
+            visiting.remove(id);done.add(id)
+        }
+        nodes.forEach{visit(it.id)}
+    }
+
+    fun generate(s: StudySnapshot, from: LocalDate, days: Int = 7, notBeforeMinute: Int = 0, asOfDate: LocalDate = from): GeneratedPlan {
+        val program=StudyProgram.from(s)?.takeIf{it.enabled}
+        return if(program!=null)GentlePlanner.generate(s,program,from,days,notBeforeMinute,asOfDate) else DailyPlanner.generate(s,from,days,notBeforeMinute,asOfDate)
+    }
+
+    fun review(old: MasteryRecord?, nodeId: String, date: LocalDate, accuracy: Int, independence: Int, intervals: List<Int>, mode: String,
+               attempts: List<PracticeAttempt> = emptyList()): ReviewResult {
+        require(accuracy in 0..100 && independence in 0..3)
+        require(intervals.isNotEmpty() && intervals.all { it in 1..365 })
+        val objective = mode in objectiveApplicationModes
+        val selfApplied = mode in applicationModes
+        val application = objective || selfApplied
+        val independent = independence == 0
+        val success = accuracy >= 80 && independent
+        val appSuccess = application && independent && accuracy >= 60
+        val appMastered = application && independent && accuracy >= 80
+        val repetitions = if (success) {
+            if(old?.lastDate==date.toString()) maxOf(1,old.successfulReviews) else (old?.successfulReviews ?: 0)+1
+        } else 0
+        // 应用证据从实际作答记录统计：只有独立、≥80 的不同日期才计数，不挪用基础达标次数。
+        val distinctApplicationDates=(attempts.filter{ it.nodeId==nodeId && (it.mode in applicationModes || it.mode in objectiveApplicationModes) && it.independence==0 && it.accuracy>=80 }.map{it.date}
+            +(if(appMastered) listOf(date.toString()) else emptyList())).distinct()
+        val applicationReviews=distinctApplicationDates.size
+        val objectiveReviews=(attempts.filter{ it.nodeId==nodeId && it.mode in objectiveApplicationModes && it.independence==0 && it.accuracy>=80 }.map{it.date}
+            +(if(objective && appMastered) listOf(date.toString()) else emptyList())).distinct().size
+        val keepOldApplication = !application && old != null && old.state in 3..4 && hasApplicationEvidence(old)
+        val state = when {
+            independence > 0 || accuracy < 60 -> 5
+            appSuccess && accuracy >= 80 && applicationReviews >= 2 -> 4
+            appSuccess -> 3
+            keepOldApplication -> old!!.state
+            else -> 2
+        }
+        val stage = if (success) (repetitions - 1).coerceIn(0,intervals.lastIndex) else 0
+        val evidence = when {
+            objective -> "客观应用题（$mode）"
+            selfApplied -> "自报应用题型（$mode，需客观测验复核）"
+            mode == "知识点小测" -> "客观小测"
+            else -> "自评"
+        }
+        val m = MasteryRecord(nodeId, state, accuracy, independence, date.toString(), repetitions,
+            "正确率 $accuracy%；${listOf("独立完成", "借助提示", "看答案完成", "尚未学会")[independence]}；连续达标 $repetitions 次；证据：$evidence；应用达标 $applicationReviews 次（客观 $objectiveReviews 次）",
+            if (mode == "计算题") accuracy else old?.calculation ?: 0,
+            if (mode == "算法题") accuracy else old?.algorithm ?: 0,
+            if (mode == "综合题") accuracy else old?.comprehensive ?: 0)
+        return ReviewResult(m, ReviewSchedule(nodeId, date.plusDays(intervals[stage].toLong()).toString(), stage))
+    }
+
+    fun phase(s: StudySnapshot, date: LocalDate): String {
+        val relevant = s.nodes.filter { it.subjectId in listOf("math", "cs", "english", "politics") }
+        val done = s.mastery.count { it.state in 2..4 && relevant.any{n->n.id==it.nodeId} }
+        val ratio = if (relevant.isEmpty()) 0.0 else done.toDouble() / relevant.size
+        val remaining = ChronoUnit.DAYS.between(date, LocalDate.parse(s.goal.examDate))
+        return when {
+            remaining < 0 -> "复试准备"
+            ratio < .15 -> "基础重建"
+            ratio < .75 -> "基础一轮"
+            remaining < 45 && ratio >= .9 -> "模考冲刺"
+            remaining < 130 && ratio >= .8 -> "真题训练"
+            else -> "强化"
+        }
+    }
+}

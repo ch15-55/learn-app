@@ -1,0 +1,356 @@
+{
+ "batchId": "batch-37",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2026-12-04",
+  "2027-07-06"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:cpp-079#0",
+   "date": "2026-12-04",
+   "nodeId": "cpp-079",
+   "nodeTitle": "STL 容器与算法",
+   "subjectId": "cpp",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · STL 容器与算法 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → STL 容器与算法\n今天只读：只看「vector」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){ std::vector<int> a{3,1,2}; std::sort(a.begin(),a.end()); for(int x:a)std::cout<<x; }\n预期123。换成空vector验证；解释半开区间[begin,end)。\n今天只做：围绕「STL 容器与算法」独立写一个最小代码片段，验证1组正常输入后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-079#0\n学习线：cpp\n小节：STL 容器与算法\n范围：STL 容器与算法\n依赖：cpp-078\n页码：页码待核实\n目标：vector、map、set、sort和迭代器\n绑定：task-quiz:h6:cpp-079#0",
+   "safeDir": "h6-2026-12-04-cpp-079-s0",
+   "assessmentId": "assess-h6-2026-12-04-cpp-079-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-12-04-cpp-079-s0-q1",
+    "h6-2026-12-04-cpp-079-s0-q2",
+    "h6-2026-12-04-cpp-079-s0-q3",
+    "h6-2026-12-04-cpp-079-s0-q4",
+    "h6-2026-12-04-cpp-079-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "vector、map、set、sort和迭代器",
+    "exercises": "独立写词频统计；解释容器操作复杂度",
+    "pitfalls": "易误判：vector随机下标访问必须从首元素逐个遍历。核对：vector支持常数时间的随机下标访问。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "6ad8f1aea3cc",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-079#r2",
+     "date": "2026-12-27",
+     "safeDir": "h6-2026-12-27-cpp-079-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-079#r2",
+   "date": "2026-12-27",
+   "nodeId": "cpp-079",
+   "nodeTitle": "STL 容器与算法",
+   "subjectId": "cpp",
+   "minutes": 45,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · STL 容器与算法",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → STL 容器与算法\n今天只读：回看「STL 容器与算法」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「STL 容器与算法」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-079#r2\n学习线：cpp\n小节：STL 容器与算法\n范围：STL 容器与算法\n依赖：cpp-079#0\n页码：页码待核实\n目标：vector、map、set、sort和迭代器\n绑定：task-quiz:h6:cpp-079#r2",
+   "safeDir": "h6-2026-12-27-cpp-079-r2",
+   "assessmentId": "assess-h6-2026-12-27-cpp-079-r2-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-12-27-cpp-079-r2-q1",
+    "h6-2026-12-27-cpp-079-r2-q2",
+    "h6-2026-12-27-cpp-079-r2-q3",
+    "h6-2026-12-27-cpp-079-r2-q4",
+    "h6-2026-12-27-cpp-079-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "vector、map、set、sort和迭代器",
+    "exercises": "独立写词频统计；解释容器操作复杂度",
+    "pitfalls": "易误判：vector随机下标访问必须从首元素逐个遍历。核对：vector支持常数时间的随机下标访问。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "854abf2e9636",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-079#0",
+     "date": "2026-12-04",
+     "safeDir": "h6-2026-12-04-cpp-079-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-080#0",
+   "date": "2026-12-09",
+   "nodeId": "cpp-080",
+   "nodeTitle": "复杂度与基础结构",
+   "subjectId": "cpp",
+   "minutes": 24,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "cppreference 中文文档及自选 C++ 入门教材对应主题 · 复杂度与基础结构 · 小步1",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 复杂度与基础结构\n今天只读：只看「渐进记号」的一个最小示例，不新增其他语言任务。\n最小示例：\n#include <iostream>\nint main(){ int n=4,count=0; for(int i=0;i<n;++i)for(int j=0;j<n;++j)++count; std::cout<<count; }\n预期16。n=0时0，n=8时64；由执行次数解释O(n²)。\n今天只做：围绕「复杂度与基础结构」独立写一个最小代码片段，验证1组正常输入后结束。 最后用5分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cpp-080#0\n学习线：cpp\n小节：复杂度与基础结构\n范围：复杂度与基础结构\n依赖：cpp-079\n页码：页码待核实\n目标：渐进记号、时间空间权衡\n绑定：task-quiz:h6:cpp-080#0",
+   "safeDir": "h6-2026-12-09-cpp-080-s0",
+   "assessmentId": "assess-h6-2026-12-09-cpp-080-s0-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-09-cpp-080-s0-q1",
+    "h6-2026-12-09-cpp-080-s0-q2",
+    "h6-2026-12-09-cpp-080-s0-q3",
+    "h6-2026-12-09-cpp-080-s0-q4",
+    "h6-2026-12-09-cpp-080-s0-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "渐进记号、时间空间权衡",
+    "exercises": "分析3段循环；独立实现一个栈并写测试",
+    "pitfalls": "易误判：线性扫描n个元素的时间复杂度总为O(1)。核对：线性扫描n个元素的时间复杂度通常为O(n)。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "c7c17ea4d89c",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-080#r2",
+     "date": "2026-12-29",
+     "safeDir": "h6-2026-12-29-cpp-080-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp-080#r2",
+   "date": "2026-12-29",
+   "nodeId": "cpp-080",
+   "nodeTitle": "复杂度与基础结构",
+   "subjectId": "cpp",
+   "minutes": 45,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 复杂度与基础结构",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++ 基础与独立编程 → 复杂度与基础结构\n今天只读：回看「复杂度与基础结构」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「复杂度与基础结构」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：cpp-080#r2\n学习线：cpp\n小节：复杂度与基础结构\n范围：复杂度与基础结构\n依赖：cpp-080#0\n页码：页码待核实\n目标：渐进记号、时间空间权衡\n绑定：task-quiz:h6:cpp-080#r2",
+   "safeDir": "h6-2026-12-29-cpp-080-r2",
+   "assessmentId": "assess-h6-2026-12-29-cpp-080-r2-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-12-29-cpp-080-r2-q1",
+    "h6-2026-12-29-cpp-080-r2-q2",
+    "h6-2026-12-29-cpp-080-r2-q3",
+    "h6-2026-12-29-cpp-080-r2-q4",
+    "h6-2026-12-29-cpp-080-r2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "渐进记号、时间空间权衡",
+    "exercises": "分析3段循环；独立实现一个栈并写测试",
+    "pitfalls": "易误判：线性扫描n个元素的时间复杂度总为O(1)。核对：线性扫描n个元素的时间复杂度通常为O(n)。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "2d4922a28dc9",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-080#0",
+     "date": "2026-12-09",
+     "safeDir": "h6-2026-12-09-cpp-080-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:politics-144#0",
+   "date": "2027-07-01",
+   "nodeId": "politics-144",
+   "nodeTitle": "马克思主义基本原理",
+   "subjectId": "politics",
+   "minutes": 30,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "用户选定的当年合法教材；时政与政策必须按当年大纲更新 · 马克思主义基本原理 · 小步1",
+   "customSource": "书籍：用户选定的当年合法教材；时政与政策必须按当年大纲更新\n小步序号：1\n章节：思想政治理论 → 马克思主义基本原理\n今天只读：马克思主义基本原理：只读「物质与意识」1段\n今天只做：从书签题号开始完成4 道对应选择题 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：politics-144#0\n学习线：politics\n小节：马克思主义基本原理\n范围：马克思主义基本原理\n依赖：无\n页码：教材版本与页码待核实，范围来自已配置知识点，没有编造章节\n目标：物质与意识、联系与发展、矛盾分析、实践与认识、真理与价值、社会存在与社会意识、人民群众与历史\n绑定：task-quiz:h6:politics-144#0",
+   "safeDir": "h6-2027-07-01-politics-144-s0",
+   "assessmentId": "assess-h6-2027-07-01-politics-144-s0-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-01-politics-144-s0-q1",
+    "h6-2027-07-01-politics-144-s0-q2",
+    "h6-2027-07-01-politics-144-s0-q3",
+    "h6-2027-07-01-politics-144-s0-q4",
+    "h6-2027-07-01-politics-144-s0-q5"
+   ],
+   "node": {
+    "chapter": "思想政治理论",
+    "objective": "物质与意识、联系与发展、矛盾分析、实践与认识、真理与价值、社会存在与社会意识、人民群众与历史",
+    "exercises": "每次梳理1个概念对；做5道基础选择并解释选项",
+    "pitfalls": "易误判：唯物主义认为意识先于并创造一切物质。核对：唯物主义认为物质第一性、意识第二性。",
+    "resource": "用户选定的当年合法教材；时政与政策必须按当年大纲更新",
+    "verified": false
+   },
+   "fingerprint": "68421f7f131f",
+   "siblings": []
+  },
+  {
+   "taskId": "h6:politics-145#0",
+   "date": "2027-07-02",
+   "nodeId": "politics-145",
+   "nodeTitle": "政治经济学基础",
+   "subjectId": "politics",
+   "minutes": 30,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "用户选定的当年合法教材；时政与政策必须按当年大纲更新 · 政治经济学基础 · 小步1",
+   "customSource": "书籍：用户选定的当年合法教材；时政与政策必须按当年大纲更新\n小步序号：1\n章节：思想政治理论 → 政治经济学基础\n今天只读：政治经济学基础：只读「商品二因素」1段\n今天只做：从书签题号开始完成4 道对应选择题 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：politics-145#0\n学习线：politics\n小节：政治经济学基础\n范围：政治经济学基础\n依赖：politics-144\n页码：教材版本与页码待核实，范围来自已配置知识点，没有编造章节\n目标：商品二因素、价值规律、货币与资本、剩余价值、资本积累、资本循环与周转、社会再生产\n绑定：task-quiz:h6:politics-145#0",
+   "safeDir": "h6-2027-07-02-politics-145-s0",
+   "assessmentId": "assess-h6-2027-07-02-politics-145-s0-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-02-politics-145-s0-q1",
+    "h6-2027-07-02-politics-145-s0-q2",
+    "h6-2027-07-02-politics-145-s0-q3",
+    "h6-2027-07-02-politics-145-s0-q4",
+    "h6-2027-07-02-politics-145-s0-q5"
+   ],
+   "node": {
+    "chapter": "思想政治理论",
+    "objective": "商品二因素、价值规律、货币与资本、剩余价值、资本积累、资本循环与周转、社会再生产",
+    "exercises": "画概念关系图；做5道基础选择和1道计算",
+    "pitfalls": "易误判：商品价值与使用价值是完全相同的概念。核对：商品具有使用价值和价值两种属性。",
+    "resource": "用户选定的当年合法教材；时政与政策必须按当年大纲更新",
+    "verified": false
+   },
+   "fingerprint": "64533a0a73d2",
+   "siblings": []
+  },
+  {
+   "taskId": "h6:politics-146#0",
+   "date": "2027-07-03",
+   "nodeId": "politics-146",
+   "nodeTitle": "毛泽东思想与中国特色社会主义理论",
+   "subjectId": "politics",
+   "minutes": 30,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "用户选定的当年合法教材；时政与政策必须按当年大纲更新 · 毛泽东思想与中国特色社会主义理论 · 小步1",
+   "customSource": "书籍：用户选定的当年合法教材；时政与政策必须按当年大纲更新\n小步序号：1\n章节：思想政治理论 → 毛泽东思想与中国特色社会主义理论\n今天只读：毛泽东思想与中国特色社会主义理论：只读「理论形成的历史条件」1段\n今天只做：从书签题号开始完成4 道对应选择题 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：politics-146#0\n学习线：politics\n小节：毛泽东思想与中国特色社会主义理论\n范围：毛泽东思想与中国特色社会主义理论\n依赖：politics-145\n页码：教材版本与页码待核实，范围来自已配置知识点，没有编造章节\n目标：理论形成的历史条件、新民主主义革命、社会主义改造、建设道路探索、改革开放与理论发展、历史经验辨析\n绑定：task-quiz:h6:politics-146#0",
+   "safeDir": "h6-2027-07-03-politics-146-s0",
+   "assessmentId": "assess-h6-2027-07-03-politics-146-s0-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-03-politics-146-s0-q1",
+    "h6-2027-07-03-politics-146-s0-q2",
+    "h6-2027-07-03-politics-146-s0-q3",
+    "h6-2027-07-03-politics-146-s0-q4",
+    "h6-2027-07-03-politics-146-s0-q5"
+   ],
+   "node": {
+    "chapter": "思想政治理论",
+    "objective": "理论形成的历史条件、新民主主义革命、社会主义改造、建设道路探索、改革开放与理论发展、历史经验辨析",
+    "exercises": "按时代背景梳理1个专题；完成5题并订正",
+    "pitfalls": "易误判：毛泽东思想活的灵魂只包含教条照搬。核对：实事求是、群众路线、独立自主是毛泽东思想活的灵魂的三个基本方面。",
+    "resource": "用户选定的当年合法教材；时政与政策必须按当年大纲更新",
+    "verified": false
+   },
+   "fingerprint": "11224b8da238",
+   "siblings": []
+  },
+  {
+   "taskId": "h6:politics-147#0",
+   "date": "2027-07-04",
+   "nodeId": "politics-147",
+   "nodeTitle": "习近平新时代中国特色社会主义思想",
+   "subjectId": "politics",
+   "minutes": 30,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "用户选定的当年合法教材；时政与政策必须按当年大纲更新 · 习近平新时代中国特色社会主义思想 · 小步1",
+   "customSource": "书籍：用户选定的当年合法教材；时政与政策必须按当年大纲更新\n小步序号：1\n章节：思想政治理论 → 习近平新时代中国特色社会主义思想\n今天只读：习近平新时代中国特色社会主义思想：只读「当年教材框架核对」1段\n今天只做：从书签题号开始完成4 道对应选择题 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：politics-147#0\n学习线：politics\n小节：习近平新时代中国特色社会主义思想\n范围：习近平新时代中国特色社会主义思想\n依赖：politics-146\n页码：教材版本与页码待核实，范围来自已配置知识点，没有编造章节\n目标：当年教材框架核对、核心概念及逻辑关系、重要论述的适用背景、发展与改革相关专题、依法治国相关专题、民生与生态相关专题、政策原文与年份核验\n绑定：task-quiz:h6:politics-147#0",
+   "safeDir": "h6-2027-07-04-politics-147-s0",
+   "assessmentId": "assess-h6-2027-07-04-politics-147-s0-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-04-politics-147-s0-q1",
+    "h6-2027-07-04-politics-147-s0-q2",
+    "h6-2027-07-04-politics-147-s0-q3",
+    "h6-2027-07-04-politics-147-s0-q4",
+    "h6-2027-07-04-politics-147-s0-q5"
+   ],
+   "node": {
+    "chapter": "思想政治理论",
+    "objective": "当年教材框架核对、核心概念及逻辑关系、重要论述的适用背景、发展与改革相关专题、依法治国相关专题、民生与生态相关专题、政策原文与年份核验",
+    "exercises": "记录教材年份；梳理1个主题并完成5道自备练习",
+    "pitfalls": "易误判：中国式现代化以人口规模极小为基本特征。核对：中国式现代化强调人口规模巨大的现代化。",
+    "resource": "用户选定的当年合法教材；时政与政策必须按当年大纲更新",
+    "verified": false
+   },
+   "fingerprint": "63c19a4f49b2",
+   "siblings": []
+  },
+  {
+   "taskId": "h6:politics-148#0",
+   "date": "2027-07-05",
+   "nodeId": "politics-148",
+   "nodeTitle": "中国近现代史纲要",
+   "subjectId": "politics",
+   "minutes": 30,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "用户选定的当年合法教材；时政与政策必须按当年大纲更新 · 中国近现代史纲要 · 小步1",
+   "customSource": "书籍：用户选定的当年合法教材；时政与政策必须按当年大纲更新\n小步序号：1\n章节：思想政治理论 → 中国近现代史纲要\n今天只读：中国近现代史纲要：只读「近代中国社会与主要矛盾」1段\n今天只做：从书签题号开始完成4 道对应选择题 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：politics-148#0\n学习线：politics\n小节：中国近现代史纲要\n范围：中国近现代史纲要\n依赖：politics-147\n页码：教材版本与页码待核实，范围来自已配置知识点，没有编造章节\n目标：近代中国社会与主要矛盾、不同救国方案、革命道路与历史转折、抗日战争与解放战争、建国与制度建立、改革开放的历史进程、事件时间线与因果辨析\n绑定：task-quiz:h6:politics-148#0",
+   "safeDir": "h6-2027-07-05-politics-148-s0",
+   "assessmentId": "assess-h6-2027-07-05-politics-148-s0-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-05-politics-148-s0-q1",
+    "h6-2027-07-05-politics-148-s0-q2",
+    "h6-2027-07-05-politics-148-s0-q3",
+    "h6-2027-07-05-politics-148-s0-q4",
+    "h6-2027-07-05-politics-148-s0-q5"
+   ],
+   "node": {
+    "chapter": "思想政治理论",
+    "objective": "近代中国社会与主要矛盾、不同救国方案、革命道路与历史转折、抗日战争与解放战争、建国与制度建立、改革开放的历史进程、事件时间线与因果辨析",
+    "exercises": "制作1条专题时间线；完成5题并解释历史条件",
+    "pitfalls": "易误判：1840年鸦片战争标志中华人民共和国成立。核对：1840年鸦片战争通常作为中国近代史的开端。",
+    "resource": "用户选定的当年合法教材；时政与政策必须按当年大纲更新",
+    "verified": false
+   },
+   "fingerprint": "bd9c435d3e26",
+   "siblings": []
+  },
+  {
+   "taskId": "h6:politics-149#0",
+   "date": "2027-07-06",
+   "nodeId": "politics-149",
+   "nodeTitle": "思想道德与法治",
+   "subjectId": "politics",
+   "minutes": 30,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "用户选定的当年合法教材；时政与政策必须按当年大纲更新 · 思想道德与法治 · 小步1",
+   "customSource": "书籍：用户选定的当年合法教材；时政与政策必须按当年大纲更新\n小步序号：1\n章节：思想政治理论 → 思想道德与法治\n今天只读：思想道德与法治：只读「理想信念」1段\n今天只做：从书签题号开始完成4 道对应选择题 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：politics-149#0\n学习线：politics\n小节：思想道德与法治\n范围：思想道德与法治\n依赖：politics-148\n页码：教材版本与页码待核实，范围来自已配置知识点，没有编造章节\n目标：理想信念、人生观与价值观、道德判断、社会公德与职业道德、宪法与法律基础、权利义务与法治案例\n绑定：task-quiz:h6:politics-149#0",
+   "safeDir": "h6-2027-07-06-politics-149-s0",
+   "assessmentId": "assess-h6-2027-07-06-politics-149-s0-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-06-politics-149-s0-q1",
+    "h6-2027-07-06-politics-149-s0-q2",
+    "h6-2027-07-06-politics-149-s0-q3",
+    "h6-2027-07-06-politics-149-s0-q4",
+    "h6-2027-07-06-politics-149-s0-q5"
+   ],
+   "node": {
+    "chapter": "思想政治理论",
+    "objective": "理想信念、人生观与价值观、道德判断、社会公德与职业道德、宪法与法律基础、权利义务与法治案例",
+    "exercises": "结合1个案例解释概念；完成5题并核对依据",
+    "pitfalls": "易误判：社会主义核心价值观只涉及个人财富多少。核对：社会主义核心价值观包含国家、社会、公民三个层面的价值要求。",
+    "resource": "用户选定的当年合法教材；时政与政策必须按当年大纲更新",
+    "verified": false
+   },
+   "fingerprint": "3abd0569f523",
+   "siblings": []
+  }
+ ]
+}

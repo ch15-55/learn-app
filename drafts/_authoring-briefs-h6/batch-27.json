@@ -1,0 +1,1692 @@
+{
+ "batchId": "batch-27",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2027-01-14",
+  "2027-04-02"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W2",
+   "date": "2027-01-14",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W2\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W2",
+   "safeDir": "h6-2027-01-14-english-vocab-keep-w2",
+   "assessmentId": "assess-h6-2027-01-14-english-vocab-keep-w2-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-01-14-english-vocab-keep-w2-q1",
+    "h6-2027-01-14-english-vocab-keep-w2-q2",
+    "h6-2027-01-14-english-vocab-keep-w2-q3",
+    "h6-2027-01-14-english-vocab-keep-w2-q4",
+    "h6-2027-01-14-english-vocab-keep-w2-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "ad606ad6e965",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W3",
+     "date": "2027-01-24",
+     "safeDir": "h6-2027-01-24-english-vocab-keep-w3"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W4",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-english-vocab-keep-w4"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W5",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-english-vocab-keep-w5"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W6",
+     "date": "2027-02-10",
+     "safeDir": "h6-2027-02-10-english-vocab-keep-w6"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W7",
+     "date": "2027-02-19",
+     "safeDir": "h6-2027-02-19-english-vocab-keep-w7"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W8",
+     "date": "2027-02-28",
+     "safeDir": "h6-2027-02-28-english-vocab-keep-w8"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W11",
+     "date": "2027-03-15",
+     "safeDir": "h6-2027-03-15-english-vocab-keep-w11"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W12",
+     "date": "2027-03-27",
+     "safeDir": "h6-2027-03-27-english-vocab-keep-w12"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W13",
+     "date": "2027-04-02",
+     "safeDir": "h6-2027-04-02-english-vocab-keep-w13"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W3",
+   "date": "2027-01-24",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W3\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W3",
+   "safeDir": "h6-2027-01-24-english-vocab-keep-w3",
+   "assessmentId": "assess-h6-2027-01-24-english-vocab-keep-w3-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-01-24-english-vocab-keep-w3-q1",
+    "h6-2027-01-24-english-vocab-keep-w3-q2",
+    "h6-2027-01-24-english-vocab-keep-w3-q3",
+    "h6-2027-01-24-english-vocab-keep-w3-q4",
+    "h6-2027-01-24-english-vocab-keep-w3-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "e45be239c9f0",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W2",
+     "date": "2027-01-14",
+     "safeDir": "h6-2027-01-14-english-vocab-keep-w2"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W4",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-english-vocab-keep-w4"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W5",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-english-vocab-keep-w5"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W6",
+     "date": "2027-02-10",
+     "safeDir": "h6-2027-02-10-english-vocab-keep-w6"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W7",
+     "date": "2027-02-19",
+     "safeDir": "h6-2027-02-19-english-vocab-keep-w7"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W8",
+     "date": "2027-02-28",
+     "safeDir": "h6-2027-02-28-english-vocab-keep-w8"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W11",
+     "date": "2027-03-15",
+     "safeDir": "h6-2027-03-15-english-vocab-keep-w11"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W12",
+     "date": "2027-03-27",
+     "safeDir": "h6-2027-03-27-english-vocab-keep-w12"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W13",
+     "date": "2027-04-02",
+     "safeDir": "h6-2027-04-02-english-vocab-keep-w13"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W4",
+   "date": "2027-01-26",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W4\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W4",
+   "safeDir": "h6-2027-01-26-english-vocab-keep-w4",
+   "assessmentId": "assess-h6-2027-01-26-english-vocab-keep-w4-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-01-26-english-vocab-keep-w4-q1",
+    "h6-2027-01-26-english-vocab-keep-w4-q2",
+    "h6-2027-01-26-english-vocab-keep-w4-q3",
+    "h6-2027-01-26-english-vocab-keep-w4-q4",
+    "h6-2027-01-26-english-vocab-keep-w4-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "02112abd1bb4",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W2",
+     "date": "2027-01-14",
+     "safeDir": "h6-2027-01-14-english-vocab-keep-w2"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W3",
+     "date": "2027-01-24",
+     "safeDir": "h6-2027-01-24-english-vocab-keep-w3"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W5",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-english-vocab-keep-w5"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W6",
+     "date": "2027-02-10",
+     "safeDir": "h6-2027-02-10-english-vocab-keep-w6"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W7",
+     "date": "2027-02-19",
+     "safeDir": "h6-2027-02-19-english-vocab-keep-w7"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W8",
+     "date": "2027-02-28",
+     "safeDir": "h6-2027-02-28-english-vocab-keep-w8"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W11",
+     "date": "2027-03-15",
+     "safeDir": "h6-2027-03-15-english-vocab-keep-w11"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W12",
+     "date": "2027-03-27",
+     "safeDir": "h6-2027-03-27-english-vocab-keep-w12"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W13",
+     "date": "2027-04-02",
+     "safeDir": "h6-2027-04-02-english-vocab-keep-w13"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W5",
+   "date": "2027-02-01",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W5\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W5",
+   "safeDir": "h6-2027-02-01-english-vocab-keep-w5",
+   "assessmentId": "assess-h6-2027-02-01-english-vocab-keep-w5-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-01-english-vocab-keep-w5-q1",
+    "h6-2027-02-01-english-vocab-keep-w5-q2",
+    "h6-2027-02-01-english-vocab-keep-w5-q3",
+    "h6-2027-02-01-english-vocab-keep-w5-q4",
+    "h6-2027-02-01-english-vocab-keep-w5-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "dc67b852d90d",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W2",
+     "date": "2027-01-14",
+     "safeDir": "h6-2027-01-14-english-vocab-keep-w2"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W3",
+     "date": "2027-01-24",
+     "safeDir": "h6-2027-01-24-english-vocab-keep-w3"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W4",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-english-vocab-keep-w4"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W6",
+     "date": "2027-02-10",
+     "safeDir": "h6-2027-02-10-english-vocab-keep-w6"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W7",
+     "date": "2027-02-19",
+     "safeDir": "h6-2027-02-19-english-vocab-keep-w7"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W8",
+     "date": "2027-02-28",
+     "safeDir": "h6-2027-02-28-english-vocab-keep-w8"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W11",
+     "date": "2027-03-15",
+     "safeDir": "h6-2027-03-15-english-vocab-keep-w11"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W12",
+     "date": "2027-03-27",
+     "safeDir": "h6-2027-03-27-english-vocab-keep-w12"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W13",
+     "date": "2027-04-02",
+     "safeDir": "h6-2027-04-02-english-vocab-keep-w13"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W6",
+   "date": "2027-02-10",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W6\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W6",
+   "safeDir": "h6-2027-02-10-english-vocab-keep-w6",
+   "assessmentId": "assess-h6-2027-02-10-english-vocab-keep-w6-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-10-english-vocab-keep-w6-q1",
+    "h6-2027-02-10-english-vocab-keep-w6-q2",
+    "h6-2027-02-10-english-vocab-keep-w6-q3",
+    "h6-2027-02-10-english-vocab-keep-w6-q4",
+    "h6-2027-02-10-english-vocab-keep-w6-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "07fbe3ac2bd2",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W2",
+     "date": "2027-01-14",
+     "safeDir": "h6-2027-01-14-english-vocab-keep-w2"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W3",
+     "date": "2027-01-24",
+     "safeDir": "h6-2027-01-24-english-vocab-keep-w3"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W4",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-english-vocab-keep-w4"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W5",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-english-vocab-keep-w5"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W7",
+     "date": "2027-02-19",
+     "safeDir": "h6-2027-02-19-english-vocab-keep-w7"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W8",
+     "date": "2027-02-28",
+     "safeDir": "h6-2027-02-28-english-vocab-keep-w8"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W11",
+     "date": "2027-03-15",
+     "safeDir": "h6-2027-03-15-english-vocab-keep-w11"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W12",
+     "date": "2027-03-27",
+     "safeDir": "h6-2027-03-27-english-vocab-keep-w12"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W13",
+     "date": "2027-04-02",
+     "safeDir": "h6-2027-04-02-english-vocab-keep-w13"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W7",
+   "date": "2027-02-19",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W7\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W7",
+   "safeDir": "h6-2027-02-19-english-vocab-keep-w7",
+   "assessmentId": "assess-h6-2027-02-19-english-vocab-keep-w7-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-19-english-vocab-keep-w7-q1",
+    "h6-2027-02-19-english-vocab-keep-w7-q2",
+    "h6-2027-02-19-english-vocab-keep-w7-q3",
+    "h6-2027-02-19-english-vocab-keep-w7-q4",
+    "h6-2027-02-19-english-vocab-keep-w7-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "0a9376584b8f",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W2",
+     "date": "2027-01-14",
+     "safeDir": "h6-2027-01-14-english-vocab-keep-w2"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W3",
+     "date": "2027-01-24",
+     "safeDir": "h6-2027-01-24-english-vocab-keep-w3"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W4",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-english-vocab-keep-w4"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W5",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-english-vocab-keep-w5"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W6",
+     "date": "2027-02-10",
+     "safeDir": "h6-2027-02-10-english-vocab-keep-w6"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W8",
+     "date": "2027-02-28",
+     "safeDir": "h6-2027-02-28-english-vocab-keep-w8"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W11",
+     "date": "2027-03-15",
+     "safeDir": "h6-2027-03-15-english-vocab-keep-w11"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W12",
+     "date": "2027-03-27",
+     "safeDir": "h6-2027-03-27-english-vocab-keep-w12"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W13",
+     "date": "2027-04-02",
+     "safeDir": "h6-2027-04-02-english-vocab-keep-w13"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W8",
+   "date": "2027-02-28",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W8\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W8",
+   "safeDir": "h6-2027-02-28-english-vocab-keep-w8",
+   "assessmentId": "assess-h6-2027-02-28-english-vocab-keep-w8-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-28-english-vocab-keep-w8-q1",
+    "h6-2027-02-28-english-vocab-keep-w8-q2",
+    "h6-2027-02-28-english-vocab-keep-w8-q3",
+    "h6-2027-02-28-english-vocab-keep-w8-q4",
+    "h6-2027-02-28-english-vocab-keep-w8-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "e984d2b384b0",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W2",
+     "date": "2027-01-14",
+     "safeDir": "h6-2027-01-14-english-vocab-keep-w2"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W3",
+     "date": "2027-01-24",
+     "safeDir": "h6-2027-01-24-english-vocab-keep-w3"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W4",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-english-vocab-keep-w4"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W5",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-english-vocab-keep-w5"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W6",
+     "date": "2027-02-10",
+     "safeDir": "h6-2027-02-10-english-vocab-keep-w6"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W7",
+     "date": "2027-02-19",
+     "safeDir": "h6-2027-02-19-english-vocab-keep-w7"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W11",
+     "date": "2027-03-15",
+     "safeDir": "h6-2027-03-15-english-vocab-keep-w11"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W12",
+     "date": "2027-03-27",
+     "safeDir": "h6-2027-03-27-english-vocab-keep-w12"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W13",
+     "date": "2027-04-02",
+     "safeDir": "h6-2027-04-02-english-vocab-keep-w13"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W11",
+   "date": "2027-03-15",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W11\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W11",
+   "safeDir": "h6-2027-03-15-english-vocab-keep-w11",
+   "assessmentId": "assess-h6-2027-03-15-english-vocab-keep-w11-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-03-15-english-vocab-keep-w11-q1",
+    "h6-2027-03-15-english-vocab-keep-w11-q2",
+    "h6-2027-03-15-english-vocab-keep-w11-q3",
+    "h6-2027-03-15-english-vocab-keep-w11-q4",
+    "h6-2027-03-15-english-vocab-keep-w11-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "0a5836cdbe17",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W2",
+     "date": "2027-01-14",
+     "safeDir": "h6-2027-01-14-english-vocab-keep-w2"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W3",
+     "date": "2027-01-24",
+     "safeDir": "h6-2027-01-24-english-vocab-keep-w3"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W4",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-english-vocab-keep-w4"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W5",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-english-vocab-keep-w5"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W6",
+     "date": "2027-02-10",
+     "safeDir": "h6-2027-02-10-english-vocab-keep-w6"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W7",
+     "date": "2027-02-19",
+     "safeDir": "h6-2027-02-19-english-vocab-keep-w7"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W8",
+     "date": "2027-02-28",
+     "safeDir": "h6-2027-02-28-english-vocab-keep-w8"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W12",
+     "date": "2027-03-27",
+     "safeDir": "h6-2027-03-27-english-vocab-keep-w12"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W13",
+     "date": "2027-04-02",
+     "safeDir": "h6-2027-04-02-english-vocab-keep-w13"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W12",
+   "date": "2027-03-27",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W12\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W12",
+   "safeDir": "h6-2027-03-27-english-vocab-keep-w12",
+   "assessmentId": "assess-h6-2027-03-27-english-vocab-keep-w12-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-03-27-english-vocab-keep-w12-q1",
+    "h6-2027-03-27-english-vocab-keep-w12-q2",
+    "h6-2027-03-27-english-vocab-keep-w12-q3",
+    "h6-2027-03-27-english-vocab-keep-w12-q4",
+    "h6-2027-03-27-english-vocab-keep-w12-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "8355dc6d1ab9",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W2",
+     "date": "2027-01-14",
+     "safeDir": "h6-2027-01-14-english-vocab-keep-w2"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W3",
+     "date": "2027-01-24",
+     "safeDir": "h6-2027-01-24-english-vocab-keep-w3"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W4",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-english-vocab-keep-w4"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W5",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-english-vocab-keep-w5"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W6",
+     "date": "2027-02-10",
+     "safeDir": "h6-2027-02-10-english-vocab-keep-w6"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W7",
+     "date": "2027-02-19",
+     "safeDir": "h6-2027-02-19-english-vocab-keep-w7"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W8",
+     "date": "2027-02-28",
+     "safeDir": "h6-2027-02-28-english-vocab-keep-w8"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W11",
+     "date": "2027-03-15",
+     "safeDir": "h6-2027-03-15-english-vocab-keep-w11"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W13",
+     "date": "2027-04-02",
+     "safeDir": "h6-2027-04-02-english-vocab-keep-w13"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-vocabulary#keep#2027-W13",
+   "date": "2027-04-02",
+   "nodeId": "english-129",
+   "nodeTitle": "词汇摸底与词根",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 词汇",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：词汇\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-vocabulary#keep#2027-W13\n学习线：english-vocabulary\n小节：词汇\n范围：词汇\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-vocabulary#keep#2027-W13",
+   "safeDir": "h6-2027-04-02-english-vocab-keep-w13",
+   "assessmentId": "assess-h6-2027-04-02-english-vocab-keep-w13-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-04-02-english-vocab-keep-w13-q1",
+    "h6-2027-04-02-english-vocab-keep-w13-q2",
+    "h6-2027-04-02-english-vocab-keep-w13-q3",
+    "h6-2027-04-02-english-vocab-keep-w13-q4",
+    "h6-2027-04-02-english-vocab-keep-w13-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主动回忆、词性和语境义",
+    "exercises": "抽测30个常见词；把不认识的10词写入个人词表并造句",
+    "pitfalls": "易误判：unhappy中的un-通常表示再次。核对：unhappy中的un-通常表示否定。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "2a775b36b2c2",
+   "siblings": [
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W45",
+     "date": "2026-11-02",
+     "safeDir": "h6-2026-11-02-english-vocab-keep-w45"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W46",
+     "date": "2026-11-09",
+     "safeDir": "h6-2026-11-09-english-vocab-keep-w46"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W47",
+     "date": "2026-11-16",
+     "safeDir": "h6-2026-11-16-english-vocab-keep-w47"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W48",
+     "date": "2026-11-23",
+     "safeDir": "h6-2026-11-23-english-vocab-keep-w48"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W49",
+     "date": "2026-11-30",
+     "safeDir": "h6-2026-11-30-english-vocab-keep-w49"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W50",
+     "date": "2026-12-07",
+     "safeDir": "h6-2026-12-07-english-vocab-keep-w50"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W51",
+     "date": "2026-12-14",
+     "safeDir": "h6-2026-12-14-english-vocab-keep-w51"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W52",
+     "date": "2026-12-22",
+     "safeDir": "h6-2026-12-22-english-vocab-keep-w52"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2026-W53",
+     "date": "2026-12-30",
+     "safeDir": "h6-2026-12-30-english-vocab-keep-w53"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W1",
+     "date": "2027-01-09",
+     "safeDir": "h6-2027-01-09-english-vocab-keep-w1"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W2",
+     "date": "2027-01-14",
+     "safeDir": "h6-2027-01-14-english-vocab-keep-w2"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W3",
+     "date": "2027-01-24",
+     "safeDir": "h6-2027-01-24-english-vocab-keep-w3"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W4",
+     "date": "2027-01-26",
+     "safeDir": "h6-2027-01-26-english-vocab-keep-w4"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W5",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-english-vocab-keep-w5"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W6",
+     "date": "2027-02-10",
+     "safeDir": "h6-2027-02-10-english-vocab-keep-w6"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W7",
+     "date": "2027-02-19",
+     "safeDir": "h6-2027-02-19-english-vocab-keep-w7"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W8",
+     "date": "2027-02-28",
+     "safeDir": "h6-2027-02-28-english-vocab-keep-w8"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W11",
+     "date": "2027-03-15",
+     "safeDir": "h6-2027-03-15-english-vocab-keep-w11"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W12",
+     "date": "2027-03-27",
+     "safeDir": "h6-2027-03-27-english-vocab-keep-w12"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W14",
+     "date": "2027-04-06",
+     "safeDir": "h6-2027-04-06-english-vocab-keep-w14"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W15",
+     "date": "2027-04-14",
+     "safeDir": "h6-2027-04-14-english-vocab-keep-w15"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W19",
+     "date": "2027-05-11",
+     "safeDir": "h6-2027-05-11-english-vocab-keep-w19"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W20",
+     "date": "2027-05-20",
+     "safeDir": "h6-2027-05-20-english-vocab-keep-w20"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W21",
+     "date": "2027-05-24",
+     "safeDir": "h6-2027-05-24-english-vocab-keep-w21"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W24",
+     "date": "2027-06-19",
+     "safeDir": "h6-2027-06-19-english-vocab-keep-w24"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W25",
+     "date": "2027-06-25",
+     "safeDir": "h6-2027-06-25-english-vocab-keep-w25"
+    },
+    {
+     "taskId": "h6:english-vocabulary#keep#2027-W26",
+     "date": "2027-07-02",
+     "safeDir": "h6-2027-07-02-english-vocab-keep-w26"
+    }
+   ]
+  }
+ ]
+}

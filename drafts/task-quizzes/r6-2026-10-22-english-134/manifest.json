@@ -1,0 +1,152 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "r6:2026-10-22:english-134:理解",
+  "assessmentId": "assess-r6-2026-10-22-english-134-v1",
+  "nodeId": "english-134",
+  "revision": 2,
+  "prewritten": true,
+  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "scope": {
+    "fingerprint": "0d27f0cc4a51",
+    "scopeVersion": "v1",
+    "taskDate": "2026-10-22",
+    "taskMinutes": 15,
+    "taskKind": "理解",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）",
+    "volume": "英语一历年真题解析（2026年12月初试适用版）",
+    "editionNote": "任务文本记载「2026年12月初试适用版」；封面出版标注、适用考试年与目标考试年分别记录，不凭书名推断",
+    "chapter": "阅读理解·从真题册第一套的第 1 篇开始 → 短篇阅读与定位",
+    "section": "自编短文（非真题原文）",
+    "exercisesScope": "本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未提供真题原文，按规范不编年份篇号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "能概括短文主旨"
+    },
+    {
+      "id": "G2",
+      "text": "能按题干关键词回原文定位细节并取证"
+    },
+    {
+      "id": "G3",
+      "text": "能结合上下文推测词义"
+    },
+    {
+      "id": "G4",
+      "text": "能判断句子或段落的功能"
+    },
+    {
+      "id": "G5",
+      "text": "能基于文本作出合理推断"
+    }
+  ],
+  "questions": [
+    {
+      "id": "r6-2026-10-22-english-134-q1",
+      "type": "单选",
+      "mode": "主旨",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.35
+    },
+    {
+      "id": "r6-2026-10-22-english-134-q2",
+      "type": "单选",
+      "mode": "细节定位",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.65
+    },
+    {
+      "id": "r6-2026-10-22-english-134-q3",
+      "type": "单选",
+      "mode": "词义推测",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.65
+    },
+    {
+      "id": "r6-2026-10-22-english-134-q4",
+      "type": "单选",
+      "mode": "段落功能",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.65
+    },
+    {
+      "id": "r6-2026-10-22-english-134-q5",
+      "type": "多选",
+      "mode": "细节与推断",
+      "currentGoals": [
+        "G2",
+        "G5"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.7
+    }
+  ],
+  "totalEstimatedMinutes": 3.0,
+  "sharedMaterial": {
+    "sharedTextId": "r6-2026-10-22-english-134-text-1",
+    "sourceType": "自编短文",
+    "groupRelation": "五题共用同一篇短文；每题的 materials.sharedText 字段内嵌全文，sharedTextId 标明组关系；接入方必须保证五题展示时文本可见且为同一版本",
+    "appReadiness": "当前运行协议没有共享材料字段，本稿 questions.json 以每题内嵌全文的方式保证可见；未实现组关系渲染前，不得宣称本阅读小测已在App可用",
+    "text": "Ask students whether they understand a text better on paper or on a screen, and most will insist the screen is just as good. The research says otherwise. In experiments where readers were asked to summarize and reconstruct arguments, paper readers consistently outperformed screen readers — not because screens are harder to see, but because scrolling invites a quicker, shallower kind of reading.\n\nThe difference seems to lie in how the two formats signal location. A printed page gives a stable map: you remember that a key definition sat in the upper left of page forty-two. A screen offers no such landmarks unless the reader makes an effort to create them, for example by taking notes with page numbers.\n\nNone of this means screens are useless for reading. For short texts and quick lookups they are often more convenient. But when the goal is deep comprehension of a long, difficult argument, the printed page still holds an advantage."
+  },
+  "source": {
+    "type": "自编",
+    "basis": "当日任务未提供真题册篇目原文，按规范以明确标注的自编短文命题，不冒充黄皮书真题",
+    "missingInputs": [
+      "黄皮书真题册第一套第 1 篇原文（无文本则无法围绕当日真实阅读材料命题）",
+      "个人词表（如有），用于按词表语境义命题"
+    ],
+    "materials": "见 sharedMaterial 与各题 materials.sharedText"
+  },
+  "independentReview": {
+    "method": "逐题回文核对：每题在短文 D 中标出依据句；q2 核对 not because... but because... 结构；q3 依据 stable map 与 page forty-two 验证 landmarks 的语境义；q4 检查段首 None of this means 的限定功能；q5 逐项独立判定四个陈述",
+    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题共用同一文本（sharedTextId r6-2026-10-22-english-134-text-1）且五处 materials.sharedText 逐字一致；答案均可从文本及一步合理推理得出",
+    "unverifiedFacts": [
+      "真题册年份、套次、篇号与书签位置未核实，manifest 留空",
+      "个人词表内容未提供，本稿未按词表命题"
+    ]
+  },
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用；本稿为预写稿，若当日实际提供的真题原文与本稿自编短文不一致，须据真题原文重命题并升 revision",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "revisionNote": "本次仅压缩小测预计用时（15 分钟任务由 4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。"
+}

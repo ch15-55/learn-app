@@ -1,0 +1,447 @@
+{
+ "batchId": "batch-30",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2027-06-30",
+  "2026-11-25"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:english-reading#keep#2027-W26",
+   "date": "2027-06-30",
+   "nodeId": "english-130",
+   "nodeTitle": "句子主干与基本成分",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 阅读",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：阅读\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：english-reading#keep#2027-W26\n学习线：english-reading\n小节：阅读\n范围：阅读\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:english-reading#keep#2027-W26",
+   "safeDir": "h6-2027-06-30-english-reading-keep-w26",
+   "assessmentId": "assess-h6-2027-06-30-english-reading-keep-w26-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-30-english-reading-keep-w26-q1",
+    "h6-2027-06-30-english-reading-keep-w26-q2",
+    "h6-2027-06-30-english-reading-keep-w26-q3",
+    "h6-2027-06-30-english-reading-keep-w26-q4",
+    "h6-2027-06-30-english-reading-keep-w26-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主谓宾、定状补与谓语识别",
+    "exercises": "标出5个句子主干；删去修饰后翻译并核对",
+    "pitfalls": "易误判：The students read books.的主语是books。核对：The students read books.的主语是The students。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "a9fd5fd4bd81",
+   "siblings": [
+    {
+     "taskId": "h6:english-130#r2",
+     "date": "2026-12-24",
+     "safeDir": "h6-2026-12-24-english-130-r2"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W6",
+     "date": "2027-02-08",
+     "safeDir": "h6-2027-02-08-english-reading-keep-w6"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W13",
+     "date": "2027-04-03",
+     "safeDir": "h6-2027-04-03-english-reading-keep-w13"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W14",
+     "date": "2027-04-05",
+     "safeDir": "h6-2027-04-05-english-reading-keep-w14"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W15",
+     "date": "2027-04-17",
+     "safeDir": "h6-2027-04-17-english-reading-keep-w15"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W16",
+     "date": "2027-04-24",
+     "safeDir": "h6-2027-04-24-english-reading-keep-w16"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W19",
+     "date": "2027-05-15",
+     "safeDir": "h6-2027-05-15-english-reading-keep-w19"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W21",
+     "date": "2027-05-30",
+     "safeDir": "h6-2027-05-30-english-reading-keep-w21"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W22",
+     "date": "2027-06-05",
+     "safeDir": "h6-2027-06-05-english-reading-keep-w22"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W23",
+     "date": "2027-06-08",
+     "safeDir": "h6-2027-06-08-english-reading-keep-w23"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W24",
+     "date": "2027-06-14",
+     "safeDir": "h6-2027-06-14-english-reading-keep-w24"
+    },
+    {
+     "taskId": "h6:english-reading#keep#2027-W25",
+     "date": "2027-06-26",
+     "safeDir": "h6-2027-06-26-english-reading-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-131#0",
+   "date": "2026-11-05",
+   "nodeId": "english-131",
+   "nodeTitle": "时态、语态与非谓语",
+   "subjectId": "english",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张剑黄皮书·英语一历年真题解析 · 时态、语态与非谓语 · 小步1",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 时态、语态与非谓语\n今天只读：沿上次书签只精读4句：先找主干，再对照精读解析；读完一篇才换下一篇。\n今天只做：本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：english-131#0\n学习线：english-reading\n小节：时态、语态与非谓语\n范围：时态、语态与非谓语\n依赖：english-130\n页码：页码待核实\n目标：谓语时态与非谓语逻辑主语\n绑定：task-quiz:h6:english-131#0",
+   "safeDir": "h6-2026-11-05-english-131-s0",
+   "assessmentId": "assess-h6-2026-11-05-english-131-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-11-05-english-131-s0-q1",
+    "h6-2026-11-05-english-131-s0-q2",
+    "h6-2026-11-05-english-131-s0-q3",
+    "h6-2026-11-05-english-131-s0-q4",
+    "h6-2026-11-05-english-131-s0-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "谓语时态与非谓语逻辑主语",
+    "exercises": "分析5个例句；解释分词与不定式功能",
+    "pitfalls": "易误判：By the time he arrived, we had left.中的到达先于离开。核对：By the time he arrived, we had left.中的离开先于到达。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "89365a87d07a",
+   "siblings": [
+    {
+     "taskId": "h6:english-131#r2",
+     "date": "2026-12-26",
+     "safeDir": "h6-2026-12-26-english-131-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-131#r2",
+   "date": "2026-12-26",
+   "nodeId": "english-131",
+   "nodeTitle": "时态、语态与非谓语",
+   "subjectId": "english",
+   "minutes": 15,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 时态、语态与非谓语",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 时态、语态与非谓语\n今天只读：回看「时态、语态与非谓语」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「时态、语态与非谓语」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：english-131#r2\n学习线：english-reading\n小节：时态、语态与非谓语\n范围：时态、语态与非谓语\n依赖：english-131#0\n页码：页码待核实\n目标：谓语时态与非谓语逻辑主语\n绑定：task-quiz:h6:english-131#r2",
+   "safeDir": "h6-2026-12-26-english-131-r2",
+   "assessmentId": "assess-h6-2026-12-26-english-131-r2-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-12-26-english-131-r2-q1",
+    "h6-2026-12-26-english-131-r2-q2",
+    "h6-2026-12-26-english-131-r2-q3",
+    "h6-2026-12-26-english-131-r2-q4",
+    "h6-2026-12-26-english-131-r2-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "谓语时态与非谓语逻辑主语",
+    "exercises": "分析5个例句；解释分词与不定式功能",
+    "pitfalls": "易误判：By the time he arrived, we had left.中的到达先于离开。核对：By the time he arrived, we had left.中的离开先于到达。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "7e41a68f4f1b",
+   "siblings": [
+    {
+     "taskId": "h6:english-131#0",
+     "date": "2026-11-05",
+     "safeDir": "h6-2026-11-05-english-131-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-132#0",
+   "date": "2026-11-12",
+   "nodeId": "english-132",
+   "nodeTitle": "从句与并列结构",
+   "subjectId": "english",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张剑黄皮书·英语一历年真题解析 · 从句与并列结构 · 小步1",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 从句与并列结构\n今天只读：沿上次书签只精读4句：先找主干，再对照精读解析；读完一篇才换下一篇。\n今天只做：本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：english-132#0\n学习线：english-reading\n小节：从句与并列结构\n范围：从句与并列结构\n依赖：english-131\n页码：页码待核实\n目标：名词性、定语、状语从句边界\n绑定：task-quiz:h6:english-132#0",
+   "safeDir": "h6-2026-11-12-english-132-s0",
+   "assessmentId": "assess-h6-2026-11-12-english-132-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-11-12-english-132-s0-q1",
+    "h6-2026-11-12-english-132-s0-q2",
+    "h6-2026-11-12-english-132-s0-q3",
+    "h6-2026-11-12-english-132-s0-q4",
+    "h6-2026-11-12-english-132-s0-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "名词性、定语、状语从句边界",
+    "exercises": "给5个长句划层次；写连接词和修饰对象",
+    "pitfalls": "易误判：I know that he is right.中的that从句修饰名词right。核对：I know that he is right.中的that从句作宾语。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "e3be0c5fdc8d",
+   "siblings": [
+    {
+     "taskId": "h6:english-132#r2",
+     "date": "2027-01-17",
+     "safeDir": "h6-2027-01-17-english-132-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-132#r2",
+   "date": "2027-01-17",
+   "nodeId": "english-132",
+   "nodeTitle": "从句与并列结构",
+   "subjectId": "english",
+   "minutes": 45,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 从句与并列结构",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 从句与并列结构\n今天只读：回看「从句与并列结构」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「从句与并列结构」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：english-132#r2\n学习线：english-reading\n小节：从句与并列结构\n范围：从句与并列结构\n依赖：english-132#0\n页码：页码待核实\n目标：名词性、定语、状语从句边界\n绑定：task-quiz:h6:english-132#r2",
+   "safeDir": "h6-2027-01-17-english-132-r2",
+   "assessmentId": "assess-h6-2027-01-17-english-132-r2-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2027-01-17-english-132-r2-q1",
+    "h6-2027-01-17-english-132-r2-q2",
+    "h6-2027-01-17-english-132-r2-q3",
+    "h6-2027-01-17-english-132-r2-q4",
+    "h6-2027-01-17-english-132-r2-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "名词性、定语、状语从句边界",
+    "exercises": "给5个长句划层次；写连接词和修饰对象",
+    "pitfalls": "易误判：I know that he is right.中的that从句修饰名词right。核对：I know that he is right.中的that从句作宾语。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "e75432194499",
+   "siblings": [
+    {
+     "taskId": "h6:english-132#0",
+     "date": "2026-11-12",
+     "safeDir": "h6-2026-11-12-english-132-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-133#0",
+   "date": "2026-11-18",
+   "nodeId": "english-133",
+   "nodeTitle": "长难句拆解",
+   "subjectId": "english",
+   "minutes": 27,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张剑黄皮书·英语一历年真题解析 · 长难句拆解 · 小步1",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 长难句拆解\n今天只读：沿上次书签只精读4句：先找主干，再对照精读解析；读完一篇才换下一篇。\n今天只做：本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用3分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：english-133#0\n学习线：english-reading\n小节：长难句拆解\n范围：长难句拆解\n依赖：english-132\n页码：页码待核实\n目标：主干、插入语、省略与指代\n绑定：task-quiz:h6:english-133#0",
+   "safeDir": "h6-2026-11-18-english-133-s0",
+   "assessmentId": "assess-h6-2026-11-18-english-133-s0-v1",
+   "totalQuizMinutes": 3.0,
+   "qids": [
+    "h6-2026-11-18-english-133-s0-q1",
+    "h6-2026-11-18-english-133-s0-q2",
+    "h6-2026-11-18-english-133-s0-q3",
+    "h6-2026-11-18-english-133-s0-q4",
+    "h6-2026-11-18-english-133-s0-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主干、插入语、省略与指代",
+    "exercises": "每天拆解3句；先解释结构再翻译并修正",
+    "pitfalls": "易误判：The report, which was revised twice, is ready.主干为which was revised。核对：The report, which was revised twice, is ready.主干为The report is ready。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "7c2511ece5c5",
+   "siblings": [
+    {
+     "taskId": "h6:english-133#r2",
+     "date": "2027-01-20",
+     "safeDir": "h6-2027-01-20-english-133-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-133#r2",
+   "date": "2027-01-20",
+   "nodeId": "english-133",
+   "nodeTitle": "长难句拆解",
+   "subjectId": "english",
+   "minutes": 45,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 长难句拆解",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 长难句拆解\n今天只读：回看「长难句拆解」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「长难句拆解」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：english-133#r2\n学习线：english-reading\n小节：长难句拆解\n范围：长难句拆解\n依赖：english-133#0\n页码：页码待核实\n目标：主干、插入语、省略与指代\n绑定：task-quiz:h6:english-133#r2",
+   "safeDir": "h6-2027-01-20-english-133-r2",
+   "assessmentId": "assess-h6-2027-01-20-english-133-r2-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2027-01-20-english-133-r2-q1",
+    "h6-2027-01-20-english-133-r2-q2",
+    "h6-2027-01-20-english-133-r2-q3",
+    "h6-2027-01-20-english-133-r2-q4",
+    "h6-2027-01-20-english-133-r2-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主干、插入语、省略与指代",
+    "exercises": "每天拆解3句；先解释结构再翻译并修正",
+    "pitfalls": "易误判：The report, which was revised twice, is ready.主干为which was revised。核对：The report, which was revised twice, is ready.主干为The report is ready。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "1b5db64f49d7",
+   "siblings": [
+    {
+     "taskId": "h6:english-133#0",
+     "date": "2026-11-18",
+     "safeDir": "h6-2026-11-18-english-133-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-134#0",
+   "date": "2026-11-19",
+   "nodeId": "english-134",
+   "nodeTitle": "短篇阅读与定位",
+   "subjectId": "english",
+   "minutes": 45,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张剑黄皮书·英语一历年真题解析 · 短篇阅读与定位 · 小步1",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 短篇阅读与定位\n今天只读：沿上次书签只精读4句：先找主干，再对照精读解析；读完一篇才换下一篇。\n今天只做：本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：english-134#0\n学习线：english-reading\n小节：短篇阅读与定位\n范围：短篇阅读与定位\n依赖：无\n页码：页码待核实\n目标：主旨、段落功能、细节定位\n绑定：task-quiz:h6:english-134#0",
+   "safeDir": "h6-2026-11-19-english-134-s0",
+   "assessmentId": "assess-h6-2026-11-19-english-134-s0-v1",
+   "totalQuizMinutes": 5.0,
+   "qids": [
+    "h6-2026-11-19-english-134-s0-q1",
+    "h6-2026-11-19-english-134-s0-q2",
+    "h6-2026-11-19-english-134-s0-q3",
+    "h6-2026-11-19-english-134-s0-q4",
+    "h6-2026-11-19-english-134-s0-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主旨、段落功能、细节定位",
+    "exercises": "限时读1篇短文；记录用时、主旨与3处证据",
+    "pitfalls": "易误判：定位细节只需寻找与选项字面完全相同的一词。核对：定位细节应结合题干关键词及其同义表达。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "7c835bf17a39",
+   "siblings": [
+    {
+     "taskId": "h6:english-134#r2",
+     "date": "2027-01-27",
+     "safeDir": "h6-2027-01-27-english-134-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-134#r2",
+   "date": "2027-01-27",
+   "nodeId": "english-134",
+   "nodeTitle": "短篇阅读与定位",
+   "subjectId": "english",
+   "minutes": 30,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 短篇阅读与定位",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 短篇阅读与定位\n今天只读：回看「短篇阅读与定位」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「短篇阅读与定位」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：english-134#r2\n学习线：english-reading\n小节：短篇阅读与定位\n范围：短篇阅读与定位\n依赖：english-134#0\n页码：页码待核实\n目标：主旨、段落功能、细节定位\n绑定：task-quiz:h6:english-134#r2",
+   "safeDir": "h6-2027-01-27-english-134-r2",
+   "assessmentId": "assess-h6-2027-01-27-english-134-r2-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-01-27-english-134-r2-q1",
+    "h6-2027-01-27-english-134-r2-q2",
+    "h6-2027-01-27-english-134-r2-q3",
+    "h6-2027-01-27-english-134-r2-q4",
+    "h6-2027-01-27-english-134-r2-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "主旨、段落功能、细节定位",
+    "exercises": "限时读1篇短文；记录用时、主旨与3处证据",
+    "pitfalls": "易误判：定位细节只需寻找与选项字面完全相同的一词。核对：定位细节应结合题干关键词及其同义表达。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "4758bd232421",
+   "siblings": [
+    {
+     "taskId": "h6:english-134#0",
+     "date": "2026-11-19",
+     "safeDir": "h6-2026-11-19-english-134-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:english-135#0",
+   "date": "2026-11-25",
+   "nodeId": "english-135",
+   "nodeTitle": "语境词汇与搭配",
+   "subjectId": "english",
+   "minutes": 41,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张剑黄皮书·英语一历年真题解析 · 语境词汇与搭配 · 小步1",
+   "customSource": "书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）\n小步序号：1\n章节：英语一 → 语境词汇与搭配\n今天只读：沿上次书签只精读4句：先找主干，再对照精读解析；读完一篇才换下一篇。\n今天只做：本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用2分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：english-135#0\n学习线：english-reading\n小节：语境词汇与搭配\n范围：语境词汇与搭配\n依赖：english-134\n页码：页码待核实\n目标：多义、搭配、近义辨析\n绑定：task-quiz:h6:english-135#0",
+   "safeDir": "h6-2026-11-25-english-135-s0",
+   "assessmentId": "assess-h6-2026-11-25-english-135-s0-v1",
+   "totalQuizMinutes": 4.5,
+   "qids": [
+    "h6-2026-11-25-english-135-s0-q1",
+    "h6-2026-11-25-english-135-s0-q2",
+    "h6-2026-11-25-english-135-s0-q3",
+    "h6-2026-11-25-english-135-s0-q4",
+    "h6-2026-11-25-english-135-s0-q5"
+   ],
+   "node": {
+    "chapter": "英语一",
+    "objective": "多义、搭配、近义辨析",
+    "exercises": "从阅读中提取10词；遮住释义主动回忆并复测",
+    "pitfalls": "易误判：raise awareness只表示养育意识。核对：raise awareness可表示提高意识。",
+    "resource": "黄皮书英语一：对应题型与阅读解析；词汇、语法从所购文章提取基础样本（年份与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "e544049ce71f",
+   "siblings": [
+    {
+     "taskId": "h6:english-135#r2",
+     "date": "2027-01-28",
+     "safeDir": "h6-2027-01-28-english-135-r2"
+    }
+   ]
+  }
+ ]
+}

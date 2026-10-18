@@ -1,0 +1,123 @@
+10-17 07:14:01.649  3802  3820 I TestRunner: started: oldInstallationLoadsProvidedTimetableOnceAndKeepsUserChanges(cn.yanxu.study.RepositoryIntegrationTest)
+10-17 07:14:01.680  1488  1488 W A       : Can't get WAA status for Mavatar!
+10-17 07:14:01.680  1488  1488 W A       : java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.apps.tiktok.dataservice.z.b(PG:1)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.apps.tiktok.dataservice.at.a(PG:1)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.apps.tiktok.tracing.ec.a(PG:2)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.aj.a(PG:2)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.ac.apply(PG:1)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.h.e(PG:2)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.j.run(PG:9)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.d.i(PG:1)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.d.l(PG:12)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.d.n(PG:2)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.i.f(PG:1)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.common.util.concurrent.j.run(PG:12)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+10-17 07:14:01.680  1488  1488 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:01.680  1488  1488 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+10-17 07:14:01.680  1488  1488 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+10-17 07:14:01.680  1488  1488 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:01.719   326   369 I RanchuHwc: validateDisplay: layer 29 CompositionType 1, fallback to client
+10-17 07:14:01.719   326   369 I RanchuHwc: validateDisplay: layer 25 CompositionType 1, fallback to client
+10-17 07:14:01.774   326   369 I RanchuHwc: validateDisplay: layer 29 CompositionType 1, fallback to client
+10-17 07:14:01.774   326   369 I RanchuHwc: validateDisplay: layer 25 CompositionType 1, fallback to client
+10-17 07:14:01.776   698   707 I ndroid.systemui: Background young concurrent copying GC freed 315453(16MB) AllocSpace objects, 0(0B) LOS objects, 42% free, 21MB/37MB, paused 542us,17us total 100.283ms
+10-17 07:14:01.786   326   369 I RanchuHwc: validateDisplay: layer 29 CompositionType 1, fallback to client
+10-17 07:14:01.786   326   369 I RanchuHwc: validateDisplay: layer 25 CompositionType 1, fallback to client
+10-17 07:14:01.805   995   995 D MainContentCaptureSession: Flushing 0 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_ROOT
+10-17 07:14:01.808  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+10-17 07:14:01.809  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+10-17 07:14:01.809  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=-1 fieldName=null extras=null}, false)
+10-17 07:14:01.809  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:14:01.810  1253  1253 W ContentCaptureService: handleSendEvents() received empty list of events
+10-17 07:14:01.816  1488  1783 I A       : GMSCore Auth returned 0 accounts.
+10-17 07:14:01.816  1488  1783 I A       : GoogleOwnersProvider returned 0 accounts.
+10-17 07:14:01.819   326   369 I RanchuHwc: validateDisplay: layer 29 CompositionType 1, fallback to client
+10-17 07:14:01.819   326   369 I RanchuHwc: validateDisplay: layer 25 CompositionType 1, fallback to client
+10-17 07:14:01.822  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:14:01.861   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca042070
+10-17 07:14:01.932   514  1671 W InputManager-JNI: Input channel object '6202d08 Splash Screen cn.yanxu.study.test (client)' was disposed without first being removed with the input manager!
+10-17 07:14:01.935   307  3906 I resolv  : GetAddrInfoHandler::run: {0 262144 0 983040 10120 0}
+10-17 07:14:01.940   307  3907 I resolv  : GetAddrInfoHandler::run: {0 262144 0 983040 10120 0}
+10-17 07:14:01.953  1488  1783 W A       : v2 eligibility check failed
+10-17 07:14:01.953  1488  1783 W A       : com.google.android.libraries.search.q.a.b: com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.android.libraries.search.q.a.j.apply(PG:3)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.common.util.concurrent.a.e(PG:2)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.common.util.concurrent.c.run(PG:12)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+10-17 07:14:01.953  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:01.953  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+10-17 07:14:01.953  1488  1783 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:01.953  1488  1783 W A       : Caused by: com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.frameworks.client.data.android.y.run(PG:7)
+10-17 07:14:01.953  1488  1783 W A       : 	... 6 more
+10-17 07:14:01.953  1488  1783 W A       : Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+10-17 07:14:01.953  1488  1783 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+10-17 07:14:01.953  1488  1783 W A       : unable to retrieve gws prefs while getting consent state
+10-17 07:14:01.953  1488  1783 W A       : com.google.android.libraries.search.q.a.b: com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.android.libraries.search.q.a.j.apply(PG:3)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.common.util.concurrent.a.e(PG:2)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.common.util.concurrent.c.run(PG:12)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+10-17 07:14:01.953  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:01.953  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+10-17 07:14:01.953  1488  1783 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:01.953  1488  1783 W A       : Caused by: com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:01.953  1488  1783 W A       : 	at com.google.frameworks.client.data.android.y.run(PG:7)
+10-17 07:14:01.953  1488  1783 W A       : 	... 6 more
+10-17 07:14:01.953  1488  1783 W A       : Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+10-17 07:14:01.953  1488  1783 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+10-17 07:14:01.988   514  1696 W InputManager-JNI: Input channel object '8c22380 cn.yanxu.study.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+10-17 07:14:01.988  3802  3810 I cn.yanxu.study: Compiler allocated 5657KB to compile cn.yanxu.study.engine.GeneratedPlan cn.yanxu.study.engine.DailyPlanner.generate(cn.yanxu.study.data.StudySnapshot, java.time.LocalDate, int, int, java.time.LocalDate)
+10-17 07:14:01.996   698   892 D EGL_emulation: app_time_stats: avg=19.85ms min=1.20ms max=149.34ms count=41
+10-17 07:14:01.998   514  3909 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+10-17 07:14:01.999   514  3909 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+10-17 07:14:02.000   307  3910 I resolv  : GetAddrInfoHandler::run: {0 262144 0 983040 10120 0}
+10-17 07:14:02.001   514  3909 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+10-17 07:14:02.005   307  3911 I resolv  : GetAddrInfoHandler::run: {0 262144 0 983040 10120 0}
+10-17 07:14:02.009   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040630
+10-17 07:14:02.009   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03f730
+10-17 07:14:02.010  1488  1783 W A       : GetSuggestions failed
+10-17 07:14:02.010  1488  1783 W A       : com.google.frameworks.client.data.android.ab: Http networking stack error
+10-17 07:14:02.010  1488  1783 W A       : 	at com.google.frameworks.client.data.android.y.run(PG:7)
+10-17 07:14:02.010  1488  1783 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+10-17 07:14:02.010  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:02.010  1488  1783 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:02.010  1488  1783 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+10-17 07:14:02.010  1488  1783 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+10-17 07:14:02.010  1488  1783 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:02.010  1488  1783 W A       : Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+10-17 07:14:02.010  1488  1783 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: Unable to get suggestions from AGA
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: io.grpc.StatusRuntimeException: UNKNOWN
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: 	at k2.c.o(Unknown Source:72)
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: 	at io.grpc.internal.l.b(Unknown Source:32)
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: 	at io.grpc.internal.l.a(Unknown Source:14)
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: 	at io.grpc.internal.x.run(Unknown Source:6)
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: 	at io.grpc.internal.H1.run(Unknown Source:16)
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:14:02.014   995  3905 E OneSearchSuggestProvider: 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:14:02.027   514  3909 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:14:02.027   514  3909 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+10-17 07:14:02.029   514  3909 D EGL_emulation: eglCreateContext: 0x77cd51d35c50: maj 3 min 0 rcv 3
+10-17 07:14:02.032   514  3909 D EGL_emulation: eglMakeCurrent: 0x77cd51d35c50: ver 3 0 (tinfo 0x77cf6da0b080) (first time)
+10-17 07:14:02.043  3802  3811 W cn.yanxu.study: Cleared Reference was only reachable from finalizer (only reported once)
+10-17 07:14:02.049  3802  3811 I cn.yanxu.study: Background concurrent copying GC freed 303005(10MB) AllocSpace objects, 2(40KB) LOS objects, 49% free, 10MB/21MB, paused 28us,90us total 166.365ms
+10-17 07:14:02.102   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03f8b0
+10-17 07:14:02.102   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca041a70
+10-17 07:14:02.102   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca041d10
+10-17 07:14:02.102   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca041a70
+10-17 07:14:02.102   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca041d10
+10-17 07:14:02.121   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03f4f0
+10-17 07:14:02.121   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040690
+10-17 07:14:02.134  3802  3820 I TestRunner: finished: oldInstallationLoadsProvidedTimetableOnceAndKeepsUserChanges(cn.yanxu.study.RepositoryIntegrationTest)

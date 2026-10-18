@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="cn.yanxu.study.NavigationTest" tests="17" failures="1" errors="0" skipped="0" time="38.989" timestamp="2026-10-17T07:14:28" hostname="localhost">
+  <properties>
+    <property name="device" value="yanxu-test(AVD) - 13" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="onboardingTimerNavigationAndTheme" classname="cn.yanxu.study.NavigationTest" time="15.12" />
+  <testcase name="oldInstallationLoadsProvidedTimetableOnceAndKeepsUserChanges" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.468" />
+  <testcase name="multiPhotoCompletionWrongReviewAndRestart" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.192" />
+  <testcase name="quizRetakePersistsAcrossRestartAndProtectsTheTaskDuringReplan" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.184" />
+  <testcase name="replanKeepsEvidenceAndLearningHistory" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.132" />
+  <testcase name="planImportValidatesPreviewAndCanUndo" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.105" />
+  <testcase name="queuedStepUpdatesAndSubmissionKeepAllProgress" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.106" />
+  <testcase name="replanAtAfternoonKeepsCompletedWorkAndNeverAddsPastAssignments" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.105" />
+  <testcase name="courseCollisionCannotBeManuallySaved" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.106" />
+  <testcase name="personalTimetablePreservesWeekExceptionsAndAvoidsEveryClass" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.407" />
+  <testcase name="zipRoundTripAndPreviewDoesNotMutate" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.36" />
+  <testcase name="completionNeedsEvidenceOrExplicitReason" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.153" />
+  <testcase name="invalidBackupCannotWriteOutsideStaging" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.128" />
+  <testcase name="upgradeRepairsLegacyForecastButKeepsEvidenceManualAndImportedTasks" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.208" />
+  <testcase name="upgradeReplacesUntouchedOldForecastWithTinyBookTasksAndBacksThemUp" classname="cn.yanxu.study.RepositoryIntegrationTest" time="0.395" />
+  <testcase name="screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods" classname="cn.yanxu.study.ScheduleDeviceTest" time="12.742">
+    <failure>java.lang.AssertionError: Failed: performScrollToNode(Text + InputText + EditableText contains '例题1 · PDF第8页' (ignoreCase: false))
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (ScrollToIndex is defined)
+Nodes found:
+1) Node #2931 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo&#64;e97ff6b'
+IsTraversalGroup = 'true'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=402.0, maxValue=502.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 11 children, 3 siblings
+2) Node #3004 at (l=0.0, t=210.0, r=1080.0, b=2209.0)px
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo&#64;cc7879e'
+IsTraversalGroup = 'true'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 5 children, 2 siblings
+
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+at androidx.compose.ui.test.ActionsKt.scrollToMatchingDescendantOrReturnScrollable(Actions.kt:281)
+at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:240)
+at cn.yanxu.study.ScheduleDeviceTest.screenshotScenarioUsesTheRealTimetableAndThreeStudyPeriods(ScheduleDeviceTest.kt:64)
+</failure>
+  </testcase>
+  <testcase name="fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment" classname="cn.yanxu.study.TaskQuizDeviceTest" time="6.732" />
+</testsuite>

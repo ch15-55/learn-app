@@ -1,0 +1,602 @@
+{
+ "batchId": "batch-09",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2027-02-23",
+  "2027-01-31"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:math-057#r2",
+   "date": "2027-02-23",
+   "nodeId": "math-057",
+   "nodeTitle": "随机事件与概率",
+   "subjectId": "math",
+   "minutes": 90,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 随机事件与概率",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计 → 随机事件与概率\n今天只读：回看「随机事件与概率」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「随机事件与概率」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：math-057#r2\n学习线：probability\n小节：随机事件与概率\n范围：随机事件与概率\n依赖：math-057#0\n页码：页码待核实\n目标：事件运算、条件概率、全概率与贝叶斯\n绑定：task-quiz:h6:math-057#r2",
+   "safeDir": "h6-2027-02-23-math-057-r2",
+   "assessmentId": "assess-h6-2027-02-23-math-057-r2-v1",
+   "totalQuizMinutes": 9.0,
+   "qids": [
+    "h6-2027-02-23-math-057-r2-q1",
+    "h6-2027-02-23-math-057-r2-q2",
+    "h6-2027-02-23-math-057-r2-q3",
+    "h6-2027-02-23-math-057-r2-q4",
+    "h6-2027-02-23-math-057-r2-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "事件运算、条件概率、全概率与贝叶斯",
+    "exercises": "画事件关系；完成6道概率计算并列条件",
+    "pitfalls": "易误判：P(A∪B)=P(A)+P(B)，对任意事件都成立。核对：P(A∪B)=P(A)+P(B)−P(A∩B)。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "224b734fe1d2",
+   "siblings": [
+    {
+     "taskId": "h6:math-057#0",
+     "date": "2027-01-29",
+     "safeDir": "h6-2027-01-29-math-057-s0"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W20",
+     "date": "2027-05-18",
+     "safeDir": "h6-2027-05-18-probability-keep-w20"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W22",
+     "date": "2027-06-02",
+     "safeDir": "h6-2027-06-02-probability-keep-w22"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W23",
+     "date": "2027-06-07",
+     "safeDir": "h6-2027-06-07-probability-keep-w23"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W24",
+     "date": "2027-06-20",
+     "safeDir": "h6-2027-06-20-probability-keep-w24"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W26",
+     "date": "2027-06-29",
+     "safeDir": "h6-2027-06-29-probability-keep-w26"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W27",
+     "date": "2027-07-07",
+     "safeDir": "h6-2027-07-07-probability-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:probability#keep#2027-W20",
+   "date": "2027-05-18",
+   "nodeId": "math-057",
+   "nodeTitle": "随机事件与概率",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 概率论与数理统计",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：probability#keep#2027-W20\n学习线：probability\n小节：概率论与数理统计\n范围：概率论与数理统计\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:probability#keep#2027-W20",
+   "safeDir": "h6-2027-05-18-probability-keep-w20",
+   "assessmentId": "assess-h6-2027-05-18-probability-keep-w20-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-18-probability-keep-w20-q1",
+    "h6-2027-05-18-probability-keep-w20-q2",
+    "h6-2027-05-18-probability-keep-w20-q3",
+    "h6-2027-05-18-probability-keep-w20-q4",
+    "h6-2027-05-18-probability-keep-w20-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "事件运算、条件概率、全概率与贝叶斯",
+    "exercises": "画事件关系；完成6道概率计算并列条件",
+    "pitfalls": "易误判：P(A∪B)=P(A)+P(B)，对任意事件都成立。核对：P(A∪B)=P(A)+P(B)−P(A∩B)。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "44adb6245a1e",
+   "siblings": [
+    {
+     "taskId": "h6:math-057#0",
+     "date": "2027-01-29",
+     "safeDir": "h6-2027-01-29-math-057-s0"
+    },
+    {
+     "taskId": "h6:math-057#r2",
+     "date": "2027-02-23",
+     "safeDir": "h6-2027-02-23-math-057-r2"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W22",
+     "date": "2027-06-02",
+     "safeDir": "h6-2027-06-02-probability-keep-w22"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W23",
+     "date": "2027-06-07",
+     "safeDir": "h6-2027-06-07-probability-keep-w23"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W24",
+     "date": "2027-06-20",
+     "safeDir": "h6-2027-06-20-probability-keep-w24"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W26",
+     "date": "2027-06-29",
+     "safeDir": "h6-2027-06-29-probability-keep-w26"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W27",
+     "date": "2027-07-07",
+     "safeDir": "h6-2027-07-07-probability-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:probability#keep#2027-W22",
+   "date": "2027-06-02",
+   "nodeId": "math-057",
+   "nodeTitle": "随机事件与概率",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 概率论与数理统计",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：probability#keep#2027-W22\n学习线：probability\n小节：概率论与数理统计\n范围：概率论与数理统计\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:probability#keep#2027-W22",
+   "safeDir": "h6-2027-06-02-probability-keep-w22",
+   "assessmentId": "assess-h6-2027-06-02-probability-keep-w22-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-02-probability-keep-w22-q1",
+    "h6-2027-06-02-probability-keep-w22-q2",
+    "h6-2027-06-02-probability-keep-w22-q3",
+    "h6-2027-06-02-probability-keep-w22-q4",
+    "h6-2027-06-02-probability-keep-w22-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "事件运算、条件概率、全概率与贝叶斯",
+    "exercises": "画事件关系；完成6道概率计算并列条件",
+    "pitfalls": "易误判：P(A∪B)=P(A)+P(B)，对任意事件都成立。核对：P(A∪B)=P(A)+P(B)−P(A∩B)。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "6ae7fa9ca0b7",
+   "siblings": [
+    {
+     "taskId": "h6:math-057#0",
+     "date": "2027-01-29",
+     "safeDir": "h6-2027-01-29-math-057-s0"
+    },
+    {
+     "taskId": "h6:math-057#r2",
+     "date": "2027-02-23",
+     "safeDir": "h6-2027-02-23-math-057-r2"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W20",
+     "date": "2027-05-18",
+     "safeDir": "h6-2027-05-18-probability-keep-w20"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W23",
+     "date": "2027-06-07",
+     "safeDir": "h6-2027-06-07-probability-keep-w23"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W24",
+     "date": "2027-06-20",
+     "safeDir": "h6-2027-06-20-probability-keep-w24"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W26",
+     "date": "2027-06-29",
+     "safeDir": "h6-2027-06-29-probability-keep-w26"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W27",
+     "date": "2027-07-07",
+     "safeDir": "h6-2027-07-07-probability-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:probability#keep#2027-W23",
+   "date": "2027-06-07",
+   "nodeId": "math-057",
+   "nodeTitle": "随机事件与概率",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 概率论与数理统计",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：probability#keep#2027-W23\n学习线：probability\n小节：概率论与数理统计\n范围：概率论与数理统计\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:probability#keep#2027-W23",
+   "safeDir": "h6-2027-06-07-probability-keep-w23",
+   "assessmentId": "assess-h6-2027-06-07-probability-keep-w23-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-07-probability-keep-w23-q1",
+    "h6-2027-06-07-probability-keep-w23-q2",
+    "h6-2027-06-07-probability-keep-w23-q3",
+    "h6-2027-06-07-probability-keep-w23-q4",
+    "h6-2027-06-07-probability-keep-w23-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "事件运算、条件概率、全概率与贝叶斯",
+    "exercises": "画事件关系；完成6道概率计算并列条件",
+    "pitfalls": "易误判：P(A∪B)=P(A)+P(B)，对任意事件都成立。核对：P(A∪B)=P(A)+P(B)−P(A∩B)。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "d2dd62f5a4e8",
+   "siblings": [
+    {
+     "taskId": "h6:math-057#0",
+     "date": "2027-01-29",
+     "safeDir": "h6-2027-01-29-math-057-s0"
+    },
+    {
+     "taskId": "h6:math-057#r2",
+     "date": "2027-02-23",
+     "safeDir": "h6-2027-02-23-math-057-r2"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W20",
+     "date": "2027-05-18",
+     "safeDir": "h6-2027-05-18-probability-keep-w20"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W22",
+     "date": "2027-06-02",
+     "safeDir": "h6-2027-06-02-probability-keep-w22"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W24",
+     "date": "2027-06-20",
+     "safeDir": "h6-2027-06-20-probability-keep-w24"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W26",
+     "date": "2027-06-29",
+     "safeDir": "h6-2027-06-29-probability-keep-w26"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W27",
+     "date": "2027-07-07",
+     "safeDir": "h6-2027-07-07-probability-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:probability#keep#2027-W24",
+   "date": "2027-06-20",
+   "nodeId": "math-057",
+   "nodeTitle": "随机事件与概率",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 概率论与数理统计",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：probability#keep#2027-W24\n学习线：probability\n小节：概率论与数理统计\n范围：概率论与数理统计\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:probability#keep#2027-W24",
+   "safeDir": "h6-2027-06-20-probability-keep-w24",
+   "assessmentId": "assess-h6-2027-06-20-probability-keep-w24-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-20-probability-keep-w24-q1",
+    "h6-2027-06-20-probability-keep-w24-q2",
+    "h6-2027-06-20-probability-keep-w24-q3",
+    "h6-2027-06-20-probability-keep-w24-q4",
+    "h6-2027-06-20-probability-keep-w24-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "事件运算、条件概率、全概率与贝叶斯",
+    "exercises": "画事件关系；完成6道概率计算并列条件",
+    "pitfalls": "易误判：P(A∪B)=P(A)+P(B)，对任意事件都成立。核对：P(A∪B)=P(A)+P(B)−P(A∩B)。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "3917f995d2ce",
+   "siblings": [
+    {
+     "taskId": "h6:math-057#0",
+     "date": "2027-01-29",
+     "safeDir": "h6-2027-01-29-math-057-s0"
+    },
+    {
+     "taskId": "h6:math-057#r2",
+     "date": "2027-02-23",
+     "safeDir": "h6-2027-02-23-math-057-r2"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W20",
+     "date": "2027-05-18",
+     "safeDir": "h6-2027-05-18-probability-keep-w20"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W22",
+     "date": "2027-06-02",
+     "safeDir": "h6-2027-06-02-probability-keep-w22"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W23",
+     "date": "2027-06-07",
+     "safeDir": "h6-2027-06-07-probability-keep-w23"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W26",
+     "date": "2027-06-29",
+     "safeDir": "h6-2027-06-29-probability-keep-w26"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W27",
+     "date": "2027-07-07",
+     "safeDir": "h6-2027-07-07-probability-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:probability#keep#2027-W26",
+   "date": "2027-06-29",
+   "nodeId": "math-057",
+   "nodeTitle": "随机事件与概率",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 概率论与数理统计",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：probability#keep#2027-W26\n学习线：probability\n小节：概率论与数理统计\n范围：概率论与数理统计\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:probability#keep#2027-W26",
+   "safeDir": "h6-2027-06-29-probability-keep-w26",
+   "assessmentId": "assess-h6-2027-06-29-probability-keep-w26-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-29-probability-keep-w26-q1",
+    "h6-2027-06-29-probability-keep-w26-q2",
+    "h6-2027-06-29-probability-keep-w26-q3",
+    "h6-2027-06-29-probability-keep-w26-q4",
+    "h6-2027-06-29-probability-keep-w26-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "事件运算、条件概率、全概率与贝叶斯",
+    "exercises": "画事件关系；完成6道概率计算并列条件",
+    "pitfalls": "易误判：P(A∪B)=P(A)+P(B)，对任意事件都成立。核对：P(A∪B)=P(A)+P(B)−P(A∩B)。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "1ec9a7bbc396",
+   "siblings": [
+    {
+     "taskId": "h6:math-057#0",
+     "date": "2027-01-29",
+     "safeDir": "h6-2027-01-29-math-057-s0"
+    },
+    {
+     "taskId": "h6:math-057#r2",
+     "date": "2027-02-23",
+     "safeDir": "h6-2027-02-23-math-057-r2"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W20",
+     "date": "2027-05-18",
+     "safeDir": "h6-2027-05-18-probability-keep-w20"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W22",
+     "date": "2027-06-02",
+     "safeDir": "h6-2027-06-02-probability-keep-w22"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W23",
+     "date": "2027-06-07",
+     "safeDir": "h6-2027-06-07-probability-keep-w23"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W24",
+     "date": "2027-06-20",
+     "safeDir": "h6-2027-06-20-probability-keep-w24"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W27",
+     "date": "2027-07-07",
+     "safeDir": "h6-2027-07-07-probability-keep-w27"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:probability#keep#2027-W27",
+   "date": "2027-07-07",
+   "nodeId": "math-057",
+   "nodeTitle": "随机事件与概率",
+   "subjectId": "math",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 概率论与数理统计",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：probability#keep#2027-W27\n学习线：probability\n小节：概率论与数理统计\n范围：概率论与数理统计\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:probability#keep#2027-W27",
+   "safeDir": "h6-2027-07-07-probability-keep-w27",
+   "assessmentId": "assess-h6-2027-07-07-probability-keep-w27-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-07-probability-keep-w27-q1",
+    "h6-2027-07-07-probability-keep-w27-q2",
+    "h6-2027-07-07-probability-keep-w27-q3",
+    "h6-2027-07-07-probability-keep-w27-q4",
+    "h6-2027-07-07-probability-keep-w27-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "事件运算、条件概率、全概率与贝叶斯",
+    "exercises": "画事件关系；完成6道概率计算并列条件",
+    "pitfalls": "易误判：P(A∪B)=P(A)+P(B)，对任意事件都成立。核对：P(A∪B)=P(A)+P(B)−P(A∩B)。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "6c5c9564564d",
+   "siblings": [
+    {
+     "taskId": "h6:math-057#0",
+     "date": "2027-01-29",
+     "safeDir": "h6-2027-01-29-math-057-s0"
+    },
+    {
+     "taskId": "h6:math-057#r2",
+     "date": "2027-02-23",
+     "safeDir": "h6-2027-02-23-math-057-r2"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W20",
+     "date": "2027-05-18",
+     "safeDir": "h6-2027-05-18-probability-keep-w20"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W22",
+     "date": "2027-06-02",
+     "safeDir": "h6-2027-06-02-probability-keep-w22"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W23",
+     "date": "2027-06-07",
+     "safeDir": "h6-2027-06-07-probability-keep-w23"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W24",
+     "date": "2027-06-20",
+     "safeDir": "h6-2027-06-20-probability-keep-w24"
+    },
+    {
+     "taskId": "h6:probability#keep#2027-W26",
+     "date": "2027-06-29",
+     "safeDir": "h6-2027-06-29-probability-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:math-058#0",
+   "date": "2027-01-30",
+   "nodeId": "math-058",
+   "nodeTitle": "独立性与重复试验",
+   "subjectId": "math",
+   "minutes": 90,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张宇《基础30讲·概率论与数理统计分册》 · 独立性与重复试验 · 小步1",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计 → 独立性与重复试验\n今天只读：打开「概率论与数理统计」中「独立性与重复试验」小节，只读「独立事件与伯努利模型」的本小节讲解与例题。\n今天只做：本小节基础例题/配套习题，从第1题开始只做12 道；先遮住解答，核对后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：math-058#0\n学习线：probability\n小节：独立性与重复试验\n范围：独立性与重复试验\n依赖：math-057\n页码：页码待核实\n目标：独立事件与伯努利模型\n绑定：task-quiz:h6:math-058#0",
+   "safeDir": "h6-2027-01-30-math-058-s0",
+   "assessmentId": "assess-h6-2027-01-30-math-058-s0-v1",
+   "totalQuizMinutes": 9.0,
+   "qids": [
+    "h6-2027-01-30-math-058-s0-q1",
+    "h6-2027-01-30-math-058-s0-q2",
+    "h6-2027-01-30-math-058-s0-q3",
+    "h6-2027-01-30-math-058-s0-q4",
+    "h6-2027-01-30-math-058-s0-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "独立事件与伯努利模型",
+    "exercises": "做4道独立性判断和2道二项分布题",
+    "pitfalls": "易误判：独立事件满足P(A∩B)=0。核对：独立事件满足P(A∩B)=P(A)P(B)。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "7f96365f8df3",
+   "siblings": [
+    {
+     "taskId": "h6:math-058#r2",
+     "date": "2027-03-09",
+     "safeDir": "h6-2027-03-09-math-058-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:math-058#r2",
+   "date": "2027-03-09",
+   "nodeId": "math-058",
+   "nodeTitle": "独立性与重复试验",
+   "subjectId": "math",
+   "minutes": 90,
+   "kind": "二轮",
+   "difficulty": 2,
+   "title": "二轮 · 独立性与重复试验",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计 → 独立性与重复试验\n今天只读：回看「独立性与重复试验」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。\n今天只做：沿「独立性与重复试验」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮\n单元：math-058#r2\n学习线：probability\n小节：独立性与重复试验\n范围：独立性与重复试验\n依赖：math-058#0\n页码：页码待核实\n目标：独立事件与伯努利模型\n绑定：task-quiz:h6:math-058#r2",
+   "safeDir": "h6-2027-03-09-math-058-r2",
+   "assessmentId": "assess-h6-2027-03-09-math-058-r2-v1",
+   "totalQuizMinutes": 9.0,
+   "qids": [
+    "h6-2027-03-09-math-058-r2-q1",
+    "h6-2027-03-09-math-058-r2-q2",
+    "h6-2027-03-09-math-058-r2-q3",
+    "h6-2027-03-09-math-058-r2-q4",
+    "h6-2027-03-09-math-058-r2-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "独立事件与伯努利模型",
+    "exercises": "做4道独立性判断和2道二项分布题",
+    "pitfalls": "易误判：独立事件满足P(A∩B)=0。核对：独立事件满足P(A∩B)=P(A)P(B)。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "43ef4484a550",
+   "siblings": [
+    {
+     "taskId": "h6:math-058#0",
+     "date": "2027-01-30",
+     "safeDir": "h6-2027-01-30-math-058-s0"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:math-059#0",
+   "date": "2027-01-31",
+   "nodeId": "math-059",
+   "nodeTitle": "一维随机变量及分布",
+   "subjectId": "math",
+   "minutes": 90,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "张宇《基础30讲·概率论与数理统计分册》 · 一维随机变量及分布 · 小步1",
+   "customSource": "书籍：张宇《基础30讲·概率论与数理统计分册》\n小步序号：1\n章节：概率论与数理统计 → 一维随机变量及分布\n今天只读：打开「概率论与数理统计」中「一维随机变量及分布」小节，只读「分布函数」的本小节讲解与例题。\n今天只做：本小节基础例题/配套习题，从第1题开始只做12 道；先遮住解答，核对后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：math-059#0\n学习线：probability\n小节：一维随机变量及分布\n范围：一维随机变量及分布\n依赖：math-058\n页码：页码待核实\n目标：分布函数、离散与连续分布\n绑定：task-quiz:h6:math-059#0",
+   "safeDir": "h6-2027-01-31-math-059-s0",
+   "assessmentId": "assess-h6-2027-01-31-math-059-s0-v1",
+   "totalQuizMinutes": 9.0,
+   "qids": [
+    "h6-2027-01-31-math-059-s0-q1",
+    "h6-2027-01-31-math-059-s0-q2",
+    "h6-2027-01-31-math-059-s0-q3",
+    "h6-2027-01-31-math-059-s0-q4",
+    "h6-2027-01-31-math-059-s0-q5"
+   ],
+   "node": {
+    "chapter": "概率论与数理统计",
+    "objective": "分布函数、离散与连续分布",
+    "exercises": "求4个分布函数或密度；检查归一性",
+    "pitfalls": "易误判：分布函数F(x)必严格递增。核对：分布函数F(x)=P(X≤x)单调不减。",
+    "resource": "张宇考研数学：概率论与数理统计（按所购分册目录定位，版本与题号可自行补充）",
+    "verified": false
+   },
+   "fingerprint": "6050351a6f27",
+   "siblings": [
+    {
+     "taskId": "h6:math-059#r2",
+     "date": "2027-03-13",
+     "safeDir": "h6-2027-03-13-math-059-r2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+  "scope": "All 50 findings and 4 risk cases; preserve book-based gentle learning, 5 quizzes, rotating lines and opt-in notifications",
+  "items": [
+    {
+      "id": "F01",
+      "title": "导入“替换计划”，实际上可能把新旧任务叠在同一时段。",
+      "status": "implemented",
+      "validation": [
+        "importDeletesExactlyThePreviewedCustomRows"
+      ],
+      "change": "按预览列出的确切ID替换任务；自定义材料任务不会残留重叠。"
+    },
+    {
+      "id": "F02",
+      "title": "预览以后新增了课程，旧预览仍可直接应用，制造上课冲突。",
+      "status": "implemented",
+      "validation": [
+        "staleImportPreviewIsRejectedAfterAddingCourse"
+      ],
+      "change": "预览保存数据指纹，课表或学习记录变动后拒绝应用。"
+    },
+    {
+      "id": "F03",
+      "title": "保存过小测的任务，与新增课程可以直接重叠。",
+      "status": "implemented",
+      "validation": [
+        "quizWorkProtectsCourseBodyAndBuffer"
+      ],
+      "change": "测验纳入课程冲突保护；只有无实际学习时长、照片和步骤的任务可调整。"
+    },
+    {
+      "id": "F04",
+      "title": "“课前后留15分钟”并非所有入口都遵守。",
+      "status": "implemented",
+      "validation": [
+        "quizWorkProtectsCourseBodyAndBuffer"
+      ],
+      "change": "普通课程与个人课表统一检查前后15分钟缓冲。"
+    },
+    {
+      "id": "F05",
+      "title": "复习按钮说“已安排”，默认模式实际不生成复习任务。",
+      "status": "implemented",
+      "validation": [
+        "explicitReviewActuallyCreatesAnAssignedReview"
+      ],
+      "change": "复习和错题优先参与小步计划；按钮核对实际生成的复习时段后才报告成功。"
+    },
+    {
+      "id": "F06",
+      "title": "大于当前额度的积压任务，会把当天计划卡死。",
+      "status": "implemented",
+      "validation": [
+        "sixtyMinuteDebtIsSplitWithinTwentyFiveMinuteBudget"
+      ],
+      "change": "积压按当天额度和空闲分段安排，剩余量独立保存。"
+    },
+    {
+      "id": "F07",
+      "title": "后台漏跑日结时，未来预览会一次性变成35项欠债。",
+      "status": "implemented",
+      "validation": [
+        "sevenDaysOfForecastDoNotBecomeThirtyFiveMissedTasks"
+      ],
+      "change": "未来预览与已确认日清单分开；后台漏跑不会把全部预览当成欠债。"
+    },
+    {
+      "id": "F08",
+      "title": "认真做完但成绩不好，也会被嘲讽成“没完成”。",
+      "status": "implemented",
+      "validation": [
+        "lowScoreSubmissionIsFinishedAndCannotBeDeferred"
+      ],
+      "change": "提交完成与掌握程度分开，低分完成进入复习而不是未完成嘲讽。"
+    },
+    {
+      "id": "F09",
+      "title": "手动“延期”只是改标签，根本不会顺延到明天。",
+      "status": "implemented",
+      "validation": [
+        "deferCreatesTomorrowContinuationWithoutChangingHistory"
+      ],
+      "change": "手动延期生成明日续学并保存原记录。"
+    },
+    {
+      "id": "F10",
+      "title": "已完成的任务也能被一键延期，完成记录的状态会被改掉。",
+      "status": "implemented",
+      "validation": [
+        "lowScoreSubmissionIsFinishedAndCannotBeDeferred"
+      ],
+      "change": "已完成任务禁止再次延期或修改日期时长。"
+    },
+    {
+      "id": "F11",
+      "title": "完成率门槛可被手动延期绕过，反而让没做完的人加量。",
+      "status": "implemented",
+      "validation": [
+        "manualDeferralsCannotEarnGrowth"
+      ],
+      "change": "延期任务保留在原日完成率分母。"
+    },
+    {
+      "id": "F12",
+      "title": "重做小测会擦掉旧日低分，连增长历史也被改写。",
+      "status": "implemented",
+      "validation": [
+        "retriesPreserveBothScoresAndTheFirstDaysGrowthGate"
+      ],
+      "change": "每次小测追加独立记录，增长使用原日首次小测。"
+    },
+    {
+      "id": "F13",
+      "title": "自动顺延会改写历史计划，不只是追加明天的续学。",
+      "status": "implemented",
+      "validation": [
+        "deferCreatesTomorrowContinuationWithoutChangingHistory"
+      ],
+      "change": "顺延追加子任务，保留原日期、分钟、证据、步骤与计时，可打开原记录。"
+    },
+    {
+      "id": "F14",
+      "title": "英语安排84天仍只循环两个节点，能学的阅读内容也不推进。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "词汇和阅读独立轮换，阅读根据实际小节完成确认推进后续节点。"
+    },
+    {
+      "id": "F15",
+      "title": "知识树允许编辑章节，改个名字却会让整条学习线消失。",
+      "status": "implemented",
+      "validation": [
+        "editableChapterNamesDoNotChangeTrackOrBook"
+      ],
+      "change": "学习线依据稳定节点身份，修改章节名不移除原学习线。"
+    },
+    {
+      "id": "F16",
+      "title": "五分钟承诺不可信：其中一分钟要做五题，还有多选。",
+      "status": "implemented",
+      "validation": [
+        "tinyTaskStepsStayPositiveAndTheFiveQuestionsFitInsideItsBudget"
+      ],
+      "change": "新自动学习块至少15分钟，五题测验至少预留7分钟；旧短任务说明测验可另用时间。"
+    },
+    {
+      "id": "F17",
+      "title": "25分钟被拆成五门、三个时段，启动成本比学习还碎。",
+      "status": "implemented",
+      "validation": [
+        "startsWithOneCompleteBookBlockAndRotatesFocus"
+      ],
+      "change": "25分钟起步集中一个学习块，按日轮换，增长后才增加其他学习块。"
+    },
+    {
+      "id": "F18",
+      "title": "没有真实书签，第二天仍要自己猜从哪里接着做。",
+      "status": "implemented",
+      "validation": [
+        "typedBookAndQuizDraftRecordsSurviveSnapshot"
+      ],
+      "change": "保存书名、版本、页段、下一题和本节完成确认；英语共用材料游标。"
+    },
+    {
+      "id": "F19",
+      "title": "推进依据是“做了三次”，不是这一小节真的学完。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "完成次数不再自动视为学完小节，推进要求实际小节完成确认与真实前置掌握。"
+    },
+    {
+      "id": "F20",
+      "title": "每天加两分钟，常常只是改了数字，没增加对应学习内容。",
+      "status": "implemented",
+      "validation": [
+        "smallMinuteIncreasesAlsoChangeTheWorkInstructions"
+      ],
+      "change": "时长增量对应更多练习或逐项核对步骤。"
+    },
+    {
+      "id": "F21",
+      "title": "纸书指向“分层”，本地补充却打开“数据通信模型”。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "计网本地补充按当前阅读关键词匹配，分层优先分层封装讲解。"
+    },
+    {
+      "id": "F22",
+      "title": "354道内置例题目前主要是可展开文本，不是会接续的练习。",
+      "status": "implemented",
+      "validation": [
+        "bookBlockNetworkExercisesAndRealTimetableRemainUsable"
+      ],
+      "change": "例题保存个人作答与完成进度，每次展开下一道未完成题，可回看作答。"
+    },
+    {
+      "id": "F23",
+      "title": "750条题目不等于750种有效检测，重测也容易背选项。",
+      "status": "implemented",
+      "validation": [
+        "newAppliedProblemsRemainValidAcrossManyRetakes"
+      ],
+      "change": "扩充为1500题，抽取题目和打乱选项，核心起点补充参数化计算/执行题。"
+    },
+    {
+      "id": "F24",
+      "title": "英语让你背这篇的词，测验却不考这几个词或这篇阅读。",
+      "status": "implemented",
+      "validation": [
+        "englishQuizUsesTheActualBookWords"
+      ],
+      "change": "英语小测按实际书签词汇和精读原句组题，缺少材料时提示填写。"
+    },
+    {
+      "id": "F25",
+      "title": "所谓“C++内置练习”，起步示例和操作路径没有接上。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "提供可运行C++最小示例、输入输出及电脑编译操作指引，保留多行材料。"
+    },
+    {
+      "id": "F26",
+      "title": "“本学期重点”没有结束条件，长期考研计划会一直缺科目。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "学期20周结束后加入线代、概率、数据结构、操作系统，政治按设置日期加入。"
+    },
+    {
+      "id": "F27",
+      "title": "在知识树改了材料来源，新任务仍可能坚持原来的书。",
+      "status": "implemented",
+      "validation": [
+        "aNewResourceAndRealBookmarkAppearInTheTask"
+      ],
+      "change": "新任务尊重已编辑材料来源及个人书签书名。"
+    },
+    {
+      "id": "F28",
+      "title": "完成一个小任务，却必须再走一套较重的登记流程。",
+      "status": "implemented",
+      "validation": [
+        "fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment"
+      ],
+      "change": "小测成绩可直接完成这一小步，照片与重登记不是必需；取消80分默认值。"
+    },
+    {
+      "id": "F29",
+      "title": "纸书学习和切屏使用资料时，专注计时会直接停掉。",
+      "status": "implemented",
+      "validation": [
+        "paperTimerContinuesWhenTheActivityStops"
+      ],
+      "change": "前台纸书计时服务支持退到后台和锁屏，通知栏可暂停。"
+    },
+    {
+      "id": "F30",
+      "title": "首页第一屏看不到第一件要做的事，功能展示盖过学习。",
+      "status": "implemented",
+      "validation": [
+        "bookBlockNetworkExercisesAndRealTimetableRemainUsable"
+      ],
+      "change": "首页优先展示下一项任务，统计和课表折叠，文案可直接切换。"
+    },
+    {
+      "id": "F31",
+      "title": "过了午夜，日期选择和后台改动未必及时反映到当前页面。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "日期时钟跟随午夜切换，订阅学习数据变动同步后台处理。"
+    },
+    {
+      "id": "F32",
+      "title": "两套增长规则并排存在，用户不知道哪个设置有效。",
+      "status": "implemented",
+      "validation": [
+        "onboardingTimerNavigationAndTheme"
+      ],
+      "change": "小步模式启用时隐藏不生效的常规增长设置。"
+    },
+    {
+      "id": "F33",
+      "title": "“12周内容”仍在展示旧120分钟和预备知识路线。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "学习路线展示实际当日计划和学期转换，不再展示旧120分钟模板。"
+    },
+    {
+      "id": "F34",
+      "title": "设为休息日或改学习窗口，已有受保护时段可以继续留在里面。",
+      "status": "implemented",
+      "validation": [
+        "restDayRejectsProtectedAssignments"
+      ],
+      "change": "新休息日或窗口与受保护任务冲突时拒绝保存并说明。"
+    },
+    {
+      "id": "F35",
+      "title": "自动顺延被伪装成“手动调整”，反过来阻挡大学加课。",
+      "status": "implemented",
+      "validation": [
+        "automaticContinuationDoesNotBlockANewCourse"
+      ],
+      "change": "续学使用系统身份和普通自动时段，课程变化可重排，已归档旧时段不阻挡新课。"
+    },
+    {
+      "id": "F36",
+      "title": "学期起点写着“周一”，保存接口却接受周二。",
+      "status": "implemented",
+      "validation": [
+        "semesterMustStartOnMonday"
+      ],
+      "change": "保存资料与导入课表都校验学期第1周必须是周一。"
+    },
+    {
+      "id": "F37",
+      "title": "自定义知识点也有“做5道题”按钮，但实际上可能没有题。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "自定义无题库节点不显示空的五题跳转，详情说明采用材料练习。"
+    },
+    {
+      "id": "F38",
+      "title": "考试记录只能记“今天”，填错后也没有编辑或删除入口。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "考试记录支持实际日期、编辑和确认删除。"
+    },
+    {
+      "id": "F39",
+      "title": "导给Codex的进度，漏掉了正在使用的小步计划配置。",
+      "status": "implemented",
+      "validation": [
+        "collaborationExportKeepsProgramBookmarksAndRollover"
+      ],
+      "change": "进度JSON保留小步配置、书签、顺延与作答记录，剥离可撤销副本正文。"
+    },
+    {
+      "id": "F40",
+      "title": "“完整备份”没有包含通知偏好和不重复文案历史。",
+      "status": "implemented",
+      "validation": [
+        "fullBackupRestoresPreferencesAndSeenQuotesAndBoundsSafetyCopies"
+      ],
+      "change": "完整备份纳入通知主题偏好及已读文案集合，兼容无偏好的旧备份。"
+    },
+    {
+      "id": "F41",
+      "title": "可以导出超过恢复上限的备份，真正需要恢复时才被拒绝。",
+      "status": "implemented",
+      "validation": [
+        "exportRejectsFilesThatTheRestoreLimitWouldReject"
+      ],
+      "change": "导出前和写入时执行与恢复对称的条目、总量与数量上限。"
+    },
+    {
+      "id": "F42",
+      "title": "多次恢复会持续占空间，没有清理闭环。",
+      "status": "implemented",
+      "validation": [
+        "fullBackupRestoresPreferencesAndSeenQuotesAndBoundsSafetyCopies"
+      ],
+      "change": "成功恢复后清理孤立附件，恢复前安全副本保留最新3份。"
+    },
+    {
+      "id": "F43",
+      "title": "小测没提交就离开任务，草稿不是真正持久保存。",
+      "status": "implemented",
+      "validation": [
+        "quizDraftSurvivesLeavingTheTaskAndRecreatingTheActivity"
+      ],
+      "change": "草稿持久保存题目快照、选项、独立程度与当前页，重建页面仍可继续。"
+    },
+    {
+      "id": "F44",
+      "title": "欠任务结算固定午夜，通知与顺延也缺少独立控制。",
+      "status": "implemented",
+      "validation": [
+        "notificationsCanRunWithoutRescheduling"
+      ],
+      "change": "通知和顺延各自控制，可仅通知；可配置00:00–07:00日结。"
+    },
+    {
+      "id": "F45",
+      "title": "应用新计划前，显示的“将替换几项”也可能不准确。",
+      "status": "implemented",
+      "validation": [
+        "importDeletesExactlyThePreviewedCustomRows"
+      ],
+      "change": "预览替换数量使用实际将删除的ID清单。"
+    },
+    {
+      "id": "F46",
+      "title": "五分钟任务已上线，编辑器还写“15–60分钟”。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "任务编辑时长提示改为5–60分钟。"
+    },
+    {
+      "id": "F47",
+      "title": "可编辑的标题、备注和来源，竟然承担系统标识功能。",
+      "status": "implemented",
+      "validation": [
+        "taskIdentityComesFromStoredMetadata"
+      ],
+      "change": "任务来源、父任务、小步序号、确认清单、书签等使用结构化记录，旧数据只迁移一次。"
+    },
+    {
+      "id": "F48",
+      "title": "输入错误没有指出哪里错，可能直接弹英文异常。",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "统一将日期、数字、JSON和读写失败转换为中文提示。"
+    },
+    {
+      "id": "F49",
+      "title": "额外预习未来任务，低分却会扣住今天的增长资格。",
+      "status": "implemented",
+      "validation": [
+        "futureExtraQuizDoesNotChangeTodaysGrowth"
+      ],
+      "change": "增长只统计已确认任务及对应原日小测，额外预习不混入。"
+    },
+    {
+      "id": "F50",
+      "title": "计网资料虽内置59个点，其中两个没有正常任务入口能打开。",
+      "status": "implemented",
+      "validation": [
+        "localMaterialLibraryIncludesVerifiedPageReferencesAndRealExercises"
+      ],
+      "change": "补齐1.2、1.5映射，并提供全部59点目录入口。"
+    },
+    {
+      "id": "R01",
+      "status": "implemented",
+      "validation": [
+        "midnightSplitsOneSessionWithoutRewritingThePreviousDay"
+      ],
+      "change": "累计计时按实际日期拆分成稳定分段ID，跨午夜不覆盖昨日时长。"
+    },
+    {
+      "id": "R02",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "任务状态修改在Room事务内重新读取；服务命令和草稿写入串行处理。"
+    },
+    {
+      "id": "R03",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "课表图片导入先读尺寸并采样到2400像素，图片预览在后台采样解码。"
+    },
+    {
+      "id": "R04",
+      "status": "implemented",
+      "validation": [
+        "源码走查；编译与Lint；未单独做故障注入或时间推进测试"
+      ],
+      "change": "读取和切换文案捕获保存/读取失败，显示可重试消息。"
+    }
+  ],
+  "release": "1.6.0",
+  "validation_note": "方法名对应自动回归证据；未标方法名的项目仅声明源码走查，不宣称独立运行验证。覆盖安装另有真实1.5.0→1.6.0双阶段验证。",
+  "additional_fixes": [
+    {
+      "title": "手机管控窗口切换保护",
+      "change": "允许应用启动期间短暂等待新窗口就绪；同一次窗口事件只成功拦截一次，避免第二次延迟检查打断系统设置或桌面。",
+      "validation": [
+        "physicalTouchesInterceptAndThreeTimedExitRounds",
+        "强制结束系统设置进程后的冷启动重测"
+      ]
+    }
+  ],
+  "validation_summary": {
+    "unit": 55,
+    "android": 46,
+    "upgradeStages": 2
+  },
+  "artifact_sha256": "b660b19c1f30eec2c3db0660fd9c11550b991e50abc1d5ac7d7e147313b3990e",
+  "validation_directory": "dist/validation/1.6.0"
+}

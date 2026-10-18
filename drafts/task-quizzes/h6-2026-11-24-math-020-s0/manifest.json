@@ -1,0 +1,116 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-020#0",
+  "assessmentId": "assess-h6-2026-11-24-math-020-s0-v1",
+  "nodeId": "math-020",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第5讲「凹凸、拐点与渐近线」中「二阶导数符号与图像信息」小节，题稿只测 f″ 符号与凹凸、切线位置、拐点判定（零点+变号），不测渐近线、函数作图与曲率（同节其余内容）。",
+  "scope": {
+    "fingerprint": "e91f41589e08",
+    "scopeVersion": "v1",
+    "taskDate": "2026-11-24",
+    "taskMinutes": 90,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》",
+    "volume": "高等数学分册",
+    "editionNote": "2026年12月初试适用版（2027考研）；封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "高等数学 · 一元函数微分学 → 第5讲 凹凸、拐点与渐近线",
+    "section": "第5讲「凹凸、拐点与渐近线」中「二阶导数符号与图像信息」的本小节讲解与例题",
+    "exercisesScope": "第5讲配套练习·本小节基础例题/配套习题，从第1题起只做12道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "由 f″ 的符号判断凹凸，并说出切线与曲线的上下位置" },
+    { "id": "G2", "text": "由 f″ 的零点与两侧符号求拐点横坐标" },
+    { "id": "G3", "text": "用 x⁴ 说明 f″(x₀)=0 不保证拐点" },
+    { "id": "G4", "text": "由 f″ 的分段符号读出凹凸区间与拐点" },
+    { "id": "G5", "text": "分清拐点判据中「f″(x₀)=0」的必要性与「变号」的充分性" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-11-24-math-020-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-24-math-020-s0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-24-math-020-s0-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-24-math-020-s0-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-24-math-020-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G5", "G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第5讲 → 「二阶导数符号与图像信息」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 3.13）：q2 对 y=x³−3x² 求 y″=6x−6，代 x=0、1、2、−1 得 −6、0、6、−12，并在 0.9 与 1.1 处得 −0.6 与 0.6，确认 x=1 两侧变号；q3 对 y=x⁴ 求 y″=12x²，在 −0.1、0、0.1 处均得 0.12、0、0.12，两侧同号；q1 以 y=x² 在 x=1 的切线 y=2x−1 验证曲线减切线为 (x−1)²≥0，即切线在曲线下方；q4 按分段符号直接读出凹凸区间。",
+    "result": "5 题答案与解析复核一致：q1→[0]、q2→[2]、q3→[1]、q4→[3]、q5→[0,2,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在「二阶导数符号与图像信息」范围内。",
+    "unverifiedFacts": [
+      "张宇分册第5讲本小节的页码与例题编号未核实，manifest 留空",
+      "「凹凸」名称在不同教材中可能互换，本稿按张宇分册「f″>0 为凹（下凸）」的约定出题，题干已注明",
+      "配套练习需做 12 道，具体题号以用户所购版本为准，未预写题号"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

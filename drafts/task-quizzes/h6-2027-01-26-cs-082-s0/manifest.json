@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-082#0",
+  "assessmentId": "assess-h6-2027-01-26-cs-082-s0-v1",
+  "nodeId": "cs-082",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「连续与链接存储」，题稿只测两种存储的地址计算方式、空间开销、按下标访问与插入删除的代价差异，不测单链表指针操作代码、循环链表与双向链表（后续小步内容）。",
+  "scope": {
+    "fingerprint": "bb8e0e6a9c00",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-26",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年数据结构考研复习指导》",
+    "volume": "数据结构",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "数据结构 → 顺序表与链表",
+    "section": "「顺序表与链表」中「连续与链接存储」的本小节讲解与例题",
+    "exercisesScope": "本小节基础例题或选择题，从第1题起只做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "说清顺序存储「逻辑相邻即物理相邻」与链式存储「结点用指针串联、位置任意」的区别" },
+    { "id": "G2", "text": "比较两种存储的空间开销，算出链表因指针域多占的字节数" },
+    { "id": "G3", "text": "比较按下标访问的代价：顺序表一次地址计算，链表需从头走 i−1 步" },
+    { "id": "G4", "text": "比较插入删除的代价：顺序表按位置移动元素，链表在持有前驱时只改指针" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-26-cs-082-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题均为空，前序任务未确认完成，无已学证据；本稿为预写稿，不能把预计完成的前序任务当作既成事实。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-26-cs-082-s0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-26-cs-082-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-26-cs-082-s0-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-26-cs-082-s0-q5",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3", "G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（数据结构 → 顺序表与链表 → 「连续与链接存储」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算：q2 用 Python 算 500×(4+8)=6000、500×4=2000、差值 4000，并核对三个干扰项来源（2000 只算顺序表、6000 只算链表、8000 把数据域也按 8 字节）；q3 算 100−30+1=71，核对 70 来自 100−30（漏算原位元素）、69 来自 100−30−1、30 直接取位置号；q1、q4 逐条核对连续存储的地址公式 L+(i−1)×c 与链式存储的逐结点定位，确认干扰项分别对应「存储方式判错」「特征对调」「链表可随机访问」三种误读；q5 按操作频率比较两种存储的代价，确认唯一成立的选择理由。",
+    "result": "5题答案与解析复核一致；q2 差值 4000 字节、q3 移动 71 个元素均经脚本复算；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「连续与链接存储」范围内",
+    "unverifiedFacts": [
+      "王道指南本小节的具体页码与课后例题题号未逐题核实，manifest 留空",
+      "「连续与链接存储」在纸书中的准确段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

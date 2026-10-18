@@ -1,0 +1,49 @@
+
+cn.yanxu.study.NavigationTest:.
+cn.yanxu.study.RepositoryIntegrationTest:.................
+cn.yanxu.study.RemediationDeviceTest:.....................
+cn.yanxu.study.ScheduleDeviceTest:.
+cn.yanxu.study.StudentVoiceDeviceTest:..
+cn.yanxu.study.StudyFlowDeviceTest:..
+cn.yanxu.study.SecondRemediationDeviceTest:.
+Error in sevenMinuteDebtWaitsForACompleteQuizBlockWithoutInflation(cn.yanxu.study.SecondRemediationDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at cn.yanxu.study.SecondRemediationDeviceTest$sevenMinuteDebtWaitsForACompleteQuizBlockWithoutInflation$1.invokeSuspend(SecondRemediationDeviceTest.kt:62)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.SecondRemediationDeviceTest.sevenMinuteDebtWaitsForACompleteQuizBlockWithoutInflation(SecondRemediationDeviceTest.kt:54)
+...............
+cn.yanxu.study.PhoneGuardDeviceTest:.
+cn.yanxu.study.TaskQuizDeviceTest:.
+
+Time: 107.499
+There was 1 failure:
+1) sevenMinuteDebtWaitsForACompleteQuizBlockWithoutInflation(cn.yanxu.study.SecondRemediationDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at cn.yanxu.study.SecondRemediationDeviceTest$sevenMinuteDebtWaitsForACompleteQuizBlockWithoutInflation$1.invokeSuspend(SecondRemediationDeviceTest.kt:62)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.SecondRemediationDeviceTest.sevenMinuteDebtWaitsForACompleteQuizBlockWithoutInflation(SecondRemediationDeviceTest.kt:54)
+
+FAILURES!!!
+Tests run: 63,  Failures: 1
+
+

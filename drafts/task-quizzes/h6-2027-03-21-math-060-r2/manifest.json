@@ -1,0 +1,140 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-060#r2",
+  "assessmentId": "assess-h6-2027-03-21-math-060-r2-v1",
+  "nodeId": "math-060",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划二轮预写稿。本小步回看「常用分布与函数分布」的适用条件与易混点，题稿测指数分布无记忆性、正态标准化、均匀区间概率、单调变换下的密度、五种分布参数对照；二项分布律与最可能值已由同节点 math-060#0 覆盖，本稿换素材不重复其数值。",
+  "scope": {
+    "fingerprint": "2ed18bb9b23b",
+    "scopeVersion": "v1",
+    "taskDate": "2027-03-21",
+    "taskMinutes": 90,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·概率论与数理统计分册》",
+    "volume": "概率论与数理统计",
+    "editionNote": "按用户所购分册目录定位，版本与适用考试年以用户确认记录为准",
+    "chapter": "概率论与数理统计 → 常用分布与函数分布",
+    "section": "「常用分布与函数分布」中五种常用分布与随机变量函数分布的本小节讲解与例题（二轮回看适用条件与易混点）",
+    "exercisesScope": "沿本小节做配套强化与综合练习，先遮住解答（不预写题号）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "记住泊松、指数、正态、均匀、二项的期望与方差及参数位置"
+    },
+    {
+      "id": "G2",
+      "text": "用生存函数推出指数分布的无记忆性"
+    },
+    {
+      "id": "G3",
+      "text": "把正态概率标准化为对称区间，用 2Φ(a)−1 计算"
+    },
+    {
+      "id": "G4",
+      "text": "用「区间长度 ÷ 支撑长度」计算均匀分布概率"
+    },
+    {
+      "id": "G5",
+      "text": "用反解、雅可比、范围换算三步求单调变换后的密度"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-03-21-math-060-r2-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，依赖任务 math-060#0 在档案中尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-03-21-math-060-r2-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-03-21-math-060-r2-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-03-21-math-060-r2-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G5"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2027-03-21-math-060-r2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 的二轮范围（常用分布与函数分布，回看适用条件与易混点）与节点目标自编；数值与设定均为自拟，未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 3.13 + fractions.Fraction）：q3 计算 (3−2)/(5−1)=1/4，并复算分母取 2 得 1/2、区间取 (2,5) 得 3/4、分母取 5 得 1/5；q4 由 f_X=1/2 与 dx/dy=1/(2√y) 得 f_Y=1/(4√y)，并用 ∫_0^4 1/(4√y)dy=1 验证归一；q2 由 σ=3 得 P(|Z|<1)=2Φ(1)−1，并检查另外三项分别给出 Φ(1)、大于 1、负数；q5 用正态峰值 1/(√(2π)σ) 随 σ 递减否证「越尖峭」。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题；单选正确项下标 0、1、3、0 覆盖 3 个位置；q3 的四个选项分别对应四种端点取法，比值互不相等。",
+    "unverifiedFacts": [
+      "张宇分册中「常用分布与函数分布」小节的准确页码与例题编号未核实，manifest 留空",
+      "该小节对「随机变量函数的分布」是否含非单调情形，以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

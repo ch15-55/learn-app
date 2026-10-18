@@ -1,0 +1,137 @@
+package cn.yanxu.study.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import cn.yanxu.study.data.*
+import cn.yanxu.study.engine.Encouragement
+
+@Composable fun TaskQuizPanel(vm:StudyViewModel,s:StudySnapshot,task:LearningTask,initialOpen:Boolean=false,onLeave:()->Unit={},onUseScore:(Int,Int)->Unit) {
+    val draft=s.record<QuizDraft>("quiz-draft:${task.id}") ?: QuizDraft()
+    val paper=taskQuiz(s,task)
+    val draftMatches=draft.active && draft.questions.size==5 && paper.questions.size==5 && draft.questions.map{it.id}==paper.questions.map{it.id}
+    val bank=if(draftMatches)draft.questions else paper.questions
+    if(bank.size!=5){
+        Text(paper.message.ifBlank{"这道任务还没有定制小测"})
+        if(draft.active && paper.questions.isEmpty())Text("之前留下的答题草稿不会当作这道任务的定制小测。",style=MaterialTheme.typography.bodySmall)
+        return
+    }
+    val attempt=s.attempts.filter{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")}.maxByOrNull{vm.repo.quizResult(it)?.submittedAt ?: 0}
+    val saved=remember(attempt?.comment){vm.repo.quizResult(attempt)}
+    var open by rememberSaveable(task.id){mutableStateOf(initialOpen)}
+    var reviewing by rememberSaveable(task.id,saved?.submittedAt){mutableStateOf(saved!=null && !draft.active)}
+    var selections by rememberSaveable(task.id,saved?.submittedAt){mutableStateOf(if(draft.active)draft.selections else saved?.selections?.map{items->items.fold(0){mask,i->mask or (1 shl i)}} ?: draft.selections)}
+    var independence by rememberSaveable(task.id,saved?.submittedAt){mutableIntStateOf(if(draft.active)draft.independence else saved?.independence ?: draft.independence)}
+    var page by rememberSaveable(task.id){mutableIntStateOf(draft.page.coerceIn(0,4))}
+    val busy by vm.busy.collectAsState()
+    LaunchedEffect(selections,independence,page,reviewing){if(!reviewing && selections.any{it!=0})vm.saveQuizDraft(task.id,QuizDraft(selections,independence,page,true,bank))}
+    SurfaceCard {
+        Text("知识点小测 · 5 题",style=MaterialTheme.typography.titleMedium)
+        Text(s.nodes.firstOrNull{it.id==task.nodeId}?.title ?: "本任务知识点",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(saved?.let{"最近一次：${it.correctCount} / 5 · ${it.accuracy}%"} ?: "这五题固定考查本任务。重做仍是同一份，记为复测。",style=MaterialTheme.typography.bodyMedium)
+        Text("小测计入本任务时间，先独立尝试。测验成绩与知识掌握分别记录。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        if(task.nodeId=="english-129")Text("这张五题绑定在本任务上，不是黄皮书原题，也不会在词表凑满后悄悄换成另一套。",style=MaterialTheme.typography.bodySmall)
+        else if(s.nodes.firstOrNull{it.id==task.nodeId}?.subjectId=="english")Text("阅读题是自编能力补测。没有授权的原题不会被编造成黄皮书真题。",style=MaterialTheme.typography.bodySmall)
+        if(task.nodeId=="politics-150")Text("本组检测时政材料核验方法；考试年度热点待当年权威材料公布后更新。",style=MaterialTheme.typography.bodySmall)
+        FilledTonalButton({open=true},Modifier.fillMaxWidth()){Text(if(saved!=null && reviewing)"查看测验结果" else if(selections.any{it!=0})"继续答题" else "开始 5 题小测")}
+    }
+    if(!open)return
+    fun dismissQuiz(){open=false;if(initialOpen)onLeave()}
+    val questions=if(reviewing && saved!=null)saved.questions else bank
+    val question=questions[page]
+    val scroll=rememberLazyListState()
+    LaunchedEffect(page,reviewing){scroll.scrollToItem(0)}
+    Dialog({dismissQuiz()},properties=DialogProperties(usePlatformDefaultWidth=false)) {
+        Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                Row(Modifier.fillMaxWidth().padding(16.dp,8.dp),verticalAlignment=Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("知识点小测",style=MaterialTheme.typography.titleLarge)
+                        Text("${s.nodes.firstOrNull{it.id==task.nodeId}?.title ?: ""} · ${page+1} / 5",style=MaterialTheme.typography.bodySmall)
+                    }
+                    IconButton({dismissQuiz()}){Icon(Icons.Outlined.Close,"关闭测验")}
+                }
+                LinearProgressIndicator(progress={(page+1)/5f},modifier=Modifier.fillMaxWidth(),drawStopIndicator={})
+                LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=scroll,contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
+                    if(reviewing && saved!=null)item { SurfaceCard {
+                        Text("答对 ${saved.correctCount} / 5 · ${saved.accuracy}%",style=MaterialTheme.typography.headlineSmall)
+                        MotivationPanel(vm)
+                        Text("每次作答单独保存。重做不换题，也不算一次新的首测。多选题全部选对才得分。",style=MaterialTheme.typography.bodySmall)
+                        FilledTonalButton({onUseScore(saved.accuracy,saved.independence);open=false},Modifier.fillMaxWidth()){Text("用于本次自评")}
+                        TextButton({reviewing=false;selections=List(5){0};independence=-1;page=0}){Text("重新独立作答")}
+                    } }
+                    item {
+                        Text(if(question.multiple)"多选 · 请选择所有正确选项" else "单选 · 请选择一个答案",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.height(8.dp))
+                        Text(question.prompt,style=MaterialTheme.typography.titleLarge)
+                    }
+                    item {
+                        Column(Modifier.selectableGroup(),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                            question.options.forEachIndexed { i,option->
+                                val selected=selections[page] and (1 shl i)!=0
+                                val color=when {
+                                    reviewing && i in question.answers->MaterialTheme.colorScheme.primaryContainer
+                                    reviewing && selected->MaterialTheme.colorScheme.errorContainer
+                                    selected->MaterialTheme.colorScheme.secondaryContainer
+                                    else->MaterialTheme.colorScheme.surfaceContainerLow
+                                }
+                                val change={
+                                    selections=selections.toMutableList().also{it[page]=if(question.multiple)it[page] xor (1 shl i) else 1 shl i}
+                                }
+                                val action=if(question.multiple)Modifier.toggleable(selected,enabled=!reviewing,role=Role.Checkbox,onValueChange={change()}) else Modifier.selectable(selected,enabled=!reviewing,role=Role.RadioButton,onClick=change)
+                                Surface(color=color,shape=RoundedCornerShape(18.dp)) {
+                                    Row(Modifier.fillMaxWidth().then(action).padding(16.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                                        if(question.multiple)Checkbox(selected,null) else RadioButton(selected,null)
+                                        Column(Modifier.weight(1f)) {
+                                            Text("${'A'+i}. $option",style=MaterialTheme.typography.bodyMedium)
+                                            if(reviewing && i in question.answers)Text("正确选项",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
+                                            else if(reviewing && selected)Text("本次误选",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.error)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if(reviewing)item { SurfaceCard {
+                        Text(if(question.correct(selections[page].let{mask->(0..3).filter{mask and (1 shl it)!=0}.toSet()}))"本题答对了" else "把这一处再弄清楚",style=MaterialTheme.typography.titleMedium)
+                        Text("正确答案："+question.answers.joinToString("、"){('A'+it).toString()},color=MaterialTheme.colorScheme.primary)
+                        Text(question.explanation,style=MaterialTheme.typography.bodyMedium)
+                    } }
+                    if(!reviewing && page==4)item {
+                        Choice("这次是怎样完成的？",listOf("独立完成，未参考答案","借助了提示或资料"),independence,{independence=it})
+                        Text("多选题少选、错选均不得分；成绩不自动改成已掌握。",style=MaterialTheme.typography.bodySmall)
+                    }
+                }
+                Surface(color=MaterialTheme.colorScheme.surfaceContainerLow) {
+                    Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                            if(page>0)OutlinedButton({page--},Modifier.weight(1f)){Text("上一题")}
+                            if(page<4)Button({page++},Modifier.weight(1f),enabled=reviewing || selections[page]!=0){Text("下一题")}
+                            else if(reviewing && saved!=null)Button({dismissQuiz()},Modifier.weight(1f)){Text("完成查看")}
+                            else Button({vm.act("测验已保存，先看懂错因，再继续前进"){
+                                vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence)
+                            }},Modifier.weight(1f),enabled=!busy && independence>=0 && selections.all{it!=0}){Text("提交测验")}
+                        }
+                        if(!reviewing)Text("共 5 题 · 已答 ${selections.count{it!=0}} 题 · 关闭后可继续",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}
+

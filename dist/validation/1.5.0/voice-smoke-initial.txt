@@ -1,0 +1,64 @@
+
+cn.yanxu.study.NavigationTest:
+Error in onboardingTimerNavigationAndTheme(cn.yanxu.study.NavigationTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme(NavigationTest.kt:39)
+
+cn.yanxu.study.RepositoryIntegrationTest:
+Error in rolloverRespectsRestAndManualCollisionsAndKeepsPendingTasks(cn.yanxu.study.RepositoryIntegrationTest):
+java.lang.AssertionError: expected:<2> but was:<32>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at cn.yanxu.study.RepositoryIntegrationTest$rolloverRespectsRestAndManualCollisionsAndKeepsPendingTasks$1.invokeSuspend(RepositoryIntegrationTest.kt:177)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.RepositoryIntegrationTest.rolloverRespectsRestAndManualCollisionsAndKeepsPendingTasks(RepositoryIntegrationTest.kt:171)
+................
+cn.yanxu.study.StudentVoiceDeviceTest:
+Error in tapChangesBothVoicesAndNotificationOpensTheRoastScreen(cn.yanxu.study.StudentVoiceDeviceTest):
+java.util.NoSuchElementException: Array contains no element matching the predicate.
+	at cn.yanxu.study.StudentVoiceDeviceTest.tapChangesBothVoicesAndNotificationOpensTheRoastScreen(StudentVoiceDeviceTest.kt:94)
+.
+cn.yanxu.study.TaskQuizDeviceTest:.
+
+Time: 23.675
+There were 3 failures:
+1) onboardingTimerNavigationAndTheme(cn.yanxu.study.NavigationTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme(NavigationTest.kt:39)
+2) rolloverRespectsRestAndManualCollisionsAndKeepsPendingTasks(cn.yanxu.study.RepositoryIntegrationTest)
+java.lang.AssertionError: expected:<2> but was:<32>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at cn.yanxu.study.RepositoryIntegrationTest$rolloverRespectsRestAndManualCollisionsAndKeepsPendingTasks$1.invokeSuspend(RepositoryIntegrationTest.kt:177)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.RepositoryIntegrationTest.rolloverRespectsRestAndManualCollisionsAndKeepsPendingTasks(RepositoryIntegrationTest.kt:171)
+3) tapChangesBothVoicesAndNotificationOpensTheRoastScreen(cn.yanxu.study.StudentVoiceDeviceTest)
+java.util.NoSuchElementException: Array contains no element matching the predicate.
+	at cn.yanxu.study.StudentVoiceDeviceTest.tapChangesBothVoicesAndNotificationOpensTheRoastScreen(StudentVoiceDeviceTest.kt:94)
+
+FAILURES!!!
+Tests run: 21,  Failures: 3
+
+

@@ -1,0 +1,1442 @@
+{
+ "batchId": "batch-33",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2027-01-13",
+  "2027-03-24"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:cpp#keep#2027-W2",
+   "date": "2027-01-13",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W2\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W2",
+   "safeDir": "h6-2027-01-13-cpp-keep-w2",
+   "assessmentId": "assess-h6-2027-01-13-cpp-keep-w2-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-01-13-cpp-keep-w2-q1",
+    "h6-2027-01-13-cpp-keep-w2-q2",
+    "h6-2027-01-13-cpp-keep-w2-q3",
+    "h6-2027-01-13-cpp-keep-w2-q4",
+    "h6-2027-01-13-cpp-keep-w2-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "f46e4d0bb5aa",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W3",
+   "date": "2027-01-19",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W3\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W3",
+   "safeDir": "h6-2027-01-19-cpp-keep-w3",
+   "assessmentId": "assess-h6-2027-01-19-cpp-keep-w3-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-01-19-cpp-keep-w3-q1",
+    "h6-2027-01-19-cpp-keep-w3-q2",
+    "h6-2027-01-19-cpp-keep-w3-q3",
+    "h6-2027-01-19-cpp-keep-w3-q4",
+    "h6-2027-01-19-cpp-keep-w3-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "c24cee80a869",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W4",
+   "date": "2027-01-25",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W4\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W4",
+   "safeDir": "h6-2027-01-25-cpp-keep-w4",
+   "assessmentId": "assess-h6-2027-01-25-cpp-keep-w4-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-01-25-cpp-keep-w4-q1",
+    "h6-2027-01-25-cpp-keep-w4-q2",
+    "h6-2027-01-25-cpp-keep-w4-q3",
+    "h6-2027-01-25-cpp-keep-w4-q4",
+    "h6-2027-01-25-cpp-keep-w4-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "0a25fd2e52cc",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W5",
+   "date": "2027-02-03",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W5\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W5",
+   "safeDir": "h6-2027-02-03-cpp-keep-w5",
+   "assessmentId": "assess-h6-2027-02-03-cpp-keep-w5-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-03-cpp-keep-w5-q1",
+    "h6-2027-02-03-cpp-keep-w5-q2",
+    "h6-2027-02-03-cpp-keep-w5-q3",
+    "h6-2027-02-03-cpp-keep-w5-q4",
+    "h6-2027-02-03-cpp-keep-w5-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "4d760b8fae33",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W6",
+   "date": "2027-02-09",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W6\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W6",
+   "safeDir": "h6-2027-02-09-cpp-keep-w6",
+   "assessmentId": "assess-h6-2027-02-09-cpp-keep-w6-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-09-cpp-keep-w6-q1",
+    "h6-2027-02-09-cpp-keep-w6-q2",
+    "h6-2027-02-09-cpp-keep-w6-q3",
+    "h6-2027-02-09-cpp-keep-w6-q4",
+    "h6-2027-02-09-cpp-keep-w6-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "cfe4069826f2",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W7",
+   "date": "2027-02-18",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W7\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W7",
+   "safeDir": "h6-2027-02-18-cpp-keep-w7",
+   "assessmentId": "assess-h6-2027-02-18-cpp-keep-w7-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-18-cpp-keep-w7-q1",
+    "h6-2027-02-18-cpp-keep-w7-q2",
+    "h6-2027-02-18-cpp-keep-w7-q3",
+    "h6-2027-02-18-cpp-keep-w7-q4",
+    "h6-2027-02-18-cpp-keep-w7-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "ce5fbef7cef7",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W8",
+   "date": "2027-02-22",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W8\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W8",
+   "safeDir": "h6-2027-02-22-cpp-keep-w8",
+   "assessmentId": "assess-h6-2027-02-22-cpp-keep-w8-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-02-22-cpp-keep-w8-q1",
+    "h6-2027-02-22-cpp-keep-w8-q2",
+    "h6-2027-02-22-cpp-keep-w8-q3",
+    "h6-2027-02-22-cpp-keep-w8-q4",
+    "h6-2027-02-22-cpp-keep-w8-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "ed7f6e00c785",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W9",
+   "date": "2027-03-04",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W9\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W9",
+   "safeDir": "h6-2027-03-04-cpp-keep-w9",
+   "assessmentId": "assess-h6-2027-03-04-cpp-keep-w9-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-03-04-cpp-keep-w9-q1",
+    "h6-2027-03-04-cpp-keep-w9-q2",
+    "h6-2027-03-04-cpp-keep-w9-q3",
+    "h6-2027-03-04-cpp-keep-w9-q4",
+    "h6-2027-03-04-cpp-keep-w9-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "c12c1f9897c1",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W11",
+   "date": "2027-03-18",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W11\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W11",
+   "safeDir": "h6-2027-03-18-cpp-keep-w11",
+   "assessmentId": "assess-h6-2027-03-18-cpp-keep-w11-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-03-18-cpp-keep-w11-q1",
+    "h6-2027-03-18-cpp-keep-w11-q2",
+    "h6-2027-03-18-cpp-keep-w11-q3",
+    "h6-2027-03-18-cpp-keep-w11-q4",
+    "h6-2027-03-18-cpp-keep-w11-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "a91635ddd1d2",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W12",
+     "date": "2027-03-24",
+     "safeDir": "h6-2027-03-24-cpp-keep-w12"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cpp#keep#2027-W12",
+   "date": "2027-03-24",
+   "nodeId": "cpp-067",
+   "nodeTitle": "编译运行与输入输出",
+   "subjectId": "cpp",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · C++",
+   "customSource": "书籍：cppreference 中文文档及自选 C++ 入门教材对应主题\n小步序号：1\n章节：C++\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：cpp#keep#2027-W12\n学习线：cpp\n小节：C++\n范围：C++\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:cpp#keep#2027-W12",
+   "safeDir": "h6-2027-03-24-cpp-keep-w12",
+   "assessmentId": "assess-h6-2027-03-24-cpp-keep-w12-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-03-24-cpp-keep-w12-q1",
+    "h6-2027-03-24-cpp-keep-w12-q2",
+    "h6-2027-03-24-cpp-keep-w12-q3",
+    "h6-2027-03-24-cpp-keep-w12-q4",
+    "h6-2027-03-24-cpp-keep-w12-q5"
+   ],
+   "node": {
+    "chapter": "C++ 基础与独立编程",
+    "objective": "源文件到可执行程序、编译错误与运行错误",
+    "exercises": "独立编写读入两个整数并输出和的程序；保存代码与编译结果",
+    "pitfalls": "易误判：C++源文件改扩展名为exe就完成编译。核对：C++源文件通常需经过编译、链接生成可执行程序。",
+    "resource": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "verified": false
+   },
+   "fingerprint": "7fd89b112bf6",
+   "siblings": [
+    {
+     "taskId": "h6:cpp-067#r2",
+     "date": "2026-12-10",
+     "safeDir": "h6-2026-12-10-cpp-067-r2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2026-W53",
+     "date": "2026-12-31",
+     "safeDir": "h6-2026-12-31-cpp-keep-w53"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W1",
+     "date": "2027-01-07",
+     "safeDir": "h6-2027-01-07-cpp-keep-w1"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W2",
+     "date": "2027-01-13",
+     "safeDir": "h6-2027-01-13-cpp-keep-w2"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W3",
+     "date": "2027-01-19",
+     "safeDir": "h6-2027-01-19-cpp-keep-w3"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W4",
+     "date": "2027-01-25",
+     "safeDir": "h6-2027-01-25-cpp-keep-w4"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W5",
+     "date": "2027-02-03",
+     "safeDir": "h6-2027-02-03-cpp-keep-w5"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W6",
+     "date": "2027-02-09",
+     "safeDir": "h6-2027-02-09-cpp-keep-w6"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W7",
+     "date": "2027-02-18",
+     "safeDir": "h6-2027-02-18-cpp-keep-w7"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W8",
+     "date": "2027-02-22",
+     "safeDir": "h6-2027-02-22-cpp-keep-w8"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W9",
+     "date": "2027-03-04",
+     "safeDir": "h6-2027-03-04-cpp-keep-w9"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W11",
+     "date": "2027-03-18",
+     "safeDir": "h6-2027-03-18-cpp-keep-w11"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W14",
+     "date": "2027-04-10",
+     "safeDir": "h6-2027-04-10-cpp-keep-w14"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W15",
+     "date": "2027-04-13",
+     "safeDir": "h6-2027-04-13-cpp-keep-w15"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W16",
+     "date": "2027-04-22",
+     "safeDir": "h6-2027-04-22-cpp-keep-w16"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W18",
+     "date": "2027-05-03",
+     "safeDir": "h6-2027-05-03-cpp-keep-w18"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W19",
+     "date": "2027-05-12",
+     "safeDir": "h6-2027-05-12-cpp-keep-w19"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W20",
+     "date": "2027-05-19",
+     "safeDir": "h6-2027-05-19-cpp-keep-w20"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W21",
+     "date": "2027-05-28",
+     "safeDir": "h6-2027-05-28-cpp-keep-w21"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W22",
+     "date": "2027-06-04",
+     "safeDir": "h6-2027-06-04-cpp-keep-w22"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W23",
+     "date": "2027-06-13",
+     "safeDir": "h6-2027-06-13-cpp-keep-w23"
+    },
+    {
+     "taskId": "h6:cpp#keep#2027-W26",
+     "date": "2027-07-04",
+     "safeDir": "h6-2027-07-04-cpp-keep-w26"
+    }
+   ]
+  }
+ ]
+}

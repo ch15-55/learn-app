@@ -1,0 +1,519 @@
+package cn.yanxu.study.engine
+
+import cn.yanxu.study.data.*
+import cn.yanxu.study.ui.RouteIds
+import com.google.gson.Gson
+import com.google.gson.JsonParser
+import java.io.File
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+import org.junit.Assert.*
+import org.junit.Test
+
+class FoundationHorizonTest {
+    private val day = LocalDate.of(2026, 10, 18)
+    private val gson = Gson()
+
+    private fun node(id: String, subject: String, parent: String, title: String, order: Int, prereq: String = "") =
+        SyllabusNode(id, subject, parent, title, title, prereq, "理解${title}的适用条件", "配套基础练习", 4, "待核实教材", "", order)
+
+    private fun windows(rest: Set<Int> = emptySet()) = (1..7).map { d ->
+        if (d in rest) StudyAvailability("rest-$d", d, 0, 1440, true)
+        else StudyAvailability("win-$d", d, 8 * 60, 22 * 60)
+    }
+
+    private fun snap(
+        nodes: List<SyllabusNode>,
+        minutes: Int = 25,
+        tasks: List<LearningTask> = emptyList(),
+        assignments: List<TaskAssignment> = emptyList(),
+        versions: List<StudyPlanVersion> = emptyList(),
+        courses: List<CourseSchedule> = emptyList(),
+        subjects: List<Subject> = emptyList(),
+        politics: String = "2027-07-01",
+        exam: String = "2027-12-25",
+        semester: String = "2026-09-07",
+        availability: List<StudyAvailability> = windows(),
+        mastery: List<MasteryRecord> = emptyList(),
+        attempts: List<PracticeAttempt> = emptyList()
+    ) = StudySnapshot(
+        profiles = listOf(UserProfile(startDate = day.toString(), dailyMinutes = minutes, onboarded = true, semesterStart = semester, politicsStart = politics)),
+        goals = listOf(ExamGoal(examDate = exam, provisional = true)),
+        nodes = nodes, tasks = tasks, assignments = assignments, versions = versions, courses = courses, subjects = subjects,
+        availability = availability, mastery = mastery, attempts = attempts
+    )
+
+    private fun pure(s: StudySnapshot): FoundationProjection {
+        val mastery = s.mastery; val versions = s.versions; val tasks = s.tasks; val attempts = s.attempts
+        val projected = FoundationHorizon.project(s, day)
+        assertSame(mastery, s.mastery); assertSame(versions, s.versions); assertSame(tasks, s.tasks); assertSame(attempts, s.attempts)
+        projected.tasks.forEach {
+            assertFalse(it.id.contains(it.date))
+            assertFalse(it.customSource.contains(it.date))
+            assertTrue(it.note.isBlank())
+            assertEquals(it.id, projected.assignments.first { a -> a.taskId == it.id }.id)
+        }
+        val keys = projected.tasks.map { Triple(it.date, it.nodeId, it.kind) }
+        assertEquals(keys.size, keys.distinct().size)
+        assertEquals(projected.tasks.size, projected.tasks.map { it.id }.distinct().size)
+        projected.assignments.groupBy { it.date }.values.forEach { slots ->
+            slots.sortedBy { it.startMinute }.zipWithNext().forEach { assertTrue(it.second.startMinute >= it.first.endMinute) }
+        }
+        projected.tasks.groupBy { it.date }.forEach { (date, rows) ->
+            val kept = s.tasks.filter { it.date == date && it.status != "已延期" && !FoundationHorizon.replaces(s, it, day) }
+            assertTrue(rows.sumOf { it.minutes } + kept.sumOf { it.minutes } <= Planner.suggestedMinutes(s, LocalDate.parse(date)))
+        }
+        return projected
+    }
+
+    @Test fun workBeyond84DaysIsNotTruncated() {
+        val nodes = (1..100).map { node("m-$it", "math", "custom:math", "高数单元$it", it) }
+        val s = snap(nodes, politics = "2099-01-01")
+        val p = pure(s)
+        assertTrue(p.summary.blockers.joinToString(), p.summary.complete)
+        val span = ChronoUnit.DAYS.between(day, LocalDate.parse(p.summary.foundationEnd)) + 1
+        assertTrue("跨度 $span", span > 84)
+        val ids = (1..100).map { "m-$it#0" }.toSet()
+        assertEquals(ids, p.tasks.filter { it.kind == "基础" }.map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet())
+    }
+
+    @Test fun coRound2RunsWhileNetStaysOnFoundation() {
+        val nodes = listOf(node("co-1", "cs", "custom:co", "计组概述", 1)) +
+            (1..3).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
+        val p = pure(snap(nodes, minutes = 120, politics = "2099-01-01"))
+        val coBase = p.tasks.filter { it.nodeId == "co-1" && it.kind == "基础" }
+        val coRound = p.tasks.filter { it.nodeId == "co-1" && it.kind == "二轮" }
+        val net = p.tasks.filter { it.nodeId.startsWith("net-") && it.kind == "基础" }
+        assertEquals(1, coBase.size)
+        assertEquals(3, net.size)
+        assertTrue(coRound.isNotEmpty())
+        assertTrue(coRound.all { it.date > coBase.single().date })
+        assertTrue(net.maxOf { it.date } >= coRound.minOf { it.date })
+        coRound.forEach {
+            assertTrue(it.customSource.contains("预计进入二轮"))
+            assertTrue(it.customSource.contains("不预写会错的题号"))
+        }
+        assertEquals(1, p.summary.tracks.first { it.id == "co" }.actualRound)
+        assertTrue(FoundationHorizon.parentProgress(p.summary, "408").let { it.first < it.second })
+    }
+
+    @Test fun calculusRound2DoesNotFinishMathParent() {
+        val semester = day.minusWeeks(19).toString()
+        val nodes = listOf(node("calc-1", "math", "custom:math", "极限", 1)) +
+            (1..4).map { node("lin-$it", "math", "custom:linear", "行列式$it", 10 + it) }
+        val p = pure(snap(nodes, minutes = 90, semester = semester, politics = "2099-01-01"))
+        val gate = LocalDate.parse(semester).plusWeeks(20)
+        val round = p.tasks.filter { it.nodeId == "calc-1" && it.kind == "二轮" }
+        val linear = p.tasks.filter { it.nodeId.startsWith("lin-") && it.kind == "基础" }
+        assertTrue(round.isNotEmpty())
+        assertEquals(4, linear.size)
+        assertTrue(round.any { LocalDate.parse(it.date).isBefore(gate) })
+        assertTrue(linear.all { !LocalDate.parse(it.date).isBefore(gate) })
+        assertEquals(1, p.summary.tracks.first { it.id == "math" }.actualRound)
+        assertEquals(0, p.summary.tracks.first { it.id == "linear" }.realDone)
+        assertTrue(FoundationHorizon.parentProgress(p.summary, "数学").let { it.first < it.second })
+    }
+
+    @Test fun tracksCutOverIndependentlyAndTIsTheLatest() {
+        val nodes = listOf(
+            node("m-1", "math", "custom:math", "极限", 1),
+            node("co-1", "cs", "custom:co", "计组", 2), node("co-2", "cs", "custom:co", "存储器", 3),
+            node("cpp-1", "cpp", "cpp", "语法", 4), node("cpp-2", "cpp", "cpp", "分支", 5), node("cpp-3", "cpp", "cpp", "循环", 6)
+        )
+        val p = pure(snap(nodes, minutes = 200, politics = "2099-01-01"))
+        val ends = listOf("math", "co", "cpp").map { p.summary.tracks.first { row -> row.id == it }.projectedFoundationEnd }
+        assertEquals(3, ends.distinct().size)
+        assertEquals(ends.max(), p.summary.foundationEnd)
+        assertTrue(p.summary.complete)
+    }
+
+    @Test fun politicsStartsLateAndStaysInScope() {
+        val start = day.plusDays(40)
+        val nodes = listOf(node("m-1", "math", "custom:math", "极限", 1), node("politics-a", "politics", "politics", "马原", 2), node("politics-b", "politics", "politics", "政经", 3))
+        val p = pure(snap(nodes, minutes = 90, politics = start.toString()))
+        val politics = p.tasks.filter { it.nodeId.startsWith("politics") && it.kind == "基础" }
+        assertEquals(2, politics.size)
+        assertTrue(politics.all { !LocalDate.parse(it.date).isBefore(start) })
+        assertFalse(LocalDate.parse(p.summary.foundationEnd).isBefore(start))
+        val row = p.summary.tracks.first { it.id == "politics" }
+        assertEquals(0, row.realDone)
+        assertEquals(1, row.actualRound)
+        assertFalse(row.status.contains("已完成"))
+        assertTrue(p.summary.blockers.joinToString(), p.summary.complete)
+    }
+
+    @Test fun futureDependentIsPlannedButRealPrerequisiteStaysUnmet() {
+        val nodes = listOf(node("b-1", "math", "custom:math", "后续", 1, "a-1"), node("a-1", "math", "custom:math", "前置", 2))
+        val s = snap(nodes, minutes = 90, politics = "2099-01-01")
+        val p = pure(s)
+        val a = p.tasks.first { it.nodeId == "a-1" && it.kind == "基础" }
+        val b = p.tasks.first { it.nodeId == "b-1" && it.kind == "基础" }
+        assertTrue(a.date < b.date)
+        assertTrue(FoundationHorizon.sourceField(b.customSource, "依赖").contains("a-1"))
+        assertFalse(Planner.prerequisitesMet(nodes.first { it.id == "b-1" }, s.mastery))
+    }
+
+    @Test fun protectedWorkStaysAndOnlyUnstartedUnitsMove() {
+        val nodes = (1..4).map { node("m-$it", "math", "custom:math", "单元$it", it) }
+        val id = "h6:m-1#0"
+        val task = LearningTask(id, "m-1", day.toString(), "已开始", 25, "基础", customSource = "轮次：基础\n单元：m-1#0\n学习线：math")
+        val s = snap(nodes, tasks = listOf(task), assignments = listOf(TaskAssignment(id, id, day.toString(), 8 * 60, 8 * 60 + 25)),
+            versions = listOf(StudyPlanVersion("task-identity:$id", 0, 6, gson.toJson(TaskIdentity("horizon", "m-1#0", 0)))),
+            attempts = listOf(PracticeAttempt("att", id, "m-1", day.toString(), 80, 0, "知识点小测")), politics = "2099-01-01")
+        assertFalse(FoundationHorizon.replaces(s, task, day))
+        val p = pure(s)
+        assertTrue(p.tasks.none { it.id == id || FoundationHorizon.sourceField(it.customSource, "单元") == "m-1#0" })
+        assertEquals(setOf("m-2#0", "m-3#0", "m-4#0"), p.tasks.filter { it.kind == "基础" }.map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet())
+    }
+
+    @Test fun earlyFinishMovesThatLineToRound2WithoutDeletingOthers() {
+        val nodes = listOf(node("co-1", "cs", "custom:co", "计组", 1), node("net-1", "cs", "custom:net", "计网", 2), node("net-2", "cs", "custom:net", "物理层", 3))
+        val s = snap(nodes, minutes = 120, politics = "2099-01-01", versions = listOf(StudyPlanVersion("book-progress:co-1", 0, 6, gson.toJson(BookProgress("co-1", sectionIndex = 1, sectionFinished = true)))))
+        val p = pure(s)
+        assertTrue(p.tasks.none { it.nodeId == "co-1" && it.kind == "基础" })
+        assertTrue(p.tasks.any { it.nodeId == "co-1" && it.kind == "二轮" })
+        assertEquals(2, p.tasks.count { it.nodeId.startsWith("net-") && it.kind == "基础" })
+        assertEquals(2, p.summary.tracks.first { it.id == "co" }.actualRound)
+        assertEquals(1, p.summary.tracks.first { it.id == "net" }.actualRound)
+    }
+
+    @Test fun round2DoesNotStarveFoundationOrExceedBudget() {
+        val nodes = listOf(node("co-1", "cs", "custom:co", "计组", 1)) + (1..6).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
+        val p = pure(snap(nodes, politics = "2099-01-01"))
+        val coEnd = p.tasks.filter { it.nodeId == "co-1" && it.kind == "基础" }.maxOf { it.date }
+        assertTrue(p.tasks.any { it.nodeId.startsWith("net-") && it.kind == "基础" && it.date > coEnd })
+        assertTrue(p.tasks.any { it.nodeId == "co-1" && it.kind == "二轮" && it.date > coEnd })
+    }
+
+    @Test fun restDaysStayEmptyAndMoveTheEndLater() {
+        val nodes = (1..12).map { node("m-$it", "math", "custom:math", "单元$it", it) }
+        val open = pure(snap(nodes, politics = "2099-01-01"))
+        val rested = pure(snap(nodes, politics = "2099-01-01", availability = windows(setOf(7))))
+        assertTrue(rested.tasks.none { LocalDate.parse(it.date).dayOfWeek.value == 7 })
+        assertTrue(LocalDate.parse(rested.summary.foundationEnd).isAfter(LocalDate.parse(open.summary.foundationEnd)))
+    }
+
+    @Test fun aFullCourseDoesNotBecomeStudyTime() {
+        val nodes = (1..8).map { node("m-$it", "math", "custom:math", "单元$it", it) }
+        val blocked = day.plusDays(1)
+        val course = CourseSchedule("lab", "实验", blocked.dayOfWeek.value, 8 * 60, 22 * 60, exactDate = blocked.toString())
+        val plain = pure(snap(nodes, politics = "2099-01-01"))
+        val crowded = pure(snap(nodes, politics = "2099-01-01", courses = listOf(course)))
+        assertTrue(crowded.tasks.none { it.date == blocked.toString() })
+        assertTrue(LocalDate.parse(crowded.summary.foundationEnd).isAfter(LocalDate.parse(plain.summary.foundationEnd)))
+    }
+
+    @Test fun laterTimetableIsLabeledAsEstimate() {
+        val semester = day.minusWeeks(19).toString()
+        val nodes = (1..20).map { node("m-$it", "math", "custom:math", "单元$it", it) }
+        val s = snap(nodes, semester = semester, politics = "2099-01-01")
+        val p = pure(s)
+        val gate = LocalDate.parse(semester).plusWeeks(20)
+        assertTrue(p.tasks.any { LocalDate.parse(it.date).isBefore(gate) })
+        assertTrue(p.tasks.any { !LocalDate.parse(it.date).isBefore(gate) })
+        assertTrue(p.summary.capacityNote.contains("第20周") && p.summary.capacityNote.contains("预计") && p.summary.capacityNote.contains("没有提高"))
+        p.tasks.forEach { t ->
+            val label = FoundationHorizon.slotLabel(s, LocalDate.parse(t.date))
+            assertEquals(if (LocalDate.parse(t.date).isBefore(gate)) "已确认" else "预计", label)
+        }
+    }
+
+    @Test fun missingScopeDoesNotClaimComplete() {
+        val nodes = listOf(node("m-1", "math", "custom:math", "极限", 1), node("custom-x", "cs", "custom:unclassified", "未归类知识点", 2), node("m-2", "math", "custom:math", "导数", 3, "missing-id"))
+        val p = pure(snap(nodes, minutes = 90, politics = "2099-01-01"))
+        assertFalse(p.summary.complete)
+        assertTrue(p.summary.unfinished.any { it.contains("custom-x") })
+        assertTrue(p.summary.unfinished.any { it.startsWith("m-2#") })
+        assertTrue(p.summary.blockers.any { "未归" in it || "没有排进" in it })
+        assertTrue(p.summary.blockers.any { "missing-id" in it })
+        assertTrue(p.tasks.none { it.nodeId == "custom-x" })
+        assertTrue(p.tasks.any { it.nodeId == "m-1" && it.kind == "基础" })
+    }
+
+    @Test fun shortExamShowsDelayWithoutCuttingScope() {
+        val nodes = (1..15).map { node("m-$it", "math", "custom:math", "单元$it", it) }
+        val p = pure(snap(nodes, exam = day.plusDays(3).toString(), politics = "2099-01-01"))
+        assertTrue(p.summary.examNote.contains("晚") && p.summary.examNote.contains("没有删减") && p.summary.examNote.contains("没有提高"))
+        assertEquals(15, p.tasks.count { it.kind == "基础" })
+        assertTrue(p.summary.examNote.contains("预计"))
+    }
+
+    @Test fun repeatProjectionKeepsIdentity() {
+        val nodes = (1..6).map { node("m-$it", "math", "custom:math", "单元$it", it) }
+        val s = snap(nodes, politics = "2099-01-01")
+        val a = pure(s); val b = pure(s)
+        assertEquals(a.tasks.map { it.id }, b.tasks.map { it.id })
+        assertEquals(a.tasks.map { it.date }, b.tasks.map { it.date })
+        assertEquals(a.tasks.map { it.kind }, b.tasks.map { it.kind })
+        assertEquals(a.tasks.map { it.customSource }, b.tasks.map { it.customSource })
+    }
+
+    @Test fun manualDateMoveKeepsUnitAndSource() {
+        val nodes = (1..3).map { node("m-$it", "math", "custom:math", "单元$it", it) }
+        val first = pure(snap(nodes, politics = "2099-01-01")).tasks.first { it.kind == "基础" }
+        val held = first.copy(date = day.plusDays(3).toString())
+        val s = snap(nodes, politics = "2099-01-01", tasks = listOf(held), assignments = listOf(TaskAssignment(held.id, held.id, held.date, 8 * 60, 8 * 60 + held.minutes, true)),
+            versions = listOf(StudyPlanVersion("task-identity:${held.id}", 0, 6, gson.toJson(TaskIdentity("horizon", FoundationHorizon.sourceField(held.customSource, "单元"), 0)))))
+        assertFalse(FoundationHorizon.replaces(s, held, day))
+        val again = pure(s)
+        assertTrue(again.tasks.none { it.id == held.id })
+        assertEquals(first.customSource, held.customSource)
+        assertFalse(held.id.contains(held.date))
+    }
+
+    @Test fun contentChangeUpdatesScopeButKeepsUnitId() {
+        val a = pure(snap(listOf(node("m-1", "math", "custom:math", "极限", 1)), politics = "2099-01-01")).tasks.first { it.kind == "基础" }
+        val b = pure(snap(listOf(node("m-1", "math", "custom:math", "导数", 1)), politics = "2099-01-01")).tasks.first { it.kind == "基础" }
+        assertEquals(a.id, b.id)
+        assertNotEquals(a.customSource, b.customSource)
+    }
+
+    @Test fun finishedTaskWithoutBookmarkDoesNotCompleteTheNode() {
+        val nodes = listOf(node("m-1", "math", "custom:math", "极限", 1), node("m-2", "math", "custom:math", "导数", 2))
+        val done = LearningTask("old", "m-1", day.minusDays(1).toString(), "旧任务", 25, "理解", status = "已完成")
+        val p = pure(snap(nodes, tasks = listOf(done), politics = "2099-01-01"))
+        assertTrue(p.tasks.any { FoundationHorizon.sourceField(it.customSource, "单元") == "m-1#0" })
+        assertEquals(0, p.summary.tracks.first { it.id == "math" }.realDone)
+    }
+
+    @Test fun exportAndFilterKeepRoundScopeAndDependencies() {
+        val nodes = listOf(node("co-1", "cs", "custom:co", "计组", 1), node("net-1", "cs", "custom:net", "计网", 2), node("net-2", "cs", "custom:net", "物理层", 3))
+        val s0 = snap(nodes, minutes = 120, politics = "2099-01-01")
+        val p = pure(s0)
+        val versions = p.tasks.map { StudyPlanVersion("task-identity:${it.id}", 0, 6, gson.toJson(TaskIdentity("horizon", FoundationHorizon.sourceField(it.customSource, "单元"), 1))) }
+        val rows = FoundationHorizon.exportPlanTasks(s0.copy(tasks = p.tasks, assignments = p.assignments, versions = versions))
+        assertEquals(p.tasks.size, rows.size())
+        val required = setOf("id", "nodeId", "date", "title", "minutes", "startMinute", "difficulty", "source", "kind")
+        rows.forEach { el ->
+            val o = el.asJsonObject
+            assertEquals(required, o.keySet())
+            assertEquals(FoundationHorizon.sourceField(o["source"].asString, "轮次"), o["kind"].asString)
+            assertTrue(o["source"].asString.contains("轮次："))
+            assertTrue(o["source"].asString.contains("依赖："))
+            assertTrue(o["source"].asString.contains("绑定：task-quiz:"))
+        }
+        assertEquals(3, rows.count { it.asJsonObject["source"].asString.contains("轮次：基础") })
+        assertTrue(rows.any { it.asJsonObject["source"].asString.contains("轮次：二轮") })
+        val month = p.tasks.first().date.take(7)
+        assertEquals(p.tasks.filter { it.date.startsWith(month) }, FoundationHorizon.filterTasks(p.tasks, month, "全部", "全部"))
+        assertEquals(p.tasks, FoundationHorizon.filterTasks(p.tasks, "全部", "全部", "全部"))
+        assertTrue(FoundationHorizon.filterTasks(p.tasks, "全部", "net", "基础").all { it.kind == "基础" && it.nodeId.startsWith("net-") })
+    }
+
+    @Test fun nearTermGeneratorStillCapsAt84AndFullCatalogIsCovered() {
+        val assets = File(requireNotNull(System.getProperty("yanxu.assets")))
+        val nodes = JsonParser.parseString(File(assets, "curriculum.json").readText()).asJsonObject.getAsJsonArray("nodes").map { gson.fromJson(it, SyllabusNode::class.java) }
+        val s = StudySnapshot(
+            profiles = listOf(UserProfile(startDate = day.toString(), onboarded = true)),
+            nodes = nodes, availability = windows(),
+            versions = listOf(StudyPlanVersion(StudyProgram.ID, 0, Planner.RULE_VERSION, gson.toJson(StudyProgram(startDate = day.toString()))))
+        )
+        try {
+            Planner.generate(s, day, 85); fail("近程生成器不应接受85天")
+        } catch (_: IllegalArgumentException) {}
+        val mastery = s.mastery; val versions = s.versions
+        val full = FoundationHorizon.project(s, day)
+        assertSame(mastery, s.mastery); assertSame(versions, s.versions)
+        assertTrue(full.tasks.size > 84)
+        assertTrue(full.summary.blockers.joinToString(" | ") + full.summary.unfinished.take(8), full.tasks.any { it.nodeId.startsWith("politics") && it.kind == "基础" })
+        val politicsOpen = FoundationHorizon.opensOn(s, "politics")
+        assertTrue(politicsOpen.isBefore(LocalDate.parse(s.profile.politicsStart)))
+        assertTrue(full.tasks.all { it.date <= FoundationHorizon.ROUND_ONE_END })
+        assertTrue(full.tasks.filter { it.nodeId.startsWith("politics") }.all { !LocalDate.parse(it.date).isBefore(politicsOpen) })
+        assertTrue(full.tasks.count { it.nodeId == "cs-118" && it.kind == "基础" } > OwnedBooks.sectionCount("cs-118"))
+        assertFalse(full.summary.complete)
+        val gate = FoundationHorizon.semesterEnd(s)
+        listOf("linear", "probability", "ds", "os").forEach { track ->
+            val rows = full.tasks.filter { FoundationHorizon.sourceField(it.customSource, "学习线") == track && it.kind == "基础" }
+            assertTrue(track + full.summary.blockers.joinToString(), rows.isNotEmpty())
+            rows.forEach { assertFalse(LocalDate.parse(it.date).isBefore(gate)) }
+        }
+        full.tasks.groupBy { it.date }.forEach { (date, rows) ->
+            assertTrue(rows.sumOf { it.minutes } <= Planner.suggestedMinutes(s, LocalDate.parse(date)))
+        }
+        val triples = full.tasks.map { Triple(it.date, it.nodeId, it.kind) }
+        assertEquals(triples.size, triples.distinct().size)
+        val foundationIds = full.tasks.filter { it.kind == "基础" }.map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet()
+        val uncovered = full.summary.unfinished.filter { it !in foundationIds && !it.startsWith("custom-") }
+        if (full.summary.complete) assertTrue(full.summary.foundationEnd.isNotBlank()) else assertTrue(full.summary.unfinished.isNotEmpty())
+        assertTrue(uncovered.joinToString(), uncovered.isEmpty() || !full.summary.complete)
+        val early = full.summary.tracks.filter { row ->
+            row.projectedFoundationEnd.isNotBlank() && row.projectedFoundationEnd < FoundationHorizon.ROUND_ONE_END &&
+                full.audit.filter { it.trackId == row.id }.all { it.state in listOf("已安排", "已完成") }
+        }
+        assertTrue(early.joinToString { "${it.id}:${it.round2Placed}:${it.projectedFoundationEnd}" }, early.isNotEmpty() && early.all { it.round2Placed > 0 })
+        assertTrue(full.summary.tracks.all { it.actualRound == 1 })
+        val vocab = full.tasks.filter { FoundationHorizon.sourceField(it.customSource, "学习线") == "english-vocabulary" }
+        val vocabDates = vocab.map { LocalDate.parse(it.date) }.distinct().sorted()
+        assertTrue(vocab.size > 1)
+        vocabDates.zipWithNext().forEach { (a, b) -> assertTrue("词汇 $a -> $b", ChronoUnit.DAYS.between(a, b) <= 30) }
+        assertTrue(ChronoUnit.DAYS.between(vocabDates.last(), LocalDate.parse(full.tasks.maxOf { it.date })) <= 30)
+        assertTrue(full.tasks.none { FoundationHorizon.sourceField(it.customSource, "学习线") == "english-vocabulary" && it.kind == "二轮" })
+        val readingEnd = full.summary.tracks.single { it.id == "english-reading" }.projectedFoundationEnd
+        val readingDates = full.tasks.filter { FoundationHorizon.sourceField(it.customSource, "学习线") == "english-reading" && it.date >= readingEnd }.map { LocalDate.parse(it.date) }.sorted()
+        readingDates.zipWithNext().forEach { (a, b) -> assertTrue("阅读 $a -> $b", ChronoUnit.DAYS.between(a, b) <= 30) }
+    }
+
+    @Test fun hashInTaskIdRoundTripsThroughTheRoute() {
+        val id = "h6:math-008#0"
+        val encoded = RouteIds.encode(id)
+        assertFalse(encoded.contains('#'))
+        assertEquals(id, RouteIds.decode(encoded))
+        assertEquals("task/$encoded", RouteIds.task(id))
+        assertEquals("quiz/$encoded", RouteIds.quiz(id))
+        assertEquals(id, RouteIds.decode(RouteIds.decode(encoded)))
+    }
+
+    @Test fun planIdErrorsDistinguishIllegalDuplicateAndAcceptHash() {
+        assertNull(planTaskIdError("h6:math-008#0", false))
+        assertEquals("任务ID冲突", planTaskIdError("h6:math-008#0", true))
+        assertEquals("任务ID含有非法字符", planTaskIdError("h6:math 008", false))
+    }
+
+    @Test fun futureHoldDoesNotUnlockSuccessorEarly() {
+        val nodes = listOf(node("b-1", "math", "custom:math", "后续", 2, "a-1"), node("a-1", "math", "custom:math", "前置", 1))
+        val holdDay = day.plusDays(30)
+        val held = LearningTask("protected-future", "a-1", holdDay.toString(), "保留的前置", 25, "基础", note = "先不要动")
+        val slot = TaskAssignment(held.id, held.id, holdDay.toString(), 600, 625, manuallyMoved = true)
+        val p = pure(snap(nodes, minutes = 90, politics = "2099-01-01", tasks = listOf(held), assignments = listOf(slot)))
+        assertTrue(p.tasks.none { it.nodeId == "a-1" })
+        assertTrue(p.tasks.filter { it.nodeId == "b-1" && it.kind == "基础" }.all { it.date >= holdDay.toString() })
+        p.tasks.filter { it.nodeId == "b-1" && it.date == holdDay.toString() }.forEach { task ->
+            assertTrue(p.assignments.first { it.taskId == task.id }.startMinute >= 625)
+        }
+        assertFalse(LocalDate.parse(p.summary.foundationEnd).isBefore(holdDay))
+        assertTrue(p.tasks.filter { it.kind != "基础" }.all { it.date >= holdDay.toString() })
+    }
+
+    @Test fun finishedStepKeepsANewStepAndTheSectionCursor() {
+        val nodes = listOf(node("m-1", "math", "custom:math", "极限", 1))
+        val first = pure(snap(nodes, politics = "2099-01-01")).tasks.first { it.kind == "基础" }
+        assertEquals("h6:m-1#0", first.id)
+        fun progress(next: String) = StudyPlanVersion(
+            "book-progress:m-1", 0, 6,
+            gson.toJson(BookProgress("m-1", sectionIndex = 0, sectionFinished = false, nextExercise = next, locatorSection = 0))
+        )
+        val done1 = first.copy(status = "已完成")
+        val s1 = snap(nodes, politics = "2099-01-01", tasks = listOf(done1), versions = listOf(progress("3")))
+        assertEquals(0, FoundationHorizon.completedSections(s1, "m-1"))
+        val second = FoundationHorizon.project(s1, day.plusDays(1)).tasks.first { it.kind == "基础" }
+        assertEquals("h6:m-1#0#1", second.id)
+        assertTrue(second.customSource, second.customSource.contains("第3题"))
+        assertEquals(0, FoundationHorizon.completedSections(s1, "m-1"))
+        val done2 = second.copy(status = "已完成")
+        val s2 = snap(nodes, politics = "2099-01-01", tasks = listOf(done1, done2), versions = listOf(progress("6")))
+        val third = FoundationHorizon.project(s2, day.plusDays(2)).tasks.first { it.kind == "基础" }
+        assertEquals("h6:m-1#0#2", third.id)
+        assertTrue(third.customSource.contains("第6题"))
+        assertTrue(listOf(done1.id, done2.id).all { id -> third.id != id })
+        assertFalse(s2.progress("m-1").sectionFinished)
+        assertEquals(0, s2.progress("m-1").sectionIndex)
+    }
+
+    @Test fun enabledPoliticsWithoutNodesIsNotComplete() {
+        val nodes = listOf(
+            node("m-1", "math", "custom:math", "极限", 1),
+            node("lin-1", "math", "custom:linear", "行列式", 2),
+            node("prob-1", "math", "custom:probability", "概率", 3)
+        )
+        val subjects = listOf(Subject("math", "数学", 135), Subject("politics", "政治", 70))
+        val open = pure(snap(nodes, subjects = subjects, politics = "2099-01-01"))
+        assertFalse(open.summary.complete)
+        val text = open.summary.blockers.joinToString() + open.summary.unfinished.joinToString()
+        assertTrue(text, text.contains("politics") || text.contains("政治"))
+        val closed = pure(snap(
+            nodes, subjects = subjects, politics = "2099-01-01",
+            versions = listOf(StudyPlanVersion("track-closed:politics", 0, 6, "closed"))
+        ))
+        assertTrue(closed.summary.blockers.joinToString(), closed.summary.complete)
+        assertTrue(closed.summary.blockers.none { "政治知识点没有形成" in it })
+    }
+
+    @Test fun vocabularySampleDoesNotFinishTheTrack() {
+        val p = pure(snap(listOf(node("english-129", "english", "english", "词汇", 1)), politics = "2099-01-01"))
+        assertFalse(p.summary.complete)
+        assertTrue(p.summary.unfinished.any { "english-vocabulary" in it })
+        assertEquals(1, p.summary.tracks.first { it.id == "english-vocabulary" }.actualRound)
+        assertTrue(p.tasks.none { it.nodeId == "english-129" && it.kind == "二轮" })
+        assertTrue(p.summary.examNote.contains("当前计划") && p.summary.examNote.contains(FoundationHorizon.ROUND_ONE_END))
+        val vocab = p.tasks.filter { FoundationHorizon.sourceField(it.customSource, "学习线") == "english-vocabulary" }
+        assertTrue(vocab.size > 1)
+        val dates = vocab.map { LocalDate.parse(it.date) }.distinct().sorted()
+        dates.zipWithNext().forEach { (a, b) -> assertTrue("$a -> $b", ChronoUnit.DAYS.between(a, b) <= 30) }
+        assertTrue(vocab.any { it.kind == "复习" && it.customSource.contains("不把它们记成已经背完") })
+        assertTrue(ChronoUnit.DAYS.between(dates.last(), LocalDate.parse(p.tasks.maxOf { it.date })) <= 30)
+    }
+
+    @Test fun finishedReadingDoesNotLeaveAMonthGap() {
+        val nodes = listOf(node("english-130", "english", "english", "阅读", 1)) +
+            (1..24).map { node("m-$it", "math", "custom:math", "高数$it", 10 + it) }
+        val versions = listOf(StudyPlanVersion("book-progress:english-130", 0, 6, gson.toJson(BookProgress("english-130", sectionIndex = 1, sectionFinished = true))))
+        val p = pure(snap(nodes, minutes = 40, politics = "2099-01-01", versions = versions))
+        val dates = p.tasks.filter { FoundationHorizon.sourceField(it.customSource, "学习线") == "english-reading" }.map { LocalDate.parse(it.date) }.sorted()
+        assertTrue(dates.joinToString(), dates.size >= 2)
+        dates.zipWithNext().forEach { (a, b) ->
+            val gap = ChronoUnit.DAYS.between(a, b)
+            assertTrue("$a -> $b = $gap", gap <= 30)
+        }
+        assertTrue(p.tasks.all { it.date <= FoundationHorizon.ROUND_ONE_END })
+    }
+
+    @Test fun earlyTracksEachGetAFirstRoundWhileLaterFoundationContinues() {
+        val nodes = listOf(node("m-1", "math", "custom:math", "极限", 1), node("co-1", "cs", "custom:co", "计组", 2)) +
+            (1..8).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
+        val p = pure(snap(nodes, politics = "2099-01-01"))
+        val early = p.summary.tracks.filter { row ->
+            row.projectedFoundationEnd.isNotBlank() && row.projectedFoundationEnd < FoundationHorizon.ROUND_ONE_END &&
+                p.audit.filter { it.trackId == row.id }.all { it.state in listOf("已安排", "已完成") }
+        }
+        assertTrue(early.map { it.id }.toString(), early.map { it.id }.containsAll(listOf("math", "co")))
+        assertTrue(early.joinToString { "${it.id}:${it.round2Placed}" }, early.all { it.round2Placed > 0 })
+        assertTrue(p.tasks.any { it.kind == "二轮" })
+        assertTrue(p.summary.tracks.all { it.actualRound == 1 })
+        val netStill = p.tasks.filter { it.nodeId.startsWith("net-") && it.kind == "基础" }
+        assertTrue(netStill.size > 1)
+        assertTrue(p.tasks.all { it.date <= FoundationHorizon.ROUND_ONE_END })
+    }
+
+    @Test fun planExportDropsHiddenForecastsAndKeepsFinishedRows() {
+        val visible = LearningTask("h6:m-1#0", "m-1", "2027-03-31", "可见", 25, "基础", customSource = "轮次：基础\n单元：m-1#0")
+        val hidden = LearningTask("h6:m-2#0", "m-2", "2027-04-02", "保留", 25, "基础", note = "已有笔记须保留", customSource = "轮次：基础\n单元：m-2#0")
+        val done = LearningTask("h6:m-3#0", "m-3", "2027-04-03", "已学", 25, "基础", status = "已完成", customSource = "轮次：基础\n单元：m-3#0")
+        fun ident(id: String) = StudyPlanVersion("task-identity:$id", 0, 6, gson.toJson(TaskIdentity("horizon", id.removePrefix("h6:"), 0)))
+        val s = snap(listOf(node("m-1", "math", "custom:math", "极限", 1)), politics = "2099-01-01", tasks = listOf(visible, hidden, done), versions = listOf(ident(visible.id), ident(hidden.id), ident(done.id)))
+        val ids = FoundationHorizon.exportPlanTasks(s).map { it.asJsonObject["id"].asString }
+        assertTrue(visible.id in ids)
+        assertFalse(hidden.id in ids)
+        assertTrue(done.id in ids)
+        assertFalse(s.shownInCurrentPlan(hidden))
+        assertTrue(s.shownInCurrentPlan(done))
+        assertTrue(s.replannable(visible, day))
+        assertFalse(s.replannable(hidden, day))
+    }
+
+    @Test fun tomorrowReplanKeepsTodaysOtherTaskAndContinuesTheFinishedOne() {
+        val nodes = listOf(node("a-1", "math", "custom:math", "甲", 1), node("b-1", "cs", "custom:co", "乙", 2))
+        val first = FoundationHorizon.project(snap(nodes, minutes = 180, politics = "2099-01-01"), day)
+        val todayTasks = first.tasks.filter { it.date == day.toString() }
+        assertTrue(todayTasks.map { it.nodeId }.toString(), todayTasks.map { it.nodeId }.distinct().size >= 2)
+        val finished = todayTasks.first()
+        val other = todayTasks.first { it.id != finished.id }
+        fun ident(t: LearningTask) = StudyPlanVersion(
+            "task-identity:${t.id}", 0, 6,
+            gson.toJson(TaskIdentity("horizon", FoundationHorizon.sourceField(t.customSource, "单元").ifBlank { t.id.removePrefix("h6:") }, 0))
+        )
+        val kept = todayTasks.map { if (it.id == finished.id) it.copy(status = "等待复习") else it }
+        val s = snap(
+            nodes, minutes = 180, politics = "2099-01-01",
+            tasks = kept,
+            assignments = first.assignments.filter { a -> a.taskId in kept.map { it.id } },
+            versions = kept.map { ident(it) }
+        )
+        val next = FoundationHorizon.project(s, day.plusDays(1))
+        assertTrue(next.tasks.none { it.id == other.id })
+        assertTrue(next.tasks.none { it.id == finished.id })
+        assertTrue(next.tasks.any { it.id == finished.id + "#1" || it.customSource.contains("从第") })
+        val protectedIds = kept.map { it.id }.toSet()
+        assertTrue(next.tasks.none { it.id in protectedIds })
+    }
+}

@@ -1,0 +1,772 @@
+{
+ "batchId": "batch-22",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2027-04-23",
+  "2026-11-11"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:net#keep#2027-W16",
+   "date": "2027-04-23",
+   "nodeId": "cs-118",
+   "nodeTitle": "网络体系结构与性能",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 计算机网络",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：1\n章节：计算机网络\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：net#keep#2027-W16\n学习线：net\n小节：计算机网络\n范围：计算机网络\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:net#keep#2027-W16",
+   "safeDir": "h6-2027-04-23-net-keep-w16",
+   "assessmentId": "assess-h6-2027-04-23-net-keep-w16-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-04-23-net-keep-w16-q1",
+    "h6-2027-04-23-net-keep-w16-q2",
+    "h6-2027-04-23-net-keep-w16-q3",
+    "h6-2027-04-23-net-keep-w16-q4",
+    "h6-2027-04-23-net-keep-w16-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "分层、封装、时延与带宽时延积",
+    "exercises": "画一次HTTP请求封装；计算传输传播时延",
+    "pitfalls": "易误判：同层协议实体必须直接由一条物理线连接。核对：分层协议同层逻辑通信通过下层服务实现。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "4b62d645947b",
+   "siblings": [
+    {
+     "taskId": "h6:cs-118#r2",
+     "date": "2027-01-06",
+     "safeDir": "h6-2027-01-06-cs-118-r2"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W10",
+     "date": "2027-03-11",
+     "safeDir": "h6-2027-03-11-net-keep-w10"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W13",
+     "date": "2027-04-01",
+     "safeDir": "h6-2027-04-01-net-keep-w13"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W17",
+     "date": "2027-05-01",
+     "safeDir": "h6-2027-05-01-net-keep-w17"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W18",
+     "date": "2027-05-09",
+     "safeDir": "h6-2027-05-09-net-keep-w18"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W19",
+     "date": "2027-05-10",
+     "safeDir": "h6-2027-05-10-net-keep-w19"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W22",
+     "date": "2027-06-06",
+     "safeDir": "h6-2027-06-06-net-keep-w22"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W23",
+     "date": "2027-06-11",
+     "safeDir": "h6-2027-06-11-net-keep-w23"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W24",
+     "date": "2027-06-18",
+     "safeDir": "h6-2027-06-18-net-keep-w24"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W25",
+     "date": "2027-06-22",
+     "safeDir": "h6-2027-06-22-net-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:net#keep#2027-W17",
+   "date": "2027-05-01",
+   "nodeId": "cs-118",
+   "nodeTitle": "网络体系结构与性能",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 计算机网络",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：1\n章节：计算机网络\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：net#keep#2027-W17\n学习线：net\n小节：计算机网络\n范围：计算机网络\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:net#keep#2027-W17",
+   "safeDir": "h6-2027-05-01-net-keep-w17",
+   "assessmentId": "assess-h6-2027-05-01-net-keep-w17-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-01-net-keep-w17-q1",
+    "h6-2027-05-01-net-keep-w17-q2",
+    "h6-2027-05-01-net-keep-w17-q3",
+    "h6-2027-05-01-net-keep-w17-q4",
+    "h6-2027-05-01-net-keep-w17-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "分层、封装、时延与带宽时延积",
+    "exercises": "画一次HTTP请求封装；计算传输传播时延",
+    "pitfalls": "易误判：同层协议实体必须直接由一条物理线连接。核对：分层协议同层逻辑通信通过下层服务实现。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "32407faf4345",
+   "siblings": [
+    {
+     "taskId": "h6:cs-118#r2",
+     "date": "2027-01-06",
+     "safeDir": "h6-2027-01-06-cs-118-r2"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W10",
+     "date": "2027-03-11",
+     "safeDir": "h6-2027-03-11-net-keep-w10"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W13",
+     "date": "2027-04-01",
+     "safeDir": "h6-2027-04-01-net-keep-w13"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W16",
+     "date": "2027-04-23",
+     "safeDir": "h6-2027-04-23-net-keep-w16"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W18",
+     "date": "2027-05-09",
+     "safeDir": "h6-2027-05-09-net-keep-w18"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W19",
+     "date": "2027-05-10",
+     "safeDir": "h6-2027-05-10-net-keep-w19"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W22",
+     "date": "2027-06-06",
+     "safeDir": "h6-2027-06-06-net-keep-w22"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W23",
+     "date": "2027-06-11",
+     "safeDir": "h6-2027-06-11-net-keep-w23"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W24",
+     "date": "2027-06-18",
+     "safeDir": "h6-2027-06-18-net-keep-w24"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W25",
+     "date": "2027-06-22",
+     "safeDir": "h6-2027-06-22-net-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:net#keep#2027-W18",
+   "date": "2027-05-09",
+   "nodeId": "cs-118",
+   "nodeTitle": "网络体系结构与性能",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 计算机网络",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：1\n章节：计算机网络\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：net#keep#2027-W18\n学习线：net\n小节：计算机网络\n范围：计算机网络\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:net#keep#2027-W18",
+   "safeDir": "h6-2027-05-09-net-keep-w18",
+   "assessmentId": "assess-h6-2027-05-09-net-keep-w18-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-09-net-keep-w18-q1",
+    "h6-2027-05-09-net-keep-w18-q2",
+    "h6-2027-05-09-net-keep-w18-q3",
+    "h6-2027-05-09-net-keep-w18-q4",
+    "h6-2027-05-09-net-keep-w18-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "分层、封装、时延与带宽时延积",
+    "exercises": "画一次HTTP请求封装；计算传输传播时延",
+    "pitfalls": "易误判：同层协议实体必须直接由一条物理线连接。核对：分层协议同层逻辑通信通过下层服务实现。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "d439c6d46f15",
+   "siblings": [
+    {
+     "taskId": "h6:cs-118#r2",
+     "date": "2027-01-06",
+     "safeDir": "h6-2027-01-06-cs-118-r2"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W10",
+     "date": "2027-03-11",
+     "safeDir": "h6-2027-03-11-net-keep-w10"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W13",
+     "date": "2027-04-01",
+     "safeDir": "h6-2027-04-01-net-keep-w13"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W16",
+     "date": "2027-04-23",
+     "safeDir": "h6-2027-04-23-net-keep-w16"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W17",
+     "date": "2027-05-01",
+     "safeDir": "h6-2027-05-01-net-keep-w17"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W19",
+     "date": "2027-05-10",
+     "safeDir": "h6-2027-05-10-net-keep-w19"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W22",
+     "date": "2027-06-06",
+     "safeDir": "h6-2027-06-06-net-keep-w22"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W23",
+     "date": "2027-06-11",
+     "safeDir": "h6-2027-06-11-net-keep-w23"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W24",
+     "date": "2027-06-18",
+     "safeDir": "h6-2027-06-18-net-keep-w24"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W25",
+     "date": "2027-06-22",
+     "safeDir": "h6-2027-06-22-net-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:net#keep#2027-W19",
+   "date": "2027-05-10",
+   "nodeId": "cs-118",
+   "nodeTitle": "网络体系结构与性能",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 计算机网络",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：1\n章节：计算机网络\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：net#keep#2027-W19\n学习线：net\n小节：计算机网络\n范围：计算机网络\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:net#keep#2027-W19",
+   "safeDir": "h6-2027-05-10-net-keep-w19",
+   "assessmentId": "assess-h6-2027-05-10-net-keep-w19-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-10-net-keep-w19-q1",
+    "h6-2027-05-10-net-keep-w19-q2",
+    "h6-2027-05-10-net-keep-w19-q3",
+    "h6-2027-05-10-net-keep-w19-q4",
+    "h6-2027-05-10-net-keep-w19-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "分层、封装、时延与带宽时延积",
+    "exercises": "画一次HTTP请求封装；计算传输传播时延",
+    "pitfalls": "易误判：同层协议实体必须直接由一条物理线连接。核对：分层协议同层逻辑通信通过下层服务实现。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "9cda5d74a8a4",
+   "siblings": [
+    {
+     "taskId": "h6:cs-118#r2",
+     "date": "2027-01-06",
+     "safeDir": "h6-2027-01-06-cs-118-r2"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W10",
+     "date": "2027-03-11",
+     "safeDir": "h6-2027-03-11-net-keep-w10"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W13",
+     "date": "2027-04-01",
+     "safeDir": "h6-2027-04-01-net-keep-w13"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W16",
+     "date": "2027-04-23",
+     "safeDir": "h6-2027-04-23-net-keep-w16"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W17",
+     "date": "2027-05-01",
+     "safeDir": "h6-2027-05-01-net-keep-w17"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W18",
+     "date": "2027-05-09",
+     "safeDir": "h6-2027-05-09-net-keep-w18"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W22",
+     "date": "2027-06-06",
+     "safeDir": "h6-2027-06-06-net-keep-w22"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W23",
+     "date": "2027-06-11",
+     "safeDir": "h6-2027-06-11-net-keep-w23"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W24",
+     "date": "2027-06-18",
+     "safeDir": "h6-2027-06-18-net-keep-w24"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W25",
+     "date": "2027-06-22",
+     "safeDir": "h6-2027-06-22-net-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:net#keep#2027-W22",
+   "date": "2027-06-06",
+   "nodeId": "cs-118",
+   "nodeTitle": "网络体系结构与性能",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 计算机网络",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：1\n章节：计算机网络\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：net#keep#2027-W22\n学习线：net\n小节：计算机网络\n范围：计算机网络\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:net#keep#2027-W22",
+   "safeDir": "h6-2027-06-06-net-keep-w22",
+   "assessmentId": "assess-h6-2027-06-06-net-keep-w22-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-06-net-keep-w22-q1",
+    "h6-2027-06-06-net-keep-w22-q2",
+    "h6-2027-06-06-net-keep-w22-q3",
+    "h6-2027-06-06-net-keep-w22-q4",
+    "h6-2027-06-06-net-keep-w22-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "分层、封装、时延与带宽时延积",
+    "exercises": "画一次HTTP请求封装；计算传输传播时延",
+    "pitfalls": "易误判：同层协议实体必须直接由一条物理线连接。核对：分层协议同层逻辑通信通过下层服务实现。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "dd363ecac7c0",
+   "siblings": [
+    {
+     "taskId": "h6:cs-118#r2",
+     "date": "2027-01-06",
+     "safeDir": "h6-2027-01-06-cs-118-r2"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W10",
+     "date": "2027-03-11",
+     "safeDir": "h6-2027-03-11-net-keep-w10"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W13",
+     "date": "2027-04-01",
+     "safeDir": "h6-2027-04-01-net-keep-w13"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W16",
+     "date": "2027-04-23",
+     "safeDir": "h6-2027-04-23-net-keep-w16"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W17",
+     "date": "2027-05-01",
+     "safeDir": "h6-2027-05-01-net-keep-w17"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W18",
+     "date": "2027-05-09",
+     "safeDir": "h6-2027-05-09-net-keep-w18"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W19",
+     "date": "2027-05-10",
+     "safeDir": "h6-2027-05-10-net-keep-w19"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W23",
+     "date": "2027-06-11",
+     "safeDir": "h6-2027-06-11-net-keep-w23"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W24",
+     "date": "2027-06-18",
+     "safeDir": "h6-2027-06-18-net-keep-w24"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W25",
+     "date": "2027-06-22",
+     "safeDir": "h6-2027-06-22-net-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:net#keep#2027-W23",
+   "date": "2027-06-11",
+   "nodeId": "cs-118",
+   "nodeTitle": "网络体系结构与性能",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 计算机网络",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：1\n章节：计算机网络\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：net#keep#2027-W23\n学习线：net\n小节：计算机网络\n范围：计算机网络\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:net#keep#2027-W23",
+   "safeDir": "h6-2027-06-11-net-keep-w23",
+   "assessmentId": "assess-h6-2027-06-11-net-keep-w23-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-11-net-keep-w23-q1",
+    "h6-2027-06-11-net-keep-w23-q2",
+    "h6-2027-06-11-net-keep-w23-q3",
+    "h6-2027-06-11-net-keep-w23-q4",
+    "h6-2027-06-11-net-keep-w23-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "分层、封装、时延与带宽时延积",
+    "exercises": "画一次HTTP请求封装；计算传输传播时延",
+    "pitfalls": "易误判：同层协议实体必须直接由一条物理线连接。核对：分层协议同层逻辑通信通过下层服务实现。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "2b0c32e48511",
+   "siblings": [
+    {
+     "taskId": "h6:cs-118#r2",
+     "date": "2027-01-06",
+     "safeDir": "h6-2027-01-06-cs-118-r2"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W10",
+     "date": "2027-03-11",
+     "safeDir": "h6-2027-03-11-net-keep-w10"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W13",
+     "date": "2027-04-01",
+     "safeDir": "h6-2027-04-01-net-keep-w13"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W16",
+     "date": "2027-04-23",
+     "safeDir": "h6-2027-04-23-net-keep-w16"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W17",
+     "date": "2027-05-01",
+     "safeDir": "h6-2027-05-01-net-keep-w17"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W18",
+     "date": "2027-05-09",
+     "safeDir": "h6-2027-05-09-net-keep-w18"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W19",
+     "date": "2027-05-10",
+     "safeDir": "h6-2027-05-10-net-keep-w19"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W22",
+     "date": "2027-06-06",
+     "safeDir": "h6-2027-06-06-net-keep-w22"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W24",
+     "date": "2027-06-18",
+     "safeDir": "h6-2027-06-18-net-keep-w24"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W25",
+     "date": "2027-06-22",
+     "safeDir": "h6-2027-06-22-net-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:net#keep#2027-W24",
+   "date": "2027-06-18",
+   "nodeId": "cs-118",
+   "nodeTitle": "网络体系结构与性能",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 计算机网络",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：1\n章节：计算机网络\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：net#keep#2027-W24\n学习线：net\n小节：计算机网络\n范围：计算机网络\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:net#keep#2027-W24",
+   "safeDir": "h6-2027-06-18-net-keep-w24",
+   "assessmentId": "assess-h6-2027-06-18-net-keep-w24-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-18-net-keep-w24-q1",
+    "h6-2027-06-18-net-keep-w24-q2",
+    "h6-2027-06-18-net-keep-w24-q3",
+    "h6-2027-06-18-net-keep-w24-q4",
+    "h6-2027-06-18-net-keep-w24-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "分层、封装、时延与带宽时延积",
+    "exercises": "画一次HTTP请求封装；计算传输传播时延",
+    "pitfalls": "易误判：同层协议实体必须直接由一条物理线连接。核对：分层协议同层逻辑通信通过下层服务实现。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "d18ce90aead9",
+   "siblings": [
+    {
+     "taskId": "h6:cs-118#r2",
+     "date": "2027-01-06",
+     "safeDir": "h6-2027-01-06-cs-118-r2"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W10",
+     "date": "2027-03-11",
+     "safeDir": "h6-2027-03-11-net-keep-w10"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W13",
+     "date": "2027-04-01",
+     "safeDir": "h6-2027-04-01-net-keep-w13"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W16",
+     "date": "2027-04-23",
+     "safeDir": "h6-2027-04-23-net-keep-w16"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W17",
+     "date": "2027-05-01",
+     "safeDir": "h6-2027-05-01-net-keep-w17"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W18",
+     "date": "2027-05-09",
+     "safeDir": "h6-2027-05-09-net-keep-w18"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W19",
+     "date": "2027-05-10",
+     "safeDir": "h6-2027-05-10-net-keep-w19"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W22",
+     "date": "2027-06-06",
+     "safeDir": "h6-2027-06-06-net-keep-w22"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W23",
+     "date": "2027-06-11",
+     "safeDir": "h6-2027-06-11-net-keep-w23"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W25",
+     "date": "2027-06-22",
+     "safeDir": "h6-2027-06-22-net-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:net#keep#2027-W25",
+   "date": "2027-06-22",
+   "nodeId": "cs-118",
+   "nodeTitle": "网络体系结构与性能",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 计算机网络",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：1\n章节：计算机网络\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：net#keep#2027-W25\n学习线：net\n小节：计算机网络\n范围：计算机网络\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:net#keep#2027-W25",
+   "safeDir": "h6-2027-06-22-net-keep-w25",
+   "assessmentId": "assess-h6-2027-06-22-net-keep-w25-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-22-net-keep-w25-q1",
+    "h6-2027-06-22-net-keep-w25-q2",
+    "h6-2027-06-22-net-keep-w25-q3",
+    "h6-2027-06-22-net-keep-w25-q4",
+    "h6-2027-06-22-net-keep-w25-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "分层、封装、时延与带宽时延积",
+    "exercises": "画一次HTTP请求封装；计算传输传播时延",
+    "pitfalls": "易误判：同层协议实体必须直接由一条物理线连接。核对：分层协议同层逻辑通信通过下层服务实现。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "ddf1419b9f0a",
+   "siblings": [
+    {
+     "taskId": "h6:cs-118#r2",
+     "date": "2027-01-06",
+     "safeDir": "h6-2027-01-06-cs-118-r2"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W10",
+     "date": "2027-03-11",
+     "safeDir": "h6-2027-03-11-net-keep-w10"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W13",
+     "date": "2027-04-01",
+     "safeDir": "h6-2027-04-01-net-keep-w13"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W16",
+     "date": "2027-04-23",
+     "safeDir": "h6-2027-04-23-net-keep-w16"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W17",
+     "date": "2027-05-01",
+     "safeDir": "h6-2027-05-01-net-keep-w17"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W18",
+     "date": "2027-05-09",
+     "safeDir": "h6-2027-05-09-net-keep-w18"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W19",
+     "date": "2027-05-10",
+     "safeDir": "h6-2027-05-10-net-keep-w19"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W22",
+     "date": "2027-06-06",
+     "safeDir": "h6-2027-06-06-net-keep-w22"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W23",
+     "date": "2027-06-11",
+     "safeDir": "h6-2027-06-11-net-keep-w23"
+    },
+    {
+     "taskId": "h6:net#keep#2027-W24",
+     "date": "2027-06-18",
+     "safeDir": "h6-2027-06-18-net-keep-w24"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cs-119#0",
+   "date": "2026-11-04",
+   "nodeId": "cs-119",
+   "nodeTitle": "物理层",
+   "subjectId": "cs",
+   "minutes": 59,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "王道《2027年计算机网络考研复习指导》 · 物理层 · 小步1",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：1\n章节：计算机网络 → 2.1 通信基础 · 讲解p30–34，习题p35起\n今天只读：2026年12月初试适用版（2027考研） · 2.1 通信基础 · 讲解p30–34，习题p35起。只完成下面指定的小段，不要求一次读完所列页码。打开「第2章 物理层」的「物理层」相关小节，只读「编码调制」的本小节讲解与例题；需要时打开下方已内置的课程讲解。\n今天只做：2.1 通信基础 · 讲解p30–34，习题p35起 的配套练习：本章课后习题·选择题，找本小节对应题，从第1题起只做8 道；不额外加整套题。 最后用5分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cs-119#0\n学习线：net\n小节：2.1 通信基础 · 讲解p30–34，习题p35起\n范围：2.1 通信基础 · 讲解p30–34，习题p35起\n依赖：cs-118\n页码：2.1 通信基础 · 讲解p30–34，习题p35起\n目标：编码调制、奈奎斯特与香农定理\n绑定：task-quiz:h6:cs-119#0",
+   "safeDir": "h6-2026-11-04-cs-119-s0",
+   "assessmentId": "assess-h6-2026-11-04-cs-119-s0-v1",
+   "totalQuizMinutes": 6.5,
+   "qids": [
+    "h6-2026-11-04-cs-119-s0-q1",
+    "h6-2026-11-04-cs-119-s0-q2",
+    "h6-2026-11-04-cs-119-s0-q3",
+    "h6-2026-11-04-cs-119-s0-q4",
+    "h6-2026-11-04-cs-119-s0-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "编码调制、奈奎斯特与香农定理",
+    "exercises": "算4道信道容量；区分码元速率与比特率",
+    "pitfalls": "易误判：比特率与波特率在任何调制方式下都必相等。核对：比特率与波特率需结合每个码元携带的信息区分。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "2968f5f81e42",
+   "siblings": [
+    {
+     "taskId": "h6:cs-119#1",
+     "date": "2026-11-11",
+     "safeDir": "h6-2026-11-11-cs-119-s1"
+    },
+    {
+     "taskId": "h6:cs-119#2",
+     "date": "2026-11-18",
+     "safeDir": "h6-2026-11-18-cs-119-s2"
+    },
+    {
+     "taskId": "h6:cs-119#r2",
+     "date": "2027-01-08",
+     "safeDir": "h6-2027-01-08-cs-119-r2"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cs-119#1",
+   "date": "2026-11-11",
+   "nodeId": "cs-119",
+   "nodeTitle": "物理层",
+   "subjectId": "cs",
+   "minutes": 60,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "王道《2027年计算机网络考研复习指导》 · 物理层 · 小步2",
+   "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：2\n章节：计算机网络 → 2.2 传输介质 · 讲解p42–44，习题p44起\n今天只读：2026年12月初试适用版（2027考研） · 2.2 传输介质 · 讲解p42–44，习题p44起。只完成下面指定的小段，不要求一次读完所列页码。打开「第2章 物理层」的「物理层」相关小节，只读「奈奎斯特与香农定理」的本小节讲解与例题；需要时打开下方已内置的课程讲解。\n今天只做：2.2 传输介质 · 讲解p42–44，习题p44起 的配套练习：本章课后习题·选择题，找本小节对应题，从第1题起只做8 道；不额外加整套题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cs-119#1\n学习线：net\n小节：2.2 传输介质 · 讲解p42–44，习题p44起\n范围：2.2 传输介质 · 讲解p42–44，习题p44起\n依赖：cs-118\n页码：2.2 传输介质 · 讲解p42–44，习题p44起\n目标：编码调制、奈奎斯特与香农定理\n绑定：task-quiz:h6:cs-119#1",
+   "safeDir": "h6-2026-11-11-cs-119-s1",
+   "assessmentId": "assess-h6-2026-11-11-cs-119-s1-v1",
+   "totalQuizMinutes": 6.5,
+   "qids": [
+    "h6-2026-11-11-cs-119-s1-q1",
+    "h6-2026-11-11-cs-119-s1-q2",
+    "h6-2026-11-11-cs-119-s1-q3",
+    "h6-2026-11-11-cs-119-s1-q4",
+    "h6-2026-11-11-cs-119-s1-q5"
+   ],
+   "node": {
+    "chapter": "计算机网络",
+    "objective": "编码调制、奈奎斯特与香农定理",
+    "exercises": "算4道信道容量；区分码元速率与比特率",
+    "pitfalls": "易误判：比特率与波特率在任何调制方式下都必相等。核对：比特率与波特率需结合每个码元携带的信息区分。",
+    "resource": "王道考研《计算机网络》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "cea788c43aee",
+   "siblings": [
+    {
+     "taskId": "h6:cs-119#0",
+     "date": "2026-11-04",
+     "safeDir": "h6-2026-11-04-cs-119-s0"
+    },
+    {
+     "taskId": "h6:cs-119#2",
+     "date": "2026-11-18",
+     "safeDir": "h6-2026-11-18-cs-119-s2"
+    },
+    {
+     "taskId": "h6:cs-119#r2",
+     "date": "2027-01-08",
+     "safeDir": "h6-2027-01-08-cs-119-r2"
+    }
+   ]
+  }
+ ]
+}

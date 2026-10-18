@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-002#r2",
+  "assessmentId": "assess-h6-2027-01-02-math-002-r2-v1",
+  "nodeId": "math-002",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿（二轮）；本小步为「代数与分式运算」的适用条件与易混点回看，题稿只测约分的非零前提、通分与最简公分母、二次三项式分解、分子分母同为零的辨析，不测分式方程与不等式。",
+  "scope": {
+    "fingerprint": "376a658b291d",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-02",
+    "taskMinutes": 90,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》配套《零基础通关讲义》",
+    "volume": "高等数学分册（数学预备知识）",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "数学预备知识 → 代数与分式运算",
+    "section": "「代数与分式运算」的适用条件与易混点（二轮回看）+ 配套强化练习",
+    "exercisesScope": "沿「代数与分式运算」做配套强化或综合练习，不预设题号",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "约分时保留被约去的含变量因式不为零的限制，条件由原分母零点给出" },
+    { "id": "G2", "text": "异分母分式先分解因式找最简公分母，再只对分子做加减" },
+    { "id": "G3", "text": "用十字相乘分解二次三项式，并用展开回验一次项与常数项" },
+    { "id": "G4", "text": "辨析分子分母同时为零时分式无意义，不能直接判为等于零" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-02-math-002-r2-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题全空，无任何已学证据；本稿为预写稿，前序任务（math-002#0）尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-02-math-002-r2-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-02-math-002-r2-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-02-math-002-r2-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-02-math-002-r2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 的只读范围（数学预备知识 → 代数与分式运算，二轮回看适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "用 Python + fractions.Fraction 在若干整数点逐一代入、精确比较两式是否恒等（不用浮点、不靠心算）：q1 比较 (x²−1)/(x−1) 与 x+1 在 x=2、3、0、−2 处相等，并在 x=1 处确认原式分母为零；q2 比较 1/(x−1)−1/(x+1) 与 2/(x²−1) 在 x=2、3、5、−3 处得 2/3、1/4、1/12、1/4，全部相等；q3 用判别式 49−24=25 求根 3 与 1/2，再以 2(x−3)(x−1/2) 得 (2x−1)(x−3)，并在 x=0、1、2、5、−2 处与 2x²−7x+3 比对；q4 比较 (x²−9)/(x²+x−12) 与 (x+3)/(x+4) 在 x=0、2、5、−2 处相等，并确认 x=3 时分母为零，另用 x=5 逐个排除三个干扰项。",
+    "result": "5 题答案与解析复核一致：q1=[0]；q2=[1]（2/(x²−1)）；q3=[3]（(2x−1)(x−3)）；q4=[2]（(x+3)/(x+4)）；q5=[0,1]。四选项互异，单选 4 题答案位置覆盖 0、1、3、2 四个下标；干扰项中的 (2x+1)(x−3)、(2x−3)(x+1)、(2x−1)(x+3) 在 x=0 处分别取值 −3、−3、−3 而原式取 3，均可排除。",
+    "unverifiedFacts": [
+      "《零基础通关讲义》中「代数与分式运算」的具体页码与例题题号未核实，manifest 留空",
+      "二轮强化练习的实际题量与题型以用户持有版本为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

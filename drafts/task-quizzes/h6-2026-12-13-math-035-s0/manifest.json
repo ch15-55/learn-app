@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-035#0",
+  "assessmentId": "assess-h6-2026-12-13-math-035-s0-v1",
+  "nodeId": "math-035",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第13讲「多元复合与隐函数求导」中「链式法则」的本小节讲解与例题，题稿只测一元/多元中间变量的链式法则与全导数，不测隐函数存在条件与隐函数求导公式。",
+  "scope": {
+    "fingerprint": "506a3fd17d31",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-13",
+    "taskMinutes": 90,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》",
+    "volume": "高等数学分册",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "高等数学 · 空间与多元微分 → 第13讲",
+    "section": "「多元复合与隐函数求导」中「链式法则」的本小节讲解与例题",
+    "exercisesScope": "第13讲配套练习·本小节基础例题/配套习题，从第1题起只做12道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "掌握一元中间变量的链式法则 dz/dt=f_u u′+f_v v′，按依赖路径求和" },
+    { "id": "G2", "text": "掌握多元中间变量的偏导链式法则 ∂z/∂x=f_u u_x+f_v v_x，会判断某条路径是否消失" },
+    { "id": "G3", "text": "区分全导数与偏导数：z=f(x,y) 且 y=y(x) 时 dz/dx=f_x+f_y y′" },
+    { "id": "G4", "text": "能对具体复合函数先求导函数再代值，保留所有路径的贡献" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-13-math-035-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/wrong 全空，无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-13-math-035-s0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-13-math-035-s0-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-13-math-035-s0-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-13-math-035-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第13讲 空间与多元微分 → 多元复合与隐函数求导 → 「链式法则」小节）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 3.13）：q1 按依赖图逐条路径检查公式结构；q2 用两条独立方法核对——链式法（f_u u′+f_v v′=4t³cos t−t⁴sin t）与先代入再求导（z=t⁴cos t 的导数），并用中心差商在 t=0.7、1.3 处数值比对，两种方法一致到 1e−6；q3 用 dz/dx=2xy+x²cos x 与直接对 x²sin x 求导互验；q4 计算 2e^{2t}+sin2t 在 t=0 为 2.0（math.exp 双精度）；q5 逐项检查路径求和、路径消失与漏项三种说法。",
+    "result": "5题答案与解析复核一致：q1=[1]、q2=[0]、q3=[2]、q4=[3]（值为 2）、q5=[0,1]；四选项互异，单选4题、多选1题，与答案数一致；五题全部落在当日「链式法则」小节范围内",
+    "unverifiedFacts": [
+      "张宇分册第13讲具体页码与「链式法则」小节段落划分未逐页核实，manifest 留空",
+      "配套练习第1题起的实际题号未核实，题稿不引用纸书题号"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

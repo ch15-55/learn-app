@@ -1,0 +1,100 @@
+[
+  {
+    "id": "A08",
+    "observed": {
+      "latestReading": "第2篇第3段",
+      "nextVocabulary": "第1篇第1段"
+    }
+  },
+  {
+    "id": "A02",
+    "observed": {
+      "originalStatus": "已提交证据",
+      "continuations": 1
+    }
+  },
+  {
+    "id": "A11",
+    "observed": {
+      "acceptedStringForIntegerRolloverMinute": true,
+      "acceptedNumberForBooleanRoastNotifications": true,
+      "typedReadError": "ClassCastException"
+    }
+  },
+  {
+    "id": "A01",
+    "observed": {
+      "completedConfirmedTasks": 1,
+      "unexpectedDebt": [
+        {
+          "from": "2026-10-10",
+          "taskId": "r4:2026-10-10:cs-118:理解"
+        }
+      ]
+    }
+  },
+  {
+    "id": "A10",
+    "observed": {
+      "originalDate": "2026-10-24",
+      "deferredTo": "2026-10-18"
+    }
+  },
+  {
+    "id": "A03",
+    "observed": {
+      "original": 7,
+      "assigned": 5,
+      "pending": 5
+    }
+  },
+  {
+    "id": "A05",
+    "observed": {
+      "notificationCallsForSameTask": 2
+    }
+  },
+  {
+    "id": "A12",
+    "observed": {
+      "remainingMinutes": 35,
+      "homeQueuedCount": 0,
+      "todayAllocated": 25
+    }
+  },
+  {
+    "id": "A04",
+    "observed": {
+      "notificationCalls": 1,
+      "receiptNotified": false,
+      "debtCount": 2
+    }
+  },
+  {
+    "id": "A07",
+    "observed": {
+      "node": "cs-126",
+      "prerequisites": "cs-125",
+      "budgetTaken": 25,
+      "completeError": "请先完成前置知识或在知识树中确认已掌握。"
+    }
+  },
+  {
+    "id": "A06",
+    "observed": {
+      "firstPractice": "本小节基础例题/配套习题，从第1题开始只做3 道；先遮住解答，核对后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。",
+      "nextPractice": "本小节基础例题/配套习题，从第1题开始只做3 道；先遮住解答，核对后结束。 最后用3分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。",
+      "completedUnits": 1
+    }
+  },
+  {
+    "id": "A09",
+    "observed": {
+      "oldSteps": 15,
+      "childSteps": 0,
+      "childMinutes": 25,
+      "oldMinutes": 25,
+      "childHasQuizDraft": false
+    }
+  }
+]

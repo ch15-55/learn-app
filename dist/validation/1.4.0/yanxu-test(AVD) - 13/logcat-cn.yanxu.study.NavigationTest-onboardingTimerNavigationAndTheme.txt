@@ -1,0 +1,1030 @@
+10-17 07:13:46.402  3802  3820 I TestRunner: started: onboardingTimerNavigationAndTheme(cn.yanxu.study.NavigationTest)
+10-17 07:13:46.447  3802  3819 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10219; state: ENABLED
+10-17 07:13:46.467  3802  3823 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+10-17 07:13:46.505  3802  3820 W FileTestStorage: Output properties is not supported.
+10-17 07:13:46.505  3802  3820 I Tracing : Tracer added: class androidx.test.platform.tracing.AndroidXTracer
+10-17 07:13:46.522  3802  3802 D EventInjectionStrategy: Creating injection strategy with input manager.
+10-17 07:13:46.522  3802  3802 W cn.yanxu.study: Accessing hidden method Landroid/hardware/input/InputManager;->getInstance()Landroid/hardware/input/InputManager; (unsupported, reflection, allowed)
+10-17 07:13:46.522  3802  3802 W cn.yanxu.study: Accessing hidden method Landroid/hardware/input/InputManager;->injectInputEvent(Landroid/view/InputEvent;I)Z (unsupported, reflection, allowed)
+10-17 07:13:46.522  3802  3802 W cn.yanxu.study: Accessing hidden field Landroid/hardware/input/InputManager;->INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH:I (unsupported, reflection, allowed)
+10-17 07:13:46.526  3802  3802 W cn.yanxu.study: Accessing hidden method Landroid/os/MessageQueue;->next()Landroid/os/Message; (unsupported, reflection, allowed)
+10-17 07:13:46.527  3802  3802 W cn.yanxu.study: Accessing hidden field Landroid/os/MessageQueue;->mMessages:Landroid/os/Message; (unsupported, reflection, allowed)
+10-17 07:13:46.528  3802  3802 W cn.yanxu.study: Accessing hidden method Landroid/os/Message;->recycleUnchecked()V (unsupported, reflection, allowed)
+10-17 07:13:46.529  3802  3820 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@9357da]
+10-17 07:13:46.780  3802  3820 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+10-17 07:13:46.964   698   892 W Parcel  : Expecting binder but got null!
+10-17 07:13:46.965   698   797 D SplashScreenView: Build android.window.SplashScreenView{94ee2b4 V.E...... ......ID 0,0-0,0}
+10-17 07:13:46.965   698   797 D SplashScreenView: Icon: view: null drawable: null size: 0
+10-17 07:13:46.965   698   797 D SplashScreenView: Branding: view: android.view.View{ae18edd G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+10-17 07:13:46.979   995   995 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+10-17 07:13:46.983  3802  3832 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+10-17 07:13:47.005  3802  3832 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+10-17 07:13:47.013  3802  3832 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+10-17 07:13:47.016   514  1714 W Binder  : Caught a RuntimeException from the binder stub implementation.
+10-17 07:13:47.016   514  1714 W Binder  : java.lang.ArrayIndexOutOfBoundsException: Array index out of range: 0
+10-17 07:13:47.016   514  1714 W Binder  : 	at android.util.ArraySet.valueAt(ArraySet.java:422)
+10-17 07:13:47.016   514  1714 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.updateContentCaptureOptions(ContentCapturePerUserService.java:733)
+10-17 07:13:47.016   514  1714 W Binder  : 	at com.android.server.contentcapture.ContentCapturePerUserService$ContentCaptureServiceRemoteCallback.setContentCaptureWhitelist(ContentCapturePerUserService.java:646)
+10-17 07:13:47.016   514  1714 W Binder  : 	at android.service.contentcapture.IContentCaptureServiceCallback$Stub.onTransact(IContentCaptureServiceCallback.java:115)
+10-17 07:13:47.016   514  1714 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+10-17 07:13:47.016   514  1714 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1244)
+10-17 07:13:47.018   995  1386 D EGL_emulation: app_time_stats: avg=12989.87ms min=6.26ms max=90858.72ms count=7
+10-17 07:13:47.021  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@7de3973 in: PRE_ON_CREATE
+10-17 07:13:47.022  3802  3802 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+10-17 07:13:47.116  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@7de3973 in: CREATED
+10-17 07:13:47.117  3802  3802 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=cn.yanxu.study.MainActivity@7de3973
+10-17 07:13:47.120  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@7de3973 in: STARTED
+10-17 07:13:47.121  3802  3802 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=cn.yanxu.study.MainActivity@7de3973
+10-17 07:13:47.129  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@7de3973 in: RESUMED
+10-17 07:13:47.130  3802  3802 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=cn.yanxu.study.MainActivity@7de3973
+10-17 07:13:47.141  3802  3802 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10219; state: DISABLED
+10-17 07:13:47.153  3802  3831 W Parcel  : Expecting binder but got null!
+10-17 07:13:47.269   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03f370
+10-17 07:13:47.423   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03e6b0
+10-17 07:13:47.423   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03cc10
+10-17 07:13:47.423   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03cc10
+10-17 07:13:47.423   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03e6b0
+10-17 07:13:47.443   995   995 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+10-17 07:13:47.443   995   995 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+10-17 07:13:47.452   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03ea10
+10-17 07:13:47.452   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03ea10
+10-17 07:13:47.476   698   892 D EGL_emulation: app_time_stats: avg=90748.99ms min=90748.99ms max=90748.99ms count=1
+10-17 07:13:47.548   382   608 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10219 pid=0
+10-17 07:13:47.548   382   608 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10219 => denied (381 us)
+10-17 07:13:47.548   382   608 W ServiceManager: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10219 pid=0
+10-17 07:13:47.548   382   608 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10219 => denied (326 us)
+10-17 07:13:47.548   382   608 W ServiceManager: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10219 pid=0
+10-17 07:13:47.548   382   608 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10219 => denied (361 us)
+10-17 07:13:47.556  3802  3831 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:13:47.559  3802  3831 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+10-17 07:13:47.561  3802  3831 D EGL_emulation: eglCreateContext: 0x77cd51d20710: maj 3 min 0 rcv 3
+10-17 07:13:47.565  3802  3831 D EGL_emulation: eglMakeCurrent: 0x77cd51d20710: ver 3 0 (tinfo 0x77cf6d939080) (first time)
+10-17 07:13:47.571   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040390
+10-17 07:13:47.571   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03e410
+10-17 07:13:47.571   698   892 D EGL_emulation: app_time_stats: avg=47504.74ms min=47504.74ms max=47504.74ms count=1
+10-17 07:13:47.594   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+10-17 07:13:47.594  3802  3831 I Gralloc4: mapper 4.x is not supported
+10-17 07:13:47.600   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+10-17 07:13:47.602   148   148 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+10-17 07:13:47.602  3802  3831 W Gralloc4: allocator 4.x is not supported
+10-17 07:13:47.611  3802  3831 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:13:47.838  3802  3802 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+10-17 07:13:47.849   514   540 W ziparchive: Unable to open '/data/app/~~sPliaMmiPYkL9SP_mPh4kQ==/cn.yanxu.study-SOQ_nbiTlO0sT88IyyAVmA==/base.dm': No such file or directory
+10-17 07:13:47.850   514   540 I ActivityTaskManager: Displayed cn.yanxu.study/.MainActivity: +1s50ms
+10-17 07:13:47.880   995  1476 D OneSearchSuggestProvider: Shut down the binder channel
+10-17 07:13:47.889  1127  3499 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+10-17 07:13:47.900  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+10-17 07:13:47.901   995  1009 I s.nexuslauncher: oneway function results for code 2 on binder at 0x77cce1d79200 will be dropped but finished with status UNKNOWN_TRANSACTION
+10-17 07:13:47.901  1127  3499 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+10-17 07:13:47.919   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03fbb0
+10-17 07:13:47.919   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03f4f0
+10-17 07:13:47.936  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+10-17 07:13:47.937  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, false)
+10-17 07:13:47.937  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:13:47.938  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:47.962   307  3843 I resolv  : GetAddrInfoHandler::run: {0 786432 0 983040 10119 0}
+10-17 07:13:47.970  1127  1184 W FontLog : Connection failure for https://fonts.gstatic.com/s/a/1ce09299afa726a379e0fd167e7306c15dfb290e2d2cbed1aaa873384fedfbe5.ttf [CONTEXT service_id=132 ]
+10-17 07:13:47.971  1127  2346 W FontLog : https://fonts.gstatic.com/s/a/1ce09299afa726a379e0fd167e7306c15dfb290e2d2cbed1aaa873384fedfbe5.ttf Status{statusCode=Unable to resolve host "fonts.gstatic.com": No address associated with hostname, resolution=null}; declaring failure [CONTEXT service_id=132 ]
+10-17 07:13:47.977  1127  3499 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unable to resolve host "fonts.gstatic.com": No address associated with hostname, resolution=null} [CONTEXT service_id=132 ]
+10-17 07:13:48.194   514   757 W InputManager-JNI: Input channel object '6317714 Splash Screen cn.yanxu.study (client)' was disposed without first being removed with the input manager!
+10-17 07:13:48.357   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040570
+10-17 07:13:48.357   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03e410
+10-17 07:13:48.358   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040930
+10-17 07:13:48.358   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040930
+10-17 07:13:48.358   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03e410
+10-17 07:13:48.490   698   892 D EGL_emulation: app_time_stats: avg=15.58ms min=1.48ms max=161.57ms count=44
+10-17 07:13:48.650  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+10-17 07:13:48.651  3802  3802 D InsetsController: show(ime(), fromIme=false)
+10-17 07:13:48.651  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+10-17 07:13:48.651  3802  3802 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{126a078 VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+10-17 07:13:48.677  3802  3802 I AssistStructure: Flattened final assist data: 980 bytes, containing 1 windows, 6 views
+10-17 07:13:48.692  1759  1759 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10135; state: ENABLED
+10-17 07:13:48.695  2404  2510 I CarrierServices: [41] fzj.run: delay time out, reset attempts 2 and process SIM event
+10-17 07:13:48.699  2404  2510 W CarrierServices: [41] fzg.a: (Sim): process intent: android.intent.action.SIM_STATE_CHANGED
+10-17 07:13:48.701  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:48.703  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+10-17 07:13:48.715  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, false)
+10-17 07:13:48.722  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:13:48.725  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:48.726  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+10-17 07:13:48.727  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:13:48.727  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:48.727  1759  1759 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+10-17 07:13:48.729  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onCreateInputView():1768 onCreateInputView()
+10-17 07:13:48.745  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false}]}, false)
+10-17 07:13:48.746  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:48.749  1759  1759 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+10-17 07:13:48.751  1759  2201 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:48.759  2404  2510 I CarrierServices: [41] fzg.o: (Sim): Processing an intent
+10-17 07:13:48.762  2404  2510 I CarrierServices: [41] fzg.z: (Sim): Ignoring duplicate SIM state: ABSENT
+10-17 07:13:48.797  1127  1127 I GmsCoreXrpcWrapper: Returning a channel provider with trafficStatsTag=18692 trafficStatsUid=-1
+10-17 07:13:48.809  3802  3802 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{126a078 VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+10-17 07:13:48.868  1759  1759 W InputConnectionWrapper: InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 116 ms
+10-17 07:13:48.870  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+10-17 07:13:48.881  1759  1759 I LatinIme: LatinIme.<init>():328 Language = en-US
+10-17 07:13:48.882  1759  2201 W MetricsManager: MetricsManager.addProcessorImpl():614 Processor dzr@a26e9fd already exists.
+10-17 07:13:48.882  1127  1127 W AutofillChimeraService: Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+10-17 07:13:48.889  1759  1759 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+10-17 07:13:48.889  1759  1759 I Delight5Facilitator: Delight5Facilitator.resetDecoder():954 resetDecoder() : Locale = [en_US]
+10-17 07:13:48.896  1759  1759 I Delight5Decoder: Delight5DecoderWrapper.createOrResetDecoder():341 Decoder reset
+10-17 07:13:48.981  1759  2221 I MainLanguageModelLoader: MainLanguageModelLoader.call():145 Running LM loader for [en_US]
+10-17 07:13:48.982  1759  1759 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false}], IncognitoMode = false, DeviceLocked = false
+10-17 07:13:48.984  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+10-17 07:13:48.985  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+10-17 07:13:48.988  1759  2221 I DelightDataFileManagerLanguageModelProvider: DelightDataFileManagerLanguageModelProvider.fetchLanguageModel():73 find data en-US delight
+10-17 07:13:48.993  1759  3851 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+10-17 07:13:48.993  1759  3851 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+10-17 07:13:48.995  1759  1759 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+10-17 07:13:49.012  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=false)
+10-17 07:13:49.015  1759  1759 I KeyboardManager: KeyboardManager.requestKeyboard():146 Creating keyboard prime, imeId=ime_english_united_states, cacheKey=theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_materiallight_phone
+10-17 07:13:49.017  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:49.018  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+10-17 07:13:49.019  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBackgroundFrameVisibility():357 Set background frame visibility. old:8, new:8
+10-17 07:13:49.019  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:49.020  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:49.024  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+10-17 07:13:49.027  1759  1759 W FDL     : FDL logging failed. Add a dependency for Firebase Analytics to your app to enable logging of Dynamic Link events.
+10-17 07:13:49.029  1759  1759 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+10-17 07:13:49.043  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+10-17 07:13:49.044   382  1154 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10135 pid=0
+10-17 07:13:49.044   382  1154 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10135 => denied (188 us)
+10-17 07:13:49.044   382  1154 W ServiceManager: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10135 pid=0
+10-17 07:13:49.044   382  1154 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10135 => denied (57 us)
+10-17 07:13:49.044   382  1154 W ServiceManager: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10135 pid=0
+10-17 07:13:49.044   382  1154 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10135 => denied (117 us)
+10-17 07:13:49.045  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+10-17 07:13:49.054  1759  2480 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+10-17 07:13:49.060  1759  2480 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+10-17 07:13:49.061  1759  2480 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+10-17 07:13:49.073  1759  2220 I SuperDelight: SuperDelightBundledMetadataParser.addSystemLms():200 system lm dir /system/usr/share/ime/google/d3_lms does not exist or is not readable
+10-17 07:13:49.073  1759  2220 I SuperDelight: SuperDelightBundledMetadataParser.parse():190 SuperDelightBundledMetadataParser#parse(): manifest parsed with 1 packs
+10-17 07:13:49.079  1759  2221 I SuperDelight: SuperDelightManager.syncBundledLanguageModels():734 syncBundledLanguageModels(): clearing bundled_delight selection
+10-17 07:13:49.086  1759  2221 I LmManager: LmManager.asyncUpdateEnabledLanguageModels():90 asyncUpdateEnabledLanguageModels()
+10-17 07:13:49.086  1759  2221 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+10-17 07:13:49.088  1759  2221 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2023020919 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+10-17 07:13:49.092  1759  2221 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+10-17 07:13:49.094  1759  2221 I SuperDelight: SuperDelightManager.initializeOverridesSuperpacks():402 initializeOverridesSuperpacks()
+10-17 07:13:49.095  1759  2221 I DelightDataFileManagerLanguageModelProvider: DelightDataFileManagerLanguageModelProvider.fetchLanguageModel():73 find data en-US delight
+10-17 07:13:49.096  1759  2221 I LmManager: LmManager.asyncUpdateEnabledLanguageModels():90 asyncUpdateEnabledLanguageModels()
+10-17 07:13:49.101  1759  2221 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+10-17 07:13:49.102  1759  2221 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2023020919 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+10-17 07:13:49.103  1759  2221 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+10-17 07:13:49.103  1759  2221 I SuperDelight: SuperDelightManager.initializeOverridesSuperpacks():402 initializeOverridesSuperpacks()
+10-17 07:13:49.106  1759  2273 I JobSchedulerImpl: JobSchedulerImpl.cancel():125 Cancel task: DlamTrainingTask. Not pending.
+10-17 07:13:49.106  1759  2221 I MainLanguageModelLoader: MainLanguageModelLoader.updateLmAvailableState():392 updateLmAvailableState(): locale? en_US prevState? AVAILABLE
+10-17 07:13:49.106  1759  2221 I MainLanguageModelLoader: MainLanguageModelLoader.updateLmAvailableState():428 updateLmAvailableState(): locale? en_US newState? AVAILABLE
+10-17 07:13:49.106  1759  2221 I Delight5Facilitator: BlocklistLoader.call():37 Running blocklist loader
+10-17 07:13:49.108  1759  2221 I Delight5Facilitator: ContactsLanguageModelLoader.call():35 Running contacts language model loader
+10-17 07:13:49.117  1759  2212 I SuperDelight: SuperDelightManager.initializeBundledDelightSuperpacks():376 initializeBundledDelightSuperpacks()
+10-17 07:13:49.119  1759  2480 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:13:49.125  1759  2221 I Delight5Facilitator: ContactsLanguageModelLoader.call():47 Contacts language model is unloaded: preferences=false, deviceLocked=false
+10-17 07:13:49.127   868   868 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:1594983267
+10-17 07:13:49.129  1759  2221 I Delight5Facilitator: PersonalLanguageModelLoader.call():44 Running personal language model loader
+10-17 07:13:49.129  1759  2221 I Delight5Facilitator: UserHistoryLanguageModelLoader.call():82 Running user history language model loader
+10-17 07:13:49.131  1759  2480 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+10-17 07:13:49.138  1759  2480 D EGL_emulation: eglCreateContext: 0x77cd51d56290: maj 3 min 0 rcv 3
+10-17 07:13:49.149  1759  2480 D EGL_emulation: eglMakeCurrent: 0x77cd51d56290: ver 3 0 (tinfo 0x77cf7710b080) (first time)
+10-17 07:13:49.183   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+10-17 07:13:49.184  1759  2480 I Gralloc4: mapper 4.x is not supported
+10-17 07:13:49.193   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+10-17 07:13:49.195   148   148 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+10-17 07:13:49.196  1759  2480 W Gralloc4: allocator 4.x is not supported
+10-17 07:13:49.203  1759  2221 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = false
+10-17 07:13:49.209  1127  1138 W System  : A resource failed to call close.
+10-17 07:13:49.209  1127  1138 W System  : A resource failed to call close.
+10-17 07:13:49.210  1759  2480 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:13:49.212  1759  2221 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = true
+10-17 07:13:49.213  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():114 Emoji shortcut file does not exist.
+10-17 07:13:49.213  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 0 emoji shortcut maps loaded.
+10-17 07:13:49.214  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
+10-17 07:13:49.215  1759  2221 I Delight5Facilitator: EmailLanguageModelLoader.call():30 Running email language model loader
+10-17 07:13:49.217  1759  2221 I Delight5Facilitator: KeyCorrectionTfliteModelLoader.call():29 Running Key Correction Tflite Model loader
+10-17 07:13:49.217  1759  2221 I Delight5Facilitator: RankingModelLoader.call():28 Running Ranking Model loader
+10-17 07:13:49.271  1759  1775 I putmethod.latin: Background concurrent copying GC freed 37638(1669KB) AllocSpace objects, 6(248KB) LOS objects, 49% free, 8417KB/16MB, paused 31us,20us total 242.451ms
+10-17 07:13:49.271  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 1, version [2022101700]
+10-17 07:13:49.278  1759  2220 I SuperDelight: SuperDelightDownloadMetadataParser.parse():185 SuperDelightDownloadMetadataParser#parse(delight): Manifest parsed with 885 packs
+10-17 07:13:49.281  1759  2212 I SuperDelight: SuperDelightManager.lambda$registerAndUpgradeSuperpacks$5():476 SuperDelightManager#registerAndUpgradeSuperpacks(delight): current 2023020919, required 2023020919
+10-17 07:13:49.282  1759  2212 I SuperDelight: SuperDelightManager.lambda$registerAndUpgradeSuperpacks$5():476 SuperDelightManager#registerAndUpgradeSuperpacks(delight): current 2023020919, required 2023020919
+10-17 07:13:49.295  1759  2212 I SuperDelight: SuperDelightManager.lambda$syncOverridesLanguageModels$14():689 SuperDelightManager#syncOverridesLanguageModels(): Superpack delight_overrides not found or negative version provided
+10-17 07:13:49.296  1759  2212 I SuperDelight: SuperDelightManager.lambda$syncOverridesLanguageModels$14():689 SuperDelightManager#syncOverridesLanguageModels(): Superpack delight_overrides not found or negative version provided
+10-17 07:13:49.310  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:49.311  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:49.311  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:49.343  1759  2220 I SP      : Registering bundled_delight.2022101700, url: null, constraints: *:*:*:*, flags: *, requested: 2022101700, current: 2022101700
+10-17 07:13:49.345  1759  2220 I SP      : Registering emoji.2023020111, url: https://www.gstatic.com/android/keyboard/modelpack/emoji/20230201113008/superpacks_manifest.zip, constraints: m:*:*:*, flags: *, requested: 2023020111, current: 2023020111
+10-17 07:13:49.351  1759  2220 I SP      : Registering bundled_emoji.2023020111, url: null, constraints: m:*:*:*, flags: *, requested: 2023020111, current: 2023020111
+10-17 07:13:49.362  1759  2220 I SP      : Registering kc_tflite_model.20220919, url: https://www.gstatic.com/android/keyboard/kc_triggering_model/superpacks-manifest-20220805_235142.json, constraints: W:*:*:*, flags: bg, requested: 20220919, current: -1
+10-17 07:13:49.362  1759  2220 I SP      : Registering kc_tflite_model.20220919, url: https://www.gstatic.com/android/keyboard/kc_triggering_model/superpacks-manifest-20220805_235142.json, constraints: W:*:*:*, flags: bg, requested: 20220919, current: -1
+10-17 07:13:49.362  1759  2220 I SP      : Registering kc_tflite_model.20220919, url: https://www.gstatic.com/android/keyboard/kc_triggering_model/superpacks-manifest-20220805_235142.json, constraints: W:*:*:*, flags: bg, requested: 20220919, current: -1
+10-17 07:13:49.363  1759  2212 I SuperDelight: SuperDelightManager.initializeBundledDelightSuperpacks():376 initializeBundledDelightSuperpacks()
+10-17 07:13:49.364  1759  2211 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight_overrides sync success, adding to data file manager
+10-17 07:13:49.374  1759  2212 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight_overrides sync success, adding to data file manager
+10-17 07:13:49.375  1759  2211 I SuperDelight: SuperDelightManager.lambda$syncDownloadableLanguageModels$8():568 SuperDelightManager#syncDownloadableLanguageModels(delight): [OnDevice] Syncing for version 2023020919
+10-17 07:13:49.379  1759  2212 I SuperDelight: SuperDelightManager.lambda$syncDownloadableLanguageModels$8():568 SuperDelightManager#syncDownloadableLanguageModels(delight): [OnDevice] Syncing for version 2023020919
+10-17 07:13:49.415  1759  2529 I tflite  : Initialized TensorFlow Lite runtime.
+10-17 07:13:49.429  1759  2220 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 1 candidates
+10-17 07:13:49.440  1759  2529 E native  : E0000 00:00:1792221229.436299    2529 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/adapt_state.en.dat: No such file or directory [2]
+10-17 07:13:49.444  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():671 Loaded main LM 1.en
+10-17 07:13:49.444  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 7, version [n/a]
+10-17 07:13:49.444  1759  2529 I native  : I0000 00:00:1792221229.444526    2529 blocklist-assembly.cc:121] LoadBlocklist en
+10-17 07:13:49.447  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 7.en
+10-17 07:13:49.448  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 4, version [n/a]
+10-17 07:13:49.451  1759  2220 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 4 pending: manifests:expressive_concepts_triggering-2022062400 {m:b:u:l, bg}, manifests:transformer_expression-2023012522 {m:b:u:l, bg}, delight:main_en_840_2022102600_1 * {m:b:u:l, bg}, manifests:kc_tflite_model-20220919 {W:b:u:l, bg}
+10-17 07:13:49.452  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 4.en
+10-17 07:13:49.452  1759  2220 I SP      : Registering next-word-predictor.20230317, url: https://www.gstatic.com/android/keyboard/next_word_predictor/prod/superpacks-manifest-20230309_154225.json, constraints: *:*:*:*, flags: *, requested: 20230317, current: -1
+10-17 07:13:49.452  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 3, version [n/a]
+10-17 07:13:49.453  1759  2220 I SuperpacksManagerImpl: SuperpacksManagerImpl$3$1.onFailure():577 kc_tflite_model.registerManifest() cancelled
+10-17 07:13:49.453  1759  2220 I SuperpacksManagerImpl: SuperpacksManagerImpl$3$1.onFailure():577 kc_tflite_model.registerManifest() cancelled
+10-17 07:13:49.456  1759  2220 I SP      : Registering bundled_delight.2022101700, url: null, constraints: *:*:*:*, flags: *, requested: 2022101700, current: 2022101700
+10-17 07:13:49.458  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 3.en
+10-17 07:13:49.462  1759  2211 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():774 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2022101700
+10-17 07:13:49.462  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:49.462  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:49.478  1759  2220 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/next_word_predictor/prod/superpacks-manifest-20230309_154225.json to next-word-predictor-20230317.fetched (constraints: m:b:u:l)
+10-17 07:13:49.480  1759  2220 I EmojiSlicingStrategy: EmojiSlicingStrategy.matchEnabledLocalesWithPackLocales():127 matchEnabledLocalesWithPackLocales() : User enabled 1 locales; returning 1 slices
+10-17 07:13:49.480  1759  2220 I SP      : Syncing bundled_emoji (2023020111) with slices: [{7b9ddb0b8c001e17cee03b1edf554b20, m:*:*:*}], metadata: false
+10-17 07:13:49.493  1759  2220 I EmojiSlicingStrategy: EmojiSlicingStrategy.matchEnabledLocalesWithPackLocales():127 matchEnabledLocalesWithPackLocales() : User enabled 1 locales; returning 1 slices
+10-17 07:13:49.493  1759  2220 I SP      : Syncing emoji (2023020111) with slices: [{60932fe37d5f6d7a3e60488d8a1755c4, m:*:*:*}], metadata: false
+10-17 07:13:49.496  1759  3855 I SP      : All downloads are paused waiting for connectivity.
+10-17 07:13:49.500  1759  2220 I SP      : Registering expressive_concepts_triggering.2022062400, url: https://www.gstatic.com/android/keyboard/modelpack/expressive_concepts_triggering/2022062400/superpacks_manifest.json, constraints: *:*:*:*, flags: *, requested: 2022062400, current: -1
+10-17 07:13:49.507  1759  2220 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():68 DownloadSlicing#getSlices() : Locale = [en_US]
+10-17 07:13:49.509  1759  2211 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():774 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2022101700
+10-17 07:13:49.511  1759  2220 I ForegroundDownloadTrackerImpl: ForegroundDownloadTrackerImpl.canUseForegroundDownload():263 Foreground download is disabled since network is not available.
+10-17 07:13:49.511  1759  2220 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():125 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_840_2022102600_1, m:*:*:*}], last batch=true, sync metadata=false}
+10-17 07:13:49.512  1759  2220 I SP      : Syncing delight (2023020919) with slices: [{main_en_840_2022102600_1, m:*:*:*}], metadata: false
+10-17 07:13:49.513  1759  2220 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():68 DownloadSlicing#getSlices() : Locale = [en_US]
+10-17 07:13:49.516  1759  2220 I ForegroundDownloadTrackerImpl: ForegroundDownloadTrackerImpl.canUseForegroundDownload():263 Foreground download is disabled since network is not available.
+10-17 07:13:49.516  1759  2220 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():125 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_840_2022102600_1, m:*:*:*}], last batch=true, sync metadata=false}
+10-17 07:13:49.516  1759  2220 I SP      : Syncing delight (2023020919) with slices: [{main_en_840_2022102600_1, m:*:*:*}], metadata: false
+10-17 07:13:49.547  3802  3831 D EGL_emulation: app_time_stats: avg=81.32ms min=13.29ms max=700.87ms count=21
+10-17 07:13:49.590  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: InputConnectionWrapper.waitForInputConnectionFutureInternal():1530 Failed to get the input connection call's result.
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: java.util.concurrent.TimeoutException: Waited 500 milliseconds (plus 886659 nanoseconds delay) for muo@b3bced9[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], hux@653609e]]]
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at mrp.get(PG:46)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hvf.h(PG:1)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hvf.w(PG:5)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at pgk.q(PG:5)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at dfg.R(PG:9)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hug.ih(PG:1)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at huw.call(PG:1)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hrm.k(PG:2)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hrm.ih(PG:1)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hrd.ih(PG:1)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hrd.ih(PG:1)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hqr.l(PG:1)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at dqf.e(PG:2)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at com.google.android.apps.inputmethod.libs.latin5.LatinIme.p(PG:1)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at dfg.aJ(PG:6)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at des.a(PG:2)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hvo.p(PG:7)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at hvf.b(PG:14)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at dfg.onUpdateSelection(PG:5)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at android.inputmethodservice.InputMethodService$InputMethodSessionImpl.updateSelection(InputMethodService.java:1185)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at android.inputmethodservice.IInputMethodSessionWrapper.executeMessage(IInputMethodSessionWrapper.java:107)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at android.os.Looper.loopOnce(Looper.java:201)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at android.os.Looper.loop(Looper.java:288)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at java.lang.reflect.Method.invoke(Native Method)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+10-17 07:13:49.635  1759  1759 E InputConnectionWrapper: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+10-17 07:13:49.635  1759  1759 W InputConnectionWrapper: InputConnectionWrapper.recordDuration():1451 IPC IC_GET_TEXT_BEFORE_CURSOR took 505 ms
+10-17 07:13:49.648  1759  2220 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 1 candidates
+10-17 07:13:49.671  3802  3802 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+10-17 07:13:49.672  3802  3802 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+10-17 07:13:49.681  1759  2220 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 4 pending: manifests:transformer_expression-2023012522 {m:b:u:l, bg}, delight:main_en_840_2022102600_1 * {m:b:u:l, bg}, manifests:kc_tflite_model-20220919 {W:b:u:l, bg}, manifests:expressive_concepts_triggering-2022062400 {m:b:u:l, bg}
+10-17 07:13:49.683  1759  2220 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():39 BundledSlicing#getSlices() : Locale = [en_US]
+10-17 07:13:49.683  1759  2220 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():65 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2022051700_2], last batch=true, sync metadata=false}
+10-17 07:13:49.683  1759  2220 I SP      : Syncing bundled_delight (2022101700) with slices: [main_en_us_2022051700_2], metadata: false
+10-17 07:13:49.694  3802  3802 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+10-17 07:13:49.747  1759  2220 I SP.FP   : Fetched file delight:main_en_840_2022102600_1.fst-decompress.fetched is found with 4030448 bytes, expected: 20290852, will resume fetching with  partial file.
+10-17 07:13:49.751  1759  1759 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10135; state: ENABLED
+10-17 07:13:49.759  1759  2220 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 1 candidates
+10-17 07:13:49.784  1759  2220 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 4 pending: manifests:transformer_expression-2023012522 {m:b:u:l, bg}, manifests:kc_tflite_model-20220919 {W:b:u:l, bg}, manifests:expressive_concepts_triggering-2022062400 {m:b:u:l, bg}, delight:main_en_840_2022102600_1 * {m:b:u:l, bg}
+10-17 07:13:49.787  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:49.829  1759  2220 I SP      : GC for 'delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+10-17 07:13:49.829  1759  1759 I KeyboardViewHelper: KeyboardViewHelper.getView():170 Get view with height ratio:1.000000
+10-17 07:13:49.830  1759  2220 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():39 BundledSlicing#getSlices() : Locale = [en_US]
+10-17 07:13:49.830  1759  2220 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():65 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2022051700_2], last batch=true, sync metadata=false}
+10-17 07:13:49.830  1759  2220 I SP      : Syncing bundled_delight (2022101700) with slices: [main_en_us_2022051700_2], metadata: false
+10-17 07:13:49.830  1759  2220 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+10-17 07:13:49.832  1759  2212 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+10-17 07:13:49.842  1127  1320 I FontLog : Received query Google Sans Text, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+10-17 07:13:49.842  1127  1320 I FontLog : Query [Google Sans Text] resolved to {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+10-17 07:13:49.845  1127  1320 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+10-17 07:13:49.845  1127  1320 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+10-17 07:13:49.865  1127  1320 I FontLog : Pulling font file for id = 11, cache size = 9 [CONTEXT service_id=132 ]
+10-17 07:13:49.874  1127  1320 I FontLog : Received query Google Sans Text, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+10-17 07:13:49.875  1127  1320 I FontLog : Query [Google Sans Text] resolved to {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+10-17 07:13:49.878  1127  1320 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+10-17 07:13:49.878  1127  1320 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+10-17 07:13:49.884  1127  1320 I FontLog : Pulling font file for id = 12, cache size = 8 [CONTEXT service_id=132 ]
+10-17 07:13:49.895  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:49.895  1759  1759 I SoftKeyboardView: SoftKeyboardView.setMaxHeight():731 Set max keyboard height:1804.
+10-17 07:13:49.898  1127  1320 I FontLog : Received query Google Sans Text:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+10-17 07:13:49.898  1127  1320 I FontLog : Query [Google Sans Text:500] resolved to {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+10-17 07:13:49.899  1127  1320 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+10-17 07:13:49.899  1127  1320 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+10-17 07:13:49.902  1127  1320 I FontLog : Pulling font file for id = 13, cache size = 9 [CONTEXT service_id=132 ]
+10-17 07:13:49.904  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:49.904  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+10-17 07:13:49.905  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:49.907  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+10-17 07:13:49.907  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:49.907  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+10-17 07:13:49.907  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+10-17 07:13:49.909  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:49.910  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:49.917  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:49.917  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:49.919  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:49.935  1759  2220 I SP      : Registering transformer_expression.2023012522, url: https://www.gstatic.com/android/keyboard/modelpack/transformer_expression/2023012522/superpacks_manifest.json, constraints: *:*:*:*, flags: *, requested: 2023012522, current: -1
+10-17 07:13:50.019  1127  3554 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService started execution. cause:4 exec_start_elapsed_seconds: 137 [CONTEXT service_id=218 ]
+10-17 07:13:50.035  1759  2220 I SuperDelight: SuperDelightDownloadMetadataParser.parse():185 SuperDelightDownloadMetadataParser#parse(delight): Manifest parsed with 885 packs
+10-17 07:13:50.036  1127  2100 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.indexapi.OneoffRebuildIndexService finished executing. cause:4 result: 3 elapsed_millis: 28 uptime_millis: 28 exec_start_elapsed_seconds: 137 [CONTEXT service_id=218 ]
+10-17 07:13:50.052  1759  2211 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight sync success, adding to data file manager
+10-17 07:13:50.052  1759  2211 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+10-17 07:13:50.069  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: 2023011913_en[3]
+10-17 07:13:50.069  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: 2023011913_en[3]
+10-17 07:13:50.084  1759  2220 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 1 candidates
+10-17 07:13:50.108  1759  2220 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 4 pending: manifests:kc_tflite_model-20220919 {W:b:u:l, bg}, manifests:expressive_concepts_triggering-2022062400 {m:b:u:l, bg}, delight:main_en_840_2022102600_1 * {m:b:u:l, bg}, manifests:transformer_expression-2023012522 {m:b:u:l, bg}
+10-17 07:13:50.109  1759  2220 I SP      : Sync for bundled_emoji succeeded in 630 ms: no changes
+10-17 07:13:50.109  1759  2220 I SP      : Sync for emoji succeeded in 630 ms: no changes
+10-17 07:13:50.112  1759  2220 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+10-17 07:13:50.117  1759  2220 I LmManager: LmManager$1.onFailure():81 Bundled delight sync failed
+10-17 07:13:50.117  1759  2220 I LmManager: java.util.concurrent.CancellationException: Task was cancelled.
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mrp.s(PG:3)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mrp.get(PG:4)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mgr.Q(PG:1)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mfu.V(PG:2)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mtg.run(PG:4)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at msq.execute(PG:1)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mrp.q(PG:1)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mrp.k(PG:12)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mrp.p(PG:5)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at msm.c(PG:2)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mso.e(PG:2)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at mtr.run(PG:8)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at hbs.run(PG:2)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:13:50.117  1759  2220 I LmManager: 	at hbf.run(PG:2)
+10-17 07:13:50.120  1759  2220 I SP      : GC for 'bundled_emoji' (10) with ttl of 0 ms took 0 ms (0/0/0)
+10-17 07:13:50.120  1759  2220 I SP      : GC for 'emoji' (10) with ttl of 0 ms took 0 ms (0/0/0)
+10-17 07:13:50.121  1759  2220 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): bundled_delight.sync cancelled; expected if new request supersedes pending one.
+10-17 07:13:50.121  1759  2212 I SuperDelight: SuperDelightManager$2.onSuccess():635 bundled_delight sync success, adding to data file manager
+10-17 07:13:50.122  1759  2212 I DataFileManager: DataFileManager.removeDataWithoutNotify():199 removing data en-US bundled_delight
+10-17 07:13:50.124  3802  3802 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+10-17 07:13:50.125  1759  1759 W InputConnectionWrapper: InputConnectionWrapper.recordDuration():1451 IPC IC_GET_TEXT_BEFORE_CURSOR took 205 ms
+10-17 07:13:50.130  1759  1759 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+10-17 07:13:50.145  1759  2336 I EmojiSuperpacksManager: EmojiSuperpacksManager.processPackSet():498 processPackSet() : isBundled = true
+10-17 07:13:50.148  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBackgroundFrameVisibility():357 Set background frame visibility. old:8, new:8
+10-17 07:13:50.149  1759  2221 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = false
+10-17 07:13:50.150  1759  2221 I EmojiSuperpacksManager: EmojiSuperpacksManager.sync():429 Already registered manifest for emoji
+10-17 07:13:50.152  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():117 Reading en_US emoji shortcuts
+10-17 07:13:50.165  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():134 Read en_US emoji shortcuts successfully.
+10-17 07:13:50.175  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 1 emoji shortcut maps loaded.
+10-17 07:13:50.177  1759  3860 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:13:50.177  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
+10-17 07:13:50.179  1759  3860 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+10-17 07:13:50.186  1759  3860 D EGL_emulation: eglCreateContext: 0x77cd51d59050: maj 3 min 0 rcv 3
+10-17 07:13:50.192  1759  3860 D EGL_emulation: eglMakeCurrent: 0x77cd51d59050: ver 3 0 (tinfo 0x77cf7710b100) (first time)
+10-17 07:13:50.196  1759  2220 I SP      : Sync for bundled_delight succeeded in 367 ms: {added: [main_en_us_2022051700_2], metadata: false
+10-17 07:13:50.197  1759  2336 I EmojiSuperpacksManager: EmojiSuperpacksManager.processPackSet():498 processPackSet() : isBundled = false
+10-17 07:13:50.198  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():117 Reading en_US emoji shortcuts
+10-17 07:13:50.204  1759  1759 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:13:50.260  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():134 Read en_US emoji shortcuts successfully.
+10-17 07:13:50.281  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 1 emoji shortcut maps loaded.
+10-17 07:13:50.294  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
+10-17 07:13:50.313  1759  2220 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+10-17 07:13:50.313  1759  2220 I LmManager: LmManager$1.onSuccess():76 Bundled delight sync success
+10-17 07:13:50.317  1759  2220 I EmojiSlicingStrategy: EmojiSlicingStrategy.matchEnabledLocalesWithPackLocales():127 matchEnabledLocalesWithPackLocales() : User enabled 1 locales; returning 1 slices
+10-17 07:13:50.317  1759  2220 I SP      : Syncing emoji (2023020111) with slices: [{60932fe37d5f6d7a3e60488d8a1755c4, m:*:*:*}], metadata: false
+10-17 07:13:50.325  1759  2211 I SuperDelight: SuperDelightManager$2.onSuccess():635 bundled_delight sync success, adding to data file manager
+10-17 07:13:50.325  1759  2211 I DataFileManager: DataFileManager.addDataWithoutNotify():166 adding data en-US bundled_delight
+10-17 07:13:50.408  1759  2220 I SP      : Sync for emoji succeeded in 95 ms: no changes
+10-17 07:13:50.409  1759  2220 I SP      : GC for 'emoji' (10) with ttl of 0 ms took 1 ms (0/1/0)
+10-17 07:13:50.549  3802  3831 D EGL_emulation: app_time_stats: avg=14.07ms min=5.37ms max=44.78ms count=55
+10-17 07:13:50.842  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, true)
+10-17 07:13:50.843  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:13:50.843  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:50.843  1759  1759 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+10-17 07:13:50.843  1759  1759 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{IME_SESSION=1792221228870, INPUT_VIEW_SESSION=1792221228745, TRAINING_CACHE_SESSION=1792221228983, INPUT_SESSION=1792221228727}], ending it now.
+10-17 07:13:50.843  1759  1759 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{IME_SESSION=1792221228870, INPUT_VIEW_SESSION=1792221228745, TRAINING_CACHE_SESSION=1792221228983, INPUT_SESSION=1792221228727}], ending it now.
+10-17 07:13:50.859  1759  1780 I OpenGLRenderer: Davey! duration=1800ms; Flags=1, FrameTimelineVsyncId=14228, IntendedVsync=136051246364, Vsync=137117912988, InputEventId=0, HandleInputStart=137131155312, AnimationStart=137131155939, PerformTraversalsStart=137131156085, DrawStart=137155267753, FrameDeadline=136067913030, FrameInterval=137130879276, FrameStartTime=16666666, SyncQueued=137233392894, SyncStart=137233574474, IssueDrawCommandsStart=137234160489, SwapBuffers=137702494605, FrameCompleted=137852195660, DequeueBufferDuration=2715, QueueBufferDuration=185783, GpuCompleted=137852195660, SwapBuffersCompleted=137838352551, DisplayPresentTime=288234774265332736, CommandSubmissionCompleted=137702494605,
+10-17 07:13:50.898  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:50.898  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:50.913  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:50.916  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:50.916  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:50.921  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:51.074  3802  3802 D InsetsController: show(ime(), fromIme=true)
+10-17 07:13:51.078  1759  1759 W InputConnectionWrapper: InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 231 ms
+10-17 07:13:51.085  1759  1759 I InputBundle: InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+10-17 07:13:51.093  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+10-17 07:13:51.094  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+10-17 07:13:51.095  1759  1759 E native  : E0000 00:00:1792221231.095624    1759 key-correction-manager.cc:322] User feature cache is not ready for key correction!
+10-17 07:13:51.096  1759  1759 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+10-17 07:13:51.096  1759  2201 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+10-17 07:13:51.097  1759  1759 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+10-17 07:13:51.097  1759  1759 E SessionManager: SessionManager.beginSession():60 Try to begin a session [IME_SESSION] whose parent [INPUT_VIEW_SESSION] hasn't begun.
+10-17 07:13:51.098  1759  1759 I AndroidIME: AbstractIme.onActivate():86 PasswordIme.onActivate() : EditorInfo = inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+10-17 07:13:51.099  1759  1759 I KeyboardManager: KeyboardManager.requestKeyboard():146 Creating keyboard prime, imeId=password, cacheKey=theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_materiallight_phone
+10-17 07:13:51.101  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, true)
+10-17 07:13:51.102  1759  2201 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.103  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:51.103  1759  1759 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+10-17 07:13:51.132  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+10-17 07:13:51.134  1759  1759 I AndroidIME: AbstractIme.onDeactivate():207 PasswordIme.onDeactivate()
+10-17 07:13:51.136  1759  1759 I AndroidIME: AbstractIme.onActivate():86 PasswordIme.onActivate() : EditorInfo = inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+10-17 07:13:51.137  1759  1759 I KeyboardManager: KeyboardManager.requestKeyboard():128 Using cached keyboard prime, imeId=password
+10-17 07:13:51.141  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.141  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.141  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+10-17 07:13:51.142  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:51.142  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:51.144  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:51.145  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:51.145  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+10-17 07:13:51.148  1759  1759 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+10-17 07:13:51.149  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.151  1759  2529 W Delight5Decoder: Delight5DecoderWrapper.shouldAbandonMessage():1983 Detected old [FetchSuggestions] request in background: 3<5
+10-17 07:13:51.155  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:51.155  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:51.162  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:51.163  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.164  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.167  1759  2201 I LstmExtension: LstmExtension.onCreate():110 onCreate(): Finished in 0 ms
+10-17 07:13:51.169  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:51.170  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=1, keyboard existence=false)
+10-17 07:13:51.171  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=1, keyboard existence=false)
+10-17 07:13:51.171  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:51.172  1759  1759 I AndroidIME: KeyboardViewManager.saveKeyboardBottomGap():282 realScreenHeight: 0 screenHeightInInches: 5.714286
+10-17 07:13:51.172  1759  1759 I AndroidIME: keyboardHolderHeight: 757 navigationHeight: 126
+10-17 07:13:51.172  1759  1759 I AndroidIME: getKeyboardBodyViewHolderPaddingBottom(): 0 getKeyboardBottomGapFromScreen(): 0
+10-17 07:13:51.172  1759  1759 I AndroidIME: keyboardBottomGap: 126 bodyViewHolderBottomPadding: 0
+10-17 07:13:51.172  1759  1759 I AndroidIME: decorViewStableInsetBottom: 126 updated: false
+10-17 07:13:51.173  1759  1759 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+10-17 07:13:51.173  1759  2215 W JobInfoUtil: JobInfoUtil.setJobInfo():56 The max execution delay will be ignored for periodic task: daily_ping_task
+10-17 07:13:51.174  1759  2215 I JobSchedulerImpl: JobSchedulerImpl.schedule():91 Schedule task: daily_ping_task (id=-1305128564). Success.
+10-17 07:13:51.178  3802  3802 D InsetsController: show(ime(), fromIme=true)
+10-17 07:13:51.239  1759  1759 I KeyboardViewHelper: KeyboardViewHelper.getView():170 Get view with height ratio:1.000000
+10-17 07:13:51.264  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:51.266  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY
+10-17 07:13:51.267  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:51.267  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+10-17 07:13:51.267  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:51.268  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+10-17 07:13:51.270  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+10-17 07:13:51.270  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.271  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.272  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.273  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:51.276  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.316  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:51.316  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:51.320  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:51.338  1759  1759 I LstmExtension: LstmExtension.onCreateServiceInternal():120 onCreateServiceInternal()
+10-17 07:13:51.338  1759  1759 I LstmExtension: LstmExtension.onCreateServiceInternal():127 onCreateServiceInternal(): Finished in 0 ms
+10-17 07:13:51.346  1759  1780 I OpenGLRenderer: Davey! duration=1187ms; Flags=0, FrameTimelineVsyncId=14789, IntendedVsync=137151246320, Vsync=138167912946, InputEventId=0, HandleInputStart=138173505858, AnimationStart=138173506479, PerformTraversalsStart=138173612320, DrawStart=138175828099, FrameDeadline=137884579624, FrameInterval=138173173526, FrameStartTime=16666666, SyncQueued=138176415778, SyncStart=138176432075, IssueDrawCommandsStart=138176586764, SwapBuffers=138235270004, FrameCompleted=138338586242, DequeueBufferDuration=5610, QueueBufferDuration=4628416, GpuCompleted=138338586242, SwapBuffersCompleted=138328744593, DisplayPresentTime=288234774265332736, CommandSubmissionCompleted=138235270004,
+10-17 07:13:51.349  1127  3499 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+10-17 07:13:51.349  1127  3499 I FontLog : Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+10-17 07:13:51.359   307  3864 I resolv  : GetAddrInfoHandler::run: {0 786432 0 983040 10119 0}
+10-17 07:13:51.360  1127  1184 W FontLog : Connection failure for https://fonts.gstatic.com/s/a/1ce09299afa726a379e0fd167e7306c15dfb290e2d2cbed1aaa873384fedfbe5.ttf [CONTEXT service_id=132 ]
+10-17 07:13:51.361  1127  2346 W FontLog : https://fonts.gstatic.com/s/a/1ce09299afa726a379e0fd167e7306c15dfb290e2d2cbed1aaa873384fedfbe5.ttf Status{statusCode=Unable to resolve host "fonts.gstatic.com": No address associated with hostname, resolution=null}; declaring failure [CONTEXT service_id=132 ]
+10-17 07:13:51.362  1127  3499 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unable to resolve host "fonts.gstatic.com": No address associated with hostname, resolution=null} [CONTEXT service_id=132 ]
+10-17 07:13:51.362  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.363  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:51.368  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[2]
+10-17 07:13:51.368  1759  1777 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[2]
+10-17 07:13:51.399  1759  1759 E AndroidIME: EmojiCompatManager$1.onFailed():244 EmojiCompat failed its initialization
+10-17 07:13:51.431  3802  3865 D ProfileInstaller: Installing profile for cn.yanxu.study
+10-17 07:13:51.558  3802  3831 D EGL_emulation: app_time_stats: avg=15.30ms min=5.90ms max=71.94ms count=45
+10-17 07:13:51.586  3802  3810 I cn.yanxu.study: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+10-17 07:13:51.721  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241
+10-17 07:13:51.721  1759  1759 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+10-17 07:13:51.722  1759  1759 I AndroidIME: AbstractIme.onDeactivate():207 PasswordIme.onDeactivate()
+10-17 07:13:52.080   307  3866 I resolv  : GetAddrInfoHandler::run: {0 786432 0 983040 10119 0}
+10-17 07:13:52.085  1127  2100 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+10-17 07:13:52.086  1127  2100 W WakeLock: GCM_HB_ALARM counter does not exist
+10-17 07:13:52.088  1127  2100 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 239696]
+10-17 07:13:52.606  3802  3831 D EGL_emulation: app_time_stats: avg=19.10ms min=7.55ms max=117.40ms count=42
+10-17 07:13:52.637  3292  3292 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10107; state: ENABLED
+10-17 07:13:52.644   833  3365 D SlicesIndexer: Slices already indexed - returning.
+10-17 07:13:52.646   833  3365 W SliceData: Highlight menu key res is empty: com.android.settings.deviceinfo.hardwareinfo.DeviceModelPreferenceController
+10-17 07:13:52.647   833  3365 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/hardware_info_device_model) in: 3
+10-17 07:13:52.653   833  3350 D SliceBuilder: Creating slice for: com.android.settings.deviceinfo.hardwareinfo.DeviceModelPreferenceController
+10-17 07:13:52.982  3802  3802 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+10-17 07:13:52.982  3802  3802 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+10-17 07:13:53.619  3802  3831 D EGL_emulation: app_time_stats: avg=32.59ms min=10.20ms max=134.42ms count=29
+10-17 07:13:54.275  3802  3802 D InsetsController: show(ime(), fromIme=false)
+10-17 07:13:54.276  3802  3802 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{126a078 VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+10-17 07:13:54.279  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x28001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+10-17 07:13:54.279  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:13:54.282  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:54.282  1759  1759 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+10-17 07:13:54.287  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x28001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false}]}, false)
+10-17 07:13:54.288  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:54.289  1759  1759 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+10-17 07:13:54.296  1759  2201 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.386  3802  3802 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{126a078 VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+10-17 07:13:54.390  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+10-17 07:13:54.390  1759  1759 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x28001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false}], IncognitoMode = false, DeviceLocked = false
+10-17 07:13:54.393  1759  1759 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+10-17 07:13:54.393  1759  1759 I Delight5Facilitator: Delight5Facilitator.resetDecoder():954 resetDecoder() : Locale = [en_US]
+10-17 07:13:54.394  1759  1759 I Delight5Decoder: Delight5DecoderWrapper.createOrResetDecoder():341 Decoder reset
+10-17 07:13:54.423  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+10-17 07:13:54.423  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+10-17 07:13:54.424  1759  2221 I MainLanguageModelLoader: MainLanguageModelLoader.call():145 Running LM loader for [en_US]
+10-17 07:13:54.424  1759  1759 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+10-17 07:13:54.424  1759  2221 I DelightDataFileManagerLanguageModelProvider: DelightDataFileManagerLanguageModelProvider.fetchLanguageModel():73 find data en-US delight
+10-17 07:13:54.424  1759  2221 I LmManager: LmManager.asyncUpdateEnabledLanguageModels():90 asyncUpdateEnabledLanguageModels()
+10-17 07:13:54.424  1759  2221 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+10-17 07:13:54.424  1759  2211 I SuperDelight: SuperDelightManager.initializeBundledDelightSuperpacks():376 initializeBundledDelightSuperpacks()
+10-17 07:13:54.425  1759  2221 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2023020919 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+10-17 07:13:54.425  1759  2221 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+10-17 07:13:54.425  1759  2221 I SuperDelight: SuperDelightManager.initializeOverridesSuperpacks():402 initializeOverridesSuperpacks()
+10-17 07:13:54.425  1759  2220 I SP      : Registering bundled_delight.2022101700, url: null, constraints: *:*:*:*, flags: *, requested: 2022101700, current: 2022101700
+10-17 07:13:54.425  1759  3851 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+10-17 07:13:54.425  1759  3851 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+10-17 07:13:54.425  1759  2221 I DelightDataFileManagerLanguageModelProvider: DelightDataFileManagerLanguageModelProvider.fetchLanguageModel():73 find data en-US delight
+10-17 07:13:54.426  1759  2221 I LmManager: LmManager.asyncUpdateEnabledLanguageModels():90 asyncUpdateEnabledLanguageModels()
+10-17 07:13:54.426  1759  2221 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+10-17 07:13:54.426  1759  2221 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2023020919 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+10-17 07:13:54.426  1759  2221 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+10-17 07:13:54.428  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+10-17 07:13:54.428  1759  2212 I SuperDelight: SuperDelightManager.lambda$registerAndUpgradeSuperpacks$5():476 SuperDelightManager#registerAndUpgradeSuperpacks(delight): current 2023020919, required 2023020919
+10-17 07:13:54.429  1759  2211 I SuperDelight: SuperDelightManager.initializeBundledDelightSuperpacks():376 initializeBundledDelightSuperpacks()
+10-17 07:13:54.429  1759  2211 I SuperDelight: SuperDelightManager.lambda$registerAndUpgradeSuperpacks$5():476 SuperDelightManager#registerAndUpgradeSuperpacks(delight): current 2023020919, required 2023020919
+10-17 07:13:54.429  1759  2211 I SuperDelight: SuperDelightManager.lambda$syncOverridesLanguageModels$14():689 SuperDelightManager#syncOverridesLanguageModels(): Superpack delight_overrides not found or negative version provided
+10-17 07:13:54.430  1759  2211 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():774 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2022101700
+10-17 07:13:54.431  1759  2220 I SP      : Registering bundled_delight.2022101700, url: null, constraints: *:*:*:*, flags: *, requested: 2022101700, current: 2022101700
+10-17 07:13:54.431  1759  2212 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight_overrides sync success, adding to data file manager
+10-17 07:13:54.431  1759  2212 I SuperDelight: SuperDelightManager.lambda$syncDownloadableLanguageModels$8():568 SuperDelightManager#syncDownloadableLanguageModels(delight): [OnDevice] Syncing for version 2023020919
+10-17 07:13:54.431  1759  2212 I SuperDelight: SuperDelightManager.lambda$syncDownloadableLanguageModels$8():568 SuperDelightManager#syncDownloadableLanguageModels(delight): [OnDevice] Syncing for version 2023020919
+10-17 07:13:54.438  1759  2221 I SuperDelight: SuperDelightManager.initializeOverridesSuperpacks():402 initializeOverridesSuperpacks()
+10-17 07:13:54.438  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 1, version [2022101700]
+10-17 07:13:54.445  1759  2529 E native  : E0000 00:00:1792221234.445296    2529 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/adapt_state.en.dat: No such file or directory [2]
+10-17 07:13:54.445  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():671 Loaded main LM 1.en
+10-17 07:13:54.445  1759  2221 I MainLanguageModelLoader: MainLanguageModelLoader.updateLmAvailableState():392 updateLmAvailableState(): locale? en_US prevState? AVAILABLE
+10-17 07:13:54.446  1759  2221 I MainLanguageModelLoader: MainLanguageModelLoader.updateLmAvailableState():428 updateLmAvailableState(): locale? en_US newState? AVAILABLE
+10-17 07:13:54.447  1759  2221 I Delight5Facilitator: BlocklistLoader.call():37 Running blocklist loader
+10-17 07:13:54.447  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 7, version [n/a]
+10-17 07:13:54.447  1759  2529 I native  : I0000 00:00:1792221234.447581    2529 blocklist-assembly.cc:121] LoadBlocklist en
+10-17 07:13:54.450  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 7.en
+10-17 07:13:54.450  1759  2221 I Delight5Facilitator: ContactsLanguageModelLoader.call():35 Running contacts language model loader
+10-17 07:13:54.451  1759  2221 I Delight5Facilitator: ContactsLanguageModelLoader.call():47 Contacts language model is unloaded: preferences=false, deviceLocked=false
+10-17 07:13:54.451  1759  2221 I Delight5Facilitator: PersonalLanguageModelLoader.call():44 Running personal language model loader
+10-17 07:13:54.451  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 4, version [n/a]
+10-17 07:13:54.452  1759  2221 I Delight5Facilitator: UserHistoryLanguageModelLoader.call():82 Running user history language model loader
+10-17 07:13:54.454  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 4.en
+10-17 07:13:54.454  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 3, version [n/a]
+10-17 07:13:54.454  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 3.en
+10-17 07:13:54.456  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():117 Reading en_US emoji shortcuts
+10-17 07:13:54.459  1759  2220 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():39 BundledSlicing#getSlices() : Locale = [en_US]
+10-17 07:13:54.459  1759  2220 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():65 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2022051700_2], last batch=true, sync metadata=false}
+10-17 07:13:54.459  1759  2220 I SP      : Syncing bundled_delight (2022101700) with slices: [main_en_us_2022051700_2], metadata: false
+10-17 07:13:54.460  1759  2212 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():774 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2022101700
+10-17 07:13:54.462  1759  2211 I SuperDelight: SuperDelightManager.lambda$syncOverridesLanguageModels$14():689 SuperDelightManager#syncOverridesLanguageModels(): Superpack delight_overrides not found or negative version provided
+10-17 07:13:54.465  1759  1759 I KeyboardViewHelper: KeyboardViewHelper.getView():170 Get view with height ratio:1.000000
+10-17 07:13:54.485  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():134 Read en_US emoji shortcuts successfully.
+10-17 07:13:54.485  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:54.489  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.489  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+10-17 07:13:54.490  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:54.490  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+10-17 07:13:54.490  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:54.490  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+10-17 07:13:54.490  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+10-17 07:13:54.490  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:54.491  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.498  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.498  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+10-17 07:13:54.498  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:54.499  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:54.499  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:54.500  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:54.501  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+10-17 07:13:54.503  1759  1759 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+10-17 07:13:54.523  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:54.523  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:54.530  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:54.547  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 1 emoji shortcut maps loaded.
+10-17 07:13:54.548  1759  2220 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():39 BundledSlicing#getSlices() : Locale = [en_US]
+10-17 07:13:54.549  1759  2211 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight_overrides sync success, adding to data file manager
+10-17 07:13:54.551  1759  2220 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():65 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2022051700_2], last batch=true, sync metadata=false}
+10-17 07:13:54.551  1759  2220 I SP      : Syncing bundled_delight (2022101700) with slices: [main_en_us_2022051700_2], metadata: false
+10-17 07:13:54.552  1759  2220 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():68 DownloadSlicing#getSlices() : Locale = [en_US]
+10-17 07:13:54.556  1759  2220 I ForegroundDownloadTrackerImpl: ForegroundDownloadTrackerImpl.canUseForegroundDownload():263 Foreground download is disabled since network is not available.
+10-17 07:13:54.556  1759  2220 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():125 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_840_2022102600_1, m:*:*:*}], last batch=true, sync metadata=false}
+10-17 07:13:54.556  1759  2220 I SP      : Syncing delight (2023020919) with slices: [{main_en_840_2022102600_1, m:*:*:*}], metadata: false
+10-17 07:13:54.557  1759  2220 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():68 DownloadSlicing#getSlices() : Locale = [en_US]
+10-17 07:13:54.566  1759  2220 I ForegroundDownloadTrackerImpl: ForegroundDownloadTrackerImpl.canUseForegroundDownload():263 Foreground download is disabled since network is not available.
+10-17 07:13:54.566  1759  2220 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():125 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_840_2022102600_1, m:*:*:*}], last batch=true, sync metadata=false}
+10-17 07:13:54.567  1759  2220 I SP      : Syncing delight (2023020919) with slices: [{main_en_840_2022102600_1, m:*:*:*}], metadata: false
+10-17 07:13:54.609  1759  2221 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
+10-17 07:13:54.609  1759  2221 I Delight5Facilitator: EmailLanguageModelLoader.call():30 Running email language model loader
+10-17 07:13:54.611  1759  2221 I Delight5Facilitator: KeyCorrectionTfliteModelLoader.call():29 Running Key Correction Tflite Model loader
+10-17 07:13:54.612  1759  2221 I Delight5Facilitator: RankingModelLoader.call():28 Running Ranking Model loader
+10-17 07:13:54.637  3802  3831 D EGL_emulation: app_time_stats: avg=26.44ms min=7.12ms max=299.50ms count=31
+10-17 07:13:54.686  3802  3802 D InsetsController: show(ime(), fromIme=true)
+10-17 07:13:54.686  3802  3802 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+10-17 07:13:54.687  3802  3802 D InsetsController: show(ime(), fromIme=true)
+10-17 07:13:54.711  3802  3802 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+10-17 07:13:54.729  3802  3802 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+10-17 07:13:54.749  3802  3802 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+10-17 07:13:54.753  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:54.758  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, true)
+10-17 07:13:54.758  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:13:54.760  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:54.761  1759  1759 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+10-17 07:13:54.761  1759  1759 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{IME_SESSION=1792221234390, INPUT_VIEW_SESSION=1792221234287, TRAINING_CACHE_SESSION=1792221234390, INPUT_SESSION=1792221234282}], ending it now.
+10-17 07:13:54.761  1759  1759 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{IME_SESSION=1792221234390, INPUT_VIEW_SESSION=1792221234287, TRAINING_CACHE_SESSION=1792221234390, INPUT_SESSION=1792221234282}], ending it now.
+10-17 07:13:54.765  1759  1759 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+10-17 07:13:54.767  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+10-17 07:13:54.774  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+10-17 07:13:54.774  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+10-17 07:13:54.774  1759  1759 E native  : E0000 00:00:1792221234.774776    1759 key-correction-manager.cc:322] User feature cache is not ready for key correction!
+10-17 07:13:54.775  1759  1759 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+10-17 07:13:54.775  1759  1759 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+10-17 07:13:54.775  1759  1759 E SessionManager: SessionManager.beginSession():60 Try to begin a session [IME_SESSION] whose parent [INPUT_VIEW_SESSION] hasn't begun.
+10-17 07:13:54.775  1759  1759 I AndroidIME: AbstractIme.onActivate():86 PasswordIme.onActivate() : EditorInfo = inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+10-17 07:13:54.780  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:54.780  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:54.781  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+10-17 07:13:54.783  1759  2201 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+10-17 07:13:54.783  1759  2201 I NebulaeTrainingCacheMetricsProcessor: NebulaeTrainingCacheMetricsProcessor.processEndSession():447 No input action collection in this session, skip logging.
+10-17 07:13:54.789  1759  1759 I KeyboardViewHelper: KeyboardViewHelper.getView():170 Get view with height ratio:1.000000
+10-17 07:13:54.791  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:54.795  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:54.795  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY
+10-17 07:13:54.795  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:54.795  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+10-17 07:13:54.795  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:54.795  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+10-17 07:13:54.795  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+10-17 07:13:54.796  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:54.796  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.797  1759  2220 I SP.FP   : Fetched file delight:main_en_840_2022102600_1.fst-decompress.fetched is found with 4030448 bytes, expected: 20290852, will resume fetching with  partial file.
+10-17 07:13:54.816  1759  2220 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 1 candidates
+10-17 07:13:54.821  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, true)
+10-17 07:13:54.826  1759  2201 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.827  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:54.827  1759  1759 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+10-17 07:13:54.877  1759  1774 I putmethod.latin: JIT allocated 106KB for compiled code of boolean drz.a(ikb, java.lang.Object[])
+10-17 07:13:54.877  1759  1774 I putmethod.latin: Compiler allocated 5216KB to compile boolean drz.a(ikb, java.lang.Object[])
+10-17 07:13:54.917  1759  2220 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 4 pending: manifests:kc_tflite_model-20220919 {W:b:u:l, bg}, manifests:expressive_concepts_triggering-2022062400 {m:b:u:l, bg}, manifests:transformer_expression-2023012522 {m:b:u:l, bg}, delight:main_en_840_2022102600_1 * {m:b:u:l, bg}
+10-17 07:13:54.917  1759  2220 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+10-17 07:13:54.917  1759  2220 I LmManager: LmManager$1.onFailure():81 Bundled delight sync failed
+10-17 07:13:54.917  1759  2220 I LmManager: java.util.concurrent.CancellationException: Task was cancelled.
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mrp.s(PG:3)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mrp.get(PG:4)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mgr.Q(PG:1)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mfu.V(PG:2)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mtg.run(PG:4)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at msq.execute(PG:1)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mrp.q(PG:1)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mrp.k(PG:12)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mrp.p(PG:5)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at msm.c(PG:2)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mso.e(PG:2)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at mtr.run(PG:8)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at hbs.run(PG:2)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at java.lang.Thread.run(Thread.java:1012)
+10-17 07:13:54.917  1759  2220 I LmManager: 	at hbf.run(PG:2)
+10-17 07:13:54.918  1759  2220 I SP      : GC for 'delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+10-17 07:13:54.918  1759  2220 I SP      : GC for 'delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+10-17 07:13:54.918  1759  2220 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): bundled_delight.sync cancelled; expected if new request supersedes pending one.
+10-17 07:13:54.918  1759  2220 I SP      : Registering kc_tflite_model.20220919, url: https://www.gstatic.com/android/keyboard/kc_triggering_model/superpacks-manifest-20220805_235142.json, constraints: W:*:*:*, flags: bg, requested: 20220919, current: -1
+10-17 07:13:54.918  1759  2220 I SP      : Registering kc_tflite_model.20220919, url: https://www.gstatic.com/android/keyboard/kc_triggering_model/superpacks-manifest-20220805_235142.json, constraints: W:*:*:*, flags: bg, requested: 20220919, current: -1
+10-17 07:13:54.918  1759  2220 I SP      : Registering kc_tflite_model.20220919, url: https://www.gstatic.com/android/keyboard/kc_triggering_model/superpacks-manifest-20220805_235142.json, constraints: W:*:*:*, flags: bg, requested: 20220919, current: -1
+10-17 07:13:54.918  1759  2220 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+10-17 07:13:54.919  1759  2220 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+10-17 07:13:54.927  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:54.927  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:54.927  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:54.929  1759  2212 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+10-17 07:13:54.929  1759  2211 I AbstractSyncResultCallback: AbstractSyncResultCallback.onFailure():36 onFailure(): delight.sync cancelled; expected if new request supersedes pending one.
+10-17 07:13:54.932  1759  1759 W InputConnectionWrapper: InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 102 ms
+10-17 07:13:54.936  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+10-17 07:13:54.937  1759  1759 I AndroidIME: AbstractIme.onDeactivate():207 PasswordIme.onDeactivate()
+10-17 07:13:54.937  1759  1759 I AndroidIME: AbstractIme.onActivate():86 PasswordIme.onActivate() : EditorInfo = inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+10-17 07:13:54.940  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.946  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:54.947  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.947  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY
+10-17 07:13:54.947  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:54.947  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+10-17 07:13:54.947  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:54.947  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+10-17 07:13:54.947  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+10-17 07:13:54.949  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:54.950  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.962  1759  2220 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 1 candidates
+10-17 07:13:54.969  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.969  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.969  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+10-17 07:13:54.969  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:54.969  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:54.969  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:54.970  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:54.970  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+10-17 07:13:54.971  1759  1759 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+10-17 07:13:54.972  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:54.972  1759  1759 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 8<10, inputStateId=2, lastInputStateId=3
+10-17 07:13:54.986  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:54.986  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:54.989  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:54.997  1759  2220 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 4 pending: manifests:expressive_concepts_triggering-2022062400 {m:b:u:l, bg}, manifests:transformer_expression-2023012522 {m:b:u:l, bg}, delight:main_en_840_2022102600_1 * {m:b:u:l, bg}, manifests:kc_tflite_model-20220919 {W:b:u:l, bg}
+10-17 07:13:55.005  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:55.005  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:55.022  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:55.022  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:55.031  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:55.033  3802  3802 D InsetsController: show(ime(), fromIme=true)
+10-17 07:13:55.047  1759  2220 I SuperpacksManagerImpl: SuperpacksManagerImpl$3$1.onFailure():577 kc_tflite_model.registerManifest() cancelled
+10-17 07:13:55.047  1759  2220 I SuperpacksManagerImpl: SuperpacksManagerImpl$3$1.onFailure():577 kc_tflite_model.registerManifest() cancelled
+10-17 07:13:55.047  1759  2220 I SuperpacksManagerImpl: SuperpacksManagerImpl$3$1.onFailure():577 kc_tflite_model.registerManifest() cancelled
+10-17 07:13:55.050  1759  2211 I SuperDelight: SuperDelightManager$2.onSuccess():635 bundled_delight sync success, adding to data file manager
+10-17 07:13:55.052  1759  2211 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+10-17 07:13:55.054  1759  2212 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight sync success, adding to data file manager
+10-17 07:13:55.054  1759  2212 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+10-17 07:13:55.055  1759  2211 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight sync success, adding to data file manager
+10-17 07:13:55.057  1759  2211 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+10-17 07:13:55.057  1759  2220 I SP      : Sync for bundled_delight succeeded in 510 ms: no changes
+10-17 07:13:55.057  1759  2220 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+10-17 07:13:55.057  1759  2220 I LmManager: LmManager$1.onSuccess():76 Bundled delight sync success
+10-17 07:13:55.058  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:55.058  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:55.070  1759  2211 I SuperDelight: SuperDelightManager$2.onSuccess():635 bundled_delight sync success, adding to data file manager
+10-17 07:13:55.070  1759  2211 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+10-17 07:13:55.091  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:55.097  1759  2221 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+10-17 07:13:55.326  3802  3811 I cn.yanxu.study: Background concurrent copying GC freed 637793(23MB) AllocSpace objects, 17(3556KB) LOS objects, 49% free, 10MB/20MB, paused 723us,263us total 119.863ms
+10-17 07:13:55.457   307  3872 I resolv  : GetAddrInfoHandler::run: {0 786432 0 983040 10119 0}
+10-17 07:13:55.458  1127  2580 W enyb    : [{0}] Failed to resolve name. status={1}
+10-17 07:13:55.718  3802  3831 D EGL_emulation: app_time_stats: avg=19.38ms min=5.79ms max=136.99ms count=42
+10-17 07:13:56.494  3802  3802 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+10-17 07:13:56.494  3802  3802 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+10-17 07:13:56.739  3802  3831 D EGL_emulation: app_time_stats: avg=38.88ms min=7.87ms max=123.26ms count=24
+10-17 07:13:57.052  1127  1127 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+10-17 07:13:57.360  3802  3802 D InsetsController: show(ime(), fromIme=false)
+10-17 07:13:57.361  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+10-17 07:13:57.361  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:13:57.363  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:57.363  1759  1759 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+10-17 07:13:57.363  1759  1759 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{IME_SESSION=1792221234937, INPUT_VIEW_SESSION=1792221234821, INPUT_SESSION=1792221234761}], ending it now.
+10-17 07:13:57.364  1759  1759 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{IME_SESSION=1792221234937, INPUT_VIEW_SESSION=1792221234821, INPUT_SESSION=1792221234761}], ending it now.
+10-17 07:13:57.364  1759  1759 I AndroidIME: AbstractIme.onDeactivate():207 PasswordIme.onDeactivate()
+10-17 07:13:57.365  1759  1759 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+10-17 07:13:57.365  1759  1759 E SessionManager: SessionManager.beginSession():60 Try to begin a session [IME_SESSION] whose parent [INPUT_VIEW_SESSION] hasn't begun.
+10-17 07:13:57.365  1759  1759 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=168], IncognitoMode = false, DeviceLocked = false
+10-17 07:13:57.366  1759  1759 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+10-17 07:13:57.366  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+10-17 07:13:57.366  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+10-17 07:13:57.367  1759  3851 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+10-17 07:13:57.367  1759  1759 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+10-17 07:13:57.368  1759  3851 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+10-17 07:13:57.380  1759  1774 I putmethod.latin: JIT allocated 52KB for compiled code of mzo hod.d(java.util.List)
+10-17 07:13:57.381  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+10-17 07:13:57.393  1759  1759 I KeyboardViewHelper: KeyboardViewHelper.getView():170 Get view with height ratio:1.000000
+10-17 07:13:57.401  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:57.402  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:57.412  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+10-17 07:13:57.412  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:57.413  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+10-17 07:13:57.413  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:57.413  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+10-17 07:13:57.413  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+10-17 07:13:57.413  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:57.414  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:57.417  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false}]}, true)
+10-17 07:13:57.418  1759  2201 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:57.421  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:57.421  1759  1759 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+10-17 07:13:57.493  3802  3802 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{126a078 VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+10-17 07:13:57.510  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+10-17 07:13:57.511  1759  1759 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+10-17 07:13:57.512  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+10-17 07:13:57.512  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+10-17 07:13:57.513  1759  1759 E native  : E0000 00:00:1792221237.513393    1759 key-correction-manager.cc:322] User feature cache is not ready for key correction!
+10-17 07:13:57.513  1759  1759 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+10-17 07:13:57.514  1759  1759 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false}], IncognitoMode = false, DeviceLocked = false
+10-17 07:13:57.514  1759  1759 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+10-17 07:13:57.515  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+10-17 07:13:57.515  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+10-17 07:13:57.515  1759  3851 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+10-17 07:13:57.516  1759  3851 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+10-17 07:13:57.518  1759  1759 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+10-17 07:13:57.521  1759  2201 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+10-17 07:13:57.521  1759  2201 I NebulaeTrainingCacheMetricsProcessor: NebulaeTrainingCacheMetricsProcessor.processEndSession():447 No input action collection in this session, skip logging.
+10-17 07:13:57.531  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+10-17 07:13:57.535  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:57.535  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:57.536  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+10-17 07:13:57.536  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:57.536  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+10-17 07:13:57.536  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:57.536  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+10-17 07:13:57.536  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+10-17 07:13:57.537  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:57.537  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:57.539  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:57.541  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+10-17 07:13:57.544  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:57.544  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:57.544  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:57.544  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:57.545  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+10-17 07:13:57.554  1759  1759 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+10-17 07:13:57.562  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:57.562  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:57.563  3802  3802 D InsetsController: show(ime(), fromIme=true)
+10-17 07:13:57.570  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:57.576  1759  1759 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 12<14, inputStateId=6, lastInputStateId=7
+10-17 07:13:57.577  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:57.581  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+10-17 07:13:57.590  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+10-17 07:13:57.594  1759  2480 D EGL_emulation: app_time_stats: avg=743.49ms min=17.47ms max=2576.91ms count=4
+10-17 07:13:57.602  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+10-17 07:13:57.610  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:57.610  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:57.621  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:57.635  1759  1774 I putmethod.latin: JIT allocated 85KB for compiled code of boolean dsd.a(ikb, java.lang.Object[])
+10-17 07:13:57.635  1759  1774 I putmethod.latin: Compiler allocated 4232KB to compile boolean dsd.a(ikb, java.lang.Object[])
+10-17 07:13:57.645  3802  3802 D InsetsController: show(ime(), fromIme=true)
+10-17 07:13:57.726  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+10-17 07:13:57.727  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:57.753  3802  3831 D EGL_emulation: app_time_stats: avg=16.80ms min=6.54ms max=117.15ms count=42
+10-17 07:13:57.848  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241
+10-17 07:13:57.863  1759  1759 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+10-17 07:13:57.863  1759  1759 I InputBundle: InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+10-17 07:13:57.864  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+10-17 07:13:57.864  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+10-17 07:13:57.864  1759  1759 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+10-17 07:13:57.869  1759  2201 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+10-17 07:13:57.873  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, true)
+10-17 07:13:57.875  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:13:57.884  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:57.884  1759  1759 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+10-17 07:13:58.106   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca041470
+10-17 07:13:58.764  3802  3831 D EGL_emulation: app_time_stats: avg=10.91ms min=5.65ms max=32.57ms count=53
+10-17 07:13:59.776  3802  3831 D EGL_emulation: app_time_stats: avg=10.61ms min=4.71ms max=32.05ms count=55
+10-17 07:13:59.870  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x28001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+10-17 07:13:59.870  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:13:59.870  3802  3802 D InsetsController: show(ime(), fromIme=false)
+10-17 07:13:59.870  3802  3802 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{126a078 VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+10-17 07:13:59.870  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:59.870  1759  1759 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+10-17 07:13:59.873  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x28001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false}]}, false)
+10-17 07:13:59.873  1759  2201 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:59.873  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:13:59.874  1759  1759 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+10-17 07:13:59.922  3802  3802 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{126a078 VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+10-17 07:13:59.924  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+10-17 07:13:59.924  1759  1759 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x28001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=false}], IncognitoMode = false, DeviceLocked = false
+10-17 07:13:59.925  1759  1759 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+10-17 07:13:59.927  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+10-17 07:13:59.927  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+10-17 07:13:59.928  1759  3851 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+10-17 07:13:59.928  1759  3851 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+10-17 07:13:59.929  1759  1759 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+10-17 07:13:59.932  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+10-17 07:13:59.935  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:59.935  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:59.936  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+10-17 07:13:59.936  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:59.936  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+10-17 07:13:59.936  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:13:59.936  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+10-17 07:13:59.936  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+10-17 07:13:59.936  1759  1759 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+10-17 07:13:59.937  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:59.939  1759  1759 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+10-17 07:13:59.940  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+10-17 07:13:59.941  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:59.941  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:59.941  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:59.942  1759  1759 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+10-17 07:13:59.942  1759  1759 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+10-17 07:13:59.944  1759  1759 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+10-17 07:13:59.949  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:59.949  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:59.952  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:59.981  1759  1759 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+10-17 07:13:59.982  3802  3802 D InsetsController: show(ime(), fromIme=true)
+10-17 07:13:59.982  1759  2529 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+10-17 07:13:59.983  3802  3802 D InsetsController: show(ime(), fromIme=true)
+10-17 07:13:59.985  1371  1371 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:59.985  1371  1371 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:59.988  1371  1371 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+10-17 07:13:59.999  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+10-17 07:13:59.999  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+10-17 07:14:00.001   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca03f4f0
+10-17 07:14:00.015  1253  1507 I AiAiEcho: Predicting[0]:
+10-17 07:14:00.016  1253  1507 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+10-17 07:14:00.017  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+10-17 07:14:00.018  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+10-17 07:14:00.018  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+10-17 07:14:00.024   698   892 D EGL_emulation: app_time_stats: avg=1549.70ms min=4.90ms max=12314.15ms count=8
+10-17 07:14:00.040   698   698 D SsMediaDataProvider: Forwarding Smartspace updates []
+10-17 07:14:00.160  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241
+10-17 07:14:00.160  1759  1759 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+10-17 07:14:00.161  1759  1759 I InputBundle: InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+10-17 07:14:00.162  1759  1759 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+10-17 07:14:00.162  1759  1759 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+10-17 07:14:00.162  1759  1759 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+10-17 07:14:00.163  1759  2201 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+10-17 07:14:00.165  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, true)
+10-17 07:14:00.165  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-17 07:14:00.166  1759  1759 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-17 07:14:00.166  1759  1759 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+10-17 07:14:00.582  2230  3114 I BugleRcsEngine: [83] bgvx.run: delay time out, reset attempts 1 and process SIM event
+10-17 07:14:00.585  2230  3114 W BugleRcsEngine: [83] bgvu.a: (Sim): process intent: android.intent.action.SIM_STATE_CHANGED
+10-17 07:14:00.598  2230  3114 I BugleRcsEngine: [83] bgvu.o: (Sim): Processing an intent
+10-17 07:14:00.599  2230  3114 I BugleRcsEngine: [83] bgvu.z: (Sim): Ignoring duplicate SIM state: ABSENT
+10-17 07:14:00.777  3802  3831 D EGL_emulation: app_time_stats: avg=17.35ms min=11.51ms max=32.31ms count=57
+10-17 07:14:00.990   698   892 D EGL_emulation: app_time_stats: avg=284.13ms min=1.13ms max=11811.06ms count=42
+10-17 07:14:01.014   698   797 D SplashScreenView: Build android.window.SplashScreenView{f63d306 V.E...... ......ID 0,0-0,0}
+10-17 07:14:01.014   698   797 D SplashScreenView: Icon: view: null drawable: null size: 0
+10-17 07:14:01.014   698   797 D SplashScreenView: Branding: view: android.view.View{470ddc7 G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+10-17 07:14:01.015   698   892 W Parcel  : Expecting binder but got null!
+10-17 07:14:01.017  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@7de3973 in: PAUSED
+10-17 07:14:01.017  3802  3802 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=cn.yanxu.study.MainActivity@7de3973
+10-17 07:14:01.036   308   308 D Zygote  : Forked child process 3873
+10-17 07:14:01.046  3873  3873 I anxu.study.test: Late-enabling -Xcheck:jni
+10-17 07:14:01.081  3873  3873 I anxu.study.test: Using CollectorTypeCC GC.
+10-17 07:14:01.082  3873  3873 W anxu.study.test: Unexpected CPU variant for x86: x86_64.
+10-17 07:14:01.082  3873  3873 W anxu.study.test: Known variants: atom, sandybridge, silvermont, kabylake, default
+10-17 07:14:01.088   416   427 I adbd    : jdwp connection from 3873
+10-17 07:14:01.143  3873  3873 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+10-17 07:14:01.150  3873  3873 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+10-17 07:14:01.151  3873  3873 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~VB_MS7uvn55NjBl271xGtg==/cn.yanxu.study.test-ZOfMhhPo9uMDy7uuQ5WYUA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/cn.yanxu.study.test
+10-17 07:14:01.152  3873  3873 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+10-17 07:14:01.152  3873  3873 W anxu.study.test: ClassLoaderContext shared library size mismatch. Expected=0, found=2 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]})
+10-17 07:14:01.153  3873  3873 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~VB_MS7uvn55NjBl271xGtg==/cn.yanxu.study.test-ZOfMhhPo9uMDy7uuQ5WYUA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/cn.yanxu.study.test
+10-17 07:14:01.154  3873  3873 W ziparchive: Unable to open '/data/app/~~VB_MS7uvn55NjBl271xGtg==/cn.yanxu.study.test-ZOfMhhPo9uMDy7uuQ5WYUA==/base.dm': No such file or directory
+10-17 07:14:01.155  3873  3873 W ziparchive: Unable to open '/data/app/~~VB_MS7uvn55NjBl271xGtg==/cn.yanxu.study.test-ZOfMhhPo9uMDy7uuQ5WYUA==/base.dm': No such file or directory
+10-17 07:14:01.174  3873  3873 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~VB_MS7uvn55NjBl271xGtg==/cn.yanxu.study.test-ZOfMhhPo9uMDy7uuQ5WYUA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~VB_MS7uvn55NjBl271xGtg==/cn.yanxu.study.test-ZOfMhhPo9uMDy7uuQ5WYUA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/cn.yanxu.study.test
+10-17 07:14:01.179  3873  3873 V GraphicsEnvironment: ANGLE Developer option for 'cn.yanxu.study.test' set to: 'default'
+10-17 07:14:01.180  3873  3873 V GraphicsEnvironment: ANGLE GameManagerService for cn.yanxu.study.test: false
+10-17 07:14:01.180  3873  3873 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+10-17 07:14:01.182  3873  3873 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+10-17 07:14:01.182  3873  3873 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+10-17 07:14:01.190  3873  3894 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+10-17 07:14:01.190  3873  3894 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+10-17 07:14:01.191  3873  3894 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+10-17 07:14:01.273  3873  3873 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10174; state: DISABLED
+10-17 07:14:01.278  3873  3892 W Parcel  : Expecting binder but got null!
+10-17 07:14:01.314   382  1154 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10174 pid=3873
+10-17 07:14:01.314   382  1154 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10174 => denied (316 us)
+10-17 07:14:01.314   382  1154 W ServiceManager: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10174 pid=3873
+10-17 07:14:01.314   382  1154 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10174 => denied (235 us)
+10-17 07:14:01.315   382  1154 W ServiceManager: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10174 pid=3873
+10-17 07:14:01.315   382  1154 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10174 => denied (533 us)
+10-17 07:14:01.317   382   396 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10174 pid=0
+10-17 07:14:01.317   382   396 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10174 => denied (3295 us)
+10-17 07:14:01.323  3873  3892 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:14:01.326  3873  3892 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+10-17 07:14:01.330  3873  3892 D EGL_emulation: eglCreateContext: 0x77cd51d1c690: maj 3 min 0 rcv 3
+10-17 07:14:01.332  3873  3892 D EGL_emulation: eglMakeCurrent: 0x77cd51d1c690: ver 3 0 (tinfo 0x77cf6dc01080) (first time)
+10-17 07:14:01.346   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+10-17 07:14:01.347  3873  3892 I Gralloc4: mapper 4.x is not supported
+10-17 07:14:01.355   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+10-17 07:14:01.356   148   148 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+10-17 07:14:01.356  3873  3892 W Gralloc4: allocator 4.x is not supported
+10-17 07:14:01.362  3873  3892 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-17 07:14:01.493   995   995 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+10-17 07:14:01.550   514  1304 W AppSearchIcing: icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+10-17 07:14:01.555   698   892 D EGL_emulation: app_time_stats: avg=153.11ms min=13.26ms max=796.30ms count=10
+10-17 07:14:01.555   995   995 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+10-17 07:14:01.557   995   995 D MainContentCaptureSession: Flushing 32 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+10-17 07:14:01.564   995  1476 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=Q0{delegate=L0{logId=9, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=y1.J@6430bf
+10-17 07:14:01.569   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040f90
+10-17 07:14:01.569   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca041710
+10-17 07:14:01.569   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca041710
+10-17 07:14:01.569   382   399 W TransactionTracing: Could not find layer handle 0x7db3ca040f90
+10-17 07:14:01.573  3802  3831 D OpenGLRenderer: endAllActiveAnimators on 0x77cdd1d27420 (UnprojectedRipple) with handle 0x77cce1d45210
+10-17 07:14:01.577  1253  1507 I AiAiEcho: Predicting[0]:
+10-17 07:14:01.581  1253  1507 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+10-17 07:14:01.585  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+10-17 07:14:01.586  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+10-17 07:14:01.586  1253  1507 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+10-17 07:14:01.596  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@7de3973 in: STOPPED
+10-17 07:14:01.596  3802  3802 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=cn.yanxu.study.MainActivity@7de3973
+10-17 07:14:01.608   698   698 D SsMediaDataProvider: Forwarding Smartspace updates []
+10-17 07:14:01.617  3802  3802 D AutofillManager: onActivityFinishing(): calling cancelLocked()
+10-17 07:14:01.619  1488  1488 I A       : Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+10-17 07:14:01.622  3802  3802 D LifecycleMonitor: Lifecycle status change: cn.yanxu.study.MainActivity@7de3973 in: DESTROYED
+10-17 07:14:01.624  3802  3802 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+10-17 07:14:01.628   514   758 W InputManager-JNI: Input channel object 'ef615e5 cn.yanxu.study/cn.yanxu.study.MainActivity (client)' was disposed without first being removed with the input manager!
+10-17 07:14:01.630  3802  3820 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@9357da]
+10-17 07:14:01.634  3802  3820 I TestRunner: finished: onboardingTimerNavigationAndTheme(cn.yanxu.study.NavigationTest)

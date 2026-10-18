@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-083#0",
+  "assessmentId": "assess-h6-2027-01-27-cs-083-s0-v1",
+  "nodeId": "cs-083",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「LIFO」，题稿只测栈的单端操作、后进先出、操作序列跟踪与出栈序列合法性，不测 FIFO 与循环队列判满判空（后续小步内容）。",
+  "scope": {
+    "fingerprint": "22fb8eb8dee6",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-27",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年数据结构考研复习指导》",
+    "volume": "数据结构",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "数据结构 → 栈与队列",
+    "section": "「栈与队列」中「LIFO」的本小节讲解与例题",
+    "exercisesScope": "本小节基础例题或选择题，从第1题起只做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "说清 LIFO 的来源：插入与删除都只在栈顶一端进行" },
+    { "id": "G2", "text": "跟踪一串入栈、出栈操作，写出实际的出栈元素次序" },
+    { "id": "G3", "text": "判断给定出栈序列能否由依次进栈加中途出栈实现" },
+    { "id": "G4", "text": "数出 n 个元素在允许中途出栈时能产生的不同出栈序列个数" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-27-cs-083-s0-q1",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题均为空，前序任务未确认完成，无已学证据；本稿为预写稿，不能把预计完成的前序任务当作既成事实。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-27-cs-083-s0-q2",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-27-cs-083-s0-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-27-cs-083-s0-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-27-cs-083-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（数据结构 → 栈与队列 → 「LIFO」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算：q1 用 Python 穷举 4 个元素「压入/弹出」的全部合法过程，得到 14 个可行出栈序列，确认 4、1、2、3 不在其中，三个干扰序列均在；q2 逐步模拟压 A、B、C、弹、压 D、弹、弹，得输出 C、D、B；q3 核对 LIFO 的结构条件只有一个操作端；q4 用同一穷举程序对 n=3 计算，可行序列 123、132、213、231、321 共 5 个，与全排列 6 个相比只排除 312；q5 逐条判定，确认「可指定取出任意元素」与单端约束矛盾。",
+    "result": "5题答案与解析复核一致；q1 结果由穷举程序验证（n=4 可行序列 14 个，4、1、2、3 不可行），q4 结果 5 种同样由程序验证；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「LIFO」范围内",
+    "unverifiedFacts": [
+      "王道指南本小节的具体页码与课后例题题号未逐题核实，manifest 留空",
+      "「LIFO」在纸书中的准确段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

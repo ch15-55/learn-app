@@ -1,0 +1,115 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-053#r2",
+  "assessmentId": "assess-h6-2027-04-11-math-053-r2-v1",
+  "nodeId": "math-053",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿（预计二轮，只有该学习线基础真正完成后才算实际二轮）。本稿回看「线性方程组」的适用条件与易混点，只测唯一解的充要条件、含参数无解的行列式临界值、通解中任意常数个数的前提、系数和为 1 的非齐次解组合、解集封闭性的适用边界；不测解空间与基础解系的定义（math-053#0 已覆盖）。",
+  "scope": {
+    "fingerprint": "dccf1ec649e9",
+    "scopeVersion": "v1",
+    "taskDate": "2027-04-11",
+    "taskMinutes": 90,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张宇《基础30讲·线性代数分册》",
+    "volume": "线性代数",
+    "editionNote": "按用户所购分册目录定位，版本与适用考试年以用户确认记录为准",
+    "chapter": "线性代数 → 线性方程组",
+    "section": "「线性方程组」中「有解与唯一解的充要条件」「含参数方程组的讨论」「通解中任意常数个数」的适用条件与易混点",
+    "exercisesScope": "沿「线性方程组」做配套强化或综合练习（真实错题出现后只替换尚未开始的项，不预写题号）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "分清有解（两秩相等）与唯一解（秩等于未知数个数）两个条件" },
+    { "id": "G2", "text": "会对含参数方程组求行列式临界值，并在临界值处核对增广矩阵是否矛盾" },
+    { "id": "G3", "text": "明确通解中任意常数个数为 n − r(A)，且常数只能挂在齐次解上" },
+    { "id": "G4", "text": "掌握非齐次解对系数和为 1 的线性组合封闭，其余组合不封闭" },
+    { "id": "G5", "text": "分清「齐次只有零解」与「任意 b 都有解」，理解解集的仿射性质" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-04-11-math-053-r2-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-04-11-math-053-r2-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-04-11-math-053-r2-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-04-11-math-053-r2-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-04-11-math-053-r2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G5", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 的二轮范围（线性方程组的适用条件和易混点）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "用 Python + fractions.Fraction 精确复算：q2 的系数行列式按第一列展开为 (2a−8) − (a−2) + (4−2) = a−4，代入 a=4 得 0、a=0 得 −4、a=5 得 1、a=1 得 −3；再对 a=4 的增广矩阵 [[1,1,1,1],[1,2,2,2],[1,4,4,3]] 做行变换，得 r(A)=2、r(A|b)=3，确认无解；a=0、a=5、a=1 时 r(A)=r(A|b)=3，均有唯一解；q1、q3、q4、q5 用 A(η₁+η₂)=2b、A(η₁−η₂)=0、A((η₁+η₂)/2)=b 与 n−r(A)=2 逐项核对。",
+    "result": "q2 的唯一临界值 a = 4（此时无解）与其余三个取值的唯一解结论均经 Fraction 精确复算确认；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题全部落在「线性方程组」当日二轮范围内",
+    "unverifiedFacts": [
+      "张宇线性代数分册中「含参数方程组讨论」的页码与例题编号未核实，manifest 留空",
+      "「二轮」为预计轮次，实际是否进入二轮取决于该学习线基础任务是否真正完成"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

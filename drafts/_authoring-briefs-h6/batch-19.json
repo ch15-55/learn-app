@@ -1,0 +1,797 @@
+{
+ "batchId": "batch-19",
+ "spec": "drafts/task-quizzes/AUTHORING-H6.md",
+ "taskCount": 10,
+ "questionCount": 50,
+ "dateRange": [
+  "2027-04-30",
+  "2027-02-02"
+ ],
+ "tasks": [
+  {
+   "taskId": "h6:os#keep#2027-W17",
+   "date": "2027-04-30",
+   "nodeId": "cs-108",
+   "nodeTitle": "操作系统概念与系统调用",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 操作系统",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：os#keep#2027-W17\n学习线：os\n小节：操作系统\n范围：操作系统\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:os#keep#2027-W17",
+   "safeDir": "h6-2027-04-30-os-keep-w17",
+   "assessmentId": "assess-h6-2027-04-30-os-keep-w17-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-04-30-os-keep-w17-q1",
+    "h6-2027-04-30-os-keep-w17-q2",
+    "h6-2027-04-30-os-keep-w17-q3",
+    "h6-2027-04-30-os-keep-w17-q4",
+    "h6-2027-04-30-os-keep-w17-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "内核用户态、中断异常与服务",
+    "exercises": "画一次系统调用过程；分类5种中断异常",
+    "pitfalls": "易误判：用户程序可在用户态无条件执行任意特权指令。核对：系统调用为用户程序请求内核服务提供受控入口。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "199f3dd58dbb",
+   "siblings": [
+    {
+     "taskId": "h6:cs-108#0",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-cs-108-s0"
+    },
+    {
+     "taskId": "h6:cs-108#r2",
+     "date": "2027-02-21",
+     "safeDir": "h6-2027-02-21-cs-108-r2"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W19",
+     "date": "2027-05-14",
+     "safeDir": "h6-2027-05-14-os-keep-w19"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W20",
+     "date": "2027-05-21",
+     "safeDir": "h6-2027-05-21-os-keep-w20"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W21",
+     "date": "2027-05-27",
+     "safeDir": "h6-2027-05-27-os-keep-w21"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W22",
+     "date": "2027-06-01",
+     "safeDir": "h6-2027-06-01-os-keep-w22"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W23",
+     "date": "2027-06-10",
+     "safeDir": "h6-2027-06-10-os-keep-w23"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W24",
+     "date": "2027-06-15",
+     "safeDir": "h6-2027-06-15-os-keep-w24"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W25",
+     "date": "2027-06-21",
+     "safeDir": "h6-2027-06-21-os-keep-w25"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W26",
+     "date": "2027-07-01",
+     "safeDir": "h6-2027-07-01-os-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:os#keep#2027-W19",
+   "date": "2027-05-14",
+   "nodeId": "cs-108",
+   "nodeTitle": "操作系统概念与系统调用",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 操作系统",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：os#keep#2027-W19\n学习线：os\n小节：操作系统\n范围：操作系统\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:os#keep#2027-W19",
+   "safeDir": "h6-2027-05-14-os-keep-w19",
+   "assessmentId": "assess-h6-2027-05-14-os-keep-w19-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-14-os-keep-w19-q1",
+    "h6-2027-05-14-os-keep-w19-q2",
+    "h6-2027-05-14-os-keep-w19-q3",
+    "h6-2027-05-14-os-keep-w19-q4",
+    "h6-2027-05-14-os-keep-w19-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "内核用户态、中断异常与服务",
+    "exercises": "画一次系统调用过程；分类5种中断异常",
+    "pitfalls": "易误判：用户程序可在用户态无条件执行任意特权指令。核对：系统调用为用户程序请求内核服务提供受控入口。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "62d1232a22d1",
+   "siblings": [
+    {
+     "taskId": "h6:cs-108#0",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-cs-108-s0"
+    },
+    {
+     "taskId": "h6:cs-108#r2",
+     "date": "2027-02-21",
+     "safeDir": "h6-2027-02-21-cs-108-r2"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W17",
+     "date": "2027-04-30",
+     "safeDir": "h6-2027-04-30-os-keep-w17"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W20",
+     "date": "2027-05-21",
+     "safeDir": "h6-2027-05-21-os-keep-w20"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W21",
+     "date": "2027-05-27",
+     "safeDir": "h6-2027-05-27-os-keep-w21"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W22",
+     "date": "2027-06-01",
+     "safeDir": "h6-2027-06-01-os-keep-w22"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W23",
+     "date": "2027-06-10",
+     "safeDir": "h6-2027-06-10-os-keep-w23"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W24",
+     "date": "2027-06-15",
+     "safeDir": "h6-2027-06-15-os-keep-w24"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W25",
+     "date": "2027-06-21",
+     "safeDir": "h6-2027-06-21-os-keep-w25"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W26",
+     "date": "2027-07-01",
+     "safeDir": "h6-2027-07-01-os-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:os#keep#2027-W20",
+   "date": "2027-05-21",
+   "nodeId": "cs-108",
+   "nodeTitle": "操作系统概念与系统调用",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 操作系统",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：os#keep#2027-W20\n学习线：os\n小节：操作系统\n范围：操作系统\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:os#keep#2027-W20",
+   "safeDir": "h6-2027-05-21-os-keep-w20",
+   "assessmentId": "assess-h6-2027-05-21-os-keep-w20-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-21-os-keep-w20-q1",
+    "h6-2027-05-21-os-keep-w20-q2",
+    "h6-2027-05-21-os-keep-w20-q3",
+    "h6-2027-05-21-os-keep-w20-q4",
+    "h6-2027-05-21-os-keep-w20-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "内核用户态、中断异常与服务",
+    "exercises": "画一次系统调用过程；分类5种中断异常",
+    "pitfalls": "易误判：用户程序可在用户态无条件执行任意特权指令。核对：系统调用为用户程序请求内核服务提供受控入口。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "5c39759de7ee",
+   "siblings": [
+    {
+     "taskId": "h6:cs-108#0",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-cs-108-s0"
+    },
+    {
+     "taskId": "h6:cs-108#r2",
+     "date": "2027-02-21",
+     "safeDir": "h6-2027-02-21-cs-108-r2"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W17",
+     "date": "2027-04-30",
+     "safeDir": "h6-2027-04-30-os-keep-w17"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W19",
+     "date": "2027-05-14",
+     "safeDir": "h6-2027-05-14-os-keep-w19"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W21",
+     "date": "2027-05-27",
+     "safeDir": "h6-2027-05-27-os-keep-w21"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W22",
+     "date": "2027-06-01",
+     "safeDir": "h6-2027-06-01-os-keep-w22"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W23",
+     "date": "2027-06-10",
+     "safeDir": "h6-2027-06-10-os-keep-w23"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W24",
+     "date": "2027-06-15",
+     "safeDir": "h6-2027-06-15-os-keep-w24"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W25",
+     "date": "2027-06-21",
+     "safeDir": "h6-2027-06-21-os-keep-w25"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W26",
+     "date": "2027-07-01",
+     "safeDir": "h6-2027-07-01-os-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:os#keep#2027-W21",
+   "date": "2027-05-27",
+   "nodeId": "cs-108",
+   "nodeTitle": "操作系统概念与系统调用",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 操作系统",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：os#keep#2027-W21\n学习线：os\n小节：操作系统\n范围：操作系统\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:os#keep#2027-W21",
+   "safeDir": "h6-2027-05-27-os-keep-w21",
+   "assessmentId": "assess-h6-2027-05-27-os-keep-w21-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-05-27-os-keep-w21-q1",
+    "h6-2027-05-27-os-keep-w21-q2",
+    "h6-2027-05-27-os-keep-w21-q3",
+    "h6-2027-05-27-os-keep-w21-q4",
+    "h6-2027-05-27-os-keep-w21-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "内核用户态、中断异常与服务",
+    "exercises": "画一次系统调用过程；分类5种中断异常",
+    "pitfalls": "易误判：用户程序可在用户态无条件执行任意特权指令。核对：系统调用为用户程序请求内核服务提供受控入口。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "a41ef8a86ea0",
+   "siblings": [
+    {
+     "taskId": "h6:cs-108#0",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-cs-108-s0"
+    },
+    {
+     "taskId": "h6:cs-108#r2",
+     "date": "2027-02-21",
+     "safeDir": "h6-2027-02-21-cs-108-r2"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W17",
+     "date": "2027-04-30",
+     "safeDir": "h6-2027-04-30-os-keep-w17"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W19",
+     "date": "2027-05-14",
+     "safeDir": "h6-2027-05-14-os-keep-w19"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W20",
+     "date": "2027-05-21",
+     "safeDir": "h6-2027-05-21-os-keep-w20"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W22",
+     "date": "2027-06-01",
+     "safeDir": "h6-2027-06-01-os-keep-w22"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W23",
+     "date": "2027-06-10",
+     "safeDir": "h6-2027-06-10-os-keep-w23"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W24",
+     "date": "2027-06-15",
+     "safeDir": "h6-2027-06-15-os-keep-w24"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W25",
+     "date": "2027-06-21",
+     "safeDir": "h6-2027-06-21-os-keep-w25"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W26",
+     "date": "2027-07-01",
+     "safeDir": "h6-2027-07-01-os-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:os#keep#2027-W22",
+   "date": "2027-06-01",
+   "nodeId": "cs-108",
+   "nodeTitle": "操作系统概念与系统调用",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 操作系统",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：os#keep#2027-W22\n学习线：os\n小节：操作系统\n范围：操作系统\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:os#keep#2027-W22",
+   "safeDir": "h6-2027-06-01-os-keep-w22",
+   "assessmentId": "assess-h6-2027-06-01-os-keep-w22-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-01-os-keep-w22-q1",
+    "h6-2027-06-01-os-keep-w22-q2",
+    "h6-2027-06-01-os-keep-w22-q3",
+    "h6-2027-06-01-os-keep-w22-q4",
+    "h6-2027-06-01-os-keep-w22-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "内核用户态、中断异常与服务",
+    "exercises": "画一次系统调用过程；分类5种中断异常",
+    "pitfalls": "易误判：用户程序可在用户态无条件执行任意特权指令。核对：系统调用为用户程序请求内核服务提供受控入口。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "6909a15f0296",
+   "siblings": [
+    {
+     "taskId": "h6:cs-108#0",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-cs-108-s0"
+    },
+    {
+     "taskId": "h6:cs-108#r2",
+     "date": "2027-02-21",
+     "safeDir": "h6-2027-02-21-cs-108-r2"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W17",
+     "date": "2027-04-30",
+     "safeDir": "h6-2027-04-30-os-keep-w17"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W19",
+     "date": "2027-05-14",
+     "safeDir": "h6-2027-05-14-os-keep-w19"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W20",
+     "date": "2027-05-21",
+     "safeDir": "h6-2027-05-21-os-keep-w20"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W21",
+     "date": "2027-05-27",
+     "safeDir": "h6-2027-05-27-os-keep-w21"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W23",
+     "date": "2027-06-10",
+     "safeDir": "h6-2027-06-10-os-keep-w23"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W24",
+     "date": "2027-06-15",
+     "safeDir": "h6-2027-06-15-os-keep-w24"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W25",
+     "date": "2027-06-21",
+     "safeDir": "h6-2027-06-21-os-keep-w25"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W26",
+     "date": "2027-07-01",
+     "safeDir": "h6-2027-07-01-os-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:os#keep#2027-W23",
+   "date": "2027-06-10",
+   "nodeId": "cs-108",
+   "nodeTitle": "操作系统概念与系统调用",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 操作系统",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：os#keep#2027-W23\n学习线：os\n小节：操作系统\n范围：操作系统\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:os#keep#2027-W23",
+   "safeDir": "h6-2027-06-10-os-keep-w23",
+   "assessmentId": "assess-h6-2027-06-10-os-keep-w23-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-10-os-keep-w23-q1",
+    "h6-2027-06-10-os-keep-w23-q2",
+    "h6-2027-06-10-os-keep-w23-q3",
+    "h6-2027-06-10-os-keep-w23-q4",
+    "h6-2027-06-10-os-keep-w23-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "内核用户态、中断异常与服务",
+    "exercises": "画一次系统调用过程；分类5种中断异常",
+    "pitfalls": "易误判：用户程序可在用户态无条件执行任意特权指令。核对：系统调用为用户程序请求内核服务提供受控入口。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "3fb2769245a7",
+   "siblings": [
+    {
+     "taskId": "h6:cs-108#0",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-cs-108-s0"
+    },
+    {
+     "taskId": "h6:cs-108#r2",
+     "date": "2027-02-21",
+     "safeDir": "h6-2027-02-21-cs-108-r2"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W17",
+     "date": "2027-04-30",
+     "safeDir": "h6-2027-04-30-os-keep-w17"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W19",
+     "date": "2027-05-14",
+     "safeDir": "h6-2027-05-14-os-keep-w19"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W20",
+     "date": "2027-05-21",
+     "safeDir": "h6-2027-05-21-os-keep-w20"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W21",
+     "date": "2027-05-27",
+     "safeDir": "h6-2027-05-27-os-keep-w21"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W22",
+     "date": "2027-06-01",
+     "safeDir": "h6-2027-06-01-os-keep-w22"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W24",
+     "date": "2027-06-15",
+     "safeDir": "h6-2027-06-15-os-keep-w24"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W25",
+     "date": "2027-06-21",
+     "safeDir": "h6-2027-06-21-os-keep-w25"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W26",
+     "date": "2027-07-01",
+     "safeDir": "h6-2027-07-01-os-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:os#keep#2027-W24",
+   "date": "2027-06-15",
+   "nodeId": "cs-108",
+   "nodeTitle": "操作系统概念与系统调用",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 操作系统",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：os#keep#2027-W24\n学习线：os\n小节：操作系统\n范围：操作系统\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:os#keep#2027-W24",
+   "safeDir": "h6-2027-06-15-os-keep-w24",
+   "assessmentId": "assess-h6-2027-06-15-os-keep-w24-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-15-os-keep-w24-q1",
+    "h6-2027-06-15-os-keep-w24-q2",
+    "h6-2027-06-15-os-keep-w24-q3",
+    "h6-2027-06-15-os-keep-w24-q4",
+    "h6-2027-06-15-os-keep-w24-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "内核用户态、中断异常与服务",
+    "exercises": "画一次系统调用过程；分类5种中断异常",
+    "pitfalls": "易误判：用户程序可在用户态无条件执行任意特权指令。核对：系统调用为用户程序请求内核服务提供受控入口。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "51df4572608c",
+   "siblings": [
+    {
+     "taskId": "h6:cs-108#0",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-cs-108-s0"
+    },
+    {
+     "taskId": "h6:cs-108#r2",
+     "date": "2027-02-21",
+     "safeDir": "h6-2027-02-21-cs-108-r2"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W17",
+     "date": "2027-04-30",
+     "safeDir": "h6-2027-04-30-os-keep-w17"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W19",
+     "date": "2027-05-14",
+     "safeDir": "h6-2027-05-14-os-keep-w19"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W20",
+     "date": "2027-05-21",
+     "safeDir": "h6-2027-05-21-os-keep-w20"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W21",
+     "date": "2027-05-27",
+     "safeDir": "h6-2027-05-27-os-keep-w21"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W22",
+     "date": "2027-06-01",
+     "safeDir": "h6-2027-06-01-os-keep-w22"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W23",
+     "date": "2027-06-10",
+     "safeDir": "h6-2027-06-10-os-keep-w23"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W25",
+     "date": "2027-06-21",
+     "safeDir": "h6-2027-06-21-os-keep-w25"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W26",
+     "date": "2027-07-01",
+     "safeDir": "h6-2027-07-01-os-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:os#keep#2027-W25",
+   "date": "2027-06-21",
+   "nodeId": "cs-108",
+   "nodeTitle": "操作系统概念与系统调用",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 操作系统",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：os#keep#2027-W25\n学习线：os\n小节：操作系统\n范围：操作系统\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:os#keep#2027-W25",
+   "safeDir": "h6-2027-06-21-os-keep-w25",
+   "assessmentId": "assess-h6-2027-06-21-os-keep-w25-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-06-21-os-keep-w25-q1",
+    "h6-2027-06-21-os-keep-w25-q2",
+    "h6-2027-06-21-os-keep-w25-q3",
+    "h6-2027-06-21-os-keep-w25-q4",
+    "h6-2027-06-21-os-keep-w25-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "内核用户态、中断异常与服务",
+    "exercises": "画一次系统调用过程；分类5种中断异常",
+    "pitfalls": "易误判：用户程序可在用户态无条件执行任意特权指令。核对：系统调用为用户程序请求内核服务提供受控入口。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "4f9875d9b920",
+   "siblings": [
+    {
+     "taskId": "h6:cs-108#0",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-cs-108-s0"
+    },
+    {
+     "taskId": "h6:cs-108#r2",
+     "date": "2027-02-21",
+     "safeDir": "h6-2027-02-21-cs-108-r2"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W17",
+     "date": "2027-04-30",
+     "safeDir": "h6-2027-04-30-os-keep-w17"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W19",
+     "date": "2027-05-14",
+     "safeDir": "h6-2027-05-14-os-keep-w19"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W20",
+     "date": "2027-05-21",
+     "safeDir": "h6-2027-05-21-os-keep-w20"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W21",
+     "date": "2027-05-27",
+     "safeDir": "h6-2027-05-27-os-keep-w21"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W22",
+     "date": "2027-06-01",
+     "safeDir": "h6-2027-06-01-os-keep-w22"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W23",
+     "date": "2027-06-10",
+     "safeDir": "h6-2027-06-10-os-keep-w23"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W24",
+     "date": "2027-06-15",
+     "safeDir": "h6-2027-06-15-os-keep-w24"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W26",
+     "date": "2027-07-01",
+     "safeDir": "h6-2027-07-01-os-keep-w26"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:os#keep#2027-W26",
+   "date": "2027-07-01",
+   "nodeId": "cs-108",
+   "nodeTitle": "操作系统概念与系统调用",
+   "subjectId": "cs",
+   "minutes": 30,
+   "kind": "二轮巩固",
+   "difficulty": 1,
+   "title": "二轮巩固 · 操作系统",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统\n今天只读：本周回看这一学习线已经学过的范围。\n今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：二轮巩固\n单元：os#keep#2027-W26\n学习线：os\n小节：操作系统\n范围：操作系统\n依赖：无\n页码：页码待核实\n目标：保持已学范围\n绑定：task-quiz:h6:os#keep#2027-W26",
+   "safeDir": "h6-2027-07-01-os-keep-w26",
+   "assessmentId": "assess-h6-2027-07-01-os-keep-w26-v1",
+   "totalQuizMinutes": 3.5,
+   "qids": [
+    "h6-2027-07-01-os-keep-w26-q1",
+    "h6-2027-07-01-os-keep-w26-q2",
+    "h6-2027-07-01-os-keep-w26-q3",
+    "h6-2027-07-01-os-keep-w26-q4",
+    "h6-2027-07-01-os-keep-w26-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "内核用户态、中断异常与服务",
+    "exercises": "画一次系统调用过程；分类5种中断异常",
+    "pitfalls": "易误判：用户程序可在用户态无条件执行任意特权指令。核对：系统调用为用户程序请求内核服务提供受控入口。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "9c1871d52994",
+   "siblings": [
+    {
+     "taskId": "h6:cs-108#0",
+     "date": "2027-02-01",
+     "safeDir": "h6-2027-02-01-cs-108-s0"
+    },
+    {
+     "taskId": "h6:cs-108#r2",
+     "date": "2027-02-21",
+     "safeDir": "h6-2027-02-21-cs-108-r2"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W17",
+     "date": "2027-04-30",
+     "safeDir": "h6-2027-04-30-os-keep-w17"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W19",
+     "date": "2027-05-14",
+     "safeDir": "h6-2027-05-14-os-keep-w19"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W20",
+     "date": "2027-05-21",
+     "safeDir": "h6-2027-05-21-os-keep-w20"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W21",
+     "date": "2027-05-27",
+     "safeDir": "h6-2027-05-27-os-keep-w21"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W22",
+     "date": "2027-06-01",
+     "safeDir": "h6-2027-06-01-os-keep-w22"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W23",
+     "date": "2027-06-10",
+     "safeDir": "h6-2027-06-10-os-keep-w23"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W24",
+     "date": "2027-06-15",
+     "safeDir": "h6-2027-06-15-os-keep-w24"
+    },
+    {
+     "taskId": "h6:os#keep#2027-W25",
+     "date": "2027-06-21",
+     "safeDir": "h6-2027-06-21-os-keep-w25"
+    }
+   ]
+  },
+  {
+   "taskId": "h6:cs-109#0",
+   "date": "2027-02-02",
+   "nodeId": "cs-109",
+   "nodeTitle": "进程与线程",
+   "subjectId": "cs",
+   "minutes": 60,
+   "kind": "基础",
+   "difficulty": 1,
+   "title": "王道《2027年操作系统考研复习指导》 · 进程与线程 · 小步1",
+   "customSource": "书籍：王道《2027年操作系统考研复习指导》\n小步序号：1\n章节：操作系统 → 进程与线程\n今天只读：打开「进程与线程」相关小节，只读「状态转换」的本小节讲解与例题。\n今天只做：本小节基础例题或选择题，从第1题起只做8 道，核对后记录一个错因。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。\n轮次：基础\n单元：cs-109#0\n学习线：os\n小节：进程与线程\n范围：进程与线程\n依赖：cs-108\n页码：页码待核实\n目标：状态转换、PCB、线程模型\n绑定：task-quiz:h6:cs-109#0",
+   "safeDir": "h6-2027-02-02-cs-109-s0",
+   "assessmentId": "assess-h6-2027-02-02-cs-109-s0-v1",
+   "totalQuizMinutes": 6.5,
+   "qids": [
+    "h6-2027-02-02-cs-109-s0-q1",
+    "h6-2027-02-02-cs-109-s0-q2",
+    "h6-2027-02-02-cs-109-s0-q3",
+    "h6-2027-02-02-cs-109-s0-q4",
+    "h6-2027-02-02-cs-109-s0-q5"
+   ],
+   "node": {
+    "chapter": "操作系统",
+    "objective": "状态转换、PCB、线程模型",
+    "exercises": "画状态转换；比较进程线程的资源与调度",
+    "pitfalls": "易误判：进程只包含CPU寄存器，不涉及地址空间和其他资源。核对：进程通常是资源分配与保护的重要单位。",
+    "resource": "王道考研《操作系统》：对应知识点章节（按所购版本目录定位，不指定页码）",
+    "verified": false
+   },
+   "fingerprint": "da925c08137b",
+   "siblings": [
+    {
+     "taskId": "h6:cs-109#r2",
+     "date": "2027-02-27",
+     "safeDir": "h6-2027-02-27-cs-109-r2"
+    }
+   ]
+  }
+ ]
+}

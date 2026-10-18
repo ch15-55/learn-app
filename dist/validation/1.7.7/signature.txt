@@ -1,0 +1,31 @@
+apksigner verify --verbose --print-certs
+file: E:/yanxu-build/1219722549/app/outputs/apk/release/app-release.apk
+byte-identical copy: dist/YanXu.apk and dist/YanXu-debug.apk
+SHA-256: 7443176536b4b41389e040845ba3f45f0b919de20a76b6e4d32122c69d61a049
+bytes: 16889564
+mtime: 2026-10-18 17:56:04
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+
+keytool -list -alias androiddebugkey
+keystore: %USERPROFILE%\.codex\yanxu-signing\yanxu.keystore
+alias: androiddebugkey
+SHA-256: AE:ED:23:76:D4:AC:B4:5E:F7:81:EE:EB:96:B7:5F:3C:A6:07:46:26:93:5B:85:50:4F:BE:1F:F6:F3:C6:1E:C9
+
+aapt dump badging (build-tools 35.0.0, ASCII build output):
+package: name='cn.yanxu.study' versionCode='16' versionName='1.7.7' compileSdkVersion='36'
+sdkVersion:'26'
+targetSdkVersion:'36'
+aapt dump xmltree AndroidManifest.xml: no android:debuggable attribute.
+
+Gradle signing config sets enableV1Signing=true. apksigner still reports v1 false, v2 true, v3 true. Same pattern as the 1.7.6 package.
