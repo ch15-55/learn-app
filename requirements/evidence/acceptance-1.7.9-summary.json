@@ -1,0 +1,21 @@
+{
+  "kind": "independent-release-acceptance-summary",
+  "version": "1.7.9",
+  "versionCode": 18,
+  "apkSha256": "f0f681566b3fc276cc57a7ef39d1a02a14a4160fa6353e81554975682df0e6d8",
+  "counts": {
+    "run": 44,
+    "passed": 36,
+    "failed": 8
+  },
+  "conditions": "Built-in 36 timetable rules, default weekly windows, zero real progress, start 2026-10-18, initial 25min +2/day ceiling 180min; not user phone settings",
+  "environment": "Independent Android 13 emulator; installed release APK matched frozen hash",
+  "limitations": [
+    "Not physical-device execution",
+    "No authored task quiz papers available",
+    "Calendar feasibility does not establish complete book workload",
+    "Future semester timetable and exam date provisional"
+  ],
+  "rawEvidenceIncludedInGit": false,
+  "report": "requirements/acceptance-review-1.7.9.md"
+}

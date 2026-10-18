@@ -93,3 +93,11 @@ cd /f/学习app/drafts/task-quizzes && python _h6_check.py <batchId>
 ## 六、汇报格式
 
 最终回复中每个任务一行：`taskId | safeDir | 5 题题型分布 | 总用时 | 自查 PASS/FAIL`，并附上：数学题的复算结论、C++ 题的实际编译输出、英语题的文本依据。若某题你没把握，明确写出来，不要假装通过。
+
+<!-- GIT-BACKUP-REQUIREMENT:START -->
+## Git 备份与交付（后续工作必须执行）
+
+本项目仓库是 **https://github.com/ch15-55/learn-app** 。先阅读项目根目录 `AGENTS.md` 和 `GIT_WORKFLOW.md`，核对分支、`origin`、已有修改及暂存区；修改前对相关已有工作做 checkpoint，分批提交，结束前推送对应分支并核对本地/远端 SHA。不要强推、覆盖或清理其他人的改动。遵守 `.gitignore`，不上传密钥、手机私人数据、助手状态、缓存和本地安装包。题稿三件套、脚本、需求、提示词与测评文档也要使用 Git 备份。
+
+交付必须注明分支、提交 SHA、推送结果及实际检查；网络或认证失败时保留本地提交，如实写明“尚未推送”，不能把 Git 快照说成已测试发行。用户已授权本项目持续 Git 备份，无需为正常提交和推送反复请求确认。以后新写或改写的工作提示词也必须包含本条款。
+<!-- GIT-BACKUP-REQUIREMENT:END -->

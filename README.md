@@ -2,6 +2,14 @@
 
 原生 Android 私人考研学习管理应用，中文界面，离线优先。开发需求保存在 [requirements/shared-prompt.md](requirements/shared-prompt.md)。
 
+## Git 仓库与持续备份
+
+仓库：**https://github.com/ch15-55/learn-app**，主分支 `main`。本机当前项目在 `F:\学习app`；其他电脑使用实际克隆目录。
+
+源码、测试、题稿、需求、提示词和测评文档均使用 Git 备份。修改前检查并备份现有相关工作，分批提交，完成后推送并核对远端 SHA。**后续给 Grok、DeepSeek、Codex 的提示词必须明确包含这些要求。** 具体操作与可复制条款见 [Git 工作流程](GIT_WORKFLOW.md)，项目协作规则见 [AGENTS.md](AGENTS.md)。
+
+缓存、签名、APK、手机数据 ZIP、原始资料与原始审计产物不进入代码仓库；需要单独保存。可共享验收摘要见 [证据说明](requirements/evidence/README.md)。Git 工作快照不等于已验证发行，不能将安装包 manifest 的结果套用于后续未发布代码或题稿。
+
 ## 安装
 
 构建产物：`dist/YanXu.apk`，当前1.7.9自用Release，关闭调试。与原1.6.0使用同一证书，可直接覆盖安装，保留本地数据。`YanXu-debug.apk`是兼容旧链接的同文件副本。复制到OPPO后在文件管理器点击安装；换手机前先把完整ZIP备份保存到设备外。
