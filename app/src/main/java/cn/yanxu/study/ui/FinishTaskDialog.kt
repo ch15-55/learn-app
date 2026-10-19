@@ -20,7 +20,7 @@ import java.time.LocalDate
     var locator by rememberSaveable(task.id){mutableStateOf(saved.locator)}
     var finished by rememberSaveable(task.id,saved.sectionIndex){mutableStateOf(false)}
     var error by rememberSaveable{mutableStateOf("")}
-    var saving by rememberSaveable(task.id){mutableStateOf(false)}
+    var saving by remember(task.id){mutableStateOf(false)}
     val future=runCatching{LocalDate.parse(task.date)>LocalDate.now()}.getOrDefault(false)
     AlertDialog(onDismissRequest={if(!saving)close()},title={Text(if(paper)"记住实际做到哪里" else "保存这一小步")},text={Column(Modifier.verticalScroll(rememberScrollState())){
         if(future)Text("这项排在未来日期。现在提交会被拒绝，请先调整到实际学习日期。",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)

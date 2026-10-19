@@ -23,6 +23,16 @@ fun backupPublishAction(fileScheme:Boolean, existingBytes:Long, atomicSupported:
     else -> "new-version"
 }
 
+/** 读不到或已有内容时留下应用内副本。未知大小仍然拒绝覆盖，不把 -1 当成空文件。 */
+fun backupHoldMessage(existingBytes:Long, heldName:String):String {
+    val reason=if(existingBytes<0)"这个位置读不到，不能确认是空文件，所以没有写入" else "这个位置已有内容，没有覆盖"
+    return "$reason。原文件还在。新备份留在应用内「$heldName」，可在备份页取出，或写入另一个新的空文件。"
+}
+
+fun backupWriteFailedMessage(heldName:String)="新文件没有写完。应用内保留了「$heldName」，可在备份页取出。原来的非空备份没有被截断。"
+
+fun isHeldExport(file:File)=file.isFile && file.name.startsWith("yanxu-") && (file.name.endsWith(".zip") || file.name.endsWith(".json"))
+
 /** 只读一字节确认是否为空；未知大小或不可读绝不能当作空文件。 */
 fun backupDestinationBytes(open:()->java.io.InputStream?):Long = try {
     open()?.use { if(it.read()<0)0L else 1L } ?: -1L
@@ -102,6 +112,17 @@ class BackupManager(private val repo: Repository) {
         repo.context.contentResolver.openInputStream(uri)
     }
 
+    private fun heldDirectory()=File(repo.context.filesDir,"exports").apply{mkdirs()}
+
+    private fun holdVerified(verified:File):File {
+        val ext=verified.extension.ifBlank{"zip"}
+        val kind=if(ext=="json")"progress" else "backup"
+        val copy=File(heldDirectory(),"yanxu-$kind-${System.currentTimeMillis()}.$ext")
+        verified.copyTo(copy, overwrite=false)
+        heldDirectory().listFiles()?.filter{isHeldExport(it)}?.sortedByDescending{it.lastModified()}?.drop(3)?.forEach{it.delete()}
+        return copy
+    }
+
     /** 校验已经通过。文件地址原子替换；不能原子替换或目标已有内容时另存，不截断旧文件。 */
     private fun publishVerified(uri: Uri, verified: File) {
         if(uri.scheme=="file") {
@@ -112,7 +133,7 @@ class BackupManager(private val repo: Repository) {
             try {
                 java.nio.file.Files.move(partial.toPath(), dest.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
             } catch(_: Exception) {
-                val versioned=File(dest.parentFile, "${dest.nameWithoutExtension}-${System.currentTimeMillis()}.zip")
+                val versioned=File(dest.parentFile, "${dest.nameWithoutExtension}-${System.currentTimeMillis()}.${dest.extension.ifBlank{"zip"}}")
                 val kept=runCatching{partial.copyTo(versioned, overwrite=false)}.getOrNull()?.isFile==true
                 partial.delete()
                 if(!kept)throw IllegalStateException("这个位置不能原子替换，新备份也没有写成独立文件。原来的文件没有被截断。")
@@ -120,15 +141,36 @@ class BackupManager(private val repo: Repository) {
             }
             return
         }
+        val held=holdVerified(verified)
         val existing=destinationBytes(uri)
-        if(backupPublishAction(false, existing, false)=="new-version") {
-            val dir=File(repo.context.filesDir,"exports").apply{mkdirs()}
-            val copy=File(dir,"yanxu-${System.currentTimeMillis()}.zip")
-            verified.copyTo(copy, overwrite=false)
-            val reason=if(existing<0)"无法确认这个位置为空，未覆盖原文件" else "这个位置已有内容，未覆盖原文件"
-            throw IllegalStateException("$reason。新备份已留在应用内 ${copy.name}，请另选一个新文件导出。")
+        if(existing!=0L) throw IllegalStateException(backupHoldMessage(existing, held.name))
+        try {
+            repo.context.contentResolver.openOutputStream(uri,"wt")!!.use { out -> held.inputStream().use{it.copyTo(out)} }
+        } catch(e: Exception) {
+            if(e is kotlinx.coroutines.CancellationException)throw e
+            throw IllegalStateException(backupWriteFailedMessage(held.name))
         }
-        repo.context.contentResolver.openOutputStream(uri,"wt")!!.use { out -> verified.inputStream().use{it.copyTo(out)} }
+        held.delete()
+    }
+
+    /** 把已经留在应用内的备份写入用户新选的空位置。成功后才从应用内列表移除，并只在这时记下外部备份时间。 */
+    suspend fun republishHeld(uri: Uri, source: File) {
+        val dir=heldDirectory()
+        require(source.canonicalFile.parentFile?.canonicalPath==dir.canonicalPath && isHeldExport(source)){"只能取出应用内保留的备份"}
+        val zip=source.name.endsWith(".zip")
+        if(uri.scheme=="file") publishVerified(uri, source)
+        else {
+            val existing=destinationBytes(uri)
+            if(existing!=0L) throw IllegalStateException(backupHoldMessage(existing, source.name))
+            try {
+                repo.context.contentResolver.openOutputStream(uri,"wt")!!.use { out -> source.inputStream().use{it.copyTo(out)} }
+            } catch(e: Exception) {
+                if(e is kotlinx.coroutines.CancellationException)throw e
+                throw IllegalStateException(backupWriteFailedMessage(source.name))
+            }
+        }
+        if(zip) repo.putRecord("last-external-backup", System.currentTimeMillis())
+        source.delete()
     }
 
     fun discard(preview: RestorePreview) { preview.staging.deleteRecursively() }
@@ -291,7 +333,11 @@ class BackupManager(private val repo: Repository) {
             add("data",repo.gson.toJsonTree(s.copy(images=emptyList(),profiles=listOf(s.profile.copy(name="")),versions=s.versions.map{it.copy(undoJson="")})))
             add("planTemplate",JsonObject().apply { addProperty("format","yanxu-plan"); addProperty("version",2); add("tasks",cn.yanxu.study.engine.FoundationHorizon.exportPlanTasks(s)) })
         }
-        repo.context.contentResolver.openOutputStream(uri,"wt")!!.writer(Charsets.UTF_8).use { it.write(repo.gson.toJson(root)) }
+        val temp=File(repo.context.cacheDir,"progress-${UUID.randomUUID()}.json")
+        try {
+            temp.writeText(repo.gson.toJson(root), Charsets.UTF_8)
+            publishVerified(uri, temp)
+        } finally { temp.delete() }
     }
 
     suspend fun previewPlan(uri: Uri, acceptOverBudget: Boolean=false): ImportedPlan {

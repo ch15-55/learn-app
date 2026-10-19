@@ -376,6 +376,22 @@ class Repository(val context: Context, val db: StudyDatabase) {
         dao.putSessions(listOf(LearningSession(id,task.id,day.toString(),seconds,System.currentTimeMillis())))
     }
 
+    /** 只有上次排程失败留下的标记才重试。没有标记时不改任务。失败会把标记放回去。 */
+    suspend fun retryFailedSchedule(now: LocalDate = LocalDate.now()): String {
+        val from=db.withTransaction {
+            val marked=snapshot().record<String>("schedule-retry") ?: return@withTransaction null
+            dao.deleteVersion("schedule-retry")
+            runCatching{LocalDate.parse(marked)}.getOrDefault(now.plusDays(1))
+        } ?: return "already-settled"
+        try { plan(from, recalculate=true) }
+        catch(e: Exception) {
+            if(e is kotlinx.coroutines.CancellationException) throw e
+            putRecord("schedule-retry", from.toString())
+            throw e
+        }
+        return "retried"
+    }
+
     /** 清零旧分段与写入修正值必须一起成功，失败时保留原记录。 */
     suspend fun correctSessionTime(taskId:String, seconds:Long, day:LocalDate) = db.withTransaction {
         require(seconds in 0..86400){"有效时间应在0–1440分钟内"}

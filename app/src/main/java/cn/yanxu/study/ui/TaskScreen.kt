@@ -258,7 +258,11 @@ import kotlinx.coroutines.launch
             TextButton({wrongImageId=null;showWrong=true}){Text("手动记录一道错题")}
             if(task.finished()){
                 TextButton({showUndo=true}){Text("撤销或更正这次完成")}
-                TextButton({vm.act("后续安排已重试"){vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)}}){Text("只重试后续排程")}
+                if(s.record<String>("schedule-retry")!=null)TextButton({
+                    vm.actResult({
+                        if(vm.repo.retryFailedSchedule()=="already-settled") error("后续安排已经处理过，没有再次改动任务")
+                    }){err-> if(err==null)vm.message.value="后续安排已重试"}
+                }){Text("只重试后续排程")}
             }
             if(s.canMove(task))OutlinedButton({edit=true}){Text("编辑内容 / 调整日期与时间")}
             if(!task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("已保留记录，按额度续学"){vm.repo.defer(task)}}){Text(if(LocalDate.parse(task.date)>LocalDate.now())"顺延至${LocalDate.parse(task.date).plusDays(1)}" else "延期至明天")}
@@ -300,13 +304,23 @@ import kotlinx.coroutines.launch
           noteEpoch=vm.bumpDraftEpoch(noteKey)
           vm.pauseTimer()
           var scheduleFailed=false
+          var alreadyRecorded=false
           vm.actResult({
-              vm.repo.complete(task,finishAccuracy,finishIndependence,finishWaiver,finishMode,note,progress)
-              vm.repo.dao.deleteVersion(noteKey)
-              scheduleFailed=runCatching{vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)}.isFailure
+              val current=vm.repo.dao.tasks().first{it.id==task.id}
+              if(current.finished()) alreadyRecorded=true
+              else {
+                  vm.repo.complete(task,finishAccuracy,finishIndependence,finishWaiver,finishMode,note,progress)
+                  vm.repo.dao.deleteVersion(noteKey)
+                  scheduleFailed=runCatching{vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)}.isFailure
+                  if(scheduleFailed)vm.repo.putRecord("schedule-retry",LocalDate.now().plusDays(1).toString())
+              }
           }){err->
               if(err==null){
-                  vm.message.value=if(scheduleFailed)"完成成功，排程待重试" else "学习已记录，下一步从实际书签继续"
+                  vm.message.value=when{
+                      alreadyRecorded->"这项学习已经记录，没有再次提交"
+                      scheduleFailed->"完成成功，排程待重试"
+                      else->"学习已记录，下一步从实际书签继续"
+                  }
                   finishOpen=false
               } else {
                   noteSealed=false

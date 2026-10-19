@@ -2,9 +2,11 @@ package cn.yanxu.study.ui
 
 import android.Manifest
 import android.app.Activity
+import android.content.Intent
 import android.os.Build
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
@@ -46,6 +48,12 @@ import java.time.LocalDate
     var hourText by remember(hour){mutableStateOf(hour.toString())}
     val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->
         context.endExternalPicker();if(uri!=null)vm.act("完整备份已导出"){vm.backups.export(uri)}
+    }
+    var heldWrite by remember{mutableStateOf<java.io.File?>(null)}
+    val writeHeld=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("*/*")){uri->
+        context.endExternalPicker()
+        val source=heldWrite
+        if(uri!=null && source!=null)vm.act("这份备份已写入所选的新文件"){vm.backups.republishHeld(uri,source)}
     }
     val load=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
         context.endExternalPicker();if(uri!=null)vm.act{
@@ -120,6 +128,23 @@ import java.time.LocalDate
             OutlinedButton({context.launchExternalPicker{load.launch(arrayOf("application/zip","application/octet-stream"))}}){Text("选择备份并预览恢复")}
             val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.take(3) ?: emptyList()
             safety.forEach{file->TextButton({vm.act{val p=vm.backups.preview(android.net.Uri.fromFile(file));withContext(Dispatchers.Main){restore=p}}}){Text("恢复前安全副本：${java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(16)}")}}
+            val held=java.io.File(vm.repo.context.filesDir,"exports").listFiles()?.filter{isHeldExport(it)}?.sortedByDescending{it.lastModified()}.orEmpty()
+            if(held.isNotEmpty()){
+                Text("下面是还没写到设备外的备份。外部位置读不到或已有文件时，原文件不会被盖掉。",style=MaterialTheme.typography.bodySmall)
+                held.forEach{file->
+                    Text(file.name,style=MaterialTheme.typography.labelSmall)
+                    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                        TextButton({
+                            runCatching{
+                                val uri=FileProvider.getUriForFile(context,"${context.packageName}.files",file)
+                                val send=Intent(Intent.ACTION_SEND).setType(if(file.extension=="json")"application/json" else "application/zip").putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                context.launchExternalPicker{context.startActivity(Intent.createChooser(send,"取出备份"))}
+                            }.onFailure{vm.message.value="无法取出这份备份，请改用写入新文件"}
+                        }){Text("取出")}
+                        TextButton({heldWrite=file;context.launchExternalPicker{writeHeld.launch(file.name)}}){Text("写入新的空文件")}
+                    }
+                }
+            }
         } }
         item { Section("与 Codex 协作","导出学习进度，请Codex根据JSON Schema生成新计划，确认差异后导入。无需云端API。") {
             OutlinedButton({context.launchExternalPicker{progress.launch("YanXu-progress-${LocalDate.now()}.json")}}){Text("导出学习进度 JSON")}
