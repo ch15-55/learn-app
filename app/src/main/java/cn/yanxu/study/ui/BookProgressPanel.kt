@@ -15,6 +15,7 @@ import cn.yanxu.study.engine.OwnedBooks
     val saved=s.progress(node.id)
     val count=OwnedBooks.sectionCount(node.id)
     val sectionName=OwnedBooks.location(node.id,saved.sectionIndex+1)
+    var calibrationOpen by rememberSaveable(node.id){mutableStateOf(false)}
     var book by rememberSaveable(node.id,saved.book){mutableStateOf(saved.book)}
     var edition by rememberSaveable(node.id,saved.edition){mutableStateOf(saved.edition)}
     var locator by rememberSaveable(node.id,saved.locator){mutableStateOf(saved.locator)}
@@ -24,6 +25,7 @@ import cn.yanxu.study.engine.OwnedBooks
     var vocabulary by rememberSaveable(node.id,saved.vocabulary){mutableStateOf(saved.vocabulary)}
     var passage by rememberSaveable(node.id,saved.passage){mutableStateOf(saved.passage)}
     DetailDisclosure("我的书签 · 接着读的位置") {
+        TextButton({calibrationOpen=true}){Text("校准已学起点")}
         Text(if(saved.sectionIndex>=count)"这个知识点的小节都已记完。再保存只更新页码和下一题。"
             else "当前小节：${sectionName ?: "第${saved.sectionIndex+1}节"}。只有勾选「本小节已完成」并保存，才会进入下一节。",
             style=MaterialTheme.typography.bodySmall)
@@ -60,4 +62,5 @@ import cn.yanxu.study.engine.OwnedBooks
             vm.message.value=bookmarkNotice(node.id,node.subjectId,progress.wordPairs().size,current){taskQuiz(snap,it).questions.size}
         }}){Text("保存书签")}
     }
+    if(calibrationOpen)StartCalibrationDialog(vm,s,node){calibrationOpen=false}
 }

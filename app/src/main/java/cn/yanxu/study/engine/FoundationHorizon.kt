@@ -148,6 +148,11 @@ object FoundationHorizon {
             }
             round2 += UnitSpec(n.id, track, -1, n.title, pageNote(n, n.title, false), round = "二轮")
         }
+        // C11：自报起点之前的单元不再排入新学，但绝不标记完成，也不写掌握。
+        val calibratedStarts = source.startCalibrations()
+        if (calibratedStarts.isNotEmpty()) {
+            foundation.removeAll { calibrationSkips(it.sectionIndex, calibratedStarts[it.nodeId]) }
+        }
         if ("english-vocabulary" in required && !scopeKnown(source, "vocabulary-scope")) {
             scopeNotes += ScopeRow("english-vocabulary:scope", "english-vocabulary", "english-129", "词汇范围", "范围待核实", "没有可核对的完整词表。已排任务只覆盖配置样本，不能当作词汇基础结束。")
         }
