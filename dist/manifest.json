@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.14.0",
-  "versionCode": 33,
-  "builtAt": "2026-10-19T20:23:04+08:00",
+  "version": "1.15.0",
+  "versionCode": 34,
+  "builtAt": "2026-10-19T20:28:31+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18388905,
-  "sha256": "d0a94b3810f0c35f7b7dc5a96f173e3e1d244426b3b8123c2918557935b99bca",
+  "bytes": 18405289,
+  "sha256": "5ca3977eff8005aeaf9ee57b626b4ec0b5d0c20dfb9c28933f92598316340bc7",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 339 tests in 40 classes, 0 failed, 0 skipped. Added TaskSwapTest 4. JDK 17; assembleRelease + lintVitalRelease passed.",
+    "unit": "Full JVM suite: 343 tests in 41 classes, 0 failed, 0 skipped. Added PrintSheetTest 4.",
     "unitFailed": 0,
-    "android": 1,
-    "androidFailed": 1,
+    "android": 3,
+    "androidFailed": 0,
     "androidSkipped": 0,
-    "androidNote": "Instrumentation not rerun. Last connected run failed NavigationTest on a stale kind expectation; assertion unmodified. No instrumentation pass is claimed for 1.14.0.",
+    "androidNote": "PrintPdfDeviceTest ran and passed on 3 emulators (yanxu-audit172, yanxu-deepseek-gaps, yanxu-independent1716, API33): generated PDF has >=2 pages, first page rendered non-blank. The older NavigationTest stale-kind failure was not rerun or claimed as passing.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.14.0 installed with -r and launched; dumpsys reports versionCode 33 / versionName 1.14.0. Swap dialog not device-walked.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.15.0 installed with -r and launched; dumpsys reports versionCode 34 / versionName 1.15.0. PrintPdfDeviceTest also passed on two other isolated AVDs.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "d66b34e5a1df1c20194ca8605fc032829582b17210b575f1a6314e42e73de02b",
+  "previousReleaseSha256": "d0a94b3810f0c35f7b7dc5a96f173e3e1d244426b3b8123c2918557935b99bca",
   "questionAssetsChanged": false,
-  "notes": "1.14.0 / code 33. Adds C15 swap-subject: only untouched, unstarted, future, non-manually-moved tasks; checks prerequisites, course buffers, assignment overlap and per-day budget; preserves taskId/notes/photos/identity; shows both destinations; safe undo while still unstarted. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 14 round items unimplemented. Not verified: instrumentation, device UI walk, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
-  "sourceCommit": "5fc506e0ac27ac6ccd7fb48df79a69d01871578f"
+  "notes": "1.15.0 / code 34. Adds C22 printable wrong-question review sheet: select up to 8, A4 PDF, question pages with image/answer space, answers/corrections on separate page, no invented corrections. Device test verifies page count and non-blank rendering. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 13 round items unimplemented. Not verified: physical print/paper output, widget host, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
+  "sourceCommit": "86cd01241400b023562cdc4e85defa00b693731d"
 }

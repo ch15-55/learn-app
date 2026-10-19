@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.Evidence1713RulesTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:25:39" hostname="LEADER" time="0.058">
+  <properties/>
+  <testcase name="vocabularyQuestionsCheckMeaning" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.005"/>
+  <testcase name="matchingIndependentApplicationScoreIsAdopted" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.008"/>
+  <testcase name="workerStopsOnBadDataAndRetriesATransientFailure" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.0"/>
+  <testcase name="laterCompletionBlocksUndoButAQuizDoesNot" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.0"/>
+  <testcase name="selfScoreWithoutAQuizStaysSelfScore" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.0"/>
+  <testcase name="laterRetakeWinsOverAnEarlierPerfectScore" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.003"/>
+  <testcase name="promptedAttemptIsNotTreatedAsTheIndependentForm" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.001"/>
+  <testcase name="backupPublishKeepsTheOnlyOldFile" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.0"/>
+  <testcase name="todayWrongQuestionStaysVisibleBeforeItIsDue" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.0"/>
+  <testcase name="oldAppliedPaperDoesNotCarryOntoANewBasicPaper" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.001"/>
+  <testcase name="legacyWordListIsNotTheRootLesson" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.011"/>
+  <testcase name="handFilled100DoesNotAdoptAStored20" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.001"/>
+  <testcase name="replanDiffNamesADateChange" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.0"/>
+  <testcase name="declaredStepMustMatchTheTaskReadingAndDoing" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.0"/>
+  <testcase name="uncertainTimerGapIsNotStudy" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.0"/>
+  <testcase name="paperSealSeesPromptAnswerAndOptionOrder" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.009"/>
+  <testcase name="pickerWindowClosesAndDoesNotAllowCameraByDefault" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.002"/>
+  <testcase name="focusHeadingUsesSectionAndDropsEmptyDependency" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.012"/>
+  <testcase name="changedReadingStepCannotRestampAnUndeclaredPaper" classname="cn.yanxu.study.engine.Evidence1713RulesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
