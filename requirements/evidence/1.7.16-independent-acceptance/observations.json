@@ -1,0 +1,289 @@
+{
+  "accept1716-application-evidence": {
+    "quiz": {
+      "independence": 0,
+      "questions": [
+        {
+          "answers": [
+            0
+          ],
+          "applied": true,
+          "coversCurrent": true,
+          "explanation": "本题解析",
+          "id": "application-0",
+          "options": [
+            "正确",
+            "错误甲",
+            "错误乙",
+            "错误丙"
+          ],
+          "prompt": "当前知识application-0"
+        },
+        {
+          "answers": [
+            0
+          ],
+          "applied": true,
+          "coversCurrent": true,
+          "explanation": "本题解析",
+          "id": "application-1",
+          "options": [
+            "正确",
+            "错误甲",
+            "错误乙",
+            "错误丙"
+          ],
+          "prompt": "当前知识application-1"
+        },
+        {
+          "answers": [
+            0
+          ],
+          "applied": true,
+          "coversCurrent": true,
+          "explanation": "本题解析",
+          "id": "application-2",
+          "options": [
+            "正确",
+            "错误甲",
+            "错误乙",
+            "错误丙"
+          ],
+          "prompt": "当前知识application-2"
+        },
+        {
+          "answers": [
+            0
+          ],
+          "applied": true,
+          "coversCurrent": true,
+          "explanation": "本题解析",
+          "id": "application-3",
+          "options": [
+            "正确",
+            "错误甲",
+            "错误乙",
+            "错误丙"
+          ],
+          "prompt": "当前知识application-3"
+        },
+        {
+          "answers": [
+            0
+          ],
+          "applied": true,
+          "coversCurrent": true,
+          "explanation": "本题解析",
+          "id": "application-4",
+          "options": [
+            "正确",
+            "错误甲",
+            "错误乙",
+            "错误丙"
+          ],
+          "prompt": "当前知识application-4"
+        }
+      ],
+      "selections": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "submittedAt": 1792394399969,
+      "version": 1
+    },
+    "mastery": {
+      "accuracy": 100,
+      "algorithm": 0,
+      "basis": "正确率 100%；独立完成；连续达标 1 次；证据：自评；应用达标 0 次（客观 0 次）",
+      "calculation": 0,
+      "comprehensive": 0,
+      "independence": 0,
+      "lastDate": "2026-10-19",
+      "nodeId": "cs-118",
+      "state": 2,
+      "successfulReviews": 1
+    }
+  },
+  "accept1716-held-republish": {
+    "externalBytes": 22578,
+    "heldRemoved": true
+  },
+  "accept1716-latest-correction": {
+    "accepted": false,
+    "error": "这项之后已有新的学习记录，没有改动这次完成。",
+    "attempts": [
+      {
+        "accuracy": 80,
+        "comment": "",
+        "date": "2026-10-19",
+        "id": "a93d045f-584a-49a6-8b73-3c529a8f87c3",
+        "independence": 0,
+        "mode": "基础",
+        "nodeId": "cs-118",
+        "taskId": "earlier-correct1716"
+      },
+      {
+        "accuracy": 40,
+        "comment": "",
+        "date": "2026-10-19",
+        "id": "55cf3e38-c8ca-4ea0-b7e5-4588cee11afd",
+        "independence": 1,
+        "mode": "基础",
+        "nodeId": "cs-118",
+        "taskId": "latest-correct1716"
+      }
+    ]
+  },
+  "accept1716-latest-undo": {
+    "accepted": false,
+    "error": "这项之后已有新的学习记录，没有改动这次完成。",
+    "beforeAttempts": [
+      {
+        "accuracy": 80,
+        "comment": "第一步",
+        "date": "2026-10-19",
+        "id": "8862306b-630f-41e1-a93a-c2d8219b2368",
+        "independence": 0,
+        "mode": "基础",
+        "nodeId": "cs-118",
+        "taskId": "earlier1716"
+      }
+    ],
+    "afterAttempts": [
+      {
+        "accuracy": 80,
+        "comment": "第一步",
+        "date": "2026-10-19",
+        "id": "8862306b-630f-41e1-a93a-c2d8219b2368",
+        "independence": 0,
+        "mode": "基础",
+        "nodeId": "cs-118",
+        "taskId": "earlier1716"
+      },
+      {
+        "accuracy": 60,
+        "comment": "第二步",
+        "date": "2026-10-19",
+        "id": "a38a914d-0aac-4d24-9cd7-abb0be0cf545",
+        "independence": 0,
+        "mode": "基础",
+        "nodeId": "cs-118",
+        "taskId": "latest1716"
+      }
+    ],
+    "tasks": [
+      {
+        "customSource": "",
+        "date": "2026-10-19",
+        "difficulty": 1,
+        "evidenceWaiver": "先做过第一步",
+        "id": "earlier1716",
+        "kind": "基础",
+        "minutes": 25,
+        "nodeId": "cs-118",
+        "note": "第一步",
+        "status": "等待复习",
+        "steps": 0,
+        "title": "earlier1716"
+      },
+      {
+        "customSource": "",
+        "date": "2026-10-19",
+        "difficulty": 1,
+        "evidenceWaiver": "后来做的第二步",
+        "id": "latest1716",
+        "kind": "复习",
+        "minutes": 25,
+        "nodeId": "cs-118",
+        "note": "第二步",
+        "status": "等待复习",
+        "steps": 0,
+        "title": "latest1716"
+      }
+    ]
+  },
+  "accept1716-ui-clear-note": {
+    "note": ""
+  },
+  "accept1716-ui-complete-undo": {
+    "task": {
+      "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n章节：独立验收当前小步\n今天只读：本步的计网定义",
+      "date": "2026-10-19",
+      "difficulty": 1,
+      "evidenceWaiver": "",
+      "id": "accept1716-ui",
+      "kind": "基础",
+      "minutes": 30,
+      "nodeId": "cs-118",
+      "note": "",
+      "status": "未开始",
+      "steps": 0,
+      "title": "独立验收当前小步"
+    },
+    "progress": {
+      "book": "",
+      "completedUnits": 0,
+      "edition": "",
+      "locator": "原书签",
+      "locatorSection": 0,
+      "nextExercise": "",
+      "nodeId": "cs-118",
+      "passage": "",
+      "sectionFinished": false,
+      "sectionIndex": 0,
+      "vocabulary": ""
+    },
+    "attempts": [
+      {
+        "accuracy": 100,
+        "comment": "yanxu-quiz-v1:{\n  \"independence\": 0,\n  \"questions\": [\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前知识解释\",\n      \"id\": \"ui1716-0\",\n      \"options\": [\n        \"正确项\",\n        \"错误甲\",\n        \"错误乙\",\n        \"错误丙\"\n      ],\n      \"prompt\": \"本步知识判断0\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前知识解释\",\n      \"id\": \"ui1716-1\",\n      \"options\": [\n        \"正确项\",\n        \"错误甲\",\n        \"错误乙\",\n        \"错误丙\"\n      ],\n      \"prompt\": \"本步知识判断1\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前知识解释\",\n      \"id\": \"ui1716-2\",\n      \"options\": [\n        \"正确项\",\n        \"错误甲\",\n        \"错误乙\",\n        \"错误丙\"\n      ],\n      \"prompt\": \"本步知识判断2\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前知识解释\",\n      \"id\": \"ui1716-3\",\n      \"options\": [\n        \"正确项\",\n        \"错误甲\",\n        \"错误乙\",\n        \"错误丙\"\n      ],\n      \"prompt\": \"本步知识判断3\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前知识解释\",\n      \"id\": \"ui1716-4\",\n      \"options\": [\n        \"正确项\",\n        \"错误甲\",\n        \"错误乙\",\n        \"错误丙\"\n      ],\n      \"prompt\": \"本步知识判断4\"\n    }\n  ],\n  \"selections\": [\n    [\n      0\n    ],\n    [\n      0\n    ],\n    [\n      0\n    ],\n    [\n      0\n    ],\n    [\n      0\n    ]\n  ],\n  \"submittedAt\": 1792394972602,\n  \"version\": 1\n}",
+        "date": "2026-10-19",
+        "id": "quiz:ac05287e-2869-4341-8b9c-0e513f4e67c2",
+        "independence": 0,
+        "mode": "知识点小测",
+        "nodeId": "cs-118",
+        "taskId": "accept1716-ui"
+      }
+    ]
+  },
+  "accept1716-ui-finish-recreate": {
+    "finished": false
+  },
+  "accept1716-ui-note-after-back": {
+    "draft": "马上返回的笔记",
+    "returnedToToday": true,
+    "backBounds": "Rect.fromLTRB(44.0, 147.0, 154.0, 257.0)"
+  },
+  "accept1716-ui-picker-normal": {
+    "heldName": "yanxu-backup-1792394784823.zip",
+    "heldStillExists": false,
+    "externalSize": "22149",
+    "returned": true,
+    "activityRecreated": false,
+    "lastExternal": 1792394788603
+  },
+  "accept1716-ui-picker-recreate": {
+    "heldName": "yanxu-backup-1792395012132.zip",
+    "heldStillExists": true,
+    "externalSize": "0",
+    "returned": true,
+    "activityRecreated": true
+  },
+  "accept1716-ui-timer-screen-off": {
+    "recordedSeconds": 65,
+    "elapsedSeconds": 65
+  }
+}

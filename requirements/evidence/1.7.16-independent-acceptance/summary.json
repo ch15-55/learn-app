@@ -1,0 +1,209 @@
+{
+  "version": "1.7.16",
+  "code": 25,
+  "sha256": "f68c1e5e6024175b09d8bda10c71fce6048449e3cc7292f4fd17202617346eb6",
+  "device": "yanxu-independent1716 / emulator-5560 / Android13 API33",
+  "tests": {
+    "run": 23,
+    "passed": 20,
+    "failed": 3,
+    "skipped": 0,
+    "cases": [
+      {
+        "class": "AppReliability1714DeviceTest",
+        "method": "correctionReplacesOnlySelectedTaskAndDateAndDoesNotAccumulate",
+        "passed": true,
+        "log": "device-AppReliability1714DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "AppReliability1714DeviceTest",
+        "method": "failureDuringReplacementRollsBackEarlierSessionClearing",
+        "passed": true,
+        "log": "device-AppReliability1714DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "AppReliability1714DeviceTest",
+        "method": "invalidCorrectionLeavesEveryOriginalRecordUnchanged",
+        "passed": true,
+        "log": "device-AppReliability1714DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "AppReliability1714DeviceTest",
+        "method": "missingAttachmentCannotDestroyPreviousBackup",
+        "passed": true,
+        "log": "device-AppReliability1714DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "AppReliability1714DeviceTest",
+        "method": "verifiedFileBackupCanReplaceAndReadBack",
+        "passed": true,
+        "log": "device-AppReliability1714DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "AppReliability1715DeviceTest",
+        "method": "occupiedProviderTargetIsNotTruncatedAndTheNewZipStaysInsideTheApp",
+        "passed": true,
+        "log": "device-AppReliability1715DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "AppReliability1715DeviceTest",
+        "method": "emptyProviderTargetReceivesTheZipAndDoesNotLeaveAnInternalCopy",
+        "passed": true,
+        "log": "device-AppReliability1715DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "AppReliability1715DeviceTest",
+        "method": "occupiedProgressTargetKeepsItsOldBytes",
+        "passed": true,
+        "log": "device-AppReliability1715DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "AppReliability1715DeviceTest",
+        "method": "secondScheduleRetryDoesNotChangeTasks",
+        "passed": true,
+        "log": "device-AppReliability1715DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "AppReliability1715DeviceTest",
+        "method": "correctThenUndoRestoresTheSingleCompletion",
+        "passed": true,
+        "log": "device-AppReliability1715DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "Horizon178DeviceTest",
+        "method": "hashTaskOpensPartialStepContinuesAndReplanStaysInsideMarch",
+        "passed": true,
+        "log": "device-Horizon178DeviceTest.txt",
+        "failure": []
+      },
+      {
+        "class": "Acceptance1716RepositoryTest",
+        "method": "latestCompletionCanBeUndoneDespiteEarlierSameDayLearning",
+        "passed": false,
+        "log": "device-Acceptance1716RepositoryTest.txt",
+        "failure": [
+          "java.lang.AssertionError: 已有更早的同日学习，不应阻止撤销最近一次完成",
+          "",
+          "\tat org.junit.Assert.fail(Assert.java:89)",
+          "",
+          "\tat org.junit.Assert.assertTrue(Assert.java:42)",
+          ""
+        ]
+      },
+      {
+        "class": "Acceptance1716RepositoryTest",
+        "method": "latestCompletionCanBeCorrectedDespiteEarlierSameDayLearning",
+        "passed": false,
+        "log": "device-Acceptance1716RepositoryTest.txt",
+        "failure": [
+          "java.lang.AssertionError: 更早的记录应当作为重算起点，而非被误判为后续记录",
+          "",
+          "\tat org.junit.Assert.fail(Assert.java:89)",
+          "",
+          "\tat org.junit.Assert.assertTrue(Assert.java:42)",
+          ""
+        ]
+      },
+      {
+        "class": "Acceptance1716RepositoryTest",
+        "method": "laterActualCompletionStillBlocksUndoOfEarlierOne",
+        "passed": true,
+        "log": "device-Acceptance1716RepositoryTest.txt",
+        "failure": []
+      },
+      {
+        "class": "Acceptance1716RepositoryTest",
+        "method": "lowApplicationScoreAndHighSelfScoreStaySeparate",
+        "passed": true,
+        "log": "device-Acceptance1716RepositoryTest.txt",
+        "failure": []
+      },
+      {
+        "class": "Acceptance1716RepositoryTest",
+        "method": "replacementPaperWithSameIdsRejectsOriginalIdentity",
+        "passed": true,
+        "log": "device-Acceptance1716RepositoryTest.txt",
+        "failure": []
+      },
+      {
+        "class": "Acceptance1716RepositoryTest",
+        "method": "heldBackupCanActuallyBeRepublishedAndThenRestored",
+        "passed": true,
+        "log": "device-Acceptance1716RepositoryTest.txt",
+        "failure": []
+      },
+      {
+        "class": "Acceptance1716UiTest",
+        "method": "completeThenUndoThroughActualButtons",
+        "passed": true,
+        "log": "device-Acceptance1716UiTest-completeThenUndoThroughActualButtons.txt",
+        "failure": []
+      },
+      {
+        "class": "Acceptance1716UiTest",
+        "method": "clearingNoteThenLeavingAndRecreatingDoesNotReviveText",
+        "passed": true,
+        "log": "device-Acceptance1716UiTest-clearingNoteThenLeavingAndRecreatingDoesNotReviveText.txt",
+        "failure": []
+      },
+      {
+        "class": "Acceptance1716UiTest",
+        "method": "completionFormKeepsTypedPositionAcrossRecreation",
+        "passed": true,
+        "log": "device-Acceptance1716UiTest.txt",
+        "failure": []
+      },
+      {
+        "class": "Acceptance1716UiTest",
+        "method": "heldBackupThroughRealSystemPickerWorks",
+        "passed": true,
+        "log": "device-Acceptance1716UiTest.txt",
+        "failure": []
+      },
+      {
+        "class": "Acceptance1716UiTest",
+        "method": "heldBackupSurvivesHostActivityRecreationDuringSystemPicker",
+        "passed": false,
+        "log": "device-Acceptance1716UiTest-heldBackupSurvivesHostActivityRecreationDuringSystemPicker.txt",
+        "failure": [
+          "java.lang.AssertionError: 返回所选新文件后，应真正写入并移除内部待导出副本",
+          "",
+          "\tat org.junit.Assert.fail(Assert.java:89)",
+          "",
+          "\tat org.junit.Assert.assertTrue(Assert.java:42)",
+          ""
+        ]
+      },
+      {
+        "class": "Acceptance1716UiTest",
+        "method": "liveTimerKeepsScreenOffMinuteAndCanPause",
+        "passed": true,
+        "log": "device-Acceptance1716UiTest.txt",
+        "failure": []
+      }
+    ]
+  },
+  "baselineRegression": {
+    "run": 11,
+    "passed": 11
+  },
+  "sourceChangesAfterFreeze": [],
+  "limitations": [
+    "Synthetic data on a new independently owned AVD; no phone or peer emulator data cleared.",
+    "Screen-off timer run is on an emulator, not physical deep sleep, process kill or reboot.",
+    "System picker uses real DocumentsUI and Downloads; other OEM providers not accepted.",
+    "Repository and UI probes are reported separately; not all ten requested groups are covered.",
+    "Question authoring/intake paused. Synthetic five-question fixtures test app mechanics only.",
+    "Latest per-method result wins; repeated runs are not added together. Test APK revisions preserved in raw phases."
+  ]
+}
