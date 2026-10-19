@@ -6,8 +6,12 @@ import androidx.room.withTransaction
 data class QueuedPhoto(
     val imageId: String,
     val role: String = ImageRoles.ORIGINAL,
-    val group: Int = 1
+    val group: Int = 1,
+    val taskId: String = ""
 )
+
+/** C46：同一任务内的一组图归档为一道错题。 */
+data class CaptureGroup(val task: LearningTask, val roles: List<ImageRole>)
 
 data class CaptureQueueDraft(
     val taskId: String = "",
@@ -34,15 +38,23 @@ suspend fun Repository.addWrongGroups(
     sourceType: String = "连续拍题",
     sourceBook: String = "",
     sharedMaterial: String = ""
+): List<String> = addWrongQueueGroups(groups.map { CaptureGroup(task, it) }, sourceType, sharedMaterial)
+
+/** C46：一次归档可跨章节；每组仍只归属一个任务，不擅自合并不同章节。 */
+suspend fun Repository.addWrongQueueGroups(
+    groups: List<CaptureGroup>,
+    sourceType: String = "连续拍题",
+    sharedMaterial: String = ""
 ): List<String> = db.withTransaction {
     require(groups.size in 1..20) { "一次最多归档 20 道题" }
-    require(groups.all { roles -> roles.any { it.role == ImageRoles.ORIGINAL } }) { "每道题至少要有一张原题图" }
+    require(groups.all { it.roles.any { role -> role.role == ImageRoles.ORIGINAL } }) { "每道题至少要有一张原题图" }
     val batch = "queue:${java.util.UUID.randomUUID().toString().take(8)}"
     val ids = mutableListOf<String>()
-    groups.forEach { roles ->
+    groups.forEach { group ->
         val result = addWrongFromCapture(
-            task = task, statement = "", originalRecognition = "",
-            imageRoles = roles, sourceType = sourceType, sourceBook = sourceBook,
+            task = group.task, statement = "", originalRecognition = "",
+            imageRoles = group.roles, sourceType = sourceType,
+            sourceBook = group.task.let { s -> snapshot().nodes.find { it.id == s.nodeId }?.resource.orEmpty().substringBefore('：') },
             sharedGroup = batch, sharedMaterial = sharedMaterial
         )
         ids += result.wrongId

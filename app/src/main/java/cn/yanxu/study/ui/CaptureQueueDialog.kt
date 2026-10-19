@@ -34,7 +34,7 @@ fun CaptureQueueDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit
     val draft = s.record<CaptureQueueDraft>("capture-queue-draft")
     var taskId by rememberSaveable { mutableStateOf(draft?.taskId?.ifBlank { null } ?: candidates.firstOrNull { it.date == LocalDate.now().toString() }?.id ?: candidates.firstOrNull()?.id.orEmpty()) }
     val task = candidates.find { it.id == taskId }
-    val photos = remember { mutableStateListOf<QueuedPhoto>().apply { draft?.photos?.let(::addAll) } }
+    val photos = remember { mutableStateListOf<QueuedPhoto>().apply { draft?.photos?.forEach { add(if (it.taskId.isBlank()) it.copy(taskId = draft.taskId) else it) } } }
     var note by rememberSaveable { mutableStateOf(draft?.note.orEmpty()) }
     var error by remember { mutableStateOf("") }
     var photoUri by remember { mutableStateOf<String?>(null) }
@@ -49,7 +49,7 @@ fun CaptureQueueDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit
         val uri = text.toUri()
         if (success && taskId.isNotBlank()) {
             vm.attachRole(taskId, uri, ImageRoles.ORIGINAL, "连续拍题", false) { id, _ ->
-                photos += QueuedPhoto(id, ImageRoles.ORIGINAL, nextGroup()); persist()
+                photos += QueuedPhoto(id, ImageRoles.ORIGINAL, nextGroup(), taskId); persist()
             }
         } else runCatching { context.contentResolver.delete(uri, null, null) }
         photoUri = null
@@ -58,7 +58,7 @@ fun CaptureQueueDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit
         context.endExternalPicker()
         if (uri != null && taskId.isNotBlank()) {
             vm.attachRole(taskId, uri, ImageRoles.ORIGINAL, "连续拍题", false) { id, _ ->
-                photos += QueuedPhoto(id, ImageRoles.ORIGINAL, nextGroup()); persist()
+                photos += QueuedPhoto(id, ImageRoles.ORIGINAL, nextGroup(), taskId); persist()
             }
         }
     }
@@ -95,6 +95,10 @@ fun CaptureQueueDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit
                                 RoleThumb(vm, s, photo.imageId, "图 ${index + 1}", 100)
                                 Column(Modifier.weight(1f)) {
                                     Text("第 ${photo.group} 题", style = MaterialTheme.typography.titleSmall)
+                                    Text("归属：${s.tasks.find { it.id == photo.taskId }?.title ?: "未归属"}", style = MaterialTheme.typography.labelSmall)
+                                    if (taskId.isNotBlank() && photo.taskId != taskId) TextButton({
+                                        photos[index] = photo.copy(taskId = taskId); persist()
+                                    }) { Text("改到当前任务") }
                                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                         TextButton({
                                             photos[index] = photo.copy(group = (photo.group - 1).coerceAtLeast(1)); persist()
@@ -125,14 +129,16 @@ fun CaptureQueueDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit
             TextButton({
                 if (task == null || taskId.isBlank()) { error = "先选归属任务"; return@TextButton }
                 if (photos.isEmpty()) { error = "先拍至少一张"; return@TextButton }
-                val groups = photos.groupBy { it.group }.toSortedMap().values.map { list ->
-                    val originals = list.filter { it.role == ImageRoles.ORIGINAL }
-                    if (originals.isEmpty()) { error = "每组至少一张原题图"; return@TextButton }
-                    list.map { ImageRole(it.imageId, it.role) }
-                }
-                vm.saveCaptureQueue(task, groups, s.nodes.find { it.id == task.nodeId }?.resource.orEmpty().substringBefore('：'), note) { ids ->
-                    onSaved(ids)
-                }
+                if (photos.any { it.taskId.isBlank() }) { error = "有图片没有归属任务，先改到当前任务"; return@TextButton }
+                val groups = photos.groupBy { it.taskId to it.group }
+                    .entries.sortedWith(compareBy({ it.key.first }, { it.key.second }))
+                    .map { (_, list) ->
+                        if (list.none { it.role == ImageRoles.ORIGINAL }) { error = "每组至少一张原题图"; return@TextButton }
+                        val task = s.tasks.find { it.id == list.first().taskId }
+                        if (task == null) { error = "归属任务已不在今天的计划里"; return@TextButton }
+                        CaptureGroup(task, list.map { ImageRole(it.imageId, it.role) })
+                    }
+                vm.saveCaptureQueueGroups(groups, note) { ids -> onSaved(ids) }
             }) { Text("归档 ${photos.map { it.group }.distinct().size} 题") }
         },
         dismissButton = { TextButton(onClose) { Text("先退出（保留草稿）") } }
