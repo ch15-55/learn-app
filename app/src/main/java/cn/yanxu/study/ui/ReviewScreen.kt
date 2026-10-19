@@ -40,7 +40,7 @@ import java.util.UUID
             0 -> Statistics(vm,s)
             1 -> WrongAndReview(vm,s,open,onOpenHub)
             2 -> ReflectionScreen(vm,s)
-            3 -> ExamsScreen(vm,s)
+            3 -> ExamsScreen(vm,s,open)
         } }
     }
 }
@@ -344,17 +344,20 @@ private fun decodeReflectionDrafts(text:String):MutableMap<String,ReflectionDraf
     }}){Text("保存")}},dismissButton={TextButton(close){Text("取消")}})
 }
 
-@Composable fun ExamsScreen(vm: StudyViewModel,s: StudySnapshot) {
+@Composable fun ExamsScreen(vm: StudyViewModel,s: StudySnapshot,openTask:(String)->Unit={}) {
     var add by rememberSaveable{mutableStateOf(false)}
     var editingId by rememberSaveable{mutableStateOf<String?>(null)}
     var draftId by rememberSaveable{mutableStateOf("")}
     var deleting by remember{mutableStateOf<MockExam?>(null)}
+    var paperStart by rememberSaveable{mutableStateOf(false)}
     val editing=editingId?.let{id->s.exams.find{it.id==id}}
     LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         item { Text("基础阶段以章节测试为主。模拟成绩、真实考试与普通练习分别统计。",style=MaterialTheme.typography.bodySmall);Button({
             if(draftId.isBlank())draftId=UUID.randomUUID().toString()
             editingId=null;add=true
-        }){Text("记录测试成绩")} }
+        }){Text("记录测试成绩")}
+        OutlinedButton({paperStart=true}){Text("开始整卷限时复盘")}
+        Text("整卷会创建今天的整卷任务并占用真实预算；题组耗时/得分单独记，主观分标自评，不生成备用小测或预测分。",style=MaterialTheme.typography.labelSmall) }
         s.exams.groupBy{it.subject+" · "+it.category}.forEach{(group,exams)->
             item{Text(group,style=MaterialTheme.typography.titleMedium)}
             items(exams.sortedByDescending{it.date},key={it.id}){e->SurfaceCard {
@@ -369,6 +372,7 @@ private fun decodeReflectionDrafts(text:String):MutableMap<String,ReflectionDraf
         if(add)draftId=""
         add=false;editingId=null
     }
+    if(paperStart)PaperExamStartDialog(vm,s,{paperStart=false}){id->paperStart=false;openTask(id)}
     deleting?.let{e->Confirm("删除测试记录？","${e.date} · ${e.source}",{deleting=null},{vm.act("记录已删除"){vm.repo.dao.deleteExam(e.id)};deleting=null})}
 }
 

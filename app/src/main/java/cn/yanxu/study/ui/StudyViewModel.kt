@@ -290,6 +290,67 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun startPaperExam(subject:String,source:String,year:Int,minutes:Int,groups:List<cn.yanxu.study.engine.PaperExamGroup>,onTaskId:(String)->Unit) {
+        if(timerTask.value!=null){message.value="先暂停当前计时，再开始整卷";return}
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                try {
+                    val task=withContext(Dispatchers.IO){repo.createPaperExamTask(subject,source,year,minutes,groups)}
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    startTimer(task)
+                    onTaskId(task.id)
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    message.value=inputError(e);recordFault(e,"开始整卷")
+                } finally { busy.value=false }
+            }
+        }
+    }
+    fun updatePaperExamGroup(taskId:String,index:Int,score:Int?=null,maximum:Int?=null,elapsedSeconds:Long?=null,selfScored:Boolean?=null) {
+        act { repo.updatePaperExamGroup(taskId,index,score,maximum,elapsedSeconds,selfScored) }
+    }
+    fun finishPaperExam(taskId:String,reason:String,onDone:(String?)->Unit) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                val error=try {
+                    pauseTimer()
+                    withContext(Dispatchers.IO){repo.finishPaperExam(taskId,reason)}
+                    message.value="整卷记录已保存；没有生成预测分或备用小测"
+                    null
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    recordFault(e,"结束整卷");inputError(e)
+                } finally { busy.value=false }
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                onDone(error)
+            }
+        }
+    }
+
+    fun saveAndFinishPaperExam(taskId:String,scores:Map<Int,Int>,reason:String,onDone:(String?)->Unit) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                val error=try {
+                    withContext(Dispatchers.IO){
+                        scores.forEach { (index, score) -> repo.updatePaperExamGroup(taskId, index, score = score) }
+                    }
+                    pauseTimer()
+                    withContext(Dispatchers.IO){repo.finishPaperExam(taskId,reason)}
+                    message.value="整卷记录已保存；没有生成预测分或备用小测"
+                    null
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    recordFault(e,"结束整卷");inputError(e)
+                } finally { busy.value=false }
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                onDone(error)
+            }
+        }
+    }
+
     fun paperRevisit(batch:PaperResultBatch,onReady:(List<String>)->Unit) {
         viewModelScope.launch {
             actions.withLock {
