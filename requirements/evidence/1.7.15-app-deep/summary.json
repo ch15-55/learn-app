@@ -1,0 +1,45 @@
+{
+  "target": "release 1.7.15/code24",
+  "sha256": "4b4e1e526383bb7a3d4ddb9ad93c0d875838eba844a78b17b0d4535f900591fa",
+  "bytes": 17763409,
+  "sourceCommit": "8195345f1057fac6726e110f36db8c84967d84de",
+  "previousReleaseSha256": "96af9342bbf72d60d6ec752d77e77b2f7c984d9b24cc22eaf47f1f457e0339eb",
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+  "questionAssetsChanged": false,
+  "quizIntake": "paused by user request",
+  "unit": {
+    "AppReliability1715Test": 1,
+    "AppReliability1714Test": 6,
+    "Evidence1713RulesTest": 19,
+    "SessionClockTest": "re-run with assembleRelease, task succeeded",
+    "fullSuite": false,
+    "failed": 0
+  },
+  "device": {
+    "class": "cn.yanxu.study.AppReliability1715DeviceTest",
+    "tests": 5,
+    "failed": 0,
+    "hardware": "yanxu-verify1711 API33 emulator-5558",
+    "ranOnInstalledRelease": true,
+    "scope": "Room transactions and FileProvider destinations. Not the system document picker, not a button walk."
+  },
+  "launch": {
+    "install": "adb install -r on emulator-5558, no wipe",
+    "pulledHashMatched": true,
+    "pid": 4555,
+    "fatalInSlice": false,
+    "emulator5556": "not modified"
+  },
+  "groups": {
+    "A01": "fixed duplicate schedule retry and a second completion confirmation; correct-then-undo passed as a transaction",
+    "A02": "not exercised on device this round",
+    "A03": "held export and occupied progress target covered by FileProvider; OEM picker not used",
+    "A04": "finish dialog saving flag no longer survives process death; no UI regression",
+    "A05": "not walked",
+    "A06": "quiz intake paused; no new synthetic paper run",
+    "A07": "not walked",
+    "A08": "not measured",
+    "A09": "no screenshots",
+    "A10": "upgrade install and cold start only"
+  }
+}

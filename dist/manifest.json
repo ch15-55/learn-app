@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.7.14",
-  "versionCode": 23,
-  "builtAt": "2026-10-19T14:02:01+08:00",
+  "version": "1.7.15",
+  "versionCode": 24,
+  "builtAt": "2026-10-19T14:39:43+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 17746981,
-  "sha256": "96af9342bbf72d60d6ec752d77e77b2f7c984d9b24cc22eaf47f1f457e0339eb",
+  "bytes": 17763409,
+  "sha256": "4b4e1e526383bb7a3d4ddb9ad93c0d875838eba844a78b17b0d4535f900591fa",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,14 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": 31,
+    "unit": "AppReliability1715Test 1, AppReliability1714Test 6, Evidence1713RulesTest 19, SessionClockTest re-run. Full JVM suite not run.",
     "unitFailed": 0,
-    "unitSkipped": 0,
-    "unitScope": "Targeted AppReliability1714Test, Evidence1713RulesTest, SessionClockTest; full JVM suite not run.",
     "android": 5,
     "androidFailed": 0,
     "androidSkipped": 0,
-    "androidNote": "AppReliability1714DeviceTest on installed release, API33 emulator-5558; synthetic separate Room databases; not full 74-goal acceptance.",
+    "androidNote": "AppReliability1715DeviceTest ran after this release was installed on yanxu-verify1711 / emulator-5558. Separate Room databases and FileProvider URIs. Not a system picker walk and not the 74-goal acceptance.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -36,12 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-verify1711 API33 / emulator-5558. Release upgrade install without wiping existing synthetic app data; five repository/backup tests passed; pulled base.apk matched; MainActivity cold launch succeeded. No full UI or reboot acceptance.",
+  "emulator": "yanxu-verify1711 API33 / emulator-5558. Release install -r without wipe. Pulled base.apk hash matched. MainActivity started, pid 4555, no FATAL in that log slice. Five protocol tests then passed on this installed release. No button walk, no screenshot acceptance, emulator-5556 was not modified.",
   "offline": true,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "4bcf45417fe06407574c579b4afc203117cf7b96614276b6db580b43c62e91ac",
-  "notes": "App reliability fixes only: preserve nonempty/unknown document destinations, atomic manual study-time correction, distinguish a live timer service sleep gap from process recovery. Both packaged quiz assets unchanged; ongoing manuscript review is not imported. No physical phone, OEM SAF export, real sleep/kill timer flow, Android16, TalkBack, full acceptance or package_validation.py this round.",
-  "sourceCommit": "d61c010580bee7754a056a597377d8e3fe18ea39"
+  "previousReleaseSha256": "96af9342bbf72d60d6ec752d77e77b2f7c984d9b24cc22eaf47f1f457e0339eb",
+  "questionAssetsChanged": false,
+  "notes": "1.7.15 / code 24. Held exports can be retrieved from the backup screen. Progress export no longer truncates an occupied target. A second schedule retry does not change tasks. Completing an already finished task does not record another attempt. Quiz manuscript intake remains paused. No physical phone, OEM SAF, sleep/kill timer, Android 16, TalkBack, upgrade rehearsal or package_validation.py.",
+  "sourceCommit": "8195345f1057fac6726e110f36db8c84967d84de"
 }
