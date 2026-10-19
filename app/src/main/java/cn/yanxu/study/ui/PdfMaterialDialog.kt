@@ -53,6 +53,12 @@ private data class RenderedPage(val bitmap:Bitmap,val count:Int,val page:Int)
             }
         }}
     }
+    // C41：PDF 打开期间标记资料副本为活跃，存储清理不能删掉正在阅读的文件；Dispose 即释放。
+    DisposableEffect(file) {
+        val marker = File(file.parentFile, ".active").apply { parentFile?.mkdirs() }
+        runCatching { marker.writeText(System.currentTimeMillis().toString()) }
+        onDispose { runCatching { marker.delete() } }
+    }
     LaunchedEffect(page){onPageChanged(page)}
     Dialog(close,properties=DialogProperties(usePlatformDefaultWidth=false)){
         Surface(Modifier.fillMaxSize()) {Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(12.dp)){

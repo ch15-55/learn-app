@@ -1,4 +1,6 @@
 <paths>
     <cache-path name="capture" path="capture/" />
     <files-path name="exports" path="exports/" />
+    <!-- C40：只开放学习中实际保存的题图目录；provider 仍不导出，按 URI 临时授权。 -->
+    <files-path name="evidence" path="evidence/" />
 </paths>

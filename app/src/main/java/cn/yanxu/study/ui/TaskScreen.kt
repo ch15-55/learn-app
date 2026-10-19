@@ -138,12 +138,16 @@ import kotlinx.coroutines.launch
         s.mainline()?.takeIf{it.taskId!=task.id}?.let{mainline->item{
             SurfaceCard {
                 Text("学习主线还在：${mainline.title}",style=MaterialTheme.typography.titleMedium)
-                Text(mainline.locator.ifBlank{"只记住任务和书签，不另开计时。"},style=MaterialTheme.typography.bodySmall)
-                TextButton({onOpenTask(mainline.taskId)}){Text("回到主线")}
+                Text(mainline.locator.ifBlank{"记下任务、书签与已有资料页码；不另开计时。"} + if(mainline.pdfPage>0)" · PDF第${mainline.pdfPage}页" else "",style=MaterialTheme.typography.bodySmall)
+                TextButton({
+                    vm.actResult({vm.repo.putRecord("mainline-return",MainlineReturn(mainline.taskId,mainline.pdfPage))}){err->
+                        if(err==null)onOpenTask(mainline.taskId) else vm.message.value=err
+                    }
+                }){Text("回到主线")}
             }
         }}
         item { MistakeReminderCard(s,task,onOpenTask) }
-        if(!task.finished() && !quizActive)item { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().start)}.getOrDefault(Voice.ENCOURAGEMENT)) }
+        item { if(!task.finished() && !quizActive)MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().start)}.getOrDefault(Voice.ENCOURAGEMENT)) }
         item {
             Text("${subjectNames[node.subjectId]} / ${node.chapter}",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
             Text(task.title,style=MaterialTheme.typography.headlineSmall)
@@ -197,7 +201,7 @@ import kotlinx.coroutines.launch
                 }
             }
         } }
-        if(!quizActive)item { PaperResultsPanel(vm,s,task) }
+        item { if(!quizActive)PaperResultsPanel(vm,s,task) }
         item { SurfaceCard {
             Text("练什么 · 怎样算学会",style=MaterialTheme.typography.titleMedium)
             Text(guide.practice)
@@ -227,7 +231,7 @@ import kotlinx.coroutines.launch
             }},enabled=timer!=id){Text("按这个日期保存")}
             }
         } }
-        if(!quizActive)item { DifficultyFeedbackPanel(vm,s,task) }
+        item { if(!quizActive)DifficultyFeedbackPanel(vm,s,task) }
         if(task.finished())item { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().finish)}.getOrDefault(Voice.ENCOURAGEMENT)) }
         item { Section("留下一份学习证据","支持多张照片。图片保存在设备内，供后续错题与复习使用。") {
             Field("图片说明 / 代码说明",caption,{caption=it})

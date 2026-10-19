@@ -33,9 +33,24 @@ import java.io.File
     val exerciseKey="local-exercise:${task.nodeId}:${selected.code}"
     val completed=snapshot.record<List<Int>>(exerciseKey).orEmpty()
     var opened by rememberSaveable(task.id){mutableStateOf(false)}
-    var pdfPage by remember{mutableStateOf<Int?>(null)}
+    var pdfPage by rememberSaveable(task.id){mutableStateOf<Int?>(null)}
     val scope=rememberCoroutineScope()
     val savedPdfPage=snapshot.record<Int>("pdf-page:${node.id}")
+    val mainlineRequest=snapshot.mainlineReturn()
+    LaunchedEffect(mainlineRequest?.at,task.id){
+        val request=mainlineRequest ?: return@LaunchedEffect
+        if(request.taskId!=task.id || request.pdfPage<=0 || pdfPage!=null)return@LaunchedEffect
+        val file=File(context.cacheDir,"materials/network-original.pdf")
+        val ready=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
+            runCatching{
+                if(!file.exists()){file.parentFile!!.mkdirs();context.assets.open("network-original.pdf").use{input->file.outputStream().use{input.copyTo(it)}}}
+                file.isFile
+            }.getOrDefault(false)
+        }
+        if(ready)pdfPage=request.pdfPage
+        else vm.message.value="主线资料副本无法打开；请点“打开本节原文”重新生成，再继续阅读。"
+        vm.act(null){vm.repo.dao.deleteVersion("mainline-return")}
+    }
     pdfPage?.let{page->PdfMaterialDialog(File(context.cacheDir,"materials/network-original.pdf"),page,{pdfPage=null}){p->
         scope.launch{vm.repo.putRecord("pdf-page:${node.id}",p)}
     }}

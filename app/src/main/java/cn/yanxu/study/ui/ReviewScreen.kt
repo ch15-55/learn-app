@@ -240,7 +240,7 @@ import java.util.UUID
     if(bankOpen)WrongBankScreen(vm,s,open){bankOpen=false}
     if(vocabOpen)VocabBookDialog(vm,s){vocabOpen=false}
     if(paperReviewIds.isNotEmpty())ReviewRoundDialog(vm,s,paperReviewIds){paperReviewIds=emptyList()}
-    if(compareShow && compareIds.size in 2..3)WrongCompareDialog(s,compareIds,{compareShow=false},open)
+    if(compareShow && compareIds.size in 2..3)WrongCompareDialog(vm,s,compareIds,{compareShow=false},open)
     detailWrong?.let{w->WrongDetailDialog(vm,s,w,{detailWrong=null},open)}
     materialWrong?.let{w->MaterialLinkDialog(s,w,{materialWrong=null},open)}
     cardWrong?.let{w->QuestionCardDialog(vm,s,w){cardWrong=null}}
