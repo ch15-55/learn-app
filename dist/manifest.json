@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.7.12",
-  "versionCode": 21,
-  "builtAt": "2026-10-19T11:56:39+08:00",
+  "version": "1.7.13",
+  "versionCode": 22,
+  "builtAt": "2026-10-19T13:26:34+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 17695214,
-  "sha256": "4199b8bf035e1fb2960bd46f7417e112148a7b9bb45e727e034c9d55827043f9",
+  "bytes": 17746985,
+  "sha256": "4bcf45417fe06407574c579b4afc203117cf7b96614276b6db580b43c62e91ac",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,14 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": 204,
+    "unit": 223,
     "unitFailed": 0,
     "unitSkipped": 0,
-    "unitXmlAt": "2026-10-19T11:54:11+08:00",
-    "unitNote": "204 tests, 0 failed, 0 skipped. XML directory F:/yanxu-build/743691007/app/test-results/testDebugUnitTest. Ran before versionCode was set to 21; the version string does not change those assertions.",
-    "android": "not run on 1.7.12",
-    "androidXmlAt": "",
-    "androidNote": "No instrumentation this round. The 1.7.11 debug run is not this package.",
+    "unitNote": "223 tests, 0 failed, 0 skipped. XML directory F:/yanxu-build/743691007/app/test-results/testDebugUnitTest. This is the debug unit suite after the 1.7.13 source changes. It is not the 74-goal device acceptance.",
+    "android": "not run on 1.7.13",
+    "androidNote": "tools/audit_1712 was not re-run. The 1.7.12 result remains 67 pass / 7 fail on SHA 4199b8bf035e1fb2960bd46f7417e112148a7b9bb45e727e034c9d55827043f9.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -36,10 +34,11 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172(AVD) - 13, port 5556. Upgrade install -r from versionCode 20 without wiping data. Pulled base.apk hash matched. MainActivity resumed and this logcat slice had no FATAL. No button walk.",
+  "emulator": "yanxu-audit172 port 5556. Upgrade install -r of this release without wiping data. Pulled base.apk hash matched 4bcf45417fe06407574c579b4afc203117cf7b96614276b6db580b43c62e91ac. MainActivity started and pidof stayed alive. No button walk, no screenshot acceptance.",
   "offline": true,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "notes": "1.7.12. Round-one target remains 2027-03-31. Catalog still has 139 structurally valid papers; the 336-task coverage gap was not remeasured. package_validation.py was not run. Phone, Android 16, TalkBack and reboot were not tested on this package. Upgrade install on emulator-5556 kept data. Prior 1.7.11 APK hash remains 12f004d7ef389bc8e3321de67222e37ad09e82c8e440c13db6860ce493253222."
+  "previousReleaseSha256": "4199b8bf035e1fb2960bd46f7417e112148a7b9bb45e727e034c9d55827043f9",
+  "notes": "1.7.13 / versionCode 22. Round-one target remains 2027-03-31. Tracked catalog is still 139 structurally valid papers, reviewStatus pending, applied=true count 0. h6:math-001#0 still has no manuscript. 217 untracked complete triples were not packaged. package_validation.py was not run. Phone, Android 16, TalkBack and reboot were not tested on this package."
 }
