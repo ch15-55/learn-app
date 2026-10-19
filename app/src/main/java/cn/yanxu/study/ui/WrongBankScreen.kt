@@ -57,6 +57,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     var filterExpanded by rememberSaveable { mutableStateOf(false) }
     var basketOpen by rememberSaveable { mutableStateOf(false) }
     var printOpen by rememberSaveable { mutableStateOf(false) }
+    var queueOpen by rememberSaveable { mutableStateOf(false) }
     val rule = s.wrongRule()
     val status = when (statusTab) { 1 -> "archived"; 2 -> "disputed"; 3 -> "all"; else -> "unresolved" }
     val filter = WrongFilter(
@@ -99,6 +100,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                 }, enabled = openCount > 0) { Text("随机 5 题") }
                                 OutlinedButton({ basketOpen = true }, enabled = allItems.isNotEmpty()) { Text("考前篮子") }
                                 OutlinedButton({ printOpen = true }, enabled = allItems.isNotEmpty()) { Text("打印复习版") }
+                                OutlinedButton({ queueOpen = true }) { Text("连续拍题") }
                             }
                         }
                     }
@@ -172,6 +174,10 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
         reviewOpen = true
     }
     if (printOpen) PrintSheetDialog(vm, s, pool.map { it.wrong.id }, onClose = { printOpen = false })
+    if (queueOpen) CaptureQueueDialog(vm, s, onClose = { queueOpen = false }) { ids ->
+        queueOpen = false
+        if (ids.isNotEmpty()) vm.message.value = "已归档 ${ids.size} 道连续拍题；没有自动发起 AI"
+    }
 }
 
 @Composable
@@ -299,7 +305,7 @@ private fun WrongBankRow(
 }
 
 @Composable
-private fun RoleThumb(vm: StudyViewModel, s: StudySnapshot, imageId: String, label: String, maxHeight: Int = 140, crop: CropRect? = null) {
+internal fun RoleThumb(vm: StudyViewModel, s: StudySnapshot, imageId: String, label: String, maxHeight: Int = 140, crop: CropRect? = null) {
     val image = s.images.find { it.id == imageId } ?: return
     val file = File(vm.repo.evidenceDir, image.fileName)
     val bitmap by produceState<android.graphics.Bitmap?>(null, image.fileName, crop?.serialize()) {

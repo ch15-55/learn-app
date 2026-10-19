@@ -213,6 +213,26 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun persistCaptureDraft(draft:CaptureQueueDraft) {
+        viewModelScope.launch { withContext(Dispatchers.IO){repo.saveCaptureQueueDraft(draft)} }
+    }
+    fun saveCaptureQueue(task:LearningTask,groups:List<List<ImageRole>>,sourceBook:String,sharedMaterial:String,onSaved:(List<String>)->Unit) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                try {
+                    val ids=withContext(Dispatchers.IO){repo.addWrongGroups(task,groups,sourceBook=sourceBook,sharedMaterial=sharedMaterial)}
+                    withContext(Dispatchers.IO){repo.clearCaptureQueueDraft()}
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    onSaved(ids)
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    message.value=inputError(e);recordFault(e,"连续拍题归档")
+                } finally { busy.value=false }
+            }
+        }
+    }
+
     fun captureWrong(
         task:LearningTask,statement:String,original:String,roles:List<ImageRole>,
         baseDifficulty:Int,personalDifficulty:Int,errorTypes:List<String>,method:String,

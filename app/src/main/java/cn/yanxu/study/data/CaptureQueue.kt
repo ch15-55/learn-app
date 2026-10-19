@@ -1,0 +1,51 @@
+package cn.yanxu.study.data
+
+import androidx.room.withTransaction
+
+/** C46：连续拍题草稿。图片已经逐张保存在本机；退出后按 draft 恢复分组。 */
+data class QueuedPhoto(
+    val imageId: String,
+    val role: String = ImageRoles.ORIGINAL,
+    val group: Int = 1
+)
+
+data class CaptureQueueDraft(
+    val taskId: String = "",
+    val photos: List<QueuedPhoto> = emptyList(),
+    val note: String = "",
+    val updatedAt: Long = System.currentTimeMillis()
+)
+
+suspend fun Repository.saveCaptureQueueDraft(draft: CaptureQueueDraft) {
+    putRecord("capture-queue-draft", draft.copy(updatedAt = System.currentTimeMillis()))
+}
+
+suspend fun Repository.clearCaptureQueueDraft() {
+    dao.deleteVersion("capture-queue-draft")
+}
+
+/**
+ * C46：一组图归档成一道错题。每组至少一张原题图；不传题干时不编造文字，
+ * 同组题共用 sharedGroup，方便之后回看，但不擅自合并成一道题。
+ */
+suspend fun Repository.addWrongGroups(
+    task: LearningTask,
+    groups: List<List<ImageRole>>,
+    sourceType: String = "连续拍题",
+    sourceBook: String = "",
+    sharedMaterial: String = ""
+): List<String> = db.withTransaction {
+    require(groups.size in 1..20) { "一次最多归档 20 道题" }
+    require(groups.all { roles -> roles.any { it.role == ImageRoles.ORIGINAL } }) { "每道题至少要有一张原题图" }
+    val batch = "queue:${java.util.UUID.randomUUID().toString().take(8)}"
+    val ids = mutableListOf<String>()
+    groups.forEach { roles ->
+        val result = addWrongFromCapture(
+            task = task, statement = "", originalRecognition = "",
+            imageRoles = roles, sourceType = sourceType, sourceBook = sourceBook,
+            sharedGroup = batch, sharedMaterial = sharedMaterial
+        )
+        ids += result.wrongId
+    }
+    ids
+}
