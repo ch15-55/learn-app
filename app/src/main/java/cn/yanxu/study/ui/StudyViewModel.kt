@@ -416,6 +416,21 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             } finally { aiTimetableBusy.value=false }
         }
     }
+    // ---- C34：目录只提取，页码由用户核实后再保存。 ----
+    val aiTocBusy=MutableStateFlow(false)
+    fun aiExtractToc(images:List<AiWireImage>,book:String,edition:String,onDone:(AiTocResult)->Unit) {
+        if(aiTocBusy.value){message.value="上一次目录识别还在进行中";return}
+        viewModelScope.launch {
+            aiTocBusy.value=true
+            try {
+                val result=withContext(Dispatchers.IO){aiService.extractToc(AiTocInput(images,book,edition))}
+                onDone(result)
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
+                onDone(AiTocResult.Failure(inputError(e)));recordFault(e,"目录识别")
+            } finally { aiTocBusy.value=false }
+        }
+    }
     fun applyTimetable(imported:List<ParsedCourse>,semesterStart:String,fingerprint:String,onDone:(String?)->Unit) {
         viewModelScope.launch {
             actions.withLock {

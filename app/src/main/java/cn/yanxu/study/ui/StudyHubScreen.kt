@@ -47,7 +47,7 @@ fun StudyHubScreen(
             when (page) {
                 0 -> SearchTab(vm, s, openTask)
                 1 -> ConceptCardsTab(vm, s)
-                2 -> BookshelfTab(s, openTask)
+                2 -> BookshelfTab(vm, s, openTask)
                 3 -> MilestonesTab(s, openTask)
                 4 -> TodayBooksTab(s, openTask)
                 else -> StudyToolsTab()
@@ -254,12 +254,27 @@ private fun ConceptCardEditor(vm: StudyViewModel, s: StudySnapshot, existing: Co
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun BookshelfTab(s: StudySnapshot, openTask: (String) -> Unit) {
+private fun BookshelfTab(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> Unit) {
     val books = s.shelfBooks()
+    var tocOpen by rememberSaveable { mutableStateOf(false) }
+    var tocBook by rememberSaveable { mutableStateOf("") }
+    var tocEdition by rememberSaveable { mutableStateOf("") }
+    val tocs = s.bookTocs()
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text("我的书架进度", style = MaterialTheme.typography.titleMedium)
             Text("按实际书籍汇总已有书签、练习和错题入口。读过、练过、客观验证分开显示；不编总页数，也不混用不同版本页码。", style = MaterialTheme.typography.bodySmall)
+            Button({ tocBook = ""; tocEdition = ""; tocOpen = true }) { Text("教材目录索引") }
+            Text("可拍封面/目录页做识别，再逐行校正；页码只保存已核实值。", style = MaterialTheme.typography.labelSmall)
+        }
+        if (tocs.isNotEmpty()) item { Text("已建目录", style = MaterialTheme.typography.titleSmall) }
+        items(tocs, key = { "toc|" + it.book + "|" + it.edition }) { toc ->
+            SurfaceCard {
+                Text("${toc.book} · ${toc.edition}", style = MaterialTheme.typography.titleSmall)
+                Text("${toc.entries.size} 行 · 照片 ${toc.sourcePhotoCount} 张（本机）", style = MaterialTheme.typography.labelSmall)
+                toc.entries.take(4).forEach { e -> Text("${e.chapter} ${e.title} · ${tocPageLabel(e)}", style = MaterialTheme.typography.bodySmall) }
+                TextButton({ tocBook = toc.book; tocEdition = toc.edition; tocOpen = true }) { Text("查看 / 校正") }
+            }
         }
         if (books.isEmpty()) item { SurfaceCard { Text("还没有可汇总的书架记录。完成一次带书名的任务后会出现。") } }
         items(books, key = { it.book + "|" + it.edition }) { book ->
@@ -282,6 +297,7 @@ private fun BookshelfTab(s: StudySnapshot, openTask: (String) -> Unit) {
             }
         }
     }
+    if(tocOpen)BookTocDialog(vm,s,tocBook,tocEdition){tocOpen=false}
 }
 
 // ---------------------------------------------------------------------------

@@ -612,6 +612,8 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                         Text("错因：${WrongTags.errorTypesOf(wrong, meta).joinToString("、").ifBlank { "未分类" }}", style = MaterialTheme.typography.bodySmall)
                         if (meta.method.isNotBlank()) Text("方法：${meta.method}", style = MaterialTheme.typography.bodySmall)
                         if (meta.sourceLocator.isNotBlank()) Text("出处：${meta.sourceBook} ${meta.sourceLocator}", style = MaterialTheme.typography.bodySmall)
+                        val tocTitle = s.nodes.find { it.id == wrong.nodeId }?.title.orEmpty()
+                        s.tocLocate(meta.sourceBook, tocTitle)?.let { Text("目录定位：${it.chapter} ${it.title} · ${tocPageLabel(it)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
                         Row {
                             TextButton({ editTags = !editTags }) { Text(if (editTags) "收起标签" else "更正标签") }
                             TextButton({ openTask(wrong.taskId) }) { Text("打开原记录") }
