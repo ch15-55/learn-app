@@ -1,4 +1,10 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#496888" android:pathData="M0,0h108v108h-108z" />
-    <path android:fillColor="#F8F7F3" android:pathData="M25,27h25v7h-8v15h9v7h-9v25h-8v-25h-9v-7h9v-15h-9zM58,27h25v7h-17v14h17v7h-5v26h-8v-26h-4v26h-8z" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="64" android:viewportHeight="64">
+    <!-- Notification small icons use alpha only; keep the background transparent. -->
+    <group android:translateX="-22" android:translateY="-22">
+        <path android:fillColor="#FFFFFF" android:pathData="M29,40 C37,42 46,45 50,51 C51.4,53 52,55.5 52,59 L52,78 C45,71.5 35.5,71 29,68.5 C27,67.8 26,66 26,63.5 L26,43 C26,40.8 27,39.5 29,40 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M58,51 C63,46 73,42 79,40 C81,39.4 82,40.8 82,43 L82,63.5 C82,66 81,67.8 79,68.5 C71,70.5 62,72.2 56,78 L56,59 C56,55.5 56.6,53 58,51 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M59,39 C62,34 70,32 74,29 C75.2,28.1 77,28.6 77,30.5 L77,37.5 C77,40.2 74.5,41.8 71,43.2 C65.5,45.2 61,47.6 57,51.5 L57,45 C57,42.4 57.4,40.9 59,39 Z" />
+    </group>
 </vector>
