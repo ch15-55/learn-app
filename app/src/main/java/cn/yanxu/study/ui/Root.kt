@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
@@ -28,8 +29,10 @@ import androidx.lifecycle.*
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.*
+import cn.yanxu.study.data.finished
+import java.time.LocalDate
 
-@Composable fun YanXuRoot(vm: StudyViewModel) {
+@Composable fun YanXuRoot(vm: StudyViewModel, initialTaskId: String? = null) {
     val theme by vm.theme.collectAsStateWithLifecycle()
     val dark=theme=="dark" || (theme=="system" && isSystemInDarkTheme())
     val view=LocalView.current
@@ -69,11 +72,22 @@ import androidx.navigation.compose.*
         val lifecycle=LocalLifecycleOwner.current
         DisposableEffect(lifecycle) {
             val observer=LifecycleEventObserver { _,e->
-                if(e==Lifecycle.Event.ON_START)vm.reconcileSchedule()
+                if(e==Lifecycle.Event.ON_START){vm.reconcileSchedule();TodayWidgetProvider.refresh(view.context)}
             }
             lifecycle.lifecycle.addObserver(observer); onDispose{lifecycle.lifecycle.removeObserver(observer)}
         }
         val nav=rememberNavController()
+        var widgetConsumed by rememberSaveable{androidx.compose.runtime.mutableStateOf(false)}
+        LaunchedEffect(initialTaskId,s?.profile?.onboarded,s?.tasks?.size){
+            if(widgetConsumed || initialTaskId.isNullOrBlank())return@LaunchedEffect
+            val snap=s ?: return@LaunchedEffect
+            if(!snap.profile.onboarded)return@LaunchedEffect
+            val task=snap.tasks.find{it.id==initialTaskId} ?: return@LaunchedEffect
+            widgetConsumed=true
+            // C29：桌面卡片点击是主动学习入口。重复点击同一任务不会重开会话。
+            if(task.date==LocalDate.now().toString() && !task.finished() && task.status!="已延期")vm.startTimer(task)
+            nav.navigate(RouteIds.task(task.id)){launchSingleTop=true}
+        }
         val entry by nav.currentBackStackEntryAsState()
         val route=entry?.destination?.route ?: "today"
         Scaffold(snackbarHost={SnackbarHost(snackbar)},bottomBar={

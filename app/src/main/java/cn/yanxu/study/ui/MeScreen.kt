@@ -43,6 +43,7 @@ import java.time.LocalDate
     val theme by vm.theme.collectAsState()
     val reminders by vm.reminders.collectAsState()
     val scheduleReminders by vm.scheduleReminders.collectAsState()
+    val widgetPrivacy by vm.widgetPrivacy.collectAsState()
     val roastRollover by vm.roastRollover.collectAsState()
     val hour by vm.reminderHour.collectAsState()
     val roastNotify by vm.roastNotifications.collectAsState()
@@ -140,6 +141,11 @@ import java.time.LocalDate
                 Switch(scheduleReminders,{vm.setScheduleReminders(it)})
             }
             Text("只在当前计划里的任务/复习到期时提醒；避开课程前后15分钟和22:30–07:00。系统后台限制可能让实际送达更晚，不承诺准时。",style=MaterialTheme.typography.bodySmall)
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text("桌面今日卡片：遮挡任务标题与材料",Modifier.weight(1f).padding(top=12.dp))
+                Switch(widgetPrivacy,{vm.setWidgetPrivacy(it)})
+            }
+            Text("桌面卡片只显示当前计划里的任务；点击进入同一任务和唯一计时。遮挡后只显示“学习安排”。",style=MaterialTheme.typography.bodySmall)
             Text(if(hourText.toIntOrNull()==hour)"当前生效的是 ${hour} 时。改数字后要点保存才会换时间。" else "输入的 ${hourText} 时还未保存，现在仍是 ${hour} 时。",style=MaterialTheme.typography.bodySmall)
             val notificationsOn=if(Build.VERSION.SDK_INT>=33)ContextCompat.checkSelfPermission(context,Manifest.permission.POST_NOTIFICATIONS)==android.content.pm.PackageManager.PERMISSION_GRANTED else androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
             val activity=context as? Activity

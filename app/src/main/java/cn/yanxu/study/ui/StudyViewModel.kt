@@ -35,6 +35,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val reminderHour=application.settings.data.map { it[intPreferencesKey("reminderHour")] ?: 19 }.stateIn(viewModelScope,SharingStarted.Eagerly,19)
     val roastNotifications=application.settings.data.map{it[booleanPreferencesKey("roastNotifications")] ?: true}.stateIn(viewModelScope,SharingStarted.Eagerly,true)
     val scheduleReminders=application.settings.data.map{it[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)] ?: false}.stateIn(viewModelScope,SharingStarted.Eagerly,false)
+    /** C29：桌面卡片遮挡标题与材料。 */
+    val widgetPrivacy=application.settings.data.map{it[booleanPreferencesKey("widgetPrivacy")] ?: false}.stateIn(viewModelScope,SharingStarted.Eagerly,false)
     val rolloverMinute=application.settings.data.map{it[intPreferencesKey("rolloverMinute")] ?: 420}.stateIn(viewModelScope,SharingStarted.Eagerly,420)
     val roastRollover=application.settings.data.map{it[booleanPreferencesKey(TaskRolloverWorker.KEY)] ?: true}.stateIn(viewModelScope,SharingStarted.Eagerly,true)
     private val actions=Mutex()
@@ -89,7 +91,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             busy.value=true
             try { withContext(Dispatchers.IO) { block(); state.value=repo.snapshot() }; if(success!=null)message.value=success }
             catch(e: Exception) { if(e is CancellationException)throw e;message.value=inputError(e);recordFault(e,"保存操作") }
-            finally { busy.value=false }
+            finally { busy.value=false; TodayWidgetProvider.refresh(getApplication()) }
           }
         }
     }
@@ -160,6 +162,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)]=enabled}
         ScheduleAwareReminderWorker.schedule(getApplication(),enabled,reminderHour.value)
     }
+    fun setWidgetPrivacy(enabled:Boolean)=act("桌面卡片已${if(enabled)"遮挡标题" else "显示标题"}") {
+        getApplication<Application>().settings.edit{it[booleanPreferencesKey("widgetPrivacy")]=enabled}
+        TodayWidgetProvider.refresh(getApplication())
+    }
     fun startTimer(task:LearningTask) {
         if(LocalDate.parse(task.date)>LocalDate.now() || task.finished() || task.status=="已延期"){message.value="请打开今天尚未完成的任务";return}
         // 重复进入同一任务不重开会话、不重置已学时长；服务端也用互斥锁串行化。
@@ -170,12 +176,14 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             message.value="已保存「$name」的计时，现在开始「${task.title}」"
         }
         androidx.core.content.ContextCompat.startForegroundService(getApplication(),android.content.Intent(getApplication(),StudyTimerService::class.java).putExtra("task",task.id))
+        TodayWidgetProvider.refresh(getApplication())
     }
     fun pauseTimer(){
         val previous=timerTask.value
         val name=state.value?.tasks?.find{it.id==previous}?.title
         if(name!=null)message.value="已暂停「$name」的计时"
         getApplication<Application>().startService(android.content.Intent(getApplication(),StudyTimerService::class.java).setAction("stop"))
+        TodayWidgetProvider.refresh(getApplication())
     }
 
     // ---- F01：拍题与错题写入。先落本地，再谈联网。 ----
