@@ -1,0 +1,185 @@
+{
+  "nodeId": "english-130",
+  "subject": "english",
+  "title": "句子主干与基本成分",
+  "questions": [
+    {
+      "id": "english-130-q1",
+      "prompt": "（自编材料，非真题原文）\n句子：The students read books in the library every afternoon.\n该句的主语是？",
+      "options": [
+        "The students",
+        "The library",
+        "The afternoon",
+        "The books"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】句子主语是动作的发出者。read 的发出者是 The students，故主语为 The students；in the library 与 every afternoon 分别说明地点和时间，都是状语。\n【错项】「The library」出现在介词 in 之后，是地点状语的一部分，不能作主语；「The afternoon」在 every 之后，是时间状语；「The books」是 read 的宾语，是动作的承受者而非发出者。\n【考点】找主语先找谓语动词，再问「谁做了什么」，介词短语内部的名词一律不是主语。\n【复习定位】句子主干与基本成分·对五个句子先划谓语，再用「谁 + 谓语 + 什么」提问确定主宾。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-130-q2",
+      "prompt": "（自编材料，非真题原文）\n句子：The old bridge collapsed suddenly last night.\n该句的谓语动词是？",
+      "options": [
+        "suddenly",
+        "The old bridge",
+        "last night",
+        "collapsed"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】谓语是说明主语动作或状态的动词。collapsed 表示 The old bridge 发生的动作，且带有时态标记 -ed，是谓语动词。\n【错项】「The old bridge」是主语，是谓语的陈述对象；「suddenly」是方式状语，修饰 collapsed；「last night」是时间状语。三者都不是谓语。\n【考点】谓语只能由动词充当，一个简单句只有一个谓语动词（并列谓语除外）。\n【复习定位】句子主干与基本成分·在每个句子中只圈出带时态或人称变化的那个动词。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-130-q3",
+      "prompt": "（自编材料，非真题原文）\n对下列句子的成分分析，判断正确的有？",
+      "options": [
+        "She gave him a book. 中 him 是间接宾语",
+        "They elected him chairman. 中 chairman 是宾语补足语",
+        "He runs fast. 中 fast 是宾语",
+        "The book on the desk is mine. 中 on the desk 是定语"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "【正确】give 可带双宾语，him 是动作的接受者（间接宾语），a book 是被给予之物（直接宾语）。elect 带宾语补足语，chairman 补充说明 him 的身份，与 him 构成逻辑上的主表关系。on the desk 修饰 The book，说明是哪一本书，作后置定语。\n【错项】「He runs fast. 中 fast 是宾语」错在把副词当宾语：fast 说明 run 的方式，是方式状语；run 在这里是不及物动词，整句没有宾语。\n【考点】宾语补足语与宾语之间有逻辑主表关系，可用「宾语 + be + 补语」检验；状语只修饰谓语，不说明宾语的身份。\n【复习定位】句子主干与基本成分·用「宾语 + be + 补语」能否成立来区分宾补与状语。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-130-a1",
+      "prompt": "（自编材料，非真题原文）\n句子：The rapid growth of online shopping has changed the way people buy daily necessities.\n删去修饰成分后，该句的主干是？",
+      "options": [
+        "The growth has changed the way",
+        "Online shopping has changed people",
+        "People buy daily necessities",
+        "The rapid growth of online shopping"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】主语中心词是 growth，of online shopping 是后置定语；谓语是 has changed；宾语中心词是 the way，people buy daily necessities 是省略了关系词的定语从句，修饰 the way。删去修饰后主干为 The growth has changed the way。\n【错项】「Online shopping has changed people」把定语中的名词误当主语，又把定语从句的主语误当宾语；「People buy daily necessities」是定语从句的内容，属于修饰成分；「The rapid growth of online shopping」只取到主语部分，缺少谓语和宾语，不是完整主干。\n【考点】主干只保留主语中心词、谓语、宾语中心词，of 短语与定语从句整体删除。\n【复习定位】句子主干与基本成分·对含 of 短语的长主语，先划掉 of 到谓语之前的全部内容。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-130-a2",
+      "prompt": "（自编材料，非真题原文）\n句子：What surprised the researchers was the speed of the reaction.\n该句的主语是？",
+      "options": [
+        "The researchers",
+        "The speed of the reaction",
+        "What surprised the researchers",
+        "The reaction itself"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】was 之前的 What surprised the researchers 是主语从句，整个从句作主语，was 是系动词，the speed of the reaction 是表语。\n【错项】「The researchers」是从句内部的宾语，属于主语从句的一部分，不能单独作全句主语；「The speed of the reaction」是表语，回答「是什么」；「The reaction itself」只是 of 短语中的名词，是定语的一部分。\n【考点】主语从句整体充当主语，从句内部的主语、宾语都不再是全句成分。\n【复习定位】句子主干与基本成分·遇到 What、That 开头的句子，先找到主句的谓语，再判断从句到何处结束。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-130-a3",
+      "prompt": "（自编材料，非真题原文）\n句子：It is important that every member attends the meeting.\n句中 It 的成分是？",
+      "options": [
+        "形式宾语，真正宾语是 that 从句",
+        "指代前文提到的某个名词",
+        "强调结构中的引导词",
+        "形式主语，真正主语是 that 从句"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】It 在句首、后面接 is important 和 that 从句，去掉 It 后从句可还原为 That every member attends the meeting is important，故 It 是形式主语，真正主语是 that 从句。\n【错项】「形式宾语」要求 It 出现在动词之后（如 make it clear that...），本句 It 在句首，位置不符；「指代前文某个名词」在本句没有前文可指，It 无实义；「强调结构中的引导词」要求 It is 与 that 之间是被强调成分，本句中间是形容词 important，去掉框架后句子不成立。\n【考点】形式主语的识别：It + be + 形容词或名词 + that 从句，且去掉 It 后从句可还原为主语。\n【复习定位】句子主干与基本成分·把 It is important that... 还原为 That... is important，验证形式主语判断。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-130-a4",
+      "prompt": "（自编材料，非真题原文）\n下列句子中，用【】标出的部分作状语的有？",
+      "options": [
+        "She spoke 【with great confidence】.",
+        "The man 【in the blue coat】 is my uncle.",
+        "【Having finished the report】, he went home.",
+        "They arrived 【at noon】."
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "【正确】with great confidence 说明 spoke 的方式，是方式状语；Having finished the report 是现在分词短语作时间状语，逻辑主语是 he；at noon 说明 arrived 的时间，是时间状语。\n【错项】「The man 【in the blue coat】 is my uncle」中 in the blue coat 修饰 The man，说明是哪一位，作后置定语；若作状语，句子应表示「在蓝色外套里」这一地点，与 is my uncle 的逻辑不符。\n【考点】介词短语既可作定语也可作状语，判断依据是它修饰名词还是修饰谓语。\n【复习定位】句子主干与基本成分·对每个介词短语提问「它说明名词还是说明动作」，据此区分定语与状语。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-130-c1",
+      "prompt": "（自编材料，非真题原文）\n句子：The assumption that markets always correct themselves, which dominated economic thinking for decades, has been challenged by evidence gathered during the recent crisis.\n该句的谓语动词是？",
+      "options": [
+        "dominated economic thinking",
+        "has been challenged",
+        "gathered during the crisis",
+        "correct themselves"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】第一步找主句：The assumption ... has been challenged by evidence ...。第二步处理两个修饰：that markets always correct themselves 说明 assumption 的内容，是同位语从句；which dominated economic thinking for decades 用逗号隔开，是非限制性定语从句，也修饰 assumption。第三步处理 evidence 后的 gathered during the recent crisis，它是过去分词短语作后置定语。因此主句谓语是 has been challenged。\n【错项】dominated economic thinking 是定语从句的谓语；gathered during the crisis 是分词短语，不是谓语；correct themselves 是同位语从句内部的谓语。三者都处在修饰成分内部。\n【考点】主句谓语必须在去掉所有从句和分词短语后仍然成立，一个句子只有一个主句谓语。\n【复习定位】句子主干与基本成分·用括号括起每个从句和分词短语，剩下的动词就是主句谓语。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-130-c2",
+      "prompt": "（自编材料，非真题原文）\n句子：Of the many factors that contribute to traffic congestion, the lack of coordinated planning among neighboring districts is perhaps the most difficult to address.\n该句的主语是？",
+      "options": [
+        "traffic congestion",
+        "the many factors",
+        "the lack of coordinated planning",
+        "neighboring districts"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】句首 Of the many factors that contribute to traffic congestion 是介词短语作状语，提前是为了承接上文；主句从 the lack 开始，主语中心词是 lack，of coordinated planning among neighboring districts 是后置定语，is 是系动词，the most difficult to address 是表语。故主语是 the lack of coordinated planning。\n【错项】traffic congestion 在 that 从句内部，是 contribute to 的宾语；the many factors 是句首介词 of 的宾语，整个介词短语作状语；neighboring districts 在 among 之后，是定语的一部分。\n【考点】句首介词短语作状语时，主语要越过整个介词短语往后找，不能取介词后的名词。\n【复习定位】句子主干与基本成分·遇到 Of 开头的句子，先划掉到逗号为止的整个介词短语。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-130-c3",
+      "prompt": "（自编材料，非真题原文）\n句子：The claim that the housing market had cooled, made repeatedly by officials during the spring, was contradicted by the price data released last month.\n对该句主干的分析，正确的是？",
+      "options": [
+        "主干是 The claim was contradicted by the data，两个修饰语分别修饰 the claim",
+        "主干是 officials made the claim，that 从句作宾语",
+        "主干是 the housing market had cooled，that 从句作主语",
+        "主干是 the data released last month，过去分词作谓语"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】主干由主语 The claim、谓语 was contradicted、状语 by the price data 构成。that the housing market had cooled 说明 claim 的具体内容，是同位语从句；made repeatedly by officials during the spring 是过去分词短语，逻辑主语仍是 The claim，作后置定语；released last month 修饰 the price data。三者都是修饰成分，删去后主干完整。\n【错项】「主干是 officials made the claim」把分词短语中的施动者当成了主语，而 made 在此是过去分词，不是谓语；「主干是 the housing market had cooled」把同位语从句的内容当成了主句；「主干是 the data released last month」把 by 短语中的名词当成主语，且 released 是分词而非谓语。\n【考点】过去分词短语可以带自己的 by 施动者，但它仍是修饰成分，不能升格为谓语。\n【复习定位】句子主干与基本成分·对含两个逗号插入成分的长句，先删插入部分，再找主谓。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    }
+  ]
+}

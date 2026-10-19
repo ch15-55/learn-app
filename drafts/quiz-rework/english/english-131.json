@@ -1,0 +1,185 @@
+{
+  "nodeId": "english-131",
+  "subject": "english",
+  "title": "时态、语态与非谓语",
+  "questions": [
+    {
+      "id": "english-131-q1",
+      "prompt": "（自编材料，非真题原文）\n句子：By the time he arrived, we had left.\n句中先发生的动作是？",
+      "options": [
+        "他到达的那一刻",
+        "我们离开这件事",
+        "两个动作同时发生",
+        "顺序无法从时态判断"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】had left 是过去完成时，表示在过去的某一时间点之前已经完成的动作；arrived 是一般过去时。以 arrived 为参照点，left 发生在它之前，故先发生的是「我们离开」。\n【错项】「他到达的那一刻」是参照时间点，不是先发生的动作；「两个动作同时发生」与两个时态的先后关系矛盾；「顺序无法从时态判断」忽略了 had left 的完成意义，过去完成时的核心功能正是标示「过去的过去」。\n【考点】过去完成时的参照功能：had done 以另一个过去动作为基准，表示动作更早。\n【复习定位】时态、语态与非谓语·把 by the time、when 引导的句子画一条时间轴，标出两个动作的先后。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-131-q2",
+      "prompt": "（自编材料，非真题原文）\n句子：The man standing at the gate is my teacher.\n句中 standing at the gate 的成分是？",
+      "options": [
+        "后置定语",
+        "伴随状语",
+        "宾语补足语",
+        "主语的一部分"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】standing at the gate 紧跟在名词 The man 之后，说明「哪一个人」，与被修饰词是主动关系（the man stands），是现在分词短语作后置定语。\n【错项】「伴随状语」要求分词短语修饰整个句子或谓语，本句去掉后句子仍完整，说明它只修饰 The man；「宾语补足语」要求分词跟在宾语之后补充说明宾语，本句 The man 是主语；「主语的一部分」混淆了修饰语与中心词，主语中心词只有 The man。\n【考点】现在分词作定语时与被修饰词是主动关系，且位置在名词之后。\n【复习定位】时态、语态与非谓语·对名词后的分词短语提问「它说明哪一个名词」，据此判断定语。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-131-q3",
+      "prompt": "（自编材料，非真题原文）\n关于下列句子中的非谓语形式，判断正确的有？",
+      "options": [
+        "Having finished his homework, he went out. 中分词短语作状语，逻辑主语是 he",
+        "The problem solved, we felt relieved. 中 solved 与 problem 是被动关系",
+        "I want to go. 中 to go 作 want 的宾语",
+        "The book written by him sells well. 中 written 作谓语"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】Having finished his homework 是现在分词完成式作时间状语，其逻辑主语与主句主语一致，都是 he。The problem solved 是独立主格结构，solved 与 problem 是被动关系（问题被解决）。I want to go 中 to go 是 want 的宾语，作动词宾语。\n【错项】「The book written by him sells well. 中 written 作谓语」错在把过去分词当谓语：该句谓语是 sells，written by him 是后置定语，修饰 The book。\n【考点】非谓语动词不能单独作谓语，句中若已有谓语，另一个动词形式必是非谓语。\n【复习定位】时态、语态与非谓语·对每个句子先圈谓语，再把剩下的动词形式归类为不定式、现在分词或过去分词。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-131-a1",
+      "prompt": "（自编材料，非真题原文）\n句子：By the end of next month, the team ______ the project.\n空格处应填？",
+      "options": [
+        "will complete",
+        "will have completed",
+        "has completed",
+        "completed"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】By the end of next month 指向将来某时间点，by 加将来时间点要求用将来完成时，表示到那时为止已经完成，故为 will have completed。\n【错项】will complete 只表示将来发生，不强调「到那时已完成」；has completed 是现在完成时，参照点是现在，与 next month 冲突；completed 是一般过去时，与将来时间状语矛盾。\n【考点】by 加时间点的时态对应：by 现在用现在完成，by 过去用过去完成，by 将来用将来完成。\n【复习定位】时态、语态与非谓语·把 by、by the time、by then 三类时间状语各配一个完成时例句。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-131-a2",
+      "prompt": "（自编材料，非真题原文）\n句子：When we got to the cinema, the film ______ for ten minutes.\n空格处应填？",
+      "options": [
+        "had begun",
+        "has been on",
+        "had been on",
+        "was beginning"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】主句 got 是过去时，电影开始于 got 之前，应用过去完成时；for ten minutes 表示持续一段时间，要求动词可延续，be on 表示「上映」这一持续状态，故为 had been on。\n【错项】had begun 是瞬间动词，不能与 for ten minutes 连用；has been on 是现在完成时，参照点是现在，与 got 的过去参照冲突；was beginning 表示过去正在开始，与「已经上映十分钟」的完成意义不符。\n【考点】完成时与时间段搭配要求动词具有延续性，瞬间动词需换成相应的状态表达。\n【复习定位】时态、语态与非谓语·整理 begin/be on、leave/be away、die/be dead 等瞬间动词与状态表达的替换表。",
+      "difficulty": 2,
+      "mode": "计算",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-131-a3",
+      "prompt": "（自编材料，非真题原文）\n句子：Walking through the museum, the paintings impressed the visitors.\n对该句问题及修改的分析，正确的是？",
+      "options": [
+        "分词形式有误，应改为过去分词 Walked",
+        "主句语态有误，应改为被动语态",
+        "分词短语位置有误，应移到句末",
+        "分词逻辑主语错位，应让 the visitors 作主句主语"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】Walking through the museum 是现在分词短语作状语，其逻辑主语应与主句主语一致。主句主语是 the paintings，画不可能「走过博物馆」，逻辑主语错位，形成悬垂修饰。修改方式是让 the visitors 作主句主语，如 Walking through the museum, the visitors were impressed by the paintings。\n【错项】「应改为过去分词 Walked」不解决逻辑主语问题，走路的仍然是人，且 Walked 会带上被动含义；「主句应改为被动语态」本身不能修正逻辑主语，关键在于把主语换成 the visitors；「应移到句末」改变不了分词短语的逻辑主语仍是 the paintings 这一事实。\n【考点】分词作状语时，其逻辑主语必须与主句主语一致，否则形成悬垂修饰。\n【复习定位】时态、语态与非谓语·对每个句首分词短语写出它的逻辑主语，再与主句主语比对。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-131-a4",
+      "prompt": "（自编材料，非真题原文）\n关于下列句子的语态判断，正确的有？",
+      "options": [
+        "The letter was written by Mary. 中 by Mary 是动作的执行者",
+        "The window was broken. 可表示状态而非动作",
+        "He is going to be interviewed tomorrow. 是被动语态的将来",
+        "The book is interesting. 是被动语态"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】by Mary 引出 write 的执行者，是被动语态中的施动者短语。The window was broken 有两种读法：一种是动作被动（窗户被打破），一种是系表结构（窗户是破的），后者表示状态，故「可表示状态而非动作」成立。is going to be interviewed 中 be interviewed 是被动，is going to 表将来，合起来是将来时的被动。\n【错项】「The book is interesting. 是被动语态」错在把 -ing 形容词当被动：interesting 是形容词作表语，句子是主系表结构，没有被动含义；若为被动，应能补出 by 施动者且动词为及物动词的过去分词。\n【考点】被动语态的判定要有「be + 过去分词」且主语是动作承受者，形容词化的分词不构成被动。\n【复习定位】时态、语态与非谓语·用「能否补出 by 施动者」检验 be 加过去分词是被动还是系表。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-131-c1",
+      "prompt": "（自编材料，非真题原文）\n句子：By the time the committee finally reached a decision, the proposal ______ for nearly two years, and several of its original supporters ______ their minds.\n两处空格依次应填？",
+      "options": [
+        "was under review；changed",
+        "had been under review；have changed",
+        "had been under review；had changed",
+        "has been under review；had changed"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】第一步定参照点：主句 reached 是一般过去时。第二步看第一空：proposal 的状态在 reached 之前已持续 nearly two years，用过去完成时 had been under review。第三步看第二空：and 连接并列谓语，时态应与前面的过去完成时保持一致，且 supporters 改变主意发生在 reached 之前，用 had changed。\n【错项】was under review 与 changed 都是一般过去时，无法表达「在决定之前已持续两年」；have changed 是现在完成时，参照点错为现在，与过去时的 reached 冲突；has been under review 同样是现在完成时，与过去参照点不符。\n【考点】并列谓语的时态必须服从同一个参照点，不能一句用过去完成、一句用现在完成。\n【复习定位】时态、语态与非谓语·在含 by the time 的句子里先标参照动作，再逐个确定其余动词的时态。",
+      "difficulty": 3,
+      "mode": "计算",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-131-c2",
+      "prompt": "（自编材料，非真题原文）\n句子：The problem ______ at the meeting tomorrow is whether the company can afford the new equipment.\n空格处应填？",
+      "options": [
+        "discussed",
+        "to be discussed",
+        "discussing",
+        "being discussed"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】第一步看时间：tomorrow 指向将来，不能用表示已完成的 discussed 或正在被讨论的 being discussed。第二步看语态：problem 是被讨论的对象，与 discuss 是被动关系。第三步定形式：将来、被动、作定语，用不定式的被动式 to be discussed。\n【错项】discussed 是过去分词，表示已完成，与 tomorrow 矛盾；discussing 是主动形式，problem 不能主动讨论；being discussed 表示正在被讨论，与 tomorrow 的将来时间不符。\n【考点】非谓语作定语时，时间意义分别由不定式（将来）、现在分词（进行）、过去分词（完成或被动）承担。\n【复习定位】时态、语态与非谓语·把 to be done、being done、done 三种形式各配一个含明确时间状语的例句。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-131-c3",
+      "prompt": "（自编材料，非真题原文）\n句子：The questions raised by the auditors, though answered at length in the report, have never been fully resolved, and the committee has therefore recommended that an independent review be conducted.\n下列对该句非谓语与语态的分析，正确的是？",
+      "options": [
+        "raised 与 answered 均为过去分词，be conducted 是虚拟语气中的被动形式",
+        "raised 为谓语动词，be conducted 是将来时的被动形式",
+        "answered 为谓语动词，have been resolved 是主动语态",
+        "raised 为现在分词，be conducted 是情态动词的过去式"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】raised by the auditors 是过去分词短语，修饰 The questions，与 questions 是被动关系；though answered at length in the report 是省略了 they were 的让步状语，answered 仍是过去分词；be conducted 出现在 recommended that 之后，是虚拟语气中的动词原形被动式。\n【错项】「raised 为谓语动词」错在忽略主句谓语 have never been fully resolved，一个分句不能有两个谓语；「be conducted 是将来时的被动」错在虚拟语气中 should be conducted 省略 should 后只剩 be，与将来时无关；「have been resolved 是主动语态」错在 have been 加过去分词正是现在完成时的被动；「answered 为谓语动词」错在 though 引导的让步状语中它是分词，谓语已被省略。\n【考点】虚拟语气中 should 的省略会让 be 直接出现在 that 从句中，需与将来时、祈使语气区分。\n【复习定位】时态、语态与非谓语·整理 recommend、suggest、insist 后 that 从句的虚拟形式，注意 should 省略后的动词原形。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    }
+  ]
+}

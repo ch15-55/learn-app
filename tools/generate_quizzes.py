@@ -5,8 +5,28 @@ import random
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def load_rework():
+    """知识点题库 v3：drafts/quiz-rework/<subject>/<nodeId>.json 覆盖脚本生成的默认题。"""
+    out = {}
+    base = ROOT/'drafts/quiz-rework'
+    if not base.exists():
+        return out
+    for path in sorted(base.rglob('*.json')):
+        if path.name.startswith('_'):
+            continue
+        data = json.loads(path.read_text(encoding='utf-8'))
+        node_id = data.get('nodeId')
+        questions = data.get('questions')
+        assert node_id and isinstance(questions, list) and len(questions) == 10, path
+        assert node_id not in out, f'duplicate rework for {node_id}'
+        out[node_id] = questions
+    return out
+
+
 def generate():
     nodes = json.loads((ROOT/'app/src/main/assets/curriculum.json').read_text(encoding='utf-8'))['nodes']
+    rework = load_rework()
     facts, current = {}, None
     for line in (ROOT/'requirements/quiz-facts.txt').read_text(encoding='utf-8-sig').splitlines():
         if not line.strip() or line.startswith('#'):
@@ -65,10 +85,17 @@ def generate():
             old=question['options'];answers=question['answers']
             question['options']=[old[i] for i in order]
             question['answers']=[order.index(i) for i in answers]
-        bank[node_id] = questions
+        bank[node_id] = rework.get(node_id) or questions
     result = dict(format='yanxu-quiz-bank', version=2, description='1650道基础检查，含150道逐知识点自编应用题。每次保留应用检测与3单选2多选；不等同完整真题库或考试分数预测。', nodes=bank)
     (ROOT/'app/src/main/assets/task_quizzes.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    upgraded = sum(1 for k in bank if k in rework)
+    dist = {1:0,2:0,3:0}
+    for qs in bank.values():
+        for q in qs:
+            if 'difficulty' in q:
+                dist[q['difficulty']] += 1
     print(f'PASS: {len(bank)} nodes, {sum(map(len,bank.values()))} questions, complete curriculum coverage')
+    print(f'      v3 rework: {upgraded}/{len(bank)} nodes; difficulty 1/2/3 = {dist[1]}/{dist[2]}/{dist[3]}')
 
 if __name__ == '__main__':
     generate()

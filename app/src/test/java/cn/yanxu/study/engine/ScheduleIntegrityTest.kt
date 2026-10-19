@@ -40,7 +40,7 @@ class ScheduleIntegrityTest {
         }
         val program=s.program()
         if(program!=null) byDate.forEach{(date,list)->
-            assertTrue("$date 总时长不能超过预算",list.sumOf{it.endMinute-it.startMinute}<=program.minutes(s,LocalDate.parse(date)))
+            assertTrue("$date 总时长不能超过预算",list.sumOf{it.endMinute-it.startMinute}<=program.minutes(s,LocalDate.parse(date),day))
         }
     }
 
@@ -82,7 +82,7 @@ class ScheduleIntegrityTest {
         assertFalse("休息日不能自动排学习",p.assignments.any{it.date==restDate})
         // 每天的实际容量必须能容纳全部分钟数。
         val program=StudyProgram.from(s)!!
-        p.assignments.groupBy{it.date}.forEach{(d,list)->assertTrue("$d 实排分钟超过当日预算",list.sumOf{it.endMinute-it.startMinute}<=program.minutes(s,LocalDate.parse(d)))}
+        p.assignments.groupBy{it.date}.forEach{(d,list)->assertTrue("$d 实排分钟超过当日预算",list.sumOf{it.endMinute-it.startMinute}<=program.minutes(s,LocalDate.parse(d),day))}
     }
 
     @Test fun tasksStayInsideAvailableWindows() {

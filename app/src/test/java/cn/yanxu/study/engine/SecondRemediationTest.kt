@@ -26,7 +26,10 @@ class SecondRemediationTest {
     }
     @Test fun exportedCorrectionAnswersDoNotHaveOneFixedPosition(){
         val bank=QuizBank.parse(File(assets,"task_quizzes.json").readText())
-        assertTrue(bank.nodes.values.map{qs->qs.first{it.id.endsWith("-r1")}.answers.single()}.distinct().size>=3)
+        // 首题在两种题库结构里都存在（v3 用 q1，旧题库也用 q1）；旧结构另有 r1 校正题。
+        val firstPositions=bank.nodes.values.mapNotNull{qs->qs.firstOrNull{it.id.endsWith("-q1")}?.answers?.singleOrNull()}
+        assertEquals("每个知识点都应有首题",bank.nodes.size,firstPositions.size)
+        assertTrue("首题答案位置应分散到至少3个位置，实际 ${firstPositions.distinct()}",firstPositions.distinct().size>=3)
         assertTrue(bank.nodes.values.flatten().none{it.explanation.startsWith("A：")})
     }
     @Test fun originalReadingTestsCoverEvidenceInferenceAndAttitude(){

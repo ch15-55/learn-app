@@ -1,0 +1,185 @@
+{
+  "nodeId": "english-133",
+  "subject": "english",
+  "title": "长难句拆解",
+  "questions": [
+    {
+      "id": "english-133-q1",
+      "prompt": "（自编材料，非真题原文）\n句子：The report, which was revised twice, is ready.\n该句的主干是？",
+      "options": [
+        "The report is ready",
+        "which was revised twice",
+        "The report was revised",
+        "The report, which was revised"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】去掉两个逗号之间的 which was revised twice，剩下 The report is ready，主谓表齐全，这就是主干。which 从句是非限制性定语从句，修饰 The report。\n【错项】「which was revised twice」是从句，属于修饰成分；「The report was revised」把从句的谓语当成了主句谓语，主句谓语是 is；「The report, which was revised」只截取了主语和从句开头，缺少主句谓语和表语。\n【考点】插入的定语从句整体删除后，剩余部分才是主干。\n【复习定位】长难句拆解·对含逗号从句的句子，先用括号括起从句再读剩余部分。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-133-q2",
+      "prompt": "（自编材料，非真题原文）\n句子：The theory, to put it simply, has never been tested.\n句中的插入语是？",
+      "options": [
+        "The theory itself",
+        "to put it simply",
+        "has never been tested",
+        "never been tested"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】to put it simply 用两个逗号与句子其他部分隔开，不充当主谓宾，只表示说话方式，是插入语。去掉后 The theory has never been tested 依然完整。\n【错项】「The theory itself」是主语，去掉后句子缺主语；「has never been tested」是谓语部分，去掉后句子不成立；「never been tested」是谓语的一部分，属于句子核心，不是插入成分。\n【考点】插入语的判定：用逗号、破折号或括号隔开，删除后句子结构与语义仍完整。\n【复习定位】长难句拆解·把每个插入语用括号括起，先读括号外的内容。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-133-q3",
+      "prompt": "（自编材料，非真题原文）\n关于下列句子中的省略，判断正确的有？",
+      "options": [
+        "He tried to solve the problem but couldn't. 中 couldn't 后省略了 solve the problem",
+        "She is taller than I am. 中 am 后省略了 tall",
+        "The results were better than expected. 中 than 后省略了 they were",
+        "The book, as mentioned above, is useful. 中 as mentioned above 是主句谓语"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】couldn't 后省略了与前文相同的 to solve the problem，只保留情态动词。than I am 中 am 后省略了表语 tall，避免重复。than expected 是 than they were expected 的省略，保留过去分词。\n【错项】「as mentioned above 是主句谓语」错在它是 as 引导的非限制性定语从句（省略了 is），修饰整个主句，主句谓语是 is；把从句当谓语会导致一个句子出现两个谓语。\n【考点】省略的前提是省略部分可从上下文完整还原，且不改变句法结构。\n【复习定位】长难句拆解·对每个省略结构补全被省略的成分，再核对句子是否成立。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-133-a1",
+      "prompt": "（自编材料，非真题原文）\nResearchers have long assumed that memory declines steadily with age. This assumption shaped both clinical practice and public expectation: older patients were routinely described as poor historians of their own symptoms, and families were advised to speak for them. Yet a series of studies comparing adults of different ages on tasks that require accumulated knowledge — from vocabulary to the interpretation of social conflict — has produced a different picture. In these studies, performance often rises well into the sixties and seventies, and the decline that does appear is concentrated in the speed of processing new information rather than in stored knowledge. The original assumption, it turns out, described one kind of memory and generalised it to all. The distinction matters for how we design tests of memory.\n文中 This assumption 指的是？",
+      "options": [
+        "老年人不善于描述自身症状的结论",
+        "知识随年龄积累而增长的研究发现",
+        "记忆随年龄增长而衰退的看法",
+        "家庭应当替老人陈述病情的建议"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】This assumption 回指前一句 Researchers have long assumed that memory declines steadily with age 的内容，即「记忆随年龄增长而衰退」这一看法。后文的 Yet 引出与之相反的研究结果，进一步确认指代对象是这一看法。\n【错项】「老年人不善于描述自身症状的结论」是这一假设带来的临床后果，不是假设本身；「知识随年龄积累而增长的研究发现」是后文的新发现，与 This 指向前文相反；「家庭应当替老人陈述病情的建议」同样是由假设派生的做法，不是被指代的内容。\n【考点】This 加名词的指代优先回指前一句的核心命题，而不是前一句中的某个细节。\n【复习定位】长难句拆解·遇到 This、These 加名词时，先概括前一句的主干命题再对照。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-133-a2",
+      "prompt": "（自编材料，非真题原文）\n句子：While important, the report is not conclusive.\nWhile 从句中省略的成分是？",
+      "options": [
+        "仅主语",
+        "仅系动词",
+        "未发生省略",
+        "主语和系动词"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】While important 是让步状语从句的省略形式，完整形式为 While it is important，省略了与主句相同的主语 it 和系动词 is，只保留表语 important。\n【错项】「仅主语」会留下 is important 而无主语，从句不成立；「仅系动词」会留下 it important，缺少谓语；「未发生省略」与 While 后直接跟形容词的事实矛盾，While 作为连词必须引导完整从句或其省略形式。\n【考点】状语从句省略的条件：主语与主句主语一致且谓语含 be 动词，可同时省略主语和 be。\n【复习定位】长难句拆解·把 while、when、if、though 后的省略形式补全为完整从句。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-133-a3",
+      "prompt": "（自编材料，非真题原文）\n句子：The assumption that economic growth will automatically reduce poverty, an idea long taken for granted, has been questioned by evidence from several developing countries.\n最准确的译文是？",
+      "options": [
+        "经济增长会自动减少贫困，这一想法长期被发展中国家当作证据",
+        "「经济增长会自动减少贫困」这一长期被视为理所当然的看法，已受到若干发展中国家证据的质疑",
+        "假定经济增长，就能自动减少发展中国家的贫困，这一证据受到质疑",
+        "经济增长将自动减少贫困的证据，长期质疑若干发展中国家的看法"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】主干是 The assumption has been questioned by evidence。that economic growth will automatically reduce poverty 是同位语从句，说明 assumption 的内容；an idea long taken for granted 是同位语，回指整个 assumption；from several developing countries 修饰 evidence。译文保留了「看法被证据质疑」这一主谓关系，也保留了两个修饰的层次。\n【错项】「这一想法长期被发展中国家当作证据」把 taken for granted（被视为理所当然）误译为「当作证据」，并把 developing countries 错接到想法上；「假定经济增长，就能自动减少发展中国家的贫困」把同位语从句误作条件句，且把 evidence 的修饰语错置；「经济增长将自动减少贫困的证据」把 evidence 与 assumption 的主宾关系颠倒。\n【考点】长句翻译先定主干主谓，再逐层安放同位语与后置定语，不能按英文词序直译。\n【复习定位】长难句拆解·先写主干译文，再把每个修饰成分单独译出并归位。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-133-a4",
+      "prompt": "（自编材料，非真题原文）\nCritics of remote work often argue that it weakens collaboration. Their evidence, however, comes mainly from surveys conducted in 2020, when most employees had never worked from home before. More recent studies, which compare teams that have chosen remote work with those that have not, find little difference in the quality of joint projects. What does differ is the speed at which new employees become integrated, a point the critics rarely mention. Even here the picture is mixed: remote newcomers take longer to learn informal norms, but they also report asking more questions in their first months, because written channels make it easier to admit uncertainty without losing face. None of this settles the argument, but it does suggest that the case against remote work is less secure than its advocates assume.\n关于文中的结构与指代，判断正确的有？",
+      "options": [
+        "Their evidence 指批评者所依据的那批调查证据",
+        "which compare teams 修饰 More recent studies",
+        "a point 指新员工融入速度存在差异这一点",
+        "What does differ 引导一个定语从句"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】Their evidence 回指前一句批评者提出的论据，即 2020 年的调查。which compare teams that have chosen remote work with those that have not 用逗号隔开，修饰 More recent studies。a point 回指前一句所述「新员工融入速度存在差异」这一点。\n【错项】「What does differ 引导一个定语从句」错在 What 引导的是主语从句，作全句主语，does differ 是从句谓语，后面的 is 才是主句系动词；定语从句必须有先行词，而 What 前没有名词。\n【考点】What 引导的主语从句与定语从句的区别：前者本身充当主语，后者必须依附先行词。\n【复习定位】长难句拆解·对句首的 What、Whatever，先判断它是否与后面的谓语共同构成主语。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-133-c1",
+      "prompt": "（自编材料，非真题原文）\n句子：What is often overlooked in discussions of automation is the extent to which the tasks that remain after machines take over depend on judgement rather than on rules.\n该句的主语和系动词是？",
+      "options": [
+        "What is often overlooked in discussions of automation 与 is",
+        "discussions of automation 与 is overlooked",
+        "the tasks that remain after machines take over 与 depend",
+        "the extent to which the tasks depend 与 is"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】主句是 What is often overlooked in discussions of automation is the extent...。What 引导主语从句，整体作主语，is 是系动词，the extent 是表语。to which the tasks depend on judgement rather than on rules 是修饰 extent 的定语从句，其中 the tasks 后又有 that remain after machines take over 修饰。\n【错项】「discussions of automation 与 is overlooked」把介词短语中的名词当主语，且 is overlooked 是从句谓语；「the tasks that remain after machines take over 与 depend」把定语从句内部的主语和谓语当成主句主谓；「the extent to which the tasks depend 与 is」把表语部分与系动词混为一谈，is 之前才是主语。\n【考点】What 从句作主语时，主句的系动词出现在从句结束之后，需先找到从句的谓语。\n【复习定位】长难句拆解·对 What 开头的句子，先找第二个谓语动词，它就是主句谓语。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-133-c2",
+      "prompt": "（自编材料，非真题原文）\nFor years, policymakers have treated public libraries as a luxury that prosperous cities can afford and poorer ones can postpone. The reasoning seems tidy: when budgets tighten, keep what is essential and cut what is not. Yet the libraries that have closed in recent years were rarely the quiet reading rooms of this picture. They were the ones offering job-search help, language classes and warm space in winter. The savings were immediate and easy to report; the costs, spread across families and years, were invisible. It is not surprising, therefore, that the closures have been defended with statistics about borrowing rates, which measure only one of the services a library provides. What is surprising is how rarely the defenders have been asked what those other services were worth.\n作者对关闭公共图书馆的态度是？",
+      "options": [
+        "完全中立，只陈述各方数据",
+        "支持关闭，但主张延长过渡期",
+        "明确反对，认为其社会成本被低估",
+        "认为应视各城市预算状况而定"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】作者先用 The reasoning seems tidy 引出一种看似合理的说法，随即用 Yet 转折，指出被关闭的并非「安静的阅览室」，而是提供就业帮助、语言课程和冬季取暖的场所；结尾用 What is surprising is how rarely the defenders have been asked 反问辩护者。全文立场是反对关闭，认为节省的账面收益可见、社会成本被忽略。\n【错项】「完全中立，只陈述各方数据」与 Yet、surprising 的褒贬色彩不符；「支持关闭，但主张延长过渡期」与作者强调被关闭服务价值的立场相反；「认为应视各城市预算状况而定」是把首句的 tidy reasoning 当成了作者主张，而作者恰恰在质疑这一推理。\n【考点】态度推断要看转折词与评价性词汇：Yet、rarely、surprising 共同指向批评立场。\n【复习定位】长难句拆解·读议论文先标转折词与评价形容词，再概括作者立场。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-133-c3",
+      "prompt": "（自编材料，非真题原文）\n句子：The claim that remote work harms innovation, advanced most forcefully by managers whose own experience predates the tools now in common use, rests on evidence that is thinner than its confidence suggests.\n对该句结构分析正确的是？",
+      "options": [
+        "主干是 remote work harms innovation，that 从句作宾语",
+        "主干是 managers advanced the claim，whose 从句作定语",
+        "主干是 the tools are in common use，now 是插入语",
+        "主干是 The claim rests on evidence，两个 that 从句分别是同位语从句与定语从句"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】主干是 The claim rests on evidence。that remote work harms innovation 说明 claim 的内容，是同位语从句；advanced most forcefully by managers 是过去分词短语，修饰 The claim；whose own experience predates the tools now in common use 修饰 managers；that is thinner than its confidence suggests 修饰 evidence，是定语从句。两个 that 从句一个作同位语、一个作定语，功能不同。\n【错项】「主干是 remote work harms innovation」把同位语从句的内容当成主句；「主干是 managers advanced the claim」把分词短语中的施动者当成主语，advanced 是过去分词不是谓语；「主干是 the tools are in common use」把定语从句中的内容当成主句，now 是副词作状语，不是插入语。\n【考点】同一句中两个 that 可能承担不同功能，需逐个检验 that 是否在从句中充当成分。\n【复习定位】长难句拆解·对含多个 that 的句子，逐个标注「同位语、定语、宾语」，再回到主干。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    }
+  ]
+}
