@@ -1,0 +1,32 @@
+Printing with useUnmergedTree = 'false'
+Node #1 at (l=0.0, t=0.0, r=0.0, b=0.0)px
+Printing with useUnmergedTree = 'false'
+Node #13 at (l=0.0, t=0.0, r=840.0, b=1780.0)px
+ |-Node #14 at (l=0.0, t=0.0, r=840.0, b=1780.0)px
+   [IsDialog]
+    |-Node #15 at (l=0.0, t=0.0, r=840.0, b=1780.0)px
+      PaneTitle = 'Dialog'
+       |-Node #16 at (l=0.0, t=0.0, r=840.0, b=1780.0)px
+         IsContainer = 'true'
+          |-Node #19 at (l=63.0, t=63.0, r=777.0, b=239.0)px
+          | Text = '[audit202-source.pdf · 第 1 页]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node #21 at (l=63.0, t=281.0, r=777.0, b=1528.0)px
+          | IsTraversalGroup = 'true'
+          | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+          | Actions = [ScrollBy, ScrollByOffset]
+          |  |-Node #23 at (l=63.0, t=1254.0, r=777.0, b=1360.0)px
+          |  | Text = '[已 OCR 文字（命中高亮；未识别字以 □ 表示）：]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #24 at (l=63.0, t=1381.0, r=249.0, b=1423.0)px
+          |  | Text = '[audit202-old]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #25 at (l=63.0, t=1444.0, r=777.0, b=1528.0)px
+          |    Text = '[页图只用于核对位置；OCR 可能出错，不把未识别内容当成原文。]'
+          |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node #28 at (l=625.0, t=1602.0, r=777.0, b=1707.0)px
+            Focused = 'false'
+            Role = 'Button'
+            Text = '[关闭]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'

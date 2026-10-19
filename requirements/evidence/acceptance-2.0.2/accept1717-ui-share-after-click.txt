@@ -1,0 +1,456 @@
+Printing with useUnmergedTree = 'false'
+Node #488 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+ |-Node #489 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+   IsContainer = 'true'
+    |-Node #613 at (l=63.0, t=191.0, r=345.0, b=237.0)px
+    | Text = '[学习回顾 / REVIEW]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #614 at (l=63.0, t=258.0, r=560.0, b=349.0)px
+    | Text = '[看见真正的进步。]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #615 at (l=63.0, t=370.0, r=621.0, b=415.0)px
+    | Text = '[把时间、练习与理解，慢慢积累成进步。]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #616 at (l=0.0, t=457.0, r=1080.0, b=583.0)px
+    | IsContainer = 'true'
+    |  |-Node #617 at (l=0.0, t=457.0, r=1059.0, b=583.0)px
+    |    HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+    |    IsTraversalGroup = 'true'
+    |    [SelectableGroup]
+    |    Actions = [ScrollBy, ScrollByOffset]
+    |     |-Node #622 at (l=42.0, t=457.0, r=278.0, b=583.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Tab'
+    |     | Selected = 'false'
+    |     | Text = '[学习报告]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #626 at (l=278.0, t=457.0, r=545.0, b=583.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Tab'
+    |     | Selected = 'true'
+    |     | Text = '[错题与复习]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #630 at (l=545.0, t=457.0, r=781.0, b=583.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Tab'
+    |     | Selected = 'false'
+    |     | Text = '[每日复盘]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #634 at (l=781.0, t=457.0, r=1017.0, b=583.0)px
+    |       Focused = 'false'
+    |       Role = 'Tab'
+    |       Selected = 'false'
+    |       Text = '[考试记录]'
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |       MergeDescendants = 'true'
+    |-Node #694 at (l=0.0, t=583.0, r=1080.0, b=2127.0)px
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@d607d39'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=250.0, maxValue=350.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #696 at (l=63.0, t=396.0, r=716.0, b=441.0)px
+    |  | Text = '[今天新记 2 题。还没到复习日的也会列在这里。]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #697 at (l=63.0, t=441.0, r=1017.0, b=536.0)px
+    |  | Text = '[默认同时显示到期未解决和今天新记的错题。重做前不展开答案。一次重做一道，不把多道错题合成预测分。]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #699 at (l=63.0, t=547.0, r=455.0, b=652.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[重做最早到期的一题]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #702 at (l=476.0, t=547.0, r=998.0, b=652.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[打开错题本 · 拍照/筛选/随机]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #705 at (l=1017.0, t=536.0, r=1017.0, b=843.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[语境生词本]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #708 at (l=1017.0, t=536.0, r=1017.0, b=896.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[搜索全部记录]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #711 at (l=1017.0, t=536.0, r=1017.0, b=896.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[对照易混错题]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #715 at (l=63.0, t=933.0, r=1017.0, b=1059.0)px
+    |  | HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=1004.0, reverseScrolling=false)'
+    |  | IsTraversalGroup = 'true'
+    |  | Actions = [ScrollBy, ScrollByOffset]
+    |  |  |-Node #716 at (l=63.0, t=954.0, r=221.0, b=1038.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[全部]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #720 at (l=237.0, t=954.0, r=431.0, b=1038.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[未解决]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #724 at (l=447.0, t=954.0, r=605.0, b=1038.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'true'
+    |  |  | Text = '[到期]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #728 at (l=621.0, t=954.0, r=852.0, b=1038.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[今天新增]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #732 at (l=868.0, t=954.0, r=1099.0, b=1038.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'true'
+    |  |  | Text = '[全部科目]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #736 at (l=1115.0, t=954.0, r=1309.0, b=1038.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[数学一]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #740 at (l=1325.0, t=954.0, r=1471.0, b=1038.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[408]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #744 at (l=1487.0, t=954.0, r=1637.0, b=1038.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[C++]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #748 at (l=1653.0, t=954.0, r=1847.0, b=1038.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[英语一]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #752 at (l=1863.0, t=954.0, r=2021.0, b=1038.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Checkbox'
+    |  |    Selected = 'false'
+    |  |    Text = '[政治]'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #757 at (l=63.0, t=1096.0, r=828.0, b=1222.0)px
+    |  | HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+    |  | IsTraversalGroup = 'true'
+    |  | Actions = [ScrollBy, ScrollByOffset]
+    |  |  |-Node #758 at (l=63.0, t=1117.0, r=294.0, b=1201.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'true'
+    |  |  | Text = '[全部错因]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #762 at (l=310.0, t=1117.0, r=561.0, b=1201.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[错误类型0]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #766 at (l=577.0, t=1117.0, r=828.0, b=1201.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Checkbox'
+    |  |    Selected = 'false'
+    |  |    Text = '[错误类型1]'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #771 at (l=63.0, t=1259.0, r=1017.0, b=1385.0)px
+    |  | HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+    |  | IsTraversalGroup = 'true'
+    |  | Actions = [ScrollBy, ScrollByOffset]
+    |  |  |-Node #772 at (l=63.0, t=1280.0, r=366.0, b=1364.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Button'
+    |  |    Text = '[保存当前筛选]'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #777 at (l=63.0, t=1422.0, r=1017.0, b=2127.0)px
+    |  | IsContainer = 'true'
+    |  |  |-Node #780 at (l=116.0, t=1475.0, r=494.0, b=1536.0)px
+    |  |  | Text = '[网络体系结构与性能]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #781 at (l=116.0, t=1562.0, r=710.0, b=1625.0)px
+    |  |  | Text = '[错误类型0 · 2026-10-19待重做]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #782 at (l=116.0, t=1651.0, r=576.0, b=1714.0)px
+    |  |  | Text = '[原题：合成网络时延题0]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #783 at (l=116.0, t=1740.0, r=526.0, b=1785.0)px
+    |  |  | Text = '[2026-10-19：选择了 处理时延]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #784 at (l=116.0, t=1811.0, r=612.0, b=1856.0)px
+    |  |  | Text = '[保存重做结果后才显示答案与解析。]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #804 at (l=116.0, t=1882.0, r=964.0, b=1922.0)px
+    |  |  | ContentDescription = '[学习证据，点击查看]'
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Image'
+    |  |  | Actions = [OnClick, RequestFocus]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #785 at (l=116.0, t=1948.0, r=964.0, b=2074.0)px
+    |  |    HorizontalScrollAxisRange = 'ScrollAxisRange(value=568.0, maxValue=790.0, reverseScrolling=false)'
+    |  |    IsTraversalGroup = 'true'
+    |  |    Actions = [ScrollBy, ScrollByOffset]
+    |  |     |-Node #786 at (l=-452.0, t=1959.0, r=-169.0, b=2064.0)px
+    |  |     | Focused = 'false'
+    |  |     | Role = 'Button'
+    |  |     | Text = '[查看原始记录]'
+    |  |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |     | MergeDescendants = 'true'
+    |  |     |-Node #789 at (l=-158.0, t=1959.0, r=125.0, b=2064.0)px
+    |  |     | Focused = 'false'
+    |  |     | Role = 'Button'
+    |  |     | Text = '[记录重新练习]'
+    |  |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |     | MergeDescendants = 'true'
+    |  |     |-Node #792 at (l=136.0, t=1959.0, r=448.0, b=2064.0)px
+    |  |     | Focused = 'false'
+    |  |     | Role = 'Button'
+    |  |     | Text = '[原题/作答/订正]'
+    |  |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |     | MergeDescendants = 'true'
+    |  |     |-Node #795 at (l=459.0, t=1959.0, r=742.0, b=2064.0)px
+    |  |     | Focused = 'false'
+    |  |     | Role = 'Button'
+    |  |     | Text = '[回到基础材料]'
+    |  |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |     | MergeDescendants = 'true'
+    |  |     |-Node #798 at (l=753.0, t=1959.0, r=964.0, b=2064.0)px
+    |  |     | Focused = 'false'
+    |  |     | Role = 'Button'
+    |  |     | Text = '[提问卡片]'
+    |  |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |     | MergeDescendants = 'true'
+    |  |     |-Node #801 at (l=975.0, t=1959.0, r=1186.0, b=2064.0)px
+    |  |       Focused = 'false'
+    |  |       Role = 'Button'
+    |  |       Text = '[掌握依据]'
+    |  |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |       MergeDescendants = 'true'
+    |  |-Node #806 at (l=0.0, t=583.0, r=954.0, b=1288.0)px
+    |    IsContainer = 'true'
+    |     |-Node #809 at (l=0.0, t=583.0, r=378.0, b=644.0)px
+    |     | Text = '[网络体系结构与性能]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #810 at (l=0.0, t=583.0, r=594.0, b=646.0)px
+    |     | Text = '[错误类型1 · 2026-10-19待重做]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #811 at (l=0.0, t=583.0, r=460.0, b=646.0)px
+    |     | Text = '[原题：合成网络时延题1]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #812 at (l=0.0, t=583.0, r=410.0, b=628.0)px
+    |     | Text = '[2026-10-19：选择了 处理时延]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #813 at (l=0.0, t=583.0, r=496.0, b=628.0)px
+    |     | Text = '[保存重做结果后才显示答案与解析。]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #833 at (l=0.0, t=583.0, r=848.0, b=623.0)px
+    |     | ContentDescription = '[学习证据，点击查看]'
+    |     | Focused = 'false'
+    |     | Role = 'Image'
+    |     | Actions = [OnClick, RequestFocus]
+    |     | MergeDescendants = 'true'
+    |     |-Node #814 at (l=0.0, t=583.0, r=848.0, b=709.0)px
+    |       HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=790.0, reverseScrolling=false)'
+    |       IsTraversalGroup = 'true'
+    |       Actions = [ScrollBy, ScrollByOffset]
+    |        |-Node #815 at (l=0.0, t=583.0, r=283.0, b=688.0)px
+    |        | Focused = 'false'
+    |        | Role = 'Button'
+    |        | Text = '[查看原始记录]'
+    |        | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |        | MergeDescendants = 'true'
+    |        |-Node #818 at (l=0.0, t=583.0, r=283.0, b=688.0)px
+    |        | Focused = 'false'
+    |        | Role = 'Button'
+    |        | Text = '[记录重新练习]'
+    |        | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |        | MergeDescendants = 'true'
+    |        |-Node #821 at (l=0.0, t=583.0, r=312.0, b=688.0)px
+    |        | Focused = 'false'
+    |        | Role = 'Button'
+    |        | Text = '[原题/作答/订正]'
+    |        | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |        | MergeDescendants = 'true'
+    |        |-Node #824 at (l=0.0, t=583.0, r=283.0, b=688.0)px
+    |        | Focused = 'false'
+    |        | Role = 'Button'
+    |        | Text = '[回到基础材料]'
+    |        | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |        | MergeDescendants = 'true'
+    |        |-Node #827 at (l=0.0, t=583.0, r=211.0, b=688.0)px
+    |        | Focused = 'false'
+    |        | Role = 'Button'
+    |        | Text = '[提问卡片]'
+    |        | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |        | MergeDescendants = 'true'
+    |        |-Node #830 at (l=0.0, t=583.0, r=211.0, b=688.0)px
+    |          Focused = 'false'
+    |          Role = 'Button'
+    |          Text = '[掌握依据]'
+    |          Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |          MergeDescendants = 'true'
+    |-Node #501 at (l=0.0, t=2127.0, r=1080.0, b=2400.0)px
+      IsContainer = 'true'
+       |-Node #502 at (l=0.0, t=2127.0, r=1080.0, b=2337.0)px
+         [SelectableGroup]
+          |-Node #503 at (l=0.0, t=2127.0, r=255.0, b=2337.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[今日]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #512 at (l=276.0, t=2127.0, r=530.0, b=2337.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[计划]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #521 at (l=551.0, t=2127.0, r=805.0, b=2337.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'true'
+          | Text = '[复盘]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #530 at (l=826.0, t=2127.0, r=1080.0, b=2337.0)px
+            Focused = 'false'
+            Role = 'Tab'
+            Selected = 'false'
+            Text = '[我的]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'
+Printing with useUnmergedTree = 'false'
+Node #834 at (l=0.0, t=0.0, r=840.0, b=2209.0)px
+ |-Node #835 at (l=0.0, t=0.0, r=840.0, b=2209.0)px
+   [IsDialog]
+    |-Node #836 at (l=0.0, t=0.0, r=840.0, b=2209.0)px
+      PaneTitle = 'Dialog'
+       |-Node #837 at (l=0.0, t=0.0, r=840.0, b=2209.0)px
+         IsContainer = 'true'
+          |-Node #840 at (l=63.0, t=63.0, r=731.0, b=154.0)px
+          | Text = '[提问卡片 · 先预览再决定]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node #842 at (l=63.0, t=196.0, r=777.0, b=1831.0)px
+          | IsTraversalGroup = 'true'
+          | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=384.0, reverseScrolling=false)'
+          | Actions = [ScrollBy, ScrollByOffset]
+          |  |-Node #843 at (l=63.0, t=196.0, r=777.0, b=291.0)px
+          |  | Text = '[默认只带这道题的题面、我的作答和疑点；不带任务笔记、其他错题或任何自动消息。可以改。]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #844 at (l=63.0, t=312.0, r=650.0, b=354.0)px
+          |  | Text = '[题图预览（只有你主动分享时才会离开本机）]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #867 at (l=63.0, t=375.0, r=777.0, b=415.0)px
+          |  | ContentDescription = '[学习证据，点击查看]'
+          |  | Focused = 'false'
+          |  | Role = 'Image'
+          |  | Actions = [OnClick, RequestFocus]
+          |  | MergeDescendants = 'true'
+          |  |-Node #845 at (l=63.0, t=436.0, r=777.0, b=1944.0)px
+          |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+          |  | EditableText = '提问卡片
+知识点：网络体系结构与性能
+来源：2026-10-19 低复杂度独立验收任务
+材料：王道《2027年计算机网络考研复习指导》 低复杂度独立验收任务
+
+题目：
+合成网络时延题0
+A. 发送时延
+B. 传播时延
+C. 排队时延
+D. 处理时延
+
+我的作答：
+2026-10-19：处理时延
+
+我的疑点：需要区分发送与传播
+
+我想问：
+（题图在原记录中；是否附上由你决定，不会自动发送。）
+'
+          |  | Focused = 'false'
+          |  | ImeAction = 'Default'
+          |  | InputText = '提问卡片
+知识点：网络体系结构与性能
+来源：2026-10-19 低复杂度独立验收任务
+材料：王道《2027年计算机网络考研复习指导》 低复杂度独立验收任务
+
+题目：
+合成网络时延题0
+A. 发送时延
+B. 传播时延
+C. 排队时延
+D. 处理时延
+
+我的作答：
+2026-10-19：处理时延
+
+我的疑点：需要区分发送与传播
+
+我想问：
+（题图在原记录中；是否附上由你决定，不会自动发送。）
+'
+          |  | IsEditable = 'true'
+          |  | Text = '[预览 / 编辑]'
+          |  | TextSelectionRange = 'TextRange(0, 0)'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #868 at (l=63.0, t=1965.0, r=591.0, b=2007.0)px
+          |  | Text = '[已复制到剪贴板。不会自动发给任何人。]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #869 at (l=63.0, t=2028.0, r=777.0, b=2215.0)px
+          |    Text = '[Failed to find configured root that contains /data/data/cn.yanxu.study/files/evidence/independent1717-26c8e341-aa9c-42fe-b324-01b5b31f49d1.jpg]'
+          |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node #857 at (l=212.0, t=1905.0, r=364.0, b=2010.0)px
+          | Focused = 'false'
+          | Role = 'Button'
+          | Text = '[关闭]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #861 at (l=566.0, t=1905.0, r=777.0, b=2010.0)px
+          | Focused = 'false'
+          | Role = 'Button'
+          | Text = '[复制文字]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #864 at (l=385.0, t=2031.0, r=777.0, b=2136.0)px
+            Focused = 'false'
+            Role = 'Button'
+            Text = '[主动分享题图与文字]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'

@@ -1,0 +1,176 @@
+{
+  "target": "2.0.2 / code45",
+  "releaseSourceCommit": "a1ed56bb4be5014847dfe4ad0144efd68a7e0853",
+  "frozenAuditCommit": "9af5922",
+  "installed": {
+    "sha256": "30db7b4d5b505c144a1608c7777c17549636a5680b826ee511762eb42ed8ca32",
+    "serial": "emulator-5564",
+    "avd": "yanxu-independent1717-delivery",
+    "testApkSha256": "d5b7839357664242a4624c5fbe71e161c74c0fc2bf2bf90e7759d46feddfad84"
+  },
+  "unit": {
+    "tests": 424,
+    "failures": 6,
+    "errors": 0,
+    "skipped": 0,
+    "classes": 60,
+    "failedMethods": [
+      {
+        "class": "cn.yanxu.study.engine.Acceptance202TimetableTest",
+        "method": "countWithTwoWeekdaysCountsOccurrencesInsteadOfWeeks",
+        "message": "java.lang.AssertionError: Four occurrences on Mon/Wed occupy two weeks, not four weeks"
+      },
+      {
+        "class": "cn.yanxu.study.engine.Acceptance202TimetableTest",
+        "method": "utcCalendarIsConvertedOrExplicitlyRejected",
+        "message": "java.lang.AssertionError: UTC must not silently become local 00:30; convert to Asia/Shanghai 08:30 or explicitly reject"
+      },
+      {
+        "class": "cn.yanxu.study.engine.Acceptance202TimetableTest",
+        "method": "crossMidnightCalendarIsNotSilentlyChangedToSameDay",
+        "message": "java.lang.AssertionError: A 25-hour event must not become a 1-hour class"
+      },
+      {
+        "class": "cn.yanxu.study.engine.Acceptance202WireTest",
+        "method": "nullChoiceIsAnExplicitFailureInsteadOfThrowing",
+        "message": "java.lang.AssertionError: Null choices must produce a typed failure"
+      },
+      {
+        "class": "cn.yanxu.study.engine.Acceptance202WireTest",
+        "method": "truncatedCompletionIsNotAcceptedAsSuccessfulOcr",
+        "message": "java.lang.AssertionError: finish_reason=length must not be treated as complete output"
+      },
+      {
+        "class": "cn.yanxu.study.engine.Acceptance202WireTest",
+        "method": "malformedUsageIsAnExplicitFailureInsteadOfThrowing",
+        "message": "java.lang.AssertionError: Malformed server usage must not throw out of the parser"
+      }
+    ]
+  },
+  "deviceSuites": [
+    {
+      "suite": "Acceptance202DeviceTest",
+      "tests": 7,
+      "failures": 5,
+      "failedMethods": [
+        "repeatedOcrShowsTextOfTheSelectedSearchResult(cn.yanxu.study.Acceptance202DeviceTest)",
+        "pdfOriginalSurvivesBackupRestore(cn.yanxu.study.Acceptance202DeviceTest)",
+        "rejectedPdfDoesNotLeavePrivateFile(cn.yanxu.study.Acceptance202DeviceTest)",
+        "importingFortyFirstTextDoesNotEraseEarlierMaterial(cn.yanxu.study.Acceptance202DeviceTest)",
+        "reopenedMaterialSearchOffersImportedPdf(cn.yanxu.study.Acceptance202DeviceTest)"
+      ]
+    },
+    {
+      "suite": "Acceptance202CoreTest",
+      "tests": 3,
+      "failures": 1,
+      "failedMethods": [
+        "aiClassificationSuggestionsRemainAvailableForUserConfirmation(cn.yanxu.study.Acceptance202CoreTest)"
+      ]
+    },
+    {
+      "suite": "Acceptance1717ContractTest",
+      "tests": 17,
+      "failures": 8,
+      "failedMethods": [
+        "C01_quickStepNeverExceedsActualAvailabilityEnd(cn.yanxu.study.Acceptance1717ContractTest)",
+        "C53_faultReportDoesNotExposePrivateTextFromFailureMessage(cn.yanxu.study.Acceptance1717ContractTest)",
+        "C20_oldWrongDoesNotBorrowAnotherBookEditionPage(cn.yanxu.study.Acceptance1717ContractTest)",
+        "C07_finishedDayCountsOnlyTodaysPractice(cn.yanxu.study.Acceptance1717ContractTest)",
+        "F07_sameTaskMultipleWrongRecordsRemainSearchable(cn.yanxu.study.Acceptance1717ContractTest)",
+        "C51_shelfNeverCountsSelfReportAsObjectiveVerification(cn.yanxu.study.Acceptance1717ContractTest)",
+        "C18_paperPracticeCountsAsPracticeButNotObjectiveMastery(cn.yanxu.study.Acceptance1717ContractTest)",
+        "C41_cacheCleanupPreservesUnknownAndActiveRestoreFiles(cn.yanxu.study.Acceptance1717ContractTest)"
+      ]
+    },
+    {
+      "suite": "RepositoryIntegrationTest",
+      "tests": 17,
+      "failures": 4,
+      "failedMethods": [
+        "multiPhotoCompletionWrongReviewAndRestart(cn.yanxu.study.RepositoryIntegrationTest)",
+        "queuedStepUpdatesAndSubmissionKeepAllProgress(cn.yanxu.study.RepositoryIntegrationTest)",
+        "replanAtAfternoonKeepsCompletedWorkAndNeverAddsPastAssignments(cn.yanxu.study.RepositoryIntegrationTest)",
+        "completionNeedsEvidenceOrExplicitReason(cn.yanxu.study.RepositoryIntegrationTest)"
+      ]
+    },
+    {
+      "suite": "PrintPdfDeviceTest",
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "PaperExamDeviceTest",
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "BookEntryDeviceTest",
+      "tests": 2,
+      "failures": 1,
+      "failedMethods": [
+        "savingTheBookmarkAgainDoesNotSkipTheNextSection(cn.yanxu.study.BookEntryDeviceTest)"
+      ]
+    },
+    {
+      "suite": "RecoveryDeviceTest",
+      "tests": 2,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "TaskQuizDeviceTest",
+      "tests": 1,
+      "failures": 1,
+      "failedMethods": [
+        "fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(cn.yanxu.study.TaskQuizDeviceTest)"
+      ]
+    },
+    {
+      "suite": "NavigationTest",
+      "tests": 1,
+      "failures": 1,
+      "failedMethods": [
+        "onboardingTimerNavigationAndTheme(cn.yanxu.study.NavigationTest)"
+      ]
+    },
+    {
+      "suite": "PhoneGuardDeviceTest",
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "Acceptance1717UiTest",
+      "tests": 18,
+      "failures": 4,
+      "failedMethods": [
+        "C40_shareChooserIsExplicitAndCancelKeepsRecords(cn.yanxu.study.Acceptance1717UiTest)",
+        "C09_finishVoicePreferenceActuallyUsesSelectedLibrary(cn.yanxu.study.Acceptance1717UiTest)",
+        "C61_toolUseCannotRemainIndependentQuizEvidence(cn.yanxu.study.Acceptance1717UiTest)",
+        "C19_C49_wrongCompareAndDetailKeepAnswersHidden(cn.yanxu.study.Acceptance1717UiTest)"
+      ]
+    },
+    {
+      "suite": "reboot-seed",
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "reboot-verify",
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": []
+    }
+  ],
+  "deviceTotal": 73,
+  "deviceFailures": 25,
+  "confirmedDefectGroups": 21,
+  "unattributedHistoricalDeviceFailures": 9,
+  "paidAiCalls": 0,
+  "productionSourceModified": false,
+  "appVersionModified": false
+}

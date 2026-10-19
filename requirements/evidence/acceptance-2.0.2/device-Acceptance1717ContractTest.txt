@@ -1,0 +1,209 @@
+cn.yanxu.study.Acceptance1717ContractTest:
+
+Error in C01_quickStepNeverExceedsActualAvailabilityEnd(cn.yanxu.study.Acceptance1717ContractTest):
+
+java.lang.AssertionError: 窗口只剩2分钟，不能因下一节课较远而提供任务
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C01_quickStepNeverExceedsActualAvailabilityEnd(Acceptance1717ContractTest.kt:46)
+
+
+
+Error in C53_faultReportDoesNotExposePrivateTextFromFailureMessage(cn.yanxu.study.Acceptance1717ContractTest):
+
+java.lang.AssertionError: 默认错误摘要也需要脱敏或明确筛除私人内容
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C53_faultReportDoesNotExposePrivateTextFromFailureMessage(Acceptance1717ContractTest.kt:122)
+
+
+
+Error in C20_oldWrongDoesNotBorrowAnotherBookEditionPage(cn.yanxu.study.Acceptance1717ContractTest):
+
+java.lang.AssertionError: 旧题来源不能混入另一书版的当前页码
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C20_oldWrongDoesNotBorrowAnotherBookEditionPage(Acceptance1717ContractTest.kt:84)
+
+
+
+Error in C07_finishedDayCountsOnlyTodaysPractice(cn.yanxu.study.Acceptance1717ContractTest):
+
+java.lang.AssertionError: 收工不能把昨天作答算成今天练习 expected:<1> but was:<2>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C07_finishedDayCountsOnlyTodaysPractice(Acceptance1717ContractTest.kt:41)
+
+..
+
+Error in F07_sameTaskMultipleWrongRecordsRemainSearchable(cn.yanxu.study.Acceptance1717ContractTest):
+
+java.lang.AssertionError: 同任务同错因的两道题不能被搜索去重吞掉 expected:<[one, two]> but was:<[one]>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.F07_sameTaskMultipleWrongRecordsRemainSearchable(Acceptance1717ContractTest.kt:56)
+
+......
+
+Error in C51_shelfNeverCountsSelfReportAsObjectiveVerification(cn.yanxu.study.Acceptance1717ContractTest):
+
+java.lang.AssertionError: 自评练习不能计入客观验证数 expected:<0> but was:<1>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C51_shelfNeverCountsSelfReportAsObjectiveVerification(Acceptance1717ContractTest.kt:74)
+
+.
+
+Error in C18_paperPracticeCountsAsPracticeButNotObjectiveMastery(cn.yanxu.study.Acceptance1717ContractTest):
+
+java.lang.AssertionError: 真实纸书练过记录应可在里程碑看到
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C18_paperPracticeCountsAsPracticeButNotObjectiveMastery(Acceptance1717ContractTest.kt:67)
+
+
+
+Error in C41_cacheCleanupPreservesUnknownAndActiveRestoreFiles(cn.yanxu.study.Acceptance1717ContractTest):
+
+java.lang.AssertionError: 不能删除活跃恢复暂存
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C41_cacheCleanupPreservesUnknownAndActiveRestoreFiles(Acceptance1717ContractTest.kt:110)
+
+
+
+
+
+Time: 0.523
+
+There were 8 failures:
+
+1) C01_quickStepNeverExceedsActualAvailabilityEnd(cn.yanxu.study.Acceptance1717ContractTest)
+
+java.lang.AssertionError: 窗口只剩2分钟，不能因下一节课较远而提供任务
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C01_quickStepNeverExceedsActualAvailabilityEnd(Acceptance1717ContractTest.kt:46)
+
+2) C53_faultReportDoesNotExposePrivateTextFromFailureMessage(cn.yanxu.study.Acceptance1717ContractTest)
+
+java.lang.AssertionError: 默认错误摘要也需要脱敏或明确筛除私人内容
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C53_faultReportDoesNotExposePrivateTextFromFailureMessage(Acceptance1717ContractTest.kt:122)
+
+3) C20_oldWrongDoesNotBorrowAnotherBookEditionPage(cn.yanxu.study.Acceptance1717ContractTest)
+
+java.lang.AssertionError: 旧题来源不能混入另一书版的当前页码
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertFalse(Assert.java:65)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C20_oldWrongDoesNotBorrowAnotherBookEditionPage(Acceptance1717ContractTest.kt:84)
+
+4) C07_finishedDayCountsOnlyTodaysPractice(cn.yanxu.study.Acceptance1717ContractTest)
+
+java.lang.AssertionError: 收工不能把昨天作答算成今天练习 expected:<1> but was:<2>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C07_finishedDayCountsOnlyTodaysPractice(Acceptance1717ContractTest.kt:41)
+
+5) F07_sameTaskMultipleWrongRecordsRemainSearchable(cn.yanxu.study.Acceptance1717ContractTest)
+
+java.lang.AssertionError: 同任务同错因的两道题不能被搜索去重吞掉 expected:<[one, two]> but was:<[one]>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.F07_sameTaskMultipleWrongRecordsRemainSearchable(Acceptance1717ContractTest.kt:56)
+
+6) C51_shelfNeverCountsSelfReportAsObjectiveVerification(cn.yanxu.study.Acceptance1717ContractTest)
+
+java.lang.AssertionError: 自评练习不能计入客观验证数 expected:<0> but was:<1>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C51_shelfNeverCountsSelfReportAsObjectiveVerification(Acceptance1717ContractTest.kt:74)
+
+7) C18_paperPracticeCountsAsPracticeButNotObjectiveMastery(cn.yanxu.study.Acceptance1717ContractTest)
+
+java.lang.AssertionError: 真实纸书练过记录应可在里程碑看到
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C18_paperPracticeCountsAsPracticeButNotObjectiveMastery(Acceptance1717ContractTest.kt:67)
+
+8) C41_cacheCleanupPreservesUnknownAndActiveRestoreFiles(cn.yanxu.study.Acceptance1717ContractTest)
+
+java.lang.AssertionError: 不能删除活跃恢复暂存
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Acceptance1717ContractTest.C41_cacheCleanupPreservesUnknownAndActiveRestoreFiles(Acceptance1717ContractTest.kt:110)
+
+
+
+FAILURES!!!
+
+Tests run: 17,  Failures: 8

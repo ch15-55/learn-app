@@ -1,0 +1,71 @@
+cn.yanxu.study.TaskQuizDeviceTest:
+
+Error in fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(cn.yanxu.study.TaskQuizDeviceTest):
+
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains '张宇《基础30讲·高等数学分册》 · 数列极限 · 小步1' (ignoreCase: false) in scrollable container
+
+Semantics of the node:
+
+Node #54 at (l=0.0, t=128.0, r=1080.0, b=2127.0)px
+
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@2d4a488'
+
+IsTraversalGroup = 'true'
+
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3652.0, maxValue=3652.0, reverseScrolling=false)'
+
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+Has 11 children, 1 sibling
+
+Selector used: (ScrollToIndex is defined)
+
+
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:261)
+
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment$lambda$10$openQuiz(TaskQuizDeviceTest.kt:34)
+
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(TaskQuizDeviceTest.kt:42)
+
+
+
+
+
+Time: 3.661
+
+There was 1 failure:
+
+1) fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(cn.yanxu.study.TaskQuizDeviceTest)
+
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains '张宇《基础30讲·高等数学分册》 · 数列极限 · 小步1' (ignoreCase: false) in scrollable container
+
+Semantics of the node:
+
+Node #54 at (l=0.0, t=128.0, r=1080.0, b=2127.0)px
+
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@2d4a488'
+
+IsTraversalGroup = 'true'
+
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3652.0, maxValue=3652.0, reverseScrolling=false)'
+
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+Has 11 children, 1 sibling
+
+Selector used: (ScrollToIndex is defined)
+
+
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:261)
+
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment$lambda$10$openQuiz(TaskQuizDeviceTest.kt:34)
+
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(TaskQuizDeviceTest.kt:42)
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1

@@ -1,0 +1,69 @@
+> Configure project :app
+WARNING: The option setting 'android.overridePathCheck=true' is experimental.
+The current default is 'false'.
+
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+Acceptance202WireTest > nullChoiceIsAnExplicitFailureInsteadOfThrowing FAILED
+    java.lang.AssertionError at Acceptance202WireTest.kt:18
+
+Acceptance202WireTest > truncatedCompletionIsNotAcceptedAsSuccessfulOcr FAILED
+    java.lang.AssertionError at Acceptance202WireTest.kt:9
+
+Acceptance202WireTest > malformedUsageIsAnExplicitFailureInsteadOfThrowing FAILED
+    java.lang.AssertionError at Acceptance202WireTest.kt:13
+
+Acceptance202TimetableTest > countWithTwoWeekdaysCountsOccurrencesInsteadOfWeeks FAILED
+    java.lang.AssertionError at Acceptance202TimetableTest.kt:28
+
+Acceptance202TimetableTest > utcCalendarIsConvertedOrExplicitlyRejected FAILED
+    java.lang.AssertionError at Acceptance202TimetableTest.kt:23
+
+Acceptance202TimetableTest > crossMidnightCalendarIsNotSilentlyChangedToSameDay FAILED
+    java.lang.AssertionError at Acceptance202TimetableTest.kt:36
+
+424 tests completed, 6 failed
+
+> Task :app:testDebugUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///F:/yanxu-acceptance-202-20261019/source/app/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 15s
+24 actionable tasks: 3 executed, 21 up-to-date

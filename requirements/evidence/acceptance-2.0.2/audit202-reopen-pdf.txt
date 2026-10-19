@@ -1,0 +1,156 @@
+Printing with useUnmergedTree = 'false'
+Node #31 at (l=0.0, t=0.0, r=0.0, b=0.0)px
+Printing with useUnmergedTree = 'false'
+Node #43 at (l=0.0, t=0.0, r=840.0, b=2209.0)px
+ |-Node #44 at (l=0.0, t=0.0, r=840.0, b=2209.0)px
+   [IsDialog]
+    |-Node #45 at (l=0.0, t=0.0, r=840.0, b=2209.0)px
+      PaneTitle = 'Dialog'
+       |-Node #46 at (l=0.0, t=0.0, r=840.0, b=2209.0)px
+         IsContainer = 'true'
+          |-Node #49 at (l=63.0, t=63.0, r=378.0, b=155.0)px
+          | Text = '[资料内查找]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node #51 at (l=63.0, t=197.0, r=777.0, b=1957.0)px
+          | IsTraversalGroup = 'true'
+          | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=238.0, reverseScrolling=false)'
+          | Actions = [ScrollBy, ScrollByOffset]
+          |  |-Node #52 at (l=63.0, t=197.0, r=777.0, b=327.0)px
+          |  | Text = '[只搜索本机已有文字：任务材料、笔记、书签摘录、错题记录和概念卡。照片/扫描页没有文本层时明确标出，不猜命中位置。]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #53 at (l=63.0, t=348.0, r=777.0, b=516.0)px
+          |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+          |  | EditableText = ''
+          |  | Focused = 'false'
+          |  | ImeAction = 'Done'
+          |  | InputText = ''
+          |  | IsEditable = 'true'
+          |  | Text = '[关键词]'
+          |  | TextSelectionRange = 'TextRange(0, 0)'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #63 at (l=63.0, t=537.0, r=391.0, b=590.0)px
+          |  | Text = '[用知识点作关键词：]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #64 at (l=63.0, t=611.0, r=777.0, b=737.0)px
+          |  | HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=1860.0, reverseScrolling=false)'
+          |  | IsTraversalGroup = 'true'
+          |  | Actions = [ScrollBy, ScrollByOffset]
+          |  |  |-Node #65 at (l=63.0, t=632.0, r=475.0, b=716.0)px
+          |  |  | Focused = 'false'
+          |  |  | Role = 'Button'
+          |  |  | Text = '[实数、区间与绝对值]'
+          |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  |  | MergeDescendants = 'true'
+          |  |  |-Node #69 at (l=491.0, t=632.0, r=830.0, b=716.0)px
+          |  |  | Focused = 'false'
+          |  |  | Role = 'Button'
+          |  |  | Text = '[代数与分式运算]'
+          |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  |  | MergeDescendants = 'true'
+          |  |  |-Node #73 at (l=846.0, t=632.0, r=1113.0, b=716.0)px
+          |  |  | Focused = 'false'
+          |  |  | Role = 'Button'
+          |  |  | Text = '[函数与图像]'
+          |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  |  | MergeDescendants = 'true'
+          |  |  |-Node #77 at (l=1129.0, t=632.0, r=1396.0, b=716.0)px
+          |  |  | Focused = 'false'
+          |  |  | Role = 'Button'
+          |  |  | Text = '[指数与对数]'
+          |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  |  | MergeDescendants = 'true'
+          |  |  |-Node #81 at (l=1412.0, t=632.0, r=1824.0, b=716.0)px
+          |  |  | Focused = 'false'
+          |  |  | Role = 'Button'
+          |  |  | Text = '[三角函数与恒等变换]'
+          |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  |  | MergeDescendants = 'true'
+          |  |  |-Node #85 at (l=1840.0, t=632.0, r=2071.0, b=716.0)px
+          |  |  | Focused = 'false'
+          |  |  | Role = 'Button'
+          |  |  | Text = '[数列基础]'
+          |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  |  | MergeDescendants = 'true'
+          |  |  |-Node #89 at (l=2087.0, t=632.0, r=2390.0, b=716.0)px
+          |  |  | Focused = 'false'
+          |  |  | Role = 'Button'
+          |  |  | Text = '[解析几何基础]'
+          |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  |  | MergeDescendants = 'true'
+          |  |  |-Node #93 at (l=2406.0, t=632.0, r=2637.0, b=716.0)px
+          |  |    Focused = 'false'
+          |  |    Role = 'Button'
+          |  |    Text = '[数列极限]'
+          |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  |    MergeDescendants = 'true'
+          |  |-Node #99 at (l=63.0, t=819.0, r=627.0, b=872.0)px
+          |  | Text = '[文字资料（TXT/粘贴，不做 OCR）]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #100 at (l=627.0, t=793.0, r=777.0, b=898.0)px
+          |  | Focused = 'false'
+          |  | Role = 'Button'
+          |  | Text = '[收起]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #108 at (l=63.0, t=929.0, r=777.0, b=1097.0)px
+          |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+          |  | EditableText = ''
+          |  | Focused = 'false'
+          |  | ImeAction = 'Done'
+          |  | InputText = ''
+          |  | IsEditable = 'true'
+          |  | Text = '[资料名称]'
+          |  | TextSelectionRange = 'TextRange(0, 0)'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #118 at (l=63.0, t=1118.0, r=777.0, b=1349.0)px
+          |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+          |  | EditableText = ''
+          |  | Focused = 'false'
+          |  | ImeAction = 'Default'
+          |  | InputText = ''
+          |  | IsEditable = 'true'
+          |  | Text = '[粘贴文字/页码标记（如 [p12] 或 第12页）]'
+          |  | TextSelectionRange = 'TextRange(0, 0)'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #128 at (l=63.0, t=1381.0, r=481.0, b=1486.0)px
+          |  | Focused = 'false'
+          |  | Role = 'Button'
+          |  | Text = '[保存为可搜索文字]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #132 at (l=63.0, t=1541.0, r=777.0, b=1625.0)px
+          |  | Text = '[照片页 OCR：会把这一页图片发送给 DeepSeek，可能产生费用；扫描 PDF 仍需先转成图片。]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #134 at (l=95.0, t=1678.0, r=158.0, b=1741.0)px
+          |  | Focused = 'false'
+          |  | Role = 'Checkbox'
+          |  | ToggleableState = 'Off'
+          |  | Actions = [OnClick, RequestFocus]
+          |  | MergeDescendants = 'true'
+          |  |-Node #135 at (l=189.0, t=1699.0, r=556.0, b=1752.0)px
+          |  | Text = '[我确认发送这一页图片]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #136 at (l=63.0, t=1804.0, r=517.0, b=1909.0)px
+          |  | Role = 'Button'
+          |  | Text = '[选照片并识别这一页]'
+          |  | [Disabled]
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #140 at (l=63.0, t=1964.0, r=777.0, b=2048.0)px
+          |  | Text = '[PDF 资料：导入本机副本后逐页 OCR；未识别页不可搜索。]'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #141 at (l=63.0, t=2080.0, r=340.0, b=2185.0)px
+          |    Focused = 'false'
+          |    Role = 'Button'
+          |    Text = '[导入 PDF]'
+          |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |    MergeDescendants = 'true'
+          |-Node #105 at (l=625.0, t=2031.0, r=777.0, b=2136.0)px
+            Focused = 'false'
+            Role = 'Button'
+            Text = '[关闭]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'

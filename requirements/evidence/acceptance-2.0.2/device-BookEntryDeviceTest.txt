@@ -1,0 +1,575 @@
+cn.yanxu.study.BookEntryDeviceTest:
+
+Error in savingTheBookmarkAgainDoesNotSkipTheNextSection(cn.yanxu.study.BookEntryDeviceTest):
+
+java.lang.AssertionError: Printing with useUnmergedTree = 'false'
+
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+
+ |-Node #2 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+
+   IsContainer = 'true'
+
+    |-Node #126 at (l=43.0, t=139.0, r=148.0, b=244.0)px
+
+    | ContentDescription = '[返回]'
+
+    | Focused = 'false'
+
+    | Role = 'Button'
+
+    | Actions = [OnClick, RequestFocus]
+
+    | MergeDescendants = 'true'
+
+    |-Node #128 at (l=158.0, t=160.0, r=326.0, b=221.0)px
+
+    | Text = '[学习任务]'
+
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |-Node #129 at (l=0.0, t=254.0, r=1080.0, b=1264.0)px
+
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@39781f'
+
+    | IsTraversalGroup = 'true'
+
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=2878.0, maxValue=2978.0, reverseScrolling=false)'
+
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+    |  |-Node #493 at (l=63.0, t=-561.0, r=1017.0, b=2452.0)px
+
+    |    IsContainer = 'true'
+
+    |     |-Node #496 at (l=116.0, t=-508.0, r=458.0, b=-447.0)px
+
+    |     | Text = '[这25分钟只做这些]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #497 at (l=116.0, t=-421.0, r=884.0, b=-360.0)px
+
+    |     | Text = '[王道《2027年计算机网络考研复习指导》]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #498 at (l=116.0, t=-334.0, r=964.0, b=-208.0)px
+
+    |     | Text = '[第1章 计算机网络概述 → 网络体系结构与性能]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #499 at (l=116.0, t=-182.0, r=964.0, b=259.0)px
+
+    |     | Text = '[2026年12月初试适用版（2027考研） · 1.1 计算机网络概述 · 讲解p1–8，习题p9起。只完成下面指定的小段，不要求一次读完所列页码。打开「第1章 计算机网络概述」的「网络体系结构与性能」相关小节，只读「分层」的本小节讲解与例题；需要时打开下方已内置的课程讲解。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #500 at (l=116.0, t=285.0, r=964.0, b=600.0)px
+
+    |     | Text = '[1.1 计算机网络概述 · 讲解p1–8，习题p9起 的配套练习：本章课后习题·选择题，找本小节对应题，从第1题起只做3 道；不额外加整套题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #502 at (l=116.0, t=637.0, r=964.0, b=742.0)px
+
+    |     | ContentDescription = '[收起我的书签 · 接着读的位置]'
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[我的书签 · 接着读的位置]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #520 at (l=116.0, t=763.0, r=399.0, b=868.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[校准已学起点]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #523 at (l=116.0, t=904.0, r=964.0, b=999.0)px
+
+    |     | Text = '[当前小节：1.2 体系结构与参考模型 · 讲解p15–21，习题p22起。只有勾选「本小节已完成」并保存，才会进入下一节。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #524 at (l=116.0, t=1025.0, r=891.0, b=1070.0)px
+
+    |     | Text = '[上一小节的位置已归档，不会写成当前小节的确认进度。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #525 at (l=116.0, t=1096.0, r=964.0, b=1264.0)px
+
+    |     | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |     | EditableText = '1.2 p30'
+
+    |     | Focused = 'true'
+
+    |     | ImeAction = 'Done'
+
+    |     | InputText = '1.2 p30'
+
+    |     | IsEditable = 'true'
+
+    |     | Text = '[接着读的位置：章节 / 页码 / 段句]'
+
+    |     | TextSelectionRange = 'TextRange(7, 7)'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, MagnifierPositionInRoot, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #535 at (l=116.0, t=1290.0, r=964.0, b=1458.0)px
+
+    |     | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |     | EditableText = ''
+
+    |     | Focused = 'false'
+
+    |     | ImeAction = 'Done'
+
+    |     | InputText = ''
+
+    |     | IsEditable = 'true'
+
+    |     | Text = '[下次从第几题开始]'
+
+    |     | TextSelectionRange = 'TextRange(0, 0)'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #545 at (l=116.0, t=1484.0, r=964.0, b=1547.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Checkbox'
+
+    |     | Text = '[本小节内容和对应练习已完成]'
+
+    |     | ToggleableState = 'Off'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #549 at (l=116.0, t=1584.0, r=964.0, b=1689.0)px
+
+    |     | ContentDescription = '[展开书名、版本和英语材料]'
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[书名、版本和英语材料]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #553 at (l=116.0, t=1736.0, r=327.0, b=1841.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[保存书签]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #506 at (l=116.0, t=1909.0, r=472.0, b=2014.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[公式速查（辅助）]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #509 at (l=116.0, t=2050.0, r=862.0, b=2095.0)px
+
+    |     | Text = '[本地补充：1.3 协议三要素与分层封装 · PDF第17–22页]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #510 at (l=116.0, t=2132.0, r=580.0, b=2237.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[打开你提供的讲解与例题]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #514 at (l=116.0, t=2284.0, r=964.0, b=2389.0)px
+
+    |       ContentDescription = '[展开为什么现在学习]'
+
+    |       Focused = 'false'
+
+    |       Role = 'Button'
+
+    |       Text = '[为什么现在学习]'
+
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |       MergeDescendants = 'true'
+
+    |-Node #130 at (l=0.0, t=1264.0, r=1080.0, b=1454.0)px
+
+      IsContainer = 'true'
+
+       |-Node #132 at (l=42.0, t=1307.0, r=524.0, b=1412.0)px
+
+       | Focused = 'false'
+
+       | Role = 'Button'
+
+       | Text = '[查看本次记录]'
+
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+       | MergeDescendants = 'true'
+
+       |-Node #454 at (l=556.0, t=1307.0, r=1038.0, b=1412.0)px
+
+         Focused = 'false'
+
+         Role = 'Button'
+
+         Text = '[保存补充笔记]'
+
+         Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+         MergeDescendants = 'true'
+
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:93)
+
+	... 52 trimmed
+
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:92)
+
+	... 53 more
+
+.
+
+
+
+Time: 33.029
+
+There was 1 failure:
+
+1) savingTheBookmarkAgainDoesNotSkipTheNextSection(cn.yanxu.study.BookEntryDeviceTest)
+
+java.lang.AssertionError: Printing with useUnmergedTree = 'false'
+
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+
+ |-Node #2 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+
+   IsContainer = 'true'
+
+    |-Node #126 at (l=43.0, t=139.0, r=148.0, b=244.0)px
+
+    | ContentDescription = '[返回]'
+
+    | Focused = 'false'
+
+    | Role = 'Button'
+
+    | Actions = [OnClick, RequestFocus]
+
+    | MergeDescendants = 'true'
+
+    |-Node #128 at (l=158.0, t=160.0, r=326.0, b=221.0)px
+
+    | Text = '[学习任务]'
+
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |-Node #129 at (l=0.0, t=254.0, r=1080.0, b=1264.0)px
+
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@39781f'
+
+    | IsTraversalGroup = 'true'
+
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=2878.0, maxValue=2978.0, reverseScrolling=false)'
+
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+    |  |-Node #493 at (l=63.0, t=-561.0, r=1017.0, b=2452.0)px
+
+    |    IsContainer = 'true'
+
+    |     |-Node #496 at (l=116.0, t=-508.0, r=458.0, b=-447.0)px
+
+    |     | Text = '[这25分钟只做这些]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #497 at (l=116.0, t=-421.0, r=884.0, b=-360.0)px
+
+    |     | Text = '[王道《2027年计算机网络考研复习指导》]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #498 at (l=116.0, t=-334.0, r=964.0, b=-208.0)px
+
+    |     | Text = '[第1章 计算机网络概述 → 网络体系结构与性能]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #499 at (l=116.0, t=-182.0, r=964.0, b=259.0)px
+
+    |     | Text = '[2026年12月初试适用版（2027考研） · 1.1 计算机网络概述 · 讲解p1–8，习题p9起。只完成下面指定的小段，不要求一次读完所列页码。打开「第1章 计算机网络概述」的「网络体系结构与性能」相关小节，只读「分层」的本小节讲解与例题；需要时打开下方已内置的课程讲解。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #500 at (l=116.0, t=285.0, r=964.0, b=600.0)px
+
+    |     | Text = '[1.1 计算机网络概述 · 讲解p1–8，习题p9起 的配套练习：本章课后习题·选择题，找本小节对应题，从第1题起只做3 道；不额外加整套题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #502 at (l=116.0, t=637.0, r=964.0, b=742.0)px
+
+    |     | ContentDescription = '[收起我的书签 · 接着读的位置]'
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[我的书签 · 接着读的位置]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #520 at (l=116.0, t=763.0, r=399.0, b=868.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[校准已学起点]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #523 at (l=116.0, t=904.0, r=964.0, b=999.0)px
+
+    |     | Text = '[当前小节：1.2 体系结构与参考模型 · 讲解p15–21，习题p22起。只有勾选「本小节已完成」并保存，才会进入下一节。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #524 at (l=116.0, t=1025.0, r=891.0, b=1070.0)px
+
+    |     | Text = '[上一小节的位置已归档，不会写成当前小节的确认进度。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #525 at (l=116.0, t=1096.0, r=964.0, b=1264.0)px
+
+    |     | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |     | EditableText = '1.2 p30'
+
+    |     | Focused = 'true'
+
+    |     | ImeAction = 'Done'
+
+    |     | InputText = '1.2 p30'
+
+    |     | IsEditable = 'true'
+
+    |     | Text = '[接着读的位置：章节 / 页码 / 段句]'
+
+    |     | TextSelectionRange = 'TextRange(7, 7)'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, MagnifierPositionInRoot, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #535 at (l=116.0, t=1290.0, r=964.0, b=1458.0)px
+
+    |     | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |     | EditableText = ''
+
+    |     | Focused = 'false'
+
+    |     | ImeAction = 'Done'
+
+    |     | InputText = ''
+
+    |     | IsEditable = 'true'
+
+    |     | Text = '[下次从第几题开始]'
+
+    |     | TextSelectionRange = 'TextRange(0, 0)'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #545 at (l=116.0, t=1484.0, r=964.0, b=1547.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Checkbox'
+
+    |     | Text = '[本小节内容和对应练习已完成]'
+
+    |     | ToggleableState = 'Off'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #549 at (l=116.0, t=1584.0, r=964.0, b=1689.0)px
+
+    |     | ContentDescription = '[展开书名、版本和英语材料]'
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[书名、版本和英语材料]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #553 at (l=116.0, t=1736.0, r=327.0, b=1841.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[保存书签]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #506 at (l=116.0, t=1909.0, r=472.0, b=2014.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[公式速查（辅助）]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #509 at (l=116.0, t=2050.0, r=862.0, b=2095.0)px
+
+    |     | Text = '[本地补充：1.3 协议三要素与分层封装 · PDF第17–22页]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #510 at (l=116.0, t=2132.0, r=580.0, b=2237.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[打开你提供的讲解与例题]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #514 at (l=116.0, t=2284.0, r=964.0, b=2389.0)px
+
+    |       ContentDescription = '[展开为什么现在学习]'
+
+    |       Focused = 'false'
+
+    |       Role = 'Button'
+
+    |       Text = '[为什么现在学习]'
+
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |       MergeDescendants = 'true'
+
+    |-Node #130 at (l=0.0, t=1264.0, r=1080.0, b=1454.0)px
+
+      IsContainer = 'true'
+
+       |-Node #132 at (l=42.0, t=1307.0, r=524.0, b=1412.0)px
+
+       | Focused = 'false'
+
+       | Role = 'Button'
+
+       | Text = '[查看本次记录]'
+
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+       | MergeDescendants = 'true'
+
+       |-Node #454 at (l=556.0, t=1307.0, r=1038.0, b=1412.0)px
+
+         Focused = 'false'
+
+         Role = 'Button'
+
+         Text = '[保存补充笔记]'
+
+         Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+         MergeDescendants = 'true'
+
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:93)
+
+	... 52 trimmed
+
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:92)
+
+	... 53 more
+
+
+
+FAILURES!!!
+
+Tests run: 2,  Failures: 1
