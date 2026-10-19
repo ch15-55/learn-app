@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:english-vocabulary#keep#2027-W14",
+  "assessmentId": "assess-h6-2027-04-06-english-vocab-keep-w14-v1",
+  "nodeId": "english-129",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本任务为词汇学习线二轮巩固（周保持）的第22份同节点稿，按角度档位分工取「适用条件与前提」档：只测多义词义项由主语/宾语类别及句中线索等条件选定，不复考此前稿已用的词与句（素材全新：run/hold/serve/miss/book/charge）。",
+  "scope": {
+    "fingerprint": "365297283a4b",
+    "scopeVersion": "v1",
+    "taskDate": "2027-04-06",
+    "taskMinutes": 30,
+    "taskKind": "二轮巩固",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析",
+    "volume": "英语一",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "英语一 → 词汇（二轮巩固 · 周保持）",
+    "section": "本周回看词汇学习线已学范围；复看薄弱点和已有错题",
+    "exercisesScope": "复看薄弱点和已有错题；没有新错题就不编造错题",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "能依据主语类别（人/物/场所）排除多义词不适用的义项" },
+    { "id": "G2", "text": "能依据宾语类别选定多义词在当前句中的义项" },
+    { "id": "G3", "text": "能用句中结果、时间等其余线索交叉验证义项" },
+    { "id": "G4", "text": "能按二轮巩固要求复看薄弱点与已有错题，不编造错题、不升级三轮" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-04-06-english-vocab-keep-w14-q1",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.7
+    },
+    {
+      "id": "h6-2027-04-06-english-vocab-keep-w14-q2",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.7
+    },
+    {
+      "id": "h6-2027-04-06-english-vocab-keep-w14-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.7
+    },
+    {
+      "id": "h6-2027-04-06-english-vocab-keep-w14-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G2", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.7
+    },
+    {
+      "id": "h6-2027-04-06-english-vocab-keep-w14-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.7
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；词表 E（run/hold/serve/miss/book/charge 六条语境句）为自编，非用户当日真题文章与个人词表",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核搭配条件：q1 核对 run＋店铺宾语→「经营」，并核对「奔跑」「运转」「竞选」各自所需的主语/宾语条件在本句不成立；q2 核对场所主语＋人数宾语→hold「容纳」；q3 核对餐饮场所主语＋饭菜宾语→serve「供应」；q4 核对交通工具宾语＋迟到结果→miss「错过」；q5 逐项对照「主语条件→宾语条件→线索验证」三步法，确认凭第一义项硬套会被词表第5条 book（动词「预订」）证伪。五题共用词表 E，全部义项经词典常用义核对，无生僻义。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项下标覆盖 0/1/2/3 四个位置；五题全部落在当日「二轮巩固 · 词汇」范围内",
+    "unverifiedFacts": [
+      "黄皮书具体页码与真题文章未核实，manifest 留空",
+      "本周实际已学词目与已有错题以用户复习记录为准，本稿按巩固任务通用方法设计，不指定具体错题"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

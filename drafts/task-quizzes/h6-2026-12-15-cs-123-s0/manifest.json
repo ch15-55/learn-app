@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-123#0",
+  "assessmentId": "assess-h6-2026-12-15-cs-123-s0-v1",
+  "nodeId": "cs-123",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「距离向量」的本小节讲解与例题（范围 4.3 IPv6），题稿只测距离向量算法要素、更新规则、坏消息传得慢与节点标注的 IPv6 地址长度易错点，不测链路状态（小步2内容）。",
+  "scope": {
+    "fingerprint": "14bdf9b66aec",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-15",
+    "taskMinutes": 36,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "计算机网络",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第4章 网络层 → 路由协议与IPv6（4.3 IPv6）",
+    "section": "「4.3 IPv6」中「距离向量」的本小节讲解与例题",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做5道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "说清距离向量算法的要素：只与直接邻居周期性交换整个路由表" },
+    { "id": "G2", "text": "记住 RIP 以跳数为度量，会按「邻居通告距离+1、取最小」更新距离向量" },
+    { "id": "G3", "text": "知道距离向量的固有缺陷：坏消息传得慢，可能计数到无穷" },
+    { "id": "G4", "text": "记住 IPv6 地址长度为 128 位，能识别 64 位等常见误判" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-15-cs-123-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-15-cs-123-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-15-cs-123-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-15-cs-123-s0-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-15-cs-123-s0-q5",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    }
+  ],
+  "totalEstimatedMinutes": 4.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第4章 网络层 → 4.3 IPv6 中「距离向量」的本小节讲解与例题）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算：q1 复核距离向量三要素（邻居、整个路由表、周期性），确认三个干扰项分别对应「面向全网」「链路状态做法」「被动查询」三种误读；q3 用 Python fractions.Fraction 复算更新：通告 5 + 1 跳 = 6，6 < 原距离 7，更新为 6，并复核三个干扰项来源（不加 1 得 5、在旧值上加得 8、两值相加得 12）；q4 复核坏消息传得慢与计数到无穷的因果方向；q5 复核 128 位 = 8 组 × 16 位的换算。数值结论：5+1=6（Fraction 精确），其余为概念判定。",
+    "result": "5 题答案与解析复核一致；四选项互异；全部单选，与答案数一致；五题全部落在当日「距离向量」小节与节点标注的 IPv6 地址长度易错点范围内",
+    "unverifiedFacts": [
+      "王道指南具体页码（讲解p181–184、习题p184起）与课后习题题号未逐题核实，manifest 留空",
+      "「距离向量」小节在纸书中的准确段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cpp-078#r2",
+  "assessmentId": "assess-h6-2026-12-25-cpp-078-r2-v1",
+  "nodeId": "cpp-078",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划二轮预写稿；按角度档位第 2 份只测适用条件与前提：基例可达性（n<0 破坏前提）、递推方向、终止两要素、递归适用问题特征；素材与同节点 s0 稿全部不同。",
+  "scope": {
+    "fingerprint": "c7852a487b2a",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-25",
+    "taskMinutes": 15,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "volume": "C++ 基础与独立编程",
+    "editionNote": "cppreference 中文文档在线版本与自选入门教材组合，对应主题以当日 customSource 为准",
+    "chapter": "C++ 基础与独立编程 → 递归与调用栈",
+    "section": "「递归与调用栈」的适用条件和易混点（二轮回看）",
+    "exercisesScope": "今天只做：沿「递归与调用栈」做配套强化或综合练习",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "明确递归终止两要素：有基例且每步递推朝基例推进" },
+    { "id": "G2", "text": "识别前提被破坏的行为：基例不可达（如 sum(-1)）时调用链不停、栈耗尽" },
+    { "id": "G3", "text": "掌握递归适用的问题特征：可分解为更小同类子问题且有明确出口" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-25-cpp-078-r2-q1",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-25-cpp-078-r2-q2",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-25-cpp-078-r2-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-25-cpp-078-r2-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-25-cpp-078-r2-q5",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 3.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource（二轮回看「递归与调用栈」适用条件和易混点，示例前提 n>=0）与节点目标自编；q1 代码（f(n-2) 隔层递推）已用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案（输出 16 6）；q2 按「行为走向」设问，不伪造具体输出或报错文本；未引用教材原文，不冒充原题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "q1 代码用 g++ -std=c++17 -Wall -Wextra 实编译运行，实际输出 16 6，并人工复算 f(7)=7+5+3+1=16、f(4)=4+2=6，同时复算三个干扰项来源（10=误按 f(n-1) 展开、12=漏 3+1、4=漏中间层 2）；q2 按参数走向 −1→−2→…远离基例 0 判定调用链不终止，属行为走向判断，未伪造输出值；q3、q4、q5 逐项按终止两要素与适用条件判定",
+    "result": "q1 实测输出 16 6 与人工复算一致；q2 判定为「前提破坏、调用链不终止」而非具体返回值，符合「不伪造确定输出」规范；四选项互异，单选 4 题、多选 1 题与答案数一致；五题全部落在递归的适用条件与易混点上",
+    "unverifiedFacts": [
+      "自选入门教材的具体章节页码未核实，manifest 留空",
+      "cppreference 中文文档为在线文档，无固定页码",
+      "q2「栈耗尽」在不同环境的具体表现不唯一，题干按行为走向设问，未伪造具体报错文本"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

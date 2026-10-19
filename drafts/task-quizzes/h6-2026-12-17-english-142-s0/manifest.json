@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:english-142#0",
+  "assessmentId": "assess-h6-2026-12-17-english-142-s0-v1",
+  "nodeId": "english-142",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步为「图画作文与论证」基础轮小步1，题稿只测描述、寓意、论证与行动建议四部分的功能与边界，不测应用文写作（english-141）与真题限时训练（english-143）。",
+  "scope": {
+    "fingerprint": "115757951df1",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-17",
+    "taskMinutes": 45,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）",
+    "volume": "英语一",
+    "editionNote": "封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "英语一 → 图画作文与论证",
+    "section": "「图画作文与论证」小节：描述、寓意、论证与行动建议",
+    "exercisesScope": "本篇阅读/题型练习按书签推进（真题年份与题号未核实，不编题号）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "描述段客观交代可见要素，不虚构图中没有的关键人物" },
+    { "id": "G2", "text": "寓意由画面细节自然引出，有据可依" },
+    { "id": "G3", "text": "论证段以理由和例证支撑寓意，不脱靶" },
+    { "id": "G4", "text": "结尾段回扣寓意并给出切实可行的行动建议" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-17-english-142-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-17-english-142-s0-q2",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-17-english-142-s0-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-17-english-142-s0-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-17-english-142-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 5.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（英语一 → 图画作文与论证：描述、寓意、论证与行动建议）与节点目标自编；sharedText 为自编图片描述并已标注非真题原图，未引用任何纸书原文，不冒充真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题复核：q1 核对描述段功能边界，对照节点核对点「图画描述应先准确交代可见要素」；q2 核对细节→象征义的提炼路径与三种误用；q3 核对论证段理由—例证—寓意的对应关系；q4 核对结尾段回扣寓意＋可行建议的功能；q5 逐项判定，确认错误项「描述段可虚构情节」与可见要素要求矛盾。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「图画作文与论证」小节范围内",
+    "unverifiedFacts": [
+      "黄皮书中图画作文对应的具体真题年份与题号未核实，manifest 留空",
+      "「图画作文与论证」小节在纸书中的准确段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

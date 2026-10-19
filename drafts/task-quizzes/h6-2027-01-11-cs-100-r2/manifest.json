@@ -1,0 +1,115 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-100#r2",
+  "assessmentId": "assess-h6-2027-01-11-cs-100-r2-v1",
+  "nodeId": "cs-100",
+  "revision": 1,
+  "revisionNote": "首版：二轮综合稿；本稿按「场景应用与容量计算」角度命题，只取存储层次三条变化方向、地址线定容量、芯片字位扩展、SRAM/DRAM 选型、四条结论辨析，数值与情境全部新编，不重复小步1/2/3 的局部性定义与地址线单一换算题面。",
+  "scope": {
+    "fingerprint": "afd6a64e1d44",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-11",
+    "taskMinutes": 60,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机组成原理考研复习指导》",
+    "volume": "计算机组成原理",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第3章 存储系统 → 存储层次与主存",
+    "section": "「存储层次与主存」的适用条件与易混点：层次变化方向、地址与容量、芯片扩展、SRAM/DRAM 选型",
+    "exercisesScope": "沿「存储层次与主存」做配套强化或综合练习，5题小测",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "记住存储层次自上而下速度递减、容量递增、位价递减" },
+    { "id": "G2", "text": "会由地址线根数与编址单位算出最大可寻址容量" },
+    { "id": "G3", "text": "会按字扩展与位扩展两个维度计算所需芯片片数" },
+    { "id": "G4", "text": "能根据速度与成本要求为 Cache、主存选择 SRAM 或 DRAM" },
+    { "id": "G5", "text": "能综合辨析层次方向、局部性依据、编址容量与刷新特性" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-11-cs-100-r2-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-11-cs-100-r2-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-11-cs-100-r2-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-11-cs-100-r2-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-11-cs-100-r2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G5", "G1", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第3章 存储系统 → 存储层次与主存，回看适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核并用 Python 复算：q1 按层次顺序核对速度、容量、位价三条方向；q2 算 2²⁴ 字节 = 16MB，并核对 2²³、2²⁵ 与「24 直接当 MB」三个错源；q3 算 (4M÷1M)×(16÷8)=4×2=8 片，并核对只算一边得 2 或 4、重复相乘得 16 的错源；q4 按 Cache 的速度要求与主存的成本要求匹配 SRAM/DRAM；q5 逐条核对 SRAM/DRAM 分工、局部性依据、地址线定容量三项正确，确认「DRAM 不刷新适合做 Cache」与刷新特性矛盾。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项位置覆盖 1、2、3 三个下标；五题全部落在「存储层次与主存」二轮复看范围内",
+    "unverifiedFacts": [
+      "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
+      "芯片扩展的地址分配细节以用户所购版本教材画法为准，题稿只考片数计算"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-103#1",
+  "assessmentId": "assess-h6-2026-12-07-cs-103-s1-v1",
+  "nodeId": "cs-103",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 4.2 寻址方式中「操作数位置」的本小节讲解与例题，题稿只测操作数位置、取操作数访存次数、基址/变址分工与有效地址相加，不测扩展操作码编码设计。",
+  "scope": {
+    "fingerprint": "0a04254b6053",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-07",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机组成原理考研复习指导》",
+    "volume": "计算机组成原理",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第4章 指令系统 → 4.2 寻址方式",
+    "section": "「操作数位置」的本小节讲解与例题",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "判断立即、直接、间接、寄存器、寄存器间接寻址中操作数所在位置" },
+    { "id": "G2", "text": "按操作数位置推算取操作数所需的主存访问次数（0/1/2 次）" },
+    { "id": "G3", "text": "分清基址寻址与变址寻址的适用前提：谁在循环中变化" },
+    { "id": "G4", "text": "会计算基址加变址寻址的有效地址，核对三项相加不漏项" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-07-cs-103-s1-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-07-cs-103-s1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-07-cs-103-s1-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-07-cs-103-s1-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-07-cs-103-s1-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第4章 指令系统 → 4.2 寻址方式 → 「操作数位置」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python）：q2 一次间接 = 读地址 + 按地址取数 = 2 次，两次间接为 3 次，用于核对干扰项 3 的来源；q4 十六进制相加 0x2000+0x0030+0x0010=0x2040，并分别验算漏加形式地址得 0x2030、漏加变址得 0x2010、只取基址得 0x2000，三个干扰项各有单一漏项来源；q1、q3、q5 按操作数位置与基址/变址语义逐项判定。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；q4 三项相加精确等于 2040H，三个干扰项分别对应三种漏项；五题均在「操作数位置」小节范围",
+    "unverifiedFacts": [
+      "王道指南 4.2 节页码与课后习题题号未核实，manifest 留空",
+      "「操作数位置」小节在纸书中的段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "taskId": "h6:english-reading#keep#2027-W16",
+  "assessmentId": "assess-h6-2027-04-24-english-reading-keep-w16-v1",
+  "nodeId": "english-130",
+  "questions": [
+    {
+      "id": "h6-2027-04-24-english-reading-keep-w16-q1",
+      "prompt": "阅读中遇到句1，想快速抓住句意，最有效的第一步是：",
+      "options": [
+        "先逐个查清 dropped 等词的详细词义，再决定主干",
+        "先数清全句共有多少个单词和短语再读句意",
+        "先找谓语 dropped，再定主语与宾语，修饰成分靠后",
+        "先把句末的 on the floor 精确翻译出来再说"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "场景应用：读句子的效率路径是「先抓主干」——谓语 dropped 是锚点，主语 waiter（young 是定语）与宾语 tray 定位后，「年轻服务员掉了托盘」的核心意思已经成立，on the floor 只补「掉在哪」。「先查 dropped 的详细词义，再决定主干」这一项错：主干结构比单个词义优先，逐词查询会拖慢整体理解；「先数清全句共有多少个单词和短语」这一项错：词数与成分结构无关，不产生句意；「先把 on the floor 精确翻译出来再说」这一项错：on the floor 是状语，属于外围信息，先处理修饰层会让主干迟迟立不起来。当前知识起作用的一步：把「先找谓语→定主宾」当作阅读抓句意的固定动作。复习定位：句子主干与基本成分 · 复看找主干步骤，用句1 按「谓语→主语→宾语→外围」顺序走一遍。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-24-english-reading-keep-w16-text-1",
+        "sharedText": "句1: The young waiter dropped the tray on the floor.\n句2: Everyone in the office calls their boss Mr. Lee.\n句3: The bus stops at the corner every hour.\n句4: The professor gave the new student a reading list.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-24-english-reading-keep-w16-q2",
+      "prompt": "场景：读完句2，想知道「Mr. Lee 和 their boss 是什么关系」，成分判断是：",
+      "options": [
+        "Mr. Lee 是宾语补足语，补充说明 their boss 被称呼的身份",
+        "Mr. Lee 是直接宾语，与 their boss 并列同作 calls 的宾语",
+        "Mr. Lee 是定语，限定 their boss 的范围",
+        "Mr. Lee 是时间状语，与 in the office 并列"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "场景应用：句2 里 calls（称呼）属于「把某人称作什么」的动词，their boss 是宾语，Mr. Lee 补充说明「老板被叫作李先生」这一身份，是宾语补足语；可用被动检验：Their boss is called Mr. Lee 成立。「Mr. Lee 是直接宾语，与 their boss 并列同作 calls 的宾语」这一项错：并列宾语应是两个被作用的对象，而 Mr. Lee 是赋予 boss 的称呼，与双宾语的「给谁/给什么」不同；「Mr. Lee 是定语，限定 their boss 的范围」这一项错：定语须紧邻名词起限定作用，Mr. Lee 在宾语之后补身份；「Mr. Lee 是时间状语，与 in the office 并列」这一项错：它是一个称呼名词，与时间毫无关系。当前知识起作用的一步：称呼类动词后的名词按宾补理解，用被动句验证。复习定位：句子主干与基本成分 · 复看宾语补足语，用句2 做「改为被动」检验。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-24-english-reading-keep-w16-text-1",
+        "sharedText": "句1: The young waiter dropped the tray on the floor.\n句2: Everyone in the office calls their boss Mr. Lee.\n句3: The bus stops at the corner every hour.\n句4: The professor gave the new student a reading list.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-24-english-reading-keep-w16-q3",
+      "prompt": "场景：查班车时刻读到句3，判断 the corner 与 every hour 的成分：",
+      "options": [
+        "the corner 是 stops 的宾语，every hour 是宾语补足语",
+        "at the corner 是地点状语，every hour 是时间状语，本句是主谓结构",
+        "at the corner 是定语，修饰 bus；every hour 是定语，修饰 corner",
+        "every hour 是宾语，stops 的承受对象"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "场景应用：句3 里 stop（停靠）是不及物动词，不带宾语——回答「停在哪」的 at the corner 是地点状语，回答「多久一班」的 every hour 是时间状语，主干只有 The bus stops，班次间隔这个核心信息其实就在状语里。「the corner 是 stops 的宾语」这一项错：宾语不带介词，stop 在此不及物，the corner 由介词 at 引出，是状语内部成分；「at the corner 是定语，修饰 bus」这一项错：它回答的是「停在哪」而不是「哪辆车」，与主语名词没有限定关系；「every hour 是宾语」这一项错：every hour 回答「多久一次」，是典型时间状语，不承受动作。当前知识起作用的一步：判断动词及物性，决定信息成分是宾语还是状语。复习定位：句子主干与基本成分 · 复看「不及物动词+状语」，用句3 区分两类外围成分。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-24-english-reading-keep-w16-text-1",
+        "sharedText": "句1: The young waiter dropped the tray on the floor.\n句2: Everyone in the office calls their boss Mr. Lee.\n句3: The bus stops at the corner every hour.\n句4: The professor gave the new student a reading list.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-24-english-reading-keep-w16-q4",
+      "prompt": "场景：借阅场景读到句4，想知道「给谁、给什么」，成分判断是：",
+      "options": [
+        "the student 是直接宾语，two novels 是间接宾语",
+        "the student 是宾语补足语，说明 two novels 的读者身份",
+        "the student 是间接宾语（借给谁），two novels 是直接宾语（借什么）",
+        "two novels 是定语，修饰 the student"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "场景应用：句4 里 lent（借出）带双宾语，问「借给谁」得 the student（间接宾语），问「借什么」得 two novels（直接宾语）；改写为 lent two novels to the student 句意不变，可验证。「the student 是直接宾语，two novels 是间接宾语」这一项错：直接宾语是动作的直接承受者（书被借出），间接宾语才是接受者，两项对调了；「the student 是宾语补足语，说明 two novels 的读者身份」这一项错：the student 不说明 novels 的状态，且能改写为 to 短语，是间接宾语的特征；「two novels 是定语，修饰 the student」这一项错：two novels 与 the student 无修饰关系，二者是并列的两个宾语。当前知识起作用的一步：借出类动词按双宾语处理，用 to 改写验证。复习定位：句子主干与基本成分 · 复看双宾结构，把句4 改写为 to 短语并重标成分。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-24-english-reading-keep-w16-text-1",
+        "sharedText": "句1: The young waiter dropped the tray on the floor.\n句2: Everyone in the office calls their boss Mr. Lee.\n句3: The bus stops at the corner every hour.\n句4: The professor gave the new student a reading list.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-24-english-reading-keep-w16-q5",
+      "prompt": "用这组句子自查「场景找成分」，下列判断正确的有：",
+      "options": [
+        "句1 的主干是 The waiter dropped the tray，young 与 on the floor 都可剥离",
+        "句2 的主干是 Everyone calls their boss Mr. Lee，宾补是句意的必要部分",
+        "句4 改写为 lent two novels to the student 后句意不变，可佐证双宾结构",
+        "句3 的 every hour 必须进主干，因为时间信息最重要"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "正确项「句1 的主干是 The waiter dropped the tray」：young 修饰 waiter、on the floor 修饰 dropped，都可剥离且剩余部分通顺；正确项「句2 的主干是 Everyone calls their boss Mr. Lee」：calls 的结构里宾补是必要成分，去掉 Mr. Lee 句子不成立；正确项「句4 改写为 lent two novels to the student 后句意不变」：这正是间接宾语的检验标志，佐证双宾结构。「句3 的 every hour 必须进主干，因为时间信息最重要」这一项错：信息重要性不改变成分性质，every hour 是时间状语，主干只有 The bus stops。当前知识起作用的一步：场景里觉得「重要」的信息未必属于主干，成分归属由结构决定。复习定位：句子主干与基本成分 · 复看「主干与信息重要性」的区分，把句3 的主干与状语分栏写出。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-24-english-reading-keep-w16-text-1",
+        "sharedText": "句1: The young waiter dropped the tray on the floor.\n句2: Everyone in the office calls their boss Mr. Lee.\n句3: The bus stops at the corner every hour.\n句4: The professor gave the new student a reading list.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    }
+  ]
+}

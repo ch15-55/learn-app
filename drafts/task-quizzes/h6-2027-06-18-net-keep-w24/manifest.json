@@ -1,0 +1,113 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:net#keep#2027-W24",
+  "assessmentId": "assess-h6-2027-06-18-net-keep-w24-v1",
+  "nodeId": "cs-118",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 11 份角度（循环回第 1 档：定义与要素，素材全新）编写：考传播时延定义句、两个速率的单位、解封装剥离要素、带宽时延积描述对象，问法与素材不与 cs-118-1、W17 及其他既有稿重复。",
+  "scope": {
+    "fingerprint": "d18ce90aead9",
+    "scopeVersion": "v1",
+    "taskDate": "2027-06-18",
+    "taskMinutes": 30,
+    "taskKind": "二轮巩固",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "计算机网络",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第1章 计算机网络概述 → 网络体系结构与性能",
+    "section": "回看本学习线已学范围（以本节点：时延定义句、单位对照、解封装要素、带宽时延积含义为主）",
+    "exercisesScope": "复看薄弱点和已有错题；没有新错题就不编造错题，不升级三轮",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "把「比特从一端传到另一端」的定义准确对应到传播时延" },
+    { "id": "G2", "text": "区分传播速率（m/s）与带宽（b/s）的单位" },
+    { "id": "G3", "text": "说出解封装「对应层剥离、数据上交」的要素" },
+    { "id": "G4", "text": "完整说出带宽时延积描述的对象（单向传播周期内的管道比特总量）" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-06-18-net-keep-w24-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-06-18-net-keep-w24-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-06-18-net-keep-w24-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-06-18-net-keep-w24-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-06-18-net-keep-w24-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点性能指标与封装的定义与要素；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核定义与要素：q1 复核传播时延定义句「比特从链路一端传到另一端所需时间」，确认三个干扰项分别对应「发送端推比特」「节点查表」「缓存等待」的误归；q2 复核 m/s 与 b/s 的单位对应关系；q3 复核解封装「对应层剥对应首部」要素，排除「一次性剥」「随机剥」「不剥」三种误读；q4 复核带宽时延积的量纲（bit）与时间窗（单向传播周期）两点；q5 逐项判定，错误项「时延指发送时延」与带宽时延积公式矛盾。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；全部落在当日已学范围的定义与要素上",
+    "unverifiedFacts": [
+      "王道指南具体页码未核实，manifest 留空"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "taskId": "h6:english-vocabulary#keep#2027-W21",
+  "assessmentId": "assess-h6-2027-05-24-english-vocab-keep-w21-v1",
+  "nodeId": "english-129",
+  "questions": [
+    {
+      "id": "h6-2027-05-24-english-vocab-keep-w21-q1",
+      "prompt": "词表 I 中，unusual 由 un- 加 usual 构成。前缀 un- 在这个词中表示什么含义？",
+      "options": [
+        "表示「再次、重新」",
+        "表示「非常、格外」",
+        "表示「向下、取消」",
+        "表示否定，即「不……的」"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "证据句（词表第1条）：\"It is unusual to see snow here in April.\" 四月在这里见到雪，句子说的正是「不常见」这件事：unusual 由否定前缀 un- 加 usual（平常的）构成，意为「不寻常的」。「表示『再次、重新』」这一项错：表「再次」的是 re-（如 rewrite、rebuild），un- 加在动词上时也不是「再次做」；「表示『非常、格外』」这一项错：un- 不作程度强化用，「格外平常」在语义上自相矛盾，与句子「少见」的语境冲突；「表示『向下、取消』」这一项错：un- 加在动词上偶有「相反动作」义（如 undo），但本词是形容词 unusual，取的是标准否定义。节点提示里 unhappy 的 un- 同样是否定前缀，与此一致。当前知识起作用的一步：拆出前缀 un- 并确认它是「否定」要素，再与 usual 合成整词义。复习定位：词汇摸底与词根 · 词根词缀（un- 否定，对照节点易误判提示：unhappy 的 un- 表示否定）。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-24-english-vocab-keep-w21-text-1",
+        "sharedText": "1. unusual — It is unusual to see snow here in April.\n2. transport — Trains transport coal from the mines to the coast.\n3. import — The country imports most of its oil from abroad.\n4. invisible — The writing is invisible in daylight but appears under blue light.\n5. supporter — The team thanked its supporters after the final match.\n6. hopeful — We are hopeful that the repair will be finished today.",
+        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-05-24-english-vocab-keep-w21-q2",
+      "prompt": "词表 I 中，transport 在 \"Trains transport coal from the mines to the coast.\" 一句中的构成和意思是？",
+      "options": [
+        "trans- 表「转变」，意为「把煤变成别的形状」",
+        "port 是词根「门」，意为「城门口的市场」",
+        "trans- 表「越过」，port 表「携带」，意为「运输」",
+        "名词，意为「运输工具」，在句中作主语"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "证据句（词表第2条）：\"Trains transport coal from the mines to the coast.\" 拆解：trans- 表「越过、从一端到另一端」，port 来自拉丁词根表「携带」，两者合成「从一地搬到另一地」，即「运输」——火车把煤从矿井运到海边，正是「越过一段距离携带货物」。「trans- 表『转变』」这一项错：句中煤只是被搬运，位置从矿井到海边，没有发生形态变化；「port 是词根『门』」这一项错：port 作独立单词时才表「港口」（词源上与「门」相关），但在 transport 里充当的是「携带」词根，取「门」义解不出句义；「名词，意为『运输工具』」这一项错：句中 transport 前有复数主语 Trains，它处在谓语位置带宾语 coal，是动词用法。当前知识起作用的一步：词根义（携带）加前缀义（越过）合成整词义，再回句验证动词身份。复习定位：词汇摸底与词根 · 词根词缀（trans- 越过＋port 携带→transport 运输）。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-24-english-vocab-keep-w21-text-1",
+        "sharedText": "1. unusual — It is unusual to see snow here in April.\n2. transport — Trains transport coal from the mines to the coast.\n3. import — The country imports most of its oil from abroad.\n4. invisible — The writing is invisible in daylight but appears under blue light.\n5. supporter — The team thanked its supporters after the final match.\n6. hopeful — We are hopeful that the repair will be finished today.",
+        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-05-24-english-vocab-keep-w21-q3",
+      "prompt": "词表 I 中，import 在 \"The country imports most of its oil from abroad.\" 一句中的构成和意思是？",
+      "options": [
+        "出口，把石油卖到国外去",
+        "搬运，把石油沿路倒运",
+        "重要的，意为「重要的石油」",
+        "进口，从国外买进石油"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "证据句（词表第3条）：\"The country imports most of its oil from abroad.\" 拆解：im-（in- 的变体）表「向内」，port 表「携带」——向内运进来，即「进口」；句中 from abroad（从国外）指明方向是买进来，整句意为这个国家大部分石油靠进口。「出口，把石油卖到国外去」这一项错：出口是 export，前缀 ex- 表「向外」，方向正好相反；「搬运，把石油沿路倒运」这一项错：它丢掉了 im-「向内、来自国外」的方向要素，与 from abroad 脱节；「重要的，意为『重要的石油』」这一项错：import 作名词另有「重要性」义（importance 同族），但句中它处于谓语位置带宾语 oil，是动词「进口」。当前知识起作用的一步：前缀方向（in- 向内 / ex- 向外）决定进口还是出口，这是 port 词族的核心区分要素。复习定位：词汇摸底与词根 · 词根词缀（im- 向内＋port 携带→import 进口，对照 export 出口）。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-24-english-vocab-keep-w21-text-1",
+        "sharedText": "1. unusual — It is unusual to see snow here in April.\n2. transport — Trains transport coal from the mines to the coast.\n3. import — The country imports most of its oil from abroad.\n4. invisible — The writing is invisible in daylight but appears under blue light.\n5. supporter — The team thanked its supporters after the final match.\n6. hopeful — We are hopeful that the repair will be finished today.",
+        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-05-24-english-vocab-keep-w21-q4",
+      "prompt": "词表 I 中，invisible 在 \"The writing is invisible in daylight but appears under blue light.\" 一句中的构成和意思是？",
+      "options": [
+        "in- 表否定，意为「看不见的」",
+        "in- 表「向内」，意为「向内看的」",
+        "in- 表「进入」，意为「收进眼底的」",
+        "-ible 表「能够」，意为「可以看见的」"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "证据句（词表第4条）：\"The writing is invisible in daylight but appears under blue light.\" 句子说字迹白天看不见、蓝光下才显现：invisible 由否定前缀 in- 加 visible（可见的）构成，意为「看不见的」。「in- 表『向内』」这一项错：向内看解不出「看不见」，与后半句 appears（显现）的对比矛盾；「in- 表『进入』」这一项错：同上，方向义与句子「日光下不显现」的事实相反；「-ible 表『能够』，意为『可以看见的』」这一项错：若取「可以看见」，句子变成「白天可以看见但蓝光下才显现」，逻辑自相矛盾——可见性恰恰被 in- 否定了。当前知识起作用的一步：in- 的否定要素与 but 的转折线索互相验证，确定「看不见」这一定义。复习定位：词汇摸底与词根 · 词根词缀（in- 否定＋visible→invisible，对照节点 unhappy 提示的否定前缀规律）。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-24-english-vocab-keep-w21-text-1",
+        "sharedText": "1. unusual — It is unusual to see snow here in April.\n2. transport — Trains transport coal from the mines to the coast.\n3. import — The country imports most of its oil from abroad.\n4. invisible — The writing is invisible in daylight but appears under blue light.\n5. supporter — The team thanked its supporters after the final match.\n6. hopeful — We are hopeful that the repair will be finished today.",
+        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-05-24-english-vocab-keep-w21-q5",
+      "prompt": "用词根词缀拆解词义时，下列说法正确的有？",
+      "options": [
+        "supporter 由 support 加 -er 构成，-er 表「做某事的人」，指支持球队的人",
+        "hopeful 由 hope 加 -ful 构成，-ful 表「充满……的」，意为「抱有希望的」",
+        "词根 port 表「携带」，加不同前缀能造出 transport、import、export 一族词",
+        "-ful 与 -less 含义相同，都表「充满……的」，可以互相替换"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "正确项 0：第5条 \"The team thanked its supporters after the final match.\" 中 supporters 是球队感谢的对象——支持球队的人，support（支持）加 -er（做某事的人），构成要素与句义一致。正确项 1：第6条 \"We are hopeful that the repair will be finished today.\" 中 hopeful 在 is 后作表语，hope（希望）加 -ful（充满……的），意为「抱有希望的」。正确项 2：port 词根是本词族的共同要素——transport（越过＋携带＝运输）、import（向内＋携带＝进口）、export（向外＋携带＝出口），同根不同缀构成一族词。错误项 3：-ful 与 -less 恰好相反——-ful 表「充满」（hopeful 抱有希望的），-less 表「没有」（hopeless 没有希望的），互换会把词义整个颠倒。当前知识起作用的一步：词根提供核心义、前缀定方向、后缀定词性，三要素合起来才完成拆解。复习定位：词汇摸底与词根 · 词根词缀（port 词族与 -er/-ful/-less 后缀对照）。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-24-english-vocab-keep-w21-text-1",
+        "sharedText": "1. unusual — It is unusual to see snow here in April.\n2. transport — Trains transport coal from the mines to the coast.\n3. import — The country imports most of its oil from abroad.\n4. invisible — The writing is invisible in daylight but appears under blue light.\n5. supporter — The team thanked its supporters after the final match.\n6. hopeful — We are hopeful that the repair will be finished today.",
+        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
+      }
+    }
+  ]
+}

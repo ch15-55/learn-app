@@ -1,0 +1,113 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:net#keep#2027-W22",
+  "assessmentId": "assess-h6-2027-06-06-net-keep-w22-v1",
+  "nodeId": "cs-118",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 9 份角度（第 4 档：数值/过程追踪，素材全新）编写：五题全部为小数值计算与逐层/逐段追踪，数值（500B/2Mb/s、300km、100B 封装、1Mb/s×250ms、800B×2 段）与既有稿（含 W13 的 2000B/1500km/300B/2Mb/s×25ms/1250B×3 段）全部不同。",
+  "scope": {
+    "fingerprint": "dd363ecac7c0",
+    "scopeVersion": "v1",
+    "taskDate": "2027-06-06",
+    "taskMinutes": 30,
+    "taskKind": "二轮巩固",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "计算机网络",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第1章 计算机网络概述 → 网络体系结构与性能",
+    "section": "回看本学习线已学范围（以本节点：时延计算、封装长度累加、带宽时延积、存储转发累加的数值追踪为主）",
+    "exercisesScope": "复看薄弱点和已有错题；没有新错题就不编造错题，不升级三轮",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "用发送时延公式（数据长度×8 ÷ 发送速率）追踪计算" },
+    { "id": "G2", "text": "用传播时延公式（信道长度 ÷ 传播速率）追踪计算" },
+    { "id": "G3", "text": "按封装顺序逐层累加首尾，追踪帧长度" },
+    { "id": "G4", "text": "计算带宽时延积并折算字节；按存储转发段数累加总发送时延" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-06-06-net-keep-w22-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-06-06-net-keep-w22-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-06-06-net-keep-w22-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-06-06-net-keep-w22-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-06-06-net-keep-w22-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点性能指标与封装的数值追踪；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "Python + fractions.Fraction 逐题独立复算：q1 发送时延 = 500×8 ÷ 2×10⁶ = 2 ms，干扰项对应「漏乘 8 得 0.25 ms」「按 1 Mb/s 得 4 ms」「按 0.25 Mb/s 得 16 ms」；q2 传播时延 = 3×10⁵ ÷ 2×10⁸ = 1.5 ms，干扰项对应「按 2×10⁷ 得 15 ms」「按 150 km 得 0.75 ms」「按 2×10⁹ 得 0.15 ms」；q3 封装累加 100+20+20+8+4 = 152 B，干扰项 148（漏尾部 4）、132（漏网络层首部 20）、140（只算到网络层输出）；q4 带宽时延积 = 1×10⁶ × 0.25 = 250000 bit = 31250 B，干扰项对应「漏除 8 得 250000 B」「时延按 25 ms 得 3125 B」「带宽按 10 Mb/s 得 312500 B」；q5 单段 800×8 ÷ 1.6×10⁷ = 0.4 ms，存储转发两段 0.8 ms，干扰项对应「只算一段得 0.4」「漏乘 8 得 0.1」「按 8 Mb/s 得 1.6」。",
+    "result": "5题答案与解析复核一致：2 ms、1.5 ms、152 B、31250 B、0.8 ms 全部复算通过；四选项互异；单选5题",
+    "unverifiedFacts": [
+      "王道指南具体页码未核实，manifest 留空"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

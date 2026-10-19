@@ -1,0 +1,84 @@
+{
+  "taskId": "h6:english-132#r2",
+  "assessmentId": "assess-h6-2027-01-17-english-132-r2-v1",
+  "nodeId": "english-132",
+  "questions": [
+    {
+      "id": "h6-2027-01-17-english-132-r2-q1",
+      "prompt": "I believe (that) she is honest. 中 that 可以省略；The fact that she succeeded surprised us. 中 that 不可省略。能否省略的判断前提是：",
+      "options": [
+        "从句谓语是动词原形时，that 必须保留",
+        "主句有 believe 时从句必须省去 that",
+        "that 在从句中不充当成分且引导宾语从句时才可省",
+        "同位语从句的 that 在口语中也能自由省略"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "I believe (that) she is honest. 里 that 引导宾语从句且在从句中不充当任何成分，省去不影响理解；The fact that she succeeded surprised us. 里 that 引导的是 fact 的同位语从句，同位语从句的 that 不能省——前提是「不充当成分＋宾语从句」两个条件同时满足才可省。「从句谓语是动词原形时必须保留」不对：省略与谓语形式无关，从句谓语是原形的情况（如虚拟语气）另当别论，本例不涉及；「主句有 believe 时必须省去」不对：believe 后保留 that 完全正确，只是口语常省；「同位语从句的 that 在口语中也能自由省略」不对：同位语从句的 that 是标志性连接词，省去会让 fact 与从句失去连接。当前知识的作用点：that 省略的前提是功能性的，不是语气或语体问题。复习定位：从句与并列结构 · 回看适用条件（that 的省略），把两类 that 从句各写一句并标注能否省略。",
+      "materials": null
+    },
+    {
+      "id": "h6-2027-01-17-english-132-r2-q2",
+      "prompt": "While I was cooking, the phone rang. 一句中，用 while 而不用 when 引导从句，符合的前提是：",
+      "options": [
+        "the phone rang 是瞬间动作，只能配 while",
+        "while 比 when 更口语化、更常用",
+        "when 不能引导含进行时的句子",
+        "cook 是延续动作，while 强调两动作同时"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "cooking 是可延续的动作，while 强调「在……进行期间」，与延续性动作搭配正是 while 的适用前提；从句用过去进行时 was cooking，主句 the phone rang 是插入的短暂动作。「the phone rang 是瞬间动作，只能配 while」不对：瞬间动作恰恰常配 when，如 The phone rang when I left.；「while 比 when 更口语化」不对：二者选择依据是动作延续性而非语体；「when 不能引导含进行时的句子」不对：when 引导进行时从句完全成立，如 When I was cooking, he came in. 当前知识的作用点：when 与 while 的分界在从句动作是否延续，先看动词性质再选连词。复习定位：从句与并列结构 · 回看适用条件（when 与 while），把两个延续动作、一个短暂动作排成时间线。",
+      "materials": null
+    },
+    {
+      "id": "h6-2027-01-17-english-132-r2-q3",
+      "prompt": "It depends on whether the tickets are available. 一句中，从句用 whether 不用 if 引导，依据的前提是：",
+      "options": [
+        "介词后面的宾语从句只能用 whether 引导",
+        "if 不能引导陈述语气的宾语从句",
+        "whether 语气委婉，适合 depends 的语境",
+        "从句谓语是 are，if 无法与之搭配"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "whether 从句在句中作介词 on 的宾语，而 if 不用于介词之后——「介词后的宾语从句用 whether」是硬性前提；同理，不定式前、or not 直接连用时也须用 whether。「if 不能引导陈述语气的宾语从句」不对：I wonder if he will come. 中 if 引导的宾语从句完全成立；「whether 语气委婉，适合 depends 的语境」不对：选 whether 是句法位置决定的，不是语气考虑；「从句谓语是 are，if 无法搭配」不对：if 后接任何谓语形式都正常，问题不在动词。当前知识的作用点：if 与 whether 的取舍看从句的句法位置。复习定位：从句与并列结构 · 回看适用条件（if 与 whether），列出 whether 强制的三个位置并各造一句。",
+      "materials": null
+    },
+    {
+      "id": "h6-2027-01-17-english-132-r2-q4",
+      "prompt": "Everything that can be done has been done. 一句中，定语从句用 that 而不用 which 引导，依据的前提是：",
+      "options": [
+        "从句是被动语态，只接受 that 引导",
+        "which 不能引导限制性定语从句",
+        "先行词为不定代词 everything，惯用 that",
+        "that 比 which 更正式、更庄重"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "先行词是不定代词 everything 时，关系词习惯用 that 不用 which，这是定语从句关系词选择的前提之一；同类先行词还有 all、nothing、anything 等。「从句是被动语态，只接受 that」不对：can be done 用被动与关系词选择无关，被动定语从句同样可用 which；「which 不能引导限制性定语从句」不对：the book which I borrowed 中 which 引导限制性定语从句完全正常；「that 比 which 更正式」不对：语体不是选择依据，先行词性质才是。当前知识的作用点：that 与 which 的取舍看先行词，不定代词先行词是强制用 that 的典型前提。复习定位：从句与并列结构 · 回看适用条件（that 与 which），默写三类须用 that 的先行词并各配一例。",
+      "materials": null
+    },
+    {
+      "id": "h6-2027-01-17-english-132-r2-q5",
+      "prompt": "关于从句连接词选择的适用条件，下列表述正确的有：",
+      "options": [
+        "介词后接宾语从句时，用 whether 不用 if",
+        "while 引导的从句，谓语宜为延续性动作",
+        "that 引导宾语从句且不充当成分时可以省略",
+        "任何定语从句中 that 与 which 都可以互换"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "「介词后接宾语从句时，用 whether 不用 if」正确：It depends on whether... 即此前提。「while 引导的从句，谓语宜为延续性动作」正确：while 强调进行期间，与延续动作搭配。「that 引导宾语从句且不充当成分时可以省略」正确：I believe (that) she is honest. 即可省；同位语从句不在可省之列。「任何定语从句中 that 与 which 都可以互换」不对：先行词为不定代词时须用 that，非限制性定语从句只能用 which，互换有前提限制。当前知识的作用点：连接词取舍的每条前提都对应明确的句法位置或动词性质，不是语感问题。复习定位：从句与并列结构 · 回看适用条件与易混点，把四条前提整理成一张「位置—连词」对照表。",
+      "materials": null
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "taskId": "h6:english-reading#keep#2027-W23",
+  "assessmentId": "assess-h6-2027-06-08-english-reading-keep-w23-v1",
+  "nodeId": "english-130",
+  "questions": [
+    {
+      "id": "h6-2027-06-08-english-reading-keep-w23-q1",
+      "prompt": "对句1 做成分追踪，确定谓语后判断 jumped 的类型：",
+      "options": [
+        "jumped 是及物动词，介词短语 onto the table 作它的宾语",
+        "jumped 是系动词，the table 充当它的表语",
+        "jumped 是情态动词，须补全后才能作谓语",
+        "jumped 是不及物动词，onto the table 与 suddenly 都是状语，本句是主谓结构"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "追踪句1：jump（跳）是不及物动词，动作不直接作用于对象——onto the table 由介词引出、回答「跳到哪」，是地点状语；suddenly 回答「怎么跳」，是方式状语；主干是主谓结构 The cat jumped（black 剥离）。「jumped 是及物动词，onto the table 作它的宾语」这一项错：宾语不带介词，jump 在此不及物；「jumped 是系动词，the table 充当它的表语」这一项错：jump 是行为动词，onto the table 也不是说明主语状态的表语；「jumped 是情态动词」这一项错：情态动词是 can、must 一类，jump 是实义动词。当前知识起作用的一步：谓语类型决定主干形态，追踪到谓语后立即归类。复习定位：句子主干与基本成分 · 复看「谓语归类→主干形态」，用句1 走一遍归类。",
+      "materials": {
+        "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
+        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-06-08-english-reading-keep-w23-q2",
+      "prompt": "追踪句2 \"My mother made me a birthday cake.\" 中 made 的结构：me 与 a birthday cake 各是：",
+      "options": [
+        "me 是间接宾语（做给谁），a birthday cake 是直接宾语（做什么）",
+        "me 是直接宾语，a birthday cake 是间接宾语",
+        "me 是宾语补足语，说明 cake 的用途",
+        "me 是定语，修饰 a birthday cake"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "追踪句2：made（制作）带双宾语，问「做给谁」得 me（间接宾语），问「做什么」得 a birthday cake（直接宾语）；改写为 made a birthday cake for me 句意不变，可验证双宾结构。「me 是直接宾语，a birthday cake 是间接宾语」这一项把两问的结果对调了；「me 是宾语补足语，说明 cake 的用途」这一项错：me 不说明蛋糕的身份或状态，且能改写为 for 短语，是间接宾语的特征；「me 是定语，修饰 a birthday cake」这一项错：me 不限定蛋糕的范围，与蛋糕之间是「接受者」关系。当前知识起作用的一步：双宾追踪按「给谁→给什么」两问定位，用 for/to 改写验证。复习定位：句子主干与基本成分 · 复看双宾结构，把句2 改写为 for 短语并重标成分。",
+      "materials": {
+        "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
+        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-06-08-english-reading-keep-w23-q3",
+      "prompt": "追踪句3 \"The jury found the suspect guilty.\" 的结构，正确链条是：",
+      "options": [
+        "guilty 是定语，直接限定 the suspect 本身，主干只有主谓宾三部分",
+        "guilty 是修饰 found 的方式状语，不与名词发生关系",
+        "found 先带宾语 the suspect，guilty 补充说明宾语的状态，是宾语补足语",
+        "the suspect 是宾语补足语，guilty 才是真正的宾语"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "追踪句3：found（认定）先带宾语 the suspect，guilty 补充「嫌疑人被认定有罪」这一状态，构成「动词+宾语+宾补」结构，主干为 The jury found the suspect guilty；被动检验成立：The suspect was found guilty。「guilty 是定语，直接限定 the suspect 本身」这一项错：guilty 在宾语之后补状态，不是前置定语，且它表达的是认定结果而非固有属性；「guilty 是修饰 found 的方式状语」这一项错：它说的是嫌疑人的状态，不是「认定」的方式；「the suspect 是宾语补足语，guilty 才是真正的宾语」这一项把角色对调：被认定的是 the suspect（宾语），guilty 是形容词不能作宾语。当前知识起作用的一步：宾补追踪用「被动句还原」确认补语归属。复习定位：句子主干与基本成分 · 复看宾补的被动检验，用句3 走一遍完整链条。",
+      "materials": {
+        "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
+        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-06-08-english-reading-keep-w23-q4",
+      "prompt": "追踪句4 \"The manager of the store apologized to the customer.\" 中 of the store 与 to the customer 的成分归属：",
+      "options": [
+        "of the store 作状语使用，to the customer 作定语使用",
+        "两者都是定语，分别修饰 manager 与 customer 两个名词",
+        "of the store 是宾语，to the customer 是宾语补足语",
+        "of the store 是修饰 the manager 的定语；to the customer 是状语"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "追踪句4：apologized（道歉）是不及物动词，主干是主谓结构；of the store 紧跟 the manager、限定「哪家店的经理」，是后置定语；to the customer 回答「向谁道歉」，是修饰谓语的状语。「of the store 是状语，to the customer 是定语」这一项把两者判反了；「两者都是定语，分别修饰 manager 与 customer」这一项错：to the customer 与名词无限定关系，回答的是谓语的问题；「of the store 是宾语，to the customer 是宾补」这一项错：apologize 不及物、不带宾语，也不构成补足语关系。当前知识起作用的一步：追踪介词短语时先问「限定名词还是修饰动词」，再定成分。复习定位：句子主干与基本成分 · 复看「介词短语归属判定」，把句4 的两个介词短语按「限定/修饰」分类。",
+      "materials": {
+        "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
+        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-06-08-english-reading-keep-w23-q5",
+      "prompt": "四句成分追踪结束后，下列结论判断正确的有：",
+      "options": [
+        "句1 的主干是 The cat jumped",
+        "句2 改写为 made a birthday cake for me 后句意不变，可佐证 me 是间接宾语",
+        "句4 的谓语是 apologized，主语核心是 the manager",
+        "句3 的主干是 The jury found guilty"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "正确项「句1 的主干是 The cat jumped」：black 是定语，onto the table 与 suddenly 是状语，都可剥；正确项「改写为 made a birthday cake for me 后句意不变」：for 改写正是间接宾语的检验标志；正确项「句4 的谓语是 apologized，主语核心是 the manager」：of the store 是定语可剥离，主语核心保留。「句3 的主干是 The jury found guilty」这一项错：漏掉宾语 the suspect 与宾补 guilty——found 及物，主干须为 The jury found the suspect guilty。当前知识起作用的一步：追踪收尾用「及物动词的宾语不能丢」核对主干完整性。复习定位：句子主干与基本成分 · 复看「主干完整性核对」，四句各写一遍主干再对照。",
+      "materials": {
+        "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
+        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    }
+  ]
+}

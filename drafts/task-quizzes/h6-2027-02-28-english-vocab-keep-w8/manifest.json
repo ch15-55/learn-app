@@ -1,0 +1,113 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:english-vocabulary#keep#2027-W8",
+  "assessmentId": "assess-h6-2027-02-28-english-vocab-keep-w8-v1",
+  "nodeId": "english-129",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位循环回「适用条件与前提」但素材全新，自编词表 K（announce/cautious/deeply/exchange/illegal/possibility），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
+  "scope": {
+    "fingerprint": "e984d2b384b0",
+    "scopeVersion": "v1",
+    "taskDate": "2027-02-28",
+    "taskMinutes": 30,
+    "taskKind": "二轮巩固",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）",
+    "volume": "英语一",
+    "editionNote": "2026年12月初试适用版，封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "英语一 → 词汇",
+    "section": "「词汇」二轮巩固复看（节点 english-129：主动回忆、词性和语境义），本周回看已学范围",
+    "exercisesScope": "无当日新习题；今天只做复看薄弱点和已有错题，不编造错题、不升级三轮",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "凭位置与搭配判断 announced、cautious、deeply、possibility 的词性" },
+    { "id": "G2", "text": "在语境（标牌约束）中确定 illegal 的词义" },
+    { "id": "G3", "text": "辨析形容词与副词的误判（cautious 表语位、deeply 修饰位）" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-02-28-english-vocab-keep-w8-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-02-28-english-vocab-keep-w8-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-02-28-english-vocab-keep-w8-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-02-28-english-vocab-keep-w8-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-02-28-english-vocab-keep-w8-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（词汇二轮巩固：本周回看已学范围，复看薄弱点和已有错题）与节点目标自编词表 K 与五题；未引用任何真题原文，不冒充真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核：q1 核对主语＋过去式＋宾语的主谓宾框架判定 announced 为动词；q2 核对 Be＋表语位判定 cautious 为形容词（副词/名词/动词均不进此位）；q3 核对 be＋副词＋过去分词的被动结构判定 deeply 修饰 moved；q4 核对 il-（il+legal）否定前缀与「标牌写着不行」的语境，整词为「非法的」；q5 逐项回原句核对 deeply/possibility/illegal/cautious 四条词性判断，确认 cautious 副词说为错误项。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 2/2/3/1）、多选1题，与答案数一致；五题全部落在词汇二轮巩固的词性与位置判断范围内",
+    "unverifiedFacts": [
+      "黄皮书词汇部分具体页码未核实，manifest 留空",
+      "用户个人词表实际收录词与本题自编词表 K 的重合度未知，题稿仅按节点已学范围自编"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

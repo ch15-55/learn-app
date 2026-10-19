@@ -1,0 +1,104 @@
+{
+  "taskId": "h6:english-reading#keep#2027-W19",
+  "assessmentId": "assess-h6-2027-05-15-english-reading-keep-w19-v1",
+  "nodeId": "english-130",
+  "questions": [
+    {
+      "id": "h6-2027-05-15-english-reading-keep-w19-q1",
+      "prompt": "按「句子成分」的定义，「谓语」的要点是：",
+      "options": [
+        "句中第一个出现的动词，不论处在哪一层结构里",
+        "说明主语「做什么」或「处于什么状态」的限定动词，是主干的锚点",
+        "句子末尾表示动作结果的那个词",
+        "能与主语位置对调后句子仍成立的成分"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "定义核对：谓语是对主语加以陈述的限定动词——句1 的 stood 陈述 guard「站着」，句3 的 made 陈述 doctor「使病人…」，它决定主语是谁、宾语是什么，所以找主干从谓语起步。「句中第一个出现的动词，不论处在哪一层结构里」这一项错：从句或插入结构里的动词出现更早，但不陈述全句主语，不能凭出现顺序定谓语；「句子末尾表示动作结果的那个词」这一项错：谓语位置由结构决定，句4 的谓语 showed 在句子中部，末尾的 temple 是宾语内部成分；「能与主语位置对调后句子仍成立的成分」这一项错：对调是改写手法不是定义，谓语的资格来自「限定动词陈述主语」，不来自位置对调。当前知识起作用的一步：先立谓语的定义要点，再谈找主干的顺序。复习定位：句子主干与基本成分 · 复看「谓语=对主语的陈述」定义，用句1 和句4 各指出谓语并说明理由。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-15-english-reading-keep-w19-text-1",
+        "sharedText": "句1: A tall guard stood at the gate all night.\n句2: The loud music from next door annoyed the neighbors.\n句3: The doctor made the patient comfortable.\n句4: The guide showed the tourists the ancient temple.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-05-15-english-reading-keep-w19-q2",
+      "prompt": "用定义标注句1 \"A tall guard stood at the gate all night.\"，正确的是：",
+      "options": [
+        "stood 是谓语，主谓结构；at the gate 与 all night 都是状语",
+        "the gate 是 stood 的宾语，由介词引出仍可作宾语",
+        "all night 是 stood 的宾语，说明动作持续多久",
+        "stood 是系动词，the gate 是表语，说明主语状态"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "定义核对：stand（站立）是不及物动词，stood 陈述主语 guard 的动作，不带宾语；at the gate 回答「站在哪」、all night 回答「站多久」，都是修饰谓语的状语，主干是 A guard stood（tall 剥离）。「the gate 是 stood 的宾语」这一项错：the gate 由介词 at 引出，是地点状语的内部成分，宾语不带介词；「all night 是 stood 的宾语」这一项错：all night 回答「多久」，是时间状语，不承受动作；「stood 是系动词，the gate 是表语」这一项错：stand 是行为动词不是系动词，本句没有说明主语状态的表语。当前知识起作用的一步：按「及物性」给谓语归类，决定主干是主谓还是主谓宾。复习定位：句子主干与基本成分 · 复看不及物动词的主谓结构，用句1 区分宾语与状语。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-15-english-reading-keep-w19-text-1",
+        "sharedText": "句1: A tall guard stood at the gate all night.\n句2: The loud music from next door annoyed the neighbors.\n句3: The doctor made the patient comfortable.\n句4: The guide showed the tourists the ancient temple.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-05-15-english-reading-keep-w19-q3",
+      "prompt": "句2 \"The loud music from next door annoyed the neighbors.\" 的主干是：",
+      "options": [
+        "The music annoyed the neighbors",
+        "The loud music annoyed the neighbors",
+        "From next door annoyed the neighbors",
+        "The neighbors annoyed the loud music"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "证据句：句2。谓语 annoyed，主语核心 the music——loud 是定语、from next door 是后置定语，都可剥离；宾语 the neighbors；主干 The music annoyed the neighbors，剥后句子仍完整通顺。「The loud music annoyed the neighbors」这一项多保留了 loud：它修饰 music，按「最简核心」也应剥离；「From next door annoyed the neighbors」这一项错：介词短语不能作主语，它只是 music 的定语；「The neighbors annoyed the loud music」这一项把主宾对调：被吵到的是邻居，annoy 的承受者是 the neighbors。当前知识起作用的一步：定语（前置于名词的形容词与后置介词短语）都从主语核心剥离。复习定位：句子主干与基本成分 · 复看「前置与后置定语的剥离」，把句2 主语的两个修饰层分别标出。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-15-english-reading-keep-w19-text-1",
+        "sharedText": "句1: A tall guard stood at the gate all night.\n句2: The loud music from next door annoyed the neighbors.\n句3: The doctor made the patient comfortable.\n句4: The guide showed the tourists the ancient temple.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-05-15-english-reading-keep-w19-q4",
+      "prompt": "句3 \"The doctor made the patient comfortable.\" 中 comfortable 按定义属于：",
+      "options": [
+        "定语，修饰 patient、说明其固有属性",
+        "状语，说明 made 这个动作的方式",
+        "宾语，made 动作的直接承受对象",
+        "宾语补足语，补充说明 the patient 的状态"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "定义核对：make sb/sth + 形容词是典型宾补结构——made 先带宾语 the patient，comfortable 补充「病人被弄得舒服」这一结果状态；被动检验成立：The patient was made comfortable。「定语，修饰 patient 的固有属性」这一项错：comfortable 不是病人固有的属性，而是动作造成的状态，且不在名词前的定语位置；「状语，说明 made 的方式」这一项错：它说的是 patient 的状态，不是「怎样安顿」；「宾语，made 的承受对象」这一项错：承受对象是 the patient，comfortable 是形容词不能作宾语。当前知识起作用的一步：宾补的定义要点是「补充宾语的身份或状态」，用被动句验证归属。复习定位：句子主干与基本成分 · 复看宾补的判定与被动检验，用句3 走一遍。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-15-english-reading-keep-w19-text-1",
+        "sharedText": "句1: A tall guard stood at the gate all night.\n句2: The loud music from next door annoyed the neighbors.\n句3: The doctor made the patient comfortable.\n句4: The guide showed the tourists the ancient temple.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-05-15-english-reading-keep-w19-q5",
+      "prompt": "本组句子涉及的成分要素，下列对应正确的有：",
+      "options": [
+        "句4 中 the tourists 是间接宾语，the ancient temple 是直接宾语",
+        "句1 中 tall 是定语，修饰 guard",
+        "句3 的谓语是 made，宾语是 the patient",
+        "句2 中 next door 是全句的表语"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "正确项「the tourists 是间接宾语，the ancient temple 是直接宾语」：showed 带「给谁看/看什么」的双宾结构，可改写为 showed the ancient temple to the tourists 验证；正确项「tall 是定语，修饰 guard」：形容词前置于名词作定语；正确项「谓语是 made，宾语是 the patient」：comfortable 是宾补不是宾语。「句2 中 next door 是全句的表语」这一项错：from next door 是修饰 music 的后置定语，全句没有系动词，谈不上表语。当前知识起作用的一步：把成分定义逐条对到具体词上，错项正是「定义安错位置」。复习定位：句子主干与基本成分 · 复看「成分—定义」对照，把四句的核心成分各标一遍并互相检查。",
+      "materials": {
+        "sharedTextId": "h6-2027-05-15-english-reading-keep-w19-text-1",
+        "sharedText": "句1: A tall guard stood at the gate all night.\n句2: The loud music from next door annoyed the neighbors.\n句3: The doctor made the patient comfortable.\n句4: The guide showed the tourists the ancient temple.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    }
+  ]
+}

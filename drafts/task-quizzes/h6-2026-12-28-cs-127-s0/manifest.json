@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-127#0",
+  "assessmentId": "assess-h6-2026-12-28-cs-127-s0-v1",
+  "nodeId": "cs-127",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 6.2 DNS 的本小节讲解与例题，题稿只测 DNS 功能定义、层次域名结构、服务器类型与迭代/递归查询、传输层选型，不测 HTTP、邮件与 FTP（后续小步内容）。",
+  "scope": {
+    "fingerprint": "066b58943f93",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-28",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "计算机网络",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第6章 应用层 → 6.2 DNS",
+    "section": "「DNS」的本小节讲解与例题",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做8道，不额外加整套题",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "讲解p270–272、习题p273起为计划所列页码，未核实具体题目，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "说出 DNS 的功能定义（域名及相关资源记录的查询，最常用为域名→IP），并与 ARP、DHCP 划清边界" },
+    { "id": "G2", "text": "说出层次域名空间的结构（从左到右级别从低到高，最右为顶级域名）" },
+    { "id": "G3", "text": "区分根/顶级/权限/本地四类域名服务器的职责与迭代、递归两种查询方式" },
+    { "id": "G4", "text": "说明 DNS 通常用 UDP 53 查询、区域传送用 TCP 的理由" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-28-cs-127-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-28-cs-127-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-28-cs-127-s0-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-28-cs-127-s0-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-28-cs-127-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G3", "G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第6章 应用层 → 6.2 DNS 本小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算：q1 逐项核对 DNS/ARP/登录鉴权/DHCP 四种功能描述的输入输出；q2 以 www.ruankao.edu.cn 为例逐级标注 cn（顶级）→edu（二级）→ruankao（三级）→www（主机名），核对级别方向；q3 核对迭代查询「返回线索、由本地服务器继续问」与递归查询「代劳到底」的分工；q4 核对短查询用 UDP、区域传送用 TCP 的理由链；q5 逐项判定四类服务器职责与「主机只找本地服务器」的固定关系，确认错误项把迭代查询的对象错安到主机头上。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题（正确项分布 2/1/0/3 共 4 个位置）、多选 1 题，与答案数一致；五题全部落在当日 6.2 DNS 小节范围内",
+    "unverifiedFacts": [
+      "王道指南 6.2 DNS 具体页码（讲解p270–272、习题p273起）与课后习题题号未逐题核实",
+      "根域名服务器数量等扩展事实未在题中考查，无需核实"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

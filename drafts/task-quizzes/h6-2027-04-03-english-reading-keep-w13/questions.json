@@ -1,0 +1,103 @@
+{
+  "taskId": "h6:english-reading#keep#2027-W13",
+  "assessmentId": "assess-h6-2027-04-03-english-reading-keep-w13-v1",
+  "nodeId": "english-130",
+  "questions": [
+    {
+      "id": "h6-2027-04-03-english-reading-keep-w13-q1",
+      "prompt": "「剥离修饰、只留主谓宾」这一找主干的做法，成立的前提是：",
+      "options": [
+        "只要删得掉、句子变短，删掉的部分就一定是修饰成分",
+        "剥离时可以顺手调整词序，让剩下的部分读起来更顺口",
+        "剥离定语和状语后，剩下的主谓宾仍连成一句完整通顺的话",
+        "句子越长主干越长，剥离的数量决定主干的长度"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "剥离法的检验标准是「剩余部分仍是完整的句子」：句1 剥去 across the river（定语）与 last winter（状语）后，The bridge collapsed 仍是主谓完整、讲得通的话，这才说明剥离正确——前提正是「剥完仍通顺」。「只要删得掉、句子变短，删掉的部分就一定是修饰成分」这一项错：删减本身不构成判断依据，删掉谓语或宾语句子也会变短，但句子就残缺了；「剥离时可以顺手调整词序，让剩下的部分读起来更顺口」这一项错：主干须保持原句词序，调序会掩盖成分关系，核对时反而失真；「句子越长主干越长，剥离的数量决定主干的长度」这一项错：主干长度由谓语类型决定（不及物动词只有主谓，双宾语有四个核心成分），与句子总长无关。当前知识起作用的一步：把「剥离后仍通顺」当作成分判断的检验前提，而不是凭删减动作本身下结论。复习定位：句子主干与基本成分 · 用本组四个句子各做一次「剥离—核对」，删完先读一遍确认主干通顺再定成分。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
+        "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-03-english-reading-keep-w13-q2",
+      "prompt": "句1 \"The old bridge across the river collapsed last winter.\" 关于它的主干，判断正确的是：",
+      "options": [
+        "该句没有宾语，collapse 是不及物动词，主干是主谓结构 The bridge collapsed",
+        "across the river 是宾语，主干是 The bridge collapsed across the river",
+        "last winter 是宾语，主干是 The bridge collapsed last winter",
+        "该句成分残缺，主干无法确定"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "证据句：句1。先定谓语 collapsed，再回溯主语 the bridge——across the river 是修饰 bridge 的定语，last winter 是时间状语；collapsed 后没有宾语，因为 collapse（倒塌）是不及物动词，动作不涉及对象，所以本句主干是主谓结构 The bridge collapsed。「across the river 是宾语，主干是 The bridge collapsed across the river」这一项错：宾语须由及物动词直接带出，collapse 不及物，across the river 是介词短语作定语；「last winter 是宾语」这一项错：它回答「何时倒塌」，是时间状语，不是动作承受者；「该句成分残缺，主干无法确定」这一项错：主谓结构本身就是完整的句子类型，无宾语不等于残缺。当前知识起作用的一步：判断动词及物性，决定主干是「主谓」还是「主谓宾」。复习定位：句子主干与基本成分 · 复看「不及物动词→主谓结构」的判定，把句1 与句3（won 带宾语）并排对比。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
+        "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-03-english-reading-keep-w13-q3",
+      "prompt": "句2 \"The children seem very quiet today.\" 中 very quiet 的成分是：",
+      "options": [
+        "宾语，seem 动作的承受者",
+        "表语，说明主语 children 的状态",
+        "状语，修饰 seem 的程度",
+        "定语，修饰 children"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "证据句：句2。seem 是系动词，不表示动作、只起联系作用，其后说明主语状态的成分是表语：very quiet 说明 the children「此刻很安静」，today 是时间状语。「宾语，seem 动作的承受者」这一项错：seem 不表示动作，quiet 不是被「承受」的对象；「状语，修饰 seem 的程度」这一项错：说明程度的是 very（修饰 quiet），quiet 整体是在说明主语，不是修饰动词；「定语，修饰 children」这一项错：定语紧邻名词（如句1 中 old 修饰 bridge），quiet 位于谓语之后，位置与功能都不是定语。当前知识起作用的一步：先判动词类型——系动词后的成分是表语，不属于主干里「宾语」那一格。复习定位：句子主干与基本成分 · 复看「系动词+表语」小类，把句2 与句3 的宾语结构对比标注。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
+        "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-03-english-reading-keep-w13-q4",
+      "prompt": "句4 \"The manager handed her the report this morning.\" 中 handed 后两个名词短语的成分，判断正确的是：",
+      "options": [
+        "her 是宾语，the report 是宾语补足语，说明 her 的身份",
+        "只有 the report 是宾语，her 是定语",
+        "her 与 the report 是并列主语",
+        "her 与 the report 都是 handed 的宾语，前者指人（间接宾语），后者指物（直接宾语）"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "证据句：句4。handed（递给）可带双宾语：her 回答「递给谁」，the report 回答「递什么」，两者都是 handed 的宾语——指人的 her 是间接宾语，指物的 the report 是直接宾语，主干含主谓加双宾四个核心成分。「her 是宾语，the report 是宾语补足语，说明 her 的身份」这一项错：the report 不是在说明 her 的身份，而是递交的东西，能改写为 handed the report to her 而句意不变，这正是双宾语的特征；「只有 the report 是宾语，her 是定语」这一项错：her 不修饰任何名词，去掉它句子就不知道递给谁；「her 与 the report 是并列主语」这一项错：主语只有 the manager，两者都位于谓语之后。当前知识起作用的一步：用「能改写成 to/for 短语」验证间接宾语，与宾补区分。复习定位：句子主干与基本成分 · 复看双宾结构，把句4 改写成 handed the report to her 并对照成分标注。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
+        "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-03-english-reading-keep-w13-q5",
+      "prompt": "用「删去后主干仍通顺」来核对成分判断时，下列做法正确的有：",
+      "options": [
+        "删去句末的 last winter 后句子仍通顺，说明它是状语",
+        "删去谓语动词后剩下的部分仍通顺，说明谓语是修饰成分",
+        "删去宾语 the report 后句子仍完整，说明所有句子的宾语都可删",
+        "剥离定语从句后主句仍通顺，说明它是修饰成分"
+      ],
+      "answers": [
+        0,
+        3
+      ],
+      "explanation": "正确项「删去句末的 last winter 后句子仍通顺」：句1 剥去 last winter 得 The bridge collapsed，句子仍完整，证明它是可有可无的时间状语；正确项「剥离定语从句后主句仍通顺」：定语从句是名词的修饰层，剥掉后主句核心不损，这正是「从修饰外围向主干核心收缩」的核对思路。「删去谓语动词后剩下的部分仍通顺，说明谓语是修饰成分」这一项错：谓语是主干的锚点，删掉谓语剩下的是短语不是句子，通顺与否无从谈起；「删去宾语 the report 后句子仍完整，说明所有句子的宾语都可删」这一项错：handed 的动作必须有承受对象，删后 handed her 语义残缺，双宾结构里宾语是核心成分，不能一概而论。当前知识起作用的一步：核对法的前提是「只剥修饰层」，谓语与宾语这类核心成分不在可剥之列。复习定位：句子主干与基本成分 · 复看「可剥/不可剥」清单，把四句里能删与不能删的成分分两栏列出。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
+        "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    }
+  ]
+}

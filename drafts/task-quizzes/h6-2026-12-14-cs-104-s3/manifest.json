@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-104#3",
+  "assessmentId": "assess-h6-2026-12-14-cs-104-s3-v1",
+  "nodeId": "cs-104",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 5.4 控制器中「取指执行」本小节，题稿只测取指阶段微操作顺序、微操作概念、硬布线与微程序的区别、微程序存放位置与取指/执行的综合辨析，不提前测指令流水线（cs-105）。",
+  "scope": {
+    "fingerprint": "c5e6806480f9",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-14",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机组成原理考研复习指导》",
+    "volume": "计算机组成原理",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第5章 中央处理器 → CPU 数据通路与控制",
+    "section": "「5.4 控制器」中「取指执行」的本小节讲解与例题（目标：取指执行、微操作、硬布线微程序）",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "理解取指阶段的标准微操作序列：PC 送地址、取指令、PC 自增" },
+    { "id": "G2", "text": "掌握微操作概念：机器指令可拆分为若干按时序完成的微操作，部分可并行" },
+    { "id": "G3", "text": "分清硬布线控制器与微程序控制器的根本区别（控制信号产生方式）" },
+    { "id": "G4", "text": "理解机器指令（主存）与微指令（控制存储器）的两级存储关系" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-14-cs-104-s3-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-14-cs-104-s3-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-14-cs-104-s3-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-14-cs-104-s3-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-14-cs-104-s3-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第5章 中央处理器 → 5.4 控制器 → 「取指执行」小节，目标含微操作、硬布线微程序）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核（概念题，无数值计算）：q1 复核取指阶段三微操作（PC 送地址总线→取指令→PC 自增），三个干扰项分别对应「操作数定下一条指令」「译码先于 PC 更新」「执行先于 PC 更新」三种误读，其中第一种即本节点 pitfalls 原文「取指阶段根据任意数据寄存器的操作数确定下一条指令」的正面纠正；q2 复核微操作定义（机器指令可拆为串行/部分并行的微操作），确认控制器类型不影响微操作的存在；q3 复核硬布线（组合逻辑门电路产生控制信号，快、难改）与微程序（控制存储器取微指令产生信号，灵活、略慢）的本质区别；q4 复核微程序存放于控制存储器（ROM），与主存/指令寄存器/PC 指向单元三处区分；q5 逐项判定，错误项「微程序控制器不需要取指」与取指阶段必要性矛盾。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日 5.4 控制器「取指执行/微操作/硬布线微程序」范围内，未越到指令流水线",
+    "unverifiedFacts": [
+      "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
+      "「取指执行」小节在纸书中的准确段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

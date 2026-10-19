@@ -1,0 +1,113 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cpp-070#r2",
+  "assessmentId": "assess-h6-2026-12-13-cpp-070-r2-v1",
+  "nodeId": "cpp-070",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划二轮预写稿；本小步只回看「循环与循环不变量」的适用条件和易混点，题稿只测 while 判断时机与终止前提、边界开闭、for/while 选用条件；同节点首份稿（h6-2026-11-05-cpp-070-s0）已考 for 最小示例与三要素顺序，本稿素材全新（减半循环、1到9累加）不重复。",
+  "scope": {
+    "fingerprint": "39d8b5fabcf0",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-13",
+    "taskMinutes": 15,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "cppreference 中文文档及自选 C++ 入门教材",
+    "volume": "C++ 入门教材对应主题",
+    "editionNote": "cppreference 中文文档为在线资料；教材版本以用户所选为准",
+    "chapter": "C++ 基础与独立编程 → 循环与循环不变量",
+    "section": "「循环与循环不变量」的适用条件和易混点（二轮回看）",
+    "exercisesScope": "沿「循环与循环不变量」做配套强化或综合练习",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "掌握 while 的判断时机：先判断条件再决定是否执行循环体，条件初始为假则零次执行" },
+    { "id": "G2", "text": "理解循环可终止的前提：条件引用的变量在循环体内被修改" },
+    { "id": "G3", "text": "分清边界开闭（i<n 与 i<=n）对累加范围的影响" },
+    { "id": "G4", "text": "能按「次数已知/由条件决定」选用 for 或 while，并理解两者可互相改写" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-13-cpp-070-r2-q1",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-13-cpp-070-r2-q2",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-13-cpp-070-r2-q3",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-13-cpp-070-r2-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-13-cpp-070-r2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    }
+  ],
+  "totalEstimatedMinutes": 3.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 循环与循环不变量 · 二轮回看适用条件和易混点）与节点目标自编；素材与同节点首份稿（for 最小示例）不重复",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案：q1 减半循环输出 8 4 2（末尾含空格）；q2 初始条件为假输出 END；q3 边界 i<10 输出 45（与 i<=10 的 55 之差恰为 10）。概念题逐项对照语言规则复核：while 先判断后执行、死循环成因、for/while 等价可改写、累计量须初始化；错误项「while 至少执行一次」对应节点 pitfalls 标注的误判。",
+    "result": "5 题答案与解析复核一致；q1 实测 8 4 2、q2 实测 END、q3 实测 45；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「循环与循环不变量」二轮回看范围内，与首份稿无题干重复",
+    "unverifiedFacts": [
+      "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

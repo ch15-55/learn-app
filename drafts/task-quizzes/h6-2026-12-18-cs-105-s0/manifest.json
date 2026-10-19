@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-105#0",
+  "assessmentId": "assess-h6-2026-12-18-cs-105-s0-v1",
+  "nodeId": "cs-105",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 5.6 指令流水线中「吞吐率」本小节，题稿只测吞吐率公式、加速比定义、流水线总时间与吞吐率/单条延迟辨析，不测数据/控制冒险（后续小步）。",
+  "scope": {
+    "fingerprint": "1e74cb549db1",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-18",
+    "taskMinutes": 42,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机组成原理考研复习指导》",
+    "volume": "计算机组成原理",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第5章 中央处理器 → 5.6 指令流水线",
+    "section": "「5.6 指令流水线」中「吞吐率」的本小节讲解与例题（目标：吞吐率、加速比）",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做6道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "掌握 k 段流水线连续执行 n 条指令的总时间公式 k + (n − 1)" },
+    { "id": "G2", "text": "会计算流水线吞吐率（稳定吞吐率 ≈ 1/最长级耗时，或总指令数/总时间）" },
+    { "id": "G3", "text": "掌握加速比定义（未流水时间 / 流水时间）" },
+    { "id": "G4", "text": "理解流水线主要提高吞吐率而非单条指令延迟" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-18-cs-105-s0-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-18-cs-105-s0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-18-cs-105-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-18-cs-105-s0-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-18-cs-105-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 4.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第5章 中央处理器 → 5.6 指令流水线 → 「吞吐率」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "用 Python fractions.Fraction 精确复算：q1 总时间 k+(n−1)=4+(10−1)=13 周期；q2 k=5、n=1000、每段2ns，总周期=5+999=1004，总时间=1004×2=2008ns，吞吐率=1000/2008ns=125000000000/251≈4.98×10⁸ 条/秒（约 5×10⁸ 条/秒=5亿条/秒），稳定吞吐率=1/2ns=5×10⁸ 条/秒，两者一致；q3 加速比=50/20=5/2=2.5 倍；q4、q5 为概念判定，复核流水线主要提高吞吐率而非单条延迟（对应节点 pitfalls）。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；计算题数值均经 Fraction 精确复算；五题全部落在当日「吞吐率」小节范围内",
+    "unverifiedFacts": [
+      "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
+      "「吞吐率」小节在纸书中的准确段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

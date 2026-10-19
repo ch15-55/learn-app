@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cpp#keep#2026-W53",
+  "assessmentId": "assess-h6-2026-12-31-cpp-keep-w53-v1",
+  "nodeId": "cpp-067",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本任务为 cpp 学习线二轮巩固（周更），按角度分工只测典型错误辨析（编译/链接/运行/逻辑四类错误的区分），q2 代码片段已用 g++ -std=c++17 实测输出 3；素材与同节点其他稿不重复。",
+  "scope": {
+    "fingerprint": "4d67a54a2065",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-31",
+    "taskMinutes": 30,
+    "taskKind": "二轮巩固",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "cppreference 中文文档及自选 C++ 入门教材对应主题",
+    "volume": "C++ 基础与独立编程",
+    "editionNote": "以 cppreference 中文文档与用户自选入门教材为准",
+    "chapter": "C++ 基础与独立编程",
+    "section": "「编译运行与输入输出」小节：编译错误、链接错误、运行错误与逻辑错误的辨析",
+    "exercisesScope": "复看薄弱点和已有错题（不预写会错的题号）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "按工具职责区分编译错误（语法/类型）与链接错误（符号无定义）" },
+    { "id": "G2", "text": "识别逻辑错误：能编译能运行但输出与预期不符（含整数除法取整）" },
+    { "id": "G3", "text": "按「是否异常终止」区分运行错误与逻辑错误" },
+    { "id": "G4", "text": "明确编译器的能力边界：能查语言规则，不能查出逻辑错误" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-31-cpp-keep-w53-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-31-cpp-keep-w53-q2",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-31-cpp-keep-w53-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G2", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-31-cpp-keep-w53-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-31-cpp-keep-w53-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（cpp 学习线二轮巩固：回看已学范围、复看薄弱点）与节点目标自编；q2 片段已实测运行，未引用任何纸书原文，不冒充教材原题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "q2 代码片段用 g++ -std=c++17 -Wall -Wextra 编译并运行，实际输出 3（int/int 向零取整，丢弃小数部分）；另用 Python 复核：Fraction(7,2)=3.5，int 除法 7//2=3（截断语义一致），确认正确项与三个干扰项数值错源（3.5 为浮点除法、4 为四舍五入误解、崩溃为除以 0 才发生）。其余各题按错误四分类（编译/链接/运行/逻辑）逐项复核。",
+    "result": "5 题答案与解析复核一致；q2 与实测输出一致（3）；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在 cpp-067 已学范围（编译运行与错误类别）内",
+    "unverifiedFacts": [
+      "cppreference 中文文档与入门教材的具体小节页码未核实，manifest 留空",
+      "不同平台对整数除法向零取整的规定一致（C++ 标准自 C++11 起明确商向零取整），输出 3 跨平台成立"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

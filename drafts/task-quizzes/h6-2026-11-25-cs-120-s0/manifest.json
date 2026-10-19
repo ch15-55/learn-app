@@ -1,0 +1,115 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-120#0",
+  "assessmentId": "assess-h6-2026-11-25-cs-120-s0-v1",
+  "nodeId": "cs-120",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「组帧」小节，题稿按同节点第 1 份的角度档位定位为「定义与要素」，只测组帧目的与四种组帧方法（字符计数、字节填充、零比特填充、违例编码）的机制要素，不测 CRC、停等与滑动窗口（后续小步内容）。",
+  "scope": {
+    "fingerprint": "4c1c63f74daa",
+    "scopeVersion": "v1",
+    "taskDate": "2026-11-25",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "计算机网络",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第3章 数据链路层 → 数据链路层与差错控制",
+    "section": "「组帧」的本小节讲解与例题",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "说出组帧要解决的核心问题：让接收方识别帧边界" },
+    { "id": "G2", "text": "掌握字符计数法的机制及其计数字段出错导致失同步的缺陷" },
+    { "id": "G3", "text": "掌握零比特填充法「每 5 个连续 1 后插 0」的收发两端操作" },
+    { "id": "G4", "text": "掌握字节填充法中转义字节（ESC）的成对约定与还原过程" },
+    { "id": "G5", "text": "理解违例编码法借用「编码中不出现的信号组合」定界的思路" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-11-25-cs-120-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-11-25-cs-120-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-25-cs-120-s0-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-11-25-cs-120-s0-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-25-cs-120-s0-q5",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G5"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第3章 数据链路层 → 「组帧」小节讲解与例题）与节点目标自编；本稿为 cs-120 节点第 1 份稿；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题概念复核：q1 对照组帧定义确认三个干扰项分属物理层、编码调制与网络层功能；q2 追踪「计数值错→按错值截帧→后续帧起点全错」的传播链，排除「仅本帧受影响」「自动重传」「字段自纠错」三种误读；q3 按 01111110 的六连 1 特征核对「5 个 1 后插 0」及接收端删 0 还原，确认 0/1 说反、6 连 1 替换、清零三处错误；q4 核对 ESC 成对约定（数据含 ESC 也加 ESC）与「删除/改字节/计次」的不可还原性；q5 核对违例编码的定义来源（编码规则的非法组合，如曼彻斯特中间不跳变），排除误码、模拟化与必须配合计数法三种误读。",
+    "result": "5题答案与解析复核一致；四选项互异；均为单选，与答案数一致；五题全部落在当日「组帧」小节范围内，正确项下标覆盖 1/2/0/3/1",
+    "unverifiedFacts": [
+      "王道指南「组帧」小节在纸书中的准确段落划分与课后习题题号未逐题核实，manifest 留空",
+      "字符计数法计数字段是否含自身的版本表述差异未核实，本稿避开该争议、只考出错后果"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:english-139#r2",
+  "assessmentId": "assess-h6-2027-02-02-english-139-r2-v1",
+  "nodeId": "english-139",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本任务为二轮回看，按「适用条件与易混点」档位只测指代方向（This 须前文支撑）、部分否定的修正关系、句际功能判断与结论强度，素材为全新自编短文 P8，与同节点基础任务短文 P7 不重复。",
+  "scope": {
+    "fingerprint": "fa3600ea884f",
+    "scopeVersion": "v1",
+    "taskDate": "2027-02-02",
+    "taskMinutes": 30,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）",
+    "volume": "英语一",
+    "editionNote": "2026年12月初试适用版，封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "英语一 → 新题型",
+    "section": "「新题型」节点二轮回看：适用条件与易混点（衔接、指代、复现和段落排序）",
+    "exercisesScope": "沿「新题型」做配套强化或综合练习（自编短文 P8 及配套题）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "填句满足「承接前文＋开启下文」的双向衔接" },
+    { "id": "G2", "text": "指示代词＋名词（This shift）的指代须到前文找概括对象" },
+    { "id": "G3", "text": "识别部分否定（not every）的修正关系" },
+    { "id": "G4", "text": "判断句际功能与结论强度（open question 不下绝对结论）" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-02-02-english-139-r2-q1",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-02-02-english-139-r2-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-02-02-english-139-r2-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-02-02-english-139-r2-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-02-02-english-139-r2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G2", "G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（回看「新题型」的适用条件和易混点）与节点目标（衔接、指代、复现和段落排序）自编短文 P8 与题目；未引用任何真题原文，不冒充真题原题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核：q1 核对正确句「This shift is easy to see along the waterfront.」同时承接前文转变画面、引出后文 not every 的修正，三个干扰句分别因「与修正方向无关」「与繁荣景象矛盾」「与冬天冷清相反」排除；q2 核对 This shift 的概括对象为「旅游取代渔业成为主要收入来源」，排除涨价（无此信息）、造价（无此信息）、人口锐减（出现在指代之后）；q3 核对 not every 的部分否定性质——小船队仍在与渔业转变并存，排除「完全否定」「换话题」「全文结论」；q4 核对居民抱怨句为结尾 open question 铺垫负面信息，排除「渔业彻底消亡」（与 not every 矛盾）、游客活动（主体错位）、政府政策（无此内容）；q5 逐项核对指代方向、部分否定、存疑表述三条规则，排除「指代后文内容」的方向错误。全部答案均可由短文 P8 原文唯一推出。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项分布 0/2/1/3 共4个不同位置）、多选1题，与答案数一致；五题全部落在当日「新题型」二轮回看范围内",
+    "unverifiedFacts": [
+      "黄皮书对应页码与题号未核实，manifest 留空",
+      "短文 P8 为自编，非用户当日所读纸书原文"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

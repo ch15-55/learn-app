@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-125#r2",
+  "assessmentId": "assess-h6-2027-02-16-cs-125-r2-v1",
+  "nodeId": "cs-125",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；二轮回看「传输层与可靠传输」，本稿按定义与要素角度出题，只测 UDP/TCP 定义特点、序号确认追踪与连接管理过程，不测流量与拥塞控制（属 cs-126 节点）。",
+  "scope": {
+    "fingerprint": "8c3f16dc13d5",
+    "scopeVersion": "v1",
+    "taskDate": "2027-02-16",
+    "taskMinutes": 60,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "计算机网络",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第5章 传输层 → 传输层与可靠传输",
+    "section": "「传输层与可靠传输」整体回看：UDP/TCP、序号确认与连接管理的适用条件和易混点（二轮）",
+    "exercisesScope": "沿「传输层与可靠传输」做配套强化或综合练习；真实错题出现后只替换尚未开始的这一项，不预写题号",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "页码待核实，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "完整说出 UDP 的定义与特点（无连接、面向报文、首部 8 字节、尽最大努力交付）" },
+    { "id": "G2", "text": "说出 TCP 的定义与特点（面向连接的可靠字节流，不保留应用消息边界）" },
+    { "id": "G3", "text": "会追踪 TCP 序号与确认号（确认号 = 期望收到的下一个字节序号 = 首字节序号 + 载荷长度）" },
+    { "id": "G4", "text": "描述三次握手与四次挥手每一步的标志位、序号取值与状态迁移（含 2MSL 等待）" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-02-16-cs-125-r2-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-02-16-cs-125-r2-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-02-16-cs-125-r2-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-02-16-cs-125-r2-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-02-16-cs-125-r2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G4", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第5章 传输层 → 「传输层与可靠传输」二轮回看）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算：q1、q2 逐项核对 UDP/TCP 定义要素（连接方式、交付形式、首部长度、可靠性、消息边界），确认四个干扰项各对应一处要素错位；q3 用整数算术复算 2001+100−1=2100（末字节）、2100+1=2101（确认号），并复算三个干扰项的错算来源；q4 逐字段核对三次握手第三报文段的 SYN/ACK/seq/ack 与「可携带数据」规定；q5 逐项判定半关闭、CLOSE-WAIT 可发数据、2MSL 双重作用与「ACK 与 FIN 总是合并」的以偏概全。",
+    "result": "5 题答案与解析复核一致；确认号复算 2001+100=2101 正确；四选项互异；单选 4 题（正确项分布 2/0/1/3 共 4 个位置）、多选 1 题，与答案数一致；五题全部落在「传输层与可靠传输」二轮范围内",
+    "unverifiedFacts": [
+      "王道指南第5章具体页码未核实，manifest 留空",
+      "「传输层与可靠传输」各小节在纸书中的准确划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

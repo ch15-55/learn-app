@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:os#keep#2027-W20",
+  "assessmentId": "assess-h6-2027-05-21-os-keep-w20-v1",
+  "nodeId": "cs-108",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿。cs-108 节点第 5 份稿，按角度档位分工取「场景应用」：鼠标中断响应场景、保存文档场景、死循环与时钟中断场景、用户态执行特权指令场景、编译程序活动归属场景；五个情境均为本批全新。",
+  "scope": {
+    "fingerprint": "5c39759de7ee",
+    "scopeVersion": "v1",
+    "taskDate": "2027-05-21",
+    "taskMinutes": 30,
+    "taskKind": "二轮巩固",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年操作系统考研复习指导》",
+    "volume": "操作系统",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第1章 计算机系统概述",
+    "section": "「操作系统运行机制」中内核态与用户态、中断与异常、系统调用相关小节（二轮回看范围）",
+    "exercisesScope": "本章课后习题·选择题中与中断、系统调用相关的已有错题回看；无新错题则不新增题量",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "理解用户态与核心态的区别及特权指令只能在核心态执行" },
+    { "id": "G2", "text": "理解用户态进入核心态只能经由中断/异常（含系统调用陷入），返回用户态由内核控制" },
+    { "id": "G3", "text": "掌握系统调用是用户程序请求内核服务的受控入口及其执行过程" },
+    { "id": "G4", "text": "能区分中断（外中断）与异常（内中断）的来源、响应与处理方式" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-05-21-os-keep-w20-q1",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-05-21-os-keep-w20-q2",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3", "G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-05-21-os-keep-w20-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G2", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-05-21-os-keep-w20-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G1", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-05-21-os-keep-w20-q5",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": ["G2", "G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource（二轮巩固·回看已学范围：内核态用户态、中断异常、系统调用）与节点目标自编；未引用纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核场景推理：q1 按外中断响应规则（指令间隙响应、进核执行处理程序）核对三个干扰项（直写缓冲区、程序轮询、立即终止进程）均违反规则；q2 核对写盘必须经系统调用进核，干扰项「用户态完成」「直接执行 I/O 特权指令」「无特权状态」分别违反特权指令限制与状态模型；q3 核对时钟中断不依赖程序行为、正常算术运算不一定溢出、系统不会失去控制；q4 核对用户态执行特权指令→非法指令异常→进核处理链路；q5 逐项判定中断处理程序在核心态执行、词法分析与命名规则检查属用户态编译器工作。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项位置覆盖 2/1/3；五题均落在节点已学范围内",
+    "unverifiedFacts": [
+      "王道指南具体页码与课后习题题号未核实，manifest 留空",
+      "「操作系统运行机制」相关小节在纸书中的准确划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

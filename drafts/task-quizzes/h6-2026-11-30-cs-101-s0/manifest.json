@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-101#0",
+  "assessmentId": "assess-h6-2026-11-30-cs-101-s0-v1",
+  "nodeId": "cs-101",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 3.5 高速缓冲存储器中「直接组相联全相联」的本小节讲解与例题，题稿只测三种映射的地址划分、落点判定与替换/写策略，不测 Cache 性能指标、多级 Cache 与主存连接。",
+  "scope": {
+    "fingerprint": "7803515f4e45",
+    "scopeVersion": "v1",
+    "taskDate": "2026-11-30",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机组成原理考研复习指导》",
+    "volume": "计算机组成原理",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第3章 存储系统 → 3.5 高速缓冲存储器",
+    "section": "「直接组相联全相联」的本小节讲解与例题",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "掌握直接映射「行号 = 块号 mod 行数」的唯一落点，以及地址三段划分的位数求法" },
+    { "id": "G2", "text": "掌握组相联映射中组号、标记与块内地址的位数关系，理解路数只影响组内行数" },
+    { "id": "G3", "text": "理解全相联映射取消行号字段后标记变长、需与所有行并行比较的命中判定" },
+    { "id": "G4", "text": "分清替换策略（LRU、随机）与写策略（写回、写直达）各自需要的额外位与适用条件" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-11-30-cs-101-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-11-30-cs-101-s0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-30-cs-101-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-30-cs-101-s0-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-11-30-cs-101-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G4", "G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第3章 存储系统 → 3.5 高速缓冲存储器 → 「直接组相联全相联」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算（Python 整数运算，非浮点）：q1 取模 37 % 16 = 5，确认主存第 37 块唯一落点为第 5 行，并确认 256 块、16 行时每行可容纳 16 个不同主存块；q2 块内位数 log2(32)=5、行号位数 log2(8)=3、标记 20-5-3=12，且 12+3+5=20 回到字长；q3 块内 log2(16)=4、组号 log2(4)=2、标记 16-4-2=10，且 10+2+4=16；q4 按全相联地址只有标记+块内两段复核，确认取消行号后标记位数由 12 增至 15（20-5），与「标记变长」一致；q5 逐项判定写回/写直达/直接映射替换的适用条件。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；各题段长之和均回到地址总位数，无自相矛盾数值；五题全部落在当日「直接组相联全相联」小节范围内",
+    "unverifiedFacts": [
+      "王道指南 3.5 节具体页码与课后习题题号未逐题核实，manifest 留空",
+      "「直接组相联全相联」在纸书中的准确段落划分以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

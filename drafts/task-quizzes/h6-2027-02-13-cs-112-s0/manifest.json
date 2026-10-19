@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-112#0",
+  "assessmentId": "assess-h6-2027-02-13-cs-112-s0-v1",
+  "nodeId": "cs-112",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「必要条件」的本小节讲解与例题，题稿只测死锁定义、四个必要条件的名称与含义、循环等待的准确含义、等待与死锁的区分及必要非充分性质，不测预防/避免/检测与银行家算法（后续小步覆盖）。",
+  "scope": {
+    "fingerprint": "772a7c5de2c7",
+    "scopeVersion": "v1",
+    "taskDate": "2027-02-13",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年操作系统考研复习指导》",
+    "volume": "操作系统",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第2章 进程与线程 → 死锁",
+    "section": "「死锁」中「必要条件」的本小节讲解与例题",
+    "exercisesScope": "本小节基础例题或选择题，从第1题起只做8道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "记住死锁的定义要素：多个进程互相等待对方占有的资源，无外力干预便无法推进" },
+    { "id": "G2", "text": "记住四个必要条件的名称与含义：互斥、请求并保持、不可剥夺、循环等待" },
+    { "id": "G3", "text": "准确理解循环等待：进程等待关系首尾相接成环，并能与单向等待区分" },
+    { "id": "G4", "text": "分清「有等待」与「有死锁」：等待链解开则只是阻塞；四条件必要而非充分" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-02-13-cs-112-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-02-13-cs-112-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-02-13-cs-112-s0-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-02-13-cs-112-s0-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-02-13-cs-112-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G4", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第2章 进程与线程 → 死锁 → 「必要条件」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核：q1 对照死锁定义三要素（多进程、互相等待、无外力不可推进）核对三个干扰项分别为性能退化、申请被拒退出、忙等；q2 逐条核对四条件名称，确认干扰项把预防手段（静态分配）或相反属性（可剥夺）混入；q3 核对循环等待的「环」结构，排除周期性行为、按序申请策略、轮询机制三种误读；q4 用「等待链未闭合则解开」推演情境，确认 P2 可完成并释放；q5 从「必要」两个方向（可能死锁需全成立、死锁了必全成立）核对三条正确项，确认「循环等待未必死锁」的反例逻辑（资源多实例时环可解开）。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题；答案下标覆盖 0/1/2/3；五题全部落在「必要条件」小节范围内，未涉及预防/避免/检测与银行家算法",
+    "unverifiedFacts": [
+      "王道指南死锁小节具体页码未核实，manifest 留空",
+      "「死锁」章节在纸书中的准确编号以用户所购版本目录为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:politics-144#0",
+  "assessmentId": "assess-h6-2027-07-01-politics-144-s0-v1",
+  "nodeId": "politics-144",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「物质与意识」1 段，题稿只测物质定义、第一性问题、意识本质与能动作用，不测联系发展、矛盾分析等后续目标。",
+  "scope": {
+    "fingerprint": "68421f7f131f",
+    "scopeVersion": "v1",
+    "taskDate": "2027-07-01",
+    "taskMinutes": 30,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "用户选定的当年合法教材；时政与政策必须按当年大纲更新",
+    "volume": "思想政治理论",
+    "editionNote": "当年教材版本以用户记录为准，未核实",
+    "chapter": "思想政治理论 → 马克思主义基本原理",
+    "section": "「物质与意识」讲解段（当日只读 1 段）",
+    "exercisesScope": "从书签题号开始完成 4 道对应选择题",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "教材版本与页码待核实，范围来自已配置知识点，没有编造章节"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "记住物质的唯一特性是客观实在性，区分根本属性（运动）" },
+    { "id": "G2", "text": "理解物质第一性、意识第二性的唯物主义基本立场" },
+    { "id": "G3", "text": "理解意识是客观存在在人脑中的主观映象，依赖物质" },
+    { "id": "G4", "text": "理解意识的能动作用要以实践和客观规律为前提，并知道反作用" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-07-01-politics-144-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-07-01-politics-144-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-07-01-politics-144-s0-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-07-01-politics-144-s0-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-07-01-politics-144-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G2", "G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（马克思主义基本原理「物质与意识」1 段）与节点目标自编；未引用教材原文整段，不编造领导人讲话，不冒充真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题按马克思主义基本原理通行教材表述复核：物质的唯一特性（客观实在性）与根本属性（运动）两提法分列；唯物/唯心/二元论按第一性问题划分；意识本质按「客观内容+主观形式」两面复核；能动作用按「通过实践+受规律制约」复核；q5 逐项判定，确认「脱离物质独立存在并创造物质」与物质第一性直接矛盾。无数值计算，无需 Fraction 复算。",
+    "result": "5 题答案与通行教材表述一致；四选项互异；单选 4 题、多选 1 题与答案数一致；错误项均对应明确错因（唯心立场、二元论、分泌物说、镜像说、夸大能动、否认反作用、脱离载体）；五题全部落在当日「物质与意识」范围内",
+    "unverifiedFacts": [
+      "用户所选教材的年份版次与页码未核实，manifest 留空",
+      "「物质与意识」小节在纸书中的准确段落划分以用户所购版本为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

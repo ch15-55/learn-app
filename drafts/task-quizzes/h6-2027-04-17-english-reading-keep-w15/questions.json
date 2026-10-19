@@ -1,0 +1,104 @@
+{
+  "taskId": "h6:english-reading#keep#2027-W15",
+  "assessmentId": "assess-h6-2027-04-17-english-reading-keep-w15-v1",
+  "nodeId": "english-130",
+  "questions": [
+    {
+      "id": "h6-2027-04-17-english-reading-keep-w15-q1",
+      "prompt": "对句1 做成分追踪，第一步「找全句谓语」应锁定：",
+      "options": [
+        "in，因为它是主语后面出现的第一个功能词",
+        "opened，它是全句唯一的限定动词，陈述主语的动作",
+        "red，形容词最能直接充当谓语",
+        "slowly，句末副词常被当作谓语核心"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "追踪句1：候选词里 opened 是唯一的限定动词——它有时态、与主语 the girl 构成陈述关系，动作「开门」正是句子的核心事件，故谓语锁定 opened。「in，因为它是主语后面出现的第一个功能词」这一项错：in 是介词，属于定语 in a red coat 的内部成分，不参与谓语竞争；「red，形容词最能直接充当谓语」这一项错：red 在 a red coat 里作定语修饰 coat，形容词只有在系动词后作表语，不能单独作谓语；「slowly，句末副词常被当作谓语核心」这一项错：slowly 说明「开得慢」，修饰谓语 opened，是方式状语。当前知识起作用的一步：追踪的第一步是筛出限定动词，其余词类不进入谓语候选。复习定位：句子主干与基本成分 · 复看「先找谓语」步骤，用句1 演示「筛动词→验限定」的过程。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
+        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-17-english-reading-keep-w15-q2",
+      "prompt": "接着追踪句1 的主语，正确结果是：",
+      "options": [
+        "The little girl（in a red coat 是定语，不进入主干核心）",
+        "The little girl in a red coat 整体作主语，介词短语也是主语的一部分",
+        "a red coat，介词宾语提升为主语",
+        "the door，opened 的宾语倒装充当主语"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "追踪句1：谓语 opened 的陈述对象是「那个小女孩」，主语核心是 The little girl；in a red coat 是紧跟名词的定语（限定「穿红外套的」），little 也是定语——剥离这些修饰层，主干主语就是 The girl。「The little girl in a red coat 整体作主语，介词短语也是主语的一部分」这一项错：介词短语是挂在名词上的修饰层，找主干要剥离，不是主语核心的一部分；「a red coat，介词宾语提升为主语」这一项错：介词宾语只服务于介词短语内部，不能越级充当句子主语；「the door，opened 的宾语倒装充当主语」这一项错：句1 是正常语序，the door 在谓语后作宾语，没有倒装。当前知识起作用的一步：主语=谓语陈述对象的核心，修饰层逐层剥离。复习定位：句子主干与基本成分 · 复看「定语剥离」，把句1 主语的修饰层逐个标出后核对剩余核心。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
+        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-17-english-reading-keep-w15-q3",
+      "prompt": "追踪句2 \"His uncle sent the children some books last week.\" 的双宾结构，标注正确的是：",
+      "options": [
+        "the children 是直接宾语，some books 是间接宾语",
+        "the children 是间接宾语（寄给谁），some books 是直接宾语（寄什么）",
+        "the children 是宾语补足语，some books 是直接宾语",
+        "the children 是主语 His uncle 的同位语"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "追踪句2：sent（寄）带双宾语，先问「寄给谁」——the children 是接受者，作间接宾语；再问「寄什么」——some books 是所寄之物，作直接宾语；改写为 sent some books to the children 后句意不变，可验证双宾结构成立。「the children 是直接宾语，some books 是间接宾语」这一项错：把两个宾语的身份对调了，直接宾语是动作的直接对象（书被寄），间接宾语才是接受者；「the children 是宾语补足语」这一项错：children 不说明 books 的状态或身份，不存在补充关系；「the children 是主语 His uncle 的同位语」这一项错：同位语须指同一对象，uncle 与 children 不是同一人。当前知识起作用的一步：双宾追踪按「谁接受→接什么」两问定位两个宾语。复习定位：句子主干与基本成分 · 复看双宾结构，用句2 演示「两问定位法」。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
+        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-17-english-reading-keep-w15-q4",
+      "prompt": "追踪句3 \"Those students consider the course difficult.\" 中 difficult 的成分，正确链条是：",
+      "options": [
+        "difficult 紧邻名词 the course，是修饰它的定语",
+        "difficult 修饰谓语 consider，说明「考虑」的方式",
+        "consider 先带宾语 the course，difficult 补充说明宾语的状态，是宾语补足语",
+        "difficult 是表语，直接说明主语 Those students"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "追踪句3：consider（认为）属于「认为某物如何」的动词，先带宾语 the course，再由 difficult 补充「课程被认为难」——补的是宾语的状态，构成「动词+宾语+宾语补足语」结构；可用被动检验：The course is considered difficult 成立，正是宾补的标志。「difficult 紧邻名词 the course，是修饰它的定语」这一项错：difficult 在宾语之后，不是定语位置，且它表达的是评判结果而非固有属性；「difficult 修饰谓语 consider，说明『考虑』的方式」这一项错：方式状语回答「怎么考虑」，difficult 说的不是考虑的方式而是课程的属性；「difficult 是表语，直接说明主语 Those students」这一项错：难的是课程不是学生，difficult 与主语没有陈述关系。当前知识起作用的一步：宾补追踪用「被动句还原」检验补语归属。复习定位：句子主干与基本成分 · 复看宾语补足语，用句3 做一次「改为被动句」的检验。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
+        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-04-17-english-reading-keep-w15-q5",
+      "prompt": "四句追踪完毕，下列标注结论正确的有：",
+      "options": [
+        "句1 的主干是 The girl opened the door",
+        "句4 中 south 与 in autumn 都是修饰 fly 的状语",
+        "句2 的主干是 His uncle sent the children some books",
+        "句3 的主干是 Those students consider difficult"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "正确项「句1 的主干是 The girl opened the door」：剥去 little、in a red coat 两个定语与 slowly 一个状语后剩余核心完整；正确项「句4 中 south 与 in autumn 都是修饰 fly 的状语」：fly 是不及物动词，south 表方向、in autumn 表时间，都回答谓语的相关问题，不属主干；正确项「句2 的主干是 His uncle sent the children some books」：双宾语的四个核心成分都须保留，last week 才是可剥的时间状语。「句3 的主干是 Those students consider difficult」这一项错：漏掉了宾语 the course——consider 是及物动词，缺宾语结构不成立，主干应为 Those students consider the course difficult。当前知识起作用的一步：追踪收尾时核对「该保留的宾语是否漏掉」。复习定位：句子主干与基本成分 · 复看「主干核对清单」，四句各写一遍主干再逐项对照。",
+      "materials": {
+        "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
+        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    }
+  ]
+}

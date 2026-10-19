@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-104#1",
+  "assessmentId": "assess-h6-2026-12-12-cs-104-s1-v1",
+  "nodeId": "cs-104",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 5.2 指令执行过程中「微操作」的本小节讲解与例题，题稿只测微操作定义、取指微操作含义、间址周期触发条件与执行序列的差异来源，不测硬布线与微程序实现。",
+  "scope": {
+    "fingerprint": "4b6e24703522",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-12",
+    "taskMinutes": 30,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机组成原理考研复习指导》",
+    "volume": "计算机组成原理",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第5章 中央处理器 → 5.2 指令执行过程",
+    "section": "「微操作」的本小节讲解与例题",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做4道",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "理解微操作是不可再分的最小操作，与微命令一一对应" },
+    { "id": "G2", "text": "读懂取指序列中各条微操作的源、目的与作用，尤其 (MDR)→IR" },
+    { "id": "G3", "text": "掌握间址周期的触发条件：间接寻址才需要额外访存取有效地址" },
+    { "id": "G4", "text": "理解执行周期微操作随操作码与寻址方式而变，而取指序列固定" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-12-cs-104-s1-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-12-cs-104-s1-q2",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-12-cs-104-s1-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-12-cs-104-s1-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-12-12-cs-104-s1-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第5章 中央处理器 → 5.2 指令执行过程 → 「微操作」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立核对：q1 按「不可再分 + 一个微命令驱动」两条判据确认定义，其余三项分别放大到程序段、指令周期、汇编语句；q2 对照取指四条微操作 (PC)→MAR、M(MAR)→MDR、(MDR)→IR、(PC)+1→PC，确认 (MDR)→IR 的源与目的；q3 按直接/间接寻址的访存次数差 1 次确认间址周期来源；q4 按操作码与寻址方式两条自变量核对执行序列差异；q5 逐项验证「取指固定、间址可选、执行随指令变」的格局。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；四道单选答案覆盖 0、1、2 三个位置；五题均在「微操作」小节范围",
+    "unverifiedFacts": [
+      "王道指南 5.2 节页码与课后习题题号未核实，manifest 留空",
+      "取指微操作按 4 条计；若教材采用单总线结构可能拆成 5 条，本题只考 (MDR)→IR 的含义，不依赖总条数"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

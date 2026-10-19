@@ -1,0 +1,139 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:english-vocabulary#keep#2026-W45",
+  "assessmentId": "assess-h6-2026-11-02-english-vocab-keep-w45-v1",
+  "nodeId": "english-129",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿。本节点（english-129 词汇摸底与词根）的第 1 份稿，按「角度档位」分工考「定义与要素」，词表 词表 E 及全部题干、句子素材全新，不与前稿（含 h6-2026-10-26-english-vocab-keep-w44 词表 D 及一轮词表 A/B/C）重复；只测当日范围（回看已学词汇、复看薄弱点），零融合。",
+  "scope": {
+    "fingerprint": "adae81ba3993",
+    "scopeVersion": "v1",
+    "taskDate": "2026-11-02",
+    "taskMinutes": 15,
+    "taskKind": "二轮巩固",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）",
+    "volume": "英语一",
+    "editionNote": "2026年12月初试适用版，封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "英语一 → 词汇",
+    "section": "词汇 · 二轮巩固（今天只读：本周回看这一学习线已经学过的范围；今天只做：复看薄弱点和已有错题）",
+    "exercisesScope": "抽测常见词，不认识的10词写入个人词表并造句（本稿用自编语境句词表，非真题原文）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "页码待核实，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "主动回忆词表 E 目标词在语境句中的核心词义（含 decline 多义中的语境义项）"
+    },
+    {
+      "id": "G2",
+      "text": "依据「冠词＋词＋名词」等句法位置判断词性"
+    },
+    {
+      "id": "G3",
+      "text": "一词多义时靠前后搭配选定符合语境的义项，不硬套第一义"
+    },
+    {
+      "id": "G4",
+      "text": "按二轮巩固要求复看薄弱点：遮住回忆、只补缺口、不编造错题"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-11-02-english-vocab-keep-w45-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-11-02-english-vocab-keep-w45-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-11-02-english-vocab-keep-w45-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-11-02-english-vocab-keep-w45-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2026-11-02-english-vocab-keep-w45-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G4",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 3.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读/只做范围（词汇 · 二轮巩固）与节点目标（主动回忆、词性和语境义）自编；词表 词表 E 与语境句均为自编，非真题原文，不冒充黄皮书原题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核（词汇题，无数值计算）：回查 sharedText 中目标词所在语境句，核对词性判断、词义选择、前缀拆解或情景选词的每一步；逐条核对解析中对各干扰项错因的表述是否与选项内容一一对应；确认每题答案唯一（或多选集合明确）且能由文本推出；确认解析按内容引用选项、无位置指代。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项覆盖 4 个不同位置；五题全部落在当日「词汇 · 二轮巩固」范围内",
+    "unverifiedFacts": [
+      "黄皮书具体页码与题号未核实，manifest 留空",
+      "节点词表（用户个人词表）当日实际内容未提供，本稿按自编词表出题，未冒充个人词表原文"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

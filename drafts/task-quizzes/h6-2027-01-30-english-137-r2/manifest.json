@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:english-137#r2",
+  "assessmentId": "assess-h6-2027-01-30-english-137-r2-v1",
+  "nodeId": "english-137",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本任务为二轮回看，按「适用条件与易混点」档位只测 however/meanwhile/because 的功能辨析、因果直接原因定位、限定语气与限制句识别，素材为全新自编短文 P4，与同节点基础任务短文 P3 不重复。",
+  "scope": {
+    "fingerprint": "0d1e0a3b4134",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-30",
+    "taskMinutes": 30,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）",
+    "volume": "英语一",
+    "editionNote": "2026年12月初试适用版，封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "英语一 → 作者态度与篇章逻辑",
+    "section": "「作者态度与篇章逻辑」节点二轮回看：适用条件与易混点（转折、因果、例证与语气）",
+    "exercisesScope": "沿「作者态度与篇章逻辑」做配套强化或综合练习（自编短文 P4 及配套题）",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "辨析 however、because、meanwhile、for now 等信号词的功能" },
+    { "id": "G2", "text": "定位因果链中的直接原因（when funding dried up）" },
+    { "id": "G3", "text": "判断作者语气中的限定与不确定表述（will have to wait）" },
+    { "id": "G4", "text": "识别对乐观信息的限制句（This does not mean…）" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-30-english-137-r2-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-01-30-english-137-r2-q2",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-30-english-137-r2-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    },
+    {
+      "id": "h6-2027-01-30-english-137-r2-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-01-30-english-137-r2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 0.5
+    }
+  ],
+  "totalEstimatedMinutes": 3.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（回看「作者态度与篇章逻辑」的适用条件和易混点）与节点目标（转折、因果、例证与语气）自编短文 P4 与题目；未引用任何真题原文，不冒充真题原题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复核：q1 核对 however 前后「早期失败→近年改观」的信息方向，并排除「举例」「监管结果」「消费者现状」三处错位；q2 核对 when funding dried up 为倒闭的直接原因，三个干扰项分别对应开头旧问题、无中生有的配送变慢、与倒闭无因果的监管研究；q3 核对 meanwhile 的「并行」功能并与 therefore（顺承）、however（转折）区分；q4 核对 will have to wait 的「尚无定论」语气，其余三项分别与补贴依赖、无时间表、正面进展的原文信息矛盾；q5 逐项核对 however 功能、because 因果、限制句内容，排除「已稳定盈利」（与 search for a profitable model 及倒闭案例矛盾）。全部答案均可由短文 P4 原文唯一推出。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项分布 0/3/2/3 共3个不同位置）、多选1题，与答案数一致；五题全部落在当日「作者态度与篇章逻辑」二轮回看范围内",
+    "unverifiedFacts": [
+      "黄皮书对应页码与题号未核实，manifest 留空",
+      "短文 P4 为自编，非用户当日所读纸书原文"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

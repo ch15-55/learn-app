@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:english-131#0",
+  "assessmentId": "assess-h6-2026-11-05-english-131-s0-v1",
+  "nodeId": "english-131",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步为「时态、语态与非谓语」第 1 小步（基础），题稿只测定义与要素：过去完成时的时间锚点、被动语态的构成与选用、不定式作目的状语、分词的逻辑主语，不测从句内容（english-132 起才学）。",
+  "scope": {
+    "fingerprint": "89365a87d07a",
+    "scopeVersion": "v1",
+    "taskDate": "2026-11-05",
+    "taskMinutes": 45,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）",
+    "volume": "英语一",
+    "editionNote": "2026年12月初试适用版，封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "英语一 → 时态、语态与非谓语",
+    "section": "「时态、语态与非谓语」第 1 小步：谓语时态与非谓语逻辑主语的讲解与例句",
+    "exercisesScope": "当日精读 4 句并做本篇阅读第 1 题；题稿只围绕本小节自编，不指定书内题号",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "理解过去完成时 had done 的时间锚点：动作发生在过去某一时刻之前（过去的过去）" },
+    { "id": "G2", "text": "掌握被动语态的选用条件（主语为动作承受者）与构成式 be＋过去分词" },
+    { "id": "G3", "text": "认识非谓语三大形式之一的不定式，能识别句首 to do 作目的状语的功能" },
+    { "id": "G4", "text": "理解分词的逻辑主语须与主句主语一致，能确定分词短语的逻辑主语" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-11-05-english-131-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-11-05-english-131-s0-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-11-05-english-131-s0-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-11-05-english-131-s0-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-11-05-english-131-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G2", "G3", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    }
+  ],
+  "totalEstimatedMinutes": 5.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（时态、语态与非谓语 · 小步1：先找主干再精读，目标「谓语时态与非谓语逻辑主语」）与节点目标自编；全部例句为自编，未引用纸书原文，不冒充真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立核对语法事实：q1 复核 By the time he arrived, we had left. 两动作先后（leave 先于 arrive），确认干扰项分别对应「现在完成时误用」「had 表反复」「从句误加完成式」三种误读；q2 复核 the bridge 为 build 的承受者、was built 为一般过去时被动；q3 复核句首 to catch 为目的状语、全句唯一谓语为 got up；q4 复核 walking 的逻辑主语为主句主语 I（悬垂分词概念仅作错因说明）；q5 逐项判定四条论断真假，错误项用 q3 例句给出反例。四个例句均与本节点二轮稿（h6-2026-12-26-english-131-r2）及同批次其他任务例句不同。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项位置为 3/1/0/2，覆盖 4 个不同下标；全部内容落在当日小步范围内",
+    "unverifiedFacts": [
+      "黄皮书对应讲解页码未核实，manifest 留空",
+      "「时态、语态与非谓语」小节在纸书中的准确段落划分以用户所购版本为准"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "taskId": "h6:english-reading#keep#2027-W6",
+  "assessmentId": "assess-h6-2027-02-08-english-reading-keep-w6-v1",
+  "nodeId": "english-130",
+  "questions": [
+    {
+      "id": "h6-2027-02-08-english-reading-keep-w6-q1",
+      "prompt": "精读句1 \"The workers on the night shift repaired the broken machine yesterday.\" 中，全句的主语是什么？",
+      "options": [
+        "shift，因为它紧邻谓语 repaired",
+        "machine，因为它是动作的承受者",
+        "The workers，on the night shift 只是修饰它的介词短语",
+        "on the night shift，介词短语可以单独充当主语"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "证据句：\"The workers on the night shift repaired the broken machine yesterday.\" 这个句子的典型误判是让介词短语里的名词抢走主语位置：on the night shift 是修饰 The workers 的介词短语（上夜班的工人们），真正的动作发出者是工人——谓语 repaired 的主语是 The workers，night shift 只回答「哪些工人」。「shift，因为它紧邻谓语 repaired」这一项错：与谓语相邻不是主语判定条件，shift 被关在介词 on 之后，不能作主语；「machine，因为它是动作的承受者」这一项错：承受动作的是宾语身份，the broken machine 是 repaired 的宾语；「介词短语可以单独充当主语」这一项错：介词短语只能作修饰语或状语，英语简单句的主语由名词（短语）充当。当前知识起作用的一步：主语核心与介词短语的分离是找主干的第一刀。复习定位：句子主干与基本成分 · 二轮巩固复看典型误判（介词短语内名词冒充主语）。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-08-english-reading-keep-w6-text-1",
+        "sharedText": "句1: The workers on the night shift repaired the broken machine yesterday.\n句2: The letter that arrived this morning contained good news.\n句3: The children kept the room tidy during the holiday.\n句4: Her brother sent her a birthday card last week.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-02-08-english-reading-keep-w6-q2",
+      "prompt": "精读句2 \"The letter that arrived this morning contained good news.\" 中，全句的谓语是什么？",
+      "options": [
+        "arrived，它是句中第一个出现的动词",
+        "that，它是引导定语从句的关系词",
+        "good news，它是谓语后面的成分",
+        "contained，它是主句的谓语动词"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "证据句：\"The letter that arrived this morning contained good news.\" 这个句子的典型误判是把从句谓语当成主句谓语：句中有两个限定动词——arrived（过去式）位于 that 引导的定语从句内，说明「信是今天早上到的」；contained 才是主句谓语，主语是 The letter，宾语是 good news。「arrived，先出现的动词就是主句谓语」这一项错：出现顺序不是判定条件，arrived 被关在 that 从句里，服务的对象是 the letter 的修饰；「that 可以承担谓语功能」这一项错：that 在这里只是引导定语从句的关系词，本身没有词汇意义和时态，不能作谓语；「名词短语也能作谓语」这一项错：good news 是 contained 的宾语，英语陈述句谓语由动词（短语）充当，名词短语不作谓语。当前知识起作用的一步：先数限定动词、再分「从句内/主句内」，才能锁定主句谓语。复习定位：句子主干与基本成分 · 二轮巩固复看典型误判（从句谓语顶替主句谓语）。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-08-english-reading-keep-w6-text-1",
+        "sharedText": "句1: The workers on the night shift repaired the broken machine yesterday.\n句2: The letter that arrived this morning contained good news.\n句3: The children kept the room tidy during the holiday.\n句4: Her brother sent her a birthday card last week.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-02-08-english-reading-keep-w6-q3",
+      "prompt": "精读句3 \"The children kept the room tidy during the holiday.\" 中，tidy 是什么句子成分？",
+      "options": [
+        "定语，修饰 the room，表示「整洁的房间」",
+        "第二个宾语，与 the room 并列作 kept 的宾语",
+        "状语，说明 kept 这个动作的方式进行",
+        "宾语补足语，说明 the room 被保持的状态"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "证据句：\"The children kept the room tidy during the holiday.\" 这个句子的典型误判是把宾补当定语或第二个宾语：keep＋宾语＋形容词是「使……保持某种状态」的句型，tidy 位于宾语 the room 之后、说明房间被保持的状态（保持整洁），是宾语补足语——孩子们假期里保持房间整洁。「定语，修饰 the room」这一项错：定语要在名词前或紧邻限定（the tidy room 才是「整洁的房间」），tidy 在宾语之后且句子强调的是「保持」这一结果；「第二个宾语」这一项错：双宾语的两个成分都是名词性、彼此并列（可对照句4 的 her 和 a birthday card），tidy 是形容词，不能与 the room 并列作宾语；「状语，说明方式」这一项错：去掉 tidy 句子变成「孩子们保持着房间」，「保持整洁」的含义就丢了——它是句型的必要成分，不是可删的方式附加语。当前知识起作用的一步：宾语后的形容词先用句型条件核对，再定宾补身份。复习定位：句子主干与基本成分 · 二轮巩固复看典型误判（宾补误当定语或双宾语）。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-08-english-reading-keep-w6-text-1",
+        "sharedText": "句1: The workers on the night shift repaired the broken machine yesterday.\n句2: The letter that arrived this morning contained good news.\n句3: The children kept the room tidy during the holiday.\n句4: Her brother sent her a birthday card last week.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-02-08-english-reading-keep-w6-q4",
+      "prompt": "精读句4 \"Her brother sent her a birthday card last week.\" 中，her 和 a birthday card 各是什么成分？",
+      "options": [
+        "双宾语：her 是间接宾语，a birthday card 是直接宾语",
+        "宾语补足语：card 补充说明 her 的身份",
+        "只有 a birthday card 是宾语，her 是所有格代词",
+        "her 是地点状语，card 才是唯一宾语"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "证据句：\"Her brother sent her a birthday card last week.\" 这个句子的典型误判是把双宾语看成宾补：send＋人＋物是「给某人送某物」的双宾结构——her（她）是动作的接受者即间接宾语，a birthday card 是被送的东西即直接宾语，两个宾语都直接与谓语 sent 搭配。「宾语补足语」这一项错：card 是被送出的实物，不是在说明 her 的身份或状态（对照「他们选他当队长」中队长才是补身份），句型是 send sb sth 而非 send sb to be sth；「只有 a birthday card 是宾语」这一项错：her 是人称代词宾格，不是所有格（所有格是 her 单独用如 her book），「送她」里 her 已是谓语的间接对象；「her 是地点状语」这一项错：地点要用介词短语表达（to her 才带介词），her 直接跟在 sent 后不带介词，是间接宾语的标志位置。当前知识起作用的一步：区分双宾语与宾补的判据是「第二个成分是受物还是补身份」。复习定位：句子主干与基本成分 · 二轮巩固复看典型误判（双宾语误当宾语补足语）。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-08-english-reading-keep-w6-text-1",
+        "sharedText": "句1: The workers on the night shift repaired the broken machine yesterday.\n句2: The letter that arrived this morning contained good news.\n句3: The children kept the room tidy during the holiday.\n句4: Her brother sent her a birthday card last week.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-02-08-english-reading-keep-w6-q5",
+      "prompt": "为避免找主干时的典型误判，下列做法正确的有？",
+      "options": [
+        "先数限定动词再分主句从句，防止把从句谓语当主句谓语（如句2）",
+        "把介词短语先括起来，不让短语里的名词冒充主语（如句1）",
+        "宾语后出现形容词时先核对句型，再决定它是不是宾语补足语（如句3）",
+        "谓语前面紧挨着的名词一律当主语，不必再看它在什么结构里"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "正确项 0：句2 中 arrived 与 contained 都是限定动词，先分清「从句内/主句内」才能锁定 contained，顺序颠倒必然误判。正确项 1：句1 中 on the night shift 先括起来，剩下的 The workers…repaired… 主干一目了然，shift 无从冒充主语。正确项 2：句3 中 tidy 若不核对 keep＋宾语＋形容词句型，就会被当成定语或第二个宾语。错误项 3：位置紧邻不是主语判定条件——句1 中紧邻谓语的恰恰是介词短语末尾的 shift，真正的主语 The workers 反而隔着一个介词短语；判定要看名词是否处于主语结构位置、是否发出或承受动作，不能只看距离。当前知识起作用的一步：把「数动词→括介词短语→核句型→验位置」连成防误判清单。复习定位：句子主干与基本成分 · 二轮巩固复看典型误判清单（主语、谓语、宾补、双宾语四类）。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-08-english-reading-keep-w6-text-1",
+        "sharedText": "句1: The workers on the night shift repaired the broken machine yesterday.\n句2: The letter that arrived this morning contained good news.\n句3: The children kept the room tidy during the holiday.\n句4: Her brother sent her a birthday card last week.",
+        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+      }
+    }
+  ]
+}

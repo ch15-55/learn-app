@@ -1,0 +1,104 @@
+{
+  "taskId": "h6:english-140#r2",
+  "assessmentId": "assess-h6-2027-02-04-english-140-r2-v1",
+  "nodeId": "english-140",
+  "questions": [
+    {
+      "id": "h6-2027-02-04-english-140-r2-q1",
+      "prompt": "翻译一道句子题时，规范的解题步骤应当是：",
+      "options": [
+        "先拆清句子主干与修饰关系，再在语境中确定词义，最后按中文习惯重组表达",
+        "先按词典第一个义项逐词直译，再严格按英文语序排成中文",
+        "先凭语感写成中文，句子结构等到写不下去时再回头分析",
+        "先只抓关键词的意思，主干与修饰关系不必单独分析"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "翻译的核心工作是三步：先做结构分析，找出主谓宾和各层修饰关系；再做词义选择，结合语境在多个义项中锁定最贴切的一个；最后做中文表达，按中文的语序和习惯重组，而不是照搬英文结构。「先按词典第一个义项逐词直译，再严格按英文语序排成中文」这一项错：词典首义常常不合语境，逐词直译加照搬英文语序正是翻译腔的两大来源；「先凭语感写成中文，结构写不下去再回头分析」这一项错：结构分析是起点，语感先行会把主从关系理错，事后补救容易漏译或错译；「先只抓关键词的意思，主干与修饰关系不必单独分析」这一项错：只对关键词不管结构，修饰关系挂错对象后整句意思会偏。当前知识起作用的一步：把翻译拆成结构分析、词义选择、中文表达三个环节，并按顺序执行。复习定位：「翻译」小节 · 结构分析（节点目标：结构分析、词义选择与中文表达）；任选一句做过的翻译题，先把主干和修饰关系用括号标出来再动笔。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "note": "自编语境句，非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-02-04-english-140-r2-q2",
+      "prompt": "翻译素材第 1 句 “Not every student who studies hard passes the exam easily.” 中，not every 的含义与译法应当是：",
+      "options": [
+        "所有刻苦学习的学生都不容易通过考试，整句全盘否定",
+        "并非每个刻苦学习的学生都轻松通过考试，保留部分否定的量",
+        "每个刻苦学习的学生都能通过考试，只译肯定部分",
+        "有些不刻苦的学生反而轻松通过，把否定对象换到不刻苦者身上"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "not every 是部分否定：否定词 not 作用于 every，意思是「并非每一个都」，译文须同时保住否定和数量范围——“并非每个刻苦学习的学生都轻松通过考试”。「所有刻苦学习的学生都不容易通过考试」这一项错：那是全否定（no student 或 every…not 的误解），把「部分不是」扩大成「全都不是」，既丢了原句的量，也加重了否定；「每个刻苦学习的学生都能通过考试」这一项错：为了句子顺口把 not 直接删掉，这正是节点易错点——翻译不得随意删掉否定词；「有些不刻苦的学生反而轻松通过」这一项错：原句根本没有谈论不刻苦的学生，把否定转移到句外的新对象上，条件范围被改变了。当前知识起作用的一步：识别 not＋every 的部分否定结构，并核对译文是否同时保留否定与数量。复习定位：「翻译」小节 · 词义选择（易混点：否定、数量与条件范围的保留）；把 not every / every…not / none 三种情况各译一遍，对比否定范围的差别。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "note": "自编语境句，非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-02-04-english-140-r2-q3",
+      "prompt": "翻译素材第 3 句 “More than one factor contributed to the decline in sales.” 中，contributed to 的意思是：",
+      "options": [
+        "捐赠、捐助",
+        "抑制、拖累并使之逆转",
+        "促成、是……的原因之一",
+        "如实记录并对外公布"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "证据句（素材第 3 句）：“More than one factor contributed to the decline in sales.” 宾语是 the decline in sales「销售下滑」，主语是 factor「因素」，因素对结果的关系是「促成」，全句译为“不止一个因素促成了销售的下滑”。「捐赠、捐助」不对：那是 contribute money to the charity 一类对具体钱物的用法，本句宾语是抽象的下滑趋势，不存在捐给谁；「抑制、拖累并使之逆转」不对：句中下滑已经发生，因素是推动它而不是阻止或扭转它，方向说反了；「如实记录并对外公布」不对：contribute 没有公布义，句子也没有任何记录、披露的内容。当前知识起作用的一步：由主语（factor）与宾语（decline）的搭配关系在多个义项中选定位。复习定位：「翻译」小节 · 词义选择；把 contribute to 与 result in、lead to 归为一组「因素→结果」搭配各造一句，注意主语必须是原因的一方。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "note": "自编语境句，非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-02-04-english-140-r2-q4",
+      "prompt": "翻译素材第 2 句 “The committee delayed the meeting until all members had submitted their reports.” 中，主句的主干是：",
+      "options": [
+        "The meeting delayed the committee，until 从句作定语修饰 the meeting",
+        "delayed 在此是形容词作表语，全句为系表结构",
+        "until all members 是介词短语，单独修饰主语 the committee",
+        "The committee delayed the meeting，until 引导时间状语从句"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "这句的主干是“委员会推迟了会议”：主语 the committee，谓语 delayed，宾语 the meeting；until all members had submitted their reports 是时间状语从句，说明推迟到的界限。注意 had submitted 是过去完成时，表示提交发生在推迟这个动作设立的时间点之前。「The meeting delayed the committee」这一项错：主宾颠倒，delay 的施动者是有决定权的委员会，被推迟的是会议；「delayed 在此是形容词作系表结构」不对：delay 是及物动词且带了宾语 the meeting，若是系表结构后面不会接宾语；「until all members 是介词短语修饰 the committee」不对：until 后面跟的是含主谓（all members had submitted）的完整从句，是状语从句，而且它修饰的是推迟动作的时间界限，不是委员会。当前知识起作用的一步：结构分析先行，先定主干再挂状语从句，从句时态的完成含义在译文中要交代。复习定位：「翻译」小节 · 结构分析（主干与 until 时间状语从句）；给这句先画「主—谓—宾」三框，再把 until 从句用箭头挂到谓语上。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "note": "自编语境句，非用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-02-04-english-140-r2-q5",
+      "prompt": "关于翻译中否定、数量与条件范围的处理，下列做法正确的有：",
+      "options": [
+        "not every 表示部分否定，译文要保留「并非都」的量，不能译成全都",
+        "原文的否定词不可以为了句子顺口而随意删去",
+        "until 引导的时间界限要译出「直到……为止」的范围，不能只译动作不译界限",
+        "为了中文更通顺，可以把 until 从句里的完成时含义省略不译"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "「not every 表示部分否定……」这一项：否定词落在 every 上，范围是「并非每一个」，译成「全都」就把部分否定放大成全否定。「原文的否定词不可以为了句子顺口而随意删去」这一项：这正是节点核对过的易错点——翻译应保留否定、数量和条件范围，删否定词会改变句义真假。「until 引导的时间界限要译出……」这一项：until 是条件范围的一部分，只译「推迟了会议」不译「直到所有成员都交了报告」就丢了信息。「可以把 until 从句里的完成时含义省略不译」这一项错：had submitted 的完成时表明提交先于推迟决定，省掉它会造成时间顺序错乱，属于为顺口牺牲准确。当前知识起作用的一步：以「否定、数量、条件范围三项必须保留」为核对清单逐句自查。复习定位：「翻译」小节 · 中文表达（核对清单：否定、数量、条件范围）；把自己最近一次译文逐项对照这三条检查一遍。",
+      "materials": {
+        "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "note": "自编语境句，非用户当日真题文章；本组题目为自编"
+      }
+    }
+  ]
+}

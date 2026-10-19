@@ -1,0 +1,84 @@
+{
+  "taskId": "h6:english-133#0",
+  "assessmentId": "assess-h6-2026-11-18-english-133-s0-v1",
+  "nodeId": "english-133",
+  "questions": [
+    {
+      "id": "h6-2026-11-18-english-133-s0-q1",
+      "prompt": "The manager, tired after the long meeting, left the office early. 一句中，tired after the long meeting 是什么成分？",
+      "options": [
+        "谓语的一部分，与 left 并列作谓语",
+        "定语从句，修饰 the long meeting",
+        "插入语，补充说明主语的状态",
+        "宾语补足语，说明 the office"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "全句唯一谓语是 left；tired after the long meeting 用双逗号隔开、放在主语后面，补充说明 the manager 开会后的状态，删去后句子 The manager left the office early. 依然完整——这是插入语的典型形态，主干为 The manager left the office early.（与节点易错点「主干不是从句部分」同理）。 「谓语的一部分，与 left 并列」不对：形容词短语 tired... 没有时态变化，不能与谓语动词并列；「定语从句，修饰 the long meeting」不对：它没有连接词和从句结构，也不紧跟 the long meeting；「宾语补足语，说明 the office」不对：它与 the office 之间没有任何逻辑主谓或主表关系。当前知识的作用点：用「双逗号隔开＋删去后主干完整」识别插入语并还原主干。复习定位：长难句拆解 · 主干与插入语，把这句的插入语括起来后默读一遍主干。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-18-english-133-s0-q2",
+      "prompt": "This decision, in my view, is hard to accept. 一句中，in my view 是什么成分？",
+      "options": [
+        "插入语，表示说话人的看法",
+        "主语的同位语，指代 decision",
+        "表语，说明 decision 的性质",
+        "宾语，作 accept 的对象"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "in my view 用双逗号隔开插在主语和谓语之间，表示「在我看来」这一说话人态度，删去后句子 This decision is hard to accept. 完整不变，属插入语。「主语的同位语，指代 decision」不对：它不解释 decision 的内容，只是评注性短语；「表语，说明 decision 的性质」不对：本句表语是 hard to accept，is 后面没有位置给 in my view；「宾语，作 accept 的对象」不对：accept 的对象就是 this decision，由不定式短语的逻辑宾语承担，与 in my view 无关。当前知识的作用点：评注性短语作插入语时与句子语法结构脱钩，找主干时先剔除。复习定位：长难句拆解 · 主干与插入语，划出本句主干并另举一个 in other words 类插入语。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-18-english-133-s0-q3",
+      "prompt": "When asked about the plan, he kept silent. 一句中，从句省略了 he was。这种省略成立的前提是：",
+      "options": [
+        "从句动词是原形 ask，省去 be 即可",
+        "主句谓语 kept 是过去式，允许省略",
+        "when 引导的从句都必须省去主语和 be",
+        "从句主语与主句主语一致且谓语含 be"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "完整形式是 When he was asked about the plan；省略成立的前提有两个：从句主语 he 与主句主语 he 一致、从句谓语含 be 动词（was asked），两者同时满足才能缩成 When asked...「从句动词是原形 ask，省去 be 即可」不对：ask 在完整式里是过去分词，不是原形；「主句谓语 kept 是过去式，允许省略」不对：主句谓语形式与从句能否省略无关；「when 引导的从句都必须省去主语和 be」不对：When he was asked... 完整形式照样正确，省略是有条件的选择。当前知识的作用点：省略是把「相同主语＋be」压缩掉，识别时先在脑子里补回来。复习定位：长难句拆解 · 省略，把这句补全后再压缩，各读一遍。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-18-english-133-s0-q4",
+      "prompt": "The company announced a new policy. It will take effect next month. 两句中，it 指代的是：",
+      "options": [
+        "the company，政策的制定者",
+        "the new policy，上句提到的政策",
+        "next month，生效的起始时间",
+        "整句话，概括上文的全部内容"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "第二句说「它将于下月生效」，能「生效」的是 policy 而非公司或月份；it 承接上句的 a new policy，指代由语义搭配确定，不靠位置远近。「the company，政策的制定者」不对：公司不能「生效」，语义搭配不通；「next month，生效的起始时间」不对：next month 已在句中作时间状语，it 若指它则同语反复；「整句话，概括上文的全部内容」不对：it 是单数名词性代词，指代具体事物，不指整个句子。当前知识的作用点：指代词的还原靠「语义搭配＋上文已出现的名词」，这是长难句阅读的基本动作。复习定位：长难句拆解 · 指代，回原文把 it 换成被指代的名词并通读。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-18-english-133-s0-q5",
+      "prompt": "关于长难句拆解的要素，下列表述正确的有：",
+      "options": [
+        "先删插入语和修饰成分，主干会立刻清晰",
+        "插入语常用双逗号隔开，删去后句子仍完整",
+        "状语从句省略主语和 be 的前提是主语与主句一致",
+        "代词 it 总是指代离它最近的那个名词"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "「先删插入语和修饰成分，主干会立刻清晰」正确：这是拆解长难句的基本顺序，先剔除次要信息再核对主谓。「插入语常用双逗号隔开，删去后句子仍完整」正确：tired after the long meeting、in my view 都符合这一形态。「状语从句省略主语和 be 的前提是主语与主句一致」正确：When asked about the plan, he kept silent. 即如此，主语不一致则不能省。「代词 it 总是指代离它最近的那个名词」不对：it 的指代由语义搭配决定，如 The company announced a new policy. It will take effect next month. 中 it 指政策而非最近的公司，按「最近名词」机械还原会读错。当前知识的作用点：删插入语、补省略、还原指代三个动作合起来，长句就还原成简单句。复习定位：长难句拆解 · 小节整体回看，选一个已读长句完整走一遍三步。",
+      "materials": null
+    }
+  ]
+}

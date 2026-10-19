@@ -1,0 +1,114 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-127#1",
+  "assessmentId": "assess-h6-2026-12-29-cs-127-s1-v1",
+  "nodeId": "cs-127",
+  "revision": 1,
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 6.5 万维网与HTTP 的本小节讲解与例题，题稿按「适用条件与前提」角度只测 HTTP 特点、持久/非持久连接的代价差异与 RTT 计算，不测 DNS、邮件与 FTP（其他小步内容）。",
+  "scope": {
+    "fingerprint": "843d6ef174fd",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-29",
+    "taskMinutes": 60,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "计算机网络",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准",
+    "chapter": "第6章 应用层 → 6.5 万维网与HTTP",
+    "section": "「HTTP」的本小节讲解与例题",
+    "exercisesScope": "本章课后习题·选择题，找本小节对应题，从第1题起只做8道，不额外加整套题",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "讲解p289–294、习题p295起为计划所列页码，未核实具体题目，不编页码/题号"
+  },
+  "coreGoals": [
+    { "id": "G1", "text": "准确说出 HTTP「无状态」的含义，并与「无连接」区分" },
+    { "id": "G2", "text": "判断非持久连接代价增大的适用情形（每对象一次 TCP 连接，约 2 个 RTT）" },
+    { "id": "G3", "text": "会算非持久连接串行取多个对象的总 RTT 开销" },
+    { "id": "G4", "text": "说明持久连接与流水线方式各自在何时缩短总时间" }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-29-cs-127-s1-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G1"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-29-cs-127-s1-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-29-cs-127-s1-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-29-cs-127-s1-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-12-29-cs-127-s1-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G1", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 1,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据任务当日 customSource 只读范围（第6章 应用层 → 6.5 中「HTTP」本小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立复算：q1 逐项核对「无状态」与「无连接」「报文含状态数据」「响应随机」的区分；q2 核对非持久连接每对象 2 个 RTT 的适用前提与三个干扰项的反例性；q3 用整数算术复算 (1+3)×2=8 个 RTT，并复核 5（持久算法误用）、4（漏握手）、10（凭空加 0.5）三个错源；q4 核对持久连接复用与流水线的收益条件；q5 逐项判定文本协议、明文不加密、TCP 80 与「无状态但可用 Cookie 关联会话」。",
+    "result": "5 题答案与解析复核一致；RTT 复算 4×2=8 正确；四选项互异；单选 4 题（正确项分布 0/2/1/3 共 4 个位置）、多选 1 题，与答案数一致；五题全部落在当日 6.5 中「HTTP」小节范围内",
+    "unverifiedFacts": [
+      "王道指南 6.5 具体页码（讲解p289–294、习题p295起）与课后习题题号未逐题核实",
+      "「每对象约 2 个 RTT」为忽略传输时延与请求开销的教学口径，实际时延与实现有关（题干已声明忽略条件）"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}
