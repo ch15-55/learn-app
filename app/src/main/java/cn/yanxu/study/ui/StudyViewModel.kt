@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cn.yanxu.study.YanXuApp
 import cn.yanxu.study.data.*
+import cn.yanxu.study.engine.rethrowIfCancelled
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
@@ -101,14 +102,20 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     if(deleteIfEqual!=null && value==deleteIfEqual){ if(repo.dao.versions().any{it.id==key})repo.dao.deleteVersion(key) }
                     else repo.putRecord(key,value)
                     state.value=repo.snapshot()
-                } }.onFailure { message.value="草稿保存失败，请检查存储空间" }
+                } }.onFailure { error ->
+                    error.rethrowIfCancelled()
+                    message.value="草稿保存失败，请检查存储空间"
+                }
             }
         }
     }
     /** epoch 不一致时放弃。提交前先抬高 epoch，迟到的保存不能把已封存的草稿写回来。空选择也是有效修改。 */
     fun saveQuizDraft(id:String,draft:QuizDraft,epoch:Int){viewModelScope.launch{actions.withLock{
         if((draftEpoch["quiz-draft:$id"] ?: 0)!=epoch)return@withLock
-        runCatching{withContext(Dispatchers.IO){repo.db.withTransaction{repo.putRecord("quiz-draft:$id",draft)};state.value=repo.snapshot()}}.onFailure{message.value="答题草稿保存失败，请检查存储空间"}
+        runCatching{withContext(Dispatchers.IO){repo.db.withTransaction{repo.putRecord("quiz-draft:$id",draft)};state.value=repo.snapshot()}}.onFailure{error->
+            error.rethrowIfCancelled()
+            message.value="答题草稿保存失败，请检查存储空间"
+        }
     }}}
     fun refresh()=act { }
     fun reconcileSchedule() {

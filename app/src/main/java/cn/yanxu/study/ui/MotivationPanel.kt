@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import cn.yanxu.study.data.*
+import cn.yanxu.study.engine.rethrowIfCancelled
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -19,7 +20,10 @@ import kotlinx.coroutines.withContext
     var line by remember(kind){mutableStateOf<MotivationLine?>(null)}
     var changing by remember{mutableStateOf(false)}
     val scope=rememberCoroutineScope()
-    LaunchedEffect(kind){runCatching{withContext(Dispatchers.IO){vm.repo.motivation.current(kind)}}.onSuccess{line=it}.onFailure{vm.message.value="文案暂时无法读取，请检查存储空间后重试"}}
+    LaunchedEffect(kind){runCatching{withContext(Dispatchers.IO){vm.repo.motivation.current(kind)}}.onSuccess{line=it}.onFailure{error->
+        error.rethrowIfCancelled()
+        vm.message.value="文案暂时无法读取，请检查存储空间后重试"
+    }}
     Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
         if(canSwitch)Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             Voice.entries.forEach{v->FilterChip(kind==v,{voice=v.name},label={Text(v.label)})}
@@ -27,7 +31,7 @@ import kotlinx.coroutines.withContext
         line?.let{shown->
             Column(Modifier.fillMaxWidth().clickable(enabled=!changing && shown.remaining>0,role=Role.Button,onClickLabel="换一句${kind.label}") {
                 changing=true
-                scope.launch { try { line=withContext(Dispatchers.IO){vm.repo.motivation.next(kind)} ?: shown } catch(e:Exception){vm.message.value="文案记录保存失败，请检查设备存储空间后重试"} finally {changing=false} }
+                scope.launch { try { line=withContext(Dispatchers.IO){vm.repo.motivation.next(kind)} ?: shown } catch(e:Exception){e.rethrowIfCancelled();vm.message.value="文案记录保存失败，请检查设备存储空间后重试"} finally {changing=false} }
             }.padding(vertical=8.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
                 Text(shown.text,style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.primary)
                 Text(if(shown.remaining>0)"${kind.label} · 点一下换一句 · 还有${shown.remaining}句没看过" else "这组${vm.repo.motivation.size(kind)}句已全部看过，已停止切换，避免重复。",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)

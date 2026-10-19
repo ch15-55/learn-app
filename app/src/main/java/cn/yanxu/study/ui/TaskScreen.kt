@@ -37,6 +37,7 @@ import cn.yanxu.study.data.*
 import cn.yanxu.study.guard.endExternalPicker
 import cn.yanxu.study.guard.launchExternalPicker
 import cn.yanxu.study.engine.Planner
+import cn.yanxu.study.engine.rethrowIfCancelled
 import cn.yanxu.study.engine.TaskGuide
 import cn.yanxu.study.engine.Encouragement
 import cn.yanxu.study.engine.StudyMaterials
@@ -311,7 +312,9 @@ import kotlinx.coroutines.launch
               else {
                   vm.repo.complete(task,finishAccuracy,finishIndependence,finishWaiver,finishMode,note,progress)
                   vm.repo.dao.deleteVersion(noteKey)
-                  scheduleFailed=runCatching{vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)}.isFailure
+                  val planned=runCatching{vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)}
+                  planned.exceptionOrNull()?.rethrowIfCancelled()
+                  scheduleFailed=planned.isFailure
                   if(scheduleFailed)vm.repo.putRecord("schedule-retry",LocalDate.now().plusDays(1).toString())
               }
           }){err->

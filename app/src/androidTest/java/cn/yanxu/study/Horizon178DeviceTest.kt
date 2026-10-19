@@ -1,5 +1,6 @@
 package cn.yanxu.study
 
+import android.graphics.Bitmap
 import android.os.Build
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -12,6 +13,7 @@ import cn.yanxu.study.engine.FoundationSummary
 import kotlinx.coroutines.*
 import org.junit.*
 import org.junit.Assert.*
+import java.io.File
 import java.time.LocalDate
 
 /** 首页点开含 # 的任务，做完一小步但不结束小节，再从计划页重排。 */
@@ -20,6 +22,13 @@ class Horizon178DeviceTest {
     private val app = ApplicationProvider.getApplicationContext<YanXuApp>()
     private val today = LocalDate.now()
     private val taskId = "h6:math-008#0"
+
+    private fun capture(name:String) {
+        rule.waitForIdle()
+        val bitmap=InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
+        File(app.getExternalFilesDir(null),"ui1716-$name.png").outputStream().use{bitmap.compress(Bitmap.CompressFormat.PNG,100,it)}
+        bitmap.recycle()
+    }
 
     @Before fun seed() {
         Assume.assumeTrue(Build.HARDWARE in listOf("ranchu", "goldfish"))
@@ -59,8 +68,10 @@ class Horizon178DeviceTest {
 
     @Test fun hashTaskOpensPartialStepContinuesAndReplanStaysInsideMarch() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            rule.waitUntil(30000) { rule.onAllNodesWithText("数列极限·路由验收").fetchSemanticsNodes().isNotEmpty() }
-            rule.onNodeWithText("数列极限·路由验收").performClick()
+            // 首页焦点卡用章节短标题。完整任务名在点进任务后才显示，不能拿未展开的全名当超时。
+            rule.waitUntil(30000) { rule.onAllNodesWithText("数列极限").fetchSemanticsNodes().isNotEmpty() }
+            capture("home-short-title")
+            rule.onAllNodesWithText("数列极限").onFirst().performClick()
             rule.waitUntil(10000) { rule.onAllNodesWithText("学习任务").fetchSemanticsNodes().isNotEmpty() }
             assertEquals(0, rule.onAllNodesWithText("任务已重排，请返回查看新的安排。").fetchSemanticsNodes().size)
             assertTrue(rule.onAllNodesWithText("数列极限·路由验收").fetchSemanticsNodes().isNotEmpty())
@@ -85,12 +96,15 @@ class Horizon178DeviceTest {
             assertEquals("3", progress.nextExercise)
             assertFalse(progress.sectionFinished)
             assertEquals(0, progress.sectionIndex)
+            capture("after-partial-step")
 
             rule.onNodeWithContentDescription("返回").performClick()
             rule.onNodeWithText("计划").performClick()
             rule.waitUntil(10000) { rule.onAllNodesWithText("周安排").fetchSemanticsNodes().isNotEmpty() }
-            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("更新全程基础计划"))
-            rule.onNodeWithText("更新全程基础计划").performClick()
+            // 更新按钮在「全程」页。周安排里的入口是「更远的安排在全程计划」。
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("更远的安排在全程计划"))
+            rule.onNodeWithText("更远的安排在全程计划").performClick()
+            rule.onNodeWithText("更新全程基础计划").performScrollTo().performClick()
             rule.waitUntil(120000) {
                 rule.onAllNodesWithText("全程基础计划已更新").fetchSemanticsNodes().isNotEmpty() ||
                     rule.onAllNodesWithText("全程计划与已保留任务的时段冲突，原计划已保留").fetchSemanticsNodes().isNotEmpty()

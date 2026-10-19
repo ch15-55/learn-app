@@ -23,6 +23,11 @@ fun workerOutcome(error:Throwable,attempt:Int):String {
     return if(permanent || attempt>=5)"failure" else "retry"
 }
 
+/** 取消不是保存失败，也不是排程失败。调用方在记失败或写重试标记之前必须先抛回。 */
+fun Throwable.rethrowIfCancelled() {
+    if(this is kotlinx.coroutines.CancellationException) throw this
+}
+
 fun sessionSlices(sessionId:String,taskId:String,start:Instant,seconds:Long,zone:ZoneId,recordedAt:Long):List<LearningSession> {
     require(seconds in 0..86400)
     val end=start.plusSeconds(seconds);var cursor=start
