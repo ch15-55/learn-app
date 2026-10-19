@@ -20,6 +20,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.Encouragement
+import cn.yanxu.study.engine.ReadingEvidenceBank
+import cn.yanxu.study.engine.ReadingEvidenceCorrection
 
 @Composable fun TaskQuizPanel(vm:StudyViewModel,s:StudySnapshot,task:LearningTask,initialOpen:Boolean=false,onLeave:()->Unit={},onQuizActive:(Boolean)->Unit={},onUseScore:(Int,Int)->Unit) {
     val draft=s.record<QuizDraft>("quiz-draft:${task.id}") ?: QuizDraft()
@@ -46,6 +48,7 @@ import cn.yanxu.study.engine.Encouragement
         else -> -1
     })}
     var page by rememberSaveable(task.id){mutableIntStateOf(if(draftMatches)draft.page.coerceIn(0,4) else 0)}
+    var evidencePage by rememberSaveable(task.id){mutableIntStateOf(-1)}
     var guessMask by rememberSaveable(task.id,saved?.submittedAt){mutableIntStateOf(when{
         reviewing && saved!=null -> saved.guessFlags.orEmpty().foldIndexed(0){i,acc,v->if(v)acc or (1 shl i) else acc}
         draftMatches -> draft.guessFlags.orEmpty().foldIndexed(0){i,acc,v->if(v)acc or (1 shl i) else acc}
@@ -187,6 +190,33 @@ import cn.yanxu.study.engine.Encouragement
                         Text("正确答案："+question.answers.joinToString("、"){('A'+it).toString()},color=MaterialTheme.colorScheme.primary)
                         Text(question.explanation,style=MaterialTheme.typography.bodyMedium)
                     } }
+                    if(reviewing)item {
+                        val evidence=ReadingEvidenceBank.forQuestion(question)
+                        if(evidence!=null){
+                            val correction=s.record<List<ReadingEvidenceCorrection>>("reading-evidence-corrections").orEmpty().find{it.questionId==question.id}
+                            var correctionOpen by rememberSaveable(question.id){mutableStateOf(false)}
+                            var correctionText by rememberSaveable(question.id,correction?.note){mutableStateOf(correction?.note.orEmpty())}
+                            TextButton({evidencePage=if(evidencePage==page)-1 else page}){Text(if(evidencePage==page)"收起原文证据" else "查看原文证据")}
+                            if(evidencePage==page)SurfaceCard {
+                                Text("原文支持：${evidence.support}",style=MaterialTheme.typography.bodyMedium)
+                                question.options.forEachIndexed{i,option->
+                                    if(i !in question.answers)Text("${('A'+i)} 错项：$option — ${evidence.optionNotes[i] ?: "原文没有支持这个说法，证据不足。"}",style=MaterialTheme.typography.bodySmall)
+                                }
+                                if(evidence.insufficient)Text("这道题原文证据不足，不能强行定位；请以材料原文为准。",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
+                                correction?.let{Text("我的纠正：${it.note}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary)}
+                                TextButton({correctionOpen=!correctionOpen}){Text(if(correctionOpen)"收起纠正" else "纠正这条证据")}
+                                if(correctionOpen){
+                                    Field("纠正说明（只保存在本机，不改题库原文）",correctionText,{correctionText=it},single=false)
+                                    TextButton({
+                                        if(correctionText.isBlank())return@TextButton
+                                        vm.act("证据纠正已保存"){vm.repo.saveReadingEvidenceCorrection(question.id,correctionText)}
+                                        correctionOpen=false
+                                    }){Text("保存纠正")}
+                                }
+                                Text("证据只来自这篇自编语境材料，不是你的纸书原文；作答前不显示。",style=MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
                     if(reviewing && saved!=null && page==4)item { SurfaceCard {
                         Text("答对 ${saved.correctCount} / 5 · ${saved.accuracy}%"+(if(saved.guessCount>0)" · 含 ${saved.guessCount} 题标为不确定/蒙对" else ""),style=MaterialTheme.typography.titleMedium)
                         MotivationPanel(vm)
