@@ -123,7 +123,7 @@ fun wrongRowFor(rows: List<WrongQuestion>, nodeId: String, stable: String): Wron
 
 fun Repository.questions(s:StudySnapshot,task:LearningTask):List<QuizQuestion> = taskQuiz(s,task).questions
 
-suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,independence:Int,questionIds:List<String>?=null,fingerprint:String?=null,assessmentId:String?=null,paperSeal:String?=null,guessFlags:List<Boolean>?=null):QuizResult = db.withTransaction {
+suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,independence:Int,questionIds:List<String>?=null,fingerprint:String?=null,assessmentId:String?=null,paperSeal:String?=null,guessFlags:List<Boolean>?=null,toolAssisted:Boolean=false):QuizResult = db.withTransaction {
     val task=dao.tasks().firstOrNull{it.id==taskId} ?: error("任务已调整，请重新打开")
     val snapshot=snapshot()
     val draft=snapshot.record<QuizDraft>("quiz-draft:$taskId")
@@ -143,14 +143,14 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
     // 没带身份声明的进程内调用，只给这次事务里已经绑定的卷记分。这不是跳过印章校验。
     require(sameOrderedPaper(questions,bound.questions)){"这份草稿和当前小测不一致"}
     require(guessFlags==null || guessFlags.size==5){"猜测标记必须对应5道题"}
-    val recordedIndependence=cn.yanxu.study.engine.effectiveQuizIndependence(independence,guessFlags)
-    val result=QuizResult(questions=questions,selections=selections,independence=recordedIndependence,submittedAt=System.currentTimeMillis(),guessFlags=guessFlags)
+    val finalIndependence=cn.yanxu.study.engine.effectiveQuizIndependence(independence,guessFlags,toolAssisted)
+    val result=QuizResult(questions=questions,selections=selections,independence=finalIndependence,submittedAt=System.currentTimeMillis(),guessFlags=guessFlags,toolAssisted=toolAssisted)
     result.validate()
     val today=LocalDate.now().toString()
     val due=LocalDate.now().plusDays(1).toString()
     // 应用题看题目上的显式标记；旧题库没有标记时才用历史上的题号。
     val mode=if(result.questions.any{it.isApplied()})"应用小测" else "知识点小测"
-    dao.putAttempts(listOf(PracticeAttempt("quiz:${UUID.randomUUID()}",taskId,task.nodeId,today,result.accuracy,recordedIndependence,mode,QuizResult.PREFIX+gson.toJson(result))))
+    dao.putAttempts(listOf(PracticeAttempt("quiz:${UUID.randomUUID()}",taskId,task.nodeId,today,result.accuracy,finalIndependence,mode,QuizResult.PREFIX+gson.toJson(result))))
     // 同一题追加到已有错题行，并记下这一次的选项顺序。旧编号也按题目身份找到，不再另长一行。
     result.questions.forEachIndexed { i,q->
         if(!q.correct(result.selections[i].toSet())) {

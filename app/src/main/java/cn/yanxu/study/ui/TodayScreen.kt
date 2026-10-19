@@ -294,7 +294,7 @@ import androidx.activity.result.contract.ActivityResultContracts
             },Modifier.fillMaxWidth()){Text("先看重排差异")}
         }
     }
-    if(dayDone)DayDoneDialog(s,dateText){dayDone=false}
+    if(dayDone)DayDoneDialog(vm,s,dateText){dayDone=false}
     if(programEdit)StudyProgramEditor(vm,s){programEdit=false}
     if(timetablePreview)PersonalTimetableEditor(vm){timetablePreview=false}
     replanPreview?.let{text->

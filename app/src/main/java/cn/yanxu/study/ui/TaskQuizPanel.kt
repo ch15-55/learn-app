@@ -55,6 +55,9 @@ import cn.yanxu.study.engine.Encouragement
     var sealed by rememberSaveable(task.id){mutableStateOf(false)}
     var selectionSeal by rememberSaveable(task.id){mutableStateOf("")}
     val busy by vm.busy.collectAsState()
+    // C61：答题期间离开任务去用过本机计算/换算工具时，按辅助记录，不冒充独立。
+    val lastToolUse=s.record<Long>("tool-use") ?: 0L
+    val toolAssisted=draft.active && draft.startedAt>0 && lastToolUse>=draft.startedAt
     LaunchedEffect(shownSeal,reviewing){
         if(reviewing || shownSeal.isEmpty())return@LaunchedEffect
         if(selectionSeal.isEmpty()){
@@ -71,7 +74,7 @@ import cn.yanxu.study.engine.Encouragement
         }
     }
     fun guessList()=(0..4).map{guessMask and (1 shl it)!=0}
-    fun currentDraft()=QuizDraft(selections,independence,page,true,bank,guessFlags=guessList())
+    fun currentDraft()=QuizDraft(selections,independence,page,true,bank,guessFlags=guessList(),startedAt=draft.startedAt.takeIf{it>0}?:System.currentTimeMillis())
     LaunchedEffect(selections,independence,page,reviewing,touched,sealed,bank.size,guessMask){
         if(!sealed && touched && !reviewing && bank.size==5){
             val epoch=vm.bumpDraftEpoch("quiz-draft:${task.id}")
@@ -200,6 +203,7 @@ import cn.yanxu.study.engine.Encouragement
                     } }
                     if(!reviewing && page==4)item {
                         Choice("这次是怎样完成的？",listOf("独立完成，未参考答案","借助了提示或资料"),independence,{independence=it})
+                        if(toolAssisted)Text("本次答题期间使用过计算/换算工具，提交时会按“借助提示或资料”记录，不冒充独立掌握。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.error)
                         Text("多选题少选、错选均不得分；成绩不自动改成已掌握。",style=MaterialTheme.typography.bodySmall)
                     }
                 }
@@ -214,7 +218,7 @@ import cn.yanxu.study.engine.Encouragement
                                 vm.bumpDraftEpoch("quiz-draft:${task.id}")
                                 vm.act("测验已保存，先看懂错因，再继续前进"){
                                     if(selectionSeal.isNotEmpty() && selectionSeal!=shownSeal)error("这份小测已经换成另一版，旧的选择不能记到新卷上")
-                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence,bank.map{it.id},quizScopeFingerprint(task,s.progress(task.nodeId)),binding?.assessmentId,shownSeal,guessList())
+                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence,bank.map{it.id},quizScopeFingerprint(task,s.progress(task.nodeId)),binding?.assessmentId,shownSeal,guessList(),toolAssisted)
                                 }
                             },Modifier.weight(1f),enabled=!busy && bank.size==5 && independence>=0 && selections.all{it!=0}){Text("提交测验")}
                         }

@@ -16,8 +16,8 @@ object ImageRoles {
     val all = setOf(ORIGINAL, ANSWER, CORRECTION)
     fun label(role: String) = when (role) {
         ORIGINAL -> "原题"
-        ANSWER -> "参考答案"
-        CORRECTION -> "订正"
+        ANSWER -> "我的作答"
+        CORRECTION -> "参考答案/订正"
         else -> "附件"
     }
 }

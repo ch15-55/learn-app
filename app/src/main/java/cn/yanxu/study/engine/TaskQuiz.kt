@@ -56,7 +56,7 @@ data class QuizBank(val format:String,val version:Int,val nodes:Map<String,List<
         fun parse(json:String)=Gson().fromJson(json,QuizBank::class.java).also{it.validate()}
     }
 }
-data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val selections:List<List<Int>>,val independence:Int,val submittedAt:Long,val guessFlags:List<Boolean>?=null) {
+data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val selections:List<List<Int>>,val independence:Int,val submittedAt:Long,val guessFlags:List<Boolean>?=null,val toolAssisted:Boolean=false) {
     val correctCount get()=questions.indices.count{questions[it].correct(selections[it].toSet())}
     val accuracy get()=correctCount*100/questions.size
     val guessCount get()=guessFlags.orEmpty().count{it}
@@ -72,7 +72,8 @@ data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val sel
  * F05：蒙对/不确定不影响客观得分，但不再算“独立完成”的掌握证据。
  * 客观正确率保持原样；独立程度至少降为 1（借助了提示/资料）。
  */
-fun effectiveQuizIndependence(independence:Int, guessFlags:List<Boolean>?):Int {
+fun effectiveQuizIndependence(independence:Int, guessFlags:List<Boolean>?, toolAssisted:Boolean=false):Int {
+    if(toolAssisted)return maxOf(independence,1)
     if(guessFlags?.any{it}!=true)return independence
     return maxOf(independence,1)
 }
