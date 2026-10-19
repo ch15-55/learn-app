@@ -46,7 +46,7 @@ fun StudySnapshot.checkSwap(a: LearningTask, b: LearningTask, today: LocalDate =
     fun blocked(date: String, start: Int, end: Int, selfId: String): String? {
         val day = LocalDate.parse(date)
         val semester = runCatching { LocalDate.parse(profile.semesterStart) }.getOrDefault(day)
-        courses.filter { Planner.courseApplies(it, day, semester) }.forEach { c ->
+        courses.filter { courseActiveOn(it, day) }.forEach { c ->
             if (start < c.endMinute + Planner.COURSE_BUFFER && end > c.startMinute - Planner.COURSE_BUFFER) {
                 return "与课程「${c.name}」冲突"
             }

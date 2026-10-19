@@ -27,6 +27,7 @@ import cn.yanxu.study.engine.Planner
 import cn.yanxu.study.engine.Encouragement
 import cn.yanxu.study.engine.StudyProgram
 import cn.yanxu.study.engine.resumeCard
+import cn.yanxu.study.engine.courseActiveOn
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -53,7 +54,7 @@ import androidx.activity.result.contract.ActivityResultContracts
     val queued=s.pendingWork().filter{work->work.dueDate<=dateText && s.tasks.find{it.id==work.taskId}?.let{s.shownInCurrentPlan(it)}!=false}
     val planned=active.sumOf{it.minutes}
     val target=Planner.suggestedMinutes(s,date)
-    val classes=s.courses.filter{Planner.courseApplies(it,date,LocalDate.parse(s.profile.semesterStart))}.sortedBy{it.startMinute}
+    val classes=s.courses.filter{s.courseActiveOn(it,date)}.sortedBy{it.startMinute}
     val actual=s.sessions.filter{it.date==dateText}.sumOf{it.seconds}/60
     val completed=active.count{it.status in listOf("已完成","等待复习")}
     val progress by animateFloatAsState(if(active.isEmpty())0f else completed.toFloat()/active.size,label="dailyProgress")

@@ -78,7 +78,7 @@ object Planner {
             if (last != null && last.end >= a.startMinute) acc.dropLast(1) + MinuteSlot(last.start, max(last.end, a.endMinute))
             else acc + MinuteSlot(a.startMinute, a.endMinute)
         }
-        s.courses.filter { courseApplies(it, date, LocalDate.parse(s.profile.semesterStart)) }.forEach {
+        s.courses.filter { s.courseActiveOn(it, date) }.forEach {
             free = subtract(free, MinuteSlot((it.startMinute-COURSE_BUFFER).coerceAtLeast(0), (it.endMinute+COURSE_BUFFER).coerceAtMost(1440)))
         }
         s.assignments.filter { it.date == date.toString() && s.tasks.any { t -> t.id == it.taskId && t.status != "已延期" } }.forEach {
@@ -88,12 +88,16 @@ object Planner {
     }
 
     fun suggestedMinutes(s: StudySnapshot, date: LocalDate): Int {
-        StudyProgram.from(s)?.takeIf{it.enabled}?.let{return it.minutes(s,date)}
-        val fortnight = (ChronoUnit.DAYS.between(LocalDate.parse(s.profile.startDate), date).coerceAtLeast(0) / 14).toInt().coerceAtMost(5)
-        val recent = s.tasks.filter { it.date >= date.minusDays(7).toString() && it.date < date.toString() && it.status != "已延期" }
-        val attempts = s.attempts.filter { it.date >= date.minusDays(7).toString() && it.date < date.toString() }
-        val stable = recent.size >= 10 && recent.count { it.status in listOf("已完成", "等待复习") }.toDouble() / recent.size >= .8 && attempts.isNotEmpty() && attempts.map { it.accuracy }.average() >= 80
-        return if (s.profile.willingToIncrease && stable) max(s.profile.dailyMinutes, growth[fortnight]) else s.profile.dailyMinutes
+        val calendar = s.academicCalendar()
+        val base = StudyProgram.from(s)?.takeIf{it.enabled}?.let{it.minutes(s,date)} ?: run {
+            val fortnight = (ChronoUnit.DAYS.between(LocalDate.parse(s.profile.startDate), date).coerceAtLeast(0) / 14).toInt().coerceAtMost(5)
+            val recent = s.tasks.filter { it.date >= date.minusDays(7).toString() && it.date < date.toString() && it.status != "已延期" }
+            val attempts = s.attempts.filter { it.date >= date.minusDays(7).toString() && it.date < date.toString() }
+            val stable = recent.size >= 10 && recent.count { it.status in listOf("已完成", "等待复习") }.toDouble() / recent.size >= .8 && attempts.isNotEmpty() && attempts.map { it.accuracy }.average() >= 80
+            if (s.profile.willingToIncrease && stable) max(s.profile.dailyMinutes, growth[fortnight]) else s.profile.dailyMinutes
+        }
+        val holiday = s.inHoliday(date)
+        return holidayAdjustedMinutes(base, holiday, calendar?.holidayMinutes ?: 0)
     }
 
     fun prerequisitesMet(node: SyllabusNode, records: List<MasteryRecord>): Boolean =

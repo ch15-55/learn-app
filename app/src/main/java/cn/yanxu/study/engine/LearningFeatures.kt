@@ -133,7 +133,7 @@ fun StudySnapshot.quick15(now: LocalDateTime, date: String = now.toLocalDate().t
     val day = runCatching { LocalDate.parse(date) }.getOrNull()
         ?: return QuickStep(null, "", 0, "日期无效，不能推荐任务。")
     val nowMinute = now.hour * 60 + now.minute
-    val classes = courses.filter { Planner.courseApplies(it, day, LocalDate.parse(profile.semesterStart)) }
+    val classes = courses.filter { courseActiveOn(it, day) }
     if (classes.any { nowMinute >= it.startMinute - Planner.COURSE_BUFFER && nowMinute < it.endMinute + Planner.COURSE_BUFFER }) {
         return QuickStep(null, "", 0, "现在正在上课或处于课前课后缓冲，不把学习塞进这个空档。")
     }

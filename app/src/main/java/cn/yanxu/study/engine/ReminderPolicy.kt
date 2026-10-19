@@ -49,7 +49,7 @@ fun StudySnapshot.planReminder(
     repeat(14) {
         val date = candidate.toLocalDate()
         val minute = candidate.hour * 60 + candidate.minute
-        val courses = courses.filter { Planner.courseApplies(it, date, LocalDate.parse(profile.semesterStart)) }
+        val courses = courses.filter { courseActiveOn(it, date) }
         val blocker = courses.firstOrNull { minute >= it.startMinute - 15 && minute < it.endMinute + 15 }
         if (blocker == null) return@repeat
         shifted = true

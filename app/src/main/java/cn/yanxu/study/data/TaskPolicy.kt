@@ -1,6 +1,7 @@
 package cn.yanxu.study.data
 
 import cn.yanxu.study.engine.Planner
+import cn.yanxu.study.engine.courseActiveOn
 import com.google.gson.Gson
 import java.time.LocalDate
 
@@ -172,7 +173,7 @@ fun StudySnapshot.courseConflict(course:CourseSchedule,semester:String=profile.s
     val t=tasks.find{it.id==a.taskId}
     val forecast=t!=null && replaceable(t,LocalDate.now()) && identity(t).origin in setOf("generated","horizon","continuation")
     t!=null && t.status!="已延期" && t.date>=LocalDate.now().toString() && !forecast &&
-        Planner.courseApplies(course,LocalDate.parse(a.date),LocalDate.parse(semester)) && a.startMinute<course.endMinute+Planner.COURSE_BUFFER && a.endMinute>course.startMinute-Planner.COURSE_BUFFER
+        courseActiveOn(course,LocalDate.parse(a.date)) && a.startMinute<course.endMinute+Planner.COURSE_BUFFER && a.endMinute>course.startMinute-Planner.COURSE_BUFFER
 }
 suspend fun Repository.confirmDay(date:LocalDate) {
     val s=snapshot();val key="confirmed-day:$date"
