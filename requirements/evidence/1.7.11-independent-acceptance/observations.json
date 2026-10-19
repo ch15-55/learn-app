@@ -1,0 +1,439 @@
+{
+  "reading-scope": {
+    "beforeTask": {
+      "customSource": "书籍：张宇\n章节：中值定理\n单元：math-016#0\n目标：中值定理的条件与辅助函数\n今天只读：只辨别罗尔定理的三个条件\n今天只做：罗尔定理的条件判断",
+      "date": "2026-10-19",
+      "difficulty": 1,
+      "evidenceWaiver": "",
+      "id": "range-probe",
+      "kind": "基础",
+      "minutes": 30,
+      "nodeId": "math-016",
+      "note": "",
+      "status": "未开始",
+      "steps": 0,
+      "title": "中值定理小步"
+    },
+    "afterTask": {
+      "customSource": "书籍：张宇\n章节：中值定理\n单元：math-016#0\n目标：中值定理的条件与辅助函数\n今天只读：只辨别拉格朗日中值定理的端点差商\n今天只做：拉格朗日中值定理的条件判断",
+      "date": "2026-10-19",
+      "difficulty": 1,
+      "evidenceWaiver": "",
+      "id": "range-probe",
+      "kind": "基础",
+      "minutes": 30,
+      "nodeId": "math-016",
+      "note": "",
+      "status": "未开始",
+      "steps": 0,
+      "title": "中值定理小步"
+    },
+    "beforeFingerprint": "acb39fabf60cb70e",
+    "afterFingerprint": "acb39fabf60cb70e"
+  },
+  "catalog-scope": {
+    "task": {
+      "customSource": "书籍：另一份自备材料\n单元：math-016#0\n章节：同一知识点的另一学习范围\n目标：本次只读拉格朗日定理的端点差商，不学罗尔和辅助函数\n今天只读：仅本材料指定的一段",
+      "date": "2026-10-19",
+      "difficulty": 1,
+      "evidenceWaiver": "",
+      "id": "h6:math-016#0",
+      "kind": "基础",
+      "minutes": 30,
+      "nodeId": "math-016",
+      "note": "",
+      "status": "未开始",
+      "steps": 0,
+      "title": "自改学习范围"
+    },
+    "binding": {
+      "applied": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "assessmentId": "assess-h6-2026-11-20-math-016-s0-v1",
+      "fingerprint": "7576eadaa293a8cd",
+      "fusionNodeIds": [],
+      "objective": "首版：h6 全程计划预写稿；本小步只读第6讲「罗尔与拉格朗日中值定理」中「定理条件与辅助函数构造」小节，题稿只测三条件、缺条件反例与 f′+λf、xf′+f 两类辅助函数构造，不测用定理证明具体不等式或讨论根的个数（后续内容）。",
+      "questions": [
+        {
+          "answers": [
+            1
+          ],
+          "applied": false,
+          "coversCurrent": true,
+          "explanation": "罗尔定理要求：f 在闭区间 [a,b] 上连续、在开区间 (a,b) 内可导、且两端点函数值相等 f(a)=f(b)，三条齐备时存在 ξ∈(a,b) 使 f′(ξ)=0。「f 在 [a,b] 上有定义，在 (a,b) 内可导，且 f(a)=f(b)」把「闭区间连续」降成了「有定义」：取 f(0)=f(1)=1、而当 0<x≤1 时 f(x)=x，则 f 在 (0,1) 内可导、端点值相等，但 f′≡1 恒不为 0，定理失效，可见连续不能省。「f 在 [a,b] 上连续，在 (a,b) 内可导，且 f(a)≠f(b)」把端点条件写反了：端点值不等时结论应换成拉格朗日形式 f′(ξ)=[f(b)−f(a)]/(b−a)，而不是 f′(ξ)=0。「f 在 (a,b) 内连续且可导，两端点值可以任意」把区间开闭也弄错了：定理要的是闭区间连续，端点处必须有定义且连续，否则最值可能在端点取不到。当前知识的作用点：三个条件分别对应「最值存在」「内部点可导」「两端同高」，缺任一条结论都可能不成立。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把三个条件各配一个反例写在旁边，逐一说明缺它时结论如何失效。",
+          "id": "h6-2026-11-20-math-016-s0-q1",
+          "options": [
+            "f 在 [a,b] 上有定义，在 (a,b) 内可导，且 f(a)=f(b)",
+            "f 在 [a,b] 上连续，在 (a,b) 内可导，且 f(a)=f(b)",
+            "f 在 [a,b] 上连续，在 (a,b) 内可导，且 f(a)≠f(b)",
+            "f 在 (a,b) 内连续且可导，两端点值可以任意"
+          ],
+          "prompt": "罗尔定理的三个条件是："
+        },
+        {
+          "answers": [
+            3
+          ],
+          "applied": false,
+          "coversCurrent": true,
+          "explanation": "逐条核对三条件。x² 在 [−1,1] 上连续、在 (−1,1) 内可导，且 f(−1)=f(1)=1；sin x 在 [0,π] 上连续可导，f(0)=f(π)=0；x³−x 在 [−1,1] 上连续可导，f(−1)=f(1)=0；这三项都满足罗尔定理条件。|x| 在 [−1,1] 上连续、f(−1)=f(1)=1，但在 x=0 处左右差商为 −1 与 1，不可导，破坏了「开区间内可导」这一条，因此不满足条件。「f(x)=x² 在 [−1,1] 上」两端函数值都是 1，条件齐全，是标准适用例；「f(x)=sin x 在 [0,π] 上」两端都为 0，且在内部可导，同样齐全；「f(x)=x³−x 在 [−1,1] 上」两端都为 0，条件也齐全。当前知识的作用点：判断能否用罗尔定理，要先把「闭连续、开可导、端点相等」三条逐个打勾，任一条不成立就不能引用结论。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把 |x| 在 0 处的左右差商写出来，标出它卡在「开区间可导」这一条上。",
+          "id": "h6-2026-11-20-math-016-s0-q2",
+          "options": [
+            "f(x)=x² 在 [−1,1] 上",
+            "f(x)=sin x 在 [0,π] 上",
+            "f(x)=x³−x 在 [−1,1] 上",
+            "f(x)=|x| 在 [−1,1] 上"
+          ],
+          "prompt": "下列函数在给定区间上不满足罗尔定理条件的是："
+        },
+        {
+          "answers": [
+            0
+          ],
+          "applied": false,
+          "coversCurrent": true,
+          "explanation": "对 F(x)=f(x)e^{2x} 求导：F′=f′e^{2x}+2fe^{2x}=e^{2x}(f′+2f)。由于 e^{2x}>0，F′(ξ)=0 与 f′(ξ)+2f(ξ)=0 完全等价；又 F(a)=f(a)e^{2a}=0、F(b)=f(b)e^{2b}=0，满足罗尔定理的端点条件，于是存在 ξ 使 F′(ξ)=0，命题得证。「F(x)=f(x)·e^{−2x}」求导得 e^{−2x}(f′−2f)，对应的是 f′−2f=0，符号与待证式相反；「F(x)=f(x)·e^{x²}」求导得 e^{x²}(f′+2xf)，多出一个因子 x，对应 f′+2xf=0；「F(x)=f(x)/x」求导得 (xf′−f)/x²，对应 xf′−f=0，而且要求 x≠0，区间含 0 时无法使用。当前知识的作用点：辅助函数的构造目标是「求导后出现待证式乘以一个恒正因子」，乘 e^{2x} 正好把 f′+2f 凑成 (fe^{2x})′。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把 f′+λf 型待证式统一乘 e^{λx}，从 (fe^{λx})′ 反推一次以确认符号。",
+          "id": "h6-2026-11-20-math-016-s0-q3",
+          "options": [
+            "F(x)=f(x)·e^{2x}",
+            "F(x)=f(x)·e^{−2x}",
+            "F(x)=f(x)·e^{x²}",
+            "F(x)=f(x)/x"
+          ],
+          "prompt": "设 f 在 [a,b] 上连续、在 (a,b) 内可导，且 f(a)=f(b)=0。要用罗尔定理证明存在 ξ∈(a,b) 使 f′(ξ)+2f(ξ)=0，应构造的辅助函数是："
+        },
+        {
+          "answers": [
+            2
+          ],
+          "applied": false,
+          "coversCurrent": true,
+          "explanation": "对 F(x)=xf(x) 求导：F′=f+xf′，故 F′(ξ)=0 就是 ξf′(ξ)+f(ξ)=0，结构吻合。这只说明辅助函数选对了；罗尔定理还要求端点条件使 F(1)=F(2)，例如 f(1)=2f(2)。没有该条件时结论可以不成立：取 f(x)≡1，则 ξf′(ξ)+f(ξ)=1，在 (1,2) 内没有零点。这一问只考导数结构，不把端点条件当成已经成立。「F(x)=f(x)/x」求导得 (xf′−f)/x²，对应 xf′−f=0，中间是减号，与待证式不符；「F(x)=x+f(x)」求导得 1+f′(x)，常数项 1 无法消去，得不到 ξf′+f 的结构；「F(x)=f(x)·e^{x}」求导得 e^{x}(f+f′)，对应 f′+f=0，缺少因子 ξ，量纲也不对。当前知识的作用点：待证式中出现「ξ 乘导数 + 原函数」时，辅助函数应取 x·f(x)，因为乘积求导正好产生两项且带 x。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把 xf′+f、f′+λf、f′+2xf 三类待证式各配一个辅助函数，列成一张对照表。",
+          "id": "h6-2026-11-20-math-016-s0-q4",
+          "options": [
+            "F(x)=f(x)/x",
+            "F(x)=x+f(x)",
+            "F(x)=x·f(x)",
+            "F(x)=f(x)·e^{x}"
+          ],
+          "prompt": "设 f 在 [1,2] 上连续、在 (1,2) 内可导。哪一个辅助函数求导后能得到与 ξf′(ξ)+f(ξ) 相同的结构？要用罗尔定理，还得另有端点条件。"
+        },
+        {
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "applied": false,
+          "coversCurrent": true,
+          "explanation": "「罗尔定理要求闭区间连续、开区间可导」正确：这是三条条件中的前两条，第三条是端点值相等。「端点值相等时，罗尔定理给出 f′(ξ)=0 的 ξ」正确：闭连续、开可导、f(a)=f(b) 齐备时，定理保证存在 ξ∈(a,b) 使 f′(ξ)=0，这就是罗尔定理本身。「罗尔定理中的 ξ 一定取在开区间内部」正确：结论明确 ξ∈(a,b)，端点处不保证 f′ 存在，也不把端点算作 ξ。「拉格朗日中值定理同样要求 f(a)=f(b)」错：拉格朗日定理只要求闭连续、开可导，端点值可以不相等，结论是 f′(ξ)=[f(b)−f(a)]/(b−a)；当 f(a)=f(b) 时它退化为罗尔定理，说明罗尔是拉格朗日的特例，而不是拉格朗日也要求端点同高。当前知识的作用点：罗尔的「端点同高」是额外条件，拉格朗日去掉它、把结论换成割线斜率。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把两个定理的条件并排列成两行，只在罗尔那行勾出 f(a)=f(b)。",
+          "id": "h6-2026-11-20-math-016-s0-q5",
+          "options": [
+            "罗尔定理要求闭区间连续、开区间可导",
+            "端点值相等时，罗尔定理给出 f′(ξ)=0 的 ξ",
+            "拉格朗日中值定理同样要求 f(a)=f(b)",
+            "罗尔定理中的 ξ 一定取在开区间内部"
+          ],
+          "prompt": "关于罗尔定理与拉格朗日中值定理的条件，下列表述正确的有："
+        }
+      ]
+    },
+    "questions": [
+      {
+        "answers": [
+          1
+        ],
+        "applied": false,
+        "coversCurrent": true,
+        "explanation": "罗尔定理要求：f 在闭区间 [a,b] 上连续、在开区间 (a,b) 内可导、且两端点函数值相等 f(a)=f(b)，三条齐备时存在 ξ∈(a,b) 使 f′(ξ)=0。「f 在 [a,b] 上有定义，在 (a,b) 内可导，且 f(a)=f(b)」把「闭区间连续」降成了「有定义」：取 f(0)=f(1)=1、而当 0<x≤1 时 f(x)=x，则 f 在 (0,1) 内可导、端点值相等，但 f′≡1 恒不为 0，定理失效，可见连续不能省。「f 在 [a,b] 上连续，在 (a,b) 内可导，且 f(a)≠f(b)」把端点条件写反了：端点值不等时结论应换成拉格朗日形式 f′(ξ)=[f(b)−f(a)]/(b−a)，而不是 f′(ξ)=0。「f 在 (a,b) 内连续且可导，两端点值可以任意」把区间开闭也弄错了：定理要的是闭区间连续，端点处必须有定义且连续，否则最值可能在端点取不到。当前知识的作用点：三个条件分别对应「最值存在」「内部点可导」「两端同高」，缺任一条结论都可能不成立。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把三个条件各配一个反例写在旁边，逐一说明缺它时结论如何失效。",
+        "id": "h6-2026-11-20-math-016-s0-q1",
+        "options": [
+          "f 在 [a,b] 上有定义，在 (a,b) 内可导，且 f(a)=f(b)",
+          "f 在 [a,b] 上连续，在 (a,b) 内可导，且 f(a)=f(b)",
+          "f 在 [a,b] 上连续，在 (a,b) 内可导，且 f(a)≠f(b)",
+          "f 在 (a,b) 内连续且可导，两端点值可以任意"
+        ],
+        "prompt": "罗尔定理的三个条件是："
+      },
+      {
+        "answers": [
+          3
+        ],
+        "applied": false,
+        "coversCurrent": true,
+        "explanation": "逐条核对三条件。x² 在 [−1,1] 上连续、在 (−1,1) 内可导，且 f(−1)=f(1)=1；sin x 在 [0,π] 上连续可导，f(0)=f(π)=0；x³−x 在 [−1,1] 上连续可导，f(−1)=f(1)=0；这三项都满足罗尔定理条件。|x| 在 [−1,1] 上连续、f(−1)=f(1)=1，但在 x=0 处左右差商为 −1 与 1，不可导，破坏了「开区间内可导」这一条，因此不满足条件。「f(x)=x² 在 [−1,1] 上」两端函数值都是 1，条件齐全，是标准适用例；「f(x)=sin x 在 [0,π] 上」两端都为 0，且在内部可导，同样齐全；「f(x)=x³−x 在 [−1,1] 上」两端都为 0，条件也齐全。当前知识的作用点：判断能否用罗尔定理，要先把「闭连续、开可导、端点相等」三条逐个打勾，任一条不成立就不能引用结论。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把 |x| 在 0 处的左右差商写出来，标出它卡在「开区间可导」这一条上。",
+        "id": "h6-2026-11-20-math-016-s0-q2",
+        "options": [
+          "f(x)=x² 在 [−1,1] 上",
+          "f(x)=sin x 在 [0,π] 上",
+          "f(x)=x³−x 在 [−1,1] 上",
+          "f(x)=|x| 在 [−1,1] 上"
+        ],
+        "prompt": "下列函数在给定区间上不满足罗尔定理条件的是："
+      },
+      {
+        "answers": [
+          0
+        ],
+        "applied": false,
+        "coversCurrent": true,
+        "explanation": "对 F(x)=f(x)e^{2x} 求导：F′=f′e^{2x}+2fe^{2x}=e^{2x}(f′+2f)。由于 e^{2x}>0，F′(ξ)=0 与 f′(ξ)+2f(ξ)=0 完全等价；又 F(a)=f(a)e^{2a}=0、F(b)=f(b)e^{2b}=0，满足罗尔定理的端点条件，于是存在 ξ 使 F′(ξ)=0，命题得证。「F(x)=f(x)·e^{−2x}」求导得 e^{−2x}(f′−2f)，对应的是 f′−2f=0，符号与待证式相反；「F(x)=f(x)·e^{x²}」求导得 e^{x²}(f′+2xf)，多出一个因子 x，对应 f′+2xf=0；「F(x)=f(x)/x」求导得 (xf′−f)/x²，对应 xf′−f=0，而且要求 x≠0，区间含 0 时无法使用。当前知识的作用点：辅助函数的构造目标是「求导后出现待证式乘以一个恒正因子」，乘 e^{2x} 正好把 f′+2f 凑成 (fe^{2x})′。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把 f′+λf 型待证式统一乘 e^{λx}，从 (fe^{λx})′ 反推一次以确认符号。",
+        "id": "h6-2026-11-20-math-016-s0-q3",
+        "options": [
+          "F(x)=f(x)·e^{2x}",
+          "F(x)=f(x)·e^{−2x}",
+          "F(x)=f(x)·e^{x²}",
+          "F(x)=f(x)/x"
+        ],
+        "prompt": "设 f 在 [a,b] 上连续、在 (a,b) 内可导，且 f(a)=f(b)=0。要用罗尔定理证明存在 ξ∈(a,b) 使 f′(ξ)+2f(ξ)=0，应构造的辅助函数是："
+      },
+      {
+        "answers": [
+          2
+        ],
+        "applied": false,
+        "coversCurrent": true,
+        "explanation": "对 F(x)=xf(x) 求导：F′=f+xf′，故 F′(ξ)=0 就是 ξf′(ξ)+f(ξ)=0，结构吻合。这只说明辅助函数选对了；罗尔定理还要求端点条件使 F(1)=F(2)，例如 f(1)=2f(2)。没有该条件时结论可以不成立：取 f(x)≡1，则 ξf′(ξ)+f(ξ)=1，在 (1,2) 内没有零点。这一问只考导数结构，不把端点条件当成已经成立。「F(x)=f(x)/x」求导得 (xf′−f)/x²，对应 xf′−f=0，中间是减号，与待证式不符；「F(x)=x+f(x)」求导得 1+f′(x)，常数项 1 无法消去，得不到 ξf′+f 的结构；「F(x)=f(x)·e^{x}」求导得 e^{x}(f+f′)，对应 f′+f=0，缺少因子 ξ，量纲也不对。当前知识的作用点：待证式中出现「ξ 乘导数 + 原函数」时，辅助函数应取 x·f(x)，因为乘积求导正好产生两项且带 x。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把 xf′+f、f′+λf、f′+2xf 三类待证式各配一个辅助函数，列成一张对照表。",
+        "id": "h6-2026-11-20-math-016-s0-q4",
+        "options": [
+          "F(x)=f(x)/x",
+          "F(x)=x+f(x)",
+          "F(x)=x·f(x)",
+          "F(x)=f(x)·e^{x}"
+        ],
+        "prompt": "设 f 在 [1,2] 上连续、在 (1,2) 内可导。哪一个辅助函数求导后能得到与 ξf′(ξ)+f(ξ) 相同的结构？要用罗尔定理，还得另有端点条件。"
+      },
+      {
+        "answers": [
+          0,
+          1,
+          3
+        ],
+        "applied": false,
+        "coversCurrent": true,
+        "explanation": "「罗尔定理要求闭区间连续、开区间可导」正确：这是三条条件中的前两条，第三条是端点值相等。「端点值相等时，罗尔定理给出 f′(ξ)=0 的 ξ」正确：闭连续、开可导、f(a)=f(b) 齐备时，定理保证存在 ξ∈(a,b) 使 f′(ξ)=0，这就是罗尔定理本身。「罗尔定理中的 ξ 一定取在开区间内部」正确：结论明确 ξ∈(a,b)，端点处不保证 f′ 存在，也不把端点算作 ξ。「拉格朗日中值定理同样要求 f(a)=f(b)」错：拉格朗日定理只要求闭连续、开可导，端点值可以不相等，结论是 f′(ξ)=[f(b)−f(a)]/(b−a)；当 f(a)=f(b) 时它退化为罗尔定理，说明罗尔是拉格朗日的特例，而不是拉格朗日也要求端点同高。当前知识的作用点：罗尔的「端点同高」是额外条件，拉格朗日去掉它、把结论换成割线斜率。复习定位：第6讲「罗尔与拉格朗日中值定理」·「定理条件与辅助函数构造」小节，把两个定理的条件并排列成两行，只在罗尔那行勾出 f(a)=f(b)。",
+        "id": "h6-2026-11-20-math-016-s0-q5",
+        "options": [
+          "罗尔定理要求闭区间连续、开区间可导",
+          "端点值相等时，罗尔定理给出 f′(ξ)=0 的 ξ",
+          "拉格朗日中值定理同样要求 f(a)=f(b)",
+          "罗尔定理中的 ξ 一定取在开区间内部"
+        ],
+        "prompt": "关于罗尔定理与拉格朗日中值定理的条件，下列表述正确的有："
+      }
+    ]
+  },
+  "draft-submission": {
+    "boundIds": [
+      "bound-0",
+      "bound-1",
+      "bound-2",
+      "bound-3",
+      "bound-4"
+    ],
+    "draftIds": [
+      "other-0",
+      "other-1",
+      "other-2",
+      "other-3",
+      "other-4"
+    ],
+    "accepted": true,
+    "storedAttempts": [
+      {
+        "accuracy": 0,
+        "comment": "yanxu-quiz-v1:{\n  \"independence\": 0,\n  \"questions\": [\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"本任务解析\",\n      \"id\": \"bound-0\",\n      \"options\": [\n        \"正确项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"当前任务问题bound-0\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"本任务解析\",\n      \"id\": \"bound-1\",\n      \"options\": [\n        \"正确项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"当前任务问题bound-1\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"本任务解析\",\n      \"id\": \"bound-2\",\n      \"options\": [\n        \"正确项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"当前任务问题bound-2\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"本任务解析\",\n      \"id\": \"bound-3\",\n      \"options\": [\n        \"正确项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"当前任务问题bound-3\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"本任务解析\",\n      \"id\": \"bound-4\",\n      \"options\": [\n        \"正确项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"当前任务问题bound-4\"\n    }\n  ],\n  \"selections\": [\n    [\n      1\n    ],\n    [\n      1\n    ],\n    [\n      1\n    ],\n    [\n      1\n    ],\n    [\n      1\n    ]\n  ],\n  \"submittedAt\": 1792372617187,\n  \"version\": 1\n}",
+        "date": "2026-10-19",
+        "id": "quiz:ce97f4f6-c82e-4147-9376-cde9006514a0",
+        "independence": 0,
+        "mode": "知识点小测",
+        "nodeId": "cs-118",
+        "taskId": "draft-mismatch1711"
+      }
+    ]
+  },
+  "legacy-draft": {
+    "storedTask": {
+      "customSource": "书籍：王道\n单元：cs-118#0\n章节：1.1\n目标：当前计网定义",
+      "date": "2026-10-19",
+      "difficulty": 1,
+      "evidenceWaiver": "",
+      "id": "h6:cs-118#0",
+      "kind": "基础",
+      "minutes": 25,
+      "nodeId": "cs-118",
+      "note": "",
+      "status": "未开始",
+      "steps": 0,
+      "title": "旧版做到一半的小测"
+    },
+    "oldFingerprint": "3398ecfb2e9216da",
+    "newFingerprint": "27c23a7d5e01c2a2",
+    "view": {
+      "message": "材料或小节已变，需要重新配题",
+      "questions": [],
+      "stale": true
+    },
+    "draft": {
+      "active": true,
+      "independence": -1,
+      "page": 1,
+      "questions": [
+        {
+          "answers": [
+            0
+          ],
+          "coversCurrent": true,
+          "explanation": "本任务解析",
+          "id": "legacy-0",
+          "options": [
+            "正确项",
+            "干扰甲",
+            "干扰乙",
+            "干扰丙"
+          ],
+          "prompt": "当前任务问题legacy-0"
+        },
+        {
+          "answers": [
+            0
+          ],
+          "coversCurrent": true,
+          "explanation": "本任务解析",
+          "id": "legacy-1",
+          "options": [
+            "正确项",
+            "干扰甲",
+            "干扰乙",
+            "干扰丙"
+          ],
+          "prompt": "当前任务问题legacy-1"
+        },
+        {
+          "answers": [
+            0
+          ],
+          "coversCurrent": true,
+          "explanation": "本任务解析",
+          "id": "legacy-2",
+          "options": [
+            "正确项",
+            "干扰甲",
+            "干扰乙",
+            "干扰丙"
+          ],
+          "prompt": "当前任务问题legacy-2"
+        },
+        {
+          "answers": [
+            0
+          ],
+          "coversCurrent": true,
+          "explanation": "本任务解析",
+          "id": "legacy-3",
+          "options": [
+            "正确项",
+            "干扰甲",
+            "干扰乙",
+            "干扰丙"
+          ],
+          "prompt": "当前任务问题legacy-3"
+        },
+        {
+          "answers": [
+            0
+          ],
+          "coversCurrent": true,
+          "explanation": "本任务解析",
+          "id": "legacy-4",
+          "options": [
+            "正确项",
+            "干扰甲",
+            "干扰乙",
+            "干扰丙"
+          ],
+          "prompt": "当前任务问题legacy-4"
+        }
+      ],
+      "selections": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "history-selections": {
+    "savedAttempts": [
+      {
+        "accuracy": 100,
+        "comment": "yanxu-quiz-v1:{\n  \"independence\": 0,\n  \"questions\": [\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前题解释\",\n      \"id\": \"accept-q0\",\n      \"options\": [\n        \"正确选项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"验收当前知识0\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前题解释\",\n      \"id\": \"accept-q1\",\n      \"options\": [\n        \"正确选项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"验收当前知识1\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前题解释\",\n      \"id\": \"accept-q2\",\n      \"options\": [\n        \"正确选项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"验收当前知识2\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前题解释\",\n      \"id\": \"accept-q3\",\n      \"options\": [\n        \"正确选项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"验收当前知识3\"\n    },\n    {\n      \"answers\": [\n        0\n      ],\n      \"coversCurrent\": true,\n      \"explanation\": \"当前题解释\",\n      \"id\": \"accept-q4\",\n      \"options\": [\n        \"正确选项\",\n        \"干扰甲\",\n        \"干扰乙\",\n        \"干扰丙\"\n      ],\n      \"prompt\": \"验收当前知识4\"\n    }\n  ],\n  \"selections\": [\n    [\n      0\n    ],\n    [\n      0\n    ],\n    [\n      0\n    ],\n    [\n      0\n    ],\n    [\n      0\n    ]\n  ],\n  \"submittedAt\": 1792372889110,\n  \"version\": 1\n}",
+        "date": "2026-10-19",
+        "id": "quiz:efdec95b-46e4-44f5-8b61-cdd069f3ee52",
+        "independence": 0,
+        "mode": "知识点小测",
+        "nodeId": "cs-118",
+        "taskId": "accept1711-ui"
+      }
+    ]
+  },
+  "zero-exercises": {
+    "task": {
+      "customSource": "书籍：王道《2027年计算机网络考研复习指导》\n小步序号：2\n章节：第1章 计算机网络概述 → 网络体系结构与性能\n今天只读：2026年12月初试适用版（2027考研） · 1.2 体系结构与参考模型 · 讲解p15–21，习题p22起。只完成下面指定的小段，不要求一次读完所列页码。打开「第1章 计算机网络概述」的「网络体系结构与性能」相关小节，只读「封装」的本小节讲解与例题；需要时打开下方已内置的课程讲解。\n今天只做：1.2 体系结构与参考模型 · 讲解p15–21，习题p22起 的配套练习：本章课后习题·选择题，找本小节对应题，从第一道未做题起只做4 道；不额外加整套题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。\n收尾：完成对应5题小测；时间到了可以停，不追加整章任务。",
+      "date": "2026-10-19",
+      "difficulty": 1,
+      "evidenceWaiver": "",
+      "id": "accept1711-ui",
+      "kind": "基础",
+      "minutes": 30,
+      "nodeId": "cs-118",
+      "note": "",
+      "status": "未开始",
+      "steps": 0,
+      "title": "验收当前学习小步"
+    },
+    "progress": {
+      "book": "",
+      "completedUnits": 0,
+      "edition": "",
+      "locator": "",
+      "locatorSection": 1,
+      "nextExercise": "",
+      "nodeId": "cs-118",
+      "passage": "",
+      "sectionArchive": "0\u001f1.1最后一页\u001f21",
+      "sectionFinished": false,
+      "sectionIndex": 1,
+      "vocabulary": ""
+    }
+  },
+  "today-vocabulary": {
+    "progress": {
+      "book": "",
+      "completedUnits": 0,
+      "edition": "",
+      "locator": "今天实际选出的五个词",
+      "locatorSection": 0,
+      "nextExercise": "1",
+      "nodeId": "english-129",
+      "passage": "",
+      "sectionFinished": false,
+      "sectionIndex": 0,
+      "vocabulary": "abandon=放弃\nbenefit=益处\ncontext=语境\nderive=推导\nevidence=证据"
+    },
+    "quiz": {
+      "message": "这道任务还没有定制小测",
+      "questions": [],
+      "stale": false
+    },
+    "message": "书签已保存，后续任务将从这里接着学",
+    "saveAction": "UI OnClick semantics, not a coordinate tap",
+    "futureReady": 22
+  }
+}

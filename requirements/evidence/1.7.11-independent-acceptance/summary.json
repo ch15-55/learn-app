@@ -1,0 +1,163 @@
+{
+  "date": "2026-10-19",
+  "version": "1.7.11",
+  "versionCode": 20,
+  "releaseSha256": "12f004d7ef389bc8e3321de67222e37ad09e82c8e440c13db6860ce493253222",
+  "sourceBaselineCommit": "9e8f715",
+  "originalTestCommit": "596ddd7",
+  "device": "newly created yanxu-verify1711, emulator-5558, Android 13 API 33",
+  "installedVerification": {
+    "sha256": "12f004d7ef389bc8e3321de67222e37ad09e82c8e440c13db6860ce493253222",
+    "matchesFrozenRelease": true,
+    "testApkSha256": "ee118633bdcac6a2e0463476cbf8d5722eb818cfbd67d049845b653bb706f4fa"
+  },
+  "sourceChangesDuringAudit": [
+    "app/src/main/assets/task_quizzes.json"
+  ],
+  "fixtureChanges": [
+    "Coverage: require real bound papers, plus a truly unmatched negative control; do not retain the old global zero assertion.",
+    "Retake statistics: bind a legal paper before submitting; preserve the first-test counting expectation.",
+    "Staleness: change the actual section rather than only a bookmark page; coverage becomes positive after real integration.",
+    "UI: no-paper CTA may be absent with preparation status; the active-timer primary action is now Pause and must actually pause."
+  ],
+  "tests": {
+    "run": 64,
+    "passed": 56,
+    "failed": 8,
+    "skipped": 0,
+    "classes": [
+      {
+        "class": "Feasibility179Test",
+        "run": 14,
+        "passed": 14,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "class": "Acceptance179RepositoryTest",
+        "run": 7,
+        "passed": 7,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "class": "Deep1710RepositoryTest",
+        "run": 11,
+        "passed": 11,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "class": "Deep1710UiTest",
+        "run": 7,
+        "passed": 7,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "class": "Remediation179UiTest",
+        "run": 16,
+        "passed": 16,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "class": "Acceptance1711RepositoryTest",
+        "run": 6,
+        "passed": 1,
+        "failed": 5,
+        "failedMethods": [
+          "actualReadingObjectiveChangeMustChangeScope",
+          "allVisibleTasksShouldHaveTheirOwnReadyPaper",
+          "protectedLegacyDraftMustBecomeUsableAfterReplanning",
+          "catalogMustRejectChangedScopeInsteadOfOnlyMatchingUnit",
+          "mismatchedActiveDraftMustNotBeGradedAgainstAnotherPaper"
+        ]
+      },
+      {
+        "class": "Acceptance1711UiTest",
+        "run": 3,
+        "passed": 0,
+        "failed": 3,
+        "failedMethods": [
+          "savingTodayWordListMustMakeTodayQuizAvailable",
+          "allCorrectHistoryMustShowTheRecordedSelections",
+          "zeroExercisesAfterSectionAdvanceMustStillAllowAReadingStepToFinish"
+        ]
+      }
+    ]
+  },
+  "originalScenarioRetest": {
+    "run": 55,
+    "passed": 55,
+    "failed": 0,
+    "note": "Behavior targets retained with the explicit fixture adaptations above."
+  },
+  "coverage": {
+    "tasks": 336,
+    "ready": 91,
+    "missing": 245,
+    "byKind": {
+      "基础": {
+        "tasks": 236,
+        "ready": 79
+      },
+      "复习": {
+        "tasks": 22,
+        "ready": 0
+      },
+      "二轮": {
+        "tasks": 60,
+        "ready": 12
+      },
+      "二轮巩固": {
+        "tasks": 18,
+        "ready": 0
+      }
+    }
+  },
+  "weeklyVocabulary": {
+    "tasks": 23,
+    "minutes": 630,
+    "maxGapDays": 7
+  },
+  "timetableProjection": {
+    "courses": 36,
+    "tasks": 336,
+    "totalMinutes": 17288,
+    "dailyBudgetViolations": 0,
+    "lastDate": "2027-03-26"
+  },
+  "packagedCatalog": {
+    "papers": 139,
+    "questions": 695,
+    "duplicateTaskIds": [],
+    "duplicateQuestionIds": [],
+    "structuralProblems": [],
+    "appliedQuestions": 0,
+    "legacyAppliedIdQuestions": 0,
+    "kinds": {
+      "基础": 79,
+      "二轮": 45,
+      "二轮巩固": 15
+    },
+    "paperSchema": [
+      "taskId",
+      "unitId",
+      "nodeId",
+      "assessmentId",
+      "kind",
+      "objective",
+      "questions"
+    ]
+  },
+  "limitations": [
+    "Synthetic data only; no user phone or private database was used.",
+    "Legacy fingerprint replay is controlled-format data, not a full APK upgrade/reboot sequence.",
+    "Vocabulary form uses the real Save button accessibility action; coordinate-tap geometry at that tall form was not accepted by this case.",
+    "Initial coordinate automation was diagnosed as a footer/keyboard misclick and is not counted as a product Save failure.",
+    "Per-class final logs are deduplicated; repeated runs are not added together.",
+    "Test APK changed as cases were added; the final stored test artifact supports reproduction, while the application APK was always the frozen release.",
+    "No new physical-device, Android 16, TalkBack, full lint, or full question-content audit in this acceptance run."
+  ]
+}
