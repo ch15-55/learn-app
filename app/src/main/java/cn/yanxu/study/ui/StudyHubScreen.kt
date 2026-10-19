@@ -370,6 +370,7 @@ private fun TodayBooksTab(s: StudySnapshot, openTask: (String) -> Unit) {
 @Composable
 private fun StudyToolsTab() {
     var tool by rememberSaveable { mutableIntStateOf(0) }
+    var formulaOpen by rememberSaveable { mutableStateOf(false) }
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text("本地学习工具", style = MaterialTheme.typography.titleMedium)
@@ -379,6 +380,7 @@ private fun StudyToolsTab() {
                     FilterChip(tool == i, { tool = i }, label = { Text(label) })
                 }
             }
+            OutlinedButton({ formulaOpen = true }) { Text("打开公式速查") }
         }
         item {
             when (tool) {
@@ -391,6 +393,12 @@ private fun StudyToolsTab() {
             }
         }
     }
+    if (formulaOpen) AlertDialog(
+        onDismissRequest = { formulaOpen = false },
+        title = { Text("公式定理条件速查") },
+        text = { Box(Modifier.heightIn(max = 520.dp)) { FormulaPanel() } },
+        confirmButton = { TextButton({ formulaOpen = false }) { Text("关闭") } }
+    )
 }
 
 @Composable
