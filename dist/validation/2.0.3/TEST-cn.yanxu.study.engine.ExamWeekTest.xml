@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.ExamWeekTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-19T14:39:40" hostname="LEADER" time="0.004">
+  <properties/>
+  <testcase name="adjusted minutes never below minimum or above target" classname="cn.yanxu.study.engine.ExamWeekTest" time="0.001"/>
+  <testcase name="factor reduces new learning then tapers after end" classname="cn.yanxu.study.engine.ExamWeekTest" time="0.001"/>
+  <testcase name="preview counts only unfinished foundation tasks" classname="cn.yanxu.study.engine.ExamWeekTest" time="0.002"/>
+  <testcase name="inactive mode has no effect" classname="cn.yanxu.study.engine.ExamWeekTest" time="0.0"/>
+  <testcase name="validation rejects past reversed and too long ranges" classname="cn.yanxu.study.engine.ExamWeekTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

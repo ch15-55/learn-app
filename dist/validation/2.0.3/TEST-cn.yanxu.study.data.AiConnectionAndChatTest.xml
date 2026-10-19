@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.data.AiConnectionAndChatTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-19T14:39:38" hostname="LEADER" time="0.032">
+  <properties/>
+  <testcase name="noKeyNeverTouchesNetwork" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.024"/>
+  <testcase name="connectionTestUsesModelsEndpointWithoutGeneration" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.001"/>
+  <testcase name="httpAuthAndQuotaAreTypedFailures" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.003"/>
+  <testcase name="connectionFailuresKeepDistinctStates" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.001"/>
+  <testcase name="chatSendsRealMessageRolesAndMarksTruncation" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

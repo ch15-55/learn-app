@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.GentlePlannerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-19T14:39:41" hostname="LEADER" time="0.131">
+  <properties/>
+  <testcase name="startsWithOneCompleteBookBlockAndRotatesFocus" classname="cn.yanxu.study.engine.GentlePlannerTest" time="0.016"/>
+  <testcase name="fullBudgetGivesOneLongBlockPerSubject" classname="cn.yanxu.study.engine.GentlePlannerTest" time="0.012"/>
+  <testcase name="coursesAndPastTimeCannotBeUsedAndRestDaysRemainEmpty" classname="cn.yanxu.study.engine.GentlePlannerTest" time="0.011"/>
+  <testcase name="forecastsGrowByTwoMinutesButAnUnfinishedRealDayDoesNotIncrease" classname="cn.yanxu.study.engine.GentlePlannerTest" time="0.023"/>
+  <testcase name="lowQuizScoreHoldsGrowthAndTheCeilingIsRespected" classname="cn.yanxu.study.engine.GentlePlannerTest" time="0.024"/>
+  <testcase name="tinyTaskStepsStayPositiveAndTheFiveQuestionsFitInsideItsBudget" classname="cn.yanxu.study.engine.GentlePlannerTest" time="0.009"/>
+  <testcase name="localMaterialLibraryIncludesVerifiedPageReferencesAndRealExercises" classname="cn.yanxu.study.engine.GentlePlannerTest" time="0.025"/>
+  <testcase name="allDayUniversityCourseMovesEveryTinyTaskToTheEveningWithRealBreaks" classname="cn.yanxu.study.engine.GentlePlannerTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
