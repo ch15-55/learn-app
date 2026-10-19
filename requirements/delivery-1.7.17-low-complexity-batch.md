@@ -17,7 +17,7 @@ A 组 21 项全部接入；B 组 5 项核对后可独立闭环，也全部接入
 | C03 卡住了 | 任务页按钮 | `stuckStep`、`StuckDialog`，记录 `stuck-help` | 模拟器选“概念不清”后给出具体书名/小节/下一步，确认后任务页显示“这次用过卡住提示” | 四类路径只实际点通“概念不清” |
 | C05 个人易错提醒 | 任务页顶部 | `mistakeReminder`、`MistakeReminderCard`，只显示一条错因，不展开答案 | 代码接入；未构造同知识点旧错题做设备检查 | 无错题时如实不显示；未做设备截图 |
 | C07 收工反馈 | 今日完成线卡片 | `dayDoneSummary`、`DayDoneDialog` | JVM：达到线后显示实际时长和下一项；空任务日不称完成 | 未真实完成两项后走设备收工弹窗 |
-| C13 纸书快速记结果 | 任务页“纸书练习” | `PaperResultBatch`、`PaperResultsPanel`/Dialog，题号 chip 循环错/蒙对/不会，其余做对需勾选；可改可撤回 | 模拟器打开并看到继承书名/小节、题号 chip、自评提示；JVM 不推进游标的逻辑未写完成 | 自动化保存未成功（坐标落到文本框），未完成设备保存/修改/撤回往返；未触碰完成游标 |
+| C13 纸书快速记结果 | 任务页“纸书练习” | `PaperResultBatch`、`PaperResultsPanel`/Dialog，题号 chip 循环错/蒙对/不会，其余做对需勾选；可改可撤回 | 模拟器打开并看到继承书名/小节、题号 chip、自评提示；输入题号2并勾选“其余做对”后保存，显示“2026-10-19 · 10题”及修改/撤回；任务仍为未开始 | 未实际点修改/撤回；未验证保存失败注入；未触碰完成游标 |
 | C17 个人概念卡 | 学习工具→概念卡 | `ConceptCard`、CRUD 界面；记录存 `concept-card:*` | 模拟器新建 `test card`，ZIP 导出→恢复后仍存在 | 未注入保存失败；未测关联知识点选择 |
 | C18 阶段里程碑 | 学习工具→里程碑 | `milestoneNodes` + 读过/练过/客观验证分列 | JVM：自评不算客观验证；代码不合成百分比 | 未在模拟器打开里程碑页（数据为空时显示空状态） |
 | C19 易混错题对照 | 复盘→错题与复习 | `WrongComparePicker`/`WrongCompareDialog`，2–3 题并排，答案主动展开 | 代码接入；无设备错题夹具 | 未做小屏/2× 字号实际对照截图 |
@@ -67,8 +67,9 @@ A 组 21 项全部接入；B 组 5 项核对后可独立闭环，也全部接入
 
 - 版本：1.7.17 / code 26（由 1.7.16 / 25 递增）。
 - 签名：沿用现有 `androiddebugkey` 证书，SHA-256 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`。
-- APK：`dist/YanXu.apk`（本地产物，不进 Git）。最终 size/hash 在构建后补记到 `dist/manifest.json` 与本文件。
-- 源码提交：提交后回填完整 SHA；Git 快照不代表安装包已经通过全部验收。
+- APK：`dist/YanXu.apk`，18,009,177 字节，SHA-256 `15b101f59165e6dde67b51b4f542d41d89d1e33e731dcb220559f51b32f1cab4`。`dist/YanXu-debug.apk` 为同一字节的兼容别名；APK 不进 Git。
+- 源码提交：`a37db7ef8d4ae977c2d45d1f68417e1e28a28ea4`；`dist/manifest.json` 的 `sourceCommit` 指向该提交。Git 快照不代表安装包已经通过全部验收。
+- 安装核对：`aapt` 显示 `cn.yanxu.study`、versionCode 26、versionName 1.7.17；`apksigner` 显示的证书与 1.7.16 相同。已安装到隔离 `yanxu-audit172` / emulator-5554 并启动检查。
 
 ## 5. 数据与安全边界
 
