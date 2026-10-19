@@ -32,9 +32,10 @@ import java.time.temporal.ChronoUnit
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 
-@Composable fun TodayScreen(vm: StudyViewModel,s: StudySnapshot,openQuiz:((String)->Unit)?=null,open: (String)->Unit) {
+@Composable fun TodayScreen(vm: StudyViewModel,s: StudySnapshot,openQuiz:((String)->Unit)?=null,onOpenHub:(Int)->Unit={},onOpenReview:()->Unit={},open: (String)->Unit) {
     val context=LocalContext.current
     var dateText by rememberSaveable { mutableStateOf(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)).toString()) }
+    var dayDone by rememberSaveable { mutableStateOf(false) }
     val today by vm.today.collectAsState()
     var lastToday by rememberSaveable{mutableStateOf(today)}
     LaunchedEffect(today){if(dateText==lastToday)dateText=today;lastToday=today}
@@ -86,6 +87,9 @@ import androidx.activity.result.contract.ActivityResultContracts
                 }
             },onOpen={open(next.id)},onQuiz=if(next.nodeId.startsWith("custom-"))null else openQuiz?.let{action->{action(next.id)}})
         }}
+        item { DailyLineCard(s,dateText){dayDone=true} }
+        item { HomeShortcutBar(vm,s,onOpenHub,onOpenReview,open) }
+        if(dateText==LocalDate.now().toString())item { TodayBooksCard(s,dateText,open) }
         if(nextTask==null && active.isNotEmpty() && active.all{it.finished()})item{SurfaceCard{
             Text(if(date==LocalDate.now())"今天已完成" else "这一天的任务已完成",style=MaterialTheme.typography.titleMedium)
             val tomorrow=s.tasks.filter{it.date==date.plusDays(1).toString() && it.status!="已延期" && s.shownInCurrentPlan(it)}.minByOrNull{t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440}
@@ -280,6 +284,7 @@ import androidx.activity.result.contract.ActivityResultContracts
             },Modifier.fillMaxWidth()){Text("先看重排差异")}
         }
     }
+    if(dayDone)DayDoneDialog(s,dateText){dayDone=false}
     if(programEdit)StudyProgramEditor(vm,s){programEdit=false}
     if(timetablePreview)PersonalTimetableEditor(vm){timetablePreview=false}
     replanPreview?.let{text->

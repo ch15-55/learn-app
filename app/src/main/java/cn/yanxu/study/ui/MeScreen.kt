@@ -28,7 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
-@Composable fun MeScreen(vm: StudyViewModel,s: StudySnapshot) {
+@Composable fun MeScreen(vm: StudyViewModel,s: StudySnapshot,onOpenHub:(Int)->Unit={}) {
     val context=LocalContext.current
     var edit by remember{mutableStateOf(false)}
     var programEdit by remember{mutableStateOf(false)}
@@ -106,6 +106,20 @@ import java.time.LocalDate
             Text(if(program?.enabled==true)"${program.initialMinutes} 分钟起步，稳定完成后每天总量加 ${program.dailyStep} 分钟，逐渐到 ${program.ceilingMinutes} 分钟。上课与休息优先。" else "小步模式已暂停，使用常规目标。",style=MaterialTheme.typography.bodySmall)
             TextButton({programEdit=true}){Text("调整每日时长与增长节奏")}
         } }
+        item { SurfaceCard {
+            Text("学习工具与个人档案",style=MaterialTheme.typography.titleMedium)
+            Text("搜索、概念卡、书架、里程碑、今日用书、计算与换算。入口集中在这里和首页快捷区，不把长内容堆进首屏。",style=MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                TextButton({onOpenHub(0)}){Text("搜索")}
+                TextButton({onOpenHub(1)}){Text("概念卡")}
+                TextButton({onOpenHub(2)}){Text("书架")}
+                TextButton({onOpenHub(3)}){Text("里程碑")}
+            }
+            Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                TextButton({onOpenHub(4)}){Text("今日用书")}
+                TextButton({onOpenHub(5)}){Text("学习工具")}
+            }
+        } }
         item { Section("手机管控","一小时专注；退出需三次确认，每次等待3秒。放行QQ、微信及必要系统界面。") {
             Button({context.startActivity(android.content.Intent(context,cn.yanxu.study.guard.FocusGuardActivity::class.java))}) { Text("打开手机管控") }
         } }
@@ -141,6 +155,7 @@ import java.time.LocalDate
         item { Section("数据备份与恢复","ZIP包含完整学习档案与附件。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。") {
             Button({context.launchExternalPicker{export.launch("YanXu-backup-${LocalDate.now()}.zip")}}){Text("导出完整 ZIP 备份")}
             OutlinedButton({context.launchExternalPicker{load.launch(arrayOf("application/zip","application/octet-stream"))}}){Text("选择备份并预览恢复")}
+            BackupHealthSection(vm,s)
             val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.take(3) ?: emptyList()
             safety.forEach{file->TextButton({vm.act{val p=vm.backups.preview(android.net.Uri.fromFile(file));withContext(Dispatchers.Main){restore=p}}}){Text("恢复前安全副本：${java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(16)}")}}
             val held=java.io.File(vm.repo.context.filesDir,"exports").listFiles()?.filter{isHeldExport(it)}?.sortedByDescending{it.lastModified()}.orEmpty()
@@ -161,6 +176,9 @@ import java.time.LocalDate
                 }
             }
         } }
+        item { StorageSection(vm) }
+        item { FaultReportSection(vm,s) }
+        item { MotivationAndBreakSettings(vm,s) }
         item { Section("与 Codex 协作","导出学习进度，请Codex根据JSON Schema生成新计划，确认差异后导入。无需云端API。") {
             OutlinedButton({context.launchExternalPicker{progress.launch("YanXu-progress-${LocalDate.now()}.json")}}){Text("导出学习进度 JSON")}
             OutlinedButton({context.launchExternalPicker{importPlan.launch(arrayOf("application/json","text/plain","application/octet-stream"))}}){Text("导入新计划并预览")}

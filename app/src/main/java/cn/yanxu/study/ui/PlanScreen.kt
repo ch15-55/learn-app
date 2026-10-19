@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -25,6 +26,7 @@ import androidx.room.withTransaction
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.FoundationHorizon
 import cn.yanxu.study.engine.Planner
+import cn.yanxu.study.engine.objectiveEvidence
 import java.time.LocalDate
 import java.time.temporal.IsoFields
 import java.util.UUID
@@ -54,7 +56,7 @@ import java.util.UUID
                     }){Text("查看重排差异")} }
                 }
             }
-            1 -> KnowledgeTree(vm,s)
+            1 -> KnowledgeTree(vm,s,open)
             2 -> CurriculumScreen(vm)
             3 -> CourseScreen(vm,s)
             4 -> HorizonScreen(vm,s,open)
@@ -89,7 +91,7 @@ import java.util.UUID
     dragError?.let{reason->AlertDialog({dragError=null},title={Text("这次拖动没有改期")},text={Text("$reason\n原安排还在。可以打开这项，用表单改日期或开始时间。")},confirmButton={TextButton({dragError=null;open(task.id)}){Text("打开这项去调整")}},dismissButton={TextButton({dragError=null}){Text("保留原安排")}})}
 }
 
-@Composable fun KnowledgeTree(vm: StudyViewModel,s: StudySnapshot) {
+@Composable fun KnowledgeTree(vm: StudyViewModel,s: StudySnapshot,open:(String)->Unit={}) {
     var subject by rememberSaveable{mutableStateOf("math")};var search by rememberSaveable{mutableStateOf("")}
     var selected by remember{mutableStateOf<SyllabusNode?>(null)}
     var editing by remember{mutableStateOf<SyllabusNode?>(null)}
@@ -120,6 +122,18 @@ import java.util.UUID
             Text("依据：${m?.basis ?: "尚无练习记录"}")
             if(n.subjectId=="cs")Text("计算题 ${m?.calculation ?: 0}% · 算法题 ${m?.algorithm ?: 0}% · 综合题 ${m?.comprehensive ?: 0}%（已录入样本）")
             Text("最近学习 / 复习：${m?.lastDate?.ifBlank{"尚无"} ?: "尚无"}")
+            val nodeEvidence=s.objectiveEvidence(n.id)
+            if(nodeEvidence.isEmpty())Text("依据卡：还没有实际作答记录；不编造解释。",style=MaterialTheme.typography.bodySmall)
+            else{
+                Text("掌握度依据（点开原记录）",style=MaterialTheme.typography.labelLarge)
+                nodeEvidence.take(6).forEach{e->
+                    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+                        Text("${e.date} · ${e.mode} · ${e.accuracy}% · ${e.independenceText}${if(e.objective) "" else " · 非客观"}",Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                        TextButton({open(e.taskId)}){Text("原记录")}
+                    }
+                }
+                Text("单题已会不等于整个知识点掌握；这里只列真实记录。",style=MaterialTheme.typography.labelSmall)
+            }
             TextButton({editing=n;selected=null}){Text("编辑知识内容 / 前置关系")}
             Choice("手动纠正掌握度",Planner.masteryLabels,level,{level=it});Field("纠正依据",basis,{basis=it},single=false)
             var reviewError by remember(n.id){mutableStateOf("")}

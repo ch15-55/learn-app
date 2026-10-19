@@ -443,7 +443,62 @@ class BackupManager(private val repo: Repository) {
         }
         repo.dao.putVersions(listOf(v.copy(description="已撤销：${v.description}",undoJson="")))
     }
+
+    /** C39：只读检查用户选定的备份。校验完成后立即释放临时预览，不恢复、不覆盖。 */
+    suspend fun inspect(uri: Uri): BackupHealth {
+        val resolver = repo.context.contentResolver
+        var name = "所选备份"
+        var size = -1L
+        runCatching {
+            resolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME, android.provider.OpenableColumns.SIZE), null, null, null)?.use { c ->
+                if (c.moveToFirst()) {
+                    val nameIndex = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                    val sizeIndex = c.getColumnIndex(android.provider.OpenableColumns.SIZE)
+                    if (nameIndex >= 0 && !c.isNull(nameIndex)) name = c.getString(nameIndex)
+                    if (sizeIndex >= 0 && !c.isNull(sizeIndex)) size = c.getLong(sizeIndex)
+                }
+            }
+        }
+        // 先确认系统仍能打开这个位置；不能只看文件名或 ZIP 大小。
+        resolver.openInputStream(uri)?.use { it.read() } ?: error("这个位置现在打不开，不能确认备份可用")
+        val preview = preview(uri)
+        return try {
+            val s = preview.bundle.data
+            BackupHealth(
+                name = name,
+                bytes = size,
+                exportedAt = java.time.Instant.ofEpochMilli(preview.bundle.exportedAt)
+                    .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(19),
+                tasks = s.tasks.size,
+                attempts = s.attempts.size,
+                images = s.images.size,
+                wrong = s.wrong.size,
+                missingAttachments = preview.omittedAttachments,
+                checksumVerified = true,
+                accessible = true,
+                scope = "已通过 checksums.json、data.json 和附件清单的只读校验；预览临时文件在检查后释放。没有恢复覆盖当前数据。",
+                note = preview.safetyNote
+            )
+        } finally {
+            preview.staging.deleteRecursively()
+        }
+    }
 }
+
+data class BackupHealth(
+    val name: String,
+    val bytes: Long,
+    val exportedAt: String,
+    val tasks: Int,
+    val attempts: Int,
+    val images: Int,
+    val wrong: Int,
+    val missingAttachments: List<String>,
+    val checksumVerified: Boolean,
+    val accessible: Boolean,
+    val scope: String,
+    val note: String = ""
+)
 
 
 

@@ -101,12 +101,13 @@ import androidx.navigation.compose.*
                 },exitTransition={fadeOut(tween(160))},
                     popEnterTransition={fadeIn(tween(240))+slideInHorizontally(tween(280)){-it/14}},
                     popExitTransition={fadeOut(tween(160))}) {
-                    composable("today"){TodayScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
+                    composable("today"){TodayScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))},onOpenHub={tab->nav.navigate("hub/$tab")},onOpenReview={nav.navigate("review"){launchSingleTop=true}}){nav.navigate(RouteIds.task(it))}}
                     composable("plan"){PlanScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
-                    composable("review"){ReviewScreen(vm,snapshot){nav.navigate(RouteIds.task(it))}}
-                    composable("me"){MeScreen(vm,snapshot)}
-                    composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id"))){nav.popBackStack()} }
-                    composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true){nav.popBackStack()} }
+                    composable("review"){ReviewScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")}){nav.navigate(RouteIds.task(it))}}
+                    composable("me"){MeScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")})}
+                    composable("hub/{tab}"){ back-> StudyHubScreen(vm,snapshot,back.arguments?.getString("tab")?.toIntOrNull() ?: 0,openTask={nav.navigate(RouteIds.task(it))}){nav.popBackStack()} }
+                    composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))}){nav.popBackStack()} }
+                    composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))}){nav.popBackStack()} }
                 }
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
                 val timing by vm.timerTask.collectAsStateWithLifecycle()

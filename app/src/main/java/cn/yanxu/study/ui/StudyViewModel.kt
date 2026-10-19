@@ -61,8 +61,17 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         state.value=repo.snapshot()
                     }
                 } catch(e: CancellationException) { throw e }
-                catch(e: Exception) { startupError.value=inputError(e) }
+                catch(e: Exception) { startupError.value=inputError(e); recordFault(e,"打开学习库") }
                 finally { busy.value=false }
+            }
+        }
+    }
+
+    /** C53：只留一条最近错误摘要。数据库本身失败时静默放弃，不吞掉调用方原本的异常反馈。 */
+    private suspend fun recordFault(e: Exception, source: String) {
+        runCatching {
+            withContext(Dispatchers.IO) {
+                repo.putRecord("last-fault", FaultEntry(inputError(e), source, java.time.LocalDateTime.now().toString().take(19)))
             }
         }
     }
@@ -72,7 +81,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
           actions.withLock {
             busy.value=true
             try { withContext(Dispatchers.IO) { block(); state.value=repo.snapshot() }; if(success!=null)message.value=success }
-            catch(e: Exception) { if(e is CancellationException)throw e;message.value=inputError(e) }
+            catch(e: Exception) { if(e is CancellationException)throw e;message.value=inputError(e);recordFault(e,"保存操作") }
             finally { busy.value=false }
           }
         }
@@ -84,7 +93,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 busy.value=true
                 val error=try { withContext(Dispatchers.IO){ block(); state.value=repo.snapshot() }; null }
                 catch(e: CancellationException){ throw e }
-                catch(e: Exception){ inputError(e) }
+                catch(e: Exception){ recordFault(e,"对话框保存"); inputError(e) }
                 finally { busy.value=false }
                 onDone(error)
             }

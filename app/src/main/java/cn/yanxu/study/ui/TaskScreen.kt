@@ -46,9 +46,9 @@ import java.time.LocalDate
 import java.util.UUID
 import kotlinx.coroutines.launch
 
-@Composable fun TaskScreen(vm: StudyViewModel,s: StudySnapshot,id: String,initialQuiz:Boolean=false,back: ()->Unit) {
+@Composable fun TaskScreen(vm: StudyViewModel,s: StudySnapshot,id: String,initialQuiz:Boolean=false,onOpenTask:(String)->Unit={},back: ()->Unit) {
     var parentView by rememberSaveable(id){mutableStateOf<String?>(null)}
-    parentView?.let{parent->TaskScreen(vm,s,parent,back={parentView=null});return}
+    parentView?.let{parent->TaskScreen(vm,s,parent,onOpenTask=onOpenTask,back={parentView=null});return}
     val task=s.tasks.find{it.id==id} ?: run { Column(Modifier.padding(24.dp)){Text("任务已重排，请返回查看新的安排。");TextButton(back){Text("返回")}};return }
     val node=s.nodes.first{it.id==task.nodeId}
     val guide=TaskGuide.forTask(task,node)
@@ -56,6 +56,8 @@ import kotlinx.coroutines.launch
     val context=LocalContext.current
     val focus=LocalFocusManager.current
     val keyboard=LocalSoftwareKeyboardController.current
+    var quizActive by rememberSaveable(id){mutableStateOf(initialQuiz)}
+    var stuckOpen by rememberSaveable(id){mutableStateOf(false)}
     var caption by rememberSaveable(id){mutableStateOf("")}
     var correction by rememberSaveable(id){mutableStateOf(false)}
     var photoUri by rememberSaveable{mutableStateOf<String?>(null)}
@@ -129,6 +131,16 @@ import kotlinx.coroutines.launch
           Text("学习任务",Modifier.padding(top=12.dp),style=MaterialTheme.typography.titleMedium)
       }
       LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=list,contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
+        item { BreakReminderBar(vm,s,task,seconds,timer==id) }
+        s.mainline()?.takeIf{it.taskId!=task.id}?.let{mainline->item{
+            SurfaceCard {
+                Text("学习主线还在：${mainline.title}",style=MaterialTheme.typography.titleMedium)
+                Text(mainline.locator.ifBlank{"只记住任务和书签，不另开计时。"},style=MaterialTheme.typography.bodySmall)
+                TextButton({onOpenTask(mainline.taskId)}){Text("回到主线")}
+            }
+        }}
+        item { MistakeReminderCard(s,task,onOpenTask) }
+        if(!task.finished() && !quizActive)item { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().start)}.getOrDefault(Voice.ENCOURAGEMENT)) }
         item {
             Text("${subjectNames[node.subjectId]} / ${node.chapter}",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
             Text(task.title,style=MaterialTheme.typography.headlineSmall)
@@ -137,7 +149,7 @@ import kotlinx.coroutines.launch
             s.record<String>("continuation-note:$id")?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
             s.identity(task).parentId.takeIf{it.isNotBlank()}?.let{parent->TextButton({parentView=parent}){Text("查看上次学习记录")}}
             Spacer(Modifier.height(12.dp))
-            TaskQuizPanel(vm,s,task,initialOpen=initialQuiz,onLeave={if(initialQuiz)back()}){score,level->accuracy=score.toFloat();independent=level;scope.launch{list.animateScrollToItem(6+images.size)}}
+            TaskQuizPanel(vm,s,task,initialOpen=initialQuiz,onLeave={if(initialQuiz)back()},onQuizActive={quizActive=it}){score,level->accuracy=score.toFloat();independent=level;scope.launch{list.animateScrollToItem(6+images.size)}}
             val latest=s.attempts.filter{it.taskId==id && it.mode in setOf("知识点小测","应用小测")}.maxByOrNull{vm.repo.quizResult(it)?.submittedAt ?: 0}
             if(latest!=null && !task.finished() && task.status!="已延期")Button({
                 finishWaiver="已完成配套小测";finishAccuracy=latest.accuracy;finishIndependence=latest.independence;finishMode="基础";finishOpen=true
@@ -153,12 +165,14 @@ import kotlinx.coroutines.launch
                 Text(material["今天只读"].orEmpty());Text(material["今天只做"].orEmpty())
             } else Text(guide.output)
             BookProgressPanel(vm,s,node)
-            if(!task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("先换个切入点，三天后再回到这里"){
+            if(!quizActive && !task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("先换个切入点，三天后再回到这里"){
                 val due=LocalDate.now().plusDays(3)
                 vm.repo.putRecord("pause-node:${node.id}",due.toString())
                 vm.repo.enqueueContinuation(vm.repo.snapshot().tasks.first{it.id==task.id},due)
                 vm.repo.plan(LocalDate.now(),recalculate=true)
             }}){Text("这里卡住了 · 暂缓3天，先换个切入点")}
+            if(!quizActive && !task.finished() && task.status!="已延期")TextButton({stuckOpen=true}){Text("卡住了？先分清概念、题、材料还是精力")}
+            if(s.stuckHelp(task.id)!=null)Text("这次用过卡住提示；完成时请按实际独立程度填写，不会自动改成绩。",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
             LocalMaterialPanel(vm,node,task)
             DetailDisclosure("为什么现在学习") {
                 Text("对应知识：${node.objective}",style=MaterialTheme.typography.bodyMedium)
@@ -178,6 +192,7 @@ import kotlinx.coroutines.launch
                 }
             }
         } }
+        if(!quizActive)item { PaperResultsPanel(vm,s,task) }
         item { SurfaceCard {
             Text("练什么 · 怎样算学会",style=MaterialTheme.typography.titleMedium)
             Text(guide.practice)
@@ -207,6 +222,8 @@ import kotlinx.coroutines.launch
             }},enabled=timer!=id){Text("按这个日期保存")}
             }
         } }
+        if(!quizActive)item { DifficultyFeedbackPanel(vm,s,task) }
+        if(task.finished())item { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().finish)}.getOrDefault(Voice.ENCOURAGEMENT)) }
         item { Section("留下一份学习证据","支持多张照片。图片保存在设备内，供后续错题与复习使用。") {
             Field("图片说明 / 代码说明",caption,{caption=it})
             Row { Checkbox(correction,{correction=it});Text("这次提交是订正",Modifier.padding(top=12.dp)) }
@@ -269,6 +286,7 @@ import kotlinx.coroutines.launch
             if(!task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("已保留记录，按额度续学"){vm.repo.defer(task)}}){Text(if(LocalDate.parse(task.date)>LocalDate.now())"顺延至${LocalDate.parse(task.date).plusDays(1)}" else "延期至明天")}
             if(task.status=="未开始" && !s.hasWork(task))TextButton({deleteTask=true}){Text("删除未开始的任务")}
         } }
+        item { MainlinePanel(vm,s,task,onOpenTask) }
       }
       Surface(color=MaterialTheme.colorScheme.surfaceContainerLow,shadowElevation=2.dp) {
           Row(Modifier.fillMaxWidth().padding(16.dp,12.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -299,6 +317,7 @@ import kotlinx.coroutines.launch
           }
       }
     }
+    if(stuckOpen)StuckDialog(vm,s,task){stuckOpen=false}
     if(showWrong)WrongEditor(vm,task,wrongImage){showWrong=false}
     if(finishOpen)FinishTaskDialog(s,task,node,{finishOpen=false}){progress,done->
           noteSealed=true

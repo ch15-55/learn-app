@@ -21,7 +21,7 @@ import androidx.compose.ui.window.DialogProperties
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.Encouragement
 
-@Composable fun TaskQuizPanel(vm:StudyViewModel,s:StudySnapshot,task:LearningTask,initialOpen:Boolean=false,onLeave:()->Unit={},onUseScore:(Int,Int)->Unit) {
+@Composable fun TaskQuizPanel(vm:StudyViewModel,s:StudySnapshot,task:LearningTask,initialOpen:Boolean=false,onLeave:()->Unit={},onQuizActive:(Boolean)->Unit={},onUseScore:(Int,Int)->Unit) {
     val draft=s.record<QuizDraft>("quiz-draft:${task.id}") ?: QuizDraft()
     val paper=taskQuiz(s,task)
     val binding=s.record<TaskQuizBinding>("task-quiz:${task.id}")
@@ -32,6 +32,8 @@ import cn.yanxu.study.engine.Encouragement
     val saved=remember(attempt?.comment){vm.repo.quizResult(attempt)}
     var open by rememberSaveable(task.id){mutableStateOf(initialOpen && (bank.size==5 || saved!=null))}
     var reviewing by rememberSaveable(task.id,saved?.submittedAt){mutableStateOf(saved!=null && (bank.size!=5 || !draft.active))}
+    LaunchedEffect(open,reviewing){ onQuizActive(open && !reviewing) }
+    DisposableEffect(Unit){ onDispose{ onQuizActive(false) } }
     val historyMask=saved?.selections?.map{items->items.fold(0){mask,i->mask or (1 shl i)}}
     var selections by rememberSaveable(task.id,saved?.submittedAt){mutableStateOf(when {
         reviewing && historyMask!=null -> historyMask
