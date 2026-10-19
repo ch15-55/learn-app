@@ -145,6 +145,7 @@ import java.util.UUID
     var cardWrong by remember{mutableStateOf<WrongQuestion?>(null)}
     var evidenceNode by remember{mutableStateOf<SyllabusNode?>(null)}
     var bankOpen by rememberSaveable{mutableStateOf(false)}
+    var vocabOpen by rememberSaveable{mutableStateOf(false)}
     val todayText=LocalDate.now().toString()
     val status=when(wrongFilter){1->"unresolved";3->"new";2->"due";else->"all"}
     val visibleWrong=s.filterWrongQuestions(wrongSubject,status,wrongError,todayText)
@@ -157,6 +158,7 @@ import java.util.UUID
             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                 if(firstDue!=null)TextButton({redo=firstDue}){Text("重做最早到期的一题")}
                 TextButton({bankOpen=true}){Text("打开错题本 · 拍照/筛选/随机")}
+                TextButton({vocabOpen=true}){Text("语境生词本")}
                 TextButton({onOpenHub(0)}){Text("搜索全部记录")}
                 TextButton({comparePicker=true},enabled=s.wrong.size>=2){Text("对照易混错题")}
             }
@@ -218,6 +220,7 @@ import java.util.UUID
     }
     if(comparePicker)WrongComparePicker(s,{comparePicker=false}){ids->compareIds=ids;compareShow=true;comparePicker=false}
     if(bankOpen)WrongBankScreen(vm,s,open){bankOpen=false}
+    if(vocabOpen)VocabBookDialog(vm,s){vocabOpen=false}
     if(compareShow && compareIds.size in 2..3)WrongCompareDialog(s,compareIds,{compareShow=false},open)
     detailWrong?.let{w->WrongDetailDialog(vm,s,w,{detailWrong=null},open)}
     materialWrong?.let{w->MaterialLinkDialog(s,w,{materialWrong=null},open)}

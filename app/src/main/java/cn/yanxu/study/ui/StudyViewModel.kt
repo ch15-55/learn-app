@@ -328,6 +328,48 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // ---- F01：AI 分析。密钥只在本地加密保存，不进入学习备份或日志。 ----
+    val followBusy=MutableStateFlow<Set<String>>(emptySet())
+    /** C43：只带当前题目必要上下文；失败保留问题与本地记录，不自动重发。 */
+    fun askFollowUp(wrongId:String,kind:String,question:String,onDone:(String?)->Unit) {
+        if(followBusy.value.contains(wrongId))return
+        if(question.isBlank()){message.value="先写下要问的问题";onDone("问题为空");return}
+        followBusy.value=followBusy.value+wrongId
+        viewModelScope.launch {
+            try {
+                val context=withContext(Dispatchers.IO){
+                    val s=repo.snapshot()
+                    val wrong=s.wrong.firstOrNull{it.id==wrongId} ?: error("这道错题已不在记录里")
+                    val meta=s.wrongMeta(wrongId) ?: s.synthesizedWrongMeta(wrong)
+                    Triple(s,wrong,meta)
+                }
+                val (s,wrong,meta)=context
+                val fp=statementFingerprint(meta.statement,meta.roles(ImageRoles.ORIGINAL)+meta.roles(ImageRoles.CORRECTION),meta.aiRevision)
+                val result=withContext(Dispatchers.IO){
+                    aiService.askFollowUp(AiFollowUpInput(
+                        statement=meta.statement.ifBlank{wrong.reason}, correction=wrong.solution,
+                        aiIssue=meta.aiIssue, aiBasis=meta.aiBasis, kind=kind, question=question
+                    ))
+                }
+                val record=when(result){
+                    is AiFollowUpResult.Success -> cn.yanxu.study.engine.FollowUpRecord(
+                        id=UUID.randomUUID().toString(),kind=kind,question=question,answer=result.answer,
+                        fingerprint=fp,inputTokens=result.inputTokens,outputTokens=result.outputTokens,model=result.model
+                    )
+                    is AiFollowUpResult.Failure -> cn.yanxu.study.engine.FollowUpRecord(
+                        id=UUID.randomUUID().toString(),kind=kind,question=question,answer="",
+                        fingerprint=fp,status="failed",error=result.message
+                    )
+                }
+                withContext(Dispatchers.IO){repo.saveFollowUp(wrongId,record)}
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                if(result is AiFollowUpResult.Failure){message.value=result.message;onDone(result.message)}else onDone(null)
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
+                message.value=inputError(e);recordFault(e,"题目追问");onDone(inputError(e))
+            } finally { followBusy.value=followBusy.value-wrongId }
+        }
+    }
+
     val aiBusy=MutableStateFlow<Set<String>>(emptySet())
     private val aiKeys=AiKeyStore(application)
     private val aiJobs=mutableMapOf<String,Job>()

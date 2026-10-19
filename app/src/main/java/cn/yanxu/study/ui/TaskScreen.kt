@@ -166,6 +166,7 @@ import kotlinx.coroutines.launch
                 Text(material["今天只读"].orEmpty());Text(material["今天只做"].orEmpty())
             } else Text(guide.output)
             BookProgressPanel(vm,s,node)
+            if(node.subjectId=="english")VocabCaptureCard(vm,s,task,node)
             if(!quizActive && !task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("先换个切入点，三天后再回到这里"){
                 val due=LocalDate.now().plusDays(3)
                 vm.repo.putRecord("pause-node:${node.id}",due.toString())

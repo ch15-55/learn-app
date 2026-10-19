@@ -36,7 +36,8 @@ object AiWire {
         userText: String,
         images: List<AiWireImage>,
         maxTokens: Int = 2048,
-        system: String = AiPrompts.SYSTEM
+        system: String = AiPrompts.SYSTEM,
+        jsonMode: Boolean = true
     ): String {
         require(images.size <= MAX_IMAGES) { "一次最多发送 $MAX_IMAGES 张与本题有关的图" }
         require(images.all { it.size <= MAX_IMAGE_BYTES }) { "单张图片超过发送上限" }
@@ -45,8 +46,10 @@ object AiWire {
         root.addProperty("model", model)
         root.addProperty("max_tokens", maxTokens.coerceIn(256, 8192))
         root.addProperty("temperature", 0.2)
-        val format = JsonObject().apply { addProperty("type", "json_object") }
-        root.add("response_format", format)
+        if (jsonMode) {
+            val format = JsonObject().apply { addProperty("type", "json_object") }
+            root.add("response_format", format)
+        }
         val messages = JsonArray()
         messages.add(JsonObject().apply {
             addProperty("role", "system")

@@ -268,6 +268,14 @@ suspend fun Repository.deleteCorrection(id: String) = db.withTransaction {
     Unit
 }
 
+suspend fun Repository.saveFollowUp(wrongId: String, record: cn.yanxu.study.engine.FollowUpRecord) = db.withTransaction {
+    val s = snapshot()
+    val kept = s.followUps(wrongId).filterNot { it.id == record.id }
+    putRecord("wrong-followups:$wrongId", (kept + record).takeLast(12))
+    appendWrongAudit(wrongId, "follow-up", record.question.take(60))
+    Unit
+}
+
 suspend fun Repository.applyAiAnalysis(wrongId: String, state: AiRequestState, analysis: AiWrongAnalysis): Boolean = db.withTransaction {
     val s = snapshot()
     val meta = s.wrongMeta(wrongId) ?: return@withTransaction false

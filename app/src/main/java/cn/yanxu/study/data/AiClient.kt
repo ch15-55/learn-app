@@ -104,10 +104,10 @@ class DeepSeekService(
         data class Fail(val kind: String, val message: String, val retryable: Boolean = false, val maybeCharged: Boolean = false) : Raw()
     }
 
-    private suspend fun chat(system: String, userText: String, images: List<AiWireImage>, maxTokens: Int = 2048): Raw {
+    private suspend fun chat(system: String, userText: String, images: List<AiWireImage>, maxTokens: Int = 2048, jsonMode: Boolean = true): Raw {
         val key = keyProvider()?.trim().orEmpty()
         if (key.isBlank()) return Raw.Fail(AiErrors.AUTH, "还没有配置 DeepSeek API 密钥。可以先用离线保存和手动复习。")
-        val body = runCatching { AiWire.requestBody(model, userText, images, maxTokens, system) }
+        val body = runCatching { AiWire.requestBody(model, userText, images, maxTokens, system, jsonMode) }
             .getOrElse { return Raw.Fail(AiErrors.BAD_REQUEST, it.message ?: "无法组装请求") }
         val response = try {
             transport.post("${baseUrl.trimEnd('/')}/chat/completions", mapOf("Authorization" to "Bearer $key"), body.toByteArray(), timeoutMs)
@@ -159,6 +159,32 @@ class DeepSeekService(
             is Raw.Ok -> AiTimetableResult.Success(AiTimetablePrompt.parse(raw.content, semester), raw.inputTokens, raw.outputTokens)
         }
     }
+    /** C43：自由文本追问，不走 JSON 模式；回答只作参考。 */
+    suspend fun askFollowUp(input: AiFollowUpInput): AiFollowUpResult {
+        val userText = FollowUpPrompt.user(
+            input.statement, input.correction, input.aiIssue, input.aiBasis, input.kind, input.question
+        )
+        return when (val raw = chat(FollowUpPrompt.SYSTEM, userText, emptyList(), 1200, jsonMode = false)) {
+            is Raw.Fail -> AiFollowUpResult.Failure(raw.kind, raw.message, raw.maybeCharged)
+            is Raw.Ok -> parseFollowUpAnswer(raw.content)
+                ?.let { AiFollowUpResult.Success(it, raw.inputTokens, raw.outputTokens, raw.model) }
+                ?: AiFollowUpResult.Failure(AiErrors.PARSE, "回答为空，未保存；本地记录仍在")
+        }
+    }
+}
+
+data class AiFollowUpInput(
+    val statement: String,
+    val correction: String = "",
+    val aiIssue: String = "",
+    val aiBasis: String = "",
+    val kind: String = FollowUpKinds.CUSTOM,
+    val question: String
+)
+
+sealed class AiFollowUpResult {
+    data class Success(val answer: String, val inputTokens: Long, val outputTokens: Long, val model: String) : AiFollowUpResult()
+    data class Failure(val kind: String, val message: String, val maybeCharged: Boolean = false) : AiFollowUpResult()
 }
 
 data class AiTimetableInput(

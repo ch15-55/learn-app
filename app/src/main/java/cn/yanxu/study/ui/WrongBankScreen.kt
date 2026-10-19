@@ -565,6 +565,12 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
     var scopeOpen by rememberSaveable { mutableStateOf(false) }
     var wantFull by rememberSaveable { mutableStateOf(false) }
     var keyOpen by rememberSaveable { mutableStateOf(false) }
+    var followScope by rememberSaveable { mutableStateOf(false) }
+    var pendingKind by rememberSaveable { mutableStateOf(FollowUpKinds.WHY) }
+    var pendingQuestion by rememberSaveable { mutableStateOf("") }
+    var followText by rememberSaveable { mutableStateOf("") }
+    val followBusy by vm.followBusy.collectAsState()
+    val followUps = s.followUps(wrong.id)
     var disputeOpen by rememberSaveable { mutableStateOf(false) }
     var statementEdit by rememberSaveable { mutableStateOf(meta.statement) }
     var errorTypes by rememberSaveable { mutableStateOf(meta.errorTypes) }
@@ -712,6 +718,39 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                         }
                         Text("AI 建议可更正，不会直接改成绩、书签、掌握状态、计划或删除记录。", style = MaterialTheme.typography.labelSmall)
                     }
+                    SurfaceCard {
+                        Text("快捷追问（只带这道题的必要上下文）", style = MaterialTheme.typography.titleMedium)
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            listOf(FollowUpKinds.WHY, FollowUpKinds.CONDITION, FollowUpKinds.REPHRASE).forEach { k ->
+                                TextButton({
+                                    if (!vm.hasAiKey()) { keyOpen = true; return@TextButton }
+                                    pendingKind = k
+                                    pendingQuestion = FollowUpPrompt.defaultQuestion(k)
+                                    followScope = true
+                                }, enabled = !followBusy.contains(wrong.id)) { Text(FollowUpKinds.label(k)) }
+                            }
+                        }
+                        OutlinedTextField(followText, { followText = it }, Modifier.fillMaxWidth(), label = { Text("自己问（可选）") }, minLines = 2)
+                        TextButton({
+                            if (followText.isBlank()) return@TextButton
+                            if (!vm.hasAiKey()) { keyOpen = true; return@TextButton }
+                            pendingKind = FollowUpKinds.CUSTOM
+                            pendingQuestion = followText
+                            followScope = true
+                        }, enabled = followText.isNotBlank() && !followBusy.contains(wrong.id)) { Text("发送这个问题") }
+                        if (followBusy.contains(wrong.id)) LinearProgressIndicator(Modifier.fillMaxWidth())
+                        if (followUps.isNotEmpty()) {
+                            followUps.take(4).forEach { rec ->
+                                Text("${FollowUpKinds.label(rec.kind)} · ${rec.question.take(80)}", style = MaterialTheme.typography.labelLarge)
+                                if (rec.status == "failed") Text("失败：${rec.error}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                                else DetailDisclosure("回答（参考，不是判分）") {
+                                    Text(rec.answer)
+                                    Text("输入 ${rec.inputTokens} / 输出 ${rec.outputTokens} tokens" + if (rec.model.isBlank()) "" else " · ${rec.model}", style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                        }
+                        Text("只发送本题题干、订正、已有问题和这次追问；不附带整本书、任务笔记或无关历史。回答不改掌握状态。", style = MaterialTheme.typography.labelSmall)
+                    }
                     if (meta.disputeHistory.isNotEmpty()) {
                         SurfaceCard {
                             Text("争议记录", style = MaterialTheme.typography.titleMedium)
@@ -747,6 +786,28 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                 }) { Text("发送分析") }
             },
             dismissButton = { TextButton({ scopeOpen = false }) { Text("取消") } }
+        )
+    }
+    if (followScope) {
+        AlertDialog(
+            onDismissRequest = { followScope = false },
+            title = { Text("发送追问前确认") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("服务：DeepSeek · https://api.deepseek.com · ${AiWire.DEFAULT_MODEL}", style = MaterialTheme.typography.bodySmall)
+                    Text("将发送：本题题干 ${meta.statement.length} 字、订正 ${wrong.solution.length} 字、已有问题/依据 ${(meta.aiIssue + meta.aiBasis).length} 字，以及下面这个问题。图片不会随追问发送。", style = MaterialTheme.typography.bodySmall)
+                    Text("回答是参考，不是判分；超时/失败不会自动重发。", style = MaterialTheme.typography.bodySmall)
+                    OutlinedTextField(pendingQuestion, { pendingQuestion = it }, Modifier.fillMaxWidth(), label = { Text("这次要问的") }, minLines = 2)
+                }
+            },
+            confirmButton = {
+                TextButton({
+                    if (pendingQuestion.isBlank()) return@TextButton
+                    followScope = false
+                    vm.askFollowUp(wrong.id, pendingKind, pendingQuestion) { }
+                }, enabled = !followBusy.contains(wrong.id)) { Text("发送追问") }
+            },
+            dismissButton = { TextButton({ followScope = false }) { Text("取消") } }
         )
     }
     if (keyOpen) KeyDialog(vm) { keyOpen = false }
