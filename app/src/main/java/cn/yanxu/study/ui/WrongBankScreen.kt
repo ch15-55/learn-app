@@ -56,6 +56,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     var difficultyFilter by rememberSaveable { mutableStateOf(listOf<Int>()) }
     var filterExpanded by rememberSaveable { mutableStateOf(false) }
     var basketOpen by rememberSaveable { mutableStateOf(false) }
+    var printOpen by rememberSaveable { mutableStateOf(false) }
     val rule = s.wrongRule()
     val status = when (statusTab) { 1 -> "archived"; 2 -> "disputed"; 3 -> "all"; else -> "unresolved" }
     val filter = WrongFilter(
@@ -97,6 +98,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                     else { reviewIds = pick.items.map { it.wrong.id }; reviewOpen = true }
                                 }, enabled = openCount > 0) { Text("随机 5 题") }
                                 OutlinedButton({ basketOpen = true }, enabled = allItems.isNotEmpty()) { Text("考前篮子") }
+                                OutlinedButton({ printOpen = true }, enabled = allItems.isNotEmpty()) { Text("打印复习版") }
                             }
                         }
                     }
@@ -169,6 +171,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
         reviewIds = ids
         reviewOpen = true
     }
+    if (printOpen) PrintSheetDialog(vm, s, pool.map { it.wrong.id }, onClose = { printOpen = false })
 }
 
 @Composable
