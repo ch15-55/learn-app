@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.16.0",
-  "versionCode": 35,
-  "builtAt": "2026-10-19T20:34:24+08:00",
+  "version": "1.17.0",
+  "versionCode": 36,
+  "builtAt": "2026-10-19T20:38:09+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18438045,
-  "sha256": "c3085b366bb404c1f4c5e738817a7f559c649eece43e5183f5e40c6bfea1d7fe",
+  "bytes": 18454431,
+  "sha256": "0242808e2b2f8b7a686f38af937e507a017c5400177918854b1cf5bdb1383735",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 348 tests in 42 classes, 0 failed, 0 skipped. Added PaperExamTest 5.",
+    "unit": "Full JVM suite: 354 tests in 43 classes, 0 failed, 0 skipped. Added MathVisualsTest 6.",
     "unitFailed": 0,
     "android": 6,
     "androidFailed": 1,
     "androidSkipped": 0,
-    "androidNote": "PDF PrintPdfDeviceTest passed 3/3 devices. PaperExamDeviceTest passed 2/3 devices; yanxu-deepseek-gaps had the app package removed/killed by the environment during the run (signal 9, no FATAL), so it is reported as failed, not claimed as passing. The two passing runs verified score totals, exam record, completed task, no mastery attempt and no quiz binding.",
+    "androidNote": "Instrumentation was not rerun for 1.17.0. Cumulative last runs: PrintPdfDeviceTest passed 3/3; PaperExamDeviceTest passed 2/3 (one AVD had the package removed by the environment). No new instrumentation pass is claimed for this build.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.16.0 installed with -r and launched; dumpsys reports versionCode 35 / versionName 1.16.0. PaperExamDeviceTest passed on yanxu-audit172 and yanxu-independent1716.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.17.0 installed with -r and launched; dumpsys reports versionCode 36 / versionName 1.17.0. Math visual UI not device-walked.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "5ca3977eff8005aeaf9ee57b626b4ec0b5d0c20dfb9c28933f92598316340bc7",
+  "previousReleaseSha256": "c3085b366bb404c1f4c5e738817a7f559c649eece43e5183f5e40c6bfea1d7fe",
   "questionAssetsChanged": false,
-  "notes": "1.16.0 / code 35. Adds C37 timed whole-paper review: real paper metadata, per-group time/score, subjective groups marked self-scored, shared task timer and daily budget, no backup quiz and no predicted score. Device test passed 2/3 (third AVD package was removed by environment). No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 12 round items unimplemented. Not verified: physical paper/print output, widget host, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
-  "sourceCommit": "bf411d43bde410ec588345a2bcf6fcfe95c1a19f"
+  "notes": "1.17.0 / code 36. Adds C35 math visuals: fixed verified functions x^2/sin x/1/x, numeric limit observation, analytic tangent, secant, midpoint Riemann sum with discontinuity refusal; Canvas diagrams explicitly labelled as intuition, not proof. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 11 round items unimplemented. Not verified: device walk of math visuals, physical print/paper, widget host, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
+  "sourceCommit": "e701f17efe262680fd92d3a70b85d3a66084e85d"
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.WrongBankTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:37:14" hostname="LEADER" time="0.028">
+  <properties/>
+  <testcase name="unknown tags keep an untagged entry instead of disappearing" classname="cn.yanxu.study.engine.WrongBankTest" time="0.001"/>
+  <testcase name="three effective correct answers on different days can archive only after confirmation" classname="cn.yanxu.study.engine.WrongBankTest" time="0.004"/>
+  <testcase name="automatic pool always excludes archived and paused" classname="cn.yanxu.study.engine.WrongBankTest" time="0.002"/>
+  <testcase name="archived item stays out even when filter is empty and data reloads" classname="cn.yanxu.study.engine.WrongBankTest" time="0.001"/>
+  <testcase name="duplicate detection uses image hash and similar statement but never merges" classname="cn.yanxu.study.engine.WrongBankTest" time="0.002"/>
+  <testcase name="hint and guess break the independent streak but incorrect answers reset" classname="cn.yanxu.study.engine.WrongBankTest" time="0.0"/>
+  <testcase name="filters intersect dimensions and union inside one dimension" classname="cn.yanxu.study.engine.WrongBankTest" time="0.004"/>
+  <testcase name="random pick never repeats or fills with archived" classname="cn.yanxu.study.engine.WrongBankTest" time="0.004"/>
+  <testcase name="empty pool says so and adds nothing" classname="cn.yanxu.study.engine.WrongBankTest" time="0.0"/>
+  <testcase name="self report counts only when the confirmed rule allows it" classname="cn.yanxu.study.engine.WrongBankTest" time="0.0"/>
+  <testcase name="photo quality reports possible risks without blocking" classname="cn.yanxu.study.engine.WrongBankTest" time="0.004"/>
+  <testcase name="same day repeated answers do not satisfy distinct-day rule" classname="cn.yanxu.study.engine.WrongBankTest" time="0.0"/>
+  <testcase name="correction dictionary skips numbers and formula symbols" classname="cn.yanxu.study.engine.WrongBankTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

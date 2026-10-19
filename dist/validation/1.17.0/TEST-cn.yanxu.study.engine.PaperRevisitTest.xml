@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.PaperRevisitTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:37:13" hostname="LEADER" time="0.007">
+  <properties/>
+  <testcase name="paper wrongs are matched by batch id and number" classname="cn.yanxu.study.engine.PaperRevisitTest" time="0.002"/>
+  <testcase name="only wrong guessed and unsure numbers need revisit" classname="cn.yanxu.study.engine.PaperRevisitTest" time="0.0"/>
+  <testcase name="all paper batches are returned newest first" classname="cn.yanxu.study.engine.PaperRevisitTest" time="0.004"/>
+  <testcase name="paper idempotency key is stable" classname="cn.yanxu.study.engine.PaperRevisitTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
