@@ -70,6 +70,10 @@ data class WrongMeta(
     /** F04：由 C13 纸书结果转入时的批次与题号，用于幂等和回访。 */
     val paperBatchId: String = "",
     val paperNumber: Int = 0,
+    /** C21：同一页/同一组材料的多道题共用组号；空表示独立题。 */
+    val sharedGroup: String = "",
+    /** C21：这组题共用的材料、跨页说明或题号范围；只作人工记录。 */
+    val sharedMaterial: String = "",
     val disputed: WrongDispute? = null,
     val disputeHistory: List<WrongDispute> = emptyList(),
     val archived: Boolean = false,

@@ -43,7 +43,9 @@ suspend fun Repository.addWrongFromCapture(
     reason: String = "",
     crop: String = "",
     paperBatchId: String = "",
-    paperNumber: Int = 0
+    paperNumber: Int = 0,
+    sharedGroup: String = "",
+    sharedMaterial: String = ""
 ): WrongCaptureResult = db.withTransaction {
     require(statement.isNotBlank() || imageRoles.any { it.role == ImageRoles.ORIGINAL }) {
         "请至少保留一张原题图，或写下可核对的题干"
@@ -72,6 +74,7 @@ suspend fun Repository.addWrongFromCapture(
         sourceBook = sourceBook.ifBlank { node?.resource.orEmpty().substringBefore('：') },
         sourceEdition = sourceEdition, sourceLocator = sourceLocator,
         crop = crop, paperBatchId = paperBatchId, paperNumber = paperNumber,
+        sharedGroup = sharedGroup, sharedMaterial = sharedMaterial,
         aiIssue = "", aiBasis = "", createdAt = now, updatedAt = now
     ))
     val touched = imageRoles.filter { it.role == ImageRoles.ORIGINAL || it.role == ImageRoles.CORRECTION }.map { it.imageId }.toSet()
@@ -97,12 +100,14 @@ suspend fun Repository.addWrongBatch(
     method: String = "",
     sourceType: String = "任务拍照",
     sourceBook: String = "",
-    correction: String = ""
+    correction: String = "",
+    sharedMaterial: String = ""
 ): List<String> = db.withTransaction {
     require(questions.size in 2..6) { "多题拆分一次支持 2–6 道题" }
     require(questions.all { it.statement.isNotBlank() || imageRoles.any { r -> r.role == ImageRoles.ORIGINAL } }) {
         "每道题至少要有题干文字或一张原题图"
     }
+    val group = "split:${UUID.randomUUID().toString().take(8)}"
     val ids = mutableListOf<String>()
     questions.forEach { q ->
         val roles = q.imageIds?.let { wanted -> imageRoles.filter { it.imageId in wanted } } ?: imageRoles
@@ -110,7 +115,8 @@ suspend fun Repository.addWrongBatch(
             task = task, statement = q.statement, originalRecognition = q.statement,
             imageRoles = roles, baseDifficulty = baseDifficulty, personalDifficulty = personalDifficulty,
             errorTypes = errorTypes, method = method, sourceType = sourceType,
-            sourceBook = sourceBook, correction = correction, crop = q.crop
+            sourceBook = sourceBook, correction = correction, crop = q.crop,
+            sharedGroup = group, sharedMaterial = sharedMaterial
         )
         ids += result.wrongId
     }

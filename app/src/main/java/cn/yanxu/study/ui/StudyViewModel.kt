@@ -242,7 +242,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     fun captureWrongBatch(
         task:LearningTask,questions:List<SplitQuestionInput>,roles:List<ImageRole>,
         baseDifficulty:Int,personalDifficulty:Int,errorTypes:List<String>,method:String,
-        correction:String,sourceType:String,sourceBook:String,
+        correction:String,sourceType:String,sourceBook:String,sharedMaterial:String="",
         onSaved:(List<String>)->Unit
     ) {
         viewModelScope.launch {
@@ -250,7 +250,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 busy.value=true
                 try {
                     val ids=withContext(Dispatchers.IO) {
-                        repo.addWrongBatch(task,questions,roles,baseDifficulty,personalDifficulty,errorTypes,method,sourceType,sourceBook,correction)
+                        repo.addWrongBatch(task,questions,roles,baseDifficulty,personalDifficulty,errorTypes,method,sourceType,sourceBook,correction,sharedMaterial)
                     }
                     state.value=withContext(Dispatchers.IO){repo.snapshot()}
                     onSaved(ids)

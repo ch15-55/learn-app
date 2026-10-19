@@ -500,6 +500,8 @@ private fun SplitCaptureDialog(
     var statements by remember { mutableStateOf(List(6) { "" }) }
     var cropOn by remember { mutableStateOf(List(6) { false }) }
     var rects by remember { mutableStateOf(List(6) { CropRect(0.05f, 0.05f, 0.95f, 0.95f) }) }
+    var sharedMaterial by rememberSaveable { mutableStateOf("") }
+    var selected by remember(roles) { mutableStateOf(List(6) { roles.map { it.imageId }.toSet() }) }
     var error by remember { mutableStateOf("") }
     val imageId = roles.firstOrNull { it.role == ImageRoles.ORIGINAL }?.imageId
     val book = s.nodes.find { it.id == task.nodeId }?.resource.orEmpty().substringBefore('：')
@@ -508,7 +510,8 @@ private fun SplitCaptureDialog(
         title = { Text("一页多题 · 拆分收录") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("共用：${task.title} · $book。每题单独保存，共用当前原题/作答/订正角色图；不会把一道题拆丢条件。", style = MaterialTheme.typography.bodySmall)
+                Text("共用：${task.title} · $book。每题单独保存；可给每题勾选不同的图（跨页/同题多图），组内用同一批注材料。", style = MaterialTheme.typography.bodySmall)
+                Field("这组题共用的材料/跨页说明（可留空）", sharedMaterial, { sharedMaterial = it }, single = false)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     (2..6).forEach { n -> FilterChip(count == n, { count = n }, label = { Text("$n 题") }) }
                 }
@@ -531,6 +534,16 @@ private fun SplitCaptureDialog(
                         Slider(r.bottom, { v -> rects = rects.replaceAt(i, r.copy(bottom = v.coerceAtLeast(r.top + 0.05f))) }, valueRange = 0.05f..1f)
                         RoleThumb(vm, s, imageId, "边界预览", 140, rects[i])
                     }
+                    if (roles.size > 1) {
+                        Text("这题直接用到哪些图（跨页题可只选本页）", style = MaterialTheme.typography.labelSmall)
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            roles.forEachIndexed { r, role ->
+                                FilterChip(role.imageId in selected[i], {
+                                    selected = selected.replaceAt(i, if (role.imageId in selected[i]) selected[i] - role.imageId else selected[i] + role.imageId)
+                                }, label = { Text("${ImageRoles.label(role.role)} #${r + 1}") })
+                            }
+                        }
+                    }
                 }
                 if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
                 Text("先全部保存在本机；批量 AI 不会自动发起，需要到每题详情里明确点分析。", style = MaterialTheme.typography.labelSmall)
@@ -539,15 +552,19 @@ private fun SplitCaptureDialog(
         confirmButton = {
             TextButton({
                 val questions = (0 until count).map { i ->
-                    SplitQuestionInput(statements[i].trim(), if (cropOn[i]) rects[i].serialize() else "")
+                    SplitQuestionInput(statements[i].trim(), if (cropOn[i]) rects[i].serialize() else "", selected[i].toList())
                 }
                 if (questions.any { it.statement.isBlank() }) {
                     error = "每道题都写一句可核对的题干；只有一张图时请用普通收录"
                     return@TextButton
                 }
+                if (questions.any { it.imageIds.isNullOrEmpty() }) {
+                    error = "每题至少选一张图，或改用普通收录"
+                    return@TextButton
+                }
                 vm.captureWrongBatch(
                     task, questions, roles, baseDifficulty, personalDifficulty, errorTypes, method,
-                    correction, "任务拍照", book
+                    correction, "任务拍照", book, sharedMaterial
                 ) { ids -> onSaved(ids) }
             }) { Text("保存 $count 题到本机") }
         },
@@ -614,6 +631,9 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                         if (meta.sourceLocator.isNotBlank()) Text("出处：${meta.sourceBook} ${meta.sourceLocator}", style = MaterialTheme.typography.bodySmall)
                         val tocTitle = s.nodes.find { it.id == wrong.nodeId }?.title.orEmpty()
                         s.tocLocate(meta.sourceBook, tocTitle)?.let { Text("目录定位：${it.chapter} ${it.title} · ${tocPageLabel(it)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
+                        if (meta.sharedGroup.isNotBlank()) {
+                            Text("同组题：${if (meta.sharedMaterial.isBlank()) "同一页/材料" else meta.sharedMaterial}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        }
                         Row {
                             TextButton({ editTags = !editTags }) { Text(if (editTags) "收起标签" else "更正标签") }
                             TextButton({ openTask(wrong.taskId) }) { Text("打开原记录") }
