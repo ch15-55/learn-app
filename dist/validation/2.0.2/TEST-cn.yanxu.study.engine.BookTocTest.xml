@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.BookTocTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T13:45:49" hostname="LEADER" time="0.006">
+  <properties/>
+  <testcase name="page label distinguishes verified unverified and missing" classname="cn.yanxu.study.engine.BookTocTest" time="0.001"/>
+  <testcase name="book toc is stored per book and edition" classname="cn.yanxu.study.engine.BookTocTest" time="0.001"/>
+  <testcase name="ai parser rejects non json and fabricated pages" classname="cn.yanxu.study.engine.BookTocTest" time="0.001"/>
+  <testcase name="parse toc keeps lines with pages and ignores guesses" classname="cn.yanxu.study.engine.BookTocTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

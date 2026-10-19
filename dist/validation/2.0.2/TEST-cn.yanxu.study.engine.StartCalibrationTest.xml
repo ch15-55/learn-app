@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.StartCalibrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T13:45:53" hostname="LEADER" time="0.011">
+  <properties/>
+  <testcase name="calibration remains self reported" classname="cn.yanxu.study.engine.StartCalibrationTest" time="0.007"/>
+  <testcase name="zero section or low level does not move the start" classname="cn.yanxu.study.engine.StartCalibrationTest" time="0.002"/>
+  <testcase name="calibration map only accepts self reported levels at section two or later" classname="cn.yanxu.study.engine.StartCalibrationTest" time="0.001"/>
+  <testcase name="skips only earlier sections and never the calibrated one" classname="cn.yanxu.study.engine.StartCalibrationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

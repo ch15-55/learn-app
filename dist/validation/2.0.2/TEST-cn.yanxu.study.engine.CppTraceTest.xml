@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.CppTraceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-19T13:45:49" hostname="LEADER" time="0.005">
+  <properties/>
+  <testcase name="for loop trace accumulates exactly" classname="cn.yanxu.study.engine.CppTraceTest" time="0.001"/>
+  <testcase name="pointer trace writes through address" classname="cn.yanxu.study.engine.CppTraceTest" time="0.0"/>
+  <testcase name="value and reference passing differ" classname="cn.yanxu.study.engine.CppTraceTest" time="0.0"/>
+  <testcase name="negative recursion is undefined not a fake result" classname="cn.yanxu.study.engine.CppTraceTest" time="0.0"/>
+  <testcase name="array sum trace uses only legal indices" classname="cn.yanxu.study.engine.CppTraceTest" time="0.002"/>
+  <testcase name="array bounds are refused instead of guessed" classname="cn.yanxu.study.engine.CppTraceTest" time="0.001"/>
+  <testcase name="recursion trace sums and expands to base case" classname="cn.yanxu.study.engine.CppTraceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
