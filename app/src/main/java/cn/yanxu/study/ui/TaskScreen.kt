@@ -201,9 +201,8 @@ import kotlinx.coroutines.launch
                 val day=runCatching{LocalDate.parse(manualDay)}.getOrNull() ?: error("日期格式应为 YYYY-MM-DD")
                 require(!day.isAfter(LocalDate.now())){"补记不能写成未来日期"}
                 val m=manual.toLong();require(m in 0..1440)
-                val sessions=vm.repo.dao.sessions().filter{it.taskId==id && it.date==day.toString()}
-                vm.repo.dao.putSessions(sessions.map{it.copy(seconds=0)})
-                vm.repo.saveSession(task,"manual:$id:${day}",m*60,day)
+                require(vm.timerTask.value!=id){"请先暂停这项任务的计时再修正"}
+                vm.repo.correctSessionTime(id,m*60,day)
             }},enabled=timer!=id){Text("按这个日期保存")}
             }
         } }

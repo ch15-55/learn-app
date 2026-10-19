@@ -19,8 +19,16 @@ import java.util.zip.*
 /** 能原子替换的文件才覆盖原件。已有内容的地址改写新版本，不先截断唯一旧文件。空的新建文档在校验后写入。 */
 fun backupPublishAction(fileScheme:Boolean, existingBytes:Long, atomicSupported:Boolean):String = when {
     fileScheme && atomicSupported -> "replace-atomic"
-    !fileScheme && existingBytes<=0L -> "write-verified"
+    !fileScheme && existingBytes==0L -> "write-verified"
     else -> "new-version"
+}
+
+/** 只读一字节确认是否为空；未知大小或不可读绝不能当作空文件。 */
+fun backupDestinationBytes(open:()->java.io.InputStream?):Long = try {
+    open()?.use { if(it.read()<0)0L else 1L } ?: -1L
+} catch(e: Exception) {
+    if(e is kotlinx.coroutines.CancellationException)throw e
+    -1L
 }
 
 data class RestorePreview(val staging: File, val bundle: BackupBundle, val safetyNote: String = "", val omittedAttachments: List<String> = emptyList())
@@ -90,9 +98,9 @@ class BackupManager(private val repo: Repository) {
         } }
     }
 
-    private fun destinationBytes(uri: Uri): Long = try {
-        repo.context.contentResolver.openFileDescriptor(uri,"r")?.use{it.statSize.coerceAtLeast(0)} ?: 0L
-    } catch(_: Exception) { 0L }
+    private fun destinationBytes(uri: Uri): Long = backupDestinationBytes {
+        repo.context.contentResolver.openInputStream(uri)
+    }
 
     /** 校验已经通过。文件地址原子替换；不能原子替换或目标已有内容时另存，不截断旧文件。 */
     private fun publishVerified(uri: Uri, verified: File) {
@@ -112,11 +120,13 @@ class BackupManager(private val repo: Repository) {
             }
             return
         }
-        if(backupPublishAction(false, destinationBytes(uri), false)=="new-version") {
+        val existing=destinationBytes(uri)
+        if(backupPublishAction(false, existing, false)=="new-version") {
             val dir=File(repo.context.filesDir,"exports").apply{mkdirs()}
             val copy=File(dir,"yanxu-${System.currentTimeMillis()}.zip")
             verified.copyTo(copy, overwrite=false)
-            throw IllegalStateException("这个位置已有备份，不能先截断唯一旧文件。新备份已留在应用内 ${copy.name}。")
+            val reason=if(existing<0)"无法确认这个位置为空，未覆盖原文件" else "这个位置已有内容，未覆盖原文件"
+            throw IllegalStateException("$reason。新备份已留在应用内 ${copy.name}，请另选一个新文件导出。")
         }
         repo.context.contentResolver.openOutputStream(uri,"wt")!!.use { out -> verified.inputStream().use{it.copyTo(out)} }
     }

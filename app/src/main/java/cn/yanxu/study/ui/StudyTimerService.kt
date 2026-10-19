@@ -22,6 +22,7 @@ class StudyTimerService:Service() {
     private val scope=CoroutineScope(SupervisorJob()+Dispatchers.IO)
     private var ticker:Job?=null
     private val control=Mutex()
+    private var recovering=true
     private val prefs by lazy{getSharedPreferences("study-timer",0)}
     private val repo get()=(application as YanXuApp).repository
     private fun boot()=Settings.Global.getInt(contentResolver,Settings.Global.BOOT_COUNT,-1)
@@ -66,7 +67,8 @@ class StudyTimerService:Service() {
         val id=prefs.getString("task",null) ?: return
         val anchor=prefs.getLong("elapsed",0)
         val nowElapsed=SystemClock.elapsedRealtime()
-        val decision=cn.yanxu.study.engine.timerResume(prefs.getInt("boot",-2),boot(),anchor,prefs.getLong("lastBeat",0),nowElapsed)
+        val decision=cn.yanxu.study.engine.timerResume(prefs.getInt("boot",-2),boot(),anchor,prefs.getLong("lastBeat",0),nowElapsed,recovering=recovering)
+        recovering=false
         if(decision=="discard-reboot"){
             prefs.edit().clear().commit();task.value=null;seconds.value=0
             stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return

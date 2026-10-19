@@ -376,6 +376,16 @@ class Repository(val context: Context, val db: StudyDatabase) {
         dao.putSessions(listOf(LearningSession(id,task.id,day.toString(),seconds,System.currentTimeMillis())))
     }
 
+    /** 清零旧分段与写入修正值必须一起成功，失败时保留原记录。 */
+    suspend fun correctSessionTime(taskId:String, seconds:Long, day:LocalDate) = db.withTransaction {
+        require(seconds in 0..86400){"有效时间应在0–1440分钟内"}
+        require(!day.isAfter(LocalDate.now())){"补记不能写成未来日期"}
+        require(dao.tasks().any{it.id==taskId}){"任务已调整，请重新打开"}
+        val id="manual:$taskId:$day"
+        val old=dao.sessions().filter{it.taskId==taskId && it.date==day.toString() && it.id!=id}
+        dao.putSessions(old.map{it.copy(seconds=0)}+LearningSession(id,taskId,day.toString(),seconds,System.currentTimeMillis()))
+    }
+
     suspend fun attach(taskId: String, uri: Uri, caption: String, correction: Boolean, asCode: Boolean = false) = withContext(Dispatchers.IO) {
         val id=UUID.randomUUID().toString()
         val name="$id.${if(asCode)"txt" else "jpg"}"

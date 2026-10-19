@@ -8,11 +8,11 @@ fun timerAnchorValid(savedBoot:Int,currentBoot:Int,anchor:Long,elapsed:Long)=sav
 /** 超过这个间隔没有心跳，就不能把中间的空白算成有效学习。 */
 const val TIMER_UNCERTAIN_MS = 60_000L
 
-/** continue：锚点仍可信。discard-gap：中间有一段没被心跳确认。discard-reboot：重启后不能把空白算进学习。 */
-fun timerResume(savedBoot:Int,currentBoot:Int,anchorElapsed:Long,lastBeatElapsed:Long,nowElapsed:Long,uncertainMs:Long=TIMER_UNCERTAIN_MS):String {
+/** 心跳间隔仅用于进程恢复；同一服务锁屏休眠时仍按可信单调时钟计时。重启始终拒绝旧锚点。 */
+fun timerResume(savedBoot:Int,currentBoot:Int,anchorElapsed:Long,lastBeatElapsed:Long,nowElapsed:Long,uncertainMs:Long=TIMER_UNCERTAIN_MS,recovering:Boolean=true):String {
     if(!timerAnchorValid(savedBoot,currentBoot,anchorElapsed,nowElapsed))return "discard-reboot"
     val beat=if(lastBeatElapsed>0)lastBeatElapsed else anchorElapsed
-    if(nowElapsed-beat>uncertainMs)return "discard-gap"
+    if(recovering && nowElapsed-beat>uncertainMs)return "discard-gap"
     return "continue"
 }
 
