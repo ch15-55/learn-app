@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.17.0",
-  "versionCode": 36,
-  "builtAt": "2026-10-19T20:38:09+08:00",
+  "version": "1.18.0",
+  "versionCode": 37,
+  "builtAt": "2026-10-19T20:41:37+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18454431,
-  "sha256": "0242808e2b2f8b7a686f38af937e507a017c5400177918854b1cf5bdb1383735",
+  "bytes": 18454432,
+  "sha256": "bb7491b99b1faa75de884070b74bd470a000920ea6ac16651afe4cb4707c970a",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 354 tests in 43 classes, 0 failed, 0 skipped. Added MathVisualsTest 6.",
+    "unit": "Full JVM suite: 354 tests in 43 classes, 0 failed, 0 skipped. No new unit test for the privacy UI; existing suite remains green.",
     "unitFailed": 0,
     "android": 6,
     "androidFailed": 1,
     "androidSkipped": 0,
-    "androidNote": "Instrumentation was not rerun for 1.17.0. Cumulative last runs: PrintPdfDeviceTest passed 3/3; PaperExamDeviceTest passed 2/3 (one AVD had the package removed by the environment). No new instrumentation pass is claimed for this build.",
+    "androidNote": "Instrumentation was not rerun for 1.18.0. Cumulative: PrintPdfDeviceTest 3/3; PaperExamDeviceTest 2/3 (one AVD package removed by environment). No new instrumentation pass is claimed for this build.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.17.0 installed with -r and launched; dumpsys reports versionCode 36 / versionName 1.17.0. Math visual UI not device-walked.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.18.0 installed with -r and launched; dumpsys reports versionCode 37 / versionName 1.18.0. Privacy mask UI not device-walked.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "c3085b366bb404c1f4c5e738817a7f559c649eece43e5183f5e40c6bfea1d7fe",
+  "previousReleaseSha256": "0242808e2b2f8b7a686f38af937e507a017c5400177918854b1cf5bdb1383735",
   "questionAssetsChanged": false,
-  "notes": "1.17.0 / code 36. Adds C35 math visuals: fixed verified functions x^2/sin x/1/x, numeric limit observation, analytic tangent, secant, midpoint Riemann sum with discontinuity refusal; Canvas diagrams explicitly labelled as intuition, not proof. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 11 round items unimplemented. Not verified: device walk of math visuals, physical print/paper, widget host, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
-  "sourceCommit": "e701f17efe262680fd92d3a70b85d3a66084e85d"
+  "notes": "1.18.0 / code 37. Adds C10 privacy mask persisted in DataStore: hides home completion minutes/status, report accuracy/mastery counts, task duration/status, motivation quotes, and desktop widget title/material. Learning entries, materials, wrong questions and timer remain usable. This masks in-app text, not only screenshots. No new unit test for UI. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 10 round items unimplemented.",
+  "sourceCommit": "4c7d232bfc42e9958a97b887f5ce5e47d748bb26"
 }
