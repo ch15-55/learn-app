@@ -30,4 +30,11 @@ object BlockPolicy {
         subject == "politics" -> 30
         else -> 45
     }
+
+    /**
+     * C16 整块保护：不能拆的单步长内容（推导/整篇阅读）优先等一个完整时段，
+     * 不用 20–30 分钟的碎片把它切成半个任务；可拆的多步内容与短任务仍可用碎片。
+     */
+    fun fitsWholeBlock(target: Int, slot: Int, splittable: Boolean, minWhole: Int = MIN_MAIN): Boolean =
+        splittable || target < minWhole || slot >= target
 }

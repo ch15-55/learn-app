@@ -356,6 +356,7 @@ object FoundationHorizon {
                     if (left - hold < BlockPolicy.MIN_ANY) continue
                     val target = min(BlockPolicy.target(subject, "基础"), left - hold)
                     val chosen = chooseSlot(live(), day, target, anchorOf(subject), earliestMinute(unit, day, from, notBeforeMinute, holds, slots, foundation, nodeById)) ?: continue
+                    if (!BlockPolicy.fitsWholeBlock(target, chosen.second, unit.stepCount > 1)) continue
                     val minutes = min(target, chosen.second).coerceAtMost(left - hold)
                     if (minutes < BlockPolicy.MIN_ANY) continue
                     val task = emit(source, node, unit, day, minutes, "基础", foundation)

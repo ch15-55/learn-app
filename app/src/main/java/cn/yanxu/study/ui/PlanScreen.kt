@@ -278,7 +278,7 @@ import java.util.UUID
     var importing by remember{mutableStateOf(false)}
     var blocking by remember{mutableStateOf(false)}
     LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
-        item { Text("课程、实验和作业先占用时间，备考任务只使用剩余窗口。支持单双周、周次范围和单日安排。",style=MaterialTheme.typography.bodySmall) }
+        item { Text("课程、实验和作业先占用时间，备考任务只使用剩余窗口。推导/整篇阅读优先完整时段，不被碎片切半；短任务仍可使用零碎时间。支持单双周、周次范围和单日安排。",style=MaterialTheme.typography.bodySmall) }
         item { Button({add=true}){Text("添加课程 / 临时安排")};OutlinedButton({availability=true}){Text("编辑学习窗口 / 休息日")};OutlinedButton({importing=true}){Text("导入课表（ICS / 文本 / AI）")};OutlinedButton({blocking=true}){Text("临时有事挡期")} }
         item { SurfaceCard {
             val preset=remember{vm.repo.personalTimetable()}
