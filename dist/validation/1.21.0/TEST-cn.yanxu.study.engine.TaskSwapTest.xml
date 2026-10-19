@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.TaskSwapTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:50:10" hostname="LEADER" time="0.006">
+  <properties/>
+  <testcase name="course conflict blocks the swap" classname="cn.yanxu.study.engine.TaskSwapTest" time="0.001"/>
+  <testcase name="finished started or worked tasks cannot be swapped" classname="cn.yanxu.study.engine.TaskSwapTest" time="0.0"/>
+  <testcase name="two untouched tasks can swap days and times" classname="cn.yanxu.study.engine.TaskSwapTest" time="0.004"/>
+  <testcase name="manual move is protected" classname="cn.yanxu.study.engine.TaskSwapTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

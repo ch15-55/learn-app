@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.20.0",
-  "versionCode": 39,
-  "builtAt": "2026-10-19T20:48:18+08:00",
+  "version": "1.21.0",
+  "versionCode": 40,
+  "builtAt": "2026-10-19T20:51:12+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18470822,
-  "sha256": "5bab8a4948de5c15347596750b6469a36756489baa33556f1aeafcbfe4e51d23",
+  "bytes": 18487210,
+  "sha256": "076de4da17e3617eae26d30e5106b081729f2e110cd8e86171ffb908ee9ee4b4",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 364 tests in 45 classes, 0 failed, 0 skipped. Added BlockedTimeTest 3.",
+    "unit": "Full JVM suite: 370 tests in 46 classes, 0 failed, 0 skipped. Added HardwareVisualsTest 6.",
     "unitFailed": 0,
     "android": 6,
     "androidFailed": 1,
     "androidSkipped": 0,
-    "androidNote": "Instrumentation was not rerun for 1.20.0. Cumulative: PrintPdfDeviceTest 3/3; PaperExamDeviceTest 2/3 (one AVD package removed by environment). No new instrumentation pass is claimed for this build.",
+    "androidNote": "Instrumentation was not rerun for 1.21.0. Cumulative: PrintPdfDeviceTest 3/3; PaperExamDeviceTest 2/3 (one AVD package removed by environment). No new instrumentation pass is claimed for this build.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.20.0 installed with -r and launched; dumpsys reports versionCode 39 / versionName 1.20.0. Blocked-time UI not device-walked.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.21.0 installed with -r and launched; dumpsys reports versionCode 40 / versionName 1.21.0. Hardware diagram UI not device-walked.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "ea49345ab9e28783add60f951300ad08075ce35c6bbb6db905c726743f355bc3",
+  "previousReleaseSha256": "5bab8a4948de5c15347596750b6469a36756489baa33556f1aeafcbfe4e51d23",
   "questionAssetsChanged": false,
-  "notes": "1.20.0 / code 39. Adds C56 temporary blocked time: validate future 15min-31d range, preview overlapping future tasks, write a one-off course-style block, replan future with existing budget/course/rest rules, and remove to replan. No failure status, no timer change, no new debt list. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 8 round items unimplemented.",
-  "sourceCommit": "73dd8858d0dd4349269c545b58ba529b4f18eddc"
+  "notes": "1.21.0 / code 40. Adds C31 process diagrams: direct-mapped cache simulation (tag/index/offset, hit/miss, eviction), TCP/IP framing with MSS segmentation, and ideal 5-stage pipeline cycles. Values computed from explicit parameters; diagrams appear only after the user taps generate; scope limitations are shown. No model and no guessing. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 7 round items unimplemented.",
+  "sourceCommit": "b4463570a9523d1378cbf0e4140867696369d929"
 }
