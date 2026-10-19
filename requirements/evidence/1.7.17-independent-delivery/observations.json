@@ -1,0 +1,289 @@
+[
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "F03_dailyLineSeparatesPendingDeferredAndExtra",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C07_finishedDayCountsOnlyTodaysPractice",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717ContractTest):\n\njava.lang.AssertionError: 收工不能把昨天作答算成今天练习 expected:<1> but was:<2>\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.failNotEquals(Assert.java:835)\n\n\tat org.junit.Assert.assertEquals(Assert.java:120)\n\n\tat cn.yanxu.study.Acceptance1717ContractTest.C07_finishedDayCountsOnlyTodaysPractice(Acceptance1717ContractTest.kt:41)\n\n.."
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C01_quickStepNeverExceedsActualAvailabilityEnd",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717ContractTest):\n\njava.lang.AssertionError: 窗口只剩2分钟，不能因下一节课较远而提供任务\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\n\tat cn.yanxu.study.Acceptance1717ContractTest.C01_quickStepNeverExceedsActualAvailabilityEnd(Acceptance1717ContractTest.kt:46)"
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C01_quickStepPreservesBeforeClassBuffer",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "F07_sameTaskMultipleWrongRecordsRemainSearchable",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717ContractTest):\n\njava.lang.AssertionError: 同任务同错因的两道题不能被搜索去重吞掉 expected:<[one, two]> but was:<[one]>\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.failNotEquals(Assert.java:835)\n\n\tat org.junit.Assert.assertEquals(Assert.java:120)\n\n\tat cn.yanxu.study.Acceptance1717ContractTest.F07_sameTaskMultipleWrongRecordsRemainSearchable(Acceptance1717ContractTest.kt:56)\n\n......"
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C05_reminderUsesOneRelevantOldRecord",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C18_paperPracticeCountsAsPracticeButNotObjectiveMastery",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717ContractTest):\n\njava.lang.AssertionError: 真实纸书练过记录应可在里程碑看到\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\n\tat cn.yanxu.study.Acceptance1717ContractTest.C18_paperPracticeCountsAsPracticeButNotObjectiveMastery(Acceptance1717ContractTest.kt:67)"
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C51_shelfNeverCountsSelfReportAsObjectiveVerification",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717ContractTest):\n\njava.lang.AssertionError: 自评练习不能计入客观验证数 expected:<0> but was:<1>\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.failNotEquals(Assert.java:835)\n\n\tat org.junit.Assert.assertEquals(Assert.java:120)\n\n\tat cn.yanxu.study.Acceptance1717ContractTest.C51_shelfNeverCountsSelfReportAsObjectiveVerification(Acceptance1717ContractTest.kt:74)\n\n."
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C45_evidenceKeepsActualModeAndIndependence",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C20_oldWrongDoesNotBorrowAnotherBookEditionPage",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717ContractTest):\n\njava.lang.AssertionError: 旧题来源不能混入另一书版的当前页码\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\n\tat org.junit.Assert.assertFalse(Assert.java:65)\n\n\tat cn.yanxu.study.Acceptance1717ContractTest.C20_oldWrongDoesNotBorrowAnotherBookEditionPage(Acceptance1717ContractTest.kt:84)"
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C58_todayBooksDeduplicatesWithoutAdvancingAnything",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C57_savedRuleReevaluatesStatusAndEmptyScope",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C40_questionCardExcludesUnrelatedNotesAndAnswers",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C41_cacheCleanupPreservesUnknownAndActiveRestoreFiles",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717ContractTest):\n\njava.lang.AssertionError: 不能删除活跃恢复暂存\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\n\tat cn.yanxu.study.Acceptance1717ContractTest.C41_cacheCleanupPreservesUnknownAndActiveRestoreFiles(Acceptance1717ContractTest.kt:110)"
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C61_basicToolsCorrectAndInvalidInputRejected",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "C53_faultReportDoesNotExposePrivateTextFromFailureMessage",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717ContractTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717ContractTest):\n\njava.lang.AssertionError: 默认错误摘要也需要脱敏或明确筛除私人内容\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\n\tat org.junit.Assert.assertFalse(Assert.java:65)\n\n\tat cn.yanxu.study.Acceptance1717ContractTest.C53_faultReportDoesNotExposePrivateTextFromFailureMessage(Acceptance1717ContractTest.kt:122)"
+  },
+  {
+    "class": "Acceptance1717ContractTest",
+    "method": "newRecordsRoundTripViaRealBackupAndReadOnlyInspection",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717ContractTest-newRecordsRoundTripViaRealBackupAndReadOnlyInspection.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "F06_threeDifficultyChoicesPersistWithoutChangingLearningEvidence",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C13_paperResultsCreateEditUndoPersistsAndKeepsProgress",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C17_conceptCardCreateEditDeleteAndRecreation",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C47_shortcutConfigurationRoundTrip",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C03_allStuckChoicesSaveWithoutChangingObjectiveScore",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C59_breakReminderSnoozeKeepsTimerRunning",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "F03_C07_finishedLineAndActualSummaryThroughHome",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "F07_searchDraftAndNavigateToItsOriginalTask",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C19_C49_wrongCompareAndDetailKeepAnswersHidden",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C20_C45_materialAndEvidenceLeadToOriginalTask",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C40_shareChooserIsExplicitAndCancelKeepsRecords",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717UiTest):\n\njava.lang.AssertionError: 应真正打开系统分享选择器\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\n\tat cn.yanxu.study.Acceptance1717UiTest.C40_shareChooserIsExplicitAndCancelKeepsRecords(Acceptance1717UiTest.kt:219)\n\n."
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C57_savedFilterReopensAndDoesNotFreezeQuestionList",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C05_oldMistakeReminderIsSingleDismissibleAndCanOpenOriginal",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C09_finishVoicePreferenceActuallyUsesSelectedLibrary",
+    "status": "confirmed_failure",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": "cn.yanxu.study.Acceptance1717UiTest):\n\njava.lang.AssertionError: 收尾已选狠话，实际收工反馈应使用对应文案库，而非固定两句\n\n\tat org.junit.Assert.fail(Assert.java:89)\n\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\n\tat cn.yanxu.study.Acceptance1717UiTest.C09_finishVoicePreferenceActuallyUsesSelectedLibrary(Acceptance1717UiTest.kt:260)\n\n..."
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C61_toolUseCannotRemainIndependentQuizEvidence",
+    "status": "unresolved_automation",
+    "rawLog": "device-Acceptance1717UiTest-C61_toolUseCannotRemainIndependentQuizEvidence.txt",
+    "detail": "cn.yanxu.study.Acceptance1717UiTest):\n\nandroidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms\n\n\tat androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)\n\n\tat androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)\n\n\tat cn.yanxu.study.Acceptance1717UiTest.waitText(Acceptance1717UiTest.kt:33)\n\n\tat cn.yanxu.study.Acceptance1717UiTest.C61_toolUseCannotRemainIndependentQuizEvidence$chooseFirstOption(Acceptance1717UiTest.kt:265)\n\n\tat cn.yanxu.study.Acceptance1717UiTest.C61_toolUseCannotRemainIndependentQuizEvidence(Acceptance1717UiTest.kt:277)"
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "largeFontConceptCardControlsRemainUsable",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C58_todayBooksOpensActualTaskWithoutCompletingIt",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1717UiTest",
+    "method": "C39_realSystemPickerReadOnlyHealthCheck",
+    "status": "pass",
+    "rawLog": "device-Acceptance1717UiTest-C39_realSystemPickerReadOnlyHealthCheck.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1716RepositoryTest",
+    "method": "latestCompletionCanBeUndoneDespiteEarlierSameDayLearning",
+    "status": "pass",
+    "rawLog": "device-Acceptance1716RepositoryTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1716RepositoryTest",
+    "method": "latestCompletionCanBeCorrectedDespiteEarlierSameDayLearning",
+    "status": "pass",
+    "rawLog": "device-Acceptance1716RepositoryTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1716RepositoryTest",
+    "method": "laterActualCompletionStillBlocksUndoOfEarlierOne",
+    "status": "pass",
+    "rawLog": "device-Acceptance1716RepositoryTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1716RepositoryTest",
+    "method": "lowApplicationScoreAndHighSelfScoreStaySeparate",
+    "status": "pass",
+    "rawLog": "device-Acceptance1716RepositoryTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1716RepositoryTest",
+    "method": "replacementPaperWithSameIdsRejectsOriginalIdentity",
+    "status": "pass",
+    "rawLog": "device-Acceptance1716RepositoryTest.txt",
+    "detail": ""
+  },
+  {
+    "class": "Acceptance1716RepositoryTest",
+    "method": "heldBackupCanActuallyBeRepublishedAndThenRestored",
+    "status": "pass",
+    "rawLog": "device-Acceptance1716RepositoryTest.txt",
+    "detail": ""
+  }
+]
