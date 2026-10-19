@@ -54,4 +54,16 @@ class MaterialSearchTest {
         )
         assertEquals(3, s.searchMaterials("keyword", limit = 3).hits.size)
     }
+
+    @Test fun `text material finds page marker with context`() {
+        val s = StudySnapshot(
+            versions = listOf(rec("text-materials", listOf(
+                TextMaterial("m1", "公式表", "[p12]\n牛顿-莱布尼茨公式\n[p13]\n泰勒公式")
+            )))
+        )
+        val hit = s.searchMaterials("莱布尼茨").hits.single()
+        assertEquals("text:m1", hit.sourceId)
+        assertEquals(12, hit.page)
+        assertTrue(hit.snippet.contains("莱布尼茨"))
+    }
 }

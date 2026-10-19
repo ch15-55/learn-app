@@ -121,7 +121,7 @@ private fun SearchTab(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -
             }
         }, confirmButton = { TextButton({ detailReflection = null }) { Text("关闭") } })
     }
-    if(materialOpen)MaterialSearchDialog(s,{materialOpen=false},openTask)
+    if(materialOpen)MaterialSearchDialog(vm,s,{materialOpen=false},openTask)
 }
 
 // ---------------------------------------------------------------------------

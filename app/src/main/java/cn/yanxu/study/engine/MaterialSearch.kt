@@ -12,7 +12,8 @@ data class MaterialHit(
     val label: String,
     val snippet: String,
     val taskId: String? = null,
-    val nodeId: String? = null
+    val nodeId: String? = null,
+    val page: Int? = null
 )
 
 data class MaterialSearchResult(
@@ -27,14 +28,24 @@ fun StudySnapshot.searchMaterials(query: String, limit: Int = 30): MaterialSearc
     val lower = q.lowercase()
     val hits = mutableListOf<MaterialHit>()
 
-    fun add(sourceId: String, kind: String, label: String, text: String, taskId: String? = null, nodeId: String? = null) {
+    fun add(sourceId: String, kind: String, label: String, text: String, taskId: String? = null, nodeId: String? = null, page: Int? = null) {
         if (text.isBlank()) return
         val index = text.lowercase().indexOf(lower)
         if (index < 0) return
         val start = (index - 40).coerceAtLeast(0)
         val end = (index + q.length + 40).coerceAtMost(text.length)
         val snippet = (if (start > 0) "…" else "") + text.substring(start, end).replace('\n', ' ') + (if (end < text.length) "…" else "")
-        hits += MaterialHit(sourceId, kind, label, snippet, taskId, nodeId)
+        hits += MaterialHit(sourceId, kind, label, snippet, taskId, nodeId, page)
+    }
+
+    fun pageAt(text: String, index: Int): Int? {
+        val before = text.substring(0, index.coerceAtMost(text.length))
+        val patterns = listOf(
+            Regex("""\[p(\d{1,4})\]""", RegexOption.IGNORE_CASE),
+            Regex("""第\s*(\d{1,4})\s*页"""),
+            Regex("""---+\s*(\d{1,4})\s*---+""")
+        )
+        return patterns.mapNotNull { p -> p.findAll(before).lastOrNull()?.groupValues?.getOrNull(1)?.toIntOrNull() }.maxOrNull()
     }
 
     tasks.forEach { task ->
@@ -52,6 +63,10 @@ fun StudySnapshot.searchMaterials(query: String, limit: Int = 30): MaterialSearc
     }
     conceptCards().forEach { c ->
         add("concept:${c.id}", "概念卡", c.title, listOf(c.explanation, c.example, c.confusion).joinToString("\n"), null, c.nodeId)
+    }
+    textMaterials().forEach { material ->
+        val index = material.text.lowercase().indexOf(lower)
+        if (index >= 0) add("text:${material.id}", "文字资料", material.name, material.text, material.taskId.ifBlank { null }, null, pageAt(material.text, index))
     }
     val distinct = hits.distinctBy { it.sourceId }.take(limit.coerceIn(1, 100))
     val scanned = images.size

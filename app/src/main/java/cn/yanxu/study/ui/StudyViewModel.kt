@@ -250,6 +250,21 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun saveTextMaterial(name:String,text:String,taskId:String,book:String,onDone:()->Unit) {
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO){repo.saveTextMaterial(name,text,taskId,book)}
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                message.value="文字资料已保存；只做本地文字查找，不做 OCR"
+                onDone()
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
+                message.value=inputError(e);recordFault(e,"保存文字资料")
+            }
+        }
+    }
+    fun deleteTextMaterial(id:String)=act("文字资料已删除"){repo.deleteTextMaterial(id)}
+
     fun undoTaskMove() = act("已撤回任务移动") { repo.undoTaskMove() }
 
     fun captureWrong(
