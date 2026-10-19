@@ -1,0 +1,54 @@
+{
+  "target": "release 1.7.14/code23",
+  "unitClasses": [
+    {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "AppReliability1714Test"
+    },
+    {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "Evidence1713RulesTest"
+    },
+    {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "SessionClockTest"
+    }
+  ],
+  "unit": {
+    "tests": 31,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "targeted, not full JVM suite"
+  },
+  "device": {
+    "tests": 5,
+    "failed": 0,
+    "skipped": 0,
+    "class": "cn.yanxu.study.AppReliability1714DeviceTest",
+    "hardware": "yanxu-verify1711 API33 emulator-5558"
+  },
+  "sha256": "96af9342bbf72d60d6ec752d77e77b2f7c984d9b24cc22eaf47f1f457e0339eb",
+  "bytes": 17746981,
+  "questionAssetsChanged": false,
+  "limitations": [
+    "No real OEM document provider export; destination probes and safe file export paths checked.",
+    "No physical screen-off sleep or process-kill timer test; recovery decisions covered by rules tests.",
+    "No new full 74-goal acceptance, TalkBack, Android16 or physical-phone validation."
+  ],
+  "fixtureCorrections": [
+    "Second synthetic task uses a different node to respect date/node/kind unique key.",
+    "Backup fixture sets onboarded=true as required for valid exports."
+  ],
+  "sourceCommit": "d61c010580bee7754a056a597377d8e3fe18ea39",
+  "installedReleaseSha256": "96af9342bbf72d60d6ec752d77e77b2f7c984d9b24cc22eaf47f1f457e0339eb",
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
+}

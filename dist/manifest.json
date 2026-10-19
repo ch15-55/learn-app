@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.7.13",
-  "versionCode": 22,
-  "builtAt": "2026-10-19T13:26:34+08:00",
+  "version": "1.7.14",
+  "versionCode": 23,
+  "builtAt": "2026-10-19T14:02:01+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 17746985,
-  "sha256": "4bcf45417fe06407574c579b4afc203117cf7b96614276b6db580b43c62e91ac",
+  "bytes": 17746981,
+  "sha256": "96af9342bbf72d60d6ec752d77e77b2f7c984d9b24cc22eaf47f1f457e0339eb",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,14 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": 223,
+    "unit": 31,
     "unitFailed": 0,
     "unitSkipped": 0,
-    "unitNote": "223 tests, 0 failed, 0 skipped. XML directory F:/yanxu-build/743691007/app/test-results/testDebugUnitTest. This is the debug unit suite after the 1.7.13 source changes. It is not the 74-goal device acceptance.",
-    "android": "not run on 1.7.13",
-    "androidNote": "tools/audit_1712 was not re-run. The 1.7.12 result remains 67 pass / 7 fail on SHA 4199b8bf035e1fb2960bd46f7417e112148a7b9bb45e727e034c9d55827043f9.",
+    "unitScope": "Targeted AppReliability1714Test, Evidence1713RulesTest, SessionClockTest; full JVM suite not run.",
+    "android": 5,
+    "androidFailed": 0,
+    "androidSkipped": 0,
+    "androidNote": "AppReliability1714DeviceTest on installed release, API33 emulator-5558; synthetic separate Room databases; not full 74-goal acceptance.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,11 +36,12 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 port 5556. Upgrade install -r of this release without wiping data. Pulled base.apk hash matched 4bcf45417fe06407574c579b4afc203117cf7b96614276b6db580b43c62e91ac. MainActivity started and pidof stayed alive. No button walk, no screenshot acceptance.",
+  "emulator": "yanxu-verify1711 API33 / emulator-5558. Release upgrade install without wiping existing synthetic app data; five repository/backup tests passed; pulled base.apk matched; MainActivity cold launch succeeded. No full UI or reboot acceptance.",
   "offline": true,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "4199b8bf035e1fb2960bd46f7417e112148a7b9bb45e727e034c9d55827043f9",
-  "notes": "1.7.13 / versionCode 22. Round-one target remains 2027-03-31. Tracked catalog is still 139 structurally valid papers, reviewStatus pending, applied=true count 0. h6:math-001#0 still has no manuscript. 217 untracked complete triples were not packaged. package_validation.py was not run. Phone, Android 16, TalkBack and reboot were not tested on this package."
+  "previousReleaseSha256": "4bcf45417fe06407574c579b4afc203117cf7b96614276b6db580b43c62e91ac",
+  "notes": "App reliability fixes only: preserve nonempty/unknown document destinations, atomic manual study-time correction, distinguish a live timer service sleep gap from process recovery. Both packaged quiz assets unchanged; ongoing manuscript review is not imported. No physical phone, OEM SAF export, real sleep/kill timer flow, Android16, TalkBack, full acceptance or package_validation.py this round.",
+  "sourceCommit": "d61c010580bee7754a056a597377d8e3fe18ea39"
 }
