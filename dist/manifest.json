@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.17.0",
-  "versionCode": 36,
-  "builtAt": "2026-10-19T20:38:09+08:00",
+  "version": "1.17.1",
+  "versionCode": 37,
+  "builtAt": "2026-10-19T20:45:22+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18454431,
-  "sha256": "0242808e2b2f8b7a686f38af937e507a017c5400177918854b1cf5bdb1383735",
+  "bytes": 18454510,
+  "sha256": "fee65fb23055ca95b7dff12654143474294f2f7a0a8f6452ec29c5234338312c",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 354 tests in 43 classes, 0 failed, 0 skipped. Added MathVisualsTest 6.",
+    "unit": "Full JVM suite: 366 tests in 44 classes, 0 failed, 0 skipped. Added DeliveryGapTest 12. JDK 17; assembleRelease + lintVitalRelease passed.",
     "unitFailed": 0,
-    "android": 6,
-    "androidFailed": 1,
+    "android": 5,
+    "androidFailed": 0,
     "androidSkipped": 0,
-    "androidNote": "Instrumentation was not rerun for 1.17.0. Cumulative last runs: PrintPdfDeviceTest passed 3/3; PaperExamDeviceTest passed 2/3 (one AVD had the package removed by the environment). No new instrumentation pass is claimed for this build.",
+    "androidNote": "Gap1713UiTest 5/5 passed on the debug build installed on isolated yanxu-deepseek-gaps / emulator-5562: C09 finish roast, C40 evidence-image share chooser and cancel, C19/C49 role images, C60 mainline PDF page, C61 tool-assisted quiz. These are debug-build UI probes, not the release package; no full instrumented suite is claimed.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.17.0 installed with -r and launched; dumpsys reports versionCode 36 / versionName 1.17.0. Math visual UI not device-walked.",
+  "emulator": "yanxu-deepseek-gaps API33 / emulator-5562. Release 1.17.1 installed with -r and launched; dumpsys reports versionCode 37 / versionName 1.17.1. UI probes ran on the debug build on the same isolated AVD. 5554/5560 and other AVDs were not operated.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "c3085b366bb404c1f4c5e738817a7f559c649eece43e5183f5e40c6bfea1d7fe",
+  "previousReleaseSha256": "0242808e2b2f8b7a686f38af937e507a017c5400177918854b1cf5bdb1383735",
   "questionAssetsChanged": false,
-  "notes": "1.17.0 / code 36. Adds C35 math visuals: fixed verified functions x^2/sin x/1/x, numeric limit observation, analytic tangent, secant, midpoint Riemann sum with discontinuity refusal; Canvas diagrams explicitly labelled as intuition, not proof. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 11 round items unimplemented. Not verified: device walk of math visuals, physical print/paper, widget host, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
-  "sourceCommit": "e701f17efe262680fd92d3a70b85d3a66084e85d"
+  "notes": "1.17.1 / code 37. Remediation of the 1.7.17 independent-delivery gaps on top of 1.17.0: C41 whitelist cleanup and async storage audit; C51 objective/guess/paper statistics; F07 wrongId dedupe; C20 historical material identity; C01 real availability end and no step shrinking; C40 FileProvider evidence path; C18 paper practice in milestones; C07 dated summary; C09 finish voice; C53 fault-message redaction; C60 PDF page return; C19/C49 role images; C61 active-quiz tool assistance and stable quiz-dialog item positions. No real DeepSeek call. Not verified: full ten-group, physical phone, Android 16, TalkBack, all font/landscape pages, upgrade/reboot, C41 concurrent restore cleanup, C60 cross-material/process recreation, all C61 tool entry points.",
+  "sourceCommit": "d9184c314ee27eff2e8085baccb129a1da603e48"
 }

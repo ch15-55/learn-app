@@ -33,7 +33,7 @@
 | 检查 | 结果 |
 |---|---|
 | `:app:compileDebugKotlin` | 通过 |
-| 全量 JVM 单测 | **347 / 347 通过，0 失败，0 跳过**（40 个测试类；新增 `DeliveryGapTest` 12 项） |
+| 全量 JVM 单测 | **366 / 366 通过，0 失败，0 跳过**（44 个测试类；新增 `DeliveryGapTest` 12 项） |
 | 设备 UI 窄测 | `Gap1713UiTest` **5/5 通过**：C09、C40、C19/C49、C60、C61 |
 | 设备 | 新建 `yanxu-deepseek-gaps` / emulator-5562，Android13/API33；未操作 5554/5560 或其他人的数据 |
 | `:app:assembleRelease` | 结果与安装包身份见第5节；`lintVitalRelease` 随构建 |
@@ -50,6 +50,9 @@
 
 ## 5. 发行身份
 
-- 版本：1.13.1 / code 33。
-- 构建后回填 APK 绝对路径、字节数、SHA-256、证书和 `sourceCommit`；本记录不以源码或单测代替安装包验证。
-- 分支：`codex/delivery-gaps-1.13`；实际提交 SHA 与推送结果见最终交付说明。
+- 版本：1.17.1 / code 37。
+- APK：`F:\学习app-codex17\dist\YanXu.apk`，18,454,510 字节，SHA-256 `fee65fb23055ca95b7dff12654143474294f2f7a0a8f6452ec29c5234338312c`；`YanXu-debug.apk` 为同一字节别名。
+- 证书：`androiddebugkey`，SHA-256 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`（与 1.6.0–1.17.0 相同）。
+- 安装核对：release 安装到隔离 `yanxu-deepseek-gaps` / emulator-5562；`dumpsys` 显示 versionCode 37 / versionName 1.17.1，启动无 FATAL。UI 五组探针运行的是同一 AVD 上的 debug 构建，不冒充 release 全量验收。
+- 源码提交：`d9184c314ee27eff2e8085baccb129a1da603e48`；`dist/manifest.json` 的 `sourceCommit` 指向该提交。
+- 分支：`codex/delivery-gaps-1.17`；推送后核对远端 SHA。当前工作区其他人的在途改动未被带入本提交。

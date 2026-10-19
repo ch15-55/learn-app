@@ -1,19 +1,19 @@
 {
-  "target": "1.13.1/code33",
-  "base": "3ecd43d (1.13.0/code32)",
-  "branch": "codex/delivery-gaps-1.13",
-  "sourceCommit": "998a44b764b7d49049548c1252a109f55054e374",
+  "target": "1.17.1/code37",
+  "base": "eb2f06a (1.17.0/code36)",
+  "branch": "codex/delivery-gaps-1.17",
+  "sourceCommit": "d9184c314ee27eff2e8085baccb129a1da603e48",
   "release": {
     "apk": "dist/YanXu.apk",
-    "bytes": 18388966,
-    "sha256": "ddc60d2cf1d8aec6ab198b5796eeeb70875d79f6177d1dc03de323fb716cdfb5",
-    "versionCode": 33,
-    "versionName": "1.13.1",
+    "bytes": 18454510,
+    "sha256": "fee65fb23055ca95b7dff12654143474294f2f7a0a8f6452ec29c5234338312c",
+    "versionCode": 37,
+    "versionName": "1.17.1",
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
     "installedOn": "yanxu-deepseek-gaps / emulator-5562, Android 13/API33"
   },
   "tests": {
-    "jvm": { "total": 347, "failed": 0, "skipped": 0, "classes": 40 },
+    "jvm": { "total": 366, "failed": 0, "skipped": 0, "classes": 44 },
     "newJvm": { "class": "DeliveryGapTest", "tests": 12, "failed": 0 },
     "deviceUi": { "class": "Gap1713UiTest", "tests": 5, "failed": 0, "build": "debug on same isolated AVD" }
   },
