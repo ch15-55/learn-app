@@ -155,7 +155,7 @@ class LearningFeaturesTest {
         )
         val step = s.quick15(LocalDateTime.of(2026, 10, 19, 8, 0))
         assertEquals("t1", step.task?.id)
-        assertTrue(step.minutes in 5..15)
+        assertTrue(step.minutes in 1..15)
         assertTrue(step.stepText.isNotBlank())
         // 不临时生成任务：唯一任务仍是原来那一项。
         assertEquals(1, s.tasks.size)
@@ -326,18 +326,25 @@ class LearningFeaturesTest {
             val exports = File(files, "exports").apply { mkdirs() }
             val db = File(root, "yanxu.db")
             File(cache, "tmp.bin").writeBytes(ByteArray(100))
+            val capture = File(cache, "capture").apply { mkdirs() }
+            val oldCapture = File(capture, "old.jpg").apply {
+                writeBytes(ByteArray(80)); setLastModified(System.currentTimeMillis() - 2 * 60 * 60 * 1000)
+            }
             File(evidence, "a.jpg").writeBytes(ByteArray(200))
             File(exports, "yanxu-backup.zip").writeBytes(ByteArray(300))
             File(files, "before-restore-1.zip").writeBytes(ByteArray(50))
             db.writeBytes(ByteArray(400))
             val rows = StorageAudit.audit(cache, files, evidence, exports, db)
-            assertEquals(100, rows.first { it.key == "cache" }.bytes)
+            assertEquals(180, rows.first { it.key == "cache" }.bytes)
             assertEquals(200, rows.first { it.key == "evidence" }.bytes)
             assertEquals(300, rows.first { it.key == "exports" }.bytes)
             assertTrue(rows.first { it.key == "cache" }.clearable)
             assertFalse(rows.first { it.key == "evidence" }.clearable)
-            assertEquals(100, StorageAudit.clearCache(cache))
-            assertFalse(File(cache, "tmp.bin").exists())
+            val cleared = StorageAudit.clearCache(cache)
+            assertEquals(80, cleared.deletedBytes)
+            assertEquals(1, cleared.deletedFiles)
+            assertFalse(oldCapture.exists())
+            assertTrue("未知缓存文件默认保留", File(cache, "tmp.bin").exists())
             assertTrue(File(evidence, "a.jpg").exists())
             assertTrue(File(exports, "yanxu-backup.zip").exists())
             assertTrue(db.exists())

@@ -50,7 +50,7 @@ fun StudyHubScreen(
                 2 -> BookshelfTab(s, openTask)
                 3 -> MilestonesTab(s, openTask)
                 4 -> TodayBooksTab(s, openTask)
-                else -> StudyToolsTab()
+                else -> StudyToolsTab(vm)
             }
         }
     }
@@ -263,14 +263,15 @@ private fun BookshelfTab(s: StudySnapshot, openTask: (String) -> Unit) {
             SurfaceCard {
                 Text(book.book, style = MaterialTheme.typography.titleMedium)
                 if (book.edition.isNotBlank()) Text("版本：${book.edition}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("读过 ${book.readCount} 个知识点 · 练过 ${book.practiceCount} 次 · 客观验证 ${book.verifiedCount} 个知识点 · 未解决错题 ${book.wrongCount}", style = MaterialTheme.typography.bodySmall)
+                Text("读过 ${book.readCount} 个知识点 · 练习 ${book.practiceCount} 次（含纸书 ${book.paperBatchCount} 批） · 客观作答 ${book.objectiveCount} 次 · 独立达标 ${book.independentSuccessCount} 次 · 已验证 ${book.verifiedCount} 个知识点 · 未解决错题 ${book.wrongCount}", style = MaterialTheme.typography.bodySmall)
+                Text("“独立达标”是单次客观作答；“已验证知识点”按知识点去重。自评、提示和蒙对不算。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 DetailDisclosure("查看这本书里的知识点") {
                     book.nodes.forEach { node ->
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(node.title, style = MaterialTheme.typography.bodyMedium)
                             val where = listOf(node.section, node.locator).filter { it.isNotBlank() }.joinToString(" · ")
                             if (where.isNotBlank()) Text(where, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                            Text("读过 ${if (node.read) "有记录" else "未记录"} · 练习 ${node.practiceCount} 次 · 客观验证 ${node.verifiedCount} 次", style = MaterialTheme.typography.labelSmall)
+                            Text("练习 ${node.practiceCount} 次（纸书 ${node.paperBatchCount} 批） · 客观 ${node.objectiveCount} 次 · 独立达标 ${node.independentSuccessCount} 次 · ${if (node.verifiedCount > 0) "已验证" else "未验证"}", style = MaterialTheme.typography.labelSmall)
                             node.latestTaskId?.let { id -> TextButton({ openTask(id) }) { Text("打开最近任务") } }
                         }
                     }
@@ -326,7 +327,7 @@ private fun MilestonesTab(s: StudySnapshot, openTask: (String) -> Unit) {
                 if (row.evidence.isEmpty()) Text("还没有实际作答记录；不编解释。", style = MaterialTheme.typography.bodySmall)
                 row.evidence.take(12).forEach { e ->
                     Column(Modifier.fillMaxWidth()) {
-                        Text("${e.date} · ${e.mode} · ${e.accuracy}% · ${e.independenceText}${if (e.objective) " · 客观" else " · 自评/非客观"}", style = MaterialTheme.typography.bodySmall)
+                        Text("${e.date} · ${e.mode} · ${e.accuracy}% · ${e.independenceText}${if (e.guessed) " · 蒙对" else ""}${if (e.objective) " · 客观" else " · 自评/非客观"}", style = MaterialTheme.typography.bodySmall)
                         Text(e.taskTitle, style = MaterialTheme.typography.labelSmall)
                         TextButton({ openTask(e.taskId) }) { Text("打开原记录") }
                     }
@@ -368,13 +369,13 @@ private fun TodayBooksTab(s: StudySnapshot, openTask: (String) -> Unit) {
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun StudyToolsTab() {
+private fun StudyToolsTab(vm: StudyViewModel) {
     var tool by rememberSaveable { mutableIntStateOf(0) }
     var formulaOpen by rememberSaveable { mutableStateOf(false) }
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text("本地学习工具", style = MaterialTheme.typography.titleMedium)
-            Text("小范围四则计算、进制/单位换算、高数直观图、限定 C++ 片段追踪和计组计网过程图，不联网，不扩成符号解题器或完整模拟器。独立小测页不提供这些工具；这里的结果不写入成绩、掌握或任务。", style = MaterialTheme.typography.bodySmall)
+            Text("小范围四则计算、进制/单位换算、高数直观图、限定 C++ 片段追踪和计组计网过程图，不联网，不扩成符号解题器或完整模拟器。工具不在小测弹窗内；答题期间离开去使用，会按辅助记录，不冒充独立。这里的结果不直接写入成绩、掌握或任务。", style = MaterialTheme.typography.bodySmall)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("四则计算", "进制换算", "单位换算", "高数图", "C++追踪", "计组计网图").forEachIndexed { i, label ->
                     FilterChip(tool == i, { tool = i }, label = { Text(label) })
@@ -384,9 +385,9 @@ private fun StudyToolsTab() {
         }
         item {
             when (tool) {
-                0 -> CalculatorPanel()
-                1 -> BaseConverterPanel()
-                2 -> UnitConverterPanel()
+                0 -> CalculatorPanel(vm)
+                1 -> BaseConverterPanel(vm)
+                2 -> UnitConverterPanel(vm)
                 3 -> MathVisualPanel()
                 4 -> CppTracePanel()
                 else -> HardwareVisualPanel()
@@ -401,15 +402,19 @@ private fun StudyToolsTab() {
     )
 }
 
+private fun markToolUse(vm: StudyViewModel) {
+    vm.act(null) { vm.repo.putRecord("tool-use", System.currentTimeMillis()) }
+}
+
 @Composable
-private fun CalculatorPanel() {
+private fun CalculatorPanel(vm: StudyViewModel) {
     var expr by rememberSaveable { mutableStateOf("") }
     var result by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf("") }
     fun calculate() {
         error = ""; result = ""
         runCatching { StudyCalculator.evaluate(expr) }
-            .onSuccess { result = StudyCalculator.format(it) }
+            .onSuccess { result = StudyCalculator.format(it); markToolUse(vm) }
             .onFailure { error = it.message ?: "算式无法计算" }
     }
     SurfaceCard {
@@ -429,7 +434,7 @@ private fun CalculatorPanel() {
 }
 
 @Composable
-private fun BaseConverterPanel() {
+private fun BaseConverterPanel(vm: StudyViewModel) {
     var value by rememberSaveable { mutableStateOf("") }
     var from by rememberSaveable { mutableIntStateOf(10) }
     var to by rememberSaveable { mutableIntStateOf(2) }
@@ -446,7 +451,7 @@ private fun BaseConverterPanel() {
         Button({
             error = ""; result = ""
             runCatching { StudyCalculator.convertBase(value, from, to) }
-                .onSuccess { result = it }
+                .onSuccess { result = it; markToolUse(vm) }
                 .onFailure { error = it.message ?: "无法换算" }
         }, Modifier.fillMaxWidth()) { Text("换算") }
         if (result.isNotBlank()) Text("= $result", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
@@ -456,7 +461,7 @@ private fun BaseConverterPanel() {
 }
 
 @Composable
-private fun UnitConverterPanel() {
+private fun UnitConverterPanel(vm: StudyViewModel) {
     val categories = StudyCalculator.unitCategories()
     var category by rememberSaveable { mutableStateOf(categories.first()) }
     val names = StudyCalculator.unitNames(category)
@@ -481,7 +486,7 @@ private fun UnitConverterPanel() {
             val number = value.trim().toDoubleOrNull()
             if (number == null) error = "请输入有效数值" else runCatching {
                 StudyCalculator.convertUnit(number, category, from, to)
-            }.onSuccess { result = StudyCalculator.format(it) }.onFailure { error = it.message ?: "无法换算" }
+            }.onSuccess { result = StudyCalculator.format(it); markToolUse(vm) }.onFailure { error = it.message ?: "无法换算" }
         }, Modifier.fillMaxWidth()) { Text("换算") }
         if (result.isNotBlank()) Text("= $result", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)

@@ -128,7 +128,7 @@ import java.util.UUID
                 Text("掌握度依据（点开原记录）",style=MaterialTheme.typography.labelLarge)
                 nodeEvidence.take(6).forEach{e->
                     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-                        Text("${e.date} · ${e.mode} · ${e.accuracy}% · ${e.independenceText}${if(e.objective) "" else " · 非客观"}",Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                        Text("${e.date} · ${e.mode} · ${e.accuracy}% · ${e.independenceText}${if(e.guessed) " · 蒙对" else ""}${if(e.objective) "" else " · 非客观"}",Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
                         TextButton({open(e.taskId)}){Text("原记录")}
                     }
                 }

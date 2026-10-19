@@ -1,0 +1,45 @@
+{
+  "target": "1.19.1/code39",
+  "base": "9af4d12 (1.19.0/code38)",
+  "branch": "codex/delivery-gaps-1.19",
+  "sourceCommit": "761e645f36d75ff3f82eccd0573dc16bc0dd8b54",
+  "release": {
+    "apk": "dist/YanXu.apk",
+    "bytes": 18470885,
+    "sha256": "1dfacd879b3555d400b17d1d9c8543df27606a994141db079574a625d0446a44",
+    "versionCode": 39,
+    "versionName": "1.19.1",
+    "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+    "installedOn": "yanxu-deepseek-gaps / emulator-5562, Android 13/API33"
+  },
+  "tests": {
+    "jvm": { "total": 373, "failed": 0, "skipped": 0, "classes": 45 },
+    "newJvm": { "class": "DeliveryGapTest", "tests": 12, "failed": 0 },
+    "deviceUi": { "class": "Gap1713UiTest", "tests": 5, "failed": 0, "build": "debug on same isolated AVD" }
+  },
+  "items": {
+    "C41": "code+unit; whitelist cache cleanup, unknown/active preserved, async audit",
+    "C51": "code+unit; self/hint/guess not objective, dates de-duplicated, paper separate",
+    "F07": "code+unit; wrongId in dedupe key",
+    "C20": "code+unit; historical material identity, no edition borrowing",
+    "C01": "code+unit; real window/class/assignment end, no step shrinking",
+    "C40": "device pass; evidence path, real ChooserActivity, cancel unchanged",
+    "C18": "code+unit; paper batches count as practice, not objective",
+    "C07": "code+unit; practice count filtered to requested date",
+    "C09": "device pass; finish ROAST library displayed",
+    "C53": "code+unit; auto error message not exported",
+    "C60": "device pass; mainline opens saved PDF page 3",
+    "C19_C49": "device pass; original and correction role images separated, hidden until reveal",
+    "C61": "device pass; leaving active quiz to use tool records toolAssisted and independence != 0; fixed LazyColumn item shift that closed quiz dialog"
+  },
+  "notRun": [
+    "full ten-group acceptance",
+    "physical phone / Android 16 / TalkBack",
+    "all 1.3x/2x font and landscape pages",
+    "upgrade and reboot stages",
+    "C41 concurrent real restore and cleanup",
+    "C60 cross-material and process recreation",
+    "all C61 tool entry points",
+    "real DeepSeek paid request"
+  ]
+}

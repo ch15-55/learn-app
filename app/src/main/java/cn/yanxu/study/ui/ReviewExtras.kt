@@ -128,20 +128,28 @@ fun WrongComparePicker(s: StudySnapshot, close: () -> Unit, onPick: (List<String
 }
 
 @Composable
-fun WrongCompareDialog(s: StudySnapshot, ids: List<String>, close: () -> Unit, openTask: (String) -> Unit) {
+fun WrongCompareDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, close: () -> Unit, openTask: (String) -> Unit) {
     val items = s.wrongCompare(ids)
     AlertDialog(
         close,
         title = { Text("易混错题对照") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("每道题保留自己的题干、条件与来源；答案和分析要你主动展开。", style = MaterialTheme.typography.bodySmall)
+                Text("每道题保留自己的题干、条件与来源；答案和分析要你主动展开。图片按已保存角色显示，角色不明的旧图不猜用途。", style = MaterialTheme.typography.bodySmall)
                 items.forEachIndexed { index, item ->
                     val reveal = rememberSaveable(item.wrong.id) { mutableStateOf(false) }
+                    val meta = s.wrongMeta(item.wrong.id)
+                    val originalImages = meta?.roles(ImageRoles.ORIGINAL).orEmpty()
+                    val myAnswerImages = meta?.roles(ImageRoles.ANSWER).orEmpty()
+                    val correctionImages = meta?.roles(ImageRoles.CORRECTION).orEmpty()
                     SurfaceCard {
                         Text("第 ${index + 1} 题 · ${s.nodes.find { it.id == item.wrong.nodeId }?.title ?: "知识点"}", style = MaterialTheme.typography.titleMedium)
                         Text("${item.taskDate} · ${item.taskTitle} · ${item.wrong.errorType}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text("来源：${item.source}", style = MaterialTheme.typography.bodySmall)
+                        if (originalImages.isNotEmpty()) {
+                            Text("原题图", style = MaterialTheme.typography.labelLarge)
+                            originalImages.forEach { RoleThumb(vm, s, it, "原题", 180) }
+                        }
                         if (item.question != null) {
                             Text(item.question.prompt, style = MaterialTheme.typography.bodyMedium)
                             item.question.options.forEachIndexed { i, option -> Text("${'A' + i}. $option", style = MaterialTheme.typography.bodySmall) }
@@ -156,8 +164,20 @@ fun WrongCompareDialog(s: StudySnapshot, ids: List<String>, close: () -> Unit, o
                                 Text("${attempt.date}：${selected.ifBlank { "选项文字未保存（下标 ${attempt.selected.joinToString(",")}）" }}", style = MaterialTheme.typography.bodySmall)
                             }
                         }
+                        if (meta == null && item.wrong.evidenceId != null) {
+                            Text("这条旧记录只有一张未分类图片；不把它冒充原题或答案，需要时可在原记录补标。", style = MaterialTheme.typography.bodySmall)
+                            RoleThumb(vm, s, item.wrong.evidenceId!!, "未分类", 140)
+                        }
                         TextButton({ reveal.value = !reveal.value }) { Text(if (reveal.value) "收起答案与分析" else "展开答案与分析") }
                         if (reveal.value) {
+                            if (myAnswerImages.isNotEmpty()) {
+                                Text("我的作答图", style = MaterialTheme.typography.labelLarge)
+                                myAnswerImages.forEach { RoleThumb(vm, s, it, "我的作答", 160) }
+                            }
+                            if (correctionImages.isNotEmpty()) {
+                                Text("参考答案/订正图", style = MaterialTheme.typography.labelLarge)
+                                correctionImages.forEach { RoleThumb(vm, s, it, "参考答案/订正", 160) }
+                            }
                             if (item.question != null) {
                                 Text("答案：${item.question.answers.map { item.question.options.getOrNull(it) ?: "?" }.joinToString("、")}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                                 Text(item.question.explanation, style = MaterialTheme.typography.bodySmall)
@@ -181,13 +201,21 @@ fun WrongDetailDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion
     var reveal by rememberSaveable(wrong.id) { mutableStateOf(false) }
     var showQuestionCard by remember { mutableStateOf(false) }
     val material = s.materialForWrong(wrong)
+    val meta = s.wrongMeta(wrong.id)
+    val originalImages = meta?.roles(ImageRoles.ORIGINAL).orEmpty()
+    val myAnswerImages = meta?.roles(ImageRoles.ANSWER).orEmpty()
+    val correctionImages = meta?.roles(ImageRoles.CORRECTION).orEmpty()
     AlertDialog(
         close,
         title = { Text("原题 / 我的作答 / 订正") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("${s.nodes.find { it.id == wrong.nodeId }?.title ?: "知识点"} · ${wrong.errorType}", style = MaterialTheme.typography.titleMedium)
-                Text("来源：${material.book.ifBlank { "书名未记录" }} ${material.section} ${material.locator}".trim(), style = MaterialTheme.typography.bodySmall)
+                Text("来源：${listOf(material.book.ifBlank { "书名未记录" }, material.edition, material.section, material.locator).filter { it.isNotBlank() }.joinToString(" · ")}", style = MaterialTheme.typography.bodySmall)
+                if (originalImages.isNotEmpty()) {
+                    Text("原题图", style = MaterialTheme.typography.labelLarge)
+                    originalImages.forEach { RoleThumb(vm, s, it, "原题", 220, CropRect.parse(meta?.crop.orEmpty())) }
+                }
                 if (snap != null) {
                     Text("原题", style = MaterialTheme.typography.labelLarge)
                     Text(snap.question.prompt, style = MaterialTheme.typography.bodyMedium)
@@ -203,8 +231,21 @@ fun WrongDetailDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion
                     Text("这条错题没有结构化题面，只能回到原记录；不猜题。", style = MaterialTheme.typography.bodySmall)
                     Text("我的疑点：${wrong.reason}", style = MaterialTheme.typography.bodyMedium)
                 }
+                if (myAnswerImages.isNotEmpty() && !reveal) Text("已保存 ${myAnswerImages.size} 张“我的作答”图，主动展开后查看。", style = MaterialTheme.typography.bodySmall)
+                if (meta == null && wrong.evidenceId != null) {
+                    Text("旧记录未标图片角色，不把它当作原题或答案。", style = MaterialTheme.typography.bodySmall)
+                    RoleThumb(vm, s, wrong.evidenceId!!, "未分类", 180)
+                }
                 TextButton({ reveal = !reveal }) { Text(if (reveal) "收起订正与答案" else "展开订正与答案") }
                 if (reveal) {
+                    if (myAnswerImages.isNotEmpty()) {
+                        Text("我的作答图", style = MaterialTheme.typography.labelLarge)
+                        myAnswerImages.forEach { RoleThumb(vm, s, it, "我的作答", 200) }
+                    }
+                    if (correctionImages.isNotEmpty()) {
+                        Text("参考答案/订正图", style = MaterialTheme.typography.labelLarge)
+                        correctionImages.forEach { RoleThumb(vm, s, it, "参考答案/订正", 200) }
+                    }
                     if (snap != null) {
                         Text("答案：${snap.question.answers.map { snap.question.options.getOrNull(it) ?: "?" }.joinToString("、")}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                         Text(snap.question.explanation, style = MaterialTheme.typography.bodySmall)
@@ -234,6 +275,7 @@ fun MaterialLinkDialog(s: StudySnapshot, wrong: WrongQuestion, close: () -> Unit
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(link.nodeTitle, style = MaterialTheme.typography.titleMedium)
                 if (link.book.isNotBlank()) Text("书：${link.book}", style = MaterialTheme.typography.bodyMedium)
+                if (link.edition.isNotBlank()) Text("版本：${link.edition}", style = MaterialTheme.typography.bodySmall)
                 if (link.section.isNotBlank()) Text("章节 / 小节：${link.section}", style = MaterialTheme.typography.bodyMedium)
                 if (link.locator.isNotBlank()) Text("记录的位置：${link.locator}", style = MaterialTheme.typography.bodyMedium)
                 Text(link.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -271,7 +313,7 @@ fun MasteryEvidenceDialog(s: StudySnapshot, node: SyllabusNode, close: () -> Uni
                             color = MaterialTheme.colorScheme.surfaceContainer
                         ) {
                             Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("${e.date} · ${e.mode} · ${e.accuracy}% · ${e.independenceText}", style = MaterialTheme.typography.bodySmall)
+                                Text("${e.date} · ${e.mode} · ${e.accuracy}% · ${e.independenceText}${if (e.guessed) " · 蒙对" else ""}${if (e.objective) "" else " · 自评/非客观"}", style = MaterialTheme.typography.bodySmall)
                                 Text(e.taskTitle, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 TextButton({ openTask(e.taskId) }) { Text("查看原记录") }
                             }
