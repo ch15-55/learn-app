@@ -256,6 +256,40 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun swapTasks(a:LearningTask,b:LearningTask,onDone:(String?)->Unit) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                val error=try {
+                    val text=withContext(Dispatchers.IO){repo.swapTasks(a,b)}
+                    message.value=text; null
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    recordFault(e,"换科");inputError(e)
+                } finally { busy.value=false }
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                onDone(error)
+            }
+        }
+    }
+
+    fun undoSwap(onDone:(String?)->Unit) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                val error=try {
+                    val text=withContext(Dispatchers.IO){repo.undoSwap()}
+                    message.value=text; null
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    recordFault(e,"撤回换科");inputError(e)
+                } finally { busy.value=false }
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                onDone(error)
+            }
+        }
+    }
+
     fun paperRevisit(batch:PaperResultBatch,onReady:(List<String>)->Unit) {
         viewModelScope.launch {
             actions.withLock {

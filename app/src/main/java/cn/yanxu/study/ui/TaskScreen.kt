@@ -63,6 +63,7 @@ import kotlinx.coroutines.launch
     var photoUri by rememberSaveable{mutableStateOf<String?>(null)}
     var wrongImageId by rememberSaveable(id){mutableStateOf<String?>(null)}
     var showWrong by rememberSaveable(id){mutableStateOf(false)}
+    var swapOpen by rememberSaveable(id){mutableStateOf(false)}
     var previewId by rememberSaveable(id){mutableStateOf<String?>(null)}
     var deletingId by rememberSaveable(id){mutableStateOf<String?>(null)}
     var edit by rememberSaveable(id){mutableStateOf(false)}
@@ -167,6 +168,7 @@ import kotlinx.coroutines.launch
             } else Text(guide.output)
             BookProgressPanel(vm,s,node)
             if(node.subjectId=="english")VocabCaptureCard(vm,s,task,node)
+            if(!task.finished() && task.status!="已延期" && LocalDate.parse(task.date)>=LocalDate.now())TextButton({swapOpen=true}){Text("换个科目学")}
             if(!quizActive && !task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("先换个切入点，三天后再回到这里"){
                 val due=LocalDate.now().plusDays(3)
                 vm.repo.putRecord("pause-node:${node.id}",due.toString())
@@ -320,6 +322,7 @@ import kotlinx.coroutines.launch
       }
     }
     if(stuckOpen)StuckDialog(vm,s,task){stuckOpen=false}
+    if(swapOpen)SwapTaskDialog(vm,s,task){swapOpen=false}
     if(showWrong)WrongEditor(vm,task,wrongImage){showWrong=false}
     if(finishOpen)FinishTaskDialog(s,task,node,{finishOpen=false}){progress,done->
           noteSealed=true
