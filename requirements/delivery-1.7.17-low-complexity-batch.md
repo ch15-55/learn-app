@@ -24,7 +24,7 @@ A 组 21 项全部接入；B 组 5 项核对后可独立闭环，也全部接入
 | C20 回到基础材料 | 错题卡片→回到基础材料 | `materialForWrong`、`MaterialLinkDialog` | JVM：缺书名/页码时明确说明不编造 | 未用真实错题点通原记录 |
 | C40 提问卡片 | 错题卡片→提问卡片 | `questionCardText`、预览/编辑/复制文字/主动分享题图（ACTION_SEND chooser） | JVM：不带私人任务笔记和答案解析 | 未用真实题图设备分享；不自动联系任何人，未恢复 C30 接收入口 |
 | C45 掌握度依据卡 | 知识树详情；错题“掌握依据” | `objectiveEvidence`、`MasteryEvidenceDialog`，列日期/成绩/模式/独立程度并可开原记录 | JVM：证据排序与客观标记；代码无 AI 解释 | 未在模拟器点开有作答数据的状态 |
-| C47 首页快捷区 | 今日首页 | `HomeShortcutConfig`、`HomeShortcutBar`/Editor，默认 3 个，2–3 个可选 | 模拟器显示默认“只有15分钟/搜索记录/书架”；保存记录走辅助记录 | 未点开“调整”完成选择往返；`调整` 在 1.0 字号下位于横向滚动末端 |
+| C47 首页快捷区 | 今日首页 | `HomeShortcutConfig`、`HomeShortcutBar`/Editor，默认 3 个，2–3 个可选 | 模拟器显示默认“只有15分钟/搜索记录/书架”；保存记录走辅助记录；最终构建把“调整”移到固定行，不再被横向滚动裁掉 | 未点开“调整”完成选择往返 |
 | C51 个人书架 | 学习工具→书架 | `shelfBooks`，按书/版本汇总书签、练习、错题、客观验证；不显示百分比 | 模拟器打开书架；发现未来无记录任务会生成空书后已改为只汇总真实记录（最终包需复验） | 最终包未重新截图；未点开节点 |
 | C53 脱敏故障报告 | 我的→脱敏故障报告 | `FaultEntry`、`FaultReport`、预览+用户导出 | 模拟器预览并导出 `YanXu-fault-2026-10-19.json`（723 字节），不含任务标题/笔记/题图；版本 1.7.17/26 | 未制造真实保存失败后导出；最近错误为空时如实显示 |
 | C57 保存复习筛选 | 复盘→错题筛选条 | `SavedReviewFilter`、`SavedFiltersBar`，按科目/状态/错因保存规则 | JVM：组合筛选、已解决排除、无结果不补题 | 未做重开 App 后点已保存筛选的设备往返 |
@@ -69,8 +69,8 @@ A 组 21 项全部接入；B 组 5 项核对后可独立闭环，也全部接入
 
 - 版本：1.7.17 / code 26（由 1.7.16 / 25 递增）。
 - 签名：沿用现有 `androiddebugkey` 证书，SHA-256 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`。
-- APK：`dist/YanXu.apk`，18,009,177 字节，SHA-256 `15b101f59165e6dde67b51b4f542d41d89d1e33e731dcb220559f51b32f1cab4`。`dist/YanXu-debug.apk` 为同一字节的兼容别名；APK 不进 Git。
-- 源码提交：`a37db7ef8d4ae977c2d45d1f68417e1e28a28ea4`；`dist/manifest.json` 的 `sourceCommit` 指向该提交。Git 快照不代表安装包已经通过全部验收。
+- APK：`dist/YanXu.apk`，18,009,171 字节，SHA-256 `b64c458011ed08c1af486e4500ecce03f463453403e263f97c2d3a383cd4aa56`。`dist/YanXu-debug.apk` 为同一字节的兼容别名；APK 不进 Git。
+- 源码提交：`2f342ec94f981f3f08df841313a8a6097a01745b`（低复杂度功能批次 + 快捷区可见性修正）；`dist/manifest.json` 的 `sourceCommit` 指向该提交。Git 快照不代表安装包已经通过全部验收。
 - 安装核对：`aapt` 显示 `cn.yanxu.study`、versionCode 26、versionName 1.7.17；`apksigner` 显示的证书与 1.7.16 相同。已安装到隔离 `yanxu-audit172` / emulator-5554 并启动检查。
 
 ## 5. 数据与安全边界

@@ -2,13 +2,13 @@
   "name": "YanXu",
   "version": "1.7.17",
   "versionCode": 26,
-  "builtAt": "2026-10-19T18:44:30+08:00",
+  "builtAt": "2026-10-19T18:49:30+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18009177,
-  "sha256": "15b101f59165e6dde67b51b4f542d41d89d1e33e731dcb220559f51b32f1cab4",
+  "bytes": 18009171,
+  "sha256": "b64c458011ed08c1af486e4500ecce03f463453403e263f97c2d3a383cd4aa56",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -42,5 +42,5 @@
   "previousReleaseSha256": "f68c1e5e6024175b09d8bda10c71fce6048449e3cc7292f4fd17202617346eb6",
   "questionAssetsChanged": false,
   "notes": "1.7.17 / code 26. Low-complexity batch: A-group 21 plus B-group 5 = 26 features implemented on existing auxiliary records and included in ZIP backup. Remaining 38 backlog items are not implemented. No INTERNET permission or AI/API work. Full ten-group acceptance, physical phone, Android 16, TalkBack, 1.3x/2x font and landscape walk, OEM SAF, 23-goal regression, upgrade and reboot stages were not run on this build.",
-  "sourceCommit": "a37db7ef8d4ae977c2d45d1f68417e1e28a28ea4"
+  "sourceCommit": "2f342ec94f981f3f08df841313a8a6097a01745b"
 }
