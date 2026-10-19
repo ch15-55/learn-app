@@ -58,6 +58,7 @@ import androidx.activity.result.contract.ActivityResultContracts
     val completed=active.count{it.status in listOf("已完成","等待复习")}
     val progress by animateFloatAsState(if(active.isEmpty())0f else completed.toFloat()/active.size,label="dailyProgress")
     val timerTask by vm.timerTask.collectAsState()
+    val privacy by vm.privacyMask.collectAsState()
     val runningToday=if(date==LocalDate.now())active.firstOrNull{it.id==timerTask && !it.finished()} else null
     val nextTask=runningToday ?: active.firstOrNull{!it.finished()}
     val resume=s.resumeCard(dateText,timerTask)
@@ -96,7 +97,7 @@ import androidx.activity.result.contract.ActivityResultContracts
             Text("重进不会重复计时，也不会生成第二个任务或推进完成游标。",style=MaterialTheme.typography.labelSmall)
             TextButton({open(r.taskId)}){Text("回到这里")}
         }}}
-        item { DailyLineCard(s,dateText){dayDone=true} }
+        item { DailyLineCard(s,dateText,masked=privacy){dayDone=true} }
         item { HomeShortcutBar(vm,s,onOpenHub,onOpenReview,open) }
         if(dateText==LocalDate.now().toString())item { TodayBooksCard(s,dateText,open) }
         if(nextTask==null && active.isNotEmpty() && active.all{it.finished()})item{SurfaceCard{
@@ -108,7 +109,7 @@ import androidx.activity.result.contract.ActivityResultContracts
             val resume=active.firstOrNull{t->t.id!=nextTask?.id && !t.finished() && (s.record<QuizDraft>("quiz-draft:${t.id}")?.selections?.any{it!=0}==true || s.versions.any{it.id=="task-note-draft:${t.id}"})}
             if(resume!=null)item{TextButton({open(resume.id)}){Text("继续刚才 · ${resume.title}")}}
         }
-        item{MotivationPanel(vm,initial=if((context as? android.app.Activity)?.intent?.getBooleanExtra("show-roast",false)==true)Voice.ROAST else Voice.ENCOURAGEMENT,canSwitch=true)}
+        item{MotivationPanel(vm,initial=if((context as? android.app.Activity)?.intent?.getBooleanExtra("show-roast",false)==true)Voice.ROAST else Voice.ENCOURAGEMENT,canSwitch=true,masked=privacy)}
         item{TextButton({programEdit=true}){Text("调整每日时长与增长节奏 · 目标${target}分钟")}}
         val lastBackup=s.record<Long>("last-external-backup") ?: 0L
         if(s.hasAnyLearning() && System.currentTimeMillis()-lastBackup>7L*86400000)item{SurfaceCard{
@@ -159,12 +160,12 @@ import androidx.activity.result.contract.ActivityResultContracts
         s.record<RolloverRecord>("task-notice:$dateText")?.let{notice->item{SurfaceCard{
             Text("还有${notice.moved.size}项任务没完成",style=MaterialTheme.typography.titleMedium)
             Text("自动顺延已关闭，原任务留在原日期，可继续学习或手动调整。")
-            MotivationPanel(vm,Voice.ROAST)
+            MotivationPanel(vm,Voice.ROAST,masked=privacy)
         }}}
         RolloverRecord.all(s).firstOrNull{it.date==dateText}?.let{record->item {SurfaceCard {
             Text("昨日欠下的，今天接着做",style=MaterialTheme.typography.titleMedium)
             Text("已保留 ${record.moved.size} 项续学记录，已排内容见今日清单。")
-            MotivationPanel(vm,Voice.ROAST)
+            MotivationPanel(vm,Voice.ROAST,masked=privacy)
             if(!record.notified)Text("系统通知未开启，狠话已留在这里。可在「我的」开启通知。",style=MaterialTheme.typography.bodySmall)
         } } }
         s.record<String>("plan-note:$dateText")?.takeIf{it.isNotBlank() && s.versions.none{it.id==FoundationHorizon.RECORD}}?.let{note->item{SurfaceCard{

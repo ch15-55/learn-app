@@ -37,6 +37,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val scheduleReminders=application.settings.data.map{it[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)] ?: false}.stateIn(viewModelScope,SharingStarted.Eagerly,false)
     /** C29：桌面卡片遮挡标题与材料。 */
     val widgetPrivacy=application.settings.data.map{it[booleanPreferencesKey("widgetPrivacy")] ?: false}.stateIn(viewModelScope,SharingStarted.Eagerly,false)
+    /** C10：学习报告/首页状态/个性话术遮挡。 */
+    val privacyMask=application.settings.data.map{it[booleanPreferencesKey("privacyMask")] ?: false}.stateIn(viewModelScope,SharingStarted.Eagerly,false)
     val rolloverMinute=application.settings.data.map{it[intPreferencesKey("rolloverMinute")] ?: 420}.stateIn(viewModelScope,SharingStarted.Eagerly,420)
     val roastRollover=application.settings.data.map{it[booleanPreferencesKey(TaskRolloverWorker.KEY)] ?: true}.stateIn(viewModelScope,SharingStarted.Eagerly,true)
     private val actions=Mutex()
@@ -164,6 +166,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun setWidgetPrivacy(enabled:Boolean)=act("桌面卡片已${if(enabled)"遮挡标题" else "显示标题"}") {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey("widgetPrivacy")]=enabled}
+        TodayWidgetProvider.refresh(getApplication())
+    }
+    fun setPrivacyMask(enabled:Boolean)=act("隐私遮挡已${if(enabled)"开启" else "关闭"}") {
+        getApplication<Application>().settings.edit{it[booleanPreferencesKey("privacyMask")]=enabled}
         TodayWidgetProvider.refresh(getApplication())
     }
     fun startTimer(task:LearningTask) {

@@ -49,7 +49,8 @@ class TodayWidgetProvider : AppWidgetProvider() {
         private suspend fun updateOne(context: Context, manager: AppWidgetManager, widgetId: Int) {
             val repo = (context.applicationContext as YanXuApp).repository
             val s = repo.snapshot()
-            val privacy = context.settings.data.first()[booleanPreferencesKey("widgetPrivacy")] ?: false
+            val privacy = (context.settings.data.first()[booleanPreferencesKey("widgetPrivacy")] ?: false) ||
+                (context.settings.data.first()[booleanPreferencesKey("privacyMask")] ?: false)
             val today = LocalDate.now().toString()
             val widget = s.widgetToday(today, StudyTimerService.task.value, privacy)
             val views = RemoteViews(context.packageName, R.layout.today_widget)

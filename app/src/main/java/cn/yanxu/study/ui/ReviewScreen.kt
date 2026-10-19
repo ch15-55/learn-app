@@ -45,7 +45,19 @@ import java.util.UUID
     }
 }
 
-@Composable fun Statistics(vm: StudyViewModel, s: StudySnapshot) {    var range by rememberSaveable{mutableIntStateOf(7)};var customStart by rememberSaveable{mutableStateOf(LocalDate.now().minusDays(6).toString())}
+@Composable fun Statistics(vm: StudyViewModel, s: StudySnapshot) {
+    val privacy by vm.privacyMask.collectAsState()
+    if (privacy) {
+        LazyColumn(contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            item { SurfaceCard {
+                Text("隐私遮挡已开启", style = MaterialTheme.typography.titleMedium)
+                Text("学习报告里的正确率、完成数、有效时长、掌握计数和个性话术已隐藏；错题练习、任务入口和材料仍可使用。", style = MaterialTheme.typography.bodyMedium)
+                Text("可在「我的 → 显示与提醒」关闭遮挡。截图权限不是遮挡的替代：这里隐藏的是应用内文字本身。", style = MaterialTheme.typography.labelSmall)
+            } }
+        }
+        return
+    }
+    var range by rememberSaveable{mutableIntStateOf(7)};var customStart by rememberSaveable{mutableStateOf(LocalDate.now().minusDays(6).toString())}
     var customEnd by rememberSaveable{mutableStateOf(LocalDate.now().toString())}
     val startTyped=if(range==0)runCatching{LocalDate.parse(customStart)}.getOrNull() else null
     val endTyped=if(range==0)runCatching{LocalDate.parse(customEnd)}.getOrNull() else null

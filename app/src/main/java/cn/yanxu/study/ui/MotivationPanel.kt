@@ -14,7 +14,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@Composable fun MotivationPanel(vm:StudyViewModel,initial:Voice=Voice.ENCOURAGEMENT,canSwitch:Boolean=false) {
+@Composable fun MotivationPanel(vm:StudyViewModel,initial:Voice=Voice.ENCOURAGEMENT,canSwitch:Boolean=false,masked:Boolean=false) {
+    if(masked){
+        SurfaceCard { Text("个性话术已遮挡",style=MaterialTheme.typography.bodyMedium);Text("可在「我的 → 显示与提醒」关闭隐私遮挡。",style=MaterialTheme.typography.labelSmall) }
+        return
+    }
     var voice by rememberSaveable{mutableStateOf(initial.name)}
     val kind=Voice.valueOf(voice)
     var line by remember(kind){mutableStateOf<MotivationLine?>(null)}

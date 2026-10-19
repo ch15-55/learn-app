@@ -106,6 +106,7 @@ import kotlinx.coroutines.launch
     val deleting=images.find{it.id==deletingId}
     val timer by vm.timerTask.collectAsState()
     val seconds by vm.timerSeconds.collectAsState()
+    val privacy by vm.privacyMask.collectAsState()
     val stored=s.sessions.filter{it.taskId==id}.sumOf{it.seconds}
     val prerequisites=node.prerequisites.split(',').filter{it.isNotBlank()}.mapNotNull { p->s.nodes.find{it.id==p} }
     val eligible=Planner.prerequisitesMet(node,s.mastery)
@@ -147,7 +148,7 @@ import kotlinx.coroutines.launch
         item {
             Text("${subjectNames[node.subjectId]} / ${node.chapter}",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
             Text(task.title,style=MaterialTheme.typography.headlineSmall)
-            Text("${task.date} · ${task.minutes} 分钟 · ${task.status}")
+            Text(if(privacy)"${task.date} · 时长与状态已隐藏" else "${task.date} · ${task.minutes} 分钟 · ${task.status}")
             if(task.minutes<15)Text("这是旧计划或手动安排的小任务；可先调整为至少15分钟，再完成材料与五题小测。")
             s.record<String>("continuation-note:$id")?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
             s.identity(task).parentId.takeIf{it.isNotBlank()}?.let{parent->TextButton({parentView=parent}){Text("查看上次学习记录")}}

@@ -25,13 +25,17 @@ import java.util.UUID
 // ---------------------------------------------------------------------------
 
 @Composable
-fun DailyLineCard(s: StudySnapshot, date: String, onDone: () -> Unit) {
+fun DailyLineCard(s: StudySnapshot, date: String, masked: Boolean = false, onDone: () -> Unit) {
     val line = s.dailyLine(date)
     SurfaceCard {
         Text(
             if (line.emptyDay) "今天没有排任务" else if (line.reached) "今天到这里就够了" else "今天做到这里就够了",
             style = MaterialTheme.typography.titleMedium
         )
+        if (masked) {
+            Text("隐私遮挡已开启：完成数、计划/实际分钟、待办标题和进度条已隐藏。", style = MaterialTheme.typography.bodyMedium)
+            Text("学习入口仍可使用；可在「我的 → 显示与提醒」关闭遮挡。", style = MaterialTheme.typography.labelSmall)
+        } else {
         Text(line.lineText, style = MaterialTheme.typography.bodyMedium)
         if (!line.emptyDay) {
             LinearProgressIndicator(
@@ -59,6 +63,7 @@ fun DailyLineCard(s: StudySnapshot, date: String, onDone: () -> Unit) {
             FilledTonalButton(onDone, Modifier.fillMaxWidth()) { Text("看看今天的收工反馈") }
         } else if (line.emptyDay) {
             Text("空任务日不按“全部完成”处理，也不会因此追加任务。", style = MaterialTheme.typography.bodySmall)
+        }
         }
     }
 }
