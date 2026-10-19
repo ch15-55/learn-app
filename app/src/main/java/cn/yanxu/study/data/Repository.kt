@@ -304,6 +304,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
         if(touchedVocabulary)putRecord("vocabulary-history",writtenVocabulary.orEmpty())
         dao.putTasks(listOf(current.copy(status="等待复习",evidenceWaiver=waiver,note=note)))
         appendCompletionAudit(task.id,attemptId,"完成",if(adopted==null)"自评" else "采用客观成绩：${adopted.attemptId}")
+        appendOperation("completion",task.id,"完成任务，准确率 $accuracy%，独立度 $independence")
     }
 
     private suspend fun appendCompletionAudit(taskId:String,attemptId:String,action:String,reason:String) {
@@ -344,6 +345,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
         dao.putTasks(listOf(task.copy(status=saved.previousStatus,evidenceWaiver=saved.previousWaiver,note=saved.previousNote)))
         dao.deleteVersion("completion-undo:$taskId")
         appendCompletionAudit(taskId,saved.attemptId,"撤销",reason)
+        appendOperation("completion-undo",taskId,"撤销这次完成：$reason")
     }
 
     /** 更正这次完成的分数，并从完成前的掌握重新计算。不新开一次完成，也不改小测原卷。 */
@@ -368,6 +370,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
         dao.putAttempts(listOf(updated))
         dao.putMastery(listOf(result.mastery)); dao.putReviews(listOf(result.review))
         appendCompletionAudit(taskId,saved.attemptId,"更正",reason)
+        appendOperation("completion-correct",taskId,"更正完成记录：$reason")
     }
 
     /** 写入前的短投影。确认前不改任务。 */
@@ -488,6 +491,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
     suspend fun moveTask(task: LearningTask, day: LocalDate, start: Int, minutes: Int, title: String, note: String, source: String, allowOver: Boolean=false) = db.withTransaction {
         val current=dao.tasks().firstOrNull{it.id==task.id} ?: error("任务已调整，请重新打开")
         require(snapshot().canMove(current)){"已有学习记录，请保留原记录并创建续学任务"}
+        val oldAssignment=snapshot().assignments.firstOrNull{it.taskId==task.id}
         require(TaskLimits.valid(minutes) && start in 0..1439 && start+minutes<=1440 && title.isNotBlank()){ "请输入有效时间、标题和${TaskLimits.MIN}–${TaskLimits.MAX}分钟时长" }
         val s=snapshot().let { it.copy(assignments=it.assignments.filterNot { a -> a.taskId==task.id }) }
         require(Planner.freeSlots(s,day).any { start>=it.start && start+minutes<=it.end }) { "时段与课程、任务或不可学习时间冲突" }
@@ -499,6 +503,22 @@ class Repository(val context: Context, val db: StudyDatabase) {
         if(!allowOver && after>before)require(after<=budget){"$day 全天已有 $others 分钟，再改为 $minutes 分钟会超过额度 $budget。勾选临时超额后才会保存。"}
         dao.putTasks(listOf(current.copy(date=day.toString(),minutes=minutes,title=title,note=note,customSource=source)))
         dao.putAssignments(listOf(TaskAssignment(task.id,task.id,day.toString(),start,start+minutes,true)))
+        putRecord("task-move-undo",TaskMoveUndo(current,oldAssignment))
+        appendOperation("task-move",task.id,"移动 ${current.date} → $day ${start/60}:${(start%60).toString().padStart(2,'0')}，$minutes 分钟")
+    }
+
+    /** C06：撤回最近一次任务移动；已有学习记录或任务已变化时拒绝。 */
+    suspend fun undoTaskMove(): String = db.withTransaction {
+        val s=snapshot()
+        val backup=s.record<TaskMoveUndo>("task-move-undo") ?: error("没有可撤回的任务移动")
+        val current=s.tasks.firstOrNull{it.id==backup.task.id} ?: error("任务已不在当前计划")
+        require(s.canMove(current)){"这项任务已有学习记录，不能撤回移动；请保留当前记录"}
+        dao.deleteAssignment(current.id)
+        dao.putTasks(listOf(backup.task))
+        backup.assignment?.let{dao.putAssignments(listOf(it))}
+        dao.deleteVersion("task-move-undo")
+        appendOperation("task-move-undo",current.id,"撤回移动，恢复 ${backup.task.date} 原时段")
+        "已撤回任务移动；学习记录未被覆盖。"
     }
 
     suspend fun defer(task: LearningTask) = db.withTransaction {

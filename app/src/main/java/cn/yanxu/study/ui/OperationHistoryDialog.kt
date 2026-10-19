@@ -36,6 +36,8 @@ fun OperationHistoryDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> 
                             "exam-week" -> TextButton({ vm.act("已结束考试周模式") { vm.repo.endExamWeek() } }) { Text("结束该模式") }
                             "swap" -> TextButton({ vm.undoSwap { err -> if (err != null) error = err } }) { Text("撤回这次换科") }
                             "timetable-import" -> TextButton({ vm.undoTimetable { err -> if (err != null) error = err } }) { Text("撤回这次课表导入") }
+                            "task-move" -> TextButton({ vm.undoTaskMove() }) { Text("撤回这次移动") }
+                            "completion-correct", "completion-undo", "completion" -> Text("完成记录请到对应任务页撤销或更正；这里不覆盖学习记录。", style = MaterialTheme.typography.labelSmall)
                             else -> Text("这项没有独立撤回快照；请到对应页面更正或撤销。", style = MaterialTheme.typography.labelSmall)
                         }
                     }

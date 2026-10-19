@@ -250,6 +250,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun undoTaskMove() = act("已撤回任务移动") { repo.undoTaskMove() }
+
     fun captureWrong(
         task:LearningTask,statement:String,original:String,roles:List<ImageRole>,
         baseDifficulty:Int,personalDifficulty:Int,errorTypes:List<String>,method:String,
