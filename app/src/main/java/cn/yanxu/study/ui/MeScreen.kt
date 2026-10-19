@@ -32,6 +32,7 @@ import java.time.LocalDate
 @Composable fun MeScreen(vm: StudyViewModel,s: StudySnapshot,onOpenHub:(Int)->Unit={}) {
     val context=LocalContext.current
     var edit by remember{mutableStateOf(false)}
+    var operationsOpen by remember{mutableStateOf(false)}
     var programEdit by remember{mutableStateOf(false)}
     val program=remember(s.versions){StudyProgram.from(s)}
     var restore by remember{mutableStateOf<RestorePreview?>(null)}
@@ -124,6 +125,7 @@ import java.time.LocalDate
             Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                 TextButton({onOpenHub(4)}){Text("今日用书")}
                 TextButton({onOpenHub(5)}){Text("学习工具")}
+                TextButton({operationsOpen=true}){Text("最近操作")}
             }
         } }
         item { Section("手机管控","一小时专注；退出需三次确认，每次等待3秒。放行QQ、微信及必要系统界面。") {
@@ -260,6 +262,7 @@ import java.time.LocalDate
         vm.act("已按原计划恢复，这一天超过当前额度"){vm.backups.undoPlan(true)}
         undoBudget=null
     })}
+    if(operationsOpen)OperationHistoryDialog(vm,s){operationsOpen=false}
 }
 
 @Composable fun ProfileEditor(vm: StudyViewModel,s: StudySnapshot,close: ()->Unit) {
@@ -287,8 +290,6 @@ import java.time.LocalDate
         withContext(Dispatchers.Main){close()}
     }}){Text("保存并重排")}},dismissButton={TextButton(close){Text("取消")}})
 }
-
-/** 只取出应用内 exports 目录里、命名合法且规范路径在目录内的待导出备份；旧快照或任意路径都不信任。 */
 private fun resolveHeldFile(context:Context,name:String?):java.io.File? {
     if(name.isNullOrBlank())return null
     val dir=java.io.File(context.filesDir,"exports")
