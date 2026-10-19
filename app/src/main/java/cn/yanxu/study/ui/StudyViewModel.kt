@@ -265,10 +265,24 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun saveTextMaterial(name:String,text:String,taskId:String,book:String,onDone:()->Unit) {
+    fun importPdf(uri:android.net.Uri,name:String,onDone:(PdfMaterial)->Unit) {
         viewModelScope.launch {
             try {
-                withContext(Dispatchers.IO){repo.saveTextMaterial(name,text,taskId,book)}
+                val material=withContext(Dispatchers.IO){repo.importPdf(uri,name)}
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                message.value="PDF 已导入本机；需要逐页 OCR 后才能搜索"
+                onDone(material)
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
+                message.value=inputError(e);recordFault(e,"导入PDF")
+            }
+        }
+    }
+
+    fun saveTextMaterial(name:String,text:String,taskId:String,book:String,pdfId:String="",onDone:()->Unit) {
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO){repo.saveTextMaterial(name,text,taskId,book,pdfId)}
                 state.value=withContext(Dispatchers.IO){repo.snapshot()}
                 message.value="文字资料已保存；只做本地文字查找，不做 OCR"
                 onDone()

@@ -13,7 +13,8 @@ data class MaterialHit(
     val snippet: String,
     val taskId: String? = null,
     val nodeId: String? = null,
-    val page: Int? = null
+    val page: Int? = null,
+    val pdfId: String? = null
 )
 
 data class MaterialSearchResult(
@@ -28,14 +29,14 @@ fun StudySnapshot.searchMaterials(query: String, limit: Int = 30): MaterialSearc
     val lower = q.lowercase()
     val hits = mutableListOf<MaterialHit>()
 
-    fun add(sourceId: String, kind: String, label: String, text: String, taskId: String? = null, nodeId: String? = null, page: Int? = null) {
+    fun add(sourceId: String, kind: String, label: String, text: String, taskId: String? = null, nodeId: String? = null, page: Int? = null, pdfId: String? = null) {
         if (text.isBlank()) return
         val index = text.lowercase().indexOf(lower)
         if (index < 0) return
         val start = (index - 40).coerceAtLeast(0)
         val end = (index + q.length + 40).coerceAtMost(text.length)
         val snippet = (if (start > 0) "…" else "") + text.substring(start, end).replace('\n', ' ') + (if (end < text.length) "…" else "")
-        hits += MaterialHit(sourceId, kind, label, snippet, taskId, nodeId, page)
+        hits += MaterialHit(sourceId, kind, label, snippet, taskId, nodeId, page, pdfId)
     }
 
     fun pageAt(text: String, index: Int): Int? {
@@ -66,7 +67,7 @@ fun StudySnapshot.searchMaterials(query: String, limit: Int = 30): MaterialSearc
     }
     textMaterials().forEach { material ->
         val index = material.text.lowercase().indexOf(lower)
-        if (index >= 0) add("text:${material.id}", "文字资料", material.name, material.text, material.taskId.ifBlank { null }, null, pageAt(material.text, index))
+        if (index >= 0) add("text:${material.id}", "文字资料", material.name, material.text, material.taskId.ifBlank { null }, null, pageAt(material.text, index), material.pdfId.ifBlank { null })
     }
     val distinct = hits.distinctBy { it.sourceId }.take(limit.coerceIn(1, 100))
     val scanned = images.size

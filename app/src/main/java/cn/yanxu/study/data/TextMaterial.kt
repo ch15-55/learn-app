@@ -10,13 +10,14 @@ data class TextMaterial(
     val text: String,
     val taskId: String = "",
     val book: String = "",
+    val pdfId: String = "",
     val createdAt: Long = System.currentTimeMillis()
 )
 
-suspend fun Repository.saveTextMaterial(name: String, text: String, taskId: String = "", book: String = ""): String = db.withTransaction {
+suspend fun Repository.saveTextMaterial(name: String, text: String, taskId: String = "", book: String = "", pdfId: String = ""): String = db.withTransaction {
     require(name.isNotBlank() && text.isNotBlank()) { "资料名称和文字不能为空" }
     val id = UUID.randomUUID().toString()
-    val list = snapshot().textMaterials().filter { it.id != id } + TextMaterial(id, name.trim().take(80), text.take(200_000), taskId, book.trim().take(80))
+    val list = snapshot().textMaterials().filter { it.id != id } + TextMaterial(id, name.trim().take(80), text.take(200_000), taskId, book.trim().take(80), pdfId)
     putRecord("text-materials", list.takeLast(40))
     appendOperation("text-material", id, "导入文字资料 ${name.take(40)}")
     id

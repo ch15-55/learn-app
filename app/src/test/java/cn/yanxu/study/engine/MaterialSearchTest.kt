@@ -66,4 +66,15 @@ class MaterialSearchTest {
         assertEquals(12, hit.page)
         assertTrue(hit.snippet.contains("莱布尼茨"))
     }
+
+    @Test fun `pdf linked text keeps pdf id and page for jump`() {
+        val s = StudySnapshot(
+            versions = listOf(rec("text-materials", listOf(
+                TextMaterial("m2", "PDF 第3页", "[p3]\n极限的定义", pdfId = "pdf1")
+            )))
+        )
+        val hit = s.searchMaterials("极限").hits.single()
+        assertEquals("pdf1", hit.pdfId)
+        assertEquals(3, hit.page)
+    }
 }
