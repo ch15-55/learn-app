@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.8.0",
-  "versionCode": 27,
-  "builtAt": "2026-10-19T19:54:07+08:00",
+  "version": "1.9.0",
+  "versionCode": 28,
+  "builtAt": "2026-10-19T20:03:15+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18271342,
-  "sha256": "f75e0fe4ff3fa62074f9aa80d7509db8bbed469aacce097e5ec6a2ca556d9195",
+  "bytes": 18304112,
+  "sha256": "e7e4fca5f96968cdf9af8517cfabaa3f1b7fd0c97e76d3afdd110afef0824f37",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 302 tests in 31 classes, 0 failed, 0 skipped. New: WrongBankTest 13, AiWireTest 12, TimetableImportTest 10, StudySessionTest 6, InsightRulesTest 8. JDK 17; release build lintVitalRelease passed.",
+    "unit": "Full JVM suite: 314 tests in 34 classes, 0 failed, 0 skipped. Added GuessMarkerTest 4, ExamBasketTest 4, ReminderPolicyTest 4. JDK 17; assembleRelease + lintVitalRelease passed.",
     "unitFailed": 0,
     "android": 1,
     "androidFailed": 1,
     "androidSkipped": 0,
-    "androidNote": "One connected run: NavigationTest 1/1 failed because its fixture expects a task of kind 理解 while current FoundationHorizon plans kind 基础 on a cleared database (NavigationTest.kt:49). This is a stale instrumentation expectation, not a passing result; the assertion was not deleted or skipped. No full instrumentation suite ran on this exact build.",
+    "androidNote": "Instrumentation was not rerun on this exact build. The previous connected run (1.8.0) had NavigationTest 1/1 fail because its fixture expects kind 理解 while FoundationHorizon plans kind 基础; the assertion was not deleted. No instrumentation pass is claimed for 1.9.0.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. Release 1.8.0 installed with -r and launched. Manual flows: wrong-bank local save/answer/archive/restore/random review; ICS timetable parse/apply/undo; task timer start/return/re-enter/pause; time-calibration and weekly-suggestion cards. NavigationTest ran on yanxu-independent1716 and failed as noted. User phone and other AVD data were not touched.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.9.0 installed with -r and launched; dumpsys reports versionCode 28 / versionName 1.9.0. The AVD had been wiped by the earlier connected instrumentation run, so the 1.9.0 launch showed onboarding; F05/C24/C28 UI rendering was not completed on device in this batch.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "b64c458011ed08c1af486e4500ecce03f463453403e263f97c2d3a383cd4aa56",
+  "previousReleaseSha256": "f75e0fe4ff3fa62074f9aa80d7509db8bbed469aacce097e5ec6a2ca556d9195",
   "questionAssetsChanged": false,
-  "notes": "1.8.0 / code 27. Core-chain batch: F01 wrong bank + AI loop (text/image client, no real paid call), F08 timetable import/apply/undo, F09 truthful timer and guard status, plus F02/C02/C12/C33/C36/C38. F09/C06/C14/C25/C42 are partial. 25 of the 38 round items remain unimplemented. INTERNET/ACCESS_NETWORK_STATE added only for user-initiated DeepSeek calls; API key is device-local Keystore-encrypted and excluded from learning ZIP. No real DeepSeek call, full ten-group acceptance, physical phone, Android 16, TalkBack, 1.3x/2x font, landscape, OEM SAF, upgrade or reboot stages were verified on this build.",
-  "sourceCommit": "1292e3483062dd83004a3f1e9109573a728c020a"
+  "notes": "1.9.0 / code 28. Adds F05 guess/uncertain markers on the fixed 5-question quiz (score unchanged, independence evidence downgraded when guessed), C24 exam review basket from existing wrong questions only, and C28 course/quiet-aware reminders. F09/C06/C14/C25/C42 remain partial; 22 of the 38 round items still unimplemented. No real DeepSeek call. Not verified: full instrumentation, device walk of new UI, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
+  "sourceCommit": "564e0d1f5887afa9c62b7a236a3132cd728104a0"
 }

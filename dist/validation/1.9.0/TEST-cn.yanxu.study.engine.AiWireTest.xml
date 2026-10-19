@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.AiWireTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-19T11:59:56" hostname="LEADER" time="0.112">
+  <properties/>
+  <testcase name="parse failure from valid transport is a failure not a blank analysis" classname="cn.yanxu.study.engine.AiWireTest" time="0.102"/>
+  <testcase name="service maps auth quota rate and timeout without retrying" classname="cn.yanxu.study.engine.AiWireTest" time="0.003"/>
+  <testcase name="request body carries model json mode and image data url" classname="cn.yanxu.study.engine.AiWireTest" time="0.0"/>
+  <testcase name="parse extracts content usage and model" classname="cn.yanxu.study.engine.AiWireTest" time="0.001"/>
+  <testcase name="request machine blocks duplicate and unknown resend" classname="cn.yanxu.study.engine.AiWireTest" time="0.001"/>
+  <testcase name="analysis parser rejects missing basis and filters unknown tags" classname="cn.yanxu.study.engine.AiWireTest" time="0.002"/>
+  <testcase name="parse reports server error and empty content without pretending success" classname="cn.yanxu.study.engine.AiWireTest" time="0.0"/>
+  <testcase name="stale response is rejected by fingerprint" classname="cn.yanxu.study.engine.AiWireTest" time="0.0"/>
+  <testcase name="service calls fake transport and validates payload" classname="cn.yanxu.study.engine.AiWireTest" time="0.001"/>
+  <testcase name="timeout maps to unknown so it is never silently retried" classname="cn.yanxu.study.engine.AiWireTest" time="0.0"/>
+  <testcase name="service without key is explicit and sends nothing" classname="cn.yanxu.study.engine.AiWireTest" time="0.001"/>
+  <testcase name="analysis parser strips json code fence" classname="cn.yanxu.study.engine.AiWireTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
