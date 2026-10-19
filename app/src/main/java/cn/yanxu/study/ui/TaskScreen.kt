@@ -131,6 +131,7 @@ import kotlinx.coroutines.launch
           Text("学习任务",Modifier.padding(top=12.dp),style=MaterialTheme.typography.titleMedium)
       }
       LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=list,contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
+        item { FocusStatusBar(vm,s,task,seconds,timer) }
         item { BreakReminderBar(vm,s,task,seconds,timer==id) }
         s.mainline()?.takeIf{it.taskId!=task.id}?.let{mainline->item{
             SurfaceCard {

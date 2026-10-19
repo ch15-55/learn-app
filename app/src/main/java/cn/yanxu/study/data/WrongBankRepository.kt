@@ -1,0 +1,261 @@
+package cn.yanxu.study.data
+
+import androidx.room.withTransaction
+import cn.yanxu.study.engine.*
+import java.time.LocalDate
+import java.util.UUID
+
+/** C06：统一操作记录里的一条。只记录可核对的真实操作及影响，不靠整库快照撤回。 */
+data class OperationEntry(
+    val id: String,
+    val kind: String,
+    val target: String,
+    val detail: String,
+    val at: Long = System.currentTimeMillis()
+)
+
+data class WrongAuditEntry(val id: String, val wrongId: String, val action: String, val detail: String, val at: Long = System.currentTimeMillis())
+
+data class WrongCaptureResult(
+    val wrongId: String,
+    val duplicates: List<WrongQuestion>,
+    val quality: List<PhotoQuality>
+)
+
+/**
+ * F01 的写入层：原图/作答/订正角色、识别与校正、标签、复习事件、自动归档、
+ * 争议与撤回都写进现有辅助记录和 WrongQuestion 行，随现有 ZIP 备份。
+ */
+suspend fun Repository.addWrongFromCapture(
+    task: LearningTask,
+    statement: String,
+    originalRecognition: String = "",
+    imageRoles: List<ImageRole> = emptyList(),
+    baseDifficulty: Int = 0,
+    personalDifficulty: Int = 0,
+    errorTypes: List<String> = emptyList(),
+    method: String = "",
+    sourceType: String = "任务拍照",
+    sourceBook: String = "",
+    sourceEdition: String = "",
+    sourceLocator: String = "",
+    correction: String = "",
+    reason: String = ""
+): WrongCaptureResult = db.withTransaction {
+    require(statement.isNotBlank() || imageRoles.any { it.role == ImageRoles.ORIGINAL }) {
+        "请至少保留一张原题图，或写下可核对的题干"
+    }
+    require(baseDifficulty in 0..5 && personalDifficulty in 0..5) { "难度请选择1–5或留空" }
+    val s = snapshot()
+    val imageIds = imageRoles.map { it.imageId }
+    val duplicates = s.duplicateCandidates(task.nodeId, statement, imageIds.filter { role -> true })
+    val id = UUID.randomUUID().toString()
+    val originalImage = imageRoles.firstOrNull { it.role == ImageRoles.ORIGINAL }?.imageId
+    val types = errorTypes.map { it.trim() }.filter { it.isNotBlank() }.distinct()
+    val node = s.nodes.find { it.id == task.nodeId }
+    dao.putWrong(listOf(WrongQuestion(
+        id = id, taskId = task.id, nodeId = task.nodeId, evidenceId = originalImage,
+        errorType = types.joinToString(",").ifBlank { "待确认" },
+        reason = reason.ifBlank { statement }, solution = correction,
+        dueDate = LocalDate.now().plusDays(1).toString(), resolved = false
+    )))
+    val now = System.currentTimeMillis()
+    putRecord("wrong-meta:$id", WrongMeta(
+        wrongId = id, taskId = task.id, nodeId = task.nodeId,
+        originalRecognition = originalRecognition.ifBlank { statement },
+        statement = statement, tags = imageRoles,
+        baseDifficulty = baseDifficulty, personalDifficulty = personalDifficulty,
+        errorTypes = types, method = method, sourceType = sourceType,
+        sourceBook = sourceBook.ifBlank { node?.resource.orEmpty().substringBefore('：') },
+        sourceEdition = sourceEdition, sourceLocator = sourceLocator,
+        aiIssue = "", aiBasis = "", createdAt = now, updatedAt = now
+    ))
+    val touched = imageRoles.filter { it.role == ImageRoles.ORIGINAL || it.role == ImageRoles.CORRECTION }.map { it.imageId }.toSet()
+    if (touched.isNotEmpty()) dao.putImages(dao.images().filter { it.id in touched }.map { it.copy(hasError = true) })
+    putRecord("wrong-noted:$id", LocalDate.now().toString())
+    val quality = imageIds.mapNotNull { s.record<PhotoQuality>("image-quality:$it") }
+    WrongCaptureResult(id, duplicates, quality)
+}
+
+suspend fun Repository.updateWrongMeta(wrongId: String, transform: (WrongMeta) -> WrongMeta): WrongMeta = db.withTransaction {
+    val s = snapshot()
+    val wrong = s.wrong.firstOrNull { it.id == wrongId } ?: error("这道错题已不在记录里")
+    val old = s.wrongMeta(wrongId) ?: s.synthesizedWrongMeta(wrong)
+    val updated = transform(old).copy(wrongId = wrongId, taskId = old.taskId, nodeId = old.nodeId, updatedAt = System.currentTimeMillis())
+    // 题干或角色图变化时，旧 AI 分析不再对应当前版本；不删除历史，但要求重新分析。
+    val fingerprintChanged = updated.statement != old.statement || updated.tags != old.tags
+    val stored = if (fingerprintChanged) updated.copy(aiRevision = old.aiRevision + 1) else updated
+    putRecord("wrong-meta:$wrongId", stored)
+    dao.putWrong(listOf(wrong.copy(
+        errorType = stored.errorTypes.joinToString(",").ifBlank { wrong.errorType },
+        reason = stored.statement.ifBlank { wrong.reason },
+        solution = stored.aiAnswer.ifBlank { wrong.solution },
+        resolved = stored.archived
+    )))
+    appendWrongAudit(wrongId, "edit", "更新标签/题干/角色")
+    stored
+}
+
+suspend fun Repository.recordWrongEvent(
+    wrongId: String,
+    correct: Boolean,
+    usedHint: Boolean = false,
+    sawAnswer: Boolean = false,
+    guessed: Boolean = false,
+    independence: Int = 0,
+    source: String = "objective",
+    attemptKey: String = "",
+    note: String = "",
+    at: Long = System.currentTimeMillis(),
+    date: String = LocalDate.now().toString()
+): ArchiveDecision = db.withTransaction {
+    require(source in setOf("objective", "self", "ai")) { "来源只能是客观作答、自评或AI" }
+    require(independence in 0..3) { "独立程度填写不合法" }
+    val s = snapshot()
+    val wrong = s.wrong.firstOrNull { it.id == wrongId } ?: error("这道错题已不在记录里")
+    val meta = s.wrongMeta(wrongId) ?: s.synthesizedWrongMeta(wrong)
+    require(!meta.pausedForDispute) { "这道题有未处理争议，已暂停掌握判断；请先核实争议" }
+    val events = s.wrongEvents(wrongId)
+    if (attemptKey.isNotBlank() && events.any { it.attemptKey == attemptKey && (it.kind == WrongEvent.ATTEMPT || it.kind == WrongEvent.SELF_ATTEMPT) }) {
+        return@withTransaction ArchiveDecision(false, "这次作答已经记录过，不重复计入连续次数。")
+    }
+    val event = WrongEvent(
+        id = UUID.randomUUID().toString(), wrongId = wrongId, at = at, date = date,
+        kind = if (source == "self") WrongEvent.SELF_ATTEMPT else WrongEvent.ATTEMPT,
+        correct = correct, usedHint = usedHint, sawAnswer = sawAnswer, guessed = guessed,
+        independence = independence, source = source, attemptKey = attemptKey, note = note
+    )
+    putRecord("wrong-events:$wrongId", events + event)
+    val progress = evaluateWrong(wrong, meta, events + event, s.wrongRule())
+    val decision = archiveDecision(progress, meta)
+    if (decision.archive) {
+        val archived = meta.copy(archived = true, archivedAt = at, archiveSource = "rule", updatedAt = at)
+        putRecord("wrong-meta:$wrongId", archived)
+        dao.putWrong(listOf(wrong.copy(resolved = true)))
+        putRecord("wrong-events:$wrongId", events + event + WrongEvent(
+            UUID.randomUUID().toString(), wrongId, at, date, WrongEvent.ARCHIVE, true, source = "rule", note = "自动归档"
+        ))
+        appendWrongAudit(wrongId, "auto-archive", decision.reason)
+    }
+    decision
+}
+
+suspend fun Repository.setWrongArchived(wrongId: String, archived: Boolean, reason: String = ""): ArchiveDecision = db.withTransaction {
+    val s = snapshot()
+    val wrong = s.wrong.firstOrNull { it.id == wrongId } ?: error("这道错题已不在记录里")
+    val meta = s.wrongMeta(wrongId) ?: s.synthesizedWrongMeta(wrong)
+    if (meta.archived == archived && wrong.resolved == archived) {
+        return@withTransaction ArchiveDecision(false, if (archived) "已经是已会错题。" else "这道题本来就在未会池。")
+    }
+    val now = System.currentTimeMillis()
+    val stored = if (archived) meta.copy(
+        archived = true, archivedAt = now, archiveSource = "manual", updatedAt = now
+    ) else meta.copy(
+        archived = false, archivedAt = 0, archiveSource = "", ruleResetAt = now, updatedAt = now
+    )
+    putRecord("wrong-meta:$wrongId", stored)
+    dao.putWrong(listOf(wrong.copy(resolved = archived)))
+    val events = s.wrongEvents(wrongId) + WrongEvent(
+        UUID.randomUUID().toString(), wrongId, now, LocalDate.now().toString(),
+        if (archived) WrongEvent.ARCHIVE else WrongEvent.RESTORE, archived, source = "manual", note = reason
+    )
+    putRecord("wrong-events:$wrongId", events)
+    appendWrongAudit(wrongId, if (archived) "archive" else "restore", reason.ifBlank { if (archived) "手动标为已会" else "手动移回未会" })
+    ArchiveDecision(true, when {
+        archived -> "已移入已会错题。历史保留，可随时撤回，也能从已会列表移回未会。"
+        else -> "已移回未会错题。撤回后之前的连续记录不再用于自动归档，历史仍保留。"
+    })
+}
+
+suspend fun Repository.openWrongDispute(wrongId: String, target: String, reason: String) = db.withTransaction {
+    require(reason.isNotBlank()) { "请写下争议点，便于之后核实" }
+    val s = snapshot()
+    val wrong = s.wrong.firstOrNull { it.id == wrongId } ?: error("这道错题已不在记录里")
+    val meta = s.wrongMeta(wrongId) ?: s.synthesizedWrongMeta(wrong)
+    val dispute = WrongDispute(target = target, reason = reason)
+    putRecord("wrong-meta:$wrongId", meta.copy(disputed = dispute, disputeHistory = meta.disputeHistory + dispute, updatedAt = dispute.at))
+    putRecord("wrong-events:$wrongId", s.wrongEvents(wrongId) + WrongEvent(
+        UUID.randomUUID().toString(), wrongId, dispute.at, LocalDate.now().toString(), WrongEvent.DISPUTE, false, source = "manual", note = "$target：$reason"
+    ))
+    appendWrongAudit(wrongId, "dispute", "$target：$reason")
+    Unit
+}
+
+suspend fun Repository.resolveWrongDispute(wrongId: String, resolution: String, keepPaused: Boolean = false) = db.withTransaction {
+    require(resolution.isNotBlank()) { "请写下核实结论" }
+    val s = snapshot()
+    val meta = s.wrongMeta(wrongId) ?: error("找不到这道错题的扩展记录")
+    val current = meta.disputed ?: error("这道题当前没有争议")
+    val closed = current.copy(open = keepPaused, resolution = resolution, resolvedAt = System.currentTimeMillis())
+    putRecord("wrong-meta:$wrongId", meta.copy(
+        disputed = closed,
+        disputeHistory = meta.disputeHistory.map { if (it.at == current.at && it.reason == current.reason) closed else it },
+        updatedAt = System.currentTimeMillis()
+    ))
+    appendWrongAudit(wrongId, "resolve-dispute", resolution + if (keepPaused) "（仍暂停抽取）" else "（恢复抽取）")
+    Unit
+}
+
+suspend fun Repository.saveWrongRule(rule: WrongRuleSettings) = db.withTransaction {
+    val clean = rule.copy(
+        consecutive = rule.consecutive.coerceIn(1, 10),
+        confirmedAt = if (rule.autoArchive) (rule.confirmedAt.takeIf { it > 0 } ?: System.currentTimeMillis()) else 0
+    )
+    putRecord("wrong-rule", clean)
+    appendWrongAudit("rule", "save-rule", if (clean.active) "启用自动归档：${clean.summary}" else "关闭自动归档")
+    Unit
+}
+
+suspend fun Repository.saveCorrection(original: String, corrected: String, kind: String = "term") = db.withTransaction {
+    require(original.trim().length >= 2 && corrected.isNotBlank()) { "需要至少两个字的原词和正确写法" }
+    require(original.trim() != corrected.trim()) { "原词与正确写法相同，不需要记录" }
+    val s = snapshot()
+    val entries = s.corrections().toMutableList()
+    val existing = entries.indexOfFirst { it.wrong.equals(original.trim(), ignoreCase = true) && it.kind == kind }
+    if (existing >= 0) {
+        val row = entries[existing]
+        entries[existing] = row.copy(right = corrected.trim(), count = row.count + 1)
+    } else {
+        entries += CorrectionEntry(UUID.randomUUID().toString(), original.trim(), corrected.trim(), kind)
+    }
+    putRecord("correction-dictionary", entries.takeLast(200))
+    appendWrongAudit("dictionary", "correction", "${original.trim()} → ${corrected.trim()}")
+    Unit
+}
+
+suspend fun Repository.applyAiAnalysis(wrongId: String, state: AiRequestState, analysis: AiWrongAnalysis): Boolean = db.withTransaction {
+    val s = snapshot()
+    val meta = s.wrongMeta(wrongId) ?: return@withTransaction false
+    val fingerprint = statementFingerprint(meta.statement, meta.roles(ImageRoles.ORIGINAL) + meta.roles(ImageRoles.CORRECTION), meta.aiRevision)
+    if (state.fingerprint != fingerprint || state.revision != meta.aiRevision) return@withTransaction false
+    putRecord("wrong-meta:$wrongId", meta.copy(
+        aiIssue = analysis.issue, aiBasis = analysis.basis, aiNeeds = analysis.needs,
+        aiHint = analysis.hint, aiSteps = analysis.steps, aiAnswer = analysis.answer,
+        aiUnclear = analysis.unclear, aiRevision = meta.aiRevision,
+        errorTypes = if (meta.errorTypes.isEmpty()) analysis.suggestedErrorTypes.take(3) else meta.errorTypes,
+        updatedAt = System.currentTimeMillis()
+    ))
+    appendWrongAudit(wrongId, "ai-analysis", analysis.issue.take(80))
+    true
+}
+
+suspend fun Repository.saveAiState(state: AiRequestState) = db.withTransaction {
+    putRecord("wrong-ai:${state.wrongId}", state)
+    Unit
+}
+
+suspend fun Repository.appendWrongAudit(wrongId: String, action: String, detail: String) {
+    val log = snapshot().record<List<WrongAuditEntry>>("wrong-audit").orEmpty()
+    putRecord("wrong-audit", (log + WrongAuditEntry(UUID.randomUUID().toString(), wrongId, action, detail)).takeLast(300))
+}
+
+/** C06：进度更正、移动、重排、恢复等操作共用的真实记录。 */
+suspend fun Repository.appendOperation(kind: String, target: String, detail: String) {
+    val log = snapshot().record<List<OperationEntry>>("operation-log").orEmpty()
+    putRecord("operation-log", (log + OperationEntry(UUID.randomUUID().toString(), kind, target, detail)).takeLast(300))
+}
+
+/** 纸书自评结果（C13）进入同一错题记录：明确标自评来源，不伪装成客观判分。 */
+suspend fun Repository.recordPaperSelfResult(wrongId: String, correct: Boolean, date: String, attemptKey: String) =
+    recordWrongEvent(wrongId, correct, independence = 2, source = "self", attemptKey = attemptKey, date = date,
+        note = "纸书自评，非客观判分")

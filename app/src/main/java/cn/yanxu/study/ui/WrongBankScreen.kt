@@ -1,0 +1,732 @@
+package cn.yanxu.study.ui
+
+import android.graphics.BitmapFactory
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.core.content.FileProvider
+import androidx.core.net.toUri
+import cn.yanxu.study.data.*
+import cn.yanxu.study.engine.*
+import cn.yanxu.study.guard.endExternalPicker
+import cn.yanxu.study.guard.launchExternalPicker
+import java.io.File
+import java.time.LocalDate
+import java.util.UUID
+
+/**
+ * F01 的界面闭环：拍照/选图先落本地 → 校正题干 → 可选 AI 指出问题 → 多维分类 →
+ * 筛选/随机复习（不泄答案、排除已会）→ 连续有效答对后按用户确认的规则归档。
+ */
+@Composable
+fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> Unit, close: () -> Unit) {
+    var captureOpen by rememberSaveable { mutableStateOf(false) }
+    var ruleOpen by rememberSaveable { mutableStateOf(false) }
+    var detailId by rememberSaveable { mutableStateOf<String?>(null) }
+    var reviewOpen by rememberSaveable { mutableStateOf(false) }
+    var reviewIds by remember { mutableStateOf<List<String>>(emptyList()) }
+    var statusTab by rememberSaveable { mutableIntStateOf(0) }
+    var subjectFilter by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var errorFilter by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var difficultyFilter by rememberSaveable { mutableStateOf(listOf<Int>()) }
+    var filterExpanded by rememberSaveable { mutableStateOf(false) }
+    val rule = s.wrongRule()
+    val status = when (statusTab) { 1 -> "archived"; 2 -> "disputed"; 3 -> "all"; else -> "unresolved" }
+    val filter = WrongFilter(
+        subjectIds = subjectFilter.toSet(), errorTypes = errorFilter.toSet(),
+        personalDifficulty = difficultyFilter.toSet(), status = status
+    )
+    val pool = s.wrongPool(filter, includeArchived = statusTab == 1 || statusTab == 3)
+    val allItems = s.wrong.map { s.wrongItem(it) }
+    val openCount = allItems.count { it.meta.dueForReview }
+    val archivedCount = allItems.count { it.meta.archived || it.wrong.resolved }
+    val disputedCount = allItems.count { it.meta.pausedForDispute }
+
+    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("错题本", style = MaterialTheme.typography.headlineSmall)
+                        Text("未会 $openCount · 已会 $archivedCount · 争议 $disputedCount", style = MaterialTheme.typography.bodySmall)
+                    }
+                    TextButton({ ruleOpen = true }) { Text(if (rule.active) "归档规则已启用" else "归档规则未启用") }
+                    TextButton(close) { Text("关闭") }
+                }
+                LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    item {
+                        SurfaceCard {
+                            Text(if (rule.active) "自动归档：${rule.summary}" else "自动归档未启用：连续有效答对只累计，不会自动移出随机池。")
+                            Text("题目已会只代表这道题达到你确认的条件，不代表整个知识点掌握。", style = MaterialTheme.typography.bodySmall)
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button({ captureOpen = true }) { Text("拍题/选图收进来") }
+                                OutlinedButton({
+                                    val pick = s.pickWrong(filter, 1)
+                                    if (pick.items.isEmpty()) vm.message.value = pick.message
+                                    else { reviewIds = pick.items.map { it.wrong.id }; reviewOpen = true }
+                                }, enabled = openCount > 0) { Text("随机复习 1 题") }
+                                OutlinedButton({
+                                    val pick = s.pickWrong(filter, 5)
+                                    if (pick.items.isEmpty()) vm.message.value = pick.message
+                                    else { reviewIds = pick.items.map { it.wrong.id }; reviewOpen = true }
+                                }, enabled = openCount > 0) { Text("随机 5 题") }
+                            }
+                        }
+                    }
+                    item {
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            listOf("未会", "已会", "争议", "全部").forEachIndexed { i, label ->
+                                FilterChip(statusTab == i, { statusTab = i }, label = { Text(label) })
+                            }
+                            FilterChip(filterExpanded, { filterExpanded = !filterExpanded }, label = { Text(if (filter.active) "筛选 · 已选" else "多维筛选") })
+                        }
+                    }
+                    if (filterExpanded) item {
+                        SurfaceCard {
+                            Text("同一维度多选取并集，不同维度取交集；清空即不限制。", style = MaterialTheme.typography.bodySmall)
+                            Text("科目", style = MaterialTheme.typography.labelLarge)
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                s.subjects.forEach { subject ->
+                                    FilterChip(subject.id in subjectFilter, {
+                                        subjectFilter = subjectFilter.toggle(subject.id)
+                                    }, label = { Text(subject.name) })
+                                }
+                            }
+                            Text("错因", style = MaterialTheme.typography.labelLarge)
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                WrongTags.errorTypes.forEach { type ->
+                                    FilterChip(type in errorFilter, { errorFilter = errorFilter.toggle(type) }, label = { Text(type) })
+                                }
+                            }
+                            Text("个人难度（这次做起来）", style = MaterialTheme.typography.labelLarge)
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                (1..5).forEach { value ->
+                                    FilterChip(value in difficultyFilter, { difficultyFilter = difficultyFilter.toggle(value) }, label = { Text("$value") })
+                                }
+                            }
+                            TextButton({
+                                subjectFilter = emptyList(); errorFilter = emptyList(); difficultyFilter = emptyList()
+                            }) { Text("清除筛选") }
+                            Text("当前筛选结果 ${pool.size} 题。没有结果时不跨筛选补题。", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                    if (pool.isEmpty()) item {
+                        SurfaceCard {
+                            Text("这里没有符合条件的错题", style = MaterialTheme.typography.titleMedium)
+                            Text(if (openCount == 0) "先拍一张错题或手动收进来。图片会先保存在本机，没网也能复习。" else "换一个筛选或先处理争议；不会用已会题凑数。", style = MaterialTheme.typography.bodySmall)
+                            Button({ captureOpen = true }) { Text("去收一道错题") }
+                        }
+                    }
+                    items(pool, key = { it.wrong.id }) { item ->
+                        WrongBankRow(vm, s, item, rule, onClick = { detailId = item.wrong.id }, openTask = openTask)
+                    }
+                }
+            }
+        }
+    }
+    if (captureOpen) WrongCaptureDialog(vm, s, onClose = { captureOpen = false }) { id ->
+        captureOpen = false
+        detailId = id
+    }
+    if (ruleOpen) WrongRuleDialog(vm, rule) { ruleOpen = false }
+    detailId?.let { id ->
+        s.wrong.find { it.id == id }?.let { wrong ->
+            WrongBankDetail(vm, s, wrong, openTask = openTask, close = { detailId = null })
+        }
+    }
+    if (reviewOpen && reviewIds.isNotEmpty()) {
+        ReviewRoundDialog(vm, s, reviewIds, onClose = { reviewOpen = false })
+    }
+}
+
+private fun List<String>.toggle(value: String) = if (value in this) this - value else this + value
+private fun List<Int>.toggle(value: Int) = if (value in this) this - value else this + value
+
+@Composable
+private fun WrongBankRow(
+    vm: StudyViewModel,
+    s: StudySnapshot,
+    item: WrongPoolItem,
+    rule: WrongRuleSettings,
+    onClick: () -> Unit,
+    openTask: (String) -> Unit
+) {
+    val node = item.node
+    val meta = item.meta
+    SurfaceCard(Modifier.clickable(onClick = onClick)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(node?.title ?: "未归类", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(if (meta.archived || item.wrong.resolved) "已会" else if (meta.pausedForDispute) "争议暂停" else "未会", style = MaterialTheme.typography.labelLarge)
+        }
+        Text(
+            (meta.statement.ifBlank { item.wrong.reason }).take(120).ifBlank { "（只有原图，没有文字题干）" },
+            maxLines = 2, overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            "${WrongTags.errorTypesOf(item.wrong, meta).joinToString("、").ifBlank { "未分类" }} · ${WrongTags.pair(meta.baseDifficulty, meta.personalDifficulty)}" +
+                if (meta.sourceBook.isNotBlank()) " · ${meta.sourceBook}" else "",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(item.progress?.reason ?: "", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            TextButton({ openTask(item.wrong.taskId) }) { Text("原记录") }
+            TextButton({ onClick() }) { Text("查看/复习") }
+        }
+    }
+}
+
+@Composable
+private fun RoleThumb(vm: StudyViewModel, s: StudySnapshot, imageId: String, label: String, maxHeight: Int = 140) {
+    val image = s.images.find { it.id == imageId } ?: return
+    val file = File(vm.repo.evidenceDir, image.fileName)
+    val bitmap by produceState<android.graphics.Bitmap?>(null, image.fileName) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = 4 }) }.getOrNull()
+        }
+    }
+    Column(Modifier.width(160.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(label, style = MaterialTheme.typography.labelSmall)
+        bitmap?.let { Image(it.asImageBitmap(), "错题附件", Modifier.fillMaxWidth().heightIn(max = maxHeight.dp), contentScale = ContentScale.Fit) }
+    }
+}
+
+@Composable
+private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit, onSaved: (String) -> Unit) {
+    val context = LocalContext.current
+    val candidates = remember(s.tasks) {
+        s.tasks.filter { !it.finished() && it.status != "已延期" }
+            .sortedWith(compareBy<LearningTask> { it.date }.thenBy { it.id }).take(12)
+    }
+    var taskId by rememberSaveable { mutableStateOf(candidates.firstOrNull { it.date == LocalDate.now().toString() }?.id ?: candidates.firstOrNull()?.id.orEmpty()) }
+    val task = candidates.find { it.id == taskId }
+    var statement by rememberSaveable { mutableStateOf("") }
+    var correction by rememberSaveable { mutableStateOf("") }
+    var method by rememberSaveable { mutableStateOf("") }
+    var baseDifficulty by rememberSaveable { mutableIntStateOf(0) }
+    var personalDifficulty by rememberSaveable { mutableIntStateOf(0) }
+    var errorTypes by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var roles by remember { mutableStateOf(listOf<ImageRole>()) }
+    var pendingRole by remember { mutableStateOf(ImageRoles.ORIGINAL) }
+    var photoUri by remember { mutableStateOf<String?>(null) }
+    var lastQuality by remember { mutableStateOf<PhotoQuality?>(null) }
+    var savedId by remember { mutableStateOf<String?>(null) }
+    var duplicates by remember { mutableStateOf<List<WrongQuestion>>(emptyList()) }
+    var error by remember { mutableStateOf("") }
+
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        context.endExternalPicker()
+        if (uri != null && taskId.isNotBlank()) {
+            vm.attachRole(taskId, uri, pendingRole, ImageRoles.label(pendingRole), pendingRole == ImageRoles.CORRECTION) { id, quality ->
+                roles = roles + ImageRole(id, pendingRole)
+                lastQuality = quality
+            }
+        }
+    }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+        context.endExternalPicker()
+        val text = photoUri ?: return@rememberLauncherForActivityResult
+        val uri = text.toUri()
+        if (success && taskId.isNotBlank()) {
+            vm.attachRole(taskId, uri, pendingRole, ImageRoles.label(pendingRole), pendingRole == ImageRoles.CORRECTION) { id, quality ->
+                roles = roles + ImageRole(id, pendingRole)
+                lastQuality = quality
+            }
+        } else runCatching { context.contentResolver.delete(uri, null, null) }
+        photoUri = null
+    }
+
+    fun addImage(role: String, cameraFirst: Boolean) {
+        if (taskId.isBlank()) { error = "先选一道任务，题目会自动继承它的科目和书册"; return }
+        pendingRole = role
+        if (cameraFirst) {
+            val file = File(context.cacheDir, "wrong-${UUID.randomUUID()}.jpg")
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+            photoUri = uri.toString()
+            context.launchExternalPicker { camera.launch(uri) }
+        } else {
+            context.launchExternalPicker {
+                picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = { if (savedId == null) onClose() },
+        title = { Text("收一道错题") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("先保存在本机：没网、识别失败也能稍后复习。", style = MaterialTheme.typography.bodySmall)
+                Text("来自哪项任务", style = MaterialTheme.typography.labelLarge)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    candidates.forEach { t ->
+                        FilterChip(taskId == t.id, { taskId = t.id }, label = { Text(t.title.take(14)) })
+                    }
+                }
+                task?.let {
+                    val node = s.nodes.find { n -> n.id == it.nodeId }
+                    Text("继承：${s.subjects.find { sub -> sub.id == node?.subjectId }?.name ?: ""} · ${node?.resource?.substringBefore('：') ?: ""} · ${it.title}", style = MaterialTheme.typography.bodySmall)
+                }
+                roles.groupBy { it.role }.forEach { (role, list) ->
+                    Text("${ImageRoles.label(role)}（${list.size}）", style = MaterialTheme.typography.labelLarge)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        list.forEach { RoleThumb(vm, s, it.imageId, ImageRoles.label(role)) }
+                    }
+                }
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    OutlinedButton({ addImage(ImageRoles.ORIGINAL, false) }) { Text("+ 原题图") }
+                    OutlinedButton({ addImage(ImageRoles.ORIGINAL, true) }) { Text("拍原题") }
+                    OutlinedButton({ addImage(ImageRoles.ANSWER, false) }) { Text("+ 我的作答") }
+                    OutlinedButton({ addImage(ImageRoles.CORRECTION, false) }) { Text("+ 参考答案/订正") }
+                }
+                lastQuality?.let { q ->
+                    Text("图片检查：${if (q.issues.isEmpty()) "未发现明显问题" else q.issues.joinToString("；")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    Text(PhotoQualityCheck.note, style = MaterialTheme.typography.labelSmall)
+                }
+                OutlinedTextField(
+                    statement, { statement = it; error = "" }, Modifier.fillMaxWidth(),
+                    label = { Text("题干文字（可只写关键条件，留空也能靠原图保存）") }, minLines = 3
+                )
+                Text("错因（可多选；没有过程时选“待确认”，不编造错在某一步）", style = MaterialTheme.typography.labelLarge)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    WrongTags.errorTypes.forEach { type ->
+                        FilterChip(type in errorTypes, { errorTypes = errorTypes.toggle(type) }, label = { Text(type) })
+                    }
+                }
+                Text("题目本身难度", style = MaterialTheme.typography.labelLarge)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    (0..5).forEach { value ->
+                        FilterChip(baseDifficulty == value, { baseDifficulty = value }, label = { Text(if (value == 0) "未标" else "$value") })
+                    }
+                }
+                Text("这次做起来对我的难度", style = MaterialTheme.typography.labelLarge)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    (0..5).forEach { value ->
+                        FilterChip(personalDifficulty == value, { personalDifficulty = value }, label = { Text(if (value == 0) "未标" else "$value") })
+                    }
+                }
+                Field("题型/方法（可留空）", method, { method = it })
+                OutlinedTextField(correction, { correction = it }, Modifier.fillMaxWidth(), label = { Text("参考答案或订正（可留空，稍后再补）") }, minLines = 2)
+                if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
+                duplicates.takeIf { it.isNotEmpty() }?.let { list ->
+                    Text("疑似已有记录 ${list.size} 题（相似题不会自动合并）：", color = MaterialTheme.colorScheme.primary)
+                    list.take(3).forEach { old ->
+                        Text("· ${(s.wrongMeta(old.id)?.statement ?: old.reason).take(60)}", style = MaterialTheme.typography.bodySmall)
+                    }
+                    Text("重拍不会增加答对次数，也不会继承已会状态。", style = MaterialTheme.typography.bodySmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        TextButton({ savedId?.let { onSaved(it) } }) { Text("保留为独立题并查看") }
+                        TextButton({
+                            val newId = savedId
+                            val oldId = list.first().id
+                            if (newId != null) {
+                                vm.act("已关联到旧题，但保留独立记录") { vm.repo.updateWrongMeta(newId) { it.copy(duplicateOf = oldId) } }
+                                onSaved(newId)
+                            }
+                        }) { Text("关联到这道旧题") }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton({
+                if (task == null) { error = "请选择这道题来自哪项任务"; return@TextButton }
+                if (roles.isEmpty() && statement.isBlank()) { error = "至少保留一张原题图，或写下可核对的题干"; return@TextButton }
+                vm.captureWrong(
+                    task, statement, statement, roles, baseDifficulty, personalDifficulty, errorTypes, method,
+                    correction, "任务拍照", s.nodes.find { it.id == task.nodeId }?.resource.orEmpty().substringBefore('：'), ""
+                ) { result ->
+                    savedId = result.wrongId
+                    duplicates = result.duplicates
+                    if (result.duplicates.isEmpty()) onSaved(result.wrongId)
+                }
+            }, enabled = savedId == null) { Text(if (savedId == null) "保存在本机" else "已保存") }
+        },
+        dismissButton = { TextButton({ onClose() }) { Text("取消") } }
+    )
+}
+
+@Composable
+private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, openTask: (String) -> Unit, close: () -> Unit) {
+    val meta = s.wrongMeta(wrong.id) ?: s.synthesizedWrongMeta(wrong)
+    val events = s.wrongEvents(wrong.id)
+    val progress = evaluateWrong(wrong, meta, events, s.wrongRule())
+    val ai = s.aiRequest(wrong.id)
+    var editTags by rememberSaveable { mutableStateOf(false) }
+    var showAnswer by rememberSaveable { mutableStateOf(false) }
+    var scopeOpen by rememberSaveable { mutableStateOf(false) }
+    var wantFull by rememberSaveable { mutableStateOf(false) }
+    var keyOpen by rememberSaveable { mutableStateOf(false) }
+    var disputeOpen by rememberSaveable { mutableStateOf(false) }
+    var statementEdit by rememberSaveable { mutableStateOf(meta.statement) }
+    var errorTypes by rememberSaveable { mutableStateOf(meta.errorTypes) }
+    var baseDifficulty by rememberSaveable { mutableIntStateOf(meta.baseDifficulty) }
+    var personalDifficulty by rememberSaveable { mutableIntStateOf(meta.personalDifficulty) }
+    var method by rememberSaveable { mutableStateOf(meta.method) }
+    var answerEdit by rememberSaveable { mutableStateOf(meta.aiAnswer.ifBlank { wrong.solution }) }
+    var userWork by rememberSaveable { mutableStateOf("") }
+    val images = s.images.filter { it.id in meta.tags.map { t -> t.imageId } }
+
+    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(s.nodes.find { it.id == wrong.nodeId }?.title ?: "错题", style = MaterialTheme.typography.headlineSmall)
+                        Text("${meta.sourceBook.ifBlank { "来源未记" }} · ${meta.sourceType.ifBlank { "未分类" }}", style = MaterialTheme.typography.bodySmall)
+                    }
+                    TextButton(close) { Text("关闭") }
+                }
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(meta.statement.ifBlank { wrong.reason }.ifBlank { "（只有原图）" }, style = MaterialTheme.typography.titleMedium)
+                    if (meta.originalRecognition.isNotBlank() && meta.originalRecognition != meta.statement) {
+                        DetailDisclosure("最初识别/输入（保留原样）") { Text(meta.originalRecognition) }
+                    }
+                    if (images.isNotEmpty()) {
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            images.forEach { img ->
+                                val role = meta.tags.firstOrNull { it.imageId == img.id }?.role.orEmpty()
+                                RoleThumb(vm, s, img.id, ImageRoles.label(role), 180)
+                            }
+                        }
+                    }
+                    SurfaceCard {
+                        Text(WrongTags.pair(meta.baseDifficulty, meta.personalDifficulty), style = MaterialTheme.typography.labelLarge)
+                        Text("错因：${WrongTags.errorTypesOf(wrong, meta).joinToString("、").ifBlank { "未分类" }}", style = MaterialTheme.typography.bodySmall)
+                        if (meta.method.isNotBlank()) Text("方法：${meta.method}", style = MaterialTheme.typography.bodySmall)
+                        if (meta.sourceLocator.isNotBlank()) Text("出处：${meta.sourceBook} ${meta.sourceLocator}", style = MaterialTheme.typography.bodySmall)
+                        Row {
+                            TextButton({ editTags = !editTags }) { Text(if (editTags) "收起标签" else "更正标签") }
+                            TextButton({ openTask(wrong.taskId) }) { Text("打开原记录") }
+                        }
+                    }
+                    if (editTags) SurfaceCard {
+                        OutlinedTextField(statementEdit, { statementEdit = it }, Modifier.fillMaxWidth(), label = { Text("校正题干") }, minLines = 2)
+                        Text("错因", style = MaterialTheme.typography.labelLarge)
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            WrongTags.errorTypes.forEach { type ->
+                                FilterChip(type in errorTypes, { errorTypes = errorTypes.toggle(type) }, label = { Text(type) })
+                            }
+                        }
+                        Text("题目难度 / 个人难度", style = MaterialTheme.typography.labelLarge)
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            (0..5).forEach { value -> FilterChip(baseDifficulty == value, { baseDifficulty = value }, label = { Text("题$value") }) }
+                            (0..5).forEach { value -> FilterChip(personalDifficulty == value, { personalDifficulty = value }, label = { Text("我$value") }) }
+                        }
+                        Field("题型/方法", method, { method = it })
+                        OutlinedTextField(answerEdit, { answerEdit = it }, Modifier.fillMaxWidth(), label = { Text("参考答案/订正") }, minLines = 2)
+                        TextButton({
+                            vm.act("标签已更正") {
+                                vm.repo.updateWrongMeta(wrong.id) {
+                                    it.copy(statement = statementEdit, errorTypes = errorTypes, baseDifficulty = baseDifficulty,
+                                        personalDifficulty = personalDifficulty, method = method, aiAnswer = answerEdit)
+                                }
+                            }
+                            editTags = false
+                        }) { Text("保存更正") }
+                    }
+                    SurfaceCard {
+                        Text("掌握进度", style = MaterialTheme.typography.titleMedium)
+                        Text(progress.reason)
+                        Text("连续有效 ${progress.consecutive} 次 · 涉及 ${progress.distinctDays} 个日期 · 规则${if (progress.ruleActive) "已启用" else "未启用"}", style = MaterialTheme.typography.bodySmall)
+                        if (events.isNotEmpty()) {
+                            DetailDisclosure("这次题的作答历史（${events.size}）") {
+                                events.takeLast(12).reversed().forEach { e ->
+                                    Text(
+                                        "${e.date} · ${when (e.kind) {
+                                            WrongEvent.ATTEMPT -> if (e.source == "self") "自评" else "作答"
+                                            WrongEvent.ARCHIVE -> "归档"
+                                            WrongEvent.RESTORE -> "移回未会"
+                                            WrongEvent.DISPUTE -> "争议"
+                                            else -> e.kind
+                                        }} ${if (e.correct) "答对" else "答错"}${if (e.usedHint) " · 用了提示" else ""}${if (e.guessed) " · 蒙对" else ""} · ${if (effectiveWrongEvent(e, s.wrongRule())) "有效" else "不计入"}",
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+                                }
+                            }
+                        }
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            TextButton({ vm.reviewWrong(wrong.id, true) }) { Text("这次独立答对") }
+                            TextButton({ vm.reviewWrong(wrong.id, false) }) { Text("这次答错") }
+                            TextButton({ vm.reviewWrong(wrong.id, true, usedHint = true) }) { Text("用了提示后答对") }
+                            TextButton({ vm.reviewWrong(wrong.id, true, guessed = true) }) { Text("蒙对") }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            TextButton({
+                                vm.act {
+                                    val decision = vm.repo.setWrongArchived(wrong.id, !(meta.archived || wrong.resolved))
+                                    if (decision.reason.isNotBlank()) vm.message.value = decision.reason
+                                }
+                            }) { Text(if (meta.archived || wrong.resolved) "移回未会" else "标为已会") }
+                            TextButton({ disputeOpen = true }) { Text(if (meta.pausedForDispute) "核实争议" else "标记争议") }
+                        }
+                    }
+                    SurfaceCard {
+                        Text("AI 指出的问题（先看问题，再看答案）", style = MaterialTheme.typography.titleMedium)
+                        Text(AiRequestMachine.describe(ai), style = MaterialTheme.typography.bodySmall)
+                        if (ai?.status == AiRequestState.RUNNING) {
+                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                            TextButton({ vm.cancelAi(wrong.id) }) { Text("取消这次请求") }
+                        }
+                        if (ai?.status == AiRequestState.UNKNOWN) {
+                            Text("超时或服务端结果未知：可能已经执行并计费。确认后才会允许再次发送。", color = MaterialTheme.colorScheme.error)
+                            TextButton({ vm.acknowledgeUnknownAi(wrong.id) }) { Text("我确认上次结果未知") }
+                        }
+                        if (meta.aiIssue.isNotBlank()) {
+                            Text("问题：${meta.aiIssue}")
+                            Text("依据：${meta.aiBasis}", style = MaterialTheme.typography.bodySmall)
+                            if (meta.aiNeeds.isNotEmpty()) Text("还需要确认：${meta.aiNeeds.joinToString("；")}", style = MaterialTheme.typography.bodySmall)
+                            if (meta.aiUnclear.isNotEmpty()) Text("看不清/不确定：${meta.aiUnclear.joinToString("；")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                            if (meta.aiHint.isNotBlank()) DetailDisclosure("提示") { Text(meta.aiHint) }
+                            if (meta.aiSteps.isNotBlank()) DetailDisclosure("关键步骤") { Text(meta.aiSteps) }
+                            if (meta.aiAnswer.isNotBlank()) DetailDisclosure("完整答案") { Text(meta.aiAnswer) }
+                        }
+                        OutlinedTextField(userWork, { userWork = it }, Modifier.fillMaxWidth(), label = { Text("我的思路/作答（可留空；留空时不会编造你错在哪一步）") }, minLines = 2)
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            TextButton({
+                                if (!vm.hasAiKey()) { keyOpen = true; return@TextButton }
+                                wantFull = false; scopeOpen = true
+                            }, enabled = ai?.status != AiRequestState.RUNNING) { Text("只指出问题") }
+                            TextButton({
+                                if (!vm.hasAiKey()) { keyOpen = true; return@TextButton }
+                                wantFull = true; scopeOpen = true
+                            }, enabled = ai?.status != AiRequestState.RUNNING) { Text("并展开答案") }
+                            TextButton({ keyOpen = true }) { Text("本地密钥") }
+                        }
+                        Text("AI 建议可更正，不会直接改成绩、书签、掌握状态、计划或删除记录。", style = MaterialTheme.typography.labelSmall)
+                    }
+                    if (meta.disputeHistory.isNotEmpty()) {
+                        SurfaceCard {
+                            Text("争议记录", style = MaterialTheme.typography.titleMedium)
+                            meta.disputeHistory.reversed().forEach { d ->
+                                Text("${if (d.open) "处理中" else "已核实"} · ${d.target}：${d.reason}", style = MaterialTheme.typography.bodySmall)
+                                if (d.resolution.isNotBlank()) Text("结论：${d.resolution}", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                }
+            }
+        }
+    }
+    if (scopeOpen) {
+        val imageCount = meta.roles(ImageRoles.ORIGINAL).size + meta.roles(ImageRoles.CORRECTION).size
+        AlertDialog(
+            onDismissRequest = { scopeOpen = false },
+            title = { Text("发送前确认") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("服务：DeepSeek · https://api.deepseek.com · ${AiWire.DEFAULT_MODEL}")
+                    Text(AiWire.scopeDescription(imageCount, meta.statement.length))
+                    Text("请求通过设备网络直接发出；本项目没有自建后端，也没有服务端删除/零留存的承诺。", style = MaterialTheme.typography.bodySmall)
+                    if (imageCount > 0) Text("图片会以 base64 发送；单张不超过 32MiB。", style = MaterialTheme.typography.bodySmall)
+                    Text("失败会保留本地原稿；超时后不会自动重发。", style = MaterialTheme.typography.bodySmall)
+                }
+            },
+            confirmButton = {
+                TextButton({
+                    scopeOpen = false
+                    vm.analyzeWrong(wrong.id, wantFull, userWork = userWork, statementOverride = meta.statement, correctionOverride = answerEdit, includeImages = imageCount > 0)
+                }) { Text("发送分析") }
+            },
+            dismissButton = { TextButton({ scopeOpen = false }) { Text("取消") } }
+        )
+    }
+    if (keyOpen) KeyDialog(vm) { keyOpen = false }
+    if (disputeOpen) DisputeDialog(vm, wrong, meta) { disputeOpen = false }
+}
+
+@Composable
+private fun KeyDialog(vm: StudyViewModel, close: () -> Unit) {
+    var key by rememberSaveable { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text("本机 AI 密钥") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("密钥用 Android Keystore 加密后只保存在本机，不进入学习 ZIP、源码或日志，也不会上传。换机或恢复出厂后需要重新填写。", style = MaterialTheme.typography.bodySmall)
+                Text("请自己到 DeepSeek 开放平台创建密钥；不要把它贴到聊天或提交到 Git。", style = MaterialTheme.typography.bodySmall)
+                OutlinedTextField(key, { key = it }, Modifier.fillMaxWidth(), label = { Text("API Key") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
+                Row {
+                    TextButton({ vm.saveAiKey(key); key = ""; close() }, enabled = key.trim().length >= 8) { Text("保存到本机") }
+                    if (vm.hasAiKey()) TextButton({ vm.clearAiKey(); close() }) { Text("移除") }
+                }
+            }
+        },
+        confirmButton = { TextButton(close) { Text("关闭") } }
+    )
+}
+
+@Composable
+private fun DisputeDialog(vm: StudyViewModel, wrong: WrongQuestion, meta: WrongMeta, close: () -> Unit) {
+    var target by rememberSaveable { mutableStateOf("题干") }
+    var reason by rememberSaveable { mutableStateOf("") }
+    var resolution by rememberSaveable { mutableStateOf("") }
+    val open = meta.pausedForDispute
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(if (open) "核实争议" else "标记题目争议") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("争议期间暂停随机抽取与掌握判断；不会算已会，也不会删除记录。", style = MaterialTheme.typography.bodySmall)
+                if (!open) {
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("题干", "答案", "AI分析").forEach { t -> FilterChip(target == t, { target = t }, label = { Text(t) }) }
+                    }
+                    OutlinedTextField(reason, { reason = it }, Modifier.fillMaxWidth(), label = { Text("争议点") }, minLines = 2)
+                } else {
+                    Text("当前争议：${meta.disputed?.target} · ${meta.disputed?.reason}", style = MaterialTheme.typography.bodySmall)
+                    OutlinedTextField(resolution, { resolution = it }, Modifier.fillMaxWidth(), label = { Text("核实结论（可更正）") }, minLines = 2)
+                }
+            }
+        },
+        confirmButton = {
+            TextButton({
+                if (open) { if (resolution.isNotBlank()) { vm.act("争议已核实") { vm.repo.resolveWrongDispute(wrong.id, resolution) }; close() } }
+                else if (reason.isNotBlank()) { vm.act("已标记争议并暂停抽取") { vm.repo.openWrongDispute(wrong.id, target, reason) }; close() }
+            }) { Text(if (open) "保存结论并恢复" else "标记争议") }
+        },
+        dismissButton = { TextButton(close) { Text("取消") } }
+    )
+}
+
+@Composable
+private fun WrongRuleDialog(vm: StudyViewModel, rule: WrongRuleSettings, close: () -> Unit) {
+    var enabled by rememberSaveable { mutableStateOf(rule.autoArchive) }
+    var consecutive by rememberSaveable { mutableIntStateOf(rule.consecutive) }
+    var distinctDays by rememberSaveable { mutableStateOf(rule.distinctDays) }
+    var allowSelf by rememberSaveable { mutableStateOf(rule.allowSelfReport) }
+    var resetOnHint by rememberSaveable { mutableStateOf(rule.resetOnHint) }
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text("错题自动归档规则") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("清单里的“3 次、不同日期”只是建议，不是已经批准的算法。只有你在这里确认后才启用自动归档。", style = MaterialTheme.typography.bodySmall)
+                Text("关闭时：连续有效答对只累计，题目始终留在随机池。", style = MaterialTheme.typography.bodySmall)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Switch(enabled, { enabled = it }); Text("启用自动移入已会")
+                }
+                Text("连续有效答对次数：$consecutive", style = MaterialTheme.typography.labelLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    (1..5).forEach { value -> FilterChip(consecutive == value, { consecutive = value }, label = { Text("$value") }) }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Switch(distinctDays, { distinctDays = it }); Text("要求来自不同日期")
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Switch(allowSelf, { allowSelf = it }); Text("纸书自评可计入（始终标自评来源）")
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Switch(resetOnHint, { resetOnHint = it }); Text("用了提示/看答案/蒙对会中断连续")
+                }
+                Text(
+                    "答错归零；提示、看答案、蒙对不计入有效次数；同一次提交只记一次。" +
+                        "题目已会只说明这道题达到条件，不等于整个知识点掌握。",
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        },
+        confirmButton = {
+            TextButton({
+                vm.act(if (enabled) "已按你确认的规则启用自动归档" else "已关闭自动归档") {
+                    vm.repo.saveWrongRule(WrongRuleSettings(enabled, consecutive, distinctDays, allowSelf, resetOnHint))
+                }
+                close()
+            }) { Text(if (enabled) "确认并启用" else "保存为关闭") }
+        },
+        dismissButton = { TextButton(close) { Text("取消") } }
+    )
+}
+
+@Composable
+private fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, onClose: () -> Unit) {
+    val sessionKey = remember { UUID.randomUUID().toString().take(8) }
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    var usedHint by rememberSaveable { mutableStateOf(false) }
+    var guessed by rememberSaveable { mutableStateOf(false) }
+    var recorded by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var revealAnswer by rememberSaveable { mutableStateOf(false) }
+    val id = ids.getOrNull(index)
+    val wrong = id?.let { w -> s.wrong.find { it.id == w } }
+    val meta = wrong?.let { s.wrongMeta(it.id) ?: s.synthesizedWrongMeta(it) }
+    val finished = index >= ids.size
+
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(if (finished) "这一轮结束" else "随机复习 ${index + 1} / ${ids.size}") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (finished) {
+                    Text("本轮记录了 ${recorded.size} 题。没有重复抽题，也没有用已会题补足。", style = MaterialTheme.typography.bodySmall)
+                    Text("题目已会只说明达到约定条件，不等于整个知识点掌握。", style = MaterialTheme.typography.bodySmall)
+                } else if (wrong != null && meta != null) {
+                    Text(s.nodes.find { it.id == wrong.nodeId }?.title ?: "错题", style = MaterialTheme.typography.titleMedium)
+                    Text("先自己作答。旧答案、订正和 AI 分析默认不展开。", style = MaterialTheme.typography.bodySmall)
+                    meta.roles(ImageRoles.ORIGINAL).forEach { RoleThumb(vm, s, it, ImageRoles.label(ImageRoles.ORIGINAL), 220) }
+                    val node = s.nodes.find { it.id == wrong.nodeId }
+                    Text(meta.statement.ifBlank { "（这道题只有原图，请按原图作答）" })
+                    if (meta.statement.isBlank()) Text("原图里如果已经写了答案，请先遮住再作答；这里不会替你裁图。", style = MaterialTheme.typography.labelSmall)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(usedHint, { usedHint = it }); Text("我用了提示/笔记")
+                        Checkbox(guessed, { guessed = it }); Text("有蒙的成分")
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button({
+                            vm.reviewWrong(wrong.id, true, usedHint, false, guessed, attemptKey = "round:$sessionKey:$index") {
+                                recorded = recorded + wrong.id; index++; usedHint = false; guessed = false; revealAnswer = false
+                            }
+                        }) { Text("答对了") }
+                        Button({
+                            vm.reviewWrong(wrong.id, false, usedHint, false, guessed, attemptKey = "round:$sessionKey:$index") {
+                                recorded = recorded + wrong.id; index++; usedHint = false; guessed = false; revealAnswer = false
+                            }
+                        }) { Text("答错了") }
+                    }
+                    TextButton({ vm.reviewWrong(wrong.id, true, true, true, false, source = "self", attemptKey = "paper:$sessionKey:$index") { } }) { Text("纸书自评：这题会了（不算客观答对）") }
+                    if (revealAnswer || meta.aiIssue.isNotBlank()) {
+                        DetailDisclosure("记录之后再看旧订正/AI 分析") {
+                            if (meta.aiIssue.isNotBlank()) {
+                                Text("AI 问题：${meta.aiIssue}")
+                                Text("依据：${meta.aiBasis}", style = MaterialTheme.typography.bodySmall)
+                            }
+                            if (meta.aiAnswer.isNotBlank()) Text(meta.aiAnswer) else if (wrong.solution.isNotBlank()) Text(wrong.solution)
+                        }
+                    } else TextButton({ revealAnswer = true }) { Text("查看这道题的旧订正（查看后再答不算独立）") }
+                    if (s.wrongRule().active) Text("当前规则：${s.wrongRule().summary}", style = MaterialTheme.typography.labelSmall)
+                } else {
+                    Text("这道题已不在记录里。")
+                }
+            }
+        },
+        confirmButton = {
+            if (finished) TextButton(onClose) { Text("完成") }
+            else TextButton({ if (index + 1 < ids.size) { index++; revealAnswer = false } else index = ids.size }) { Text("跳过这题") }
+        },
+        dismissButton = { TextButton(onClose) { Text("结束本轮") } }
+    )
+}

@@ -8,7 +8,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import cn.yanxu.study.YanXuApp
 import cn.yanxu.study.data.*
-import cn.yanxu.study.engine.rethrowIfCancelled
+import cn.yanxu.study.engine.*
+import java.util.UUID
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
@@ -28,6 +29,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val startupError=MutableStateFlow<String?>(null)
     val timerTask=StudyTimerService.task
     val timerSeconds=StudyTimerService.seconds
+    val timerSaveError=StudyTimerService.saveError
     val theme=application.settings.data.map { it[stringPreferencesKey("theme")] ?: "system" }.stateIn(viewModelScope,SharingStarted.Eagerly,"system")
     val reminders=application.settings.data.map { it[booleanPreferencesKey("reminders")] ?: false }.stateIn(viewModelScope,SharingStarted.Eagerly,false)
     val reminderHour=application.settings.data.map { it[intPreferencesKey("reminderHour")] ?: 19 }.stateIn(viewModelScope,SharingStarted.Eagerly,19)
@@ -151,8 +153,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun startTimer(task:LearningTask) {
         if(LocalDate.parse(task.date)>LocalDate.now() || task.finished() || task.status=="已延期"){message.value="请打开今天尚未完成的任务";return}
+        // 重复进入同一任务不重开会话、不重置已学时长；服务端也用互斥锁串行化。
+        if(timerTask.value==task.id)return
         val previous=timerTask.value
-        if(previous!=null && previous!=task.id){
+        if(previous!=null){
             val name=state.value?.tasks?.find{it.id==previous}?.title ?: "上一项"
             message.value="已保存「$name」的计时，现在开始「${task.title}」"
         }
@@ -164,4 +168,212 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         if(name!=null)message.value="已暂停「$name」的计时"
         getApplication<Application>().startService(android.content.Intent(getApplication(),StudyTimerService::class.java).setAction("stop"))
     }
+
+    // ---- F01：拍题与错题写入。先落本地，再谈联网。 ----
+    fun attachRole(taskId:String,uri:android.net.Uri,role:String,caption:String="",correction:Boolean=false,onSaved:(String,PhotoQuality?)->Unit) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                try {
+                    val result=withContext(Dispatchers.IO) {
+                        val id=repo.attach(taskId,uri,caption,correction)
+                        val snap=repo.snapshot()
+                        id to snap.record<PhotoQuality>("image-quality:$id")
+                    }
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    onSaved(result.first,result.second)
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    message.value=inputError(e);recordFault(e,"保存错题图片")
+                } finally { busy.value=false }
+            }
+        }
+    }
+
+    fun captureWrong(
+        task:LearningTask,statement:String,original:String,roles:List<ImageRole>,
+        baseDifficulty:Int,personalDifficulty:Int,errorTypes:List<String>,method:String,
+        correction:String,sourceType:String,sourceBook:String,sourceLocator:String,
+        onSaved:(WrongCaptureResult)->Unit
+    ) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                try {
+                    val result=withContext(Dispatchers.IO) {
+                        repo.addWrongFromCapture(
+                            task,statement,original,roles,baseDifficulty,personalDifficulty,errorTypes,method,
+                            sourceType=sourceType,sourceBook=sourceBook,sourceLocator=sourceLocator,correction=correction
+                        )
+                    }
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    onSaved(result)
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    message.value=inputError(e);recordFault(e,"保存错题")
+                } finally { busy.value=false }
+            }
+        }
+    }
+
+    fun reviewWrong(
+        wrongId:String,correct:Boolean,usedHint:Boolean=false,sawAnswer:Boolean=false,guessed:Boolean=false,
+        source:String="objective",attemptKey:String="",onDone:(ArchiveDecision)->Unit={}
+    ) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                try {
+                    val decision=withContext(Dispatchers.IO){repo.recordWrongEvent(wrongId,correct,usedHint,sawAnswer,guessed,independence=if(source=="self")2 else 0,source=source,attemptKey=attemptKey)}
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    if(decision.archive)message.value=decision.reason
+                    onDone(decision)
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    message.value=inputError(e);recordFault(e,"记录错题复习")
+                    onDone(ArchiveDecision(false,inputError(e)))
+                } finally { busy.value=false }
+            }
+        }
+    }
+
+    // ---- F08：课表导入。AI 只提取，规则校验与应用都在本地。 ----
+    val aiTimetableBusy=MutableStateFlow(false)
+    fun aiExtractTimetable(text:String,image:AiWireImage?,semesterStart:String,periods:List<PeriodTime>?,onDone:(AiTimetableResult)->Unit) {
+        if(aiTimetableBusy.value){message.value="上一次课表识别还在进行中";return}
+        viewModelScope.launch {
+            aiTimetableBusy.value=true
+            try {
+                val result=withContext(Dispatchers.IO){
+                    aiService.extractTimetable(AiTimetableInput(text,listOfNotNull(image),semesterStart,periods))
+                }
+                onDone(result)
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
+                onDone(AiTimetableResult.Failure(AiErrors.UNKNOWN,inputError(e)));recordFault(e,"课表识别")
+            } finally { aiTimetableBusy.value=false }
+        }
+    }
+    fun applyTimetable(imported:List<ParsedCourse>,semesterStart:String,fingerprint:String,onDone:(String?)->Unit) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                val error=try {
+                    withContext(Dispatchers.IO){repo.applyTimetableImport(imported,semesterStart,fingerprint)}
+                    null
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    recordFault(e,"应用课表");inputError(e)
+                } finally { busy.value=false }
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                onDone(error)
+            }
+        }
+    }
+    fun undoTimetable(onDone:(String?)->Unit) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                val error=try {
+                    val text=withContext(Dispatchers.IO){repo.undoTimetableImport()}
+                    message.value=text; null
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    recordFault(e,"撤回课表");inputError(e)
+                } finally { busy.value=false }
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                onDone(error)
+            }
+        }
+    }
+
+    // ---- F01：AI 分析。密钥只在本地加密保存，不进入学习备份或日志。 ----
+    val aiBusy=MutableStateFlow<Set<String>>(emptySet())
+    private val aiKeys=AiKeyStore(application)
+    private val aiJobs=mutableMapOf<String,Job>()
+    private val aiService by lazy { DeepSeekService(keyProvider={aiKeys.get()}) }
+
+    fun hasAiKey()=aiKeys.hasKey()
+    fun saveAiKey(key:String){act("密钥已保存在本机加密存储；不会进入学习备份"){require(aiKeys.save(key)){"无法写入本机安全存储，密钥未保存"}}}
+    fun clearAiKey(){act("已移除本机保存的密钥"){aiKeys.clear()}}
+
+    /** 用户主动发起才上传：先把范围说清楚，再调用；进行中/未知结果不重复发送。 */
+    fun analyzeWrong(
+        wrongId:String,
+        wantFullAnswer:Boolean,
+        userWork:String="",
+        statementOverride:String?=null,
+        correctionOverride:String?=null,
+        includeImages:Boolean=true
+    ) {
+        if(aiBusy.value.contains(wrongId)){message.value="这次分析还在进行中，不会重复发送";return}
+        aiJobs[wrongId]?.cancel()
+        aiJobs[wrongId]=viewModelScope.launch {
+            val begin=runCatching {
+                withContext(Dispatchers.IO){
+                    val s=repo.snapshot()
+                    val wrong=s.wrong.firstOrNull{it.id==wrongId} ?: error("这道错题已不在记录里")
+                    val meta=s.wrongMeta(wrongId) ?: s.synthesizedWrongMeta(wrong)
+                    val stmt=statementOverride ?: meta.statement
+                    val roles=meta.roles(ImageRoles.ORIGINAL)+meta.roles(ImageRoles.CORRECTION)
+                    val fp=statementFingerprint(stmt,roles,meta.aiRevision)
+                    val previous=s.aiRequest(wrongId)
+                    val state=AiRequestMachine.begin(previous,wrongId,UUID.randomUUID().toString(),fp,meta.aiRevision,System.currentTimeMillis())
+                        ?: error(if(previous?.status==AiRequestState.UNKNOWN)"上次请求结果未知，服务端可能已执行。请先确认状态再决定是否重发。" else "这次分析还在进行中，不会重复发送")
+                    repo.saveAiState(state)
+                    Triple(state,meta,s)
+                }
+            }.getOrElse{e->message.value=inputError(e);return@launch}
+            val (request,meta,snap)=begin
+            aiBusy.value=aiBusy.value+wrongId
+            try {
+                val images=if(includeImages)withContext(Dispatchers.IO){repo.aiImagesForWrong(meta)}else emptyList()
+                val node=snap.nodes.find{it.id==meta.nodeId}
+                val subject=snap.subjects.find{it.id==node?.subjectId}?.name ?: node?.subjectId.orEmpty()
+                val input=AiWrongInput(
+                    subject=subject, chapter=node?.chapter.orEmpty(), nodeTitle=node?.title.orEmpty(),
+                    statement=statementOverride ?: meta.statement,
+                    correction=correctionOverride ?: "",
+                    userWork=userWork, images=images, wantFullAnswer=wantFullAnswer
+                )
+                val result=withContext(Dispatchers.IO){aiService.analyze(input)}
+                withContext(Dispatchers.IO){
+                    val current=repo.snapshot()
+                    val currentMeta=current.wrongMeta(wrongId)
+                    val currentFp=currentMeta?.let{statementFingerprint(it.statement,it.roles(ImageRoles.ORIGINAL)+it.roles(ImageRoles.CORRECTION),it.aiRevision)}
+                    when {
+                        currentMeta==null -> repo.saveAiState(request.copy(status=AiRequestState.CANCELLED,errorMessage="这道错题已不在记录里，响应未保存"))
+                        currentFp!=request.fingerprint -> repo.saveAiState(request.copy(status=AiRequestState.CANCELLED,errorMessage="题干或图片在这次请求期间改过，旧响应未覆盖新内容"))
+                        result is AiServiceResult.Success -> {
+                            val applied=repo.applyAiAnalysis(wrongId,request,result.analysis)
+                            repo.saveAiState(
+                                if(applied)AiRequestMachine.success(request,result.inputTokens,result.outputTokens,result.model,System.currentTimeMillis())
+                                else request.copy(status=AiRequestState.CANCELLED,errorMessage="题目版本已变化，旧响应未保存")
+                            )
+                        }
+                        result is AiServiceResult.Failure -> repo.saveAiState(AiRequestMachine.failure(request,result.kind,result.message,System.currentTimeMillis()))
+                    }
+                }
+            } catch(e: CancellationException) {
+                withContext(Dispatchers.IO){runCatching{repo.saveAiState(request.copy(status=AiRequestState.CANCELLED,errorMessage=AiErrors.message(AiErrors.CANCELLED),finishedAt=System.currentTimeMillis()))}}
+                throw e
+            } catch(e: Exception) {
+                withContext(Dispatchers.IO){runCatching{repo.saveAiState(AiRequestMachine.failure(request,AiErrors.UNKNOWN,inputError(e),System.currentTimeMillis()))}}
+                recordFault(e,"AI分析")
+            } finally {
+                aiBusy.value=aiBusy.value-wrongId
+                aiJobs.remove(wrongId)
+                runCatching{state.value=withContext(Dispatchers.IO){repo.snapshot()}}
+            }
+        }
+    }
+
+    fun cancelAi(wrongId:String){aiJobs[wrongId]?.cancel();message.value="已取消这次分析；本地原稿仍在"}
+
+    /** 用户确认“结果未知”的请求不再重发，才允许下一次主动请求。 */
+    fun acknowledgeUnknownAi(wrongId:String){act {
+        val s=repo.snapshot();val state=s.aiRequest(wrongId) ?: return@act
+        require(state.status==AiRequestState.UNKNOWN){"当前不是未知结果状态"}
+        repo.saveAiState(state.copy(status=AiRequestState.FAILED,errorMessage="用户已确认上次结果未知，之后可手动重发"))
+    }}
 }

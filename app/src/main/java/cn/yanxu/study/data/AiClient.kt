@@ -1,0 +1,242 @@
+package cn.yanxu.study.data
+
+import android.content.Context
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import android.util.Base64
+import cn.yanxu.study.engine.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.UnknownHostException
+import java.net.SocketTimeoutException
+import java.security.KeyStore
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+data class AiHttpResponse(val code: Int, val body: String)
+
+/** 可替换的传输层，便于在没有真实密钥时用假服务验证全部错误路径。 */
+interface AiTransport {
+    suspend fun post(url: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): AiHttpResponse
+}
+
+class UrlConnectionTransport : AiTransport {
+    override suspend fun post(url: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): AiHttpResponse =
+        withContext(Dispatchers.IO) {
+            val connection = (URL(url).openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                connectTimeout = timeoutMs
+                readTimeout = timeoutMs
+                doOutput = true
+                setRequestProperty("Content-Type", "application/json")
+                headers.forEach { (k, v) -> setRequestProperty(k, v) }
+            }
+            try {
+                connection.outputStream.use { it.write(body) }
+                val code = connection.responseCode
+                val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+                val text = stream?.bufferedReader()?.use { reader ->
+                    val builder = StringBuilder()
+                    val buffer = CharArray(4096)
+                    var total = 0
+                    while (true) {
+                        val read = reader.read(buffer)
+                        if (read <= 0) break
+                        total += read
+                        if (total > 2 * 1024 * 1024) break
+                        builder.append(buffer, 0, read)
+                    }
+                    builder.toString()
+                }.orEmpty()
+                AiHttpResponse(code, text)
+            } finally {
+                connection.disconnect()
+            }
+        }
+}
+
+data class AiWrongInput(
+    val subject: String,
+    val chapter: String,
+    val nodeTitle: String,
+    val statement: String,
+    val correction: String,
+    val userWork: String,
+    val images: List<AiWireImage>,
+    val wantFullAnswer: Boolean
+)
+
+sealed class AiServiceResult {
+    data class Success(
+        val analysis: AiWrongAnalysis,
+        val content: String,
+        val inputTokens: Long,
+        val outputTokens: Long,
+        val model: String
+    ) : AiServiceResult()
+
+    data class Failure(
+        val kind: String,
+        val message: String,
+        val retryable: Boolean = false,
+        val maybeCharged: Boolean = false
+    ) : AiServiceResult()
+}
+
+/**
+ * DeepSeek 文本/图像分析客户端。密钥只在调用瞬间从本地加密存储读出，不进入请求日志、
+ * 学习 ZIP 或源码；没有配置时返回明确的未配置状态，不伪造“已调用成功”。
+ */
+class DeepSeekService(
+    private val transport: AiTransport = UrlConnectionTransport(),
+    private val keyProvider: () -> String?,
+    private val model: String = AiWire.DEFAULT_MODEL,
+    private val baseUrl: String = "https://api.deepseek.com",
+    private val timeoutMs: Int = 90_000
+) {
+    private sealed class Raw {
+        data class Ok(val content: String, val inputTokens: Long, val outputTokens: Long, val model: String) : Raw()
+        data class Fail(val kind: String, val message: String, val retryable: Boolean = false, val maybeCharged: Boolean = false) : Raw()
+    }
+
+    private suspend fun chat(system: String, userText: String, images: List<AiWireImage>, maxTokens: Int = 2048): Raw {
+        val key = keyProvider()?.trim().orEmpty()
+        if (key.isBlank()) return Raw.Fail(AiErrors.AUTH, "还没有配置 DeepSeek API 密钥。可以先用离线保存和手动复习。")
+        val body = runCatching { AiWire.requestBody(model, userText, images, maxTokens, system) }
+            .getOrElse { return Raw.Fail(AiErrors.BAD_REQUEST, it.message ?: "无法组装请求") }
+        val response = try {
+            transport.post("${baseUrl.trimEnd('/')}/chat/completions", mapOf("Authorization" to "Bearer $key"), body.toByteArray(), timeoutMs)
+        } catch (e: SocketTimeoutException) {
+            return Raw.Fail(AiErrors.TIMEOUT, AiErrors.message(AiErrors.TIMEOUT), maybeCharged = true)
+        } catch (e: UnknownHostException) {
+            return Raw.Fail(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK), retryable = true)
+        } catch (e: java.io.IOException) {
+            return Raw.Fail(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK), retryable = true)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return Raw.Fail(AiErrors.UNKNOWN, AiErrors.message(AiErrors.UNKNOWN), maybeCharged = true)
+        }
+        if (response.code !in 200..299) {
+            val kind = AiErrors.fromHttp(response.code)
+            return Raw.Fail(
+                kind, AiErrors.message(kind) + (if (response.body.isNotBlank()) "（服务端 ${response.code}）" else ""),
+                retryable = kind == AiErrors.RATE || kind == AiErrors.SERVER
+            )
+        }
+        return when (val parsed = AiWire.parse(response.body)) {
+            is AiWireReply.Fail -> Raw.Fail(parsed.kind, AiErrors.message(parsed.kind))
+            is AiWireReply.Ok -> Raw.Ok(parsed.content, parsed.inputTokens, parsed.outputTokens, parsed.model.ifBlank { model })
+        }
+    }
+
+    suspend fun analyze(input: AiWrongInput): AiServiceResult {
+        val userText = AiPrompts.wrongAnalysis(
+            input.subject, input.chapter, input.nodeTitle, input.statement,
+            input.correction, input.userWork, input.wantFullAnswer
+        )
+        return when (val raw = chat(AiPrompts.SYSTEM, userText, input.images)) {
+            is Raw.Fail -> AiServiceResult.Failure(raw.kind, raw.message, raw.retryable, raw.maybeCharged)
+            is Raw.Ok -> when (val analysis = AiAnalysisParser.parse(raw.content)) {
+                is AiParse.Bad -> AiServiceResult.Failure(AiErrors.PARSE, analysis.reason)
+                is AiParse.Ok -> AiServiceResult.Success(analysis.analysis, raw.content, raw.inputTokens, raw.outputTokens, raw.model)
+            }
+        }
+    }
+
+    /** F08：只提取，不排程；结果仍要经过本地 validateTimetable 才能应用。 */
+    suspend fun extractTimetable(input: AiTimetableInput): AiTimetableResult {
+        val semester = runCatching { java.time.LocalDate.parse(input.semesterStart) }.getOrNull()
+            ?: return AiTimetableResult.Failure(AiErrors.BAD_REQUEST, "请先填写学期第1周周一（YYYY-MM-DD）")
+        val userText = AiTimetablePrompt.user(input.text, input.semesterStart, input.periods)
+        return when (val raw = chat(AiTimetablePrompt.SYSTEM, userText, input.images, 3000)) {
+            is Raw.Fail -> AiTimetableResult.Failure(raw.kind, raw.message)
+            is Raw.Ok -> AiTimetableResult.Success(AiTimetablePrompt.parse(raw.content, semester), raw.inputTokens, raw.outputTokens)
+        }
+    }
+}
+
+data class AiTimetableInput(
+    val text: String,
+    val images: List<AiWireImage> = emptyList(),
+    val semesterStart: String,
+    val periods: List<PeriodTime>? = null
+)
+
+sealed class AiTimetableResult {
+    data class Success(val parse: TimetableParse, val inputTokens: Long, val outputTokens: Long) : AiTimetableResult()
+    data class Failure(val kind: String, val message: String) : AiTimetableResult()
+}
+
+/**
+ * 密钥只在设备本地保存，使用 Android Keystore 的 AES/GCM 加密；密文不进入普通学习备份 ZIP。
+ * Keystore 不可用时不退化成明文落盘：调用方会看到“未配置”，用户可重新输入。
+ * 换机/恢复出厂后需要重新填写密钥；这与普通学习数据恢复是两件事。
+ */
+class AiKeyStore(context: Context) {
+    private val prefs = context.getSharedPreferences("ai-local-secrets", Context.MODE_PRIVATE)
+    private val alias = "yanxu-ai-key-v1"
+
+    fun hasKey(): Boolean = get() != null
+
+    fun get(): String? {
+        val payload = prefs.getString("payload", null) ?: return null
+        return runCatching {
+            val parts = payload.split(':')
+            require(parts.size == 2)
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, Base64.decode(parts[0], Base64.NO_WRAP)))
+            String(cipher.doFinal(Base64.decode(parts[1], Base64.NO_WRAP)), Charsets.UTF_8)
+        }.getOrNull()
+    }
+
+    fun save(key: String): Boolean {
+        val clean = key.trim()
+        require(clean.length in 8..400) { "密钥长度异常" }
+        return runCatching {
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.ENCRYPT_MODE, key())
+            val encrypted = cipher.doFinal(clean.toByteArray(Charsets.UTF_8))
+            prefs.edit().putString(
+                "payload",
+                Base64.encodeToString(cipher.iv, Base64.NO_WRAP) + ":" + Base64.encodeToString(encrypted, Base64.NO_WRAP)
+            ).commit()
+        }.getOrDefault(false)
+    }
+
+    fun clear() {
+        prefs.edit().remove("payload").commit()
+    }
+
+    private fun key(): SecretKey {
+        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        (store.getEntry(alias, null) as? KeyStore.SecretKeyEntry)?.secretKey?.let { return it }
+        val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+        generator.init(
+            KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setKeySize(256)
+                .build()
+        )
+        return generator.generateKey()
+    }
+}
+
+/** 读取本题已保存的角色图用于主动发起的分析；只读原题/订正，不发送答案图。 */
+suspend fun Repository.aiImagesForWrong(meta: WrongMeta, max: Int = 3): List<AiWireImage> {
+    val ids = meta.roles(ImageRoles.ORIGINAL) + meta.roles(ImageRoles.CORRECTION)
+    return ids.distinct().take(max).mapNotNull { imageId ->
+        val image = runCatching { snapshotImages() }.getOrNull()?.find { it.id == imageId } ?: return@mapNotNull null
+        val file = File(evidenceDir, image.fileName)
+        if (!file.isFile || file.length() > AiWire.MAX_IMAGE_BYTES) return@mapNotNull null
+        AiWireImage(image.mime, file.readBytes())
+    }
+}
+
+private suspend fun Repository.snapshotImages(): List<EvidenceImage> = dao.images()

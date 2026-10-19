@@ -10,6 +10,7 @@ import cn.yanxu.study.engine.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.security.MessageDigest
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
@@ -403,10 +404,11 @@ class Repository(val context: Context, val db: StudyDatabase) {
         dao.putSessions(old.map{it.copy(seconds=0)}+LearningSession(id,taskId,day.toString(),seconds,System.currentTimeMillis()))
     }
 
-    suspend fun attach(taskId: String, uri: Uri, caption: String, correction: Boolean, asCode: Boolean = false) = withContext(Dispatchers.IO) {
+    suspend fun attach(taskId: String, uri: Uri, caption: String, correction: Boolean, asCode: Boolean = false): String = withContext(Dispatchers.IO) {
         val id=UUID.randomUUID().toString()
         val name="$id.${if(asCode)"txt" else "jpg"}"
         val output=File(evidenceDir,name)
+        var quality: PhotoQuality? = null
         try {
             if(asCode) {
                 context.contentResolver.openInputStream(uri)!!.use { input ->
@@ -434,14 +436,19 @@ class Repository(val context: Context, val db: StudyDatabase) {
                 }
                 val rotated=Bitmap.createBitmap(bitmap,0,0,bitmap.width,bitmap.height,matrix,true)
                 output.outputStream().use { rotated.compress(Bitmap.CompressFormat.JPEG,85,it) }
+                quality=runCatching{analyzePhoto(rotated)}.getOrNull()
                 if(rotated!==bitmap) rotated.recycle(); bitmap.recycle()
             }
+            val sha=runCatching{MessageDigest.getInstance("SHA-256").digest(output.readBytes()).joinToString(""){"%02x".format(it)}}.getOrNull()
             db.withTransaction {
                 val task=dao.tasks().first { it.id==taskId }
                 dao.putImages(listOf(EvidenceImage(id,taskId,name,System.currentTimeMillis(),caption,correction,mime=if(asCode)"text/plain" else "image/jpeg")))
+                if(sha!=null)putRecord("image-sha:$id",sha)
+                if(quality!=null)putRecord("image-quality:$id",quality)
                 if(task.status !in listOf("已完成","等待复习","需要巩固","已延期")) dao.putTasks(listOf(task.copy(status="已提交证据")))
             }
         } catch(e: Exception) { output.delete(); throw e }
+        id
     }
 
     suspend fun removeImage(image: EvidenceImage) = withContext(Dispatchers.IO) {

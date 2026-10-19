@@ -37,7 +37,7 @@ class StudyTimerService:Service() {
             ticker?.cancelAndJoin()
             flush(true)
             if(intent?.action=="stop") {
-                prefs.edit().clear().commit();task.value=null;seconds.value=0;stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return@withLock
+                prefs.edit().clear().commit();saveError.value=false;task.value=null;seconds.value=0;stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return@withLock
             }
             val requested=intent?.getStringExtra("task")
             if(requested!=null && requested!=prefs.getString("task",null)) {
@@ -70,7 +70,7 @@ class StudyTimerService:Service() {
         val decision=cn.yanxu.study.engine.timerResume(prefs.getInt("boot",-2),boot(),anchor,prefs.getLong("lastBeat",0),nowElapsed,recovering=recovering)
         recovering=false
         if(decision=="discard-reboot"){
-            prefs.edit().clear().commit();task.value=null;seconds.value=0
+            prefs.edit().clear().commit();saveError.value=false;task.value=null;seconds.value=0
             stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return
         }
         if(decision=="discard-gap"){
@@ -94,15 +94,20 @@ class StudyTimerService:Service() {
             }
         } catch(e: Exception) {
             if(e is kotlinx.coroutines.CancellationException) throw e
-            prefs.edit().clear().commit();task.value=null;seconds.value=0
-            stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return
+            // 保存失败不清空会话：保留本机会话记录，下一次 tick 继续重试，避免静默丢失已学时长。
+            saveError.value=true
+            prefs.edit().putLong("lastBeat",nowElapsed).putLong("saveFailedAt",System.currentTimeMillis()).commit()
+            return
         }
-        prefs.edit().putLong("lastBeat",nowElapsed).putLong("savedSlice",duration).commit()
+        saveError.value=false
+        prefs.edit().putLong("lastBeat",nowElapsed).putLong("savedSlice",duration).remove("saveFailedAt").commit()
         if(duration==86400L || ended){prefs.edit().clear().commit();task.value=null;seconds.value=0;stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()}
     }
     override fun onDestroy(){scope.cancel();super.onDestroy()}
     companion object {
         val task=MutableStateFlow<String?>(null)
         val seconds=MutableStateFlow(0L)
+        /** 最近一次落盘失败；会话仍保留在本机，恢复后自动重试。 */
+        val saveError=MutableStateFlow(false)
     }
 }
