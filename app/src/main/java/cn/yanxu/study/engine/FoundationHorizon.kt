@@ -359,7 +359,7 @@ object FoundationHorizon {
                     if (scheduledTasks.any { it.date == day.toString() && it.nodeId == node.id && it.kind == "基础" && it.status != "已延期" }) continue
                     val hold = if (placeRoundToday && needRound.isNotEmpty()) protectedMinutes else vocabHold
                     if (left - hold < BlockPolicy.MIN_ANY) continue
-                    val target = min(BlockPolicy.target(subject, "基础"), left - hold)
+                    val target = examAdjustedMinutes(min(BlockPolicy.target(subject, "基础"), left - hold), source.examFactor(day))
                     val chosen = chooseSlot(live(), day, target, anchorOf(subject), earliestMinute(unit, day, from, notBeforeMinute, holds, slots, foundation, nodeById)) ?: continue
                     if (!BlockPolicy.fitsWholeBlock(target, chosen.second, unit.stepCount > 1)) continue
                     val minutes = min(target, chosen.second).coerceAtMost(left - hold)
