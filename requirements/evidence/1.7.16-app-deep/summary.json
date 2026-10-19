@@ -1,0 +1,40 @@
+{
+  "target": "release 1.7.16/code25",
+  "sha256": "f68c1e5e6024175b09d8bda10c71fce6048449e3cc7292f4fd17202617346eb6",
+  "bytes": 17763416,
+  "sourceCommit": "6ae0ac1214dd145731c95449a8d3626c857c48a7",
+  "previousReleaseSha256": "4b4e1e526383bb7a3d4ddb9ad93c0d875838eba844a78b17b0d4535f900591fa",
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+  "questionAssetsChanged": false,
+  "quizIntake": "paused by user request",
+  "unit": {
+    "AppReliability1716Test": 1,
+    "AppReliability1715Test": 1,
+    "AppReliability1714Test": 6,
+    "Evidence1713RulesTest": 19,
+    "SessionClockTest": 6,
+    "fullSuite": false,
+    "failed": 0
+  },
+  "device": {
+    "buttonWalk": "Horizon178DeviceTest on the installed release. Visible short title, partial step, foundation replan. 1 test, 0 failed, 8.863s.",
+    "protocol": "AppReliability1715DeviceTest on the same release. 5 tests, 0 failed.",
+    "hardware": "yanxu-verify1711 API33 emulator-5558",
+    "launchPid": 6687,
+    "fatalInSlice": false,
+    "emulator5556": "still 1.7.13, lastUpdateTime unchanged",
+    "screenshots": ["home-short-title.png", "after-partial-step.png"]
+  },
+  "groups": {
+    "A01": "partial step completed from the visible card on the release; cancellation no longer writes a schedule retry; undo and applied-paper button paths not walked",
+    "A02": "not exercised on device",
+    "A03": "1.7.15 protocol re-run on this release; OEM picker not used",
+    "A04": "cancellation is not reported as a draft failure; no recreation walk",
+    "A05": "one foundation replan after the partial step; drag, rest and recovery not walked",
+    "A06": "quiz intake paused",
+    "A07": "not walked",
+    "A08": "not measured",
+    "A09": "two light portrait screenshots of this path only",
+    "A10": "release overlay and cold start only"
+  }
+}

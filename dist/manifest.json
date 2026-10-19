@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.7.15",
-  "versionCode": 24,
-  "builtAt": "2026-10-19T14:39:43+08:00",
+  "version": "1.7.16",
+  "versionCode": 25,
+  "builtAt": "2026-10-19T15:04:34+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 17763409,
-  "sha256": "4b4e1e526383bb7a3d4ddb9ad93c0d875838eba844a78b17b0d4535f900591fa",
+  "bytes": 17763416,
+  "sha256": "f68c1e5e6024175b09d8bda10c71fce6048449e3cc7292f4fd17202617346eb6",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "AppReliability1715Test 1, AppReliability1714Test 6, Evidence1713RulesTest 19, SessionClockTest re-run. Full JVM suite not run.",
+    "unit": "AppReliability1716Test 1, AppReliability1715Test 1, AppReliability1714Test 6, Evidence1713RulesTest 19, SessionClockTest 6. Full JVM suite not run.",
     "unitFailed": 0,
-    "android": 5,
+    "android": 6,
     "androidFailed": 0,
     "androidSkipped": 0,
-    "androidNote": "AppReliability1715DeviceTest ran after this release was installed on yanxu-verify1711 / emulator-5558. Separate Room databases and FileProvider URIs. Not a system picker walk and not the 74-goal acceptance.",
+    "androidNote": "On the installed 1.7.16 release at yanxu-verify1711 / emulator-5558: Horizon178DeviceTest clicked the visible short title, saved a partial step, then updated the foundation plan. AppReliability1715DeviceTest then passed 5 protocol tests. Not an OEM picker walk and not the 74-goal acceptance.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-verify1711 API33 / emulator-5558. Release install -r without wipe. Pulled base.apk hash matched. MainActivity started, pid 4555, no FATAL in that log slice. Five protocol tests then passed on this installed release. No button walk, no screenshot acceptance, emulator-5556 was not modified.",
+  "emulator": "yanxu-verify1711 API33 / emulator-5558. Release install -r without wipe. MainActivity pid 6687, no FATAL in that error slice. Button walk and five protocol tests then passed on this installed release. emulator-5556 stayed on 1.7.13 and was not modified.",
   "offline": true,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "96af9342bbf72d60d6ec752d77e77b2f7c984d9b24cc22eaf47f1f457e0339eb",
+  "previousReleaseSha256": "4b4e1e526383bb7a3d4ddb9ad93c0d875838eba844a78b17b0d4535f900591fa",
   "questionAssetsChanged": false,
-  "notes": "1.7.15 / code 24. Held exports can be retrieved from the backup screen. Progress export no longer truncates an occupied target. A second schedule retry does not change tasks. Completing an already finished task does not record another attempt. Quiz manuscript intake remains paused. No physical phone, OEM SAF, sleep/kill timer, Android 16, TalkBack, upgrade rehearsal or package_validation.py.",
-  "sourceCommit": "8195345f1057fac6726e110f36db8c84967d84de"
+  "notes": "1.7.16 / code 25. A cancelled schedule after a successful completion does not leave a retry marker. Draft and motivation cancellation is not shown as a save failure. Quiz manuscript intake remains paused. No physical phone, OEM SAF, sleep/kill timer, Android 16, TalkBack, old-APK upgrade rehearsal or package_validation.py.",
+  "sourceCommit": "6ae0ac1214dd145731c95449a8d3626c857c48a7"
 }
