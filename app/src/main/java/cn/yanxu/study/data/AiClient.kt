@@ -159,6 +159,14 @@ class DeepSeekService(
             is Raw.Ok -> AiTimetableResult.Success(AiTimetablePrompt.parse(raw.content, semester), raw.inputTokens, raw.outputTokens)
         }
     }
+    /** C50：单页照片 OCR。必须由用户明确发起，结果可校正后保存。 */
+    suspend fun ocrPage(image: AiWireImage): AiOcrResult {
+        return when (val raw = chat(AiOcrPrompt.SYSTEM, AiOcrPrompt.user(), listOf(image), 3000)) {
+            is Raw.Fail -> AiOcrResult.Failure(raw.message)
+            is Raw.Ok -> AiOcrPrompt.parse(raw.content)
+        }
+    }
+
     /** C21：只提取分题草稿，不保存；结果必须由用户预览校正。 */
     suspend fun extractSplitQuestions(images: List<AiWireImage>, subject: String, book: String): AiSplitResult {
         if (images.isEmpty()) return AiSplitResult.Failure("先拍照或选一张题目图片")

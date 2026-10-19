@@ -250,6 +250,21 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    val aiOcrBusy=MutableStateFlow(false)
+    fun ocrPage(bytes:ByteArray,onDone:(AiOcrResult)->Unit) {
+        if(aiOcrBusy.value){message.value="上一次识别还在进行中";return}
+        viewModelScope.launch {
+            aiOcrBusy.value=true
+            try {
+                val result=withContext(Dispatchers.IO){aiService.ocrPage(AiWireImage("image/jpeg",bytes))}
+                onDone(result)
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
+                onDone(AiOcrResult.Failure(inputError(e)));recordFault(e,"资料OCR")
+            } finally { aiOcrBusy.value=false }
+        }
+    }
+
     fun saveTextMaterial(name:String,text:String,taskId:String,book:String,onDone:()->Unit) {
         viewModelScope.launch {
             try {
