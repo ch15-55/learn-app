@@ -35,6 +35,9 @@ import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.*
 import cn.yanxu.study.guard.endExternalPicker
 import cn.yanxu.study.guard.launchExternalPicker
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.LocalDate
 import java.util.UUID
@@ -509,6 +512,9 @@ private fun SplitCaptureDialog(
     var sharedMaterial by rememberSaveable { mutableStateOf("") }
     var selected by remember(roles) { mutableStateOf(List(6) { roles.map { it.imageId }.toSet() }) }
     var error by remember { mutableStateOf("") }
+    var aiBusy by remember { mutableStateOf(false) }
+    var aiNote by remember { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
     val imageId = roles.firstOrNull { it.role == ImageRoles.ORIGINAL }?.imageId
     val book = s.nodes.find { it.id == task.nodeId }?.resource.orEmpty().substringBefore('：')
     AlertDialog(
@@ -518,6 +524,38 @@ private fun SplitCaptureDialog(
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("共用：${task.title} · $book。每题单独保存；可给每题勾选不同的图（跨页/同题多图），组内用同一批注材料。", style = MaterialTheme.typography.bodySmall)
                 Field("这组题共用的材料/跨页说明（可留空）", sharedMaterial, { sharedMaterial = it }, single = false)
+                Button({
+                    aiBusy = true; aiNote = ""
+                    scope.launch {
+                        val images = withContext(Dispatchers.IO) {
+                            roles.distinctBy { it.imageId }.mapNotNull { role ->
+                                val image = s.images.find { it.id == role.imageId } ?: return@mapNotNull null
+                                val file = File(vm.repo.evidenceDir, image.fileName)
+                                if (!file.isFile) return@mapNotNull null
+                                AiWireImage(image.mime.ifBlank { "image/jpeg" }, file.readBytes())
+                            }
+                        }
+                        if (images.isEmpty()) {
+                            aiBusy = false; aiNote = "没有可发送的本地图片"
+                            return@launch
+                        }
+                        vm.aiSplitQuestions(images, s.nodes.find { it.id == task.nodeId }?.subjectId.orEmpty(), book) { result ->
+                            aiBusy = false
+                            when (result) {
+                                is AiSplitResult.Success -> {
+                                    val qs = result.questions.take(6)
+                                    count = qs.size.coerceAtLeast(2)
+                                    statements = List(6) { qs.getOrNull(it)?.statement.orEmpty() }
+                                    cropOn = List(6) { i -> qs.getOrNull(i)?.crop?.isNotBlank() == true }
+                                    rects = List(6) { i -> qs.getOrNull(i)?.crop?.let { CropRect.parse(it) } ?: CropRect(0.05f, 0.05f, 0.95f, 0.95f) }
+                                    aiNote = "AI 提取 ${qs.size} 题草稿；请逐题核对题干、边界与图，准确率不作承诺"
+                                }
+                                is AiSplitResult.Failure -> aiNote = result.message
+                            }
+                        }
+                    }
+                }, enabled = !aiBusy) { Text(if (aiBusy) "识别中…" else "AI 识别多题（需配置 Key）") }
+                if (aiNote.isNotBlank()) Text(aiNote, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     (2..6).forEach { n -> FilterChip(count == n, { count = n }, label = { Text("$n 题") }) }
                 }

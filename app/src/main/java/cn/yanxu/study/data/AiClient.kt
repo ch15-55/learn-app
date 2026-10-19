@@ -159,6 +159,16 @@ class DeepSeekService(
             is Raw.Ok -> AiTimetableResult.Success(AiTimetablePrompt.parse(raw.content, semester), raw.inputTokens, raw.outputTokens)
         }
     }
+    /** C21：只提取分题草稿，不保存；结果必须由用户预览校正。 */
+    suspend fun extractSplitQuestions(images: List<AiWireImage>, subject: String, book: String): AiSplitResult {
+        if (images.isEmpty()) return AiSplitResult.Failure("先拍照或选一张题目图片")
+        val userText = AiSplitPrompt.user(subject, book)
+        return when (val raw = chat(AiSplitPrompt.SYSTEM, userText, images, 2000)) {
+            is Raw.Fail -> AiSplitResult.Failure(raw.message)
+            is Raw.Ok -> AiSplitPrompt.parse(raw.content)
+        }
+    }
+
     /** C34：只提取目录，不写页码、不推断；结果仍由用户校正后保存。 */
     suspend fun extractToc(input: AiTocInput): AiTocResult {
         if (input.images.isEmpty()) return AiTocResult.Failure("先拍或选一张目录/封面照片")

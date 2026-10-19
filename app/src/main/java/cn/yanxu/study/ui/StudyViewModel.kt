@@ -453,6 +453,22 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             } finally { aiTimetableBusy.value=false }
         }
     }
+    // ---- C21：AI 只给分题草稿，必须预览校正后保存。 ----
+    val aiSplitBusy=MutableStateFlow(false)
+    fun aiSplitQuestions(images:List<AiWireImage>,subject:String,book:String,onDone:(AiSplitResult)->Unit) {
+        if(aiSplitBusy.value){message.value="上一次分题还在进行中";return}
+        viewModelScope.launch {
+            aiSplitBusy.value=true
+            try {
+                val result=withContext(Dispatchers.IO){aiService.extractSplitQuestions(images,subject,book)}
+                onDone(result)
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
+                onDone(AiSplitResult.Failure(inputError(e)));recordFault(e,"AI分题")
+            } finally { aiSplitBusy.value=false }
+        }
+    }
+
     // ---- C34：目录只提取，页码由用户核实后再保存。 ----
     val aiTocBusy=MutableStateFlow(false)
     fun aiExtractToc(images:List<AiWireImage>,book:String,edition:String,onDone:(AiTocResult)->Unit) {
