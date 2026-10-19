@@ -1,7 +1,7 @@
 # 研序 1.7.11 · 个人自用与团队协作双向深度测评
 
 > 测评日期：2026-10-19  
-> 测评对象：`F:\学习app`。测评开始时 HEAD `9e8f715`、3 个已修改文件、1 个已暂存文件、338 个未跟踪文件；测评过程中另一个进程提交了 `62dcc25`（1500 题 v3 + 123 个节点），本地 main 因此领先 origin 1 个提交，当前工作区为 1 个已暂存文件、78 个未跟踪条目/221 个文件。本文同时标注这两个时点，不把并发提交算作本报告成果。  
+> 测评对象：`F:\学习app`。测评开始时 HEAD `9e8f715`、3 个已修改文件、1 个已暂存文件、338 个未跟踪文件；测评过程中另一个进程提交了 `62dcc25`（1500 题 v3 + 123 个节点），本报告提交为 `583859d`；截至最终整理，`9e8f715..583859d` 已推送到 `origin/main`（`583859d`）。截至最后一次检查，工作区仍有 1 个已暂存文件、82 个未跟踪条目/229 个文件；并发进程仍在写入，数字会随其变化。本文同时标注这些时点，不把并发提交算作本报告成果。  
 > 测评方式：源码与文档静态审计、Git/构建脚本检查、强制重跑 JVM 单测、`lintDebug`、题库结构校验、APK/dex 核对  
 > 未验证：OPPO 真机、Android 16、TalkBack、大字号/横屏真实布局、通知准时性、厂商后台、手机管控实机拦截  
 > 说明：本轮没有把任何“仓库快照”当作“已验证发行”；没有把旧截图当作 1.7.11 证据。
@@ -10,7 +10,7 @@
 
 **个人自用：5.8 / 10。** 骨架、价值观、离线备份和排程引擎明显高于一般自用项目，但“第一次装好 → 完成第一天”这条链存在一个 P0：**新装后没有任何任务绑定五题小测**。只有用户自己到「计划 → 周安排/全程」点「更新全程基础计划」，五题才会出现。再叠加结果页丢作答、完成证据校验顺序错误、成长起点被重置，当前更像一个“很用心的半成品学习记录器”。
 
-**团队协作：2.7 / 10。** 如果“团队协作”指多人共同开发/维护：单作者、13 个提交、无 CI、无 PR、无 tag、无 LICENSE；测评中另一个进程把 1500 题 v3 和 123 个节点提交成 `62dcc25`，但**没有推送**，远端仍只有 9e8f715 的 27 个节点；另有 216 个 task-quiz 题稿文件仍未跟踪。出包依赖仓库外的 keystore、baseline APK 和设备日志，新人 clone 后无法复现当前交付。如果指多人共同使用同一个 App：产品是单例用户、无账号、无联网、恢复备份整库替换，基本不具备协作能力。
+**团队协作：2.7 / 10。** 如果“团队协作”指多人共同开发/维护：单作者、14 个提交、无 CI、无 PR、无 tag、无 LICENSE；测评中另一个进程把 1500 题 v3 和 123 个节点提交成 `62dcc25`，该提交与本报告 `583859d` 已推送；但另有 216 个 task-quiz 题稿文件仍未跟踪，`task-id-map` 仍只覆盖 34/234。出包依赖仓库外的 keystore、baseline APK 和设备日志，新人 clone 后无法复现当前交付。如果指多人共同使用同一个 App：产品是单例用户、无账号、无联网、恢复备份整库替换，基本不具备协作能力。
 
 **工程质量：5.4 / 10；内容与测试可信度：5.0 / 10。** 规划引擎是确定性纯 Kotlin，199 个 JVM 用例本轮全部通过，lint 0 error；但关键业务路径没有测试，题库结构合格不等于内容正确，数据层有 God class、部分写入和版本迁移隐患。需要说明：**没有发现当前设备上可复现的“不可恢复数据丢失”P0**；本文的 P0 是“核心闭环不可用”和“团队资产/交付不可复现”，不是“数据库已经损坏”。
 
@@ -239,19 +239,19 @@ vm.repo.saveProgram(previous.copy(enabled=enabled, startDate=LocalDate.now().toS
 
 ### 3.2 开发层：Git、构建、测试、发布
 
-#### P0：测评开始时 82% 新题库未跟踪；测评中虽有本地提交，但没有推送
+#### P0：测评开始时 82% 新题库未跟踪；本地提交已推送，但仍有大量题稿未跟踪
 
 **测评开始时**：`git status` 为 198 个 `??` 条目、3 个 ` M`、1 个 `M `；`git ls-files --others` 338 个文件；`drafts/quiz-rework` 磁盘 150 个节点，Git 只跟踪 28 个（27 节点 + `_SPEC.md`），**123 个节点未跟踪**；`task_quizzes.json`、`TaskQuiz.kt`、`TaskQuizTest.kt` 均未提交。
 
-**测评过程中（约 11:00）**：另一个进程提交了 `62dcc25`，把 1500 题 v3 和 123 个节点入库；本地 main 领先 origin 1 个提交，但**没有推送**，`origin/main` 仍是 `9e8f715`。当前仍有：
+**测评过程中（约 11:00）**：另一个进程提交了 `62dcc25`，把 1500 题 v3 和 123 个节点入库；随后本报告 `583859d` 一并推送，`origin/main` 现在也是 `583859d`。但当前仍有：
 
-- 70 个 h6 task-quiz 目录（216 个文件）未跟踪，未进入 `horizon_task_quizzes.json`；
+- 70+ 个 h6 task-quiz 目录（216+ 个文件）未跟踪，未进入 `horizon_task_quizzes.json`；
 - 4 个 `tools/audit_1711` 文件未跟踪；
 - `drafts/task-quizzes` 的 `task-id-map.json` 仍只覆盖 34/234。
 
-任何人执行 `git clean -fd`、换电脑、磁盘故障，仍会丢 70 个 task-quiz 目录和 4 个验收脚本；即使 `62dcc25` 已在本地，只要没有推送，远端 clone 仍然只有 27 个节点。更糟的是，`build_horizon_quizzes.py` 只读 `git ls-files`（[build_horizon_quizzes.py:27-34](../tools/build_horizon_quizzes.py#L27-L34)），未跟踪的 70 个 task-quiz 目录永远不会进入 App；而 `generate_quizzes.py` 读磁盘 `rglob`（[generate_quizzes.py:12-24](../tools/generate_quizzes.py#L12-L24)），新克隆者跑一次生成会把未跟踪节点静默回退成模板题并覆盖 asset。
+任何人执行 `git clean -fd`、换电脑、磁盘故障，仍会丢 70 个 task-quiz 目录和 4 个验收脚本；`62dcc25` 虽已推送，远端仍缺这 70 个目录对应的题稿。更糟的是，`build_horizon_quizzes.py` 只读 `git ls-files`（[build_horizon_quizzes.py:27-34](../tools/build_horizon_quizzes.py#L27-L34)），未跟踪的 70 个 task-quiz 目录永远不会进入 App；而 `generate_quizzes.py` 读磁盘 `rglob`（[generate_quizzes.py:12-24](../tools/generate_quizzes.py#L12-L24)），新克隆者跑一次生成会把未跟踪节点静默回退成模板题并覆盖 asset。
 
-**结论**：本地提交不等于 GitHub 备份。`62dcc25` 需要推送并核对 SHA；216 个 task-quiz 文件需要入库或明确排除；否则“远端重建出的题库与作者机器上的不是同一份”。
+**结论**：`62dcc25` 已推送，这解决了“1500 题 v3 只在本地”的问题；但 216+ 个 task-quiz 文件仍需入库或明确排除，否则“远端重建出的题库与作者机器上的不是同一份”。
 
 #### P0：clone → 出包不可复现
 
@@ -267,7 +267,7 @@ vm.repo.saveProgram(previous.copy(enabled=enabled, startDate=LocalDate.now().toS
 
 #### P0：没有 CI、PR、分支保护、tag、LICENSE
 
-- 13 个提交（测评开始时 12 个）、2 天、单作者、全直线 `main`，无 merge commit、无 tag（`git log`/`git shortlog`/`git branch -a`）；测评中的 `62dcc25` 也尚未推送。
+- 14 个提交（测评开始时 12 个；测评中并发提交 `62dcc25`；报告 `583859d`）、2 天、单作者、全直线 `main`，无 merge commit、无 tag（`git log`/`git shortlog`/`git branch -a`）。
 - 无 `.github/`、无 CODEOWNERS、无 issue/PR 模板、无 release workflow。
 - 无 LICENSE/COPYING；仓库默认“保留所有权利”，2-5 人协作没有法律授权基础。
 - `GIT_WORKFLOW.md` 写的是“直接 push origin 当前分支”；第二个人 main 落后就是 non-fast-forward，流程只给“fetch 后人工处理冲突”，没有任务分支/PR 约定。
@@ -319,11 +319,11 @@ vm.repo.saveProgram(previous.copy(enabled=enabled, startDate=LocalDate.now().toS
 - 无 `.gitattributes`，Windows 换行会产生噪音；无 LFS，5MB PDF、46 张截图、2MB 生成 JSON 都在普通 blob。
 - 脚本硬编码 `F:/android-toolchain/sdk`、`C:/Program Files/...jdk-17.0.20.101-hotspot`、`F:/yanxu-build/743691007`、`emulator-5554`、AVD 名 `yanxu-test`；macOS/Linux 无法复用。
 - 无 `local.properties.example`、无 CONTRIBUTING、无新人清单；`GIT_WORKFLOW` 的“换电脑”只写“按 README 配置 JDK/SDK”。
-- `git_backup_check.py` 只检查已暂存文件，不扫描未跟踪/工作区；对当前 221 个未跟踪文件完全不可见。
+- `git_backup_check.py` 只检查已暂存文件，不扫描未跟踪/工作区；对当前 229 个未跟踪文件完全不可见。
 
 ### 3.3 三人团队最优先的 8 项改造
 
-1. **先推送并补入库**：推送 `62dcc25`；把 70 个 task-quiz 目录（216 文件）和 4 个 `tools/audit_1711` 文件入库或明确排除；在生成脚本开头加“工作区脏则拒绝生成”。这是 0.5 天、收益最高的动作。
+1. **补入库**：`62dcc25` 已推送；把 70 个 task-quiz 目录（216 文件）和 4 个 `tools/audit_1711` 文件入库或明确排除；在生成脚本开头加“工作区脏则拒绝生成”。这是 0.5 天、收益最高的动作。
 2. **建 CI**：`testDebugUnitTest` + `check_quiz_rework.py` + `git_backup_check.py` + JSON 校验 + “重新生成 asset 后 git diff 为空”。CI 是分支保护的前提。
 3. **让出包可复现**：`local.properties.example`；签名改为 `YANXU_KEYSTORE` 必填、缺省只出 debug；`package_validation.py` 参数化 SDK/build-dir/baseline；设备脚本去掉固定端口/AVD。
 4. **分支保护 + 最小评审**：main 禁直推，`feat/*`/`quiz/*` 分支，PR 模板写“改了什么/证据/未验证项”，CODEOWNERS 按 app/drafts/requirements 分派。
@@ -406,10 +406,10 @@ vm.repo.saveProgram(previous.copy(enabled=enabled, startDate=LocalDate.now().toS
 | ID | 问题 | 证据 | 影响 |
 |---|---|---|---|
 | P0-01 | 新装后没有任务绑定五题 | `Onboarding`→`plan`；`bindScheduledQuizzes` 只在 `planFoundation` | 首日“做五题”不可用；只有手动点“更新全程基础计划”才修好 |
-| P0-02 | 测评开始时 123/150 题库节点未跟踪；测评中提交 `62dcc25` 但未推送，另有 70 个 task-quiz 目录/216 文件未跟踪 | 测评开始：`git status` 198 `??`、338 文件；当前：78 条目、221 文件；`origin/main` 仍 9e8f715 | 换机/clean/磁盘故障即丢内容；远端不可重建 |
+| P0-02 | 测评开始时 123/150 题库节点未跟踪；测评中提交并推送 `62dcc25`，但另有 70+ 个 task-quiz 目录未跟踪 | 测评开始：`git status` 198 `??`、338 文件；最后检查：82 条目、229 文件；`origin/main` 已到 583859d | 换机/clean/磁盘故障即丢未跟踪题稿/脚本；远端题稿仍不完整 |
 | P0-03 | 出包依赖仓库外 keystore、baseline APK、设备日志 | `app/build.gradle.kts:21`；`package_validation.py:21-40`；`.gitignore:32` | clone 后无法复现 Release |
-| P0-04 | 无 CI / PR / 分支保护 / tag / LICENSE | 无 `.github`；12 提交单作者直线 main；无 `LICENSE` | 多人并行无闸门；法律上无授权 |
-| P0-05 | 生成脚本读磁盘 vs 读 Git 索引不一致 | `generate_quizzes.py:12` 用 `rglob`；`build_horizon_quizzes.py:27-34` 用 `git ls-files` | 新克隆者重生成会覆盖 123 节点；70 份题稿永远进不了 App |
+| P0-04 | 无 CI / PR / 分支保护 / tag / LICENSE | 无 `.github`；14 提交单作者直线 main；无 `LICENSE` | 多人并行无闸门；法律上无授权 |
+| P0-05 | 生成脚本读磁盘 vs 读 Git 索引不一致 | `generate_quizzes.py:12` 用 `rglob`；`build_horizon_quizzes.py:27-34` 用 `git ls-files` | 新克隆者重生成会覆盖 70 个未跟踪题稿；这些题永远进不了 App |
 
 ### P1
 
@@ -509,7 +509,7 @@ vm.repo.saveProgram(previous.copy(enabled=enabled, startDate=LocalDate.now().toS
 
 ### 第三阶段：1–2 周，团队可协作
 
-11. 推送 `62dcc25`，入库 216 个 task-quiz 文件 + 4 个 tools；生成脚本加脏工作区门禁；CI 跑 test + quiz check + JSON 校验。
+11. `62dcc25` 已推送；继续入库 216+ 个 task-quiz 文件 + 4 个 tools；生成脚本加脏工作区门禁；CI 跑 test + quiz check + JSON 校验。
 12. 参数化构建/出包；`local.properties.example`；签名改为环境变量必填；baseline 走 LFS 或外部获取说明。
 13. main 分支保护 + PR 模板 + CODEOWNERS + LICENSE + CONTRIBUTING。
 14. `docs/INDEX.md`；修 149 处绝对路径；同步 1650/1500/1623、18/17、TEST_REPORT/ROADMAP。
@@ -545,7 +545,7 @@ vm.repo.saveProgram(previous.copy(enabled=enabled, startDate=LocalDate.now().toS
 | 构建/发布可复现 | 20% | 2 | keystore/baseline/设备日志在仓库外 |
 | CI/测试门禁 | 15% | 3 | 无 CI；最新只跑 5 个 androidTest |
 | 文档/知识管理 | 15% | 3 | 58+14 份无索引；149 绝对链接；多处矛盾 |
-| 内容协作 | 15% | 5 | 题稿规范可执行；索引 34/234、70 份未导入、123 未跟踪 |
+| 内容协作 | 15% | 5 | 题稿规范可执行；索引 34/234、70 份未导入、70 个目录未跟踪 |
 | 许可/合规 | 10% | 2 | 无 LICENSE；个人信息；出版社 PDF |
 | 产品多用户 | 10% | 1 | 单例用户、无账号/联网/合并 |
 | **加权** | **100%** | **2.7** | |
@@ -567,7 +567,7 @@ vm.repo.saveProgram(previous.copy(enabled=enabled, startDate=LocalDate.now().toS
 - `:app:lintDebug`：**0 error, 34 warning**；主要是 `GradleDependency` 12、`UseKtx` 11、`ApplySharedPref` 6、`AndroidGradlePluginVersion` 2、`DataExtractionRules` 1、`UnusedAttribute` 1。
 - `python tools/check_quiz_rework.py`：**150/150 节点，1500 题，简单 300 / 中等 750 / 困难 450**。
 - APK 核对：`dist/YanXu.apk` 内 `task_quizzes.json` 为 1623 题；工作区为 1500 题；APK 内 DB `RoomOpenDelegate(version=1, identityHash=9a59dc...)`，与源码 `StudyDatabase version=1` 一致；schema 2 不在 APK 内，但仓库里存在。
-- Git：测评开始 HEAD `9e8f715`，`origin/main` 同 SHA；测评过程中本地新增 `62dcc25`（未推送），当前 `origin/main` 仍是 `9e8f715`；工作区 1 个已暂存文件、221 个未跟踪文件（78 个状态条目）。
+- Git：测评开始 HEAD `9e8f715`，`origin/main` 同 SHA；测评过程中本地新增 `62dcc25`，本报告 `583859d`，两者已推送，`origin/main` 也是 `583859d`；最后检查时工作区有 1 个已暂存文件、229 个未跟踪文件（82 个状态条目）。
 
 **未验证（不得当作通过）**
 
