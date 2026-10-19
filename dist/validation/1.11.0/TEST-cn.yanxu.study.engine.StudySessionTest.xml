@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.StudySessionTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:09:58" hostname="LEADER" time="0.008">
+  <properties/>
+  <testcase name="guard active is stated with remaining time" classname="cn.yanxu.study.engine.StudySessionTest" time="0.006"/>
+  <testcase name="another task timing offers a switch instead of double counting" classname="cn.yanxu.study.engine.StudySessionTest" time="0.0"/>
+  <testcase name="break reminder fires after interval and respects snooze" classname="cn.yanxu.study.engine.StudySessionTest" time="0.002"/>
+  <testcase name="timing without accessibility says guard is not effective" classname="cn.yanxu.study.engine.StudySessionTest" time="0.0"/>
+  <testcase name="save failure is visible and session is not reset" classname="cn.yanxu.study.engine.StudySessionTest" time="0.0"/>
+  <testcase name="no timer does not pretend the guard is study time" classname="cn.yanxu.study.engine.StudySessionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.ExamBasketTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:09:56" hostname="LEADER" time="0.033">
+  <properties/>
+  <testcase name="basket count follows minutes and never fills outside the pool" classname="cn.yanxu.study.engine.ExamBasketTest" time="0.027"/>
+  <testcase name="basket excludes archived unless explicitly included" classname="cn.yanxu.study.engine.ExamBasketTest" time="0.002"/>
+  <testcase name="empty pool says so" classname="cn.yanxu.study.engine.ExamBasketTest" time="0.0"/>
+  <testcase name="saved basket keeps archived items as review only" classname="cn.yanxu.study.engine.ExamBasketTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

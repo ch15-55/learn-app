@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.QuizIdentityTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:09:57" hostname="LEADER" time="0.004">
+  <properties/>
+  <testcase name="validationRejectsDuplicateOptionsAndOutOfRangeAnswers" classname="cn.yanxu.study.engine.QuizIdentityTest" time="0.001"/>
+  <testcase name="bankValidationRequiresAtLeastThreeSingleAndTwoMultiplePerNode" classname="cn.yanxu.study.engine.QuizIdentityTest" time="0.001"/>
+  <testcase name="multipleChoiceIsRecognisedByAnswerCount" classname="cn.yanxu.study.engine.QuizIdentityTest" time="0.0"/>
+  <testcase name="changedWordingOrAnswerContentIsANewVariant" classname="cn.yanxu.study.engine.QuizIdentityTest" time="0.0"/>
+  <testcase name="explanationAndIdDoNotAffectIdentity" classname="cn.yanxu.study.engine.QuizIdentityTest" time="0.001"/>
+  <testcase name="appliedVariantsAreTaggedByConvention" classname="cn.yanxu.study.engine.QuizIdentityTest" time="0.0"/>
+  <testcase name="resultScoringAndValidationAreStrict" classname="cn.yanxu.study.engine.QuizIdentityTest" time="0.0"/>
+  <testcase name="optionOrderDoesNotChangeQuestionIdentity" classname="cn.yanxu.study.engine.QuizIdentityTest" time="0.0"/>
+  <testcase name="bankParsingRejectsWrongFormatOrUnsupportedVersion" classname="cn.yanxu.study.engine.QuizIdentityTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
