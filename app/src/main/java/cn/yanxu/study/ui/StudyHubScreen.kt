@@ -373,9 +373,9 @@ private fun StudyToolsTab() {
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text("本地学习工具", style = MaterialTheme.typography.titleMedium)
-            Text("小范围四则计算、进制/单位换算、高数直观图和限定 C++ 片段追踪，不联网，不扩成符号解题器或完整调试器。独立小测页不提供这些工具；这里的结果不写入成绩、掌握或任务。", style = MaterialTheme.typography.bodySmall)
+            Text("小范围四则计算、进制/单位换算、高数直观图、限定 C++ 片段追踪和计组计网过程图，不联网，不扩成符号解题器或完整模拟器。独立小测页不提供这些工具；这里的结果不写入成绩、掌握或任务。", style = MaterialTheme.typography.bodySmall)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("四则计算", "进制换算", "单位换算", "高数图", "C++追踪").forEachIndexed { i, label ->
+                listOf("四则计算", "进制换算", "单位换算", "高数图", "C++追踪", "计组计网图").forEachIndexed { i, label ->
                     FilterChip(tool == i, { tool = i }, label = { Text(label) })
                 }
             }
@@ -386,7 +386,8 @@ private fun StudyToolsTab() {
                 1 -> BaseConverterPanel()
                 2 -> UnitConverterPanel()
                 3 -> MathVisualPanel()
-                else -> CppTracePanel()
+                4 -> CppTracePanel()
+                else -> HardwareVisualPanel()
             }
         }
     }
