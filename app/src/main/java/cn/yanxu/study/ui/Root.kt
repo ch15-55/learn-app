@@ -91,7 +91,7 @@ import java.time.LocalDate
         val entry by nav.currentBackStackEntryAsState()
         val route=entry?.destination?.route ?: "today"
         Scaffold(snackbarHost={SnackbarHost(snackbar)},bottomBar={
-            AnimatedVisibility(s?.profile?.onboarded==true && !route.startsWith("task") && !route.startsWith("quiz"),enter=fadeIn(tween(180))+expandVertically(tween(240)),exit=fadeOut(tween(120))+shrinkVertically(tween(240))) {
+            AnimatedVisibility(s?.profile?.onboarded==true && !route.startsWith("task") && !route.startsWith("quiz") && !route.startsWith("ai"),enter=fadeIn(tween(180))+expandVertically(tween(240)),exit=fadeOut(tween(120))+shrinkVertically(tween(240))) {
             NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp) {
                 listOf(Triple("today","今日",Icons.Outlined.WbSunny),Triple("plan","计划",Icons.Outlined.CalendarMonth),Triple("review","复盘",Icons.Outlined.Insights),Triple("me","我的",Icons.Outlined.PersonOutline)).forEach { (r,label,icon)->
                     NavigationBarItem(selected=route==r,onClick={if(route!=r)nav.navigate(r){popUpTo("today"){saveState=true};launchSingleTop=true;restoreState=true}},icon={Icon(icon,null)},label={Text(label)},colors=NavigationBarItemDefaults.colors(indicatorColor=MaterialTheme.colorScheme.primaryContainer,selectedIconColor=MaterialTheme.colorScheme.primary))
@@ -115,13 +115,25 @@ import java.time.LocalDate
                 },exitTransition={fadeOut(tween(160))},
                     popEnterTransition={fadeIn(tween(240))+slideInHorizontally(tween(280)){-it/14}},
                     popExitTransition={fadeOut(tween(160))}) {
-                    composable("today"){TodayScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))},onOpenHub={tab->nav.navigate("hub/$tab")},onOpenReview={nav.navigate("review"){launchSingleTop=true}}){nav.navigate(RouteIds.task(it))}}
+                    composable("today"){TodayScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))},onOpenHub={tab->nav.navigate("hub/$tab")},onOpenReview={nav.navigate("review"){launchSingleTop=true}},onOpenAi={nav.navigate("ai")}){nav.navigate(RouteIds.task(it))}}
                     composable("plan"){PlanScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
-                    composable("review"){ReviewScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")}){nav.navigate(RouteIds.task(it))}}
-                    composable("me"){MeScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")})}
-                    composable("hub/{tab}"){ back-> StudyHubScreen(vm,snapshot,back.arguments?.getString("tab")?.toIntOrNull() ?: 0,openTask={nav.navigate(RouteIds.task(it))}){nav.popBackStack()} }
-                    composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))}){nav.popBackStack()} }
-                    composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))}){nav.popBackStack()} }
+                    composable("review"){ReviewScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")},onAskAi={id->nav.navigate("ai/wrong/${RouteIds.encode(id)}")}){nav.navigate(RouteIds.task(it))}}
+                    composable("me"){MeScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")},onOpenAi={nav.navigate("ai")},onOpenAiSettings={nav.navigate("ai-settings")})}
+                    composable("hub/{tab}"){ back-> StudyHubScreen(vm,snapshot,back.arguments?.getString("tab")?.toIntOrNull() ?: 0,openTask={nav.navigate(RouteIds.task(it))},onAskAi={type,id,page->nav.navigate("ai/$type/${RouteIds.encode(id)}?page=$page")}){nav.popBackStack()} }
+                    composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")}){nav.popBackStack()} }
+                    composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")}){nav.popBackStack()} }
+                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")}) }
+                    composable("ai-settings"){ AiSettingsScreen(vm,snapshot,onBack={nav.popBackStack()},onOpenChat={nav.navigate("ai"){launchSingleTop=true}}) }
+                    composable("ai/{type}/{id}?page={page}"){ back->
+                        AiChatScreen(
+                            vm,
+                            contextType=back.arguments?.getString("type"),
+                            contextId=RouteIds.decode(back.arguments?.getString("id")),
+                            contextPage=back.arguments?.getString("page")?.toIntOrNull() ?: 0,
+                            onBack={nav.popBackStack()},
+                            onOpenSettings={nav.navigate("ai-settings")}
+                        )
+                    }
                 }
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
                 val timing by vm.timerTask.collectAsStateWithLifecycle()

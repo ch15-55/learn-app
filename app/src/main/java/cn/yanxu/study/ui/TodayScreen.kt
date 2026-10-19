@@ -34,7 +34,7 @@ import java.time.temporal.ChronoUnit
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 
-@Composable fun TodayScreen(vm: StudyViewModel,s: StudySnapshot,openQuiz:((String)->Unit)?=null,onOpenHub:(Int)->Unit={},onOpenReview:()->Unit={},open: (String)->Unit) {
+@Composable fun TodayScreen(vm: StudyViewModel,s: StudySnapshot,openQuiz:((String)->Unit)?=null,onOpenHub:(Int)->Unit={},onOpenReview:()->Unit={},onOpenAi:()->Unit={},open: (String)->Unit) {
     val context=LocalContext.current
     var dateText by rememberSaveable { mutableStateOf(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)).toString()) }
     var dayDone by rememberSaveable { mutableStateOf(false) }
@@ -71,9 +71,15 @@ import androidx.activity.result.contract.ActivityResultContracts
     LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(if(compact)16.dp else 24.dp),verticalArrangement=Arrangement.spacedBy(if(compact)12.dp else 18.dp)) {
         item {
             if(compact){
-                Text("研序 · ${date.format(DateTimeFormatter.ofPattern("M月d日 E",java.util.Locale.CHINA))}",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+                    Text("研序 · ${date.format(DateTimeFormatter.ofPattern("M月d日 E",java.util.Locale.CHINA))}",Modifier.weight(1f),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+                    TextButton(onOpenAi){Text("AI 助手")}
+                }
             } else {
-                Text("研序 / YANXU",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+                    Text("研序 / YANXU",Modifier.weight(1f),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+                    TextButton(onOpenAi){Text("AI 助手")}
+                }
                 Spacer(Modifier.height(12.dp))
                 Text("把今天，学扎实。",style=MaterialTheme.typography.headlineMedium)
                 Text("${date.format(DateTimeFormatter.ofPattern("M月d日 E",java.util.Locale.CHINA))} · ${Planner.phase(s,LocalDate.now())} · 距${if(s.goal.provisional)"预计" else ""}初试 ${maxOf(0,days)} 天",Modifier.padding(top=8.dp),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -295,7 +301,7 @@ import androidx.activity.result.contract.ActivityResultContracts
             },Modifier.fillMaxWidth()){Text("先看重排差异")}
         }
     }
-    if(dayDone)DayDoneDialog(s,dateText){dayDone=false}
+    if(dayDone)DayDoneDialog(vm,s,dateText){dayDone=false}
     if(programEdit)StudyProgramEditor(vm,s){programEdit=false}
     if(timetablePreview)PersonalTimetableEditor(vm){timetablePreview=false}
     replanPreview?.let{text->

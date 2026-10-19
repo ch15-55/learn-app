@@ -47,7 +47,7 @@ data class StoredIdentity(val taskId: String, val identity: TaskIdentity)
 data class PlanUndo(val importedIds: List<String>, val tasks: List<LearningTask>, val assignments: List<TaskAssignment>, val identities: List<StoredIdentity>? = null, val confirmed: List<ConfirmedDay>? = null, val schema: Int = 0)
 class UndoBudgetException(val date: String, val minutes: Int, val budget: Int): IllegalArgumentException("$date 撤销后是 $minutes 分钟，当前每日额度是 $budget 分钟。确认后才会恢复，不会悄悄加量或截断。")
 
-fun backupEntryAllowed(name: String)=name=="data.json" || name=="checksums.json" || name=="preferences.json" || name=="safety-incomplete.json" || Regex("evidence/[A-Za-z0-9_.-]{1,100}").matches(name)
+fun backupEntryAllowed(name: String)=BackupPaths.isSafeEntry(name)
 
 /** 空表示可以接受。非法字符、重复 ID 和时间冲突分开说明。 */
 fun planTaskIdError(id: String, taken: Boolean): String? = when {
@@ -86,24 +86,52 @@ class BackupManager(private val repo: Repository) {
         } finally { temp.delete() }
     }
 
+    /** evidence/、pdf-materials/、chat-files/ 都必须存在且大小受限，不能只备份元数据。 */
+    private fun attachmentFiles(s: StudySnapshot): List<Pair<String, File>> {
+        val evidence = (s.images.map{it.fileName}+s.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct().map { name ->
+            require(File(name).name==name){"无效附件路径"}
+            "evidence/$name" to File(repo.evidenceDir,name).also{require(it.isFile){"附件丢失：$name"}}
+        }
+        val pdf = s.pdfMaterials().map { material ->
+            require(File(material.fileName).name==material.fileName){"无效 PDF 路径"}
+            BackupPaths.pdf(material.fileName) to File(File(repo.context.filesDir,"pdf-materials"),material.fileName)
+                .also{require(it.isFile){"PDF 原件丢失：${material.name}"}}
+        }
+        val chat = s.chatAttachmentNames().map { name ->
+            require(File(name).name==name){"无效会话附件路径"}
+            BackupPaths.chat(name) to File(File(repo.context.filesDir,"chat-files"),name)
+                .also{require(it.isFile){"会话附件丢失：$name"}}
+        }
+        val all = evidence + pdf + chat
+        all.forEach { (_, file) -> require(file.length()<=200L*1024*1024){"单个附件超过200MB，请压缩后备份：${file.name}"} }
+        return all
+    }
+
     /** 先在临时文件里写完并留给 preview 校验。这里不打开目标地址。 */
     private suspend fun writeExportZip(file: File) {
         val s=repo.snapshot()
         val bundle=BackupBundle(exportedAt=System.currentTimeMillis(),data=s)
         val hashes=JsonObject()
-        val files=(s.images.map{it.fileName}+s.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct().map{name->
-            require(File(name).name==name){"无效附件路径"}
-            File(repo.evidenceDir,name).also{require(it.isFile){"附件丢失：$name"};require(it.length()<=32L*1024*1024){"单个附件超过32MB，请压缩后备份"}}
-        }
+        val files=attachmentFiles(s)
         val data=repo.gson.toJson(bundle).toByteArray(Charsets.UTF_8)
         val preferences=repo.exportPreferences().toByteArray(Charsets.UTF_8)
-        require(data.size<=32L*1024*1024 && preferences.size<=32L*1024*1024 && data.size+preferences.size+files.sumOf{it.length()}+2L*1024*1024<=maxBytes && files.size<=19999){"备份超过恢复容量限制，请先清理附件"}
+        require(data.size<=32L*1024*1024 && preferences.size<=32L*1024*1024 && data.size+preferences.size+files.sumOf{it.second.length()}+2L*1024*1024<=maxBytes && files.size<=19999){"备份超过恢复容量限制，请先清理附件"}
         file.outputStream().use { stream -> ZipOutputStream(stream).use { zip ->
             var written=0L
             fun put(name: String, bytes: ByteArray) { written+=bytes.size;require(bytes.size<=32L*1024*1024 && written<=maxBytes){"备份超过恢复容量限制"};hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
+            fun putFile(name: String, source: File) {
+                val md=MessageDigest.getInstance("SHA-256")
+                zip.putNextEntry(ZipEntry(name))
+                source.inputStream().use { input ->
+                    val buffer=ByteArray(64*1024)
+                    while(true){ val n=input.read(buffer); if(n<0)break; written+=n; require(written<=maxBytes){"备份超过恢复容量限制"}; md.update(buffer,0,n); zip.write(buffer,0,n) }
+                }
+                zip.closeEntry()
+                hashes.addProperty(name,md.digest().joinToString(""){"%02x".format(it)})
+            }
             put("data.json",data)
             put("preferences.json",preferences)
-            files.forEach{put("evidence/${it.name}",it.readBytes())}
+            files.forEach{(name,source)->putFile(name,source)}
             val manifest=hashes.toString().toByteArray();require(written+manifest.size<=maxBytes && manifest.size<=32L*1024*1024){"备份超过恢复容量限制"};zip.putNextEntry(ZipEntry("checksums.json")); zip.write(manifest); zip.closeEntry()
         } }
     }
@@ -221,23 +249,33 @@ class BackupManager(private val repo: Repository) {
                 markerFile.isFile -> {
                     val marker=JsonParser.parseString(markerFile.readText()).asJsonObject
                     require(marker.get("format")?.asString=="yanxu-safety-incomplete"){"缺损副本标记无法读取"}
-                    marker.getAsJsonArray("missing")?.map{it.asString}.orEmpty().filter{File(it).name==it}
+                    marker.getAsJsonArray("missing")?.map{it.asString}.orEmpty()
                 }
                 trustedLegacy && legacyMarker.isFile -> {
                     val marker=JsonParser.parseString(legacyMarker.readText()).asJsonObject
-                    marker.getAsJsonArray("missing")?.map{it.asString}.orEmpty().filter{File(it).name==it}
+                    marker.getAsJsonArray("missing")?.map{it.asString}.orEmpty()
                 }
                 else -> emptyList()
-            }
-            val omitted=(bundle.data.images.map{it.fileName}+bundle.data.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct().filter{name->name in listed && !File(stage,"evidence/$name").isFile}
-            bundle.data.images.forEach { if(it.fileName !in omitted) require(File(stage,"evidence/${it.fileName}").isFile) { "备份缺少附件" } }
-            bundle.data.courses.filter{it.attachment.isNotBlank() && it.attachment !in omitted}.forEach{require(File(stage,"evidence/${it.attachment}").isFile) { "备份缺少课表截图" }}
-            val detached=bundle.data.wrong.count{w->bundle.data.images.any{it.id==w.evidenceId && it.fileName in omitted}}
+            }.mapNotNull { raw ->
+                val name=raw.trim()
+                when {
+                    name.startsWith("evidence/") || name.startsWith("pdf-materials/") || name.startsWith("chat-files/") ->
+                        name.takeIf{BackupPaths.isSafeEntry(it)}
+                    Regex("[A-Za-z0-9_.-]{1,120}").matches(name) -> "evidence/$name"
+                    else -> null
+                }
+            }.toSet()
+            val required=(bundle.data.images.map{it.fileName}.map{"evidence/$it"}+
+                bundle.data.courses.map{it.attachment}.filter{it.isNotBlank()}.map{"evidence/$it"}+
+                bundle.data.pdfBackupNames()+bundle.data.chatBackupNames()).distinct()
+            val omitted=required.filter{name->name in listed && !File(stage,name).isFile}
+            required.filter{it !in omitted}.forEach{require(File(stage,it).isFile){"备份缺少附件：${File(it).name}"}}
+            val detached=bundle.data.wrong.count{w->bundle.data.images.any{it.id==w.evidenceId && "evidence/${it.fileName}" in omitted}}
             val note=buildString{
                 if(!checksumFile.isFile)append("这是升级前保存在应用内部的安全副本，原文件会保留。它没有新版校验清单，只读取应用自己目录里的 before-restore 压缩包。")
                 if(omitted.isNotEmpty()){
                     if(isNotEmpty())append(" ")
-                    append("这是缺损的恢复前副本，缺少附件：${omitted.joinToString("、")}。可以恢复其余学习记录；缺少的附件不会被编造。")
+                    append("这是缺损的恢复前副本，缺少附件：${omitted.take(8).joinToString("、")}${if(omitted.size>8)" 等 ${omitted.size} 项" else ""}。可以恢复其余学习记录；缺少的附件不会被编造。")
                     if(detached>0)append("有 $detached 道错题指向缺失图片，恢复时保留错题正文和作答历史，并解除图片关联。")
                 }
             }
@@ -253,15 +291,19 @@ class BackupManager(private val repo: Repository) {
         val bundle=BackupBundle(exportedAt=System.currentTimeMillis(),data=s)
         val data=repo.gson.toJson(bundle).toByteArray(Charsets.UTF_8)
         val preferences=repo.exportPreferences().toByteArray(Charsets.UTF_8)
-        val names=(s.images.map{it.fileName}+s.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
-        val readable=names.mapNotNull{name->File(repo.evidenceDir,name).takeIf{it.isFile && File(name).name==name}}
-        val missing=names.filter{name->readable.none{it.name==name}}
+        val evidenceNames=(s.images.map{it.fileName}+s.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
+            .map{name->"evidence/$name" to File(repo.evidenceDir,name)}
+        val pdfNames=s.pdfMaterials().map{m->BackupPaths.pdf(m.fileName) to File(File(repo.context.filesDir,"pdf-materials"),m.fileName)}
+        val chatNames=s.chatAttachmentNames().map{name->BackupPaths.chat(name) to File(File(repo.context.filesDir,"chat-files"),name)}
+        val names=evidenceNames+pdfNames+chatNames
+        val readable=names.mapNotNull{(archive,source)->source.takeIf{it.isFile && source.name==File(archive).name}?.let{archive to it}}
+        val missing=names.map{it.first}.filter{archive->readable.none{it.first==archive}}
         file.outputStream().use { out-> ZipOutputStream(out).use { zip->
             val hashes=com.google.gson.JsonObject()
             fun put(name:String,bytes:ByteArray){ hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name));zip.write(bytes);zip.closeEntry() }
             put("data.json",data)
             put("preferences.json",preferences)
-            readable.forEach{put("evidence/${it.name}",it.readBytes())}
+            readable.forEach{(archive,source)->put(archive,source.readBytes())}
             if(missing.isNotEmpty()){
                 val marker=com.google.gson.JsonObject().apply{
                     addProperty("format","yanxu-safety-incomplete")
@@ -293,16 +335,48 @@ class BackupManager(private val repo: Repository) {
         var committed=false
         try {
             val omitted=preview.omittedAttachments.toSet()
-            val files=(preview.bundle.data.images.map{it.fileName}+preview.bundle.data.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct().filter{it !in omitted}
-            val renamed=files.associateWith { "${UUID.randomUUID()}.${it.substringAfterLast('.',"jpg")}" }
-            renamed.forEach { (old,new) -> File(repo.evidenceDir,new).also { created+=it; File(preview.staging,"evidence/$old").copyTo(it) } }
-            val s=preview.bundle.data.let { raw->
-                val images=raw.images.filter{img->img.fileName !in omitted}.map { img->img.copy(fileName=renamed.getValue(img.fileName)) }
+            val raw=preview.bundle.data
+            val evidence=(raw.images.map{it.fileName}+raw.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
+                .filter{"evidence/$it" !in omitted}
+            val pdfs=raw.pdfMaterials().map{
+                require(File(it.fileName).name==it.fileName && it.fileName.isNotBlank()){"无效 PDF 文件名"}
+                it.fileName
+            }.filter{BackupPaths.pdf(it) !in omitted}
+            val chats=raw.chatAttachmentNames().filter{
+                require(File(it).name==it && it.isNotBlank()){"无效会话附件文件名"}
+                BackupPaths.chat(it) !in omitted
+            }
+            val renamed=mutableMapOf<String,String>()
+            evidence.forEach { old ->
+                val new="${UUID.randomUUID()}.${old.substringAfterLast('.',"jpg")}"
+                renamed["evidence/$old"]=new
+                File(repo.evidenceDir,new).also{created+=it;File(preview.staging,"evidence/$old").copyTo(it)}
+            }
+            val pdfDir=File(repo.context.filesDir,"pdf-materials").apply{mkdirs()}
+            pdfs.forEach { old ->
+                val new="${UUID.randomUUID()}.pdf"
+                renamed[BackupPaths.pdf(old)]=new
+                File(pdfDir,new).also{created+=it;File(preview.staging,BackupPaths.pdf(old)).copyTo(it)}
+            }
+            val chatDir=File(repo.context.filesDir,"chat-files").apply{mkdirs()}
+            chats.forEach { old ->
+                val new="${UUID.randomUUID()}.${old.substringAfterLast('.',"jpg")}"
+                renamed[BackupPaths.chat(old)]=new
+                File(chatDir,new).also{created+=it;File(preview.staging,BackupPaths.chat(old)).copyTo(it)}
+            }
+            val s=raw.let { source->
+                val images=source.images.filter{img->"evidence/${img.fileName}" !in omitted}
+                    .map { img->img.copy(fileName=renamed.getValue("evidence/${img.fileName}")) }
                 val imageIds=images.map{it.id}.toSet()
-                raw.copy(
+                source.copy(
                     images=images,
-                    courses=raw.courses.map{c->when{c.attachment.isBlank()->c;c.attachment in omitted->c.copy(attachment="");else->c.copy(attachment=renamed.getValue(c.attachment))}},
-                    wrong=raw.wrong.map{w->if(w.evidenceId!=null && w.evidenceId !in imageIds)w.copy(evidenceId=null) else w}
+                    courses=source.courses.map{c->when{
+                        c.attachment.isBlank()->c
+                        "evidence/${c.attachment}" in omitted->c.copy(attachment="")
+                        else->c.copy(attachment=renamed.getValue("evidence/${c.attachment}"))
+                    }},
+                    wrong=source.wrong.map{w->if(w.evidenceId!=null && w.evidenceId !in imageIds)w.copy(evidenceId=null) else w},
+                    versions=rewriteChatRecords(rewritePdfRecords(source.versions,renamed,omitted),renamed,omitted)
                 )
             }
             File(preview.staging,"preferences.json").takeIf{it.exists()}?.let{repo.restorePreferences(it.readText())}
@@ -318,6 +392,10 @@ class BackupManager(private val repo: Repository) {
             resyncSchedules()
             val referenced=(s.images.map{it.fileName}+s.courses.map{it.attachment}).toSet()
             repo.evidenceDir.listFiles()?.filter{it.isFile && it.name !in referenced}?.forEach{it.delete()}
+            val referencedPdf=s.pdfMaterials().map{it.fileName}.toSet()
+            pdfDir.listFiles()?.filter{it.isFile && it.extension=="pdf" && it.name !in referencedPdf}?.forEach{it.delete()}
+            val referencedChat=s.chatAttachmentNames().toSet()
+            chatDir.listFiles()?.filter{it.isFile && it.name !in referencedChat}?.forEach{it.delete()}
             repo.context.filesDir.listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.drop(3)?.forEach{it.delete()}
             discard(preview)
         } catch(e: Exception) {
@@ -330,7 +408,12 @@ class BackupManager(private val repo: Repository) {
         val s=repo.snapshot()
         val root=JsonObject().apply {
             addProperty("format","yanxu-progress"); addProperty("version",1)
-            add("data",repo.gson.toJsonTree(s.copy(images=emptyList(),profiles=listOf(s.profile.copy(name="")),versions=s.versions.map{it.copy(undoJson="")})))
+            add("data",repo.gson.toJsonTree(s.copy(
+                images=emptyList(),
+                profiles=listOf(s.profile.copy(name="")),
+                // 进度 JSON 不是完整备份；不把对话正文/附件元数据混进去，避免被误当作可恢复备份。
+                versions=s.versions.filterNot{it.id.startsWith("chat-session:")}.map{it.copy(undoJson="")}
+            )))
             add("planTemplate",JsonObject().apply { addProperty("format","yanxu-plan"); addProperty("version",2); add("tasks",cn.yanxu.study.engine.FoundationHorizon.exportPlanTasks(s)) })
         }
         val temp=File(repo.context.cacheDir,"progress-${UUID.randomUUID()}.json")

@@ -76,7 +76,8 @@ data class DayDoneSummary(
 fun StudySnapshot.dayDoneSummary(date: String): DayDoneSummary {
     val line = dailyLine(date)
     val completedIds = line.completedTasks.map { it.id }.toSet()
-    val practice = attempts.count { it.taskId in completedIds }
+    // R13：按实际作答日期统计，不把昨天的练习算进今天；旧任务今天复习照实记录。
+    val practice = attempts.count { it.taskId in completedIds && it.date == date }
     val next = tasks.filter {
         it.date > date && shownInCurrentPlan(it) && it.status != "已延期" && !it.finished()
     }.sortedWith(compareBy<LearningTask> { it.date }.thenBy {
@@ -144,14 +145,20 @@ fun StudySnapshot.quick15(now: LocalDateTime, date: String = now.toLocalDate().t
     val active = tasks.filter {
         it.date == date && shownInCurrentPlan(it) && it.status != "已延期" && !it.finished()
     }.distinctBy { it.id }
+    // R15：下一节课要为课前缓冲留出 15 分钟；下一项已排任务也不能被挤占。
     val nextStart = buildList {
-        classes.filter { it.startMinute > nowMinute }.forEach { add(it.startMinute) }
+        classes.filter { it.startMinute - Planner.COURSE_BUFFER > nowMinute }.forEach { add(it.startMinute - Planner.COURSE_BUFFER) }
         assignments.filter { a -> active.any { it.id == a.taskId } && a.startMinute > nowMinute }
             .forEach { add(it.startMinute) }
     }.minOrNull()
     val windowEnd = windows.filter { nowMinute >= it.startMinute && nowMinute < it.endMinute }.minOf { it.endMinute }
-    val available = ((nextStart ?: windowEnd) - nowMinute)
-    if (available < 5) return QuickStep(null, "", 0, "离下一项安排只剩 $available 分钟，不足一个完整小步，不硬塞。")
+    val usedMinutes = tasks.filter { it.date == date && it.status != "已延期" && shownInCurrentPlan(it) }.sumOf { it.minutes }
+    val budgetLeft = (Planner.suggestedMinutes(this, day) - usedMinutes).coerceAtLeast(0)
+    val available = minOf(windowEnd, nextStart ?: windowEnd, nowMinute + budgetLeft) - nowMinute
+    if (available < 5) {
+        val why = if (budgetLeft < 5) "今日预算只剩 $budgetLeft 分钟" else "离下一项安排只剩 $available 分钟"
+        return QuickStep(null, "", 0, "$why，不足一个完整小步，不硬塞。")
+    }
     val candidates = active.mapNotNull { task ->
         val node = nodes.find { it.id == task.nodeId } ?: return@mapNotNull null
         if (!Planner.prerequisitesMet(node, mastery)) return@mapNotNull null
@@ -253,7 +260,9 @@ data class SearchHit(
     val taskId: String? = null,
     val cardId: String? = null,
     val nodeId: String? = null,
-    val wrongId: String? = null
+    val wrongId: String? = null,
+    /** 稳定记录身份；去重必须用它，不能用展示标题。 */
+    val sourceId: String = ""
 )
 
 fun StudySnapshot.searchAll(rawQuery: String): List<SearchHit> {
@@ -289,7 +298,7 @@ fun StudySnapshot.searchAll(rawQuery: String): List<SearchHit> {
             val task = tasks.find { it.id == w.taskId }
             val title = nodes.find { it.id == w.nodeId }?.title ?: "错题"
             if (task == null || shownInCurrentPlan(task)) {
-                hits += SearchHit("错题", "$title · ${w.errorType}", w.reason.take(160), taskId = w.taskId, nodeId = w.nodeId, wrongId = w.id)
+                hits += SearchHit("错题", "$title · ${w.errorType}", w.reason.take(160), taskId = w.taskId, nodeId = w.nodeId, wrongId = w.id, sourceId = "wrong:${w.id}")
             }
         }
     }
@@ -313,7 +322,10 @@ fun StudySnapshot.searchAll(rawQuery: String): List<SearchHit> {
             hits += SearchHit("概念卡", c.title, listOf(node?.title, c.explanation).filter { !it.isNullOrBlank() }.joinToString(" · ").take(160), cardId = c.id, nodeId = c.nodeId)
         }
     }
-    return hits.distinctBy { it.kind + "|" + it.title + "|" + it.taskId + "|" + it.cardId }.take(80)
+    // R12：有稳定 wrongId/sourceId 时按身份去重；同任务同错因的两道题都保留。
+    return hits.distinctBy {
+        it.sourceId.ifBlank { it.kind + "|" + it.title + "|" + it.taskId + "|" + it.cardId }
+    }.take(80)
 }
 
 // ---------------------------------------------------------------------------
@@ -414,7 +426,8 @@ fun StudySnapshot.shelfBooks(): List<ShelfBook> {
         val section = fields["章节"].orEmpty().ifBlank {
             OwnedBooks.location(nodeId, progress.sectionIndex + 1).orEmpty()
         }
-        val verified = objectiveEvidence(nodeId)
+        // R10：书架的“客观验证”只认独立、客观题型且达到 80% 的作答；自评/低分/提示辅助不算。
+        val verified = objectiveEvidence(nodeId).filter { it.objective && it.independence == 0 && it.accuracy >= 80 }
         val read = progress.completedUnits > 0 || progress.sectionIndex > 0 || progress.locator.isNotBlank() ||
             nodeTasks.any { it.finished() }
         ShelfNode(
@@ -502,9 +515,11 @@ fun StudySnapshot.milestoneNodes(): List<MilestoneNode> {
         val finished = nodeTasks.filter { it.finished() }
         val read = progress.completedUnits > 0 || progress.sectionIndex > 0 || progress.locator.isNotBlank() || finished.isNotEmpty()
         val practice = attempts.filter { it.nodeId == node.id }
+        // R14：纸书练习也算“练过”，但只作为练习依据，不进入客观验证。
+        val paper = allPaperBatches().filter { it.nodeId == node.id }
         val evidence = objectiveEvidence(node.id)
         val verified = evidence.any { it.objective && it.independence == 0 && it.accuracy >= 80 }
-        if (!read && practice.isEmpty() && evidence.isEmpty()) return@mapNotNull null
+        if (!read && practice.isEmpty() && evidence.isEmpty() && paper.isEmpty()) return@mapNotNull null
         MilestoneNode(
             nodeId = node.id,
             title = node.title,
@@ -516,8 +531,13 @@ fun StudySnapshot.milestoneNodes(): List<MilestoneNode> {
                 finished.isNotEmpty() -> "已完成 ${finished.size} 项任务"
                 else -> "还没有读过记录"
             },
-            practiced = practice.isNotEmpty(),
-            practiceEvidence = if (practice.isEmpty()) "还没有练习记录" else "${practice.size} 次练习，最近 ${practice.maxOf { it.date }}",
+            practiced = practice.isNotEmpty() || paper.isNotEmpty(),
+            practiceEvidence = when {
+                practice.isEmpty() && paper.isEmpty() -> "还没有练习记录"
+                paper.isEmpty() -> "${practice.size} 次练习，最近 ${practice.maxOf { it.date }}"
+                practice.isEmpty() -> "${paper.size} 次纸书练习（自评），最近 ${paper.maxOf { it.date }}"
+                else -> "${practice.size} 次练习 + ${paper.size} 次纸书练习，最近 ${(practice.map { it.date } + paper.map { it.date }).max()}"
+            },
             verified = verified,
             verifyEvidence = when {
                 evidence.any { it.objective } -> {
@@ -551,14 +571,25 @@ fun StudySnapshot.materialForWrong(w: WrongQuestion): MaterialLink {
     val task = tasks.find { it.id == w.taskId }
     val progress = progress(w.nodeId)
     val fields = task?.let { StudyMaterials.fields(it.customSource) } ?: emptyMap()
-    val book = fields["书籍"].orEmpty().ifBlank { progress.book }.ifBlank { OwnedBooks.book(w.nodeId) }
-    val section = fields["章节"].orEmpty().ifBlank { OwnedBooks.location(w.nodeId, progress.sectionIndex + 1).orEmpty() }
-    val locator = progress.locator.ifBlank { fields["范围"].orEmpty() }
+    val meta = wrongMeta(w.id)
+    // R11：优先用错题创建时的材料身份/快照；只有当前书签与错题同书同版时才复用其页码。
+    val book = meta?.sourceBook.orEmpty().ifBlank { fields["书籍"].orEmpty() }
+        .ifBlank { progress.book }.ifBlank { OwnedBooks.book(w.nodeId) }
+    val edition = meta?.sourceEdition.orEmpty().ifBlank { fields["版本"].orEmpty() }
+        .ifBlank { progress.edition }
+    val section = fields["章节"].orEmpty()
+        .ifBlank { OwnedBooks.location(w.nodeId, progress.sectionIndex + 1).orEmpty() }
+    val metaLocator = meta?.sourceLocator.orEmpty()
+    val taskLocator = fields["范围"].orEmpty()
+    val sameBookEdition = book.isNotBlank() && progress.book.isNotBlank() && progress.book == book &&
+        (edition.isBlank() || progress.edition.isBlank() || progress.edition == edition)
+    val locator = metaLocator.ifBlank { taskLocator }.ifBlank { if (sameBookEdition) progress.locator else "" }
     val found = book.isNotBlank() || section.isNotBlank()
     val note = when {
         !found -> "这条错题没有关联到可核对的书名或小节，不编页码；请从原任务记录补上真实材料。"
-        locator.isBlank() -> "已定位到书目/小节，但这条记录还没有具体页码或题号；不推算页码。"
-        else -> "以上位置来自这条错题的原任务与书签记录；不同版本页码不混用。"
+        metaLocator.isNotBlank() -> "以上位置来自这条错题保存时的出处记录；不同版本页码不混用。"
+        locator.isBlank() -> "已定位到书目/小节，但这条记录还没有具体页码或题号；当前书签与错题不是同书同版，不推算页码。"
+        else -> "以上位置来自这条错题的原任务与同书同版书签；不同版本页码不混用。"
     }
     return MaterialLink(node?.title ?: "知识点", book, section, locator, w.taskId, found, note)
 }
@@ -821,11 +852,28 @@ object StorageAudit {
         )
     }
 
-    /** 只清理可重建缓存；绝不清空 files/evidence/exports 或数据库。 */
-    fun clearCache(cacheDir: File): Long {
-        val before = size(cacheDir)
-        cacheDir.listFiles()?.forEach { runCatching { it.deleteRecursively() } }
-        return before
+    /** 只有这些名字是确认可重建的缓存；恢复暂存、待导出副本和未知文件一律保留。 */
+    private val rebuildableNames = setOf("thumbnails", "thumbs", "image-cache", "pdf-preview-cache", "preview-cache")
+
+    /**
+     * R09：白名单清理。未知文件、restore-* 活跃暂存、export-* 待导出副本、
+     * capture/ 未提交照片都不默认可删；可通过 activeNames 显式保护正在使用的白名单项。
+     */
+    fun clearCache(cacheDir: File, activeNames: Set<String> = emptySet()): Long {
+        val root = runCatching { cacheDir.canonicalFile }.getOrDefault(cacheDir)
+        var freed = 0L
+        root.listFiles()?.forEach { file ->
+            val name = file.name
+            val allowed = name in rebuildableNames || name.startsWith("thumb-")
+            if (!allowed || name in activeNames) return@forEach
+            val target = runCatching { file.canonicalFile }.getOrNull() ?: return@forEach
+            if (!target.path.startsWith(root.path + File.separator)) return@forEach
+            freed += size(file)
+            runCatching {
+                if (target.isDirectory) target.deleteRecursively() else target.delete()
+            }
+        }
+        return freed
     }
 }
 
@@ -875,9 +923,11 @@ object FaultReport {
             addProperty("note", note.take(300))
         })
         if (lastFault != null) {
+            // R16：默认报告只导出白名单错误代码/操作类别；异常原文可能夹带私人内容，留在本机单独审查。
+            val code = faultCode(lastFault.source)
             root.add("lastFault", JsonObject().apply {
-                addProperty("message", lastFault.message.take(300))
-                addProperty("source", lastFault.source.take(40))
+                addProperty("code", code)
+                addProperty("category", faultCategory(code))
                 addProperty("at", lastFault.at)
             })
         }
@@ -886,5 +936,22 @@ object FaultReport {
                 .forEach { add(it) }
         })
         return com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(root)
+    }
+
+    private val sourceCodes = mapOf(
+        "保存操作" to "save", "导入PDF" to "pdf-import", "保存文字资料" to "text-save",
+        "资料OCR" to "ocr", "课表识别" to "timetable-ai", "AI分题" to "split-ai",
+        "目录识别" to "toc-ai", "题目追问" to "follow-up", "AI分析" to "analysis-ai",
+        "讲题反馈" to "explain-ai", "结束整卷" to "paper-exam-finish", "截图" to "screenshot"
+    )
+
+    fun faultCode(source: String): String = sourceCodes[source] ?: "other"
+
+    fun faultCategory(code: String): String = when (code) {
+        "save", "text-save", "pdf-import" -> "保存失败"
+        "ocr", "analysis-ai", "follow-up", "split-ai", "toc-ai", "explain-ai" -> "其他"
+        "timetable-ai" -> "排程与任务"
+        "paper-exam-finish" -> "保存失败"
+        else -> "其他"
     }
 }

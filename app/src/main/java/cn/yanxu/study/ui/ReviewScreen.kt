@@ -30,7 +30,7 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 
-@Composable fun ReviewScreen(vm: StudyViewModel,s: StudySnapshot,onOpenHub:(Int)->Unit={},open: (String)->Unit) {
+@Composable fun ReviewScreen(vm: StudyViewModel,s: StudySnapshot,onOpenHub:(Int)->Unit={},onAskAi:(String)->Unit={},onOpenAiSettings:()->Unit={},open: (String)->Unit) {
     var tab by rememberSaveable{mutableIntStateOf(0)}
     Column(Modifier.fillMaxSize()) {
         val started=s.sessions.any{it.seconds>0} || s.attempts.isNotEmpty() || s.reflections.isNotEmpty() || s.exams.isNotEmpty() || s.wrong.isNotEmpty() || s.images.isNotEmpty()
@@ -38,7 +38,7 @@ import java.util.UUID
         ScrollableTabRow(tab,edgePadding=16.dp,containerColor=MaterialTheme.colorScheme.background,divider={}){listOf("学习报告","错题与复习","每日复盘","考试记录").forEachIndexed{i,t->Tab(tab==i,{tab=i},text={Text(t)})}}
         PageContent(tab,Modifier.weight(1f).fillMaxWidth()) { page-> when(page) {
             0 -> Statistics(vm,s)
-            1 -> WrongAndReview(vm,s,open,onOpenHub)
+            1 -> WrongAndReview(vm,s,open,onOpenHub,onAskAi,onOpenAiSettings)
             2 -> ReflectionScreen(vm,s)
             3 -> ExamsScreen(vm,s,open)
         } }
@@ -147,7 +147,7 @@ import java.util.UUID
     }
 }
 
-@Composable fun WrongAndReview(vm: StudyViewModel,s: StudySnapshot,open: (String)->Unit,onOpenHub:(Int)->Unit={}) {
+@Composable fun WrongAndReview(vm: StudyViewModel,s: StudySnapshot,open: (String)->Unit,onOpenHub:(Int)->Unit={},onAskAi:(String)->Unit={},onOpenAiSettings:()->Unit={}) {
     var redo by remember{mutableStateOf<WrongQuestion?>(null)}
     var wrongFilter by rememberSaveable{mutableIntStateOf(2)}
     var wrongSubject by rememberSaveable{mutableStateOf("all")}
@@ -249,7 +249,7 @@ import java.util.UUID
         if(s.reviews.isEmpty() && s.wrong.isEmpty())item{Text("完成学习任务后，这里会出现复习安排。")}
     }
     if(comparePicker)WrongComparePicker(s,{comparePicker=false}){ids->compareIds=ids;compareShow=true;comparePicker=false}
-    if(bankOpen)WrongBankScreen(vm,s,open){bankOpen=false}
+    if(bankOpen)WrongBankScreen(vm,s,open,{bankOpen=false},onOpenAiSettings=onOpenAiSettings,onAskAi=onAskAi)
     if(vocabOpen)VocabBookDialog(vm,s){vocabOpen=false}
     if(paperReviewIds.isNotEmpty())ReviewRoundDialog(vm,s,paperReviewIds){paperReviewIds=emptyList()}
     if(compareShow && compareIds.size in 2..3)WrongCompareDialog(s,compareIds,{compareShow=false},open)

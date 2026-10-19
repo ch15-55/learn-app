@@ -47,7 +47,7 @@ import java.util.UUID
  * 筛选/随机复习（不泄答案、排除已会）→ 连续有效答对后按用户确认的规则归档。
  */
 @Composable
-fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> Unit, close: () -> Unit) {
+fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> Unit, close: () -> Unit, onOpenAiSettings: ()->Unit = {}, onAskAi: (String)->Unit = {}) {
     var captureOpen by rememberSaveable { mutableStateOf(false) }
     var ruleOpen by rememberSaveable { mutableStateOf(false) }
     var detailId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -165,7 +165,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     if (ruleOpen) WrongRuleDialog(vm, rule) { ruleOpen = false }
     detailId?.let { id ->
         s.wrong.find { it.id == id }?.let { wrong ->
-            WrongBankDetail(vm, s, wrong, openTask = openTask, close = { detailId = null })
+            WrongBankDetail(vm, s, wrong, openTask = openTask, close = { detailId = null }, onOpenAiSettings = onOpenAiSettings, onAskAi = onAskAi)
         }
     }
     if (reviewOpen && reviewIds.isNotEmpty()) {
@@ -619,7 +619,7 @@ private fun SplitCaptureDialog(
 private fun <T> List<T>.replaceAt(index: Int, value: T): List<T> = toMutableList().also { it[index] = value }
 
 @Composable
-private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, openTask: (String) -> Unit, close: () -> Unit) {
+private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, openTask: (String) -> Unit, close: () -> Unit, onOpenAiSettings: ()->Unit = {}, onAskAi: (String)->Unit = {}) {
     val meta = s.wrongMeta(wrong.id) ?: s.synthesizedWrongMeta(wrong)
     val events = s.wrongEvents(wrong.id)
     val progress = evaluateWrong(wrong, meta, events, s.wrongRule())
@@ -628,7 +628,6 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
     var showAnswer by rememberSaveable { mutableStateOf(false) }
     var scopeOpen by rememberSaveable { mutableStateOf(false) }
     var wantFull by rememberSaveable { mutableStateOf(false) }
-    var keyOpen by rememberSaveable { mutableStateOf(false) }
     var followScope by rememberSaveable { mutableStateOf(false) }
     var explainOpen by rememberSaveable { mutableStateOf(false) }
     var pendingKind by rememberSaveable { mutableStateOf(FollowUpKinds.WHY) }
@@ -642,6 +641,7 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
     var baseDifficulty by rememberSaveable { mutableIntStateOf(meta.baseDifficulty) }
     var personalDifficulty by rememberSaveable { mutableIntStateOf(meta.personalDifficulty) }
     var method by rememberSaveable { mutableStateOf(meta.method) }
+    var nodeChoice by rememberSaveable { mutableStateOf(meta.nodeId) }
     var answerEdit by rememberSaveable { mutableStateOf(meta.aiAnswer.ifBlank { wrong.solution }) }
     var userWork by rememberSaveable { mutableStateOf("") }
     val images = s.images.filter { it.id in meta.tags.map { t -> t.imageId } }
@@ -685,6 +685,35 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                             TextButton({ explainOpen = true }) { Text("我来讲这道题") }
                         }
                     }
+                    if (meta.aiSuggestedMethod.isNotBlank() || meta.aiSuggestedErrorTypes.isNotEmpty() ||
+                        meta.aiSuggestedKnowledgeIds.isNotEmpty() || meta.aiSuggestedBaseDifficulty > 0 ||
+                        meta.aiSuggestedPersonalDifficulty > 0) {
+                        SurfaceCard {
+                            Text("AI 建议（未自动应用）", style = MaterialTheme.typography.titleMedium)
+                            if (meta.aiSuggestedErrorTypes.isNotEmpty()) Text("错因建议：${meta.aiSuggestedErrorTypes.joinToString("、")}", style = MaterialTheme.typography.bodySmall)
+                            if (meta.aiSuggestedBaseDifficulty > 0 || meta.aiSuggestedPersonalDifficulty > 0) {
+                                Text("难度建议：题目 ${meta.aiSuggestedBaseDifficulty} · 个人 ${meta.aiSuggestedPersonalDifficulty}", style = MaterialTheme.typography.bodySmall)
+                            }
+                            if (meta.aiSuggestedMethod.isNotBlank()) Text("方法建议：${meta.aiSuggestedMethod}", style = MaterialTheme.typography.bodySmall)
+                            if (meta.aiSuggestedKnowledgeIds.isNotEmpty()) {
+                                Text("知识点候选（点选后才能改归属）：", style = MaterialTheme.typography.bodySmall)
+                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    meta.aiSuggestedKnowledgeIds.forEach { id ->
+                                        val title = s.nodes.find { it.id == id }?.title ?: id
+                                        FilterChip(nodeChoice == id, { nodeChoice = id }, label = { Text(title) })
+                                    }
+                                }
+                            }
+                            Text("置信度 ${"%.2f".format(meta.aiConfidence)}；置信度高也不代表已掌握，不会改成绩或归档。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            TextButton({
+                                errorTypes = meta.aiSuggestedErrorTypes.ifEmpty { errorTypes }
+                                if (meta.aiSuggestedBaseDifficulty > 0) baseDifficulty = meta.aiSuggestedBaseDifficulty
+                                if (meta.aiSuggestedPersonalDifficulty > 0) personalDifficulty = meta.aiSuggestedPersonalDifficulty
+                                if (meta.aiSuggestedMethod.isNotBlank()) method = meta.aiSuggestedMethod
+                                editTags = true
+                            }) { Text("把建议带入下方更正") }
+                        }
+                    }
                     if (editTags) SurfaceCard {
                         OutlinedTextField(statementEdit, { statementEdit = it }, Modifier.fillMaxWidth(), label = { Text("校正题干") }, minLines = 2)
                         Text("错因", style = MaterialTheme.typography.labelLarge)
@@ -701,13 +730,9 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                         Field("题型/方法", method, { method = it })
                         OutlinedTextField(answerEdit, { answerEdit = it }, Modifier.fillMaxWidth(), label = { Text("参考答案/订正") }, minLines = 2)
                         TextButton({
-                            vm.act("标签已更正") {
-                                vm.repo.updateWrongMeta(wrong.id) {
-                                    it.copy(statement = statementEdit, errorTypes = errorTypes, baseDifficulty = baseDifficulty,
-                                        personalDifficulty = personalDifficulty, method = method, aiAnswer = answerEdit)
-                                }
+                            vm.confirmWrongClassification(wrong.id, nodeChoice, errorTypes, baseDifficulty, personalDifficulty, method, statementEdit) {
+                                editTags = false
                             }
-                            editTags = false
                         }) { Text("保存更正") }
                         if (meta.originalRecognition.isNotBlank() && meta.originalRecognition != statementEdit &&
                             meta.originalRecognition.length <= 30 && statementEdit.length <= 30
@@ -778,14 +803,15 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                         OutlinedTextField(userWork, { userWork = it }, Modifier.fillMaxWidth(), label = { Text("我的思路/作答（可留空；留空时不会编造你错在哪一步）") }, minLines = 2)
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             TextButton({
-                                if (!vm.hasAiKey()) { keyOpen = true; return@TextButton }
+                                if (!vm.hasAiKey()) { onOpenAiSettings(); return@TextButton }
                                 wantFull = false; scopeOpen = true
                             }, enabled = ai?.status != AiRequestState.RUNNING) { Text("只指出问题") }
                             TextButton({
-                                if (!vm.hasAiKey()) { keyOpen = true; return@TextButton }
+                                if (!vm.hasAiKey()) { onOpenAiSettings(); return@TextButton }
                                 wantFull = true; scopeOpen = true
                             }, enabled = ai?.status != AiRequestState.RUNNING) { Text("并展开答案") }
-                            TextButton({ keyOpen = true }) { Text("本地密钥") }
+                            TextButton({ onOpenAiSettings() }) { Text("AI 与 DeepSeek 设置") }
+                            TextButton({ onAskAi(wrong.id) }) { Text("继续问 AI（多轮）") }
                         }
                         Text("AI 建议可更正，不会直接改成绩、书签、掌握状态、计划或删除记录。", style = MaterialTheme.typography.labelSmall)
                     }
@@ -794,7 +820,7 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             listOf(FollowUpKinds.WHY, FollowUpKinds.CONDITION, FollowUpKinds.REPHRASE).forEach { k ->
                                 TextButton({
-                                    if (!vm.hasAiKey()) { keyOpen = true; return@TextButton }
+                                    if (!vm.hasAiKey()) { onOpenAiSettings(); return@TextButton }
                                     pendingKind = k
                                     pendingQuestion = FollowUpPrompt.defaultQuestion(k)
                                     followScope = true
@@ -804,7 +830,7 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                         OutlinedTextField(followText, { followText = it }, Modifier.fillMaxWidth(), label = { Text("自己问（可选）") }, minLines = 2)
                         TextButton({
                             if (followText.isBlank()) return@TextButton
-                            if (!vm.hasAiKey()) { keyOpen = true; return@TextButton }
+                            if (!vm.hasAiKey()) { onOpenAiSettings(); return@TextButton }
                             pendingKind = FollowUpKinds.CUSTOM
                             pendingQuestion = followText
                             followScope = true
@@ -881,7 +907,7 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
             dismissButton = { TextButton({ followScope = false }) { Text("取消") } }
         )
     }
-    if (keyOpen) KeyDialog(vm) { keyOpen = false }
+
     if (disputeOpen) DisputeDialog(vm, wrong, meta) { disputeOpen = false }
     if (explainOpen) ExplainDialog(vm, s, wrong, meta) { explainOpen = false }
 }

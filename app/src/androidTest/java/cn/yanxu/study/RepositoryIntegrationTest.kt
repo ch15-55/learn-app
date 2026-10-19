@@ -43,7 +43,7 @@ class RepositoryIntegrationTest {
         assertEquals(2,repo.snapshot().images.size)
         repo.saveSession(t,"session",300)
         val current=repo.snapshot().tasks.first{it.id==t.id}
-        repo.complete(current,60,1,"","基础","概念不清",repo.snapshot().progress(current.nodeId).copy(nextExercise="2"))
+        repo.complete(current,60,1,"","基础","概念不清",repo.snapshot().progress(current.nodeId).copy(locator="P2", nextExercise="2"))
         val image=repo.snapshot().images.first()
         repo.addWrong(t,image,"概念不清","混淆定义","重新解释定义并练习")
         var s=repo.snapshot()
@@ -147,7 +147,7 @@ class RepositoryIntegrationTest {
         var rejected=false
         try{repo.complete(t,90,0,"","基础","")}catch(e:IllegalArgumentException){rejected=true}
         assertTrue(rejected);assertTrue(repo.snapshot().attempts.isEmpty())
-        repo.complete(t,90,0,"纸质练习，已核对答案","基础","",repo.snapshot().progress(t.nodeId).copy(nextExercise="2"))
+        repo.complete(t,90,0,"纸质练习，已核对答案","基础","",repo.snapshot().progress(t.nodeId).copy(locator="P2", nextExercise="2"))
         assertEquals(1,repo.snapshot().attempts.size)
     }
 
@@ -226,7 +226,7 @@ class RepositoryIntegrationTest {
     @Test fun queuedStepUpdatesAndSubmissionKeepAllProgress()=runBlocking {
         val stale=repo.snapshot().tasks.first{it.date==today.toString()}
         repo.toggleStep(stale.id,0);repo.toggleStep(stale.id,1)
-        repo.complete(stale,90,0,"Paper practice","基础","",repo.snapshot().progress(stale.nodeId).copy(nextExercise="2"))
+        repo.complete(stale,90,0,"Paper practice","基础","",repo.snapshot().progress(stale.nodeId).copy(locator="P2", nextExercise="2"))
         val saved=repo.snapshot().tasks.first{it.id==stale.id}
         assertEquals(3,saved.steps)
         assertEquals("等待复习",saved.status)
@@ -284,7 +284,7 @@ class RepositoryIntegrationTest {
         repo.dao.clearTasks()
         repo.plan(today,now=today.atTime(8,0))
         val morning=repo.snapshot().tasks.first{it.date==today.toString() && it.kind=="理解" && it.nodeId.startsWith("math")}
-        repo.complete(morning,90,0,"Paper work","基础","",repo.snapshot().progress(morning.nodeId).copy(nextExercise="2"))
+        repo.complete(morning,90,0,"Paper work","基础","",repo.snapshot().progress(morning.nodeId).copy(locator="P2", nextExercise="2"))
         repo.plan(today,now=today.atTime(16,49))
         val after=repo.snapshot()
         assertEquals("等待复习",after.tasks.first{it.id==morning.id}.status)

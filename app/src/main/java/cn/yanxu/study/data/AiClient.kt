@@ -23,9 +23,30 @@ data class AiHttpResponse(val code: Int, val body: String)
 /** 可替换的传输层，便于在没有真实密钥时用假服务验证全部错误路径。 */
 interface AiTransport {
     suspend fun post(url: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): AiHttpResponse
+
+    /** 认证/模型查询只需要 GET；假传输可以只实现 post，默认明确报不支持。 */
+    suspend fun get(url: String, headers: Map<String, String>, timeoutMs: Int): AiHttpResponse =
+        throw UnsupportedOperationException("GET is not supported by this transport")
 }
 
 class UrlConnectionTransport : AiTransport {
+    override suspend fun get(url: String, headers: Map<String, String>, timeoutMs: Int): AiHttpResponse =
+        withContext(Dispatchers.IO) {
+            val connection = (URL(url).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = timeoutMs
+                readTimeout = timeoutMs
+                headers.forEach { (k, v) -> setRequestProperty(k, v) }
+            }
+            try {
+                val code = connection.responseCode
+                val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+                AiHttpResponse(code, stream?.bufferedReader()?.use { it.readText() }?.take(1024 * 1024).orEmpty())
+            } finally {
+                connection.disconnect()
+            }
+        }
+
     override suspend fun post(url: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): AiHttpResponse =
         withContext(Dispatchers.IO) {
             val connection = (URL(url).openConnection() as HttpURLConnection).apply {
@@ -68,7 +89,9 @@ data class AiWrongInput(
     val correction: String,
     val userWork: String,
     val images: List<AiWireImage>,
-    val wantFullAnswer: Boolean
+    val wantFullAnswer: Boolean,
+    /** 现有稳定知识点 ID 与标题，AI 只能从中建议，不能编造新 ID。 */
+    val knowledgeCandidates: List<Pair<String, String>> = emptyList()
 )
 
 sealed class AiServiceResult {
@@ -109,6 +132,10 @@ class DeepSeekService(
         if (key.isBlank()) return Raw.Fail(AiErrors.AUTH, "还没有配置 DeepSeek API 密钥。可以先用离线保存和手动复习。")
         val body = runCatching { AiWire.requestBody(model, userText, images, maxTokens, system, jsonMode) }
             .getOrElse { return Raw.Fail(AiErrors.BAD_REQUEST, it.message ?: "无法组装请求") }
+        return postChat(body, key)
+    }
+
+    private suspend fun postChat(body: String, key: String): Raw {
         val response = try {
             transport.post("${baseUrl.trimEnd('/')}/chat/completions", mapOf("Authorization" to "Bearer $key"), body.toByteArray(), timeoutMs)
         } catch (e: SocketTimeoutException) {
@@ -131,14 +158,19 @@ class DeepSeekService(
         }
         return when (val parsed = AiWire.parse(response.body)) {
             is AiWireReply.Fail -> Raw.Fail(parsed.kind, AiErrors.message(parsed.kind))
-            is AiWireReply.Ok -> Raw.Ok(parsed.content, parsed.inputTokens, parsed.outputTokens, parsed.model.ifBlank { model })
+            is AiWireReply.Ok -> if (parsed.truncated) {
+                // R18：截断输出不能当成完整 OCR/分析成功，更不能覆盖已确认内容。
+                Raw.Fail(AiErrors.TRUNCATED, AiErrors.message(AiErrors.TRUNCATED))
+            } else {
+                Raw.Ok(parsed.content, parsed.inputTokens, parsed.outputTokens, parsed.model.ifBlank { model })
+            }
         }
     }
 
     suspend fun analyze(input: AiWrongInput): AiServiceResult {
         val userText = AiPrompts.wrongAnalysis(
             input.subject, input.chapter, input.nodeTitle, input.statement,
-            input.correction, input.userWork, input.wantFullAnswer
+            input.correction, input.userWork, input.wantFullAnswer, input.knowledgeCandidates
         )
         return when (val raw = chat(AiPrompts.SYSTEM, userText, input.images)) {
             is Raw.Fail -> AiServiceResult.Failure(raw.kind, raw.message, raw.retryable, raw.maybeCharged)
@@ -208,6 +240,109 @@ class DeepSeekService(
                 ?: AiFollowUpResult.Failure(AiErrors.PARSE, "回答为空，未保存；本地记录仍在")
         }
     }
+
+    /**
+     * 真正的多轮对话：保留逐条 role，不把历史折叠成一段提示词。
+     * 截断时返回 truncated=true 和部分内容，由 UI 明确标记，不冒充完整回答。
+     */
+    suspend fun chatConversation(messages: List<AiWireMessage>, maxTokens: Int = 2048): AiChatResult {
+        val key = keyProvider()?.trim().orEmpty()
+        if (key.isBlank()) return AiChatResult.Failure(AiErrors.AUTH, "还没有配置 DeepSeek API 密钥。请先在「我的 → AI 与 DeepSeek」保存。")
+        val body = runCatching { AiWire.requestBodyMessages(model, messages, maxTokens) }
+            .getOrElse { return AiChatResult.Failure(AiErrors.BAD_REQUEST, it.message ?: "无法组装请求") }
+        val response = try {
+            transport.post("${baseUrl.trimEnd('/')}/chat/completions", mapOf("Authorization" to "Bearer $key"), body.toByteArray(), timeoutMs)
+        } catch (e: SocketTimeoutException) {
+            return AiChatResult.Failure(AiErrors.TIMEOUT, AiErrors.message(AiErrors.TIMEOUT), maybeCharged = true)
+        } catch (e: UnknownHostException) {
+            return AiChatResult.Failure(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK), retryable = true)
+        } catch (e: java.io.IOException) {
+            return AiChatResult.Failure(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK), retryable = true)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return AiChatResult.Failure(AiErrors.UNKNOWN, AiErrors.message(AiErrors.UNKNOWN), maybeCharged = true)
+        }
+        if (response.code !in 200..299) {
+            val kind = AiErrors.fromHttp(response.code)
+            return AiChatResult.Failure(
+                kind, AiErrors.message(kind) + "（服务端 ${response.code}）",
+                retryable = kind == AiErrors.RATE || kind == AiErrors.SERVER
+            )
+        }
+        return when (val parsed = AiWire.parse(response.body)) {
+            is AiWireReply.Fail -> if (parsed.kind == AiErrors.TRUNCATED) {
+                AiChatResult.Success(parsed.partial, true, 0, 0, model)
+            } else {
+                AiChatResult.Failure(parsed.kind, AiErrors.message(parsed.kind), partial = parsed.partial)
+            }
+            is AiWireReply.Ok -> AiChatResult.Success(
+                parsed.content, parsed.truncated, parsed.inputTokens, parsed.outputTokens, parsed.model.ifBlank { model }
+            )
+        }
+    }
+
+    /**
+     * 只做认证/模型查询，不调用生成接口，因此不会产生生成费用。
+     * 官方接口：GET https://api.deepseek.com/models ，使用同一 Bearer 密钥。
+     */
+    suspend fun testConnection(): AiConnectionResult {
+        val key = keyProvider()?.trim().orEmpty()
+        if (key.isBlank()) return AiConnectionResult.NotConfigured
+        val response = try {
+            transport.get("${baseUrl.trimEnd('/')}/models", mapOf("Authorization" to "Bearer $key"), 20_000)
+        } catch (e: SocketTimeoutException) {
+            return AiConnectionResult.Failure(AiErrors.TIMEOUT, AiErrors.message(AiErrors.TIMEOUT))
+        } catch (e: UnknownHostException) {
+            return AiConnectionResult.Failure(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK))
+        } catch (e: java.io.IOException) {
+            return AiConnectionResult.Failure(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK))
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: UnsupportedOperationException) {
+            return AiConnectionResult.Failure(AiErrors.UNKNOWN, "当前测试传输层不支持模型查询")
+        } catch (e: Exception) {
+            return AiConnectionResult.Failure(AiErrors.UNKNOWN, AiErrors.message(AiErrors.UNKNOWN))
+        }
+        if (response.code !in 200..299) {
+            val kind = AiErrors.fromHttp(response.code)
+            return AiConnectionResult.Failure(kind, AiErrors.message(kind) + "（服务端 ${response.code}）")
+        }
+        val root = runCatching { com.google.gson.JsonParser.parseString(response.body).asJsonObject }.getOrNull()
+            ?: return AiConnectionResult.Failure(AiErrors.PARSE, "模型列表不是 JSON")
+        val data = root.getAsJsonArray("data") ?: return AiConnectionResult.Failure(AiErrors.PARSE, "模型列表缺少 data")
+        val models = data.mapNotNull { element ->
+            if (!element.isJsonObject) return@mapNotNull null
+            val id = element.asJsonObject.get("id") ?: return@mapNotNull null
+            if (id.isJsonPrimitive && id.asJsonPrimitive.isString) id.asString else null
+        }.distinct()
+        if (models.isEmpty()) return AiConnectionResult.Failure(AiErrors.PARSE, "模型列表为空或格式不正确")
+        return AiConnectionResult.Success(models, model in models)
+    }
+}
+
+sealed class AiChatResult {
+    data class Success(
+        val text: String,
+        val truncated: Boolean,
+        val inputTokens: Long,
+        val outputTokens: Long,
+        val model: String
+    ) : AiChatResult()
+
+    data class Failure(
+        val kind: String,
+        val message: String,
+        val retryable: Boolean = false,
+        val maybeCharged: Boolean = false,
+        val partial: String = ""
+    ) : AiChatResult()
+}
+
+sealed class AiConnectionResult {
+    object NotConfigured : AiConnectionResult()
+    data class Success(val models: List<String>, val selectedModelAvailable: Boolean) : AiConnectionResult()
+    data class Failure(val kind: String, val message: String) : AiConnectionResult()
 }
 
 data class AiFollowUpInput(

@@ -1,0 +1,29 @@
+{
+  "version": "2.0.3",
+  "versionCode": 46,
+  "apkSha256": "95749e21acfbe058c343dc40a224782dc3fed88701a7183b2ba9ed9d220bde11",
+  "apkBytes": 18837617,
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+  "jvm": { "classes": 63, "tests": 445, "failed": 0, "skipped": 0 },
+  "device": {
+    "newAndAudit202": { "tests": 21, "passed": 21, "failed": 0 },
+    "legacySuitesAnd1717Contract": { "tests": 38, "passed": 38, "failed": 0 },
+    "ui1717": { "tests": 18, "passed": 17, "failed": 1, "failure": "C61 tool-assisted quiz resume" },
+    "phoneGuard": { "tests": 1, "passed": 1 },
+    "rebootTimer": { "seed": 1, "verifyAfterRealReboot": 1, "passed": 2 }
+  },
+  "realDeepSeek": {
+    "modelsEndpoint": "HTTP 401 with synthetic key; official endpoint reachable",
+    "generation": "NOT RUN (no valid user key)",
+    "billing": "No generation call; no fee estimate"
+  },
+  "knownLimitations": [
+    "Real valid-key generation/OCR/timetable/split/toc/explain/follow-up not verified",
+    "C61 still fails; not claimed as passing",
+    "No new physical OPPO/Android 16/TalkBack/landscape full pass",
+    "UI walkthrough uses a synthetic invalid key for auth/error paths"
+  ],
+  "evidenceDir": "dist/validation/2.0.3",
+  "delivery": "requirements/delivery-2.0.3-final.md",
+  "remediation": "requirements/acceptance-2.0.3-remediation.md"
+}

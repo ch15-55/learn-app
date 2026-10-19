@@ -27,6 +27,7 @@ fun StudyHubScreen(
     s: StudySnapshot,
     initialTab: Int,
     openTask: (String) -> Unit,
+    onAskAi: (String, String, Int) -> Unit = { _, _, _ -> },
     back: () -> Unit
 ) {
     var tab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 5)) }
@@ -45,7 +46,7 @@ fun StudyHubScreen(
         }
         PageContent(tab, Modifier.weight(1f).fillMaxWidth()) { page ->
             when (page) {
-                0 -> SearchTab(vm, s, openTask)
+                0 -> SearchTab(vm, s, openTask, onAskAi)
                 1 -> ConceptCardsTab(vm, s)
                 2 -> BookshelfTab(vm, s, openTask)
                 3 -> MilestonesTab(s, openTask)
@@ -61,7 +62,7 @@ fun StudyHubScreen(
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun SearchTab(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> Unit) {
+private fun SearchTab(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> Unit, onAskAi: (String, String, Int) -> Unit = { _, _, _ -> }) {
     var query by rememberSaveable { mutableStateOf("") }
     var detailCard by remember { mutableStateOf<ConceptCard?>(null) }
     var detailWrong by remember { mutableStateOf<WrongQuestion?>(null) }
@@ -121,7 +122,7 @@ private fun SearchTab(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -
             }
         }, confirmButton = { TextButton({ detailReflection = null }) { Text("关闭") } })
     }
-    if(materialOpen)MaterialSearchDialog(vm,s,{materialOpen=false},openTask)
+    if(materialOpen)MaterialSearchDialog(vm,s,{materialOpen=false},openTask,onAskAi)
 }
 
 // ---------------------------------------------------------------------------

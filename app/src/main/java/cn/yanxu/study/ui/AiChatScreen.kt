@@ -1,0 +1,411 @@
+package cn.yanxu.study.ui
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Send
+import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import cn.yanxu.study.data.*
+import cn.yanxu.study.engine.AiErrors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.time.Instant
+import java.time.ZoneId
+
+/**
+ * 真正的多轮 AI 对话页：历史会话、真实多轮上下文、草稿、附件、停止与重试。
+ * 首版使用非流式请求：等待期间可停止、可离开、可查看旧消息；不做假打字动画。
+ */
+@Composable
+fun AiChatScreen(
+    vm: StudyViewModel,
+    initialSessionId: String? = null,
+    contextType: String? = null,
+    contextId: String? = null,
+    contextPage: Int = 0,
+    onBack: () -> Unit,
+    onOpenSettings: () -> Unit
+) {
+    val context = LocalContext.current
+    val sessions by vm.chatSessions.collectAsStateWithLifecycle()
+    val busy by vm.chatBusy.collectAsStateWithLifecycle()
+    var sessionId by rememberSaveable { mutableStateOf(initialSessionId) }
+    var historyOpen by rememberSaveable { mutableStateOf(false) }
+    var error by rememberSaveable { mutableStateOf("") }
+    var created by rememberSaveable { mutableStateOf(initialSessionId != null) }
+    val session = sessions.find { it.id == sessionId }
+    val running = busy.contains(sessionId) || session?.running != null
+
+    LaunchedEffect(Unit) { vm.refreshChats() }
+    LaunchedEffect(sessionId) {
+        if (sessionId == null && !created) {
+            created = true
+            val chatContext = if (!contextType.isNullOrBlank() && !contextId.isNullOrBlank()) vm.chatContext(contextType, contextId, contextPage) else null
+            vm.newChat(chatContext, onReady = { sessionId = it }, onError = { error = it })
+        }
+    }
+
+    var input by rememberSaveable(sessionId) { mutableStateOf(session?.draft.orEmpty()) }
+    var draftLoaded by remember(sessionId) { mutableStateOf(false) }
+    LaunchedEffect(sessionId, session?.id) {
+        if (!draftLoaded && session != null) { input = session.draft; draftLoaded = true }
+    }
+    val listState = rememberLazyListState()
+    var follow by remember { mutableStateOf(true) }
+    LaunchedEffect(listState) {
+        snapshotFlow { listState.isScrollInProgress to listState.canScrollForward }.collect { (scrolling, canForward) ->
+            if (scrolling) follow = !canForward
+        }
+    }
+    val messageKey = session?.messages?.lastOrNull()?.let { "${it.id}:${it.status}:${it.text.length}" }
+    LaunchedEffect(messageKey) {
+        val count = session?.messages?.size ?: 0
+        if (follow && count > 0) listState.animateScrollToItem(count - 1)
+    }
+
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null && sessionId != null) vm.addChatAttachment(sessionId!!, uri) { error = it }
+    }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val scope = rememberCoroutineScope()
+    fun send() {
+        val id = sessionId ?: return
+        if (running) { error = "这次回复还在进行中，重复点击不会再次发送"; return }
+        val attachments = session?.draftAttachments.orEmpty()
+        if (input.isBlank() && attachments.isEmpty()) { error = "先输入问题，或选择一张图片"; return }
+        val text = input
+        follow = true
+        keyboard?.hide()
+        vm.sendChat(id, text) { err -> error = err }
+        input = ""
+    }
+
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onBack) { Icon(Icons.Outlined.ArrowBack, "返回") }
+            Column(Modifier.weight(1f)) {
+                Text(session?.displayTitle ?: "AI 助手", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                Text("DeepSeek · 多轮对话", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            IconButton({ historyOpen = true }) { Icon(Icons.Outlined.History, "历史会话") }
+            IconButton({
+                vm.newChat(null, onReady = { sessionId = it; draftLoaded = false }, onError = { error = it })
+            }) { Icon(Icons.Outlined.Add, "新对话") }
+        }
+        if (!vm.hasAiKey()) {
+            Surface(color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("还没有配置 DeepSeek 密钥；可以先看页面，发送前需要配置。", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                    TextButton(onOpenSettings) { Text("去设置") }
+                }
+            }
+        }
+        session?.context?.let { ctx ->
+            SurfaceCard(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("已带入：${ctx.sourceLabel.ifBlank { ctx.title }}", Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    TextButton({ vm.clearChatContext(ctx.id) }) { Text("移除") }
+                }
+                if (ctx.excerpt.isNotBlank()) {
+                    DetailDisclosure("查看将发送的上下文（${ctx.excerpt.length} 字${if (ctx.page != null) " · 第 ${ctx.page} 页" else ""}）") {
+                        Text(ctx.excerpt.take(3000), style = MaterialTheme.typography.bodySmall)
+                    }
+                } else {
+                    Text("只带入位置标签，没有附加正文；不会自动上传整本书或全部资料。", style = MaterialTheme.typography.labelSmall)
+                }
+            }
+        }
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            if (session == null || session.messages.isEmpty()) {
+                item {
+                    SurfaceCard {
+                        Text("可以直接提问，不必先选科目、章节或错因。", style = MaterialTheme.typography.titleMedium)
+                        Text("同一会话会保留必要的已确认前文；新会话不会混进上一会话的题目。", style = MaterialTheme.typography.bodySmall)
+                        Text("对话只作学习参考，不会改任务、课表、错题、掌握度或计时。", style = MaterialTheme.typography.labelSmall)
+                        if (!vm.hasAiKey()) TextButton(onOpenSettings) { Text("先配置 DeepSeek") }
+                    }
+                }
+            }
+            items(session?.messages.orEmpty(), key = { it.id }) { message ->
+                ChatBubble(vm, message, running = running && message.id == session?.running?.id, onRetry = {
+                    sessionId?.let { vm.retryChat(it, message.id) { err -> error = err } }
+                })
+            }
+        }
+        Box(Modifier.fillMaxWidth()) {
+            if (listState.canScrollForward) {
+                FilledTonalButton(
+                    { follow = true; scope.launch { listState.animateScrollToItem((session?.messages?.size ?: 1) - 1) } },
+                    Modifier.align(Alignment.TopCenter)
+                ) { Text("回到底部") }
+            }
+        }
+        session?.running?.let { msg ->
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                Text("正在等待 DeepSeek 回复…（非流式，完成后一次显示）", Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.labelSmall)
+                TextButton({ sessionId?.let { vm.stopChat(it) } }) { Text("停止本次生成") }
+            }
+        }
+        session?.draftAttachments?.takeIf { it.isNotEmpty() }?.let { attachments ->
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                attachments.forEach { attachment -> DraftAttachment(vm, sessionId ?: "", attachment) }
+            }
+        }
+        if (error.isNotBlank()) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(error, Modifier.weight(1f), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                TextButton({ error = "" }) { Text("知道了") }
+            }
+        }
+        Surface(tonalElevation = 3.dp) {
+            Row(Modifier.fillMaxWidth().imePadding().padding(8.dp), verticalAlignment = Alignment.Bottom) {
+                IconButton({ picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, enabled = sessionId != null && !running) {
+                    Icon(Icons.Outlined.Image, "添加图片")
+                }
+                OutlinedTextField(
+                    value = input,
+                    onValueChange = {
+                        input = it
+                        sessionId?.let { id -> vm.saveChatDraft(id, it) }
+                    },
+                    modifier = Modifier.weight(1f),
+                    placeholder = { Text("输入问题，可复制公式/代码") },
+                    maxLines = 5,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(onSend = { send() })
+                )
+                IconButton(onClick = { send() }, enabled = sessionId != null && !running && (input.isNotBlank() || (session?.draftAttachments?.isNotEmpty() == true))) {
+                    Icon(Icons.Outlined.Send, "发送")
+                }
+            }
+        }
+    }
+
+    if (historyOpen) {
+        SessionHistoryDialog(
+            sessions = sessions,
+            currentId = sessionId,
+            onDismiss = { historyOpen = false },
+            onOpen = { historyOpen = false; sessionId = it; draftLoaded = false; error = "" },
+            onDelete = { id ->
+                vm.deleteChat(id)
+                if (id == sessionId) { historyOpen = false; onBack() }
+            },
+            onNew = { historyOpen = false; vm.newChat(null, onReady = { sessionId = it; draftLoaded = false }, onError = { error = it }) }
+        )
+    }
+}
+
+@Composable
+private fun ChatBubble(vm: StudyViewModel, message: ChatMessage, running: Boolean, onRetry: () -> Unit) {
+    val isUser = message.role == ChatMessage.USER
+    val context = LocalContext.current
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(if (isUser) 0.88f else 0.96f),
+            shape = RoundedCornerShape(18.dp),
+            color = if (isUser) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+            tonalElevation = if (isUser) 0.dp else 2.dp
+        ) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(if (isUser) "我" else "AI", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (message.text.isNotBlank()) MessageText(message.text, isUser)
+                message.attachments.forEach { attachment -> MessageAttachment(vm, attachment) }
+                when (message.status) {
+                    ChatMessage.RUNNING -> Text("等待回复…", style = MaterialTheme.typography.labelSmall)
+                    ChatMessage.TRUNCATED -> {
+                        Text("已截断 · 这不是完整回答", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                        TextButton(onRetry) { Text("重试这次回答") }
+                    }
+                    ChatMessage.FAILED -> {
+                        Text(message.error.ifBlank { AiErrors.message(message.errorKind) }, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                        TextButton(onRetry) { Text("重试（不重复提问）") }
+                    }
+                    ChatMessage.CANCELLED -> {
+                        Text("已停止生成；服务端是否已执行/计费无法由客户端确认。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        TextButton(onRetry) { Text("重新生成") }
+                    }
+                    ChatMessage.DONE -> {
+                        if (!isUser && message.model.isNotBlank()) Text(message.model, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (!isUser && message.text.isNotBlank()) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        TextButton({
+                            val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("AI 回答", message.text))
+                        }) { Text("复制回答") }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MessageText(text: String, isUser: Boolean) {
+    val context = LocalContext.current
+    val parts = remember(text) { splitCodeFences(text) }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        parts.forEach { part ->
+            if (part.first) {
+                Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = RoundedCornerShape(10.dp)) {
+                    Column(Modifier.padding(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(part.second.substringBefore('\n').ifBlank { "代码" }.take(40), style = MaterialTheme.typography.labelSmall)
+                            TextButton({
+                                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("代码", part.second))
+                            }) { Text("复制") }
+                        }
+                        val h = rememberScrollState()
+                        SelectionContainer {
+                            Text(
+                                part.second.trimEnd(),
+                                fontFamily = FontFamily.Monospace,
+                                style = MaterialTheme.typography.bodySmall,
+                                softWrap = false,
+                                modifier = Modifier.horizontalScroll(h)
+                            )
+                        }
+                    }
+                }
+            } else if (part.second.isNotBlank()) {
+                SelectionContainer {
+                    Text(part.second.trimEnd(), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}
+
+/** 只按 ``` 围栏切分，不假装渲染 Markdown；公式保持可复制的纯文本。 */
+private fun splitCodeFences(text: String): List<Pair<Boolean, String>> {
+    val out = mutableListOf<Pair<Boolean, String>>()
+    var index = 0
+    while (index < text.length) {
+        val start = text.indexOf("```", index)
+        if (start < 0) { out += false to text.substring(index); break }
+        if (start > index) out += false to text.substring(index, start)
+        val lineEnd = text.indexOf('\n', start + 3).let { if (it < 0) text.length else it }
+        val end = text.indexOf("```", lineEnd)
+        if (end < 0) { out += false to text.substring(start); break }
+        val code = text.substring(lineEnd, end)
+        out += true to code
+        index = end + 3
+    }
+    return out
+}
+
+@Composable
+private fun DraftAttachment(vm: StudyViewModel, sessionId: String, attachment: ChatAttachment) {
+    Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+        Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            AttachmentThumb(vm, attachment, 44)
+            Text(attachment.label.ifBlank { "图片" }, Modifier.padding(horizontal = 6.dp), style = MaterialTheme.typography.labelSmall)
+            TextButton({ vm.removeChatAttachment(sessionId, attachment.id) }) { Text("移除") }
+        }
+    }
+}
+
+@Composable
+private fun MessageAttachment(vm: StudyViewModel, attachment: ChatAttachment) {
+    Column {
+        AttachmentThumb(vm, attachment, 180)
+        Text("${attachment.label.ifBlank { "图片" }} · ${attachment.bytes / 1024}KB · 已随本次消息发送", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun AttachmentThumb(vm: StudyViewModel, attachment: ChatAttachment, maxHeight: Int) {
+    val bitmap by produceState<Bitmap?>(null, attachment.fileName) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val file = File(File(vm.repo.context.filesDir, "chat-files"), attachment.fileName)
+                if (!file.isFile) return@runCatching null
+                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeFile(file.path, bounds)
+                var sample = 1
+                while (maxOf(bounds.outWidth, bounds.outHeight) / sample > 900) sample *= 2
+                BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })
+            }.getOrNull()
+        }
+    }
+    bitmap?.let { Image(it.asImageBitmap(), "会话图片", Modifier.heightIn(max = maxHeight.dp)) }
+}
+
+@Composable
+private fun SessionHistoryDialog(
+    sessions: List<ChatSession>,
+    currentId: String?,
+    onDismiss: () -> Unit,
+    onOpen: (String) -> Unit,
+    onDelete: (String) -> Unit,
+    onNew: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("历史会话") },
+        text = {
+            Column {
+                if (sessions.isEmpty()) Text("还没有历史会话。", style = MaterialTheme.typography.bodySmall)
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    items(sessions, key = { it.id }) { session ->
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            TextButton({ onOpen(session.id) }, Modifier.weight(1f)) {
+                                Column(horizontalAlignment = Alignment.Start) {
+                                    Text((if (session.id == currentId) "● " else "") + session.displayTitle, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+                                    Text("${stamp(session.updatedAt)} · ${session.messages.size} 条消息", style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                            TextButton({ onDelete(session.id) }) { Text("删除") }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onNew) { Text("新对话") } },
+        dismissButton = { TextButton(onDismiss) { Text("关闭") } }
+    )
+}
+
+private fun stamp(at: Long): String =
+    Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()).toLocalDateTime().toString().replace('T', ' ').take(16)

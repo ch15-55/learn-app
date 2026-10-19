@@ -89,7 +89,8 @@ class BookEntryDeviceTest {
             rule.waitForIdle()
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("保存书签"))
             rule.onNodeWithText("保存书签").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick){it()}
-            try { rule.waitUntil(15000){rule.onAllNodesWithText("书签已保存，后续任务将从这里接着学").fetchSemanticsNodes().isNotEmpty()} }
+            // 2.0.x 的书签提示改为区分配卷状态；只要求真实保存成功，再继续核对页码与下一节。
+            try { rule.waitUntil(15000){rule.onAllNodesWithText("书签已保存", substring = true).fetchSemanticsNodes().isNotEmpty()} }
             catch(e:Throwable){ throw AssertionError(rule.onRoot().printToString(Int.MAX_VALUE),e) }
             val deadline2=System.currentTimeMillis()+15000
             var again=runBlocking{app.repository.snapshot().progress("cs-118")}

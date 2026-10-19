@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.*
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
@@ -69,19 +70,45 @@ fun DailyLineCard(s: StudySnapshot, date: String, masked: Boolean = false, onDon
 }
 
 @Composable
-fun DayDoneDialog(s: StudySnapshot, date: String, close: () -> Unit) {
+fun DayDoneDialog(vm: StudyViewModel, s: StudySnapshot, date: String, close: () -> Unit) {
     val summary = s.dayDoneSummary(date)
-    var encouraging by rememberSaveable(date) { mutableStateOf(true) }
+    val voice = runCatching { Voice.valueOf(s.motivationPreferences().finish) }.getOrDefault(Voice.ENCOURAGEMENT)
+    var line by remember(voice) { mutableStateOf<MotivationLine?>(null) }
+    var changing by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(voice) {
+        runCatching { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vm.repo.motivation.current(voice) } }
+            .onSuccess { line = it }
+            .onFailure { vm.message.value = "收尾文案暂时无法读取，其他记录不受影响" }
+    }
     AlertDialog(
         close,
         title = { Text("今天可以到这里") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    if (encouraging) "今天按实际排上的任务走到了完成线。做过的每一小步都算数，现在可以结束。"
-                    else "今日完成线已达到。剩余时间由你安排，不再追加任务。",
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                // R20：使用“收尾”偏好对应的文案库，点击换句并持久去重，不再在两句固定文字间循环。
+                SurfaceCard {
+                    Text(if (voice == Voice.ROAST) "收尾 · 狠话" else "收尾 · 鼓励", style = MaterialTheme.typography.labelMedium)
+                    line?.let { shown ->
+                        Text(shown.text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(
+                            if (shown.remaining > 0) "点一下换一句 · 还有 ${shown.remaining} 句没看过" else "这组文案已全部看过，已停止切换，避免重复。",
+                            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } ?: Text("正在读取文案…", style = MaterialTheme.typography.bodySmall)
+                    if (line?.remaining != 0) TextButton({
+                        if (changing) return@TextButton
+                        changing = true
+                        scope.launch {
+                            try {
+                                line = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vm.repo.motivation.next(voice) } ?: line
+                            } catch (e: Exception) {
+                                e.rethrowIfCancelled()
+                                vm.message.value = "文案记录保存失败，请检查设备存储空间后重试"
+                            } finally { changing = false }
+                        }
+                    }) { Text("换一句${voice.label}") }
+                }
                 Text("实际做过：${summary.line.completed} 项任务，有效学习 ${summary.actualMinutes} 分钟，保存练习 ${summary.practiceCount} 次。", style = MaterialTheme.typography.bodyMedium)
                 summary.line.completedTasks.take(6).forEach { Text("· ${it.title}", style = MaterialTheme.typography.bodySmall) }
                 if (summary.line.completedTasks.size > 6) Text("还有 ${summary.line.completedTasks.size - 6} 项已完成记录", style = MaterialTheme.typography.bodySmall)
@@ -91,7 +118,7 @@ fun DayDoneDialog(s: StudySnapshot, date: String, close: () -> Unit) {
             }
         },
         confirmButton = { TextButton({ close() }) { Text("今天到这里") } },
-        dismissButton = { TextButton({ encouraging = !encouraging }) { Text(if (encouraging) "换一句平实的" else "换一句温和的") } }
+        dismissButton = { TextButton({ close() }) { Text("关闭") } }
     )
 }
 
@@ -604,7 +631,12 @@ fun QuestionCardDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestio
                     runCatching {
                         val file = java.io.File(vm.repo.evidenceDir, image.fileName)
                         require(file.isFile) { "题图文件已不在本机" }
-                        val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+                        // R21：分享受控导出副本，不把整个 files/ 或 evidence/ 暴露给 FileProvider。
+                        val shareDir = java.io.File(context.cacheDir, "share").apply { mkdirs() }
+                        val copy = java.io.File(shareDir, "question-${java.util.UUID.randomUUID()}.${file.extension.ifBlank { "jpg" }}")
+                        file.copyTo(copy, overwrite = false)
+                        shareDir.listFiles()?.filter { it.isFile && it.lastModified() < System.currentTimeMillis() - 24 * 60 * 60 * 1000L }?.forEach { it.delete() }
+                        val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.files", copy)
                         val send = android.content.Intent(android.content.Intent.ACTION_SEND)
                             .setType(image.mime.ifBlank { "image/jpeg" })
                             .putExtra(android.content.Intent.EXTRA_STREAM, uri)

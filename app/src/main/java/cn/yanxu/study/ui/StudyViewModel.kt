@@ -49,6 +49,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         val savedTimer=application.getSharedPreferences("study-timer",0)
         if(savedTimer.getString("task",null)!=null)runCatching{androidx.core.content.ContextCompat.startForegroundService(application,android.content.Intent(application,StudyTimerService::class.java))}
         openLibrary()
+        refreshChats()
     }
 
     fun openLibrary() {
@@ -251,9 +252,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     val aiOcrBusy=MutableStateFlow(false)
+    private var aiOcrJob:Job?=null
     fun ocrPage(bytes:ByteArray,onDone:(AiOcrResult)->Unit) {
         if(aiOcrBusy.value){message.value="上一次识别还在进行中";return}
-        viewModelScope.launch {
+        aiOcrJob=viewModelScope.launch {
             aiOcrBusy.value=true
             try {
                 val result=withContext(Dispatchers.IO){aiService.ocrPage(AiWireImage("image/jpeg",bytes))}
@@ -261,9 +263,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             } catch(e: Exception) {
                 if(e is CancellationException)throw e
                 onDone(AiOcrResult.Failure(inputError(e)));recordFault(e,"资料OCR")
-            } finally { aiOcrBusy.value=false }
+            } finally { aiOcrBusy.value=false;aiOcrJob=null }
         }
     }
+    fun cancelOcr(){aiOcrJob?.cancel();aiOcrBusy.value=false;message.value="已取消等待；服务端是否已执行/计费无法确认"}
 
     fun importPdf(uri:android.net.Uri,name:String,onDone:(PdfMaterial)->Unit) {
         viewModelScope.launch {
@@ -279,16 +282,33 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun saveTextMaterial(name:String,text:String,taskId:String,book:String,pdfId:String="",onDone:()->Unit) {
+    fun deletePdfMaterial(id:String)=act("PDF 副本已删除；已 OCR 的文字仍保留"){repo.deletePdfMaterial(id)}
+
+    fun saveTextMaterial(name:String,text:String,taskId:String,book:String,pdfId:String="",page:Int=0,onDone:()->Unit) {
         viewModelScope.launch {
             try {
-                withContext(Dispatchers.IO){repo.saveTextMaterial(name,text,taskId,book,pdfId)}
+                withContext(Dispatchers.IO){repo.saveTextMaterial(name,text,taskId,book,pdfId,page)}
                 state.value=withContext(Dispatchers.IO){repo.snapshot()}
                 message.value="文字资料已保存；只做本地文字查找，不做 OCR"
                 onDone()
             } catch(e: Exception) {
                 if(e is CancellationException)throw e
                 message.value=inputError(e);recordFault(e,"保存文字资料")
+            }
+        }
+    }
+
+    /** R04：同页重识别用稳定记录 ID 替换旧版本；迟到响应不会写成别的页。 */
+    fun savePdfPageText(pdfId:String,page:Int,name:String,text:String,onDone:(String?)->Unit) {
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO){repo.savePdfPageText(pdfId,page,name,text)}
+                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                message.value="第 $page 页 OCR 已保存；同页重识别会替换旧版本"
+                onDone(null)
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
+                val message=inputError(e);recordFault(e,"保存文字资料");onDone(message)
             }
         }
     }
@@ -628,7 +648,6 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private val aiJobs=mutableMapOf<String,Job>()
     private val aiService by lazy { DeepSeekService(keyProvider={aiKeys.get()}) }
 
-    fun hasAiKey()=aiKeys.hasKey()
     fun saveAiKey(key:String){act("密钥已保存在本机加密存储；不会进入学习备份"){require(aiKeys.save(key)){"无法写入本机安全存储，密钥未保存"}}}
     fun clearAiKey(){act("已移除本机保存的密钥"){aiKeys.clear()}}
 
@@ -669,7 +688,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     subject=subject, chapter=node?.chapter.orEmpty(), nodeTitle=node?.title.orEmpty(),
                     statement=statementOverride ?: meta.statement,
                     correction=correctionOverride ?: "",
-                    userWork=userWork, images=images, wantFullAnswer=wantFullAnswer
+                    userWork=userWork, images=images, wantFullAnswer=wantFullAnswer,
+                    knowledgeCandidates=snap.nodes.filter { it.subjectId == node?.subjectId }.take(40).map { it.id to it.title }
                 )
                 val result=withContext(Dispatchers.IO){aiService.analyze(input)}
                 withContext(Dispatchers.IO){
@@ -681,6 +701,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         currentFp!=request.fingerprint -> repo.saveAiState(request.copy(status=AiRequestState.CANCELLED,errorMessage="题干或图片在这次请求期间改过，旧响应未覆盖新内容"))
                         result is AiServiceResult.Success -> {
                             val applied=repo.applyAiAnalysis(wrongId,request,result.analysis)
+                            if(applied)repo.putRecord("ai-last-generation",AiGenerationRecord(true,result.model,System.currentTimeMillis()))
                             repo.saveAiState(
                                 if(applied)AiRequestMachine.success(request,result.inputTokens,result.outputTokens,result.model,System.currentTimeMillis())
                                 else request.copy(status=AiRequestState.CANCELLED,errorMessage="题目版本已变化，旧响应未保存")
@@ -705,10 +726,393 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
 
     fun cancelAi(wrongId:String){aiJobs[wrongId]?.cancel();message.value="已取消这次分析；本地原稿仍在"}
 
+    /** R05：AI 建议与用户确认分开；这里只在用户点“保存更正/采用建议”时写实际分类。 */
+    fun confirmWrongClassification(wrongId:String,nodeId:String?,errorTypes:List<String>,base:Int,personal:Int,method:String,statement:String?=null,onDone:()->Unit={}) {
+        act("分类已确认；筛选和复习会使用这次保存的分类") {
+            repo.confirmWrongClassification(wrongId,nodeId,errorTypes,base,personal,method,statement)
+            withContext(Dispatchers.Main){onDone()}
+        }
+    }
+
     /** 用户确认“结果未知”的请求不再重发，才允许下一次主动请求。 */
     fun acknowledgeUnknownAi(wrongId:String){act {
         val s=repo.snapshot();val state=s.aiRequest(wrongId) ?: return@act
         require(state.status==AiRequestState.UNKNOWN){"当前不是未知结果状态"}
         repo.saveAiState(state.copy(status=AiRequestState.FAILED,errorMessage="用户已确认上次结果未知，之后可手动重发"))
     }}
+
+    // ---- 全局 AI 设置与多轮对话 ----
+    val aiTest=MutableStateFlow<AiTestUiState>(AiTestUiState.Idle)
+    val chatSessions=MutableStateFlow<List<ChatSession>>(emptyList())
+    val chatBusy=MutableStateFlow<Set<String>>(emptySet())
+    private val chatJobs=mutableMapOf<String,Job>()
+    private val chatDraftJobs=mutableMapOf<String,Job>()
+
+    fun hasAiKey()=aiKeys.hasKey()
+
+    /** 保存失败时把输入留在对话框里，不先关闭再显示假成功。 */
+    fun saveAiKeyChecked(key:String,onDone:(String?)->Unit){
+        viewModelScope.launch {
+            val error=try{
+                withContext(Dispatchers.IO){require(aiKeys.save(key)){"无法写入本机安全存储，密钥未保存"}}
+                null
+            }catch(e:Exception){
+                if(e is CancellationException)throw e
+                recordFault(e,"保存操作");inputError(e)
+            }
+            if(error==null){message.value="密钥已保存到本机加密存储；不会进入学习 ZIP、日志或 Git"}
+            onDone(error)
+        }
+    }
+
+    fun removeAiKey(onDone:(String?)->Unit={}){
+        viewModelScope.launch {
+            val error=try{withContext(Dispatchers.IO){aiKeys.clear()};null}catch(e:Exception){
+                if(e is CancellationException)throw e
+                inputError(e)
+            }
+            aiTest.value=AiTestUiState.Idle
+            if(error==null)message.value="已移除本机保存的密钥；历史会话和题目仍保留"
+            onDone(error)
+        }
+    }
+
+    /** 认证测试走 GET /models，不调用生成接口，因此不会产生生成费用。 */
+    fun testAiConnection(){
+        if(aiTest.value is AiTestUiState.Running)return
+        if(!aiKeys.hasKey()){aiTest.value=AiTestUiState.Failed(AiErrors.AUTH,"还没有配置 API 密钥");return}
+        aiTest.value=AiTestUiState.Running
+        viewModelScope.launch {
+            val result=try{withContext(Dispatchers.IO){aiService.testConnection()}}catch(e:Exception){
+                if(e is CancellationException)throw e
+                AiConnectionResult.Failure(AiErrors.UNKNOWN,inputError(e))
+            }
+            val state=when(result){
+                is AiConnectionResult.NotConfigured -> AiTestUiState.Failed(AiErrors.AUTH,"还没有配置 API 密钥")
+                is AiConnectionResult.Success -> AiTestUiState.Ok(result.models,result.selectedModelAvailable,System.currentTimeMillis())
+                is AiConnectionResult.Failure -> AiTestUiState.Failed(result.kind,result.message)
+            }
+            aiTest.value=state
+            runCatching{withContext(Dispatchers.IO){
+                repo.putRecord("ai-last-connection",AiConnectionRecord(
+                    ok=state is AiTestUiState.Ok,
+                    kind=if(state is AiTestUiState.Failed)state.kind else "",
+                    message=if(state is AiTestUiState.Failed)state.message else "",
+                    model=AiWire.DEFAULT_MODEL,
+                    models=if(state is AiTestUiState.Ok)state.models else emptyList()
+                ))
+            }}
+        }
+    }
+
+    fun refreshChats(){
+        viewModelScope.launch{
+            val list=withContext(Dispatchers.IO){repo.snapshot().chatSessions()}
+            // 进程重建后，上次停在“等待中”的消息不会永远卡住发送；标记为可重试，不冒充服务端已取消。
+            val repaired=list.map{session->
+                if(chatBusy.value.contains(session.id) || session.running==null)session
+                else session.copy(
+                    messages=session.messages.map{
+                        if(it.role==ChatMessage.ASSISTANT && it.status==ChatMessage.RUNNING)
+                            it.copy(status=ChatMessage.FAILED,errorKind=AiErrors.UNKNOWN,error="应用重启或会话已离开，未收到这次回复；原问题仍在，可手动重试。")
+                        else it
+                    },
+                    lastError="应用重启或会话已离开，未收到这次回复；原问题仍在，可手动重试。"
+                )
+            }
+            repaired.filterIndexed{i,s->s!=list[i]}.forEach{s->
+                runCatching{withContext(Dispatchers.IO){repo.saveChatSession(s)}}
+            }
+            chatSessions.value=repaired.sortedByDescending{it.updatedAt}
+        }
+    }
+
+    fun newChat(context:ChatContext?,onReady:(String)->Unit,onError:(String)->Unit={}){
+        viewModelScope.launch{
+            try{
+                val session=withContext(Dispatchers.IO){repo.newChatSession(context)}
+                chatSessions.value=listOf(session)+chatSessions.value.filter{it.id!=session.id}
+                onReady(session.id)
+            }catch(e:Exception){
+                if(e is CancellationException)throw e
+                onError(inputError(e))
+            }
+        }
+    }
+
+    fun deleteChat(sessionId:String){
+        chatJobs.remove(sessionId)?.cancel()
+        chatDraftJobs.remove(sessionId)?.cancel()
+        viewModelScope.launch{
+            runCatching{withContext(Dispatchers.IO){repo.deleteChatSession(sessionId)}}
+            chatSessions.value=chatSessions.value.filterNot{it.id==sessionId}
+        }
+    }
+
+    /** 草稿写本地：先即时更新内存，再防抖落盘；发送时会取消未完成的草稿写入。 */
+    fun clearChatContext(sessionId:String){
+        val current=chatSessions.value.find{it.id==sessionId} ?: return
+        val updated=current.copy(context=null)
+        updateLocalChat(updated)
+        viewModelScope.launch{runCatching{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}}
+    }
+
+    fun saveChatDraft(sessionId:String,text:String){
+        val current=chatSessions.value.find{it.id==sessionId} ?: return
+        val updated=current.copy(draft=text.take(ChatLimits.MAX_DRAFT_CHARS))
+        updateLocalChat(updated)
+        chatDraftJobs[sessionId]?.cancel()
+        chatDraftJobs[sessionId]=viewModelScope.launch{
+            delay(400)
+            val latest=chatSessions.value.find{it.id==sessionId} ?: return@launch
+            runCatching{withContext(Dispatchers.IO){repo.saveChatSession(latest)}}
+        }
+    }
+
+    fun addChatAttachment(sessionId:String,uri:android.net.Uri,onError:(String)->Unit={}){
+        viewModelScope.launch{
+            val current=chatSessions.value.find{it.id==sessionId} ?: return@launch
+            if(current.draftAttachments.size>=ChatLimits.MAX_ATTACHMENTS){onError("一条消息最多 ${ChatLimits.MAX_ATTACHMENTS} 张图");return@launch}
+            try{
+                val attachment=withContext(Dispatchers.IO){repo.prepareChatAttachment(uri)}
+                val latest=chatSessions.value.find{it.id==sessionId} ?: return@launch
+                if(latest.draftAttachments.size>=ChatLimits.MAX_ATTACHMENTS){onError("一条消息最多 ${ChatLimits.MAX_ATTACHMENTS} 张图");return@launch}
+                val updated=latest.copy(draftAttachments=latest.draftAttachments+attachment)
+                withContext(Dispatchers.IO){repo.saveChatSession(updated)}
+                updateLocalChat(updated)
+            }catch(e:Exception){
+                if(e is CancellationException)throw e
+                onError(inputError(e));recordFault(e,"保存操作")
+            }
+        }
+    }
+
+    fun removeChatAttachment(sessionId:String,attachmentId:String){
+        val current=chatSessions.value.find{it.id==sessionId} ?: return
+        val attachment=current.draftAttachments.find{it.id==attachmentId}
+        val updated=current.copy(draftAttachments=current.draftAttachments.filterNot{it.id==attachmentId})
+        updateLocalChat(updated)
+        viewModelScope.launch{
+            withContext(Dispatchers.IO){
+                repo.saveChatSession(updated)
+                attachment?.let{a->
+                    val stillUsed=repo.snapshot().chatAttachmentNames().contains(a.fileName)
+                    if(!stillUsed)runCatching{java.io.File(java.io.File(repo.context.filesDir,"chat-files"),a.fileName).delete()}
+                }
+            }
+        }
+    }
+
+    fun sendChat(sessionId:String,text:String,onError:(String)->Unit={}){
+        if(chatBusy.value.contains(sessionId)){onError("这次回复还在进行中，重复点击不会再次发送");return}
+        val session=chatSessions.value.find{it.id==sessionId} ?: run{onError("会话已不存在，请新建对话");return}
+        if(session.running!=null){onError("这次回复还在进行中，重复点击不会再次发送");return}
+        val images=session.draftAttachments.take(ChatLimits.MAX_SEND_IMAGES)
+        if(text.trim().length>ChatLimits.MAX_MESSAGE_CHARS){onError("这次问题超过 ${ChatLimits.MAX_MESSAGE_CHARS} 字上限，请拆成几条；没有静默截断或丢弃");return}
+        if(images.size<session.draftAttachments.size){onError("一条消息最多 ${ChatLimits.MAX_SEND_IMAGES} 张图；请先移除多余图片");return}
+        val content=text.trim()
+        if(content.isBlank() && images.isEmpty()){onError("先输入问题，或选择一张图片");return}
+        val userText=content.ifBlank{"请分析这张图片，指出题目要点；先不要直接给完整答案。"}
+        chatDraftJobs.remove(sessionId)?.cancel()
+        // 同步占位，快速双击不会在协程启动前重复发起收费请求。
+        chatBusy.value=chatBusy.value+sessionId
+        viewModelScope.launch{
+            val now=System.currentTimeMillis()
+            val user=ChatMessage(UUID.randomUUID().toString(),ChatMessage.USER,userText,at=now,attachments=images)
+            val assistant=ChatMessage(UUID.randomUUID().toString(),ChatMessage.ASSISTANT,"",ChatMessage.RUNNING,at=now+1)
+            val title=if(session.title=="新对话")session.titleFrom(userText,images.isNotEmpty()) else session.title
+            val updated=session.copy(
+                title=title,
+                messages=(session.messages+user+assistant).takeLast(ChatLimits.MAX_MESSAGES),
+                draft="",draftAttachments=emptyList(),lastError=""
+            )
+            try{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}catch(e:Exception){
+                if(e is CancellationException)throw e
+                chatBusy.value=chatBusy.value-sessionId
+                onError(inputError(e));return@launch
+            }
+            updateLocalChat(updated)
+            startChatRequest(updated,assistant.id,images)
+        }
+    }
+
+    /** 重试沿用原 user 消息，不重复插入问题，也不串到别的会话。 */
+    fun retryChat(sessionId:String,assistantId:String,onError:(String)->Unit={}){
+        if(chatBusy.value.contains(sessionId)){onError("这次回复还在进行中，重复点击不会再次发送");return}
+        val session=chatSessions.value.find{it.id==sessionId} ?: return
+        val index=session.messages.indexOfFirst{it.id==assistantId}
+        if(index<=0)return
+        val previousUser=session.messages.take(index).lastOrNull{it.role==ChatMessage.USER} ?: run{onError("找不到原问题，不能重试");return}
+        val updated=session.copy(
+            messages=session.messages.map{ if(it.id==assistantId)it.copy(text="",status=ChatMessage.RUNNING,error="",errorKind="",retryOf=previousUser.id) else it },
+            lastError=""
+        )
+        chatBusy.value=chatBusy.value+sessionId
+        viewModelScope.launch{
+            try{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}catch(e:Exception){
+                if(e is CancellationException)throw e
+                chatBusy.value=chatBusy.value-sessionId
+                onError(inputError(e));return@launch
+            }
+            updateLocalChat(updated)
+            startChatRequest(updated,assistantId,previousUser.attachments.take(ChatLimits.MAX_SEND_IMAGES))
+        }
+    }
+
+    fun stopChat(sessionId:String){
+        chatJobs[sessionId]?.cancel()
+        viewModelScope.launch{
+            val session=chatSessions.value.find{it.id==sessionId} ?: return@launch
+            val updated=session.copy(messages=session.messages.map{
+                if(it.role==ChatMessage.ASSISTANT && it.status==ChatMessage.RUNNING)
+                    it.copy(status=ChatMessage.CANCELLED,errorKind=AiErrors.CANCELLED,error=AiErrors.message(AiErrors.CANCELLED))
+                else it
+            },lastError=AiErrors.message(AiErrors.CANCELLED))
+            runCatching{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}
+            updateLocalChat(updated)
+        }
+    }
+
+    private fun startChatRequest(session:ChatSession,assistantId:String,images:List<ChatAttachment>){
+        val sessionId=session.id
+        chatJobs[sessionId]?.cancel()
+        val job=viewModelScope.launch{
+            chatBusy.value=chatBusy.value+sessionId
+            try{
+                val snap=withContext(Dispatchers.IO){repo.snapshot()}
+                val latest=snap.chatSession(sessionId) ?: session
+                val base=latest.copy(messages=latest.messages.filterNot{it.id==assistantId})
+                val (wire,truncatedContext)=snap.chatRequestMessages(base)
+                val loaded=withContext(Dispatchers.IO){
+                    images.mapNotNull{a->
+                        val file=java.io.File(java.io.File(repo.context.filesDir,"chat-files"),a.fileName)
+                        if(!file.isFile || file.length()>ChatLimits.MAX_ATTACHMENT_BYTES)null
+                        else AiWireImage(a.mime.ifBlank{"image/jpeg"},file.readBytes())
+                    }
+                }
+                if(loaded.size!=images.size)error("会话图片已不在本机，未发送请求；原文字仍保留")
+                val outgoing=if(loaded.isEmpty())wire else wire.toMutableList().also{list->
+                    val index=list.indexOfLast{it.role=="user"}
+                    if(index>=0)list[index]=list[index].copy(images=loaded)
+                }
+                val result=withContext(Dispatchers.IO){aiService.chatConversation(outgoing)}
+                applyChatResult(sessionId,assistantId,result,truncatedContext)
+            }catch(e:CancellationException){
+                markChatCancelled(sessionId,assistantId)
+            }catch(e:Exception){
+                if(e is CancellationException)throw e
+                applyChatResult(sessionId,assistantId,AiChatResult.Failure(AiErrors.UNKNOWN,inputError(e)),false)
+                recordFault(e,"AI分析")
+            }finally{
+                chatBusy.value=chatBusy.value-sessionId
+                chatJobs.remove(sessionId)
+            }
+        }
+        chatJobs[sessionId]=job
+    }
+
+    private suspend fun applyChatResult(sessionId:String,assistantId:String,result:AiChatResult,contextTrimmed:Boolean){
+        val latest=withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)} ?: return
+        val message=latest.messages.find{it.id==assistantId} ?: return
+        if(message.status!=ChatMessage.RUNNING)return
+        val now=System.currentTimeMillis()
+        val updatedMessage=when(result){
+            is AiChatResult.Success -> message.copy(
+                text=result.text,
+                status=if(result.truncated)ChatMessage.TRUNCATED else ChatMessage.DONE,
+                model=result.model,usageIn=result.inputTokens,usageOut=result.outputTokens,
+                errorKind=if(result.truncated)AiErrors.TRUNCATED else "",
+                error=if(result.truncated)AiErrors.message(AiErrors.TRUNCATED) else ""
+            )
+            is AiChatResult.Failure -> message.copy(
+                text=result.partial,
+                status=if(result.kind==AiErrors.CANCELLED)ChatMessage.CANCELLED else ChatMessage.FAILED,
+                errorKind=result.kind,
+                error=result.message+(if(result.maybeCharged)" 服务端可能已执行并计费。" else "")+
+                    (if(contextTrimmed)" 已按长度上限保留最近的关键前文。" else "")
+            )
+        }
+        val updated=latest.copy(
+            messages=latest.messages.map{if(it.id==assistantId)updatedMessage else it},
+            lastError=updatedMessage.error
+        )
+        withContext(Dispatchers.IO){
+            repo.saveChatSession(updated)
+            if(result is AiChatResult.Success)repo.putRecord("ai-last-generation",AiGenerationRecord(
+                ok=true,model=result.model,kind=if(result.truncated)AiErrors.TRUNCATED else ""
+            ))
+        }
+        updateLocalChat(updated)
+    }
+
+    private suspend fun markChatCancelled(sessionId:String,assistantId:String){
+        val latest=runCatching{withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)}}.getOrNull() ?: return
+        val updated=latest.copy(messages=latest.messages.map{
+            if(it.id==assistantId && it.status==ChatMessage.RUNNING)
+                it.copy(status=ChatMessage.CANCELLED,errorKind=AiErrors.CANCELLED,error=AiErrors.message(AiErrors.CANCELLED))
+            else it
+        })
+        runCatching{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}
+        updateLocalChat(updated)
+    }
+
+    private fun updateLocalChat(session:ChatSession){
+        chatSessions.value=(listOf(session)+chatSessions.value.filterNot{it.id==session.id}).sortedByDescending{it.updatedAt}
+    }
+
+    private fun ChatSession.titleFrom(text:String,hasImage:Boolean):String{
+        val clean=text.lineSequence().firstOrNull()?.trim().orEmpty()
+        return clean.take(24).ifBlank{ if(hasImage)"图片对话" else "新对话" }
+    }
+
+    /** 只带用户主动打开/选择的对象；普通聊天不带任何后台资料。 */
+    fun chatContext(type:String,id:String,page:Int=0):ChatContext?{
+        val s=state.value ?: return null
+        return when(type){
+            "task"->{
+                val task=s.tasks.find{it.id==id} ?: return null
+                val node=s.nodes.find{it.id==task.nodeId}
+                ChatContext("task",id,task.title,
+                    excerpt=buildString{
+                        appendLine("任务：${task.title}（${task.date}，${task.minutes}分钟）")
+                        if(node!=null)appendLine("知识点：${node.title} / ${node.chapter}")
+                        if(task.customSource.isNotBlank())appendLine("材料：${task.customSource.take(2500)}")
+                        if(task.note.isNotBlank())appendLine("我的笔记：${task.note.take(1500)}")
+                    },sourceLabel="任务 · ${task.title}")
+            }
+            "wrong"->{
+                val wrong=s.wrong.find{it.id==id} ?: return null
+                val meta=s.wrongMeta(id) ?: s.synthesizedWrongMeta(wrong)
+                val node=s.nodes.find{it.id==wrong.nodeId}
+                ChatContext("wrong",id,meta.statement.ifBlank{node?.title ?: "错题"},
+                    excerpt=buildString{
+                        if(node!=null)appendLine("知识点：${node.title}")
+                        appendLine("题目：${meta.statement.ifBlank{wrong.reason}.take(2500)}")
+                        if(wrong.solution.isNotBlank())appendLine("订正：${wrong.solution.take(1200)}")
+                        if(meta.aiIssue.isNotBlank())appendLine("已有分析：${meta.aiIssue.take(800)}")
+                    },sourceLabel="错题 · ${node?.title ?: "未分类"}")
+            }
+            "pdf"->{
+                val pdf=s.pdfMaterials().find{it.id==id} ?: return null
+                val target=page.coerceAtLeast(if(page==0)1 else page)
+                val material=s.textMaterials().firstOrNull{it.pdfId==id && (it.page==target || it.text.trimStart().startsWith("[p$target]"))}
+                ChatContext("pdf",id,pdf.name,
+                    excerpt=material?.text.orEmpty().take(3000),page=target,
+                    sourceLabel="${pdf.name} · 第 $target 页")
+            }
+            "text"->{
+                val material=s.textMaterials().find{it.id==id} ?: return null
+                ChatContext("text",id,material.name,excerpt=material.text.take(3000),page=material.page.takeIf{it>0},
+                    sourceLabel="资料 · ${material.name}")
+            }
+            else->null
+        }
+    }
+}
+
+sealed class AiTestUiState {
+    object Idle : AiTestUiState()
+    object Running : AiTestUiState()
+    data class Ok(val models:List<String>,val selectedModelAvailable:Boolean,val at:Long) : AiTestUiState()
+    data class Failed(val kind:String,val message:String) : AiTestUiState()
 }

@@ -29,7 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
-@Composable fun MeScreen(vm: StudyViewModel,s: StudySnapshot,onOpenHub:(Int)->Unit={}) {
+@Composable fun MeScreen(vm: StudyViewModel,s: StudySnapshot,onOpenHub:(Int)->Unit={},onOpenAi:()->Unit={},onOpenAiSettings:()->Unit={}) {
     val context=LocalContext.current
     var edit by remember{mutableStateOf(false)}
     var operationsOpen by remember{mutableStateOf(false)}
@@ -106,6 +106,18 @@ import java.time.LocalDate
             Text("${s.goal.examDate}${if(s.goal.provisional)"（预计日期，待官方公布）" else ""}")
             Text(if(program?.enabled==true)"小步模式 · 今日目标 ${program.minutes(s,LocalDate.now())} 分钟" else "每天 ${s.profile.dailyMinutes} 分钟 · ${s.profile.startDate} 开始")
             TextButton({edit=true}){Text("编辑目标与规划规则")}
+        } }
+        item { SurfaceCard {
+            Text("AI 与 DeepSeek",style=MaterialTheme.typography.titleMedium)
+            Text(if(vm.hasAiKey())"密钥已保存在本机加密存储" else "尚未配置密钥；可以先进入设置，不需要先创建错题",style=MaterialTheme.typography.bodySmall)
+            val connection=s.aiConnection()
+            val generation=s.aiGeneration()
+            Text("认证：${if(connection?.ok==true) "测试通过" else "未验证"} · 生成：${if(generation?.ok==true) "已真实验证" else "未验证"}",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                Button(onOpenAiSettings){Text("配置密钥")}
+                OutlinedButton(onOpenAi){Text("打开 AI 助手")}
+            }
+            Text("对话、错题分析、OCR、分题、目录和课表共用这一套密钥；实际模型 ${cn.yanxu.study.engine.AiWire.DEFAULT_MODEL}。",style=MaterialTheme.typography.labelSmall)
         } }
         item { SurfaceCard {
             Text("按你手头的书，小步推进",style=MaterialTheme.typography.titleMedium)
@@ -194,7 +206,7 @@ import java.time.LocalDate
             },enabled=correctionOld.trim().length>=2 && correctionNew.isNotBlank()){Text("加入词典")}
             Text("词典只在本机使用，随学习 ZIP 备份；不会上传到模型。",style=MaterialTheme.typography.labelSmall)
         } }
-        item { Section("数据备份与恢复","ZIP包含完整学习档案与附件。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。") {
+        item { Section("数据备份与恢复","ZIP包含完整学习档案、题图、PDF 原件、对话文字与会话附件；密钥不进入 ZIP。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。") {
             Button({context.launchExternalPicker{export.launch("YanXu-backup-${LocalDate.now()}.zip")}}){Text("导出完整 ZIP 备份")}
             OutlinedButton({context.launchExternalPicker{load.launch(arrayOf("application/zip","application/octet-stream"))}}){Text("选择备份并预览恢复")}
             BackupHealthSection(vm,s)
@@ -221,7 +233,7 @@ import java.time.LocalDate
         item { StorageSection(vm) }
         item { FaultReportSection(vm,s) }
         item { MotivationAndBreakSettings(vm,s) }
-        item { Section("与 Codex 协作","导出学习进度，请Codex根据JSON Schema生成新计划，确认差异后导入。无需云端API。") {
+        item { Section("与 Codex 协作","导出学习进度，请Codex根据JSON Schema生成新计划，确认差异后导入。这条导出/导入链路不需要 AI 密钥，也不会上传原文。") {
             OutlinedButton({context.launchExternalPicker{progress.launch("YanXu-progress-${LocalDate.now()}.json")}}){Text("导出学习进度 JSON")}
             OutlinedButton({context.launchExternalPicker{importPlan.launch(arrayOf("application/json","text/plain","application/octet-stream"))}}){Text("导入新计划并预览")}
             TextButton({undo=true},enabled=s.versions.any{it.undoJson.isNotBlank()}){Text("撤销最近导入的计划")}
@@ -231,7 +243,7 @@ import java.time.LocalDate
             // longVersionCode 需要 API 28；用 androidx 兼容方法，API 26/27 上不再静默取空。
             val appVersion=runCatching{context.packageManager.getPackageInfo(context.packageName,0).let{"${it.versionName}（${PackageInfoCompat.getLongVersionCode(it)}）"}}.getOrDefault("")
             SurfaceCard { DetailDisclosure("研序 $appVersion · 关于你的数据") {
-            Text("学习照片仅保存在设备内。无广告、无账号、无API密钥，不上传学习资料。卸载将移除本地数据，请定期导出备份。")
+            Text("学习照片、笔记和对话默认保存在设备内；密钥只在 Android Keystore 加密存储。应用不要求账号，也没有广告。只有你主动使用对应 AI 功能时，选中的文字、图片或页码内容才通过 HTTPS 发往 DeepSeek 官方服务；不是所有资料自动上传，也不是完全不上传。卸载将移除本地数据，请定期导出备份。")
             Text("图片通过系统相机、照片选择器获取。自评与正确率用于安排复习，不提供自动批改或录取预测。",style=MaterialTheme.typography.bodySmall)
             Text("教材版本是手头的2026年12月考试适用书，封面年份不是考试年份。知识结构参考年份写在各知识点上。考试日期是目标里的${s.goal.examDate}${if(s.goal.provisional)"，目前仍是预计日期" else ""}。",style=MaterialTheme.typography.bodySmall)
         } } }
@@ -294,7 +306,7 @@ private fun resolveHeldFile(context:Context,name:String?):java.io.File? {
     if(name.isNullOrBlank())return null
     val dir=java.io.File(context.filesDir,"exports")
     val file=java.io.File(dir,name)
-    val sameDir=runCatching{file.canonicalFile.parentFile.canonicalPath}.getOrDefault("")
+    val sameDir=runCatching{file.canonicalFile.parentFile?.canonicalPath ?: ""}.getOrDefault("")
     return if(file.isFile && isHeldExport(file) && sameDir==dir.canonicalPath) file else null
 }
 

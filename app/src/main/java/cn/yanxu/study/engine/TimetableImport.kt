@@ -61,51 +61,112 @@ object TimetableParser {
     }
 
     // ---- ICS ----
+
+    private data class IcsProperty(val name: String, val params: Map<String, String>, val value: String)
+
+    private data class IcsMoment(val date: LocalDate, val time: LocalTime?, val zoned: java.time.ZonedDateTime)
+
+    private data class IcsEvent(
+        val name: String,
+        val location: String,
+        val start: IcsMoment,
+        val end: IcsMoment,
+        val startMinute: Int,
+        val endMinute: Int,
+        val rule: Map<String, String>,
+        val exDates: List<IcsMoment>
+    )
+
+    private fun parseProperties(block: String): List<IcsProperty> = block.lineSequence().mapNotNull { rawLine ->
+        val line = rawLine.trim()
+        if (line.isBlank() || line.startsWith("BEGIN:") || line.startsWith("END:")) return@mapNotNull null
+        val colon = line.indexOf(':')
+        if (colon <= 0) return@mapNotNull null
+        val left = line.substring(0, colon)
+        val value = line.substring(colon + 1).trim()
+        val parts = left.split(';')
+        val name = parts.first().trim().uppercase()
+        val params = parts.drop(1).mapNotNull { part ->
+            val eq = part.indexOf('=')
+            if (eq <= 0) null else part.substring(0, eq).trim().uppercase() to part.substring(eq + 1).trim().removeSurrounding("\"")
+        }.toMap()
+        IcsProperty(name, params, value)
+    }.toList()
+
+    private fun parseIcsMoment(prop: IcsProperty, userZone: java.time.ZoneId): IcsMoment? {
+        val value = prop.value.trim()
+        if (value.contains(';') || value.contains(',')) return null
+        if (prop.params["VALUE"]?.uppercase() == "DATE" || !value.contains('T')) {
+            // 全天事件没有可靠的上课时段；明确拒绝，不猜。
+            return null
+        }
+        val match = Regex("^(\\d{4})(\\d{2})(\\d{2})T(\\d{2})(\\d{2})(\\d{2})?(Z)?$").find(value) ?: return null
+        val g = match.groupValues
+        val date = runCatching { LocalDate.of(g[1].toInt(), g[2].toInt(), g[3].toInt()) }.getOrNull() ?: return null
+        val time = runCatching { LocalTime.of(g[4].toInt(), g[5].toInt()) }.getOrNull() ?: return null
+        val utc = g[7] == "Z"
+        val zone = when {
+            utc -> java.time.ZoneOffset.UTC
+            prop.params["TZID"].isNullOrBlank() -> userZone
+            else -> runCatching { java.time.ZoneId.of(prop.params.getValue("TZID")) }.getOrNull() ?: return null
+        }
+        val zoned = java.time.ZonedDateTime.of(date, time, zone).withZoneSameInstant(userZone)
+        return IcsMoment(zoned.toLocalDate(), zoned.toLocalTime(), zoned)
+    }
+
     fun parseIcs(text: String, semesterStart: LocalDate): TimetableParse {
         val unfolded = text.replace("\r\n", "\n").replace("\n ", "").replace("\n\t", "")
         val blocks = Regex("BEGIN:VEVENT(.*?)END:VEVENT", RegexOption.DOT_MATCHES_ALL).findAll(unfolded).map { it.groupValues[1] }.toList()
         if (blocks.isEmpty()) return TimetableParse(format = "ics", missing = listOf("日历里没有 VEVENT 事件"))
+        val userZone = java.time.ZoneId.systemDefault()
         val courses = mutableListOf<ParsedCourse>()
         val warnings = mutableListOf<String>()
         val unsupported = mutableListOf<String>()
         blocks.forEach { block ->
-            val fields = block.lineSequence().mapNotNull { line ->
-                val index = line.indexOf(':')
-                if (index <= 0) null else line.substring(0, index).uppercase().substringBefore(';') to line.substring(index + 1).trim()
-            }.toMap()
-            val name = fields["SUMMARY"].orEmpty().ifBlank { "未命名课程" }
-            val location = fields["LOCATION"].orEmpty()
-            val start = fields["DTSTART"] ?: run { unsupported += "「$name」缺少开始时间"; return@forEach }
-            val end = fields["DTEND"] ?: run { unsupported += "「$name」缺少结束时间"; return@forEach }
-            val startParts = parseIcsDateTime(start) ?: run { unsupported += "「$name」开始时间格式不支持"; return@forEach }
-            val endParts = parseIcsDateTime(end) ?: run { unsupported += "「$name」结束时间格式不支持"; return@forEach }
-            if (startParts.second == null || endParts.second == null) {
+            val props = parseProperties(block)
+            val byName = props.groupBy { it.name }
+            val name = byName["SUMMARY"]?.firstOrNull()?.value.orEmpty().ifBlank { "未命名课程" }
+            val location = byName["LOCATION"]?.firstOrNull()?.value.orEmpty()
+            val startProp = byName["DTSTART"]?.firstOrNull() ?: run { unsupported += "「$name」缺少开始时间"; return@forEach }
+            if (startProp.params["VALUE"]?.uppercase() == "DATE" || !startProp.value.contains('T')) {
                 unsupported += "「$name」是全天事件，不能当作上课时段"
                 return@forEach
             }
-            val firstDate = startParts.first
-            val startTime = startParts.second!!
-            val endTime = endParts.second!!
-            val startMinute = startTime.hour * 60 + startTime.minute
-            val endMinute = endTime.hour * 60 + endTime.minute
+            val endProp = byName["DTEND"]?.firstOrNull() ?: run {
+                unsupported += "「$name」缺少结束时间（DURATION 写法暂不支持）"
+                return@forEach
+            }
+            val start = parseIcsMoment(startProp, userZone) ?: run { unsupported += "「$name」开始时间/时区格式不支持"; return@forEach }
+            val end = parseIcsMoment(endProp, userZone) ?: run { unsupported += "「$name」结束时间/时区格式不支持"; return@forEach }
+            if (start.date != end.date) {
+                unsupported += "「$name」跨日 ${start.date}→${end.date}（约 ${java.time.Duration.between(start.zoned, end.zoned).toMinutes()} 分钟）暂不支持，未压缩成同日课时"
+                return@forEach
+            }
+            val startMinute = start.time!!.hour * 60 + start.time.minute
+            val endMinute = end.time!!.hour * 60 + end.time.minute
             if (startMinute >= endMinute) {
                 unsupported += "「$name」结束时间不晚于开始时间"
                 return@forEach
             }
-            val rrule = fields["RRULE"].orEmpty()
+            val rrule = byName["RRULE"]?.firstOrNull()?.value.orEmpty()
+            val rule = rrule.split(';').mapNotNull { part ->
+                val kv = part.split('=', limit = 2)
+                if (kv.size == 2) kv[0].trim().uppercase() to kv[1].trim() else null
+            }.toMap()
             if (rrule.isBlank()) {
                 courses += ParsedCourse(
-                    name, firstDate.dayOfWeek.value, startMinute, endMinute,
-                    weekOf(firstDate, semesterStart), weekOf(firstDate, semesterStart),
-                    exactDate = firstDate.toString(), location = location, category = "大学课程 · ICS", raw = "ICS 单次事件"
+                    name, start.date.dayOfWeek.value, startMinute, endMinute,
+                    weekOf(start.date, semesterStart), weekOf(start.date, semesterStart),
+                    exactDate = start.date.toString(), location = location, category = "大学课程 · ICS", raw = "ICS 单次事件"
                 )
                 return@forEach
             }
-            val rule = rrule.split(';').mapNotNull { part ->
-                val kv = part.split('=', limit = 2); if (kv.size == 2) kv[0].uppercase() to kv[1] else null
-            }.toMap()
             if (rule["FREQ"]?.uppercase() != "WEEKLY") {
                 unsupported += "「$name」的重复规则 ${rule["FREQ"] ?: "未知"} 暂不支持，只支持每周重复"
+                return@forEach
+            }
+            if (rule.keys.any { it in setOf("BYSETPOS", "BYMONTH", "BYMONTHDAY", "BYYEARDAY", "BYWEEKNO", "BYSECOND", "BYMINUTE", "BYHOUR") }) {
+                unsupported += "「$name」使用了暂不支持的重复限定（${rule.keys.filter { it.startsWith("BY") }.joinToString("、")}）"
                 return@forEach
             }
             val interval = rule["INTERVAL"]?.toIntOrNull() ?: 1
@@ -113,29 +174,41 @@ object TimetableParser {
                 unsupported += "「$name」的重复间隔 $interval 周暂不支持，只支持每周/隔周"
                 return@forEach
             }
-            val byDay = rule["BYDAY"]?.split(',')?.mapNotNull { byDayToValue(it) }?.distinct().orEmpty()
-                .ifEmpty { listOf(firstDate.dayOfWeek.value) }
-            val firstWeek = weekOf(firstDate, semesterStart)
+            val byDayRaw = rule["BYDAY"]
+            val byDay = byDayRaw?.split(',')?.mapNotNull { byDayToValue(it) }?.distinct().orEmpty()
+                .ifEmpty { listOf(start.date.dayOfWeek.value) }
+            if (byDayRaw != null && byDay.isEmpty()) {
+                unsupported += "「$name」的 BYDAY 写法暂不支持"
+                return@forEach
+            }
             val count = rule["COUNT"]?.toIntOrNull()
-            val until = rule["UNTIL"]?.let { parseIcsDateTime(it)?.first }
-            val lastWeek = when {
-                until != null -> weekOf(until, semesterStart)
-                count != null -> firstWeek + (count - 1) * interval
-                else -> firstWeek + 19
+            if (rule["COUNT"] != null && (count == null || count !in 1..400)) {
+                unsupported += "「$name」的 COUNT 不是 1–400 的整数"
+                return@forEach
             }
-            val parity = if (interval == 2) { if (firstWeek % 2 == 1) 1 else 2 } else 0
-            byDay.forEach { day ->
-                val delta = (day - firstDate.dayOfWeek.value + 7) % 7
-                val date = firstDate.plusDays(delta.toLong())
-                val week = weekOf(date, semesterStart)
-                if (rule["BYDAY"] != null && firstDate.dayOfWeek.value != day) {
-                    warnings += "「$name」的重复规则同时包含多天，首周与单双周按首次日期推算，请核对"
+            val until = byName["UNTIL"]?.firstOrNull()?.let { parseIcsMoment(it, userZone) }
+                ?: rule["UNTIL"]?.let { raw ->
+                    val clean = raw.trim()
+                    if (Regex("^\\d{8}$").matches(clean)) {
+                        runCatching {
+                            val date = LocalDate.of(clean.substring(0, 4).toInt(), clean.substring(4, 6).toInt(), clean.substring(6, 8).toInt())
+                            val zoned = date.atTime(23, 59).atZone(userZone)
+                            IcsMoment(zoned.toLocalDate(), zoned.toLocalTime(), zoned)
+                        }.getOrNull()
+                    } else {
+                        parseIcsMoment(IcsProperty("UNTIL", emptyMap(), clean), userZone)
+                    }
                 }
-                courses += ParsedCourse(
-                    name, day, startMinute, endMinute, week, lastWeek.coerceAtLeast(week), parity,
-                    location = location, category = "大学课程 · ICS", raw = "ICS 每周重复"
-                )
+            if (rule["UNTIL"] != null && until == null) {
+                unsupported += "「$name」的 UNTIL 时间格式不支持"
+                return@forEach
             }
+            val exDates = byName["EXDATE"].orEmpty().flatMap { prop ->
+                prop.value.split(',').mapNotNull { raw -> parseIcsMoment(prop.copy(value = raw.trim()), userZone) }
+            }
+            if (byDay.size > 1) warnings += "「$name」的重复规则同时包含多天，已按发生次数展开，请核对周次"
+            val event = IcsEvent(name, location, start, end, startMinute, endMinute, rule, exDates)
+            expandWeekly(event, semesterStart, userZone, byDay, interval, count, until, courses, unsupported, warnings)
         }
         return TimetableParse(
             courses = dedupe(courses),
@@ -146,15 +219,76 @@ object TimetableParser {
         )
     }
 
-    private fun parseIcsDateTime(raw: String): Pair<LocalDate, LocalTime?>? {
-        val value = raw.trim().removeSuffix("Z")
-        val match = Regex("^(\\d{4})(\\d{2})(\\d{2})(?:T(\\d{2})(\\d{2})(\\d{2})?)?$").find(value) ?: return null
-        val g = match.groupValues
-        return runCatching {
-            val date = LocalDate.of(g[1].toInt(), g[2].toInt(), g[3].toInt())
-            val time = if (g[4].isBlank()) null else LocalTime.of(g[4].toInt(), g[5].toInt())
-            date to time
-        }.getOrNull()
+    private fun expandWeekly(
+        event: IcsEvent,
+        semesterStart: LocalDate,
+        userZone: java.time.ZoneId,
+        byDay: List<Int>,
+        interval: Int,
+        count: Int?,
+        until: IcsMoment?,
+        courses: MutableList<ParsedCourse>,
+        unsupported: MutableList<String>,
+        warnings: MutableList<String>
+    ) {
+        val firstDate = event.start.date
+        val weekMonday = firstDate.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY))
+        val occurrences = mutableListOf<LocalDate>()
+        val limit = count ?: 400
+        var week = 0
+        while (occurrences.size < limit && week <= 400) {
+            val monday = weekMonday.plusWeeks(week.toLong())
+            byDay.sorted().forEach { day ->
+                if (occurrences.size >= limit) return@forEach
+                val date = monday.plusDays((day - 1).toLong())
+                if (date.isBefore(firstDate)) return@forEach
+                if (interval == 2 && ((weekOf(date, semesterStart) - weekOf(firstDate, semesterStart)) % 2) != 0) return@forEach
+                val zoned = java.time.ZonedDateTime.of(date, event.start.time, userZone)
+                if (until != null && zoned.isAfter(until.zoned)) return@forEach
+                if (count == null && until == null && week >= 20) return@forEach
+                occurrences += date
+            }
+            week++
+            if (count == null && until == null && week > 20) break
+        }
+        val excluded = event.exDates.map { it.date }.toSet()
+        val kept = occurrences.filterNot { it in excluded }.distinct()
+        if (kept.isEmpty()) {
+            unsupported += "「${event.name}」的重复日期被 EXDATE 全部排除，未安排上课时段"
+            return
+        }
+        if (occurrences.size >= 400) warnings += "「${event.name}」重复次数达到展开上限 400，请核对"
+        kept.groupBy { it.dayOfWeek.value }.forEach { (day, dates) ->
+            val weeks = dates.map { weekOf(it, semesterStart) }.distinct().sorted()
+            var startWeek = weeks.first()
+            var previous = startWeek
+            weeks.drop(1).forEach { current ->
+                val step = if (interval == 2) 2 else 1
+                if (current != previous + step) {
+                    courses += icsCourse(event, day, startWeek, previous, interval, semesterStart, dates.first())
+                    startWeek = current
+                }
+                previous = current
+            }
+            courses += icsCourse(event, day, startWeek, previous, interval, semesterStart, dates.first())
+        }
+    }
+
+    private fun icsCourse(
+        event: IcsEvent,
+        day: Int,
+        firstWeek: Int,
+        lastWeek: Int,
+        interval: Int,
+        semesterStart: LocalDate,
+        exact: LocalDate
+    ): ParsedCourse {
+        val parity = if (interval == 2) (if (firstWeek % 2 == 1) 1 else 2) else 0
+        return ParsedCourse(
+            event.name, day, event.startMinute, event.endMinute, firstWeek, lastWeek, parity,
+            location = event.location, category = "大学课程 · ICS",
+            raw = "ICS 每周重复（按发生次数展开）"
+        )
     }
 
     private fun byDayToValue(raw: String): Int? {

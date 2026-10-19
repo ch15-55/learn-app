@@ -30,21 +30,30 @@ import java.io.File
 fun PdfPageDialog(s: StudySnapshot, hit: MaterialHit, context: Context, query: String, onClose: () -> Unit) {
     val pdf = s.pdfMaterials().find { it.id == hit.pdfId }
     val page = hit.page ?: 1
-    val ocr = s.textMaterials().firstOrNull { it.pdfId == pdf?.id && it.text.trimStart().startsWith("[p$page]") }
-    val bitmap by produceState<Bitmap?>(null, pdf?.id, page) {
-        value = runCatching {
-            val file = File(File(context.filesDir, "pdf-materials"), pdf?.fileName ?: return@runCatching null)
-            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                PdfRenderer(fd).use { renderer ->
-                    if (page !in 1..renderer.pageCount) return@runCatching null
-                    renderer.openPage(page - 1).use { p ->
-                        Bitmap.createBitmap(900, (900 * p.height / p.width).coerceAtLeast(1), Bitmap.Config.ARGB_8888).also {
-                            p.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+    // R04：优先用搜索命中的稳定记录身份；同页重识别后不会拿 firstOrNull 取到旧版本。
+    val sourceId = hit.sourceId.removePrefix("text:")
+    val ocr = s.textMaterials().firstOrNull { it.id == sourceId }
+        ?: s.textMaterials().firstOrNull { it.pdfId == pdf?.id && it.page == page }
+        ?: s.textMaterials().firstOrNull { it.pdfId == pdf?.id && it.text.trimStart().startsWith("[p$page]") }
+    val bitmap by produceState<Bitmap?>(null, pdf?.id, page, pdf?.fileName) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                val file = File(File(context.filesDir, "pdf-materials"), pdf?.fileName ?: return@runCatching null)
+                if (!file.isFile || file.length() > 200L * 1024 * 1024) return@runCatching null
+                ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+                    PdfRenderer(fd).use { renderer ->
+                        if (page !in 1..renderer.pageCount) return@runCatching null
+                        renderer.openPage(page - 1).use { p ->
+                            val width = 900
+                            val height = (width.toLong() * p.height / p.width).toInt().coerceIn(1, 4000)
+                            Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
+                                p.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                            }
                         }
                     }
                 }
-            }
-        }.getOrNull()
+            }.getOrNull()
+        }
     }
     AlertDialog(
         onDismissRequest = onClose,
@@ -56,7 +65,9 @@ fun PdfPageDialog(s: StudySnapshot, hit: MaterialHit, context: Context, query: S
                     Text("这一页还没有 OCR 文字；扫描页不可搜索，也没有可高亮文本。", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                 } else {
                     Text("已 OCR 文字（命中高亮；未识别字以 □ 表示）：", style = MaterialTheme.typography.labelLarge)
-                    Text(highlight(ocr.text.removePrefix("[p$page]").trim(), query), style = MaterialTheme.typography.bodySmall)
+                    androidx.compose.foundation.text.selection.SelectionContainer {
+                        Text(highlight(ocr.text.removePrefix("[p${ocr.page.coerceAtLeast(page)}]").trim(), query), style = MaterialTheme.typography.bodySmall)
+                    }
                 }
                 Text("页图只用于核对位置；OCR 可能出错，不把未识别内容当成原文。", style = MaterialTheme.typography.labelSmall)
             }

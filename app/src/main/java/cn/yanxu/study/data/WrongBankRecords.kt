@@ -63,6 +63,15 @@ data class WrongMeta(
     val aiSteps: String = "",
     val aiAnswer: String = "",
     val aiUnclear: List<String> = emptyList(),
+    /** R05：AI 的多维分类建议全部保留，和用户确认后的实际标签分开存放。 */
+    val aiSuggestedErrorTypes: List<String> = emptyList(),
+    val aiSuggestedBaseDifficulty: Int = 0,
+    val aiSuggestedPersonalDifficulty: Int = 0,
+    val aiSuggestedMethod: String = "",
+    val aiSuggestedKnowledgeIds: List<String> = emptyList(),
+    val aiConfidence: Double = 0.0,
+    val aiSuggestedAt: Long = 0,
+    val aiSuggestionState: String = "",
     val aiRevision: Int = 0,
     val duplicateOf: String = "",
     /** C21：这道题在原图里的归一化裁剪区域，空表示整张图。 */

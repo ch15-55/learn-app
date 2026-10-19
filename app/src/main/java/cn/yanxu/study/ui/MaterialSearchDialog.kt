@@ -1,5 +1,11 @@
 package cn.yanxu.study.ui
 
+import android.graphics.Bitmap
+import android.graphics.pdf.PdfRenderer
+import android.os.ParcelFileDescriptor
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -10,52 +16,85 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import android.graphics.Bitmap
-import android.graphics.pdf.PdfRenderer
-import android.os.ParcelFileDescriptor
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.ui.platform.LocalContext
 import cn.yanxu.study.data.PdfMaterial
 import cn.yanxu.study.data.StudySnapshot
 import cn.yanxu.study.data.pdfMaterials
 import cn.yanxu.study.data.textMaterials
+
+import cn.yanxu.study.engine.searchMaterials
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
-import cn.yanxu.study.engine.searchMaterials
+import java.util.UUID
 
 /** C50：资料内文字查找；可点知识点作关键词，命中带上下文，扫描页明确不可搜。 */
 @Composable
-fun MaterialSearchDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit, openTask: (String) -> Unit) {
+fun MaterialSearchDialog(
+    vm: StudyViewModel,
+    s: StudySnapshot,
+    onClose: () -> Unit,
+    openTask: (String) -> Unit,
+    onAskAi: (String, String, Int) -> Unit = { _, _, _ -> }
+) {
     var query by rememberSaveable { mutableStateOf("") }
     var importOpen by rememberSaveable { mutableStateOf(false) }
     var name by rememberSaveable { mutableStateOf("") }
     var text by rememberSaveable { mutableStateOf("") }
     var ocrConsent by rememberSaveable { mutableStateOf(false) }
     var ocrNote by remember { mutableStateOf("") }
-    var pdf by remember { mutableStateOf<PdfMaterial?>(null) }
+    var ocrBusy by remember { mutableStateOf(false) }
+    var pdfId by rememberSaveable { mutableStateOf<String?>(null) }
     var pdfPage by rememberSaveable { mutableIntStateOf(1) }
     var viewHit by remember { mutableStateOf<cn.yanxu.study.engine.MaterialHit?>(null) }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var lastOcrRequest by remember { mutableStateOf("") }
+    val selected = s.pdfMaterials().find { it.id == pdfId }
+
     val ocrPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val bytes = runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
-        if (bytes == null) { ocrNote = "图片读取失败"; return@rememberLauncherForActivityResult }
-        vm.ocrPage(bytes) { result ->
-            when (result) {
-                is cn.yanxu.study.engine.AiOcrResult.Success -> {
-                    val ocrName = "OCR 页 ${java.time.LocalDate.now()}"
-                    vm.saveTextMaterial(ocrName, "[p1]\n" + result.text, "", "") { ocrNote = "已保存为可搜索文字；请核对识别结果，OCR 可能出错" }
+        scope.launch {
+            val bytes = runCatching {
+                withContext(Dispatchers.IO) {
+                    context.contentResolver.openInputStream(uri)?.use { input ->
+                        val out = ByteArrayOutputStream()
+                        val buffer = ByteArray(16 * 1024)
+                        var total = 0
+                        while (true) {
+                            val n = input.read(buffer)
+                            if (n < 0) break
+                            total += n
+                            require(total <= 24 * 1024 * 1024) { "图片超过 24MB" }
+                            out.write(buffer, 0, n)
+                        }
+                        out.toByteArray()
+                    }
                 }
-                is cn.yanxu.study.engine.AiOcrResult.Failure -> ocrNote = result.message
+            }.getOrNull()
+            if (bytes == null) { ocrNote = "图片读取失败"; return@launch }
+            ocrBusy = true
+            val requestId = UUID.randomUUID().toString()
+            lastOcrRequest = requestId
+            vm.ocrPage(bytes) { result ->
+                if (lastOcrRequest != requestId) return@ocrPage
+                ocrBusy = false
+                when (result) {
+                    is cn.yanxu.study.engine.AiOcrResult.Success -> {
+                        vm.saveTextMaterial("OCR 页 ${java.time.LocalDate.now()}", "[p1]\n" + result.text, "", "", page = 1) {
+                            ocrNote = "已保存为可搜索文字；请核对识别结果，OCR 可能出错"
+                        }
+                    }
+                    is cn.yanxu.study.engine.AiOcrResult.Failure -> ocrNote = result.message
+                }
             }
         }
     }
     val pdfPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         vm.importPdf(uri, "PDF 资料") { imported ->
-            pdf = imported
+            pdfId = imported.id
             pdfPage = 1
             ocrNote = "已导入 ${imported.pageCount} 页；未 OCR 的页仍不可搜索"
         }
@@ -63,6 +102,41 @@ fun MaterialSearchDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Un
     val result = remember(query, s.tasks, s.versions, s.wrong, s.images) {
         if (query.isBlank()) null else s.searchMaterials(query)
     }
+
+    fun recognizePage(material: PdfMaterial, page: Int) {
+        if (ocrBusy) { ocrNote = "上一次识别还在进行中"; return }
+        if (!vm.hasAiKey()) { ocrNote = "先在「我的 → AI 与 DeepSeek」配置密钥"; return }
+        val requestId = UUID.randomUUID().toString()
+        lastOcrRequest = requestId
+        ocrBusy = true
+        ocrNote = "正在渲染第 $page 页并发送识别…"
+        scope.launch {
+            val bytes = runCatching {
+                withContext(Dispatchers.IO) { renderPdfPage(File(File(context.filesDir, "pdf-materials"), material.fileName), page) }
+            }.getOrNull()
+            if (bytes == null) { ocrBusy = false; ocrNote = "PDF 页渲染失败"; return@launch }
+            ocrNote = "正在识别第 $page 页…（可能计费）"
+            vm.ocrPage(bytes) { response ->
+                if (lastOcrRequest != requestId) return@ocrPage
+                ocrBusy = false
+                when (response) {
+                    is cn.yanxu.study.engine.AiOcrResult.Success -> {
+                        val latest = vm.state.value
+                        if (latest != null && latest.pdfMaterials().none { it.id == material.id }) {
+                            ocrNote = "PDF 已删除，迟到的识别结果未写回"
+                            return@ocrPage
+                        }
+                        vm.savePdfPageText(material.id, page, "${material.name} 第$page 页", response.text) { err ->
+                            ocrNote = err ?: "第 $page 页已保存为可搜索文字（同页重识别会替换旧版本）；请核对 OCR"
+                            if (err == null) { pdfId = material.id; pdfPage = page }
+                        }
+                    }
+                    is cn.yanxu.study.engine.AiOcrResult.Failure -> ocrNote = response.message
+                }
+            }
+        }
+    }
+
     AlertDialog(
         onDismissRequest = onClose,
         title = { Text("资料内查找") },
@@ -76,7 +150,7 @@ fun MaterialSearchDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Un
                 }
                 HorizontalDivider()
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    Text("文字资料（TXT/粘贴，不做 OCR）", style = MaterialTheme.typography.labelLarge)
+                    Text("文字资料（TXT/粘贴或 PDF 页 OCR）", style = MaterialTheme.typography.labelLarge)
                     TextButton({ importOpen = !importOpen }) { Text(if (importOpen) "收起" else "导入") }
                 }
                 if (importOpen) {
@@ -94,64 +168,94 @@ fun MaterialSearchDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Un
                     }
                     Button({
                         ocrPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                    }, enabled = ocrConsent) { Text("选照片并识别这一页") }
+                    }, enabled = ocrConsent && !ocrBusy) { Text(if (ocrBusy) "识别中…" else "选照片并识别这一页") }
+                    if (ocrBusy) {
+                        LinearProgressIndicator(Modifier.fillMaxWidth())
+                        TextButton({ vm.cancelOcr(); ocrBusy = false; ocrNote = "已取消等待；服务端是否已执行/计费无法确认" }) { Text("取消识别") }
+                    }
                     if (ocrNote.isNotBlank()) Text(ocrNote, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                     HorizontalDivider()
-                    Text("PDF 资料：导入本机副本后逐页 OCR；未识别页不可搜索。", style = MaterialTheme.typography.labelSmall)
+                    Text("PDF 资料：导入本机副本后逐页 OCR；未识别页不可搜索。列表会持久保存，重启后不用重新导入。", style = MaterialTheme.typography.labelSmall)
                     Button({ pdfPicker.launch(arrayOf("application/pdf")) }) { Text("导入 PDF") }
-                    pdf?.let { p ->
+                    if (s.pdfMaterials().isNotEmpty()) {
+                        Text("已导入的 PDF", style = MaterialTheme.typography.labelLarge)
+                        s.pdfMaterials().reversed().take(100).forEach { p ->
+                            val ocrPages = s.textMaterials().count { it.pdfId == p.id }
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text("${p.name} · ${p.pageCount} 页 · 已识别 $ocrPages 页", style = MaterialTheme.typography.bodySmall)
+                                    if (pdfId == p.id) Text("当前选择第 $pdfPage 页", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                }
+                                TextButton({ pdfId = p.id; pdfPage = 1; ocrNote = "" }) { Text(if (pdfId == p.id) "已选" else "继续识别") }
+                                TextButton({ vm.deletePdfMaterial(p.id) }) { Text("删除") }
+                            }
+                        }
+                    }
+                    selected?.let { p ->
                         Text("${p.name} · ${p.pageCount} 页 · 当前第 $pdfPage 页", style = MaterialTheme.typography.labelSmall)
                         Slider(pdfPage.toFloat(), { pdfPage = it.toInt().coerceIn(1, p.pageCount) }, valueRange = 1f..p.pageCount.toFloat(), steps = (p.pageCount - 2).coerceAtLeast(0))
-                        Button({
-                            ocrNote = "正在识别第 $pdfPage 页…"
-                            val file = File(File(context.filesDir, "pdf-materials"), p.fileName)
-                            val bitmap = runCatching {
-                                ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
-                                    PdfRenderer(fd).use { renderer ->
-                                        renderer.openPage(pdfPage - 1).use { page ->
-                                            Bitmap.createBitmap(1000, (1000 * page.height / page.width).coerceAtLeast(1), Bitmap.Config.ARGB_8888).also {
-                                                page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                                            }
-                                        }
-                                    }
-                                }
-                            }.getOrNull()
-                            if (bitmap == null) { ocrNote = "PDF 页渲染失败"; return@Button }
-                            val out = ByteArrayOutputStream()
-                            bitmap.compress(Bitmap.CompressFormat.JPEG, 80, out)
-                            bitmap.recycle()
-                            vm.ocrPage(out.toByteArray()) { result ->
-                                when (result) {
-                                    is cn.yanxu.study.engine.AiOcrResult.Success -> vm.saveTextMaterial("${p.name} 第$pdfPage 页", "[p$pdfPage]\n" + result.text, "", "", p.id) {
-                                        ocrNote = "第 $pdfPage 页已保存为可搜索文字；请核对 OCR"
-                                    }
-                                    is cn.yanxu.study.engine.AiOcrResult.Failure -> ocrNote = result.message
-                                }
-                            }
-                        }, enabled = ocrConsent) { Text("识别 PDF 第 $pdfPage 页") }
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            Button({ recognizePage(p, pdfPage) }, enabled = ocrConsent && !ocrBusy) { Text("识别 PDF 第 $pdfPage 页") }
+                            val hasOcr = s.textMaterials().any { it.pdfId == p.id && (it.page == pdfPage || it.text.trimStart().startsWith("[p$pdfPage]")) }
+                            TextButton({ onAskAi("pdf", p.id, pdfPage); onClose() }, enabled = hasOcr) { Text("带第 $pdfPage 页问 AI") }
+                        }
+                        if (!ocrConsent) Text("识别前请先勾选“我确认发送这一页图片”；PDF 页图会作为图片发送。", style = MaterialTheme.typography.labelSmall)
                     }
                 }
-                s.textMaterials().take(5).forEach { material ->
+                s.textMaterials().reversed().take(20).forEach { material ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text("${material.name} · ${material.text.length} 字", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall)
                         TextButton({ vm.deleteTextMaterial(material.id) }) { Text("删除") }
                     }
                 }
-                if (result != null) {
-                    if (result.hits.isEmpty()) Text("没有匹配的文字；没有跨出已有材料编造结果。", style = MaterialTheme.typography.bodySmall)
-                    result.hits.forEach { hit ->
+                result?.let { found ->
+                    Text("命中 ${found.hits.size} 处", style = MaterialTheme.typography.labelLarge)
+                    found.hits.forEach { hit ->
                         SurfaceCard {
-                            Text("${hit.kind} · ${hit.label}${hit.page?.let { " · 第 $it 页" } ?: ""}", style = MaterialTheme.typography.titleSmall)
+                            Text("${hit.kind} · ${hit.label}", style = MaterialTheme.typography.labelLarge)
+                            if (hit.page != null) Text("第 ${hit.page} 页", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                             Text(hit.snippet, style = MaterialTheme.typography.bodySmall)
-                            if (hit.taskId != null) TextButton({ openTask(hit.taskId); onClose() }) { Text("打开对应任务") }
-                            if (hit.pdfId != null && hit.page != null) TextButton({ viewHit = hit }) { Text("查看第 ${hit.page} 页") }
+                            when {
+                                hit.pdfId != null && hit.page != null -> Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    TextButton({ viewHit = hit }) { Text("查看第 ${hit.page} 页") }
+                                    TextButton({ onAskAi("pdf", hit.pdfId!!, hit.page); onClose() }) { Text("带这一页问 AI") }
+                                }
+                                hit.taskId != null -> Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    TextButton({ openTask(hit.taskId); onClose() }) { Text("打开对应任务") }
+                                    TextButton({ onAskAi("task", hit.taskId!!, 0); onClose() }) { Text("带任务问 AI") }
+                                }
+                                hit.sourceId.startsWith("text:") -> TextButton({ onAskAi("text", hit.sourceId.removePrefix("text:"), hit.page ?: 0); onClose() }) { Text("带这段资料问 AI") }
+                            }
                         }
                     }
-                    Text(result.note, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(found.note, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         },
         confirmButton = { TextButton(onClose) { Text("关闭") } }
     )
     viewHit?.let { hit -> PdfPageDialog(s, hit, context, query) { viewHit = null } }
+}
+
+/** 页图渲染放到 IO；限制宽度与像素，压缩后立即回收 bitmap。 */
+private fun renderPdfPage(file: File, page: Int): ByteArray? {
+    if (!file.isFile || file.length() > 200L * 1024 * 1024) return null
+    ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+        PdfRenderer(fd).use { renderer ->
+            if (page !in 1..renderer.pageCount) return null
+            renderer.openPage(page - 1).use { p ->
+                val width = 1000
+                val height = (width.toLong() * p.height / p.width).toInt().coerceIn(1, 5000)
+                val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                try {
+                    p.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    val out = ByteArrayOutputStream()
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, 82, out)
+                    return out.toByteArray()
+                } finally {
+                    bitmap.recycle()
+                }
+            }
+        }
+    }
 }

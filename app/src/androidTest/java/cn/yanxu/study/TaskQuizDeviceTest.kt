@@ -27,17 +27,17 @@ class TaskQuizDeviceTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             rule.waitUntil(30000){rule.onAllNodesWithText("把今天，学扎实。").fetchSemanticsNodes().isNotEmpty()}
             val task=runBlocking(Dispatchers.IO){app.repository.snapshot().tasks.first{it.date==LocalDate.now().toString() && it.nodeId.startsWith("math")}}
+            val heading=cn.yanxu.study.engine.StudyMaterials.focusHeading(task.customSource,task.title).first
             runBlocking(Dispatchers.IO){app.repository.bindSampleQuiz(task,"今天的数学知识点")}
             rule.waitUntil(10000){runBlocking(Dispatchers.IO){app.repository.questions(app.repository.snapshot(),task).size==5}}
             Thread.sleep(500);rule.waitForIdle()
             fun openQuiz(direct:Boolean=false) {
-                rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(task.title))
                 if(direct) {
-                    rule.onNode(hasText("做5道题") and hasAnyAncestor(hasText(task.title))).performScrollTo().performClick()
+                    // 首页主任务卡用短标题；按实际入口“做5道题”定位，不依赖完整标题。
+                    rule.onNodeWithText("做5道题").performScrollTo().performClick()
                     return
                 }
-                rule.onNodeWithText(task.title).performClick()
-                rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("知识点小测 · 5 题"))
+                rule.onNodeWithText("查看测验结果").performScrollTo().performClick()
             }
             openQuiz(direct=true)
             val questions=runBlocking(Dispatchers.IO){app.repository.questions(app.repository.snapshot(),task)}
@@ -47,20 +47,33 @@ class TaskQuizDeviceTest {
                 if(index<4)rule.onNodeWithText("下一题").performClick()
             }
             rule.onNodeWithText("独立完成，未参考答案").performScrollTo().performClick()
-            rule.onNodeWithText("提交测验").performClick()
+            rule.waitForIdle()
+            rule.onNodeWithText("提交测验").assertIsEnabled().performClick()
             try {
-                rule.waitUntil(30000){rule.onAllNodesWithText("答对 5 / 5 · 100%").fetchSemanticsNodes().isNotEmpty()}
+                rule.waitUntil(30000){rule.onAllNodesWithText("测验已保存", substring = true).fetchSemanticsNodes().isNotEmpty()}
             } catch(e:Throwable) {
                 val roots=rule.onAllNodes(androidx.compose.ui.test.isRoot()).fetchSemanticsNodes()
-                val dump=roots.joinToString("\n---\n"){it.config.toString()}
-                throw AssertionError("测验结果未出现（roots=${roots.size}）：\n"+dump,e)
+                val dump=(0 until roots.size).joinToString("\n---\n"){i->rule.onAllNodes(androidx.compose.ui.test.isRoot())[i].printToString(Int.MAX_VALUE)}
+                throw AssertionError("提交没有保存（roots=${roots.size}）：\n"+dump,e)
+            }
+            try {
+                // 提交后直接进入可核对答案的复盘页；这是实际结果入口。
+                rule.waitUntil(30000){rule.onAllNodesWithText("用于本次自评").fetchSemanticsNodes().isNotEmpty()}
+                rule.onNodeWithText("正确答案：A").assertExists()
+            } catch(e:Throwable) {
+                val roots=rule.onAllNodes(androidx.compose.ui.test.isRoot()).fetchSemanticsNodes()
+                val dump=(0 until roots.size).joinToString("\n---\n"){i->rule.onAllNodes(androidx.compose.ui.test.isRoot())[i].printToString(Int.MAX_VALUE)}
+                throw AssertionError("测验已保存但结果未出现（roots=${roots.size}）：\n"+dump,e)
             }
             rule.onNodeWithContentDescription("关闭测验").performClick()
             rule.waitUntil(10000){rule.onAllNodesWithText("把今天，学扎实。").fetchSemanticsNodes().isNotEmpty()}
-            openQuiz()
+            // 从首页主任务卡重新进入同一任务；任务页用稳定文案显示已提交结果。
+            rule.onAllNodesWithText(heading).onFirst().performScrollTo().performClick()
+            rule.waitUntil(10000){rule.onAllNodesWithText("知识点小测 · 5 题").fetchSemanticsNodes().isNotEmpty()}
             rule.onNodeWithText("最近一次：5 / 5 · 100%").assertExists()
-            rule.onNodeWithText("查看测验结果").performClick()
+            rule.onNodeWithText("查看测验结果").performScrollTo().performClick()
             rule.onNodeWithText("用于本次自评").performClick()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("基础题正确率 100%"))
             rule.onNodeWithText("基础题正确率 100%").assertExists()
             val snapshot=runBlocking(Dispatchers.IO){app.repository.snapshot()}
             assertEquals(100,snapshot.attempts.single{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")}.accuracy)

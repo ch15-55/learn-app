@@ -18,6 +18,8 @@ data class AiWrongAnalysis(
     val suggestedBaseDifficulty: Int = 0,
     val suggestedPersonalDifficulty: Int = 0,
     val suggestedMethod: String = "",
+    /** 只能从现有知识点稳定 ID 中选；保存前还会再按本地知识树过滤。 */
+    val suggestedKnowledgeIds: List<String> = emptyList(),
     val confidence: Double = 0.0
 )
 
@@ -54,6 +56,7 @@ object AiAnalysisParser {
             suggestedBaseDifficulty = o.int("base_difficulty").coerceIn(0, 5),
             suggestedPersonalDifficulty = o.int("personal_difficulty").coerceIn(0, 5),
             suggestedMethod = o.text("method").take(40),
+            suggestedKnowledgeIds = o.strings("knowledge_ids").take(3).map { it.take(80) },
             confidence = o.text("confidence").toDoubleOrNull()?.coerceIn(0.0, 1.0) ?: 0.0
         ))
     }
@@ -79,8 +82,9 @@ object AiPrompts {
 2. 如果题干看不清、缺条件或符号不确定，写进 unclear 和 needs，不要猜完条件继续给确定答案。
 3. 只有用户主动要求时才展开提示、步骤和完整答案；本次请求若只要问题定位，hint/steps/answer 返回空字符串。
 4. error_types 只能从这些值里选：概念不清、计算失误、审题偏差、方法不熟、步骤遗漏、条件误用、时间不足、抄写错误、待确认。
-5. 只输出 json，不要代码块，不要多余解释。JSON 字段：
-{"issue":"问题","basis":"依据","needs":["需要补充的信息"],"hint":"提示","steps":"关键步骤","answer":"完整答案","unclear":["看不清或不确定的符号/条件"],"error_types":["…"],"base_difficulty":1,"personal_difficulty":1,"method":"…","confidence":0.0}
+5. knowledge_ids 只能从用户消息里给出的候选知识点 ID 中选择，最多 3 个；没有合适候选就返回空数组，不要编造 ID。
+6. 只输出 json，不要代码块，不要多余解释。JSON 字段：
+{"issue":"问题","basis":"依据","needs":["需要补充的信息"],"hint":"提示","steps":"关键步骤","answer":"完整答案","unclear":["看不清或不确定的符号/条件"],"error_types":["…"],"base_difficulty":1,"personal_difficulty":1,"method":"…","knowledge_ids":["math-001"],"confidence":0.0}
 base_difficulty 是题目本身难度 1–5，personal_difficulty 是这次做起来对本人难度 1–5；没有依据时填 0。"""
 
     /** 只把用户明确发起分析所需的内容交给模型，不附带整本书、全库或无关历史。 */
@@ -91,11 +95,16 @@ base_difficulty 是题目本身难度 1–5，personal_difficulty 是这次做�
         statement: String,
         correction: String,
         userWork: String,
-        wantFullAnswer: Boolean
+        wantFullAnswer: Boolean,
+        knowledgeCandidates: List<Pair<String, String>> = emptyList()
     ): String = buildString {
         appendLine("科目：$subject")
         if (chapter.isNotBlank()) appendLine("章节：$chapter")
         appendLine("知识点：$nodeTitle")
+        if (knowledgeCandidates.isNotEmpty()) {
+            appendLine("候选知识点（只能从中选 knowledge_ids，找不到就留空）：")
+            appendLine(delimit(knowledgeCandidates.take(40).joinToString("\n") { "${it.first}=${it.second}" }, 2000))
+        }
         appendLine("题目（用户校正后的文本，可能为空；图片另行提供）：")
         appendLine(delimit(statement, 3000))
         if (correction.isNotBlank()) {
@@ -127,6 +136,7 @@ object AiErrors {
     const val NETWORK = "network"
     const val SERVER = "server"
     const val PARSE = "parse"
+    const val TRUNCATED = "truncated"
     const val CANCELLED = "cancelled"
     const val UNKNOWN = "unknown"
 
@@ -149,7 +159,8 @@ object AiErrors {
         NETWORK -> "网络不可用或连接中断，原稿仍在本机，可稍后重试。"
         SERVER -> "服务端故障，原稿仍在本机，可稍后重试。"
         PARSE -> "返回内容无法通过结构校验，已保留原稿。"
-        CANCELLED -> "已取消这次请求。"
+        TRUNCATED -> "输出被服务端截断，不是完整回答；已保留可展示的部分，未覆盖已确认内容。"
+        CANCELLED -> "已取消这次请求。服务端是否已执行、是否计费无法由客户端确认。"
         else -> "请求未完成，原稿仍在本机。"
     }
 

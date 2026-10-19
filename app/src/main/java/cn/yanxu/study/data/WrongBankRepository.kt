@@ -289,15 +289,57 @@ suspend fun Repository.applyAiAnalysis(wrongId: String, state: AiRequestState, a
     val meta = s.wrongMeta(wrongId) ?: return@withTransaction false
     val fingerprint = statementFingerprint(meta.statement, meta.roles(ImageRoles.ORIGINAL) + meta.roles(ImageRoles.CORRECTION), meta.aiRevision)
     if (state.fingerprint != fingerprint || state.revision != meta.aiRevision) return@withTransaction false
+    // R05：只保存建议，不替用户覆盖手动标签、难度或方法；确认由 UI 走 updateWrongMeta。
+    val validNodes = analysis.suggestedKnowledgeIds.filter { id -> s.nodes.any { it.id == id } }.distinct().take(3)
     putRecord("wrong-meta:$wrongId", meta.copy(
         aiIssue = analysis.issue, aiBasis = analysis.basis, aiNeeds = analysis.needs,
         aiHint = analysis.hint, aiSteps = analysis.steps, aiAnswer = analysis.answer,
         aiUnclear = analysis.unclear, aiRevision = meta.aiRevision,
-        errorTypes = if (meta.errorTypes.isEmpty()) analysis.suggestedErrorTypes.take(3) else meta.errorTypes,
+        aiSuggestedErrorTypes = analysis.suggestedErrorTypes.take(3),
+        aiSuggestedBaseDifficulty = analysis.suggestedBaseDifficulty,
+        aiSuggestedPersonalDifficulty = analysis.suggestedPersonalDifficulty,
+        aiSuggestedMethod = analysis.suggestedMethod,
+        aiSuggestedKnowledgeIds = validNodes,
+        aiConfidence = analysis.confidence,
+        aiSuggestedAt = System.currentTimeMillis(),
+        aiSuggestionState = "suggested",
         updatedAt = System.currentTimeMillis()
     ))
     appendWrongAudit(wrongId, "ai-analysis", analysis.issue.take(80))
     true
+}
+
+/**
+ * R05：用户确认/修改 AI 分类后一次性落盘。只有用户明确点保存才改实际标签；
+ * 知识点必须来自现有稳定 ID，并同步 WrongQuestion 与 WrongMeta，让筛选/复习用同一身份。
+ */
+suspend fun Repository.confirmWrongClassification(
+    wrongId: String,
+    nodeId: String?,
+    errorTypes: List<String>,
+    baseDifficulty: Int,
+    personalDifficulty: Int,
+    method: String,
+    statement: String? = null
+) = db.withTransaction {
+    val s = snapshot()
+    val wrong = s.wrong.firstOrNull { it.id == wrongId } ?: error("这道错题已不在记录里")
+    val meta = s.wrongMeta(wrongId) ?: s.synthesizedWrongMeta(wrong)
+    if (nodeId != null && nodeId != wrong.nodeId) {
+        require(s.nodes.any { it.id == nodeId }) { "建议的知识点不在当前知识树里" }
+        dao.putWrong(listOf(wrong.copy(nodeId = nodeId)))
+    }
+    putRecord("wrong-meta:$wrongId", meta.copy(
+        nodeId = nodeId ?: meta.nodeId,
+        statement = statement ?: meta.statement,
+        errorTypes = errorTypes.filter { it in WrongTags.errorTypes }.take(4),
+        baseDifficulty = baseDifficulty.coerceIn(0, 5),
+        personalDifficulty = personalDifficulty.coerceIn(0, 5),
+        method = method.take(40),
+        aiSuggestionState = if (nodeId != null || errorTypes.isNotEmpty() || baseDifficulty > 0 || method.isNotBlank()) "confirmed" else meta.aiSuggestionState,
+        updatedAt = System.currentTimeMillis()
+    ))
+    appendWrongAudit(wrongId, "classification", "用户确认 AI/手动分类")
 }
 
 suspend fun Repository.saveAiState(state: AiRequestState) = db.withTransaction {

@@ -46,9 +46,9 @@ import java.time.LocalDate
 import java.util.UUID
 import kotlinx.coroutines.launch
 
-@Composable fun TaskScreen(vm: StudyViewModel,s: StudySnapshot,id: String,initialQuiz:Boolean=false,onOpenTask:(String)->Unit={},back: ()->Unit) {
+@Composable fun TaskScreen(vm: StudyViewModel,s: StudySnapshot,id: String,initialQuiz:Boolean=false,onOpenTask:(String)->Unit={},onAskAi:(String)->Unit={},back: ()->Unit) {
     var parentView by rememberSaveable(id){mutableStateOf<String?>(null)}
-    parentView?.let{parent->TaskScreen(vm,s,parent,onOpenTask=onOpenTask,back={parentView=null});return}
+    parentView?.let{parent->TaskScreen(vm,s,parent,onOpenTask=onOpenTask,onAskAi=onAskAi,back={parentView=null});return}
     val task=s.tasks.find{it.id==id} ?: run { Column(Modifier.padding(24.dp)){Text("任务已重排，请返回查看新的安排。");TextButton(back){Text("返回")}};return }
     val node=s.nodes.first{it.id==task.nodeId}
     val guide=TaskGuide.forTask(task,node)
@@ -171,6 +171,7 @@ import kotlinx.coroutines.launch
             } else Text(guide.output)
             BookProgressPanel(vm,s,node)
             if(node.subjectId=="english")VocabCaptureCard(vm,s,task,node)
+            TextButton(onClick={onAskAi(task.id)}){Text("问 AI · 带当前任务材料")}
             if(!task.finished() && task.status!="已延期" && LocalDate.parse(task.date)>=LocalDate.now())TextButton({swapOpen=true}){Text("换个科目学")}
     TextButton({formulaOpen=true}){Text("公式速查（辅助）")}
             if(!quizActive && !task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("先换个切入点，三天后再回到这里"){
