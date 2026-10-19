@@ -54,6 +54,9 @@ import java.util.UUID
                         var text=""
                         vm.actResult({text=vm.repo.previewShift(from)}){err-> if(err==null)horizonPreview=text else vm.message.value=err}
                     }){Text("查看重排差异")} }
+                    if(s.record<ReplanBackup>("replan-undo")!=null)item { TextButton({
+                        vm.act("已撤回上一次重排"){vm.repo.undoReplan()}
+                    }){Text("撤回上次重排")} }
                 }
             }
             1 -> KnowledgeTree(vm,s,open)

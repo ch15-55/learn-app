@@ -161,6 +161,8 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val today=now.toLocalDate()
         val minute=if(from==today)((now.hour*60+now.minute+4)/5*5).coerceAtMost(1440) else 0
         val before=snapshot()
+        val beforeTasks=before.tasks.filter{it.date>=from.toString()}
+        val beforeAssignments=before.assignments.filter{it.date>=from.toString()}
         val probe=FoundationHorizon.project(before,from,minute)
         val previous=before.record<FoundationSummary>(FoundationHorizon.RECORD)
         if(probe.tasks.isEmpty() && !probe.summary.complete){
@@ -169,6 +171,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
             drop.forEach{dao.deleteTask(it.id)}
             putRecord(FoundationHorizon.RECORD,probe.summary.copy(previousEnd=previous?.foundationEnd ?: "",changedTasks=drop.size))
             putRecord(FoundationHorizon.AUDIT,probe.audit)
+            putRecord("replan-undo",ReplanBackup(from.toString(),beforeTasks,beforeAssignments,emptyList()))
             if(from==today)confirmDay(today)
             return@withTransaction
         }
@@ -210,7 +213,23 @@ class Repository(val context: Context, val db: StudyDatabase) {
         putRecord(FoundationHorizon.AUDIT,projected.audit)
         migrateLegacyQuizBindings(snapshot().tasks)
         bindScheduledQuizzes(accepted)
+        putRecord("replan-undo",ReplanBackup(from.toString(),beforeTasks,beforeAssignments,accepted.map{it.id}))
         if(from==today)confirmDay(today)
+    }
+
+    /** C14：撤回上一次全程重排。只要未来任务已有学习记录/手改就拒绝，不覆盖真实进度。 */
+    suspend fun undoReplan(): String = db.withTransaction {
+        val s=snapshot()
+        val backup=s.record<ReplanBackup>("replan-undo") ?: error("没有可撤回的重排")
+        val from=LocalDate.parse(backup.from)
+        val future=s.tasks.filter{it.date>=backup.from}
+        require(future.all{s.replaceable(it,from)}){"未来任务已有学习记录或手改，不能撤回；重排前的内容没有被覆盖"}
+        future.forEach{dao.deleteAssignment(it.id);dao.deleteTask(it.id)}
+        dao.putTasks(backup.tasks)
+        dao.putAssignments(backup.assignments)
+        dao.deleteVersion("replan-undo")
+        appendOperation("replan-undo",backup.from,"撤回上一次全程重排，恢复 ${backup.tasks.size} 项")
+        "已撤回上一次重排；已有学习记录和手改内容没有被覆盖。"
     }
 
     suspend fun replanForward(from: LocalDate, now: LocalDateTime = LocalDateTime.now()) {
