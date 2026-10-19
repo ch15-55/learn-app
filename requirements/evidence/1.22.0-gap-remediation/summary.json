@@ -1,19 +1,12 @@
 {
-  "target": "1.19.1/code39",
-  "base": "9af4d12 (1.19.0/code38)",
-  "branch": "codex/delivery-gaps-1.19",
-  "sourceCommit": "761e645f36d75ff3f82eccd0573dc16bc0dd8b54",
-  "release": {
-    "apk": "dist/YanXu.apk",
-    "bytes": 18470885,
-    "sha256": "1dfacd879b3555d400b17d1d9c8543df27606a994141db079574a625d0446a44",
-    "versionCode": 39,
-    "versionName": "1.19.1",
-    "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-    "installedOn": "yanxu-deepseek-gaps / emulator-5562, Android 13/API33"
-  },
+  "target": "1.22.0/code41 (source fixes only; no new APK)",
+  "base": "e7a5b08 (1.22.0/code41)",
+  "branch": "codex/delivery-gaps-1.22",
+  "sourceCommit": "c437971cc008114a2523b07d80f9b83959a02bb0",
+  "release": null,
+  "releaseNote": "VERSIONING.md defers version changes and repackaging. No release build, APK or dist manifest change in this batch.",
   "tests": {
-    "jvm": { "total": 373, "failed": 0, "skipped": 0, "classes": 45 },
+    "jvm": { "total": 390, "failed": 0, "skipped": 0, "classes": 49 },
     "newJvm": { "class": "DeliveryGapTest", "tests": 12, "failed": 0 },
     "deviceUi": { "class": "Gap1713UiTest", "tests": 5, "failed": 0, "build": "debug on same isolated AVD" }
   },

@@ -1,6 +1,6 @@
-# 研序 1.19.1：独立交付缺口整改记录
+# 研序 1.22.0：独立交付缺口整改记录
 
-日期：2026-10-19。版本：**1.19.1 / versionCode 39**（由 1.19.0 / 38 递增）。基线：`main` 远端 `9af4d12`（1.19.0/code38）；整改分支 `codex/delivery-gaps-1.19`。
+日期：2026-10-19。**版本保持 1.22.0 / versionCode 41，未递增版本、未重新打包 release、未改写 dist 清单**（按 `VERSIONING.md` 当前暂缓改版）。基线：`main` 远端 `e7a5b08`（1.22.0/code41）；整改分支 `codex/delivery-gaps-1.22`。
 
 独立验收对象是 **1.7.17/code26**，不是本版。本记录只处理其 11 项部分交付、3 项证据不足；不新增冻结清单条目，不恢复 C26/C30/C48/C52/C54/C55。1.7.17 的 12/11/3 数字保留在历史报告，不能当作本版数量。
 
@@ -33,10 +33,10 @@
 | 检查 | 结果 |
 |---|---|
 | `:app:compileDebugKotlin` | 通过 |
-| 全量 JVM 单测 | **373 / 373 通过，0 失败，0 跳过**（45 个测试类；新增 `DeliveryGapTest` 12 项） |
+| 全量 JVM 单测 | **390 / 390 通过，0 失败，0 跳过**（49 个测试类；新增 `DeliveryGapTest` 12 项） |
 | 设备 UI 窄测 | `Gap1713UiTest` **5/5 通过**：C09、C40、C19/C49、C60、C61 |
 | 设备 | 新建 `yanxu-deepseek-gaps` / emulator-5562，Android13/API33；未操作 5554/5560 或其他人的数据 |
-| `:app:assembleRelease` | 结果与安装包身份见第5节；`lintVitalRelease` 随构建 |
+| `:app:assembleRelease` | 未执行。按 `VERSIONING.md` 暂缓改版，本轮不重新打包、不改写 `dist/manifest.json`；只验证 debug 构建和 UI。 |
 | 未执行 | 完整十组、所有字号/横屏/TalkBack、真机、升级/重启、真实 DeepSeek 调用、C41 真实恢复并发、C60 跨资料/进程恢复、C61 所有工具入口 |
 
 ## 4. 数据与边界
@@ -50,6 +50,7 @@
 
 ## 5. 发行身份
 
-- 版本：1.19.1 / code 39。
-- 构建后回填 APK 绝对路径、字节数、SHA-256、证书和 `sourceCommit`；本记录不以源码或单测代替安装包验证。
-- 分支：`codex/delivery-gaps-1.19`；实际提交 SHA 与推送结果见最终交付说明。
+- **本版未生成新的正式 APK**。按 `VERSIONING.md` 当前“暂缓改版”规则，未修改 `app/build.gradle.kts` 的 versionName/versionCode，未运行 `assembleRelease`，未改写 `dist/manifest.json`。
+- 现有 1.22.0/code41 发行包仍是基线；本整改只在源码分支 `codex/delivery-gaps-1.22` 上，不能把源码修复说成该安装包已经包含。
+- 源码提交：`c437971cc008114a2523b07d80f9b83959a02bb0`（基于 `e7a5b08`）。UI 验证使用同一工作树的 debug 构建；debug 构建不是正式发行包。
+- 待用户确认版本切换后，再决定是否将本分支修复并入正式包及相应版本号；不得自行切到 2.0.0。
