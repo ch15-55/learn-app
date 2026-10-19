@@ -87,7 +87,13 @@ import androidx.navigation.compose.*
         }) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
                 val snapshot=s
-                if(snapshot==null)CircularProgressIndicator(Modifier.align(Alignment.Center))
+                val startupError by vm.startupError.collectAsStateWithLifecycle()
+                if(snapshot==null && startupError!=null)Column(Modifier.align(Alignment.Center).padding(24.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
+                    Text(startupError ?: "",color=MaterialTheme.colorScheme.error)
+                    Text("这次没有清空本机学习记录。可以重试打开；打开之后仍可从「我的」导出备份。",style=MaterialTheme.typography.bodySmall)
+                    Button({vm.openLibrary()}){Text("重试")}
+                }
+                else if(snapshot==null)CircularProgressIndicator(Modifier.align(Alignment.Center))
                 else if(!snapshot.profile.onboarded)Onboarding(vm,snapshot)
                 else NavHost(nav,"today",enterTransition={
                     val direction=if(listOf("today","plan","review","me").indexOf(targetState.destination.route)>=listOf("today","plan","review","me").indexOf(initialState.destination.route))1 else -1

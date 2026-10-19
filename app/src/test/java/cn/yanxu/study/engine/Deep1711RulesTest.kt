@@ -60,8 +60,39 @@ class Deep1711RulesTest {
         assertEquals(quizScopeFingerprint(task, base), quizScopeFingerprint(moved, base))
         val other = task.copy(customSource = task.customSource.replace("单元：math-016#0", "单元：math-016#1"))
         assertNotEquals(quizScopeFingerprint(task, base), quizScopeFingerprint(other, base))
-        assertFalse(stableQuizScope(task.customSource).contains("今天只读"))
+        assertTrue(stableQuizScope(task.customSource).contains("今天只读"))
         assertTrue(stableQuizScope(task.customSource).contains("单元：math-016#0"))
+        val turned = task.copy(customSource = task.customSource.replace("第3页", "第9页").replace("第4题", "第12题"))
+        assertEquals(quizScopeFingerprint(task, base), quizScopeFingerprint(turned, base))
+        val switched = task.copy(customSource = task.customSource.replace("从书签第3页继续", "只辨别拉格朗日中值定理的端点差商").replace("从第4题起", "拉格朗日端点差商判断"))
+        assertNotEquals(quizScopeFingerprint(task, base), quizScopeFingerprint(switched, base))
+    }
+
+    @Test fun unknownExerciseNumberIsBlankAndZeroIsNotAQuestion() {
+        assertNull(nextExerciseError(""))
+        assertNull(nextExerciseError("21"))
+        assertNotNull(nextExerciseError("0"))
+        assertNotNull(nextExerciseError("-3"))
+        assertNotNull(nextExerciseError("1.5"))
+        assertNotNull(nextExerciseError("100000"))
+    }
+
+    @Test fun legacyFingerprintUsesTheOldMaterialAndLocator() {
+        val task = LearningTask("h6:cs-118#0", "cs-118", day.toString(), "旧卷", 25, customSource = "书籍：王道\n单元：cs-118#0")
+        val progress = BookProgress(task.nodeId, locator = "1.1实际原书签")
+        val raw = listOf(task.nodeId, task.customSource, progress.book, progress.edition, progress.sectionIndex.toString(), progress.locator, progress.vocabulary, progress.passage).joinToString("\u0001")
+        val expected = java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8)).take(8).joinToString("") { "%02x".format(it) }
+        assertEquals(expected, legacyQuizFingerprint(task, progress))
+        assertNotEquals(expected, quizScopeFingerprint(task, progress))
+    }
+
+    @Test fun anotherBookOrGoalCannotReuseTheSameUnit() {
+        val node = SyllabusNode("math-016", "math", "chapter-2", "中值定理", "高数", "math-015", "定理条件与辅助函数构造", "练习", 5, "张宇", "", 16)
+        val same = LearningTask("h6:math-016#0", "math-016", day.toString(), "卷", 30, "基础", customSource = "书籍：${OwnedBooks.book("math-016")}\n目标：定理条件与辅助函数构造\n单元：math-016#0")
+        val other = same.copy(customSource = "书籍：另一份自备材料\n目标：本次只读拉格朗日定理的端点差商，不学罗尔和辅助函数\n单元：math-016#0")
+        assertTrue(quizMaterialMatches(same, node))
+        assertFalse(quizMaterialMatches(other, node))
+        assertTrue(quizMaterialMatches(same.copy(customSource = "单元：math-016#0"), node))
     }
 
     @Test fun catalogMatchesUnitNodeAndKindAndRejectsAStranger() {
@@ -143,6 +174,46 @@ class Deep1711RulesTest {
         val lightGap = lightDates.zipWithNext().maxOfOrNull { (a, b) -> ChronoUnit.DAYS.between(a, b) } ?: 999
         assertTrue("visible=${visible.size} matched=${matched.size} vocab=${vocab.size} minutes=${vocab.sumOf { it.minutes }} maxGap=$maxGap light=${lightVocab.size}/$lightGap", vocab.size > 8 && maxGap <= 10 && matched.isNotEmpty() && lightVocab.size > 8 && lightGap <= 10 && lightVocab.all { it.minutes >= 15 })
         assertTrue(matched.all { catalog.match(it)!!.questions.size == 5 && catalog.match(it)!!.questions.all { q -> q.coversCurrent == true } })
+    }
+
+    @Test fun vocabularyCorrectAnswerIsNotPinnedToOptionA() {
+        val progress = BookProgress("english-129", vocabulary = "alpha=第一\nbeta=第二\ngamma=第三\ndelta=第四\nepsilon=第五")
+        val first = vocabularyQuestions("task", 0, progress, Random(7))
+        val again = vocabularyQuestions("task", 0, progress, Random(7))
+        assertEquals(first.map { it.options to it.answers }, again.map { it.options to it.answers })
+        assertTrue(first.any { it.answers != listOf(0) })
+        first.forEach { q ->
+            q.validate()
+            assertEquals(4, q.options.distinct().size)
+            val picked = q.answers.map { q.options[it] }
+            assertTrue(picked.any { it == "第一" || it == "第二" || it == "第三" || it == "第四" || it == "第五" || it.startsWith("alpha") || it == "alpha" || it == "beta" || it == "gamma" || it == "delta" || it == "epsilon" })
+        }
+    }
+
+    @Test fun namedQuestionCorrectionsAreInThePackagedCatalog() {
+        val catalog = HorizonQuizCatalog.parse(asset("horizon_task_quizzes.json").readText())
+        fun q(id: String) = catalog.papers.flatMap { it.questions }.first { it.id == id }
+        val interval = q("h6-2027-01-01-math-001-r2-q1")
+        assertFalse(interval.explanation.contains("多出边界外的整段"))
+        assertTrue(interval.explanation.contains("只多两个端点"))
+        val bound = q("h6-2027-01-01-math-001-r2-q2")
+        assertFalse(bound.explanation.contains("3+5+5=14"))
+        assertTrue(bound.explanation.contains("3+5+5=13"))
+        val distance = q("h6-2027-01-01-math-001-r2-q3")
+        assertTrue(distance.explanation.contains("(-1,1)") || distance.explanation.contains("(−1,1)"))
+        assertFalse(distance.explanation.contains("得到的是 |x|<1 的解"))
+        val clock = q("h6-2026-10-26-cs-097-1-q2")
+        assertFalse(clock.explanation.contains("频率多了一个数量级"))
+        assertTrue(clock.explanation.contains("4 倍"))
+        val matrix = q("h6-2027-01-26-math-050-s0-q4")
+        assertFalse(matrix.explanation.contains("BA 的形状"))
+        assertTrue(matrix.explanation.contains("3×3"))
+        val layer = q("h6-2026-10-28-cs-118-1-q1")
+        assertFalse(layer.options[0].contains("每一层给上层"))
+        assertTrue(layer.options[layer.answers.single()].contains("物理层不再加首部"))
+        val words = q("h6-2026-10-25-english-129-r2-q5")
+        assertTrue(words.options.none { it.contains("先遮住释义") })
+        assertTrue(words.options.any { it.contains("export") })
     }
 
     private fun asset(name: String) = listOf(File("src/main/assets/$name"), File("app/src/main/assets/$name")).first { it.isFile }

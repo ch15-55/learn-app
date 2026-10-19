@@ -36,7 +36,7 @@ fun vocabularyQuestions(taskId:String,round:Int,progress:BookProgress,random:kot
             else meaning(pair)
         }
         require(built.options.size==4 && built.options.distinct().size==4 && built.answers.isNotEmpty()){"词表题无法组成4个选项"}
-        built
+        built.withShuffledOptions(random)
     }
 }
 
@@ -68,8 +68,17 @@ private fun shortVocabulary(taskId:String,round:Int,progress:BookProgress,pairs:
             options,
             answers,
             "只使用已经记录的词：${pairs.joinToString("、"){"${it.first}=${it.second}"}}。未记录的词不是本题的正确项，也不记成已经背完。"
-        )
+        ).withShuffledOptions(random)
     }
+}
+
+/** 绑卷或第一次组卷时打乱一次。续答和历史沿用当时保存的选项顺序，不再重排。 */
+private fun QuizQuestion.withShuffledOptions(random:kotlin.random.Random):QuizQuestion {
+    if(options.size<2)return this
+    val order=options.indices.toList().shuffled(random)
+    val answers=this.answers.map{order.indexOf(it)}.sorted()
+    require(answers.all{it>=0} && answers.distinct().size==answers.size){"选项打乱后答案下标丢失"}
+    return copy(options=order.map{options[it]},answers=answers)
 }
 
 data class WrongMerge(val keep: List<WrongQuestion>, val deleteIds: List<String>)
@@ -115,15 +124,17 @@ fun wrongRowFor(rows: List<WrongQuestion>, nodeId: String, stable: String): Wron
 
 fun Repository.questions(s:StudySnapshot,task:LearningTask):List<QuizQuestion> = taskQuiz(s,task).questions
 
-suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,independence:Int):QuizResult = db.withTransaction {
+suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,independence:Int,questionIds:List<String>?=null,fingerprint:String?=null):QuizResult = db.withTransaction {
     val task=dao.tasks().firstOrNull{it.id==taskId} ?: error("任务已调整，请重新打开")
     val snapshot=snapshot()
     val draft=snapshot.record<QuizDraft>("quiz-draft:$taskId")
     val bound=taskQuiz(snapshot,task)
     require(!bound.stale && bound.questions.size==5){bound.message.ifBlank{"这道任务还没有定制小测"}}
+    if(fingerprint!=null)require(fingerprint==quizScopeFingerprint(task,snapshot.progress(task.nodeId))){"这份小测的范围已经变了，请重新打开后再提交"}
     val draftMatches=draft?.active==true && draft.questions.size==5 && draft.questions.map{it.id}==bound.questions.map{it.id} && draft.questions.map{it.stableKey()}==bound.questions.map{it.stableKey()}
-    // 过期草稿不能当成这份卷的题目。绑定仍合法时按绑定卷记分；没有合法绑定则不会新增成绩。
-    val questions=draft?.takeIf{draftMatches}?.questions ?: bound.questions
+    if(draft?.active==true && !draftMatches)error("这份草稿和当前小测不一致")
+    val questions=if(draftMatches)draft!!.questions else bound.questions
+    if(questionIds!=null)require(questionIds==questions.map{it.id}){"提交的题目和当前小测不一致"}
     require(questions.map{it.id}==bound.questions.map{it.id} && questions.map{it.stableKey()}==bound.questions.map{it.stableKey()}){"这份草稿和当前小测不一致"}
     val result=QuizResult(questions=questions,selections=selections,independence=independence,submittedAt=System.currentTimeMillis())
     result.validate()
@@ -176,9 +187,9 @@ data class TaskQuizBinding(
 data class TaskQuizView(val questions:List<QuizQuestion> = emptyList(), val message:String="", val stale:Boolean=false)
 
 private val quizScopeKeys=setOf("书籍","小步序号","章节","今天只读","今天只做","收尾","轮次","单元","学习线","小节","范围","依赖","页码","目标","绑定")
-private val quizScopeKeep=setOf("书籍","小步序号","章节","轮次","单元","学习线","小节","范围","依赖","页码","目标")
+private val quizScopeKeep=setOf("书籍","小步序号","章节","今天只读","今天只做","轮次","单元","学习线","小节","范围","依赖","页码","目标")
 
-/** 学习范围不含实时页码、题号和“今天只读/只做”。换章节、目标、词表或文章仍会改变指纹。 */
+/** 学习范围不含实时书签页码和题号。今天读什么、做什么属于范围；句子里的页码和题号变化不算换内容。 */
 fun stableQuizScope(customSource:String):String {
     val kept=mutableListOf<String>()
     var current:String?=null
@@ -186,9 +197,32 @@ fun stableQuizScope(customSource:String):String {
         val line=raw.trimEnd()
         val key=line.substringBefore('：').trim()
         if(line.contains('：') && key in quizScopeKeys)current=key
-        if(current!=null && current in quizScopeKeep && line.isNotBlank())kept+=line
+        if(current!=null && current in quizScopeKeep && line.isNotBlank())kept+=normalizeScopeLine(current,line)
     }
     return kept.joinToString("\n")
+}
+
+private fun normalizeScopeLine(key:String,line:String):String {
+    if(key!="今天只读" && key!="今天只做")return line
+    return line.replace(Regex("第\\d+页"),"第页").replace(Regex("第\\d+题"),"第题")
+}
+
+/** 1.7.10 把整段材料和当时的定位算进指纹。只在这份旧指纹仍与当前材料吻合时才能迁到新指纹。 */
+fun legacyQuizFingerprint(task:LearningTask, progress:BookProgress):String {
+    val raw=listOf(task.nodeId,task.customSource,progress.book,progress.edition,progress.sectionIndex.toString(),progress.locator,progress.vocabulary,progress.passage).joinToString("\u0001")
+    val digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+    return digest.take(8).joinToString(""){"%02x".format(it)}
+}
+
+/** 同一单元不能套到另一本书或另一个学习目标上。书名、目标都空时仍按单元匹配。 */
+fun quizMaterialMatches(task:LearningTask, node:SyllabusNode?):Boolean {
+    val book=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"书籍")
+    val owned=cn.yanxu.study.engine.OwnedBooks.book(task.nodeId)
+    if(book.isNotBlank() && owned.isNotBlank() && book!=owned)return false
+    val goal=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"目标")
+    val expected=node?.objective.orEmpty()
+    if(goal.isNotBlank() && expected.isNotBlank() && goal!=expected)return false
+    return true
 }
 
 fun quizScopeFingerprint(task:LearningTask, progress:BookProgress):String {
@@ -249,9 +283,13 @@ suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
         val fingerprint=quizScopeFingerprint(task,progress)
         val existing=s.record<TaskQuizBinding>("task-quiz:${task.id}")
         if(existing!=null && existing.fingerprint==fingerprint && existing.questions.let{it.size==5 && it.map{q->q.id}.distinct().size==5 && it.all{q->runCatching{q.validate();require(q.coversCurrent==true)}.isSuccess}})return@forEach
-        val vocab=recordedVocabularyPaper(task,progress)
-        val paper=if(vocab==null)catalog.match(task) else null
-        val marked=vocab ?: paper?.questions?.map{it.copy(coversCurrent=true,applied=it.applied)} ?: return@forEach
+        val vocabTask=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"学习线")=="english-vocabulary" && task.kind=="复习"
+        val vocab=if(vocabTask)recordedVocabularyPaper(task,progress) else null
+        // 以后的词汇批次和空词表保持「还在准备」，不用别的单元卷冒充。
+        if(vocabTask && vocab==null)return@forEach
+        val node=s.nodes.firstOrNull{it.id==task.nodeId}
+        val paper=if(vocab==null)catalog.match(task)?.takeIf{quizMaterialMatches(task,node)} else null
+        val marked=vocab ?: paper?.questions?.map{it.copy(coversCurrent=it.coversCurrent==true,applied=it.applied)} ?: return@forEach
         if(!marked.legalPaper())return@forEach
         val objective=if(vocab!=null)"只考查已经记录的词，不把未记录的词算成已学" else paper?.objective.orEmpty()
         val assessment=if(vocab!=null)"vocab:${task.id}" else paper?.assessmentId.orEmpty()
@@ -264,9 +302,24 @@ suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
     }
 }
 
-/** 词汇任务只在确有已记录的词时配五题。空词表保持准备中，不借用通用题。 */
+/** 旧指纹仍然对得上当前材料时，只改指纹，不换题、不改草稿。对不上就留着原记录。 */
+suspend fun Repository.migrateLegacyQuizBindings(tasks:List<LearningTask>) {
+    val s=snapshot()
+    tasks.forEach { task ->
+        val existing=s.record<TaskQuizBinding>("task-quiz:${task.id}") ?: return@forEach
+        if(!existing.questions.legalPaper())return@forEach
+        val progress=s.progress(task.nodeId)
+        val current=quizScopeFingerprint(task,progress)
+        if(existing.fingerprint==current)return@forEach
+        if(existing.fingerprint!=legacyQuizFingerprint(task,progress))return@forEach
+        putRecord("task-quiz:${task.id}",existing.copy(fingerprint=current))
+    }
+}
+
+/** 词汇任务只在确有已记录的词、并且就是今天要做的那一项时配五题。以后的批次不拿同一批词冒充新学习。 */
 private fun recordedVocabularyPaper(task:LearningTask,progress:BookProgress):List<QuizQuestion>? {
     if(cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"学习线")!="english-vocabulary" || task.kind!="复习")return null
+    if(task.date>java.time.LocalDate.now().toString())return null
     if(progress.wordPairs().isEmpty())return null
     val built=runCatching{vocabularyQuestions(task.id,0,progress,kotlin.random.Random(task.id.hashCode()))}.getOrNull() ?: return null
     return built.map{it.copy(coversCurrent=true,applied=false)}.takeIf{it.legalPaper()}

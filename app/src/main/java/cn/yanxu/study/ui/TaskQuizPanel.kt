@@ -31,8 +31,16 @@ import cn.yanxu.study.engine.Encouragement
     var open by rememberSaveable(task.id){mutableStateOf(initialOpen && (bank.size==5 || saved!=null))}
     var reviewing by rememberSaveable(task.id,saved?.submittedAt){mutableStateOf(saved!=null && (bank.size!=5 || !draft.active))}
     val historyMask=saved?.selections?.map{items->items.fold(0){mask,i->mask or (1 shl i)}}
-    var selections by rememberSaveable(task.id,saved?.submittedAt){mutableStateOf(if(draftMatches)draft.selections else if(bank.size!=5)historyMask ?: List(5){0} else List(5){0})}
-    var independence by rememberSaveable(task.id,saved?.submittedAt){mutableIntStateOf(if(draftMatches)draft.independence else if(bank.size!=5)saved?.independence ?: -1 else -1)}
+    var selections by rememberSaveable(task.id,saved?.submittedAt){mutableStateOf(when {
+        reviewing && historyMask!=null -> historyMask
+        draftMatches -> draft.selections
+        else -> List(5){0}
+    })}
+    var independence by rememberSaveable(task.id,saved?.submittedAt){mutableIntStateOf(when {
+        reviewing && saved!=null -> saved.independence
+        draftMatches -> draft.independence
+        else -> -1
+    })}
     var page by rememberSaveable(task.id){mutableIntStateOf(if(draftMatches)draft.page.coerceIn(0,4) else 0)}
     var touched by rememberSaveable(task.id){mutableStateOf(false)}
     var sealed by rememberSaveable(task.id){mutableStateOf(false)}
@@ -62,7 +70,10 @@ import cn.yanxu.study.engine.Encouragement
         else if(s.nodes.firstOrNull{it.id==task.nodeId}?.subjectId=="english")Text("阅读题是自编能力补测。没有授权的原题不会被编造成黄皮书真题。",style=MaterialTheme.typography.bodySmall)
         if(task.nodeId=="politics-150")Text("本组检测时政材料核验方法；考试年度热点待当年权威材料公布后更新。",style=MaterialTheme.typography.bodySmall)
         if(draft.active && !draftMatches && bank.size==5)Text("之前的答题草稿和这份卷不一致，没有带入。",style=MaterialTheme.typography.bodySmall)
-        if(bank.size==5)FilledTonalButton({open=true},Modifier.fillMaxWidth()){Text(if(saved!=null && reviewing)"查看测验结果" else if(selections.any{it!=0})"继续答题" else "开始 5 题小测")}
+        if(bank.size==5)FilledTonalButton({
+            if(saved!=null && !draft.active){reviewing=true;if(historyMask!=null)selections=historyMask;independence=saved.independence}
+            open=true
+        },Modifier.fillMaxWidth()){Text(if(saved!=null && reviewing)"查看测验结果" else if(selections.any{it!=0})"继续答题" else "开始 5 题小测")}
         else Text("当前没有可作答的新卷。上面的结果来自已经提交的那一份。",style=MaterialTheme.typography.bodySmall)
     }
     if(!open)return
@@ -95,7 +106,12 @@ import cn.yanxu.study.engine.Encouragement
                         MotivationPanel(vm)
                         Text("每次作答单独保存。重做不换题，也不算一次新的首测。多选题全部选对才得分。",style=MaterialTheme.typography.bodySmall)
                         FilledTonalButton({onUseScore(saved.accuracy,saved.independence);open=false},Modifier.fillMaxWidth()){Text("用于本次自评")}
-                        if(bank.size==5)TextButton({reviewing=false;touched=true;sealed=false;selections=List(5){0};independence=-1;page=0}){Text("重新独立作答")}
+                        if(bank.size==5)TextButton({
+                            reviewing=false;touched=false;sealed=true;selections=List(5){0};independence=-1;page=0
+                            val epoch=vm.bumpDraftEpoch("quiz-draft:${task.id}")
+                            vm.saveQuizDraft(task.id,QuizDraft(active=false),epoch)
+                            sealed=false
+                        }){Text("重新独立作答")}
                     } }
                     item {
                         Text(if(question.multiple)"多选 · 请选择所有正确选项" else "单选 · 请选择一个答案",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
@@ -152,7 +168,7 @@ import cn.yanxu.study.engine.Encouragement
                                 sealed=true
                                 vm.bumpDraftEpoch("quiz-draft:${task.id}")
                                 vm.act("测验已保存，先看懂错因，再继续前进"){
-                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence)
+                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence,bank.map{it.id},quizScopeFingerprint(task,s.progress(task.nodeId)))
                                 }
                             },Modifier.weight(1f),enabled=!busy && bank.size==5 && independence>=0 && selections.all{it!=0}){Text("提交测验")}
                         }

@@ -109,6 +109,12 @@ class Repository(val context: Context, val db: StudyDatabase) {
         // 已有全程方案时，日常刷新不再调用近程生成器另补一套基础任务，也不越过一轮截止日。
         if(snapshot().versions.any{it.id==FoundationHorizon.RECORD}){
             if(recalculate)planFoundation(from,now)
+            else {
+                val kept=snapshot().tasks
+                migrateLegacyQuizBindings(kept)
+                // 日常打开和恢复后不改任务，但已经有合法卷的范围要补上绑定。
+                bindScheduledQuizzes(kept.filter{!it.finished() && it.status!="已延期"})
+            }
             return@withTransaction
         }
         val before=snapshot()
@@ -144,6 +150,8 @@ class Repository(val context: Context, val db: StudyDatabase) {
         dao.putTasks(generated.tasks); dao.putAssignments(generated.assignments)
         putRecord("plan-note:$from",generated.notes.joinToString("\n"))
         generated.tasks.forEach{putRecord("task-identity:${it.id}",TaskIdentity("generated",step=StudyMaterials.fields(it.customSource)["小步序号"]?.toIntOrNull() ?: 1))}
+        migrateLegacyQuizBindings(snapshot().tasks)
+        bindScheduledQuizzes(generated.tasks)
         if(from==today)confirmDay(today)
     }
 
@@ -175,8 +183,10 @@ class Repository(val context: Context, val db: StudyDatabase) {
         var memory=mid
         val accepted=mutableListOf<LearningTask>()
         val acceptedSlots=mutableListOf<TaskAssignment>()
+        val keptIds=mutableSetOf<String>()
         projected.tasks.sortedBy{it.date}.forEach { t->
-            if(t.id in protectedIds)return@forEach
+            // 同一道任务已经留下学习记录时保留原任务，不算排不下。别的任务占了时段才回滚。
+            if(t.id in protectedIds){keptIds+=t.id;return@forEach}
             if(Triple(t.date,t.nodeId,t.kind) in protectedKeys)return@forEach
             val a=projected.assignments.find{it.taskId==t.id} ?: return@forEach
             val free=Planner.freeSlots(memory,LocalDate.parse(t.date))
@@ -185,7 +195,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
             acceptedSlots+=a
             memory=memory.copy(tasks=memory.tasks+t,assignments=memory.assignments+a)
         }
-        if(accepted.size!=projected.tasks.size) error("全程计划与已保留任务的时段冲突，原计划已保留")
+        if(accepted.size+keptIds.size!=projected.tasks.size) error("全程计划与已保留任务的时段冲突，原计划已保留")
         dao.putTasks(accepted);dao.putAssignments(acceptedSlots)
         accepted.forEach { t->
             val unit=FoundationHorizon.sourceField(t.customSource,"单元").ifBlank{t.id.removePrefix("h6:")}
@@ -197,6 +207,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val changed=accepted.count{t->val o=old[t.id];o==null || o.date!=t.date || o.kind!=t.kind || o.customSource!=t.customSource}+drop.count{t->accepted.none{it.id==t.id}}
         putRecord(FoundationHorizon.RECORD,projected.summary.copy(previousEnd=previous?.foundationEnd ?: "",changedTasks=changed))
         putRecord(FoundationHorizon.AUDIT,projected.audit)
+        migrateLegacyQuizBindings(snapshot().tasks)
         bindScheduledQuizzes(accepted)
         if(from==today)confirmDay(today)
     }
@@ -227,14 +238,20 @@ class Repository(val context: Context, val db: StudyDatabase) {
         require(!current.finished()) { "这项任务已经提交，请通过复习任务记录下一次练习。" }
         require(current.status!="已延期"){"这项任务已经顺延，请返回今日清单打开对应续学任务"}
         require(Planner.prerequisitesMet(node,s.mastery)) { "请先完成前置知识或在知识树中确认已掌握。" }
-        require(s.images.any { it.taskId==task.id } || s.attempts.any{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")} || s.progress(task.nodeId).locator.isNotBlank() || waiver.isNotBlank()) { "请提交学习证据，或说明没有照片的原因。" }
+        val locatedNow=bookUpdate?.locator?.isNotBlank()==true || s.progress(task.nodeId).locator.isNotBlank()
+        require(s.images.any { it.taskId==task.id } || s.attempts.any{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")} || locatedNow || waiver.isNotBlank()) { "请提交学习证据，或说明没有照片的原因。" }
         val date=LocalDate.now()
         require(LocalDate.parse(task.date)<=date) { "未来任务可预览，请调整到实际学习日期后再提交。" }
-        val result=Planner.review(s.mastery.find { it.nodeId==task.nodeId },task.nodeId,date,accuracy,independence,s.profile.reviewIntervals.split(',').map{it.trim().toInt()},mode,s.attempts)
+        val appliedQuiz=s.attempts.filter{it.taskId==task.id}.mapNotNull{quizResult(it)}.filter{it.questions.any{q->q.isApplied()}}.maxByOrNull{it.submittedAt}
+        val recordedMode=if(mode=="基础" && appliedQuiz!=null)"应用小测" else mode
+        val result=Planner.review(s.mastery.find { it.nodeId==task.nodeId },task.nodeId,date,accuracy,independence,s.profile.reviewIntervals.split(',').map{it.trim().toInt()},recordedMode,s.attempts)
         dao.putAttempts(listOf(PracticeAttempt(UUID.randomUUID().toString(),task.id,task.nodeId,date.toString(),accuracy,independence,mode,note)))
         dao.putMastery(listOf(result.mastery)); dao.putReviews(listOf(result.review))
         val saved=s.progress(task.nodeId)
-        require(bookUpdate==null || (bookUpdate.nodeId==task.nodeId && bookUpdate.nextExercise.toIntOrNull()?.let{it>0}==true)){"请确认实际书签与下一题"}
+        if(bookUpdate!=null){
+            require(bookUpdate.nodeId==task.nodeId && bookUpdate.locator.isNotBlank()){"请确认实际书签与下一题"}
+            require(nextExerciseError(bookUpdate.nextExercise)==null){nextExerciseError(bookUpdate.nextExercise) ?: "请确认实际书签与下一题"}
+        }
         require(!current.customSource.startsWith("书籍：") || node.subjectId=="cpp" || current.kind=="复习" || bookUpdate!=null){"请确认本次实际完成到哪一题，再保存学习结果"}
         val sectionCount=cn.yanxu.study.engine.OwnedBooks.sectionCount(task.nodeId)
         val base=if(bookUpdate==null) saved else saved.commitSection(bookUpdate.sectionIndex,bookUpdate.sectionFinished,sectionCount,bookUpdate.book,bookUpdate.edition,bookUpdate.locator,bookUpdate.nextExercise,bookUpdate.vocabulary,bookUpdate.passage)

@@ -22,7 +22,7 @@ import java.time.LocalDate
     var major by rememberSaveable{mutableStateOf(s.goal.major)}
     var exam by rememberSaveable{mutableStateOf(s.goal.examDate)}
     var start by rememberSaveable{mutableStateOf(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)).toString())}
-    var minutes by rememberSaveable{mutableStateOf("180")}
+    var minutes by rememberSaveable{mutableStateOf("25")}
     var base by rememberSaveable{mutableIntStateOf(0)}
     var courseDialog by remember{mutableStateOf(false)}
     val diagnostics=remember{vm.repo.curriculum.getAsJsonArray("diagnostics").map{it.asJsonObject}}
@@ -42,14 +42,16 @@ import java.time.LocalDate
         PageContent(step) { page->Column(verticalArrangement=Arrangement.spacedBy(20.dp)) { when(page) {
             0 -> {
                 Field("目标院校",school,{school=it}); Field("专业 / 方向",major,{major=it})
-                Field("预计初试日期 YYYY-MM-DD",exam,{exam=it}); Text("这里填的是预计考试日期。手头教材按2026年12月这场考试适用，参考大纲年份另外记在知识点上。",style=MaterialTheme.typography.bodySmall)
+                Field("预计初试日期 YYYY-MM-DD",exam,{exam=it}); Text("这里填的是预计考试日期，不是一轮截止日期。一轮可见安排仍到 2027-03-31。教材适用年份不能用来推出考试日期。",style=MaterialTheme.typography.bodySmall)
                 Field("开始学习日期 YYYY-MM-DD",start,{start=it})
                 SurfaceCard { Text("11408 · 长期目标 410 分"); Text("数学一 135 · 408 130 · 英语一 75 · 政治 70。可在「我的」中修改；目标不代表录取保证。",style=MaterialTheme.typography.bodySmall) }
             }
             1 -> { Choice("选择当前基础",listOf("从基础重建开始","课程学过，但需要系统巩固","能做基础题，想逐项摸底"),base,{base=it}); Text("这个选择只用于引导，实际掌握度由你的摸底与后续独立练习建立。"); Text("摸底可跳过，之后在知识树逐项确认。") }
-            2 -> { Field("起步每天总分钟（25–360）",minutes,{minutes=it}); Text("建议先按 180 分钟排：数学 90、408 60、英语 30——一科尽量连成一块。想轻一点改 120 或 25，时间多改 240。30 分钟起高数优先每天安排，其他科目轮换。稳定后每天加约 2 分钟，目标和增幅都可在首页调整。"); Text("你提供的课表优先；数学优先白天、计组计网/C++优先下午、英语优先晚上，无合适时段才换时段。忙课日不追赶。") }
+            2 -> { Field("起步每天总分钟（25–360）",minutes,{minutes=it}); Text("默认从 25 分钟起步，上限先留在 180。稳定完成后再每天加约 2 分钟。已经有整块时间可以改成 120 或 180；起步写到和上限一样时，达标后不会再自动加长。"); Text("你提供的课表优先；数学优先白天、计组计网/C++优先下午、英语优先晚上，无合适时段才换时段。忙课日不追赶。")
+                val chosen=minutes.toIntOrNull()
+                if(chosen!=null && chosen>=maxOf(180,chosen))Text("起步已经达到当前上限，达标后不会再自动加长。要继续增加，需要以后把上限调高。",color=MaterialTheme.colorScheme.primary) }
             3 -> {
-                Text(if(s.courses.any{it.id.startsWith("personal:")})"你之前提供的课表已载入，不需要重新填写。计划会按周次避开课程。" else "可补充固定课、实验、作业或临时安排。计划会避开这些时间。")
+                Text(if(s.courses.any{it.id.startsWith("personal:")})"已载入的课表会直接用于安排，不会被另一份预设课表覆盖。保存前仍可以改。" else "还没有载入课表。可以先补充固定课，计划会避开这些时间。")
                 if(s.courses.isNotEmpty())Text("已载入 ${s.courses.distinctBy{listOf(it.name,it.dayOfWeek,it.startMinute,it.endMinute)}.size} 组课程，按实际周次避让。")
                 s.courses.distinctBy{listOf(it.name,it.dayOfWeek,it.startMinute,it.endMinute)}.take(5).forEach{Text("${it.name} · 周${it.dayOfWeek} ${clock(it.startMinute)}–${clock(it.endMinute)}")}
                 OutlinedButton({courseDialog=true}){Text("添加课程 / 不可学习时间")}
@@ -73,7 +75,7 @@ import java.time.LocalDate
             vm.act("已跳过摸底，第一周计划已生成"){
                 vm.repo.saveProfile(s.profile.copy(startDate=start,dailyMinutes=minutes.toInt(),onboarded=true),s.goal.copy(school=school,major=major,examDate=exam),emptyMap())
                 vm.repo.saveProgram(cn.yanxu.study.engine.StudyProgram(startDate=start,initialMinutes=minutes.toInt(),ceilingMinutes=maxOf(180,minutes.toInt())),replan=false)
-                vm.repo.plan(maxOf(LocalDate.now(),LocalDate.parse(start)))
+                vm.repo.planFoundation(maxOf(LocalDate.now(),LocalDate.parse(start)))
             }
         }){Text("稍后摸底")}
         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -86,7 +88,7 @@ import java.time.LocalDate
                 } else vm.act("第一周计划已生成") {
                     vm.repo.saveProfile(s.profile.copy(startDate=start,dailyMinutes=minutes.toInt(),onboarded=true),s.goal.copy(school=school,major=major,examDate=exam),scores.toMap())
                     vm.repo.saveProgram(cn.yanxu.study.engine.StudyProgram(startDate=start,initialMinutes=minutes.toInt(),ceilingMinutes=maxOf(180,minutes.toInt())),replan=false)
-                    vm.repo.plan(maxOf(LocalDate.now(),LocalDate.parse(start)))
+                    vm.repo.planFoundation(maxOf(LocalDate.now(),LocalDate.parse(start)))
                 }
             },Modifier.weight(1f),enabled=!busy){Text(if(step==4)"建立我的学习计划" else "继续")}
         }

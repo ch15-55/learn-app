@@ -45,13 +45,16 @@ import cn.yanxu.study.engine.OwnedBooks
                     else "这里的词句只用于词汇复习；阅读小测是自编能力补测，不使用所录原句，也不冒充黄皮书原题。先保存，再进入测验。")
             }
         }
-        TextButton({vm.act("书签已保存，后续任务将从这里接着学"){
+        TextButton({vm.act("书签已保存。今天的任务按这份材料配题；以后的新词任务不会拿同一批词冒充新学习"){
             require(locator.isNotBlank()){ "请填写下次接着读的位置" }
-            require(exercise.toIntOrNull()?.let{it>0}==true){"下一题请填写正整数"}
-            val progress=saved.commitSection(saved.sectionIndex,finished,count,book,edition,locator,exercise,vocabulary,passage)
+            require(nextExerciseError(exercise)==null){nextExerciseError(exercise) ?: "下一题请填写正整数"}
+            val progress=saved.commitSection(saved.sectionIndex,finished,count,book,edition,locator,exercise.trim(),vocabulary,passage)
             if(node.subjectId=="english" && vocabulary.isNotBlank())require(progress.wordPairs().size>=5){"请至少填写5组不重复的词和语境义"}
             vm.repo.putRecord("book-progress:${node.id}",progress)
             if(node.subjectId=="english")vm.repo.putRecord("book-cursor:english",progress)
+            val today=java.time.LocalDate.now().toString()
+            val current=vm.repo.snapshot().tasks.filter{it.nodeId==node.id && !it.finished() && it.date<=today}
+            vm.repo.bindScheduledQuizzes(current)
             vm.repo.plan(java.time.LocalDate.now().plusDays(1),recalculate=true)
         }}){Text("保存书签")}
     }

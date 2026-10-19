@@ -66,6 +66,7 @@ import kotlinx.coroutines.launch
     var independent by rememberSaveable(id){mutableIntStateOf(-1)}
     var mode by rememberSaveable(id){mutableIntStateOf(0)}
     var waiver by rememberSaveable(id){mutableStateOf(task.evidenceWaiver)}
+    var needEvidence by rememberSaveable(id){mutableStateOf(false)}
     val noteKey="task-note-draft:$id"
     var note by rememberSaveable(id){mutableStateOf(s.record<String>(noteKey) ?: task.note)}
     var noteEpoch by remember(id){mutableIntStateOf(vm.currentDraftEpoch(noteKey))}
@@ -216,7 +217,10 @@ import kotlinx.coroutines.launch
             Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                 listOf("基础","计算题","算法题","综合题").forEachIndexed { i,t->FilterChip(mode==i,{mode=i},label={Text(t)}) }
             }
-            if(images.isEmpty())DetailDisclosure("补充纸质学习记录（可选）"){Field("学习产出 / 无照片说明",waiver,{waiver=it},single=false)}
+            if(images.isEmpty() && needEvidence){
+                Text("这次还没有照片，也没有已经保存的书签。可以填写下面的说明，或在完成时写上实际读到的位置。",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
+                Field("学习产出 / 无照片说明",waiver,{waiver=it},single=false)
+            } else if(images.isEmpty())DetailDisclosure("补充纸质学习记录（可选）"){Field("学习产出 / 无照片说明",waiver,{waiver=it},single=false)}
             Field("错因 / 学习笔记",note,{noteSealed=false;note=it},single=false)
             val storedNote=s.record<String>(noteKey)
             Text(when{
@@ -267,13 +271,19 @@ import kotlinx.coroutines.launch
           noteSealed=true
           noteEpoch=vm.bumpDraftEpoch(noteKey)
           vm.pauseTimer()
+          var scheduleFailed=false
           vm.actResult({
               vm.repo.complete(task,result.first,result.second,finishWaiver,result.third,note,progress)
               vm.repo.dao.deleteVersion(noteKey)
-              vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)
+              scheduleFailed=runCatching{vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)}.isFailure
           }){err->
-              if(err==null){vm.message.value="学习已记录，下一步从实际书签继续";finishing=null}
-              else noteSealed=false
+              if(err==null){
+                  vm.message.value=if(scheduleFailed)"完成成功，排程待重试" else "学习已记录，下一步从实际书签继续"
+                  finishing=null
+              } else {
+                  noteSealed=false
+                  if(err.contains("学习证据"))needEvidence=true
+              }
               done(err)
           }
       }}

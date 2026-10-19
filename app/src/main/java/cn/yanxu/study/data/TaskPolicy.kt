@@ -56,6 +56,18 @@ fun BookProgress.afterSectionCompleted(sectionCount:Int):BookProgress {
  * 完成确认只对「当时看到的那一节」生效。
  * 同一节重复保存、只改页码、或表单还留着上一节的勾选，都不再把下一节标完成，也不把旧定位写进新小节。
  */
+/**
+ * 空字符串表示下一题号尚未按本练习集合核准。
+ * 正整数表示下次从该题开始。0、负数、小数和非数字都不是合法题号。
+ */
+fun nextExerciseError(raw:String):String? {
+    val text=raw.trim()
+    if(text.isEmpty())return null
+    val number=text.toIntOrNull() ?: return "下一题请填写正整数；这一节还没开始做题可以留空"
+    if(number !in 1..99_999)return "下一题请填写正整数；这一节还没开始做题可以留空"
+    return null
+}
+
 fun BookProgress.commitSection(confirmedSection:Int,markComplete:Boolean,sectionCount:Int,book:String=this.book,edition:String=this.edition,locator:String=this.locator,nextExercise:String=this.nextExercise,vocabulary:String=this.vocabulary,passage:String=this.passage):BookProgress {
     val same=confirmedSection==sectionIndex
     val edited=if(same)copy(book=book,edition=edition,locator=locator,nextExercise=nextExercise,vocabulary=vocabulary,passage=passage)

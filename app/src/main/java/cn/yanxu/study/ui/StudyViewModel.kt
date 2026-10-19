@@ -24,6 +24,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val state=MutableStateFlow<StudySnapshot?>(null)
     val busy=MutableStateFlow(false)
     val message=MutableStateFlow<String?>(null)
+    val startupError=MutableStateFlow<String?>(null)
     val timerTask=StudyTimerService.task
     val timerSeconds=StudyTimerService.seconds
     val theme=application.settings.data.map { it[stringPreferencesKey("theme")] ?: "system" }.stateIn(viewModelScope,SharingStarted.Eagerly,"system")
@@ -39,7 +40,31 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {while(isActive){delay(30000);today.value=LocalDate.now().toString();reconcileSchedule()}}
         val savedTimer=application.getSharedPreferences("study-timer",0)
         if(savedTimer.getString("task",null)!=null)runCatching{androidx.core.content.ContextCompat.startForegroundService(application,android.content.Intent(application,StudyTimerService::class.java))}
-        act { repo.initialize();val enabled=TaskRolloverWorker.enabled(application);TaskRolloverWorker.schedule(application,enabled);TaskRolloverWorker.reconcile(application,repo); val s=repo.snapshot(); if(s.profile.onboarded)repo.plan(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate))) } }
+        openLibrary()
+    }
+
+    fun openLibrary() {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                startupError.value=null
+                try {
+                    val app=getApplication<YanXuApp>()
+                    withContext(Dispatchers.IO) {
+                        repo.initialize()
+                        val enabled=TaskRolloverWorker.enabled(app)
+                        TaskRolloverWorker.schedule(app,enabled)
+                        TaskRolloverWorker.reconcile(app,repo)
+                        val s=repo.snapshot()
+                        if(s.profile.onboarded)repo.plan(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)))
+                        state.value=repo.snapshot()
+                    }
+                } catch(e: CancellationException) { throw e }
+                catch(e: Exception) { startupError.value=inputError(e) }
+                finally { busy.value=false }
+            }
+        }
+    }
 
     fun act(success: String?=null, block: suspend ()->Unit) {
         viewModelScope.launch {
