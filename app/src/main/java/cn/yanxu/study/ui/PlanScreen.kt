@@ -276,9 +276,10 @@ import java.util.UUID
     var screenshot by remember{mutableStateOf<CourseSchedule?>(null)}
     var personal by remember{mutableStateOf(false)}
     var importing by remember{mutableStateOf(false)}
+    var blocking by remember{mutableStateOf(false)}
     LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         item { Text("课程、实验和作业先占用时间，备考任务只使用剩余窗口。支持单双周、周次范围和单日安排。",style=MaterialTheme.typography.bodySmall) }
-        item { Button({add=true}){Text("添加课程 / 临时安排")};OutlinedButton({availability=true}){Text("编辑学习窗口 / 休息日")};OutlinedButton({importing=true}){Text("导入课表（ICS / 文本 / AI）")} }
+        item { Button({add=true}){Text("添加课程 / 临时安排")};OutlinedButton({availability=true}){Text("编辑学习窗口 / 休息日")};OutlinedButton({importing=true}){Text("导入课表（ICS / 文本 / AI）")};OutlinedButton({blocking=true}){Text("临时有事挡期")} }
         item { SurfaceCard {
             val preset=remember{vm.repo.personalTimetable()}
             val applied=appliedPeriodTimes(s.courses,preset,s.record<List<PeriodTime>>(PERSONAL_PERIOD_RECORD))
@@ -311,6 +312,7 @@ import java.util.UUID
     if(availability)AvailabilityEditor(vm,s){availability=false}
     if(personal)PersonalTimetableEditor(vm){personal=false}
     if(importing)TimetableImportScreen(vm,s){importing=false}
+    if(blocking)BlockTimeDialog(vm,s){blocking=false}
     screenshot?.let{c->EvidenceViewer(vm,EvidenceImage("course", "",c.attachment,0)){screenshot=null}}
     deleting?.let{c->Confirm("删除这项安排？",c.name,{deleting=null},{vm.act("已删除并重排"){vm.repo.dao.deleteCourse(c.id);vm.repo.plan(LocalDate.now(),recalculate=true)};deleting=null})}
 }
