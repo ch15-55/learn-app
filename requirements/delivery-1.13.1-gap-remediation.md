@@ -51,5 +51,8 @@
 ## 5. 发行身份
 
 - 版本：1.13.1 / code 33。
-- 构建后回填 APK 绝对路径、字节数、SHA-256、证书和 `sourceCommit`；本记录不以源码或单测代替安装包验证。
-- 分支：`codex/delivery-gaps-1.13`；实际提交 SHA 与推送结果见最终交付说明。
+- APK：`F:\学习app-codex\dist\YanXu.apk`，18,388,966 字节，SHA-256 `ddc60d2cf1d8aec6ab198b5796eeeb70875d79f6177d1dc03de323fb716cdfb5`；`YanXu-debug.apk` 为同一字节别名。
+- 证书：`androiddebugkey`，SHA-256 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`（与 1.6.0–1.13.0 相同）。
+- 安装核对：release 安装到隔离 `yanxu-deepseek-gaps` / emulator-5562；`dumpsys` 显示 versionCode 33 / versionName 1.13.1，启动无 FATAL。UI 五组探针运行的是同一 AVD 上的 debug 构建，不冒充 release 全量验收。
+- 源码提交：`998a44b764b7d49049548c1252a109f55054e374`；`dist/manifest.json` 的 `sourceCommit` 指向该提交。
+- 分支：`codex/delivery-gaps-1.13`；推送后核对远端 SHA。当前工作区其他人的在途改动未被带入本提交。

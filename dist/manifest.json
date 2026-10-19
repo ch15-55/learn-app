@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.13.0",
-  "versionCode": 32,
-  "builtAt": "2026-10-19T20:18:56+08:00",
+  "version": "1.13.1",
+  "versionCode": 33,
+  "builtAt": "2026-10-19T20:38:40+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18372510,
-  "sha256": "d66b34e5a1df1c20194ca8605fc032829582b17210b575f1a6314e42e73de02b",
+  "bytes": 18388966,
+  "sha256": "ddc60d2cf1d8aec6ab198b5796eeeb70875d79f6177d1dc03de323fb716cdfb5",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 335 tests in 39 classes, 0 failed, 0 skipped. Added PaperRevisitTest 4. JDK 17; assembleRelease + lintVitalRelease passed.",
+    "unit": "Full JVM suite: 347 tests in 40 classes, 0 failed, 0 skipped. Added DeliveryGapTest 12. JDK 17; assembleRelease + lintVitalRelease passed.",
     "unitFailed": 0,
-    "android": 1,
-    "androidFailed": 1,
+    "android": 5,
+    "androidFailed": 0,
     "androidSkipped": 0,
-    "androidNote": "Instrumentation not rerun. Last connected run failed NavigationTest on a stale kind expectation; assertion unmodified. No instrumentation pass is claimed for 1.13.0.",
+    "androidNote": "Gap1713UiTest 5/5 passed on the debug build installed on isolated yanxu-deepseek-gaps / emulator-5562: C09 finish roast, C40 evidence-image share chooser and cancel, C19/C49 role images, C60 mainline PDF page, C61 tool-assisted quiz. These are debug-build UI probes, not the release package; no full instrumented suite is claimed.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.13.0 installed with -r and launched; dumpsys reports versionCode 32 / versionName 1.13.0. Paper revisit UI not device-walked.",
+  "emulator": "yanxu-deepseek-gaps API33 / emulator-5562. Release 1.13.1 installed with -r and launched; dumpsys reports versionCode 33 / versionName 1.13.1. UI probes ran on the debug build on the same isolated AVD. 5554/5560 and other AVDs were not operated.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "4c61620ce81b06f7eb02522eb430527d1808e36e975cd0ae12b69740dd61d56d",
+  "previousReleaseSha256": "d66b34e5a1df1c20194ca8605fc032829582b17210b575f1a6314e42e73de02b",
   "questionAssetsChanged": false,
-  "notes": "1.13.0 / code 32. Adds F04 paper-book revisit: C13 wrong/guessed/unsure numbers convert idempotently into the same wrong bank with book/section/number; revisit forces self-report for paper items, hides old correction and AI analysis until a result is recorded. Correct answers are never revisited. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 15 round items unimplemented. Not verified: instrumentation, device UI walk, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
-  "sourceCommit": "7ecc2b9bfbe84c5941a2356cdf6d3c93898102c7"
+  "notes": "1.13.1 / code 33. Remediation of the 1.7.17 independent-delivery gaps: C41 whitelist cleanup and async storage audit; C51 objective/guess/paper statistics; F07 wrongId dedupe; C20 historical material identity; C01 real availability end and no step shrinking; C40 FileProvider evidence path; C18 paper practice in milestones; C07 dated summary; C09 finish voice; C53 fault-message redaction; C60 PDF page return; C19/C49 role images; C61 active-quiz tool assistance. No real DeepSeek call. Not verified: full ten-group, physical phone, Android 16, TalkBack, all font/landscape pages, upgrade/reboot, C41 concurrent restore cleanup, C60 cross-material/process recreation, all C61 tool entry points.",
+  "sourceCommit": "998a44b764b7d49049548c1252a109f55054e374"
 }
