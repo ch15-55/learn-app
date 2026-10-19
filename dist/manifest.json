@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.19.0",
-  "versionCode": 38,
-  "builtAt": "2026-10-19T20:45:45+08:00",
+  "version": "1.20.0",
+  "versionCode": 39,
+  "builtAt": "2026-10-19T20:48:18+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18454438,
-  "sha256": "ea49345ab9e28783add60f951300ad08075ce35c6bbb6db905c726743f355bc3",
+  "bytes": 18470822,
+  "sha256": "5bab8a4948de5c15347596750b6469a36756489baa33556f1aeafcbfe4e51d23",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 361 tests in 44 classes, 0 failed, 0 skipped. Added CppTraceTest 7.",
+    "unit": "Full JVM suite: 364 tests in 45 classes, 0 failed, 0 skipped. Added BlockedTimeTest 3.",
     "unitFailed": 0,
     "android": 6,
     "androidFailed": 1,
     "androidSkipped": 0,
-    "androidNote": "Instrumentation was not rerun for 1.19.0. Cumulative: PrintPdfDeviceTest 3/3; PaperExamDeviceTest 2/3 (one AVD package removed by environment). No new instrumentation pass is claimed for this build.",
+    "androidNote": "Instrumentation was not rerun for 1.20.0. Cumulative: PrintPdfDeviceTest 3/3; PaperExamDeviceTest 2/3 (one AVD package removed by environment). No new instrumentation pass is claimed for this build.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.19.0 installed with -r and launched; dumpsys reports versionCode 38 / versionName 1.19.0. C++ trace UI not device-walked.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.20.0 installed with -r and launched; dumpsys reports versionCode 39 / versionName 1.20.0. Blocked-time UI not device-walked.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "bb7491b99b1faa75de884070b74bd470a000920ea6ac16651afe4cb4707c970a",
+  "previousReleaseSha256": "ea49345ab9e28783add60f951300ad08075ce35c6bbb6db905c726743f355bc3",
   "questionAssetsChanged": false,
-  "notes": "1.19.0 / code 38. Adds C27 bounded C++ step tracer: fixed short snippets for loop sum, value/reference passing, pointer write, recursion, array sum and out-of-bounds. Deterministic local trace with variables/steps/expected output; undefined behavior (out-of-bounds, negative recursion) is stated and no fake result is produced. Not a full interpreter or debugger. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 9 round items unimplemented.",
-  "sourceCommit": "7413d8fe105af72783a8d36325ab83149961cd62"
+  "notes": "1.20.0 / code 39. Adds C56 temporary blocked time: validate future 15min-31d range, preview overlapping future tasks, write a one-off course-style block, replan future with existing budget/course/rest rules, and remove to replan. No failure status, no timer change, no new debt list. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 8 round items unimplemented.",
+  "sourceCommit": "73dd8858d0dd4349269c545b58ba529b4f18eddc"
 }

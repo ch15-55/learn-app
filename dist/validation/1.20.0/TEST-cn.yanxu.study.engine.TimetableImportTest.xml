@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.TimetableImportTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:47:22" hostname="LEADER" time="0.025">
+  <properties/>
+  <testcase name="preview reports affected future untouched tasks only" classname="cn.yanxu.study.engine.TimetableImportTest" time="0.006"/>
+  <testcase name="ai parse drops invalid rows and keeps the rest" classname="cn.yanxu.study.engine.TimetableImportTest" time="0.004"/>
+  <testcase name="validation blocks overlap and bad semester start" classname="cn.yanxu.study.engine.TimetableImportTest" time="0.001"/>
+  <testcase name="ics multi-day rule creates one row per weekday" classname="cn.yanxu.study.engine.TimetableImportTest" time="0.007"/>
+  <testcase name="non-overlapping courses on same day pass" classname="cn.yanxu.study.engine.TimetableImportTest" time="0.0"/>
+  <testcase name="missing period table refuses to invent times" classname="cn.yanxu.study.engine.TimetableImportTest" time="0.002"/>
+  <testcase name="chinese lines parse period ranges weeks and parity" classname="cn.yanxu.study.engine.TimetableImportTest" time="0.004"/>
+  <testcase name="ics parses weekly and biweekly recurrence" classname="cn.yanxu.study.engine.TimetableImportTest" time="0.0"/>
+  <testcase name="missing weeks defaults are stated not hidden" classname="cn.yanxu.study.engine.TimetableImportTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
