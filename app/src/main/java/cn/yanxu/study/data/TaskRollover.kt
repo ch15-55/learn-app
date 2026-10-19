@@ -60,9 +60,20 @@ suspend fun Repository.allocateContinuations(day:LocalDate,notBefore:Int=0,maxIt
             val task=parent.copy(id=id,date=day.toString(),minutes=minutes,kind="续学$suffix",status="未开始",steps=if(hasCompletedPart)0 else parent.steps,note="",evidenceWaiver="",title=material?.title ?: parent.title,customSource=material?.text ?: parent.customSource)
             dao.putTasks(listOf(task));dao.putAssignments(listOf(TaskAssignment(id,id,task.date,slot.start,slot.start+minutes)))
             putRecord("task-identity:$id",TaskIdentity("continuation",parent.id,material?.step ?: s.identity(parent).step))
-            if(draft?.active==true)putRecord("quiz-draft:$id",draft)
+            val progress=s.progress(parent.nodeId)
+            val parentBinding=s.record<TaskQuizBinding>("task-quiz:${parent.id}")
+            val parentFp=quizScopeFingerprint(parent,progress)
+            val childFp=quizScopeFingerprint(task,progress)
+            val samePaper=parentBinding!=null && !hasCompletedPart && parentBinding.fingerprint==parentFp && parentBinding.fingerprint==childFp && parentBinding.questions.let{it.size==5 && it.map{q->q.id}.distinct().size==5 && it.all{q->runCatching{q.validate()}.isSuccess}}
+            var note="本块承接上次未完成的${continued}分钟内容，预留至少${reviewMinutes}分钟小测/核对；已勾步骤保留，不重做。总时段${minutes}分钟，含收尾与机动，不增加积压量。"
+            if(samePaper){
+                putRecord("task-quiz:$id",parentBinding)
+                if(draft?.active==true && draft.questions.map{it.id}==parentBinding.questions.map{it.id} && draft.questions.map{it.stableKey()}==parentBinding.questions.map{it.stableKey()})putRecord("quiz-draft:$id",draft)
+            } else if(s.record<QuizDraft>("quiz-draft:${parent.id}")?.active==true){
+                note+="原小测草稿留在上一份任务，没有迁成新卷。"
+            }
             putRecord("continuation-work:$id",continued)
-            putRecord("continuation-note:$id","本块承接上次未完成的${continued}分钟内容，预留至少${reviewMinutes}分钟小测/核对；已勾步骤保留，不重做。总时段${minutes}分钟，含收尾与机动，不增加积压量。")
+            putRecord("continuation-note:$id",note)
             putRecord("pending-work:${work.taskId}",work.copy(remainingMinutes=(remaining-continued).coerceAtLeast(0)))
             budget-=minutes;s=snapshot();resumed++
             break

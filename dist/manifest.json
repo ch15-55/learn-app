@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.7.10",
-  "versionCode": 19,
-  "builtAt": "2026-10-18T22:58:26+08:00",
+  "version": "1.7.11",
+  "versionCode": 20,
+  "builtAt": "2026-10-19T10:29:08+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 16971491,
-  "sha256": "5d96f2ee54166f33109af2c713ff608a19767039a19d2ccad649c3582c43c8da",
+  "bytes": 17339974,
+  "sha256": "12f004d7ef389bc8e3321de67222e37ad09e82c8e440c13db6860ce493253222",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,14 +19,14 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": 193,
+    "unit": 199,
     "unitFailed": 0,
     "unitSkipped": 0,
-    "unitXmlAt": "2026-10-18T14:57:07Z",
-    "unitNote": "193 tests include FoundationHorizonTest 30 at 2026-10-18T14:57:05Z. XML directory F:/yanxu-build/743691007/app/test-results/testDebugUnitTest. Includes the tomorrow-replan occupied fix.",
-    "android": "Round1710RepositoryTest 5 and Round1710UiTest 1 passed, 0 failed",
-    "androidXmlAt": "2026-10-18T14:19:23Z",
-    "androidNote": "Debug instrumentation on emulator yanxu-test(AVD) - 13, before the tomorrow-replan occupied fix. Release APK walk of that same emulator is separate and is not this instrumentation.",
+    "unitXmlAt": "2026-10-19",
+    "unitNote": "199 tests, 0 failed, 0 skipped. XML directory F:/yanxu-build/743691007/app/test-results/testDebugUnitTest. Includes Deep1711RulesTest.",
+    "android": "Deep1711RepositoryTest 5 passed, 0 failed, 0 skipped",
+    "androidXmlAt": "2026-10-19T02:27:08Z",
+    "androidNote": "Debug instrumentation on emulator yanxu-audit172(AVD) - 13, port 5556. Not a release-button walk and not the 1.7.10 phone or Android 16 run.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -36,10 +36,10 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-test(AVD) - 13; release APK installed and walked after uninstalling the debug package",
+  "emulator": "yanxu-audit172(AVD) - 13, port 5556, debug instrumentation only. Release APK bytes verified locally with aapt and apksigner.",
   "offline": true,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "notes": "1.7.10 round-one target 2027-03-31. Release walk covered horizon update, Wednesday rest, partial complete, next-day continuation, export, and a 290-task import subset. All-rest was rejected by a protected continuation. package_validation.py was not run. Prior 1.7.9 APK hash remains in dist/validation/1.7.9."
+  "notes": "1.7.11. Round-one target remains 2027-03-31. Catalog has 139 structurally valid papers; a bundled-timetable projection matched 97 of 370 visible tasks. package_validation.py was not run. Phone, Android 16, TalkBack, upgrade and reboot were not retested on this package. Prior 1.7.10 APK hash remains in dist/validation/1.7.10."
 }

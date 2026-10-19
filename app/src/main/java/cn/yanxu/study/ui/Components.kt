@@ -117,10 +117,12 @@ fun parseClock(value: String, allowEndOfDay: Boolean=false): Int {
             if(progress>0)LinearProgressIndicator(progress={progress},Modifier.fillMaxWidth().height(4.dp),color=MaterialTheme.colorScheme.primary,trackColor=MaterialTheme.colorScheme.surfaceContainerHigh,drawStopIndicator={})
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                 Text(if(done)"本次学习已完成" else "${Integer.bitCount(t.steps)} / 5 步",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
-                if(node?.id?.matches(Regex("(math|cpp|cs|english|politics)-[0-9]{3}"))==true)Text("课后小测 · 5题",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                val entry=if(node?.id?.startsWith("custom-")==true)null else s.quizEntry(t)
+                if(entry!=null)Text(when(entry){"answer"->"定制小测 · 5题";"review"->"可查看已提交的小测";else->"小测还在准备"},style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 if(evidence>0)Text("$evidence 份学习证据",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            if(onQuiz!=null)OutlinedButton(onQuiz,Modifier.fillMaxWidth()){Text("做5道题")}
+            if(onQuiz!=null && s.quizEntry(t)=="answer")OutlinedButton(onQuiz,Modifier.fillMaxWidth()){Text("做5道题")}
+            else if(onQuiz!=null && s.quizEntry(t)=="review")OutlinedButton(onQuiz,Modifier.fillMaxWidth()){Text("查看测验结果")}
         }
     }
 }

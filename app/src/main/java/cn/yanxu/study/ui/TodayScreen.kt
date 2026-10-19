@@ -50,9 +50,10 @@ import androidx.activity.result.contract.ActivityResultContracts
     val actual=s.sessions.filter{it.date==dateText}.sumOf{it.seconds}/60
     val completed=active.count{it.status in listOf("已完成","等待复习")}
     val progress by animateFloatAsState(if(active.isEmpty())0f else completed.toFloat()/active.size,label="dailyProgress")
-    val nextTask=active.firstOrNull{!it.finished()}
-    val visibleTasks=tasks.filter{it.id!=nextTask?.id}.filter{when(filter){1->it.status !in listOf("已完成","等待复习","已延期");2->it.status in listOf("已完成","等待复习");else->true}}
     val timerTask by vm.timerTask.collectAsState()
+    val runningToday=if(date==LocalDate.now())active.firstOrNull{it.id==timerTask && !it.finished()} else null
+    val nextTask=runningToday ?: active.firstOrNull{!it.finished()}
+    val visibleTasks=tasks.filter{it.id!=nextTask?.id}.filter{when(filter){1->it.status !in listOf("已完成","等待复习","已延期");2->it.status in listOf("已完成","等待复习");else->true}}
     val days=ChronoUnit.DAYS.between(LocalDate.now(),LocalDate.parse(s.goal.examDate))
     val conf=androidx.compose.ui.platform.LocalConfiguration.current
     // 大字号或横屏时压缩头部，保证第一个任务仍在首屏可见。
@@ -71,8 +72,14 @@ import androidx.activity.result.contract.ActivityResultContracts
         nextTask?.let{next->item{
             val running=timerTask==next.id
             val drafted=s.record<QuizDraft>("quiz-draft:${next.id}")?.selections?.any{it!=0}==true || s.versions.any{it.id=="task-note-draft:${next.id}"}
-            val label=if(running)"继续查看" else if(drafted)"继续刚才" else "开始专注"
-            FocusHero(next,s,compact=compact,primary=label,onStart={if(running || drafted)open(next.id) else {vm.startTimer(next);open(next.id)}},onOpen={open(next.id)},onQuiz=if(next.nodeId.startsWith("custom-"))null else openQuiz?.let{action->{action(next.id)}})
+            val label=if(running)"暂停计时" else if(drafted)"继续刚才" else "开始专注"
+            FocusHero(next,s,compact=compact,timing=running,primary=label,onStart={
+                when {
+                    running -> vm.pauseTimer()
+                    drafted -> open(next.id)
+                    else -> {vm.startTimer(next);open(next.id)}
+                }
+            },onOpen={open(next.id)},onQuiz=if(next.nodeId.startsWith("custom-"))null else openQuiz?.let{action->{action(next.id)}})
         }}
         if(nextTask==null && active.isNotEmpty() && active.all{it.finished()})item{SurfaceCard{
             Text(if(date==LocalDate.now())"今天已完成" else "这一天的任务已完成",style=MaterialTheme.typography.titleMedium)
@@ -196,7 +203,7 @@ import androidx.activity.result.contract.ActivityResultContracts
             Text("载入前需核对它与现有手动任务的时间冲突，已有学习记录会保留。",style=MaterialTheme.typography.bodySmall)
             TextButton({timetablePreview=true}){Text("查看已提供的课表")}
         } }
-        if(timerTask!=null)item {
+        if(timerTask!=null && timerTask!=nextTask?.id)item {
             Button({open(timerTask!!)},Modifier.fillMaxWidth()){Text("返回正在学习的任务")}
         }
         item {
@@ -269,21 +276,22 @@ import androidx.activity.result.contract.ActivityResultContracts
 }
 
 @Composable
-private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,primary:String,onStart:()->Unit,onOpen:()->Unit,onQuiz:(()->Unit)?) {
+private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,timing:Boolean,primary:String,onStart:()->Unit,onOpen:()->Unit,onQuiz:(()->Unit)?) {
     val node=s.nodes.find{it.id==t.nodeId}
     val a=s.assignments.find{it.taskId==t.id}
     val book=cn.yanxu.study.engine.StudyMaterials.fields(t.customSource)
     val short=t.title
     val locator=book["章节"]?.takeIf{it.isNotBlank()} ?: t.customSource.lineSequence().firstOrNull{it.isNotBlank()}.orEmpty()
     val range=book["范围"]?.takeIf{it.isNotBlank()} ?: book["今天只读"]?.lineSequence()?.firstOrNull()?.take(80).orEmpty()
+    val quizLabel=when(s.quizEntry(t)){"answer"->"做5道题";"review"->"查看测验结果";else->null}
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-    Text("现在只做这一件",style=MaterialTheme.typography.titleMedium)
+    Text(if(timing)"正在计时的就是这一件" else "现在只做这一件",style=MaterialTheme.typography.titleMedium)
     Card(onOpen,shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)) {
         Column(Modifier.fillMaxWidth().padding(if(compact)12.dp else 20.dp),verticalArrangement=Arrangement.spacedBy(if(compact)6.dp else 10.dp)) {
             if(compact){
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {
                     Button(onStart,Modifier.weight(1f).heightIn(min=48.dp)){Text(primary,maxLines=1)}
-                    if(onQuiz!=null)OutlinedButton(onQuiz,Modifier.weight(1f).heightIn(min=48.dp)){Text("做5道题",maxLines=1)}
+                    if(onQuiz!=null && quizLabel!=null)OutlinedButton(onQuiz,Modifier.weight(1f).heightIn(min=48.dp)){Text(quizLabel,maxLines=1)}
                 }
             }
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
@@ -295,8 +303,9 @@ private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,primary:Str
             if(range.isNotBlank() && !compact)Text(range,style=MaterialTheme.typography.bodySmall,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
             if(!compact)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically) {
                 Button(onStart,Modifier.weight(1f)){Text(primary,maxLines=1)}
-                if(onQuiz!=null)OutlinedButton(onQuiz,Modifier.weight(1f)){Text("做5道题")}
+                if(onQuiz!=null && quizLabel!=null)OutlinedButton(onQuiz,Modifier.weight(1f)){Text(quizLabel)}
             }
+            if(onQuiz!=null && quizLabel==null)Text("小测还在准备",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
             DetailDisclosure("完整书名、版本与材料") {
                 Text(t.title,style=MaterialTheme.typography.bodyMedium)
                 Text(t.customSource,style=MaterialTheme.typography.bodySmall)

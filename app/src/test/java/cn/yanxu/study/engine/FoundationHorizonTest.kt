@@ -439,9 +439,9 @@ class FoundationHorizonTest {
         val vocab = p.tasks.filter { FoundationHorizon.sourceField(it.customSource, "学习线") == "english-vocabulary" }
         assertTrue(vocab.size > 1)
         val dates = vocab.map { LocalDate.parse(it.date) }.distinct().sorted()
-        dates.zipWithNext().forEach { (a, b) -> assertTrue("$a -> $b", ChronoUnit.DAYS.between(a, b) <= 30) }
+        dates.zipWithNext().forEach { (a, b) -> assertTrue("$a -> $b", ChronoUnit.DAYS.between(a, b) <= 10) }
         assertTrue(vocab.any { it.kind == "复习" && it.customSource.contains("不把它们记成已经背完") })
-        assertTrue(ChronoUnit.DAYS.between(dates.last(), LocalDate.parse(p.tasks.maxOf { it.date })) <= 30)
+        assertTrue(ChronoUnit.DAYS.between(dates.last(), LocalDate.parse(p.tasks.maxOf { it.date })) <= 14)
     }
 
     @Test fun finishedReadingDoesNotLeaveAMonthGap() {

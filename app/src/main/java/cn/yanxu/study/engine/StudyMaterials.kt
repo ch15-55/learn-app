@@ -45,7 +45,7 @@ object StudyMaterials {
                 book="黄皮书·英语一真题解析"
                 chapter="阅读理解·从你所购真题册第一套的第1篇开始，之后沿书签继续"
                 read=if(n.id=="english-129")"从当前精读文章找${minOf(15,3+minutes/5)}个未掌握的词，核对语境义；随后只读相邻的2句。" else "沿上次书签只精读${if(minutes<15)2 else 4}句：先找主干，再对照精读解析；读完一篇才换下一篇。"
-                practice=if(n.id=="english-129")"遮住释义回忆刚选的词，只标记没记住的词，不另背一整单元。" else "本篇阅读题从第${progress.nextExercise}题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。"
+                practice=if(n.id=="english-129")"遮住释义回忆刚选的词，只标记没记住的词，不另背一整单元。" else if(progress.nextExercise.isNotBlank())"本篇阅读题从第${progress.nextExercise}题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。" else "本篇阅读题从第一道未做题继续，只做1道，回原文画出证据；题号尚未按本篇练习集合核准。"
             }
             n.subjectId=="politics"->{
                 book=n.resource;chapter=n.chapter;read="${n.title}：只读「$topic」1段";practice="从书签题号开始完成$count 道对应选择题"
@@ -67,7 +67,7 @@ object StudyMaterials {
         }
         // 书签只对"它所属的小节"有效：小节确认完成后，旧书签不再冒充当前位置。
         if(progress.locator.isNotBlank() && progress.locatorSection==progress.sectionIndex)read="从书签「${progress.edition} ${progress.locator}」继续。$read"
-        practice=practice.replace("从第一道未做题", "从第${progress.nextExercise}题").replace("从第一道未做题起", "从第${progress.nextExercise}题起")
+        if(progress.nextExercise.isNotBlank())practice=practice.replace("从第一道未做题起", "从第${progress.nextExercise}题起").replace("从第一道未做题", "从第${progress.nextExercise}题")
         practice+=" 最后用${1+(minutes-15).coerceAtLeast(0)%5}分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。"
         if(n.subjectId=="cpp")read+="\n最小示例：\n"+CppExamples.forNode(n.id)
         return MaterialAssignment(book,chapter,n.title,read,practice,step)

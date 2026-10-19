@@ -65,6 +65,8 @@ object FoundationHorizon {
     const val ROUND_ONE_END = "2027-03-31"
     /** 学习线维持间隔。这是产品配置，不是记忆规律。 */
     const val MAINTAIN_INTERVAL_DAYS = 14
+    /** 词汇与阅读是英语主项。正常周大约每 7 天有一次可执行的词汇练习，不靠把间隔放到 28 天才补一次。 */
+    const val VOCAB_GAP_DAYS = 7
     private val lateTracks = setOf("linear", "probability", "ds", "os")
     private val tracksBySubject = mapOf(
         "math" to listOf("math", "linear", "probability"),
@@ -254,13 +256,14 @@ object FoundationHorizon {
         }
         fun vocabGap(on: LocalDate): Int {
             val dates = scheduledTasks.filter { sourceField(it.customSource, "学习线") == "english-vocabulary" }.map { LocalDate.parse(it.date) }
-            val last = dates.maxOrNull() ?: return 0
+            val last = dates.maxOrNull() ?: return ChronoUnit.DAYS.between(LocalDate.parse(source.profile.startDate), on).toInt().coerceAtLeast(0)
             return ChronoUnit.DAYS.between(last, on).toInt().coerceAtLeast(0)
         }
         fun vocabOwed(): Boolean {
             if (vocabNode == null) return false
-            val last = scheduledTasks.filter { sourceField(it.customSource, "学习线") == "english-vocabulary" }.map { LocalDate.parse(it.date) }.maxOrNull() ?: return false
-            return ChronoUnit.DAYS.between(last, roundLimit) >= MAINTAIN_INTERVAL_DAYS.toLong()
+            val last = scheduledTasks.filter { sourceField(it.customSource, "学习线") == "english-vocabulary" }.map { LocalDate.parse(it.date) }.maxOrNull()
+            val fromDate = last ?: LocalDate.parse(source.profile.startDate)
+            return ChronoUnit.DAYS.between(fromDate, roundLimit) >= VOCAB_GAP_DAYS.toLong()
         }
         var maintain = !schedulableLeft() || holds.any { it.date >= from }
         // 基础排完的当天，二轮名额已经用过。下一天仍要留下首次衔接和词汇练习，不能把循环条件提前关掉。
@@ -286,7 +289,7 @@ object FoundationHorizon {
             }
             val overdue = needRound.any { gapDays(it, day, placed, holds, foundation) >= MAINTAIN_INTERVAL_DAYS }
             val fitsBoth = left >= BlockPolicy.MIN_ANY * 2
-            val vocabHold = if (vocabNode != null && vocabGap(day) >= 28) min(20, left) else 0
+            val vocabHold = if (vocabNode != null && vocabGap(day) >= VOCAB_GAP_DAYS) min(20, left) else 0
             val reserve = when {
                 overdue && needRound.isNotEmpty() -> min(30, left)
                 needFoundation.isNotEmpty() && needRound.isNotEmpty() && fitsBoth -> BlockPolicy.MIN_ANY
@@ -307,7 +310,7 @@ object FoundationHorizon {
                 if (scheduledTasks.any { it.date == day.toString() && it.nodeId == node.id && it.kind == "复习" && it.status != "已延期" }) return
                 val count = perSubject["english"] ?: 0
                 if (count >= BlockPolicy.MAX_BLOCKS_PER_SUBJECT) return
-                if (count >= 1 && left < BlockPolicy.MIN_MAIN && minGap < 28) return
+                if (count >= 1 && left < BlockPolicy.MIN_ANY) return
                 val recorded = (source.record<List<String>>("vocabulary-history").orEmpty() + source.progress(node.id).wordPairs().map { it.first })
                     .map { it.trim() }.filter { it.isNotBlank() }.distinct()
                 val n = vocabBatch + 1
@@ -367,7 +370,7 @@ object FoundationHorizon {
                     placedToday++
                 }
             }
-            if (vocabGap(day) >= 28) placeVocabPractice(28)
+            if (vocabGap(day) >= VOCAB_GAP_DAYS) placeVocabPractice(VOCAB_GAP_DAYS)
             if (placeRoundToday && left >= BlockPolicy.MIN_ANY) {
                 val options = needRound.filter { track ->
                     val sample = round2.firstOrNull { it.trackId == track } ?: foundation.firstOrNull { it.trackId == track } ?: return@filter false
@@ -407,7 +410,7 @@ object FoundationHorizon {
                     }
                 }
             }
-            placeVocabPractice(MAINTAIN_INTERVAL_DAYS)
+            placeVocabPractice(VOCAB_GAP_DAYS)
             ready += today
             if (!schedulableLeft() && end == null) end = day
             val continueHandoff = known.any { needsFirstRound(it, ready) }
@@ -518,7 +521,7 @@ object FoundationHorizon {
         val planned = progress.copy(
             sectionIndex = unit.sectionIndex.coerceAtLeast(0),
             locator = if (sameSection && progress.locatorSection == progress.sectionIndex) progress.locator else "",
-            nextExercise = if (sameSection) progress.nextExercise else "1",
+            nextExercise = if (sameSection) progress.nextExercise else "",
             sectionFinished = false
         )
         val material = StudyMaterials.assignment(node, minutes, max(1, unit.sectionIndex + 1), planned)

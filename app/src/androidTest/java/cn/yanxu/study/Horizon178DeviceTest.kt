@@ -59,8 +59,8 @@ class Horizon178DeviceTest {
 
     @Test fun hashTaskOpensPartialStepContinuesAndReplanStaysInsideMarch() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            rule.waitUntil(30000) { rule.onAllNodesWithText("做5道题").fetchSemanticsNodes().isNotEmpty() }
-            rule.onNodeWithText("做5道题").performClick()
+            rule.waitUntil(30000) { rule.onAllNodesWithText("数列极限·路由验收").fetchSemanticsNodes().isNotEmpty() }
+            rule.onNodeWithText("数列极限·路由验收").performClick()
             rule.waitUntil(10000) { rule.onAllNodesWithText("学习任务").fetchSemanticsNodes().isNotEmpty() }
             assertEquals(0, rule.onAllNodesWithText("任务已重排，请返回查看新的安排。").fetchSemanticsNodes().size)
             assertTrue(rule.onAllNodesWithText("数列极限·路由验收").fetchSemanticsNodes().isNotEmpty())

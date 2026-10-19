@@ -127,7 +127,8 @@ class Deep177DeviceTest {
     @Test fun shuffledOptionsKeepTheSelectedWords()=runBlocking {
         val task=LearningTask("deep-quiz-task",node,today.toString(),"重复错题身份",30)
         repo.dao.putTasks(listOf(task))
-        val original=(0..4).map{i->QuizQuestion("deep-q-$i","独立题干$i",listOf("正确答案","错误甲","错误乙","错误丙"),listOf(0),"说明")}
+        val original=(0..4).map{i->QuizQuestion("deep-q-$i","独立题干$i",listOf("正确答案","错误甲","错误乙","错误丙"),listOf(0),"说明",coversCurrent=true)}
+        repo.bindTaskQuiz(task.id,original,objective="错题选项顺序")
         repo.putRecord("quiz-draft:${task.id}",QuizDraft(active=true,questions=original))
         repo.saveQuiz(task.id,listOf(listOf(1))+List(4){listOf(0)},0)
         val shuffled=original.map{it.copy(options=it.options.reversed(),answers=listOf(3))}
@@ -142,7 +143,7 @@ class Deep177DeviceTest {
     @Test fun legacyWrongMergeKeepsOneRowWhenTheSameQuestionIsMissedAgain()=runBlocking {
         val task=LearningTask("deep-migration-task",node,today.toString(),"迁移后再做题",30)
         repo.dao.putTasks(listOf(task))
-        val questions=(0..4).map{i->QuizQuestion("deep-migration-$i","迁移题干$i",listOf("正确","错误甲","错误乙","错误丙"),listOf(0),"解析")}
+        val questions=(0..4).map{i->QuizQuestion("deep-migration-$i","迁移题干$i",listOf("正确","错误甲","错误乙","错误丙"),listOf(0),"解析",coversCurrent=true)}
         fun row(id:String,selected:Int,resolved:Boolean)=WrongQuestion(id,task.id,node,null,"小测错题",questions[0].prompt,
             WRONG_SNAPSHOT_PREFIX+repo.gson.toJson(QuizWrongSnapshot(questions[0],listOf(QuizWrongAttempt(today.toString(),listOf(selected),questions[0].options)),listOf(selected))),
             today.plusDays(1).toString(),resolved)
@@ -153,6 +154,7 @@ class Deep177DeviceTest {
         assertEquals("legacy-a",migrated.id)
         assertFalse(migrated.resolved)
         assertEquals(2,parseWrongSnapshot(migrated.solution)!!.allAttempts.size)
+        repo.bindTaskQuiz(task.id,questions,objective="迁移后的当前题")
         repo.putRecord("quiz-draft:${task.id}",QuizDraft(active=true,questions=questions))
         repo.saveQuiz(task.id,listOf(listOf(1))+List(4){listOf(0)},0)
         val after=repo.dao.wrong()

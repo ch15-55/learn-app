@@ -80,7 +80,11 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
-    fun saveQuizDraft(id:String,draft:QuizDraft){viewModelScope.launch{actions.withLock{runCatching{withContext(Dispatchers.IO){repo.db.withTransaction{repo.putRecord("quiz-draft:$id",draft)}}}.onFailure{message.value="答题草稿保存失败，请检查存储空间"}}}}
+    /** epoch 不一致时放弃。提交前先抬高 epoch，迟到的保存不能把已封存的草稿写回来。空选择也是有效修改。 */
+    fun saveQuizDraft(id:String,draft:QuizDraft,epoch:Int){viewModelScope.launch{actions.withLock{
+        if((draftEpoch["quiz-draft:$id"] ?: 0)!=epoch)return@withLock
+        runCatching{withContext(Dispatchers.IO){repo.db.withTransaction{repo.putRecord("quiz-draft:$id",draft)};state.value=repo.snapshot()}}.onFailure{message.value="答题草稿保存失败，请检查存储空间"}
+    }}}
     fun refresh()=act { }
     fun reconcileSchedule() {
         val snapshot=state.value ?: return
@@ -106,7 +110,17 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun startTimer(task:LearningTask) {
         if(LocalDate.parse(task.date)>LocalDate.now() || task.finished() || task.status=="已延期"){message.value="请打开今天尚未完成的任务";return}
+        val previous=timerTask.value
+        if(previous!=null && previous!=task.id){
+            val name=state.value?.tasks?.find{it.id==previous}?.title ?: "上一项"
+            message.value="已保存「$name」的计时，现在开始「${task.title}」"
+        }
         androidx.core.content.ContextCompat.startForegroundService(getApplication(),android.content.Intent(getApplication(),StudyTimerService::class.java).putExtra("task",task.id))
     }
-    fun pauseTimer(){getApplication<Application>().startService(android.content.Intent(getApplication(),StudyTimerService::class.java).setAction("stop"))}
+    fun pauseTimer(){
+        val previous=timerTask.value
+        val name=state.value?.tasks?.find{it.id==previous}?.title
+        if(name!=null)message.value="已暂停「$name」的计时"
+        getApplication<Application>().startService(android.content.Intent(getApplication(),StudyTimerService::class.java).setAction("stop"))
+    }
 }

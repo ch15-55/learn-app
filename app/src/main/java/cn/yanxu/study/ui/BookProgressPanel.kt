@@ -27,6 +27,7 @@ import cn.yanxu.study.engine.OwnedBooks
         Text(if(saved.sectionIndex>=count)"这个知识点的小节都已记完。再保存只更新页码和下一题。"
             else "当前小节：${sectionName ?: "第${saved.sectionIndex+1}节"}。只有勾选「本小节已完成」并保存，才会进入下一节。",
             style=MaterialTheme.typography.bodySmall)
+        saved.archivedSections().lastOrNull()?.let { Text("上一小节的位置已归档，不会写成当前小节的确认进度。",style=MaterialTheme.typography.bodySmall) }
         Field("接着读的位置：章节 / 页码 / 段句",locator,{locator=it})
         Field("下次从第几题开始",exercise,{exercise=it},numeric=true)
         Row(Modifier.fillMaxWidth().toggleable(value=finished,role=Role.Checkbox,onValueChange={finished=it}),verticalAlignment=Alignment.CenterVertically){

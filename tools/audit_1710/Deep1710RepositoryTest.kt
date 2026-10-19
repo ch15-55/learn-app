@@ -41,10 +41,15 @@ class Deep1710RepositoryTest {
  @Test fun staleDraftMustNotBypassChangedMaterial()=runBlocking {
   val t=task();val q=paper();r.bindTaskQuiz(t.id,q,objective="计网当前定义")
   r.putRecord("quiz-draft:${t.id}",QuizDraft(List(5){1},0,4,true,q))
-  r.putRecord("book-progress:${t.nodeId}",r.snapshot().progress(t.nodeId).copy(locator="已切换到另一份实际材料"))
+  // 原前提：只改 locator 就当作材料失效。D08 起普通页码不进入范围指纹，那条夹具不再代表范围变化。
+  // 保留的行为：小节序号变化时查看为过期，提交不得新增成绩。同节只翻页仍可作答。
+  val samePage=r.snapshot().progress(t.nodeId).copy(locator="同节只翻了一页")
+  r.putRecord("book-progress:${t.nodeId}",samePage)
+  assertEquals(5,taskQuiz(r.snapshot(),t).questions.size)
+  r.putRecord("book-progress:${t.nodeId}",samePage.copy(sectionIndex=1,locatorSection=1))
   val view=taskQuiz(r.snapshot(),t);val result=runCatching{r.saveQuiz(t.id,List(5){listOf(0)},0)}
   receipt("stale-submit",mapOf("view" to view,"accepted" to result.isSuccess,"attempts" to r.dao.attempts()))
-  assertTrue(view.stale);assertTrue("材料不匹配时，提交层也必须拒绝旧草稿",result.isFailure);Unit
+  assertTrue(view.stale);assertTrue("材料不匹配时，提交层也必须拒绝旧草稿",result.isFailure);assertTrue(r.dao.attempts().isEmpty());Unit
  }
  @Test fun continuationMustRetainTheSamePaperAndDraft()=runBlocking {
   val t=task();val q=paper();r.bindTaskQuiz(t.id,q,objective="原任务计网定义")
@@ -99,9 +104,22 @@ class Deep1710RepositoryTest {
  }
  @Test fun freshPlanQuizCoverageIsMeasuredWithoutFallback()=runBlocking {
   r.planFoundation(day,day.atStartOfDay());val s=r.snapshot()
-  val available=s.tasks.count{taskQuiz(s,it).questions.size==5}
-  receipt("quiz-coverage",mapOf("taskCount" to s.tasks.size,"availablePapers" to available,"bindingRecords" to s.versions.count{it.id.startsWith("task-quiz:")},"firstTasks" to s.tasks.take(4)))
-  assertTrue(s.tasks.isNotEmpty());assertEquals("没有定制卷时不应伪造通用五题",0,available);Unit
+  val ready=s.tasks.filter{taskQuiz(s,it).questions.size==5}
+  val uncovered=s.tasks.filter{taskQuiz(s,it).questions.isEmpty()}
+  receipt("quiz-coverage",mapOf("taskCount" to s.tasks.size,"availablePapers" to ready.size,"uncovered" to uncovered.size,"bindingRecords" to s.versions.count{it.id.startsWith("task-quiz:")},"firstTasks" to s.tasks.take(4)))
+  assertTrue(s.tasks.isNotEmpty())
+  ready.forEach { task ->
+    val paper=taskQuiz(s,task)
+    assertEquals(5,paper.questions.map{it.id}.distinct().size)
+    assertTrue(paper.questions.all{it.coversCurrent==true})
+  }
+  uncovered.forEach { assertTrue(taskQuiz(s,it).message.contains("还没有定制小测") || taskQuiz(s,it).stale) }
+  // 原前提：空计划可用卷必须为 0。真实接入后不能再靠全程 0 卷维持这条断言。
+  // 保留的负对照：确实没有合格卷的任务不得回退通用题。
+  val alien=LearningTask("no-paper-probe","cs-118",day.toString(),"无卷对照",30,customSource="单元：not-in-catalog\n轮次：基础")
+  r.dao.putTasks(listOf(alien))
+  val alienView=taskQuiz(r.snapshot(),alien)
+  assertTrue(alienView.questions.isEmpty());assertTrue(alienView.message.contains("还没有定制小测"));Unit
  }
  @Test fun fullBackupAndInternalSafetyAreReadablePositiveControl()=runBlocking {
   val t=task();val q=paper();r.bindTaskQuiz(t.id,q,objective="备份当前任务");r.saveQuiz(t.id,q.map{it.answers},0)

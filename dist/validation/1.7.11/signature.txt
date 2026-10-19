@@ -1,0 +1,31 @@
+apksigner verify --verbose --print-certs
+file: F:/yanxu-build/743691007/app/outputs/apk/release/app-release.apk
+byte-identical copy: dist/YanXu.apk and dist/YanXu-debug.apk
+SHA-256: 12f004d7ef389bc8e3321de67222e37ad09e82c8e440c13db6860ce493253222
+bytes: 17339974
+mtime: 2026-10-19 10:29:08
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+
+aapt dump badging (build-tools 35.0.0, ASCII copy of the release APK):
+package: name='cn.yanxu.study' versionCode='20' versionName='1.7.11' compileSdkVersion='36'
+sdkVersion:'26'
+targetSdkVersion:'36'
+aapt dump xmltree AndroidManifest.xml: no android:debuggable attribute.
+
+Gradle signing config sets enableV1Signing=true. apksigner still reports v1 false, v2 true, v3 true.
+Installed on emulator-5556 (yanxu-audit172(AVD) - 13) from this APK:
+versionName=1.7.11 versionCode=20 minSdk=26 targetSdk=36
+pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+Uninstall of the previous debug package returned DELETE_FAILED_INTERNAL_ERROR; the following install still reported Success. dumpsys has no DEBUGGABLE flag.
+This install is not a button walk of the new quiz, history, or timer flows.

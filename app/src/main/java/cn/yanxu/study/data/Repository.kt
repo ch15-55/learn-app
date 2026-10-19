@@ -21,6 +21,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
     val evidenceDir = File(context.filesDir, "evidence").apply { mkdirs() }
     val curriculum: JsonObject by lazy { context.assets.open("curriculum.json").reader().use { JsonParser.parseReader(it).asJsonObject } }
     val quizBank: QuizBank by lazy { context.assets.open("task_quizzes.json").bufferedReader().use{QuizBank.parse(it.readText())} }
+    val horizonQuizzes: HorizonQuizCatalog by lazy { context.assets.open("horizon_task_quizzes.json").bufferedReader().use{HorizonQuizCatalog.parse(it.readText())} }
     val motivation by lazy { MotivationLibrary(context) }
     val localStudyLibrary:LocalStudyLibrary by lazy { context.assets.open("local_study_materials.json").bufferedReader().use{gson.fromJson(it,LocalStudyLibrary::class.java)} }
 
@@ -196,6 +197,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val changed=accepted.count{t->val o=old[t.id];o==null || o.date!=t.date || o.kind!=t.kind || o.customSource!=t.customSource}+drop.count{t->accepted.none{it.id==t.id}}
         putRecord(FoundationHorizon.RECORD,projected.summary.copy(previousEnd=previous?.foundationEnd ?: "",changedTasks=changed))
         putRecord(FoundationHorizon.AUDIT,projected.audit)
+        bindScheduledQuizzes(accepted)
         if(from==today)confirmDay(today)
     }
 

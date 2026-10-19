@@ -6,7 +6,7 @@ import java.time.LocalDate
 
 /** Typed auxiliary records live in the existing, backed-up version table. */
 data class TaskIdentity(val origin:String, val parentId:String="", val step:Int=1)
-data class BookProgress(val nodeId:String,val book:String="",val edition:String="",val locator:String="",val nextExercise:String="1",val completedUnits:Int=0,val sectionFinished:Boolean=false,val vocabulary:String="",val passage:String="",val sectionIndex:Int=0,val locatorSection:Int=0)
+data class BookProgress(val nodeId:String,val book:String="",val edition:String="",val locator:String="",val nextExercise:String="1",val completedUnits:Int=0,val sectionFinished:Boolean=false,val vocabulary:String="",val passage:String="",val sectionIndex:Int=0,val locatorSection:Int=0,val sectionArchive:String?=null)
 data class PendingWork(val taskId:String,val dueDate:String,val remainingMinutes:Int)
 data class TaskNotice(val taskIds:List<String> = emptyList())
 data class ConfirmedDay(val date:String,val taskIds:List<String>)
@@ -19,22 +19,47 @@ suspend fun Repository.putRecord(id:String,value:Any) {
 }
 fun StudySnapshot.identity(t:LearningTask):TaskIdentity = record<TaskIdentity>("task-identity:${t.id}") ?: TaskIdentity("manual")
 
+/** 已完成小节的定位与题号。未知编号留空，不把上一节的页码或题号写成下一节的确认进度。 */
+fun BookProgress.archivedSections():List<Triple<Int,String,String>> = sectionArchive.orEmpty().lineSequence().mapNotNull { line ->
+    if(line.isBlank())return@mapNotNull null
+    val parts=line.split('\u001f')
+    val index=parts.getOrNull(0)?.toIntOrNull() ?: return@mapNotNull null
+    Triple(index, parts.getOrNull(1).orEmpty(), parts.getOrNull(2).orEmpty())
+}.toList()
+
+private fun BookProgress.archiveCurrent():BookProgress {
+    val line=listOf(sectionIndex.toString(), locator, nextExercise).joinToString("\u001f")
+    val kept=archivedSections().filter{it.first!=sectionIndex}.map{listOf(it.first.toString(), it.second, it.third).joinToString("\u001f")}
+    return copy(sectionArchive=(kept+line).joinToString("\n"))
+}
+
 /**
  * 确认“当前纸书小节完成”后的推进规则，完成入口与书签入口共用。
- * 最后一节完成时 sectionIndex 越过末节并保留 sectionFinished=true，表示整个知识点完成。
+ * 已完成小节的位置进入归档。编号方式未核实时，下一节题号留空，不猜成第 1 题。
+ * 最后一节完成时停在末节并保留当时的定位，同时 sectionFinished=true。
  */
 fun BookProgress.afterSectionCompleted(sectionCount:Int):BookProgress {
-    val next=(sectionIndex+1).coerceAtMost(sectionCount)
-    return copy(sectionIndex=next,sectionFinished=next>=sectionCount,locatorSection=next)
+    if(sectionIndex>=sectionCount)return copy(sectionFinished=true,locatorSection=sectionIndex)
+    val next=sectionIndex+1
+    val archived=archiveCurrent()
+    val last=next>=sectionCount
+    return archived.copy(
+        sectionIndex=next,
+        sectionFinished=last,
+        locatorSection=next,
+        locator=if(last)locator else "",
+        nextExercise=if(last)nextExercise else ""
+    )
 }
 
 /**
  * 完成确认只对「当时看到的那一节」生效。
- * 同一节重复保存、只改页码、或表单还留着上一节的勾选，都不再把下一节标完成。
+ * 同一节重复保存、只改页码、或表单还留着上一节的勾选，都不再把下一节标完成，也不把旧定位写进新小节。
  */
 fun BookProgress.commitSection(confirmedSection:Int,markComplete:Boolean,sectionCount:Int,book:String=this.book,edition:String=this.edition,locator:String=this.locator,nextExercise:String=this.nextExercise,vocabulary:String=this.vocabulary,passage:String=this.passage):BookProgress {
-    val edited=copy(book=book,edition=edition,locator=locator,nextExercise=nextExercise,vocabulary=vocabulary,passage=passage)
     val same=confirmedSection==sectionIndex
+    val edited=if(same)copy(book=book,edition=edition,locator=locator,nextExercise=nextExercise,vocabulary=vocabulary,passage=passage)
+        else copy(book=book,edition=edition,vocabulary=vocabulary,passage=passage)
     if(markComplete && same && sectionIndex<sectionCount)return edited.afterSectionCompleted(sectionCount)
     val keepFinished=when {
         !same -> sectionFinished

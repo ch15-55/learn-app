@@ -1,0 +1,31 @@
+{
+  "measuredAt": "2026-10-19",
+  "method": "FoundationHorizon.project on the bundled curriculum and personal_timetable.json. Windows 08:00-22:00 every day, no extra rest day, politics start 2027-07-01, exam placeholder 2027-12-25, semester 2026-09-07. This is not the user's private progress and not the 1.7.10 audit's 322-task snapshot.",
+  "dailyMinutes180": {
+    "visibleThroughRoundOne": 370,
+    "catalogMatched": 97,
+    "vocabularyReviewTasks": 23,
+    "vocabularyMinutes": 690,
+    "vocabularyMaxGapDays": 7
+  },
+  "dailyMinutes25": {
+    "visibleThroughRoundOne": 164,
+    "vocabularyReviewTasks": 22,
+    "vocabularyMinutes": 550,
+    "vocabularyMaxGapDays": 7
+  },
+  "unmatchedAt180": {
+    "基础": 157,
+    "复习": 23,
+    "二轮": 59,
+    "二轮巩固": 34
+  },
+  "catalog": {
+    "usablePapers": 139,
+    "questions": 695,
+    "excludedManuscripts": 25,
+    "excludedReason": "r6 task ids do not map onto an h6 horizon unit",
+    "contentReview": "结构合格。本轮只改正报告点名的 6 处解析，没有逐题验收全部 695 题。"
+  },
+  "notes": "97 是目录卷和这次投影里可见任务的范围匹配数，不是全部可见任务都有题。词汇复习在词表为空时保持准备中；有已记录的词才在排程时生成五题。未接入原因按任务类型归并，逐份题稿见 1.7.11-quiz-coverage.json。"
+}
