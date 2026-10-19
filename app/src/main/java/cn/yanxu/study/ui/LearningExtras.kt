@@ -64,19 +64,17 @@ fun DailyLineCard(s: StudySnapshot, date: String, onDone: () -> Unit) {
 }
 
 @Composable
-fun DayDoneDialog(s: StudySnapshot, date: String, close: () -> Unit) {
+fun DayDoneDialog(vm: StudyViewModel, s: StudySnapshot, date: String, close: () -> Unit) {
     val summary = s.dayDoneSummary(date)
-    var encouraging by rememberSaveable(date) { mutableStateOf(true) }
+    val prefs = s.motivationPreferences()
+    val voice = runCatching { Voice.valueOf(prefs.finish) }.getOrDefault(Voice.ENCOURAGEMENT)
     AlertDialog(
         close,
         title = { Text("今天可以到这里") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    if (encouraging) "今天按实际排上的任务走到了完成线。做过的每一小步都算数，现在可以结束。"
-                    else "今日完成线已达到。剩余时间由你安排，不再追加任务。",
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                Text("今天按实际排上的任务走到了完成线。做过的每一小步都算数，现在可以结束。", style = MaterialTheme.typography.bodyMedium)
+                MotivationPanel(vm, voice)
                 Text("实际做过：${summary.line.completed} 项任务，有效学习 ${summary.actualMinutes} 分钟，保存练习 ${summary.practiceCount} 次。", style = MaterialTheme.typography.bodyMedium)
                 summary.line.completedTasks.take(6).forEach { Text("· ${it.title}", style = MaterialTheme.typography.bodySmall) }
                 if (summary.line.completedTasks.size > 6) Text("还有 ${summary.line.completedTasks.size - 6} 项已完成记录", style = MaterialTheme.typography.bodySmall)
@@ -85,8 +83,7 @@ fun DayDoneDialog(s: StudySnapshot, date: String, close: () -> Unit) {
                 Text("今天没有追加任务，也不会把空任务日误称全部完成。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
-        confirmButton = { TextButton({ close() }) { Text("今天到这里") } },
-        dismissButton = { TextButton({ encouraging = !encouraging }) { Text(if (encouraging) "换一句平实的" else "换一句温和的") } }
+        confirmButton = { TextButton({ close() }) { Text("今天到这里") } }
     )
 }
 
@@ -540,9 +537,13 @@ fun MainlinePanel(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, open
         if (mainline == null) {
             Text("还没有记主线。学习中临时翻别的资料或旧错题时，先把当前任务记成主线，回来就不用重新找位置。", style = MaterialTheme.typography.bodySmall)
         } else {
-            Text("${mainline.title}${mainline.locator.takeIf { it.isNotBlank() }?.let { " · $it" } ?: ""}", style = MaterialTheme.typography.bodyMedium)
-            Text("只记住任务和书签，不另开计时，也不改完成游标。PDF 的具体页码不会自动恢复；回来时以任务和文字书签为准。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (mainline.taskId != task.id) TextButton({ openTask(mainline.taskId) }) { Text("回到主线") }
+            Text("${mainline.title}${mainline.locator.takeIf { it.isNotBlank() }?.let { " · $it" } ?: ""}${if (mainline.pdfPage > 0) " · PDF第${mainline.pdfPage}页" else ""}", style = MaterialTheme.typography.bodyMedium)
+            Text("记住任务、书签和已有资料页码，不另开计时，也不改完成游标；临时翻同份PDF不会覆盖主线。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (mainline.taskId != task.id) TextButton({
+                vm.actResult({ vm.repo.putRecord("mainline-return", MainlineReturn(mainline.taskId, mainline.pdfPage)) }) { err ->
+                    if (err == null) openTask(mainline.taskId) else vm.message.value = err
+                }
+            }) { Text("回到主线") }
             else Text("当前就在主线任务上。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
         }
         TextButton({
@@ -555,7 +556,8 @@ fun MainlinePanel(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, open
                     title = task.title,
                     locator = progress.locator,
                     book = fields["书籍"].orEmpty().ifBlank { progress.book },
-                    edition = progress.edition
+                    edition = progress.edition,
+                    pdfPage = s.record<Int>("pdf-page:${task.nodeId}") ?: 0
                 ))
             }
         }) { Text(if (mainline?.taskId == task.id) "更新主线位置" else "把当前任务设为学习主线") }
@@ -570,7 +572,10 @@ fun MainlinePanel(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, open
 fun QuestionCardDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, close: () -> Unit) {
     var text by remember(wrong.id) { mutableStateOf(s.questionCardText(wrong)) }
     val context = androidx.compose.ui.platform.LocalContext.current
-    val image = wrong.evidenceId?.let { id -> s.images.find { it.id == id } }
+    val meta = s.wrongMeta(wrong.id)
+    val originalIds = meta?.roles(ImageRoles.ORIGINAL).orEmpty()
+    val imageId = originalIds.firstOrNull() ?: wrong.evidenceId
+    val image = imageId?.let { id -> s.images.find { it.id == id } }
     var copied by remember { mutableStateOf(false) }
     var shareError by remember { mutableStateOf("") }
     AlertDialog(
@@ -582,6 +587,8 @@ fun QuestionCardDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestio
                 image?.let { img ->
                     Text("题图预览（只有你主动分享时才会离开本机）", style = MaterialTheme.typography.labelSmall)
                     EvidenceThumbnail(vm, img) { }
+                    if (originalIds.size > 1) Text("这张卡片只附第一张原题图；其余 ${originalIds.size - 1} 张仍在原记录。", style = MaterialTheme.typography.labelSmall)
+                    if (originalIds.isEmpty() && wrong.evidenceId != null) Text("旧记录未标图片角色，按原记录附件预览，不宣称它是原题图。", style = MaterialTheme.typography.labelSmall)
                 }
                 OutlinedTextField(text, { text = it; copied = false }, Modifier.fillMaxWidth().heightIn(min = 220.dp), label = { Text("预览 / 编辑") }, shape = RoundedCornerShape(14.dp))
                 if (copied) Text("已复制到剪贴板。不会自动发给任何人。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)

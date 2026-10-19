@@ -296,7 +296,7 @@ private fun WrongBankRow(
 }
 
 @Composable
-private fun RoleThumb(vm: StudyViewModel, s: StudySnapshot, imageId: String, label: String, maxHeight: Int = 140, crop: CropRect? = null) {
+fun RoleThumb(vm: StudyViewModel, s: StudySnapshot, imageId: String, label: String, maxHeight: Int = 140, crop: CropRect? = null) {
     val image = s.images.find { it.id == imageId } ?: return
     val file = File(vm.repo.evidenceDir, image.fileName)
     val bitmap by produceState<android.graphics.Bitmap?>(null, image.fileName, crop?.serialize()) {
@@ -369,7 +369,7 @@ private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: ()
         if (taskId.isBlank()) { error = "先选一道任务，题目会自动继承它的科目和书册"; return }
         pendingRole = role
         if (cameraFirst) {
-            val file = File(context.cacheDir, "wrong-${UUID.randomUUID()}.jpg")
+            val file = File(context.cacheDir, "capture/wrong-${UUID.randomUUID()}.jpg").apply { parentFile!!.mkdirs() }
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
             photoUri = uri.toString()
             context.launchExternalPicker { camera.launch(uri) }

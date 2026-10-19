@@ -96,20 +96,36 @@ fun StorageSection(vm: StudyViewModel) {
     val context = LocalContext.current
     var refresh by remember { mutableIntStateOf(0) }
     var confirming by remember { mutableStateOf<StorageCategory?>(null) }
-    val categories = remember(refresh) {
-        StorageAudit.audit(
-            cacheDir = context.cacheDir,
-            filesDir = context.filesDir,
-            evidenceDir = vm.repo.evidenceDir,
-            exportsDir = File(context.filesDir, "exports"),
-            dbFile = context.getDatabasePath("yanxu.db")
-        )
+    var categories by remember { mutableStateOf<List<StorageCategory>?>(null) }
+    var loading by remember { mutableStateOf(true) }
+    var loadError by remember { mutableStateOf("") }
+    LaunchedEffect(refresh) {
+        loading = true
+        loadError = ""
+        val result = runCatching {
+            withContext(Dispatchers.IO) {
+                StorageAudit.audit(
+                    cacheDir = context.cacheDir,
+                    filesDir = context.filesDir,
+                    evidenceDir = vm.repo.evidenceDir,
+                    exportsDir = File(context.filesDir, "exports"),
+                    dbFile = context.getDatabasePath("yanxu.db")
+                )
+            }
+        }
+        loading = false
+        result.onSuccess { categories = it }.onFailure { loadError = it.message ?: "无法统计存储空间" }
     }
-    val cache = categories.find { it.key == "cache" }
     SurfaceCard {
-        Text("存储空间", style = MaterialTheme.typography.titleMedium)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text("存储空间", style = MaterialTheme.typography.titleMedium)
+            TextButton({ refresh++ }, enabled = !loading) { Text(if (loading) "统计中" else "刷新") }
+        }
         Text("分开显示原始附件、待导出备份、安全副本、数据库和可重建缓存。清理前先看影响。", style = MaterialTheme.typography.bodySmall)
-        categories.forEach { category ->
+        if (loadError.isNotBlank()) Text(loadError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        val rows = categories
+        if (rows == null && loading) Text("正在统计，不阻塞其他页面操作。", style = MaterialTheme.typography.bodySmall)
+        rows?.forEach { category ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(category.label, style = MaterialTheme.typography.bodyMedium)
@@ -123,18 +139,26 @@ fun StorageSection(vm: StudyViewModel) {
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .4f))
         }
-        Text("这里只允许清理可重建缓存；不会清空 cache/files，不会删原图、有效备份、仍被任务引用的材料或数据库。", style = MaterialTheme.typography.labelSmall)
+        Text("只清理旧的相机暂存和未被打开的内置资料副本；未知文件、活跃导出/恢复/分享与待分享附件保留。", style = MaterialTheme.typography.labelSmall)
     }
     confirming?.let { category ->
         Confirm(
             "清理${category.label}？",
-            "将删除 ${formatBytes(category.bytes)} 的可重建缓存。原始照片、错题、待导出备份、恢复前安全副本和数据库都不会删除。",
+            "只会删除明确可重建且已过保护期的缓存，最多 ${formatBytes(category.bytes)}。原始照片、错题、待导出备份、恢复前安全副本、数据库和未知文件都不会删除；部分失败会如实显示。",
             { confirming = null },
             {
                 confirming = null
-                vm.actResult({ withContext(Dispatchers.IO) { StorageAudit.clearCache(context.cacheDir) } }) { err ->
+                var result: CacheClearResult? = null
+                vm.actResult({ withContext(Dispatchers.IO) { result = StorageAudit.clearCache(context.cacheDir) } }) { err ->
                     refresh++
-                    if (err == null) vm.message.value = "可重建缓存已清理" else vm.message.value = err
+                    val cleared = result
+                    vm.message.value = when {
+                        err != null -> err
+                        cleared == null -> "缓存清理没有返回结果，请刷新后查看"
+                        cleared.failedFiles > 0 -> "已清理 ${formatBytes(cleared.deletedBytes)}（${cleared.deletedFiles} 个文件）；另有 ${cleared.failedFiles} 个删除失败，已保留"
+                        cleared.deletedFiles == 0 -> "没有可清理的已知旧缓存；未知或活跃文件已保留"
+                        else -> "已清理 ${formatBytes(cleared.deletedBytes)}（${cleared.deletedFiles} 个文件），其余文件已保留"
+                    }
                 }
             }
         )

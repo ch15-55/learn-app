@@ -60,7 +60,7 @@ data class HomeShortcutConfig(
     val ids: List<String> = listOf("quick15", "search", "books")
 )
 
-/** C60：学习主线位置。只记住任务和当时的书签，不另开计时，也不改完成游标。 */
+/** C60：学习主线位置。保存资料身份和当时页码；不另开计时，也不改完成游标。 */
 data class MainlineBookmark(
     val taskId: String,
     val nodeId: String,
@@ -68,7 +68,15 @@ data class MainlineBookmark(
     val locator: String = "",
     val book: String = "",
     val edition: String = "",
+    val pdfPage: Int = 0,
     val savedAt: Long = System.currentTimeMillis()
+)
+
+/** C60：一次“回到主线”的请求。消费后删除，避免 Activity 重建时反复弹资料。 */
+data class MainlineReturn(
+    val taskId: String,
+    val pdfPage: Int = 0,
+    val at: Long = System.currentTimeMillis()
 )
 
 /** C59：休息提醒只是轻提示，不自动暂停、扣时或解锁。 */
@@ -123,6 +131,8 @@ fun StudySnapshot.homeShortcuts(): HomeShortcutConfig =
     record<HomeShortcutConfig>("home-shortcuts") ?: HomeShortcutConfig()
 
 fun StudySnapshot.mainline(): MainlineBookmark? = record("mainline-bookmark")
+
+fun StudySnapshot.mainlineReturn(): MainlineReturn? = record("mainline-return")
 
 fun StudySnapshot.breakSettings(): BreakSettings =
     record<BreakSettings>("break-settings") ?: BreakSettings()
