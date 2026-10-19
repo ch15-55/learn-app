@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.11.0",
-  "versionCode": 30,
-  "builtAt": "2026-10-19T20:10:45+08:00",
+  "version": "1.12.0",
+  "versionCode": 31,
+  "builtAt": "2026-10-19T20:14:37+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18339746,
-  "sha256": "b19250e68acba2a235c8a3cc81edea3e9eb285b89f3b89b8d9b29635a7b927bd",
+  "bytes": 18372512,
+  "sha256": "4c61620ce81b06f7eb02522eb430527d1808e36e975cd0ae12b69740dd61d56d",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 322 tests in 36 classes, 0 failed, 0 skipped. Added WidgetTodayTest 5. JDK 17; assembleRelease + lintVitalRelease passed.",
+    "unit": "Full JVM suite: 331 tests in 38 classes, 0 failed, 0 skipped. Added FollowUpTest 6 and VocabBookTest 3. JDK 17; assembleRelease + lintVitalRelease passed.",
     "unitFailed": 0,
     "android": 1,
     "androidFailed": 1,
     "androidSkipped": 0,
-    "androidNote": "Instrumentation not rerun. Last connected run failed NavigationTest on a stale kind expectation; assertion unmodified. No instrumentation pass is claimed for 1.11.0.",
+    "androidNote": "Instrumentation not rerun. Last connected run failed NavigationTest on a stale kind expectation; assertion unmodified. No instrumentation pass is claimed for 1.12.0.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.11.0 installed with -r and launched; dumpsys reports versionCode 30 / versionName 1.11.0. dumpsys appwidget lists TodayWidgetProvider with min 250x110dp metadata. Widget was not placed on a launcher page in this run.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.12.0 installed with -r and launched; dumpsys reports versionCode 31 / versionName 1.12.0. UI walk of follow-up/vocabulary not completed.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "d730557f75b817e840873c177a2dbdd0afbf5b5ca78e4cf5ccc77ab60a8d2575",
+  "previousReleaseSha256": "b19250e68acba2a235c8a3cc81edea3e9eb285b89f3b89b8d9b29635a7b927bd",
   "questionAssetsChanged": false,
-  "notes": "1.11.0 / code 30. Adds C29 desktop today widget: real current task/material, privacy masking, single task identity and idempotent timer entry. C29 JVM selection/privacy tests pass; widget provider registered but not placed on launcher, so RemoteViews rendering is unverified. F09/C06/C14/C21/C25/C42/C46 remain partial; 18 round items unimplemented. No real DeepSeek call. Not verified: full instrumentation, widget host rendering, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
-  "sourceCommit": "f5811a27f550318d9f805bfd6ba7b88448129466"
+  "notes": "1.12.0 / code 31. Adds C43 current-question follow-ups (why/condition/rephrase/custom; explicit scope, non-JSON answer, tokens shown, no scoring effect) and C23 contextual vocabulary book (actual sentence, contextual meaning, source, context-first review). No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 16 round items unimplemented. Not verified: instrumentation, device UI walk, widget host, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
+  "sourceCommit": "a776c2140fe89dac395ef3ab526b354f45d6220f"
 }

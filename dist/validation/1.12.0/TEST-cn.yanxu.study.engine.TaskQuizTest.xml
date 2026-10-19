@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.TaskQuizTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:13:49" hostname="LEADER" time="0.084">
+  <properties/>
+  <testcase name="everyCurriculumNodeHasEnoughSingleAndMultipleChoice" classname="cn.yanxu.study.engine.TaskQuizTest" time="0.017"/>
+  <testcase name="scoreUsesFiveEqualQuestionsAndKeepsTheSubmittedAnswerSnapshot" classname="cn.yanxu.study.engine.TaskQuizTest" time="0.013"/>
+  <testcase name="incompleteQuizCannotBeSubmitted" classname="cn.yanxu.study.engine.TaskQuizTest" time="0.011"/>
+  <testcase name="multipleChoiceRequiresExactSelectionAndRejectsPartialOrExtraAnswers" classname="cn.yanxu.study.engine.TaskQuizTest" time="0.011"/>
+  <testcase name="arithmeticAndProgrammingGoldenAnswersRemainCorrect" classname="cn.yanxu.study.engine.TaskQuizTest" time="0.032"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
