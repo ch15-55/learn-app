@@ -1,0 +1,22 @@
+# 2.0.0 F09 instrumented evidence (yanxu-audit172, API33, emulator-5554)
+
+Command:
+adb shell am instrument -w -e class cn.yanxu.study.PhoneGuardDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner
+
+Result:
+Time: 24.595
+OK (1 test)
+
+Command (seed, then real adb reboot, then verify):
+adb shell am instrument -w -e rebootTimer seed -e class cn.yanxu.study.RebootTimerDeviceTest#seedRunningTimer ...
+Result:
+Time: 6.636
+OK (1 test)
+
+adb reboot; wait sys.boot_completed=1
+adb shell am instrument -w -e rebootTimer verify -e class cn.yanxu.study.RebootTimerDeviceTest#verifyAfterRealEmulatorReboot ...
+Result:
+Time: 2.733
+OK (1 test)
+
+Not run / not claimed: NavigationTest (stale failure), PrintPdfDeviceTest and PaperExamDeviceTest on 2.0.0.
