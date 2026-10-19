@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "2.0.0",
-  "versionCode": 43,
-  "builtAt": "2026-10-19T21:40:29+08:00",
+  "version": "2.0.1",
+  "versionCode": 44,
+  "builtAt": "2026-10-19T21:43:23+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18673739,
-  "sha256": "5080cc9bee47c8034aa11e70f4c3fa185b2b1c314c32c079946e524e148b812b",
+  "bytes": 18673755,
+  "sha256": "b01e66c33d6d9a7c1d5190a895da442739925b1d7ef393b1e574f9b2ec454891",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 413 tests in 57 classes, 0 failed, 0 skipped.",
+    "unit": "Full JVM suite: 416 tests in 58 classes, 0 failed, 0 skipped.",
     "unitFailed": 0,
     "android": 3,
     "androidFailed": 0,
     "androidSkipped": 0,
-    "androidNote": "2.0.0 debug APK on yanxu-audit172 API33: PhoneGuardDeviceTest 1/1 passed (physical touches, Chrome interception, home/settings blocking, 3 timed exit rounds); RebootTimerDeviceTest seed 1/1 and verify 1/1 passed after a real emulator reboot (session totals preserved, timer cleared). NavigationTest was not run and its stale failure is not claimed as passing. PrintPdf/PaperExam device tests were not rerun on 2.0.0.",
+    "androidNote": "F09 device tests were run on the 2.0.0 debug APK on yanxu-audit172 API33: PhoneGuardDeviceTest 1/1; RebootTimerDeviceTest seed 1/1 and verify 1/1 after a real emulator reboot. F09 code did not change between 2.0.0 and 2.0.1, so they were not rerun; no 2.0.1 instrumentation is claimed. NavigationTest was not run and its stale failure is not claimed as passing.",
     "upgradeStages": 0,
     "rebootStages": 1
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 2.0.0 release installed with -r and launched; dumpsys reports versionCode 43 / versionName 2.0.0.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 2.0.1 release installed with -r and launched; dumpsys reports versionCode 44 / versionName 2.0.1.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "5d60d5b9cb17b62b852ac92dab6fc649a51672635eb0e507c7098ad16f2e4442",
+  "previousReleaseSha256": "5080cc9bee47c8034aa11e70f4c3fa185b2b1c314c32c079946e524e148b812b",
   "questionAssetsChanged": false,
-  "notes": "2.0.0 / code 43: first version under VERSIONING.md after explicit user confirmation. 37 of 64 round items complete; C50 remains partial because PDF text-layer extraction/OCR and page highlight are not implemented. F09 code was verified on API33 with real accessibility guard and real reboot timer recovery. No real DeepSeek paid call. Still unverified: physical OPPO, Android 16 runtime, TalkBack, large font, landscape, widget host placement, upgrade from older backups/ZIP full regression, C50 PDF/OCR.",
-  "sourceCommit": "d7b88ebd64df983b9291ed4d9fd06556e3923e23"
+  "notes": "2.0.1 / code 44 is a patch release adding photo-page OCR for C50: an explicitly confirmed single page image can be sent once to DeepSeek vision and saved as searchable text with a page marker. PDF text-layer extraction, scanned-PDF page rendering and in-page highlight remain unimplemented, so C50 stays partial. 63 of 64 items complete. No real DeepSeek call was executed. Still unverified: physical OPPO, Android 16 runtime, TalkBack, large font, landscape, widget host placement, upgrade/ZIP full regression.",
+  "sourceCommit": "2f5496881ad1ff00cc3f503170d298ec4c6ac1fc"
 }
