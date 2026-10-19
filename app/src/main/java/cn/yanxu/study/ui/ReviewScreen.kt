@@ -34,7 +34,7 @@ import java.util.UUID
         PageHeader(if(started)"看见真正的进步。" else "第一条记录，从这里开始。",if(started)"把时间、练习与理解，慢慢积累成进步。" else "还没有学习记录。完成今天这一小步后，再来看看留下了什么。","学习回顾 / REVIEW")
         ScrollableTabRow(tab,edgePadding=16.dp,containerColor=MaterialTheme.colorScheme.background,divider={}){listOf("学习报告","错题与复习","每日复盘","考试记录").forEachIndexed{i,t->Tab(tab==i,{tab=i},text={Text(t)})}}
         PageContent(tab,Modifier.weight(1f).fillMaxWidth()) { page-> when(page) {
-            0 -> Statistics(s)
+            0 -> Statistics(vm,s)
             1 -> WrongAndReview(vm,s,open,onOpenHub)
             2 -> ReflectionScreen(vm,s)
             3 -> ExamsScreen(vm,s)
@@ -42,8 +42,7 @@ import java.util.UUID
     }
 }
 
-@Composable fun Statistics(s: StudySnapshot) {
-    var range by rememberSaveable{mutableIntStateOf(7)};var customStart by rememberSaveable{mutableStateOf(LocalDate.now().minusDays(6).toString())}
+@Composable fun Statistics(vm: StudyViewModel, s: StudySnapshot) {    var range by rememberSaveable{mutableIntStateOf(7)};var customStart by rememberSaveable{mutableStateOf(LocalDate.now().minusDays(6).toString())}
     var customEnd by rememberSaveable{mutableStateOf(LocalDate.now().toString())}
     val startTyped=if(range==0)runCatching{LocalDate.parse(customStart)}.getOrNull() else null
     val endTyped=if(range==0)runCatching{LocalDate.parse(customEnd)}.getOrNull() else null
@@ -78,6 +77,8 @@ import java.util.UUID
         if(range==0)item{Field("开始 YYYY-MM-DD",customStart,{customStart=it});Field("结束 YYYY-MM-DD",customEnd,{customEnd=it})}
         if(!valid)item{Text(rangeError!!,color=MaterialTheme.colorScheme.error)}
         else {
+            item { TimeCalibrationCard(s) }
+            item { WeeklySuggestionCard(vm,s) }
             item { SurfaceCard {
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) { Metric("有效学习","${sessions.sumOf{it.seconds}/60} 分钟");Metric("完成内容","${finished.size} / ${effective.size}") }
                 Text("基础首测 ${summary(basicFirst)} · 应用首测 ${summary(appliedFirst)} · 复测 ${summary(retakes)} · 错题重做 ${summary(redo)} · 自评 ${summary(selfReport)}")

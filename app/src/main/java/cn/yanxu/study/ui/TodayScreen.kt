@@ -26,6 +26,7 @@ import cn.yanxu.study.engine.FoundationHorizon
 import cn.yanxu.study.engine.Planner
 import cn.yanxu.study.engine.Encouragement
 import cn.yanxu.study.engine.StudyProgram
+import cn.yanxu.study.engine.resumeCard
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -59,6 +60,7 @@ import androidx.activity.result.contract.ActivityResultContracts
     val timerTask by vm.timerTask.collectAsState()
     val runningToday=if(date==LocalDate.now())active.firstOrNull{it.id==timerTask && !it.finished()} else null
     val nextTask=runningToday ?: active.firstOrNull{!it.finished()}
+    val resume=s.resumeCard(dateText,timerTask)
     val visibleTasks=tasks.filter{it.id!=nextTask?.id}.filter{when(filter){1->it.status !in listOf("已完成","等待复习","已延期");2->it.status in listOf("已完成","等待复习");else->true}}
     val days=ChronoUnit.DAYS.between(LocalDate.now(),LocalDate.parse(s.goal.examDate))
     val conf=androidx.compose.ui.platform.LocalConfiguration.current
@@ -87,6 +89,13 @@ import androidx.activity.result.contract.ActivityResultContracts
                 }
             },onOpen={open(next.id)},onQuiz=if(next.nodeId.startsWith("custom-"))null else openQuiz?.let{action->{action(next.id)}})
         }}
+        resume?.takeIf{it.taskId!=nextTask?.id}?.let{r->item{SurfaceCard{
+            Text("继续上次 · ${r.title}",style=MaterialTheme.typography.titleMedium)
+            Text("${r.reason} · ${r.detail}",style=MaterialTheme.typography.bodySmall)
+            Text(r.nextStep,style=MaterialTheme.typography.bodyMedium)
+            Text("重进不会重复计时，也不会生成第二个任务或推进完成游标。",style=MaterialTheme.typography.labelSmall)
+            TextButton({open(r.taskId)}){Text("回到这里")}
+        }}}
         item { DailyLineCard(s,dateText){dayDone=true} }
         item { HomeShortcutBar(vm,s,onOpenHub,onOpenReview,open) }
         if(dateText==LocalDate.now().toString())item { TodayBooksCard(s,dateText,open) }
