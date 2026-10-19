@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.15.0",
-  "versionCode": 34,
-  "builtAt": "2026-10-19T20:28:31+08:00",
+  "version": "1.16.0",
+  "versionCode": 35,
+  "builtAt": "2026-10-19T20:34:24+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18405289,
-  "sha256": "5ca3977eff8005aeaf9ee57b626b4ec0b5d0c20dfb9c28933f92598316340bc7",
+  "bytes": 18438045,
+  "sha256": "c3085b366bb404c1f4c5e738817a7f559c649eece43e5183f5e40c6bfea1d7fe",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 343 tests in 41 classes, 0 failed, 0 skipped. Added PrintSheetTest 4.",
+    "unit": "Full JVM suite: 348 tests in 42 classes, 0 failed, 0 skipped. Added PaperExamTest 5.",
     "unitFailed": 0,
-    "android": 3,
-    "androidFailed": 0,
+    "android": 6,
+    "androidFailed": 1,
     "androidSkipped": 0,
-    "androidNote": "PrintPdfDeviceTest ran and passed on 3 emulators (yanxu-audit172, yanxu-deepseek-gaps, yanxu-independent1716, API33): generated PDF has >=2 pages, first page rendered non-blank. The older NavigationTest stale-kind failure was not rerun or claimed as passing.",
+    "androidNote": "PDF PrintPdfDeviceTest passed 3/3 devices. PaperExamDeviceTest passed 2/3 devices; yanxu-deepseek-gaps had the app package removed/killed by the environment during the run (signal 9, no FATAL), so it is reported as failed, not claimed as passing. The two passing runs verified score totals, exam record, completed task, no mastery attempt and no quiz binding.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.15.0 installed with -r and launched; dumpsys reports versionCode 34 / versionName 1.15.0. PrintPdfDeviceTest also passed on two other isolated AVDs.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.16.0 installed with -r and launched; dumpsys reports versionCode 35 / versionName 1.16.0. PaperExamDeviceTest passed on yanxu-audit172 and yanxu-independent1716.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "d0a94b3810f0c35f7b7dc5a96f173e3e1d244426b3b8123c2918557935b99bca",
+  "previousReleaseSha256": "5ca3977eff8005aeaf9ee57b626b4ec0b5d0c20dfb9c28933f92598316340bc7",
   "questionAssetsChanged": false,
-  "notes": "1.15.0 / code 34. Adds C22 printable wrong-question review sheet: select up to 8, A4 PDF, question pages with image/answer space, answers/corrections on separate page, no invented corrections. Device test verifies page count and non-blank rendering. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 13 round items unimplemented. Not verified: physical print/paper output, widget host, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
-  "sourceCommit": "86cd01241400b023562cdc4e85defa00b693731d"
+  "notes": "1.16.0 / code 35. Adds C37 timed whole-paper review: real paper metadata, per-group time/score, subjective groups marked self-scored, shared task timer and daily budget, no backup quiz and no predicted score. Device test passed 2/3 (third AVD package was removed by environment). No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 12 round items unimplemented. Not verified: physical paper/print output, widget host, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
+  "sourceCommit": "bf411d43bde410ec588345a2bcf6fcfe95c1a19f"
 }

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="cn.yanxu.study.PaperExamDeviceTest" tests="1" failures="1" errors="0" skipped="0" time="10.511" timestamp="2026-10-19T12:32:12" hostname="localhost">
+  <properties>
+    <property name="device" value="yanxu-deepseek-gaps(AVD) - 13" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="wholeExamFinishesWithoutMasteryAttempt" classname="cn.yanxu.study.PaperExamDeviceTest" time="0.09">
+    <failure></failure>
+  </testcase>
+  <system-err>Test run failed to complete. Instrumentation run failed due to Process crashed.
+</system-err>
+</testsuite>

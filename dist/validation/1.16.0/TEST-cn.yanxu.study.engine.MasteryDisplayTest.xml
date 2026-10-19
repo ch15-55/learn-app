@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.MasteryDisplayTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-19T12:31:29" hostname="LEADER" time="0.001">
+  <properties/>
+  <testcase name="abilityUntestedForOverThirtyDaysIsMarkedPendingVerification" classname="cn.yanxu.study.engine.MasteryDisplayTest" time="0.0"/>
+  <testcase name="objectiveApplicationCountsDistinctDatesOnly" classname="cn.yanxu.study.engine.MasteryDisplayTest" time="0.001"/>
+  <testcase name="consolidationStateIsNeverDowngradedToBasicMastery" classname="cn.yanxu.study.engine.MasteryDisplayTest" time="0.0"/>
+  <testcase name="onlyAbilityClaimsBackedByApplicationEvidenceStayAtThreeOrFour" classname="cn.yanxu.study.engine.MasteryDisplayTest" time="0.0"/>
+  <testcase name="missingRecordsNeverTriggerVerificationWarnings" classname="cn.yanxu.study.engine.MasteryDisplayTest" time="0.0"/>
+  <testcase name="applicationEvidenceRecognisesEveryApplicationSubjectField" classname="cn.yanxu.study.engine.MasteryDisplayTest" time="0.0"/>
+  <testcase name="abilityWithoutObjectiveAttemptIsLabelledAsSelfReported" classname="cn.yanxu.study.engine.MasteryDisplayTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
