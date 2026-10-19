@@ -140,27 +140,31 @@ fun HomeShortcutBar(
     val config = s.homeShortcuts()
     var quick by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf(false) }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("快捷", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        config.ids.forEach { id ->
-            val option = shortcutOptions.find { it.id == id } ?: return@forEach
-            AssistChip(
-                onClick = {
-                    when (id) {
-                        "quick15" -> quick = true
-                        "search" -> onOpenHub(0)
-                        "cards" -> onOpenHub(1)
-                        "books" -> onOpenHub(2)
-                        "milestones" -> onOpenHub(3)
-                        "todaybooks" -> onOpenHub(4)
-                        "tools" -> onOpenHub(5)
-                        "review" -> onOpenReview()
-                    }
-                },
-                label = { Text(option.label) }
-            )
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text("快捷", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton({ editing = true }) { Text("调整") }
         }
-        TextButton({ editing = true }) { Text("调整") }
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            config.ids.forEach { id ->
+                val option = shortcutOptions.find { it.id == id } ?: return@forEach
+                AssistChip(
+                    onClick = {
+                        when (id) {
+                            "quick15" -> quick = true
+                            "search" -> onOpenHub(0)
+                            "cards" -> onOpenHub(1)
+                            "books" -> onOpenHub(2)
+                            "milestones" -> onOpenHub(3)
+                            "todaybooks" -> onOpenHub(4)
+                            "tools" -> onOpenHub(5)
+                            "review" -> onOpenReview()
+                        }
+                    },
+                    label = { Text(option.label) }
+                )
+            }
+        }
     }
     if (quick) Quick15Dialog(s, { quick = false }, openTask)
     if (editing) HomeShortcutEditor(vm, s) { editing = false }
