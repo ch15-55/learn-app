@@ -51,5 +51,8 @@
 ## 5. 发行身份
 
 - 版本：1.19.1 / code 39。
-- 构建后回填 APK 绝对路径、字节数、SHA-256、证书和 `sourceCommit`；本记录不以源码或单测代替安装包验证。
-- 分支：`codex/delivery-gaps-1.19`；实际提交 SHA 与推送结果见最终交付说明。
+- APK：`F:\学习app-codex19\dist\YanXu.apk`，18,470,885 字节，SHA-256 `1dfacd879b3555d400b17d1d9c8543df27606a994141db079574a625d0446a44`；`YanXu-debug.apk` 为同一字节别名。
+- 证书：`androiddebugkey`，SHA-256 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`（与 1.6.0–1.19.0 相同）。
+- 安装核对：release 安装到隔离 `yanxu-deepseek-gaps` / emulator-5562；`dumpsys` 显示 versionCode 39 / versionName 1.19.1，启动无 FATAL。UI 五组探针运行的是同一 AVD 上的 debug 构建，不冒充 release 全量验收。
+- 源码提交：`761e645f36d75ff3f82eccd0573dc16bc0dd8b54`；`dist/manifest.json` 的 `sourceCommit` 指向该提交。
+- 分支：`codex/delivery-gaps-1.19`；推送后核对远端 SHA。当前工作区其他人的在途改动未被带入本提交。
