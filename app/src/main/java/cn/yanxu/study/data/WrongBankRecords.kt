@@ -65,6 +65,8 @@ data class WrongMeta(
     val aiUnclear: List<String> = emptyList(),
     val aiRevision: Int = 0,
     val duplicateOf: String = "",
+    /** C21：这道题在原图里的归一化裁剪区域，空表示整张图。 */
+    val crop: String = "",
     val disputed: WrongDispute? = null,
     val disputeHistory: List<WrongDispute> = emptyList(),
     val archived: Boolean = false,

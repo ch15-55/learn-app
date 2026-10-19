@@ -8,6 +8,22 @@ import java.security.MessageDigest
  * 都在这里用可测试的函数决定，UI 只负责展示和发起点按。
  */
 
+/** C21：一页多题的可调边界。归一化到 0..1，只记录用户确认的区域，不改原图。 */
+data class CropRect(val left: Float, val top: Float, val right: Float, val bottom: Float) {
+    init {
+        require(left in 0f..1f && top in 0f..1f && right in 0f..1f && bottom in 0f..1f) { "裁剪边界必须在 0–1" }
+        require(right > left && bottom > top) { "裁剪边界不能为空" }
+    }
+    fun serialize(): String = listOf(left, top, right, bottom).joinToString(",") { "%.3f".format(it) }
+    companion object {
+        fun parse(raw: String): CropRect? {
+            val parts = raw.split(',').mapNotNull { it.trim().toFloatOrNull() }
+            if (parts.size != 4) return null
+            return runCatching { CropRect(parts[0], parts[1], parts[2], parts[3]) }.getOrNull()
+        }
+    }
+}
+
 object WrongTags {
     /** 错因可多选；没有过程时标“待确认”，不编造具体错在某一步。 */
     val errorTypes = listOf("概念不清", "计算失误", "审题偏差", "方法不熟", "步骤遗漏", "条件误用", "时间不足", "抄写错误", "待确认")

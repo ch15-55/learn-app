@@ -225,6 +225,29 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun captureWrongBatch(
+        task:LearningTask,questions:List<SplitQuestionInput>,roles:List<ImageRole>,
+        baseDifficulty:Int,personalDifficulty:Int,errorTypes:List<String>,method:String,
+        correction:String,sourceType:String,sourceBook:String,
+        onSaved:(List<String>)->Unit
+    ) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                try {
+                    val ids=withContext(Dispatchers.IO) {
+                        repo.addWrongBatch(task,questions,roles,baseDifficulty,personalDifficulty,errorTypes,method,sourceType,sourceBook,correction)
+                    }
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    onSaved(ids)
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    message.value=inputError(e);recordFault(e,"保存多题错题")
+                } finally { busy.value=false }
+            }
+        }
+    }
+
     fun reviewWrong(
         wrongId:String,correct:Boolean,usedHint:Boolean=false,sawAnswer:Boolean=false,guessed:Boolean=false,
         source:String="objective",attemptKey:String="",onDone:(ArchiveDecision)->Unit={}

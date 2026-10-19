@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -48,6 +49,8 @@ import java.time.LocalDate
     val rolloverMinute by vm.rolloverMinute.collectAsState()
     var boundary by remember(rolloverMinute){mutableStateOf(clock(rolloverMinute))}
     var hourText by remember(hour){mutableStateOf(hour.toString())}
+    var correctionOld by rememberSaveable{mutableStateOf("")}
+    var correctionNew by rememberSaveable{mutableStateOf("")}
     val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->
         context.endExternalPicker();if(uri!=null)vm.act("完整备份已导出"){vm.backups.export(uri)}
     }
@@ -157,6 +160,25 @@ import java.time.LocalDate
             TextButton({vm.act{vm.setRolloverPreferences(roastNotify,parseClock(boundary))}}){Text("保存日结时间")}
             Text("默认07:00静默结算，已设置的时间会保留。系统后台可能延后，打开App会补处理。通知与自动顺延分别控制，旧任务按当日额度分批续学。",style=MaterialTheme.typography.bodySmall)
             TextButton({if(Build.VERSION.SDK_INT>=33)roastPermission.launch(Manifest.permission.POST_NOTIFICATIONS) else context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,context.packageName))}){Text("开启欠任务通知权限")}
+        } }
+        item { Section("识别纠错词典","从你明确的校正形成书名/术语候选；只替换确定的词，不自动改数字或公式符号，原始识别保留。") {
+            val entries=s.corrections()
+            if(entries.isEmpty())Text("还没有词条。导入课表或校正题干后，可以把确认过的写法加进来。",style=MaterialTheme.typography.bodySmall)
+            entries.take(20).forEach{e->
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+                    Text("${e.wrong} → ${e.right} · 用过 ${e.count} 次",Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                    TextButton({vm.act("已删除这条纠错词；原始识别没有清空"){vm.repo.deleteCorrection(e.id)}}){Text("删除")}
+                }
+            }
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                Field("原识别",correctionOld,{correctionOld=it},Modifier.weight(1f))
+                Field("正确写法",correctionNew,{correctionNew=it},Modifier.weight(1f))
+            }
+            TextButton({
+                vm.act("已加入纠错词典"){vm.repo.saveCorrection(correctionOld,correctionNew)}
+                correctionOld="";correctionNew=""
+            },enabled=correctionOld.trim().length>=2 && correctionNew.isNotBlank()){Text("加入词典")}
+            Text("词典只在本机使用，随学习 ZIP 备份；不会上传到模型。",style=MaterialTheme.typography.labelSmall)
         } }
         item { Section("数据备份与恢复","ZIP包含完整学习档案与附件。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。") {
             Button({context.launchExternalPicker{export.launch("YanXu-backup-${LocalDate.now()}.zip")}}){Text("导出完整 ZIP 备份")}

@@ -296,12 +296,21 @@ private fun WrongBankRow(
 }
 
 @Composable
-private fun RoleThumb(vm: StudyViewModel, s: StudySnapshot, imageId: String, label: String, maxHeight: Int = 140) {
+private fun RoleThumb(vm: StudyViewModel, s: StudySnapshot, imageId: String, label: String, maxHeight: Int = 140, crop: CropRect? = null) {
     val image = s.images.find { it.id == imageId } ?: return
     val file = File(vm.repo.evidenceDir, image.fileName)
-    val bitmap by produceState<android.graphics.Bitmap?>(null, image.fileName) {
+    val bitmap by produceState<android.graphics.Bitmap?>(null, image.fileName, crop?.serialize()) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = 4 }) }.getOrNull()
+            runCatching {
+                val full = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = 4 })
+                if (full != null && crop != null) {
+                    val x = (crop.left * full.width).toInt().coerceIn(0, full.width - 1)
+                    val y = (crop.top * full.height).toInt().coerceIn(0, full.height - 1)
+                    val w = ((crop.right - crop.left) * full.width).toInt().coerceIn(1, full.width - x)
+                    val h = ((crop.bottom - crop.top) * full.height).toInt().coerceIn(1, full.height - y)
+                    android.graphics.Bitmap.createBitmap(full, x, y, w, h)
+                } else full
+            }.getOrNull()
         }
     }
     Column(Modifier.width(160.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -330,6 +339,7 @@ private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: ()
     var photoUri by remember { mutableStateOf<String?>(null) }
     var lastQuality by remember { mutableStateOf<PhotoQuality?>(null) }
     var savedId by remember { mutableStateOf<String?>(null) }
+    var splitOpen by rememberSaveable { mutableStateOf(false) }
     var duplicates by remember { mutableStateOf<List<WrongQuestion>>(emptyList()) }
     var error by remember { mutableStateOf("") }
 
@@ -402,6 +412,9 @@ private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: ()
                     Text("图片检查：${if (q.issues.isEmpty()) "未发现明显问题" else q.issues.joinToString("；")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     Text(PhotoQualityCheck.note, style = MaterialTheme.typography.labelSmall)
                 }
+                if (roles.any { it.role == ImageRoles.ORIGINAL }) {
+                    TextButton({ splitOpen = true }) { Text("这张/这组图里有多道题 · 拆分收录") }
+                }
                 OutlinedTextField(
                     statement, { statement = it; error = "" }, Modifier.fillMaxWidth(),
                     label = { Text("题干文字（可只写关键条件，留空也能靠原图保存）") }, minLines = 3
@@ -463,7 +476,83 @@ private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: ()
         },
         dismissButton = { TextButton({ onClose() }) { Text("取消") } }
     )
+    if (splitOpen && task != null) {
+        SplitCaptureDialog(
+            vm, s, task, roles, baseDifficulty, personalDifficulty, errorTypes, method, correction,
+            onClose = { splitOpen = false }
+        ) { ids ->
+            splitOpen = false
+            if (ids.isNotEmpty()) onSaved(ids.first())
+        }
+    }
 }
+
+@Composable
+private fun SplitCaptureDialog(
+    vm: StudyViewModel, s: StudySnapshot, task: LearningTask, roles: List<ImageRole>,
+    baseDifficulty: Int, personalDifficulty: Int, errorTypes: List<String>, method: String, correction: String,
+    onClose: () -> Unit, onSaved: (List<String>) -> Unit
+) {
+    var count by rememberSaveable { mutableIntStateOf(2) }
+    var statements by remember { mutableStateOf(List(6) { "" }) }
+    var cropOn by remember { mutableStateOf(List(6) { false }) }
+    var rects by remember { mutableStateOf(List(6) { CropRect(0.05f, 0.05f, 0.95f, 0.95f) }) }
+    var error by remember { mutableStateOf("") }
+    val imageId = roles.firstOrNull { it.role == ImageRoles.ORIGINAL }?.imageId
+    val book = s.nodes.find { it.id == task.nodeId }?.resource.orEmpty().substringBefore('：')
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("一页多题 · 拆分收录") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("共用：${task.title} · $book。每题单独保存，共用当前原题/作答/订正角色图；不会把一道题拆丢条件。", style = MaterialTheme.typography.bodySmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    (2..6).forEach { n -> FilterChip(count == n, { count = n }, label = { Text("$n 题") }) }
+                }
+                repeat(count) { i ->
+                    Text("第 ${i + 1} 题", style = MaterialTheme.typography.labelLarge)
+                    OutlinedTextField(
+                        statements[i], { value -> statements = statements.replaceAt(i, value); error = "" },
+                        Modifier.fillMaxWidth(), minLines = 2, label = { Text("这道题的题干/关键条件") }
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(cropOn[i], { on -> cropOn = cropOn.replaceAt(i, on) })
+                        Text("调整这道题在图里的边界", style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (cropOn[i] && imageId != null) {
+                        val r = rects[i]
+                        Text("左 ${(r.left * 100).toInt()}% · 上 ${(r.top * 100).toInt()}% · 右 ${(r.right * 100).toInt()}% · 下 ${(r.bottom * 100).toInt()}%", style = MaterialTheme.typography.labelSmall)
+                        Slider(r.left, { v -> rects = rects.replaceAt(i, r.copy(left = v.coerceAtMost(r.right - 0.05f))) }, valueRange = 0f..0.95f)
+                        Slider(r.top, { v -> rects = rects.replaceAt(i, r.copy(top = v.coerceAtMost(r.bottom - 0.05f))) }, valueRange = 0f..0.95f)
+                        Slider(r.right, { v -> rects = rects.replaceAt(i, r.copy(right = v.coerceAtLeast(r.left + 0.05f))) }, valueRange = 0.05f..1f)
+                        Slider(r.bottom, { v -> rects = rects.replaceAt(i, r.copy(bottom = v.coerceAtLeast(r.top + 0.05f))) }, valueRange = 0.05f..1f)
+                        RoleThumb(vm, s, imageId, "边界预览", 140, rects[i])
+                    }
+                }
+                if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
+                Text("先全部保存在本机；批量 AI 不会自动发起，需要到每题详情里明确点分析。", style = MaterialTheme.typography.labelSmall)
+            }
+        },
+        confirmButton = {
+            TextButton({
+                val questions = (0 until count).map { i ->
+                    SplitQuestionInput(statements[i].trim(), if (cropOn[i]) rects[i].serialize() else "")
+                }
+                if (questions.any { it.statement.isBlank() }) {
+                    error = "每道题都写一句可核对的题干；只有一张图时请用普通收录"
+                    return@TextButton
+                }
+                vm.captureWrongBatch(
+                    task, questions, roles, baseDifficulty, personalDifficulty, errorTypes, method,
+                    correction, "任务拍照", book
+                ) { ids -> onSaved(ids) }
+            }) { Text("保存 $count 题到本机") }
+        },
+        dismissButton = { TextButton(onClose) { Text("取消") } }
+    )
+}
+
+private fun <T> List<T>.replaceAt(index: Int, value: T): List<T> = toMutableList().also { it[index] = value }
 
 @Composable
 private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, openTask: (String) -> Unit, close: () -> Unit) {
@@ -505,7 +594,7 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             images.forEach { img ->
                                 val role = meta.tags.firstOrNull { it.imageId == img.id }?.role.orEmpty()
-                                RoleThumb(vm, s, img.id, ImageRoles.label(role), 180)
+                                RoleThumb(vm, s, img.id, ImageRoles.label(role), 180, if (role == ImageRoles.ORIGINAL) CropRect.parse(meta.crop) else null)
                             }
                         }
                     }
@@ -543,6 +632,15 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                             }
                             editTags = false
                         }) { Text("保存更正") }
+                        if (meta.originalRecognition.isNotBlank() && meta.originalRecognition != statementEdit &&
+                            meta.originalRecognition.length <= 30 && statementEdit.length <= 30
+                        ) {
+                            TextButton({
+                                vm.act("已把这次校正加入纠错词典；原始识别保留") {
+                                    vm.repo.saveCorrection(meta.originalRecognition, statementEdit, "term")
+                                }
+                            }) { Text("把这次校正加入纠错词典") }
+                        }
                     }
                     SurfaceCard {
                         Text("掌握进度", style = MaterialTheme.typography.titleMedium)
@@ -782,7 +880,7 @@ private fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<St
                 } else if (wrong != null && meta != null) {
                     Text(s.nodes.find { it.id == wrong.nodeId }?.title ?: "错题", style = MaterialTheme.typography.titleMedium)
                     Text("先自己作答。旧答案、订正和 AI 分析默认不展开。", style = MaterialTheme.typography.bodySmall)
-                    meta.roles(ImageRoles.ORIGINAL).forEach { RoleThumb(vm, s, it, ImageRoles.label(ImageRoles.ORIGINAL), 220) }
+                    meta.roles(ImageRoles.ORIGINAL).forEach { RoleThumb(vm, s, it, ImageRoles.label(ImageRoles.ORIGINAL), 220, CropRect.parse(meta.crop)) }
                     val node = s.nodes.find { it.id == wrong.nodeId }
                     Text(meta.statement.ifBlank { "（这道题只有原图，请按原图作答）" })
                     if (meta.statement.isBlank()) Text("原图里如果已经写了答案，请先遮住再作答；这里不会替你裁图。", style = MaterialTheme.typography.labelSmall)

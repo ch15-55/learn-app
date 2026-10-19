@@ -40,7 +40,8 @@ suspend fun Repository.addWrongFromCapture(
     sourceEdition: String = "",
     sourceLocator: String = "",
     correction: String = "",
-    reason: String = ""
+    reason: String = "",
+    crop: String = ""
 ): WrongCaptureResult = db.withTransaction {
     require(statement.isNotBlank() || imageRoles.any { it.role == ImageRoles.ORIGINAL }) {
         "请至少保留一张原题图，或写下可核对的题干"
@@ -68,6 +69,7 @@ suspend fun Repository.addWrongFromCapture(
         errorTypes = types, method = method, sourceType = sourceType,
         sourceBook = sourceBook.ifBlank { node?.resource.orEmpty().substringBefore('：') },
         sourceEdition = sourceEdition, sourceLocator = sourceLocator,
+        crop = crop,
         aiIssue = "", aiBasis = "", createdAt = now, updatedAt = now
     ))
     val touched = imageRoles.filter { it.role == ImageRoles.ORIGINAL || it.role == ImageRoles.CORRECTION }.map { it.imageId }.toSet()
@@ -75,6 +77,42 @@ suspend fun Repository.addWrongFromCapture(
     putRecord("wrong-noted:$id", LocalDate.now().toString())
     val quality = imageIds.mapNotNull { s.record<PhotoQuality>("image-quality:$it") }
     WrongCaptureResult(id, duplicates, quality)
+}
+
+data class SplitQuestionInput(val statement: String, val crop: String = "", val imageIds: List<String>? = null)
+
+/**
+ * C21/C46：一页多题一次收进来。每题一条独立 WrongQuestion，共用已确认的任务/书册与角色图；
+ * 边界只记归一化区域，不改原图；保存失败整批回滚，已保存的图仍是本机附件。
+ */
+suspend fun Repository.addWrongBatch(
+    task: LearningTask,
+    questions: List<SplitQuestionInput>,
+    imageRoles: List<ImageRole>,
+    baseDifficulty: Int = 0,
+    personalDifficulty: Int = 0,
+    errorTypes: List<String> = emptyList(),
+    method: String = "",
+    sourceType: String = "任务拍照",
+    sourceBook: String = "",
+    correction: String = ""
+): List<String> = db.withTransaction {
+    require(questions.size in 2..6) { "多题拆分一次支持 2–6 道题" }
+    require(questions.all { it.statement.isNotBlank() || imageRoles.any { r -> r.role == ImageRoles.ORIGINAL } }) {
+        "每道题至少要有题干文字或一张原题图"
+    }
+    val ids = mutableListOf<String>()
+    questions.forEach { q ->
+        val roles = q.imageIds?.let { wanted -> imageRoles.filter { it.imageId in wanted } } ?: imageRoles
+        val result = addWrongFromCapture(
+            task = task, statement = q.statement, originalRecognition = q.statement,
+            imageRoles = roles, baseDifficulty = baseDifficulty, personalDifficulty = personalDifficulty,
+            errorTypes = errorTypes, method = method, sourceType = sourceType,
+            sourceBook = sourceBook, correction = correction, crop = q.crop
+        )
+        ids += result.wrongId
+    }
+    ids
 }
 
 suspend fun Repository.updateWrongMeta(wrongId: String, transform: (WrongMeta) -> WrongMeta): WrongMeta = db.withTransaction {
@@ -220,6 +258,13 @@ suspend fun Repository.saveCorrection(original: String, corrected: String, kind:
     }
     putRecord("correction-dictionary", entries.takeLast(200))
     appendWrongAudit("dictionary", "correction", "${original.trim()} → ${corrected.trim()}")
+    Unit
+}
+
+suspend fun Repository.deleteCorrection(id: String) = db.withTransaction {
+    val s = snapshot()
+    putRecord("correction-dictionary", s.corrections().filterNot { it.id == id })
+    appendWrongAudit("dictionary", "delete", "删除一条纠错词；原始识别不清空")
     Unit
 }
 

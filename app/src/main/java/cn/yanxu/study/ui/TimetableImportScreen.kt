@@ -128,8 +128,9 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Button({
                             val date = semesterDate ?: run { error = "学期第1周日期格式无效"; return@Button }
-                            applyParsed(TimetableParser.parse(text, date, periods))
-                            sourceNote = "本地解析，不联网"
+                            val fixed = applyCorrections(text, s.corrections())
+                            applyParsed(TimetableParser.parse(fixed.text, date, periods))
+                            sourceNote = "本地解析，不联网" + if (fixed.applied.isEmpty()) "" else " · 纠错词典替换 ${fixed.applied.size} 处"
                         }) { Text("本地解析") }
                         OutlinedButton({ filePicker.launch("*/*") }) { Text("选 .ics/文本文件") }
                         OutlinedButton({ imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) { Text("选课表截图") }
@@ -201,9 +202,10 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
             confirmButton = {
                 TextButton({
                     aiScope = false
-                    vm.aiExtractTimetable(text, pendingImage, semester, periods) { result ->
+                    val fixed = applyCorrections(text, s.corrections())
+                    vm.aiExtractTimetable(fixed.text, pendingImage, semester, periods) { result ->
                         when (result) {
-                            is AiTimetableResult.Success -> { applyParsed(result.parse); sourceNote = "AI 提取完成，请逐条校正" }
+                            is AiTimetableResult.Success -> { applyParsed(result.parse); sourceNote = "AI 提取完成，请逐条校正" + if (fixed.applied.isEmpty()) "" else " · 词典替换 ${fixed.applied.size} 处" }
                             is AiTimetableResult.Failure -> error = result.message
                         }
                     }
