@@ -1,0 +1,102 @@
+Printing with useUnmergedTree = 'false'
+Node #348 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+ |-Node #362 at (l=32.0, t=155.0, r=137.0, b=260.0)px
+ | ContentDescription = '[返回]'
+ | Focused = 'false'
+ | Role = 'Button'
+ | Actions = [OnClick, RequestFocus]
+ | MergeDescendants = 'true'
+ |-Node #365 at (l=147.0, t=155.0, r=276.0, b=218.0)px
+ | Text = '[新对话]'
+ | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |-Node #366 at (l=147.0, t=218.0, r=428.0, b=260.0)px
+ | Text = '[DeepSeek · 多轮对话]'
+ | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |-Node #367 at (l=818.0, t=155.0, r=923.0, b=260.0)px
+ | ContentDescription = '[历史会话]'
+ | Focused = 'false'
+ | Role = 'Button'
+ | Actions = [OnClick, RequestFocus]
+ | MergeDescendants = 'true'
+ |-Node #369 at (l=944.0, t=155.0, r=1049.0, b=260.0)px
+ | ContentDescription = '[新对话]'
+ | Focused = 'false'
+ | Role = 'Button'
+ | Actions = [OnClick, RequestFocus]
+ | MergeDescendants = 'true'
+ |-Node #371 at (l=32.0, t=286.0, r=1048.0, b=476.0)px
+ | IsContainer = 'true'
+ |  |-Node #373 at (l=64.0, t=337.0, r=842.0, b=425.0)px
+ |  | Text = '[还没有配置 DeepSeek 密钥；可以先看页面，发送前需要配置。]'
+ |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |  |-Node #374 at (l=842.0, t=329.0, r=1016.0, b=434.0)px
+ |    Focused = 'false'
+ |    Role = 'Button'
+ |    Text = '[去设置]'
+ |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+ |    MergeDescendants = 'true'
+ |-Node #405 at (l=32.0, t=487.0, r=1048.0, b=871.0)px
+ | IsContainer = 'true'
+ |  |-Node #409 at (l=85.0, t=577.0, r=843.0, b=630.0)px
+ |  | Text = '[已带入：source material]'
+ |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |  |-Node #410 at (l=843.0, t=551.0, r=995.0, b=656.0)px
+ |  | Focused = 'false'
+ |  | Role = 'Button'
+ |  | Text = '[移除]'
+ |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+ |  | MergeDescendants = 'true'
+ |  |-Node #414 at (l=85.0, t=703.0, r=995.0, b=808.0)px
+ |    ContentDescription = '[展开查看将发送的上下文（24 字）]'
+ |    Focused = 'false'
+ |    Role = 'Button'
+ |    Text = '[查看将发送的上下文（24 字）]'
+ |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+ |    MergeDescendants = 'true'
+ |-Node #377 at (l=0.0, t=882.0, r=1080.0, b=2148.0)px
+ | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@b06646'
+ | IsTraversalGroup = 'true'
+ | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+ | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+ |  |-Node #396 at (l=32.0, t=903.0, r=1048.0, b=1406.0)px
+ |    IsContainer = 'true'
+ |     |-Node #399 at (l=85.0, t=956.0, r=937.0, b=1019.0)px
+ |     | Text = '[可以直接提问，不必先选科目、章节或错因。]'
+ |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |     |-Node #400 at (l=85.0, t=1045.0, r=995.0, b=1133.0)px
+ |     | Text = '[同一会话会保留必要的已确认前文；新会话不会混进上一会话的题目。]'
+ |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |     |-Node #401 at (l=85.0, t=1159.0, r=906.0, b=1201.0)px
+ |     | Text = '[对话只作学习参考，不会改任务、课表、错题、掌握度或计时。]'
+ |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |     |-Node #402 at (l=85.0, t=1238.0, r=432.0, b=1343.0)px
+ |       Focused = 'false'
+ |       Role = 'Button'
+ |       Text = '[先配置 DeepSeek]'
+ |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+ |       MergeDescendants = 'true'
+ |-Node #379 at (l=0.0, t=2148.0, r=1080.0, b=2337.0)px
+   IsContainer = 'true'
+    |-Node #381 at (l=32.0, t=2201.0, r=137.0, b=2306.0)px
+    | ContentDescription = '[添加图片]'
+    | Focused = 'false'
+    | Role = 'Button'
+    | Actions = [OnClick, RequestFocus]
+    | MergeDescendants = 'true'
+    |-Node #383 at (l=147.0, t=2169.0, r=933.0, b=2316.0)px
+    | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    | EditableText = ''
+    | Focused = 'false'
+    | ImeAction = 'Send'
+    | InputText = ''
+    | IsEditable = 'true'
+    | Text = '[输入问题，可复制公式/代码]'
+    | TextSelectionRange = 'TextRange(0, 0)'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    | MergeDescendants = 'true'
+    |-Node #393 at (l=944.0, t=2201.0, r=1049.0, b=2306.0)px
+      ContentDescription = '[发送]'
+      Role = 'Button'
+      [Disabled]
+      Actions = [OnClick]
+      MergeDescendants = 'true'
