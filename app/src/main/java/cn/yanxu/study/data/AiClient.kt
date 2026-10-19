@@ -168,6 +168,16 @@ class DeepSeekService(
             is Raw.Ok -> AiTocPrompt.parse(raw.content)
         }
     }
+    /** C25：只评价讲题解释的遗漏/跳跃，不给完整答案，不写掌握。 */
+    suspend fun evaluateExplanation(statement: String, explanation: String): AiExplainResult {
+        if (explanation.isBlank()) return AiExplainResult.Failure("先用自己的话写一两句，再请 AI 指出遗漏")
+        return when (val raw = chat(ExplainPrompt.SYSTEM, ExplainPrompt.user(statement, explanation), emptyList(), 1200)) {
+            is Raw.Fail -> AiExplainResult.Failure(raw.message)
+            is Raw.Ok -> ExplainPrompt.parse(raw.content)
+                ?.let { AiExplainResult.Success(it, raw.content) }
+                ?: AiExplainResult.Failure("AI 返回内容无法解析；解释仍保留在本机")
+        }
+    }
     /** C43：自由文本追问，不走 JSON 模式；回答只作参考。 */
     suspend fun askFollowUp(input: AiFollowUpInput): AiFollowUpResult {
         val userText = FollowUpPrompt.user(

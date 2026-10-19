@@ -377,6 +377,23 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun explainWrong(statement:String,explanation:String,onDone:(AiExplainResult)->Unit) {
+        if(explanation.isBlank()){onDone(AiExplainResult.Failure("先用自己的话写一两句，再请 AI 指出遗漏"));return}
+        viewModelScope.launch {
+            try {
+                val result=withContext(Dispatchers.IO){aiService.evaluateExplanation(statement,explanation)}
+                onDone(result)
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
+                onDone(AiExplainResult.Failure(inputError(e)));recordFault(e,"讲题反馈")
+            }
+        }
+    }
+
+    fun saveExplanation(wrongId:String,explanation:String,feedback:String,ok:Boolean) {
+        act("讲题记录已保存；不记客观正确或掌握") { repo.saveExplanation(wrongId,explanation,feedback,ok) }
+    }
+
     fun paperRevisit(batch:PaperResultBatch,onReady:(List<String>)->Unit) {
         viewModelScope.launch {
             actions.withLock {

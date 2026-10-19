@@ -592,6 +592,7 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
     var wantFull by rememberSaveable { mutableStateOf(false) }
     var keyOpen by rememberSaveable { mutableStateOf(false) }
     var followScope by rememberSaveable { mutableStateOf(false) }
+    var explainOpen by rememberSaveable { mutableStateOf(false) }
     var pendingKind by rememberSaveable { mutableStateOf(FollowUpKinds.WHY) }
     var pendingQuestion by rememberSaveable { mutableStateOf("") }
     var followText by rememberSaveable { mutableStateOf("") }
@@ -643,6 +644,7 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
                         Row {
                             TextButton({ editTags = !editTags }) { Text(if (editTags) "收起标签" else "更正标签") }
                             TextButton({ openTask(wrong.taskId) }) { Text("打开原记录") }
+                            TextButton({ explainOpen = true }) { Text("我来讲这道题") }
                         }
                     }
                     if (editTags) SurfaceCard {
@@ -843,6 +845,7 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
     }
     if (keyOpen) KeyDialog(vm) { keyOpen = false }
     if (disputeOpen) DisputeDialog(vm, wrong, meta) { disputeOpen = false }
+    if (explainOpen) ExplainDialog(vm, s, wrong, meta) { explainOpen = false }
 }
 
 @Composable
