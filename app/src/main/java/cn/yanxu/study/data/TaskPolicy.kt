@@ -30,14 +30,19 @@ data class CompletionUndo(
     val previousVocabulary:List<String>?,
     val writtenVocabulary:List<String>?,
     val touchedCursor:Boolean,
-    val touchedVocabulary:Boolean
+    val touchedVocabulary:Boolean,
+    /** 这次完成前已存在的同节点完成记录 id；同日先后仅以此区分，旧快照为空时保守处理，不伪造顺序。 */
+    val priorAttemptIds:List<String> = emptyList()
 )
 data class CompletionAuditEntry(val taskId:String,val attemptId:String,val action:String,val reason:String,val at:String)
 
-/** 同日或更晚的另一次完成不能被这次撤销盖掉。小测原卷不算完成记录。 */
-fun completionUndoBlocked(nodeId:String,taskId:String,attemptId:String,completedOn:String,attempts:List<PracticeAttempt>,finished:List<Pair<String,String>>):Boolean {
+/** 同日或更晚的另一次完成不能被这次撤销盖掉。小测原卷不算完成记录。
+ * priorAttemptIds 是本次完成前已存在的同节点记录：同一天里，属于它的记录是完成前的原态，
+ * 只有不在其中的同日记录或更晚日期的记录才构成阻挡。 */
+fun completionUndoBlocked(nodeId:String,taskId:String,attemptId:String,completedOn:String,attempts:List<PracticeAttempt>,finished:List<Pair<String,String>>,priorAttemptIds:Set<String> = emptySet()):Boolean {
     val quiz=setOf("知识点小测","应用小测")
-    if(attempts.any{it.nodeId==nodeId && it.id!=attemptId && it.date>=completedOn && it.mode !in quiz})return true
+    if(attempts.any{it.nodeId==nodeId && it.id!=attemptId && it.mode !in quiz &&
+        (it.date > completedOn || (it.date == completedOn && it.id !in priorAttemptIds))})return true
     return finished.any{it.first!=taskId && it.second>completedOn}
 }
 

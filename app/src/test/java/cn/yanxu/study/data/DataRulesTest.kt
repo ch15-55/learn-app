@@ -1,6 +1,7 @@
 package cn.yanxu.study.data
 
 import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.ByteArrayInputStream
@@ -188,6 +189,64 @@ class DataRulesTest {
             versions=listOf(StudyPlanVersion("task-identity:child",0,1,Gson().toJson(TaskIdentity("continuation","t1")))))
         assertTrue(s.isCarried(other))
         assertFalse(StudySnapshot(tasks=listOf(other)).isCarried(other))
+    }
+
+    // —— 同日完成顺序：撤销/更正只阻挡真正的后续记录 ——
+    @Test fun sameDayEarlierAttemptDoesNotBlockUndoLatest() {
+        val day="2026-10-19"
+        val earlier=PracticeAttempt("a1","t1","n1",day,80,0,"基础","")
+        val latest=PracticeAttempt("a2","t2","n1",day,60,0,"基础","")
+        // 完成顺序是先 a1 后 a2；撤销较晚的 a2 时，a1 是完成前的原态，不得阻挡
+        assertFalse(completionUndoBlocked("n1","t2","a2",day,listOf(earlier,latest),emptyList(),setOf("a1")))
+    }
+
+    @Test fun sameDayLaterAttemptBlocksUndoEarlier() {
+        val day="2026-10-19"
+        val earlier=PracticeAttempt("a1","t1","n1",day,80,0,"基础","")
+        val later=PracticeAttempt("a2","t2","n1",day,60,0,"基础","")
+        // 撤销较早的 a1，同一天稍后的 a2 不属于 a1 的既有记录，必须保持阻挡
+        assertTrue(completionUndoBlocked("n1","t1","a1",day,listOf(earlier,later),emptyList(),emptySet()))
+    }
+
+    @Test fun crossDayLaterAttemptBlocksEarlierDateDoesNot() {
+        val earlier=PracticeAttempt("a1","t1","n1","2026-10-18",80,0,"基础","")
+        val today=PracticeAttempt("a2","t2","n1","2026-10-19",60,0,"基础","")
+        val tomorrow=PracticeAttempt("a3","t3","n1","2026-10-20",70,0,"基础","")
+        assertFalse(completionUndoBlocked("n1","t2","a2","2026-10-19",listOf(earlier,today),emptyList(),setOf("a1")))
+        assertTrue(completionUndoBlocked("n1","t2","a2","2026-10-19",listOf(earlier,today,tomorrow),emptyList(),setOf("a1","a2")))
+    }
+
+    @Test fun quizAttemptNeverCountsAsLaterCompletion() {
+        val day="2026-10-19"
+        val basic=PracticeAttempt("a1","t1","n1",day,80,0,"基础","")
+        val quiz=PracticeAttempt("a2","t2","n1",day,90,1,"知识点小测","")
+        // 撤销同一天的小测完成时，同日的基础完成若在它之前已存在，不属于后续记录
+        assertFalse(completionUndoBlocked("n1","t2","a2",day,listOf(basic,quiz),emptyList(),setOf("a1")))
+        // 撤销基础完成时，同日的小测不算完成记录，不阻挡
+        assertFalse(completionUndoBlocked("n1","t1","a1",day,listOf(basic,quiz),emptyList(),setOf()))
+    }
+
+    @Test fun finishedTaskSameDayDoesNotBlockLaterDateDoes() {
+        assertFalse(completionUndoBlocked("n1","t2","a2","2026-10-19",emptyList(),listOf("t1" to "2026-10-19")))
+        assertTrue(completionUndoBlocked("n1","t2","a2","2026-10-19",emptyList(),listOf("t3" to "2026-10-20")))
+    }
+
+    @Test fun missingPriorAttemptIdsDefaultsToConservativeGuard() {
+        val day="2026-10-19"
+        val earlier=PracticeAttempt("a1","t1","n1",day,80,0,"基础","")
+        val latest=PracticeAttempt("a2","t2","n1",day,60,0,"基础","")
+        // 旧快照没有 priorAttemptIds：同日较早记录不能被伪造为原态，保守阻挡，不丢数据
+        assertTrue(completionUndoBlocked("n1","t2","a2",day,listOf(earlier,latest),emptyList()))
+    }
+
+    @Test fun completionUndoKeepsPriorAttemptIdsThroughJson() {
+        val entry=CompletionUndo("t2","n1","a2","2026-10-19","未开始","","",null,null,null,BookProgress("n1"),null,BookProgress("n1"),null,null,false,false,listOf("a1"))
+        val entryJson=Gson().toJson(entry)
+        val parsed=Gson().fromJson<CompletionUndo>(entryJson,object:TypeToken<CompletionUndo>(){}.type)
+        assertEquals(listOf("a1"),parsed.priorAttemptIds)
+        val legacyJson=Gson().toJson(CompletionUndo("t2","n1","a2","2026-10-19","未开始","","",null,null,null,BookProgress("n1"),null,BookProgress("n1"),null,null,false,false))
+        val legacy=Gson().fromJson<CompletionUndo>(legacyJson,object:TypeToken<CompletionUndo>(){}.type)
+        assertEquals(emptyList<String>(),legacy.priorAttemptIds)
     }
 
     @Test fun pendingWorkIgnoresZeroRemaindersAndDeadTasks() {

@@ -254,6 +254,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val completionAttempt=PracticeAttempt(attemptId,task.id,task.nodeId,date.toString(),reviewAccuracy,reviewIndependence,recordedMode,storedNote)
         val result=Planner.review(s.mastery.find { it.nodeId==task.nodeId },task.nodeId,date,reviewAccuracy,reviewIndependence,s.profile.reviewIntervals.split(',').map{it.trim().toInt()},recordedMode,s.attempts+completionAttempt)
         val saved=s.progress(task.nodeId)
+        val priorAttemptIds=s.attempts.filter{it.nodeId==task.nodeId}.map{it.id}.toList()
         if(bookUpdate!=null){
             require(bookUpdate.nodeId==task.nodeId && bookUpdate.locator.isNotBlank()){"请确认实际书签与下一题"}
             require(nextExerciseError(bookUpdate.nextExercise)==null){nextExerciseError(bookUpdate.nextExercise) ?: "请确认实际书签与下一题"}
@@ -274,7 +275,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
             s.mastery.find{it.nodeId==task.nodeId},s.reviews.find{it.nodeId==task.nodeId},
             if(hadProgress)saved else null,stored,
             if(hadCursor)s.record<BookProgress>("book-cursor:english") else null,if(touchedCursor)stored else null,
-            previousVocabulary,writtenVocabulary,touchedCursor,touchedVocabulary
+            previousVocabulary,writtenVocabulary,touchedCursor,touchedVocabulary,priorAttemptIds
         ))
         dao.putAttempts(listOf(completionAttempt))
         dao.putMastery(listOf(result.mastery)); dao.putReviews(listOf(result.review))
@@ -292,7 +293,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
 
     private fun guardCompletionEdit(saved:CompletionUndo,snap:StudySnapshot) {
         val finished=snap.tasks.filter{it.nodeId==saved.nodeId && it.finished()}.map{it.id to it.date}
-        require(!completionUndoBlocked(saved.nodeId,saved.taskId,saved.attemptId,saved.completedOn,snap.attempts,finished)){"这项之后已有新的学习记录，没有改动这次完成。"}
+        require(!completionUndoBlocked(saved.nodeId,saved.taskId,saved.attemptId,saved.completedOn,snap.attempts,finished,saved.priorAttemptIds.toSet())){"这项之后已有新的学习记录，没有改动这次完成。"}
         val attempt=snap.attempts.firstOrNull{it.id==saved.attemptId} ?: error("这次完成记录已经不在")
         val intervals=snap.profile.reviewIntervals.split(',').map{it.trim().toInt()}
         val expected=Planner.review(saved.previousMastery,saved.nodeId,LocalDate.parse(attempt.date),attempt.accuracy,attempt.independence,intervals,attempt.mode,snap.attempts)

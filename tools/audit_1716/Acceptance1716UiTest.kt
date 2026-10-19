@@ -107,7 +107,7 @@ class Acceptance1716UiTest {
    assertEquals(0,rule.onAllNodesWithText("马上返回的笔记").fetchSemanticsNodes().size)
   }
  }
- @Test fun completionFormKeepsTypedPositionAcrossRecreation(){
+  @Test fun completionFormKeepsTypedPositionAcrossRecreation(){
   bindPerfect()
   ActivityScenario.launch(MainActivity::class.java).use{scenario->
    openTask();scroll("完成这一小步 · 小测100%");rule.onNodeWithText("完成这一小步 · 小测100%").performClick()
@@ -116,6 +116,52 @@ class Acceptance1716UiTest {
    rule.onNode(hasSetTextAction() and hasText("下次接着读的章节 / 页码 / 段句")).assertTextContains("旋转前还没保存的实际位置")
    assertFalse(snapshot().tasks.first{it.id==id}.finished());capture("finish-recreate",mapOf("finished" to false))
   }
+ }
+ @Test fun sameDayTwoTasksUndoLatestThroughActualButtons()=runBlocking {
+   val earlier="dual-earlier1716"; val later="dual-latest1716"
+   app.repository.dao.putTasks(listOf(
+     LearningTask(earlier,"cs-118",day.toString(),"同日先完成",30,customSource="书籍：${OwnedBooks.book("cs-118")}\n章节：同日先完成\n今天只读：先做"),
+     LearningTask(later,"cs-118",day.toString(),"同日后完成",30,"复习",customSource="书籍：${OwnedBooks.book("cs-118")}\n章节：同日后完成\n今天只读：后做")
+   ))
+   listOf(earlier,later).forEach{id->
+     val q=(0..4).map{QuizQuestion("dual-$id-$it","本步知识判断$it",listOf("正确项","错误甲","错误乙","错误丙"),listOf(0),"当前知识解释",coversCurrent=true)}
+     app.repository.bindTaskQuiz(id,q,objective="合成当前知识");app.repository.saveQuiz(id,q.map{it.answers},0)
+   }
+   ActivityScenario.launch(MainActivity::class.java).use{scenario->
+    lateinit var vm:StudyViewModel;scenario.onActivity{vm=ViewModelProvider(it)[StudyViewModel::class.java]}
+    fun openBy(title:String){waitText("今日");scroll(title);rule.onAllNodesWithText(title,useUnmergedTree=true).onFirst().performClick();waitText("学习任务")}
+    fun waitFinished(title:String,done:Boolean){
+     val deadline=System.currentTimeMillis()+30000
+     while(System.currentTimeMillis()<deadline){val s=snapshot();val t=s.tasks.firstOrNull{it.title==title};if(t!=null && t.finished()==done)return;delay(500)}
+     assertTrue(snapshot().tasks.first{it.title==title}.finished()==done)
+    }
+    fun completeOne(title:String){
+     openBy(title);scroll("完成这一小步 · 小测100%")
+     rule.onNodeWithText("完成这一小步 · 小测100%").performClick()
+     rule.onNode(hasSetTextAction() and hasText("本次最后完成的题号（未做填0）")).performTextReplacement("0")
+     rule.onNode(hasSetTextAction() and hasText("下次接着读的章节 / 页码 / 段句")).performTextReplacement("实际读到 $title")
+     rule.onNodeWithText("确认并完成").performClick();waitFinished(title,true)
+     rule.onNodeWithContentDescription("返回").performClick();waitText("今日")
+    }
+    completeOne("同日先完成");completeOne("同日后完成")
+    assertTrue(snapshot().tasks.filter{it.title in setOf("同日先完成","同日后完成")}.all{it.finished()})
+    openBy("同日后完成");scroll("撤销或更正这次完成")
+    rule.onNodeWithText("撤销或更正这次完成").performClick()
+    rule.onNode(hasSetTextAction() and hasText("原因")).performTextReplacement("撤销同一天较晚的任务")
+    rule.onNodeWithText("撤销完成").performClick();waitFinished("同日后完成",false)
+    assertTrue(snapshot().tasks.first{it.title=="同日先完成"}.finished())
+    val before=app.repository.gson.toJson(snapshot())
+    openBy("同日先完成");scroll("撤销或更正这次完成")
+    rule.onNodeWithText("撤销或更正这次完成").performClick()
+    rule.onNode(hasSetTextAction() and hasText("原因")).performTextReplacement("不应撤销有同日后续完成的任务")
+    rule.onNodeWithText("撤销完成").performClick()
+    val msgDeadline=System.currentTimeMillis()+15000
+    while(System.currentTimeMillis()<msgDeadline && vm.message.value?.contains("新的学习记录")!=true)delay(300)
+    assertTrue("撤销较早任务应被拒绝并给出说明",vm.message.value?.contains("新的学习记录")==true)
+    val after=snapshot()
+    assertEquals(before,app.repository.gson.toJson(after))
+    assertTrue(after.tasks.first{it.title=="同日先完成"}.finished());assertFalse(after.tasks.first{it.title=="同日后完成"}.finished())
+   }
  }
  private fun node(root:AccessibilityNodeInfo?,predicate:(AccessibilityNodeInfo)->Boolean):AccessibilityNodeInfo? {
   if(root==null)return null;if(predicate(root))return root

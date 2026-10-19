@@ -2,6 +2,7 @@ package cn.yanxu.study.ui
 
 import android.Manifest
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.ActivityCompat
@@ -49,11 +50,25 @@ import java.time.LocalDate
     val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->
         context.endExternalPicker();if(uri!=null)vm.act("完整备份已导出"){vm.backups.export(uri)}
     }
-    var heldWrite by remember{mutableStateOf<java.io.File?>(null)}
+    val heldWriteState=rememberSaveable{mutableStateOf<String?>(null)}
     val writeHeld=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("*/*")){uri->
         context.endExternalPicker()
-        val source=heldWrite
-        if(uri!=null && source!=null)vm.act("这份备份已写入所选的新文件"){vm.backups.republishHeld(uri,source)}
+        if(uri==null){
+            vm.message.value="已取消写入：未选择外部文件。原备份仍在应用内，点击它旁边的“写入新的空文件”即可重试。"
+        } else {
+            val source=resolveHeldFile(context,heldWriteState.value)
+            if(source==null){
+                heldWriteState.value=null
+                vm.message.value="保存的备份已失效（文件不存在或已被移动），请重新导出备份，再写入新的空文件。"
+            } else {
+                vm.actResult({vm.backups.republishHeld(uri,source)}){err->
+                    if(err==null){
+                        heldWriteState.value=null
+                        vm.message.value="备份已写入所选的新文件"
+                    } else vm.message.value=err
+                }
+            }
+        }
     }
     val load=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
         context.endExternalPicker();if(uri!=null)vm.act{
@@ -141,7 +156,7 @@ import java.time.LocalDate
                                 context.launchExternalPicker{context.startActivity(Intent.createChooser(send,"取出备份"))}
                             }.onFailure{vm.message.value="无法取出这份备份，请改用写入新文件"}
                         }){Text("取出")}
-                        TextButton({heldWrite=file;context.launchExternalPicker{writeHeld.launch(file.name)}}){Text("写入新的空文件")}
+                        TextButton({heldWriteState.value=file.name;context.launchExternalPicker{writeHeld.launch(file.name)}}){Text("写入新的空文件")}
                     }
                 }
             }
@@ -213,6 +228,15 @@ import java.time.LocalDate
         vm.repo.planFoundation(maxOf(LocalDate.now(),LocalDate.parse(start)))
         withContext(Dispatchers.Main){close()}
     }}){Text("保存并重排")}},dismissButton={TextButton(close){Text("取消")}})
+}
+
+/** 只取出应用内 exports 目录里、命名合法且规范路径在目录内的待导出备份；旧快照或任意路径都不信任。 */
+private fun resolveHeldFile(context:Context,name:String?):java.io.File? {
+    if(name.isNullOrBlank())return null
+    val dir=java.io.File(context.filesDir,"exports")
+    val file=java.io.File(dir,name)
+    val sameDir=runCatching{file.canonicalFile.parentFile.canonicalPath}.getOrDefault("")
+    return if(file.isFile && isHeldExport(file) && sameDir==dir.canonicalPath) file else null
 }
 
 
