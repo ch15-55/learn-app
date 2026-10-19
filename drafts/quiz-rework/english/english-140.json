@@ -1,0 +1,185 @@
+{
+  "nodeId": "english-140",
+  "subject": "english",
+  "title": "翻译",
+  "questions": [
+    {
+      "id": "english-140-q1",
+      "prompt": "（自编材料，非真题原文）\n句子：The assumption that economic growth will automatically reduce inequality has been challenged by evidence drawn from the past two decades.\n该句的主干（主语与谓语）是？",
+      "options": [
+        "主语是 The assumption，谓语是 has been challenged，为被动语态",
+        "主语是 economic growth，谓语是 will reduce，为主动语态",
+        "主语是 evidence，谓语是 has challenged，为主动语态",
+        "主语是 inequality，谓语是 has been challenged，为被动语态"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】句中 that 引导的是 assumption 的同位语从句，说明「假设」的具体内容，不能独立作主干；drawn from the past two decades 是 evidence 的后置定语。剥掉这两处修饰后，剩下的 The assumption ... has been challenged by evidence 即为主干，谓语为被动语态。\n【错项】「主语是 economic growth，谓语是 will reduce」把同位语从句内部的成分当成了主句成分，该从句整体只修饰 assumption；「主语是 evidence，谓语是 has challenged」把 by 引出的施动者误作主语，被动句中 by 短语不是主语；「主语是 inequality，谓语是 has been challenged」把从句宾语误作主句主语，主谓一致上也无法与 has been 对应。\n【考点】翻译前先做结构切分：同位语从句、分词后置定语、by 短语都不进入主干，主干只保留主句的主语与谓语。\n【复习定位】翻译·对三个含同位语从句的长句各做一次「去修饰留主干」的划线练习，再回填修饰成分。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-140-q2",
+      "prompt": "（自编材料，非真题原文）\n词表：subject v. 使遭受；appreciate v. 意识到；address v. 处理；assume v. 假定；observe v. 评论、指出；reflect v. 反映。\n句子：The report observes that few hospitals appreciate how quickly their equipment becomes obsolete.\n句中 appreciate 的意思是？",
+      "options": [
+        "感激",
+        "意识到",
+        "欣赏",
+        "增值"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】appreciate 后接 how quickly their equipment becomes obsolete 这一宾语从句，从句内容是「设备过时得多快」，属于认知对象而非值得感谢或欣赏的事物，故取「意识到」。全句意为：报告指出，很少有医院意识到自己的设备过时得有多快。\n【错项】「感激」要求宾语是他人给予的帮助或好意，设备过时的速度不能成为感激对象；「欣赏」要求宾语具有审美或价值上的可取之处，与 obsolete 的负面语义冲突；「增值」是 appreciate 作不及物动词时的义项，此处后接从句，句法上不成立。\n【考点】一词多义由宾语类型锁定：appreciate 接抽象从句时多为「意识到、理解」，接人接物时才可能是「感激、欣赏」。\n【复习定位】翻译·为 appreciate、observe、assume、reflect 四个动词各列两个义项，并各配一个可判断义项的宾语类型。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-140-q3",
+      "prompt": "（自编材料，非真题原文）\n句子：It is not uncommon for critics to mistake a change in fashion for a change in substance.\n关于该句结构与词义的处理，正确的有？",
+      "options": [
+        "not uncommon 是双重否定，意为「并不罕见」",
+        "mistake A for B 意为「把 A 误认为 B」",
+        "句首 It 是形式主语，真正的主语是后面的不定式结构",
+        "substance 在此意为「物质」，与 fashion 构成具体与抽象的对比"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】not 加 uncommon 构成双重否定，字面为「并非不常见」，落到中文即「并不罕见」；mistake A for B 是固定搭配，意为把前者误认作后者；句首 It 没有实义，只是替 for critics to mistake... 这一不定式结构占位，真正的主语是其后置的不定式。\n【错项】「substance 意为「物质」」把哲学术语降成了具体名词：此处 a change in substance 与 a change in fashion 对举，指「实质上的变化」，若译成「物质的变化」，与「时尚的变化」无法构成真正的对立，全句的批评意味也随之消失。\n【考点】翻译时的词义选择要看对举结构：与 fashion（表面风尚）相对的 substance 只能是「实质」，不能取最常见的「物质」。\n【复习定位】翻译·把 substance、fashion、appearance 三个词放进「表面与实质」的对举框架，各写一个对举句。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-140-a1",
+      "prompt": "（自编材料，非真题原文）\n句子：Mistakes made early in a project are rarely corrected later, because the people who made them are the ones who review the work.\n下列译文最准确的是？",
+      "options": [
+        "项目早期的错误往往由后来接手的人纠正，因为审核者正是当初的犯错者。",
+        "项目早期的错误之所以很少被纠正，是因为审核者没有参与项目的前期工作。",
+        "项目早期犯下的错误很少在事后得到纠正，因为当初犯错的人正是负责审核的人。",
+        "项目早期的错误很少在事后被发现，因为审核工作被交给了项目以外的人。"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】原句主干是 Mistakes are rarely corrected，because 从句说明原因：the people who made them 与 the ones who review the work 是同一批人。译文保留了「很少被纠正」这一否定与被动关系，并把两个定语从句还原为「当初犯错的人正是负责审核的人」。\n【错项】「往往由后来接手的人纠正」把 rarely 译成了肯定，且把 the people who made them 换成了「后来接手的人」，否定与施动者两处都错；「因为审核者没有参与项目的前期工作」把原因改成「未参与」，原文说的是「参与者即审核者」；「很少在事后被发现」把 corrected 换成「被发现」，并再次把审核者换成「项目以外的人」，属改写而非翻译。\n【考点】翻译必须保留否定词与逻辑主语：rarely 不能省，the people who made them 与 the ones who review 的同一性不能拆成两批人。\n【复习定位】翻译·把该句的 rarely 与两个定语从句各圈一次，写出「否定是否保留」「两个先行词是否同一」两条自查项。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-140-a2",
+      "prompt": "（自编材料，非真题原文）\n句子：Not all the differences between the two groups can be explained by age, and none of them should be dismissed as noise.\n下列译文最准确的是？",
+      "options": [
+        "两组之间的所有差异都不能用年龄解释，因此都应被视为噪声。",
+        "两组差异大多可由年龄解释，个别差异可以视为噪声。",
+        "年龄足以解释两组间的全部差异，没有一项属于噪声。",
+        "两组之间的差异并非都能用年龄解释，其中任何一项也不应被当作噪声忽略。"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】Not all...can 是部分否定，意为「并非全部都能」，不能译成「全部都不能」；none of them 是全否定，指「其中任何一项都不」；dismissed as noise 意为「被当作噪声而不予考虑」。译文两处否定范围都保留了下来，且用「也不应」承接并列关系。\n【错项】「所有差异都不能用年龄解释」把部分否定扩大为全否定，同时把 none...should be dismissed 译成「都应被视为噪声」，否定方向完全反了；「大多可由年龄解释，个别差异可以视为噪声」把原文的「并非全部」改成「大多」，又把「不应视为噪声」改成「可以视为噪声」；「年龄足以解释全部差异」是全肯定，与 Not all 直接冲突，后半句同样丢掉了否定。\n【考点】否定范围是翻译的硬约束：Not all 是部分否定，none 是全否定，二者都不能在译文中被抹平或对调。\n【复习定位】翻译·把 not all、none、few、little 四个否定词各写一句并译出，重点核对否定范围落在全量还是部分。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-140-a3",
+      "prompt": "（自编材料，非真题原文）\n句子：The book argues that cities which spend heavily on roads while neglecting buses end up paying twice: once for the roads and again for the congestion they create.\n下列译文最准确的是？",
+      "options": [
+        "该书认为，把大量资金投向道路却忽视公交的城市最终要付两次钱：一次修路，一次为道路造成的拥堵买单。",
+        "该书主张城市应把修路资金转投公交，否则拥堵会让修路成本翻倍。",
+        "该书认为凡修路较多的城市都会忽视公交，并因此支付双倍的道路费用。",
+        "该书指出，公交投入不足的城市会用修路收入补贴拥堵造成的损失。"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】argues that 引出观点而非主张，译为「认为」；which spend heavily on roads while neglecting buses 是限制性定语从句，修饰 cities，while 表对比；end up paying twice 意为「最终付出两份代价」；冒号后 once for...and again for... 是对 twice 的具体说明，they create 中的 they 指道路。译文逐项对应，未增未删。\n【错项】「主张城市应把修路资金转投公交」把陈述观点改成提出主张，并凭空加入「转投」；「修路成本翻倍」误解了 paying twice，原文是修路与拥堵各付一次，不是成本翻倍；「凡修路较多的城市都会忽视公交」把定语从句的限制关系改成全称判断，并加入「都会」这一原文没有的必然性；「用修路收入补贴拥堵造成的损失」虚构了资金来源与补贴关系。\n【考点】翻译要区分 argues（认为）与 advises（主张），并守住定语从句的限制范围，不能把特指扩成「凡……都」。\n【复习定位】翻译·把该句拆成「观点—对象—后果—具体说明」四层，逐层对照译文检查有无增添。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-140-a4",
+      "prompt": "（自编材料，非真题原文）\n原文：The more we learn about the brain, the less plausible it seems that a single region could be responsible for something as complex as language.\n译文：我们对大脑了解得越多，就越难以相信某个单一区域能够负责像语言这样复杂的功能。\n关于该译文的处理，判断正确的有？",
+      "options": [
+        "译文用「越……越……」保留了 the more... the less... 的比较结构",
+        "plausible 本义为「可信的」，the less plausible 处理为「越难以相信」符合原意",
+        "something as complex as language 补出「功能」这一范畴词，属合理增补",
+        "句中的 it 是形式主语，译文没有把它译出，属于信息漏译"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】the more...the less... 是比例比较结构，中文用「越……越……」对应最为自然；plausible 指「看似可信的」，the less plausible it seems 即「越显得不可信」，转成「越难以相信」保留了程度方向；something as complex as language 若直译「像语言一样复杂的东西」在中文里悬空，补出「功能」这一范畴词使定语有着落，属翻译中允许的具体化。\n【错项】「it 是形式主语，译文没有译出，属于漏译」误判了句型：此处的 it 是形式主语，替代的是 that a single region could be responsible... 这一主语从句，中文没有对应的形式主语，从句内容已完整译出，因此不构成漏译。\n【考点】形式主语在汉译时通常省略，判断漏译的标准是信息是否缺失，而不是英文虚词是否逐字出现。\n【复习定位】翻译·整理 it 作形式主语、形式宾语的五种句型，各写一句并说明汉译时如何处理。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-140-c1",
+      "prompt": "（自编材料，非真题原文）\n句子：What makes the argument difficult to dismiss is not the evidence it gathers, which is thin, but the question it leaves us with: why, if markets are so efficient, do the people who run them insist on being rescued when they fail?\n该句的主语和表语分别是？",
+      "options": [
+        "主语是 the argument，表语是 difficult to dismiss 这一形容词短语，属主系表结构",
+        "主语是 What makes the argument difficult to dismiss，表语是 the question it leaves us with",
+        "主语是 the evidence，表语是 which is thin 这一非限定定语从句，属主系表结构",
+        "主语是 markets，表语是 so efficient 这一形容词短语，来自条件从句内部"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】句首 What 引导主语从句，整个从句 What makes the argument difficult to dismiss 作主语；系动词 is 之后是表语，not...but... 结构把 the evidence 否定掉，真正的表语是 but 之后的 the question it leaves us with；冒号后的 why 从句是对 question 的同位说明。\n【错项】「主语是 the argument」把主语从句内部的宾语当成主语，且 difficult to dismiss 是宾语补足语，不是表语；「主语是 the evidence」忽略了 not...but 的否定部分，the evidence 只是被否定掉的陪衬，which is thin 是其非限定定语；「主语是 markets」把冒号后插入的条件从句误作主句成分，if markets are so efficient 只是疑问句内部的让步条件。\n【考点】not...but... 作表语时，语义与句法重心都在 but 之后；主语从句、插入的条件从句都不进入主句主干。\n【复习定位】翻译·对三个含 not...but... 的长句做「划主干、标否定项、定重心」三步练习。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-140-c2",
+      "prompt": "（自编材料，非真题原文）\n句子：A reluctance to revise a theory in the face of inconvenient data is less a sign of rigor than a refusal to admit that the theory was ever a guess.\n下列译文最准确的是？",
+      "options": [
+        "面对不便的数据仍拒绝修改理论，说明这一理论比想象中更加严谨。",
+        "不愿修改理论是因为数据不足，这恰恰证明该理论原本只是一种猜测。",
+        "面对不利数据仍不愿修正理论，与其说是严谨，不如说是拒绝承认该理论本就只是猜测。",
+        "理论越严谨，就越少因数据不便而修改，也就越不愿承认它只是猜测。"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】less A than B 是「与其说 A，不如说 B」的比较结构，重心在 B；A reluctance to revise 是名词化结构，汉译时还原为动词「不愿修正」更顺；in the face of inconvenient data 意为「面对不利数据」；a refusal to admit that... 是 B 项，说明真正性质是「拒绝承认」。译文三层都对应无误。\n【错项】「说明这一理论比想象中更加严谨」把 less...than 的比较判反，原文恰恰否认严谨；「因为数据不足」把 inconvenient（不利、难以处理）误解为「不足」，并把转折关系改成因果，后半句「证明该理论原本只是猜测」也丢掉了 refusal to admit 的否认语气；「理论越严谨，就越少修改」凭空造出 the more...the less 的比例结构，原文并无比较级递进。\n【考点】less A than B 的译文必须体现「否定 A、肯定 B」的重心转移，同时 inconvenient 是「不利」而非「不足」。\n【复习定位】翻译·把 less...than、more...than、not so much...as 三组比较结构各写两句，专练重心落在后半的判断。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-140-c3",
+      "prompt": "（自编材料，非真题原文）\n句子：However convincing the model may look, it cannot be used to justify a policy whose costs fall on those who are least able to bear them and whose benefits accrue to those who need them least.\n下列译文最准确的是？",
+      "options": [
+        "该模型颇具说服力，因此可以用来说明成本为何由最无力承担者负担。",
+        "该模型缺乏说服力，所以无法证明该政策让最需要的人受益。",
+        "无论模型如何，政策的成本与收益都应平均分配给最需要的人。",
+        "无论该模型看起来多么有说服力，都不能用它为一个政策辩护：该政策的成本落在最无力承担者身上，收益却归于最不需要的人。"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】However convincing...may look 是让步状语从句，意为「无论看起来多么有说服力」，主句 cannot be used to justify 表否定；两个 whose 并列引导定语从句，分别说明 costs 与 benefits 的流向，those who are least able to bear them 与 those who need them least 形成对照。译文保留了让步、否定与两组对照。\n【错项】「因此可以用来说明」把 however 的让步与 cannot 的否定一并删去，语义反转；「该模型缺乏说服力」把让步从句的「无论多么有说服力」改成「缺乏说服力」，且后半句把 costs 的流向换成 benefits；「成本与收益都应平均分配」把原文的描述性对照改成规范性主张，属于改写而非翻译。\n【考点】however 引导的让步从句只表示「退一步承认」，主句的否定才是立场；whose 并列定语从句要分别译出，不能合并。\n【复习定位】翻译·整理 however、whatever、no matter how 三类让步结构的译法，各配一句并标出主句立场落在何处。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    }
+  ]
+}

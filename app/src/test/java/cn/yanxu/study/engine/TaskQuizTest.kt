@@ -46,9 +46,11 @@ class TaskQuizTest {
     @Test fun arithmeticAndProgrammingGoldenAnswersRemainCorrect() {
         val values=bank().questions("math-001").flatMap{q->q.answers.map{q.options[it]}}.toSet()
         assertTrue("(1,4)" in values)
-        val cpp=bank().questions("cpp-068").flatMap{q->q.answers.map{q.options[it]}}.toSet()
-        assertTrue("结果为 2，类型是 int" in cpp)
+        assertTrue("(a,b]" in values)
+        val cpp68=bank().questions("cpp-068").flatMap{q->q.answers.map{q.options[it]}}.toSet()
+        assertTrue("结果为 2，类型是 int" in cpp68)
+        assertTrue("2.0" in cpp68)
         val cpp72=bank().questions("cpp-072").flatMap{q->q.answers.map{q.options[it]}}.toSet()
-        assertTrue("读取内置数组越界元素是未定义行为" in cpp72)
+        assertTrue("数组名在多数表达式中退化为首元素指针" in cpp72)
     }
 }

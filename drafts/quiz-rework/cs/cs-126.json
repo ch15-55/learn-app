@@ -1,0 +1,185 @@
+{
+  "nodeId": "cs-126",
+  "subject": "cs",
+  "title": "TCP 流量与拥塞控制",
+  "questions": [
+    {
+      "id": "cs-126-q1",
+      "prompt": "TCP 发送方的实际发送窗口应取？",
+      "options": [
+        "只看拥塞窗口",
+        "只看接收窗口",
+        "两者取较大值",
+        "两者取较小值"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】发送窗口受两个约束：接收方通告的 rwnd 限制不能压垮接收缓存，拥塞窗口 cwnd 限制不能压垮网络。两者必须同时满足，故取 min(cwnd, rwnd)。\n【错项】只看拥塞窗口会忽略接收方缓存，可能造成接收端溢出；只看接收窗口会忽略网络拥塞，可能加剧丢包；两者取较大值会让两个约束中较紧的一个失效。\n【考点】流量控制与拥塞控制的共同约束。\n【复习定位】TCP 流量与拥塞控制·在发送窗口公式旁标注「rwnd 来自接收方、cwnd 来自网络」。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cs-126-q2",
+      "prompt": "TCP 处于拥塞避免阶段时，每经过一个 RTT，拥塞窗口通常增加多少？",
+      "options": [
+        "翻倍增长",
+        "增加 1 MSS",
+        "增加半个窗口",
+        "保持不变"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】拥塞避免采用线性增长：每经过一个 RTT 把 cwnd 增加 1 个 MSS，等价于每个确认报文段把 cwnd 增加 MSS²/cwnd。\n【错项】翻倍增长是慢开始阶段的指数增长；增加半个窗口是收到三个重复确认后 ssthresh 的取值方式，不是每 RTT 的常规增长；保持不变会使发送速率永远无法恢复。\n【考点】慢开始指数增长与拥塞避免线性增长的区分。\n【复习定位】TCP 流量与拥塞控制·把 cwnd 随 RTT 的变化画成折线，标出指数段与线性段的拐点 ssthresh。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cs-126-q3",
+      "prompt": "关于 TCP 拥塞控制，下列说法正确的有？",
+      "options": [
+        "慢开始阶段 cwnd 按指数规律增长",
+        "收到 3 个重复确认时立即重传丢失的报文段",
+        "超时后 ssthresh 设为当前 cwnd 的一半，cwnd 置为 1",
+        "快恢复阶段把 cwnd 直接置为 1"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】慢开始每 RTT 翻倍；快重传依据三个重复 ACK 判断报文段丢失并立刻重传，不等超时；超时表明网络严重拥塞，ssthresh 降为当前 cwnd 的一半，cwnd 回到 1 重新慢开始。\n【错项】「快恢复阶段把 cwnd 直接置为 1」混淆了超时与快重传：快恢复把 ssthresh 与 cwnd 都设为原 cwnd 的一半，然后直接进入拥塞避免，只有超时才把 cwnd 置 1。\n【考点】超时与三重复 ACK 两种丢包信号触发不同的窗口调整。\n【复习定位】TCP 流量与拥塞控制·列一张「事件→ssthresh→cwnd→阶段」的对照表。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cs-126-a1",
+      "prompt": "某 TCP 连接初始 cwnd=1 MSS，ssthresh=16 MSS，未发生丢包。经过 4 个 RTT 后 cwnd 为多少？",
+      "options": [
+        "16 MSS",
+        "8 MSS",
+        "4 MSS",
+        "12 MSS"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】慢开始每 RTT 翻倍：第 1 个 RTT 后 2，第 2 个 4，第 3 个 8，第 4 个 16。达到 ssthresh=16 后下一 RTT 转入拥塞避免，故第 4 个 RTT 结束时为 16 MSS。\n【错项】8 MSS 只推到第 3 个 RTT；4 MSS 是第 2 个 RTT 的结果；12 MSS 把线性增长与指数增长混用，慢开始阶段不会出现该值。\n【考点】慢开始的倍增规律与 ssthresh 拐点。\n【复习定位】TCP 流量与拥塞控制·从 cwnd=1 起逐 RTT 写 1、2、4、8…直到碰到 ssthresh。",
+      "difficulty": 2,
+      "mode": "计算",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cs-126-a2",
+      "prompt": "某连接在 cwnd=24 MSS 时发生超时，随后未再丢包。超时后经过 4 个 RTT，cwnd 为多少？",
+      "options": [
+        "8 MSS",
+        "12 MSS",
+        "16 MSS",
+        "24 MSS"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】超时后 ssthresh=24/2=12 MSS，cwnd 置 1。之后慢开始：1→2→4→8，第 4 个 RTT 本应翻到 16，但已超过 ssthresh=12，故只增长到 12 并转入拥塞避免。\n【错项】8 MSS 是第 3 个 RTT 的结果，少算一轮；16 MSS 忽略了 ssthresh=12 的上界，直接翻倍；24 MSS 是超时前的窗口，超时后必须大幅回退。\n【考点】超时后的 ssthresh 计算与慢开始在上界处的截断。\n【复习定位】TCP 流量与拥塞控制·画「1、2、4、8、12」的阶梯图，标出 ssthresh 水平线。",
+      "difficulty": 2,
+      "mode": "计算",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cs-126-a3",
+      "prompt": "某时刻发送方 cwnd=3000 字节，接收方通告 rwnd=2000 字节，已发送但未确认的数据为 1500 字节。此时还能发送多少字节？",
+      "options": [
+        "1500 字节",
+        "500 字节",
+        "2000 字节",
+        "0 字节"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】发送窗口 =min(3000,2000)=2000 字节。已占用 1500 字节，剩余可发送 2000−1500=500 字节。\n【错项】1500 字节把已发送未确认当成了可发送量；2000 字节是窗口总大小，未扣除已占用部分；0 字节误以为窗口已满。\n【考点】实际窗口取 cwnd 与 rwnd 的较小者，再减去在途数据。\n【复习定位】TCP 流量与拥塞控制·每算一次可发送量都先写 min(cwnd,rwnd)，再减在途字节。",
+      "difficulty": 2,
+      "mode": "计算",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cs-126-a4",
+      "prompt": "关于 TCP 流量控制与拥塞控制，下列说法正确的有？",
+      "options": [
+        "流量控制由接收方通告的 rwnd 约束",
+        "拥塞控制根据网络负载调整 cwnd",
+        "接收窗口为 0 时发送方启动持续计时器",
+        "拥塞窗口由接收方在确认报文中通告"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】流量控制是端到端的，接收方用 rwnd 告诉发送方自己还能收多少；拥塞控制是全局的，发送方依据丢包与确认情况调整 cwnd；rwnd=0 时发送方启动持续计时器，定期发零窗口探测，避免死锁。\n【错项】「拥塞窗口由接收方在确认报文中通告」混淆了两个窗口：确认报文通告的是接收窗口 rwnd，cwnd 由发送方自己根据网络反馈维护。\n【考点】rwnd 与 cwnd 的来源、作用范围与调整依据。\n【复习定位】TCP 流量与拥塞控制·画一张两栏表，分别写 rwnd 与 cwnd 的维护者、依据、作用。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cs-126-c1",
+      "prompt": "某连接初始 cwnd=1 MSS、ssthresh=16 MSS。当 cwnd 增长到 8 MSS 时发生超时，之后未再丢包。超时后第 3 个 RTT 结束时 cwnd 为多少？",
+      "options": [
+        "4 MSS",
+        "8 MSS",
+        "5 MSS",
+        "6 MSS"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】超时时 cwnd=8，故 ssthresh=8/2=4，cwnd 置 1。慢开始：第 1 个 RTT 后 2，第 2 个后 4，达到 ssthresh；第 3 个 RTT 转入拥塞避免，只加 1，得 5 MSS。\n【错项】4 MSS 是第 2 个 RTT 的结果，少算一轮；8 MSS 是超时前的窗口，超时后不可能保持；6 MSS 把第 3 个 RTT 仍按翻倍再截断计算，得到 6 而非 5。\n【考点】超时后 ssthresh 取半、cwnd 归 1，到达 ssthresh 后切换为线性增长。\n【复习定位】TCP 流量与拥塞控制·对超时点前后分别画慢开始与拥塞避免两段折线。",
+      "difficulty": 3,
+      "mode": "计算",
+      "coversCurrent": true
+    },
+    {
+      "id": "cs-126-c2",
+      "prompt": "某连接 cwnd=12 MSS 时收到 3 个重复确认，触发快重传与快恢复，之后未再丢包。再经过 3 个 RTT，cwnd 为多少？",
+      "options": [
+        "9 MSS",
+        "6 MSS",
+        "12 MSS",
+        "8 MSS"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】快重传后 ssthresh=12/2=6，快恢复把 cwnd 置为 6，随后进入拥塞避免，每 RTT 加 1：6→7→8→9，故 3 个 RTT 后为 9 MSS。\n【错项】6 MSS 是快恢复刚结束时的窗口，未计入后续 3 轮增长；12 MSS 是触发前的窗口，快重传后必须减半；8 MSS 只算了 2 轮增长。\n【考点】快恢复不回退到 1，而是从 ssthresh 开始线性增长。\n【复习定位】TCP 流量与拥塞控制·对比「超时→cwnd=1」与「三重复 ACK→cwnd=ssthresh」两条分支。",
+      "difficulty": 3,
+      "mode": "计算",
+      "coversCurrent": true
+    },
+    {
+      "id": "cs-126-c3",
+      "prompt": "某 TCP 连接带宽为 100 Mb/s，RTT=40 ms，MSS=1000 字节。若要使吞吐量达到 80 Mb/s，发送窗口至少应有多少个 MSS？（忽略首部与确认时延）",
+      "options": [
+        "100 个",
+        "200 个",
+        "400 个",
+        "500 个"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】吞吐量 = 窗口比特数/RTT。设窗口为 W 个 MSS，则 W×8000/0.04=80×10⁶，解得 W=80×10⁶×0.04/8000=400。即窗口至少 400 个 MSS（400000 字节）。\n【错项】100 个只能达到 20 Mb/s；200 个只能达到 40 Mb/s；500 个是链路带宽时延积（100 Mb/s×40 ms=4×10⁶ bit=500 个 MSS），对应 100 Mb/s 满速，超过题设要求。\n【考点】窗口受限吞吐量与带宽时延积的关系。\n【复习定位】TCP 流量与拥塞控制·先算 BDP=带宽×RTT，再按目标速率占带宽的比例取窗口。",
+      "difficulty": 3,
+      "mode": "计算",
+      "coversCurrent": true
+    }
+  ]
+}

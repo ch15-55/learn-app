@@ -1,0 +1,184 @@
+{
+  "nodeId": "cpp-078",
+  "subject": "cpp",
+  "title": "递归与调用栈",
+  "questions": [
+    {
+      "id": "cpp-078-q1",
+      "prompt": "函数定义 int f(int n) { return n * f(n - 1); }，调用 f(3) 时会发生什么？",
+      "options": [
+        "递归没有终止条件，会不断深入调用栈",
+        "递归正常结束并返回 6",
+        "递归正常结束并返回 0",
+        "编译报错，因为缺少基例"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】f 的函数体只有 return n * f(n - 1);，没有任何停止条件；n 每层减 1 却永远不会被判定为终止，调用会一直深入，直到调用栈空间耗尽。递归的两个必要部件是基例和向基例推进，这里两者都缺。\n【错项】「递归正常结束并返回 6」把 f(3) 当成了 3!，但缺少 n<=1 的基例，乘法链没有终点；「递归正常结束并返回 0」没有依据，函数从未返回 0；「编译报错，因为缺少基例」混淆了编译期检查与运行期行为，缺少基例是合法的 C++ 代码，编译器不会报错。\n【考点】基例是递归的出口，没有基例的递归在运行期无法终止。\n【复习定位】递归与调用栈·给 f 补上 if (n <= 1) return 1; 后再调用 f(3)，对比两次运行。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-078-q2",
+      "prompt": "函数定义 int f(int n) { if (n == 0) return 0; return f(n + 1); }，调用 f(3) 的结果是？",
+      "options": [
+        "递归会终止，n 递减到 0 后返回",
+        "递归不会终止，n 始终远离基例 0",
+        "递归会终止，但返回值不确定",
+        "编译失败，缺少 return 语句"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】基例是 n==0，但递归调用写的是 f(n+1)，每层实参从 3 变成 4、5、6……离 0 越来越远，永远碰不到基例，因此递归不会终止。向基例推进要求每层实参单调靠近基例，而不是远离。\n【错项】「递归会终止，n 递减到 0 后返回」把 n+1 看成了 n-1；「递归会终止，但返回值不确定」前提就错，根本到不了返回；「编译失败，缺少 return 语句」不成立，两个分支都有 return。\n【考点】仅有基例不够，递归步必须把问题规模严格缩小并朝向基例。\n【复习定位】递归与调用栈·把 f(n+1) 改成 f(n-1)，画出 n=3 时每层实参的变化。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-078-q3",
+      "prompt": "关于递归调用与调用栈，下列说法正确的有？",
+      "options": [
+        "每次递归调用都会在调用栈上新增一个栈帧",
+        "递归都可以改写成等价的迭代加显式栈",
+        "C++ 标准保证尾递归不增加栈深",
+        "递归函数各层的形参是独立副本，互不影响"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "【正确】每次调用都压入一个新栈帧，保存该层的形参、局部变量和返回地址；因此各层形参是独立副本，互不影响；任何递归都能用「显式栈 + 循环」模拟同样的后进先出过程，这是递归与迭代可以互相转换的原因。\n【错项】「C++ 标准保证尾递归不增加栈深」错在尾调用优化只是编译器可选的实现行为，C++ 标准不作保证，未优化的构建下尾递归同样会增长栈。\n【考点】调用栈是递归的执行模型：栈帧保存每层独立状态，栈深决定空间开销。\n【复习定位】递归与调用栈·手画 f(3) 的调用栈，标出每层形参和返回地址。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-078-a1",
+      "prompt": "程序如下，输出是？\nint cnt = 0;\nint f(int n) { ++cnt; return n < 2 ? n : f(n - 1) + f(n - 2); }\nint main() { std::cout << f(5) << \" \" << cnt; }",
+      "options": [
+        "5 9",
+        "8 15",
+        "5 15",
+        "8 9"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】f(5) 展开为 f(4)+f(3)=5。调用次数满足 C(n)=1+C(n-1)+C(n-2)，C(0)=C(1)=1，依次得 C(2)=3、C(3)=5、C(4)=9、C(5)=15。故输出 5 15。已用 g++ -std=c++17 -Wall -Wextra 编译运行验证。\n【错项】「5 9」把调用次数停在 f(4) 的 9 次；「8 15」把 f(5) 当成 8，误用了从 1 开始的斐波那契数列；「8 9」两项都错。\n【考点】递归的返回值与调用总次数要分别统计，重复子问题使调用次数远大于不同子问题的个数。\n【复习定位】递归与调用栈·在函数入口加计数器，打印 f(1) 到 f(6) 的返回值与调用次数。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-078-a2",
+      "prompt": "已知 int g(int n) { if (n == 0) return 0; return 1 + g(n - 1); }。某次调用 g(k) 的执行过程中，调用栈上同时存在的 g 栈帧最多为 7 个，则 k 是？",
+      "options": [
+        "5",
+        "7",
+        "8",
+        "6"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】g(k) 的调用链是 g(k)→g(k-1)→…→g(0)，共 k+1 层，最深时 k+1 个栈帧同时存在。令 k+1=7，得 k=6。验证：g(6) 依次调用 g(5)…g(0)，栈帧数恰为 7。\n【错项】「5」对应 6 层栈帧，漏掉了 g(0) 这一层；「7」对应 8 层；「8」对应 9 层，三者都把层数直接当成了 k。\n【考点】单链递归的栈深等于递归层数，必须包含最底层的基例调用。\n【复习定位】递归与调用栈·对 g 的每个 n 数一遍同时存在的栈帧，列出 n 与栈深的对应表。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-078-a3",
+      "prompt": "在有序数组 a 上写递归二分：\nint search(int lo, int hi, int target) {\n    if (lo > hi) return -1;\n    int mid = (lo + hi) / 2;\n    if (a[mid] == target) return mid;\n    if (a[mid] < target) return search(??, hi, target);\n    return search(lo, ??, target);\n}\n两处 ?? 依次应填？",
+      "options": [
+        "mid + 1 与 mid - 1",
+        "mid 与 mid",
+        "mid + 1 与 mid",
+        "mid 与 mid - 1"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】a[mid] < target 说明目标只可能在 mid 右侧，左端必须跳过 mid，填 mid+1；a[mid] > target 时目标只可能在左侧，右端必须跳过 mid，填 mid-1。两处都排除已判定不等的 mid，区间长度才严格减小。\n【错项】「mid 与 mid」让区间可能原地不动：hi=lo+1 时 mid=lo，若走 search(mid, hi) 就是 search(lo, hi)，同一调用无限重复；「mid + 1 与 mid」在向左分支保留了已判定不等的 mid，最坏情况下区间不缩小；「mid 与 mid - 1」在向右分支犯同样的错误。\n【考点】递归二分必须保证每层区间严格缩小，否则递归不终止。\n【复习定位】递归与调用栈·用 lo=0、hi=1 的边界手算 mid，检查四种填法是否都能让区间变小。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-078-a4",
+      "prompt": "已知 int f(int n) { if (n <= 1) return 1; return f(n - 1) + f(n - 2); }。关于 f(4)，下列结论正确的有？",
+      "options": [
+        "f(4) 的值为 5",
+        "计算 f(4) 共发生 9 次 f 调用",
+        "f 是尾递归，编译器保证不增加栈深",
+        "f(4) 的调用栈最大深度为 9"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "【正确】f(0)=f(1)=1，故 f(2)=2、f(3)=3、f(4)=5。调用次数 C(0)=C(1)=1，C(2)=3、C(3)=5、C(4)=9，所以计算 f(4) 共调用 9 次。栈深走最长链 f(4)→f(3)→f(2)→f(1)，只有 4 层。\n【错项】「f 是尾递归，编译器保证不增加栈深」错在两处：递归调用后还要相加，不是尾调用；且 C++ 标准不保证尾调用优化；「f(4) 的调用栈最大深度为 9」把调用总次数与同时存在的栈帧数混为一谈。\n【考点】递归的三个独立指标是返回值、调用总次数、栈深，必须分开计算。\n【复习定位】递归与调用栈·给 f(4) 画完整调用树，标出叶子数与最长路径长度。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-078-c1",
+      "prompt": "程序如下，输出是？\nvoid f(int n, int& acc) {\n    if (n == 0) return;\n    acc += n;\n    f(n - 1, acc);\n    acc -= 1;\n}\nint main() { int s = 0; f(4, s); std::cout << s; }",
+      "options": [
+        "10",
+        "6",
+        "4",
+        "0"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】下行阶段 acc 依次累加 4、3、2、1：4→7→9→10，到达 n==0 返回；随后每层返回前执行一次 acc -= 1，共 4 次，10−4=6。故输出 6。已用 g++ -std=c++17 -Wall -Wextra 编译运行验证。\n【错项】「10」只算了下行累加，漏掉回溯阶段的四次自减；「4」只看到四次自减，漏掉累加；「0」误以为 acc 在递归返回时被重置，而引用参数始终绑定同一个 s。\n【考点】递归分下行与回溯两阶段，引用参数让两阶段的修改都落在同一个对象上。\n【复习定位】递归与调用栈·在递归调用前后各加一条打印，观察 acc 先增后减的完整轨迹。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-078-c2",
+      "prompt": "程序如下，输出是？\nint f(int n) {\n    static int s = 0;\n    if (n <= 0) return s;\n    s += n;\n    int r = f(n - 1);\n    return r + s;\n}\nint main() { std::cout << f(3); }",
+      "options": [
+        "20",
+        "18",
+        "24",
+        "12"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】s 是静态局部变量，整个程序只有一份，跨递归层共享。f(3)：s=3，调用 f(2)；s=5，调用 f(1)；s=6，调用 f(0) 返回 6。回溯时每层用本层返回值加当前的 s：f(1)=6+6=12，f(2)=12+6=18，f(3)=18+6=24。故输出 24。已编译运行验证；返回值先存入 r 再相加，避免求值顺序不确定。\n【错项】「20」是把每层的 s 在递归调用之前就读出来相加的结果（f(1)=12、f(2)=17、f(3)=20），误以为 s 取的是调用前的值；「18」停在 f(2) 的返回值；「12」停在 f(1) 的返回值。\n【考点】静态局部对象的生存期贯穿整个程序，递归各层看到的是同一个 s。\n【复习定位】递归与调用栈·把 static 去掉改成每层局部变量，对比输出如何变化。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-078-c3",
+      "prompt": "程序如下，输出是？\nvoid f(std::string s, int i) {\n    if (i == (int)s.size()) { std::cout << s << \" \"; return; }\n    for (int j = i; j < (int)s.size(); ++j) {\n        std::swap(s[i], s[j]);\n        f(s, i + 1);\n        std::swap(s[i], s[j]);\n    }\n}\nint main() { f(\"abc\", 0); }",
+      "options": [
+        "abc acb bac bca cab cba",
+        "abc bac cba acb bca cab",
+        "abc acb abc bca cba cab",
+        "abc acb bac bca cba cab"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】f 在位置 i 依次把 s[i] 与 s[j]（j≥i）交换，递归处理 i+1，返回后再换回来，属于典型的回溯。i=0 时依次以 a、b、c 开头；以 a 开头时后两位有 bc、cb 两种；以 b 开头得 bac、bca；以 c 开头得 cba、cab。完整输出为 abc acb bac bca cba cab。已用 g++ -std=c++17 编译运行验证。\n【错项】「abc acb bac bca cab cba」把最后两个排列的顺序写反，cab 应在 cba 之后；「abc bac cba acb bca cab」的枚举次序与交换回溯的实际顺序不符；「abc acb abc bca cba cab」出现重复的 abc，漏掉了合法排列。\n【考点】回溯法先做选择、再递归、最后撤销选择，输出顺序由交换与递归的嵌套顺序决定。\n【复习定位】递归与调用栈·对 abc 手画三层决策树，在每个叶节点写出当前字符串。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    }
+  ]
+}

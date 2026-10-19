@@ -1,0 +1,185 @@
+{
+  "nodeId": "cpp-079",
+  "subject": "cpp",
+  "title": "STL 容器与算法",
+  "questions": [
+    {
+      "id": "cpp-079-q1",
+      "prompt": "在一个含 100 万个元素的 std::vector<int> v 中读取 v[999999]，其时间复杂度是？",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】vector 的元素在内存中连续存放，v[i] 的地址由首地址加 i×sizeof(int) 直接算出，不需要从头遍历，因此是常数时间 O(1)。\n【错项】「O(log n)」是二分查找或平衡树查找的复杂度，vector 的下标访问不做二分；「O(n)」把下标访问与线性查找混为一谈，只有链表才需要从头逐个前进；「O(n²)」是双重循环的复杂度，与单次随机访问无关。\n【考点】vector 的连续存储带来 O(1) 随机访问，这是它与 list 的关键差别。\n【复习定位】STL 容器与算法·对 vector 与 list 各写一次下标访问，比较两者是否支持随机访问迭代器。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-079-q2",
+      "prompt": "读入 10⁵ 个英文单词，需要统计每个单词出现的次数并按字典序输出，最合适的容器是？",
+      "options": [
+        "std::vector<std::string>",
+        "std::map<std::string, int>",
+        "std::set<std::string>",
+        "std::stack<std::string>"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】需要同时保存「单词→次数」的映射，并按字典序输出。map<string,int> 的键有序，查找与插入 O(log n)，遍历一遍即得字典序，最贴合需求。\n【错项】「std::vector<std::string>」只存单词，统计次数还要额外线性查找，整体退化为 O(n²)；「std::set<std::string>」只能去重、不能计数；「std::stack<std::string>」只提供后进先出的存取，无法按键查询。\n【考点】按「是否需要键值映射」和「是否需要有序输出」两个条件选容器。\n【复习定位】STL 容器与算法·用 map 写一遍词频统计，再把 map 换成 unordered_map 比较输出顺序。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-079-q3",
+      "prompt": "关于 STL 容器迭代器的失效规则，下列说法正确的有？",
+      "options": [
+        "vector 的 push_back 可能使指向元素的指针和迭代器失效",
+        "map 插入新元素不会使已有元素的迭代器失效",
+        "erase(it) 之后可以继续使用 it 自增",
+        "vector 循环中 erase 当前元素后，应立即用返回值更新迭代器"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "【正确】vector 的 push_back 在容量不足时重新分配并搬移元素，所有指向旧存储的指针、引用和迭代器都失效；map 是节点式容器，插入只挂接新节点，已有节点的迭代器保持有效；erase 返回被删元素之后的位置，循环中应写 it = v.erase(it)，不能对已失效的 it 再自增。\n【错项】「erase(it) 之后可以继续使用 it 自增」错在 it 所指元素已被删除，it 随即失效，自增属于未定义行为。\n【考点】不同容器的迭代器失效规则由存储方式决定：连续存储整体搬移，节点式容器只删当个节点。\n【复习定位】STL 容器与算法·整理一张表，列出 vector 的 push_back/erase 与 map 的 insert/erase 各自的失效范围。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-079-a1",
+      "prompt": "程序如下，输出是？\nstd::map<std::string, int> m;\nfor (const char* w : {\"b\", \"a\", \"b\", \"c\", \"a\", \"b\"}) ++m[w];\nfor (const auto& p : m) std::cout << p.first << p.second;",
+      "options": [
+        "b3a2c1",
+        "a3b2c1",
+        "a2b3c1",
+        "c1a2b3"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】依次读入 b、a、b、c、a、b：b 出现 3 次、a 出现 2 次、c 出现 1 次。map 按字符串字典序遍历，键顺序为 a、b、c，输出 a2b3c1。已用 g++ -std=c++17 -Wall -Wextra 编译运行验证。\n【错项】「b3a2c1」按首次出现顺序输出，而 map 不保留插入顺序；「a3b2c1」把 a 与 b 的次数对调；「c1a2b3」按次数升序输出，map 的遍历顺序只由键决定。\n【考点】map 的遍历顺序是键的有序顺序，与插入顺序、值的大小都无关。\n【复习定位】STL 容器与算法·把同一组数据分别放进 map 与 unordered_map，对比遍历输出。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-079-a2",
+      "prompt": "程序如下，输出是？\nstd::vector<int> v{21, 13, 32, 45};\nstd::sort(v.begin(), v.end(), [](int a, int b) { return a % 10 < b % 10; });\nfor (int x : v) std::cout << x << \" \";",
+      "options": [
+        "13 21 32 45",
+        "45 32 21 13",
+        "21 13 32 45",
+        "21 32 13 45"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】比较器按个位数升序排序：21 的个位是 1、13 是 3、32 是 2、45 是 5，个位顺序为 1<2<3<5，对应 21、32、13、45，输出 21 32 13 45。四个个位数互不相同，不存在相等元素的顺序问题，结果确定。已编译运行验证。\n【错项】「13 21 32 45」按数值大小排序，忽略了比较器；「45 32 21 13」按数值降序，方向与比较器不符；「21 13 32 45」只是原顺序做了局部调整，没有真正按个位排序。\n【考点】sort 的第三个参数决定「小于」的含义，排序结果完全由比较器定义。\n【复习定位】STL 容器与算法·把比较器改成按十位排序，先手算顺序再运行核对。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-079-a3",
+      "prompt": "要把 vector<int> v 中所有偶数删除，下列做法正确的是？",
+      "options": [
+        "v.erase(std::remove_if(...), v.end())",
+        "循环中 erase(it) 后继续 ++it",
+        "遍历时把偶数 push_back 到末尾",
+        "先转成 set 去重再拷回 vector"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】erase-remove 惯用法先用 remove_if 把保留的元素前移并返回新的逻辑结尾，再一次性 erase 尾部区间，整体 O(n)，且不会在遍历中让迭代器失效。\n【错项】「循环中 erase(it) 后继续 ++it」会让 it 跳过被搬移上来的下一个元素，且 erase 后原 it 已失效；「遍历时把偶数 push_back 到末尾」会边扩容边追加，既改变遍历范围又没有删除元素；「先转成 set 去重再拷回 vector」去掉的是重复值而不是偶数，语义完全不对。\n【考点】批量删除用 erase-remove，单元素删除才用 erase 的返回值更新迭代器。\n【复习定位】STL 容器与算法·手写一遍 remove_if 的前移过程，标出返回的新结尾。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-079-a4",
+      "prompt": "关于常用 STL 容器的操作代价，下列说法正确的有？",
+      "options": [
+        "map 的查找是 O(log n)",
+        "unordered_map 的平均查找是 O(1)",
+        "list 支持 O(1) 随机下标访问",
+        "vector 的 push_back 单次最坏 O(n)、均摊 O(1)"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "【正确】map 通常实现为红黑树，查找 O(log n)；unordered_map 是哈希表，平均 O(1)；vector 扩容时把元素搬到新存储，单次 push_back 最坏 O(n)，但 n 次追加的总代价是 O(n)，均摊到每次为 O(1)。\n【错项】「list 支持 O(1) 随机下标访问」错在 list 是双向链表，访问第 i 个元素必须从头走 i 步，为 O(n)。\n【考点】顺序容器与关联容器的复杂度差异，以及「最坏单次」与「均摊」的区别。\n【复习定位】STL 容器与算法·为 vector、list、map、unordered_map 各列一张查找/插入/随机访问复杂度表。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-079-c1",
+      "prompt": "程序如下，输出是？\nstd::vector<int> v{1, 3, 3, 5, 7};\nauto a = std::lower_bound(v.begin(), v.end(), 3);\nauto b = std::upper_bound(v.begin(), v.end(), 3);\nstd::cout << (a - v.begin()) << \" \" << (b - v.begin()) << \" \" << (b - a);",
+      "options": [
+        "1 2 2",
+        "0 2 3",
+        "1 3 2",
+        "1 3 3"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】v={1,3,3,5,7} 已有序。lower_bound 返回第一个不小于 3 的位置，即下标 1；upper_bound 返回第一个大于 3 的位置，即下标 3；两者相减 3−1=2，恰为 3 的个数。输出 1 3 2。已编译运行验证。\n【错项】「1 2 2」把 upper_bound 也算成了第一个 3 的位置，忽略它要跳过全部等于 3 的元素；「0 2 3」把 lower_bound 当成 begin，且区间长度算错；「1 3 3」把两个迭代器之差误算成下标之和。\n【考点】lower_bound 与 upper_bound 的边界定义，二者之差等于目标值出现次数。\n【复习定位】STL 容器与算法·在含重复元素的有序 vector 上分别打印两个迭代器的下标，验证差值等于出现次数。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-079-c2",
+      "prompt": "程序如下，输出是？\nstd::vector<std::pair<std::string, int>> v{{\"a\", 2}, {\"b\", 1}, {\"c\", 2}, {\"d\", 1}};\nstd::stable_sort(v.begin(), v.end(), [](const auto& x, const auto& y) { return x.second > y.second; });\nfor (const auto& p : v) std::cout << p.first;",
+      "options": [
+        "acdb",
+        "acbd",
+        "cabd",
+        "abcd"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】stable_sort 按次数降序排列，次数相同的元素保持原有相对次序：a(2) 与 c(2) 保持 a 在 c 前，b(1) 与 d(1) 保持 b 在 d 前，结果为 a、c、b、d，输出 acbd。已编译运行验证。\n【错项】「acdb」把次数相同的 b、d 顺序颠倒，那是非稳定排序可能给出的结果；「cabd」把两组相同键的整体次序也颠倒；「abcd」完全没有按次数排序。\n【考点】stable_sort 保证相等元素的相对顺序不变，sort 不作此保证。\n【复习定位】STL 容器与算法·把 stable_sort 换成 sort 运行同一组数据，观察相同键的元素次序是否改变。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-079-c3",
+      "prompt": "程序如下，输出是？\nstd::map<std::string, int> cnt;\nfor (const char* s : {\"bb\", \"a\", \"bb\", \"c\", \"a\", \"bb\"}) ++cnt[s];\nstd::vector<std::pair<std::string, int>> v(cnt.begin(), cnt.end());\nstd::sort(v.begin(), v.end(), [](const auto& x, const auto& y) {\n    if (x.second != y.second) return x.second > y.second;\n    return x.first < y.first;\n});\nfor (const auto& p : v) std::cout << p.first << p.second;",
+      "options": [
+        "a2bb3c1",
+        "bb3c1a2",
+        "a2c1bb3",
+        "bb3a2c1"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】先统计词频：bb 出现 3 次、a 出现 2 次、c 出现 1 次。把 map 中的键值对拷入 vector 后按「次数降序、次数相同按键升序」排序，得到 bb3、a2、c1，输出 bb3a2c1。已编译运行验证。\n【错项】「a2bb3c1」只按键的字典序排列，没有按次数排序；「bb3c1a2」按次数升序排列，方向相反；「a2c1bb3」既按次数升序，又把相同次数的次序处理错。\n【考点】多关键字排序要在比较器中先比较主键，相等时再比较次键，才能得到全序。\n【复习定位】STL 容器与算法·把比较器的两个条件交换顺序，观察输出如何变化。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "nodeId": "cpp-077",
+  "subject": "cpp",
+  "title": "内存与生命周期",
+  "questions": [
+    {
+      "id": "cpp-077-q1",
+      "prompt": "函数 f 内部定义 int x = 1; 并把 &x 保存到函数外。f 返回后，通过保存的地址访问该 int 对象，下列判断正确的是？",
+      "options": [
+        "对象已随作用域结束而销毁，解引用属于未定义行为",
+        "对象仍在栈上，可以正常读出 1",
+        "对象被自动搬到堆上，仍然有效",
+        "对象被清零，读出的是 0"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】局部自动变量 x 的生存期从定义处开始，到所在块（这里是函数体）结束时终止。f 返回时栈帧被回收，x 的对象生存期已经结束，保存下来的地址成为悬空指针；此后通过它读取或写入都不再指向任何对象，属于未定义行为，不能假定读出 1 或 0。\n【错项】「对象仍在栈上，可以正常读出 1」混淆了「内存字节可能还没被覆盖」与「对象仍然存在」，生存期结束后不能再按 int 对象访问；「对象被自动搬到堆上，仍然有效」不成立，自动存储期对象不会因函数返回而迁移；「对象被清零，读出的是 0」把未定义行为误当成有确定结果，标准不保证任何值。\n【考点】对象生存期与作用域的区别：作用域是名字可见的范围，生存期是对象实际存在的时间。\n【复习定位】内存与生命周期·画出函数调用前后的栈帧布局，标出局部对象生存期结束的位置。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-077-q2",
+      "prompt": "执行 int* p = new int[3]; 并完成使用后，正确的释放语句是？",
+      "options": [
+        "delete p;",
+        "delete[] p;",
+        "free(p);",
+        "不需要释放，程序结束自动回收"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】new int[3] 分配的是数组对象，必须用 delete[] 释放。delete[] 知道这是一块数组存储，会按分配时的元素个数完成析构并归还整块内存，与 new[] 严格配对。\n【错项】「delete p;」用于单个对象，与 new[] 不配对，对数组使用单个 delete 属于未定义行为；「free(p);」混用了 C 的 malloc/free 与 C++ 的 new/delete，两套机制不能交叉使用；「不需要释放，程序结束自动回收」依赖进程退出，长期运行的程序会持续泄漏，不是正确的释放方式。\n【考点】new/new[] 与 delete/delete[] 必须成对匹配，分配形式决定释放形式。\n【复习定位】内存与生命周期·把 new[] 与 delete[]、new 与 delete 两组配对写在同一张表里对照。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-077-q3",
+      "prompt": "关于下面这段代码的对象生存期与资源管理，正确的有？\nvoid g() {\n    std::vector<int> v(3, 7);\n    int* p = new int(5);\n    if (v[0] == 7) return;\n    delete p;\n}",
+      "options": [
+        "提前 return 会跳过 delete p，p 指向的 int 泄漏",
+        "v 占用的元素存储由 vector 的析构函数负责释放",
+        "p 指向的对象在函数返回时随栈帧一起销毁",
+        "改用 unique_ptr 后提前 return 也会释放该 int"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "【正确】p 由 new 分配，唯一的释放语句 delete p 位于 if 之后；v[0]==7 成立时提前 return，delete p 被跳过，堆上的 int 泄漏。v 是自动对象，其析构函数负责释放元素存储，不需要手写 delete。unique_ptr 的析构函数在作用域退出时执行，提前 return 和异常展开都会触发，因此同样覆盖这条提前返回路径。\n【错项】「p 指向的对象在函数返回时随栈帧一起销毁」错在 p 本身是栈上的指针，随栈帧销毁的是指针变量，不是它指向的堆对象；堆对象只由 delete 或智能指针释放。\n【考点】RAII 的核心是把释放动作绑定到对象析构，让所有离开作用域的路径都自动清理。\n【复习定位】内存与生命周期·把裸 new 的示例改写成 unique_ptr，并在中途插入 return 验证释放仍发生。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-077-a1",
+      "prompt": "程序如下，输出是？\nstruct T { T() { std::cout << \"+\"; } ~T() { std::cout << \"-\"; } };\nint main() {\n    T a;\n    { T b; }\n    std::cout << \"x\";\n}",
+      "options": [
+        "++x--",
+        "+-+x-",
+        "++-x-",
+        "++-x"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】T a; 先构造 a 输出 +；进入内层块构造 b 再输出 +，此时已输出 ++；离开内层块时 b 析构输出 -，得到 ++-；随后输出 x；main 结束时 a 析构再输出 -。完整输出 ++-x-。已用 g++ -std=c++17 -Wall -Wextra 编译运行，实际输出即为 ++-x-。\n【错项】「++x--」把析构提前到输出 x 之前，忽略了 b 的作用域只覆盖内层块；「+-+x-」把构造与析构交替排列，误以为 a 先析构；「++-x」漏掉了 main 结束时 a 的析构。\n【考点】自动对象的析构发生在离开其作用域的时刻，内层块先于外层函数体结束。\n【复习定位】内存与生命周期·给构造函数和析构函数各加一条打印，逐行标注每条打印对应的作用域边界。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-077-a2",
+      "prompt": "程序如下，输出是？\nint* make() { int* p = new int[3]{1, 2, 3}; return p; }\nint main() {\n    int* p = make();\n    std::cout << p[0] + p[1] + p[2];\n    delete[] p;\n}",
+      "options": [
+        "输出 3",
+        "输出 1",
+        "编译错误",
+        "输出 6"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】make 内的 p 是局部指针，函数返回时指针变量本身销毁，但它指向的 int[3] 是堆对象，生存期不随函数结束而结束。main 拿到首地址后计算 p[0]+p[1]+p[2]=1+2+3=6，最后 delete[] 才结束数组生存期。已编译运行，实际输出 6。\n【错项】「输出 3」只取了 p[0]；「输出 1」把三个元素当成了一个；「编译错误」不成立，返回指向堆数组的指针合法，堆对象在函数返回后仍然有效。\n【考点】存储期由分配方式决定：自动存储期随作用域结束，动态存储期由 delete 结束。\n【复习定位】内存与生命周期·对比「返回局部数组的地址」与「返回 new[] 的首地址」，说明前者悬空、后者有效。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-077-a3",
+      "prompt": "某函数用 FILE* fp = std::fopen(path, \"r\"); 打开文件，中间有多处校验失败会提前 return，只在函数末尾 fclose。为消除提前返回造成的资源泄漏，最符合 RAII 的改法是？",
+      "options": [
+        "用局部 RAII 对象持有文件，离开作用域自动关闭",
+        "在每个 return 前补写 fclose 调用",
+        "把 FILE* 提升为全局变量统一关闭",
+        "在函数开头先调用 fclose 关闭"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】RAII 把资源生命周期绑定到局部对象的生命周期：用 ifstream 或带自定义删除器的 unique_ptr<FILE> 持有资源，任何 return、异常或正常退出都会触发析构，关闭动作只写一次，也不会被将来新增的分支绕过。\n【错项】「在每个 return 前补写 fclose 调用」依赖人工枚举所有出口，新增分支就会重新泄漏，正是当前缺陷的来源；「把 FILE* 提升为全局变量统一关闭」延长了资源寿命并引入共享状态，并未保证及时释放；「在函数开头先调用 fclose 关闭」在资源尚未打开时关闭，逻辑顺序错误。\n【考点】RAII 用析构函数的确定性执行替代分散的手工清理。\n【复习定位】内存与生命周期·把 fopen/fclose 的写法改成 ifstream，比较两条路径下的关闭时机。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-077-a4",
+      "prompt": "程序如下，关于其输出的判断正确的有？\nstruct S { S() { std::cout << \"N\"; } ~S() { std::cout << \"D\"; } };\nint main() {\n    S a;\n    S* p = new S;\n    { S b; }\n    delete p;\n}",
+      "options": [
+        "程序共输出 3 个 N 和 3 个 D",
+        "内层块结束时输出第一个 D",
+        "delete p 之前 p 指向的对象已经析构",
+        "a 比 p 指向的对象更早析构"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "【正确】依次构造 a、p 指向的对象、b，共输出 3 个 N；离开内层块时 b 析构，输出第一个 D；delete p 时输出第二个 D；main 结束时 a 析构，输出第三个 D。完整输出 NNNDDD。已编译运行验证。\n【错项】「delete p 之前 p 指向的对象已经析构」错在堆对象只在 delete 时析构，内层块结束只影响 b；「a 比 p 指向的对象更早析构」恰好相反，a 在 main 结束时最后析构。\n【考点】析构时机由存储期与作用域共同决定，堆对象由 delete 触发。\n【复习定位】内存与生命周期·在同一张时间轴上标出三条构造/析构事件，核对顺序。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-077-c1",
+      "prompt": "程序如下，输出是？\nstruct M { char c; M(char x) : c(x) { std::cout << c; } ~M() { std::cout << c; } };\nstruct O {\n    M a, b;\n    O() : b('B'), a('A') { std::cout << \"O\"; }\n    ~O() { std::cout << \"o\"; }\n};\nint main() { O o; }",
+      "options": [
+        "BAOoAB",
+        "ABOoBA",
+        "ABOoAB",
+        "ABoOBA"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】成员按声明顺序构造，与初始化列表的书写顺序无关：先 a 输出 A，再 b 输出 B，然后执行 O 的构造函数体输出 O，得到 ABO。析构顺序与构造相反：先执行 ~O 的函数体输出 o，再销毁 b 输出 B，最后销毁 a 输出 A，得到 oBA。合起来是 ABOoBA。已用 g++ 编译运行，实际输出 ABOoBA；编译器会给出 -Wreorder 警告，但初始化顺序仍由声明顺序决定。\n【错项】「BAOoAB」按初始化列表的书写顺序构造，把 b 当成了先构造；「ABOoAB」只把构造顺序改对，析构仍按声明顺序；「ABoOBA」把 ~O 排到了成员析构之后，而析构函数体先于成员销毁执行。\n【考点】构造顺序等于声明顺序，析构顺序是构造的逆序，析构函数体先于成员销毁执行。\n【复习定位】内存与生命周期·写一个含两个成员的结构体，故意让初始化列表逆序，观察打印顺序与编译警告。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-077-c2",
+      "prompt": "程序如下，输出是？\nstruct S { S() { std::cout << \"C\"; } ~S() { std::cout << \"D\"; } };\nS& get() { static S s; return s; }\nint main() {\n    std::cout << \"A\";\n    get();\n    std::cout << \"B\";\n    get();\n    std::cout << \"E\";\n}",
+      "options": [
+        "ACBDE",
+        "CABED",
+        "ACBED",
+        "ABCDE"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】main 先输出 A；第一次调用 get 时 static S s 首次经过定义，构造并输出 C；返回后输出 B；第二次调用 get 时静态对象已构造，不再输出 C；输出 E 后 main 结束。静态局部对象在程序退出时析构，输出 D，且晚于 E。故完整输出 ACBED。已编译运行验证。\n【错项】「ACBDE」把静态对象的析构提前到 E 之前；「CABED」把静态对象的构造提前到 main 的第一条输出之前，忽略了首次经过定义才初始化；「ABCDE」漏掉了静态对象的构造输出 C，并把析构排错位置。\n【考点】静态局部对象首次经过定义时初始化一次，生存期延续到程序结束，析构发生在 main 返回之后。\n【复习定位】内存与生命周期·在函数内放一个带打印的 static 对象，连续调用两次，观察构造只发生一次。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-077-c3",
+      "prompt": "程序如下，输出是？\nstruct G { char c; G(char x) : c(x) { std::cout << c; } ~G() { std::cout << '-' << c; } };\nvoid f() { G a('A'); throw 1; }\nint main() {\n    try { G b('B'); f(); }\n    catch (int) { std::cout << \"C\"; }\n}",
+      "options": [
+        "BA-AC-B",
+        "BAA-BC",
+        "BA-ABC",
+        "BA-A-BC"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】main 中先构造 b 输出 B，进入 f 后构造 a 输出 A；throw 1 触发栈展开，先销毁 f 的局部对象 a 输出 -A，再销毁 try 块内的 b 输出 -B，然后进入 catch 输出 C。完整输出 BA-A-BC。已编译运行验证。\n【错项】「BA-AC-B」以为 b 要等 catch 执行完才销毁，实际上 b 在离开 try 块时已随栈展开销毁；「BAA-BC」漏掉了 a 的析构；「BA-ABC」把 catch 的输出排到了 b 的析构之前，顺序颠倒。\n【考点】异常抛出后栈展开按作用域逆序销毁已构造的自动对象，这是 RAII 在异常路径上仍然生效的原因。\n【复习定位】内存与生命周期·在 try 块和被调函数里各放一个带打印的局部对象，抛出异常后核对析构顺序。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "nodeId": "cpp-073",
+  "subject": "cpp",
+  "title": "字符串基础",
+  "questions": [
+    {
+      "id": "cpp-073-q1",
+      "prompt": "执行 std::string s = \"abc\"; 后，s.size() 的值是？",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "97"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】std::string 的 size() 返回字符串中字符的个数，\"abc\" 含 a、b、c 三个字符，故为 3。用 g++ -std=c++17 编译运行，输出 3。\n【错项】「2」把长度当成了最大下标，最大下标确实是 2，但长度比它大 1；「4」把结尾的空字符也算进了长度，std::string 的长度不含结尾的空字符；「97」是首字符 'a' 的 ASCII 编码，size() 返回的是个数而不是字符编码。\n【考点】size() 的语义是元素个数，与最大合法下标相差 1。\n【复习定位】字符串基础·对空串、单字符、\"abc\" 各调用一次 size()，核对长度与最大下标的关系。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-073-q2",
+      "prompt": "程序读入一行 hello world（两个单词之间一个空格）后，s 的内容是？\nstd::string s;\nstd::cin >> s;",
+      "options": [
+        "hello world，含空格",
+        "hello，遇到空格停止",
+        "world，跳过首个单词",
+        "空串，输入被丢弃"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】operator>> 对 std::string 的读取以空白字符（空格、制表符、换行）为分隔，读到空格就结束，因此 s 只得到 hello。用 std::istringstream 复现同一输入，输出为 hello，长度为 5。\n【错项】「hello world，含空格」把 >> 当成了整行读取，能保留空格的是 getline；「world，跳过首个单词」误解了读取起点，>> 从缓冲区当前位置开始读，不会跳过第一个单词；「空串，输入被丢弃」不成立，hello 已经成功读入。\n【考点】>> 按空白分词，getline 按换行取整行，两者的终止条件不同。\n【复习定位】字符串基础·用同一行输入分别测试 cin >> s 与 getline(cin, s)，对比得到的字符串长度。",
+      "difficulty": 1,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-073-q3",
+      "prompt": "关于 std::string 的长度、查找与输入，下列说法正确的有？",
+      "options": [
+        "size() 返回字符个数，不是首字符编码",
+        "getline 能读入含空格的整行",
+        "find 找不到时返回 npos",
+        "length() 与 size() 返回值不同"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】size() 统计的是元素个数，与字符的编码值无关；getline 一直读到换行符为止，空格会被保留在结果里；find 在未命中时返回 std::string::npos，这是一个表示「未找到」的特殊值，不能当作普通下标使用。\n【错项】「length() 与 size() 返回值不同」错在 length() 与 size() 是同义的成员函数，对同一字符串返回完全相同的值。\n【考点】长度接口的语义、整行读取的边界、查找失败的特殊返回值，是字符串处理的三个基本约定。\n【复习定位】字符串基础·对同一字符串分别调用 size() 与 length()，再对不存在的子串调用 find 并打印返回值。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-073-a1",
+      "prompt": "程序如下，输出是？\nstd::string s = \"level\";\nint c = 0;\nfor (std::size_t i = 0; i < s.size() / 2; ++i)\n    if (s[i] == s[s.size() - 1 - i]) ++c;\nstd::cout << c;",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "5"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】s.size()=5，循环上界为 5/2=2，i 只取 0 和 1。i=0 比较 s[0]='l' 与 s[4]='l'，相等，c=1；i=1 比较 s[1]='e' 与 s[3]='e'，相等，c=2。用 g++ -std=c++17 编译运行，输出 2。\n【错项】「1」只统计了首尾一对待匹配字符；「3」把中间的 'v' 也算成一对，但 i<2 使 i 取不到 2；「5」把字符串长度当成了计数结果。\n【考点】回文比较只需遍历前半段，中间字符与自己对称，不参与计数。\n【复习定位】字符串基础·把 \"level\" 换成 \"abca\" 重跑，观察计数降为 1 的位置。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-073-a2",
+      "prompt": "已知 std::string s = \"abcdef\";，若 s.substr(pos, 2) 的结果是 \"cd\"，则 pos 的值是？",
+      "options": [
+        "4",
+        "3",
+        "1",
+        "2"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】substr(pos, 2) 从下标 pos 开始取 2 个字符。\"abcdef\" 中 'c' 的下标是 2，从 2 开始取 2 个字符正是 \"cd\"。用 g++ -std=c++17 编译运行，s.substr(2, 2) 输出 cd。\n【错项】「4」从下标 4 取到的是 \"ef\"；「3」从下标 3 取到的是 \"de\"；「1」从下标 1 取到的是 \"bc\"，三者都不是 \"cd\"。\n【考点】substr 的第一个参数是起始下标而不是序号，第二个参数是长度而不是结束下标。\n【复习定位】字符串基础·对 \"abcdef\" 依次取 substr(0,3)、substr(3,3)、substr(2)，核对起点与长度的含义。",
+      "difficulty": 2,
+      "mode": "计算",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-073-a3",
+      "prompt": "程序输入为一行 42 hello（42 与 hello 之间一个空格，行末换行），rest 的内容是？\nint n;\nstd::string rest;\nstd::cin >> n;\nstd::getline(std::cin, rest);",
+      "options": [
+        "一个空格后接 hello，长度为 6",
+        "hello，不含前导空格",
+        "空串，整行已被读完",
+        "42 hello，包含全部输入"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】cin >> n 读走 42 后停在空格之前，空格与 hello 仍留在缓冲区；getline 从当前位置一直读到换行符，因此把「空格 + hello」整体读入 rest，长度为 6。用 std::istringstream 复现该输入，rest 打印为 [ hello]，长度为 6。\n【错项】「hello，不含前导空格」误以为 >> 会顺带吃掉后面的空格，实际上它停在第一个空白处不消费；「空串，整行已被读完」只在输入为 42 后立即换行时成立，与给出的输入不符；「42 hello，包含全部输入」误以为 getline 会重新读取已经被 >> 取走的 42。\n【考点】格式化输入与整行输入混用时，缓冲区中残留的分隔符会被 getline 读到。\n【复习定位】字符串基础·在 getline 之前加一句 cin.ignore()，对比 rest 是否还带前导空格。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-073-a4",
+      "prompt": "程序如下，关于其结果的判断正确的有？\nstd::string s = \"abc\";\ns += \"de\";\nstd::cout << s.size() << \" \" << s[1];",
+      "options": [
+        "输出 5 b，size 随追加增长",
+        "length() 与 size() 结果相同",
+        "find 找不到时返回 npos",
+        "s[1] 返回的是字符编码值"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】+= 把 \"de\" 追加到末尾，长度由 3 变为 5；s[1] 是第二个字符 'b'。length() 与 size() 同义，返回值一致。find 在未命中时返回 npos，这是标准约定的失败标志。用 g++ -std=c++17 编译运行，输出 5 b。\n【错项】「s[1] 返回的是字符编码值」错在 operator[] 返回的是 char 类型的字符本身，参与算术运算时才会发生整型提升，直接输出得到的是字符 b 而不是 98。\n【考点】字符串可动态增长，下标访问返回字符引用，查找失败有专门返回值。\n【复习定位】字符串基础·把 s[1] 分别用 char 与 int 两种方式输出，对比 b 与 98 的差别。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-073-c1",
+      "prompt": "程序如下，输出是？\nstd::string s = \"A man, a plan, a canal: Panama\";\nstd::string t;\nfor (char ch : s)\n    if (std::isalpha((unsigned char)ch))\n        t += (char)std::tolower((unsigned char)ch);\nstd::string u(t.rbegin(), t.rend());\nstd::cout << t.size() << \" \" << (t == u);",
+      "options": [
+        "21 1",
+        "21 0",
+        "19 1",
+        "20 1"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】第一遍只保留字母并统一转小写，得到 amanaplanacanalpanama，共 21 个字符；第二遍用反向迭代器构造逆序串 u，再与原串比较，二者相同，比较结果为 1。用 g++ -std=c++17 编译运行，输出 21 1。\n【错项】「21 0」字符数算对但误判回文，忽略了大写 A、P 已被 tolower 统一；「19 1」漏数了首字母 A 与末尾的 a；「20 1」少算一个字母，把 21 个字母数成了 20 个。\n【考点】回文判定要先做规范化（过滤非字母、统一大小写），再比较原串与逆序串。\n【复习定位】字符串基础·把过滤条件由 isalpha 改为 isalnum 重跑，观察长度与判定结果的变化。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-073-c2",
+      "prompt": "程序如下，输出是？\nstd::string s = \"abababa\";\nint c = 0;\nstd::size_t p = s.find(\"aba\");\nwhile (p != std::string::npos) {\n    ++c;\n    p = s.find(\"aba\", p + 1);\n}",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】find 从下标 0 开始，首次命中位置 0；之后每次从 p+1 继续找，因此允许匹配区间重叠。命中位置依次为 0、2、4：s[0..2]=aba、s[2..4]=aba、s[4..6]=aba，共 3 次。用 g++ -std=c++17 编译运行，输出 3。\n【错项】「2」是按不重叠方式跳 3 个字符继续找的结果，漏掉了重叠的第三次；「4」把 7 个字符中所有可能的起点都当成了命中；「1」只统计了首次出现。\n【考点】find 的第二个参数是下一轮搜索的起点，取 p+1 表示允许重叠，取 p+3 表示不允许重叠。\n【复习定位】字符串基础·把 p+1 改为 p+3 重跑，对比重叠计数 3 与不重叠计数 2。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-073-c3",
+      "prompt": "程序如下，输出是？\nstd::string a = \"10\", b = \"9\";\nstd::cout << (a < b) << \" \" << (std::stoi(a) < std::stoi(b));",
+      "options": [
+        "0 1",
+        "1 0",
+        "1 1",
+        "0 0"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】字符串比较按字典序逐字符进行，先比较首字符 '1' 与 '9'，'1' 的编码小于 '9'，所以 \"10\" < \"9\" 为真，输出 1。stoi 把两个串转成整数 10 与 9，10 < 9 为假，输出 0。用 g++ -std=c++17 编译运行，输出 1 0。\n【错项】「0 1」把两个比较的结论都取反了；「1 1」只看到字典序结论，误以为数值比较也成立；「0 0」只看到数值结论，误以为 \"10\" 字典序更大。\n【考点】字符串的 < 比较字典序而非数值大小，要按数值比较必须先转换。\n【复习定位】字符串基础·用 \"2\" 与 \"10\" 再比较一次，说明字典序与数值序在何处分叉。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    }
+  ]
+}

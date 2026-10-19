@@ -2,7 +2,7 @@ package cn.yanxu.study.engine
 
 import com.google.gson.Gson
 
-data class QuizQuestion(val id:String,val prompt:String,val options:List<String>,val answers:List<Int>,val explanation:String,val applied:Boolean?=null,val coversCurrent:Boolean?=null) {
+data class QuizQuestion(val id:String,val prompt:String,val options:List<String>,val answers:List<Int>,val explanation:String,val applied:Boolean?=null,val coversCurrent:Boolean?=null,val difficulty:Int?=null) {
     val multiple get()=answers.size>1
     /** 新卷用显式 applied。旧题库没有该字段时，才退回历史上的题号标记，不能用题号片段给新卷分类。 */
     fun isApplied()=applied ?: (id.contains(":applied:")||id.endsWith("-a1"))
@@ -23,6 +23,16 @@ data class QuizBank(val format:String,val version:Int,val nodes:Map<String,List<
         val all=nodes[nodeId].orEmpty()
         if(seed==0)return all.take(5)
         val random=kotlin.random.Random(seed)
+        val graded=all.filter{it.difficulty!=null}
+        if(graded.size>=5){
+            // v3 分层题库：2 道中等多选（概念多选 + 应用多选）+ 1 道简单单选 + 2 道困难单选。
+            // 小测只有 5 题，无法精确复刻题库的 20/50/30，这里保证简单与困难每次至少各占 1、2 题，
+            // 且 3 单选 + 2 多选的结构约束不被破坏；应用多选（a4，applied:true）每卷必出，保留应用层证据。
+            val multi=graded.filter{it.multiple}.shuffled(random).take(2)
+            val easy=graded.filter{it.difficulty==1 && !it.multiple}.shuffled(random).take(1)
+            val hard=graded.filter{it.difficulty==3}.shuffled(random).take(2)
+            return (multi+easy+hard).shuffled(random)
+        }
         val applications=all.filter{it.id.contains("-a")}.shuffled(random).take(1)
         return applications+all.filter{!it.multiple && it !in applications}.shuffled(random).take(3-applications.size)+all.filter{it.multiple}.shuffled(random).take(2)
     }

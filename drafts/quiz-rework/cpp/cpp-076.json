@@ -1,0 +1,184 @@
+{
+  "nodeId": "cpp-076",
+  "subject": "cpp",
+  "title": "结构体与对象",
+  "questions": [
+    {
+      "id": "cpp-076-q1",
+      "prompt": "定义一个只写 struct Student { int id; }; 的结构体，其成员 id 的默认访问权限是？",
+      "options": [
+        "private",
+        "protected",
+        "public",
+        "取决于编译器"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】struct 的默认成员访问权限是 public，类体开头没有写访问说明符时，成员对外可直接访问，s.id 在结构体外可以读写。\n【错项】「private」是 class 的默认权限，不是 struct 的；「protected」需要显式写出，且主要服务于继承场景；「取决于编译器」不成立，默认访问权限由标准统一规定，与编译器无关。\n【考点】struct 与 class 的唯一默认差异就在默认访问权限与默认继承方式。\n【复习定位】结构体与对象·把同一个定义的关键字换成 class，观察 s.id 处出现的访问权限编译错误。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-076-q2",
+      "prompt": "程序如下，输出是？\nstruct Point { int x; int y; };\nint main() {\n    Point p{1, 2};\n    std::cout << p.x + p.y;\n}",
+      "options": [
+        "3，x 与 y 相加",
+        "12，两个成员拼接",
+        "0，聚合初始化失败",
+        "编译错误，缺少构造函数"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】Point 是聚合类型，p{1, 2} 按成员声明顺序把 1 赋给 x、2 赋给 y，p.x + p.y = 3。用 g++ -std=c++17 编译运行，输出 3。\n【错项】「12，两个成员拼接」把整数加法当成了字符串连接；「0，聚合初始化失败」不成立，花括号内的值按顺序逐个初始化成员；「编译错误，缺少构造函数」不成立，聚合初始化不需要用户提供构造函数。\n【考点】聚合初始化按声明顺序逐成员赋值，无需自定义构造函数。\n【复习定位】结构体与对象·调换成员的声明顺序后重跑，观察 p{1,2} 的语义随之改变。",
+      "difficulty": 1,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-076-q3",
+      "prompt": "关于结构体的定义与使用，下列说法正确的有？",
+      "options": [
+        "struct 默认 public，class 默认 private",
+        "聚合初始化按成员声明顺序依次赋值",
+        "两个结构体对象可以直接用 == 比较",
+        "结构体类型内部不能定义成员函数"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "【正确】struct 与 class 的默认访问权限不同，前者 public、后者 private；对聚合类型使用花括号初始化时，初始值按成员的声明顺序依次对应，与书写时的换行、缩进无关。\n【错项】「两个结构体对象可以直接用 == 比较」错在 C++17 不会为自定义类型自动生成 operator==，直接比较两个结构体对象会编译失败；「结构体类型内部不能定义成员函数」与事实相反，struct 完全可以包含成员函数，它与 class 的差别不在能否有函数。\n【考点】struct 的默认权限、聚合初始化顺序，以及「结构体只是默认 public 的类」这一定位。\n【复习定位】结构体与对象·给结构体加一个成员函数并调用，再尝试用 == 比较两个对象观察编译错误。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-076-a1",
+      "prompt": "程序如下，输出是？\nstruct Student { std::string name; int score; };\nStudent s[3] = {{\"Ann\", 80}, {\"Bob\", 92}, {\"Cid\", 75}};\nint i = 0;\nwhile (i < 3 && s[i].score < 90) ++i;\nstd::cout << s[i].name;",
+      "options": [
+        "Ann",
+        "Bob",
+        "Cid",
+        "越界访问"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】i=0 时 s[0].score=80<90，条件成立，i 变为 1；i=1 时 s[1].score=92<90 不成立，循环停止，输出 s[1].name 即 Bob。用 g++ -std=c++17 编译运行，输出 Bob。\n【错项】「Ann」误以为循环在第一个元素就停止，忽略了 80<90 成立；「Cid」以为循环会一直走到末尾；「越界访问」不成立，i 最大为 2，s[2] 仍在数组范围内。\n【考点】带短路求值的循环条件先判边界再取成员，成员访问用点运算符逐层展开。\n【复习定位】结构体与对象·把阈值改为 70 重跑，观察输出变为 Cid，确认循环停止位置。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-076-a2",
+      "prompt": "程序如下，输出是？\nstruct Counter {\n    int n = 0;\n    void inc() { ++n; }\n};\nint main() {\n    Counter c;\n    c.inc();\n    c.inc();\n    std::cout << c.n;\n}",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】默认成员初始化器 int n = 0 在对象构造时生效，c 创建后 n 为 0；两次调用 inc() 各执行一次 ++n，n 依次变为 1、2。用 g++ -std=c++17 编译运行，输出 2。\n【错项】「0」误以为没有写构造函数就不会初始化成员；「1」只算了一次调用；「3」把两次自增当成了从 1 开始计数。\n【考点】默认成员初始化器保证对象创建后成员有确定初值，成员函数通过隐式 this 修改本对象。\n【复习定位】结构体与对象·去掉 int n = 0 重跑，观察未初始化成员带来的不确定输出。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-076-a3",
+      "prompt": "按成绩查找学生下标的函数如下。对查找失败的情形，正确的评价是？\nint find(const Student s[], int n, int target) {\n    for (int i = 0; i < n; ++i)\n        if (s[i].score == target) return i;\n    return 0;\n}",
+      "options": [
+        "返回 0 表示查找成功，写法正确",
+        "应返回 target，便于调用者核对",
+        "返回 0 与命中第 0 个学生无法区分，应返回 −1",
+        "应返回 s[0].score，表示参照成绩"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】合法下标从 0 开始，返回 0 既可能是「第 0 个学生命中」，也可能是「没找到」，调用者无法区分这两种情况。失败时应返回一个不可能是合法下标的值，例如 −1。实测该函数对不存在的成绩 100 与对 80 都返回 0，正好暴露了这一缺陷。\n【错项】「返回 0 表示查找成功，写法正确」忽略了 0 同时是第一个元素的下标；「应返回 target，便于调用者核对」把查找结果与被查找的值混为一谈，target 不是位置信息；「应返回 s[0].score，表示参照成绩」返回的是成绩而不是下标，违背函数约定。\n【考点】失败返回值必须落在合法结果集合之外，这是查找类函数的基本契约。\n【复习定位】结构体与对象·把失败返回值改为 −1，再用命中第 0 个与查无此人两组数据各测一次。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-076-a4",
+      "prompt": "程序如下，关于其结果的判断正确的有？\nstruct Point {\n    int x = 1, y = 2;\n    Point() { x = 10; }\n};\nint main() { Point p; std::cout << p.x << \" \" << p.y; }",
+      "options": [
+        "p.x 的值为 10",
+        "p.y 的值为 2",
+        "默认成员初始化先于构造函数体执行",
+        "p.x 的值为 1，构造函数未生效"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】对象构造时先按默认成员初始化器把 x 置 1、y 置 2，再执行构造函数体，函数体把 x 改为 10，y 保持 2。用 g++ -std=c++17 编译运行，输出 10 2。\n【错项】「p.x 的值为 1，构造函数未生效」错在构造函数体确实执行了，它把 x 从 1 覆盖为 10，最终值不是 1。\n【考点】构造顺序：默认成员初始化器先执行，构造函数体后执行，后者可以覆盖前者。\n【复习定位】结构体与对象·把构造函数体改为 x = 10, y = 20，观察两个成员的最终值如何被覆盖。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "cpp-076-c1",
+      "prompt": "程序如下，输出是？\nstruct A { A() { std::cout << \"a\"; } ~A() { std::cout << \"~a\"; } };\nstruct B {\n    A a1, a2;\n    B() { std::cout << \"b\"; }\n    ~B() { std::cout << \"~b\"; }\n};\nint main() { B b; }",
+      "options": [
+        "aab~b~a~a",
+        "ab~b~a",
+        "aab~a~a~b",
+        "baa~b~a~a"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】构造 B 时先按声明顺序构造成员 a1、a2，输出两个 a；再执行 B 的构造函数体，输出 b。析构顺序与构造严格相反：先执行 ~B 输出 ~b，再逆序销毁成员 a2、a1，输出两个 ~a。用 g++ -std=c++17 编译运行，输出 aab~b~a~a。\n【错项】「ab~b~a」漏掉了第二个成员 a2 的构造与析构；「aab~a~a~b」把析构函数体的执行放到了成员销毁之后，顺序颠倒；「baa~b~a~a」把 B 的构造函数体排在了成员构造之前。\n【考点】成员按声明顺序构造、按相反顺序析构，函数体总是在成员构造完成之后才执行。\n【复习定位】结构体与对象·给 A 的构造与析构加上编号打印，验证 a1 先于 a2 构造、a2 先于 a1 析构。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-076-c2",
+      "prompt": "程序如下，输出是？\nstruct Item {\n    static int alive;\n    Item() { ++alive; }\n    ~Item() { --alive; }\n};\nint Item::alive = 0;\nint main() {\n    Item a[3];\n    {\n        Item b;\n        std::cout << Item::alive << \" \";\n    }\n    std::cout << Item::alive;\n}",
+      "options": [
+        "3 3",
+        "4 3",
+        "4 4",
+        "3 4"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】Item a[3] 构造三个对象，alive 变为 3；进入内层块构造 b，alive 变为 4，第一次输出 4；离开内层块时 b 析构，alive 减为 3，第二次输出 3。用 g++ -std=c++17 编译运行，输出 4 3。\n【错项】「3 3」漏掉了 b 的构造；「4 4」忽略了 b 在块结束时析构；「3 4」把两次输出的先后顺序弄反了。\n【考点】静态成员属于类而不属于单个对象，构造与析构都会修改同一份计数；块作用域决定局部对象的销毁时机。\n【复习定位】结构体与对象·在两次输出之间再插入一个内层块，画出 alive 随构造、析构变化的折线。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "cpp-076-c3",
+      "prompt": "程序如下，输出是？\nstruct S {\n    int v;\n    S(int x) : v(x) { std::cout << \"c\" << v; }\n    S(const S& o) : v(o.v) { std::cout << \"k\" << v; }\n    ~S() { std::cout << \"d\" << v; }\n};\nvoid take(S s) { std::cout << \"f\"; }\nint main() {\n    S a(1);\n    take(a);\n    std::cout << \"|\";\n}",
+      "options": [
+        "c1f|d1",
+        "c1k1f|d1d1",
+        "c1k1fd1d1|",
+        "c1k1fd1|d1"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】S a(1) 调用带参构造，输出 c1；take(a) 的形参按值传递，用 a 拷贝构造形参，输出 k1；进入函数体输出 f；函数返回时形参析构，输出 d1；回到 main 输出分隔符 |；main 结束时 a 析构，再输出 d1。用 g++ -std=c++17 编译运行，输出 c1k1fd1|d1。\n【错项】「c1f|d1」漏掉了按值传参的拷贝构造与形参析构；「c1k1f|d1d1」把形参的析构推迟到了 a 之后，顺序错位；「c1k1fd1d1|」把分隔符排在了两次析构之后。\n【考点】按值传参触发拷贝构造，形参的生存期止于函数返回，局部对象的析构发生在作用域结束时。\n【复习定位】结构体与对象·把 take 的形参改为 const S& 重跑，观察拷贝构造与形参析构同时消失。",
+      "difficulty": 3,
+      "mode": "执行",
+      "coversCurrent": true
+    }
+  ]
+}

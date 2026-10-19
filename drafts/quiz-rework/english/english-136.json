@@ -1,0 +1,184 @@
+{
+  "nodeId": "english-136",
+  "subject": "english",
+  "title": "阅读细节与推断",
+  "questions": [
+    {
+      "id": "english-136-q1",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n据短文，因远程办公而节省能源最多的是哪类员工？",
+      "options": [
+        "乘公交车上班的员工",
+        "步行或骑车上班的员工",
+        "自己驾车上班的员工",
+        "在公司附近租房的员工"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】原文 The savings were largest for employees who had walked or cycled to work 明确指出，节省最多的是原本步行或骑车上班的人。因为这类通勤本身几乎不耗能，居家后减少的交通排放有限，而相对节省比例最大。\n【错项】「乘公交车上班的员工」与原文相反，原文说 smallest for those who had commuted by bus，即公交通勤者节省最少。「自己驾车上班的员工」在文中没有被单列为节省最多的一类，原文只对比了步行骑车与公交。「在公司附近租房的员工」在短文中完全没有出现。\n【考点】细节题要抓比较级的方向：largest 与 smallest 分别对应哪一类人，不能凭「开车最费油」的常识替换原文判断。\n【复习定位】阅读细节与推断·把文中所有比较级、最高级圈出，逐一标注比较对象和结论方向。",
+      "difficulty": 1,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-136-q2",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n短文对家庭能耗上升作何解释？",
+      "options": [
+        "员工在家使用更多电子设备办公",
+        "家庭取暖设备老化导致效率下降",
+        "居家期间家庭成员白天全部外出",
+        "白天原本空置的住宅需要取暖或制冷"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】原文 because 从句给出原因：people heated or cooled homes they would otherwise have left empty during the day，即这些住宅白天本来空着，居家后需要取暖或制冷，能耗因此上升。\n【错项】「员工在家使用更多电子设备办公」在文中没有依据，作者只提取暖与制冷。「家庭取暖设备老化导致效率下降」属于自行添加的原因，原文未涉及设备状况。「居家期间家庭成员白天全部外出」与原文相反，正因为白天有人在家，才需要调节温度。\n【考点】因果细节要以 because、so 等标记词为准，选项若引入原文未提的机制即为无据。\n【复习定位】阅读细节与推断·把文中每个 because、so、therefore 后的内容抄成因果卡片，只保留原文明确给出的原因。",
+      "difficulty": 1,
+      "mode": "执行",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-136-q3",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n据短文，远程办公能否降低排放取决于哪些条件？",
+      "options": [
+        "家庭用电是否来自清洁能源",
+        "企业是否真正减少了办公面积",
+        "员工原先采用何种通勤方式",
+        "员工是否自行报告能耗数据"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】原文结论句 but only when home energy is clean and office space is actually given up 直接给出两个条件：家庭能源清洁、办公空间真正退租；前文又说 The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus，说明通勤方式决定节省幅度，也是条件之一。\n【错项】「员工是否自行报告能耗数据」在文中没有出现，短文谈的是能耗变化与办公面积，未涉及数据由谁报告，属于把其他文章的常见质疑套用到本篇。\n【考点】条件题要把 only when、depend on 之后的限定逐项列出，再与各选项逐一对应，未提及的一律排除。\n【复习定位】阅读细节与推断·读到 only when、unless、provided that 时，把条件抄成清单，逐条与选项核对。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-136-a1",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n「found the picture more complicated」中的 the picture 指的是？",
+      "options": [
+        "远程办公与排放之间关系的整体判断",
+        "研究中四千名员工的通勤路线图",
+        "公司办公楼的平面布局",
+        "媒体对这项研究的报道方式"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】the picture 是回指前两句所描绘的图景：远程办公减少通勤、因而减少燃油消耗、因而对环境有利。作者用 however 转折，说明真实情况比这幅图景复杂，后文随即列出居家能耗与办公面积两个变量。\n【错项】「研究中四千名员工的通勤路线图」把比喻义当成实指，picture 在此不是图表或路线。「公司办公楼的平面布局」同样取字面义，原文并未描述楼层结构。「媒体对这项研究的报道方式」与上下文无关，前文谈的是倡导者的算法，不是媒体报道。\n【考点】指代题要找最近的上位语义块：the picture 概括的是前面整段推理，而不是某个具体名词。\n【复习定位】阅读细节与推断·遇到 the picture、the case、this view 一类概括性指代，向上寻找它统摄的整个句群。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-136-a2",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n某公司让一半员工长期居家，但办公楼层仍按原面积租用。依据短文，这一安排对总排放的影响最可能是？",
+      "options": [
+        "必然大幅下降，因为通勤次数已经减半",
+        "必然上升，因为家庭能耗会成倍增加",
+        "通勤减少的收益可能被抵消，净效果不确定",
+        "与通勤方式无关，只取决于居家员工的人数"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】按短文逻辑，这一安排同时触发两个方向相反的变化：通勤减少带来减排，居家取暖或制冷带来增排；而办公面积未缩小，意味着 those that kept the same floor area for fewer people did not 所指的那部分节能没有发生。两个方向相抵，净效果无法仅凭已知条件判定。\n【错项】「必然大幅下降，因为通勤次数已经减半」只算收益、不算居家增排，忽略了 however 之后的核心发现。「必然上升，因为家庭能耗会成倍增加」把增排绝对化，原文只说 Home energy use rose，没有给出成倍的数量级。「与通勤方式无关，只取决于居家员工的人数」与原文相反，通勤方式正是决定节省幅度的变量之一。\n【考点】推断题要在两个相反机制并存时给出「不确定」的判断，而不是二选一。\n【复习定位】阅读细节与推断·练习把「收益项」与「成本项」分列两栏，再判断净效果能否确定。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-136-a3",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n某市政府希望依据这项研究制定真正能降低排放的远程办公政策，最恰当的做法是？",
+      "options": [
+        "只宣传居家办公，不改变能源与办公空间政策",
+        "同步推进清洁电力，并鼓励企业退租多余办公面积",
+        "要求员工一律乘公交上班，禁止居家办公",
+        "按员工人数发放居家补贴，不区分通勤方式"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】短文的结论是远程办公 can lower emissions, but only when home energy is clean and office space is actually given up。政策要产生效果，必须同时满足这两个条件，因此推进清洁电力与推动企业退租办公面积是对症做法。\n【错项】「只宣传居家办公，不改变能源与办公空间政策」只改变了办公地点，没有改变决定成败的两个条件，正是作者警告的 universal remedy 思路。「要求员工一律乘公交上班，禁止居家办公」与短文结论无关，短文讨论的是居家安排，不是通勤管制。「按员工人数发放居家补贴，不区分通勤方式」忽略了通勤方式对节省幅度的影响，也没有触及能源与办公面积。\n【考点】应用题要把原文的条件句转成政策工具，缺一个条件就会落空。\n【复习定位】阅读细节与推断·把结论句中的每个条件改写成一项可执行措施，检查选项是否逐条对应。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-136-a4",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n关于这篇短文，下列判断正确的有？",
+      "options": [
+        "通勤减少本身不足以说明排放一定下降",
+        "所有远程办公安排都能降低排放",
+        "办公空间是否真正减少会影响结论",
+        "乘公交通勤者的节能幅度最大"
+      ],
+      "answers": [
+        0,
+        2
+      ],
+      "explanation": "【正确】首句只说倡导者 often cite 通勤减少作为环境收益，紧接着用 however 指出真实情况更复杂，居家能耗上升会抵消部分收益，故通勤减少本身不足以证明排放下降。Companies that shrank their office space saved energy; those that kept the same floor area ... did not 说明办公面积是否真正减少直接决定是否节能。\n【错项】「所有远程办公安排都能降低排放」与 but only when ... 的限定及 universal remedy 的警告相反，作者明确否认无条件成立。「乘公交通勤者的节能幅度最大」与 smallest for those who had commuted by bus 相反，公交通勤者节省最小。\n【考点】判断题的绝对化表述（所有、一定、最）必须逐字回原文核对，原文的限定词往往就是排除依据。\n【复习定位】阅读细节与推断·专练绝对化选项：把 all、every、only、most 逐一与原文比对，记录被否定的次数。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "english-136-c1",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n「Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not.」中 those 与 did not 分别指什么？",
+      "options": [
+        "those 指员工，did not 指没有减少通勤",
+        "those 指作者，did not 指没有给出结论",
+        "those 指办公楼，did not 指没有缩小面积",
+        "those 指未缩小面积的公司，did not 指没有节省能源"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】分号前后是两组公司的对比：前一半是 Companies that shrank their office space（缩小办公面积的公司），后一半 those that kept the same floor area for fewer people（人数减少但面积不变的公司），those 替代的正是 companies。did not 后省略了与前面相同的谓语 saved energy，补全为 did not save energy。\n【错项】「those 指员工，did not 指没有减少通勤」把比较对象错认成人，本句的主语始终是公司。「those 指作者，did not 指没有给出结论」与句子结构无关，those 必须回指前面的复数名词 companies。「those 指办公楼，did not 指没有缩小面积」把动作的发出者当成建筑，且 kept the same floor area 的主语只能是人或机构。\n【考点】指代与省略常同时出现：those 回指前面的同类名词，助动词后的重复成分按前句补全。\n【复习定位】阅读细节与推断·对含分号对比的句子做「补全省略」练习，把 did not 之后缺失的动词写出来。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-136-c2",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n作者对「远程办公是环保选择」这一说法的判断，最接近下列哪项？",
+      "options": [
+        "在特定条件下成立，不能当作普遍结论",
+        "在任何条件下都成立，已有充分证据",
+        "在任何条件下都不成立，证据相互矛盾",
+        "目前无法研究，只能留待以后验证"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】结论句 can lower emissions, but only when home energy is clean and office space is actually given up 承认效果存在，同时用 only when 设定两个前提；末句 warn against treating the arrangement as a universal remedy 进一步否认其普遍性。合起来就是「有条件成立，不可推广」。\n【错项】「在任何条件下都成立，已有充分证据」无视 only when 的限定，也忽略了 however 引出的反证。「在任何条件下都不成立，证据相互矛盾」走另一极端，作者明确说 can lower emissions，并未否定效果本身。「目前无法研究，只能留待以后验证」与全文引用的具体研究结论相反。\n【考点】态度推断要抓住「can ... but only when」这类半肯定结构，它既不是全盘肯定也不是全盘否定。\n【复习定位】阅读细节与推断·把含 only、but、can 的结论句改写成「在什么条件下成立」的完整表述，再与选项比对。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-136-c3",
+      "prompt": "（自编材料，非真题原文）\n短文：\nAdvocates of remote work often cite the decline in commuting as an environmental gain. The arithmetic looks straightforward: fewer trips to the office mean less fuel burned. A study of 4,000 office employees, however, found the picture more complicated. Home energy use rose, because people heated or cooled homes they would otherwise have left empty during the day. The savings were largest for employees who had walked or cycled to work, and smallest for those who had commuted by bus. Companies that shrank their office space saved energy; those that kept the same floor area for fewer people did not. The authors conclude that remote work can lower emissions, but only when home energy is clean and office space is actually given up. They warn against treating the arrangement as a universal remedy.\n\n下列哪项若为真，最能削弱作者的结论？",
+      "options": [
+        "更多企业允许员工每周居家办公一天",
+        "家庭能源价格在未来几年持续上涨",
+        "煤电且办公面积未减，远程仍显著减排",
+        "部分员工表示居家办公时更难集中注意力"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】作者的结论是两个条件的合取：只有家庭能源清洁且办公面积真正退租，远程办公才减排。削弱这一结论最直接的方式，是给出一个两个条件都不满足、结果仍然减排的反例。该项正好同时否定两个条件而保留结论，构成有效反例。\n【错项】「更多企业开始允许员工每周居家一天」只是描述趋势扩大，不涉及条件与结果的关系。「家庭能源价格在未来几年持续上涨」谈的是价格，不是排放量，与结论的证据链无关。「部分员工表示居家办公时更难集中注意力」谈工作效率，属于另一话题，不能推翻排放结论。\n【考点】削弱论证要找结论的成立条件，再构造「条件不成立而结论仍成立」的反例；转移话题的选项再合理也不构成削弱。\n【复习定位】阅读细节与推断·对含「只有……才……」的结论，专门练习构造反例：条件全不满足而结果照旧。",
+      "difficulty": 3,
+      "mode": "推断",
+      "coversCurrent": true
+    }
+  ]
+}

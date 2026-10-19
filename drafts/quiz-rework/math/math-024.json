@@ -1,0 +1,185 @@
+{
+  "nodeId": "math-024",
+  "subject": "math",
+  "title": "分部积分与有理函数积分",
+  "questions": [
+    {
+      "id": "math-024-q1",
+      "prompt": "∫xeˣdx 的结果是？",
+      "options": [
+        "xeˣ+C",
+        "(x−1)eˣ+C",
+        "(x+1)eˣ+C",
+        "(1−x)eˣ+C"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】取 u=x、dv=eˣdx，则 du=dx、v=eˣ，由 ∫u dv=uv−∫v du 得 ∫xeˣdx=xeˣ−∫eˣdx=xeˣ−eˣ+C=(x−1)eˣ+C。\n复算（求导检验）：[(x−1)eˣ]′=(x−1)eˣ+eˣ=xeˣ，与被积函数一致。\n【错项】「xeˣ+C」只完成了 uv 这一项，漏减 ∫v du=eˣ；求导得 (x+1)eˣ，多出 eˣ。「(x+1)eˣ+C」把减号写成了加号，求导得 (x+2)eˣ，偏差更大。「(1−x)eˣ+C」符号整体取反，求导得 −xeˣ，与 xeˣ 差一个负号。\n【考点】分部积分公式的符号：∫u dv=uv−∫v du，减号是公式自带的，不能丢。\n【复习定位】分部积分与有理函数积分·对 ∫xe^(ax)dx 固定取 u=x、dv=e^(ax)dx，做完后立即求导核对。",
+      "difficulty": 1,
+      "mode": "计算",
+      "coversCurrent": true
+    },
+    {
+      "id": "math-024-q2",
+      "prompt": "分部积分公式的正确形式是？",
+      "options": [
+        "∫u dv = uv + ∫v du",
+        "∫u dv = uv − ∫u dv",
+        "∫u dv = uv − ∫v du",
+        "∫u dv = uv + ∫u du"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】由乘积求导法则 (uv)′=u′v+uv′ 两边积分得 uv=∫v du+∫u dv，移项即得 ∫u dv=uv−∫v du。\n复算：取 u=x、v=eˣ，右边为 xeˣ−∫eˣdx=(x−1)eˣ，求导得 xeˣ，与 ∫xeˣdx 的被积函数一致，公式自洽。\n【错项】「∫u dv = uv + ∫v du」把移项后的减号写成了加号，等于把 (uv)′ 的展开式直接当成积分公式；「∫u dv = uv − ∫u dv」右边被减去的部分仍含待求的同一个积分，移项后得 2∫u dv=uv，与原式矛盾；「∫u dv = uv + ∫u du」把 ∫v du 误写成 ∫u du，被积对象从 v 变成了 u，与乘积求导法则不符。\n【考点】分部积分公式由乘积求导法则移项得到，符号与两项的搭配是记忆的核心。\n【复习定位】分部积分与有理函数积分·从 (uv)′=u′v+uv′ 现场推出公式，不要死记符号。",
+      "difficulty": 1,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "math-024-q3",
+      "prompt": "关于分部积分的取法与有理函数分解，下列结论正确的有？",
+      "options": [
+        "对 ∫x²ln x dx，应取 u=ln x，dv=x²dx",
+        "对 ∫x arctan x dx，应取 u=arctan x",
+        "分子次数不低于分母时先做多项式除法",
+        "分母有重根时只需设一个部分分式"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】分部积分取 u 的原则是「u 求导后变简单、dv 容易积分」，对数与反三角函数求导后化为有理式，正适合做 u：∫x²ln x dx 取 u=ln x、dv=x²dx，∫x arctan x dx 取 u=arctan x、dv=x dx。有理函数积分前必须先看次数：分子次数不低于分母时，先用多项式除法拆出多项式部分，余下的真分式才能做部分分式分解。\n【错项】「分母有重根时只需设一个部分分式」漏掉了重根对应的全部项：分母含 (x−a)² 时必须设 A/(x−a)+B/(x−a)²，只设 A/(x−a) 会使通分后的分子少一个自由度，无法与原分式恒等。\n【考点】分部积分的 u 选取原则（对数、反三角优先作 u），以及部分分式分解的两条前置要求：先除、重根要设全。\n【复习定位】分部积分与有理函数积分·把「反对幂指三」的取 u 顺序与重根分解式各写一遍。",
+      "difficulty": 2,
+      "mode": "概念",
+      "coversCurrent": true
+    },
+    {
+      "id": "math-024-a1",
+      "prompt": "∫x ln x dx（x>0）的结果是？",
+      "options": [
+        "(x²/2)ln x − x²/4 + C",
+        "(x²/2)ln x − x²/2 + C",
+        "(x²/2)ln x + x²/4 + C",
+        "x²ln x − x²/4 + C"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】取 u=ln x、dv=x dx，则 du=dx/x、v=x²/2，由分部积分得 ∫x ln x dx=(x²/2)ln x−∫(x²/2)(1/x)dx=(x²/2)ln x−(1/2)∫x dx=(x²/2)ln x−x²/4+C。\n复算（求导检验）：d/dx[(x²/2)ln x]=x ln x+x/2，d/dx[x²/4]=x/2，相减得 x ln x，与被积函数一致。\n【错项】「(x²/2)ln x − x²/2 + C」在 ∫(x²/2)(1/x)dx 中把 x²/2·1/x=x/2 误当成 x，积分后多出因子 2；「(x²/2)ln x + x²/4 + C」把分部公式中的减号写成加号，求导得 x ln x+x，多出 x；「x²ln x − x²/4 + C」漏掉 v=x²/2 中的 1/2，求导得 2x ln x+x−x/2，与 x ln x 不符。\n【考点】对数函数作 u 的分部积分：对数求导后化为 1/x，与 v 的幂函数相乘后降次。\n【复习定位】分部积分与有理函数积分·对 ∫xⁿln x dx 固定取 u=ln x、dv=xⁿdx，重点核对 v 的系数。",
+      "difficulty": 2,
+      "mode": "计算",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "math-024-a2",
+      "prompt": "若 ∫xe²ˣdx=(ax+b)e²ˣ+C，则 a+b 的值是？",
+      "options": [
+        "−1/4",
+        "3/4",
+        "1/2",
+        "1/4"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】取 u=x、dv=e²ˣdx，则 du=dx、v=e²ˣ/2，得 ∫xe²ˣdx=(x/2)e²ˣ−(1/2)∫e²ˣdx=(x/2)e²ˣ−e²ˣ/4+C。\n故 a=1/2、b=−1/4，a+b=1/4。\n复算（Fraction）：1/2+(−1/4)=2/4−1/4=1/4；求导检验 [(x/2−1/4)e²ˣ]′=(1/2)e²ˣ+2(x/2−1/4)e²ˣ=e²ˣ(1/2+x−1/2)=xe²ˣ，正确。\n【错项】「−1/4」只取了常数项 b，把 a 当成 0；「3/4」把 b 的符号弄反后相加，1/2+1/4=3/4；「1/2」只取了 a，漏掉常数项 b。三者都只识别了 (ax+b)e²ˣ 中的一个系数。\n【考点】分部积分后把结果整理成 (ax+b)e^(ax) 的标准形，再比较系数。\n【复习定位】分部积分与有理函数积分·对 ∫xe^(ax)dx 写出 (x/a−1/a²)e^(ax) 的通式，再按题目要求取系数和。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "math-024-a3",
+      "prompt": "∫dx/(x²−1)（|x|>1）的结果是？",
+      "options": [
+        "(1/2)ln|(x−1)/(x+1)|+C",
+        "ln|(x−1)/(x+1)|+C",
+        "(1/2)ln|(x+1)/(x−1)|+C",
+        "(1/2)ln|x²−1|+C"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】分解部分分式：1/(x²−1)=1/[(x−1)(x+1)]=A/(x−1)+B/(x+1)。\n通分得 1=A(x+1)+B(x−1)，令 x=1 得 A=1/2，令 x=−1 得 B=−1/2。\n积分得 (1/2)ln|x−1|−(1/2)ln|x+1|+C=(1/2)ln|(x−1)/(x+1)|+C。\n复算（求导）：(1/2)[1/(x−1)−1/(x+1)]=(1/2)·2/(x²−1)=1/(x²−1)，与被积函数一致。\n【错项】「ln|(x−1)/(x+1)|+C」漏掉 1/2，求导得 2/(x²−1)，是正确值的两倍；「(1/2)ln|(x+1)/(x−1)|+C」把分子分母写反，等于整体取负，求导得 −1/(x²−1)；「(1/2)ln|x²−1|+C」误把分母当成可凑微分的整体，求导得 x/(x²−1)，分子多出 x。\n【考点】分母可分解为两个互异一次因式时，部分分式系数由代值法确定，两项对数相减合并为一个对数。\n【复习定位】分部积分与有理函数积分·对 1/(x²−a²) 用待定系数法分解，并记住结果是对数差的一半。",
+      "difficulty": 2,
+      "mode": "执行",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "math-024-a4",
+      "prompt": "下列分部积分结果正确的有？",
+      "options": [
+        "∫ln x dx = x ln x − x + C",
+        "∫x sin x dx = −x cos x + sin x + C",
+        "∫x²eˣdx = eˣ(x²−2x+2)+C",
+        "∫arctan x dx = x arctan x + (1/2)ln(1+x²)+C"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】逐项求导验证：\n(x ln x−x)′=ln x+1−1=ln x；\n(−x cos x+sin x)′=−cos x+x sin x+cos x=x sin x；\n[eˣ(x²−2x+2)]′=eˣ(x²−2x+2)+eˣ(2x−2)=eˣ·x²。\n三式的导数都还原出被积函数，故都正确。\n【错项】「∫arctan x dx = x arctan x + (1/2)ln(1+x²)+C」符号错：正确结果为 x arctan x−(1/2)ln(1+x²)+C。求导检验：x arctan x+(1/2)ln(1+x²) 的导数是 arctan x+x/(1+x²)+x/(1+x²)=arctan x+2x/(1+x²)，多出 2x/(1+x²)，只有取减号时两项的 x/(1+x²) 才抵消。\n【考点】分部积分的三种典型结构（对数型、幂×三角型、幂×指数型）与结果的求导复核。\n【复习定位】分部积分与有理函数积分·对每个分部积分结果养成求导回验的习惯，尤其注意反三角型结果的符号。",
+      "difficulty": 2,
+      "mode": "计算",
+      "coversCurrent": true,
+      "applied": true
+    },
+    {
+      "id": "math-024-c1",
+      "prompt": "∫eˣsin x dx 的结果是？",
+      "options": [
+        "eˣ(sin x + cos x)/2 + C",
+        "eˣ(sin x − cos x)/2 + C",
+        "eˣ(cos x − sin x)/2 + C",
+        "eˣsin x + C"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】记 I=∫eˣsin x dx，取 u=sin x、dv=eˣdx，得 I=eˣsin x−∫eˣcos x dx。\n对 ∫eˣcos x dx 再分部一次（u=cos x、dv=eˣdx）：∫eˣcos x dx=eˣcos x+∫eˣsin x dx=eˣcos x+I。\n代回得 I=eˣsin x−eˣcos x−I，移项得 2I=eˣ(sin x−cos x)，故 I=eˣ(sin x−cos x)/2+C。\n复算（求导）：d/dx[eˣ(sin x−cos x)/2]=(1/2)[eˣ(sin x−cos x)+eˣ(cos x+sin x)]=(1/2)eˣ·2sin x=eˣsin x，正确。\n【错项】「eˣ(sin x + cos x)/2 + C」求导得 (1/2)eˣ[(sin x+cos x)+(cos x−sin x)]=eˣcos x，得到的是 ∫eˣcos x dx 而不是 ∫eˣsin x dx；「eˣ(cos x − sin x)/2 + C」整体取负，求导得 −eˣsin x；「eˣsin x + C」只做了一次分部就停下，求导得 eˣ(sin x+cos x)，多出 eˣcos x。\n【考点】「循环型」分部积分：两次分部后原积分重新出现，移项解出 I，这是分部积分的标准套路之一。\n【复习定位】分部积分与有理函数积分·对 e^(ax)sin bx、e^(ax)cos bx 两类循环型积分，做两次分部后移项求解。",
+      "difficulty": 3,
+      "mode": "计算",
+      "coversCurrent": true
+    },
+    {
+      "id": "math-024-c2",
+      "prompt": "∫dx/[x(x+1)²] 的结果是？",
+      "options": [
+        "ln|x| − ln|x+1| − 1/(x+1) + C",
+        "ln|x| + ln|x+1| + 1/(x+1) + C",
+        "ln|x| − ln|x+1| + 1/(x+1) + C",
+        "ln|x| − ln|x+1| + 1/(x+1)² + C"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】设 1/[x(x+1)²]=A/x+B/(x+1)+C/(x+1)²，通分得 1=A(x+1)²+Bx(x+1)+Cx。\n令 x=0 得 A=1；令 x=−1 得 1=−C，即 C=−1；比较 x² 项系数得 0=A+B，故 B=−1。\n于是原式=1/x−1/(x+1)−1/(x+1)²，积分得 ln|x|−ln|x+1|+1/(x+1)+C（最后一项因 ∫(x+1)⁻²dx=−(x+1)⁻¹，负负得正）。\n复算（求导）：1/x−1/(x+1)+d/dx[(x+1)⁻¹]=1/x−1/(x+1)−1/(x+1)²，通分后分子为 (x+1)²−x(x+1)−x=x²+2x+1−x²−x−x=1，分母 x(x+1)²，与被积函数一致。\n【错项】「ln|x| − ln|x+1| − 1/(x+1) + C」把重根项的积分符号弄错，∫−1/(x+1)²dx=+1/(x+1)，不是 −1/(x+1)；「ln|x| + ln|x+1| + 1/(x+1) + C」含 ln|x+1| 的那一项系数符号错，部分分式中 B=−1 而非 +1；「ln|x| − ln|x+1| + 1/(x+1)² + C」重根项只积了一次方，∫(x+1)⁻²dx 得到的是 −(x+1)⁻¹，不会再留下平方。\n【考点】含重根的部分分式必须把 (x+1) 与 (x+1)² 两项都设出来，且重根项积分后次数升高一次。\n【复习定位】分部积分与有理函数积分·对分母含 (x−a)² 的分式，设全两项并用代值法求系数，最后求导回验。",
+      "difficulty": 3,
+      "mode": "计算",
+      "coversCurrent": true
+    },
+    {
+      "id": "math-024-c3",
+      "prompt": "记 Iₙ=∫(ln x)ⁿdx（x>0）。已知 I₂=x(ln x)²−2x ln x+2x+C，则 I₃ 是？",
+      "options": [
+        "x(ln x)³ − 3x(ln x)² + 6x ln x + C",
+        "x(ln x)³ − 3x(ln x)² − 6x ln x + 6x + C",
+        "x(ln x)³ + 3x(ln x)² + 6x ln x + 6x + C",
+        "x(ln x)³ − 3x(ln x)² + 6x ln x − 6x + C"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】对 I₃ 取 u=(ln x)³、dv=dx，则 du=3(ln x)²dx/x、v=x，得 I₃=x(ln x)³−3∫(ln x)²dx=x(ln x)³−3I₂。\n代入已知 I₂：I₃=x(ln x)³−3[x(ln x)²−2x ln x+2x]+C=x(ln x)³−3x(ln x)²+6x ln x−6x+C。\n复算（逐项求导）：d/dx[x(ln x)³]=(ln x)³+3(ln x)²；d/dx[−3x(ln x)²]=−3(ln x)²−6ln x；d/dx[6x ln x]=6ln x+6；d/dx[−6x]=−6。四项相加：(ln x)³+3(ln x)²−3(ln x)²−6ln x+6ln x+6−6=(ln x)³，与被积函数一致。\n【错项】「x(ln x)³ − 3x(ln x)² + 6x ln x + C」把 −3I₂ 展开时漏掉常数项 −6x，求导后多出 6，无法还原 (ln x)³；「x(ln x)³ − 3x(ln x)² − 6x ln x + 6x + C」把 I₂ 中 −2x ln x 的符号在乘 −3 时弄错，应为 +6x ln x；「x(ln x)³ + 3x(ln x)² + 6x ln x + 6x + C」把 −3I₂ 的减号写成了加号，−3x(ln x)² 这一项符号整体反了。\n【考点】分部积分建立递推关系 Iₙ=x(ln x)ⁿ−nIₙ₋₁，再逐层代入，符号随 n 交替。\n【复习定位】分部积分与有理函数积分·对 (ln x)ⁿ 建立递推式，代入时逐项展开并注意 −n 的符号分配。",
+      "difficulty": 3,
+      "mode": "计算",
+      "coversCurrent": true
+    }
+  ]
+}
