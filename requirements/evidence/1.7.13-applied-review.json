@@ -1,0 +1,6 @@
+{
+  "format": "yanxu-applied-review",
+  "version": 1,
+  "note": "只有 status=accepted、questionId 与 contentHash 都对上的题，生成器才写成 applied=true。空列表表示还没有合法应用证据。不要把计算题、二轮题或高难题自动标成应用。",
+  "items": []
+}

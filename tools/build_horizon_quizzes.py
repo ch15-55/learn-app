@@ -5,6 +5,7 @@ drafts, and it does not mark an unreviewed paper as content-accepted.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 from collections import Counter
@@ -13,7 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DRAFTS = ROOT / "drafts" / "task-quizzes"
 ASSET = ROOT / "app" / "src" / "main" / "assets" / "horizon_task_quizzes.json"
-COVERAGE = ROOT / "requirements" / "evidence" / "1.7.12-quiz-coverage.json"
+COVERAGE = ROOT / "requirements" / "evidence" / "1.7.13-quiz-coverage.json"
+APPLIED = ROOT / "requirements" / "evidence" / "1.7.13-applied-review.json"
 
 FIXED = {
     "h6-2026-11-20-math-016-s0": "上一轮改正罗尔辅助函数的端点条件",
@@ -21,7 +23,7 @@ FIXED = {
     "h6-2026-12-25-math-047-s0": "上一轮补上幂级数端点",
     "h6-2027-02-03-math-054-s0": "上一轮改正对角元与实对称的错误限定",
     "h6-2026-10-26-cs-097-1": "上一轮补上比较 CPI 时必须同时看指令条数和时钟频率。这一轮另改 q2：2GHz 是 500MHz 的 4 倍，不是多一个数量级",
-    "h6-2027-01-01-math-001-r2": "这一轮改正开闭区间只少端点、3+5+5=13 而不是 14、以及 |x|<1 的解是 (−1,1)",
+    "h6-2027-01-01-math-001-r2": "源稿已改正 q3：(2,4) 不是 0<x−2<1 的右半段，该式的解是 (2,3)。review.md 仍是作者原表，本轮没有改它，不能称为作者已重审。",
     "h6-2027-01-26-math-050-s0": "这一轮改正 q4：两列对调仍是 2×2，BA 才是 3×3",
     "h6-2026-10-28-cs-118-1": "这一轮改正 q1：物理层只传比特，不加首部",
     "h6-2026-10-25-english-129-r2": "这一轮把 q5 从学习习惯改成词表原句的词义判断",
@@ -42,6 +44,24 @@ def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def file_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def accepted_applied(question_id: str, content_hash: str) -> bool:
+    """只有侧车里按题号和内容哈希明确接受的题才标应用。缺文件或未接受都保持原样。"""
+    if not APPLIED.exists():
+        return False
+    try:
+        payload = json.loads(APPLIED.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return False
+    for item in payload.get("items") or []:
+        if item.get("questionId") == question_id and item.get("contentHash") == content_hash and item.get("status") == "accepted":
+            return True
+    return False
+
+
 def question_error(question: dict) -> str:
     if not isinstance(question, dict):
         return "题目不是对象"
@@ -59,8 +79,11 @@ def question_error(question: dict) -> str:
         return "答案不合法"
     if any(not isinstance(item, int) or item not in range(4) for item in answers):
         return "答案下标越界"
-    if not str(question.get("explanation") or "").strip():
+    explanation = str(question.get("explanation") or "")
+    if not explanation.strip():
         return "缺解析"
+    if "误当成 0<x−2<1" in explanation or "误当成 0<x-2<1" in explanation:
+        return "解析仍把 (2,4) 说成 0<x−2<1 的右半段"
     return ""
 
 
@@ -169,18 +192,33 @@ def main() -> None:
         objective = str(manifest.get("revisionNote") or "").strip() or f"考查{node_id}"
         objective = objective[:180]
         converted = []
+        question_hashes = []
+        applied_count = 0
         for question in body["questions"]:
+            content = json.dumps({
+                "prompt": question["prompt"],
+                "options": question["options"],
+                "answers": question["answers"],
+                "explanation": question["explanation"],
+            }, ensure_ascii=False, separators=(",", ":"))
+            content_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
+            applied = accepted_applied(question["id"], content_hash) or bool(question.get("applied") or False)
+            if applied:
+                applied_count += 1
             converted.append({
                 "id": question["id"],
                 "prompt": question["prompt"],
                 "options": question["options"],
                 "answers": question["answers"],
                 "explanation": question["explanation"],
-                "applied": bool(question.get("applied") or False),
+                "applied": applied,
                 "coversCurrent": True,
             })
+            question_hashes.append({"id": question["id"], "contentHash": content_hash, "applied": applied})
             seen_ids[question["id"]] = task_id
         seen_tasks[task_id] = revision
+        scope = manifest.get("scope") or {}
+        review_path = path.parent / "review.md"
         papers.append({
             "taskId": task_id,
             "unitId": unit_id,
@@ -189,6 +227,9 @@ def main() -> None:
             "kind": kind,
             "objective": objective,
             "questions": converted,
+            "sourceFingerprint": str(scope.get("fingerprint") or ""),
+            "scopeVersion": str(scope.get("scopeVersion") or ""),
+            "reviewStatus": "pending",
         })
         rows.append({
             "folder": folder,
@@ -197,7 +238,14 @@ def main() -> None:
             "nodeId": node_id,
             "assessmentId": assessment,
             "kind": kind,
-            "scopeVersion": str((manifest.get("scope") or {}).get("scopeVersion") or ""),
+            "scopeVersion": str(scope.get("scopeVersion") or ""),
+            "sourceFingerprint": str(scope.get("fingerprint") or ""),
+            "questionsHash": file_hash(path),
+            "manifestHash": file_hash(manifest_path),
+            "reviewHash": file_hash(review_path) if review_path.exists() else "",
+            "questionHashes": question_hashes,
+            "appliedCount": applied_count,
+            "reviewStatus": "pending",
             "usable": True,
             "reason": "",
             "review": review,
@@ -211,7 +259,9 @@ def main() -> None:
         "usablePapers": sum(1 for row in rows if row["usable"]),
         "questions": sum(1 for row in rows if row["usable"]) * 5,
         "excluded": dict(reasons),
-        "contentReview": "只有清单中写明本轮改正的稿件改过对应解析。其余可用卷只表示结构与任务身份可以绑定，不是 920 题已经逐题审完。",
+        "contentReview": "coversCurrent 只表示这道题写在当前任务卷里，不是学科验收。reviewStatus=pending 的卷可以绑定，但不能当成已审应用证据。applied=true 只来自题目自身字段，或 1.7.13-applied-review.json 里 status=accepted 且内容哈希一致的记录。",
+        "appliedQuestions": sum(row.get("appliedCount") or 0 for row in rows),
+        "ledger": "1.7.12 的覆盖账本仍在 requirements/evidence/1.7.12-quiz-coverage.json，本文件不覆盖它。",
         "rows": rows,
     }
     COVERAGE.parent.mkdir(parents=True, exist_ok=True)
