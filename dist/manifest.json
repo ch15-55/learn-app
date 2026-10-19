@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.13.0",
-  "versionCode": 32,
-  "builtAt": "2026-10-19T20:18:56+08:00",
+  "version": "1.14.0",
+  "versionCode": 33,
+  "builtAt": "2026-10-19T20:23:04+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18372510,
-  "sha256": "d66b34e5a1df1c20194ca8605fc032829582b17210b575f1a6314e42e73de02b",
+  "bytes": 18388905,
+  "sha256": "d0a94b3810f0c35f7b7dc5a96f173e3e1d244426b3b8123c2918557935b99bca",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 335 tests in 39 classes, 0 failed, 0 skipped. Added PaperRevisitTest 4. JDK 17; assembleRelease + lintVitalRelease passed.",
+    "unit": "Full JVM suite: 339 tests in 40 classes, 0 failed, 0 skipped. Added TaskSwapTest 4. JDK 17; assembleRelease + lintVitalRelease passed.",
     "unitFailed": 0,
     "android": 1,
     "androidFailed": 1,
     "androidSkipped": 0,
-    "androidNote": "Instrumentation not rerun. Last connected run failed NavigationTest on a stale kind expectation; assertion unmodified. No instrumentation pass is claimed for 1.13.0.",
+    "androidNote": "Instrumentation not rerun. Last connected run failed NavigationTest on a stale kind expectation; assertion unmodified. No instrumentation pass is claimed for 1.14.0.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.13.0 installed with -r and launched; dumpsys reports versionCode 32 / versionName 1.13.0. Paper revisit UI not device-walked.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.14.0 installed with -r and launched; dumpsys reports versionCode 33 / versionName 1.14.0. Swap dialog not device-walked.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "4c61620ce81b06f7eb02522eb430527d1808e36e975cd0ae12b69740dd61d56d",
+  "previousReleaseSha256": "d66b34e5a1df1c20194ca8605fc032829582b17210b575f1a6314e42e73de02b",
   "questionAssetsChanged": false,
-  "notes": "1.13.0 / code 32. Adds F04 paper-book revisit: C13 wrong/guessed/unsure numbers convert idempotently into the same wrong bank with book/section/number; revisit forces self-report for paper items, hides old correction and AI analysis until a result is recorded. Correct answers are never revisited. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 15 round items unimplemented. Not verified: instrumentation, device UI walk, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
-  "sourceCommit": "7ecc2b9bfbe84c5941a2356cdf6d3c93898102c7"
+  "notes": "1.14.0 / code 33. Adds C15 swap-subject: only untouched, unstarted, future, non-manually-moved tasks; checks prerequisites, course buffers, assignment overlap and per-day budget; preserves taskId/notes/photos/identity; shows both destinations; safe undo while still unstarted. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 14 round items unimplemented. Not verified: instrumentation, device UI walk, upgrade/reboot, TalkBack, large font, landscape, physical phone, Android 16.",
+  "sourceCommit": "5fc506e0ac27ac6ccd7fb48df79a69d01871578f"
 }
