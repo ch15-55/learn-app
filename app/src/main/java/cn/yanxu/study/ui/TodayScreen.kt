@@ -18,6 +18,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import cn.yanxu.study.guard.endExternalPicker
+import cn.yanxu.study.guard.launchExternalPicker
 import androidx.compose.ui.unit.dp
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.FoundationHorizon
@@ -39,7 +41,10 @@ import androidx.activity.result.contract.ActivityResultContracts
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var timetablePreview by rememberSaveable { mutableStateOf(false) }
     var programEdit by remember { mutableStateOf(false) }
-    val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->if(uri!=null)vm.act("完整备份已导出"){vm.backups.export(uri)}}
+    var replanPreview by remember { mutableStateOf<String?>(null) }
+    val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->
+        context.endExternalPicker();if(uri!=null)vm.act("完整备份已导出"){vm.backups.export(uri)}
+    }
     val date=LocalDate.parse(dateText)
     val tasks=s.tasks.filter{it.date==dateText && s.shownInCurrentPlan(it)}.sortedBy { t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440 }
     val active=tasks.filter{it.status!="已延期"}
@@ -96,7 +101,7 @@ import androidx.activity.result.contract.ActivityResultContracts
         if(s.hasAnyLearning() && System.currentTimeMillis()-lastBackup>7L*86400000)item{SurfaceCard{
             Text(if(lastBackup==0L)"学习记录值得留一份备份" else "距上次备份已超过7天",style=MaterialTheme.typography.titleMedium)
             Text("完整ZIP包含照片、笔记、测验与书签。保存到设备外或云盘，换手机也能恢复。",style=MaterialTheme.typography.bodySmall)
-            TextButton({export.launch("YanXu-backup-${LocalDate.now()}.zip")}){Text("现在导出完整备份")}
+            TextButton({context.launchExternalPicker{export.launch("YanXu-backup-${LocalDate.now()}.zip")}}){Text("现在导出完整备份")}
         }}
         item {
             DetailDisclosure("今日进度 · $completed / ${active.size}项 · $actual 分钟") {
@@ -268,11 +273,22 @@ import androidx.activity.result.contract.ActivityResultContracts
             if(planned<target)Text(if(s.availability.any{it.dayOfWeek==date.dayOfWeek.value && it.rest})"这一天设为休息日，不补塞任务。" else "少排 ${target-planned} 分钟：剩余连续时段或可接续内容不足。可调整学习窗口后重排。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             if(planned>target)Text("保留的学习记录或手动任务超过目标，请按精力调整；不会自动加量。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
-            OutlinedButton({vm.act("已保留学习记录，重新安排未开始任务"){vm.repo.plan(maxOf(date,LocalDate.now(),LocalDate.parse(s.profile.startDate)),recalculate=true)}},Modifier.fillMaxWidth()){Text("从这一天重排剩余任务")}
+            OutlinedButton({
+                val from=maxOf(date,LocalDate.now(),LocalDate.parse(s.profile.startDate))
+                var text=""
+                vm.actResult({text=vm.repo.previewShift(from)}){err-> if(err==null)replanPreview=text else vm.message.value=err}
+            },Modifier.fillMaxWidth()){Text("先看重排差异")}
         }
     }
     if(programEdit)StudyProgramEditor(vm,s){programEdit=false}
     if(timetablePreview)PersonalTimetableEditor(vm){timetablePreview=false}
+    replanPreview?.let{text->
+        val from=maxOf(date,LocalDate.now(),LocalDate.parse(s.profile.startDate))
+        AlertDialog({replanPreview=null},title={Text("重排前的差异")},text={Text(text)},confirmButton={TextButton({
+            replanPreview=null
+            vm.act("已保留学习记录，重新安排未开始任务"){vm.repo.plan(from,recalculate=true)}
+        }){Text("确认重排")}},dismissButton={TextButton({replanPreview=null}){Text("先不改")}})
+    }
 }
 
 @Composable
@@ -280,9 +296,11 @@ private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,timing:Bool
     val node=s.nodes.find{it.id==t.nodeId}
     val a=s.assignments.find{it.taskId==t.id}
     val book=cn.yanxu.study.engine.StudyMaterials.fields(t.customSource)
-    val short=t.title
-    val locator=book["章节"]?.takeIf{it.isNotBlank()} ?: t.customSource.lineSequence().firstOrNull{it.isNotBlank()}.orEmpty()
-    val range=book["范围"]?.takeIf{it.isNotBlank()} ?: book["今天只读"]?.lineSequence()?.firstOrNull()?.take(80).orEmpty()
+    val heading=cn.yanxu.study.engine.StudyMaterials.focusHeading(t.customSource,t.title)
+    val short=heading.first
+    val bookShort=heading.second
+    val locator=book["章节"]?.takeIf{it.isNotBlank()} ?: ""
+    val range=book["范围"]?.takeIf{it.isNotBlank() && !it.startsWith("依赖")} ?: ""
     val quizLabel=when(s.quizEntry(t)){"answer"->"做5道题";"review"->"查看测验结果";else->null}
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
     Text(if(timing)"正在计时的就是这一件" else "现在只做这一件",style=MaterialTheme.typography.titleMedium)
@@ -298,9 +316,10 @@ private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,timing:Bool
                 Text(a?.let{"${clock(it.startMinute)}–${clock(it.endMinute)}"} ?: "待安排",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
                 Text("${subjectNames[node?.subjectId] ?: "学习"} · ${t.minutes}分钟",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
             }
-            Text(short,style=if(compact)MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,maxLines=if(compact)1 else 3,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            if(locator.isNotBlank() && !compact)Text(locator,style=MaterialTheme.typography.bodySmall,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
-            if(range.isNotBlank() && !compact)Text(range,style=MaterialTheme.typography.bodySmall,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
+            Text(short,style=if(compact)MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            if(bookShort.isNotBlank())Text(bookShort,style=MaterialTheme.typography.bodySmall,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
+            if(locator.isNotBlank() && !compact)Text(locator,style=MaterialTheme.typography.bodySmall,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
+            if(range.isNotBlank() && !compact)Text(range,style=MaterialTheme.typography.bodySmall,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
             if(!compact)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically) {
                 Button(onStart,Modifier.weight(1f)){Text(primary,maxLines=1)}
                 if(onQuiz!=null && quizLabel!=null)OutlinedButton(onQuiz,Modifier.weight(1f)){Text(quizLabel)}
@@ -308,7 +327,7 @@ private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,timing:Bool
             if(onQuiz!=null && quizLabel==null)Text("小测还在准备",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
             DetailDisclosure("完整书名、版本与材料") {
                 Text(t.title,style=MaterialTheme.typography.bodyMedium)
-                Text(t.customSource,style=MaterialTheme.typography.bodySmall)
+                Text(cn.yanxu.study.engine.StudyMaterials.materialSummary(t.customSource),style=MaterialTheme.typography.bodySmall)
             }
         }
     }

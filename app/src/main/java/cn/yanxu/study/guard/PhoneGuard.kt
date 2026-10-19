@@ -23,6 +23,9 @@ class PhoneGuard(private val context: Context) {
         }
     }
     fun messagingAllowed()=prefs.getBoolean("messaging",true)
+    @Synchronized fun beginExternalPicker() { prefs.edit().putLong("pickerElapsed", SystemClock.elapsedRealtime()).commit() }
+    @Synchronized fun endExternalPicker() { prefs.edit().remove("pickerElapsed").commit() }
+    fun externalPickerOpen(): Boolean = FocusPolicy.pickerStillOpen(prefs.getLong("pickerElapsed", -1), SystemClock.elapsedRealtime())
     @Synchronized fun start(messaging:Boolean=true): Boolean {
         if (!enabled()) return false
         if (remaining() > 0) return true
@@ -30,4 +33,11 @@ class PhoneGuard(private val context: Context) {
             .putLong("endElapsed",SystemClock.elapsedRealtime()+FocusPolicy.HOUR).putInt("boot",boot()).putBoolean("messaging",messaging).commit()
     }
     @Synchronized fun stop() { prefs.edit().clear().commit() }
+}
+
+fun Context.beginExternalPicker() = (applicationContext as cn.yanxu.study.YanXuApp).phoneGuard.beginExternalPicker()
+fun Context.endExternalPicker() = (applicationContext as cn.yanxu.study.YanXuApp).phoneGuard.endExternalPicker()
+fun Context.launchExternalPicker(launch: ()->Unit) {
+    beginExternalPicker()
+    try { launch() } catch (error: Throwable) { endExternalPicker(); throw error }
 }

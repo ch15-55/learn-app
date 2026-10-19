@@ -11,7 +11,15 @@ data class HorizonQuizPaper(
     val assessmentId: String,
     val kind: String,
     val objective: String,
-    val questions: List<QuizQuestion>
+    val questions: List<QuizQuestion>,
+    /** 原稿范围指纹，只作来源证据，不代替运行时绑卷规则。缺省表示这份资产还没写逐步范围。 */
+    val sourceFingerprint: String? = null,
+    val scopeVersion: String? = null,
+    /** 题稿声明的今天只读/今天只做。两者都空时，范围一变就不能把原卷盖上新指纹。 */
+    val readStep: String? = null,
+    val workStep: String? = null,
+    /** 接入状态。pending 只表示结构可绑定，不是学科验收通过。 */
+    val reviewStatus: String? = null
 )
 
 data class HorizonQuizCatalog(val format: String, val version: Int, val papers: List<HorizonQuizPaper>) {

@@ -12,6 +12,46 @@ data class TaskNotice(val taskIds:List<String> = emptyList())
 data class ConfirmedDay(val date:String,val taskIds:List<String>)
 data class QuizDraft(val selections:List<Int> = List(5){0},val independence:Int=-1,val page:Int=0,val active:Boolean=false,val questions:List<cn.yanxu.study.engine.QuizQuestion> = emptyList())
 
+/** 一次完成写入前的掌握、复习和书签。撤销时按这份快照恢复，不改小测原卷。 */
+data class CompletionUndo(
+    val taskId:String,
+    val nodeId:String,
+    val attemptId:String,
+    val completedOn:String,
+    val previousStatus:String,
+    val previousWaiver:String,
+    val previousNote:String,
+    val previousMastery:MasteryRecord?,
+    val previousReview:ReviewSchedule?,
+    val previousProgress:BookProgress?,
+    val writtenProgress:BookProgress,
+    val previousCursor:BookProgress?,
+    val writtenCursor:BookProgress?,
+    val previousVocabulary:List<String>?,
+    val writtenVocabulary:List<String>?,
+    val touchedCursor:Boolean,
+    val touchedVocabulary:Boolean
+)
+data class CompletionAuditEntry(val taskId:String,val attemptId:String,val action:String,val reason:String,val at:String)
+
+/** 同日或更晚的另一次完成不能被这次撤销盖掉。小测原卷不算完成记录。 */
+fun completionUndoBlocked(nodeId:String,taskId:String,attemptId:String,completedOn:String,attempts:List<PracticeAttempt>,finished:List<Pair<String,String>>):Boolean {
+    val quiz=setOf("知识点小测","应用小测")
+    if(attempts.any{it.nodeId==nodeId && it.id!=attemptId && it.date>=completedOn && it.mode !in quiz})return true
+    return finished.any{it.first!=taskId && it.second>completedOn}
+}
+
+/** 重排前的短差异。只比较任务身份、日期和时长，不写入。 */
+fun replanDiffText(before:List<LearningTask>,after:List<LearningTask>):String {
+    val old=before.associateBy{it.id}
+    val afterIds=after.map{it.id}.toSet()
+    val moved=after.count{old[it.id]?.let{saved->saved.date!=it.date || saved.minutes!=it.minutes}==true}
+    val added=after.count{it.id !in old}
+    val removed=before.count{it.id !in afterIds}
+    val lines=after.filter{old[it.id]?.let{saved->saved.date!=it.date}==true}.take(3).map{"${old.getValue(it.id).date} → ${it.date} ${it.title}"}
+    return "改期 $moved 项，新增 $added 项，移出 $removed 项。" + if(lines.isEmpty())"" else "\n"+lines.joinToString("\n")
+}
+
 inline fun <reified T> StudySnapshot.record(id:String):T? = versions.firstOrNull{it.id==id}?.let{runCatching{Gson().fromJson<T>(it.description,object:com.google.gson.reflect.TypeToken<T>(){}.type)}.getOrNull()}
 suspend fun Repository.putRecord(id:String,value:Any) {
     val text=gson.toJson(value)

@@ -45,7 +45,7 @@ import cn.yanxu.study.engine.OwnedBooks
                     else "这里的词句只用于词汇复习；阅读小测是自编能力补测，不使用所录原句，也不冒充黄皮书原题。先保存，再进入测验。")
             }
         }
-        TextButton({vm.act("书签已保存。今天的任务按这份材料配题；以后的新词任务不会拿同一批词冒充新学习"){
+        TextButton({vm.act(null){
             require(locator.isNotBlank()){ "请填写下次接着读的位置" }
             require(nextExerciseError(exercise)==null){nextExerciseError(exercise) ?: "下一题请填写正整数"}
             val progress=saved.commitSection(saved.sectionIndex,finished,count,book,edition,locator,exercise.trim(),vocabulary,passage)
@@ -56,6 +56,8 @@ import cn.yanxu.study.engine.OwnedBooks
             val current=vm.repo.snapshot().tasks.filter{it.nodeId==node.id && !it.finished() && it.date<=today}
             vm.repo.bindScheduledQuizzes(current)
             vm.repo.plan(java.time.LocalDate.now().plusDays(1),recalculate=true)
+            val snap=vm.repo.snapshot()
+            vm.message.value=bookmarkNotice(node.id,node.subjectId,progress.wordPairs().size,current){taskQuiz(snap,it).questions.size}
         }}){Text("保存书签")}
     }
 }

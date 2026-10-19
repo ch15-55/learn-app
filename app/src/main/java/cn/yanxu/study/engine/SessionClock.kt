@@ -5,6 +5,24 @@ import java.time.*
 
 fun timerAnchorValid(savedBoot:Int,currentBoot:Int,anchor:Long,elapsed:Long)=savedBoot>=0 && savedBoot==currentBoot && anchor in 0..elapsed
 
+/** 超过这个间隔没有心跳，就不能把中间的空白算成有效学习。 */
+const val TIMER_UNCERTAIN_MS = 60_000L
+
+/** continue：锚点仍可信。discard-gap：中间有一段没被心跳确认。discard-reboot：重启后不能把空白算进学习。 */
+fun timerResume(savedBoot:Int,currentBoot:Int,anchorElapsed:Long,lastBeatElapsed:Long,nowElapsed:Long,uncertainMs:Long=TIMER_UNCERTAIN_MS):String {
+    if(!timerAnchorValid(savedBoot,currentBoot,anchorElapsed,nowElapsed))return "discard-reboot"
+    val beat=if(lastBeatElapsed>0)lastBeatElapsed else anchorElapsed
+    if(nowElapsed-beat>uncertainMs)return "discard-gap"
+    return "continue"
+}
+
+/** cancel 必须原样抛出。数据不合法停止重试。其余临时失败在次数用尽前重试。 */
+fun workerOutcome(error:Throwable,attempt:Int):String {
+    if(error is kotlinx.coroutines.CancellationException)return "cancel"
+    val permanent=error is IllegalArgumentException || error is IllegalStateException
+    return if(permanent || attempt>=5)"failure" else "retry"
+}
+
 fun sessionSlices(sessionId:String,taskId:String,start:Instant,seconds:Long,zone:ZoneId,recordedAt:Long):List<LearningSession> {
     require(seconds in 0..86400)
     val end=start.plusSeconds(seconds);var cursor=start

@@ -34,6 +34,8 @@ import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import android.graphics.BitmapFactory
 import cn.yanxu.study.data.*
+import cn.yanxu.study.guard.endExternalPicker
+import cn.yanxu.study.guard.launchExternalPicker
 import cn.yanxu.study.engine.Planner
 import cn.yanxu.study.engine.TaskGuide
 import cn.yanxu.study.engine.Encouragement
@@ -56,12 +58,12 @@ import kotlinx.coroutines.launch
     var caption by rememberSaveable(id){mutableStateOf("")}
     var correction by rememberSaveable(id){mutableStateOf(false)}
     var photoUri by rememberSaveable{mutableStateOf<String?>(null)}
-    var wrongImage by remember{mutableStateOf<EvidenceImage?>(null)}
-    var showWrong by remember{mutableStateOf(false)}
-    var preview by remember{mutableStateOf<EvidenceImage?>(null)}
-    var deleting by remember{mutableStateOf<EvidenceImage?>(null)}
-    var edit by remember{mutableStateOf(false)}
-    var deleteTask by remember{mutableStateOf(false)}
+    var wrongImageId by rememberSaveable(id){mutableStateOf<String?>(null)}
+    var showWrong by rememberSaveable(id){mutableStateOf(false)}
+    var previewId by rememberSaveable(id){mutableStateOf<String?>(null)}
+    var deletingId by rememberSaveable(id){mutableStateOf<String?>(null)}
+    var edit by rememberSaveable(id){mutableStateOf(false)}
+    var deleteTask by rememberSaveable(id){mutableStateOf(false)}
     var accuracy by rememberSaveable(id){mutableFloatStateOf(0f)}
     var independent by rememberSaveable(id){mutableIntStateOf(-1)}
     var mode by rememberSaveable(id){mutableIntStateOf(0)}
@@ -86,23 +88,38 @@ import kotlinx.coroutines.launch
         onDispose { if(!latestSealed.value)vm.flushText(noteKey,latestEpoch.value,latestNote.value,latestOfficial.value) }
     }
     var manual by rememberSaveable(id){mutableStateOf("")}
-    var finishing by remember{mutableStateOf<Triple<Int,Int,String>?>(null)}
-    var finishWaiver by remember{mutableStateOf("")}
+    var manualDay by rememberSaveable(id){mutableStateOf(LocalDate.now().toString())}
+    var finishOpen by rememberSaveable(id){mutableStateOf(false)}
+    var finishAccuracy by rememberSaveable(id){mutableIntStateOf(0)}
+    var finishIndependence by rememberSaveable(id){mutableIntStateOf(0)}
+    var finishMode by rememberSaveable(id){mutableStateOf("基础")}
+    var finishWaiver by rememberSaveable(id){mutableStateOf("")}
+    var showUndo by rememberSaveable(id){mutableStateOf(false)}
+    var undoReason by rememberSaveable(id){mutableStateOf("")}
+    var undoCorrect by rememberSaveable(id){mutableStateOf(false)}
+    val wrongImage=images.find{it.id==wrongImageId}
+    val preview=images.find{it.id==previewId}
+    val deleting=images.find{it.id==deletingId}
     val timer by vm.timerTask.collectAsState()
     val seconds by vm.timerSeconds.collectAsState()
     val stored=s.sessions.filter{it.taskId==id}.sumOf{it.seconds}
     val prerequisites=node.prerequisites.split(',').filter{it.isNotBlank()}.mapNotNull { p->s.nodes.find{it.id==p} }
     val eligible=Planner.prerequisitesMet(node,s.mastery)
     val picker=rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris->
+        context.endExternalPicker()
         vm.act("已保存 ${uris.size} 张学习图片"){uris.forEach{vm.repo.attach(id,it,caption,correction)}}
     }
     val camera=rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success->
+        context.endExternalPicker()
         photoUri?.let { text->val uri=text.toUri()
             if(success)vm.act("照片已归档"){try{vm.repo.attach(id,uri,caption,correction)}finally{context.contentResolver.delete(uri,null,null)}}
             else runCatching{context.contentResolver.delete(uri,null,null)}
         };photoUri=null
     }
-    val code=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri->if(uri!=null)vm.act("代码附件已保存"){vm.repo.attach(id,uri,caption,correction,true)} }
+    val code=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri->
+        context.endExternalPicker()
+        if(uri!=null)vm.act("代码附件已保存"){vm.repo.attach(id,uri,caption,correction,true)}
+    }
     val list=rememberLazyListState()
     val scope=rememberCoroutineScope()
     Column(Modifier.fillMaxSize().imePadding()) {
@@ -121,7 +138,9 @@ import kotlinx.coroutines.launch
             Spacer(Modifier.height(12.dp))
             TaskQuizPanel(vm,s,task,initialOpen=initialQuiz,onLeave={if(initialQuiz)back()}){score,level->accuracy=score.toFloat();independent=level;scope.launch{list.animateScrollToItem(6+images.size)}}
             val latest=s.attempts.filter{it.taskId==id && it.mode in setOf("知识点小测","应用小测")}.maxByOrNull{vm.repo.quizResult(it)?.submittedAt ?: 0}
-            if(latest!=null && !task.finished() && task.status!="已延期")Button({finishWaiver="已完成配套小测";finishing=Triple(latest.accuracy,latest.independence,"基础")},enabled=eligible,modifier=Modifier.fillMaxWidth()){Text("完成这一小步 · 小测${latest.accuracy}%")}
+            if(latest!=null && !task.finished() && task.status!="已延期")Button({
+                finishWaiver="已完成配套小测";finishAccuracy=latest.accuracy;finishIndependence=latest.independence;finishMode="基础";finishOpen=true
+            },enabled=eligible,modifier=Modifier.fillMaxWidth()){Text("完成这一小步 · 小测${latest.accuracy}%")}
 
         }
         item { SurfaceCard {
@@ -175,14 +194,17 @@ import kotlinx.coroutines.launch
             Text(if(timer==id)"%02d:%02d".format(seconds/60,seconds%60) else "已记录 ${stored/60} 分钟",style=MaterialTheme.typography.headlineMedium)
             Text("看纸书、锁屏或切换资料时继续计时；通知栏可暂停，每5秒保存。",style=MaterialTheme.typography.bodySmall)
             DetailDisclosure("补记或修正学习时间") {
-            Field("补记 / 修正本任务今日有效分钟",manual,{manual=it})
+            Field("补记的真实日期 YYYY-MM-DD",manualDay,{manualDay=it})
+            Field("这一天的有效分钟",manual,{manual=it})
+            Text("只改你填写的这一天，不能写成未来日期。计时中先暂停。",style=MaterialTheme.typography.bodySmall)
             TextButton({vm.act("时间已修正"){
+                val day=runCatching{LocalDate.parse(manualDay)}.getOrNull() ?: error("日期格式应为 YYYY-MM-DD")
+                require(!day.isAfter(LocalDate.now())){"补记不能写成未来日期"}
                 val m=manual.toLong();require(m in 0..1440)
-                val day=LocalDate.now().toString()
-                val sessions=vm.repo.dao.sessions().filter{it.taskId==id && it.date==day}
+                val sessions=vm.repo.dao.sessions().filter{it.taskId==id && it.date==day.toString()}
                 vm.repo.dao.putSessions(sessions.map{it.copy(seconds=0)})
-                vm.repo.saveSession(task,"manual:$id:$day",m*60)
-            }},enabled=timer!=id){Text("保存修正")}
+                vm.repo.saveSession(task,"manual:$id:${day}",m*60,day)
+            }},enabled=timer!=id){Text("按这个日期保存")}
             }
         } }
         item { Section("留下一份学习证据","支持多张照片。图片保存在设备内，供后续错题与复习使用。") {
@@ -193,18 +215,18 @@ import kotlinx.coroutines.launch
                     runCatching {
                         val file=File(context.cacheDir,"capture/${UUID.randomUUID()}.jpg").apply{parentFile!!.mkdirs()}
                         val uri=FileProvider.getUriForFile(context,"${context.packageName}.files",file)
-                        photoUri=uri.toString();camera.launch(uri)
+                        photoUri=uri.toString();context.launchExternalPicker{camera.launch(uri)}
                     }.onFailure{vm.message.value="无法启动相机，可使用相册选择图片"}
                 }){Text("拍照")}
-                OutlinedButton({picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))}){Text("选择多张图片")}
+                OutlinedButton({context.launchExternalPicker{picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))}}){Text("选择多张图片")}
             }
-            if(node.subjectId in listOf("cpp","cs"))TextButton({code.launch(arrayOf("text/*","application/octet-stream"))}){Text("添加本地代码文件")}
+            if(node.subjectId in listOf("cpp","cs"))TextButton({context.launchExternalPicker{code.launch(arrayOf("text/*","application/octet-stream"))}}){Text("添加本地代码文件")}
         } }
         items(images,key={it.id}) { img->
             SurfaceCard {
-                EvidenceThumbnail(vm,img){preview=img}
+                EvidenceThumbnail(vm,img){previewId=img.id}
                 Text("${if(img.correction)"订正" else "初次作答"} · ${img.caption.ifBlank{"无说明"}}",style=MaterialTheme.typography.bodySmall)
-                Row { TextButton({wrongImage=img;showWrong=true}){Text("加入错题本")};TextButton({deleting=img}){Text("删除附件")} }
+                Row { TextButton({wrongImageId=img.id;showWrong=true}){Text("加入错题本")};TextButton({deletingId=img.id}){Text("删除附件")} }
             }
         }
         item { Section("记录练习结果") {
@@ -228,10 +250,17 @@ import kotlinx.coroutines.launch
                 storedNote==note || (storedNote==null && note==task.note)->"笔记草稿已保存"
                 else->"正在保存笔记草稿"
             },style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            Button({focus.clearFocus();keyboard?.hide();finishWaiver=waiver;finishing=Triple(accuracy.toInt(),independent,listOf("基础","计算题","算法题","综合题")[mode])},enabled=independent>=0 && eligible && task.status !in listOf("已完成","等待复习","已延期"),modifier=Modifier.fillMaxWidth()){Text("提交本次学习")}
+            Button({
+                focus.clearFocus();keyboard?.hide();finishWaiver=waiver
+                finishAccuracy=accuracy.toInt();finishIndependence=independent;finishMode=listOf("基础","计算题","算法题","综合题")[mode];finishOpen=true
+            },enabled=independent>=0 && eligible && task.status !in listOf("已完成","等待复习","已延期"),modifier=Modifier.fillMaxWidth()){Text("提交本次学习")}
             val review=s.reviews.find{it.nodeId==node.id}
             if(review!=null)Text("下次复习：${review.dueDate} · 根据本次表现调整")
-            TextButton({wrongImage=null;showWrong=true}){Text("手动记录一道错题")}
+            TextButton({wrongImageId=null;showWrong=true}){Text("手动记录一道错题")}
+            if(task.finished()){
+                TextButton({showUndo=true}){Text("撤销或更正这次完成")}
+                TextButton({vm.act("后续安排已重试"){vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)}}){Text("只重试后续排程")}
+            }
             if(s.canMove(task))OutlinedButton({edit=true}){Text("编辑内容 / 调整日期与时间")}
             if(!task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("已保留记录，按额度续学"){vm.repo.defer(task)}}){Text(if(LocalDate.parse(task.date)>LocalDate.now())"顺延至${LocalDate.parse(task.date).plusDays(1)}" else "延期至明天")}
             if(task.status=="未开始" && !s.hasWork(task))TextButton({deleteTask=true}){Text("删除未开始的任务")}
@@ -267,30 +296,40 @@ import kotlinx.coroutines.launch
       }
     }
     if(showWrong)WrongEditor(vm,task,wrongImage){showWrong=false}
-      finishing?.let{result->FinishTaskDialog(s,task,node,{finishing=null}){progress,done->
+    if(finishOpen)FinishTaskDialog(s,task,node,{finishOpen=false}){progress,done->
           noteSealed=true
           noteEpoch=vm.bumpDraftEpoch(noteKey)
           vm.pauseTimer()
           var scheduleFailed=false
           vm.actResult({
-              vm.repo.complete(task,result.first,result.second,finishWaiver,result.third,note,progress)
+              vm.repo.complete(task,finishAccuracy,finishIndependence,finishWaiver,finishMode,note,progress)
               vm.repo.dao.deleteVersion(noteKey)
               scheduleFailed=runCatching{vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)}.isFailure
           }){err->
               if(err==null){
                   vm.message.value=if(scheduleFailed)"完成成功，排程待重试" else "学习已记录，下一步从实际书签继续"
-                  finishing=null
+                  finishOpen=false
               } else {
                   noteSealed=false
                   if(err.contains("学习证据"))needEvidence=true
               }
               done(err)
           }
-      }}
+      }
+    if(showUndo)AlertDialog({showUndo=false},title={Text("撤销或更正这次完成")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
+        Text(if(undoCorrect)"更正使用当前填写的正确率、独立程度和题型，并从完成前的掌握重算。小测原卷不改。" else "撤销收回这次完成对掌握、复习和书签的影响。小测原卷、照片和更早的记录保留。之后又有新的完成时不会改。")
+        Field("原因",undoReason,{undoReason=it},single=false)
+        TextButton({showUndo=false}){Text("取消")}
+    }},confirmButton={TextButton({
+        vm.actResult({
+            if(undoCorrect)vm.repo.correctCompletion(task.id,accuracy.toInt(),independent,listOf("基础","计算题","算法题","综合题")[mode],undoReason)
+            else vm.repo.undoCompletion(task.id,undoReason)
+        }){err-> if(err==null){showUndo=false;vm.message.value=if(undoCorrect)"成绩已更正" else "这次完成已撤销"}}
+    }){Text(if(undoCorrect)"保存更正" else "撤销完成")}},dismissButton={TextButton({undoCorrect=!undoCorrect}){Text(if(undoCorrect)"改为整次撤销" else "改为更正分数")}})
     if(edit)TaskEditor(vm,s,task){edit=false}
     if(deleteTask)Confirm("删除未开始的任务？","仅移除此任务与预排时段。已有学习记录的任务请使用延期。",{deleteTask=false},{vm.act("任务已删除"){vm.repo.deleteUnstarted(task);kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){back()}};deleteTask=false})
-    deleting?.let{img->Confirm("删除此附件？","学习记录会保留，其他附件不受影响。",{deleting=null},{vm.act{vm.repo.removeImage(img)};deleting=null})}
-    preview?.let{img->EvidenceViewer(vm,img){preview=null}}
+    deleting?.let{img->Confirm("删除此附件？","学习记录会保留，其他附件不受影响。",{deletingId=null},{vm.act{vm.repo.removeImage(img)};deletingId=null})}
+    preview?.let{img->EvidenceViewer(vm,img){previewId=null}}
 }
 
 @Composable fun EvidenceThumbnail(vm: StudyViewModel,img: EvidenceImage,onClick: ()->Unit) {
@@ -328,7 +367,7 @@ import kotlinx.coroutines.launch
 }
 
 @Composable fun WrongEditor(vm: StudyViewModel,task: LearningTask,image: EvidenceImage?,close: ()->Unit) {
-    var type by remember{mutableIntStateOf(0)};var reason by remember{mutableStateOf("")};var solution by remember{mutableStateOf("")}
+    var type by rememberSaveable{mutableIntStateOf(0)};var reason by rememberSaveable{mutableStateOf("")};var solution by rememberSaveable{mutableStateOf("")}
     val types=listOf("概念不清","运算错误","审题错误","方法不会","公式记错","时间不够","粗心","其他")
     AlertDialog(close,title={Text("把错因留下来")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
         Choice("错误类型",types,type,{type=it});Field("为什么做错",reason,{reason=it},single=false);Field("正确思路 / 订正方式",solution,{solution=it},single=false)
@@ -338,10 +377,10 @@ import kotlinx.coroutines.launch
 
 @Composable fun TaskEditor(vm: StudyViewModel,s: StudySnapshot,t: LearningTask,close: ()->Unit) {
     val a=s.assignments.find{it.taskId==t.id}
-    var title by remember{mutableStateOf(t.title)};var date by remember{mutableStateOf(t.date)}
-    var time by remember{mutableStateOf(clock(a?.startMinute ?: 1140))};var length by remember{mutableStateOf(t.minutes.toString())}
-    var note by remember{mutableStateOf(t.note)};var source by remember{mutableStateOf(t.customSource)}
-    var error by remember{mutableStateOf("")};var over by remember{mutableStateOf(false)}
+    var title by rememberSaveable(t.id){mutableStateOf(t.title)};var date by rememberSaveable(t.id){mutableStateOf(t.date)}
+    var time by rememberSaveable(t.id){mutableStateOf(clock(a?.startMinute ?: 1140))};var length by rememberSaveable(t.id){mutableStateOf(t.minutes.toString())}
+    var note by rememberSaveable(t.id){mutableStateOf(t.note)};var source by rememberSaveable(t.id){mutableStateOf(t.customSource)}
+    var error by rememberSaveable(t.id){mutableStateOf("")};var over by rememberSaveable(t.id){mutableStateOf(false)}
     val parsedDay=runCatching{LocalDate.parse(date)}.getOrNull()
     val target=parsedDay?.let{Planner.suggestedMinutes(s,it)}
     val others=if(parsedDay==null)0 else s.tasks.filter{it.date==date && it.id!=t.id && it.status!="已延期"}.distinctBy{it.id}.sumOf{it.minutes}

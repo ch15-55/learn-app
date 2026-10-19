@@ -18,6 +18,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.pm.PackageInfoCompat
 import cn.yanxu.study.data.*
+import cn.yanxu.study.guard.endExternalPicker
+import cn.yanxu.study.guard.launchExternalPicker
 import cn.yanxu.study.engine.StudyProgram
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -42,13 +44,19 @@ import java.time.LocalDate
     val rolloverMinute by vm.rolloverMinute.collectAsState()
     var boundary by remember(rolloverMinute){mutableStateOf(clock(rolloverMinute))}
     var hourText by remember(hour){mutableStateOf(hour.toString())}
-    val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->if(uri!=null)vm.act("完整备份已导出"){vm.backups.export(uri)}}
-    val load=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null)vm.act{
+    val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->
+        context.endExternalPicker();if(uri!=null)vm.act("完整备份已导出"){vm.backups.export(uri)}
+    }
+    val load=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
+        context.endExternalPicker();if(uri!=null)vm.act{
         require(vm.timerTask.value==null){"请先暂停学习计时再恢复"}
         val preview=vm.backups.preview(uri);withContext(Dispatchers.Main){restore=preview}
     }}
-    val progress=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")){uri->if(uri!=null)vm.act("学习进度已导出，不包含原始照片"){vm.backups.exportProgress(uri)}}
-    val importPlan=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null)vm.actResult({
+    val progress=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")){uri->
+        context.endExternalPicker();if(uri!=null)vm.act("学习进度已导出，不包含原始照片"){vm.backups.exportProgress(uri)}
+    }
+    val importPlan=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
+        context.endExternalPicker();if(uri!=null)vm.actResult({
         val preview=vm.backups.previewPlan(uri);withContext(Dispatchers.Main){plan=preview}
     }){err->
         if(err==null)Unit
@@ -108,14 +116,14 @@ import java.time.LocalDate
             TextButton({if(Build.VERSION.SDK_INT>=33)roastPermission.launch(Manifest.permission.POST_NOTIFICATIONS) else context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,context.packageName))}){Text("开启欠任务通知权限")}
         } }
         item { Section("数据备份与恢复","ZIP包含完整学习档案与附件。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。") {
-            Button({export.launch("YanXu-backup-${LocalDate.now()}.zip")}){Text("导出完整 ZIP 备份")}
-            OutlinedButton({load.launch(arrayOf("application/zip","application/octet-stream"))}){Text("选择备份并预览恢复")}
+            Button({context.launchExternalPicker{export.launch("YanXu-backup-${LocalDate.now()}.zip")}}){Text("导出完整 ZIP 备份")}
+            OutlinedButton({context.launchExternalPicker{load.launch(arrayOf("application/zip","application/octet-stream"))}}){Text("选择备份并预览恢复")}
             val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.take(3) ?: emptyList()
             safety.forEach{file->TextButton({vm.act{val p=vm.backups.preview(android.net.Uri.fromFile(file));withContext(Dispatchers.Main){restore=p}}}){Text("恢复前安全副本：${java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(16)}")}}
         } }
         item { Section("与 Codex 协作","导出学习进度，请Codex根据JSON Schema生成新计划，确认差异后导入。无需云端API。") {
-            OutlinedButton({progress.launch("YanXu-progress-${LocalDate.now()}.json")}){Text("导出学习进度 JSON")}
-            OutlinedButton({importPlan.launch(arrayOf("application/json","text/plain","application/octet-stream"))}){Text("导入新计划并预览")}
+            OutlinedButton({context.launchExternalPicker{progress.launch("YanXu-progress-${LocalDate.now()}.json")}}){Text("导出学习进度 JSON")}
+            OutlinedButton({context.launchExternalPicker{importPlan.launch(arrayOf("application/json","text/plain","application/octet-stream"))}}){Text("导入新计划并预览")}
             TextButton({undo=true},enabled=s.versions.any{it.undoJson.isNotBlank()}){Text("撤销最近导入的计划")}
             s.versions.filter{it.undoJson.isNotBlank() || it.id==PERSONAL_TIMETABLE_VERSION}.take(3).forEach{Text(it.description,style=MaterialTheme.typography.bodySmall)}
         } }

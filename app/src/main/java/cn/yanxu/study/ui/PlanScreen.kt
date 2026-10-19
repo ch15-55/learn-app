@@ -16,7 +16,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import cn.yanxu.study.guard.endExternalPicker
+import cn.yanxu.study.guard.launchExternalPicker
 import androidx.compose.ui.unit.dp
 import androidx.room.withTransaction
 import cn.yanxu.study.data.*
@@ -28,6 +31,7 @@ import java.util.UUID
 
 @Composable fun PlanScreen(vm: StudyViewModel,s: StudySnapshot,openQuiz:((String)->Unit)?=null,open: (String)->Unit) {
     var tab by rememberSaveable{mutableIntStateOf(0)}
+    var horizonPreview by remember{mutableStateOf<String?>(null)}
     Column(Modifier.fillMaxSize()) {
         PageHeader("为长期的进步，留出顺序。","${Planner.phase(s,LocalDate.now())} · 真实掌握决定下一步","学习规划 / PLAN")
         ScrollableTabRow(tab,edgePadding=16.dp,containerColor=MaterialTheme.colorScheme.background,divider={}) { listOf("周安排","知识树","学习路线","课表与时间","全程").forEachIndexed { i,t->Tab(tab==i,{tab=i},text={Text(t)})} }
@@ -43,7 +47,11 @@ import java.util.UUID
                         items(tasks.sortedBy{t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440},key={it.id}){DraggableTask(vm,s,it,openQuiz,open)}
                     }
                     item { TextButton({tab=4}){Text("更远的安排在全程计划")} }
-                    item { Button({vm.act("全程基础计划已更新"){vm.repo.planFoundation(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)))}}){Text("更新全程基础计划")} }
+                    item { Button({
+                        val from=maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate))
+                        var text=""
+                        vm.actResult({text=vm.repo.previewShift(from)}){err-> if(err==null)horizonPreview=text else vm.message.value=err}
+                    }){Text("查看重排差异")} }
                 }
             }
             1 -> KnowledgeTree(vm,s)
@@ -52,21 +60,33 @@ import java.util.UUID
             4 -> HorizonScreen(vm,s,open)
         } }
     }
+    horizonPreview?.let{text->
+        val from=maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate))
+        AlertDialog({horizonPreview=null},title={Text("重排前的差异")},text={Text(text)},confirmButton={TextButton({
+            horizonPreview=null
+            vm.act("全程基础计划已更新"){vm.repo.planFoundation(from)}
+        }){Text("确认重排")}},dismissButton={TextButton({horizonPreview=null}){Text("先不改")}})
+    }
 }
 
 @Composable private fun DraggableTask(vm: StudyViewModel,s: StudySnapshot,task: LearningTask,quiz:((String)->Unit)?,open: (String)->Unit) {
     val assignment=s.assignments.find{it.taskId==task.id}
     var drag by remember(task.id){mutableFloatStateOf(0f)}
+    var dragError by remember(task.id){mutableStateOf<String?>(null)}
     val step=with(LocalDensity.current){48.dp.toPx()}
     val modifier=if(assignment==null)Modifier else Modifier.graphicsLayer(translationY=drag).pointerInput(task.id,assignment.startMinute) {
         detectDragGesturesAfterLongPress(onDragCancel={drag=0f},onDragEnd={
             val change=kotlin.math.round(drag/step).toInt()*15;drag=0f
-            if(change!=0)vm.act("任务时间已调整"){
+            if(change!=0)vm.actResult({
                 vm.repo.moveTask(task,LocalDate.parse(task.date),assignment.startMinute+change,task.minutes,task.title,task.note,task.customSource)
+            }){err->
+                if(err==null)vm.message.value="任务时间已调整"
+                else dragError=err
             }
         }){change,amount->change.consume();drag+=amount.y}
     }
     TaskCard(task,s,modifier,onQuiz=if(task.nodeId.startsWith("custom-"))null else quiz?.let{action->{action(task.id)}}){open(task.id)}
+    dragError?.let{reason->AlertDialog({dragError=null},title={Text("这次拖动没有改期")},text={Text("$reason\n原安排还在。可以打开这项，用表单改日期或开始时间。")},confirmButton={TextButton({dragError=null;open(task.id)}){Text("打开这项去调整")}},dismissButton={TextButton({dragError=null}){Text("保留原安排")}})}
 }
 
 @Composable fun KnowledgeTree(vm: StudyViewModel,s: StudySnapshot) {
@@ -287,7 +307,9 @@ import java.util.UUID
     var category by remember{mutableStateOf(c?.category ?: "大学课程")}
     var attachment by remember{mutableStateOf(c?.attachment ?: "")}
     var preview by remember{mutableStateOf(false)}
-    val picker=rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()){uri->if(uri!=null)vm.act{
+    val context=LocalContext.current
+    val picker=rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()){uri->
+        context.endExternalPicker();if(uri!=null)vm.act{
         val file=vm.repo.importCourseImage(uri);kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){attachment=file;preview=true}
     }}
     AlertDialog(close,title={Text(if(c==null)"添加时间安排" else "编辑时间安排")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -297,7 +319,7 @@ import java.util.UUID
         Text("保存后只更新这一条周次规则，并检查与已有学习的冲突。",style=MaterialTheme.typography.bodySmall)
         Choice("重复规则",listOf("每周","单周","双周"),parity,{parity=it})
         Field("单次日期 YYYY-MM-DD（留空则按周重复）",exact,{exact=it})
-        OutlinedButton({picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))}){Text("导入课表截图并手动核对")}
+        OutlinedButton({context.launchExternalPicker{picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))}}){Text("导入课表截图并手动核对")}
         Text("截图作为参考保存，不自动识别。请核对上方课程、周次和时间后保存。",style=MaterialTheme.typography.bodySmall)
         if(attachment.isNotBlank())TextButton({preview=true}){Text("查看已选截图")}
     }},confirmButton={TextButton({vm.act("安排已保存"){

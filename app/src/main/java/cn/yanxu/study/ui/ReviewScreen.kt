@@ -134,18 +134,27 @@ import java.util.UUID
     var redo by remember{mutableStateOf<WrongQuestion?>(null)}
     var wrongFilter by rememberSaveable{mutableIntStateOf(2)}
     var wrongSubject by rememberSaveable{mutableStateOf("all")}
+    val todayText=LocalDate.now().toString()
     val visibleWrong=s.wrong.filter{w->
-        (wrongFilter==0 || (wrongFilter==1 && !w.resolved) || (wrongFilter==2 && w.dueDate<=LocalDate.now().toString() && !w.resolved)) &&
-            (wrongSubject=="all" || s.nodes.find{it.id==w.nodeId}?.subjectId==wrongSubject)
-    }.sortedWith(compareBy<WrongQuestion>{it.resolved}.thenBy{it.dueDate})
+        val noted=wrongNotedOn(w,todayText,s.record<String>("wrong-noted:${w.id}"))
+        val gate=when(wrongFilter){
+            0->true
+            1->!w.resolved
+            3->noted
+            else->(!w.resolved && w.dueDate<=todayText) || noted
+        }
+        gate && (wrongSubject=="all" || s.nodes.find{it.id==w.nodeId}?.subjectId==wrongSubject)
+    }.sortedWith(compareBy<WrongQuestion>{!wrongNotedOn(it,todayText,s.record<String>("wrong-noted:${it.id}"))}.thenBy{it.resolved}.thenBy{it.dueDate})
+    val notedToday=s.wrong.count{wrongNotedOn(it,todayText,s.record<String>("wrong-noted:${it.id}"))}
     LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         item {
-            Text("默认显示到期且未解决的错题。重做前不展开答案。一次重做一道，不把多道错题合成预测分。",style=MaterialTheme.typography.bodySmall)
+            Text(if(notedToday==0)"今天还没有新错题。到期未解决的仍在下面。" else "今天新记 $notedToday 题。还没到复习日的也会列在这里。",style=MaterialTheme.typography.bodySmall)
+            Text("默认同时显示到期未解决和今天新记的错题。重做前不展开答案。一次重做一道，不把多道错题合成预测分。",style=MaterialTheme.typography.bodySmall)
             val firstDue=s.wrong.filter{!it.resolved && it.dueDate<=LocalDate.now().toString()}.minByOrNull{it.dueDate}
             if(firstDue!=null)TextButton({redo=firstDue}){Text("重做最早到期的一题")}
         }
         item { Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-            listOf("全部","未解决","到期").forEachIndexed{i,label->FilterChip(wrongFilter==i,{wrongFilter=i},label={Text(label)})}
+            listOf("全部","未解决","到期","今天新增").forEachIndexed{i,label->FilterChip(wrongFilter==i,{wrongFilter=i},label={Text(label)})}
             FilterChip(wrongSubject=="all",{wrongSubject="all"},label={Text("全部科目")})
             subjectNames.forEach{(id,name)->FilterChip(wrongSubject==id,{wrongSubject=id},label={Text(name)})}
         } }

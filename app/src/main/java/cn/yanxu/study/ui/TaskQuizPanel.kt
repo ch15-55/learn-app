@@ -24,8 +24,10 @@ import cn.yanxu.study.engine.Encouragement
 @Composable fun TaskQuizPanel(vm:StudyViewModel,s:StudySnapshot,task:LearningTask,initialOpen:Boolean=false,onLeave:()->Unit={},onUseScore:(Int,Int)->Unit) {
     val draft=s.record<QuizDraft>("quiz-draft:${task.id}") ?: QuizDraft()
     val paper=taskQuiz(s,task)
-    val draftMatches=draft.active && draft.questions.size==5 && paper.questions.size==5 && draft.questions.map{it.id}==paper.questions.map{it.id} && draft.questions.map{it.stableKey()}==paper.questions.map{it.stableKey()}
+    val binding=s.record<TaskQuizBinding>("task-quiz:${task.id}")
+    val draftMatches=draft.active && paper.questions.size==5 && sameOrderedPaper(draft.questions,paper.questions)
     val bank=if(draftMatches)draft.questions else paper.questions
+    val shownSeal=if(bank.size==5)quizPaperSeal(binding?.assessmentId.orEmpty(),bank) else ""
     val attempt=s.attempts.filter{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")}.maxByOrNull{vm.repo.quizResult(it)?.submittedAt ?: 0}
     val saved=remember(attempt?.comment){vm.repo.quizResult(attempt)}
     var open by rememberSaveable(task.id){mutableStateOf(initialOpen && (bank.size==5 || saved!=null))}
@@ -44,7 +46,22 @@ import cn.yanxu.study.engine.Encouragement
     var page by rememberSaveable(task.id){mutableIntStateOf(if(draftMatches)draft.page.coerceIn(0,4) else 0)}
     var touched by rememberSaveable(task.id){mutableStateOf(false)}
     var sealed by rememberSaveable(task.id){mutableStateOf(false)}
+    var selectionSeal by rememberSaveable(task.id){mutableStateOf("")}
     val busy by vm.busy.collectAsState()
+    LaunchedEffect(shownSeal,reviewing){
+        if(reviewing || shownSeal.isEmpty())return@LaunchedEffect
+        if(selectionSeal.isEmpty()){
+            if(selections.any{it!=0})selectionSeal=shownSeal
+            return@LaunchedEffect
+        }
+        if(selectionSeal!=shownSeal){
+            selections=List(5){0}
+            independence=-1
+            page=0
+            selectionSeal=""
+            touched=false
+        }
+    }
     fun currentDraft()=QuizDraft(selections,independence,page,true,bank)
     LaunchedEffect(selections,independence,page,reviewing,touched,sealed,bank.size){
         if(!sealed && touched && !reviewing && bank.size==5){
@@ -101,18 +118,13 @@ import cn.yanxu.study.engine.Encouragement
                 }
                 LinearProgressIndicator(progress={(page+1)/5f},modifier=Modifier.fillMaxWidth(),drawStopIndicator={})
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=scroll,contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
-                    if(reviewing && saved!=null)item { SurfaceCard {
-                        Text("答对 ${saved.correctCount} / 5 · ${saved.accuracy}%",style=MaterialTheme.typography.headlineSmall)
-                        MotivationPanel(vm)
-                        Text("每次作答单独保存。重做不换题，也不算一次新的首测。多选题全部选对才得分。",style=MaterialTheme.typography.bodySmall)
-                        FilledTonalButton({onUseScore(saved.accuracy,saved.independence);open=false},Modifier.fillMaxWidth()){Text("用于本次自评")}
-                        if(bank.size==5)TextButton({
-                            reviewing=false;touched=false;sealed=true;selections=List(5){0};independence=-1;page=0
-                            val epoch=vm.bumpDraftEpoch("quiz-draft:${task.id}")
-                            vm.saveQuizDraft(task.id,QuizDraft(active=false),epoch)
-                            sealed=false
-                        }){Text("重新独立作答")}
-                    } }
+                    if(reviewing && saved!=null)item {
+                        val thisCorrect=question.correct(selections[page].let{mask->(0..3).filter{mask and (1 shl it)!=0}.toSet()})
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
+                            Text("${saved.correctCount}/5 · ${saved.accuracy}% · "+if(thisCorrect)"这题答对" else "这题答错",style=MaterialTheme.typography.titleSmall)
+                            TextButton({onUseScore(saved.accuracy,saved.independence);open=false}){Text("用于本次自评")}
+                        }
+                    }
                     item {
                         Text(if(question.multiple)"多选 · 请选择所有正确选项" else "单选 · 请选择一个答案",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
                         Spacer(Modifier.height(8.dp))
@@ -131,6 +143,7 @@ import cn.yanxu.study.engine.Encouragement
                                 val change={
                                     if(!reviewing){
                                         touched=true
+                                        selectionSeal=shownSeal
                                         selections=selections.toMutableList().also{it[page]=if(question.multiple)it[page] xor (1 shl i) else 1 shl i}
                                     }
                                 }
@@ -149,9 +162,19 @@ import cn.yanxu.study.engine.Encouragement
                         }
                     }
                     if(reviewing)item { SurfaceCard {
-                        Text(if(question.correct(selections[page].let{mask->(0..3).filter{mask and (1 shl it)!=0}.toSet()}))"本题答对了" else "把这一处再弄清楚",style=MaterialTheme.typography.titleMedium)
                         Text("正确答案："+question.answers.joinToString("、"){('A'+it).toString()},color=MaterialTheme.colorScheme.primary)
                         Text(question.explanation,style=MaterialTheme.typography.bodyMedium)
+                    } }
+                    if(reviewing && saved!=null && page==4)item { SurfaceCard {
+                        Text("答对 ${saved.correctCount} / 5 · ${saved.accuracy}%",style=MaterialTheme.typography.titleMedium)
+                        MotivationPanel(vm)
+                        Text("每次作答单独保存。重做不换题，也不算一次新的首测。",style=MaterialTheme.typography.bodySmall)
+                        if(bank.size==5)TextButton({
+                            reviewing=false;touched=false;sealed=true;selections=List(5){0};independence=-1;page=0;selectionSeal=""
+                            val epoch=vm.bumpDraftEpoch("quiz-draft:${task.id}")
+                            vm.saveQuizDraft(task.id,QuizDraft(active=false),epoch)
+                            sealed=false
+                        }){Text("重新独立作答")}
                     } }
                     if(!reviewing && page==4)item {
                         Choice("这次是怎样完成的？",listOf("独立完成，未参考答案","借助了提示或资料"),independence,{independence=it})
@@ -168,7 +191,8 @@ import cn.yanxu.study.engine.Encouragement
                                 sealed=true
                                 vm.bumpDraftEpoch("quiz-draft:${task.id}")
                                 vm.act("测验已保存，先看懂错因，再继续前进"){
-                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence,bank.map{it.id},quizScopeFingerprint(task,s.progress(task.nodeId)))
+                                    if(selectionSeal.isNotEmpty() && selectionSeal!=shownSeal)error("这份小测已经换成另一版，旧的选择不能记到新卷上")
+                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence,bank.map{it.id},quizScopeFingerprint(task,s.progress(task.nodeId)),binding?.assessmentId,shownSeal)
                                 }
                             },Modifier.weight(1f),enabled=!busy && bank.size==5 && independence>=0 && selections.all{it!=0}){Text("提交测验")}
                         }

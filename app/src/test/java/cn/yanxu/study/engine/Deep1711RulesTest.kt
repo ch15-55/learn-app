@@ -182,6 +182,7 @@ class Deep1711RulesTest {
         val again = vocabularyQuestions("task", 0, progress, Random(7))
         assertEquals(first.map { it.options to it.answers }, again.map { it.options to it.answers })
         assertTrue(first.any { it.answers != listOf(0) })
+        assertTrue(first.none { it.prompt.contains("哪些词出现") })
         first.forEach { q ->
             q.validate()
             assertEquals(4, q.options.distinct().size)

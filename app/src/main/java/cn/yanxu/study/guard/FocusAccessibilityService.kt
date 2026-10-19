@@ -38,12 +38,13 @@ class FocusAccessibilityService : AccessibilityService() {
         if(pkg==null)return
         val keyboard = Settings.Secure.getString(contentResolver,Settings.Secure.DEFAULT_INPUT_METHOD)?.substringBefore('/')
         val dialer = getSystemService(TelecomManager::class.java).defaultDialerPackage
-        if (FocusPolicy.allowed(pkg,packageName,dialer,keyboard,guard.messagingAllowed())) return
+        val picker=guard.externalPickerOpen()
+        if (FocusPolicy.allowed(pkg,packageName,dialer,keyboard,guard.messagingAllowed(),picker)) return
         // During a permitted app's first frame the accessibility root can still belong to
         // the previous app. Recheck after the transition rather than interrupting it.
         val incoming=incomingPackage
         val age=SystemClock.uptimeMillis()-incomingAt
-        val permittedIncoming=incoming!=null && (FocusPolicy.allowed(incoming,packageName,dialer,keyboard,guard.messagingAllowed()) || packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(incoming),0)!=null)
+        val permittedIncoming=incoming!=null && (FocusPolicy.allowed(incoming,packageName,dialer,keyboard,guard.messagingAllowed(),picker) || packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(incoming),0)!=null)
         if(incoming!=null && incoming!=pkg && age<1500 && permittedIncoming) {
             handler.postDelayed({checkForeground()},(1500-age).coerceAtLeast(1))
             return

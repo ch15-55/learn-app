@@ -83,4 +83,43 @@ object StudyMaterials {
         // lineSequence 在文本以换行结尾时会多给出一行空串，不能把它写进书名或收尾。
         return values.mapValues{(_,value)->value.trimEnd('\n')}
     }
+
+    /** 首页焦点：当前小节做标题，书名用短名。完整书名留在展开里。 */
+    fun focusHeading(customSource:String, fallbackTitle:String): Pair<String,String> {
+        val section=cn.yanxu.study.engine.FoundationHorizon.sourceField(customSource,"小节").ifBlank {
+            cn.yanxu.study.engine.FoundationHorizon.sourceField(customSource,"章节").substringAfterLast('→').trim()
+        }.ifBlank { fallbackTitle.substringAfterLast('·').trim() }
+        return section.ifBlank { fallbackTitle } to shortBookName(cn.yanxu.study.engine.FoundationHorizon.sourceField(customSource,"书籍"))
+    }
+
+    fun shortBookName(raw:String):String {
+        val clean=raw.substringBefore('（').trim()
+        if(clean.isBlank())return ""
+        val inner=Regex("《([^》]+)》").find(clean)?.groupValues?.get(1).orEmpty()
+        val who=clean.substringBefore('《').substringBefore('：').trim()
+        val what=when {
+            inner.contains("高等数学") -> "高等数学"
+            inner.contains("线性代数") -> "线性代数"
+            inner.contains("概率") -> "概率论"
+            inner.contains("计算机网络") -> "计算机网络"
+            inner.contains("组成原理") -> "计算机组成"
+            inner.contains("操作系统") -> "操作系统"
+            inner.contains("数据结构") -> "数据结构"
+            inner.contains("英语") -> "英语一"
+            inner.contains("通关讲义") -> "通关讲义"
+            inner.isNotBlank() -> inner.substringAfterLast('·').take(8)
+            else -> ""
+        }
+        return listOf(who,what).filter{it.isNotBlank()}.joinToString(" · ").ifBlank{clean.take(12)}
+    }
+
+    /** 展开材料时去掉「依赖：无」和内部绑定行，避免占掉首页。 */
+    fun materialSummary(customSource:String):String = customSource.lineSequence().filter{line->
+        if(!line.contains('：'))return@filter line.isNotBlank()
+        val key=line.substringBefore('：').trim()
+        val value=line.substringAfter('：').trim()
+        if(key=="绑定")return@filter false
+        if(key=="依赖" && (value.isBlank() || value=="无" || value.startsWith("无")))return@filter false
+        true
+    }.joinToString("\n")
 }

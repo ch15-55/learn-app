@@ -19,10 +19,17 @@ import kotlinx.coroutines.flow.first
 import java.time.*
 import java.util.concurrent.TimeUnit
 
+/** 数据本身不合法就停止重试。临时读写失败才重试，连续多次仍失败则停止，避免无限循环。 */
+fun workerResult(error: Throwable, attempt: Int): androidx.work.ListenableWorker.Result = when(cn.yanxu.study.engine.workerOutcome(error, attempt)) {
+    "cancel" -> throw error
+    "failure" -> androidx.work.ListenableWorker.Result.failure()
+    else -> androidx.work.ListenableWorker.Result.retry()
+}
+
 class TaskRolloverWorker(context:Context,params:WorkerParameters):CoroutineWorker(context,params) {
     override suspend fun doWork():Result {
         val repo=(applicationContext as YanXuApp).repository
-        return try {reconcile(applicationContext,repo);Result.success()}catch(e:Exception){Result.retry()}
+        return try {reconcile(applicationContext,repo);Result.success()}catch(e:Exception){workerResult(e,runAttemptCount)}
     }
     companion object {
         const val KEY="roast-rollover"

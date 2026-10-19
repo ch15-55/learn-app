@@ -10,13 +10,25 @@ object FocusPolicy {
         val left = if (session.boot == boot) session.endElapsed - elapsed else session.endWall - wall
         return left.coerceIn(0, HOUR)
     }
-    fun allowed(pkg: String, own: String, dialer: String?, keyboard: String?,messaging:Boolean=true): Boolean =
+    /** 只在用户刚刚主动打开相机、选图或文件选择时放行，平时不放行。 */
+    val externalPickerPackages = setOf(
+        "com.android.camera", "com.android.camera2", "com.google.android.GoogleCamera",
+        "com.android.documentsui", "com.google.android.documentsui",
+        "com.android.providers.media.module", "com.google.android.apps.photos",
+        "com.android.gallery3d", "com.google.android.photopicker", "com.android.photopicker"
+    )
+    fun allowed(pkg: String, own: String, dialer: String?, keyboard: String?, messaging:Boolean=true, externalPicker:Boolean=false): Boolean =
         pkg == own || pkg == dialer || pkg == keyboard || (messaging && pkg in setOf("com.tencent.mobileqq","com.tencent.mm")) || pkg in setOf(
             "android", "com.android.systemui",
             "com.android.settings", "com.android.phone", "com.android.server.telecom",
             "com.android.incallui", "com.google.android.dialer", "com.android.dialer",
             "com.android.emergency", "com.google.android.permissioncontroller", "com.android.permissioncontroller"
-        )
+        ) || (externalPicker && pkg in externalPickerPackages)
+
+    /** 选择流程超过这个时间还没回到应用，就不再放行。 */
+    const val PICKER_WINDOW = 120_000L
+    fun pickerStillOpen(startedElapsed: Long, nowElapsed: Long): Boolean =
+        startedElapsed >= 0 && nowElapsed >= startedElapsed && nowElapsed - startedElapsed <= PICKER_WINDOW
 }
 
 /** Each round starts its own monotonic wait; a cancelled dialog loses all progress. */

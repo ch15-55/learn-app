@@ -10,10 +10,18 @@ import cn.yanxu.study.engine.*
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import java.io.File
+import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.time.LocalDate
 import java.util.UUID
 import java.util.zip.*
+
+/** 能原子替换的文件才覆盖原件。已有内容的地址改写新版本，不先截断唯一旧文件。空的新建文档在校验后写入。 */
+fun backupPublishAction(fileScheme:Boolean, existingBytes:Long, atomicSupported:Boolean):String = when {
+    fileScheme && atomicSupported -> "replace-atomic"
+    !fileScheme && existingBytes<=0L -> "write-verified"
+    else -> "new-version"
+}
 
 data class RestorePreview(val staging: File, val bundle: BackupBundle, val safetyNote: String = "", val omittedAttachments: List<String> = emptyList())
 data class ImportedPlan(val tasks: List<LearningTask>, val assignments: List<TaskAssignment>, val replacedIds:List<String> = emptyList(), val fingerprint:String="")
@@ -51,6 +59,17 @@ class BackupManager(private val repo: Repository) {
     private fun digest(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
     suspend fun export(uri: Uri,recordExport:Boolean=true) {
+        val temp=File(repo.context.cacheDir,"export-${UUID.randomUUID()}.zip")
+        try {
+            writeExportZip(temp)
+            discard(preview(Uri.fromFile(temp)))
+            publishVerified(uri,temp)
+            if(recordExport)repo.putRecord("last-external-backup",System.currentTimeMillis())
+        } finally { temp.delete() }
+    }
+
+    /** 先在临时文件里写完并留给 preview 校验。这里不打开目标地址。 */
+    private suspend fun writeExportZip(file: File) {
         val s=repo.snapshot()
         val bundle=BackupBundle(exportedAt=System.currentTimeMillis(),data=s)
         val hashes=JsonObject()
@@ -61,7 +80,7 @@ class BackupManager(private val repo: Repository) {
         val data=repo.gson.toJson(bundle).toByteArray(Charsets.UTF_8)
         val preferences=repo.exportPreferences().toByteArray(Charsets.UTF_8)
         require(data.size<=32L*1024*1024 && preferences.size<=32L*1024*1024 && data.size+preferences.size+files.sumOf{it.length()}+2L*1024*1024<=maxBytes && files.size<=19999){"备份超过恢复容量限制，请先清理附件"}
-        repo.context.contentResolver.openOutputStream(uri,"wt")!!.use { stream -> ZipOutputStream(stream).use { zip ->
+        file.outputStream().use { stream -> ZipOutputStream(stream).use { zip ->
             var written=0L
             fun put(name: String, bytes: ByteArray) { written+=bytes.size;require(bytes.size<=32L*1024*1024 && written<=maxBytes){"备份超过恢复容量限制"};hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
             put("data.json",data)
@@ -69,7 +88,37 @@ class BackupManager(private val repo: Repository) {
             files.forEach{put("evidence/${it.name}",it.readBytes())}
             val manifest=hashes.toString().toByteArray();require(written+manifest.size<=maxBytes && manifest.size<=32L*1024*1024){"备份超过恢复容量限制"};zip.putNextEntry(ZipEntry("checksums.json")); zip.write(manifest); zip.closeEntry()
         } }
-        if(recordExport)repo.putRecord("last-external-backup",System.currentTimeMillis())
+    }
+
+    private fun destinationBytes(uri: Uri): Long = try {
+        repo.context.contentResolver.openFileDescriptor(uri,"r")?.use{it.statSize.coerceAtLeast(0)} ?: 0L
+    } catch(_: Exception) { 0L }
+
+    /** 校验已经通过。文件地址原子替换；不能原子替换或目标已有内容时另存，不截断旧文件。 */
+    private fun publishVerified(uri: Uri, verified: File) {
+        if(uri.scheme=="file") {
+            val dest=File(uri.path ?: error("备份位置无效"))
+            dest.parentFile?.mkdirs()
+            val partial=File(dest.parentFile, dest.name+".partial")
+            verified.copyTo(partial, overwrite=true)
+            try {
+                java.nio.file.Files.move(partial.toPath(), dest.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+            } catch(_: Exception) {
+                val versioned=File(dest.parentFile, "${dest.nameWithoutExtension}-${System.currentTimeMillis()}.zip")
+                val kept=runCatching{partial.copyTo(versioned, overwrite=false)}.getOrNull()?.isFile==true
+                partial.delete()
+                if(!kept)throw IllegalStateException("这个位置不能原子替换，新备份也没有写成独立文件。原来的文件没有被截断。")
+                throw IllegalStateException("这个位置不能原子替换。新备份已写成 ${versioned.name}，原来的文件没有被截断。")
+            }
+            return
+        }
+        if(backupPublishAction(false, destinationBytes(uri), false)=="new-version") {
+            val dir=File(repo.context.filesDir,"exports").apply{mkdirs()}
+            val copy=File(dir,"yanxu-${System.currentTimeMillis()}.zip")
+            verified.copyTo(copy, overwrite=false)
+            throw IllegalStateException("这个位置已有备份，不能先截断唯一旧文件。新备份已留在应用内 ${copy.name}。")
+        }
+        repo.context.contentResolver.openOutputStream(uri,"wt")!!.use { out -> verified.inputStream().use{it.copyTo(out)} }
     }
 
     fun discard(preview: RestorePreview) { preview.staging.deleteRecursively() }

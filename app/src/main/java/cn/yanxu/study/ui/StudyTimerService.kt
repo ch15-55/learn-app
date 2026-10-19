@@ -40,7 +40,8 @@ class StudyTimerService:Service() {
             }
             val requested=intent?.getStringExtra("task")
             if(requested!=null && requested!=prefs.getString("task",null)) {
-                prefs.edit().putString("task",requested).putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",SystemClock.elapsedRealtime()).putInt("boot",boot()).commit()
+                val nowElapsed=SystemClock.elapsedRealtime()
+                prefs.edit().putString("task",requested).putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putInt("boot",boot()).putLong("carried",0).putLong("savedSlice",0).commit()
             }
             val id=prefs.getString("task",null)
             if(id==null){stopSelf();return@withLock}
@@ -50,26 +51,52 @@ class StudyTimerService:Service() {
                 if(current.status=="未开始")repo.dao.putTasks(listOf(current.copy(status="学习中")))
             }
             task.value=id
-            ticker=scope.launch {while(isActive){flush();delay(1000)}}
-        }}.invokeOnCompletion{error->if(error!=null){prefs.edit().clear().commit();task.value=null;stopSelf()}}
+            ticker=scope.launch {
+                try { while(isActive){flush();delay(1000)} }
+                catch(e: Exception) {
+                    if(e is kotlinx.coroutines.CancellationException) throw e
+                    prefs.edit().clear().commit();task.value=null;seconds.value=0
+                    stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
+                }
+            }
+        }}.invokeOnCompletion{error->if(error!=null){prefs.edit().clear().commit();task.value=null;seconds.value=0;stopSelf()}}
         return START_STICKY
     }
     private suspend fun flush(force:Boolean=false) {
         val id=prefs.getString("task",null) ?: return
         val anchor=prefs.getLong("elapsed",0)
-        if(!cn.yanxu.study.engine.timerAnchorValid(prefs.getInt("boot",-2),boot(),anchor,SystemClock.elapsedRealtime())){prefs.edit().clear().commit();task.value=null;seconds.value=0;return}
-        val duration=((SystemClock.elapsedRealtime()-anchor)/1000).coerceIn(0,86400)
-        seconds.value=duration
-        if(!force && duration%5!=0L && task.value!=null)return
+        val nowElapsed=SystemClock.elapsedRealtime()
+        val decision=cn.yanxu.study.engine.timerResume(prefs.getInt("boot",-2),boot(),anchor,prefs.getLong("lastBeat",0),nowElapsed)
+        if(decision=="discard-reboot"){
+            prefs.edit().clear().commit();task.value=null;seconds.value=0
+            stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return
+        }
+        if(decision=="discard-gap"){
+            val carried=prefs.getLong("carried",0)+prefs.getLong("savedSlice",0)
+            prefs.edit().putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putLong("carried",carried).putLong("savedSlice",0).commit()
+            seconds.value=carried
+            return
+        }
+        val duration=((nowElapsed-anchor)/1000).coerceIn(0,86400)
+        val carried=prefs.getLong("carried",0)
+        seconds.value=(carried+duration).coerceAtMost(86400)
+        if(!force && duration%5!=0L && task.value!=null){prefs.edit().putLong("lastBeat",nowElapsed).commit();return}
         val session=prefs.getString("session",null) ?: return
         val start=Instant.ofEpochMilli(prefs.getLong("wall",System.currentTimeMillis()))
         val entries=sessionSlices(session,id,start,duration,ZoneId.systemDefault(),System.currentTimeMillis())
-        val ended=repo.db.withTransaction{
-            val current=repo.dao.tasks().find{it.id==id}
-            if(current!=null)repo.dao.putSessions(entries)
-            current==null || current.finished() || current.status=="已延期"
+        val ended=try {
+            repo.db.withTransaction{
+                val current=repo.dao.tasks().find{it.id==id}
+                if(current!=null)repo.dao.putSessions(entries)
+                current==null || current.finished() || current.status=="已延期"
+            }
+        } catch(e: Exception) {
+            if(e is kotlinx.coroutines.CancellationException) throw e
+            prefs.edit().clear().commit();task.value=null;seconds.value=0
+            stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return
         }
-        if(duration==86400L || ended){prefs.edit().clear().commit();task.value=null;seconds.value=0;stopSelf()}
+        prefs.edit().putLong("lastBeat",nowElapsed).putLong("savedSlice",duration).commit()
+        if(duration==86400L || ended){prefs.edit().clear().commit();task.value=null;seconds.value=0;stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()}
     }
     override fun onDestroy(){scope.cancel();super.onDestroy()}
     companion object {

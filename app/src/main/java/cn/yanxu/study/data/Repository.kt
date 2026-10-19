@@ -242,11 +242,17 @@ class Repository(val context: Context, val db: StudyDatabase) {
         require(s.images.any { it.taskId==task.id } || s.attempts.any{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")} || locatedNow || waiver.isNotBlank()) { "请提交学习证据，或说明没有照片的原因。" }
         val date=LocalDate.now()
         require(LocalDate.parse(task.date)<=date) { "未来任务可预览，请调整到实际学习日期后再提交。" }
-        val appliedQuiz=s.attempts.filter{it.taskId==task.id}.mapNotNull{quizResult(it)}.filter{it.questions.any{q->q.isApplied()}}.maxByOrNull{it.submittedAt}
-        val recordedMode=if(mode=="基础" && appliedQuiz!=null)"应用小测" else mode
-        val result=Planner.review(s.mastery.find { it.nodeId==task.nodeId },task.nodeId,date,accuracy,independence,s.profile.reviewIntervals.split(',').map{it.trim().toInt()},recordedMode,s.attempts)
-        dao.putAttempts(listOf(PracticeAttempt(UUID.randomUUID().toString(),task.id,task.nodeId,date.toString(),accuracy,independence,mode,note)))
-        dao.putMastery(listOf(result.mastery)); dao.putReviews(listOf(result.review))
+        val binding=s.record<TaskQuizBinding>("task-quiz:${task.id}")
+        val bindingCurrent=binding!=null && binding.fingerprint==quizScopeFingerprint(current,s.progress(task.nodeId)) && binding.questions.legalPaper()
+        val adopted=adoptObjectiveEvidence(mode,accuracy,independence,bindingCurrent,binding?.questions.orEmpty(),
+            s.attempts.filter{it.taskId==task.id}.mapNotNull{attempt->quizResult(attempt)?.let{attempt.id to it}})
+        val reviewAccuracy=adopted?.accuracy ?: accuracy
+        val reviewIndependence=adopted?.independence ?: independence
+        val recordedMode=if(adopted!=null)"应用小测" else mode
+        val attemptId=UUID.randomUUID().toString()
+        val storedNote=if(adopted==null)note else listOf(note,"采用客观成绩：${adopted.attemptId}").filter{it.isNotBlank()}.joinToString("\n")
+        val completionAttempt=PracticeAttempt(attemptId,task.id,task.nodeId,date.toString(),reviewAccuracy,reviewIndependence,recordedMode,storedNote)
+        val result=Planner.review(s.mastery.find { it.nodeId==task.nodeId },task.nodeId,date,reviewAccuracy,reviewIndependence,s.profile.reviewIntervals.split(',').map{it.trim().toInt()},recordedMode,s.attempts+completionAttempt)
         val saved=s.progress(task.nodeId)
         if(bookUpdate!=null){
             require(bookUpdate.nodeId==task.nodeId && bookUpdate.locator.isNotBlank()){"请确认实际书签与下一题"}
@@ -256,13 +262,106 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val sectionCount=cn.yanxu.study.engine.OwnedBooks.sectionCount(task.nodeId)
         val base=if(bookUpdate==null) saved else saved.commitSection(bookUpdate.sectionIndex,bookUpdate.sectionFinished,sectionCount,bookUpdate.book,bookUpdate.edition,bookUpdate.locator,bookUpdate.nextExercise,bookUpdate.vocabulary,bookUpdate.passage)
         val stored=base.copy(completedUnits=saved.completedUnits+1)
+        val touchedCursor=node.subjectId=="english" && bookUpdate!=null
+        val touchedVocabulary=node.id=="english-129"
+        val hadProgress=s.versions.any{it.id=="book-progress:${task.nodeId}"}
+        val hadCursor=s.versions.any{it.id=="book-cursor:english"}
+        val hadVocabulary=s.versions.any{it.id=="vocabulary-history"}
+        val previousVocabulary=if(hadVocabulary)s.record<List<String>>("vocabulary-history") else null
+        val writtenVocabulary=if(touchedVocabulary)(previousVocabulary.orEmpty()+stored.wordPairs().map{it.first.lowercase()}).distinct() else null
+        putRecord("completion-undo:${task.id}",CompletionUndo(
+            task.id,task.nodeId,attemptId,date.toString(),current.status,current.evidenceWaiver,current.note,
+            s.mastery.find{it.nodeId==task.nodeId},s.reviews.find{it.nodeId==task.nodeId},
+            if(hadProgress)saved else null,stored,
+            if(hadCursor)s.record<BookProgress>("book-cursor:english") else null,if(touchedCursor)stored else null,
+            previousVocabulary,writtenVocabulary,touchedCursor,touchedVocabulary
+        ))
+        dao.putAttempts(listOf(completionAttempt))
+        dao.putMastery(listOf(result.mastery)); dao.putReviews(listOf(result.review))
         putRecord("book-progress:${task.nodeId}",stored)
-        if(node.subjectId=="english" && bookUpdate!=null)putRecord("book-cursor:english",stored)
-        if(node.id=="english-129") {
-            val learned=s.record<List<String>>("vocabulary-history").orEmpty()
-            putRecord("vocabulary-history",(learned+stored.wordPairs().map{it.first.lowercase()}).distinct())
-        }
+        if(touchedCursor)putRecord("book-cursor:english",stored)
+        if(touchedVocabulary)putRecord("vocabulary-history",writtenVocabulary.orEmpty())
         dao.putTasks(listOf(current.copy(status="等待复习",evidenceWaiver=waiver,note=note)))
+        appendCompletionAudit(task.id,attemptId,"完成",if(adopted==null)"自评" else "采用客观成绩：${adopted.attemptId}")
+    }
+
+    private suspend fun appendCompletionAudit(taskId:String,attemptId:String,action:String,reason:String) {
+        val log=snapshot().record<List<CompletionAuditEntry>>("completion-audit").orEmpty()
+        putRecord("completion-audit",log+CompletionAuditEntry(taskId,attemptId,action,reason,LocalDate.now().toString()))
+    }
+
+    private fun guardCompletionEdit(saved:CompletionUndo,snap:StudySnapshot) {
+        val finished=snap.tasks.filter{it.nodeId==saved.nodeId && it.finished()}.map{it.id to it.date}
+        require(!completionUndoBlocked(saved.nodeId,saved.taskId,saved.attemptId,saved.completedOn,snap.attempts,finished)){"这项之后已有新的学习记录，没有改动这次完成。"}
+        val attempt=snap.attempts.firstOrNull{it.id==saved.attemptId} ?: error("这次完成记录已经不在")
+        val intervals=snap.profile.reviewIntervals.split(',').map{it.trim().toInt()}
+        val expected=Planner.review(saved.previousMastery,saved.nodeId,LocalDate.parse(attempt.date),attempt.accuracy,attempt.independence,intervals,attempt.mode,snap.attempts)
+        require(snap.mastery.find{it.nodeId==saved.nodeId}==expected.mastery && snap.reviews.find{it.nodeId==saved.nodeId}==expected.review){"掌握或复习安排在这次完成之后又变过，没有改动。"}
+        val progress=if(snap.versions.any{it.id=="book-progress:${saved.nodeId}"})snap.progress(saved.nodeId) else null
+        require(progress==saved.writtenProgress){"书签在这次完成之后又变过，没有改动。"}
+        if(saved.touchedCursor)require(snap.record<BookProgress>("book-cursor:english")==saved.writtenCursor){"英语书签在这次完成之后又变过，没有改动。"}
+        if(saved.touchedVocabulary)require(snap.record<List<String>>("vocabulary-history")==saved.writtenVocabulary){"词表记录在这次完成之后又变过，没有改动。"}
+    }
+
+    /** 收回这次完成对掌握、复习、书签和统计的影响。小测原卷、照片和更早的记录保留。 */
+    suspend fun undoCompletion(taskId:String,reason:String) = db.withTransaction {
+        require(reason.isNotBlank()){"请写下撤销原因"}
+        val snap=snapshot()
+        val saved=snap.record<CompletionUndo>("completion-undo:$taskId") ?: error("这次完成没有可撤销的记录")
+        guardCompletionEdit(saved,snap)
+        dao.deleteAttempt(saved.attemptId)
+        if(saved.previousMastery!=null)dao.putMastery(listOf(saved.previousMastery)) else dao.deleteMastery(saved.nodeId)
+        if(saved.previousReview!=null)dao.putReviews(listOf(saved.previousReview)) else dao.deleteReview(saved.nodeId)
+        if(saved.previousProgress!=null)putRecord("book-progress:${saved.nodeId}",saved.previousProgress) else dao.deleteVersion("book-progress:${saved.nodeId}")
+        if(saved.touchedCursor){
+            if(saved.previousCursor!=null)putRecord("book-cursor:english",saved.previousCursor) else dao.deleteVersion("book-cursor:english")
+        }
+        if(saved.touchedVocabulary){
+            if(saved.previousVocabulary!=null)putRecord("vocabulary-history",saved.previousVocabulary) else dao.deleteVersion("vocabulary-history")
+        }
+        val task=snap.tasks.first{it.id==taskId}
+        dao.putTasks(listOf(task.copy(status=saved.previousStatus,evidenceWaiver=saved.previousWaiver,note=saved.previousNote)))
+        dao.deleteVersion("completion-undo:$taskId")
+        appendCompletionAudit(taskId,saved.attemptId,"撤销",reason)
+    }
+
+    /** 更正这次完成的分数，并从完成前的掌握重新计算。不新开一次完成，也不改小测原卷。 */
+    suspend fun correctCompletion(taskId:String,accuracy:Int,independence:Int,mode:String,reason:String) = db.withTransaction {
+        require(reason.isNotBlank()){"请写下更正原因"}
+        require(accuracy in 0..100 && independence in 0..3){"请填写这次更正的正确率和独立程度"}
+        val snap=snapshot()
+        val saved=snap.record<CompletionUndo>("completion-undo:$taskId") ?: error("这次完成没有可更正的记录")
+        guardCompletionEdit(saved,snap)
+        val binding=snap.record<TaskQuizBinding>("task-quiz:$taskId")
+        val bindingCurrent=binding!=null && binding.fingerprint==quizScopeFingerprint(snap.tasks.first{it.id==taskId},snap.progress(saved.nodeId)) && binding.questions.legalPaper()
+        val adopted=adoptObjectiveEvidence(mode,accuracy,independence,bindingCurrent,binding?.questions.orEmpty(),
+            snap.attempts.filter{it.taskId==taskId}.mapNotNull{attempt->quizResult(attempt)?.let{attempt.id to it}})
+        val reviewAccuracy=adopted?.accuracy ?: accuracy
+        val reviewIndependence=adopted?.independence ?: independence
+        val recordedMode=if(adopted!=null)"应用小测" else mode
+        val previous=snap.attempts.first{it.id==saved.attemptId}
+        val updated=previous.copy(accuracy=reviewAccuracy,independence=reviewIndependence,mode=recordedMode,comment=listOf(reason,if(adopted==null)"" else "采用客观成绩：${adopted.attemptId}").filter{it.isNotBlank()}.joinToString("\n"))
+        val attempts=snap.attempts.map{if(it.id==saved.attemptId)updated else it}
+        val intervals=snap.profile.reviewIntervals.split(',').map{it.trim().toInt()}
+        val result=Planner.review(saved.previousMastery,saved.nodeId,LocalDate.parse(previous.date),reviewAccuracy,reviewIndependence,intervals,recordedMode,attempts)
+        dao.putAttempts(listOf(updated))
+        dao.putMastery(listOf(result.mastery)); dao.putReviews(listOf(result.review))
+        appendCompletionAudit(taskId,saved.attemptId,"更正",reason)
+    }
+
+    /** 写入前的短投影。确认前不改任务。 */
+    suspend fun previewShift(from: LocalDate, now: LocalDateTime = LocalDateTime.now()): String {
+        val before=snapshot()
+        val today=now.toLocalDate()
+        val minute=if(from==today)((now.hour*60+now.minute+4)/5*5).coerceAtMost(1440) else 0
+        val projected=if(before.versions.any{it.id==FoundationHorizon.RECORD})FoundationHorizon.project(before,from,minute).tasks
+        else {
+            val kept=before.tasks.filter{!before.replannable(it,from)}
+            val memory=before.copy(tasks=kept,assignments=before.assignments.filter{a->kept.any{it.id==a.taskId}})
+            Planner.generate(memory,from,7,minute,today).tasks
+        }
+        val current=before.tasks.filter{it.date>=from.toString() && !it.finished() && it.status!="已延期"}
+        return "这是写入前的投影，确认后才会改未开始的任务。已有学习记录保留。\n"+replanDiffText(current,projected.filter{it.date>=from.toString()})
     }
 
     suspend fun toggleStep(taskId: String,step: Int) = db.withTransaction {
@@ -271,9 +370,10 @@ class Repository(val context: Context, val db: StudyDatabase) {
         dao.putTasks(listOf(current.copy(steps=current.steps xor (1 shl step))))
     }
 
-    suspend fun saveSession(task: LearningTask, id: String, seconds: Long) {
+    suspend fun saveSession(task: LearningTask, id: String, seconds: Long, day: LocalDate = LocalDate.now()) {
         require(seconds in 0..86400)
-        dao.putSessions(listOf(LearningSession(id,task.id,LocalDate.now().toString(),seconds,System.currentTimeMillis())))
+        require(!day.isAfter(LocalDate.now())){"补记不能写成未来日期"}
+        dao.putSessions(listOf(LearningSession(id,task.id,day.toString(),seconds,System.currentTimeMillis())))
     }
 
     suspend fun attach(taskId: String, uri: Uri, caption: String, correction: Boolean, asCode: Boolean = false) = withContext(Dispatchers.IO) {
@@ -325,7 +425,9 @@ class Repository(val context: Context, val db: StudyDatabase) {
     suspend fun addWrong(task: LearningTask, image: EvidenceImage?, type: String, reason: String, solution: String) = db.withTransaction {
         require(reason.isNotBlank()) { "请记录出错原因" }
         val due=LocalDate.now().plusDays(1).toString()
-        dao.putWrong(listOf(WrongQuestion(UUID.randomUUID().toString(),task.id,task.nodeId,image?.id,type,reason,solution,due)))
+        val id=UUID.randomUUID().toString()
+        dao.putWrong(listOf(WrongQuestion(id,task.id,task.nodeId,image?.id,type,reason,solution,due)))
+        putRecord("wrong-noted:$id",LocalDate.now().toString())
         if(image!=null) dao.putImages(listOf(image.copy(hasError=true)))
         dao.putReviews(listOf(ReviewSchedule(task.nodeId,due)))
     }

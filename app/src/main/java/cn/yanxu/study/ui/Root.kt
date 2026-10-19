@@ -109,6 +109,15 @@ import androidx.navigation.compose.*
                     composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true){nav.popBackStack()} }
                 }
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+                val timing by vm.timerTask.collectAsStateWithLifecycle()
+                if(snapshot?.profile?.onboarded==true && timing!=null && !route.startsWith("task") && !route.startsWith("quiz")) {
+                    Surface(Modifier.align(Alignment.BottomCenter).padding(bottom=8.dp),shape=RoundedCornerShape(20.dp),tonalElevation=3.dp) {
+                        Row(Modifier.padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically) {
+                            Text("计时进行中",style=MaterialTheme.typography.labelLarge)
+                            TextButton({vm.pauseTimer()}){Text("暂停")}
+                        }
+                    }
+                }
             }
         }
     }

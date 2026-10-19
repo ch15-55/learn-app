@@ -17,6 +17,14 @@ data class QuizQuestion(val id:String,val prompt:String,val options:List<String>
         val digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
         return digest.take(8).joinToString(""){"%02x".format(it)}
     }
+
+    /** 含选项排列的提交身份。题干、答案或顺序变了，旧下标就不能记到新卷上。 */
+    fun orderedSeal():String {
+        val appliedFlag=if(applied==true)"1" else "0"
+        val raw=listOf(id,prompt,options.joinToString("\u0002"),answers.joinToString(","),explanation,appliedFlag).joinToString("\u0001")
+        val digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+        return digest.take(8).joinToString(""){"%02x".format(it)}
+    }
 }
 data class QuizBank(val format:String,val version:Int,val nodes:Map<String,List<QuizQuestion>>) {
     fun questions(nodeId:String,seed:Int=0):List<QuizQuestion> {
