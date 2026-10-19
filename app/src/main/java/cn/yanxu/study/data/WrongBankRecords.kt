@@ -67,6 +67,9 @@ data class WrongMeta(
     val duplicateOf: String = "",
     /** C21：这道题在原图里的归一化裁剪区域，空表示整张图。 */
     val crop: String = "",
+    /** F04：由 C13 纸书结果转入时的批次与题号，用于幂等和回访。 */
+    val paperBatchId: String = "",
+    val paperNumber: Int = 0,
     val disputed: WrongDispute? = null,
     val disputeHistory: List<WrongDispute> = emptyList(),
     val archived: Boolean = false,

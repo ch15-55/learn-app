@@ -256,6 +256,27 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun paperRevisit(batch:PaperResultBatch,onReady:(List<String>)->Unit) {
+        viewModelScope.launch {
+            actions.withLock {
+                busy.value=true
+                try {
+                    val ids=withContext(Dispatchers.IO){
+                        val created=repo.convertPaperWrongs(batch)
+                        val all=repo.paperBatchWrongIds(batch)
+                        if(created>0)message.value="已把 $created 个题号转入同一错题本"
+                        all
+                    }
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    onReady(ids)
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    message.value=inputError(e);recordFault(e,"纸书回访")
+                } finally { busy.value=false }
+            }
+        }
+    }
+
     fun reviewWrong(
         wrongId:String,correct:Boolean,usedHint:Boolean=false,sawAnswer:Boolean=false,guessed:Boolean=false,
         source:String="objective",attemptKey:String="",onDone:(ArchiveDecision)->Unit={}

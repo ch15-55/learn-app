@@ -41,7 +41,9 @@ suspend fun Repository.addWrongFromCapture(
     sourceLocator: String = "",
     correction: String = "",
     reason: String = "",
-    crop: String = ""
+    crop: String = "",
+    paperBatchId: String = "",
+    paperNumber: Int = 0
 ): WrongCaptureResult = db.withTransaction {
     require(statement.isNotBlank() || imageRoles.any { it.role == ImageRoles.ORIGINAL }) {
         "请至少保留一张原题图，或写下可核对的题干"
@@ -69,7 +71,7 @@ suspend fun Repository.addWrongFromCapture(
         errorTypes = types, method = method, sourceType = sourceType,
         sourceBook = sourceBook.ifBlank { node?.resource.orEmpty().substringBefore('：') },
         sourceEdition = sourceEdition, sourceLocator = sourceLocator,
-        crop = crop,
+        crop = crop, paperBatchId = paperBatchId, paperNumber = paperNumber,
         aiIssue = "", aiBasis = "", createdAt = now, updatedAt = now
     ))
     val touched = imageRoles.filter { it.role == ImageRoles.ORIGINAL || it.role == ImageRoles.CORRECTION }.map { it.imageId }.toSet()

@@ -918,7 +918,7 @@ private fun WrongRuleDialog(vm: StudyViewModel, rule: WrongRuleSettings, close: 
 }
 
 @Composable
-private fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, onClose: () -> Unit) {
+fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, onClose: () -> Unit) {
     val sessionKey = remember { UUID.randomUUID().toString().take(8) }
     var index by rememberSaveable { mutableIntStateOf(0) }
     var usedHint by rememberSaveable { mutableStateOf(false) }
@@ -950,19 +950,24 @@ private fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<St
                         Checkbox(guessed, { guessed = it }); Text("有蒙的成分")
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button({
-                            vm.reviewWrong(wrong.id, true, usedHint, false, guessed, attemptKey = "round:$sessionKey:$index") {
-                                recorded = recorded + wrong.id; index++; usedHint = false; guessed = false; revealAnswer = false
-                            }
-                        }) { Text("答对了") }
-                        Button({
-                            vm.reviewWrong(wrong.id, false, usedHint, false, guessed, attemptKey = "round:$sessionKey:$index") {
-                                recorded = recorded + wrong.id; index++; usedHint = false; guessed = false; revealAnswer = false
-                            }
-                        }) { Text("答错了") }
+                        if (meta.paperBatchId.isBlank() && meta.sourceType != "纸书自评") {
+                            Button({
+                                vm.reviewWrong(wrong.id, true, usedHint, false, guessed, attemptKey = "round:$sessionKey:$index") {
+                                    recorded = recorded + wrong.id; index++; usedHint = false; guessed = false; revealAnswer = false
+                                }
+                            }) { Text("答对了") }
+                            Button({
+                                vm.reviewWrong(wrong.id, false, usedHint, false, guessed, attemptKey = "round:$sessionKey:$index") {
+                                    recorded = recorded + wrong.id; index++; usedHint = false; guessed = false; revealAnswer = false
+                                }
+                            }) { Text("答错了") }
+                        } else {
+                            Text("这道题来自纸书自评：只记自评，不冒充客观判分。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        }
                     }
-                    TextButton({ vm.reviewWrong(wrong.id, true, true, true, false, source = "self", attemptKey = "paper:$sessionKey:$index") { } }) { Text("纸书自评：这题会了（不算客观答对）") }
-                    if (revealAnswer || meta.aiIssue.isNotBlank()) {
+                    TextButton({ vm.reviewWrong(wrong.id, true, true, true, false, source = "self", attemptKey = "paper:$sessionKey:$index") { } }) { Text("纸书自评：这题做出来了（不算客观答对）") }
+                    TextButton({ vm.reviewWrong(wrong.id, false, false, false, false, source = "self", attemptKey = "paper:$sessionKey:$index:no") { } }) { Text("纸书自评：这次还没做出来") }
+                    if (recorded.contains(wrong.id)) {
                         DetailDisclosure("记录之后再看旧订正/AI 分析") {
                             if (meta.aiIssue.isNotBlank()) {
                                 Text("AI 问题：${meta.aiIssue}")
@@ -970,7 +975,7 @@ private fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<St
                             }
                             if (meta.aiAnswer.isNotBlank()) Text(meta.aiAnswer) else if (wrong.solution.isNotBlank()) Text(wrong.solution)
                         }
-                    } else TextButton({ revealAnswer = true }) { Text("查看这道题的旧订正（查看后再答不算独立）") }
+                    } else Text("先记录这次结果，再看旧订正和 AI 分析；不提前泄答案。", style = MaterialTheme.typography.labelSmall)
                     if (s.wrongRule().active) Text("当前规则：${s.wrongRule().summary}", style = MaterialTheme.typography.labelSmall)
                 } else {
                     Text("这道题已不在记录里。")

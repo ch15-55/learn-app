@@ -23,6 +23,9 @@ import cn.yanxu.study.engine.firstObjectiveIds
 import cn.yanxu.study.engine.isSelfReport
 import cn.yanxu.study.engine.toggleAnswer
 import cn.yanxu.study.engine.filterWrongQuestions
+import cn.yanxu.study.engine.allPaperBatches
+import cn.yanxu.study.engine.paperWrongs
+import cn.yanxu.study.engine.revisitNumbers
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.util.UUID
@@ -146,6 +149,8 @@ import java.util.UUID
     var evidenceNode by remember{mutableStateOf<SyllabusNode?>(null)}
     var bankOpen by rememberSaveable{mutableStateOf(false)}
     var vocabOpen by rememberSaveable{mutableStateOf(false)}
+    var paperReviewIds by remember{mutableStateOf<List<String>>(emptyList())}
+    val paperBatches=s.allPaperBatches()
     val todayText=LocalDate.now().toString()
     val status=when(wrongFilter){1->"unresolved";3->"new";2->"due";else->"all"}
     val visibleWrong=s.filterWrongQuestions(wrongSubject,status,wrongError,todayText)
@@ -210,6 +215,19 @@ import java.util.UUID
                 if(node!=null)TextButton({evidenceNode=node}){Text("掌握依据")}
             }
         } }
+        if(paperBatches.isNotEmpty())item { Text("纸书回访（按真实书册/章节/题号）",style=MaterialTheme.typography.titleMedium) }
+        items(paperBatches.take(6),key={it.id}){batch->
+            val linked=s.paperWrongs(batch)
+            SurfaceCard {
+                Text("${batch.book.ifBlank{"纸书练习"}} · ${batch.section}".trim(),style=MaterialTheme.typography.titleMedium)
+                Text("${batch.date} · ${batch.entries.size} 题 · 需回访 ${batch.revisitNumbers().size} 题 · 已转错题本 ${linked.size} 题",style=MaterialTheme.typography.bodySmall)
+                Text("先自己答，再展开旧订正；纸书自评与客观判分分开记录，不要求抄整题。",style=MaterialTheme.typography.labelSmall)
+                Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+                    TextButton({vm.paperRevisit(batch){}}){Text(if(linked.isEmpty())"转入错题本" else "补齐题号")}
+                    TextButton({vm.paperRevisit(batch){ids->paperReviewIds=ids}},enabled=batch.revisitNumbers().isNotEmpty()){Text("回访这组题")}
+                }
+            }
+        }
         item { Text("知识点复习队列",style=MaterialTheme.typography.titleMedium) }
         items(s.reviews.sortedBy{it.dueDate},key={it.nodeId}){r->SurfaceCard {
             Text(s.nodes.find{it.id==r.nodeId}?.title ?: r.nodeId);Text("下次复习 ${r.dueDate}")
@@ -221,6 +239,7 @@ import java.util.UUID
     if(comparePicker)WrongComparePicker(s,{comparePicker=false}){ids->compareIds=ids;compareShow=true;comparePicker=false}
     if(bankOpen)WrongBankScreen(vm,s,open){bankOpen=false}
     if(vocabOpen)VocabBookDialog(vm,s){vocabOpen=false}
+    if(paperReviewIds.isNotEmpty())ReviewRoundDialog(vm,s,paperReviewIds){paperReviewIds=emptyList()}
     if(compareShow && compareIds.size in 2..3)WrongCompareDialog(s,compareIds,{compareShow=false},open)
     detailWrong?.let{w->WrongDetailDialog(vm,s,w,{detailWrong=null},open)}
     materialWrong?.let{w->MaterialLinkDialog(s,w,{materialWrong=null},open)}
