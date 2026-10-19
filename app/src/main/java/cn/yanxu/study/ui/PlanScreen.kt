@@ -282,9 +282,10 @@ import java.util.UUID
     var blocking by remember{mutableStateOf(false)}
     var examWeek by remember{mutableStateOf(false)}
     var academic by remember{mutableStateOf(false)}
+    var semesterSwitch by remember{mutableStateOf(false)}
     LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         item { Text("课程、实验和作业先占用时间，备考任务只使用剩余窗口。推导/整篇阅读优先完整时段，不被碎片切半；短任务仍可使用零碎时间。支持单双周、周次范围和单日安排。",style=MaterialTheme.typography.bodySmall) }
-        item { Button({add=true}){Text("添加课程 / 临时安排")};OutlinedButton({availability=true}){Text("编辑学习窗口 / 休息日")};OutlinedButton({importing=true}){Text("导入课表（ICS / 文本 / AI）")};OutlinedButton({blocking=true}){Text("临时有事挡期")};OutlinedButton({examWeek=true}){Text("考试/实习周模式")};OutlinedButton({academic=true}){Text("学期/假期安排")} }
+        item { Button({add=true}){Text("添加课程 / 临时安排")};OutlinedButton({availability=true}){Text("编辑学习窗口 / 休息日")};OutlinedButton({importing=true}){Text("导入课表（ICS / 文本 / AI）")};OutlinedButton({blocking=true}){Text("临时有事挡期")};OutlinedButton({examWeek=true}){Text("考试/实习周模式")};OutlinedButton({academic=true}){Text("学期/假期安排")};OutlinedButton({semesterSwitch=true}){Text("新学期切换")} }
         item { SurfaceCard {
             val preset=remember{vm.repo.personalTimetable()}
             val applied=appliedPeriodTimes(s.courses,preset,s.record<List<PeriodTime>>(PERSONAL_PERIOD_RECORD))
@@ -320,6 +321,7 @@ import java.util.UUID
     if(blocking)BlockTimeDialog(vm,s){blocking=false}
     if(examWeek)ExamWeekDialog(vm,s){examWeek=false}
     if(academic)AcademicCalendarDialog(vm,s){academic=false}
+    if(semesterSwitch)SemesterSwitchDialog(vm,s){semesterSwitch=false}
     screenshot?.let{c->EvidenceViewer(vm,EvidenceImage("course", "",c.attachment,0)){screenshot=null}}
     deleting?.let{c->Confirm("删除这项安排？",c.name,{deleting=null},{vm.act("已删除并重排"){vm.repo.dao.deleteCourse(c.id);vm.repo.plan(LocalDate.now(),recalculate=true)};deleting=null})}
 }
