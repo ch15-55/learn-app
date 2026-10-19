@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "1.21.0",
-  "versionCode": 40,
-  "builtAt": "2026-10-19T20:51:12+08:00",
+  "version": "1.22.0",
+  "versionCode": 41,
+  "builtAt": "2026-10-19T20:55:03+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18487210,
-  "sha256": "076de4da17e3617eae26d30e5106b081729f2e110cd8e86171ffb908ee9ee4b4",
+  "bytes": 18509909,
+  "sha256": "5d60d5b9cb17b62b852ac92dab6fc649a51672635eb0e507c7098ad16f2e4442",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,12 +19,12 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "Full JVM suite: 370 tests in 46 classes, 0 failed, 0 skipped. Added HardwareVisualsTest 6.",
+    "unit": "Full JVM suite: 375 tests in 47 classes, 0 failed, 0 skipped. Added FormulaReferenceTest 5.",
     "unitFailed": 0,
     "android": 6,
     "androidFailed": 1,
     "androidSkipped": 0,
-    "androidNote": "Instrumentation was not rerun for 1.21.0. Cumulative: PrintPdfDeviceTest 3/3; PaperExamDeviceTest 2/3 (one AVD package removed by environment). No new instrumentation pass is claimed for this build.",
+    "androidNote": "Instrumentation was not rerun for 1.22.0. Cumulative: PrintPdfDeviceTest 3/3; PaperExamDeviceTest 2/3 (one AVD package removed by environment). No new instrumentation pass is claimed for this build.",
     "upgradeStages": 0,
     "rebootStages": 0
   },
@@ -34,13 +34,13 @@
   },
   "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.21.0 installed with -r and launched; dumpsys reports versionCode 40 / versionName 1.21.0. Hardware diagram UI not device-walked.",
+  "emulator": "yanxu-audit172 API33 / emulator-5554, isolated AVD. 1.22.0 installed with -r and launched; dumpsys reports versionCode 41 / versionName 1.22.0. Formula UI not device-walked.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "5bab8a4948de5c15347596750b6469a36756489baa33556f1aeafcbfe4e51d23",
+  "previousReleaseSha256": "076de4da17e3617eae26d30e5106b081729f2e110cd8e86171ffb908ee9ee4b4",
   "questionAssetsChanged": false,
-  "notes": "1.21.0 / code 40. Adds C31 process diagrams: direct-mapped cache simulation (tag/index/offset, hit/miss, eviction), TCP/IP framing with MSS segmentation, and ideal 5-stage pipeline cycles. Values computed from explicit parameters; diagrams appear only after the user taps generate; scope limitations are shown. No model and no guessing. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 7 round items unimplemented.",
-  "sourceCommit": "b4463570a9523d1378cbf0e4140867696369d929"
+  "notes": "1.22.0 / code 41. Adds C62 formula/theorem quick reference: 9 general entries with formula, conditions, boundaries and source notes; search; explicitly marks sources as not checked against the user's textbook pages and refuses to invent page citations. Opening from a task records an assist lookup without changing score/mastery; no memorization task is generated. No real DeepSeek call. F09/C06/C14/C21/C25/C42/C46 remain partial; 6 round items unimplemented.",
+  "sourceCommit": "437ce60765422c8da0a9464fe382b819c6b638e7"
 }
