@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-19",
+  "version": "1.7.10",
+  "versionCode": 19,
+  "releaseSha256": "5d96f2ee54166f33109af2c713ff608a19767039a19d2ccad649c3582c43c8da",
+  "installedVerification": {
+    "sha256": "5d96f2ee54166f33109af2c713ff608a19767039a19d2ccad649c3582c43c8da",
+    "matchesFrozenRelease": true
+  },
+  "sourceChangedDuringAudit": [
+    "app/src/main/assets/task_quizzes.json"
+  ],
+  "device": "Android 13 API 33, owned yanxu-audit172 emulator, emulator-5556",
+  "tests": {
+    "run": 55,
+    "passed": 42,
+    "failed": 13,
+    "skipped": 0,
+    "classes": [
+      {
+        "class": "Feasibility179Test",
+        "run": 14,
+        "passed": 14,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "class": "Acceptance179RepositoryTest",
+        "run": 7,
+        "passed": 7,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "class": "Deep1710RepositoryTest",
+        "run": 11,
+        "passed": 4,
+        "failed": 7,
+        "failedMethods": [
+          "nextSectionMustNotSilentlyRebindOldExerciseCursor",
+          "editingBookmarkMustNotLoseAnUntouchedFutureTaskPaper",
+          "continuationMustRetainTheSamePaperAndDraft",
+          "duplicateQuizIdsShouldBeRejectedAtBinding",
+          "nextSectionMustNotPretendOldLocatorBelongsToIt",
+          "paperCompletionMustKeepResultsReachableAfterUpdatingBookmark",
+          "staleDraftMustNotBypassChangedMaterial"
+        ]
+      },
+      {
+        "class": "Deep1710UiTest",
+        "run": 7,
+        "passed": 1,
+        "failed": 6,
+        "failedMethods": [
+          "taskWithoutPaperShouldNotAdvertiseAnEnabledQuizAction",
+          "deferredQuizDraftMustBeOpenableFromTheContinuation",
+          "clearingLastMultiChoiceMustPersistBeforeClosing",
+          "completedPaperResultMustRemainOpenable",
+          "finishingASectionThroughButtonsMustNotRebindOldBookmark",
+          "ongoingTimerShouldBeTheHomePrimaryAction"
+        ]
+      },
+      {
+        "class": "Remediation179UiTest",
+        "run": 16,
+        "passed": 16,
+        "failed": 0,
+        "failedMethods": []
+      }
+    ]
+  },
+  "plan": {
+    "courses": 36,
+    "tasks": 322,
+    "totalMinutes": 16848,
+    "daysWithTasks": 145,
+    "calendarDays": 153,
+    "lastDate": "2027-03-20",
+    "complete": false,
+    "dailyBudgetViolations": 0,
+    "maxDailyMinutes": 180,
+    "maxConsecutiveDays": 131,
+    "vocabulary": {
+      "tasks": 8,
+      "minutes": 218,
+      "round2Count": 0,
+      "keepCount": 0,
+      "maxGapDays": 28,
+      "dates": [
+        "2026-10-23",
+        "2026-11-20",
+        "2026-12-18",
+        "2027-01-14",
+        "2027-01-28",
+        "2027-02-20",
+        "2027-03-06",
+        "2027-03-20"
+      ]
+    }
+  },
+  "quizCoverage": {
+    "taskCount": 322,
+    "availablePapers": 0,
+    "bindingRecords": 0
+  },
+  "draftSnapshot": {
+    "papers": 184,
+    "h6Papers": 159,
+    "questions": 920,
+    "structuralProblems": [],
+    "duplicateTaskIds": {},
+    "duplicateQuestionIds": {}
+  },
+  "draftTaskIdsMatchingThisPlan": 94,
+  "limitations": [
+    "Synthetic controlled test data; no personal device or private learning database used.",
+    "55 unique checks are composed from final per-class logs; repeated runs are not added together.",
+    "Failure scenarios were selected deliberately; the ratio is not a user defect rate.",
+    "Question structure checks do not establish semantic correctness or postgraduate exam difficulty.",
+    "Draft authoring/rework continued after the frozen snapshot; drafts are not installed quiz bindings.",
+    "No fresh full lint, physical-device, Android 16, TalkBack, or upgrade/reboot test in this run.",
+    "Concurrent question-asset edits listed above are outside the frozen release and have not been accepted by these tests."
+  ]
+}
