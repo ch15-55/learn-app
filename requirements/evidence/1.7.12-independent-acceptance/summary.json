@@ -1,0 +1,137 @@
+{
+  "version": "1.7.12",
+  "code": 21,
+  "sha256": "4199b8bf035e1fb2960bd46f7417e112148a7b9bb45e727e034c9d55827043f9",
+  "tests": {
+    "run": 74,
+    "passed": 67,
+    "failed": 7,
+    "skipped": 0,
+    "classes": [
+      {
+        "name": "Feasibility179Test",
+        "run": 14,
+        "passed": 14,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "name": "Acceptance179RepositoryTest",
+        "run": 7,
+        "passed": 7,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "name": "Deep1710RepositoryTest",
+        "run": 11,
+        "passed": 11,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "name": "Deep1710UiTest",
+        "run": 7,
+        "passed": 7,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "name": "Remediation179UiTest",
+        "run": 16,
+        "passed": 16,
+        "failed": 0,
+        "failedMethods": []
+      },
+      {
+        "name": "Acceptance1711RepositoryTest",
+        "run": 6,
+        "passed": 5,
+        "failed": 1,
+        "failedMethods": [
+          "allVisibleTasksShouldHaveTheirOwnReadyPaper"
+        ]
+      },
+      {
+        "name": "Acceptance1711UiTest",
+        "run": 3,
+        "passed": 2,
+        "failed": 1,
+        "failedMethods": [
+          "savingTodayWordListMustMakeTodayQuizAvailable"
+        ]
+      },
+      {
+        "name": "Acceptance1712RepositoryTest",
+        "run": 6,
+        "passed": 3,
+        "failed": 3,
+        "failedMethods": [
+          "lowActualApplicationScoreMustNotBecomeObjectiveMasteryFromSelfScore",
+          "staleRequestWithReusedQuestionIdsMustNotGradeAReplacementPaper",
+          "sameCatalogUnitAndBroadGoalMustNotOverrideNarrowReadingScope"
+        ]
+      },
+      {
+        "name": "Acceptance1712UiTest",
+        "run": 4,
+        "passed": 2,
+        "failed": 2,
+        "failedMethods": [
+          "onboardingFinishBindsRealCatalogAndUsesTinyStart",
+          "onboardingSkipBindsRealCatalogAndUsesTinyStart"
+        ]
+      }
+    ]
+  },
+  "original55": {
+    "run": 55,
+    "passed": 55,
+    "failed": 0
+  },
+  "original64": {
+    "run": 64,
+    "passed": 62,
+    "failed": 2
+  },
+  "coverage": {
+    "tasks": 336,
+    "ready": 91,
+    "missing": 245,
+    "byKind": {
+      "基础": {
+        "tasks": 236,
+        "ready": 79
+      },
+      "复习": {
+        "tasks": 22,
+        "ready": 0
+      },
+      "二轮": {
+        "tasks": 60,
+        "ready": 12
+      },
+      "二轮巩固": {
+        "tasks": 18,
+        "ready": 0
+      }
+    }
+  },
+  "packagedCatalog": {
+    "papers": 139,
+    "questions": 695,
+    "applied": 0,
+    "duplicateQuestionIds": [],
+    "structuralProblems": []
+  },
+  "sourceChangesAfterFreeze": [],
+  "limitations": [
+    "Synthetic data on separately owned API33 emulator; no private phone data.",
+    "Legacy draft is controlled-format replay, not seeded two-APK upgrade.",
+    "Old vocabulary form test uses Save OnClick semantics, not touch geometry.",
+    "Onboarding UI starts with cleared synthetic Room tables and bundled defaults; not a phone reinstall.",
+    "First five classes retain the earlier documented fixture adaptations.",
+    "Latest log per class only; retests are not counted again.",
+    "No physical-device, Android16, TalkBack, reboot, notification, full lint or exhaustive academic audit."
+  ]
+}
