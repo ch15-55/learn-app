@@ -66,6 +66,7 @@ private fun SearchTab(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -
     var detailCard by remember { mutableStateOf<ConceptCard?>(null) }
     var detailWrong by remember { mutableStateOf<WrongQuestion?>(null) }
     var detailReflection by remember { mutableStateOf<DailyReflection?>(null) }
+    var materialOpen by rememberSaveable { mutableStateOf(false) }
     val hits = remember(query, s.tasks, s.versions, s.wrong, s.images, s.reflections) {
         if (query.isBlank()) emptyList() else s.searchAll(query)
     }
@@ -74,7 +75,8 @@ private fun SearchTab(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -
             Field("搜索任务、笔记、书签、照片说明、错题、复盘、概念卡", query, { query = it })
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (query.isNotBlank()) TextButton({ query = "" }) { Text("清除") }
-                Text("只搜本机已有记录；AI归纳尚未接入，不能伪装成已经可搜。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                TextButton({ materialOpen = true }) { Text("资料内查找") }
+                Text("只搜本机已有记录；照片/扫描页没有文本层时不会猜位置。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (query.isNotBlank() && hits.isEmpty()) item {
@@ -119,6 +121,7 @@ private fun SearchTab(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -
             }
         }, confirmButton = { TextButton({ detailReflection = null }) { Text("关闭") } })
     }
+    if(materialOpen)MaterialSearchDialog(s,{materialOpen=false},openTask)
 }
 
 // ---------------------------------------------------------------------------
