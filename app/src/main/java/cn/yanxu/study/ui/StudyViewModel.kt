@@ -34,6 +34,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val reminders=application.settings.data.map { it[booleanPreferencesKey("reminders")] ?: false }.stateIn(viewModelScope,SharingStarted.Eagerly,false)
     val reminderHour=application.settings.data.map { it[intPreferencesKey("reminderHour")] ?: 19 }.stateIn(viewModelScope,SharingStarted.Eagerly,19)
     val roastNotifications=application.settings.data.map{it[booleanPreferencesKey("roastNotifications")] ?: true}.stateIn(viewModelScope,SharingStarted.Eagerly,true)
+    val scheduleReminders=application.settings.data.map{it[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)] ?: false}.stateIn(viewModelScope,SharingStarted.Eagerly,false)
     val rolloverMinute=application.settings.data.map{it[intPreferencesKey("rolloverMinute")] ?: 420}.stateIn(viewModelScope,SharingStarted.Eagerly,420)
     val roastRollover=application.settings.data.map{it[booleanPreferencesKey(TaskRolloverWorker.KEY)] ?: true}.stateIn(viewModelScope,SharingStarted.Eagerly,true)
     private val actions=Mutex()
@@ -58,6 +59,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         val enabled=TaskRolloverWorker.enabled(app)
                         TaskRolloverWorker.schedule(app,enabled)
                         TaskRolloverWorker.reconcile(app,repo)
+                        val prefs=app.settings.data.first()
+                        if(prefs[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)]==true){
+                            ScheduleAwareReminderWorker.schedule(app,true,prefs[intPreferencesKey("reminderHour")] ?: 19)
+                        }
                         val s=repo.snapshot()
                         if(s.profile.onboarded)repo.plan(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)))
                         state.value=repo.snapshot()
@@ -150,6 +155,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         require(hour in 0..23)
         getApplication<Application>().settings.edit { it[booleanPreferencesKey("reminders")]=enabled; it[intPreferencesKey("reminderHour")]=hour }
         ReminderWorker.schedule(getApplication(),enabled,hour)
+    }
+    fun setScheduleReminders(enabled:Boolean)=act {
+        getApplication<Application>().settings.edit{it[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)]=enabled}
+        ScheduleAwareReminderWorker.schedule(getApplication(),enabled,reminderHour.value)
     }
     fun startTimer(task:LearningTask) {
         if(LocalDate.parse(task.date)>LocalDate.now() || task.finished() || task.status=="已延期"){message.value="请打开今天尚未完成的任务";return}

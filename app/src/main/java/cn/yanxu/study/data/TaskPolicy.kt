@@ -10,7 +10,7 @@ data class BookProgress(val nodeId:String,val book:String="",val edition:String=
 data class PendingWork(val taskId:String,val dueDate:String,val remainingMinutes:Int)
 data class TaskNotice(val taskIds:List<String> = emptyList())
 data class ConfirmedDay(val date:String,val taskIds:List<String>)
-data class QuizDraft(val selections:List<Int> = List(5){0},val independence:Int=-1,val page:Int=0,val active:Boolean=false,val questions:List<cn.yanxu.study.engine.QuizQuestion> = emptyList())
+data class QuizDraft(val selections:List<Int> = List(5){0},val independence:Int=-1,val page:Int=0,val active:Boolean=false,val questions:List<cn.yanxu.study.engine.QuizQuestion> = emptyList(),val guessFlags:List<Boolean>?=null)
 
 /** 一次完成写入前的掌握、复习和书签。撤销时按这份快照恢复，不改小测原卷。 */
 data class CompletionUndo(

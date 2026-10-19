@@ -46,6 +46,11 @@ import cn.yanxu.study.engine.Encouragement
         else -> -1
     })}
     var page by rememberSaveable(task.id){mutableIntStateOf(if(draftMatches)draft.page.coerceIn(0,4) else 0)}
+    var guessMask by rememberSaveable(task.id,saved?.submittedAt){mutableIntStateOf(when{
+        reviewing && saved!=null -> saved.guessFlags.orEmpty().foldIndexed(0){i,acc,v->if(v)acc or (1 shl i) else acc}
+        draftMatches -> draft.guessFlags.orEmpty().foldIndexed(0){i,acc,v->if(v)acc or (1 shl i) else acc}
+        else -> 0
+    })}
     var touched by rememberSaveable(task.id){mutableStateOf(false)}
     var sealed by rememberSaveable(task.id){mutableStateOf(false)}
     var selectionSeal by rememberSaveable(task.id){mutableStateOf("")}
@@ -62,10 +67,12 @@ import cn.yanxu.study.engine.Encouragement
             page=0
             selectionSeal=""
             touched=false
+            guessMask=0
         }
     }
-    fun currentDraft()=QuizDraft(selections,independence,page,true,bank)
-    LaunchedEffect(selections,independence,page,reviewing,touched,sealed,bank.size){
+    fun guessList()=(0..4).map{guessMask and (1 shl it)!=0}
+    fun currentDraft()=QuizDraft(selections,independence,page,true,bank,guessFlags=guessList())
+    LaunchedEffect(selections,independence,page,reviewing,touched,sealed,bank.size,guessMask){
         if(!sealed && touched && !reviewing && bank.size==5){
             val epoch=vm.bumpDraftEpoch("quiz-draft:${task.id}")
             vm.saveQuizDraft(task.id,currentDraft(),epoch)
@@ -163,16 +170,29 @@ import cn.yanxu.study.engine.Encouragement
                             }
                         }
                     }
+                    if(reviewing && saved?.guessFlags.orEmpty().getOrElse(page){false})item {
+                        Text("当时标记：不确定/蒙对。分数照实保留，这题不作为独立掌握证据。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary)
+                    }
+                    if(!reviewing)item {
+                        Row(verticalAlignment=Alignment.CenterVertically) {
+                            Checkbox(guessMask and (1 shl page)!=0,{
+                                guessMask=guessMask xor (1 shl page)
+                                touched=true
+                            })
+                            Text("这题不确定 / 有蒙的成分",style=MaterialTheme.typography.bodyMedium)
+                        }
+                        Text("客观得分不会改；这题只不计入独立掌握证据，复习时仍按真实正确率记录。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     if(reviewing)item { SurfaceCard {
                         Text("正确答案："+question.answers.joinToString("、"){('A'+it).toString()},color=MaterialTheme.colorScheme.primary)
                         Text(question.explanation,style=MaterialTheme.typography.bodyMedium)
                     } }
                     if(reviewing && saved!=null && page==4)item { SurfaceCard {
-                        Text("答对 ${saved.correctCount} / 5 · ${saved.accuracy}%",style=MaterialTheme.typography.titleMedium)
+                        Text("答对 ${saved.correctCount} / 5 · ${saved.accuracy}%"+(if(saved.guessCount>0)" · 含 ${saved.guessCount} 题标为不确定/蒙对" else ""),style=MaterialTheme.typography.titleMedium)
                         MotivationPanel(vm)
                         Text("每次作答单独保存。重做不换题，也不算一次新的首测。",style=MaterialTheme.typography.bodySmall)
                         if(bank.size==5)TextButton({
-                            reviewing=false;touched=false;sealed=true;selections=List(5){0};independence=-1;page=0;selectionSeal=""
+                            reviewing=false;touched=false;sealed=true;selections=List(5){0};independence=-1;page=0;selectionSeal="";guessMask=0
                             val epoch=vm.bumpDraftEpoch("quiz-draft:${task.id}")
                             vm.saveQuizDraft(task.id,QuizDraft(active=false),epoch)
                             sealed=false
@@ -194,7 +214,7 @@ import cn.yanxu.study.engine.Encouragement
                                 vm.bumpDraftEpoch("quiz-draft:${task.id}")
                                 vm.act("测验已保存，先看懂错因，再继续前进"){
                                     if(selectionSeal.isNotEmpty() && selectionSeal!=shownSeal)error("这份小测已经换成另一版，旧的选择不能记到新卷上")
-                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence,bank.map{it.id},quizScopeFingerprint(task,s.progress(task.nodeId)),binding?.assessmentId,shownSeal)
+                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence,bank.map{it.id},quizScopeFingerprint(task,s.progress(task.nodeId)),binding?.assessmentId,shownSeal,guessList())
                                 }
                             },Modifier.weight(1f),enabled=!busy && bank.size==5 && independence>=0 && selections.all{it!=0}){Text("提交测验")}
                         }

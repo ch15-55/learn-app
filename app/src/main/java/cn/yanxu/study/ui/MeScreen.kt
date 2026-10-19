@@ -41,6 +41,7 @@ import java.time.LocalDate
     var notificationAsked by rememberSaveable{mutableStateOf(false)}
     val theme by vm.theme.collectAsState()
     val reminders by vm.reminders.collectAsState()
+    val scheduleReminders by vm.scheduleReminders.collectAsState()
     val roastRollover by vm.roastRollover.collectAsState()
     val hour by vm.reminderHour.collectAsState()
     val roastNotify by vm.roastNotifications.collectAsState()
@@ -131,6 +132,11 @@ import java.time.LocalDate
             }
             Field("提醒时间（小时，0–23）",hourText,{hourText=it},numeric=true)
             TextButton({val h=hourText.toIntOrNull();if(h!=null && h in 0..23)vm.setReminders(reminders,h) else vm.message.value="请输入0至23的小时"}){Text(if(hourText.toIntOrNull()==hour)"提醒时间已生效：${hour}时" else "保存提醒时间")}
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text("按真实课表避开上课与静默时段（大致时间）",Modifier.weight(1f).padding(top=12.dp))
+                Switch(scheduleReminders,{vm.setScheduleReminders(it)})
+            }
+            Text("只在当前计划里的任务/复习到期时提醒；避开课程前后15分钟和22:30–07:00。系统后台限制可能让实际送达更晚，不承诺准时。",style=MaterialTheme.typography.bodySmall)
             Text(if(hourText.toIntOrNull()==hour)"当前生效的是 ${hour} 时。改数字后要点保存才会换时间。" else "输入的 ${hourText} 时还未保存，现在仍是 ${hour} 时。",style=MaterialTheme.typography.bodySmall)
             val notificationsOn=if(Build.VERSION.SDK_INT>=33)ContextCompat.checkSelfPermission(context,Manifest.permission.POST_NOTIFICATIONS)==android.content.pm.PackageManager.PERMISSION_GRANTED else androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
             val activity=context as? Activity

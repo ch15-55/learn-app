@@ -56,12 +56,23 @@ data class QuizBank(val format:String,val version:Int,val nodes:Map<String,List<
         fun parse(json:String)=Gson().fromJson(json,QuizBank::class.java).also{it.validate()}
     }
 }
-data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val selections:List<List<Int>>,val independence:Int,val submittedAt:Long) {
+data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val selections:List<List<Int>>,val independence:Int,val submittedAt:Long,val guessFlags:List<Boolean>?=null) {
     val correctCount get()=questions.indices.count{questions[it].correct(selections[it].toSet())}
     val accuracy get()=correctCount*100/questions.size
+    val guessCount get()=guessFlags.orEmpty().count{it}
     fun validate() {
         require(version==1 && questions.size==5 && selections.size==5 && independence in 0..3 && submittedAt>=0 && questions.map{it.id}.distinct().size==5)
+        require(guessFlags==null || guessFlags.size==5){"猜测标记必须对应5道题"}
         questions.forEachIndexed { i,q->q.validate();require(selections[i].isNotEmpty() && selections[i].distinct().size==selections[i].size && selections[i].all{it in q.options.indices} && (q.multiple || selections[i].size==1)) }
     }
     companion object { const val PREFIX="yanxu-quiz-v1:" }
+}
+
+/**
+ * F05：蒙对/不确定不影响客观得分，但不再算“独立完成”的掌握证据。
+ * 客观正确率保持原样；独立程度至少降为 1（借助了提示/资料）。
+ */
+fun effectiveQuizIndependence(independence:Int, guessFlags:List<Boolean>?):Int {
+    if(guessFlags?.any{it}!=true)return independence
+    return maxOf(independence,1)
 }

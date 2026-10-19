@@ -55,6 +55,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     var errorFilter by rememberSaveable { mutableStateOf(listOf<String>()) }
     var difficultyFilter by rememberSaveable { mutableStateOf(listOf<Int>()) }
     var filterExpanded by rememberSaveable { mutableStateOf(false) }
+    var basketOpen by rememberSaveable { mutableStateOf(false) }
     val rule = s.wrongRule()
     val status = when (statusTab) { 1 -> "archived"; 2 -> "disputed"; 3 -> "all"; else -> "unresolved" }
     val filter = WrongFilter(
@@ -95,6 +96,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                     if (pick.items.isEmpty()) vm.message.value = pick.message
                                     else { reviewIds = pick.items.map { it.wrong.id }; reviewOpen = true }
                                 }, enabled = openCount > 0) { Text("随机 5 题") }
+                                OutlinedButton({ basketOpen = true }, enabled = allItems.isNotEmpty()) { Text("考前篮子") }
                             }
                         }
                     }
@@ -162,6 +164,99 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     if (reviewOpen && reviewIds.isNotEmpty()) {
         ReviewRoundDialog(vm, s, reviewIds, onClose = { reviewOpen = false })
     }
+    if (basketOpen) ExamBasketDialog(vm, s, onClose = { basketOpen = false }) { ids ->
+        basketOpen = false
+        reviewIds = ids
+        reviewOpen = true
+    }
+}
+
+@Composable
+private fun ExamBasketDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit, onStart: (List<String>) -> Unit) {
+    var nodeSel by remember { mutableStateOf(listOf<String>()) }
+    var errorSel by remember { mutableStateOf(listOf<String>()) }
+    var minutes by rememberSaveable { mutableIntStateOf(15) }
+    var includeArchived by rememberSaveable { mutableStateOf(false) }
+    var selected by remember { mutableStateOf(setOf<String>()) }
+    val plan = remember(nodeSel, errorSel, minutes, includeArchived) {
+        s.buildBasket(nodeSel.toSet(), errorSel.toSet(), minutes, includeArchived)
+    }
+    LaunchedEffect(plan.items.map { it.wrong.id }) {
+        selected = plan.items.map { it.wrong.id }.toSet()
+    }
+    val baskets = s.examBaskets()
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("考前复习篮子") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("从已有错题里选一小组，可调整。不会生成多套任务卷，也不默认追加每日必做。", style = MaterialTheme.typography.bodySmall)
+                Text("章节", style = MaterialTheme.typography.labelLarge)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    s.nodes.filter { n -> s.wrong.any { it.nodeId == n.id } }.take(20).forEach { n ->
+                        FilterChip(n.id in nodeSel, { nodeSel = nodeSel.toggle(n.id) }, label = { Text(n.title.take(8)) })
+                    }
+                }
+                Text("错因", style = MaterialTheme.typography.labelLarge)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    WrongTags.errorTypes.forEach { t ->
+                        FilterChip(t in errorSel, { errorSel = errorSel.toggle(t) }, label = { Text(t) })
+                    }
+                }
+                Text("可用时间", style = MaterialTheme.typography.labelLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(5, 10, 15, 20, 30).forEach { m ->
+                        FilterChip(minutes == m, { minutes = m }, label = { Text("$m 分钟") })
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(includeArchived, { includeArchived = it })
+                    Text("也回看已会题（仅回看，不计入连续答对）", style = MaterialTheme.typography.bodySmall)
+                }
+                Text(plan.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                plan.items.forEach { item ->
+                    val archived = item.meta.archived || item.wrong.resolved
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(item.wrong.id in selected, { checked ->
+                            selected = if (checked) selected + item.wrong.id else selected - item.wrong.id
+                        })
+                        Column(Modifier.weight(1f)) {
+                            Text(item.meta.statement.ifBlank { item.wrong.reason }.take(60), style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                (item.node?.title ?: "未归类") + if (archived) " · 已会，仅回看" else "",
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        }
+                    }
+                }
+                if (baskets.isNotEmpty()) {
+                    HorizontalDivider()
+                    Text("已保存的篮子", style = MaterialTheme.typography.labelLarge)
+                    baskets.forEach { b ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("${b.name} · ${b.wrongIds.size} 题", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                            TextButton({ onStart(b.wrongIds) }) { Text("复习") }
+                            TextButton({ vm.act("篮子已删除，错题和任务未改") { vm.repo.deleteExamBasket(b.id) } }) { Text("删除") }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Row {
+                TextButton({
+                    if (selected.isEmpty()) return@TextButton
+                    val basket = ExamBasket(
+                        id = examBasketId(), name = "考前 $minutes 分钟", minutes = minutes,
+                        nodeIds = nodeSel, errorTypes = errorSel, wrongIds = selected.toList(), includeArchived = includeArchived
+                    )
+                    vm.act("篮子已保存 · ${selected.size} 题") { vm.repo.saveExamBasket(basket) }
+                    onStart(selected.toList())
+                }, enabled = selected.isNotEmpty()) { Text("保存并开始复习") }
+                TextButton(onClose) { Text("取消") }
+            }
+        }
+    )
 }
 
 private fun List<String>.toggle(value: String) = if (value in this) this - value else this + value
