@@ -441,8 +441,28 @@ before 侧**逐项复现了 2.0.8 收口报告的 C 层基线**（360 / 95 / 0 /
 
 ## 11. Git 与证据
 
-- 分支 `main`，按可恢复批次提交，每批提交前执行 `python tools/git_backup_check.py`。
-- 提交清单与推送结果见本文件末尾「交付记录」。
+- 分支 `main`，按可恢复批次提交，每批提交前执行 `python tools/git_backup_check.py`（各批 `problems=0`）。
+
+| 批次 | 提交 | 内容 |
+|---|---|---|
+| 1 | `85c7696` | 源码修复：`data/TaskQuizzes.kt` 范围身份与同范围保留原卷、`app/build.gradle.kts` 的 2.0.9/code52、`VERSIONING.md` |
+| 2 | `e83dcdb` | 新增测试：`RealTimetableReplayTest`（设备）、`QuizScopeStabilityTest`（JVM） |
+| 3 | `c7f3284` | 验收文档、65 条矩阵、脱敏证据包、只读分析器 |
+| 4 | `1adc6b6` | 覆盖升级的写入与核对用例 |
+| 5 | `9c32c98` | 覆盖升级证据入文档、`dist/manifest.json` 与两个 sha256 改写为 2.0.9 |
+
+- 推送结果：`git push origin main` 成功；`git rev-parse HEAD` 与 `git ls-remote origin refs/heads/main` 均为 `9c32c987388269c704c811850533e213fddceca0`。
+- `dist/manifest.json` 的 `sourceCommit` 指向 `85c7696`——产出这份 APK 的源码提交；同轮新增的测试、文档、证据在其后的提交里，不含进这一份二进制。
+
+实际检查（全部跑在正式 release 包上，批次前后核对设备 base.apk）：
+
+| 检查 | 结果 |
+|---|---|
+| JVM 单测 | 68 类 483 例，0 失败（2.0.8 为 67 类 474 例） |
+| 真实课表重放（3 例） | 通过；2.0.8 上同用例给出 6 项“同范围却失去合法卷”，2.0.9 为 0 |
+| 设备回归 19 套件 | 81 例，3 失败；同样 3 例在 2.0.8 重建基线上也失败 → 改动前既有问题，本轮未修 |
+| 2.0.8 → 2.0.9 覆盖升级 | 通过：不卸载不清库，升级后真实启动正常，旧数据与旧绑定都在，旧绑定不判待重配 |
+| 签名与包身份 | `cn.yanxu.study` / versionCode 52 / versionName 2.0.9 / 证书 `aeed2376…`（未换签名） |
 
 证据目录：`requirements/evidence/2.0.9-real-timetable/`
 - `summary.md` —— 聚合结论（由 `tools/real_timetable_replay_report.py` 从原始输出**现算**，未手写摘要）
@@ -452,4 +472,7 @@ before 侧**逐项复现了 2.0.8 收口报告的 C 层基线**（360 / 95 / 0 /
 - `coverage-mapping.tsv` —— 215 个合法单元 → 受影响任务数的交接映射
 - `coverage-summary.json` —— 覆盖统计与去重规则
 
-未入库：真实导出原文件（`_review/`）、设备上的原始输出目录、APK、签名私钥、助手状态、缓存。
+未入库：真实导出原文件（`_review/`）、设备上的原始输出目录、APK、签名私钥、助手状态、缓存；
+并行质量线未跟踪的 `drafts/**` 与 `tools/verify_*` 也未触碰、未暂存。
+临时目录 `F:\baseline-208`（本轮为 2.0.8 基线重建用的 worktree）已从 Git 注销，
+但运行时的删除策略不允许清理仓库外目录，需要人工删除。
