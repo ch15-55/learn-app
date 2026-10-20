@@ -1,0 +1,98 @@
+BEFORE e162a04c23e62e18b2316cbd6908ff89e8a26910616047dc64805184163ca0b4
+===== AiActionConsistencyTest =====
+
+cn.yanxu.study.AiActionConsistencyTest:............
+
+Time: 14.971
+
+OK (12 tests)
+
+
+===== AiActionNewToolsTest =====
+
+cn.yanxu.study.AiActionNewToolsTest:........
+
+Time: 2.27
+
+OK (8 tests)
+
+
+===== AiChatLoopDeviceTest =====
+
+cn.yanxu.study.AiChatLoopDeviceTest:..
+
+Time: 1.586
+
+OK (2 tests)
+
+
+===== BackupRoundTripAiStateTest =====
+
+cn.yanxu.study.BackupRoundTripAiStateTest:.
+
+Time: 0.406
+
+OK (1 test)
+
+
+===== BackupEdgeCasesTest =====
+
+cn.yanxu.study.BackupEdgeCasesTest:..
+
+Time: 0.332
+
+OK (2 tests)
+
+
+===== NavigationTest =====
+
+cn.yanxu.study.NavigationTest:.
+
+Time: 40.975
+
+OK (1 test)
+
+
+===== StudyFlowDeviceTest =====
+
+cn.yanxu.study.StudyFlowDeviceTest:..
+
+Time: 63.788
+
+OK (2 tests)
+
+
+===== Regression204UiTest =====
+
+cn.yanxu.study.Regression204UiTest:s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+....
+
+Time: 17.128
+
+OK (4 tests)
+
+
+===== Round1710UiTest =====
+
+cn.yanxu.study.Round1710UiTest:.
+
+Time: 3.787
+
+OK (1 test)
+
+
+===== Visual170DeviceTest =====
+
+cn.yanxu.study.Visual170DeviceTest:s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+.
+
+Time: 7.214
+
+OK (1 test)
+
+
+AFTER e162a04c23e62e18b2316cbd6908ff89e8a26910616047dc64805184163ca0b4

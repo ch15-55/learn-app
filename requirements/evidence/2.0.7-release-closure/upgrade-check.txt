@@ -1,0 +1,13 @@
+2.0.6 -> 2.0.8 覆盖升级核对（同一份种子库，不卸载不清库）
+
+## 升级前（2.0.6 种子库）
+  versions=38  legacy_ai_actions=1  records=0  req_keys=0  index_rows=0  tasks=11  assignments=11  attempts=1  images=1  faults=0
+## 2.0.7 启动后（迁移回滚）
+  versions=39  legacy_ai_actions=1  records=0  req_keys=0  index_rows=0  tasks=11  assignments=11  attempts=1  images=1  faults=1
+## 2.0.8 升级后
+  versions=44  legacy_ai_actions=0  records=3  req_keys=3  index_rows=1  tasks=11  assignments=11  attempts=1  images=1  faults=0
+## 2.0.8 二次启动
+  versions=44  legacy_ai_actions=0  records=3  req_keys=3  index_rows=1  tasks=11  assignments=11  attempts=1  images=1  faults=0
+
+说明：2.0.7 那一行是在修 NPE 之前跑的——ai-actions 仍是 1 行，并留下一条 last-fault，说明整次启动事务被回滚。
+2.0.8 把单行拆成 3 条记录 + 3 个幂等键 + 1 个索引；任务/排期/成绩/照片数量不变；二次启动不重复迁移。
