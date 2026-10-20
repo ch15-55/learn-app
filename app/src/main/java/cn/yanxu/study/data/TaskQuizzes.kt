@@ -498,7 +498,10 @@ suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
         if(objective.isBlank() || assessment.isBlank()){noteQuizMiss(task,QuizMiss.BIND_FAILED,scope,"题卷身份为空");return@forEach}
         val oldDraft=s.record<QuizDraft>("quiz-draft:${task.id}")
         if(oldDraft?.active==true && !sameOrderedPaper(oldDraft.questions,marked)){
-            putRecord("quiz-draft:${task.id}",oldDraft.copy(active=false))
+            // 2.0.11：卷身份或选项顺序变了，旧草稿不能按旧下标套到新卷上。
+            // 作废时记下原因，界面要把这件事告诉用户，不能静默丢弃。
+            putRecord("quiz-draft:${task.id}",oldDraft.copy(active=false,selections=List(5){0},
+                invalidatedReason="这份卷换了题或换了选项顺序，之前的答题草稿没有带过来。"))
         }
         putRecord("task-quiz:${task.id}",TaskQuizBinding(assessment,fingerprint,objective,marked,marked.map{it.applied==true},emptyList(),scope.unitId,identity))
         dao.deleteVersion("quiz-miss:${task.id}")

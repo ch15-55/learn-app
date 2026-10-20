@@ -107,6 +107,8 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
         else if(s.nodes.firstOrNull{it.id==task.nodeId}?.subjectId=="english")Text("阅读题是自编能力补测。没有授权的原题不会被编造成黄皮书真题。",style=MaterialTheme.typography.bodySmall)
         if(task.nodeId=="politics-150")Text("本组检测时政材料核验方法；考试年度热点待当年权威材料公布后更新。",style=MaterialTheme.typography.bodySmall)
         if(draft.active && !draftMatches && bank.size==5)Text("之前的答题草稿和这份卷不一致，没有带入。",style=MaterialTheme.typography.bodySmall)
+        // 2.0.11：草稿被作废（卷换了题或换了选项顺序）时，明确告诉用户发生了什么。
+        if(!draft.active && !draft.invalidatedReason.isNullOrBlank())Text(draft.invalidatedReason!!,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.error)
         if(bank.size==5)FilledTonalButton({
             if(saved!=null && !draft.active){reviewing=true;if(historyMask!=null)selections=historyMask;independence=saved.independence}
             open=true

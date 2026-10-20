@@ -144,10 +144,16 @@ class ClosureW01W05UiTest {
      */
     @Test fun W01_vocabEntryOnlyShownForEnglishAndOpensTheVocabBook() {
         runBlocking(Dispatchers.IO) {
+            // 唯一键是 (date,nodeId,kind)：原来的种子用 n1，和 w-task 撞键，
+            // @Upsert 会把 w-task 顶掉。这里改用真正的英语节点 english-129，
+            // 与 w-task 互不冲突，并断言实际落盘的任务身份。
             app.repository.dao.putTasks(
-                listOf(LearningTask("w-eng", "n1", day.toString(), "收口英语任务", 30, "理解"))
+                listOf(LearningTask("w-eng", "english-129", day.toString(), "收口英语任务", 30, "理解"))
             )
         }
+        val persisted = snapshot().tasks.associate { it.id to it.nodeId }
+        assertEquals("英语任务应真实落盘在 english-129 上", "english-129", persisted["w-eng"])
+        assertTrue("原有数学任务不应被顶掉", persisted.containsKey("w-task"))
         ActivityScenario.launch(MainActivity::class.java).use {
             waitText("今日")
             scroll("收口英语任务")
@@ -157,17 +163,39 @@ class ClosureW01W05UiTest {
             tap("卡住了？先分清概念、题、材料还是精力")
             waitText("卡住了？先分清是哪一种")
             tap("材料找不到")
-            // 数学任务不显示英语生词入口
+            // 英语任务才显示英语生词入口
+            val vocab = rule.onAllNodesWithText("查看英语生词", useUnmergedTree = true)
+            assertTrue("英语任务应显示查看英语生词", vocab.fetchSemanticsNodes().isNotEmpty())
+            // 点进去必须真的打开生词本
+            vocab.onFirst().performClick()
+            rule.waitForIdle()
+            waitText("语境生词本")
+            capture("w01-english-vocab-opened", mapOf("task" to "w-eng"))
+        }
+    }
+
+    /**
+     * W01：非英语任务不应出现英语生词入口（避免点了无事发生）。
+     */
+    @Test fun W01_nonEnglishTaskHasNoVocabEntry() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitText("今日")
+            scroll("收口验证任务")
+            rule.onAllNodesWithText("收口验证任务", useUnmergedTree = true).onFirst().performClick()
+            waitText("学习任务")
+            scroll("卡住了？先分清概念、题、材料还是精力")
+            tap("卡住了？先分清概念、题、材料还是精力")
+            waitText("卡住了？先分清是哪一种")
+            tap("材料找不到")
             assertTrue(
                 "非英语任务不应显示查看英语生词",
                 rule.onAllNodesWithText("查看英语生词", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
             )
-            // 公式速查入口是真实存在的
             assertTrue(
                 "材料找不到分支应有公式速查入口",
                 rule.onAllNodesWithText("打开公式速查（辅助）", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             )
-            capture("w01-non-english-entries", mapOf("task" to "w-eng"))
+            capture("w01-non-english-entries", mapOf("task" to "w-task"))
         }
     }
 
@@ -183,30 +211,39 @@ class ClosureW01W05UiTest {
             r.putRecord("concept-card:c1", ConceptCard("c1", "Cache 映射", "第一条解释", "", "", "n1", 1L, 1L))
             r.putRecord("concept-card:c2", ConceptCard("c2", "Cache 映射", "第二条解释", "", "", "n2", 2L, 2L))
         }
+        // 本地替身传输：让助手真的执行一次 notes.update，目标就是第二条卡片。
+        val transport = object : AiTransport {
+            override suspend fun post(url: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): AiHttpResponse {
+                val content = "我改的是第二条。\n" +
+                    "```yanxu-action\n{\"tool\":\"notes.update\",\"requestId\":\"w02-n2\",\"args\":{\"id\":\"c2\",\"title\":\"Cache 映射（已更正）\"}}\n```"
+                val escaped = content.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")
+                return AiHttpResponse(200, """{"choices":[{"message":{"content":"$escaped"},"finish_reason":"stop"}],"model":"synthetic","usage":{"prompt_tokens":1,"completion_tokens":1}}""")
+            }
+        }
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            waitText("今日")
-            // 真实入口：底部「我的」→「学习工具」进入工具盒，再切到概念卡页签。
-            // 底部导航只有 今日/计划/复盘/我的，没有「学习工具」这一项。
-            tap("我的")
-            waitText("学习工具与个人档案")
-            tap("学习工具")
-            // 工具盒默认停在「工具」页签，概念卡在第 2 个页签。
-            rule.onAllNodesWithText("概念卡", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
-            waitText("自己的解释、例子和易混点")
-            assertTrue(
-                "概念卡列表里应出现两条同名卡片",
-                rule.onAllNodesWithText("Cache 映射", useUnmergedTree = true).fetchSemanticsNodes().size >= 2
-            )
-            // 定位到**第二条**（id=c2），打开的必须是第二条，不能是列表第一项。
             scenario.onActivity { activity ->
                 val vm = androidx.lifecycle.ViewModelProvider(activity)[StudyViewModel::class.java]
-                vm.setFocus("note", "c2")
+                val delegate = StudyViewModel::class.java.getDeclaredField("aiService\$delegate").apply { isAccessible = true }
+                delegate.set(vm, lazy { DeepSeekService(transport, { "w02-test-key" }) })
             }
+            waitText("今日")
+            scroll("收口验证任务")
+            rule.onAllNodesWithText("收口验证任务", useUnmergedTree = true).onFirst().performClick()
+            waitText("学习任务")
+            scroll("问 AI · 带当前任务材料")
+            tap("问 AI · 带当前任务材料")
+            waitText("今天想弄懂什么？")
+            rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("把第二条 Cache 映射的标题改一下")
+            rule.onAllNodesWithContentDescription("发送", useUnmergedTree = true).onFirst().performClick()
+            waitText("助手操作")
+            // 从真正结果卡发起：点「查看概念卡」必须直达第二条，不能取列表第一项。
+            rule.onAllNodesWithText("查看概念卡", useUnmergedTree = true).onFirst().performClick()
+            rule.waitForIdle()
+            waitText("自己的解释、例子和易混点")
             waitText("第二条解释")
             assertTrue(
-                "必须打开被定位的第二条概念卡",
-                rule.onAllNodesWithText("第二条解释", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+                "必须打开被定位的第二条概念卡，而不是第一条",
+                rule.onAllNodesWithText("第一条解释", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
             )
             capture("w02-two-same-title-cards", snapshot().conceptCards().map { it.id to it.explanation })
         }
@@ -262,11 +299,12 @@ class ClosureW01W05UiTest {
                 vm.setFocus("wrong", "wx2")
             }
             openWrongBank()
-            // 焦点是 wx2，详情应直接打开 wx2
-            waitText("答B")
+            // 焦点是 wx2：详情应直接打开 wx2，而不是第一条。
+            // 答案默认不展开，所以先用**题干**验证目标身份；展开后再看答案。
+            waitText("同名题干B")
             assertTrue(
                 "必须打开被定位的第二条错题，而不是第一条",
-                rule.onAllNodesWithText("答B", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+                rule.onAllNodesWithText("同名题干A", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
             )
             capture("w02-target-wrong-opened", snapshot().wrong.map { it.id })
         }
@@ -332,6 +370,9 @@ class ClosureW01W05UiTest {
             // 展开多维筛选
             rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
+            // 知识点选择器是按钮打开的：原来这一步没点按钮，标题自然不出现。
+            rule.onAllNodesWithText("选择知识点（45 项可选）", useUnmergedTree = true).onFirst().performClick()
+            rule.waitForIdle()
             waitText("选择知识点（45 项可选 · 已选 0）")
             // 在节点对话框里选最后一个（n45）
             rule.onAllNodesWithText("n45", useUnmergedTree = true).onFirst().performScrollTo()
@@ -354,13 +395,19 @@ class ClosureW01W05UiTest {
 
     // ---------------------------------------------------------------- W05
     /**
-     * W05：主筛选面板保存多维组合 → 退出 → 进程重建 → 一键应用，
-     * 范围仍然一致，且题目状态变化后按规则重算。
+     * W05：主筛选面板保存多维组合 → **Activity 重建** → 一键应用，范围仍然一致。
+     *
+     * 注意：`ActivityScenario.recreate()` 只证明 Activity 重建，**不等于进程重启**。
+     * 真正的进程重启验证在另一个类 `ClosureW05RestartCheck` 里分两阶段做，
+     * 中间由外部真正 force-stop 并重新拉起，不在同一次 instrumentation 里自杀。
      */
     @Test fun W05_savedMultiDimensionFilterSurvivesRecreate() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             openWrongBank()
             rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
+            rule.waitForIdle()
+            // 知识点选择器是按钮打开的
+            rule.onAllNodesWithText("选择知识点（45 项可选）", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
             // 选一个知识点
             waitText("选择知识点（45 项可选 · 已选 0）")
