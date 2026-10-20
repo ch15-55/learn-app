@@ -28,6 +28,10 @@ object TaskScopes {
     const val BASE = "基础"
     const val ROUND2 = "二轮"
     const val KEEP = "二轮巩固"
+    /** 2.0.10：二轮巩固内容单元的后缀，内容身份是 `<节点>#<小节>#keep`。 */
+    const val KEEP_SUFFIX = "#keep"
+    /** 旧版二轮巩固单元：把周次当成了内容范围，需要兼容解析。 */
+    private val LEGACY_KEEP = Regex("^[a-z-]+#keep#\\d{4}-W\\d+$")
 
     /** 只读讲解、不先做本节习题的类型。题稿的 `#0` 步按这一类编写。 */
     private val readingKinds = setOf("理解", "回顾", "例题", "预习", "阅读", "精读", "概念")
@@ -73,6 +77,7 @@ object TaskScopes {
         val round = roundOf(task)
         val label = when {
             unit.contains("#r2") -> "${task.nodeId} 二轮"
+            unit.endsWith(KEEP_SUFFIX) -> "${task.nodeId} 第${parsed.sectionIndex + 1}节 · 二轮巩固"
             unit.contains("#keep#") -> "${task.nodeId} 二轮巩固"
             unit.contains("#practice#") -> "${task.nodeId} 词汇练习批次"
             parsed.sectionIndex >= 0 && parsed.stepIndex > 0 -> "${task.nodeId} 第${parsed.sectionIndex + 1}节第${parsed.stepIndex + 1}步"
@@ -83,13 +88,34 @@ object TaskScopes {
     }
 
     /**
+     * 2.0.10：旧版二轮巩固单元（`学习线#keep#年-周`）的兼容解析。
+     *
+     * 旧单元把周次当成了内容范围，解析不出小节与节点，所以这一类任务全部落「无范围」。
+     * 这里按任务自身的节点和书签进度还原出具体范围，内容身份与新版一致，
+     * 不删旧任务、不改旧完成记录。
+     */
+    private fun legacyKeepScope(s: StudySnapshot, task: LearningTask, unit: String): TaskScope? {
+        if (!LEGACY_KEEP.matches(unit)) return null
+        val node = s.nodes.firstOrNull { it.id == task.nodeId } ?: return null
+        val total = OwnedBooks.sectionCount(node.id)
+        val section = s.progress(node.id).sectionIndex.coerceIn(0, maxOf(0, total - 1))
+        val content = FoundationHorizon.keepContentId(node.id, section)
+        return TaskScope(node.id, section, 0, KEEP, content, true, "${node.title} · 二轮巩固")
+    }
+
+    /**
      * 解析任务对应的学习单元。默认计划按当前书签小节定位：
      * 只读类任务取本节第 1 步，练习类任务取本节第 2 步（本节只有一步时仍是第一步）。
      * 找不到知识点、自定义知识点、或书签已经超出本书章节时返回 null，不猜一个别的单元。
      */
     fun of(s: StudySnapshot, task: LearningTask): TaskScope? {
         val declared = declaredUnit(task)
-        if (declared.isNotBlank()) return declaredScope(task, declared)
+        if (declared.isNotBlank()) {
+            declaredScope(task, declared)?.let { return it }
+            // 旧版二轮巩固单元按任务自身节点与书签进度还原范围，不让它继续挂在「无范围」上。
+            legacyKeepScope(s, task, declared)?.let { return it }
+            return null
+        }
         val node = s.nodes.firstOrNull { it.id == task.nodeId } ?: return null
         if (node.id.startsWith("custom-")) return null
         val total = OwnedBooks.sectionCount(node.id)

@@ -389,9 +389,15 @@ object FoundationHorizon {
                     fun nodeHeld(nodeId: String) = holds.any { hold -> foundation.any { it.id == hold.unitId && it.nodeId == nodeId } }
                     for (track in ordered) {
                         val pendingRound = round2.firstOrNull { it.trackId == track && it.id !in ready && it.id !in occupied && it.id !in today && !nodeHeld(it.nodeId) }
-                        val nodeId = (pendingRound ?: foundation.firstOrNull { it.trackId == track && !nodeHeld(it.nodeId) })?.nodeId ?: continue
-                        val node = nodeById[nodeId] ?: continue
-                        val unit = pendingRound ?: keepUnit(track, node, day)
+                        // 2.0.10：二轮巩固先解析出**具体复习范围**，再排任务；
+                        // 不再用「这一条学习线」这种泛指范围顶替内容范围。
+                        val keep = if (pendingRound == null) keepTarget(source, track, foundation, nodeById) else null
+                        val node = when {
+                            pendingRound != null -> nodeById[pendingRound.nodeId] ?: continue
+                            keep != null -> nodeById[keep.nodeId] ?: continue
+                            else -> continue
+                        }
+                        val unit = pendingRound ?: keepUnit(track, keep ?: continue, day)
                         val kind = if (pendingRound == null) "二轮巩固" else "二轮"
                         if (scheduledTasks.any { it.date == day.toString() && it.nodeId == node.id && it.kind == kind && it.status != "已延期" }) continue
                         if (unit.id in ready || unit.id in occupied || unit.id in today) continue
@@ -402,7 +408,7 @@ object FoundationHorizon {
                         val chosen = chooseSlot(source.copy(tasks = scheduledTasks, assignments = scheduledAssignments), day, target, anchorOf(subject), max(if (day == from) notBeforeMinute else 0, gateMinute)) ?: continue
                         val minutes = min(target, chosen.second).coerceAtMost(left)
                         if (minutes < BlockPolicy.MIN_ANY) continue
-                        val task = if (pendingRound == null) emitKeep(source, node, unit, day, minutes) else emit(source, node, unit, day, minutes, "二轮", foundation)
+                        val task = if (pendingRound == null) emitKeep(source, node, unit, day, minutes, keep ?: continue) else emit(source, node, unit, day, minutes, "二轮", foundation)
                         val assignment = TaskAssignment(task.id, task.id, day.toString(), chosen.first, chosen.first + minutes)
                         placed += task
                         slots += assignment
@@ -549,13 +555,46 @@ object FoundationHorizon {
         return LearningTask("h6:${unit.id}", node.id, day.toString(), title, minutes, round, difficulty = if (round == "基础") 1 else 2, customSource = text)
     }
 
-    private fun emitKeep(source: StudySnapshot, node: SyllabusNode, unit: UnitSpec, day: LocalDate, minutes: Int): LearningTask {
+    /**
+     * 2.0.10：二轮巩固任务写清**具体范围**。
+     *
+     * 原来这里写的是「本周回看这一学习线已经学过的范围」，单元也只有 `学习线#keep#年-周`，
+     * 配卷时解析不出小节与节点，于是这一类任务全部落到「无范围」。
+     * 现在材料点名到具体知识点与小节、写明复习目标、轮次和依赖；
+     * 没有真实依据时明确标成预测依赖，不把「排过了」写成「学过了」。
+     */
+    private fun emitKeep(source: StudySnapshot, node: SyllabusNode, unit: UnitSpec, day: LocalDate, minutes: Int, target: KeepTarget): LearningTask {
         val book = OwnedBooks.book(node.id).ifBlank { node.resource.ifBlank { meta(unit.trackId).first } }
-        val text = sourceText(book, 1, meta(unit.trackId).first, "本周回看这一学习线已经学过的范围。", "复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务。", "二轮巩固", unit, "无", "保持已学范围")
-        return LearningTask("h6:${unit.id}", node.id, day.toString(), "二轮巩固 · ${meta(unit.trackId).first}", minutes, "二轮巩固", difficulty = 1, customSource = text)
+        val objective = node.objective.ifBlank { "复看${meta(unit.trackId).first}这一节已学内容" }
+        val read = if (target.planned) {
+            "回看「${target.sectionLabel}」这一节：$objective。这一节按计划还没完成，属于预测依赖；真正开始前先把它学完，再回来复看同一节。"
+        } else {
+            "回看「${target.sectionLabel}」这一节：$objective。依据是${target.basis}，复看同一节，不换小节。"
+        }
+        val practice = "复看这一节的薄弱点和已有错题。没有真实错题就只复述要点，不编造错题，也不升级三轮，不重复排一份新学任务。"
+        val deps = keepDependencies(source, node)
+        val text = sourceText(
+            book, 1, "${node.chapter} → ${target.sectionLabel}", read, practice,
+            "二轮巩固", unit, deps, objective, unit.contentId ?: unit.id
+        )
+        return LearningTask("h6:${unit.id}", node.id, day.toString(), "二轮巩固 · ${target.sectionLabel}", minutes, "二轮巩固", difficulty = 1, customSource = text)
     }
 
-    private fun sourceText(book: String, step: Int, chapter: String, read: String, practice: String, round: String, unit: UnitSpec, deps: String, objective: String) = buildString {
+    /**
+     * 二轮巩固的前置：写实际完成依据。
+     * 还没完成的前置标成「预测依赖」，不让未来的计划冒充已经学过。
+     */
+    private fun keepDependencies(source: StudySnapshot, node: SyllabusNode): String {
+        val prereq = node.prerequisites.split(',').map { it.trim() }.filter { it.isNotBlank() }
+        if (prereq.isEmpty()) return "无"
+        return prereq.joinToString(",") { pid ->
+            val learned = source.tasks.any { it.nodeId == pid && it.finished() } ||
+                source.mastery.any { it.nodeId == pid && it.state in 2..4 }
+            if (learned) pid else "$pid（预测依赖：尚未完成）"
+        }
+    }
+
+    private fun sourceText(book: String, step: Int, chapter: String, read: String, practice: String, round: String, unit: UnitSpec, deps: String, objective: String, scopeId: String = unit.id) = buildString {
         appendLine("书籍：$book")
         appendLine("小步序号：$step")
         appendLine("章节：$chapter")
@@ -563,7 +602,7 @@ object FoundationHorizon {
         appendLine("今天只做：$practice")
         appendLine("收尾：完成对应5题小测；时间到了可以停，不追加整章任务。")
         appendLine("轮次：$round")
-        appendLine("单元：${unit.id}")
+        appendLine("单元：$scopeId")
         appendLine("学习线：${unit.trackId}")
         appendLine("小节：${unit.sectionLabel}")
         appendLine("范围：${unit.sectionLabel} · 第${unit.stepIndex + 1}/${unit.stepCount.coerceAtLeast(1)}步")
@@ -598,7 +637,102 @@ object FoundationHorizon {
         return id !in ready && id !in reserved
     }
 
-    private fun keepUnit(track: String, node: SyllabusNode, day: LocalDate) = UnitSpec(node.id, track, -1, meta(track).first, "页码待核实", "二轮巩固", keepId(track, day))
+    private fun keepUnit(track: String, target: KeepTarget, day: LocalDate) = UnitSpec(
+        nodeId = target.nodeId,
+        trackId = track,
+        sectionIndex = target.sectionIndex,
+        sectionLabel = target.sectionLabel,
+        pageNote = target.pageNote,
+        round = "二轮巩固",
+        explicitId = keepId(track, day),
+        contentId = keepContentId(target.nodeId, target.sectionIndex)
+    )
+
+    /** 二轮巩固的内容单元：节点 + 小节 + 轮次。与讲解步、练习步、二轮单元都不同，卷不能互相借。 */
+    fun keepContentId(nodeId: String, sectionIndex: Int) = "$nodeId#$sectionIndex#keep"
+
+    /**
+     * 2.0.10：二轮巩固要复习的**具体范围**。
+     *
+     * 优先用真实学过的依据（真实错题 > 已完成的任务 > 掌握度 > 复习安排），
+     * 同级按知识点顺序取，排出来的结果确定、可解释、可重放。
+     * 完全没有真实依据时退回本学习线已排到的最后一节，并标成**预测依赖**，
+     * 不能把「排过了」写成「学过了」。
+     */
+    private data class KeepTarget(
+        val nodeId: String,
+        val sectionIndex: Int,
+        val sectionLabel: String,
+        val pageNote: String,
+        val basis: String,
+        val planned: Boolean
+    )
+
+    private fun keepTarget(
+        source: StudySnapshot,
+        track: String,
+        foundation: List<UnitSpec>,
+        nodeById: Map<String, SyllabusNode>
+    ): KeepTarget? {
+        val units = foundation.filter { it.trackId == track }
+        if (units.isEmpty()) return null
+        val nodeOrder = { id: String -> nodeById[id]?.order ?: 0 }
+        val evidence = units.mapNotNull { unit ->
+            val node = nodeById[unit.nodeId] ?: return@mapNotNull null
+            val wrongCount = source.wrong.count { it.nodeId == node.id && !it.resolved }
+            val done = source.tasks.any { it.nodeId == node.id && it.finished() }
+            val mastered = source.mastery.any { it.nodeId == node.id && it.state in 2..4 }
+            val review = source.reviews.any { it.nodeId == node.id }
+            val rank = when {
+                wrongCount > 0 -> 0
+                done -> 1
+                mastered -> 2
+                review -> 3
+                else -> return@mapNotNull null
+            }
+            Triple(rank, -wrongCount, unit)
+        }.minWithOrNull(compareBy({ it.first }, { it.second }, { nodeOrder(it.third.nodeId) }))
+        val chosen = evidence?.third
+        if (chosen != null) {
+            val node = nodeById[chosen.nodeId] ?: return null
+            val section = reviewedSection(source, node.id)
+            return KeepTarget(
+                nodeId = node.id,
+                sectionIndex = section,
+                sectionLabel = sectionLabelOf(node, section),
+                pageNote = "页码待核实",
+                basis = when {
+                    source.wrong.any { it.nodeId == node.id && !it.resolved } -> "真实错题"
+                    source.tasks.any { it.nodeId == node.id && it.finished() } -> "已完成的任务"
+                    source.mastery.any { it.nodeId == node.id && it.state in 2..4 } -> "掌握度记录"
+                    else -> "复习安排"
+                },
+                planned = false
+            )
+        }
+        // 没有真实依据：退回本学习线排到最后的单元，并明确这是预测依赖。
+        val last = units.maxWithOrNull(compareBy({ nodeOrder(it.nodeId) }, { it.sectionIndex }, { it.stepIndex })) ?: return null
+        val node = nodeById[last.nodeId] ?: return null
+        val section = last.sectionIndex.coerceAtLeast(0)
+        return KeepTarget(
+            nodeId = node.id,
+            sectionIndex = section,
+            sectionLabel = sectionLabelOf(node, section),
+            pageNote = "页码待核实",
+            basis = "预测依赖：这一节按计划还没完成",
+            planned = true
+        )
+    }
+
+    /** 学生真正走到的那一节：书签已完成的小节数减一；没有进度就取第一节。 */
+    private fun reviewedSection(source: StudySnapshot, nodeId: String): Int {
+        val total = OwnedBooks.sectionCount(nodeId)
+        val done = completedSections(source, nodeId)
+        return (done - 1).coerceIn(0, maxOf(0, total - 1))
+    }
+
+    private fun sectionLabelOf(node: SyllabusNode, sectionIndex: Int): String =
+        OwnedBooks.sections(node.id)?.getOrNull(sectionIndex) ?: node.title
 
     private fun keepId(track: String, day: LocalDate): String {
         val week = day.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)
@@ -807,7 +941,13 @@ object FoundationHorizon {
         val round: String = "基础",
         val explicitId: String? = null,
         val stepIndex: Int = 0,
-        val stepCount: Int = 1
+        val stepCount: Int = 1,
+        /**
+         * 2.0.10：二轮巩固的**内容范围**单元。
+         * 调度身份仍是 [id]（按学习线和周次排期），内容身份是这个：
+         * `<节点>#<小节>#keep`。两者分开，周次才不会冒充内容范围。
+         */
+        val contentId: String? = null
     ) {
         val id: String = explicitId ?: when {
             round == "二轮" -> "$nodeId#r2"

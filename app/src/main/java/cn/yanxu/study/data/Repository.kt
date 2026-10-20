@@ -248,7 +248,8 @@ class Repository(val context: Context, val db: StudyDatabase) {
         accepted.forEach { t->
             val unit=FoundationHorizon.sourceField(t.customSource,"单元").ifBlank{t.id.removePrefix("h6:")}
             val parts=unit.split('#')
-            val step=parts.getOrNull(2)?.toIntOrNull() ?: parts.getOrNull(1)?.toIntOrNull() ?: 1
+            // 2.0.10：二轮巩固单元是 <节点>#<小节>#keep，第三段不是步号；按第 1 步记，不把「keep」当成 0 步。
+            val step=if(unit.contains("#keep"))1 else (parts.getOrNull(2)?.toIntOrNull() ?: parts.getOrNull(1)?.toIntOrNull() ?: 1)
             putRecord("task-identity:${t.id}",TaskIdentity(FoundationHorizon.ORIGIN,unit,step))
         }
         val old=before.tasks.filter{before.identity(it).origin==FoundationHorizon.ORIGIN}.associateBy{it.id}
