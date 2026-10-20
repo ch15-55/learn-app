@@ -1,0 +1,12 @@
+2.0.6 设备测试（release 目标 / Android 13 API33 / yanxu-205-review AVD）
+日期：2026-10-20
+
+仓库层与新增回归（同一 instrumentation 进程，共 55 项，0 失败）：
+Deep1711RepositoryTest、DefaultPlanQuizBindingTest、QuizIndependenceBoundsTest、ChatSplitMigrationTest、
+AiActionDeviceTest、BackupRoundTripAiStateTest、Regression204BoundaryTest、Regression204QuizEvidenceTest、
+TaskQuizDeviceTest、RepositoryIntegrationTest
+
+UI 回归（逐套件运行，避免跨套件状态污染）：
+NavigationTest、StudyFlowDeviceTest、Visual170DeviceTest、Regression204UiTest、Round1710UiTest、TaskLargeFont206Test
+
+说明：本文件记录方法级结果；逐条输出见同目录 suites/ 与构建报告。

@@ -1,0 +1,78 @@
+Printing with useUnmergedTree = 'false'
+Node #1 at (l=0.0, t=128.0, r=1080.0, b=2337.0)px
+ |-Node #2 at (l=0.0, t=128.0, r=1080.0, b=2337.0)px
+   IsContainer = 'true'
+    |-Node #6 at (l=43.0, t=139.0, r=148.0, b=244.0)px
+    | ContentDescription = '[返回]'
+    | Focused = 'false'
+    | Role = 'Button'
+    | Actions = [OnClick, RequestFocus]
+    | MergeDescendants = 'true'
+    |-Node #8 at (l=158.0, t=160.0, r=456.0, b=271.0)px
+    | Text = '[学习任务]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #9 at (l=0.0, t=271.0, r=1080.0, b=2132.0)px
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@7d1e87f'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #19 at (l=63.0, t=334.0, r=1017.0, b=3400.0)px
+    |    IsContainer = 'true'
+    |     |-Node #22 at (l=116.0, t=387.0, r=964.0, b=479.0)px
+    |     | Text = '[数学一 / 高等数学 · 函数、极限与连续]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #23 at (l=116.0, t=505.0, r=751.0, b=641.0)px
+    |     | Text = '[数列极限 · 理解]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #24 at (l=116.0, t=667.0, r=964.0, b=864.0)px
+    |     | Text = '[2026-10-20 · 30 分钟 · 未开始]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #25 at (l=116.0, t=890.0, r=414.0, b=1001.0)px
+    |     | Text = '[本步动作]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #26 at (l=116.0, t=1027.0, r=964.0, b=1224.0)px
+    |     | Text = '[解释「数列极限」的核心定义，独立复现1个例题]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #28 at (l=116.0, t=1297.0, r=964.0, b=1690.0)px
+    |     | Text = '[张宇考研数学：高等数学 · 函数、极限与连续（按所购分册目录定位，版本与题号可自行补充）]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #29 at (l=116.0, t=1716.0, r=964.0, b=1976.0)px
+    |     | Text = '[这本书没有随 App 内置副本；按纸书实际页码学习，书签在这里记录。]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #31 at (l=116.0, t=2054.0, r=414.0, b=2165.0)px
+    |     | Text = '[本步小测]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #33 at (l=116.0, t=2238.0, r=964.0, b=3347.0)px
+    |       IsContainer = 'true'
+    |        |-Node #36 at (l=169.0, t=2291.0, r=736.0, b=2402.0)px
+    |        | Text = '[知识点小测 · 5 题]'
+    |        | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |        |-Node #37 at (l=169.0, t=2428.0, r=431.0, b=2520.0)px
+    |        | Text = '[数列极限]'
+    |        | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |        |-Node #38 at (l=169.0, t=2546.0, r=911.0, b=2841.0)px
+    |        | Text = '[这五题固定考查本任务。重做仍是同一份，记为复测。]'
+    |        | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |        |-Node #39 at (l=169.0, t=2867.0, r=911.0, b=3127.0)px
+    |        | Text = '[小测计入本任务时间，先独立尝试。测验成绩与知识掌握分别记录。]'
+    |        | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |        |-Node #40 at (l=169.0, t=3153.0, r=911.0, b=3294.0)px
+    |          Focused = 'false'
+    |          Role = 'Button'
+    |          Text = '[开始 5 题小测]'
+    |          Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |          MergeDescendants = 'true'
+    |-Node #10 at (l=0.0, t=2132.0, r=1080.0, b=2337.0)px
+      IsContainer = 'true'
+       |-Node #12 at (l=42.0, t=2164.0, r=524.0, b=2305.0)px
+       | Focused = 'false'
+       | Role = 'Button'
+       | Text = '[暂停专注]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+       | MergeDescendants = 'true'
+       |-Node #15 at (l=556.0, t=2164.0, r=1038.0, b=2305.0)px
+         Focused = 'false'
+         Role = 'Button'
+         Text = '[填结果]'
+         Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+         MergeDescendants = 'true'
