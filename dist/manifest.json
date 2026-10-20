@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "2.0.6",
-  "versionCode": 49,
-  "builtAt": "2026-10-20T13:59:00+08:00",
+  "version": "2.0.7",
+  "versionCode": 50,
+  "builtAt": "2026-10-20T15:51:00+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18919549,
-  "sha256": "16b5f85e6cba8e95499750e0e5266bf798654cc698d387a6fde8eaa3819e3a7c",
+  "bytes": 18968697,
+  "sha256": "ca91120dfca6c259e0ae64716e397e0cc97045e2f998149b7138fdb2b5555366",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,13 +19,14 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "66 classes, 469 tests, 0 failed, 0 skipped (JVM, final source)",
+    "unit": "66 classes, 473 tests, 0 failed, 0 skipped (JVM, cleanTest rerun on final source)",
     "unitFailed": 0,
-    "targetedDevice": 66,
+    "targetedDevice": 96,
     "targetedDeviceFailed": 0,
     "upgradeStages": 0,
     "rebootStages": 0,
-    "note": "55 repository/device tests passed in one instrumentation run (Deep1711Repository, DefaultPlanQuizBinding, QuizIndependenceBounds, ChatSplitMigration, AiActionDevice, BackupRoundTripAiState, Regression204Boundary, Regression204QuizEvidence, TaskQuizDevice, RepositoryIntegration). UI suites ran one per process to avoid cross-suite state: Navigation 1, StudyFlow 2, Visual170 1, Regression204Ui 4, Round1710Ui 1, TaskLargeFont 2. All passed. Installed base.apk SHA-256 re-verified after install. No real paid AI calls; real DeepSeek end-to-end remains unverified."
+    "note": "71 repository/device tests passed in one instrumentation run (AiActionConsistency, AiActionNewTools, AiChatLoop, DefaultQuizCoverageScan, Deep1711Repository, DefaultPlanQuizBinding, QuizIndependenceBounds, ChatSplitMigration, BackupRoundTripAiState, Regression204Boundary, Regression204QuizEvidence, TaskQuizDevice, RepositoryIntegration). UI suites ran one per process: AiActionDevice 8, Navigation 1, StudyFlow 2, Visual170 1, Regression204Ui 4, Round1710Ui 1, TaskLargeFont206 2, Remediation203Ui 2. ChatMultiAttachment 4 ran on its dedicated AVD yanxu-chat-multiselect. All passed, none skipped. Installed base.apk SHA-256 re-verified after install. No real paid AI calls; real DeepSeek end-to-end remains unverified.",
+    "notRunThisVersion": "2.0.6 -> 2.0.7 staged upgrade, timer reboot seed/verify, physical device, TalkBack, widget, performance p50/p95"
   },
   "lint": {
     "vital": "lintVitalRelease passed inside assembleRelease",
@@ -34,13 +35,14 @@
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "sameCertificateAs204": true,
   "sameCertificateAs205": true,
-  "emulator": "Android 13/API33, emulator-5572, yanxu-205-review; installed base.apk SHA-256 equals the dist APK.",
+  "sameCertificateAs206": true,
+  "emulator": "Android 13/API33, emulator-5610 yanxu-205-review for the main batches; emulator-5620 yanxu-chat-multiselect for ChatMultiAttachmentTest. Installed base.apk SHA-256 equals the dist APK.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": true,
-  "packageValidationNote": "aapt2 badging shows cn.yanxu.study 2.0.6 (49); adb dumpsys shows versionCode 49; /data/app base.apk sha256 matches dist/YanXu.apk.",
-  "previousReleaseSha256": "53a43b0e5f1fe6b9c83a3f4185ca30966e24b8bed62f35ec7aa8c16a8b54390f",
+  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 50 / versionName 2.0.7; apksigner shows v2+v3 with the original certificate; /data/app base.apk sha256 equals dist/YanXu.apk. aapt2 in this SDK has no badging subcommand, so the package identity was read from dumpsys instead.",
+  "previousReleaseSha256": "16b5f85e6cba8e95499750e0e5266bf798654cc698d387a6fde8eaa3819e3a7c",
   "questionAssetsChanged": false,
   "ai": {
     "provider": "DeepSeek official",
@@ -48,8 +50,16 @@
     "realModelsRequest": "not run this release",
     "realGenerationVerified": false,
     "paidGenerationCalls": 0,
-    "note": "F10 tool protocol, local validation, execution, preview/confirm, idempotency and undo are verified on device with local data. Real model-driven tool calls, image understanding and OCR remain unverified without an authorized key."
+    "toolRegistry": 36,
+    "note": "A01-A06 are verified on device with local data and a controlled transport: bounded multi-round loop, several visible operations per reply, atomic claim, per-operation undo and field-level rollback. Real model-driven tool calls, image understanding and OCR remain unverified without an authorized key."
   },
-  "sourceCommit": "612fa2f",
-  "evidence": "requirements/evidence/2.0.6-remediation-ai/"
+  "quizCoverage": {
+    "applicableTasks": 56,
+    "boundWithFive": 19,
+    "missingPaper": 37,
+    "rangeErrors": 0,
+    "evidence": "requirements/evidence/2.0.7-ai-completion/quiz-coverage-207.txt"
+  },
+  "sourceCommit": "9c4941c",
+  "evidence": "requirements/evidence/2.0.7-ai-completion/"
 }
