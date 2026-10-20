@@ -323,7 +323,8 @@ private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,timing:Bool
     val bookShort=heading.second
     val locator=book["章节"]?.takeIf{it.isNotBlank()} ?: ""
     val range=book["范围"]?.takeIf{it.isNotBlank() && !it.startsWith("依赖")} ?: ""
-    val quizLabel=when(s.quizEntry(t)){"answer"->"做5道题";"review"->"查看测验结果";else->null}
+    val quizEntry=s.quizEntry(t)
+    val quizLabel=QuizLabels.action(quizEntry)
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
     Text(if(timing)"正在计时的就是这一件" else "现在只做这一件",style=MaterialTheme.typography.titleMedium)
     Card(onOpen,shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)) {
@@ -346,7 +347,7 @@ private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,timing:Bool
                 Button(onStart,Modifier.weight(1f)){Text(primary,maxLines=1)}
                 if(onQuiz!=null && quizLabel!=null)OutlinedButton(onQuiz,Modifier.weight(1f)){Text(quizLabel)}
             }
-            if(onQuiz!=null && quizLabel==null)Text("小测还在准备",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+            if(onQuiz!=null && quizLabel==null)Text(QuizLabels.short(quizEntry),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
             DetailDisclosure("完整书名、版本与材料") {
                 Text(t.title,style=MaterialTheme.typography.bodyMedium)
                 Text(cn.yanxu.study.engine.StudyMaterials.materialSummary(t.customSource),style=MaterialTheme.typography.bodySmall)

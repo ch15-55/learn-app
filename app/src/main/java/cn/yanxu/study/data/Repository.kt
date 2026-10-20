@@ -110,6 +110,10 @@ class Repository(val context: Context, val db: StudyDatabase) {
     /**
      * 旧版本把整段会话写进一个版本行；行过大时连全库快照都读不出来。
      * 这里先用 SQL 分片流式读出内容，拆成每条消息一行：不清库、不卸载、不丢历史，重复执行幂等。
+     *
+     * R05：先写完整消息行，最后才替换元数据行。旧行在被替换前一直是完整的原样内容，
+     * 因此任何一步中断都只会留下“消息行已写、元数据仍是旧整段”的可重试状态，
+     * 不会出现“元数据已清空、消息只写了一半”的静默截断。
      */
     private suspend fun migrateOversizedChatSessions() {
         val oversized = dao.versionSizes("chat-session:%").filter { it.len > ChatLimits.LEGACY_ROW_CHARS }
@@ -118,10 +122,11 @@ class Repository(val context: Context, val db: StudyDatabase) {
             val session = runCatching { Gson().fromJson(text, ChatSession::class.java) }.getOrNull() ?: continue
             if (session.messages.isEmpty())continue
             val now = System.currentTimeMillis()
-            dao.putVersions(listOf(StudyPlanVersion("chat-session:${session.id}", now, Planner.RULE_VERSION, gson.toJson(session.copy(messages = emptyList(), updatedAt = now)))))
             session.messages.forEachIndexed { index, message ->
                 dao.putVersions(listOf(StudyPlanVersion("chat-msg:${session.id}:${message.id}", now, Planner.RULE_VERSION, gson.toJson(ChatMessageRow(index, message)))))
             }
+            // 最后一步才是替换元数据；在此之前旧行仍完整。
+            dao.putVersions(listOf(StudyPlanVersion("chat-session:${session.id}", now, Planner.RULE_VERSION, gson.toJson(session.copy(messages = emptyList(), updatedAt = now)))))
         }
     }
 
@@ -186,7 +191,10 @@ class Repository(val context: Context, val db: StudyDatabase) {
         putRecord("plan-note:$from",generated.notes.joinToString("\n"))
         generated.tasks.forEach{putRecord("task-identity:${it.id}",TaskIdentity("generated",step=StudyMaterials.fields(it.customSource)["小步序号"]?.toIntOrNull() ?: 1))}
         migrateLegacyQuizBindings(snapshot().tasks)
-        bindScheduledQuizzes(generated.tasks)
+        // R01：不仅给这次新生成的任务补卷，也要给存量未完成任务补上；
+        // 2.0.5 升上来的当天任务没有 task-quiz 记录，只靠“新生成”会一直缺卷。
+        val openTasks=snapshot().tasks.filter{!it.finished() && it.status!="已延期" && it.date>=from.toString()}
+        bindScheduledQuizzes((generated.tasks+openTasks).distinctBy{it.id})
         if(from==today)confirmDay(today)
     }
 

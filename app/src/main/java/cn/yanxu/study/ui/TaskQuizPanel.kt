@@ -88,6 +88,9 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
     }
     if(bank.size!=5){
         Text(paper.message.ifBlank{"这道任务还没有定制小测"})
+        // R01：缺卷不是“准备中”。说清当前范围与现有可做的动作。
+        if(paper.reason in setOf(QuizMiss.NO_PAPER,QuizMiss.NO_SCOPE) && paper.scopeLabel.isNotBlank())
+            Text("本题范围：${paper.scopeLabel}。题稿还没覆盖到这一步；可以照常学习，完成时按实际结果记录，不会用通用题凑数。",style=MaterialTheme.typography.bodySmall)
         if(draft.active && !draftMatches)Text("之前留下的答题草稿和当前小测不一致，没有带入。",style=MaterialTheme.typography.bodySmall)
         if(saved!=null){
             Text("已提交的试卷仍可查看，不依赖现在有没有新卷。",style=MaterialTheme.typography.bodySmall)

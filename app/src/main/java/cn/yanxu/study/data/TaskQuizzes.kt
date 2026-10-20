@@ -204,9 +204,32 @@ data class TaskQuizBinding(
     val objective:String="",
     val questions:List<QuizQuestion> = emptyList(),
     val applied:List<Boolean> = emptyList(),
-    val fusionNodeIds:List<String> = emptyList()
+    val fusionNodeIds:List<String> = emptyList(),
+    /** R01：绑定时解析出的学习单元。空串表示 2.0.5 及更早的旧绑定，按指纹兼容读取。 */
+    val unitId:String=""
 )
-data class TaskQuizView(val questions:List<QuizQuestion> = emptyList(), val message:String="", val stale:Boolean=false)
+
+/**
+ * 缺卷原因。只在真实尝试配卷后写入，供界面区分「没有匹配范围」「题稿没覆盖」
+ * 「绑定失败」「词汇批次还没有记录」；没有生成任务时不写，也不显示永久“准备中”。
+ */
+data class QuizMiss(
+    val reason:String="no_paper",
+    val unitId:String="",
+    val label:String="",
+    val detail:String="",
+    val at:Long=System.currentTimeMillis()
+) {
+    companion object {
+        const val NO_SCOPE="no_scope"
+        const val NO_PAPER="no_paper"
+        const val VOCAB_WAITING="vocab_waiting"
+        const val BIND_FAILED="bind_failed"
+        const val INCOMPLETE="incomplete"
+    }
+}
+
+data class TaskQuizView(val questions:List<QuizQuestion> = emptyList(), val message:String="", val stale:Boolean=false, val reason:String="", val scopeLabel:String="")
 
 private val quizScopeKeys=setOf("书籍","小步序号","章节","今天只读","今天只做","收尾","轮次","单元","学习线","小节","范围","依赖","页码","目标","绑定")
 private val quizScopeKeep=setOf("书籍","小步序号","章节","今天只读","今天只做","轮次","单元","学习线","小节","范围","依赖","页码","目标")
@@ -299,20 +322,40 @@ fun authoredStepMatches(task:LearningTask, paper:cn.yanxu.study.engine.HorizonQu
 
 /** 只返回与当前学习范围一致、结构合法的五题。没有绑定或范围已变时不回退到章节题库。 */
 fun taskQuiz(s:StudySnapshot, task:LearningTask):TaskQuizView {
-    val binding=s.record<TaskQuizBinding>("task-quiz:${task.id}") ?: return TaskQuizView(message="这道任务还没有定制小测")
-    if(binding.questions.isEmpty())return TaskQuizView(message="这道任务还没有定制小测")
+    val scope=cn.yanxu.study.engine.TaskScopes.of(s,task)
+    val scopeLabel=scope?.label.orEmpty()
+    val binding=s.record<TaskQuizBinding>("task-quiz:${task.id}") ?: run{
+        val miss=s.record<QuizMiss>("quiz-miss:${task.id}")
+        val reason=miss?.reason ?: if(scope==null) QuizMiss.NO_SCOPE else QuizMiss.NO_PAPER
+        return TaskQuizView(message=quizMissText(reason,miss?.label ?: scopeLabel),reason=reason,scopeLabel=miss?.label ?: scopeLabel)
+    }
+    if(binding.questions.isEmpty())return TaskQuizView(message="这道任务还没有定制小测",reason=QuizMiss.BIND_FAILED,scopeLabel=scopeLabel)
+    // 单元变了就是换了学习范围：旧卷不能因为指纹碰巧相同继续作答。
+    if(scope!=null && binding.unitId.isNotBlank() && binding.unitId!=scope.unitId)
+        return TaskQuizView(message="这道任务的范围已经变成${scope.label}，旧卷不再适用",stale=true,reason=QuizMiss.NO_PAPER,scopeLabel=scopeLabel)
     val fingerprint=quizScopeFingerprint(task,s.progress(task.nodeId))
-    if(binding.fingerprint!=fingerprint)return TaskQuizView(message="材料或小节已变，需要重新配题",stale=true)
-    if(!binding.questions.legalPaper())return TaskQuizView(message="这份小测不完整，需要重新配题",stale=true)
-    return TaskQuizView(binding.questions)
+    if(binding.fingerprint!=fingerprint)return TaskQuizView(message="材料或小节已变，需要重新配题",stale=true,reason=QuizMiss.NO_PAPER,scopeLabel=scopeLabel)
+    if(!binding.questions.legalPaper())return TaskQuizView(message="这份小测不完整，需要重新配题",stale=true,reason=QuizMiss.INCOMPLETE,scopeLabel=scopeLabel)
+    return TaskQuizView(binding.questions,scopeLabel=scopeLabel)
 }
 
-/** answer：可以作答；review：只能看历史；preparing：还没有合法卷。 */
+/** 缺卷文案说清真实原因和现有操作，不用“准备中”占位。 */
+fun quizMissText(reason:String,label:String=""):String = when(reason) {
+    QuizMiss.NO_SCOPE -> "无法定位这项任务在书里的范围；请补齐本书章节后重开"
+    QuizMiss.VOCAB_WAITING -> "词汇练习按实际记录出题；书签里还没有记录词表"
+    QuizMiss.BIND_FAILED -> "这道任务的小测没有配上；可重新打开任务再试"
+    QuizMiss.INCOMPLETE -> "这份小测不完整，需要重新配题"
+    else -> if(label.isBlank()) "本节还没有对上的五题题稿" else "${label}还没有对上的五题题稿"
+}
+
+/** answer：可以作答；review：只能看历史；其余是真实缺卷原因。 */
 fun StudySnapshot.quizEntry(task:LearningTask):String {
     val view=taskQuiz(this,task)
     if(view.questions.size==5)return "answer"
     val history=attempts.any{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测") && it.comment.startsWith(QuizResult.PREFIX)}
-    return if(history)"review" else "preparing"
+    if(history)return "review"
+    val miss=record<QuizMiss>("quiz-miss:${task.id}")
+    return miss?.reason ?: view.reason.ifBlank{QuizMiss.NO_PAPER}
 }
 
 suspend fun Repository.bindTaskQuiz(taskId:String, questions:List<QuizQuestion>, applied:List<Boolean> = emptyList(), objective:String, fusionNodeIds:List<String> = emptyList(), assessmentId:String = taskId) {
@@ -332,10 +375,22 @@ suspend fun Repository.bindTaskQuiz(taskId:String, questions:List<QuizQuestion>,
         require(learned){"融合的知识点 $id 还没有学过"}
     }
     val fingerprint=quizScopeFingerprint(task,s.progress(task.nodeId))
-    putRecord("task-quiz:$taskId",TaskQuizBinding(assessmentId,fingerprint,objective,marked,marked.map{it.applied==true},fusionNodeIds))
+    putRecord("task-quiz:$taskId",TaskQuizBinding(assessmentId,fingerprint,objective,marked,marked.map{it.applied==true},fusionNodeIds,
+        cn.yanxu.study.engine.TaskScopes.of(s,task)?.unitId.orEmpty()))
+    dao.deleteVersion("quiz-miss:$taskId")
 }
 
-/** 范围没变就留着原卷。能对上目录的才写入新卷；对不上时不删旧卷，也不回退通用题。 */
+/** 记录真实缺卷原因；不作为“已配好”，也不覆盖已有合法旧卷。 */
+private suspend fun Repository.noteQuizMiss(task:LearningTask, reason:String, scope:cn.yanxu.study.engine.TaskScope?, detail:String="") {
+    putRecord("quiz-miss:${task.id}",QuizMiss(reason,scope?.unitId.orEmpty(),scope?.label.orEmpty(),detail))
+}
+
+/**
+ * R01：按真实学习单元给预排任务配卷。
+ * 默认计划（r6）由 [cn.yanxu.study.engine.TaskScopes] 解析出本题的小节与步骤，
+ * 全程计划（h6）沿用材料里申报的单元；两者共用同一套匹配和范围拒绝规则。
+ * 对不上就写缺卷原因，不拿别的单元或通用题凑数，也不覆盖已提交的卷。
+ */
 suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
     if(tasks.isEmpty())return
     val catalog=horizonQuizzes
@@ -344,23 +399,37 @@ suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
         val progress=s.progress(task.nodeId)
         val fingerprint=quizScopeFingerprint(task,progress)
         val existing=s.record<TaskQuizBinding>("task-quiz:${task.id}")
-        if(existing!=null && existing.fingerprint==fingerprint && existing.questions.let{it.size==5 && it.map{q->q.id}.distinct().size==5 && it.all{q->runCatching{q.validate();require(q.coversCurrent==true)}.isSuccess}})return@forEach
+        val scope=cn.yanxu.study.engine.TaskScopes.of(s,task)
+        if(existing!=null && existing.fingerprint==fingerprint && existing.questions.legalPaper() &&
+            (existing.unitId.isBlank() || scope==null || existing.unitId==scope.unitId))return@forEach
+        // 已有合法旧卷但单元已经变了：保留旧卷和它的作答历史，不静默换一份新卷冒充同一份。
+        if(existing!=null && existing.questions.legalPaper() && scope!=null &&
+            existing.unitId.isNotBlank() && existing.unitId!=scope.unitId){
+            noteQuizMiss(task,QuizMiss.BIND_FAILED,scope,"任务范围已变，旧卷保留")
+            return@forEach
+        }
         val vocab=if(isRecordedVocabularyTask(task))recordedVocabularyPaper(task,progress) else null
-        // 以后的词汇批次和空词表保持「还在准备」，不用别的单元卷冒充。词根知识课不在这里。
-        if(holdsVocabularySlot(task) && vocab==null)return@forEach
+        // 以后的词汇批次和空词表保持明确状态，不用别的单元卷冒充。词根知识课不在这里。
+        if(holdsVocabularySlot(task) && vocab==null){noteQuizMiss(task,QuizMiss.VOCAB_WAITING,scope);return@forEach}
+        if(scope==null){noteQuizMiss(task,QuizMiss.NO_SCOPE,null);return@forEach}
         val node=s.nodes.firstOrNull{it.id==task.nodeId}
-        val paper=if(vocab==null)catalog.match(task)?.takeIf{quizMaterialMatches(task,node)} else null
-        if(vocab==null && paper!=null && !mayRestampCatalog(existing,fingerprint,authoredStepMatches(task,paper)))return@forEach
+        val paper=if(vocab==null)catalog.match(scope,task)?.takeIf{quizMaterialMatches(task,node)} else null
+        if(vocab==null && paper==null){noteQuizMiss(task,QuizMiss.NO_PAPER,scope);return@forEach}
+        if(vocab==null && paper!=null && !mayRestampCatalog(existing,fingerprint,authoredStepMatches(task,paper))){
+            noteQuizMiss(task,QuizMiss.BIND_FAILED,scope,"范围变过，旧卷保留不换")
+            return@forEach
+        }
         val marked=vocab ?: paper?.questions?.map{it.copy(coversCurrent=it.coversCurrent==true,applied=it.applied)} ?: return@forEach
-        if(!marked.legalPaper())return@forEach
+        if(!marked.legalPaper()){noteQuizMiss(task,QuizMiss.INCOMPLETE,scope);return@forEach}
         val objective=if(vocab!=null)"只考查已经记录的词，不把未记录的词算成已学" else paper?.objective.orEmpty()
         val assessment=if(vocab!=null)"vocab:${task.id}" else paper?.assessmentId.orEmpty()
-        if(objective.isBlank() || assessment.isBlank())return@forEach
+        if(objective.isBlank() || assessment.isBlank()){noteQuizMiss(task,QuizMiss.BIND_FAILED,scope,"题卷身份为空");return@forEach}
         val oldDraft=s.record<QuizDraft>("quiz-draft:${task.id}")
         if(oldDraft?.active==true && !sameOrderedPaper(oldDraft.questions,marked)){
             putRecord("quiz-draft:${task.id}",oldDraft.copy(active=false))
         }
-        putRecord("task-quiz:${task.id}",TaskQuizBinding(assessment,fingerprint,objective,marked,marked.map{it.applied==true},emptyList()))
+        putRecord("task-quiz:${task.id}",TaskQuizBinding(assessment,fingerprint,objective,marked,marked.map{it.applied==true},emptyList(),scope.unitId))
+        dao.deleteVersion("quiz-miss:${task.id}")
     }
 }
 

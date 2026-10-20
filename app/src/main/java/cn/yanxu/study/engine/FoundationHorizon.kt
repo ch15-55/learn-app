@@ -729,6 +729,16 @@ object FoundationHorizon {
         return "页码待核实"
     }
 
+    /**
+     * 供任务范围解析复用的小步数。与生成全程任务时使用同一规则，
+     * 避免「任务说第1步、题卷按第2步出题」这种两套进度。
+     */
+    fun stepsOf(node: SyllabusNode, sectionIndex: Int): Int {
+        val listed = OwnedBooks.sections(node.id)
+        val label = listed?.getOrNull(sectionIndex) ?: node.title
+        return stepCount(node, sectionIndex, label)
+    }
+
     private fun stepCount(node: SyllabusNode, sectionIndex: Int, label: String): Int {
         val listed = OwnedBooks.sections(node.id)
         if (listed != null) {

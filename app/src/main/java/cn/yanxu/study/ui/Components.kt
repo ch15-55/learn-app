@@ -118,7 +118,7 @@ fun parseClock(value: String, allowEndOfDay: Boolean=false): Int {
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                 Text(if(done)"本次学习已完成" else "${Integer.bitCount(t.steps)} / 5 步",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
                 val entry=if(node?.id?.startsWith("custom-")==true)null else s.quizEntry(t)
-                if(entry!=null)Text(when(entry){"answer"->"定制小测 · 5题";"review"->"可查看已提交的小测";else->"小测还在准备"},style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                if(entry!=null)Text(if(entry=="answer")"定制小测 · 5题" else QuizLabels.short(entry),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 if(evidence>0)Text("$evidence 份学习证据",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if(onQuiz!=null && s.quizEntry(t)=="answer")OutlinedButton(onQuiz,Modifier.fillMaxWidth()){Text("做5道题")}

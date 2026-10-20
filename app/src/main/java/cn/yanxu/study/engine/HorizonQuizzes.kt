@@ -1,6 +1,7 @@
 package cn.yanxu.study.engine
 
 import cn.yanxu.study.data.LearningTask
+import cn.yanxu.study.data.StudySnapshot
 import com.google.gson.Gson
 
 /** 由已跟踪题稿生成的任务卷。不是通用题库，也不能靠 coversCurrent 单独冒充匹配。 */
@@ -38,16 +39,25 @@ data class HorizonQuizCatalog(val format: String, val version: Int, val papers: 
         }
     }
 
-    /** 单元、知识点和任务类型都要一致。续学不在这里领新卷。 */
-    fun match(task: LearningTask): HorizonQuizPaper? {
+    /**
+     * 按解析出的学习单元匹配。单元、知识点、轮次都要一致；
+     * 单元来自 [TaskScopes]，不再用任务号前缀或字符串替换猜。
+     */
+    fun match(scope: TaskScope, task: LearningTask): HorizonQuizPaper? {
         if (task.id.startsWith("carry:")) return null
-        val unit = cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource, "单元").ifBlank { task.id.removePrefix("h6:") }
-        val paper = papers.firstOrNull { it.unitId == unit || it.taskId == task.id } ?: return null
-        if (paper.nodeId != task.nodeId) return null
-        if (paper.kind.isNotBlank() && paper.kind != task.kind) return null
-        val taskUnit = cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource, "单元")
-        if (taskUnit.isNotBlank() && taskUnit != paper.unitId) return null
+        val paper = papers.firstOrNull { it.unitId == scope.unitId } ?: return null
+        if (paper.nodeId != task.nodeId || paper.nodeId != scope.nodeId) return null
+        if (paper.kind != scope.round) return null
+        if (paper.taskId != "h6:${paper.unitId}") return null
         return paper
+    }
+
+    /** 兼容已申报单元的旧调用：只认材料里写明的单元，不为默认计划任务猜卷。 */
+    fun match(task: LearningTask): HorizonQuizPaper? {
+        val unit = TaskScopes.declaredUnit(task)
+        if (unit.isBlank()) return null
+        val scope = TaskScopes.of(StudySnapshot(tasks = listOf(task)), task) ?: return null
+        return match(scope, task)
     }
 
     companion object {

@@ -114,7 +114,11 @@ class Remediation177RulesTest {
         val moved=task.copy(customSource="书籍：线代")
         val stale=taskQuiz(StudySnapshot(tasks=listOf(moved),versions=versions),moved)
         assertTrue(stale.questions.isEmpty() && stale.stale && stale.message.contains("重新配题"))
-        assertTrue(taskQuiz(StudySnapshot(tasks=listOf(task)),task).message.contains("还没有定制小测"))
+        // 2.0.6：没有绑定且定位不到范围时，给出具体原因而不是笼统的“准备中/没有定制小测”。
+        val missing=taskQuiz(StudySnapshot(tasks=listOf(task)),task)
+        assertTrue(missing.questions.isEmpty())
+        assertTrue(missing.message.contains("无法定位"))
+        assertEquals(cn.yanxu.study.data.QuizMiss.NO_SCOPE,missing.reason)
     }
 
     @Test fun explicitAppliedFlagBeatsIdFragments() {
