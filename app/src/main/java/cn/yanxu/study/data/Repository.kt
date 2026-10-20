@@ -28,6 +28,8 @@ class Repository(val context: Context, val db: StudyDatabase) {
 
     suspend fun initialize(includePersonalSchedule: Boolean = true) = db.withTransaction {
         migrateOversizedChatSessions()
+        // A05：2.0.6 的单行操作日志拆成逐条记录；放在启动事务里，重复执行安全。
+        migrateAiActionLog()
         if (dao.subjects().isEmpty()) {
             dao.putSubjects(listOf(Subject("math", "数学一",135),Subject("cs","408",130),Subject("cpp","C++",0),Subject("english","英语一",75),Subject("politics","政治",70)))
             dao.putNodes(curriculum.getAsJsonArray("nodes").map { gson.fromJson(it,SyllabusNode::class.java) })

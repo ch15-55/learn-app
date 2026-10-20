@@ -1,7 +1,5 @@
 package cn.yanxu.study.data
 
-import com.google.gson.JsonArray
-import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 
@@ -10,8 +8,9 @@ import com.google.gson.JsonParser
  *
  * 模型只在回复里给出受控的 JSON 块，本地解析、校验工具名/字段/类型后才执行；
  * 不扫描“已完成”之类的自然语言，也不接受任意 SQL、文件路径或代码。
- * 材料（PDF/图片/OCR/笔记引用）里的文字即使长得像操作指令，也只会被当作材料，
- * 因为只有本协议块能进入执行层，而协议块来自模型回复，不是材料正文。
+ *
+ * A06：协议块合法只说明“格式对”，不说明“用户授权了”。执行时还要带上由用户本轮原话
+ * 推导出的授权范围（只读/可写）；材料（PDF、图片、OCR、笔记引用）里的指令不能提升权限。
  */
 data class AiToolSpec(
     val name: String,
@@ -32,37 +31,82 @@ data class AiActionCall(
 
 data class AiActionRejection(val tool: String, val reason: String)
 
+/** 本轮用户授权的范围。由用户原话决定，模型与材料都不能改写。 */
+data class AiAuth(
+    val readOnly: Boolean = false,
+    val reason: String = "",
+    val hasMaterials: Boolean = false
+) {
+    companion object {
+        val WRITE = AiAuth()
+        fun readOnly(reason: String, materials: Boolean = false) = AiAuth(true, reason, materials)
+    }
+}
+
 object AiProtocol {
     const val FENCE = "yanxu-action"
     const val MAX_CALLS = 6
+    /** A01：一次提问最多几轮“模型→工具→模型”。 */
+    const val MAX_ROUNDS = 3
     private const val MAX_ARG_CHARS = 2000
     private const val MAX_ARRAY = 20
 
     val specs: List<AiToolSpec> = listOf(
+        // ---- 查询 ----
         AiToolSpec("tasks.query", "任务与全程计划", "query", setOf("date", "from", "to", "nodeId", "status", "limit")),
         AiToolSpec("timetable.query", "课表与挡期", "query", setOf("from", "to")),
         AiToolSpec("wrong.query", "错题与复习", "query", setOf("nodeId", "status", "dueBefore", "query", "limit")),
         AiToolSpec("notes.query", "笔记与概念卡", "query", setOf("query", "limit")),
+        AiToolSpec("tasknotes.query", "任务笔记", "query", setOf("taskId", "limit")),
         AiToolSpec("books.query", "书架与资料", "query", setOf("nodeId", "limit")),
         AiToolSpec("records.query", "作答与学习记录", "query", setOf("from", "to", "limit")),
         AiToolSpec("prefs.query", "偏好与提醒", "query", setOf()),
+        AiToolSpec("reminders.query", "偏好与提醒", "query", setOf()),
         AiToolSpec("backup.status", "备份与恢复", "query", setOf()),
 
+        // ---- 笔记与概念卡 ----
         AiToolSpec("notes.update", "笔记与概念卡", "update", setOf("id", "title", "explanation", "example", "confusion", "nodeId"), setOf("id")),
         AiToolSpec("notes.create", "笔记与概念卡", "create", setOf("title", "explanation", "example", "confusion", "nodeId"), setOf("title")),
         AiToolSpec("notes.delete", "笔记与概念卡", "delete", setOf("id"), setOf("id"), confirm = true),
+        AiToolSpec("tasknotes.update", "任务笔记", "update", setOf("taskId", "note"), setOf("taskId", "note")),
+
+        // ---- 书架 ----
         AiToolSpec("bookmark.update", "书架与资料", "update", setOf("nodeId", "sectionIndex", "locator", "nextExercise", "passage", "vocabulary"), setOf("nodeId")),
+
+        // ---- 错题与复习 ----
         AiToolSpec("wrong.update", "错题与复习", "update", setOf("id", "nodeId", "errorTypes", "baseDifficulty", "personalDifficulty", "method", "reason"), setOf("id")),
         AiToolSpec("wrong.restore", "错题与复习", "update", setOf("id", "reason"), setOf("id")),
         AiToolSpec("wrong.archive", "错题与复习", "update", setOf("id", "reason"), setOf("id")),
+        AiToolSpec("review.basket", "错题与复习", "update", setOf("wrongId", "add", "day"), setOf("wrongId")),
+
+        // ---- 任务 ----
+        AiToolSpec("tasks.create", "任务与全程计划", "create", setOf("nodeId", "date", "title", "minutes", "kind", "startMinute"), setOf("nodeId", "date")),
+        AiToolSpec("tasks.update", "任务与全程计划", "update", setOf("taskId", "title", "minutes", "note", "date", "startMinute"), setOf("taskId")),
+        AiToolSpec("tasks.remove", "任务与全程计划", "delete", setOf("taskId"), setOf("taskId"), confirm = true),
         AiToolSpec("task.move", "任务与全程计划", "update", setOf("taskId", "date", "startMinute", "minutes"), setOf("taskId", "date")),
         AiToolSpec("task.defer", "任务与全程计划", "update", setOf("taskId"), setOf("taskId")),
         AiToolSpec("task.replan", "任务与全程计划", "update", setOf("from", "to", "reason"), setOf("from"), confirm = true),
+
+        // ---- 课表 ----
+        AiToolSpec("timetable.add", "课表与挡期", "create", setOf("name", "dayOfWeek", "startMinute", "endMinute", "firstWeek", "lastWeek", "parity", "exactDate", "category"), setOf("name", "dayOfWeek", "startMinute", "endMinute")),
+        AiToolSpec("timetable.update", "课表与挡期", "update", setOf("id", "name", "dayOfWeek", "startMinute", "endMinute", "firstWeek", "lastWeek", "parity", "exactDate", "category"), setOf("id")),
+        AiToolSpec("timetable.remove", "课表与挡期", "delete", setOf("id"), setOf("id"), confirm = true),
+
+        // ---- 成绩与纸书 ----
         AiToolSpec("score.correct", "作答与成绩", "update", setOf("taskId", "accuracy", "independence", "reason"), setOf("taskId", "accuracy", "independence", "reason")),
+        AiToolSpec("paperresult.record", "纸书练习", "update", setOf("taskId", "number", "outcome"), setOf("taskId", "number", "outcome")),
         AiToolSpec("time.correct", "计时与专注", "update", setOf("taskId", "date", "minutes"), setOf("taskId", "date", "minutes")),
+
+        // ---- 偏好 / 计时 ----
         AiToolSpec("prefs.update", "偏好与提醒", "update", setOf("dailyMinutes", "breakEnabled", "breakMinutes")),
+        AiToolSpec("reminders.update", "偏好与提醒", "update", setOf("reminderHour", "remindersEnabled", "scheduleReminders", "rolloverNotify")),
         AiToolSpec("timer.start", "计时与专注", "update", setOf("taskId"), setOf("taskId")),
         AiToolSpec("timer.pause", "计时与专注", "update", setOf()),
+
+        // ---- 备份交接 ----
+        AiToolSpec("backup.prepare", "备份与恢复", "update", setOf("mode")),
+
+        // ---- 撤回 ----
         AiToolSpec("undo.last", "操作记录", "undo", setOf("id"))
     )
 
@@ -126,27 +170,52 @@ object AiProtocol {
             }
             if (bad != null) return AiActionRejection(call.tool, bad)
         }
-        // 数字字段单独校验范围，避免把 -1 或 9999 当成合法参数写进业务。
         fun intArg(key: String, range: IntRange): String? {
             val el = call.args.get(key) ?: return null
-            val n = if (el.isJsonPrimitive && el.asJsonPrimitive.isNumber) el.asInt else null
-                ?: return "$key 应为整数"
+            if (el.isJsonPrimitive && el.asJsonPrimitive.isString) return "$key 应为整数"
+            val n = el.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asInt ?: return "$key 应为整数"
             return if (n in range) null else "$key 应在 ${range.first}–${range.last}"
         }
+        fun boolArg(key: String): String? {
+            val el = call.args.get(key) ?: return null
+            return if (el.isJsonPrimitive && el.asJsonPrimitive.isBoolean) null else "$key 应为 true/false"
+        }
         val numeric = when (call.tool) {
-            "task.move" -> listOf("startMinute" to 0..1439, "minutes" to TaskLimits.MIN..TaskLimits.MAX)
+            "task.move", "tasks.update", "tasks.create" -> listOf("startMinute" to 0..1439, "minutes" to TaskLimits.MIN..TaskLimits.MAX)
             "time.correct" -> listOf("minutes" to 0..1440)
             "score.correct" -> listOf("accuracy" to 0..100, "independence" to 0..3)
             "wrong.update" -> listOf("baseDifficulty" to 0..5, "personalDifficulty" to 0..5)
             "bookmark.update" -> listOf("sectionIndex" to 0..99)
             "prefs.update" -> listOf("dailyMinutes" to 20..600, "breakMinutes" to 5..240)
-            "tasks.query", "wrong.query", "notes.query", "books.query", "records.query" -> listOf("limit" to 1..50)
+            "reminders.update" -> listOf("reminderHour" to 0..23)
+            "timetable.add", "timetable.update" -> listOf(
+                "dayOfWeek" to 1..7, "startMinute" to 0..1439, "endMinute" to 1..1440,
+                "firstWeek" to 1..30, "lastWeek" to 1..30, "parity" to 0..2
+            )
+            "paperresult.record" -> listOf("number" to 1..200)
+            "tasks.query", "wrong.query", "notes.query", "tasknotes.query", "books.query", "records.query" -> listOf("limit" to 1..50)
             else -> emptyList()
         }
         numeric.forEach { (key, range) -> intArg(key, range)?.let { return AiActionRejection(call.tool, it) } }
-        if (call.tool == "notes.update") {
-            val fields = call.args.keySet() - "id"
-            if (fields.isEmpty()) return AiActionRejection(call.tool, "没有要修改的字段")
+        listOf("remindersEnabled", "scheduleReminders", "rolloverNotify", "add", "breakEnabled").forEach { key ->
+            if (call.args.has(key)) boolArg(key)?.let { return AiActionRejection(call.tool, it) }
+        }
+        if (call.tool == "notes.update" && (call.args.keySet() - "id").isEmpty()) {
+            return AiActionRejection(call.tool, "没有要修改的字段")
+        }
+        if (call.tool == "tasks.update" && (call.args.keySet() - "taskId").isEmpty()) {
+            return AiActionRejection(call.tool, "没有要修改的字段")
+        }
+        if (call.tool == "tasknotes.update" && call.args.str("note").orEmpty().length > 4000) {
+            return AiActionRejection(call.tool, "笔记超过 4000 字，请分段保存")
+        }
+        if (call.tool == "paperresult.record") {
+            val outcome = call.args.str("outcome").orEmpty()
+            if (outcome !in setOf("对", "错", "半对")) return AiActionRejection(call.tool, "结果只能是 对/错/半对")
+        }
+        if (call.tool == "backup.prepare") {
+            val mode = call.args.str("mode") ?: "export"
+            if (mode !in setOf("export", "restore")) return AiActionRejection(call.tool, "备份动作只能是 export 或 restore")
         }
         return null
     }
@@ -166,16 +235,20 @@ data class AiActionOutcome(
     val summary: String,
     val detail: String = "",
     val entityIds: List<String> = emptyList(),
-    val needsConfirm: Boolean = false
+    val needsConfirm: Boolean = false,
+    val undoable: Boolean = false
 )
 
-/** 一次操作的持久化记录。状态独立于聊天回复，重启后仍能撤回。 */
+/**
+ * 一次操作的持久化记录。每次操作单独一行（A05），索引用只含短字段的列表。
+ * 状态独立于聊天回复；待确认、执行中、成功、失败、取消、已撤回都可重开后查询。
+ */
 data class AiActionRecord(
     val id: String,
     val requestId: String,
     val tool: String,
     val request: String,
-    val status: String = "done",
+    val status: String = "pending",
     val summary: String = "",
     val detail: String = "",
     val before: String = "",
@@ -183,32 +256,111 @@ data class AiActionRecord(
     val entityIds: List<String> = emptyList(),
     val sessionId: String = "",
     val messageId: String = "",
+    val round: Int = 0,
     val createdAt: Long = System.currentTimeMillis(),
     val confirmedAt: Long = 0,
     val undoneAt: Long = 0,
-    val reason: String = ""
+    val reason: String = "",
+    val undoable: Boolean = false,
+    /** 预览时的对象与版本指纹；确认前后不一致就不能按旧差异执行。 */
+    val previewFingerprint: String = "",
+    /** before/after 因过大被截断时，不允许声称可安全撤回。 */
+    val truncated: Boolean = false
 ) {
+    val settled: Boolean get() = status in setOf(DONE, FAILED, CANCELLED, REVERTED, STALE)
+
     companion object {
+        const val PENDING = "pending"
+        const val RUNNING = "running"
         const val DONE = "done"
         const val FAILED = "failed"
         const val PREVIEW = "preview"
+        const val STALE = "stale"
         const val CANCELLED = "cancelled"
         const val REVERTED = "reverted"
         const val PARTIAL = "partial"
     }
 }
 
-fun StudySnapshot.aiActions(): List<AiActionRecord> =
-    record<List<AiActionRecord>>("ai-actions").orEmpty().sortedByDescending { it.createdAt }
+/** 索引只保存展示所需短字段；长 before/after 不进入索引行。 */
+data class AiActionIndexEntry(
+    val id: String,
+    val requestId: String,
+    val tool: String,
+    val status: String,
+    val at: Long,
+    val summary: String
+)
 
-fun StudySnapshot.aiAction(id: String): AiActionRecord? = aiActions().firstOrNull { it.id == id }
+fun StudySnapshot.aiActionIndex(): List<AiActionIndexEntry> =
+    record<List<AiActionIndexEntry>>("ai-action-index").orEmpty()
 
-/** 同一 requestId 只执行一次：重试、双击、超时重发都不会写第二遍。 */
-fun StudySnapshot.aiActionByRequest(requestId: String): AiActionRecord? =
-    if (requestId.isBlank()) null else aiActions().firstOrNull { it.requestId == requestId }
+/** 兼容 2.0.6 的单行列表；迁移后 `ai-actions` 会被删除。 */
+fun StudySnapshot.aiLegacyActions(): List<AiActionRecord> =
+    record<List<AiActionRecord>>("ai-actions").orEmpty()
+
+fun StudySnapshot.aiAction(id: String): AiActionRecord? = record("ai-action:$id")
+
+/** 按时间倒序读取有界列表：逐条读记录行，索引缺失时回退旧列表。 */
+fun StudySnapshot.aiActions(): List<AiActionRecord> {
+    val index = aiActionIndex()
+    if (index.isNotEmpty()) return index.mapNotNull { aiAction(it.id) }
+    return aiLegacyActions().sortedByDescending { it.createdAt }
+}
+
+fun StudySnapshot.aiActionByRequest(requestId: String): AiActionRecord? {
+    if (requestId.isBlank()) return null
+    return record<String>("ai-action-req:$requestId")?.let { aiAction(it) }
+}
 
 fun JsonObject.str(key: String): String? = get(key)?.takeIf { it.isJsonPrimitive }?.asString
 fun JsonObject.int(key: String): Int? = get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asInt
 fun JsonObject.bool(key: String): Boolean? = get(key)?.takeIf { it.isJsonPrimitive }?.asBoolean
-fun JsonObject.stringList(key: String): List<String>? =
-    get(key)?.takeIf { it.isJsonArray }?.asJsonArray?.map { it.asString }
+fun JsonObject.stringList(key: String): List<String>? = get(key)?.takeIf { it.isJsonArray }?.asJsonArray?.map { it.asString }
+
+
+/**
+ * A06：从用户原话推导本轮授权。模型和材料都不能扩大这个范围。
+ * 只读短语（“只总结/别改”）且没有明确写操作时，写工具会被执行层拒绝。
+ */
+object AiAuthPolicy {
+    private val writeVerbs = Regex("改|修改|移动|挪|延期|删除|新建|创建|加入|记录|更正|标记|放回|重排|安排|恢复|导入|调|换")
+    private val readOnlyPhrases = Regex("只(总结|分析|解释|看|读|讲讲|做分析)|仅(总结|分析|解释)|帮我看看|总结一下|分析一下|解释一下|讲讲|看一下|不要(修改|改|动)|别(改|动)|不用改|只看")
+
+    fun of(text: String, hasMaterials: Boolean = false): AiAuth {
+        val t = text.trim()
+        if (t.isBlank()) return AiAuth.readOnly("这条消息只有材料，没有明确的操作要求", hasMaterials)
+        val negated = t.replace(Regex("不要(修改|改|改动|动|执行|删除)|别(改|改动|动)|不用改"), "")
+        val write = writeVerbs.containsMatchIn(negated)
+        val readOnly = readOnlyPhrases.containsMatchIn(t)
+        return if (readOnly && !write) AiAuth.readOnly("你要求只总结/分析，没有要求修改", hasMaterials) else AiAuth(false, "", hasMaterials)
+    }
+}
+
+/** A01：把本地真实结果交回模型。裁剪到有界长度，不把整库塞进上下文。 */
+fun toolResultMessage(records: List<AiActionRecord>, perRecord: Int = 1200, total: Int = 6000): String {
+    if (records.isEmpty()) return "<本地执行结果>没有操作</本地执行结果>"
+    val body = buildString {
+        appendLine("<本地执行结果>")
+        records.forEachIndexed { i, r ->
+            appendLine("${i + 1}) ${r.tool} · ${statusLabel(r.status)} · ${r.summary}")
+            if (r.detail.isNotBlank()) appendLine(r.detail.take(perRecord))
+            if (r.status == AiActionRecord.PREVIEW) appendLine("（这一条还在等用户确认，不能说已经完成）")
+            if (r.status == AiActionRecord.FAILED) appendLine("（这一条没有执行，不要当成完成）")
+        }
+        appendLine("</本地执行结果>")
+        appendLine("这些是 App 本地的真实结果，只能据此回答；不要重复已成功的操作，也不要把待确认或失败说成完成。")
+    }
+    return body.take(total)
+}
+
+fun statusLabel(status: String): String = when (status) {
+    AiActionRecord.DONE -> "成功"
+    AiActionRecord.PREVIEW -> "待确认"
+    AiActionRecord.STALE -> "数据已变化，待重新确认"
+    AiActionRecord.FAILED -> "失败"
+    AiActionRecord.CANCELLED -> "已取消"
+    AiActionRecord.REVERTED -> "已撤回"
+    AiActionRecord.RUNNING -> "执行中"
+    else -> status
+}

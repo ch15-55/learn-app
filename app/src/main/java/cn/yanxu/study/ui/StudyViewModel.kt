@@ -1101,8 +1101,46 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     val index=list.indexOfLast{it.role=="user"}
                     if(index>=0)list[index]=list[index].copy(images=loaded)
                 }
-                val result=withContext(Dispatchers.IO){aiService.chatConversation(outgoing)}
-                applyChatResult(sessionId,assistantId,result,truncatedContext,credentialId)
+                // A01：模型→合法工具→本地结果→模型继续。轮数与调用数都有上限；
+                // 最终文本仍由模型给出，但每个工具的真实结果都回传给下一轮，不能只展示查询卡就停。
+                val userText=session.messages.firstOrNull{it.id==requestUserId}?.text.orEmpty()
+                val auth=AiAuthPolicy.of(userText, hasMaterials = images.isNotEmpty() || latest.context!=null)
+                var wireLoop=outgoing
+                var result=withContext(Dispatchers.IO){aiService.chatConversation(wireLoop)}
+                var round=0
+                val actionIds=mutableListOf<String>()
+                var loopNote=""
+                while(result is AiChatResult.Success && !result.truncated && round<AiProtocol.MAX_ROUNDS){
+                    val calls=AiProtocol.extract(result.text)
+                    if(calls.isEmpty())break
+                    val records=withContext(Dispatchers.IO){
+                        calls.mapIndexed{index,call->
+                            repo.runAiAction(call,sessionId,assistantId,index,auth,timer=aiTimerBridge,settings=aiSettingsBridge,round=round)
+                        }
+                    }
+                    actionIds+=records.map{it.id}
+                    // 没有进展就停下：全部失败或全部在等确认时，再问模型也不会改变本地状态。
+                    if(records.all{it.status==AiActionRecord.FAILED || it.status==AiActionRecord.PREVIEW}){
+                        loopNote=if(records.all{it.status==AiActionRecord.PREVIEW})
+                            "\n\n（操作在等你确认，确认后才会写入。）"
+                        else "\n\n（操作没有执行成功，已停止继续调用。）"
+                        break
+                    }
+                    wireLoop=wireLoop+
+                        AiWireMessage("assistant",result.text)+
+                        AiWireMessage("user",toolResultMessage(records))
+                    round++
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    result=withContext(Dispatchers.IO){aiService.chatConversation(wireLoop)}
+                    if(result is AiChatResult.Success && AiProtocol.extract(result.text).isNotEmpty() && round>=AiProtocol.MAX_ROUNDS){
+                        loopNote="\n\n（本轮已达到最多 ${AiProtocol.MAX_ROUNDS} 轮操作；后面还有操作没有执行，请分批继续。）"
+                    }
+                }
+                val finalResult=when(result){
+                    is AiChatResult.Success -> if(loopNote.isBlank())result else result.copy(text=result.text+loopNote)
+                    else -> result
+                }
+                applyChatResult(sessionId,assistantId,finalResult,truncatedContext,credentialId,actionIds)
             }catch(e:CancellationException){
                 markChatCancelled(sessionId,assistantId)
             }catch(e:Exception){
@@ -1117,7 +1155,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         chatJobs[sessionId]=job
     }
 
-    private suspend fun applyChatResult(sessionId:String,assistantId:String,result:AiChatResult,contextTrimmed:Boolean,credentialId:String=""){
+    private suspend fun applyChatResult(sessionId:String,assistantId:String,result:AiChatResult,contextTrimmed:Boolean,credentialId:String="",actionIds:List<String> = emptyList()){
         chatMutex.withLock{
             val latest=withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)} ?: return@withLock
             val message=latest.messages.find{it.id==assistantId} ?: return@withLock
@@ -1151,21 +1189,11 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 messages=merged.messages.map{if(it.id==assistantId)updatedMessage else it},
                 lastError=updatedMessage.error
             )
-            // F10：回复里的受控操作块在这里落到本地业务。先执行、读回，再把操作记录挂到这条消息上；
-            // 没有协议块就只做普通回答，绝不从自然语言猜测写操作。
-            if(result is AiChatResult.Success && updatedMessage.status!=ChatMessage.TRUNCATED){
-                val calls=AiProtocol.extract(result.text)
-                if(calls.isNotEmpty()){
-                    val ids=withContext(Dispatchers.IO){
-                        calls.mapIndexed{index,call->repo.runAiAction(call,sessionId,assistantId,index,timer=aiTimerBridge).id}
-                    }
-                    val lastId=ids.lastOrNull().orEmpty()
-                    if(lastId.isNotBlank())updated=updated.copy(messages=updated.messages.map{
-                        if(it.id==assistantId)it.copy(actionId=lastId) else it
-                    })
-                    // 执行后立刻读回真实状态，任务页、首页与结果卡读同一份快照。
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
-                }
+            // A01：一条回复涉及的所有操作都要挂在这条消息上，不只展示最后一个。
+            if(actionIds.isNotEmpty()&&result is AiChatResult.Success){
+                updated=updated.copy(messages=updated.messages.map{
+                    if(it.id==assistantId)it.copy(actionId=actionIds.last(),actionIds=actionIds.distinct()) else it
+                })
             }
             withContext(Dispatchers.IO){
                 repo.saveChatSession(updated)
@@ -1196,11 +1224,26 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** A02：提醒设置走真实入口（DataStore + Worker），写完短暂等待再读回。 */
+    private val aiSettingsBridge=object:AiSettingsBridge{
+        override fun reminderHour():Int=reminderHour.value
+        override fun remindersEnabled():Boolean=reminders.value
+        override fun scheduleReminders():Boolean=scheduleReminders.value
+        override fun rolloverNotify():Boolean=roastRollover.value
+        override suspend fun update(hour:Int?,reminders:Boolean?,schedule:Boolean?,rollover:Boolean?):String{
+            if(rollover!=null)setRoastRollover(rollover)
+            if(schedule!=null)setScheduleReminders(schedule)
+            if(reminders!=null||hour!=null)setReminders(reminders ?: this@StudyViewModel.reminders.value, hour ?: reminderHour.value)
+            delay(250)
+            return "已更新提醒：每日提醒${if(this@StudyViewModel.reminders.value) "开" else "关"} ${reminderHour.value} 点 · 课表提醒${if(scheduleReminders.value) "开" else "关"} · 日结狠话${if(roastRollover.value) "开" else "关"}"
+        }
+    }
+
     /** 用户点“确认执行”：把预览批次真正写入，并用执行后的快照刷新页面。 */
     fun confirmAiAction(id:String,onDone:(String)->Unit={}){
         viewModelScope.launch{
             val text=try{
-                withContext(Dispatchers.IO){repo.confirmAiAction(id,aiTimerBridge).summary}.also{
+                withContext(Dispatchers.IO){repo.confirmAiAction(id,aiTimerBridge,aiSettingsBridge).summary}.also{
                     state.value=withContext(Dispatchers.IO){repo.snapshot()}
                 }
             }catch(e:Exception){
@@ -1225,7 +1268,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     fun undoAiAction(id:String,onDone:(String)->Unit={}){
         viewModelScope.launch{
             val text=try{
-                withContext(Dispatchers.IO){repo.undoAiAction(id,"用户点了撤回")}.also{
+                withContext(Dispatchers.IO){repo.undoAiAction(id,"用户点了撤回",aiSettingsBridge)}.also{
                     state.value=withContext(Dispatchers.IO){repo.snapshot()}
                 }
             }catch(e:Exception){

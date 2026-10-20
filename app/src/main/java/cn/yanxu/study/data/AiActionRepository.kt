@@ -1,14 +1,17 @@
 package cn.yanxu.study.data
 
 import androidx.room.withTransaction
+import cn.yanxu.study.engine.ExamBasket
 import cn.yanxu.study.engine.OwnedBooks
 import cn.yanxu.study.engine.Planner
 import cn.yanxu.study.engine.WrongTags
-import cn.yanxu.study.engine.synthesizedWrongMeta
 import cn.yanxu.study.engine.courseActiveOn
+import cn.yanxu.study.engine.examBaskets
+import cn.yanxu.study.engine.synthesizedWrongMeta
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import java.security.MessageDigest
 import java.time.LocalDate
 import java.util.UUID
 
@@ -19,91 +22,167 @@ interface AiTimerBridge {
     suspend fun pause(): String
 }
 
+/** 提醒设置的真实入口在 DataStore/Worker；仓库层通过这个桥接调用，不直接装作写成功。 */
+interface AiSettingsBridge {
+    fun reminderHour(): Int
+    fun remindersEnabled(): Boolean
+    fun scheduleReminders(): Boolean
+    fun rolloverNotify(): Boolean
+    suspend fun update(hour: Int?, reminders: Boolean?, schedule: Boolean?, rollover: Boolean?): String
+}
+
+private const val MAX_RECORD_BYTES = 96 * 1024
+private const val MAX_PART_BYTES = 40 * 1024
+private const val MAX_DETAIL_CHARS = 4000
+private const val INDEX_LIMIT = 200
+private val EXTERNAL_TOOLS = setOf("timer.start", "timer.pause")
+private val NON_UNDOABLE = setOf("task.defer", "timer.start", "timer.pause", "backup.prepare", "undo.last")
+
 /**
- * F10 执行层。所有写入都走现有领域入口（排程、移动、延期、成绩更正、错题归档、书签），
+ * F10 执行层。所有写入都走现有领域入口（排程、移动、延期、成绩更正、错题归档、书签、课表），
  * 不另建一套 AI 专用状态机，也不直接写库绕开 UI 已有的校验。
- * 每次真正执行前后都保存可核对记录，撤回按字段比较，不用整库快照覆盖后续编辑。
+ *
+ * A02：调用身份由本地按“会话+消息+序号+模型短ID”命名空间化，在同一个事务里领取执行权、
+ * 写业务、写结果；外部效果（计时）先落执行中状态，再调用真实服务并读回。
+ * A05：每次操作单独一行，索引用短字段；查询结果与修订快照不挤进同一行。
  */
 suspend fun Repository.runAiAction(
     call: AiActionCall,
     sessionId: String,
     messageId: String,
     index: Int = 0,
+    auth: AiAuth = AiAuth.WRITE,
     confirmed: Boolean = false,
-    timer: AiTimerBridge? = null
+    timer: AiTimerBridge? = null,
+    settings: AiSettingsBridge? = null,
+    round: Int = 0
 ): AiActionRecord {
-    val rejection = AiProtocol.validate(call)
+    val requestId = scopedRequestId(call, sessionId, messageId, index)
+    val rejection = AiProtocol.validate(call) ?: authorize(call, auth)
     if (rejection != null) {
         return saveAiRecord(AiActionRecord(
-            id = UUID.randomUUID().toString(), requestId = requestIdOf(call, sessionId, messageId, index),
-            tool = call.tool, request = call.raw, status = AiActionRecord.FAILED,
+            id = UUID.randomUUID().toString(), requestId = requestId, tool = call.tool,
+            request = call.raw, status = AiActionRecord.FAILED,
             summary = "没有执行：${rejection.reason}", detail = rejection.reason,
-            sessionId = sessionId, messageId = messageId
+            sessionId = sessionId, messageId = messageId, round = round
         ))
-    }
-    val requestId = requestIdOf(call, sessionId, messageId, index)
-    val existing = snapshot().aiActionByRequest(requestId)
-    if (existing != null && existing.status in setOf(AiActionRecord.DONE, AiActionRecord.PREVIEW, AiActionRecord.PARTIAL, AiActionRecord.REVERTED)) {
-        return existing.copy(summary = existing.summary + "（同一请求已处理过，没有重复执行）")
     }
     val spec = AiProtocol.spec(call.tool)!!
-    // 批量/删除先给真实差异，确认前不写业务数据。
-    if (spec.confirm && !confirmed) {
-        val preview = previewOf(call)
-        return saveAiRecord(AiActionRecord(
+    if (call.tool in EXTERNAL_TOOLS) {
+        return runExternal(call, requestId, sessionId, messageId, round, timer)
+    }
+    return db.withTransaction {
+        // 先做一次写操作取得 SQLite 写锁，再检查同一请求；否则并发调用会在读阶段全部看到“没有记录”。
+        dao.deleteVersion("ai-claim:$requestId")
+        val existing = snapshot().aiActionByRequest(requestId)
+        if (existing != null && existing.status != AiActionRecord.FAILED && existing.status != AiActionRecord.CANCELLED) {
+            return@withTransaction existing.copy(summary = existing.summary + "（同一请求已处理过，没有重复执行）")
+        }
+        val draft = AiActionRecord(
             id = UUID.randomUUID().toString(), requestId = requestId, tool = call.tool,
-            request = call.raw, status = AiActionRecord.PREVIEW,
-            summary = preview.summary, detail = preview.detail, before = preview.before,
-            entityIds = preview.entityIds, sessionId = sessionId, messageId = messageId
+            request = call.raw, status = AiActionRecord.PENDING,
+            sessionId = sessionId, messageId = messageId, round = round
+        )
+        if (spec.confirm && !confirmed) {
+            val preview = previewOf(call)
+            if (preview.failed) {
+                return@withTransaction saveAiRecord(draft.copy(
+                    status = AiActionRecord.FAILED, summary = preview.summary, detail = preview.detail
+                ))
+            }
+            return@withTransaction saveAiRecord(draft.copy(
+                status = AiActionRecord.PREVIEW, summary = preview.summary, detail = preview.detail,
+                before = preview.before, entityIds = preview.entityIds,
+                previewFingerprint = fingerprintOf(call), undoable = false
+            ))
+        }
+        // A02：先写一条“执行中”记录，让并发的同请求在第二个事务里就能看到并直接返回；
+        // 崩溃时留下可查询的执行中状态，不会被误当成成功或可重试的新请求。
+        writeAiRecord(draft.copy(status = AiActionRecord.RUNNING, summary = "正在执行"))
+        val before = beforeOf(call, settings)
+        val outcome = try {
+            dispatch(call, timer, settings)
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            AiActionOutcome(false, "没有执行成功：${e.message ?: "未知原因"}", e.message.orEmpty())
+        }
+        saveAiRecord(draft.copy(
+            status = if (outcome.ok) AiActionRecord.DONE else AiActionRecord.FAILED,
+            summary = outcome.summary, detail = outcome.detail, before = before,
+            after = if (outcome.ok) afterOf(call, outcome.entityIds) else "",
+            entityIds = outcome.entityIds,
+            confirmedAt = if (confirmed) System.currentTimeMillis() else 0,
+            undoable = outcome.ok && outcome.undoable && call.tool !in NON_UNDOABLE
         ))
     }
-    val before = beforeOf(call)
-    val outcome = try {
-        db.withTransaction { dispatch(call, timer) }
-    } catch (e: Exception) {
-        if (e is kotlinx.coroutines.CancellationException) throw e
-        AiActionOutcome(false, "没有执行成功：${e.message ?: "未知原因"}", e.message.orEmpty())
-    }
-    val after = if (outcome.ok) afterOf(call) else ""
-    return saveAiRecord(AiActionRecord(
-        id = UUID.randomUUID().toString(), requestId = requestId, tool = call.tool,
-        request = call.raw, status = if (outcome.ok) AiActionRecord.DONE else AiActionRecord.FAILED,
-        summary = outcome.summary, detail = outcome.detail, before = before, after = after,
-        entityIds = outcome.entityIds, sessionId = sessionId, messageId = messageId,
-        confirmedAt = if (confirmed) System.currentTimeMillis() else 0
-    ))
 }
 
-/** 用户点“确认执行”：用同一条预览记录落盘，requestId 不变，不会重复生成第二批。 */
-suspend fun Repository.confirmAiAction(id: String, timer: AiTimerBridge? = null): AiActionRecord {
+/** 用户点“确认执行”：差异必须仍是用户看过的那一版；数据变了就刷新预览，不按旧差异写库。 */
+suspend fun Repository.confirmAiAction(
+    id: String,
+    timer: AiTimerBridge? = null,
+    settings: AiSettingsBridge? = null
+): AiActionRecord {
     val record = snapshot().aiAction(id) ?: return failedRecord(id, "找不到这条待确认操作")
     if (record.status != AiActionRecord.PREVIEW) return record.copy(summary = "这条操作不需要再次确认")
-    val call = runCatching { JsonParser.parseString(record.request).asJsonObject }.getOrNull()
-        ?: return failedRecord(id, "这条操作的原始请求已损坏，没有执行")
-    val args = call.get("args")?.takeIf { it.isJsonObject }?.asJsonObject ?: JsonObject()
-    val confirmedCall = AiActionCall(record.tool, record.requestId, args, record.request)
-    val rejection = AiProtocol.validate(confirmedCall)
-    if (rejection != null) return failedRecord(id, rejection.reason)
-    val before = beforeOf(confirmedCall)
+    val call = callOf(record) ?: return failedRecord(id, "这条操作的原始请求已损坏，没有执行")
+    val rejection = AiProtocol.validate(call)
+    if (rejection != null) return saveAiRecord(record.copy(status = AiActionRecord.FAILED, summary = "没有执行：${rejection.reason}"))
+    if (call.tool in EXTERNAL_TOOLS) return failedRecord(id, "这个操作不需要预览确认")
+    val current = fingerprintOf(call)
+    if (record.previewFingerprint.isNotBlank() && current != record.previewFingerprint) {
+        // A03：期间有人改过数据。重新生成差异并回到待确认，不执行用户没看过的范围。
+        val refreshed = previewOf(call)
+        if (refreshed.failed) {
+            return saveAiRecord(record.copy(status = AiActionRecord.FAILED, summary = refreshed.summary, detail = refreshed.detail))
+        }
+        return saveAiRecord(record.copy(
+            status = AiActionRecord.PREVIEW,
+            summary = "数据在你确认前变了，这次没有执行；已按最新数据更新差异，请重新确认",
+            detail = refreshed.detail.ifBlank { refreshed.summary },
+            before = refreshed.before, entityIds = refreshed.entityIds,
+            previewFingerprint = current
+        ))
+    }
+    val before = beforeOf(call, settings)
     val outcome = try {
-        db.withTransaction { dispatch(confirmedCall, timer) }
+        db.withTransaction { dispatch(call, timer, settings) }
     } catch (e: Exception) {
         if (e is kotlinx.coroutines.CancellationException) throw e
         AiActionOutcome(false, "没有执行成功：${e.message ?: "未知原因"}", e.message.orEmpty())
     }
-    val after = if (outcome.ok) afterOf(confirmedCall) else ""
-    val updated = record.copy(
+    return saveAiRecord(record.copy(
         status = if (outcome.ok) AiActionRecord.DONE else AiActionRecord.FAILED,
-        summary = outcome.summary, detail = outcome.detail, before = before, after = after,
-        entityIds = outcome.entityIds.ifEmpty { record.entityIds }, confirmedAt = System.currentTimeMillis()
-    )
-    return saveAiRecord(updated)
+        summary = outcome.summary, detail = outcome.detail, before = before,
+        after = if (outcome.ok) afterOf(call, outcome.entityIds) else "",
+        entityIds = outcome.entityIds.ifEmpty { record.entityIds },
+        confirmedAt = System.currentTimeMillis(),
+        undoable = outcome.ok && outcome.undoable && call.tool !in NON_UNDOABLE
+    ))
 }
 
 suspend fun Repository.cancelAiAction(id: String): AiActionRecord {
     val record = snapshot().aiAction(id) ?: return failedRecord(id, "找不到这条待确认操作")
-    if (record.status != AiActionRecord.PREVIEW) return record
+    if (record.status != AiActionRecord.PREVIEW && record.status != AiActionRecord.STALE) return record
     return saveAiRecord(record.copy(status = AiActionRecord.CANCELLED, summary = "已取消，没有改动任何数据"))
+}
+
+/** 模型给的短 ID 只在“会话+消息+序号”内有效，不会和别的会话撞车。 */
+private fun scopedRequestId(call: AiActionCall, sessionId: String, messageId: String, index: Int): String {
+    val raw = listOf(sessionId, messageId, index.toString(), call.requestId.ifBlank { call.tool }).joinToString("|")
+    return "ai:" + sha(raw).take(24)
+}
+
+private fun sha(text: String): String =
+    MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+
+/** A06：只读授权下，除查询/撤回/备份交接外的操作一律拒绝。 */
+private fun authorize(call: AiActionCall, auth: AiAuth): AiActionRejection? {
+    if (!auth.readOnly) return null
+    val spec = AiProtocol.spec(call.tool) ?: return null
+    if (spec.action in setOf("query", "undo")) return null
+    if (call.tool == "backup.prepare") return null
+    return AiActionRejection(call.tool, "这一轮你只要求分析/总结，没有执行修改（${auth.reason.ifBlank { "只读模式" }}）")
 }
 
 private fun failedRecord(id: String, reason: String) = AiActionRecord(
@@ -111,58 +190,177 @@ private fun failedRecord(id: String, reason: String) = AiActionRecord(
     summary = "没有执行：$reason", detail = reason
 )
 
-private fun requestIdOf(call: AiActionCall, sessionId: String, messageId: String, index: Int): String =
-    call.requestId.ifBlank { "auto:$sessionId:$messageId:$index" }
+private fun callOf(record: AiActionRecord): AiActionCall? = runCatching {
+    val o = JsonParser.parseString(record.request).asJsonObject
+    val args = o.get("args")?.takeIf { it.isJsonObject }?.asJsonObject ?: JsonObject()
+    AiActionCall(record.tool, record.requestId, args, record.request)
+}.getOrNull()
 
-private suspend fun Repository.saveAiRecord(record: AiActionRecord): AiActionRecord = db.withTransaction {
-    // 同一条记录再次写入时必须替换旧行（确认、撤回都会更新同一条），不能留下两份状态。
-    val list = snapshot().aiActions().filterNot {
-        it.id == record.id || (record.requestId.isNotBlank() && it.requestId == record.requestId)
+/** 记录按字节截断 before/after；被截断时明确标记为不可安全撤回。 */
+private fun bound(record: AiActionRecord): AiActionRecord {
+    fun cut(text: String, limit: Int = MAX_PART_BYTES): Pair<String, Boolean> =
+        if (text.toByteArray(Charsets.UTF_8).size <= limit) text to false
+        else text.take(limit / 3) to true
+    val (before, cutBefore) = cut(record.before)
+    val (after, cutAfter) = cut(record.after)
+    var out = record.copy(
+        before = before, after = after,
+        detail = record.detail.take(MAX_DETAIL_CHARS),
+        truncated = record.truncated || cutBefore || cutAfter
+    )
+    if (Gson().toJson(out).toByteArray(Charsets.UTF_8).size > MAX_RECORD_BYTES) {
+        out = out.copy(detail = out.detail.take(800), truncated = true)
     }
-    putRecord("ai-actions", (list + record).sortedByDescending { it.createdAt }.take(200))
-    record
+    return out
 }
 
-private data class Preview(val summary: String, val detail: String = "", val before: String = "", val entityIds: List<String> = emptyList())
+/** 写记录 + 索引 + 请求映射。调用方负责事务；单独调用时用 saveAiRecord。 */
+private suspend fun Repository.writeAiRecord(record: AiActionRecord): AiActionRecord {
+    val bounded = bound(record)
+    putRecord("ai-action:${bounded.id}", bounded)
+    if (bounded.requestId.isNotBlank()) putRecord("ai-action-req:${bounded.requestId}", bounded.id)
+    val index = snapshot().aiActionIndex().filterNot { it.id == bounded.id }.toMutableList()
+    index += AiActionIndexEntry(bounded.id, bounded.requestId, bounded.tool, bounded.status, bounded.createdAt, bounded.summary.take(80))
+    putRecord("ai-action-index", index.sortedByDescending { it.at }.take(INDEX_LIMIT))
+    return bounded
+}
+
+suspend fun Repository.saveAiRecord(record: AiActionRecord): AiActionRecord = db.withTransaction { writeAiRecord(record) }
+
+/** 2.0.6 的单行日志按记录拆开；旧行删除前先写完全部记录与索引，可重复执行。 */
+suspend fun Repository.migrateAiActionLog() = db.withTransaction {
+    val legacy = snapshot().aiLegacyActions()
+    if (legacy.isEmpty()) return@withTransaction
+    val index = mutableListOf<AiActionIndexEntry>()
+    legacy.sortedBy { it.createdAt }.forEach { old ->
+        val record = old.copy(
+            undoable = old.undoable && old.undoneAt == 0L && old.status == AiActionRecord.DONE,
+            id = old.id.ifBlank { UUID.randomUUID().toString() }
+        )
+        putRecord("ai-action:${record.id}", bound(record))
+        if (record.requestId.isNotBlank()) putRecord("ai-action-req:${record.requestId}", record.id)
+        index += AiActionIndexEntry(record.id, record.requestId, record.tool, record.status, record.createdAt, record.summary.take(80))
+    }
+    putRecord("ai-action-index", index.sortedByDescending { it.at }.take(INDEX_LIMIT))
+    dao.deleteVersion("ai-actions")
+}
+
+private data class Preview(
+    val summary: String,
+    val detail: String = "",
+    val before: String = "",
+    val entityIds: List<String> = emptyList(),
+    val failed: Boolean = false
+)
 
 /** 确认前的只读差异。 */
 private suspend fun Repository.previewOf(call: AiActionCall): Preview {
     return when (call.tool) {
         "task.replan" -> {
             val from = runCatching { LocalDate.parse(call.args.str("from")) }.getOrNull()
-            if (from == null) Preview("没有执行：日期格式应为 YYYY-MM-DD") else {
-                val text = previewShift(from)
-                Preview("这次重排会改动未开始的任务；下面是写入前的投影，确认后才提交整批。", text.take(4000))
+            val to = call.args.str("to")?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            when {
+                from == null -> Preview("没有执行：日期格式应为 YYYY-MM-DD", failed = true)
+                to != null && to.isBefore(from) -> Preview("没有执行：结束日早于开始日", failed = true)
+                else -> {
+                    val text = previewShift(from)
+                    Preview("这次重排会改动 ${from}${if (to != null) "–$to" else " 起"} 的未开始任务；下面是写入前的投影，确认后才提交整批。", text.take(4000))
+                }
             }
         }
         "notes.delete" -> {
             val card = snapshot().conceptCards().firstOrNull { it.id == call.args.str("id") }
-            if (card == null) Preview("没有执行：找不到这张概念卡")
+            if (card == null) Preview("没有执行：找不到这张概念卡", failed = true)
             else Preview("将删除概念卡「${card.title}」，可在这条记录里恢复。", card.explanation.take(200), Gson().toJson(card), listOf(card.id))
+        }
+        "tasks.remove" -> {
+            val s = snapshot()
+            val task = s.tasks.firstOrNull { it.id == call.args.str("taskId") }
+            when {
+                task == null -> Preview("没有执行：找不到这项任务", failed = true)
+                s.hasWork(task) || task.finished() -> Preview("没有执行：这项任务已有学习记录，请用延期保留历史", failed = true)
+                else -> Preview("将移除未开始的「${task.title}」（${task.date}），可在操作记录里恢复。", "", "", listOf(task.id))
+            }
+        }
+        "timetable.remove" -> {
+            val course = snapshot().courses.firstOrNull { it.id == call.args.str("id") }
+            if (course == null) Preview("没有执行：找不到这节课程", failed = true)
+            else Preview("将删除课程「${course.name}」（周${course.dayOfWeek}），可在操作记录里恢复。", "", Gson().toJson(course), listOf(course.id))
         }
         else -> Preview("这个操作需要确认")
     }
 }
 
+/** A03：预览指纹 = 目标对象集合 + 当前值的哈希。 */
+private suspend fun Repository.fingerprintOf(call: AiActionCall): String {
+    val s = snapshot()
+    val g = Gson()
+    val raw = when (call.tool) {
+        "task.replan" -> {
+            val from = call.args.str("from").orEmpty()
+            val to = call.args.str("to") ?: "9999-12-31"
+            s.tasks.filter { it.date in from..to }.sortedBy { it.id }
+                .joinToString("\n") { "${it.id}|${it.date}|${it.kind}|${it.minutes}|${it.status}" }
+        }
+        "notes.delete" -> s.conceptCards().firstOrNull { it.id == call.args.str("id") }?.let { g.toJson(it) }.orEmpty()
+        "tasks.remove" -> s.tasks.firstOrNull { it.id == call.args.str("taskId") }?.let { g.toJson(it) }.orEmpty()
+        "timetable.remove" -> s.courses.firstOrNull { it.id == call.args.str("id") }?.let { g.toJson(it) }.orEmpty()
+        else -> call.raw
+    }
+    return sha(raw).take(16)
+}
+
 private data class WrongUndo(val meta: WrongMeta, val resolved: Boolean, val nodeId: String = "")
 private data class PrefsUndo(val dailyMinutes: Int, val breakSettings: BreakSettings)
+private data class MoveUndo(val task: LearningTask, val assignment: TaskAssignment?)
+private data class RemoveUndo(val task: LearningTask, val assignment: TaskAssignment?)
+private data class TimeUndo(val taskId: String, val date: String, val sessions: List<LearningSession>)
+private data class ReminderUndo(val hour: Int, val reminders: Boolean, val schedule: Boolean, val rollover: Boolean)
+private data class BasketUndo(val baskets: List<ExamBasket>)
+private data class PaperUndo(val taskId: String, val batches: List<PaperResultBatch>)
+private data class ReplanUndo(
+    val from: String, val to: String,
+    val scopedTasks: List<LearningTask>, val scopedAssignments: List<TaskAssignment>
+)
 
-/** 写入前的值，供撤回时比较字段，而不是整份覆盖。 */
-private suspend fun Repository.beforeOf(call: AiActionCall): String {
+private suspend fun Repository.beforeOf(call: AiActionCall, settings: AiSettingsBridge?): String {
     val s = snapshot()
     val g = Gson()
     return when (call.tool) {
-        "task.move", "task.defer" -> s.tasks.firstOrNull { it.id == call.args.str("taskId") }?.let { g.toJson(it) }.orEmpty()
+        "task.move", "tasks.update" -> s.tasks.firstOrNull { it.id == (call.args.str("taskId")) }
+            ?.let { g.toJson(MoveUndo(it, s.assignments.firstOrNull { a -> a.taskId == it.id })) }.orEmpty()
+        "task.replan" -> {
+            val from = call.args.str("from").orEmpty()
+            val to = call.args.str("to") ?: "9999-12-31"
+            val scoped = s.tasks.filter { it.date in from..to }
+            g.toJson(ReplanUndo(
+                from, to, scoped, s.assignments.filter { a -> scoped.any { it.id == a.taskId } }
+            ))
+        }
+        "tasks.create" -> "new"
+        "tasknotes.update" -> s.tasks.firstOrNull { it.id == call.args.str("taskId") }?.let { g.toJson(it) }.orEmpty()
+        "tasks.remove" -> s.tasks.firstOrNull { it.id == call.args.str("taskId") }
+            ?.let { g.toJson(RemoveUndo(it, s.assignments.firstOrNull { a -> a.taskId == it.id })) }.orEmpty()
         "notes.update", "notes.delete" -> s.conceptCards().firstOrNull { it.id == call.args.str("id") }?.let { g.toJson(it) }.orEmpty()
         "notes.create" -> "new"
         "bookmark.update" -> g.toJson(s.progress(call.args.str("nodeId").orEmpty()))
         "wrong.update", "wrong.archive", "wrong.restore" -> wrongUndoJson(s, call.args.str("id").orEmpty(), g)
+        "review.basket" -> g.toJson(BasketUndo(s.examBaskets()))
+        "paperresult.record" -> g.toJson(PaperUndo(call.args.str("taskId").orEmpty(), s.paperBatches(call.args.str("taskId").orEmpty())))
         "score.correct" -> {
             val attemptId = s.record<CompletionUndo>("completion-undo:${call.args.str("taskId")}")?.attemptId
             s.attempts.firstOrNull { it.id == attemptId }?.let { g.toJson(it) }.orEmpty()
         }
-        "time.correct" -> g.toJson(s.sessions.filter { it.taskId == call.args.str("taskId") })
+        "time.correct" -> g.toJson(TimeUndo(call.args.str("taskId").orEmpty(), call.args.str("date").orEmpty(),
+            s.sessions.filter { it.taskId == call.args.str("taskId") && it.date == call.args.str("date") }))
         "prefs.update" -> g.toJson(PrefsUndo(s.profile.dailyMinutes, s.breakSettings()))
+        "reminders.update" -> g.toJson(ReminderUndo(
+            settings?.reminderHour() ?: s.record<Int>("ai-reminder-hour") ?: 19,
+            settings?.remindersEnabled() ?: s.record<Boolean>("ai-reminder-enabled") ?: false,
+            settings?.scheduleReminders() ?: s.record<Boolean>("ai-reminder-schedule") ?: false,
+            settings?.rolloverNotify() ?: s.record<Boolean>("ai-reminder-rollover") ?: false
+        ))
+        "timetable.update", "timetable.remove" -> s.courses.firstOrNull { it.id == call.args.str("id") }?.let { g.toJson(it) }.orEmpty()
         else -> ""
     }
 }
@@ -172,52 +370,82 @@ private fun wrongUndoJson(s: StudySnapshot, id: String, g: Gson): String {
     return g.toJson(WrongUndo(s.wrongMeta(id) ?: s.synthesizedWrongMeta(w), w.resolved, w.nodeId))
 }
 
-private suspend fun Repository.afterOf(call: AiActionCall): String {
+private suspend fun Repository.afterOf(call: AiActionCall, entityIds: List<String>): String {
     val s = snapshot()
     val g = Gson()
     return when (call.tool) {
-        "task.move", "task.defer" -> s.tasks.firstOrNull { it.id == call.args.str("taskId") }?.let { g.toJson(it) }.orEmpty()
-        "notes.create" -> s.conceptCards().firstOrNull { it.title == call.args.str("title") }?.let { g.toJson(it) }.orEmpty()
-        "notes.update" -> s.conceptCards().firstOrNull { it.id == call.args.str("id") }?.let { g.toJson(it) }.orEmpty()
+        "task.move", "tasks.update", "tasknotes.update" ->
+            s.tasks.firstOrNull { it.id == call.args.str("taskId") }?.let { g.toJson(it) }.orEmpty()
+        "task.replan" -> {
+            val from = call.args.str("from").orEmpty()
+            val to = call.args.str("to") ?: "9999-12-31"
+            s.tasks.filter { it.date in from..to }.sortedBy { it.id }
+                .joinToString("\n") { "${it.id}|${it.date}|${it.kind}|${it.minutes}|${it.status}" }
+        }
+        "tasks.create" -> s.tasks.firstOrNull { it.id == entityIds.firstOrNull() }?.let { g.toJson(it) }.orEmpty()
+        "tasks.remove" -> "removed"
+        "notes.create", "notes.update" -> s.conceptCards().firstOrNull { it.id == (entityIds.firstOrNull() ?: call.args.str("id")) }?.let { g.toJson(it) }.orEmpty()
         "notes.delete" -> "deleted"
         "bookmark.update" -> g.toJson(s.progress(call.args.str("nodeId").orEmpty()))
         "wrong.update", "wrong.archive", "wrong.restore" -> wrongUndoJson(s, call.args.str("id").orEmpty(), g)
+        "review.basket" -> g.toJson(BasketUndo(s.examBaskets()))
+        "paperresult.record" -> g.toJson(PaperUndo(call.args.str("taskId").orEmpty(), s.paperBatches(call.args.str("taskId").orEmpty())))
         "score.correct" -> {
             val attemptId = s.record<CompletionUndo>("completion-undo:${call.args.str("taskId")}")?.attemptId
             s.attempts.firstOrNull { it.id == attemptId }?.let { g.toJson(it) }.orEmpty()
         }
-        "time.correct" -> g.toJson(s.sessions.filter { it.taskId == call.args.str("taskId") })
+        "time.correct" -> g.toJson(TimeUndo(call.args.str("taskId").orEmpty(), call.args.str("date").orEmpty(),
+            s.sessions.filter { it.taskId == call.args.str("taskId") && it.date == call.args.str("date") }))
         "prefs.update" -> g.toJson(PrefsUndo(s.profile.dailyMinutes, s.breakSettings()))
+        "reminders.update" -> g.toJson(ReminderUndo(
+            s.record<Int>("ai-reminder-hour") ?: 19,
+            s.record<Boolean>("ai-reminder-enabled") ?: false,
+            s.record<Boolean>("ai-reminder-schedule") ?: false,
+            s.record<Boolean>("ai-reminder-rollover") ?: false
+        ))
+        "timetable.add", "timetable.update" -> s.courses.firstOrNull { it.id == entityIds.firstOrNull() }?.let { g.toJson(it) }.orEmpty()
+        "timetable.remove" -> "removed"
         else -> ""
     }
 }
 
-private suspend fun Repository.dispatch(call: AiActionCall, timer: AiTimerBridge?): AiActionOutcome {
+private suspend fun Repository.dispatch(call: AiActionCall, timer: AiTimerBridge?, settings: AiSettingsBridge?): AiActionOutcome {
     val args = call.args
     return when (call.tool) {
         "tasks.query" -> queryTasks(args)
         "timetable.query" -> queryTimetable(args)
         "wrong.query" -> queryWrong(args)
         "notes.query" -> queryNotes(args)
+        "tasknotes.query" -> queryTaskNotes(args)
         "books.query" -> queryBooks(args)
         "records.query" -> queryRecords(args)
         "prefs.query" -> queryPrefs()
+        "reminders.query" -> queryReminders(settings)
         "backup.status" -> queryBackup()
         "notes.create" -> createNote(args)
         "notes.update" -> updateNote(args)
         "notes.delete" -> deleteNote(args)
+        "tasknotes.update" -> updateTaskNote(args)
         "bookmark.update" -> updateBookmark(args)
         "wrong.update" -> updateWrong(args)
         "wrong.archive" -> archiveWrong(args, true)
         "wrong.restore" -> archiveWrong(args, false)
+        "review.basket" -> updateBasket(args)
+        "tasks.create" -> createTask(args)
+        "tasks.update" -> updateTask(args)
+        "tasks.remove" -> removeTask(args)
         "task.move" -> moveTaskByAi(args)
         "task.defer" -> deferByAi(args)
         "task.replan" -> replanByAi(args)
+        "timetable.add" -> addCourse(args)
+        "timetable.update" -> updateCourse(args)
+        "timetable.remove" -> removeCourse(args)
         "score.correct" -> correctScore(args)
+        "paperresult.record" -> recordPaperResult(args)
         "time.correct" -> correctTime(args)
         "prefs.update" -> updatePrefs(args)
-        "timer.start" -> startTimer(args, timer)
-        "timer.pause" -> pauseTimer(timer)
+        "reminders.update" -> updateReminders(args, settings)
+        "backup.prepare" -> prepareBackup(args)
         "undo.last" -> undoLast(args)
         else -> AiActionOutcome(false, "没有执行：未知操作")
     }
@@ -265,8 +493,10 @@ private suspend fun Repository.queryTimetable(args: JsonObject): AiActionOutcome
             rows += "$day ${clock(c.startMinute)}–${clock(c.endMinute)} ${c.name}${if (busy) "（与学习任务重叠）" else ""}"
         }
     }
-    if (rows.isEmpty()) return AiActionOutcome(true, "$from 至 $to 没有课表占用")
-    return AiActionOutcome(true, "$from 至 $to 有 ${rows.size} 段课程", rows.take(40).joinToString("\n"))
+    val all = s.courses.sortedBy { it.dayOfWeek }
+    val catalog = all.joinToString("\n") { "${it.name} / 周${it.dayOfWeek} ${clock(it.startMinute)}–${clock(it.endMinute)} / 第${it.firstWeek}–${it.lastWeek}周 / id=${it.id}" }
+    if (rows.isEmpty()) return AiActionOutcome(true, "$from 至 $to 没有课表占用", if (catalog.isBlank()) "还没有录入课程" else "已录入课程：\n$catalog")
+    return AiActionOutcome(true, "$from 至 $to 有 ${rows.size} 段课程", rows.take(40).joinToString("\n") + "\n\n已录入课程：\n" + catalog.take(2000))
 }
 
 private suspend fun Repository.queryWrong(args: JsonObject): AiActionOutcome {
@@ -311,6 +541,17 @@ private suspend fun Repository.queryNotes(args: JsonObject): AiActionOutcome {
         list.map { it.id })
 }
 
+/** 任务笔记是任务行上的 note，不是概念卡；两者分开查询和修改。 */
+private suspend fun Repository.queryTaskNotes(args: JsonObject): AiActionOutcome {
+    val s = snapshot()
+    val limit = args.int("limit") ?: 20
+    val target = args.str("taskId")
+    val rows = s.tasks.filter { target == null || it.id == target }.filter { it.note.isNotBlank() }.take(limit)
+    if (rows.isEmpty()) return AiActionOutcome(true, "没有任务笔记")
+    return AiActionOutcome(true, "查到 ${rows.size} 条任务笔记",
+        rows.joinToString("\n") { "${it.date} ${it.title}：${it.note.take(120)}（taskId=${it.id}）" }, rows.map { it.id })
+}
+
 private suspend fun Repository.queryBooks(args: JsonObject): AiActionOutcome {
     val s = snapshot()
     val limit = args.int("limit") ?: 20
@@ -352,6 +593,12 @@ private suspend fun Repository.queryPrefs(): AiActionOutcome {
             "休息提醒 ${if (b.enabled) "开" else "关"}（每 ${b.intervalMinutes} 分钟）· 复习间隔 ${p.reviewIntervals}")
 }
 
+private fun Repository.queryReminders(settings: AiSettingsBridge?): AiActionOutcome {
+    val bridge = settings ?: return AiActionOutcome(false, "当前上下文读不到提醒设置，请到「我的」里查看")
+    return AiActionOutcome(true, "提醒设置",
+        "每日提醒 ${if (bridge.remindersEnabled()) "开" else "关"}（${bridge.reminderHour()} 点）· 课表感知提醒 ${if (bridge.scheduleReminders()) "开" else "关"} · 日结狠话 ${if (bridge.rolloverNotify()) "开" else "关"}")
+}
+
 private suspend fun Repository.queryBackup(): AiActionOutcome {
     val s = snapshot()
     val last = s.record<Long>("last-external-backup") ?: 0L
@@ -375,7 +622,7 @@ private suspend fun Repository.createNote(args: JsonObject): AiActionOutcome {
         args.str("confusion").orEmpty(), nodeId, now, now)
     putRecord("concept-card:${card.id}", card)
     appendOperation("ai-note-create", card.id, "AI 新建概念卡：$title")
-    return AiActionOutcome(true, "已新建概念卡「$title」", "在概念卡列表里可以打开；可撤回。", listOf(card.id))
+    return AiActionOutcome(true, "已新建概念卡「$title」", "在概念卡列表里可以打开；可撤回。", listOf(card.id), undoable = true)
 }
 
 private suspend fun Repository.updateNote(args: JsonObject): AiActionOutcome {
@@ -395,7 +642,7 @@ private suspend fun Repository.updateNote(args: JsonObject): AiActionOutcome {
     )
     putRecord("concept-card:$id", updated)
     appendOperation("ai-note-update", id, "AI 修改概念卡：${old.title} → ${updated.title}")
-    return AiActionOutcome(true, "已修改概念卡「${updated.title}」", "重开概念卡列表即可看到；可撤回。", listOf(id))
+    return AiActionOutcome(true, "已修改概念卡「${updated.title}」", "重开概念卡列表即可看到；可撤回。", listOf(id), undoable = true)
 }
 
 private suspend fun Repository.deleteNote(args: JsonObject): AiActionOutcome {
@@ -403,7 +650,22 @@ private suspend fun Repository.deleteNote(args: JsonObject): AiActionOutcome {
     val card = snapshot().conceptCards().firstOrNull { it.id == id } ?: return AiActionOutcome(false, "找不到这张概念卡")
     dao.deleteVersion("concept-card:$id")
     appendOperation("ai-note-delete", id, "AI 删除概念卡：${card.title}")
-    return AiActionOutcome(true, "已删除概念卡「${card.title}」", "原内容保存在操作记录里，可撤回恢复。", listOf(id))
+    return AiActionOutcome(true, "已删除概念卡「${card.title}」", "原内容保存在操作记录里，可撤回恢复。", listOf(id), undoable = true)
+}
+
+/** 任务笔记直接写任务行；任务页有未保存草稿时拒绝，避免覆盖用户正在输入的内容。 */
+private suspend fun Repository.updateTaskNote(args: JsonObject): AiActionOutcome {
+    val s = snapshot()
+    val taskId = args.str("taskId")!!
+    val task = s.tasks.firstOrNull { it.id == taskId } ?: return AiActionOutcome(false, "任务已调整，请重新打开")
+    val note = args.str("note")!!
+    val draft = s.record<String>("task-note-draft:$taskId")
+    if (draft != null && draft != task.note) {
+        return AiActionOutcome(false, "任务页还有未保存的笔记草稿，已保留；请先在页面上保存或放弃再让助手改")
+    }
+    dao.putTasks(listOf(task.copy(note = note)))
+    appendOperation("ai-task-note", taskId, "AI 修改任务笔记")
+    return AiActionOutcome(true, "已更新「${task.title}」的笔记", "任务页与搜索结果读同一份；可撤回。", listOf(taskId), undoable = true)
 }
 
 private suspend fun Repository.updateBookmark(args: JsonObject): AiActionOutcome {
@@ -428,7 +690,7 @@ private suspend fun Repository.updateBookmark(args: JsonObject): AiActionOutcome
     putRecord("book-progress:$nodeId", updated)
     if (node.subjectId == "english") putRecord("book-cursor:english", updated)
     appendOperation("ai-bookmark", nodeId, "AI 更正书签到第${section + 1}节 · $locator")
-    return AiActionOutcome(true, "已更正「${node.title}」的书签：第${section + 1}节 · $locator", "任务页与资料页读同一份书签；可撤回。", listOf(nodeId))
+    return AiActionOutcome(true, "已更正「${node.title}」的书签：第${section + 1}节 · $locator", "任务页与资料页读同一份书签；可撤回。", listOf(nodeId), undoable = true)
 }
 
 private suspend fun Repository.updateWrong(args: JsonObject): AiActionOutcome {
@@ -449,7 +711,7 @@ private suspend fun Repository.updateWrong(args: JsonObject): AiActionOutcome {
     appendOperation("ai-wrong-update", id, "AI 更正错题${if (reason.isBlank()) "" else "：$reason"}")
     return AiActionOutcome(true,
         "已更正这道错题：知识点→${s.nodes.first { it.id == nodeId }.title}，错误类型→${types.joinToString("、").ifBlank { "未填" }}，个人难度→${if (personal == 0) "未标" else personal.toString()}",
-        "错题筛选、随机池与复习读同一份记录；原题和作答历史没有被改写。可撤回。", listOf(id))
+        "错题筛选、随机池与复习读同一份记录；原题和作答历史没有被改写。可撤回。", listOf(id), undoable = true)
 }
 
 private suspend fun Repository.archiveWrong(args: JsonObject, archived: Boolean): AiActionOutcome {
@@ -458,7 +720,88 @@ private suspend fun Repository.archiveWrong(args: JsonObject, archived: Boolean)
     val reason = args.str("reason").orEmpty().ifBlank { if (archived) "用户通过助手标记已会" else "用户通过助手移回待复习" }
     val decision = setWrongArchived(id, archived, reason)
     appendOperation(if (archived) "ai-wrong-archive" else "ai-wrong-restore", id, reason)
-    return AiActionOutcome(true, decision.reason, "历史作答仍在；可撤回。", listOf(wrong.id))
+    return AiActionOutcome(true, decision.reason, "历史作答仍在；可撤回。", listOf(wrong.id), undoable = true)
+}
+
+private suspend fun Repository.updateBasket(args: JsonObject): AiActionOutcome {
+    val s = snapshot()
+    val wrongId = args.str("wrongId")!!
+    val wrong = s.wrong.firstOrNull { it.id == wrongId } ?: return AiActionOutcome(false, "找不到这道错题")
+    val add = args.bool("add") ?: true
+    val target = s.examBaskets().maxByOrNull { it.createdAt }
+        ?: ExamBasket(examBasketId(), "助手整理的复习篮子", wrongIds = emptyList())
+    val ids = if (add) (target.wrongIds + wrongId).distinct() else target.wrongIds - wrongId
+    if (ids.isEmpty()) deleteExamBasket(target.id) else saveExamBasket(target.copy(wrongIds = ids))
+    appendOperation("ai-basket", target.id, if (add) "AI 把错题加入复习篮子" else "AI 从复习篮子移除错题")
+    return AiActionOutcome(true,
+        if (add) "已把这道错题加入「${target.name}」，共 ${ids.size} 题" else "已从「${target.name}」移除，剩 ${ids.size} 题",
+        "篮子只引用已有错题，不改掌握度；可撤回。", listOf(target.id, wrong.id), undoable = true)
+}
+
+private suspend fun Repository.createTask(args: JsonObject): AiActionOutcome {
+    val s = snapshot()
+    val nodeId = args.str("nodeId")!!
+    val node = s.nodes.firstOrNull { it.id == nodeId } ?: return AiActionOutcome(false, "知识点不存在：$nodeId")
+    val date = runCatching { LocalDate.parse(args.str("date")) }.getOrNull()
+        ?: return AiActionOutcome(false, "日期格式应为 YYYY-MM-DD")
+    if (date.isBefore(LocalDate.now())) return AiActionOutcome(false, "不能给已经过去的日期新建任务")
+    val minutes = args.int("minutes") ?: 25
+    if (!TaskLimits.valid(minutes)) return AiActionOutcome(false, "时长应在 ${TaskLimits.MIN}–${TaskLimits.MAX} 分钟")
+    val kind = (args.str("kind") ?: "理解").trim()
+    val title = (args.str("title") ?: "${node.title} · $kind").trim()
+    if (s.tasks.any { it.date == date.toString() && it.nodeId == nodeId && it.kind == kind }) {
+        return AiActionOutcome(false, "这一天已经有同知识点的「$kind」任务")
+    }
+    val start = args.int("startMinute")
+    val slot = (if (start != null) Planner.freeSlots(s, date).firstOrNull { start >= it.start && start + minutes <= it.end }
+    else Planner.freeSlots(s, date).firstOrNull { it.duration >= minutes })
+        ?: return AiActionOutcome(false, "$date 没有可用的空档")
+    val at = start ?: slot.start
+    val used = s.tasks.filter { it.date == date.toString() && it.status != "已延期" }.sumOf { it.minutes }
+    val budget = Planner.suggestedMinutes(s, date)
+    if (used + minutes > budget) return AiActionOutcome(false, "$date 已排 ${used} 分钟，再加 $minutes 会超过当天额度 $budget")
+    val id = "ai:${date}:${nodeId}:$kind:${UUID.randomUUID().toString().take(6)}"
+    dao.putTasks(listOf(LearningTask(id, nodeId, date.toString(), title, minutes, kind)))
+    dao.putAssignments(listOf(TaskAssignment(id, id, date.toString(), at, at + minutes, true)))
+    putRecord("task-identity:$id", TaskIdentity("manual", nodeId, 1))
+    appendOperation("ai-task-create", id, "AI 新建任务：${date} ${clock(at)} $title")
+    return AiActionOutcome(true, "已新建「$title」：$date ${clock(at)}–${clock(at + minutes)}", "按当天额度和空档校验过；可撤回。", listOf(id), undoable = true)
+}
+
+private suspend fun Repository.updateTask(args: JsonObject): AiActionOutcome {
+    val s = snapshot()
+    val taskId = args.str("taskId")!!
+    val task = s.tasks.firstOrNull { it.id == taskId } ?: return AiActionOutcome(false, "任务已调整，请重新打开")
+    val title = args.str("title")?.trim()?.takeIf { it.isNotBlank() } ?: task.title
+    val note = args.str("note") ?: task.note
+    val date = args.str("date")?.let { runCatching { LocalDate.parse(it) }.getOrNull() ?: return AiActionOutcome(false, "日期格式应为 YYYY-MM-DD") }
+        ?: LocalDate.parse(task.date)
+    val minutes = args.int("minutes") ?: task.minutes
+    val start = args.int("startMinute")
+    if (date == LocalDate.parse(task.date) && start == null && minutes == task.minutes) {
+        dao.putTasks(listOf(task.copy(title = title, note = note)))
+        appendOperation("ai-task-update", taskId, "AI 修改任务标题/备注")
+        return AiActionOutcome(true, "已更新「$title」的标题与备注", "日期与时长未变；可撤回。", listOf(taskId), undoable = true)
+    }
+    if (!s.canMove(task)) return AiActionOutcome(false, "这项任务已有学习记录，请保留原记录并创建续学任务")
+    val oldAssignment = s.assignments.firstOrNull { it.taskId == taskId }
+    val at = start ?: oldAssignment?.startMinute
+    ?: Planner.freeSlots(s, date).firstOrNull { it.duration >= minutes }?.start
+    ?: return AiActionOutcome(false, "$date 没有可用的空档")
+    moveTask(task, date, at, minutes, title, note, task.customSource)
+    appendOperation("ai-task-update", taskId, "AI 调整任务：$date ${clock(at)} $minutes 分钟")
+    return AiActionOutcome(true, "已调整「$title」：$date ${clock(at)}–${clock(at + minutes)}", "沿用排程与额度校验；可撤回。", listOf(taskId), undoable = true)
+}
+
+private suspend fun Repository.removeTask(args: JsonObject): AiActionOutcome {
+    val s = snapshot()
+    val taskId = args.str("taskId")!!
+    val task = s.tasks.firstOrNull { it.id == taskId } ?: return AiActionOutcome(false, "找不到这项任务")
+    if (s.hasWork(task) || task.finished()) return AiActionOutcome(false, "这项任务已有学习记录，请用延期保留历史，不能直接移除")
+    dao.deleteAssignment(taskId)
+    dao.deleteTask(taskId)
+    appendOperation("ai-task-remove", taskId, "AI 移除未开始任务：${task.title}")
+    return AiActionOutcome(true, "已移除未开始的「${task.title}」", "原任务与时段保存在操作记录里，可恢复。", listOf(taskId), undoable = true)
 }
 
 private suspend fun Repository.moveTaskByAi(args: JsonObject): AiActionOutcome {
@@ -476,7 +819,7 @@ private suspend fun Repository.moveTaskByAi(args: JsonObject): AiActionOutcome {
     moveTask(task, date, start, minutes, task.title, task.note, task.customSource)
     appendOperation("ai-task-move", taskId, "AI 移动 ${task.date} → $date ${clock(start)}")
     return AiActionOutcome(true, "已把「${task.title}」移到 $date ${clock(start)}–${clock(start + minutes)}",
-        "额度与冲突检查沿用原有排程规则；可撤回。", listOf(taskId))
+        "额度与冲突检查沿用原有排程规则；可撤回。", listOf(taskId), undoable = true)
 }
 
 private suspend fun Repository.deferByAi(args: JsonObject): AiActionOutcome {
@@ -494,20 +837,90 @@ private suspend fun Repository.deferByAi(args: JsonObject): AiActionOutcome {
 private suspend fun Repository.replanByAi(args: JsonObject): AiActionOutcome {
     val from = runCatching { LocalDate.parse(args.str("from")) }.getOrNull()
         ?: return AiActionOutcome(false, "日期格式应为 YYYY-MM-DD")
+    val to = args.str("to")?.let { runCatching { LocalDate.parse(it) }.getOrNull() ?: return AiActionOutcome(false, "结束日期格式应为 YYYY-MM-DD") }
+    if (to != null && to.isBefore(from)) return AiActionOutcome(false, "结束日不能早于开始日")
     val beforeSnap = snapshot()
+    val toText = to?.toString() ?: "9999-12-31"
     val beforeTasks = beforeSnap.tasks.filter { it.date >= from.toString() }
     val beforeAssignments = beforeSnap.assignments.filter { it.date >= from.toString() }
-    val before = beforeTasks.count { !it.finished() }
+    val beyondTasks = beforeTasks.filter { it.date > toText }
+    val beyondAssignments = beforeAssignments.filter { it.date > toText }
+    val before = beforeTasks.count { !it.finished() && it.date <= toText }
     replanForward(from)
-    // 近程计划原来不写 replan-undo；这次由助手发起时补写同一结构的快照，撤回才真实可用。
-    if (snapshot().record<ReplanBackup>("replan-undo") == null) {
-        val afterIds = snapshot().tasks.filter { it.date >= from.toString() }.map { it.id }
-        putRecord("replan-undo", ReplanBackup(from.toString(), beforeTasks, beforeAssignments, afterIds))
+    // A03：只执行到 to 为止；to 之后的排程写回执行前状态，不越过用户确认的范围。
+    if (to != null) {
+        val keepIds = beyondTasks.map { it.id }.toSet()
+        snapshot().tasks.filter { it.date > toText && it.id !in keepIds }.forEach {
+            dao.deleteAssignment(it.id)
+            dao.deleteTask(it.id)
+        }
+        if (beyondTasks.isNotEmpty()) {
+            dao.putTasks(beyondTasks)
+            beyondAssignments.forEach { dao.deleteAssignment(it.taskId) }
+            dao.putAssignments(beyondAssignments)
+        }
     }
-    val after = snapshot().tasks.filter { it.date >= from.toString() && !it.finished() }
-    appendOperation("ai-replan", from.toString(), "AI 重排 $from 起未完成任务（${args.str("reason").orEmpty()}）")
-    return AiActionOutcome(true, "已重排 $from 起的未完成任务：调整前 $before 项，当前 ${after.size} 项",
-        "已完成任务与学习记录未改动；可撤回这次重排。")
+    if (snapshot().record<ReplanBackup>("replan-undo") == null) {
+        val afterIds = snapshot().tasks.filter { it.date in from.toString()..toText }.map { it.id }
+        putRecord("replan-undo", ReplanBackup(from.toString(), beforeTasks.filter { it.date <= toText }, beforeAssignments.filter { it.date <= toText }, afterIds))
+    }
+    val after = snapshot().tasks.filter { it.date in from.toString()..toText && !it.finished() }.size
+    appendOperation("ai-replan", from.toString(), "AI 重排 $from–${to ?: "后续"} 未完成任务（${args.str("reason").orEmpty()}）")
+    return AiActionOutcome(true, "已重排 $from${if (to != null) "–$to" else " 起"}的未完成任务：调整前 $before 项，当前 $after 项",
+        "已完成任务、${to ?: "范围外"} 之后的排程与学习记录未改动；可撤回这次重排。", undoable = true)
+}
+
+private suspend fun Repository.addCourse(args: JsonObject): AiActionOutcome {
+    val course = CourseSchedule(
+        id = "ai-course:${UUID.randomUUID().toString().take(8)}",
+        name = args.str("name")!!.trim(),
+        dayOfWeek = args.int("dayOfWeek")!!,
+        startMinute = args.int("startMinute")!!,
+        endMinute = args.int("endMinute")!!,
+        firstWeek = args.int("firstWeek") ?: 1,
+        lastWeek = args.int("lastWeek") ?: 20,
+        parity = args.int("parity") ?: 0,
+        exactDate = args.str("exactDate").orEmpty(),
+        category = args.str("category") ?: "大学课程"
+    )
+    if (course.name.isBlank()) return AiActionOutcome(false, "课程名不能为空")
+    if (course.startMinute >= course.endMinute) return AiActionOutcome(false, "上课时间应早于下课时间")
+    if (course.firstWeek > course.lastWeek) return AiActionOutcome(false, "起始周不能晚于结束周")
+    saveCourse(course)
+    appendOperation("ai-course-add", course.id, "AI 新增课程：${course.name} 周${course.dayOfWeek} ${clock(course.startMinute)}")
+    return AiActionOutcome(true, "已加入课程「${course.name}」：周${course.dayOfWeek} ${clock(course.startMinute)}–${clock(course.endMinute)}",
+        "与已有学习任务冲突时会先拒绝；可撤回。", listOf(course.id), undoable = true)
+}
+
+private suspend fun Repository.updateCourse(args: JsonObject): AiActionOutcome {
+    val s = snapshot()
+    val id = args.str("id")!!
+    val old = s.courses.firstOrNull { it.id == id } ?: return AiActionOutcome(false, "找不到这节课程")
+    val updated = old.copy(
+        name = args.str("name")?.trim()?.takeIf { it.isNotBlank() } ?: old.name,
+        dayOfWeek = args.int("dayOfWeek") ?: old.dayOfWeek,
+        startMinute = args.int("startMinute") ?: old.startMinute,
+        endMinute = args.int("endMinute") ?: old.endMinute,
+        firstWeek = args.int("firstWeek") ?: old.firstWeek,
+        lastWeek = args.int("lastWeek") ?: old.lastWeek,
+        parity = args.int("parity") ?: old.parity,
+        exactDate = args.str("exactDate") ?: old.exactDate,
+        category = args.str("category") ?: old.category
+    )
+    if (updated.startMinute >= updated.endMinute) return AiActionOutcome(false, "上课时间应早于下课时间")
+    if (updated.firstWeek > updated.lastWeek) return AiActionOutcome(false, "起始周不能晚于结束周")
+    saveCourse(updated)
+    appendOperation("ai-course-update", id, "AI 修改课程：${old.name} → ${updated.name}")
+    return AiActionOutcome(true, "已修改课程「${updated.name}」", "时间冲突检查沿用课表规则；可撤回。", listOf(id), undoable = true)
+}
+
+private suspend fun Repository.removeCourse(args: JsonObject): AiActionOutcome {
+    val id = args.str("id")!!
+    val s = snapshot()
+    val course = s.courses.firstOrNull { it.id == id } ?: return AiActionOutcome(false, "找不到这节课程")
+    dao.deleteCourse(id)
+    appendOperation("ai-course-remove", id, "AI 删除课程：${course.name}")
+    return AiActionOutcome(true, "已删除课程「${course.name}」", "课程记录保存在操作记录里，可恢复。", listOf(id), undoable = true)
 }
 
 private suspend fun Repository.correctScore(args: JsonObject): AiActionOutcome {
@@ -516,10 +929,31 @@ private suspend fun Repository.correctScore(args: JsonObject): AiActionOutcome {
     val independence = args.int("independence")!!
     val reason = args.str("reason")!!.trim()
     if (reason.isBlank()) return AiActionOutcome(false, "更正成绩需要写明原因")
-    correctCompletion(taskId, accuracy, independence, "基础", reason)
+    val snap = snapshot()
+    val saved = snap.record<CompletionUndo>("completion-undo:$taskId")
+        ?: return AiActionOutcome(false, "这项任务还没有可更正的完成记录")
+    val original = snap.attempts.firstOrNull { it.id == saved.attemptId }
+        ?: return AiActionOutcome(false, "这次完成记录已经不在")
+    // A04：保留原来的题型/来源，不统一写成“基础”而改变客观应用依据。
+    correctCompletion(taskId, accuracy, independence, original.mode, reason)
     appendOperation("ai-score-correct", taskId, "AI 更正成绩：$reason")
     return AiActionOutcome(true, "已更正这项完成记录：$accuracy% · 独立度$independence",
-        "原始记录保留在更正审计里，来源标为“更正”；派生掌握度已按规则重算。", listOf(taskId))
+        "原始记录保留在更正审计里，来源标为“更正”，题型沿用原记录（${original.mode}）；派生掌握度已按规则重算。可撤回。", listOf(taskId), undoable = true)
+}
+
+private suspend fun Repository.recordPaperResult(args: JsonObject): AiActionOutcome {
+    val s = snapshot()
+    val taskId = args.str("taskId")!!
+    val task = s.tasks.firstOrNull { it.id == taskId } ?: return AiActionOutcome(false, "任务已调整，请重新打开")
+    val number = args.int("number")!!
+    val outcome = args.str("outcome")!!
+    val existing = s.paperBatches(taskId).firstOrNull { it.date == LocalDate.now().toString() }
+        ?: PaperResultBatch(UUID.randomUUID().toString(), taskId, task.nodeId, LocalDate.now().toString())
+    val entries = existing.entries.filterNot { it.number == number } + PaperResultEntry(number, outcome, selfReport = true)
+    val batch = existing.copy(entries = entries.sortedBy { it.number })
+    putRecord("paper-results:$taskId", (s.paperBatches(taskId).filterNot { it.id == batch.id } + batch).takeLast(20))
+    appendOperation("ai-paper-result", taskId, "AI 记录纸书第${number}题：$outcome（自评）")
+    return AiActionOutcome(true, "已记录纸书第 $number 题：$outcome", "这是你的自评记录，不是客观判分，也不会自动算成独立作答。可撤回。", listOf(taskId), undoable = true)
 }
 
 private suspend fun Repository.correctTime(args: JsonObject): AiActionOutcome {
@@ -531,7 +965,7 @@ private suspend fun Repository.correctTime(args: JsonObject): AiActionOutcome {
     correctSessionTime(taskId, minutes * 60L, date)
     appendOperation("ai-time-correct", taskId, "AI 更正 $date 的有效时长：$minutes 分钟")
     return AiActionOutcome(true, "已把 $date 的有效学习时间更正为 $minutes 分钟",
-        "只改这一天；统计与撤回都读同一份记录。", listOf(taskId))
+        "只改这一天；统计与撤回都读同一份记录。", listOf(taskId), undoable = true)
 }
 
 private suspend fun Repository.updatePrefs(args: JsonObject): AiActionOutcome {
@@ -547,7 +981,80 @@ private suspend fun Repository.updatePrefs(args: JsonObject): AiActionOutcome {
     if (enabled != oldBreak.enabled || interval != oldBreak.intervalMinutes) putRecord("break-settings", BreakSettings(enabled, interval))
     appendOperation("ai-prefs", "prefs", "AI 修改偏好：目标$daily 分钟，休息提醒${if (enabled) "开" else "关"} $interval 分钟")
     return AiActionOutcome(true, "已更新学习偏好：每日 $daily 分钟，休息提醒${if (enabled) "开启" else "关闭"}（每 $interval 分钟）",
-        "影响之后生成的计划；已完成的记录不变。可撤回。")
+        "影响之后生成的计划；已完成的记录不变。可撤回。", undoable = true)
+}
+
+private suspend fun Repository.updateReminders(args: JsonObject, settings: AiSettingsBridge?): AiActionOutcome {
+    val bridge = settings ?: return AiActionOutcome(false, "当前上下文改不了提醒设置，请到「我的」里修改")
+    val hour = args.int("reminderHour")
+    if (hour != null && hour !in 0..23) return AiActionOutcome(false, "提醒时间应在 0–23 点")
+    val message = bridge.update(
+        hour,
+        args.bool("remindersEnabled"),
+        args.bool("scheduleReminders"),
+        args.bool("rolloverNotify")
+    )
+    // 读回真实设置，不用请求参数冒充生效结果。
+    putRecord("ai-reminder-hour", bridge.reminderHour())
+    putRecord("ai-reminder-enabled", bridge.remindersEnabled())
+    putRecord("ai-reminder-schedule", bridge.scheduleReminders())
+    putRecord("ai-reminder-rollover", bridge.rolloverNotify())
+    appendOperation("ai-reminders", "settings", message)
+    return AiActionOutcome(true, message,
+        "当前：每日提醒${if (bridge.remindersEnabled()) "开" else "关"} ${bridge.reminderHour()} 点 · 课表提醒${if (bridge.scheduleReminders()) "开" else "关"}。可撤回。",
+        undoable = true)
+}
+
+private suspend fun Repository.prepareBackup(args: JsonObject): AiActionOutcome {
+    val mode = args.str("mode") ?: "export"
+    val last = snapshot().record<Long>("last-external-backup") ?: 0L
+    val whenText = if (last == 0L) "还没有导出过备份" else "上次导出：" + java.time.Instant.ofEpochMilli(last)
+        .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().replace('T', ' ').take(16)
+    return AiActionOutcome(true,
+        if (mode == "restore") "恢复需要你在系统文件选择器里选备份文件，助手不会直接读取任意路径"
+        else "导出需要你在系统文件选择器里选保存位置，助手不会直接写任意路径",
+        "$whenText。到「我的 → 数据与备份」继续；选择位置后才写入，取消则原库不变。")
+}
+
+private suspend fun Repository.undoLast(args: JsonObject): AiActionOutcome {
+    val s = snapshot()
+    val target = args.str("id")?.let { s.aiAction(it) }
+        ?: s.aiActions().firstOrNull { it.status == AiActionRecord.DONE && it.undoneAt == 0L && it.undoable }
+        ?: return AiActionOutcome(false, "没有可撤回的助手操作")
+    val message = undoAiAction(target.id, "用户通过聊天撤回")
+    return AiActionOutcome(true, message, "撤回结果已写进操作记录。", target.entityIds)
+}
+
+/** 外部效果（计时）：先落执行中，再调用真实服务并读回；失败保留真实状态。 */
+private suspend fun Repository.runExternal(
+    call: AiActionCall, requestId: String, sessionId: String, messageId: String, round: Int,
+    timer: AiTimerBridge?
+): AiActionRecord {
+    val claimed = db.withTransaction {
+        val existing = snapshot().aiActionByRequest(requestId)
+        if (existing != null && existing.status != AiActionRecord.FAILED && existing.status != AiActionRecord.CANCELLED) {
+            return@withTransaction existing.copy(summary = existing.summary + "（同一请求已处理过，没有重复执行）") to true
+        }
+        val base = AiActionRecord(
+            id = UUID.randomUUID().toString(), requestId = requestId, tool = call.tool,
+            request = call.raw, status = AiActionRecord.RUNNING, sessionId = sessionId, messageId = messageId,
+            round = round, summary = "正在执行"
+        )
+        writeAiRecord(base)
+        base to false
+    }
+    val draft = claimed.first
+    if (claimed.second) return draft
+    val outcome = try {
+        if (call.tool == "timer.start") startTimer(call.args, timer) else pauseTimer(timer)
+    } catch (e: Exception) {
+        if (e is kotlinx.coroutines.CancellationException) throw e
+        AiActionOutcome(false, "没有执行成功：${e.message ?: "未知原因"}", e.message.orEmpty())
+    }
+    return saveAiRecord(draft.copy(
+        status = if (outcome.ok) AiActionRecord.DONE else AiActionRecord.FAILED,
+        summary = outcome.summary, detail = outcome.detail, entityIds = outcome.entityIds, undoable = false
+    ))
 }
 
 private suspend fun Repository.startTimer(args: JsonObject, timer: AiTimerBridge?): AiActionOutcome {
@@ -558,6 +1065,8 @@ private suspend fun Repository.startTimer(args: JsonObject, timer: AiTimerBridge
     val current = bridge.currentTaskId()
     if (current != null && current != taskId) return AiActionOutcome(false, "已有另一项任务在计时，请先暂停")
     val message = bridge.start(taskId)
+    val actual = bridge.currentTaskId()
+    if (actual != taskId) return AiActionOutcome(false, "计时服务没有进入这项任务（当前 ${actual ?: "无"}）；没有当作已开始", message)
     appendOperation("ai-timer-start", taskId, "AI 开始计时：${task.title}")
     return AiActionOutcome(true, message, "唯一计时规则不变；可暂停。", listOf(taskId))
 }
@@ -566,119 +1075,266 @@ private suspend fun Repository.pauseTimer(timer: AiTimerBridge?): AiActionOutcom
     val bridge = timer ?: return AiActionOutcome(false, "没有前台计时环境，未暂停；请在通知栏或任务页暂停")
     val current = bridge.currentTaskId() ?: return AiActionOutcome(true, "当前没有计时中的任务")
     val message = bridge.pause()
+    if (bridge.currentTaskId() != null) return AiActionOutcome(false, "计时服务仍在运行；没有当作已暂停", message)
     appendOperation("ai-timer-pause", current, "AI 暂停计时")
     return AiActionOutcome(true, message, entityIds = listOf(current))
 }
 
-private suspend fun Repository.undoLast(args: JsonObject): AiActionOutcome {
-    val s = snapshot()
-    val target = args.str("id")?.let { s.aiAction(it) }
-        ?: s.aiActions().firstOrNull { it.status == AiActionRecord.DONE && it.undoneAt == 0L }
-        ?: return AiActionOutcome(false, "没有可撤回的助手操作")
-    val message = undoAiAction(target.id, "用户通过聊天撤回")
-    return AiActionOutcome(true, message, "撤回结果已写进操作记录。", target.entityIds)
-}
-
 /**
- * 撤回一次助手操作。逐项比较“执行后”的值：之后又手动改过的字段不会被旧快照覆盖。
- * 计时是实时状态、延期会产生续学任务，这两类不用整份回滚，改为说明可用的操作。
+ * 撤回一次助手操作，绑定具体记录（A04）：不使用领域里的“最后一次移动/重排”槽位。
+ * 逐项比较执行后的值；之后又改过就拒绝并说明，不用旧快照覆盖。
  */
-suspend fun Repository.undoAiAction(id: String, reason: String = "用户撤回"): String = db.withTransaction {
-    val s = snapshot()
-    val rec = s.aiAction(id) ?: error("找不到这条操作记录")
+suspend fun Repository.undoAiAction(
+    id: String,
+    reason: String = "用户撤回",
+    settings: AiSettingsBridge? = null
+): String = db.withTransaction {
+    val rec = snapshot().aiAction(id) ?: error("找不到这条操作记录")
     require(rec.undoneAt == 0L) { "这条操作已经撤回过" }
     require(rec.status == AiActionRecord.DONE) { "只有已执行的操作可以撤回" }
+    require(rec.undoable && !rec.truncated) { "这次操作没有保存足够的撤回依据（或记录过大被截断），不能安全撤回" }
     val g = Gson()
+    val s = snapshot()
     fun unchanged(current: String): Boolean = rec.after.isBlank() || current == rec.after
     val message: String = when (rec.tool) {
-        "task.move", "task.defer" -> {
-            require(rec.tool == "task.move") { "延期涉及续学任务，请在任务页调整新任务的日期，而不是整份回滚" }
-            val moved = rec.entityIds.firstOrNull()?.let { id -> snapshot().tasks.firstOrNull { it.id == id } }
-            require(moved != null && unchanged(g.toJson(moved))) { "这项任务之后又移动过，没有撤回不是这一次的改动" }
-            undoTaskMove()
+        "task.move", "tasks.update" -> {
+            val before = g.fromJson(rec.before, MoveUndo::class.java)
+            val current = s.tasks.firstOrNull { it.id == before.task.id } ?: return@withTransaction "任务已经不在当前计划里，没有恢复"
+            require(unchanged(g.toJson(current))) { "这项任务之后又改过，没有用旧记录覆盖" }
+            dao.deleteAssignment(current.id)
+            dao.putTasks(listOf(before.task))
+            before.assignment?.let { dao.putAssignments(listOf(it)) }
+            appendOperation("ai-undo", current.id, reason)
+            "已恢复这项任务到修改前的日期与时段"
         }
-        "task.replan" -> undoReplan()
+        "tasks.create" -> {
+            val created = s.tasks.firstOrNull { it.id == rec.entityIds.firstOrNull() } ?: return@withTransaction "这项任务已经不在，没有重复删除"
+            require(unchanged(g.toJson(created))) { "这项任务之后又改过，没有删除" }
+            dao.deleteAssignment(created.id)
+            dao.deleteTask(created.id)
+            appendOperation("ai-undo", created.id, reason)
+            "已撤回新建：移除了「${created.title}」"
+        }
+        "tasks.remove" -> {
+            val before = g.fromJson(rec.before, RemoveUndo::class.java)
+            if (s.tasks.any { it.id == before.task.id }) return@withTransaction "这项任务已经恢复过"
+            dao.putTasks(listOf(before.task))
+            before.assignment?.let { dao.putAssignments(listOf(it)) }
+            appendOperation("ai-undo", before.task.id, reason)
+            "已恢复被移除的任务「${before.task.title}」"
+        }
+        "task.replan" -> {
+            val before = g.fromJson(rec.before, ReplanUndo::class.java)
+            val current = s.tasks.filter { it.date in before.from..before.to }
+            require(current.none { s.hasWork(it) }) { "重排后的任务已有学习记录，没有覆盖学习历史" }
+            current.forEach {
+                dao.deleteAssignment(it.id)
+                dao.deleteTask(it.id)
+            }
+            if (before.scopedTasks.isNotEmpty()) {
+                dao.putTasks(before.scopedTasks)
+                before.scopedAssignments.forEach { dao.deleteAssignment(it.taskId) }
+                dao.putAssignments(before.scopedAssignments)
+            }
+            appendOperation("ai-undo", "replan", reason)
+            "已恢复重排前的未完成任务（${before.scopedTasks.size} 项）；已完成记录与范围外排程未动"
+        }
+        "tasknotes.update" -> {
+            val taskBefore = g.fromJson(rec.before, LearningTask::class.java)
+            val current = s.tasks.firstOrNull { it.id == taskBefore.id } ?: return@withTransaction "任务已经不在"
+            require(unchanged(g.toJson(current))) { "这条笔记之后又改过，没有覆盖新内容" }
+            dao.putTasks(listOf(current.copy(title = taskBefore.title, note = taskBefore.note)))
+            appendOperation("ai-undo", current.id, reason)
+            "已恢复任务标题与笔记"
+        }
         "notes.create" -> {
             val cardId = rec.entityIds.first()
-            val current = snapshot().conceptCards().firstOrNull { it.id == cardId } ?: return@withTransaction "这张概念卡已经不在，没有重复删除"
-            require(unchanged(g.toJson(current))) { "这张概念卡之后又改过，没有用旧快照覆盖；可以直接改回你想要的内容" }
+            val current = s.conceptCards().firstOrNull { it.id == cardId } ?: return@withTransaction "这张概念卡已经不在，没有重复删除"
+            require(unchanged(g.toJson(current))) { "这张概念卡之后又改过，没有用旧快照覆盖" }
             dao.deleteVersion("concept-card:$cardId")
             appendOperation("ai-undo", cardId, reason)
             "已撤回新建：删除了概念卡「${current.title}」"
         }
-        "notes.update" -> {
-            val before = g.fromJson(rec.before, ConceptCard::class.java)
-            val current = snapshot().conceptCards().firstOrNull { it.id == before.id }
-                ?: return@withTransaction "这张概念卡已被删除，没有恢复成旧内容"
-            require(unchanged(g.toJson(current))) { "这张概念卡之后又改过，没有用旧快照覆盖；请直接改回想要的内容" }
-            putRecord("concept-card:${before.id}", before)
-            appendOperation("ai-undo", before.id, reason)
-            "已把概念卡「${current.title}」恢复到修改前的内容"
-        }
+        "notes.update" -> undoConceptCardFieldEdit(rec, s, g, reason)
         "notes.delete" -> {
             val before = g.fromJson(rec.before, ConceptCard::class.java)
-            if (snapshot().conceptCards().any { it.id == before.id }) return@withTransaction "这张概念卡已经恢复过，没有重复写入"
+            if (s.conceptCards().any { it.id == before.id }) return@withTransaction "这张概念卡已经恢复过"
             putRecord("concept-card:${before.id}", before)
             appendOperation("ai-undo", before.id, reason)
             "已恢复概念卡「${before.title}」"
         }
-        "bookmark.update" -> {
-            val nodeId = rec.entityIds.firstOrNull().orEmpty()
-            val before = g.fromJson(rec.before, BookProgress::class.java)
-            val current = snapshot().progress(nodeId)
-            require(unchanged(g.toJson(current))) { "书签之后又改过，没有覆盖新进度；请确认当前读到哪一节" }
-            putRecord("book-progress:$nodeId", before)
-            if (before.nodeId.startsWith("english-")) putRecord("book-cursor:english", before)
-            appendOperation("ai-undo", nodeId, reason)
-            "已把「${before.nodeId}」的书签恢复到第${before.sectionIndex + 1}节 · ${before.locator}"
-        }
+        "bookmark.update" -> undoBookmarkFieldEdit(rec, s, g, reason)
         "wrong.update", "wrong.archive", "wrong.restore" -> {
             val wrongId = rec.entityIds.firstOrNull().orEmpty()
             val before = g.fromJson(rec.before, WrongUndo::class.java)
-            val current = wrongUndoJson(snapshot(), wrongId, g)
-            require(unchanged(current)) { "这道错题之后又改过，没有用旧记录覆盖" }
-            val wrong = snapshot().wrong.firstOrNull { it.id == wrongId } ?: return@withTransaction "这道错题已经不在记录里"
+            require(unchanged(wrongUndoJson(s, wrongId, g))) { "这道错题之后又改过，没有用旧记录覆盖" }
+            val wrong = s.wrong.firstOrNull { it.id == wrongId } ?: return@withTransaction "这道错题已经不在记录里"
             putRecord("wrong-meta:$wrongId", before.meta)
             dao.putWrong(listOf(wrong.copy(resolved = before.resolved, nodeId = before.nodeId.ifBlank { wrong.nodeId })))
             appendOperation("ai-undo", wrongId, reason)
             "已把这道错题的标签、难度与复习状态恢复到修改前"
         }
+        "review.basket" -> {
+            val before = g.fromJson(rec.before, BasketUndo::class.java)
+            putRecord("exam-baskets", before.baskets)
+            appendOperation("ai-undo", "basket", reason)
+            "已恢复修改前的复习篮子"
+        }
+        "paperresult.record" -> {
+            val before = g.fromJson(rec.before, PaperUndo::class.java)
+            putRecord("paper-results:${before.taskId}", before.batches)
+            appendOperation("ai-undo", before.taskId, reason)
+            "已恢复修改前的纸书自评结果"
+        }
         "score.correct" -> {
             val before = g.fromJson(rec.before, PracticeAttempt::class.java)
-            val current = snapshot().attempts.firstOrNull { it.id == before.id }
-                ?: return@withTransaction "这次完成记录已经不在了，没有恢复"
+            val current = s.attempts.firstOrNull { it.id == before.id } ?: return@withTransaction "这次完成记录已经不在了，没有恢复"
             require(unchanged(g.toJson(current))) { "这次成绩之后又改过，没有用旧值覆盖" }
             correctCompletion(before.taskId, before.accuracy, before.independence, before.mode, "$reason（恢复更正前数值）")
             appendOperation("ai-undo", before.taskId, reason)
             "已恢复更正前的成绩：${before.accuracy}% · 独立度${before.independence}（作为一次新的更正记录，原更正仍在审计里）"
         }
         "time.correct" -> {
-            val taskId = rec.entityIds.firstOrNull().orEmpty()
-            val before = g.fromJson(rec.before, Array<LearningSession>::class.java).toList()
-            val current = g.toJson(snapshot().sessions.filter { it.taskId == taskId })
-            require(unchanged(current)) { "这天的计时之后又改过，没有覆盖新记录" }
-            // 先清零现有分段，再写回原记录；不改其他任务的计时。
-            val currentRows = snapshot().sessions.filter { it.taskId == taskId }
-            if (currentRows.isNotEmpty()) dao.putSessions(currentRows.map { it.copy(seconds = 0) })
-            val restored = before.filter { it.taskId == taskId }
-            if (restored.isNotEmpty()) dao.putSessions(restored)
-            appendOperation("ai-undo", taskId, reason)
-            "已恢复更正前的计时记录"
+            val before = g.fromJson(rec.before, TimeUndo::class.java)
+            val current = s.sessions.filter { it.taskId == before.taskId && it.date == before.date }
+            require(unchanged(g.toJson(TimeUndo(before.taskId, before.date, current)))) { "这天的计时之后又改过，没有覆盖新记录" }
+            if (current.isNotEmpty()) dao.putSessions(current.map { it.copy(seconds = 0) })
+            if (before.sessions.isNotEmpty()) dao.putSessions(before.sessions)
+            appendOperation("ai-undo", before.taskId, reason)
+            "已恢复 ${before.date} 的计时记录；其他日期未改动"
         }
         "prefs.update" -> {
             val before = g.fromJson(rec.before, PrefsUndo::class.java)
-            val now = snapshot()
-            require(unchanged(g.toJson(PrefsUndo(now.profile.dailyMinutes, now.breakSettings())))) { "偏好之后又改过，没有覆盖新设置" }
-            if (now.profile.dailyMinutes != before.dailyMinutes) saveProfile(now.profile.copy(dailyMinutes = before.dailyMinutes), now.goal)
+            require(unchanged(g.toJson(PrefsUndo(s.profile.dailyMinutes, s.breakSettings())))) { "偏好之后又改过，没有覆盖新设置" }
+            if (s.profile.dailyMinutes != before.dailyMinutes) saveProfile(s.profile.copy(dailyMinutes = before.dailyMinutes), s.goal)
             putRecord("break-settings", before.breakSettings)
             appendOperation("ai-undo", "prefs", reason)
             "已恢复修改前的每日目标与休息提醒"
         }
+        "reminders.update" -> {
+            val before = g.fromJson(rec.before, ReminderUndo::class.java)
+            putRecord("ai-reminder-hour", before.hour)
+            putRecord("ai-reminder-enabled", before.reminders)
+            putRecord("ai-reminder-schedule", before.schedule)
+            putRecord("ai-reminder-rollover", before.rollover)
+            if (settings != null) {
+                settings.update(before.hour, before.reminders, before.schedule, before.rollover)
+                appendOperation("ai-undo", "reminders", reason)
+                "已恢复修改前的提醒设置：${before.hour} 点"
+            } else {
+                appendOperation("ai-undo", "reminders", reason)
+                "已记录撤回前的提醒设置；请在「我的」里确认当前开关"
+            }
+        }
+        "timetable.add" -> {
+            val courseId = rec.entityIds.firstOrNull().orEmpty()
+            if (s.courses.none { it.id == courseId }) return@withTransaction "这节课程已经不在，没有重复删除"
+            dao.deleteCourse(courseId)
+            appendOperation("ai-undo", courseId, reason)
+            "已撤回新增课程"
+        }
+        "timetable.update" -> {
+            val before = g.fromJson(rec.before, CourseSchedule::class.java)
+            val current = s.courses.firstOrNull { it.id == before.id } ?: return@withTransaction "这节课程已经不在"
+            require(unchanged(g.toJson(current))) { "这节课程之后又改过，没有覆盖新设置" }
+            dao.putCourses(listOf(before))
+            appendOperation("ai-undo", before.id, reason)
+            "已恢复课程「${before.name}」的修改前设置"
+        }
+        "timetable.remove" -> {
+            val before = g.fromJson(rec.before, CourseSchedule::class.java)
+            if (s.courses.any { it.id == before.id }) return@withTransaction "这节课程已经恢复过"
+            dao.putCourses(listOf(before))
+            appendOperation("ai-undo", before.id, reason)
+            "已恢复课程「${before.name}」"
+        }
         "timer.start", "timer.pause" -> "计时是实时状态，不能回滚历史；可以在任务页暂停，或用“更正学习时间”改写有效时长"
         "undo.last" -> "撤回操作本身不能再撤回"
+        "task.defer" -> "延期会生成续学任务，不能整份回滚；请在新任务里调整日期"
+        "backup.prepare" -> "备份交接没有改动数据，不需要撤回"
         else -> "这个操作没有可用的撤回方式；原数据没有被整份覆盖"
     }
-    if (message.startsWith("计时是实时状态") || message.startsWith("撤回操作本身")) return@withTransaction message
-    saveAiRecord(rec.copy(status = AiActionRecord.REVERTED, undoneAt = System.currentTimeMillis(), reason = reason, summary = rec.summary + "（已撤回）"))
+    if (message.startsWith("计时是实时状态") || message.startsWith("撤回操作本身") ||
+        message.startsWith("延期会生成") || message.startsWith("备份交接")
+    ) return@withTransaction message
+    saveAiRecord(rec.copy(
+        status = AiActionRecord.REVERTED, undoneAt = System.currentTimeMillis(), reason = reason,
+        summary = rec.summary + "（已撤回）", undoable = false
+    ))
     message
+}
+
+/** A04：概念卡只回滚本次改过的字段；用户后来改别的字段仍可安全撤回。 */
+private suspend fun Repository.undoConceptCardFieldEdit(rec: AiActionRecord, s: StudySnapshot, g: Gson, reason: String): String {
+    val before = g.fromJson(rec.before, ConceptCard::class.java)
+    val after = g.fromJson(rec.after, ConceptCard::class.java)
+    val current = s.conceptCards().firstOrNull { it.id == before.id } ?: return "这张概念卡已被删除，没有恢复成旧内容"
+    val changed = listOf("title", "explanation", "example", "confusion", "nodeId").filter { field ->
+        when (field) {
+            "title" -> before.title != after.title
+            "explanation" -> before.explanation != after.explanation
+            "example" -> before.example != after.example
+            "confusion" -> before.confusion != after.confusion
+            else -> before.nodeId != after.nodeId
+        }
+    }
+    val conflicts = changed.filter { field ->
+        when (field) {
+            "title" -> current.title != after.title
+            "explanation" -> current.explanation != after.explanation
+            "example" -> current.example != after.example
+            "confusion" -> current.confusion != after.confusion
+            else -> current.nodeId != after.nodeId
+        }
+    }
+    require(conflicts.isEmpty()) { "这些字段之后又被改过：${conflicts.joinToString("、")}；没有覆盖新内容" }
+    putRecord("concept-card:${before.id}", current.copy(
+        title = if ("title" in changed) before.title else current.title,
+        explanation = if ("explanation" in changed) before.explanation else current.explanation,
+        example = if ("example" in changed) before.example else current.example,
+        confusion = if ("confusion" in changed) before.confusion else current.confusion,
+        nodeId = if ("nodeId" in changed) before.nodeId else current.nodeId,
+        updatedAt = System.currentTimeMillis()
+    ))
+    appendOperation("ai-undo", before.id, reason)
+    return "已把概念卡「${current.title}」这次改动的 ${changed.size} 个字段恢复到修改前；其他字段保留"
+}
+
+/** A04：书签只回滚本次改过的字段，不把整份书签写回旧值。 */
+private suspend fun Repository.undoBookmarkFieldEdit(rec: AiActionRecord, s: StudySnapshot, g: Gson, reason: String): String {
+    val nodeId = rec.entityIds.firstOrNull().orEmpty()
+    val before = g.fromJson(rec.before, BookProgress::class.java)
+    val after = g.fromJson(rec.after, BookProgress::class.java)
+    val current = s.progress(nodeId)
+    val changed = listOf("sectionIndex", "locator", "nextExercise", "passage", "vocabulary").filter { field ->
+        when (field) {
+            "sectionIndex" -> before.sectionIndex != after.sectionIndex
+            "locator" -> before.locator != after.locator
+            "nextExercise" -> before.nextExercise != after.nextExercise
+            "passage" -> before.passage != after.passage
+            else -> before.vocabulary != after.vocabulary
+        }
+    }
+    val conflicts = changed.filter { field ->
+        when (field) {
+            "sectionIndex" -> current.sectionIndex != after.sectionIndex
+            "locator" -> current.locator != after.locator
+            "nextExercise" -> current.nextExercise != after.nextExercise
+            "passage" -> current.passage != after.passage
+            else -> current.vocabulary != after.vocabulary
+        }
+    }
+    require(conflicts.isEmpty()) { "书签的这些字段之后又被改过：${conflicts.joinToString("、")}；没有覆盖新进度" }
+    val restored = current.copy(
+        sectionIndex = if ("sectionIndex" in changed) before.sectionIndex else current.sectionIndex,
+        locatorSection = if ("sectionIndex" in changed) before.locatorSection else current.locatorSection,
+        locator = if ("locator" in changed) before.locator else current.locator,
+        nextExercise = if ("nextExercise" in changed) before.nextExercise else current.nextExercise,
+        passage = if ("passage" in changed) before.passage else current.passage,
+        vocabulary = if ("vocabulary" in changed) before.vocabulary else current.vocabulary
+    )
+    putRecord("book-progress:$nodeId", restored)
+    if (nodeId.startsWith("english-")) putRecord("book-cursor:english", restored)
+    appendOperation("ai-undo", nodeId, reason)
+    return "已把书签这次改动的 ${changed.size} 个字段恢复；其他字段保留"
 }

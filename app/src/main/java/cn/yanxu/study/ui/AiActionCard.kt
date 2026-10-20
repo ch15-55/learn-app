@@ -24,7 +24,9 @@ fun AiActionCard(
     val record = s?.aiAction(actionId) ?: return
     var note by remember(actionId) { mutableStateOf("") }
     val statusText = when (record.status) {
+        AiActionRecord.PENDING, AiActionRecord.RUNNING -> "正在执行…"
         AiActionRecord.PREVIEW -> "待确认 · 还没有改动数据"
+        AiActionRecord.STALE -> "数据有变化 · 等待重新确认"
         AiActionRecord.DONE -> if (record.undoneAt > 0) "已撤回" else "已完成"
         AiActionRecord.FAILED -> "没有执行"
         AiActionRecord.CANCELLED -> "已取消"
@@ -55,12 +57,18 @@ fun AiActionCard(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                 when (record.status) {
-                    AiActionRecord.PREVIEW -> {
-                        Button({ vm.confirmAiAction(actionId) { note = it } }) { Text("确认执行") }
+                    AiActionRecord.PREVIEW, AiActionRecord.STALE -> {
+                        Button({ vm.confirmAiAction(actionId) { note = it } }) { Text(if (record.status == AiActionRecord.STALE) "按最新差异确认" else "确认执行") }
                         TextButton({ vm.cancelAiAction(actionId) { note = it } }) { Text("取消") }
                     }
                     AiActionRecord.DONE -> {
-                        if (record.undoneAt == 0L) TextButton({ vm.undoAiAction(actionId) { note = it } }) { Text("撤回") }
+                        if (record.undoneAt == 0L) {
+                            if (record.undoable && !record.truncated) {
+                                TextButton({ vm.undoAiAction(actionId) { note = it } }) { Text("撤回") }
+                            } else {
+                                Text("这次操作不支持撤回", style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
                         val taskId = record.entityIds.firstOrNull()
                         if (taskId != null && s?.tasks?.any { it.id == taskId } == true) {
                             TextButton({ onOpenTask(taskId) }) { Text("打开任务") }

@@ -284,8 +284,13 @@ private fun ChatBubble(
                 // 协议块只给执行层看，气泡里不把 JSON 堆给用户。
                 val shown = if (isUser) message.text else stripActionBlocks(message.text)
                 if (shown.isNotBlank()) MessageText(shown, isUser)
-                if (!isUser && message.actionId.isNotBlank()) {
-                    AiActionCard(vm, message.actionId, onOpenTask = onOpenTask, onOpenHistory = onOpenHistory)
+                if (!isUser) {
+                    // A01：一条回复可能包含多个操作，逐个展示，不只显示最后一个。
+                    val ids = if (message.actionIds.isNotEmpty()) message.actionIds
+                        else listOfNotNull(message.actionId.takeIf { it.isNotBlank() })
+                    ids.forEach { id ->
+                        AiActionCard(vm, id, onOpenTask = onOpenTask, onOpenHistory = onOpenHistory)
+                    }
                 }
                 message.attachments.forEach { attachment -> MessageAttachment(vm, attachment) }
                 when (message.status) {
