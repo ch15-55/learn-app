@@ -35,6 +35,7 @@ class ClosureW01W05UiTest {
         try {
             rule.waitUntil(20000) { rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         } catch (e: Throwable) {
+            android.util.Log.e("ClosureW01W05", "waitText 超时，等不到：$text", e)
             capture("missing-${text.hashCode()}", mapOf("expected" to text))
             throw e
         }
@@ -68,18 +69,25 @@ class ClosureW01W05UiTest {
      */
     private fun tapButton(text: String, substring: Boolean = false) {
         rule.waitForIdle()
-        // 先用未合并树把**文字节点**滚进可视区（滚动动作在祖先容器上），
-        // 再用合并树取真正带 OnClick 的按钮节点去点。
-        runCatching {
-            rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = true).onFirst().performScrollTo()
+        val target = rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = true)
+        // 已经可见就直接点。**不要无条件滚动**：底栏之类不在滚动容器里的目标，
+        // performScrollToNode 会去滚别的列表（实测把今日列表一路滚到底，页面位置就乱了）。
+        val visible = runCatching { target.onFirst().assertIsDisplayed() }.isSuccess
+        if (!visible) {
+            // 不可见才滚：LazyColumn 的离屏项要靠滚动容器的 performScrollToNode 才滚得出来，
+            // 节点自身的 performScrollTo 对离屏项无效。
+            val lists = rule.onAllNodes(hasScrollToIndexAction())
+            val nodes = lists.fetchSemanticsNodes()
+            for (i in nodes.indices.reversed()) {
+                if (runCatching { lists[i].performScrollToNode(hasText(text, substring = substring)) }.isSuccess) break
+            }
+            runCatching { target.onFirst().performScrollTo() }
+            rule.waitForIdle()
         }
-        rule.waitForIdle()
-        // 点之前必须确认它**在可视区**。
-        // 看不见的节点注入的触摸会落到被裁剪的坐标上，命中的是别的东西
-        // （实测：点「保存当前筛选」命中了对话框外的遮罩，保存对话框根本没打开）。
-        rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = false)
-            .onFirst().assertIsDisplayed()
-            .performClick()
+        // 点**未合并树**里的文字节点：触摸落在文字中心，事件会冒泡到真正带 OnClick 的父节点。
+        // 用合并树取节点会命中"把底栏整块合并进去"的祖先节点，点下去什么也不会发生。
+        // assertIsDisplayed 是硬约束：看不见的节点，触摸会落在被裁剪的坐标上，命中别的东西。
+        target.onFirst().assertIsDisplayed().performClick()
         rule.waitForIdle()
     }
 
@@ -185,6 +193,9 @@ class ClosureW01W05UiTest {
                 WrongQuestion("w$it", "w-task", "n$it", null, "概念不清", "题干$it", "", day.toString(), false)
             }
         )
+        // 首页快捷区放一个"错题复习"入口：它是普通 AssistChip，不在底栏的 AnimatedVisibility 里，
+        // 点击不会因为转场而落空（底栏点击实测不稳）。
+        r.putRecord("home-shortcuts", HomeShortcutConfig(listOf("review", "search", "books")))
     }
 
     // ---------------------------------------------------------------- W01
@@ -348,12 +359,22 @@ class ClosureW01W05UiTest {
 
     /** 从底部导航进入"复盘 → 错题与复习"，再打开错题本。错题本是 dialog，不是路由。 */
     private fun openWrongBank() {
-        waitText("今日")
-        tap("复盘")
+        rule.waitForIdle()
+        // 重建（ActivityScenario.recreate）后可能已经在"复盘"路由，
+        // 这时不必强行退回"今日"再进来——否则等"今日"会一直超时。
+        if (rule.onAllNodesWithText("今日", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) {
+            // 走首页快捷区的"错题复习"（普通 AssistChip）；没有就用底栏"复盘"兜底。
+            // 底栏包在 AnimatedVisibility 里，转场期间点击会落空，整套跑时尤其明显。
+            if (rule.onAllNodesWithText("错题复习", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) {
+                tapButton("错题复习")
+            } else {
+                tapButton("复盘")
+            }
+        }
         waitText("学习回顾 / REVIEW")
-        tap("错题与复习")
+        tapButton("错题与复习")
         waitText("打开错题本 · 拍照/筛选/随机")
-        tap("打开错题本 · 拍照/筛选/随机")
+        tapButton("打开错题本 · 拍照/筛选/随机")
         waitText("错题本")
     }
 
