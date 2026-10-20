@@ -280,6 +280,10 @@ fun StudySnapshot.chatRequestMessages(session: ChatSession): Pair<List<cn.yanxu.
     }
     val picked = mutableListOf<ChatMessage>()
     var used = 0
+    // The expanded tool catalog consumes context too. Keep the current question, but trim
+    // older messages against the remaining wire budget instead of assuming a short system prompt.
+    val historyBudget = minOf(ChatLimits.MAX_CONTEXT_CHARS,
+        (ChatLimits.MAX_CONTEXT_CHARS + 4000 - ChatPrompts.SYSTEM.length - contextText.orEmpty().length).coerceAtLeast(0))
     // 当前问题优先，绝不因为历史预算把它静默丢掉；超出单条上限由 VM 拒绝并说明。
     val currentUser = history.lastOrNull { it.role == ChatMessage.USER }
     if (currentUser != null) {
@@ -289,7 +293,7 @@ fun StudySnapshot.chatRequestMessages(session: ChatSession): Pair<List<cn.yanxu.
     for (message in history.asReversed()) {
         if (message.id == currentUser?.id) continue
         val cost = message.text.length + 40
-        if (picked.size >= ChatLimits.MAX_HISTORY_MESSAGES || used + cost > ChatLimits.MAX_CONTEXT_CHARS) break
+        if (picked.size >= ChatLimits.MAX_HISTORY_MESSAGES || used + cost > historyBudget) break
         picked += message
         used += cost
     }
