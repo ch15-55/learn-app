@@ -1,0 +1,61 @@
+{
+  "after": {
+    "assignments": 366,
+    "bound": 96,
+    "tasks": 366
+  },
+  "before": {
+    "assignments": 366,
+    "bound": 96,
+    "tasks": 366
+  },
+  "delta": {
+    "added": 0,
+    "afterFutureTasks": 366,
+    "beforeFutureTasks": 366,
+    "moved": 27,
+    "outside": 0,
+    "removed": 0
+  },
+  "meta": {
+    "appVersion": "2.0.8",
+    "clock": "窗口收窄走 Repository.saveAvailability（正常保存入口），随后由 plan(recalculate=true) 正常重排",
+    "configSource": "场景 A：周六 09:00–12:00 / 14:00–16:00 / 19:00–20:00（各收窄 60 分钟）；场景 B：在 A 基础上再收到 14:00–14:30 与 19:00–19:15（放不下原任务，逼出改期）",
+    "deviceDate": "2026-10-20",
+    "planFrom": "2026-10-20",
+    "semesterStart": "2026-09-07",
+    "versionCode": 51
+  },
+  "rounds": [
+    {
+      "added": 0,
+      "afterBound": 96,
+      "afterFutureTasks": 366,
+      "afterTasks": 366,
+      "beforeBound": 96,
+      "beforeFutureTasks": 366,
+      "beforeTasks": 366,
+      "label": "A",
+      "moved": 0,
+      "outside": 0,
+      "removed": 0,
+      "shifted": 6,
+      "windows": "540-720 / 840-960 / 1140-1200"
+    },
+    {
+      "added": 0,
+      "afterBound": 96,
+      "afterFutureTasks": 366,
+      "afterTasks": 366,
+      "beforeBound": 96,
+      "beforeFutureTasks": 366,
+      "beforeTasks": 366,
+      "label": "B",
+      "moved": 0,
+      "outside": 0,
+      "removed": 0,
+      "shifted": 21,
+      "windows": "540-720 / 840-870 / 1140-1155"
+    }
+  ]
+}

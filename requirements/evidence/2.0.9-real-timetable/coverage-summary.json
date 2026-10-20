@@ -1,0 +1,27 @@
+{
+  "note": "任务口径统计；去重键为 科目+教材节点+小节+步骤+轮次，同 nodeId 不合并，讲解/练习/二轮不互借。",
+  "tasks": 360,
+  "byStatus": {
+    "缺稿": 215,
+    "已绑定": 95,
+    "词汇待记录": 23,
+    "无范围": 27
+  },
+  "missingTaskCount": 215,
+  "distinctLegalUnits": 215,
+  "independentPaperLowerBound": 215,
+  "bySubjectUnits": {
+    "cs": 98,
+    "math": 43,
+    "cpp": 27,
+    "english": 28,
+    "politics": 19
+  },
+  "noScopeBySubjectAndKind": {
+    "cpp/二轮巩固": 14,
+    "english/二轮巩固": 10,
+    "cs/二轮巩固": 3
+  },
+  "noScopeRootCause": "二轮巩固任务的单元格式 学习线#keep#年-周 解析不出小节与节点，TaskScopes.of 返回 null；属范围来源缺失，不是缺稿。",
+  "vocabWaitingIsNotMissingPaper": 23
+}
