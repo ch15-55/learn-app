@@ -1,0 +1,323 @@
+{
+ "generatedBy": "tools/parallel_85/audit_study_week.py",
+ "source": {
+  "snapshotNote": "设备导出快照（旧版本，本地保留；本文件已去除课名/时间/姓名/院校）",
+  "planNote": "同一设备的 14 天计划导出",
+  "quizAsset": "horizon_task_quizzes.json"
+ },
+ "profile": {
+  "dailyMinutes": 120,
+  "programMinutes": 180,
+  "startDate": "2026-10-18",
+  "semesterStartRule": "第 1 周为学期开始当周"
+ },
+ "week": {
+  "start": "2026-10-19",
+  "end": "2026-10-25"
+ },
+ "totals": {
+  "plannedMinutes": 1155,
+  "freeMinutesBeforePlan": 1800,
+  "tasks": 21,
+  "tasksWithoutQuiz": 14,
+  "quizCoveredSubjects": [
+   "math"
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-10-19",
+   "weekday": 1,
+   "weekNo": 7,
+   "courseBlocks": 3,
+   "courseMinutes": 285,
+   "availabilityWindows": 2,
+   "freeBeforePlan": 190,
+   "freeAfterPlan": 5,
+   "plannedMinutes": 175,
+   "plannedPlus20": 210,
+   "taskCount": 3,
+   "longestTask": 90,
+   "subjectSwitches": 2,
+   "tasksWithoutQuiz": 2,
+   "tasksWithQuiz": 1,
+   "overlapWithCourse": 0,
+   "taskClash": 0,
+   "tasks": [
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 60,
+     "startWindow": "morning",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "evening",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 25,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-20",
+   "weekday": 2,
+   "weekNo": 7,
+   "courseBlocks": 3,
+   "courseMinutes": 280,
+   "availabilityWindows": 3,
+   "freeBeforePlan": 185,
+   "freeAfterPlan": 25,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "taskCount": 3,
+   "longestTask": 90,
+   "subjectSwitches": 2,
+   "tasksWithoutQuiz": 2,
+   "tasksWithQuiz": 1,
+   "overlapWithCourse": 0,
+   "taskClash": 0,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "morning",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 60,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 30,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "weekday": 3,
+   "weekNo": 7,
+   "courseBlocks": 2,
+   "courseMinutes": 185,
+   "availabilityWindows": 3,
+   "freeBeforePlan": 265,
+   "freeAfterPlan": 105,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "taskCount": 3,
+   "longestTask": 90,
+   "subjectSwitches": 2,
+   "tasksWithoutQuiz": 2,
+   "tasksWithQuiz": 1,
+   "overlapWithCourse": 0,
+   "taskClash": 0,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "afternoon",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 60,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 30,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-22",
+   "weekday": 4,
+   "weekNo": 7,
+   "courseBlocks": 4,
+   "courseMinutes": 375,
+   "availabilityWindows": 2,
+   "freeBeforePlan": 115,
+   "freeAfterPlan": 5,
+   "plannedMinutes": 120,
+   "plannedPlus20": 144,
+   "taskCount": 3,
+   "longestTask": 90,
+   "subjectSwitches": 2,
+   "tasksWithoutQuiz": 2,
+   "tasksWithQuiz": 1,
+   "overlapWithCourse": 0,
+   "taskClash": 0,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "afternoon",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 15,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "cpp",
+     "kind": "理解",
+     "minutes": 15,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-23",
+   "weekday": 5,
+   "weekNo": 7,
+   "courseBlocks": 4,
+   "courseMinutes": 375,
+   "availabilityWindows": 2,
+   "freeBeforePlan": 85,
+   "freeAfterPlan": 0,
+   "plannedMinutes": 140,
+   "plannedPlus20": 168,
+   "taskCount": 3,
+   "longestTask": 90,
+   "subjectSwitches": 2,
+   "tasksWithoutQuiz": 2,
+   "tasksWithQuiz": 1,
+   "overlapWithCourse": 0,
+   "taskClash": 0,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "afternoon",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cpp",
+     "kind": "理解",
+     "minutes": 35,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 15,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-24",
+   "weekday": 6,
+   "weekNo": 7,
+   "courseBlocks": 0,
+   "courseMinutes": 0,
+   "availabilityWindows": 3,
+   "freeBeforePlan": 480,
+   "freeAfterPlan": 285,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "taskCount": 3,
+   "longestTask": 90,
+   "subjectSwitches": 2,
+   "tasksWithoutQuiz": 2,
+   "tasksWithQuiz": 1,
+   "overlapWithCourse": 0,
+   "taskClash": 0,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "morning",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 45,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 45,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-25",
+   "weekday": 7,
+   "weekNo": 7,
+   "courseBlocks": 0,
+   "courseMinutes": 0,
+   "availabilityWindows": 3,
+   "freeBeforePlan": 480,
+   "freeAfterPlan": 285,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "taskCount": 3,
+   "longestTask": 90,
+   "subjectSwitches": 2,
+   "tasksWithoutQuiz": 2,
+   "tasksWithQuiz": 1,
+   "overlapWithCourse": 0,
+   "taskClash": 0,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "morning",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 60,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 30,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  }
+ ]
+}
