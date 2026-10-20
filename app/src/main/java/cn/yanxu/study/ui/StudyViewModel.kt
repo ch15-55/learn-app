@@ -164,6 +164,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     /** D05：打开作答即登记小测会话身份，与是否已选答案无关；辅助证据不再只依赖可能未落盘的草稿。 */
     fun registerQuizSession(taskId:String){viewModelScope.launch{runCatching{withContext(Dispatchers.IO){repo.openQuizSession(taskId)}}}}
     fun reconcileSchedule() {
+        today.value=LocalDate.now().toString()
         val snapshot=state.value ?: return
         if(!snapshot.profile.onboarded)return
         viewModelScope.launch {

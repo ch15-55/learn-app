@@ -23,6 +23,13 @@ suspend fun Repository.refreshLiveSchedule(now: LocalDateTime = LocalDateTime.no
     removed.forEach { dao.deleteAssignment(it) }
     dao.putAssignments(slots)
     if (pendingChanged) putRecord(LiveSchedule.UNPLACED, result.unplaced)
+    val day = now.toLocalDate().toString()
+    val carried = moved.filter { oldTasks[it.id]?.date == day && it.date > day }.map { it.id } +
+        result.unplaced.filter { oldTasks[it]?.date == day }
+    if (carried.isNotEmpty()) {
+        val prior = before.record<List<String>>("live-schedule-moved:$day").orEmpty()
+        putRecord("live-schedule-moved:$day", (prior + carried).distinct())
+    }
     confirmDay(now.toLocalDate())
     true
 }

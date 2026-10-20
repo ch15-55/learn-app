@@ -12,10 +12,12 @@ data class StudyProgram(val enabled:Boolean=true,val startDate:String,val initia
         val history=s.tasks.filter{it.date>=startDate && it.date<minOf(date,asOf).toString()}.groupBy{it.date}
         val earned=history.count{(day,all)->
             val confirmed=s.record<ConfirmedDay>("confirmed-day:$day")?.taskIds
-            val ids=if(confirmed==null)all.map{it.id} else confirmed.filter{id->
+            val current=if(confirmed==null)all.map{it.id} else confirmed.filter{id->
                 val task=s.tasks.find{it.id==id}
                 task==null || task.date==day
             }
+            // Moving unfinished work out of a day must not earn a higher workload as if it was completed.
+            val ids=(current+s.record<List<String>>("live-schedule-moved:$day").orEmpty()).distinct()
             val tasks=all.filter{it.id in ids}
             val quiz=s.attempts.filter{it.date==day && it.taskId in ids && it.mode in setOf("知识点小测","应用小测")}.groupBy{it.taskId}.values.map{attempts->attempts.minByOrNull{a->runCatching{Gson().fromJson(a.comment.removePrefix(QuizResult.PREFIX),QuizResult::class.java).submittedAt}.getOrDefault(Long.MAX_VALUE)}!!}
             ids.isNotEmpty() && tasks.count{it.finished()}.toDouble()/ids.size>=.8 && (quiz.isEmpty() || quiz.map{it.accuracy}.average()>=60)

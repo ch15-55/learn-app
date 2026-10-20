@@ -161,4 +161,16 @@ class LiveScheduleTest {
         assertEquals(draft, after.versions.first { it.id == draft.id })
         assertEquals(binding, after.versions.first { it.id == binding.id })
     }
+
+    @Test fun carryingUnfinishedWorkCannotEarnTheNextDaysWorkloadIncrease() {
+        val tomorrow = now.toLocalDate().plusDays(1)
+        val done = task("done", status = "已完成")
+        val moved = task("moved", date = tomorrow.toString())
+        val s = snapshot(listOf(done, moved), emptyList()).copy(versions = listOf(
+            StudyPlanVersion("confirmed-day:$today", 0, 6, Gson().toJson(ConfirmedDay(today, listOf("done", "moved"))))))
+        val program = StudyProgram(startDate = today)
+        assertEquals(27, program.minutes(s, tomorrow, tomorrow))
+        val honest = s.copy(versions = s.versions + StudyPlanVersion("live-schedule-moved:$today", 0, 6, "[\"moved\"]"))
+        assertEquals(25, program.minutes(honest, tomorrow, tomorrow))
+    }
 }

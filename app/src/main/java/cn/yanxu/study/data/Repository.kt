@@ -160,6 +160,8 @@ class Repository(val context: Context, val db: StudyDatabase) {
             refreshLiveSchedule(now)
             return@withTransaction
         }
+        // Resolve missed slots without replacing their tasks before considering legacy-plan repair.
+        refreshLiveSchedule(now)
         val before=snapshot()
         val today=now.toLocalDate()
         val minute=if(from==today)((now.hour*60+now.minute+4)/5*5).coerceAtMost(1440) else 0
@@ -170,7 +172,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
             tasks.any{untouched(it)} && tasks.sumOf{it.minutes}>program.minutes(before,LocalDate.parse(date),today)
         }
         val needsRepair=overBudget || generatedTasks.any{t->untouched(t) && (!t.id.startsWith("r${Planner.RULE_VERSION}:") ||
-            (t.date==today.toString() && (before.assignments.any{it.taskId==t.id && it.startMinute<minute} ||
+            (t.date==today.toString() && (before.assignments.any{it.taskId==t.id && it.startMinute<now.hour*60+now.minute} ||
                 before.nodes.find{it.id==t.nodeId}?.let{!Planner.prerequisitesMet(it,before.mastery)}==true)))}
         val horizon=if(recalculate || needsRepair)maxOf(days,generatedTasks.maxOfOrNull{ChronoUnit.DAYS.between(from,LocalDate.parse(it.date)).toInt()+1} ?: days).coerceAtMost(84) else days
         if (recalculate || needsRepair) {

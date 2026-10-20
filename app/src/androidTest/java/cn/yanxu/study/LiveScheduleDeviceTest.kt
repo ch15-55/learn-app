@@ -72,8 +72,18 @@ class LiveScheduleDeviceTest {
         val after = repo.snapshot()
         assertEquals("2026-10-21", after.tasks.first { it.id == a.id }.date)
         assertEquals("2026-10-22", after.tasks.first { it.id == b.id }.date)
+        assertEquals(listOf(a.id), after.record<List<String>>("live-schedule-moved:$day"))
         assertEquals(2, after.tasks.size)
         assertEquals(2, after.assignments.size)
+    }
+
+    @Test fun legacyDailyRefreshAlsoPreservesTheExistingTaskInsteadOfGeneratingAReplacement() = runBlocking(Dispatchers.IO) {
+        val t = seed("r6:$day:cpp-067:基础")
+        repo.putRecord("task-identity:${t.id}", TaskIdentity("generated"))
+        repo.plan(now.toLocalDate(), days = 1, now = now.plusMinutes(1))
+        val after = repo.snapshot()
+        assertEquals(t, after.tasks.first { it.id == t.id })
+        assertEquals(1141, after.assignments.first { it.taskId == t.id }.startMinute)
     }
 
     @Test fun noCapacityKeepsOriginalRecordsInternallyAndCanRecoverWithoutNewTaskIds() = runBlocking(Dispatchers.IO) {
