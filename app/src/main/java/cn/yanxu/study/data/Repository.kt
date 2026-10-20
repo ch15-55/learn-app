@@ -27,6 +27,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
     val localStudyLibrary:LocalStudyLibrary by lazy { context.assets.open("local_study_materials.json").bufferedReader().use{gson.fromJson(it,LocalStudyLibrary::class.java)} }
 
     suspend fun initialize(includePersonalSchedule: Boolean = true) = db.withTransaction {
+        migrateOversizedChatSessions()
         if (dao.subjects().isEmpty()) {
             dao.putSubjects(listOf(Subject("math", "数学一",135),Subject("cs","408",130),Subject("cpp","C++",0),Subject("english","英语一",75),Subject("politics","政治",70)))
             dao.putNodes(curriculum.getAsJsonArray("nodes").map { gson.fromJson(it,SyllabusNode::class.java) })
@@ -104,6 +105,39 @@ class Repository(val context: Context, val db: StudyDatabase) {
 
     suspend fun snapshot(): StudySnapshot = db.withTransaction {
         StudySnapshot(dao.profiles(),dao.goals(),dao.subjects(),dao.nodes(),dao.tasks(),dao.assignments(),dao.sessions(),dao.images(),dao.attempts(),dao.wrong(),dao.reviews(),dao.mastery(),dao.courses(),dao.availability(),dao.reflections(),dao.exams(),dao.versions())
+    }
+
+    /**
+     * 旧版本把整段会话写进一个版本行；行过大时连全库快照都读不出来。
+     * 这里先用 SQL 分片流式读出内容，拆成每条消息一行：不清库、不卸载、不丢历史，重复执行幂等。
+     */
+    private suspend fun migrateOversizedChatSessions() {
+        val oversized = dao.versionSizes("chat-session:%").filter { it.len > ChatLimits.LEGACY_ROW_CHARS }
+        for (row in oversized) {
+            val text = readVersionText(row.id) ?: continue
+            val session = runCatching { Gson().fromJson(text, ChatSession::class.java) }.getOrNull() ?: continue
+            if (session.messages.isEmpty())continue
+            val now = System.currentTimeMillis()
+            dao.putVersions(listOf(StudyPlanVersion("chat-session:${session.id}", now, Planner.RULE_VERSION, gson.toJson(session.copy(messages = emptyList(), updatedAt = now)))))
+            session.messages.forEachIndexed { index, message ->
+                dao.putVersions(listOf(StudyPlanVersion("chat-msg:${session.id}:${message.id}", now, Planner.RULE_VERSION, gson.toJson(ChatMessageRow(index, message)))))
+            }
+        }
+    }
+
+    /** 分片读出整行文本：每片都远小于 CursorWindow，超大行也能完整恢复。 */
+    private suspend fun readVersionText(id: String): String? {
+        val builder = StringBuilder()
+        val chunk = 128 * 1024
+        var start = 1
+        while (true) {
+            val slice = dao.versionSlice(id, start, chunk) ?: break
+            if (slice.isEmpty())break
+            builder.append(slice)
+            if (slice.length < chunk)break
+            start += slice.length
+        }
+        return builder.toString().ifEmpty { null }
     }
 
     suspend fun plan(from: LocalDate, days: Int = 7, recalculate: Boolean = false, now: LocalDateTime = LocalDateTime.now()) = db.withTransaction {

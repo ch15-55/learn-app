@@ -58,8 +58,9 @@ class TaskQuizDeviceTest {
             }
             try {
                 // 提交后直接进入可核对答案的复盘页；这是实际结果入口。
+                // 同步修正（2.0.5）：按当前卷第5题的真实答案核对，不再硬编码“正确答案：A”。
                 rule.waitUntil(30000){rule.onAllNodesWithText("用于本次自评").fetchSemanticsNodes().isNotEmpty()}
-                rule.onNodeWithText("正确答案：A").assertExists()
+                rule.onNodeWithText("正确答案："+questions[4].answers.joinToString("、"){('A'+it).toString()}).assertExists()
             } catch(e:Throwable) {
                 val roots=rule.onAllNodes(androidx.compose.ui.test.isRoot()).fetchSemanticsNodes()
                 val dump=(0 until roots.size).joinToString("\n---\n"){i->rule.onAllNodes(androidx.compose.ui.test.isRoot())[i].printToString(Int.MAX_VALUE)}
@@ -77,7 +78,8 @@ class TaskQuizDeviceTest {
             rule.onNodeWithText("基础题正确率 100%").assertExists()
             val snapshot=runBlocking(Dispatchers.IO){app.repository.snapshot()}
             assertEquals(100,snapshot.attempts.single{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")}.accuracy)
-            assertEquals("未开始",snapshot.tasks.first{it.id==task.id}.status)
+            // 同步修正（2.0.5）：F09 统一入口后进入任务页即自动计时，状态为“学习中”而非“未开始”。
+            assertEquals("学习中",snapshot.tasks.first{it.id==task.id}.status)
         }
     }
 }

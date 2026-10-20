@@ -88,7 +88,14 @@ object ChatLimits {
     const val MAX_CONTEXT_CHARS = 8_000
     const val MAX_HISTORY_MESSAGES = 16
     const val MAX_SEND_IMAGES = 2
+    /** 单个版本行写入前的序列化字节上限，留出 CursorWindow 余量；超限在写入前拒绝。 */
+    const val MAX_RECORD_BYTES = 512 * 1024
+    /** 旧格式整段会话行超过该字符数即视为过大，启动时拆分迁移。 */
+    const val LEGACY_ROW_CHARS = 300_000
 }
+
+/** 每条消息单独一行持久化；seq 固定读取顺序，避免整段会话挤进一个 SQLite 行导致全库快照不可读。 */
+data class ChatMessageRow(val seq: Int, val message: ChatMessage)
 
 /** 设置页的三层状态：密钥已保存、认证可用（/models）、生成调用已验证（真实对话成功）。 */
 data class AiConnectionRecord(
@@ -122,41 +129,69 @@ object ChatPrompts {
 5. 如果用户要求排课表、改计划或自动完成操作，说明必须在 App 里预览、校正并确认，不能由聊天直接执行。"""
 }
 
+/** 会话行只存草稿、附件、上下文等元数据；消息按行重组。旧格式（消息内嵌）在迁移前仍按原样读出。 */
 fun StudySnapshot.chatSessions(): List<ChatSession> =
     versions.filter { it.id.startsWith("chat-session:") }
-        .mapNotNull { record<ChatSession>(it.id) }
+        .mapNotNull { chatSession(it.id.removePrefix("chat-session:")) }
         .sortedByDescending { it.updatedAt }
 
-fun StudySnapshot.chatSession(id: String): ChatSession? = record("chat-session:$id")
+fun StudySnapshot.chatSession(id: String): ChatSession? {
+    val meta = record<ChatSession>("chat-session:$id") ?: return null
+    if (meta.messages.isNotEmpty())return meta
+    val rows = versions.filter { it.id.startsWith("chat-msg:$id:") }
+        .mapNotNull { record<ChatMessageRow>(it.id) }
+        .sortedBy { it.seq }
+    return meta.copy(messages = rows.map { it.message })
+}
 
 fun StudySnapshot.chatAttachmentNames(): List<String> =
     chatSessions().flatMap { session ->
         session.messages.flatMap { it.attachments } + session.draftAttachments
     }.map { it.fileName }.distinct()
 
+/** 聊天记录写入用定向查询判断是否变化，避免每次落盘都全表加载。 */
+private suspend fun Repository.putChatRow(id: String, value: Any) {
+    val text = gson.toJson(value)
+    if (dao.versionText(id) != text)dao.putVersions(listOf(StudyPlanVersion(id, System.currentTimeMillis(), cn.yanxu.study.engine.Planner.RULE_VERSION, text)))
+}
+
 suspend fun Repository.newChatSession(context: ChatContext? = null): ChatSession = db.withTransaction {
     val existing = snapshot().chatSessions()
     require(existing.size < ChatLimits.MAX_SESSIONS) { "历史会话已达 ${ChatLimits.MAX_SESSIONS} 个上限，请先删除不用的会话" }
     val now = System.currentTimeMillis()
     val session = ChatSession(UUID.randomUUID().toString(), "新对话", now, now, context = context)
-    putRecord("chat-session:${session.id}", session)
+    putChatRow("chat-session:${session.id}", session)
     session
 }
 
+/**
+ * 分消息持久化：会话行与每条消息各占一行，单行字节有写入前校验。
+ * 真正超过本机存储能力的输入在这里被拒绝，原数据、草稿和附件保持原样，不先写坏再提示失败。
+ */
 suspend fun Repository.saveChatSession(session: ChatSession) = db.withTransaction {
     require(session.messages.size <= ChatLimits.MAX_MESSAGES) { "会话已达消息上限，请新建对话；历史记录仍保留" }
     require(session.draft.length <= ChatLimits.MAX_DRAFT_CHARS) { "草稿过长，请分段保存；原稿仍保留" }
     require(session.draftAttachments.size <= ChatLimits.MAX_ATTACHMENTS) { "附件数量超过上限" }
-    val clean = session.copy(
-        updatedAt = System.currentTimeMillis()
-    )
-    putRecord("chat-session:${clean.id}", clean)
+    val meta = session.copy(messages = emptyList(), draftAttachments = session.draftAttachments)
+    require(gson.toJson(meta).toByteArray(Charsets.UTF_8).size <= ChatLimits.MAX_RECORD_BYTES) { "会话草稿或上下文超出本机存储上限，这次修改没有保存；原记录仍在" }
+    val kept = mutableSetOf<String>()
+    session.messages.forEach { message ->
+        require(gson.toJson(message).toByteArray(Charsets.UTF_8).size <= ChatLimits.MAX_RECORD_BYTES) { "单条消息超出本机存储上限，这次修改没有保存；原记录仍在" }
+    }
+    putChatRow("chat-session:${session.id}", meta)
+    session.messages.forEachIndexed { index, message ->
+        val rowId = "chat-msg:${session.id}:${message.id}"
+        kept += rowId
+        putChatRow(rowId, ChatMessageRow(index, message))
+    }
+    dao.chatMessageIds(session.id).filter { it !in kept }.forEach { dao.deleteVersion(it) }
     Unit
 }
 
 suspend fun Repository.deleteChatSession(id: String) = db.withTransaction {
     val session = snapshot().chatSession(id)
     dao.deleteVersion("chat-session:$id")
+    dao.deleteChatMessages(id)
     val referenced = snapshot().chatAttachmentNames().toSet()
     session?.let { old ->
         (old.messages.flatMap { it.attachments } + old.draftAttachments)

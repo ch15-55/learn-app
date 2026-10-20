@@ -412,7 +412,7 @@ class BackupManager(private val repo: Repository) {
                 images=emptyList(),
                 profiles=listOf(s.profile.copy(name="")),
                 // 进度 JSON 不是完整备份；不把对话正文/附件元数据混进去，避免被误当作可恢复备份。
-                versions=s.versions.filterNot{it.id.startsWith("chat-session:")}.map{it.copy(undoJson="")}
+                versions=s.versions.filterNot{it.id.startsWith("chat-session:") || it.id.startsWith("chat-msg:")}.map{it.copy(undoJson="")}
             )))
             add("planTemplate",JsonObject().apply { addProperty("format","yanxu-plan"); addProperty("version",2); add("tasks",cn.yanxu.study.engine.FoundationHorizon.exportPlanTasks(s)) })
         }

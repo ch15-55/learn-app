@@ -26,6 +26,11 @@ class Deep204MaterialRouteTest {
         assertEquals("yanxu-independent203-review", InstrumentationRegistry.getArguments().getString("ownedAvd"))
         Assume.assumeTrue(Build.HARDWARE in listOf("ranchu","goldfish"))
         app=ApplicationProvider.getApplicationContext<YanXuApp>()
+        // 夹具修正（2026-10-20）：前一轮 instrumentation 可能遗留计时会话；首页标题会变成
+        // “正在计时的就是这一件”，等待“现在只做这一件”就会超时。与 Deep204UiTest 相同地先停服务并清偏好。
+        app.stopService(android.content.Intent(app,cn.yanxu.study.ui.StudyTimerService::class.java))
+        Thread.sleep(250);cn.yanxu.study.ui.StudyTimerService.task.value=null;cn.yanxu.study.ui.StudyTimerService.seconds.value=0
+        app.getSharedPreferences("study-timer",0).edit().clear().commit()
         // 全新安装会弹系统通知授权，挡住 Compose 断言；测试环境先直接授权。
         InstrumentationRegistry.getInstrumentation().uiAutomation
             .executeShellCommand("pm grant ${app.packageName} android.permission.POST_NOTIFICATIONS").close()
@@ -58,15 +63,20 @@ class Deep204MaterialRouteTest {
         snapshot.assignments.forEach{a->assertTrue(snapshot.courses.none{c->cn.yanxu.study.engine.Planner.courseApplies(c,LocalDate.parse(a.date),courseStart) && a.startMinute<c.endMinute+15 && a.endMinute>c.startMinute-15})}
         capture("repair-home")
         rule.onNodeWithText("开始专注").performClick()
-        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("打开你提供的讲解与例题"))
-        rule.waitForIdle();Thread.sleep(700)
+        val scrollable=rule.onNode(hasScrollToIndexAction())
+        scrollable.performScrollToNode(hasText("打开你提供的讲解与例题"))
+        rule.waitForIdle()
         capture("deep204-material-before-click")
         File(app.getExternalFilesDir(null),"deep204-material-before-click.txt").writeText(rule.onAllNodes(isRoot()).fetchSemanticsNodes().indices.joinToString("\n"){rule.onAllNodes(isRoot())[it].printToString(Int.MAX_VALUE)})
-        rule.onNodeWithText("打开你提供的讲解与例题").performClick()
-        Thread.sleep(500)
-        capture("deep204-material-after-click")
-        File(app.getExternalFilesDir(null),"deep204-material-after-click.txt").writeText(rule.onAllNodes(isRoot()).fetchSemanticsNodes().indices.joinToString("\n"){rule.onAllNodes(isRoot())[it].printToString(Int.MAX_VALUE)})
-        rule.waitUntil(10000){rule.onAllNodesWithContentDescription("关闭资料").fetchSemanticsNodes().isNotEmpty()}
+        // 同步修正（2026-10-20）：计时进行时快照每几秒刷新一次，语义坐标可能滞后于实际视口，
+        // 边缘节点的点击会落空。循环“小步上滚＋真实触摸点击”，直到资料对话框真正出现；业务断言全部保留。
+        rule.waitUntil(20000){
+            if(rule.onAllNodesWithContentDescription("关闭资料").fetchSemanticsNodes().isEmpty()){
+                runCatching{scrollable.performTouchInput{swipeUp(durationMillis=200,startY=centerY,endY=centerY-120)}}
+                runCatching{rule.onNodeWithText("打开你提供的讲解与例题").performTouchInput{click(center)}}
+            }
+            rule.onAllNodesWithContentDescription("关闭资料").fetchSemanticsNodes().isNotEmpty()
+        }
         capture("deep204-network-before-scroll")
         File(app.getExternalFilesDir(null),"deep204-network-before-scroll.txt").writeText(rule.onAllNodes(isRoot()).fetchSemanticsNodes().indices.joinToString("\n"){rule.onAllNodes(isRoot())[it].printToString(Int.MAX_VALUE)})
         rule.onAllNodes(hasScrollToIndexAction() and hasAnyAncestor(isDialog())).onLast().performScrollToNode(hasText("今天先读这一小段"))

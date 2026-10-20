@@ -89,11 +89,11 @@ import androidx.activity.result.contract.ActivityResultContracts
             val running=timerTask==next.id
             val drafted=s.record<QuizDraft>("quiz-draft:${next.id}")?.selections?.any{it!=0}==true || s.versions.any{it.id=="task-note-draft:${next.id}"}
             val label=if(running)"暂停计时" else if(drafted)"继续刚才" else "开始专注"
-            FocusHero(next,s,compact=compact,timing=running,primary=label,onStart={
+            FocusHero(next,s,compact=compact,timing=running,primary=label,            onStart={
                 when {
                     running -> vm.pauseTimer()
                     drafted -> open(next.id)
-                    else -> {vm.startTimer(next);open(next.id)}
+                    else -> {vm.enterTaskForStudy(next);open(next.id)}
                 }
             },onOpen={open(next.id)},onQuiz=if(next.nodeId.startsWith("custom-"))null else openQuiz?.let{action->{action(next.id)}})
         }}

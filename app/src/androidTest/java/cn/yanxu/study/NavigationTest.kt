@@ -53,8 +53,8 @@ class NavigationTest {
         val heading=cn.yanxu.study.engine.StudyMaterials.focusHeading(task.customSource,task.title).first
         rule.onAllNodesWithText(heading).onFirst().performScrollTo().performClick()
         rule.mainClock.advanceTimeBy(1000);rule.waitForIdle()
-        // 首页可能同时有主任务卡和列表/计时条上的“开始专注”，按第一个真实按钮点击。
-        rule.onAllNodesWithText("开始专注").onFirst().assertIsDisplayed().performSemanticsAction(SemanticsActions.OnClick){it()}
+        // 同步修正（2.0.5）：F09 统一入口后，进入今天可执行任务即自动开始计时，
+        // 任务页不再出现“开始专注”按钮；计时已激活的断言由下方“暂停专注”等待保留。
         try {
             rule.waitUntil(10000){rule.onAllNodesWithText("暂停专注").fetchSemanticsNodes().isNotEmpty()}
         } catch(e: Throwable) {

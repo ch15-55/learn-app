@@ -142,6 +142,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }}}
     fun refresh()=act { }
+    /** D05：打开作答即登记小测会话身份，与是否已选答案无关；辅助证据不再只依赖可能未落盘的草稿。 */
+    fun registerQuizSession(taskId:String){viewModelScope.launch{runCatching{withContext(Dispatchers.IO){repo.openQuizSession(taskId)}}}}
     fun reconcileSchedule() {
         val snapshot=state.value ?: return
         if(snapshot.profile.onboarded && timerTask.value==null)act {
@@ -188,10 +190,33 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         androidx.core.content.ContextCompat.startForegroundService(getApplication(),android.content.Intent(getApplication(),StudyTimerService::class.java).putExtra("task",task.id))
         TodayWidgetProvider.refresh(getApplication())
     }
+
+    /**
+     * F09 统一学习入口：任务标题、继续、开始专注、桌面卡片等进入今天可执行任务时，
+     * 都自动开始或接续计时；已授权无障碍时按约定联动一小时手机管控，未授权保持真实状态，
+     * 由任务页状态条提供真实提示与系统设置入口。历史、未来、已完成或已延期任务不计时、不管控。
+     */
+    fun enterTaskForStudy(task:LearningTask) {
+        if(LocalDate.parse(task.date)>LocalDate.now() || task.finished() || task.status=="已延期")return
+        val resuming=timerTask.value==task.id
+        startTimer(task)
+        linkStudyGuard(resuming)
+    }
+
+    private fun linkStudyGuard(resuming:Boolean) {
+        val guard=(getApplication() as YanXuApp).phoneGuard
+        if(!guard.enabled() || guard.remaining()>0)return
+        if(guard.start(messaging=true,fromStudy=true) && !resuming)message.value="已开始这一小时的专注；管控与计时同时生效"
+    }
+
     fun pauseTimer(){
         val previous=timerTask.value
         val name=state.value?.tasks?.find{it.id==previous}?.title
-        if(name!=null)message.value="已暂停「$name」的计时"
+        val guard=(getApplication() as YanXuApp).phoneGuard
+        // 学习计时暂停时结束联动管控，不留无人管理的一小时；手动从管控页开启的不受影响。
+        val stoppedLinkedGuard=guard.remaining()>0 && guard.linkedToStudy()
+        if(stoppedLinkedGuard)guard.stop()
+        if(name!=null)message.value="已暂停「$name」的计时"+if(stoppedLinkedGuard)"，联动管控也已结束" else ""
         getApplication<Application>().startService(android.content.Intent(getApplication(),StudyTimerService::class.java).setAction("stop"))
         TodayWidgetProvider.refresh(getApplication())
     }
@@ -410,7 +435,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 try {
                     val task=withContext(Dispatchers.IO){repo.createPaperExamTask(subject,source,year,minutes,groups)}
                     state.value=withContext(Dispatchers.IO){repo.snapshot()}
-                    startTimer(task)
+                    enterTaskForStudy(task)
                     onTaskId(task.id)
                 } catch(e: Exception) {
                     if(e is CancellationException)throw e
@@ -751,6 +776,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private val chatJobs=mutableMapOf<String,Job>()
     private val chatDraftJobs=mutableMapOf<String,Job>()
     private val aiCredentialMutex=Mutex()
+    /** D02：所有会话落盘串行化；回复完成只合并它自己的那条消息，不再整份旧会话盖掉较新的草稿。 */
+    private val chatMutex=Mutex()
 
     fun hasAiKey()=aiKeys.hasKey()
     fun isCurrentAiCredential(id:String)=id.isNotBlank() && id==aiKeys.credentialId() && hasAiKey()
@@ -847,7 +874,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
             repaired.filterIndexed{i,s->s!=list[i]}.forEach{s->
-                runCatching{withContext(Dispatchers.IO){repo.saveChatSession(s)}}
+                runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(s)}}}
             }
             chatSessions.value=repaired.sortedByDescending{it.updatedAt}
         }
@@ -870,7 +897,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         chatJobs.remove(sessionId)?.cancel()
         chatDraftJobs.remove(sessionId)?.cancel()
         viewModelScope.launch{
-            runCatching{withContext(Dispatchers.IO){repo.deleteChatSession(sessionId)}}
+            runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.deleteChatSession(sessionId)}}}
             chatSessions.value=chatSessions.value.filterNot{it.id==sessionId}
         }
     }
@@ -880,7 +907,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         val current=chatSessions.value.find{it.id==sessionId} ?: return
         val updated=current.copy(context=null)
         updateLocalChat(updated)
-        viewModelScope.launch{runCatching{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}}
+        viewModelScope.launch{runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}}}
     }
 
     fun saveChatDraft(sessionId:String,text:String){
@@ -892,7 +919,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         chatDraftJobs[sessionId]=viewModelScope.launch{
             delay(400)
             val latest=chatSessions.value.find{it.id==sessionId} ?: return@launch
-            runCatching{withContext(Dispatchers.IO){repo.saveChatSession(latest)}}
+            runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(latest)}}}
         }
     }
 
@@ -905,7 +932,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 val latest=chatSessions.value.find{it.id==sessionId} ?: return@launch
                 if(latest.draftAttachments.size>=ChatLimits.MAX_ATTACHMENTS){onError("一条消息最多 ${ChatLimits.MAX_ATTACHMENTS} 张图");return@launch}
                 val updated=latest.copy(draftAttachments=latest.draftAttachments+attachment)
-                withContext(Dispatchers.IO){repo.saveChatSession(updated)}
+                chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}
                 updateLocalChat(updated)
             }catch(e:Exception){
                 if(e is CancellationException)throw e
@@ -920,12 +947,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         val updated=current.copy(draftAttachments=current.draftAttachments.filterNot{it.id==attachmentId})
         updateLocalChat(updated)
         viewModelScope.launch{
-            withContext(Dispatchers.IO){
-                repo.saveChatSession(updated)
-                attachment?.let{a->
-                    val stillUsed=repo.snapshot().chatAttachmentNames().contains(a.fileName)
-                    if(!stillUsed)runCatching{java.io.File(java.io.File(repo.context.filesDir,"chat-files"),a.fileName).delete()}
-                }
+            chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}
+            attachment?.let{a->
+                val stillUsed=repo.snapshot().chatAttachmentNames().contains(a.fileName)
+                if(!stillUsed)runCatching{java.io.File(java.io.File(repo.context.filesDir,"chat-files"),a.fileName).delete()}
             }
         }
     }
@@ -954,7 +979,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 messages=session.messages+user+assistant,
                 draft="",draftAttachments=emptyList(),lastError=""
             )
-            try{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}catch(e:Exception){
+            try{chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}}catch(e:Exception){
                 if(e is CancellationException)throw e
                 chatBusy.value=chatBusy.value-sessionId
                 onError(inputError(e));return@launch
@@ -978,7 +1003,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         )
         chatBusy.value=chatBusy.value+sessionId
         viewModelScope.launch{
-            try{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}catch(e:Exception){
+            try{chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}}catch(e:Exception){
                 if(e is CancellationException)throw e
                 chatBusy.value=chatBusy.value-sessionId
                 onError(inputError(e));return@launch
@@ -997,7 +1022,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(status=ChatMessage.CANCELLED,errorKind=AiErrors.CANCELLED,error=AiErrors.message(AiErrors.CANCELLED))
                 else it
             },lastError=AiErrors.message(AiErrors.CANCELLED))
-            runCatching{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}
+            runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}}
             updateLocalChat(updated)
         }
     }
@@ -1045,53 +1070,71 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private suspend fun applyChatResult(sessionId:String,assistantId:String,result:AiChatResult,contextTrimmed:Boolean,credentialId:String=""){
-        val latest=withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)} ?: return
-        val message=latest.messages.find{it.id==assistantId} ?: return
-        if(message.status!=ChatMessage.RUNNING)return
-        val now=System.currentTimeMillis()
-        val updatedMessage=when(result){
-            is AiChatResult.Success -> message.copy(
-                text=result.text,
-                status=if(result.truncated)ChatMessage.TRUNCATED else ChatMessage.DONE,
-                model=result.model,usageIn=result.inputTokens,usageOut=result.outputTokens,
-                errorKind=if(result.truncated)AiErrors.TRUNCATED else "",
-                error=if(result.truncated)AiErrors.message(AiErrors.TRUNCATED) else ""
-            )
-            is AiChatResult.Failure -> message.copy(
-                text=result.partial,
-                status=if(result.kind==AiErrors.CANCELLED)ChatMessage.CANCELLED else ChatMessage.FAILED,
-                errorKind=result.kind,
-                error=result.message+(if(result.maybeCharged)" 服务端可能已执行并计费。" else "")+
-                    (if(contextTrimmed)" 已按长度上限保留最近的关键前文。" else "")
-            )
-        }
-        val updated=latest.copy(
-            messages=latest.messages.map{if(it.id==assistantId)updatedMessage else it},
-            lastError=updatedMessage.error
-        )
-        withContext(Dispatchers.IO){
-            repo.saveChatSession(updated)
-            if(result is AiChatResult.Success)repo.recordActiveQuizAssistance("AI 对话")
-        }
-        if(result is AiChatResult.Success)aiCredentialMutex.withLock{
-            if(isCurrentAiCredential(credentialId))withContext(Dispatchers.IO){
-                repo.putRecord("ai-last-generation",AiGenerationRecord(
-                    ok=true,model=result.model,kind=if(result.truncated)AiErrors.TRUNCATED else "",credentialId=credentialId
-                ))
+        chatMutex.withLock{
+            val latest=withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)} ?: return@withLock
+            val message=latest.messages.find{it.id==assistantId} ?: return@withLock
+            if(message.status!=ChatMessage.RUNNING)return@withLock
+            val now=System.currentTimeMillis()
+            val updatedMessage=when(result){
+                is AiChatResult.Success -> message.copy(
+                    text=result.text,
+                    status=if(result.truncated)ChatMessage.TRUNCATED else ChatMessage.DONE,
+                    model=result.model,usageIn=result.inputTokens,usageOut=result.outputTokens,
+                    errorKind=if(result.truncated)AiErrors.TRUNCATED else "",
+                    error=if(result.truncated)AiErrors.message(AiErrors.TRUNCATED) else ""
+                )
+                is AiChatResult.Failure -> message.copy(
+                    text=result.partial,
+                    status=if(result.kind==AiErrors.CANCELLED)ChatMessage.CANCELLED else ChatMessage.FAILED,
+                    errorKind=result.kind,
+                    error=result.message+(if(result.maybeCharged)" 服务端可能已执行并计费。" else "")+
+                        (if(contextTrimmed)" 已按长度上限保留最近的关键前文。" else "")
+                )
             }
+            // D02：草稿、附件与上下文以内存里较新的用户编辑为准；这次回复只落自己的那条消息，
+            // 不把读取落盘间隙里的旧会话状态整份写回。
+            val memory=chatSessions.value.find{it.id==sessionId}
+            val merged=latest.copy(
+                draft=memory?.draft ?: latest.draft,
+                draftAttachments=memory?.draftAttachments ?: latest.draftAttachments,
+                context=memory?.context ?: latest.context
+            )
+            val updated=merged.copy(
+                messages=merged.messages.map{if(it.id==assistantId)updatedMessage else it},
+                lastError=updatedMessage.error
+            )
+            withContext(Dispatchers.IO){
+                repo.saveChatSession(updated)
+                if(result is AiChatResult.Success)repo.recordActiveQuizAssistance("AI 对话")
+            }
+            if(result is AiChatResult.Success)aiCredentialMutex.withLock{
+                if(isCurrentAiCredential(credentialId))withContext(Dispatchers.IO){
+                    repo.putRecord("ai-last-generation",AiGenerationRecord(
+                        ok=true,model=result.model,kind=if(result.truncated)AiErrors.TRUNCATED else "",credentialId=credentialId
+                    ))
+                }
+            }
+            updateLocalChat(updated)
         }
-        updateLocalChat(updated)
     }
 
     private suspend fun markChatCancelled(sessionId:String,assistantId:String){
-        val latest=runCatching{withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)}}.getOrNull() ?: return
-        val updated=latest.copy(messages=latest.messages.map{
-            if(it.id==assistantId && it.status==ChatMessage.RUNNING)
-                it.copy(status=ChatMessage.CANCELLED,errorKind=AiErrors.CANCELLED,error=AiErrors.message(AiErrors.CANCELLED))
-            else it
-        })
-        runCatching{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}
-        updateLocalChat(updated)
+        runCatching{chatMutex.withLock{
+            val latest=withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)} ?: return@withLock
+            val memory=chatSessions.value.find{it.id==sessionId}
+            val merged=latest.copy(
+                draft=memory?.draft ?: latest.draft,
+                draftAttachments=memory?.draftAttachments ?: latest.draftAttachments,
+                context=memory?.context ?: latest.context
+            )
+            val updated=merged.copy(messages=merged.messages.map{
+                if(it.id==assistantId && it.status==ChatMessage.RUNNING)
+                    it.copy(status=ChatMessage.CANCELLED,errorKind=AiErrors.CANCELLED,error=AiErrors.message(AiErrors.CANCELLED))
+                else it
+            })
+            withContext(Dispatchers.IO){repo.saveChatSession(updated)}
+            updateLocalChat(updated)
+        }}
     }
 
     private fun updateLocalChat(session:ChatSession){

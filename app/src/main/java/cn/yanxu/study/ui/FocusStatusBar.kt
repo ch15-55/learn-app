@@ -49,12 +49,14 @@ fun FocusStatusBar(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, sec
                     if (enabled) context.startActivity(Intent(context, FocusGuardActivity::class.java))
                     else context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                 }) { Text(status.action) }
-                !status.sameTask -> Button({ vm.startTimer(task) }) { Text(status.action) }
+                !status.sameTask -> TextButton({ vm.enterTaskForStudy(task) }) { Text(status.action) }
                 else -> if (enabled) OutlinedButton({ context.startActivity(Intent(context, FocusGuardActivity::class.java)) }) { Text("查看管控") }
             }
             if (task.finished() || task.status == "已延期") Text("这项任务已结束，不再开始新计时。", style = MaterialTheme.typography.labelSmall)
         }
-        Text("计时事件按单调时钟记录，系统时间变化不会把时长改大；应用进程被杀后已保存到秒级切片，强制停止后无法自动恢复。", style = MaterialTheme.typography.labelSmall)
-        if (!enabled && timerTaskId == task.id) Text("无障碍服务未开启：拦截不会发生，但计时仍是真实的。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+        DetailDisclosure("计时与恢复说明") {
+            Text("计时事件按单调时钟记录，系统时间变化不会把时长改大；应用进程被杀后已保存到秒级切片，强制停止后无法自动恢复。", style = MaterialTheme.typography.labelSmall)
+            if (!enabled && timerTaskId == task.id) Text("无障碍服务未开启：拦截不会发生，但计时仍是真实的。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+        }
     }
 }

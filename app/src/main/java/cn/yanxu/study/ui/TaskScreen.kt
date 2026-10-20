@@ -50,6 +50,9 @@ import kotlinx.coroutines.launch
     var parentView by rememberSaveable(id){mutableStateOf<String?>(null)}
     parentView?.let{parent->TaskScreen(vm,s,parent,onOpenTask=onOpenTask,onAskAi=onAskAi,back={parentView=null});return}
     val task=s.tasks.find{it.id==id} ?: run { Column(Modifier.padding(24.dp)){Text("任务已重排，请返回查看新的安排。");TextButton(back){Text("返回")}};return }
+    // F09：正常任务入口（标题、继续、小测、来源跳转）都落到这里；今天可执行任务进入即开始或接续计时，
+    // 历史/未来/已完成/已延期只查看，不误计时。重复进入同一任务不会清零或重复写时长。
+    LaunchedEffect(task.id){ vm.enterTaskForStudy(task) }
     val node=s.nodes.first{it.id==task.nodeId}
     val guide=TaskGuide.forTask(task,node)
     val images=s.images.filter{it.taskId==id}
@@ -145,7 +148,7 @@ import kotlinx.coroutines.launch
             }
         }}
         item { MistakeReminderCard(s,task,onOpenTask) }
-        if(!task.finished() && !quizActive)item(key="task-motivation") { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().start)}.getOrDefault(Voice.ENCOURAGEMENT)) }
+        if(!task.finished() && !quizActive)item(key="task-motivation") { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().start)}.getOrDefault(Voice.ENCOURAGEMENT),canSwitch=true) }
         item(key="task-quiz:$id") {
             Text("${subjectNames[node.subjectId]} / ${node.chapter}",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
             Text(task.title,style=MaterialTheme.typography.headlineSmall)
@@ -217,7 +220,9 @@ import kotlinx.coroutines.launch
         item { SurfaceCard {
             Text("专注于这一小步",style=MaterialTheme.typography.titleMedium)
             Text(if(timer==id)"%02d:%02d".format(seconds/60,seconds%60) else "已记录 ${stored/60} 分钟",style=MaterialTheme.typography.headlineMedium)
-            Text("看纸书、锁屏或切换资料时继续计时；通知栏可暂停，每5秒保存。",style=MaterialTheme.typography.bodySmall)
+            DetailDisclosure("计时说明") {
+                Text("看纸书、锁屏或切换资料时继续计时；通知栏可暂停，每5秒保存。",style=MaterialTheme.typography.bodySmall)
+            }
             DetailDisclosure("补记或修正学习时间") {
             Field("补记的真实日期 YYYY-MM-DD",manualDay,{manualDay=it})
             Field("这一天的有效分钟",manual,{manual=it})
@@ -232,7 +237,7 @@ import kotlinx.coroutines.launch
             }
         } }
         if(!quizActive)item { DifficultyFeedbackPanel(vm,s,task) }
-        if(task.finished())item { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().finish)}.getOrDefault(Voice.ENCOURAGEMENT)) }
+        if(task.finished())item { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().finish)}.getOrDefault(Voice.ENCOURAGEMENT),canSwitch=true) }
         item { Section("留下一份学习证据","支持多张照片。图片保存在设备内，供后续错题与复习使用。") {
             Field("图片说明 / 代码说明",caption,{caption=it})
             Row { Checkbox(correction,{correction=it});Text("这次提交是订正",Modifier.padding(top=12.dp)) }
@@ -305,7 +310,7 @@ import kotlinx.coroutines.launch
                   if(finishedTask)scope.launch{list.animateScrollToItem(6+images.size)}
                   else if(future)edit=true
                   else if(timer==id)vm.pauseTimer()
-                  else vm.startTimer(task)
+                  else vm.enterTaskForStudy(task)
               },Modifier.weight(1f),enabled=eligible || finishedTask) {
                   Text(if(task.finished())"查看本次记录" else if(task.status=="已延期")"查看顺延记录" else if(future)"调整安排" else if(timer==id)"暂停专注" else "开始专注")
               }

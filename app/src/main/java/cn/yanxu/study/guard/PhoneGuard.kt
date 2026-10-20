@@ -26,12 +26,15 @@ class PhoneGuard(private val context: Context) {
     @Synchronized fun beginExternalPicker() { prefs.edit().putLong("pickerElapsed", SystemClock.elapsedRealtime()).commit() }
     @Synchronized fun endExternalPicker() { prefs.edit().remove("pickerElapsed").commit() }
     fun externalPickerOpen(): Boolean = FocusPolicy.pickerStillOpen(prefs.getLong("pickerElapsed", -1), SystemClock.elapsedRealtime())
-    @Synchronized fun start(messaging:Boolean=true): Boolean {
+    @Synchronized fun start(messaging:Boolean=true, fromStudy:Boolean=false): Boolean {
         if (!enabled()) return false
         if (remaining() > 0) return true
         return prefs.edit().putLong("endWall",System.currentTimeMillis()+FocusPolicy.HOUR)
-            .putLong("endElapsed",SystemClock.elapsedRealtime()+FocusPolicy.HOUR).putInt("boot",boot()).putBoolean("messaging",messaging).commit()
+            .putLong("endElapsed",SystemClock.elapsedRealtime()+FocusPolicy.HOUR).putInt("boot",boot())
+            .putBoolean("messaging",messaging).putBoolean("fromStudy",fromStudy).commit()
     }
+    /** 这次管控是否由学习入口联动开启；学习计时暂停时只结束联动的这一轮，不影响手动开启的。 */
+    fun linkedToStudy()=prefs.getBoolean("fromStudy",false)
     @Synchronized fun stop() { prefs.edit().clear().commit() }
 }
 

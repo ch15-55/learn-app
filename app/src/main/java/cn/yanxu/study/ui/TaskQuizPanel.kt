@@ -37,6 +37,10 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
     var reviewing by rememberSaveable(task.id,saved?.submittedAt){mutableStateOf(saved!=null && (bank.size!=5 || !draft.active))}
     LaunchedEffect(open,reviewing){ onQuizActive(open && !reviewing) }
     DisposableEffect(Unit){ onDispose{ onQuizActive(false) } }
+    // D05：打开作答即建立这次小测的会话身份，与是否已选第一题无关；工具/公式/AI 的使用据此归到正确作答。
+    LaunchedEffect(open,reviewing,bank.size,shownSeal){
+        if(open && !reviewing && bank.size==5)vm.registerQuizSession(task.id)
+    }
     val historyMask=saved?.selections?.map{items->items.fold(0){mask,i->mask or (1 shl i)}}
     var selections by rememberSaveable(task.id,saved?.submittedAt){mutableStateOf(when {
         reviewing && historyMask!=null -> historyMask
@@ -220,7 +224,7 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
                     }
                     if(reviewing && saved!=null && page==4)item { SurfaceCard {
                         Text("答对 ${saved.correctCount} / 5 · ${saved.accuracy}%"+(if(saved.guessCount>0)" · 含 ${saved.guessCount} 题标为不确定/蒙对" else ""),style=MaterialTheme.typography.titleMedium)
-                        MotivationPanel(vm)
+                        MotivationPanel(vm,canSwitch=true)
                         Text("每次作答单独保存。重做不换题，也不算一次新的首测。",style=MaterialTheme.typography.bodySmall)
                         if(bank.size==5)TextButton({
                             reviewing=false;touched=false;sealed=true;selections=List(5){0};independence=-1;page=0;selectionSeal="";guessMask=0

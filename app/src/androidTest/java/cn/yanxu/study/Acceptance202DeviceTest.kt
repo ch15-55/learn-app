@@ -27,7 +27,7 @@ class Acceptance202DeviceTest {
     private val repo get() = app.repository
     private fun snapshot() = runBlocking(Dispatchers.IO) { repo.snapshot() }
     @Before fun isolatedFixture() = runBlocking(Dispatchers.IO) {
-        assertEquals("yanxu-independent1717-delivery", InstrumentationRegistry.getArguments().getString("ownedAvd"))
+        assertEquals("yanxu-independent203-review", InstrumentationRegistry.getArguments().getString("ownedAvd"))
         assertTrue(android.os.Build.HARDWARE in listOf("ranchu", "goldfish"))
         app.stopService(Intent(app, StudyTimerService::class.java))
         delay(200)

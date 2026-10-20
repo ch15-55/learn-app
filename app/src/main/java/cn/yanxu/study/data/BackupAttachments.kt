@@ -57,19 +57,29 @@ fun rewriteChatRecords(
     renamed: Map<String, String>,
     omitted: Set<String>
 ): List<StudyPlanVersion> = versions.map { version ->
-    if (!version.id.startsWith("chat-session:")) return@map version
     val gson = Gson()
-    val session = runCatching {
-        gson.fromJson(version.description, ChatSession::class.java)
-    }.getOrNull() ?: return@map version
     fun attachment(a: ChatAttachment): ChatAttachment? {
         val key = BackupPaths.chat(a.fileName)
         if (key in omitted) return null
         return a.copy(fileName = renamed[key] ?: a.fileName)
     }
-    val messages = session.messages.map { message ->
-        message.copy(attachments = message.attachments.mapNotNull(::attachment))
+    when {
+        // 2.0.5 起会话行只存草稿附件；消息按行拆分存放在 chat-msg: 行，同样要重命名附件。
+        version.id.startsWith("chat-session:") -> {
+            val session = runCatching { gson.fromJson(version.description, ChatSession::class.java) }
+                .getOrNull() ?: return@map version
+            val messages = session.messages.map { message ->
+                message.copy(attachments = message.attachments.mapNotNull(::attachment))
+            }
+            val draftAttachments = session.draftAttachments.mapNotNull(::attachment)
+            version.copy(description = gson.toJson(session.copy(messages = messages, draftAttachments = draftAttachments)))
+        }
+        version.id.startsWith("chat-msg:") -> {
+            val row = runCatching { gson.fromJson(version.description, ChatMessageRow::class.java) }
+                .getOrNull() ?: return@map version
+            val message = row.message.copy(attachments = row.message.attachments.mapNotNull(::attachment))
+            version.copy(description = gson.toJson(row.copy(message = message)))
+        }
+        else -> version
     }
-    val draftAttachments = session.draftAttachments.mapNotNull(::attachment)
-    version.copy(description = gson.toJson(session.copy(messages = messages, draftAttachments = draftAttachments)))
 }

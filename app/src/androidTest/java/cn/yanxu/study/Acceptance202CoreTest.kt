@@ -14,7 +14,7 @@ class Acceptance202CoreTest {
     private val app = ApplicationProvider.getApplicationContext<YanXuApp>()
     private val repo get() = app.repository
     @Before fun fixture() = runBlocking(Dispatchers.IO) {
-        assertEquals("yanxu-independent1717-delivery", InstrumentationRegistry.getArguments().getString("ownedAvd"))
+        assertEquals("yanxu-independent203-review", InstrumentationRegistry.getArguments().getString("ownedAvd"))
         assertTrue(Build.HARDWARE in listOf("ranchu", "goldfish"))
         app.database.clearAllTables()
         repo.initialize(false)

@@ -77,8 +77,10 @@ class Horizon178DeviceTest {
             assertTrue(rule.onAllNodesWithText("数列极限·路由验收").fetchSemanticsNodes().isNotEmpty())
             rule.onNodeWithContentDescription("返回").performClick()
 
-            rule.waitUntil(10000) { rule.onAllNodesWithText("开始专注").fetchSemanticsNodes().isNotEmpty() }
-            rule.onNodeWithText("开始专注").performClick()
+            // 同步修正（2.0.5）：F09 统一入口后，上一步进入任务页已自动开始计时，
+            // 首页按钮是“暂停计时”而不是“开始专注”。重新点任务卡回任务页继续完成流程。
+            rule.waitUntil(10000) { rule.onAllNodesWithText("暂停计时").fetchSemanticsNodes().isNotEmpty() || rule.onAllNodesWithText("开始专注").fetchSemanticsNodes().isNotEmpty() }
+            rule.onAllNodesWithText("数列极限").onFirst().performClick()
             rule.waitUntil(10000) { rule.onAllNodesWithText("学习任务").fetchSemanticsNodes().isNotEmpty() }
             assertEquals(0, rule.onAllNodesWithText("任务已重排，请返回查看新的安排。").fetchSemanticsNodes().size)
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("全部独立完成"))

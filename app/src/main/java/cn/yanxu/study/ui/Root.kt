@@ -85,7 +85,8 @@ import java.time.LocalDate
             val task=snap.tasks.find{it.id==initialTaskId} ?: return@LaunchedEffect
             widgetConsumed=true
             // C29：桌面卡片点击是主动学习入口。重复点击同一任务不会重开会话。
-            if(task.date==LocalDate.now().toString() && !task.finished() && task.status!="已延期")vm.startTimer(task)
+            // F09：与标题、继续、开始专注共用同一入口策略，今天可执行任务进入即计时并联动管控。
+            if(task.date==LocalDate.now().toString() && !task.finished() && task.status!="已延期")vm.enterTaskForStudy(task)
             nav.navigate(RouteIds.task(task.id)){launchSingleTop=true}
         }
         val entry by nav.currentBackStackEntryAsState()
@@ -136,15 +137,8 @@ import java.time.LocalDate
                     }
                 }
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
-                val timing by vm.timerTask.collectAsStateWithLifecycle()
-                if(snapshot?.profile?.onboarded==true && timing!=null && !route.startsWith("task") && !route.startsWith("quiz")) {
-                    Surface(Modifier.align(Alignment.BottomCenter).padding(bottom=8.dp),shape=RoundedCornerShape(20.dp),tonalElevation=3.dp) {
-                        Row(Modifier.padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically) {
-                            Text("计时进行中",style=MaterialTheme.typography.labelLarge)
-                            TextButton({vm.pauseTimer()}){Text("暂停")}
-                        }
-                    }
-                }
+                // 页面精简：撤掉底部悬浮“计时进行中”条。它与快捷入口重叠、并与任务页/FocusHero/通知栏的暂停按钮重复；
+                // 计时状态在任务页状态条与首页焦点卡上如实展示，全局暂停走计时通知的操作按钮。
             }
         }
     }

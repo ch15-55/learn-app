@@ -25,6 +25,10 @@ class ScheduleDeviceTest {
     @Before fun boot() {
         Assume.assumeTrue(Build.HARDWARE in listOf("ranchu","goldfish"))
         app=ApplicationProvider.getApplicationContext<YanXuApp>()
+        // 夹具修正（2.0.5）：清掉前一轮 instrumentation 遗留的计时会话，首页标题才会是“现在只做这一件”。
+        app.stopService(android.content.Intent(app,cn.yanxu.study.ui.StudyTimerService::class.java))
+        Thread.sleep(250);cn.yanxu.study.ui.StudyTimerService.task.value=null;cn.yanxu.study.ui.StudyTimerService.seconds.value=0
+        app.getSharedPreferences("study-timer",0).edit().clear().commit()
         // 全新安装会弹系统通知授权，挡住 Compose 断言；测试环境先直接授权。
         InstrumentationRegistry.getInstrumentation().uiAutomation
             .executeShellCommand("pm grant ${app.packageName} android.permission.POST_NOTIFICATIONS").close()
@@ -57,8 +61,18 @@ class ScheduleDeviceTest {
         snapshot.assignments.forEach{a->assertTrue(snapshot.courses.none{c->cn.yanxu.study.engine.Planner.courseApplies(c,LocalDate.parse(a.date),courseStart) && a.startMinute<c.endMinute+15 && a.endMinute>c.startMinute-15})}
         capture("repair-home")
         rule.onNodeWithText("开始专注").performClick()
-        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("打开你提供的讲解与例题"))
-        rule.onNodeWithText("打开你提供的讲解与例题").performClick()
+        val scrollable=rule.onNode(hasScrollToIndexAction())
+        scrollable.performScrollToNode(hasText("打开你提供的讲解与例题"))
+        rule.waitForIdle()
+        // 同步修正（2.0.5）：语义坐标可能滞后于实际视口，边缘节点点击会落空；
+        // 循环“小步上滚＋真实触摸点击”直到资料对话框出现，业务断言全部保留。
+        rule.waitUntil(20000){
+            if(rule.onAllNodesWithContentDescription("关闭资料").fetchSemanticsNodes().isEmpty()){
+                runCatching{scrollable.performTouchInput{swipeUp(durationMillis=200,startY=centerY,endY=centerY-120)}}
+                runCatching{rule.onNodeWithText("打开你提供的讲解与例题").performTouchInput{click(center)}}
+            }
+            rule.onAllNodesWithContentDescription("关闭资料").fetchSemanticsNodes().isNotEmpty()
+        }
         rule.onNodeWithText("今天先读这一小段").assertExists();capture("repair-network-material")
         rule.onNode(hasScrollToIndexAction() and hasAnyAncestor(isDialog())).performScrollToNode(hasText("先写下你的答案 / 推导"))
         rule.onAllNodesWithText("先写下你的答案 / 推导").onFirst().performTextReplacement("我的独立作答")

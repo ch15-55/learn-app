@@ -55,6 +55,11 @@ interface StudyDao {
     @Query("DELETE FROM ReviewSchedule WHERE nodeId = :id") suspend fun deleteReview(id:String)
     @Query("DELETE FROM StudyPlanVersion") suspend fun clearVersions()
     @Query("DELETE FROM StudyPlanVersion WHERE id = :id") suspend fun deleteVersion(id:String)
+    @Query("SELECT description FROM StudyPlanVersion WHERE id = :id") suspend fun versionText(id:String): String?
+    @Query("SELECT substr(description, :start, :count) FROM StudyPlanVersion WHERE id = :id") suspend fun versionSlice(id:String, start:Int, count:Int): String?
+    @Query("SELECT id, length(description) AS len FROM StudyPlanVersion WHERE id LIKE :prefix") suspend fun versionSizes(prefix:String): List<ChatRowSize>
+    @Query("SELECT id FROM StudyPlanVersion WHERE id LIKE 'chat-msg:' || :sessionId || ':%'") suspend fun chatMessageIds(sessionId:String): List<String>
+    @Query("DELETE FROM StudyPlanVersion WHERE id LIKE 'chat-msg:' || :sessionId || ':%'") suspend fun deleteChatMessages(sessionId:String)
     @Query("DELETE FROM UserProfile") suspend fun clearProfiles()
     @Query("DELETE FROM ExamGoal") suspend fun clearGoals()
     @Query("DELETE FROM LearningTask") suspend fun clearTasks()
@@ -65,6 +70,9 @@ interface StudyDao {
     @Query("DELETE FROM DailyReflection") suspend fun clearReflections()
     @Query("DELETE FROM MockExam") suspend fun clearExams()
 }
+
+/** 版本行长度的轻量投影；避免为了判断大小把整行内容读进 CursorWindow。 */
+data class ChatRowSize(val id: String, val len: Long)
 
 @Database(entities = [UserProfile::class, ExamGoal::class, Subject::class, SyllabusNode::class,
     LearningTask::class, TaskAssignment::class, LearningSession::class, EvidenceImage::class,

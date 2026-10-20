@@ -143,6 +143,9 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
     // 没带身份声明的进程内调用，只给这次事务里已经绑定的卷记分。这不是跳过印章校验。
     require(sameOrderedPaper(questions,bound.questions)){"这份草稿和当前小测不一致"}
     require(guessFlags==null || guessFlags.size==5){"猜测标记必须对应5道题"}
+    // D07：先校验原始独立程度枚举，再应用辅助降级。非法值（如 -1 或超过 3）直接拒绝，
+    // 不插入尝试、不清草稿、不改掌握度；不能被 maxOf 静默转成合法结果。
+    require(independence in 0..3){"请先选择这次是怎样完成的（独立程度）"}
     val assisted=snapshot.record<QuizAssistance>("quiz-assistance:$taskId")?.paperSeal==quizPaperSeal(binding.assessmentId,questions)
     val recordedIndependence=cn.yanxu.study.engine.effectiveQuizIndependence(if(assisted)maxOf(independence,1) else independence,guessFlags)
     val result=QuizResult(questions=questions,selections=selections,independence=recordedIndependence,submittedAt=System.currentTimeMillis(),guessFlags=guessFlags)
@@ -167,6 +170,8 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
     }
     putRecord("quiz-draft:$taskId",QuizDraft())
     dao.deleteVersion("quiz-assistance:$taskId")
+    // 会话身份随提交结束；重做同一份卷时重新登记，不继承上一轮的辅助标记。
+    dao.deleteVersion("quiz-session:$taskId")
     result
 }
 
