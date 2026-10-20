@@ -1,0 +1,35 @@
+{
+  "expectedDraft": "下一问的草稿必须保留",
+  "actualDraft": "下一问的草稿必须保留",
+  "memoryDraft": "下一问的草稿必须保留",
+  "messages": [
+    {
+      "at": 1792466657869,
+      "attachments": [],
+      "error": "",
+      "errorKind": "",
+      "id": "85d1faef-af8a-4512-9536-dcfcabfd4db2",
+      "model": "",
+      "retryOf": "",
+      "role": "user",
+      "status": "done",
+      "text": "first question",
+      "usageIn": 0,
+      "usageOut": 0
+    },
+    {
+      "at": 1792466657870,
+      "attachments": [],
+      "error": "",
+      "errorKind": "",
+      "id": "d628c095-3274-45b2-a8b3-0e327630be92",
+      "model": "deepseek-flash",
+      "retryOf": "",
+      "role": "assistant",
+      "status": "done",
+      "text": "synthetic answer",
+      "usageIn": 0,
+      "usageOut": 0
+    }
+  ]
+}

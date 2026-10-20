@@ -1,0 +1,133 @@
+Printing with useUnmergedTree = 'false'
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+ |-Node #2 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+   IsContainer = 'true'
+    |-Node #399 at (l=32.0, t=150.0, r=137.0, b=255.0)px
+    | ContentDescription = '[返回]'
+    | Focused = 'false'
+    | Role = 'Button'
+    | Actions = [OnClick, RequestFocus]
+    | MergeDescendants = 'true'
+    |-Node #402 at (l=147.0, t=141.0, r=367.0, b=221.0)px
+    | Text = '[学习工具]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #403 at (l=147.0, t=221.0, r=734.0, b=263.0)px
+    | Text = '[搜索、卡片、书架、里程碑、用书与本地工具]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #404 at (l=0.0, t=276.0, r=1080.0, b=402.0)px
+    | IsContainer = 'true'
+    |  |-Node #405 at (l=0.0, t=276.0, r=1080.0, b=402.0)px
+    |    HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=400.0, reverseScrolling=false)'
+    |    IsTraversalGroup = 'true'
+    |    [SelectableGroup]
+    |    Actions = [ScrollBy, ScrollByOffset]
+    |     |-Node #410 at (l=32.0, t=276.0, r=268.0, b=402.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Tab'
+    |     | Selected = 'true'
+    |     | Text = '[搜索]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #414 at (l=268.0, t=276.0, r=504.0, b=402.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Tab'
+    |     | Selected = 'false'
+    |     | Text = '[概念卡]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #418 at (l=504.0, t=276.0, r=740.0, b=402.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Tab'
+    |     | Selected = 'false'
+    |     | Text = '[书架]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #422 at (l=740.0, t=276.0, r=976.0, b=402.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Tab'
+    |     | Selected = 'false'
+    |     | Text = '[里程碑]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #426 at (l=976.0, t=276.0, r=1212.0, b=402.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Tab'
+    |     | Selected = 'false'
+    |     | Text = '[今日用书]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #430 at (l=1212.0, t=276.0, r=1448.0, b=402.0)px
+    |       Focused = 'false'
+    |       Role = 'Tab'
+    |       Selected = 'false'
+    |       Text = '[工具]'
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |       MergeDescendants = 'true'
+    |-Node #408 at (l=0.0, t=402.0, r=1080.0, b=2127.0)px
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@aae8dc3'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #435 at (l=53.0, t=455.0, r=1027.0, b=686.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = ''
+    |  | Focused = 'false'
+    |  | ImeAction = 'Done'
+    |  | InputText = ''
+    |  | IsEditable = 'true'
+    |  | Text = '[搜索任务、笔记、书签、照片说明、错题、复盘、概念卡]'
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #446 at (l=53.0, t=697.0, r=300.0, b=802.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[资料内查找]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #449 at (l=321.0, t=686.0, r=1027.0, b=770.0)px
+    |    Text = '[只搜本机已有记录；照片/扫描页没有文本层时不会猜位置。]'
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #261 at (l=341.0, t=1980.0, r=740.0, b=2106.0)px
+    | IsContainer = 'true'
+    |  |-Node #263 at (l=373.0, t=2017.0, r=556.0, b=2070.0)px
+    |  | Text = '[计时进行中]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #264 at (l=556.0, t=1991.0, r=708.0, b=2096.0)px
+    |    Focused = 'false'
+    |    Role = 'Button'
+    |    Text = '[暂停]'
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |    MergeDescendants = 'true'
+    |-Node #268 at (l=0.0, t=2127.0, r=1080.0, b=2400.0)px
+      IsContainer = 'true'
+       |-Node #269 at (l=0.0, t=2127.0, r=1080.0, b=2337.0)px
+         [SelectableGroup]
+          |-Node #270 at (l=0.0, t=2127.0, r=255.0, b=2337.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[今日]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #279 at (l=276.0, t=2127.0, r=530.0, b=2337.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[计划]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #288 at (l=551.0, t=2127.0, r=805.0, b=2337.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[复盘]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #297 at (l=826.0, t=2127.0, r=1080.0, b=2337.0)px
+            Focused = 'false'
+            Role = 'Tab'
+            Selected = 'false'
+            Text = '[我的]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'

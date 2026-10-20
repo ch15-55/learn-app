@@ -1,0 +1,163 @@
+Printing with useUnmergedTree = 'false'
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+ |-Node #2 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+   IsContainer = 'true'
+    |-Node #130 at (l=43.0, t=139.0, r=148.0, b=244.0)px
+    | ContentDescription = '[返回]'
+    | Focused = 'false'
+    | Role = 'Button'
+    | Actions = [OnClick, RequestFocus]
+    | MergeDescendants = 'true'
+    |-Node #132 at (l=158.0, t=160.0, r=326.0, b=221.0)px
+    | Text = '[学习任务]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #133 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@b17d466'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #143 at (l=63.0, t=317.0, r=1017.0, b=1009.0)px
+    |  | IsContainer = 'true'
+    |  |  |-Node #147 at (l=116.0, t=370.0, r=242.0, b=431.0)px
+    |  |  | Text = '[计时中]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #148 at (l=116.0, t=457.0, r=964.0, b=652.0)px
+    |  |  | Text = '[计时中，但一小时手机管控还没开始；普通应用不会被拦截。 约定通讯应用放行仅限 QQ/微信整包可用，不读取聊天内容。 熄屏或离开研序不会自动判定为认真学习，计时以实际会话时长记。]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #234 at (l=116.0, t=689.0, r=497.0, b=794.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Button'
+    |  |  | Text = '[开启一小时管控]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #154 at (l=116.0, t=841.0, r=964.0, b=946.0)px
+    |  |    ContentDescription = '[展开计时与恢复说明]'
+    |  |    Focused = 'false'
+    |  |    Role = 'Button'
+    |  |    Text = '[计时与恢复说明]'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #163 at (l=63.0, t=1171.0, r=221.0, b=1255.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Checkbox'
+    |  | Selected = 'true'
+    |  | Text = '[鼓励]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #167 at (l=242.0, t=1171.0, r=400.0, b=1255.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Checkbox'
+    |  | Selected = 'false'
+    |  | Text = '[狠话]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #220 at (l=63.0, t=1292.0, r=1017.0, b=1444.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[这次能自己写出第一步，就比上次多了一点能力。, 鼓励 · 点一下换一句 · 还有99句没看过]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #172 at (l=63.0, t=1491.0, r=316.0, b=1537.0)px
+    |  | Text = '[408 / 计算机网络]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #173 at (l=63.0, t=1537.0, r=684.0, b=1628.0)px
+    |  | Text = '[低复杂度独立验收任务]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #174 at (l=63.0, t=1628.0, r=642.0, b=1691.0)px
+    |  | Text = '[2026-10-20 · 30 分钟 · 学习中]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #176 at (l=63.0, t=1723.0, r=541.0, b=1786.0)px
+    |  | Text = '[这道任务还没有定制小测]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #178 at (l=63.0, t=1833.0, r=1017.0, b=3641.0)px
+    |    IsContainer = 'true'
+    |     |-Node #181 at (l=116.0, t=1886.0, r=458.0, b=1947.0)px
+    |     | Text = '[这30分钟只做这些]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #182 at (l=116.0, t=1973.0, r=884.0, b=2034.0)px
+    |     | Text = '[王道《2027年计算机网络考研复习指导》]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #183 at (l=116.0, t=2060.0, r=551.0, b=2123.0)px
+    |     | Text = '[低复杂度独立验收任务]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #184 at (l=116.0, t=2149.0, r=421.0, b=2212.0)px
+    |     | Text = '[本步的计网定义]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #185 at (l=116.0, t=2238.0, r=116.0, b=2301.0)px
+    |     | Text = '[]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #187 at (l=116.0, t=2338.0, r=964.0, b=2443.0)px
+    |     | ContentDescription = '[展开我的书签 · 接着读的位置]'
+    |     | Focused = 'false'
+    |     | Role = 'Button'
+    |     | Text = '[我的书签 · 接着读的位置]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #191 at (l=116.0, t=2490.0, r=544.0, b=2595.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Button'
+    |     | Text = '[问 AI · 带当前任务材料]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #194 at (l=116.0, t=2642.0, r=363.0, b=2747.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Button'
+    |     | Text = '[换个科目学]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #197 at (l=116.0, t=2794.0, r=472.0, b=2899.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Button'
+    |     | Text = '[公式速查（辅助）]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #200 at (l=116.0, t=2946.0, r=774.0, b=3051.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Button'
+    |     | Text = '[这里卡住了 · 暂缓3天，先换个切入点]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #203 at (l=116.0, t=3098.0, r=834.0, b=3203.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Button'
+    |     | Text = '[卡住了？先分清概念、题、材料还是精力]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #206 at (l=116.0, t=3239.0, r=845.0, b=3284.0)px
+    |     | Text = '[本地补充：1.1 数据通信模型与数据流 · PDF第5–10页]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |     |-Node #207 at (l=116.0, t=3321.0, r=580.0, b=3426.0)px
+    |     | Focused = 'false'
+    |     | Role = 'Button'
+    |     | Text = '[打开你提供的讲解与例题]'
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |     | MergeDescendants = 'true'
+    |     |-Node #211 at (l=116.0, t=3473.0, r=964.0, b=3578.0)px
+    |       ContentDescription = '[展开为什么现在学习]'
+    |       Focused = 'false'
+    |       Role = 'Button'
+    |       Text = '[为什么现在学习]'
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |       MergeDescendants = 'true'
+    |-Node #134 at (l=0.0, t=2147.0, r=1080.0, b=2337.0)px
+    | IsContainer = 'true'
+    |  |-Node #136 at (l=42.0, t=2190.0, r=524.0, b=2295.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[暂停专注]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #139 at (l=556.0, t=2190.0, r=1038.0, b=2295.0)px
+    |    Focused = 'false'
+    |    Role = 'Button'
+    |    Text = '[填写学习结果]'
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |    MergeDescendants = 'true'
+    |-Node #215 at (l=0.0, t=2147.0, r=1080.0, b=2337.0)px
+      LiveRegion = 'Polite'
+      Actions = [Dismiss]
+       |-Node #216 at (l=32.0, t=2179.0, r=1048.0, b=2305.0)px
+         IsContainer = 'true'
+          |-Node #219 at (l=74.0, t=2216.0, r=794.0, b=2268.0)px
+            Text = '[已开始这一小时的专注；管控与计时同时生效]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]

@@ -1,0 +1,98 @@
+Printing with useUnmergedTree = 'false'
+Node #237 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+ |-Node #251 at (l=32.0, t=155.0, r=137.0, b=260.0)px
+ | ContentDescription = '[返回]'
+ | Focused = 'false'
+ | Role = 'Button'
+ | Actions = [OnClick, RequestFocus]
+ | MergeDescendants = 'true'
+ |-Node #254 at (l=147.0, t=155.0, r=276.0, b=218.0)px
+ | Text = '[新对话]'
+ | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |-Node #255 at (l=147.0, t=218.0, r=428.0, b=260.0)px
+ | Text = '[DeepSeek · 多轮对话]'
+ | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |-Node #256 at (l=818.0, t=155.0, r=923.0, b=260.0)px
+ | ContentDescription = '[历史会话]'
+ | Focused = 'false'
+ | Role = 'Button'
+ | Actions = [OnClick, RequestFocus]
+ | MergeDescendants = 'true'
+ |-Node #258 at (l=944.0, t=155.0, r=1049.0, b=260.0)px
+ | ContentDescription = '[新对话]'
+ | Focused = 'false'
+ | Role = 'Button'
+ | Actions = [OnClick, RequestFocus]
+ | MergeDescendants = 'true'
+ |-Node #260 at (l=32.0, t=286.0, r=1048.0, b=476.0)px
+ | IsContainer = 'true'
+ |  |-Node #262 at (l=64.0, t=358.0, r=842.0, b=404.0)px
+ |  | Text = '[配置密钥后即可提问]'
+ |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |  |-Node #263 at (l=842.0, t=329.0, r=1016.0, b=434.0)px
+ |    Focused = 'false'
+ |    Role = 'Button'
+ |    Text = '[去设置]'
+ |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+ |    MergeDescendants = 'true'
+ |-Node #266 at (l=0.0, t=476.0, r=1080.0, b=2148.0)px
+ | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@3f7b2a6'
+ | IsTraversalGroup = 'true'
+ | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+ | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+ |  |-Node #293 at (l=32.0, t=497.0, r=1007.0, b=1013.0)px
+ |    IsContainer = 'true'
+ |     |-Node #295 at (l=64.0, t=529.0, r=95.0, b=571.0)px
+ |     | Text = '[AI]'
+ |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |     |-Node #297 at (l=64.0, t=587.0, r=588.0, b=839.0)px
+ |     | IsContainer = 'true'
+ |     |  |-Node #300 at (l=85.0, t=650.0, r=145.0, b=692.0)px
+ |     |  | Text = '[代码]'
+ |     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+ |     |  |-Node #301 at (l=156.0, t=619.0, r=308.0, b=724.0)px
+ |     |  | Focused = 'false'
+ |     |  | Role = 'Button'
+ |     |  | Text = '[复制]'
+ |     |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+ |     |  | MergeDescendants = 'true'
+ |     |  |-Node #304 at (l=85.0, t=734.0, r=567.0, b=818.0)px
+ |     |    Focused = 'false'
+ |     |    Actions = [RequestFocus]
+ |     |     |-Node #306 at (l=85.0, t=734.0, r=567.0, b=818.0)px
+ |     |       HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+ |     |       IsTraversalGroup = 'true'
+ |     |       Text = '[
+int main() { return 0; }]'
+ |     |       Actions = [ClearTextSubstitution, GetTextLayoutResult, ScrollBy, ScrollByOffset, SetTextSubstitution, ShowTextSubstitution]
+ |     |-Node #308 at (l=64.0, t=866.0, r=275.0, b=971.0)px
+ |       Focused = 'false'
+ |       Role = 'Button'
+ |       Text = '[复制回答]'
+ |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+ |       MergeDescendants = 'true'
+ |-Node #268 at (l=0.0, t=2148.0, r=1080.0, b=2337.0)px
+   IsContainer = 'true'
+    |-Node #270 at (l=32.0, t=2201.0, r=137.0, b=2306.0)px
+    | ContentDescription = '[添加图片]'
+    | Focused = 'false'
+    | Role = 'Button'
+    | Actions = [OnClick, RequestFocus]
+    | MergeDescendants = 'true'
+    |-Node #272 at (l=147.0, t=2169.0, r=933.0, b=2316.0)px
+    | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    | EditableText = ''
+    | Focused = 'false'
+    | ImeAction = 'Send'
+    | InputText = ''
+    | IsEditable = 'true'
+    | Text = '[问点什么…]'
+    | TextSelectionRange = 'TextRange(0, 0)'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    | MergeDescendants = 'true'
+    |-Node #282 at (l=944.0, t=2201.0, r=1049.0, b=2306.0)px
+      ContentDescription = '[发送]'
+      Role = 'Button'
+      [Disabled]
+      Actions = [OnClick]
+      MergeDescendants = 'true'

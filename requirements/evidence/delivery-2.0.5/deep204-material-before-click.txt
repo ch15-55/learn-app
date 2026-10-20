@@ -1,0 +1,150 @@
+Printing with useUnmergedTree = 'false'
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+ |-Node #2 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+   IsContainer = 'true'
+    |-Node #130 at (l=43.0, t=139.0, r=148.0, b=244.0)px
+    | ContentDescription = '[返回]'
+    | Focused = 'false'
+    | Role = 'Button'
+    | Actions = [OnClick, RequestFocus]
+    | MergeDescendants = 'true'
+    |-Node #132 at (l=158.0, t=160.0, r=326.0, b=221.0)px
+    | Text = '[学习任务]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #133 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@8fdc5ab'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=2563.0, maxValue=2663.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #218 at (l=63.0, t=254.0, r=1017.0, b=2755.0)px
+    |  | IsContainer = 'true'
+    |  |  |-Node #221 at (l=116.0, t=307.0, r=458.0, b=368.0)px
+    |  |  | Text = '[这25分钟只做这些]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #222 at (l=116.0, t=394.0, r=884.0, b=455.0)px
+    |  |  | Text = '[王道《2027年计算机网络考研复习指导》]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #223 at (l=116.0, t=481.0, r=964.0, b=607.0)px
+    |  |  | Text = '[第1章 计算机网络概述 → 网络体系结构与性能]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #224 at (l=116.0, t=633.0, r=964.0, b=1074.0)px
+    |  |  | Text = '[2026年12月初试适用版（2027考研） · 1.1 计算机网络概述 · 讲解p1–8，习题p9起。只完成下面指定的小段，不要求一次读完所列页码。打开「第1章 计算机网络概述」的「网络体系结构与性能」相关小节，只读「分层」的本小节讲解与例题；需要时打开下方已内置的课程讲解。]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #225 at (l=116.0, t=1100.0, r=964.0, b=1415.0)px
+    |  |  | Text = '[1.1 计算机网络概述 · 讲解p1–8，习题p9起 的配套练习：本章课后习题·选择题，找本小节对应题，从第1题起只做3 道；不额外加整套题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #227 at (l=116.0, t=1452.0, r=964.0, b=1557.0)px
+    |  |  | ContentDescription = '[展开我的书签 · 接着读的位置]'
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Button'
+    |  |  | Text = '[我的书签 · 接着读的位置]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #231 at (l=116.0, t=1604.0, r=544.0, b=1709.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Button'
+    |  |  | Text = '[问 AI · 带当前任务材料]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #234 at (l=116.0, t=1756.0, r=363.0, b=1861.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Button'
+    |  |  | Text = '[换个科目学]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #237 at (l=116.0, t=1908.0, r=472.0, b=2013.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Button'
+    |  |  | Text = '[公式速查（辅助）]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #240 at (l=116.0, t=2060.0, r=774.0, b=2165.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Button'
+    |  |  | Text = '[这里卡住了 · 暂缓3天，先换个切入点]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #243 at (l=116.0, t=2212.0, r=834.0, b=2317.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Button'
+    |  |  | Text = '[卡住了？先分清概念、题、材料还是精力]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #246 at (l=116.0, t=2353.0, r=862.0, b=2398.0)px
+    |  |  | Text = '[本地补充：1.3 协议三要素与分层封装 · PDF第17–22页]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #247 at (l=116.0, t=2435.0, r=580.0, b=2540.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Button'
+    |  |  | Text = '[打开你提供的讲解与例题]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #251 at (l=116.0, t=2587.0, r=964.0, b=2692.0)px
+    |  |    ContentDescription = '[展开为什么现在学习]'
+    |  |    Focused = 'false'
+    |  |    Role = 'Button'
+    |  |    Text = '[为什么现在学习]'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #267 at (l=0.0, t=254.0, r=252.0, b=315.0)px
+    |  | Text = '[按步骤学扎实]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #268 at (l=0.0, t=254.0, r=954.0, b=492.0)px
+    |  | IsContainer = 'true'
+    |  |  |-Node #269 at (l=0.0, t=254.0, r=954.0, b=492.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Checkbox'
+    |  |    Text = '[2分钟 · 打开王道《2027年计算机网络考研复习指导》 → 第1章 计算机网络概述 → 网络体系结构与性能]'
+    |  |    ToggleableState = 'Off'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #272 at (l=0.0, t=254.0, r=954.0, b=675.0)px
+    |  | IsContainer = 'true'
+    |  |  |-Node #273 at (l=0.0, t=254.0, r=954.0, b=675.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Checkbox'
+    |  |    Text = '[7分钟 · 2026年12月初试适用版（2027考研） · 1.1 计算机网络概述 · 讲解p1–8，习题p9起。只完成下面指定的小段，不要求一次读完所列页码。打开「第1章 计算机网络概述」的「网络体系结构与性能」相关小节，只读「分层」的本小节讲解与例题；需要时打开下方已内置的课程讲解。]'
+    |  |    ToggleableState = 'Off'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #276 at (l=0.0, t=254.0, r=954.0, b=614.0)px
+    |  | IsContainer = 'true'
+    |  |  |-Node #277 at (l=0.0, t=254.0, r=954.0, b=614.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Checkbox'
+    |  |    Text = '[8分钟 · 1.1 计算机网络概述 · 讲解p1–8，习题p9起 的配套练习：本章课后习题·选择题，找本小节对应题，从第1题起只做3 道；不额外加整套题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。]'
+    |  |    ToggleableState = 'Off'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #280 at (l=0.0, t=254.0, r=954.0, b=431.0)px
+    |  | IsContainer = 'true'
+    |  |  |-Node #281 at (l=0.0, t=254.0, r=954.0, b=431.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Checkbox'
+    |  |    Text = '[3分钟 · 核对答案，只记一个卡点，不扩成整章任务。]'
+    |  |    ToggleableState = 'Off'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #284 at (l=0.0, t=254.0, r=954.0, b=431.0)px
+    |    IsContainer = 'true'
+    |     |-Node #285 at (l=0.0, t=254.0, r=954.0, b=431.0)px
+    |       Focused = 'false'
+    |       Role = 'Checkbox'
+    |       Text = '[5分钟 · 做本任务的5道小测，记录结果；这一步也计入本块时间。]'
+    |       ToggleableState = 'Off'
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |       MergeDescendants = 'true'
+    |-Node #134 at (l=0.0, t=2147.0, r=1080.0, b=2337.0)px
+      IsContainer = 'true'
+       |-Node #136 at (l=42.0, t=2190.0, r=524.0, b=2295.0)px
+       | Focused = 'false'
+       | Role = 'Button'
+       | Text = '[暂停专注]'
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+       | MergeDescendants = 'true'
+       |-Node #139 at (l=556.0, t=2190.0, r=1038.0, b=2295.0)px
+         Focused = 'false'
+         Role = 'Button'
+         Text = '[填写学习结果]'
+         Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+         MergeDescendants = 'true'

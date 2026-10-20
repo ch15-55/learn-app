@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "2.0.4",
-  "versionCode": 47,
-  "builtAt": "2026-10-20T08:18:57+08:00",
+  "version": "2.0.5",
+  "versionCode": 48,
+  "builtAt": "2026-10-20T11:23:00+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18837615,
-  "sha256": "3e1b8ef2f57d9e927a4c6b44728c13c6bd36c993870ae38baec8302bb08709bd",
+  "bytes": 18853997,
+  "sha256": "53a43b0e5f1fe6b9c83a3f4185ca30966e24b8bed62f35ec7aa8c16a8b54390f",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,36 +19,35 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "63 classes, 445 tests, 0 failed, 0 skipped (JVM)",
+    "unit": "63 classes, 445 tests, 0 failed, 0 skipped (JVM, final source)",
     "unitFailed": 0,
-    "targetedDevice": 31,
+    "targetedDevice": 34,
     "targetedDeviceFailed": 0,
     "upgradeStages": 0,
     "rebootStages": 0,
-    "note": "31 targeted tests ran against this exact release on the owned API33 emulator. Includes 11 chat boundaries, 4 UI, 4 quiz-evidence contracts, the full C61 resume/submit flow and 11 existing remediation regressions. No real paid AI calls."
+    "note": "34 targeted tests ran against this exact release on the owned API33 emulator: Deep204Chat 5, Deep204Quiz 3, Deep204Ui 4, Deep204Capacity 1, ChatSplitMigration 1, Deep204MaterialRoute 1, Regression204Boundary 11, Regression204QuizEvidence 4, Regression204Ui 4. Installed base.apk SHA-256 re-verified after runs. A broader 35-execution pass (Acceptance1717/202, Remediation203, Recovery, AppReliability1715, SecondRemediation, PrintPdf, PaperExam, StudyFlow, TaskQuiz, Navigation, PhoneGuard, BookEntry, Horizon178, ScheduleDevice) ran on the same build with debug target: all passing. Deep1711RepositoryTest keeps its 3 known fixture-debt failures unchanged from the 2.0.4 audit. No real paid AI calls."
   },
   "lint": {
     "vital": "lintVitalRelease passed inside assembleRelease",
     "lintDebug": "not run this version"
   },
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "sameCertificateAs160": true,
+  "sameCertificateAs204": true,
   "emulator": "Android 13/API33, emulator-5566, yanxu-independent203-review; installed base.apk hash verified.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "95749e21acfbe058c343dc40a224782dc3fed88701a7183b2ba9ed9d220bde11",
+  "previousReleaseSha256": "3e1b8ef2f57d9e927a4c6b44728c13c6bd36c993870ae38baec8302bb08709bd",
   "questionAssetsChanged": false,
   "ai": {
     "provider": "DeepSeek official",
     "baseUrl": "https://api.deepseek.com",
-    "model": "deepseek-flash",
     "realModelsRequest": "not run this release",
     "realGenerationVerified": false,
     "paidGenerationCalls": 0,
-    "note": "Transport substitutes verify request identity, context removal and credential replacement. Valid-key generation and image/OCR behavior remain unverified."
+    "note": "Transport substitutes verify request identity, concurrency and credential replacement. Valid-key generation, image understanding and OCR remain unverified."
   },
-  "sourceCommit": "7c291c7f5714528c641d0e9785cb9ee982f00149",
-  "evidence": "requirements/evidence/delivery-2.0.4/summary.json"
+  "sourceCommit": "SET_AT_DELIVERY_COMMIT",
+  "evidence": "requirements/evidence/delivery-2.0.5/summary.json"
 }
