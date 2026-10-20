@@ -140,10 +140,23 @@ object FoundationHorizon {
             val track = trackId(n)
             val sections = OwnedBooks.sections(n.id)
             val labels = sections ?: listOf(n.title.ifBlank { n.chapter.ifBlank { n.id } })
-            labels.forEachIndexed { index, label ->
-                val count = stepCount(n, index, label)
-                for (step in 0 until count) {
-                    foundation += UnitSpec(n.id, track, index, label, pageNote(n, label, sections != null), stepIndex = step, stepCount = count)
+            // 2.0.11：词汇线在用户确认了词书范围后，按词书真实的单元数排；
+            // 未确认时仍只按配置样本排，范围待核实。
+            val vocabScope = if (track == "english-vocabulary") source.vocabularyScope()?.takeIf { it.isUsable() } else null
+            if (vocabScope != null) {
+                val batches = (vocabScope.unitCount ?: 0).coerceIn(1, 200)
+                for (batch in 1..batches) {
+                    foundation += UnitSpec(
+                        n.id, track, -1, "第${batch}批词（${vocabScope.unitLabel()}）", "页码待核实",
+                        explicitId = "${n.id}#vocab#$batch", stepIndex = 0, stepCount = 1
+                    )
+                }
+            } else {
+                labels.forEachIndexed { index, label ->
+                    val count = stepCount(n, index, label)
+                    for (step in 0 until count) {
+                        foundation += UnitSpec(n.id, track, index, label, pageNote(n, label, sections != null), stepIndex = step, stepCount = count)
+                    }
                 }
             }
             round2 += UnitSpec(n.id, track, -1, n.title, pageNote(n, n.title, false), round = "二轮")
@@ -895,9 +908,16 @@ object FoundationHorizon {
         return (if (source.subjects.isEmpty()) fromNodes else fromSubjects) - closed
     }
 
-    private fun scopeKnown(source: StudySnapshot, recordId: String): Boolean {
-        val text = source.versions.firstOrNull { it.id == recordId }?.description.orEmpty()
-        return text.length > 2 && text != "[]" && text != "null"
+    /**
+     * 2.0.11：英语范围不再是「字符串长度 > 2」就算数。
+     *
+     * 空 JSON、任意文本、只填了书名、残缺的目录、未经用户确认的草稿，
+     * 都不能把英语基础标成已覆盖；旧记录缺字段时保守按「未覆盖」处理，不删除原内容。
+     */
+    private fun scopeKnown(source: StudySnapshot, recordId: String): Boolean = when (recordId) {
+        cn.yanxu.study.data.VOCABULARY_SCOPE_RECORD -> source.vocabularyScope()?.isUsable() == true
+        cn.yanxu.study.data.READING_SCOPE_RECORD -> source.readingScope()?.isUsable() == true
+        else -> false
     }
 
     private fun gapDays(track: String, day: LocalDate, placed: List<LearningTask>, holds: List<Hold>, foundation: List<UnitSpec>): Int {

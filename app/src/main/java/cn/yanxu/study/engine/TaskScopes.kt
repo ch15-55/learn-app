@@ -80,6 +80,7 @@ object TaskScopes {
             unit.endsWith(KEEP_SUFFIX) -> "${task.nodeId} 第${parsed.sectionIndex + 1}节 · 二轮巩固"
             unit.contains("#keep#") -> "${task.nodeId} 二轮巩固"
             unit.contains("#practice#") -> "${task.nodeId} 词汇练习批次"
+            unit.contains("#vocab#") -> "${task.nodeId} 第${parsed.stepIndex.coerceAtLeast(1)}批词"
             parsed.sectionIndex >= 0 && parsed.stepIndex > 0 -> "${task.nodeId} 第${parsed.sectionIndex + 1}节第${parsed.stepIndex + 1}步"
             parsed.sectionIndex >= 0 -> "${task.nodeId} 第${parsed.sectionIndex + 1}节"
             else -> unit

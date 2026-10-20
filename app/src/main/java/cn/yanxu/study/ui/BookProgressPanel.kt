@@ -51,6 +51,8 @@ import cn.yanxu.study.engine.tocPageLabel
                     else "这里的词句只用于词汇复习；阅读小测是自编能力补测，不使用所录原句，也不冒充黄皮书原题。先保存，再进入测验。")
             }
         }
+        // 2.0.11：英语两条基础线的范围确认入口（只有英语节点显示）。
+        if(node.subjectId=="english") EnglishScopePanel(vm,s,node)
         TextButton({vm.act(null){
             require(locator.isNotBlank()){ "请填写下次接着读的位置" }
             require(nextExerciseError(exercise)==null){nextExerciseError(exercise) ?: "下一题请填写正整数"}
