@@ -57,7 +57,13 @@ fun AiChatScreen(
     contextPage: Int = 0,
     onBack: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenTask: (String) -> Unit = {}
+    onOpenTask: (String) -> Unit = {},
+    onOpenNote: (String) -> Unit = {},
+    onOpenWrong: (String) -> Unit = {},
+    onOpenBookmark: (String) -> Unit = {},
+    onOpenTimetable: () -> Unit = {},
+    onOpenReminder: () -> Unit = {},
+    onOpenBackup: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val sessions by vm.chatSessions.collectAsStateWithLifecycle()
@@ -178,7 +184,10 @@ fun AiChatScreen(
             items(session?.messages.orEmpty(), key = { it.id }) { message ->
                 ChatBubble(vm, message, running = running && message.id == session?.running?.id,
                     onRetry = { sessionId?.let { vm.retryChat(it, message.id) { err -> error = err } } },
-                    onOpenTask = onOpenTask, onOpenHistory = { historyShown = true })
+                    onOpenTask = onOpenTask, onOpenNote = onOpenNote, onOpenWrong = onOpenWrong,
+                    onOpenBookmark = onOpenBookmark, onOpenTimetable = onOpenTimetable,
+                    onOpenReminder = onOpenReminder, onOpenBackup = onOpenBackup,
+                    onOpenHistory = { historyShown = true })
             }
         }
         Box(Modifier.fillMaxWidth()) {
@@ -268,6 +277,12 @@ private fun ChatBubble(
     running: Boolean,
     onRetry: () -> Unit,
     onOpenTask: (String) -> Unit = {},
+    onOpenNote: (String) -> Unit = {},
+    onOpenWrong: (String) -> Unit = {},
+    onOpenBookmark: (String) -> Unit = {},
+    onOpenTimetable: () -> Unit = {},
+    onOpenReminder: () -> Unit = {},
+    onOpenBackup: () -> Unit = {},
     onOpenHistory: () -> Unit = {}
 ) {
     val isUser = message.role == ChatMessage.USER
@@ -289,7 +304,17 @@ private fun ChatBubble(
                     val ids = if (message.actionIds.isNotEmpty()) message.actionIds
                         else listOfNotNull(message.actionId.takeIf { it.isNotBlank() })
                     ids.forEach { id ->
-                        AiActionCard(vm, id, onOpenTask = onOpenTask, onOpenHistory = onOpenHistory)
+                        AiActionCard(
+                            vm, id,
+                            onOpenTask = onOpenTask,
+                            onOpenNote = onOpenNote,
+                            onOpenWrong = onOpenWrong,
+                            onOpenBookmark = onOpenBookmark,
+                            onOpenTimetable = onOpenTimetable,
+                            onOpenReminder = onOpenReminder,
+                            onOpenBackup = onOpenBackup,
+                            onOpenHistory = onOpenHistory
+                        )
                     }
                 }
                 message.attachments.forEach { attachment -> MessageAttachment(vm, attachment) }

@@ -57,15 +57,19 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     var subjectFilter by rememberSaveable { mutableStateOf(listOf<String>()) }
     var errorFilter by rememberSaveable { mutableStateOf(listOf<String>()) }
     var difficultyFilter by rememberSaveable { mutableStateOf(listOf<Int>()) }
+    var nodeFilter by rememberSaveable { mutableStateOf(listOf<String>()) }
     var filterExpanded by rememberSaveable { mutableStateOf(false) }
     var basketOpen by rememberSaveable { mutableStateOf(false) }
     var printOpen by rememberSaveable { mutableStateOf(false) }
     var queueOpen by rememberSaveable { mutableStateOf(false) }
     val rule = s.wrongRule()
     val status = when (statusTab) { 1 -> "archived"; 2 -> "disputed"; 3 -> "all"; else -> "unresolved" }
+    // 引擎本来就支持 nodeIds（N6：考前篮子可按节点挑），本轮把同一维度补进主筛选面板。
+    // 保存筛选 / 随机复习 / 考前篮子 / 打印都共用同一个 filter，空结果不跨范围补题。
     val filter = WrongFilter(
-        subjectIds = subjectFilter.toSet(), errorTypes = errorFilter.toSet(),
-        personalDifficulty = difficultyFilter.toSet(), status = status
+        subjectIds = subjectFilter.toSet(), nodeIds = nodeFilter.toSet(),
+        errorTypes = errorFilter.toSet(), personalDifficulty = difficultyFilter.toSet(),
+        status = status
     )
     val pool = s.wrongPool(filter, includeArchived = statusTab == 1 || statusTab == 3)
     val allItems = s.wrong.map { s.wrongItem(it) }
@@ -126,6 +130,24 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                     }, label = { Text(subject.name) })
                                 }
                             }
+                            // 知识点维度：只展示已挂错题的节点；和考前篮子的节点维度共用一份数据，行为一致。
+                            Text("知识点", style = MaterialTheme.typography.labelLarge)
+                            val nodesWithWrong = remember(s.nodes, s.wrong) {
+                                s.nodes.filter { n -> s.wrong.any { it.nodeId == n.id } }.sortedBy { it.order }
+                            }
+                            if (nodesWithWrong.isEmpty()) {
+                                Text("还没有错题挂到具体知识点；先拍题或导入后会自动出现。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            } else {
+                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    nodesWithWrong.take(40).forEach { n ->
+                                        FilterChip(
+                                            selected = n.id in nodeFilter,
+                                            onClick = { nodeFilter = nodeFilter.toggle(n.id) },
+                                            label = { Text(n.title.take(12)) }
+                                        )
+                                    }
+                                }
+                            }
                             Text("错因", style = MaterialTheme.typography.labelLarge)
                             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 WrongTags.errorTypes.forEach { type ->
@@ -139,7 +161,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                 }
                             }
                             TextButton({
-                                subjectFilter = emptyList(); errorFilter = emptyList(); difficultyFilter = emptyList()
+                                subjectFilter = emptyList(); nodeFilter = emptyList(); errorFilter = emptyList(); difficultyFilter = emptyList()
                             }) { Text("清除筛选") }
                             Text("当前筛选结果 ${pool.size} 题。没有结果时不跨筛选补题。", style = MaterialTheme.typography.bodySmall)
                         }

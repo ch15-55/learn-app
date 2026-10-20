@@ -303,7 +303,16 @@ fun MistakeReminderCard(s: StudySnapshot, task: LearningTask, openTask: (String)
 // ---------------------------------------------------------------------------
 
 @Composable
-fun StuckDialog(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, close: () -> Unit) {
+fun StuckDialog(
+    vm: StudyViewModel,
+    s: StudySnapshot,
+    task: LearningTask,
+    close: () -> Unit,
+    onOpenFormula: () -> Unit = {},
+    onOpenBookmark: () -> Unit = {},
+    onOpenVocab: () -> Unit = {},
+    onOpenHub: () -> Unit = {}
+) {
     val kinds = listOf("概念不清", "题不会", "材料找不到", "精力不足")
     var kind by rememberSaveable(task.id) { mutableStateOf<String?>(null) }
     val prefs = s.motivationPreferences()
@@ -311,6 +320,15 @@ fun StuckDialog(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, close:
     val step = kind?.let { s.stuckStep(task, it) }
     var saving by remember { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf("") }
+    val node = s.nodes.find { it.id == task.nodeId }
+    val fields = StudyMaterials.fields(task.customSource)
+    val book = fields["书籍"].orEmpty().ifBlank { OwnedBooks.book(task.nodeId) }
+    val section = fields["章节"].orEmpty().ifBlank { OwnedBooks.location(task.nodeId, s.progress(task.nodeId).sectionIndex + 1).orEmpty() }
+    val hasLocal = node?.subjectId == "cs" && runCatching {
+        node.id.substringAfterLast('-').toIntOrNull() in 118..128
+    }.getOrDefault(false) &&
+        vm.repo.localStudyLibrary.forNode(node.id).isNotEmpty()
+    val isEnglish = node?.subjectId == "english"
     AlertDialog(
         close,
         title = { Text("卡住了？先分清是哪一种") },
@@ -322,6 +340,24 @@ fun StuckDialog(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, close:
                 } else if (step != null) {
                     Text(step.title, style = MaterialTheme.typography.titleMedium)
                     Text(step.detail, style = MaterialTheme.typography.bodyMedium)
+                    // 材料找不到时直接给资料/公式/词汇/书签入口；从对话框内可达，不需关闭再去找。
+                    if (kind == "材料找不到") {
+                        Text("直达材料入口：", style = MaterialTheme.typography.labelLarge)
+                        if (hasLocal) {
+                            Text("• 本任务已挂载本地资料；点下面按钮回到材料区。", style = MaterialTheme.typography.bodySmall)
+                            OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("查看本地资料与书签") }
+                        } else if (book.isNotBlank() || section.isNotBlank()) {
+                            Text("纸书任务：请按下方提示翻到《${book.ifBlank { "对应书名" }}》${section.ifBlank { "对应章节" }}。", style = MaterialTheme.typography.bodySmall)
+                            OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("打开书签与下次位置") }
+                        } else {
+                            Text("这条任务没有记录书名/章节。请在任务页材料区补全，或继续用提示完成这一步。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                        }
+                        OutlinedButton({ close(); onOpenFormula() }, Modifier.fillMaxWidth()) { Text("打开公式速查（辅助）") }
+                        if (isEnglish) {
+                            OutlinedButton({ close(); onOpenVocab() }, Modifier.fillMaxWidth()) { Text("查看英语生词") }
+                        }
+                        OutlinedButton({ close(); onOpenHub() }, Modifier.fillMaxWidth()) { Text("去学习工具盒") }
+                    }
                     if (s.stuckHelp(task.id) == null) {
                         Text("这次用了提示，会留在本机；完成时请按实际选择独立程度。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     }

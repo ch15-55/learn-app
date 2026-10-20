@@ -141,7 +141,7 @@ import java.time.LocalDate
                     composable("hub/{tab}"){ back-> StudyHubScreen(vm,snapshot,back.arguments?.getString("tab")?.toIntOrNull() ?: 0,openTask={nav.navigate(RouteIds.task(it))},onAskAi={type,id,page->nav.navigate("ai/$type/${RouteIds.encode(id)}?page=$page")}){nav.popBackStack()} }
                     composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")}){nav.popBackStack()} }
                     composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")}){nav.popBackStack()} }
-                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")},onOpenTask={nav.navigate(RouteIds.task(it))}) }
+                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")},onOpenTask={nav.navigate(RouteIds.task(it))},onOpenNote={nav.popBackStack();nav.navigate("hub/1"){launchSingleTop=true}},onOpenWrong={nav.popBackStack();nav.navigate("review"){launchSingleTop=true}},onOpenBookmark={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}},onOpenTimetable={nav.popBackStack();nav.navigate("plan"){launchSingleTop=true}},onOpenReminder={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}},onOpenBackup={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}}) }
                     composable("ai-settings"){ AiSettingsScreen(vm,snapshot,onBack={nav.popBackStack()},onOpenChat={nav.navigate("ai"){launchSingleTop=true}}) }
                     composable("ai/{type}/{id}?page={page}"){ back->
                         AiChatScreen(
@@ -151,7 +151,13 @@ import java.time.LocalDate
                             contextPage=back.arguments?.getString("page")?.toIntOrNull() ?: 0,
                             onBack={nav.popBackStack()},
                             onOpenSettings={nav.navigate("ai-settings")},
-                            onOpenTask={nav.navigate(RouteIds.task(it))}
+                            onOpenTask={nav.navigate(RouteIds.task(it))},
+                            onOpenNote={nav.popBackStack();nav.navigate("hub/1"){launchSingleTop=true}},
+                            onOpenWrong={nav.popBackStack();nav.navigate("review"){launchSingleTop=true}},
+                            onOpenBookmark={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}},
+                            onOpenTimetable={nav.popBackStack();nav.navigate("plan"){launchSingleTop=true}},
+                            onOpenReminder={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}},
+                            onOpenBackup={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}}
                         )
                     }
                 }

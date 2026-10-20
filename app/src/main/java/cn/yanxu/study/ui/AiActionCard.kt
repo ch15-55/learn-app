@@ -10,6 +10,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cn.yanxu.study.data.*
 
 /**
+ * 助手操作对应的实体类型。优先按 record.tool 推断；旧记录迁移后可能没有 tool，
+ * 那时按 entityIds 是否命中已知领域做兜底。绝不把笔记/概念卡、错题、书签、课表
+ * 之类的非任务实体导航到"打开任务"。
+ */
+private enum class CardEntityType { Task, Note, Wrong, Bookmark, Timetable, Reminder, Backup, Other }
+
+/**
  * F10 结果卡：先说结果，再给可展开的差异和撤回。
  * 预览类操作必须在这里确认；确认前没有任何业务数据被改动。
  */
@@ -18,6 +25,12 @@ fun AiActionCard(
     vm: StudyViewModel,
     actionId: String,
     onOpenTask: (String) -> Unit = {},
+    onOpenNote: (String) -> Unit = {},
+    onOpenWrong: (String) -> Unit = {},
+    onOpenBookmark: (String) -> Unit = {},
+    onOpenTimetable: () -> Unit = {},
+    onOpenReminder: () -> Unit = {},
+    onOpenBackup: () -> Unit = {},
     onOpenHistory: () -> Unit = {}
 ) {
     val s by vm.state.collectAsStateWithLifecycle()
@@ -34,6 +47,10 @@ fun AiActionCard(
         else -> record.status
     }
     val failed = record.status == AiActionRecord.FAILED
+    val entityType = remember(record.tool, record.entityIds.toString()) {
+        detectEntityType(record, s)
+    }
+    val entityId = record.entityIds.firstOrNull().orEmpty()
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = if (failed) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
@@ -55,7 +72,10 @@ fun AiActionCard(
                     Text("操作编号 ${record.id.take(8)} · 来源：聊天助手 · 状态独立保存在本机", style = MaterialTheme.typography.labelSmall)
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 when (record.status) {
                     AiActionRecord.PREVIEW, AiActionRecord.STALE -> {
                         Button({ vm.confirmAiAction(actionId) { note = it } }) { Text(if (record.status == AiActionRecord.STALE) "按最新差异确认" else "确认执行") }
@@ -69,10 +89,17 @@ fun AiActionCard(
                                 Text("这次操作不支持撤回", style = MaterialTheme.typography.labelSmall)
                             }
                         }
-                        val taskId = record.entityIds.firstOrNull()
-                        if (taskId != null && s?.tasks?.any { it.id == taskId } == true) {
-                            TextButton({ onOpenTask(taskId) }) { Text("打开任务") }
-                        }
+                        EntityDirectButton(
+                            type = entityType,
+                            entityId = entityId,
+                            onOpenTask = onOpenTask,
+                            onOpenNote = onOpenNote,
+                            onOpenWrong = onOpenWrong,
+                            onOpenBookmark = onOpenBookmark,
+                            onOpenTimetable = onOpenTimetable,
+                            onOpenReminder = onOpenReminder,
+                            onOpenBackup = onOpenBackup
+                        )
                         TextButton(onOpenHistory) { Text("操作记录") }
                     }
                     else -> Unit
@@ -81,4 +108,74 @@ fun AiActionCard(
             }
         }
     }
+}
+
+@Composable
+private fun EntityDirectButton(
+    type: CardEntityType,
+    entityId: String,
+    onOpenTask: (String) -> Unit,
+    onOpenNote: (String) -> Unit,
+    onOpenWrong: (String) -> Unit,
+    onOpenBookmark: (String) -> Unit,
+    onOpenTimetable: () -> Unit,
+    onOpenReminder: () -> Unit,
+    onOpenBackup: () -> Unit
+) {
+    when (type) {
+        CardEntityType.Task -> if (entityId.isNotBlank()) {
+            TextButton({ onOpenTask(entityId) }) { Text("打开任务") }
+        }
+        CardEntityType.Note -> if (entityId.isNotBlank()) {
+            TextButton({ onOpenNote(entityId) }) { Text("查看概念卡") }
+        }
+        CardEntityType.Wrong -> if (entityId.isNotBlank()) {
+            TextButton({ onOpenWrong(entityId) }) { Text("查看错题") }
+        }
+        CardEntityType.Bookmark -> if (entityId.isNotBlank()) {
+            TextButton({ onOpenBookmark(entityId) }) { Text("查看书签") }
+        }
+        CardEntityType.Timetable -> TextButton(onOpenTimetable) { Text("查看课表") }
+        CardEntityType.Reminder -> TextButton(onOpenReminder) { Text("查看提醒设置") }
+        CardEntityType.Backup -> TextButton(onOpenBackup) { Text("去选择备份位置") }
+        CardEntityType.Other -> Unit
+    }
+}
+
+/**
+ * 识别 record 改动的真实实体类型。任务笔记修改的是任务本身（tasknotes.*），
+ * 因此归到 Task 类别；notes.* 才是概念卡。两者绝对不能混淆。
+ */
+private fun detectEntityType(record: AiActionRecord, snapshot: StudySnapshot?): CardEntityType {
+    val tool = record.tool
+    if (tool.isNotBlank()) {
+        return when {
+            tool.startsWith("notes.") -> CardEntityType.Note
+            tool.startsWith("tasknotes.") -> CardEntityType.Task
+            tool.startsWith("wrong.") -> CardEntityType.Wrong
+            tool.startsWith("bookmark.") -> CardEntityType.Bookmark
+            tool.startsWith("timetable.") -> CardEntityType.Timetable
+            tool.startsWith("reminders.") -> CardEntityType.Reminder
+            tool.startsWith("backup.") -> CardEntityType.Backup
+            tool.startsWith("task.") ||
+                tool.startsWith("tasks.") ||
+                tool.startsWith("paperresult.") ||
+                tool.startsWith("score.") ||
+                tool.startsWith("time.") -> CardEntityType.Task
+            tool.startsWith("prefs.") ||
+                tool.startsWith("undo.") -> CardEntityType.Other
+            else -> fallbackByEntityIds(record.entityIds, snapshot)
+        }
+    }
+    return fallbackByEntityIds(record.entityIds, snapshot)
+}
+
+private fun fallbackByEntityIds(ids: List<String>, snapshot: StudySnapshot?): CardEntityType {
+    val snap = snapshot ?: return CardEntityType.Other
+    val id = ids.firstOrNull() ?: return CardEntityType.Other
+    if (snap.tasks.any { it.id == id }) return CardEntityType.Task
+    if (snap.conceptCards().any { it.id == id }) return CardEntityType.Note
+    if (snap.wrong.any { it.id == id }) return CardEntityType.Wrong
+    if (snap.courses.any { it.id == id }) return CardEntityType.Timetable
+    return CardEntityType.Other
 }

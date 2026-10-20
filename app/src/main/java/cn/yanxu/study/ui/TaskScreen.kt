@@ -357,7 +357,7 @@ import kotlinx.coroutines.launch
           }
       }
     }
-    if(stuckOpen)StuckDialog(vm,s,task){stuckOpen=false}
+    if(stuckOpen)StuckDialog(vm,s,task,{stuckOpen=false},onOpenFormula={stuckOpen=false;formulaOpen=true})
     if(swapOpen)SwapTaskDialog(vm,s,task){swapOpen=false}
     if(formulaOpen)FormulaDialog(vm,task.id){formulaOpen=false}
     if(showWrong)WrongEditor(vm,task,wrongImage){showWrong=false}
