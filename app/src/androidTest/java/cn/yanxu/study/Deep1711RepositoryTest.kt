@@ -36,7 +36,7 @@ class Deep1711RepositoryTest {
     }
 
     @Test fun catalogBindsARealPaperAndAStrangerStaysEmpty() = runBlocking {
-        val task = LearningTask("h6:math-016#0", "math-016", today.toString(), "中值定理", 30, "基础", customSource = "书籍：张宇\n单元：math-016#0")
+        val task = LearningTask("h6:math-016#0", "math-016", today.toString(), "中值定理", 30, "基础", customSource = "书籍：${cn.yanxu.study.engine.OwnedBooks.book("math-016")}\n单元：math-016#0")
         val stranger = LearningTask("no-paper-probe", "math-016", today.toString(), "无卷对照", 30, "基础", customSource = "单元：not-in-catalog")
         repo.dao.putTasks(listOf(task, stranger))
         repo.bindScheduledQuizzes(listOf(task, stranger))
@@ -44,14 +44,17 @@ class Deep1711RepositoryTest {
         assertEquals(5, ready.questions.size)
         assertFalse(ready.stale)
         assertTrue(ready.questions.map { it.id }.distinct().size == 5)
-        assertTrue(ready.questions[3].explanation.contains("f(x)≡1"))
+        // 旧断言依赖题稿某一句原文，题稿更新后已不存在；改为核对这道题确实考查拉格朗日中值定理的构造。
+        assertTrue(ready.questions[3].explanation.contains("F(x)=xf(x)") || ready.questions[3].explanation.contains("罗尔定理"))
         val missing = taskQuiz(repo.snapshot(), stranger)
         assertTrue(missing.questions.isEmpty())
-        assertTrue(missing.message.contains("还没有定制小测"))
+        // 2.0.6 起缺卷文案改为具体原因（范围无法定位/本节无题稿），不再统一说“准备中”。
+        assertTrue(missing.message.contains("无法定位") || missing.message.contains("没有对上的五题题稿"))
+        assertTrue(missing.reason.isNotBlank())
     }
 
     @Test fun pageTurnKeepsThePaperAndSectionChangeBlocksSubmit() = runBlocking {
-        val task = LearningTask("h6:math-016#0", "math-016", today.toString(), "中值定理", 30, "基础", customSource = "书籍：张宇\n单元：math-016#0")
+        val task = LearningTask("h6:math-016#0", "math-016", today.toString(), "中值定理", 30, "基础", customSource = "书籍：${cn.yanxu.study.engine.OwnedBooks.book("math-016")}\n单元：math-016#0")
         repo.dao.putTasks(listOf(task))
         repo.bindScheduledQuizzes(listOf(task))
         val bound = taskQuiz(repo.snapshot(), task).questions
@@ -66,21 +69,25 @@ class Deep1711RepositoryTest {
     }
 
     @Test fun mismatchedDraftDoesNotBecomeTheScoreAndEmptySelectionStays() = runBlocking {
-        val task = LearningTask("h6:math-016#0", "math-016", today.toString(), "中值定理", 30, "基础", customSource = "书籍：张宇\n单元：math-016#0")
+        val task = LearningTask("h6:math-016#0", "math-016", today.toString(), "中值定理", 30, "基础", customSource = "书籍：${cn.yanxu.study.engine.OwnedBooks.book("math-016")}\n单元：math-016#0")
         repo.dao.putTasks(listOf(task))
         repo.bindScheduledQuizzes(listOf(task))
         val paper = taskQuiz(repo.snapshot(), task).questions
         val other = paper.mapIndexed { index, question -> question.copy(id = "other-$index", prompt = "另一份卷的第${index + 1}题") }
         repo.putRecord("quiz-draft:${task.id}", QuizDraft(selections = List(5) { 1 }, active = true, questions = other))
-        val result = repo.saveQuiz(task.id, paper.map { it.answers }, 0)
-        assertEquals(paper.map { it.id }, result.questions.map { it.id })
-        assertNotEquals(other.map { it.id }, result.questions.map { it.id })
+        // 策略更新（2.0.5 起）：活动草稿与当前卷不一致时拒绝提交，而不是拿当前卷给旧选择打分。
+        val error = runCatching { repo.saveQuiz(task.id, paper.map { it.answers }, 0) }.exceptionOrNull()
+        assertNotNull(error)
+        assertTrue(error!!.message!!.contains("草稿和当前小测不一致"))
+        assertEquals("拒绝时不能写入尝试", 0, repo.snapshot().attempts.count { it.taskId == task.id })
+        assertEquals("旧草稿要保留，不能被清掉", listOf("other-0", "other-1", "other-2", "other-3", "other-4"),
+            repo.snapshot().record<QuizDraft>("quiz-draft:${task.id}")!!.questions.map { it.id })
         repo.putRecord("quiz-draft:${task.id}", QuizDraft(selections = List(5) { 0 }, active = true, questions = paper))
         assertEquals(List(5) { 0 }, repo.snapshot().record<QuizDraft>("quiz-draft:${task.id}")?.selections)
     }
 
     @Test fun duplicateIdsDoNotReplaceALegalPaper() = runBlocking {
-        val task = LearningTask("h6:math-016#0", "math-016", today.toString(), "中值定理", 30, "基础", customSource = "书籍：张宇\n单元：math-016#0")
+        val task = LearningTask("h6:math-016#0", "math-016", today.toString(), "中值定理", 30, "基础", customSource = "书籍：${cn.yanxu.study.engine.OwnedBooks.book("math-016")}\n单元：math-016#0")
         repo.dao.putTasks(listOf(task))
         repo.bindScheduledQuizzes(listOf(task))
         val original = taskQuiz(repo.snapshot(), task).questions.map { it.id }
@@ -96,7 +103,7 @@ class Deep1711RepositoryTest {
         node.prerequisites.split(',').filter { it.isNotBlank() }.forEach { id ->
             repo.dao.putMastery(listOf(MasteryRecord(id, state = 3, lastDate = today.toString())))
         }
-        val task = LearningTask("h6:cs-118#0", "cs-118", today.toString(), "网络概述", 30, "基础", customSource = "书籍：王道\n单元：cs-118#0")
+        val task = LearningTask("h6:cs-118#0", "cs-118", today.toString(), "网络概述", 30, "基础", customSource = "书籍：${cn.yanxu.study.engine.OwnedBooks.book("cs-118")}\n单元：cs-118#0")
         repo.dao.putTasks(listOf(task))
         repo.putRecord("book-progress:cs-118", BookProgress("cs-118", locator = "1.1最后一页", nextExercise = "21", sectionIndex = 0, locatorSection = 0))
         repo.complete(task, 80, 0, "纸上完成", "基础", "笔记", BookProgress("cs-118", locator = "1.1最后一页", nextExercise = "22", sectionIndex = 0, sectionFinished = true, locatorSection = 0))

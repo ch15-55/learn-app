@@ -24,7 +24,7 @@ class Regression204BoundaryTest {
     private val repo get() = app.repository
     private fun snapshot() = runBlocking(Dispatchers.IO) { repo.snapshot() }
     @Before fun fixture() = runBlocking(Dispatchers.IO) {
-        assertEquals("yanxu-independent203-review", InstrumentationRegistry.getArguments().getString("ownedAvd"))
+        DeviceGuard.requireOwnedEmulator()
         assertTrue(android.os.Build.HARDWARE in listOf("ranchu", "goldfish"))
         app.database.clearAllTables()
         repo.initialize(false)

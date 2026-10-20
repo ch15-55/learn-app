@@ -39,8 +39,11 @@ import java.io.File
     pdfPage?.let{page->PdfMaterialDialog(File(context.cacheDir,"materials/network-original.pdf"),page,{pdfPage=null}){p->
         scope.launch{vm.repo.putRecord("pdf-page:${node.id}",p)}
     }}
-    Text("本地补充：${selected.code} ${selected.title} · PDF第${selected.firstPage}–${selected.lastPage}页",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary)
-    TextButton({opened=true}){Text("打开你提供的讲解与例题")}
+    // R04：独立全宽入口，触控高度至少 48dp；不再贴在小字后面。
+    OutlinedButton({opened=true},Modifier.fillMaxWidth().heightIn(min=48.dp)){
+        Text("打开本地资料 · 第${selected.firstPage}页起",maxLines=1)
+    }
+    Text("本地补充：${selected.code} ${selected.title} · PDF第${selected.firstPage}–${selected.lastPage}页",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     if(!opened)return
     Dialog({opened=false},properties=DialogProperties(usePlatformDefaultWidth=false)) {
         Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.background) {

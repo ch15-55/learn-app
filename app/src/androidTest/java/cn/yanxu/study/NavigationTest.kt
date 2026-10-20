@@ -63,7 +63,7 @@ class NavigationTest {
             throw AssertionError("Focus timer did not activate:\n"+dumpRoots(),e)
         }
         rule.onNodeWithText("暂停专注").performSemanticsAction(SemanticsActions.OnClick){it()}
-        rule.onNodeWithText("填写学习结果").performSemanticsAction(SemanticsActions.OnClick){it()}
+        rule.onNodeWithText("填结果").performSemanticsAction(SemanticsActions.OnClick){it()}
         scrollTo("全部独立完成")
         rule.onNodeWithText("全部独立完成").performClick()
         scrollTo("补充纸质学习记录（可选）")

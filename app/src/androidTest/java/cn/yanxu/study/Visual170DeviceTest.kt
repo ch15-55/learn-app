@@ -38,18 +38,27 @@ class Visual170DeviceTest {
         ActivityScenario.launch(MainActivity::class.java).use{
             rule.waitUntil(30000){rule.onAllNodesWithText("现在只做这一件").fetchSemanticsNodes().isNotEmpty()}
             capture("home")
-            rule.onNodeWithText(task.title).performScrollTo().performClick()
+            // 首页焦点卡只显示短标题，且该项不会重复出现在下面的清单里；
+            // 先按真实入口（焦点卡短标题）打开，找不到再滚到清单里的完整标题。
+            val heading=cn.yanxu.study.engine.StudyMaterials.focusHeading(task.customSource,task.title).first
+            if(rule.onAllNodesWithText(heading).fetchSemanticsNodes().isNotEmpty()){
+                rule.onAllNodesWithText(heading).onFirst().performClick()
+            } else {
+                rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(task.title))
+                rule.onNodeWithText(task.title).performClick()
+            }
             rule.waitUntil(10000){rule.onAllNodesWithText("学习任务").fetchSemanticsNodes().isNotEmpty()}
-            rule.onNodeWithText("这25分钟只做这些").performScrollTo();capture("book")
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("这25分钟只做这些"));capture("book")
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("全部独立完成"))
             rule.onNodeWithText("全部独立完成").performScrollTo().performClick()
-            rule.onNodeWithText("提交本次学习").performScrollTo().performClick()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("提交本次学习"))
+            rule.onNodeWithText("提交本次学习").performClick()
             rule.onNodeWithText("本次最后完成的题号（未做填0）").performTextReplacement("2")
             capture("completion")
             rule.onNodeWithText("继续学习").performClick()
-            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("打开你提供的讲解与例题"))
-            rule.onNodeWithText("打开你提供的讲解与例题").performScrollTo().performClick()
-            rule.onNodeWithText("打开本节原文",substring=true).performScrollTo().performClick()
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("打开本地资料", substring = true))
+            rule.onNode(hasText("打开本地资料", substring = true)).performClick()
+            rule.onNodeWithText("打开本节原文",substring=true).performClick()
             rule.waitUntil(15000){rule.onAllNodesWithContentDescription("原PDF第",substring=true).fetchSemanticsNodes().isNotEmpty()}
             capture("pdf")
             val description=rule.onNodeWithContentDescription("原PDF第",substring=true).fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single()

@@ -62,14 +62,14 @@ class ScheduleDeviceTest {
         capture("repair-home")
         rule.onNodeWithText("开始专注").performClick()
         val scrollable=rule.onNode(hasScrollToIndexAction())
-        scrollable.performScrollToNode(hasText("打开你提供的讲解与例题"))
+        scrollable.performScrollToNode(hasText("打开本地资料", substring = true))
         rule.waitForIdle()
         // 同步修正（2.0.5）：语义坐标可能滞后于实际视口，边缘节点点击会落空；
         // 循环“小步上滚＋真实触摸点击”直到资料对话框出现，业务断言全部保留。
         rule.waitUntil(20000){
             if(rule.onAllNodesWithContentDescription("关闭资料").fetchSemanticsNodes().isEmpty()){
                 runCatching{scrollable.performTouchInput{swipeUp(durationMillis=200,startY=centerY,endY=centerY-120)}}
-                runCatching{rule.onNodeWithText("打开你提供的讲解与例题").performTouchInput{click(center)}}
+                runCatching{rule.onNode(hasText("打开本地资料", substring = true)).performTouchInput{click(center)}}
             }
             rule.onAllNodesWithContentDescription("关闭资料").fetchSemanticsNodes().isNotEmpty()
         }

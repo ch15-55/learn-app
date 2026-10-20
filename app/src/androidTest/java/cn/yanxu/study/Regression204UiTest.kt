@@ -25,7 +25,7 @@ class Regression204UiTest {
         android.os.ParcelFileDescriptor.AutoCloseInputStream(fd).use { it.readBytes() }
     }
     @Before fun setup() = runBlocking(Dispatchers.IO) {
-        assertEquals("yanxu-independent203-review", InstrumentationRegistry.getArguments().getString("ownedAvd"))
+        DeviceGuard.requireOwnedEmulator()
         assertTrue(android.os.Build.HARDWARE in listOf("ranchu", "goldfish"))
         AiKeyStore(app).clear()
         app.database.clearAllTables()

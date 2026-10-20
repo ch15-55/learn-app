@@ -14,7 +14,7 @@ class Regression204QuizEvidenceTest {
     private val repo get() = app.repository
     private val id = "quiz-evidence-204"
     @Before fun setup() = runBlocking(Dispatchers.IO) {
-        assertEquals("yanxu-independent203-review", InstrumentationRegistry.getArguments().getString("ownedAvd"))
+        DeviceGuard.requireOwnedEmulator()
         assertTrue(android.os.Build.HARDWARE in listOf("ranchu", "goldfish"))
         app.database.clearAllTables()
         repo.initialize(false)
