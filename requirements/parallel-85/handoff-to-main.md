@@ -121,8 +121,8 @@
 ### Git 结果
 
 - 分支：`codex/parallel-85-20261020`
-- 本地 `git rev-parse HEAD`：`c85357d2da097b51feefb23b185b9c142f0b737c`
-- 远端 `git ls-remote origin refs/heads/codex/parallel-85-20261020`：`c85357d2da097b51feefb23b185b9c142f0b737c`
-- 检查：`python tools/git_backup_check.py` 通过（两次暂存分别为 2 文件 16,484 字节、9 文件 53,951 字节，problems=0）；`git diff --cached --check` 无空白错误。
+- 内容提交：`1d73174`（分析器与证据）、`c85357d`（全部文档）
+- 回填本节的提交紧随其后，是分支 HEAD；**以 `git rev-parse HEAD` 与 `git ls-remote origin refs/heads/codex/parallel-85-20261020` 的实时输出为准**，两者一致即已推送。
+- 检查：`python tools/git_backup_check.py` 通过（各批 2 文件 16,484 字节、9 文件 53,951 字节、1 文件 8,408 字节，problems=0）；`git diff --cached --check` 无空白错误。
 - 未入库：真实课表原始导出、课名、姓名、院校、Key、APK、缓存。
 - 说明：Git 快照是文档与分析器备份，不等于功能已验收，也不替代手机学习数据备份。
