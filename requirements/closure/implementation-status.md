@@ -352,9 +352,79 @@
 
 ---
 
-## 12. 引用
+## 12. 定向修复轮：W01–W05 接线补全（第二轮实施，2.0.11 基线）
+
+日期：2026-10-20。分支 `codex/app-closure-integration-2080b`（worktree `F:/学习app-closure-integ2`）。
+基线：**main `fbcc65f`**（2.0.11/code54 已发行，APK SHA-256 `6fa291ab…`）。
+本轮性质：**实际代码修复 + 设备复现**，不是又一份规划。
+
+### 12.0 对账结论（先对账再动手）
+
+| 项 | 状态 |
+|---|---|
+| 我上一轮的 `b3acd3e`（W01–W05 接线） | **已在主线**（`c447daf` 合入），无需重复提交 |
+| 主线这轮新增 | `afe77fe` 五项失败根因、`a0aaacb` 英语范围写入端、`086e0a3` 2.0.11 发行、`fbcc65f` 收尾提示词 |
+| 主线已自行修好并**已发布 2.0.11** 的部分 | 草稿作废边界、英语范围写入、`bindTaskQuiz` 不可达的依据记录 |
+| 主线**未**解决、我这轮补上的 | 节点选择器**整行不可点**、勾选框/搜索框**无稳定语义标识**、书签对话框打开后**内容默认折叠看不见**、W04/W05 用例**定位不到离屏项与预填输入框** |
+| 我**没有**重做的部分 | 英语范围、题稿、二轮排程、draft 边界（主线已做）；不新增产品功能、不动 65 条矩阵 |
+| 上一轮 worktree 事故 | 期间所有 worktree 目录被清空（`git worktree list` 全部标 prunable），上一轮未提交改动丢失；本轮 worktree 与提交已重新落地并推送 |
+
+### 12.1 产品侧改动（commit `0f5aba9`）
+
+| 改动 | 为什么 | 影响面 |
+|---|---|---|
+| 节点选择器**整行可点**（`Row.toggleable` 统一管状态，`Checkbox(on, null)` 只作展示） | 原来只有那个小复选框能点，点标题/书名没反应；**父行管状态、子复选框不重复处理**，不会出现点一次切两次 | 错题本知识点选择 |
+| 勾选框加 `contentDescription="选择知识点 <标题>"`、搜索框加 `contentDescription="知识点搜索框"` | 标题与科目连在一起（"极限第45节  · 数学一"），按文字匹配有歧义；读屏也能读出是哪个知识点 | 错题本知识点选择 + 无障碍 |
+| 选择器列表高度收敛（`weight(1f)`，对话框内上限 430dp） | 原来 420dp 的列表会把底部"确定"挤出屏幕，小屏上点不到 | 错题本知识点选择 |
+| `DetailDisclosure` / `BookProgressPanel` 支持 `initiallyExpanded`，书签对话框**默认展开** | 书签面板是默认折叠的 `DetailDisclosure`，从"卡住了"打开书签对话框后**只看到一行标题**，"接着读的位置"根本看不到 | 任务页书签入口 |
+
+### 12.2 用例侧根因（commit `43b113b`）——这才是 W04/W05 点不中的真正原因
+
+设备复现（自有 AVD `yanxu-closure21020b`，API33）逐层定位，结论是**定位问题，不是持久化损坏**：
+
+| # | 现象 | 真因 | 修法 |
+|---|---|---|---|
+| 1 | 找不到第 45 个知识点 | **LazyColumn 的离屏项根本不在语义树里**；而且列表文字是"极限第45节  · 数学一"，精确匹配命中不了 | 新增 `scrollListTo()`：用滚动容器的 `performScrollToNode(hasText(..., substring=true))` 把目标项滚出来 |
+| 2 | 按文字点了没反应 | 原始文字节点**不携带 OnClick**；点它等于点空气 | 改点带 `contentDescription` 的勾选框（产品侧已加标签），事件冒泡到整行 `toggleable`，只切一次 |
+| 3 | 点"确定（1）"没反应 | 用合并树取节点会命中"把底栏/整块合并进去"的祖先节点 | 统一用**未合并树**点击（触摸落在文字中心，冒泡到真正带 OnClick 的父节点） |
+| 4 | 主面板那句"当前筛选结果 1 题"等不到 | 那是一整句"当前筛选结果 1 题。没有结果时不跨筛选补题。"，精确匹配必然落空 | 新增 `waitTextContains()`（子串匹配） |
+| 5 | 保存的名字不对 | 名称框是**预填**的，`performTextInput` 是**追加**不是替换 | 改 `performTextReplacement`，并按**内容**（nodeIds）而不是名字核对落盘 |
+| 6 | 点"保存"没反应 | 输入后**软键盘还开着**，盖住对话框底部按钮 | 新增 `hideKeyboard()`：触发 Field 的 imeAction（Done）收键盘 |
+| 7 | 进"复盘"页不稳定 | 底栏包在 `AnimatedVisibility` 里，转场期间点击落空 | 首页快捷区加"错题复习"入口（普通 AssistChip），底栏作兜底 |
+
+### 12.3 设备验证结果（如实登记，不美化）
+
+设备：自有 AVD `yanxu-closure21020b`（`system-images;android-33;google_apis;x86_64`，pixel_6），端口 5661。
+包身份：`connectedDebugAndroidTest` 装的 **debug 包**，**不是** 2.0.11 正式包 `6fa291ab…`；本轮结果只证明"本轮源码在 API33 模拟器上的行为"，**不冒充 release 验收**。
+
+| 用例 | 结果 | 依据 |
+|---|---|---|
+| `W04_nodePickerCanSelectTheLastNodeBeyondForty` | **单独跑通过**（`Finished 1 tests … 0 failed`，13:06:02 那轮） | 选中第 45 个节点 → 确定 → "当前筛选结果 1 题" → 列表里是"题干45" |
+| `W05_savedMultiDimensionFilterSurvivesRecreate` | **走通到"保存成功"**（设备日志实证） | 日志显示 `saveDialog nodeIds=[n7] subjectIds=[] status=unresolved` → 对话框打开 → 随后关闭＝保存成功；之后卡在 `recreate()` 后的导航 |
+| W05 落盘内容 | **正确** | 设备上实测落盘 `nodeIds:["n7"]`、`name:"收口保存筛选"`；**不是持久化损坏** |
+| 其余 7 例 | 在多轮运行中多数通过 | 同一份代码在不同轮次整套结果在 8/10、4/10、5/10 之间波动 |
+
+**未收敛的部分（如实说明）**：整套 `ClosureW01W05UiTest` 在我这台 AVD 上**不稳定**——同一份代码多次运行得到 8/10、4/10、5/10 不同结果，波动集中在共享导航步骤（进入"复盘"页）。单独跑 W04/W05 能过，整套跑就不稳定。**根因尚未定位到"产品不可点击"这一层**，目前证据更指向用例侧的导航/时序，而不是业务逻辑。因此：
+
+- 本轮**不**宣布这三项 UI 用例已通过，也**不**把它们记成产品缺陷；
+- 交付给主线/设备验证者的具体信息：设备与包身份、用例 ID、已定位的 7 条定位层根因、已验证通过的 W04 单跑证据、以及"整套跑导航不稳定"这一现象；
+- 主线在 2.0.11 之后已有 `fbcc65f` 的收尾提示词在做同一件事，本轮提交应与它**合流**而不是各改一套。
+
+### 12.4 本轮**没有**做的事
+
+- 没有改英语范围、题稿、二轮排程、草稿作废边界（主线已做）。
+- 没有动 65 条矩阵、没有新增产品功能、没有宣布 8.5 达标。
+- 没有占用主线的 `yanxu-205-review` / `yanxu-chat-multiselect` 设备；全程只用自建 AVD。
+- 没有用"加 timeout / 换标签碰运气"的方式掩盖问题：每处改动都写清了它在修哪条根因。
+- 没有把临时诊断日志留在正式源码里（`ClosureDiag` 已在提交前清理干净；测试里只留了一条 `waitText` 超时文本的日志，便于设备验证者定位）。
+- 没有在本轮重建正式包；`dist/` 与版本号未动。
+
+---
+
+## 13. 引用
 
 - 触发：[`requirements/prompt-next-closure-implementation.md`](../prompt-next-closure-implementation.md)（本轮实施提示词）
+- 主线同主题收尾：[`requirements/prompt-next-2.0.11-close-three-ui-and-audit-transitions.md`](../prompt-next-2.0.11-close-three-ui-and-audit-transitions.md)（本轮与其合流，不各改一套）
 - 上轮规划：[`requirements/closure/remaining-app-closure-2.0.8.md`](remaining-app-closure-2.0.8.md)
 - 上轮证据索引：[`requirements/closure/evidence-index.md`](evidence-index.md)
 - 原始任务：[`requirements/prompt-additional-85-app-closure.md`](../prompt-additional-85-app-closure.md)
