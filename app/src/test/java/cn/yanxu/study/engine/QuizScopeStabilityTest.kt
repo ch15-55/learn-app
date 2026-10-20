@@ -32,8 +32,8 @@ class QuizScopeStabilityTest {
         书籍：张宇《基础30讲·线性代数分册》
         小步序号：1
         章节：线性代数 → 矩阵与逆矩阵
-        今天只读：打开「线性代数」中「矩阵与逆矩阵」小节，只读「矩阵运算」的$paragraphs。
-        今天只做：本小节基础例题/配套习题，从第一道未做题开始只做$count 道；先遮住解答，核对后结束。 最后用${minutes}分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。
+        今天只读：打开「线性代数」中「矩阵与逆矩阵」小节，只读「矩阵运算」的第3页起的$paragraphs。
+        今天只做：本小节基础例题/配套习题，从第4题起只做$count 道；先遮住解答，核对后结束。 最后用${minutes}分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。
         收尾：完成对应5题小测；时间到了可以停，不追加整章任务。
         轮次：基础
         单元：math-050#0
@@ -107,8 +107,8 @@ class QuizScopeStabilityTest {
             taskId = "h6:math-050#0", unitId = "math-050#0", nodeId = "math-050",
             assessmentId = "assess-math-050", kind = "基础", objective = "矩阵运算、初等变换、逆矩阵",
             questions = emptyList(),
-            readStep = "打开「线性代数」中「矩阵与逆矩阵」小节，只读「矩阵运算」的本小节讲解与例题。",
-            workStep = "本小节基础例题/配套习题，从第一道未做题开始只做7 道；先遮住解答，核对后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。"
+            readStep = "打开「线性代数」中「矩阵与逆矩阵」小节，只读「矩阵运算」的第3页起的本小节讲解与例题。",
+            workStep = "本小节基础例题/配套习题，从第4题起只做7 道；先遮住解答，核对后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。"
         )
         assertTrue("题量变了不该让题稿声明的步骤对不上", authoredStepMatches(shortTask, paper))
     }
@@ -125,8 +125,23 @@ class QuizScopeStabilityTest {
     }
 
     @Test fun pageAndExerciseNumbersKeepBeingNormalized() {
-        val turned = longTask.copy(customSource = longTask.customSource.replace("第3页", "第9页").replace("第4题", "第12题"))
+        // 材料里必须真的有页码和题号，否则这条用例什么也证明不了（曾经是空转）。
+        assertTrue("材料里要有真实页码",longTask.customSource.contains("第3页"))
+        assertTrue("材料里要有真实题号",longTask.customSource.contains("第4题"))
+        val turned=longTask.copy(customSource=longTask.customSource.replace("第3页", "第9页").replace("第4题", "第12题"))
+        assertTrue("换页码和题号后材料确实变了",turned.customSource!=longTask.customSource)
         assertEquals("页码和题号变化不算换内容", quizScopeFingerprint(longTask, progress), quizScopeFingerprint(turned, progress))
+        assertEquals("页码和题号变化也不算换学习内容", quizScopeIdentity(longTask, progress), quizScopeIdentity(turned, progress))
         assertTrue(stableQuizScope(longTask.customSource).contains("单元：math-050#0"))
+    }
+
+    /** 页码题号不算换内容，但学习内容变了必须换范围身份，范围检查不能被削弱。 */
+    @Test fun differentUnitEditionOrRoundHasDifferentIdentity() {
+        val otherUnit=task(longTask.customSource.replace("单元：math-050#0", "单元：math-050#1"), 90)
+        assertNotEquals("换了单元必须换范围身份", quizScopeIdentity(longTask, progress), quizScopeIdentity(otherUnit, progress))
+        val otherRound=task(longTask.customSource.replace("轮次：基础", "轮次：二轮"), 90)
+        assertNotEquals("换了轮次必须换范围身份", quizScopeIdentity(longTask, progress), quizScopeIdentity(otherRound, progress))
+        val otherEdition=progress.copy(edition="2027版")
+        assertNotEquals("换了教材版本必须换范围身份", quizScopeIdentity(longTask, progress), quizScopeIdentity(longTask, otherEdition))
     }
 }

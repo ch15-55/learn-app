@@ -65,7 +65,10 @@ class Deep177DeviceTest {
         manager.restore(cleanPreview)
         val safety=latestSafety()
         val preview=manager.preview(Uri.fromFile(safety))
-        assertTrue(preview.omittedAttachments.contains("deep-lost.jpg"))
+        // 缺损清单用的是备份里的归档身份（evidence/<文件名>），和缺损说明、恢复时的过滤条件是同一个身份；
+        // 这里按文件名核对，并要求缺损说明点名同一份附件，两处说法必须一致。
+        assertTrue("缺失附件必须被列出来",preview.omittedAttachments.any{it.substringAfterLast('/')=="deep-lost.jpg"})
+        assertTrue("缺损说明必须点名同一份缺失附件",preview.safetyNote.contains("deep-lost.jpg"))
         assertTrue(preview.safetyNote.contains("解除图片关联"))
         manager.restore(preview)
         val wrong=repo.dao.wrong().single()
@@ -131,13 +134,24 @@ class Deep177DeviceTest {
         repo.bindTaskQuiz(task.id,original,objective="错题选项顺序")
         repo.putRecord("quiz-draft:${task.id}",QuizDraft(active=true,questions=original))
         repo.saveQuiz(task.id,listOf(listOf(1))+List(4){listOf(0)},0)
+        // 换卷路径：App 重新配卷时可能给出同内容、不同选项顺序的新卷。新卷必须重新绑定，
+        // 草稿跟着新卷走；选择按“选了哪个词”保存，不按旧下标。
         val shuffled=original.map{it.copy(options=it.options.reversed(),answers=listOf(3))}
+        repo.bindTaskQuiz(task.id,shuffled,objective="错题选项顺序")
         repo.putRecord("quiz-draft:${task.id}",QuizDraft(active=true,questions=shuffled))
         repo.saveQuiz(task.id,listOf(listOf(0))+List(4){listOf(3)},0)
         val saved=parseWrongSnapshot(repo.dao.wrong().single().solution)!!
+        // 同题只换了选项顺序，必须合并成一行错题，两次作答各自保留当时的选项顺序和选择。
+        assertEquals(2,saved.allAttempts.size)
+        val first=saved.allAttempts.first()
+        assertEquals(listOf("错误甲"),first.selected.map{first.options!![it]})
         val last=saved.allAttempts.last()
         assertEquals(listOf("错误丙"),last.selected.map{last.options!![it]})
-        assertEquals(2,saved.allAttempts.size)
+        // 负例：上一轮的草稿和当前卷不是同一份时必须拒收，不能把旧下标记到新卷上。
+        repo.putRecord("quiz-draft:${task.id}",QuizDraft(active=true,questions=original))
+        val stale=runCatching{repo.saveQuiz(task.id,listOf(listOf(0))+List(4){listOf(3)},0)}
+        assertTrue("旧草稿不能记到新卷上",stale.isFailure)
+        assertTrue(stale.exceptionOrNull()!!.message!!.contains("不一致"))
     }
 
     @Test fun legacyWrongMergeKeepsOneRowWhenTheSameQuestionIsMissedAgain()=runBlocking {
@@ -205,7 +219,13 @@ class Deep177DeviceTest {
         val earlier=LearningTask("deep-earlier",earlierNode,today.minusDays(3).toString(),"已经学过",25,status="已完成")
         val task=LearningTask("deep-bound",current.id,today.toString(),"今天的五题",30,customSource="书籍：当前小节")
         repo.dao.putTasks(listOf(earlier,task))
-        assertTrue(taskQuiz(repo.snapshot(),task).message.contains("还没有定制小测"))
+        // 没绑卷时必须给出真实原因：这道题的范围能定位（scope 非空），缺的是这一单元的题稿，
+        // 所以 reason 是 no_paper，说明里点名当前小节，且不许用“准备中”占位。
+        val missing=taskQuiz(repo.snapshot(),task)
+        assertTrue("没绑卷时不能给题",missing.questions.isEmpty())
+        assertEquals("缺卷必须给出真实原因",QuizMiss.NO_PAPER,missing.reason)
+        assertTrue("缺卷说明要指出当前范围",missing.scopeLabel.isNotBlank() && missing.message.contains(missing.scopeLabel))
+        assertFalse("缺卷不能用“准备中”占位",missing.message.contains("准备中"))
         repo.bindSampleQuiz(task,"当前任务知识点")
         val unlearned=runCatching{repo.bindTaskQuiz(task.id,repo.questions(repo.snapshot(),task),objective="当前任务知识点",fusionNodeIds=listOf("not-learned-yet"))}
         assertTrue(unlearned.isFailure)
@@ -217,17 +237,21 @@ class Deep177DeviceTest {
         assertFalse(firstPaper.first().isApplied())
         repo.saveQuiz(task.id,firstPaper.map{it.answers},0)
         repo.saveQuiz(task.id,firstPaper.map{q->listOf(q.options.indices.first{index->index !in q.answers})},1)
+        // 重测同一任务：还是同一份卷（题号、题干、选项顺序都不变），不混别的卷的结果。
         val again=repo.questions(repo.snapshot(),task)
         assertEquals(firstPaper.map{it.id},again.map{it.id})
+        assertEquals(firstPaper.map{it.orderedSeal()},again.map{it.orderedSeal()})
         val attempts=repo.snapshot().attempts.filter{it.taskId==task.id}
         assertEquals(2,attempts.size)
         assertEquals(1,attempts.firstObjectiveIds().size)
         val moved=task.copy(date=today.plusDays(4).toString())
         repo.dao.putTasks(listOf(moved))
         assertEquals(firstPaper.map{it.id},taskQuiz(repo.snapshot(),moved).questions.map{it.id})
+        // 负例：换了学习小节，原卷必须失效并要求重新配题，不能拿旧卷冒充同一份。
         val changed=moved.copy(customSource="书籍：另一小节")
         repo.dao.putTasks(listOf(changed))
         val stale=taskQuiz(repo.snapshot(),changed)
         assertTrue(stale.questions.isEmpty() && stale.stale && stale.message.contains("重新配题"))
+        assertEquals("失效原因也要是真实原因",QuizMiss.NO_PAPER,stale.reason)
     }
 }
