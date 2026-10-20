@@ -244,7 +244,8 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     }, currentFilter = filter)
     if (printOpen) PrintSheetDialog(vm, s, pool.map { it.wrong.id }, onClose = { printOpen = false })
     // W04：节点选择器替代静默 take(40)。
-    if (nodePickerOpen) NodePickerDialog(s, nodeFilter, onConfirm = { nodeFilter = it }, onClose = { nodePickerOpen = false })
+    // 2.0.12 修复：点「确定」原来只写筛选、不关对话框，选择器会一直挡在筛选面板前面。
+    if (nodePickerOpen) NodePickerDialog(s, nodeFilter, onConfirm = { nodeFilter = it; nodePickerOpen = false }, onClose = { nodePickerOpen = false })
     // W05：保存当前筛选。
     if (saveFilterOpen) SaveWrongFilterDialog(
         vm = vm, s = s,

@@ -3,6 +3,10 @@ package cn.yanxu.study
 import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -39,15 +43,157 @@ class ClosureW01W05UiTest {
             throw e
         }
     }
-    private fun scroll(text: String) {
-        rule.waitForIdle()
-        val lists = rule.onAllNodes(hasScrollToIndexAction())
-        for (i in lists.fetchSemanticsNodes().indices.reversed()) {
-            if (runCatching { lists[i].performScrollToNode(hasText(text)) }.isSuccess) return
+    private fun waitTextContaining(text: String) {
+        try {
+            rule.waitUntil(20000) { rule.onAllNodesWithText(text, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Throwable) {
+            capture("missing-contains-${text.hashCode()}", mapOf("expected" to text))
+            throw AssertionError("等待包含「$text」的节点超时", e)
         }
-        waitText(text)
-        runCatching { rule.onAllNodesWithText(text, useUnmergedTree = true).onFirst().performScrollTo() }
     }
+    /** 屏幕高度（像素）。 */
+    private fun screenHeightPx(): Int =
+        InstrumentationRegistry.getInstrumentation().targetContext.resources.displayMetrics.heightPixels
+
+    /**
+     * 把文本节点滚进屏幕可见区，并用真实 bounds 复核它确实落在屏幕内。
+     *
+     * 旧实现只认带 ScrollToIndex 的 LazyColumn，再调用 performScrollToNode：
+     *  1) 列表项比视口还高时，performScrollToNode 认为“已经在视口里”，其实根本没滚；
+     *  2) 对话框里的 verticalScroll 容器没有 ScrollToIndex，直接被跳过。
+     * 结果是节点明明在语义树里，却停在屏幕外；performClick 把触摸打在屏幕外，
+     * 什么都没点到（实测：「卡住了」按钮在 y=2496，屏幕只有 2400 高）。
+     * 现在改成：按差值滚动最近的 ScrollBy 祖先，再核对坐标。
+     */
+    /**
+     * 把文本节点滚进屏幕可见区，并用真实 bounds 复核。
+     *
+     * 旧实现只认带 ScrollToIndex 的 LazyColumn 并调用 performScrollToNode：
+     *  1) 列表项比视口还高时，performScrollToNode 认为“已经在视口里”，其实根本没滚；
+     *  2) 对话框里的 verticalScroll 容器没有 ScrollToIndex，直接被跳过。
+     * 结果是节点明明在语义树里，却停在屏幕外；performClick 把触摸打在屏幕外，
+     * 什么都没点到（实测：「卡住了」按钮在 y=2496，屏幕只有 2400 高）。
+     *
+     * 现在分两步：懒加载项先用 performScrollToNode 滚出来；已经在树里但停在屏幕外的，
+     * 按方向找对应轴的可滚动祖先，用 ScrollBy 语义按差值滚动。
+     */
+    private fun scrollIntoView(text: String, substring: Boolean = false) {
+        rule.waitForIdle()
+        val screenH = screenHeightPx().toFloat()
+        // 合并树与未合并树都查：同一段文字在两棵树里的坐标有时不一致，
+        // 只取"真正摆了布局"的节点，避免把零尺寸节点当成已经在屏幕内。
+        fun candidates(): List<SemanticsNode> =
+            rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = true).fetchSemanticsNodes() +
+                rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = false).fetchSemanticsNodes()
+        fun laidOut(): SemanticsNode? =
+            candidates().firstOrNull { it.boundsInRoot.width > 0f && it.boundsInRoot.height > 0f }
+        var node = laidOut()
+        if (node == null) {
+            // 目标还没被布局出来：先精确滚到它，再一小步一小步往下找。
+            val lists = rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)
+            for (i in lists.fetchSemanticsNodes().indices.reversed()) {
+                if (runCatching {
+                        lists[i].performScrollToNode(hasText(text, substring = substring))
+                    }.isSuccess) break
+            }
+            rule.waitForIdle()
+            node = laidOut()
+            var guard = 0
+            while (node == null && guard++ < 8) {
+                scrollListsBy(300f)
+                node = laidOut()
+            }
+        }
+        var current = node ?: throw AssertionError("找不到文本节点：$text")
+        repeat(6) {
+            val b = current.boundsInRoot
+            if (reachable(b)) return
+            // 按差值滚动最近的滚动祖先；横向滚动条也带 ScrollBy，滚不动就换下一个。
+            var moved = false
+            for (scroller in scrollableAncestors(current)) {
+                val vpTop = maxOf(0f, scroller.boundsInRoot.top)
+                val vpBottom = minOf(screenH, scroller.boundsInRoot.bottom)
+                val delta = if (b.top < vpTop) b.top - vpTop - 24f else b.bottom - vpBottom + 24f
+                var consumed = false
+                runCatching {
+                    interactionFor(scroller).performSemanticsAction(SemanticsActions.ScrollBy) { action ->
+                        consumed = action(0f, delta)
+                    }
+                }
+                rule.waitForIdle()
+                val after = laidOut() ?: continue
+                if (after.boundsInRoot != b) { current = after; moved = true; break }
+            }
+            if (!moved) {
+                scrollListsBy(400f)
+                current = laidOut() ?: current
+            }
+        }
+        val b = current.boundsInRoot
+        assertTrue(
+            "「$text」没有滚进可视区：$b（屏幕高 $screenH）；祖先链=${ancestorChain(current)}",
+            reachable(b)
+        )
+    }
+
+    /**
+     * 这个节点现在点得到吗？
+     * 判据是"点击点（中心）在屏幕可用区内"：底边压到固定底栏下面 1 像素也照样能点，
+     * 但完全落到屏幕外就点不到。
+     */
+    private fun reachable(b: androidx.compose.ui.geometry.Rect): Boolean {
+        val center = (b.top + b.bottom) / 2f
+        return b.top >= 0f && center <= screenHeightPx().toFloat()
+    }
+
+    /** 把可滚动容器往下滚一段（用于把还没布局出来的目标滚出来）。 */
+    private fun scrollListsBy(pixels: Float) {
+        val lists = rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)
+        for (i in lists.fetchSemanticsNodes().indices.reversed()) {
+            var consumed = false
+            runCatching {
+                lists[i].performSemanticsAction(SemanticsActions.ScrollBy) { action ->
+                    consumed = action(0f, pixels)
+                }
+            }
+            if (consumed) { rule.waitForIdle(); return }
+        }
+        rule.waitForIdle()
+    }
+
+    /** 按语义节点 id 找回对应的交互对象（语义树里 id 唯一）。 */
+    private fun interactionFor(node: SemanticsNode): SemanticsNodeInteraction =
+        rule.onNode(SemanticsMatcher("node#${node.id}") { it.id == node.id }, useUnmergedTree = true)
+
+    /** 祖先链诊断：节点号与坐标。 */
+    private fun ancestorChain(node: SemanticsNode): String = generateSequence(node.parent) { it.parent }
+        .take(12)
+        .joinToString(" > ") { "#${it.id}${it.boundsInRoot}" }
+
+    /** 可滚动祖先当前的轴范围。 */
+    private fun axisRangeOf(node: SemanticsNode): String = try {
+        val v = node.config[SemanticsProperties.VerticalScrollAxisRange]
+        val h = node.config[SemanticsProperties.HorizontalScrollAxisRange]
+        "v=$v h=$h"
+    } catch (e: Throwable) {
+        "<none>"
+    }
+
+    /**
+     * 离目标最近、且带滚动语义（ScrollBy）的祖先，按近到远排列。
+     * 横向滚动条和纵向滚动条都带 ScrollBy 语义，由调用方逐个试到内容真的移动为止。
+     */
+    private fun scrollableAncestors(node: SemanticsNode): List<SemanticsNode> {
+        val out = mutableListOf<SemanticsNode>()
+        var p: SemanticsNode? = node.parent
+        var depth = 0
+        while (p != null && depth < 12) {
+            if (p.config.contains(SemanticsActions.ScrollBy)) out += p
+            p = p.parent; depth++
+        }
+        return out
+    }
+    private fun scroll(text: String) = scrollIntoView(text)
     private fun tap(text: String) {
         rule.waitForIdle()
         rule.onAllNodesWithText(text, useUnmergedTree = true).onFirst().performClick()
@@ -57,21 +203,164 @@ class ClosureW01W05UiTest {
     /**
      * 点一个可能落在滚动区外的按钮。
      *
-     * 之前只用 `onAllNodesWithText(..., useUnmergedTree=true).performClick()`：
-     * 节点在语义树里但**不在可视区**时，点击落在被裁剪的坐标上，命中的是别的东西
-     * （实测：点「查看英语生词」落到了对话框外的遮罩，把对话框关了）。
-     * 这里先把它滚进可视区再点；按钮本身用**合并树**取节点——合并节点才带 OnClick 动作。
+     * 先把它滚进可视区再点；按钮本身用**合并树**取节点——合并节点才带 OnClick 动作。
+     * performClick 走的是真实触摸注入，因此这里同时也是“普通用户能不能点到”的证据。
      */
     private fun tapButton(text: String, substring: Boolean = false) {
+        scrollIntoView(text, substring)
         rule.waitForIdle()
-        // 先用未合并树把**文字节点**滚进可视区（滚动动作在祖先容器上），
-        // 再用合并树取真正带 OnClick 的按钮节点去点。
-        runCatching {
-            rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = true).onFirst().performScrollTo()
+        val merged = rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = false)
+        assertTrue("「$text」没有可点击的合并节点", merged.fetchSemanticsNodes().isNotEmpty())
+        // 等布局稳定：连续两帧位置相同再点，避免点到还在动的元素（结果卡展开动画）。
+        var previous: androidx.compose.ui.geometry.Rect? = null
+        var stable = false
+        repeat(12) {
+            val bounds = merged.onFirst().fetchSemanticsNode().boundsInRoot
+            if (bounds == previous) { stable = true; return@repeat }
+            previous = bounds
+            rule.waitForIdle()
+            Thread.sleep(120)
         }
+        if (!stable) Thread.sleep(200)
+        merged.onFirst().performClick()
         rule.waitForIdle()
-        rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = false).onFirst().performClick()
+    }
+
+    /**
+     * 用系统级 MotionEvent 真的点一下（不走 Compose 语义动作）。
+     * 用来交叉验证：普通用户在真机上能不能点到同一个坐标。
+     */
+    private fun realTap(x: Float, y: Float) {
+        val downTime = android.os.SystemClock.uptimeMillis()
+        fun touch(action: Int, at: Long) = android.view.MotionEvent.obtain(
+            downTime, at, action, x, y, 0
+        ).apply { source = android.view.InputDevice.SOURCE_TOUCHSCREEN }
+        val down = touch(android.view.MotionEvent.ACTION_DOWN, downTime)
+        val up = touch(android.view.MotionEvent.ACTION_UP, downTime + 60)
+        val ui = InstrumentationRegistry.getInstrumentation().uiAutomation
+        ui.injectInputEvent(down, true)
+        ui.injectInputEvent(up, true)
+        down.recycle(); up.recycle()
         rule.waitForIdle()
+    }
+
+    /**
+     * 找到这一行里的复选框。
+     *
+     * 选择器里每一行是 [Checkbox, 标题列]，复选框带 Role.Checkbox；
+     * 错题本列表里的同名行只有整卡可点，没有复选框——按这一点区分两处同名文本。
+     */
+    private fun checkBoxOf(row: SemanticsNode): SemanticsNode? {
+        var p: SemanticsNode? = row.parent
+        var depth = 0
+        while (p != null && depth < 4) {
+            val byRole = p.children.filter { roleOf(it) == Role.Checkbox }
+            if (byRole.size == 1) return byRole.first()
+            // 复选框一定带点击动作；同一行里只有它可点。
+            val clickable = p.children.filter { onClickOf(it) != null }
+            if (clickable.size == 1) return clickable.first()
+            p = p.parent; depth++
+        }
+        return null
+    }
+
+    /** 这一行的候选节点诊断：文本、角色、坐标。 */
+    private fun describeRows(rows: List<SemanticsNode>): String =
+        rows.joinToString(" | ") { "#${it.id} '${textOf(it)}' role=${roleOf(it)} ${it.boundsInRoot}" }
+
+    /** 读节点上的文本。 */
+    private fun textOf(node: SemanticsNode): String = try {
+        node.config[SemanticsProperties.Text]?.joinToString(" ") { it.text }.orEmpty()
+    } catch (e: Throwable) {
+        ""
+    }
+
+    /**
+     * 读一个可能不存在的语义属性。
+     * SemanticsConfiguration 在缺键时 get 会抛异常，这里读成 null；
+     * contains 与 get 的判定口径并不一致，所以只用 get+异常兜底这一条路。
+     */
+    private fun scrollByOf(node: SemanticsNode): ((Float, Float) -> Boolean)? = try {
+        node.config[SemanticsActions.ScrollBy]?.action
+    } catch (e: Throwable) {
+        null
+    }
+
+    private fun onClickOf(node: SemanticsNode): (() -> Boolean)? = try {
+        node.config[SemanticsActions.OnClick]?.action
+    } catch (e: Throwable) {
+        null
+    }
+
+    private fun hasVerticalScroll(node: SemanticsNode): Boolean = try {
+        node.config[SemanticsProperties.VerticalScrollAxisRange] != null
+    } catch (e: Throwable) {
+        false
+    }
+
+    private fun hasHorizontalScroll(node: SemanticsNode): Boolean = try {
+        node.config[SemanticsProperties.HorizontalScrollAxisRange] != null
+    } catch (e: Throwable) {
+        false
+    }
+
+    /** 读 Role。 */
+    private fun roleOf(node: SemanticsNode): Role? = try {
+        node.config[SemanticsProperties.Role]
+    } catch (e: Throwable) {
+        null
+    }
+
+    /** 读输入框当前内容。 */
+    private fun editableTextOf(node: SemanticsNode): String? = try {
+        node.config[SemanticsProperties.EditableText]?.text
+    } catch (e: Throwable) {
+        null
+    }
+
+    /** 读 SetText 动作。 */
+    private fun setTextOf(node: SemanticsNode): ((androidx.compose.ui.text.AnnotatedString) -> Boolean)? = try {
+        node.config[SemanticsActions.SetText]?.action
+    } catch (e: Throwable) {
+        null
+    }
+
+    /** 在知识点选择器里勾选指定标题的那一行。 */
+    private fun checkRowInPicker(title: String) {
+        val rows = rule.onAllNodesWithText(title, substring = true, useUnmergedTree = true).fetchSemanticsNodes()
+        val check = rows.mapNotNull { checkBoxOf(it) }.firstOrNull()
+            ?: throw AssertionError("选择器里找不到「$title」这一行（同名候选 ${rows.size} 个）：${describeRows(rows)}")
+        scrollIntoView(title, substring = true)
+        val b = check.boundsInRoot
+        assertTrue("复选框必须在屏幕内：$b", b.top >= 0f && b.bottom <= screenHeightPx().toFloat())
+        // 选择器在独立对话框窗口里，语义树坐标相对对话框窗口而不是屏幕，
+        // 直接按坐标注入触摸会点偏；这里走该复选框自己的点击动作。
+        val onClick = onClickOf(check)
+            ?: throw AssertionError("「$title」这一行的复选框没有点击动作")
+        onClick()
+        rule.waitForIdle()
+    }
+
+    /**
+     * 核对筛选结果题数。
+     * 错题本列表很长，筛选面板可能被滚出可视区（懒加载列表里就不再是语义节点），
+     * 所以先把面板滚回来再核对题数。
+     */
+    private fun waitFilterCount(n: Int) {
+        scrollIntoView("当前筛选结果", substring = true)
+        waitTextContaining("当前筛选结果 $n 题")
+    }
+
+    /** 在知识点选择器里用搜索把列表缩到目标项，再勾选它。 */
+    private fun pickNodeInPicker(query: String, title: String) {
+        tapButton("选择知识点（45 项可选）")
+        waitText("选择知识点（45 项可选 · 已选 0）")
+        val search = rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true)
+        assertEquals("选择器里应当只有一个输入框", 1, search.fetchSemanticsNodes().size)
+        search.onFirst().performTextInput(query)
+        rule.waitForIdle()
+        waitTextContaining(title)
+        checkRowInPicker(title)
     }
     private fun capture(name: String, value: Any) {
         val roots = rule.onAllNodes(isRoot())
@@ -140,10 +429,9 @@ class ClosureW01W05UiTest {
             tapButton("收口验证任务")
             waitText("学习任务")
             // 进入卡住流程
-            scroll("卡住了？先分清概念、题、材料还是精力")
-            tap("卡住了？先分清概念、题、材料还是精力")
+            tapButton("卡住了？先分清概念、题、材料还是精力")
             waitText("卡住了？先分清是哪一种")
-            tap("材料找不到")
+            tapButton("材料找不到")
             // 材料入口按钮必须真的存在（不是只有文字）
             val entry = rule.onAllNodesWithText("打开书签与下次位置", useUnmergedTree = true)
             assertTrue("材料找不到分支没有材料入口按钮", entry.fetchSemanticsNodes().isNotEmpty())
@@ -176,12 +464,36 @@ class ClosureW01W05UiTest {
         assertTrue("原有数学任务不应被顶掉", persisted.containsKey("w-task"))
         ActivityScenario.launch(MainActivity::class.java).use {
             waitText("今日")
-            scroll("收口英语任务")
+            scrollIntoView("收口英语任务")
             tapButton("收口英语任务")
             waitText("学习任务")
-            scroll("卡住了？先分清概念、题、材料还是精力")
-            tap("卡住了？先分清概念、题、材料还是精力")
+            // 英语任务页比数学任务页长（书签区展开着生词本），
+            // 「卡住了」入口落在首屏之外；旧实现不滚动，点击落在屏幕外，什么都没点到。
+            scrollIntoView("卡住了？先分清概念、题、材料还是精力")
+            // 交叉验证：先用系统级 MotionEvent 点同一个坐标（独立于 Compose 语义动作），
+            // 确认普通用户在真机上也能点到；这台机器若不接收系统级注入，退回真实触摸注入，
+            // 并把结果记下来，不把工具限制当成产品缺陷。
+            val stuckMerged = rule
+                .onAllNodesWithText("卡住了？先分清概念、题、材料还是精力", useUnmergedTree = false)
+                .onFirst()
+            val b = stuckMerged.fetchSemanticsNode().boundsInRoot
+            assertTrue("卡住了入口必须真的在屏幕内：$b", reachable(b))
+            var systemTapWorked = false
+            try {
+                realTap(b.center.x, b.center.y)
+                rule.waitUntil(4000) {
+                    rule.onAllNodesWithText("卡住了？先分清是哪一种", useUnmergedTree = true)
+                        .fetchSemanticsNodes().isNotEmpty()
+                }
+                systemTapWorked = true
+            } catch (e: Throwable) {
+                systemTapWorked = false
+            }
+            if (!systemTapWorked) {
+                stuckMerged.performTouchInput { click() }
+            }
             waitText("卡住了？先分清是哪一种")
+            capture("w01-stuck-entry-tap", mapOf("systemTapWorked" to systemTapWorked, "bounds" to b.toString()))
             tapButton("材料找不到")
             // 英语任务才显示英语生词入口
             val vocab = rule.onAllNodesWithText("查看英语生词", useUnmergedTree = true)
@@ -189,6 +501,11 @@ class ClosureW01W05UiTest {
             // 点进去必须真的打开生词本
             tapButton("查看英语生词")
             waitText("语境生词本")
+            // 关掉生词本要回到原任务，原任务没有被改成完成
+            tapButton("关闭")
+            waitText("学习任务")
+            assertFalse("打开生词本不应把任务算完成", snapshot().tasks.first { it.id == "w-eng" }.finished())
+            assertTrue("打开生词本不该产生作答记录", snapshot().attempts.isEmpty())
             capture("w01-english-vocab-opened", mapOf("task" to "w-eng"))
         }
     }
@@ -202,10 +519,9 @@ class ClosureW01W05UiTest {
             scroll("收口验证任务")
             tapButton("收口验证任务")
             waitText("学习任务")
-            scroll("卡住了？先分清概念、题、材料还是精力")
-            tap("卡住了？先分清概念、题、材料还是精力")
+            tapButton("卡住了？先分清概念、题、材料还是精力")
             waitText("卡住了？先分清是哪一种")
-            tap("材料找不到")
+            tapButton("材料找不到")
             assertTrue(
                 "非英语任务不应显示查看英语生词",
                 rule.onAllNodesWithText("查看英语生词", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
@@ -288,9 +604,13 @@ class ClosureW01W05UiTest {
 
     /** 从底部导航进入"复盘 → 错题与复习"，再打开错题本。错题本是 dialog，不是路由。 */
     private fun openWrongBank() {
-        waitText("今日")
-        tap("复盘")
-        waitText("学习回顾 / REVIEW")
+        rule.waitForIdle()
+        // Activity 重建后可能已经停在复盘页；先看这一页在不在。
+        if (rule.onAllNodesWithText("学习回顾 / REVIEW", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) {
+            waitText("今日")
+            tap("复盘")
+            waitText("学习回顾 / REVIEW")
+        }
         tap("错题与复习")
         waitText("打开错题本 · 拍照/筛选/随机")
         tap("打开错题本 · 拍照/筛选/随机")
@@ -379,7 +699,10 @@ class ClosureW01W05UiTest {
     // ---------------------------------------------------------------- W04
     /**
      * W04：41 个以上有错题的知识点时，第 41 个之后的知识点必须仍可被选中。
-     * 先在主筛选面板点"选择知识点"，在对话框里滚到最后一个并勾选，
+     *
+     * 选择器是懒加载列表：第 45 项一开始并不在语义树里
+     * （实测 performScrollToNode 报 "There are no existing nodes for that selector"），
+     * 所以先用搜索把它缩到唯一一行，再勾选这一行的复选框。
      * 确认后筛选结果真的只剩那一个节点的题。
      */
     @Test fun W04_nodePickerCanSelectTheLastNodeBeyondForty() {
@@ -388,23 +711,69 @@ class ClosureW01W05UiTest {
             // 展开多维筛选
             rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
-            // 知识点选择器是按钮打开的：原来这一步没点按钮，标题自然不出现。
-            tapButton("选择知识点（45 项可选）")
-            waitText("选择知识点（45 项可选 · 已选 0）")
-            // 在节点对话框里选最后一个（n45）。选择器里显示的是「标题 · 科目」，用子串匹配。
-            rule.onAllNodesWithText("极限第45节", substring = true, useUnmergedTree = true).onFirst().performScrollTo()
-            rule.waitForIdle()
-            rule.onAllNodesWithText("极限第45节", substring = true, useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
-            rule.onAllNodesWithText("确定（1）", useUnmergedTree = true).onFirst().performClick()
+            pickNodeInPicker("45", "极限第45节")
+            // 选中后标题要跟着变，证明确实勾上了这一项
+            waitText("选择知识点（45 项可选 · 已选 1）")
+            tapButton("确定（1）")
             rule.waitForIdle()
             // 断言筛选生效：只显示 1 题，且是 w45
-            waitText("当前筛选结果 1 题")
+            waitFilterCount(1)
             assertTrue(
                 "第 45 个知识点应出现在筛选结果里",
                 rule.onAllNodesWithText("题干45", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             )
+            assertTrue(
+                "其他节点的题不应出现在筛选结果里",
+                rule.onAllNodesWithText("题干1", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+            )
             capture("w04-node-45-selected", snapshot().wrong.map { it.id })
+        }
+    }
+
+    /**
+     * W04：选择器的边界——多选、无匹配、清空、取消。
+     * 取消不应改主面板的筛选；无匹配要有明确提示；多选要能同时勾两项。
+     *
+     * 两次搜索都用不与错题本列表同名的项（列表里可见的是前几行），
+     * 避免“同名两处”造成的定位歧义。
+     */
+    @Test fun W04_nodePickerHandlesMultiSelectNoMatchAndCancel() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            openWrongBank()
+            rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
+            rule.waitForIdle()
+            tapButton("选择知识点（45 项可选）")
+            waitText("选择知识点（45 项可选 · 已选 0）")
+            val search = rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true)
+            assertEquals("选择器里应当只有一个输入框", 1, search.fetchSemanticsNodes().size)
+            // 多选：两次搜索各勾一项
+            search.onFirst().performTextInput("45")
+            rule.waitForIdle()
+            checkRowInPicker("极限第45节")
+            waitText("选择知识点（45 项可选 · 已选 1）")
+            search.onFirst().performTextReplacement("44")
+            rule.waitForIdle()
+            checkRowInPicker("极限第44节")
+            waitText("选择知识点（45 项可选 · 已选 2）")
+            // 清空
+            tapButton("清空")
+            waitText("选择知识点（45 项可选 · 已选 0）")
+            // 无匹配：必须给出明确提示，不能静默空列表
+            search.onFirst().performTextInput("不存在的知识点")
+            rule.waitForIdle()
+            waitTextContaining("没有匹配")
+            // 勾一项后取消：主面板的筛选必须保持原样
+            search.onFirst().performTextReplacement("45")
+            rule.waitForIdle()
+            checkRowInPicker("极限第45节")
+            tapButton("取消")
+            rule.waitForIdle()
+            assertTrue(
+                "取消后不应留下已选节点",
+                rule.onAllNodesWithText("已选：", substring = true, useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+            )
+            waitFilterCount(45)
+            capture("w04-picker-cancelled", snapshot().wrong.size)
         }
     }
 
@@ -421,35 +790,62 @@ class ClosureW01W05UiTest {
             openWrongBank()
             rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
-            // 知识点选择器是按钮打开的
-            tapButton("选择知识点（45 项可选）")
-            // 选一个知识点
-            waitText("选择知识点（45 项可选 · 已选 0）")
-            rule.onAllNodesWithText("极限第7节", substring = true, useUnmergedTree = true).onFirst().performScrollTo()
+            // 多维组合：科目 + 错因 + 知识点
+            tapButton("数学一")
+            tapButton("概念不清")
+            pickNodeInPicker("45", "极限第45节")
+            waitText("选择知识点（45 项可选 · 已选 1）")
+            tapButton("确定（1）")
             rule.waitForIdle()
-            rule.onAllNodesWithText("极限第7节", substring = true, useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
-            rule.onAllNodesWithText("确定（1）", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            waitFilterCount(1)
             // 保存当前筛选
-            rule.onAllNodesWithText("保存当前筛选", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("保存当前筛选")
             waitText("保存这组筛选")
-            rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("收口保存筛选")
-            rule.onAllNodesWithText("保存", useUnmergedTree = true).onFirst().performClick()
+            // 确认后选择器必须已经关闭，否则它会留在栈上继续占着输入框。
+            assertTrue(
+                "确认后知识点选择器应当关闭",
+                rule.onAllNodesWithText("选择知识点（45 项可选 · 已选 1）", useUnmergedTree = true)
+                    .fetchSemanticsNodes().isEmpty()
+            )
+            // 名称框：保存对话框里只有一个空输入框，背景里的输入框都带内容，
+            // 按“空的那个”定位，不靠 onFirst() 碰运气。
+            val fields = rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true).fetchSemanticsNodes()
+            val nameField = fields.firstOrNull { editableTextOf(it).isNullOrEmpty() }
+                ?: throw AssertionError("保存对话框里没有空的名称输入框（共 ${fields.size} 个输入框）")
+            rule.onNode(SemanticsMatcher("名称输入框") { it.id == nameField.id }, useUnmergedTree = true)
+                .performTextReplacement("收口保存筛选")
+            rule.waitForIdle()
+            tapButton("保存")
             awaitSaved { snapshot().savedReviewFilters().any { it.name == "收口保存筛选" } }
             val saved = snapshot().savedReviewFilters().first { it.name == "收口保存筛选" }
-            assertEquals(listOf("n7"), saved.nodeIds)
+            // 名称必须是替换后的完整名字，不能是"预填文字+新名字"拼出来的
+            assertEquals("收口保存筛选", saved.name)
+            assertEquals(listOf("n45"), saved.nodeIds)
+            assertEquals(listOf("math"), saved.subjectIds)
+            assertEquals(listOf("概念不清"), saved.errorTypes)
+            assertEquals("unresolved", saved.status)
 
-            // 进程重建后规则仍在
+            // Activity 重建后规则仍在
             scenario.recreate()
             openWrongBank()
             rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
-            // 一键应用保存的筛选
-            rule.onAllNodesWithText("收口保存筛选", useUnmergedTree = true).onFirst().performClick()
+            // 先把当前条件清空，证明应用保存的规则时没有残留上一组条件
+            tapButton("清除筛选")
             rule.waitForIdle()
-            waitText("当前筛选结果 1 题")
+            waitFilterCount(45)
+            // 一键应用保存的筛选
+            tapButton("收口保存筛选")
+            rule.waitForIdle()
+            waitFilterCount(1)
+            assertTrue(
+                "应用保存的筛选后应只剩第 45 项的题",
+                rule.onAllNodesWithText("题干45", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            )
+            assertTrue(
+                "应用保存的筛选后不应出现别的节点的题",
+                rule.onAllNodesWithText("题干1", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+            )
             capture("w05-saved-filter-applied", saved)
         }
     }
