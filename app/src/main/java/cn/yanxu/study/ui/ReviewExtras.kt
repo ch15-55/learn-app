@@ -28,6 +28,11 @@ fun SavedFiltersBar(
     status: String,
     subject: String,
     errorType: String,
+    // W05：保存与加载多维筛选条件。
+    subjectIds: List<String> = emptyList(),
+    errorTypes: List<String> = emptyList(),
+    nodeIds: List<String> = emptyList(),
+    personalDifficulty: List<Int> = emptyList(),
     onApply: (SavedReviewFilter) -> Unit
 ) {
     val filters = s.savedReviewFilters()
@@ -36,13 +41,18 @@ fun SavedFiltersBar(
         filters.forEach { filter ->
             InputChip(
                 selected = false,
-                onClick = { onApply(filter) },
+                onClick = { onApply(filter.normalized()) },
                 label = { Text(filter.name) }
             )
         }
         AssistChip(onClick = { saveOpen = true }, label = { Text("保存当前筛选") })
     }
-    if (saveOpen) SaveFilterDialog(vm, s, status, subject, errorType) { saveOpen = false }
+    if (saveOpen) SaveFilterDialog(
+        vm = vm, s = s, status = status, subject = subject, errorType = errorType,
+        subjectIds = subjectIds, errorTypes = errorTypes, nodeIds = nodeIds,
+        personalDifficulty = personalDifficulty,
+        close = { saveOpen = false }
+    )
 }
 
 @Composable
@@ -52,11 +62,19 @@ private fun SaveFilterDialog(
     status: String,
     subject: String,
     errorType: String,
-    close: () -> Unit
+    close: () -> Unit,
+    // W05：传入完整多维条件；空列表表示不限制该维度。
+    subjectIds: List<String> = emptyList(),
+    errorTypes: List<String> = emptyList(),
+    nodeIds: List<String> = emptyList(),
+    personalDifficulty: List<Int> = emptyList()
 ) {
     val auto = buildString {
         append(subjectNames[subject] ?: "全部科目")
         if (errorType != "all") append(" · $errorType")
+        if (errorTypes.isNotEmpty()) append(" · 错因 ${errorTypes.size} 项")
+        if (nodeIds.isNotEmpty()) append(" · 节点 ${nodeIds.size} 项")
+        if (personalDifficulty.isNotEmpty()) append(" · 难度 ${personalDifficulty.sorted().joinToString(",")}")
         append(" · ").append(when (status) { "unresolved" -> "未解决"; "new" -> "今天新增"; "all" -> "全部"; else -> "到期" })
     }
     var name by rememberSaveable { mutableStateOf(auto) }
@@ -77,7 +95,17 @@ private fun SaveFilterDialog(
             TextButton({
                 if (name.isBlank()) { error = "请填写名称"; return@TextButton }
                 saving = true; error = ""
-                val row = SavedReviewFilter(UUID.randomUUID().toString(), name.trim(), subject, status, errorType)
+                val row = SavedReviewFilter(
+                    id = UUID.randomUUID().toString(),
+                    name = name.trim(),
+                    subject = subject,
+                    status = status,
+                    errorType = errorType,
+                    subjectIds = subjectIds,
+                    errorTypes = errorTypes,
+                    nodeIds = nodeIds,
+                    personalDifficulty = personalDifficulty
+                ).normalized()
                 vm.actResult({ vm.repo.putRecord("saved-review-filters", s.savedReviewFilters() + row) }) { err ->
                     saving = false
                     if (err == null) close() else error = err

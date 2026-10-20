@@ -308,10 +308,12 @@ fun StuckDialog(
     s: StudySnapshot,
     task: LearningTask,
     close: () -> Unit,
-    onOpenFormula: () -> Unit = {},
-    onOpenBookmark: () -> Unit = {},
-    onOpenVocab: () -> Unit = {},
-    onOpenHub: () -> Unit = {}
+    // 必传回调：W01 要求"按钮存在即能进入真实入口"，用可空类型避免默认空函数掩盖漏接。
+    // 调用方若没有真实入口就传 null，本对话框就不会显示对应按钮。
+    onOpenFormula: (() -> Unit)? = null,
+    onOpenBookmark: (() -> Unit)? = null,
+    onOpenVocab: (() -> Unit)? = null,
+    onOpenHub: (() -> Unit)? = null
 ) {
     val kinds = listOf("概念不清", "题不会", "材料找不到", "精力不足")
     var kind by rememberSaveable(task.id) { mutableStateOf<String?>(null) }
@@ -343,20 +345,31 @@ fun StuckDialog(
                     // 材料找不到时直接给资料/公式/词汇/书签入口；从对话框内可达，不需关闭再去找。
                     if (kind == "材料找不到") {
                         Text("直达材料入口：", style = MaterialTheme.typography.labelLarge)
+                        // W01：没有回调就不显示对应按钮，避免点了无事发生。
                         if (hasLocal) {
                             Text("• 本任务已挂载本地资料；点下面按钮回到材料区。", style = MaterialTheme.typography.bodySmall)
-                            OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("查看本地资料与书签") }
+                            if (onOpenBookmark != null) {
+                                OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("查看本地资料与书签") }
+                            }
                         } else if (book.isNotBlank() || section.isNotBlank()) {
                             Text("纸书任务：请按下方提示翻到《${book.ifBlank { "对应书名" }}》${section.ifBlank { "对应章节" }}。", style = MaterialTheme.typography.bodySmall)
-                            OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("打开书签与下次位置") }
+                            if (onOpenBookmark != null) {
+                                OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("打开书签与下次位置") }
+                            }
                         } else {
                             Text("这条任务没有记录书名/章节。请在任务页材料区补全，或继续用提示完成这一步。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         }
-                        OutlinedButton({ close(); onOpenFormula() }, Modifier.fillMaxWidth()) { Text("打开公式速查（辅助）") }
-                        if (isEnglish) {
+                        if (onOpenFormula != null) {
+                            OutlinedButton({ close(); onOpenFormula() }, Modifier.fillMaxWidth()) { Text("打开公式速查（辅助）") }
+                        } else {
+                            Text("公式速查暂不可用；可以返回任务页底部的「公式速查（辅助）」入口。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (isEnglish && onOpenVocab != null) {
                             OutlinedButton({ close(); onOpenVocab() }, Modifier.fillMaxWidth()) { Text("查看英语生词") }
                         }
-                        OutlinedButton({ close(); onOpenHub() }, Modifier.fillMaxWidth()) { Text("去学习工具盒") }
+                        if (onOpenHub != null) {
+                            OutlinedButton({ close(); onOpenHub() }, Modifier.fillMaxWidth()) { Text("去学习工具盒") }
+                        }
                     }
                     if (s.stuckHelp(task.id) == null) {
                         Text("这次用了提示，会留在本机；完成时请按实际选择独立程度。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)

@@ -45,15 +45,72 @@ data class PaperResultBatch(
     val createdAt: Long = System.currentTimeMillis()
 )
 
-/** C57：保存的是筛选规则，不是题目副本。 */
+/** C57：保存的是筛选规则，不是题目副本。
+ * W05：扩展为多维筛选条件。
+ *
+ * **位置参数顺序保持不变**：原有调用 `SavedReviewFilter(id, name, subject, status, errorType)`
+ * 必须继续编译，新字段一律追加在末尾。
+ *
+ * **注意**：Gson 反序列化不会执行 Kotlin 默认构造，缺失字段会是 null 而不是默认值
+ * （与 2.0.8 的 AiActionRecord 迁移 NPE 同一类问题）。因此读取旧记录必须走
+ * [SavedReviewFilterWire] 的可空 DTO 再补默认值，不能直接 Gson 到本类。 */
 data class SavedReviewFilter(
     val id: String,
     val name: String,
     val subject: String = "all",
     val status: String = "due",
     val errorType: String = "all",
-    val createdAt: Long = System.currentTimeMillis()
-)
+    val createdAt: Long = System.currentTimeMillis(),
+    // W05 新增：多维筛选条件。空列表表示该维度不限制。
+    val subjectIds: List<String> = emptyList(),
+    val errorTypes: List<String> = emptyList(),
+    val nodeIds: List<String> = emptyList(),
+    val personalDifficulty: List<Int> = emptyList()
+) {
+    /** 把"全选/单值"旧字段归一化成实际生效的多维列表。 */
+    fun normalized(): SavedReviewFilter {
+        val subjects = subjectIds.ifEmpty {
+            if (subject == "all" || subject.isBlank()) emptyList()
+            else listOf(subject)
+        }
+        val errors = errorTypes.ifEmpty {
+            if (errorType == "all" || errorType.isBlank()) emptyList()
+            else listOf(errorType)
+        }
+        return copy(subjectIds = subjects, errorTypes = errors)
+    }
+}
+
+/**
+ * W05：旧/新筛选记录的解析 DTO，全部字段可空。
+ * Gson 反射构造不会跑 Kotlin 默认值，缺字段就是 null；先解析成这个再补默认值，
+ * 避免再次引入"旧记录 null 迁移故障"。
+ */
+data class SavedReviewFilterWire(
+    val id: String? = null,
+    val name: String? = null,
+    val subject: String? = null,
+    val status: String? = null,
+    val errorType: String? = null,
+    val createdAt: Long? = null,
+    val subjectIds: List<String>? = null,
+    val errorTypes: List<String>? = null,
+    val nodeIds: List<String>? = null,
+    val personalDifficulty: List<Int>? = null
+) {
+    fun toFilter(): SavedReviewFilter = SavedReviewFilter(
+        id = id ?: "legacy-filter",
+        name = name ?: "旧筛选",
+        subject = subject ?: "all",
+        status = status ?: "due",
+        errorType = errorType ?: "all",
+        createdAt = createdAt ?: 0L,
+        subjectIds = subjectIds ?: emptyList(),
+        errorTypes = errorTypes ?: emptyList(),
+        nodeIds = nodeIds ?: emptyList(),
+        personalDifficulty = personalDifficulty ?: emptyList()
+    )
+}
 
 /** C47：首页只展示用户选中的少量动作。 */
 data class HomeShortcutConfig(
@@ -115,9 +172,25 @@ fun StudySnapshot.paperBatches(taskId: String): List<PaperResultBatch> =
     record<List<PaperResultBatch>>("paper-results:$taskId").orEmpty()
         .sortedByDescending { it.createdAt }
 
-fun StudySnapshot.savedReviewFilters(): List<SavedReviewFilter> =
-    record<List<SavedReviewFilter>>("saved-review-filters").orEmpty()
-        .sortedBy { it.createdAt }
+/**
+ * W05：读取保存的筛选。
+ * 旧记录缺 nodeIds / errorTypes / personalDifficulty 等字段，Gson 直接反序列化成
+ * 本类会把它们置为 null（不跑 Kotlin 默认值），因此统一走可空 DTO 再补默认值。
+ * 解析失败时返回空列表而不是抛错，保证旧数据不会让整个页面打不开。
+ */
+fun StudySnapshot.savedReviewFilters(): List<SavedReviewFilter> {
+    val raw = versions.firstOrNull { it.id == "saved-review-filters" }?.description ?: return emptyList()
+    val gson = com.google.gson.Gson()
+    val listType = object : com.google.gson.reflect.TypeToken<List<SavedReviewFilterWire>>() {}.type
+    val singleType = object : com.google.gson.reflect.TypeToken<SavedReviewFilterWire>() {}.type
+    val parsed = runCatching { gson.fromJson<List<SavedReviewFilterWire>>(raw, listType) }
+        .getOrNull()
+        ?.map { it.toFilter() }
+        ?: runCatching { listOf(gson.fromJson<SavedReviewFilterWire>(raw, singleType).toFilter()) }
+            .getOrNull()
+        ?: emptyList()
+    return parsed.sortedBy { it.createdAt }
+}
 
 fun StudySnapshot.homeShortcuts(): HomeShortcutConfig =
     record<HomeShortcutConfig>("home-shortcuts") ?: HomeShortcutConfig()

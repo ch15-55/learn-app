@@ -16,6 +16,12 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
 
+/**
+ * 聊天结果携带的实体定位请求，写一次、消费一次。消费页（ReviewScreen/StudyHubScreen）
+ * 在进入时检查 vm.pendingFocus，匹配到目标即定位，否则当作未设置。
+ */
+data class PendingFocus(val kind: String, val id: String)
+
 val android.content.Context.settings by preferencesDataStore("settings")
 
 @OptIn(kotlinx.coroutines.FlowPreview::class)
@@ -24,6 +30,19 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val backups=BackupManager(repo)
     val today=MutableStateFlow(LocalDate.now().toString())
     val state=MutableStateFlow<StudySnapshot?>(null)
+    /**
+     * W02：聊天助手操作结果携带的实体 ID，导航到对应详情页后由详情页消费。
+     * 跨页面状态：写一次、读一次即清，避免误触到下次操作。
+     * kind ∈ "note" / "wrong" / "bookmark" / "tasknote"。
+     */
+    private val _pendingFocus = MutableStateFlow<PendingFocus?>(null)
+    val pendingFocus: StateFlow<PendingFocus?> = _pendingFocus
+    fun setFocus(kind: String, id: String) { _pendingFocus.value = PendingFocus(kind, id) }
+    fun consumeFocus(): PendingFocus? {
+        val v = _pendingFocus.value
+        _pendingFocus.value = null
+        return v
+    }
     val busy=MutableStateFlow(false)
     val message=MutableStateFlow<String?>(null)
     val startupError=MutableStateFlow<String?>(null)

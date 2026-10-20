@@ -148,10 +148,18 @@ import java.util.UUID
 }
 
 @Composable fun WrongAndReview(vm: StudyViewModel,s: StudySnapshot,open: (String)->Unit,onOpenHub:(Int)->Unit={},onAskAi:(String)->Unit={},onOpenAiSettings:()->Unit={}) {
+    val pendingFocus by vm.pendingFocus.collectAsState()
+    val pendingWrongId: String? = remember(pendingFocus) {
+        val pf = pendingFocus
+        if (pf?.kind == "wrong") pf.id else null
+    }
     var redo by remember{mutableStateOf<WrongQuestion?>(null)}
     var wrongFilter by rememberSaveable{mutableIntStateOf(2)}
     var wrongSubject by rememberSaveable{mutableStateOf("all")}
     var wrongError by rememberSaveable{mutableStateOf("all")}
+    // W05：保存筛选与节点维度、个人难度共用同一份筛选条件。
+    var wrongNodeIds by rememberSaveable{mutableStateOf(listOf<String>())}
+    var wrongDifficulty by rememberSaveable{mutableStateOf(listOf<Int>())}
     var comparePicker by remember{mutableStateOf(false)}
     var compareIds by remember{mutableStateOf<List<String>>(emptyList())}
     var compareShow by remember{mutableStateOf(false)}
@@ -166,6 +174,9 @@ import java.util.UUID
     val todayText=LocalDate.now().toString()
     val status=when(wrongFilter){1->"unresolved";3->"new";2->"due";else->"all"}
     val visibleWrong=s.filterWrongQuestions(wrongSubject,status,wrongError,todayText)
+        // W05：保存筛选里的节点 / 难度维度在主筛选基础上再缩范围。
+        .filter { w -> wrongNodeIds.isEmpty() || w.nodeId in wrongNodeIds }
+        .filter { w -> wrongDifficulty.isEmpty() || s.wrongMeta(w.id)?.personalDifficulty in wrongDifficulty }
     val notedToday=s.wrong.count{wrongNotedOn(it,todayText,s.record<String>("wrong-noted:${it.id}"))}
     LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         item {
@@ -190,10 +201,17 @@ import java.util.UUID
             FilterChip(wrongError=="all",{wrongError="all"},label={Text("全部错因")})
             types.forEach{type->FilterChip(wrongError==type,{wrongError=type},label={Text(type)})}
         } }
-        item { SavedFiltersBar(vm,s,status,wrongSubject,wrongError){filter->
+        item { SavedFiltersBar(vm,s,status,wrongSubject,wrongError,
+            subjectIds = listOfNotNull(wrongSubject.takeIf{it!="all"}),
+            errorTypes = listOfNotNull(wrongError.takeIf{it!="all"}),
+            nodeIds = wrongNodeIds,
+            personalDifficulty = wrongDifficulty
+        ){filter->
             wrongFilter=when(filter.status){"unresolved"->1;"new"->3;"due"->2;else->0}
-            wrongSubject=filter.subject
-            wrongError=filter.errorType
+            wrongSubject=filter.normalized().subjectIds.firstOrNull() ?: "all"
+            wrongError=filter.normalized().errorTypes.firstOrNull() ?: "all"
+            wrongNodeIds=filter.normalized().nodeIds
+            wrongDifficulty=filter.normalized().personalDifficulty
         } }
         if(visibleWrong.isEmpty()) item { SurfaceCard {
             Text("这组筛选下没有错题",style=MaterialTheme.typography.titleMedium)
@@ -249,7 +267,7 @@ import java.util.UUID
         if(s.reviews.isEmpty() && s.wrong.isEmpty())item{Text("完成学习任务后，这里会出现复习安排。")}
     }
     if(comparePicker)WrongComparePicker(s,{comparePicker=false}){ids->compareIds=ids;compareShow=true;comparePicker=false}
-    if(bankOpen)WrongBankScreen(vm,s,open,{bankOpen=false},onOpenAiSettings=onOpenAiSettings,onAskAi=onAskAi)
+    if(bankOpen)WrongBankScreen(vm,s,open,{bankOpen=false},onOpenAiSettings=onOpenAiSettings,onAskAi=onAskAi,pendingDetailId=pendingWrongId?.takeIf{ id -> vm.consumeFocus()?.kind == "wrong" })
     if(vocabOpen)VocabBookDialog(vm,s){vocabOpen=false}
     if(paperReviewIds.isNotEmpty())ReviewRoundDialog(vm,s,paperReviewIds){paperReviewIds=emptyList()}
     if(compareShow && compareIds.size in 2..3)WrongCompareDialog(s,compareIds,{compareShow=false},open)

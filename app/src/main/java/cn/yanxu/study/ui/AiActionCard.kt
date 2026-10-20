@@ -137,7 +137,7 @@ private fun EntityDirectButton(
         }
         CardEntityType.Timetable -> TextButton(onOpenTimetable) { Text("查看课表") }
         CardEntityType.Reminder -> TextButton(onOpenReminder) { Text("查看提醒设置") }
-        CardEntityType.Backup -> TextButton(onOpenBackup) { Text("去选择备份位置") }
+        CardEntityType.Backup -> TextButton(onOpenBackup) { Text("打开数据与备份") }
         CardEntityType.Other -> Unit
     }
 }

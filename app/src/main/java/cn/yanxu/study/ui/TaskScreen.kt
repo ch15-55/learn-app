@@ -47,9 +47,9 @@ import java.time.LocalDate
 import java.util.UUID
 import kotlinx.coroutines.launch
 
-@Composable fun TaskScreen(vm: StudyViewModel,s: StudySnapshot,id: String,initialQuiz:Boolean=false,onOpenTask:(String)->Unit={},onAskAi:(String)->Unit={},back: ()->Unit) {
+@Composable fun TaskScreen(vm: StudyViewModel,s: StudySnapshot,id: String,initialQuiz:Boolean=false,onOpenTask:(String)->Unit={},onAskAi:(String)->Unit={},onOpenHub:(Int)->Unit={},back: ()->Unit) {
     var parentView by rememberSaveable(id){mutableStateOf<String?>(null)}
-    parentView?.let{parent->TaskScreen(vm,s,parent,onOpenTask=onOpenTask,onAskAi=onAskAi,back={parentView=null});return}
+    parentView?.let{parent->TaskScreen(vm,s,parent,onOpenTask=onOpenTask,onAskAi=onAskAi,onOpenHub=onOpenHub,back={parentView=null});return}
     val task=s.tasks.find{it.id==id} ?: run { Column(Modifier.padding(24.dp)){Text("任务已重排，请返回查看新的安排。");TextButton(back){Text("返回")}};return }
     // F09：正常任务入口（标题、继续、小测、来源跳转）都落到这里；今天可执行任务进入即开始或接续计时，
     // 历史/未来/已完成/已延期只查看，不误计时。重复进入同一任务不会清零或重复写时长。
@@ -106,6 +106,9 @@ import kotlinx.coroutines.launch
     var showUndo by rememberSaveable(id){mutableStateOf(false)}
     var undoReason by rememberSaveable(id){mutableStateOf("")}
     var undoCorrect by rememberSaveable(id){mutableStateOf(false)}
+    // W01：卡住对话框的"打开书签"会请求滚到本页书签/资料区，"查看英语生词"打开词汇本对话框。
+    var vocabOpen by rememberSaveable(id){mutableStateOf(false)}
+    var bookmarkFocusRequest by rememberSaveable(id){mutableIntStateOf(0)}
     val wrongImage=images.find{it.id==wrongImageId}
     val preview=images.find{it.id==previewId}
     val deleting=images.find{it.id==deletingId}
@@ -132,6 +135,12 @@ import kotlinx.coroutines.launch
     }
     val list=rememberLazyListState()
     val scope=rememberCoroutineScope()
+    // W01：书签聚焦请求触发后滚到"这${task.minutes}分钟只做这些"区域，包含 BookProgressPanel。
+    LaunchedEffect(bookmarkFocusRequest) {
+        if (bookmarkFocusRequest == 0) return@LaunchedEffect
+        val target = list.layoutInfo.totalItemsCount - 1  // 资料/书签卡位于最末段
+        if (target > 0) list.animateScrollToItem(target)
+    }
     // R03：横屏（矮屏）不靠留白撑页面，先让任务与本步动作进入首屏；字号仍按用户系统设置。
     val shortScreen=LocalConfiguration.current.screenHeightDp<520
     Column(Modifier.fillMaxSize().imePadding()) {
@@ -357,7 +366,18 @@ import kotlinx.coroutines.launch
           }
       }
     }
-    if(stuckOpen)StuckDialog(vm,s,task,{stuckOpen=false},onOpenFormula={stuckOpen=false;formulaOpen=true})
+    if(stuckOpen)StuckDialog(
+        vm, s, task,
+        close = { stuckOpen = false },
+        onOpenFormula = { stuckOpen = false; formulaOpen = true },
+        // 滚动到本页资料/书签区（W01）：就地编辑书签，不另开资料系统。
+        onOpenBookmark = { stuckOpen = false; bookmarkFocusRequest++ },
+        // 英语任务才挂词汇本；其他科目点这个按钮会被 StuckDialog 隐藏。
+        onOpenVocab = { stuckOpen = false; vocabOpen = true },
+        // 学习工具盒路由到 hub 的"工具"标签（index 5）。
+        onOpenHub = { stuckOpen = false; onOpenHub(5) }
+    )
+    if(vocabOpen)VocabBookDialog(vm,s){vocabOpen=false}
     if(swapOpen)SwapTaskDialog(vm,s,task){swapOpen=false}
     if(formulaOpen)FormulaDialog(vm,task.id){formulaOpen=false}
     if(showWrong)WrongEditor(vm,task,wrongImage){showWrong=false}

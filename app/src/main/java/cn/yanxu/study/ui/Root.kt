@@ -139,9 +139,9 @@ import java.time.LocalDate
                     composable("review"){ReviewScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")},onAskAi={id->nav.navigate("ai/wrong/${RouteIds.encode(id)}")}){nav.navigate(RouteIds.task(it))}}
                     composable("me"){MeScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")},onOpenAi={nav.navigate("ai")},onOpenAiSettings={nav.navigate("ai-settings")})}
                     composable("hub/{tab}"){ back-> StudyHubScreen(vm,snapshot,back.arguments?.getString("tab")?.toIntOrNull() ?: 0,openTask={nav.navigate(RouteIds.task(it))},onAskAi={type,id,page->nav.navigate("ai/$type/${RouteIds.encode(id)}?page=$page")}){nav.popBackStack()} }
-                    composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")}){nav.popBackStack()} }
-                    composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")}){nav.popBackStack()} }
-                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")},onOpenTask={nav.navigate(RouteIds.task(it))},onOpenNote={nav.popBackStack();nav.navigate("hub/1"){launchSingleTop=true}},onOpenWrong={nav.popBackStack();nav.navigate("review"){launchSingleTop=true}},onOpenBookmark={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}},onOpenTimetable={nav.popBackStack();nav.navigate("plan"){launchSingleTop=true}},onOpenReminder={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}},onOpenBackup={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}}) }
+                    composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")},onOpenHub={tab->nav.navigate("hub/$tab")}){nav.popBackStack()} }
+                    composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")},onOpenHub={tab->nav.navigate("hub/$tab")}){nav.popBackStack()} }
+                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")},onOpenTask={nav.navigate(RouteIds.task(it))},onOpenNote={id->vm.setFocus("note",id);nav.navigate("hub/1"){launchSingleTop=true}},onOpenWrong={id->vm.setFocus("wrong",id);nav.navigate("review"){launchSingleTop=true}},onOpenBookmark={id->vm.setFocus("bookmark",id);nav.navigate("hub/2"){launchSingleTop=true}},onOpenTimetable={nav.navigate("plan"){launchSingleTop=true}},onOpenReminder={nav.navigate("me"){launchSingleTop=true}},onOpenBackup={nav.navigate("me"){launchSingleTop=true}}) }
                     composable("ai-settings"){ AiSettingsScreen(vm,snapshot,onBack={nav.popBackStack()},onOpenChat={nav.navigate("ai"){launchSingleTop=true}}) }
                     composable("ai/{type}/{id}?page={page}"){ back->
                         AiChatScreen(
@@ -152,12 +152,12 @@ import java.time.LocalDate
                             onBack={nav.popBackStack()},
                             onOpenSettings={nav.navigate("ai-settings")},
                             onOpenTask={nav.navigate(RouteIds.task(it))},
-                            onOpenNote={nav.popBackStack();nav.navigate("hub/1"){launchSingleTop=true}},
-                            onOpenWrong={nav.popBackStack();nav.navigate("review"){launchSingleTop=true}},
-                            onOpenBookmark={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}},
-                            onOpenTimetable={nav.popBackStack();nav.navigate("plan"){launchSingleTop=true}},
-                            onOpenReminder={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}},
-                            onOpenBackup={nav.popBackStack();nav.navigate("me"){launchSingleTop=true}}
+                            onOpenNote={id->vm.setFocus("note",id);nav.navigate("hub/1"){launchSingleTop=true}},
+                            onOpenWrong={id->vm.setFocus("wrong",id);nav.navigate("review"){launchSingleTop=true}},
+                            onOpenBookmark={id->vm.setFocus("bookmark",id);nav.navigate("hub/2"){launchSingleTop=true}},
+                            onOpenTimetable={nav.navigate("plan"){launchSingleTop=true}},
+                            onOpenReminder={nav.navigate("me"){launchSingleTop=true}},
+                            onOpenBackup={nav.navigate("me"){launchSingleTop=true}}
                         )
                     }
                 }
