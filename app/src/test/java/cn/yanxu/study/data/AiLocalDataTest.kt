@@ -86,6 +86,7 @@ class AiLocalDataTest {
     @Test fun explicitNoWriteCannotBeOverriddenByOtherWriteWords() {
         assertTrue(AiAuthPolicy.of("不要修改，分析如何修改这条记录").readOnly)
         assertTrue(AiAuthPolicy.of("别删除，告诉我删除的后果").readOnly)
+        assertTrue(AiAuthPolicy.of("只分析这些记录应该如何修改").readOnly)
         assertFalse(AiAuthPolicy.of("把生词本这条记录的词义改成缓存").readOnly)
     }
 }

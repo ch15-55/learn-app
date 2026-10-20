@@ -399,7 +399,7 @@ object AiAuthPolicy {
     fun of(text: String, hasMaterials: Boolean = false): AiAuth {
         val t = text.trim()
         if (t.isBlank()) return AiAuth.readOnly("这条消息只有材料，没有明确的操作要求", hasMaterials)
-        if (Regex("不要(修改|改|动|执行|删除)|别(修改|改|动|执行|删除)|不用改").containsMatchIn(t)) {
+        if (Regex("不要(修改|改|动|执行|删除)|别(修改|改|动|执行|删除)|不用改|(?:只|仅)(?:总结|分析|解释|看|读|讲|做分析)").containsMatchIn(t)) {
             return AiAuth.readOnly("你明确要求不要修改，本轮只读", hasMaterials)
         }
         val negated = t.replace(Regex("不要(修改|改|改动|动|执行|删除)|别(改|改动|动)|不用改"), "")
