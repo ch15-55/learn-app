@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "2.0.11",
-  "versionCode": 54,
-  "builtAt": "2026-10-20T18:30:00+08:00",
+  "version": "2.0.12",
+  "versionCode": 55,
+  "builtAt": "2026-10-20T23:21:40+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 19050607,
-  "sha256": "6fa291abce5a2f5b3444aea244c1c2817c6005c85538b4d877c57ed4330af53c",
+  "bytes": 19050616,
+  "sha256": "3c969ded87058f9b05bf7dcba24588713ebfb9b53fd2c55b966b8b4bad67096d",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,16 +19,24 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "71 classes, 508 tests, 0 failed, 0 skipped (JVM)",
+    "unit": "74 classes, 535 tests, 0 failed (JVM)",
     "unitFailed": 0,
-    "releaseDevice": 21,
-    "releaseDeviceFailed": 3,
+    "releaseDevice": 24,
+    "releaseDeviceFailed": 0,
     "debugDevice": 0,
     "note": "Device results in this release were produced on the frozen release APK, not on a debug build: ADB install of dist/YanXu.apk plus a release-variant androidTest APK, then `am instrument` per suite, with the installed base.apk SHA-256 checked before and after every batch.",
-    "deviceFailures": "UI 套件 10 例中 3 例失败：W04_nodePickerCanSelectTheLastNodeBeyondForty(cn.yanxu.study.ClosureW01W05UiTest)、W05_savedMultiDimensionFilterSurvivesRecreate(cn.yanxu.study.ClosureW01W05UiTest)、W01_vocabEntryOnlyShownForEnglishAndOpensTheVocabBook(cn.yanxu.study.ClosureW01W05UiTest)；重放与 Deep177 套件 11 例中 0 例失败。失败项没有删除、没有跳过、没有放宽断言。",
+    "deviceFailures": "UI 套件 11 例中 0 例失败；重放与 Deep177 套件 11 例中 0 例失败；墙钟与未放入内容套件 2 例中 0 例失败。失败项没有删除、没有跳过、没有放宽断言。",
     "devicePass": "RealTimetableReplayTest 3、Deep177DeviceTest 8、TaskQuizDeviceTest、DefaultPlanQuizBindingTest、ScheduleDeviceTest、BackupEdgeCasesTest、Upgrade209VerifyTest 1 全部通过。",
     "correction": "The 96 device results reported for 2.0.7 came from connectedDebugAndroidTest, i.e. a debug APK. They are kept in requirements/evidence/2.0.7-ai-completion/ and are not release evidence.",
-    "notRunThisVersion": "real DeepSeek chain, real third-party app interception, physical device, TalkBack, widget, performance p50/p95, real student completion speed, live timetable-change check"
+    "notRunThisVersion": "real DeepSeek chain, real third-party app interception, physical device, TalkBack, widget, performance p50/p95, real student completion speed, live timetable-change check",
+    "processRestartPhases": {
+      "save": 1,
+      "saveFailed": 0,
+      "verify": 1,
+      "verifyFailed": 0,
+      "method": "am instrument -e phase save → 外部真正 am force-stop cn.yanxu.study → 重新拉起 → am instrument -e phase verify",
+      "note": "两阶段之间是真正的进程重启；ActivityScenario.recreate() 只证明 Activity 重建，不计入这里。"
+    }
   },
   "upgrade": {
     "from": "2.0.8 (locally rebuilt from 95883e0, 18968715 bytes, sha256 4fd89d5e...)",
@@ -56,7 +64,7 @@
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": true,
-  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 54 / versionName 2.0.11; apksigner shows v2+v3 with the original certificate aeed2376...; /data/app base.apk sha256 equals dist/YanXu.apk before and after every batch.",
+  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 55 / versionName 2.0.12; apksigner shows v2+v3 with the original certificate aeed2376...; /data/app base.apk sha256 equals dist/YanXu.apk before and after every batch.",
   "previousReleaseSha256": "898aeae0958237cf8d0024ef3c4ce1b732a5ab3b4bc2f32909720602e2682ea2",
   "questionAssetsChanged": false,
   "ai": {
@@ -119,14 +127,23 @@
     },
     "missingPaperUnits": {
       "missingTaskCount": 242,
+      "sumAffectedTasks": 242,
+      "distinctLegalUnits": 219,
+      "independentPaperLowerBound": 219,
+      "equality": "缺稿任务数 = Σ 每个合法唯一单元覆盖的缺稿任务数；独立卷下界 = 合法唯一单元数",
       "noScope": 0,
       "noScopeRootCause": "二轮巩固的范围已建立：内容单元 <节点>#<小节>#keep；周次只作调度身份",
-      "evidence": "requirements/evidence/2.0.9-real-timetable/coverage-mapping.tsv"
+      "afterDeferMissingTasks": 228,
+      "afterDeferDistinctUnits": 183,
+      "snapshotNote": "242 与 228 来自两个不同快照（延期前/延期后），各自与自己的单元数守恒；映射表按快照分别生成。",
+      "evidence": "requirements/evidence/2.0.12-wallclock-and-mapping/coverage-audit.json",
+      "mapping": "requirements/evidence/2.0.9-real-timetable/coverage-mapping.tsv",
+      "afterDeferMapping": "requirements/evidence/2.0.12-wallclock-and-mapping/coverage-mapping-after-defer.tsv"
     },
     "evidence": "requirements/evidence/2.0.7-release-closure/"
   },
-  "sourceCommit": "1d21f7002cc4ab1ffeb657d11d21233b69ce77c4",
-  "sourceCommitNote": "APK 由该提交的工作树产物打包（该提交含二轮巩固范围修复与 W01-W05 接线修复）；同轮的测试、分析器、文档与证据在后续提交里，不含进这一份二进制。",
+  "sourceCommit": "837b3730136fd26b9676e487f3dfe83c0bbf185a",
+  "sourceCommitNote": "正式包由该提交的工作树产物打包（App 源码含本轮 UI 三项链路的两个产品缺陷修复、二轮单元内部去向修复，以及同期并入 main 的 LiveSchedule 调度特性）；同轮的测试、分析器、文档与证据在后续提交里，不含进这一份二进制。",
   "evidence": "requirements/evidence/2.0.9-real-timetable/",
   "integration": {
     "uiBranch": "codex/app-closure-2.0.8-s0107 (18f307a, 49aca62, e0c4af4, b3acd3e) -> merged as c447daf",
@@ -142,5 +159,10 @@
   "draftInvalidation": {
     "bindTaskQuiz": "线上不可达（app/src/main 内零调用点），本轮不改，只记录依据与失效条件",
     "fixed": "作废草稿时清空勾选并记下原因，界面明确告诉用户；作废草稿不再算「已有工作」"
+  },
+  "unplacedContent": {
+    "rule": "PLAN06：放不下的内容只内部保留，不在当前计划、提醒、欠账或缺口清单展示，也不误记完成",
+    "defectFixed": "近程排程把放不下的复习写进 plan-note，今日页以「今天放不下的复习」展示；2.0.12 拆成内部记录 plan-unplaced，可展示说明里不再有放不下清单",
+    "uiEvidence": "今日页不再出现「今天放不下的复习」或「待安排：」条目；同一天多次重排不累加重复条目"
   }
 }

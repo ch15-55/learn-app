@@ -19,6 +19,8 @@ LOG_UI = ROOT / "_review" / "f212-ui.log"
 LOG_REPLAY = ROOT / "_review" / "f212-replay.log"
 LOG_JVM = ROOT / "_review" / "f212-jvm.log"
 LOG_WALL = ROOT / "_review" / "f212-wallclock.log"
+LOG_RESTART_SAVE = ROOT / "_review" / "f212-restart-save.log"
+LOG_RESTART_VERIFY = ROOT / "_review" / "f212-restart-verify.log"
 AUDIT = ROOT / "requirements" / "evidence" / "2.0.12-wallclock-and-mapping" / "coverage-audit.json"
 
 
@@ -76,7 +78,13 @@ def main() -> int:
     m["versionCode"] = 55
     m["bytes"] = size
     m["sha256"] = digest
-    m["builtAt"] = "2026-10-20T20:40:00+08:00"
+    m["builtAt"] = "2026-10-20T23:21:40+08:00"
+    m["sourceCommit"] = "837b3730136fd26b9676e487f3dfe83c0bbf185a"
+    m["sourceCommitNote"] = (
+        "正式包由该提交的工作树产物打包（App 源码含本轮 UI 三项链路的两个产品缺陷修复、"
+        "二轮单元内部去向修复，以及同期并入 main 的 LiveSchedule 调度特性）；"
+        "同轮的测试、分析器、文档与证据在后续提交里，不含进这一份二进制。"
+    )
     m["packageValidationNote"] = (
         "adb dumpsys shows cn.yanxu.study versionCode 55 / versionName 2.0.12; "
         "apksigner shows v2+v3 with the original certificate aeed2376...; "
@@ -100,6 +108,17 @@ def main() -> int:
         + ("：" + "、".join(wall_names) if wall_names else "")
         + "。失败项没有删除、没有跳过、没有放宽断言。"
     )
+    # 进程重启的两阶段检查单独记账：Activity 重建不能冒充进程重启。
+    restart_save, restart_save_fail, _ = count_failures(LOG_RESTART_SAVE)
+    restart_verify, restart_verify_fail, _ = count_failures(LOG_RESTART_VERIFY)
+    m["tests"]["processRestartPhases"] = {
+        "save": restart_save,
+        "saveFailed": restart_save_fail,
+        "verify": restart_verify,
+        "verifyFailed": restart_verify_fail,
+        "method": "am instrument -e phase save → 外部真正 am force-stop cn.yanxu.study → 重新拉起 → am instrument -e phase verify",
+        "note": "两阶段之间是真正的进程重启；ActivityScenario.recreate() 只证明 Activity 重建，不计入这里。",
+    }
 
     if AUDIT.exists():
         audit = json.loads(AUDIT.read_text(encoding="utf-8"))
