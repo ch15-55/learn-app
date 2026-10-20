@@ -166,6 +166,7 @@ fun StudySnapshot.replannable(t:LearningTask,from:LocalDate)=replaceable(t,from)
 
 /** 数据可以留下，但当前一轮不展示截止日之后的预排。用户手动安排和已完成记录仍可见。 */
 fun StudySnapshot.shownInCurrentPlan(t:LearningTask):Boolean {
+    if(!t.finished() && assignments.none{it.taskId==t.id} && t.id in record<List<String>>("live-schedule-unplaced").orEmpty())return false
     if(t.date<=cn.yanxu.study.engine.FoundationHorizon.ROUND_ONE_END || t.finished())return true
     return identity(t).origin !in setOf("horizon","generated","continuation")
 }
@@ -178,7 +179,7 @@ fun StudySnapshot.courseConflict(course:CourseSchedule,semester:String=profile.s
 suspend fun Repository.confirmDay(date:LocalDate) {
     val s=snapshot();val key="confirmed-day:$date"
     val prior=s.record<ConfirmedDay>(key)?.taskIds.orEmpty().filter{id->s.tasks.none{it.id==id && s.identity(it).origin=="superseded"}}
-    putRecord(key,ConfirmedDay(date.toString(),(prior+s.tasks.filter{it.date==date.toString() && s.identity(it).origin!="superseded"}.map{it.id}).distinct()))
+    putRecord(key,ConfirmedDay(date.toString(),(prior+s.tasks.filter{it.date==date.toString() && s.identity(it).origin!="superseded" && s.shownInCurrentPlan(it)}.map{it.id}).distinct()))
 }
 
 suspend fun Repository.removeCommitments(tasks:List<LearningTask>) {

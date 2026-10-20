@@ -157,6 +157,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
                 // 日常打开和恢复后不改任务，但已经有合法卷的范围要补上绑定。
                 bindScheduledQuizzes(kept.filter{!it.finished() && it.status!="已延期"})
             }
+            refreshLiveSchedule(now)
             return@withTransaction
         }
         val before=snapshot()
@@ -200,6 +201,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
         // 2.0.5 升上来的当天任务没有 task-quiz 记录，只靠“新生成”会一直缺卷。
         val openTasks=snapshot().tasks.filter{!it.finished() && it.status!="已延期" && it.date>=from.toString()}
         bindScheduledQuizzes((generated.tasks+openTasks).distinctBy{it.id})
+        refreshLiveSchedule(now)
         if(from==today)confirmDay(today)
     }
 

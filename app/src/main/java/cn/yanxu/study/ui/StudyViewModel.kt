@@ -165,9 +165,19 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     fun registerQuizSession(taskId:String){viewModelScope.launch{runCatching{withContext(Dispatchers.IO){repo.openQuizSession(taskId)}}}}
     fun reconcileSchedule() {
         val snapshot=state.value ?: return
-        if(snapshot.profile.onboarded && timerTask.value==null)act {
-            TaskRolloverWorker.reconcile(getApplication(),repo)
-            repo.plan(maxOf(LocalDate.now(),LocalDate.parse(snapshot.profile.startDate)))
+        if(!snapshot.profile.onboarded)return
+        viewModelScope.launch {
+            if(!actions.tryLock())return@launch
+            try {
+                withContext(Dispatchers.IO) {
+                    TaskRolloverWorker.reconcile(getApplication(),repo)
+                    repo.plan(maxOf(LocalDate.now(),LocalDate.parse(snapshot.profile.startDate)))
+                    state.value=repo.snapshot()
+                }
+                TodayWidgetProvider.refresh(getApplication())
+            } catch(e:CancellationException) { throw e }
+            catch(e:Exception) { recordFault(e,"实时调整任务") }
+            finally { actions.unlock() }
         }
     }
     fun setTheme(value: String)=act { getApplication<Application>().settings.edit { it[stringPreferencesKey("theme")]=value } }
