@@ -225,6 +225,7 @@ APK、完整数据库与敏感原始日志留在忽略目录，不入库。
 - 推送：`b37cb11..f8dd719  main -> main`，成功
 - 本地 `git rev-parse HEAD` = `f8dd719f9870c3aaf32886e13ef76ebd1e092f1c`
 - 远端 `git ls-remote origin refs/heads/main` = `f8dd719f9870c3aaf32886e13ef76ebd1e092f1c`（一致）
+- 随后一次“补记提交与推送结果”的文档提交同样推送成功，之后本地 HEAD 与远端再次核对一致
 - 未纳入他人改动：`drafts/_qc-dump/`、`drafts/task-quizzes/_dump_batch-*.txt`、`drafts/task-quizzes/_qc_dump.py`、`drafts/task-quizzes/_qc_scan.py`、`tools/verify_205_release.py`、`tools/verify_h6_cpp_outputs.py` 保持未跟踪，未暂存、未清理
 - APK 本体按 `.gitignore`（`dist/*.apk`）不入库；`dist/*.apk.sha256` 与 `dist/manifest.json` 记录真实哈希
 - Git 快照不等于已通过验收，也不代替手机学习数据备份
