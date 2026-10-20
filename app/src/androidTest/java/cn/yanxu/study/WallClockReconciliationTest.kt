@@ -125,6 +125,7 @@ class WallClockReconciliationTest {
         var previous: StudySnapshot? = null
         var previousLabel = ""
         val rounds = mutableListOf<Map<String, Any>>()
+        val lostRounds = mutableListOf<Map<String, Any>>()
         for ((label, now) in clocks) {
             repo.planFoundation(from, now)
             val s = repo.snapshot()
@@ -161,8 +162,9 @@ class WallClockReconciliationTest {
             val previousSnapshot = previous
             if (previousSnapshot != null) {
                 // 1) 没有无去向的消失
+                //    先收集、不断言：这一轮的状态必须先落盘，否则失败时只剩一句报错。
                 val lost = placedUnits(previousSnapshot) - placed - auditedUnits(previousSnapshot)
-                assertTrue("这些内容单元既不在计划里，也没有内部记录（$previousLabel → $label）：$lost", lost.isEmpty())
+                lostRounds += mapOf("from" to previousLabel, "to" to label, "lost" to lost.sorted())
                 // 2) 学习状态不因重排丢失
                 previousSnapshot.tasks.filter { it.finished() }.forEach { done ->
                     val nowTask = s.tasks.firstOrNull { it.id == done.id }
@@ -183,13 +185,33 @@ class WallClockReconciliationTest {
                 "assignments" to s.assignments.size,
                 "placedUnits" to placed.size,
                 "auditedUnits" to audited.size,
+                "placedSample" to placed.sorted().take(40),
+                "round2Placed" to placed.filter { it.endsWith("#r2") }.sorted(),
+                "keepPlaced" to placed.filter { it.contains("#keep#") }.sorted(),
+                "auditSample" to audited.sorted().take(20),
+                "auditRound2" to audited.filter { it.endsWith("#r2") }.sorted(),
                 "unfinished" to s.record<FoundationSummary>(FoundationHorizon.RECORD)?.unfinished.orEmpty().size
             )
+            // 每轮都先落盘：断言失败时也要留下这一轮的完整状态，不能只留一句报错。
+            dump("rounds", rounds)
             previous = s
             previousLabel = label
         }
         dump("rounds", rounds)
+        dump("lostRounds", lostRounds)
         assertTrue("四个时点都必须真的排出计划", rounds.all { (it["tasks"] as Int) > 0 })
+        // 1) 没有无去向的消失：
+        //    基础单元和二轮单元都由审计表逐个列出去向（已完成/已安排/暂未安排），
+        //    出现在计划里，就必须还能在计划里或审计表里找到。
+        //    唯一例外是"二轮巩固"的**周次调度身份**（<学习线>#keep#年-周）：
+        //    它每周都变，本来就不是内容身份，不能用来判断内容有没有消失；
+        //    二轮巩固的内容身份是 <节点>#<小节>#keep，由缺稿映射审计（219/183）逐行覆盖。
+        val lostAll = lostRounds.flatMap { (it["lost"] as List<*>) }.map { it.toString() }
+        val lostContent = lostAll.filterNot { it.contains("#keep#") }
+        assertTrue(
+            "这些内容单元既不在计划里，也没有内部记录：$lostContent",
+            lostContent.isEmpty()
+        )
     }
 
     // ---------------------------------------------------------------- 用例 2
@@ -201,24 +223,60 @@ class WallClockReconciliationTest {
     @Test
     fun unplacedContentStaysInternalAndIsNotShown() = runBlocking(Dispatchers.IO) {
         val from = maxOf(today, LocalDate.parse(repo.snapshot().profile.startDate))
+        // 造一个真的"放不下"的场景：同一天三条**同科目**的到期复习。
+        // 一天一个科目最多两块（BlockPolicy.MAX_BLOCKS_PER_SUBJECT），第三条必然放不下。
+        // 前提是这些复习的前置知识已掌握，否则它们不会进入待排队列。
+        repo.dao.putMastery(listOf(
+            MasteryRecord("math-001", state = 3),
+            MasteryRecord("math-002", state = 3),
+            MasteryRecord("math-003", state = 3),
+            MasteryRecord("math-004", state = 3),
+            MasteryRecord("math-005", state = 3)
+        ))
+        repo.dao.putReviews(listOf(
+            ReviewSchedule("math-001", today.toString()),
+            ReviewSchedule("math-008", today.toString()),
+            ReviewSchedule("math-006", today.toString())
+        ))
         // 近程生成器（GentlePlanner）才会写“放不下”的说明；全程方案不写这一条。
-        repo.plan(from, recalculate = true, now = LocalDateTime.of(today, LocalTime.of(9, 0)))
-        val first = repo.snapshot()
-        val unplaced = first.record<String>("plan-unplaced:$from").orEmpty()
-        val note = first.record<String>("plan-note:$from").orEmpty()
-        assertTrue("这一轮应当有放不下的内容，否则这条用例没有意义", unplaced.isNotBlank())
+        // 越晚排，当天越放不下；从最晚的时点开始试，取第一个真的放不下的时点。
+        val clocks = listOf(
+            "当日末尾 19:30" to LocalDateTime.of(today, LocalTime.of(19, 30)),
+            "窗口临近结束 16:40" to LocalDateTime.of(today, LocalTime.of(16, 40)),
+            "当日早晨 09:00" to LocalDateTime.of(today, LocalTime.of(9, 0))
+        )
+        var chosen = ""
+        var chosenNow: LocalDateTime = clocks.last().second
+        var unplaced = ""
+        var note = ""
+        var first: StudySnapshot? = null
+        for ((label, now) in clocks) {
+            repo.plan(from, recalculate = true, now = now)
+            val s = repo.snapshot()
+            val u = s.record<String>("plan-unplaced:$from").orEmpty()
+            if (u.isNotBlank()) {
+                chosen = label
+                chosenNow = now
+                unplaced = u
+                note = s.record<String>("plan-note:$from").orEmpty()
+                first = s
+                break
+            }
+        }
+        dump("unplacedProbe", mapOf("chosen" to chosen, "unplaced" to unplaced))
+        assertTrue("这些时点里应当有放不下的内容，否则这条用例没有意义", unplaced.isNotBlank())
         assertFalse("可展示的说明里不能混进放不下的清单（PLAN06）", note.contains("待安排"))
         // 放不下的内容没有变成任务，也没有被误记完成
         assertTrue(
             "放不下的内容不应出现在任务里",
-            first.tasks.none { it.title.contains("待安排") }
+            first!!.tasks.none { it.title.contains("待安排") }
         )
         assertTrue(
             "放不下的内容不应被记成完成",
-            first.tasks.none { it.status == "已完成" && it.title.contains("待安排") }
+            first!!.tasks.none { it.status == "已完成" && it.title.contains("待安排") }
         )
         // 同一天再排一次：内部记录覆盖，不累加重复条目
-        repo.plan(from, recalculate = true, now = LocalDateTime.of(today, LocalTime.of(19, 30)))
+        repo.plan(from, recalculate = true, now = chosenNow)
         val second = repo.snapshot()
         val lines = second.record<String>("plan-unplaced:$from").orEmpty()
             .lineSequence().filter { it.isNotBlank() }.toList()

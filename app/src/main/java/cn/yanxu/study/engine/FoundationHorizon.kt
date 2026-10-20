@@ -513,6 +513,20 @@ object FoundationHorizon {
                 else -> "一轮目标 $ROUND_ONE_END 前没有排入"
             }
             ScopeRow(unit.id, unit.trackId, unit.nodeId, unit.sectionLabel, state, reason)
+        } + round2.map { unit ->
+            // 二轮单元也要有去向：重排时可能被换成别的二轮，也可能被当天空档或轮次窗口挤掉，
+            // 没有这一行，内容就会在计划里无声消失（用户看不到它去了哪里）。
+            val state = when {
+                unit.id in consumed -> "已完成"
+                unit.id in ready -> "已安排"
+                else -> "暂未安排"
+            }
+            val reason = when (state) {
+                "已完成" -> "这一节二轮已经学过"
+                "已安排" -> "已排入当前计划"
+                else -> "二轮待排：当天空档或轮次窗口不够，还没有排进去"
+            }
+            ScopeRow(unit.id, unit.trackId, unit.nodeId, unit.sectionLabel, state, reason)
         } + scopeNotes + gaps.map { ScopeRow(it.nodeId, "未归类", it.nodeId, it.title, "范围缺失", it.reason) }
         return FoundationProjection(
             placed, slots,
