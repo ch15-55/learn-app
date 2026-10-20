@@ -295,9 +295,70 @@ data class AiActionIndexEntry(
 fun StudySnapshot.aiActionIndex(): List<AiActionIndexEntry> =
     record<List<AiActionIndexEntry>>("ai-action-index").orEmpty()
 
-/** 兼容 2.0.6 的单行列表；迁移后 `ai-actions` 会被删除。 */
+/**
+ * 2.0.6 写的记录没有 undoable / previewFingerprint / truncated / round。
+ * Gson 反射构造时会把缺的 String 字段留成 null，Kotlin 非空参数在 copy()
+ * 里立刻 NPE——升级到 2.0.7 时整个启动事务因此回滚，旧日志永远迁不出来。
+ * 这里用全可空 DTO 兜住旧字段，再补默认值，绝不假设旧行一定有新字段。
+ */
+private data class LegacyAiAction(
+    val id: String? = null,
+    val requestId: String? = null,
+    val tool: String? = null,
+    val request: String? = null,
+    val status: String? = null,
+    val summary: String? = null,
+    val detail: String? = null,
+    val before: String? = null,
+    val after: String? = null,
+    val entityIds: List<String>? = null,
+    val sessionId: String? = null,
+    val messageId: String? = null,
+    val round: Int? = null,
+    val createdAt: Long? = null,
+    val confirmedAt: Long? = null,
+    val undoneAt: Long? = null,
+    val reason: String? = null,
+    val undoable: Boolean? = null,
+    val previewFingerprint: String? = null,
+    val truncated: Boolean? = null
+) {
+    fun toRecord(): AiActionRecord {
+        val st = status?.takeIf { it.isNotBlank() } ?: AiActionRecord.DONE
+        val undone = undoneAt ?: 0L
+        // 2.0.6 没有这个标记；当时能撤回的就是“已成功、没撤过、留有 before”的记录。
+        val canUndo = undoable ?: (st == AiActionRecord.DONE && undone == 0L && !before.isNullOrBlank())
+        return AiActionRecord(
+            id = id.orEmpty(),
+            requestId = requestId.orEmpty(),
+            tool = tool.orEmpty(),
+            request = request.orEmpty(),
+            status = st,
+            summary = summary.orEmpty(),
+            detail = detail.orEmpty(),
+            before = before.orEmpty(),
+            after = after.orEmpty(),
+            entityIds = entityIds.orEmpty(),
+            sessionId = sessionId.orEmpty(),
+            messageId = messageId.orEmpty(),
+            round = round ?: 0,
+            createdAt = createdAt ?: 0L,
+            confirmedAt = confirmedAt ?: 0L,
+            undoneAt = undone,
+            reason = reason.orEmpty(),
+            undoable = canUndo,
+            previewFingerprint = previewFingerprint.orEmpty(),
+            truncated = truncated ?: false
+        )
+    }
+}
+
+/**
+ * 兼容 2.0.6 的单行列表；迁移后 `ai-actions` 会被删除。
+ * 先按全可空形状解析再补默认值，旧行缺字段也不会让启动失败。
+ */
 fun StudySnapshot.aiLegacyActions(): List<AiActionRecord> =
-    record<List<AiActionRecord>>("ai-actions").orEmpty()
+    record<List<LegacyAiAction>>("ai-actions").orEmpty().map { it.toRecord() }
 
 fun StudySnapshot.aiAction(id: String): AiActionRecord? = record("ai-action:$id")
 

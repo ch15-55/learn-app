@@ -11,8 +11,8 @@ android {
         applicationId = "cn.yanxu.study"
         minSdk = 26
         targetSdk = 36
-        versionCode = 50
-        versionName = "2.0.7"
+        versionCode = 51
+        versionName = "2.0.8"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
@@ -29,6 +29,9 @@ android {
             signingConfig=signingConfigs.getByName("personal")
         }
     }
+    // 默认对所有构建保持 debug 测试变体；只有显式传 -PyanxuTestBuildType=release
+    // 时才让 androidTest 针对正式包编译，用于在 release APK 上补验关键链路。
+    testBuildType = providers.gradleProperty("yanxuTestBuildType").getOrElse("debug")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
