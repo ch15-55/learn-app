@@ -85,11 +85,11 @@ object ChatLimits {
     const val MAX_MESSAGES = 2000
     const val MAX_MESSAGE_CHARS = 12_000
     const val MAX_DRAFT_CHARS = 48_000
-    const val MAX_ATTACHMENTS = 2
+    const val MAX_ATTACHMENTS = cn.yanxu.study.engine.AiWire.MAX_IMAGES
     const val MAX_ATTACHMENT_BYTES = 6L * 1024 * 1024
     const val MAX_CONTEXT_CHARS = 8_000
     const val MAX_HISTORY_MESSAGES = 16
-    const val MAX_SEND_IMAGES = 2
+    const val MAX_SEND_IMAGES = MAX_ATTACHMENTS
     /** 单个版本行写入前的序列化字节上限，留出 CursorWindow 余量；超限在写入前拒绝。 */
     const val MAX_RECORD_BYTES = 512 * 1024
     /** 旧格式整段会话行超过该字符数即视为过大，启动时拆分迁移。 */

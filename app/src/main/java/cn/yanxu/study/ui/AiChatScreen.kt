@@ -62,6 +62,7 @@ fun AiChatScreen(
     val context = LocalContext.current
     val sessions by vm.chatSessions.collectAsStateWithLifecycle()
     val busy by vm.chatBusy.collectAsStateWithLifecycle()
+    val attachmentBusy by vm.chatAttachmentBusy.collectAsStateWithLifecycle()
     var sessionId by rememberSaveable { mutableStateOf(initialSessionId) }
     var historyOpen by rememberSaveable { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf("") }
@@ -69,6 +70,8 @@ fun AiChatScreen(
     var historyShown by rememberSaveable { mutableStateOf(false) }
     val session = sessions.find { it.id == sessionId }
     val running = busy.contains(sessionId) || session?.running != null
+    val attaching = attachmentBusy.contains(sessionId)
+    var pickerSessionId by rememberSaveable { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) { vm.refreshChats() }
     LaunchedEffect(sessionId) {
@@ -97,13 +100,19 @@ fun AiChatScreen(
         if (follow && count > 0) listState.animateScrollToItem(count - 1)
     }
 
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null && sessionId != null) vm.addChatAttachment(sessionId!!, uri) { error = it }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(ChatLimits.MAX_ATTACHMENTS)) { uris ->
+        val target = pickerSessionId
+        pickerSessionId = null
+        if (target != null && uris.isNotEmpty()) {
+            error = ""
+            vm.addChatAttachments(target, uris) { error = it }
+        }
     }
     val keyboard = LocalSoftwareKeyboardController.current
     val scope = rememberCoroutineScope()
     fun send() {
         val id = sessionId ?: return
+        if (attaching) { error = "图片正在添加，请完成后再发送"; return }
         if (running) { error = "这次回复还在进行中，重复点击不会再次发送"; return }
         val attachments = session?.draftAttachments.orEmpty()
         if (input.isBlank() && attachments.isEmpty()) { error = "先输入问题，或选择一张图片"; return }
@@ -187,9 +196,14 @@ fun AiChatScreen(
                 TextButton({ sessionId?.let { vm.stopChat(it) } }) { Text("停止") }
             }
         }
+        if (attaching) {
+            LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 12.dp))
+            Text("正在添加图片…", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
+        }
         session?.draftAttachments?.takeIf { it.isNotEmpty() }?.let { attachments ->
+            Text("已添加 ${attachments.size}/${ChatLimits.MAX_ATTACHMENTS} 张，可多选", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                attachments.forEach { attachment -> DraftAttachment(vm, sessionId ?: "", attachment) }
+                attachments.forEach { attachment -> DraftAttachment(vm, sessionId ?: "", attachment, enabled = !attaching) }
             }
         }
         if (error.isNotBlank()) {
@@ -200,8 +214,11 @@ fun AiChatScreen(
         }
         Surface(tonalElevation = 3.dp) {
             Row(Modifier.fillMaxWidth().imePadding().padding(8.dp), verticalAlignment = Alignment.Bottom) {
-                IconButton({ picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, enabled = sessionId != null && !running) {
-                    Icon(Icons.Outlined.Image, "添加图片")
+                IconButton({
+                    pickerSessionId = sessionId
+                    picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }, enabled = sessionId != null && !running && !attaching && (session?.draftAttachments?.size ?: 0) < ChatLimits.MAX_ATTACHMENTS) {
+                    Icon(Icons.Outlined.Image, "添加图片（可多选，最多 ${ChatLimits.MAX_ATTACHMENTS} 张）")
                 }
                 OutlinedTextField(
                     value = input,
@@ -219,7 +236,7 @@ fun AiChatScreen(
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { send() })
                 )
-                IconButton(onClick = { send() }, enabled = sessionId != null && !running && (input.isNotBlank() || (session?.draftAttachments?.isNotEmpty() == true))) {
+                IconButton(onClick = { send() }, enabled = sessionId != null && !running && !attaching && (input.isNotBlank() || (session?.draftAttachments?.isNotEmpty() == true))) {
                     Icon(Icons.Outlined.Send, "发送")
                 }
             }
@@ -363,12 +380,12 @@ private fun splitCodeFences(text: String): List<Pair<Boolean, String>> {
 }
 
 @Composable
-private fun DraftAttachment(vm: StudyViewModel, sessionId: String, attachment: ChatAttachment) {
+private fun DraftAttachment(vm: StudyViewModel, sessionId: String, attachment: ChatAttachment, enabled: Boolean = true) {
     Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Row(Modifier.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
             AttachmentThumb(vm, attachment, 44)
             Text(attachment.label.ifBlank { "图片" }, Modifier.padding(horizontal = 6.dp), style = MaterialTheme.typography.labelSmall)
-            TextButton({ vm.removeChatAttachment(sessionId, attachment.id) }) { Text("移除") }
+            TextButton({ vm.removeChatAttachment(sessionId, attachment.id) }, enabled = enabled) { Text("移除") }
         }
     }
 }

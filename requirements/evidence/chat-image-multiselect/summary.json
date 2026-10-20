@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-20",
+  "buildType": "debug",
+  "baselineVersion": "2.0.6 / code49 (isolated test build, not a new release)",
+  "baseCommit": "b86b6f9",
+  "avd": "yanxu-chat-multiselect",
+  "serial": "emulator-5582",
+  "api": 33,
+  "suite": "ChatMultiAttachmentTest",
+  "tests": 4,
+  "failed": 0,
+  "paidAiCalls": 0,
+  "appSha256": "773683f80862b71e2cb7e1dfda9fe58253e7b9a56bade491896f45af30fb83c7",
+  "testApkSha256": "60a63fe17f30810aeb579aa3a413dd28fc75b86f949155113480e12f5d3e3629",
+  "integrationScope": "isolated attachment fix; concurrent mainline changes not included"
+}

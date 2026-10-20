@@ -773,6 +773,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val aiTest=MutableStateFlow<AiTestUiState>(AiTestUiState.Idle)
     val chatSessions=MutableStateFlow<List<ChatSession>>(emptyList())
     val chatBusy=MutableStateFlow<Set<String>>(emptySet())
+    val chatAttachmentBusy=MutableStateFlow<Set<String>>(emptySet())
     private val chatJobs=mutableMapOf<String,Job>()
     private val chatDraftJobs=mutableMapOf<String,Job>()
     private val aiCredentialMutex=Mutex()
@@ -924,24 +925,70 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun addChatAttachment(sessionId:String,uri:android.net.Uri,onError:(String)->Unit={}){
+        addChatAttachments(sessionId,listOf(uri),onError)
+    }
+
+    fun addChatAttachments(sessionId:String,uris:List<android.net.Uri>,onError:(String)->Unit={}){
+        val selected=uris.distinct()
+        if(selected.isEmpty())return
+        if(sessionId in chatAttachmentBusy.value){onError("图片正在添加，请稍候");return}
+        if(chatSessions.value.none{it.id==sessionId}){onError("会话已不存在，请新建对话");return}
+        chatAttachmentBusy.value=chatAttachmentBusy.value+sessionId
         viewModelScope.launch{
-            val current=chatSessions.value.find{it.id==sessionId} ?: return@launch
-            if(current.draftAttachments.size>=ChatLimits.MAX_ATTACHMENTS){onError("一条消息最多 ${ChatLimits.MAX_ATTACHMENTS} 张图");return@launch}
+            val failures=mutableListOf<String>()
+            var added=0
             try{
-                val attachment=withContext(Dispatchers.IO){repo.prepareChatAttachment(uri)}
-                val latest=chatSessions.value.find{it.id==sessionId} ?: return@launch
-                if(latest.draftAttachments.size>=ChatLimits.MAX_ATTACHMENTS){onError("一条消息最多 ${ChatLimits.MAX_ATTACHMENTS} 张图");return@launch}
-                val updated=latest.copy(draftAttachments=latest.draftAttachments+attachment)
-                chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}
-                updateLocalChat(updated)
-            }catch(e:Exception){
-                if(e is CancellationException)throw e
-                onError(inputError(e));recordFault(e,"保存操作")
+                for((index,uri) in selected.withIndex()){
+                    ensureActive()
+                    val current=chatSessions.value.find{it.id==sessionId}
+                    if(current==null){failures+="原会话已删除，没有添加到其他对话";break}
+                    if(current.draftAttachments.size>=ChatLimits.MAX_ATTACHMENTS){
+                        failures+="一条消息最多 ${ChatLimits.MAX_ATTACHMENTS} 张图，另有 ${selected.size-index} 张未添加"
+                        break
+                    }
+                    var prepared:ChatAttachment?=null
+                    try{
+                        prepared=withContext(Dispatchers.IO){repo.prepareChatAttachment(uri)}
+                        val attachment=prepared
+                        chatMutex.withLock{
+                            val latest=chatSessions.value.find{it.id==sessionId} ?: error("原会话已删除")
+                            require(latest.running==null && sessionId !in chatBusy.value){"回复进行中，请结束后再添加图片"}
+                            require(latest.draftAttachments.size<ChatLimits.MAX_ATTACHMENTS){"一条消息最多 ${ChatLimits.MAX_ATTACHMENTS} 张图"}
+                            val updated=latest.copy(draftAttachments=latest.draftAttachments+attachment)
+                            // 先合并到本地状态，导入期间新输入的文字不再被旧快照覆盖。
+                            updateLocalChat(updated)
+                            try{
+                                withContext(Dispatchers.IO){repo.saveChatSession(updated)}
+                            }catch(e:Exception){
+                                chatSessions.value.find{it.id==sessionId}?.let{now->
+                                    updateLocalChat(now.copy(draftAttachments=now.draftAttachments.filterNot{it.id==attachment.id}))
+                                }
+                                throw e
+                            }
+                        }
+                        prepared=null
+                        added++
+                    }catch(e:Exception){
+                        if(e is CancellationException)throw e
+                        failures+=inputError(e)
+                        recordFault(e,"添加附图")
+                    }finally{
+                        prepared?.let{attachment->withContext(NonCancellable+Dispatchers.IO){
+                            // 事务可能在取消前已提交，只有确定无引用才删除受控副本。
+                            runCatching{if(attachment.fileName !in repo.snapshot().chatAttachmentNames())
+                                java.io.File(java.io.File(repo.context.filesDir,"chat-files"),attachment.fileName).delete()}
+                        }}
+                    }
+                }
+                if(failures.isNotEmpty())onError("已添加 $added 张。${failures.distinct().joinToString("；")}")
+            }finally{
+                chatAttachmentBusy.value=chatAttachmentBusy.value-sessionId
             }
         }
     }
 
     fun removeChatAttachment(sessionId:String,attachmentId:String){
+        if(sessionId in chatAttachmentBusy.value){message.value="图片正在添加，请完成后再移除";return}
         val current=chatSessions.value.find{it.id==sessionId} ?: return
         val attachment=current.draftAttachments.find{it.id==attachmentId}
         val updated=current.copy(draftAttachments=current.draftAttachments.filterNot{it.id==attachmentId})
@@ -956,6 +1003,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun sendChat(sessionId:String,text:String,onAccepted:()->Unit={},onError:(String)->Unit={}){
+        if(sessionId in chatAttachmentBusy.value){onError("图片正在添加，请完成后再发送");return}
         if(chatBusy.value.contains(sessionId)){onError("这次回复还在进行中，重复点击不会再次发送");return}
         val session=chatSessions.value.find{it.id==sessionId} ?: run{onError("会话已不存在，请新建对话");return}
         if(session.running!=null){onError("这次回复还在进行中，重复点击不会再次发送");return}
@@ -965,7 +1013,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         if(images.size<session.draftAttachments.size){onError("一条消息最多 ${ChatLimits.MAX_SEND_IMAGES} 张图；请先移除多余图片");return}
         val content=text.trim()
         if(content.isBlank() && images.isEmpty()){onError("先输入问题，或选择一张图片");return}
-        val userText=content.ifBlank{"请分析这张图片，指出题目要点；先不要直接给完整答案。"}
+        val userText=content.ifBlank{if(images.size==1)"请分析这张图片，指出题目要点；先不要直接给完整答案。" else "请结合这些图片分析题目，指出要点；先不要直接给完整答案。"}
         chatDraftJobs.remove(sessionId)?.cancel()
         // 同步占位，快速双击不会在协程启动前重复发起收费请求。
         chatBusy.value=chatBusy.value+sessionId
