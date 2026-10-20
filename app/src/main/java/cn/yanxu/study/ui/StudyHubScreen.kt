@@ -51,7 +51,7 @@ fun StudyHubScreen(
                 2 -> BookshelfTab(vm, s, openTask)
                 3 -> MilestonesTab(s, openTask)
                 4 -> TodayBooksTab(s, openTask)
-                else -> StudyToolsTab()
+                else -> StudyToolsTab(vm)
             }
         }
     }
@@ -388,28 +388,31 @@ private fun TodayBooksTab(s: StudySnapshot, openTask: (String) -> Unit) {
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun StudyToolsTab() {
+private fun StudyToolsTab(vm: StudyViewModel) {
     var tool by rememberSaveable { mutableIntStateOf(0) }
     var formulaOpen by rememberSaveable { mutableStateOf(false) }
+    fun used(source: String) { vm.act { vm.repo.recordActiveQuizAssistance(source) } }
+    // 这两页打开即呈现推导/追踪结果；计算器和过程图在实际生成成功后记录。
+    LaunchedEffect(tool) { if (tool == 3 || tool == 4) used(if (tool == 3) "高数直观图" else "C++ 追踪") }
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text("本地学习工具", style = MaterialTheme.typography.titleMedium)
-            Text("小范围四则计算、进制/单位换算、高数直观图、限定 C++ 片段追踪和计组计网过程图，不联网，不扩成符号解题器或完整模拟器。独立小测页不提供这些工具；这里的结果不写入成绩、掌握或任务。", style = MaterialTheme.typography.bodySmall)
+            Text("工具在本机运行。小测续答期间使用会记为辅助作答，客观得分不变。", style = MaterialTheme.typography.bodySmall)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("四则计算", "进制换算", "单位换算", "高数图", "C++追踪", "计组计网图").forEachIndexed { i, label ->
                     FilterChip(tool == i, { tool = i }, label = { Text(label) })
                 }
             }
-            OutlinedButton({ formulaOpen = true }) { Text("打开公式速查") }
+            OutlinedButton({ used("公式速查"); formulaOpen = true }) { Text("打开公式速查") }
         }
         item {
             when (tool) {
-                0 -> CalculatorPanel()
-                1 -> BaseConverterPanel()
-                2 -> UnitConverterPanel()
+                0 -> CalculatorPanel { used("计算器") }
+                1 -> BaseConverterPanel { used("进制换算") }
+                2 -> UnitConverterPanel { used("单位换算") }
                 3 -> MathVisualPanel()
                 4 -> CppTracePanel()
-                else -> HardwareVisualPanel()
+                else -> HardwareVisualPanel { used("计组计网过程图") }
             }
         }
     }
@@ -422,14 +425,14 @@ private fun StudyToolsTab() {
 }
 
 @Composable
-private fun CalculatorPanel() {
+private fun CalculatorPanel(onUsed: () -> Unit) {
     var expr by rememberSaveable { mutableStateOf("") }
     var result by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf("") }
     fun calculate() {
         error = ""; result = ""
         runCatching { StudyCalculator.evaluate(expr) }
-            .onSuccess { result = StudyCalculator.format(it) }
+            .onSuccess { result = StudyCalculator.format(it); onUsed() }
             .onFailure { error = it.message ?: "算式无法计算" }
     }
     SurfaceCard {
@@ -449,7 +452,7 @@ private fun CalculatorPanel() {
 }
 
 @Composable
-private fun BaseConverterPanel() {
+private fun BaseConverterPanel(onUsed: () -> Unit) {
     var value by rememberSaveable { mutableStateOf("") }
     var from by rememberSaveable { mutableIntStateOf(10) }
     var to by rememberSaveable { mutableIntStateOf(2) }
@@ -466,7 +469,7 @@ private fun BaseConverterPanel() {
         Button({
             error = ""; result = ""
             runCatching { StudyCalculator.convertBase(value, from, to) }
-                .onSuccess { result = it }
+                .onSuccess { result = it; onUsed() }
                 .onFailure { error = it.message ?: "无法换算" }
         }, Modifier.fillMaxWidth()) { Text("换算") }
         if (result.isNotBlank()) Text("= $result", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
@@ -476,7 +479,7 @@ private fun BaseConverterPanel() {
 }
 
 @Composable
-private fun UnitConverterPanel() {
+private fun UnitConverterPanel(onUsed: () -> Unit) {
     val categories = StudyCalculator.unitCategories()
     var category by rememberSaveable { mutableStateOf(categories.first()) }
     val names = StudyCalculator.unitNames(category)
@@ -501,7 +504,7 @@ private fun UnitConverterPanel() {
             val number = value.trim().toDoubleOrNull()
             if (number == null) error = "请输入有效数值" else runCatching {
                 StudyCalculator.convertUnit(number, category, from, to)
-            }.onSuccess { result = StudyCalculator.format(it) }.onFailure { error = it.message ?: "无法换算" }
+            }.onSuccess { result = StudyCalculator.format(it); onUsed() }.onFailure { error = it.message ?: "无法换算" }
         }, Modifier.fillMaxWidth()) { Text("换算") }
         if (result.isNotBlank()) Text("= $result", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
         if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)

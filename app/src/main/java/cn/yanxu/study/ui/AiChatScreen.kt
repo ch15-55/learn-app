@@ -107,9 +107,11 @@ fun AiChatScreen(
         if (input.isBlank() && attachments.isEmpty()) { error = "先输入问题，或选择一张图片"; return }
         val text = input
         follow = true
-        keyboard?.hide()
-        vm.sendChat(id, text) { err -> error = err }
-        input = ""
+        vm.sendChat(id, text, onAccepted = {
+            error = ""
+            if (input == text) { input = ""; keyboard?.hide() }
+            else vm.saveChatDraft(id, input)
+        }) { err -> error = err }
     }
 
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -127,7 +129,7 @@ fun AiChatScreen(
         if (!vm.hasAiKey()) {
             Surface(color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                 Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("还没有配置 DeepSeek 密钥；可以先看页面，发送前需要配置。", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                    Text("配置密钥后即可提问", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                     TextButton(onOpenSettings) { Text("去设置") }
                 }
             }
@@ -136,7 +138,7 @@ fun AiChatScreen(
             SurfaceCard(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("已带入：${ctx.sourceLabel.ifBlank { ctx.title }}", Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                    TextButton({ vm.clearChatContext(ctx.id) }) { Text("移除") }
+                    TextButton({ sessionId?.let(vm::clearChatContext) }) { Text("移除") }
                 }
                 if (ctx.excerpt.isNotBlank()) {
                     DetailDisclosure("查看将发送的上下文（${ctx.excerpt.length} 字${if (ctx.page != null) " · 第 ${ctx.page} 页" else ""}）") {
@@ -156,10 +158,9 @@ fun AiChatScreen(
             if (session == null || session.messages.isEmpty()) {
                 item {
                     SurfaceCard {
-                        Text("可以直接提问，不必先选科目、章节或错因。", style = MaterialTheme.typography.titleMedium)
-                        Text("同一会话会保留必要的已确认前文；新会话不会混进上一会话的题目。", style = MaterialTheme.typography.bodySmall)
-                        Text("对话只作学习参考，不会改任务、课表、错题、掌握度或计时。", style = MaterialTheme.typography.labelSmall)
-                        if (!vm.hasAiKey()) TextButton(onOpenSettings) { Text("先配置 DeepSeek") }
+                        Text("今天想弄懂什么？", style = MaterialTheme.typography.titleLarge)
+                        Text("直接提问，或添加题目图片。", style = MaterialTheme.typography.bodyMedium)
+                        Text("回答仅供学习参考，不会改动你的学习记录。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -180,8 +181,8 @@ fun AiChatScreen(
         session?.running?.let { msg ->
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-                Text("正在等待 DeepSeek 回复…（非流式，完成后一次显示）", Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.labelSmall)
-                TextButton({ sessionId?.let { vm.stopChat(it) } }) { Text("停止本次生成") }
+                Text("正在思考…", Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.labelSmall)
+                TextButton({ sessionId?.let { vm.stopChat(it) } }) { Text("停止") }
             }
         }
         session?.draftAttachments?.takeIf { it.isNotEmpty() }?.let { attachments ->
@@ -203,11 +204,15 @@ fun AiChatScreen(
                 OutlinedTextField(
                     value = input,
                     onValueChange = {
-                        input = it
-                        sessionId?.let { id -> vm.saveChatDraft(id, it) }
+                        if (it.length <= ChatLimits.MAX_DRAFT_CHARS) {
+                            input = it
+                            sessionId?.let { id -> vm.saveChatDraft(id, it) }
+                        } else error = "草稿最多 ${ChatLimits.MAX_DRAFT_CHARS} 字，请分段输入；原稿已保留"
                     },
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text("输入问题，可复制公式/代码") },
+                    placeholder = { Text("问点什么…") },
+                    shape = RoundedCornerShape(20.dp),
+                    supportingText = if (input.length > ChatLimits.MAX_MESSAGE_CHARS) ({ Text("单次最多 ${ChatLimits.MAX_MESSAGE_CHARS} 字，请分段发送", color = MaterialTheme.colorScheme.error) }) else null,
                     maxLines = 5,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { send() })

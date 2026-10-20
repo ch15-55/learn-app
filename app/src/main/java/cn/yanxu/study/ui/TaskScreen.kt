@@ -145,8 +145,8 @@ import kotlinx.coroutines.launch
             }
         }}
         item { MistakeReminderCard(s,task,onOpenTask) }
-        if(!task.finished() && !quizActive)item { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().start)}.getOrDefault(Voice.ENCOURAGEMENT)) }
-        item {
+        if(!task.finished() && !quizActive)item(key="task-motivation") { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().start)}.getOrDefault(Voice.ENCOURAGEMENT)) }
+        item(key="task-quiz:$id") {
             Text("${subjectNames[node.subjectId]} / ${node.chapter}",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
             Text(task.title,style=MaterialTheme.typography.headlineSmall)
             Text(if(privacy)"${task.date} · 时长与状态已隐藏" else "${task.date} · ${task.minutes} 分钟 · ${task.status}")

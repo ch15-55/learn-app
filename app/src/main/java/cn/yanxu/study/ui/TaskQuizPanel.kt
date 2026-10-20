@@ -30,6 +30,7 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
     val draftMatches=draft.active && paper.questions.size==5 && sameOrderedPaper(draft.questions,paper.questions)
     val bank=if(draftMatches)draft.questions else paper.questions
     val shownSeal=if(bank.size==5)quizPaperSeal(binding?.assessmentId.orEmpty(),bank) else ""
+    val assistance=s.record<QuizAssistance>("quiz-assistance:${task.id}")?.takeIf{it.paperSeal==shownSeal}
     val attempt=s.attempts.filter{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")}.maxByOrNull{vm.repo.quizResult(it)?.submittedAt ?: 0}
     val saved=remember(attempt?.comment){vm.repo.quizResult(attempt)}
     var open by rememberSaveable(task.id){mutableStateOf(initialOpen && (bank.size==5 || saved!=null))}
@@ -229,7 +230,8 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
                         }){Text("重新独立作答")}
                     } }
                     if(!reviewing && page==4)item {
-                        Choice("这次是怎样完成的？",listOf("独立完成，未参考答案","借助了提示或资料"),independence,{independence=it})
+                        Choice("这次是怎样完成的？",listOf("独立完成，未参考答案","借助了提示或资料"),independence,{independence=if(assistance!=null)maxOf(it,1) else it})
+                        if(assistance!=null)Text("这次用过${assistance.source}，将记为辅助作答；客观得分不变。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.primary)
                         Text("多选题少选、错选均不得分；成绩不自动改成已掌握。",style=MaterialTheme.typography.bodySmall)
                     }
                 }

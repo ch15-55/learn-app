@@ -80,9 +80,9 @@ data class ChatSession(
 
 object ChatLimits {
     const val MAX_SESSIONS = 100
-    const val MAX_MESSAGES = 80
+    const val MAX_MESSAGES = 2000
     const val MAX_MESSAGE_CHARS = 12_000
-    const val MAX_DRAFT_CHARS = 12_000
+    const val MAX_DRAFT_CHARS = 48_000
     const val MAX_ATTACHMENTS = 2
     const val MAX_ATTACHMENT_BYTES = 6L * 1024 * 1024
     const val MAX_CONTEXT_CHARS = 8_000
@@ -97,14 +97,16 @@ data class AiConnectionRecord(
     val message: String = "",
     val at: Long = System.currentTimeMillis(),
     val model: String = "",
-    val models: List<String> = emptyList()
+    val models: List<String> = emptyList(),
+    val credentialId: String = ""
 )
 
 data class AiGenerationRecord(
     val ok: Boolean,
     val model: String = "",
     val at: Long = System.currentTimeMillis(),
-    val kind: String = ""
+    val kind: String = "",
+    val credentialId: String = ""
 )
 
 fun StudySnapshot.aiConnection(): AiConnectionRecord? = record("ai-last-connection")
@@ -142,13 +144,10 @@ suspend fun Repository.newChatSession(context: ChatContext? = null): ChatSession
 }
 
 suspend fun Repository.saveChatSession(session: ChatSession) = db.withTransaction {
-    val cleanMessages = session.messages.takeLast(ChatLimits.MAX_MESSAGES).map { message ->
-        message.copy(text = message.text.take(ChatLimits.MAX_MESSAGE_CHARS))
-    }
+    require(session.messages.size <= ChatLimits.MAX_MESSAGES) { "会话已达消息上限，请新建对话；历史记录仍保留" }
+    require(session.draft.length <= ChatLimits.MAX_DRAFT_CHARS) { "草稿过长，请分段保存；原稿仍保留" }
+    require(session.draftAttachments.size <= ChatLimits.MAX_ATTACHMENTS) { "附件数量超过上限" }
     val clean = session.copy(
-        messages = cleanMessages,
-        draft = session.draft.take(ChatLimits.MAX_DRAFT_CHARS),
-        draftAttachments = session.draftAttachments.take(ChatLimits.MAX_ATTACHMENTS),
         updatedAt = System.currentTimeMillis()
     )
     putRecord("chat-session:${clean.id}", clean)

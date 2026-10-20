@@ -133,7 +133,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     /** epoch 不一致时放弃。提交前先抬高 epoch，迟到的保存不能把已封存的草稿写回来。空选择也是有效修改。 */
     fun saveQuizDraft(id:String,draft:QuizDraft,epoch:Int){viewModelScope.launch{actions.withLock{
         if((draftEpoch["quiz-draft:$id"] ?: 0)!=epoch)return@withLock
-        runCatching{withContext(Dispatchers.IO){repo.db.withTransaction{repo.putRecord("quiz-draft:$id",draft)};state.value=repo.snapshot()}}.onFailure{error->
+        runCatching{withContext(Dispatchers.IO){repo.db.withTransaction{
+            repo.putRecord("quiz-draft:$id",draft)
+            if(!draft.active)repo.dao.deleteVersion("quiz-assistance:$id")
+        };state.value=repo.snapshot()}}.onFailure{error->
             error.rethrowIfCancelled()
             message.value="答题草稿保存失败，请检查存储空间"
         }
@@ -747,14 +750,29 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val chatBusy=MutableStateFlow<Set<String>>(emptySet())
     private val chatJobs=mutableMapOf<String,Job>()
     private val chatDraftJobs=mutableMapOf<String,Job>()
+    private val aiCredentialMutex=Mutex()
 
     fun hasAiKey()=aiKeys.hasKey()
+    fun isCurrentAiCredential(id:String)=id.isNotBlank() && id==aiKeys.credentialId() && hasAiKey()
+
+    private suspend fun invalidateAiVerification(){
+        aiTest.value=AiTestUiState.Idle
+        withContext(Dispatchers.IO){
+            repo.db.withTransaction{
+                repo.putRecord("ai-last-connection",AiConnectionRecord(false))
+                repo.putRecord("ai-last-generation",AiGenerationRecord(false))
+            }
+        }
+    }
 
     /** 保存失败时把输入留在对话框里，不先关闭再显示假成功。 */
     fun saveAiKeyChecked(key:String,onDone:(String?)->Unit){
         viewModelScope.launch {
             val error=try{
-                withContext(Dispatchers.IO){require(aiKeys.save(key)){"无法写入本机安全存储，密钥未保存"}}
+                aiCredentialMutex.withLock{
+                    withContext(Dispatchers.IO){require(aiKeys.save(key)){"无法写入本机安全存储，密钥未保存"}}
+                    invalidateAiVerification()
+                }
                 null
             }catch(e:Exception){
                 if(e is CancellationException)throw e
@@ -767,7 +785,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
 
     fun removeAiKey(onDone:(String?)->Unit={}){
         viewModelScope.launch {
-            val error=try{withContext(Dispatchers.IO){aiKeys.clear()};null}catch(e:Exception){
+            val error=try{aiCredentialMutex.withLock{
+                withContext(Dispatchers.IO){aiKeys.clear()}
+                invalidateAiVerification()
+            };null}catch(e:Exception){
                 if(e is CancellationException)throw e
                 inputError(e)
             }
@@ -781,6 +802,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     fun testAiConnection(){
         if(aiTest.value is AiTestUiState.Running)return
         if(!aiKeys.hasKey()){aiTest.value=AiTestUiState.Failed(AiErrors.AUTH,"还没有配置 API 密钥");return}
+        val credentialId=aiKeys.credentialId()
         aiTest.value=AiTestUiState.Running
         viewModelScope.launch {
             val result=try{withContext(Dispatchers.IO){aiService.testConnection()}}catch(e:Exception){
@@ -792,6 +814,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 is AiConnectionResult.Success -> AiTestUiState.Ok(result.models,result.selectedModelAvailable,System.currentTimeMillis())
                 is AiConnectionResult.Failure -> AiTestUiState.Failed(result.kind,result.message)
             }
+            aiCredentialMutex.withLock{
+            if(!isCurrentAiCredential(credentialId))return@launch
             aiTest.value=state
             runCatching{withContext(Dispatchers.IO){
                 repo.putRecord("ai-last-connection",AiConnectionRecord(
@@ -799,9 +823,11 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     kind=if(state is AiTestUiState.Failed)state.kind else "",
                     message=if(state is AiTestUiState.Failed)state.message else "",
                     model=AiWire.DEFAULT_MODEL,
-                    models=if(state is AiTestUiState.Ok)state.models else emptyList()
+                    models=if(state is AiTestUiState.Ok)state.models else emptyList(),
+                    credentialId=credentialId
                 ))
             }}
+            }
         }
     }
 
@@ -859,7 +885,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
 
     fun saveChatDraft(sessionId:String,text:String){
         val current=chatSessions.value.find{it.id==sessionId} ?: return
-        val updated=current.copy(draft=text.take(ChatLimits.MAX_DRAFT_CHARS))
+        if(text.length>ChatLimits.MAX_DRAFT_CHARS){message.value="草稿最多 ${ChatLimits.MAX_DRAFT_CHARS} 字，请分段输入";return}
+        val updated=current.copy(draft=text)
         updateLocalChat(updated)
         chatDraftJobs[sessionId]?.cancel()
         chatDraftJobs[sessionId]=viewModelScope.launch{
@@ -903,10 +930,11 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun sendChat(sessionId:String,text:String,onError:(String)->Unit={}){
+    fun sendChat(sessionId:String,text:String,onAccepted:()->Unit={},onError:(String)->Unit={}){
         if(chatBusy.value.contains(sessionId)){onError("这次回复还在进行中，重复点击不会再次发送");return}
         val session=chatSessions.value.find{it.id==sessionId} ?: run{onError("会话已不存在，请新建对话");return}
         if(session.running!=null){onError("这次回复还在进行中，重复点击不会再次发送");return}
+        if(session.messages.size+2>ChatLimits.MAX_MESSAGES){onError("会话已达消息上限，请新建对话；历史记录仍保留");return}
         val images=session.draftAttachments.take(ChatLimits.MAX_SEND_IMAGES)
         if(text.trim().length>ChatLimits.MAX_MESSAGE_CHARS){onError("这次问题超过 ${ChatLimits.MAX_MESSAGE_CHARS} 字上限，请拆成几条；没有静默截断或丢弃");return}
         if(images.size<session.draftAttachments.size){onError("一条消息最多 ${ChatLimits.MAX_SEND_IMAGES} 张图；请先移除多余图片");return}
@@ -923,7 +951,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             val title=if(session.title=="新对话")session.titleFrom(userText,images.isNotEmpty()) else session.title
             val updated=session.copy(
                 title=title,
-                messages=(session.messages+user+assistant).takeLast(ChatLimits.MAX_MESSAGES),
+                messages=session.messages+user+assistant,
                 draft="",draftAttachments=emptyList(),lastError=""
             )
             try{withContext(Dispatchers.IO){repo.saveChatSession(updated)}}catch(e:Exception){
@@ -932,7 +960,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 onError(inputError(e));return@launch
             }
             updateLocalChat(updated)
-            startChatRequest(updated,assistant.id,images)
+            onAccepted()
+            startChatRequest(updated,assistant.id,images,user.id)
         }
     }
 
@@ -955,7 +984,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 onError(inputError(e));return@launch
             }
             updateLocalChat(updated)
-            startChatRequest(updated,assistantId,previousUser.attachments.take(ChatLimits.MAX_SEND_IMAGES))
+            startChatRequest(updated,assistantId,previousUser.attachments.take(ChatLimits.MAX_SEND_IMAGES),previousUser.id)
         }
     }
 
@@ -973,15 +1002,19 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun startChatRequest(session:ChatSession,assistantId:String,images:List<ChatAttachment>){
+    private fun startChatRequest(session:ChatSession,assistantId:String,images:List<ChatAttachment>,requestUserId:String){
         val sessionId=session.id
+        val credentialId=aiKeys.credentialId()
         chatJobs[sessionId]?.cancel()
         val job=viewModelScope.launch{
             chatBusy.value=chatBusy.value+sessionId
             try{
                 val snap=withContext(Dispatchers.IO){repo.snapshot()}
-                val latest=snap.chatSession(sessionId) ?: session
-                val base=latest.copy(messages=latest.messages.filterNot{it.id==assistantId})
+                val latest=snap.chatSession(sessionId) ?: return@launch
+                val targetIndex=session.messages.indexOfFirst{it.id==requestUserId && it.role==ChatMessage.USER}
+                require(targetIndex>=0){"找不到原问题，未发送请求"}
+                // 只冻结原问题及其之前的历史；后续消息仍完整保存在本机。
+                val base=session.copy(context=latest.context,messages=session.messages.take(targetIndex+1))
                 val (wire,truncatedContext)=snap.chatRequestMessages(base)
                 val loaded=withContext(Dispatchers.IO){
                     images.mapNotNull{a->
@@ -996,7 +1029,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     if(index>=0)list[index]=list[index].copy(images=loaded)
                 }
                 val result=withContext(Dispatchers.IO){aiService.chatConversation(outgoing)}
-                applyChatResult(sessionId,assistantId,result,truncatedContext)
+                applyChatResult(sessionId,assistantId,result,truncatedContext,credentialId)
             }catch(e:CancellationException){
                 markChatCancelled(sessionId,assistantId)
             }catch(e:Exception){
@@ -1011,7 +1044,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         chatJobs[sessionId]=job
     }
 
-    private suspend fun applyChatResult(sessionId:String,assistantId:String,result:AiChatResult,contextTrimmed:Boolean){
+    private suspend fun applyChatResult(sessionId:String,assistantId:String,result:AiChatResult,contextTrimmed:Boolean,credentialId:String=""){
         val latest=withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)} ?: return
         val message=latest.messages.find{it.id==assistantId} ?: return
         if(message.status!=ChatMessage.RUNNING)return
@@ -1038,9 +1071,14 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         )
         withContext(Dispatchers.IO){
             repo.saveChatSession(updated)
-            if(result is AiChatResult.Success)repo.putRecord("ai-last-generation",AiGenerationRecord(
-                ok=true,model=result.model,kind=if(result.truncated)AiErrors.TRUNCATED else ""
-            ))
+            if(result is AiChatResult.Success)repo.recordActiveQuizAssistance("AI 对话")
+        }
+        if(result is AiChatResult.Success)aiCredentialMutex.withLock{
+            if(isCurrentAiCredential(credentialId))withContext(Dispatchers.IO){
+                repo.putRecord("ai-last-generation",AiGenerationRecord(
+                    ok=true,model=result.model,kind=if(result.truncated)AiErrors.TRUNCATED else "",credentialId=credentialId
+                ))
+            }
         }
         updateLocalChat(updated)
     }

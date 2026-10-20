@@ -18,7 +18,7 @@ import cn.yanxu.study.engine.simulateDirectMappedCache
 
 /** C31：计组/计网过程图解。只在用户给出参数后计算，先看输入，按“生成过程”才出现解答相关图。 */
 @Composable
-fun HardwareVisualPanel() {
+fun HardwareVisualPanel(onUsed: () -> Unit = {}) {
     var mode by rememberSaveable { mutableIntStateOf(0) }
     var cacheKb by rememberSaveable { mutableIntStateOf(1) }
     var blockBytes by rememberSaveable { mutableIntStateOf(64) }
@@ -63,7 +63,7 @@ fun HardwareVisualPanel() {
                             text.toLong(16)
                         }
                         simulateDirectMappedCache(CacheConfig(32, cacheKb * 1024, blockBytes, addresses))
-                    }.onSuccess { cacheResult = it }.onFailure { cacheError = it.message ?: "参数无法计算" }
+                    }.onSuccess { cacheResult = it; onUsed() }.onFailure { cacheError = it.message ?: "参数无法计算" }
                 }) { Text("生成 Cache 过程") }
                 if (cacheError.isNotBlank()) Text(cacheError, color = MaterialTheme.colorScheme.error)
                 cacheResult?.let { r ->
@@ -91,7 +91,7 @@ fun HardwareVisualPanel() {
                 Button({
                     packetError = ""
                     runCatching { planPacket(payload.toInt(), mtu) }
-                        .onSuccess { packet = it }.onFailure { packetError = it.message ?: "参数无法计算" }
+                        .onSuccess { packet = it; onUsed() }.onFailure { packetError = it.message ?: "参数无法计算" }
                 }) { Text("生成封装过程") }
                 if (packetError.isNotBlank()) Text(packetError, color = MaterialTheme.colorScheme.error)
                 packet?.let { p ->
@@ -111,7 +111,7 @@ fun HardwareVisualPanel() {
                 Text(pipelineStages.joinToString(" → "), style = MaterialTheme.typography.bodyMedium)
                 Text("指令数 = $instructions", style = MaterialTheme.typography.labelLarge)
                 Slider(instructions.toFloat(), { instructions = it.toInt(); showPipeline = false }, valueRange = 1f..20f)
-                Button({ showPipeline = true }) { Text("生成时序") }
+                Button({ showPipeline = true; onUsed() }) { Text("生成时序") }
                 if (showPipeline) {
                     val cycles = idealPipelineCycles(instructions)
                     Text("理想周期数 = $instructions + 4 = $cycles", style = MaterialTheme.typography.titleSmall)

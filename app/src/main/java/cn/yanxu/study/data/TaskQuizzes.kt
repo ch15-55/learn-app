@@ -143,7 +143,8 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
     // 没带身份声明的进程内调用，只给这次事务里已经绑定的卷记分。这不是跳过印章校验。
     require(sameOrderedPaper(questions,bound.questions)){"这份草稿和当前小测不一致"}
     require(guessFlags==null || guessFlags.size==5){"猜测标记必须对应5道题"}
-    val recordedIndependence=cn.yanxu.study.engine.effectiveQuizIndependence(independence,guessFlags)
+    val assisted=snapshot.record<QuizAssistance>("quiz-assistance:$taskId")?.paperSeal==quizPaperSeal(binding.assessmentId,questions)
+    val recordedIndependence=cn.yanxu.study.engine.effectiveQuizIndependence(if(assisted)maxOf(independence,1) else independence,guessFlags)
     val result=QuizResult(questions=questions,selections=selections,independence=recordedIndependence,submittedAt=System.currentTimeMillis(),guessFlags=guessFlags)
     result.validate()
     val today=LocalDate.now().toString()
@@ -165,6 +166,7 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
         }
     }
     putRecord("quiz-draft:$taskId",QuizDraft())
+    dao.deleteVersion("quiz-assistance:$taskId")
     result
 }
 

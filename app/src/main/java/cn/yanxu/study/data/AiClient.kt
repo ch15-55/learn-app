@@ -382,6 +382,15 @@ class AiKeyStore(context: Context) {
 
     fun hasKey(): Boolean = get() != null
 
+    // 随密钥变更的随机标识；不是密钥摘要，不进入学习备份的安全存储。
+    fun credentialId(): String = synchronized(prefs) {
+        prefs.getString("credential-id", "").orEmpty().ifBlank {
+            if (!prefs.contains("payload")) "" else java.util.UUID.randomUUID().toString().let { id ->
+                if (prefs.edit().putString("credential-id", id).commit()) id else ""
+            }
+        }
+    }
+
     fun get(): String? {
         val payload = prefs.getString("payload", null) ?: return null
         return runCatching {
@@ -403,12 +412,12 @@ class AiKeyStore(context: Context) {
             prefs.edit().putString(
                 "payload",
                 Base64.encodeToString(cipher.iv, Base64.NO_WRAP) + ":" + Base64.encodeToString(encrypted, Base64.NO_WRAP)
-            ).commit()
+            ).putString("credential-id", java.util.UUID.randomUUID().toString()).commit()
         }.getOrDefault(false)
     }
 
     fun clear() {
-        prefs.edit().remove("payload").commit()
+        check(prefs.edit().remove("payload").remove("credential-id").commit()) { "无法移除密钥，请重试" }
     }
 
     private fun key(): SecretKey {
