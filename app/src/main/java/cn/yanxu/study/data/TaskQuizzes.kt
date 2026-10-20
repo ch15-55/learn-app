@@ -206,7 +206,13 @@ data class TaskQuizBinding(
     val applied:List<Boolean> = emptyList(),
     val fusionNodeIds:List<String> = emptyList(),
     /** R01：绑定时解析出的学习单元。空串表示 2.0.5 及更早的旧绑定，按指纹兼容读取。 */
-    val unitId:String=""
+    val unitId:String="",
+    /**
+     * 2.0.9：绑定时的**范围身份**，只看学习内容，不看工作量数字。
+     * 题量、讲解段数、解释分钟数都由计划时长推导，改期或改时长会让它们变，
+     * 但学习的小节、目标、单元没变，旧卷仍然合法。旧绑定没有这个字段，按空串处理。
+     */
+    val scopeIdentity:String?=null
 )
 
 /**
@@ -235,21 +241,45 @@ private val quizScopeKeys=setOf("书籍","小步序号","章节","今天只读",
 private val quizScopeKeep=setOf("书籍","小步序号","章节","今天只读","今天只做","轮次","单元","学习线","小节","范围","依赖","页码","目标")
 
 /** 学习范围不含实时书签页码和题号。今天读什么、做什么属于范围；句子里的页码和题号变化不算换内容。 */
-fun stableQuizScope(customSource:String):String {
+fun stableQuizScope(customSource:String):String = scopeText(customSource, stripWorkload = false)
+
+/**
+ * 2.0.9：**范围身份**。在学习范围之上再抹掉“工作量数字”。
+ *
+ * 题量（只做 N 道）、讲解段数（2 个讲解段 / 本小节讲解与例题）、逐项解释分钟数、
+ * 选词个数、精读句数都由计划时长推导（`engine/StudyMaterials.kt:14,17,47,71`）。
+ * 改期或改时长会让这些数字变，但学习的小节、目标、单元没变——同一份合法卷不该因此失效。
+ * 这里只抹数字，书名、章节、小节、范围、目标、依赖、单元一律原样保留。
+ */
+fun stableQuizIdentityScope(customSource:String):String = scopeText(customSource, stripWorkload = true)
+
+private fun scopeText(customSource:String, stripWorkload:Boolean):String {
     val kept=mutableListOf<String>()
     var current:String?=null
     customSource.lineSequence().forEach { raw ->
         val line=raw.trimEnd()
         val key=line.substringBefore('：').trim()
         if(line.contains('：') && key in quizScopeKeys)current=key
-        if(current!=null && current in quizScopeKeep && line.isNotBlank())kept+=normalizeScopeLine(current,line)
+        if(current!=null && current in quizScopeKeep && line.isNotBlank())kept+=normalizeScopeLine(current,line,stripWorkload)
     }
     return kept.joinToString("\n")
 }
 
-private fun normalizeScopeLine(key:String,line:String):String {
+/** 工作量数字：只出现在“今天只读/今天只做”里，由计划时长推导，不是学习内容。 */
+private val workloadNumbers=listOf(
+    Regex("只做\\s*\\d+\\s*道") to "只做N道",
+    Regex("的\\d+个(?:定义段|讲解段)") to "的N段",
+    Regex("的本小节讲解与例题") to "的N段",
+    Regex("最后用\\d+分钟") to "最后用N分钟",
+    Regex("找\\d+个未掌握的词") to "找N个未掌握的词",
+    Regex("只精读\\d+句") to "只精读N句"
+)
+
+private fun normalizeScopeLine(key:String,line:String,stripWorkload:Boolean=false):String {
     if(key!="今天只读" && key!="今天只做")return line
-    return line.replace(Regex("第\\d+页"),"第页").replace(Regex("第\\d+题"),"第题")
+    var out=line.replace(Regex("第\\d+页"),"第页").replace(Regex("第\\d+题"),"第题")
+    if(stripWorkload)workloadNumbers.forEach{(pattern,token)->out=pattern.replace(out,token)}
+    return out
 }
 
 /** 1.7.10 把整段材料和当时的定位算进指纹。只在这份旧指纹仍与当前材料吻合时才能迁到新指纹。 */
@@ -275,6 +305,21 @@ fun quizScopeFingerprint(task:LearningTask, progress:BookProgress):String {
     val digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
     return digest.take(8).joinToString(""){"%02x".format(it)}
 }
+
+/**
+ * 2.0.9：范围身份指纹。和工作量数字无关。
+ *
+ * 指纹变了不一定换了内容——改了时长就会变。范围身份只在小节、目标、单元、
+ * 书签定位这些**学习内容**上变化，所以“日期变了但学习内容没变”不会因此丢卷。
+ */
+fun quizScopeIdentity(task:LearningTask, progress:BookProgress):String {
+    val raw=listOf(task.nodeId,stableQuizIdentityScope(task.customSource),progress.book,progress.edition,progress.sectionIndex.toString(),progress.vocabulary,progress.passage).joinToString("\u0001")
+    val digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+    return digest.take(8).joinToString(""){"%02x".format(it)}
+}
+
+/** 旧绑定没有范围身份字段；空串表示“只有指纹可比”，按老规矩处理。 */
+fun TaskQuizBinding.identityOrEmpty():String = scopeIdentity.orEmpty()
 
 fun List<QuizQuestion>.legalPaper():Boolean = size==5 && map{it.id}.distinct().size==5 && all { q ->
     runCatching{q.validate();require(q.coversCurrent==true)}.isSuccess
@@ -312,7 +357,9 @@ fun authoredStepMatches(task:LearningTask, paper:cn.yanxu.study.engine.HorizonQu
     val read=paper.readStep?.trim().orEmpty()
     val work=paper.workStep?.trim().orEmpty()
     if(read.isEmpty() && work.isEmpty())return false
-    fun norm(key:String,value:String)=normalizeScopeLine(key,"$key：$value")
+    // 2.0.9：题量、讲解段数这些工作量数字由计划时长推导，题稿声明的步骤和任务现在的步骤
+    // 只要学习内容一致就算对得上；否则改一次时长就会让原卷再也换不回来。
+    fun norm(key:String,value:String)=normalizeScopeLine(key,"$key：$value",stripWorkload=true)
     val taskRead=norm("今天只读",cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"今天只读"))
     val taskWork=norm("今天只做",cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"今天只做"))
     if(read.isNotEmpty() && norm("今天只读",read)!=taskRead)return false
@@ -333,10 +380,24 @@ fun taskQuiz(s:StudySnapshot, task:LearningTask):TaskQuizView {
     // 单元变了就是换了学习范围：旧卷不能因为指纹碰巧相同继续作答。
     if(scope!=null && binding.unitId.isNotBlank() && binding.unitId!=scope.unitId)
         return TaskQuizView(message="这道任务的范围已经变成${scope.label}，旧卷不再适用",stale=true,reason=QuizMiss.NO_PAPER,scopeLabel=scopeLabel)
-    val fingerprint=quizScopeFingerprint(task,s.progress(task.nodeId))
-    if(binding.fingerprint!=fingerprint)return TaskQuizView(message="材料或小节已变，需要重新配题",stale=true,reason=QuizMiss.NO_PAPER,scopeLabel=scopeLabel)
+    val progress=s.progress(task.nodeId)
+    val fingerprint=quizScopeFingerprint(task,progress)
+    // 2.0.9：指纹变了不一定换了学习内容。题量、讲解段数这些工作量数字由计划时长推导，
+    // 改期或改时长就会变；范围身份不变就说明还是同一节、同一目标，旧卷继续合法。
+    if(binding.fingerprint!=fingerprint && !sameScopeIdentity(binding,task,progress))
+        return TaskQuizView(message="材料或小节已变，需要重新配题",stale=true,reason=QuizMiss.NO_PAPER,scopeLabel=scopeLabel)
     if(!binding.questions.legalPaper())return TaskQuizView(message="这份小测不完整，需要重新配题",stale=true,reason=QuizMiss.INCOMPLETE,scopeLabel=scopeLabel)
     return TaskQuizView(binding.questions,scopeLabel=scopeLabel)
+}
+
+/**
+ * 2.0.9：绑定里的范围身份是否仍与当前材料一致。
+ * 旧绑定没有范围身份字段，只有指纹可比，按老规矩返回 false（走重配卷流程）。
+ */
+fun sameScopeIdentity(binding:TaskQuizBinding,task:LearningTask,progress:BookProgress):Boolean {
+    val stored=binding.identityOrEmpty()
+    if(stored.isBlank())return false
+    return stored==quizScopeIdentity(task,progress)
 }
 
 /** 缺卷文案说清真实原因和现有操作，不用“准备中”占位。 */
@@ -398,10 +459,21 @@ suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
     tasks.forEach { task ->
         val progress=s.progress(task.nodeId)
         val fingerprint=quizScopeFingerprint(task,progress)
+        val identity=quizScopeIdentity(task,progress)
         val existing=s.record<TaskQuizBinding>("task-quiz:${task.id}")
         val scope=cn.yanxu.study.engine.TaskScopes.of(s,task)
-        if(existing!=null && existing.fingerprint==fingerprint && existing.questions.legalPaper() &&
-            (existing.unitId.isBlank() || scope==null || existing.unitId==scope.unitId))return@forEach
+        if(existing!=null && existing.questions.legalPaper() &&
+            (existing.unitId.isBlank() || scope==null || existing.unitId==scope.unitId)){
+            // 指纹一致：这份卷和当前材料对得上，直接沿用。
+            if(existing.fingerprint==fingerprint)return@forEach
+            // 2.0.9：指纹变了但范围身份没变——只是计划时长改了，题量之类的数字跟着变，
+            // 学习的小节、目标、单元都没变。旧卷继续合法，不无故收回，也不动它的草稿和作答。
+            if(sameScopeIdentity(existing,task,progress)){
+                putRecord("task-quiz:${task.id}",existing.copy(fingerprint=fingerprint,scopeIdentity=identity))
+                dao.deleteVersion("quiz-miss:${task.id}")
+                return@forEach
+            }
+        }
         // 已有合法旧卷但单元已经变了：保留旧卷和它的作答历史，不静默换一份新卷冒充同一份。
         if(existing!=null && existing.questions.legalPaper() && scope!=null &&
             existing.unitId.isNotBlank() && existing.unitId!=scope.unitId){
@@ -428,7 +500,7 @@ suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
         if(oldDraft?.active==true && !sameOrderedPaper(oldDraft.questions,marked)){
             putRecord("quiz-draft:${task.id}",oldDraft.copy(active=false))
         }
-        putRecord("task-quiz:${task.id}",TaskQuizBinding(assessment,fingerprint,objective,marked,marked.map{it.applied==true},emptyList(),scope.unitId))
+        putRecord("task-quiz:${task.id}",TaskQuizBinding(assessment,fingerprint,objective,marked,marked.map{it.applied==true},emptyList(),scope.unitId,identity))
         dao.deleteVersion("quiz-miss:${task.id}")
     }
 }
