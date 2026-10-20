@@ -193,9 +193,6 @@ class ClosureW01W05UiTest {
                 WrongQuestion("w$it", "w-task", "n$it", null, "概念不清", "题干$it", "", day.toString(), false)
             }
         )
-        // 首页快捷区放一个"错题复习"入口：它是普通 AssistChip，不在底栏的 AnimatedVisibility 里，
-        // 点击不会因为转场而落空（底栏点击实测不稳）。
-        r.putRecord("home-shortcuts", HomeShortcutConfig(listOf("review", "search", "books")))
     }
 
     // ---------------------------------------------------------------- W01
@@ -360,16 +357,11 @@ class ClosureW01W05UiTest {
     /** 从底部导航进入"复盘 → 错题与复习"，再打开错题本。错题本是 dialog，不是路由。 */
     private fun openWrongBank() {
         rule.waitForIdle()
-        // 重建（ActivityScenario.recreate）后可能已经在"复盘"路由，
-        // 这时不必强行退回"今日"再进来——否则等"今日"会一直超时。
-        if (rule.onAllNodesWithText("今日", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) {
-            // 走首页快捷区的"错题复习"（普通 AssistChip）；没有就用底栏"复盘"兜底。
-            // 底栏包在 AnimatedVisibility 里，转场期间点击会落空，整套跑时尤其明显。
-            if (rule.onAllNodesWithText("错题复习", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) {
-                tapButton("错题复习")
-            } else {
-                tapButton("复盘")
-            }
+        // 进"复盘"页：走**未合并树**的文字节点做触摸点击。
+        // 注意：Compose 的 performClick() 就是"在节点中心注入一次触摸"，不是调用语义动作；
+        // 用合并树取节点会拿到把整块区域合并进去的祖先，触摸落在空处，页面根本不跳。
+        if (rule.onAllNodesWithText("学习回顾 / REVIEW", useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) {
+            tapButton("复盘")
         }
         waitText("学习回顾 / REVIEW")
         tapButton("错题与复习")
