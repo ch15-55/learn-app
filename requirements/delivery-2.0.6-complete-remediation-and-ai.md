@@ -17,14 +17,16 @@
 |---|---|
 | 源码版本 | 2.0.6（`app/build.gradle.kts`，versionCode 49） |
 | 包名 / minSdk / targetSdk | `cn.yanxu.study` / 26 / 36 |
-| APK | `dist/YanXu.apk` |
-| APK 字节数 | 见 `dist/manifest.json`（构建后写入） |
-| APK SHA-256 | 见 `dist/manifest.json` |
+| APK | `dist/YanXu.apk`（release，非 debuggable，仅本机保留；`.gitignore` 排除 APK） |
+| APK 字节数 | 18,919,549 |
+| APK SHA-256 | `16b5f85e6cba8e95499750e0e5266bf798654cc698d387a6fde8eaa3819e3a7c` |
+| 安装后 base.apk | `/data/app/.../base.apk` 同 SHA-256，已核对 |
+| 签名证书 SHA-256 | `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`（与 2.0.4/2.0.5 相同；v2/v3 通过，v1 未启用） |
 | 签名 | 沿用原 `personal` 配置（v1/v2/v3），证书 SHA-256 见 manifest |
 | 设备 | Android 13 / API33 模拟器 `yanxu-205-review`（`emulator-5572`），1080×2400 |
 | JDK / SDK | Temurin 17.0.20.1 / SDK 36，build-tools 35.0.0 |
 
-> APK 哈希、字节数与安装后 `base.apk` 核对在构建完成后单独记录，不预填。
+> `aapt2 badging` 与 `adb dumpsys` 均显示 `cn.yanxu.study` 2.0.6 / 49；`dist/manifest.json` 的 `sourceCommit` 为产生该 APK 的源码提交 `612fa2f`。
 
 ## 3. R01：默认计划五题断链
 
@@ -147,4 +149,13 @@
 
 ## 9. Git
 
-分支、提交 SHA、推送结果见交付末尾与 `git log`；本地提交与远端核对分别记录，推送失败会如实写“尚未推送”。
+- 仓库 `https://github.com/ch15-55/learn-app`，分支 `main`。
+- 本轮提交（按批次）：
+  - `b0d9fb0` R01 五题断链 + Repository 迁移写入顺序（R05 的代码改动在此提交）
+  - `39e814a` F10 受控执行层、结果卡、提示词与测试
+  - `3333a33` R02–R04/R07 布局与资料入口、R06 迁移/边界/AVD 测试
+  - `612fa2f` 2.0.6 版本、发行清单、交付报告、验收矩阵与证据
+  - `f309a0c` 回填 `sourceCommit`
+- 推送：`git push origin main` 成功，`c218e1f..f309a0c`；`git rev-parse HEAD` 与 `git ls-remote origin refs/heads/main` 均为 `f309a0ce9c069e37b924ca188af5a25659a57643`。
+- 未纳入：他人的题稿 dump、`_qc-dump/`、`tools/verify_205_release.py`、`tools/verify_h6_cpp_outputs.py` 等未跟踪文件按要求保持原样，没有暂存或清理。
+- 说明：Git 快照不等于已验收发行，也不替代用户手机数据备份；本轮设备用例会清空测试库，只在归属明确的模拟器上运行。
