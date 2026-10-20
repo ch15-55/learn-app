@@ -1,0 +1,35 @@
+{
+  "expectedDraft": "下一问的草稿必须保留",
+  "actualDraft": "",
+  "memoryDraft": "",
+  "messages": [
+    {
+      "at": 1792457054721,
+      "attachments": [],
+      "error": "",
+      "errorKind": "",
+      "id": "d6a15b89-f79c-433b-b2ff-f71e40fda201",
+      "model": "",
+      "retryOf": "",
+      "role": "user",
+      "status": "done",
+      "text": "first question",
+      "usageIn": 0,
+      "usageOut": 0
+    },
+    {
+      "at": 1792457054722,
+      "attachments": [],
+      "error": "",
+      "errorKind": "",
+      "id": "7de0c5cd-0b3e-48c3-bc82-26781866671a",
+      "model": "deepseek-flash",
+      "retryOf": "",
+      "role": "assistant",
+      "status": "done",
+      "text": "synthetic answer",
+      "usageIn": 0,
+      "usageOut": 0
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+cn.yanxu.study.Deep1711RepositoryTest:
+
+Error in pageTurnKeepsThePaperAndSectionChangeBlocksSubmit(cn.yanxu.study.Deep1711RepositoryTest):
+
+java.lang.AssertionError
+
+	at org.junit.Assert.fail(Assert.java:87)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertTrue(Assert.java:53)
+
+	at cn.yanxu.study.Deep1711RepositoryTest$pageTurnKeepsThePaperAndSectionChangeBlocksSubmit$1.invokeSuspend(Deep1711RepositoryTest.kt:62)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Deep1711RepositoryTest.pageTurnKeepsThePaperAndSectionChangeBlocksSubmit(Deep1711RepositoryTest.kt:53)
+
+
+
+Error in catalogBindsARealPaperAndAStrangerStaysEmpty(cn.yanxu.study.Deep1711RepositoryTest):
+
+java.lang.AssertionError: expected:<5> but was:<0>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at org.junit.Assert.assertEquals(Assert.java:146)
+
+	at cn.yanxu.study.Deep1711RepositoryTest$catalogBindsARealPaperAndAStrangerStaysEmpty$1.invokeSuspend(Deep1711RepositoryTest.kt:44)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Deep1711RepositoryTest.catalogBindsARealPaperAndAStrangerStaysEmpty(Deep1711RepositoryTest.kt:38)
+
+
+
+Error in mismatchedDraftDoesNotBecomeTheScoreAndEmptySelectionStays(cn.yanxu.study.Deep1711RepositoryTest):
+
+java.lang.IllegalStateException: 这道任务还没有定制小测
+
+	at cn.yanxu.study.data.TaskQuizzesKt$saveQuiz$2.invokeSuspend(TaskQuizzes.kt:130)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$saveQuiz$2.invoke(Unknown Source:8)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$saveQuiz$2.invoke(Unknown Source:2)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransaction$2.invokeSuspend(RoomDatabase.android.kt:2001)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransaction$2.invoke(Unknown Source:8)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransaction$2.invoke(Unknown Source:2)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransactionContext$transactionBlock$1.invokeSuspend(RoomDatabase.android.kt:2015)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransactionContext$transactionBlock$1.invoke(Unknown Source:8)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransactionContext$transactionBlock$1.invoke(Unknown Source:4)
+
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:78)
+
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:167)
+
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source:1)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$startTransactionCoroutine$2$1$1.invokeSuspend(RoomDatabase.android.kt:2048)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$startTransactionCoroutine$2$1.run(RoomDatabase.android.kt:2045)
+
+	at androidx.room.TransactionExecutor.execute$lambda$1$lambda$0(TransactionExecutor.android.kt:38)
+
+	at androidx.room.TransactionExecutor.$r8$lambda$FZWr2PGmP3sgXLCiri-DCcePXSs(Unknown Source:0)
+
+	at androidx.room.TransactionExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+
+	at java.lang.Thread.run(Thread.java:1012)
+
+..
+
+
+
+Time: 0.505
+
+There were 3 failures:
+
+1) pageTurnKeepsThePaperAndSectionChangeBlocksSubmit(cn.yanxu.study.Deep1711RepositoryTest)
+
+java.lang.AssertionError
+
+	at org.junit.Assert.fail(Assert.java:87)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at org.junit.Assert.assertTrue(Assert.java:53)
+
+	at cn.yanxu.study.Deep1711RepositoryTest$pageTurnKeepsThePaperAndSectionChangeBlocksSubmit$1.invokeSuspend(Deep1711RepositoryTest.kt:62)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Deep1711RepositoryTest.pageTurnKeepsThePaperAndSectionChangeBlocksSubmit(Deep1711RepositoryTest.kt:53)
+
+2) catalogBindsARealPaperAndAStrangerStaysEmpty(cn.yanxu.study.Deep1711RepositoryTest)
+
+java.lang.AssertionError: expected:<5> but was:<0>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at org.junit.Assert.assertEquals(Assert.java:146)
+
+	at cn.yanxu.study.Deep1711RepositoryTest$catalogBindsARealPaperAndAStrangerStaysEmpty$1.invokeSuspend(Deep1711RepositoryTest.kt:44)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Deep1711RepositoryTest.catalogBindsARealPaperAndAStrangerStaysEmpty(Deep1711RepositoryTest.kt:38)
+
+3) mismatchedDraftDoesNotBecomeTheScoreAndEmptySelectionStays(cn.yanxu.study.Deep1711RepositoryTest)
+
+java.lang.IllegalStateException: 这道任务还没有定制小测
+
+	at cn.yanxu.study.data.TaskQuizzesKt$saveQuiz$2.invokeSuspend(TaskQuizzes.kt:130)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$saveQuiz$2.invoke(Unknown Source:8)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$saveQuiz$2.invoke(Unknown Source:2)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransaction$2.invokeSuspend(RoomDatabase.android.kt:2001)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransaction$2.invoke(Unknown Source:8)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransaction$2.invoke(Unknown Source:2)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransactionContext$transactionBlock$1.invokeSuspend(RoomDatabase.android.kt:2015)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransactionContext$transactionBlock$1.invoke(Unknown Source:8)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$withTransactionContext$transactionBlock$1.invoke(Unknown Source:4)
+
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:78)
+
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:167)
+
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source:1)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$startTransactionCoroutine$2$1$1.invokeSuspend(RoomDatabase.android.kt:2048)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$startTransactionCoroutine$2$1.run(RoomDatabase.android.kt:2045)
+
+	at androidx.room.TransactionExecutor.execute$lambda$1$lambda$0(TransactionExecutor.android.kt:38)
+
+	at androidx.room.TransactionExecutor.$r8$lambda$FZWr2PGmP3sgXLCiri-DCcePXSs(Unknown Source:0)
+
+	at androidx.room.TransactionExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+
+FAILURES!!!
+
+Tests run: 5,  Failures: 3

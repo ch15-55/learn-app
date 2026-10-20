@@ -1,0 +1,43 @@
+{
+  "version": "2.0.4",
+  "versionCode": 47,
+  "apkSha256": "3e1b8ef2f57d9e927a4c6b44728c13c6bd36c993870ae38baec8302bb08709bd",
+  "sourceCommit": "4a08464ec9358e5c6a0aa93ce71374efec3d31d8",
+  "unit": {
+    "tests": 445,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runs": {
+    "comprehensive": {
+      "executions": 124,
+      "failures": 10,
+      "installedReleaseVerified": true,
+      "testApkSha256": "f6b6b7e0a3349290ec47a11e6548fd319e4660b1e2168d50f7be0d0e71a934be"
+    },
+    "corrected": {
+      "executions": 22,
+      "failures": 8,
+      "installedReleaseVerified": true,
+      "testApkSha256": "25a4918b55219d14d13d405e4a21c44c930b9e117db48442b5f85c9668247146"
+    },
+    "final-probes": {
+      "executions": 14,
+      "failures": 9,
+      "installedReleaseVerified": true,
+      "testApkSha256": "8cbd02ba9fd13d2a180a4f6d0d1146f4ec984770d6e6fc286976a66749c530d4"
+    },
+    "material-diagnostic": {
+      "executions": 1,
+      "failures": 1,
+      "installedReleaseVerified": true,
+      "testApkSha256": "55d87a18d9784424dc30c139e01d62ac4ad8ed01416c0e9127ddfecea33e5e14"
+    }
+  },
+  "confirmedIssueGroups": 7,
+  "realAiVerified": false,
+  "paidGenerationCalls": 0,
+  "appImplementationModified": false,
+  "note": "Repeated executions and exploratory fixture/script failures are recorded separately; this is not a product failure rate."
+}

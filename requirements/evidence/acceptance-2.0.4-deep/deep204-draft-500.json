@@ -1,0 +1,35 @@
+{
+  "expectedDraft": "下一问的草稿必须保留",
+  "actualDraft": "",
+  "memoryDraft": "",
+  "messages": [
+    {
+      "at": 1792457055553,
+      "attachments": [],
+      "error": "",
+      "errorKind": "",
+      "id": "0d7b7a7e-e203-4da4-89c2-8f6d1e3e5ecd",
+      "model": "",
+      "retryOf": "",
+      "role": "user",
+      "status": "done",
+      "text": "first question",
+      "usageIn": 0,
+      "usageOut": 0
+    },
+    {
+      "at": 1792457055554,
+      "attachments": [],
+      "error": "服务端故障，原稿仍在本机，可稍后重试。（服务端 500）",
+      "errorKind": "server",
+      "id": "16c01fa5-8247-474a-bccd-2eef137851d4",
+      "model": "",
+      "retryOf": "",
+      "role": "assistant",
+      "status": "failed",
+      "text": "",
+      "usageIn": 0,
+      "usageOut": 0
+    }
+  ]
+}

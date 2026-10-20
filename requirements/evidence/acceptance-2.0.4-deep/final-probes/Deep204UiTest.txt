@@ -1,0 +1,125 @@
+cn.yanxu.study.Deep204UiTest:
+
+Error in normalTaskTitleEntryStartsTimer(cn.yanxu.study.Deep204UiTest):
+
+java.lang.AssertionError: F09: clicking into today's task should automatically start its timer expected:<accept1717-ui> but was:<null>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Deep204UiTest.normalTaskTitleEntryStartsTimer$lambda$29(Deep204UiTest.kt:179)
+
+	at cn.yanxu.study.Deep204UiTest.$r8$lambda$Hm36Clj_3bynfbV1Zqpeoav1Jlk(Unknown Source:0)
+
+	at cn.yanxu.study.Deep204UiTest$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+
+	at cn.yanxu.study.Deep204UiTest.withEnabledGuard(Deep204UiTest.kt:168)
+
+	at cn.yanxu.study.Deep204UiTest.normalTaskTitleEntryStartsTimer(Deep204UiTest.kt:175)
+
+.
+
+Error in startFocusButtonAlsoStartsEnabledGuard(cn.yanxu.study.Deep204UiTest):
+
+java.lang.AssertionError: F09: focus starts timer but does not activate the already enabled phone guard
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Deep204UiTest.startFocusButtonAlsoStartsEnabledGuard$lambda$32(Deep204UiTest.kt:188)
+
+	at cn.yanxu.study.Deep204UiTest.$r8$lambda$DQipBOvJYsqq_DNcd33YT667C0I(Unknown Source:0)
+
+	at cn.yanxu.study.Deep204UiTest$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+
+	at cn.yanxu.study.Deep204UiTest.withEnabledGuard(Deep204UiTest.kt:168)
+
+	at cn.yanxu.study.Deep204UiTest.startFocusButtonAlsoStartsEnabledGuard(Deep204UiTest.kt:182)
+
+
+
+Error in toolBeforeFirstAnswerIsStillAssistedEvidence(cn.yanxu.study.Deep204UiTest):
+
+java.lang.AssertionError: 本次确实使用内部工具，不能仍记为独立作答
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Deep204UiTest.toolBeforeFirstAnswerIsStillAssistedEvidence(Deep204UiTest.kt:123)
+
+
+
+
+
+Time: 14.447
+
+There were 3 failures:
+
+1) normalTaskTitleEntryStartsTimer(cn.yanxu.study.Deep204UiTest)
+
+java.lang.AssertionError: F09: clicking into today's task should automatically start its timer expected:<accept1717-ui> but was:<null>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Deep204UiTest.normalTaskTitleEntryStartsTimer$lambda$29(Deep204UiTest.kt:179)
+
+	at cn.yanxu.study.Deep204UiTest.$r8$lambda$Hm36Clj_3bynfbV1Zqpeoav1Jlk(Unknown Source:0)
+
+	at cn.yanxu.study.Deep204UiTest$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+
+	at cn.yanxu.study.Deep204UiTest.withEnabledGuard(Deep204UiTest.kt:168)
+
+	at cn.yanxu.study.Deep204UiTest.normalTaskTitleEntryStartsTimer(Deep204UiTest.kt:175)
+
+2) startFocusButtonAlsoStartsEnabledGuard(cn.yanxu.study.Deep204UiTest)
+
+java.lang.AssertionError: F09: focus starts timer but does not activate the already enabled phone guard
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Deep204UiTest.startFocusButtonAlsoStartsEnabledGuard$lambda$32(Deep204UiTest.kt:188)
+
+	at cn.yanxu.study.Deep204UiTest.$r8$lambda$DQipBOvJYsqq_DNcd33YT667C0I(Unknown Source:0)
+
+	at cn.yanxu.study.Deep204UiTest$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+
+	at cn.yanxu.study.Deep204UiTest.withEnabledGuard(Deep204UiTest.kt:168)
+
+	at cn.yanxu.study.Deep204UiTest.startFocusButtonAlsoStartsEnabledGuard(Deep204UiTest.kt:182)
+
+3) toolBeforeFirstAnswerIsStillAssistedEvidence(cn.yanxu.study.Deep204UiTest)
+
+java.lang.AssertionError: 本次确实使用内部工具，不能仍记为独立作答
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Deep204UiTest.toolBeforeFirstAnswerIsStillAssistedEvidence(Deep204UiTest.kt:123)
+
+
+
+FAILURES!!!
+
+Tests run: 4,  Failures: 3
+
+
+
+
+
+s_glBindAttribLocation: bind attrib 0 name position
+
+s_glBindAttribLocation: bind attrib 1 name color
+
+s_glBindAttribLocation: bind attrib 2 name localCoord

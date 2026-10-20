@@ -1,0 +1,35 @@
+cn.yanxu.study.Deep204MaterialRouteTest:
+
+Error in bookBlockNetworkExercisesAndRealTimetableRemainUsable(cn.yanxu.study.Deep204MaterialRouteTest):
+
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.Deep204MaterialRouteTest.bookBlockNetworkExercisesAndRealTimetableRemainUsable(Deep204MaterialRouteTest.kt:53)
+
+
+
+
+
+Time: 31.91
+
+There was 1 failure:
+
+1) bookBlockNetworkExercisesAndRealTimetableRemainUsable(cn.yanxu.study.Deep204MaterialRouteTest)
+
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.Deep204MaterialRouteTest.bookBlockNetworkExercisesAndRealTimetableRemainUsable(Deep204MaterialRouteTest.kt:53)
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1

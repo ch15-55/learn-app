@@ -1,0 +1,61 @@
+cn.yanxu.study.ScheduleDeviceTest:
+
+Error in bookBlockNetworkExercisesAndRealTimetableRemainUsable(cn.yanxu.study.ScheduleDeviceTest):
+
+java.lang.AssertionError: Failed: assertExists.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '今天先读这一小段' (ignoreCase: false))
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+
+	at cn.yanxu.study.ScheduleDeviceTest.bookBlockNetworkExercisesAndRealTimetableRemainUsable(ScheduleDeviceTest.kt:62)
+
+
+
+
+
+Time: 2.296
+
+There was 1 failure:
+
+1) bookBlockNetworkExercisesAndRealTimetableRemainUsable(cn.yanxu.study.ScheduleDeviceTest)
+
+java.lang.AssertionError: Failed: assertExists.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '今天先读这一小段' (ignoreCase: false))
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+
+	at cn.yanxu.study.ScheduleDeviceTest.bookBlockNetworkExercisesAndRealTimetableRemainUsable(ScheduleDeviceTest.kt:62)
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1
+
+
+
+
+
+s_glBindAttribLocation: bind attrib 0 name position
+
+s_glBindAttribLocation: bind attrib 1 name color
+
+s_glBindAttribLocation: bind attrib 2 name localCoord

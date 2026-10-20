@@ -1,0 +1,30 @@
+{
+  "version": "2.0.4",
+  "versionCode": 47,
+  "apkSha256": "3e1b8ef2f57d9e927a4c6b44728c13c6bd36c993870ae38baec8302bb08709bd",
+  "avd": "yanxu-independent203-review",
+  "serial": "emulator-5566",
+  "testApkSha256": "55d87a18d9784424dc30c139e01d62ac4ad8ed01416c0e9127ddfecea33e5e14",
+  "suites": [
+    {
+      "suite": "Deep204MaterialRouteTest",
+      "tests": 1,
+      "failures": 1,
+      "completed": true,
+      "seconds": 32.25,
+      "failedMethods": [
+        "bookBlockNetworkExercisesAndRealTimetableRemainUsable(cn.yanxu.study.Deep204MaterialRouteTest)"
+      ],
+      "arguments": {}
+    }
+  ],
+  "unit": {
+    "tests": 445,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "paidGenerationCalls": 0,
+  "sourceCommit": "4a08464ec9358e5c6a0aa93ce71374efec3d31d8",
+  "installedReleaseVerified": true
+}

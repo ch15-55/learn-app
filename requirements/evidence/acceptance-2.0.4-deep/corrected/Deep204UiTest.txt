@@ -1,0 +1,67 @@
+cn.yanxu.study.Deep204UiTest:
+
+Error in enteringTodayTaskStartsTimerAndGuardTogether(cn.yanxu.study.Deep204UiTest):
+
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.Deep204UiTest.enteringTodayTaskStartsTimerAndGuardTogether(Deep204UiTest.kt:169)
+
+.
+
+Error in toolBeforeFirstAnswerIsStillAssistedEvidence(cn.yanxu.study.Deep204UiTest):
+
+java.lang.AssertionError: 本次确实使用内部工具，不能仍记为独立作答
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Deep204UiTest.toolBeforeFirstAnswerIsStillAssistedEvidence(Deep204UiTest.kt:123)
+
+
+
+
+
+Time: 22.42
+
+There were 2 failures:
+
+1) enteringTodayTaskStartsTimerAndGuardTogether(cn.yanxu.study.Deep204UiTest)
+
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.Deep204UiTest.enteringTodayTaskStartsTimerAndGuardTogether(Deep204UiTest.kt:169)
+
+2) toolBeforeFirstAnswerIsStillAssistedEvidence(cn.yanxu.study.Deep204UiTest)
+
+java.lang.AssertionError: 本次确实使用内部工具，不能仍记为独立作答
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Deep204UiTest.toolBeforeFirstAnswerIsStillAssistedEvidence(Deep204UiTest.kt:123)
+
+
+
+FAILURES!!!
+
+Tests run: 3,  Failures: 2
+
+
+
+
+
+s_glBindAttribLocation: bind attrib 0 name position
+
+s_glBindAttribLocation: bind attrib 1 name color
+
+s_glBindAttribLocation: bind attrib 2 name localCoord

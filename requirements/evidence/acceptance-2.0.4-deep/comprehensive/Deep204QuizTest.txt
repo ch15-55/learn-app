@@ -1,0 +1,163 @@
+cn.yanxu.study.Deep204QuizTest:
+
+Error in formulaLookupMarksOnlyItsExplicitTask(cn.yanxu.study.Deep204QuizTest):
+
+java.lang.IllegalStateException: 任务已调整，请重新打开
+
+	at cn.yanxu.study.data.TaskQuizzesKt.bindTaskQuiz(TaskQuizzes.kt:315)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$bindTaskQuiz$1.invokeSuspend(Unknown Source:19)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+Error in staleOtherDraftDoesNotHideTheCurrentQuizFromToolEvidence(cn.yanxu.study.Deep204QuizTest):
+
+java.lang.IllegalStateException: 任务已调整，请重新打开
+
+	at cn.yanxu.study.data.TaskQuizzesKt.bindTaskQuiz(TaskQuizzes.kt:315)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$bindTaskQuiz$1.invokeSuspend(Unknown Source:19)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+Error in invalidIndependenceIsNotConvertedToAValidResultByAssistance(cn.yanxu.study.Deep204QuizTest):
+
+java.lang.IllegalStateException: 任务已调整，请重新打开
+
+	at cn.yanxu.study.data.TaskQuizzesKt.bindTaskQuiz(TaskQuizzes.kt:315)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$bindTaskQuiz$1.invokeSuspend(Unknown Source:19)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+
+
+Time: 0.134
+
+There were 3 failures:
+
+1) formulaLookupMarksOnlyItsExplicitTask(cn.yanxu.study.Deep204QuizTest)
+
+java.lang.IllegalStateException: 任务已调整，请重新打开
+
+	at cn.yanxu.study.data.TaskQuizzesKt.bindTaskQuiz(TaskQuizzes.kt:315)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$bindTaskQuiz$1.invokeSuspend(Unknown Source:19)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+2) staleOtherDraftDoesNotHideTheCurrentQuizFromToolEvidence(cn.yanxu.study.Deep204QuizTest)
+
+java.lang.IllegalStateException: 任务已调整，请重新打开
+
+	at cn.yanxu.study.data.TaskQuizzesKt.bindTaskQuiz(TaskQuizzes.kt:315)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$bindTaskQuiz$1.invokeSuspend(Unknown Source:19)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+3) invalidIndependenceIsNotConvertedToAValidResultByAssistance(cn.yanxu.study.Deep204QuizTest)
+
+java.lang.IllegalStateException: 任务已调整，请重新打开
+
+	at cn.yanxu.study.data.TaskQuizzesKt.bindTaskQuiz(TaskQuizzes.kt:315)
+
+	at cn.yanxu.study.data.TaskQuizzesKt$bindTaskQuiz$1.invokeSuspend(Unknown Source:19)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+FAILURES!!!
+
+Tests run: 3,  Failures: 3

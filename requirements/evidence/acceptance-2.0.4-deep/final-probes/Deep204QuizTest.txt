@@ -1,0 +1,125 @@
+cn.yanxu.study.Deep204QuizTest:.
+
+Error in staleOtherDraftDoesNotHideTheCurrentQuizFromToolEvidence(cn.yanxu.study.Deep204QuizTest):
+
+java.lang.AssertionError: Stale unrelated draft must not cause active quiz evidence to be missed expected:<1> but was:<0>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Deep204QuizTest$staleOtherDraftDoesNotHideTheCurrentQuizFromToolEvidence$1.invokeSuspend(Deep204QuizTest.kt:36)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+Error in invalidIndependenceIsNotConvertedToAValidResultByAssistance(cn.yanxu.study.Deep204QuizTest):
+
+java.lang.AssertionError: Invalid independence -1 must be rejected, not silently promoted to 1
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Deep204QuizTest$invalidIndependenceIsNotConvertedToAValidResultByAssistance$1.invokeSuspend(Deep204QuizTest.kt:42)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+
+
+Time: 0.27
+
+There were 2 failures:
+
+1) staleOtherDraftDoesNotHideTheCurrentQuizFromToolEvidence(cn.yanxu.study.Deep204QuizTest)
+
+java.lang.AssertionError: Stale unrelated draft must not cause active quiz evidence to be missed expected:<1> but was:<0>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.Deep204QuizTest$staleOtherDraftDoesNotHideTheCurrentQuizFromToolEvidence$1.invokeSuspend(Deep204QuizTest.kt:36)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+2) invalidIndependenceIsNotConvertedToAValidResultByAssistance(cn.yanxu.study.Deep204QuizTest)
+
+java.lang.AssertionError: Invalid independence -1 must be rejected, not silently promoted to 1
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Deep204QuizTest$invalidIndependenceIsNotConvertedToAValidResultByAssistance$1.invokeSuspend(Deep204QuizTest.kt:42)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+FAILURES!!!
+
+Tests run: 3,  Failures: 2

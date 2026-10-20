@@ -1,0 +1,57 @@
+cn.yanxu.study.Deep204ChatTest:
+
+Error in successfulReplyPreservesNewerDraft(cn.yanxu.study.Deep204ChatTest):
+
+org.junit.ComparisonFailure: Reply completion must not overwrite the newer draft before debounce expected:<[下一问的草稿必须保留]> but was:<[]>
+
+	at org.junit.Assert.assertEquals(Assert.java:117)
+
+	at cn.yanxu.study.Deep204ChatTest.draftDuringReply(Deep204ChatTest.kt:73)
+
+	at cn.yanxu.study.Deep204ChatTest.successfulReplyPreservesNewerDraft(Deep204ChatTest.kt:75)
+
+
+
+Error in failedReplyPreservesNewerDraft(cn.yanxu.study.Deep204ChatTest):
+
+org.junit.ComparisonFailure: Reply completion must not overwrite the newer draft before debounce expected:<[下一问的草稿必须保留]> but was:<[]>
+
+	at org.junit.Assert.assertEquals(Assert.java:117)
+
+	at cn.yanxu.study.Deep204ChatTest.draftDuringReply(Deep204ChatTest.kt:73)
+
+	at cn.yanxu.study.Deep204ChatTest.failedReplyPreservesNewerDraft(Deep204ChatTest.kt:76)
+
+...
+
+
+
+Time: 3.535
+
+There were 2 failures:
+
+1) successfulReplyPreservesNewerDraft(cn.yanxu.study.Deep204ChatTest)
+
+org.junit.ComparisonFailure: Reply completion must not overwrite the newer draft before debounce expected:<[下一问的草稿必须保留]> but was:<[]>
+
+	at org.junit.Assert.assertEquals(Assert.java:117)
+
+	at cn.yanxu.study.Deep204ChatTest.draftDuringReply(Deep204ChatTest.kt:73)
+
+	at cn.yanxu.study.Deep204ChatTest.successfulReplyPreservesNewerDraft(Deep204ChatTest.kt:75)
+
+2) failedReplyPreservesNewerDraft(cn.yanxu.study.Deep204ChatTest)
+
+org.junit.ComparisonFailure: Reply completion must not overwrite the newer draft before debounce expected:<[下一问的草稿必须保留]> but was:<[]>
+
+	at org.junit.Assert.assertEquals(Assert.java:117)
+
+	at cn.yanxu.study.Deep204ChatTest.draftDuringReply(Deep204ChatTest.kt:73)
+
+	at cn.yanxu.study.Deep204ChatTest.failedReplyPreservesNewerDraft(Deep204ChatTest.kt:76)
+
+
+
+FAILURES!!!
+
+Tests run: 5,  Failures: 2

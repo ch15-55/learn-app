@@ -1,0 +1,78 @@
+{
+  "version": "2.0.4",
+  "versionCode": 47,
+  "apkSha256": "3e1b8ef2f57d9e927a4c6b44728c13c6bd36c993870ae38baec8302bb08709bd",
+  "avd": "yanxu-independent203-review",
+  "serial": "emulator-5566",
+  "testApkSha256": "8cbd02ba9fd13d2a180a4f6d0d1146f4ec984770d6e6fc286976a66749c530d4",
+  "suites": [
+    {
+      "suite": "Deep204ChatTest",
+      "tests": 5,
+      "failures": 2,
+      "completed": true,
+      "seconds": 3.86,
+      "failedMethods": [
+        "successfulReplyPreservesNewerDraft(cn.yanxu.study.Deep204ChatTest)",
+        "failedReplyPreservesNewerDraft(cn.yanxu.study.Deep204ChatTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "Deep204QuizTest",
+      "tests": 3,
+      "failures": 2,
+      "completed": true,
+      "seconds": 0.6,
+      "failedMethods": [
+        "staleOtherDraftDoesNotHideTheCurrentQuizFromToolEvidence(cn.yanxu.study.Deep204QuizTest)",
+        "invalidIndependenceIsNotConvertedToAValidResultByAssistance(cn.yanxu.study.Deep204QuizTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "Deep204UiTest",
+      "tests": 4,
+      "failures": 3,
+      "completed": true,
+      "seconds": 14.7,
+      "failedMethods": [
+        "normalTaskTitleEntryStartsTimer(cn.yanxu.study.Deep204UiTest)",
+        "startFocusButtonAlsoStartsEnabledGuard(cn.yanxu.study.Deep204UiTest)",
+        "toolBeforeFirstAnswerIsStillAssistedEvidence(cn.yanxu.study.Deep204UiTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "ScheduleDeviceTest",
+      "tests": 1,
+      "failures": 1,
+      "completed": true,
+      "seconds": 12.57,
+      "failedMethods": [
+        "bookBlockNetworkExercisesAndRealTimetableRemainUsable(cn.yanxu.study.ScheduleDeviceTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "Deep204CapacityTest",
+      "tests": 1,
+      "failures": 1,
+      "completed": true,
+      "seconds": 0.43,
+      "failedMethods": [
+        "validLongConversationDoesNotMakeTheWholeDatabaseUnreadable(cn.yanxu.study.Deep204CapacityTest)"
+      ],
+      "arguments": {}
+    }
+  ],
+  "unit": {
+    "tests": 445,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "paidGenerationCalls": 0,
+  "sourceCommit": "4a08464ec9358e5c6a0aa93ce71374efec3d31d8",
+  "installedReleaseVerified": true
+}

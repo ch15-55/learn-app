@@ -1,0 +1,45 @@
+cn.yanxu.study.Acceptance1717UiTest:....
+
+Error in C09_finishVoicePreferenceActuallyUsesSelectedLibrary(cn.yanxu.study.Acceptance1717UiTest):
+
+java.lang.AssertionError: 收尾已选狠话，实际收工反馈应使用对应文案库，而非固定两句
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Acceptance1717UiTest.C09_finishVoicePreferenceActuallyUsesSelectedLibrary(Acceptance1717UiTest.kt:268)
+
+.............
+
+
+
+Time: 75.287
+
+There was 1 failure:
+
+1) C09_finishVoicePreferenceActuallyUsesSelectedLibrary(cn.yanxu.study.Acceptance1717UiTest)
+
+java.lang.AssertionError: 收尾已选狠话，实际收工反馈应使用对应文案库，而非固定两句
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Acceptance1717UiTest.C09_finishVoicePreferenceActuallyUsesSelectedLibrary(Acceptance1717UiTest.kt:268)
+
+
+
+FAILURES!!!
+
+Tests run: 18,  Failures: 1
+
+
+
+
+
+s_glBindAttribLocation: bind attrib 0 name position
+
+s_glBindAttribLocation: bind attrib 1 name color
+
+s_glBindAttribLocation: bind attrib 2 name localCoord

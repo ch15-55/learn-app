@@ -1,0 +1,287 @@
+{
+  "version": "2.0.4",
+  "versionCode": 47,
+  "apkSha256": "3e1b8ef2f57d9e927a4c6b44728c13c6bd36c993870ae38baec8302bb08709bd",
+  "avd": "yanxu-independent203-review",
+  "serial": "emulator-5566",
+  "testApkSha256": "f6b6b7e0a3349290ec47a11e6548fd319e4660b1e2168d50f7be0d0e71a934be",
+  "suites": [
+    {
+      "suite": "Deep204ChatTest",
+      "tests": 5,
+      "failures": 2,
+      "completed": true,
+      "seconds": 4.04,
+      "failedMethods": [
+        "successfulReplyPreservesNewerDraft(cn.yanxu.study.Deep204ChatTest)",
+        "failedReplyPreservesNewerDraft(cn.yanxu.study.Deep204ChatTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "Deep204QuizTest",
+      "tests": 3,
+      "failures": 3,
+      "completed": true,
+      "seconds": 0.41,
+      "failedMethods": [
+        "formulaLookupMarksOnlyItsExplicitTask(cn.yanxu.study.Deep204QuizTest)",
+        "staleOtherDraftDoesNotHideTheCurrentQuizFromToolEvidence(cn.yanxu.study.Deep204QuizTest)",
+        "invalidIndependenceIsNotConvertedToAValidResultByAssistance(cn.yanxu.study.Deep204QuizTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "Deep204UiTest",
+      "tests": 2,
+      "failures": 1,
+      "completed": true,
+      "seconds": 10.8,
+      "failedMethods": [
+        "toolBeforeFirstAnswerIsStillAssistedEvidence(cn.yanxu.study.Deep204UiTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "Regression204BoundaryTest",
+      "tests": 11,
+      "failures": 0,
+      "completed": true,
+      "seconds": 7.87,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Regression204UiTest",
+      "tests": 4,
+      "failures": 0,
+      "completed": true,
+      "seconds": 16.24,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Regression204QuizEvidenceTest",
+      "tests": 4,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.79,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Acceptance1717UiTest",
+      "tests": 18,
+      "failures": 1,
+      "completed": true,
+      "seconds": 75.59,
+      "failedMethods": [
+        "C09_finishVoicePreferenceActuallyUsesSelectedLibrary(cn.yanxu.study.Acceptance1717UiTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "Acceptance1717ContractTest",
+      "tests": 17,
+      "failures": 0,
+      "completed": true,
+      "seconds": 1.07,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Acceptance202DeviceTest",
+      "tests": 7,
+      "failures": 0,
+      "completed": true,
+      "seconds": 5.71,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Acceptance202CoreTest",
+      "tests": 3,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.6,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Remediation203DeviceTest",
+      "tests": 9,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.91,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Remediation203UiTest",
+      "tests": 2,
+      "failures": 0,
+      "completed": true,
+      "seconds": 3.13,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "ScheduleDeviceTest",
+      "tests": 1,
+      "failures": 1,
+      "completed": true,
+      "seconds": 2.61,
+      "failedMethods": [
+        "bookBlockNetworkExercisesAndRealTimetableRemainUsable(cn.yanxu.study.ScheduleDeviceTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "RecoveryDeviceTest",
+      "tests": 2,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.73,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "AppReliability1715DeviceTest",
+      "tests": 5,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.64,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "SecondRemediationDeviceTest",
+      "tests": 19,
+      "failures": 0,
+      "completed": true,
+      "seconds": 1.28,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "PrintPdfDeviceTest",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.45,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "PaperExamDeviceTest",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.31,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "StudyFlowDeviceTest",
+      "tests": 2,
+      "failures": 0,
+      "completed": true,
+      "seconds": 61.66,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "TaskQuizDeviceTest",
+      "tests": 1,
+      "failures": 1,
+      "completed": true,
+      "seconds": 5.2,
+      "failedMethods": [
+        "fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(cn.yanxu.study.TaskQuizDeviceTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "NavigationTest",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 22.44,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Deep204UpgradeTest#seedOn203",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.71,
+      "failedMethods": [],
+      "arguments": {
+        "upgradeStage": "seed"
+      }
+    },
+    {
+      "suite": "Deep204UpgradeTest#verifyOn204",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.32,
+      "failedMethods": [],
+      "arguments": {
+        "upgradeStage": "verify"
+      }
+    },
+    {
+      "suite": "PhoneGuardDeviceTest",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 22.56,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "RebootTimerDeviceTest#seedRunningTimer",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 7.03,
+      "failedMethods": [],
+      "arguments": {
+        "rebootTimer": "seed"
+      }
+    },
+    {
+      "suite": "RebootTimerDeviceTest#verifyAfterRealEmulatorReboot",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 5.14,
+      "failedMethods": [],
+      "arguments": {
+        "rebootTimer": "verify"
+      }
+    },
+    {
+      "suite": "Deep204CapacityTest",
+      "tests": 1,
+      "failures": 1,
+      "completed": true,
+      "seconds": 1.55,
+      "failedMethods": [
+        "validLongConversationDoesNotMakeTheWholeDatabaseUnreadable(cn.yanxu.study.Deep204CapacityTest)"
+      ],
+      "arguments": {}
+    }
+  ],
+  "unit": {
+    "tests": 445,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "paidGenerationCalls": 0,
+  "sourceCommit": "4a08464ec9358e5c6a0aa93ce71374efec3d31d8",
+  "installedReleaseVerified": true
+}

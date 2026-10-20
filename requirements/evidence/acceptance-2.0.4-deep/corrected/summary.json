@@ -1,0 +1,112 @@
+{
+  "version": "2.0.4",
+  "versionCode": 47,
+  "apkSha256": "3e1b8ef2f57d9e927a4c6b44728c13c6bd36c993870ae38baec8302bb08709bd",
+  "avd": "yanxu-independent203-review",
+  "serial": "emulator-5566",
+  "testApkSha256": "25a4918b55219d14d13d405e4a21c44c930b9e117db48442b5f85c9668247146",
+  "suites": [
+    {
+      "suite": "Deep204QuizTest",
+      "tests": 3,
+      "failures": 2,
+      "completed": true,
+      "seconds": 0.82,
+      "failedMethods": [
+        "staleOtherDraftDoesNotHideTheCurrentQuizFromToolEvidence(cn.yanxu.study.Deep204QuizTest)",
+        "invalidIndependenceIsNotConvertedToAValidResultByAssistance(cn.yanxu.study.Deep204QuizTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "Deep204UiTest",
+      "tests": 3,
+      "failures": 2,
+      "completed": true,
+      "seconds": 22.72,
+      "failedMethods": [
+        "enteringTodayTaskStartsTimerAndGuardTogether(cn.yanxu.study.Deep204UiTest)",
+        "toolBeforeFirstAnswerIsStillAssistedEvidence(cn.yanxu.study.Deep204UiTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "Acceptance1717UiTest#C09_finishVoicePreferenceActuallyUsesSelectedLibrary",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 5.58,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "ScheduleDeviceTest",
+      "tests": 1,
+      "failures": 1,
+      "completed": true,
+      "seconds": 12.64,
+      "failedMethods": [
+        "bookBlockNetworkExercisesAndRealTimetableRemainUsable(cn.yanxu.study.ScheduleDeviceTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "TaskQuizDeviceTest",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 6.5,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Horizon178DeviceTest",
+      "tests": 1,
+      "failures": 0,
+      "completed": true,
+      "seconds": 12.48,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "BookEntryDeviceTest",
+      "tests": 2,
+      "failures": 0,
+      "completed": true,
+      "seconds": 8.66,
+      "failedMethods": [],
+      "arguments": {}
+    },
+    {
+      "suite": "Deep1711RepositoryTest",
+      "tests": 5,
+      "failures": 3,
+      "completed": true,
+      "seconds": 0.82,
+      "failedMethods": [
+        "pageTurnKeepsThePaperAndSectionChangeBlocksSubmit(cn.yanxu.study.Deep1711RepositoryTest)",
+        "catalogBindsARealPaperAndAStrangerStaysEmpty(cn.yanxu.study.Deep1711RepositoryTest)",
+        "mismatchedDraftDoesNotBecomeTheScoreAndEmptySelectionStays(cn.yanxu.study.Deep1711RepositoryTest)"
+      ],
+      "arguments": {}
+    },
+    {
+      "suite": "AppReliability1714DeviceTest",
+      "tests": 5,
+      "failures": 0,
+      "completed": true,
+      "seconds": 0.61,
+      "failedMethods": [],
+      "arguments": {}
+    }
+  ],
+  "unit": {
+    "tests": 445,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "paidGenerationCalls": 0,
+  "sourceCommit": "4a08464ec9358e5c6a0aa93ce71374efec3d31d8",
+  "installedReleaseVerified": true
+}

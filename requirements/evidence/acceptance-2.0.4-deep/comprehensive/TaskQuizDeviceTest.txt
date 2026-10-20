@@ -1,0 +1,947 @@
+cn.yanxu.study.TaskQuizDeviceTest:
+
+Error in fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(cn.yanxu.study.TaskQuizDeviceTest):
+
+java.lang.AssertionError: 测验已保存但结果未出现（roots=2）：
+
+Printing with useUnmergedTree = 'false'
+
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+
+ |-Node #2 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+
+   IsContainer = 'true'
+
+    |-Node #133 at (l=43.0, t=139.0, r=148.0, b=244.0)px
+
+    | ContentDescription = '[返回]'
+
+    | Focused = 'false'
+
+    | Role = 'Button'
+
+    | Actions = [OnClick, RequestFocus]
+
+    | MergeDescendants = 'true'
+
+    |-Node #135 at (l=158.0, t=160.0, r=326.0, b=221.0)px
+
+    | Text = '[学习任务]'
+
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |-Node #136 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px
+
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@9545dd8'
+
+    | IsTraversalGroup = 'true'
+
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+    |  |-Node #146 at (l=63.0, t=317.0, r=1017.0, b=867.0)px
+
+    |  | IsContainer = 'true'
+
+    |  |  |-Node #150 at (l=116.0, t=370.0, r=368.0, b=431.0)px
+
+    |  |  | Text = '[还未开始计时]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #151 at (l=116.0, t=457.0, r=964.0, b=552.0)px
+
+    |  |  | Text = '[从今天的学习入口开始时会自动计时；只查看历史或未来安排不视为开始。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #153 at (l=116.0, t=589.0, r=389.0, b=694.0)px
+
+    |  |  | Focused = 'false'
+
+    |  |  | Role = 'Button'
+
+    |  |  | Text = '[开始专注]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  | MergeDescendants = 'true'
+
+    |  |  |-Node #156 at (l=116.0, t=730.0, r=964.0, b=814.0)px
+
+    |  |    Text = '[计时事件按单调时钟记录，系统时间变化不会把时长改大；应用进程被杀后已保存到秒级切片，强制停止后无法自动恢复。]'
+
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #378 at (l=63.0, t=1008.0, r=1017.0, b=1160.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[看懂一个定义，也是在给后面的难题铺路。, 鼓励 · 点一下换一句 · 还有99句没看过]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #161 at (l=63.0, t=1207.0, r=610.0, b=1253.0)px
+
+    |  | Text = '[数学一 / 高等数学 · 函数、极限与连续]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #162 at (l=63.0, t=1253.0, r=1017.0, b=1434.0)px
+
+    |  | Text = '[张宇《基础30讲·高等数学分册》 · 数列极限 · 小步1]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #163 at (l=63.0, t=1434.0, r=642.0, b=1497.0)px
+
+    |  | Text = '[2026-10-20 · 25 分钟 · 未开始]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #165 at (l=63.0, t=1529.0, r=1017.0, b=2118.0)px
+
+    |  | IsContainer = 'true'
+
+    |  |  |-Node #168 at (l=116.0, t=1582.0, r=434.0, b=1643.0)px
+
+    |  |  | Text = '[知识点小测 · 5 题]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #169 at (l=116.0, t=1669.0, r=240.0, b=1714.0)px
+
+    |  |  | Text = '[数列极限]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #170 at (l=116.0, t=1740.0, r=482.0, b=1792.0)px
+
+    |  |  | Text = '[最近一次：5 / 5 · 100%]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #171 at (l=116.0, t=1818.0, r=964.0, b=1913.0)px
+
+    |  |  | Text = '[小测计入本任务时间，先独立尝试。测验成绩与知识掌握分别记录。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #172 at (l=116.0, t=1950.0, r=964.0, b=2055.0)px
+
+    |  |    Focused = 'false'
+
+    |  |    Role = 'Button'
+
+    |  |    Text = '[查看测验结果]'
+
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |    MergeDescendants = 'true'
+
+    |  |-Node #286 at (l=63.0, t=2129.0, r=1017.0, b=2234.0)px
+
+    |    Focused = 'false'
+
+    |    Role = 'Button'
+
+    |    Text = '[完成这一小步 · 小测100%]'
+
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |    MergeDescendants = 'true'
+
+    |-Node #137 at (l=0.0, t=2147.0, r=1080.0, b=2337.0)px
+
+    | IsContainer = 'true'
+
+    |  |-Node #139 at (l=42.0, t=2190.0, r=524.0, b=2295.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[开始专注]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #142 at (l=556.0, t=2190.0, r=1038.0, b=2295.0)px
+
+    |    Focused = 'false'
+
+    |    Role = 'Button'
+
+    |    Text = '[填写学习结果]'
+
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |    MergeDescendants = 'true'
+
+    |-Node #381 at (l=0.0, t=2147.0, r=1080.0, b=2337.0)px
+
+      LiveRegion = 'Polite'
+
+      Actions = [Dismiss]
+
+       |-Node #382 at (l=32.0, t=2179.0, r=1048.0, b=2305.0)px
+
+         IsContainer = 'true'
+
+          |-Node #385 at (l=74.0, t=2216.0, r=686.0, b=2268.0)px
+
+            Text = '[测验已保存，先看懂错因，再继续前进]'
+
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+---
+
+Printing with useUnmergedTree = 'false'
+
+Node #160 at (l=0.0, t=0.0, r=1080.0, b=2209.0)px
+
+ |-Node #214 at (l=0.0, t=0.0, r=1080.0, b=2209.0)px
+
+   [IsDialog]
+
+    |-Node #215 at (l=0.0, t=0.0, r=1080.0, b=2209.0)px
+
+      IsContainer = 'true'
+
+       |-Node #219 at (l=42.0, t=22.0, r=317.0, b=102.0)px
+
+       | Text = '[知识点小测]'
+
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |-Node #220 at (l=42.0, t=102.0, r=253.0, b=147.0)px
+
+       | Text = '[数列极限 · 5 / 5]'
+
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |-Node #221 at (l=923.0, t=32.0, r=1028.0, b=137.0)px
+
+       | ContentDescription = '[关闭测验]'
+
+       | Focused = 'false'
+
+       | Role = 'Button'
+
+       | Actions = [OnClick, RequestFocus]
+
+       | MergeDescendants = 'true'
+
+       |-Node #223 at (l=0.0, t=142.0, r=1080.0, b=205.0)px
+
+       | ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=1.0, range=0.0..1.0, steps=0)'
+
+       | MergeDescendants = 'true'
+
+       |-Node #224 at (l=0.0, t=179.0, r=1080.0, b=1999.0)px
+
+       | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@a93f531'
+
+       | IsTraversalGroup = 'true'
+
+       | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+
+       | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+       |  |-Node #293 at (l=63.0, t=279.0, r=410.0, b=332.0)px
+
+       |  | Text = '[5/5 · 100% · 这题答对]'
+
+       |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |-Node #294 at (l=734.0, t=253.0, r=1017.0, b=358.0)px
+
+       |  | Focused = 'false'
+
+       |  | Role = 'Button'
+
+       |  | Text = '[用于本次自评]'
+
+       |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+       |  | MergeDescendants = 'true'
+
+       |  |-Node #297 at (l=63.0, t=410.0, r=492.0, b=463.0)px
+
+       |  | Text = '[多选 · 请选择所有正确选项]'
+
+       |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |-Node #299 at (l=63.0, t=484.0, r=823.0, b=564.0)px
+
+       |  | Text = '[考查今天的数学知识点 的第5题]'
+
+       |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |-Node #300 at (l=63.0, t=606.0, r=1017.0, b=1352.0)px
+
+       |  | [SelectableGroup]
+
+       |  |  |-Node #301 at (l=63.0, t=606.0, r=1017.0, b=784.0)px
+
+       |  |  | IsContainer = 'true'
+
+       |  |  |  |-Node #302 at (l=63.0, t=606.0, r=1017.0, b=784.0)px
+
+       |  |  |    Role = 'Checkbox'
+
+       |  |  |    Text = '[A. 甲4, 正确选项]'
+
+       |  |  |    ToggleableState = 'On'
+
+       |  |  |    [Disabled]
+
+       |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |  |    MergeDescendants = 'true'
+
+       |  |  |-Node #307 at (l=63.0, t=816.0, r=1017.0, b=994.0)px
+
+       |  |  | IsContainer = 'true'
+
+       |  |  |  |-Node #308 at (l=63.0, t=816.0, r=1017.0, b=994.0)px
+
+       |  |  |    Role = 'Checkbox'
+
+       |  |  |    Text = '[B. 乙4, 正确选项]'
+
+       |  |  |    ToggleableState = 'On'
+
+       |  |  |    [Disabled]
+
+       |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |  |    MergeDescendants = 'true'
+
+       |  |  |-Node #313 at (l=63.0, t=1026.0, r=1017.0, b=1173.0)px
+
+       |  |  | IsContainer = 'true'
+
+       |  |  |  |-Node #314 at (l=63.0, t=1026.0, r=1017.0, b=1173.0)px
+
+       |  |  |    Role = 'Checkbox'
+
+       |  |  |    Text = '[C. 丙4]'
+
+       |  |  |    ToggleableState = 'Off'
+
+       |  |  |    [Disabled]
+
+       |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |  |    MergeDescendants = 'true'
+
+       |  |  |-Node #318 at (l=63.0, t=1205.0, r=1017.0, b=1352.0)px
+
+       |  |    IsContainer = 'true'
+
+       |  |     |-Node #319 at (l=63.0, t=1205.0, r=1017.0, b=1352.0)px
+
+       |  |       Role = 'Checkbox'
+
+       |  |       Text = '[D. 丁4]'
+
+       |  |       ToggleableState = 'Off'
+
+       |  |       [Disabled]
+
+       |  |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |       MergeDescendants = 'true'
+
+       |  |-Node #323 at (l=63.0, t=1394.0, r=1017.0, b=1641.0)px
+
+       |  | IsContainer = 'true'
+
+       |  |  |-Node #326 at (l=116.0, t=1447.0, r=433.0, b=1510.0)px
+
+       |  |  | Text = '[正确答案：A、B]'
+
+       |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |  |-Node #327 at (l=116.0, t=1536.0, r=548.0, b=1588.0)px
+
+       |  |    Text = '[这题考查今天的数学知识点]'
+
+       |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |-Node #330 at (l=63.0, t=1725.0, r=1017.0, b=2293.0)px
+
+       |    IsContainer = 'true'
+
+       |     |-Node #333 at (l=116.0, t=1778.0, r=429.0, b=1839.0)px
+
+       |     | Text = '[答对 5 / 5 · 100%]'
+
+       |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |     |-Node #375 at (l=116.0, t=1865.0, r=964.0, b=2017.0)px
+
+       |     | Focused = 'false'
+
+       |     | Role = 'Button'
+
+       |     | Text = '[看懂一个定义，也是在给后面的难题铺路。, 鼓励 · 点一下换一句 · 还有99句没看过]'
+
+       |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+       |     | MergeDescendants = 'true'
+
+       |     |-Node #335 at (l=116.0, t=2043.0, r=891.0, b=2088.0)px
+
+       |     | Text = '[每次作答单独保存。重做不换题，也不算一次新的首测。]'
+
+       |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |     |-Node #336 at (l=116.0, t=2125.0, r=399.0, b=2230.0)px
+
+       |       Focused = 'false'
+
+       |       Role = 'Button'
+
+       |       Text = '[重新独立作答]'
+
+       |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+       |       MergeDescendants = 'true'
+
+       |-Node #225 at (l=0.0, t=1999.0, r=1080.0, b=2209.0)px
+
+         IsContainer = 'true'
+
+          |-Node #263 at (l=42.0, t=2052.0, r=524.0, b=2157.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Button'
+
+          | Text = '[上一题]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #289 at (l=556.0, t=2052.0, r=1038.0, b=2157.0)px
+
+            Focused = 'false'
+
+            Role = 'Button'
+
+            Text = '[完成查看]'
+
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+            MergeDescendants = 'true'
+
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(TaskQuizDeviceTest.kt:66)
+
+	... 51 trimmed
+
+Caused by: java.lang.AssertionError: Failed: assertExists.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '正确答案：A' (ignoreCase: false))
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(TaskQuizDeviceTest.kt:62)
+
+	... 52 more
+
+
+
+
+
+Time: 4.866
+
+There was 1 failure:
+
+1) fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(cn.yanxu.study.TaskQuizDeviceTest)
+
+java.lang.AssertionError: 测验已保存但结果未出现（roots=2）：
+
+Printing with useUnmergedTree = 'false'
+
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+
+ |-Node #2 at (l=0.0, t=0.0, r=1080.0, b=2400.0)px
+
+   IsContainer = 'true'
+
+    |-Node #133 at (l=43.0, t=139.0, r=148.0, b=244.0)px
+
+    | ContentDescription = '[返回]'
+
+    | Focused = 'false'
+
+    | Role = 'Button'
+
+    | Actions = [OnClick, RequestFocus]
+
+    | MergeDescendants = 'true'
+
+    |-Node #135 at (l=158.0, t=160.0, r=326.0, b=221.0)px
+
+    | Text = '[学习任务]'
+
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |-Node #136 at (l=0.0, t=254.0, r=1080.0, b=2147.0)px
+
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@9545dd8'
+
+    | IsTraversalGroup = 'true'
+
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+    |  |-Node #146 at (l=63.0, t=317.0, r=1017.0, b=867.0)px
+
+    |  | IsContainer = 'true'
+
+    |  |  |-Node #150 at (l=116.0, t=370.0, r=368.0, b=431.0)px
+
+    |  |  | Text = '[还未开始计时]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #151 at (l=116.0, t=457.0, r=964.0, b=552.0)px
+
+    |  |  | Text = '[从今天的学习入口开始时会自动计时；只查看历史或未来安排不视为开始。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #153 at (l=116.0, t=589.0, r=389.0, b=694.0)px
+
+    |  |  | Focused = 'false'
+
+    |  |  | Role = 'Button'
+
+    |  |  | Text = '[开始专注]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  | MergeDescendants = 'true'
+
+    |  |  |-Node #156 at (l=116.0, t=730.0, r=964.0, b=814.0)px
+
+    |  |    Text = '[计时事件按单调时钟记录，系统时间变化不会把时长改大；应用进程被杀后已保存到秒级切片，强制停止后无法自动恢复。]'
+
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #378 at (l=63.0, t=1008.0, r=1017.0, b=1160.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[看懂一个定义，也是在给后面的难题铺路。, 鼓励 · 点一下换一句 · 还有99句没看过]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #161 at (l=63.0, t=1207.0, r=610.0, b=1253.0)px
+
+    |  | Text = '[数学一 / 高等数学 · 函数、极限与连续]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #162 at (l=63.0, t=1253.0, r=1017.0, b=1434.0)px
+
+    |  | Text = '[张宇《基础30讲·高等数学分册》 · 数列极限 · 小步1]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #163 at (l=63.0, t=1434.0, r=642.0, b=1497.0)px
+
+    |  | Text = '[2026-10-20 · 25 分钟 · 未开始]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #165 at (l=63.0, t=1529.0, r=1017.0, b=2118.0)px
+
+    |  | IsContainer = 'true'
+
+    |  |  |-Node #168 at (l=116.0, t=1582.0, r=434.0, b=1643.0)px
+
+    |  |  | Text = '[知识点小测 · 5 题]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #169 at (l=116.0, t=1669.0, r=240.0, b=1714.0)px
+
+    |  |  | Text = '[数列极限]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #170 at (l=116.0, t=1740.0, r=482.0, b=1792.0)px
+
+    |  |  | Text = '[最近一次：5 / 5 · 100%]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #171 at (l=116.0, t=1818.0, r=964.0, b=1913.0)px
+
+    |  |  | Text = '[小测计入本任务时间，先独立尝试。测验成绩与知识掌握分别记录。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #172 at (l=116.0, t=1950.0, r=964.0, b=2055.0)px
+
+    |  |    Focused = 'false'
+
+    |  |    Role = 'Button'
+
+    |  |    Text = '[查看测验结果]'
+
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |    MergeDescendants = 'true'
+
+    |  |-Node #286 at (l=63.0, t=2129.0, r=1017.0, b=2234.0)px
+
+    |    Focused = 'false'
+
+    |    Role = 'Button'
+
+    |    Text = '[完成这一小步 · 小测100%]'
+
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |    MergeDescendants = 'true'
+
+    |-Node #137 at (l=0.0, t=2147.0, r=1080.0, b=2337.0)px
+
+    | IsContainer = 'true'
+
+    |  |-Node #139 at (l=42.0, t=2190.0, r=524.0, b=2295.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[开始专注]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #142 at (l=556.0, t=2190.0, r=1038.0, b=2295.0)px
+
+    |    Focused = 'false'
+
+    |    Role = 'Button'
+
+    |    Text = '[填写学习结果]'
+
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |    MergeDescendants = 'true'
+
+    |-Node #381 at (l=0.0, t=2147.0, r=1080.0, b=2337.0)px
+
+      LiveRegion = 'Polite'
+
+      Actions = [Dismiss]
+
+       |-Node #382 at (l=32.0, t=2179.0, r=1048.0, b=2305.0)px
+
+         IsContainer = 'true'
+
+          |-Node #385 at (l=74.0, t=2216.0, r=686.0, b=2268.0)px
+
+            Text = '[测验已保存，先看懂错因，再继续前进]'
+
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+---
+
+Printing with useUnmergedTree = 'false'
+
+Node #160 at (l=0.0, t=0.0, r=1080.0, b=2209.0)px
+
+ |-Node #214 at (l=0.0, t=0.0, r=1080.0, b=2209.0)px
+
+   [IsDialog]
+
+    |-Node #215 at (l=0.0, t=0.0, r=1080.0, b=2209.0)px
+
+      IsContainer = 'true'
+
+       |-Node #219 at (l=42.0, t=22.0, r=317.0, b=102.0)px
+
+       | Text = '[知识点小测]'
+
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |-Node #220 at (l=42.0, t=102.0, r=253.0, b=147.0)px
+
+       | Text = '[数列极限 · 5 / 5]'
+
+       | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |-Node #221 at (l=923.0, t=32.0, r=1028.0, b=137.0)px
+
+       | ContentDescription = '[关闭测验]'
+
+       | Focused = 'false'
+
+       | Role = 'Button'
+
+       | Actions = [OnClick, RequestFocus]
+
+       | MergeDescendants = 'true'
+
+       |-Node #223 at (l=0.0, t=142.0, r=1080.0, b=205.0)px
+
+       | ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=1.0, range=0.0..1.0, steps=0)'
+
+       | MergeDescendants = 'true'
+
+       |-Node #224 at (l=0.0, t=179.0, r=1080.0, b=1999.0)px
+
+       | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@a93f531'
+
+       | IsTraversalGroup = 'true'
+
+       | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=100.0, reverseScrolling=false)'
+
+       | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+       |  |-Node #293 at (l=63.0, t=279.0, r=410.0, b=332.0)px
+
+       |  | Text = '[5/5 · 100% · 这题答对]'
+
+       |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |-Node #294 at (l=734.0, t=253.0, r=1017.0, b=358.0)px
+
+       |  | Focused = 'false'
+
+       |  | Role = 'Button'
+
+       |  | Text = '[用于本次自评]'
+
+       |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+       |  | MergeDescendants = 'true'
+
+       |  |-Node #297 at (l=63.0, t=410.0, r=492.0, b=463.0)px
+
+       |  | Text = '[多选 · 请选择所有正确选项]'
+
+       |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |-Node #299 at (l=63.0, t=484.0, r=823.0, b=564.0)px
+
+       |  | Text = '[考查今天的数学知识点 的第5题]'
+
+       |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |-Node #300 at (l=63.0, t=606.0, r=1017.0, b=1352.0)px
+
+       |  | [SelectableGroup]
+
+       |  |  |-Node #301 at (l=63.0, t=606.0, r=1017.0, b=784.0)px
+
+       |  |  | IsContainer = 'true'
+
+       |  |  |  |-Node #302 at (l=63.0, t=606.0, r=1017.0, b=784.0)px
+
+       |  |  |    Role = 'Checkbox'
+
+       |  |  |    Text = '[A. 甲4, 正确选项]'
+
+       |  |  |    ToggleableState = 'On'
+
+       |  |  |    [Disabled]
+
+       |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |  |    MergeDescendants = 'true'
+
+       |  |  |-Node #307 at (l=63.0, t=816.0, r=1017.0, b=994.0)px
+
+       |  |  | IsContainer = 'true'
+
+       |  |  |  |-Node #308 at (l=63.0, t=816.0, r=1017.0, b=994.0)px
+
+       |  |  |    Role = 'Checkbox'
+
+       |  |  |    Text = '[B. 乙4, 正确选项]'
+
+       |  |  |    ToggleableState = 'On'
+
+       |  |  |    [Disabled]
+
+       |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |  |    MergeDescendants = 'true'
+
+       |  |  |-Node #313 at (l=63.0, t=1026.0, r=1017.0, b=1173.0)px
+
+       |  |  | IsContainer = 'true'
+
+       |  |  |  |-Node #314 at (l=63.0, t=1026.0, r=1017.0, b=1173.0)px
+
+       |  |  |    Role = 'Checkbox'
+
+       |  |  |    Text = '[C. 丙4]'
+
+       |  |  |    ToggleableState = 'Off'
+
+       |  |  |    [Disabled]
+
+       |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |  |    MergeDescendants = 'true'
+
+       |  |  |-Node #318 at (l=63.0, t=1205.0, r=1017.0, b=1352.0)px
+
+       |  |    IsContainer = 'true'
+
+       |  |     |-Node #319 at (l=63.0, t=1205.0, r=1017.0, b=1352.0)px
+
+       |  |       Role = 'Checkbox'
+
+       |  |       Text = '[D. 丁4]'
+
+       |  |       ToggleableState = 'Off'
+
+       |  |       [Disabled]
+
+       |  |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |       MergeDescendants = 'true'
+
+       |  |-Node #323 at (l=63.0, t=1394.0, r=1017.0, b=1641.0)px
+
+       |  | IsContainer = 'true'
+
+       |  |  |-Node #326 at (l=116.0, t=1447.0, r=433.0, b=1510.0)px
+
+       |  |  | Text = '[正确答案：A、B]'
+
+       |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |  |-Node #327 at (l=116.0, t=1536.0, r=548.0, b=1588.0)px
+
+       |  |    Text = '[这题考查今天的数学知识点]'
+
+       |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |  |-Node #330 at (l=63.0, t=1725.0, r=1017.0, b=2293.0)px
+
+       |    IsContainer = 'true'
+
+       |     |-Node #333 at (l=116.0, t=1778.0, r=429.0, b=1839.0)px
+
+       |     | Text = '[答对 5 / 5 · 100%]'
+
+       |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |     |-Node #375 at (l=116.0, t=1865.0, r=964.0, b=2017.0)px
+
+       |     | Focused = 'false'
+
+       |     | Role = 'Button'
+
+       |     | Text = '[看懂一个定义，也是在给后面的难题铺路。, 鼓励 · 点一下换一句 · 还有99句没看过]'
+
+       |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+       |     | MergeDescendants = 'true'
+
+       |     |-Node #335 at (l=116.0, t=2043.0, r=891.0, b=2088.0)px
+
+       |     | Text = '[每次作答单独保存。重做不换题，也不算一次新的首测。]'
+
+       |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+       |     |-Node #336 at (l=116.0, t=2125.0, r=399.0, b=2230.0)px
+
+       |       Focused = 'false'
+
+       |       Role = 'Button'
+
+       |       Text = '[重新独立作答]'
+
+       |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+       |       MergeDescendants = 'true'
+
+       |-Node #225 at (l=0.0, t=1999.0, r=1080.0, b=2209.0)px
+
+         IsContainer = 'true'
+
+          |-Node #263 at (l=42.0, t=2052.0, r=524.0, b=2157.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Button'
+
+          | Text = '[上一题]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #289 at (l=556.0, t=2052.0, r=1038.0, b=2157.0)px
+
+            Focused = 'false'
+
+            Role = 'Button'
+
+            Text = '[完成查看]'
+
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+            MergeDescendants = 'true'
+
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(TaskQuizDeviceTest.kt:66)
+
+	... 51 trimmed
+
+Caused by: java.lang.AssertionError: Failed: assertExists.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '正确答案：A' (ignoreCase: false))
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(TaskQuizDeviceTest.kt:62)
+
+	... 52 more
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1
