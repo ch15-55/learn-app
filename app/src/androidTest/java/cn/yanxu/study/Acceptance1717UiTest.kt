@@ -52,6 +52,7 @@ class Acceptance1717UiTest {
   File(app.getExternalFilesDir(null),"accept1717-ui-$name.png").outputStream().use{bmp.compress(Bitmap.CompressFormat.PNG,100,it)};bmp.recycle()
  }
  @Before fun setup()=runBlocking(Dispatchers.IO){
+        DeviceGuard.requireOwnedEmulator()
   Assume.assumeTrue(android.os.Build.HARDWARE in listOf("ranchu","goldfish"))
   val automation=InstrumentationRegistry.getInstrumentation().uiAutomation
   automation.serviceInfo=automation.serviceInfo.also{it.flags=it.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS}

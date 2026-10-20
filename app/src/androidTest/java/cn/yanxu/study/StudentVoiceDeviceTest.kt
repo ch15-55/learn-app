@@ -45,6 +45,7 @@ class StudentVoiceDeviceTest {
     }
     @Test fun tapChangesBothVoicesAndNotificationOpensTheRoastScreen() {
         runBlocking(Dispatchers.IO) {
+            DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
             app.database.clearAllTables();app.repository.initialize()
             val s=app.repository.snapshot();app.repository.saveProfile(s.profile.copy(startDate=LocalDate.now().toString(),onboarded=true),s.goal)
             app.repository.plan(LocalDate.now())

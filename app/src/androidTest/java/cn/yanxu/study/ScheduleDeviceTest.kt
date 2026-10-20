@@ -33,6 +33,7 @@ class ScheduleDeviceTest {
         InstrumentationRegistry.getInstrumentation().uiAutomation
             .executeShellCommand("pm grant ${app.packageName} android.permission.POST_NOTIFICATIONS").close()
         runBlocking(Dispatchers.IO) {
+            DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
             app.database.clearAllTables();app.repository.initialize()
             val s=app.repository.snapshot()
             app.repository.saveProfile(s.profile.copy(startDate=day.minusDays(3).toString(),onboarded=true),s.goal)

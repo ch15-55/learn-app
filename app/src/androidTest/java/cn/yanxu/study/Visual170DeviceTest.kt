@@ -28,6 +28,7 @@ class Visual170DeviceTest {
         Assume.assumeTrue(Build.HARDWARE in listOf("ranchu","goldfish"))
         InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("pm grant ${app.packageName} android.permission.POST_NOTIFICATIONS").close()
         val task=runBlocking(Dispatchers.IO){
+            DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
             app.database.clearAllTables();val repo=app.repository;repo.initialize()
             val s=repo.snapshot();repo.saveProfile(s.profile.copy(startDate=LocalDate.now().toString(),onboarded=true),s.goal)
             repo.dao.clearAvailability();repo.dao.putAvailability((1..7).map{StudyAvailability("visual-$it",it,0,1440)})

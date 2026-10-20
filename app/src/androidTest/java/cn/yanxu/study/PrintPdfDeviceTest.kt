@@ -20,6 +20,7 @@ import java.time.LocalDate
 class PrintPdfDeviceTest {
     @Test fun generatesPrintableSheetWithSeparateAnswerPage() = runBlocking(Dispatchers.IO) {
         val app = ApplicationProvider.getApplicationContext<YanXuApp>()
+        DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
         app.database.clearAllTables()
         app.repository.initialize(includePersonalSchedule = false)
         val repo = app.repository

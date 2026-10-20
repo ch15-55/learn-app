@@ -29,6 +29,7 @@ class Remediation203UiTest {
     private val repo get() = app.repository
 
     @Before fun fixture() = runBlocking(Dispatchers.IO) {
+        DeviceGuard.requireOwnedEmulator()
         app.database.clearAllTables()
         repo.initialize(false)
         val s = repo.snapshot()

@@ -29,6 +29,7 @@ class Remediation203DeviceTest {
     private fun snapshot() = runBlocking(Dispatchers.IO) { repo.snapshot() }
 
     @Before fun fixture() = runBlocking(Dispatchers.IO) {
+        DeviceGuard.requireOwnedEmulator()
         app.database.clearAllTables()
         repo.initialize(false)
         val s = repo.snapshot()

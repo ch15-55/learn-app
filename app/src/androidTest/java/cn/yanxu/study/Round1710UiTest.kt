@@ -43,6 +43,7 @@ class Round1710UiTest {
     private val keptId = "h6:math-008#0"
 
     @Before fun seed() = runBlocking(Dispatchers.IO) {
+        DeviceGuard.requireOwnedEmulator()
         assumeTrue(Build.HARDWARE in listOf("ranchu", "goldfish"))
         app.stopService(Intent(app, StudyTimerService::class.java))
         StudyTimerService.task.value = null

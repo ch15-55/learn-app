@@ -20,6 +20,7 @@ class StudyFlowDeviceTest {
     @get:Rule val rule=createEmptyComposeRule()
     private val app=ApplicationProvider.getApplicationContext<YanXuApp>()
     @Before fun setup()=runBlocking {
+        DeviceGuard.requireOwnedEmulator()
         Assume.assumeTrue(Build.HARDWARE in listOf("ranchu","goldfish"))
         app.getSharedPreferences("study-timer",0).edit().clear().commit()
         if(Build.VERSION.SDK_INT>=33)InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("pm grant cn.yanxu.study android.permission.POST_NOTIFICATIONS").close()

@@ -19,6 +19,7 @@ class UpgradeContinuityDeviceTest {
     private val seedFile get()=File(app.getExternalFilesDir(null),"upgrade-seed.json")
     @Test fun seedVersion150()=runBlocking {
         Assume.assumeTrue(Build.HARDWARE in listOf("ranchu","goldfish") && InstrumentationRegistry.getArguments().getString("upgradeStage")=="seed")
+        DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
         app.database.clearAllTables()
         val repo=app.repository;repo.initialize()
         var s=repo.snapshot();repo.saveProfile(s.profile.copy(startDate=LocalDate.now().toString(),onboarded=true),s.goal.copy(school="升级保留测试"))

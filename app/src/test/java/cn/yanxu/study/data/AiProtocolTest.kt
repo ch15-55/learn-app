@@ -78,6 +78,53 @@ class AiProtocolTest {
         assertFalse(AiProtocol.spec("wrong.update")!!.confirm)
     }
 
+    @Test fun newDomainsAreRegisteredWithTheirRequiredFields() {
+        listOf("tasks.create", "tasks.update", "tasks.remove", "tasknotes.query", "tasknotes.update",
+            "timetable.add", "timetable.update", "timetable.remove", "reminders.query", "reminders.update",
+            "paperresult.record", "review.basket", "backup.prepare").forEach { name ->
+            assertNotNull("缺少工具 $name", AiProtocol.spec(name))
+        }
+        assertTrue(AiProtocol.specs.size >= 34)
+        assertTrue(AiProtocol.spec("tasks.remove")!!.confirm)
+        assertTrue(AiProtocol.spec("timetable.remove")!!.confirm)
+        assertFalse(AiProtocol.spec("tasks.update")!!.confirm)
+    }
+
+    @Test fun readOnlyPhrasesDoNotAuthorizeWrites() {
+        assertTrue(AiAuthPolicy.of("只总结这份材料，别改任何东西").readOnly)
+        assertTrue(AiAuthPolicy.of("帮我看看这道错题").readOnly)
+        assertTrue(AiAuthPolicy.of("解释一下这一段").readOnly)
+        assertFalse(AiAuthPolicy.of("把这条笔记标题改成Cache").readOnly)
+        assertFalse(AiAuthPolicy.of("帮我看看这条笔记，把标题改成Cache").readOnly)
+        assertFalse(AiAuthPolicy.of("明天下午有课，把那段时间的任务挪开").readOnly)
+        assertTrue("只有附件没有文字时不授权写操作", AiAuthPolicy.of("", hasMaterials = true).readOnly)
+    }
+
+    @Test fun toolResultsAreBoundedAndMarkPendingOrFailed() {
+        val big = "长".repeat(9000)
+        val records = listOf(
+            AiActionRecord(id = "1", requestId = "r1", tool = "notes.query", request = "{}", status = AiActionRecord.DONE,
+                summary = "查到 2 张", detail = big, entityIds = listOf("c1")),
+            AiActionRecord(id = "2", requestId = "r2", tool = "task.replan", request = "{}", status = AiActionRecord.PREVIEW, summary = "待确认"),
+            AiActionRecord(id = "3", requestId = "r3", tool = "tasks.create", request = "{}", status = AiActionRecord.FAILED, summary = "没有执行：额度不足")
+        )
+        val message = toolResultMessage(records)
+        assertTrue(message.length <= 6000)
+        assertTrue(message.contains("待确认"))
+        assertTrue(message.contains("没有执行：额度不足"))
+        assertTrue(message.contains("不要说成完成") || message.contains("不要"))
+        assertFalse("不能把整段长文本原样塞回模型", message.contains("长".repeat(2000)))
+    }
+
+    @Test fun newToolArgumentsAreTypeChecked() {
+        fun reason(json: String) = AiProtocol.validate(call("```yanxu-action\n$json\n```"))?.reason.orEmpty()
+        assertTrue(reason("""{"tool":"tasks.create","requestId":"r","args":{"nodeId":"math-008","date":"2026-10-21","minutes":"30"}}""").contains("minutes"))
+        assertTrue(reason("""{"tool":"timetable.add","requestId":"r","args":{"name":"课","dayOfWeek":8,"startMinute":540,"endMinute":600}}""").contains("dayOfWeek"))
+        assertTrue(reason("""{"tool":"reminders.update","requestId":"r","args":{"remindersEnabled":"yes"}}""").contains("remindersEnabled"))
+        assertTrue(reason("""{"tool":"paperresult.record","requestId":"r","args":{"taskId":"t","number":1,"outcome":"大概对"}}""").contains("对/错/半对"))
+        assertTrue(reason("""{"tool":"tasks.update","requestId":"r","args":{"taskId":"t"}}""").contains("没有要修改的字段"))
+    }
+
     @Test fun promptCatalogCoversEveryRegisteredTool() {
         val catalog = AiProtocol.promptCatalog()
         AiProtocol.specs.forEach { spec ->

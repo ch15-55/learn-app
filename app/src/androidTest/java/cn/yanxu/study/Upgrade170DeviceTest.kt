@@ -18,6 +18,7 @@ class Upgrade170DeviceTest {
     private val file get()=File(app.getExternalFilesDir(null),"upgrade-170.json")
     @Test fun seed160()=runBlocking{
         Assume.assumeTrue(Build.HARDWARE in listOf("ranchu","goldfish") && InstrumentationRegistry.getArguments().getString("upgrade170")=="seed")
+        DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
         app.database.clearAllTables();val repo=app.repository;repo.initialize()
         val s=repo.snapshot();repo.saveProfile(s.profile.copy(onboarded=true),s.goal.copy(school="1.7覆盖升级验证"))
         val today=LocalDate.now()

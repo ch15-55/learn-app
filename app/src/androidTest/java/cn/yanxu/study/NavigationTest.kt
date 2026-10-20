@@ -24,6 +24,7 @@ class NavigationTest {
         androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
             .executeShellCommand("pm grant ${app.packageName} android.permission.POST_NOTIFICATIONS").close()
         runBlocking(Dispatchers.IO){
+            DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
             app.database.clearAllTables()
             app.repository.initialize(includePersonalSchedule=false)
             app.repository.dao.putAvailability((1..7).map{cn.yanxu.study.data.StudyAvailability("nav-$it",it,0,1440)})

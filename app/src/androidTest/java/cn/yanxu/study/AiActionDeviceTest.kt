@@ -59,7 +59,8 @@ class AiActionDeviceTest {
         val changed = repo.snapshot().conceptCards().single()
         assertEquals("Cache", changed.title)
         assertEquals("旧解释", changed.explanation)
-        assertTrue("操作记录要能独立持久化", repo.snapshot().versions.any { it.id == "ai-actions" })
+        assertTrue("操作记录要能独立持久化", repo.snapshot().versions.any { it.id == "ai-action-index" })
+        assertNotNull(repo.snapshot().aiAction(rec.id))
 
         val message = repo.undoAiAction(rec.id)
         assertTrue(message.contains("恢复"))
@@ -108,7 +109,7 @@ class AiActionDeviceTest {
         assertEquals("确认后落库状态应为已完成", AiActionRecord.DONE, stored.single { it.id == done.id }.status)
         assertEquals("同一条记录不能留下两份状态", 1, stored.count { it.requestId == done.requestId })
         val message = repo.undoAiAction(done.id)
-        assertTrue(message.contains("撤回"))
+        assertTrue(message.contains("恢复"))
         assertEquals("撤回后回到重排前的任务集合", before.map { it.id }.toSet(), repo.snapshot().tasks.filter { it.date >= today.plusDays(1).toString() }.map { it.id }.toSet())
     }
 
@@ -119,7 +120,7 @@ class AiActionDeviceTest {
         val second = repo.runAiAction(c, "s1", "m4")
         assertEquals(first.id, second.id)
         assertTrue(second.summary.contains("没有重复执行"))
-        assertEquals(1, repo.snapshot().aiActions().count { it.requestId == "same-req" })
+        assertEquals(1, repo.snapshot().aiActions().count { it.requestId == first.requestId })
         // 第二次没有把标题改回旧值或另造记录。
         assertEquals("只改一次", repo.snapshot().conceptCards().single().title)
     }

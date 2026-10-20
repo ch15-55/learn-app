@@ -35,6 +35,7 @@ class Horizon178DeviceTest {
         InstrumentationRegistry.getInstrumentation().uiAutomation
             .executeShellCommand("pm grant ${app.packageName} android.permission.POST_NOTIFICATIONS").close()
         runBlocking(Dispatchers.IO) {
+            DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
             app.database.clearAllTables()
             val repo = app.repository
             repo.initialize()
