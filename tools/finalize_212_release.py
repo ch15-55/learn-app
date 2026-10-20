@@ -119,6 +119,21 @@ def main() -> int:
         "method": "am instrument -e phase save → 外部真正 am force-stop cn.yanxu.study → 重新拉起 → am instrument -e phase verify",
         "note": "两阶段之间是真正的进程重启；ActivityScenario.recreate() 只证明 Activity 重建，不计入这里。",
     }
+    # 本轮实际跑过的设备套件；没跑的一律不写进来，避免把上一版的结论当成这一版的证据。
+    m["tests"]["devicePass"] = (
+        f"本轮在正式包上实跑并全部通过：ClosureW01W05UiTest {ui_run} 例（UI 10 套件）、"
+        f"WallClockReconciliationTest {wall_run} 例（墙钟与未放入内容）、"
+        f"RealTimetableReplayTest + Deep177DeviceTest {replay_run} 例（重放与既有回归）；"
+        f"另有 ClosureW05RestartCheck 两阶段各 {restart_save}/{restart_verify} 例（进程重启，单独记账）。"
+    )
+    m["emulator"] = (
+        "Android 13/API33，emulator-5611（AVD yanxu-205-review）：本轮全部设备用例只在这一台上跑；"
+        "每批之前后都核对 /data/app 的 base.apk SHA-256 与 dist/YanXu.apk 一致。"
+    )
+    m.setdefault("upgrade", {})["thisVersion"] = (
+        "本轮没有改数据库 schema、备份格式或迁移路径；2.0.11 报告里记过的 2.0.8→2.0.9 升级验证"
+        "仍以当时的报告为准，本轮没有重跑升级链路，不把它算成本轮的证据。"
+    )
 
     if AUDIT.exists():
         audit = json.loads(AUDIT.read_text(encoding="utf-8"))

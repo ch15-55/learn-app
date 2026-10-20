@@ -26,7 +26,7 @@
     "debugDevice": 0,
     "note": "Device results in this release were produced on the frozen release APK, not on a debug build: ADB install of dist/YanXu.apk plus a release-variant androidTest APK, then `am instrument` per suite, with the installed base.apk SHA-256 checked before and after every batch.",
     "deviceFailures": "UI 套件 11 例中 0 例失败；重放与 Deep177 套件 11 例中 0 例失败；墙钟与未放入内容套件 2 例中 0 例失败。失败项没有删除、没有跳过、没有放宽断言。",
-    "devicePass": "RealTimetableReplayTest 3、Deep177DeviceTest 8、TaskQuizDeviceTest、DefaultPlanQuizBindingTest、ScheduleDeviceTest、BackupEdgeCasesTest、Upgrade209VerifyTest 1 全部通过。",
+    "devicePass": "本轮在正式包上实跑并全部通过：ClosureW01W05UiTest 11 例（UI 10 套件）、WallClockReconciliationTest 2 例（墙钟与未放入内容）、RealTimetableReplayTest + Deep177DeviceTest 11 例（重放与既有回归）；另有 ClosureW05RestartCheck 两阶段各 1/1 例（进程重启，单独记账）。",
     "correction": "The 96 device results reported for 2.0.7 came from connectedDebugAndroidTest, i.e. a debug APK. They are kept in requirements/evidence/2.0.7-ai-completion/ and are not release evidence.",
     "notRunThisVersion": "real DeepSeek chain, real third-party app interception, physical device, TalkBack, widget, performance p50/p95, real student completion speed, live timetable-change check",
     "processRestartPhases": {
@@ -48,7 +48,8 @@
       "from": "2.0.6 (rebuilt locally from 612fa2f, 18919570 bytes, sha256 36c9d4be...)",
       "result": "single-row ai-actions migrated to 3 per-record rows + 3 request keys + index, tasks/assignments/attempts/images/card/chat draft/attachment/messages preserved, old done records undoable, second start does not migrate again",
       "defectFixed": "2.0.7 threw NullPointerException in AiActionRecord.copy (missing previewFingerprint in 2.0.6 rows) and rolled back the whole startup transaction"
-    }
+    },
+    "thisVersion": "本轮没有改数据库 schema、备份格式或迁移路径；2.0.11 报告里记过的 2.0.8→2.0.9 升级验证仍以当时的报告为准，本轮没有重跑升级链路，不把它算成本轮的证据。"
   },
   "lint": {
     "vital": "lintVitalRelease passed inside assembleRelease",
@@ -59,7 +60,7 @@
   "sameCertificateAs205": true,
   "sameCertificateAs206": true,
   "sameCertificateAs207": true,
-  "emulator": "Android 13/API33, emulator-5610 yanxu-205-review for the main batches; emulator-5620 yanxu-chat-multiselect for ChatMultiAttachmentTest. Installed base.apk SHA-256 equals the dist APK before and after each batch.",
+  "emulator": "Android 13/API33，emulator-5611（AVD yanxu-205-review）：本轮全部设备用例只在这一台上跑；每批之前后都核对 /data/app 的 base.apk SHA-256 与 dist/YanXu.apk 一致。",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
