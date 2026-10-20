@@ -13,6 +13,7 @@
 | dist 实际包 | `dist/YanXu.apk`：**2.0.11 / versionCode 54**，19,050,607 字节，SHA-256 `6fa291abce5a2f5b3444aea244c1c2817c6005c85538b4d877c57ed4330af53c`（本轮只读复核，字节与哈希与 `dist/manifest.json` 完全一致） |
 | A 的候选文档 | `requirements/final-A-candidate.md` **不存在**（未提交，任何分支都没有）。按任务书不等，先以 `4b3b02c` 为冻结输入 |
 | A 在途未提交改动 | `ClosureW01W05UiTest.kt`、`ui/WrongBankScreen.kt`、`ui/TaskScreen.kt`、`ui/BookProgressPanel.kt`、`ui/Components.kt`（工作区，未提交）。**我未改、未暂存、未提交它们**；仅只读查看以避免重复劳动 |
+| 交付时 main 的位置 | 复核期间 main 被 A 推进到 `d2b920b`（"backup: checkpoint 上一会话未提交的错题本筛选 testTag 与 W01–W05 用例定位改动"）。**我的结论仍以 `4b3b02c` 为冻结输入**；`d2b920b` 的差异见第 9 节（一次定向候选复核） |
 
 权重固定：学习闭环 3 / 可靠性 2.5 / AI 2 / 舒适度 1.5 / 证据 1。**我没有运行完整使用链路，不替新包打精确分，也不继承 2.0.6 的旧 5.0 分。**
 
@@ -236,3 +237,19 @@
 - 冻结基线：`4b3b02cf0b1c5e8134bcca2c76e2c558e457613f`；**不合并 main、不代 A 发版、不占 2.0.12/code55 或后续号、不生成或覆盖 dist**
 - 推送结果与远端 SHA 见本节末尾的实际执行记录（以 `git ls-remote` 核对为准）
 - 本报告是文件快照，**不代表设备验收，也不代表用户学习数据备份**
+
+## 9. 候选差异复核（一次，定向）
+
+复核期间 main 从 `4b3b02c` 前进到 `d2b920b`（A 的 checkpoint 提交）。按任务书"收到候选只复核一次受影响差异"，我对 `4b3b02c → d2b920b` 做了一次定向复核：
+
+| 项 | 结果 |
+|---|---|
+| 变更范围 | 仅 `ClosureW01W05UiTest.kt`（+83/−23）与 `ui/WrongBankScreen.kt`（+13/−4）：错题本筛选行加 `testTag` / 复选框 `contentDescription`、整行 `toggleable`、用例定位调整 |
+| 候选文档 | **仍未提交** `requirements/final-A-candidate.md` |
+| D1（W01 书签区断言只匹配标题） | **仍开放**：`d2b920b` 的 W01 断言仍是 `waitText("我的书签 · 接着读的位置")`，只匹配对话框标题；产品侧 `initiallyExpanded` 修复**仍未提交**（仍在 A 的工作区） |
+| D2（墙钟夹具导致设备端断言未执行） | **仍开放**：`d2b920b` 未触及 `WallClockReconciliationTest.kt` |
+| D3（"无去向的消失"的身份口径） | **仍开放**：同上 |
+| D4 / D5 / D6（包身份、实测结果、单测数字） | **仍开放**：草稿与清单未更新，`dist` 仍为 2.0.11 / code54 |
+| R1（`checkRowInPicker` 用滚动前坐标） | **仍开放**：`checkRowInPicker` 未改动，仍是"先取节点 → 后滚动 → 用旧坐标断言" |
+
+结论：**`d2b920b` 不改变本报告的任何结论**。我未据此重开一轮审查，也未跟随 main 继续滚动；本分支仍只包含 B 轮自己的报告与小证据。
