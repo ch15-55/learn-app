@@ -136,6 +136,16 @@ private fun ConceptCardsTab(vm: StudyViewModel, s: StudySnapshot) {
     var adding by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<ConceptCard?>(null) }
     var filter by rememberSaveable { mutableStateOf("") }
+    // W02：聊天结果携带的概念卡 ID，进概念卡 tab 时直接打开详情/编辑。
+    val pendingFocus by vm.pendingFocus.collectAsState()
+    LaunchedEffect(pendingFocus) {
+        val pf = pendingFocus
+        if (pf?.kind == "note") {
+            val card = cards.firstOrNull { it.id == pf.id }
+            vm.consumeFocus()
+            if (card != null) editing = card
+        }
+    }
     val visible = cards.filter {
         filter.isBlank() || (it.title + it.explanation + it.example + it.confusion).contains(filter, ignoreCase = true)
     }
@@ -260,6 +270,22 @@ private fun BookshelfTab(vm: StudyViewModel, s: StudySnapshot, openTask: (String
     var tocOpen by rememberSaveable { mutableStateOf(false) }
     var tocBook by rememberSaveable { mutableStateOf("") }
     var tocEdition by rememberSaveable { mutableStateOf("") }
+    // W02：聊天携带的书签 nodeId 进来后展开该书目录/进度；不能解析时不强行打开。
+    val pendingFocus by vm.pendingFocus.collectAsState()
+    LaunchedEffect(pendingFocus) {
+        val pf = pendingFocus
+        if (pf?.kind == "bookmark") {
+            val nodeId = pf.id
+            vm.consumeFocus()
+            // 书签对应的是节点，不是概念卡；优先按节点找书，没有时再消费。
+            val book = books.firstOrNull { b -> b.nodes.any { it.nodeId == nodeId } } ?: books.firstOrNull()
+            if (book != null) {
+                tocBook = book.book
+                tocEdition = book.edition
+                tocOpen = true
+            }
+        }
+    }
     val tocs = s.bookTocs()
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {

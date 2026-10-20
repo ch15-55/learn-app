@@ -47,25 +47,34 @@ import java.util.UUID
  * 筛选/随机复习（不泄答案、排除已会）→ 连续有效答对后按用户确认的规则归档。
  */
 @Composable
-fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> Unit, close: () -> Unit, onOpenAiSettings: ()->Unit = {}, onAskAi: (String)->Unit = {}) {
+fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> Unit, close: () -> Unit, onOpenAiSettings: ()->Unit = {}, onAskAi: (String)->Unit = {}, pendingDetailId: String? = null) {
     var captureOpen by rememberSaveable { mutableStateOf(false) }
     var ruleOpen by rememberSaveable { mutableStateOf(false) }
-    var detailId by rememberSaveable { mutableStateOf<String?>(null) }
+    // W02：聊天助手结果携带的错题 ID 直接打开详情，不退回到第一项。
+    var detailId by rememberSaveable { mutableStateOf<String?>(pendingDetailId) }
     var reviewOpen by rememberSaveable { mutableStateOf(false) }
     var reviewIds by remember { mutableStateOf<List<String>>(emptyList()) }
     var statusTab by rememberSaveable { mutableIntStateOf(0) }
     var subjectFilter by rememberSaveable { mutableStateOf(listOf<String>()) }
     var errorFilter by rememberSaveable { mutableStateOf(listOf<String>()) }
     var difficultyFilter by rememberSaveable { mutableStateOf(listOf<Int>()) }
+    var nodeFilter by rememberSaveable { mutableStateOf(listOf<String>()) }
     var filterExpanded by rememberSaveable { mutableStateOf(false) }
     var basketOpen by rememberSaveable { mutableStateOf(false) }
     var printOpen by rememberSaveable { mutableStateOf(false) }
     var queueOpen by rememberSaveable { mutableStateOf(false) }
+    // W04：知识点选择不再静默截断；展开完整可滚动/可搜索的对话框。
+    var nodePickerOpen by rememberSaveable { mutableStateOf(false) }
+    // W05：保存当前筛选（规则而非题目集合）。
+    var saveFilterOpen by rememberSaveable { mutableStateOf(false) }
     val rule = s.wrongRule()
     val status = when (statusTab) { 1 -> "archived"; 2 -> "disputed"; 3 -> "all"; else -> "unresolved" }
+    // 引擎本来就支持 nodeIds（N6：考前篮子可按节点挑），本轮把同一维度补进主筛选面板。
+    // 保存筛选 / 随机复习 / 考前篮子 / 打印都共用同一个 filter，空结果不跨范围补题。
     val filter = WrongFilter(
-        subjectIds = subjectFilter.toSet(), errorTypes = errorFilter.toSet(),
-        personalDifficulty = difficultyFilter.toSet(), status = status
+        subjectIds = subjectFilter.toSet(), nodeIds = nodeFilter.toSet(),
+        errorTypes = errorFilter.toSet(), personalDifficulty = difficultyFilter.toSet(),
+        status = status
     )
     val pool = s.wrongPool(filter, includeArchived = statusTab == 1 || statusTab == 3)
     val allItems = s.wrong.map { s.wrongItem(it) }
@@ -126,6 +135,35 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                     }, label = { Text(subject.name) })
                                 }
                             }
+                            // 知识点维度：只展示已挂错题的节点；和考前篮子的节点维度共用一份数据，行为一致。
+                            // W04：主面板不静默截断前 N 个；提供快捷 chip 预览前几个常用节点，
+                            // 其余通过"选择知识点"对话框（可滚动/可搜索）扩展。
+                            Text("知识点", style = MaterialTheme.typography.labelLarge)
+                            val nodesWithWrong = remember(s.nodes, s.wrong) {
+                                s.nodes.filter { n -> s.wrong.any { it.nodeId == n.id } }.sortedBy { it.order }
+                            }
+                            val selectedNodesText = if (nodeFilter.isEmpty()) "未选"
+                                else "${nodeFilter.size} 个已选 · " + nodeFilter.take(3).mapNotNull { id -> nodesWithWrong.firstOrNull { it.id == id }?.title?.take(8) }.joinToString("、")
+                            if (nodesWithWrong.isEmpty()) {
+                                Text("还没有错题挂到具体知识点；先拍题或导入后会自动出现。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            } else {
+                                // 当前已选节点直接显示 chip，方便取消单选；其余走"选择知识点"对话框。
+                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    nodesWithWrong.filter { it.id in nodeFilter }.forEach { n ->
+                                        FilterChip(
+                                            selected = true,
+                                            onClick = { nodeFilter = nodeFilter - n.id },
+                                            label = { Text("${n.title.take(10)}  ✕") }
+                                        )
+                                    }
+                                    OutlinedButton({ nodePickerOpen = true }) { Text("选择知识点（${nodesWithWrong.size} 项可选）") }
+                                }
+                                if (nodeFilter.isEmpty()) {
+                                    Text("点击「选择知识点」勾选要复习的范围；不勾选表示不限知识点。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                } else {
+                                    Text("已选：$selectedNodesText", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                }
+                            }
                             Text("错因", style = MaterialTheme.typography.labelLarge)
                             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 WrongTags.errorTypes.forEach { type ->
@@ -139,9 +177,30 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                 }
                             }
                             TextButton({
-                                subjectFilter = emptyList(); errorFilter = emptyList(); difficultyFilter = emptyList()
+                                subjectFilter = emptyList(); nodeFilter = emptyList(); errorFilter = emptyList(); difficultyFilter = emptyList()
                             }) { Text("清除筛选") }
                             Text("当前筛选结果 ${pool.size} 题。没有结果时不跨筛选补题。", style = MaterialTheme.typography.bodySmall)
+                            // W05：保存当前筛选 / 一键应用保存的筛选。保存的是规则不是题目副本。
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                OutlinedButton({ saveFilterOpen = true }) { Text("保存当前筛选") }
+                                s.savedReviewFilters().forEach { saved ->
+                                    val norm = saved.normalized()
+                                    AssistChip(
+                                        onClick = {
+                                            subjectFilter = norm.subjectIds
+                                            nodeFilter = norm.nodeIds
+                                            errorFilter = norm.errorTypes
+                                            difficultyFilter = norm.personalDifficulty
+                                            statusTab = when (norm.status) { "archived" -> 1; "disputed" -> 2; "all" -> 3; else -> 0 }
+                                            filterExpanded = true
+                                        },
+                                        label = { Text(saved.name) }
+                                    )
+                                }
+                            }
+                            if (s.savedReviewFilters().isNotEmpty()) {
+                                Text("已保存的筛选按规则重算；题目状态变化后结果随之更新。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                         }
                     }
                     if (pool.isEmpty()) item {
@@ -171,12 +230,24 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     if (reviewOpen && reviewIds.isNotEmpty()) {
         ReviewRoundDialog(vm, s, reviewIds, onClose = { reviewOpen = false })
     }
-    if (basketOpen) ExamBasketDialog(vm, s, onClose = { basketOpen = false }) { ids ->
+    if (basketOpen) ExamBasketDialog(vm, s, onClose = { basketOpen = false }, onStart = { ids ->
         basketOpen = false
         reviewIds = ids
         reviewOpen = true
-    }
+    }, currentFilter = filter)
     if (printOpen) PrintSheetDialog(vm, s, pool.map { it.wrong.id }, onClose = { printOpen = false })
+    if (queueOpen) CaptureQueueDialog(vm, s, onClose = { queueOpen = false }) { ids ->
+        queueOpen = false
+    }
+    // W04：节点选择器替代静默 take(40)。
+    if (nodePickerOpen) NodePickerDialog(s, nodeFilter, onConfirm = { nodeFilter = it }, onClose = { nodePickerOpen = false })
+    // W05：保存当前筛选。
+    if (saveFilterOpen) SaveWrongFilterDialog(
+        vm = vm, s = s,
+        subjectIds = subjectFilter, nodeIds = nodeFilter, errorTypes = errorFilter,
+        personalDifficulty = difficultyFilter, status = status,
+        onClose = { saveFilterOpen = false }
+    )
     if (queueOpen) CaptureQueueDialog(vm, s, onClose = { queueOpen = false }) { ids ->
         queueOpen = false
         if (ids.isNotEmpty()) vm.message.value = "已归档 ${ids.size} 道连续拍题；没有自动发起 AI"
@@ -184,9 +255,17 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
 }
 
 @Composable
-private fun ExamBasketDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit, onStart: (List<String>) -> Unit) {
-    var nodeSel by remember { mutableStateOf(listOf<String>()) }
-    var errorSel by remember { mutableStateOf(listOf<String>()) }
+private fun ExamBasketDialog(
+    vm: StudyViewModel,
+    s: StudySnapshot,
+    onClose: () -> Unit,
+    onStart: (List<String>) -> Unit,
+    // W05：错题本主筛选条件传入；进入时已选即按主筛选框定，未选则不限制。
+    // 子节点、错因、个人难度仍允许用户在对话框内调整，但调整必须显式标出范围变更。
+    currentFilter: WrongFilter? = null
+) {
+    var nodeSel by remember { mutableStateOf(currentFilter?.nodeIds?.toList().orEmpty()) }
+    var errorSel by remember { mutableStateOf(currentFilter?.errorTypes?.toList().orEmpty()) }
     var minutes by rememberSaveable { mutableIntStateOf(15) }
     var includeArchived by rememberSaveable { mutableStateOf(false) }
     var selected by remember { mutableStateOf(setOf<String>()) }
@@ -203,6 +282,20 @@ private fun ExamBasketDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("从已有错题里选一小组，可调整。不会生成多套任务卷，也不默认追加每日必做。", style = MaterialTheme.typography.bodySmall)
+                // W05：把当前错题本的筛选范围显式告诉用户；调整即修改，不静默切换。
+                if (currentFilter != null) {
+                    val inherited = buildList {
+                        if (currentFilter.nodeIds.isNotEmpty()) add("节点 ${currentFilter.nodeIds.size} 个")
+                        if (currentFilter.errorTypes.isNotEmpty()) add("错因 ${currentFilter.errorTypes.size} 个")
+                        if (currentFilter.personalDifficulty.isNotEmpty()) add("难度 ${currentFilter.personalDifficulty.toList().sorted().joinToString(",")}")
+                        if (currentFilter.status != "unresolved") add("状态 ${currentFilter.status}")
+                    }.joinToString(" · ")
+                    if (inherited.isNotBlank()) {
+                        Text("已沿用错题本当前范围：$inherited", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                    } else {
+                        Text("当前错题本未设范围；下方选项即生效。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
                 Text("章节", style = MaterialTheme.typography.labelLarge)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     s.nodes.filter { n -> s.wrong.any { it.nodeId == n.id } }.take(20).forEach { n ->
@@ -268,6 +361,136 @@ private fun ExamBasketDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -
                 TextButton(onClose) { Text("取消") }
             }
         }
+    )
+}
+
+/**
+ * W05：保存错题本当前多维筛选。保存的是规则（科目/节点/错因/难度/状态），
+ * 不是当时的题目集合；题目状态变化后按规则重算。
+ * 兼容旧格式：SavedReviewFilter 的旧字段只有 subject/errorType，normalized() 会归一化。
+ */
+@Composable
+private fun SaveWrongFilterDialog(
+    vm: StudyViewModel,
+    s: StudySnapshot,
+    subjectIds: List<String>,
+    nodeIds: List<String>,
+    errorTypes: List<String>,
+    personalDifficulty: List<Int>,
+    status: String,
+    onClose: () -> Unit
+) {
+    val summary = buildString {
+        append("科目 ${subjectIds.size} 项")
+        append(" · 节点 ${nodeIds.size} 项")
+        append(" · 错因 ${errorTypes.size} 项")
+        append(" · 难度 ${personalDifficulty.size} 项")
+        append(" · 状态 $status")
+    }
+    var name by rememberSaveable { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
+    var saving by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("保存这组筛选") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("保存规则而不是复制题目。之后题目状态变化，结果会按新状态更新。", style = MaterialTheme.typography.bodySmall)
+                Field("名称", name, { name = it })
+                Text("规则：$summary", style = MaterialTheme.typography.labelSmall)
+                if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            }
+        },
+        confirmButton = {
+            TextButton({
+                if (name.isBlank()) { error = "请填写名称"; return@TextButton }
+                saving = true; error = ""
+                val row = SavedReviewFilter(
+                    id = java.util.UUID.randomUUID().toString(),
+                    name = name.trim(),
+                    subject = subjectIds.firstOrNull() ?: "all",
+                    status = status,
+                    errorType = errorTypes.firstOrNull() ?: "all",
+                    subjectIds = subjectIds,
+                    errorTypes = errorTypes,
+                    nodeIds = nodeIds,
+                    personalDifficulty = personalDifficulty
+                ).normalized()
+                vm.actResult({ vm.repo.putRecord("saved-review-filters", s.savedReviewFilters() + row) }) { err ->
+                    saving = false
+                    if (err == null) onClose() else error = err
+                }
+            }, enabled = !saving) { Text(if (saving) "保存中" else "保存") }
+        },
+        dismissButton = { TextButton(onClose) { Text("取消") } }
+    )
+}
+
+/**
+ * W04：替换主面板的 `nodesWithWrong.take(40)` 静默截断。
+ * 让用户通过可滚动 + 可搜索的对话框挑选任意数量的知识点；空选表示不限知识点。
+ * 学科分组显示完整节点标题，避免长标题被 .take(8) 截短后看不出区别。
+ */
+@Composable
+private fun NodePickerDialog(
+    s: StudySnapshot,
+    initial: List<String>,
+    onConfirm: (List<String>) -> Unit,
+    onClose: () -> Unit
+) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var selected by rememberSaveable { mutableStateOf(initial) }
+    val nodesWithWrong = remember(s.nodes, s.wrong) {
+        s.nodes.filter { n -> s.wrong.any { it.nodeId == n.id } }.sortedBy { it.order }
+    }
+    val visible = remember(query, nodesWithWrong) {
+        if (query.isBlank()) nodesWithWrong
+        else nodesWithWrong.filter {
+            it.title.contains(query, ignoreCase = true) ||
+                it.resource.contains(query, ignoreCase = true) ||
+                s.subjects.firstOrNull { sub -> sub.id == it.subjectId }?.name?.contains(query, ignoreCase = true) == true
+        }
+    }
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("选择知识点（${nodesWithWrong.size} 项可选 · 已选 ${selected.size}）") },
+        text = {
+            Column(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
+                Field("按标题/书名/科目搜索", query, { query = it })
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    OutlinedButton({
+                        selected = visible.map { it.id }.toSet().let { sel -> if (sel == selected.toSet()) selected else (selected + sel).distinct() }
+                    }, enabled = visible.isNotEmpty()) { Text("本页加选") }
+                    OutlinedButton({ selected = emptyList() }) { Text("清空") }
+                }
+                LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (visible.isEmpty()) {
+                        item {
+                            Text(
+                                if (nodesWithWrong.isEmpty()) "还没有错题挂到具体知识点；先拍题或导入。"
+                                else "没有匹配「$query」的知识点。",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    } else {
+                        items(visible, key = { it.id }) { n ->
+                            val subjectName = s.subjects.firstOrNull { it.id == n.subjectId }?.name ?: ""
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(n.id in selected, {
+                                    selected = if (n.id in selected) selected - n.id else selected + n.id
+                                })
+                                Column(Modifier.weight(1f)) {
+                                    Text("${n.title}${if (subjectName.isNotBlank()) "  · $subjectName" else ""}", style = MaterialTheme.typography.bodyMedium)
+                                    Text(if (n.resource.isNotBlank()) "来源：${n.resource.take(40)}" else "未挂书册来源", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton({ onConfirm(selected) }) { Text("确定（${selected.size}）") } },
+        dismissButton = { TextButton(onClose) { Text("取消") } }
     )
 }
 

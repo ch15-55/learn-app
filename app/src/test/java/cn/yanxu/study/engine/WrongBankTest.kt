@@ -156,4 +156,73 @@ class WrongBankTest {
         val s = base(listOf(rec("wrong-meta:w1", meta("w1").copy(archived = true))))
         repeat(3) { assertTrue(s.wrongPool(WrongFilter()).none { it.wrong.id == "w1" }) }
     }
+
+    /**
+     * N6 / I04：错题主筛选面板现在暴露 nodeIds 维度。同一筛选状态传给 wrongPool、
+     * pickWrong、考前篮子都遵守，不会跨范围补题或用已会题凑数。
+     */
+    @Test fun `node ids filter selects only matching knowledge nodes`() {
+        val s = StudySnapshot(
+            nodes = listOf(node, node2),
+            wrong = listOf(wrong("w1"), wrong("w2", nodeId = "n2")),
+            versions = listOf(
+                rec("wrong-meta:w1", meta("w1")),
+                rec("wrong-meta:w2", meta("w2", nodeId = "n2"))
+            )
+        )
+        assertEquals(listOf("w1"), s.wrongPool(WrongFilter(nodeIds = setOf("n1"))).map { it.wrong.id })
+        assertEquals(listOf("w2"), s.wrongPool(WrongFilter(nodeIds = setOf("n2"))).map { it.wrong.id })
+        assertEquals(listOf("w1", "w2"), s.wrongPool(WrongFilter(nodeIds = setOf("n1", "n2"))).map { it.wrong.id }.sorted())
+        assertTrue(s.wrongPool(WrongFilter(nodeIds = setOf("n3"))).isEmpty())
+    }
+
+    /**
+     * 错题本主筛选与考前篮子用同一 filter：随机复习在节点筛选后只取该节点下的题，
+     * 不足时不跨节点补题，池子空了也要明确说没有。
+     */
+    @Test fun `pickWrong under node ids filter does not cross nodes and does not pad`() {
+        val s = StudySnapshot(
+            nodes = listOf(node, node2),
+            wrong = listOf(wrong("w1"), wrong("w2", nodeId = "n2")),
+            versions = listOf(
+                rec("wrong-meta:w1", meta("w1")),
+                rec("wrong-meta:w2", meta("w2", nodeId = "n2"))
+            )
+        )
+        val onlyMath = s.pickWrong(WrongFilter(nodeIds = setOf("n1")), 5, seed = 1)
+        assertEquals(1, onlyMath.poolSize)
+        assertEquals(listOf("w1"), onlyMath.items.map { it.wrong.id })
+        val onlyCs = s.pickWrong(WrongFilter(nodeIds = setOf("n2")), 5, seed = 1)
+        assertEquals(listOf("w2"), onlyCs.items.map { it.wrong.id })
+        val empty = s.pickWrong(WrongFilter(nodeIds = setOf("missing")), 3, seed = 1)
+        assertEquals(0, empty.poolSize)
+        assertTrue(empty.items.isEmpty())
+        assertTrue(empty.message.contains("不会用已会题"))
+    }
+
+    /**
+     * 节点维度与科目维度交叉取交集：选了"高数 + 节点n1"，既不属于高数又不属于 n1 的不入选。
+     */
+    @Test fun `node ids intersects with subject and other dimensions`() {
+        val node3 = SyllabusNode("n3", "cs", "", "Cache 子主题", "第四章", "", "", "", 0, "计组", "", 3)
+        val s = StudySnapshot(
+            nodes = listOf(node, node2, node3),
+            wrong = listOf(
+                wrong("w1"),
+                wrong("w2", nodeId = "n2"),
+                wrong("w3", nodeId = "n3")
+            ),
+            versions = listOf(
+                rec("wrong-meta:w1", meta("w1")),
+                rec("wrong-meta:w2", meta("w2", nodeId = "n2")),
+                rec("wrong-meta:w3", meta("w3", nodeId = "n3"))
+            )
+        )
+        // 高数 + 节点n1 = w1
+        assertEquals(listOf("w1"), s.wrongPool(WrongFilter(subjectIds = setOf("math"), nodeIds = setOf("n1"))).map { it.wrong.id })
+        // 计组 + 任意节点 = w2 + w3
+        assertEquals(listOf("w2", "w3"), s.wrongPool(WrongFilter(subjectIds = setOf("cs"))).map { it.wrong.id }.sorted())
+        // 高数 + 计组节点 = 空（学科不匹配）
+        assertTrue(s.wrongPool(WrongFilter(subjectIds = setOf("math"), nodeIds = setOf("n2", "n3"))).isEmpty())
+    }
 }
