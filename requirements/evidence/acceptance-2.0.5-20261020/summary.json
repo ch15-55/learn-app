@@ -1,0 +1,97 @@
+{
+  "review": "acceptance-2.0.5-followup-20261020-review205",
+  "date": "2026-10-20",
+  "target": {
+    "package": "cn.yanxu.study",
+    "versionName": "2.0.5",
+    "versionCode": 48,
+    "buildType": "release",
+    "debuggable": false,
+    "bytes": 18853997,
+    "sha256": "53a43b0e5f1fe6b9c83a3f4185ca30966e24b8bed62f35ec7aa8c16a8b54390f",
+    "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+    "installedBaseSha256": "53a43b0e5f1fe6b9c83a3f4185ca30966e24b8bed62f35ec7aa8c16a8b54390f",
+    "recordedSourceCommit": "e863111",
+    "repoHead": "fd006a18515264e406427f817a1f248b94e04fa8",
+    "oldApk": {
+      "versionName": "2.0.4",
+      "versionCode": 47,
+      "sha256": "823ef9ac9d9a7ff4998a439f0f08ff253cd8e7fd35a9432cfd3203deba6edd97",
+      "path": "_review/accept204-device-20261020/installed-base.apk"
+    }
+  },
+  "device": {
+    "avd": "yanxu-205-review",
+    "serial": "emulator-5572",
+    "android": "13 / API33",
+    "abi": "x86_64",
+    "ramMb": 3072,
+    "freshWipe": true
+  },
+  "testApk": {
+    "build": ":app:assembleDebugAndroidTest",
+    "usedFor34Suites": "4aa177714d02214208a3a73f0e2336bfe0485050f88d11290be0372e48464e03",
+    "finalWithDiagnostics": "7c54526535390243c2b540d45f25f11dbda5c83e2f186c9fb0241556458c6e03",
+    "finalBytes": 1544165,
+    "fixtureChange": "12 处 ownedAvd 断言临时指向 yanxu-205-review，业务断言未改，取证后已还原"
+  },
+  "jvm": {"classes": 63, "tests": 445, "failures": 0, "errors": 0, "skipped": 0, "rerun": true},
+  "deviceSuites": [
+    {"suite": "Deep204ChatTest", "tests": 5, "failures": 0},
+    {"suite": "Deep204QuizTest", "tests": 3, "failures": 0},
+    {"suite": "Deep204UiTest", "tests": 4, "failures": 0},
+    {"suite": "Deep204CapacityTest", "tests": 1, "failures": 0},
+    {"suite": "ChatSplitMigrationTest", "tests": 1, "failures": 0},
+    {"suite": "Deep204MaterialRouteTest", "tests": 1, "failures": 0},
+    {"suite": "Regression204BoundaryTest", "tests": 11, "failures": 0},
+    {"suite": "Regression204QuizEvidenceTest", "tests": 4, "failures": 0},
+    {"suite": "Regression204UiTest", "tests": 4, "failures": 0}
+  ],
+  "deviceSuitesTotal": {"tests": 34, "failures": 0},
+  "extraProbes": {
+    "Up205SeedTest+Up205VerifyTest": "pass (real 2.0.4 -> 2.0.5 in-place, incl. restart re-verify)",
+    "Up205MigrationTimingTest": "pass, 400 messages migrated in 1759ms",
+    "Up205KillSeedTest+Up205KillVerifyTest": "pass, killed at ~900ms, 400/400 recovered",
+    "Up205MigrationResumeTest": "fail 40/140 from artificial partial state; unreachable via crash because initialize() is transactional; recorded as design risk",
+    "Up205CapacityBoundaryTest": "pass, 200k-char message rejected before write, old data kept",
+    "Up205QuizBindingProbe": "diagnostic: 0/12 tasks have a legal 5-question quiz"
+  },
+  "upgrade": {
+    "legacySessionChars": 852392,
+    "messages": 140,
+    "messageChars": 6000,
+    "draftKept": true,
+    "attachmentKept": true,
+    "contextKept": true,
+    "metaRowCharsAfter": 553,
+    "maxRowCharsAfter": 36527,
+    "messageRows": 140,
+    "unrelatedTablesChanged": [],
+    "timerSessionsKept": true,
+    "restartRecheck": "pass"
+  },
+  "findings": [
+    {"id": "N01", "priority": "P0", "title": "默认计划任务拿不到五题小测（r6 任务编号与 h6 题库不匹配）", "evidence": "up205-quiz-binding.json; bindScheduledQuizzes match() 失败；全库 task-quiz: 记录 0"},
+    {"id": "N02", "priority": "P1", "title": "2× 字号下底部导航文字被裁切", "evidence": "ui-home-font20.png"},
+    {"id": "N03", "priority": "P1", "title": "2× 字号下任务页主按钮文字溢出按钮边界，首屏无书目章节", "evidence": "ui-task-font20.png"},
+    {"id": "N04", "priority": "P1", "title": "横屏任务页首屏只有管控警告，中部空白", "evidence": "ui-task-landscape.png"},
+    {"id": "N05", "priority": "P1", "title": "任务页首屏顺序仍以管控警告块开头，书目章节在 y≈1491", "evidence": "ui-task-205.png"},
+    {"id": "N06", "priority": "P2", "title": "无本地资料时资料行是纯文本、点按无反应；有资料时按钮贴视口边缘需反复触摸", "evidence": "ui-task-205.png; Deep204MaterialRouteTest 注释"},
+    {"id": "N07", "priority": "P2", "title": "ChatSplitMigrationTest 用空草稿断言草稿保留，不能证明用户输入被保留", "evidence": "ChatSplitMigrationTest.kt:24；本轮改用非空中文草稿复验"},
+    {"id": "N08", "priority": "P2", "title": "迁移先覆盖元数据行再写消息行，若移出事务将不可恢复", "evidence": "Repository.kt migrateOversizedChatSessions；Up205MigrationResumeTest 40/140"}
+  ],
+  "ai": {
+    "entryClicksFromHome": 2,
+    "invalidKey401": "pass, states kept separate, no fake success",
+    "keyInLogcat": 0,
+    "realGeneration": "not executed (no authorized key), 0 paid calls"
+  },
+  "notExecuted": [
+    "real DeepSeek generation / image / OCR / split / timetable extraction",
+    "ZIP export-restore full round trip",
+    "performance p50/p95",
+    "OPPO physical device, Android 16, TalkBack, widget placement",
+    "2.0.3 -> 2.0.5 upgrade chain"
+  ],
+  "requirementMapping": {"total": 64, "pass": 1, "partial": 6, "failed": 0, "notExecuted": 57, "rejected": 6}
+}

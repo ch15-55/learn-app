@@ -1,0 +1,81 @@
+{
+  "tables": {
+    "UserProfile": {
+      "rows": 1,
+      "sha256": "8525e26281161a2b4958354019d7041d90923a01017f662e784d45ded1c0d246"
+    },
+    "ExamGoal": {
+      "rows": 1,
+      "sha256": "b3e73f28ed00695f825f15ed3a7f0d86deb42b39812977b4a7963b89a0ad00ca"
+    },
+    "Subject": {
+      "rows": 5,
+      "sha256": "44287d01b1f4157654d945f38a1a3ea381c2121cc61698db93525deb525f434d"
+    },
+    "SyllabusNode": {
+      "rows": 150,
+      "sha256": "dc84e70135432ec56b0b79506c119e530fa521696175ea59e851c7d7a9245bfc"
+    },
+    "LearningTask": {
+      "rows": 337,
+      "sha256": "08f14483a042e6f2a46f76f59c64a85613ce89324a2b2760dfaaf8aad50b709f"
+    },
+    "TaskAssignment": {
+      "rows": 337,
+      "sha256": "950d95f2c9967301e44d811606bcda6676f505f333b5b6ecd6309f6fb8aaec56"
+    },
+    "LearningSession": {
+      "rows": 1,
+      "sha256": "f64a698df8f5805cdb04e5a46c9b1dfde42134e497434d52456eef8e30352040"
+    },
+    "EvidenceImage": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "PracticeAttempt": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "WrongQuestion": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ReviewSchedule": {
+      "rows": 4,
+      "sha256": "713042c78dc82323102a7022e8458c74a3ab64017de982a4aa85fcc177c3ab98"
+    },
+    "MasteryRecord": {
+      "rows": 4,
+      "sha256": "e50a5de4b404c27af69fc5dc98739e0ab3159f1301ff5527ccf9707151bcee2b"
+    },
+    "CourseSchedule": {
+      "rows": 36,
+      "sha256": "496d0d6381bc833b0434478b6f565d72f79c7a18efe571df3f0b424ae41fe864"
+    },
+    "StudyAvailability": {
+      "rows": 21,
+      "sha256": "7dd6dbefaf320f319cea51b944d4ae7b13c20864145f020eb0386bceaec8778c"
+    },
+    "DailyReflection": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "MockExam": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "prefs": {
+    "motivation-history.xml": "eba837888445a0d954e55830a7e5a4e521df67824d2872d2b3df6de3df3b9c2c",
+    "study-timer.xml": "3325d2a819fdd8062c2cdc48a09b995c9b012915bcdf88b1cf9742a7f057c793"
+  },
+  "chatFiles": {
+    "legacy-attach.jpg": 1024
+  },
+  "sessionCount": 1,
+  "legacyRowChars": 852392,
+  "draft": "未发送的草稿：这一段必须保留。含\"引号\"、换行\n、反斜杠\\、制表\t与英文 draft-keep。",
+  "draftAttachments": 1,
+  "messages": 140,
+  "appVersion": "2.0.4"
+}
