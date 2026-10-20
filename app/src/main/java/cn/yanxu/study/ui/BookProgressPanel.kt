@@ -13,7 +13,19 @@ import cn.yanxu.study.engine.OwnedBooks
 import cn.yanxu.study.engine.tocLocate
 import cn.yanxu.study.engine.tocPageLabel
 
-@Composable fun BookProgressPanel(vm:StudyViewModel,s:StudySnapshot,node:SyllabusNode) {
+/**
+ * 我的书签面板。
+ *
+ * initiallyExpanded=true 用于"从卡住对话框直接打开书签"的场景：
+ * 默认折叠的话，对话框打开后用户只看到一行标题，"接着读的位置"根本看不到。
+ */
+@Composable
+fun BookProgressPanel(
+    vm:StudyViewModel,
+    s:StudySnapshot,
+    node:SyllabusNode,
+    initiallyExpanded:Boolean=false
+) {
     val saved=s.progress(node.id)
     val count=OwnedBooks.sectionCount(node.id)
     val sectionName=OwnedBooks.location(node.id,saved.sectionIndex+1)
@@ -27,7 +39,7 @@ import cn.yanxu.study.engine.tocPageLabel
     var finished by rememberSaveable(node.id,saved.sectionIndex){mutableStateOf(false)}
     var vocabulary by rememberSaveable(node.id,saved.vocabulary){mutableStateOf(saved.vocabulary)}
     var passage by rememberSaveable(node.id,saved.passage){mutableStateOf(saved.passage)}
-    DetailDisclosure("我的书签 · 接着读的位置") {
+    DetailDisclosure("我的书签 · 接着读的位置", initiallyExpanded = initiallyExpanded) {
         TextButton({calibrationOpen=true}){Text("校准已学起点")}
         Text(if(saved.sectionIndex>=count)"这个知识点的小节都已记完。再保存只更新页码和下一题。"
             else "当前小节：${sectionName ?: "第${saved.sectionIndex+1}节"}。只有勾选「本小节已完成」并保存，才会进入下一节。",
