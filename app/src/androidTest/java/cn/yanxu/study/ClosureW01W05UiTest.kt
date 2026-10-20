@@ -43,10 +43,14 @@ class ClosureW01W05UiTest {
         rule.waitForIdle()
         val lists = rule.onAllNodes(hasScrollToIndexAction())
         for (i in lists.fetchSemanticsNodes().indices.reversed()) {
-            if (runCatching { lists[i].performScrollToNode(hasText(text)) }.isSuccess) return
+            // 子串匹配：列表里的文字常常是"极限第45节  · 数学一"这种整句，
+            // 精确匹配（substring=false）永远命中不了。
+            if (runCatching { lists[i].performScrollToNode(hasText(text, substring = true)) }.isSuccess) return
         }
-        waitText(text)
-        runCatching { rule.onAllNodesWithText(text, useUnmergedTree = true).onFirst().performScrollTo() }
+        waitTextContains(text)
+        runCatching {
+            rule.onAllNodesWithText(text, substring = true, useUnmergedTree = true).onFirst().performScrollTo()
+        }
     }
     private fun tap(text: String) {
         rule.waitForIdle()
@@ -70,7 +74,63 @@ class ClosureW01W05UiTest {
             rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = true).onFirst().performScrollTo()
         }
         rule.waitForIdle()
-        rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = false).onFirst().performClick()
+        // 点之前必须确认它**在可视区**。
+        // 看不见的节点注入的触摸会落到被裁剪的坐标上，命中的是别的东西
+        // （实测：点「保存当前筛选」命中了对话框外的遮罩，保存对话框根本没打开）。
+        rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = false)
+            .onFirst().assertIsDisplayed()
+            .performClick()
+        rule.waitForIdle()
+    }
+
+    /**
+     * 把列表里某一项滚进可视区。
+     *
+     * 根因（设备实测）：**LazyColumn 的离屏项根本不在语义树里**，
+     * 所以"按文字找到那一项再点"在第 45 个节点上必然失败——要点中它，得先让它被组合出来。
+     * 另外列表里的文字实际是"极限第45节  · 数学一"，精确匹配（substring=false）同样匹配不上，
+     * 必须用子串。
+     */
+    private fun scrollListTo(text: String) {
+        rule.waitForIdle()
+        val lists = rule.onAllNodes(hasScrollToIndexAction())
+        val nodes = lists.fetchSemanticsNodes()
+        for (i in nodes.indices.reversed()) {
+            if (runCatching { lists[i].performScrollToNode(hasText(text, substring = true)) }.isSuccess) {
+                rule.waitForIdle()
+                return
+            }
+        }
+        fail("列表里滚不到「$text」")
+    }
+
+    /**
+     * 等待**包含**某段文字的节点出现。
+     * 主面板那句是整句"当前筛选结果 1 题。没有结果时不跨筛选补题。"，
+     * 精确匹配必然落空，所以这类断言用子串。
+     */
+    private fun waitTextContains(text: String) {
+        try {
+            rule.waitUntil(20000) {
+                rule.onAllNodesWithText(text, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            }
+        } catch (e: Throwable) {
+            capture("missing-${text.hashCode()}", mapOf("expected" to text))
+            throw e
+        }
+    }
+
+    /**
+     * 收起软键盘。
+     *
+     * 根因（设备实测）：输入后软键盘会盖住对话框底部的按钮，
+     * 注入的触摸落在键盘上，保存/确认根本没触发。
+     * Field 的 imeAction 是 Done，触发它会 clearFocus，输入法随之收起。
+     */
+    private fun hideKeyboard() {
+        runCatching {
+            rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true).onLast().performImeAction()
+        }
         rule.waitForIdle()
     }
     private fun capture(name: String, value: Any) {
@@ -386,20 +446,22 @@ class ClosureW01W05UiTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             openWrongBank()
             // 展开多维筛选
-            rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("多维筛选")
             // 知识点选择器是按钮打开的：原来这一步没点按钮，标题自然不出现。
             tapButton("选择知识点（45 项可选）")
             waitText("选择知识点（45 项可选 · 已选 0）")
             // 在节点对话框里选最后一个（n45）。选择器里显示的是「标题 · 科目」，用子串匹配。
-            rule.onAllNodesWithText("极限第45节", substring = true, useUnmergedTree = true).onFirst().performScrollTo()
+            // 必须先把这一项滚进可视区：LazyColumn 的离屏项**不在语义树里**，
+            // 直接按文字找是找不到的（这正是之前第 45 项点不中的原因）。
+            scrollListTo("极限第45节")
+            // 勾选框带明确标签，定位唯一；点击冒泡到整行的 toggleable，只切一次。
+            rule.onAllNodesWithContentDescription("选择知识点 极限第45节").onFirst().performClick()
             rule.waitForIdle()
-            rule.onAllNodesWithText("极限第45节", substring = true, useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
-            rule.onAllNodesWithText("确定（1）", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("确定（1）")
             // 断言筛选生效：只显示 1 题，且是 w45
-            waitText("当前筛选结果 1 题")
+            scroll("当前筛选结果 1 题")
+            waitTextContains("当前筛选结果 1 题")
+            scroll("题干45")
             assertTrue(
                 "第 45 个知识点应出现在筛选结果里",
                 rule.onAllNodesWithText("题干45", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
@@ -419,37 +481,48 @@ class ClosureW01W05UiTest {
     @Test fun W05_savedMultiDimensionFilterSurvivesRecreate() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             openWrongBank()
-            rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("多维筛选")
             // 知识点选择器是按钮打开的
             tapButton("选择知识点（45 项可选）")
             // 选一个知识点
             waitText("选择知识点（45 项可选 · 已选 0）")
-            rule.onAllNodesWithText("极限第7节", substring = true, useUnmergedTree = true).onFirst().performScrollTo()
+            scrollListTo("极限第7节")
+            rule.onAllNodesWithContentDescription("选择知识点 极限第7节").onFirst().performClick()
             rule.waitForIdle()
-            rule.onAllNodesWithText("极限第7节", substring = true, useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
-            rule.onAllNodesWithText("确定（1）", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("确定（1）")
+            // 选中后主面板必须真的收窄到 1 题（UI 回填核对）：
+            // 只有这一条成立，接下来保存的 nodeIds 才是 n7。
+            scroll("当前筛选结果 1 题")
+            waitTextContains("当前筛选结果 1 题")
             // 保存当前筛选
-            rule.onAllNodesWithText("保存当前筛选", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("保存当前筛选")
             waitText("保存这组筛选")
-            rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("收口保存筛选")
-            rule.onAllNodesWithText("保存", useUnmergedTree = true).onFirst().performClick()
-            awaitSaved { snapshot().savedReviewFilters().any { it.name == "收口保存筛选" } }
-            val saved = snapshot().savedReviewFilters().first { it.name == "收口保存筛选" }
+            // 对话框自己会回显它收到的规则："规则：科目 N 项 · 节点 M 项 · …"。
+            // 这一句直接判定"保存对话框拿到的 nodeIds 是不是 1 项"，比事后猜省事。
+            waitTextContains("节点 1 项")
+            // 名称框是**预填**的（默认名由当前规则拼出），必须用替换而不是追加，
+            // 否则保存下来的名字是"默认名+输入名"，后面按名字查就查不到。
+            // 用未合并树取输入框，并取最后一个（保存对话框是最后组合进来的）。
+            rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true).onLast()
+                .performTextReplacement("收口保存筛选")
+            rule.waitForIdle()
+            // 输入后软键盘还开着，会盖住对话框底部的"保存"按钮；先收键盘再点。
+            hideKeyboard()
+            tapButton("保存")
+            // 按**内容**核对保存结果，不只靠名字。
+            awaitSaved { snapshot().savedReviewFilters().any { it.nodeIds == listOf("n7") } }
+            val saved = snapshot().savedReviewFilters().first { it.nodeIds == listOf("n7") }
+            assertEquals("收口保存筛选", saved.name)
             assertEquals(listOf("n7"), saved.nodeIds)
 
             // 进程重建后规则仍在
             scenario.recreate()
             openWrongBank()
-            rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("多维筛选")
             // 一键应用保存的筛选
-            rule.onAllNodesWithText("收口保存筛选", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
-            waitText("当前筛选结果 1 题")
+            tapButton("收口保存筛选")
+            scroll("当前筛选结果 1 题")
+            waitTextContains("当前筛选结果 1 题")
             capture("w05-saved-filter-applied", saved)
         }
     }

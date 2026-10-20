@@ -378,7 +378,7 @@ import kotlinx.coroutines.launch
         androidx.compose.material3.AlertDialog(
             onDismissRequest={bookmarkOpen=false},
             title={Text("我的书签 · 接着读的位置")},
-            text={ if(bookmarkNode!=null) BookProgressPanel(vm,s,bookmarkNode) else Text("这个任务还没有可编辑的知识点书签。") },
+            text={ if(bookmarkNode!=null) BookProgressPanel(vm,s,bookmarkNode,initiallyExpanded=true) else Text("这个任务还没有可编辑的知识点书签。") },
             confirmButton={TextButton({bookmarkOpen=false}){Text("关闭")}}
         )
     }

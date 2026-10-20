@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -23,6 +24,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
@@ -479,15 +483,17 @@ private fun NodePickerDialog(
         onDismissRequest = onClose,
         title = { Text("选择知识点（${nodesWithWrong.size} 项可选 · 已选 ${selected.size}）") },
         text = {
-            Column(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
-                Field("按标题/书名/科目搜索", query, { query = it })
+            // 列表高度收敛：小屏上"确定"按钮必须留在屏幕内，不能被 420dp 的列表顶出去。
+            Column(Modifier.fillMaxWidth().heightIn(max = 430.dp)) {
+                // 搜索框给明确标签：读屏能听出用途，自动化也能精确定位。
+                Field("按标题/书名/科目搜索", query, { query = it }, modifier = Modifier.semantics { contentDescription = "知识点搜索框" })
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton({
                         selected = visible.map { it.id }.toSet().let { sel -> if (sel == selected.toSet()) selected else (selected + sel).distinct() }
                     }, enabled = visible.isNotEmpty()) { Text("本页加选") }
                     OutlinedButton({ selected = emptyList() }) { Text("清空") }
                 }
-                LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (visible.isEmpty()) {
                         item {
                             Text(
@@ -499,10 +505,25 @@ private fun NodePickerDialog(
                     } else {
                         items(visible, key = { it.id }) { n ->
                             val subjectName = s.subjects.firstOrNull { it.id == n.subjectId }?.name ?: ""
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Checkbox(n.id in selected, {
-                                    selected = if (n.id in selected) selected - n.id else selected + n.id
-                                })
+                            val on = n.id in selected
+                            // 整行可点。原来只有复选框能点，点标题没反应。
+                            // 状态只由这一处管理：Checkbox 传 null 变成纯展示，
+                            // 点击冒泡到行的 toggleable，**不会**触发两次切换。
+                            Row(
+                                Modifier.fillMaxWidth()
+                                    .toggleable(
+                                        value = on, role = Role.Checkbox,
+                                        onValueChange = { checked ->
+                                            selected = if (checked) selected + n.id else selected - n.id
+                                        }
+                                    ),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                // 复选框自己带明确标签，读屏与自动化都能唯一定位到某个知识点。
+                                Checkbox(
+                                    on, null,
+                                    modifier = Modifier.semantics { contentDescription = "选择知识点 ${n.title}" }
+                                )
                                 Column(Modifier.weight(1f)) {
                                     Text("${n.title}${if (subjectName.isNotBlank()) "  · $subjectName" else ""}", style = MaterialTheme.typography.bodyMedium)
                                     Text(if (n.resource.isNotBlank()) "来源：${n.resource.take(40)}" else "未挂书册来源", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
