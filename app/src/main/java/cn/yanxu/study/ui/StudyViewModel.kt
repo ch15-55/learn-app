@@ -1099,10 +1099,26 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 draftAttachments=memory?.draftAttachments ?: latest.draftAttachments,
                 context=memory?.context ?: latest.context
             )
-            val updated=merged.copy(
+            var updated=merged.copy(
                 messages=merged.messages.map{if(it.id==assistantId)updatedMessage else it},
                 lastError=updatedMessage.error
             )
+            // F10：回复里的受控操作块在这里落到本地业务。先执行、读回，再把操作记录挂到这条消息上；
+            // 没有协议块就只做普通回答，绝不从自然语言猜测写操作。
+            if(result is AiChatResult.Success && updatedMessage.status!=ChatMessage.TRUNCATED){
+                val calls=AiProtocol.extract(result.text)
+                if(calls.isNotEmpty()){
+                    val ids=withContext(Dispatchers.IO){
+                        calls.mapIndexed{index,call->repo.runAiAction(call,sessionId,assistantId,index,timer=aiTimerBridge).id}
+                    }
+                    val lastId=ids.lastOrNull().orEmpty()
+                    if(lastId.isNotBlank())updated=updated.copy(messages=updated.messages.map{
+                        if(it.id==assistantId)it.copy(actionId=lastId) else it
+                    })
+                    // 执行后立刻读回真实状态，任务页、首页与结果卡读同一份快照。
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                }
+            }
             withContext(Dispatchers.IO){
                 repo.saveChatSession(updated)
                 if(result is AiChatResult.Success)repo.recordActiveQuizAssistance("AI 对话")
@@ -1115,6 +1131,60 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
             updateLocalChat(updated)
+        }
+    }
+
+    /** F10：聊天里的计时操作复用唯一计时入口，不新开一套状态。 */
+    private val aiTimerBridge=object:AiTimerBridge{
+        override fun currentTaskId():String?=timerTask.value
+        override suspend fun start(taskId:String):String{
+            val task=state.value?.tasks?.firstOrNull{it.id==taskId} ?: error("任务已调整，请重新打开")
+            withContext(Dispatchers.Main){enterTaskForStudy(task)}
+            return "已开始计时：${task.title}"
+        }
+        override suspend fun pause():String{
+            withContext(Dispatchers.Main){pauseTimer()}
+            return "已暂停当前计时"
+        }
+    }
+
+    /** 用户点“确认执行”：把预览批次真正写入，并用执行后的快照刷新页面。 */
+    fun confirmAiAction(id:String,onDone:(String)->Unit={}){
+        viewModelScope.launch{
+            val text=try{
+                withContext(Dispatchers.IO){repo.confirmAiAction(id,aiTimerBridge).summary}.also{
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                }
+            }catch(e:Exception){
+                if(e is CancellationException)throw e
+                "没有执行成功：${inputError(e)}"
+            }
+            onDone(text)
+        }
+    }
+
+    fun cancelAiAction(id:String,onDone:(String)->Unit={}){
+        viewModelScope.launch{
+            val text=try{withContext(Dispatchers.IO){repo.cancelAiAction(id).summary}}catch(e:Exception){
+                if(e is CancellationException)throw e
+                inputError(e)
+            }
+            onDone(text)
+        }
+    }
+
+    /** 撤回助手操作：逐项比较后续编辑，必要时由仓库层拒绝并说明原因。 */
+    fun undoAiAction(id:String,onDone:(String)->Unit={}){
+        viewModelScope.launch{
+            val text=try{
+                withContext(Dispatchers.IO){repo.undoAiAction(id,"用户点了撤回")}.also{
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                }
+            }catch(e:Exception){
+                if(e is CancellationException)throw e
+                "没有撤回：${inputError(e)}"
+            }
+            onDone(text)
         }
     }
 

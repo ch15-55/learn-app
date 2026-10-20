@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -91,13 +92,30 @@ import java.time.LocalDate
         }
         val entry by nav.currentBackStackEntryAsState()
         val route=entry?.destination?.route ?: "today"
+        // R02：导航栏高度随系统字号增长，2× 字号下标签不再被裁掉；正文区域由 Scaffold 的 inset 让开。
+        val fontScale=LocalDensity.current.fontScale.coerceIn(1f,2f)
+        val timerTaskId by vm.timerTask.collectAsStateWithLifecycle()
+        val timerSeconds by vm.timerSeconds.collectAsStateWithLifecycle()
         Scaffold(snackbarHost={SnackbarHost(snackbar)},bottomBar={
-            AnimatedVisibility(s?.profile?.onboarded==true && !route.startsWith("task") && !route.startsWith("quiz") && !route.startsWith("ai"),enter=fadeIn(tween(180))+expandVertically(tween(240)),exit=fadeOut(tween(120))+shrinkVertically(tween(240))) {
-            NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp) {
-                listOf(Triple("today","今日",Icons.Outlined.WbSunny),Triple("plan","计划",Icons.Outlined.CalendarMonth),Triple("review","复盘",Icons.Outlined.Insights),Triple("me","我的",Icons.Outlined.PersonOutline)).forEach { (r,label,icon)->
-                    NavigationBarItem(selected=route==r,onClick={if(route!=r)nav.navigate(r){popUpTo("today"){saveState=true};launchSingleTop=true;restoreState=true}},icon={Icon(icon,null)},label={Text(label)},colors=NavigationBarItemDefaults.colors(indicatorColor=MaterialTheme.colorScheme.primaryContainer,selectedIconColor=MaterialTheme.colorScheme.primary))
+            Column {
+                // R07：离开任务页后仍能看到当前计时并暂停/返回，不重新加会遮住首页的大悬浮条。
+                val active=timerTaskId?.let{id->s?.tasks?.find{it.id==id}}
+                if(active!=null && route!="today" && !route.startsWith("task")) {
+                    Surface(color=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=2.dp,modifier=Modifier.fillMaxWidth()) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=2.dp).heightIn(min=44.dp),verticalAlignment=Alignment.CenterVertically) {
+                            Text("学习中 ${"%02d:%02d".format(timerSeconds/60,timerSeconds%60)}",Modifier.weight(1f),style=MaterialTheme.typography.labelLarge,maxLines=1)
+                            TextButton({vm.pauseTimer()}){Text("暂停")}
+                            TextButton({nav.navigate(RouteIds.task(active.id)){launchSingleTop=true}}){Text("回到任务")}
+                        }
+                    }
                 }
-            }
+                AnimatedVisibility(s?.profile?.onboarded==true && !route.startsWith("task") && !route.startsWith("quiz") && !route.startsWith("ai"),enter=fadeIn(tween(180))+expandVertically(tween(240)),exit=fadeOut(tween(120))+shrinkVertically(tween(240))) {
+                NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp,modifier=Modifier.heightIn(min=(80*fontScale).dp)) {
+                    listOf(Triple("today","今日",Icons.Outlined.WbSunny),Triple("plan","计划",Icons.Outlined.CalendarMonth),Triple("review","复盘",Icons.Outlined.Insights),Triple("me","我的",Icons.Outlined.PersonOutline)).forEach { (r,label,icon)->
+                        NavigationBarItem(selected=route==r,onClick={if(route!=r)nav.navigate(r){popUpTo("today"){saveState=true};launchSingleTop=true;restoreState=true}},icon={Icon(icon,null)},label={Text(label,maxLines=1)},colors=NavigationBarItemDefaults.colors(indicatorColor=MaterialTheme.colorScheme.primaryContainer,selectedIconColor=MaterialTheme.colorScheme.primary))
+                    }
+                }
+                }
             }
         }) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
@@ -123,7 +141,7 @@ import java.time.LocalDate
                     composable("hub/{tab}"){ back-> StudyHubScreen(vm,snapshot,back.arguments?.getString("tab")?.toIntOrNull() ?: 0,openTask={nav.navigate(RouteIds.task(it))},onAskAi={type,id,page->nav.navigate("ai/$type/${RouteIds.encode(id)}?page=$page")}){nav.popBackStack()} }
                     composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")}){nav.popBackStack()} }
                     composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")}){nav.popBackStack()} }
-                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")}) }
+                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")},onOpenTask={nav.navigate(RouteIds.task(it))}) }
                     composable("ai-settings"){ AiSettingsScreen(vm,snapshot,onBack={nav.popBackStack()},onOpenChat={nav.navigate("ai"){launchSingleTop=true}}) }
                     composable("ai/{type}/{id}?page={page}"){ back->
                         AiChatScreen(
@@ -132,7 +150,8 @@ import java.time.LocalDate
                             contextId=RouteIds.decode(back.arguments?.getString("id")),
                             contextPage=back.arguments?.getString("page")?.toIntOrNull() ?: 0,
                             onBack={nav.popBackStack()},
-                            onOpenSettings={nav.navigate("ai-settings")}
+                            onOpenSettings={nav.navigate("ai-settings")},
+                            onOpenTask={nav.navigate(RouteIds.task(it))}
                         )
                     }
                 }

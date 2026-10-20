@@ -56,7 +56,8 @@ fun AiChatScreen(
     contextId: String? = null,
     contextPage: Int = 0,
     onBack: () -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    onOpenTask: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val sessions by vm.chatSessions.collectAsStateWithLifecycle()
@@ -65,6 +66,7 @@ fun AiChatScreen(
     var historyOpen by rememberSaveable { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf("") }
     var created by rememberSaveable { mutableStateOf(initialSessionId != null) }
+    var historyShown by rememberSaveable { mutableStateOf(false) }
     val session = sessions.find { it.id == sessionId }
     val running = busy.contains(sessionId) || session?.running != null
 
@@ -165,9 +167,9 @@ fun AiChatScreen(
                 }
             }
             items(session?.messages.orEmpty(), key = { it.id }) { message ->
-                ChatBubble(vm, message, running = running && message.id == session?.running?.id, onRetry = {
-                    sessionId?.let { vm.retryChat(it, message.id) { err -> error = err } }
-                })
+                ChatBubble(vm, message, running = running && message.id == session?.running?.id,
+                    onRetry = { sessionId?.let { vm.retryChat(it, message.id) { err -> error = err } } },
+                    onOpenTask = onOpenTask, onOpenHistory = { historyShown = true })
             }
         }
         Box(Modifier.fillMaxWidth()) {
@@ -224,6 +226,9 @@ fun AiChatScreen(
         }
     }
 
+    if (historyShown) {
+        vm.state.value?.let { snap -> OperationHistoryDialog(vm, snap) { historyShown = false } }
+    }
     if (historyOpen) {
         SessionHistoryDialog(
             sessions = sessions,
@@ -240,7 +245,14 @@ fun AiChatScreen(
 }
 
 @Composable
-private fun ChatBubble(vm: StudyViewModel, message: ChatMessage, running: Boolean, onRetry: () -> Unit) {
+private fun ChatBubble(
+    vm: StudyViewModel,
+    message: ChatMessage,
+    running: Boolean,
+    onRetry: () -> Unit,
+    onOpenTask: (String) -> Unit = {},
+    onOpenHistory: () -> Unit = {}
+) {
     val isUser = message.role == ChatMessage.USER
     val context = LocalContext.current
     Row(Modifier.fillMaxWidth(), horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start) {
@@ -252,7 +264,12 @@ private fun ChatBubble(vm: StudyViewModel, message: ChatMessage, running: Boolea
         ) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(if (isUser) "我" else "AI", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (message.text.isNotBlank()) MessageText(message.text, isUser)
+                // 协议块只给执行层看，气泡里不把 JSON 堆给用户。
+                val shown = if (isUser) message.text else stripActionBlocks(message.text)
+                if (shown.isNotBlank()) MessageText(shown, isUser)
+                if (!isUser && message.actionId.isNotBlank()) {
+                    AiActionCard(vm, message.actionId, onOpenTask = onOpenTask, onOpenHistory = onOpenHistory)
+                }
                 message.attachments.forEach { attachment -> MessageAttachment(vm, attachment) }
                 when (message.status) {
                     ChatMessage.RUNNING -> Text("等待回复…", style = MaterialTheme.typography.labelSmall)
@@ -272,11 +289,11 @@ private fun ChatBubble(vm: StudyViewModel, message: ChatMessage, running: Boolea
                         if (!isUser && message.model.isNotBlank()) Text(message.model, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                if (!isUser && message.text.isNotBlank()) {
+                if (!isUser && shown.isNotBlank()) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         TextButton({
                             val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-                            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("AI 回答", message.text))
+                            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("AI 回答", shown))
                         }) { Text("复制回答") }
                     }
                 }
@@ -321,6 +338,11 @@ private fun MessageText(text: String, isUser: Boolean) {
         }
     }
 }
+
+private val actionFence = Regex("```yanxu-action[\\s\\S]*?```")
+
+/** 操作协议块由执行层消费，气泡里去掉；普通代码块仍原样显示。 */
+private fun stripActionBlocks(text: String): String = text.replace(actionFence, "").trimEnd()
 
 /** 只按 ``` 围栏切分，不假装渲染 Markdown；公式保持可复制的纯文本。 */
 private fun splitCodeFences(text: String): List<Pair<Boolean, String>> {
