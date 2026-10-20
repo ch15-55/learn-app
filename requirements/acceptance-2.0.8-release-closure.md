@@ -232,7 +232,18 @@ java.lang.NullPointerException: Parameter specified as non-null is null:
 
 ## 10. Git 与证据
 
-- 分支 `main`，提交见文末；提交前均执行 `python tools/git_backup_check.py`
+- 分支 `main`，按可恢复批次提交，每批提交前执行 `python tools/git_backup_check.py`（`problems=0`）
+
+| 批次 | 提交 | 内容 |
+|---|---|---|
+| 1 | `95883e0` | 源码修复：`AiActions.kt` 旧行可空 DTO、`build.gradle.kts` 的 `testBuildType` 开关与 2.0.8/code51、`VERSIONING.md` |
+| 2 | `2283d6c` | 新增 6 个测试文件（1 个 JVM、5 个设备） |
+| 3 | `2164fb1` | 本文件、`acceptance-matrix-2.0.8.md`、`evidence/2.0.7-release-closure/`、2.0.7 交付文档顶部口径更正 |
+| 4 | `3938572` | `dist/`：重写 manifest 与两份哈希，`sourceCommit` 回填 `95883e0` |
+
+- 推送后 `git rev-parse HEAD` 与 `git ls-remote origin refs/heads/main` 均为 `3938572598805358859b3c5787f38674e532dfdd`
+- `dist/manifest.json` 的 `sourceCommit` 指向 `95883e0`——即产出这份 APK 的源码提交；同轮测试/文档/证据在其后，不参与该二进制
+- 上文四批之后还有一次仅回填本节提交表的 docs 提交，其 SHA 以 `git log` 为准，不在此自指
 - 证据：`requirements/evidence/2.0.7-release-closure/`
   - `release-instrument.log`、`release-ui-instrument.log`、`release-chat-instrument.log`（2.0.7 release）
   - `release-208-keypaths.log`、`release-newsuites.log`（2.0.8 release）
