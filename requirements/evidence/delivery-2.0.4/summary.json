@@ -1,0 +1,57 @@
+{
+  "apkSha256": "3e1b8ef2f57d9e927a4c6b44728c13c6bd36c993870ae38baec8302bb08709bd",
+  "avd": "yanxu-independent203-review",
+  "serial": "emulator-5566",
+  "suites": [
+    {
+      "suite": "Regression204BoundaryTest",
+      "tests": 11,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "Regression204UiTest",
+      "tests": 4,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "Regression204QuizEvidenceTest",
+      "tests": 4,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "Acceptance1717UiTest#C61_toolUseCannotRemainIndependentQuizEvidence",
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "Remediation203DeviceTest",
+      "tests": 9,
+      "failures": 0,
+      "failedMethods": []
+    },
+    {
+      "suite": "Remediation203UiTest",
+      "tests": 2,
+      "failures": 0,
+      "failedMethods": []
+    }
+  ],
+  "paidGenerationCalls": 0,
+  "testApkSha256": "a08042e54213deb2e212ce3fec767f30987248491933436b62a2b0786430dffd",
+  "version": "2.0.4",
+  "versionCode": 47,
+  "unit": {
+    "classes": 63,
+    "tests": 445,
+    "failures": 0,
+    "skipped": 0
+  },
+  "sourceCommit": "7c291c7f5714528c641d0e9785cb9ee982f00149",
+  "previousC61FailureFixed": true,
+  "packageValidation": false,
+  "realAiVerified": false
+}

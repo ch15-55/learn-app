@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "2.0.3",
-  "versionCode": 46,
-  "builtAt": "2026-10-19T23:24:31+08:00",
+  "version": "2.0.4",
+  "versionCode": 47,
+  "builtAt": "2026-10-20T08:18:57+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18837617,
-  "sha256": "95749e21acfbe058c343dc40a224782dc3fed88701a7183b2ba9ed9d220bde11",
+  "bytes": 18837615,
+  "sha256": "3e1b8ef2f57d9e927a4c6b44728c13c6bd36c993870ae38baec8302bb08709bd",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -21,41 +21,34 @@
   "tests": {
     "unit": "63 classes, 445 tests, 0 failed, 0 skipped (JVM)",
     "unitFailed": 0,
-    "newDevice": 21,
-    "newDeviceFailed": 0,
-    "audit202Device": 10,
-    "audit202DeviceFailed": 0,
-    "legacySuitesAndContract": 38,
-    "legacySuitesAndContractFailed": 0,
-    "ui1717": 18,
-    "ui1717Passed": 17,
-    "ui1717Failed": 1,
-    "f09PhoneGuard": 1,
-    "f09PhoneGuardFailed": 0,
-    "rebootStages": 2,
-    "rebootStagesPassed": 2,
-    "note": "All listed device results ran against this same 2.0.3 release on emulator-5564 / yanxu-independent1717-delivery. The one 1717 UI failure is C61 (tool-assisted quiz resume did not open the dialog); it is not claimed as passing. No real DeepSeek generation call was executed."
+    "targetedDevice": 31,
+    "targetedDeviceFailed": 0,
+    "upgradeStages": 0,
+    "rebootStages": 0,
+    "note": "31 targeted tests ran against this exact release on the owned API33 emulator. Includes 11 chat boundaries, 4 UI, 4 quiz-evidence contracts, the full C61 resume/submit flow and 11 existing remediation regressions. No real paid AI calls."
   },
   "lint": {
     "vital": "lintVitalRelease passed inside assembleRelease",
     "lintDebug": "not run this version"
   },
-  "sameCertificateAs160": true,
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "emulator": "Android 13/API33, emulator-5564, yanxu-independent1717-delivery. Installed base.apk SHA-256 equals the built release SHA-256.",
+  "sameCertificateAs160": true,
+  "emulator": "Android 13/API33, emulator-5566, yanxu-independent203-review; installed base.apk hash verified.",
   "offline": false,
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": false,
-  "previousReleaseSha256": "30db7b4d5b505c144a1608c7777c17549636a5680b826ee511762eb42ed8ca32",
+  "previousReleaseSha256": "95749e21acfbe058c343dc40a224782dc3fed88701a7183b2ba9ed9d220bde11",
   "questionAssetsChanged": false,
   "ai": {
     "provider": "DeepSeek official",
     "baseUrl": "https://api.deepseek.com",
     "model": "deepseek-flash",
-    "realModelsRequest": "HTTP 401 with a synthetic key; no generation call",
+    "realModelsRequest": "not run this release",
     "realGenerationVerified": false,
-    "note": "Settings, key storage, multi-turn chat, history/draft/attachments, task/wrong/PDF context, stop/retry and classification confirmation are implemented and tested with substitutes/device UI. A valid user key is still required for real generation/OCR verification."
+    "paidGenerationCalls": 0,
+    "note": "Transport substitutes verify request identity, context removal and credential replacement. Valid-key generation and image/OCR behavior remain unverified."
   },
-  "sourceCommit": "d01eee0fdd17fe651ed34b474f2ecb03bd07c3f0"
+  "sourceCommit": "7c291c7f5714528c641d0e9785cb9ee982f00149",
+  "evidence": "requirements/evidence/delivery-2.0.4/summary.json"
 }
