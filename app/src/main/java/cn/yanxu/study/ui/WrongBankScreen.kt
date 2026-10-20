@@ -473,7 +473,8 @@ private fun NodePickerDialog(
         text = {
             Column(Modifier.fillMaxWidth().heightIn(max = 430.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text("勾选即生效，关闭后按这个范围筛选；不勾选表示不限知识点。", style = MaterialTheme.typography.bodySmall)
-                Field("按标题/书名/科目搜索", query, { query = it })
+                // 搜索框给一个明确标签：读屏能听出用途，自动化也能精确定位。
+                Field("按标题/书名/科目搜索", query, { query = it }, modifier = Modifier.semantics { contentDescription = "知识点搜索框" })
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton({
                         val sel = visible.map { it.id }.toSet()
@@ -488,30 +489,43 @@ private fun NodePickerDialog(
                         style = MaterialTheme.typography.bodySmall
                     )
                 } else {
-                    LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        items(visible, key = { it.id }) { n ->
+                    // W04 设备实测：对话框里嵌 LazyColumn 时行难以稳定命中；
+                    // 改用可滚动的普通列表（节点数有限），每一行都真实可点、可读屏、可自动化定位。
+                    val shown = visible.take(200)
+                    Column(
+                        Modifier.fillMaxWidth().heightIn(max = 260.dp).verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        shown.forEach { n ->
                             val subjectName = s.subjects.firstOrNull { it.id == n.subjectId }?.name ?: ""
                             val on = n.id in selected
-                            // W04 设备实测：整行可点。原来只有复选框能点，点标题没反应。
+                            // 整行可点：原来只有复选框能点，点标题没反应。
                             // 同时给这一行一个明确的无障碍标签，读屏与自动化都能唯一定位到某个知识点。
                             Row(
                                 Modifier.fillMaxWidth()
-                                    .semantics(mergeDescendants = true) { contentDescription = "选择知识点 ${n.title}" }
                                     .toggleable(
                                         value = on, role = Role.Checkbox,
                                         onValueChange = { checked ->
-                                            android.util.Log.i("NodePicker", "toggle $n.id -> $checked")
                                             onChange(if (checked) selected + n.id else selected - n.id)
                                         }
                                     ),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Checkbox(on, null)
+                                // 复选框自己带明确标签：读屏能读出"选中/取消 <知识点>"，
+                                // 自动化也能唯一定位到某个知识点的勾选框。
+                                Checkbox(
+                                    on,
+                                    { checked -> onChange(if (checked) selected + n.id else selected - n.id) },
+                                    modifier = Modifier.semantics { contentDescription = "选择知识点 ${n.title}" }
+                                )
                                 Column(Modifier.weight(1f)) {
                                     Text("${n.title}${if (subjectName.isNotBlank()) "  · $subjectName" else ""}", style = MaterialTheme.typography.bodyMedium)
                                     Text(if (n.resource.isNotBlank()) "来源：${n.resource.take(40)}" else "未挂书册来源", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
+                        }
+                        if (visible.size > shown.size) {
+                            Text("还有 ${visible.size - shown.size} 个知识点，请用上方搜索缩小范围。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }

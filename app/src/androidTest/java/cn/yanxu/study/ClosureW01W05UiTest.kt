@@ -76,17 +76,11 @@ class ClosureW01W05UiTest {
             }
         }
     }
-    /** 收起软键盘：输入后输入法会盖住对话框底部的确认按钮，点不到。
+    /** 收起软键盘：输入后输入法可能盖住对话框底部的按钮。
      *  Field 的 imeAction 是 Done，触发它会 clearFocus，输入法随之收起。 */
     private fun hideKeyboard() {
         runCatching {
             rule.onAllNodes(hasSetTextAction()).onFirst().performImeAction()
-        }
-        rule.waitForIdle()
-        runCatching {
-            val fd = InstrumentationRegistry.getInstrumentation().uiAutomation
-                .executeShellCommand("input keyevent 111")
-            android.os.ParcelFileDescriptor.AutoCloseInputStream(fd).use { it.readBytes() }
         }
         rule.waitForIdle()
     }
@@ -260,28 +254,6 @@ class ClosureW01W05UiTest {
         }
     }
 
-    /** 在节点选择器里把某一项滚进视野（对话框里的 LazyColumn 与底层列表都在语义树里，逐个试）。 */
-    private fun scrollPickerTo(text: String) {
-        rule.waitForIdle()
-        val lists = rule.onAllNodes(hasScrollToIndexAction())
-        val nodes = lists.fetchSemanticsNodes()
-        assertTrue("选择器里没有可滚动列表", nodes.isNotEmpty())
-        for (i in nodes.indices.reversed()) {
-            // 行文本是"标题  · 科目"，必须用子串匹配，否则精确匹配永远命中不了。
-            if (runCatching { lists[i].performScrollToNode(hasText(text, substring = true)) }.isSuccess) {
-                rule.waitForIdle()
-                // performScrollToNode 只是"刚好可见"，行可能贴在底边被按钮压住；
-                // 再把这一行完整滚进视野，否则点不到。
-                runCatching {
-                    rule.onAllNodesWithContentDescription("选择知识点 $text").onFirst().performScrollTo()
-                }
-                rule.waitForIdle()
-                return
-            }
-        }
-        fail("选择器里滚不到「$text」")
-    }
-
     /** 从底部导航进入"复盘 → 错题与复习"，再打开错题本。错题本是 dialog，不是路由。 */
     private fun openWrongBank() {
         waitText("今日")
@@ -393,7 +365,7 @@ class ClosureW01W05UiTest {
             // 这直接验证"不静默截断"：第 41 个之后的节点确实能被找到并选中。
             // 用选择器自带的搜索把 45 个节点里的最后一个筛出来——这同时验证
             // "不静默截断"：第 41 个之后的节点确实能被找到。
-            rule.onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("极限第45节")
+            rule.onAllNodesWithContentDescription("知识点搜索框").onFirst().performTextReplacement("极限第45节")
             rule.waitForIdle()
             // 筛完只剩一行，位于列表顶部，完全可见
             val target = rule.onAllNodesWithContentDescription("选择知识点 极限第45节")
@@ -430,7 +402,7 @@ class ClosureW01W05UiTest {
             rule.onAllNodesWithText("选择知识点（45 项可选）", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
             waitText("选择知识点（45 项可选 · 已选 0）")
-            rule.onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("极限第7节")
+            rule.onAllNodesWithContentDescription("知识点搜索框").onFirst().performTextReplacement("极限第7节")
             rule.waitForIdle()
             rule.onAllNodesWithContentDescription("选择知识点 极限第7节").onFirst().performClick()
             rule.waitForIdle()
