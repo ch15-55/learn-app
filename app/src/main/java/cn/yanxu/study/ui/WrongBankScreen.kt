@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -24,6 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
@@ -202,7 +206,10 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                             statusTab = when (norm.status) { "archived" -> 1; "disputed" -> 2; "all" -> 3; else -> 0 }
                                             filterExpanded = true
                                         },
-                                        label = { Text(saved.name) }
+                                        label = { Text(saved.name) },
+                                        // 复盘页也有同名的一键应用 chip，按文案点会点到背景那一处；
+                                        // 这里按保存记录的 id 给一个稳定标识，定位唯一。
+                                        modifier = Modifier.testTag("wrong-bank-saved-filter-${saved.id}")
                                     )
                                 }
                             }
@@ -482,7 +489,11 @@ private fun NodePickerDialog(
         title = { Text("选择知识点（${nodesWithWrong.size} 项可选 · 已选 ${selected.size}）") },
         text = {
             Column(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
-                Field("按标题/书名/科目搜索", query, { query = it })
+                // 搜索框给明确标签：读屏能听出用途，自动化也能唯一定位到这一处输入框。
+                Field(
+                    "按标题/书名/科目搜索", query, { query = it },
+                    modifier = Modifier.semantics { contentDescription = "知识点搜索框" }
+                )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton({
                         selected = visible.map { it.id }.toSet().let { sel -> if (sel == selected.toSet()) selected else (selected + sel).distinct() }
@@ -501,10 +512,28 @@ private fun NodePickerDialog(
                     } else {
                         items(visible, key = { it.id }) { n ->
                             val subjectName = s.subjects.firstOrNull { it.id == n.subjectId }?.name ?: ""
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Checkbox(n.id in selected, {
-                                    selected = if (n.id in selected) selected - n.id else selected + n.id
-                                })
+                            val on = n.id in selected
+                            // 整行可点。原来只有复选框能点，点标题没反应。
+                            // 选中状态只由这一处管理：复选框传 null 变成纯展示，
+                            // 点击冒泡到行的 toggleable，**不会**父子各切一次。
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .toggleable(
+                                        value = on,
+                                        role = Role.Checkbox,
+                                        onValueChange = { checked ->
+                                            selected = if (checked) selected + n.id else selected - n.id
+                                        }
+                                    )
+                                    .testTag("node-picker-row-${n.id}"),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                // 复选框自己带明确标签：读屏能听出是哪个知识点，自动化也能唯一定位。
+                                Checkbox(
+                                    on, null,
+                                    modifier = Modifier.semantics { contentDescription = "选择知识点 ${n.title}" }
+                                )
                                 Column(Modifier.weight(1f)) {
                                     Text("${n.title}${if (subjectName.isNotBlank()) "  · $subjectName" else ""}", style = MaterialTheme.typography.bodyMedium)
                                     Text(if (n.resource.isNotBlank()) "来源：${n.resource.take(40)}" else "未挂书册来源", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

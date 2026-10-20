@@ -134,8 +134,21 @@ fun parseClock(value: String, allowEndOfDay: Boolean=false): Int {
     }
 }
 
-@Composable fun DetailDisclosure(title: String,modifier: Modifier=Modifier,content: @Composable ColumnScope.()->Unit) {
-    var expanded by rememberSaveable{mutableStateOf(false)}
+/**
+ * 可折叠区。
+ *
+ * initiallyExpanded=true 用于"打开就要看到内容"的场景：
+ * 从卡住对话框直接打开书签面板时，默认折叠的话用户只看到一行标题，
+ * 根本看不到"接着读的位置"字段。
+ */
+@Composable
+fun DetailDisclosure(
+    title: String,
+    modifier: Modifier=Modifier,
+    initiallyExpanded: Boolean=false,
+    content: @Composable ColumnScope.()->Unit
+) {
+    var expanded by rememberSaveable{ mutableStateOf(initiallyExpanded) }
     val angle by animateFloatAsState(if(expanded)180f else 0f,label="disclosure")
     Column(modifier.fillMaxWidth()) {
         TextButton({expanded=!expanded},Modifier.fillMaxWidth(),contentPadding=PaddingValues(horizontal=0.dp,vertical=8.dp)) {

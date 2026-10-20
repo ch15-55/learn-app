@@ -378,7 +378,9 @@ import kotlinx.coroutines.launch
         androidx.compose.material3.AlertDialog(
             onDismissRequest={bookmarkOpen=false},
             title={Text("我的书签 · 接着读的位置")},
-            text={ if(bookmarkNode!=null) BookProgressPanel(vm,s,bookmarkNode) else Text("这个任务还没有可编辑的知识点书签。") },
+            // W01：从卡住对话框直接打开书签时，面板要展开——否则用户只看到一行标题，
+            // "接着读的位置"这些字段根本不在屏幕上。
+            text={ if(bookmarkNode!=null) BookProgressPanel(vm,s,bookmarkNode,initiallyExpanded=true) else Text("这个任务还没有可编辑的知识点书签。") },
             confirmButton={TextButton({bookmarkOpen=false}){Text("关闭")}}
         )
     }
