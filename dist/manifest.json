@@ -1,16 +1,19 @@
 {
   "name": "YanXu",
-  "version": "2.0.12",
-  "versionCode": 55,
-  "builtAt": "2026-10-20T23:21:40+08:00",
+  "version": "2.0.13",
+  "versionCode": 56,
+  "builtAt": "2026-10-21T06:51:07.384206+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 19050616,
-  "sha256": "3c969ded87058f9b05bf7dcba24588713ebfb9b53fd2c55b966b8b4bad67096d",
+  "bytes": 19066990,
+  "sha256": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
   "minSdk": 26,
   "targetSdk": 36,
+  "sourceCommit": "2c09087cceed30aaa32b9c4afafc7acfb4d6226f",
+  "previousReleaseSha256": "3c969ded87058f9b05bf7dcba24588713ebfb9b53fd2c55b966b8b4bad67096d",
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
     "v1": false,
@@ -19,151 +22,46 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "74 classes, 535 tests, 0 failed (JVM)",
+    "unit": 40,
+    "unitClasses": 4,
     "unitFailed": 0,
-    "releaseDevice": 24,
+    "unitSkipped": 0,
+    "releaseDevice": 29,
     "releaseDeviceFailed": 0,
-    "debugDevice": 0,
-    "note": "Device results in this release were produced on the frozen release APK, not on a debug build: ADB install of dist/YanXu.apk plus a release-variant androidTest APK, then `am instrument` per suite, with the installed base.apk SHA-256 checked before and after every batch.",
-    "deviceFailures": "UI 套件 11 例中 0 例失败；重放与 Deep177 套件 11 例中 0 例失败；墙钟与未放入内容套件 2 例中 0 例失败。失败项没有删除、没有跳过、没有放宽断言。",
-    "devicePass": "本轮在正式包上实跑并全部通过：ClosureW01W05UiTest 11 例（UI 10 套件）、WallClockReconciliationTest 2 例（墙钟与未放入内容）、RealTimetableReplayTest + Deep177DeviceTest 11 例（重放与既有回归）；另有 ClosureW05RestartCheck 两阶段各 1/1 例（进程重启，单独记账）。",
-    "correction": "The 96 device results reported for 2.0.7 came from connectedDebugAndroidTest, i.e. a debug APK. They are kept in requirements/evidence/2.0.7-ai-completion/ and are not release evidence.",
-    "notRunThisVersion": "real DeepSeek chain, real third-party app interception, physical device, TalkBack, widget, performance p50/p95, real student completion speed, live timetable-change check",
-    "processRestartPhases": {
-      "save": 1,
-      "saveFailed": 0,
-      "verify": 1,
-      "verifyFailed": 0,
-      "method": "am instrument -e phase save → 外部真正 am force-stop cn.yanxu.study → 重新拉起 → am instrument -e phase verify",
-      "note": "两阶段之间是真正的进程重启；ActivityScenario.recreate() 只证明 Activity 重建，不计入这里。"
-    }
-  },
-  "upgrade": {
-    "from": "2.0.8 (locally rebuilt from 95883e0, 18968715 bytes, sha256 4fd89d5e...)",
-    "note": "The distributed 2.0.8 APK is not on this machine; the upgrade was verified with a locally rebuilt 2.0.8 release signed with the same key, so byte identity with the distributed package is NOT claimed.",
-    "method": "adb install -r over the 2.0.8 package keeping its data (no uninstall, no data deletion), then one real app launch, then Upgrade209VerifyTest.",
-    "result": "app started normally after the upgrade; seeded tasks, assignments, plan versions and quiz bindings all survived; the pre-upgrade five-question binding still returns 5 questions and is NOT stale; the legacy binding has no scopeIdentity field and reads as an empty string; a re-plan after the upgrade did not invalidate old bindings",
-    "defectFixed": "2.0.9 gives quiz bindings a nullable scopeIdentity; without it a re-planned task whose minutes changed lost its legal five-question paper and got stuck as 'needs a new paper'",
-    "previousUpgrade": {
-      "from": "2.0.6 (rebuilt locally from 612fa2f, 18919570 bytes, sha256 36c9d4be...)",
-      "result": "single-row ai-actions migrated to 3 per-record rows + 3 request keys + index, tasks/assignments/attempts/images/card/chat draft/attachment/messages preserved, old done records undoable, second start does not migrate again",
-      "defectFixed": "2.0.7 threw NullPointerException in AiActionRecord.copy (missing previewFingerprint in 2.0.6 rows) and rolled back the whole startup transaction"
-    },
-    "thisVersion": "本轮没有改数据库 schema、备份格式或迁移路径；2.0.11 报告里记过的 2.0.8→2.0.9 升级验证仍以当时的报告为准，本轮没有重跑升级链路，不把它算成本轮的证据。"
+    "releaseDeviceSkipped": 0,
+    "evidence": "requirements/evidence/2.0.13-ai-local-data/summary.json",
+    "note": "Targeted AI data/protocol/entity-route/context JVM tests and release repository device tests only; historical full-app results are not inherited."
   },
   "lint": {
-    "vital": "lintVitalRelease passed inside assembleRelease",
-    "lintDebug": "not run this version"
+    "vital": "passed inside final assembleRelease",
+    "lintDebug": "not run"
   },
-  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-  "sameCertificateAs204": true,
-  "sameCertificateAs205": true,
-  "sameCertificateAs206": true,
-  "sameCertificateAs207": true,
-  "emulator": "Android 13/API33，emulator-5611（AVD yanxu-205-review）：本轮全部设备用例只在这一台上跑；每批之前后都核对 /data/app 的 base.apk SHA-256 与 dist/YanXu.apk 一致。",
-  "offline": false,
-  "oppoPhysicalDeviceTested": false,
-  "android16RuntimeTested": false,
-  "packageValidation": true,
-  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 55 / versionName 2.0.12; apksigner shows v2+v3 with the original certificate aeed2376...; /data/app base.apk sha256 equals dist/YanXu.apk before and after every batch.",
-  "previousReleaseSha256": "898aeae0958237cf8d0024ef3c4ce1b732a5ab3b4bc2f32909720602e2682ea2",
-  "questionAssetsChanged": false,
   "ai": {
-    "provider": "DeepSeek official",
-    "baseUrl": "https://api.deepseek.com",
-    "realModelsRequest": "not run this release",
-    "realGenerationVerified": false,
+    "toolRegistry": 40,
+    "newTools": [
+      "data.query",
+      "data.update",
+      "data.delete"
+    ],
+    "localDataTypes": 15,
     "paidGenerationCalls": 0,
-    "toolRegistry": 36,
-    "note": "Execution, preview/confirm, idempotency, per-operation undo and the legacy-log upgrade are verified on the release package with local data and a controlled transport. Real model-driven calls, image understanding and OCR remain blocked without an authorized key."
+    "realGenerationVerified": false,
+    "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
   },
-  "quizCoverage": {
-    "synthetic14Day": {
-      "tasks": 56,
-      "bound": 19,
-      "missingPaper": 37,
-      "rangeErrors": 0
-    },
-    "foundationFullDay": {
-      "tasks": 360,
-      "bound": 95,
-      "missingPaper": 242,
-      "noScope": 0,
-      "vocabWaiting": 23,
-      "stale": 0,
-      "rangeErrors": 0,
-      "note": "本轮在 2.0.11 正式包上重新扫描得到；数字随最终配置变化，不是常量。",
-      "evidence": "requirements/evidence/2.0.9-real-timetable/lineage-verdicts.json"
-    },
-    "schoolWeekWindows": {
-      "tasks": 360,
-      "bound": 95,
-      "missingPaper": 215,
-      "rangeErrors": 0
-    },
-    "afterDefer": {
-      "tasks": 287,
-      "bound": 37,
-      "missingPaper": 228,
-      "noScope": 0,
-      "stale": 0,
-      "rangeErrors": 0,
-      "status": "同一库、同一时钟、同一配置、同一题库下的 before → 延期 → after 谱系对账",
-      "evidence": "requirements/evidence/2.0.9-real-timetable/lineage-verdicts.json"
-    },
-    "realTimetableReplay": {
-      "config": "historical real configuration: 36 course rules, 21 availability windows, semester 2026-09-07, daily 120 min, program 180 min",
-      "tasks": 366,
-      "days": 151,
-      "courseCollisions": 0,
-      "windowOverflow": 0,
-      "taskOverlaps": 0,
-      "tightGaps": 0,
-      "overBudgetDays": 0,
-      "tightButFeasibleDays": 14,
-      "noScope": 0,
-      "stale": 0,
-      "pressureScenarioDaysShort": 18,
-      "evidence": "requirements/evidence/2.0.9-real-timetable/real-days.tsv"
-    },
-    "missingPaperUnits": {
-      "missingTaskCount": 242,
-      "sumAffectedTasks": 242,
-      "distinctLegalUnits": 219,
-      "independentPaperLowerBound": 219,
-      "equality": "缺稿任务数 = Σ 每个合法唯一单元覆盖的缺稿任务数；独立卷下界 = 合法唯一单元数",
-      "noScope": 0,
-      "noScopeRootCause": "二轮巩固的范围已建立：内容单元 <节点>#<小节>#keep；周次只作调度身份",
-      "afterDeferMissingTasks": 228,
-      "afterDeferDistinctUnits": 183,
-      "snapshotNote": "242 与 228 来自两个不同快照（延期前/延期后），各自与自己的单元数守恒；映射表按快照分别生成。",
-      "evidence": "requirements/evidence/2.0.12-wallclock-and-mapping/coverage-audit.json",
-      "mapping": "requirements/evidence/2.0.9-real-timetable/coverage-mapping.tsv",
-      "afterDeferMapping": "requirements/evidence/2.0.12-wallclock-and-mapping/coverage-mapping-after-defer.tsv"
-    },
-    "evidence": "requirements/evidence/2.0.7-release-closure/"
+  "upgrade": {
+    "note": "Final candidate installed with -r over preliminary 2.0.13, no uninstall or pm clear; 2.0.12 was installed and launched before the preliminary candidate. No full seeded historical upgrade acceptance claimed."
   },
-  "sourceCommit": "837b3730136fd26b9676e487f3dfe83c0bbf185a",
-  "sourceCommitNote": "正式包由该提交的工作树产物打包（App 源码含本轮 UI 三项链路的两个产品缺陷修复、二轮单元内部去向修复，以及同期并入 main 的 LiveSchedule 调度特性）；同轮的测试、分析器、文档与证据在后续提交里，不含进这一份二进制。",
-  "evidence": "requirements/evidence/2.0.9-real-timetable/",
-  "integration": {
-    "uiBranch": "codex/app-closure-2.0.8-s0107 (18f307a, 49aca62, e0c4af4, b3acd3e) -> merged as c447daf",
-    "deep177Branch": "codex/fix-r03-deep177 (bd94367, 22736c5) -> merged as 5c0dd19",
-    "note": "Both branches were reviewed before merging; three real wiring defects and two merge-introduced issues were fixed on main afterwards."
-  },
-  "englishScope": {
-    "writeEndpoint": "saveVocabularyScope / saveReadingScope / clearEnglishScope",
-    "validation": "scopeKnown 改为结构化校验：空 JSON、任意文本、只有书名、残缺目录、未经确认的草稿都不算覆盖",
-    "userInputStillMissing": true,
-    "note": "写入端通了，但仓库内仍没有完整词表与真题篇目清单；用户的英语范围仍待提供。"
-  },
-  "draftInvalidation": {
-    "bindTaskQuiz": "线上不可达（app/src/main 内零调用点），本轮不改，只记录依据与失效条件",
-    "fixed": "作废草稿时清空勾选并记下原因，界面明确告诉用户；作废草稿不再算「已有工作」"
-  },
-  "unplacedContent": {
-    "rule": "PLAN06：放不下的内容只内部保留，不在当前计划、提醒、欠账或缺口清单展示，也不误记完成",
-    "defectFixed": "近程排程把放不下的复习写进 plan-note，今日页以「今天放不下的复习」展示；2.0.12 拆成内部记录 plan-unplaced，可展示说明里不再有放不下清单",
-    "uiEvidence": "今日页不再出现「今天放不下的复习」或「待安排：」条目；同一天多次重排不累加重复条目"
-  }
+  "packageValidation": false,
+  "packageValidationNote": "Legacy package_validation.py full-suite gates not rerun; aapt, apksigner, zipalign and installed base.apk identity independently verified.",
+  "installedBaseApkSha256Matches": true,
+  "questionAssetsChanged": false,
+  "notRunThisVersion": [
+    "real DeepSeek model end-to-end",
+    "full application regression",
+    "seeded historical upgrade chain",
+    "physical device",
+    "TalkBack",
+    "performance p50/p95"
+  ],
+  "report": "requirements/delivery-2.0.13-ai-local-data.md"
 }

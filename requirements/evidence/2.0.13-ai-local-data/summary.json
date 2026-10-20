@@ -1,0 +1,73 @@
+{
+  "versionName": "2.0.13",
+  "versionCode": 56,
+  "buildType": "release",
+  "sourceCommit": "2c09087cceed30aaa32b9c4afafc7acfb4d6226f",
+  "apkBytes": 19066990,
+  "apkSha256": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+  "emulator": "yanxu-live-reflow",
+  "device": "emulator-5678",
+  "api": "33",
+  "unit": [
+    {
+      "class": "cn.yanxu.study.data.AiLocalDataTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "cn.yanxu.study.data.AiProtocolTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "cn.yanxu.study.ui.AiActionCardEntityTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "cn.yanxu.study.data.AiChatContextTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "unitTotal": 40,
+  "deviceSuites": [
+    {
+      "class": "AiLocalDataDeviceTest",
+      "tests": 13,
+      "failures": 0,
+      "skipped": 0,
+      "baseApkHashBeforeAndAfter": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46"
+    },
+    {
+      "class": "AiActionDeviceTest",
+      "tests": 8,
+      "failures": 0,
+      "skipped": 0,
+      "baseApkHashBeforeAndAfter": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46"
+    },
+    {
+      "class": "AiActionNewToolsTest",
+      "tests": 8,
+      "failures": 0,
+      "skipped": 0,
+      "baseApkHashBeforeAndAfter": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46"
+    }
+  ],
+  "deviceTotal": 29,
+  "installedHashMatches": true,
+  "paidGenerationCalls": 0,
+  "realModelEndToEndVerified": false,
+  "lintVitalRelease": "passed during final assembleRelease",
+  "packageValidationPy": "not run; legacy full-device gates not repeated",
+  "upgradeNote": "Final candidate installed with -r over preliminary 2.0.13, no uninstall or pm clear; 2.0.12 was installed and launched before the preliminary candidate. No full seeded historical upgrade acceptance claimed."
+}
