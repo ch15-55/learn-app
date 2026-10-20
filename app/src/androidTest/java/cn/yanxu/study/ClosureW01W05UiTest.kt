@@ -183,15 +183,30 @@ class ClosureW01W05UiTest {
             r.putRecord("concept-card:c1", ConceptCard("c1", "Cache 映射", "第一条解释", "", "", "n1", 1L, 1L))
             r.putRecord("concept-card:c2", ConceptCard("c2", "Cache 映射", "第二条解释", "", "", "n2", 2L, 2L))
         }
-        ActivityScenario.launch(MainActivity::class.java).use {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitText("今日")
-            // 进入学习工具盒的概念卡标签
-            scroll("学习工具")
-            runCatching { tap("学习工具") }
+            // 真实入口：底部「我的」→「学习工具」进入工具盒，再切到概念卡页签。
+            // 底部导航只有 今日/计划/复盘/我的，没有「学习工具」这一项。
+            tap("我的")
+            waitText("学习工具与个人档案")
+            tap("学习工具")
+            // 工具盒默认停在「工具」页签，概念卡在第 2 个页签。
+            rule.onAllNodesWithText("概念卡", useUnmergedTree = true).onFirst().performClick()
+            rule.waitForIdle()
             waitText("自己的解释、例子和易混点")
             assertTrue(
                 "概念卡列表里应出现两条同名卡片",
                 rule.onAllNodesWithText("Cache 映射", useUnmergedTree = true).fetchSemanticsNodes().size >= 2
+            )
+            // 定位到**第二条**（id=c2），打开的必须是第二条，不能是列表第一项。
+            scenario.onActivity { activity ->
+                val vm = androidx.lifecycle.ViewModelProvider(activity)[StudyViewModel::class.java]
+                vm.setFocus("note", "c2")
+            }
+            waitText("第二条解释")
+            assertTrue(
+                "必须打开被定位的第二条概念卡",
+                rule.onAllNodesWithText("第二条解释", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             )
             capture("w02-two-same-title-cards", snapshot().conceptCards().map { it.id to it.explanation })
         }
@@ -263,7 +278,21 @@ class ClosureW01W05UiTest {
      * 不能声称已经打开文件选择器。同时准备动作不能改数据。
      */
     @Test fun W03_backupHandoffDoesNotClaimItAlreadyExported() {
-        ActivityScenario.launch(MainActivity::class.java).use {
+        // 本地替身传输：不需要真实 Key，也不发付费请求，只回一条 backup.prepare 的预览操作。
+        val transport = object : AiTransport {
+            override suspend fun post(url: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): AiHttpResponse {
+                val content = "准备导出备份。\n" +
+                    "```yanxu-action\n{\"tool\":\"backup.prepare\",\"requestId\":\"w03-b1\",\"args\":{}}\n```"
+                val escaped = content.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")
+                return AiHttpResponse(200, """{"choices":[{"message":{"content":"$escaped"},"finish_reason":"stop"}],"model":"synthetic","usage":{"prompt_tokens":1,"completion_tokens":1}}""")
+            }
+        }
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                val vm = androidx.lifecycle.ViewModelProvider(activity)[StudyViewModel::class.java]
+                val delegate = StudyViewModel::class.java.getDeclaredField("aiService\$delegate").apply { isAccessible = true }
+                delegate.set(vm, lazy { DeepSeekService(transport, { "w03-test-key" }) })
+            }
             waitText("今日")
             scroll("收口验证任务")
             rule.onAllNodesWithText("收口验证任务", useUnmergedTree = true).onFirst().performClick()

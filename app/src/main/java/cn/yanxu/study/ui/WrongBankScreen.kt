@@ -52,6 +52,13 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     var ruleOpen by rememberSaveable { mutableStateOf(false) }
     // W02：聊天助手结果携带的错题 ID 直接打开详情，不退回到第一项。
     var detailId by rememberSaveable { mutableStateOf<String?>(pendingDetailId) }
+    // 焦点在这里消费：对话框真的打开了才消费，避免在组合期被提前清掉。
+    LaunchedEffect(pendingDetailId) {
+        val id = pendingDetailId
+        if (id.isNullOrBlank()) return@LaunchedEffect
+        detailId = id
+        vm.consumeFocus()
+    }
     var reviewOpen by rememberSaveable { mutableStateOf(false) }
     var reviewIds by remember { mutableStateOf<List<String>>(emptyList()) }
     var statusTab by rememberSaveable { mutableIntStateOf(0) }
@@ -236,9 +243,6 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
         reviewOpen = true
     }, currentFilter = filter)
     if (printOpen) PrintSheetDialog(vm, s, pool.map { it.wrong.id }, onClose = { printOpen = false })
-    if (queueOpen) CaptureQueueDialog(vm, s, onClose = { queueOpen = false }) { ids ->
-        queueOpen = false
-    }
     // W04：节点选择器替代静默 take(40)。
     if (nodePickerOpen) NodePickerDialog(s, nodeFilter, onConfirm = { nodeFilter = it }, onClose = { nodePickerOpen = false })
     // W05：保存当前筛选。
@@ -266,6 +270,8 @@ private fun ExamBasketDialog(
 ) {
     var nodeSel by remember { mutableStateOf(currentFilter?.nodeIds?.toList().orEmpty()) }
     var errorSel by remember { mutableStateOf(currentFilter?.errorTypes?.toList().orEmpty()) }
+    // W04：篮子里也用同一个可搜索的知识点选择器，不再静默截断。
+    var nodePickerOpen by remember { mutableStateOf(false) }
     var minutes by rememberSaveable { mutableIntStateOf(15) }
     var includeArchived by rememberSaveable { mutableStateOf(false) }
     var selected by remember { mutableStateOf(setOf<String>()) }
@@ -297,10 +303,24 @@ private fun ExamBasketDialog(
                     }
                 }
                 Text("章节", style = MaterialTheme.typography.labelLarge)
+                // W04：不再静默截断。常用节点做快捷 chip，其余用同一个可搜索的知识点选择器挑。
+                val nodesWithWrong = remember(s.nodes, s.wrong) {
+                    s.nodes.filter { n -> s.wrong.any { it.nodeId == n.id } }.sortedBy { it.order }
+                }
+                val preview = nodesWithWrong.take(20)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    s.nodes.filter { n -> s.wrong.any { it.nodeId == n.id } }.take(20).forEach { n ->
+                    preview.forEach { n ->
                         FilterChip(n.id in nodeSel, { nodeSel = nodeSel.toggle(n.id) }, label = { Text(n.title.take(8)) })
                     }
+                }
+                if (nodesWithWrong.isEmpty()) {
+                    Text("还没有错题挂到具体知识点；不选表示不限知识点。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    Text(
+                        "共 ${nodesWithWrong.size} 个知识点可选，上面只列了前 ${preview.size} 个；其余用下面的选择器挑。",
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedButton({ nodePickerOpen = true }) { Text("选择知识点（${nodesWithWrong.size} 项可选）") }
                 }
                 Text("错因", style = MaterialTheme.typography.labelLarge)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -362,6 +382,10 @@ private fun ExamBasketDialog(
             }
         }
     )
+    // W04：知识点选择器与错题本主面板共用同一个，可搜索、可滚动，不截断。
+    if (nodePickerOpen) {
+        NodePickerDialog(s, nodeSel, onConfirm = { picked -> nodeSel = picked; nodePickerOpen = false }, onClose = { nodePickerOpen = false })
+    }
 }
 
 /**

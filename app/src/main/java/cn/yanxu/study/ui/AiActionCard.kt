@@ -100,6 +100,26 @@ fun AiActionCard(
                             onOpenReminder = onOpenReminder,
                             onOpenBackup = onOpenBackup
                         )
+                        // W02：批量操作要能逐项查看，不能只给第一个目标的入口。
+                        if (record.entityIds.size > 1) {
+                            var expanded by remember { mutableStateOf(false) }
+                            TextButton({ expanded = !expanded }) {
+                                Text(if (expanded) "收起 ${record.entityIds.size} 个目标" else "查看全部 ${record.entityIds.size} 个目标")
+                            }
+                            if (expanded) {
+                                record.entityIds.forEach { id ->
+                                    TextButton({
+                                        when (entityType) {
+                                            CardEntityType.Task -> onOpenTask(id)
+                                            CardEntityType.Note -> onOpenNote(id)
+                                            CardEntityType.Wrong -> onOpenWrong(id)
+                                            CardEntityType.Bookmark -> onOpenBookmark(id)
+                                            else -> Unit
+                                        }
+                                    }) { Text("打开：$id") }
+                                }
+                            }
+                        }
                         TextButton(onOpenHistory) { Text("操作记录") }
                     }
                     else -> Unit

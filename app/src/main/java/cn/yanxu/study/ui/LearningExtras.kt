@@ -351,13 +351,16 @@ fun StuckDialog(
                             if (onOpenBookmark != null) {
                                 OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("查看本地资料与书签") }
                             }
-                        } else if (book.isNotBlank() || section.isNotBlank()) {
-                            Text("纸书任务：请按下方提示翻到《${book.ifBlank { "对应书名" }}》${section.ifBlank { "对应章节" }}。", style = MaterialTheme.typography.bodySmall)
+                        } else {
+                            // 书签与"下次读到哪里"对每个知识点都在任务页上，不该因为没记书名就消失。
+                            if (book.isNotBlank() || section.isNotBlank()) {
+                                Text("纸书任务：请按下方提示翻到《${book.ifBlank { "对应书名" }}》${section.ifBlank { "对应章节" }}。", style = MaterialTheme.typography.bodySmall)
+                            } else {
+                                Text("这条任务还没有记录书名/章节，纸书位置需要你自己翻到对应小节；书签里记着的地方仍然可以直接打开。", style = MaterialTheme.typography.bodySmall)
+                            }
                             if (onOpenBookmark != null) {
                                 OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("打开书签与下次位置") }
                             }
-                        } else {
-                            Text("这条任务没有记录书名/章节。请在任务页材料区补全，或继续用提示完成这一步。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         }
                         if (onOpenFormula != null) {
                             OutlinedButton({ close(); onOpenFormula() }, Modifier.fillMaxWidth()) { Text("打开公式速查（辅助）") }

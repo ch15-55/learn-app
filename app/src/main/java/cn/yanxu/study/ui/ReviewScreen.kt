@@ -149,10 +149,9 @@ import java.util.UUID
 
 @Composable fun WrongAndReview(vm: StudyViewModel,s: StudySnapshot,open: (String)->Unit,onOpenHub:(Int)->Unit={},onAskAi:(String)->Unit={},onOpenAiSettings:()->Unit={}) {
     val pendingFocus by vm.pendingFocus.collectAsState()
-    val pendingWrongId: String? = remember(pendingFocus) {
-        val pf = pendingFocus
-        if (pf?.kind == "wrong") pf.id else null
-    }
+    // 只读取焦点，不在这里消费：错题本是按钮打开的对话框，
+    // 组合期就消费掉会让「打开错题本」时拿不到目标记录。
+    val pendingWrongId: String? = pendingFocus?.takeIf { it.kind == "wrong" }?.id
     var redo by remember{mutableStateOf<WrongQuestion?>(null)}
     var wrongFilter by rememberSaveable{mutableIntStateOf(2)}
     var wrongSubject by rememberSaveable{mutableStateOf("all")}
@@ -267,7 +266,7 @@ import java.util.UUID
         if(s.reviews.isEmpty() && s.wrong.isEmpty())item{Text("完成学习任务后，这里会出现复习安排。")}
     }
     if(comparePicker)WrongComparePicker(s,{comparePicker=false}){ids->compareIds=ids;compareShow=true;comparePicker=false}
-    if(bankOpen)WrongBankScreen(vm,s,open,{bankOpen=false},onOpenAiSettings=onOpenAiSettings,onAskAi=onAskAi,pendingDetailId=pendingWrongId?.takeIf{ id -> vm.consumeFocus()?.kind == "wrong" })
+    if(bankOpen)WrongBankScreen(vm,s,open,{bankOpen=false},onOpenAiSettings=onOpenAiSettings,onAskAi=onAskAi,pendingDetailId=pendingWrongId)
     if(vocabOpen)VocabBookDialog(vm,s){vocabOpen=false}
     if(paperReviewIds.isNotEmpty())ReviewRoundDialog(vm,s,paperReviewIds){paperReviewIds=emptyList()}
     if(compareShow && compareIds.size in 2..3)WrongCompareDialog(s,compareIds,{compareShow=false},open)
