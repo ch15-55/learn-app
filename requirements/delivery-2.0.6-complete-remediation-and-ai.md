@@ -158,4 +158,5 @@
   - `f309a0c` 回填 `sourceCommit`
 - 推送：`git push origin main` 成功，`c218e1f..f309a0c`；`git rev-parse HEAD` 与 `git ls-remote origin refs/heads/main` 均为 `f309a0ce9c069e37b924ca188af5a25659a57643`。
 - 未纳入：他人的题稿 dump、`_qc-dump/`、`tools/verify_205_release.py`、`tools/verify_h6_cpp_outputs.py` 等未跟踪文件按要求保持原样，没有暂存或清理。
+- 本文补全 APK 身份与 Git 结果后再次推送；最终以远端 `main` 最新提交与 `git log --oneline -1` 为准（本地与远端逐一核对）。
 - 说明：Git 快照不等于已验收发行，也不替代用户手机数据备份；本轮设备用例会清空测试库，只在归属明确的模拟器上运行。
