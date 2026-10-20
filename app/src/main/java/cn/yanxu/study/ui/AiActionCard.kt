@@ -14,7 +14,7 @@ import cn.yanxu.study.data.*
  * 那时按 entityIds 是否命中已知领域做兜底。绝不把笔记/概念卡、错题、书签、课表
  * 之类的非任务实体导航到"打开任务"。
  */
-private enum class CardEntityType { Task, Note, Wrong, Bookmark, Timetable, Reminder, Backup, Other }
+internal enum class CardEntityType { Task, Note, Wrong, Bookmark, Timetable, Reminder, Backup, Other }
 
 /**
  * F10 结果卡：先说结果，再给可展开的差异和撤回。
@@ -146,7 +146,7 @@ private fun EntityDirectButton(
  * 识别 record 改动的真实实体类型。任务笔记修改的是任务本身（tasknotes.*），
  * 因此归到 Task 类别；notes.* 才是概念卡。两者绝对不能混淆。
  */
-private fun detectEntityType(record: AiActionRecord, snapshot: StudySnapshot?): CardEntityType {
+internal fun detectEntityType(record: AiActionRecord, snapshot: StudySnapshot?): CardEntityType {
     val tool = record.tool
     if (tool.isNotBlank()) {
         return when {
@@ -170,7 +170,7 @@ private fun detectEntityType(record: AiActionRecord, snapshot: StudySnapshot?): 
     return fallbackByEntityIds(record.entityIds, snapshot)
 }
 
-private fun fallbackByEntityIds(ids: List<String>, snapshot: StudySnapshot?): CardEntityType {
+internal fun fallbackByEntityIds(ids: List<String>, snapshot: StudySnapshot?): CardEntityType {
     val snap = snapshot ?: return CardEntityType.Other
     val id = ids.firstOrNull() ?: return CardEntityType.Other
     if (snap.tasks.any { it.id == id }) return CardEntityType.Task
