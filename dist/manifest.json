@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "2.0.9",
-  "versionCode": 52,
-  "builtAt": "2026-10-20T17:12:00+08:00",
+  "version": "2.0.10",
+  "versionCode": 53,
+  "builtAt": "2026-10-20T18:30:00+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18968696,
-  "sha256": "898aeae0958237cf8d0024ef3c4ce1b732a5ab3b4bc2f32909720602e2682ea2",
+  "bytes": 19017853,
+  "sha256": "436b8c46c62c1664afacf5778b9e8196fc4690673305b40d71fad1fff7b74173",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,20 +19,21 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "68 classes, 483 tests, 0 failed, 0 skipped (JVM, includes new QuizScopeStabilityTest 9 cases)",
+    "unit": "71 classes, 508 tests, 0 failed, 0 skipped (JVM)",
     "unitFailed": 0,
-    "releaseDevice": 84,
-    "releaseDeviceFailed": 3,
+    "releaseDevice": 29,
+    "releaseDeviceFailed": 5,
     "debugDevice": 0,
-    "note": "Device results in this release were produced on the frozen release APK, not on a debug build: ADB install of dist/YanXu.apk plus a release-variant androidTest APK, then `am instrument` per suite, with the installed base.apk SHA-256 checked before and after every batch. 81 tests over 19 suites on yanxu-205-review (this round) plus the 3 RealTimetableReplayTest cases; 38 of the 2.0.8 release cases were re-run unchanged.",
-    "deviceFailures": "3 failures, all in Deep177DeviceTest (incompleteSafetyKeepsWrongTextAndClearsMissingEvidence, oneTaskKeepsTheSameFiveQuestionsAcrossARetake, shuffledOptionsKeepTheSelectedWords). The same 3 fail on a locally rebuilt 2.0.8 release package from source commit 95883e0, so they pre-date this change and are not a regression; they were not fixed in this round.",
+    "note": "Device results in this release were produced on the frozen release APK, not on a debug build: ADB install of dist/YanXu.apk plus a release-variant androidTest APK, then `am instrument` per suite, with the installed base.apk SHA-256 checked before and after every batch.",
+    "deviceFailures": "29 例（8 个套件）中 5 例失败，全部在 ClosureW01W05UiTest：W04_nodePickerCanSelectTheLastNodeBeyondForty、W05_savedMultiDimensionFilterSurvivesRecreate、W01_vocabEntryOnlyShownForEnglishAndOpensTheVocabBook、W02_sameTitleDifferentIdOpensTheSecondRecord、W02_navigationOpensTheTargetWrongNotTheFirstOne。这 5 例来自合流进来的分支，其设备用例此前从未跑过；本轮没有删除、跳过或放宽断言，相关条目只记「部分」。",
+    "devicePass": "RealTimetableReplayTest 3、Deep177DeviceTest 8、TaskQuizDeviceTest、DefaultPlanQuizBindingTest、ScheduleDeviceTest、BackupEdgeCasesTest、Upgrade209VerifyTest 1 全部通过。",
     "correction": "The 96 device results reported for 2.0.7 came from connectedDebugAndroidTest, i.e. a debug APK. They are kept in requirements/evidence/2.0.7-ai-completion/ and are not release evidence.",
     "notRunThisVersion": "real DeepSeek chain, real third-party app interception, physical device, TalkBack, widget, performance p50/p95, real student completion speed, live timetable-change check"
   },
   "upgrade": {
     "from": "2.0.8 (locally rebuilt from 95883e0, 18968715 bytes, sha256 4fd89d5e...)",
     "note": "The distributed 2.0.8 APK is not on this machine; the upgrade was verified with a locally rebuilt 2.0.8 release signed with the same key, so byte identity with the distributed package is NOT claimed.",
-    "method": "adb install -r over the 2.0.8 package with its data (no uninstall, no data wipe), then one real app launch, then Upgrade209VerifyTest.",
+    "method": "adb install -r over the 2.0.8 package keeping its data (no uninstall, no data deletion), then one real app launch, then Upgrade209VerifyTest.",
     "result": "app started normally after the upgrade; seeded tasks, assignments, plan versions and quiz bindings all survived; the pre-upgrade five-question binding still returns 5 questions and is NOT stale; the legacy binding has no scopeIdentity field and reads as an empty string; a re-plan after the upgrade did not invalidate old bindings",
     "defectFixed": "2.0.9 gives quiz bindings a nullable scopeIdentity; without it a re-planned task whose minutes changed lost its legal five-question paper and got stuck as 'needs a new paper'",
     "previousUpgrade": {
@@ -55,8 +56,8 @@
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": true,
-  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 52 / versionName 2.0.9; apksigner shows v2+v3 with the original certificate; /data/app base.apk sha256 equals dist/YanXu.apk.",
-  "previousReleaseSha256": "e162a04c23e62e18b2316cbd6908ff89e8a26910616047dc64805184163ca0b4",
+  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 53 / versionName 2.0.10; apksigner shows v2+v3 with the original certificate aeed2376...; /data/app base.apk sha256 equals dist/YanXu.apk before and after every batch.",
+  "previousReleaseSha256": "898aeae0958237cf8d0024ef3c4ce1b732a5ab3b4bc2f32909720602e2682ea2",
   "questionAssetsChanged": false,
   "ai": {
     "provider": "DeepSeek official",
@@ -68,15 +69,69 @@
     "note": "Execution, preview/confirm, idempotency, per-operation undo and the legacy-log upgrade are verified on the release package with local data and a controlled transport. Real model-driven calls, image understanding and OCR remain blocked without an authorized key."
   },
   "quizCoverage": {
-    "synthetic14Day": {"tasks": 56, "bound": 19, "missingPaper": 37, "rangeErrors": 0},
-    "foundationFullDay": {"tasks": 360, "bound": 95, "missingPaper": 215, "noScope": 27, "vocabWaiting": 23, "rangeErrors": 0, "end": "2027-03-31", "foundationEnd": "2027-02-20", "complete": false},
-    "schoolWeekWindows": {"tasks": 360, "bound": 95, "missingPaper": 215, "rangeErrors": 0},
-    "afterDefer": {"tasks": 287, "bound": 37, "missingPaper": 177, "stale": 0, "noScope": 51, "rangeErrors": 0, "status": "diagnosed in the same database, same clock, same configuration and same question bank; bound 31->37 and stale 6->0 after the 2.0.9 scope-identity fix", "evidence": "requirements/evidence/2.0.9-real-timetable/lineage-verdicts.json"},
-    "realTimetableReplay": {"config": "historical real configuration: 36 course rules, 21 availability windows, semester 2026-09-07, daily 120 min, program 180 min", "tasks": 366, "days": 151, "courseCollisions": 0, "windowOverflow": 0, "taskOverlaps": 0, "tightGaps": 0, "overBudgetDays": 0, "tightButFeasibleDays": 14, "evidence": "requirements/evidence/2.0.9-real-timetable/real-days.tsv"},
-    "missingPaperUnits": {"missingTaskCount": 215, "distinctLegalUnits": 215, "noScope": 27, "noScopeRootCause": "二轮巩固 units 学习线#keep#年-周 cannot be parsed into a section and node", "evidence": "requirements/evidence/2.0.9-real-timetable/coverage-mapping.tsv"},
+    "synthetic14Day": {
+      "tasks": 56,
+      "bound": 19,
+      "missingPaper": 37,
+      "rangeErrors": 0
+    },
+    "foundationFullDay": {
+      "tasks": 360,
+      "bound": 95,
+      "missingPaper": 242,
+      "noScope": 0,
+      "vocabWaiting": 23,
+      "rangeErrors": 0,
+      "end": "2027-03-31",
+      "foundationEnd": "2027-02-20",
+      "complete": false,
+      "note": "noScope 27->0 after the 2.0.10 round-two scope fix; the 27 round-two consolidation tasks now have a concrete scope and count as missing papers"
+    },
+    "schoolWeekWindows": {
+      "tasks": 360,
+      "bound": 95,
+      "missingPaper": 215,
+      "rangeErrors": 0
+    },
+    "afterDefer": {
+      "tasks": 287,
+      "bound": 37,
+      "missingPaper": 228,
+      "stale": 0,
+      "noScope": 0,
+      "rangeErrors": 0,
+      "status": "diagnosed in the same database, same clock, same configuration and same question bank; the 2.0.10 round-two scope fix moved noScope 51->0 and stale 6->0",
+      "evidence": "requirements/evidence/2.0.9-real-timetable/lineage-verdicts.json"
+    },
+    "realTimetableReplay": {
+      "config": "historical real configuration: 36 course rules, 21 availability windows, semester 2026-09-07, daily 120 min, program 180 min",
+      "tasks": 366,
+      "days": 151,
+      "courseCollisions": 0,
+      "windowOverflow": 0,
+      "taskOverlaps": 0,
+      "tightGaps": 0,
+      "overBudgetDays": 0,
+      "tightButFeasibleDays": 14,
+      "noScope": 0,
+      "stale": 0,
+      "pressureScenarioDaysShort": 18,
+      "evidence": "requirements/evidence/2.0.9-real-timetable/real-days.tsv"
+    },
+    "missingPaperUnits": {
+      "missingTaskCount": 242,
+      "noScope": 0,
+      "noScopeRootCause": "二轮巩固的范围已建立：内容单元 <节点>#<小节>#keep；周次只作调度身份",
+      "evidence": "requirements/evidence/2.0.9-real-timetable/coverage-mapping.tsv"
+    },
     "evidence": "requirements/evidence/2.0.7-release-closure/"
   },
-  "sourceCommit": "85c7696d171e4e002f234613b7022bfc9fcde734",
-  "sourceCommitNote": "APK 由该提交的工作树产物打包；同轮新增的测试、文档、证据在后续提交里，不含进这一份二进制。",
-  "evidence": "requirements/evidence/2.0.9-real-timetable/"
+  "sourceCommit": "1d21f7002cc4ab1ffeb657d11d21233b69ce77c4",
+  "sourceCommitNote": "APK 由该提交的工作树产物打包（该提交含二轮巩固范围修复与 W01-W05 接线修复）；同轮的测试、分析器、文档与证据在后续提交里，不含进这一份二进制。",
+  "evidence": "requirements/evidence/2.0.9-real-timetable/",
+  "integration": {
+    "uiBranch": "codex/app-closure-2.0.8-s0107 (18f307a, 49aca62, e0c4af4, b3acd3e) -> merged as c447daf",
+    "deep177Branch": "codex/fix-r03-deep177 (bd94367, 22736c5) -> merged as 5c0dd19",
+    "note": "Both branches were reviewed before merging; three real wiring defects and two merge-introduced issues were fixed on main afterwards."
+  }
 }

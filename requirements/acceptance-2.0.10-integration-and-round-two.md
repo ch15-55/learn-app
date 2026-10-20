@@ -264,3 +264,49 @@ FoundationHorizon.scopeKnown(source, "vocabulary-scope" / "reading-passages")
 | 5 | `9e98615` | 版本 2.0.10/code53；分析器逐日压力对账；重放用例改关系式断言 |
 
 最终包身份与推送结果见 `dist/manifest.json` 与本文件末尾的「交付记录」。
+
+---
+
+## 8. 交付记录
+
+### 8.1 最终包身份
+
+| 项 | 值 |
+|---|---|
+| 源码版本 | **2.0.10 / versionCode 53** |
+| APK 字节 | 19,017,853 |
+| APK SHA-256 | `436b8c46c62c1664afacf5778b9e8196fc4690673305b40d71fad1fff7b74173` |
+| 包名 | `cn.yanxu.study`（未改） |
+| 证书 | `aeed2376…6f3c61ec9`（**未换签名**） |
+| 设备 | Android 13 / API33，AVD `yanxu-205-review`（自有），安装后 base.apk SHA-256 每批前后核对一致 |
+| `dist/manifest.json` 的 `sourceCommit` | `1d21f70`（产出该包的源码提交；同轮的测试、分析器、文档在后续提交里，不含进这一份二进制） |
+
+### 8.2 实际跑过的检查
+
+| 检查 | 结果 |
+|---|---|
+| JVM 单测 | **71 类 508 例，0 失败**（2.0.9 为 71 类 508 例含本轮新增 `KeepScopeParsingTest` 7 例） |
+| 设备（正式 release 包，8 个套件） | **29 例，24 通过、5 失败**；失败的 5 例全部是 `ClosureW01W05UiTest`（见 1.6），**未删未跳过** |
+| 真实课表重放 | `RealTimetableReplayTest` 3 例通过：真实配置重放、窗口收窄两轮、延期谱系 |
+| 覆盖升级 | 2.0.8（重建包）写入 → `adb install -r` 覆盖升级到 2.0.10（不卸载、不清数据）→ 真实启动一次 → 核对通过 |
+| 题稿与题库 | **未改** `drafts/**`、`task_quizzes.json`、`horizon_task_quizzes.json`；未并题、未凑数 |
+
+### 8.3 提交与推送
+
+| 批次 | 提交 | 内容 |
+|---|---|---|
+| 1 | `c447daf` | merge：接收 `codex/app-closure-2.0.8-s0107` 的 W01–W05 接线 |
+| 2 | `5c0dd19` | merge：接收 `codex/fix-r03-deep177` 的 Deep177 三项失败诊断 |
+| 3 | `88b3811` | R02：二轮巩固的真实范围 + `KeepScopeParsingTest` |
+| 4 | `1d21f70` | R01：三个真实接线缺陷 + 两处合流自身问题 + 用例入口/替身修正 |
+| 5 | `9e98615` | 版本 2.0.10/code53；分析器逐日压力对账；重放用例改关系式断言 |
+| 6 | `e7e04e7` | 本报告与 2.0.10 验收矩阵 |
+
+推送结果与远端 SHA 见本节末尾回填。
+
+### 8.4 未入库
+
+原始导出与设备原始输出（`_review/`）、APK、签名私钥、助手状态、缓存；
+并行质量线未跟踪的 `drafts/**` 与 `tools/verify_*` 未触碰、未暂存。
+临时 worktree `F:\fix-r03`（R03 分支）与 `F:\baseline-208`（2.0.8 重建基线）在仓库外，
+运行时的删除策略不允许清理，需要人工删除。
