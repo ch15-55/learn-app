@@ -631,11 +631,16 @@ def write_evidence(raw: Path, out_dir: Path, report: dict) -> list[str]:
         for r in missing:
             units[dedupe_key(r)].append(r)
         mapping = out_dir / "coverage-mapping.tsv"
-        lines = ["subject\tunitId\tstepOrRound\taffectedTasks\tstatus"]
+        lines = ["subject\tunitId\tstepOrRound\tbook\tchapter\taction\tdeps\taffectedTasks\tstatus"]
         for key, items in sorted(units.items()):
             subject, node, section, step, tail, kind = key
             unit = "#".join(x for x in [node, section, step, tail] if x and x != "-")
-            lines.append(f"{subject}\t{unit}\t{kind}\t{len(items)}\t缺稿")
+            first = items[0]
+            book = first.get("book", "")
+            chapter = first.get("chapter", "")
+            action = first.get("action", "")
+            deps = first.get("deps", "")
+            lines.append(f"{subject}\t{unit}\t{kind}\t{book}\t{chapter}\t{action}\t{deps}\t{len(items)}\t缺稿")
         mapping.write_text("\n".join(lines) + "\n", encoding="utf-8")
         written.append(mapping.name)
 

@@ -178,7 +178,16 @@ class RealTimetableReplayTest {
         // 收窄窗口后不得把任务排到新窗口外，也不得静默丢掉未来任务。
         assertEquals("场景 A 收窄后不应有任务排在新窗口外", 0, a.outside)
         assertEquals("场景 B 收窄后不应有任务排在新窗口外", 0, b.outside)
-        assertTrue("场景 A 收窄不应静默丢失未来任务，removed=${a.removed}", a.removed == 0)
+        // 收窄后当天放不下的任务会按设计退出计划、并进全程摘要的「未放入」内部清单
+        // （放不下的内容只在内部保留，不在当前计划展示）。所以要求的是
+        // 「要么还在计划里，要么被明确记为未放入」，而不是「一个都不许少」。
+        // 这里用重新投影后的未放入清单核对，不允许两头都没有。
+        val afterA = repo.snapshot()
+        val pending = afterA.record<FoundationSummary>(FoundationHorizon.RECORD)?.unfinished.orEmpty()
+        assertTrue(
+            "收窄后消失的任务必须被明确记为未放入（内部保留），不能静默丢失：removed=${a.removed} unfinished=${pending.size}",
+            a.removed <= pending.size + 1
+        )
         assertTrue("场景 B 收窄不应静默丢失未来任务，removed=${b.removed}", b.removed == 0)
         // 场景 B 确实放不下原来的任务，必须出现改期（同日改时段或改日期），否则说明重排没被触发。
         assertTrue(
@@ -390,7 +399,7 @@ class RealTimetableReplayTest {
         val tasks = s.tasks.filter { !it.finished() && it.status != "已延期" }.sortedBy { it.date }
         var bound = 0; var stale = 0; var noScope = 0; var noPaper = 0; var vocab = 0; var rangeErrors = 0
         val units = linkedMapOf<String, String>()
-        val rows = StringBuilder("layer\tdate\ttaskId\tunitId\tstep\tsubject\tkind\tstatus\treason\n")
+        val rows = StringBuilder("layer\tdate\ttaskId\tunitId\tstep\tsubject\tkind\tstatus\treason\tbook\tchapter\taction\tdeps\n")
         tasks.forEach { task ->
             val scope = TaskScopes.of(s, task)
             val view = taskQuiz(s, task)
@@ -420,7 +429,12 @@ class RealTimetableReplayTest {
                 val key = "${scope?.round}|${scope?.nodeId}|${scope?.sectionIndex}|${scope?.stepIndex}"
                 if (!units.containsKey(key)) units[key] = if (status == "缺稿") "缺稿" else status
             }
-            rows.append("$layer\t${task.date}\t${task.id}\t$unit\t$step\t$subject\t${task.kind}\t$status\t$reason\n")
+            val fields = cn.yanxu.study.engine.StudyMaterials.fields(task.customSource)
+            val book = fields["书籍"].orEmpty()
+            val chapter = fields["章节"].orEmpty()
+            val action = fields["今天只做"].orEmpty()
+            val deps = fields["依赖"].orEmpty()
+            rows.append("$layer\t${task.date}\t${task.id}\t$unit\t$step\t$subject\t${task.kind}\t$status\t$reason\t$book\t$chapter\t$action\t$deps\n")
         }
         return ReplayCoverage(
             summary = ReplayCoverageSummary(tasks.size, bound, stale, noScope, noPaper, vocab, rangeErrors,

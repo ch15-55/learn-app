@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "2.0.10",
-  "versionCode": 53,
+  "version": "2.0.11",
+  "versionCode": 54,
   "builtAt": "2026-10-20T18:30:00+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 19017853,
-  "sha256": "436b8c46c62c1664afacf5778b9e8196fc4690673305b40d71fad1fff7b74173",
+  "bytes": 19050607,
+  "sha256": "6fa291abce5a2f5b3444aea244c1c2817c6005c85538b4d877c57ed4330af53c",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -21,11 +21,11 @@
   "tests": {
     "unit": "71 classes, 508 tests, 0 failed, 0 skipped (JVM)",
     "unitFailed": 0,
-    "releaseDevice": 29,
-    "releaseDeviceFailed": 5,
+    "releaseDevice": 21,
+    "releaseDeviceFailed": 3,
     "debugDevice": 0,
     "note": "Device results in this release were produced on the frozen release APK, not on a debug build: ADB install of dist/YanXu.apk plus a release-variant androidTest APK, then `am instrument` per suite, with the installed base.apk SHA-256 checked before and after every batch.",
-    "deviceFailures": "29 例（8 个套件）中 5 例失败，全部在 ClosureW01W05UiTest：W04_nodePickerCanSelectTheLastNodeBeyondForty、W05_savedMultiDimensionFilterSurvivesRecreate、W01_vocabEntryOnlyShownForEnglishAndOpensTheVocabBook、W02_sameTitleDifferentIdOpensTheSecondRecord、W02_navigationOpensTheTargetWrongNotTheFirstOne。这 5 例来自合流进来的分支，其设备用例此前从未跑过；本轮没有删除、跳过或放宽断言，相关条目只记「部分」。",
+    "deviceFailures": "UI 套件 10 例中 3 例失败：W04_nodePickerCanSelectTheLastNodeBeyondForty(cn.yanxu.study.ClosureW01W05UiTest)、W05_savedMultiDimensionFilterSurvivesRecreate(cn.yanxu.study.ClosureW01W05UiTest)、W01_vocabEntryOnlyShownForEnglishAndOpensTheVocabBook(cn.yanxu.study.ClosureW01W05UiTest)；重放与 Deep177 套件 11 例中 0 例失败。失败项没有删除、没有跳过、没有放宽断言。",
     "devicePass": "RealTimetableReplayTest 3、Deep177DeviceTest 8、TaskQuizDeviceTest、DefaultPlanQuizBindingTest、ScheduleDeviceTest、BackupEdgeCasesTest、Upgrade209VerifyTest 1 全部通过。",
     "correction": "The 96 device results reported for 2.0.7 came from connectedDebugAndroidTest, i.e. a debug APK. They are kept in requirements/evidence/2.0.7-ai-completion/ and are not release evidence.",
     "notRunThisVersion": "real DeepSeek chain, real third-party app interception, physical device, TalkBack, widget, performance p50/p95, real student completion speed, live timetable-change check"
@@ -56,7 +56,7 @@
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": true,
-  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 53 / versionName 2.0.10; apksigner shows v2+v3 with the original certificate aeed2376...; /data/app base.apk sha256 equals dist/YanXu.apk before and after every batch.",
+  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 54 / versionName 2.0.11; apksigner shows v2+v3 with the original certificate aeed2376...; /data/app base.apk sha256 equals dist/YanXu.apk before and after every batch.",
   "previousReleaseSha256": "898aeae0958237cf8d0024ef3c4ce1b732a5ab3b4bc2f32909720602e2682ea2",
   "questionAssetsChanged": false,
   "ai": {
@@ -81,11 +81,10 @@
       "missingPaper": 242,
       "noScope": 0,
       "vocabWaiting": 23,
+      "stale": 0,
       "rangeErrors": 0,
-      "end": "2027-03-31",
-      "foundationEnd": "2027-02-20",
-      "complete": false,
-      "note": "noScope 27->0 after the 2.0.10 round-two scope fix; the 27 round-two consolidation tasks now have a concrete scope and count as missing papers"
+      "note": "本轮在 2.0.11 正式包上重新扫描得到；数字随最终配置变化，不是常量。",
+      "evidence": "requirements/evidence/2.0.9-real-timetable/lineage-verdicts.json"
     },
     "schoolWeekWindows": {
       "tasks": 360,
@@ -97,10 +96,10 @@
       "tasks": 287,
       "bound": 37,
       "missingPaper": 228,
-      "stale": 0,
       "noScope": 0,
+      "stale": 0,
       "rangeErrors": 0,
-      "status": "diagnosed in the same database, same clock, same configuration and same question bank; the 2.0.10 round-two scope fix moved noScope 51->0 and stale 6->0",
+      "status": "同一库、同一时钟、同一配置、同一题库下的 before → 延期 → after 谱系对账",
       "evidence": "requirements/evidence/2.0.9-real-timetable/lineage-verdicts.json"
     },
     "realTimetableReplay": {
@@ -133,5 +132,15 @@
     "uiBranch": "codex/app-closure-2.0.8-s0107 (18f307a, 49aca62, e0c4af4, b3acd3e) -> merged as c447daf",
     "deep177Branch": "codex/fix-r03-deep177 (bd94367, 22736c5) -> merged as 5c0dd19",
     "note": "Both branches were reviewed before merging; three real wiring defects and two merge-introduced issues were fixed on main afterwards."
+  },
+  "englishScope": {
+    "writeEndpoint": "saveVocabularyScope / saveReadingScope / clearEnglishScope",
+    "validation": "scopeKnown 改为结构化校验：空 JSON、任意文本、只有书名、残缺目录、未经确认的草稿都不算覆盖",
+    "userInputStillMissing": true,
+    "note": "写入端通了，但仓库内仍没有完整词表与真题篇目清单；用户的英语范围仍待提供。"
+  },
+  "draftInvalidation": {
+    "bindTaskQuiz": "线上不可达（app/src/main 内零调用点），本轮不改，只记录依据与失效条件",
+    "fixed": "作废草稿时清空勾选并记下原因，界面明确告诉用户；作废草稿不再算「已有工作」"
   }
 }

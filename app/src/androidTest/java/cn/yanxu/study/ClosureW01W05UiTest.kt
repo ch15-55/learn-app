@@ -53,6 +53,26 @@ class ClosureW01W05UiTest {
         rule.onAllNodesWithText(text, useUnmergedTree = true).onFirst().performClick()
         rule.waitForIdle()
     }
+
+    /**
+     * 点一个可能落在滚动区外的按钮。
+     *
+     * 之前只用 `onAllNodesWithText(..., useUnmergedTree=true).performClick()`：
+     * 节点在语义树里但**不在可视区**时，点击落在被裁剪的坐标上，命中的是别的东西
+     * （实测：点「查看英语生词」落到了对话框外的遮罩，把对话框关了）。
+     * 这里先把它滚进可视区再点；按钮本身用**合并树**取节点——合并节点才带 OnClick 动作。
+     */
+    private fun tapButton(text: String, substring: Boolean = false) {
+        rule.waitForIdle()
+        // 先用未合并树把**文字节点**滚进可视区（滚动动作在祖先容器上），
+        // 再用合并树取真正带 OnClick 的按钮节点去点。
+        runCatching {
+            rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = true).onFirst().performScrollTo()
+        }
+        rule.waitForIdle()
+        rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = false).onFirst().performClick()
+        rule.waitForIdle()
+    }
     private fun capture(name: String, value: Any) {
         val roots = rule.onAllNodes(isRoot())
         val semantics = runCatching {
@@ -117,7 +137,7 @@ class ClosureW01W05UiTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitText("今日")
             scroll("收口验证任务")
-            rule.onAllNodesWithText("收口验证任务", useUnmergedTree = true).onFirst().performClick()
+            tapButton("收口验证任务")
             waitText("学习任务")
             // 进入卡住流程
             scroll("卡住了？先分清概念、题、材料还是精力")
@@ -157,18 +177,17 @@ class ClosureW01W05UiTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             waitText("今日")
             scroll("收口英语任务")
-            rule.onAllNodesWithText("收口英语任务", useUnmergedTree = true).onFirst().performClick()
+            tapButton("收口英语任务")
             waitText("学习任务")
             scroll("卡住了？先分清概念、题、材料还是精力")
             tap("卡住了？先分清概念、题、材料还是精力")
             waitText("卡住了？先分清是哪一种")
-            tap("材料找不到")
+            tapButton("材料找不到")
             // 英语任务才显示英语生词入口
             val vocab = rule.onAllNodesWithText("查看英语生词", useUnmergedTree = true)
             assertTrue("英语任务应显示查看英语生词", vocab.fetchSemanticsNodes().isNotEmpty())
             // 点进去必须真的打开生词本
-            vocab.onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("查看英语生词")
             waitText("语境生词本")
             capture("w01-english-vocab-opened", mapOf("task" to "w-eng"))
         }
@@ -181,7 +200,7 @@ class ClosureW01W05UiTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             waitText("今日")
             scroll("收口验证任务")
-            rule.onAllNodesWithText("收口验证任务", useUnmergedTree = true).onFirst().performClick()
+            tapButton("收口验证任务")
             waitText("学习任务")
             scroll("卡住了？先分清概念、题、材料还是精力")
             tap("卡住了？先分清概念、题、材料还是精力")
@@ -228,7 +247,7 @@ class ClosureW01W05UiTest {
             }
             waitText("今日")
             scroll("收口验证任务")
-            rule.onAllNodesWithText("收口验证任务", useUnmergedTree = true).onFirst().performClick()
+            tapButton("收口验证任务")
             waitText("学习任务")
             scroll("问 AI · 带当前任务材料")
             tap("问 AI · 带当前任务材料")
@@ -237,8 +256,7 @@ class ClosureW01W05UiTest {
             rule.onAllNodesWithContentDescription("发送", useUnmergedTree = true).onFirst().performClick()
             waitText("助手操作")
             // 从真正结果卡发起：点「查看概念卡」必须直达第二条，不能取列表第一项。
-            rule.onAllNodesWithText("查看概念卡", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("查看概念卡")
             waitText("自己的解释、例子和易混点")
             waitText("第二条解释")
             assertTrue(
@@ -333,7 +351,7 @@ class ClosureW01W05UiTest {
             }
             waitText("今日")
             scroll("收口验证任务")
-            rule.onAllNodesWithText("收口验证任务", useUnmergedTree = true).onFirst().performClick()
+            tapButton("收口验证任务")
             waitText("学习任务")
             scroll("问 AI · 带当前任务材料")
             tap("问 AI · 带当前任务材料")
@@ -371,15 +389,12 @@ class ClosureW01W05UiTest {
             rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
             // 知识点选择器是按钮打开的：原来这一步没点按钮，标题自然不出现。
-            rule.onAllNodesWithText("选择知识点（45 项可选）", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("选择知识点（45 项可选）")
             waitText("选择知识点（45 项可选 · 已选 0）")
-            // 在节点对话框里选最后一个（n45）
-            rule.onAllNodesWithText("n45", useUnmergedTree = true).onFirst().performScrollTo()
+            // 在节点对话框里选最后一个（n45）。选择器里显示的是「标题 · 科目」，用子串匹配。
+            rule.onAllNodesWithText("极限第45节", substring = true, useUnmergedTree = true).onFirst().performScrollTo()
             rule.waitForIdle()
-            rule.onAllNodesWithText("极限第45节", useUnmergedTree = true).onFirst().performScrollTo()
-            rule.waitForIdle()
-            rule.onAllNodesWithText("极限第45节", useUnmergedTree = true).onFirst().performClick()
+            rule.onAllNodesWithText("极限第45节", substring = true, useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
             rule.onAllNodesWithText("确定（1）", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
@@ -407,13 +422,12 @@ class ClosureW01W05UiTest {
             rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
             // 知识点选择器是按钮打开的
-            rule.onAllNodesWithText("选择知识点（45 项可选）", useUnmergedTree = true).onFirst().performClick()
-            rule.waitForIdle()
+            tapButton("选择知识点（45 项可选）")
             // 选一个知识点
             waitText("选择知识点（45 项可选 · 已选 0）")
-            rule.onAllNodesWithText("极限第7节", useUnmergedTree = true).onFirst().performScrollTo()
+            rule.onAllNodesWithText("极限第7节", substring = true, useUnmergedTree = true).onFirst().performScrollTo()
             rule.waitForIdle()
-            rule.onAllNodesWithText("极限第7节", useUnmergedTree = true).onFirst().performClick()
+            rule.onAllNodesWithText("极限第7节", substring = true, useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
             rule.onAllNodesWithText("确定（1）", useUnmergedTree = true).onFirst().performClick()
             rule.waitForIdle()
