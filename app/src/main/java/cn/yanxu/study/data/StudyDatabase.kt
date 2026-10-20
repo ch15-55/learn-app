@@ -41,6 +41,7 @@ interface StudyDao {
     @Upsert suspend fun putCourses(values: List<CourseSchedule>)
     @Upsert suspend fun putAvailability(values: List<StudyAvailability>)
     @Upsert suspend fun putReflections(values: List<DailyReflection>)
+    @Query("DELETE FROM DailyReflection WHERE date = :date") suspend fun deleteReflection(date: String)
     @Upsert suspend fun putExams(values: List<MockExam>)
     @Upsert suspend fun putVersions(values: List<StudyPlanVersion>)
     @Query("DELETE FROM EvidenceImage WHERE id = :id") suspend fun deleteImage(id: String)

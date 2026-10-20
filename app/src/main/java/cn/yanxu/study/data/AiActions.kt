@@ -63,6 +63,9 @@ object AiProtocol {
         AiToolSpec("prefs.query", "偏好与提醒", "query", setOf()),
         AiToolSpec("reminders.query", "偏好与提醒", "query", setOf()),
         AiToolSpec("backup.status", "备份与恢复", "query", setOf()),
+        AiToolSpec("data.query", "本地学习数据", "query", setOf("type", "id", "limit")),
+        AiToolSpec("data.update", "本地学习数据", "update", setOf("type", "id", "fields", "create"), setOf("type", "fields"), confirm = true),
+        AiToolSpec("data.delete", "本地学习数据", "delete", setOf("type", "id"), setOf("type", "id"), confirm = true),
 
         // ---- 笔记与概念卡 ----
         AiToolSpec("notes.update", "笔记与概念卡", "update", setOf("id", "title", "explanation", "example", "confusion", "nodeId"), setOf("id")),
@@ -154,6 +157,8 @@ object AiProtocol {
         val missing = spec.required.filter { !call.args.has(it) || call.args.get(it).isJsonNull }
         if (missing.isNotEmpty()) return AiActionRejection(call.tool, "缺少必要参数：${missing.joinToString("、")}")
         for ((key, value) in call.args.entrySet()) {
+            // Only this typed adapter accepts an object, and every nested field is validated below.
+            if (call.tool == "data.update" && key == "fields") continue
             val bad = when {
                 value.isJsonNull -> "参数 $key 不能为空"
                 value.isJsonPrimitive -> if (value.asJsonPrimitive.isString && value.asString.length > MAX_ARG_CHARS) "参数 $key 过长" else null
@@ -193,11 +198,11 @@ object AiProtocol {
                 "firstWeek" to 1..30, "lastWeek" to 1..30, "parity" to 0..2
             )
             "paperresult.record" -> listOf("number" to 1..200)
-            "tasks.query", "wrong.query", "notes.query", "tasknotes.query", "books.query", "records.query" -> listOf("limit" to 1..50)
+            "tasks.query", "wrong.query", "notes.query", "tasknotes.query", "books.query", "records.query", "data.query" -> listOf("limit" to 1..50)
             else -> emptyList()
         }
         numeric.forEach { (key, range) -> intArg(key, range)?.let { return AiActionRejection(call.tool, it) } }
-        listOf("remindersEnabled", "scheduleReminders", "rolloverNotify", "add", "breakEnabled").forEach { key ->
+        listOf("remindersEnabled", "scheduleReminders", "rolloverNotify", "add", "breakEnabled", "create").forEach { key ->
             if (call.args.has(key)) boolArg(key)?.let { return AiActionRejection(call.tool, it) }
         }
         if (call.tool == "notes.update" && (call.args.keySet() - "id").isEmpty()) {
@@ -217,6 +222,9 @@ object AiProtocol {
             val mode = call.args.str("mode") ?: "export"
             if (mode !in setOf("export", "restore")) return AiActionRejection(call.tool, "备份动作只能是 export 或 restore")
         }
+        if (call.tool.startsWith("data.") && !(call.tool == "data.query" && !call.args.has("type"))) {
+            AiLocalData.validate(call)?.let { return AiActionRejection(call.tool, it) }
+        }
         return null
     }
 
@@ -224,7 +232,7 @@ object AiProtocol {
     fun promptCatalog(): String = specs.joinToString("\n") { spec ->
         val args = if (spec.allow.isEmpty()) "无参数" else spec.allow.joinToString(", ")
         "- ${spec.name}（${spec.domain}·${spec.action}）参数：$args${if (spec.confirm) "；需确认" else ""}"
-    }
+    } + "\n本地数据工具说明：data.query 不传 type 查询能力清单；修改用 data.update，fields 为下列字段对象，未列字段禁止写入；删除用 data.delete。先查询真实 id，创建新记录需 create=true 与不冲突的新 id。所有新数据修改先预览确认。\n" + AiLocalData.catalog()
 
     fun argsOf(call: AiActionCall): String = call.args.toString()
 }
@@ -391,6 +399,9 @@ object AiAuthPolicy {
     fun of(text: String, hasMaterials: Boolean = false): AiAuth {
         val t = text.trim()
         if (t.isBlank()) return AiAuth.readOnly("这条消息只有材料，没有明确的操作要求", hasMaterials)
+        if (Regex("不要(修改|改|动|执行|删除)|别(修改|改|动|执行|删除)|不用改").containsMatchIn(t)) {
+            return AiAuth.readOnly("你明确要求不要修改，本轮只读", hasMaterials)
+        }
         val negated = t.replace(Regex("不要(修改|改|改动|动|执行|删除)|别(改|改动|动)|不用改"), "")
         val write = writeVerbs.containsMatchIn(negated)
         val readOnly = readOnlyPhrases.containsMatchIn(t)

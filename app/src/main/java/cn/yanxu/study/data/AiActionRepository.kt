@@ -83,7 +83,7 @@ suspend fun Repository.runAiAction(
             request = call.raw, status = AiActionRecord.PENDING,
             sessionId = sessionId, messageId = messageId, round = round
         )
-        if (spec.confirm && !confirmed) {
+        if (spec.confirm && (!confirmed || call.tool in setOf("data.update", "data.delete"))) {
             val preview = previewOf(call)
             if (preview.failed) {
                 return@withTransaction saveAiRecord(draft.copy(
@@ -123,6 +123,29 @@ suspend fun Repository.confirmAiAction(
     timer: AiTimerBridge? = null,
     settings: AiSettingsBridge? = null
 ): AiActionRecord {
+    // Serialize preview validation, write and readback for the newly expanded local-data boundary.
+    // A second tap sees the settled record; no writer can slip between fingerprint and dispatch.
+    val local = snapshot().aiAction(id)?.tool in setOf("data.update", "data.delete")
+    if (!local) return confirmAiActionChecked(id, timer, settings)
+    return try {
+        db.withTransaction { confirmAiActionChecked(id, timer, settings) }
+    } catch (e: Exception) {
+        if (e is kotlinx.coroutines.CancellationException) throw e
+        // Domain failure rolls back the entire edit first; only then persist its failure record.
+        db.withTransaction {
+            val record = snapshot().aiAction(id) ?: return@withTransaction failedRecord(id, "找不到操作记录")
+            if (record.status != AiActionRecord.PREVIEW) record else saveAiRecord(record.copy(
+                status = AiActionRecord.FAILED, summary = "没有执行成功：${e.message ?: "数据校验失败"}", undoable = false
+            ))
+        }
+    }
+}
+
+private suspend fun Repository.confirmAiActionChecked(
+    id: String,
+    timer: AiTimerBridge?,
+    settings: AiSettingsBridge?
+): AiActionRecord {
     val record = snapshot().aiAction(id) ?: return failedRecord(id, "找不到这条待确认操作")
     if (record.status != AiActionRecord.PREVIEW) return record.copy(summary = "这条操作不需要再次确认")
     val call = callOf(record) ?: return failedRecord(id, "这条操作的原始请求已损坏，没有执行")
@@ -149,6 +172,7 @@ suspend fun Repository.confirmAiAction(
         db.withTransaction { dispatch(call, timer, settings) }
     } catch (e: Exception) {
         if (e is kotlinx.coroutines.CancellationException) throw e
+        if (call.tool in setOf("data.update", "data.delete")) throw e
         AiActionOutcome(false, "没有执行成功：${e.message ?: "未知原因"}", e.message.orEmpty())
     }
     return saveAiRecord(record.copy(
@@ -176,11 +200,11 @@ private fun scopedRequestId(call: AiActionCall, sessionId: String, messageId: St
 private fun sha(text: String): String =
     MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
 
-/** A06：只读授权下，除查询/撤回/备份交接外的操作一律拒绝。 */
+/** Read-only requests cannot change business data, including undoing earlier edits. */
 private fun authorize(call: AiActionCall, auth: AiAuth): AiActionRejection? {
     if (!auth.readOnly) return null
     val spec = AiProtocol.spec(call.tool) ?: return null
-    if (spec.action in setOf("query", "undo")) return null
+    if (spec.action == "query") return null
     if (call.tool == "backup.prepare") return null
     return AiActionRejection(call.tool, "这一轮你只要求分析/总结，没有执行修改（${auth.reason.ifBlank { "只读模式" }}）")
 }
@@ -256,6 +280,28 @@ private data class Preview(
 /** 确认前的只读差异。 */
 private suspend fun Repository.previewOf(call: AiActionCall): Preview {
     return when (call.tool) {
+        "data.update", "data.delete" -> {
+            runCatching {
+                val s = snapshot()
+                val type = call.args.str("type")!!
+                val id = call.args.str("id") ?: "current"
+                val before = AiLocalData.rows(s, type)[id]?.toString() ?: "null"
+                val after = AiLocalData.proposed(s, call)?.toString() ?: "null"
+                val keys = call.args.get("fields")?.takeIf { it.isJsonObject }?.asJsonObject?.keySet()
+                    ?: AiLocalData.types.getValue(type).fields.keys
+                fun visible(raw: String): String {
+                    val value = JsonParser.parseString(raw)
+                    if (value.isJsonNull) return "无"
+                    return JsonObject().apply { value.asJsonObject.entrySet().filter { it.key in keys }.forEach { add(it.key, it.value) } }.toString()
+                }
+                val detail = "目标 $id\n修改前：${visible(before)}\n修改后：${visible(after)}" +
+                    if (type == "availability") "\n窗口变化会按现有规则重排未来任务；本次不支持整份排程撤回。" else "\n可从操作记录撤回，后续手动修改不会被旧值覆盖。"
+                require(detail.length <= MAX_DETAIL_CHARS) { "差异过长，请拆成较小修改，确保确认前能看全" }
+                Preview("将${if (call.tool == "data.delete") "删除" else "修改"}${AiLocalData.types.getValue(type).label}，确认后才写入",
+                    detail,
+                    before, listOf(id))
+            }.getOrElse { Preview("没有执行：${it.message}", failed = true) }
+        }
         "task.replan" -> {
             val from = runCatching { LocalDate.parse(call.args.str("from")) }.getOrNull()
             val to = call.args.str("to")?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
@@ -296,6 +342,7 @@ private suspend fun Repository.fingerprintOf(call: AiActionCall): String {
     val s = snapshot()
     val g = Gson()
     val raw = when (call.tool) {
+        "data.update", "data.delete" -> aiLocalValue(call)
         "task.replan" -> {
             val from = call.args.str("from").orEmpty()
             val to = call.args.str("to") ?: "9999-12-31"
@@ -327,6 +374,7 @@ private suspend fun Repository.beforeOf(call: AiActionCall, settings: AiSettings
     val s = snapshot()
     val g = Gson()
     return when (call.tool) {
+        "data.update", "data.delete" -> aiLocalValue(call)
         "task.move", "tasks.update" -> s.tasks.firstOrNull { it.id == (call.args.str("taskId")) }
             ?.let { g.toJson(MoveUndo(it, s.assignments.firstOrNull { a -> a.taskId == it.id })) }.orEmpty()
         "task.replan" -> {
@@ -374,6 +422,7 @@ private suspend fun Repository.afterOf(call: AiActionCall, entityIds: List<Strin
     val s = snapshot()
     val g = Gson()
     return when (call.tool) {
+        "data.update", "data.delete" -> aiLocalValue(call)
         "task.move", "tasks.update", "tasknotes.update" ->
             s.tasks.firstOrNull { it.id == call.args.str("taskId") }?.let { g.toJson(it) }.orEmpty()
         "task.replan" -> {
@@ -412,6 +461,8 @@ private suspend fun Repository.afterOf(call: AiActionCall, entityIds: List<Strin
 private suspend fun Repository.dispatch(call: AiActionCall, timer: AiTimerBridge?, settings: AiSettingsBridge?): AiActionOutcome {
     val args = call.args
     return when (call.tool) {
+        "data.query" -> queryAiLocal(call)
+        "data.update", "data.delete" -> applyAiLocal(call)
         "tasks.query" -> queryTasks(args)
         "timetable.query" -> queryTimetable(args)
         "wrong.query" -> queryWrong(args)
@@ -1097,6 +1148,7 @@ suspend fun Repository.undoAiAction(
     val s = snapshot()
     fun unchanged(current: String): Boolean = rec.after.isBlank() || current == rec.after
     val message: String = when (rec.tool) {
+        "data.update", "data.delete" -> undoAiLocal(rec)
         "task.move", "tasks.update" -> {
             val before = g.fromJson(rec.before, MoveUndo::class.java)
             val current = s.tasks.firstOrNull { it.id == before.task.id } ?: return@withTransaction "任务已经不在当前计划里，没有恢复"

@@ -13,6 +13,12 @@ import org.junit.Test
  * 这些类不依赖 Compose 或 ViewModel，可在纯 JVM 环境复现"只用先判语义"的判据。
  */
 class AiActionCardEntityTest {
+    @Test fun `local data ids never accidentally route to a task`() {
+        val snap = StudySnapshot(tasks = listOf(LearningTask("shared", "math-1", "2026-10-20", "学习", 30)))
+        val rec = AiActionRecord("r", "req", "data.update", """{"args":{"type":"vocab","id":"shared"}}""", entityIds = listOf("shared"))
+        assertEquals(CardEntityType.Other, detectEntityType(rec, snap))
+        assertEquals(CardEntityType.Wrong, detectEntityType(rec.copy(request = """{"args":{"type":"wrongcontent","id":"shared"}}"""), snap))
+    }
 
     private val gson = Gson()
 

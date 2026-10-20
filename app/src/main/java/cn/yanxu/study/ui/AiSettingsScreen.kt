@@ -110,6 +110,11 @@ fun AiSettingsScreen(vm: StudyViewModel, s: StudySnapshot, onBack: () -> Unit, o
                     .onFailure { vm.message.value = "没有可打开浏览器的应用；请手动访问 platform.deepseek.com" }
             }, Modifier.fillMaxWidth()) { Text("还没有密钥？前往 DeepSeek 创建") }
             SurfaceCard {
+                DetailDisclosure("助手可以修改哪些数据") {
+                    Text("可以直接要求助手调整任务、课表、书签、笔记、错题，以及个人资料、目标、生词、复习筛选、教材目录、复盘和空闲窗口。", style = MaterialTheme.typography.bodySmall)
+                    Text("新增数据编辑会先展示差异，确认后保存。支持撤回的操作会提供撤回入口；窗口重排会提前说明影响。说“只分析、不要修改”时只查询。", style = MaterialTheme.typography.bodySmall)
+                    Text("权限限于学习数据，不修改应用程序、数据结构、密钥或手机系统权限。", style = MaterialTheme.typography.bodySmall)
+                }
                 DetailDisclosure("服务与验证详情") {
                     Text("DeepSeek 官方 · ${AiWire.DEFAULT_MODEL}", style = MaterialTheme.typography.bodyMedium)
                     Text("https://api.deepseek.com", style = MaterialTheme.typography.bodySmall)

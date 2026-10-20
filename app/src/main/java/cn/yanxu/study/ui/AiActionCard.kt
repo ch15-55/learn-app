@@ -170,6 +170,14 @@ internal fun detectEntityType(record: AiActionRecord, snapshot: StudySnapshot?):
     val tool = record.tool
     if (tool.isNotBlank()) {
         return when {
+            tool.startsWith("data.") -> {
+                val type = runCatching { com.google.gson.JsonParser.parseString(record.request).asJsonObject.getAsJsonObject("args").get("type").asString }.getOrNull()
+                when (type) {
+                    "wrongcontent" -> CardEntityType.Wrong
+                    "difficulty" -> CardEntityType.Task
+                    else -> CardEntityType.Other
+                }
+            }
             tool.startsWith("notes.") -> CardEntityType.Note
             tool.startsWith("tasknotes.") -> CardEntityType.Task
             tool.startsWith("wrong.") -> CardEntityType.Wrong
