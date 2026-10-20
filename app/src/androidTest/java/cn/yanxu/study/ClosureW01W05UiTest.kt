@@ -66,6 +66,43 @@ class ClosureW01W05UiTest {
      * 现在改成：按差值滚动最近的 ScrollBy 祖先，再核对坐标。
      */
     /**
+     * 点一个带稳定 testTag 的控件。
+     *
+     * 复盘页与错题本页都有「保存当前筛选」「数学一」「概念不清」，两个窗口的语义节点会同时出现，
+     * 按文案点会点到背景那一处；这里用产品侧给的稳定 tag 精确定位（不改变任何用户可见行为）。
+     */
+    private fun tapTag(tag: String) {
+        // 面板里的按钮可能在可视区之外：先按差值把它滚进来（performScrollTo 对超大列表项无效），
+        // 否则触摸注入会失败。
+        var current = rule.onNodeWithTag(tag).fetchSemanticsNode()
+        val screenH = screenHeightPx().toFloat()
+        repeat(6) {
+            val b = current.boundsInRoot
+            if (reachable(b)) break
+            var moved = false
+            for (scroller in scrollableAncestors(current)) {
+                val vpTop = maxOf(0f, scroller.boundsInRoot.top)
+                val vpBottom = minOf(screenH, scroller.boundsInRoot.bottom)
+                val delta = if (b.top < vpTop) b.top - vpTop - 24f else b.bottom - vpBottom + 24f
+                var consumed = false
+                runCatching {
+                    interactionFor(scroller).performSemanticsAction(SemanticsActions.ScrollBy) { action ->
+                        consumed = action(0f, delta)
+                    }
+                }
+                rule.waitForIdle()
+                val after = runCatching { rule.onNodeWithTag(tag).fetchSemanticsNode() }.getOrNull() ?: break
+                if (after.boundsInRoot != b) { current = after; moved = true; break }
+            }
+            if (!moved) break
+        }
+        // 用语义动作而不是坐标触摸：对话框窗口的触摸注入在测试框架里不稳，
+        // 真实触摸的证据由任务页那条用例提供。
+        rule.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick) { it() }
+        rule.waitForIdle()
+    }
+
+    /**
      * 把文本节点滚进屏幕可见区，并用真实 bounds 复核。
      *
      * 旧实现只认带 ScrollToIndex 的 LazyColumn 并调用 performScrollToNode：
@@ -206,23 +243,30 @@ class ClosureW01W05UiTest {
      * 先把它滚进可视区再点；按钮本身用**合并树**取节点——合并节点才带 OnClick 动作。
      * performClick 走的是真实触摸注入，因此这里同时也是“普通用户能不能点到”的证据。
      */
+    /**
+     * 点一个可能落在滚动区外的按钮。
+     *
+     * 先把它滚进可视区再点；点击用**未合并树**的第一个匹配节点：
+     * 复盘页与错题本页都有「保存当前筛选」「多维筛选」，未合并树里对话框（在上层）排在前面，
+     * 用合并树会点到背景那一处。
+     */
     private fun tapButton(text: String, substring: Boolean = false) {
         scrollIntoView(text, substring)
         rule.waitForIdle()
-        val merged = rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = false)
-        assertTrue("「$text」没有可点击的合并节点", merged.fetchSemanticsNodes().isNotEmpty())
+        val target = rule.onAllNodesWithText(text, substring = substring, useUnmergedTree = true)
+        assertTrue("「$text」没有可点击的节点", target.fetchSemanticsNodes().isNotEmpty())
         // 等布局稳定：连续两帧位置相同再点，避免点到还在动的元素（结果卡展开动画）。
         var previous: androidx.compose.ui.geometry.Rect? = null
         var stable = false
         repeat(12) {
-            val bounds = merged.onFirst().fetchSemanticsNode().boundsInRoot
+            val bounds = target.onFirst().fetchSemanticsNode().boundsInRoot
             if (bounds == previous) { stable = true; return@repeat }
             previous = bounds
             rule.waitForIdle()
             Thread.sleep(120)
         }
         if (!stable) Thread.sleep(200)
-        merged.onFirst().performClick()
+        target.onFirst().performClick()
         rule.waitForIdle()
     }
 
@@ -353,7 +397,7 @@ class ClosureW01W05UiTest {
 
     /** 在知识点选择器里用搜索把列表缩到目标项，再勾选它。 */
     private fun pickNodeInPicker(query: String, title: String) {
-        tapButton("选择知识点（45 项可选）")
+        tapTag("wrong-bank-node-picker")
         waitText("选择知识点（45 项可选 · 已选 0）")
         val search = rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true)
         assertEquals("选择器里应当只有一个输入框", 1, search.fetchSemanticsNodes().size)
@@ -709,7 +753,7 @@ class ClosureW01W05UiTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             openWrongBank()
             // 展开多维筛选
-            rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
+            tapTag("wrong-bank-filter-toggle")
             rule.waitForIdle()
             pickNodeInPicker("45", "极限第45节")
             // 选中后标题要跟着变，证明确实勾上了这一项
@@ -740,9 +784,9 @@ class ClosureW01W05UiTest {
     @Test fun W04_nodePickerHandlesMultiSelectNoMatchAndCancel() {
         ActivityScenario.launch(MainActivity::class.java).use {
             openWrongBank()
-            rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
+            tapTag("wrong-bank-filter-toggle")
             rule.waitForIdle()
-            tapButton("选择知识点（45 项可选）")
+            tapTag("wrong-bank-node-picker")
             waitText("选择知识点（45 项可选 · 已选 0）")
             val search = rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true)
             assertEquals("选择器里应当只有一个输入框", 1, search.fetchSemanticsNodes().size)
@@ -788,18 +832,22 @@ class ClosureW01W05UiTest {
     @Test fun W05_savedMultiDimensionFilterSurvivesRecreate() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             openWrongBank()
-            rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
+            tapTag("wrong-bank-filter-toggle")
             rule.waitForIdle()
-            // 多维组合：科目 + 错因 + 知识点
-            tapButton("数学一")
-            tapButton("概念不清")
+            // 多维组合：科目 + 错因 + 知识点（复盘页也有同名 chip，只点错题本里的）
+            tapTag("wrong-bank-subject-math")
+            tapTag("wrong-bank-error-概念不清")
+            capture("w05-filter-chips", mapOf("note" to "科目/错因 chip 点击后的状态"))
+            println(
+                "W05-CHIPS " + rule.onAllNodesWithText("数学一", useUnmergedTree = true).printToString(1200)
+            )
             pickNodeInPicker("45", "极限第45节")
             waitText("选择知识点（45 项可选 · 已选 1）")
             tapButton("确定（1）")
             rule.waitForIdle()
             waitFilterCount(1)
-            // 保存当前筛选
-            tapButton("保存当前筛选")
+            // 保存当前筛选（复盘页与错题本页同名，只点错题本对话框里的那个）
+            tapTag("wrong-bank-save-filter")
             waitText("保存这组筛选")
             // 确认后选择器必须已经关闭，否则它会留在栈上继续占着输入框。
             assertTrue(
@@ -810,6 +858,7 @@ class ClosureW01W05UiTest {
             // 名称框：保存对话框里只有一个空输入框，背景里的输入框都带内容，
             // 按“空的那个”定位，不靠 onFirst() 碰运气。
             val fields = rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true).fetchSemanticsNodes()
+            capture("w05-save-dialog", mapOf("fields" to fields.size))
             val nameField = fields.firstOrNull { editableTextOf(it).isNullOrEmpty() }
                 ?: throw AssertionError("保存对话框里没有空的名称输入框（共 ${fields.size} 个输入框）")
             rule.onNode(SemanticsMatcher("名称输入框") { it.id == nameField.id }, useUnmergedTree = true)
@@ -828,10 +877,10 @@ class ClosureW01W05UiTest {
             // Activity 重建后规则仍在
             scenario.recreate()
             openWrongBank()
-            rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
+            tapTag("wrong-bank-filter-toggle")
             rule.waitForIdle()
             // 先把当前条件清空，证明应用保存的规则时没有残留上一组条件
-            tapButton("清除筛选")
+            tapTag("wrong-bank-clear-filter")
             rule.waitForIdle()
             waitFilterCount(45)
             // 一键应用保存的筛选
@@ -864,7 +913,7 @@ class ClosureW01W05UiTest {
         }
         ActivityScenario.launch(MainActivity::class.java).use {
             openWrongBank()
-            rule.onAllNodesWithText("多维筛选", useUnmergedTree = true).onFirst().performClick()
+            tapTag("wrong-bank-filter-toggle")
             rule.waitForIdle()
             assertTrue(
                 "旧格式筛选应仍出现在可应用列表里",

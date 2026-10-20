@@ -19,6 +19,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -128,7 +129,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                             listOf("未会", "已会", "争议", "全部").forEachIndexed { i, label ->
                                 FilterChip(statusTab == i, { statusTab = i }, label = { Text(label) })
                             }
-                            FilterChip(filterExpanded, { filterExpanded = !filterExpanded }, label = { Text(if (filter.active) "筛选 · 已选" else "多维筛选") })
+                            FilterChip(filterExpanded, { filterExpanded = !filterExpanded }, label = { Text(if (filter.active) "筛选 · 已选" else "多维筛选") }, modifier = Modifier.testTag("wrong-bank-filter-toggle"))
                         }
                     }
                     if (filterExpanded) item {
@@ -139,7 +140,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                 s.subjects.forEach { subject ->
                                     FilterChip(subject.id in subjectFilter, {
                                         subjectFilter = subjectFilter.toggle(subject.id)
-                                    }, label = { Text(subject.name) })
+                                    }, label = { Text(subject.name) }, modifier = Modifier.testTag("wrong-bank-subject-${subject.id}"))
                                 }
                             }
                             // 知识点维度：只展示已挂错题的节点；和考前篮子的节点维度共用一份数据，行为一致。
@@ -163,7 +164,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                             label = { Text("${n.title.take(10)}  ✕") }
                                         )
                                     }
-                                    OutlinedButton({ nodePickerOpen = true }) { Text("选择知识点（${nodesWithWrong.size} 项可选）") }
+                                    OutlinedButton({ nodePickerOpen = true }, modifier = Modifier.testTag("wrong-bank-node-picker")) { Text("选择知识点（${nodesWithWrong.size} 项可选）") }
                                 }
                                 if (nodeFilter.isEmpty()) {
                                     Text("点击「选择知识点」勾选要复习的范围；不勾选表示不限知识点。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -174,7 +175,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                             Text("错因", style = MaterialTheme.typography.labelLarge)
                             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 WrongTags.errorTypes.forEach { type ->
-                                    FilterChip(type in errorFilter, { errorFilter = errorFilter.toggle(type) }, label = { Text(type) })
+                                    FilterChip(type in errorFilter, { errorFilter = errorFilter.toggle(type) }, label = { Text(type) }, modifier = Modifier.testTag("wrong-bank-error-$type"))
                                 }
                             }
                             Text("个人难度（这次做起来）", style = MaterialTheme.typography.labelLarge)
@@ -185,11 +186,11 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                             }
                             TextButton({
                                 subjectFilter = emptyList(); nodeFilter = emptyList(); errorFilter = emptyList(); difficultyFilter = emptyList()
-                            }) { Text("清除筛选") }
+                            }, modifier = Modifier.testTag("wrong-bank-clear-filter")) { Text("清除筛选") }
                             Text("当前筛选结果 ${pool.size} 题。没有结果时不跨筛选补题。", style = MaterialTheme.typography.bodySmall)
                             // W05：保存当前筛选 / 一键应用保存的筛选。保存的是规则不是题目副本。
                             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                OutlinedButton({ saveFilterOpen = true }) { Text("保存当前筛选") }
+                                OutlinedButton({ saveFilterOpen = true }, modifier = Modifier.testTag("wrong-bank-save-filter")) { Text("保存当前筛选") }
                                 s.savedReviewFilters().forEach { saved ->
                                     val norm = saved.normalized()
                                     AssistChip(
