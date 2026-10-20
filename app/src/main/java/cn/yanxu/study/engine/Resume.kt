@@ -17,7 +17,7 @@ data class ResumeCard(
 )
 
 fun StudySnapshot.resumeCard(date: String, timerTaskId: String?): ResumeCard? {
-    val today = tasks.filter { it.date == date && it.status != "已延期" }
+    val today = tasks.filter { it.date == date && it.status != "已延期" && shownInCurrentPlan(it) }
     val timerTask = timerTaskId?.let { id -> tasks.find { it.id == id } }
     if (timerTask != null && !timerTask.finished() && timerTask.date == date) {
         val seconds = sessions.filter { it.taskId == timerTask.id }.sumOf { it.seconds }
