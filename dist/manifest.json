@@ -1,14 +1,14 @@
 {
   "name": "YanXu",
-  "version": "2.0.8",
-  "versionCode": 51,
-  "builtAt": "2026-10-20T16:33:00+08:00",
+  "version": "2.0.9",
+  "versionCode": 52,
+  "builtAt": "2026-10-20T17:12:00+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 18968681,
-  "sha256": "e162a04c23e62e18b2316cbd6908ff89e8a26910616047dc64805184163ca0b4",
+  "bytes": 18968696,
+  "sha256": "898aeae0958237cf8d0024ef3c4ce1b732a5ab3b4bc2f32909720602e2682ea2",
   "minSdk": 26,
   "targetSdk": 36,
   "signing": {
@@ -19,20 +19,27 @@
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
   "tests": {
-    "unit": "67 classes, 474 tests, 0 failed, 0 skipped (JVM, cleanTest rerun)",
+    "unit": "68 classes, 483 tests, 0 failed, 0 skipped (JVM, includes new QuizScopeStabilityTest 9 cases)",
     "unitFailed": 0,
-    "releaseDevice": 38,
-    "releaseDeviceFailed": 0,
+    "releaseDevice": 84,
+    "releaseDeviceFailed": 3,
     "debugDevice": 0,
-    "note": "Device results in this release were produced on the frozen release APK, not on a debug build: ADB install of dist/YanXu.apk plus a release-variant androidTest APK, then `am instrument` per suite, with the installed base.apk SHA-256 checked before and after every batch. 34 tests on yanxu-205-review plus 4 chat-attachment tests on the dedicated yanxu-chat-multiselect AVD.",
+    "note": "Device results in this release were produced on the frozen release APK, not on a debug build: ADB install of dist/YanXu.apk plus a release-variant androidTest APK, then `am instrument` per suite, with the installed base.apk SHA-256 checked before and after every batch. 81 tests over 19 suites on yanxu-205-review (this round) plus the 3 RealTimetableReplayTest cases; 38 of the 2.0.8 release cases were re-run unchanged.",
+    "deviceFailures": "3 failures, all in Deep177DeviceTest (incompleteSafetyKeepsWrongTextAndClearsMissingEvidence, oneTaskKeepsTheSameFiveQuestionsAcrossARetake, shuffledOptionsKeepTheSelectedWords). The same 3 fail on a locally rebuilt 2.0.8 release package from source commit 95883e0, so they pre-date this change and are not a regression; they were not fixed in this round.",
     "correction": "The 96 device results reported for 2.0.7 came from connectedDebugAndroidTest, i.e. a debug APK. They are kept in requirements/evidence/2.0.7-ai-completion/ and are not release evidence.",
-    "notRunThisVersion": "real DeepSeek chain, real third-party app interception, physical device, TalkBack, widget, performance p50/p95, real-timetable feasibility"
+    "notRunThisVersion": "real DeepSeek chain, real third-party app interception, physical device, TalkBack, widget, performance p50/p95, real student completion speed, live timetable-change check"
   },
   "upgrade": {
-    "from": "2.0.6 (rebuilt locally from 612fa2f, 18919570 bytes, sha256 36c9d4be...)",
-    "note": "The distributed 2.0.6 APK is no longer on this machine; the upgrade was verified with a locally rebuilt 2.0.6 signed with the same key, so byte identity with the distributed package is NOT claimed.",
-    "result": "single-row ai-actions migrated to 3 per-record rows + 3 request keys + index, tasks/assignments/attempts/images/card/chat draft/attachment/messages preserved, old done records undoable, second start does not migrate again",
-    "defectFixed": "2.0.7 threw NullPointerException in AiActionRecord.copy (missing previewFingerprint in 2.0.6 rows) and rolled back the whole startup transaction"
+    "from": "2.0.8 (locally rebuilt from 95883e0, 18968715 bytes, sha256 4fd89d5e...)",
+    "note": "The distributed 2.0.8 APK is not on this machine; the upgrade was verified with a locally rebuilt 2.0.8 release signed with the same key, so byte identity with the distributed package is NOT claimed.",
+    "method": "adb install -r over the 2.0.8 package with its data (no uninstall, no data wipe), then one real app launch, then Upgrade209VerifyTest.",
+    "result": "app started normally after the upgrade; seeded tasks, assignments, plan versions and quiz bindings all survived; the pre-upgrade five-question binding still returns 5 questions and is NOT stale; the legacy binding has no scopeIdentity field and reads as an empty string; a re-plan after the upgrade did not invalidate old bindings",
+    "defectFixed": "2.0.9 gives quiz bindings a nullable scopeIdentity; without it a re-planned task whose minutes changed lost its legal five-question paper and got stuck as 'needs a new paper'",
+    "previousUpgrade": {
+      "from": "2.0.6 (rebuilt locally from 612fa2f, 18919570 bytes, sha256 36c9d4be...)",
+      "result": "single-row ai-actions migrated to 3 per-record rows + 3 request keys + index, tasks/assignments/attempts/images/card/chat draft/attachment/messages preserved, old done records undoable, second start does not migrate again",
+      "defectFixed": "2.0.7 threw NullPointerException in AiActionRecord.copy (missing previewFingerprint in 2.0.6 rows) and rolled back the whole startup transaction"
+    }
   },
   "lint": {
     "vital": "lintVitalRelease passed inside assembleRelease",
@@ -48,8 +55,8 @@
   "oppoPhysicalDeviceTested": false,
   "android16RuntimeTested": false,
   "packageValidation": true,
-  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 51 / versionName 2.0.8; apksigner shows v2+v3 with the original certificate; /data/app base.apk sha256 equals dist/YanXu.apk.",
-  "previousReleaseSha256": "ca91120dfca6c259e0ae64716e397e0cc97045e2f998149b7138fdb2b5555366",
+  "packageValidationNote": "adb dumpsys shows cn.yanxu.study versionCode 52 / versionName 2.0.9; apksigner shows v2+v3 with the original certificate; /data/app base.apk sha256 equals dist/YanXu.apk.",
+  "previousReleaseSha256": "e162a04c23e62e18b2316cbd6908ff89e8a26910616047dc64805184163ca0b4",
   "questionAssetsChanged": false,
   "ai": {
     "provider": "DeepSeek official",
@@ -64,10 +71,12 @@
     "synthetic14Day": {"tasks": 56, "bound": 19, "missingPaper": 37, "rangeErrors": 0},
     "foundationFullDay": {"tasks": 360, "bound": 95, "missingPaper": 215, "noScope": 27, "vocabWaiting": 23, "rangeErrors": 0, "end": "2027-03-31", "foundationEnd": "2027-02-20", "complete": false},
     "schoolWeekWindows": {"tasks": 360, "bound": 95, "missingPaper": 215, "rangeErrors": 0},
-    "afterDefer": {"tasks": 287, "bound": 31, "missingPaper": 177, "stale": 6, "rangeErrors": 0, "status": "observation, not diagnosed"},
+    "afterDefer": {"tasks": 287, "bound": 37, "missingPaper": 177, "stale": 0, "noScope": 51, "rangeErrors": 0, "status": "diagnosed in the same database, same clock, same configuration and same question bank; bound 31->37 and stale 6->0 after the 2.0.9 scope-identity fix", "evidence": "requirements/evidence/2.0.9-real-timetable/lineage-verdicts.json"},
+    "realTimetableReplay": {"config": "historical real configuration: 36 course rules, 21 availability windows, semester 2026-09-07, daily 120 min, program 180 min", "tasks": 366, "days": 151, "courseCollisions": 0, "windowOverflow": 0, "taskOverlaps": 0, "tightGaps": 0, "overBudgetDays": 0, "tightButFeasibleDays": 14, "evidence": "requirements/evidence/2.0.9-real-timetable/real-days.tsv"},
+    "missingPaperUnits": {"missingTaskCount": 215, "distinctLegalUnits": 215, "noScope": 27, "noScopeRootCause": "二轮巩固 units 学习线#keep#年-周 cannot be parsed into a section and node", "evidence": "requirements/evidence/2.0.9-real-timetable/coverage-mapping.tsv"},
     "evidence": "requirements/evidence/2.0.7-release-closure/"
   },
-  "sourceCommit": "95883e0d45964e24f789ec351bd157777601236a",
+  "sourceCommit": "85c7696d171e4e002f234613b7022bfc9fcde734",
   "sourceCommitNote": "APK 由该提交的工作树产物打包；同轮新增的测试、文档、证据在后续提交里，不含进这一份二进制。",
-  "evidence": "requirements/evidence/2.0.7-release-closure/"
+  "evidence": "requirements/evidence/2.0.9-real-timetable/"
 }
