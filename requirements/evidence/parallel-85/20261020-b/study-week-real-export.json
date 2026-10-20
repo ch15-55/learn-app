@@ -1,27 +1,239 @@
 {
- "generatedBy": "tools/parallel_85/audit_study_week.py",
+ "generatedBy": "tools/parallel_85/audit_study_week.py (round 2, auto-summary)",
  "source": {
-  "snapshotNote": "设备导出快照（旧版本，本地保留；本文件已去除课名/时间/姓名/院校）",
-  "planNote": "同一设备的 14 天计划导出",
-  "quizAsset": "horizon_task_quizzes.json"
+  "snapshotNote": "首页/状态快照导出（本地保留，本文件已去识别）",
+  "planNote": "同一设备的 14 天计划导出，内部 minutes 与占格时长自洽",
+  "quizAsset": "horizon_task_quizzes.json",
+  "appVersion": "1.7.4",
+  "appVersionCode": "13",
+  "appSha256": "66b5a321bb1606d7bc05ad837d62980a8df2af7d5be4f948dfcdc7a3daffb446",
+  "stateWarning": "两份导出来自不同时点/不同处理阶段，不能直接拼成同一状态"
  },
  "profile": {
-  "dailyMinutes": 120,
-  "programMinutes": 180,
+  "dailyMinutesProfile": 120,
+  "willingToIncrease": false,
   "startDate": "2026-10-18",
-  "semesterStartRule": "第 1 周为学期开始当周"
+  "semesterStart": "2026-09-07",
+  "studyProgram": {
+   "initialMinutes": 180,
+   "ceilingMinutes": 180,
+   "dailyStep": 2,
+   "enabled": true,
+   "startDate": "2026-10-18"
+  }
  },
  "week": {
   "start": "2026-10-19",
   "end": "2026-10-25"
  },
- "totals": {
+ "summary": {
+  "ruleEnergyVersion": "auto",
+  "weekStart": "2026-10-19",
+  "weekEnd": "2026-10-25",
   "plannedMinutes": 1155,
   "freeMinutesBeforePlan": 1800,
+  "weekAverageLoad": 64.2,
   "tasks": 21,
   "tasksWithoutQuiz": 14,
+  "tasksWithQuiz": 7,
   "quizCoveredSubjects": [
    "math"
+  ],
+  "daysOverloaded": [
+   "2026-10-22",
+   "2026-10-23"
+  ],
+  "daysOverloadedCount": 2,
+  "daysOverloadedAfterStress": [
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-22",
+   "2026-10-23"
+  ],
+  "daysOverloadedAfterStressCount": 4,
+  "workdaysOverloadedAfterStressCount": 4,
+  "workdayCount": 5,
+  "weekendFreeLeftover": 600,
+  "busiestWorkday": "2026-10-23",
+  "busiestWorkdayLoadPct": 165,
+  "averageWorkdayLoadPct": 95,
+  "note": "+20% 是敏感性假设，不代表实测误差；超载判定为 planned > freeBeforePlan"
+ },
+ "summarySnapshotState": {
+  "ruleEnergyVersion": "auto",
+  "weekStart": "2026-10-19",
+  "weekEnd": "2026-10-25",
+  "plannedMinutes": 1080,
+  "freeMinutesBeforePlan": 1800,
+  "weekAverageLoad": 60.0,
+  "tasks": 22,
+  "tasksWithoutQuiz": 16,
+  "tasksWithQuiz": 6,
+  "quizCoveredSubjects": [
+   "math"
+  ],
+  "daysOverloaded": [
+   "2026-10-22",
+   "2026-10-23"
+  ],
+  "daysOverloadedCount": 2,
+  "daysOverloadedAfterStress": [
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-22",
+   "2026-10-23"
+  ],
+  "daysOverloadedAfterStressCount": 4,
+  "workdaysOverloadedAfterStressCount": 4,
+  "workdayCount": 5,
+  "weekendFreeLeftover": 780,
+  "busiestWorkday": "2026-10-23",
+  "busiestWorkdayLoadPct": 212,
+  "averageWorkdayLoadPct": 107,
+  "note": "+20% 是敏感性假设，不代表实测误差；超载判定为 planned > freeBeforePlan"
+ },
+ "checks": {
+  "internalDeclaredVsSlotMismatch": [],
+  "internalDeclaredVsSlotMismatchCount": 0,
+  "crossSlotVsTaskMinutesMismatchCount": 7,
+  "crossSlotVsTaskMinutesSample": [
+   {
+    "date": "2026-10-18",
+    "taskId": "r6:2026-10-18:cs-097:理解",
+    "taskMinutes": 60,
+    "slotMinutes": 25
+   },
+   {
+    "date": "2026-10-19",
+    "taskId": "r6:2026-10-19:english-134:理解",
+    "taskMinutes": 30,
+    "slotMinutes": 25
+   },
+   {
+    "date": "2026-10-20",
+    "taskId": "r6:2026-10-20:english-134:理解",
+    "taskMinutes": 15,
+    "slotMinutes": 30
+   },
+   {
+    "date": "2026-10-21",
+    "taskId": "r6:2026-10-21:english-134:理解",
+    "taskMinutes": 15,
+    "slotMinutes": 30
+   },
+   {
+    "date": "2026-10-22",
+    "taskId": "r6:2026-10-22:cpp-067:理解",
+    "taskMinutes": 45,
+    "slotMinutes": 15
+   },
+   {
+    "date": "2026-10-23",
+    "taskId": "r6:2026-10-23:math-008:理解",
+    "taskMinutes": 70,
+    "slotMinutes": 90
+   },
+   {
+    "date": "2026-10-23",
+    "taskId": "r6:2026-10-23:cpp-067:理解",
+    "taskMinutes": 45,
+    "slotMinutes": 35
+   }
+  ],
+  "planTaskIdsMissingInSnapshot": 22
+ },
+ "placement": {
+  "planExportOutOfWindow": 9,
+  "planExportOutOfWindowSample": [
+   {
+    "date": "2026-10-18",
+    "start": "17:45",
+    "end": "18:00",
+    "minutes": 15
+   },
+   {
+    "date": "2026-10-20",
+    "start": "17:30",
+    "end": "18:00",
+    "minutes": 30
+   },
+   {
+    "date": "2026-10-21",
+    "start": "17:30",
+    "end": "18:00",
+    "minutes": 30
+   },
+   {
+    "date": "2026-10-22",
+    "start": "17:45",
+    "end": "18:00",
+    "minutes": 15
+   },
+   {
+    "date": "2026-10-23",
+    "start": "15:50",
+    "end": "17:20",
+    "minutes": 90
+   },
+   {
+    "date": "2026-10-23",
+    "start": "17:25",
+    "end": "18:00",
+    "minutes": 35
+   },
+   {
+    "date": "2026-10-29",
+    "start": "17:45",
+    "end": "18:00",
+    "minutes": 15
+   },
+   {
+    "date": "2026-10-30",
+    "start": "15:50",
+    "end": "17:20",
+    "minutes": 90
+   },
+   {
+    "date": "2026-10-30",
+    "start": "17:25",
+    "end": "18:00",
+    "minutes": 35
+   }
+  ],
+  "planExportOverlaps": 0,
+  "snapshotOutOfWindow": 0,
+  "snapshotOverlaps": 11,
+  "snapshotOverlapsSample": [
+   {
+    "date": "2026-10-18",
+    "a": "19:00-20:30",
+    "b": "19:00-20:00"
+   },
+   {
+    "date": "2026-10-18",
+    "a": "19:00-20:00",
+    "b": "19:00-19:30"
+   },
+   {
+    "date": "2026-10-19",
+    "a": "19:00-20:30",
+    "b": "19:00-20:00"
+   },
+   {
+    "date": "2026-10-19",
+    "a": "19:00-20:00",
+    "b": "19:00-19:30"
+   },
+   {
+    "date": "2026-10-20",
+    "a": "15:50-16:50",
+    "b": "15:50-16:05"
+   },
+   {
+    "date": "2026-10-21",
+    "a": "14:00-15:30",
+    "b": "14:00-15:00"
+   }
   ]
  },
  "days": [
@@ -31,18 +243,17 @@
    "weekNo": 7,
    "courseBlocks": 3,
    "courseMinutes": 285,
-   "availabilityWindows": 2,
+   "windowMinutes": 480,
    "freeBeforePlan": 190,
    "freeAfterPlan": 5,
    "plannedMinutes": 175,
    "plannedPlus20": 210,
+   "declaredDailyMinutes": 175,
    "taskCount": 3,
    "longestTask": 90,
    "subjectSwitches": 2,
    "tasksWithoutQuiz": 2,
    "tasksWithQuiz": 1,
-   "overlapWithCourse": 0,
-   "taskClash": 0,
    "tasks": [
     {
      "subject": "cs",
@@ -73,18 +284,17 @@
    "weekNo": 7,
    "courseBlocks": 3,
    "courseMinutes": 280,
-   "availabilityWindows": 3,
+   "windowMinutes": 480,
    "freeBeforePlan": 185,
    "freeAfterPlan": 25,
    "plannedMinutes": 180,
    "plannedPlus20": 216,
+   "declaredDailyMinutes": 180,
    "taskCount": 3,
    "longestTask": 90,
    "subjectSwitches": 2,
    "tasksWithoutQuiz": 2,
    "tasksWithQuiz": 1,
-   "overlapWithCourse": 0,
-   "taskClash": 0,
    "tasks": [
     {
      "subject": "math",
@@ -115,18 +325,17 @@
    "weekNo": 7,
    "courseBlocks": 2,
    "courseMinutes": 185,
-   "availabilityWindows": 3,
+   "windowMinutes": 480,
    "freeBeforePlan": 265,
    "freeAfterPlan": 105,
    "plannedMinutes": 180,
    "plannedPlus20": 216,
+   "declaredDailyMinutes": 180,
    "taskCount": 3,
    "longestTask": 90,
    "subjectSwitches": 2,
    "tasksWithoutQuiz": 2,
    "tasksWithQuiz": 1,
-   "overlapWithCourse": 0,
-   "taskClash": 0,
    "tasks": [
     {
      "subject": "math",
@@ -157,18 +366,17 @@
    "weekNo": 7,
    "courseBlocks": 4,
    "courseMinutes": 375,
-   "availabilityWindows": 2,
+   "windowMinutes": 480,
    "freeBeforePlan": 115,
    "freeAfterPlan": 5,
    "plannedMinutes": 120,
    "plannedPlus20": 144,
+   "declaredDailyMinutes": 120,
    "taskCount": 3,
    "longestTask": 90,
    "subjectSwitches": 2,
    "tasksWithoutQuiz": 2,
    "tasksWithQuiz": 1,
-   "overlapWithCourse": 0,
-   "taskClash": 0,
    "tasks": [
     {
      "subject": "math",
@@ -199,18 +407,17 @@
    "weekNo": 7,
    "courseBlocks": 4,
    "courseMinutes": 375,
-   "availabilityWindows": 2,
+   "windowMinutes": 480,
    "freeBeforePlan": 85,
    "freeAfterPlan": 0,
    "plannedMinutes": 140,
    "plannedPlus20": 168,
+   "declaredDailyMinutes": 140,
    "taskCount": 3,
    "longestTask": 90,
    "subjectSwitches": 2,
    "tasksWithoutQuiz": 2,
    "tasksWithQuiz": 1,
-   "overlapWithCourse": 0,
-   "taskClash": 0,
    "tasks": [
     {
      "subject": "math",
@@ -241,18 +448,17 @@
    "weekNo": 7,
    "courseBlocks": 0,
    "courseMinutes": 0,
-   "availabilityWindows": 3,
+   "windowMinutes": 480,
    "freeBeforePlan": 480,
    "freeAfterPlan": 285,
    "plannedMinutes": 180,
    "plannedPlus20": 216,
+   "declaredDailyMinutes": 180,
    "taskCount": 3,
    "longestTask": 90,
    "subjectSwitches": 2,
    "tasksWithoutQuiz": 2,
    "tasksWithQuiz": 1,
-   "overlapWithCourse": 0,
-   "taskClash": 0,
    "tasks": [
     {
      "subject": "math",
@@ -283,18 +489,17 @@
    "weekNo": 7,
    "courseBlocks": 0,
    "courseMinutes": 0,
-   "availabilityWindows": 3,
+   "windowMinutes": 480,
    "freeBeforePlan": 480,
    "freeAfterPlan": 285,
    "plannedMinutes": 180,
    "plannedPlus20": 216,
+   "declaredDailyMinutes": 180,
    "taskCount": 3,
    "longestTask": 90,
    "subjectSwitches": 2,
    "tasksWithoutQuiz": 2,
    "tasksWithQuiz": 1,
-   "overlapWithCourse": 0,
-   "taskClash": 0,
    "tasks": [
     {
      "subject": "math",
@@ -318,6 +523,301 @@
      "quizQuestions": 0
     }
    ]
+  }
+ ],
+ "daysSnapshotState": [
+  {
+   "date": "2026-10-19",
+   "weekday": 1,
+   "weekNo": 7,
+   "courseBlocks": 3,
+   "courseMinutes": 285,
+   "windowMinutes": 480,
+   "freeBeforePlan": 190,
+   "freeAfterPlan": 95,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "declaredDailyMinutes": null,
+   "taskCount": 3,
+   "longestTask": 90,
+   "subjectSwitches": 2,
+   "tasksWithoutQuiz": 2,
+   "tasksWithQuiz": 1,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "evening",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 60,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 30,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-20",
+   "weekday": 2,
+   "weekNo": 7,
+   "courseBlocks": 3,
+   "courseMinutes": 280,
+   "windowMinutes": 480,
+   "freeBeforePlan": 185,
+   "freeAfterPlan": 10,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "declaredDailyMinutes": null,
+   "taskCount": 4,
+   "longestTask": 90,
+   "subjectSwitches": 3,
+   "tasksWithoutQuiz": 3,
+   "tasksWithQuiz": 1,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "morning",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 60,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "cpp",
+     "kind": "理解",
+     "minutes": 15,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 15,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "weekday": 3,
+   "weekNo": 7,
+   "courseBlocks": 2,
+   "courseMinutes": 185,
+   "windowMinutes": 480,
+   "freeBeforePlan": 265,
+   "freeAfterPlan": 155,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "declaredDailyMinutes": null,
+   "taskCount": 4,
+   "longestTask": 90,
+   "subjectSwitches": 3,
+   "tasksWithoutQuiz": 3,
+   "tasksWithQuiz": 1,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "afternoon",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 60,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "cpp",
+     "kind": "理解",
+     "minutes": 15,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 15,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-22",
+   "weekday": 4,
+   "weekNo": 7,
+   "courseBlocks": 4,
+   "courseMinutes": 375,
+   "windowMinutes": 480,
+   "freeBeforePlan": 115,
+   "freeAfterPlan": 5,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "declaredDailyMinutes": null,
+   "taskCount": 4,
+   "longestTask": 90,
+   "subjectSwitches": 3,
+   "tasksWithoutQuiz": 3,
+   "tasksWithQuiz": 1,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "afternoon",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cpp",
+     "kind": "理解",
+     "minutes": 45,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 30,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 15,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-23",
+   "weekday": 5,
+   "weekNo": 7,
+   "courseBlocks": 4,
+   "courseMinutes": 375,
+   "windowMinutes": 480,
+   "freeBeforePlan": 85,
+   "freeAfterPlan": 0,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "declaredDailyMinutes": null,
+   "taskCount": 4,
+   "longestTask": 70,
+   "subjectSwitches": 3,
+   "tasksWithoutQuiz": 3,
+   "tasksWithQuiz": 1,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 70,
+     "startWindow": "afternoon",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cpp",
+     "kind": "理解",
+     "minutes": 45,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 50,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 15,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-24",
+   "weekday": 6,
+   "weekNo": 7,
+   "courseBlocks": 0,
+   "courseMinutes": 0,
+   "windowMinutes": 480,
+   "freeBeforePlan": 480,
+   "freeAfterPlan": 285,
+   "plannedMinutes": 180,
+   "plannedPlus20": 216,
+   "declaredDailyMinutes": null,
+   "taskCount": 3,
+   "longestTask": 90,
+   "subjectSwitches": 2,
+   "tasksWithoutQuiz": 2,
+   "tasksWithQuiz": 1,
+   "tasks": [
+    {
+     "subject": "math",
+     "kind": "理解",
+     "minutes": 90,
+     "startWindow": "morning",
+     "quizQuestions": 5
+    },
+    {
+     "subject": "cs",
+     "kind": "理解",
+     "minutes": 45,
+     "startWindow": "afternoon",
+     "quizQuestions": 0
+    },
+    {
+     "subject": "english",
+     "kind": "理解",
+     "minutes": 45,
+     "startWindow": "evening",
+     "quizQuestions": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-10-25",
+   "weekday": 7,
+   "weekNo": 7,
+   "courseBlocks": 0,
+   "courseMinutes": 0,
+   "windowMinutes": 480,
+   "freeBeforePlan": 480,
+   "freeAfterPlan": 480,
+   "plannedMinutes": 0,
+   "plannedPlus20": 0,
+   "declaredDailyMinutes": null,
+   "taskCount": 0,
+   "longestTask": 0,
+   "subjectSwitches": 0,
+   "tasksWithoutQuiz": 0,
+   "tasksWithQuiz": 0,
+   "tasks": []
   }
  ]
 }
