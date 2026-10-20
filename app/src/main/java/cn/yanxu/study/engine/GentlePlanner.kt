@@ -8,7 +8,7 @@ import kotlin.math.abs
 internal object GentlePlanner {
     fun generate(s:StudySnapshot,program:StudyProgram,from:LocalDate,days:Int,notBefore:Int,asOf:LocalDate):GeneratedPlan {
         require(days in 1..84 && notBefore in 0..1440)
-        val tasks=mutableListOf<LearningTask>();val assignments=mutableListOf<TaskAssignment>();val notes=mutableListOf<String>()
+        val tasks=mutableListOf<LearningTask>();val assignments=mutableListOf<TaskAssignment>();val notes=mutableListOf<String>();val unplaced=mutableListOf<String>()
         // 只有书里所有小节都做完，才算整个知识点完成；否则继续安排下一个小节。
         val completed=s.nodes.filter{n->
             val p=s.progress(n.id)
@@ -99,11 +99,12 @@ internal object GentlePlanner {
                 else -> "当天没有足够空档"
             }
             // 1) 到期复习（含错题）先拿预算，不再让新学插队。
+            // 放不下的内容只进内部记录（unplaced），不在计划页、提醒或缺口清单里展示（PLAN06）。
             for((node,kind) in dueCandidates) {
                 if(node.id in used)continue
-                if(left<BlockPolicy.MIN_ANY){notes+="$ds 待安排：${node.title}（当天预算不足）";continue}
+                if(left<BlockPolicy.MIN_ANY){unplaced+="$ds 待安排：${node.title}（当天预算不足）";continue}
                 val placed=add(node,kind,BlockPolicy.target(node.subjectId,kind))
-                if(placed==0)notes+="$ds 待安排：${node.title}（${note(node)}）"
+                if(placed==0)unplaced+="$ds 待安排：${node.title}（${note(node)}）"
             }
             if(offset==0)s.nodes.filter{it.id.startsWith("custom-") && track(it)=="unclassified-cs"}.forEach{notes+="${it.title} 还没有归入计组、计网、数据结构或操作系统，本学期计划不会静默跳过提示。请在知识树里选择归属。"}
             // 2) 剩余预算排新学；预算 ≥90 时数学优先，否则按天轮换。
@@ -113,7 +114,7 @@ internal object GentlePlanner {
                 add(node,kind,BlockPolicy.target(node.subjectId,kind))
             }
         }
-        return GeneratedPlan(tasks,assignments,notes)
+        return GeneratedPlan(tasks,assignments,notes,unplaced)
     }
     fun track(n:SyllabusNode):String {
         val tagged=n.parentId.removePrefix("custom:").takeIf{n.parentId.startsWith("custom:")}

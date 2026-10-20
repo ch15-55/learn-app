@@ -191,6 +191,9 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val generated = Planner.generate(s, from, horizon, minute, today)
         dao.putTasks(generated.tasks); dao.putAssignments(generated.assignments)
         putRecord("plan-note:$from",generated.notes.joinToString("\n"))
+        // 放不下的内容只在内部保留：不进计划页、提醒、欠账或缺口清单（PLAN06）。
+        // 同一天多次 plan 覆盖同一条记录，不会累加重复条目。
+        putRecord("plan-unplaced:$from",generated.unplaced.joinToString("\n"))
         generated.tasks.forEach{putRecord("task-identity:${it.id}",TaskIdentity("generated",step=StudyMaterials.fields(it.customSource)["小步序号"]?.toIntOrNull() ?: 1))}
         migrateLegacyQuizBindings(snapshot().tasks)
         // R01：不仅给这次新生成的任务补卷，也要给存量未完成任务补上；

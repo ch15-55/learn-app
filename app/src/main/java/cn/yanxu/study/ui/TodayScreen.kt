@@ -175,10 +175,12 @@ import androidx.activity.result.contract.ActivityResultContracts
             MotivationPanel(vm,Voice.ROAST,masked=privacy)
             if(!record.notified)Text("系统通知未开启，狠话已留在这里。可在「我的」开启通知。",style=MaterialTheme.typography.bodySmall)
         } } }
-        s.record<String>("plan-note:$dateText")?.takeIf{it.isNotBlank() && s.versions.none{it.id==FoundationHorizon.RECORD}}?.let{note->item{SurfaceCard{
-            Text("今天放不下的复习",style=MaterialTheme.typography.titleMedium)
-            note.lineSequence().filter{it.isNotBlank()}.forEach{Text(it,style=MaterialTheme.typography.bodySmall)}
-            Text("这些复习没有丢，仍留在到期队列里，额度够时会再排。",style=MaterialTheme.typography.bodySmall)
+        // 放不下的内容只在内部保留（PLAN06）：界面不展示放不下的清单。
+        // 2.0.11 及更早的记录把“待安排：…”和别的说明混在一起，这里一并过滤掉。
+        s.record<String>("plan-note:$dateText")?.lineSequence()?.filter{it.isNotBlank() && !it.contains("待安排：")}?.toList()
+            ?.takeIf{it.isNotEmpty() && s.versions.none{it.id==FoundationHorizon.RECORD}}?.let{lines->item{SurfaceCard{
+            Text("计划里的待办提示",style=MaterialTheme.typography.titleMedium)
+            lines.forEach{Text(it,style=MaterialTheme.typography.bodySmall)}
         }}}
         if(queued.isNotEmpty() && dateText==LocalDate.now().toString())item{SurfaceCard{
             val limit=s.record<Int>("recovery-limit:$dateText")

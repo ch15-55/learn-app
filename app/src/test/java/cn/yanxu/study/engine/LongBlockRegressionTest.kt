@@ -74,7 +74,9 @@ class LongBlockRegressionTest {
         val existing=LearningTask("manual","math-008",day.toString(),"数学",15)
         val s=sample(25).copy(tasks=listOf(existing),reviews=listOf(ReviewSchedule("cs-097",day.toString())))
         val p=Planner.generate(s,day,1)
-        assertTrue("放不下的到期复习要说明原因",p.notes.any{it.contains("待安排")&&it.contains("预算")})
+        // 放不下的内容要有原因，但只进内部通道（unplaced），不进可展示的说明（notes）。
+        assertTrue("放不下的到期复习要说明原因",p.unplaced.any{it.contains("待安排")&&it.contains("预算")})
+        assertFalse("放不下的内容不能混进可展示的说明里（PLAN06）",p.notes.any{it.contains("待安排")})
     }
 
     @Test fun unfinishedBookSectionKeepsItsLocation() {

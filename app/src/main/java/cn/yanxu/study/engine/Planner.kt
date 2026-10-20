@@ -6,7 +6,17 @@ import java.time.temporal.ChronoUnit
 import kotlin.math.*
 
 data class MinuteSlot(val start: Int, val end: Int) { val duration get() = end - start }
-data class GeneratedPlan(val tasks: List<LearningTask>, val assignments: List<TaskAssignment>, val notes: List<String> = emptyList())
+data class GeneratedPlan(
+    val tasks: List<LearningTask>,
+    val assignments: List<TaskAssignment>,
+    /** 可以在界面提示的说明（例如自定义节点还没归类）。 */
+    val notes: List<String> = emptyList(),
+    /**
+     * 放不下的内容：只在内部保留，写进内部记录，不进界面（PLAN06）。
+     * 与 notes 分开，避免“放不下的清单”被当成普通说明展示到今日页。
+     */
+    val unplaced: List<String> = emptyList()
+)
 data class ReviewResult(val mastery: MasteryRecord, val review: ReviewSchedule)
 
 object Planner {
