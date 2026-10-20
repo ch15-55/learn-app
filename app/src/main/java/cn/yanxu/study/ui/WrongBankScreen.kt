@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -20,6 +21,9 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -249,7 +253,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
         queueOpen = false
     }
     // W04：节点选择器替代静默 take(40)。
-    if (nodePickerOpen) NodePickerDialog(s, nodeFilter, onConfirm = { nodeFilter = it }, onClose = { nodePickerOpen = false })
+    if (nodePickerOpen) NodePickerDialog(s, nodeFilter, onChange = { nodeFilter = it }, onClose = { nodePickerOpen = false })
     // W05：保存当前筛选。
     if (saveFilterOpen) SaveWrongFilterDialog(
         vm = vm, s = s,
@@ -439,16 +443,19 @@ private fun SaveWrongFilterDialog(
  * W04：替换主面板的 `nodesWithWrong.take(40)` 静默截断。
  * 让用户通过可滚动 + 可搜索的对话框挑选任意数量的知识点；空选表示不限知识点。
  * 学科分组显示完整节点标题，避免长标题被 .take(8) 截短后看不出区别。
+ *
+ * W04 设备实测后的设计调整：**勾选即生效**，直接写回主筛选。
+ * 原来放在对话框底部的"确定"按钮在小屏上会被挤出屏幕点不到，而且用户看不到
+ * 勾选后题量变化。改成实时生效后，既没有不可达的按钮，也不需要二次确认。
  */
 @Composable
 private fun NodePickerDialog(
     s: StudySnapshot,
-    initial: List<String>,
-    onConfirm: (List<String>) -> Unit,
+    selected: List<String>,
+    onChange: (List<String>) -> Unit,
     onClose: () -> Unit
 ) {
     var query by rememberSaveable { mutableStateOf("") }
-    var selected by rememberSaveable { mutableStateOf(initial) }
     val nodesWithWrong = remember(s.nodes, s.wrong) {
         s.nodes.filter { n -> s.wrong.any { it.nodeId == n.id } }.sortedBy { it.order }
     }
@@ -464,32 +471,42 @@ private fun NodePickerDialog(
         onDismissRequest = onClose,
         title = { Text("选择知识点（${nodesWithWrong.size} 项可选 · 已选 ${selected.size}）") },
         text = {
-            // W04 设备实测：对话框太高会把底部"确定"按钮挤出屏幕，点不到。
-            // 整体高度压到一屏内，列表自己滚动。
-            Column(Modifier.fillMaxWidth().heightIn(max = 380.dp)) {
+            Column(Modifier.fillMaxWidth().heightIn(max = 430.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("勾选即生效，关闭后按这个范围筛选；不勾选表示不限知识点。", style = MaterialTheme.typography.bodySmall)
                 Field("按标题/书名/科目搜索", query, { query = it })
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton({
-                        selected = visible.map { it.id }.toSet().let { sel -> if (sel == selected.toSet()) selected else (selected + sel).distinct() }
+                        val sel = visible.map { it.id }.toSet()
+                        onChange(if (sel == selected.toSet()) selected else (selected + sel).distinct())
                     }, enabled = visible.isNotEmpty()) { Text("本页加选") }
-                    OutlinedButton({ selected = emptyList() }) { Text("清空") }
+                    OutlinedButton({ onChange(emptyList()) }) { Text("清空") }
                 }
-                LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 230.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (visible.isEmpty()) {
-                        item {
-                            Text(
-                                if (nodesWithWrong.isEmpty()) "还没有错题挂到具体知识点；先拍题或导入。"
-                                else "没有匹配「$query」的知识点。",
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                    } else {
+                if (visible.isEmpty()) {
+                    Text(
+                        if (nodesWithWrong.isEmpty()) "还没有错题挂到具体知识点；先拍题或导入。"
+                        else "没有匹配「$query」的知识点。",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                } else {
+                    LazyColumn(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         items(visible, key = { it.id }) { n ->
                             val subjectName = s.subjects.firstOrNull { it.id == n.subjectId }?.name ?: ""
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Checkbox(n.id in selected, {
-                                    selected = if (n.id in selected) selected - n.id else selected + n.id
-                                })
+                            val on = n.id in selected
+                            // W04 设备实测：整行可点。原来只有复选框能点，点标题没反应。
+                            // 同时给这一行一个明确的无障碍标签，读屏与自动化都能唯一定位到某个知识点。
+                            Row(
+                                Modifier.fillMaxWidth()
+                                    .semantics(mergeDescendants = true) { contentDescription = "选择知识点 ${n.title}" }
+                                    .toggleable(
+                                        value = on, role = Role.Checkbox,
+                                        onValueChange = { checked ->
+                                            android.util.Log.i("NodePicker", "toggle $n.id -> $checked")
+                                            onChange(if (checked) selected + n.id else selected - n.id)
+                                        }
+                                    ),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Checkbox(on, null)
                                 Column(Modifier.weight(1f)) {
                                     Text("${n.title}${if (subjectName.isNotBlank()) "  · $subjectName" else ""}", style = MaterialTheme.typography.bodyMedium)
                                     Text(if (n.resource.isNotBlank()) "来源：${n.resource.take(40)}" else "未挂书册来源", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -498,10 +515,13 @@ private fun NodePickerDialog(
                         }
                     }
                 }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    TextButton(onClose) { Text("完成") }
+                }
             }
         },
-        confirmButton = { TextButton({ onConfirm(selected) }) { Text("确定（${selected.size}）") } },
-        dismissButton = { TextButton(onClose) { Text("取消") } }
+        confirmButton = {},
+        dismissButton = {}
     )
 }
 
