@@ -106,9 +106,9 @@ import kotlinx.coroutines.launch
     var showUndo by rememberSaveable(id){mutableStateOf(false)}
     var undoReason by rememberSaveable(id){mutableStateOf("")}
     var undoCorrect by rememberSaveable(id){mutableStateOf(false)}
-    // W01：卡住对话框的"打开书签"会请求滚到本页书签/资料区，"查看英语生词"打开词汇本对话框。
+    // W01：卡住对话框的"打开书签"会打开书签编辑对话框，"查看英语生词"打开词汇本对话框。
     var vocabOpen by rememberSaveable(id){mutableStateOf(false)}
-    var bookmarkFocusRequest by rememberSaveable(id){mutableIntStateOf(0)}
+    var bookmarkOpen by rememberSaveable(id){mutableStateOf(false)}
     val wrongImage=images.find{it.id==wrongImageId}
     val preview=images.find{it.id==previewId}
     val deleting=images.find{it.id==deletingId}
@@ -135,12 +135,6 @@ import kotlinx.coroutines.launch
     }
     val list=rememberLazyListState()
     val scope=rememberCoroutineScope()
-    // W01：书签聚焦请求触发后滚到"这${task.minutes}分钟只做这些"区域，包含 BookProgressPanel。
-    LaunchedEffect(bookmarkFocusRequest) {
-        if (bookmarkFocusRequest == 0) return@LaunchedEffect
-        val target = list.layoutInfo.totalItemsCount - 1  // 资料/书签卡位于最末段
-        if (target > 0) list.animateScrollToItem(target)
-    }
     // R03：横屏（矮屏）不靠留白撑页面，先让任务与本步动作进入首屏；字号仍按用户系统设置。
     val shortScreen=LocalConfiguration.current.screenHeightDp<520
     Column(Modifier.fillMaxSize().imePadding()) {
@@ -370,14 +364,15 @@ import kotlinx.coroutines.launch
         vm, s, task,
         close = { stuckOpen = false },
         onOpenFormula = { stuckOpen = false; formulaOpen = true },
-        // 滚动到本页资料/书签区（W01）：就地编辑书签，不另开资料系统。
-        onOpenBookmark = { stuckOpen = false; bookmarkFocusRequest++ },
+        // W01：打开真正可见的书签编辑对话框（任务页的书签区默认折叠，滚过去看不到）。
+        onOpenBookmark = { stuckOpen = false; bookmarkOpen = true },
         // 英语任务才挂词汇本；其他科目点这个按钮会被 StuckDialog 隐藏。
         onOpenVocab = { stuckOpen = false; vocabOpen = true },
         // 学习工具盒路由到 hub 的"工具"标签（index 5）。
         onOpenHub = { stuckOpen = false; onOpenHub(5) }
     )
     if(vocabOpen)VocabBookDialog(vm,s){vocabOpen=false}
+    if(bookmarkOpen)TaskBookmarkDialog(vm,s,node){bookmarkOpen=false}
     if(swapOpen)SwapTaskDialog(vm,s,task){swapOpen=false}
     if(formulaOpen)FormulaDialog(vm,task.id){formulaOpen=false}
     if(showWrong)WrongEditor(vm,task,wrongImage){showWrong=false}

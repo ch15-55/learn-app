@@ -223,8 +223,17 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     }
     if (ruleOpen) WrongRuleDialog(vm, rule) { ruleOpen = false }
     detailId?.let { id ->
-        s.wrong.find { it.id == id }?.let { wrong ->
-            WrongBankDetail(vm, s, wrong, openTask = openTask, close = { detailId = null }, onOpenAiSettings = onOpenAiSettings, onAskAi = onAskAi)
+        val target = s.wrong.find { it.id == id }
+        if (target != null) {
+            WrongBankDetail(vm, s, target, openTask = openTask, close = { detailId = null }, onOpenAiSettings = onOpenAiSettings, onAskAi = onAskAi)
+        } else {
+            // W02：目标已删除/已撤回时如实说明，不静默开别的对象。
+            AlertDialog(
+                onDismissRequest = { detailId = null },
+                title = { Text("这道错题已经不在了") },
+                text = { Text("它可能已被删除、撤回或归档。下面仍是当前筛选下的其它错题。") },
+                confirmButton = { TextButton({ detailId = null }) { Text("知道了") } }
+            )
         }
     }
     if (reviewOpen && reviewIds.isNotEmpty()) {

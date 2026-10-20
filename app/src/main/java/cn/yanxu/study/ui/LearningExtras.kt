@@ -357,7 +357,12 @@ fun StuckDialog(
                                 OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("打开书签与下次位置") }
                             }
                         } else {
-                            Text("这条任务没有记录书名/章节。请在任务页材料区补全，或继续用提示完成这一步。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                            // W01 设备实测发现：任务还没记录书名/章节时，这里原本一个入口都不给。
+                            // 但任务页的书签区正是用来补全书名/章节和接着读的位置的，必须给入口。
+                            Text("这条任务还没有记录书名/章节。下面可直接到书签区补全，再继续学。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (onOpenBookmark != null) {
+                                OutlinedButton({ close(); onOpenBookmark() }, Modifier.fillMaxWidth()) { Text("去书签区补全书名与位置") }
+                            }
                         }
                         if (onOpenFormula != null) {
                             OutlinedButton({ close(); onOpenFormula() }, Modifier.fillMaxWidth()) { Text("打开公式速查（辅助）") }

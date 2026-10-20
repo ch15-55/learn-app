@@ -138,12 +138,13 @@ private fun ConceptCardsTab(vm: StudyViewModel, s: StudySnapshot) {
     var filter by rememberSaveable { mutableStateOf("") }
     // W02：聊天结果携带的概念卡 ID，进概念卡 tab 时直接打开详情/编辑。
     val pendingFocus by vm.pendingFocus.collectAsState()
+    var focusMissing by remember { mutableStateOf(false) }
     LaunchedEffect(pendingFocus) {
         val pf = pendingFocus
         if (pf?.kind == "note") {
             val card = cards.firstOrNull { it.id == pf.id }
             vm.consumeFocus()
-            if (card != null) editing = card
+            if (card != null) editing = card else focusMissing = true
         }
     }
     val visible = cards.filter {
@@ -175,6 +176,15 @@ private fun ConceptCardsTab(vm: StudyViewModel, s: StudySnapshot) {
         }
     }
     if (adding || editing != null) ConceptCardEditor(vm, s, editing) { adding = false; editing = null }
+    // W02：目标概念卡已被删除/撤回时如实说明，不静默开同名其它卡片。
+    if (focusMissing) {
+        AlertDialog(
+            onDismissRequest = { focusMissing = false },
+            title = { Text("这张概念卡已经不在了") },
+            text = { Text("它可能已被删除或撤回。下面仍是现有的概念卡。") },
+            confirmButton = { TextButton({ focusMissing = false }) { Text("知道了") } }
+        )
+    }
     deleting?.let { card ->
         Confirm("删除这张概念卡？", "只删除你自己写的这张卡；不会改任务、错题或掌握度。", { deleting = null }, {
             vm.actResult({ vm.repo.dao.deleteVersion("concept-card:${card.id}") }) { err ->
