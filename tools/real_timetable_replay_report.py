@@ -111,8 +111,8 @@ def render_week(days: list[dict], title: str) -> list[str]:
         f"占用率 {total_sched / total_budget:.1%}（合计口径只作参考，判定看最忙一天）。"
     )
     out.append(
-        f"- +20% 压力场景：已排 {total_sched} → {stress} 分钟，与真正空档 {total_free} 分钟相比"
-        f"{'仍有富余' if stress <= total_free else '将超出空档'}。这是敏感性场景，不是实测误差。"
+        f"- +20% 压力场景：已排 {total_sched} → {stress} 分钟。"
+        "**这是敏感性情景，不是实测误差**；周合计有富余不代表每一天都富余，逐日见下表。"
     )
     infeasible = [r for r in days if r["verdict"].startswith("不可完成")]
     tight = [r for r in days if r["verdict"].startswith("紧张")]
@@ -120,6 +120,43 @@ def render_week(days: list[dict], title: str) -> list[str]:
         out.append("- 不可完成日：" + "、".join(f"{r['date']}（{r['verdict']}）" for r in infeasible))
     if tight:
         out.append("- 紧张但可完成日：" + "、".join(f"{r['date']}（{r['verdict']}）" for r in tight))
+    out.append("")
+    out += pressure_table(days)
+    return out
+
+
+def pressure_table(days: list[dict]) -> list[str]:
+    """逐日压力对账。
+
+    分母只用「真正空档」：窗口并集减去课程 ±15 分钟缓冲的并集。
+    缓冲在这里已经扣过一次，任务间隔是排位约束，不再重复扣，避免混用分母。
+    """
+    out = ["#### 逐日压力对账（+20% 只是敏感性情景）", ""]
+    out.append("| 日期 | 基准占用 | 压力占用(+20%) | 真正空档 | 压力后余量 | 结论 |")
+    out.append("|---|---:|---:|---:|---:|---|")
+    short = []
+    for row in days:
+        base = inum(row["scheduledMinutes"])
+        stress = round(base * SENSITIVITY)
+        free = inum(row["freeGapMinutes"])
+        margin = free - stress
+        short.append((row, margin))
+        out.append(
+            f"| {row['date']} | {base} | {stress} | {free} | {margin:+d} | "
+            f"{'压力情景下不够' if margin < 0 else '压力情景下仍有富余'} |"
+        )
+    out.append("")
+    negatives = [(r, m) for r, m in short if m < 0]
+    if negatives:
+        out.append(
+            "压力情景下当天不够用的日子：" + "、".join(f"{r['date']}（缺 {abs(m)} 分钟）" for r, m in negatives) + "。"
+        )
+        out.append(
+            "这说明**周合计的富余掩盖了单日不足**。要靠调整当天题量/步长或留缓冲，"
+            "但没有真实耗时样本前不擅自加量或重排（minutes 已含小测与订正，不再机械加 15 分钟）。"
+        )
+    else:
+        out.append("压力情景下每一天都还有富余。")
     out.append("")
     return out
 
@@ -189,6 +226,25 @@ def section_week(days: list[dict]) -> list[str]:
     out.append("")
     out.append(f"- 计划覆盖 {len(days)} 天；其中 {sum(1 for r in days if r['verdict'].startswith('不可完成'))} 天判为不可完成，"
                f"{sum(1 for r in days if r['verdict'].startswith('紧张'))} 天判为紧张但可完成。")
+    out.append("")
+    shortfalls = [(r, inum(r["freeGapMinutes"]) - round(inum(r["scheduledMinutes"]) * SENSITIVITY)) for r in days]
+    shortfalls = [(r, m) for r, m in shortfalls if m < 0]
+    out.append(f"### 全计划 {len(days)} 天的压力情景小结")
+    out.append("")
+    if shortfalls:
+        out.append(
+            f"其中 **{len(shortfalls)} 天**在 +20% 压力情景下当天排不下（合计缺 {sum(abs(m) for _, m in shortfalls)} 分钟，"
+            f"最多的一天缺 {max(abs(m) for _, m in shortfalls)} 分钟）："
+            + "、".join(f"{r['date']}" for r, _ in shortfalls[:12])
+            + ("……" if len(shortfalls) > 12 else "")
+            + "。"
+        )
+        out.append(
+            "这是**敏感性情景**，不是实测超载：学生真实完成速度尚无样本。"
+            "在有可靠耗时数据之前不擅自减少题量、调整步长或全面加量。"
+        )
+    else:
+        out.append("全计划没有一天在 +20% 压力情景下排不下。")
     out.append("")
     return out
 

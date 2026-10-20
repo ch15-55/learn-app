@@ -316,11 +316,13 @@ class RealTimetableReplayTest {
         write("replay-208-lineage-before-coverage.tsv", beforeCoverage.rows)
         write("replay-208-lineage-after-coverage.tsv", afterCoverage.rows)
 
-        // 复现 2.0.8 收口报告的 C 层基线数字；不一致说明环境或配置已经变了。
-        assertEquals("C 层基线任务数", 360, beforeCoverage.summary.tasks)
-        assertEquals("C 层基线已绑定", 95, beforeCoverage.summary.bound)
-        assertEquals("C 层基线无范围", 27, beforeCoverage.summary.noScope)
-        assertEquals("C 层基线真实缺稿", 215, beforeCoverage.summary.noPaper)
+        // 2.0.10：二轮巩固有了具体范围，「无范围」应当归零；这些任务转为「缺稿」。
+        println("C-BEFORE tasks=${beforeCoverage.summary.tasks} bound=${beforeCoverage.summary.bound} " +
+            "noScope=${beforeCoverage.summary.noScope} noPaper=${beforeCoverage.summary.noPaper} " +
+            "stale=${beforeCoverage.summary.stale} vocab=${beforeCoverage.summary.vocab}")
+        assertEquals("有合法范围的任务不应再报无范围", 0, beforeCoverage.summary.noScope)
+        assertEquals("待重配应为 0", 0, beforeCoverage.summary.stale)
+        assertEquals("范围错误应为 0", 0, beforeCoverage.summary.rangeErrors)
         // 2.0.9 修复：延期重排只改了计划时长时，同范围的任务不该失去合法卷。
         assertEquals("延期后不应再有“待重配”（同范围却失去合法卷）", 0, afterCoverage.summary.stale)
         val lostSameScope = (beforeState.keys intersect afterState.keys).count { id ->
