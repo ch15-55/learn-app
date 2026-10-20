@@ -464,7 +464,9 @@ private fun NodePickerDialog(
         onDismissRequest = onClose,
         title = { Text("选择知识点（${nodesWithWrong.size} 项可选 · 已选 ${selected.size}）") },
         text = {
-            Column(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
+            // W04 设备实测：对话框太高会把底部"确定"按钮挤出屏幕，点不到。
+            // 整体高度压到一屏内，列表自己滚动。
+            Column(Modifier.fillMaxWidth().heightIn(max = 380.dp)) {
                 Field("按标题/书名/科目搜索", query, { query = it })
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton({
@@ -472,7 +474,7 @@ private fun NodePickerDialog(
                     }, enabled = visible.isNotEmpty()) { Text("本页加选") }
                     OutlinedButton({ selected = emptyList() }) { Text("清空") }
                 }
-                LazyColumn(modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 230.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (visible.isEmpty()) {
                         item {
                             Text(
