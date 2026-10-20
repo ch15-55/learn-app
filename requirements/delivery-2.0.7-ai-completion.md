@@ -217,7 +217,14 @@ APK、完整数据库与敏感原始日志留在忽略目录，不入库。
 ## 八、Git 与产物
 
 - 分支：`main`，远端 `https://github.com/ch15-55/learn-app`
-- 提交：分批提交（源码 → 测试 → 文档/证据 → 版本与清单），提交前执行 `python tools/git_backup_check.py`
-- 不暂存他人未跟踪的题稿与脚本（`drafts/**` 等保持未跟踪）
-- 推送后核对 `git rev-parse HEAD` 与 `git ls-remote origin refs/heads/main`
-- 提交 SHA 与推送结果：待填（见文末交付说明）
+- 提交（分批）：
+  - `9c4941c` feat(ai): 源码、版本号与 `VERSIONING.md`（A01–A06 + F10 新领域，23 → 36 工具）
+  - `225a6aa` test: 设备保护默认拒绝、四个新设备套件、`AiProtocolTest` 扩充
+  - `f8dd719` docs: 交付文档、65 条矩阵、证据目录、`dist/manifest.json`
+- 提交前均执行 `python tools/git_backup_check.py`，三次均为 `problems=0`
+- 推送：`b37cb11..f8dd719  main -> main`，成功
+- 本地 `git rev-parse HEAD` = `f8dd719f9870c3aaf32886e13ef76ebd1e092f1c`
+- 远端 `git ls-remote origin refs/heads/main` = `f8dd719f9870c3aaf32886e13ef76ebd1e092f1c`（一致）
+- 未纳入他人改动：`drafts/_qc-dump/`、`drafts/task-quizzes/_dump_batch-*.txt`、`drafts/task-quizzes/_qc_dump.py`、`drafts/task-quizzes/_qc_scan.py`、`tools/verify_205_release.py`、`tools/verify_h6_cpp_outputs.py` 保持未跟踪，未暂存、未清理
+- APK 本体按 `.gitignore`（`dist/*.apk`）不入库；`dist/*.apk.sha256` 与 `dist/manifest.json` 记录真实哈希
+- Git 快照不等于已通过验收，也不代替手机学习数据备份
