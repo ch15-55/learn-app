@@ -72,11 +72,14 @@ object AppliedQuiz {
                 val k=r.nextInt(3,6)
                 val n=r.nextInt(5,12)
                 val cycles=k+n-1
+                // 非流水执行 n 条指令需 n×k 个周期；流水需 k+n−1 个周期；加速比=(n×k)/(k+n−1)。
+                // 原实现把非流水周期写成 k（少了指令数 n），既算错也可能在 k==n 时与 n 选项撞成重复项。
+                val noPipeCycles=n*k
                 val speed=((n.toDouble()*k)/cycles)
                 val speedText=String.format(java.util.Locale.US,"%.2f",speed)
-                val noPipeText=String.format(java.util.Locale.US,"%.2f",k.toDouble())
+                val noPipeText=String.format(java.util.Locale.US,"%.2f",noPipeCycles.toDouble())
                 listOf(q(1,"$k 段流水线，每段 1 个周期，连续执行 $n 条指令需要多少周期？",listOf((n*k).toString(),cycles.toString(),(n+k).toString(),(cycles+2).toString()),1,"首条填满 $k 段，之后每条加 1 个周期：$k+$n−1 = $cycles。"),
-                    q(2,"上述流水线的加速比约为？",listOf(noPipeText,speedText,"$n","1.00"),1,"非流水 $n×$k 周期，流水 $cycles 周期，比值为 $speedText。"),
+                    q(2,"上述流水线的加速比约为？",listOf(noPipeText,speedText,"$n","1.00"),1,"非流水 $n×$k=$noPipeCycles 周期，流水 $cycles 周期，比值 ${noPipeCycles}/$cycles=$speedText。"),
                     q(3,"流水线中「后一条指令需要前一条的结果」属于哪类冒险？",listOf("结构冒险","数据冒险","控制冒险","存储冒险"),1,"这是数据冒险（RAW），需要转发或停顿解决。"))
             }
             "cs-119"->{
@@ -109,10 +112,15 @@ object AppliedQuiz {
             }
             "cs-126"->{
                 val ssthresh=r.nextInt(16,31)
-                val rounds=32-Integer.numberOfLeadingZeros(ssthresh-1)
+                // 慢启动每轮翻倍：1→2→4→…→2^k。首次达到 ssthresh 的轮数是满足 2^k>=ssthresh 的最小 k，
+                // 即 ceil(log2(ssthresh))。原来的 32-numberOfLeadingZeros(ssthresh-1) 算的是位长，
+                // 与轮数无关，会让答案恒为 27/28（恒错）。
+                var rounds=0
+                var reach=1
+                while(reach<ssthresh){ reach*=2; rounds++ }
                 val cwnd=r.nextInt(8,15)
                 val half=maxOf(2,cwnd/2)
-                listOf(q(1,"慢启动初始 cwnd=1 MSS、ssthresh=$ssthresh MSS，每轮翻倍。第几轮首次达到 ssthresh？",listOf(rounds.toString(),(rounds-1).toString(),(rounds+2).toString(),"$ssthresh"),0,"1→2→4→…→2^k，2^k≥$ssthresh 的最小轮数是 $rounds。"),
+                listOf(q(1,"慢启动初始 cwnd=1 MSS、ssthresh=$ssthresh MSS，每轮翻倍。第几轮首次达到 ssthresh？",listOf(rounds.toString(),(rounds-1).toString(),(rounds+2).toString(),"$ssthresh"),0,"1→2→4→…→2^k，取满足 2^k≥$ssthresh 的最小 k，即 $rounds 轮（1→2→4→8→16）。"),
                     q(2,"超时发生时 cwnd=$cwnd MSS，超时后 cwnd 与 ssthresh 分别变为？",listOf("1 MSS 与 $half MSS","1 MSS 与 $ssthresh MSS","$cwnd 与 $half MSS","$cwnd 与 $ssthresh MSS"),0,"超时后 cwnd 置 1 MSS 重新慢启动；ssthresh 取超时前窗口的一半，即 ${cwnd}÷2=${half} MSS。"),
                     q(3,"快重传的触发条件是？",listOf("收到 3 个重复 ACK","超时定时器到期","收到 1 个重复 ACK","发送窗口用尽"),0,"连续 3 个重复 ACK 说明后续报文丢失，立即重传而不等超时。"))
             }
