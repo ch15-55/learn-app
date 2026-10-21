@@ -1,0 +1,94 @@
+{
+  "date": "2026-10-21",
+  "apk": {
+    "version": "2.0.14",
+    "versionCode": 57,
+    "sha256": "bcb798d15cc078dcb2b350466c8b1211f251de6ff073e464d5b90683bb7916cf",
+    "bytes": 19066987,
+    "identityBeforeAfterEqual": true
+  },
+  "device": {
+    "avd": "yanxu-live-reflow",
+    "serial": "emulator-5678",
+    "api": 33
+  },
+  "scope": "Real model through production ViewModel, protocol, repository and HTTPS; lifecycle/key provider and local confirmations driven by instrumentation. No claim of full UI click-path acceptance.",
+  "realService": {
+    "provider": "DeepSeek",
+    "model": "deepseek-flash",
+    "modelsGetRequests": 1,
+    "hostGenerationRequests": 1,
+    "deviceGenerationRequests": 16,
+    "generationRequests": 17,
+    "allRequests": 18,
+    "promptTokens": 35820,
+    "completionTokens": 3017,
+    "totalTokens": 38837,
+    "cacheHitTokens": 29696,
+    "actualCostCny": null,
+    "billingNote": "Actual billing was not queried; do not report zero cost or a verified price estimate."
+  },
+  "runs": [
+    {
+      "file": "partial-negation-failure.json",
+      "generationRequests": 3,
+      "assertions": [],
+      "failures": [
+        {
+          "kind": "failure",
+          "class": "AssertionError",
+          "message": "Expected actual model update"
+        }
+      ]
+    },
+    {
+      "file": "query-limit-failure.json",
+      "generationRequests": 7,
+      "assertions": [
+        "note_precise_update_readback_undo"
+      ],
+      "failures": [
+        {
+          "kind": "failure",
+          "class": "IllegalStateException",
+          "message": "Real model did not propose data.update"
+        }
+      ]
+    },
+    {
+      "file": "representative-success.json",
+      "generationRequests": 6,
+      "assertions": [
+        "data_preview_confirm_undo",
+        "delete_cancel_confirm_undo",
+        "readonly_zero_business_writes",
+        "real_synthetic_image_recognition"
+      ],
+      "failures": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "RAI01",
+      "severity": "P1",
+      "state": "reproduced_not_fixed",
+      "issue": "Entity-specific negative instruction misclassified as global read-only."
+    },
+    {
+      "id": "RAI02",
+      "severity": "P2",
+      "state": "reproduced_not_fixed",
+      "issue": "Model-facing tool catalog omits query limit 1..50; actual generated limit=100 is rejected and stops the round."
+    }
+  ],
+  "credentialHandling": {
+    "embeddedInSource": false,
+    "persistedInDeviceKeyStore": false,
+    "includedInGit": false,
+    "delivery": "One-use loopback socket, memory only; closed after test."
+  },
+  "appSourceChanged": false,
+  "appVersionChanged": false,
+  "fullUiAcceptance": false,
+  "scoreRecomputed": false
+}

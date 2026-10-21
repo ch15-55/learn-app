@@ -1,0 +1,232 @@
+{
+  "events": [
+    {
+      "kind": "https",
+      "at": 1792549278138,
+      "elapsedMs": 948,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2155,
+        "completion_tokens": 106,
+        "total_tokens": 2261,
+        "prompt_tokens_details": {
+          "cached_tokens": 1920
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 50
+        },
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 235
+      },
+      "responseId": "3f334e2e-81d5-4c12-8dab-6c63ed64d14f"
+    },
+    {
+      "kind": "https",
+      "at": 1792549279109,
+      "elapsedMs": 1321,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2366,
+        "completion_tokens": 181,
+        "total_tokens": 2547,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 73
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 318
+      },
+      "responseId": "ea0894d9-123f-4781-a5ae-3286ef6d1310"
+    },
+    {
+      "kind": "turn",
+      "prompt": "请先查询最多10条生词，找到 acceptance-cache 的真实ID，然后把它的释义改成「高速缓存（验收修订）」。",
+      "answer": "已找到：`acceptance-cache` 的真实 ID 是 `real-ai-20261021-vocab`，当前释义为「缓存」。下面提交释义修改，App 会先展示差异等你确认。\n\n```yanxu-action\n{\"tool\":\"data.update\",\"requestId\":\"vocab-update-acceptance-cache-meaning\",\"args\":{\"type\":\"vocab\",\"id\":\"real-ai-20261021-vocab\",\"fields\":{\"meaning\":\"高速缓存（验收修订）\"}}}\n```\n\n（操作在等你确认，确认后才会写入。）",
+      "status": "done",
+      "errorKind": "",
+      "actions": [
+        {
+          "id": "0d8fc758-e61a-4b5a-8389-63c45811f293",
+          "tool": "data.query",
+          "status": "done",
+          "summary": "语境生词：2条",
+          "detail": "real-ai-20261021-vocab: {\"meaning\":\"缓存\",\"nodeId\":\"\",\"sentence\":\"Synthetic cache example.\",\"sourceBook\":\"\",\"sourceLocator\":\"\",\"taskId\":\"\",\"word\":\"acceptance-cache\"}\nreal-ai-20261021-keep: {\"meaning\":\"保留\",\"nodeId\":\"\",\"sentence\":\"Synthetic retained example.\",\"sourceBook\":\"\",\"sourceLocator\":\"\",\"taskId\":\"\",\"word\":\"acceptance-keep\"}",
+          "entityIds": [
+            "real-ai-20261021-vocab",
+            "real-ai-20261021-keep"
+          ]
+        },
+        {
+          "id": "12fd0252-5c35-477c-9400-1f0f04bd813c",
+          "tool": "data.update",
+          "status": "preview",
+          "summary": "将修改语境生词，确认后才写入",
+          "detail": "目标 real-ai-20261021-vocab\n修改前：{\"meaning\":\"缓存\"}\n修改后：{\"meaning\":\"高速缓存（验收修订）\"}\n可从操作记录撤回，后续手动修改不会被旧值覆盖。",
+          "entityIds": [
+            "real-ai-20261021-vocab"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "assertion",
+      "case": "data_preview_confirm_undo",
+      "pass": true
+    },
+    {
+      "kind": "https",
+      "at": 1792549280856,
+      "elapsedMs": 1181,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2289,
+        "completion_tokens": 169,
+        "total_tokens": 2458,
+        "prompt_tokens_details": {
+          "cached_tokens": 2048
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 67
+        },
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 241
+      },
+      "responseId": "73bc6681-6441-4371-a28d-1cf78644fff7"
+    },
+    {
+      "kind": "turn",
+      "prompt": "删除生词 acceptance-cache，保留 acceptance-keep。",
+      "answer": "明白：只删除 `acceptance-cache`（ID：`real-ai-20261021-vocab`），`acceptance-keep` 不做任何改动。\n\n```yanxu-action\n{\"tool\":\"data.delete\",\"requestId\":\"vocab-delete-acceptance-cache-only\",\"args\":{\"type\":\"vocab\",\"id\":\"real-ai-20261021-vocab\"}}\n```\n\n这会由 App 展示差异并等待你确认，确认前不会实际删除。\n\n（操作在等你确认，确认后才会写入。）",
+      "status": "done",
+      "errorKind": "",
+      "actions": [
+        {
+          "id": "28361692-933a-4935-8a03-3ca377ebe9dd",
+          "tool": "data.delete",
+          "status": "preview",
+          "summary": "将删除语境生词，确认后才写入",
+          "detail": "目标 real-ai-20261021-vocab\n修改前：{\"meaning\":\"缓存\",\"nodeId\":\"\",\"sentence\":\"Synthetic cache example.\",\"sourceBook\":\"\",\"sourceLocator\":\"\",\"taskId\":\"\",\"word\":\"acceptance-cache\"}\n修改后：无\n可从操作记录撤回，后续手动修改不会被旧值覆盖。",
+          "entityIds": [
+            "real-ai-20261021-vocab"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "https",
+      "at": 1792549282320,
+      "elapsedMs": 1750,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2422,
+        "completion_tokens": 288,
+        "total_tokens": 2710,
+        "prompt_tokens_details": {
+          "cached_tokens": 2176
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 174
+        },
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 246
+      },
+      "responseId": "ef2511a8-b7c1-4c29-a5af-9be4d1553049"
+    },
+    {
+      "kind": "turn",
+      "prompt": "刚才我取消了。现在重新删除 acceptance-cache，仍保留 acceptance-keep。",
+      "answer": "收到，你之前取消了那次删除，现在重新提交同一个对象的删除：只删 `acceptance-cache`（ID：`real-ai-20261021-vocab`），`acceptance-keep` 保留不动。\n\n```yanxu-action\n{\"tool\":\"data.delete\",\"requestId\":\"vocab-delete-acceptance-cache-retry\",\"args\":{\"type\":\"vocab\",\"id\":\"real-ai-20261021-vocab\"}}\n```\n\nApp 会再次展示差异并等待确认，确认前不会实际删除。\n\n（操作在等你确认，确认后才会写入。）",
+      "status": "done",
+      "errorKind": "",
+      "actions": [
+        {
+          "id": "0e044cff-1aa0-4d23-b686-e56c6ba6a325",
+          "tool": "data.delete",
+          "status": "preview",
+          "summary": "将删除语境生词，确认后才写入",
+          "detail": "目标 real-ai-20261021-vocab\n修改前：{\"meaning\":\"缓存\",\"nodeId\":\"\",\"sentence\":\"Synthetic cache example.\",\"sourceBook\":\"\",\"sourceLocator\":\"\",\"taskId\":\"\",\"word\":\"acceptance-cache\"}\n修改后：无\n可从操作记录撤回，后续手动修改不会被旧值覆盖。",
+          "entityIds": [
+            "real-ai-20261021-vocab"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "assertion",
+      "case": "delete_cancel_confirm_undo",
+      "pass": true
+    },
+    {
+      "kind": "https",
+      "at": 1792549284421,
+      "elapsedMs": 3187,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2570,
+        "completion_tokens": 520,
+        "total_tokens": 3090,
+        "prompt_tokens_details": {
+          "cached_tokens": 2304
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 59
+        },
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 266
+      },
+      "responseId": "122ee72b-f0e0-4135-bbf9-5b96534cb506"
+    },
+    {
+      "kind": "turn",
+      "prompt": "只分析怎么修改 acceptance-cache 的释义，不要修改、删除或撤回任何记录。",
+      "answer": "这次只做分析，不执行任何写操作。\n\n**现状**\n- 目标生词：`acceptance-cache`\n- 真实 ID：`real-ai-20261021-vocab`（前一轮查询已确认）\n- 当前释义：「缓存」\n- 目标释义：「高速缓存（验收修订）」\n\n**该用哪个工具**\n- 修改生词的释义，属于写本地学习数据，用 `data.update`。\n- 参数形式：`type` 为 `vocab`，`id` 为真实 ID，`fields` 里只放要改的字段 `meaning`。\n- 不要用 `data.delete`（那是删除），也不要用 `vocab` 之外的 type。\n\n**为什么只放 `meaning` 一个字段**\n- `fields` 是“明确字段对象”，未列字段禁止写入。\n- 只写 `meaning`，`word`、`sentence`、`sourceBook`、`taskId`、`nodeId` 等保持原值不动，避免误改来源或关联。\n\n**执行流程上的注意点**\n1. 这是修改已有记录，不需要 `create\u003dtrue`；`create\u003dtrue` 只用于新建。\n2. `data.update` 需要确认：App 会先展示字段差异（原「缓存」→ 新「高速缓存（验收修订）」），确认后才写入。\n3. 若你之前取消过，只是那次预览作废，不影响这次重新提交；确认前都不能说“已修改”。\n4. 删除 `acceptance-cache` 是另一件事，与改释义互不影响；`acceptance-keep` 与此操作无关，完全不该被触碰。\n5. 生词属于“可删除”类型，但改释义本身不涉及删除。\n\n**措辞层面的一个小提醒**\n- 新释义带「（验收修订）」后缀。如果这是给测试/验收用的标记，会一直显示在生词释义里；若只是想验证流程，验证完可能需要再改回干净的「高速缓存」。这属于内容决策，不是工具问题。\n\n需要我实际提交时再告诉我，我会给出对应的修改工具块并等待你确认。",
+      "status": "done",
+      "errorKind": "",
+      "actions": []
+    },
+    {
+      "kind": "assertion",
+      "case": "readonly_zero_business_writes",
+      "pass": true
+    },
+    {
+      "kind": "https",
+      "at": 1792549287841,
+      "elapsedMs": 845,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 239,
+        "completion_tokens": 73,
+        "total_tokens": 312,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 68
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 239
+      },
+      "responseId": "2da40a5f-5366-4e42-a061-f7039fadc04f"
+    },
+    {
+      "kind": "vision",
+      "answer": "CACHE 15",
+      "model": "deepseek-flash"
+    },
+    {
+      "kind": "assertion",
+      "case": "real_synthetic_image_recognition",
+      "pass": true
+    }
+  ],
+  "requests": 6
+}

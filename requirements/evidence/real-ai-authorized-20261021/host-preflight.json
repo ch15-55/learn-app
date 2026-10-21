@@ -1,0 +1,42 @@
+{
+  "authentication": {
+    "at": "2026-10-21T02:10:35.918Z",
+    "http": 200,
+    "models": [
+      {
+        "id": "deepseek-flash",
+        "input_modalities": [
+          "text",
+          "image"
+        ]
+      },
+      {
+        "id": "deepseek-v4-pro",
+        "input_modalities": [
+          "text"
+        ]
+      }
+    ]
+  },
+  "generation": {
+    "at": "2026-10-21T02:11:04.625Z",
+    "http": 200,
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 43,
+      "completion_tokens": 3,
+      "total_tokens": 46,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 43
+    },
+    "reply": "连接成功"
+  },
+  "costCny": null,
+  "costNote": "Generated requests are potentially billable; actual billing not obtained. No price-based estimate claimed."
+}
