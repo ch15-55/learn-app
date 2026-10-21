@@ -10,7 +10,10 @@ The delegate mode exists because the runtime hard-caps this session at 4
 concurrent child agents. If a worker can open its own children, a single
 slot can carry several workers at once.
 
-    python tools/make_phase1_prompt.py phase1-read-09
+The per-shard unit lists are written to
+requirements/medium-plus-2026-10-21/shards/<group>.part-K.txt so the
+sub-agent prompt stays a short fixed template with two substitutions.
+
     python tools/make_phase1_prompt.py phase1-read-09 --delegate 3
 """
 from __future__ import annotations
@@ -21,10 +24,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "requirements" / "medium-plus-2026-10-21"
+SHARD_DIR = BASE / "shards"
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-SHARD_INSTRUCTIONS = """你是「全量审改至考研中等及以上」项目的**阶段一通读审稿人**，负责 **{group}** 组的第 {index} 分片。
+SHARD_PROMPT = """你是「全量审改至考研中等及以上」项目的**阶段一通读审稿人**，负责 **{group}** 组的第 {index} 分片。
 
 工作目录（项目根）：`F:\\学习app`（Windows，PowerShell 7）。所有路径用该绝对路径。
 
@@ -34,16 +38,12 @@ SHARD_INSTRUCTIONS = """你是「全量审改至考研中等及以上」项目�
    （工作流、跨题检查、台账结构、完成标准）
 2. `F:\\学习app\\requirements\\medium-plus-2026-10-21\\AUDIT_CRITERIA.md` — 判定标准
    （中等及以上的定义、学科核查重点、五分状态口径）
-3. `F:\\学习app\\requirements\\medium-plus-2026-10-21\\batches\\{group}.json` — 你的分片清单
-   （`units[]` 是全部源稿；**你只做下面列出的这 {count} 份**）
-
-### 你的分片（{count} 份源稿 / {questions} 道题）
-
-{units}
+3. `{shard_file}` — **你的分片清单**（你负责的源稿逐条列出；`units[]` 全量在
+   `batches\\{group}.json` 里，但**你只做分片清单上这些**）
 
 ### 任务
 
-对上面**每一份**源稿、**每一道题**逐题通读并记录（**只读不改题**）：
+对分片清单上**每一份**源稿、**每一道题**逐题通读并记录（**只读不改题**）：
 
 1. **读题**：任务卷读 `questions.json` + `manifest.json` + `review.md`；知识点稿读单个 JSON。
 2. **盲解**：先遮住原答案与解析独立求解，写下关键推导、反例、代码输出或文本证据。
@@ -88,9 +88,26 @@ SHARD_INSTRUCTIONS = """你是「全量审改至考研中等及以上」项目�
 
 ### 最终回复格式
 
-一行汇总：`{group} part-{index} | 源稿 {count} 份 | 题目 {questions} 道 | 状态分布（学术通过 x / 中等以上 y / 范围待核实 z / 待重写 w / 接入阻塞 v）`。
+一行汇总：`{group} part-{index} | 源稿 N 份 | 题目 M 道 | 状态分布（学术通过 x / 中等以上 y / 范围待核实 z / 待重写 w / 接入阻塞 v）`。
 再列出：需要重点关注的高风险题（≤10 条，附原因）、你实际跑过的复算/编译命令与结果、
 以及任何无法判定的范围问题。没把握的**明确写出来**，不要假装通过。"""
+
+
+def write_shard_files(group: str, shards: list[dict]) -> None:
+    SHARD_DIR.mkdir(parents=True, exist_ok=True)
+    for shard in shards:
+        lines = [
+            f"# {group} 第 {shard['index']} 分片（{len(shard['units'])} 份 / "
+            f"{shard['questions']} 题）",
+            "",
+        ]
+        for unit in shard["units"]:
+            lines.append(
+                f"- {unit['dir']}（{unit.get('questions', '?')} 题，{unit.get('kind', '?')}，"
+                f"{unit.get('subject', '?')}）"
+            )
+        path = SHARD_DIR / f"{group}.part-{shard['index']}.txt"
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -109,7 +126,8 @@ def main() -> None:
     total_q = sum(int(u.get("questions") or 0) for u in units)
 
     if delegate <= 1:
-        shard = [{"index": 1, "units": units, "part_file": f"{group}.json", "final": True}]
+        shard = [{"index": 1, "units": units, "questions": total_q,
+                  "part_file": f"{group}.json", "shard_file": ""}]
     else:
         count = min(delegate, len(units))
         size = (len(units) + count - 1) // count
@@ -118,33 +136,29 @@ def main() -> None:
             part = units[i * size:(i + 1) * size]
             if not part:
                 continue
-            part_file = f"{group}.json" if count == 1 else f"{group}.part-{i + 1}.json"
-            shard.append({"index": i + 1, "units": part, "part_file": part_file, "final": count == 1})
+            shard.append({
+                "index": i + 1,
+                "units": part,
+                "questions": sum(int(u.get("questions") or 0) for u in part),
+                "part_file": f"{group}.json" if count == 1 else f"{group}.part-{i + 1}.json",
+                "shard_file": f"{group}.part-{i + 1}.txt",
+            })
 
-    blocks = []
-    for s in shard:
-        unit_lines = "\n".join(
-            f'- {u["dir"]}（{u.get("questions", "?")} 题，{u.get("kind", "?")}，{u.get("subject", "?")}）'
-            for u in s["units"]
-        )
-        blocks.append(SHARD_INSTRUCTIONS.format(
-            group=group, index=s["index"], count=len(s["units"]),
-            questions=sum(int(u.get("questions") or 0) for u in s["units"]),
-            units=unit_lines, part_file=s["part_file"],
-        ))
+    if delegate > 1:
+        write_shard_files(group, shard)
 
     if delegate <= 1:
-        print(blocks[0])
+        print(SHARD_PROMPT.format(
+            group=group, index=1, shard_file="(本组不分片，直接读 batches 清单)",
+            part_file=f"{group}.json"))
         return
 
-    # 委派模式：父 Agent 只做拆分、派发、合并、自检，不亲自通读。
-    plan = "\n\n".join(
-        f"#### 分片 {s['index']}（{len(s['units'])} 份 / "
-        f"{sum(int(u.get('questions') or 0) for u in s['units'])} 题）→ 写入 `ledger\\{s['part_file']}`\n\n"
-        f"```\n{blocks[i]}\n```"
-        for i, s in enumerate(shard)
+    shard_table = "\n".join(
+        f"| {s['index']} | {len(s['units'])} | {s['questions']} | "
+        f"`requirements\\medium-plus-2026-10-21\\shards\\{s['shard_file']}` | "
+        f"`ledger\\{s['part_file']}` |"
+        for s in shard
     )
-    part_files = "、".join(f"`ledger\\{s['part_file']}`" for s in shard)
     print(f"""你是「全量审改至考研中等及以上」项目的**阶段一通读审稿人**，负责 **{group}** 组
 （{len(units)} 份源稿 / {total_q} 道题）。
 
@@ -155,38 +169,54 @@ def main() -> None:
 运行时对本会话的**直接**子 Agent 并发有硬上限（4）。你被授权使用 `task` 工具
 派出**你自己的**子 Agent 来并行通读，以绕开这个上限。**本组源稿被切成 {len(shard)} 个互不重叠的分片。**
 
+| 分片 | 源稿 | 题数 | 分片清单 | 分片台账 |
+|---|---:|---:|---|---|
+{shard_table}
+
 ### 执行步骤
 
-1. 先读作业书：`F:\\学习app\\requirements\\medium-plus-2026-10-21\\PHASE1_READ_BRIEF.md`
-   与 `F:\\学习app\\requirements\\medium-plus-2026-10-21\\AUDIT_CRITERIA.md`。
-2. 用 `task` 工具启动 **{len(shard)} 个子 Agent**，`agent_name` 用 `worker`，`run_in_background` 用 `true`，
-   每个子 Agent 的 prompt 用下面对应的分片提示词**原文**（不要改写、不要精简）。
-   子 Agent 之间**不得**互相等待，**全部并行启动**。
-3. 子 Agent 各自写自己的分片台账：{part_files}。
-   你**不亲自通读**任何源稿，也不写分片内容。
+0. **先确认你能不能派子 Agent**：用 `task` 工具试一次（任意 `agent_name`）。
+   - 能派出 → 按第 1~6 步走委派模式。
+   - 不能派出（报 concurrency limit / 没有 `task` 工具 / 工具不可用）→
+     **放弃委派，自己通读全部 {len(units)} 份源稿**，台账直接写成 `ledger\\{group}.json`，
+     **不要**建任何 `.part-N.json` 分片文件，然后从第 5 步的自检继续。
+1. 先读作业书 `PHASE1_READ_BRIEF.md` 与 `AUDIT_CRITERIA.md`（在
+   `requirements\\medium-plus-2026-10-21\\` 下）。
+2. 用 `task` 工具启动 **{len(shard)} 个子 Agent**，`agent_name` 用 `worker`，
+   `run_in_background` 用 `true`，**全部并行启动，彼此不要互相等待**。
+   每个子 Agent 的 prompt 用下面这段模板，把 `<SHARD_FILE>` 与 `<PART_FILE>` 换成对应分片的两个值：
+
+```
+{SHARD_PROMPT}
+```
+
+   替换对照：
+{chr(10).join(f'   - 分片 {s["index"]}：<SHARD_FILE> = F:\\学习app\\requirements\\medium-plus-2026-10-21\\shards\\{s["shard_file"]}'
+                f' ； <PART_FILE> = F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\{s["part_file"]}'
+                for s in shard)}
+
+   模板里的 `{{group}}` 一律替换成 `{group}`，`{{index}}` 替换成分片序号。
+3. 子 Agent 各自写自己的分片台账（见上表）。你**不亲自通读**任何源稿，也不写分片内容。
 4. 全部子 Agent 完成后，把 {len(shard)} 个分片文件合并成
    `F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\{group}.json`：
    - `groupId` 写 `{group}`，`agent` 写你的标识；
-   - `units` 数组按分片清单 `units[]` 的**原始顺序**拼接（用 `dir` 对齐，不要按文件顺序硬拼）；
+   - `units` 数组按 `batches\\{group}.json` 里 `units[]` 的**原始顺序**拼接（用 `dir` 对齐，不要按文件顺序硬拼）；
    - 合并后每个源稿的 `questions[]` 条数必须等于该源稿的题数。
-5. 自检，必须全部通过：
+5. 自检，必须 exit 0：
 
    ```powershell
    python tools/check_phase1_ledger.py {group}
    ```
 
-   它会核对：清单里的每一份源稿都在台账中、题数与源文件一致、必填字段齐全、
+   它核对：清单里每份源稿都在台账中、题数与源文件一致、必填字段齐全、
    `optionTruth` 四项齐全、`status` 用词合法、非通过状态必须写出 `issueTypes`、
-   以及是否存在编造的正确率/区分度/实测难度/预期提分。**必须 exit 0**。
-6. 通过后**删除**分片临时文件（只删你自己这 {len(shard)} 个分片文件，不要碰别人的）。
+   以及是否存在编造的正确率/区分度/实测难度/预期提分。
+6. 通过后**删除**分片临时文件（只删你自己这 {len(shard)} 个分片台账，
+   **不要删 `shards\\` 下的分片清单**），然后**结束任务**。
 7. **不要执行任何 git 命令**——备份由中心统一按 `GIT_WORKFLOW.md` 执行。
    不得强推、不得覆盖他人改动、不得删除任何 Git 锁文件。
 8. **不得创建本项目或其中文件的任何本地副本**；不得修改任何题目源稿、App 源码或
    `app/src/main/assets`；不得构建 APK。
-
-### 分片提示词（原文复制给子 Agent）
-
-{plan}
 
 ### 最终回复格式
 
