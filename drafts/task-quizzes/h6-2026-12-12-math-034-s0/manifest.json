@@ -4,8 +4,8 @@
   "taskId": "h6:math-034#0",
   "assessmentId": "assess-h6-2026-12-12-math-034-s0-v1",
   "nodeId": "math-034",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第13讲「偏导数、全微分与可微性」中「偏导存在不等于可微」的本小节讲解与例题，题稿只测偏导定义、可微定义、四者关系与一个分段函数的判定，不测链式法则、隐函数求导、方向导数。",
+  "revision": 2,
+  "revisionNote": "第 2 修订（阶段二审改至考研中等及以上）：q1 由「可微的定义是」这一索取定义原句的问法，改为在 z=x³y 的点 P(1,1) 处写出线性近似式的应用题，须自己算 f_x、f_y 并把 A 与 Δx、B 与 Δy 对应起来；q5 由「四者关系命题复述多选」改为「四个函数在原点处连续但不可微的判定多选」（2 真 2 假），每个选项都须分别检验连续性与可微性，且与同卷 q4 不再重叠。q2、q3、q4 只补强解析：补 √(h²)=|h| 的说明、把连续性证明写成完整一行、补上「偏导连续⟹可微⟹连续，且可微⟹偏导存在」的总括。difficulty 调整为 q1–q4 为 2、q5 为 3。customSource、scope.fingerprint（abcec53d1ef5）、nodeId、unitId、taskId、assessmentId 与五道题的 id 均未改动。",
   "scope": {
     "fingerprint": "abcec53d1ef5",
     "scopeVersion": "v1",
@@ -42,7 +42,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/wrong 全空，无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-12-math-034-s0-q2",
@@ -53,7 +53,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-12-math-034-s0-q3",
@@ -64,7 +64,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-12-math-034-s0-q4",
@@ -81,23 +81,23 @@
       "id": "h6-2026-12-12-math-034-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3", "G2"],
+      "currentGoals": ["G3", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第13讲 空间与多元微分 → 偏导数、全微分与可微性 → 「偏导存在不等于可微」小节）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，fractions.Fraction 精确）：q1 对照可微定义式逐条排除三个加强或减弱的条件；q2 按定义算 f_x(0,0)=lim f(h,0)/h=0/h=0，f_y 对称得 0（符号演算，两个方向均恒为 0）；q3 算 Δz/ρ=ΔxΔy/(Δx²+Δy²)，取 Δy=Δx 得 Fraction(1,2)，取 Δy=0 得 0，确认路径依赖；同时用 |ΔxΔy|/√(Δx²+Δy²)≤√(Δx²+Δy²)/2 验证 f 在原点连续；q4 为四个命题各配一个反例（xy/√(x²+y²)、xy/(x²+y²)、√(x²+y²)）；q5 依据「偏导连续⟹可微⟹连续」「可微⟹偏导存在」两条定理逐项判定。",
-    "result": "5题答案与解析复核一致：q1=[1]、q2=[0]、q3=[2]、q4=[1]、q5=[0,1,2]；四选项互异，单选4题、多选1题，与答案数一致；五题全部落在当日「偏导存在不等于可微」小节范围内",
+    "method": "逐题独立复算：q1 按定义算 f_x=3x²y、f_y=x³，代入 P(1,1) 得 3 与 1，线性主部为 3Δx+Δy；q5 对四个函数分别判定：f₁ 在原点连续（|f₁|=ρ→0）而 f_x(0,0)=|h|/h 的左右极限为 −1 与 1，偏导不存在故不可微；f₂ 连续（2|ΔxΔy|≤Δx²+Δy² 给出 |f₂|≤ρ/2）且两个偏导均为 0，但 Δz/ρ=ΔxΔy/(Δx²+Δy²) 沿 Δy=Δx 恒为 1/2，不可微；f₃ 的 Δz=ρ²=o(ρ)，可微；f₄ 沿 y=x² 取值得 1/2，不连续。q2–q4 为解析补强，未改变题面与答案。",
+    "result": "五题答案与独立复算一致：q1=[1]（Δz≈3Δx+Δy）、q2=[0]（两个偏导均为 0）、q3=[2]、q4=[1]、q5=[0,1]。四选项互异；q5 为 2 真 2 假，随机选两项的命中概率约六分之一；解析均含四段标记且按内容引用选项。",
     "unverifiedFacts": [
       "张宇分册第13讲具体页码与「偏导存在不等于可微」小节段落划分未逐页核实，manifest 留空",
       "配套练习第1题起的实际题号未核实，题稿不引用纸书题号"

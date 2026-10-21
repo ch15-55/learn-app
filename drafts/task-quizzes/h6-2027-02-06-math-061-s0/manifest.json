@@ -4,8 +4,8 @@
   "taskId": "h6:math-061#0",
   "assessmentId": "assess-h6-2027-02-06-math-061-s0-v1",
   "nodeId": "math-061",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。当日只读范围限定为「多维随机变量与条件分布」中的「联合」，题稿只测联合分布函数的定义与性质、联合分布律归一化、联合密度归一化与区域概率、矩形区域概率的二次差分；边缘分布、条件分布与独立性属本节点后续小步，本稿不提前测。",
+  "revision": 2,
+  "revisionNote": "第 2 修订（阶段二审改至考研中等及以上）：q1 由「联合分布函数性质复述」改为「由联合分布律求事件 {X>1.5, Y≤1.5} 的概率」，须先写出 F(2.5,1.5) 与 F(1.5,1.5) 两个值再相减，与同卷 q5 的性质多选不再重复；q2–q5 题面与答案未动，仅把 q2 的 manifest difficulty 由 1 调为 2（阶段一已判内容为中等以上，标签偏低），并把全卷 difficulty 统一到 ≥2。customSource、scope.fingerprint（d09b8363e6e2）、nodeId、unitId、taskId、assessmentId 与五道题的 id 均未改动。",
   "scope": {
     "fingerprint": "d09b8363e6e2",
     "scopeVersion": "v1",
@@ -53,48 +53,40 @@
       "id": "h6-2027-02-06-math-061-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": [
-        "G1"
-      ],
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，依赖任务 math-060 在档案中尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-06-math-061-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": [
-        "G2"
-      ],
+      "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-06-math-061-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": [
-        "G3"
-      ],
+      "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-06-math-061-s0-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": [
-        "G4"
-      ],
+      "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
@@ -105,29 +97,26 @@
       "id": "h6-2027-02-06-math-061-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": [
-        "G1",
-        "G5"
-      ],
+      "currentGoals": ["G1", "G5"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的只读范围（多维随机变量与条件分布 → 只读「联合」）与节点目标自编；分布律表格、密度与区域均为自拟，未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13 + fractions.Fraction 精确运算）：q2 由 0.1+a+0.3+0.2=1 得 a=2/5，P(X=Y)=1/10+2/10=3/10，并复算错源 1/10（漏对角线一格）、3/10（a 取 0.3 时不归一，四格之和 0.9）、5/10（按行求和）；q3 计算 ∫_0^1∫_0^2 cxy dy dx=c 得 c=1，再算 ∫_0^1∫_0^(1−x) xy dy dx=∫_0^1 x(1−x)²/2 dx=1/24，并复算漏乘 1/2 得 1/12、c=2 得 2 与 1/24；q4 用容斥核对四个角的符号为 + − − +；q5 用「概率集中在一维直线上」的反例说明 F 连续不必有密度。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题；单选正确项下标 2、2、3、0 覆盖 3 个位置；q2 的四格之和为 1、q3 的密度积分为 1，均可作自洽校验。",
+    "method": "用 Python 3.14.4（fractions.Fraction）精确复算 q1：六格概率之和为 1（5+15+20+25+15+20)/100=1；F(2.5,1.5)=1.00，F(1.5,1.5)=0.65，故 P(X>1.5, Y≤1.5)=1.00−0.65=0.35；另按格直核 X=2 的两格 0.15+0.20=0.35，与上式一致；干扰项 0.60=P(Y=1)=0.15+0.25+0.20 亦经复算确认。q2–q5 未改题面，沿用阶段一的独立复算结论（q2 归一化 a=0.4 且 P(X=Y)=0.3；q3 由 c=1 积分为 1/24；q4 二次差分为大矩形减两条边加回重叠角；q5 的四条性质中第 4 条为假）。",
+    "result": "五题答案与独立复算一致：q1=[3]（0.35）、q2=[2]（0.4 与 0.3）、q3=[3]（1 与 1/24）、q4=[0]、q5=[0,1,2]。四选项互异；q1 的四个选项 1.00/0.65/0.60/0.35 长度相同，长度比不泄答；解析均含四段标记且按内容引用选项。",
     "unverifiedFacts": [
-      "张宇分册中「联合分布」小节的准确页码与例题编号未核实，manifest 留空",
-      "该小节对矩形区域概率的二次差分是否作为例题出现，以用户所购版本目录为准"
+      "用户所选教材的年份版次与页码未核实，manifest 留空",
+      "多维随机变量与条件分布小节中「联合」一段的例题题号未核实，题稿不引用纸书题号"
     ]
   },
   "prewritten": true,

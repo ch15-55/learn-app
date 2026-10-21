@@ -4,8 +4,8 @@
   "taskId": "h6:cs-124#1",
   "assessmentId": "assess-h6-2026-12-22-cs-124-s1-v1",
   "nodeId": "cs-124",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「DHCP」的本小节讲解与例题（范围 4.2.6 DHCP），题稿按第2档「适用条件与前提」只测 DHCP 的服务器前提、UDP 67/68、无地址广播前提、租用期机制与配置清单，不测 ARP（小步1）与 ICMP/NAT（后续小步）。",
+  "revision": 2,
+  "revisionNote": "第 2 修订（阶段二审改至考研中等及以上）：q2、q4、q5 实质重写——q2 由「UDP 与 67/68 端口号的记忆题」改为「DHCPDISCOVER 的封装与地址判定」，须把协议、端口方向与「客户无地址故须广播」三件事对上；q4 由「租用期作用的一般性复述」改为「地址池 100 个、主机 150 台」情境下的机制推演，干扰项覆盖「把时间复用当成容量扩容」等真实误解；q5 由「配置清单成员判断」改为「哪些网络工作必须依赖 DHCP 交付的信息才能完成」，答项含 ARP 与服务器端选地址两条反向路径。q1 题面与答案未动，仅把 manifest difficulty 由 1 调为 2（阶段一已判内容为中等以上）。customSource、scope.fingerprint（202cd268786a）、nodeId、unitId、taskId、assessmentId 与五道题的 id 均未改动。",
   "scope": {
     "fingerprint": "202cd268786a",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-22-cs-124-s1-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-22-cs-124-s1-q3",
@@ -64,7 +64,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-22-cs-124-s1-q4",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-22-cs-124-s1-q5",
@@ -85,22 +85,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 5.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第4章 网络层 → 4.2.6 DHCP 的本小节讲解与例题）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对适用前提（服务器存在/可经中继到达），三个干扰项分别对应「需临时 IP」「需 TCP」「需静态绑定」三种误读；q2 复核 UDP 67/68 的收发方向，排除 TCP 80、UDP 53（DNS 端口）串记；q3 从「客户无地址、不知服务器」推出源 0.0.0.0、目的 255.255.255.255，并确认两个特殊地址对调项与环回项的错因；q4 复核租用期=回收再分配机制，排除「禁发数据」「MAC 失效」「限 TCP 连接」；q5 逐项判定配置清单，确认 MAC 地址不由 DHCP 分配。全部为概念/推断判定，无需数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「DHCP」小节范围内",
+    "method": "逐题按 4.2.6 DHCP 小节的口径独立核对：q2 中客户源地址为 0.0.0.0、目的地址为受限广播 255.255.255.255，服务器监听 67、客户使用 68，故报文目的端口是 67；q4 中租用期解决的是地址的时间复用而非地址池容量，150 台主机同时上网仍会缺地址；q5 中子网掩码与默认网关来自 DHCP，而下一跳的 MAC 由 ARP 查询、地址池选号由服务器完成。q1 与 q3 未改题面，沿用阶段一结论（前提是存在可响应客户的服务器；Discover 须用受限广播发出）。",
+    "result": "五题答案与独立核对一致：q1=[2]、q2=[0]、q3=[3]、q4=[0]、q5=[0,1]。四选项互异；q5 为 2 真 2 假，随机选两项命中概率约六分之一；解析均含四段标记且按内容引用选项。",
     "unverifiedFacts": [
-      "王道指南具体页码（4.2.6 DHCP · p149）与课后习题题号未逐题核实，manifest 留空",
-      "「DHCP」小节在纸书中的准确段落划分以用户所购版本目录为准"
+      "4.2.6 DHCP 小节的纸书页码与例题题号未核实，manifest 留空",
+      "五题均为自编，不冒充纸书原题或真题"
     ]
   },
   "prewritten": true,

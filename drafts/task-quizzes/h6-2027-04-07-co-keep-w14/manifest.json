@@ -4,8 +4,8 @@
   "taskId": "h6:co#keep#2027-W14",
   "assessmentId": "assess-h6-2027-04-07-co-keep-w14-v1",
   "nodeId": "cs-097",
-  "revision": 1,
-  "revisionNote": "首版：二轮巩固周更稿；本稿只取主频与周期互算、周期总数、执行时间、时间单位换算四个计算小点，数值全部换新，零融合。",
+  "revision": 2,
+  "revisionNote": "第 2 修订（阶段二审改至考研中等及以上）：五题全部实质重写——q1 由「一次代入」改为「按指令占比加权求平均 CPI，再求周期总数与执行时间」；q2 由「一次代入」改为「由实测执行时间反求平均 CPI」的逆向求解；q3 由「一次代入」改为「两台机器三因子对比」（主频与 CPI 反向变化）；q4 由「纯单位换算」改为「四组换算关系的正误判定」（含 bit 与 Byte 的 8 倍差）；q5 由「纯单位换算」改为「只改主频时执行时间的变化推演」。difficulty 由全卷 1 统一调为 2。customSource、scope.fingerprint（6404261e868e）、nodeId、unitId、taskId、assessmentId 与五道题的 id 均未改动。",
   "scope": {
     "fingerprint": "6404261e868e",
     "scopeVersion": "v1",
@@ -49,80 +49,70 @@
       "id": "h6-2027-04-07-co-keep-w14-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": [
-        "G1"
-      ],
+      "currentGoals": ["G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-07-co-keep-w14-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": [
-        "G1"
-      ],
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-07-co-keep-w14-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": [
-        "G2"
-      ],
+      "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-07-co-keep-w14-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": [
-        "G3"
-      ],
+      "currentGoals": ["G1", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-07-co-keep-w14-q5",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": [
-        "G4"
-      ],
+      "currentGoals": ["G1", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的「回看本学习线已学范围、复看薄弱点」范围与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题用 Python 的 Fraction 精确复算，不用浮点等值判断：q1 算 1/(2×10⁹)=5×10⁻¹⁰s=0.5ns，并复算 1/(5×10⁸)=2ns、1/(2×10⁸)=5ns、1/(5×10⁹)=0.2ns；q2 算 1/(4×10⁻⁹)=2.5×10⁸Hz=250MHz，并复算 1/(4×10⁻⁸)=25MHz、1/(2.5×10⁻⁹)=400MHz；q3 算 4×10⁵×5/2=10⁶，并复算 4×10⁵÷2.5=1.6×10⁵、4×10⁵×2.5×2.5=2.5×10⁶；q4 算 8×10⁵×5/2×(1/(2×10⁹))=10⁻³s=1ms，并复算漏乘 CPI 得 4×10⁻⁴s、CPI 取 5 得 2×10⁻³s、周期取 2ns 得 4×10⁻³s；q5 算 2.5×10⁻⁴×10⁶=250μs。",
-    "result": "5题答案与解析复核一致；四选项互异；五题均为单选，答案位置覆盖 0、1、2 三处；逐题时长之和 3.5 分钟等于 totalQuizMinutes",
+    "method": "用 Python 3.14.4（fractions.Fraction）逐题复算：q1 平均 CPI=0.6×1+0.4×5=2.6，周期数=2×10⁶×2.6=5.2×10⁶，时间=5.2×10⁶×2.5 ns=13 ms；q2 周期数=1 ms×2 GHz=2×10⁶，平均 CPI=2×10⁶÷10⁶=2；q3 时间比=(2.4/2)/(3/1)=0.40；q4 2.5 GHz 的时钟周期=1/(2.5×10⁹) s=0.4 ns，1 μs=10⁻⁶ s，100 MB/s=8×10⁶ bit/s=800 Mbps；q5 周期数不变为 1.8×10⁶，时钟周期由 0.5 ns 减半为 0.25 ns，时间由 0.9 ms 降为 0.45 ms。每个干扰项都按一条具体错误路径复算过（如 q3 的 0.80=2.4/3 只看 CPI、2.00=2/1 只看主频）。",
+    "result": "五题答案与独立复算一致：q1=[0]、q2=[0]、q3=[0]、q4=[0]、q5=[0]。四选项互异；q3 与 q4 的四个选项长度相同，长度比不泄答；每题解析均给出算式与每个错项的错因，无位置指代。",
     "unverifiedFacts": [
-      "王道指南具体页码与课后习题题号未核实，manifest 留空",
-      "「计算机系统与性能」各小节名与纸书目录的准确划分以用户所购版本为准"
+      "「计算机系统与性能」小节配套练习的具体题号与页码未核实，题稿不引用纸书题号",
+      "五题均为自编，不冒充纸书原题或真题"
     ]
   },
   "prewritten": true,

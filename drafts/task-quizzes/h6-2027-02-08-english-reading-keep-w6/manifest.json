@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W6",
   "assessmentId": "assess-h6-2027-02-08-english-reading-keep-w6-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为阅读学习线的二轮巩固（周保持），节点挂靠「句子主干与基本成分」；按角度档位分工取第3档「典型错误辨析」：只测找主干时四类典型误判（介词短语内名词冒充主语、从句谓语顶替主句谓语、宾补误当定语/双宾语、双宾语误当宾补），4 条例句为全新素材，与前两份稿不重合。",
+  "revision": 2,
+  "revisionNote": "第 2 修订（阶段二审改至考研中等及以上）：五题全部实质重写，素材换成全新自编例句（5 句），并把问法从「某一成分是什么」的一步定位升级为需要作判断的题型——q1 考介词短语作定语的限定作用（改写后丢失了哪部分信息）、q2 考限制性定语从句被删去后所指范围如何变化、q3 考 ask sb to do 句型中不定式作宾语补足语、q4 比较 ask sb to do 与 give sb sth 两句中同一位置名词短语的功能差异、q5 改为逐句判断的多选（2 真 2 假）。原第 5 题的「泛泛学习建议型」多选已删除，不再考方法论口号。difficulty 调整为 q1–q4 为 2、q5 为 3。customSource、scope.fingerprint（3b81f875c25f）、nodeId、unitId、taskId、assessmentId 与五道题的 id 均未改动。",
   "scope": {
     "fingerprint": "3b81f875c25f",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-08-english-reading-keep-w6-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-08-english-reading-keep-w6-q3",
@@ -63,8 +63,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-08-english-reading-keep-w6-q4",
@@ -74,33 +74,33 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-08-english-reading-keep-w6-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3", "G4"],
+      "currentGoals": ["G1", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（阅读学习线二轮巩固：复看薄弱点和已有错题，节点目标为主干与成分识别）与节点目标自编；4 条精读例句为自编，非用户当日真题文章",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核典型误判：q1 核对 on the night shift 为修饰性介词短语、The workers 为主语核心、machine 为宾语；q2 核对 that 定语从句内的 arrived 与主句谓语 contained 的分工；q3 核对 keep＋宾语＋形容词句型，逐一排除定语（需前置 the tidy room）、双宾语（tidy 是形容词）、状语（删后句义缺失）三类误判；q4 核对 send sb sth 双宾结构，用「补身份才算宾补」「宾格非所有格」「间接宾语不带介词」三点证伪三个干扰项；q5 汇总防误判清单，错误项「紧邻谓语即主语」由句1 shift 反证。四句均为行为确定的常规句，无歧义结构。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项下标覆盖 0/1/2/3 四个位置；五题全部落在当日「二轮巩固 · 复看典型误判」范围内",
+    "method": "逐句做结构分析并写出可核查的证据：句1 that 引导的从句无逗号，是限制性定语从句，删去后 The books 的所指由「上周订购的那批」放宽为泛指；句2 用逗号隔开 who 从句，是非限制性定语从句，主句谓语 is visiting、从句谓语 lives；句3 中 in Chapter 3 是介词短语作定语，主语中心词是 problems；句4 是 ask sb to do sth，his team 作 ask 的宾语，to finish the report 作宾语补足语，句5 是 give sb sth，his team 作间接宾语、a hard deadline 作直接宾语。五题答案均由上述结构分析唯一推出，不依赖对词表成员的识别。",
+    "result": "五题答案与结构分析一致：q1=[0]、q2=[0]、q3=[0]、q4=[0]、q5=[0,3]。四选项互异；q5 为 2 真 2 假；五题共用同一份 sharedText（句1–句5），题干自包含且无跨题指代；解析均含四段标记并按内容引用选项。",
     "unverifiedFacts": [
-      "黄皮书具体页码与真题文章未核实，manifest 留空",
-      "本周实际复看的错题以用户复习记录为准，本稿按巩固任务通用误判设计，不指定具体错题"
+      "例句为自编材料（5 句），非用户当日真题文章，已在 materials.note 中标注",
+      "本周回看范围内的既有错题与薄弱点来自用户侧记录，本轮不编造错题，故 G4「复看已有错题」不作为考点"
     ]
   },
   "prewritten": true,

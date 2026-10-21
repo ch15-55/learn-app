@@ -4,8 +4,8 @@
   "taskId": "h6:politics-149#0",
   "assessmentId": "assess-h6-2027-07-06-politics-149-s0-v1",
   "nodeId": "politics-149",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「理想信念」1 段，题稿只测理想信念的作用、理想特征、个人/社会理想关系、理想与现实关系、信念特征，不测人生观价值观、道德与法治等后续目标。",
+  "revision": 2,
+  "revisionNote": "第 2 修订（阶段二审改至考研中等及以上）：q1、q2、q4、q5 实质重写——q1 由「精神之钙」比喻的作用复述改为具体情境（专业方向与社会需要相结合）下的作用判断，三个干扰项改为「把指引绝对化」「把作用静态化」「否定客观规律」三类可辨误解；q2 改为从「把理想等同于愿望」这一误认出发，考三特征各自的含义；q4 改为对「有差距就放弃理想」这一具体主张的辨析；q5 改为信念与认识关系的判断多选（2 真 2 假）。q3 题面与答案未动，仅把 manifest difficulty 由 1 调为 2（阶段一已判内容为中等以上）。customSource、scope.fingerprint（3abd0569f523）、nodeId、unitId、taskId、assessmentId 与五道题的 id 均未改动。",
   "scope": {
     "fingerprint": "3abd0569f523",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-06-politics-149-s0-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-07-06-politics-149-s0-q3",
@@ -63,8 +63,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-06-politics-149-s0-q4",
@@ -74,33 +74,33 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-07-06-politics-149-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G4", "G1"],
+      "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（思想道德与法治「理想信念」1 段）与节点目标自编；未引用教材原文整段，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题按思想道德与法治通行教材表述复核：理想信念作用关键词（昭示目标、催生动力、提供支柱）、理想三特征（超越性、实践性、时代性）、社会理想与个人理想方向（规定指引而非取代、升华而非相加）、理想与现实关系（源于—超越—实践转化）、信念界定（以认识为基础）与特征（支撑性、多样性）；q4 各干扰项分别对应幻想化、对立化、犬儒化三种误读。无数值计算，无需 Fraction 复算。",
-    "result": "5 题答案与通行教材表述一致；四选项互异；单选 4 题、多选 1 题与答案数一致；错误项均对应明确错因（保平安误设、替代奋斗误设、教条化、幻想化、取代化、机械相加、割裂认识）；五题全部落在当日「理想信念」范围内",
+    "method": "逐题按思想道德与法治通行教材表述独立判定：理想信念的作用是昭示奋斗目标、催生前进动力、提供精神支柱；理想的特征是超越性、实践性、时代性，三条各自对应不同的误解路径；理想源于现实又超越现实并通过实践转化为现实，差距要靠实践缩小而非据此放弃；信念以认识为基础，具有支撑性与多样性，支撑性指的正是逆境中的坚持力量。无数值计算，无需 Fraction 复算；q3 沿用阶段一结论（社会理想规定、指引个人理想）。",
+    "result": "五题答案与通行教材表述一致：q1=[0]、q2=[0]、q3=[0]、q4=[0]、q5=[0,2]。四选项互异；q5 为 2 真 2 假；重写的四题中每题的三个错误项都对应具体误读而非一眼可排除的荒谬表述；全卷未涉及敏感表述，也未引用领导人讲话原文。",
     "unverifiedFacts": [
       "用户所选教材的年份版次与页码未核实，manifest 留空",
-      "「理想信念」小节在纸书中的准确段落划分以用户所购版本为准"
+      "「理想信念」小节在纸书中的准确段落划分以用户所购版本为准；本轮判定基于通行表述，未取得教材实物逐字核对"
     ]
   },
   "prewritten": true,

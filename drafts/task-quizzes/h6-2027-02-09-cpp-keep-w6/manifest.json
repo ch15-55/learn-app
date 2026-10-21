@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W6",
   "assessmentId": "assess-h6-2027-02-09-cpp-keep-w6-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 8 份，回到角度档位第 3 档「典型错误辨析」但素材全新：辨析编译错误与运行错误、.cpp 与 .exe、>> 与 <<、改名与真编译，不与既有稿重复。",
+  "revision": 2,
+  "revisionNote": "第 2 修订（阶段二审改至考研中等及以上）：五题全部实质重写，考点由「漏分号」「改扩展名」等入门识记升级为需要判断与实测的题型——q1 用一段可运行代码区分编译阶段与运行阶段各自做什么；q2 考编译与链接的分工；q3 用一段带输入输出的代码同时考数值结果与 >>/<< 的数据流向；q4 给出「把源文件改名为 .exe 后双击运行」的具体现象与原因；q5 改为逐条判断的多选（2 真 2 假）。difficulty 调整为 q1–q4 为 2、q5 为 3。customSource、scope.fingerprint（cfe4069826f2）、nodeId、unitId、taskId、assessmentId 与五道题的 id 均未改动。",
   "scope": {
     "fingerprint": "cfe4069826f2",
     "scopeVersion": "v1",
@@ -49,80 +49,70 @@
       "id": "h6-2027-02-09-cpp-keep-w6-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": [
-        "G1"
-      ],
+      "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-09-cpp-keep-w6-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": [
-        "G2"
-      ],
+      "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-09-cpp-keep-w6-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": [
-        "G3"
-      ],
+      "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-09-cpp-keep-w6-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": [
-        "G4"
-      ],
+      "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-09-cpp-keep-w6-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": [
-        "G1"
-      ],
+      "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 实测辨析断言：漏分号报 expected ',' or ';'；删去 #include 后报 'cout' is not a member of 'std'；std::cot 报 'cot' is not a member of 'std'；改名 .exe 的文本文件无法运行。>>/<< 的方向按节点示例核对。",
-    "result": "q1、q4 与实测及节点易错点一致；q2、q3、q5 逐项对照节点讲解核对；四选项互异，单选 4 题、多选 1 题",
+    "method": "本机实测（g++ 8.1.0 MinGW-w64，命令 g++ -std=c++17 -Wall -Wextra）：q1 的累加程序编译无警告、运行输出 10；q3 的读入两整数并求和的程序编译无警告，用标准输入 \"3 4\" 运行输出 7（PowerShell 管道喂输入不可靠，改用 Start-Process 的 -RedirectStandardInput 重定向实测）；q5 的 cin >> 读入 \"abc\" 进 int 变量的程序编译通过且退出码为 0，运行时输出 x=0 fail=1，说明读取失败是运行期行为；q4 把同一份源文件改名为 .exe 后启动，系统报「该版本的 %1 与你运行的 Windows 版本不兼容」，而真正编译出的同名程序可正常运行并输出。",
+    "result": "五题答案与实测一致：q1=[1]、q2=[0]、q3=[0]、q4=[0]、q5=[0,2]。四选项互异；q5 为 2 真 2 假；q1 与 q3 的代码片段完整写在题干内，行为确定可移植，不涉及未定义行为。",
     "unverifiedFacts": [
-      "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
-      "同节点其余日期题稿的具体题目内容以各稿文件为准"
+      "「编译运行与输入输出」节点配套练习的纸书页码与题号未核实，manifest 留空",
+      "五题均为自编，代码为自编示例，非纸书原题或真题"
     ]
   },
   "prewritten": true,

@@ -4,8 +4,8 @@
   "taskId": "h6:os#keep#2027-W25",
   "assessmentId": "assess-h6-2027-06-21-os-keep-w25-v1",
   "nodeId": "cs-108",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。cs-108 节点第 10 份稿，角度档位循环回「场景应用」（第 2 次取该档），五个情境全新：音量键、游戏申请内存、printf 写屏、除零异常、音乐+网页切换来源；与 W20 场景稿及同批其它稿不重题。",
+  "revision": 2,
+  "revisionNote": "第 2 修订（阶段二审改至考研中等及以上）：q1、q2 实质重写——q1 由「音量键」场景改为「用户态读取内核受保护数据」的判别题，四个选项分别对应特权指令、地址空间隔离、系统调用入口三条真实误解路径；q2 由「申请内存」场景改为「系统调用本身的执行特征」辨析，干扰项覆盖「多次切换」「需映射内核数据结构」「等同普通函数调用」三条路径。q3–q5 题面与答案未动，仅把 manifest 中 difficulty 由 1 调为 2（阶段一已判内容为中等以上，标签偏低）。customSource、scope.fingerprint（4f9875d9b920）、nodeId、unitId、taskId、assessmentId 与五道题的 id 均未改动。",
   "scope": {
     "fingerprint": "4f9875d9b920",
     "scopeVersion": "v1",
@@ -37,23 +37,23 @@
       "id": "h6-2027-06-21-os-keep-w25-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4", "G2"],
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-21-os-keep-w25-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3", "G1"],
+      "currentGoals": ["G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-06-21-os-keep-w25-q3",
@@ -63,44 +63,44 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-21-os-keep-w25-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4", "G2"],
+      "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-21-os-keep-w25-q5",
       "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G2", "G3"],
+      "currentGoals": ["G2", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（二轮巩固·回看已学范围：内核态用户态、中断异常、系统调用）与节点目标自编；未引用纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核场景推理：q1 按中断驱动链路（按键中断→进核处理程序→内核服务）核对三个干扰项（轮询、绕过系统、日志落盘）均违反规则；q2 核对内存分配属内核服务须经系统调用，排除显卡划拨/物理扩容/直改内核数据；q3 核对库函数与系统调用分界：printf 格式解析在用户态、写屏系统调用转核心态；q4 按异常处理链路核对除零→进核→由内核裁决（报错/终止），排除伪造结果/关机/静默跳过；q5 逐项判定系统调用与网卡中断为真实进核来源、普通加法与自定义函数调用不进核。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项位置覆盖 0/1/2；五题均落在节点已学范围内",
+    "method": "逐题按教材「用户态—核心态—中断与异常—系统调用」的口径独立判定：q1 中用户态不能直接访问内核地址空间（MMU 与特权级双重限制），合法路径只有系统调用；q2 中一次系统调用只有一次进核与一次返回，参数经寄存器传递，编译器不会把系统调用内联进用户程序。q3–q5 沿用阶段一的独立复核结论（printf 的库函数壳在用户态、写屏系统调用进核心态；除零属内中断、由异常处理程序裁决；进核切换只有系统调用与中断异常两类来源）。",
+    "result": "五题答案与独立判定一致：q1=[0]、q2=[0]、q3=[0]、q4=[2]、q5=[0,2]。重写的两题中，原稿两个「一眼可排除」的荒谬项已换成可复现的误解路径；四选项互异，解析均含四段标记且按内容引用选项。",
     "unverifiedFacts": [
-      "王道指南具体页码与课后习题题号未核实，manifest 留空",
-      "「操作系统运行机制」相关小节在纸书中的准确划分以用户所购版本目录为准"
+      "第1章「操作系统运行机制」相关小节的纸书页码与例题题号未核实，manifest 留空",
+      "五题均为自编，不冒充纸书原题或真题"
     ]
   },
   "prewritten": true,
