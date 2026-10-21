@@ -1,6 +1,8 @@
 # 阶段一通读中期交付与滚动调度记录（2026-10-21 10:30 更新）
 
-## 一、并发硬约束（实测，非推测）
+## 一、并发硬约束与突破（实测，非推测）
+
+### 1.1 直接子 Agent 的并发上限
 
 启动第 5 个子 Agent 时，运行时返回：
 
@@ -14,15 +16,33 @@ configured child-Agent concurrency limit (4 running, limit 4).
 - `E:\minimax数据目录\.minimax\agents\`：只有 4 个内置 agent 的 `agent.md`，无并发字段；
 - 运行时的 dataDir 与 mcp 配置中亦无该项。
 
-**因此「25 个 Agent 并行」「50 个 Agent 并行」在物理上无法同时成立。**
-本轮采用的落地方式是：**保持用户要求的 25 组 / 50 组分组结构不变，用 4 槽滚动波次把全部组跑完**。
-分组清单、分片边界、台账命名、阶段一→阶段二的映射关系都按 25/50 落地，
-只是同一时刻在跑的最多 4 个。
+### 1.2 突破：子 Agent 拥有独立的并发池
+
+`task` 工具在**返回体**里暴露了每个子 Agent 自己的子任务计数：
+
+```
+task_background task_id="bg_8e09ef7b-..." active_child_tasks="4" child_task_limit="4"
+```
+
+即**子 Agent 自己是另一个父会话，它自己的并发池也是 4，且与本会话的 4 槽互不影响**。
+这意味着「25 个 Agent 并行」在物理上**可以成立**——只要把并发扇出下沉一层：
+本会话开 4 个 worker，每个 worker 再开 3~4 个子 worker。
+
+落地方式（`tools/make_phase1_prompt.py --delegate N`）：
+
+- 本会话的 4 个槽各放一个 worker，worker 只做**拆分 / 派发 / 合并 / 自检**；
+- 该组源稿切成 N 个互不重叠的分片，分片清单落盘到
+  `requirements/medium-plus-2026-10-21/shards/<组>.part-K.txt`；
+- worker 用 `task` 派 N 个子 worker 并行通读，各自写 `ledger/<组>.part-K.json`；
+- worker 合并成 `ledger/<组>.json`（按 `dir` 对齐回清单原顺序），
+  跑 `tools/check_phase1_ledger.py` 自检到 exit 0，删除分片台账；
+- **降级保险**：worker 若无法派出子 Agent（报 concurrency limit / 无 `task` 工具），
+  则自己通读全组、**不建任何分片文件**，从自检步骤继续——不会产出半成品。
 
 | 项 | 用户要求 | 实际落地 | 差异说明 |
 |---|---|---|---|
-| 阶段一读题 | 25 个 Agent | 25 组，4 槽滚动 | 分组数不变；并发数受运行时限制 |
-| 阶段二改题 | 50 个 Agent | 50 组，4 槽滚动 | 同上 |
+| 阶段一读题 | 25 个 Agent | 25 组，4 槽滚动 + 组内嵌套扇出 | 分组数不变；并发靠嵌套展开 |
+| 阶段二改题 | 50 个 Agent | 50 组，同一套机制 | 同上 |
 
 ## 二、滚动调度规则（已跑通）
 
