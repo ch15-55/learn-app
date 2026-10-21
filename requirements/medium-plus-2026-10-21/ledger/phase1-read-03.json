@@ -1902,6 +1902,1022 @@
         }
       ]
     },
-    "__NEXT_UNIT__"
+    {
+      "dir": "h6-2027-04-23-net-keep-w16",
+      "kind": "task",
+      "nodeId": "cs-118",
+      "taskId": "h6:net#keep#2027-W16",
+      "assessmentId": "assess-h6-2027-04-23-net-keep-w16-v1",
+      "revision": 1,
+      "scopeEvidence": "brief:batch-22.json（safeDir=h6-2027-04-23-net-keep-w16）customSource 全文——『书籍：王道《2027年计算机网络考研复习指导》』『今天只读：本周回看这一学习线已经学过的范围』『今天只做：复看薄弱点和已有错题…』『范围：计算机网络』『目标：保持已学范围』；manifest.scope.fingerprint=4b62d645947b 与批次一致；manifest.book.section 指明以『分层逻辑通信、封装字段归属、时延分类、带宽时延积的场景判断』为主",
+      "scopeNote": "范围为网络学习线已学内容的场景化回看，五题与 manifest.coreGoals 四条一一对应（时延分类与优化、封装字段归属、带宽时延积、封装与对等通信），未越出到具体协议（TCP/HTTP 报文字段细节）、路由与拥塞控制、网际层路由算法等未学或后续内容。",
+      "crossChecks": "同卷五题不泄题：q1（现象→时延类型的判定）、q2（场景→优化手段的选择）、q3（字段归属定位）、q4（带宽时延积计算）、q5（封装与对等通信多选）角度各异。q1 与 q2 都属『时延分类』但一为诊断（哪类时延主导）、一为处置（该优化哪一项），不构成换皮重复。q2 的选项 1（换更短网线）与选项 2（换传播速率更高的介质）都指向传播时延，两条错误项路径同源，干扰强度略重复。答案位置 0/1/2 三处，2 号位两次，符合『至少覆盖 3 个位置』。difficulty 标签全为 1，与内容基本相符：q4 是两步计算（乘完再除 8）、其余是场景判断；manifest 的角度档位标注为第 5 份『场景应用』，与本稿形态一致。",
+      "questions": [
+        {
+          "id": "h6-2027-04-23-net-keep-w16-q1",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "现象：跨国视频会议中对方话音与画面比本地晚约 200 ms，且无论网络空闲还是繁忙偏差基本不变，带宽充足。四类时延中，只有传播时延 = 信道长度 ÷ 信号传播速率 与『网络是否繁忙』『带宽是否充足』都无关（跨国距离固定、光纤传播速率固定），故 200 ms 的固定偏差来自传播时延，选项 2。",
+          "optionTruth": [
+            {"text": "排队时延，由路由器缓存中排队的分组数决定", "verdict": "false", "why": "排队时延恰恰随路由器繁忙程度剧烈波动，与『偏差基本不变』直接矛盾；题干也说明网络空闲。真实路径：忽略题干的『不变』这一关键条件。"},
+            {"text": "发送时延，由数据长度与链路发送速率决定", "verdict": "false", "why": "带宽充足时发送时延很小，且数据量变化时它也会变，不会稳定在 200 ms。真实路径：把『延迟』一律归给发送时延。"},
+            {"text": "传播时延，由信道长度与信号传播速率决定", "verdict": "true", "why": "跨国距离固定、传播速率固定 ⇒ 传播时延是一个与拥堵和带宽无关的稳定值，正好解释『偏差基本不变』。"},
+            {"text": "处理时延，由路由器检查首部与查表的时间决定", "verdict": "false", "why": "路由器查表与检查首部通常是微秒到毫秒级，远到不了 200 ms 的量级。真实路径：忽视处理时延的典型量级。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是从现象反推时延类型，考生必须抓住『偏差基本不变』『网络空闲或繁忙都一样』『带宽充足』三个条件，逐一排除随负载变化的排队时延、随数据量变化的发送时延、量级不符的处理时延——这是典型的『从现象定位机制』，而不是背四类时延的定义。最迷惑的错误路径是『排队时延』与『发送时延』，二者都是延迟的常见归因，但都因为随负载/数据量变化而被题干条件排除。与考研计算机网络真题（给现象判断时延类型）强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G1『在具体情境中判断哪类时延占主导并选择有效优化手段』中的判断部分正是本题所考。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留。阶段二可把选项 1 的错因写得更可检验（补一句『排队时延随路由器负载变化，若网络繁忙程度变化而 200 ms 仍不变，则可排除』），使中等的来源显性化；不需改题面与答案。",
+          "evidence": "独立按『是否随负载/数据量变化』与『典型量级』两条标准逐项排除四类时延；对照 manifest.coreGoals G1。"
+        },
+        {
+          "id": "h6-2027-04-23-net-keep-w16-q2",
+          "status": "中等以上估计通过",
+          "issueTypes": ["干扰项同源"],
+          "independentSolve": "场景：两主机相距约 100 m，通过 100 Mb/s 网线直连拷贝大文件很慢。大文件的瓶颈是发送时延 = 数据长度 ÷ 发送速率；100 m 链路的传播时延仅约 0.5 μs（100 m ÷ 2×10⁸ m/s），与秒级的发送时延相比可忽略。因此唯一能明显缩短时间的做法是把链路带宽升到 1000 Mb/s（发送时延降为 1/10），选项 0。",
+          "optionTruth": [
+            {"text": "把链路带宽升级到 1000 Mb/s，缩短大文件的发送时延", "verdict": "true", "why": "发送时延 = 数据长度 ÷ 发送速率，带宽提高 10 倍则发送时延降为 1/10，这是唯一能明显缩短总时间的做法。"},
+            {"text": "把网线换成更短的，缩短比特在网线上的传播时延", "verdict": "false", "why": "传播时延本来就微不足道（100 m 约 0.5 μs），缩短它省不出可观时间。真实路径：把『延迟』笼统等同于『传播』。"},
+            {"text": "换用传播速率更高的介质，让比特跑得更快", "verdict": "false", "why": "同理：即使传播速率提高一倍，也只省零点几微秒，与秒级的发送时延相比可忽略。真实路径：与上一项同源，都指向被忽略的传播时延。"},
+            {"text": "减少封装的首部开销，直接把数据交给物理层发送", "verdict": "false", "why": "首部承载寻址与差错控制等必需信息，绕过封装既不规范也省不出主要时间（对大文件拷贝而言首部占比极小）。真实路径：以为『少加首部就能大幅提速』。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是先做量级判断：100 m 的传播时延约 0.5 μs，与大文件的发送时延（秒级）相差六七个数量级，因此传播环节的优化无效——这要求考生能算或估出传播时延量级并与发送时延比较。最迷惑的错误路径是选项 1 与 2（都指向传播时延，且看起来都『能减少延迟』）。与考研计算机网络真题（给场景选优化手段）强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G1『在具体情境中判断哪类时延占主导并选择有效优化手段』的处置部分正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二应把『100 m 传播时延约 0.5 μs』这一量级估算写进解析（现在只在解析中一句带过且未给出数值来源），使本题可被独立检验；另建议把选项 1 与 2 合并为一条干扰项或把其中一条改成另一种真实误解（如『增大发送窗口以减少发送时延』），消除两条同源干扰；答案与解析实质不变。",
+          "evidence": "独立估算 100 m ÷ 2×10⁸ m/s ≈ 0.5 μs，与 100 Mb/s 下大文件的发送时延（秒级）比较；对照 manifest.coreGoals G1。"
+        },
+        {
+          "id": "h6-2027-04-23-net-keep-w16-q3",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "目的 IP 地址是网络层的寻址信息，由发送方网络层在封装时写进分组首部，接收方网络层剥首部时读取，故位于网络层分组的首部，选项 1。其余：(0) 数据链路层帧首部放的是本链路段的 MAC 地址（帧每过一段链路就换一次）；(2) 运输层首部放端口号等进程寻址信息；(3) 应用层数据是用户内容，不承担寻址。",
+          "optionTruth": [
+            {"text": "数据链路层帧的首部，帧头里就有 IP 地址", "verdict": "false", "why": "帧首部放的是本次链路段使用的物理地址（MAC 地址），且帧每过一段链路就换一次，不是端到端的 IP 地址。真实路径：把『地址』笼统对待，不分层次。"},
+            {"text": "网络层分组的首部，由网络层封装时加上", "verdict": "true", "why": "IP 地址是网络层的寻址信息，由发送方网络层在封装时写入分组首部。"},
+            {"text": "运输层报文段的首部，随端口信息一起封装", "verdict": "false", "why": "运输层首部放的是端口号等端到端进程寻址信息，不含 IP 地址。真实路径：把『地址』与『端口』混为一谈。"},
+            {"text": "应用层数据本身，由应用程序直接写入", "verdict": "false", "why": "应用层数据是用户内容，寻址属于网络层的职责，不会让应用层自己写。真实路径：把寻址职责下放到应用层。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是把『目的 IP 地址』这个具体字段定位到五层封装结构中的哪一层首部，这要求考生同时掌握三层各自承载的控制信息（MAC / IP / 端口）并能区分『端到端』与『逐跳』字段。不能直接背定义的成分：背下『IP 在网络层』即可作答，推理量有限；但四个选项确实是三个不同层次的真实混淆（MAC、端口、应用数据），不是随意编造。最迷惑的错误路径是选项 0（把 MAC 当成 IP）与选项 2（把端口当地址）。与考研计算机网络真题（定位 IP 地址、TCP 端口、MAC 地址所在层次）强度相当。内容判断：中等（位于下限：概念辨析型，需补一个『为什么 MAC 是逐跳而 IP 是端到端』的判断才能更扎实）。",
+          "currentKnowledgeUse": "G2『在封装结构中定位各层控制信息（IP 地址在哪层首部）』正是本题所考。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留。阶段二建议把题干改为要求区分『端到端字段』与『逐跳字段』的版本（如『某抓包显示帧的目的 MAC 每次都变而目的 IP 不变，由此可推断…』），把纯层次记忆升级为机制判断，以抬到中等偏上；答案与解析须同步修改。",
+          "evidence": "独立按五层封装逐层列出控制信息（应用数据/运输层端口/网络层 IP/链路层 MAC）并核对四个选项；对齐 manifest.coreGoals G2。"
+        },
+        {
+          "id": "h6-2027-04-23-net-keep-w16-q4",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "带宽时延积 = 带宽 × 单向传播时延 = 10 Mb/s × 240 ms = 10×10⁶ b/s × 0.24 s = 2,400,000 bit；折算字节 = 2,400,000 ÷ 8 = 300,000 B，选项 2。Python fractions.Fraction 复核：Fraction(10_000_000)*Fraction(240,1000)=2_400_000 bit；÷8 = 300_000 B。",
+          "optionTruth": [
+            {"text": "375000 B", "verdict": "false", "why": "相当于把传播时延按 300 ms 计算（10 Mb/s × 0.3 s ÷ 8 = 375000 B），条件用错。真实路径：误用往返时延或另一条链路的时延。"},
+            {"text": "2400000 B", "verdict": "false", "why": "把 2,400,000 bit 直接当成字节，漏了除以 8。真实路径：bit 与 Byte 混淆——这正是本题要卡的误解。"},
+            {"text": "300000 B", "verdict": "true", "why": "带宽时延积 2.4×10⁶ bit = 300,000 B，即装满这条链路管道所需的连续发送量。"},
+            {"text": "30000 B", "verdict": "false", "why": "相当于把带宽按 1 Mb/s 计算（10⁶ × 0.24 ÷ 8 = 30000 B），数值缩小一个数量级。真实路径：带宽的 10⁶ 与 10⁷ 量级混用。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是两步有依赖：先算带宽时延积得到比特数，再按 8 bit = 1 Byte 折算；题干给的单位（10 Mb/s、240 ms）与选项单位（B）之间存在一次单位换算，最容易出错的就是漏除 8。不能直接背定义的成分：背下 BDP 公式仍需做量纲核对（bit vs Byte）与乘法。最迷惑的错误路径正是『2400000 B』（bit/Byte 混淆），它是一个数值上完全合理、只差单位换算的答案。与考研计算机网络真题（带宽时延积计算）强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G3『在场景中运用带宽时延积判断装满链路管道所需的数据量』正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二可把题干改为「在『发出第一个比特』到『最后一个比特抵达对端』的整段时间里最多能发送多少数据」并要求考生自行推导 BDP 公式（而不是直接给『装满管道』这一提示），或把带宽改成 100 Mb/s 并追问『若要装满管道需要多少比特』以避免只有字节一个单位答案；答案与解析实质不变。",
+          "evidence": "Python fractions.Fraction 精确复算 10⁶×240/1000 = 2,400,000 bit，÷8 = 300,000 B；并复核干扰项 375000/2400000/30000 的来源；对齐 manifest.coreGoals G3。"
+        },
+        {
+          "id": "h6-2027-04-23-net-keep-w16-q5",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "多选逐条判：(0) 发送方自上而下逐层封装：HTTP 报文 → 运输层加首部成报文段 → 网络层加首部成分组 → 链路层加首部成帧 → 物理层转成比特流 ✓。(1) 两端运输层实体好像直接对话（逻辑通信），实际比特仍靠下层服务传送 ✓。(2)『HTTP 报文在链路上自始至终以完整 HTTP 报文为单位传输』✗——链路上传的是封装后的帧与比特流。(3) 接收方自下而上解封装，剥首部顺序与加首部顺序相反 ✓。答案集合 [0,1,3]。",
+          "optionTruth": [
+            {"text": "HTTP 报文先经运输层加首部成报文段，再经网络层、数据链路层逐层加首部，最后变成比特流发出", "verdict": "true", "why": "发送方自上而下逐层封装，各层加上自己的首部，物理层再转成比特流。"},
+            {"text": "浏览器与服务器在运输层上的「对话」是逻辑通信，实际数据要经下层服务逐层传送", "verdict": "true", "why": "对等层实体按协议好像直接对话，实际比特仍靠物理媒体与下层服务传送，这是分层的关键含义。"},
+            {"text": "HTTP 报文在链路上自始至终以完整的 HTTP 报文为单位传输", "verdict": "false", "why": "出了发送端后链路上传的是封装后的帧与比特流，HTTP 报文被层层首部包住并按帧传送。真实路径：把应用层数据当成链路层的传输单位。"},
+            {"text": "服务器收到响应数据时，逐层剥掉首部的顺序与发送方加首部的顺序相反", "verdict": "true", "why": "接收方自下而上解封装：先剥帧的首尾、再剥分组首部、再剥报文段首部，与发送方向相反。"}
+          ],
+          "answerCheck": "answers=[0,1,3] 与独立判定一致（多选 3 项，集合完整）。",
+          "difficultyRationale": "关键推理是三项分别落到『封装方向』『对等层逻辑通信』『解封装方向』三个机制上，其中第 (2) 项的错误要求考生理解『应用层报文并不是链路层的传输单位』这一分层要点，答对需要区分『应用层数据』与『帧』。不能直接背定义的成分：背下五层模型仍可能选错第 (2) 项。最迷惑的错误路径正是第 (2) 项——它看起来像『应用层数据最终还是要送过去』的自然想法。与考研计算机网络真题（封装与解封装、对等层通信）强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G4『在一次真实请求的情境中判断封装/解封装与对等层逻辑通信的正确描述』正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二可在题干中补上『这次请求包含一个 100 B 的 HTTP 报文、封装为 TCP 报文段共 140 B、IP 分组共 160 B』等具体长度，让第 (2) 项的错误（以完整 HTTP 报文为单位）可被具体证伪，把多选升级为带计算的辨析；答案与解析须同步修改。",
+          "evidence": "独立按五层封装/解封装顺序逐条判读并说明第 (2) 项为何不成立；对齐 manifest.coreGoals G4。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-12-21-cs-124-s0",
+      "kind": "task",
+      "nodeId": "cs-124",
+      "taskId": "h6:cs-124#0",
+      "assessmentId": "assess-h6-2026-12-21-cs-124-s0-v1",
+      "revision": 1,
+      "scopeEvidence": "brief:batch-24.json（safeDir=h6-2026-12-21-cs-124-s0）customSource 全文——『今天只读：2026年12月初试适用版（2027考研） · 4.2.5 ARP · p147–148…打开「第4章 网络层」的「网络控制协议」相关小节，只读「ARP」的本小节讲解与例题』『今天只做：4.2.5 ARP · p147–148 的配套练习…从第1题起只做6 道』；manifest.scope.fingerprint=9586ff852d4d 与批次一致",
+      "scopeNote": "范围明确为『ARP』小节，五题覆盖 ARP 的功能定义、广播请求/单播响应、ARP 缓存的动态维护、跨网段时解析的对象、以及典型误判识别；未越出到 DHCP、ICMP、NAT（brief 明确排除）。四项 coreGoals 与五题一一对应，无越界。",
+      "crossChecks": "卷内换皮重复/泄题明显：q1 的错误选项 1『把应用进程的端口号解析为 IP 地址』与 q5 的正确答案『ARP 用于把 IPv4 地址解析为应用进程的端口号』是同一个误解的两种写法（q5 的答案项实际上就是 q1 的一个错项换个说法）；q2 的『广播请求/单播响应』在 q5 的正确项 0 与 3 中被原样复述，q4 的『跨网段解析网关 MAC』在 q5 的正确项 2 中被复述。因此 q5 相当于把 q1–q4 的结论重排一遍，其中唯一的新信息是『排除端口号与域名』。答案位置 0/1/2/3 四处全覆盖，无过度集中。difficulty 标签：q1/q2/q3/q5 标 1（与实际内容一致，均为概念识别），q4 标 2（与实际一致，跨网段判断需要子网划分与下一跳推理）。",
+      "questions": [
+        {
+          "id": "h6-2026-12-21-cs-124-s0-q1",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "与同卷换皮重复"],
+          "independentSolve": "ARP 的功能：在同一局域网内，把已知的 IPv4 地址解析为对应的 MAC 硬件地址，选项 2。其余：(0) 域名→IP 是 DNS（应用层）；(1) 端口号与 ARP 无关（运输层）；(3) ARP 不涉及 IPv6，且解析方向相反。答案 [2]。",
+          "optionTruth": [
+            {"text": "把主机的域名解析为 IPv4 地址，供浏览器访问网站使用", "verdict": "false", "why": "这是 DNS 的功能，工作在应用层，与 ARP 无关。真实路径：把两种名称解析协议混淆。"},
+            {"text": "把应用进程的端口号解析为 IP 地址，用于标识通信的进程", "verdict": "false", "why": "ARP 与端口号毫无关系，端口号由运输层（TCP/UDP）使用。真实路径：把端口号当成 ARP 的解析对象——这正是本节点标注的易误判，且在 q5 再次出现。"},
+            {"text": "在本地局域网上，把已知的 IPv4 地址解析为对应的 MAC 硬件地址", "verdict": "true", "why": "ARP 正是在同一局域网上通过请求—应答把 IPv4 地址映射为 MAC 地址，使帧能正确封装投递。"},
+            {"text": "把 MAC 地址解析为 IPv6 地址，用于新旧协议之间的过渡", "verdict": "false", "why": "解析方向与协议版本都错：ARP 是 IPv4→MAC，不涉及 IPv6。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是复述 ARP 的两个要素（本地链路 + IPv4→MAC）；三个错误项分别是 DNS、端口号、IPv6 三种混淆，学生靠排除即可，几乎不需要推理。不能直接背定义的成分最高。与考研计算机网络真题中同范围（ARP 的功能、工作原理、缓存）的考法（给具体情境判断 ARP 的行为或指出跨网段时的解析对象）强度不同，本题只做功能识别。内容判断：低于中等。",
+          "currentKnowledgeUse": "G1『说清 ARP 的定义：在本地局域网上把 IPv4 地址解析为 MAC 地址』被复述式用到；G4『识别 ARP 解析端口号/域名等典型误判』体现在干扰项上，但不要求考生主动排除。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要从场景反推功能的题：例如『某主机要向同一局域网内 IP 为 192.168.1.20 的主机发帧，但它只知道对方的 IP 地址；为此需要进行的解析是』，选项落在『IP→MAC、域名→IP、端口→IP、MAC→IP』四个方向上，使考生必须从『发帧需要链路层地址』这一机制推出正确项；同时删除与 q5 相同的『端口号』误解（把该误解留给 q5 作靶点），避免卷内重复。",
+          "evidence": "逐项独立判读并与 q5 的正确项比对确认同源重复；对齐 manifest.coreGoals G1、G4 与 AUDIT_CRITERIA 第二节『定义原句识别』。"
+        },
+        {
+          "id": "h6-2026-12-21-cs-124-s0-q2",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "主机 A 已知 B 的 IP、要解析 B 的 MAC。请求时 A 并不知道 B 的 MAC，无法单播，只能把 ARP 请求封装在目的 MAC 全 1 的广播帧中发出，局域网内所有主机都收到；只有 IP 匹配的 B 以单播把响应（含自己的 MAC）发回 A，同时 A、B 各自写入 ARP 缓存。故『请求以广播帧发给局域网内所有主机，响应由 B 以单播发回 A』正确，选项 1。其余：(0) 请求单播/响应广播正好对调；(2) 所有主机都应答既浪费也无意义；(3) 用单播前需先有映射、且 TCP 连接尚未建立。",
+          "optionTruth": [
+            {"text": "请求以单播发给 B，响应以广播发回全网", "verdict": "false", "why": "把两种方式对调了：请求时 A 还不知道 B 的 MAC 地址，根本无法单播。真实路径：两种方向记反。"},
+            {"text": "请求以广播帧发给局域网内所有主机，响应由 B 以单播发回 A", "verdict": "true", "why": "请求封装在广播帧中（目的 MAC 全 1）由全网接收；只有 IP 匹配的 B 以单播把响应发回 A。"},
+            {"text": "请求和响应都用广播帧，所有主机都要应答", "verdict": "false", "why": "只有被请求 IP 的主机应答；全员应答既浪费带宽也无意义。真实路径：把『广播送达』误当成『广播应答』。"},
+            {"text": "请求和响应都用单播帧，A 先与 B 建立 TCP 连接后再询问", "verdict": "false", "why": "双重错误：获取 MAC 正是为了能发帧，此时既无映射也无 TCP 连接可依。真实路径：把顺序颠倒。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是『请求必须广播』这一机制性结论——它不是背诵，而是从『此刻 A 手里没有 B 的 MAC』推出来的；考生还要区分『广播送达』与『广播应答』两个不同环节。不能直接背定义的成分：背下『广播请求单播响应』即可答对，但选项 2（都用广播）与选项 3（都用单播）之所以错，正需要上述机制理解。最迷惑的错误路径是选项 0（方向对调），它与正确项结构对称，最易误选。与考研计算机网络真题中同范围（ARP 请求/响应方式）强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G2『掌握 ARP 广播请求、单播响应的收发方式与 ARP 缓存的动态维护』正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二可把题干改为『A 刚开机、ARP 缓存为空，B 的 IP 已知』以强化『没有 MAC 就无法单播』这一机制前提，并要求解析显式写出这一推理；答案与解析实质不变。",
+          "evidence": "独立由『A 尚无 B 的 MAC』推出请求必须广播，并逐项核对四个选项；对齐 manifest.coreGoals G2。"
+        },
+        {
+          "id": "h6-2026-12-21-cs-124-s0-q3",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "ARP 缓存（ARP 表）是动态的：收到请求/响应后自动学习地址映射，每条条目设有生存期，超时删除，下次通信重新解析，因此能自动适应 IP 与 MAC 对应关系的变化（如更换网卡）。故『条目通过 ARP 过程自动学习获得，并设有生存期，过期后需重新解析』正确，选项 0。其余：(1) 手工配置只是可选补充，并非唯一来源；(2) 永久有效会导致拓扑变化后仍按旧映射发帧、投递失败；(3) ARP 表记录 IP↔MAC，不含端口号。",
+          "optionTruth": [
+            {"text": "条目通过 ARP 过程自动学习获得，并设有生存期，过期后需重新解析", "verdict": "true", "why": "动态学习 + 生存期共同构成 ARP 表的维护机制，使 IP 与 MAC 的对应变化能被自动适应。"},
+            {"text": "条目只能由管理员手工配置，协议不会自动写入", "verdict": "false", "why": "与自动学习的事实相反；手工配置只是可选的补充手段。真实路径：把动态表当成静态配置。"},
+            {"text": "条目一经写入永久有效，网络拓扑变化后也不更新", "verdict": "false", "why": "会导致拓扑变化后仍按旧映射发帧、投递失败；生存期机制正是为此设置。真实路径：以为映射永不失效。"},
+            {"text": "条目记录的是 IP 地址与端口号的对应关系，供运输层查询", "verdict": "false", "why": "ARP 表记录的是 IP 与 MAC 的对应，端口号不参与。真实路径：把端口号拉进 ARP 表。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是要同时接受『自动学习』与『有生存期』两个要素——缺任一个都不足以解释 ARP 表为何能适应拓扑变化，而两个错误项分别否定了其中一个要素（错误项 1 否自动学习、错误项 2 否生存期），正好把设计靶点对准。不能直接背定义的成分：背下『ARP 表是动态的、有生存期』即可答对；但要主动排除那两条否定项仍需理解生存期存在的理由。最迷惑的错误路径是错误项 2（永久有效），它与『映射通常不变』的直觉相符。与考研计算机网络真题中同范围（ARP 缓存机制）强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G2 中的『ARP 缓存的动态维护』正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二可把题干改为给出具体情境（如『A 更换了网卡但 IP 不变，B 再向 A 发送帧』），要求考生据 ARP 缓存机制判断能否正常收到，以迫使考生调用『自动学习+生存期』两个要素而不是认选项；答案与解析实质不变。",
+          "evidence": "独立逐项判读并说明生存期存在的理由（拓扑变化后旧映射会导致投递失败）；对齐 manifest.coreGoals G2。"
+        },
+        {
+          "id": "h6-2026-12-21-cs-124-s0-q4",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "A 的 IP 为 192.168.1.10/24，目标服务器为 10.0.0.5。A 先按子网掩码判断：10.0.0.5 与 192.168.1.0/24 不在同一网段（第三段 0 ≠ 1），因此把 IP 分组交给默认网关转发。封装以太网帧需要的是下一跳的 MAC，故 ARP 解析的对象是默认网关（本网段路由器接口）的 MAC 地址，选项 3。此时帧的目的 MAC 是网关接口，而 IP 层的目的地址仍是 10.0.0.5。",
+          "optionTruth": [
+            {"text": "服务器 10.0.0.5 对应的 MAC 地址", "verdict": "false", "why": "跨网段时 A 并不直接解析远端主机的 MAC，因为 10.0.0.5 不在本链路上，ARP 广播到不了该网段。真实路径：把『最终目的』当成『下一跳』——本题的核心陷阱。"},
+            {"text": "DNS 服务器对应的 MAC 地址，先完成域名解析", "verdict": "false", "why": "本题直接用 IP 访问，不涉及 DNS；把域名解析与帧的封装混成一件事。"},
+            {"text": "不发送任何 ARP 请求，直接把帧交给交换机处理", "verdict": "false", "why": "没有目的 MAC 就无法封装帧，交换机也不会代填 MAC。真实路径：以为交换机能补全地址。"},
+            {"text": "默认网关（本网段路由器接口）对应的 MAC 地址", "verdict": "true", "why": "A 与目标不在同一网段 ⇒ 下一跳是默认网关 ⇒ 帧的目的 MAC 是网关接口的 MAC，ARP 解析的正是它。"}
+          ],
+          "answerCheck": "answers=[3] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是三步有依赖：按子网掩码判定是否同网段 → 得出下一跳是默认网关 → 帧的目的 MAC 是网关接口的 MAC 而 IP 层目的地址不变。这正是『ARP 解析的是下一跳而非最终目的』这一核心结论的完整推导。不能直接背定义的成分：背下这条结论可答对，但错误项 0 需要考生自己完成前三步才能排除——若不判同网段就极易选它。最迷惑的错误路径正是『服务器 10.0.0.5 的 MAC』。与考研计算机网络真题中同范围（跨网段通信时的 ARP 与帧封装）属经典中等题。内容判断：中等。",
+          "currentKnowledgeUse": "G3『能判断跨网段通信时 ARP 解析的对象是默认网关』正是本题所考，且本题要求把判断过程展开。",
+          "estimatedMinutes": 1.5,
+          "rewriteDirective": "保留。阶段二可在题干中追加一句『若 A 的掩码为 /16 则结论如何变化』作为区分，或要求在选项中同时指出帧的目的 MAC 与 IP 层目的地址（答案项写成『目的 MAC = 网关接口 MAC，IP 目的地址仍为 10.0.0.5』），把层次区分显性化；答案与解析须同步修改。",
+          "evidence": "独立按 /24 掩码判定 10.0.0.5 与 192.168.1.0/24 不同网段（第三段 0≠1），推出下一跳为网关并核对四个选项；对齐 manifest.coreGoals G3。"
+        },
+        {
+          "id": "h6-2026-12-21-cs-124-s0-q5",
+          "status": "待重写",
+          "issueTypes": ["与同卷换皮重复", "卷内泄题"],
+          "independentSolve": "本题选错误项。逐条判：①请求封装在广播帧中、局域网内都能收到 ✓；②『ARP 用于把 IPv4 地址解析为应用进程的端口号』✗（端口号由 TCP/UDP 使用，ARP 只在本地链路上解析 IPv4→MAC）；③ARP 解析范围限于本地链路、跨网段解析的是网关 MAC ✓；④响应由被请求 IP 的主机以单播返回 ✓。故错误项是选项 1，答案 [1]。",
+          "optionTruth": [
+            {"text": "ARP 请求报文封装在广播帧中发送，同一局域网内的主机都能收到", "verdict": "true", "why": "请求封装在目的 MAC 全 1 的广播帧中，局域网内所有主机都会收到并检查目标 IP 是否匹配。"},
+            {"text": "ARP 用于把 IPv4 地址解析为应用进程的端口号", "verdict": "false", "why": "端口号由运输层协议（TCP/UDP）使用；ARP 只在本地链路上把 IPv4 地址解析为 MAC 地址。注意这一误解与 q1 的错误选项 1 是同一件事。"},
+            {"text": "ARP 的解析范围限于本地链路，不能跨路由器直接解析远端主机的 MAC 地址", "verdict": "true", "why": "ARP 广播不跨路由器，跨网段时解析的是网关的 MAC 地址。"},
+            {"text": "ARP 响应由被请求 IP 的主机以单播方式返回请求者", "verdict": "true", "why": "只有 IP 匹配的定向应答，避免全员响应。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项，否定问法为全卷唯一 1 题，符合 h6 规范『否定问法最多 1 题』）。",
+          "difficultyRationale": "关键推理是逐条判别，但其中三条正确项分别是 q2、q4、q2 的结论的复述：①与 q2 的『广播请求』重复、③与 q4 的『解析网关』重复、④与 q2 的『单播响应』重复；本题唯一的新信息是②（端口号误解），而这一误解又与 q1 的错误选项 1 重复。因此做完 q1–q4 的考生在本题上几乎不需要新推理，只是把已知结论反过来重选一遍。不能直接背定义的成分高，且卷内换皮重复严重。与考研计算机网络真题相比（真考法多为给出具体 ARP 交互过程判断报文内容与发送方式），本题缺少新的情境。内容判断：低于中等。",
+          "currentKnowledgeUse": "G1 与 G2 在本题被回收使用（G4 的『识别端口号误判』是唯一的新考点）；综合看属于同卷前四题的答案回收。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留否定问法与单选身份，但必须换掉三条重复的正确项：把本题改成需要『排除法之外的正向判断』的形式，例如给出具体的 ARP 交互日志（A 广播请求『谁的 IP 是 192.168.1.20』→ B 单播响应『192.168.1.20 是我，MAC 为 xx-xx-xx-xx-xx-xx』→ 问『该交互过程中 A 缓存新增的条目形式与 B 缓存新增的条目形式分别是什么』），或问『若 A 与 B 之间隔了一台路由器，ARP 请求能否到达 B，为什么』。错误项仍保留『端口号』这一误解作为靶点，但需把它写成真正会发生的混淆（如『ARP 响应里同时携带了对方的端口号以供运输层使用』），而不是现在这种一眼可辨的胡说。",
+          "evidence": "逐项独立判读，并与 q1 错误项 1、q2 正确项、q4 正确项逐条比对确认卷内重复；对齐 AUDIT_CRITERIA 第三节第 6 条『查泄题与换皮重复』与第二节『定义原句识别』。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-12-14-english-vocab-keep-w51",
+      "kind": "task",
+      "nodeId": "english-129",
+      "taskId": "h6:english-vocabulary#keep#2026-W51",
+      "assessmentId": "assess-h6-2026-12-14-english-vocab-keep-w51-v1",
+      "revision": 1,
+      "scopeEvidence": "brief:batch-26.json（safeDir=h6-2026-12-14-english-vocab-keep-w51）customSource 全文——『书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）』『今天只读：本周回看这一学习线已经学过的范围』『今天只做：复看薄弱点和已有错题。没有新错题就不编造错题，也不升级三轮，不重复排一份新学任务』『范围：词汇』『目标：保持已学范围』；manifest.scope.fingerprint=bf4d31beb753 与批次一致；manifest.book.exercisesScope 注明『本稿用自编语境句词表，非真题原文』",
+      "scopeNote": "范围为词汇二轮巩固（回看已学词汇与复看薄弱点）。词表 K 为自编语境句词表，6 词（acknowledge / compensate / distinguish / exaggerate / justify / prohibit），materials 已如实标注『自编语境句词表…非用户当日真题文章与个人词表；本组题目为自编』，符合『自编材料如实标注、不冒充真题』的要求。五题对应四条 coreGoals；但题面上第 (5) 题的『学习方法选择』属 coreGoal G4，与 AUDIT_CRITERIA 明列的『泛泛学习建议』不达标形态重合（见 crossChecks）。",
+      "crossChecks": "同卷五题不泄题，但都是同一类型的『认结构』题：q1–q4 各问一个词在给定语境句中的搭配/结构前提，q5 问记忆方法。q1–q4 的四句素材互不相同。核心问题在难度而非重复：四题的正确项均可由题干给出的那一句语境句直接读出（例如 q2 的『compensate … for …』就是句中现成的结构），无需任何语境义判断或推理；AUDIT_CRITERIA 明确要求英语题『围绕真实当前词汇/阅读范围考语境义、搭配、指代、同义改写、证据整合和合理推断』且『干扰项有细微但明确的错误』，而本卷 q1–q4 的干扰项多为『必须用进行时』『必须加情态动词』『只能以物作主语』这类一眼可辨的荒谬项，不构成细微错误。答案位置 0/1/2/3 四处全覆盖，无过度集中。difficulty 标签全为 1，与实际内容一致（标签没错，但内容达不到中等）。",
+      "questions": [
+        {
+          "id": "h6-2026-12-14-english-vocab-keep-w51-q1",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "干扰项荒谬", "语境推理缺失"],
+          "independentSolve": "语境句原文：\"He acknowledged that the delay was partly his fault.\" acknowledge 在此意为『承认』，后面接 that 引导的完整从句 the delay was partly his fault 作宾语，即『后接 that 从句，承认某件事实』，选项 1。其余：(0) 句中只有一套从句宾语，不存在双宾结构；(2) 句中是一般过去时 acknowledged，无进行时要求；(3) acknowledge 是实义动词，可直接作谓语。答案 [1]。",
+          "optionTruth": [
+            {"text": "后接双宾语，先给人物再给事物", "verdict": "false", "why": "句中只有一套从句宾语（that the delay was partly his fault），不存在 acknowledge 某人某物的双宾结构。真实路径：把 acknowledge 与 award/give 一类可带双宾的动词混为一谈。"},
+            {"text": "后接 that 从句，承认某件事实", "verdict": "true", "why": "句中 acknowledged 后接 that 从句作宾语，语义为『承认延误部分是他的错』，与 acknowledge『承认』的义项一致。"},
+            {"text": "谓语必须用进行时态才成立", "verdict": "false", "why": "句中是一般过去时 acknowledged，进行时毫无要求；该说法在英语里没有任何依据。"},
+            {"text": "前面必须加情态动词才能成立", "verdict": "false", "why": "acknowledge 是实义动词，可直接作谓语；句中也没有情态动词。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理只是把句中已经写好的结构（acknowledged that …）抄进选项；考生不需要判断词义在语境中的取舍、不需要比较同义改写、不需要整合上下文。两个干扰项（必须进行时、必须情态动词）在英语里根本没有依据，一眼可辨；第三个（双宾语）需要一点词汇联想但也只需一句否定。不能直接背定义的成分最高：背下『acknowledge that 从句』即得答案。与考研英语真题的词汇题强度（多考语境义、同义替换、干扰项细微）差距明显。内容判断：低于中等。",
+          "currentKnowledgeUse": "G1『主动回忆词表 K 目标词的词义并核对语境』中的『核对语境』实际被降级为『抄结构』；G2『掌握动词的宾语结构前提：that 从句』被复述式用到。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要语境判断的词汇题：给出两句语境不同、词义可能不同的句子（例如 \"The witness acknowledged the charge.\" 与 \"He acknowledged that the delay was partly his fault.\"），问『在第二句中 acknowledge 最贴切的意思/用法是』，四个选项应为语境义或近义改写（如『承认（事实）』/『否认』/『感谢』/『辩解』），干扰项须细微（用 acknowledge 的另一义项或近义词 substitute 作干扰）。若仍考结构，应把结构改为需要考生自己验证的（如给出四个句子问哪一句正确使用 acknowledge），而不是从语境句里读答案。",
+          "evidence": "引用语境句原文逐项判读；对照 AUDIT_CRITERIA 英语节『每题能定位文本证据，干扰项有细微但明确的错误』与第二节『定义原句识别』。"
+        },
+        {
+          "id": "h6-2026-12-14-english-vocab-keep-w51-q2",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "干扰项荒谬", "语境推理缺失"],
+          "independentSolve": "语境句原文：\"The company compensated the workers for the extra hours.\" compensate 的典型结构是『compensate 某人 for 某事』，for 引出补偿所对应的付出，句中 the extra hours 即所补偿的付出，故正确项为『compensate … for …，为（额外付出）给予补偿』，选项 3。其余：(0) compensate 不与 of 搭配；(1) 不接 for 则补偿原因悬空；(2) 句中是主动语态。答案 [3]。",
+          "optionTruth": [
+            {"text": "compensate 与 of 连用，构成 compensate of", "verdict": "false", "why": "compensate 不与 of 搭配，句中介词是 for。真实路径：与 compensate for / compensate sb for sth 的另一常见误记（如与 compensation 混同）相混。"},
+            {"text": "compensate 后不接任何介词，直接结句", "verdict": "false", "why": "不接 for 时补偿原因就悬空；本句恰恰有 for the extra hours。"},
+            {"text": "compensate 必须用于被动语态", "verdict": "false", "why": "句中是主动语态 compensated the workers，主动被动都可用。"},
+            {"text": "compensate … for …，为（额外付出）给予补偿", "verdict": "true", "why": "句中结构为 compensate + 宾语 + for + 所补偿的付出，与该搭配完全一致。"}
+          ],
+          "answerCheck": "answers=[3] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是把句中现成的『for the extra hours』读成介词搭配，属于照抄；不需要语境义判断、不需要同义辨析、不需要推理。干扰项『必须被动』『不接任何介词』在英语里不成立，属一眼可辨项。不能直接背定义的成分最高。与考研英语词汇题（考语境义与搭配迁移）差距明显。内容判断：低于中等。",
+          "currentKnowledgeUse": "G3『掌握固定介词搭配与语态前提（for 结构、被动式）』被复述式用到；G1 的『核对语境』未真正发生。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要语境推断或迁移的题：例如给出『The company compensated the workers ___ the extra hours.』要求选出正确介词（for / to / of / with），并要求以中文解释『for 引出的是补偿所对应的付出而非受益人』；或者给出一个语境中 compensate 意义发生变化的句子（如指『弥补损失』）问其在该句中的义项，四个干扰项用近义/形近词（compensate/compensation/recompense）作细微区分。禁止再保留『必须被动』『不接介词』这类无依据项。",
+          "evidence": "引用语境句原文逐项判读；对照 AUDIT_CRITERIA 英语节『干扰项有细微但明确的错误』。"
+        },
+        {
+          "id": "h6-2026-12-14-english-vocab-keep-w51-q3",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "干扰项荒谬", "语境推理缺失"],
+          "independentSolve": "语境句原文：\"Young children learn to distinguish right from wrong.\" distinguish 意为『区分、辨别』，本句用的是 distinguish A from B 结构，right 与 wrong 是被区分的两方，from 引出后者，故正确项为『distinguish A from B，用 from 连接被区分的两方』，选项 0。其余：(1) 接 that 从句是 acknowledge 一类动词的前提；(2) 句中主语 young children 是人；(3) distinguish between A and B 同样成立且要接两方名词。答案 [0]。",
+          "optionTruth": [
+            {"text": "distinguish A from B，用 from 连接被区分的两方", "verdict": "true", "why": "句中 right 与 wrong 正是被区分的两方，from 引出后者，结构与选项一致。"},
+            {"text": "distinguish 后必须接 that 从句", "verdict": "false", "why": "接 that 从句是 acknowledge 一类动词的前提；distinguish 接的是被区分的名词。真实路径：把 acknowledge 的搭配套到 distinguish 上（本卷 q1 与 q3 之间的同源误解）。"},
+            {"text": "distinguish 只能以物作主语", "verdict": "false", "why": "句中主语 young children 是人；distinguish 可用于人的认知活动。"},
+            {"text": "distinguish 与 between 连用后不能再接宾语", "verdict": "false", "why": "distinguish between A and B 同样成立且要接两方名词，说『不能接宾语』与事实相反。真实路径：对 between 结构的用法规则记反。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是把句中现成的 from 读成结构；干扰项 1 与 2 一眼可辨，干扰项 3 与正确项同源但只需一句否定。不能直接背定义的成分最高。与考研英语词汇题强度差距明显。内容判断：低于中等。",
+          "currentKnowledgeUse": "G3『掌握固定介词搭配与语态前提』与 G1『核对语境』被降级使用；当前知识在本卷 q1 与 q3 之间形成同源误解的对照（这一点有训练价值，但两题都停留在结构识别层）。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成要求区分两种合法结构或语境义的题：例如给出 \"The judges found it hard to distinguish ___ the two versions.\"（between / from / of / with）并要求说明两种结构在语义上的差别；或给出\"distinguish 在法律语境中的义项辨析\"，干扰项须用近义词（discern / differentiate / tell apart）在语义细微处作区分。",
+          "evidence": "引用语境句原文逐项判读；对照 AUDIT_CRITERIA 英语节『围绕真实当前词汇/阅读范围考语境义、搭配……』。"
+        },
+        {
+          "id": "h6-2026-12-14-english-vocab-keep-w51-q4",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "干扰项强度偏弱", "语境推理缺失"],
+          "independentSolve": "语境句原文：\"Smoking is prohibited in all public buildings in this city.\" 规定类语境中 prohibit 常用于被动式 be prohibited，主语 smoking 是被禁止的行为、施禁方不必说出，故正确项为『常用被动式 be prohibited，主语是被禁止的行为』，选项 2。其余：(0) 句中主语是行为不是人；(1) prohibit 的宾语是被禁的行为或事物，无双宾结构；(2) 没有 prohibit to do 的用法。答案 [2]。",
+          "optionTruth": [
+            {"text": "只能以人作主语，主动执行禁令", "verdict": "false", "why": "句中主语是 smoking 这个行为；主动式也并非不能出现（People prohibit smoking here），但『只能』不成立。真实路径：把规定类句子的主语默认当成人。"},
+            {"text": "必须接双宾语，同时给出禁令和对象", "verdict": "false", "why": "prohibit 的宾语是被禁的行为或事物（prohibit smoking），无双宾结构。真实路径：与 forbid/give 一类双宾动词混同。"},
+            {"text": "常用被动式 be prohibited，主语是被禁止的行为", "verdict": "true", "why": "句中 Smoking is prohibited 正属此类：主语是被禁行为，施禁方隐含在语境中。"},
+            {"text": "必须与不定式连用，构成 prohibit to do", "verdict": "false", "why": "prohibit 不接 to do；接动名词或不定式作宾语是别的动词（如 want/decide）的规则。真实路径：把 want to do 的规则套过来——这是本卷唯一一条真正细微的误解。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是把句中的被动式结构与主语角色读出来（被禁行为作主语），属于结构识别；干扰项 1『只能以人作主语』与 2『必须双宾语』较荒谬，唯一有价值的干扰是 4（prohibit to do 混淆 want to do）。不能直接背定义的成分仍然偏高：背下『prohibit 常用被动』即得答案。与考研英语词汇题的强度差距明显。内容判断：低于中等。",
+          "currentKnowledgeUse": "G3『掌握固定介词搭配与语态前提（for 结构、被动式）』被复述式用到；G1『核对语境』未真正发生。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要语境判断或主动改写的题：例如给出 \"Public buildings prohibit ___ in all rooms.\"（smoking / to smoke / smokers / smoker）让考生自己判断哪种形式在此语境成立并说明理由，或给出两句被动与主动的改写关系题（\"Smoking is prohibited here.\" → \"This city prohibits …\"）要求考生完成改写并指出信息丢失之处；干扰项必须落在真实的语态/搭配错误上。",
+          "evidence": "引用语境句原文逐项判读并确认『prohibit to do』是本卷唯一较真实的干扰路径；对齐 AUDIT_CRITERIA 英语节要求。"
+        },
+        {
+          "id": "h6-2026-12-14-english-vocab-keep-w51-q5",
+          "status": "待重写",
+          "issueTypes": ["泛泛学习建议", "定义原句识别"],
+          "independentSolve": "多选逐条判：(0)『把介词、从句、语态等搭配前提随词一起记』✓（compensate for / acknowledge that / be prohibited 缺一条句子就出问题）。(1)『动词搭配可以临场自由创造，不必核对是否常见』✗（搭配是既定用法）。(2)『被动句里主语是动作承受者，这是判断语态的依据』✓。(3)『把常见搭配写成「词＋结构」卡片，定期遮住回忆』✓。答案集合 [0,2,3]。",
+          "optionTruth": [
+            {"text": "把介词、从句、语态等搭配前提随词一起记", "verdict": "true", "why": "三类前提缺一条句子就出问题，必须绑定记忆。"},
+            {"text": "动词搭配可以临场自由创造，不必核对是否常见", "verdict": "false", "why": "搭配是既定用法，临场编造往往不合习惯；distinguish 的两种合法结构都是既定而非自由发挥。真实路径：把『可以造句』误当成『搭配自由』。"},
+            {"text": "被动句里主语是动作承受者，这是判断语态的依据", "verdict": "true", "why": "be prohibited 的主语 smoking 正是被禁行为，凭此可判断该用被动。"},
+            {"text": "把常见搭配写成「词＋结构」卡片，定期遮住回忆", "verdict": "true", "why": "遮住回忆是节点二轮巩固要求『复看薄弱点』的标准动作。"}
+          ],
+          "answerCheck": "answers=[0,2,3] 与独立判定一致（多选 3 项，集合完整）。",
+          "difficultyRationale": "关键推理是判断三种记忆做法的有效性，这属于 AUDIT_CRITERIA 明确列为不达标的形态——『泛泛学习建议（「下面哪种学习做法更好」）』；题目与本卷词表证据句的联系仅靠解释中的举例维持，正确项 0/2/3 都是可以凭常识认同的方法论陈述，不能从文本证据唯一推出（错误项 1 也是一句明显荒谬的话）。不能直接背定义的成分高。与考研英语真题相比，本题不属于词汇能力测评。内容判断：低于中等，且形态本身与标准冲突。",
+          "currentKnowledgeUse": "G4『按二轮巩固要求复看薄弱点：遮住回忆、只补缺口、不编造错题』被直接复述，但这是一条学习策略陈述而非英语能力考查。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留多选身份与槽位 id，但必须把题目从『哪种学习做法更好』改为可由词表证据唯一推出的语言学问题：例如给出词表 K 中的 6 个语境句，问『下列哪一组搭配在句中的判断依据各不相同』或『若要把 acknowledge 换成同义表达而保持句意，下列哪一改写可行』，让四个选项全部是可验证的句子/结构判断；禁止保留『可以临场自由创造搭配』这类一眼可辨的荒谬项作为唯一错误项。",
+          "evidence": "逐项独立判读并对照 AUDIT_CRITERIA 第二节『泛泛学习建议（「下面哪种学习做法更好」）』不达标条目。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-12-24-english-130-r2",
+      "kind": "task",
+      "nodeId": "english-130",
+      "taskId": "h6:english-130#r2",
+      "assessmentId": "assess-h6-2026-12-24-english-130-r2-v1",
+      "revision": 1,
+      "scopeEvidence": "brief:batch-28.json（safeDir=h6-2026-12-24-english-130-r2）customSource 全文——『书籍：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）』『今天只读：回看「句子主干与基本成分」的适用条件和易混点…只有该学习线基础真正完成后才算实际二轮』『今天只做：沿「句子主干与基本成分」做配套强化或综合练习』『范围：句子主干与基本成分』『目标：主谓宾、定状补与谓语识别』；manifest.scope.fingerprint=1834a0615872 与批次一致",
+      "scopeNote": "范围为『句子主干与基本成分』小节的二轮回看，五题对应四条 coreGoals（限定动词前提识别谓语、并列谓语成立条件、限定/非限定 -ing 区分、动词+宾语+形容词句型判宾补），未涉及定语从句、名词性从句、倒装、虚拟语气等未列小节。materials 为自编 4 句精读例句，已如实标注『自编精读例句（4句），非用户当日真题文章；本组题目为自编』。",
+      "crossChecks": "卷内换皮重复严重：q5 的三个正确项分别是 q1 的答案（限定动词前提）、q2 的答案（并列谓语共享主语）、q4 的答案（动词+宾语+形容词句型）的逐字复述，错误项 3 是 q3 的延伸（位置不是谓语的判定条件），因此 q5 对做完 q1–q4 的考生几乎无新推理量。答案位置 0/1/2/3 四处全覆盖，无过度集中。difficulty 标签全为 2：q1 的实际推理量接近简单档（标签偏高），q2/q3/q4 与标签相符，q5 的标签与『答案回收』的性质明显不符。",
+      "questions": [
+        {
+          "id": "h6-2026-12-24-english-130-r2-q1",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "句1 原文：\"The old bridge across the river needs repair.\" 判定谓语的前提是『限定动词』：needs 是一般现在时、第三人称单数（与单数主语 the bridge 呼应），是句中唯一的限定动词，故谓语是 needs，选项 1。其余：(0) bridge 是主语（动作发出者）不是承受者，且主语不能兼作谓语；(2) repair 在 needs 之后且无数词，是名词『修理』作宾语，动词原形不能独立作简单句谓语；(3) across 是介词，只能作定语，永远不能充当谓语。",
+          "optionTruth": [
+            {"text": "bridge，因为它是动作的承受者", "verdict": "false", "why": "bridge 是主语且是动作的发出者（桥需要修理），不是承受者；主语也不能同时充当谓语。真实路径：把『承受者』当主语。"},
+            {"text": "needs，它是句中唯一的限定动词", "verdict": "true", "why": "needs 为一般现在时第三人称单数，与主语 the bridge 呼应，是句中唯一的限定动词，可作谓语。"},
+            {"text": "repair，它是动词原形，直接作谓语", "verdict": "true-but-in-context-false", "why": "repair 出现在 needs 之后且前面没有限定词，句中是名词『修理』作宾语；动词原形不能独立作简单句谓语。真实路径：只按词形认动词，忽略词性与位置。"},
+            {"text": "across，介词也能连接主语和动作", "verdict": "false", "why": "across the river 是修饰 bridge 的介词短语作定语；介词永远不能充当谓语。真实路径：误以为介词短语能充当句子主干的动作。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是对句中四个候选词逐一做句法功能判定（限定动词/主语/名词性宾语/介词短语），其中 repair 的词性与位置判断是真考点（同形词被误判为动词原形是常见错误）。不能直接背定义的成分：背下『谓语必须是限定动词』仍需自己在句中找出哪个词是限定形式。最迷惑的错误路径正是『repair』那一项——它只因词形像动词而被误选。与考研英语真题中的长难句主干识别相比，本句较短（9 词）但判定动作完整，属中等。内容判断：中等。",
+          "currentKnowledgeUse": "G1『能凭「限定动词（有时态、与主语呼应）」这一前提识别谓语，排除名词、介词与动词原形的干扰』正是本题所考，四项分别对应前提要排除的四类干扰。",
+          "estimatedMinutes": 0.6,
+          "rewriteDirective": "保留。阶段二可把句 1 换成一个含更多干扰的长句（例如带一个介词短语定语、一个动名词、一个 that 从句），使『唯一限定动词』的识别需要真正扫描全句；材料须整体替换并同步修改 q5（见 q5 指令）；答案与解析实质不变。",
+          "evidence": "引用句 1 原文逐项判读并说明 repair 为名词性宾语、across the river 作定语；对齐 manifest.coreGoals G1。"
+        },
+        {
+          "id": "h6-2026-12-24-english-130-r2-q2",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "句2 原文：\"The manager and his assistant attended the meeting and signed the agreement.\" 并列谓语的成立条件：and 连接两个限定动词，且二者共享同一主语。attended 与 signed 都是过去式限定形式，由 and 并列，共同以 The manager and his assistant（并列主语）为主语，构成并列谓语，全句仍是简单句，故选项 2 正确。其余：(0) signed 前是 and 而非引导从句的连词，不在任何从句中；(1) attended 是过去式限定动词，与 signed 地位平等；(3) 动词出现两次正是并列谓语的特征。",
+          "optionTruth": [
+            {"text": "只有 attended，signed 属于另一个从句", "verdict": "false", "why": "signed 前是 and 而不是 that/when 等从句连词，它不在任何从句里；把 and 误当成连词引导从句是真实但错误的读法。"},
+            {"text": "只有 signed，attended 是非谓语形式", "verdict": "false", "why": "attended 是过去式限定动词，具备谓语资格，与 signed 地位平等。真实路径：把两个限定形式中先出现的那个当成非谓语。"},
+            {"text": "attended 和 signed 都是谓语，由 and 连接、共享同一主语", "verdict": "true", "why": "两个过去式限定动词由 and 并列，共同承接并列主语 The manager and his assistant，句子仍为简单句。"},
+            {"text": "整句没有谓语，因为动词出现了两次", "verdict": "false", "why": "动词出现两次恰恰是并列谓语的特征，只要 and 连接且共享主语即合法。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是走完并列谓语的两个条件（and + 两个限定动词 + 共享同一主语），其中『共享主语』这一步需注意本句主语本身是并列主语（The manager and his assistant），难度略高于单主语的情形；错误项 0（把 and 当连词引导从句）与错误项 1（把先出现的限定形式判成非谓语）是两条真实的误读路径。不能直接背定义的成分：背下并列谓语条件仍需自己核对限定性与主语归属。与考研英语真题（长难句中并列谓语的识别）强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G2『能确认并列谓语的成立条件：and 连接两个限定动词且共享同一主语』正是本题所考。",
+          "estimatedMinutes": 0.6,
+          "rewriteDirective": "保留。阶段二可把句 2 换成一个带插入语或带一个分句（逗号 + 从句）的句子，使『两个谓语仍共享同一主语』需要跨插入语判断；材料须整体替换并同步修改 q5；答案与解析实质不变。",
+          "evidence": "引用句 2 原文逐项判读并核对主语为并列主语；对齐 manifest.coreGoals G2。"
+        },
+        {
+          "id": "h6-2026-12-24-english-130-r2-q3",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "句3 原文：\"Walking along the beach, she found a shell.\" Walking 是现在分词（非限定）形式，没有时态呼应、不能独立作谓语；它的逻辑主语是 she，构成句首状语（『沿着海滩走着的时候』）；真正的谓语是过去式 found，与主语 she 直接构成主干。故选项 0 正确。其余：(1) Walking 不是过去分词，且『走』是主动动作，无被动含义；(2) found 是限定动词（过去式），正是谓语的特征；(3) 主语是 she，只是不在句首。",
+          "optionTruth": [
+            {"text": "Walking 是非限定形式，不能独立作谓语，全句谓语是 found", "verdict": "true", "why": "-ing 形式单独出现时没有时态变化、不能独立承担谓语；限定动词 found 才是谓语。"},
+            {"text": "Walking 是过去分词，表示被动含义", "verdict": "false", "why": "Walking 是现在分词形式而非过去分词；且『走』是主语主动发出的动作，不存在被动含义。真实路径：把 -ing 与 -ed 形式混为一谈。"},
+            {"text": "found 是非谓语形式，Walking 才是真正的谓语", "verdict": "false", "why": "found 是限定动词（过去式），与主语 she 直接构成陈述，这正是谓语的特征。真实路径：按位置（句首）判断谓语。"},
+            {"text": "句子没有主语，所以没有谓语可言", "verdict": "false", "why": "主语是 she，只是不在句首——句首的 Walking 状语把主语挤到了后面。真实路径：认为英语句子的主语必须在句首。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是三层：先判 Walking 为现在分词（非限定）→ 再确认它作状语而非谓语（逻辑主语是 she）→ 再确认 found 为限定动词作谓语；其中『句首 ≠ 谓语』这一反直觉点是本题真正的考点，也是错误项 2 与 3 的靶心。不能直接背定义的成分：背下『限定动词才能作谓语』仍需自己找出哪个词有时态呼应。最迷惑的错误路径是『found 是非谓语形式，Walking 才是真正的谓语』——它利用了『主语+现在分词』倒装的表层印象。与考研英语真题（长难句中非谓语与谓语的区分）强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G3『能区分限定动词与非限定 -ing 形式，确认 -ing 短语只能作非谓语成分』正是本题所考。",
+          "estimatedMinutes": 0.6,
+          "rewriteDirective": "保留。阶段二可把句 3 换成一个 -ing 作宾语（而非状语）的句子（如 \"She found a shell walking along the beach.\"），使『-ing 只能是非谓语』这一点在两种位置上都得到检验；材料须整体替换并同步修改 q5；答案与解析实质不变。",
+          "evidence": "引用句 3 原文逐项判读并说明 Walking 的逻辑主语是 she、found 为过去式限定动词；对齐 manifest.coreGoals G3。"
+        },
+        {
+          "id": "h6-2026-12-24-english-130-r2-q4",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "句4 原文：\"The teacher made the rule clear to everyone.\" make + 宾语 + 形容词构成『使……成为某种状态』的句型，宾语后的形容词说明宾语的状态，是宾语补足语。the rule 是 made 的宾语，clear 说明规则被讲明白这一结果，故选项 3 正确。其余：(0) clear 位于宾语之后而非名词之前；且语义是『讲明白』不是『清楚的规则』；(1) clear 是形容词不修饰动作，且去掉 to everyone 后仍不可删，是句子成立的必要成分，不是可删的附加语；(2) 双宾语的两个成分都应是名词性（give me a pen），clear 是形容词，不能作宾语。",
+          "optionTruth": [
+            {"text": "定语，修饰 the rule，表示「这条清楚的规则」", "verdict": "false", "why": "clear 位于宾语之后且句意是『讲明白』；若为定语应前置成 the clear rule。真实路径：只看词性形容词就归为定语。"},
+            {"text": "状语，修饰 made，表示「清楚地制定」", "verdict": "false", "why": "clear 是形容词不修饰动作本身；且去掉 to everyone 后 made the rule clear 中 clear 仍是句子成立的必要成分，不是可删的附加语。真实路径：把一切形容词都当状语。"},
+            {"text": "双宾语中第二个直接宾语", "verdict": "false", "why": "双宾语的两个成分都应是名词性并与谓语直接搭配（give me a pen），clear 是形容词不能作宾语。真实路径：见词与词就数宾语。"},
+            {"text": "宾语补足语，说明 the rule 被讲明白这一状态", "verdict": "true", "why": "make + 宾语 + 形容词是使役句型，宾语后的形容词说明宾语所处的状态。"}
+          ],
+          "answerCheck": "answers=[3] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是先用句型条件（动词+宾语+形容词）定位 clear 的身份，再用『该成分能否删除』检验它不是状语、结合位置与语义排除定语、最后用双宾语必须是名词性排除第三个错误项——是四项中推理最完整的一题。不能直接背定义的成分：背下『make+宾语+形容词⇒宾补』即可答对，但排除『状语』这一项需要知道 clear 在去掉 to everyone 后不可删。最迷惑的错误路径是『定语』（形容词默认归为定语）。与考研英语真题（长难句中宾补与定状补的区分）强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G4『能用「动词＋宾语＋形容词」句型条件判定宾语补足语，防止与定语、状语、双宾语混淆』正是本题所考，且四个选项正好对应三种混淆。",
+          "estimatedMinutes": 0.6,
+          "rewriteDirective": "保留。阶段二可把句 4 换成同时含双宾语与形容词的结构以制造干扰（如 \"The teacher made the rule clear to everyone in the room.\" 或 \"His explanation made the difficulty trivial.\"）；材料须整体替换并同步修改 q5；答案与解析实质不变。",
+          "evidence": "引用句 4 原文逐项判读，并用『去掉 to everyone 后 clear 不可删』检验排除状语、对齐 manifest.coreGoals G4。"
+        },
+        {
+          "id": "h6-2027-12-24-english-130-r2-q5-placeholder-check",
+          "status": "待重写",
+          "issueTypes": ["与同卷换皮重复", "答案回收"],
+          "independentSolve": "多选逐条判：(0)『谓语必须是限定动词形式，有时态并与主语呼应』✓（句1 的 needs、句3 的 found 均为限定动词，句3 的 Walking 不是）。(1)『and 连接的两个限定动词共享同一主语时，构成并列谓语，全句仍是简单句』✓（句2）。(2)『宾语后出现形容词时，先核对是否为「动词＋宾语＋形容词」句型，是则该形容词为宾语补足语』✓（句4）。(3)『只要动词出现在句首，它就一定是全句的谓语』✗（句3 的 Walking 在句首却是非限定形式状语，真正的谓语 found 在主语 she 之后）。答案集合 [0,1,2]。",
+          "optionTruth": [
+            {"text": "谓语必须是限定动词形式，有时态并与主语呼应", "verdict": "true", "why": "谓语资格的根本前提；句1 的 needs 有一般现在时并与单数主语呼应，句3 的 Walking 无时态呼应因此落选。"},
+            {"text": "and 连接的两个限定动词共享同一主语时，构成并列谓语，全句仍是简单句", "verdict": "true", "why": "句2 中 attended 与 signed 由 and 连接且共享并列主语，是并列谓语，句子并未变成两个分句。"},
+            {"text": "宾语后出现形容词时，先核对是否为「动词＋宾语＋形容词」句型，是则该形容词为宾语补足语", "verdict": "true", "why": "句4 中 make the rule clear 符合该句型，clear 是宾补；这一核对顺序能防止把宾补误当定语或状语。"},
+            {"text": "只要动词出现在句首，它就一定是全句的谓语", "verdict": "false", "why": "位置不是谓语的判定条件：句3 的 Walking 恰在句首却是非限定形式状语，真正的谓语 found 在主语 she 之后；判定只看限定形式与主语呼应。"}
+          ],
+          "answerCheck": "answers=[0,1,2] 与独立判定一致（多选 3 项，集合完整）。",
+          "difficultyRationale": "关键推理是把四条命题分别判真伪，而前三条分别就是 q1、q2、q4 的答案的逐字复述，第四条是 q3 的延伸结论——做完 q1–q4 的考生在本题上无需任何新推理，只是回填答案。它不构成独立训练，也无法区分『真正掌握谓语识别前提』与『记住了这四句话』。不能直接背定义的成分高：本题本质是把定义与结论重排成多选。与考研英语真题的句法多选强度差距明显。内容判断：低于中等，且构成卷内换皮重复。",
+          "currentKnowledgeUse": "G1–G4 被回收使用（前三项各对应一题的正确项，第四项是第三题结论的反面），属同卷答案回收。",
+          "estimatedMinutes": 0.6,
+          "rewriteDirective": "保留多选身份与槽位 id，但必须换掉三条与 q1/q2/q4 重复的正确项：改为给出四个未在其它题出现过的新句子（例如含分词作状语、含 there be 句、含动名词作宾语、含 not only 倒装的句子），让四个选项分别对应这四个句子的主干分析结果，选项形式统一为『X 的谓语是 ___ / 主干是 ___』，要求考生对每句独立做一次主干识别；禁止再出现『谓语必须是限定动词形式』这类定义原句作为正确项。",
+          "evidence": "逐项独立判读并与 q1/q2/q4 的正确项逐句比对确认重复；对照 AUDIT_CRITERIA 第三节第 6 条『查泄题与换皮重复』与第二节『定义原句识别』。"
+        }
+      ]
+    },
+    {
+      "dir": "r6-2026-10-22-english-134",
+      "kind": "task",
+      "nodeId": "english-134",
+      "taskId": "r6:2026-10-22:english-134:理解",
+      "assessmentId": "assess-r6-2026-10-22-english-134-v1",
+      "revision": 2,
+      "scopeEvidence": "无 brief（batch 中 hasBrief=false）；依据 = manifest.coreGoals（概括短文主旨、按关键词回原文定位细节取证、结合上下文推测词义、判断句子或段落功能、基于文本合理推断）与 manifest.book.section『自编短文（非真题原文）』；manifest.scope.fingerprint=0d27f0cc4a51",
+      "scopeNote": "本份为 2026-10-22 的 r6 旧稿，无当日 customSource 原文可核。按作业书要求，只按 manifest.coreGoals 与 book.section 判定：materials 中的短文完整自包含（3 段 190 词左右，已标注『自编短文，非黄皮书真题原文；本组题目为自编』），五题分别对应五条 coreGoals（主旨 / 细节定位 / 词义推测 / 段落功能 / 细节与推断），无越界内容，因此不标范围待核实。但需在阶段二注意两点：(1) 该文本非真题原文，不得宣称为真题负荷；(2) manifest.book.exercisesScope 写『本篇阅读题从第1题继续，只做1道』，而本稿实际是 5 题小测，题量与当日配套练习的约定不一致，需中心确认这 5 题小测与配套练习的关系。",
+      "crossChecks": "同卷五题对应五种阅读题型，角度互不重复：q1 主旨（需权衡限定语）、q2 细节定位（需识别 not because…but because 结构）、q3 词义推测（需借助上下文比喻）、q4 段落功能（需识别让步/限定信号句）、q5 多选细节与推断。q1 与 q5 都涉及末段的结论限定（q1 的正确项与 q5 的正确项 3），但 q1 问主旨、q5 问符合文本内容的有哪些，属不同题型，不构成换皮重复。答案位置 0/1/2/3 四处全覆盖，无过度集中。difficulty 标签全为 1：q1/q2/q3/q4 的实际推理量已到中等（q2 需要识别被否定的前因，q4 需要段落功能判断），标签偏低；q5 标签与内容基本一致。",
+      "questions": [
+        {
+          "id": "r6-2026-10-22-english-134-q1",
+          "status": "中等以上估计通过",
+          "issueTypes": ["标签偏低"],
+          "independentSolve": "短文末段：\"None of this means screens are useless for reading. For short texts and quick lookups they are often more convenient. But when the goal is deep comprehension of a long, difficult argument, the printed page still holds an advantage.\" 结论被明确限定在『深度理解长篇高难度论证』这一场景下纸质占优，故主旨应为『实验表明在深度理解长篇高难度文本时，纸质阅读仍优于屏幕阅读』，选项 3。其余：(0)『一切阅读场景下都更差』过度绝对，与末段『短文本和快速查找屏幕往往更方便』矛盾；(1) 与首段『most will insist the screen is just as good』矛盾；(2) 与『None of this means screens are useless』矛盾。答案 [3]。",
+          "optionTruth": [
+            {"text": "屏幕在一切阅读场景下都比纸质阅读效果更差", "verdict": "false", "why": "过度绝对：末段明确说 \"For short texts and quick lookups they are often more convenient\"。真实路径：把限定结论读成绝对结论。"},
+            {"text": "受访的学生们都认为纸质阅读的效果更好", "verdict": "false", "why": "与首段 \"most will insist the screen is just as good\" 相反；学生的自述与实验结果恰好相反，这是本文的核心张力。"},
+            {"text": "屏幕完全不适合阅读任何类型的文本材料", "verdict": "false", "why": "与 \"None of this means screens are useless for reading\" 直接矛盾。"},
+            {"text": "实验表明在深度理解长篇高难度文本时，纸质阅读仍优于屏幕阅读", "verdict": "true", "why": "末段 \"when the goal is deep comprehension of a long, difficult argument, the printed page still holds an advantage\" 是结论，且其限定语正是选项所保留的。"}
+          ],
+          "answerCheck": "answers=[3] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是要在『相对结论』与『绝对结论』之间做出判断，考生必须整合末段的两句（先让步『screen not useless』再限定『deep comprehension of long, difficult argument』）才能确定主旨边界；三个错误项都是把结论读偏的典型方式（绝对化、混入学生自述、否定过头）。不能直接背定义的成分：背下主旨题的套路仍需自己找出末段中的限定语。最迷惑的错误路径是选项 1（把学生的自述当结论）——这是阅读理解里常见的『以偏概全到人』的错误。与考研英语一真题的主旨题强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G1『能概括短文主旨』正是本题所考，且必须带上限定语才能答对。",
+          "estimatedMinutes": 0.35,
+          "rewriteDirective": "保留。阶段二应把 manifest 中该题的 difficulty 标签由 1 调为 2（属标签问题，不作为通过依据），并可在解析中把末段的两句引用并置（\"None of this means...\" 与 \"But when the goal is...\"）以显出让步-限定的结构；答案与解析实质不变。",
+          "evidence": "引用短文原文首段与末段关键句逐项判读；对照 manifest.coreGoals G1 与 AUDIT_CRITERIA 英语节『证据整合和合理推断』。"
+        },
+        {
+          "id": "r6-2026-10-22-english-134-q2",
+          "status": "中等以上估计通过",
+          "issueTypes": ["标签偏低"],
+          "independentSolve": "短文第一段末：\"paper readers consistently outperformed screen readers — not because screens are harder to see, but because scrolling invites a quicker, shallower kind of reading.\" 原因是滚动诱发更快、更浅的阅读方式，选项 2。其余：(3)『屏幕上的字更小、更难看清』恰是原文用 not because 明确否定的前因；(0) 原文未提及价格；(1) 原文未讨论识字问题。答案 [2]。",
+          "optionTruth": [
+            {"text": "纸质书比屏幕设备更便宜", "verdict": "false", "why": "原文未提及价格，属无依据项。"},
+            {"text": "屏幕读者不认识字", "verdict": "false", "why": "荒谬且原文无依据；本文讨论的是阅读方式与位置线索，不是识字能力。"},
+            {"text": "滚动浏览会诱发更快、更浅的阅读方式", "verdict": "true", "why": "原文 but because 之后即为原因：\"because scrolling invites a quicker, shallower kind of reading\"。"},
+            {"text": "屏幕上的字更小、更难看清", "verdict": "false", "why": "恰是原文用 \"not because screens are harder to see\" 明确否定的前因——被否定的内容常被拿来做干扰项，这是本题最有效的干扰设计。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是要识别 not because…but because… 这一结构中真正的原因在 but 之后，而选项 3 正是被否定的那一半——若考生只扫到 not because 就停下，就会选错。这需要考生处理句法结构而不只是关键词匹配。最迷惑的错误路径非选项 3 莫属（它与正确答案同句同段、语义相关，只差结构位置）。与考研英语一真题的细节题强度相当，属中等偏上。内容判断：中等偏上。",
+          "currentKnowledgeUse": "G2『能按题干关键词回原文定位细节并取证』正是本题所考，且取证必须处理 not because…but because 结构。",
+          "estimatedMinutes": 0.65,
+          "rewriteDirective": "保留。阶段二应把该题 difficulty 标签由 1 调为 2，并建议把正确项与错误项 3 的措辞再接近一些（现在正确项直接抄了 but because 之后的原文，过于好找），例如把正确项改为中文转述『滑动浏览诱发更快的浅层阅读』而保留错误项 3 为原文措辞，使考生必须真正解析结构；答案与解析实质不变。",
+          "evidence": "引用短文第一段原文 \"not because screens are harder to see, but because scrolling invites a quicker, shallower kind of reading\" 逐项判读；对齐 manifest.coreGoals G2。"
+        },
+        {
+          "id": "r6-2026-10-22-english-134-q3",
+          "status": "中等以上估计通过",
+          "issueTypes": ["标签偏低"],
+          "independentSolve": "第二段原文：\"A printed page gives a stable map: you remember that a key definition sat in the upper left of page forty-two. A screen offers no such landmarks unless the reader makes an effort to create them…\" 上文以 page forty-two 的具体位置说明纸质页提供位置线索，landmarks 即『帮助读者回忆内容所在位置的参照点』，选项 1。其余：(0) 印刷错误、(2) 书店招牌、(3) 亮度设置项都是 landmark 的其它义项或无关项，与语境不符。答案 [1]。",
+          "optionTruth": [
+            {"text": "书籍排版过程中遗留的印刷错误", "verdict": "false", "why": "landmark 的另一义项，但语境（地图/位置线索）与之无关；真实路径：只按词义联想、不看上下文。"},
+            {"text": "帮助读者回忆内容所在位置的参照点", "verdict": "true", "why": "纸质页像稳定的地图，读者记得关键定义在『第 42 页左上角』，这类帮助回忆内容位置的线索即 landmarks；屏幕缺少的正是这种参照点。"},
+            {"text": "书店门外悬挂的招牌与指示牌", "verdict": "false", "why": "landmarks 的字面联想（地标），与位置记忆的语境无关。"},
+            {"text": "屏幕上用于调节亮度的设置项", "verdict": "false", "why": "把 landmark 牵强附会到 UI 设置，与原文无关。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是借助上下文（stable map、page forty-two、unless the reader makes an effort to create them）推出比喻所指，而不是直接取 landmarks 的常见义项『地标』；三个错误项分别对应字面联想与两个无关联想。最迷惑的错误路径是『书店招牌』（landmark 的字面义），这是词义题最典型的干扰。不能直接背定义的成分：背下 landmark = 地标就会误选。与考研英语一真题的词义推测题强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G3『能结合上下文推测词义』正是本题所考。",
+          "estimatedMinutes": 0.65,
+          "rewriteDirective": "保留。阶段二应把该题 difficulty 标签由 1 调为 2；可考虑把正确项改为中文表述（现在与错误项 2『招牌与指示牌』的对比已足够明显），并补一句要求考生指出原文中的两个支撑句；答案与解析实质不变。",
+          "evidence": "引用短文第二段原文（stable map / page forty-two / A screen offers no such landmarks）逐项判读；对齐 manifest.coreGoals G3。"
+        },
+        {
+          "id": "r6-2026-10-22-english-134-q4",
+          "status": "中等以上估计通过",
+          "issueTypes": ["标签偏低"],
+          "independentSolve": "第三段原文：\"None of this means screens are useless for reading. For short texts and quick lookups they are often more convenient. But when the goal is deep comprehension of a long, difficult argument, the printed page still holds an advantage.\" 该段先让步（屏幕对短文本更方便），再收束到前文结论的适用条件，作用是限定前文结论的适用范围、避免绝对化，选项 0。其余：(1) 本段无新实验数据（数据在第一段）；(2) 原文无禁用呼吁；(3) still holds an advantage 是加强而非否定前文。答案 [0]。",
+          "optionTruth": [
+            {"text": "限定前文结论的适用范围，避免绝对化", "verdict": "true", "why": "先承认 \"For short texts and quick lookups they are often more convenient\"，再以 \"But when the goal is...\" 把结论限定在深度理解长篇论证的场景，作用是划定适用边界。"},
+            {"text": "引入新的实验数据", "verdict": "false", "why": "本段没有新数据；实验数据在第一段（\"In experiments where readers were asked to summarize...\"）。真实路径：把段落位置与内容混淆。"},
+            {"text": "呼吁读者禁用屏幕阅读", "verdict": "false", "why": "原文明说屏幕对短文本更方便，不存在禁用呼吁；且本段是让步而非号召。"},
+            {"text": "全盘否定前文的研究结论", "verdict": "false", "why": "\"the printed page still holds an advantage\" 是加强前文结论而非否定；\"None of this means...\" 否定的是对前文的过度引申。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是识别段首信号句 \"None of this means...\" 的让步/限定功能，并区分『限定前文结论』与『否定前文结论』——这需要看清 still holds an advantage 是在加强而非推翻，最迷惑的错误路径正是『全盘否定前文的研究结论』。不能直接背定义的成分：背下『让步段用于限定』仍需自己判断本段到底是限定还是推翻。与考研英语一真题的段落功能题强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G4『能判断句子或段落的功能』正是本题所考。",
+          "estimatedMinutes": 0.65,
+          "rewriteDirective": "保留。阶段二应把该题 difficulty 标签由 1 调为 2，并把解析中『段首信号句』的方法点补全（指出 \"None of this means...\" 与 \"But when...\" 两处信号分别起限定与收束作用）；答案与解析实质不变。",
+          "evidence": "引用短文第三段原文逐项判读并区分『限定』与『否定』；对齐 manifest.coreGoals G4。"
+        },
+        {
+          "id": "r6-2026-10-22-english-134-q5",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "多选逐条判：(1)『多数学生自以为屏幕阅读的效果不比纸质差』✓（\"most will insist the screen is just as good\"）。(2)『纸质页提供稳定的「地图」，屏幕则缺少类似的位置线索』✓（\"A printed page gives a stable map\" 与 \"A screen offers no such landmarks\"）。(3)『对短文本和快速查找，屏幕往往更方便』✓（\"For short texts and quick lookups they are often more convenient\"）。(0)『实验要求读者逐字背诵文本』✗（实验任务是 \"summarize and reconstruct arguments\"，概括并重构论证，不是逐字背诵）。答案集合 [1,2,3]。",
+          "optionTruth": [
+            {"text": "实验要求读者逐字背诵文本", "verdict": "false", "why": "实验任务是 \"summarize and reconstruct arguments\"（概括并重构论证），不是逐字背诵。真实路径：把 summarize 误读成 memorize。"},
+            {"text": "多数学生自以为屏幕阅读的效果不比纸质差", "verdict": "true", "why": "\"most will insist the screen is just as good\"，insist 表示学生自述的坚持，与实验结论相反。"},
+            {"text": "纸质页提供稳定的「地图」，屏幕则缺少类似的位置线索", "verdict": "true", "why": "\"A printed page gives a stable map\" 与 \"A screen offers no such landmarks\" 两句直接对应。"},
+            {"text": "对短文本和快速查找，屏幕往往更方便", "verdict": "true", "why": "\"For short texts and quick lookups they are often more convenient\" 原文直述。"}
+          ],
+          "answerCheck": "answers=[1,2,3] 与独立判定一致（多选 3 项，集合完整）。",
+          "difficultyRationale": "关键推理是逐项回原文取证，其中第 (1) 项要求读出 insist 的语气（学生自述而非事实），第 (0) 项的错误要求区分 summarize（概括）与 memorize（背诵）这一近义替换。最迷惑的错误路径是错误项 0（把概括偷换成背诵）——这正是阅读题常见的『同义替换设障』设计。不能直接背定义的成分：仍需逐句回文定位。与考研英语一真题的多选/细节题强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G2 与 G5『能基于文本作出合理推断』同时起作用，四项需逐一定位原文。",
+          "estimatedMinutes": 0.7,
+          "rewriteDirective": "保留。阶段二可把第 (0) 项改成更具迷惑性的形式（如『实验要求读者逐句复述原文，以检验理解』——仍与 summarize and reconstruct 矛盾），使错误项需要细读实验任务描述才能否定；答案与解析实质不变。",
+          "evidence": "引用短文原文首段（most will insist / summarize and reconstruct arguments）、第二段（stable map / no such landmarks）与末段（For short texts and quick lookups）逐项判读；对齐 manifest.coreGoals G2、G5。"
+        }
+      ]
+    },
+    {
+      "dir": "drafts/quiz-rework/english/english-142.json",
+      "kind": "node",
+      "nodeId": "english-142",
+      "taskId": "",
+      "assessmentId": "",
+      "revision": 0,
+      "scopeEvidence": "无 brief；依据 = 节点稿自身 title『图画作文与论证』与 batches/phase1-read-03.json 的 bookSection『图画作文与论证』（两者一致）",
+      "scopeNote": "知识点稿按其自身声明的节点范围判定。10 题覆盖图画作文的画面描述与寓意推断、三段式结构（描述—分析—建议）功能分工、主题句与支撑句的写与选、论证缺陷评估、结尾段改写，全部属本节点范畴；未涉及书面表达其它题型（议论文图表作文、应用文写作）。每题都如实标注『自编材料，非真题原文』，符合『自编材料如实标注、不冒充真题』的要求。",
+      "crossChecks": "同卷 10 题：q1（画面描述 vs 推测）、q2（寓意推断）、q3（范文段落功能多选）、a1（写主题句）、a2（选支撑句）、a3（写结尾建议）、a4（习作评价多选）、c1（not…but 句的作用）、c2（论证缺陷）、c3（结尾改写）——十个槽位对应十种不同的写作能力动作，无换皮重复。素材方面：q1/q2/q3 用同一幅『深夜书桌前看手机』的画面（q3 给出配图范文），a4 用另一幅『餐桌前父子看手机』的画面，c1 引用的范文句子与 q3 的范文并非同一篇（见 c1 的问题记录）。答案位置分布（按每个正确项所在位置计）0 号位 4 次、1 号位 4 次、2 号位 2 次、3 号位 4 次，合规。difficulty 标签：q1/q2 标 1（实际需逐项排查推测成分，属中等下限），q3–a4 标 2 与实际相符，c1/c2/c3 标 3 与实际相符（c2 的论证缺陷评估是本卷最难）。",
+      "questions": [
+        {
+          "id": "english-142-q1",
+          "status": "中等以上估计通过",
+          "issueTypes": ["标签偏低"],
+          "independentSolve": "画面可见要素：深夜两点（时钟与黑夜）、年轻人、书桌、堆满翻开的书、低头看亮屏手机。选项 0 逐项对应这些可见要素且不含任何推测，正确。其余：(1)『因焦虑无法入睡』加入画面无法显示的心理状态；(2)『收到坏消息、神情沮丧』虚构了手机内容与情绪；(3)『父母在门外催促』引入了画中根本不存在的人物与动作。答案 [0]。",
+          "optionTruth": [
+            {"text": "凌晨两点，一名年轻人坐在堆满书的桌前，低头看亮着的手机", "verdict": "true", "why": "逐项对应画面：时间（时钟与黑夜）、人物、位置、动作，全部为可见信息，未加入推测。"},
+            {"text": "凌晨两点，一名年轻人因焦虑无法入睡，只好刷手机", "verdict": "false", "why": "加入了画面无法显示的心理状态『焦虑』；焦虑只能推断，不能描述。真实路径：把可推断的情绪写进描述句。"},
+            {"text": "凌晨两点，一名年轻人收到坏消息，神情沮丧", "verdict": "false", "why": "虚构了手机内容（坏消息）与人物情绪（沮丧），画面并未交代消息性质。真实路径：给手机屏幕内容编造情节。"},
+            {"text": "凌晨两点，年轻人的父母在门外催促他关灯休息", "verdict": "false", "why": "引入了画中根本不存在的人物与动作，属于凭想象补充情节。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是逐句检查是否含有不可见的成分（心理、动机、画外人物），属于『描述 vs 推测』的边界辨析，三条错误项分别代表三种不同的越界方式（心理状态、虚构内容、虚构人物）。不能直接背定义的成分：背下『只写看得见的东西』仍需逐句筛查措辞。最迷惑的错误路径是选项 1（心理状态）——它与画面并不冲突、只是不可证，因此最容易混入描述句。与考研英语写作的图画描述训练题相比，推理量在中等。内容判断：中等（位于下限；manifest 的 difficulty=1 标签偏低）。",
+          "currentKnowledgeUse": "『图画描述的第一原则是只写看得见的东西』正是本题所考，且需要逐项筛查而不是复述。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二应把 manifest 中该题 difficulty 由 1 调为 2（标签问题，不作为通过依据）；亦可把画面描述改得更细（例如给出含更多细节的画：桌上有半杯凉掉的咖啡、闹钟指向两点、窗外路灯），使『可见要素』的取舍需要更多判断，但不得引入需要专门背景知识才能识别的细节。",
+          "evidence": "逐项比对画面描述与四个选项，确认只有选项 0 不含不可见成分；对齐 AUDIT_CRITERIA 英语节与节点 title『图画作文与论证』。"
+        },
+        {
+          "id": "english-142-q2",
+          "status": "中等以上估计通过",
+          "issueTypes": ["标签偏低"],
+          "independentSolve": "画面同时给出两组信息：摊开的书与深夜的时间说明本应用于学习；亮着的手机与低头的动作说明注意力已被引开。两组信息合起来指向『人在书桌前，注意力却不在书上』，即备考中的注意力正被手机不断切走，选项 1。其余：(0) 把并置的书与手机读成替代关系（画面中两者同时存在）；(2) 只取深夜这一要素、丢掉书与手机的对立，且『普遍』超出单幅画面；(3) 引入画面中不存在的家长角色。答案 [1]。",
+          "optionTruth": [
+            {"text": "纸质书终将被电子设备取代", "verdict": "false", "why": "把并置的书与手机读成替代关系，画面中两者同时存在，并无取代之意。真实路径：把画面并置误读成时间先后。"},
+            {"text": "备考中的注意力正被手机不断切走", "verdict": "true", "why": "摊开的书（学习意图）与亮屏手机+低头（注意力被引开）两组要素合起来才支撑这一寓意，只抓一个要素就会偏题。"},
+            {"text": "年轻人的睡眠时间普遍不足", "verdict": "false", "why": "只取深夜这一要素，丢掉了书与手机的对立；且『普遍』超出了单幅画面的范围。"},
+            {"text": "家庭教育方式亟需改变", "verdict": "false", "why": "引入了画面中不存在的家长角色。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是『寓意必须由画面全部要素共同支撑，只抓一个要素就会偏题』：考生必须说明为什么选项 2 丢了『书』这个要素、选项 0 把并置读成取代、选项 3 超出了单幅画面的范围。不能直接背定义的成分：背下『寓意要由全部要素支撑』仍需自己逐项指出漏了哪个要素。最迷惑的错误路径是选项 2（睡眠不足）——它只抓了时间要素且加了一个无法证伪的『普遍』，用社会化的泛化掩盖了要素缺失。与考研英语写作寓意训练强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "『寓意必须由画面全部要素共同支撑…同时不能把个体场景扩展成普遍的社会判断』正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二应把 manifest 中该题 difficulty 由 1 调为 2；并建议把错误项 0 改为『读纸质书还是电子屏更高效』这类同样基于画面要素但结论不同的选项，使『并置 ≠ 取代』的辨析成为显式考点；答案与解析须同步修改。",
+          "evidence": "独立分析画面两组要素并逐项核对四个选项；对齐 manifest/bookSection『图画作文与论证』。"
+        },
+        {
+          "id": "english-142-q3",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "范文三段：首段 \"The picture shows a young man at two in the morning… Nothing in the drawing suggests why he is still awake.\"；二段 \"What the picture exposes is not a shortage of time but a shortage of uninterrupted time. A student may sit at a desk for six hours and still read for two…\"。逐项判：(0) 首段只写可见要素并明确拒绝推测动机 ✓。(1) 二段由具体场景转到 \"A student may…\" 的一般情形，属合理引申 ✓。(2)『二段直接给出行动建议』✗——二段只分析通知如何切碎时间，全文无 should/need to 一类建议句。(3) 二段首句用 not…but 把论题从时间总量换成注意力连续性 ✓。答案集合 [0,1,3]。",
+          "optionTruth": [
+            {"text": "首段只写可见要素，未推测人物动机", "verdict": "true", "why": "首段三句只交代人物动作与时间环境，并以 \"Nothing in the drawing suggests why he is still awake\" 明确拒绝推测动机。"},
+            {"text": "二段由画面转向普遍现象，属于合理引申", "verdict": "true", "why": "由这一具体场景转到 \"A student may sit at a desk for six hours and still read for two\" 的一般情形，符合图画作文『描述—寓意』的推进。"},
+            {"text": "二段直接给出行动建议，缺少寓意过渡", "verdict": "false", "why": "与文本不符：二段只分析通知如何切碎时间，全文没有出现 should、need to 一类建议句；建议应留给第三段。真实路径：凭『三段式作文』的预期结构臆断内容。"},
+            {"text": "二段用 not...but 把问题从时间多少转到注意力是否连续", "verdict": "true", "why": "\"not a shortage of time but a shortage of uninterrupted time\" 正是全文立意所在。"}
+          ],
+          "answerCheck": "answers=[0,1,3] 与独立判定一致（多选 3 项，集合完整）。",
+          "difficultyRationale": "关键推理是逐段判功能，其中第 (2) 项的错误要求考生真的回到文本找建议句是否存在（不能凭结构预期臆断），这是段落功能题的核心动作；第 (3) 项要求识别 not…but 的语义重心在 but 之后。最迷惑的错误路径是第 (2) 项（凭三段式预期臆断二段内容）。不能直接背定义的成分：背下『三段式分工』仍可能误判二段是否越位。与考研英语写作批改中的段落功能评估强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "『三段式的功能分工是描述、分析、建议；判断某段是否越位，看它有没有出现祈使或建议性情态表达』正是本题所考。",
+          "estimatedMinutes": 1.5,
+          "rewriteDirective": "保留。阶段二可在解析中补上『全文 should/need to 一类词一次也没有出现』这一可检索的证据，使第 (2) 项的否定更可验证；答案与解析实质不变。",
+          "evidence": "逐句引用范文原文逐项判读并核对全文无建议性情态表达；对齐节点 title 与 AUDIT_CRITERIA 英语节『证据整合』。"
+        },
+        {
+          "id": "english-142-a1",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "三条支撑句：①许多学生每天解锁手机上百次；②一条推送就能打断二十分钟的专注；③原本计划的复习常被推到深夜。共同点是『连续学习时间被打断』。主题句必须能统摄三条，正确项为『手机通知正在切碎学生的连续学习时间』，选项 2。其余：(0)『学生应当减少手机使用时间』是建议而非陈述，反而需要理由支撑；(1)『深夜学习的效率通常低于白天』只与第 ③ 条相关，前两条落空；(2)『推送是智能手机最主要的功能』是另一话题且立场相反。答案 [2]。",
+          "optionTruth": [
+            {"text": "学生应当减少手机使用时间", "verdict": "false", "why": "是建议而非陈述，无法被三条事实句支撑，反而需要理由；主题句与支撑句的关系是概括与例证。"},
+            {"text": "深夜学习的效率通常低于白天", "verdict": "false", "why": "只与第三条支撑句相关，前两条落空——这是选主题句时最典型的『只覆盖部分句子』错误。"},
+            {"text": "手机通知正在切碎学生的连续学习时间", "verdict": "true", "why": "三条支撑句的共同点正是『连续时间被打断』：解锁频繁、推送打断专注、计划被推迟，该句与每条支撑句构成概括与例证。"},
+            {"text": "推送是智能手机最主要的功能", "verdict": "false", "why": "是另一话题，且与支撑句的批评立场相反。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是用『逐句问：这句是否在证明主题句』的覆盖检验法，三条支撑句必须全部被主题句涵盖，选项 1（只覆盖第 ③ 条）与选项 0（无法被支撑）正对应两类真实失误。不能直接背定义的成分：背下『主题句要能统摄支撑句』仍需自己逐句检验覆盖关系。最迷惑的错误路径是选项 1（部分覆盖）——它读起来完全像一条合理的主题句，只有逐句检验才会暴露前两条落空。与考研英语写作的主题句训练强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "『主题句必须能被段内每一句支撑，判断方法是逐句问「这句是否在证明主题句」』正是本题所考。",
+          "estimatedMinutes": 1.5,
+          "rewriteDirective": "保留。阶段二可在解析中把三条支撑句逐条与主题句的对应关系列出（哪一条对应『解锁频繁』、哪一条对应『推送打断』、哪一条对应『计划推迟』），使覆盖检验可被模仿；答案与解析实质不变。",
+          "evidence": "独立逐句做覆盖检验并核对四个选项；对齐节点 title『图画作文与论证』与 AUDIT_CRITERIA 英语节『证据整合』。"
+        },
+        {
+          "id": "english-142-a2",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "主题句：\"Pictures alone rarely change behaviour; what changes it is a concrete next step.\" 落点是 concrete next step（具体的下一步行动）。四个选项中只有选项 3 给出一个可指认的动作与可核实的结局（海报旁印二维码、扫码预约咨询、预约率上升三成），既落在 concrete 上，又给出结果，构成对主题句的支撑。其余：(0) 谈画面形式与行为改变无关；(1) 是无出处无数据的泛泛引语；(2) 是呼吁与结论性套话，不提供任何证据。答案 [3]。",
+          "optionTruth": [
+            {"text": "这幅画构图简洁，色彩对比强烈，给人留下深刻印象。", "verdict": "false", "why": "谈的是画面形式，与『具体行动改变行为』无关；支撑句必须落在主题句的关键词上。"},
+            {"text": "一位名人曾说，改变习惯比改变观念更难。", "verdict": "false", "why": "既无出处也无数据，无法证明『具体步骤有效』；且只是重述了主题句前半句的变体，没有具体动作。"},
+            {"text": "可见，图画所反映的问题值得全社会认真思考。", "verdict": "false", "why": "是呼吁与结论性套话，不提供任何证据，也没有具体动作。"},
+            {"text": "某高校在海报旁印上二维码，扫码即可预约一次咨询，预约率上升三成。", "verdict": "true", "why": "给出了可指认的动作（海报印二维码、扫码预约）与可核实的结果（预约率上升三成），正落在 concrete next step 上并证明行为改变。"}
+          ],
+          "answerCheck": "answers=[3] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是把主题句的关键词 concrete next step 转成可检验的要求（是否有主体、动作、结果），三个错误项分别缺动作、缺证据、缺主体。最迷惑的错误路径是选项 1（名人名言）——它读起来有『权威依据』，但正因没有出处与数据反而更不可证。不能直接背定义的成分：背下『支撑句要落在关键词上』仍需自己逐项检查主体/动作/结果三要素是否齐备。与考研英语写作的支撑句训练强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "『支撑句要落在主题句的关键词上：主题句说 concrete，支撑句就必须给出可指认的动作与结果，而不是评价或呼吁』正是本题所考。",
+          "estimatedMinutes": 1.5,
+          "rewriteDirective": "保留。阶段二可把错误项 1 改为一条有出处与数据的泛泛引语（如某研究说公众宣传的效果有限），使『有数据但没有具体动作』成为一条更细的干扰；答案与解析须同步修改。",
+          "evidence": "独立按『主体+动作+结果』三要素逐项核对四个选项；对齐节点 title 与 AUDIT_CRITERIA 英语节。"
+        },
+        {
+          "id": "english-142-a3",
+          "status": "中等以上估计通过",
+          "issueTypes": ["干扰项强度偏弱"],
+          "independentSolve": "结尾建议须可执行：主体 + 动作 + 场合。选项 0『在每层宿舍楼设置手机存放柜，晚自习时段集中保管』三要素齐全（管理方 + 设置存放柜并集中保管 + 晚自习时段），读者可据此判断可行性。其余：(1)『年轻人应当增强自控力』无具体动作；(2)『全社会都应重视』无主体也无动作；(3)『手机厂商应停止生产带社交软件的设备』不可行。答案 [0]。",
+          "optionTruth": [
+            {"text": "在每层宿舍楼设置手机存放柜，晚自习时段集中保管", "verdict": "true", "why": "主体（宿舍楼管理方）、动作（设置存放柜、集中保管）、场合（晚自习时段）三者齐全，读者能据此判断可行性。"},
+            {"text": "年轻人应当增强自控力，减少对手机的依赖", "verdict": "false", "why": "把责任推给抽象的个人品质，没有可执行的动作，属空泛呼吁。真实路径：用道德要求替代方案。"},
+            {"text": "全社会都应重视手机对学习的影响", "verdict": "false", "why": "既无主体也无动作，是典型的套话；缺三要素中的两项。"},
+            {"text": "手机厂商应停止生产带社交软件的设备", "verdict": "false", "why": "在现实与逻辑上都不可行，建议失去可信度；虽有主体与动作但缺少可行性。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是用『主体 + 动作 + 场合』三要素逐项筛检；其中选项 3 特意做成『有主体有动作但不可行』，用来把判定从『形式完整』推进到『可行性』，比常见的口号式干扰更有价值。不能直接背定义的成分：背下三要素即可答对，但排除选项 3 需要可行性判断。最迷惑的错误路径是选项 1（道德化建议，读起来像最正确的建议）。与考研英语写作结尾段训练强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "『行动建议的合格线是主体 + 动作 + 场合，三者缺一即为口号』正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二可再补一条『三要素齐全但同样不可行』的干扰项（例如『在每间教室安装信号屏蔽器以杜绝手机使用』——有主体有动作，但成本与技术上不可行），把可行性判定变成必须权衡的环节；答案与解析须同步修改。",
+          "evidence": "独立按三要素与可行性两条标准逐项核对；对齐节点 title 与 AUDIT_CRITERIA 英语节。"
+        },
+        {
+          "id": "english-142-a4",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "习作三段：首段描述画面（人物、动作、屏幕内容，未虚构对话）；二段 \"This scene reflects a common problem… The reason is that phones provide immediate rewards, while conversation requires patience.\" 由现象追到原因，因果链完整；三段 \"Therefore, we should put down our phones at dinner…\" 给建议。故 (0)(1)(3) 正确，(2) 错：首段只有描述、未出现任何概括性判断，寓意是二段才提出的，不存在重复。答案集合 [0,1,3]。",
+          "optionTruth": [
+            {"text": "首段描述与画面一致，没有添加画中不存在的对话", "verdict": "true", "why": "首段三句只交代人物、动作与两块屏幕的内容，与画面一一对应，没有虚构任何对话。"},
+            {"text": "二段由现象追到原因，因果链完整", "verdict": "true", "why": "先说成员同坐却不交谈，再给出原因（手机提供即时回报，交谈需要耐心），由现象到原因的推进完整。"},
+            {"text": "首段已经点明寓意，二段的议论属于重复", "verdict": "false", "why": "与文本不符：首段只有描述，未出现任何概括性判断（reflects / the reason is 一类标志句出现在二段），不存在重复。真实路径：凭『三段式』预期臆断首段内容。"},
+            {"text": "三段分别承担描述、分析、建议的功能", "verdict": "true", "why": "首段 shows…、二段 reflects… the reason is…、三段 therefore, we should…，标志句清晰，功能分工明确。"}
+          ],
+          "answerCheck": "answers=[0,1,3] 与独立判定一致（多选 3 项，集合完整）。",
+          "difficultyRationale": "关键推理是逐段核对标志句并判断是否存在越位/重复，其中第 (2) 项的错误要求考生区分『描述』与『概括判断』（首段有无 reflects / the reason is 一类标志），这是段落功能判定的可操作标准。不能直接背定义的成分：背下『三段分工』仍需自己回文找标志句。最迷惑的错误路径是第 (2) 项（凭结构预期臆断首段已点明寓意）。与考研英语写作批改的段落评估强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "『判断段落功能看它是否出现概括或评价语句：纯描述段不含判断，分析段才出现 reflects、the reason is 一类标志』正是本题所考。",
+          "estimatedMinutes": 1.5,
+          "rewriteDirective": "保留。阶段二可在解析中把三段的标志句（shows / reflects / therefore, we should）逐一列出，作为可复用的检查清单；答案与解析实质不变。",
+          "evidence": "逐句引用习作原文并标出各段标志句，判定第 (2) 项为假；对齐节点 title『图画作文与论证』。"
+        },
+        {
+          "id": "english-142-c1",
+          "status": "中等以上估计通过",
+          "issueTypes": ["范文版本不一致"],
+          "independentSolve": "待判句原文：\"What the picture exposes is not a shortage of rules but a gap between rules and the small habits that make them work.\" What the picture exposes 是主语从句，is 之后由 not…but 连接两个表语：先否定 a shortage of rules，再肯定 a gap between rules and the small habits that make them work。句子把问题从『规则够不够』转到『规则与使其生效的日常习惯之间是否有落差』，选项 1 正确。其余：(0) 是被原句否定的判断；(2) 引入原文没有的『游客/环保意识』；(3) 误判句子位置与功能。答案 [1]。",
+          "optionTruth": [
+            {"text": "强调规则数量不足，呼吁制定更多规则", "verdict": "false", "why": "恰好是原句用 not 否定掉的判断，方向相反。真实路径：只看前半句而忽略 but 之后。"},
+            {"text": "以 not...but 对比指出问题不在规则缺失而在规则与习惯之间的落差", "verdict": "true", "why": "not…but 的语义重心在 but 之后，正是『规则与使其生效的习惯之间的落差』。"},
+            {"text": "批评游客缺乏环保意识，属于首段的画面描述", "verdict": "false", "why": "把分析句降为画面描述，且原文与本题语境都未提意识问题；真实路径：套用别的画面作文语料。"},
+            {"text": "总结末段建议，重申规则本身的重要性", "verdict": "false", "why": "误判了句子位置与功能：该句处在分析段，作用是立论而非收束建议。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是解析 not…but 句的语义重心在 but 之后（很多人只读到 not 的那一半），并据此把整句的功能判定为『描述转分析』的立论句；错误项 0 正是只读前半句的结果，最有迷惑性。错误项 2『游客/环保意识』明显是别篇语料的残留，说明出题时素材拼接较随意，但不影响本题可解性。内容判断：中等偏上。注意：本题所引『范文句子』与 q3 所给范文并非同一篇（q3 的范文是 time/uninterrupted time 版本），两处范文版本需在阶段二统一。",
+          "currentKnowledgeUse": "『not...but 句的语义重心在 but 之后，且 What 主语从句常用来把描述性材料提炼为判断』正是本题所考。",
+          "estimatedMinutes": 2.0,
+          "rewriteDirective": "保留题面与答案，但阶段二必须做两件事：(1) 统一范文版本——把 q3 的范文改为含『a shortage of rules but a gap between rules and the small habits』的同一篇（或把 c1 的句子替换为 q3 范文中真实存在的 not…but 句），使全节点引用同一份范文；(2) 替换错误项 2 为与本篇相关的干扰（如『总结末段建议，重申规则本身的重要性』已有，再补一条『指出画面构图失衡，属于对写作形式的评价』），避免他篇语料残留。",
+          "evidence": "独立解析待判句的 What 主语从句与 not…but 表语结构，确认语义重心在 but 之后；并核对 q3 范文原文（not a shortage of time but a shortage of uninterrupted time）与 c1 所引句子（a shortage of rules but a gap between rules…）确非同一篇，范文版本不一致成立。"
+        },
+        {
+          "id": "english-142-c2",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "待评习作段：\"Reading on paper is better than reading on screens. In a survey of one class of thirty students, eighty per cent said they remembered more after reading print. Clearly, all students should give up e-readers.\" 论据来自一个班 30 人的自我报告，结论却覆盖 all students：样本小、来源单一、且『记得更多』是受试者的主观判断而非测量结果，属以偏概全，选项 2 正确。其余：(0) 前提与结论确有关联（纸质阅读与记忆效果相关），问题是推广范围而非相关性；(1) 该段未颠倒因果；(3) 全段未引用权威，只有一次小范围调查。答案 [2]。",
+          "optionTruth": [
+            {"text": "前提与结论之间没有逻辑联系，属于无关论证", "verdict": "false", "why": "纸质阅读与记忆效果确实相关，问题在推广范围而非相关性。真实路径：把『证据不足』误当成『论证无关』。"},
+            {"text": "把结果当成原因，属于因果倒置", "verdict": "false", "why": "该段并未颠倒因果，只是把相关当成普遍结论；无因果倒置。"},
+            {"text": "样本只有一个班且依据自述，不足以推广到全体学生", "verdict": "true", "why": "样本规模小、来源单一，且『记得更多』是主观自述，两重限制都使结论超出证据能支持的范围，属以偏概全。"},
+            {"text": "用权威意见代替证据，属于诉诸权威", "verdict": "false", "why": "全段没有引用任何权威，只有一次小范围调查；\"Clearly\" 一词不构成权威诉诸。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是评估论证的三个维度——样本代表性、测量是否客观、结论覆盖范围是否与证据匹配——并把问题准确定位到『推广范围』而不是相关性或因果。最迷惑的错误路径是错误项 0（以偏概全常被误诊为无关论证）。不能直接背定义的成分：背下『论证缺陷的常见类型清单』仍需自己判断本段属于哪一类并给出理由。与考研英语写作/说理的论证评估题强度相当，属较难。内容判断：中等偏上。",
+          "currentKnowledgeUse": "『评估论证要看证据的三个方面：样本是否有代表性、测量是否客观、结论的覆盖范围是否与证据匹配』正是本题所考。",
+          "estimatedMinutes": 2.0,
+          "rewriteDirective": "保留。阶段二可在题干中让结论改得更露骨（现在是 all students，可改为 all students everywhere）以强化推广范围问题，或把错误项 3 换成『以个例代替一般（cherry-picking）』并给出一个真实的个例论据段，使三种缺陷（以偏概全 / 个例代替一般 / 因果倒置）都能在同一题里被辨析；答案与解析须同步修改。",
+          "evidence": "独立逐条判读习作段落，核对错误项 3 所称『全段没有引用任何权威』成立；对齐节点 title『图画作文与论证』与 AUDIT_CRITERIA 英语节『合理推断』。"
+        },
+        {
+          "id": "english-142-c3",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "要求：结尾须（1）呼应上文的寓意，（2）给出可执行的建议，（3）不引入新论点。选项 3『因此，学校可在晚自习前统一收取手机，家长与孩子约定每日屏幕时长。』用 Therefore 承接上文分析，给出两个可执行动作（学校在晚自习前统一收取手机；家长与孩子约定每日屏幕时长），分别对应校园与家庭两个场景，都能追溯到『注意力被切碎』这一寓意，且不引入新论题，正确。其余：(0) 只是原句换说法、无动作；(1) 把复杂问题化约为态度问题并作无根据的乐观承诺；(2) 列出主体但不说做什么。答案 [3]。",
+          "optionTruth": [
+            {"text": "总之，这一问题十分严重，值得我们每个人深思。", "verdict": "false", "why": "只是把原句换个说法，仍无动作，属同义反复——三条要求中只勉强满足『呼应』。"},
+            {"text": "综上所述，只要人人自觉，问题就会自然消失。", "verdict": "false", "why": "把复杂问题化约为态度问题，并作出无根据的乐观承诺；无具体动作可执行。"},
+            {"text": "因此，社会、学校与家庭都应承担责任。", "verdict": "false", "why": "虽列出主体，却没有说明各自做什么，仍是笼统表态；只列主体不列动作仍属空泛。"},
+            {"text": "因此，学校可在晚自习前统一收取手机，家长与孩子约定每日屏幕时长。", "verdict": "true", "why": "两个动作分别对应校园与家庭场景，可追溯到『注意力被切碎』的寓意，不引入新论题，三条要求全部满足。"}
+          ],
+          "answerCheck": "answers=[3] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是把结尾段的三条硬指标逐条核对（呼应寓意、动作可执行、不越出前文论域），考生必须把三个错误项分别归到未满足的某一条上，而不是笼统说『它们太笼统』。不能直接背定义的成分：背下三条硬指标仍需自己逐项对应。最迷惑的错误路径是选项 2（列了三个主体、看似具体却无动作），它最接近合格答案。与考研英语写作结尾段的改写训练强度相当，属较难。内容判断：中等偏上。",
+          "currentKnowledgeUse": "『结尾段的三条硬指标是呼应寓意、动作可执行、不越出前文论域；只列主体不列动作仍属空泛』正是本题所考。",
+          "estimatedMinutes": 2.0,
+          "rewriteDirective": "保留。阶段二可在题干中补一句『前文分析的问题是通知切碎连续学习时间』以给出判断依据，使『呼应寓意』这一条可被具体检验，并要求解析把三个错误项分别对应到三条指标；答案与解析实质不变。",
+          "evidence": "独立按三条要求逐项核对四个选项；对齐节点 title『图画作文与论证』与 AUDIT_CRITERIA 英语节『证据整合和合理推断』。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2027-02-03-cpp-keep-w5",
+      "kind": "task",
+      "nodeId": "cpp-067",
+      "taskId": "h6:cpp#keep#2027-W5",
+      "assessmentId": "assess-h6-2027-02-03-cpp-keep-w5-v1",
+      "revision": 1,
+      "scopeEvidence": "brief:batch-33.json（safeDir=h6-2027-02-03-cpp-keep-w5）customSource 全文——『书籍：cppreference 中文文档及自选 C++ 入门教材对应主题』『今天只读：本周回看这一学习线已经学过的范围』『今天只做：复看薄弱点和已有错题…不升级三轮，不重复排一份新学任务』『范围：C++』『目标：保持已学范围』；manifest.scope.fingerprint=4d760b8fae33 与批次一致；manifest.book.section 指明为「编译运行与输入输出」节点",
+      "scopeNote": "范围为『编译运行与输入输出』节点（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法），与 manifest.coreGoals 四条一一对应。该节点属 C++ 入门层，客观上只支撑 0–1 道中等题；brief 允许『本周回看已学范围』（整条 C++ 线），但本稿自限在本节点最基础的四条事实上，五题全部停留在名词级复述，属『范围/任务粒度冲突 + 深度不足』，须上报中心由阶段二决定是扩取材到本学习线的已学 C++ 知识点（如指针、数组、参数传递、循环边界），还是调整该小步的粒度。不标范围待核实，因为 brief 范围本身清楚，缺的是深度而非范围证据。",
+      "crossChecks": "同卷五题不泄题但高度同构：q1（#include 前提）、q2（>> 的输入格式条件）、q3（编译错误时机）、q4（运行错误时机）、q5（必要条件多选）五题都是『某个事实是什么/什么时候』的识别型问答，干扰项多为明显荒谬项（如『声明一个名叫 iostream 的 int 变量』『源文件必须叫 input.cpp』『先运行一次让程序记住 cin 和 cout』『复制到别的电脑时才暴露』），且不要求任何代码执行或状态追踪。答案位置 0/1/2/3 四处全覆盖，无过度集中。difficulty 标签全为 1，与实际内容一致（标签没错，但内容达不到中等）。本组没有代码片段，因此『写了代码片段必须真编译运行』的硬规则在此不触发；但同节点其它稿若要提到编译错误原文，应引用实测报错文本。",
+      "questions": [
+        {
+          "id": "h6-2027-02-03-cpp-keep-w5-q1",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "干扰项荒谬", "范围/任务粒度冲突"],
+          "independentSolve": "std::cin 与 std::cout 的声明由标准库头文件 <iostream> 提供，源文件先写 #include <iostream> 编译器才能识别这两个名字，故选项 0 正确。其余：(1) 把头文件名当变量名；(2) 无此规定；(3) 时序颠倒。其余选项详见逐项判定。",
+          "optionTruth": [
+            {"text": "先 #include <iostream>，把输入输出设施引入本文件", "verdict": "true", "why": "cin/cout 的声明由 <iostream> 提供，缺少该行编译器会报「'cout' is not a member of 'std'」。"},
+            {"text": "先声明一个名叫 iostream 的 int 变量", "verdict": "false", "why": "把头文件名错当成变量名，两码事。真实路径：把库名与用户标识符混淆。"},
+            {"text": "先把源文件命名为 input.cpp 才允许使用", "verdict": "false", "why": "无此规定，文件名不影响能否使用 cin/cout（扩展名影响编译器是否按源文件处理，但不涉及命名要求）。"},
+            {"text": "先运行一次程序，让它记住 cin 和 cout", "verdict": "false", "why": "时序颠倒：还没编译成功谈不上运行，运行也不会给编译器提供任何声明。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是复述一条 C++ 事实（使用库设施要先包含其头文件），不需要执行任何代码、不需要判断条件、也不涉及 C++ 语义层面的任何辨析。三个错误项（声明 int 变量、必须命名 input.cpp、先运行一次）在真实 C++ 中都不可能成立，属一眼可辨的荒谬项，构不成有效干扰。不能直接背定义的成分最高。与考研 C++ 相关训练（若以 C++ 语言为考点，通常考指针、数组退化、参数传递、构造析构顺序等语义与行为）差距很大。内容判断：低于中等。",
+          "currentKnowledgeUse": "G1『知道使用 std::cin/std::cout 的前提是包含 <iostream> 头文件』被复述式用到。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要动手或诊断的题：例如给出一段缺少头文件、用命名空间别名、或者误写成 using std::cin 之后再出错的代码，问『编译时最先报出的错误是什么/为什么报错』，要求考生真的写出正确的修法；或给出『为什么把 #include <iostream> 写成 #include <iostream.h> 在 C++17 下不能通过』这类需要版本知识的题。干扰项须来自真实的编译失败信息，而不是『先运行一次』这类显然荒谬的说法。",
+          "evidence": "独立判读四个选项；并在同机实测（g++ -std=c++17 -Wall -Wextra）确认缺少 <iostream> 时的报错形态与正确写法均可复现；对照 manifest.coreGoals G1 与 AUDIT_CRITERIA C++ 节。"
+        },
+        {
+          "id": "h6-2027-02-03-cpp-keep-w5-q2",
+          "status": "待重写",
+          "issueTypes": ["公式直接代入", "干扰项强度偏弱", "范围/任务粒度冲突"],
+          "independentSolve": "std::cin>>a>>b 提取整数时跳过前导空白、遇到空白即停，因此空格分隔与换行分隔都能正确读入，选项 1 正确。实测（g++ -std=c++17 -Wall -Wextra 编译后以重定向 stdin 喂入）：输入 \"3 4\\n\" → 输出 3,4；输入 \"3\\n4\\n\" → 3,4；输入 \"3,4\\n\" → 3,0（第二次提取在逗号处失败）；输入 \"34\\n\" → 34,4（连写被读成一个整数，第二个变量读不到值）。",
+          "optionTruth": [
+            {"text": "两个整数必须写在同一行，且只能用逗号分隔", "verdict": "false", "why": "正好相反：逗号不是整数字符，第二次提取会在逗号处失败；实测输入 3,4 得到 a=3、b=0（b 未被赋值）。"},
+            {"text": "两个整数之间用空白（空格或换行）分隔即可", "verdict": "true", "why": ">> 跳过前导空白、遇空白即停；实测空格分隔与换行分隔都得到 3,4。"},
+            {"text": "两个整数必须各占一行，绝对不能写在同一行", "verdict": "false", "why": "把『允许换行』错说成『必须换行』；实测同一行的 3 4 同样正确读入。"},
+            {"text": "两个整数必须连着写，中间不加任何符号", "verdict": "false", "why": "实测输入 34 时 a 被读成 34，第二个变量读不到值（b 保持原值 4）。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是知道 >> 的提取规则（跳过空白、遇空白停），但题面要求的只是一个格式条件，考生无需实际执行程序即可答对；且四个选项中有两个（必须各占一行、必须连着写）明显违反 >> 的基本行为，第三个（只能用逗号）只需知道逗号不是数字的一部分即可排除。不能直接背定义的成分偏高。与 C++ 训练中真正有难度的部分（状态追踪、数组/指针退化、参数传递、边界）无关。内容判断：低于中等。",
+          "currentKnowledgeUse": "G2『知道 std::cin>>a>>b 正确读入的输入格式条件（空白分隔）』被直接复述式用到。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要判断程序输出或诊断输入错误的题：例如给出代码片段 int a,b; std::cin>>a>>b; 并喂入具体输入 \"12x34\" 或 \" 3 ,4\"，问『a、b 各是什么、为什么』，要求考生追踪提取过程；或给出「输入为 3,4 时程序输出什么」并让选项给出多个可能的 (a,b) 组合。代码片段必须按 h6 规范真编译运行核对输出（可复用本组已实测的行为）。干扰项须是真实的提取失败模式（读到非数字、读到负号、溢出），而不是『必须各占一行』这类显然错误。",
+          "evidence": "本机实测：g++ -std=c++17 -Wall -Wextra 编译通过（exit 0），以 stdin 重定向喂入 \"3 4\\n\"→3,4、\"3\\n4\\n\"→3,4、\"3,4\\n\"→3,0、\"34\\n\"→34,4，四种输入的输出与解析中的四条陈述逐一吻合。"
+        },
+        {
+          "id": "h6-2027-02-03-cpp-keep-w5-q3",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "干扰项荒谬", "范围/任务粒度冲突"],
+          "independentSolve": "编译错误在编译阶段暴露：编译器逐句检查语法，遇到漏分号、未声明名字等不合规则的写法就报错并停止生成目标文件，选项 2 正确。其余：(0) 有编译错误就产不出可执行文件，根本没有运行环节；(1) 保存成功只说明文件写进了磁盘，编辑器一般不做完整语法检查；(3) 与暴露时机无关，文件内容不变。",
+          "optionTruth": [
+            {"text": "程序运行结束、输出结果之后", "verdict": "false", "why": "时序错了：有编译错误就产不出可执行文件，根本没有运行环节。"},
+            {"text": "源文件保存成功的那一刻", "verdict": "false", "why": "保存成功只说明文件写进了磁盘，编辑器一般不做完整语法检查。真实路径：把『保存』与『检查』混为一谈。"},
+            {"text": "编译器检查源代码、发现语法不合规则的时候", "verdict": "true", "why": "编译期是第一道关卡，语法问题在这一步被拦下。"},
+            {"text": "可执行文件被复制到别的电脑的时候", "verdict": "false", "why": "与暴露时机无关：文件内容不变，换台机器编译结果一样。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是复述『编译期是语法检查的关口』；三个错误项在时序上明显荒谬（运行之后、复制到别的电脑），只需基本常识即可排除。不需要任何代码、任何判断条件、任何 C++ 语义。不能直接背定义的成分最高。内容判断：低于中等。",
+          "currentKnowledgeUse": "G3『能判断编译错误与运行错误各自在什么时机暴露』被复述式用到。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要区分具体错误类别的题：例如给出三段小代码（漏分号、变量未定义、除零），问『下面哪一段会在编译期被拦下、哪一段能编译通过但运行出错』，要求考生真正判断每段的错误类别；代码片段必须真编译运行核对报错文本，并把实测报错原文写进解析（如 g++ 报 \"error: expected ';' before '}' token\"）。这样『编译期 vs 运行期』就从名词变成可判定的操作。",
+          "evidence": "独立判读四个选项；并可复用本组同机 g++ 实测环境（-std=c++17 -Wall -Wextra 编译通过 exit 0）作为阶段二写实测报错原文的基础；对齐 manifest.coreGoals G3。"
+        },
+        {
+          "id": "h6-2027-02-03-cpp-keep-w5-q4",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "干扰项荒谬", "范围/任务粒度冲突"],
+          "independentSolve": "运行错误指程序运行期间暴露的问题，因此其出现时机是编译链接都成功、程序已经跑起来之后，选项 3 正确。其余三个选项分别处在编译前的处理阶段（读第一行、预处理器展开 #include、编译还没开始），那时连可执行文件都不存在。",
+          "optionTruth": [
+            {"text": "编译器刚开始读源代码第一行时", "verdict": "false", "why": "还在编译前的处理阶段，那时连可执行文件都不存在，谈不上运行。"},
+            {"text": "预处理器展开 #include 指令时", "verdict": "false", "why": "同样处于编译前阶段；即使预处理器阶段报错，那也是编译期错误而非运行错误。"},
+            {"text": "程序编译还没开始时", "verdict": "false", "why": "更早的阶段，同样谈不上运行。"},
+            {"text": "编译链接都成功、程序已经跑起来之后", "verdict": "true", "why": "运行错误的定义就落在这个时机上。"}
+          ],
+          "answerCheck": "answers=[3] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是抓住『程序已经在跑』这个时机条件；四个选项按时间先后排列，三个错误项都是明显的更早阶段，不需要对 C++ 有任何了解即可排除，与 q3 构成同一知识点的正反面。不能直接背定义的成分最高；且与同卷 q3 属同一考点的两个侧面，卷内信息量偏低。内容判断：低于中等。",
+          "currentKnowledgeUse": "G3『能判断编译错误与运行错误各自在什么时机暴露』被复述式用到；与 q3 同源。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要给出具体可运行/不可运行判断的题：例如给出一段含数组越界、整数除零、悬垂指针的代码，问『以下哪些程序能通过编译但可能在运行时出错』，要求考生逐段判断并说明触发条件；代码片段必须真编译运行（-std=c++17 -Wall -Wextra）核对，且对未定义行为须按 AUDIT_CRITERIA 要求改问『行为类别』而不是伪造确定输出。同时避免与 q3 重复：q3 保留『编译期错误分类』，q4 改为『同一段代码在编译期与运行期分别暴露什么』。",
+          "evidence": "独立判读四个选项；并确认本组已具备可复用的 g++ -std=c++17 -Wall -Wextra 实测环境；对照 manifest.coreGoals G3 与 AUDIT_CRITERIA C++ 节『未定义/实现相关行为须问清行为类别』。"
+        },
+        {
+          "id": "h6-2027-02-03-cpp-keep-w5-q5",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "泛泛陈述", "范围/任务粒度冲突"],
+          "independentSolve": "多选逐条判：(0)『代码里要有 main 函数，它是程序的入口』✓（没有 main，链接阶段找不到程序入口，产不出可执行文件）。(1)『用到 cin/cout 时要先包含 <iostream>』✓。(2)『编译成功只说明语法没问题，不保证运行结果正确』✓（算式写错、逻辑不对，编译器照常放行）。(3)『源文件保存成 .cpp 或 .txt 都完全一样，编译器不做区分』✗——编译器按扩展名识别源文件，保存成 .txt 后默认不当源文件处理。答案集合 [0,1,2]。",
+          "optionTruth": [
+            {"text": "代码里要有 main 函数，它是程序的入口", "verdict": "true", "why": "没有 main，链接阶段找不到程序入口，产不出可执行文件。"},
+            {"text": "用到 cin/cout 时要先包含 <iostream>", "verdict": "true", "why": "cin/cout 的声明来自这个头文件，缺了它编译器不认识这两个名字。"},
+            {"text": "编译成功只说明语法没问题，不保证运行结果正确", "verdict": "true", "why": "算式写错、逻辑不对，编译器照常放行，结果对不对要靠实测——这是本卷唯一一条真正有价值的判断。"},
+            {"text": "源文件保存成 .cpp 或 .txt 都完全一样，编译器不做区分", "verdict": "false", "why": "编译器按扩展名识别源文件，保存成 .txt 后默认不当源文件处理。真实路径：以为编译只需看内容不看扩展名。"}
+          ],
+          "answerCheck": "answers=[0,1,2] 与独立判定一致（多选 3 项，集合完整）。",
+          "difficultyRationale": "关键推理是逐条判别，其中三条正确项都是最基础的常识性事实（要有 main、要 include、编译成功≠结果正确），只有错误项 3 需要知道编译器按扩展名识别源文件；整题不含任何 C++ 语义、状态追踪或边界判断。不能直接背定义的成分最高，且与 q1/q3/q4 大量重复同一批事实（include、编译期、main 都是前几题已给的）。与考研 C++ 训练的深度差距明显。内容判断：低于中等。",
+          "currentKnowledgeUse": "G4『能列出编译成功并正确运行所需的必要条件』被清单式用到；与 q1/q3 同源。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留多选身份与槽位 id，但必须换掉与 q1/q3/q4 重复的三条事实：改为给出四个具体的小程序或具体要求（如『给定以下四个程序，哪些能生成可执行文件/哪些需要额外处理』），或把问题改成『要让一个程序在 g++ -std=c++17 下正确运行并输出预期结果，下列哪些检查是必要的』并让选项落到具体检查动作上（如 -Wall 是否有输出、链接错误、扩展名、命名空间），使答案必须由实际执行或具体规则推出，而不是复述三条常识。",
+          "evidence": "逐项独立判读并与 q1/q3/q4 的内容比对确认重复；对照 manifest.coreGoals G4 与 AUDIT_CRITERIA C++ 节『优先状态追踪、数组/指针、参数传递、边界、复杂度与算法行为』。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-12-13-cpp-070-r2",
+      "kind": "task",
+      "nodeId": "cpp-070",
+      "taskId": "h6:cpp-070#r2",
+      "assessmentId": "assess-h6-2026-12-13-cpp-070-r2-v1",
+      "revision": 1,
+      "scopeEvidence": "brief:batch-35.json（safeDir=h6-2026-12-13-cpp-070-r2）customSource 全文——『书籍：cppreference 中文文档及自选 C++ 入门教材对应主题』『今天只读：回看「循环与循环不变量」的适用条件和易混点…只有该学习线基础真正完成后才算实际二轮』『今天只做：沿「循环与循环不变量」做配套强化或综合练习』『范围：循环与循环不变量』『目标：for、while、终止条件与累计量』；manifest.scope.fingerprint=39d8b5fabcf0 与批次一致",
+      "scopeNote": "范围为『循环与循环不变量』小节的二轮回看，五题对应四条 coreGoals：while 的判断时机与终止前提、循环边界开闭、for/while 选用条件、终止条件与累计量。不变量三要素（初始化、保持、终止）未单独成题，但由 q5 的『累计量应初始化』覆盖。",
+      "crossChecks": "卷内问题：q2 的两个错误选项『0END，循环体先执行一次再判断』与『END 前多输出一个 0，共输出 0END』语义等价（都表示输出 0END），构成等价选项，虽不改变答案唯一性（两项都错），但属于选项设计缺陷；q2 的解析中另有一处位置指代『与第二项自相矛盾』，违反 h6 规范第 3.5 条『解析按内容引用选项，禁止写位置指代』（App 会打乱选项顺序）。q1 与 q3 都是执行追踪但素材不同（减半循环 vs 边界累加），q4/q5 是概念多选，与 q1–q3 不同角度。答案位置 0/1/2 三处，1 号位两次，符合『至少覆盖 3 个位置』。difficulty 标签 [1,1,2,1,1]：q3 标 2 与实际相符，q1 标 1 但实际需三步状态追踪（标签偏低），q4 标 1 与实际（概念辨析、干扰项荒谬）相符。",
+      "questions": [
+        {
+          "id": "h6-2026-12-13-cpp-070-r2-q1",
+          "status": "中等以上估计通过",
+          "issueTypes": ["标签偏低"],
+          "independentSolve": "代码：int n=8; while(n>1){ std::cout<<n<<' '; n=n/2; }。实测（g++ -std=c++17 -Wall -Wextra 编译 exit 0）输出为 \"8 4 2 \"。逐轮：n=8 输出 8 后变 4；n=4 输出 4 后变 2；n=2 输出 2 后变 1；此时 1>1 为假，循环结束。故正确项为『8 4 2，n 变 1 时条件为假停止』，选项 0。",
+          "optionTruth": [
+            {"text": "8 4 2，n 变 1 时条件为假停止", "verdict": "true", "why": "实测输出 8 4 2（末尾空格）；循环在 n=1 时因 1>1 为假而终止。"},
+            {"text": "8 4 2 1，n 为 1 时还会再执行一轮", "verdict": "false", "why": "n 为 1 时条件 1>1 已为假，不会再进入循环体输出 1。真实路径：把『最后一次执行』误当成会执行。"},
+            {"text": "8 4，n 为 2 时条件已为假", "verdict": "false", "why": "n=2 时 2>1 仍为真，2 这一轮会执行，整数除法 2/2 才把 n 变成 1。真实路径：把终止条件读成 n>=2。"},
+            {"text": "死循环，n 永远大于 1", "verdict": "false", "why": "n 每轮被 n/2 减半，必然降到 1 使条件为假；循环可终止。真实路径：只看到『条件里有一个变量』而没看到它被修改。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是逐轮追踪变量的取值并判断终止的那一轮落在哪里（第 3 轮结束时 n=1 使 1>1 为假），其中错误项 2 恰对应『把终止条件读成 n≥2』这一真实的整数除法+边界混淆。最迷惑的错误路径是『8 4 2 1』与『8 4』，二者是初学者最常见的两次 off-by-one。不能直接背定义的成分：背下 while 先判后执行仍需自己数轮次并确认除法取整的影响。与 C++ 训练中的执行追踪题强度相当。内容判断：中等（manifest 的 difficulty=1 标签偏低）。",
+          "currentKnowledgeUse": "G2『理解循环可终止的前提：条件引用的变量在循环体内被修改』正是本题的落点——『死循环』这一错误项直接由它排除。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留。阶段二应把 manifest 中该题 difficulty 由 1 调为 2（标签问题，不作为通过依据），并把解析中的编译命令与实测输出写全（现在只写『已用 g++ -std=c++17 实编译运行核对』，应给出完整命令与完整输出含末尾空格）；答案与解析实质不变。",
+          "evidence": "本机实测：g++ -std=c++17 -Wall -Wextra -o a.exe a.cpp，编译 exit 0、无警告；运行输出 \"8 4 2 \"（含末尾空格），与正确项一致；对齐 manifest.coreGoals G2。"
+        },
+        {
+          "id": "h6-2026-12-13-cpp-070-r2-q2",
+          "status": "待重写",
+          "issueTypes": ["解析含位置指代", "等价选项"],
+          "independentSolve": "代码：int n=0; while(n>0){ std::cout<<n; n=n-1; } std::cout<<\"END\";。实测输出为 \"END\"。初始 n=0，条件 0>0 为假，循环体一次都不执行，n 保持 0，程序直接输出 END。故正确项为『END，初始条件为假，循环体一次未执行』，选项 1。",
+          "optionTruth": [
+            {"text": "0END，循环体先执行一次再判断", "verdict": "false", "why": "把 while 当成先执行后判断的结构；真那样也是 do-while 的行为，while 没有这个保证。真实路径：while 与 do-while 混淆。"},
+            {"text": "END，初始条件为假，循环体一次未执行", "verdict": "true", "why": "实测输出 END；初始 n=0 使条件 n>0 为假，循环体零次执行。"},
+            {"text": "什么都不输出，程序卡死在 while", "verdict": "false", "why": "条件为假时 while 立即结束，不会卡住，后续语句正常执行。真实路径：把『不进入循环』误读成『死循环』。"},
+            {"text": "END 前多输出一个 0，共输出 0END", "verdict": "false", "why": "与『0END，循环体先执行一次再判断』这一项在语义上完全等价（都表示输出 0END），两条错误项同义，属选项设计缺陷；实测输出只有 END，两条都不成立。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项，0 起始下标）。",
+          "difficultyRationale": "题目本身要求的核心判断是『while 先判后执行、条件初始为假则零次执行』，这一点由实测输出确证，错误项 1 与错误项 3 分别对应『while 与 do-while 混淆』『不进入循环=死循环』两条真实误解。不能直接背定义的成分：背下 while 语义仍需自己看初始值。但本题存在两处必须先修的缺陷：其一，两个错误项语义等价（都表示输出 0END），考生无从在二者之间作区分，属选项设计缺陷；其二，解析中写有『与第二项自相矛盾』，是 h6 规范第 3.5 条明令禁止的位置指代——App 会打乱选项顺序，届时该引用会指向错误的内容。按 AUDIT_CRITERIA 第三节第 5 条，解析必须按内容引用选项，故状态为待重写。",
+          "currentKnowledgeUse": "G1『掌握 while 的判断时机：先判断条件再决定是否执行循环体，条件初始为假则零次执行』正是本题所考。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留题面与答案，做两处必改：(1) 把解析中的『与第二项自相矛盾』改为按内容引用——例如『「END 前多输出一个 0，共输出 0END」这一项与「0END，循环体先执行一次再判断」这一项其实说的是同一件事，二者都源于『循环体至少执行一次』的误解』，全文不得出现任何位置指代；(2) 消除两条等价错误项——把『END 前多输出一个 0，共输出 0END』换成一条真正不同的误解路径（例如『输出 END 后还会在换行前多打印一个空行』之类的排版误解），使四个选项彼此独立。",
+          "evidence": "本机实测：g++ -std=c++17 -Wall -Wextra -o b.exe b.cpp，编译 exit 0、无警告；运行输出 \"END\"，证明循环体零次执行；同时逐项比对两个错误项文本，确认二者语义等价（都表示输出 0END），且解析文本中确有『与第二项自相矛盾』的位置指代（违反 h6 规范第 3.5 条）。"
+        },
+        {
+          "id": "h6-2026-12-13-cpp-070-r2-q3",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "代码：int s=0; for(int i=1;i<10;++i)s+=i; std::cout<<s;。实测输出 45。条件 i<10 使 i 依次取 1..9，10 不满足条件未参与累加，s=1+2+…+9=45。故正确项为『45，条件 i<10 使 10 未被累加』，选项 1。",
+          "optionTruth": [
+            {"text": "55，1 到 10 全部累加", "verdict": "false", "why": "相当于把 i<10 当成 i<=10，差的那一项恰是 10，45+10=55。真实路径：把边界开闭读反，这是本题核心靶点。"},
+            {"text": "45，条件 i<10 使 10 未被累加", "verdict": "true", "why": "实测输出 45；i 取 1..9，其和为 45。"},
+            {"text": "36，上界被当作 8 处理", "verdict": "false", "why": "对应再少算一轮（1 到 8 之和 = 36），条件里并没有把上界再降一级，9 是参与累加的。真实路径：误以为循环变量在 8 处就停。"},
+            {"text": "10，只有 10 被累加", "verdict": "false", "why": "循环变量从 1 开始逐个加 1，每一轮都累加，10 甚至从未进入循环体。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是先由条件确定循环变量的取值范围（1..9），再求和——两个动作有依赖（若范围判断错，求和与正确答案的差恰为 10 或 9）；选项 55 正是『把 < 读成 ≤』的真实错误路径（差恰为 10，可用『改写为 i<=10 后重跑，输出之差恰为 10』这一可检验的方式确认）。不能直接背定义的成分：背下边界开闭的说法仍需自己判断哪些 i 进入了循环。与 C++ 训练中的边界题强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G3『分清边界开闭（i<n 与 i<=n）对累加范围的影响』正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二应把解析中的编译命令与实测输出写全（现只写『已用 g++ -std=c++17 实编译运行核对』），并把『改成 i<=10 后重跑，输出之差恰为 10』这一验证步骤写进解析（现在只在复习定位里提到），使干扰项 55 的错因可被检验；答案与解析实质不变。",
+          "evidence": "本机实测：g++ -std=c++17 -Wall -Wextra -o c.exe c.cpp，编译 exit 0、无警告；运行输出 45，与正确项一致；对齐 manifest.coreGoals G3。"
+        },
+        {
+          "id": "h6-2026-12-13-cpp-070-r2-q4",
+          "status": "待重写",
+          "issueTypes": ["定义原句识别", "干扰项荒谬"],
+          "independentSolve": "for 与 while 在能力上等价：for 的初始化、条件、增量都能在 while 版本里找到对应位置（初始化放循环前，增量放循环体末尾），因此两者可互相改写；实际选用主要看哪种形式让『循环几次、何时停』更清楚。故正确项为『for 与 while 可以互相改写，选用只是表达习惯与清晰度问题』，选项 2。其余：(0) 材料中的减半循环事先并不知道要循环几轮，照样合法；(1) 把初始化放前面、累加和增量放循环体内，while 同样能完成累加；(3) 两种语句互相独立，单独使用任一种都合法。",
+          "optionTruth": [
+            {"text": "只有循环次数已知时才允许使用循环，否则必须递归", "verdict": "false", "why": "材料中的减半循环事先并不知道要循环几轮，照样合法常用；C++ 也从不要求用递归替代循环。真实路径：把『选型建议』当成语言强制规则。"},
+            {"text": "while 不能实现累加，累加必须用 for 的三要素形式", "verdict": "false", "why": "把初始化放前面、累加和增量放循环体内，while 同样能完成累加。真实路径：把书写形式误认为能力差别。"},
+            {"text": "for 与 while 可以互相改写，选用只是表达习惯与清晰度问题", "verdict": "true", "why": "for 的三要素在 while 中都有对应位置，两者能力等价，差别在表达清晰度。"},
+            {"text": "while 必须与 for 搭配使用，否则编译报错", "verdict": "false", "why": "两种语句互相独立，单独使用任一种都合法——这在 C++ 里根本不成立。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是复述『for 与 while 能力等价、差别在表达』这一结论；三个错误项中的『只有次数已知才允许使用循环，否则必须递归』与『while 必须与 for 搭配，否则编译报错』在 C++ 里都不成立，属一眼可辨的荒谬项，不构成有效干扰。考生只需认出正确句即可，无需做任何等价改写或判断。不能直接背定义的成分最高。内容判断：低于中等。",
+          "currentKnowledgeUse": "G4『能按「次数已知/由条件决定」选用 for 或 while，并理解两者可互相改写』被复述式用到；『次数已知/由条件决定』这一实际选型维度在四个选项中并未被考查。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要实际改写或选型的题：例如给出同一段逻辑的 for 版与 while 版，问『下列哪一个改写等价/哪一个在 n 可能为 0 时行为不同』（涉及初始化与判断时机的差异），或给出三个具体任务（遍历数组、等待输入到达、逐位拆分整数）问各该用 for 还是 while 并说明理由，使『次数已知/由条件决定』这一 coreGoal 真正被考到。干扰项须来自真实的选型错误（如用 for 写等待式循环导致条件变量不在初始化中）。",
+          "evidence": "独立判读四个选项并指出两条荒谬项在 C++ 中不成立；对齐 manifest.coreGoals G4 与 AUDIT_CRITERIA C++ 节『优先状态追踪、数组/指针、参数传递、边界』。"
+        },
+        {
+          "id": "h6-2026-12-13-cpp-070-r2-q5",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "多选逐条判：(0)『循环条件引用的变量必须在循环中被修改，否则可能一直为真形成死循环』✓。(1)『累计量（如 sum）应在循环开始前初始化，否则其值不确定』✓（函数内局部变量若未初始化则其值不确定）。(2)『while 的循环体至少执行一次，与条件真假无关』✗——while 先判断条件再决定是否执行，条件初始为假时零次执行。(3)『for 与 while 都在执行循环体之前判断条件』✓。答案集合 [0,1,3]。",
+          "optionTruth": [
+            {"text": "循环条件引用的变量必须在循环中被修改，否则可能一直为真形成死循环", "verdict": "true", "why": "条件与变量的值都要随轮次变化；材料中 n=n/2 就是在为终止创造条件，漏写修改就会死循环。"},
+            {"text": "累计量（如 sum）应在循环开始前初始化，否则其值不确定", "verdict": "true", "why": "定义于函数内的局部变量若未初始化则其值不确定，不初始化就累加会得到无法预期的结果。"},
+            {"text": "while 的循环体至少执行一次，与条件真假无关", "verdict": "false", "why": "while 先判断条件再决定是否执行，条件初始为假时循环体一次都不执行（本题 q2 已实测输出 END 佐证）。真实路径：while 与 do-while 混淆——这是本节点标注的易误判点。"},
+            {"text": "for 与 while 都在执行循环体之前判断条件", "verdict": "true", "why": "两者的判断时机相同，差异只在三要素的组织形式。"}
+          ],
+          "answerCheck": "answers=[0,1,3] 与独立判定一致（多选 3 项，集合完整）。",
+          "difficultyRationale": "关键推理是逐条判别，其中三项正确项要求把『终止前提』『累计量初值』『判断时机』三个循环安全要素各自分清，错误项 2 则是 do-while 混淆这一真实且高频的误解（也正是同卷 q2 的靶点）。不能直接背定义的成分：背下『循环三要素』仍需自己区分 for/while 的判断时机与 while 的零次执行性质。最迷惑的错误路径是错误项 2。与 C++ 训练中『循环不变量』相关的题目强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G1、G2、G3 三条 coreGoals 在本题同时被考查（判断时机、终止前提、累计量初始化），不挂名。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留。阶段二应把 manifest 中该题 difficulty 由 1 调为 2（标签问题），并在解析中把『未初始化局部变量的值不确定』这一点的措辞改准确（现写『定义于函数内的局部变量初值不确定』基本正确，但可补一句『在 C++ 中读取未初始化局部变量是未定义行为，不只是「得到一个随机值」』，避免把未定义行为说成确定结果）；答案与解析实质不变。",
+          "evidence": "独立逐条判读并与 q1/q2 的实测行为互相印证（q2 实测输出 END 证明 while 条件初始为假时零次执行）；对照 manifest.coreGoals G1–G3 与 AUDIT_CRITERIA C++ 节『未定义/实现相关行为须问清行为类别』。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2027-07-05-politics-148-s0",
+      "kind": "task",
+      "nodeId": "politics-148",
+      "taskId": "h6:politics-148#0",
+      "assessmentId": "assess-h6-2027-07-05-politics-148-s0-v1",
+      "revision": 1,
+      "scopeEvidence": "brief:batch-37.json（safeDir=h6-2027-07-05-politics-148-s0）customSource 全文——『书籍：用户选定的当年合法教材；时政与政策必须按当年大纲更新』『今天只读：中国近现代史纲要：只读「近代中国社会与主要矛盾」1段』『今天只做：从书签题号开始完成4 道对应选择题 最后用1分钟逐项解释已选答案』；manifest.scope.fingerprint=bd9c435d3e26 与批次一致",
+      "scopeNote": "范围明确为『近代中国社会与主要矛盾』1 段，五题覆盖近代史开端、社会性质、两对主要矛盾的主次、两大历史任务的关系、社会性质的具体表现；未越出到各救国方案、革命道路、历史转折等后续目标（brief 的目标字段虽列出整条纲要，但 customSource 的『今天只读』明确只读 1 段，本稿与之一致）。本节内容属历史定论，不涉及时政与政策，未触发『不预写未知政策结论』的约束。另记：brief 写『从书签题号开始完成4 道对应选择题』，而本稿为 5 题小测，题量口径需中心确认。",
+      "crossChecks": "同卷五题不泄题但同属一个知识板块的复述型题目：q1（近代史开端的时间点）、q2（社会性质的名词）、q3（两对矛盾中哪一对最主要）、q4（两大历史任务的关系）、q5（社会性质的具体表现多选）。q1 与 q2 都可由教材原句直接认出，q3 与 q5 同属『矛盾/性质』板块的再表述；五题之间没有推理链条，是并列的记忆点。答案位置 0/1/2/3 四处全覆盖，无过度集中。difficulty 标签全为 1，与实际内容一致（标签没错，但内容达不到中等）。本节点与同族 politics-144–147 属不同节点，未做角度比对。",
+      "questions": [
+        {
+          "id": "h6-2027-07-05-politics-148-s0-q1",
+          "status": "待重写",
+          "issueTypes": ["时间点识别", "干扰项与正确项同源"],
+          "independentSolve": "中国近代史通常以 1840 年的鸦片战争为开端，选项 2。其余：(0) 1911 年辛亥革命发生在近代史进程之中，是近代史的重大事件而非开端；(1) 1919 年五四运动是中国新民主主义革命的开端，不是整个近代史的开端；(3) 1949 年建国是此后历史的起点。答案 [2]。",
+          "optionTruth": [
+            {"text": "1911 年的辛亥革命", "verdict": "false", "why": "它推翻了帝制，发生在近代史进程之中，不是开端。真实路径：把『近代史上的重大事件』当成『分期起点』。"},
+            {"text": "1919 年的五四运动", "verdict": "false", "why": "它是新民主主义革命的开端，不是整个近代史的开端。真实路径：把『新民主主义革命开端』与『近代史开端』混为一谈。"},
+            {"text": "1840 年的鸦片战争", "verdict": "true", "why": "鸦片战争后中国社会性质与主要矛盾开始发生根本变化，通常以此作为中国近代史的开端。"},
+            {"text": "1949 年中华人民共和国成立", "verdict": "false", "why": "那是此后历史的起点，把『近代史开端』与『建国』混为一谈正是本节点要纠正的误判。"}
+          ],
+          "answerCheck": "answers=[2] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是复述一个历史分期的时间点；四个选项全是四个著名年代，学生只需挑出被教材指定的那个，没有需要辨析的概念关系（选项 1『五四』与选项 0『辛亥』都是『某一分期开端』，同源但不构成推理）。不能直接背定义的成分最高：背下『1840 鸦片战争是近代史开端』即得答案。与考研政治真题的史实辨析强度差距明显。内容判断：低于中等。",
+          "currentKnowledgeUse": "G1『记住 1840 年鸦片战争通常作为中国近代史的开端』被直接复述。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成需要用『社会性质发生变化』这一标准来推断的题：例如『某史学家主张以某一事件作为中国近代史的开端，他最可能依据的标准是』，选项落在『中国社会性质与主要矛盾是否发生根本变化』/『是否推翻帝制』/『是否形成新的无产阶级政党』/『是否实现民族独立』等不同标准上；或给出四个年代并要求判断各年代分别对应哪一分期（近代史开端 / 新民主主义革命开端 / 新时期改革开放开端 / 新民主主义革命胜利），把记忆点改成分期坐标辨析。",
+          "evidence": "逐项独立判读并说明四个年代各自对应的分期；对齐 manifest.coreGoals G1 与 AUDIT_CRITERIA 第五节政治节『概念辨析』要求。"
+        },
+        {
+          "id": "h6-2027-07-05-politics-148-s0-q2",
+          "status": "待重写",
+          "issueTypes": ["名词识别", "干扰项荒谬"],
+          "independentSolve": "鸦片战争后中国逐步演变成半殖民地半封建社会，选项 0。理由：主权部分丧失但未完全沦为殖民地，封建经济逐步解体但封建制度依然存在，两个『半』同时成立。其余：(1) 中国仍保持形式上的独立政权，不是完全的殖民地；(2) 主权已遭破坏，不能称独立封建社会；(3) 民族资本主义虽有产生发展，但未成为社会经济主体。答案 [0]。",
+          "optionTruth": [
+            {"text": "半殖民地半封建社会", "verdict": "true", "why": "主权部分丧失但未完全沦为殖民地（半殖民地），封建经济逐步解体但封建制度依然存在（半封建），两个『半』同时成立。"},
+            {"text": "完全的殖民地社会", "verdict": "false", "why": "列强通过不平等条约控制中国，但中国仍保持形式上的独立政权。真实路径：忽略『形式上独立』这一事实。"},
+            {"text": "独立的封建社会", "verdict": "false", "why": "主权已遭破坏，不能再称独立。真实路径：把『封建社会』与『独立』两个要素拼在一起。"},
+            {"text": "资本主义社会", "verdict": "false", "why": "民族资本主义虽有产生发展，但未成为社会经济的主体。真实路径：把『出现了资本主义因素』误当成社会性质。"}
+          ],
+          "answerCheck": "answers=[0] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是复述一个社会性质定性；错误项中『完全的殖民地社会』与『独立的封建社会』属于在真实教材中会被直接纠正的明显错误，『资本主义社会』则需要一点『近代中国不是资本主义社会』的判断，不构成需要推理的干扰。不能直接背定义的成分最高。内容判断：低于中等。",
+          "currentKnowledgeUse": "G2『记住近代中国社会性质是半殖民地半封建社会及其表现』的前半被直接复述。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成要求用『两个半』的具体表现来支撑结论的题：例如『下列史实中，最能说明中国成为半殖民地半封建社会的是』，选项给出四组具体史实（如『租界存在与自然经济解体并存』『外商企业占主导且民族工业发达』『清政府成为洋人的朝廷且科举未废』等），要求考生同时用『主权受损』与『封建制度延续』两个维度筛选；这样能把名词识别升级为标准应用。",
+          "evidence": "逐项独立判读并说明『两个半』的具体含义；对齐 manifest.coreGoals G2 与 AUDIT_CRITERIA 第五节政治节。"
+        },
+        {
+          "id": "h6-2027-07-05-politics-148-s0-q3",
+          "status": "待重写",
+          "issueTypes": ["成员识别", "概念辨析不足"],
+          "independentSolve": "近代中国社会两对主要矛盾中，最主要的是帝国主义和中华民族的矛盾，选项 3，因为它决定着近代中国的命运走向。另一对是封建主义和人民大众的矛盾。选项 2 正是这另一对，但题目问的是『居于最主要地位』的那一对。其余：(0) 地主阶级内部矛盾不在两对主要矛盾之列；(1) 资产阶级与无产阶级的矛盾不是近代中国社会主要矛盾的表述。答案 [3]。",
+          "optionTruth": [
+            {"text": "地主阶级内部的矛盾", "verdict": "false", "why": "属于统治集团内部矛盾，不在近代中国两对主要矛盾之列。真实路径：把任何阶级矛盾都当成主要矛盾。"},
+            {"text": "资产阶级和无产阶级的矛盾", "verdict": "false", "why": "不是近代中国社会主要矛盾的表述（它属于新民主主义革命时期的矛盾）。真实路径：把其它历史时期的矛盾混入。"},
+            {"text": "封建主义和人民大众的矛盾", "verdict": "false", "why": "它确是两对主要矛盾之一，但不是『最主要』的那一对——本题问的是主次关系，不是列举。真实路径：把『两对之一』当成『最主要』。"},
+            {"text": "帝国主义和中华民族的矛盾", "verdict": "true", "why": "两对主要矛盾中最主要的一对，因为它决定着近代中国的命运走向。"}
+          ],
+          "answerCheck": "answers=[3] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是分清『两对主要矛盾』与『其中最主要的一对』这一主次关系；真正的干扰是选项 2（另一对主要矛盾），它需要考生读清问法而不是看到『主要矛盾』就选。但这仍是一次名词级的辨认，四个选项都是矛盾名称，学生不需要任何因果推理（如『为什么它决定命运走向』）。不能直接背定义的成分偏高。内容判断：低于中等。",
+          "currentKnowledgeUse": "G3『分清两对主要矛盾并知道帝国主义和中华民族的矛盾是最主要的』被直接复述。",
+          "estimatedMinutes": 0.5,
+          "rewriteDirective": "保留槽位 id 与单选身份，改成要求用『决定近代中国命运走向』这一判准来推断的题：例如『若某教材主张在两对矛盾中确定其一为最主要，其理由是』，选项落在『它决定近代中国的命运走向』『它涉及的人数最多』『它持续的时间最长』等不同判准上；或给出四个历史事件并问各主要体现了哪一对矛盾，从而把名词辨认变成证据—矛盾匹配。",
+          "evidence": "逐项独立判读并区分『两对之一』与『最主要』；对齐 manifest.coreGoals G3 与 AUDIT_CRITERIA 第五节政治节。"
+        },
+        {
+          "id": "h6-2027-07-05-politics-148-s0-q4",
+          "status": "中等以上估计通过",
+          "issueTypes": [],
+          "independentSolve": "近代中国两大历史任务：争取民族独立和人民解放、实现国家富强和人民富裕。两者不是二选一的关系：前者是后者的前提——不改变半殖民地半封建的秩序，发展无从谈起。故『争得民族独立和人民解放，为实现国家富强和人民富裕扫清障碍、创造前提』正确，选项 1。其余：(0) 把二者对立；(2) 回避了改变社会制度与主权状况这一前提；(3) 颠倒前提与目标。答案 [1]。",
+          "optionTruth": [
+            {"text": "两大任务相互对立，只能先完成其中一个再谈另一个", "verdict": "false", "why": "两大任务互相联系、互相制约，不是二选一。真实路径：把『先后依赖』误读成『对立排斥』。"},
+            {"text": "争得民族独立和人民解放，为实现国家富强和人民富裕扫清障碍、创造前提", "verdict": "true", "why": "不改变半殖民地半封建的秩序，发展无从谈起，前者是后者的前提条件。"},
+            {"text": "只要先把经济搞上去，民族独立问题可以暂时搁置起来", "verdict": "false", "why": "回避了改变社会制度与主权状况这一前提条件。真实路径：把『发展需要前提』颠倒成『可以先发展再解决前提』。"},
+            {"text": "国家富强实现之后，再回过头来解决民族独立问题", "verdict": "false", "why": "颠倒了前提与目标的关系。"}
+          ],
+          "answerCheck": "answers=[1] 与独立判定一致（单选恰一项）。",
+          "difficultyRationale": "关键推理是判断前提与目标的方向，并据此排除两条『颠倒/对立』的误解；虽然正确项本身是教材原句，但两个错误项 2 与 3 都是方向颠倒的真实误解（而非荒谬项），必须理解『改变半殖民地半封建秩序是发展的前提』这一因果链才能排除。最迷惑的错误路径是选项 2（先经济后独立），它在现实中常被当作一种政策主张，因而最具迷惑性。与考研政治同范围的选择题强度相当。内容判断：中等（位于下限：正确项仍是原句复述）。",
+          "currentKnowledgeUse": "G4『理解两大历史任务的内容及「前者为后者创造前提」的关系』正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二可把题干改为要求说明理由的形式（如『教材为什么说民族独立是富强的前提』），或把选项改为具体的因果陈述而非任务名称复述（现正确项是整句教材原句），使考生必须重建因果链而非认出原句；答案与解析须同步修改。",
+          "evidence": "逐项独立判读并说明前提—目标的因果方向；对齐 manifest.coreGoals G4。"
+        },
+        {
+          "id": "h6-2027-07-05-politics-148-s0-q5",
+          "status": "中等以上估计通过",
+          "issueTypes": ["标签偏低"],
+          "independentSolve": "多选逐条判：(0)『自然经济逐步解体，但仍在社会经济中占有相当优势』✓（对应经济结构：解体但未根本改变）。(2)『民族资本主义有所发展，但力量软弱、发展不平衡』✓（对应新兴生产方式的实际地位）。(3)『中国逐渐被卷入资本主义世界市场』✓（对应对外经济关系的处境）。(1)『中国已完全沦为列强的直辖殖民地』✗——与『半殖民地』的定性直接矛盾。答案集合 [0,2,3]。",
+          "optionTruth": [
+            {"text": "自然经济逐步解体，但仍在社会经济中占有相当优势", "verdict": "true", "why": "对应经济结构的实际变动：解体是渐进的，自然经济在近代仍占相当优势，这正是『半封建』的具体表现。"},
+            {"text": "中国已完全沦为列强的直辖殖民地", "verdict": "false", "why": "与『半殖民地』的定性直接矛盾：形式上仍保持独立政权。"},
+            {"text": "民族资本主义有所发展，但力量软弱、发展不平衡", "verdict": "true", "why": "对应新兴生产方式的实际地位：有所发展但未成为主体，且发展不平衡。"},
+            {"text": "中国逐渐被卷入资本主义世界市场", "verdict": "true", "why": "对应对外经济关系的实际处境，是『半殖民地』在对外关系上的表现。"}
+          ],
+          "answerCheck": "answers=[0,2,3] 与独立判定一致（多选 3 项，集合完整）。",
+          "difficultyRationale": "关键推理是把『社会性质』这一抽象定性落到四条具体表现上，并逐条归入政治/经济/对外关系三个维度，判断哪一条与『半殖民地半封建』的定性冲突；尤其第 (1) 项的错误要求考生从『半殖民地』推出『未完全沦为直辖殖民地』，而不是凭印象否定。不能直接背定义的成分：背下定性仍需把定性映射到具体史实。最迷惑的错误路径是第 (1) 项（『完全沦为直辖殖民地』），它看似与史实接近但与定性冲突。与考研政治同范围的多选强度相当。内容判断：中等。",
+          "currentKnowledgeUse": "G2『记住近代中国社会性质是半殖民地半封建社会及其表现』中的『及其表现』正是本题所考。",
+          "estimatedMinutes": 1.0,
+          "rewriteDirective": "保留。阶段二可把第 (1) 项改为更难辨的干扰（例如『中国的经济命脉已完全由列强控制』——程度上的夸大，而非直接与定性冲突），使考生必须逐条比对程度表述而非只找一眼冲突者；答案与解析须同步修改。另注意本题与 q2 属同一板块，阶段二可考虑把 q2 改到定性判准、把 q5 保留在具体表现，避免同板复述。",
+          "evidence": "逐项独立判读并按政治/经济/对外关系三维度归类；对齐 manifest.coreGoals G2 与 AUDIT_CRITERIA 第五节政治节。"
+        }
+      ]
+    }
   ]
 }
