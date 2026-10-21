@@ -20,9 +20,31 @@ LEDGER = BASE / "ledger"
 sys.stdout.reconfigure(encoding="utf-8")
 
 
+def phase1_group_complete(stem: str, cache: dict) -> bool:
+    """True when that phase-1 group has delivered its whole manifest."""
+    if stem in cache:
+        return cache[stem]
+    ledger_path = LEDGER / f"{stem}.json"
+    manifest_path = BATCHES / f"{stem}.json"
+    if not ledger_path.exists() or not manifest_path.exists():
+        cache[stem] = False
+        return False
+    try:
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        cache[stem] = False
+        return False
+    have = {u.get("dir") for u in ledger.get("units", []) if isinstance(u, dict)}
+    want = {u.get("dir") for u in manifest.get("units", [])}
+    cache[stem] = have == want
+    return cache[stem]
+
+
 def main() -> None:
     ready: list[tuple[str, int, int]] = []
     waiting: list[tuple[str, int, int, list[str]]] = []
+    group_cache: dict[str, bool] = {}
     for path in sorted(BATCHES.glob("phase2-rewrite-*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         units = data.get("units", [])
@@ -41,6 +63,11 @@ def main() -> None:
             dirs = {item.get("dir") for item in ledger.get("units", []) if isinstance(item, dict)}
             if unit.get("dir") not in dirs:
                 missing_groups.add(ledger_file + "(未含该源稿)")
+                continue
+            # 阶段一该组必须整组交付完毕才允许动稿：
+            # 否则阶段二会改写一份还在被阶段一通读的源稿。
+            if not phase1_group_complete(unit.get("phase1Ledger", ""), group_cache):
+                missing_groups.add(ledger_file.replace(".json", "") + "(该组未整组交付)")
         questions = sum(int(unit.get("questions") or 0) for unit in units)
         if missing_groups:
             waiting.append((path.stem, len(units), questions, sorted(missing_groups)))
