@@ -1,0 +1,104 @@
+"""Emit a launch-ready phase-2 agent prompt for one group.
+
+The detailed rules live on disk (PHASE2_REWRITE_BRIEF.md, AUDIT_CRITERIA.md,
+PHASE2_AGENT_PROMPT_TEMPLATE.md); this only assembles the group-specific part
+so every launch says the same thing.
+
+    python tools/make_phase2_prompt.py phase2-rewrite-07
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "requirements" / "medium-plus-2026-10-21"
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        print("用法: python tools/make_phase2_prompt.py phase2-rewrite-NN")
+        return
+    group = sys.argv[1]
+    manifest = json.loads((BASE / "batches" / f"{group}.json").read_text(encoding="utf-8"))
+    units = manifest.get("units", [])
+    questions = sum(int(u.get("questions") or 0) for u in units)
+    ledgers = sorted({u.get("phase1LedgerFile", "") for u in units if u.get("phase1LedgerFile")})
+
+    print(f"""你是「全量审改至考研中等及以上」项目的**阶段二改稿人**，负责 **{group}** 组。
+
+工作目录（项目根）：`F:\\学习app`（Windows，PowerShell 7）。所有路径用该绝对路径。
+
+### 必读（按顺序，读完再动手）
+
+1. `F:\\学习app\\requirements\\medium-plus-2026-10-21\\PHASE2_REWRITE_BRIEF.md` — 你的完整作业书
+   （改写步骤、解析四段、身份更新、哈希口径、机器校验硬约束、输出格式）
+2. `F:\\学习app\\requirements\\medium-plus-2026-10-21\\AUDIT_CRITERIA.md` — 判定标准
+   （中等及以上的定义、学科核查重点、五分状态口径）
+3. `F:\\学习app\\requirements\\medium-plus-2026-10-21\\PHASE2_AGENT_PROMPT_TEMPLATE.md` — 备份与交付条款、
+   硬性禁止、完成标准
+4. `F:\\学习app\\requirements\\medium-plus-2026-10-21\\batches\\{group}.json` — 你的分片清单
+   （`units[]` 是你负责的源稿，每项带 `phase1LedgerPath` 绝对路径）
+
+### 你的分片（{len(units)} 份源稿 / {questions} 道题）
+
+{chr(10).join(f'- {u["dir"]}（{u.get("questions", "?")} 题，{u.get("kind", "?")}）' for u in units)}
+
+阶段一台账：{("、".join(ledgers))}。
+**按清单里的 `units[].phase1LedgerPath` 绝对路径直接读盘，不要自己拼组号**；
+在台账里按 `dir` 定位你的源稿，取该题 `status` 与 `rewriteDirective`。不要遍历全部 25 份台账。
+
+### 你的任务
+
+对你清单里**每一份源稿的每一道题**执行改写：
+
+- 台账 `status` 为 `待重写` / `范围待核实` / `接入阻塞` → **必须实质改写**（不是改标签、不是调选项顺序）。
+- 台账 `status` 为 `学术通过` / `中等以上估计通过` → **保留**，只修台账指出的必要问题。
+  **不要为「修改量」破坏好题。**
+
+难度只能来自**有效推理**（识别关键条件、选择/转换方法、整合信息、辨析边界/反例、参数讨论、
+条件组合、迁移），**不来自**长题干、长计算、偏门知识、歧义或没学过的概念。
+
+### 硬性禁止（摘要，细则见模板）
+
+- 只改上面列出的源稿 + 你的台账 `requirements\\medium-plus-2026-10-21\\ledger\\{group}.json`；
+  不得改其他目录、不得改 App 源码、不得改 `app/src/main/assets` 正式资产、不得构建 APK。
+- **不得执行任何 git 命令**（提交/推送/暂存/reset/stash/clean/--force 都不许）——
+  并行改稿人会争抢索引锁，备份由中心统一按 `GIT_WORKFLOW.md` 执行。
+  不得删除任何 Git 锁文件，不得覆盖他人的改动。
+- **不得创建本项目或其中文件的任何本地副本**（不另建 clone/镜像/临时副本/worktree），
+  直接在 `F:\\学习app` 内读写。
+- 不得新建除你的台账以外的文件；临时脚本写在 `build\\` 下并自行清理。
+- 不上传密钥、私人学习数据、缓存或本地构建产物。
+- 版本号：本轮是**题稿工作，不升 App 版本**（见 `VERSIONING.md`）。
+
+### 完成标准
+
+1. 台账中 `待重写` / `范围待核实` / `接入阻塞` 的题**全部**已实质改写，或如实标为仍待处理。
+2. 改写的题**实际达到中等及以上**，难度依据针对该题。
+3. 三件套同步、结构自检通过、JSON 可解析。
+4. 你**只改了**清单内的源稿 + 你的台账文件。
+5. **台账自检必须通过**：
+
+   ```powershell
+   python tools/check_phase2_ledger.py {group}
+   ```
+
+   这一步逐题核对：清单源稿与台账是否双向齐全、必填字段是否齐、
+   `optionTruthAfter` 标 true 的项数是否等于该题实际答案数、
+   `afterHash` 是否等于磁盘现文重算值。**它不检查学术质量，只检查你说的话和文件对不对得上。**
+   必须 exit 0 才算完成；有问题按提示改台账或改文件，直到通过。
+
+### 最终回复格式
+
+一行汇总：`{group} | 源稿 {len(units)} 份 | 题目 {questions} 道 | 重写 x | 保留 y | 微修 z | 仍待处理 w`。
+再附：数学题复算结论、C++ 题实际编译输出、英语题文本依据、
+以及任何你无法达标的题（明确写出，不要假装通过）。
+不要声称"已提交/已推送"——git 由中心统一执行。""")
+
+
+if __name__ == "__main__":
+    main()

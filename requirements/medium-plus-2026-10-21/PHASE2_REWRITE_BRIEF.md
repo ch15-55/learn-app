@@ -115,7 +115,7 @@
           "action": "重写 | 保留 | 微修",
           "beforeHash": "改前该题对象的 sha256（见下方哈希口径）",
           "afterHash": "改后该题对象的 sha256（改完写盘后再算）",
-          "problemCategory": "定义原句识别 | 公式直接代入 | 明显无关干扰项 | 只改数字 | 背过词成员判断 | 泛泛学习建议 | 答案由长度暴露 | 学术错误 | 范围越界 | 其他",
+          "problemCategory": "沿用阶段一台账该题的 issueTypes（用词更细，如「任务粒度冲突」「干扰项荒谬」「同卷重复」「答案由长度暴露」）；台账未列时用下表之一：定义原句识别 | 公式直接代入 | 明显无关干扰项 | 只改数字 | 背过词成员判断 | 泛泛学习建议 | 答案由长度暴露 | 学术错误 | 范围越界 | 其他",
           "changeSummary": "改了什么：考点、情境、卡住的错误路径",
           "independentSolveAfter": "新版独立推导/编译输出/原文证据",
           "optionTruthAfter": [{"text": "...", "verdict": "true", "why": "..."}, {"text": "...", "verdict": "false", "why": "..."}, {"text": "...", "verdict": "false", "why": "..."}, {"text": "...", "verdict": "false", "why": "..."}],
