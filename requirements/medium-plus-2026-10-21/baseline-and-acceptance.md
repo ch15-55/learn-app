@@ -80,13 +80,27 @@
 `python tools/check_quiz_rework.py`（本轮改造**后**）：
 
 ```
-节点 150 个，通过 0 个，问题 300 条
+节点 150 个，通过 0 个，问题 450 条
 题目 1500 道：中等 0 / 较难 0；简单题 1500（废止）
 ```
 
-全部失败原因统一是：每个节点的 `q1`、`q2` 两个槽位仍为 `difficulty=1`。
+450 条 = **300 条**逐题 difficulty 违规（150 节点 × q1/q2 两槽）
++ **150 条**节点级难度分布违规（每节点都是「中等 5 / 较难 3 / 简单 2」，
+而要求是「中等 7 / 较难 3 / 简单 0」）。
+失败原因统一是：每个节点的 `q1`、`q2` 两个槽位仍为 `difficulty=1`。
 这是**预期**的——本轮把「新通过题难度下限 = 中等」写进校验器后，
 所有尚未改写的 q1/q2 都被拦下。**阶段二改完这 150 个节点后应全部通过。**
+
+`python tools/audit_quiz_bank.py`（改写前）：
+
+```
+[3] 抽题不变量（9000 次抽样，复刻 App 的 QuizBank.questions）
+    违规：{'has-easy': 4650}
+    难度组合分布（抽样）：{((1, 1), (2, 2), (3, 2)): 4650, ((2, 3), (3, 2)): 4350}
+[4] 每节点难度组合：{((1, 2), (2, 5), (3, 3)): 150}
+```
+
+4650 次 `has-easy` 同样源自 q1/q2 的 `difficulty=1`。**阶段二改完后应为 0。**
 
 ### 1.4 取题器基线
 
@@ -110,8 +124,16 @@
 | V-6 | 阶段二台账覆盖 | `python tools/medium_plus_ledger_status.py phase2` | 50 组全部「完成」，源稿 555/555，题目 3525/3525 |
 | V-7 | 改后状态分布 | `python tools/medium_plus_report.py phase2` | 分母 = 3,525；「待重写 + 范围待核实 + 接入阻塞」为 0；状态口径可对账 |
 | V-8 | 难度标签 | 同 V-1，但含任务卷 | 任务卷 manifest 的 `difficulty=1` 归零；`difficulty` 分布 中等/较难 |
+| V-9 | 阶段一台账逐组质量 | `python tools/check_phase1_ledger.py phase1-read-NN` | 25 组全部 exit 0（覆盖、字段、状态、学术诚实） |
+| V-10 | 阶段二台账逐组质量 | `python tools/check_phase2_ledger.py phase2-rewrite-NN` | 50 组全部 exit 0（含 afterHash 与磁盘现文相符） |
+| V-11 | 打包资产与源稿一致 | `python tools/diff_generated_assets.py` | `horizon_task_quizzes.json` changed=0；`task_quizzes.json` changed=0 |
+| V-12 | 打包缺口 | 同 V-11 的 `only-in-regenerated` | 阶段二完成后重新生成，资产应为 **380 卷 / 1,900 题**，`only-in-regenerated=0` |
 
-**V-1 到 V-8 任一项不达标，不得声称「全部题目达到中等以上」。**
+**V-1 到 V-12 任一项不达标，不得声称「全部题目达到中等以上」。**
+
+> **V-12 的执行顺序不能颠倒**：重新生成打包资产会把 241 份从未上线的卷一次性推给用户，
+> 而这批卷里已知有 17 处长度泄答、8 处 h6 卷的长度泄答与多处学术缺陷。
+> **必须先完成阶段二改写，再重建资产。** 详见 `packaging-gap-ruling.md`。
 
 ### 关于「达标」的诚实边界
 
