@@ -16,7 +16,7 @@ configured child-Agent concurrency limit (4 running, limit 4).
 - `E:\minimax数据目录\.minimax\agents\`：只有 4 个内置 agent 的 `agent.md`，无并发字段；
 - 运行时的 dataDir 与 mcp 配置中亦无该项。
 
-### 1.2 突破：子 Agent 拥有独立的并发池
+### 1.2 尝试过嵌套委派，实测未产生并行（诚实结论）
 
 `task` 工具在**返回体**里暴露了每个子 Agent 自己的子任务计数：
 
@@ -24,25 +24,29 @@ configured child-Agent concurrency limit (4 running, limit 4).
 task_background task_id="bg_8e09ef7b-..." active_child_tasks="4" child_task_limit="4"
 ```
 
-即**子 Agent 自己是另一个父会话，它自己的并发池也是 4，且与本会话的 4 槽互不影响**。
-这意味着「25 个 Agent 并行」在物理上**可以成立**——只要把并发扇出下沉一层：
-本会话开 4 个 worker，每个 worker 再开 3~4 个子 worker。
+初看像是"子 Agent 拥有独立于本会话的并发池"，于是为组 09 做了嵌套委派实测：
+父 worker 只做拆分/派发/合并/自检，把 22 份源稿切成 3 个分片，
+分片清单落盘到 `shards/`，子 worker 各自写 `ledger/<组>.part-K.json`。
 
-落地方式（`tools/make_phase1_prompt.py --delegate N`）：
+**实测结果：委派没有产生并行。**
 
-- 本会话的 4 个槽各放一个 worker，worker 只做**拆分 / 派发 / 合并 / 自检**；
-- 该组源稿切成 N 个互不重叠的分片，分片清单落盘到
-  `requirements/medium-plus-2026-10-21/shards/<组>.part-K.txt`；
-- worker 用 `task` 派 N 个子 worker 并行通读，各自写 `ledger/<组>.part-K.json`；
-- worker 合并成 `ledger/<组>.json`（按 `dir` 对齐回清单原顺序），
-  跑 `tools/check_phase1_ledger.py` 自检到 exit 0，删除分片台账；
-- **降级保险**：worker 若无法派出子 Agent（报 concurrency limit / 无 `task` 工具），
-  则自己通读全组、**不建任何分片文件**，从自检步骤继续——不会产出半成品。
+- 组 09 的 worker 自己在同一个会话里通读了**全部 22 份源稿**——
+  它的验证脚本覆盖了三个分片的每一个单元（math-006/009/015/034/039/054/059/063、
+  cs-088/098/123/125、co-keep-w21、net-keep-w24、cs-104、cs-110、cpp-keep-w12/071/073-r2 等）；
+- `ledger/phase1-read-09.part-*.json` **一个都没有产生**；
+- 该会话上下文用量已到 16 万 token 量级。
+
+即 `active_child_tasks=4` 是**并发池容量报告**，不是"已派发 4 个子任务"。
+**嵌套委派在本运行时不可靠，4 槽仍是有效并发上限。**
+
+结论：回退到**已验证可行的 4 槽滚动波次**。委派模式（`make_phase1_prompt.py --delegate N`）
+与分片清单保留在工具里，但**不作为执行路径**；组 09 按降级保险由单个 worker 自己通读全组，
+结果与普通组一致，不影响产出。
 
 | 项 | 用户要求 | 实际落地 | 差异说明 |
 |---|---|---|---|
-| 阶段一读题 | 25 个 Agent | 25 组，4 槽滚动 + 组内嵌套扇出 | 分组数不变；并发靠嵌套展开 |
-| 阶段二改题 | 50 个 Agent | 50 组，同一套机制 | 同上 |
+| 阶段一读题 | 25 个 Agent | 25 组，4 槽滚动 | 分组数不变；**同一时刻并行为 4**，运行时硬限 |
+| 阶段二改题 | 50 个 Agent | 50 组，同一套 4 槽滚动 | 同上 |
 
 ## 二、滚动调度规则（已跑通）
 

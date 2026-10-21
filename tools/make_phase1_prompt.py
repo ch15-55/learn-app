@@ -28,7 +28,7 @@ SHARD_DIR = BASE / "shards"
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-SHARD_PROMPT = """你是「全量审改至考研中等及以上」项目的**阶段一通读审稿人**，负责 **{group}** 组的第 {index} 分片。
+SHARD_PROMPT = """你是「全量审改至考研中等及以上」项目的**阶段一通读审稿人**，负责 **{group}** 组{part_label}。
 
 工作目录（项目根）：`F:\\学习app`（Windows，PowerShell 7）。所有路径用该绝对路径。
 
@@ -65,7 +65,7 @@ SHARD_PROMPT = """你是「全量审改至考研中等及以上」项目的**阶
 ### 输出
 
 写入 `F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\{part_file}`，
-结构见作业书（`groupId` 写 `{group}`，`agent` 写 `part-{index}`）。
+结构见作业书（`groupId` 写 `{group}`，`agent` 写 `{agent_name}`）。
 **每份源稿的每一道题都要有记录，一条都不能少**；`optionTruth` 必须四项齐全。
 **增量写盘**：每审完一份源稿就写回，不要攒到最后。
 
@@ -88,7 +88,7 @@ SHARD_PROMPT = """你是「全量审改至考研中等及以上」项目的**阶
 
 ### 最终回复格式
 
-一行汇总：`{group} part-{index} | 源稿 N 份 | 题目 M 道 | 状态分布（学术通过 x / 中等以上 y / 范围待核实 z / 待重写 w / 接入阻塞 v）`。
+一行汇总：`{group} {agent_name} | 源稿 N 份 | 题目 M 道 | 状态分布（学术通过 x / 中等以上 y / 范围待核实 z / 待重写 w / 接入阻塞 v）`。
 再列出：需要重点关注的高风险题（≤10 条，附原因）、你实际跑过的复算/编译命令与结果、
 以及任何无法判定的范围问题。没把握的**明确写出来**，不要假装通过。"""
 
@@ -149,7 +149,8 @@ def main() -> None:
 
     if delegate <= 1:
         print(SHARD_PROMPT.format(
-            group=group, index=1, shard_file="(本组不分片，直接读 batches 清单)",
+            group=group, index=1, part_label="（全组，不分片）", agent_name="全组",
+            shard_file=f"F:\\学习app\\requirements\\medium-plus-2026-10-21\\batches\\{group}.json",
             part_file=f"{group}.json"))
         return
 
@@ -159,6 +160,15 @@ def main() -> None:
         f"`ledger\\{s['part_file']}` |"
         for s in shard
     )
+    # 父 Agent 要把下面这段模板原样复制给子 Agent，所以先把占位符换成一个
+    # 显眼的记号，父 Agent 只需做两处替换（分片清单路径、台账文件名）。
+    template = (SHARD_PROMPT
+                .replace("{group}", group)
+                .replace("{index}", "<分片序号>")
+                .replace("{part_label}", " 的第 <分片序号> 分片")
+                .replace("{agent_name}", "part-<分片序号>")
+                .replace("{shard_file}", "<分片清单绝对路径>")
+                .replace("{part_file}", "<分片台账绝对路径>"))
     print(f"""你是「全量审改至考研中等及以上」项目的**阶段一通读审稿人**，负责 **{group}** 组
 （{len(units)} 份源稿 / {total_q} 道题）。
 
@@ -184,18 +194,18 @@ def main() -> None:
    `requirements\\medium-plus-2026-10-21\\` 下）。
 2. 用 `task` 工具启动 **{len(shard)} 个子 Agent**，`agent_name` 用 `worker`，
    `run_in_background` 用 `true`，**全部并行启动，彼此不要互相等待**。
-   每个子 Agent 的 prompt 用下面这段模板，把 `<SHARD_FILE>` 与 `<PART_FILE>` 换成对应分片的两个值：
+   每个子 Agent 的 prompt 用下面这段模板，把尖括号里的两处占位换成对应分片的值：
 
 ```
-{SHARD_PROMPT}
+{template}
 ```
 
    替换对照：
-{chr(10).join(f'   - 分片 {s["index"]}：<SHARD_FILE> = F:\\学习app\\requirements\\medium-plus-2026-10-21\\shards\\{s["shard_file"]}'
-                f' ； <PART_FILE> = F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\{s["part_file"]}'
+{chr(10).join(f'   - 分片 {s["index"]}：<分片清单绝对路径> = F:\\学习app\\requirements\\medium-plus-2026-10-21\\shards\\{s["shard_file"]}'
+                f' ； <分片台账绝对路径> = F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\{s["part_file"]}'
+                f' ； <分片序号> = {s["index"]}'
                 for s in shard)}
 
-   模板里的 `{{group}}` 一律替换成 `{group}`，`{{index}}` 替换成分片序号。
 3. 子 Agent 各自写自己的分片台账（见上表）。你**不亲自通读**任何源稿，也不写分片内容。
 4. 全部子 Agent 完成后，把 {len(shard)} 个分片文件合并成
    `F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\{group}.json`：
