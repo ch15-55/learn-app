@@ -1,0 +1,19 @@
+=== 并行 C 线：JVM 协议/授权层边界用例（真实执行输出）
+命令：gradlew -p F:\学习app -I build\parallel-ai-init.gradle :app:testDebugUnitTest --tests cn.yanxu.study.data.ParallelAiBoundaryAuditTest --rerun --project-cache-dir build\gradle-cache-parallel-ai
+JDK：Eclipse Adoptium 17.0.20.101-hotspot
+源码：HEAD f393d4f 之上叠加工作区未提交改动（见 handoff.md 风险段）
+时间：2026-10-22
+
+ParallelAiBoundaryAuditTest > deletionIsLimitedToDeletableTypes PASSED
+ParallelAiBoundaryAuditTest > readOnlyRoundCannotBeUnlockedByWriteWords PASSED
+ParallelAiBoundaryAuditTest > ambiguousReferenceIsNotGuessedAway PASSED
+ParallelAiBoundaryAuditTest > ordinalReferencesAreKeptApartAndNotCollapsed PASSED
+ParallelAiBoundaryAuditTest > pathSqlCommandAndSecretTargetsAreRejectedByTheProtocol PASSED
+ParallelAiBoundaryAuditTest > localFieldsWhitelistRejectsNonEditableFields PASSED
+ParallelAiBoundaryAuditTest > fieldProtectionCoversEveryProtocolFieldOfThatFamily PASSED
+ParallelAiBoundaryAuditTest > materialsNeitherRaiseNorBlockWritePermission PASSED
+ParallelAiBoundaryAuditTest > aBatchIsJudgedItemByItemAndCapped PASSED
+ParallelAiBoundaryAuditTest > businessLimitsAreCheckedBeforeAnyWrite PASSED
+ParallelAiBoundaryAuditTest > everyWriteToolExposesItsTargetAndWrittenFields PASSED
+ParallelAiBoundaryAuditTest > confirmRequiredToolsAreRegisteredAsSuch PASSED
+BUILD SUCCESSFUL in 13s
