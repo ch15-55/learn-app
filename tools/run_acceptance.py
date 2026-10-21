@@ -41,6 +41,23 @@ def parse_int(text, pattern, default=None):
         return default
 
 
+def parse_total(text, pattern, default=None):
+    """Parse a number from the 合计 line only.
+
+    The per-group lines repeat the same labels with different numbers, so a
+    plain re.search would pick up the first group instead of the total.
+    """
+    for line in text.splitlines():
+        if line.startswith('合计'):
+            m = re.search(pattern, line)
+            if m:
+                try:
+                    return int(m.group(1))
+                except Exception:
+                    return default
+    return default
+
+
 def ledger_status(phase):
     """解析 medium_plus_ledger_status.py 的表格输出，返回 (完成组数, 已审源稿, 已审题数, 总组数)。"""
     rc, out = run([PY, os.path.join('tools', 'medium_plus_ledger_status.py'), phase])
@@ -197,8 +214,19 @@ def main():
                  'difficulty=1 归零；无非法取值；元数据无漂移', 'violations=%s' % viol,
                  'PASS' if viol == 0 else 'FAIL'))
 
+    # V-14（本轮新增）阶段一台账真值数与源稿交叉核对
+    rc, out = run([PY, os.path.join('tools', 'check_phase1_option_truth.py'), '--all'])
+    contra = parse_total(out, r'台账自相矛盾\s*(\d+)\s*处')
+    findings = parse_total(out, r'已说明的答案键分歧\s*(\d+)\s*处')
+    rows.append(('V-14', '阶段一台账真值数交叉核对', 'tools/check_phase1_option_truth.py --all',
+                 '台账自称一致却数不上 = 0 处',
+                 '台账自相矛盾 %s 处（已说明的答案键分歧 %s 处，为刻意审稿发现）'
+                 % (contra if contra is not None else '?',
+                    findings if findings is not None else '?'),
+                 'PASS' if rc == 0 else 'FAIL'))
+
     print('=' * 100)
-    print('V-1 ~ V-13 验收汇总（%s）' % time_now())
+    print('V-1 ~ V-14 验收汇总（%s）' % time_now())
     print('=' * 100)
     print('%-5s %-34s %-9s %s' % ('编号', '验收项', '结果', '实测'))
     print('-' * 100)
