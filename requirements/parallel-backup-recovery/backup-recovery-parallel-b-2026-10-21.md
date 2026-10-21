@@ -31,7 +31,8 @@
 | 设备 | 本轮自建合成 AVD `yanxu-par-b-backup`（API 33 / `ranchu` / `google/sdk_gphone64_x86_64…/userdebug/dev-keys`），独立端口 5580 |
 | 未接管 | `yanxu-205-review`（emulator-5610，运行中，全程未碰） |
 
-源码基线：`main` 分支。本轮开始时 HEAD = `240def5`；结束时 HEAD = `31a2298`（A 线已提交其 AI 改动并自行升到 2.0.15/code 58）。
+源码基线：`main` 分支。本轮开始时 HEAD = `240def5`；本线提交时其上已叠了 A 线的 AI 改动
+（`31a2298` → `d736642`），A 线已自行把版本升到 2.0.15/code 58。本线提交为 `2065af8`。
 
 **被测包与备份源码的关系**：2.0.14 的 `sourceCommit` 是 `bdb864e`；从 `bdb864e` 到本轮开始，这四个备份产品文件
 （`BackupManager.kt` / `BackupAttachments.kt` / `BackupRules.kt` / `PreferenceBackup.kt`）**逐字节未改**，
