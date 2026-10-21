@@ -135,25 +135,47 @@ def main():
 
     # V-9 阶段一逐组质量
     bad_groups = []
+    missing_groups = []
     for n in range(1, 26):
         g = 'phase1-read-%02d' % n
-        rc, out = tool_args = run([PY, os.path.join('tools', 'check_phase1_ledger.py'), g])
+        if not os.path.exists(os.path.join('requirements', 'medium-plus-2026-10-21',
+                                           'ledger', '%s.json' % g)):
+            missing_groups.append(g)
+            continue
+        rc, out = run([PY, os.path.join('tools', 'check_phase1_ledger.py'), g])
         if rc != 0:
             bad_groups.append(g)
+    v9_detail = []
+    if bad_groups:
+        v9_detail.append('未过：%s' % ', '.join(bad_groups))
+    if missing_groups:
+        v9_detail.append('未开始：%d 组' % len(missing_groups))
     rows.append(('V-9', '阶段一台账逐组质量', 'tools/check_phase1_ledger.py phase1-read-NN',
-                 '25 组全部 exit 0', '未过：%s' % (', '.join(bad_groups) if bad_groups else '无'),
-                 'PASS' if not bad_groups else 'FAIL'))
+                 '已落盘组全部 exit 0',
+                 '；'.join(v9_detail) if v9_detail else '无',
+                 'PASS' if not bad_groups and not missing_groups else 'FAIL'))
 
     # V-10 / 阶段二逐组质量
     bad2 = []
+    missing2 = []
     for n in range(1, 51):
         g = 'phase2-rewrite-%02d' % n
+        if not os.path.exists(os.path.join('requirements', 'medium-plus-2026-10-21',
+                                           'ledger', '%s.json' % g)):
+            missing2.append(g)
+            continue
         rc, out = run([PY, os.path.join('tools', 'check_phase2_ledger.py'), g])
         if rc != 0:
             bad2.append(g)
+    v10_detail = []
+    if bad2:
+        v10_detail.append('未过：%s' % ', '.join(bad2))
+    if missing2:
+        v10_detail.append('未开始：%d 组' % len(missing2))
     rows.append(('V-10', '阶段二台账逐组质量', 'tools/check_phase2_ledger.py phase2-rewrite-NN',
-                 '50 组全部 exit 0', '未过：%s' % (', '.join(bad2) if bad2 else '无'),
-                 'PASS' if not bad2 else 'FAIL'))
+                 '已落盘组全部 exit 0',
+                 '；'.join(v10_detail) if v10_detail else '无',
+                 'PASS' if not bad2 and not missing2 else 'FAIL'))
 
     # V-11 / V-12 打包资产与源稿一致
     rc, out = tool('diff_generated_assets.py')
