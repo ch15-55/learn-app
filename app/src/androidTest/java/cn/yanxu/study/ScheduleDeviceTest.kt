@@ -57,7 +57,9 @@ class ScheduleDeviceTest {
         rule.waitUntil(30000){rule.onAllNodesWithText("现在只做这一件").fetchSemanticsNodes().isNotEmpty()}
         val snapshot=runBlocking{app.repository.snapshot()}
         val task=snapshot.tasks.first{it.date==day.toString() && it.nodeId=="cs-118"}
-        assertEquals(25,snapshot.tasks.filter{it.date==day.toString()}.sumOf{it.minutes})
+        // 2026-10-21 起当天额度按真实可排容量的 90% 给，不再是 25 分钟起步。
+        val planned=snapshot.tasks.filter{it.date==day.toString()}.sumOf{it.minutes}
+        assertTrue("排入不应超过当天容量目标",planned<=cn.yanxu.study.engine.Planner.suggestedMinutes(snapshot,day))
         val courseStart=LocalDate.parse(snapshot.profile.semesterStart)
         snapshot.assignments.forEach{a->assertTrue(snapshot.courses.none{c->cn.yanxu.study.engine.Planner.courseApplies(c,LocalDate.parse(a.date),courseStart) && a.startMinute<c.endMinute+15 && a.endMinute>c.startMinute-15})}
         capture("repair-home")

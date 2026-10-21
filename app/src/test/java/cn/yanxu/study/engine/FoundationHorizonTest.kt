@@ -101,14 +101,17 @@ class FoundationHorizonTest {
         val semester = day.minusWeeks(19).toString()
         val nodes = listOf(node("calc-1", "math", "custom:math", "极限", 1)) +
             (1..4).map { node("lin-$it", "math", "custom:linear", "行列式$it", 10 + it) }
-        val p = pure(snap(nodes, minutes = 90, semester = semester, politics = "2099-01-01"))
+        val s = snap(nodes, minutes = 90, semester = semester, politics = "2099-01-01")
+        val p = pure(s)
         val gate = LocalDate.parse(semester).plusWeeks(20)
         val round = p.tasks.filter { it.nodeId == "calc-1" && it.kind == "二轮" }
         val linear = p.tasks.filter { it.nodeId.startsWith("lin-") && it.kind == "基础" }
         assertTrue(round.isNotEmpty())
         assertEquals(4, linear.size)
         assertTrue(round.any { LocalDate.parse(it.date).isBefore(gate) })
-        assertTrue(linear.all { !LocalDate.parse(it.date).isBefore(gate) })
+        // 新规则（2026-10-21）：线代不再等学期末才开放，从当前学习日就能排入。
+        assertTrue("线代不应被推迟到学期末之后", linear.any { LocalDate.parse(it.date).isBefore(gate) })
+        assertEquals("线代的开放日应是学习起点", day.toString(), FoundationHorizon.opensOn(s, "linear").toString())
         assertEquals(1, p.summary.tracks.first { it.id == "math" }.actualRound)
         assertEquals(0, p.summary.tracks.first { it.id == "linear" }.realDone)
         assertTrue(FoundationHorizon.parentProgress(p.summary, "数学").let { it.first < it.second })
@@ -121,9 +124,15 @@ class FoundationHorizonTest {
             node("cpp-1", "cpp", "cpp", "语法", 4), node("cpp-2", "cpp", "cpp", "分支", 5), node("cpp-3", "cpp", "cpp", "循环", 6)
         )
         val p = pure(snap(nodes, minutes = 200, politics = "2099-01-01"))
-        val ends = listOf("math", "co", "cpp").map { p.summary.tracks.first { row -> row.id == it }.projectedFoundationEnd }
-        assertEquals(3, ends.distinct().size)
+        // 新规则（2026-10-21）：C++ 融入 408，不再是独立主科，摘要里没有 cpp 这一行。
+        assertTrue("C++ 不再是独立主科", p.summary.tracks.none { it.id == "cpp" })
+        // 各主线的结束日各自独立，最晚的那条就是全程结束日。
+        val ends = listOf("math", "co").map { id -> p.summary.tracks.first { row -> row.id == id }.projectedFoundationEnd }
+        assertEquals(2, ends.distinct().size)
         assertEquals(ends.max(), p.summary.foundationEnd)
+        // C++ 的去向只在内部留一条说明，不进前台缺口清单。
+        assertTrue(p.audit.any { it.trackId == "cpp" && it.state == "已融入408" })
+        assertTrue(p.summary.unfinished.none { it.startsWith("cpp-") })
         assertTrue(p.summary.complete)
     }
 
@@ -195,11 +204,15 @@ class FoundationHorizonTest {
 
     @Test fun aFullCourseDoesNotBecomeStudyTime() {
         val nodes = (1..8).map { node("m-$it", "math", "custom:math", "单元$it", it) }
-        val blocked = day.plusDays(1)
+        // 新规则下每天只排当天那一组分支，所以满课日要落在主线日上，
+        // 才能看出"满课把结束日推后"这件事（满课日当天的可用空档为 0）。
+        val blocked = day
         val course = CourseSchedule("lab", "实验", blocked.dayOfWeek.value, 8 * 60, 22 * 60, exactDate = blocked.toString())
         val plain = pure(snap(nodes, politics = "2099-01-01"))
         val crowded = pure(snap(nodes, politics = "2099-01-01", courses = listOf(course)))
         assertTrue(crowded.tasks.none { it.date == blocked.toString() })
+        // 放不下的原因只进内部记录（audit），前台不展示缺口清单。
+        assertTrue("满课日要记内部不可行原因", crowded.audit.any { it.id == "capacity:infeasible" && it.reason.contains(blocked.toString()) })
         assertTrue(LocalDate.parse(crowded.summary.foundationEnd).isAfter(LocalDate.parse(plain.summary.foundationEnd)))
     }
 
@@ -326,7 +339,10 @@ class FoundationHorizonTest {
         listOf("linear", "probability", "ds", "os").forEach { track ->
             val rows = full.tasks.filter { FoundationHorizon.sourceField(it.customSource, "学习线") == track && it.kind == "基础" }
             assertTrue(track + full.summary.blockers.joinToString(), rows.isNotEmpty())
-            rows.forEach { assertFalse(LocalDate.parse(it.date).isBefore(gate)) }
+            // 新规则（2026-10-21）：这四支从学习起点就开放，不再等学期末（gate）才排。
+            assertTrue("$track 不应等到学期末才排：${rows.map { it.date }.distinct()}", rows.any { LocalDate.parse(it.date).isBefore(gate) })
+            assertTrue("$track 的任务不能早于学习起点", rows.all { !LocalDate.parse(it.date).isBefore(day) })
+            assertEquals("$track 的开放日应是学习起点", day.toString(), FoundationHorizon.opensOn(s, track).toString())
         }
         full.tasks.groupBy { it.date }.forEach { (date, rows) ->
             assertTrue(rows.sumOf { it.minutes } <= Planner.suggestedMinutes(s, LocalDate.parse(date)))
@@ -492,11 +508,14 @@ class FoundationHorizonTest {
     }
 
     @Test fun tomorrowReplanKeepsTodaysOtherTaskAndContinuesTheFinishedOne() {
-        val nodes = listOf(node("a-1", "math", "custom:math", "甲", 1), node("b-1", "cs", "custom:co", "乙", 2))
+        val nodes = listOf(node("a-1", "math", "custom:math", "甲", 1), node("a-2", "math", "custom:math", "甲二", 2), node("b-1", "cs", "custom:co", "乙", 3))
         val first = FoundationHorizon.project(snap(nodes, minutes = 180, politics = "2099-01-01"), day)
         val todayTasks = first.tasks.filter { it.date == day.toString() }
-        assertTrue(todayTasks.map { it.nodeId }.toString(), todayTasks.map { it.nodeId }.distinct().size >= 2)
-        val finished = todayTasks.first()
+        // 新规则（2026-10-21）：数学日只排数学支，408 的内容排到 408 日，不在同一天混排。
+        assertEquals(listOf("a-1", "a-2"), todayTasks.map { it.nodeId }.distinct().sorted())
+        assertTrue(first.tasks.none { it.date == day.toString() && it.nodeId == "b-1" })
+        assertTrue(first.tasks.any { it.date == day.plusDays(1).toString() && it.nodeId == "b-1" })
+        val finished = todayTasks.first { it.nodeId == "a-1" }
         val other = todayTasks.first { it.id != finished.id }
         fun ident(t: LearningTask) = StudyPlanVersion(
             "task-identity:${t.id}", 0, 6,
@@ -510,10 +529,12 @@ class FoundationHorizonTest {
             versions = kept.map { ident(it) }
         )
         val next = FoundationHorizon.project(s, day.plusDays(1))
+        // 今天保留的两条都不再被重排成新的一份。
         assertTrue(next.tasks.none { it.id == other.id })
         assertTrue(next.tasks.none { it.id == finished.id })
-        assertTrue(next.tasks.any { it.id == finished.id + "#1" || it.customSource.contains("从第") })
         val protectedIds = kept.map { it.id }.toSet()
         assertTrue(next.tasks.none { it.id in protectedIds })
+        // 基础被占住之后，这条学习线要继续往后走（进入二轮巩固），不能停摆。
+        assertTrue("保留之后这条学习线仍要继续推进", next.tasks.any { it.nodeId == "a-1" || it.nodeId == "a-2" })
     }
 }

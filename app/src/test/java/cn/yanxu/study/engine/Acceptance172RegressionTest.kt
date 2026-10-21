@@ -109,9 +109,10 @@ class Acceptance172RegressionTest {
         val afterFirst=BookProgress(n.id,sectionFinished=false,sectionIndex=0).afterSectionCompleted(2)
         assertEquals(1,afterFirst.sectionIndex)
         assertFalse("1.1 完成后不能标记整个节点完成",afterFirst.sectionFinished)
-        val base=snapshot(listOf(n,next),180,listOf(StudyAvailability("pm",7,840,1200)))
+        val base=snapshot(listOf(n,next),180,(1..7).map{StudyAvailability("pm",it,840,1200)})
         val planning=base.copy(versions=base.versions+StudyPlanVersion("book-progress:${n.id}",1,Planner.RULE_VERSION,gson.toJson(afterFirst)))
         val plan=Planner.generate(planning,day,3)
+        // 新日结构下 408 的内容排在 408 日：2026-10-18 是数学日，2026-10-19 是 408 日。
         assertTrue("应继续安排 cs-118 的 1.2",plan.tasks.any{it.nodeId==n.id})
         assertFalse("不应跳过 1.2 直接到 cs-119",plan.tasks.any{it.nodeId==next.id})
 
@@ -126,10 +127,11 @@ class Acceptance172RegressionTest {
 
     // 6. 完整时段优先于锚点：上午 90 分钟、晚间只有 20 分钟时，英语应排上午。
     @Test fun fullBlockBeatsAnchorWhenEveningIsTooShort() {
-        val s=snapshot(listOf(node("english-134","english")),45,listOf(StudyAvailability("am",7,540,630),StudyAvailability("night",7,1140,1160)))
+        // 夹具补上词汇节点：新规则下英语每天 ≥30 分钟，词汇与阅读都在同一个预算里。
+        val s=snapshot(listOf(node("english-129","english"),node("english-134","english")),45,listOf(StudyAvailability("am",7,540,630),StudyAvailability("night",7,1140,1160)))
         val p=Planner.generate(s,day,1)
         assertEquals(1,p.tasks.size)
-        assertEquals(45,p.tasks.single().minutes)
+        assertTrue("英语每天实际学习时间应 ≥ ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟",p.tasks.single().minutes>=IntensiveSchedule.ENGLISH_MIN_MINUTES)
         assertTrue("完整块应放在上午而不是只有 20 分钟的晚间",p.assignments.single().startMinute in 540..630)
     }
 

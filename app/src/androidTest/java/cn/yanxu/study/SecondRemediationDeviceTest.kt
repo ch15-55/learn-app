@@ -116,22 +116,29 @@ class SecondRemediationDeviceTest {
     }
     @Test fun remainingBacklogCanBeReadForHomeDisclosure()=runBlocking{
         task("sixty",today.minusDays(1),60);repo.rollOverdue(today.atTime(12,0))
-        val s=repo.snapshot();assertEquals(35,s.pendingWork().sumOf{it.remainingMinutes})
-        assertEquals(25,s.tasks.filter{it.date==today.toString() && it.status!="已延期"}.sumOf{it.minutes})
+        val s=repo.snapshot()
+        // 2026-10-21 起当天额度由真实可排容量的 90% 决定，不再是 25 分钟起步。
+        val placed=s.tasks.filter{it.date==today.toString() && it.status!="已延期"}.sumOf{it.minutes}
+        assertTrue("当天排入不应超过容量目标",placed<=Planner.suggestedMinutes(s,today))
+        assertEquals(60-placed,s.pendingWork().sumOf{it.remainingMinutes})
     }
-    @Test fun thirtyMinutesFitMathAndAnotherSubjectWithoutFiveMinuteFragments()=runBlocking{
-        repo.saveProgram(StudyProgram(startDate=today.toString(),initialMinutes=30),false)
+    @Test fun theDayFitsMathAndEnglishWithoutFiveMinuteFragments()=runBlocking{
         repo.plan(today,1,now=today.atTime(0,0));val s=repo.snapshot()
-        assertEquals(30,s.tasks.sumOf{it.minutes});assertEquals(2,s.tasks.size)
-        assertTrue(s.tasks.any{it.nodeId.startsWith("math-")});assertTrue(s.tasks.any{!it.nodeId.startsWith("math-")})
-        assertTrue(s.tasks.all{it.minutes>=15})
+        val target=Planner.suggestedMinutes(s,today)
+        assertTrue("当天排入不应超过容量目标",s.tasks.sumOf{it.minutes}<=target)
+        assertTrue("不允许出现 15 分钟以下的碎片",s.tasks.all{it.minutes>=15})
+        assertTrue("数学日要排数学支",s.tasks.any{it.nodeId.startsWith("math-")})
+        // 英语每天实际学习 ≥ 30 分钟，是硬要求。
+        val english=s.tasks.filter{it.nodeId.startsWith("english-")}.sumOf{it.minutes}
+        assertTrue("英语每天至少 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟",english>=IntensiveSchedule.ENGLISH_MIN_MINUTES)
     }
     @Test fun subjectAnchorsAreAppliedInGentleMode()=runBlocking{
-        repo.saveProgram(StudyProgram(startDate=today.toString(),initialMinutes=180),false)
+        repo.saveProgram(StudyProgram(startDate=today.toString()),false)
         repo.plan(today,1,now=today.atTime(0,0));val s=repo.snapshot()
         s.tasks.forEach{t->val a=s.assignments.first{it.taskId==t.id}
             val subject=s.nodes.first{it.id==t.nodeId}.subjectId
-            if(subject=="math")assertTrue(a.startMinute in 540..1139)
+            // 数学排在上午到下午的窗口（从当天可用窗口的开头算起），英语排在晚间窗口。
+            if(subject=="math")assertTrue(a.startMinute in 480..1139)
             if(subject=="english")assertTrue(a.startMinute>=1140)
         }
     }

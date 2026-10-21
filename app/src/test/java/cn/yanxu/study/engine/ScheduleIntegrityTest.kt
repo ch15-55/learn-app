@@ -50,10 +50,11 @@ class ScheduleIntegrityTest {
         val courses=listOf(CourseSchedule("prac","综合实训",day.dayOfWeek.value,480,1140))
         val s=snapshot(listOf(StudyAvailability("all",day.dayOfWeek.value,0,1440)),courses)
         val p=Planner.generate(s,day,1)
-        assertEquals(3,p.tasks.size)
-        assertEquals(180,p.tasks.sumOf{it.minutes})
-        // 课表 19:00 结束 + 15 分钟缓冲，三块必须错开而不是都从 19:00 开始。
-        assertTrue(p.assignments.map{it.startMinute}.distinct().size==3)
+        // 新规则：当天目标按真实可排容量的 90% 给，不再是固定 180 分钟。
+        assertTrue(p.tasks.isNotEmpty())
+        assertTrue("实排分钟不能超过当天目标",p.tasks.sumOf{it.minutes}<=Planner.suggestedMinutes(s,day))
+        // 课表 19:00 结束 + 15 分钟缓冲，各块必须错开而不是都从同一分钟开始。
+        assertEquals(p.tasks.size,p.assignments.map{it.startMinute}.distinct().size)
         assertIntegrity(s,p)
     }
 

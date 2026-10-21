@@ -139,7 +139,10 @@ class RepositoryIntegrationTest {
         assertTrue(current.tasks.any{it.id==protected.id})
         assertEquals(current.tasks.size,current.tasks.map{Triple(it.date,it.nodeId,it.kind)}.distinct().size)
         repo.plan(today.plusDays(1),now=today.plusDays(1).atTime(7,0))
-        assertEquals(25,repo.snapshot().tasks.filter{it.date==today.plusDays(1).toString()}.sumOf{it.minutes})
+        // 2026-10-21 起当天额度按真实可排容量的 90% 给，不再是 25 分钟起步。
+        val tomorrow=repo.snapshot()
+        val planned=tomorrow.tasks.filter{it.date==today.plusDays(1).toString()}.sumOf{it.minutes}
+        assertTrue("排入不应超过当天容量目标",planned<=cn.yanxu.study.engine.Planner.suggestedMinutes(tomorrow,today.plusDays(1)))
     }
 
     @Test fun completionNeedsEvidenceOrExplicitReason()=runBlocking {
@@ -191,9 +194,12 @@ class RepositoryIntegrationTest {
         repo.saveProgram(cn.yanxu.study.engine.StudyProgram(startDate=yesterday.toString()),replan=false)
         repo.dao.putTasks((1..5).map{LearningTask("past-$it","cs-118",yesterday.toString(),"旧任务$it",5,"类型$it",status=if(it==1)"等待复习" else "未开始")})
         repo.rollOverdue(today.atTime(0,5))
-        val s=repo.snapshot();assertEquals(25,cn.yanxu.study.engine.StudyProgram.from(s)!!.minutes(s,today,today))
+        val s=repo.snapshot()
+        // 额度只由当天真实可排容量决定：手动延期与旧完成记录都不再改变它。
+        val target=cn.yanxu.study.engine.Planner.suggestedMinutes(s,today)
+        assertEquals(target,cn.yanxu.study.engine.StudyProgram.from(s)!!.minutes(s,today,today))
         assertEquals(yesterday.toString(),s.tasks.first{it.id=="past-1"}.date)
-        assertTrue(s.assignments.filter{it.date==today.toString()}.sumOf{it.endMinute-it.startMinute}<=25)
+        assertTrue(s.assignments.filter{it.date==today.toString()}.sumOf{it.endMinute-it.startMinute}<=target)
     }
 
     @Test fun courseCollisionCannotBeManuallySaved()=runBlocking {

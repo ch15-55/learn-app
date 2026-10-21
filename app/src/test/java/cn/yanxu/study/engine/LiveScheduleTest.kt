@@ -72,12 +72,15 @@ class LiveScheduleTest {
         assertEquals(done, after.tasks.first { it.id == "done" })
     }
 
-    @Test fun completedWorkStillCountsAgainstDailyBudget() {
+    @Test fun workFinishedBeforeNowDoesNotConsumeTheRestOfTodaysBudget() {
         val done = task("done", 60, status = "已完成")
         val waiting = task("waiting", 30)
         val s = snapshot(listOf(done, waiting), listOf(slot(done, 540), slot(waiting, 630)), budget = 60)
         val r = LiveSchedule.reflow(s, now)!!
-        assertEquals(now.toLocalDate().plusDays(1).toString(), r.tasks.single().date)
+        // 新规则：今天 90% 的分母只算"此刻之后"的容量。已经过去（含已完成）的工作
+        // 不再重复占用今晚的额度，未完成的那条留在今天排。
+        assertEquals(today, r.tasks.single().date)
+        assertEquals(1140, r.assignments.single().startMinute)
     }
 
     @Test fun futureManualSlotIsReservedAndDoesNotMove() {

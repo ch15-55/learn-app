@@ -178,18 +178,20 @@ class Deep177DeviceTest {
     }
 
     @Test fun completedMinutesBlockASilentImport()=runBlocking {
-        val task=LearningTask("deep-finished",node,today.toString(),"今日已完成100分钟",100,status="已完成")
+        // 2026-10-21 起当天额度按真实可排容量的 90% 给（这个夹具里是 645 分钟），
+        // 所以要让"已完成"真的把当天额度用满，才谈得上"不会静默加量"。
+        val task=LearningTask("deep-finished",node,today.toString(),"今日已完成650分钟",650,status="已完成")
         repo.dao.putTasks(listOf(task))
-        repo.dao.putAssignments(listOf(TaskAssignment(task.id,task.id,task.date,540,640)))
+        repo.dao.putAssignments(listOf(TaskAssignment(task.id,task.id,task.date,540,1190)))
         repo.dao.putSessions(listOf(LearningSession("deep-session",task.id,task.date,6000,System.currentTimeMillis())))
         val file=File(context.cacheDir,"deep177-plan.json")
-        file.writeText("""{"format":"yanxu-plan","version":1,"tasks":[{"id":"deep-new","nodeId":"$node","date":"$today","title":"导入新任务","minutes":30,"startMinute":800,"difficulty":1,"source":"指定纸书小节"}]}""")
+        file.writeText("""{"format":"yanxu-plan","version":1,"tasks":[{"id":"deep-new","nodeId":"$node","date":"$today","title":"导入新任务","minutes":30,"startMinute":1200,"difficulty":1,"source":"指定纸书小节"}]}""")
         val result=runCatching{BackupManager(repo).previewPlan(Uri.fromFile(file))}
         assertTrue(result.isFailure)
         assertTrue(result.exceptionOrNull()!!.message!!.contains("全天已有"))
         assertTrue(result.exceptionOrNull()!!.message!!.contains("不会静默加量"))
         assertFalse(repo.dao.tasks().any{it.id=="deep-new"})
-        assertEquals(100,repo.dao.tasks().filter{it.date==today.toString()}.sumOf{it.minutes})
+        assertEquals(650,repo.dao.tasks().filter{it.date==today.toString()}.sumOf{it.minutes})
     }
 
     @Test fun undoIgnoresAnUnrelatedLaterDay()=runBlocking {

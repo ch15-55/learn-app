@@ -45,13 +45,16 @@ class RemediationDeviceTest {
         assertEquals(t.date,old.date);assertEquals(t.minutes,old.minutes);assertEquals("已延期",old.status)
         assertTrue(s.tasks.any{it.date==today.plusDays(1).toString() && s.identity(it).parentId==t.id})
     }
-    @Test fun sixtyMinuteDebtIsSplitWithinTwentyFiveMinuteBudget()=runBlocking {
+    @Test fun sixtyMinuteDebtIsSplitWithinTheCapacityDrivenBudget()=runBlocking {
         val t=task(date=today.minusDays(1),minutes=60)
         repo.rollOverdue(today.atTime(12,0))
         val s=repo.snapshot();val current=s.tasks.filter{it.date==today.toString() && it.status!="已延期"}
-        assertEquals(25,current.sumOf{it.minutes})
+        // 2026-10-21 起当天额度按真实可排容量的 90% 给，不再是 25 分钟起步。
+        val placed=current.sumOf{it.minutes}
+        assertTrue("当天排入不应超过容量目标",placed<=Planner.suggestedMinutes(s,today))
+        assertTrue("欠账要能排进当天",placed>=15)
         assertTrue(s.assignments.any{a->current.any{it.id==a.taskId}})
-        assertEquals(35,s.record<PendingWork>("pending-work:${t.id}")!!.remainingMinutes)
+        assertEquals((60-placed).coerceAtLeast(0),s.record<PendingWork>("pending-work:${t.id}")?.remainingMinutes?:0)
         assertEquals(t.date,s.tasks.first{it.id==t.id}.date)
     }
     @Test fun sevenDaysOfForecastDoNotBecomeThirtyFiveMissedTasks()=runBlocking {
@@ -66,7 +69,9 @@ class RemediationDeviceTest {
         val yesterday=today.minusDays(1)
         val tasks=(1..5).map{task("t$it",yesterday,5)}
         repo.dao.putTasks(tasks.mapIndexed{i,t->t.copy(status=if(i==0)"等待复习" else "已延期")})
-        assertEquals(25,StudyProgram.from(repo.snapshot())!!.minutes(repo.snapshot(),today,today))
+        // 手动延期不改变当天的额度：额度只由当天真实可排容量决定。
+        val s=repo.snapshot()
+        assertEquals(Planner.suggestedMinutes(s,today),StudyProgram.from(s)!!.minutes(s,today,today))
     }
     @Test fun retriesPreserveBothScoresAndTheFirstDaysGrowthGate()=runBlocking {
         val t=task();val q=bound(t)

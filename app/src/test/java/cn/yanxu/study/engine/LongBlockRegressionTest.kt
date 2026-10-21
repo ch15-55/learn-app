@@ -23,7 +23,7 @@ class LongBlockRegressionTest {
         goals=listOf(ExamGoal()),
         subjects=listOf(Subject("math","数学",135),Subject("cs","408",130),Subject("english","英语",75)),
         nodes=listOf(node("math-008","math"),node("math-009","math",1),node("cs-097","cs"),node("cs-118","cs"),node("english-134","english")),
-        availability=listOf(StudyAvailability("am",7,540,720),StudyAvailability("pm",7,840,1080),StudyAvailability("night",7,1140,1260)),
+        availability=(1..7).map{d->listOf(StudyAvailability("am",d,540,720),StudyAvailability("pm",d,840,1080),StudyAvailability("night",d,1140,1260))}.flatten(),
         versions=listOf(StudyPlanVersion(StudyProgram.ID,0,Planner.RULE_VERSION,
             gson.toJson(StudyProgram(startDate=day.toString(),initialMinutes=budget,ceilingMinutes=600)))))
 
@@ -46,10 +46,16 @@ class LongBlockRegressionTest {
     @Test fun dueReviewsGetBudgetBeforeNewLearning() {
         val s=sample(90).copy(mastery=listOf(MasteryRecord("math-008",state=2)),
             reviews=listOf(ReviewSchedule("math-009",day.toString()),ReviewSchedule("cs-097",day.toString())))
-        val p=Planner.generate(s,day,1)
-        assertTrue("到期的计组复习不能被新学挤掉",p.tasks.any{it.nodeId=="cs-097"})
-        assertTrue("到期数学复习也要排入",p.tasks.any{it.nodeId=="math-009"})
-        assertTrue("不能超预算",p.tasks.sumOf{it.minutes}<=90)
+        val p=Planner.generate(s,day,2)
+        // 数学日：到期的数学复习要排进当天。
+        assertTrue("到期数学复习也要排入",p.tasks.any{it.nodeId=="math-009" && it.kind=="复习"})
+        // 408 日：到期的计组复习不能被新学挤掉（新日结构下 408 的内容排在 408 日）。
+        val csDay=p.tasks.filter{it.date==day.plusDays(1).toString()}
+        assertTrue("到期的计组复习不能被新学挤掉",csDay.any{it.nodeId=="cs-097" && it.kind=="复习"})
+        // 新规则：当天目标按真实容量的 90% 算，不再是 profile 里的旧预算。
+        p.tasks.groupBy{it.date}.forEach{(d,ts)->
+            assertTrue("$d 不能超预算",ts.sumOf{it.minutes}<=Planner.suggestedMinutes(s,LocalDate.parse(d)))
+        }
     }
 
     @Test fun longBlockPrefersSlotThatFits() {
@@ -60,22 +66,30 @@ class LongBlockRegressionTest {
         assertTrue("下午能放下整块时不应切到 20 分钟",(math!!.minutes)>=60)
     }
 
-    @Test fun existingBlocksCountTowardSubjectLimit() {
+    @Test fun existingBlocksCountTowardTheDailyBudget() {
         val s=sample(180)
         val existing=listOf(
             LearningTask("manual-1","math-008",day.toString(),"数学",15),
             LearningTask("manual-2","math-008",day.toString(),"数学",15))
         val p=Planner.generate(s.copy(tasks=existing),day,1)
-        assertFalse("已有两块数学时不能再生成第三块",p.tasks.any{it.nodeId=="math-009"})
+        // 新规则：当天目标按真实容量的 90% 算；已经排进去的块要占当天的额度。
+        assertTrue("当天实排分钟不能超过目标",p.tasks.sumOf{it.minutes}+existing.sumOf{it.minutes}<=Planner.suggestedMinutes(s,day))
+        // 已有块不能被重排成新的一份。
+        assertTrue(p.tasks.none{it.id=="manual-1"||it.id=="manual-2"})
+        // 其他学习线仍应得到安排。
         assertTrue("其他科目仍应得到安排",p.tasks.isNotEmpty())
     }
 
-    @Test fun smallBudgetLeavesDueReviewPendingWithReason() {
+    @Test fun unplaceableWorkOnlyGoesToTheInternalChannel() {
         val existing=LearningTask("manual","math-008",day.toString(),"数学",15)
-        val s=sample(25).copy(tasks=listOf(existing),reviews=listOf(ReviewSchedule("cs-097",day.toString())))
+        // 当天只剩 60 分钟：放不下完整的一组内容块。
+        val s=sample(25).copy(tasks=listOf(existing),reviews=listOf(ReviewSchedule("math-009",day.toString())),
+            availability=listOf(StudyAvailability("tiny",7,540,600)))
         val p=Planner.generate(s,day,1)
-        // 放不下的内容要有原因，但只进内部通道（unplaced），不进可展示的说明（notes）。
-        assertTrue("放不下的到期复习要说明原因",p.unplaced.any{it.contains("待安排")&&it.contains("预算")})
+        // 放不下的内容要有精确原因，但只进内部通道（unplaced / infeasible）。
+        val reasons=p.unplaced+p.infeasible
+        assertTrue("放不下的内容要说明原因",reasons.isNotEmpty())
+        assertTrue("原因要写清楚是容量不足还是块长约束",reasons.any{it.contains("容量不足")||it.contains("块长约束")||it.contains("内容已排完")})
         assertFalse("放不下的内容不能混进可展示的说明里（PLAN06）",p.notes.any{it.contains("待安排")})
     }
 
