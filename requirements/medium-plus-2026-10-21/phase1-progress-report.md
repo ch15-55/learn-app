@@ -37,11 +37,24 @@ task_background task_id="bg_8e09ef7b-..." active_child_tasks="4" child_task_limi
 - 该会话上下文用量已到 16 万 token 量级。
 
 即 `active_child_tasks=4` 是**并发池容量报告**，不是"已派发 4 个子任务"。
-**嵌套委派在本运行时不可靠，4 槽仍是有效并发上限。**
+**嵌套委派在本运行时不可用，4 槽仍是有效并发上限。**
 
-结论：回退到**已验证可行的 4 槽滚动波次**。委派模式（`make_phase1_prompt.py --delegate N`）
-与分片清单保留在工具里，但**不作为执行路径**；组 09 按降级保险由单个 worker 自己通读全组，
+> **补强证据（15:35 之后，两个 Agent 各自独立实测）**：子 Agent 的工具表里**根本没有 `task` 工具**，
+> 也没有 `tool_search`；只有 `task_query` / `task_output` / `task_stop`（后台任务**查询**件，不能派生 Agent）。
+> - 阶段一组 15 的 worker 连续三次尝试调用 `task`（`agent_name` 分别取 explore / worker / explore），
+>   返回原文**逐字相同**：`Unknown tool_name. Use tool_search only if it is available in this turn. …`
+> - 阶段二批次 08 的父 worker 同样拿不到 `task`，改用 `mcp_invoke` 调 `tool_search` 兜底，
+>   返回**同一句**报错。
+>
+> 即先前观察到的 `active_child_tasks=4` 只是**并发池容量报告**，既不是「已派发 4 个子任务」，
+> 也**不代表子 Agent 有派生能力**。孙 Agent 路线彻底排除，`4×N` 放大不成立。
+> 完整证据与口径见 `agent-concurrency-ruling.md`。
+
+结论：回退到**已验证可行的 4 槽滚动波次**。委派模式（`make_phase1_prompt.py --delegate N`
+与 `tools/make_delegate_prompt.py` + `tools/merge_parts.py`）保留在工具里，
+**不作为执行路径**；组 09、批次 08 等按降级保险由单个 worker 自己通读/改写全组，
 结果与普通组一致，不影响产出。
+
 
 | 项 | 用户要求 | 实际落地 | 差异说明 |
 |---|---|---|---|
