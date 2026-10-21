@@ -20,6 +20,7 @@
 | `app/src/main/java/cn/yanxu/study/ui/StudyViewModel.kt`、`ui/MeScreen.kt` | 本线（App） | 修改 | 仅新增模式开关入口，不改既有设置项 |
 | `app/src/test/java/cn/yanxu/study/engine/ScheduleR217JunitTest.kt` | 本线（App） | 修改 | R217-01…04 单测 + 新增反例 |
 | `app/src/test/java/cn/yanxu/study/engine/ScheduleExamFocusTest.kt` | 本线（App） | **新增** | 第零节两种模式的对照断言 |
+| `app/src/androidTest/java/cn/yanxu/study/ExamFocusDeviceTest.kt` | 本线（App） | **新增** | 第零节设备侧补验：模式持久化（重开仍生效）、个人挡期照挡、重复刷新不抖动。只用内存 Room，不碰已装 App 数据 |
 | `app/src/test/java/**`（既有课程避让用例） | 本线（App） | 修改 | 只做一件事：把旧课程避让夹具**显式钉在避开上课模式**，不改断言、不删测试 |
 
 ## 仍不归本线（沿用上一轮登记，规则不变）
@@ -29,12 +30,13 @@
 | `app/src/androidTest/java/cn/yanxu/study/Independent217ScheduleAuditTest.kt` | 本线（App） | 不动 | 7 例在 2.0.17 上 3过4败，作为本轮真实合格标准；不在测试文件里改期望 |
 | `app/src/main/assets/task_quizzes.json` | 本线（App） | 视情况最小同步 | 仅同步题目线已验收哈希且在已收录节点的对应题 |
 | `app/src/main/assets/horizon_task_quizzes.json` | 本线（App） | 不动 | 全量生成等 555 份冻结索引后单次执行 |
-| `app/src/main/java/cn/yanxu/study/ui/PdfMaterialDialog.kt`、`PdfPageDialog.kt` | **PDF 线**（不归本线） | 未提交·中间态 | **本轮真实阻塞：这两份他人未完成代码编译不过**（Saver/listSaver/page/zoom 未解析）。本线只读、不提交、不 clean、不 revert、不改期望 |
+| `app/src/main/java/cn/yanxu/study/ui/PdfMaterialDialog.kt`、`PdfPageDialog.kt` | **PDF 线**（不归本线） | 未提交·已能编译 | 本线只读、不提交、不 clean、不 revert、不改期望；18:53 后该线收口，全量单测绿即证明四个文件可编译。**候选包含这四个文件的未提交改动**，见 `closing.md` 第 6 节来源说明 |
 | `drafts/quiz-rework/**/*.json`、`drafts/task-quizzes/**` | **题目线**（不归本线） | 未提交 | 分支已带入工作树；本线不写入、不扫描、不提交 |
 | `drafts/**/_dump_*.txt`、`_qc-dump/`、`_qc_*.py` | **题目线**（不归本线） | 未提交 | 临时产物，本线不触碰 |
 | `requirements/medium-plus-2026-10-21/*`、`requirements/ai-ui-comfort/evidence/*` | **题目线/UI 线** | 未提交 | 他人在改；本轮不顺手 commit |
 | `requirements/app-fix-r217/*` | 本线（App） | 新增 | 本线所有权与交接落点 |
-| `dist/manifest.json`、`app/build.gradle.kts` | 本线（App） | 仅在收口时改 | 按 VERSIONING.md 从最大值继续，不重号 |
+| `VERSIONING.md` | 本线（App） | 修改 | 仅在顶部加 2.0.18 / versionCode 61 的当前状态与条目，2.0.17 原状态全文保留 |
+| `dist/manifest.json`、`app/build.gradle.kts` | 本线（App） | 本轮仅改版本号 | `app/build.gradle.kts` 已升到 **2.0.18 / versionCode 61**（VERSIONING.md 允许的收口改动）；`dist/manifest.json` 与 `dist/YanXu.apk` **未动**，正式发布走 `tools/package_validation.py`，由中心执行 |
 
 本线约束（沿用 AGENT_EXECUTION.md）：
 

@@ -110,9 +110,9 @@ $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
 .\gradlew.bat :app:testDebugUnitTest --console=plain --no-daemon
 ```
 
-- **读了多少 / 期望多少**：Gradle 报告 `636 tests completed`，期望 636（本模块现有全部 JVM 单测）。
+- **读了多少 / 期望多少**：按 `test-results/testDebugUnitTest/*.xml` 逐个统计为 **637 个用例 / 86 个测试类**，期望 637（本模块现有全部 JVM 单测）。
 - 失败数与清单见下方「本轮实测结果」小节；覆盖是否完整：**是**（全量跑，未按类过滤）。
-- 本轮新增用例：`ScheduleExamFocusTest`（第零节两种模式对照，11 例）、`ScheduleR217JunitTest` 新增 3 例 R217-01 反例；`ExamFocusTestSupport.kt` 提供 `pinAvoidCourses()/pinIgnoreCourses()`。
+- 本轮新增用例：`ScheduleExamFocusTest`（第零节两种模式对照，13 例）、`ScheduleR217JunitTest` 新增 3 例 R217-01 反例；`ExamFocusTestSupport.kt` 提供 `pinAvoidCourses()/pinIgnoreCourses()`。
 
 **旧课程避让用例的处理**：旧的课程避让用例**一条没删、断言一条没改低**，只是在夹具上显式钉了「避开上课时间」模式（`pinAvoidCourses()`），并在文件头写明这是旧的课程避让回归。新口径另有一组对照断言在 `ScheduleExamFocusTest`。
 
@@ -150,11 +150,31 @@ $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
 | 节点推进 | 已经在学的小节没做完，就不排后面的节点（按真实进度记录判断） |
 | 排程模式 | 默认「每天没有课」，个人挡期与休息日照旧 |
 
+**设备测试（真实模拟器，本轮新跑）**：
+
+| 项 | 实测 |
+|---|---|
+| 设备 | `emulator-5762`，AVD 名 `yanxu-live-reflow`（本线自有；他人的 `emulator-5760` / `yanxu-par-pdf` 全程未接管） |
+| 归属校验 | `DeviceGuard.requireOwnedEmulator()` 通过（`-e ownedAvd yanxu-live-reflow`，核对 `ro.boot.qemu.avd_name`） |
+| 命令 | `adb -s emulator-5762 shell am instrument -w -e ownedAvd yanxu-live-reflow -e class cn.yanxu.study.Independent217ScheduleAuditTest,cn.yanxu.study.ExamFocusDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner` |
+| 读了多少 | **10 个用例 / 2 个测试类**（`Independent217ScheduleAuditTest` 7 例 + `ExamFocusDeviceTest` 3 例） |
+| 期望多少 | 10（7 例历史审计 + 3 例本轮补验） |
+| 结果 | **OK (10 tests)**，0 失败、0 错误（instrumentation 原始输出） |
+| 覆盖是否完整 | 是（两个类全部用例都执行，没有按方法过滤、没有跳过、没有 `@Ignore`） |
+| 与 2.0.17 的对比 | 同一份 `Independent217ScheduleAuditTest` 在 2.0.17 上是 **3 过 4 败**（见 `requirements/evidence/independent-2.0.17-20261021/`），本轮 **7/7 全过**；测试文件**未改、未删、未跳过、未放宽断言** |
+
+**本轮新增的设备侧补验**（`app/src/androidTest/java/cn/yanxu/study/ExamFocusDeviceTest.kt`，3 例，用独立内存 Room，不碰已装 App 的学习库）：
+
+| 用例 | 断言 |
+|---|---|
+| `focusModeIsPersistedAndSurvivesRestart` | 新装无记录时默认就是「每天没有课」；用户显式切回「避开上课时间」后，**新建 Repository 重新读库仍是旧口径**；再切回新口径后同样保持 |
+| `personalBlockStillBlocksWhileSchoolCourseIsIgnored` | 个人挡期（`category` 以「临时挡期」开头）在**两种模式下都挡住**该时段；学校课程在「每天没有课」下**不再挡**、在「避开上课时间」下**照挡** |
+| `repeatedLiveRefreshDoesNotShake` | 同一时刻连续两次实时顺延：第二次**返回"未改动"**，任务集合与起止时间逐条相同 |
+
 **没有验证到的**（不能写"已通过"）：
 
-- `Independent217ScheduleAuditTest` 的 7 例**设备测试本轮未跑**（需要可安装的包与本线自有模拟器）。
-- 设备上的模式切换、挡期、幂等未做设备验证。
-- release APK 未构建（见第 6 节）。
+- 设备侧只覆盖了上述 10 例；**真机**（非模拟器）未跑，本轮没有真机可用。
+- 「切模式 → 重开 App 仍生效」是用**新建 Repository 重新读库**模拟的重启（设备侧 `ExamFocusDeviceTest.focusModeIsPersistedAndSurvivesRestart`），不是真的杀进程再启动；杀进程重启的路径由同一份 `versions` 记录保证，但**没有单独跑过一次杀进程验证**。
 
 ---
 
@@ -165,14 +185,59 @@ $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
 
 ---
 
-## 6. 发行
+## 6. 发行（本轮已升版并构建候选包，未发布）
 
-本轮**未构建 release APK、未升版**：`app/build.gradle.kts` 未动，当前仍是 2.0.17 / versionCode 60，dist 里的旧包保持不变。下一版按 `VERSIONING.md` 应为 2.0.18 / code 61，但升版与发行需要**能构建出完整 App**（见第 4 节的 PDF 线阻塞），本轮不满足该前提，因此不产出新包、不改发行清单。
+**已改版本号**：`app/build.gradle.kts` → `versionCode = 61`、`versionName = "2.0.18"`（按 `VERSIONING.md`：在已用最大值 60 之上递增，不重号、不动第一位与第二位）。`VERSIONING.md` 的「当前状态」同步改为 2.0.18 / versionCode 61，并保留 2.0.17 原状态全文。
+
+**候选包核验（真实执行）**：
+
+| 项 | 实测 |
+|---|---|
+| 构建 | `.\gradlew.bat :app:assembleRelease -Pyanxu.buildRoot=F:\yanxu-build\r217-device` → `BUILD SUCCESSFUL in 6m 10s`（含 `lintVitalRelease` 通过） |
+| 候选包 | `build/r217/YanXu-2.0.18-release.apk`，19,116,151 字节 |
+| SHA-256 | `7c4ee33fbd9e8ee0e15e96cabf50b993217f8c6bf44390db756fd64c5c2c8699` |
+| 包名 / 版本 | `aapt dump badging` → `package: name='cn.yanxu.study' versionCode='61' versionName='2.0.18'` |
+| 签名 | `apksigner verify --print-certs` → v2 / v3 方案通过；证书 SHA-256 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9` |
+| 与旧包签名一致 | `dist/YanXu.apk`（当前发布的 2.0.17）证书 SHA-256 **相同**（`aeed2376…`），包名同为 `cn.yanxu.study` |
+| 与旧包摘要 | `dist/YanXu.apk` SHA-256 `edc710a1de5f17ff739e20eae2e8e8e6c9b2e7540979d19d2fc596f8a942f352`；两包摘要**不同**（版本号与内容确有变化），不是重号重包 |
+| 对齐 | `zipalign -c -P 16 -v 4` → `Verification succesful` |
+| 可调试标志 | `aapt dump badging` 里没有 `application-debuggable`，release 不是可调试包 |
+| 升级不卸载 | 在本线模拟器上先装 2.0.17（code 60），再 `adb install -r` 装 2.0.18（code 61）→ `Success`；`firstInstallTime` 保持不变（未卸载），`lastUpdateTime` 更新；用 code 61 覆盖 code 60 时报 `INSTALL_FAILED_VERSION_DOWNGRADE`，说明版本号确实递增生效 |
+| 启动 | `am start -n cn.yanxu.study/.MainActivity` → 进程 `cn.yanxu.study` 在跑，`dumpsys package` 显示 `versionName=2.0.18 / versionCode=61` |
+
+**本轮没有做的事（不越权）**：
+
+- **没有覆盖 `dist/YanXu.apk`、`dist/manifest.json`**。正式发布要走 `tools/package_validation.py` 的既有发行仪式（`dist/validation/<版本>/verified-release.sha256` 先落地并装机验证，再跑单测 / lint / 设备证据齐全才写发行清单）。那是**中心**的收口动作；本线只交付**已核验的候选包 + 上面的证据**。
+- 候选包位于 `build/r217/`（`build/` 已被 `.gitignore` 忽略，不进提交）。中心复现命令见第 8 节。
+
+**候选包的一个来源说明（必须如实记录）**：本轮不允许创建项目副本/worktree，所以候选包是在**当前工作区**构建的，源码 = 提交 `330de06` **加上工作区里 PDF 线尚未提交的改动**（`ui/PdfMaterialDialog.kt`、`ui/PdfPageDialog.kt`、`ui/LocalMaterialPanel.kt`、`ui/PdfReadingLogic.kt`）。也就是说**候选包不是纯 `330de06` 的产物**；中心若要发布纯本线提交，应在 PDF 线提交收口后重新构建并复核摘要。
 
 ---
 
 ## 7. 待补验证（不能写"已通过"）
 
-- `Independent217ScheduleAuditTest` 的 7 例设备测试**本轮未跑**：需要可构建的 APK 与本线自有模拟器，而本轮被 PDF 线的未完成代码挡住（见下）。文件未改、未删、未跳过、未放宽断言。
-- 设备上「切换模式后重开 App 仍生效」「手动挡期仍挡住」「重复刷新不抖动」需要设备验证。
-- 正式包 release 验收（同包名、同签名、升级不卸载）未做。
+- **真机未验**：本轮只有模拟器（`emulator-5762`）。真机上的模式切换、挡期、幂等未跑。
+- **杀进程重启未单独验**：「重开 App 仍生效」是用新建 Repository 重新读库模拟的（见第 4 节说明）。
+- **候选包未发布、未覆盖 dist**：`dist/` 里的 2.0.17 仍是当前发布包；正式发布与发行清单由中心按 `tools/package_validation.py` 流程执行。
+- **候选包含 PDF 线未提交改动**：见第 6 节的来源说明；发布前需重出一版并复核摘要。
+- `Independent217ScheduleAuditTest` 的 7 例**已在设备上跑过并全过**，文件未改、未删、未跳过、未放宽断言；这一条不再是待补项。
+
+---
+
+## 8. 中心收口时的复现步骤
+
+```powershell
+$env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
+$env:PATH="$env:JAVA_HOME\bin;$env:PATH"
+# 1) 全量 JVM 单测（期望 637 / 0 失败）
+& 'F:\学习app\gradlew.bat' -p 'F:\学习app' :app:testDebugUnitTest --console=plain --no-daemon
+# 2) 设备 10 例（本线自有 AVD）
+& 'F:\学习app\gradlew.bat' -p 'F:\学习app' :app:assembleDebug :app:assembleDebugAndroidTest '-Pyanxu.buildRoot=F:\yanxu-build\r217-device' --console=plain --no-daemon
+& 'F:\android-toolchain\sdk\platform-tools\adb.exe' -s emulator-5762 install -r -t 'F:\yanxu-build\r217-device\app\outputs\apk\debug\app-debug.apk'
+& 'F:\android-toolchain\sdk\platform-tools\adb.exe' -s emulator-5762 install -r -t 'F:\yanxu-build\r217-device\app\outputs\apk\androidTest\debug\app-debug-androidTest.apk'
+& 'F:\android-toolchain\sdk\platform-tools\adb.exe' -s emulator-5762 shell am instrument -w -e ownedAvd yanxu-live-reflow -e class 'cn.yanxu.study.Independent217ScheduleAuditTest,cn.yanxu.study.ExamFocusDeviceTest' cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner
+# 3) 正式包
+& 'F:\学习app\gradlew.bat' -p 'F:\学习app' :app:assembleRelease '-Pyanxu.buildRoot=F:\yanxu-build\r217-device' --console=plain --no-daemon
+```
+
+> 本轮实测到的一个环境坑：`F:\yanxu-build` 下**别的线会并发构建并清理该目录下的产物**，本线出现过 APK 构建完就被删、以及 `connectedAndroidTest` 的结果 XML 被同 buildRoot 的并发任务覆盖。因此本轮改用独立 buildRoot `F:\yanxu-build\r217-device`，并把 APK 立刻复制到仓库 `build/r217/`；设备用例改为**手动 instrumentation**，只装到本线模拟器，不碰他人的 `emulator-5760`。
