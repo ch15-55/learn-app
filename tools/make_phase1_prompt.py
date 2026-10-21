@@ -76,6 +76,17 @@ SHARD_PROMPT = """你是「全量审改至考研中等及以上」项目的**阶
 **每份源稿的每一道题都要有记录，一条都不能少**；`optionTruth` 必须四项齐全。
 **增量写盘**：每审完一份源稿就写回，不要攒到最后。
 
+### 额外必查项（机器候选：答案键 ↔ 解析【正确】段）
+
+工具 `tools/check_answer_key_alignment.py` 扫出下列**候选**（**不是缺陷结论**，是「值得一读」的位置）：
+
+{ak_candidates}
+
+逐条读题判定并写进台账：
+- 若【正确】段确实在陈述一个**非答案选项**的内容 → 判「答案键与解析自相矛盾」，状态 `待重写`；
+- 若只是顺带写出中间量、或用否定式提及（如「不是 X，而是 Y」） → 判正常，
+  在该题记录里如实写「机器候选已核，正常」，**不要**当缺陷上报。
+
 ### 硬性禁止
 
 - 本阶段**只读不改题目**：不得修改任何题目源稿、不得改 App 源码、不得改 `app/src/main/assets`。
@@ -115,6 +126,24 @@ def write_shard_files(group: str, shards: list[dict]) -> None:
             )
         path = SHARD_DIR / f"{group}.part-{shard['index']}.txt"
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+AK_FILE = BASE / "answer-key-candidates.json"
+
+
+def ak_candidates_for(group: str) -> str:
+    """取本组涉及的「答案键 ↔ 解析【正确】段」机器候选清单文本。"""
+    if not AK_FILE.exists():
+        return "（候选清单尚未生成）"
+    try:
+        data = json.loads(AK_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return "（候选清单读取失败）"
+    rows = (data.get("byGroup") or {}).get(group) or []
+    if not rows:
+        return "（本组无候选）"
+    lines = [f"- `{row['questionId']}`（{row['sourceFile']}）：{row['flags'][0]}" for row in rows]
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -158,7 +187,8 @@ def main() -> None:
         print(SHARD_PROMPT.format(
             group=group, index=1, part_label="（全组，不分片）", agent_name="全组",
             shard_file=f"F:\\学习app\\requirements\\medium-plus-2026-10-21\\batches\\{group}.json",
-            part_file=f"{group}.json"))
+            part_file=f"{group}.json",
+            ak_candidates=ak_candidates_for(group)))
         return
 
     shard_table = "\n".join(
@@ -175,7 +205,8 @@ def main() -> None:
                 .replace("{part_label}", " 的第 <分片序号> 分片")
                 .replace("{agent_name}", "part-<分片序号>")
                 .replace("{shard_file}", "<分片清单绝对路径>")
-                .replace("{part_file}", "<分片台账绝对路径>"))
+                .replace("{part_file}", "<分片台账绝对路径>")
+                .replace("{ak_candidates}", ak_candidates_for(group)))
     print(f"""你是「全量审改至考研中等及以上」项目的**阶段一通读审稿人**，负责 **{group}** 组
 （{len(units)} 份源稿 / {total_q} 道题）。
 

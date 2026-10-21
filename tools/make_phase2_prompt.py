@@ -18,6 +18,21 @@ BASE = ROOT / "requirements" / "medium-plus-2026-10-21"
 sys.stdout.reconfigure(encoding="utf-8")
 
 
+def ak_candidates_for(group: str) -> str:
+    """取本组涉及的「答案键 ↔ 解析【正确】段」机器候选清单文本。"""
+    f = BASE / "answer-key-candidates.json"
+    if not f.exists():
+        return "（候选清单尚未生成）"
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        return "（候选清单读取失败）"
+    rows = (data.get("byGroup") or {}).get(group) or []
+    if not rows:
+        return "（本组无候选）"
+    return "\n".join(f"- `{r['questionId']}`（{r['sourceFile']}）：{r['flags'][0]}" for r in rows)
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         print("用法: python tools/make_phase2_prompt.py phase2-rewrite-NN")
@@ -27,6 +42,7 @@ def main() -> None:
     units = manifest.get("units", [])
     questions = sum(int(u.get("questions") or 0) for u in units)
     ledgers = sorted({u.get("phase1LedgerFile", "") for u in units if u.get("phase1LedgerFile")})
+    ak_candidates = ak_candidates_for(group)
 
     print(f"""你是「全量审改至考研中等及以上」项目的**阶段二改稿人**，负责 **{group}** 组。
 
@@ -91,6 +107,17 @@ def main() -> None:
    而该路径实际只得到 **10 s**，推不出 84 s——错因写得再像真的，只要算式走不通就是缺陷。
    自查方式：对每个数值型错项，**把它当计算题做一遍**，看能不能得到选项上的那个数；
    得不到就必须改错因（改成真正能得出该值的错误路径），或改选项值使二者一致。
+
+### 额外必查项（机器候选：答案键 ↔ 解析【正确】段）
+
+工具 `tools/check_answer_key_alignment.py` 扫出下列**候选**（**不是缺陷结论**，是「值得一读」的位置）：
+
+{ak_candidates}
+
+逐条读题判定：
+- 若【正确】段确实在陈述一个**非答案选项**的内容 → 这是「答案键与解析自相矛盾」的硬缺陷，
+  必须修正答案键并按内容重写【正确】/【错项】两段；
+- 若只是顺带写出中间量、或用否定式提及（如「不是 X，而是 Y」） → 判正常，**不要**改题。
 3. **「保留」也要过内容闸门**：阶段一判「学术通过」的题里同样可能有长度泄答
    （批次 03 实测 `math-053-a2` 长度比 2.00）。这类题做**选项措辞配平**即可，
    答案与解析推理不变，台账标「微修」并写明理由。
