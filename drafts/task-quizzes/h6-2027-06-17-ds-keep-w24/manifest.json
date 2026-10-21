@@ -4,8 +4,8 @@
   "taskId": "h6:ds#keep#2027-W24",
   "assessmentId": "assess-h6-2027-06-17-ds-keep-w24-v1",
   "nodeId": "cs-081",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）。本周只回看数据结构学习线已学范围里的「算法与复杂度」，题稿按「数值与过程追踪」角度出题：给定规模逐层数频度、按递推逐项求值、按倍数步长数次数、递归深度对应栈空间，不引入新知识点。",
+  "revision": 2,
+  "revisionNote": "阶段二改写（提至中等及以上）：q1 由「两重循环求等差和」改为带条件判断的双层循环计数（须逐行枚举合法对，12/9/21/36 四个错源各可算）；q2 由 T(n)=T(n−1)+n 改为 T(n)=2T(n−1)+1（30/16/62 三个错源可算）；q3 由「数循环体执行次数」改为「求 s 的最终值」（须逐轮列出 i 的取值并累加，120/40/243 三个错源可算）；q4 由 f(n)=f(n/2)+1 的折半计数改为递归深度对应的栈空间字节数（深度×每帧字节）；q5 由「三真一假」改为 2 真 2 假的互斥判断集合。范围指纹、assessmentId、taskId、题目 id 均未改。",
   "scope": {
     "fingerprint": "69703f32e1b8",
     "scopeVersion": "v1",
@@ -36,13 +36,13 @@
     {
       "id": "h6-2027-06-17-ds-keep-w24-q1",
       "type": "单选",
-      "mode": "计算",
+      "mode": "执行",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：设备快照（startDate=2026-10-18）中 mastery、attempts、sessions、错题全为空，cs-081 的前序任务均未确认完成；本稿为预写稿，不能把计划中的复习当作已学，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-06-17-ds-keep-w24-q2",
@@ -53,7 +53,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-17-ds-keep-w24-q3",
@@ -63,41 +63,41 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-17-ds-keep-w24-q4",
       "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G2"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2027-06-17-ds-keep-w24-q5",
-      "type": "多选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2027-06-17-ds-keep-w24-q5",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": ["G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据：同上，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮巩固范围（回看已学范围、复看薄弱点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题用 Python 复算（整数运算，无浮点比较）：q1 对 n=6 求 Σ(7−i)=6+5+4+3+2+1=21，并核对 15=Σ 从 5 起、36=6²、42=6×7 三个错源；q2 迭代 T(1)=1、T(2)=3、T(3)=6、T(4)=10、T(5)=15，核对 10=T(4)、14=T(5)−1、20=5×4；q3 用 while 循环模拟 i=1、3、9、27、81、243，确认循环体执行 5 次；q4 迭代 f(1)=1…f(32)=6，并核对 32 折半到 1 共 6 项；q5 按「时间与空间独立计量」逐条判定。",
-    "result": "5 题答案与解析复核一致：q1=1、q2=2、q3=0、q4=2、q5=[0,1,2]；四选项互异，单选 4 题、多选 1 题与答案数一致；复算值 21、15、5、6 与解析一致",
+    "method": "逐题用 Python 精确整数运算复算（脚本 build/p2r19p1/verify.py，输出 build/p2r19p1/verify_out.txt，无浮点比较）：q1 逐对枚举 1≤i≤j≤6 且 i+j>6，得 12；三个错源分别复算为：只数 i<j 得 12−3=9、忽略条件得 Σ(7−i)=21、两界相乘 6×6=36。q2 迭代得 T(2)=3、T(3)=7、T(4)=15、T(5)=31；错源复算为末步漏加 1 得 30、丢掉 +1 得 16、多推一层得 62。q3 模拟 i=1、3、9、27、81（81≤100 仍执行，下一轮 243>100 退出），累加 s=1+3+9+27+81=121；错源复算为漏首次累加 3+9+27+81=120、漏末次累加 1+3+9+27=40、把退出时的 i=243 当作 s。q4 复算深度 ⌊log₂1024⌋=10、每帧 4+4+8=16 字节、合计 160 字节；错源为用 n 当栈空间（1024）、只算层数（10）、只算一帧（16）。q5 按「阶主导频度」与「时间空间独立计量」逐条判定，并核对 3n²+2n 与 n²+5n 的最高次项之比为 3。",
+    "result": "5 题答案与解析复核一致：q1=0(12)、q2=0(31)、q3=0(121)、q4=0(160 字节)、q5=[0,1]；四选项互异，单选 4 题、多选 1 题（2 项）与答案数一致；正确项/错项平均长度比依次为 1.20、1.00、1.12、1.06、1.27，均 ≤1.6；与同节点同周其它卷（ds-keep-w23、ds-keep-w26）实读比对，素材与考点不重复：w23 考复杂度表述与平均复杂度、w26 考查找与比较次数，本卷考频度统计、递推求值、步长累加、递归栈空间",
     "unverifiedFacts": [
       "王道数据结构中语句频度与递归分析小节的页码未核实，manifest 留空",
       "本周实际错题尚未产生，本稿按常见追踪错误自编"

@@ -5,35 +5,35 @@
   "questions": [
     {
       "id": "english-133-q1",
-      "prompt": "（自编材料，非真题原文）\n句子：The report, which was revised twice, is ready.\n该句的主干是？",
+      "prompt": "（自编材料，非真题原文）\n句子：The proposal that the committee submitted yesterday was approved without discussion.\n删除修饰成分后，剩下的主干是：",
       "options": [
-        "The report is ready",
-        "which was revised twice",
-        "The report was revised",
-        "The report, which was revised"
+        "The proposal was approved without discussion",
+        "The committee submitted the proposal yesterday",
+        "The proposal that the committee submitted was approved",
+        "The proposal was submitted and approved"
       ],
       "answers": [
         0
       ],
-      "explanation": "【正确】去掉两个逗号之间的 which was revised twice，剩下 The report is ready，主谓表齐全，这就是主干。which 从句是非限制性定语从句，修饰 The report。\n【错项】「which was revised twice」是从句，属于修饰成分；「The report was revised」把从句的谓语当成了主句谓语，主句谓语是 is；「The report, which was revised」只截取了主语和从句开头，缺少主句谓语和表语。\n【考点】插入的定语从句整体删除后，剩余部分才是主干。\n【复习定位】长难句拆解·对含逗号从句的句子，先用括号括起从句再读剩余部分。",
-      "difficulty": 1,
+      "explanation": "【正确】主干是 The proposal was approved without discussion：主语 The proposal，谓语 was approved，表语 without discussion。that the committee submitted yesterday 是限制性定语从句，修饰先行词 The proposal，把整个从句连同其引导词一起去掉，句子依然成立。\n【错项】「The committee submitted the proposal yesterday」错在把定语从句里的谓语 submitted 当成了主句谓语，主句的谓语其实是 was approved；从句里的 the committee 也不是主句主语，the proposal 才是。「The proposal that the committee submitted was approved」错在只删掉了从句的状语 yesterday，仍然留着引导词 that 和从句主干，定语从句并没有被整个删除，读起来仍像定语从句而非主干。「The proposal was submitted and approved」错在凭空造出并列谓语：原句只有一个主句谓语 was approved，submitted 属于定语从句内部，两处谓语不是并列关系。\n【考点】拆长句主干的判定动作：先圈出定语从句/介词短语等修饰成分，整块删除后再看剩下部分是否主谓齐全；本句的干扰正在于从句里的谓语与主句谓语长得不像，须按「谁修饰谁」分辨归属。\n【复习定位】长难句拆解·对含 that 从句的句子，用括号把整个从句括起来再读剩余部分，并在括号内标出它修饰的先行词。",
+      "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true
     },
     {
       "id": "english-133-q2",
-      "prompt": "（自编材料，非真题原文）\n句子：The theory, to put it simply, has never been tested.\n句中的插入语是？",
+      "prompt": "（自编材料，非真题原文）\n句子：The data, which the lab collected last spring, show a clear trend, although the sample was small.\n句中两处逗号分别引入了什么结构？",
       "options": [
-        "The theory itself",
-        "to put it simply",
-        "has never been tested",
-        "never been tested"
+        "第一处是非限制性定语从句，第二处是插入语",
+        "第一处是非限制性定语从句，第二处是让步状语从句",
+        "第一处是插入语，第二处是让步状语从句",
+        "两处都是插入语，删掉它们句子意思不变"
       ],
       "answers": [
         1
       ],
-      "explanation": "【正确】to put it simply 用两个逗号与句子其他部分隔开，不充当主谓宾，只表示说话方式，是插入语。去掉后 The theory has never been tested 依然完整。\n【错项】「The theory itself」是主语，去掉后句子缺主语；「has never been tested」是谓语部分，去掉后句子不成立；「never been tested」是谓语的一部分，属于句子核心，不是插入成分。\n【考点】插入语的判定：用逗号、破折号或括号隔开，删除后句子结构与语义仍完整。\n【复习定位】长难句拆解·把每个插入语用括号括起，先读括号外的内容。",
-      "difficulty": 1,
+      "explanation": "【正确】第一处是非限制性定语从句，第二处是让步状语从句。第一处 which the lab collected last spring 用逗号与前面的名词 The data 隔开，是补充说明 The data 的非限制性定语从句，可以整个删去而句子仍然成立；第二处 although the sample was small 由让步连词 although 引导，是让步状语从句，全句是「虽然样本很小，数据仍显示出明显趋势」的让步关系。\n【错项】「第一处是非限制性定语从句，第二处是插入语」错在后半：although 引导的成分有明确的连词与从句结构，表达的是让步关系，不是说话人插入的旁白成分，删掉它整句的逻辑关系就变了。「第一处是插入语，第二处是让步状语从句」错在前半：which the lab collected last spring 有明确的先行词 The data 依附，是定语从句；插入语没有先行词，删去后句子的结构与意义都保持不变。「两处都是插入语，删掉它们句子意思不变」错在第一处删掉之后 The data 就失去了「由实验室在去年春天采集」这一说明，句意已经改变，而且 which 从句依附先行词，恰恰不具备插入语「无先行词、可随意删去」的特征。\n【考点】本句要同时用到两条判据：逗号隔开不等于插入语——有先行词可依附的是定语从句；插入语必须无先行词、删去后结构与语义都完整。\n【复习定位】长难句拆解·对同时含非限制性定语从句与让步状语从句的句子，先找先行词确定谁修饰谁，再看连词判断从句类型，最后逐个试删。",
+      "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true
     },

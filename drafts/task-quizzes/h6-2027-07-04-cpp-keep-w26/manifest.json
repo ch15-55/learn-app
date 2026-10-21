@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W26",
   "assessmentId": "assess-h6-2027-07-04-cpp-keep-w26-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 23 份，再入角度档位第 3 档「典型错误辨析」但素材全新：辨析警告与错误、保存与编译、求值与照抄、链式读入与两条读入的等价性，与第 2、8、13、18 份稿的具体辨析对不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：阶段一判五题全部「待重写」（定义原句识别、难度低于中等、跨卷换皮重复、多选三真一假型、答案由措辞直接暴露），已逐题原位重写，考点仍限「编译运行与输入输出」节点：①未初始化变量只触发 warning 而运行结果不可确定（辨析警告与错误的后果）；②编译失败不会改动磁盘上已有的可执行文件（保存与编译的产物差别）；③输出形态由表达式类型决定（求值与照抄的边界）；④while (std::cin >> x) 遇非法字符即终止（链式读入与失败状态）；⑤保存/编译/运行三环节的产物，多选改为 2 真 2 假的互斥判断集合，两条真项为「重新编译成功才见新结果」与「main 省略 return 时退出码为 0」，两条假项为「改后缀能还原源码」与「删注释输出必然变化」。五题的代码与结论均由本机 g++ 8.1.0 实测取证。题目 id、taskId、assessmentId、nodeId、scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "a5416f945512",
     "scopeVersion": "v1",
@@ -55,8 +55,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-04-cpp-keep-w26-q2",
@@ -68,8 +68,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-04-cpp-keep-w26-q3",
@@ -81,8 +81,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-04-cpp-keep-w26-q4",
@@ -94,8 +94,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-04-cpp-keep-w26-q5",
@@ -109,22 +109,23 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [1]；g++ 实测 warning 且 exe 正常生成；答案 [1]；与节点「编译=翻译」的流程一致；答案 [2]（73+4）；g++ 实测输出 73+4；答案 [3]；g++ 实测两种写法输入 5 6 均得 a=5、b=6；答案 [0,1,2]；错误项与「改名不改内容」矛盾。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "本机 g++ 8.1.0（MinGW-W64）实测，命令与输出如下：①g++ -std=c++17 -Wall -Wextra t1.cpp -o t1.exe → 编译输出 warning: 'a' is used uninitialized [-Wuninitialized]，命令返回 0，t1.exe 生成；运行 t1.exe 打印 1、返回 0（该次输出 1 属偶然，标准不保证）。②先用正确的 t2_good.cpp 编出 t2.exe（运行输出 7），再把分号删掉执行 g++ -std=c++17 -Wall -Wextra t2_bad.cpp -o t2.exe → 报 error: expected ',' or ';' before 'std'，命令返回 1；随后 Test-Path t2.exe 为 True，运行 t2.exe 仍输出 7。③g++ -std=c++17 -Wall -Wextra t3.cpp -o t3.exe，运行输出 B B 66。④g++ -std=c++17 -Wall -Wextra t4.cpp -o t4.exe，以文件重定向喂入 \"1 2 x 4\" 输出 s=3（带打印版可见先读到 1、再读到 2、随后 fail=1 终止），喂入 \"4 5 6\" 输出 s=15。⑤g++ -std=c++17 -Wall -Wextra t5.cpp -o t5.exe，t5.cpp 的 main 末尾没有写 return，运行时打印 hi 后退出码为 0。以上临时样例与可执行文件只放在 build/p2r19p2\\cpp 下，交付前清理。",
+    "result": "5 题答案与解析复核一致：单选 4 题（答案下标 0、0、0、0）、多选 1 题（答案下标 0 与 1）；四选项互异；多选题为 2 真 2 假的互斥判断集合，不存在「三条都对加一条荒谬」；所有程序均标（C++17），实测只涉及 C++17 基础特性，未引入未定义行为作为确定输出。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
-      "同节点其余日期题稿的具体题目内容以各稿文件为准"
+      "同节点其余日期题稿的具体题目内容以各稿文件为准",
+      "本机 g++ 为 8.1.0，题面结论以该版本实测为准；其他编译器版本的提示措辞可能略有差异"
     ]
   },
   "prewritten": true,

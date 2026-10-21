@@ -4,8 +4,8 @@
   "taskId": "h6:cs-098#1",
   "assessmentId": "assess-h6-2026-11-09-cs-098-s1-v1",
   "nodeId": "cs-098",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「补码」的本小节讲解与例题，题稿只测补码范围、真值求补码、补码加法、补码求真值与补码性质，不测进制转换（前序小步）与浮点表示。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：阶段一台账 phase1-read-19 的 part-1 分片不在磁盘上，本单元无阶段一结论可依，按独立复算判定原 5 题分别为定义原句识别、公式直接代入与「三真一假」型多选，均未达中等以上，故五题全部原位实质重写。范围仍限「补码」小节：①同号正数相加得反号位型的溢出判断；②补码减法转加法（取反加 1）两步运算；③同一补码位型按补码与无符号两种解释规则得不同值；④9 位补码下同一加法不再溢出（位宽参数讨论）；⑤补码三条性质改成 2 真 2 假的互斥判断集合。题目 id、taskId、assessmentId、nodeId、scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "d8680ca5df1a",
     "scopeVersion": "v1",
@@ -27,81 +27,107 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "记住 n 位补码的表示范围，理解负数端多一个编码" },
-    { "id": "G2", "text": "会由负真值求 8 位补码（全位取反加 1），并换算成十六进制" },
-    { "id": "G3", "text": "会做 8 位补码加法，正确处理符号位与丢弃的最高位进位" },
-    { "id": "G4", "text": "会由补码位型还原真值（判符号、取反加 1）" },
-    { "id": "G5", "text": "理解补码零唯一、符号位参与运算、范围不对称三条性质" }
+    {
+      "id": "G1",
+      "text": "记住 n 位补码的表示范围，理解负数端多一个编码"
+    },
+    {
+      "id": "G2",
+      "text": "会由负真值求 8 位补码（全位取反加 1），并换算成十六进制"
+    },
+    {
+      "id": "G3",
+      "text": "会做 8 位补码加法，正确处理符号位与丢弃的最高位进位"
+    },
+    {
+      "id": "G4",
+      "text": "会由补码位型还原真值（判符号、取反加 1）"
+    },
+    {
+      "id": "G5",
+      "text": "理解补码零唯一、符号位参与运算、范围不对称三条性质"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-09-cs-098-s1-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-09-cs-098-s1-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-09-cs-098-s1-q3",
       "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G3"],
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-09-cs-098-s1-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-09-cs-098-s1-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5", "G1"],
+      "currentGoals": [
+        "G5",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.0,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第2章 数据的表示和运算 → 「补码」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核并用 Python 复算：q1 按 −2⁷～2⁷−1 得 −128～127，并核对 1000 0000 的边界含义；q2 用 (-45)&0xFF 得 11010011 即 D3H，同时核对干扰项 D2H（漏加 1）、2DH（+45 原码）、B3H（只取反低 7 位）；q3 用补码位型相加 0x34+0xDE=0x112，低 8 位 0x12=18，真值 52−34=18；q4 用 0x96−256=−106 核对；q5 逐条对照补码三条性质。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项位置覆盖 0、1、2 三个下标；五题全部落在当日「补码」小节范围内",
+    "method": "用 Python 逐题复算：q1 把 0111 1111+0000 0001 的竖式按位相加得 1 0000 0000，丢弃第 9 位得 1000 0000，并按补码规则取反加 1 核对其真值为 −128；q1 三个错项分别复算真值之和 128 与上限 +127、1000 0000 的两种解释、丢弃进位后的位型；q2 复算 [−y]补 = 取反(1101 1110) = 0010 0001 加 1 = 0010 0010，0011 0100 + 0010 0010 = 0101 0110，并用真值 52 −(−34) = 86 核对；q2 三个错项分别复算得 18（0001 0010）、85（0101 0101）、158 截断为 −98（1001 1110）；q3 复算 0011 1111 取反加 1 = 1 得 −1，无符号 8 位 1111 1111 = 255；q4 复算 9 位补码范围 −256～+255、0 0111 1111 + 0 0000 0001 = 0 1000 0000，以及两个错项位型 1 0000 0000 = −256、1 1000 0000 = −128；q5 逐条按补码位型计数与进位规则核对。全部位型与真值用整数精确计算，不作浮点近似。",
+    "result": "5 题答案与解析逐条复核一致：单选 4 题（答案下标 0、0、0、0）、多选 1 题（答案下标 0 与 3）；四选项互异；多选题四项各对应一条可独立判定的命题，不是「三条都对加一条荒谬」；五题全部落在「补码」小节范围内，未引入浮点数、原码转换之外的进制内容。",
     "unverifiedFacts": [
-      "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
-      "customSource 中章节标为 2.3 浮点数、指定小段为「补码」，题稿以「今天只读」的补码为准，纸书实际编排待核对"
+      "阶段一台账 phase1-read-19 的 part-1 分片不在磁盘上，本单元的阶段一 status 与 rewriteDirective 无法核对，已按自身独立复算处理",
+      "cppreference 及所用教材的具体页码未核实，manifest 留空"
     ]
   },
   "prewritten": true,
