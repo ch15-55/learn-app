@@ -68,13 +68,23 @@ def main() -> None:
 
     r = git("show", "--name-only", "--pretty=format:", "HEAD")
     touched = [x for x in r.stdout.splitlines() if x.strip()]
-    extra = [x for x in touched if x not in set(paths)]
+    # 请求的路径可能是目录，git 列出的是目录内的文件；先把请求路径展开成文件集合
+    requested: set[str] = set()
+    for p in paths:
+        full = (ROOT / p)
+        if full.is_dir():
+            for f in full.rglob("*"):
+                if f.is_file():
+                    requested.add(f.relative_to(ROOT).as_posix())
+        else:
+            requested.add(p.replace("\\", "/"))
+    extra = [x for x in touched if x not in requested]
     if extra:
         print("!! 警告：本次提交包含未请求的路径：")
         for e in extra:
             print("   ", e)
         sys.exit(3)
-    print(f"校验通过：本次提交只含 {len(touched)} 个请求路径。")
+    print(f"校验通过：本次提交只含 {len(touched)} 个请求路径内的文件。")
 
     r = git("rev-parse", "HEAD")
     print("HEAD =", r.stdout.strip())
