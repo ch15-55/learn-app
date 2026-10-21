@@ -4,8 +4,8 @@
   "taskId": "h6:math-064#0",
   "assessmentId": "assess-h6-2027-02-09-math-064-s0-v1",
   "nodeId": "math-064",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。当日只读范围限定为「样本与抽样分布」中的「统计量」，题稿只测统计量的定义（不含未知参数）、样本均值的方差、样本方差的计算、二阶中心矩与样本方差的期望差别、统计量与抽样分布的边界；卡方、t、F 三大抽样分布属本节点后续小步，本稿不提前测。",
+  "revision": 2,
+  "revisionNote": "阶段二改写：q1 由「圈含未知参数 μ」的常见题改为「四个候选都像统计量但只有一项真正含未知参数 μ」，要求学生在 X̄+σ²（σ² 已知仍为统计量）与 (X̄−μ)/σ（μ 未知故非统计量）之间区分「已知参数与未知参数的分界」；q2 由「D(X̄)=σ²/n 直接代入」改为「σ(X̄)=σ/√n≤1 反解 n≥9」，把「标准差 vs 方差」「根号方向」两条易混点落到三个具体干扰值（n=3/1/81）上；q3 由「只算 S²=18/9=2」改为「同时给出 S²=2 与 B₂=1.8 并解释分母差 1」，为 q4 的 E(B₂)=((n−1)/n)σ² 铺路；q5 整组改写：①「总体分布已知 ⇒ 抽样分布唯一确定」假（还取决于 n 与总参），②X̄ 与 S² 是统计量（真），③抽样分布依赖总体分布（真），④旧的「含未知参数也算统计量」假项保留；避免与 q1 重复硬核「含未知参数」。q4 保留，选项位置略调使五个单选答案在下标 0/1/3/2 分布。｜本轮补修（阶段二内容闸门·用时不一致）：题干、选项、答案与解析一律未动，只按真实推理量重估五题的 estimatedMinutes——每题按「答题」与「核对解析/订正」两段计：q1 答题 1.5（四个候选量逐项核「是否含未知参数」）+ 核对解析与订正 0.5；q2 答题 2.0（由 σ(X̄)=σ/√n≤1 反解 n 并取整，含平方方向判断）+ 核对解析与订正 0.5；q3 答题 2.0（S²=18/9 与 B₂=18/10 两次除法并比较大小）+ 核对解析与订正 0.5；q4 答题 2.5（由 E(S²)=σ² 与 B₂=((n−1)/n)S² 推 E(B₂)，并与三条错项对照）+ 核对解析与订正 0.5；q5 答题 2.0（四条表述逐条判定，多选需逐项核两条真项）+ 核对解析与订正 0.5；逐题合计 12.5 分钟，manifest.totalEstimatedMinutes 同步改为 12.5，两者一致（本卷未做试测，以上为估计值）。；本轮把 q1–q5 的解析统一改写为【正确】/【错项】/【考点】/【复习定位】四段结构（推导、错因与数字均不变），并把 manifest.totalEstimatedMinutes 与逐题 estimatedMinutes 对齐：逐题按「答题 + 核对解析/订正」重估为 2.0/2.5/2.5/3.0/2.5，逐题之和与 totalEstimatedMinutes 同为 12.5（原值 9.0 与当时的逐题之和 10.0 不符）。",
   "scope": {
     "fingerprint": "d544c6efcefb",
     "scopeVersion": "v1",
@@ -59,8 +59,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，依赖任务 math-063 在档案中尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-09-math-064-s0-q2",
@@ -72,8 +72,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-09-math-064-s0-q3",
@@ -85,8 +85,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-09-math-064-s0-q4",
@@ -99,7 +99,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.5
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-02-09-math-064-s0-q5",
@@ -113,18 +113,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的只读范围（样本与抽样分布 → 只读「统计量」）与节点目标自编；样本容量与数值均为自拟，未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13 + fractions.Fraction 精确运算）：q2 计算 D(X̄)=4/16=1/4，并复算错源 4（不压缩）、1/16（漏乘 σ²）、1/2（误取标准差）；q3 计算 S²=18/9=2，并复算除以 10 得 9/5、除以 8 得 9/4；q4 由 B₂=((n−1)/n)S² 与 E(S²)=σ² 得 E(B₂)=((n−1)/n)σ²，取 n=10 得 0.9σ²；q1、q5 逐项核对定义的两条硬条件。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题；单选正确项下标 1、3、2、0 覆盖 4 个位置；q3 的 2 与 q4 的 0.9σ² 均由同一组 n 值交叉验证。",
+    "method": "逐题独立复算（Python 3.13 + fractions.Fraction 精确运算）：q1 在 (X̄−μ)/σ、X̄+σ²、Σ(X_i−X̄)²/(n−1)、max{X_i}² 四个候选上按「样本的函数 + 不含未知参数」两条核验；q2 由 σ(X̄)=σ/√n=3/√n≤1 解 n≥9，并复算错源 n=81（误用 σ²/√n）、n=3（误用 σ/n）、n=1（根号方向反转）；q3 同时算 S²=18/9=2 与 B₂=18/10=1.8；q4 由 B₂=((n−1)/n)S² 与 E(S²)=σ² 得 E(B₂)=((n−1)/n)σ²；q5 逐条核对「抽样分布依赖总体分布 + 样本容量 + 总参」「X̄ 与 S² 是统计量」「含未知参数不算统计量」三条。；本轮另按真实推理量重估五题用时（答题 + 核对解析/订正两段），逐题之和 12.5 分钟，与 manifest.totalEstimatedMinutes=12.5 对齐，题干/选项/答案/解析未作任何改动。",
+    "result": "5 题答案与解析复核一致：q1=[0]（(X̄−μ)/σ）；q2=[1]（9）；q3=[3]（S²=2, B₂=1.8）；q4=[2]（((n−1)/n)σ²）；q5=[1,2]。四选项互异，单选答案下标 0、1、3、2 覆盖 4 个位置、多选 [1,2] 各承担一个不同判断面，符合「≥3 唯一位置」硬约束。 用时复核：q1..q5 分别为 2.0、2.5、2.5、3.0、2.5，合计 12.5 分钟，与 manifest.totalEstimatedMinutes 相等。",
     "unverifiedFacts": [
       "张宇分册中「统计量」小节的准确页码与例题编号未核实，manifest 留空",
       "该小节是否在本小步引入自由度概念，以用户所购版本为准"

@@ -4,8 +4,8 @@
   "taskId": "h6:co#keep#2027-W23",
   "assessmentId": "assess-h6-2027-06-09-co-keep-w23-v1",
   "nodeId": "cs-097",
-  "revision": 1,
-  "revisionNote": "首版：二轮巩固周更稿；本稿只取 CPU 时间与墙钟时间、CPU 时间组成、墙钟额外成分、吞吐瓶颈、吞吐与响应不同向五个小点，零融合。",
+  "revision": 2,
+  "revisionNote": "阶段二改写：q1 由「单段等待 4s 减法」改为「四时段分类（用户态+系统调用+等待+抢占），两次合成（CPU=4+2=6、墙钟=6+4+1=11）」，要求学生对每段时间做「CPU/非 CPU」二分；q2 由「背背表」改为「对①②③④四段时间先二分（CPU/非 CPU）再二分子段（用户/系统）」，把分类动作真正落到数值上；q3 由「范围比宽」的浅辨析改为「给出 8.0 与 5.5 两数后问 2.5s 差值来自何处」，把 2.5s 显式化并要求排除「CPU 时间内的时段」和「构建阶段」两处陷阱；q4 由「一次 min 判定」改为「提速前提速后两段比较并指出瓶颈转移」，落点是「min 优于 sum/diff」与「瓶颈会随环节变快而转移」；q5 整体替换为「升级后单任务耗时未变，若要让单任务耗时也下降哪种改动最起作用」，从「现象说明」转向「从原理上缩短单任务时延」（即提高主频），与兄弟卷 cs-097-r2-q1「升级后改善的是哪个指标」的角度错开，避免跨卷同结论重复。单选答案下标分布在 1、2、0、3、1 五个位置（其中 1 出现两次），覆盖 0/1/2/3 四个位置。｜本轮补修（阶段二内容闸门）：q3 做选项措辞配平——四个选项的所指内容与判真伪全部不变，只把「用户态指令的执行时间／陷入内核执行系统调用的时间／程序编译与链接的时间」三条错项改写为带回指时间段的完整表述（如「其中用户态指令真正占用处理器的 4.0s」），使正确项不再是全卷最长的一项：正确项平均长 ÷ 错项平均长由 2.00 降到 1.23（阈值 1.6）。解析按内容引用改写后的选项文字同步更新。；本轮把 q1–q5 的解析统一改写为【正确】/【错项】/【考点】/【复习定位】四段结构（推导、错因与数值均不变）。",
   "scope": {
     "fingerprint": "c95f5f0d652c",
     "scopeVersion": "v1",
@@ -59,8 +59,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-09-co-keep-w23-q2",
@@ -72,8 +72,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-09-co-keep-w23-q3",
@@ -85,8 +85,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-09-co-keep-w23-q4",
@@ -98,8 +98,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-09-co-keep-w23-q5",
@@ -111,19 +111,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的「回看本学习线已学范围、复看薄弱点」范围与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题复核并用 Python 复算：q1 算 10−4=6s，确认 CPU 时间只含处理器执行段；q2、q3 按「谁在执行」与「是否占用处理器」核对四选项；q4 取 min(100,40)=40 个/秒，并复算相加 140、相减 60、取 CPU 100 三个错源；q5 用多核并行与单任务不可并行两种情形核对四选项。",
-    "result": "5题答案与解析复核一致；四选项互异；五题均为单选，答案位置覆盖 0、1、2、3 四处；逐题时长之和 3.5 分钟",
+    "method": "逐题复核并用 Python 复算：q1 用户态+系统调用=CPU 时间 4+2=6、墙钟 6+4+1=11；q2 由①+②=3.6s 与②=0.4s 两次合成；q3 由 8.0−5.5=2.5s 的差值锁住「多出的部分是未占用处理器的时段」；q4 取 min(100,40)=40、min(100,200)=100，瓶颈由磁盘转移到 CPU；q5 由「主频决定单任务时延」的 CPU 时间公式反向给出提高主频是唯一手段。；q3 补修后重算长度比：正确项平均长 23.0 字符，错项平均长 18.7 字符，比值 1.23 ≤ 1.6，四条选项的所指内容与判真伪逐条核对未变。",
+    "result": "5题答案与解析复核一致：q1=[1]（6s 与 11s）；q2=[2]（3.6s 与 0.4s）；q3=[0]（等待 I/O、调度与抢占）；q4=[3]（100 个/秒，瓶颈是 CPU）；q5=[1]（提高主频）。四选项互异，单选答案下标分布在 1、2、0、3、1，覆盖 0/1/2/3 四个位置。 q3 配平后比值 1.23，答案与解析仍按内容引用选项，未出现位置指代。",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未核实，manifest 留空",
       "「计算机系统与性能」各小节名与纸书目录的准确划分以用户所购版本为准"

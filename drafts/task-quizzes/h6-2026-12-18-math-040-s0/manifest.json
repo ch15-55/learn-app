@@ -4,8 +4,8 @@
   "taskId": "h6:math-040#0",
   "assessmentId": "assess-h6-2026-12-18-math-040-s0-v1",
   "nodeId": "math-040",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第18讲「重积分应用」中「质量」的本小节讲解与例题，题稿只测薄片质量的微元法、矩形与三角形区域上的计算、上界估计与量纲，不测重心与转动惯量。",
+  "revision": 2,
+  "revisionNote": "阶段二改写：q1 由「质量公式的定义原句」升级为「ρ 不恒为常数时 m<ρ_max·S」的条件辨析，把 ≤ 与 < 的判别点（取等条件）显式纳入；q2 由矩形「0≤x≤1, 0≤y≤2, ρ=x+y」改为三角形「x≥0, y≥0, x+y≤1, ρ=x+y」并改用「先积 x、外层积 y」的积分次序，使两题考点分离（q2 测三角形区域设定 + 内层上限随外层变量变化，q3 测内层结果须带回外层）；阶段一 q2 的 rewriteDirective 计算有误（把 (1−y²)/2 误写成 (1−y²/2) 导致 1/3 错算为 5/6），已按 Python Fraction 复算更正为 1/3 并在 q2 解析中如实注明；q3 保留原题但将干扰项 3「最大密度×面积」改为「把上限设为常数 1（视三角形为矩形）」，避免与 q2 重复同一错因；q5 整组改写：① 改为「微元法中 ρ 与 dσ 相乘才是质量元 dm」，② 改为「密度非常数时 m<ρ_max·S」（与 q1 共用取等条件但角度不同：q1 考判别、q2 项承接）、③ 改为「dm 的量纲由 ρ×dσ 推出」（比原卷 d 项更细），④ 保留为原句「用最大值乘面积=质量」作为唯一的假项，避免与 q1、q4 三题反复考同一条结论。q4 保留。q3、q4 的解析本轮改写为【正确】/【错项】/【考点】/【复习定位】四段结构（推导与错因文字不变）。",
   "scope": {
     "fingerprint": "891bd4b90240",
     "scopeVersion": "v1",
@@ -27,39 +27,59 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "掌握非均匀薄片质量的微元法：dm=ρ dσ，M=∬_D ρ dσ" },
-    { "id": "G2", "text": "会在矩形与三角形区域上设置并计算二重积分求质量" },
-    { "id": "G3", "text": "区分均匀与非均匀情形：均匀时质量退化为面密度乘面积" },
-    { "id": "G4", "text": "会用密度最大值估计质量上界 M·S，并用单位（量纲）检查公式" }
+    {
+      "id": "G1",
+      "text": "掌握非均匀薄片质量的微元法：dm=ρ dσ，M=∬_D ρ dσ"
+    },
+    {
+      "id": "G2",
+      "text": "会在矩形与三角形区域上设置并计算二重积分求质量"
+    },
+    {
+      "id": "G3",
+      "text": "区分均匀与非均匀情形：均匀时质量退化为面密度乘面积"
+    },
+    {
+      "id": "G4",
+      "text": "会用密度最大值估计质量上界 M·S，并用单位（量纲）检查公式"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-18-math-040-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/wrong 全空，无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-18-math-040-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-18-math-040-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2", "G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
@@ -70,7 +90,10 @@
       "id": "h6-2026-12-18-math-040-s0-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3", "G4"],
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
@@ -81,23 +104,26 @@
       "id": "h6-2026-12-18-math-040-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G4"],
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第18讲 重积分与场积分 → 重积分应用 → 「质量」小节）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，fractions.Fraction 精确）：q1 由 dm=ρ dσ 累加得二重积分，并核对三个错项的量纲与含义；q2 计算 ∫₀¹∫₀²(x+y)dy dx=∫₀¹(2x+2)dx=3（Fraction 逐项），并复算错源 1（只积 x）、2（只积 y）、6（最大值 3 乘面积 2）；q3 计算 ∫₀¹∫₀ˣ(x+y)dy dx=∫₀¹(3/2)x²dx=1/2（Fraction(3,2)×Fraction(1,3)=1/2），并复算错源 1/3（只积 x）、1/6（只积 y）、1（最大值 2 乘面积 1/2）；q4 用积分的单调性证明 m≤M·S，并指出常密度时取等；q5 逐项核对均匀退化、非均匀积分、上界与量纲。",
-    "result": "5题答案与解析复核一致：q1=[0]、q2=[2]（3）、q3=[1]（1/2）、q4=[3]、q5=[0,1,3]；四选项互异，单选4题、多选1题，与答案数一致；五题全部落在当日「质量」小节范围内",
+    "method": "逐题独立复算（Python 3.13，fractions.Fraction 精确）：q1 用积分单调性证明 m≤ρ_max·S，再由 ρ 不恒为常数升级为严格小于；q2 在三角形 x≥0,y≥0,x+y≤1 上先把内层 ∫₀^{1−y}(x+y)dx 化简为 (1−y²)/2，再外层 (1/2)·∫₀¹(1−y²)dy = (1/2)(2/3)=1/3，与阶段一 rewriteDirective 的 5/6 不一致——后者在内层化简时把 (1−y²)/2 错写成 (1−y²/2) 导致 ∫₀¹(1−y²/2)dy=5/6，按复算已更正为 1/3 并在 q2 解析中如实记录；q3 ∫₀¹∫₀ˣ(x+y)dy dx=1/2；q4 取等条件 ρ≡M；q5 逐项核对四条表述。",
+    "result": "5题答案与解析复核一致：q1=[0]（m<ρ_max·S）；q2=[0]（1/3，按复算更正）；q3=[1]（1/2）；q4=[3]（m≤M·S 取等条件）；q5=[0,1,2]。四选项互异，单选答案位置分布在下标 0、0、1、3，多选 [0,1,2]，所有单选覆盖下标 0、1、3",
     "unverifiedFacts": [
       "张宇分册第18讲具体页码与「质量」小节段落划分未逐页核实，manifest 留空",
       "配套练习第1题起的实际题号未核实，题稿不引用纸书题号"

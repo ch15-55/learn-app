@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W21",
   "assessmentId": "assess-h6-2027-05-30-english-reading-keep-w21-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「成立条件与前提（第7份，素材全新）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "阶段二改写：q1 由「为何限定动词是全句谓语」的释义题改为「四英文片段中只能有一个主句动词满足限定动词+与主语构成陈述的前置条件」，四个选项覆盖限定动词、从句动词、不定式、分词四类，要求学生按主句视角逐项核验主语与动词的陈述关系，避免与兄弟卷 w19-q1「限定动词是谓语要点」同结论重复复述。q5 由原题的「可剥正确不可剥错误」描述改为「四句各做一次剥离，四选项各独立指向一句不同材料」的新结构：①句1 同时剥方式+时间双层状语、②句3 单剥方式状语、③句4 剥去核心宾补后语义改写、④句2 把主语当成修饰层是剥离法的真正越界情形，三真一假各测不同的「可剥/不可剥」边界。q2/q3/q4 保留。｜本轮补修（阶段二内容闸门）：q2 做选项措辞配平——四项对句2 的成分判定与判真伪不变，只把「及物动词/方式状语/后置定语」三条错项补成完整表述（如「tastes 在此作及物动词，too salty 是它的宾语」「放在该名词之后，是后置定语」），使正确项不再明显更长：正确项平均长 ÷ 错项平均长由 1.70 降到 1.45（阈值 1.6）。解析里引用的选项文字同步更新，仍按内容引用。；本轮把 q2–q5 的解析统一改写为【正确】/【错项】/【考点】/【复习定位】四段结构（文本证据与错因文字不变），并删去解析中关于改写版本的元叙述。共享文本与「自编，非真题原文」标注保持不变。",
   "scope": {
     "fingerprint": "554fe2e7cc70",
     "scopeVersion": "v1",
@@ -55,8 +55,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-30-english-reading-keep-w21-q2",
@@ -68,8 +68,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-30-english-reading-keep-w21-q3",
@@ -81,8 +81,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-30-english-reading-keep-w21-q4",
@@ -94,8 +94,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-30-english-reading-keep-w21-q5",
@@ -107,11 +107,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
@@ -121,8 +121,8 @@
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
+    "method": "逐题独立复核：q1 在四个英文片段上逐项核对「主句主语是哪个、哪个动词在谓语位、它是否限定动词」三条要求，确认只有 The secretary typed the letters carefully 满足；q2 用「其后成分是否说明主语状态」核对句2 tastes 的系动词归类；q3 用「剥去修饰层主干是否仍通顺」核对 of vegetables 的可剥离性；q4 用「是否可用被动句还原」核对 director 的宾补身份；q5 整组改写为四选项各对一句做剥离：①句1 同时剥去两个状语、②句3 剥去单个状语、③句4 剥去核心宾补语义改写、④句2 把主语当作修饰层。；q2 补修后重算长度比：正确项平均长 55.0 字符，错项平均长 38.0 字符，比值 1.45 ≤ 1.6；四项对 tastes 的归类判定（系动词 + 表语）复核未变，例句与共享材料未改。",
+    "result": "5 题答案与解析复核一致：q1=[0]（The secretary typed the letters）；q2=[1]（tastes 系动词 + too salty 表语）；q3=[1]（The price rose）；q4=[3]（director 是宾补）；q5=[0,1,2]（③剥离语义改写，④把核心主语当修饰层）。四选项互异，单选答案下标 0、1、1、3 覆盖 0/1/3 三个下标（其中 1 出现两次，0 与 3 各一次）。 q2 配平后比值 1.45，答案 [1] 不变。",
     "unverifiedFacts": [
       "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
       "本组例句为自编，非用户当日所读真题文章原文"

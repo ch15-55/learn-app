@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W14",
   "assessmentId": "assess-h6-2027-04-10-cpp-keep-w14-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 14 份，角度档位第 4 档「数值/过程追踪」但素材全新：追踪连排输出、多步赋值链、带输入取值流、提示文本+表达式混合输出，代码与数值与第 9、12 份稿完全不同。",
+  "revision": 2,
+  "revisionNote": "阶段二改写：q1 由「int a=3,b=4; std::cout<<a<<b; 输出 34」的纯直接输出两个变量升级为「std::cout<<a*b<<a+b; 输出 127」，必须先逐段求值（a*b=12 再 a+b=7）再按 << 链书写顺序拼接；q5 把前版 A 与 B 的等价项并轨，新选项①讲拼接形态（无空格直拼 56）、②讲输出顺序（与书写一致）、③讲换输入迁移（1 1→21）、④讲链中是否插入空格（链中无 \" \" 字面量则直拼），四项各承担独立判断。q2/q3/q4 保留。；本轮把 q1–q5 的解析统一改写为【正确】/【错项】/【考点】/【复习定位】四段结构（编译输出与错因文字不变），并删去解析中「本卷第几题」「前版并轨」等改写元叙述，使解析只保留可核对的推导与编译结论。",
   "scope": {
     "fingerprint": "171cef337c47",
     "scopeVersion": "v1",
@@ -55,8 +55,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-10-cpp-keep-w14-q2",
@@ -68,8 +68,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-10-cpp-keep-w14-q3",
@@ -81,8 +81,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-10-cpp-keep-w14-q4",
@@ -94,8 +94,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-10-cpp-keep-w14-q5",
@@ -108,19 +108,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 7.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [1]（34）；g++ -std=c++17 -Wall -Wextra 实测输出 34；答案 [2]（13）；g++ 实测输出 13，Python 复核 6→12→13；答案 [0]（18 32）；g++ 实测输入 25 7 输出 18 32；答案 [3]（sum=5）；g++ 实测输出 sum=5；答案 [0,1,2]；错误项与「按书写顺序输出」矛盾；g++ 实测输入 2 3 输出 56、输入 1 1 输出 21。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：q1 输出 127；q2 输出 13，Python 复核 6→12→13；q3 输入 25 7 输出 18 32；q4 输出 sum=5；q5 输入 2 3 输出 56、输入 1 1 输出 21。概念题逐项对照节点讲解与实测结论核对；q5 选项对应四个独立判断（拼接形态、输出顺序、换输入迁移、链中是否插入空格字面量）。",
+    "result": "5 题答案与解析复核一致：q1=[0]（127 = 12 接 7）；q2=[2]（13）；q3=[0]（18 32）；q4=[3]（sum=5）；q5=[0,1,2]（拼 56/先 5 后 6/1 1→21 三真；D 项「56 与 21 间插一个空格」假）。四选项互异，单选正确项下标分布在 0/2/0/3（覆盖 0/2/3 三个下标，其中 0 出现两次）、多选 1 题",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
       "同节点其余日期题稿的具体题目内容以各稿文件为准"
