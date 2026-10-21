@@ -1,0 +1,183 @@
+"""Produce the layered master list for the whole review-and-rewrite round.
+
+Four layers, kept separate on purpose -- they must never be summed together:
+
+  L1  任务五题卷源稿        drafts/task-quizzes/**      405 份 / 2,025 题
+  L2  知识点 10 题稿源稿    drafts/quiz-rework/**       150 份 / 1,500 题
+  L3  打包资产（产物）      app/src/main/assets/*.json  不计入分母
+  L4  开放式题（不适用难度口径）摸底题 4 道 + 原生资料例题 354 道
+
+For L1/L2 the ledger is the only record of what was decided, so the master
+list is built from the ledgers, not from the source files.
+
+    python tools/medium_plus_masterlist.py            # 写 master-list.md
+    python tools/medium_plus_masterlist.py --stdout   # 只打印摘要
+"""
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "requirements" / "medium-plus-2026-10-21"
+LEDGER = BASE / "ledger"
+BATCHES = BASE / "batches"
+OUT = BASE / "master-list.md"
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+STATUSES = ("学术通过", "中等以上估计通过", "范围待核实", "待重写", "接入阻塞")
+
+
+def read_ledger(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def main() -> None:
+    stdout_only = "--stdout" in sys.argv
+
+    # 分母固定：555 份源稿 / 3,525 题
+    manifest_units: dict[str, dict] = {}
+    for path in sorted(BATCHES.glob("phase1-read-*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for unit in data.get("units", []):
+            manifest_units[unit["dir"]] = {
+                "kind": unit.get("kind", ""),
+                "nodeId": unit.get("nodeId", ""),
+                "subject": unit.get("subject", ""),
+                "questions": int(unit.get("questions") or 0),
+                "phase1Group": path.stem,
+            }
+
+    per_group: dict[str, dict] = {}
+    per_status = Counter()
+    per_subject: dict[str, Counter] = defaultdict(Counter)
+    issues = Counter()
+    unresolved: list[tuple[str, str, str]] = []
+    covered_dirs: set[str] = set()
+
+    for path in sorted(LEDGER.glob("phase1-read-*.json")):
+        data = read_ledger(path)
+        if not data:
+            continue
+        counts = Counter()
+        for unit in data.get("units", []):
+            if not isinstance(unit, dict):
+                continue
+            rel = unit.get("dir", "")
+            covered_dirs.add(rel)
+            for question in unit.get("questions", []):
+                if not isinstance(question, dict):
+                    continue
+                status = question.get("status", "")
+                counts[status] += 1
+                per_status[status] += 1
+                meta = manifest_units.get(rel, {})
+                subject = meta.get("subject") or meta.get("nodeId") or "?"
+                per_subject[subject][status] += 1
+                for issue in question.get("issueTypes") or []:
+                    issues[issue] += 1
+                if status in ("待重写", "范围待核实", "接入阻塞"):
+                    unresolved.append((rel, question.get("id", ""), status))
+        per_group[path.stem] = {
+            "units": len(data.get("units", [])),
+            "questions": sum(counts.values()),
+            "counts": counts,
+        }
+
+    total_manifest = sum(u["questions"] for u in manifest_units.values())
+    audited = sum(g["questions"] for g in per_group.values())
+    audited_units = sum(g["units"] for g in per_group.values())
+
+    lines: list[str] = []
+    lines.append("# 分层总清单：全量审改至考研中等及以上")
+    lines.append("")
+    lines.append("> 分母口径固定为 **555 份源稿 / 3,525 题**。")
+    lines.append("> 打包资产是产物、摸底题与原生资料例题是开放式形态，**都不计入分母**，四层不得相加。")
+    lines.append("")
+
+    lines.append("## 一、四层口径")
+    lines.append("")
+    lines.append("| 层 | 对象 | 规模 | 是否计入分母 |")
+    lines.append("|---|---|---|---|")
+    lines.append("| L1 | 任务五题卷源稿 `drafts/task-quizzes/**` | 405 份 / 2,025 题 | ✅ |")
+    lines.append("| L2 | 知识点 10 题稿源稿 `drafts/quiz-rework/**` | 150 份 / 1,500 题 | ✅ |")
+    lines.append("| L3 | 打包资产 `app/src/main/assets/*.json` | 产物 | ❌ |")
+    lines.append("| L4 | 摸底题 4 道 + 原生资料例题 354 道 | 开放式 | ❌ |")
+    lines.append("")
+
+    lines.append("## 二、阶段一（通读）进度")
+    lines.append("")
+    lines.append(f"- 分母：{len(manifest_units)} 份 / {total_manifest} 题")
+    lines.append(f"- 已审：{audited_units} 份 / {audited} 题"
+                 f"（{audited * 100 // max(total_manifest, 1)}%）")
+    lines.append(f"- 已落盘台账：{len(per_group)} / 25 组")
+    lines.append("")
+    lines.append("| 组号 | 源稿 | 题目 | 学术通过 | 中等以上 | 范围待核实 | 待重写 | 接入阻塞 |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
+    for name in sorted(per_group):
+        g = per_group[name]
+        c = g["counts"]
+        lines.append(
+            f"| {name} | {g['units']} | {g['questions']} | {c['学术通过']} | {c['中等以上估计通过']} | "
+            f"{c['范围待核实']} | {c['待重写']} | {c['接入阻塞']} |")
+    lines.append("")
+
+    lines.append("## 三、状态分布（分母 = 已审题数）")
+    lines.append("")
+    lines.append("| 状态 | 题数 | 占比 | 是否可接入 |")
+    lines.append("|---|---:|---:|---|")
+    for status in STATUSES:
+        n = per_status.get(status, 0)
+        pct = n * 100 // max(audited, 1)
+        connectable = "✅ 是" if status in ("学术通过", "中等以上估计通过") else "❌ 否"
+        lines.append(f"| {status} | {n} | {pct}% | {connectable} |")
+    lines.append("")
+
+    lines.append("## 四、按知识点分布")
+    lines.append("")
+    lines.append("| 知识点 | 已审 | 学术通过 | 中等以上 | 范围待核实 | 待重写 | 接入阻塞 |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|")
+    for subject in sorted(per_subject):
+        c = per_subject[subject]
+        lines.append(
+            f"| {subject} | {sum(c.values())} | {c['学术通过']} | {c['中等以上估计通过']} | "
+            f"{c['范围待核实']} | {c['待重写']} | {c['接入阻塞']} |")
+    lines.append("")
+
+    lines.append("## 五、待处理条目（不计可接入）")
+    lines.append("")
+    lines.append(f"共 **{len(unresolved)}** 道题在阶段一被判为「待重写 / 范围待核实 / 接入阻塞」，"
+                 "是阶段二必须处理或如实标注仍待处理的对象。")
+    lines.append("")
+    lines.append("| 源稿 | 题号 | 状态 |")
+    lines.append("|---|---|---|")
+    for rel, qid, status in unresolved:
+        lines.append(f"| {rel} | {qid} | {status} |")
+    lines.append("")
+
+    lines.append("## 六、缺陷类型频次（阶段一 issueTypes）")
+    lines.append("")
+    lines.append("| 缺陷类型 | 次数 |")
+    lines.append("|---|---:|")
+    for issue, n in issues.most_common():
+        lines.append(f"| {issue} | {n} |")
+    lines.append("")
+
+    if not stdout_only:
+        OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    print(f"分母 {len(manifest_units)} 份 / {total_manifest} 题；已审 {audited_units} 份 / {audited} 题")
+    print("状态分布: " + " / ".join(f"{s} {per_status.get(s, 0)}" for s in STATUSES))
+    print(f"待处理条目 {len(unresolved)} 条；已落盘台账 {len(per_group)}/25 组")
+    if not stdout_only:
+        print(f"已写出: {OUT}")
+
+
+if __name__ == "__main__":
+    main()
