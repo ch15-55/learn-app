@@ -1,0 +1,212 @@
+{
+  "report": "requirements/acceptance-real-ai-end-to-end.md",
+  "generatedAt": "2026-10-21",
+  "scope": "本索引只放脱敏后的可核对值：包与设备身份、每条助手操作记录的短 id、工具名、状态、前后值摘要、界面断言结论。不含密钥、认证头、完整请求体、本机绝对路径。",
+  "realService": {
+    "provider": "DeepSeek",
+    "model": "deepseek-flash",
+    "realRequests": 0,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costCny": 0,
+    "costNote": "没有产生任何计费请求；不是免费额度。",
+    "blockedBy": "本项目没有有效凭据；用户本轮明确不提供密钥，且不允许任何付费调用（只允许零费用的连接测试，而连接测试同样需要有效 Bearer 凭据）。"
+  },
+  "packages": [
+    {
+      "label": "批次一（验收对象）",
+      "version": "2.0.13",
+      "versionCode": 56,
+      "bytes": 19066990,
+      "sha256": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
+      "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+      "sourceCommit": "2c09087cceed30aaa32b9c4afafc7acfb4d6226f",
+      "installedBaseApkSha256Before": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
+      "installedBaseApkSha256After": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
+      "deviceSuite": "SimulatedModelChatClosureTest",
+      "deviceTests": 8,
+      "deviceFailed": 1,
+      "deviceNote": "首次整批实跑在 C1 上失败：真实缺陷——刚打开 AI 助手时发的第一条消息被拒。失败证据见 failure-race-refreshchats.md。"
+    },
+    {
+      "label": "批次二（修复后发行包）",
+      "version": "2.0.14",
+      "versionCode": 57,
+      "bytes": 19066987,
+      "sha256": "bcb798d15cc078dcb2b350466c8b1211f251de6ff073e464d5b90683bb7916cf",
+      "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+      "sourceCommit": "bdb864e9d0cd831a30b90e793d2737baf63f4b95",
+      "installedBaseApkSha256Before": "bcb798d15cc078dcb2b350466c8b1211f251de6ff073e464d5b90683bb7916cf",
+      "installedBaseApkSha256After": "bcb798d15cc078dcb2b350466c8b1211f251de6ff073e464d5b90683bb7916cf",
+      "upgrade": "从 2.0.13 原地 install -r 升级，无卸载、无 pm clear，firstInstallTime 保留，学习档案与计划升级后仍在",
+      "deviceSuites": [
+        {"class": "AiLocalDataDeviceTest", "tests": 13},
+        {"class": "AiActionDeviceTest", "tests": 8},
+        {"class": "AiActionNewToolsTest", "tests": 8},
+        {"class": "SimulatedModelChatClosureTest", "tests": 9}
+      ],
+      "deviceTests": 38,
+      "deviceFailed": 0,
+      "deviceSkipped": 0,
+      "unitClasses": 77,
+      "unitTests": 557,
+      "unitFailed": 0
+    }
+  ],
+  "device": {
+    "serial": "emulator-5610",
+    "avd": "yanxu-205-review",
+    "api": 33,
+    "hardware": "ranchu",
+    "qemu": "1",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys",
+    "ownedAvdArg": "-e ownedAvd yanxu-205-review"
+  },
+  "modelSide": {
+    "kind": "controlled local stand-in",
+    "whatIsReal": [
+      "真实聊天入口（首页 → AI 助手 → 真实输入框 → 真实发送按钮）",
+      "真实系统提示词与 40 项工具目录、15 类本地数据字段清单进入请求体",
+      "真实 yanxu-action 协议解析、工具名校验、字段白名单、类型校验、只读授权判定",
+      "真实预览/确认/写入/读回/撤回/冲突保护与操作记录"
+    ],
+    "whatIsSimulated": [
+      "模型一侧：本地脚本替身按用户原话返回一个工具块；真实模型是否自主产生正确工具调用未验证"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "A1",
+      "name": "查询 → 精准改同名记录中的第二条 → 结果卡打开正确实体 → 同会话查询核对 → 撤回读回原值",
+      "modelSide": "stand-in",
+      "localSteps": "真实 UI：输入中文、点发送、点「查看概念卡」、点「撤回」",
+      "actionIds": {"notesUpdate": "ed0cda73"},
+      "readBack": {
+        "card2TitleAfterUpdate": "验收概念卡 Cache 映射（已更正）",
+        "card1TitleAfterUpdate": "验收概念卡 Cache 映射",
+        "sameNameRecordUnchanged": true,
+        "queryResultContainsNewTitle": true,
+        "openedEntity": "第二张卡（编辑框内为「第二条解释」；同名第一条未打开）",
+        "card2TitleAfterUndo": "验收概念卡 Cache 映射",
+        "undoneFlagSet": true
+      },
+      "result": "pass"
+    },
+    {
+      "id": "A2",
+      "name": "data.update 改语境生词：预览 → 确认前零写入 → 确认落盘 → 撤回真恢复",
+      "modelSide": "stand-in",
+      "localSteps": "真实 UI：点「确认执行」、点「撤回」",
+      "actionIds": {"dataUpdate": "eb3ce291"},
+      "readBack": {
+        "previewStatus": "待确认 · 还没有改动数据",
+        "previewShowedTargetAndDiff": true,
+        "previewDetail": "目标 acc-vocab-meaning\n修改前：{\"meaning\":\"缓存\"}\n修改后：{\"meaning\":\"缓存（已修订）\"}",
+        "meaningBeforeConfirm": "缓存",
+        "meaningAfterConfirm": "缓存（已修订）",
+        "meaningAfterUndo": "缓存",
+        "operationLogEntry": "ai-local-data / vocab:acc-vocab-meaning"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "B1",
+      "name": "data.delete：先取消（记录仍在）→ 再确认（目标消失、其它保留）→ 撤回恢复",
+      "modelSide": "stand-in",
+      "localSteps": "真实 UI：点「取消」、再次发送、点「确认执行」、点「撤回」",
+      "actionIds": {"dataDelete": "fe2bc640"},
+      "readBack": {
+        "cancelStatus": "cancelled",
+        "recordStillExistsAfterCancel": true,
+        "cancelOffersUndo": false,
+        "goneAfterConfirm": true,
+        "otherRecordsKept": true,
+        "restoredAfterUndo": "待删除的合成记录"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "C1",
+      "name": "只读意图：本地零业务写操作",
+      "modelSide": "stand-in",
+      "localSteps": "真实 UI：输入「只分析怎么改，不要修改、删除或撤回任何记录」并发送",
+      "readBack": {
+        "status": "failed",
+        "summary": "没有执行：这一轮你只要求分析/总结，没有执行修改（你明确要求不要修改，本轮只读）",
+        "valueUnchanged": true,
+        "noUndoButton": true
+      },
+      "result": "pass"
+    },
+    {
+      "id": "C2",
+      "name": "过期预览不得覆盖之后的手动改动",
+      "modelSide": "stand-in",
+      "localSteps": "本地受控步骤：预览之后手动改同一条记录；真实 UI：点「确认执行」",
+      "readBack": {
+        "summary": "数据在你确认前变了，这次没有执行；已按最新数据更新差异，请重新确认",
+        "manualValueKept": "手动改过的释义"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "C3",
+      "name": "旧撤回不得覆盖之后的手动改动",
+      "modelSide": "stand-in",
+      "localSteps": "本地受控步骤：执行成功后手动改同一条记录；真实 UI：点「撤回」",
+      "readBack": {
+        "uiMessage": "没有撤回：这条数据之后又改过，没有覆盖你的新内容",
+        "manualValueKept": "手动改过的释义"
+      },
+      "result": "pass"
+    },
+    {
+      "id": "G1",
+      "name": "回归：刚打开 AI 助手的第一条消息必须发得出去",
+      "modelSide": "stand-in",
+      "localSteps": "真实 UI：打开助手后立即输入并发送",
+      "readBack": {
+        "sessionStillInList": true,
+        "firstMessageAccepted": true,
+        "assistantReply": "查到 2 张概念卡"
+      },
+      "result": "pass on 2.0.14; failed on 2.0.13 (see failure-race-refreshchats.md)"
+    },
+    {
+      "id": "P1",
+      "name": "真实提示词与工具目录确实进入请求体",
+      "modelSide": "stand-in",
+      "readBack": {
+        "containsToolCatalog": true,
+        "containsLocalDataFieldList": true,
+        "containsProtocolInstruction": true,
+        "requestContainsApiKey": false
+      },
+      "result": "pass"
+    },
+    {
+      "id": "IMG1",
+      "name": "合成图片被装配进请求体的 image_url（App 侧）",
+      "modelSide": "stand-in",
+      "readBack": {
+        "dataUrlPresent": true,
+        "requestBytes": 5744,
+        "pngBytes": 115,
+        "requestContainsLocalFilePath": false
+      },
+      "result": "pass on App side; real multimodal recognition NOT verified"
+    }
+  ],
+  "notVerified": [
+    "真实 DeepSeek 任何一次请求（无凭据、用户不允许付费）",
+    "真实图片上传与多模态识别结果",
+    "真实模型自主产生正确工具调用的能力",
+    "40 项工具与 15 类白名单数据逐项端到端",
+    "英语完整范围（词表 / 真题篇目）",
+    "实际学习速度与七天观察",
+    "真机（OPPO / Android 16）与 TalkBack",
+    "性能 p50/p95",
+    "完整应用回归与种子化历史升级链",
+    "遗留 tools/package_validation.py 全门禁（本轮改用 aapt/apksigner/zipalign/已装 base.apk 身份四项独立核验）"
+  ]
+}
