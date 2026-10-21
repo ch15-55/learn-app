@@ -44,7 +44,7 @@ class IntensiveDayStructureTest {
             nodes = nodes,
             availability = availability,
             versions = listOf(StudyPlanVersion(StudyProgram.ID, 0, Planner.RULE_VERSION, gson.toJson(program)))
-        )
+        ).pinAvoidCourses() // 2026-10-21 第零节：旧的课程避让回归，显式钉在「避开上课时间」模式。
     }
 
     /** 任务落在哪条子学习线：材料里申报的「学习线」，不是 subjectId。 */

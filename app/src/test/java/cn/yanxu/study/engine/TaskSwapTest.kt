@@ -14,11 +14,12 @@ class TaskSwapTest {
         LearningTask(id, nodeId, date, "任务$id", minutes, status = status)
     private fun assign(id: String, taskId: String, date: String, start: Int, end: Int) =
         TaskAssignment(id, taskId, date, start, end)
+    // 2026-10-21 第零节：本文件是**旧的课程避让回归**，显式钉在「避开上课时间」模式下继续验证。
     private fun snapshot(tasks: List<LearningTask>, assignments: List<TaskAssignment>, courses: List<CourseSchedule> = emptyList(), sessions: List<LearningSession> = emptyList()) =
         StudySnapshot(
             profiles = listOf(profile), nodes = listOf(math, cs), tasks = tasks,
             assignments = assignments, courses = courses, sessions = sessions
-        )
+        ).pinAvoidCourses()
 
     @Test fun `two untouched tasks can swap days and times`() {
         val a = task("a", "m1", "2026-10-19")

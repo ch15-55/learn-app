@@ -95,6 +95,10 @@ object Planner {
      *
      * `ignoreAssignments=true` 时不扣掉已经排进去的任务，用于算"当天总可排容量"；
      * 默认仍然扣掉已排任务（放置新块时用）。
+     *
+     * 2026-10-21（第零节）：默认生成、基础全程计划、实时顺延、手工重排、AI 计划与可完成性校验
+     * 都经过这一个函数，所以「忽略课程占用」的口径只需在这里读一次。个人挡期
+     * （[ExamFocusMode.isPersonalBlock]）不是上课，两种模式都继续扣；课表数据本身不动。
      */
     fun freeSlots(s: StudySnapshot, date: LocalDate, ignoreAssignments: Boolean = false): List<MinuteSlot> {
         val avail = s.availability.filter { it.dayOfWeek == date.dayOfWeek.value }
@@ -105,7 +109,7 @@ object Planner {
             if (last != null && last.end >= a.startMinute) acc.dropLast(1) + MinuteSlot(last.start, max(last.end, a.endMinute))
             else acc + MinuteSlot(a.startMinute, a.endMinute)
         }
-        s.courses.filter { s.courseActiveOn(it, date) }.forEach {
+        s.courses.filter { s.courseActiveOn(it, date) }.filter { ExamFocusMode.occupies(s, it) }.forEach {
             free = subtract(free, MinuteSlot((it.startMinute-COURSE_BUFFER).coerceAtLeast(0), (it.endMinute+COURSE_BUFFER).coerceAtMost(1440)))
         }
         if (!ignoreAssignments) {

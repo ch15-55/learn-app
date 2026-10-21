@@ -46,7 +46,8 @@ fun StudySnapshot.planReminder(
         shifted = true
     }
     // 课程前后 15 分钟与提醒窗口冲突时，顺延到这门课结束后；最多看 14 天。
-    repeat(14) {
+    // 第零节：按「每天没有课」的口径，提醒不再被课程顶开；静默时段和真实任务占用照旧。
+    repeat(if (ExamFocusMode.ignoresCourses(this)) 0 else 14) {
         val date = candidate.toLocalDate()
         val minute = candidate.hour * 60 + candidate.minute
         val courses = courses.filter { courseActiveOn(it, date) }
@@ -65,6 +66,7 @@ fun StudySnapshot.planReminder(
     }
     val due = reviews.count { it.dueDate <= dayText }
     val reason = when {
+        shifted && ExamFocusMode.ignoresCourses(this) -> "避开了静默时段，顺延到 ${candidate.toLocalTime()}。系统后台限制可能让实际送达更晚。"
         shifted -> "避开了上课与静默时段，顺延到 ${candidate.toLocalTime()}。系统后台限制可能让实际送达更晚。"
         else -> "按你设置的时间提醒；系统后台限制可能让实际送达更晚。"
     }

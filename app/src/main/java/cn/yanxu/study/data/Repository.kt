@@ -339,6 +339,21 @@ class Repository(val context: Context, val db: StudyDatabase) {
         else plan(from,recalculate=true,now=now)
     }
 
+    /**
+     * 第零节：写入排程口径（默认忽略课程占用，可切回避开上课时间）。
+     *
+     * 记录写进已有的 `versions` 辅助表，随备份导出；默认生成、基础全程计划、实时顺延、
+     * 手工重排、AI 计划与可完成性校验读的是同一份，所以不会出现首页按无课排、确认时又被课程拦回去。
+     * 切换后立即按新口径重排未来未完成任务：已完成任务、旧成绩、原题卷与历史记录不动，
+     * 任务身份、内容身份与真实前置保持原样。
+     */
+    suspend fun setExamFocusMode(ignoreCourses: Boolean) = db.withTransaction {
+        val s = snapshot()
+        putRecord(ExamFocusMode.RECORD, ExamFocus(ignoreCourses))
+        if (s.profile.onboarded) replanForward(maxOf(LocalDate.now(), LocalDate.parse(s.profile.startDate)))
+        ExamFocusMode.description(ignoreCourses)
+    }
+
     suspend fun saveProfile(p: UserProfile, goal: ExamGoal, diagnostic: Map<String,Int> = emptyMap()) = db.withTransaction {
         require(p.dailyMinutes in 20..600)
         LocalDate.parse(p.startDate); require(LocalDate.parse(p.semesterStart).dayOfWeek.value==1){"学期第1周请填写周一日期"}; LocalDate.parse(p.politicsStart); LocalDate.parse(goal.examDate)

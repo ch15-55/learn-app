@@ -1,6 +1,7 @@
 package cn.yanxu.study.data
 
 import cn.yanxu.study.engine.Planner
+import cn.yanxu.study.engine.ExamFocusMode
 import cn.yanxu.study.engine.courseActiveOn
 import com.google.gson.Gson
 import java.time.LocalDate
@@ -170,7 +171,10 @@ fun StudySnapshot.shownInCurrentPlan(t:LearningTask):Boolean {
     if(t.date<=cn.yanxu.study.engine.FoundationHorizon.ROUND_ONE_END || t.finished())return true
     return identity(t).origin !in setOf("horizon","generated","continuation")
 }
-fun StudySnapshot.courseConflict(course:CourseSchedule,semester:String=profile.semesterStart)=assignments.any{a->
+/** 第零节：课程冲突只在"避开上课时间"口径下才算冲突；忽略课程时课程不再把已排时段挡回来。
+ * 个人挡期（临时挡期）两种口径下都继续挡。 */
+fun StudySnapshot.courseConflict(course:CourseSchedule,semester:String=profile.semesterStart)=
+    ExamFocusMode.occupies(this,course)&&assignments.any{a->
     val t=tasks.find{it.id==a.taskId}
     val forecast=t!=null && replaceable(t,LocalDate.now()) && identity(t).origin in setOf("generated","horizon","continuation")
     t!=null && t.status!="已延期" && t.date>=LocalDate.now().toString() && !forecast &&

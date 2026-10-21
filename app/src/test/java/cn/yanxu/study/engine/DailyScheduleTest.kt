@@ -22,11 +22,13 @@ import java.time.LocalDate
 class DailyScheduleTest {
     private val day=LocalDate.of(2026,10,17)
     private fun node(id:String,subject:String)=SyllabusNode(id,subject,"","$subject 基础","基础","","目标","基础练习",5,"已有教材","边界条件",1)
+    // 2026-10-21 第零节：排程默认口径改为「每天没有课」，本文件是**旧的课程避让回归**，
+    // 因此显式钉在「避开上课时间」模式下继续验证，断言一律不改。
     private fun sample()=StudySnapshot(profiles=listOf(UserProfile(startDate=day.toString(),onboarded=true)),
         nodes=listOf(node("math-1","math"),node("math-049","math"),node("math-057","math"),node("cpp-1","cpp"),
             node("english-129","english"),node("english-130","english"),
             node("cs-097","cs"),node("cs-118","cs"),node("cs-081","cs"),node("cs-108","cs")),
-        availability=(1..7).flatMap{d->listOf(StudyAvailability("$d-a",d,540,720),StudyAvailability("$d-b",d,840,1020),StudyAvailability("$d-c",d,1140,1260))})
+        availability=(1..7).flatMap{d->listOf(StudyAvailability("$d-a",d,540,720),StudyAvailability("$d-b",d,840,1020),StudyAvailability("$d-c",d,1140,1260))}).pinAvoidCourses()
     private fun totals(s:StudySnapshot,p:GeneratedPlan)=p.tasks.groupBy{t->s.nodes.first{it.id==t.nodeId}.subjectId}.mapValues{it.value.sumOf{t->t.minutes}}
     private fun trackOf(s:StudySnapshot,nodeId:String)=IntensiveSchedule.trackOf(s.nodes.first{it.id==nodeId})
     private fun englishMinutes(s:StudySnapshot,p:GeneratedPlan)=p.tasks.filter{it.nodeId.startsWith("english-")}.sumOf{it.minutes}

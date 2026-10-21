@@ -200,6 +200,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)]=enabled}
         ScheduleAwareReminderWorker.schedule(getApplication(),enabled,reminderHour.value)
     }
+    /** 第零节：切换排程口径（默认忽略课程占用）。写完立刻按新口径重排未来未完成任务。 */
+    fun setExamFocusMode(ignoreCourses:Boolean)=act {
+        message.value=withContext(Dispatchers.IO){repo.setExamFocusMode(ignoreCourses)}
+    }
     fun setWidgetPrivacy(enabled:Boolean)=act("桌面卡片已${if(enabled)"遮挡标题" else "显示标题"}") {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey("widgetPrivacy")]=enabled}
         TodayWidgetProvider.refresh(getApplication())

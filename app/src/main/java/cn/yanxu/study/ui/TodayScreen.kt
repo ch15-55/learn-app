@@ -28,6 +28,7 @@ import cn.yanxu.study.engine.Encouragement
 import cn.yanxu.study.engine.StudyProgram
 import cn.yanxu.study.engine.resumeCard
 import cn.yanxu.study.engine.courseActiveOn
+import cn.yanxu.study.engine.ExamFocusMode
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -213,7 +214,7 @@ import androidx.activity.result.contract.ActivityResultContracts
         if(s.courses.isNotEmpty())item { SurfaceCard { DetailDisclosure("今日课表 · ${classes.size} 项课程") {
             val week=Math.floorDiv(ChronoUnit.DAYS.between(LocalDate.parse(s.profile.semesterStart),date),7)+1
             Text("你的课表 · "+if(week>0)"第 $week 周" else "学期尚未开始",style=MaterialTheme.typography.titleMedium)
-            Text(if(s.courses.any{it.id.startsWith("personal:")})"已载入你提供的大学课表，学习任务避开课程与课前课后缓冲。" else "已按当前固定课程安排学习时间。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(if(ExamFocusMode.ignoresCourses(s))"课表照常显示；当前按「每天没有课」安排学习，不再为课程让路。" else if(s.courses.any{it.id.startsWith("personal:")})"已载入你提供的大学课表，学习任务避开课程与课前课后缓冲。" else "已按当前固定课程安排学习时间。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             classes.take(3).forEach{Text("${clock(it.startMinute)}–${clock(it.endMinute)}  ${it.name}",style=MaterialTheme.typography.bodyMedium)}
             if(classes.isEmpty())Text("这一天没有固定课程，按自己的节奏学习与休息。",style=MaterialTheme.typography.bodySmall)
             if(classes.size>3)DetailDisclosure("查看其余 ${classes.size-3} 项课程") {

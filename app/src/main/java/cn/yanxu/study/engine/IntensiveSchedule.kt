@@ -14,8 +14,9 @@ import kotlin.math.floor
  *   - 数学日：高数、线性代数、概率论与数理统计三支都学；
  *   - 408 日：数据结构、操作系统、计算机组成原理、计算机网络四支都学。
  * - 强度按真实可排专注容量兑现：目标 = 合法容量的 [TARGET_UTILIZATION]，
- *   容量分母是扣完课程、换课缓冲、用户挡期、已排任务与已过去时间后的真实可排专注分钟。
- * - 没有"无论多空都最多 180 分钟"的旧封顶；周末与空课日明显多于满课日。
+ *   容量分母是按 [ExamFocusMode] 口径扣完课程、换课缓冲、用户挡期、已排任务与已过去时间后的
+ *   真实可排专注分钟（默认「每天没有课」，所以不再用课程压低分母）。
+ * - 没有"无论多空都最多 180 分钟"的旧封顶；周末与普通工作日按同一套真实窗口计算。
  * - 放不下的内容只在内部记录（unplaced / infeasible），前台不展示缺口清单，也不误记完成。
  *
  * 本文件是"日结构"的唯一定义处。近程生成器（GentlePlanner / DailyPlanner）、
@@ -137,8 +138,18 @@ object IntensiveSchedule {
      */
     fun dayKind(s: StudySnapshot, date: LocalDate): DayKind {
         val saved = runCatching { s.record<Map<String, String>>(DAY_KIND_RECORD) }.getOrNull()
-        DayKind.of(saved?.get(date.toString()))?.let { return it }
-        val offset = ChronoUnit.DAYS.between(anchor(s), date)
+        return dayKindWith(saved.orEmpty(), anchor(s), date)
+    }
+
+    /**
+     * 日类型判定的唯一实现：[dayKind] 与实时顺延共用这一份，不复制第二套奇偶日期算法。
+     *
+     * @param overrides 已持久化的日类型覆盖表（日期 → "math" / "cs"），可为空。
+     * @param anchorDate 交替锚点：锚点当天是数学日，之后数学日 / 408 日交替。
+     */
+    fun dayKindWith(overrides: Map<String, String>, anchorDate: LocalDate, date: LocalDate): DayKind {
+        DayKind.of(overrides[date.toString()])?.let { return it }
+        val offset = ChronoUnit.DAYS.between(anchorDate, date)
         return if (floor(offset.toDouble() / 2.0) * 2.0 == offset.toDouble()) DayKind.MATH else DayKind.CS
     }
 
@@ -149,7 +160,8 @@ object IntensiveSchedule {
     /**
      * 当天**剩余**可排专注容量（分钟）。
      *
-     * 已经扣掉：课程、换课缓冲、用户明确挡期、已经排进去的任务、今天已经过去的分钟。
+     * 已经扣掉：用户明确挡期、已经排进去的任务、今天已经过去的分钟；
+     * 学校课程与课前课后缓冲按 [ExamFocusMode] 的口径处理（默认忽略课程占用，挡期始终保留）。
      * 吃饭、睡眠、正常休息由用户的可用时间窗口（StudyAvailability）承担，不在这里重复扣；
      * 块与块之间的休息按 [Planner.BREAK_MINUTES] 单独占时，不计入本容量。
      */
@@ -169,8 +181,8 @@ object IntensiveSchedule {
     }
 
     /**
-     * 当天**总**可排专注容量（分钟）：课程、换课缓冲、用户挡期、休息日都已经扣掉，
-     * 但**不扣**已经排进去的任务。
+     * 当天**总**可排专注容量（分钟）：课程、换课缓冲、用户挡期、休息日都已经按
+     * [ExamFocusMode] 的口径处理（默认忽略课程占用，挡期保留），但**不扣**已经排进去的任务。
      *
      * 90% 利用率的分母必须是它：用"扣掉已排任务后的剩余容量"做分母，等于
      * 拿剩下的空间去要求填满 90%，会永远填不满。
@@ -218,8 +230,12 @@ object IntensiveSchedule {
      *      避免同权重的支被稳定排序抢光余量。
      * 同权重在无其它约束时只差 1 分钟。容量较小时按合法容量收敛，分不到一个完整内容块
      * （< [MIN_BLOCK]）的分支放进 missingTracks，由调用方记内部原因，不伪造安排。
+     *
+     * [availableTracks]：当天**确实还有内容可排**的支。只有这些支参与分配：
+     * 没有内容的支拿到的份额会被白白浪费，把真正有内容的那一支挤掉。
+     * 传 null 表示按学习日类型的全部支分配（旧的默认行为）。
      */
-    fun allocate(target: Int, kind: DayKind): Allocation {
+    fun allocate(target: Int, kind: DayKind, availableTracks: List<String>? = null): Allocation {
         val tracks = tracksOf(kind)
         if (target <= 0) {
             return Allocation(emptyMap(), listOf("english") + tracks, "当天没有可排的专注容量")
@@ -230,25 +246,31 @@ object IntensiveSchedule {
             else -> ENGLISH_MIN_MINUTES
         }.coerceAtMost(target)
         val rest = target - english
-        val weights = when (kind) {
-            DayKind.MATH -> mapOf("math" to 3.0, "linear" to 2.0, "probability" to 2.0)
-            DayKind.CS -> mapOf("co" to 2.5, "net" to 2.5, "ds" to 2.0, "os" to 2.0)
-        }
-        val sum = weights.values.sum()
         val minutes = linkedMapOf<String, Int>("english" to english)
         val missing = mutableListOf<String>()
         if (rest <= 0) {
             return Allocation(minutes, tracks, "只够安排英语，今天没有主线支的份额")
         }
+        // 当天确实有内容可排的支；没有内容的支不参与分配，也不记成"排不下"。
+        val eligible = (availableTracks?.filter { it in tracks }?.distinct() ?: tracks)
+        if (eligible.isEmpty()) {
+            return Allocation(minutes, emptyList(), "当天没有可排的主线内容")
+        }
+        val allWeights = when (kind) {
+            DayKind.MATH -> mapOf("math" to 3.0, "linear" to 2.0, "probability" to 2.0)
+            DayKind.CS -> mapOf("co" to 2.5, "net" to 2.5, "ds" to 2.0, "os" to 2.0)
+        }
+        val weights = eligible.associateWith { allWeights.getValue(it) }
+        val sum = weights.values.sum()
         // 1) 各支精确浮点份额（共一份 rest + sum）。
-        val exact = tracks.associateWith { rest.toDouble() * weights.getValue(it) / sum }
+        val exact = eligible.associateWith { rest.toDouble() * weights.getValue(it) / sum }
         // 2) 向下取整得到 floor 份额，剩余整数按小数部分从大到小循环派发。
-        val placed = tracks.associateWith { exact.getValue(it).toInt() }.toMutableMap()
+        val placed = exact.mapValues { it.value.toInt() }.toMutableMap()
         var leftover = rest - placed.values.sum()
         // round-robin over the sorted key list so that ties between branches don't pile on the first.
-        val order = tracks.sortedWith(
-            compareByDescending<Double> { exact.getValue(it) - placed.getValue(it).toDouble() }
-                .thenBy { tracks.indexOf(it) }
+        val order = eligible.sortedWith(
+            compareByDescending<String> { exact.getValue(it) - placed.getValue(it).toDouble() }
+                .thenBy { eligible.indexOf(it) }
         )
         var roundIdx = 0
         while (leftover > 0) {

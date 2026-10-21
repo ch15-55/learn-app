@@ -182,7 +182,7 @@ class IntensiveAuditTableTest {
                 gson.toJson(StudyProgram(startDate = from.toString()))
             )
         )
-    )
+    ).pinAvoidCourses() // 2026-10-21 第零节：旧审计表按课程避让口径生成，显式钉在「避开上课时间」模式。
 
     // ------------------------------------------------------------------ 逐日统计
 

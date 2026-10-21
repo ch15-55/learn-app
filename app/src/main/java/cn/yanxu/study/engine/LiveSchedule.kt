@@ -3,8 +3,6 @@ package cn.yanxu.study.engine
 import cn.yanxu.study.data.*
 import java.time.LocalDate
 import java.time.LocalDateTime
-import java.time.temporal.ChronoUnit
-import kotlin.math.floor
 
 /** Reassign existing work, never regenerate its content or its assessment identity. */
 data class LiveScheduleResult(
@@ -65,12 +63,9 @@ object LiveSchedule {
         val dayKindOverrides = s.record<Map<String, String>>(IntensiveSchedule.DAY_KIND_RECORD).orEmpty()
         val anchorDate = IntensiveSchedule.anchor(s)
         val nodesById = s.nodes.associateBy { it.id }
-        fun dayKindOf(date: LocalDate): IntensiveSchedule.DayKind {
-            IntensiveSchedule.DayKind.of(dayKindOverrides[date.toString()])?.let { return it }
-            val offset = ChronoUnit.DAYS.between(anchorDate, date)
-            return if (floor(offset.toDouble() / 2.0) * 2.0 == offset.toDouble())
-                IntensiveSchedule.DayKind.MATH else IntensiveSchedule.DayKind.CS
-        }
+        // 日类型判定只有一份实现：实时顺延与生成阶段共用 [IntensiveSchedule.dayKindWith]。
+        fun dayKindOf(date: LocalDate): IntensiveSchedule.DayKind =
+            IntensiveSchedule.dayKindWith(dayKindOverrides, anchorDate, date)
         fun compatibleTrackDay(t: LearningTask, day: LocalDate): Boolean {
             val n = nodesById[t.nodeId] ?: return true
             val track = IntensiveSchedule.trackOf(n)
@@ -92,22 +87,39 @@ object LiveSchedule {
             return track == "english-vocabulary" || track == "english-reading"
         }
 
+        // 2026-10-21（R217-01/02）：一个任务放不下，只挡住**真正依赖它的下游**，
+        // 不再让"排不下"本身变成全局停止。依赖按知识点前置关系判断，不按处理顺序猜。
+        val prereqOf = s.nodes.associate { it.id to it.prerequisites.split(',').map { p -> p.trim() }.filter { p -> p.isNotBlank() } }
+        fun dependsOnBlocked(nodeId: String, blocked: Set<String>, seen: Set<String> = emptySet()): Boolean {
+            if (nodeId in blocked) return true
+            if (nodeId in seen) return false
+            return prereqOf[nodeId].orEmpty().any { dependsOnBlocked(it, blocked, seen + nodeId) }
+        }
+
         val placed = mutableListOf<Pair<LearningTask, TaskAssignment>>()
-        var cursorDay = today
-        var cursorMinute = notBefore
-        // R217-01：英语任务排在非英语任务之前，内部仍按原 (date, startMinute, id) 排序；
-        // 这样在 today 仅剩一个合法空档时，英语不会被非英语任务的 cursor 推到次日。
+        // R217-01：英语优先只用于**争取当前空档的优先权**，不再配合一个只前进的全局游标。
+        // 每一项独立任务都从它自己的时间下界（今天或它原本的日期）开始找最早的合法时段：
+        // 未来的英语不会把今天的数学顶走，已经移到未来的大块也不会挡住今天能塞下的独立小块。
         val ordered = candidates.sortedWith(compareBy<LearningTask>(
             { if (isEnglishTrack(it)) 0 else 1 },
             { it.date },
             { slotsByTask[it.id]?.startMinute ?: 1440 },
             { it.id }
         ))
+        val blockedNodes = mutableSetOf<String>()
         for (t in ordered) {
-            var day = maxOf(today, cursorDay, LocalDate.parse(t.date))
+            // 真正依赖未排进前置的下游不跳过，保持真实学习顺序。
+            if (dependsOnBlocked(t.nodeId, blockedNodes)) continue
+            var day = maxOf(today, LocalDate.parse(t.date))
             var found = false
             while (day <= end) {
                 val date = day.toString()
+                // R217-02：日类型与 track 不兼容时，在**计算和接受目标日 slot 之前**就跳到下一天。
+                // 有空档的 408 日不会再接收数学自动任务；用户手工固定的例外仍可保留指定日。
+                if (!compatibleTrackDay(t, day)) {
+                    day = day.plusDays(1)
+                    continue
+                }
                 // 今天已经过去的任务不占用"此刻之后"的额度，避免把早上的时间和现在的额度算两遍。
                 val endedBefore = if (day == today)
                     memory.assignments.filter { it.date == date && it.endMinute <= notBefore }.map { it.taskId }.toSet()
@@ -115,7 +127,8 @@ object LiveSchedule {
                 val used = memory.tasks.filter { it.date == date && it.status != "已延期" && it.id !in endedBefore }
                     .sumOf { it.minutes }
                 val collision = memory.tasks.any { it.date == date && it.nodeId == t.nodeId && it.kind == t.kind }
-                val floor = if (day == cursorDay) cursorMinute else 0
+                // 已过去的时间不能重新使用：今天的下界始终是"此刻之后"，不是上一次放置的游标。
+                val floor = if (day == today) notBefore else 0
                 val daySlots = memory.assignments.filter { it.date == date }
                 val assignedIds = daySlots.map { it.taskId }.toSet()
                 val dayMemory = memory.copy(tasks = memory.tasks.filter { it.id in assignedIds }, assignments = daySlots)
@@ -128,29 +141,29 @@ object LiveSchedule {
                         ?: TaskAssignment(t.id, t.id, date, slot.start, slot.start + t.minutes)
                     placed += task to assignment
                     memory = memory.copy(tasks = memory.tasks + task, assignments = memory.assignments + assignment)
-                    cursorDay = day
-                    cursorMinute = assignment.endMinute + Planner.BREAK_MINUTES
                     found = true
                     break
                 }
-                // R217-02：日类型与 track 不兼容时直接跳到下一天，不靠改标签或假完成。
-                if (!compatibleTrackDay(t, day)) {
-                    day = day.plusDays(1)
-                    continue
-                }
                 day = day.plusDays(1)
             }
-            // Keep the existing learning order: later prerequisites cannot jump an unplaced step.
-            if (!found) break
+            // 排不下就记下它的节点，只挡住依赖这条前置的下游；相互独立的任务继续排。
+            if (!found) blockedNodes += t.nodeId
         }
+        val chronological = placed.sortedWith(
+            compareBy<Pair<LearningTask, TaskAssignment>>({ it.second.date }, { it.second.startMinute }, { it.first.id })
+        ).toMutableList()
         // Unplaced records remain intact in Room. Avoid colliding with their original unique
         // (date,node,kind) keys if an earlier task was moved onto one of those dates.
-        while (placed.isNotEmpty()) {
-            val unplacedKeys = ordered.drop(placed.size).map { Triple(it.date, it.nodeId, it.kind) }.toSet()
-            val conflict = placed.indexOfFirst { (t, _) -> Triple(t.date, t.nodeId, t.kind) in unplacedKeys }
+        // 允许跳过失败任务后，"已放置"不再等于"有序列表的前缀"，未放入必须按 id 实算。
+        while (chronological.isNotEmpty()) {
+            val kept = chronological.map { it.first.id }.toSet()
+            val unplacedKeys = ordered.filter { it.id !in kept }.map { Triple(it.date, it.nodeId, it.kind) }.toSet()
+            val conflict = chronological.indexOfFirst { (t, _) -> Triple(t.date, t.nodeId, t.kind) in unplacedKeys }
             if (conflict < 0) break
-            placed.subList(conflict, placed.size).clear()
+            chronological.subList(conflict, chronological.size).clear()
         }
-        return LiveScheduleResult(placed.map { it.first }, placed.map { it.second }, ordered.drop(placed.size).map { it.id })
+        val keptIds = chronological.map { it.first.id }.toSet()
+        return LiveScheduleResult(chronological.map { it.first }, chronological.map { it.second },
+            ordered.filter { it.id !in keptIds }.map { it.id })
     }
 }

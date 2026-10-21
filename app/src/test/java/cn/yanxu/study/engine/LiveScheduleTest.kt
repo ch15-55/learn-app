@@ -13,11 +13,12 @@ class LiveScheduleTest {
         LearningTask(id, node, date, id, minutes, status = status, customSource = "单元：$node#0\n目标：同一小节")
     private fun slot(t: LearningTask, start: Int, manual: Boolean = false) =
         TaskAssignment(t.id, t.id, t.date, start, start + t.minutes, manual)
+    // 2026-10-21 第零节：本文件是**旧的课程避让回归**，显式钉在「避开上课时间」模式下继续验证。
     private fun snapshot(tasks: List<LearningTask>, slots: List<TaskAssignment>, budget: Int = 180) = StudySnapshot(
         profiles = listOf(UserProfile(startDate = today, dailyMinutes = budget, onboarded = true)),
         tasks = tasks, assignments = slots,
         availability = (1..7).flatMap { d -> listOf(StudyAvailability("$d-am", d, 540, 720), StudyAvailability("$d-pm", d, 1140, 1260)) }
-    )
+    ).pinAvoidCourses()
     private fun applied(s: StudySnapshot, r: LiveScheduleResult): StudySnapshot {
         val updates = r.tasks.associateBy { it.id }
         val changedIds = (r.tasks.map { it.id } + r.unplaced).toSet()

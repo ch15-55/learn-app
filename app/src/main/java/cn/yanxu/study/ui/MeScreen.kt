@@ -25,6 +25,7 @@ import cn.yanxu.study.data.*
 import cn.yanxu.study.guard.endExternalPicker
 import cn.yanxu.study.guard.launchExternalPicker
 import cn.yanxu.study.engine.StudyProgram
+import cn.yanxu.study.engine.ExamFocusMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -108,6 +109,13 @@ import java.time.LocalDate
             Text("${s.goal.examDate}${if(s.goal.provisional)"（预计日期，待官方公布）" else ""}")
             val todayTarget=program?.takeIf{it.enabled}?.minutes(s,LocalDate.now()) ?: -1
             Text(if(todayTarget>0)"双主线 · 今日目标 $todayTarget 分钟（当天可排容量的 90%）" else if(todayTarget==0)"双主线 · 今日没有可排容量，不安排学习" else "每天 ${s.profile.dailyMinutes} 分钟 · ${s.profile.startDate} 开始")
+            // 第零节：默认按「每天没有课」全力考研；这里保留一个简洁的恢复入口，切完不会被下次启动改回来。
+            val ignoreCourses=ExamFocusMode.ignoresCourses(s)
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+                Text(if(ignoreCourses)"按没有课安排（全力考研）" else "避开上课时间",Modifier.weight(1f))
+                Switch(ignoreCourses,{vm.setExamFocusMode(it)})
+            }
+            Text(ExamFocusMode.description(ignoreCourses),style=MaterialTheme.typography.bodySmall)
             TextButton({edit=true}){Text("编辑目标与规划规则")}
         } }
         item { SurfaceCard {

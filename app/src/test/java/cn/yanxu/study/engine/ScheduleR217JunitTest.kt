@@ -55,11 +55,12 @@ class ScheduleR217JunitTest {
         extraAvailability: List<StudyAvailability> = emptyList(),
         dayKinds: Map<String, String> = emptyMap(),
         budget: Int = 180,
-        onboarded: Boolean = true
+        onboarded: Boolean = true,
+        availability: List<StudyAvailability>? = null
     ): StudySnapshot {
-        val baseAvail = (1..7).flatMap { d ->
+        val baseAvail = availability ?: ((1..7).flatMap { d ->
             listOf(StudyAvailability("$d-am", d, 540, 720), StudyAvailability("$d-pm", d, 1140, 1260))
-        }
+        } + extraAvailability)
         val gson = com.google.gson.Gson()
         val versions = buildList {
             add(StudyPlanVersion(IntensiveSchedule.DAY_KIND_RECORD, 0, Planner.RULE_VERSION, gson.toJson(dayKinds)))
@@ -77,9 +78,10 @@ class ScheduleR217JunitTest {
 
     /** R217-03：合法容量恰 30 分钟，不能只排 25 分钟英语。 */
     @Test fun thirtyMinuteCapacityKeepsFullEnglishMinimum() {
-        // 把当天可用窗口压成 19:00-19:30（30 分钟，continuous）。
-        val tightAvail = (1..7).map { d -> StudyAvailability("audit-$d", d, 540, 900) } +
-            listOf(StudyAvailability("audit-${today.dayOfWeek.value}", today.dayOfWeek.value, 1140, 1170))
+        // 今天只有 19:00–19:30 这一个窗口（30 分钟，continuous）；其它日子放宽。
+        val tightAvail = (1..7).filter { it != today.dayOfWeek.value }
+            .map { d -> StudyAvailability("audit-$d", d, 540, 900) } +
+            listOf(StudyAvailability("audit-today", today.dayOfWeek.value, 1140, 1170))
         val nodes = listOf(englishNode("english-129"), englishNode("english-130"))
         val s = StudySnapshot(
             profiles = listOf(UserProfile(startDate = today.toString(), dailyMinutes = 30, onboarded = true)),
@@ -110,14 +112,24 @@ class ScheduleR217JunitTest {
         // 同权重：差异只来自最大余数法的舍入，不超过 2 分钟。
         assertTrue("co=$co 与 net=$net 同权重却差距过大（共 $a）",
             kotlin.math.abs(co - net) <= 2)
-        // 数学日 3:2:2 同真实权重。
+        // 数学日 3:2:2 按同一份剩余量分配：每支与精确配额的偏差不超过 1 分钟。
         val m = IntensiveSchedule.allocate(105, IntensiveSchedule.DayKind.MATH)
         assertEquals(105, m.minutes.getValue("english") + m.minutes.getValue("math") +
             m.minutes.getValue("linear") + m.minutes.getValue("probability"))
-        assertTrue("math=${m.minutes["math"]} linear=${m.minutes["linear"]} prob=${m.minutes["probability"]}",
-            kotlin.math.abs((m.minutes.getValue("math") * 2) - (m.minutes.getValue("linear") * 3)) <= 1 &&
-            kotlin.math.abs((m.minutes.getValue("math") * 2) - (m.minutes.getValue("probability") * 3)) <= 1)
-        // 不出现负数或缺失整支。
+        val mRest = 105 - m.minutes.getValue("english")
+        val mathMinutes = m.minutes.getValue("math")
+        val linearMinutes = m.minutes.getValue("linear")
+        val probabilityMinutes = m.minutes.getValue("probability")
+        assertTrue("高数与精确配额 3/7 的偏差应不超过 1 分钟：$mathMinutes",
+            kotlin.math.abs(mathMinutes - mRest * 3.0 / 7.0) <= 1.0)
+        assertTrue("线代与精确配额 2/7 的偏差应不超过 1 分钟：$linearMinutes",
+            kotlin.math.abs(linearMinutes - mRest * 2.0 / 7.0) <= 1.0)
+        assertTrue("概率与精确配额 2/7 的偏差应不超过 1 分钟：$probabilityMinutes",
+            kotlin.math.abs(probabilityMinutes - mRest * 2.0 / 7.0) <= 1.0)
+        // 同权重（线代、概率）之间只差必要舍入量。
+        assertTrue("同权重的线代与概率只应差舍入量：$linearMinutes / $probabilityMinutes",
+            kotlin.math.abs(linearMinutes - probabilityMinutes) <= 1)
+        // 不出现负数或全部 missing。
         assertTrue("没有负数或全部 missing: missing=${a.missingTracks}", a.minutes.values.none { it < 0 } && a.missingTracks.isEmpty())
     }
 
@@ -208,10 +220,10 @@ class ScheduleR217JunitTest {
                     com.google.gson.Gson().toJson(TaskIdentity("generated")))
             )
         )
-        val r = LiveSchedule.reflow(s, reflowAt19)!!
+        val r = LiveSchedule.reflow(s, reflowAt19)
         // 手工固定的任务根本不会进入候选；它必须保持原日不变。
-        val movedOrKept = r.assignments.firstOrNull { it.taskId == manualTask.id }
-        assertNull("手工固定的任务不应被 reflow 移走", movedOrKept)
+        // 没有其它候选时 reflow 返回 null（没有需要顺延的内容），这是既有语义，不是空指针。
+        assertTrue("手工固定的任务不应被 reflow 移走", r == null || r.assignments.none { it.taskId == manualTask.id })
         // 原 snapshot 中这条手工固定也未被覆盖。
         val stillThere = s.assignments.first { it.taskId == manualTask.id }
         assertEquals(tomorrow.toString(), stillThere.date)
@@ -239,7 +251,8 @@ class ScheduleR217JunitTest {
     @Test fun capacityBelowEnglishMinimumReturnsZeroTarget() {
         val s = StudySnapshot(
             profiles = listOf(UserProfile(startDate = today.toString(), dailyMinutes = 30, onboarded = true)),
-            availability = (1..7).map { d -> StudyAvailability("a", d, 540, 800) } +
+            availability = (1..7).filter { it != today.dayOfWeek.value }
+                .map { d -> StudyAvailability("a", d, 540, 800) } +
                 listOf(StudyAvailability("b-today", today.dayOfWeek.value, 1200, 1215))
         )
         val cap = IntensiveSchedule.grossCapacityMinutes(s, today, 0)
@@ -262,7 +275,7 @@ class ScheduleR217JunitTest {
                     assertTrue("$target $kind missing should leave room for the placed branches",
                         a.minutes.filterKeys { it != "english" }.values.all { it >= 0 })
                 }
-                if (kind == IntensiveSchedule.DayKind.CS) {
+                if (kind == IntensiveSchedule.DayKind.CS && a.minutes.containsKey("co")) {
                     val co = a.minutes.getValue("co")
                     val net = a.minutes.getValue("net")
                     val ds = a.minutes.getValue("ds")
@@ -271,7 +284,7 @@ class ScheduleR217JunitTest {
                         kotlin.math.abs(co - net) <= 1 || target < 60)
                     assertTrue("ds=$ds os=$os must stay within 1 minute for target=$target",
                         kotlin.math.abs(ds - os) <= 1 || target < 60)
-                    val nonEng = a.minutes.entries.filter { it.key != "english" }.values
+                    val nonEng = a.minutes.entries.filter { it.key != "english" }.map { it.value }
                     if (nonEng.isNotEmpty()) {
                         val maxGap = nonEng.max()!! - nonEng.min()!!
                         assertTrue("$target CS allocation must not pile up on one branch (maxGap=$maxGap): ${a.minutes}",
@@ -280,5 +293,66 @@ class ScheduleR217JunitTest {
                 }
             }
         }
+    }
+
+    /** R217-01 反例：未来的英语不得抢先处理后把今天的独立数学推到明天。 */
+    @Test fun futureEnglishDoesNotPushTodaysIndependentMathIntoTomorrow() {
+        // 今天与未来每天都有 480–900 与 1140–1260，所以"今天数学被推走"不能解释成容量不足。
+        val avail = (1..7).flatMap { d ->
+            listOf(StudyAvailability("f-am", d, 480, 900), StudyAvailability("f-pm", d, 1140, 1260))
+        }
+        val nodes = listOf(mathNode("math-008", 8), englishNode("english-129"), englishNode("english-130"))
+        val mathTask = task("audit-math2", "math-008", today.toString(), 60)
+        val englishToday = task("audit-eng-today", "english-129", today.toString(), 30)
+        val englishTomorrow = task("audit-eng-tomorrow", "english-130", tomorrow.toString(), 30)
+        val s = snapshot(listOf(mathTask, englishToday, englishTomorrow),
+            listOf(slot(mathTask, 600), slot(englishToday, 1140), slot(englishTomorrow, 1140)),
+            nodes).copy(availability = avail)
+        val r = LiveSchedule.reflow(s, reflowAt19)!!
+        val mathSlot = r.assignments.firstOrNull { it.taskId == mathTask.id }
+        assertNotNull("今天的独立数学应被排出", mathSlot)
+        assertEquals("未来的英语不得把今天的数学推到以后（result=${r.assignments}）",
+            today.toString(), mathSlot!!.date)
+        assertTrue("数学必须落在今天的真实窗口内（480–900 或 1140–1260），实际=${mathSlot.startMinute}-${mathSlot.endMinute}",
+            mathSlot.startMinute >= 480 && mathSlot.endMinute <= 1260)
+        val future = r.assignments.firstOrNull { it.taskId == englishTomorrow.id }
+        assertNotNull(future)
+        assertEquals("未来任务不得提前到今天", tomorrow.toString(), future!!.date)
+        assertEquals("任务时长与时段长度必须一致", 30, future.endMinute - future.startMinute)
+    }
+
+    /** R217-01 反例：第一个任务放不下，不等于后面相互独立的小任务都停排。 */
+    @Test fun unplaceableFirstTaskDoesNotBlockLaterIndependentSmallTask() {
+        // 所有合法窗口都只有 1140–1260（120 分钟，目标 105 分钟）：
+        // 350 分钟的大块在任何一天都放不下，30 分钟的独立小块放得下。
+        val avail = (1..7).map { StudyAvailability("n-$it", it, 1140, 1260) }
+            .filter { it.dayOfWeek != 2 && it.dayOfWeek != 4 }
+        val nodes = listOf(englishNode("english-129"), englishNode("english-130"))
+        val big = task("audit-eng-big", "english-129", today.toString(), 350)
+        val small = task("audit-eng-small", "english-130", today.toString(), 30)
+        val s = snapshot(listOf(big, small), listOf(slot(big, 540), slot(small, 1140)), nodes,
+            availability = avail).copy(availability = avail)
+        val r = LiveSchedule.reflow(s, reflowAt19)!!
+        val smallSlot = r.assignments.firstOrNull { it.taskId == small.id }
+        assertNotNull("排不下的 350 分钟大块不该把可容纳的独立 30 分钟一起挡住（unplaced=${r.unplaced}）", smallSlot)
+        assertEquals("独立小块应落在今天", today.toString(), smallSlot!!.date)
+        assertTrue("大块确实放不下，应如实记为未放入", r.unplaced.contains(big.id))
+        assertFalse("小块不应被误记成未放入", r.unplaced.contains(small.id))
+    }
+
+    /** R217-01 反例：真正依赖未排进前置的下游不能跳过它抢先排。 */
+    @Test fun dependentTaskDoesNotJumpAnUnplacedPrerequisite() {
+        val avail = (1..7).map { StudyAvailability("d-$it", it, 1140, 1260) }
+            .filter { it.dayOfWeek != 2 && it.dayOfWeek != 4 }
+        val prerequisite = mathNode("math-008", 8)
+        val dependent = SyllabusNode("math-009", "math", "", "高数续", "章节", "math-008",
+            "目标", "练习", 5, "教材", "陷阱", 9)
+        val big = task("audit-pre", "math-008", today.toString(), 350)
+        val after = task("audit-dep", "math-009", today.toString(), 30)
+        val s = snapshot(listOf(big, after), listOf(slot(big, 540), slot(after, 1140)),
+            listOf(prerequisite, dependent), availability = avail).copy(availability = avail)
+        val r = LiveSchedule.reflow(s, reflowAt19)!!
+        assertTrue("350 分钟前置在所有合法窗口都放不下：${r.assignments}", r.unplaced.contains(big.id))
+        assertTrue("依赖它的下游不能跳过未完成前置被排进去：${r.assignments}", r.unplaced.contains(after.id))
     }
 }

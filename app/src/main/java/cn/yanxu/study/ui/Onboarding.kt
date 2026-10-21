@@ -47,12 +47,12 @@ import java.time.LocalDate
                 SurfaceCard { Text("11408 · 长期目标 410 分"); Text("数学一 135 · 408 130 · 英语一 75 · 政治 70。可在「我的」中修改；目标不代表录取保证。",style=MaterialTheme.typography.bodySmall) }
             }
             1 -> { Choice("选择当前基础",listOf("从基础重建开始","课程学过，但需要系统巩固","能做基础题，想逐项摸底"),base,{base=it}); Text("这个选择只用于引导，实际掌握度由你的摸底与后续独立练习建立。"); Text("摸底可跳过，之后在知识树逐项确认。") }
-            2 -> { Field("每天学习总时长参考（25–360 分钟）",minutes,{minutes=it}); Text("这个数字只是你的整体目标参考。每天实际排多少由当天真实可排容量决定：课程、挡期与正常作息先扣掉，剩余容量的约 90% 排进去。从第一天就是高强度，不再从 25 分钟起步往上加，也没有 180 分钟封顶。"); Text("你提供的课表优先；数学优先白天、408（计组计网、数据结构、操作系统）优先下午、英语优先晚上，无合适时段才换时段。忙课日不追赶。")
+            2 -> { Field("每天学习总时长参考（25–360 分钟）",minutes,{minutes=it}); Text("这个数字只是你的整体目标参考。每天实际排多少由当天真实可排容量决定：个人挡期与正常作息先扣掉，剩余容量的约 90% 排进去。默认按「每天没有课」计算，不再为课程压低分母；从第一天就是高强度，不再从 25 分钟起步往上加，也没有 180 分钟封顶。"); Text("英语优先晚上；数学优先白天、408（计组计网、数据结构、操作系统）优先下午，无合适时段才换时段。")
                 val chosen=minutes.toIntOrNull()
                 if(chosen!=null)Text("参考值 $chosen 分钟/天；当天实际安排以真实容量为准。",style=MaterialTheme.typography.bodySmall) }
             3 -> {
-                Text(if(s.courses.any{it.id.startsWith("personal:")})"已载入的课表会直接用于安排，不会被另一份预设课表覆盖。保存前仍可以改。" else "还没有载入课表。可以先补充固定课，计划会避开这些时间。")
-                if(s.courses.isNotEmpty())Text("已载入 ${s.courses.distinctBy{listOf(it.name,it.dayOfWeek,it.startMinute,it.endMinute)}.size} 组课程，按实际周次避让。")
+                Text(if(s.courses.any{it.id.startsWith("personal:")})"已载入的课表会直接用于安排，不会被另一份预设课表覆盖。保存前仍可以改。" else "还没有载入课表。可以先补充固定课；默认按「每天没有课」全力考研，课表照常保存，也可以在设置里切回避让。")
+                if(s.courses.isNotEmpty())Text("已载入 ${s.courses.distinctBy{listOf(it.name,it.dayOfWeek,it.startMinute,it.endMinute)}.size} 组课程，按实际周次显示；${if(cn.yanxu.study.engine.ExamFocusMode.ignoresCourses(s))"当前不占用学习时间" else "排程按实际周次避让"}。")
                 s.courses.distinctBy{listOf(it.name,it.dayOfWeek,it.startMinute,it.endMinute)}.take(5).forEach{Text("${it.name} · 周${it.dayOfWeek} ${clock(it.startMinute)}–${clock(it.endMinute)}")}
                 OutlinedButton({courseDialog=true}){Text("添加课程 / 不可学习时间")}
                 Text("可以稍后在「计划 → 课表」里继续设置。",style=MaterialTheme.typography.bodySmall)

@@ -21,11 +21,12 @@ import java.time.LocalDate
 class PlannerTest {
     private val day=LocalDate.of(2026,10,17)
     private fun node(id:String,subject:String="math",prereq:String="",order:Int=0)=SyllabusNode(id,subject,"chapter",id,"chapter",prereq,"concept","practice",5,"resource","pitfall",order)
+    // 2026-10-21 第零节：本文件是**旧的课程避让回归**，显式钉在「避开上课时间」模式下继续验证。
     private fun sample()=StudySnapshot(profiles=listOf(UserProfile(startDate=day.toString(),onboarded=true)),goals=listOf(ExamGoal()),
         nodes=listOf(node("math-1"),node("math-2",prereq="math-1",order=1),node("cpp-1","cpp"),
             node("english-129","english"),node("english-130","english",order=1),
             node("cs-097","cs"),node("cs-118","cs",order=1),node("cs-081","cs",order=2),node("cs-108","cs",order=3)),
-        availability=(1..7).map{StudyAvailability("$it",it,540,720)})
+        availability=(1..7).map{StudyAvailability("$it",it,540,720)}).pinAvoidCourses()
 
     @Test fun deterministicBudgetAndNoOverlap() {
         val s=sample();val a=Planner.generate(s,day);val b=Planner.generate(s,day)

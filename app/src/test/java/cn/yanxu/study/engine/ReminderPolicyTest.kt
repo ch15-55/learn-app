@@ -12,12 +12,13 @@ class ReminderPolicyTest {
     private val profile = UserProfile(semesterStart = semester)
     private val node = SyllabusNode("n1", "math", "", "极限", "", "", "", "", 0, "", "", 1)
 
+    // 2026-10-21 第零节：本文件是**旧的课程避让回归**，显式钉在「避开上课时间」模式下继续验证。
     private fun snapshot(
         courses: List<CourseSchedule> = emptyList(),
         tasks: List<LearningTask> = emptyList(),
         reviews: List<ReviewSchedule> = emptyList(),
         versions: List<StudyPlanVersion> = emptyList()
-    ) = StudySnapshot(profiles = listOf(profile), nodes = listOf(node), tasks = tasks, courses = courses, reviews = reviews, versions = versions)
+    ) = StudySnapshot(profiles = listOf(profile), nodes = listOf(node), tasks = tasks, courses = courses, reviews = reviews, versions = versions).pinAvoidCourses()
 
     @Test fun `reminder moves to next day after preferred time`() {
         val plan = snapshot().planReminder(LocalDateTime.parse("2026-10-19T20:00"), 19)

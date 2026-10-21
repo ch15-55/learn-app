@@ -45,8 +45,8 @@ fun StudySnapshot.checkSwap(a: LearningTask, b: LearningTask, today: LocalDate =
 
     fun blocked(date: String, start: Int, end: Int, selfId: String): String? {
         val day = LocalDate.parse(date)
-        val semester = runCatching { LocalDate.parse(profile.semesterStart) }.getOrDefault(day)
-        courses.filter { courseActiveOn(it, day) }.forEach { c ->
+        // 第零节：手工重排与默认生成、实时顺延共用同一排程口径，课程不再在忽略模式下挡回时段。
+        courses.filter { courseActiveOn(it, day) }.filter { ExamFocusMode.occupies(this, it) }.forEach { c ->
             if (start < c.endMinute + Planner.COURSE_BUFFER && end > c.startMinute - Planner.COURSE_BUFFER) {
                 return "与课程「${c.name}」冲突"
             }

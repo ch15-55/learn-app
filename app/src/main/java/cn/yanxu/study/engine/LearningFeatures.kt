@@ -134,7 +134,8 @@ fun StudySnapshot.quick15(now: LocalDateTime, date: String = now.toLocalDate().t
     val day = runCatching { LocalDate.parse(date) }.getOrNull()
         ?: return QuickStep(null, "", 0, "日期无效，不能推荐任务。")
     val nowMinute = now.hour * 60 + now.minute
-    val classes = courses.filter { courseActiveOn(it, day) }
+    // 第零节：按「每天没有课」的口径，课程不再把当前空档挡回去；个人挡期与可用时间窗口照旧。
+    val classes = courses.filter { courseActiveOn(it, day) }.filter { ExamFocusMode.occupies(this, it) }
     if (classes.any { nowMinute >= it.startMinute - Planner.COURSE_BUFFER && nowMinute < it.endMinute + Planner.COURSE_BUFFER }) {
         return QuickStep(null, "", 0, "现在正在上课或处于课前课后缓冲，不把学习塞进这个空档。")
     }

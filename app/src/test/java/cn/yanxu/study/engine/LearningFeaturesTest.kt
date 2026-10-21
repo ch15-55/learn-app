@@ -57,7 +57,7 @@ class LearningFeaturesTest {
         assignments = assignments,
         courses = courses,
         availability = availability
-    )
+    ).pinAvoidCourses() // 2026-10-21 第零节：旧的课程避让回归，显式钉在「避开上课时间」模式。
 
     // F03 / C07 -----------------------------------------------------------------
     @Test

@@ -41,7 +41,7 @@ class FoundationHorizonTest {
         goals = listOf(ExamGoal(examDate = exam, provisional = true)),
         nodes = nodes, tasks = tasks, assignments = assignments, versions = versions, courses = courses, subjects = subjects,
         availability = availability, mastery = mastery, attempts = attempts
-    )
+    ).pinAvoidCourses() // 2026-10-21 第零节：旧的课程避让回归，显式钉在「避开上课时间」模式。
 
     private fun pure(s: StudySnapshot): FoundationProjection {
         val mastery = s.mastery; val versions = s.versions; val tasks = s.tasks; val attempts = s.attempts

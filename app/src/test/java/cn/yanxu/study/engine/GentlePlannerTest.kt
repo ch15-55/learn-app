@@ -21,11 +21,12 @@ class GentlePlannerTest {
     private val day=LocalDate.of(2026,10,17)
     private val assets=File(requireNotNull(System.getProperty("yanxu.assets")))
     private val gson=Gson()
+    // 2026-10-21 第零节：本文件是**旧的课程避让回归**，显式钉在「避开上课时间」模式下继续验证。
     private fun sample():StudySnapshot {
         val nodes=JsonParser.parseString(File(assets,"curriculum.json").readText()).asJsonObject.getAsJsonArray("nodes").map{gson.fromJson(it,SyllabusNode::class.java)}
         return StudySnapshot(profiles=listOf(UserProfile(startDate=day.toString(),onboarded=true)),nodes=nodes,
             availability=(1..7).flatMap{d->listOf(StudyAvailability("$d-a",d,540,720),StudyAvailability("$d-b",d,840,1020),StudyAvailability("$d-c",d,1140,1260))},
-            versions=listOf(StudyPlanVersion(StudyProgram.ID,0,Planner.RULE_VERSION,gson.toJson(StudyProgram(startDate=day.toString())))))
+            versions=listOf(StudyPlanVersion(StudyProgram.ID,0,Planner.RULE_VERSION,gson.toJson(StudyProgram(startDate=day.toString()))))).pinAvoidCourses()
     }
     private fun trackOf(s:StudySnapshot,nodeId:String)=IntensiveSchedule.trackOf(s.nodes.first{it.id==nodeId})
     @Test fun oneDayCoversEnglishAndAllThreeMathBranches() {
