@@ -957,7 +957,7 @@ class AiUiComfortDeviceTest {
                 "[$label] 键盘弹起后附件入口必须可见：${attachWithIme.firstOrNull()?.boundsInRoot}（键盘上沿 $imeTop）",
                 attachWithIme.isNotEmpty() && fullyReachable(attachWithIme.first().boundsInRoot, imeTop)
             )
-            shot("u03-${label}-ime")
+            shot("u03-${layoutSlug(label)}-ime")
 
             // 输入中文草稿 → 立刻返回 → 再进入原会话：草稿与附件不丢，不误发送。
             val typed = "合成草稿[$label] 中文输入"
@@ -973,9 +973,18 @@ class AiUiComfortDeviceTest {
             assertTrue("[$label] 重新进入不得新建会话", snapshot().chatSessions().size <= sessionsBefore + 1)
             assertEquals("[$label] 草稿输入不得触发任何工具执行", AiActionRecord.PREVIEW, actionStatus(actUpdate))
             assertEquals("[$label] 重新进入后生词 A 不得被改动", VOCAB_A_OLD, meaningOf(vocabA))
-            shot("u03-${label}-draft")
+            shot("u03-${layoutSlug(label)}-draft")
         }
         applyLayout(1.0f, 0)
+    }
+
+    /** 证据文件名用 ASCII（中文名在 adb pull 时编码不稳，拉不回来）。 */
+    private fun layoutSlug(label: String): String = when (label) {
+        "正常字号竖屏" -> "normal-portrait"
+        "1.3 倍竖屏" -> "scale13-portrait"
+        "2 倍竖屏" -> "scale2-portrait"
+        "约 400dp 横屏" -> "landscape-400dp"
+        else -> label.replace(Regex("[^A-Za-z0-9-]"), "_")
     }
 
     private fun showIme(): Boolean {
