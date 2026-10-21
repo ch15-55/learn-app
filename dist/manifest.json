@@ -1,30 +1,36 @@
 {
   "name": "YanXu",
-  "version": "2.0.14",
-  "versionCode": 57,
-  "builtAt": "2026-10-21T09:54:48+08:00",
+  "version": "2.0.15",
+  "versionCode": 58,
+  "builtAt": "2026-10-21T12:43:27+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 19066987,
-  "sha256": "bcb798d15cc078dcb2b350466c8b1211f251de6ff073e464d5b90683bb7916cf",
+  "bytes": 19083396,
+  "sha256": "b14d89c53e30c5b2c9d188e5387d535641233e9ced2a9e9bb6029ef81a8775fe",
   "minSdk": 26,
   "targetSdk": 36,
-  "sourceCommit": "bdb864e9d0cd831a30b90e793d2737baf63f4b95",
-  "previousReleaseSha256": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
-  "previousRelease": "2.0.13 / versionCode 56",
+  "sourceCommit": "31a22984ac7284760db2e5f2a118e502691d9cd6",
+  "previousReleaseSha256": "bcb798d15cc078dcb2b350466c8b1211f251de6ff073e464d5b90683bb7916cf",
+  "previousRelease": "2.0.14 / versionCode 57",
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
     "v1": false,
     "v2": true,
     "v3": true,
-    "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
+    "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+    "note": "Same signing key as 2.0.14; certificate digest unchanged, so in-place upgrade keeps user data."
   },
   "change": {
-    "summary": "修掉真实 AI 入口竞态：会话列表刷新不再抹掉刚创建的会话，用户在 AI 助手页的第一条消息不会再被拒。",
+    "summary": "修掉真实 AI 使用中的两项问题：局部否定不再把整轮判成只读（对象/字段级保护落到执行边界），模型可见工具目录写明查询条数上限与缺省行为并与执行器共用同一份定义，另加至多一次纯参数失败的受控纠正回合。",
     "files": [
+      "app/src/main/java/cn/yanxu/study/data/AiScope.kt",
+      "app/src/main/java/cn/yanxu/study/data/AiActions.kt",
+      "app/src/main/java/cn/yanxu/study/data/AiActionRepository.kt",
+      "app/src/main/java/cn/yanxu/study/data/AiLocalData.kt",
+      "app/src/main/java/cn/yanxu/study/data/ChatRecords.kt",
       "app/src/main/java/cn/yanxu/study/ui/StudyViewModel.kt"
     ],
     "schemaChanged": false,
@@ -32,22 +38,28 @@
     "localDataScopeChanged": false
   },
   "tests": {
-    "unit": 557,
-    "unitClasses": 77,
+    "unit": 39,
+    "unitClasses": 3,
     "unitFailed": 0,
     "unitSkipped": 0,
     "unitVariant": "release",
-    "releaseDevice": 38,
+    "unitSuites": [
+      "AiScopeTest (13)",
+      "AiProtocolTest (14)",
+      "AiLocalDataTest (12)"
+    ],
+    "releaseDevice": 35,
     "releaseDeviceFailed": 0,
     "releaseDeviceSkipped": 0,
     "releaseDeviceSuites": [
-      "AiLocalDataDeviceTest (13)",
-      "AiActionDeviceTest (8)",
+      "AiScopeDeviceTest (6)",
       "AiActionNewToolsTest (8)",
-      "SimulatedModelChatClosureTest (9, 受控替身模型驱动，非真实 DeepSeek)"
+      "AiActionDeviceTest (8)",
+      "AiLocalDataDeviceTest (13)"
     ],
-    "evidence": "requirements/evidence/real-ai-e2e-20261021/",
-    "note": "Targeted AI data/protocol/entity-route/context unit tests and the AI device suites on this release package only; historical full-app results are not inherited."
+    "releaseDeviceNote": "Run on this release candidate on the round's own AVD yanxu-live-reflow (emulator-5679); other host emulators untouched.",
+    "evidence": "requirements/evidence/real-ai-negation-fix-20261021/",
+    "note": "Targeted AI authorization/protocol/catalog unit tests and the AI device suites on this release package only; historical full-app results are not inherited."
   },
   "lint": {
     "vital": "passed inside final assembleRelease",
@@ -55,32 +67,29 @@
   },
   "ai": {
     "toolRegistry": 40,
-    "newTools": [
-      "data.query",
-      "data.update",
-      "data.delete"
-    ],
     "localDataTypes": 15,
     "paidGenerationCalls": 0,
     "realGenerationVerified": false,
-    "realGenerationBlockedBy": "本项目没有有效凭据；用户本轮明确不提供密钥且不允许任何付费调用",
+    "realGenerationBlockedBy": "本轮环境没有可安全提供的本项目凭据；未使用替身模型冒充真实服务",
+    "realRecheckHarness": "app/src/androidTest/java/cn/yanxu/study/RealDeepSeekNegationQueryTest.kt（opt-in，一次性回环内存通道，请求预算 10）",
     "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
   },
   "upgrade": {
-    "note": "2.0.13 was installed first, then upgraded in place with -r (no uninstall, no pm clear); firstInstallTime preserved and the learning profile/plan still present after upgrade. No full seeded historical upgrade chain claimed."
+    "note": "2.0.14 was installed first and launched, then upgraded in place with -r (no uninstall, no pm clear); firstInstallTime preserved and StudyPlanVersion rows stayed 12 -> 12 -> 12 after relaunch. Narrow check on one synthetic AVD only; no seeded historical upgrade chain claimed."
   },
   "packageValidation": false,
-  "packageValidationNote": "Legacy package_validation.py full-suite gates not rerun; aapt badging, apksigner, zipalign and the installed base.apk identity independently verified.",
+  "packageValidationNote": "Legacy package_validation.py full-suite gates not rerun; aapt2 badging, apksigner, and the installed base.apk identity independently verified.",
   "installedBaseApkSha256Matches": true,
   "questionAssetsChanged": false,
   "notRunThisVersion": [
-    "real DeepSeek model end-to-end",
+    "real DeepSeek turns for the two fixed instructions (credential pending)",
     "real image upload and multimodal recognition",
     "full application regression",
     "seeded historical upgrade chain",
     "physical device",
     "TalkBack",
-    "performance p50/p95"
+    "performance p50/p95",
+    "full UI click journey for the confirm/undo result cards"
   ],
-  "report": "requirements/acceptance-real-ai-end-to-end.md"
+  "report": "requirements/acceptance-real-ai-negation-and-query-fix.md"
 }
