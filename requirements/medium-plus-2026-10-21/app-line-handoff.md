@@ -90,6 +90,28 @@
 
 ### 执行动作
 
+**可执行入口（本轮新增）**：`tools/rebuild_assets.py`——默认 **dry-run**，
+把两个生成器拦在内存里跑完、先出差异报告，**正式资产一字未动**（已用 SHA256 前后比对实测：
+
+```
+python tools/rebuild_assets.py
+→ task_quizzes.json        节点 150，题目 1500
+→ horizon_task_quizzes.json 卷 380，题目 1900
+→ dry-run 结束：正式资产**未被修改**
+```
+
+确认差异无误后才真正落盘（需显式加 `--write --yes`）：
+
+```
+python tools/rebuild_assets.py --write --yes
+```
+
+落盘前脚本会自检：节点数必须 150、知识点题数必须 1500、任务卷必须 380 卷 / 1900 题，
+任一不符就中止。差异报告落在 `requirements/medium-plus-2026-10-21/asset-rebuild-report.json`。
+
+> 注意：`app/src/main/assets/curriculum.json` 的 `prerequisites` 近期被**另一条线**（排程调整）
+> 改过，与题库无关；重建题库资产**不需要**动它。
+
 ```powershell
 # 前置条件：阶段二 50 组全部完成，且 V-1~V-12 验收通过
 python tools/build_horizon_quizzes.py       # 写资产 + requirements/evidence/1.7.13-quiz-coverage.json

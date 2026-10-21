@@ -40,6 +40,7 @@
 | 取题器 5 题唯一性修复 | `app/src/main/java/cn/yanxu/study/engine/TaskQuiz.kt` | 修同题重复抽取；新增 `QuizBankMediumPlusTest`（6 项全过） |
 | 应用题取值修复 | `app/src/main/java/cn/yanxu/study/engine/AppliedQuiz.kt` | 修 cs-126 慢启动轮数、cs-105 流水线加速比；新增 `AppliedQuizMediumPlusTest`（15 节点 × 200 种子全过） |
 | 打包缺口量化 | `tools/diff_generated_assets.py` | 只读工具：拦截 `Path.write_text`，让生成器在内存里跑完逐题比对，**正式 assets 一字未动** |
+| 资产重建入口 | `tools/rebuild_assets.py` | **默认 dry-run**，先出差异报告；`--write --yes` 才落盘；落盘前自检 150 节点 / 1500 题 / 380 卷 / 1900 题 |
 
 ## 四、机器闸门（阶段二两道缺一不可）
 
