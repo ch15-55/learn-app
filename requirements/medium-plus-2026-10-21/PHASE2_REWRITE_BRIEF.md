@@ -10,6 +10,12 @@
    阶段一是 25 组、阶段二是 50 组，两边组号并不一一对应）。
    阶段一 25 组、阶段二 50 组是**同一批源稿的两种切分**；先按 `dir` 在台账中定位你的源稿。
    台账中每个源稿的 `questions[]` 给出该题 `status` 与 `rewriteDirective`。
+   > **更省事的办法**：中心已经把「你这组需要的台账记录」抽成一个小文件
+   > `build/p2digests/<你的组号>.json`（按 `dir` 列好每份源稿、每道题的 `status` /
+   > `optionTruth` / `answerCheck` / `difficultyRationale` / `currentKnowledgeUse` /
+   > `rewriteDirective` / `evidence`，以及源稿位置）。直接读它即可；
+   > 文件不存在就自己跑一次 `python tools/extract_phase1_digest.py <你的组号>` 生成。
+   > **不要遍历全部 25 份阶段一台账**，也不必自己写解析脚本。
 3. 判定标准：`requirements/medium-plus-2026-10-21/AUDIT_CRITERIA.md`（**先读完再动手**）。
 4. 格式规范：`drafts/task-quizzes/AUTHORING-H6.md`（任务卷三件套）、`drafts/quiz-rework/_SPEC.md`（知识点稿槽位）。
    逐题检查要求：`requirements/quiz-revision-check-requirements.md`。
@@ -72,7 +78,7 @@
 | 选项 | 4 个**互异**非空选项，不得出现「以上皆是/皆非/都对」 |
 | `answers` | 0 起始下标，不越界、不重复；单选 1 项，多选 2–3 项 |
 | 跨任务 | 题干**不得与其他任务完全相同**（全库唯一） |
-| 长度泄答 | 正确项平均长度 ÷ 错项平均长度 **≤ 1.9**（超过即判「可能靠长度猜答案」）。改写时把长短选项配平，别让正确项明显更长 |
+| 长度泄答 | 正确项平均长度 ÷ 错项平均长度 **≤ 1.6**（`tools/check_phase2_content.py` 的 `LENGTH_RATIO_MAX`，知识点稿与任务卷同口径；更早的 `audit_h6_quizzes.py` 对任务卷用 1.9，**一律取更严的 1.6**）。改写时把长短选项配平，别让正确项明显更长 |
 | `explanation` | 非空；不得把答案写成与选项字面不一致的表述；不得含位置指代 |
 | 三件套 | `questions.json` / `manifest.json` / `review.md` 同步；`manifest.revision` 递增，`revisionNote` 写本轮改动 |
 
@@ -112,7 +118,8 @@
 ## 输出
 
 1. 改写后的源稿文件（原地更新，严格在清单范围内）。
-2. 改改台账：`requirements/medium-plus-2026-10-21/ledger/phase2-<你的组号>.json`：
+2. 改改台账：`requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-<NN>.json`
+   （组号就是清单里的组号，例如批次 07 → `phase2-rewrite-07.json`；**不要写成 `phase2-07.json`**）：
 
 ```json
 {
@@ -172,7 +179,7 @@ hashlib.sha256(payload.encode("utf-8")).hexdigest()
 1. 台账中 `待重写` / `范围待核实` / `接入阻塞` 的题**全部**已实质改写或如实标为仍待处理。
 2. 改写的题**实际达到中等及以上**，且难度依据针对该题。
 3. 三件套同步、结构自检通过、JSON 可解析。
-4. 你**只改了**清单内的源稿 + 你的 `phase2-<组号>.json` 台账。
+4. 你**只改了**清单内的源稿 + 你的 `phase2-rewrite-<组号>.json` 台账。
 5. **台账自检通过**：
 
    ```powershell
