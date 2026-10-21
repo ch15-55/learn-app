@@ -70,42 +70,57 @@
 
 ## 三、并行执行调度
 
-直接子 Agent 并发上限 = 4。滚动保持 4 个槽位满载。
+> **并发口径已变更**：见 `agent-concurrency-ruling.md` 第〇节。当前运行时**不设直接子 Agent 并发硬限**
+> （`child_task_limit = 9007199254740991`），实测已同时跑起 **24 个**子 Agent 全部被接受，
+> **未修改任何权限或配置**。真正的瓶颈是**每个 Agent 各自的 Token Plan 单轮用量上限**。
+> 因此现行排法是：**把每份子任务切小 → 大量并行 → 中心统一合并**。
 
-### 第一轮（4 槽位）— 全部**已结束**，结果如下
+### 已建成的切分与合并机制
+
+| 工具 | 作用 | 自测 |
+|---|---|---|
+| `tools/split_phase2_batch.py` | 阶段二批次按题量均衡切 N 片，产出 `shards/<group>.part-K.json` + `build/prompts/phase2-*.md` | `--selftest`：正例（切分覆盖完整/顺序不变/无空片）+ 反例（`n=1` 原样、`n>份数` 仍全非空） |
+| `tools/split_phase1_group.py` | 阶段一整组按题量均衡切 N 片 | 同上 |
+| `tools/merge_parts.py`（既有） | 按 `batches/<group>.json` 原始顺序合并分片台账、写出组台账、自动跑该组双闸门 | 既有工具 |
+| `tools/merge_phase2_pieces.py`（新增） | 中心侧合并：按清单顺序拼片段、**afterHash 一律按磁盘现文重算**、套用补丁、校验「保留题 hash 必须相同」 | 已实跑 |
+| `tools/check_piece_hashes.py`（新增） | 独立核对片段/补丁的 `afterHash` 与磁盘现文，输出覆盖计数 | 已实跑 |
+| `tools/repair_manifests.py`（新增） | 修「`unverifiedFacts` 块被重复写导致 manifest 不可解析」的损坏 | `--selftest` 正例+反例通过 |
+| `tools/audit_batches.py`（新增） | 逐批核对「源稿改没改 / 台账有没有 / JSON 是否损坏」 | 已实跑 |
+| `tools/fix_cs128_a3.py`（新增） | 保留原字节、只改一个字段地修答案键（避免整文件重写造成格式漂移） | 已实跑 |
+| `tools/make_defect_handoff.py`（新增） | 生成 26 行「源稿 vs 正式资产」对账 JSON | 已实跑 |
+
+### 第一轮（4 槽位）— 全部结束
 
 | 槽 | 任务 | 结束原因 | 落盘结果 |
 |---|---|---|---|
-| 1 | `phase2-rewrite-09` | **完成**（收尾时撞 Token 上限） | 11 份源稿全改、11 份台账全写；`check_phase2_content.py` **exit 0**；已提交 `6c7c2f4` |
-| 2 | `phase2-rewrite-10` | Token 上限 | 11 份源稿**全改完**，**台账未写**；快照在 `build/p2r10/`；闸门剩 4 项 |
-| 3 | `phase2-rewrite-11` | Token 上限 | 9 份源稿改完、2 份没动；**台账未写**；快照与中间产物在 `build/p2r11/`；闸门剩 10 题 difficulty=1 |
-| 4 | `phase1-read-18` | Token 上限 | 7 份源稿 / 35 题落盘（`ledger/phase1-read-18.json`），剩 15 份 |
+| 1 | `phase2-rewrite-09` | 完成（收尾撞用量上限） | 11 份源稿全改、台账全写；**双闸门 exit 0**；已提交 `6c7c2f4` |
+| 2 | `phase2-rewrite-10` | 用量上限 | 11 份源稿**全改完**，台账未写；快照在 `build/p2r10/` |
+| 3 | `phase2-rewrite-11` | 用量上限 | 9 份改完、2 份没动；快照与 `_u*.py` 在 `build/p2r11/` |
+| 4 | `phase1-read-18` | 用量上限 | 7 份 / 35 题落盘，剩 15 份 |
 
-> **Token Plan 用量上限是本轮的实际瓶颈**，不是质量问题：4 个 Agent 都做的是真活
-> （盲解、`fractions.Fraction` 精确复算、`g++ -std=c++17` 真编译、跨卷换皮实读比对），
-> 都是在最后一步被用量上限打断。**处置口径：把每份子任务的粒度切小，续做而不是整批重来。**
+### 第二轮（4 槽位）— 结束
 
-### 第二轮（4 槽位）— 进行中
+| 槽 | 任务 | 结果 |
+|---|---|---|
+| 1 | `phase2-rewrite-11` 收尾（2 卷） | **成功**。双闸门 exit 0。额外查修两处硬伤：英语卷 q5 `answers=[1,2]` 与自己解析的判定相反（正确 `[0,1]`）、q3 长度泄答 2.18。片段 `build/p2r11b/ledger-part-b.json`（2 unit / 10 题） |
+| 2 | `phase2-rewrite-10` 闸门 4 项修复 | 内容闸门**已 exit 0**（长度泄答 0 / 难度达标 / 答案项数合法 / 四段齐全 / 用时对齐）；补丁 `build/p2r10b/ledger-patch.json`（8 条） |
+| 3 | `phase2-rewrite-10` 台账装配 | 片段 `build/p2r10b/ledger-part-a.json`（11 unit / 70 题） |
+| 4 | `phase1-read-18` 续审 15 份 | 进行中 |
 
-| 槽 | 任务 | 范围 | 目的 |
-|---|---|---|---|
-| 1 | `phase2-rewrite-11` 收尾 | 2 卷 / 10 题（`h6-2027-06-05-english-reading-keep-w22`、`h6-2027-04-13-cpp-keep-w15`） | 这 2 卷 5 题全是 `difficulty=1`，需**真改写**不是改标签 |
-| 2 | `phase2-rewrite-10` 闸门修复 | 4 项（`math-064-s0` 用时不一致 + 3 处长度泄答） | 让 `check_phase2_content.py` 过 |
-| 3 | `phase2-rewrite-10` 台账装配 | 11 份 / 70 题 | 复用 `build/p2r10/gen_ledger*.py`、`hashes.json`、快照拼出台账 |
-| 4 | `phase1-read-18` 续审 | 15 份源稿 | 补齐该组（现 7/22） |
+### 第三轮（24 槽位）— 进行中
 
-产出落在 `build/p2r10b/`、`build/p2r11b/`、`build/p1r18b/`，由**中心统一合并**进正式台账。
+覆盖：批次 11 前 9 份台账装配、批次 12/13/14/15/16 各两片、阶段一组 19/20 各两片、组 21 三片。
 
-### 中心自己已修的（不靠子 Agent）
+### ⚠ 本轮暴露的一条纪律问题（已修正）
 
-- **3 个 manifest 解析损坏**（批次 10 遗留）：`h6-2027-06-09-co-keep-w23`、`h6-2027-02-12-cs-111-s0`、
-  `h6-2027-04-10-cpp-keep-w14`。损坏模式 = `independentReview.unverifiedFacts` 块**被重复写了一次**，
-  使外层对象提前闭合 → `json.load` 报 `Extra data`。已写 `build/repair_manifests.py` 修复
-  （**正例+反例自测通过**：重复块能检出并修好、干净文件不被改动），
-  修复后校验顶层键集与提交版一致、`revision=2`、5 题 `difficulty` 均 2/3。
-- **`cs-128-a3` 答案键**：`[1]` → `[0]`（详见下表）。第一次写盘时用了 `indent=1`，
-  把整个文件缩进改掉（184 行噪声 diff）；已改为**从 `git show HEAD:` 取原字节**、只改 `answers` 一处再写回，
-  现在 diff 只有 1 行，题对象 sha256 仍为 `bdbb5af6…`（内容等价，格式无损）。
+批次 10 我**同时**派了「台账装配」和「闸门修复」两个 worker，两者都写批次 10 的源稿——
+**违反了 AGENT_EXECUTION §2「同一源稿同时只有一个写入者」**。后果已量化：
+台账片段里 **21/70** 条 `afterHash` 被另一个 worker 的后续写入覆盖，
+补丁自身也有 **2/8** 条在写完 patch 后又被改。
+**未造成内容损坏**（内容闸门 exit 0 证明磁盘终态合规），因为中心合并时
+`afterHash` 一律**按磁盘现文重算**，不采信片段自报值。
+**修正后的口径**：同一批次的「改源稿」与「算哈希」不得同时派；
+台账装配必须等该批所有源稿写入者**全部结束后**再做。
 
 ## 四、worker 接收的 prompt 模板
 
