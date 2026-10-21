@@ -69,6 +69,9 @@ fun AiChatScreen(
     val sessions by vm.chatSessions.collectAsStateWithLifecycle()
     val busy by vm.chatBusy.collectAsStateWithLifecycle()
     val attachmentBusy by vm.chatAttachmentBusy.collectAsStateWithLifecycle()
+    // 快照必须作为 Compose 状态收集：直接读 StateFlow.value 会在组合期取值，
+    // 既不随快照变化刷新，也会触发 lint 的 StateFlowValueCalledInComposition。
+    val operationState by vm.state.collectAsStateWithLifecycle()
     var sessionId by rememberSaveable { mutableStateOf(initialSessionId) }
     var historyOpen by rememberSaveable { mutableStateOf(false) }
     var error by rememberSaveable { mutableStateOf("") }
@@ -282,7 +285,7 @@ fun AiChatScreen(
     }
 
     if (historyShown) {
-        vm.state.value?.let { snap -> OperationHistoryDialog(vm, snap) { historyShown = false } }
+        operationState?.let { snap -> OperationHistoryDialog(vm, snap) { historyShown = false } }
     }
     if (historyOpen) {
         SessionHistoryDialog(
