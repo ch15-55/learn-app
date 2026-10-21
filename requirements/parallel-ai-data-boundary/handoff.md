@@ -15,7 +15,7 @@
 ## 2. 在飞的部分 / 当前状态
 
 - 无在飞后台 Agent；本线本轮已收口。
-- 本线自有 AVD `yanxu-aiboundary`（emulator-5766）仍在运行，**可由本线自行关闭**；未占用、未停止其它线 AVD（`yanxu-par-pdf`、`yanxu-live-reflow` 等均为他人）。
+- 本线自有 AVD `yanxu-aiboundary`（emulator-5766）**已在本线收口时关闭**（`adb -s emulator-5766 emu kill`），未占用也未停止其它线 AVD（`yanxu-par-pdf`、`yanxu-live-reflow` 等均为他人，仍在运行）。要复现时重新起同名 AVD 即可。
 - 构建产物位置：工程自身正常输出目录 `F:\yanxu-build\743691007\app`（工程既有配置，本线未改）；本线另把两个 APK 复制到仓库内 `build/parallel-ai-slot/apk/`（`build/` 已被 .gitignore 覆盖，未进提交）。
 
 ## 3. 已知问题与未验证项
