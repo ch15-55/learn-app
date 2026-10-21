@@ -4,8 +4,8 @@
   "taskId": "h6:english-129#r2",
   "assessmentId": "assess-h6-2026-10-25-english-129-r2-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿，二轮任务（english-129#r2），依据当日 customSource「回看适用条件和易混点」范围编写。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二审改（中等及以上）。五题全部实质改写：q1 由「四个互不相干的中文释义」改为同一语义场内的四个近邻义项（预览／预测／承诺／阻止）；q2 由「单句词性判断」改为同一词 export 在两句中的动词与名词两种用法对比；q3 由「re- 是什么意思的记忆点」改为「前缀义 + 词根义 → 整词义 → 回句验证」三步走，并对三个具体误拆给出反证；q4 换用新增的 preview 一条，四个选项全部落在「预先／之后」这一时间语义场内；q5 由「复述前三题结论 + 三真一假」改为两真两假的互斥判断集合，逐条要求回原句找证据。自编词表由 6 条扩到 8 条（新增 export 的名词用法与 preview），五题共用同一份 sharedText。逐题 mode 一并改回规范取值（概念／执行／推断）。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 全部不变。",
   "scope": {
     "fingerprint": "a23de916ea6e",
     "scopeVersion": "v1",
@@ -27,80 +27,104 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能在语境句中判断被考词的词义（主动回忆）" },
-    { "id": "G2", "text": "能凭句法位置与搭配判定单词在句中的词性" },
-    { "id": "G3", "text": "能用词根加词缀拆解词义并回句验证" },
-    { "id": "G4", "text": "能按二轮要求回看词汇学习线的适用条件与易混点" }
+    {
+      "id": "G1",
+      "text": "能在语境句中判断被考词的词义（主动回忆）"
+    },
+    {
+      "id": "G2",
+      "text": "能凭句法位置与搭配判定单词在句中的词性"
+    },
+    {
+      "id": "G3",
+      "text": "能用词根加词缀拆解词义并回句验证"
+    },
+    {
+      "id": "G4",
+      "text": "能按二轮要求回看词汇学习线的适用条件与易混点"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-10-25-english-129-r2-q1",
       "type": "单选",
-      "mode": "词义",
-      "currentGoals": ["G1"],
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
       "difficulty": 2,
-      "estimatedMinutes": 0.6
+      "estimatedMinutes": 1.2
     },
     {
       "id": "h6-2026-10-25-english-129-r2-q2",
       "type": "单选",
-      "mode": "词性",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 0.6
+      "estimatedMinutes": 1.2
     },
     {
       "id": "h6-2026-10-25-english-129-r2-q3",
       "type": "单选",
-      "mode": "词根",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.6
-    },
-    {
-      "id": "h6-2026-10-25-english-129-r2-q4",
-      "type": "单选",
-      "mode": "词义",
-      "currentGoals": ["G1", "G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.6
-    },
-    {
-      "id": "h6-2026-10-25-english-129-r2-q5",
-      "type": "多选",
-      "mode": "方法",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 0.6
+      "estimatedMinutes": 1.2
+    },
+    {
+      "id": "h6-2026-10-25-english-129-r2-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
+    },
+    {
+      "id": "h6-2026-10-25-english-129-r2-q5",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 6.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇摸底与词根 · 二轮回看适用条件与易混点）与节点目标自编；词表为自编语境句，非用户当日真题文章与个人词表",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 predict 与 promise 由 but 对举、方向均朝未来，排除「承诺」义；q2 核对 to export its cars 中 export 带宾语且位于不定式标记后，判定为动词；q3 核对 revisit=visit+re-，re- 表「再、重新」，与 pre-（之前）、un-（否定）区分；q4 核对 in-+visible 得「看不见的」，与 almost 搭配成立；q5 逐项对照任务原文「回看已经学过的范围」「复看薄弱点和已有错题」，确认第4项与之矛盾。五题共用同一份自编词表 C（6条语境句），无题干重复。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「词汇摸底与词根」二轮回看范围内",
+    "method": "逐题独立复核并逐条回原文核对：q1 以第 1 条的 but 对举确定 predict 为「预测」，并逐个核掉 preview（先看一遍）、promise（担保）、prevent（阻止）三条误读；q2 以「to + 直接宾语 → 动词」「主语中心词 + 已有谓语 → 名词」两条句法判据分别判定第 2 条与第 7 条；q3 按 re-+visit 拆解得「再次查看」，并用 in two weeks 与 visit the budget 搭配完成回句验证，逐条反证否定义、pre- 义与「无法确定 visit 义」三种说法；q4 按 pre-+view 与 before the book went to press 判定 previewed 为「事先看一遍」，并核掉 press（付印）、announce 类（说出）与 re- 义（之后再看）三条误读；q5 逐条回到第 1、4、6、8 条取证，核对 import/export 方向、almost 与 invisible 的搭配、but 的对立作用与 preview/predict 的宾语兼容性。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；所有答案都能从给定自编词表的原句唯一推出；五题全部落在当日「词汇摸底与词根」二轮回看范围内",
     "unverifiedFacts": [
       "黄皮书具体页码与真题文章未核实，manifest 留空",
-      "二轮任务在一轮词表上的具体衔接词目以用户当日实际复习范围为准"
+      "二轮任务在一轮词表上的具体衔接词目以用户当日实际复习范围为准",
+      "本组词表全部为自编语境句，非用户当日真题原文与个人词表，已在 materials.note 与 source.basis 中标注"
     ]
   },
   "prewritten": true,

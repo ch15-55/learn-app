@@ -5,79 +5,80 @@
   "questions": [
     {
       "id": "h6-2026-11-18-english-133-s0-q1",
-      "prompt": "The manager, tired after the long meeting, left the office early. 一句中，tired after the long meeting 是什么成分？",
+      "prompt": "下面一句为自编材料，非真题原文：The committee, having met twice without agreement and, in the chair's opinion, unlikely to agree again, asked the finance team, whose deadline had also slipped, to prepare a revised budget before Friday. 关于该句，下列分析正确的是：",
       "options": [
-        "谓语的一部分，与 left 并列作谓语",
-        "定语从句，修饰 the long meeting",
-        "插入语，补充说明主语的状态",
-        "宾语补足语，说明 the office"
+        "主干是 The committee asked the finance team to prepare a revised budget before Friday",
+        "in the chair's opinion 是插入语，删去它以后主干与句法结构都不变",
+        "having met twice without agreement 是插入语，它与主句没有任何句法联系",
+        "whose deadline had also slipped 是同位语，解释前面的 the finance team"
       ],
       "answers": [
-        2
+        0,
+        1
       ],
-      "explanation": "全句唯一谓语是 left；tired after the long meeting 用双逗号隔开、放在主语后面，补充说明 the manager 开会后的状态，删去后句子 The manager left the office early. 依然完整——这是插入语的典型形态，主干为 The manager left the office early.（与节点易错点「主干不是从句部分」同理）。 「谓语的一部分，与 left 并列」不对：形容词短语 tired... 没有时态变化，不能与谓语动词并列；「定语从句，修饰 the long meeting」不对：它没有连接词和从句结构，也不紧跟 the long meeting；「宾语补足语，说明 the office」不对：它与 the office 之间没有任何逻辑主谓或主表关系。当前知识的作用点：用「双逗号隔开＋删去后主干完整」识别插入语并还原主干。复习定位：长难句拆解 · 主干与插入语，把这句的插入语括起来后默读一遍主干。",
+      "explanation": "【正确】主干：全句唯一的主谓核心是 The committee asked the finance team …，asked 带双宾语 the finance team 与不定式 to prepare a revised budget，before Friday 是介词短语作时间状语，挂在 prepare 之后，故主干为 The committee asked the finance team to prepare a revised budget before Friday。in the chair's opinion 是插入语：它被一对逗号夹在 having met … 之后、asked 之前，内部没有自己的主谓，与主句的句法结构完全脱钩，删去它以后主干与句法结构都不变，它只表示说话人（主席）的态度。\n【错项】「having met twice without agreement 是插入语，它与主句没有任何句法联系」错在把分词短语当成了插入语：having met 的逻辑主语正是主句主语 the committee，它与主句之间存在主谓关系，是分词短语作状语而不是与句法结构脱钩的插入语；「它与主句没有任何句法联系」这一说法本身就不成立。「whose deadline had also slipped 是同位语，解释前面的 the finance team」错在把定语从句当成同位语：同位语是名词短语、解释前面名词的内容且自身不带谓语；此处有关系词 whose 和从句谓语 had slipped，是定语从句，修饰 the finance team。\n【考点】拆解长句先还原主干，再逐段判定被逗号隔开的成分属于哪一类；判据是「有没有自己的主谓」「逻辑主语是不是主句主语」「与主句有没有句法关系」。\n【复习定位】长难句拆解 · 主干与插入语，把这句的主干抄成一行，再把四个逗号夹住的成分逐个用「有无自己的主谓 / 逻辑主语是谁 / 是否与主句脱钩」三问过一遍，最后标出该划掉的与该保留的。",
       "materials": null
     },
     {
       "id": "h6-2026-11-18-english-133-s0-q2",
-      "prompt": "This decision, in my view, is hard to accept. 一句中，in my view 是什么成分？",
+      "prompt": "下面三句均为自编材料，非真题原文。① His proposal, which the chair had doubts about, was finally approved. ② His proposal, to my mind, was finally approved. ③ the new policy, a document approved last spring, took effect immediately. 三句中逗号夹住的成分，依次是：",
       "options": [
-        "插入语，表示说话人的看法",
-        "主语的同位语，指代 decision",
-        "表语，说明 decision 的性质",
-        "宾语，作 accept 的对象"
+        "① 限制性定语从句　② 评注性插入语　③ 同位语",
+        "① 插入语　② 同位语　③ 限制性定语从句",
+        "① 限制性定语从句　② 同位语　③ 评注性插入语",
+        "① 同位语　② 评注性插入语　③ 限制性定语从句"
       ],
       "answers": [
         0
       ],
-      "explanation": "in my view 用双逗号隔开插在主语和谓语之间，表示「在我看来」这一说话人态度，删去后句子 This decision is hard to accept. 完整不变，属插入语。「主语的同位语，指代 decision」不对：它不解释 decision 的内容，只是评注性短语；「表语，说明 decision 的性质」不对：本句表语是 hard to accept，is 后面没有位置给 in my view；「宾语，作 accept 的对象」不对：accept 的对象就是 this decision，由不定式短语的逻辑宾语承担，与 in my view 无关。当前知识的作用点：评注性短语作插入语时与句子语法结构脱钩，找主干时先剔除。复习定位：长难句拆解 · 主干与插入语，划出本句主干并另举一个 in other words 类插入语。",
+      "explanation": "【正确】三处都被逗号夹住，但内部结构各不相同，必须逐一判定。① which the chair had doubts about：有关系词 which 和自己的从句谓语 had doubts，是定语从句；删去后 His proposal 变成泛指，句意改变，故为限制性定语从句。② to my mind：只是说话人的态度，没有任何与主句的句法关系，删去后 His proposal was finally approved 句法结构不变，是评注性插入语。③ a document approved last spring：是名词短语，解释前面 the new policy 的内容（它就是那份文件），自身不带独立的谓语动词，是同位语。\n【错项】「① 插入语　② 同位语　③ 限制性定语从句」三处全错：① 有自己的主谓而非插入语；② 不解释任何名词、不是同位语；③ 是名词短语而非定语从句。「① 限制性定语从句　② 同位语　③ 评注性插入语」错在②与③：② 是态度评注，不是解释名词；③ 是名词短语同位语，内部没有表达说话人态度，也不带关系词与从句谓语。「① 同位语　② 评注性插入语　③ 限制性定语从句」错在①与③：① 带关系词与从句谓语，是定语从句；③ 是名词短语同位语。\n【考点】同样是「逗号夹心」，三者靠内部结构分开：定语从句有关系词与从句谓语、同位语是名词短语、评注性插入语只表态度且与句法结构脱钩。【复习定位】长难句拆解 · 主干与插入语，把上面三句的逗号成分各自抄到一张三行表里，逐行标出「有无关系词」「有无自己的谓语」「是不是名词短语」「删去后句法结构变不变」四列，再按四列的组合定名。",
       "materials": null
     },
     {
       "id": "h6-2026-11-18-english-133-s0-q3",
-      "prompt": "When asked about the plan, he kept silent. 一句中，从句省略了 he was。这种省略成立的前提是：",
+      "prompt": "下面四句均为自编材料，非真题原文。① When asked, he refused. ② When he was asked, he refused. ③ When she asked, he refused. ④ Tired after the trip, they set out early. 关于这四句中的省略，下列说法正确的有：",
       "options": [
-        "从句动词是原形 ask，省去 be 即可",
-        "主句谓语 kept 是过去式，允许省略",
-        "when 引导的从句都必须省去主语和 be",
-        "从句主语与主句主语一致且谓语含 be"
+        "① 中省略的是从句的主语与 be 动词，补全为 When he was asked, he refused",
+        "③ 不能这样省略，因为从句的主语 she 与主句的主语 he 并不一致",
+        "② 中同样省略了从句的主语 he，只是把它提到了从句开头",
+        "④ 中的 they 是被省略掉的成分，与前面的分词短语构成主谓关系"
       ],
       "answers": [
-        3
+        0,
+        1
       ],
-      "explanation": "完整形式是 When he was asked about the plan；省略成立的前提有两个：从句主语 he 与主句主语 he 一致、从句谓语含 be 动词（was asked），两者同时满足才能缩成 When asked...「从句动词是原形 ask，省去 be 即可」不对：ask 在完整式里是过去分词，不是原形；「主句谓语 kept 是过去式，允许省略」不对：主句谓语形式与从句能否省略无关；「when 引导的从句都必须省去主语和 be」不对：When he was asked... 完整形式照样正确，省略是有条件的选择。当前知识的作用点：省略是把「相同主语＋be」压缩掉，识别时先在脑子里补回来。复习定位：长难句拆解 · 省略，把这句补全后再压缩，各读一遍。",
+      "explanation": "【正确】① When asked, he refused 补全为 When he was asked, he refused：省略的是从句的主语 he 与 be 动词 was——从句谓语含 be（was asked），且从句主语与主句主语 he 一致，两条前提同时成立。③ When she asked, he refused 中从句主语是 she、主句主语是 he，两者不一致，be 动词（was）也不在从句里，因此只能保持 When she asked 的完整形式，不能压缩成 When asked。【错项】「② 中同样省略了从句的主语 he，只是把它提到了从句开头」错在没有省略可言：When he was asked 中从句的主语 he 与 be 动词 was 都已写出，「When he was asked, he refused」本身就是完整形式；省略是有条件的选择而非强制。「④ 中的 they 是被省略掉的成分，与前面的分词短语构成主谓关系」错在事实层面：④ 里的 they 与 set out 都出现在句中，没有任何成分被省略；Tired after the trip 是形容词短语作状语，它的逻辑主语就是句中已出现的 they，这属于分词（或形容词）状语的常态，与「省略主语或 be 动词」是两回事。\n【考点】状语从句省略的两个前提是「从句主语与主句主语一致」且「从句谓语含 be」；判定时先把省略内容在心里补全，再看这两条是否成立。【复习定位】长难句拆解 · 省略，把上面四句逐句补全：①补出 he was、②无须补、③补不出、④无须补，然后在每句旁边写一行「从句主语 = 主句主语？」与「从句谓语含 be？」两问，最后把四句的结论填进一张对照表。",
       "materials": null
     },
     {
       "id": "h6-2026-11-18-english-133-s0-q4",
-      "prompt": "The company announced a new policy. It will take effect next month. 两句中，it 指代的是：",
+      "prompt": "下面两句均为自编材料，非真题原文：The plan was approved by the manager. It will be implemented in March, and the committee will review it in the spring. 两句中的两个 it 分别指：",
       "options": [
-        "the company，政策的制定者",
-        "the new policy，上句提到的政策",
-        "next month，生效的起始时间",
-        "整句话，概括上文的全部内容"
+        "第一个 it 指 the manager，第二个 it 指 the plan",
+        "第一个 it 指 the plan，第二个 it 指 the committee",
+        "两个 it 都指 the plan，而不是 the committee",
+        "两个 it 都指 the committee，而不是 the plan"
       ],
       "answers": [
         1
       ],
-      "explanation": "第二句说「它将于下月生效」，能「生效」的是 policy 而非公司或月份；it 承接上句的 a new policy，指代由语义搭配确定，不靠位置远近。「the company，政策的制定者」不对：公司不能「生效」，语义搭配不通；「next month，生效的起始时间」不对：next month 已在句中作时间状语，it 若指它则同语反复；「整句话，概括上文的全部内容」不对：it 是单数名词性代词，指代具体事物，不指整个句子。当前知识的作用点：指代词的还原靠「语义搭配＋上文已出现的名词」，这是长难句阅读的基本动作。复习定位：长难句拆解 · 指代，回原文把 it 换成被指代的名词并通读。",
+      "explanation": "【正确】还原要靠语义搭配，不能靠离得近不远。第一句 The plan was approved by the manager 中，离 it 最近的名词是 the manager，但「会实施（be implemented）」的是计划而不是批准计划的经理，所以第一个 it 是 the plan。第二句 the committee will review it in the spring 中，离 it 最近的名词是 the plan，但「会复查（review）」的是委员会而不是被复查的计划本身，所以第二个 it 是 the committee。两处都恰好与「就近」规则相反。\n【错项】「第一个 it 指 the manager，第二个 it 指 the plan」是纯粹按就近规则还原的结果：第一处 the manager 不能 be implemented，第二处 the plan 不能 review its own review，两处语义都不通。「两个 it 都指 the plan」错在第二处：the committee will review it 中作 review 动作发出方的是 the committee，若 it 也指 the plan，句子就变成「委员会将复查那份计划」并把复查对象同时写成计划与其自身，语义重复；更直接的是，被复查的对象可以是政策，而「复查」这一动作的主体只能是委员会。「两个 it 都指 the committee」错在第一处：the manager 不可能 be implemented，实施的是被批准的计划。\n【考点】指代还原的判据是「语义搭配 + 上文已出现的名词」，就近只能作为线索而不能作为规则。【复习定位】长难句拆解 · 指代，把这句的两个 it 分别换成 the manager 与 the plan 各通读一遍，哪一版读起来搭配自然就选哪一版；再把两处 it 前后的动词（be implemented、review）抄下来，作为下次还原时的搭配清单。",
       "materials": null
     },
     {
       "id": "h6-2026-11-18-english-133-s0-q5",
-      "prompt": "关于长难句拆解的要素，下列表述正确的有：",
+      "prompt": "下面各句均为自编材料，非真题原文。关于其中四处的结构分析，正确的有：",
       "options": [
-        "先删插入语和修饰成分，主干会立刻清晰",
-        "插入语常用双逗号隔开，删去后句子仍完整",
-        "状语从句省略主语和 be 的前提是主语与主句一致",
-        "代词 it 总是指代离它最近的那个名词"
+        "在 The report, long overdue and full of errors, was finally published last week. 中，long overdue and full of errors 是插入语，删去后主干 The report was finally published last week. 完整",
+        "在 When told the news, she began to cry. 中，句中的 she 是被省略后补回的，补全为 When she was told the news, she began to cry",
+        "在 The plan was approved by the manager. It will be implemented in March. 中，it 指 the plan 而不是离它更近的 the manager",
+        "在 The report, long overdue and full of errors, was finally published last week. 中，long overdue and full of errors 是定语从句，修饰 The report"
       ],
       "answers": [
         0,
-        1,
         2
       ],
-      "explanation": "「先删插入语和修饰成分，主干会立刻清晰」正确：这是拆解长难句的基本顺序，先剔除次要信息再核对主谓。「插入语常用双逗号隔开，删去后句子仍完整」正确：tired after the long meeting、in my view 都符合这一形态。「状语从句省略主语和 be 的前提是主语与主句一致」正确：When asked about the plan, he kept silent. 即如此，主语不一致则不能省。「代词 it 总是指代离它最近的那个名词」不对：it 的指代由语义搭配决定，如 The company announced a new policy. It will take effect next month. 中 it 指政策而非最近的公司，按「最近名词」机械还原会读错。当前知识的作用点：删插入语、补省略、还原指代三个动作合起来，长句就还原成简单句。复习定位：长难句拆解 · 小节整体回看，选一个已读长句完整走一遍三步。",
+      "explanation": "【正确】「The report, long overdue and full of errors, was finally published last week. 中 long overdue and full of errors 是插入语」：该短语由并列形容词构成，没有自己的主谓，与主句句法结构脱钩，删去后主干 The report was finally published last week. 完整，属于对主语的补充说明。「The plan was approved by the manager. It will be implemented in March. 中 it 指 the plan 而不是离它更近的 the manager」：能 be implemented 的是被批准的计划，批准它的经理不会「被实施」；指代由语义搭配决定。\n【错项】「When told the news, she began to cry. 中句中的 she 是被省略后补回的」错在弄反了省略的对象：句中的 she 是主句主语，本来就写在句子里；被省略的是从句里的主语与 be 动词，补全后是 When she was told the news, she began to cry，补出来的 she 属于从句而非主句。「The report, long overdue and full of errors, was finally published last week. 中 long overdue and full of errors 是定语从句」错在形式判据：定语从句必须有关系词引导并自带从句谓语，这里既无关系词也无从句谓语，不能作定语从句，只能是对主语的补充说明。\n【考点】长难句拆解第 1 小步的四件事——还原主干、剔除插入语、补全省略、还原指代——在每句上各用一次，且每句用的判据不同。【复习定位】长难句拆解 · 小步 1 整体回看，挑三条已读长句各走一遍完整流程：先抄主干，再把逗号成分逐个定名，再把省略补全，最后把代词逐个替换回名词并通读；把三句里用到的判据（有无关系词 / 有无自己的谓语 / 主语是否一致 / 语义搭配是否成立）汇总成一张自用清单。",
       "materials": null
     }
   ]

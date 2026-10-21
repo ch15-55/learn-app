@@ -4,7 +4,7 @@
   "taskId": "r6:2026-10-20:cpp-067:理解",
   "assessmentId": "assess-r6-2026-10-20-cpp-067-v1",
   "nodeId": "cpp-067",
-  "revision": 2,
+  "revision": 3,
   "scope": {
     "fingerprint": "99f032cfad93",
     "scopeVersion": "v1",
@@ -58,12 +58,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-20-cpp-067-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "执行",
       "currentGoals": [
         "G3",
@@ -72,39 +72,39 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-20-cpp-067-q3",
-      "type": "单选",
-      "mode": "概念",
+      "type": "多选",
+      "mode": "执行",
       "currentGoals": [
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-20-cpp-067-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G5"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-20-cpp-067-q5",
       "type": "多选",
-      "mode": "概念综合",
+      "mode": "推断",
       "currentGoals": [
         "G1",
         "G2",
@@ -114,21 +114,22 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.85
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 7.5,
   "source": {
     "type": "自编",
     "basis": "依据节点 cpp-067 的 objective/exercises/pitfalls 与任务当日 customSource 范围自编；未引用任何教程原文，不冒充教材原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python 按整数算术独立复算全部代码追踪题：q1 输入 '2 3' → a=2,b=3 → a+b=5；q2 输入 '-4 10' → a=-4,b=10 → a+b=6；并核对干扰项来源：'23' 为字符拼接、6=2×3、-6 为符号误用、14 为去掉负号后 4+10，均不等于正确值。q3/q4/q5 为概念题，按事实库条目 1、3、4、6 逐项核对：cin 跳过空白依次提取、四阶段顺序、编译错误在编译期发现、改名不产生机器指令。",
-    "result": "两道代码追踪题输出与蓝图一致（5、6），Python 复算 PASS；5 题答案与解析复核一致；四选项互异；单选 1 项、多选 3 项，与答案数一致；五题覆盖所列 G1–G5 全部核心目标；无未学概念（仅用 cin/cout、整数算术、阶段流程、错误分类）",
+    "method": "全部代码片段真编译真运行，编译器 g++ (x86_64-posix-seh-rev0) 8.1.0，命令统一为 `g++ -std=c++17 -Wall -Wextra -o <name>.exe <name>.cpp`（脚本 build/p2r20p2/cc_verify.py、cc_verify2.py）：q1 程序编译返回码 0、stderr 为空，输入 '-4 10' 实测 stdout 为 '6 -40 0'；q2 程序编译返回码 0、stderr 为空，输入 '-4 10' 实测 stdout 为 '0 -4'、'7 2' 实测 '3 1'、'7 0' 实测 stdout 为空且返回码 3221225620（除零异常）；q3 程序编译返回码 0、stderr 为空，输入 '2 3' 实测 stdout 为 '2 3'、'2,3' 实测 '2 0'、'2\\n3\\n' 实测 '2 3'；q4 漏分号代码编译返回码 1，stderr 为 'p4.cpp:3:3: error: expected \\',\\' or \\';\\' before \\'std\\'' 并附 warning: unused variable 'x'；另测未声明变量代码，stderr 为 \"error: 'y' was not declared in this scope\"，用于确认编译期错误的种类。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 2 题、多选 3 题，与答案数一致；所有涉及输出的题均由实际运行结果确定答案，涉及编译的题均记录真实返回码与错误信息；五题覆盖所列 G1–G5 全部核心目标；无未学概念（仅用 cin/cout、整型算术、编译阶段与错误分类）",
     "unverifiedFacts": [
       "cppreference 中文文档及自选教材的具体小节名与页码未核实，manifest 留空",
-      "本任务为未来日期预写稿，fingerprint 按 task-index.json 原样取用，当日实际范围以届时任务材料为准"
+      "本任务为未来日期预写稿，fingerprint 按 task-index.json 原样取用，当日实际范围以届时任务材料为准",
+      "除零输入的具体退出码 3221225620 是本机 Windows/MinGW 环境的实测值，不同平台可能不同；题目只问行为类别，未把该码写进选项"
     ]
   },
   "binding": {
@@ -139,5 +140,5 @@
   },
   "prewritten": true,
   "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
-  "revisionNote": "本次仅压缩小测预计用时（15 分钟任务由 4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。"
+  "revisionNote": "第 3 版：阶段二审改（中等及以上）。五题全部实质改写，全部代码片段均在 g++ (x86_64-posix-seh-rev0) 8.1.0 下以 `g++ -std=c++17 -Wall -Wextra` 真编译并实跑，真实输出与错误信息写入解析与 independentReview：q1 由「读入两个整数输出和」改为一条语句输出三段内容（和、积、关系表达式的 bool 值），输入 `-4 10`，实测输出 `6 -40 0`；q2 由「负数输入下的加法输出」改为整数除法与取余规则（向零截断、余数符号跟随被除数）并追问除零时的行为类别，实测 `-4 10` 得 `0 -4`、`7 2` 得 `3 1`、`7 0` 无输出且以除零异常码退出；q3 由「背 >> 的行为」改为在同一段程序上比较 `2 3` 与 `2,3` 两种输入的读入结果，并区分「流失败」与「程序终止」，实测 `2 3` 得 `2 3`、`2,3` 得 `2 0`；q4 由「改扩展名能否运行」改为给一段漏分号的代码、要求判断编译失败的阶段与错误信息，实测返回码 1、报错 `expected ',' or ';' before 'std'`；q5 由「三真一假的概念复述」改为阶段职责与错误归属的两真两假互斥判断，并补上链接错误的归属。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 全部不变；逐题 mode 一并改回规范取值。"
 }

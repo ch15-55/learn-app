@@ -4,8 +4,8 @@
   "taskId": "h6:english-133#0",
   "assessmentId": "assess-h6-2026-11-18-english-133-s0-v1",
   "nodeId": "english-133",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；「长难句拆解」第 1 小步（基础），题稿只测定义与要素：插入语识别、评注性插入语、状语从句省略前提、指代还原，不测从句层次的进一步划分（english-132 已覆盖）。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二审改（中等及以上）。五题全部实质改写，全部例句改为自编并在题干中标注「自编材料，非真题原文」：q1 由「一个短句里的成分识别」改为在 30 词左右长句中自己定位插入语、还原主干并区分定语从句与分词状语；q2 由「认出一个熟悉的评注性插入语」改为对三个同样被逗号夹住的成分作三分判定（定语从句 / 评注性插入语 / 同位语）；q3 由「说出省略成立的前提」改为对四句逐一判定省略是否存在、属哪种省略并说明理由；q4 由「it 指最近的上文名词」改为两个 it 的所指都与就近规则相反、必须靠语义搭配判定；q5 由「复述前四题结论 + 三真一假」改为四条互斥判断、逐条落到不同句子的不同成分上。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 全部不变。",
   "scope": {
     "fingerprint": "7c2511ece5c5",
     "scopeVersion": "v1",
@@ -27,80 +27,106 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "识别插入语：双逗号隔开、删去后主干完整，能还原主干" },
-    { "id": "G2", "text": "识别评注性插入语（如 in my view）：表示说话人态度、与句法结构脱钩" },
-    { "id": "G3", "text": "掌握状语从句省略的前提：从句主语与主句主语一致且谓语含 be" },
-    { "id": "G4", "text": "指代还原：代词按语义搭配与上文名词还原，不按位置远近机械判断" }
+    {
+      "id": "G1",
+      "text": "识别插入语：双逗号隔开、删去后主干完整，能还原主干"
+    },
+    {
+      "id": "G2",
+      "text": "识别评注性插入语（如 in my view）：表示说话人态度、与句法结构脱钩"
+    },
+    {
+      "id": "G3",
+      "text": "掌握状语从句省略的前提：从句主语与主句主语一致且谓语含 be"
+    },
+    {
+      "id": "G4",
+      "text": "指代还原：代词按语义搭配与上文名词还原，不按位置远近机械判断"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-18-english-133-s0-q1",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-18-english-133-s0-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-18-english-133-s0-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-18-english-133-s0-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-18-english-133-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3", "G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（长难句拆解 · 小步1，目标「主干、插入语、省略与指代」）与节点目标自编；全部例句为自编，未引用纸书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立核对语法事实：q1 复核 The manager, tired after the long meeting, left the office early. 唯一谓语为 left，形容词短语为主语后插入语（与节点易错点「主干不是从句」同向）；q2 复核 in my view 为评注性插入语，删去后 This decision is hard to accept. 完整；q3 复核 When (he was) asked... 省略前提为「主语一致＋谓语含 be」，并确认完整式 When he was asked... 成立；q4 复核 it 的语义搭配（政策才可「生效」），否定按最近名词还原；q5 逐项判定，错误项用 q4 例句给出反例。全部例句与本节点二轮稿（h6-2027-01-20-english-133-r2）及同批次其他任务例句不同。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题；单选正确项位置为 2/0/3/1，覆盖 4 个不同下标；全部内容落在当日小步范围内",
+    "method": "逐题独立核对语法事实，全部用自编例句：q1 逐个标注 The committee, having met …, in the chair's opinion, …, whose deadline …, to prepare …, before Friday 五个成分，确认主干为 The committee asked the finance team to prepare a revised budget before Friday，并按「有无自己的主谓 / 逻辑主语是谁 / 是否与主句脱钩」三问判定 having met 为分词状语、in the chair's opinion 为插入语、whose … 为定语从句；q2 按四列表（关系词 / 从句谓语 / 名词短语 / 删去后句法是否变）分别给 ①②③ 定名为限制性定语从句、评注性插入语、同位语；q3 逐句补全：①补出 he was、②完整、③补不出、④they 与 set out 均在句中；q4 对两个 it 分别代入 the manager / the plan 通读，核出 be implemented 与 review 两个搭配的施事关系；q5 逐条回到四句取证，核对 q5 中「they 是被省略的成分」与「long overdue … 是定语从句」两条误判。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 2 题、多选 3 题，与答案数一致；所有答案都能从题干给出的自编句唯一推出；全部内容落在当日「长难句拆解」第 1 小步范围内；例句与同节点二轮稿 h6-2027-01-20-english-133-r2 的例句无重复",
     "unverifiedFacts": [
       "黄皮书对应讲解页码未核实，manifest 留空",
-      "「长难句拆解」小节在纸书中的准确段落划分以用户所购版本为准"
+      "「长难句拆解」小节在纸书中的准确段落划分以用户所购版本为准",
+      "本组全部例句为自编材料，非真题原文，已在题干中逐句标注"
     ]
   },
   "prewritten": true,

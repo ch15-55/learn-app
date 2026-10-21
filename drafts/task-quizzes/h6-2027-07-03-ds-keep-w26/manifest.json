@@ -4,8 +4,8 @@
   "taskId": "h6:ds#keep#2027-W26",
   "assessmentId": "assess-h6-2027-07-03-ds-keep-w26-v1",
   "nodeId": "cs-081",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）。本周只回看数据结构学习线已学范围里的「算法与复杂度」，题稿按「场景应用」角度出题：二分查找次数估算、找最大值的比较下界、集合判重的做法选择、输出型任务的辅助空间、规模与常数因子的权衡，不引入新知识点。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写（目标：考研中等及以上）：四题重写、一题微修，范围仍限于本周回看的「算法与复杂度」已学内容。q1 由「log₂n 的估算」改为必须用「k 次比较最多 2ᵏ 种结局」推出下界，并卡住 9 与 11 两个取整错误；q2（找最大值的比较下界）经复核答案为学术正确，仅把原解析整理为【正确】/【错项】/【考点】/【复习定位】四段格式，论述内容一字未改；q3 删去选项里自带的「共约 10⁶ 次比较」这类自证式理由（靠选项措辞就能猜出答案），量级比较改由解析给出，并补上极值法两组可复算反例；q4 由带荒谬理由的四选项改为同维度不同取值的四个断言，考查输出规模、临时变量个数、循环层数三者的区分；q5 由泛泛的复杂度常识改为多选（两条互斥判断），改成两个具体运行时间的可计算比较，并去掉与 q1 重复的「log₂n 同阶」选项。taskId、assessmentId、nodeId、scope.fingerprint 与五道题的题号均未改动。",
   "scope": {
     "fingerprint": "9d2e93aaddb5",
     "scopeVersion": "v1",
@@ -27,80 +27,102 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "在查找类问题中把规模定为元素个数并估出对数级比较次数" },
-    { "id": "G2", "text": "说明「找最大值」所需比较次数的下界为 n−1 并给出理由" },
-    { "id": "G3", "text": "在集合判重场景中按规模估算代价并选出更合适的做法" },
-    { "id": "G4", "text": "区分输出规模与辅助空间，判断输出型任务的空间开销" }
+    {
+      "id": "G1",
+      "text": "在查找类问题中把规模定为元素个数并估出对数级比较次数"
+    },
+    {
+      "id": "G2",
+      "text": "说明「找最大值」所需比较次数的下界为 n−1 并给出理由"
+    },
+    {
+      "id": "G3",
+      "text": "在集合判重场景中按规模估算代价并选出更合适的做法"
+    },
+    {
+      "id": "G4",
+      "text": "区分输出规模与辅助空间，判断输出型任务的空间开销"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-07-03-ds-keep-w26-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：设备快照（startDate=2026-10-18）中 mastery、attempts、sessions、错题全为空，cs-081 的前序任务均未确认完成；本稿为预写稿，不能把计划中的复习当作已学，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-03-ds-keep-w26-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-03-ds-keep-w26-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-03-ds-keep-w26-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-07-03-ds-keep-w26-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮巩固范围（回看已学范围、复看薄弱点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题用 Python 复算（整数与幂运算，无浮点比较）：q1 由 2¹⁰=1024≥1000 得折半次数约 10，并核对 100、500、1000 三个错源；q2 由「每次比较淘汰一个候选」推得 n−1=6，并核对 7、C(7,2)=21、7×6=42；q3 对 n=1000 比较 n²=10⁶ 与 n log₂n≈10⁴ 两个量级，确认后者更优；q4 数两层循环的临时变量（i、j、乘积）为常数个，得 O(1)；q5 按「阶管趋势、常数管具体耗时」逐条判定。",
-    "result": "5 题答案与解析复核一致：q1=0、q2=0、q3=2、q4=3、q5=[0,1,2]；四选项互异，单选 4 题、多选 1 题与答案数一致；2¹⁰=1024、n−1=6、10⁶ 与 10⁴ 的量级差均复核无误",
+    "method": "逐题独立复算（改后自检脚本，整数/幂次精确计算）：q1 复算 2⁹=512<1001≤1024=2¹⁰ 并逐步数出 1000→500→250→125→63→32→16→8→4→2→1 的 10 步折半；q3 复算 n²=10⁶、n log₂n=1000×10=10⁴ 两个量级，并举 A=({1,2})、B=({2,3}) 与 A=({1,5})、B=({2,3}) 两组反例核对极值法；q4 逐项列出所需临时变量（i、j、乘积）并核对与 n 无关；q5 复算 n=1 时 1 与 10、n=100 时 10⁴ 与 10⁷，以及比值 T甲/T乙=1/(10n)；q2（n−1 下界）经复核原样保留。",
+    "result": "五题答案与解析一致：q1 答案下标 2、q2 答案下标 0（保留原题）、q3 答案下标 2、q4 答案下标 0、q5 多选 {0,1}；错项的数值与错因逐条算到底相符；四选项互异；全部落在已学的「算法与复杂度」范围内。",
     "unverifiedFacts": [
-      "王道数据结构中常见算法复杂度小节的页码未核实，manifest 留空",
-      "本周实际错题尚未产生，本稿按常见选型误判自编"
+      "「算法与复杂度」小节在教材中的具体页码未核实，manifest 留空"
     ]
   },
   "prewritten": true,

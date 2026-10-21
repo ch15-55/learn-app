@@ -4,8 +4,8 @@
   "taskId": "h6:cs-116#0",
   "assessmentId": "assess-h6-2027-02-17-cs-116-s0-v1",
   "nodeId": "cs-116",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「空间管理」的本小节讲解与例题，题稿只测空闲空间管理方法（位图、空闲表、空闲链、成组链接）的定义要素与盘块号换算，不测磁盘调度、可靠性（后续内容）与文件分配方式（前序节点 cs-115 已考）。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二审改（中等及以上）。五题全部实质改写：q1 由「位图的基本前提是什么」的定义题改为给定两个字的实际位图值、要求读出已分配集合、连续空闲区与已分配块数；q2 由「盘块 100 的字号位号」的一次除法改为「分配盘块 100 + 回收盘块 77」的换算与置位/清位动作，并写清位号从 0 起算的约定；q3 由「两种链的构成」的定义题改为给定空闲块分布、要求推出两种链的结点数与分配连续 5 块时的访盘差异；q4 由「成组链接法的基本结构」的定义题改为给定超级块栈与组首块登记内容、要求推演分配顺序与访盘次数；q5 由「四法结论复述 + 三真一假」改为在「单块分配 + 连续分配」这一组具体需求下横向比较四种方法，并补上原卷未考的空闲表法。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 全部不变。",
   "scope": {
     "fingerprint": "d5a9a6b71f7e",
     "scopeVersion": "v1",
@@ -27,80 +27,105 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说明位图法「一位对应一个盘块」的要素与分配回收时的置位动作" },
-    { "id": "G2", "text": "掌握位图中盘块号与字号、位号的换算公式并会计算" },
-    { "id": "G3", "text": "区分空闲盘块链与空闲盘区链的结点粒度" },
-    { "id": "G4", "text": "说明成组链接法「分组 + 组首块登记下一组」的结构要素，比较四种管理方法" }
+    {
+      "id": "G1",
+      "text": "说明位图法「一位对应一个盘块」的要素与分配回收时的置位动作"
+    },
+    {
+      "id": "G2",
+      "text": "掌握位图中盘块号与字号、位号的换算公式并会计算"
+    },
+    {
+      "id": "G3",
+      "text": "区分空闲盘块链与空闲盘区链的结点粒度"
+    },
+    {
+      "id": "G4",
+      "text": "说明成组链接法「分组 + 组首块登记下一组」的结构要素，比较四种管理方法"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-17-cs-116-s0-q1",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "type": "多选",
+      "mode": "执行",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-17-cs-116-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-17-cs-116-s0-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-17-cs-116-s0-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-17-cs-116-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G3", "G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第4章 文件系统与磁盘 → 「空间管理」本小节讲解与例题）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 独立复算：q2 按位图换算公式 100 ÷ 32 = 3 余 4，得字号 3、位号 4，与答案一致，三个干扰项分别对应「商余颠倒」「按字长 8 算」「余数超字长」三种常见错算；q1/q3/q4 逐项核对位图要素、两种空闲链的结点粒度、成组链接的分组结构；q5 逐项判定，错误项「读完全部各组首块」与成组链接仅在栈空时读下一组首块的机制矛盾。",
-    "result": "5题答案与解析复核一致；q2 复算字号 3、位号 4 成立；四选项互异；单选4题、多选1题；五题全部落在当日「空间管理」小节范围内",
+    "method": "逐题独立复核并用 Python 精确复算：q1 把 0x00000003 与 0x00000F00 拆成 32 位串，取出置 1 的位号 {0,1} 与 {8,9,10,11}，映射到盘块得已分配集合 {0,1,40,41,42,43}（共 6 个），连续空闲段扫出 [(2,39,38),(44,63,20)]；q2 用 divmod 复算 divmod(100,32)=(3,4)、divmod(77,32)=(2,13)，并验证错误路径 4×32+3=131≠100、3×32+2=98≠77、divmod(100,8)=(12,4)、divmod(77,8)=(9,5)；q3 按空闲块清单 {5..9,20,21,30} 复算空闲块总数 8、连续段数 3，盘区链 3 结点、盘块链 8 结点、摘链 5 次；q4 按「栈顶弹出、栈空读组首块」的规则推演 103→102→101→（读 101）→201，并核对盘块 101 的登记内容已含下一组首块号；q5 逐条核对四种方法的登记单位与查找方式，并复算空闲表表项数 4 ≠ 空闲块数 200。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 1 题、多选 4 题，与答案数一致；正确项位置覆盖 0、1、2、3 四个下标；五题全部落在当日「空间管理」小节范围内",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空",
-      "「空间管理」小节在纸书中的准确段落划分以用户所购版本目录为准"
+      "「空间管理」小节在纸书中的准确段落划分以用户所购版本目录为准",
+      "q4 中「组内盘块号连续、组首块登记下一组首块号与块数」按本小节通行描述使用，未核对纸书原文表述"
     ]
   },
   "prewritten": true,
