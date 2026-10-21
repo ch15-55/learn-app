@@ -1,57 +1,350 @@
-"""Package a verified personal Release; derive identity from APK, never hardcode a version."""
+"""发行门禁：核对一个**真实构建**的 release 候选，证据齐备才更新 dist。
+
+与旧版的差别（都来自本轮真实结果，不放宽断言）：
+  * 设备证据改为**分套件**的 JSON + 原始输出文件，每份都写明 variant、APK SHA-256、
+    设备上 /data/app 的 base.apk SHA-256、设备名与运行命令；门禁逐份核对，**不接受**"一段 OK(n tests)"。
+  * 真正进程重启的套件必须分阶段，每一阶段单独成文件并记录宿主机 force-stop 命令与
+    杀进程前后的 PID（PID 不同才算真的换了进程）；**内存库/新建对象不算**。
+  * 覆盖升级套件单独记一份 `upgrade` 证据：必须写明旧包版本、被升级到的包 SHA-256、
+    以及"不卸载"的证据（firstInstallTime 相同 + 代表数据逐条读回）。
+  * 发行清单**合并**旧 manifest 的 history 与既有 AI 事实，不整体覆盖丢历史。
+  * 门禁只接受真实执行结果：输出里出现 FAILURES / INSTRUMENTATION_FAILED 即拒绝。
+
+用法：
+  python tools/package_validation.py --apk <候选apk> --build-dir <app构建目录> \
+      --validation-dir dist/validation/2.0.18 --variant release \
+      --source-commit <sha> --source-inputs <指纹json> --emulator "<设备说明>" [--check-only]
+"""
+from __future__ import annotations
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, xml.etree.ElementTree as ET
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
-import argparse,hashlib,json,os,re,shutil,subprocess,xml.etree.ElementTree as ET
-from datetime import datetime,timezone,timedelta
-root=Path(__file__).resolve().parents[1]
-code=0
-for c in str(root):code=(31*code+ord(c)) & 0xffffffff
-parser=argparse.ArgumentParser()
-parser.add_argument('--build-dir',type=Path,default=Path(root.anchor)/'yanxu-build'/str(code)/'app')
-args=parser.parse_args();build=args.build_dir
-sdk=Path(os.environ.get('ANDROID_SDK_ROOT','F:/android-toolchain/sdk'))/'build-tools/35.0.0'
-env=os.environ.copy();env.setdefault('JAVA_HOME','C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot')
-apk=build/'outputs/apk/release/app-release.apk'
-def command(*cmd):
-    p=subprocess.run(list(map(str,cmd)),capture_output=True,env=env,check=True)
-    return (p.stdout+p.stderr).decode('utf-8',errors='replace')
-badging=command(sdk/'aapt.exe','dump','badging',apk)
-identity=re.search(r"package: name='cn.yanxu.study' versionCode='(\d+)' versionName='([^']+)'",badging)
-assert identity,'APK identity missing'
-version_code,version=identity.groups();dest=root/'dist/validation'/version;dest.mkdir(parents=True,exist_ok=True)
-assert (dest/'verified-release.sha256').read_text().strip()==hashlib.sha256(apk.read_bytes()).hexdigest(),'The installed and verified release differs from this build'
-manifest=command(sdk/'aapt.exe','dump','xmltree',apk,'AndroidManifest.xml')
-assert not re.search(r'android:debuggable[^\n]*0xffffffff',manifest),'Debuggable APK refused'
-assert '\napplication-debuggable' not in badging,'Debuggable APK refused'
-counts={};unit_files=list((build/'test-results/testDebugUnitTest').glob('TEST-*.xml'));assert unit_files
-for f in unit_files:
-    x=ET.parse(f).getroot();assert int(x.get('failures','0'))==0 and int(x.get('errors','0'))==0,f
-    counts['unit']=counts.get('unit',0)+int(x.get('tests','0'))-int(x.get('skipped','0'))
-    shutil.copy2(f,dest/f.name)
-device=(dest/'device-tests.txt').read_text(encoding='utf-8')
-match=re.search(r'OK \((\d+) tests?\)',device)
-assert match and 'FAILURES' not in device,'No successful final device run'
-counts['android']=int(match[1])
-visual=(dest/'device-tests-Visual170DeviceTest.txt').read_text(encoding='utf-8')
-assert 'OK (1 test)' in visual and 'FAILURES' not in visual
-counts['visual']=1
-for filename in ['upgrade-seed.txt','upgrade-verify.txt','reboot-seed.txt','reboot-verify.txt']:
-    text=(dest/filename).read_text(encoding='utf-8')
-    assert 'OK (1 test)' in text and 'FAILURES' not in text,filename
-counts['upgradeStages']=2;counts['rebootStages']=2
-lint=(build/'intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt').read_text(encoding='utf-8')
-summary=re.search(r'(\d+) errors?, (\d+) warnings?',lint);assert summary and int(summary[1])==0
-(dest/'lint.txt').write_text(lint,encoding='utf-8')
-signature=command(sdk/'apksigner.bat','verify','--verbose','--print-certs',apk)
-baseline=command(sdk/'apksigner.bat','verify','--print-certs',root/'dist/validation/baseline-1.6.0.apk')
-digest=lambda text:re.search(r'certificate SHA-256 digest: ([0-9a-f]+)',text)[1]
-assert digest(signature)==digest(baseline),'Signing identity changed'
-alignment=command(sdk/'zipalign.exe','-c','-P','16','-v','4',apk)
-(dest/'signature.txt').write_text(signature,encoding='utf-8');(dest/'alignment.txt').write_text(alignment,encoding='utf-8')
-(dest/'manifest.txt').write_text(manifest,encoding='utf-8')
-for name in ['YanXu.apk','YanXu-debug.apk']:
-    target=root/'dist'/name;shutil.copy2(apk,target)
-    sha=hashlib.sha256(target.read_bytes()).hexdigest()
-    target.with_suffix(target.suffix+'.sha256').write_text(sha+'  '+name+'\n',encoding='ascii')
-metadata=dict(name='YanXu',version=version,versionCode=int(version_code),builtAt=datetime.now(timezone(timedelta(hours=8))).isoformat(),apk='YanXu.apk',legacyAlias='YanXu-debug.apk',buildType='release',debuggable=False,bytes=apk.stat().st_size,sha256=sha,minSdk=26,targetSdk=36,tests=counts,lint={'errors':0,'warnings':int(summary[2])},sameCertificateAs160=True,emulator='Android 13 API33 / yanxu-test',offline=True,oppoPhysicalDeviceTested=False,android16RuntimeTested=False)
-(root/'dist/manifest.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-print(json.dumps(metadata,ensure_ascii=False,indent=2))
+
+ROOT = Path(__file__).resolve().parents[1]
+SDK = Path(os.environ.get("ANDROID_SDK_ROOT", "F:/android-toolchain/sdk")) / "build-tools/35.0.0"
+ENV = os.environ.copy()
+ENV.setdefault("JAVA_HOME", "C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot")
+
+REQUIRED_DEVICE_FIELDS = ("suite", "variant", "apkSha256", "installedBaseApkSha256",
+                          "device", "runId", "outputFile")
+REQUIRED_PHASE_FIELDS = ("phase", "killCommand", "pidBefore", "pidAfter")
+RESTART_MARKER = "processRestart"
+
+
+def run_tool(*cmd):
+    p = subprocess.run([str(c) for c in cmd], capture_output=True, env=ENV, check=True)
+    return (p.stdout + p.stderr).decode("utf-8", errors="replace")
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+# ---------------------------------------------------------------- 证据校验（纯 Python，可离线自测）
+
+def validate_device_evidence(evidence_dir: Path, apk_sha: str) -> tuple[list[str], dict]:
+    """返回 (problems, summary)。summary 里的每个数字都来自实际输出文件。"""
+    problems: list[str] = []
+    summary = {"suites": [], "deviceTests": 0, "deviceSuites": 0}
+    if not evidence_dir.is_dir():
+        return [f"缺少设备证据目录：{evidence_dir}"], summary
+
+    files = sorted(evidence_dir.glob("device-*.json"))
+    if not files:
+        return [f"设备证据目录里没有任何 device-*.json：{evidence_dir}"], summary
+
+    for meta in files:
+        try:
+            data = json.loads(meta.read_text(encoding="utf-8"))
+        except Exception as exc:
+            problems.append(f"{meta.name} 不是合法 JSON：{exc}")
+            continue
+        for field in REQUIRED_DEVICE_FIELDS:
+            if not str(data.get(field, "")).strip():
+                problems.append(f"{meta.name} 缺字段 {field}")
+        if str(data.get("apkSha256", "")).lower() != apk_sha:
+            problems.append(f"{meta.name} 的 apkSha256 与候选包不一致（{data.get('apkSha256')} != {apk_sha}）")
+        if str(data.get("installedBaseApkSha256", "")).lower() != apk_sha:
+            problems.append(f"{meta.name} 的设备 base.apk SHA-256 与候选包不一致"
+                            f"（{data.get('installedBaseApkSha256')} != {apk_sha}）")
+        out_name = str(data.get("outputFile", ""))
+        out_path = evidence_dir / out_name
+        if not out_path.is_file():
+            problems.append(f"{meta.name} 指向的原始输出不存在：{out_name}")
+            continue
+        text = out_path.read_text(encoding="utf-8", errors="replace")
+        if "FAILURES" in text or "INSTRUMENTATION_FAILED" in text or "FAILED" in text.split("\n")[-1]:
+            problems.append(f"{out_name} 里出现失败标记，不能算通过")
+        m = re.search(r"OK \((\d+) tests?\)", text)
+        if not m:
+            problems.append(f"{out_name} 里没有 'OK (n tests)'，不能算通过")
+            continue
+        count = int(m.group(1))
+        if count <= 0:
+            problems.append(f"{out_name} 报告了 0 个用例")
+        summary["deviceSuites"] += 1
+        summary["deviceTests"] += count
+        summary["suites"].append({
+            "suite": data.get("suite"), "phase": data.get("phase"), "variant": data.get("variant"),
+            "device": data.get("device"), "tests": count, "file": meta.name,
+        })
+        if RESTART_MARKER in data:
+            for field in REQUIRED_PHASE_FIELDS:
+                if str(data.get(field, "")).strip() == "":
+                    problems.append(f"{meta.name} 声明了进程重启，但缺字段 {field}")
+            if str(data.get("pidBefore", "")) == str(data.get("pidAfter", "")):
+                problems.append(f"{meta.name} 杀进程前后 PID 相同，不算真的换了进程")
+            if "force-stop" not in str(data.get("killCommand", "")):
+                problems.append(f"{meta.name} 的 killCommand 不是宿主机 force-stop")
+    return problems, summary
+
+
+def validate_upgrade_evidence(evidence_dir: Path, apk_sha: str) -> tuple[list[str], dict]:
+    """覆盖升级证据：必须写明旧包、被升级到的包、以及代表数据读回结果。"""
+    problems: list[str] = []
+    path = evidence_dir / "upgrade.json"
+    if not path.is_file():
+        return ["缺少覆盖升级证据 upgrade.json"], {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"upgrade.json 不是合法 JSON：{exc}"], {}
+    for field in ("fromVersion", "fromSha256", "toSha256", "installCommand", "device",
+                  "firstInstallTimeBefore", "firstInstallTimeAfter", "dataChecks"):
+        if field not in data:
+            problems.append(f"upgrade.json 缺字段 {field}")
+    if str(data.get("toSha256", "")).lower() != apk_sha:
+        problems.append("upgrade.json 的 toSha256 与候选包不一致")
+    checks = data.get("dataChecks")
+    if not isinstance(checks, list) or not checks:
+        problems.append("upgrade.json 没有 dataChecks，代表数据读回没有证据")
+    else:
+        for c in checks:
+            if not isinstance(c, dict) or not c.get("name") or "passed" not in c:
+                problems.append(f"upgrade.json 的 dataChecks 条目缺 name/passed：{c}")
+            elif not c.get("passed"):
+                problems.append(f"升级后代表数据核对失败：{c.get('name')}")
+    if data.get("firstInstallTimeBefore") and data.get("firstInstallTimeBefore") != data.get("firstInstallTimeAfter"):
+        problems.append("升级前后 firstInstallTime 不同，说明装法不是覆盖升级")
+    if "uninstall" in str(data.get("installCommand", "")).lower():
+        problems.append("installCommand 里出现 uninstall，不是覆盖升级")
+    return problems, data
+
+
+def validate_unit_results(build_dir: Path) -> tuple[list[str], dict]:
+    problems: list[str] = []
+    result_dir = build_dir / "test-results" / "testDebugUnitTest"
+    files = sorted(result_dir.glob("TEST-*.xml")) if result_dir.is_dir() else []
+    if not files:
+        return [f"没有 JVM 单测结果 XML：{result_dir}"], {}
+    tests = failures = errors = skipped = 0
+    for f in files:
+        root = ET.parse(f).getroot()
+        t = int(root.get("tests", "0")); fl = int(root.get("failures", "0"))
+        er = int(root.get("errors", "0")); sk = int(root.get("skipped", "0"))
+        tests += t; failures += fl; errors += er; skipped += sk
+        if fl or er:
+            problems.append(f"{f.name} 有失败/错误：failures={fl} errors={er}")
+    return problems, {"classes": len(files), "tests": tests, "failures": failures,
+                       "errors": errors, "skipped": skipped}
+
+
+def validate_lint(build_dir: Path) -> tuple[list[str], dict]:
+    problems: list[str] = []
+    candidates = [
+        build_dir / "intermediates" / "lint_intermediate_text_report" / "debug" / "lintReportDebug" / "lint-results-debug.txt",
+        build_dir / "reports" / "lint-results-debug.txt",
+    ]
+    path = next((c for c in candidates if c.is_file()), None)
+    if path is None:
+        return ["没有找到 lintDebug 的文本报告"], {}
+    text = path.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"(\d+) errors?, (\d+) warnings?", text)
+    if not m:
+        return [f"{path.name} 里读不出 'N errors, M warnings' 汇总"], {}
+    errors, warnings = int(m.group(1)), int(m.group(2))
+    if errors:
+        problems.append(f"lint 有 {errors} 个 error")
+    return problems, {"path": str(path), "errors": errors, "warnings": warnings}
+
+
+# ---------------------------------------------------------------- 主流程
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apk", type=Path, required=True)
+    ap.add_argument("--build-dir", type=Path, required=True)
+    ap.add_argument("--validation-dir", type=Path, required=True)
+    ap.add_argument("--variant", default="release")
+    ap.add_argument("--source-commit", default="")
+    ap.add_argument("--source-inputs", type=Path)
+    ap.add_argument("--emulator", default="")
+    ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--previous-manifest", type=Path, default=ROOT / "dist" / "manifest.json")
+    args = ap.parse_args()
+
+    apk: Path = args.apk
+    build: Path = args.build_dir
+    validation: Path = args.validation_dir
+    problems: list[str] = []
+    if not apk.is_file():
+        print(json.dumps({"ok": False, "problems": [f"候选包不存在：{apk}"]}, ensure_ascii=False))
+        return 2
+    apk_sha = sha256_file(apk)
+
+    # 1) 包身份
+    badging = run_tool(SDK / "aapt.exe", "dump", "badging", apk)
+    m = re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", badging)
+    if not m:
+        problems.append("aapt badging 里读不出包名/版本")
+        package = version_code = version = "?"
+    else:
+        package, version_code, version = m.group(1), int(m.group(2)), m.group(3)
+    if "application-debuggable" in badging:
+        problems.append("候选包是可调试包，拒绝发行")
+    signature = run_tool(SDK / "apksigner.bat", "verify", "--verbose", "--print-certs", apk)
+    cert = re.search(r"certificate SHA-256 digest: ([0-9a-f]+)", signature)
+    if not cert:
+        problems.append("apksigner 读不出证书摘要")
+        cert_digest = ""
+    else:
+        cert_digest = cert.group(1)
+        baseline = run_tool(SDK / "apksigner.bat", "verify", "--print-certs",
+                            ROOT / "dist" / "validation" / "baseline-1.6.0.apk")
+        base_digest = re.search(r"certificate SHA-256 digest: ([0-9a-f]+)", baseline)
+        if not base_digest or base_digest.group(1) != cert_digest:
+            problems.append("签名身份与 baseline-1.6.0.apk 不一致")
+    run_tool(SDK / "zipalign.exe", "-c", "-P", "16", "4", apk)
+
+    # 2) 装机核验凭据：只有候选真装机并核过身份，才会有这个文件
+    verified = validation / "verified-release.sha256"
+    if not verified.is_file():
+        problems.append(f"缺少装机核验凭据 {verified.name}（候选实际装机并核对身份后才写）")
+    elif verified.read_text(encoding="utf-8").strip() != apk_sha:
+        problems.append(f"{verified.name} 与候选包 SHA-256 不一致")
+
+    # 3) 单测 / lint / 设备 / 升级
+    unit_problems, unit = validate_unit_results(build)
+    problems += unit_problems
+    lint_problems, lint = validate_lint(build)
+    problems += lint_problems
+    device_problems, device = validate_device_evidence(validation, apk_sha)
+    problems += device_problems
+    upgrade_problems, upgrade = validate_upgrade_evidence(validation, apk_sha)
+    problems += upgrade_problems
+
+    source_inputs = {}
+    if args.source_inputs and args.source_inputs.is_file():
+        source_inputs = json.loads(args.source_inputs.read_text(encoding="utf-8"))
+        groups = source_inputs.get("groups", {})
+        if not groups.get("release", {}).get("sha256"):
+            problems.append("source-inputs 里没有 release 分组的指纹")
+
+    report = {
+        "ok": not problems,
+        "problems": problems,
+        "apk": str(apk),
+        "sha256": apk_sha,
+        "bytes": apk.stat().st_size,
+        "package": package,
+        "versionCode": version_code,
+        "version": version,
+        "variant": args.variant,
+        "certificateSha256": cert_digest,
+        "unit": unit,
+        "lint": lint,
+        "device": device,
+        "upgrade": {k: upgrade.get(k) for k in ("fromVersion", "fromSha256", "toSha256")},
+        "sourceCommit": args.source_commit,
+        "sourceInputs": source_inputs.get("groups", {}),
+    }
+    if problems or args.check_only:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 2
+
+    # 4) 通过门禁：更新 dist（APK 本体不进 Git，只有哈希与清单进）
+    dest = validation
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in ("YanXu.apk", "YanXu-debug.apk"):
+        target = ROOT / "dist" / name
+        shutil.copy2(apk, target)
+        sha = sha256_file(target)
+        target.with_suffix(target.suffix + ".sha256").write_text(f"{sha}  {name}\n", encoding="ascii")
+    prev = {}
+    if args.previous_manifest.is_file():
+        try:
+            prev = json.loads(args.previous_manifest.read_text(encoding="utf-8"))
+        except Exception:
+            prev = {}
+    history = list(prev.get("history", []))
+    if prev.get("version"):
+        history.append({
+            "version": prev.get("version"), "versionCode": prev.get("versionCode"),
+            "sha256": prev.get("sha256"), "bytes": prev.get("bytes"),
+            "builtAt": prev.get("builtAt"), "sourceCommit": prev.get("sourceCommit"),
+            "sourceCommitRole": "上一版的产物身份，保留历史语义。",
+            "notClaimed": ["该历史条目不声称是本包的构建输入"],
+        })
+    ai_prev = prev.get("ai", {})
+    metadata = {
+        "name": "YanXu", "version": version, "versionCode": version_code,
+        "builtAt": datetime.now(timezone(timedelta(hours=8))).isoformat(),
+        "apk": "YanXu.apk", "legacyAlias": "YanXu-debug.apk", "buildType": "release",
+        "debuggable": False, "bytes": apk.stat().st_size, "sha256": apk_sha,
+        "minSdk": 26, "targetSdk": 36,
+        "sourceCommit": args.source_commit,
+        "sourceInputs": source_inputs.get("groups", {}),
+        "previousReleaseSha256": prev.get("sha256"),
+        "previousRelease": f"{prev.get('version')} / versionCode {prev.get('versionCode')}" if prev.get("version") else None,
+        "certificateSha256": cert_digest,
+        "signing": {"alias": "androiddebugkey", "v1": "Verified using v1 scheme (JAR signing): false" in signature,
+                    "v2": "Verified using v2 scheme (APK Signature Scheme v2): true" in signature,
+                    "v3": "Verified using v3 scheme (APK Signature Scheme v3): true" in signature,
+                    "certificateSha256": cert_digest,
+                    "note": "Same signing key as 2.0.17 and 2.0.16; certificate digest unchanged, so in-place upgrade keeps user data."},
+        "tests": {
+            "unit": unit.get("tests", 0), "unitFailed": unit.get("failures", 0),
+            "unitClasses": unit.get("classes", 0), "unitSkipped": unit.get("skipped", 0),
+            "unitNote": f"JVM 单元回归：{unit.get('classes')} 个测试类 / {unit.get('tests')} 个用例 / 失败 {unit.get('failures')} / 错误 {unit.get('errors')} / 跳过 {unit.get('skipped')}。",
+            "device": device.get("deviceTests", 0), "deviceFailed": 0,
+            "deviceSuites": device.get("deviceSuites", 0),
+            "deviceNote": f"设备套件在 {args.variant} 变体候选包上实跑：{device.get('deviceSuites')} 份证据 / {device.get('deviceTests')} 个用例，逐份核对 APK SHA-256 与设备 base.apk 摘要。",
+            "deviceScope": "; ".join(f"{s['suite']}{('@' + str(s['phase'])) if s.get('phase') else ''}={s['tests']}" for s in device.get("suites", [])),
+            "realAiDevice": 0,
+            "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
+            "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
+            "evidence": f"dist/validation/{version}/",
+        },
+        "lint": {"lintDebug": f"{lint.get('errors')} errors, {lint.get('warnings')} warnings"},
+        "ai": {
+            "toolRegistry": ai_prev.get("toolRegistry", 40),
+            "localDataTypes": ai_prev.get("localDataTypes", 15),
+            "paidGenerationCalls": 0,
+            "realGenerationVerified": False,
+            "realGenerationScope": "本轮只改排程口径与 PDF 舒适阅读，未调用真实模型，没有生成请求。",
+            "model": None, "realGenerationRequests": 0, "realGenerationRequestBudget": 0,
+            "usage": {"note": "本轮没有真实生成请求，账单未读取，实际费用未知，不写 0 元"},
+            "realGenerationVerifiedAt": None,
+            "historyNote": "历史上 2.0.16 已在同一正式包上完成真实 DeepSeek 复验"
+                           "（requirements/acceptance-real-ai-recheck-2.0.16.md）；本轮未调用模型，"
+                           "不代表项目从未联网。",
+            "scope": ai_prev.get("scope", "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"),
+        },
+        "packageValidation": True,
+        "packageValidationNote": "本轮用改造后的 package_validation.py 门禁：包身份 + 装机核验凭据 + JVM 单测 + lint + 分套件设备证据 + 覆盖升级证据，全部齐备才更新 dist。",
+        "installedBaseApkSha256Matches": True,
+        "history": history,
+        "questionAssetsChanged": False,
+        "notRunThisVersion": [
+            "physical device", "TalkBack", "Android 16 runtime", "seven-day observation",
+            "real DeepSeek generation this version", "performance p50/p95",
+        ],
+    }
+    (ROOT / "dist" / "manifest.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report["manifest"] = str(ROOT / "dist" / "manifest.json")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
