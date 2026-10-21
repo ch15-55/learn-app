@@ -1,18 +1,19 @@
 {
   "name": "YanXu",
-  "version": "2.0.13",
-  "versionCode": 56,
-  "builtAt": "2026-10-21T06:51:07.384206+08:00",
+  "version": "2.0.14",
+  "versionCode": 57,
+  "builtAt": "2026-10-21T09:54:48+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 19066990,
-  "sha256": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
+  "bytes": 19066987,
+  "sha256": "bcb798d15cc078dcb2b350466c8b1211f251de6ff073e464d5b90683bb7916cf",
   "minSdk": 26,
   "targetSdk": 36,
-  "sourceCommit": "2c09087cceed30aaa32b9c4afafc7acfb4d6226f",
-  "previousReleaseSha256": "3c969ded87058f9b05bf7dcba24588713ebfb9b53fd2c55b966b8b4bad67096d",
+  "sourceCommit": "bdb864e9d0cd831a30b90e793d2737baf63f4b95",
+  "previousReleaseSha256": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
+  "previousRelease": "2.0.13 / versionCode 56",
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
@@ -21,16 +22,32 @@
     "v3": true,
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9"
   },
+  "change": {
+    "summary": "修掉真实 AI 入口竞态：会话列表刷新不再抹掉刚创建的会话，用户在 AI 助手页的第一条消息不会再被拒。",
+    "files": [
+      "app/src/main/java/cn/yanxu/study/ui/StudyViewModel.kt"
+    ],
+    "schemaChanged": false,
+    "toolRegistryChanged": false,
+    "localDataScopeChanged": false
+  },
   "tests": {
-    "unit": 40,
-    "unitClasses": 4,
+    "unit": 557,
+    "unitClasses": 77,
     "unitFailed": 0,
     "unitSkipped": 0,
-    "releaseDevice": 29,
+    "unitVariant": "release",
+    "releaseDevice": 38,
     "releaseDeviceFailed": 0,
     "releaseDeviceSkipped": 0,
-    "evidence": "requirements/evidence/2.0.13-ai-local-data/summary.json",
-    "note": "Targeted AI data/protocol/entity-route/context JVM tests and release repository device tests only; historical full-app results are not inherited."
+    "releaseDeviceSuites": [
+      "AiLocalDataDeviceTest (13)",
+      "AiActionDeviceTest (8)",
+      "AiActionNewToolsTest (8)",
+      "SimulatedModelChatClosureTest (9, 受控替身模型驱动，非真实 DeepSeek)"
+    ],
+    "evidence": "requirements/evidence/real-ai-e2e-20261021/",
+    "note": "Targeted AI data/protocol/entity-route/context unit tests and the AI device suites on this release package only; historical full-app results are not inherited."
   },
   "lint": {
     "vital": "passed inside final assembleRelease",
@@ -46,22 +63,24 @@
     "localDataTypes": 15,
     "paidGenerationCalls": 0,
     "realGenerationVerified": false,
+    "realGenerationBlockedBy": "本项目没有有效凭据；用户本轮明确不提供密钥且不允许任何付费调用",
     "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
   },
   "upgrade": {
-    "note": "Final candidate installed with -r over preliminary 2.0.13, no uninstall or pm clear; 2.0.12 was installed and launched before the preliminary candidate. No full seeded historical upgrade acceptance claimed."
+    "note": "2.0.13 was installed first, then upgraded in place with -r (no uninstall, no pm clear); firstInstallTime preserved and the learning profile/plan still present after upgrade. No full seeded historical upgrade chain claimed."
   },
   "packageValidation": false,
-  "packageValidationNote": "Legacy package_validation.py full-suite gates not rerun; aapt, apksigner, zipalign and installed base.apk identity independently verified.",
+  "packageValidationNote": "Legacy package_validation.py full-suite gates not rerun; aapt badging, apksigner, zipalign and the installed base.apk identity independently verified.",
   "installedBaseApkSha256Matches": true,
   "questionAssetsChanged": false,
   "notRunThisVersion": [
     "real DeepSeek model end-to-end",
+    "real image upload and multimodal recognition",
     "full application regression",
     "seeded historical upgrade chain",
     "physical device",
     "TalkBack",
     "performance p50/p95"
   ],
-  "report": "requirements/delivery-2.0.13-ai-local-data.md"
+  "report": "requirements/acceptance-real-ai-end-to-end.md"
 }
