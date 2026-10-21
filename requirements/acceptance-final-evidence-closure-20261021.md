@@ -227,7 +227,9 @@ B 的报告冻结在 `4b3b02c`，候选差异只查到 `d2b920b`，不是最终 
 | 分支 | `main` |
 | 测试补强提交 | `2338930` — `test(closure): 把墙钟去向断言改成可证伪的逐单元核对，并补实时顺延真实入口用例` |
 | 报告与证据提交 | `8b63311` — `docs: 最后一轮证据收口报告与证据索引` |
-| 推送结果 | 已推送：`bc70fde..8b63311 main -> main`；`git ls-remote origin refs/heads/main` = `8b63311787190867812943c13e02e37ec7ea19df`，与本地 HEAD 一致 |
+| 交付记录提交 | `e64b153` — `docs: 记录本轮推送结果与实际跑过的检查` |
+| 前台延迟实测提交 | `9b9a399` — `test(live): 记录回前台校正的实际延迟，分开前台 ON_START 与 30 秒周期刷新` |
+| 推送结果 | 已推送：`bc70fde..8b63311` → `8b63311..e64b153` → `e64b153..9b9a399`，三次 `main -> main` 均成功；<br>`git ls-remote origin refs/heads/main` = `9b9a399643fce14fd2e05e11d40559d3ad5a228b`，与本地 HEAD 一致 |
 | 备份检查 | `python tools/git_backup_check.py` → `STAGED_CHECK files=3 bytes=95357 problems=0`（测试批）、`files=7 bytes=25858 problems=0`（文档批） |
 | 本轮改动 | 3 个 `androidTest` 文件 + 1 份报告 + 1 个证据目录；**未改 App 源码、未改 `dist`、未升版本** |
 | 他人改动 | `drafts/` 下的批次转储、`tools/verify_205_release.py`、`tools/verify_h6_cpp_outputs.py` 等未跟踪文件属其他进程，本轮未暂存、未提交、未删除 |
