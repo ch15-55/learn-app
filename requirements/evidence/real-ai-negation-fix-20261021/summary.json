@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-21",
+  "round": "real-ai-negation-and-query-fix",
+  "scope": "RAI01 (entity/field-scoped protection vs whole-round read-only) and RAI02 (model-facing query limit vs executor validation). No other feature work, no re-scoring, no matrix greening.",
+  "appSource": {
+    "version": "2.0.15",
+    "versionCode": 58,
+    "previousRelease": "2.0.14 / versionCode 57"
+  },
+  "apk": {
+    "file": "dist/YanXu.apk",
+    "legacyAlias": "dist/YanXu-debug.apk",
+    "version": "2.0.15",
+    "versionCode": 58,
+    "sha256": "b14d89c53e30c5b2c9d188e5387d535641233e9ced2a9e9bb6029ef81a8775fe",
+    "bytes": 19083396,
+    "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+    "certificateUnchangedFrom214": true,
+    "installedBaseApkSha256Matches": true
+  },
+  "device": {
+    "avd": "yanxu-live-reflow",
+    "serial": "emulator-5679",
+    "api": 33,
+    "note": "Own AVD started for this round on port 5679; other emulators on the host were left untouched."
+  },
+  "changes": {
+    "RAI01": [
+      "app/src/main/java/cn/yanxu/study/data/AiScope.kt (new): AiScope / AiResolvedScope / AiFieldLabels / AiScopeParser / aiVisibleText / resolveAiScope",
+      "app/src/main/java/cn/yanxu/study/data/AiActions.kt: AiAuth gains scope; AiAuthPolicy.of splits whole-round read-only from object/field protection; AiActionRejection gains kind; AiProtocol gains targetKeyOf / writtenFieldKeysOf",
+      "app/src/main/java/cn/yanxu/study/data/AiActionRepository.kt: authorize() enforces the resolved scope at the execution boundary (protected id, protected field, patch-only); undo.last resolves to the undone record's entities",
+      "app/src/main/java/cn/yanxu/study/data/ChatRecords.kt: system prompt states the object/field protection rule"
+    ],
+    "RAI02": [
+      "app/src/main/java/cn/yanxu/study/data/AiActions.kt: AiProtocol.QUERY_LIMIT (1-50) and defaultLimitOf() are the single source for validation, query implementations and the model-facing catalog",
+      "app/src/main/java/cn/yanxu/study/data/AiActions.kt: promptCatalog() now states required parameters, the limit range and the default per query tool",
+      "app/src/main/java/cn/yanxu/study/data/AiLocalData.kt + AiActionRepository.kt: query defaults read from AiProtocol.defaultLimitOf()",
+      "app/src/main/java/cn/yanxu/study/ui/StudyViewModel.kt: at most one controlled correction round, only for pure parameter-validation failures (kind=invalid-args); counted inside MAX_ROUNDS/MAX_CALLS"
+    ]
+  },
+  "checks": {
+    "unit": {
+      "variant": "release",
+      "suites": [
+        { "name": "cn.yanxu.study.data.AiScopeTest", "tests": 13, "failures": 0, "skipped": 0 },
+        { "name": "cn.yanxu.study.data.AiProtocolTest", "tests": 14, "failures": 0, "skipped": 0 },
+        { "name": "cn.yanxu.study.data.AiLocalDataTest", "tests": 12, "failures": 0, "skipped": 0 }
+      ],
+      "total": 39
+    },
+    "device": {
+      "variant": "release (2.0.15 candidate APK)",
+      "suites": [
+        { "name": "cn.yanxu.study.AiScopeDeviceTest", "tests": 6, "failures": 0 },
+        { "name": "cn.yanxu.study.AiActionNewToolsTest", "tests": 8, "failures": 0 },
+        { "name": "cn.yanxu.study.AiActionDeviceTest", "tests": 8, "failures": 0 },
+        { "name": "cn.yanxu.study.AiLocalDataDeviceTest", "tests": 13, "failures": 0 }
+      ],
+      "total": 35,
+      "command": "am instrument -w -e ownedAvd yanxu-live-reflow -e class <4 suites> cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner"
+    },
+    "upgrade": {
+      "from": "2.0.14 / code 57 (dist/YanXu.apk before this round)",
+      "method": "adb install -r (no uninstall, no pm clear)",
+      "firstInstallTimePreserved": true,
+      "studyPlanVersionRowsBefore": 12,
+      "studyPlanVersionRowsAfterUpgrade": 12,
+      "studyPlanVersionRowsAfterRelaunch": 12,
+      "note": "Narrow check on one synthetic AVD only; no seeded historical upgrade chain claimed."
+    }
+  },
+  "realService": {
+    "state": "pending_credential",
+    "generationRequests": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0,
+    "actualCostCny": null,
+    "billingNote": "No credential was available to this round, so no paid generation call was made. Billing was not queried; do not report zero cost.",
+    "harnessReady": "app/src/androidTest/java/cn/yanxu/study/RealDeepSeekNegationQueryTest.kt (opt-in, one-use loopback key relay, request budget 10)",
+    "notReverifiedThisRound": [
+      "real DeepSeek turn for the original partial-negation sentence",
+      "real DeepSeek turn for the ordinary vocabulary edit sentence",
+      "full UI click journey (confirm / undo buttons in the chat screen)"
+    ]
+  },
+  "findings": [
+    {
+      "id": "RAI01",
+      "severity": "P1",
+      "state": "fixed_in_code_verified_locally_real_recheck_pending_credential",
+      "issue": "Entity-specific negative instruction misclassified as global read-only.",
+      "fix": "Clause-level split between whole-round read-only and object/field protection; protected object resolved to a real id from the session's own query results; enforcement moved to the execution boundary (update/delete/undo).",
+      "historicalEvidencePreserved": "requirements/evidence/real-ai-authorized-20261021/partial-negation-failure.json"
+    },
+    {
+      "id": "RAI02",
+      "severity": "P2",
+      "state": "fixed_in_code_verified_locally_real_recheck_pending_credential",
+      "issue": "Model-facing tool catalog omitted query limit 1..50; generated limit=100 was rejected and the round stopped.",
+      "fix": "Single shared limit definition used by validation, query defaults and the catalog; catalog states required params, range and default; at most one controlled correction round for pure parameter failures.",
+      "historicalEvidencePreserved": "requirements/evidence/real-ai-authorized-20261021/query-limit-failure.json"
+    }
+  ],
+  "notChanged": {
+    "toolRegistry": true,
+    "localDataScope": true,
+    "databaseSchema": false,
+    "questionAssets": true,
+    "scoringRedone": false,
+    "matrixGreened": false,
+    "note": "No new tool, no new editable data type, no schema change, no question-line file touched, no re-scoring, no 40-tool/15-type claim."
+  },
+  "credentialHandling": {
+    "embeddedInSource": false,
+    "persistedInDeviceKeyStore": false,
+    "includedInGit": false,
+    "delivery": "No credential was used this round; the harness still requires a one-use loopback memory relay."
+  }
+}

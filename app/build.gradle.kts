@@ -11,8 +11,8 @@ android {
         applicationId = "cn.yanxu.study"
         minSdk = 26
         targetSdk = 36
-        versionCode = 57
-        versionName = "2.0.14"
+        versionCode = 58
+        versionName = "2.0.15"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }

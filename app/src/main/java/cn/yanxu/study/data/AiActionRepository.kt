@@ -58,13 +58,13 @@ suspend fun Repository.runAiAction(
     round: Int = 0
 ): AiActionRecord {
     val requestId = scopedRequestId(call, sessionId, messageId, index)
-    val rejection = AiProtocol.validate(call) ?: authorize(call, auth)
+    val rejection = AiProtocol.validate(call) ?: authorize(call, auth, sessionId)
     if (rejection != null) {
         return saveAiRecord(AiActionRecord(
             id = UUID.randomUUID().toString(), requestId = requestId, tool = call.tool,
             request = call.raw, status = AiActionRecord.FAILED,
             summary = "没有执行：${rejection.reason}", detail = rejection.reason,
-            sessionId = sessionId, messageId = messageId, round = round
+            reason = rejection.kind, sessionId = sessionId, messageId = messageId, round = round
         ))
     }
     val spec = AiProtocol.spec(call.tool)!!
@@ -201,12 +201,107 @@ private fun sha(text: String): String =
     MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
 
 /** Read-only requests cannot change business data, including undoing earlier edits. */
-private fun authorize(call: AiActionCall, auth: AiAuth): AiActionRejection? {
-    if (!auth.readOnly) return null
+private suspend fun Repository.authorize(call: AiActionCall, auth: AiAuth, sessionId: String): AiActionRejection? {
+    if (auth.readOnly) {
+        val spec = AiProtocol.spec(call.tool) ?: return null
+        if (spec.action == "query") return null
+        if (call.tool == "backup.prepare") return null
+        return AiActionRejection(
+            call.tool,
+            "这一轮你只要求分析/总结，没有执行修改（${auth.reason.ifBlank { "只读模式" }}）",
+            AiActionRejection.NOT_AUTHORIZED
+        )
+    }
+    // RAI01：局部保护在执行边界生效，不依赖模型自觉遵守“不要动第一条”。
+    return scopeRejection(call, resolveAiScope(auth.scope, sessionId))
+}
+
+/**
+ * 局部保护的执行边界检查：
+ * 打到受保护对象、写受保护字段、或超出“只改点名字段”的范围，都不执行。
+ */
+private suspend fun Repository.scopeRejection(call: AiActionCall, scope: AiResolvedScope): AiActionRejection? {
+    if (scope.unresolved.isNotBlank()) {
+        return AiActionRejection(call.tool, scope.unresolved, AiActionRejection.SCOPE_PROTECTED)
+    }
     val spec = AiProtocol.spec(call.tool) ?: return null
     if (spec.action == "query") return null
     if (call.tool == "backup.prepare") return null
-    return AiActionRejection(call.tool, "这一轮你只要求分析/总结，没有执行修改（${auth.reason.ifBlank { "只读模式" }}）")
+    if (scope.protectedIds.isEmpty() && scope.protectedFieldKeys.isEmpty() && !scope.onlyRequestedFields) return null
+    val targets = targetIdsOf(call)
+    if (targets.any { it in scope.protectedIds }) {
+        return AiActionRejection(
+            call.tool,
+            "这一轮不执行修改：您明确要求这条不要动",
+            AiActionRejection.SCOPE_PROTECTED
+        )
+    }
+    // 没有目标标识的工具是新建，不会改到既有记录，字段保护不适用。
+    if (AiProtocol.targetKeyOf(call.tool) == null) return null
+    val written = AiProtocol.writtenFieldKeysOf(call)
+    val unchanged = unchangedFields(call)
+    val blocked = written.firstOrNull { it in scope.protectedFieldKeys && it !in unchanged }
+    if (blocked != null) {
+        val label = AiFieldLabels.labelsOf(blocked).firstOrNull() ?: blocked
+        return AiActionRejection(
+            call.tool,
+            "这一轮不执行修改：您明确要求「$label」保持不变",
+            AiActionRejection.SCOPE_PROTECTED
+        )
+    }
+    if (scope.onlyRequestedFields && scope.requestedFieldKeys.isNotEmpty()) {
+        val extra = written - scope.requestedFieldKeys - unchanged
+        if (extra.isNotEmpty()) {
+            return AiActionRejection(
+                call.tool,
+                "这一轮只允许修改您点名的字段，请重新给出只含这些字段的操作；本次没有写入",
+                AiActionRejection.SCOPE_PROTECTED
+            )
+        }
+    }
+    return null
+}
+
+/**
+ * 提议值和当前值相同的字段＝没有真的改动，不算越界。
+ * “保持不变”“不要动”说的是内容不许变，不是连原样重写一次都不许。
+ */
+private suspend fun Repository.unchangedFields(call: AiActionCall): Set<String> {
+    val s = snapshot()
+    return when (call.tool) {
+        "data.update" -> {
+            val type = call.args.str("type") ?: return emptySet()
+            val id = call.args.str("id") ?: "current"
+            val current = runCatching { AiLocalData.rows(s, type)[id] }.getOrNull() ?: return emptySet()
+            val patch = call.args.get("fields")?.takeIf { it.isJsonObject }?.asJsonObject ?: return emptySet()
+            patch.keySet().filter { key -> current.get(key) != null && current.get(key) == patch.get(key) }.toSet()
+        }
+        "notes.update" -> {
+            val id = call.args.str("id") ?: return emptySet()
+            val card = s.conceptCards().firstOrNull { it.id == id } ?: return emptySet()
+            call.args.keySet().filter { key ->
+                val old = when (key) {
+                    "title" -> card.title
+                    "explanation" -> card.explanation
+                    "example" -> card.example
+                    "confusion" -> card.confusion
+                    else -> null
+                }
+                old != null && call.args.get(key)?.takeIf { it.isJsonPrimitive }?.asString == old
+            }.toSet()
+        }
+        else -> emptySet()
+    }
+}
+
+/** 这次操作打到哪些真实对象。undo.last 指向被撤回的那条操作记录。 */
+private suspend fun Repository.targetIdsOf(call: AiActionCall): List<String> {
+    val key = AiProtocol.targetKeyOf(call.tool) ?: return emptyList()
+    if (call.tool == "undo.last") {
+        val id = call.args.str("id") ?: return emptyList()
+        return snapshot().aiAction(id)?.entityIds.orEmpty()
+    }
+    return listOfNotNull(call.args.str(key))
 }
 
 private fun failedRecord(id: String, reason: String) = AiActionRecord(
@@ -512,7 +607,7 @@ private fun StudySnapshot.taskLine(t: LearningTask): String {
 
 private suspend fun Repository.queryTasks(args: JsonObject): AiActionOutcome {
     val s = snapshot()
-    val limit = args.int("limit") ?: 20
+    val limit = args.int("limit") ?: AiProtocol.defaultLimitOf("tasks.query")
     var rows = s.tasks.asSequence()
     args.str("date")?.let { d -> rows = rows.filter { it.date == d } }
     args.str("from")?.let { f -> rows = rows.filter { it.date >= f } }
@@ -552,7 +647,7 @@ private suspend fun Repository.queryTimetable(args: JsonObject): AiActionOutcome
 
 private suspend fun Repository.queryWrong(args: JsonObject): AiActionOutcome {
     val s = snapshot()
-    val limit = args.int("limit") ?: 20
+    val limit = args.int("limit") ?: AiProtocol.defaultLimitOf("wrong.query")
     var rows = s.wrong.asSequence()
     args.str("nodeId")?.let { n -> rows = rows.filter { it.nodeId == n } }
     args.str("status")?.let { st ->
@@ -583,7 +678,7 @@ private suspend fun Repository.queryWrong(args: JsonObject): AiActionOutcome {
 
 private suspend fun Repository.queryNotes(args: JsonObject): AiActionOutcome {
     val s = snapshot()
-    val limit = args.int("limit") ?: 20
+    val limit = args.int("limit") ?: AiProtocol.defaultLimitOf("notes.query")
     val q = args.str("query").orEmpty()
     val list = s.conceptCards().filter { q.isBlank() || it.title.contains(q, true) || it.explanation.contains(q, true) }.take(limit)
     if (list.isEmpty()) return AiActionOutcome(true, "没有匹配的概念卡")
@@ -595,7 +690,7 @@ private suspend fun Repository.queryNotes(args: JsonObject): AiActionOutcome {
 /** 任务笔记是任务行上的 note，不是概念卡；两者分开查询和修改。 */
 private suspend fun Repository.queryTaskNotes(args: JsonObject): AiActionOutcome {
     val s = snapshot()
-    val limit = args.int("limit") ?: 20
+    val limit = args.int("limit") ?: AiProtocol.defaultLimitOf("tasknotes.query")
     val target = args.str("taskId")
     val rows = s.tasks.filter { target == null || it.id == target }.filter { it.note.isNotBlank() }.take(limit)
     if (rows.isEmpty()) return AiActionOutcome(true, "没有任务笔记")
@@ -605,7 +700,7 @@ private suspend fun Repository.queryTaskNotes(args: JsonObject): AiActionOutcome
 
 private suspend fun Repository.queryBooks(args: JsonObject): AiActionOutcome {
     val s = snapshot()
-    val limit = args.int("limit") ?: 20
+    val limit = args.int("limit") ?: AiProtocol.defaultLimitOf("books.query")
     val nodes = args.str("nodeId")?.let { id -> s.nodes.filter { it.id == id } }
         ?: s.nodes.filter { OwnedBooks.book(it.id).isNotBlank() }.sortedBy { it.order }
     if (nodes.isEmpty()) return AiActionOutcome(true, "没有已登记的书目")
@@ -619,7 +714,7 @@ private suspend fun Repository.queryBooks(args: JsonObject): AiActionOutcome {
 
 private suspend fun Repository.queryRecords(args: JsonObject): AiActionOutcome {
     val s = snapshot()
-    val limit = args.int("limit") ?: 20
+    val limit = args.int("limit") ?: AiProtocol.defaultLimitOf("records.query")
     val from = args.str("from") ?: ""
     val to = args.str("to") ?: "9999-12-31"
     val attempts = s.attempts.filter { it.date in from..to }.sortedByDescending { it.date }.take(limit)

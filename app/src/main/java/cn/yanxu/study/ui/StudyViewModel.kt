@@ -1155,6 +1155,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 var round=0
                 val actionIds=mutableListOf<String>()
                 var loopNote=""
+                // RAI02：纯参数校验失败时，至多让模型按合法参数重做一次；不重复已成功的写入。
+                var corrected=false
                 while(result is AiChatResult.Success && !result.truncated && round<AiProtocol.MAX_ROUNDS){
                     val calls=AiProtocol.extract(result.text)
                     if(calls.isEmpty())break
@@ -1166,10 +1168,20 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     actionIds+=records.map{it.id}
                     // 没有进展就停下：全部失败或全部在等确认时，再问模型也不会改变本地状态。
                     if(records.all{it.status==AiActionRecord.FAILED || it.status==AiActionRecord.PREVIEW}){
-                        loopNote=if(records.all{it.status==AiActionRecord.PREVIEW})
-                            "\n\n（操作在等你确认，确认后才会写入。）"
-                        else "\n\n（操作没有执行成功，已停止继续调用。）"
-                        break
+                        // 授权拒绝、等待确认、写入失败或状态不确定都不重试；只有“参数不合法且没有任何写入”才纠正一次。
+                        val paramFailure=records.all{it.status==AiActionRecord.FAILED && it.reason==AiActionRejection.INVALID_ARGS}
+                        if(paramFailure&&!corrected){
+                            corrected=true
+                        }else{
+                            val why=records.firstOrNull{it.status==AiActionRecord.FAILED}?.detail?.take(120).orEmpty()
+                            loopNote=when{
+                                records.all{it.status==AiActionRecord.PREVIEW}->"\n\n（操作在等你确认，确认后才会写入。）"
+                                records.any{it.status==AiActionRecord.PREVIEW}&&why.isNotBlank()->"\n\n（有的操作在等你确认，有的没有执行成功：$why）"
+                                why.isNotBlank()->"\n\n（操作没有执行成功，已停止继续调用：$why）"
+                                else->"\n\n（操作没有执行成功，已停止继续调用。）"
+                            }
+                            break
+                        }
                     }
                     wireLoop=wireLoop+
                         AiWireMessage("assistant",result.text)+

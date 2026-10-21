@@ -29,13 +29,24 @@ data class AiActionCall(
     val raw: String
 )
 
-data class AiActionRejection(val tool: String, val reason: String)
+data class AiActionRejection(val tool: String, val reason: String, val kind: String = INVALID_ARGS) {
+    companion object {
+        /** 参数/协议层拒绝：没有写入，可以把合法范围交回模型改一次。 */
+        const val INVALID_ARGS = "invalid-args"
+        /** 授权层拒绝：本轮不允许写入，不能自动重试。 */
+        const val NOT_AUTHORIZED = "not-authorized"
+        /** 局部保护拒绝：打到了用户点名要保护的对象或字段，不能自动重试。 */
+        const val SCOPE_PROTECTED = "scope-protected"
+    }
+}
 
 /** 本轮用户授权的范围。由用户原话决定，模型与材料都不能改写。 */
 data class AiAuth(
     val readOnly: Boolean = false,
     val reason: String = "",
-    val hasMaterials: Boolean = false
+    val hasMaterials: Boolean = false,
+    /** RAI01：局部保护。整轮只读时忽略；可写时按它限制具体对象与字段。 */
+    val scope: AiScope = AiScope()
 ) {
     companion object {
         val WRITE = AiAuth()
@@ -50,6 +61,19 @@ object AiProtocol {
     const val MAX_ROUNDS = 3
     private const val MAX_ARG_CHARS = 2000
     private const val MAX_ARRAY = 20
+
+    /**
+     * RAI02：查询条数上限。校验和提示词共用这一个定义，
+     * 避免提示词里写一套数字、执行器里维护另一套。
+     */
+    val QUERY_LIMIT = 1..50
+
+    /** 各查询工具省略 limit 时的默认条数；执行层和提示词目录都用它。 */
+    const val DEFAULT_QUERY_LIMIT = 20
+    const val DEFAULT_LOCAL_QUERY_LIMIT = 10
+
+    fun defaultLimitOf(tool: String): Int =
+        if (tool == "data.query") DEFAULT_LOCAL_QUERY_LIMIT else DEFAULT_QUERY_LIMIT
 
     val specs: List<AiToolSpec> = listOf(
         // ---- 查询 ----
@@ -198,7 +222,7 @@ object AiProtocol {
                 "firstWeek" to 1..30, "lastWeek" to 1..30, "parity" to 0..2
             )
             "paperresult.record" -> listOf("number" to 1..200)
-            "tasks.query", "wrong.query", "notes.query", "tasknotes.query", "books.query", "records.query", "data.query" -> listOf("limit" to 1..50)
+            "tasks.query", "wrong.query", "notes.query", "tasknotes.query", "books.query", "records.query", "data.query" -> listOf("limit" to QUERY_LIMIT)
             else -> emptyList()
         }
         numeric.forEach { (key, range) -> intArg(key, range)?.let { return AiActionRejection(call.tool, it) } }
@@ -231,8 +255,37 @@ object AiProtocol {
     /** 给提示词用的工具清单，和注册表保持同一来源；测试会核对两者不脱节。 */
     fun promptCatalog(): String = specs.joinToString("\n") { spec ->
         val args = if (spec.allow.isEmpty()) "无参数" else spec.allow.joinToString(", ")
-        "- ${spec.name}（${spec.domain}·${spec.action}）参数：$args${if (spec.confirm) "；需确认" else ""}"
-    } + "\n本地数据工具说明：data.query 不传 type 查询能力清单；修改用 data.update，fields 为下列字段对象，未列字段禁止写入；删除用 data.delete。先查询真实 id，创建新记录需 create=true 与不冲突的新 id。所有新数据修改先预览确认。\n" + AiLocalData.catalog()
+        val required = if (spec.required.isEmpty()) "" else "；必须给 ${spec.required.joinToString("、")}"
+        val limit = if (spec.allow.contains("limit"))
+            "；limit 取 ${QUERY_LIMIT.first}–${QUERY_LIMIT.last}，省略时默认 ${defaultLimitOf(spec.name)} 条" else ""
+        "- ${spec.name}（${spec.domain}·${spec.action}）参数：$args$required$limit${if (spec.confirm) "；需确认" else ""}"
+    } + "\n本地数据工具说明：data.query 不传 type 查询能力清单；修改用 data.update，fields 为下列字段对象，未列字段禁止写入；" +
+        "删除用 data.delete。先查询真实 id，创建新记录需 create=true 与不冲突的新 id。所有新数据修改先预览确认。\n" +
+        "查询条数统一规则：所有查询工具的 limit 只能是 ${QUERY_LIMIT.first}–${QUERY_LIMIT.last}（例如 ${QUERY_LIMIT.first}、${QUERY_LIMIT.last}），" +
+        "超出范围会被直接拒绝且不会写入；省略 limit 时按各工具默认条数返回，不要自己假设更大上限。\n" +
+        "局部保护规则：用户点名要保护的对象或字段（例如“第一条不要动”“解释不要动”）时，只能改其余对象与字段；" +
+        "用户说“其它内容保持不变”时，fields 里只放用户点名的字段。\n" + AiLocalData.catalog()
+
+    /**
+     * 每个工具的“目标标识”参数名。局部保护按它判断这次操作打到了哪一条记录。
+     * 返回 null 表示这个工具不指向既有记录（例如新建）。
+     */
+    fun targetKeyOf(tool: String): String? = when (tool) {
+        "notes.update", "notes.delete", "data.update", "data.delete",
+        "wrong.update", "wrong.restore", "wrong.archive",
+        "timetable.update", "timetable.remove", "undo.last" -> "id"
+        "tasks.update", "tasks.remove", "task.move", "task.defer", "tasknotes.update",
+        "score.correct", "paperresult.record", "time.correct", "timer.start" -> "taskId"
+        "review.basket" -> "wrongId"
+        "bookmark.update" -> "nodeId"
+        else -> null
+    }
+
+    /** 这次调用真正会写入的字段名（不含目标标识和 create 标记）。 */
+    fun writtenFieldKeysOf(call: AiActionCall): Set<String> = when (call.tool) {
+        "data.update" -> call.args.get("fields")?.takeIf { it.isJsonObject }?.asJsonObject?.keySet()?.toSet().orEmpty()
+        else -> call.args.keySet() - setOfNotNull(targetKeyOf(call.tool), "create")
+    }
 
     fun argsOf(call: AiActionCall): String = call.args.toString()
 }
@@ -390,22 +443,26 @@ fun JsonObject.stringList(key: String): List<String>? = get(key)?.takeIf { it.is
 
 /**
  * A06：从用户原话推导本轮授权。模型和材料都不能扩大这个范围。
- * 只读短语（“只总结/别改”）且没有明确写操作时，写工具会被执行层拒绝。
+ *
+ * RAI01：整轮只读与局部保护分开判断。
+ * - 整轮只读（“只分析，不修改任何记录”“先别执行”“不用改了”）→ 写工具一律被拒。
+ * - 局部保护（“第一条不要动”“解释不要动”）→ 只挡这些对象/字段，其余照用户要求改。
+ * 两种判断都不能被句子里出现的“修改”关键词顶掉。
  */
 object AiAuthPolicy {
     private val writeVerbs = Regex("改|修改|移动|挪|延期|删除|新建|创建|加入|记录|更正|标记|放回|重排|安排|恢复|导入|调|换")
-    private val readOnlyPhrases = Regex("只(总结|分析|解释|看|读|讲讲|做分析)|仅(总结|分析|解释)|帮我看看|总结一下|分析一下|解释一下|讲讲|看一下|不要(修改|改|动)|别(改|动)|不用改|只看")
+    private val readOnlyPhrases = Regex("只(总结|分析|解释|看|读|讲讲|做分析)|仅(总结|分析|解释)|帮我看看|总结一下|分析一下|解释一下|讲讲|看一下|只看")
 
     fun of(text: String, hasMaterials: Boolean = false): AiAuth {
         val t = text.trim()
         if (t.isBlank()) return AiAuth.readOnly("这条消息只有材料，没有明确的操作要求", hasMaterials)
-        if (Regex("不要(修改|改|动|执行|删除)|别(修改|改|动|执行|删除)|不用改|(?:只|仅)(?:总结|分析|解释|看|读|讲|做分析)").containsMatchIn(t)) {
-            return AiAuth.readOnly("你明确要求不要修改，本轮只读", hasMaterials)
-        }
+        val analysis = AiScopeParser.analyze(t)
+        if (analysis.readOnly) return AiAuth.readOnly(analysis.reason, hasMaterials)
         val negated = t.replace(Regex("不要(修改|改|改动|动|执行|删除)|别(改|改动|动)|不用改"), "")
         val write = writeVerbs.containsMatchIn(negated)
         val readOnly = readOnlyPhrases.containsMatchIn(t)
-        return if (readOnly && !write) AiAuth.readOnly("你要求只总结/分析，没有要求修改", hasMaterials) else AiAuth(false, "", hasMaterials)
+        return if (readOnly && !write) AiAuth.readOnly("你要求只总结/分析，没有要求修改", hasMaterials)
+        else AiAuth(false, "", hasMaterials, analysis.scope)
     }
 }
 

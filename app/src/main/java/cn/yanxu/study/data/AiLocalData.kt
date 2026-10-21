@@ -180,7 +180,7 @@ internal suspend fun Repository.queryAiLocal(call: AiActionCall): AiActionOutcom
     val type = call.args.str("type") ?: return AiActionOutcome(true, "可编辑本地数据与字段", AiLocalData.catalog())
     AiLocalData.validate(call)?.let { return AiActionOutcome(false, it) }
     val id = call.args.str("id")
-    val rows = AiLocalData.rows(snapshot(), type).filterKeys { id == null || it == id }.entries.take(call.args.int("limit") ?: 10)
+    val rows = AiLocalData.rows(snapshot(), type).filterKeys { id == null || it == id }.entries.take(call.args.int("limit") ?: AiProtocol.defaultLimitOf("data.query"))
     // Only user-editable fields leave the device; internal provenance, filenames and audit state stay local.
     val fields = AiLocalData.types.getValue(type).fields.keys
     val detail = rows.joinToString("\n") { (key, value) -> "$key: " + JsonObject().apply { value.entrySet().filter { it.key in fields }.forEach { add(it.key, it.value) } } }
