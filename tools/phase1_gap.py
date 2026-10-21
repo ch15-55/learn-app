@@ -260,11 +260,11 @@ def cmd_merge(group: str) -> int:
         shutil.move(str(p), str(dest / p.name))
     print("补审分片台账已移到 %s" % dest.relative_to(ROOT))
 
-    rc, o = subprocess.run([PY, "tools/check_phase1_ledger.py", group], cwd=str(ROOT),
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
-    print(o.strip())
-    print("exit =", rc)
-    return rc
+    r = subprocess.run([PY, "tools/check_phase1_ledger.py", group], cwd=str(ROOT),
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print((r.stdout or "") + (r.stderr or ""))
+    print("exit =", r.returncode)
+    return r.returncode
 
 
 def selftest() -> int:
