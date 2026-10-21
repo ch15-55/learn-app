@@ -102,6 +102,30 @@
 
 4650 次 `has-easy` 同样源自 q1/q2 的 `difficulty=1`。**阶段二改完后应为 0。**
 
+### 1.5 「接入阻塞」这一档状态的验收口径
+
+阶段一的五分状态里，「接入阻塞」专指**校验器会直接判 FAIL、导致整节点接不进去**的题。
+本轮实测共 5 道，全部在知识点稿的 `q1`/`q2` 槽位：
+
+| 题号 | 所属节点 | 阻塞原因 |
+|---|---|---|
+| `math-030-q1` / `math-030-q2` | math-030 | `difficulty=1`，且节点分布 `{1:2, 2:5, 3:3}` 不符 `{0:7, 3:3}` |
+| `cs-094-q1` | cs-094 | 同上 |
+| `cs-119-q1` / `cs-119-q2` | cs-119 | 同上 |
+
+这 5 道在阶段二属**必改**，且改写必须**同时**把该节点的难度分布从
+`{简单 2, 中等 5, 较难 3}` 改成 `{中等 7, 较难 3}`——只改其中一题的标签不算改完。
+
+**验收判据**（阶段二批次 05 实跑时纳入）：
+
+```powershell
+python tools/check_quiz_rework.py drafts/quiz-rework/math   # math-030 必须 PASS
+python tools/check_quiz_rework.py drafts/quiz-rework/cs      # cs-094、cs-119 必须 PASS
+```
+
+即：**「接入阻塞」清零**＝这三个节点各自通过 `check_quiz_rework.py`，
+不是「那 5 道题的 difficulty 不再是 1」就算完。
+
 ### 1.4 取题器基线
 
 `QuizBank.questions(nodeId, seed!=0)` 旧逻辑依赖「2 多选 + 1 简单单选 + 2 困难单选」。
