@@ -73,6 +73,40 @@ def upgrade_fixture(root: Path, **overrides) -> Path:
     return root
 
 
+def control_fixture(root: Path, cases: list[str], apk_sha: str = "e" * 64) -> Path:
+    """对照变体上的失败运行（同一批已提交测试在另一个变体上失败）。"""
+    body = "Tests run: 6,  Failures: 2\nFAILURES!!!\n"
+    for i, name in enumerate(cases, start=1):
+        body += f"{i}) {name}(cn.yanxu.study.ParallelPdfReadingComfortTest)\n"
+    out = write(root / "device-pdf-control-debug.txt", body)
+    write(root / "device-pdf-control-debug.json", json.dumps({
+        "suite": "cn.yanxu.study.ParallelPdfReadingComfortTest", "role": "variantControl",
+        "variant": "debug", "apkSha256": apk_sha, "installedBaseApkSha256": apk_sha,
+        "device": "yanxu-live-reflow (emulator-5762)",
+        "runId": "am instrument -w -e class cn.yanxu.study.ParallelPdfReadingComfortTest",
+        "outputFile": out.name,
+    }, ensure_ascii=False, indent=2))
+    return root
+
+
+def failing_candidate_fixture(root: Path, cases: list[str], control: str | None, **triage_overrides) -> Path:
+    body = "Tests run: 13,  Failures: 1\nFAILURES!!!\n"
+    for i, name in enumerate(cases, start=1):
+        body += f"{i}) {name}(cn.yanxu.study.ParallelPdfReadingComfortTest)\n"
+    out = write(root / "device-pdf-release.txt", body)
+    triage = {"failingCases": cases, "rootCause": "夹具顺序相关 + 一条与产品契约矛盾的助手断言",
+              "variantControl": {"variant": "debug", "evidenceFile": "device-pdf-control-debug.txt"}}
+    triage.update(triage_overrides)
+    write(root / "device-pdf-release.json", json.dumps({
+        "suite": "cn.yanxu.study.ParallelPdfReadingComfortTest", "variant": "release",
+        "apkSha256": SHA, "installedBaseApkSha256": SHA,
+        "device": "yanxu-live-reflow (emulator-5762)",
+        "runId": "am instrument -w -e class cn.yanxu.study.ParallelPdfReadingComfortTest",
+        "outputFile": out.name, "triage": triage,
+    }, ensure_ascii=False, indent=2))
+    return root
+
+
 def main() -> int:
     if WORK.exists():
         shutil.rmtree(WORK)
@@ -146,6 +180,33 @@ def main() -> int:
     problems, _ = pv.validate_upgrade_evidence(d, SHA)
     cases.append(("反例-安装时间变了不是覆盖升级",
                   any("firstInstallTime" in p for p in problems), problems))
+
+    # 带对照证据的失败套件：登记但不当作通过
+    d = failing_candidate_fixture(WORK / "ok-triage", ["p04_损坏文件给出可理解错误并能返回"], None)
+    control_fixture(d, ["p04_损坏文件给出可理解错误并能返回"])
+    problems, summary = pv.validate_device_evidence(d, SHA)
+    triaged = summary.get("triagedSuites", [])
+    cases.append(("正例-失败套件带对照证据被登记而非放行",
+                  problems == [] and len(triaged) == 1, problems))
+
+    d = failing_candidate_fixture(WORK / "bad-triage-no-control", ["p04_损坏文件给出可理解错误并能返回"], None)
+    problems, _ = pv.validate_device_evidence(d, SHA)
+    cases.append(("反例-登记失败但没有对照证据", any("对照" in p or "失败标记" in p for p in problems), problems))
+
+    d = failing_candidate_fixture(WORK / "bad-triage-mismatch", ["p04_损坏文件给出可理解错误并能返回"], None)
+    control_fixture(d, ["p04_完全不同的用例"])
+    problems, _ = pv.validate_device_evidence(d, SHA)
+    cases.append(("反例-登记的失败用例未被对照覆盖", any("未被对照证据覆盖" in p for p in problems), problems))
+
+    d = failing_candidate_fixture(WORK / "ok-triage-superset", ["p04_损坏文件给出可理解错误并能返回"], None)
+    control_fixture(d, ["p04_完全不同的用例", "p04_损坏文件给出可理解错误并能返回"])
+    problems, _ = pv.validate_device_evidence(d, SHA)
+    cases.append(("正例-对照失败更多也接受（夹具更不稳）", problems == [], problems))
+
+    d = failing_candidate_fixture(WORK / "bad-triage-same-apk", ["p04_损坏文件给出可理解错误并能返回"], None)
+    control_fixture(d, ["p04_损坏文件给出可理解错误并能返回"], apk_sha=SHA)
+    problems, _ = pv.validate_device_evidence(d, SHA)
+    cases.append(("反例-对照证据与候选包是同一个包", any("同一个包" in p for p in problems), problems))
 
     # 单测与 lint 的门禁
     unit_dir = WORK / "unit" / "test-results" / "testDebugUnitTest"

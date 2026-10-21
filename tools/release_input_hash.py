@@ -81,6 +81,68 @@ def fingerprint(groups: dict[str, list[str]]) -> dict:
     return out
 
 
+def git_blob_fingerprint(groups: dict[str, list[str]], commit: str = "HEAD") -> dict:
+    """按**提交态**（不是工作区）算指纹：用来证明某个候选包等于哪次提交的构建输入。"""
+    out = {}
+    for name, entries in groups.items():
+        files: dict[str, str] = {}
+        for rel in entries:
+            p = ROOT / rel
+            paths = [rel] if p.is_file() else [str(f.relative_to(ROOT).as_posix()) for f in sorted(p.rglob("*"))
+                                              if f.is_file() and not any(part in SKIP_NAMES for part in f.parts)]
+            if not paths:
+                continue
+            ls = subprocess.run(["git", "ls-tree", "-r", "--format=%(objectname) %(path)", commit, "--"] + paths,
+                                cwd=ROOT, capture_output=True, text=True)
+            for line in ls.stdout.splitlines():
+                if not line.strip():
+                    continue
+                sha, path = line.split(" ", 1)
+                blob = subprocess.run(["git", "cat-file", "blob", sha], cwd=ROOT, capture_output=True)
+                if blob.returncode != 0:
+                    continue
+                files[path] = hashlib.sha256(blob.stdout).hexdigest()
+        digest = hashlib.sha256()
+        for rel in sorted(files):
+            digest.update(rel.encode("utf-8"))
+            digest.update(b"\0")
+            digest.update(files[rel].encode("ascii"))
+            digest.update(b"\n")
+        out[name] = {"files": len(files), "sha256": digest.hexdigest()}
+    return out
+
+
+def _norm(data: bytes) -> bytes:
+    """行尾归一化：工作区是 CRLF、Git blob 是 LF，比对时要按同一形态算。"""
+    return data.replace(b"\r\n", b"\n")
+
+
+def verify_against_commit(commit: str, entries: list[str]) -> dict:
+    """逐文件核对：当前工作区的产品输入与该提交的内容是否一致（行尾归一化后）。"""
+    mismatches, checked = [], 0
+    for rel in entries:
+        p = ROOT / rel
+        paths = [rel] if p.is_file() else [str(f.relative_to(ROOT).as_posix()) for f in sorted(p.rglob("*"))
+                                          if f.is_file() and not any(part in SKIP_NAMES for part in f.parts)]
+        if not paths:
+            continue
+        ls = subprocess.run(["git", "ls-tree", "-r", "--format=%(objectname) %(path)", commit, "--"] + paths,
+                            cwd=ROOT, capture_output=True, text=True)
+        for line in ls.stdout.splitlines():
+            if not line.strip():
+                continue
+            sha, path = line.split(" ", 1)
+            blob = subprocess.run(["git", "cat-file", "blob", sha], cwd=ROOT, capture_output=True)
+            checked += 1
+            local = ROOT / path
+            if not local.is_file():
+                mismatches.append({"path": path, "reason": "工作区没有这个文件"})
+                continue
+            if _norm(local.read_bytes()) != _norm(blob.stdout):
+                mismatches.append({"path": path, "reason": "内容与该提交不同"})
+    return {"commit": commit, "checked": checked, "mismatchCount": len(mismatches), "mismatches": mismatches}
+
+
 def git_state() -> dict:
     def run(*args: str) -> str:
         p = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
@@ -99,6 +161,9 @@ def git_state() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--from-git", action="store_true", help="按提交态（默认 HEAD）算指纹，用于核对候选包属于哪次提交")
+    ap.add_argument("--verify-commit", help="逐文件核对当前产品输入与该提交是否一致（行尾归一化）")
+    ap.add_argument("--commit", default="HEAD")
     ap.add_argument("--out", type=Path, help="把 JSON 结果写到指定文件（构建前后各存一份，便于 --compare）")
     ap.add_argument("--compare", nargs=2, metavar=("A", "B"))
     args = ap.parse_args()
@@ -119,12 +184,24 @@ def main() -> int:
         print("RESULT=" + ("IDENTICAL" if ok and same_commit else "CHANGED"))
         return 0 if (ok and same_commit) else 2
 
-    groups = fingerprint({
+    if args.verify_commit:
+        result = verify_against_commit(args.verify_commit, RELEASE_FILES + RELEASE_DIRS)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+
+    group_map = {
         "release": RELEASE_FILES + RELEASE_DIRS,
         "unit": UNIT_DIRS,
         "device": DEVICE_DIRS,
-    })
+    }
+    if args.from_git:
+        groups = git_blob_fingerprint(group_map, args.commit)
+    else:
+        groups = fingerprint(group_map)
     payload = {"groups": groups, "git": git_state()}
+    if args.from_git:
+        payload["git"]["commit"] = args.commit
+        payload["git"]["source"] = "git-commit"
     text = json.dumps(payload, ensure_ascii=False, indent=2)
     if args.out:
         out_path = args.out if args.out.is_absolute() else ROOT / args.out

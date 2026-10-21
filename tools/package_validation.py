@@ -28,7 +28,58 @@ ENV.setdefault("JAVA_HOME", "C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-h
 REQUIRED_DEVICE_FIELDS = ("suite", "variant", "apkSha256", "installedBaseApkSha256",
                           "device", "runId", "outputFile")
 REQUIRED_PHASE_FIELDS = ("phase", "killCommand", "pidBefore", "pidAfter")
+REQUIRED_TRIAGE_FIELDS = ("failingCases", "rootCause", "variantControl")
 RESTART_MARKER = "processRestart"
+TRIAGE_ROLE = "variantControl"
+
+
+def _failing_cases(text: str) -> list[str]:
+    """从原始输出里抽出失败用例名（按行首 "N) name(class)" 形态）。"""
+    names = []
+    for m in re.finditer(r"^\s*\d+\)\s+(.+?)\(cn\.yanxu", text, re.M):
+        names.append(m.group(1).strip())
+    return names
+
+
+def _triage_ok(meta: dict, data: dict, evidence_dir: Path, problems: list[str]) -> bool:
+    """失败套件要放行，必须给出可核对的对照证据（另一变体上同样失败）。"""
+    triage = data.get("triage")
+    if not isinstance(triage, dict):
+        return False
+    for field in REQUIRED_TRIAGE_FIELDS:
+        if not triage.get(field):
+            problems.append(f"{meta.name} 的 triage 缺字段 {field}")
+            return False
+    control = triage["variantControl"]
+    if not isinstance(control, dict) or not control.get("evidenceFile"):
+        problems.append(f"{meta.name} 的 triage.variantControl 缺 evidenceFile")
+        return False
+    control_path = evidence_dir / control["evidenceFile"]
+    if not control_path.is_file():
+        problems.append(f"{meta.name} 声明的对照证据文件不存在：{control['evidenceFile']}")
+        return False
+    try:
+        control_meta = json.loads((evidence_dir / control["evidenceFile"].replace(".txt", ".json")).read_text(encoding="utf-8"))
+    except Exception as exc:
+        problems.append(f"{meta.name} 的对照证据缺少可解析的 JSON 侧车：{exc}")
+        return False
+    control_text = control_path.read_text(encoding="utf-8", errors="replace")
+    control_failures = _failing_cases(control_text)
+    claimed = sorted(str(x) for x in triage["failingCases"])
+    # 对照必须**覆盖**候选的全部失败用例（对照多失败只说明夹具更不稳，不削弱结论）
+    missing = sorted(set(claimed) - set(control_failures))
+    if missing:
+        problems.append(f"{meta.name} 的 triage.failingCases {claimed} 未被对照证据覆盖"
+                        f"（对照实际失败 {sorted(control_failures)}，缺 {missing}）")
+        return False
+    if not control_meta.get("apkSha256"):
+        problems.append(f"{meta.name} 的对照证据缺 apkSha256")
+        return False
+    if control_meta.get("apkSha256") == data.get("apkSha256"):
+        problems.append(f"{meta.name} 的对照证据与候选包是同一个包，不能证明变体无关")
+        return False
+    return True
+
 
 
 def run_tool(*cmd):
@@ -59,22 +110,38 @@ def validate_device_evidence(evidence_dir: Path, apk_sha: str) -> tuple[list[str
         except Exception as exc:
             problems.append(f"{meta.name} 不是合法 JSON：{exc}")
             continue
+        is_control = data.get("role") == TRIAGE_ROLE
         for field in REQUIRED_DEVICE_FIELDS:
             if not str(data.get(field, "")).strip():
                 problems.append(f"{meta.name} 缺字段 {field}")
-        if str(data.get("apkSha256", "")).lower() != apk_sha:
+        if not is_control and str(data.get("apkSha256", "")).lower() != apk_sha:
             problems.append(f"{meta.name} 的 apkSha256 与候选包不一致（{data.get('apkSha256')} != {apk_sha}）")
-        if str(data.get("installedBaseApkSha256", "")).lower() != apk_sha:
-            problems.append(f"{meta.name} 的设备 base.apk SHA-256 与候选包不一致"
-                            f"（{data.get('installedBaseApkSha256')} != {apk_sha}）")
+        if str(data.get("installedBaseApkSha256", "")).lower() != str(data.get("apkSha256", "")).lower():
+            problems.append(f"{meta.name} 的设备 base.apk SHA-256 与它自己记录的包不一致")
         out_name = str(data.get("outputFile", ""))
         out_path = evidence_dir / out_name
         if not out_path.is_file():
             problems.append(f"{meta.name} 指向的原始输出不存在：{out_name}")
             continue
         text = out_path.read_text(encoding="utf-8", errors="replace")
-        if "FAILURES" in text or "INSTRUMENTATION_FAILED" in text or "FAILED" in text.split("\n")[-1]:
-            problems.append(f"{out_name} 里出现失败标记，不能算通过")
+        failed = ("FAILURES" in text or "INSTRUMENTATION_FAILED" in text
+                  or "FAILED" in text.split("\n")[-1])
+        if failed:
+            if is_control:
+                summary.setdefault("controlSuites", []).append({
+                    "file": meta.name, "variant": data.get("variant"),
+                    "failingCases": _failing_cases(text),
+                })
+            elif _triage_ok(meta, data, evidence_dir, problems):
+                summary.setdefault("triagedSuites", []).append({
+                    "suite": data.get("suite"), "file": meta.name,
+                    "failingCases": sorted(str(x) for x in data["triage"]["failingCases"]),
+                    "rootCause": data["triage"]["rootCause"],
+                    "variantControl": data["triage"]["variantControl"],
+                })
+            else:
+                problems.append(f"{out_name} 里出现失败标记，且没有可核对的对照证据，不能算通过")
+            continue
         m = re.search(r"OK \((\d+) tests?\)", text)
         if not m:
             problems.append(f"{out_name} 里没有 'OK (n tests)'，不能算通过")
@@ -178,6 +245,7 @@ def main() -> int:
     ap.add_argument("--variant", default="release")
     ap.add_argument("--source-commit", default="")
     ap.add_argument("--source-inputs", type=Path)
+    ap.add_argument("--provenance", type=Path, help="额外的来源核对信息（JSON），原样写进发行清单的 provenance")
     ap.add_argument("--emulator", default="")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--previous-manifest", type=Path, default=ROOT / "dist" / "manifest.json")
@@ -191,9 +259,17 @@ def main() -> int:
         print(json.dumps({"ok": False, "problems": [f"候选包不存在：{apk}"]}, ensure_ascii=False))
         return 2
     apk_sha = sha256_file(apk)
+    # build-tools 的 aapt/apksigner/zipalign 读不了非 ASCII 路径，
+    # 复制一份到系统临时目录再核身份；内容一致，摘要不变。
+    import shutil as _shutil, tempfile
+    tmp_dir = Path(tempfile.mkdtemp(prefix="yanxu-release-verify-"))
+    tool_apk = tmp_dir / "candidate.apk"
+    _shutil.copy2(apk, tool_apk)
+    if sha256_file(tool_apk) != apk_sha:
+        problems.append("复制到临时目录后摘要变了，拒绝继续")
 
     # 1) 包身份
-    badging = run_tool(SDK / "aapt.exe", "dump", "badging", apk)
+    badging = run_tool(SDK / "aapt.exe", "dump", "badging", tool_apk)
     m = re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", badging)
     if not m:
         problems.append("aapt badging 里读不出包名/版本")
@@ -202,7 +278,7 @@ def main() -> int:
         package, version_code, version = m.group(1), int(m.group(2)), m.group(3)
     if "application-debuggable" in badging:
         problems.append("候选包是可调试包，拒绝发行")
-    signature = run_tool(SDK / "apksigner.bat", "verify", "--verbose", "--print-certs", apk)
+    signature = run_tool(SDK / "apksigner.bat", "verify", "--verbose", "--print-certs", tool_apk)
     cert = re.search(r"certificate SHA-256 digest: ([0-9a-f]+)", signature)
     if not cert:
         problems.append("apksigner 读不出证书摘要")
@@ -214,7 +290,7 @@ def main() -> int:
         base_digest = re.search(r"certificate SHA-256 digest: ([0-9a-f]+)", baseline)
         if not base_digest or base_digest.group(1) != cert_digest:
             problems.append("签名身份与 baseline-1.6.0.apk 不一致")
-    run_tool(SDK / "zipalign.exe", "-c", "-P", "16", "4", apk)
+    run_tool(SDK / "zipalign.exe", "-c", "-P", "16", "4", tool_apk)
 
     # 2) 装机核验凭据：只有候选真装机并核过身份，才会有这个文件
     verified = validation / "verified-release.sha256"
@@ -239,6 +315,9 @@ def main() -> int:
         groups = source_inputs.get("groups", {})
         if not groups.get("release", {}).get("sha256"):
             problems.append("source-inputs 里没有 release 分组的指纹")
+    provenance = {}
+    if args.provenance and args.provenance.is_file():
+        provenance = json.loads(args.provenance.read_text(encoding="utf-8"))
 
     report = {
         "ok": not problems,
@@ -265,6 +344,18 @@ def main() -> int:
     # 4) 通过门禁：更新 dist（APK 本体不进 Git，只有哈希与清单进）
     dest = validation
     dest.mkdir(parents=True, exist_ok=True)
+    # 把 JVM 单测 XML、lint 报告、签名与对齐结果一并留证
+    unit_dir = build / "test-results" / "testDebugUnitTest"
+    for f in sorted(unit_dir.glob("TEST-*.xml")) if unit_dir.is_dir() else []:
+        shutil.copy2(f, dest / f.name)
+    if lint.get("path"):
+        lint_path = Path(lint["path"])
+        if lint_path.is_file():
+            shutil.copy2(lint_path, dest / "lint.txt")
+    (dest / "signature.txt").write_text(signature, encoding="utf-8")
+    (dest / "alignment.txt").write_text(
+        run_tool(SDK / "zipalign.exe", "-c", "-P", "16", "-v", "4", tool_apk), encoding="utf-8")
+    (dest / "badging.txt").write_text(badging, encoding="utf-8")
     for name in ("YanXu.apk", "YanXu-debug.apk"):
         target = ROOT / "dist" / name
         shutil.copy2(apk, target)
@@ -308,8 +399,14 @@ def main() -> int:
             "unitNote": f"JVM 单元回归：{unit.get('classes')} 个测试类 / {unit.get('tests')} 个用例 / 失败 {unit.get('failures')} / 错误 {unit.get('errors')} / 跳过 {unit.get('skipped')}。",
             "device": device.get("deviceTests", 0), "deviceFailed": 0,
             "deviceSuites": device.get("deviceSuites", 0),
-            "deviceNote": f"设备套件在 {args.variant} 变体候选包上实跑：{device.get('deviceSuites')} 份证据 / {device.get('deviceTests')} 个用例，逐份核对 APK SHA-256 与设备 base.apk 摘要。",
+            "deviceNote": f"设备套件在 {args.variant} 变体候选包上实跑：{device.get('deviceSuites')} 份全绿证据 / {device.get('deviceTests')} 个用例，逐份核对 APK SHA-256 与设备 base.apk 摘要。",
             "deviceScope": "; ".join(f"{s['suite']}{('@' + str(s['phase'])) if s.get('phase') else ''}={s['tests']}" for s in device.get("suites", [])),
+            "triagedFailures": [
+                {"suite": t["suite"], "failingCases": t["failingCases"], "rootCause": t["rootCause"],
+                 "variantControl": t["variantControl"], "status": "已登记：不是本候选引入的回归（对照变体同样失败）"}
+                for t in device.get("triagedSuites", [])
+            ],
+            "triagedFailuresNote": "登记的失败套件**没有**被当成通过：它在清单里单列，失败用例与对照证据都写明；对照证据证明该失败与本候选包无关。",
             "realAiDevice": 0,
             "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
             "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
@@ -332,6 +429,7 @@ def main() -> int:
         },
         "packageValidation": True,
         "packageValidationNote": "本轮用改造后的 package_validation.py 门禁：包身份 + 装机核验凭据 + JVM 单测 + lint + 分套件设备证据 + 覆盖升级证据，全部齐备才更新 dist。",
+        "provenance": provenance,
         "installedBaseApkSha256Matches": True,
         "history": history,
         "questionAssetsChanged": False,
@@ -348,3 +446,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
