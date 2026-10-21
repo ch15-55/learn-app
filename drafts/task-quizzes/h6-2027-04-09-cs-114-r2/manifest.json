@@ -4,8 +4,8 @@
   "taskId": "h6:cs-114#r2",
   "assessmentId": "assess-h6-2027-04-09-cs-114-r2-v1",
   "nodeId": "cs-114",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本任务回看「请求分页与页面置换」的适用条件和易混点，题稿围绕成立前提、FIFO 与 Belady 异常、LRU 实现前提、工作集与抖动判定条件展开，不重复一轮稿（cs-114#0）已考的 OPT 定义与序列追踪，数值与访问序列全新。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写（review 轮）：五题全部重写。原题 q2 的访问序列与答案同已生效节点知识点稿 cs-114-c3 换皮重复，q4 的答案键与解析自相矛盾，q1/q3/q5 为定义复述式提问。本版改为：q1 由复述三机构改为「只扩充页表、没有缺页中断机构」的条件→后果推理；q2 换成新序列 2,3,4,1,3,2,3,1,4,3,1,4，同序列分别用 FIFO 与 LRU 模拟并比较缺页次数（8 次与 6 次）；q3 用新序列 4,1,3,2,1,4 比较两种算法在同一时刻淘汰对象的不同（LRU 淘汰页面 3、FIFO 淘汰页面 1）；q4 修正原答案键（原来 answers=[2] 指向「缺页率不变」而解析判其为错），改为驻留集与工作集条件下的全局块数再分配判断；q5 改成抖动成因与处置方向的互斥判断集合。相应把 G2 的表述改为覆盖 FIFO 与 LRU 的比较。",
   "scope": {
     "fingerprint": "8ada1b479423",
     "scopeVersion": "v1",
@@ -27,17 +27,31 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说明请求分页（部分装入、按需调页）成立所需的页表机制、缺页中断机构与地址变换机构" },
-    { "id": "G2", "text": "对给定访问序列执行 FIFO 置换并统计缺页次数，解释 Belady 异常（块数增多缺页反而增多）" },
-    { "id": "G3", "text": "说明 LRU 正确执行所依据的信息（最近使用时间）与硬件支持" },
-    { "id": "G4", "text": "用「驻留集 ≥ 工作集」条件判定抖动风险，说明提高多道程序度对抖动的影响" }
+    {
+      "id": "G1",
+      "text": "说明请求分页（部分装入、按需调页）成立所需的页表机制、缺页中断机构与地址变换机构"
+    },
+    {
+      "id": "G2",
+      "text": "对给定访问序列执行 FIFO 与 LRU 置换并统计缺页次数，比较两种算法的淘汰依据与结果差异"
+    },
+    {
+      "id": "G3",
+      "text": "说明 LRU 正确执行所依据的信息（最近使用时间）与硬件支持"
+    },
+    {
+      "id": "G4",
+      "text": "用「驻留集 ≥ 工作集」条件判定抖动风险，说明提高多道程序度对抖动的影响"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-04-09-cs-114-r2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -48,40 +62,49 @@
       "id": "h6-2027-04-09-cs-114-r2-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-09-cs-114-r2-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "计算",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-09-cs-114-r2-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-09-cs-114-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G4"],
+      "mode": "概念综合",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -89,15 +112,15 @@
       "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 回看范围（第3章 请求分页与页面置换：适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题；访问序列与一轮稿 cs-114#0 的序列不同",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 独立复算：q2 用 FIFO 队列模拟访问序列 [1,2,3,4,1,2,5,1,2,3,4,5]，3 块与 4 块分别统计缺页，得 3 块 9 次、4 块 10 次（Belady 异常成立），与答案 10 一致；q1/q3/q4 逐项核对请求分页三机构、LRU 时间信息、工作集条件定义；q5 逐项判定，错误项「全部装入」与请求分页定义矛盾。",
-    "result": "5题答案与解析复核一致；FIFO 模拟 4 块缺页 10 次（9/11/12 均为可解释错源）；四选项互异；单选4题、多选1题；全部落在当日回看范围内",
+    "method": "Python 独立复算（OrderedDict 队列与时间戳模拟，临时脚本写在 build/ 下并已清理）：用 FIFO（命中不重排队列）与 LRU（命中更新时间戳）模拟。序列 2,3,4,1,3,2,3,1,4,3,1,4 分配 3 块：FIFO 缺页发生在第 1,2,3,4,6,7,9,11 次访问共 8 次，LRU 缺页发生在第 1,2,3,4,6,9 次访问共 6 次，两者第一次分歧在第 6 次访问页面 2 时（LRU 淘汰页面 4，FIFO 淘汰页面 3）。序列 4,1,3,2,1,4 分配 3 块：最后一次访问页面 4 时 LRU 淘汰页面 3（最久未用）、FIFO 淘汰页面 1（最早进入）。同时复算了教材经典 Belady 算例（1,2,3,4,1,2,5,1,2,3,4,5：3 块 9 次、4 块 10 次）用于确认模拟器的 FIFO 语义正确。q1/q4/q5 逐项按缺页处理流程、驻留集与工作集关系、抖动处置方向判定。",
+    "result": "5 题答案与解析复核一致；q2 数值型选项的错因均可复算到该选项值（6/8 次互为对调、8/8 与 6/6 为同规则误算）；长度泄答比 1.00~1.38；无与已生效节点卷 cs-114 的同题换皮。",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空",
       "「抖动与工作集」小节在纸书中的准确段落划分以用户所购版本目录为准"

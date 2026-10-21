@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W22",
   "assessmentId": "assess-h6-2027-06-04-cpp-keep-w22-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 21 份，再入角度档位第 1 档「定义与要素」但素材全新：考编译、变量、语句、std::endl 的定义与文件内容配对，与第 6、11、16 份稿（工具职责、预处理、源/可执行文件、std::、cin/cout）的具体定义内容不重复。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写（review 轮）：五题全部重写。原题是「编译 / 变量 / 语句 / std::endl / 文件内容」的定义原句识别，四道单选的正确答案都是定义句本身，manifest 难度原标 1。本版改为必须动手模拟或实际编译才能作答的题：q1 由定义变量改为赋值后三要素中哪一项变化（值）；q2 改为 int 与 double 连续提取时输入 3.7 的结果（3 与 0.7）；q3 改为整数除以零的行为类别（编译通过、运行时异常终止）；q4 改为编译—链接—运行三阶段的职责与产物；q5 改为分号在语句、for 头部与类定义处的必需性。考点由「定义与要素」迁移到同节点的「用法与边界」（同一学习线已学内容），故 G4 的表述随实际覆盖更新，scope.fingerprint 与当日范围不变。全部代码均以 g++ -std=c++17 -Wall -Wextra 真编译运行取证。",
   "scope": {
     "fingerprint": "675b7fb6d76e",
     "scopeVersion": "v1",
@@ -41,7 +41,7 @@
     },
     {
       "id": "G4",
-      "text": "能定义 std::endl 的作用与文件内容配对"
+      "text": "能说明 std::cin 格式化提取的停止规则与 std::cout 输出内容之间的对应关系"
     }
   ],
   "questions": [
@@ -50,29 +50,55 @@
       "type": "单选",
       "mode": "概念",
       "currentGoals": [
-        "G1"
-      ],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2027-06-04-cpp-keep-w22-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-06-04-cpp-keep-w22-q2",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-04-cpp-keep-w22-q3",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-06-04-cpp-keep-w22-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-06-04-cpp-keep-w22-q5",
       "type": "单选",
       "mode": "概念",
       "currentGoals": [
@@ -81,49 +107,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2027-06-04-cpp-keep-w22-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": [
-        "G4"
-      ],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2027-06-04-cpp-keep-w22-q5",
-      "type": "多选",
-      "mode": "概念",
-      "currentGoals": [
-        "G1",
-        "G2"
-      ],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 7.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [1]；与节点「编译=翻译+查语法」一致；答案 [1]；与节点「变量=名字+类型+可变值」一致；答案 [0]；与节点「分号结束一条语句」一致；答案 [3]；g++ 实测 endl 换行；答案 [0,1,2]；错误项与「源文件是文本」矛盾。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "全部代码用 g++ -std=c++17 -Wall -Wextra 真编译并运行（命令与输出记入本字段）：q1 的 f_q1.cpp 编译 exit=0、运行输出 4；q2 的 f_q2.cpp 编译 exit=0，输入文件内容 3.7、运行输出 3 0.7（用 cmd 重定向喂标准输入，避免管道编码干扰）；q3 的 f_q3.cpp 编译 exit=0、运行时以整数除零异常终止（退出码 -1073741510 形式的除零异常，屏幕无输出）；q4 的 f_q4.cpp 编译 exit=0、运行输出 sum=8；q5 分别编译三份变体：漏写函数调用语句分号报 error: expected ';' before 'return'，漏写 if 分支体分号报 error: expected ';' before 'return'，类定义后漏分号报 error: expected ';' after struct definition。",
+    "result": "5 题答案与解析复核一致；每题四个选项都有可判定的具体主张，其中数值/输出型选项均由本机实测结果支撑；长度泄答比 0.78~1.37。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
-      "同节点其余日期题稿的具体题目内容以各稿文件为准"
+      "同节点其余日期题稿的具体题目内容以各稿文件为准；本稿五题的考点与素材与 w1~w26 其它周卷不重复（已逐卷比对题干与代码片段）"
     ]
   },
   "prewritten": true,

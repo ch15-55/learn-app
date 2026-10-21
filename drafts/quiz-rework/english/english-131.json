@@ -5,53 +5,52 @@
   "questions": [
     {
       "id": "english-131-q1",
-      "prompt": "（自编材料，非真题原文）\n句子：By the time he arrived, we had left.\n句中先发生的动作是？",
+      "prompt": "（自编材料，非真题原文）\n句子：The report, which the committee had finished last week, was discussed at the next meeting.\n关于「完成报告」与「讨论报告」两个动作的先后关系，下列说法正确的是：",
       "options": [
-        "他到达的那一刻",
-        "我们离开这件事",
-        "两个动作同时发生",
-        "顺序无法从时态判断"
-      ],
-      "answers": [
-        1
-      ],
-      "explanation": "【正确】had left 是过去完成时，表示在过去的某一时间点之前已经完成的动作；arrived 是一般过去时。以 arrived 为参照点，left 发生在它之前，故先发生的是「我们离开」。\n【错项】「他到达的那一刻」是参照时间点，不是先发生的动作；「两个动作同时发生」与两个时态的先后关系矛盾；「顺序无法从时态判断」忽略了 had left 的完成意义，过去完成时的核心功能正是标示「过去的过去」。\n【考点】过去完成时的参照功能：had done 以另一个过去动作为基准，表示动作更早。\n【复习定位】时态、语态与非谓语·把 by the time、when 引导的句子画一条时间轴，标出两个动作的先后。",
-      "difficulty": 1,
-      "mode": "概念",
-      "coversCurrent": true
-    },
-    {
-      "id": "english-131-q2",
-      "prompt": "（自编材料，非真题原文）\n句子：The man standing at the gate is my teacher.\n句中 standing at the gate 的成分是？",
-      "options": [
-        "后置定语",
-        "伴随状语",
-        "宾语补足语",
-        "主语的一部分"
+        "报告先被完成，讨论在完成之后进行",
+        "讨论先进行，报告在讨论之后才被完成",
+        "完成与讨论在同一时刻发生",
+        "两个分句只说明各自的时间，无法判断谁先谁后"
       ],
       "answers": [
         0
       ],
-      "explanation": "【正确】standing at the gate 紧跟在名词 The man 之后，说明「哪一个人」，与被修饰词是主动关系（the man stands），是现在分词短语作后置定语。\n【错项】「伴随状语」要求分词短语修饰整个句子或谓语，本句去掉后句子仍完整，说明它只修饰 The man；「宾语补足语」要求分词跟在宾语之后补充说明宾语，本句 The man 是主语；「主语的一部分」混淆了修饰语与中心词，主语中心词只有 The man。\n【考点】现在分词作定语时与被修饰词是主动关系，且位置在名词之后。\n【复习定位】时态、语态与非谓语·对名词后的分词短语提问「它说明哪一个名词」，据此判断定语。",
-      "difficulty": 1,
+      "explanation": "【正确】which the committee had finished last week 是过去完成时，它的参照点是主句 was discussed 所处的那个过去时刻（下次会议），也就是说「完成报告」发生在讨论之前，报告先被完成，讨论随后进行。\n正确项原文：报告先被完成，讨论在完成之后进行。\n【错项】「讨论先进行，报告在讨论之后才被完成」错在把参照点定到了完成之前：过去完成时表达的是「先于参照点」，而不是「晚于参照点」，last week 也早于会议时间。\n「完成与讨论在同一时刻发生」错在忽略了完成体与一般过去时的差别：完成体的作用就是把动作推到参照点之前，两者不会同时发生。\n「两个分句只说明各自的时间，无法判断谁先谁后」错在忽略了完成时自带先后信息：句中的过去完成时正是用来标明这一先后的，不必再靠别的线索。\n【考点】过去完成时的参照功能：需要一个过去参照点，并表明动作先于它完成。\n【复习定位】时态、语态与非谓语·在含过去完成时的句子里先标出参照动作，再判断被完成的动作与它孰先孰后。",
+      "difficulty": 2,
+      "mode": "推断",
+      "coversCurrent": true
+    },
+    {
+      "id": "english-131-q2",
+      "prompt": "（自编材料，非真题原文）\n比较两句：① The man standing at the gate is my teacher. ② Standing at the gate, the man waited for an hour.\n分词短语在两句中的功能分别是什么？",
+      "options": [
+        "① 作后置定语，② 作伴随状语",
+        "① 作后置定语，② 作时间状语",
+        "① 作伴随状语，② 作后置定语",
+        "① 与 ② 都是伴随状语"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】① 中 standing at the gate 紧跟在名词 The man 之后，说明「哪一个人」，与被修饰词是主动关系，是现在分词短语作后置定语；② 中分词短语提到句首，修饰谓语 waited for an hour，表示「站在门口的同时」，与主句动作同时发生，是分词短语作伴随状语。\n正确项原文：① 作后置定语，② 作伴随状语。\n【错项】「① 作后置定语，② 作时间状语」错在把伴随义读成时间先后：② 的分词与 waited 同时发生，不是先站立一段时间再等待。\n「① 作伴随状语，② 作后置定语」错在把两处功能对调：① 去掉分词短语后 The man is my teacher 仍然完整，说明它只修饰 The man；② 去掉后 the man waited for an hour 仍成立，说明它修饰谓语。\n「① 与 ② 都是伴随状语」错在忽略位置与被修饰对象：分词短语紧跟名词且去掉后主句仍完整，判为定语；只有修饰谓语、表示伴随的才是状语。\n【考点】分词短语的成分判定：位置在被修饰名词之后且去掉后主句完整→定语；修饰谓语、与主句动作同时→伴随状语。\n【复习定位】时态、语态与非谓语·对名词后的分词短语与句首的分词短语各举一例，用「去掉后句子是否仍完整」来判断。",
+      "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true
     },
     {
       "id": "english-131-q3",
-      "prompt": "（自编材料，非真题原文）\n关于下列句子中的非谓语形式，判断正确的有？",
+      "prompt": "（自编材料，非真题原文）\n比较两句：① Having finished his homework, he went out. ② After he had finished his homework, he went out.\n关于这两句的时间关系与形式，下列判断正确的有？",
       "options": [
-        "Having finished his homework, he went out. 中分词短语作状语，逻辑主语是 he",
-        "The problem solved, we felt relieved. 中 solved 与 problem 是被动关系",
-        "I want to go. 中 to go 作 want 的宾语",
-        "The book written by him sells well. 中 written 作谓语"
+        "① 中分词完成式表示「完成作业」先于「出门」发生",
+        "② 中从句用过去完成时，同样表示「完成作业」先于「出门」发生",
+        "① 中分词与主句动作同时发生，② 才是先完成作业再出门",
+        "两句时间关系相同，② 只是把 ① 换个说法，没有增加任何信息"
       ],
       "answers": [
         0,
-        1,
-        2
+        1
       ],
-      "explanation": "【正确】Having finished his homework 是现在分词完成式作时间状语，其逻辑主语与主句主语一致，都是 he。The problem solved 是独立主格结构，solved 与 problem 是被动关系（问题被解决）。I want to go 中 to go 是 want 的宾语，作动词宾语。\n【错项】「The book written by him sells well. 中 written 作谓语」错在把过去分词当谓语：该句谓语是 sells，written by him 是后置定语，修饰 The book。\n【考点】非谓语动词不能单独作谓语，句中若已有谓语，另一个动词形式必是非谓语。\n【复习定位】时态、语态与非谓语·对每个句子先圈谓语，再把剩下的动词形式归类为不定式、现在分词或过去分词。",
+      "explanation": "【正确】① 的 Having finished his homework 是现在分词的完成式，表示这个动作已经完成、并且在主句动作 he went out 之前发生，逻辑主语与主句主语 he 一致；② 用从句 he had finished his homework 里的过去完成时表达同一先后关系，参照点是主句的 went out。\n正确项原文：① 中分词完成式表示「完成作业」先于「出门」发生；② 中从句用过去完成时，同样表示「完成作业」先于「出门」发生。\n【错项】「① 中分词与主句动作同时发生，② 才是先完成作业再出门」错在把完成式当成一般分词：Having done 专指动作已经完成，与主句动作有先后，句中的 out 也说明出门在完成作业之后。\n「两句时间关系相同，② 只是把 ① 换个说法，没有增加任何信息」错在否认两句的形式差别：② 把完成式换成从句里的过去完成时，参照点与逻辑主语都写得更显式，信息量并不相同。\n【考点】分词完成式与从句过去完成时都表达「动作先于参照点完成」，两者形式不同、作用相同。\n【复习定位】时态、语态与非谓语·把 Having done 与 After he had done 各写一句，标出完成动作与主句动作的先后。",
       "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true
@@ -60,15 +59,15 @@
       "id": "english-131-a1",
       "prompt": "（自编材料，非真题原文）\n句子：By the end of next month, the team ______ the project.\n空格处应填？",
       "options": [
-        "will complete",
-        "will have completed",
-        "has completed",
-        "completed"
+        "will complete the project",
+        "will have completed the project",
+        "has completed the project",
+        "completed the project"
       ],
       "answers": [
         1
       ],
-      "explanation": "【正确】By the end of next month 指向将来某时间点，by 加将来时间点要求用将来完成时，表示到那时为止已经完成，故为 will have completed。\n【错项】will complete 只表示将来发生，不强调「到那时已完成」；has completed 是现在完成时，参照点是现在，与 next month 冲突；completed 是一般过去时，与将来时间状语矛盾。\n【考点】by 加时间点的时态对应：by 现在用现在完成，by 过去用过去完成，by 将来用将来完成。\n【复习定位】时态、语态与非谓语·把 by、by the time、by then 三类时间状语各配一个完成时例句。",
+      "explanation": "【正确】By the end of next month 指向将来某时间点，by 加将来时间点要求用将来完成时，即 will have completed the project，表示到那时为止已经完成。\n【错项】will complete the project 只表示将来发生，不强调「到那时已完成」；has completed the project 是现在完成时，参照点是现在，与 next month 冲突；completed the project 是一般过去时，与将来时间状语矛盾。\n【考点】by 加时间点的时态对应：by 现在用现在完成，by 过去用过去完成，by 将来用将来完成。\n【复习定位】时态、语态与非谓语·把 by、by the time、by then 三类时间状语各配一个完成时例句。",
       "difficulty": 2,
       "mode": "执行",
       "coversCurrent": true,
@@ -96,15 +95,15 @@
       "id": "english-131-a3",
       "prompt": "（自编材料，非真题原文）\n句子：Walking through the museum, the paintings impressed the visitors.\n对该句问题及修改的分析，正确的是？",
       "options": [
-        "分词形式有误，应改为过去分词 Walked",
-        "主句语态有误，应改为被动语态",
-        "分词短语位置有误，应移到句末",
+        "分词形式有误，应改为过去分词 Walked 之后再作状语",
+        "主句语态有误，应把 impressed 改为 were impressed",
+        "分词短语位置有误，应把整个分词短语移到句末作定语",
         "分词逻辑主语错位，应让 the visitors 作主句主语"
       ],
       "answers": [
         3
       ],
-      "explanation": "【正确】Walking through the museum 是现在分词短语作状语，其逻辑主语应与主句主语一致。主句主语是 the paintings，画不可能「走过博物馆」，逻辑主语错位，形成悬垂修饰。修改方式是让 the visitors 作主句主语，如 Walking through the museum, the visitors were impressed by the paintings。\n【错项】「应改为过去分词 Walked」不解决逻辑主语问题，走路的仍然是人，且 Walked 会带上被动含义；「主句应改为被动语态」本身不能修正逻辑主语，关键在于把主语换成 the visitors；「应移到句末」改变不了分词短语的逻辑主语仍是 the paintings 这一事实。\n【考点】分词作状语时，其逻辑主语必须与主句主语一致，否则形成悬垂修饰。\n【复习定位】时态、语态与非谓语·对每个句首分词短语写出它的逻辑主语，再与主句主语比对。",
+      "explanation": "【正确】Walking through the museum 是现在分词短语作状语，其逻辑主语应与主句主语一致。主句主语是 the paintings，画不可能「走过博物馆」，逻辑主语错位，形成悬垂修饰。修改方式是让 the visitors 作主句主语，如 Walking through the museum, the visitors were impressed by the paintings。\n【错项】分词形式有误，应改为过去分词 Walked 之后再作状语——不解决逻辑主语问题，走路的仍然是人，且 Walked 会带上被动含义；主句语态有误，应把 impressed 改为 were impressed——改语态本身不能修正逻辑主语，关键在于把主语换成 the visitors；分词短语位置有误，应把整个分词短语移到句末作定语——改变不了分词短语的逻辑主语仍是 the paintings 这一事实。\n【考点】分词作状语时，其逻辑主语必须与主句主语一致，否则形成悬垂修饰。\n【复习定位】时态、语态与非谓语·对每个句首分词短语写出它的逻辑主语，再与主句主语比对。",
       "difficulty": 2,
       "mode": "执行",
       "coversCurrent": true,
@@ -112,19 +111,18 @@
     },
     {
       "id": "english-131-a4",
-      "prompt": "（自编材料，非真题原文）\n关于下列句子的语态判断，正确的有？",
+      "prompt": "（自编材料，非真题原文）\n句子：The window was broken yesterday.\n关于该句，下列判断正确的有？",
       "options": [
-        "The letter was written by Mary. 中 by Mary 是动作的执行者",
-        "The window was broken. 可表示状态而非动作",
-        "He is going to be interviewed tomorrow. 是被动语态的将来",
-        "The book is interesting. 是被动语态"
+        "该句可以有两种读法：动作被动（窗户被打碎）与状态系表（窗户处于破的状态）",
+        "读作状态系表时，was 是系动词，broken 是表语",
+        "读作动作被动时，主语 the window 是「打破」这个动作的施动者",
+        "两种读法中 broken 都是句中的谓语动词，只是它前面的成分不同"
       ],
       "answers": [
         0,
-        1,
-        2
+        1
       ],
-      "explanation": "【正确】by Mary 引出 write 的执行者，是被动语态中的施动者短语。The window was broken 有两种读法：一种是动作被动（窗户被打破），一种是系表结构（窗户是破的），后者表示状态，故「可表示状态而非动作」成立。is going to be interviewed 中 be interviewed 是被动，is going to 表将来，合起来是将来时的被动。\n【错项】「The book is interesting. 是被动语态」错在把 -ing 形容词当被动：interesting 是形容词作表语，句子是主系表结构，没有被动含义；若为被动，应能补出 by 施动者且动词为及物动词的过去分词。\n【考点】被动语态的判定要有「be + 过去分词」且主语是动作承受者，形容词化的分词不构成被动。\n【复习定位】时态、语态与非谓语·用「能否补出 by 施动者」检验 be 加过去分词是被动还是系表。",
+      "explanation": "【正确】be + 过去分词既可能是被动结构，也可能是系表结构：该句可以读成动作被动（窗户昨天被打碎了），也可以读成状态系表（昨天窗户是破的）；读作系表时 was 是系动词，broken 是表语，说明主语的状态而不是动作。\n正确项原文：该句可以有两种读法：动作被动（窗户被打碎）与状态系表（窗户处于破的状态）；读作状态系表时，was 是系动词，broken 是表语。\n【错项】「读作动作被动时，主语 the window 是「打破」这个动作的施动者」错在把施受关系弄反：被动结构里主语是动作的承受者，施动者若出现要用 by 引出，窗户显然不是施动者。\n「两种读法中 broken 都是句中的谓语动词，只是它前面的成分不同」错在混淆了两种读法的谓语构成：被动读法里 be 是助动词、broken 是过去分词参与构成被动谓语；系表读法里 be 是系动词、broken 是表语，broken 都不是独立充当谓语动词的那个成分。\n【考点】被动语态与系表结构的区分：看 be 后面的成分能否作表语、是否需要 by 引出施动者。\n【复习定位】时态、语态与非谓语·用「能否补出 by 施动者」检验 be 加过去分词是被动还是系表，各配一句正例一句反例。",
       "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true,

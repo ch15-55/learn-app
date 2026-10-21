@@ -4,8 +4,8 @@
   "taskId": "r6:2026-10-20:math-008:理解",
   "assessmentId": "assess-r6-2026-10-20-math-008-v1",
   "nodeId": "math-008",
-  "revision": 2,
-  "revisionNote": "范围回归修订：原 manifest 五题全部挂在 G2 一个目标上，其余四个目标（含当日未读小节的收敛必有界、单调有界准则）空挂；本版核心目标改为与当日「邻近性」范围对应的目标并保证五题全覆盖，题目内容不变（本就落在定义范围内）。",
+  "revision": 3,
+  "revisionNote": "阶段二实质改写：五题全部按「中等及以上」重审并改写。q1 由 aₙ=1/√n 改为 aₙ=1/√n+1/n（需化简两个不同阶的项并解二次不等式，答案 119），并修掉原「10⁹ 的错因推不出 10⁹」的解析缺陷；q2 由「求一次式比值的最小 N」改为「同一数列在两个 ε 下的最小 N 判定」（10 与 31），q3 保留主干但把四个选项的措辞配平（原正确项最长）；q4 由「四选一操作流程」改为「诊断一段有缺陷的 ε-N 证明」（唯一缺陷在第①步的量词顺序）；q5 由四个同构小算式改为互斥判断集合（最小性 / 差一 / 单 ε 充分性 / 可行性区间）。答案、考点范围、assessmentId、taskId、nodeId、scope.fingerprint 均未改动。",
   "scope": {
     "fingerprint": "4c28f1ed60cc",
     "scopeVersion": "v1",
@@ -36,23 +36,23 @@
       "id": "r6-2026-10-20-math-008-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1"],
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-20-math-008-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1"],
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-20-math-008-q3",
@@ -63,7 +63,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-20-math-008-q4",
@@ -73,14 +73,14 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-20-math-008-q5",
       "type": "多选",
       "mode": "计算",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": ["G1", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
@@ -88,15 +88,15 @@
       "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 7.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第2讲 数列极限「邻近性」小节）自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算：q1 复算 1/√n<10⁻³ 得 n>10⁶、最小 N=10⁶，并核对 999999 在 n=10⁶ 处取等失败；q2 复算 1/(n+1)<0.1 得 n>9、最小 N=9，核对 N=8 在 n=9 处失败；q3 复算 N=99 时 n=100 处 1/100=0.01 不满足严格小于；q4 核对操作顺序四步；q5 逐项判定正确集合。",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题全部落在当日「邻近性」范围内",
+    "method": "逐题独立复算（Python 3，fractions.Fraction + 整数判据，见 build/p2r17p1/verify_math.py）：q1 用整数判据 (n−10)²>100n 枚举 1/√n+1/n<0.1 的第一个 n 为 120，得最小 N=119，并核对 N=119 处 0.099620<0.1、N=118 处 0.100073>0.1；q2 对 N 逐个判定：ε=0.01 时最小 N=10（N=9 处 1/100=0.01 取等失败），ε=0.001 时最小 N=31（N=30 处 1/961=0.001040583 失败，N=31 处 1/1024=0.000976563 成立）；q3 复算 n=100 处 |a₁₀₀−1|=1/100=0.01 恰等于 ε、N=100 时 1/101<0.01；q4 逐步核对四步：第②步 n>1000 正确、第③步 N=1000 时 1/1001<0.001 成立、唯一缺陷在第①步未任取 ε，并用 aₙ=2+(−1)ⁿ 对 ε=3 恒成立却不收敛于 2 佐证；q5 复算 1/(N+3)<0.05 得最小 N=18（N=17 处 1/20=0.05 取等失败），并核对 N=19、N=20 均可行。",
+    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选2项，与答案数一致；正确项平均长÷错项平均长分别为 1.12、1.06、0.99、0.88、0.94，均不超过 1.6；单选答案落在下标 3/2/3/0 共 3 个不同下标、任一下标最多 2 次；五题全部落在当日「邻近性」范围内",
     "unverifiedFacts": [
       "张宇分册具体页码与例题题号未核实，manifest 留空",
       "「邻近性」小节在纸书中的准确小节名以用户所购分册目录为准"

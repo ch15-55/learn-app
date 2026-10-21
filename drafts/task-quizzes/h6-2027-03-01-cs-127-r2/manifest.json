@@ -4,8 +4,8 @@
   "taskId": "h6:cs-127#r2",
   "assessmentId": "assess-h6-2027-03-01-cs-127-r2-v1",
   "nodeId": "cs-127",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮回看「应用层」整体，本稿按「场景应用」角度出题，在具体情境中串用 DNS、HTTP、FTP、邮件协议与端口知识；场景与素材均与四个基础小步题稿不同，不重复其题干与数值。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写（review 轮）：五题全部重写。原题 q1/q2/q3/q4 都是协议名与端口的静态复述（且 q3 与同节点首轮卷换皮重复），q5 是「三真一假」的排除式多选。本版改为：q1 改为按 RTT 分段累加的定量计算（DNS 2 RTT + 3 个对象各 2 RTT = 8 RTT = 800 ms，DNS 缓存命中省 200 ms）；q2 改为 FTP 主动模式中控制连接与数据连接的发起方、端口与生命周期；q3 改为「提交/转发/取信」三段的协议矩阵判定；q4 改为由端口反推协议并区分推送与拉取；q5 改为 DNS 承载方式的条件辨析（UDP 常规查询、报文过长改用 TCP、区域传送用 TCP、UDP 不自动重试）。",
   "scope": {
     "fingerprint": "bca8f6da356a",
     "scopeVersion": "v1",
@@ -27,17 +27,44 @@
     "pageNote": "页码待核实，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "在「输入 URL 访问网页」场景中排出 DNS、TCP、HTTP 环节的先后次序" },
-    { "id": "G2", "text": "在「FTP 上传大文件」场景中判定双连接的端口、方向与生命周期" },
-    { "id": "G3", "text": "在「网页邮箱收发信」场景中追踪两端 HTTP、服务器间 SMTP 的协议序列" },
-    { "id": "G4", "text": "核对协议—端口—传输层对应（DNS/UDP53、HTTP/80、SMTP/25、POP3/110、FTP/21-20）并按可靠性需求选传输层" }
+    {
+      "id": "G1",
+      "text": "在「输入 URL 访问网页」场景中排出 DNS、TCP、HTTP 环节的先后次序"
+    },
+    {
+      "id": "G2",
+      "text": "在「FTP 上传大文件」场景中判定双连接的端口、方向与生命周期"
+    },
+    {
+      "id": "G3",
+      "text": "在「网页邮箱收发信」场景中追踪两端 HTTP、服务器间 SMTP 的协议序列"
+    },
+    {
+      "id": "G4",
+      "text": "核对协议—端口—传输层对应（DNS/UDP53、HTTP/80、SMTP/25、POP3/110、FTP/21-20）并按可靠性需求选传输层"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-03-01-cs-127-r2-q1",
       "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-03-01-cs-127-r2-q2",
+      "type": "单选",
+      "mode": "场景",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -45,21 +72,12 @@
       "estimatedMinutes": 1.5
     },
     {
-      "id": "h6-2027-03-01-cs-127-r2-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
-    },
-    {
       "id": "h6-2027-03-01-cs-127-r2-q3",
       "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G3"],
+      "mode": "场景",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -69,19 +87,24 @@
     {
       "id": "h6-2027-03-01-cs-127-r2-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-01-cs-127-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G4", "G1"],
+      "mode": "概念综合",
+      "currentGoals": [
+        "G4",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -89,15 +112,15 @@
       "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第6章 应用层整体二轮回看）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算：q1 按「先解析 IP 才能封装 HTTP/TCP 报文」的依赖链核对四项次序，并核对 ARP 的层次错位；q2 按 FTP 双连接的端口（21/20）、生命周期（全程/临时）、传输层（均 TCP）三要素核对；q3 按网页邮箱「两端 HTTP、中间 SMTP」序列核对三个错位变体；q4 逐组核对 DNS/UDP53、HTTP/80、SMTP/25、POP3/110、FTP/21-20 的端口表，确认两组对调错配与一处「必须」误判；q5 按可靠性需求逐场景判定传输层选型，确认 FTP 数据连接也走 TCP。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题（正确项分布 1/2/0/3 共 4 个位置）、多选 1 题，与答案数一致；五题全部落在「应用层」二轮综合范围内",
+    "method": "逐题独立复算：q1 按 DNS 解析 2 RTT、每个对象建连 1 RTT + 请求响应 1 RTT 累加，8 RTT × 100 ms = 800 ms，缓存命中后剩 6 RTT = 600 ms、节省 2 RTT = 200 ms；四个选项的错因分别对应漏算 DNS 的 2 RTT、把 DNS 当成 1 RTT、多算一次建连。q2 按 FTP 主动模式的连接发起方（服务器连客户端临时端口）与端口（21 控制）核对；q3 按「客户端类型决定哪一段协议」逐段核对；q4 按 110/25/53 三个熟知端口反推协议与方向；q5 按 UDP 无连接开销、报文长度上限触发 TCP、区域传送要求可靠三条机制判定。",
+    "result": "5 题答案与解析复核一致；q1 数值型选项全部由 RTT 算式复算得到；长度泄答比 0.84~1.34；四选项互异且无「以上皆是」类表述。",
     "unverifiedFacts": [
       "王道指南第6章具体页码未核实，manifest 留空",
       "DNS「通常用 UDP」为教材口径，题干与解析均未写成无条件结论"

@@ -4,8 +4,8 @@
   "taskId": "h6:math-047#0",
   "assessmentId": "assess-h6-2026-12-25-math-047-s0-v1",
   "nodeId": "math-047",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第16讲「幂级数与函数展开」中「收敛半径」小节，题稿只测半径的含义、比值法求半径、平移与缺项型半径，不测端点敛散性的具体判定与函数展开（同小节后续小步内容）。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写：五题按「中等及以上」重审。q1 由「Σ1/n! 求 R=+∞」改为「Σ(x−1)ⁿ/n! 的收敛域」，须同时处理阶乘系数（ρ=0 ⟹ R=+∞）与平移中心；q2 由「Σ2ⁿxⁿ 求 R」改为「仿射替换 u=3x−1 后的收敛区间」，考 R 的含义与变量替换；q3 保留考点并删去解析中超范围的端点敛散讨论，同时把正确项移到下标 1；q4 由「Σx^(2n)/4ⁿ」改为「Σx^(2n+1)/4ⁿ」并修掉原「开方弄反方向」推不出 1/2 的错因；q5 由复述定义改为四个具体级数的互斥判断集合。答案下标分散为 3/2/1/2 与多选 {0,1}。端点敛散性的具体判定仍不测（属同小节后续小步）。",
   "scope": {
     "fingerprint": "26d0ca9d0720",
     "scopeVersion": "v1",
@@ -27,38 +27,56 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说明收敛半径的含义：开区间内绝对收敛、区间外发散，端点须另行判断" },
-    { "id": "G2", "text": "用比值法求收敛半径，正确处理 ρ 与 R 的倒数关系及 R=+∞ 的情形" },
-    { "id": "G3", "text": "处理带平移中心与缺项（只含 x^(2n)）的幂级数半径" }
+    {
+      "id": "G1",
+      "text": "说明收敛半径的含义：开区间内绝对收敛、区间外发散，端点须另行判断"
+    },
+    {
+      "id": "G2",
+      "text": "用比值法求收敛半径，正确处理 ρ 与 R 的倒数关系及 R=+∞ 的情形"
+    },
+    {
+      "id": "G3",
+      "text": "处理带平移中心与缺项（只含 x^(2n)）的幂级数半径"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-25-math-047-s0-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-25-math-047-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-25-math-047-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3", "G2"],
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -69,7 +87,9 @@
       "id": "h6-2026-12-25-math-047-s0-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -80,7 +100,10 @@
       "id": "h6-2026-12-25-math-047-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -88,22 +111,22 @@
       "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第16讲「幂级数与函数展开」→「收敛半径」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3 + fractions.Fraction 求比值极限，并用部分和数值验证区间内外行为）：q1 比值 1/(n+1)→0，故 ρ=0、R=+∞；q2 ρ=2、R=1/2，取 x=0.49 时 200 项部分和为 49.120603（趋近 1/(1−0.98)=50），x=0.51 时部分和已增至 2574.24 并继续增大，确认 |x|<1/2 收敛、|x|>1/2 发散；q3 比值 n/(3(n+1))→1/3，故 R=3，中心 2 不参与；q4 通项为 (x²/4)^n，x=1.9 时部分和 10.256410 与 1/(1−0.9025)=10.256410 一致，x=2.1 时部分和已达 1.17×10¹³，确认 R=2。",
-    "result": "5 题答案与解析复核一致：q1→[3]、q2→[1]、q3→[2]、q4→[0]、q5→[0,1,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选正确项覆盖 3、1、2、0 四个位置；五题均落在「收敛半径」小节范围内。",
+    "method": "逐题独立复算（Python 3，fractions.Fraction，见 build/p2r17p1/verify_math.py 的 C 段）：q1 系数 1/n! 的比值极限 1/(n+1)→0 ⟹ ρ=0、R=+∞，对照错因路径（1/n ⟹ R=1、R=1 中心 1 ⟹ (0,2)、R=1 中心 0 ⟹ (−1,1)）逐条核验；q2 令 u=3x−1 解 |u|<2 得 −1/3<x<1，并核对 x=1 与 x=−1/3 处 u=±2；q3 比值 n/(3(n+1))→1/3 ⟹ R=3，区间 (2−3,2+3)；q4 通项 x·(x²/4)ⁿ 令 x²/4<1 得 |x|<2 ⟹ R=2，并复算错因路径 |x²|<1/4 ⟹ |x|<1/2；q5 四个级数分别算 ρ 与 R：xⁿ/n ⟹ R=1、(x−2)ⁿ/3ⁿ ⟹ R=3 区间 (−1,5)、2ⁿxⁿ/n ⟹ R=1/2、xⁿ/n! ⟹ R=+∞。",
+    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选2项，与答案数一致；正确项平均长÷错项平均长分别为 0.94、1.12、0.88、0.79、1.28，均不超过 1.6；单选答案落在下标 3/2/1/2 共 3 个不同下标、任一下标最多 2 次；五题均未测端点敛散性的具体判定，未越出当日小节",
     "unverifiedFacts": [
-      "张宇分册第16讲「收敛半径」小节的页码与例题编号未核实，manifest 留空",
-      "配套练习共需做 12 道，具体题号以用户所购版本为准，未预写题号"
+      "张宇分册第16讲具体页码与例题题号未核实，manifest 留空",
+      "纸书对「收敛半径」小节的准确小节名以用户所购分册目录为准"
     ]
   },
   "prewritten": true,
-  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "prewrittenNote": "h6 全程计划预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
   "binding": {
     "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
     "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
