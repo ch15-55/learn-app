@@ -132,10 +132,18 @@
 |---|---|
 | 分支 | `task/app-fix-2.0.17-r217-and-assets` |
 | 本轮提交 | `0e7bc6f`（设备用例）、`4703faf`（输入指纹 + 门禁适配 + 自测）、以及本轮的发行记录与 dist 证据提交 |
-| 推送 | 任务分支推送到 `origin` 并用 `git ls-remote` 核对 SHA；`origin/main` 是本分支的祖先，可快进合入，已把本分支 HEAD 推到 `main` 并核对 |
+| 推送 | 任务分支推送到 `origin` 并用 `git ls-remote` 核对 SHA：`refs/heads/task/app-fix-2.0.17-r217-and-assets` = `ae2fd63ef3538bde9a17b0b0f8907eab43cae7c9`（= 本地 HEAD） |
+| 合 main | `origin/main` 当时为 `1d64279`，是本分支祖先 → **快进合入**：`git push origin HEAD:main` → `refs/heads/main` = `ae2fd63ef3538bde9a17b0b0f8907eab43cae7c9`。没有切换分支、没有 stash、没有覆盖工作区、没有改写历史 |
 | 共享工作区的既成事实 | 期间其它线（题目线/阶段一/阶段二）持续向**同一分支**提交；本轮不 reset、不 clean、不改写他们的历史。`ui/AiChatScreen.kt` 的 lint 修复被阶段一提交 `3faffbb` 连带入库（内容在树内，提交归属如上） |
 | 共享索引的干扰 | 期间 `git index.lock` 被别的进程占用过，本轮等待后重试，**没有删除任何人的锁** |
 | 合 main 的结论 | 本分支包含 R217、PDF 与本轮发行记录，`origin/main`（`1d64279`）是本分支祖先 → 属**快进合入**，本轮已完成推送并核对远端 SHA；没有做切换分支、stash 或覆盖工作区 |
+
+### 6.1 下一位接手的第一步
+
+1. **PDF 线的 PDF 设备套件要修夹具**：`ParallelPdfReadingComfortTest` 在本机两台模拟器上都跑不出稳定结果（顺序相关；`p04_损坏文件` 那条助手断言与产品契约矛盾）。本轮用**已提交版本**执行并登记了对照证据，产品源码没被动过。
+2. **PDF 线工作区那份未提交中间态**另有必 NPE 的 `rule.activityRule.scenario.recreate()`；本轮为跑套件用了构建期过滤（`build/r218/androidtest-filter.init.gradle`，只影响测试 APK，不动任何人的文件、也不动产品源码）。
+3. 若要复出同样的候选包：按第 7 节的命令重建即可，但**注意 APK 不是逐字节可复现**（源指纹不变时 SHA 也会变），发布后以实际发布的那一个包的摘要为准。
+4. 版本号继续用 **2.0.18 / code 61**（已占号），下一版才递增。
 
 
 ---
