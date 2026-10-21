@@ -1,0 +1,94 @@
+{
+  "round": "2026-10-21 最后一轮证据收口与实时顺延验收",
+  "report": "requirements/acceptance-final-evidence-closure-20261021.md",
+  "appSourceCommits": {
+    "212": "837b373",
+    "213": "2c09087",
+    "note": "2c09087..HEAD 的提交均为文档，App 源码未变（git diff --stat 2c09087..HEAD -- app/ 为空）"
+  },
+  "packages": [
+    {
+      "id": "2.0.12",
+      "versionCode": 55,
+      "bytes": 19050616,
+      "sha256": "3c969ded87058f9b05bf7dcba24588713ebfb9b53fd2c55b966b8b4bad67096d",
+      "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+      "rebuildCheck": "用当前源码重建的 release APK 与该包逐字节一致（19,050,616 字节 / 3c969ded…）"
+    },
+    {
+      "id": "2.0.13",
+      "versionCode": 56,
+      "bytes": 19066990,
+      "sha256": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
+      "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+      "rebuildCheck": "当前 dist/YanXu.apk，APK 内 versionName=2.0.13/versionCode=56（aapt2 实读），签名证书未换"
+    }
+  ],
+  "device": {
+    "avd": "yanxu-205-review",
+    "serial": "emulator-5610",
+    "api": 33,
+    "ownedAvdArg": "-e ownedAvd yanxu-205-review",
+    "testVariant": "release（-PyanxuTestBuildType=release），与正式包同一证书",
+    "note": "并行进程用 F:\\tmp\\emu_kill.py 关掉了当时两台模拟器，本轮重启同一台 AVD；未占用他人 AVD（emulator-5678），未改真机时钟，未清真实学习库"
+  },
+  "runs": [
+    {
+      "batch": 1,
+      "package": "2.0.12",
+      "installedBaseApkBefore": "3c969ded87058f9b05bf7dcba24588713ebfb9b53fd2c55b966b8b4bad67096d",
+      "installedBaseApkAfter": "3c969ded87058f9b05bf7dcba24588713ebfb9b53fd2c55b966b8b4bad67096d",
+      "suites": [
+        { "name": "LiveScheduleDeviceTest", "tests": 7, "failures": 0, "skipped": 0 },
+        { "name": "WallClockReconciliationTest", "tests": 2, "failures": 0, "skipped": 0 },
+        { "name": "ClosureW01W05UiTest", "tests": 11, "failures": 0, "skipped": 0 }
+      ]
+    },
+    {
+      "batch": 2,
+      "package": "2.0.13",
+      "installedBaseApkBefore": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
+      "installedBaseApkAfter": "8757abe5751f6fb3cd1160c83f4204fd017c024f46edd196caeb6cee9c4afa46",
+      "upgrade": "install -r 覆盖升级，无卸载、无 pm clear",
+      "suites": [
+        { "name": "LiveScheduleDeviceTest", "tests": 7, "failures": 0, "skipped": 0 },
+        { "name": "WallClockReconciliationTest", "tests": 2, "failures": 0, "skipped": 0 },
+        { "name": "ClosureW01W05UiTest", "tests": 11, "failures": 0, "skipped": 0 }
+      ]
+    }
+  ],
+  "jvm": {
+    "task": ":app:testReleaseUnitTest --tests LiveScheduleTest --tests ReminderPolicyTest --tests TaskScopeQuizTest",
+    "classes": [
+      { "name": "cn.yanxu.study.engine.LiveScheduleTest", "tests": 13, "failures": 0, "errors": 0, "skipped": 0 },
+      { "name": "cn.yanxu.study.engine.ReminderPolicyTest", "tests": 4, "failures": 0, "errors": 0, "skipped": 0 },
+      { "name": "cn.yanxu.study.engine.TaskScopeQuizTest", "tests": 9, "failures": 0, "errors": 0, "skipped": 0 }
+    ],
+    "total": 26,
+    "note": "此前这 26 项只有 debug 口径，本轮换成 release 变体重跑"
+  },
+  "newDeviceCases": [
+    "LiveScheduleDeviceTest.nineteenHundredMovesPastSlotsIntoLaterLegalWindowsAndStaysStable",
+    "LiveScheduleDeviceTest.runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession",
+    "LiveScheduleDeviceTest.returningToTheForegroundUpdatesThePlanAndKeepsTheSameTaskId"
+  ],
+  "internalDestinationChannels": [
+    { "key": "plan-unplaced:<日期>", "what": "近程计划当天放不下的内容", "evidence": "plan-unplaced.json" },
+    { "key": "foundation-horizon:audit", "what": "全程方案每个基础与二轮单元的去向（状态+原因）", "evidence": "wallclock-rounds-summary.json" },
+    { "key": "live-schedule-unplaced", "what": "实时顺延整个范围放不下的任务 ID", "evidence": "LiveScheduleDeviceTest.noCapacityKeepsOriginalRecordsInternallyAndCanRecoverWithoutNewTaskIds" }
+  ],
+  "notVerifiedThisRound": [
+    "real DeepSeek model end-to-end（项目内无有效凭据）",
+    "full application regression",
+    "seeded historical upgrade chain",
+    "physical device",
+    "TalkBack",
+    "performance p50/p95",
+    "real student completion speed",
+    "seven-day observation（需真实经过时间）",
+    "英语完整范围数据"
+  ],
+  "productDefectsFound": 0,
+  "versionChanged": false,
+  "versionNote": "本轮只改测试与文档，未改 App 源码，不升版本；2.0.13/code56 与 dist 保持原样"
+}

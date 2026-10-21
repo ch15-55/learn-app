@@ -1,0 +1,51 @@
+{
+  "note": "墙钟对账四个时点的脱敏聚合值。原始落盘文件在设备 /sdcard/Android/data/cn.yanxu.study/files/wallclock-212-*.json，按 .gitignore 不入库。",
+  "auditRowsTotal": 388,
+  "rounds": [
+    {
+      "clock": "当日早晨 09:00",
+      "now": "2026-10-20T09:00",
+      "tasks": 366,
+      "assignments": 366,
+      "placedUnits": 338,
+      "auditedUnits": 388,
+      "auditStates": { "已安排": 311, "暂未安排": 75, "范围待核实": 2 },
+      "plannedKeepContentCount": 4,
+      "plannedVocabPracticeCount": 23
+    },
+    {
+      "clock": "窗口临近结束 16:40",
+      "now": "2026-10-20T16:40",
+      "tasks": 365,
+      "assignments": 365,
+      "placedUnits": 335,
+      "auditedUnits": 388,
+      "auditStates": { "已安排": 309, "暂未安排": 77, "范围待核实": 2 },
+      "plannedKeepContentCount": 4,
+      "plannedVocabPracticeCount": 22
+    },
+    {
+      "clock": "当日末尾 19:30",
+      "now": "2026-10-20T19:30",
+      "tasks": 365,
+      "assignments": 365,
+      "placedUnits": 335,
+      "auditedUnits": 388,
+      "auditStates": { "已安排": 309, "暂未安排": 77, "范围待核实": 2 },
+      "plannedKeepContentCount": 4,
+      "plannedVocabPracticeCount": 22
+    },
+    {
+      "clock": "次日重开 08:00",
+      "now": "2026-10-21T08:00",
+      "tasks": 366,
+      "assignments": 366,
+      "placedUnits": 338,
+      "auditedUnits": 388,
+      "auditStates": { "已安排": 311, "暂未安排": 75, "范围待核实": 2 },
+      "plannedKeepContentCount": 4,
+      "plannedVocabPracticeCount": 23
+    }
+  ],
+  "interpretation": "审计表每一轮都是 388 行 = 已安排 + 暂未安排 + 范围待核实；暂未安排的 75~77 行都有非空原因。掉出计划的单元（cs-084#r2、math-005#r2）在当前轮审计表里都有明确去向；english-129#practice#23 属词汇练习步，按例外记账。"
+}
