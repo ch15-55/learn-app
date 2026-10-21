@@ -36,6 +36,8 @@ import java.time.LocalDate
     var programEdit by remember{mutableStateOf(false)}
     val program=remember(s.versions){StudyProgram.from(s)}
     var restore by remember{mutableStateOf<RestorePreview?>(null)}
+    // 恢复进行中：防止重复点击再起一次恢复（第二次只会拿到已失效的预览再报一次错，还会重复生成安全副本）。
+    var restoreRunning by remember{mutableStateOf(false)}
     var plan by remember{mutableStateOf<ImportedPlan?>(null)}
     var planOver by remember{mutableStateOf<Pair<android.net.Uri,String>?>(null)}
     var undo by remember{mutableStateOf(false)}
@@ -251,9 +253,29 @@ import java.time.LocalDate
     if(edit)ProfileEditor(vm,s){edit=false}
     if(programEdit)StudyProgramEditor(vm,s){programEdit=false}
     restore?.let{r->Confirm("恢复备份？","备份含 ${r.bundle.data.tasks.size} 项任务、${r.bundle.data.images.size} 份附件、${r.bundle.data.attempts.size} 次练习。当前数据将被替换；恢复前自动保存本地安全副本。${if(r.safetyNote.isBlank())"" else "\n\n"+r.safetyNote}",
-        {vm.act{vm.backups.discard(r)};restore=null},{vm.act("备份已恢复"){
-            require(vm.timerTask.value==null){"请先暂停计时"};vm.backups.restore(r);withContext(Dispatchers.Main){restore=null}
-        }})}
+        {vm.act{vm.backups.discard(r)};restore=null},
+        {
+            when{
+                // 已经在恢复中：不再启动第二次恢复，也不重复生成安全副本、不覆盖数据。
+                restoreRunning->Unit
+                // 前置条件拒绝：预览仍然有效，保留确认框并给暂停指引，不当成恢复失败。
+                vm.timerTask.value!=null->vm.message.value="请先暂停学习计时再恢复；暂停后可以直接再点确认。"
+                else->{
+                    restoreRunning=true
+                    // 用 actResult：成功和失败都走完成回调。备份层失败时预览暂存已被释放，
+                    // 这时必须关掉这个确认框，不能让人抱着失效的预览反复确认。
+                    vm.actResult({vm.backups.restore(r)}){err->
+                        restoreRunning=false
+                        if(err==null){restore=null;vm.message.value="备份已恢复"}
+                        else{
+                            restore=null
+                            val reason=err.trim().trimEnd('。')
+                            vm.message.value="恢复失败：$reason。请重新选择备份后再恢复。"
+                        }
+                    }
+                }
+            }
+        })}
     planOver?.let{(uri,text)->Confirm("这一天会超过全天额度",text+"\n\n确认后才导入，不会静默加量。",{planOver=null},{
         vm.actResult({val preview=vm.backups.previewPlan(uri,true);withContext(Dispatchers.Main){plan=preview;planOver=null}}){err->if(err!=null)vm.message.value=err}
     })}
