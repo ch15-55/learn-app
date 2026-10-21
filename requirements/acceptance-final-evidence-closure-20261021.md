@@ -211,4 +211,31 @@ B 的报告冻结在 `4b3b02c`，候选差异只查到 `d2b920b`，不是最终 
 
 ## 6. 交付与 Git
 
-见交付说明（分支、提交 SHA、推送结果、实际跑过的检查）。
+| 项 | 值 |
+|---|---|
+| 仓库 | `https://github.com/ch15-55/learn-app` |
+| 分支 | `main` |
+| 测试补强提交 | `2338930` — `test(closure): 把墙钟去向断言改成可证伪的逐单元核对，并补实时顺延真实入口用例` |
+| 报告与证据提交 | `8b63311` — `docs: 最后一轮证据收口报告与证据索引` |
+| 推送结果 | 已推送：`bc70fde..8b63311 main -> main`；`git ls-remote origin refs/heads/main` = `8b63311787190867812943c13e02e37ec7ea19df`，与本地 HEAD 一致 |
+| 备份检查 | `python tools/git_backup_check.py` → `STAGED_CHECK files=3 bytes=95357 problems=0`（测试批）、`files=7 bytes=25858 problems=0`（文档批） |
+| 本轮改动 | 3 个 `androidTest` 文件 + 1 份报告 + 1 个证据目录；**未改 App 源码、未改 `dist`、未升版本** |
+| 他人改动 | `drafts/` 下的批次转储、`tools/verify_205_release.py`、`tools/verify_h6_cpp_outputs.py` 等未跟踪文件属其他进程，本轮未暂存、未提交、未删除 |
+
+**本轮实际跑过的检查**（没有跳过的）：
+
+1. `:app:assembleReleaseAndroidTest -PyanxuTestBuildType=release`（release 测试变体，与正式包同证书）。
+2. 设备套件 × 2 个包：`LiveScheduleDeviceTest`(7) + `WallClockReconciliationTest`(2) + `ClosureW01W05UiTest`(11)，
+   共 **40 例，0 失败、0 跳过**；每批前后核对设备 `base.apk` 哈希。
+3. `:app:testReleaseUnitTest --tests LiveScheduleTest --tests ReminderPolicyTest --tests TaskScopeQuizTest` → **26 例，0 失败**。
+4. 产物核对：`aapt2 dump badging`（APK 内版本）、`apksigner verify --print-certs`（证书）、
+   `Get-FileHash`（字节与 SHA-256）、设备 `sha256sum /data/app/.../base.apk`。
+5. 覆盖升级 `install -r`（无卸载、无 `pm clear`）：2.0.12 → 2.0.13 成功，无 schema 迁移。
+
+**未跑 / 未验收**（如实标注，不据此外推）：全量应用回归、历史升级链、真机、TalkBack、性能 p50/p95、
+真实完成速度、七天观察、真实 DeepSeek 端到端、英语完整范围。
+
+**Git 快照不等于已测试发行**：本轮没有产出新安装包，`dist/YanXu.apk` 仍是
+2.0.13 / code56 / `8757abe5…`（由并行线发布，本轮原样保留）。
+Git 备份也不替代 App 内的学习进度 ZIP 备份。
+
