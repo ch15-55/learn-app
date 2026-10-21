@@ -2,139 +2,746 @@ package cn.yanxu.study.engine
 
 import cn.yanxu.study.data.*
 import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 import kotlin.math.abs
+import kotlin.math.ceil
 
+/**
+ * 近程生成器（7/84 天）的入口。
+ *
+ * 2026-10-21：日结构改为高强度双主线，旧的"先 C++ 后 408、整线替代"与
+ * "学期末才开放线代/概率/数据结构/操作系统"两条路径都取消了。
+ * 具体排法见 [IntensiveDayPlan]，口径全部来自 [IntensiveSchedule]。
+ */
 internal object GentlePlanner {
-    fun generate(s:StudySnapshot,program:StudyProgram,from:LocalDate,days:Int,notBefore:Int,asOf:LocalDate):GeneratedPlan {
+    fun generate(s: StudySnapshot, program: StudyProgram, from: LocalDate, days: Int, notBefore: Int, asOf: LocalDate): GeneratedPlan =
+        IntensiveDayPlan.generate(s, from, days, notBefore, asOf, program.startDate)
+
+    /**
+     * 子学习线。与 [IntensiveSchedule.trackOf] 同义：
+     * 数学三支、408 四支按子学习线识别，不因为共用同一个 subjectId 就当成一项。
+     */
+    fun track(n: SyllabusNode): String = IntensiveSchedule.trackOf(n)
+
+    fun inferCsTrack(n: SyllabusNode): String = IntensiveSchedule.inferCsTrack(n)
+}
+
+private const val ANCHOR_ENGLISH = 1140
+private const val ANCHOR_MATH = 540
+private const val ANCHOR_CS = 840
+
+/**
+ * 子学习线。数学三支与 408 四支按 [IntensiveSchedule.trackOf] 识别；
+ * 英语拆成词汇与阅读两条基础线。
+ */
+private fun branchOf(node: SyllabusNode?): String? {
+    if (node == null) return null
+    return when (val track = IntensiveSchedule.trackOf(node)) {
+        "english" -> if (node.id == "english-129") "english-vocabulary" else "english-reading"
+        else -> track
+    }
+}
+
+private fun branchLabel(branch: String): String = when (branch) {
+    "math" -> "高数"
+    "linear" -> "线代"
+    "probability" -> "概率"
+    "co" -> "计组"
+    "net" -> "计网"
+    "ds" -> "数据结构"
+    "os" -> "操作系统"
+    "english-vocabulary" -> "英语词汇"
+    "english-reading" -> "英语阅读"
+    else -> branch
+}
+
+/** 某条子学习线的知识点，按课程顺序。 */
+private fun nodesOf(s: StudySnapshot, branch: String): List<SyllabusNode> =
+    s.nodes.filter { branchOf(it) == branch }.sortedBy { it.order }
+
+/** 某条子学习线还没做完的单元：知识点 × 小节。 */
+private fun unitsOf(s: StudySnapshot, branch: String): List<Pair<SyllabusNode, Int>> =
+    nodesOf(s, branch).flatMap { node ->
+        val total = OwnedBooks.sectionCount(node.id)
+        val done = FoundationHorizon.completedSections(s, node.id)
+        (done until total).map { node to it }
+    }
+
+/**
+ * 高强度双主线的近程日结构（GentlePlanner 与 DailyPlanner 共用一套）。
+ *
+ * 口径全部来自 [IntensiveSchedule]，这里不另立一套容量或日类型：
+ * - 英语先保底 [IntensiveSchedule.ENGLISH_MIN_MINUTES] 分钟实质学习，词汇与阅读都要有实质安排；
+ * - 数学日给高数/线代/概率各至少一个可执行内容块，408 日给数据结构/操作系统/计组/计网各至少一个；
+ * - 目标分钟 = 当天真实可排容量的 90%，没有 25 分钟起步，也没有 180 分钟封顶；
+ * - 块与块之间按 [Planner.BREAK_MINUTES] 留休息，休息单独占时；
+ * - 放不下的内容只进内部记录（unplaced / infeasible），前台不展示缺口清单，也不误记完成。
+ */
+internal object IntensiveDayPlan {
+
+    /** 一条子学习线上的一个可执行内容单元：某个知识点的某一个小节。 */
+    private data class Unit(val node: SyllabusNode, val section: Int)
+
+    /** 一条子学习线的推进状态：剩下的可排单元按顺序消耗，消耗完转二轮。 */
+    private class Track(val units: MutableList<Unit>) {
+        fun peek(): Unit? = units.firstOrNull()
+        fun drop() { if (units.isNotEmpty()) units.removeAt(0) }
+    }
+
+    /**
+     * 生成近程计划。
+     *
+     * @param startGate 学习方案的开始日，早于这一天的日期不排（GentlePlanner 用）。
+     */
+    fun generate(
+        s: StudySnapshot,
+        from: LocalDate,
+        days: Int,
+        notBefore: Int,
+        asOf: LocalDate,
+        startGate: String? = null
+    ): GeneratedPlan {
         require(days in 1..84 && notBefore in 0..1440)
-        val tasks=mutableListOf<LearningTask>();val assignments=mutableListOf<TaskAssignment>();val notes=mutableListOf<String>();val unplaced=mutableListOf<String>()
-        // 只有书里所有小节都做完，才算整个知识点完成；否则继续安排下一个小节。
-        val completed=s.nodes.filter{n->
-            val p=s.progress(n.id)
-            p.sectionFinished && p.sectionIndex>=OwnedBooks.sectionCount(n.id)-1
-        }.map{it.id}.toSet()
-        val mastered=s.mastery.filter{it.state in 2..4}.map{it.nodeId}.toSet()
-        val subjectOf=s.nodes.associate{it.id to it.subjectId}
-        repeat(days){offset->
-            val day=from.plusDays(offset.toLong());val ds=day.toString()
-            if(ds<program.startDate)return@repeat
-            val existing=s.tasks.filter{it.date==ds && it.status!="已延期"}
-            var left=(program.minutes(s,day,asOf)-existing.sumOf{it.minutes}).coerceAtLeast(0)
-            var current=s.copy(assignments=s.assignments+assignments)
-            val serial=ChronoUnit.DAYS.between(LocalDate.parse(program.startDate),day).toInt().coerceAtLeast(0)
-            val semesterEnd=LocalDate.parse(s.profile.semesterStart).plusWeeks(20)
-            val priorities=if(day<semesterEnd)listOf("math","co","math","net","english-reading","cpp","english-vocabulary") else listOf("math","co","linear","net","english-reading","ds","probability","os","cpp","english-vocabulary")
-            val rotated=(0 until priorities.size).map{priorities[(serial+it)%priorities.size]}.distinct()
-            val mathFirst=left>=BlockPolicy.MIN_MAIN*2
-            val order=(if(mathFirst)listOf("math")+rotated.filter{it!="math"} else rotated).toMutableList()
-            if(ds>=s.profile.politicsStart)order.add(0,"politics")
-            val used=existing.map{it.nodeId}.toMutableSet()
-            // 同科块数要把当天已有的手动、自动、续学任务都算进去，不能只数本次生成的。
-            val perSubject=mutableMapOf<String,Int>()
-            existing.forEach{t->subjectOf[t.nodeId]?.let{sub->perSubject[sub]=(perSubject[sub]?:0)+1}}
-            val dueNodes=(s.reviews.filter{it.dueDate<=ds}.sortedBy{it.dueDate}.map{it.nodeId}+
-                s.wrong.filter{!it.resolved && it.dueDate<=ds}.sortedBy{it.dueDate}.map{it.nodeId}).distinct()
-            fun available(n:SyllabusNode)=s.record<String>("pause-node:${n.id}")?.let{it<=ds} ?: true
-            fun prerequisite(n:SyllabusNode,seen:Set<String> = emptySet()):SyllabusNode? {
-                if(n.id in seen)return null
-                return n.prerequisites.split(',').filter{it.isNotBlank() && it !in mastered}.mapNotNull{id->s.nodes.find{it.id==id}}.firstNotNullOfOrNull{p->if(Planner.prerequisitesMet(p,s.mastery) && available(p))p else prerequisite(p,seen+n.id)}
-            }
-            val dueCandidates=dueNodes.mapNotNull{id->s.nodes.find{it.id==id}}.filter{available(it)}.mapNotNull{n->if(Planner.prerequisitesMet(n,s.mastery))n to "复习" else prerequisite(n)?.let{it to "补基础"}}
-            val freshCandidates=order.mapNotNull{track->
-                val nodes=s.nodes.filter{when(track){"english-vocabulary"->it.id=="english-129";"english-reading"->it.subjectId=="english" && (day>=semesterEnd && it.id!="english-129" || it.id in setOf("english-134","english-135","english-136","english-137"));else->track(it)==track}}.sortedBy{it.order}
-                val eligible=nodes.filter{available(it) && it.prerequisites.split(',').filter{p->p.isNotBlank()}.all{p->p in mastered}}
-                val target=eligible.firstOrNull{it.id !in completed} ?: eligible.firstOrNull()
-                target?.let{it to "理解"}
-            }
-            val earliest=if(day==asOf)notBefore else 0
-            fun anchorOf(subject:String)=when(subject){"math"->540;"english"->1140;else->840}
-            /**
-             * 先找能放下目标块的时段，再退而求其次。
-             * 旧实现取"锚点之后第一个 ≥15 分钟的空档"，上午 20 分钟会把 90 分钟数学切碎，即使下午空着。
-             */
-            fun chooseSlot(target:Int,anchor:Int):MinuteSlot? {
-                val raw=Planner.freeSlots(current,day)
-                    .map{MinuteSlot(maxOf(it.start,earliest),it.end)}
-                    .filter{it.duration>=BlockPolicy.MIN_ANY}
-                if(raw.isEmpty())return null
-                // 先在全部合法时段里找能放下完整块的；锚点只作为偏好，不排除锚点前的完整时段。
-                val fitting=raw.filter{it.duration>=target}.map{s->
-                    // 在能容纳整块的时段里，尽量从锚点开始；锚点超出时段就从时段起点开始。
-                    MinuteSlot(minOf(maxOf(anchor,s.start),s.end-target),s.end)
-                }
-                if(fitting.isNotEmpty())return fitting.minByOrNull{abs(it.start-anchor)}
-                return raw.maxWithOrNull(compareBy<MinuteSlot>({it.duration}).thenBy{-abs(it.start-anchor)})
-            }
-            fun add(node:SyllabusNode,kind:String,target:Int):Int {
-                if(left<BlockPolicy.MIN_ANY)return 0
-                val count=perSubject[node.subjectId] ?: 0
-                if(count>=BlockPolicy.MAX_BLOCKS_PER_SUBJECT)return 0
-                if(count>=1 && left<BlockPolicy.MIN_MAIN)return 0
-                val anchor=anchorOf(node.subjectId)
-                val slot=chooseSlot(minOf(target,left),anchor) ?: return 0
-                val hasOtherSubject=(dueCandidates+freshCandidates).any{it.first.subjectId!=node.subjectId && it.first.id !in used}
-                val reserve=when {
-                    perSubject.isNotEmpty() -> 0
-                    !hasOtherSubject -> 0                                           // 只有这一科时不预留，整块给它
-                    left>=BlockPolicy.MIN_MAIN*2 -> BlockPolicy.MIN_MAIN            // 给后续科目留一个主科块
-                    left>=BlockPolicy.MIN_ANY*2 && left<60 -> BlockPolicy.MIN_ANY   // 30–59 分钟：至少再排一块
-                    else -> 0
-                }
-                val minutes=minOf(target,(left-reserve).coerceAtLeast(BlockPolicy.MIN_ANY),slot.duration)
-                if(minutes<BlockPolicy.MIN_ANY)return 0
-                val step=s.progress(node.id).sectionIndex+1
-                val material=StudyMaterials.assignment(node,minutes,step,s.progress(node.id))
-                val id="r${Planner.RULE_VERSION}:$ds:${node.id}:$kind"
-                val task=LearningTask(id,node.id,ds,material.title,minutes,kind,customSource=material.text)
-                val assignment=TaskAssignment(id,id,ds,slot.start,slot.start+minutes)
-                tasks+=task;assignments+=assignment;used+=node.id;left-=minutes
-                perSubject[node.subjectId]=count+1
-                current=current.copy(assignments=current.assignments+assignment,tasks=current.tasks+task)
-                return minutes
-            }
-            fun note(node:SyllabusNode)=when {
-                left<BlockPolicy.MIN_ANY -> "当天预算不足"
-                (perSubject[node.subjectId] ?: 0)>=BlockPolicy.MAX_BLOCKS_PER_SUBJECT -> "同科目已达两块"
-                else -> "当天没有足够空档"
-            }
-            // 1) 到期复习（含错题）先拿预算，不再让新学插队。
-            // 放不下的内容只进内部记录（unplaced），不在计划页、提醒或缺口清单里展示（PLAN06）。
-            for((node,kind) in dueCandidates) {
-                if(node.id in used)continue
-                if(left<BlockPolicy.MIN_ANY){unplaced+="$ds 待安排：${node.title}（当天预算不足）";continue}
-                val placed=add(node,kind,BlockPolicy.target(node.subjectId,kind))
-                if(placed==0)unplaced+="$ds 待安排：${node.title}（${note(node)}）"
-            }
-            if(offset==0)s.nodes.filter{it.id.startsWith("custom-") && track(it)=="unclassified-cs"}.forEach{notes+="${it.title} 还没有归入计组、计网、数据结构或操作系统，本学期计划不会静默跳过提示。请在知识树里选择归属。"}
-            // 2) 剩余预算排新学；预算 ≥90 时数学优先，否则按天轮换。
-            for((node,kind) in freshCandidates) {
-                if(left<BlockPolicy.MIN_ANY)break
-                if(node.id in used)continue
-                add(node,kind,BlockPolicy.target(node.subjectId,kind))
+        val tasks = mutableListOf<LearningTask>()
+        val assignments = mutableListOf<TaskAssignment>()
+        val notes = mutableListOf<String>()
+        val unplaced = mutableListOf<String>()
+        val infeasible = mutableListOf<String>()
+        val dayKinds = linkedMapOf<String, String>()
+
+        val dates = (0 until days).map { from.plusDays(it.toLong()) }
+            .filter { startGate == null || it.toString() >= startGate }
+        if (dates.isEmpty()) return GeneratedPlan(tasks, assignments, notes, unplaced, dayKinds, infeasible)
+
+        val nodes = s.nodes.associateBy { it.id }
+        // 每条子学习线的可排单元：按真实进度裁掉已经做完的小节，剩下的按顺序推进。
+        val branches = LinkedHashMap<String, Track>()
+        (IntensiveSchedule.MATH_TRACKS + IntensiveSchedule.CS_TRACKS + IntensiveSchedule.englishTracks()).forEach { branch ->
+            val units = unitsOf(s, branch).map { (node, section) -> Unit(node, section) }
+            if (units.isNotEmpty()) branches[branch] = Track(units.toMutableList())
+        }
+
+        // 学习日类型：先按锚点逐日交替，必要时按真实课表交换相邻两天（结果写进 dayKinds）。
+        val kinds = dates.map { IntensiveSchedule.dayKind(s, it) }.toMutableList()
+        swapAdjacentKinds(dates, kinds, s, notBefore, asOf)
+
+        dates.forEachIndexed { index, date ->
+            val kind = kinds[index]
+            dayKinds[date.toString()] = kind.code
+            DayBuilder(s, nodes, date, kind, notBefore, asOf, branches, tasks, assignments, unplaced, infeasible).run()
+        }
+
+        // 自定义节点还没归类时给用户一句说明。这不是缺口清单，不进 unplaced。
+        s.nodes.filter { it.id.startsWith("custom-") && branchOf(it) == "unclassified-cs" }.forEach {
+            notes += "${it.title} 还没有归入计组、计网、数据结构或操作系统，本学期计划不会静默跳过提示。请在知识树里选择归属。"
+        }
+        return GeneratedPlan(tasks, assignments, notes, unplaced, dayKinds, infeasible)
+    }
+
+    /**
+     * 相邻两天的学习日类型可以互换，让放不下一整组内容的那天换到容量更充裕的一天。
+     * 只在"当天确实放不下自己那一支、而邻居放得下"时换，两条主线仍然均衡（一次交换不改总数）。
+     */
+    private fun swapAdjacentKinds(
+        dates: List<LocalDate>,
+        kinds: MutableList<IntensiveSchedule.DayKind>,
+        s: StudySnapshot,
+        notBefore: Int,
+        asOf: LocalDate
+    ) {
+        val persisted = IntensiveSchedule.dayKindOverrides(s)
+        for (i in 0 until dates.size - 1) {
+            val a = kinds[i]
+            val b = kinds[i + 1]
+            if (a == b) continue
+            // 已经持久化过的学习日类型不换：重开 App、19 点重排后同一天不能变来变去。
+            if (persisted.containsKey(dates[i].toString()) || persisted.containsKey(dates[i + 1].toString())) continue
+            val capA = capacityOf(s, dates[i], notBefore, asOf)
+            val capB = capacityOf(s, dates[i + 1], notBefore, asOf)
+            val needA = minFocus(a)
+            val needB = minFocus(b)
+            if (capA < needA && capB >= needA && capA >= needB && capB >= needB) {
+                kinds[i] = b
+                kinds[i + 1] = a
             }
         }
-        return GeneratedPlan(tasks,assignments,notes,unplaced)
     }
-    fun track(n:SyllabusNode):String {
-        val tagged=n.parentId.removePrefix("custom:").takeIf{n.parentId.startsWith("custom:")}
-        if(tagged=="unclassified")return "unclassified-cs"
-        if(tagged in setOf("co","net","os","ds","math","linear","probability","preparation"))return tagged!!
-        val number=n.id.substringAfterLast('-').toIntOrNull() ?: return if(n.subjectId=="cs")inferCsTrack(n) else n.subjectId
-        return when(n.subjectId){
-            "math"->when(number){in 8..48->"math";in 49..56->"linear";in 1..7->"preparation";else->"probability"}
-            "cs"->when(number){in 97..107->"co";in 118..128->"net";in 108..117->"os";else->"ds"}
-            else->n.subjectId
+
+    /** 一天放下"英语保底 + 每支一个整块 + 块间休息"至少需要的专注分钟。 */
+    private fun minFocus(kind: IntensiveSchedule.DayKind): Int =
+        IntensiveSchedule.ENGLISH_MIN_MINUTES +
+            IntensiveSchedule.tracksOf(kind).size * (IntensiveSchedule.MIN_BLOCK + Planner.BREAK_MINUTES)
+
+    private fun capacityOf(s: StudySnapshot, date: LocalDate, notBefore: Int, asOf: LocalDate): Int =
+        IntensiveSchedule.grossCapacityMinutes(s, date, if (date == asOf) notBefore else 0)
+
+    /** 一天的排程。 */
+    private class DayBuilder(
+        private val s: StudySnapshot,
+        private val nodes: Map<String, SyllabusNode>,
+        private val date: LocalDate,
+        private val kind: IntensiveSchedule.DayKind,
+        private val notBefore: Int,
+        private val asOf: LocalDate,
+        private val branches: MutableMap<String, Track>,
+        private val tasks: MutableList<LearningTask>,
+        private val assignments: MutableList<TaskAssignment>,
+        private val unplaced: MutableList<String>,
+        private val infeasible: MutableList<String>
+    ) {
+        private val ds = date.toString()
+        private val earliest = if (date == asOf) notBefore else 0
+        private var slots: List<MinuteSlot> = Planner.freeSlots(s, date)
+            .map { MinuteSlot(maxOf(it.start, earliest), it.end) }
+            .filter { it.duration >= BlockPolicy.MIN_ANY }
+        private val ids = mutableSetOf<String>()
+        private val usedKinds = mutableMapOf<String, MutableSet<String>>()
+
+        fun run() {
+            // 用户明确标的休息日：尊重，不排任务，也不记成容量缺口。
+            if (s.availability.any { it.dayOfWeek == date.dayOfWeek.value && it.rest }) return
+            val target = IntensiveSchedule.targetMinutes(s, date, earliest)
+            if (target <= 0) {
+                infeasible += "$ds 容量不足：当天没有可排的专注容量（可用时间窗口为空，或已经过去）"
+                return
+            }
+            val existing = s.tasks.filter { it.date == ds && it.status != "已延期" }
+            val existingMinutes = existing.sumOf { it.minutes }
+            val existingByBranch = mutableMapOf<String, Int>()
+            val existingBlocksByBranch = mutableMapOf<String, Int>()
+            existing.forEach { t ->
+                val branch = branchOf(nodes[t.nodeId])
+                if (branch != null) {
+                    existingByBranch[branch] = (existingByBranch[branch] ?: 0) + t.minutes
+                    // 当天已经排过的块也算数：同一支一天的块数上限是包含已排块的。
+                    existingBlocksByBranch[branch] = (existingBlocksByBranch[branch] ?: 0) + 1
+                }
+            }
+            val budget = (target - existingMinutes).coerceAtLeast(0)
+            // 分配按**完整 target** 做：该支当天总共该占多少分钟（含已排的）。
+            // 已排的分钟后面按支扣一次就够——在分配时先扣一次、后面再扣一次，
+            // 同一段分钟被扣两遍，当天就少排一截。
+            val allocation = IntensiveSchedule.allocate(target, kind)
+            val englishDone = (existingByBranch["english-vocabulary"] ?: 0) + (existingByBranch["english-reading"] ?: 0)
+            if (budget < IntensiveSchedule.ENGLISH_MIN_MINUTES && englishDone <= 0) {
+                infeasible += "$ds 容量不足：当天可排容量 $target 分钟，扣掉已排任务只剩 $budget 分钟，不足英语 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟"
+            }
+            // 顺序：英语先行 → 主线各支齐全 → 余量分给下一小节、练习与错题巩固。
+            placeEnglish(allocation, existingByBranch)
+            placeMainLines(allocation, existingByBranch, existingBlocksByBranch)
+            allocation.missingTracks.forEach { missing -> recordMissing(missing, allocation) }
         }
-    }
-    fun inferCsTrack(n:SyllabusNode):String {
-        val text="${n.title} ${n.chapter} ${n.resource}"
-        return when {
-            listOf("计网","网络","物理层","链路层","传输层","应用层").any{it in text}->"net"
-            listOf("计组","组成原理","存储器","指令系统","中央处理器","总线").any{it in text}->"co"
-            listOf("操作系统","进程","线程","死锁","文件系统","虚拟内存").any{it in text}->"os"
-            listOf("数据结构","线性表","二叉树","排序","查找").any{it in text}->"ds"
-            else->"unclassified-cs"
+
+        /**
+         * 英语：先保底实质学习，词汇与阅读都在同一个预算里，小测与订正都算在块内。
+         *
+         * 预算够两块时，词汇与阅读各一块（都 ≥15 分钟，块长按比例）；
+         * 预算只够 30 多分钟时只排一块，词汇块的材料里本来就带相邻句精读，不拆成两个 15 分钟碎片。
+         */
+        private fun placeEnglish(allocation: IntensiveSchedule.Allocation, existingByBranch: Map<String, Int>) {
+            val share = (allocation.minutes["english"] ?: 0) -
+                (existingByBranch["english-vocabulary"] ?: 0) - (existingByBranch["english-reading"] ?: 0)
+            if (share < BlockPolicy.MIN_ANY) return
+            val vocabBudget = if (share >= 35) minOf(30, share / 2) else share
+            val vocabTrack = branches["english-vocabulary"]
+            val vocabUnit = vocabTrack?.peek()
+            if (vocabUnit != null) {
+                if (place(vocabUnit, "理解", vocabBudget, ANCHOR_ENGLISH, "english-vocabulary", "基础") > 0) vocabTrack.drop()
+            } else {
+                // 词汇基础结束：每天继续真实选词与回忆，不编词表、不虚构词号。
+                val node = s.nodes.firstOrNull { it.id == "english-129" }
+                    ?: s.nodes.firstOrNull { branchOf(it) == "english-vocabulary" }
+                if (node != null) {
+                    val section = s.progress(node.id).sectionIndex.coerceIn(0, maxOf(0, OwnedBooks.sectionCount(node.id) - 1))
+                    placeReview(node, section, vocabBudget, ANCHOR_ENGLISH, "english-vocabulary", null, null)
+                }
+            }
+            val readBudget = share - vocabBudget
+            if (readBudget >= BlockPolicy.MIN_ANY) {
+                val readTrack = branches["english-reading"]
+                val readUnit = readTrack?.peek()
+                if (readUnit != null) {
+                    if (place(readUnit, "理解", readBudget, ANCHOR_ENGLISH, "english-reading", "基础") > 0) readTrack.drop()
+                }
+            }
+        }
+
+        /**
+         * 当天各支的份额（当天还能新排多少分钟）。
+         *
+         * 分配按**完整 target** 做：[IntensiveSchedule.allocate] 给出的是"该支当天总共占多少"，
+         * 已排任务的分钟从该支扣掉（当天已经有安排的支不再重复排）；
+         * 扣多了（已排超过分配）的那部分平摊给其它支——否则同一段分钟被扣两次，当天少排一截。
+         *
+         * 再给单支份额封顶：[BlockPolicy.MAX_SHARE_BLOCKS] × [BlockPolicy.MAX_BLOCK_MINUTES] = 270 分钟。
+         * 分配结果里权重大的支可能独占大半份额，而它受块数与块长限制，多出来的分钟谁也用不掉，
+         * 当天就填不满；封顶后超出的部分按比例平摊给还装得下的支（总量不变）。
+         */
+        private fun branchBudgets(allocation: IntensiveSchedule.Allocation, existingByBranch: Map<String, Int>): Map<String, Int> {
+            val tracks = IntensiveSchedule.tracksOf(kind)
+            val out = tracks.associateWith { maxOf(0, (allocation.minutes[it] ?: 0) - (existingByBranch[it] ?: 0)) }
+                .toMutableMap()
+            val over = tracks.sumOf { maxOf(0, (existingByBranch[it] ?: 0) - (allocation.minutes[it] ?: 0)) }
+            if (over > 0) redistribute(out, over, tracks)
+            val cap = BlockPolicy.MAX_SHARE_BLOCKS * BlockPolicy.MAX_BLOCK_MINUTES
+            val excess = out.values.filter { it > cap }.sumOf { it - cap }
+            out.keys.filter { out.getValue(it) > cap }.forEach { out[it] = cap }
+            if (excess > 0) redistribute(out, excess, tracks, cap)
+            return out
+        }
+
+        /** 把 minutes 均分给还装得下的支（总量不变，各支份额仍按原分配比例相差不多）。 */
+        private fun redistribute(out: MutableMap<String, Int>, minutes: Int, tracks: List<String>, cap: Int = Int.MAX_VALUE) {
+            var left = minutes
+            var guard = 0
+            while (left > 0 && guard++ < 24) {
+                val receivers = tracks.filter { (out[it] ?: 0) < cap }
+                if (receivers.isEmpty()) return
+                val each = maxOf(1, left / receivers.size)
+                var moved = 0
+                receivers.forEach { branch ->
+                    val give = minOf(each, cap - (out[branch] ?: 0), left - moved)
+                    if (give > 0) {
+                        out[branch] = (out[branch] ?: 0) + give
+                        moved += give
+                    }
+                }
+                if (moved == 0) return
+                left -= moved
+            }
+        }
+
+        /**
+         * 当天的主线各支：**先齐全，再分配额外强度**。
+         *
+         * - 第一轮：每支先保一个 ≥15 分钟的整块。份额小的那支先挑时段（它最难放下），
+         *   份额大的后放、允许被压缩。这样满课日也不会漏掉一支。
+         * - 后续轮次：这一支还有没排的内容单元、且当天还剩的份额 ≥15 分钟（一个完整内容块的最小值）时，
+         *   允许再排一块（同一支当天最多 [BlockPolicy.MAX_BLOCKS_PER_TRACK] 块）。块长取"剩余份额 ÷ 还能排的块数"，
+         *   落在 45–90 分钟；真实空档只有 20 分钟时才退到 15–44 分钟并记块长约束。
+         */
+        private fun placeMainLines(
+            allocation: IntensiveSchedule.Allocation,
+            existingByBranch: Map<String, Int>,
+            existingBlocksByBranch: Map<String, Int>
+        ) {
+            val tracks = IntensiveSchedule.tracksOf(kind)
+            val shares = branchBudgets(allocation, existingByBranch).toMutableMap()
+            val shareCap = BlockPolicy.MAX_SHARE_BLOCKS * BlockPolicy.MAX_BLOCK_MINUTES
+            val used = mutableMapOf<String, Int>()
+            // 当天已经排过的块算进块数：同一支一天的块数上限是包含已排块的。
+            val blocks = existingBlocksByBranch.toMutableMap()
+            val contentDone = mutableSetOf<String>()
+
+            val first = tracks.filter { (shares[it] ?: 0) >= BlockPolicy.MIN_ANY }.sortedBy { shares[it] }
+            first.forEachIndexed { index, branch ->
+                // 后面还有几支没落点，就给它们各留一个 ≥15 分钟的空档：
+                // 满课日容量紧时，这一支不能把后面的支挤没。
+                val reserve = (first.size - index - 1) * (BlockPolicy.MIN_ANY + 2 * Planner.BREAK_MINUTES)
+                placeBranchBlock(branch, shares, used, blocks, contentDone, firstBlock = true, reserve = reserve)
+            }
+
+            // 内容已排完的支（当天只剩二轮巩固）剩下的份额没人用：
+            // 平摊给还有内容、当天还放得下的支，再走一轮——那截空档不该白留。
+            val doneBranches = tracks.filter { it in contentDone }
+            val spare = doneBranches.sumOf { maxOf(0, (shares[it] ?: 0) - (used[it] ?: 0)) }
+            if (spare > 0) {
+                val receivers = tracks.filter {
+                    it !in contentDone && (shares[it] ?: 0) - (used[it] ?: 0) >= BlockPolicy.MIN_ANY
+                }.sortedBy { (shares[it] ?: 0) - (used[it] ?: 0) }
+                if (receivers.isNotEmpty()) {
+                    var left = spare
+                    receivers.forEach { branch ->
+                        // 补多少：这一支还剩的份额与封顶还剩下的空间，取小的。
+                        val room = minOf(
+                            shareCap - (shares[branch] ?: 0),
+                            (shares[branch] ?: 0) - (used[branch] ?: 0)
+                        )
+                        val give = minOf(left, room)
+                        if (give > 0) {
+                            shares[branch] = (shares[branch] ?: 0) + give
+                            left -= give
+                        }
+                    }
+                    // 给出去的份额从"内容已排完"的支上扣掉，别让内部记录说它们还欠着。
+                    var owed = spare - left
+                    doneBranches.forEach { branch ->
+                        val take = minOf(owed, maxOf(0, (shares[branch] ?: 0) - (used[branch] ?: 0)))
+                        if (take > 0) {
+                            shares[branch] = (shares[branch] ?: 0) - take
+                            owed -= take
+                        }
+                    }
+                }
+            }
+
+            var round = 1
+            while (round < BlockPolicy.MAX_BLOCKS_PER_TRACK) {
+                val again = tracks.filter { branch ->
+                    (blocks[branch] ?: 0) < BlockPolicy.maxBlocksFor(branch) &&
+                        (shares[branch] ?: 0) - (used[branch] ?: 0) >= BlockPolicy.MIN_ANY &&
+                        branch !in contentDone
+                }.sortedBy { (shares[it] ?: 0) - (used[it] ?: 0) }
+                if (again.isEmpty()) break
+                again.forEach { branch -> placeBranchBlock(branch, shares, used, blocks, contentDone, firstBlock = false) }
+                round++
+            }
+
+            // 没用完的份额：写清楚是"内容已排完""块数上限""块长约束"还是"当天总容量不足"，不混成一句话。
+            tracks.forEach { branch ->
+                val left = (shares[branch] ?: 0) - (used[branch] ?: 0)
+                if (left <= 0) return@forEach
+                val free = slots.sumOf { it.duration }
+                val count = blocks[branch] ?: 0
+                if (left < BlockPolicy.MIN_ANY) {
+                    // 碎份额：不足一个整块，当天排不出去——如实记，不悄悄丢掉。
+                    unplaced += "$ds 待安排：${branchLabel(branch)} 的收尾（块长约束：这一支只剩 $left 分钟，不足一个 ≥${BlockPolicy.MIN_ANY} 分钟的整块，已排 $count 块，当天剩余空档 $free 分钟）"
+                    infeasible += "$ds 块长约束：${branchLabel(branch)} 只剩 $left 分钟，不足一个 ≥${BlockPolicy.MIN_ANY} 分钟的整块（已排 $count 块，当天剩余空档 $free 分钟）"
+                    return@forEach
+                }
+                val reason = when {
+                    branch in contentDone -> "内容已排完"
+                    count >= BlockPolicy.maxBlocksFor(branch) -> "块数上限"
+                    free < BlockPolicy.MIN_MAIN -> "当天总容量不足（$free 分钟）"
+                    else -> "块长约束"
+                }
+                unplaced += "$ds 待安排：${branchLabel(branch)} 的后续内容（$reason：该支还剩 $left 分钟，已排 $count 块，当天剩余空档 $free 分钟）"
+                infeasible += "$ds $reason：${branchLabel(branch)} 还剩 $left 分钟没有排进当天（已排 $count 块，当天剩余空档 $free 分钟）"
+            }
+        }
+
+        /**
+         * 给一条分支排一个内容块。返回真正排进去的分钟。
+         *
+         * @param firstBlock 第一轮：到期复习优先（复习不跨线插队），否则推进本支的新内容。
+         * @param reserve 排完这一块之后，当天至少要剩下的空档（给还没落点的支留位置）。
+         */
+        private fun placeBranchBlock(
+            branch: String,
+            shares: Map<String, Int>,
+            used: MutableMap<String, Int>,
+            blocks: MutableMap<String, Int>,
+            contentDone: MutableSet<String>,
+            firstBlock: Boolean,
+            reserve: Int = 0
+        ): Int {
+            val left = (shares[branch] ?: 0) - (used[branch] ?: 0)
+            if (left < BlockPolicy.MIN_ANY) return 0
+            val placedBlocks = blocks[branch] ?: 0
+            val maxBlocks = BlockPolicy.maxBlocksFor(branch)
+            val review = if (firstBlock) dueReview(branch) else null
+            val track = branches[branch]
+            val unit = track?.peek()
+            if (unit == null && review == null) contentDone += branch
+            // 还能排几块、这一块多长：优先 45–90 分钟的连续长块。
+            // 块数取"刚好把这一支的份额装完"的最少块数：块越多，块间间隔与碎片越多，
+            // 末尾那一块就越排不进去（同样的分钟数，装进更少更整的块里才排得完）。
+            val canMore = maxBlocks - placedBlocks
+            val count = maxOf(1, minOf(canMore, ceil(left / BlockPolicy.MAX_BLOCK_MINUTES.toDouble()).toInt()))
+            val desired = if (unit == null && review == null) {
+                // 基础排完的支只排一个二轮块：二轮的内容身份唯一，一天不再重复。
+                minOf(left, BlockPolicy.MAX_BLOCK_MINUTES)
+            } else {
+                ceil(left / count.toDouble()).toInt()
+                    .coerceIn(BlockPolicy.MIN_MAIN, BlockPolicy.MAX_BLOCK_MINUTES)
+                    .coerceAtMost(left)
+            }
+            val placed = when {
+                review != null -> placeReview(review.first, review.second, minOf(desired, 30), anchorOf(branch), branch, null, null, reserve)
+                unit != null -> {
+                    val kind = kindFor(unit.node)
+                    // 主线内容块的长度由这一支的份额决定（45–90 分钟），
+                    // 不再按旧的 subjectId 目标长度截断（那会让 408 各支的份额排不满）。
+                    val want = minOf(desired, BlockPolicy.MAX_BLOCK_MINUTES)
+                    val minutes = place(unit, kind, want, anchorOf(branch), branch, "基础", reserve, left)
+                    if (minutes > 0) track!!.drop()
+                    minutes
+                }
+                else -> placeRoundTwo(branch, desired, anchorOf(branch), reserve)
+            }
+            if (placed <= 0) {
+                val free = slots.sumOf { it.duration }
+                val reason = if (free < BlockPolicy.MIN_ANY) "当天总容量不足（$free 分钟）" else "块长约束"
+                unplaced += "$ds 待安排：${branchLabel(branch)} 的一个内容块（$reason：当天没有能放下 ≥${BlockPolicy.MIN_ANY} 分钟整块的空档，当天剩余空档 $free 分钟）"
+                infeasible += "$ds $reason：${branchLabel(branch)} 的一块没有排进当天（当天剩余空档 $free 分钟）"
+                return 0
+            }
+            used[branch] = (used[branch] ?: 0) + placed
+            blocks[branch] = placedBlocks + 1
+            if (placed < desired) {
+                infeasible += "$ds 块长约束：${branchLabel(branch)} 的一块按真实空档缩短到 $placed 分钟（原计划 $desired 分钟）"
+            }
+            return placed
+        }
+
+        /** 分配里没拿到足够分钟的分支：内部记精确原因，不进前台说明。 */
+        private fun recordMissing(missing: String, allocation: IntensiveSchedule.Allocation) {
+            val given = allocation.minutes[missing] ?: 0
+            if (missing == "english") {
+                infeasible += "$ds 容量不足：英语没有分到足够分钟，当天的英语学习没有排满 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟"
+                unplaced += "$ds 待安排：英语词汇与阅读（容量不足：当天英语配额只有 $given 分钟）"
+                return
+            }
+            infeasible += "$ds 容量不足：${branchLabel(missing)} 当天只分到 $given 分钟，不足一个完整内容块（至少 ${IntensiveSchedule.MIN_BLOCK} 分钟）"
+            unplaced += "$ds 待安排：${branchLabel(missing)} 的下一个内容（容量不足：当天该分支只有 $given 分钟）"
+        }
+
+        /** 到期复习（含错题）：按学习线找，不跨线插队。 */
+        private fun dueReview(branch: String): Pair<SyllabusNode, Int>? {
+            val due = (s.reviews.filter { it.dueDate <= ds }.map { it.nodeId } +
+                s.wrong.filter { !it.resolved && it.dueDate <= ds }.map { it.nodeId }).toSet()
+            if (due.isEmpty()) return null
+            val node = nodesOf(s, branch).firstOrNull { it.id in due } ?: return null
+            val total = OwnedBooks.sectionCount(node.id)
+            val section = s.progress(node.id).sectionIndex.coerceIn(0, maxOf(0, total - 1))
+            return node to section
+        }
+
+        /** 二轮巩固的对象：优先有真实依据（错题 > 已完成 > 掌握 > 复习安排）的知识点。 */
+        private fun roundTwoTarget(branch: String): Pair<SyllabusNode, Int>? {
+            val list = nodesOf(s, branch)
+            if (list.isEmpty()) return null
+            val ranked = list.mapNotNull { node ->
+                val wrong = s.wrong.count { it.nodeId == node.id && !it.resolved }
+                val done = s.tasks.any { it.nodeId == node.id && it.finished() }
+                val mastered = s.mastery.any { it.nodeId == node.id && it.state in 2..4 }
+                val review = s.reviews.any { it.nodeId == node.id }
+                val rank = when {
+                    wrong > 0 -> 0
+                    done -> 1
+                    mastered -> 2
+                    review -> 3
+                    else -> return@mapNotNull null
+                }
+                Triple(rank, -wrong, node)
+            }
+            val node = ranked.minWithOrNull(compareBy({ it.first }, { it.second }, { it.third.order }))?.third ?: list.first()
+            val total = OwnedBooks.sectionCount(node.id)
+            val section = s.progress(node.id).sectionIndex.coerceIn(0, maxOf(0, total - 1))
+            return node to section
+        }
+
+        /**
+         * 同一个知识点当天的任务类型。
+         *
+         * 数据库对 (日期, 知识点, 类型) 建了唯一索引，同一节点同一天不能有两个同类型任务，
+         * 所以这里按"理解 → 例题 → 练习"轮换：读懂 → 做题 → 巩固练习，
+         * 三种类型互不重复，第三个块也不会因为类型撞车被直接丢掉。
+         */
+        private fun kindFor(node: SyllabusNode): String {
+            val used = usedKinds[node.id] ?: emptySet<String>()
+            return listOf("理解", "例题", "练习").firstOrNull { it !in used } ?: "练习"
+        }
+
+        private fun anchorOf(branch: String): Int = when (branch) {
+            "english-vocabulary", "english-reading" -> ANCHOR_ENGLISH
+            "math", "linear", "probability" -> ANCHOR_MATH
+            else -> ANCHOR_CS
+        }
+
+        /**
+         * 放一个内容块。返回真正排进去的分钟，0 表示放不下。
+         *
+         * @param shareLeft 排这一块之前，这一支还剩多少份额。用来避免留下排不出去的碎份额。
+         */
+        private fun place(
+            unit: Unit,
+            kind: String,
+            want: Int,
+            anchor: Int,
+            branch: String,
+            round: String,
+            reserve: Int = 0,
+            shareLeft: Int = 0
+        ): Int {
+            if (want < BlockPolicy.MIN_ANY) return 0
+            val node = unit.node
+            val section = unit.section
+            val chosen = chooseSlot(want, anchor, reserve) ?: return 0
+            val start = chosen.first
+            var minutes = chosen.second
+            if (minutes < BlockPolicy.MIN_ANY) return 0
+            // 按真实空档缩短后，如果这一支会剩下一截 <15 分钟的碎份额，
+            // 那一截当天永远排不出去（份额不够一个整块，空档也用不上）。
+            // 把这一块再缩一点，让剩下的份额刚好够再排一个 ≥15 分钟的整块。
+            if (shareLeft > 0 && minutes < want) {
+                val keep = shareLeft - BlockPolicy.MIN_ANY
+                val remainder = shareLeft - minutes
+                if (remainder in 1 until BlockPolicy.MIN_ANY && keep >= BlockPolicy.MIN_ANY && keep < minutes) {
+                    minutes = keep
+                }
+            }
+            val id = "r${Planner.RULE_VERSION}:$ds:${node.id}:$kind"
+            if (id in ids) return 0
+            val material = StudyMaterials.assignment(node, minutes, section + 1, plannedProgress(node, section))
+            val sectionLabel = OwnedBooks.sections(node.id)?.getOrNull(section) ?: node.title
+            val unitId = if (round == "二轮") "${node.id}#$section#keep" else "${node.id}#$section"
+            val text = materialText(material, node, round, branch, unitId, sectionLabel, depsOf(node), null, null)
+            val title = if (round == "二轮") "二轮 · ${material.title}" else material.title
+            val task = LearningTask(id, node.id, ds, title, minutes, kind, difficulty = if (round == "二轮") 2 else 1, customSource = text)
+            val assignment = TaskAssignment(id, id, ds, start, start + minutes)
+            tasks += task
+            assignments += assignment
+            ids += id
+            usedKinds.getOrPut(node.id) { mutableSetOf() } += kind
+            // 休息单独占时：块前后各留 BREAK_MINUTES，不能漏算小测后再把一天排超。
+            slots = Planner.subtract(slots, MinuteSlot(start - Planner.BREAK_MINUTES, start + minutes + Planner.BREAK_MINUTES))
+            return minutes
+        }
+
+        /** 复习或巩固：内容身份仍指向那一节，不冒充新学。 */
+        private fun placeReview(
+            node: SyllabusNode,
+            section: Int,
+            want: Int,
+            anchor: Int,
+            branch: String,
+            read: String?,
+            practice: String?,
+            reserve: Int = 0
+        ): Int {
+            if (want < BlockPolicy.MIN_ANY) return 0
+            val chosen = chooseSlot(want, anchor, reserve) ?: return 0
+            val start = chosen.first
+            val minutes = chosen.second
+            if (minutes < BlockPolicy.MIN_ANY) return 0
+            val id = "r${Planner.RULE_VERSION}:$ds:${node.id}:复习"
+            if (id in ids) return 0
+            val material = StudyMaterials.assignment(node, minutes, section + 1, plannedProgress(node, section))
+            val sectionLabel = OwnedBooks.sections(node.id)?.getOrNull(section) ?: node.title
+            val defaultRead = "回看「$sectionLabel」已经学过的内容：先自己复述要点，再对照讲解确认条件。"
+            val defaultPractice = "重做这一节最容易错的一道题，核对答案并记下一个卡点；没有记录错题就只复述要点，不编题号。"
+            val text = materialText(
+                material, node, "基础", branch, "${node.id}#$section", sectionLabel, depsOf(node),
+                read ?: defaultRead, practice ?: defaultPractice
+            )
+            val task = LearningTask(id, node.id, ds, material.title, minutes, "复习", difficulty = 2, customSource = text)
+            val assignment = TaskAssignment(id, id, ds, start, start + minutes)
+            tasks += task
+            assignments += assignment
+            ids += id
+            usedKinds.getOrPut(node.id) { mutableSetOf() } += "复习"
+            slots = Planner.subtract(slots, MinuteSlot(start - Planner.BREAK_MINUTES, start + minutes + Planner.BREAK_MINUTES))
+            return minutes
+        }
+
+        /** 二轮巩固：kind 是"二轮"，范围身份是 <节点>#<小节>#keep。 */
+        private fun placeRoundTwo(branch: String, want: Int, anchor: Int, reserve: Int = 0): Int {
+            if (want < BlockPolicy.MIN_ANY) return 0
+            val target = roundTwoTarget(branch) ?: return 0
+            val node = target.first
+            val section = target.second
+            val chosen = chooseSlot(want, anchor, reserve) ?: return 0
+            val start = chosen.first
+            val minutes = chosen.second
+            if (minutes < BlockPolicy.MIN_ANY) return 0
+            val id = "r${Planner.RULE_VERSION}:$ds:${node.id}:二轮"
+            if (id in ids) return 0
+            val material = StudyMaterials.assignment(node, minutes, section + 1, plannedProgress(node, section))
+            val sectionLabel = OwnedBooks.sections(node.id)?.getOrNull(section) ?: node.title
+            val read = "回看「$sectionLabel」这一节的适用条件与易混点，确认公式和条件都记得。"
+            val practice = "只重做这一节的一道代表例题并复述要点；没有真实错题就不编题号，也不升级三轮。"
+            val text = materialText(
+                material, node, "二轮", branch, "${node.id}#$section#keep", sectionLabel, depsOf(node), read, practice
+            )
+            val task = LearningTask(id, node.id, ds, "二轮 · ${material.title}", minutes, "二轮", difficulty = 2, customSource = text)
+            val assignment = TaskAssignment(id, id, ds, start, start + minutes)
+            tasks += task
+            assignments += assignment
+            ids += id
+            usedKinds.getOrPut(node.id) { mutableSetOf() } += "二轮"
+            slots = Planner.subtract(slots, MinuteSlot(start - Planner.BREAK_MINUTES, start + minutes + Planner.BREAK_MINUTES))
+            return minutes
+        }
+
+        /**
+         * 选时段：先找能放下整块的空档，尽量靠近这条线习惯的时段；
+         * 放不下整块时退到最大的空档，块长按真实空档缩短，不虚增。
+         *
+         * 落点贴着空档的一端排（离习惯时段更近的那一端），不压在习惯时段的锚点上：
+         * 压在锚点上会把空档切成前后两段，头尾各留一截装不下整块的碎片，
+         * 当天最后一块长块就排不进去。贴边排则剩下的空档仍是一整段。
+         */
+        private fun chooseSlot(target: Int, anchor: Int, reserve: Int = 0): Pair<Int, Int>? {
+            if (slots.isEmpty()) return null
+            val fitting = slots.filter { it.duration >= target }
+            if (fitting.isNotEmpty()) {
+                val slot = pickSlot(fitting, target, anchor, reserve) ?: return null
+                return edgeStart(slot, target, anchor) to target
+            }
+            val slot = slots.maxByOrNull { it.duration } ?: return null
+            val minutes = minOf(target, slot.duration)
+            if (minutes < BlockPolicy.MIN_ANY) return null
+            return edgeStart(slot, minutes, anchor) to minutes
+        }
+
+        /**
+         * 在放得下整块的空档里挑一个：
+         * 先保证"排完这一块还留得住后面各支的落点"，再挑靠近习惯时段的。
+         * 留不住的时候照样挑最合适的——放不下要如实记原因，不能偷偷不排。
+         */
+        private fun pickSlot(candidates: List<MinuteSlot>, target: Int, anchor: Int, reserve: Int): MinuteSlot? {
+            if (reserve <= 0) return candidates.minByOrNull { abs(it.start - anchor) }
+            val free = slots.sumOf { it.duration }
+            val keep = candidates.filter { free - it.duration - (target + 2 * Planner.BREAK_MINUTES) >= reserve }
+            val pool = if (keep.isNotEmpty()) keep else candidates
+            return pool.minByOrNull { abs(it.start - anchor) }
+        }
+
+        /** 贴空档的一端排块：取离习惯时段更近的那一端，剩下的空档保持连续。 */
+        private fun edgeStart(slot: MinuteSlot, minutes: Int, anchor: Int): Int {
+            val atStart = slot.start
+            val atEnd = slot.end - minutes
+            return if (abs(atStart - anchor) <= abs(atEnd - anchor)) atStart else atEnd
+        }
+
+        /** 计划里的小节位置要跟着当天排的这一节走，书签与题号不能串到别的小节。 */
+        private fun plannedProgress(node: SyllabusNode, section: Int): BookProgress {
+            val p = s.progress(node.id)
+            val same = p.locatorSection == section
+            return p.copy(
+                sectionIndex = section,
+                sectionFinished = false,
+                locator = if (same) p.locator else "",
+                nextExercise = if (same) p.nextExercise else ""
+            )
+        }
+
+        /** 前置只写实际依据。未完成的前置标成预测依赖，不把"排过了"写成"学过了"。 */
+        private fun depsOf(node: SyllabusNode): String {
+            val prereq = node.prerequisites.split(',').map { it.trim() }.filter { it.isNotBlank() }
+            if (prereq.isEmpty()) return "无"
+            return prereq.joinToString(",") { pid ->
+                val learned = s.mastery.any { it.nodeId == pid && it.state in 2..4 } ||
+                    s.tasks.any { it.nodeId == pid && it.finished() }
+                if (learned) pid else "$pid（预测依赖：尚未完成）"
+            }
+        }
+
+        /** 材料：写明哪一本、哪一册、哪章哪节、做到哪里；小测与订正都算在块内。 */
+        private fun materialText(
+            material: MaterialAssignment,
+            node: SyllabusNode,
+            round: String,
+            branch: String,
+            unitId: String,
+            sectionLabel: String,
+            deps: String,
+            read: String?,
+            practice: String?
+        ): String = buildString {
+            appendLine("书籍：${material.book}")
+            appendLine("小步序号：${material.step}")
+            appendLine("章节：${material.chapter} → ${material.section}")
+            appendLine("今天只读：${read ?: material.read}")
+            appendLine("今天只做：${practice ?: material.practice}")
+            appendLine("收尾：完成对应5题小测；时间到了可以停，不追加整章任务。")
+            appendLine("轮次：$round")
+            appendLine("单元：$unitId")
+            appendLine("学习线：$branch")
+            appendLine("小节：$sectionLabel")
+            appendLine("范围：$sectionLabel")
+            appendLine("依赖：$deps")
+            appendLine("目标：${node.objective}")
         }
     }
 }
