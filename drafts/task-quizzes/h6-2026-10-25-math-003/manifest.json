@@ -4,8 +4,8 @@
   "taskId": "h6:math-003#0",
   "assessmentId": "assess-h6-2026-10-25-math-003-v1",
   "nodeId": "math-003",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿，依据任务当日 customSource「今天只读/只做」范围编写。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二全量审改至考研中等及以上）：五道题的题面、选项、答案与解析全部保留，阶段一判为学术通过；本轮只把 q4 的 difficulty 由 1 修正为 2（简单档已废止，阶段一已核对其逐项判真伪的推理量在中等区间），并按本轮复核结果更新 estimatedMinutes 与 independentReview。customSource 与 scope.fingerprint（14481b2aaff4）未动，题号与答案未动。",
   "scope": {
     "fingerprint": "14481b2aaff4",
     "scopeVersion": "v1",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-10-25-math-003-q5",
@@ -89,7 +89,7 @@
       "estimatedMinutes": 0.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 5.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（数学预备知识 → 函数与图像 → 「定义域」讲解段）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",

@@ -4,8 +4,8 @@
   "taskId": "h6:politics-148#0",
   "assessmentId": "assess-h6-2027-07-05-politics-148-s0-v1",
   "nodeId": "politics-148",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「近代中国社会与主要矛盾」1 段，题稿只测近代史开端、社会性质、两对主要矛盾及主次、两大历史任务关系，不测各救国方案与革命道路等后续目标。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二全量审改至考研中等及以上）：q1、q2、q3 实质重写——q1 由「近代史开端的时间点识别」升级为「作出该分期的判准是什么」，q2 由「社会性质的名词识别」升级为「用两个『半』的具体表现筛选史实」，q3 由「两对矛盾中哪一对最主要的成员识别」升级为「教材据以排主次的判准是什么」；q4、q5 题面与答案保留，阶段一判为学术通过。逐题 difficulty 由 1 修正为 2（简单档已废止），题号与答案未动，customSource 与 scope.fingerprint（bd9c435d3e26）未动。",
   "scope": {
     "fingerprint": "bd9c435d3e26",
     "scopeVersion": "v1",
@@ -36,35 +36,35 @@
     {
       "id": "h6-2027-07-05-politics-148-s0-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-05-politics-148-s0-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-05-politics-148-s0-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-05-politics-148-s0-q4",
@@ -74,7 +74,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
@@ -85,11 +85,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 6.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（中国近现代史纲要「近代中国社会与主要矛盾」1 段）与节点目标自编；未引用教材原文整段，不编造领导人讲话原文，不冒充真题",

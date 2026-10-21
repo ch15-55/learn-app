@@ -4,8 +4,8 @@
   "taskId": "h6:os#keep#2027-W24",
   "assessmentId": "assess-h6-2027-06-15-os-keep-w24-v1",
   "nodeId": "cs-108",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。cs-108 节点第 9 份稿，角度档位循环回「数值/过程追踪」（第 2 次取该档），素材全新：5ms/1ms+25ms/4ms 占比、缺页+时钟中断进核计数、50 次系统调用+25 次中断切换计数、时钟中断四步顺序、态切换开销；与 W19 追踪稿数值不同。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二全量审改至考研中等及以上）：五题的题面、选项、答案与解析全部保留，阶段一判为学术通过（q1—q5 的内容均已达到中等：过程追踪、计数与辨析各自需要一步以上推理）；本轮只把 manifest 逐题 difficulty 由 1 修正为 2（简单档已废止），并按阶段二口径把 estimatedMinutes 调整到与真实推理量相符。customSource 与 scope.fingerprint（51df4572608c）未动，题号与答案未动。",
   "scope": {
     "fingerprint": "51df4572608c",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-15-os-keep-w24-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-06-15-os-keep-w24-q3",
@@ -63,8 +63,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-15-os-keep-w24-q4",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-06-15-os-keep-w24-q5",
@@ -85,11 +85,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 6.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（二轮巩固·回看已学范围：内核态用户态、中断异常、系统调用）与节点目标自编；未引用纸书原文，不冒充王道原题或真题",

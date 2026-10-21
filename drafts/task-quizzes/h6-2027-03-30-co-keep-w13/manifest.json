@@ -4,8 +4,8 @@
   "taskId": "h6:co#keep#2027-W13",
   "assessmentId": "assess-h6-2027-03-30-co-keep-w13-v1",
   "nodeId": "cs-097",
-  "revision": 1,
-  "revisionNote": "首版：二轮巩固周更稿；当日范围为回看本学习线已学范围，本稿只取层次结构、存储程序、软硬等价、编译/解释、透明性五个概念小点，各测一题，零融合。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二全量审改至考研中等及以上）：q1、q2 实质重写——q1 由「层间衔接方式的名词复述」升级为「翻译衔接＋软硬等价＋效率三条知识织进一个情境的判断」，并删掉了与 q3 重复的「只能由软件实现」干扰项；q2 由「存储程序含义的名词复述」升级为「改为 Harvard 结构后失去哪一项能力」的后果推断；q3、q4、q5 题面与答案保留，只按阶段二口径把 difficulty 由 1 修正为 2。customSource 与 scope.fingerprint（c59ba9cc1f58）未动，题号与答案未动。",
   "scope": {
     "fingerprint": "c59ba9cc1f58",
     "scopeVersion": "v1",
@@ -52,28 +52,28 @@
     {
       "id": "h6-2027-03-30-co-keep-w13-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-30-co-keep-w13-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-30-co-keep-w13-q3",
@@ -85,8 +85,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-03-30-co-keep-w13-q4",
@@ -98,8 +98,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-03-30-co-keep-w13-q5",
@@ -111,11 +111,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 7.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的「回看本学习线已学范围、复看薄弱点」范围与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",

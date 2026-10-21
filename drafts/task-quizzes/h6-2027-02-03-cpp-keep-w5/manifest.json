@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W5",
   "assessmentId": "assess-h6-2027-02-03-cpp-keep-w5-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 7 份，回到角度档位第 2 档「适用条件与前提」但素材全新：考使用 cin/cout 的前提、输入格式条件、两类错误的出现时机条件，不与既有稿的角度与素材重复。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二全量审改至考研中等及以上）：五题全部实质重写，考点由「编译运行与输入输出」的入门流程迁到同一 C++ 学习线已学内容——q1、q3 留在 cpp-067 但改为读编译器实测报错并判断错误类别，q2 由「背输入格式条件」改为按 >> 的提取规则追踪变量取值，q4 由本节点迁到 cpp-071「函数与参数」与 cpp-075「引用与参数传递」的值/引用/指针传参辨析，q5 由本节点迁到 cpp-070「循环与循环不变量」与 cpp-072「数组与越界」的循环边界与下标越界判断。迁过去的内容确为已学：cpp-070 计划于 2026-11-05、cpp-071 于 2026-11-06、cpp-072 于 2026-11-12、cpp-075 于 2026-11-20 完成首轮，均早于本任务 2027-02-03 的日期，且当日 customSource 明确为「本周回看这一学习线已经学过的范围」、范围为整个 C++ 学习线。迁的是考点不是任务范围：customSource、scope.fingerprint（4d760b8fae33）、taskId、nodeId、assessmentId 与题目 id 一律未动。",
   "scope": {
     "fingerprint": "4d760b8fae33",
     "scopeVersion": "v1",
@@ -27,36 +27,26 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    {
-      "id": "G1",
-      "text": "知道使用 std::cin/std::cout 的前提是包含 <iostream> 头文件"
-    },
-    {
-      "id": "G2",
-      "text": "知道 std::cin>>a>>b 正确读入的输入格式条件（空白分隔）"
-    },
-    {
-      "id": "G3",
-      "text": "能判断编译错误与运行错误各自在什么时机暴露"
-    },
-    {
-      "id": "G4",
-      "text": "能列出编译成功并正确运行所需的必要条件"
-    }
+    { "id": "G1", "text": "知道使用 std::cin/std::cout 的前提是包含 <iostream> 头文件，并能据此定位编译期报错" },
+    { "id": "G2", "text": "知道 std::cin>>a>>b 的提取规则（跳过前导空白、遇非数字即失败），能追踪输入后的变量取值" },
+    { "id": "G3", "text": "能判断编译错误与运行错误各自在什么时机暴露，并区分「编译期被拦下」与「编译通过但运行期出错」" },
+    { "id": "G4", "text": "能列出编译成功并正确运行所需的必要条件" },
+    { "id": "G5", "text": "能区分值传递与引用、指针传递对实参的影响（同一 C++ 学习线 cpp-071、cpp-075 已学内容）" },
+    { "id": "G6", "text": "能判断循环边界与数组下标越界等运行期问题的触发条件（同一 C++ 学习线 cpp-070、cpp-072 已学内容）" }
   ],
   "questions": [
     {
       "id": "h6-2027-02-03-cpp-keep-w5-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-03-cpp-keep-w5-q2",
@@ -68,50 +58,51 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-03-cpp-keep-w5-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-03-cpp-keep-w5-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": [
-        "G3"
+        "G5"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-03-cpp-keep-w5-q5",
       "type": "多选",
       "mode": "推断",
       "currentGoals": [
-        "G4"
+        "G4",
+        "G6"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",

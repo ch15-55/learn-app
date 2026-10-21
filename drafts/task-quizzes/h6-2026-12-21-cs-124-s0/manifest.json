@@ -4,8 +4,8 @@
   "taskId": "h6:cs-124#0",
   "assessmentId": "assess-h6-2026-12-21-cs-124-s0-v1",
   "nodeId": "cs-124",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「ARP」的本小节讲解与例题（范围 4.2.5 ARP），题稿按第1档「定义与要素」只测 ARP 的功能定义、广播请求/单播响应、ARP 缓存机制与跨网段解析对象，不测 DHCP/ICMP/NAT（后续小步内容）。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二全量审改至考研中等及以上）：q1 与 q5 实质重写——q1 由「ARP 功能的名词复述」升级为「从发帧机制反推需要的解析方向」，并按阶段一要求删掉了与 q5 重复的「端口号」误解；q5 由「把 q1—q4 结论重排一遍」升级为「给定一次完整 ARP 交互后双方缓存各新增什么条目」，卷内换皮重复与泄题问题消除；q2、q3、q4 题面与答案保留。逐题 difficulty 由 1 修正为 2（简单档已废止），题号与答案未动，customSource 与 scope.fingerprint（9586ff852d4d）未动。",
   "scope": {
     "fingerprint": "9586ff852d4d",
     "scopeVersion": "v1",
@@ -36,13 +36,13 @@
     {
       "id": "h6-2026-12-21-cs-124-s0-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-21-cs-124-s0-q2",
@@ -52,7 +52,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
@@ -63,7 +63,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
@@ -80,16 +80,16 @@
     {
       "id": "h6-2026-12-21-cs-124-s0-q5",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1", "G2", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 5.5,
+  "totalEstimatedMinutes": 6.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第4章 网络层 → 4.2.5 ARP 的本小节讲解与例题）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",

@@ -4,8 +4,8 @@
   "taskId": "h6:english-130#r2",
   "assessmentId": "assess-h6-2026-12-24-english-130-r2-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为「句子主干与基本成分」的二轮任务（依赖 english-130#0），按角度档位分工取「适用条件与前提」档：只测谓语识别的限定动词前提、并列谓语条件与宾补句型条件，例句为全新素材，与首份稿（h6-2026-10-29-english-130）的四句不重合。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二全量审改至考研中等及以上）：q5 实质重写——由「把 q1、q2、q4 的答案逐字复述成多选」升级为「对四句新素材各自做一次主干识别」，新句不再与 q1—q4 的例句重合，卷内换皮重复与答案回收问题消除；q1—q4 题面与答案保留（阶段一判为学术通过），只按阶段二口径把 difficulty 统一到 2。customSource 与 scope.fingerprint（1834a0615872）未动，题号与答案未动。",
   "scope": {
     "fingerprint": "1834a0615872",
     "scopeVersion": "v1",
@@ -80,16 +80,16 @@
     {
       "id": "h6-2026-12-24-english-130-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3", "G4"],
+      "mode": "推断",
+      "currentGoals": ["G1", "G3", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 0.6
+      "estimatedMinutes": 1.2
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 3.6,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（二轮：回看「句子主干与基本成分」的适用条件和易混点）与节点目标自编；4 条精读例句为自编，非用户当日真题文章",

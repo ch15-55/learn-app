@@ -4,8 +4,8 @@
   "taskId": "h6:math-060#r2",
   "assessmentId": "assess-h6-2027-03-21-math-060-r2-v1",
   "nodeId": "math-060",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿。本小步回看「常用分布与函数分布」的适用条件与易混点，题稿测指数分布无记忆性、正态标准化、均匀区间概率、单调变换下的密度、五种分布参数对照；二项分布律与最可能值已由同节点 math-060#0 覆盖，本稿换素材不重复其数值。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二全量审改至考研中等及以上）：q3 与 q5 实质重写——q3 由「均匀分布一步长度比」升级为「条件概率需先取交集再相除」，q5 由「五种分布参数表复述」升级为「逐条需要调用参数位置与公式的应用型多选」；q1、q2、q4 题目与答案保留，只按阶段二口径把 difficulty 统一到 2。customSource 与 scope.fingerprint（67d1b0e362d0）未动，题号与答案未动。",
   "scope": {
     "fingerprint": "2ed18bb9b23b",
     "scopeVersion": "v1",
@@ -85,7 +85,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.5
     },
     {
@@ -104,18 +104,18 @@
     {
       "id": "h6-2027-03-21-math-060-r2-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮范围（常用分布与函数分布，回看适用条件与易混点）与节点目标自编；数值与设定均为自拟，未引用任何纸书原文，不冒充张宇原题或真题",
