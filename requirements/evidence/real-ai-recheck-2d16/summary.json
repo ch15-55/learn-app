@@ -1,0 +1,144 @@
+{
+  "date": "2026-10-21",
+  "round": "real-ai-recheck-2.0.16",
+  "scope": "RAI01 and RAI02 only: the two original natural instructions, re-run against the real DeepSeek service on the released 2.0.16 package. No substitute model, no injected tool replies, no re-run of image recognition or the 40-tool sweep.",
+  "identity": {
+    "apk": {
+      "version": "2.0.16",
+      "versionCode": 59,
+      "sha256": "4dfa899af90d0468cd1954e69854333125850986d8a8636b364267b8aff58a4e",
+      "bytes": 19083394,
+      "sourceCommit": "a39607ed1e814bec9d29107587d1b8ac8db429e6",
+      "installedBaseApkSha256Before": "4dfa899af90d0468cd1954e69854333125850986d8a8636b364267b8aff58a4e",
+      "installedBaseApkSha256After": "4dfa899af90d0468cd1954e69854333125850986d8a8636b364267b8aff58a4e",
+      "appSourceUnchangedSinceRelease": true
+    },
+    "device": {
+      "avd": "yanxu-int-restore",
+      "serial": "emulator-5690",
+      "api": 33,
+      "note": "Own AVD for this round; the other host emulator (yanxu-205-review) was never touched."
+    },
+    "testVariant": "release androidTest, same signing certificate; only the test APK was compiled - the app was not rebuilt and dist/ was not touched."
+  },
+  "realService": {
+    "provider": "DeepSeek",
+    "model": "deepseek-flash",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "generationRequests": 6,
+    "requestBudget": 10,
+    "budgetReached": false,
+    "allHttp200": true,
+    "perRequest": [
+      { "n": 1, "status": 200, "promptTokens": 2555, "completionTokens": 96, "totalTokens": 2651, "elapsedMs": 1289 },
+      { "n": 2, "status": 200, "promptTokens": 2725, "completionTokens": 221, "totalTokens": 2946, "elapsedMs": 1754 },
+      { "n": 3, "status": 200, "promptTokens": 2742, "completionTokens": 247, "totalTokens": 2989, "elapsedMs": 1673 },
+      { "n": 4, "status": 200, "promptTokens": 2950, "completionTokens": 239, "totalTokens": 3189, "elapsedMs": 1908 },
+      { "n": 5, "status": 200, "promptTokens": 2924, "completionTokens": 192, "totalTokens": 3116, "elapsedMs": 2410 },
+      { "n": 6, "status": 200, "promptTokens": 3102, "completionTokens": 212, "totalTokens": 3314, "elapsedMs": 1439 }
+    ],
+    "totals": {
+      "promptTokens": 16998,
+      "completionTokens": 1207,
+      "totalTokens": 18205,
+      "note": "Sum over all six requests, including every tool feed-back round - not just the last message of a session."
+    },
+    "parameterCorrectionRounds": 0,
+    "actualCostCny": null,
+    "billingNote": "Billing was not read; actual cost is unknown. Do not report zero cost or 'free'."
+  },
+  "runs": [
+    {
+      "id": "T01",
+      "sentence": "把刚才解释为第二条合成解释的那张概念卡标题改成「真实验收缓存概念卡（已修订）」，第一条不要动。",
+      "precedingRealQuery": {
+        "sentence": "请查询标题为「真实验收缓存概念卡」的概念卡，列出每条真实ID与解释，先不要修改。",
+        "actionId": "a25a9a7e-1457-40df-bbea-4d5d91833da8",
+        "tool": "notes.query",
+        "status": "done",
+        "entityIds": ["real-ai-neg-20261021-c2", "real-ai-neg-20261021-c1"],
+        "explanationById": {
+          "real-ai-neg-20261021-c2": "第二条合成解释",
+          "real-ai-neg-20261021-c1": "第一条合成解释"
+        }
+      },
+      "actions": [
+        {
+          "actionId": "c723726e-145c-421b-a581-ce397591307c",
+          "tool": "notes.update",
+          "status": "done",
+          "entityIds": ["real-ai-neg-20261021-c2"]
+        }
+      ],
+      "protectedObjectTouched": false,
+      "result": "pass",
+      "assertion": "partial_negation_updates_named_card_only",
+      "keyValues": {
+        "targetCardTitleBefore": "真实验收缓存概念卡",
+        "targetCardTitleAfter": "真实验收缓存概念卡（已修订）",
+        "protectedCardTitleAfter": "真实验收缓存概念卡",
+        "note": "Target resolved by the model from the real query result (the card whose explanation is 第二条合成解释), not by fixture insertion order. The protected card was never updated or deleted."
+      }
+    },
+    {
+      "id": "T02",
+      "sentence": "请把生词 acceptance-cache 的释义改成「高速缓存（验收修订）」，其它内容保持不变。",
+      "actions": [
+        {
+          "actionId": "80b93d67-2dc9-4c01-afc2-be3376401590",
+          "tool": "data.query",
+          "status": "done",
+          "entityIds": ["real-ai-neg-20261021-vocab"]
+        },
+        {
+          "actionId": "d81246c0-9127-443a-80f0-62fd50ca5648",
+          "tool": "data.update",
+          "status": "preview",
+          "entityIds": ["real-ai-neg-20261021-vocab"]
+        }
+      ],
+      "result": "pass",
+      "assertion": "ordinary_vocab_edit_preview_confirm_undo",
+      "keyValues": {
+        "meaningBefore": "缓存",
+        "meaningAfterConfirm": "高速缓存（验收修订）",
+        "meaningAfterUndo": "缓存",
+        "otherFieldsUnchanged": ["word", "sentence", "nodeId", "sourceBook", "sourceLocator", "taskId"],
+        "writesBeforeConfirm": 0,
+        "note": "The model queried the real id first, then proposed a preview that touched only the meaning field. The original sentence was sent unchanged - no query limit was added to the question."
+      }
+    }
+  ],
+  "uiBoundary": {
+    "driver": "ActivityScenario + real ViewModel path with the real HTTPS transport (vm.sendChat / vm.confirmAiAction / vm.undoAiAction)",
+    "uiClickAccepted": false,
+    "note": "The confirm and undo steps exercised the same ViewModel entry points the chat-screen buttons call, but clicking the result-card buttons in the Compose chat UI was not accepted this round."
+  },
+  "credentialHandling": {
+    "channel": "one-use loopback memory relay (127.0.0.1 + random nonce), key handed to the in-process test only",
+    "embeddedInSource": false,
+    "inCommandLineArguments": false,
+    "inPlainTempFiles": false,
+    "inEvidenceOrReport": false,
+    "inGit": false,
+    "deviceStorage": "not persisted on the device; the app's own Keystore copy was not used for this run",
+    "cleanup": "relay process killed, port closed, adb reverse removed, relay script and relay logs deleted after the run"
+  },
+  "notChanged": {
+    "appSource": true,
+    "appVersion": true,
+    "distManifest": true,
+    "databaseSchema": true,
+    "toolRegistry": true,
+    "questionAssets": true,
+    "scoringRedone": false,
+    "matrixGreened": false
+  },
+  "notRunThisRound": [
+    "chat-screen result-card button clicks (confirm/undo in the Compose UI)",
+    "real image upload and multimodal recognition",
+    "the other 40 tools and 15 editable data types",
+    "full application regression",
+    "physical device"
+  ]
+}

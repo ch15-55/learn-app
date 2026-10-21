@@ -98,6 +98,11 @@
     "deviceScope": "只跑受影响的检查：新增的恢复失败界面路径 + 既有备份取消/中途失败回归。没有为凑总数重跑无关场景。",
     "unit": 0,
     "unitNote": "本轮没有重跑单元测试：AI 实现未改动（只改了 ui/MeScreen.kt 的恢复失败界面）。2.0.15 的 39 项单元、35 项设备结果属于历史包，不继承为本包的验证。",
+    "realAiDevice": 1,
+    "realAiDeviceSuites": [
+      "RealDeepSeekNegationQueryTest (1) — 真实 DeepSeek 复验 RAI01 / RAI02 两条原始自然指令"
+    ],
+    "realAiDeviceNote": "跑在本包上（跑前跑后设备 base.apk SHA-256 均为 4dfa899a…58a4e）；确认/撤回走 ViewModel 入口 + 真实传输，聊天页按钮点击层未验收；生成请求 6 次，账单未读取。",
     "notInherited": "已发行 2.0.15 上的 9 项备份设备用例不直接算作本包验证；本包上重跑了对应 9 项并全部通过。",
     "upgrade": {
       "from": "2.0.15 / code 58（已发行包，设备 base.apk SHA-256 与 dist 一致）",
@@ -117,13 +122,24 @@
   "ai": {
     "toolRegistry": 40,
     "localDataTypes": 15,
-    "paidGenerationCalls": 0,
-    "realGenerationVerified": false,
-    "realGenerationBlockedBy": "本轮环境没有可安全提供的本项目凭据；未使用替身模型冒充真实服务",
+    "paidGenerationCalls": 6,
+    "realGenerationVerified": true,
+    "realGenerationScope": "只覆盖 RAI01 / RAI02 两条原始自然指令（修复后，在本包上复验通过）；不覆盖其余 38 工具、识图与聊天页按钮点击层",
+    "realGenerationBlockedBy": null,
+    "model": "deepseek-flash",
+    "realGenerationRequests": 6,
+    "realGenerationRequestBudget": 10,
+    "usage": {
+      "promptTokens": 16998,
+      "completionTokens": 1207,
+      "totalTokens": 18205,
+      "note": "已含全部工具回灌请求；账单未读取，实际费用未知，不写 0 元"
+    },
+    "realGenerationVerifiedAt": "2026-10-21（2.0.16 正式包上复验：设备 base.apk SHA-256 与本产物一致）",
     "realRecheckHarness": "app/src/androidTest/java/cn/yanxu/study/RealDeepSeekNegationQueryTest.kt（opt-in，一次性回环内存通道，请求预算 10）",
-    "recheckState": "pending_credential",
-    "recheckScope": "本轮只复验 RAI01 / RAI02 两条原始自然指令；不重跑识图、不跑全部 40 工具",
-    "historyNote": "更早的 2.0.14 轮次已经发生过真实 DeepSeek 调用（deepseek-flash，生成请求 17 次，prompt 35820 / completion 3017 / total 38837 token，账单未读取）。本轮是「本轮无凭据」，不是「项目从未接通过真实模型」。",
+    "recheckState": "passed_for_RAI01_and_RAI02",
+    "recheckReport": "requirements/acceptance-real-ai-recheck-2.0.16.md",
+    "historyNote": "更早的 2.0.14 轮次也发生过真实 DeepSeek 调用（17 次生成 + 1 次模型列表查询，GET 不计入生成）。",
     "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
   },
   "packageValidation": false,
@@ -131,14 +147,14 @@
   "installedBaseApkSha256Matches": true,
   "questionAssetsChanged": false,
   "notRunThisVersion": [
-    "real DeepSeek turns for the two fixed instructions (credential pending)",
     "real image upload and multimodal recognition",
+    "the other 38 tools and the remaining editable data types",
     "full application regression",
     "seeded historical upgrade chain",
     "physical device",
     "TalkBack",
     "performance p50/p95",
-    "full UI click journey for the confirm/undo result cards"
+    "chat-screen result-card button clicks for the confirm/undo result cards"
   ],
   "report": "requirements/acceptance-integration-restore-ui-and-real-ai.md"
 }
