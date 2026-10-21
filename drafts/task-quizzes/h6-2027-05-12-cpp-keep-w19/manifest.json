@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W19",
   "assessmentId": "assess-h6-2027-05-12-cpp-keep-w19-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 18 份，再入角度档位第 3 档「典型错误辨析」但素材全新：辨析运行期崩溃与逻辑错误、编辑器与编译器、「没输出」的两类原因、引号内外求值与照抄，与第 2、8、13 份稿（四类错误、.cpp/.exe、>>与<<、改名、混合输出）的具体辨析对不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二 2026-10-21 全量审改至考研中等及以上）：q2 由「复述编辑器与编译器职责」重写为从一条真实编译报错（error: 'y' was not declared in this scope）反推是哪个角色在干活的题，四个错因均对应具体误解；q3 由「枚举没输出的两类原因」重写为按「写→编译→运行→输出」四步排障的第一动作题；q4 由「引号内外求值」扩到「插入流的求值与类型」，加进 char 参与算术时的整型提升，并用 g++ -std=c++17 -Wall -Wextra 实测输出「5 66 5 a+b」（阶段一建议稿写的「5 B 5 a+b」有误：'A'+1 得整数 66，本轮按实测改正）；q5 保留多选形态，把「.cpp 不是可执行程序」「missing ';'」两项换成同节点尚未考过的具体现象（双击 .cpp 弹出「选择打开方式」、报错行晚于真正出错处一行），后者按实测报错文本与行号写成。q1 题面与答案保留，只重写解析为四段。manifest 难度标签全部改为 2（原五题标 1，标签已废止）。assessmentId/taskId/nodeId/scope.fingerprint 一律未动。",
   "scope": {
     "fingerprint": "73ec153b19fd",
     "scopeVersion": "v1",
@@ -55,21 +55,21 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-12-cpp-keep-w19-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-12-cpp-keep-w19-q3",
@@ -81,8 +81,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-12-cpp-keep-w19-q4",
@@ -94,8 +94,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-12-cpp-keep-w19-q5",
@@ -109,19 +109,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [1]；与节点「编译/运行/逻辑」三类划分一致；答案 [2]；与节点「编辑器/编译器分工」一致；答案 [2]；与节点「输出发生在运行之后」的讲解一致；答案 [3]；g++ 实测输出 5a+b；答案 [0,1,2]；错误项推责编译器，与节点讲解矛盾。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "用 g++ -std=c++17 -Wall -Wextra 真编译运行全部代码片段并记录实际命令与输出：q4 片段 build/p2r14p2/q4_eval.cpp（int a=2,b=3; char c='A'; 四条 cout 语句），编译退出码 0、无警告，运行输出恰为「5 66 5 a+b」——据此确认 'A'+1 得整数 66 而非字符 'B'，阶段一建议稿中的「5 B 5 a+b」有误，本轮按实测改正；q2 片段 build/p2r14p2/q2_undeclared.cpp 编译失败并输出「error: 'y' was not declared in this scope」，据此确认 q2 题干引用的报错文本为真；q5 片段 build/p2r14p2/q5_missing_semi.cpp（第 4 行 int x = 5 后漏分号）编译失败，编译器报「q5_missing_semi.cpp:5:5: error: expected ',' or ';' before 'int'」，即报错行比真正漏分号处晚一行，据此写 q5 的第三条正确项。另编译 build/p2r14p2/demo.cpp 生成 demo.exe（退出码 0、运行输出 hello from demo），用来确认 .cpp 是源码文本、须经编译链接才得可执行文件。概念题逐项对照节点讲解与实测结论核对，并逐题复算「正确项平均长 ÷ 错项平均长」≤ 1.6。",
+    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内；本轮已把原五题的 difficulty=1 标签改为 2，全卷 difficulty 仅取 2。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
       "同节点其余日期题稿的具体题目内容以各稿文件为准"

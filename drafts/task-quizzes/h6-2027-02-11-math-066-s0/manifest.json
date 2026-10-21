@@ -4,8 +4,8 @@
   "taskId": "h6:math-066#0",
   "assessmentId": "assess-h6-2027-02-11-math-066-s0-v1",
   "nodeId": "math-066",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本小步只读「假设检验」中「原假设」的本小节讲解与例题，题稿只测原假设的含义与选取、单双侧假设的写法、等号归属、不拒绝时的结论表述，不测拒绝域构造与两类错误的概率计算（属后续小步）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二「全量审改至考研中等及以上」审改）：q1 由「辨认原假设的定义句」改为「在药厂有效率的具体情境中说明这样设定的理由」，须调用「基准 + 受保护」并把「形式规则（方向相反、等号归属）误当成设定理由」与「两个假设地位相同」两条错误路径分开；q3 由「复述等号归 H₀ 的规则」改为「选出同时满足互斥、完备与等号归属三条的假设配对」，错项分别对应等号错位与配对重叠。q2、q4、q5 主体不改，q5 仍用「希望结论放 H₀」作为唯一错项，该错项已不再由 q1 提前给出。当日只读范围（「假设检验」中「原假设」小节）、四项目标、题号、assessmentId、taskId、nodeId、unitId 与 scope.fingerprint 均未改动；仍不测拒绝域构造与两类错误的概率计算。",
   "scope": {
     "fingerprint": "b656a324a1eb",
     "scopeVersion": "v1",
@@ -27,28 +27,44 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说出原假设的含义：检验的基准、受保护、没有充分证据就不拒绝" },
-    { "id": "G2", "text": "按问题方向写出 H₀ 与 H₁，把要检验的声称与等号放在 H₀" },
-    { "id": "G3", "text": "区分双侧与单侧检验中原假设的形式，说明等号归属的理由" },
-    { "id": "G4", "text": "用规范语言表述「不拒绝 H₀」，不越界说成证明或接受" }
+    {
+      "id": "G1",
+      "text": "说出原假设的含义：检验的基准、受保护、没有充分证据就不拒绝"
+    },
+    {
+      "id": "G2",
+      "text": "按问题方向写出 H₀ 与 H₁，把要检验的声称与等号放在 H₀"
+    },
+    {
+      "id": "G3",
+      "text": "区分双侧与单侧检验中原假设的形式，说明等号归属的理由"
+    },
+    {
+      "id": "G4",
+      "text": "用规范语言表述「不拒绝 H₀」，不越界说成证明或接受"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-11-math-066-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：设备快照（startDate=2026-10-18）中 mastery、attempts、sessions、错题全为空，前序任务 math-065 未确认完成；本稿为预写稿，不能把预计完成的任务当作已学，故零融合。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-11-math-066-s0-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
@@ -59,18 +75,22 @@
       "id": "h6-2027-02-11-math-066-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-11-math-066-s0-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
@@ -81,23 +101,26 @@
       "id": "h6-2027-02-11-math-066-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的只读范围（假设检验 → 「原假设」小节）与节点目标「原假设、拒绝域与两类错误」自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "本题以概念与设定判断为主，无复杂数值，独立复核分三步：q1 核对原假设的定义性特征（基准、受保护、含等号）与四个选项的一一对应；q2 按「声称不低于 50 mm」推 H₀: μ≥50、H₁: μ<50，检查四个候选的方向与等号位置，确认只有一项把等号放在 H₀ 且方向与「担心偏短」一致；q3 依据「等号归 H₀ 才能在边界值处计算第一类错误概率」判定；q4 依据「不拒绝 ≠ 证明」判定；q5 逐条检查互斥完备性与保护对象。数值方面仅涉及 50 mm 与「不低于」的方向判断，无算术误差风险。",
-    "result": "5 题答案与解析复核一致：q1=0、q2=2、q3=0、q4=3、q5=[0,1,2]；四选项互异，单选 4 题、多选 1 题与答案数一致；四对假设中只有 H₀: μ≥50 同时满足「声称在 H₀」与「等号在 H₀」",
+    "method": "本轮为概念与设定判断，无数值计算，逐项复核如下：q1 用「原假设 = 先予成立、需证据推翻」这一条核对药厂情境下的设定理由，并把「方向相反」「等号归属」「两个假设地位相同」三条干扰理由分别指出错在把形式规则当成了设定理由；q2 维持上一版核对：H₀: μ ≥ 50、H₁: μ < 50 同时满足「声称在 H₀」与「等号在 H₀」；q3 对四个候选配对逐个检查互斥性、完备性与等号归属——H₀: μ = μ₀ 与 H₁: μ ≠ μ₀ 互斥且并为全体实数，H₀: μ > μ₀ / H₁: μ ≤ μ₀ 等号错位，H₀: μ ≠ μ₀ / H₁: μ = μ₀ 等号错位且受保护一方被割成两段，H₀: μ ≤ μ₀ 或 μ ≥ μ₀ 与 H₁: μ > μ₀ 在 μ > μ₀ 段重叠；q4、q5 维持上一版核对（不拒绝 ≠ 证明；互斥完备与保护对象）。",
+    "result": "5 题答案与解析复核一致：q1=[0]、q2=[2]、q3=[2]、q4=[3]、q5=[0,1,2]；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选正确项覆盖 0、2、2、3 四个位置（0、2、3 三个下标）；逐题用时 2.0 + 2.0 + 2.0 + 1.5 + 2.0 = 9.5，与 totalEstimatedMinutes 一致；五题均落在「原假设」当日只读范围内，未引入拒绝域与两类错误概率。",
     "unverifiedFacts": [
       "该分册「假设检验」章中「原假设」小节的页码与例题编号未核实，manifest 留空",
       "纸书中单侧检验的写法约定（≥ 或 > 放 H₀）以用户所购版本为准，本稿采用通用写法"

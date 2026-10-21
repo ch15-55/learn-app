@@ -5,99 +5,99 @@
   "questions": [
     {
       "id": "h6-2027-06-08-english-reading-keep-w23-q1",
-      "prompt": "对句1 做成分追踪，确定谓语后判断 jumped 的类型：",
+      "prompt": "对句1 \"The children chased the dog into the yard after the rain stopped.\" 做成分追踪：先锁定谓语，再判断 chased 的类型与全句主干，正确的是：",
       "options": [
-        "jumped 是及物动词，介词短语 onto the table 作它的宾语",
-        "jumped 是系动词，the table 充当它的表语",
-        "jumped 是情态动词，须补全后才能作谓语",
-        "jumped 是不及物动词，onto the table 与 suddenly 都是状语，本句是主谓结构"
+        "chased 在此是不及物动词，the dog 是它的直接宾语",
+        "chased 在此是及物动词，the dog 是直接宾语，into the yard 是地点状语",
+        "into the yard 是 chased 的直接宾语，the dog 作状语",
+        "全句主干是 The children chased into the yard"
       ],
       "answers": [
-        3
+        1
       ],
-      "explanation": "追踪句1：jump（跳）是不及物动词，动作不直接作用于对象——onto the table 由介词引出、回答「跳到哪」，是地点状语；suddenly 回答「怎么跳」，是方式状语；主干是主谓结构 The cat jumped（black 剥离）。「jumped 是及物动词，onto the table 作它的宾语」这一项错：宾语不带介词，jump 在此不及物；「jumped 是系动词，the table 充当它的表语」这一项错：jump 是行为动词，onto the table 也不是说明主语状态的表语；「jumped 是情态动词」这一项错：情态动词是 can、must 一类，jump 是实义动词。当前知识起作用的一步：谓语类型决定主干形态，追踪到谓语后立即归类。复习定位：句子主干与基本成分 · 复看「谓语归类→主干形态」，用句1 走一遍归类。",
+      "explanation": "【正确】原文引文：The children chased the dog into the yard after the rain stopped. —— 「chased 在此是及物动词，the dog 是直接宾语，into the yard 是地点状语」这一项成立：chase 在此是及物动词，带直接宾语 the dog（动作的对象是那条狗）；into the yard 由介词引出、回答「追到哪」，是地点状语；after the rain stopped 自带主谓（the rain stopped），是时间状语从句；主干为 The children chased the dog，children 之外的成分均可剥离。\n【错项】「chased 在此是不及物动词，the dog 是它的直接宾语」这一项把及物与不及物判反；不及物动词后面不接宾语，若 chase 不及物，the dog 就无处安放。「into the yard 是 chased 的直接宾语，the dog 作状语」这一项把介词短语当成了宾语；英语的直接宾语只能是名词、代词等名词性成分，介词短语只能作状语或后置定语，这是汉语母语者最常见的结构误判。「全句主干是 The children chased into the yard」这一项漏掉了及物动词的宾语 the dog；凡及物动词，宾语必须保留在主干里，否则主干不成立。\n【考点】当前知识用在「先定谓语类型、再据此确定主干形态与其它短语的成分」这一步，谓语类型决定后面所有判定。\n【复习定位】句子主干与基本成分 · 复看「谓语归类→主干形态」：拿句1 走一遍「谓语是及物 → 后面必须接宾语 → 介词短语只能作状语」的判断链。",
       "materials": {
         "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
-        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The children chased the dog into the yard after the rain stopped.\n句2: The teacher handed each of us a short worksheet and a pencil before the test began.\n句3: The doctors found the treatment promising, and the committee declared the plan workable.\n句4: The manager of the store in the shopping centre apologised to the customer for the delay caused by the new system.\n句5: The committee awarded the two engineers a prize for their safety proposal.\n句6: The new rule seems reasonable to most members.",
+        "note": "自编精读例句（6 句），自编，非真题原文，也不是用户当日真题文章；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-06-08-english-reading-keep-w23-q2",
-      "prompt": "追踪句2 \"My mother made me a birthday cake.\" 中 made 的结构：me 与 a birthday cake 各是：",
+      "prompt": "追踪句2 \"The teacher handed each of us a short worksheet and a pencil before the test began.\" 中 each of us、a short worksheet 与 a pencil 的成分归属，正确的是：",
       "options": [
-        "me 是间接宾语（做给谁），a birthday cake 是直接宾语（做什么）",
-        "me 是直接宾语，a birthday cake 是间接宾语",
-        "me 是宾语补足语，说明 cake 的用途",
-        "me 是定语，修饰 a birthday cake"
-      ],
-      "answers": [
-        0
-      ],
-      "explanation": "追踪句2：made（制作）带双宾语，问「做给谁」得 me（间接宾语），问「做什么」得 a birthday cake（直接宾语）；改写为 made a birthday cake for me 句意不变，可验证双宾结构。「me 是直接宾语，a birthday cake 是间接宾语」这一项把两问的结果对调了；「me 是宾语补足语，说明 cake 的用途」这一项错：me 不说明蛋糕的身份或状态，且能改写为 for 短语，是间接宾语的特征；「me 是定语，修饰 a birthday cake」这一项错：me 不限定蛋糕的范围，与蛋糕之间是「接受者」关系。当前知识起作用的一步：双宾追踪按「给谁→给什么」两问定位，用 for/to 改写验证。复习定位：句子主干与基本成分 · 复看双宾结构，把句2 改写为 for 短语并重标成分。",
-      "materials": {
-        "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
-        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
-      }
-    },
-    {
-      "id": "h6-2027-06-08-english-reading-keep-w23-q3",
-      "prompt": "追踪句3 \"The jury found the suspect guilty.\" 的结构，正确链条是：",
-      "options": [
-        "guilty 是定语，直接限定 the suspect 本身，主干只有主谓宾三部分",
-        "guilty 是修饰 found 的方式状语，不与名词发生关系",
-        "found 先带宾语 the suspect，guilty 补充说明宾语的状态，是宾语补足语",
-        "the suspect 是宾语补足语，guilty 才是真正的宾语"
+        "a short worksheet 是间接宾语，each of us 是直接宾语",
+        "a pencil 是宾语补足语，说明 a short worksheet 的用途",
+        "each of us 是间接宾语，a short worksheet 与 a pencil 是两个直接宾语",
+        "each of us 是主语 the teacher 的同位语"
       ],
       "answers": [
         2
       ],
-      "explanation": "追踪句3：found（认定）先带宾语 the suspect，guilty 补充「嫌疑人被认定有罪」这一状态，构成「动词+宾语+宾补」结构，主干为 The jury found the suspect guilty；被动检验成立：The suspect was found guilty。「guilty 是定语，直接限定 the suspect 本身」这一项错：guilty 在宾语之后补状态，不是前置定语，且它表达的是认定结果而非固有属性；「guilty 是修饰 found 的方式状语」这一项错：它说的是嫌疑人的状态，不是「认定」的方式；「the suspect 是宾语补足语，guilty 才是真正的宾语」这一项把角色对调：被认定的是 the suspect（宾语），guilty 是形容词不能作宾语。当前知识起作用的一步：宾补追踪用「被动句还原」确认补语归属。复习定位：句子主干与基本成分 · 复看宾补的被动检验，用句3 走一遍完整链条。",
+      "explanation": "【正确】原文引文：The teacher handed each of us a short worksheet and a pencil before the test began. —— 「each of us 是间接宾语，a short worksheet 与 a pencil 是两个直接宾语」这一项成立：按「给谁—给什么」两问定位：hand 的接受者是 each of us（间接宾语），被递出去的是 a short worksheet 和 a pencil 两个并列的直接宾语；改写为 handed a short worksheet and a pencil to each of us 后句意不变，可佐证 each of us 是间接宾语。\n【错项】「a short worksheet 是间接宾语，each of us 是直接宾语」这一项把「给谁」与「给什么」对调；对调后按「做什么—给谁」的语序无法解释原句。「a pencil 是宾语补足语，说明 a short worksheet 的用途」这一项把双宾结构与「动词＋宾语＋宾补」混同；宾补是对宾语身份或状态的补充说明，而 pencil 是第二个被递出的东西，不说明 worksheet 的身份或状态，且整个双宾结构可改写为 to 短语，正是间接宾语而非宾补的特征。「each of us 是主语 the teacher 的同位语」这一项把宾语误挂到主语上；同位语与主语指同一对象，each of us 指学生、the teacher 指老师，二者不是同一对象，handed 的及物性也要求 its 后面出现接受者与被递物。\n【考点】当前知识用在「用给谁—给什么两问定位双宾的两个成分，并用 to/for 改写做检验」这一步。\n【复习定位】句子主干与基本成分 · 复看双宾结构：把句2 改写成 to 短语后重标成分，并写出「每个成分对应哪一问」。",
       "materials": {
         "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
-        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The children chased the dog into the yard after the rain stopped.\n句2: The teacher handed each of us a short worksheet and a pencil before the test began.\n句3: The doctors found the treatment promising, and the committee declared the plan workable.\n句4: The manager of the store in the shopping centre apologised to the customer for the delay caused by the new system.\n句5: The committee awarded the two engineers a prize for their safety proposal.\n句6: The new rule seems reasonable to most members.",
+        "note": "自编精读例句（6 句），自编，非真题原文，也不是用户当日真题文章；本组题目为自编"
       }
     },
     {
-      "id": "h6-2027-06-08-english-reading-keep-w23-q4",
-      "prompt": "追踪句4 \"The manager of the store apologized to the customer.\" 中 of the store 与 to the customer 的成分归属：",
+      "id": "h6-2027-06-08-english-reading-keep-w23-q3",
+      "prompt": "追踪句3 \"The doctors found the treatment promising, and the committee declared the plan workable.\" 中 promising 与 workable 的成分归属，判定时用被动句还原做检验，正确的是：",
       "options": [
-        "of the store 作状语使用，to the customer 作定语使用",
-        "两者都是定语，分别修饰 manager 与 customer 两个名词",
-        "of the store 是宾语，to the customer 是宾语补足语",
-        "of the store 是修饰 the manager 的定语；to the customer 是状语"
+        "promising 是修饰 the treatment 的定语，workable 是说明 the plan 的表语",
+        "两处都是表语，分别说明 the treatment 与 the plan 的状态",
+        "promising 是修饰 found 的方式状语，workable 是 declared 的直接宾语",
+        "promising 与 workable 都是宾语补足语，都能用被动句还原检验"
       ],
       "answers": [
         3
       ],
-      "explanation": "追踪句4：apologized（道歉）是不及物动词，主干是主谓结构；of the store 紧跟 the manager、限定「哪家店的经理」，是后置定语；to the customer 回答「向谁道歉」，是修饰谓语的状语。「of the store 是状语，to the customer 是定语」这一项把两者判反了；「两者都是定语，分别修饰 manager 与 customer」这一项错：to the customer 与名词无限定关系，回答的是谓语的问题；「of the store 是宾语，to the customer 是宾补」这一项错：apologize 不及物、不带宾语，也不构成补足语关系。当前知识起作用的一步：追踪介词短语时先问「限定名词还是修饰动词」，再定成分。复习定位：句子主干与基本成分 · 复看「介词短语归属判定」，把句4 的两个介词短语按「限定/修饰」分类。",
+      "explanation": "【正确】原文引文：The doctors found the treatment promising, and the committee declared the plan workable. —— 「promising 与 workable 都是宾语补足语，都能用被动句还原检验」这一项成立：find 与 declare 都是及物动词，先带宾语（the treatment、the plan），后面的 promising 与 workable 补充说明宾语的状态，构成「动词＋宾语＋宾补」；被动句还原成立：The treatment was found promising、The plan was declared workable，补语随宾语一起被提到句首，证明这两个形容词不是表语。\n【错项】「promising 是修饰 the treatment 的定语，workable 是说明 the plan 的表语」这一项把补语与定语、表语混为一谈；表语必须跟在系动词之后，本句没有系动词，而 promising、workable 都出现在宾语之后表达「认定结果」而非固有属性（若表固有属性应写成 the promising treatment）。「两处都是表语，分别说明 the treatment 与 the plan 的状态」这一项忽略了系动词的位置：表语的位置由系动词决定，本句两个动词都是及物实义动词，后面跟的是宾语补足语。「promising 是修饰 found 的方式状语，workable 是 declared 的直接宾语」这一项既错在成分也错在语义：promising 说的是治疗方案的状态而非「认定」这一动作的方式，workable 是形容词，不能充当直接宾语。\n【考点】当前知识用在「用被动句还原确认补语归属、并把宾补与表语按位置和系动词的有无区分开」这一步。\n【复习定位】句子主干与基本成分 · 复看宾补的被动检验：把句3 的两处分别还原成被动句，再写出完整主干 The doctors found the treatment promising 与 The committee declared the plan workable。",
       "materials": {
         "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
-        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The children chased the dog into the yard after the rain stopped.\n句2: The teacher handed each of us a short worksheet and a pencil before the test began.\n句3: The doctors found the treatment promising, and the committee declared the plan workable.\n句4: The manager of the store in the shopping centre apologised to the customer for the delay caused by the new system.\n句5: The committee awarded the two engineers a prize for their safety proposal.\n句6: The new rule seems reasonable to most members.",
+        "note": "自编精读例句（6 句），自编，非真题原文，也不是用户当日真题文章；本组题目为自编"
+      }
+    },
+    {
+      "id": "h6-2027-06-08-english-reading-keep-w23-q4",
+      "prompt": "追踪句4 \"The manager of the store in the shopping centre apologised to the customer for the delay caused by the new system.\" 中 of the store、in the shopping centre、to the customer 与 for the delay 的成分归属，正确的是：",
+      "options": [
+        "of the store 是定语，而 to the customer、for the delay、in the shopping centre 都是宾语",
+        "to the customer 是定语，for the delay 是时间状语，in the shopping centre 是宾语",
+        "for the delay 是宾语补足语，to the customer 是定语，of the store 是方式状语",
+        "of the store 与 in the shopping centre 都是修饰 the manager 的后置定语，to the customer 与 for the delay 都是状语"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】原文引文：The manager of the store in the shopping centre apologised to the customer for the delay caused by the new system. —— 「of the store 与 in the shopping centre 都是修饰 the manager 的后置定语，to the customer 与 for the delay 都是状语」这一项成立：判据是「限定名词还是修饰动词」：of the store 与 in the shopping centre 紧跟名词 the manager、限定它是「哪一家店、哪个商圈的经理」，是可剥离的后置定语，主语核心保留 the manager；to the customer 回答「向谁道歉」、for the delay 回答「为什么道歉」，都修饰谓语 apologised，是状语；apologised 是不及物动词，全句没有宾语，也没有补充说明宾语的成分。\n【错项】「of the store 是定语，而 to the customer、for the delay、in the shopping centre 都是宾语」这一项错在把介词短语一律往「带宾语的动词」上挂：apologise 是不及物动词，句中根本没有宾语，三个介词短语都不可能是宾语。「to the customer 是定语，for the delay 是时间状语，in the shopping centre 是宾语」这一项错在多处：to the customer 与前面的名词没有限定关系，它回答的是谓语的问题；for the delay 说明的是道歉的原因而不是时间；in the shopping centre 紧跟 the manager，是后置定语而不是宾语。「for the delay 是宾语补足语，to the customer 是定语，of the store 是方式状语」这一项把状语与补语判反，同时把后置定语判成了状语；补语必须依附于宾语，而本句没有宾语。\n【考点】当前知识用在「对每个介词短语分别提问『限定名词还是修饰动词』，并先否定及物性再排除宾语与宾补读法」这一步。\n【复习定位】句子主干与基本成分 · 复看「介词短语归属判定」：把句4 的四个介词短语逐个按「限定/修饰」分类，并写出主语核心 the manager 与谓语 apologised。",
+      "materials": {
+        "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
+        "sharedText": "句1: The children chased the dog into the yard after the rain stopped.\n句2: The teacher handed each of us a short worksheet and a pencil before the test began.\n句3: The doctors found the treatment promising, and the committee declared the plan workable.\n句4: The manager of the store in the shopping centre apologised to the customer for the delay caused by the new system.\n句5: The committee awarded the two engineers a prize for their safety proposal.\n句6: The new rule seems reasonable to most members.",
+        "note": "自编精读例句（6 句），自编，非真题原文，也不是用户当日真题文章；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-06-08-english-reading-keep-w23-q5",
-      "prompt": "四句成分追踪结束后，下列结论判断正确的有：",
+      "prompt": "对句5 \"The committee awarded the two engineers a prize for their safety proposal.\" 与句6 \"The new rule seems reasonable to most members.\" 做成分追踪，下列判断正确的有：",
       "options": [
-        "句1 的主干是 The cat jumped",
-        "句2 改写为 made a birthday cake for me 后句意不变，可佐证 me 是间接宾语",
-        "句4 的谓语是 apologized，主语核心是 the manager",
-        "句3 的主干是 The jury found guilty"
+        "句5 中 a prize 是直接宾语、the two engineers 是间接宾语，for their safety proposal 是原因状语",
+        "句5 改写为 awarded a prize to the two engineers 后句意不变，可佐证 the two engineers 是间接宾语",
+        "句6 中 reasonable 是表语，说明 the new rule 的性质，seems 是系动词",
+        "句6 的主干是 The new rule，seems 与 reasonable 都不必保留"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "正确项「句1 的主干是 The cat jumped」：black 是定语，onto the table 与 suddenly 是状语，都可剥；正确项「改写为 made a birthday cake for me 后句意不变」：for 改写正是间接宾语的检验标志；正确项「句4 的谓语是 apologized，主语核心是 the manager」：of the store 是定语可剥离，主语核心保留。「句3 的主干是 The jury found guilty」这一项错：漏掉宾语 the suspect 与宾补 guilty——found 及物，主干须为 The jury found the suspect guilty。当前知识起作用的一步：追踪收尾用「及物动词的宾语不能丢」核对主干完整性。复习定位：句子主干与基本成分 · 复看「主干完整性核对」，四句各写一遍主干再对照。",
+      "explanation": "【正确】原文引文：The committee awarded the two engineers a prize for their safety proposal. 与 The new rule seems reasonable to most members. —— 「句5 中 a prize 是直接宾语、the two engineers 是间接宾语，for their safety proposal 是原因状语」成立：award 的接受者是 the two engineers（间接宾语），被奖的是 a prize（直接宾语），for their safety proposal 回答「因为什么而颁奖」，是原因状语；「句5 改写为 awarded a prize to the two engineers 后句意不变，可佐证 the two engineers 是间接宾语」成立：能改写成 to 短语正是间接宾语的检验标志；「句6 中 reasonable 是表语，说明 the new rule 的性质，seems 是系动词」成立：seems 后接形容词作表语，描述 the new rule 的性质，to most members 是介词短语状语。\n【错项】「句6 的主干是 The new rule，seems 与 reasonable 都不必保留」这一项错在提取主干时漏掉了系动词与表语：主干是「主语＋谓语＋表语」的完整形式，应为 The new rule seems reasonable；谓语与表语一起被剥离，主干就不成立。\n【考点】当前知识用在「新句子上重新做一次双宾定位（给谁—给什么）、for/to 改写检验与系动词—表语判定」这一步，与前四题互不重复、也不复述前四题的结论。\n【复习定位】句子主干与基本成分 · 复看「主干完整性核对」：对句5、句6 各写一遍完整主干，再用 to 短语改写检验句5 的间接宾语。",
       "materials": {
         "sharedTextId": "h6-2027-06-08-english-reading-keep-w23-text-1",
-        "sharedText": "句1: The black cat jumped onto the table suddenly.\n句2: My mother made me a birthday cake.\n句3: The jury found the suspect guilty.\n句4: The manager of the store apologized to the customer.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The children chased the dog into the yard after the rain stopped.\n句2: The teacher handed each of us a short worksheet and a pencil before the test began.\n句3: The doctors found the treatment promising, and the committee declared the plan workable.\n句4: The manager of the store in the shopping centre apologised to the customer for the delay caused by the new system.\n句5: The committee awarded the two engineers a prize for their safety proposal.\n句6: The new rule seems reasonable to most members.",
+        "note": "自编精读例句（6 句），自编，非真题原文，也不是用户当日真题文章；本组题目为自编"
       }
     }
   ]

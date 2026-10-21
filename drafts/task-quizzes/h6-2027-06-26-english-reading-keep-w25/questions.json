@@ -5,40 +5,40 @@
   "questions": [
     {
       "id": "h6-2027-06-26-english-reading-keep-w25-q1",
-      "prompt": "按「句子成分」的定义，「宾语」的要素是：",
+      "prompt": "句1 \"Several wild ducks crossed the lake at dawn.\" 中，the lake 的成分是：",
       "options": [
-        "位于句首、发出动作的核心名词成分",
-        "谓语动作的承受对象或涉及对象，由及物动词带出",
-        "修饰名词、说明其范围的修饰性成分",
-        "句末表示时间信息的介词短语结构"
+        "the lake 是谓语 crossed 的宾语：动作由野鸭发出，被穿过的是湖",
+        "the lake 是谓语 crossed 的主语：动作由湖发出，被穿过的是野鸭",
+        "the lake 是修饰 ducks 的定语：它限定了野鸭活动的地方",
+        "the lake 是宾语补足语：它补充说明野鸭穿过时的状态"
       ],
       "answers": [
-        1
+        0
       ],
-      "explanation": "定义核对：宾语是及物动词所带的对象——句1 的 the lake 被 crossed、句3 的 the plates 被 put，承受或涉及谓语的动作；它与主语（动作发出者）、定语（修饰名词）严格区分。「位于句首、发出动作的名词」这一项说的是主语的特征，不是宾语；「修饰名词、说明其范围的成分」这一项是定语的定义，宾语由动词带出而非修饰名词；「句末表示时间的介词短语」这一项错：宾语不依赖介词，句1 句末的 at dawn 是介词短语作时间状语，不是宾语。当前知识起作用的一步：用定义区分「宾语/主语/定语/状语」四类角色，避免凭位置猜测。复习定位：句子主干与基本成分 · 复看「宾语定义」条目，用句1 和句3 各指出宾语并说明依据。",
+      "explanation": "【正确】判断一个名词成分的角色，要看它和谓语动词之间的施受关系。句1 中 crossed 的动作是由 Several wild ducks 发出的（是它们穿过湖），承受这一动作的是 the lake，所以 the lake 是宾语。Several 与 wild 都是修饰 ducks 的定语，at dawn 是介词短语作时间状语，两者都不进入主谓宾的核心。\n【错项】「the lake 是谓语 crossed 的主语：动作由湖发出，被穿过的是野鸭」把施受关系对调了：英语的动作发出者作主语、承受者作宾语，句子说的是野鸭穿过湖而不是湖穿过野鸭，主语是 Several wild ducks。\n【错项】「the lake 是修饰 ducks 的定语：它限定了野鸭活动的地方」错在把定语安在了错误的位置上：定语位于名词之前或紧邻修饰它所限定的名词（Several wild ducks 中的 Several、wild），the lake 位于动词之后，是被动作涉及的对象，只能作宾语。\n【错项】「the lake 是宾语补足语：它补充说明野鸭当时的姿态」错在把宾语与宾语补足语混为一谈：宾语补足语是跟在宾语之后、补充说明宾语性质或状态的成分（如句4 中 unfinished 那样），而 the lake 本身就是被 crossed 的对象，不需要再由别的成分补充说明。\n【考点】本节点方法「回溯主语、前伸宾语」在这一句上的具体动作：先确认句中唯一的限定动词是 crossed，再分别问「谁发出这个动作」与「这个动作落在谁身上」，两个问题分别定出主语与宾语。\n【复习定位】句子主干与基本成分 · 复看「主谓宾标注」步骤：把句1 完整标一遍（主语 Several wild ducks、谓语 crossed、宾语 the lake、定语 Several 与 wild、时间状语 at dawn），并在旁边写下判据「动作发出者是主语，动作承受者是宾语」。",
       "materials": {
         "sharedTextId": "h6-2027-06-26-english-reading-keep-w25-text-1",
-        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The fans named the singer their favorite star.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The bad weather left the match unfinished.\n句5: The committee rejected the proposal unanimously.",
+        "note": "自编材料，非真题原文：以上 5 句为自编例句，用于句子主干与基本成分分析；非用户当日真题文章，本组题目为自编"
       }
     },
     {
       "id": "h6-2027-06-26-english-reading-keep-w25-q2",
-      "prompt": "用定义标注句1 \"Several wild ducks crossed the lake at dawn.\" 的主谓宾，正确的是：",
+      "prompt": "句4 \"The bad weather left the match unfinished.\" 的主谓宾与补足成分，正确的是：",
       "options": [
-        "主语是 the lake，谓语 crossed，宾语是 Several wild ducks",
-        "主语是 Several wild ducks，谓语 crossed，宾语是 the lake",
-        "主语是 Several wild ducks，谓语 crossed，宾语是 at dawn",
-        "主语是 Several wild ducks，谓语是 crossed 与 at dawn 的并列"
+        "主语是 The bad weather，谓语是 left，宾语是 the match，unfinished 是宾语补足语，说明比赛处于未完成的状态",
+        "主语是 The bad weather，谓语是 left，宾语是 unfinished，它说明比赛被留下的结果",
+        "主语是 The bad weather，谓语是 left，the match 与 unfinished 并列作两个宾语",
+        "主语是 The bad weather，谓语是 left，宾语是 the match，unfinished 是定语，修饰 the match"
       ],
       "answers": [
-        1
+        0
       ],
-      "explanation": "定义核对：crossed（穿过）的陈述对象是「几只野鸭」——主语是 Several wild ducks（Several、wild 都是定语）；动作的承受者是 the lake，作宾语；at dawn 回答「何时穿过」，是时间状语。「主语是 the lake，宾语是 Several wild ducks」这一项把施受对调：是鸭子穿过湖，不是湖穿过鸭子；「宾语是 at dawn」这一项错：宾语不带介词，at dawn 是状语；「谓语是 crossed 与 at dawn 的并列」这一项错：at dawn 是介词短语，不能与动词并列作谓语。当前知识起作用的一步：按定义逐格安放主语、谓语、宾语，修饰层不进入主谓宾。复习定位：句子主干与基本成分 · 复看「主谓宾标注」步骤，用句1 完整标一遍。",
+      "explanation": "【正确】句4 的主干是「The bad weather left the match」：The bad weather 是动作发出者，作主语；left 是唯一的限定动词，作谓语；the match 是被留下的对象，作宾语。unfinished 跟在宾语之后，补充说明 the match 的状态，是宾语补足语。用剥离检验验证：去掉 unfinished 之后「The bad weather left the match」仍然是一个完整通顺的句子，说明 unfinished 不是与 the match 并列的另一个宾语，而是附加的补足成分。\n【错项】「主语是 The bad weather，谓语是 left，宾语是 unfinished，它说明比赛被留下的结果」错在把补足成分当成了宾语：unfinished 是形容词，句子说的是「恶劣天气使比赛处于未完成的状态」，被留下的对象是 the match 而不是 unfinished 这个状态。\n【错项】「the match 与 unfinished 并列作两个宾语」错在没有做剥离检验：若两者真是并列宾语，去掉 unfinished 应当破坏句子，但去掉之后原句依然成立；同时 unfinished 是形容词，本身不能作宾语。\n【错项】「unfinished 是定语，修饰 the match」错在把定语的位置规则搞错：定语位于名词之前或紧邻所限定的名词（句1 的 Several、wild，句2 的 in the mountains），unfinished 位于宾语之后，属于补足说明而不是限定。\n【考点】本节点方法「剥离核对法」在这一句上的具体动作：先剥离修饰成分得到主干，再看剩下的成分是补足说明还是与宾语并列。\n【复习定位】句子主干与基本成分 · 复看「宾补 vs 定语 vs 并列宾语」的定义对照：把句4 做两遍剥离检验（去掉 unfinished 看主干是否完整），并与句1 的 Several wild ducks、句2 的 in the mountains 对照定语的位置。",
       "materials": {
         "sharedTextId": "h6-2027-06-26-english-reading-keep-w25-text-1",
-        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The fans named the singer their favorite star.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The bad weather left the match unfinished.\n句5: The committee rejected the proposal unanimously.",
+        "note": "自编材料，非真题原文：以上 5 句为自编例句，用于句子主干与基本成分分析；非用户当日真题文章，本组题目为自编"
       }
     },
     {
@@ -47,57 +47,57 @@
       "options": [
         "及物动词，fresh 是宾语",
         "行为动词，fresh 是方式状语",
-        "系动词，fresh 是表语，说明 the air 的气味状态",
+        "系动词，fresh 是表语，说明主语的状态",
         "情态动词，须与 fresh 共同构成谓语"
       ],
       "answers": [
         2
       ],
-      "explanation": "定义核对：smell 在此是系动词——fresh 说明的是 the air 的状态（空气闻起来新鲜），不是被「闻」的对象，其后成分是表语，本句是主系表结构。「及物动词，fresh 是宾语」这一项错：fresh 是形容词不能作宾语，smell 在此也没有「闻某物」的及物用法；「行为动词，fresh 是方式状语」这一项错：方式状语回答「怎么闻」，fresh 说的是空气的属性；「情态动词，须与 fresh 共同构成谓语」这一项错：情态动词是 can、must 一类，smell 是实义动词。当前知识起作用的一步：用「其后成分是否说明主语状态」这一条给动词归类，定位表语。复习定位：句子主干与基本成分 · 复看系动词清单（seem/taste/smell 等），把句2 与「smell the flowers（及物）」对比。",
+      "explanation": "【正确】smell 在此是系动词：fresh 说明的是主语 the air 的状态（空气闻起来新鲜），而不是被「闻」的对象，其后成分作表语，本句是主系表结构。句中 in the mountains 紧接 the air、限定「山里的」空气，是定语，不影响对谓语类型的判断。\n【错项】「及物动词，fresh 是宾语」把 smell 当成「闻」的及物动词并硬找一个宾语：fresh 是形容词，本身不能作宾语，而且本句里也没有可供「闻」的对象。\n【错项】「行为动词，fresh 是方式状语」把表语读成了方式状语：方式状语回答「怎么闻」，而 fresh 说的是空气自身的属性，不是动作的方式。\n【错项】「情态动词，须与 fresh 共同构成谓语」按「后面接了成分」把 smell 归进情态动词：情态动词是 can、must、should 一类，smell 是实义动词。\n【考点】本节点方法「识别宾语补足语与表语」在这一句上的具体动作：先给动词归类，再用「其后成分是否说明主语状态」区分表语与宾语。\n【复习定位】句子主干与基本成分 · 复看系动词清单（seem/taste/smell 等）：把句2 与「smell the flowers（及物用法）」并排对比，写下「系动词后接表语、及物动词后接宾语」这条分界。",
       "materials": {
         "sharedTextId": "h6-2027-06-26-english-reading-keep-w25-text-1",
-        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The fans named the singer their favorite star.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The bad weather left the match unfinished.\n句5: The committee rejected the proposal unanimously.",
+        "note": "自编材料，非真题原文：以上 5 句为自编例句，用于句子主干与基本成分分析；非用户当日真题文章，本组题目为自编"
       }
     },
     {
       "id": "h6-2027-06-26-english-reading-keep-w25-q4",
-      "prompt": "句4 \"The fans named the singer their favorite star.\" 按定义，their favorite star 是：",
+      "prompt": "句5 \"The committee rejected the proposal unanimously.\" 中，下列对成分的判断正确的是：",
       "options": [
-        "双宾语的直接宾语，与 the singer 并列共现",
-        "定语，限定 the singer 的所指范围",
-        "同位语，与 the singer 指同一人且可互换位置",
-        "宾语补足语，说明 the singer 被赋予的身份"
+        "rejected 的宾语是 the proposal，unanimously 是说明「以何种方式」被否决的状语",
+        "unanimously 是定语，修饰 the proposal，说明提案的内容是全票通过的",
+        "the proposal 是主语，因为 rejected 这个动作由它发出",
+        "unanimously 是宾语补足语，说明 the proposal 的最终状态"
       ],
       "answers": [
-        3
+        0
       ],
-      "explanation": "定义核对：name sb + 名词是「把某人称作什么」的宾补结构——the singer 是宾语，their favorite star 补充他获得的身份；被动检验成立：The singer was named their favorite star。「双宾语的直接宾语，与 the singer 并列」这一项错：这不是「给谁/给什么」的传递结构，star 是赋予 singer 的称呼而非另一对象；「定语，修饰 the singer」这一项错：定语须紧邻名词限定，their favorite star 在宾语之后补身份；「同位语，与 the singer 指同一人且可互换位置」这一项错：同位语须用逗号隔开、与名词并列出现，此处直接跟在 named 之后构成宾补框架。当前知识起作用的一步：用宾补定义与被动检验，把它与双宾、同位语区分。复习定位：句子主干与基本成分 · 复看「宾补 vs 同位语 vs 双宾」定义对照，用句4 做被动检验。",
+      "explanation": "【正确】句5 的主干是「The committee rejected the proposal」：The committee 是动作发出者，作主语；rejected 是谓语；the proposal 是被否决的对象，作宾语。unanimously 是副词，说明这次否决「以何种方式」进行（全体一致），修饰的是谓语 rejected，作方式状语。用剥离检验也成立：去掉 unanimously 后「The committee rejected the proposal」依然是完整句，说明它不是句子成立所必需的对象或补足成分。\n【错项】「unanimously 是定语，修饰 the proposal，说明提案的内容是全票通过的」错在把状语与定语对调：定语是修饰名词、限定名词所指范围的成分（句1 的 Several、wild，句2 的 in the mountains），而 unanimously 修饰的是动词，说明动作的方式；把它读成「提案的内容」，是把副词当成了名词的限定语。\n【错项】「the proposal 是主语，因为 rejected 这个动作由它发出」错在把施受关系弄反：提出并否决提案的是委员会，the proposal 是被否决的对象，作宾语。\n【错项】「unanimously 是宾语补足语，说明 the proposal 的最终状态」错在把状语当成补足成分：宾语补足语跟在宾语之后、补充说明宾语的性质或状态（句4 的 unfinished 就是），而 unanimously 位于宾语之前且修饰谓语，去掉它句子照样成立。\n【考点】本节点方法「区分定语与状语，判断介词短语和副词各自修饰的对象」在这一句上的具体动作：先问「它修饰的是名词还是动词」，再问「去掉它句子还成立吗」。\n【复习定位】句子主干与基本成分 · 复看「定语 vs 状语」的判定步骤：把句5 的成分逐个归位（主语 The committee、谓语 rejected、宾语 the proposal、方式状语 unanimously），再与句2 的 in the mountains（定语）对照，写下「修饰名词的是定语、修饰动词的是状语」。",
       "materials": {
         "sharedTextId": "h6-2027-06-26-english-reading-keep-w25-text-1",
-        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The fans named the singer their favorite star.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The bad weather left the match unfinished.\n句5: The committee rejected the proposal unanimously.",
+        "note": "自编材料，非真题原文：以上 5 句为自编例句，用于句子主干与基本成分分析；非用户当日真题文章，本组题目为自编"
       }
     },
     {
       "id": "h6-2027-06-26-english-reading-keep-w25-q5",
-      "prompt": "本组句子覆盖的成分要素，下列对应正确的有：",
+      "prompt": "下列对句1、句2、句3 中成分的判断，正确的有：",
       "options": [
-        "句3 的谓语是 put，宾语是 the plates，on the shelf 是地点状语",
-        "句2 中 in the mountains 是定语，修饰 the air",
-        "句1 中 Several 与 wild 都是定语，修饰 ducks",
-        "句4 的 their favorite star 与 the singer 是并列宾语"
+        "句1 中 Several 与 wild 都是定语，修饰 ducks，不进入主谓宾的核心",
+        "句2 中 in the mountains 是定语，修饰 the air，而不是说明在哪里闻的地点状语",
+        "句3 中 on the shelf 是地点状语，the plates 是 put 的宾语",
+        "句1 中 at dawn 是宾语，与 the lake 并列作 crossed 的两个宾语"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "正确项「谓语是 put，宾语是 the plates，on the shelf 是地点状语」：put 的宾语是盘子， Shelf 信息由介词短语补出；正确项「in the mountains 是定语」：它紧跟 the air、限定「山里的」空气；正确项「Several 与 wild 都是定语」：两者都修饰 ducks，不进入主干核心。「句4 的 their favorite star 与 the singer 是并列宾语」这一项错：the singer 是宾语，their favorite star 是宾语补足语，二者是从属关系不是并列关系。当前知识起作用的一步：成分定义逐条落实到词，错项正是把宾补当并列宾语。复习定位：句子主干与基本成分 · 复看「成分—定义」对照表，把四句的核心成分与修饰成分各标一遍。",
+      "explanation": "【正确】「句1 中 Several 与 wild 都是定语，修饰 ducks，不进入主谓宾的核心」成立：两个词都限定 ducks 的所指，剥掉之后主干仍是「wild ducks crossed the lake」这一结构，属修饰层。\n【正确】「句2 中 in the mountains 是定语，修饰 the air，而不是说明在哪里闻的地点状语」成立：它紧接 the air 并限定「山里的」空气；若把它读成状语，就得回答「在哪里闻」的问题，而 in the mountains 恰恰指向被闻的对象而不是闻的行为。\n【正确】「句3 中 on the shelf 是地点状语，the plates 是 put 的宾语」成立：put 的宾语是被放置的盘子（the plates），on the shelf 回答「放在哪里」，是地点状语。\n【错项】「句1 中 at dawn 是宾语，与 the lake 并列作 crossed 的两个宾语」错在把介词短语当成宾语：宾语是不带介词的名词性成分，at dawn 回答「何时穿过」，是时间状语；而且 crossed 后面只能有一个直接宾语，at dawn 也没有与 the lake 并列的资格。\n【考点】多选形态要求逐项独立成立、集合必须凑齐：前三个正确项分别落在「修饰层不进主干」「介词短语作定语还是状语」「介词短语作状语而名词作宾语」三条不同的当前知识上，缺任何一条都会漏勾。\n【复习定位】句子主干与基本成分 · 复看「成分—定义」对照表：把句1、句2、句3 的核心成分与修饰成分各标一遍，并在每处修饰成分旁注明「它修饰的是名词还是动词」。",
       "materials": {
         "sharedTextId": "h6-2027-06-26-english-reading-keep-w25-text-1",
-        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The fans named the singer their favorite star.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: Several wild ducks crossed the lake at dawn.\n句2: The air in the mountains smells fresh.\n句3: The waiter put the plates on the shelf.\n句4: The bad weather left the match unfinished.\n句5: The committee rejected the proposal unanimously.",
+        "note": "自编材料，非真题原文：以上 5 句为自编例句，用于句子主干与基本成分分析；非用户当日真题文章，本组题目为自编"
       }
     }
   ]

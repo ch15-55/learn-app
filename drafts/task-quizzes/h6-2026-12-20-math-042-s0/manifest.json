@@ -4,8 +4,8 @@
   "taskId": "h6:math-042#0",
   "assessmentId": "assess-h6-2026-12-20-math-042-s0-v1",
   "nodeId": "math-042",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第18讲「第二类曲线积分与格林公式」中「方向」小节，题稿只测参数走向与积分限、反向变号、分段与闭曲线方向，不测格林公式本身与路径无关（同小节后续小步内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二审改（中等及以上）。q1 由「单段直线求 ∫ y dx」改为两段折线分段有向可加（每段各自定方向、定积分限后再相加）；q2 由四分之一圆弧改为上半圆弧（参数区间跨过 π/2，sin t 在整个区间非负，积分区间不能只算一半），选项同步改为可逐项算出的精确值；q3 内容与答案不变（−8π），仅把两个错项的错因改写成能真正产出 −4π 与 4π 的具体操作（被积式按半径 1 取 −1 或 +1，而周长仍按半径 2 取 4π），并把正确项下标调为 2；q4 把被积式由全微分 y dx + x dy 换成 (x²+y²) dy，整题不再能一步塌缩为端点乘积之差，必须逐段按方向积分；q5 由「复述三条约定」改为必须自己算出一个具体值再判断的多选（单位圆第一象限弧段，2 真 2 假）。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 全部不变。",
   "scope": {
     "fingerprint": "0c854642abde",
     "scopeVersion": "v1",
@@ -36,12 +36,12 @@
       "id": "h6-2026-12-20-math-042-s0-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1"],
+      "currentGoals": ["G1", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-20-math-042-s0-q2",
@@ -52,7 +52,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-20-math-042-s0-q3",
@@ -74,29 +74,29 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-20-math-042-s0-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G1", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第18讲「第二类曲线积分与格林公式」→「方向」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3，fractions.Fraction 精确有理数 + math 高精度数值积分）：q1 解析式 ∫₁⁰ 2t dt = 2·(0−1/2) = −1，用 Fraction(0,1)−Fraction(1,1) 核对；q2 用中点法则 20 万段算 −∫₀^(π/2) sin²t dt 得 −0.7853981633974491，与 −π/4=−0.7853981633974483 一致；q3 顺时针参数 x=2cos t、y=−2sin t 时被积式恒为 −4，乘 2π 得 −8π=−25.132741228718345，逆时针同法得 +8π，两者互为相反数；q4 逐段核对：第一段 y=0、dy=0 贡献 0，第二段 x=1、dx=0 贡献 ∫₀² dy = 2。",
-    "result": "5 题答案与解析复核一致：q1→[3]、q2→[1]、q3→[0]、q4→[2]、q5→[0,1,2]；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选正确项覆盖 3、1、0、2 四个位置；五题均落在「方向」小节范围内。",
+    "method": "逐题独立复算（Python 3，fractions.Fraction 精确有理数 + math 高精度数值积分）：q1 逐段算 第一段 ∫₁³1dx=2、第二段 ∫₃⁴(2x−3)dx=[x²−3x]₃⁴=(16−12)−(9−9)=4，合计 6；q2 用中点法 20 万段算 −∫₀^π sin²t dt 得 −1.5707963268，与 −π/2=−1.5707963268 一致（解析式 (1/2)∫₀^π(1−cos 2t)dt=π/2 亦核验），并核对干扰项 −π/4（只算四分之一）、−2（把 sin² 当 sin）、π/2（丢负号）；q3 顺时针参数 x=2cos t、y=−2sin t 时被积式恒为 −4，乘 2π 得 −8π=−25.132741228718345，逆时针同法得 +8π，两者互为相反数，并复算「被积式按半径 1、周长按半径 2」的 −4π 与 +4π 两个错源；q4 逐段核对：第一段 y=0、dy=0 贡献 0，第二段 x=2、dy=dy 贡献 ∫₀²(4+y²)dy=8+8/3=32/3，并核对错源 8（漏 y² 项）、20/3（x² 误作 x）、8/3（漏 x² 项）；q5 用 ∫₀^(π/2)sin²t dt=π/4、∫₀^(π/2)cos²t dt=π/4 反向取负，得 −π/4 与 +π/4、+π/4 与 −π/4 四个数。",
+    "result": "5 题答案与解析复核一致：q1→[0]（6）、q2→[1]（−π/2）、q3→[2]（−8π）、q4→[3]（32/3）、q5→[0,1]；四选项互异；单选 4 题、多选 1 题与答案数一致；单选正确项覆盖 0、1、2、3 四个位置；每个数值型错项的错因都能按解析中的算式复算出该选项上的值。",
     "unverifiedFacts": [
       "张宇分册第18讲「方向」小节的页码与例题编号未核实，manifest 留空",
       "配套练习共需做 12 道，具体题号以用户所购版本为准，未预写题号"

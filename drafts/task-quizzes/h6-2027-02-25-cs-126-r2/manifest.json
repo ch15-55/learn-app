@@ -4,8 +4,8 @@
   "taskId": "h6:cs-126#r2",
   "assessmentId": "assess-h6-2027-02-25-cs-126-r2-v1",
   "nodeId": "cs-126",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮回看「TCP 流量与拥塞控制」，本稿按「适用条件与前提」角度出题，只测慢开始/拥塞避免/快重传/快恢复的触发条件、发送窗口取值与窗口演化计算，不重复基础步已覆盖的接收窗口定义与零窗口细节。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改）：按「全量审改至考研中等及以上」重写 q1、q2、q4，微修 q3、q5。q1 由「动作—触发条件配对」改为两个事件按时间顺序的逐次推演（快恢复后再超时）；q2 由快重传前提的定义原句识别改为用字节序号与重复确认语义把「3 个」这个门槛推出来；q4 由「发送窗口取小」的定义识别改为 rwnd 收缩后的多结论判断（哪一端收紧、能否改按 cwnd 发）；q3 改为门限非 2 的幂、换挡落在中间轮的边界计算，并把推导从选项文本移入解析；q5 把术语澄清与分支误配都数值化。题号、assessmentId、taskId、nodeId、scope.fingerprint 一律未动。",
   "scope": {
     "fingerprint": "ef462294d7b8",
     "scopeVersion": "v1",
@@ -27,39 +27,57 @@
     "pageNote": "页码待核实，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "分清「超时」与「连续 3 个重复确认」两种事件各自触发的处置（重置慢开始 vs 快重传快恢复）" },
-    { "id": "G2", "text": "说出快重传的触发前提（一连收到 3 个重复确认，不必等超时）" },
-    { "id": "G3", "text": "会做拥塞窗口演化计算（慢开始翻倍至 ssthresh 后转拥塞避免逐轮加 1）" },
-    { "id": "G4", "text": "掌握发送窗口 = min(rwnd, cwnd) 的含义与四种拥塞控制方法的配合" }
+    {
+      "id": "G1",
+      "text": "分清「超时」与「连续 3 个重复确认」两种事件各自触发的处置（重置慢开始 vs 快重传快恢复）"
+    },
+    {
+      "id": "G2",
+      "text": "说出快重传的触发前提（一连收到 3 个重复确认，不必等超时）"
+    },
+    {
+      "id": "G3",
+      "text": "会做拥塞窗口演化计算（慢开始翻倍至 ssthresh 后转拥塞避免逐轮加 1）"
+    },
+    {
+      "id": "G4",
+      "text": "掌握发送窗口 = min(rwnd, cwnd) 的含义与四种拥塞控制方法的配合"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-25-cs-126-r2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-25-cs-126-r2-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-25-cs-126-r2-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -68,39 +86,44 @@
     },
     {
       "id": "h6-2027-02-25-cs-126-r2-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-25-cs-126-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G4", "G1"],
+      "currentGoals": [
+        "G4",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第5章 传输层 → 「TCP 流量与拥塞控制」二轮回看）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算：q1、q2 逐项核对触发事件与处置动作的对应（超时→减半+归1+重慢开始；3 重复确认→快重传+快恢复减半不归 1），确认干扰项分别是把对方路径、流量控制零窗口、应用层积压错配到此处的结果；q3 用整数逐轮模拟 cwnd 演化：1→2→4→8（达 ssthresh=8 转拥塞避免）→9→10，复算得 5 个 RTT 后为 10 MSS，并复核 16（无视门限）、8（误以为停滞）、32（把加法当翻倍）三个错源；q4 逐项核对 min(rwnd, cwnd) 的取小逻辑；q5 逐项判定「慢」的语义、ssthresh 减半的记录作用、快恢复后直接进拥塞避免与「3 重复确认归 1」的错配。",
-    "result": "5 题答案与解析复核一致；cwnd 演化复算 1→2→4→8→9→10（Python 整数逐轮模拟）得 10 MSS 正确；四选项互异；单选 4 题（正确项分布 1/2/0/3 共 4 个位置）、多选 1 题，与答案数一致；五题全部落在「TCP 流量与拥塞控制」二轮范围内",
+    "method": "逐题盲解后独立复算（Python 逐步推演）：q1 按事件顺序推演——快恢复取半 20÷2=10 得 ssthresh=10、cwnd=10 并转拥塞避免，随后超时再取半 10÷2=5 得 ssthresh=5、cwnd=1；并核验三个错项的算式（cwnd 归 1 提前、门限不减半、第二次不处理）。q2 由序号推演：52–100 共 49 个失序报文段各触发一次重复确认，说明单个重复确认可能只是乱序，第三个重复确认才构成丢包判定；q3 逐步推演 1→2→4→8→(截断到 12)→13，并核验 16/12/14 三条错源。q4 用 min(5000,2000)=2000 与「cwnd 未变说明网络侧未更拥塞」两条分别核对；q5 逐项按「超时 → 8/1」与「三重复确认 → 8/8」核对，并核对两个错误项的分支归属。",
+    "result": "5 题答案与解析逐条复核一致；四选项互异、无「以上皆非」类表述；单选 3 题、多选 2 题，答案项数与题型一致；单选答案下标落在 1、1、3 三个位置，多选落在 0、1 与 0、1；五题均落在「TCP 流量与拥塞控制」范围内，未引入 TCP 实现差异、Reno/NewReno 对比或 QUIC。",
     "unverifiedFacts": [
-      "王道指南第5章具体页码未核实，manifest 留空",
-      "拥塞控制各小节在纸书中的准确划分与门限取值约定（MSS 计数口径）以用户所购版本为准"
+      "王道指南第5章相关小节的具体页码与例题题号未逐题核实，manifest 留空",
+      "快重传「一连 3 个重复确认」的表述按通用 408 口径给出，未核对用户所购教材原文措辞"
     ]
   },
   "prewritten": true,

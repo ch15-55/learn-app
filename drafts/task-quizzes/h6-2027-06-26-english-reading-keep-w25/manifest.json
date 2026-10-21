@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W25",
   "assessmentId": "assess-h6-2027-06-26-english-reading-keep-w25-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「定义与要素（第11份，循环回第1档、素材全新）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二 2026-10-21 全量审改至考研中等及以上）：q1 由「问宾语定义」重写为在句1 上安放成分并说明依据；q2 由「给简单句标主谓宾」重写为句4 上的剥离检验（the match 与 unfinished 是并列宾语还是宾补）；q3 保留考点与答案，重写解析并把正确项由「说明 the air 的气味状态」改为「说明主语的状态」以修掉长度泄答（改前正确项平均长 ÷ 错项平均长 = 1.64 > 1.6）；q4 因句4「name sb + 称号」在宾补与双宾两读法下都能成立、答案不唯一，改用句5 \"The committee rejected the proposal unanimously.\" 考查定语与状语的分辨，干扰项全部换成站得住的错误路径；q5 由多选改为覆盖句1、句2、句3 的成分对应，唯一错项不再依赖有争议的句4 结构分析。共享例句由 4 句扩为 5 句并全部标「自编材料，非真题原文」。manifest 难度标签全部改为 2（原五题标 1，标签已废止）。assessmentId/taskId/nodeId/scope.fingerprint 一律未动。",
   "scope": {
     "fingerprint": "d50a799f4292",
     "scopeVersion": "v1",
@@ -44,28 +44,29 @@
     {
       "id": "h6-2027-06-26-english-reading-keep-w25-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-26-english-reading-keep-w25-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
-        "G1"
+        "G1",
+        "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-26-english-reading-keep-w25-q3",
@@ -77,21 +78,21 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-26-english-reading-keep-w25-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
-        "G2"
+        "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-26-english-reading-keep-w25-q5",
@@ -104,22 +105,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
     "materials": {
       "sharedTextId": "h6-2027-06-26-english-reading-keep-w25-text-1",
-      "note": "自编精读例句（4句），非用户当日真题文章"
+      "note": "自编材料，非真题原文：以上 5 句为自编例句，用于句子主干与基本成分分析；非用户当日真题文章"
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
+    "method": "逐题独立复核：q1 对照句1 确认 the lake 是 crossed 的宾语（动作由野鸭发出、被穿过的是湖），并核对施受对调、定语、宾补三条错因；q2 对句4 做剥离检验——去掉 unfinished 后「The bad weather left the match」仍成立，故 unfinished 是宾补而非与 the match 并列的第二个宾语，并核对「形容词不能作宾语」「定语位置在名词前」两条错因；q3 核对 smell 在句2 中是系动词、fresh 是表语，并核对 in the mountains 是定语；q4 对句5 核对 the proposal 是 rejected 的宾语、unanimously 是修饰谓语的方式状语，并核对「状语误作定语」「施受对调」「副词误作宾补」三条错因；q5 对句1、句2、句3 逐项独立判定（三个正确项 + 一个把 at dawn 当宾语的错项）。另核对：四选项互异、无位置指代、无跨题指代、答案数与题型一致、逐题复算「正确项平均长 ÷ 错项平均长」≤ 1.6（q3 改前为 1.64，本轮已修）、单选正确项覆盖 4 个不同下标。本稿无计算题，不涉及数值复算。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内；共享例句为自编材料并已标注「自编材料，非真题原文」；本轮已把原五题的 difficulty=1 标签改为 2，全卷 difficulty 仅取 2。",
     "unverifiedFacts": [
       "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
       "本组例句为自编，非用户当日所读真题文章原文"

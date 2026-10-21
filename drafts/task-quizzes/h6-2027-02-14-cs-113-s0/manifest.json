@@ -4,8 +4,8 @@
   "taskId": "h6:cs-113#0",
   "assessmentId": "assess-h6-2027-02-14-cs-113-s0-v1",
   "nodeId": "cs-113",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「分区」的本小节讲解与例题，题稿只测固定/动态分区定义、内部/外部碎片、动态分区分配算法（首次/最佳/最坏适应）追踪与缺点、紧凑技术，不测分页分段与地址变换（后续小步覆盖）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二 2026-10-21 全量审改至考研中等及以上）：q1 由「选定义句」重写为固定分区具体场景题（三个固定边界、150KB 作业占用 200KB 分区），必须同时用到划分时机与碎片位置两条轴；q2 由「认碎片定义」重写为动态分区三次分配的追踪题，须自己推出 2K 与 5K 两处空闲共 7K 且全在分区之外；q3 保留题面与答案，只把第三个干扰项（28K 剩 18K）的错因由现象性描述改为具体错误路径「把首次适应当成从高地址端向低地址扫描」，并补上 Python 复算结论；q4 保留题面与答案（内容判断为中等），只把已废止的 difficulty=1 标签改为 2；q5 保留三条正确项，把唯一错项换成需要推理才能否掉的「内部碎片随作业数累积」这一说法。manifest 难度标签全部取 2。assessmentId/taskId/nodeId/scope.fingerprint 一律未动。",
   "scope": {
     "fingerprint": "c0290a0f32da",
     "scopeVersion": "v1",
@@ -41,19 +41,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-14-cs-113-s0-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-14-cs-113-s0-q3",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-14-cs-113-s0-q5",
@@ -86,18 +86,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第3章 内存管理 → 「分区」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python 独立复算 q3 的三种分配算法追踪：空闲分区按地址序 20K/45K/12K/28K，10K 作业——首次适应取第一个满足者 20K 剩 10K；最佳适应取最小满足者 12K 剩 2K；最坏适应取最大者 45K 剩 35K；三个干扰项分别对应最佳、最坏的结果与「跳过首分区」误判。q1 对照两种方式的划分时机核对；q2 核对碎片位置（分区内/分区外）；q4 沿「选最小→剩零头→难再分配」因果链核对；q5 逐条核对动态分区性质与碎片归属。",
-    "result": "q3 答案「20K 分区剩 10K」复算成立，干扰项 12K/45K/28K 各有明确错源；其余四题答案与解析复核一致；四选项互异；单选4题、多选1题；答案下标覆盖 0/1/2/3；五题全部落在「分区」小节范围内，未涉及分页分段与地址变换",
+    "method": "用 Python 独立复算全部涉及数值的三题：q1 固定分区（200KB 分区装 150KB 作业 → 分区内剩 50KB）；q2 动态分区追踪（空闲区 50K、40K，依次装 30K→余 20K、18K→余 2K、35K→余 5K，最终空闲 2K+5K=7K，全在已分配分区之外）；q3 三种分配算法（首次取地址序第一个满足者 20K 剩 10K、最佳取最小满足者 12K 剩 2K、最坏取最大者 45K 剩 35K、反向从高地址端扫描取 28K 剩 18K）。q1 按「划分时机 + 碎片位置」两条轴核对四个选项；q4 沿「选最小→剩零头→难再分配」因果链核对；q5 逐条核对动态分区性质与碎片归属，并确认新错项的排除依据（内部碎片不随作业数累积）。另核对四选项互异、单选 4 题多选 1 题、答案下标 0/1/3 与多选 [0,1,2]、解析四段齐全且按内容引用选项。",
+    "result": "五题答案与解析复核一致；q2 的每个数值（2K、5K、7K）均由 Python 复算产生，q3 的四个数值（10K、2K、35K、18K）亦由复算产生，错因与数值一一对应；四选项互异；答案下标覆盖 0/1/3；五题全部落在「分区」小节范围内，未涉及分页分段与地址变换；本轮已把原 q1、q4 的 difficulty=1 标签改为 2，全卷 difficulty 仅取 2。",
     "unverifiedFacts": [
       "王道指南内存管理小节具体页码未核实，manifest 留空",
       "「分区」小节在纸书中的准确段落划分以用户所购版本目录为准"

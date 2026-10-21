@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W23",
   "assessmentId": "assess-h6-2027-06-08-english-reading-keep-w23-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「数值/过程追踪（第9份，素材全新）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改）：按「全量审改至考研中等及以上」重写 q5，微修 q1–q4 并更换全部自编材料。原 4 句例句过短且句末 suddenly 语序不自然，本版改用 6 句自编长句（含双宾、宾补、两个后置定语、系动词表语、双宾＋原因状语等易混结构），全部标注「自编，非真题原文」；q1–q4 随之更换题面与选项（考点不变：谓语类型与主干、双宾、宾补与表语、定语与状语），q5 由「回查前四题结论」改为在两句新句子上独立判断，避免同卷复述。题号、assessmentId、taskId、nodeId、scope.fingerprint 一律未动。",
   "scope": {
     "fingerprint": "9dffc0423556",
     "scopeVersion": "v1",
@@ -55,8 +55,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-08-english-reading-keep-w23-q2",
@@ -68,8 +68,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-08-english-reading-keep-w23-q3",
@@ -81,8 +81,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-08-english-reading-keep-w23-q4",
@@ -94,8 +94,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-08-english-reading-keep-w23-q5",
@@ -108,11 +108,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
@@ -122,11 +122,11 @@
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
+    "method": "逐题回到自编原文核对：q1 用「chase 及物 → 必须接宾语 → 介词短语只能作状语」链条判定，并验证被动还原与主干保留 the dog；q2 用「给谁—给什么」两问定位，并验证改写 handed a short worksheet and a pencil to each of us 句意不变；q3 用被动还原 The treatment was found promising、The plan was declared workable 确认两处均为宾补，并核对句中没有系动词故无表语位置；q4 先否定 apologised 的及物性，再按「限定名词/修饰动词」把四个介词短语分类，主语核心保留 the manager；q5 在两句新句子上独立判断：句5 双宾＋原因状语并作 to 改写检验，句6 为 seem + 表语结构，其错误项「主干是 The new rule」漏掉系动词与表语。",
+    "result": "5 题答案与解析逐条复核一致；四选项互异；单选 4 题、多选 1 题，答案项数与题型一致；单选答案下标落在 0、0、0、0 与多选的 0、1、2 四个位置；六句材料全部为自编并在 materials.note 中标明「自编，非真题原文」；五题答案都能由给定文本唯一推出，未考词表成员身份；未引入从句以外的未学语法现象。",
     "unverifiedFacts": [
-      "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
-      "本组例句为自编，非用户当日所读真题文章原文"
+      "节点「句子主干与基本成分」在纸书中的具体页码与例句未逐句核实，manifest 留空",
+      "六句例句为自编材料，不对应任何真题原文或教材例句"
     ]
   },
   "prewritten": true,

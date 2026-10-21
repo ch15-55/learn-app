@@ -4,8 +4,8 @@
   "taskId": "h6:math-044#0",
   "assessmentId": "assess-h6-2026-12-22-math-044-s0-v1",
   "nodeId": "math-044",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第18讲「斯托克斯公式与路径无关」中「旋度」小节，题稿只测旋度的分量公式、方向与模、无旋条件，不测斯托克斯公式本身与路径无关/势函数（同小节后续小步内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二「全量审改至考研中等及以上」审改）：q3 由「辨认旋度定义句」改为必须自己算出旋度、再判断其模与方向并与梯度、|F| 区分的题（取 F = (−y, x, 1)，M 为原点），使「方向与模」这一目标真正落到分量计算与方向核对上；q1 只把六个交叉偏导逐行写实，便于复算；q5 把 u = x²y + yz 的验证例子写进正确项推导，并补出「F 换成 −F 时每个偏导都变号」的推理。当日只读范围（第18讲「旋度」小节）、三项目标、题号、assessmentId、taskId、nodeId、unitId 与 scope.fingerprint 均未改动；仍不测斯托克斯公式本身与路径无关/势函数。",
   "scope": {
     "fingerprint": "c6aa3afe876c",
     "scopeVersion": "v1",
@@ -27,16 +27,27 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "写出旋度的三个分量，明确每个分量是两个交叉偏导之差" },
-    { "id": "G2", "text": "说明旋度的方向与模（环量面密度最大值与对应法向），并与梯度区分" },
-    { "id": "G3", "text": "计算具体向量场的旋度，并由旋度为零反求参数条件" }
+    {
+      "id": "G1",
+      "text": "写出旋度的三个分量，明确每个分量是两个交叉偏导之差"
+    },
+    {
+      "id": "G2",
+      "text": "说明旋度的方向与模（环量面密度最大值与对应法向），并与梯度区分"
+    },
+    {
+      "id": "G3",
+      "text": "计算具体向量场的旋度，并由旋度为零反求参数条件"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-22-math-044-s0-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
@@ -47,7 +58,10 @@
       "id": "h6-2026-12-22-math-044-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -57,19 +71,23 @@
     {
       "id": "h6-2026-12-22-math-044-s0-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-22-math-044-s0-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -80,7 +98,10 @@
       "id": "h6-2026-12-22-math-044-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -88,15 +109,15 @@
       "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第18讲「斯托克斯公式与路径无关」→「旋度」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3，中心差分步长 1×10⁻⁵ 独立验算旋度，再与解析式逐分量比对）：q1 在点 (0.3,0.7,1.1) 得 (−1.0000000000, −1.0000000000, −0.9999999999)，与 (−1,−1,−1) 一致；q2 在点 (1.2,0.8,0.5) 得 (−0.6399999999, −0.2500000000, −1.4399999999)，与解析式 (−y²,−z²,−x²) 的 (−0.64,−0.25,−1.44) 一致；q4 取 a=b=2 得旋度 z 分量 1.1×10⁻¹¹（即 0），取 a=2、b=3 得 z 分量为 1.0，确认条件为 a=b；q3、q5 按定义与线性性质逐项判定。",
-    "result": "5 题答案与解析复核一致：q1→[1]、q2→[3]、q3→[0]、q4→[2]、q5→[0,1,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选正确项覆盖 1、3、0、2 四个位置；五题均落在「旋度」小节范围内。",
+    "method": "本轮用 sympy 独立求导复算（对 F = (−y, x, 1) 先代入再求偏导，避免先后次序错误）：得 rot F = (0, 0, 2)、|rot F| = 2；M = 原点时 F(M) = (0, 0, 1)、|F| = 1，且 rot F 与 F 的点积为 2 ≠ 0，故「方向总与 F 垂直」被证伪；q1、q2、q4、q5 沿用上一版的中心差分验算（q1 得 (−1.0000000000, −1.0000000000, −0.9999999999)，q2 得 (−0.6399999999, −0.2500000000, −1.4399999999)，q4 取 a=b=2 得旋度 z 分量 1.1×10⁻¹¹）。",
+    "result": "5 题答案与解析复核一致：q1→[1]、q2→[3]、q3→[0]、q4→[2]、q5→[0,1,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选正确项覆盖 1、3、0、2 四个位置；逐题用时 2.0 + 2.0 + 2.0 + 1.5 + 2.0 = 9.5，与 totalEstimatedMinutes 一致；五题均落在「旋度」小节范围内，未引入斯托克斯公式、路径无关与势函数。",
     "unverifiedFacts": [
       "张宇分册第18讲「旋度」小节的页码与例题编号未核实，manifest 留空",
       "配套练习共需做 12 道，具体题号以用户所购版本为准，未预写题号"

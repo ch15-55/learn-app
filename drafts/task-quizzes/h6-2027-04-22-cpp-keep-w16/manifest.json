@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W16",
   "assessmentId": "assess-h6-2027-04-22-cpp-keep-w16-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 16 份，再入角度档位第 1 档「定义与要素」但素材全新：考源文件、可执行文件、std:: 限定符、cin/cout 流对象与名字规则的准确定义，与第 6、11 份稿（编译器/链接器/预处理/main）的具体内容不重复。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改）：按「全量审改至考研中等及以上」重写全部五题。q1 由源文件定义原句识别改为「改名—编译—运行」现象与文件角色的对应；q2 由可执行文件定义原句识别改为由三条可观察现象反推文件类型；q3 由 std:: 含义的定义识别改为四种写法逐个真编译后的通过/报错判断；q4 由 cin/cout 分工的背诵题改为把 std::cin 误写成 std::cout 后的真实编译结论；q5 由名字规则的记忆题改为四行代码逐行真编译后的合法性判断。五题全部标注（C++17），证据为本机 g++ -std=c++17 -Wall -Wextra 的真实命令与输出。题号、assessmentId、taskId、nodeId、scope.fingerprint 一律未动。",
   "scope": {
     "fingerprint": "aac2cbf254b4",
     "scopeVersion": "v1",
@@ -47,7 +47,7 @@
   "questions": [
     {
       "id": "h6-2027-04-22-cpp-keep-w16-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": [
         "G1"
@@ -55,74 +55,74 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-22-cpp-keep-w16-q2",
-      "type": "单选",
-      "mode": "概念",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-22-cpp-keep-w16-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-22-cpp-keep-w16-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-22-cpp-keep-w16-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [1]；与节点「源文件是文本代码文件」的定义一致；答案 [0]；与节点「编译产物=机器指令程序」的定义一致；答案 [2]；与节点「std 是标准库名字空间」的讲解一致；答案 [1]；与节点「cin 读入、cout 输出」的讲解一致；答案 [0,1,2]；错误项与「std 由标准库提供」矛盾；g++ 实测 Std 报错。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "本机 g++ 8.1.0 (MinGW-W64) 真编译，命令统一为 g++ -std=c++17 -Wall -Wextra <file>.cpp -o <file>，并记录退出码与诊断原文：ok1.cpp（int a = 1; int A = 2;）退出码 0、运行输出 1 2；sum.cpp（std::cin >> a >> b; std::cout << a + b;）退出码 0，重定向输入 3 4 后输出 7；ok3.cpp（std::cout << 1;）与 ok4.cpp（using namespace std; 后的 cout << 1;）退出码均为 0；err1.cpp（std::Cout）退出码 1，诊断 error: 'Cout' is not a member of 'std' 并提示 suggested alternative: 'cout'；err2.cpp（Std::cout）退出码 1，诊断 error: 'Std' has not been declared；err3.cpp（int for = 5;）退出码 1，诊断 error: expected unqualified-id before 'for'；swap.cpp（std::cout >> a >> b）退出码 1，诊断 error: no match for 'operator>>' (operand types are 'std::ostream' and 'int')；ok2.cpp（std::cout << std::cout）退出码 1，同类 no match 诊断。据此更正了阶段一意见中「cout 支持 >> 」「cout 对象可以输出」两点与实测不符的说法，并据此把 q4、q5 的选项与解析改成实测结论。",
+    "result": "5 题答案与解析逐条复核一致；四选项互异；多选 3 题、单选 2 题，答案项数与题型一致；答案下标分布在 1、3、1、2、1、2 多个位置；五题均落在「编译运行与输入输出」范围内，未引入类、模板、指针等未在本小步范围内的特性。",
     "unverifiedFacts": [
-      "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
-      "同节点其余日期题稿的具体题目内容以各稿文件为准"
+      "节点「编译运行与输入输出」在纸书中的具体页码与例题题号未逐题核实，manifest 留空",
+      "q3、q4、q5 的编译结论依赖本机 g++ 8.1.0 (MinGW-W64) 与其 libstdc++，其它编译器版本的诊断文字可能略有差异，题目只考查「通过/报错」这一结论本身"
     ]
   },
   "prewritten": true,

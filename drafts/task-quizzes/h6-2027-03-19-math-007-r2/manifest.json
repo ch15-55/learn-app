@@ -4,8 +4,8 @@
   "taskId": "h6:math-007#r2",
   "assessmentId": "assess-h6-2027-03-19-math-007-r2-v1",
   "nodeId": "math-007",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮）；本小步为「解析几何基础」的适用条件与易混点回看，题稿按「成立条件与前提」角度分工：只测圆的一般式条件、配方求圆心半径、直线与圆相切的判别式条件、圆锥曲线标准形与焦点轴，素材与同节点基础稿（h6-2026-11-03-math-007-s0，只读「直线」）完全不同。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二审改（中等及以上）。q1 由「求 m 范围」改为对 m<5 / m=5 / m>5 三段分类判断的多选（配方后 r² 的三段结论一次用齐）；q2 由「读出圆心半径」改为「已知点 P(m,−1) 在圆上求 m」（配方→代入→解一元二次→讨论根的个数，五个步骤有依赖）；q3 由「求相切时的截距 b」改为「直线族 y=kx+1 与圆的恒定位置关系」（化简判别式 Δ=16k²+12>0 并用圆内点几何复核）；q4 由「判断给定方程的类型」改为「选出焦点在 y 轴上的双曲线」（必须真正做一次带负号的通分）；q5 去掉「只要……就一定」的绝对化措辞，把三条判据并置为 2 真 2 假，且不再与 q4 逐字复述。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 全部不变。",
   "scope": {
     "fingerprint": "30e0c2ad62c7",
     "scopeVersion": "v1",
@@ -36,14 +36,14 @@
   "questions": [
     {
       "id": "h6-2027-03-19-math-007-r2-q1",
-      "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G1"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题全空，无任何已学证据；本稿为预写稿，前序任务（math-007#0）尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-19-math-007-r2-q2",
@@ -54,23 +54,23 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-03-19-math-007-r2-q3",
       "type": "单选",
-      "mode": "计算",
+      "mode": "推断",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-03-19-math-007-r2-q4",
       "type": "单选",
-      "mode": "推断",
+      "mode": "计算",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
@@ -82,23 +82,23 @@
       "id": "h6-2027-03-19-math-007-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5", "G1", "G4"],
+      "currentGoals": ["G5", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的只读范围（数学预备知识 → 解析几何基础，二轮回看适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python + fractions.Fraction 精确复算：q1 配方得 (x−1)²+(y+2)²=5−m，逐一取 m=4、5、6、−6 算右边为 1、0、−1、11，确认只有 m<5 时 r²>0；q2 由 4+9+3=16 得 r²=16、r=4，圆心取 (2,−3)；q3 代入得 2x²+2bx+b²−4=0，Δ=4b²−8(b²−4)=32−4b²，令其为零得 b²=8，并核对 b²=2、4、16 时 Δ 分别为 24、16、−32，均不为零；q4 两边除 36 得 x²/9−y²/4=1，差式故为双曲线，正项为 x² 故焦点在 x 轴，c²=9+4=13；q5 以 x²+y²+1=0 说明 D、E、F 不全为零却无轨迹，并核对双曲线焦点由正项而非分母大小决定。",
-    "result": "5 题答案与解析复核一致：q1=[1]（m<5）；q2=[3]（圆心 (2,−3)、半径 4）；q3=[0]（b=±2√2）；q4=[2]（焦点在 x 轴上的双曲线）；q5=[0,1,2]。四选项互异，单选 4 题答案位置覆盖 1、3、0、2 四个下标。",
+    "method": "用 Python + fractions.Fraction 精确复算并逐项核验干扰项：q1 配方得 (x−1)²+(y+2)²=5−m，逐一取 m=4、5、6 算右边为 1、0、−1，确认 m<5 是圆（圆心 (1,−2)）、m=5 退化为点 (1,−2)、m=6 无实轨迹；q2 配方得 (x−2)²+(y+3)²=16，代入 P(m,−1) 得 (m−2)²=12，m=2±2√3（2+2√3≈5.464、2−2√3≈−1.464），并核验四个干扰项 2+2√3、2−2√3（漏根）与 2±4（把半径当偏移量）各自的成因；q3 代入得 (1+k²)x²+2kx−3=0，Δ=16k²+12，取 k=0、1、−3 分别为 12、28、156，全部大于零，并用「直线恒过圆内点 (0,1)，1<4」作几何复核；q4 四个方程逐一通分：4x²−9y²=−36 → y²/4−x²/9=1（焦点 y 轴，真）、9x²−4y²=36 → x²/4−y²/9=1（焦点 x 轴）、x²/4+y²/9=1（椭圆）、4x²+9y²=36 → x²/9+y²/4=1（椭圆）；q5 用 x²/4−y²/9=1（a<b 但焦点仍在 x 轴）与 x²/4+y²/9=1（9>4，长轴 y 轴，焦点在 y 轴）两个反例判真伪。",
+    "result": "5 题答案与解析复核一致：q1=[0,1]（m<5 为圆且圆心 (1,−2)；m=5 退化为点 (1,−2)）；q2=[0]（m=2±2√3）；q3=[2]（对任意实数 k 恒相交）；q4=[3]（4x²−9y²=−36）；q5=[0,2]。四选项互异；单选 3 题答案位置覆盖 0、2、3 三个下标，多选 2 题分别落在 {0,1} 与 {0,2}；长度泄答比逐题均不超过 1.3。",
     "unverifiedFacts": [
       "《零基础通关讲义》中「解析几何基础」二轮复习部分的页码与例题题号未核实，manifest 留空",
       "二轮强化练习的实际题量以用户持有版本为准"
