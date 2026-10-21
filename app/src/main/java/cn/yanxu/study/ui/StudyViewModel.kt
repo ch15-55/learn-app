@@ -809,6 +809,14 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private val aiCredentialMutex=Mutex()
     /** D02：所有会话落盘串行化；回复完成只合并它自己的那条消息，不再整份旧会话盖掉较新的草稿。 */
     private val chatMutex=Mutex()
+    /**
+     * 会话列表（chatSessions）的写入串行化。
+     *
+     * 聊天页进入时 refreshChats 与 newChat 会同时启动：refreshChats 用的是一次可能**早于**
+     * newChat 提交的库读取，若整体覆盖列表就会把刚建的会话抹掉，用户第一条消息随即收到
+     * "会话已不存在，请新建对话"。锁只包住列表写入，不包住库读取，读取仍然并行。
+     */
+    private val chatListMutex=Mutex()
 
     fun hasAiKey()=aiKeys.hasKey()
     fun isCurrentAiCredential(id:String)=id.isNotBlank() && id==aiKeys.credentialId() && hasAiKey()
@@ -907,7 +915,12 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             repaired.filterIndexed{i,s->s!=list[i]}.forEach{s->
                 runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(s)}}}
             }
-            chatSessions.value=repaired.sortedByDescending{it.updatedAt}
+            chatListMutex.withLock{
+                // 这次读取可能早于并发新建的会话提交：整体覆盖会把刚建的会话整个抹掉。
+                // 保留当前列表里这次没读到的会话；已经被删掉的会话不在当前列表里，不会被复活。
+                val keep=chatSessions.value.filter{session->repaired.none{it.id==session.id}}
+                chatSessions.value=(repaired+keep).sortedByDescending{it.updatedAt}
+            }
         }
     }
 
@@ -915,8 +928,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch{
             try{
                 val session=withContext(Dispatchers.IO){repo.newChatSession(context)}
-                chatSessions.value=listOf(session)+chatSessions.value.filter{it.id!=session.id}
-                onReady(session.id)
+                chatListMutex.withLock{
+                    chatSessions.value=listOf(session)+chatSessions.value.filter{it.id!=session.id}
+                    onReady(session.id)
+                }
             }catch(e:Exception){
                 if(e is CancellationException)throw e
                 onError(inputError(e))
@@ -929,7 +944,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         chatDraftJobs.remove(sessionId)?.cancel()
         viewModelScope.launch{
             runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.deleteChatSession(sessionId)}}}
-            chatSessions.value=chatSessions.value.filterNot{it.id==sessionId}
+            chatListMutex.withLock{chatSessions.value=chatSessions.value.filterNot{it.id==sessionId}}
         }
     }
 
