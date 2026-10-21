@@ -1,7 +1,7 @@
 {
  "note": "本清单是**复核候选**，不是缺陷结论。「非答案选项的文本逐字出现在解析【正确】段」既可能是真矛盾（答案键指错），也可能是正常文风（子串碰撞、中间量被顺带写出）。必须逐条读题判定：若【正确】段确实在陈述一个非答案选项的内容，判为「答案键与解析自相矛盾」；若只是顺带提到中间量或用了否定式，判为正常。",
  "tool": "tools/check_answer_key_alignment.py",
- "totalCandidates": 31,
+ "totalCandidates": 29,
  "candidates": [
   {
    "sourceFile": "drafts/quiz-rework/cs/cs-081.json",
@@ -246,24 +246,6 @@
    ]
   },
   {
-   "sourceFile": "drafts/quiz-rework/math/math-005.json",
-   "questionId": "math-005-c2",
-   "prompt": "sin15° 的值是？",
-   "answers": [
-    2
-   ],
-   "options": [
-    "(√6+√2)/4",
-    "(√2−√6)/4",
-    "(√6−√2)/4",
-    "(√3−1)/2"
-   ],
-   "flags": [
-    "非答案选项的文本逐字出现在解析【正确】段：'(√2−√6)/4'",
-    "非答案选项的文本逐字出现在解析【正确】段：'(√3−1)/2'"
-   ]
-  },
-  {
    "sourceFile": "drafts/quiz-rework/math/math-012.json",
    "questionId": "math-012-q1",
    "prompt": "设 f(x) 在 x=a 的某邻域内有定义，则 f 在 x=a 处连续的充要条件是？",
@@ -403,23 +385,6 @@
    ]
   },
   {
-   "sourceFile": "drafts/quiz-rework/math/math-057.json",
-   "questionId": "math-057-c3",
-   "prompt": "设 P(A)=1/2，P(B)=2/3，则 P(A|B) 的取值范围是？",
-   "answers": [
-    3
-   ],
-   "options": [
-    "[1/6,1/2]",
-    "[1/3,2/3]",
-    "[1/4,1/2]",
-    "[1/4,3/4]"
-   ],
-   "flags": [
-    "非答案选项的文本逐字出现在解析【正确】段：'[1/6,1/2]'"
-   ]
-  },
-  {
    "sourceFile": "drafts/quiz-rework/math/math-063.json",
    "questionId": "math-063-a2",
    "prompt": "某元件寿命的均值为 100 小时，标准差为 20 小时。抽取 100 个元件，用中心极限定理近似求样本均值超过 102 小时的概率（Φ(1)=0.8413）。",
@@ -550,16 +515,6 @@
     ]
    }
   ],
-  "phase1-read-05": [
-   {
-    "sourceFile": "drafts/quiz-rework/math/math-005.json",
-    "questionId": "math-005-c2",
-    "flags": [
-     "非答案选项的文本逐字出现在解析【正确】段：'(√2−√6)/4'",
-     "非答案选项的文本逐字出现在解析【正确】段：'(√3−1)/2'"
-    ]
-   }
-  ],
   "phase1-read-06": [
    {
     "sourceFile": "drafts/quiz-rework/cs/cs-095.json",
@@ -573,15 +528,6 @@
     "questionId": "math-031-c1",
     "flags": [
      "非答案选项的文本逐字出现在解析【正确】段：'50−40e'"
-    ]
-   }
-  ],
-  "phase1-read-07": [
-   {
-    "sourceFile": "drafts/quiz-rework/math/math-057.json",
-    "questionId": "math-057-c3",
-    "flags": [
-     "非答案选项的文本逐字出现在解析【正确】段：'[1/6,1/2]'"
     ]
    }
   ],
@@ -805,25 +751,6 @@
     "questionId": "cs-116-c3",
     "flags": [
      "非答案选项的文本逐字出现在解析【正确】段：'25600 个'"
-    ]
-   }
-  ],
-  "phase2-rewrite-05": [
-   {
-    "sourceFile": "drafts/quiz-rework/math/math-005.json",
-    "questionId": "math-005-c2",
-    "flags": [
-     "非答案选项的文本逐字出现在解析【正确】段：'(√2−√6)/4'",
-     "非答案选项的文本逐字出现在解析【正确】段：'(√3−1)/2'"
-    ]
-   }
-  ],
-  "phase2-rewrite-07": [
-   {
-    "sourceFile": "drafts/quiz-rework/math/math-057.json",
-    "questionId": "math-057-c3",
-    "flags": [
-     "非答案选项的文本逐字出现在解析【正确】段：'[1/6,1/2]'"
     ]
    }
   ],
