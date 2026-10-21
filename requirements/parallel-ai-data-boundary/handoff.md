@@ -37,4 +37,10 @@
 
 - 本线只按所有权路径提交（`requirements/parallel-ai-data-boundary/` + 两个新增测试文件），**不 `git add .`**、不提交他人暂存内容。
 - 分支：沿用现场共享分支 `task/app-fix-2.0.17-r217-and-assets`（本线未新建/切换分支、未合 main）。
-- 推送结果与 SHA 见本文件末尾的「提交与推送记录」段，以及 `git ls-remote` 核对结果。
+- 提交与推送记录：
+  - 提交：`bcf9e9e55ae089408e7a3c2bf0c163aa04e7de7e` — `test(ai): add AI local-data modification boundary audit (parallel C)`（7 files, 750 insertions，只含本线所有权路径）
+  - 推送：`git push origin task/app-fix-2.0.17-r217-and-assets` → `063702e..bcf9e9e`，**成功**
+  - 远端核对：`git ls-remote origin refs/heads/task/app-fix-2.0.17-r217-and-assets` = `bcf9e9e55ae089408e7a3c2bf0c163aa04e7de7e`，与本地 HEAD 一致
+  - 提交前检查：`python tools/git_backup_check.py` → `STAGED_CHECK files=7 bytes=51405 problems=0`；`git diff --cached --check` 无告警
+  - 状态区分：以上为**工作区备份快照 + 已测试交付**；本线**未发布**任何安装包（不负责发版，`dist/` 未动）
+- 注意：被测源码是**构建当时的工作区内容**（当时 HEAD `f393d4f` + 其它线未提交改动）；这些改动随后由其它线提交，本线提交为 `bcf9e9e`，**本线未在新 HEAD 上重新构建**。

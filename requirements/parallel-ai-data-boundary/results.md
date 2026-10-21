@@ -8,7 +8,7 @@
 
 | 项 | 实际值 |
 |---|---|
-| 源码基线 | HEAD `f393d4f`（`docs: separate parallel question authoring, independent review, and AI boundary audits`）**之上叠加工作区未提交改动**（工作区含其它线改动，见 `handoff.md` 风险段） |
+| 源码基线 | 构建当时的工作区内容：HEAD `f393d4f` **+ 其它线当时的未提交改动**。这些改动随后由其它线提交（分支 HEAD 已前进），本线提交为 `bcf9e9e`，**未在新 HEAD 上重新构建**（见 `handoff.md` 风险段 R3） |
 | 设备包 | `app-debug.apk`，SHA-256 `8619FD0B634CC4CA2891026A799C84212BA12861E2E24F202EEC6B3A70516B6F` |
 | 测试包 | `app-debug-androidTest.apk`，SHA-256 `229EED1B8BFF237327C2E77E4CC5E87B4282045D50187A7A9CD79B5097FEEB23` |
 | 包类型 | **debug 构建，不是 release 正式包**（`dist/` 里仍是 2.0.17 正式包，其测试包不含本线用例；本线不重建/覆盖 `dist/`） |
