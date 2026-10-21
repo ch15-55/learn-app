@@ -110,7 +110,7 @@ $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
 .\gradlew.bat :app:testDebugUnitTest --console=plain --no-daemon
 ```
 
-- **读了多少 / 期望多少**：按 `test-results/testDebugUnitTest/*.xml` 逐个统计为 **637 个用例 / 86 个测试类**，期望 637（本模块现有全部 JVM 单测）。
+- **读了多少 / 期望多少**：按 `test-results/testDebugUnitTest/*.xml` 逐个统计为 **636 个用例 / 85 个测试类**，期望 636（本模块现有全部 JVM 单测）。
 - 失败数与清单见下方「本轮实测结果」小节；覆盖是否完整：**是**（全量跑，未按类过滤）。
 - 本轮新增用例：`ScheduleExamFocusTest`（第零节两种模式对照，13 例）、`ScheduleR217JunitTest` 新增 3 例 R217-01 反例；`ExamFocusTestSupport.kt` 提供 `pinAvoidCourses()/pinIgnoreCourses()`。
 
@@ -125,11 +125,13 @@ $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
 | 项 | 实测 |
 |---|---|
 | 命令 | `.\gradlew.bat :app:testDebugUnitTest --console=plain --no-daemon`（JDK 17.0.20.1） |
-| 读了多少 | **637 个用例，86 个测试类**（按 `test-results/testDebugUnitTest/*.xml` 逐个统计，不是 Gradle 控制台口头计数） |
-| 期望多少 | 637（本模块现有全部 JVM 单测） |
-| 结果 | **637 完成 / 0 失败 / 0 错误**（`BUILD SUCCESSFUL`） |
+| 读了多少 | **636 个用例，85 个测试类**（按 `test-results/testDebugUnitTest/*.xml` 逐个统计，不是 Gradle 控制台口头计数；终态复跑于本轮收口提交之后） |
+| 期望多少 | 636（本模块现有全部 JVM 单测） |
+| 结果 | **636 完成 / 0 失败 / 0 错误 / 0 跳过**（`BUILD SUCCESSFUL`） |
 | 覆盖是否完整 | 是（全量跑；没有按类过滤，没有跳过、没有 `@Ignore`） |
 | 本轮新增 | `ScheduleExamFocusTest` 13 例、`ScheduleR217JunitTest` 11 例（原 8 例 + 新增 3 例反例） |
+
+> **计数更正**：本文件早先写的"637 / 86 个测试类"多算了**一个临时诊断类** `TmpDiag`（1 例），那是排查排程问题时的临时文件，**已删除，不属于交付内容**，也从未进仓库。删除后终态复跑为 **636 用例 / 85 个测试类 / 0 失败**（命令见第 8 节，独立 buildRoot `F:\yanxu-build\r217-device`，XML 逐类统计）。
 
 **过程中的失败与定位**（全部真实跑出来并逐条修掉，不是事后叙述）：
 
@@ -138,7 +140,7 @@ $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
    - **主线支拿不到内容却仍分到份额** → `allocate` 改为只在"这一支确实有知识点"时参与分配（`availableTracks`）。
    - **重新生成时可能重排出同 id 的任务**（会撞 Room 的 `(date,nodeId,kind)` 唯一索引）→ 排程前把当天已有任务的 id 与已用类型读进来，同一节点当天接着排下一种类型（理解→例题→练习）。
    - **主线块被推进英语的晚间时段**、以及**已经在学的小节没做完就跳到后面的节点** → 主线块优先留在习惯时段内（英语晚间留给英语，实在没有合适空档才换时段）；节点推进按真实进度记录判断"这一小节已经在学"。
-3. 最终：**637 / 0 失败**。
+3. 最终：**636 / 0 失败**（85 个测试类；此后又按收口提交复跑一次，仍是 636 / 0）。
 
 **改到的产品行为（不只改了测试）**，逐条都有上面的全量回归兜底：
 
@@ -229,7 +231,7 @@ $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
 ```powershell
 $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
 $env:PATH="$env:JAVA_HOME\bin;$env:PATH"
-# 1) 全量 JVM 单测（期望 637 / 0 失败）
+# 1) 全量 JVM 单测（期望 636 / 0 失败）
 & 'F:\学习app\gradlew.bat' -p 'F:\学习app' :app:testDebugUnitTest --console=plain --no-daemon
 # 2) 设备 10 例（本线自有 AVD）
 & 'F:\学习app\gradlew.bat' -p 'F:\学习app' :app:assembleDebug :app:assembleDebugAndroidTest '-Pyanxu.buildRoot=F:\yanxu-build\r217-device' --console=plain --no-daemon
