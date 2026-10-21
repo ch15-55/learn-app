@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W15",
   "assessmentId": "assess-h6-2027-04-17-english-reading-keep-w15-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「数值/过程追踪（第4份）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "第2版：阶段二「全量审改至考研中等及以上」改稿。共享例句整体更换为 6 句自编材料（原 4 句作废，materials.note 标注「自编，非真题原文」）；q1 改考同一句中三个限定动词各自的主语归属，用陈述关系而非形态唯一性判定谓语；q2 改用带介词定语与关系从句两层修饰的主语；q3 改考双宾与动补的边界并用 to-改写验证；q4 改用带过去分词定语的句子并要求被动还原；q5 改为重建主干型 2 真 2 假多选，与 q2 不重复。五题难度由 1 上调为 2，逐题理由记录在本轮台账 difficultyRationale；例句仍为自编，不引用真题原文。",
   "scope": {
     "fingerprint": "a9f57607103d",
     "scopeVersion": "v1",
@@ -51,8 +51,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-17-english-reading-keep-w15-q2",
@@ -64,8 +64,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-17-english-reading-keep-w15-q3",
@@ -77,8 +77,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-17-english-reading-keep-w15-q4",
@@ -90,8 +90,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-17-english-reading-keep-w15-q5",
@@ -104,22 +104,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
     "materials": {
       "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
-      "note": "自编精读例句（4句），非用户当日真题文章"
+      "note": "自编精读例句（6 句），自编，非真题原文"
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
+    "method": "逐题独立复核（阶段二改稿后重新判读自编例句）：q1 复核 who 引导定语从句的主语为 who、主句谓语 prepare 的主语为 the students、并列分句 drinks 的主语为 the professor，三个错项分别对应「主谓对调」「忽略并列分句换主语」「只错在并列分句一处」；q2 复核 in the front row 与 who came from the south 均为挂名词的修饰层，四个错项分别对应「误以为介词短语不可剥」「按离动词近倒扫」「修饰对象挂错」；q3 用两问定位与 to-改写双重验证双宾结构，确认改写后句意不变，三个错项分别对应「按语序经验定直接宾语」「把并列名词短语读成修饰与被修饰」「双宾与动补混淆」；q4 做被动还原 The proposal was considered complicated 并把 submitted by the student team 还原为 which was submitted by the student team，确认前者为定语、后者为宾补，并确认句中不存在第二种读法；q5 逐条核对主干重建的双向标准（修饰层剥净、双宾与宾补一个不漏），句5 保留 to the clients、句6 保留 heavy、两句均剥去 yesterday。逐题实测长度比（正确项均长 ÷ 错项均长）q1 1.11、q2 1.25、q3 0.93、q4 1.25、q5 1.05，均 ≤ 1.6；四选项互异，解析一律按内容引用、无位置指代；materials.note 已标注「自编，非真题原文」。",
+    "result": "5 题答案与解析复核一致，单选 4 题、多选 1 题（2 项）；四道单选正确项分别落在下标 1、0、2、3，位置不集中；长度比全部 ≤ 1.6；难度标签 2 与各题实际推理深度相符；共享例句为 6 句自编材料并已标注「自编，非真题原文」，答案可由给定文本唯一推出",
     "unverifiedFacts": [
       "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
       "本组例句为自编，非用户当日所读真题文章原文"

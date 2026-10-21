@@ -4,8 +4,8 @@
   "taskId": "h6:co#keep#2027-W17",
   "assessmentId": "assess-h6-2027-04-29-co-keep-w17-v1",
   "nodeId": "cs-097",
-  "revision": 1,
-  "revisionNote": "首版：二轮巩固周更稿；本稿只取加速比定义、Amdahl 公式、全可改进、无限提速上限、部分优化五个小点，数值全新，零融合。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改至考研中等及以上）：五题全部实质改写。q1 由「加速比的定义式」改为「只提高时钟频率 4 倍后，改进后时间与整体加速比分别是多少」，须用「执行时间 = 指令数 × CPI × 时钟周期」推出时间按频率倍数缩小；q2 由「Amdahl 公式原句」改为浮点段/整数段分段记账题，须分四步走完「原时间→分段→新时间→比值」；q3 由「全部可改进 f=1」改为「90% 可改进、提速 100 倍」，须同时用分段结构与上限概念；q4 由「求上限」改为判断式多选（2 真 2 假），覆盖上限取值、有限提速达不到上限、占比变化使上限变小、上限与提速速度无关四条；q5 由「单次机械计算」改为两套优化方案的比较题，每套方案都含「提速」与「直接减少时间」两种不同性质的操作。任务范围与范围指纹不变。",
   "scope": {
     "fingerprint": "6e150b4e93ad",
     "scopeVersion": "v1",
@@ -52,78 +52,78 @@
     {
       "id": "h6-2027-04-29-co-keep-w17-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-29-co-keep-w17-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": [
-        "G2"
+        "G2", "G5"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-29-co-keep-w17-q3",
       "type": "单选",
       "mode": "计算",
       "currentGoals": [
-        "G3"
+        "G3", "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-29-co-keep-w17-q4",
-      "type": "单选",
-      "mode": "计算",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": [
-        "G4"
+        "G4", "G5"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-29-co-keep-w17-q5",
       "type": "单选",
       "mode": "计算",
       "currentGoals": [
-        "G5"
+        "G5", "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的「回看本学习线已学范围、复看薄弱点」范围与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题用 Python 的 Fraction 精确复算：q3 令 f=1 得 1/(1/4)=4，并复算错误项 1、2、8；q4 算 1/(1−3/5)=5/2=2.5，并复算 1/(3/5)=5/3≈1.67、1/(1/5)=5；q5 算 100/(60+40/5)=100/68=25/17≈1.4706，并复算 100/(60+40/2)=1.25、100/60≈1.67、1/(1−0.4)=2.5；q1、q2 逐项核对定义与公式结构。",
-    "result": "5题答案与解析复核一致；四选项互异；五题均为单选，答案位置覆盖 0、2、3 三处；逐题时长之和 3.5 分钟",
+    "method": "本轮五题全部重写后用 Python 的 Fraction 逐题精确复算，并把每个数值型错项当计算题算到底：q1 复算频率 4 倍 ⇒ 周期 1/4 ⇒ 时间 40/4 = 10 ms、加速比 40/10 = 4，并验算错项 10/40 = 0.25、40 ms 与 1 倍、4×4 = 16；q2 复算 70 + 30/10 = 73 ms、100/73 ≈ 1.3699，并验算错项 100/70 ≈ 1.4286、把段提速倍数 10 当整体加速比、整段按 10 倍提速得 10 ms；q3 复算 1/(0.1 + 0.9/100) = 1/0.109 ≈ 9.1743，并验算上限 1/0.1 = 10、比例对调 1/0.901 ≈ 1.1099、提速倍数 100；q4 复算上限 1/0.75 = 4，有限提速 1/(0.25 + 0.075) = 1/0.325 ≈ 3.077 < 4，占比提到 50% 后上限 1/0.5 = 2；q5 复算方案一 60 + 8 = 68 ms、100/68 ≈ 1.4706，方案二 48 + 4 = 52 ms、100/52 ≈ 1.9231，并验算错项 100/80 = 1.25、100/64 ≈ 1.5625、1/0.6 ≈ 1.6667、100/48 ≈ 2.0833。",
+    "result": "5 题答案与解析逐条复核一致；每个数值型错项都把它当计算题算到底，所得数与选项上的值逐一相等；四选项互异；单选 4 题、多选 1 题（多选为 2 真 2 假）；五题全部落在当日「Amdahl 定律」范围内；长度泄答检查五题的正确/错项平均长比均在 1.6 阈值内。",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未核实，manifest 留空",
       "「计算机系统与性能」各小节名与纸书目录的准确划分以用户所购版本为准"

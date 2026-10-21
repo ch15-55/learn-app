@@ -4,8 +4,8 @@
   "taskId": "h6:cs-109#r2",
   "assessmentId": "assess-h6-2027-02-27-cs-109-r2-v1",
   "nodeId": "cs-109",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本小步回看「进程与线程」的适用条件和易混点，题稿只测进程实体组成、PCB 内容、线程共享与私有边界、进程/线程分配与调度分工、用户级与内核级线程，不重复测基础稿已覆盖的五状态转换（h6-2027-02-02-cs-109-s0）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改至考研中等及以上）：q1 实质重写——由「进程实体由哪三部分构成」的名词识别题改为场景判断题（PCB 已建、程序段与数据段未调入时该进程算不算存在），考「PCB 是唯一标志」的机制含义；q2 实质重写——由「哪些信息由 PCB 记录」的名词排除题改为「进程被换下时必须保存什么」的保存时机题，必须区分 CPU 现场与内存内容；q4 微修——把真值结构由 3 真 1 假平衡为 2 真 2 假（把「线程各自独立拥有一份地址空间」设为假项，与「线程切换要换页表基址」构成两条真实误解）；q3 只把难度标签由 1 上调为 2（题面与答案不变），q5 保留原样。任务范围与范围指纹不变。",
   "scope": {
     "fingerprint": "91b337b179f3",
     "scopeVersion": "v1",
@@ -37,8 +37,10 @@
     {
       "id": "h6-2027-02-27-cs-109-r2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1", "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -48,30 +50,10 @@
     {
       "id": "h6-2027-02-27-cs-109-r2-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2027-02-27-cs-109-r2-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2027-02-27-cs-109-r2-q4",
-      "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G4", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -79,10 +61,38 @@
       "estimatedMinutes": 1.5
     },
     {
+      "id": "h6-2027-02-27-cs-109-r2-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2027-02-27-cs-109-r2-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G4", "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
       "id": "h6-2027-02-27-cs-109-r2-q5",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G5"],
+      "currentGoals": [
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -90,15 +100,15 @@
       "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 7.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（操作系统 → 进程与线程 · 二轮回看适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 对照「进程实体=PCB+程序段+数据段、PCB 是进程存在的唯一标志」核正错项；q2 按 PCB 三类信息逐项排除程序段/数据段内容；q3 按「调度单位私有运行环境、进程资源共享」逐组判定；q4 逐条核对分配/调度/切换开销与页表切换条件；q5 按「谁管理线程决定切换态与阻塞影响」推导并核对每个干扰项与用户级线程定义矛盾。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题；答案下标覆盖 0/1/2/3；五题全部落在「进程与线程」节点二轮回看范围内，且不与基础稿（五状态转换）重复",
+    "method": "本轮改稿后逐题人工核对机制链条（不涉及数值复算）：q1 核对「PCB 是进程存在的唯一标志 ⇒ 标志先于内容、程序段与数据段可延后调入」，并逐条否掉三个干扰项所述的理由；q2 核对「切换时保存的是 CPU 现场（PC 与寄存器），程序段与数据段留在地址空间中不变」，并核对比方括注中的三条误解（内容换出、数据本体逐变量备份、I/O 结果）；q3 逐项核对线程私有（PC、寄存器组、栈）与进程共享（地址空间、文件表、全局变量与静态区、堆与共享库）两组清单；q4 核对四条表述的真值——线程是调度单位且同进程内线程切换不引起进程切换为真、线程共享同一地址空间为真、线程切换不需换页表基址为真、线程创建不分配独立地址空间因而开销更小为真、而「线程各自独立拥有一份地址空间」与「线程切换要换页表基址」为假，真值 2 真 2 假；q5 核对用户级线程由线程库在用户态切换、阻塞波及整个进程，内核级线程切换必经核心态。",
+    "result": "5 题答案与解析逐条复核一致；四选项互异、无「以上皆是」类兜底项；单选 4 题、多选 1 题（多选真值结构 2 真 2 假，不再是 3 真 1 假）；五题全部落在当日「进程与线程」整节点范围内；长度泄答检查五题正确/错项平均长比均小于 1.6。",
     "unverifiedFacts": [
       "王道指南对应小节的具体页码未核实，manifest 留空",
       "用户级/内核级线程小节在纸书中的划分以用户所购版本目录为准"

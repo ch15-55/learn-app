@@ -5,99 +5,98 @@
   "questions": [
     {
       "id": "h6-2027-04-17-english-reading-keep-w15-q1",
-      "prompt": "对句1 做成分追踪，第一步「找全句谓语」应锁定：",
+      "prompt": "自编句1：The students who arrive early prepare the coffee, and the professor who teaches the course drinks his coffee at ten. 对这句做谓语识别：下列关于三个限定动词与其主语的对应关系的判断，正确的是：",
       "options": [
-        "in，因为它是主语后面出现的第一个功能词",
-        "opened，它是全句唯一的限定动词，陈述主语的动作",
-        "red，形容词最能直接充当谓语",
-        "slowly，句末副词常被当作谓语核心"
+        "arrive 的主语是 the students，prepare 的主语是 who，drinks 的主语是 the professor",
+        "arrive 的主语是 who，prepare 的主语是 the students，drinks 的主语是 the professor",
+        "arrive、prepare 与 drinks 三个限定动词的主语都是 the students",
+        "arrive 的主语是 who，prepare 的主语是 the students，drinks 的主语是 the students"
       ],
       "answers": [
         1
       ],
-      "explanation": "追踪句1：候选词里 opened 是唯一的限定动词——它有时态、与主语 the girl 构成陈述关系，动作「开门」正是句子的核心事件，故谓语锁定 opened。「in，因为它是主语后面出现的第一个功能词」这一项错：in 是介词，属于定语 in a red coat 的内部成分，不参与谓语竞争；「red，形容词最能直接充当谓语」这一项错：red 在 a red coat 里作定语修饰 coat，形容词只有在系动词后作表语，不能单独作谓语；「slowly，句末副词常被当作谓语核心」这一项错：slowly 说明「开得慢」，修饰谓语 opened，是方式状语。当前知识起作用的一步：追踪的第一步是筛出限定动词，其余词类不进入谓语候选。复习定位：句子主干与基本成分 · 复看「先找谓语」步骤，用句1 演示「筛动词→验限定」的过程。",
+      "explanation": "【正确】原文引文：\"The students who arrive early prepare the coffee, and the professor who teaches the course drinks his coffee at ten.\" 这句话里 who 引导的是定语从句，从句内部的主语是 who 本身，因此 arrive 的主语是 who，不是 the students；定语从句只是先行词 the students 的修饰层，主句谓语 prepare 才对主句主语 the students 陈述动作；and 之后是并列分句，主语换成了 the professor，drinks 的主语是 the professor。所以「arrive 的主语是 who，prepare 的主语是 the students，drinks 的主语是 the professor」成立。\n【错项】「arrive 的主语是 the students，prepare 的主语是 who，drinks 的主语是 the professor」把两个谓语的主语对调了：who 引导的关系从句自带主语 who，arrive 属于从句内部；而 prepare 处在主句里，与主句主语 the students 构成陈述关系。「arrive、prepare 与 drinks 三个限定动词的主语都是 the students」忽略了 and 之后主语已经换成 the professor：drinks 是 the professor 的动作，把它归给 the students 会把并列分句读成同一个主语的连续动作。「arrive 的主语是 who，prepare 的主语是 the students，drinks 的主语是 the students」只错在最后一个：drinks 前面已有 the professor 作主语，不能再挂到 the students 名下。\n【考点】判定谓语不靠形态唯一性，而靠「与哪个主语构成陈述关系」：who 引导的关系从句谓语以 who 为主语，主句谓语以主句主语为主语，并列分句另起主语时谓语随之易主。\n【复习定位】句子主干与基本成分·谓语识别小节·用本句演示「先圈出全部限定动词，再逐个回溯它的陈述对象」，并把 who 引导的从句与主句、并列分句分成三层标注。",
       "materials": {
         "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
-        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The students who arrive early prepare the coffee, and the professor who teaches the course drinks his coffee at ten.\n句2: The students in the front row who came from the south answered the question.\n句3: The manager of the store sent his assistant the revised figures last week.\n句4: The committee considered the proposal submitted by the student team unnecessarily complicated.\n句5: The engineer explained the new plan to the clients yesterday.\n句6: The children found the box heavy yesterday.",
+        "note": "自编精读例句（6 句），自编，非真题原文；本组题目全部基于该自编文本，不引用任何真题文章或黄皮书原文"
       }
     },
     {
       "id": "h6-2027-04-17-english-reading-keep-w15-q2",
-      "prompt": "接着追踪句1 的主语，正确结果是：",
+      "prompt": "自编句2：The students in the front row who came from the south answered the question. 按「剥离修饰、只留主谓宾」的做法，这句主干中的主语核心是：",
       "options": [
-        "The little girl（in a red coat 是定语，不进入主干核心）",
-        "The little girl in a red coat 整体作主语，介词短语也是主语的一部分",
-        "a red coat，介词宾语提升为主语",
-        "the door，opened 的宾语倒装充当主语"
+        "The students —— in the front row 与 who came from the south 都是挂在名词上的修饰层，剥离后只剩核心",
+        "The students in the front row —— 关系从句是修饰层可以剥离，但介词短语是介词支配的定语，也必须一并剥离",
+        "the front row —— 离谓语 answered 最近的介词宾语，应当作主语核心，介词短语整体不能充当主语",
+        "the question —— answered 的直接宾语，介词短语与关系从句都修饰它，应当作主语核心，修饰关系挂错了对象"
       ],
       "answers": [
         0
       ],
-      "explanation": "追踪句1：谓语 opened 的陈述对象是「那个小女孩」，主语核心是 The little girl；in a red coat 是紧跟名词的定语（限定「穿红外套的」），little 也是定语——剥离这些修饰层，主干主语就是 The girl。「The little girl in a red coat 整体作主语，介词短语也是主语的一部分」这一项错：介词短语是挂在名词上的修饰层，找主干要剥离，不是主语核心的一部分；「a red coat，介词宾语提升为主语」这一项错：介词宾语只服务于介词短语内部，不能越级充当句子主语；「the door，opened 的宾语倒装充当主语」这一项错：句1 是正常语序，the door 在谓语后作宾语，没有倒装。当前知识起作用的一步：主语=谓语陈述对象的核心，修饰层逐层剥离。复习定位：句子主干与基本成分 · 复看「定语剥离」，把句1 主语的修饰层逐个标出后核对剩余核心。",
+      "explanation": "【正确】原文引文：\"The students in the front row who came from the south answered the question.\" 主句谓语 answered 的陈述对象是「那些学生」，主语核心是 The students。它后面挂了两层修饰：介词短语 in the front row 说明是哪一排学生，关系从句 who came from the south 说明是哪来的学生，两层都是修饰先行词的附加成分，剥掉之后 The students answered the question 仍然成立。所以「The students —— in the front row 与 who came from the south 都是挂在名词上的修饰层，剥离后只剩核心」成立。\n【错项】「The students in the front row —— 关系从句是修饰层可以剥离，但介词短语是介词支配的定语，也必须一并剥离」误以为介词短语不能剥：in the front row 同样是挂在名词 students 上的定语层，剥掉它并不影响主谓关系，「在排的」与「不在排」都不改变「这些学生回答了问题」这一主干。「the front row —— 离谓语 answered 最近的介词宾语，应当作主语核心，介词短语整体不能充当主语」是按「离动词近」倒着扫的误判：介词短语由介词 in 支配，其宾语 the front row 依附于介词，不能越级充当主句主语；而且谓语 answered 用复数形式，主语不可能是单数短语 the front row。「the question —— answered 的直接宾语，介词短语与关系从句都修饰它，应当作主语核心，修饰关系挂错了对象」把修饰关系整体挂错了对象：in the front row 与 who came from the south 修饰的是 students 而不是 the question，而 the question 是 answered 的宾语，位在谓语之后。\n【考点】主语核心的判定要同时过两关：语义上它必须是谓语的陈述对象，结构上它不能是介词的宾语或关系从句内部的成分；修饰层可以层层剥离，剥完主干仍须成立。\n【复习定位】句子主干与基本成分·定语剥离小节·把本句主语的两层修饰逐个标出并划掉，再用「剥完后主干是否仍能独立成句」检验一次。",
       "materials": {
         "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
-        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The students who arrive early prepare the coffee, and the professor who teaches the course drinks his coffee at ten.\n句2: The students in the front row who came from the south answered the question.\n句3: The manager of the store sent his assistant the revised figures last week.\n句4: The committee considered the proposal submitted by the student team unnecessarily complicated.\n句5: The engineer explained the new plan to the clients yesterday.\n句6: The children found the box heavy yesterday.",
+        "note": "自编精读例句（6 句），自编，非真题原文；本组题目全部基于该自编文本，不引用任何真题文章或黄皮书原文"
       }
     },
     {
       "id": "h6-2027-04-17-english-reading-keep-w15-q3",
-      "prompt": "追踪句2 \"His uncle sent the children some books last week.\" 的双宾结构，标注正确的是：",
+      "prompt": "自编句3：The manager of the store sent his assistant the revised figures last week. 句中 sent 之后接了两个名词短语。下列判断正确的是：",
       "options": [
-        "the children 是直接宾语，some books 是间接宾语",
-        "the children 是间接宾语（寄给谁），some books 是直接宾语（寄什么）",
-        "the children 是宾语补足语，some books 是直接宾语",
-        "the children 是主语 His uncle 的同位语"
+        "his assistant 是直接宾语，the revised figures 是间接宾语，因为紧跟动词的名词短语就是直接宾语，这是按位置定角色",
+        "his assistant 是定语，修饰 the revised figures，sent 因此只带了一个直接宾语，两个名词短语构成修饰关系而非并列宾语",
+        "his assistant 是间接宾语（发给谁），the revised figures 是直接宾语（发什么），to-改写检验后句意不变",
+        "his assistant 是宾语补足语，the revised figures 是直接宾语，两个名词短语构成补充说明关系，补语须说明宾语属性"
       ],
       "answers": [
-        1
+        2
       ],
-      "explanation": "追踪句2：sent（寄）带双宾语，先问「寄给谁」——the children 是接受者，作间接宾语；再问「寄什么」——some books 是所寄之物，作直接宾语；改写为 sent some books to the children 后句意不变，可验证双宾结构成立。「the children 是直接宾语，some books 是间接宾语」这一项错：把两个宾语的身份对调了，直接宾语是动作的直接对象（书被寄），间接宾语才是接受者；「the children 是宾语补足语」这一项错：children 不说明 books 的状态或身份，不存在补充关系；「the children 是主语 His uncle 的同位语」这一项错：同位语须指同一对象，uncle 与 children 不是同一人。当前知识起作用的一步：双宾追踪按「谁接受→接什么」两问定位两个宾语。复习定位：句子主干与基本成分 · 复看双宾结构，用句2 演示「两问定位法」。",
+      "explanation": "【正确】原文引文：\"The manager of the store sent his assistant the revised figures last week.\" sent 后面跟了两个名词短语，可以用「两问定位」：发给谁？——接受者是 his assistant，作间接宾语；发什么？——所发之物是 the revised figures，作直接宾语。再用改写检验：把句子改写成 sent the revised figures to his assistant，句意不变，说明原句确是「动词 + 间接宾语 + 直接宾语」的双宾结构。句中的 of the store 是修饰 the manager 的定语，last week 是时间状语，二者都不参与宾语判定。所以「his assistant 是间接宾语（发给谁），the revised figures 是直接宾语（发什么），to-改写检验后句意不变」成立。\n【错项】「his assistant 是直接宾语，the revised figures 是间接宾语，因为紧跟动词的名词短语就是直接宾语，这是按位置定角色」把语序经验当成了规则：双宾结构中「动词 + 间接宾语 + 直接宾语」才是常态，靠前的那个是接受者，用改写检验即可拆穿——sent the revised figures to his assistant 中 to 之后接的正是原间接宾语。「his assistant 是定语，修饰 the revised figures，sent 因此只带了一个直接宾语，两个名词短语构成修饰关系而非并列宾语」误把两个并列的名词短语读成修饰与被修饰：his assistant 与 the revised figures 之间没有介词或连接词，sent 已经带上了直接宾语，不可能再让另一个名词短语降级成定语。「his assistant 是宾语补足语，the revised figures 是直接宾语，两个名词短语构成补充说明关系，补语须说明宾语属性」混淆了双宾与动补：宾语补足语必须说明宾语本身的状态或身份（如称其为、使之成为），the revised figures 是被发出的文件，谈不上由 his assistant 补充说明；而本句也没有系动词结构可以支撑动补读法。\n【考点】双宾与动补的边界判据有两条：动补读法要求后一个成分能说明前一个宾语的状态或身份，而双宾读法要求两个宾语分别回答「给谁/发给谁」与「给什么/发什么」，并可用介词改写验证。\n【复习定位】句子主干与基本成分·双宾结构小节·把本句按「谁接受→接什么」写成两问，再做一次 to-改写检验，并用它与动补句做对照读一遍。",
       "materials": {
         "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
-        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The students who arrive early prepare the coffee, and the professor who teaches the course drinks his coffee at ten.\n句2: The students in the front row who came from the south answered the question.\n句3: The manager of the store sent his assistant the revised figures last week.\n句4: The committee considered the proposal submitted by the student team unnecessarily complicated.\n句5: The engineer explained the new plan to the clients yesterday.\n句6: The children found the box heavy yesterday.",
+        "note": "自编精读例句（6 句），自编，非真题原文；本组题目全部基于该自编文本，不引用任何真题文章或黄皮书原文"
       }
     },
     {
       "id": "h6-2027-04-17-english-reading-keep-w15-q4",
-      "prompt": "追踪句3 \"Those students consider the course difficult.\" 中 difficult 的成分，正确链条是：",
+      "prompt": "自编句4：The committee considered the proposal submitted by the student team unnecessarily complicated. 对这句做成分判定，下列说法正确的是：",
       "options": [
-        "difficult 紧邻名词 the course，是修饰它的定语",
-        "difficult 修饰谓语 consider，说明「考虑」的方式",
-        "consider 先带宾语 the course，difficult 补充说明宾语的状态，是宾语补足语",
-        "difficult 是表语，直接说明主语 Those students"
+        "submitted by the student team 是说明 the proposal 状态的宾语补足语，complicated 是修饰 considered 的方式状语，方式状语回答的是「以何种方式做某事」",
+        "submitted by the student team 与 complicated 都是修饰 the proposal 的定语，unnecessarily 是修饰 considered 的方式状语，而定语在英语中必须前置才成立",
+        "complicated 是直接说明主语 The committee 的表语，submitted by the student team 是修饰 the proposal 的过去分词定语，表语须由系动词引出，而句中没有系动词",
+        "submitted by the student team 是过去分词定语，修饰 the proposal；complicated 是说明 the proposal 状态的宾语补足语，被动还原 The proposal was considered complicated 成立"
       ],
       "answers": [
-        2
+        3
       ],
-      "explanation": "追踪句3：consider（认为）属于「认为某物如何」的动词，先带宾语 the course，再由 difficult 补充「课程被认为难」——补的是宾语的状态，构成「动词+宾语+宾语补足语」结构；可用被动检验：The course is considered difficult 成立，正是宾补的标志。「difficult 紧邻名词 the course，是修饰它的定语」这一项错：difficult 在宾语之后，不是定语位置，且它表达的是评判结果而非固有属性；「difficult 修饰谓语 consider，说明『考虑』的方式」这一项错：方式状语回答「怎么考虑」，difficult 说的不是考虑的方式而是课程的属性；「difficult 是表语，直接说明主语 Those students」这一项错：难的是课程不是学生，difficult 与主语没有陈述关系。当前知识起作用的一步：宾补追踪用「被动句还原」检验补语归属。复习定位：句子主干与基本成分 · 复看宾语补足语，用句3 做一次「改为被动句」的检验。",
+      "explanation": "【正确】原文引文：\"The committee considered the proposal submitted by the student team unnecessarily complicated.\" 句中 considered 是「认为某物如何」型动词，它先带宾语 the proposal；submitted by the student team 是过去分词短语，等于 which was submitted by the student team，作用是修饰名词 the proposal，属定语层；句末的 complicated（或 unnecessarily complicated）补充说明「这个提案被认为如何」，补的是宾语的状态，构成「动词 + 宾语 + 宾语补足语」。用被动还原检验：The proposal was considered complicated 成立，正是宾语补足语的标志。所以「submitted by the student team 是过去分词定语，修饰 the proposal；complicated 是说明 the proposal 状态的宾语补足语，被动还原 The proposal was considered complicated 成立」成立。\n【错项】「submitted by the student team 是说明 the proposal 状态的宾语补足语，complicated 是修饰 considered 的方式状语，方式状语回答的是「以何种方式做某事」」把层级完全倒置了：句末的形容词短语只可能作宾补，不可能作方式状语——方式状语回答「以何种方式做某事」，而 complicated 回答的是「提案被认为怎样」；而 submitted by the student team 带 by 引出施事，是分词定语的典型形态，不是补足语。「submitted by the student team 与 complicated 都是修饰 the proposal 的定语，unnecessarily 是修饰 considered 的方式状语，而定语在英语中必须前置才成立」把两处都判错：定语必须前置，句末的 complicated 在宾语之后，只能是补足语；unnecessarily 是修饰形容词 complicated 的程度副词，不挂在动词 considered 上。「complicated 是直接说明主语 The committee 的表语，submitted by the student team 是修饰 the proposal 的过去分词定语，表语须由系动词引出，而句中没有系动词」的后半句对、前半句错：表语须由系动词引出，句中没有 be 类系动词；难的是提案不是委员会，而且宾补结构里补的正是宾语 the proposal，不是主语。\n【考点】宾语补足语的判定有两个可操作手段：被动还原（The proposal was considered complicated）与语义分工（补语回答「宾语被认为如何」）；定语必须前置且能还原为关系从句，而宾补在宾语之后。\n【复习定位】句子主干与基本成分·宾语补足语小节·对本句做一次被动还原，再把 submitted by the student team 还原成 which was submitted by the student team，确认它属修饰层而非补足语。",
       "materials": {
         "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
-        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The students who arrive early prepare the coffee, and the professor who teaches the course drinks his coffee at ten.\n句2: The students in the front row who came from the south answered the question.\n句3: The manager of the store sent his assistant the revised figures last week.\n句4: The committee considered the proposal submitted by the student team unnecessarily complicated.\n句5: The engineer explained the new plan to the clients yesterday.\n句6: The children found the box heavy yesterday.",
+        "note": "自编精读例句（6 句），自编，非真题原文；本组题目全部基于该自编文本，不引用任何真题文章或黄皮书原文"
       }
     },
     {
       "id": "h6-2027-04-17-english-reading-keep-w15-q5",
-      "prompt": "四句追踪完毕，下列标注结论正确的有：",
+      "prompt": "自编句5：The engineer explained the new plan to the clients yesterday. 自编句6：The children found the box heavy yesterday. 按「删去修饰后仍能成立、且不遗漏核心成分」的标准重建主干，下列主干写法正确的有：",
       "options": [
-        "句1 的主干是 The girl opened the door",
-        "句4 中 south 与 in autumn 都是修饰 fly 的状语",
-        "句2 的主干是 His uncle sent the children some books",
-        "句3 的主干是 Those students consider difficult"
+        "句5 的主干应写作 The engineer explained the new plan to the clients",
+        "句5 的主干应写作 The engineer explained the new plan",
+        "句6 的主干应写作 The children found the box heavy yesterday",
+        "句6 的主干应写作 The children found the box heavy"
       ],
       "answers": [
         0,
-        1,
-        2
+        3
       ],
-      "explanation": "正确项「句1 的主干是 The girl opened the door」：剥去 little、in a red coat 两个定语与 slowly 一个状语后剩余核心完整；正确项「句4 中 south 与 in autumn 都是修饰 fly 的状语」：fly 是不及物动词，south 表方向、in autumn 表时间，都回答谓语的相关问题，不属主干；正确项「句2 的主干是 His uncle sent the children some books」：双宾语的四个核心成分都须保留，last week 才是可剥的时间状语。「句3 的主干是 Those students consider difficult」这一项错：漏掉了宾语 the course——consider 是及物动词，缺宾语结构不成立，主干应为 Those students consider the course difficult。当前知识起作用的一步：追踪收尾时核对「该保留的宾语是否漏掉」。复习定位：句子主干与基本成分 · 复看「主干核对清单」，四句各写一遍主干再逐项对照。",
+      "explanation": "【正确】重建主干要同时满足两条：修饰层删得掉，核心成分一个都不能少。对句5，原文引文：\"The engineer explained the new plan to the clients yesterday.\" yesterday 是时间状语，可删；the new plan 是 explained 的直接宾语，to the clients 是介词短语形式的接受者，双宾结构里两者都是核心成分，缺一个句子意思就变了，所以主干是 The engineer explained the new plan to the clients，「句5 的主干应写作 The engineer explained the new plan to the clients」成立。对句6，原文引文：\"The children found the box heavy yesterday.\" yesterday 同样是可删的时间状语；the box 是 found 的宾语，heavy 是说明「这箱子如何」的宾语补足语，必须连同宾语一起保留，写成 The children found the box 就只剩「找到了箱子」，原句的判断内容消失了，所以主干是 The children found the box heavy，「句6 的主干应写作 The children found the box heavy」成立。\n【错项】「句5 的主干应写作 The engineer explained the new plan」漏掉了接受者 to the clients：explained 是双宾动词，少了介词短语这一端，句意变成只解释了计划而没说明讲给谁，主干不完整。「句6 的主干应写作 The children found the box heavy yesterday」把时间状语 yesterday 当成了核心成分保留：它是修饰谓语的状语层，删掉后主干照样成立，与句5 中同样剥去 yesterday 的处理保持一致，把状语写进主干属于该删的没删。\n【考点】主干重建是双向的：修饰层（定语、状语、分词短语）必须剥净，同时双宾的两个宾语、动补结构里的宾语补足语都必须留下；漏成分与留状语是两类相反的失手，都要靠同一把尺子衡量。\n【复习定位】句子主干与基本成分·主干核对清单·对两句分别写出主干，再逐项追问「这个成分是修饰还是要留」，把答案与选项逐条比对。",
       "materials": {
         "sharedTextId": "h6-2027-04-17-english-reading-keep-w15-text-1",
-        "sharedText": "句1: The little girl in a red coat opened the door slowly.\n句2: His uncle sent the children some books last week.\n句3: Those students consider the course difficult.\n句4: The birds fly south in autumn.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The students who arrive early prepare the coffee, and the professor who teaches the course drinks his coffee at ten.\n句2: The students in the front row who came from the south answered the question.\n句3: The manager of the store sent his assistant the revised figures last week.\n句4: The committee considered the proposal submitted by the student team unnecessarily complicated.\n句5: The engineer explained the new plan to the clients yesterday.\n句6: The children found the box heavy yesterday.",
+        "note": "自编精读例句（6 句），自编，非真题原文；本组题目全部基于该自编文本，不引用任何真题文章或黄皮书原文"
       }
     }
   ]

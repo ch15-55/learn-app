@@ -4,8 +4,8 @@
   "taskId": "h6:math-005#0",
   "assessmentId": "assess-h6-2026-10-31-math-005-v1",
   "nodeId": "math-005",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「弧度制」，题稿只测角度弧度换算、弧长与扇形面积公式，不测诱导公式与和角公式。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改至考研中等及以上）：五题全部实质改写。q1 由「120° 化弧度」改为「两弦均等于半径 ⇒ 两个 60° 圆心角 ⇒ 120°」的几何推理题；q2 改为钟面 3 点 20 分两针夹角（时针分针都在动）；q3 由「弧长直接代入」改为「由 α=l/r 反求半径，再用 S=½αr² 与 S=½lr 互验」；q4 改为「角度制圆心角 120° → 弧度 → 弧长与面积」；q5 由「定义原句识别」改为四条含具体量的命题逐条计算定真伪（2 真 2 假）。任务范围与范围指纹不变，仍只测当日「弧度制」。",
   "scope": {
     "fingerprint": "c2cceaf93cfb",
     "scopeVersion": "v1",
@@ -36,13 +36,13 @@
     {
       "id": "h6-2026-10-31-math-005-q1",
       "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": ["G1", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-10-31-math-005-q2",
@@ -52,52 +52,52 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-10-31-math-005-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": ["G2", "G3", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-10-31-math-005-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": ["G1", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-10-31-math-005-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G4", "G1", "G2"],
+      "mode": "计算",
+      "currentGoals": ["G4", "G1", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 5.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（数学预备知识 → 三角函数与恒等变换 → 「弧度制」讲解段）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python）：q1 复算 120×π/180=2π/3，并核对三个干扰项各自对应的角度（135°=3π/4、60°=π/3、150°=5π/6）；q2 复算 5π/6×180/π=150，核对干扰项对应弧度（3π/4、2π/3、11π/12）；q3 复算 l=αr=2×2=4，并核对 2π 弧度（整圈）弧长为 4π；q4 复算 S=½×(π/3)×9=3π/2，核对漏 ½ 得 9π/2、r² 算错得 π/2、圆心角翻倍得 3π；q5 核对 1 弧度=180/π 度≈57.3°（不是 π 度）。",
-    "result": "5题答案与解析复核一致；四选项互异、无数值等价；单选4题、多选1题，与答案数一致；五题全部落在当日「弧度制」范围内",
+    "method": "本轮五题全部重写后逐题独立复算（Python fractions.Fraction + 角度制数值核对）：q1 复算 60°+60°=120°=2π/3 弧度，并逐条验算三个错项的可达路径——只算一段 60°→π/3、圆周角 30°→π/6、AB+BC=6=直径误判共线→π（并指出直线与圆最多两个交点故该路不通）；q2 复算分针 20×6°=120°、时针 3×30°+20×0.5°=100°、夹角 20°=π/9 弧度，并验算三个错项——时针按整点 90° 得 30°=π/6、分针整圈误作 180° 得 40°=2π/9、只算时针位置得 100°=5π/9；q3 复算 r=l/α=3/1.5=2，S=½×1.5×4=3 且 S=½lr=½×3×2=3 互验一致，并验算错项 S=αr²=6、r 误取 3 得 S=½×3×3=4.5、S=½αr=1.5；q4 复算 120°=2π/3 弧度、l=(2π/3)×3=2π、S=½×(2π/3)×9=3π 且 S=½lr=3π 互验，并验算错项——120° 当 360° 得 6π/9π、漏 ½ 得 6π、l 漏乘 r 得 2π/3 与 π；q5 逐条代入：圆周长 2πr=4π 真、1 弧度弧长 1×2=2=r 真、S=½×(π/3)×4=2π/3≠π 假、S=½×2×4=4≠4π 假（错在把 r² 换成 πr² 得 4π）。",
+    "result": "5 题答案与解析逐条复核一致；每个数值型错项都把它当计算题算到底，所得数与选项上的值逐一相等；四选项互异、无数值等价；单选 4 题、多选 1 题与答案数一致；五题全部落在当日「弧度制」范围内；正确项平均长度 ÷ 错项平均长度分别为 1.23/0.82/0.89/0.97/0.76，均无长度泄答。",
     "unverifiedFacts": [
       "张宇分册具体页码与例题题号未核实，manifest 留空",
       "「三角函数与恒等变换」小节中「弧度制」讲解段在纸书中的准确段落数以用户所购分册目录为准"

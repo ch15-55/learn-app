@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W9",
   "assessmentId": "assess-h6-2027-03-04-cpp-keep-w9-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 11 份，再入角度档位第 1 档「定义与要素」但素材全新：考预处理阶段、#include、目标文件、main 返回类型与阶段产物配对，具体定义内容与第 6 份稿不重复。",
+  "revision": 2,
+  "revisionNote": "第2版：阶段二「全量审改至考研中等及以上」改稿。五题全部重写为产物证据题/报错诊断题/退出码实测题，题面数据取自本机实测（g++ 8.1.0 MinGW-w64 + objdump 2.30）：main.i 863,710 字节与行标记、main.o 2,500 字节与 <main> 符号及 callq 位移 00 00 00 00、main.exe 57,182 字节与 pei-x86-64、删 #include <iostream> 的三条 error 与 note、缺 main 时 undefined reference to `WinMain`、改名 .o 运行报 WinError 216、三个最小程序的退出码 0/1/0、void main() 的编译报错。五题难度由 1 上调为 2（q3 为 3），逐题依据记录在本轮台账 difficultyRationale；原始命令与输出存于 build/p2r07/cpp/_evidence.txt。",
   "scope": {
     "fingerprint": "c12c1f9897c1",
     "scopeVersion": "v1",
@@ -48,59 +48,59 @@
     {
       "id": "h6-2027-03-04-cpp-keep-w9-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-04-cpp-keep-w9-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-04-cpp-keep-w9-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-04-cpp-keep-w9-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-04-cpp-keep-w9-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G1",
         "G3"
@@ -108,19 +108,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
+    "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题。第 2 版五题题面数据全部取自本机实际编译运行取证（g++ -std=c++17 -Wall -Wextra + objdump 2.30，Windows），命令与原始输出见 build/p2r07/cpp/_evidence.txt",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 实测：-E 预处理展开后文件由 69 字节变为 863642 字节（#include 确实展开）；删去 #include 报 'cout' is not a member of 'std'；int main 配 return 0 的程序运行返回码 0。目标文件与链接按节点阶段讲解核对。",
-    "result": "q1 的展开字节数、q2 的报错、q4 的返回码均实测；q3、q5 按节点阶段讲解核对；四选项互异，单选 4 题、多选 1 题",
+    "method": "全卷改为「产物证据 / 报错诊断 / 退出码实测」型，五题数据全部来自本机实测：g++ (x86_64-posix-seh-rev0, MinGW-W64) 8.1.0 与 GNU objdump 2.30，Windows。实测命令与原始输出：(1) g++ -std=c++17 -E main.cpp -o main.i → exit=0，main.cpp 124 字节 → main.i 863,710 字节，首行含 `# 1 \"D:/mingw64/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream\" 1 3`；(2) g++ -std=c++17 -Wall -Wextra main.i -o fromi.exe → exit=0，fromi.exe 57,182 字节，运行输入 3 4 输出 7；(3) g++ -std=c++17 -Wall -Wextra -c main.cpp -o main.o → exit=0，main.o 2,500 字节，objdump -f 报 file format pe-x86-64，objdump -d 列出 `0000000000000000 <main>:` 与 push %rbp、mov %rsp,%rbp、callq，其中 callq 位移字段为 00 00 00 00；(4) g++ -std=c++17 -Wall -Wextra main.o -o main.exe → exit=0，main.exe 57,182 字节，objdump -f 报 file format pei-x86-64，运行输入 3 4 输出 7、退出码 0；(5) g++ -std=c++17 -Wall -Wextra noinc.cpp -o noinc.exe（删去 #include <iostream>）→ exit=1，三条 error：'cin' is not a member of 'std'、'cout' is not a member of 'std'、'endl' is not a member of 'std'，note 提示 'std::cin' is defined in header '<iostream>'、'std::endl' is defined in header '<ostream>'，首行 In function 'int main()'；(6) g++ -std=c++17 -Wall -Wextra -c nomain.cpp -o nomain.o → exit=0（nomain.o 715 字节），g++ -std=c++17 -Wall -Wextra nomain.o -o nomain.exe → exit=1，报 undefined reference to `WinMain' 与 collect2.exe: error: ld returned 1 exit status；(7) 把 main.o 复制改名 renamed.exe 后运行 → WinError 216「该版本的 %1 与你运行的 Windows 版本不兼容」；(8) 退出码实测：int main(){ return 0; } → 0，int main(){ return 1; } → 1，int main(){ } → 0，无显式 return 且读入 3 4 的版本输出 7、退出码 0；(9) g++ -std=c++17 -Wall -Wextra void_main.cpp（void main()）→ exit=1，error: '::main' must return 'int'。原始输出存于 build/p2r07/cpp/_evidence.txt。",
+    "result": "5 题答案与解析复核一致，单选 4 题、多选 1 题（2 项）；五题全部为实测数据驱动的判断题，每个错误项都对应一条可复现的真实误解（把 .i 当目标码、把编译期名字查找当链接期符号缺失、把改名当链接、把 0 当失败码、以为非 1 的失败码不存在、以为退出码只在崩溃时才有）；四道单选正确项分别落在下标 1、2、0、3，位置分散；逐题实测长度比均 ≤ 1.6；四选项互异，解析一律按内容引用、无位置指代",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
       "同节点其余日期题稿的具体题目内容以各稿文件为准"
