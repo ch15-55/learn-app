@@ -1,0 +1,790 @@
+{
+ "freezeSha": "9c5c44d",
+ "ledger": "requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-19.json",
+ "coverage": {
+  "expected": 50,
+  "read": 50,
+  "missing": 0,
+  "withMachineFlag": 4,
+  "clean": 46,
+  "singleChoice": 42,
+  "multiChoice": 8,
+  "noPhase2LedgerEntry": 16
+ },
+ "answerPositionDistribution": {
+  "0": 33,
+  "1": 8,
+  "2": 9,
+  "3": 8
+ },
+ "answerPositionSingleChoice": {
+  "0": 25,
+  "1": 5,
+  "2": 7,
+  "3": 5
+ },
+ "answerPositionRewritten": {
+  "0": 25,
+  "1": 3,
+  "2": 3,
+  "3": 5
+ },
+ "answerPositionKept": {
+  "0": 2,
+  "1": 1,
+  "2": 1,
+  "3": 1
+ },
+ "answerPositionRewrittenSingleChoice": {
+  "0": 18,
+  "2": 1,
+  "3": 3
+ },
+ "infoCounters": {
+  "【正确】段未逐字引用答案选项（可能为转述，非缺陷）": 28
+ },
+ "questions": [
+  {
+   "qid": "r6-2026-10-22-math-008-q1",
+   "unit": "r6-2026-10-22-math-008",
+   "sourcePath": "drafts/task-quizzes/r6-2026-10-22-math-008/questions.json",
+   "frozenHash": "59b60c475d0a608851f1a66b8e62523451d9aaaa611248171712f9e075f7424d",
+   "ledgerAfterHash": "59b60c475d0a608851f1a66b8e62523451d9aaaa611248171712f9e075f7424d",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "r6-2026-10-22-math-008-q2",
+   "unit": "r6-2026-10-22-math-008",
+   "sourcePath": "drafts/task-quizzes/r6-2026-10-22-math-008/questions.json",
+   "frozenHash": "4659e19dd3e0b5ad2c77ff58defcb0e08a6a628aa47676ee20af61147eb8dcea",
+   "ledgerAfterHash": "4659e19dd3e0b5ad2c77ff58defcb0e08a6a628aa47676ee20af61147eb8dcea",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "r6-2026-10-22-math-008-q3",
+   "unit": "r6-2026-10-22-math-008",
+   "sourcePath": "drafts/task-quizzes/r6-2026-10-22-math-008/questions.json",
+   "frozenHash": "e62ab5c6c1a0b69a06c198ff3957096e9a31709505a9caae0529e4fd2931ea6d",
+   "ledgerAfterHash": "e62ab5c6c1a0b69a06c198ff3957096e9a31709505a9caae0529e4fd2931ea6d",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "r6-2026-10-22-math-008-q5",
+   "unit": "r6-2026-10-22-math-008",
+   "sourcePath": "drafts/task-quizzes/r6-2026-10-22-math-008/questions.json",
+   "frozenHash": "92efed694b40aaf659e1dd79f14a931bdb0b8e94c8949270773743ce3bf51c6d",
+   "ledgerAfterHash": "92efed694b40aaf659e1dd79f14a931bdb0b8e94c8949270773743ce3bf51c6d",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    3
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "math-019-q1",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "b228b6df3151d1ada249833e03714b3d68ee87a5c50e79c0daa5311cc86d3594",
+   "ledgerAfterHash": "b228b6df3151d1ada249833e03714b3d68ee87a5c50e79c0daa5311cc86d3594",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "math-019-q2",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "a85a08828133a78d57b6ef5c82e1cf44be9fd93b306092ce49918415bac4317e",
+   "ledgerAfterHash": "a85a08828133a78d57b6ef5c82e1cf44be9fd93b306092ce49918415bac4317e",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "optionCount": 4,
+   "flags": [
+    "泄答候选：非答案选项逐字出现在【正确】段：'1/(3√3)'"
+   ]
+  },
+  {
+   "qid": "math-019-a4",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "889cb4219d57650e36ad8f9598856f4ea5657cb6a087888721081d3bc23386a6",
+   "ledgerAfterHash": "889cb4219d57650e36ad8f9598856f4ea5657cb6a087888721081d3bc23386a6",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    2
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q1",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "a7f561be036c2135ef634defd570f47d4d6a922860fc48054a5beddf931e3914",
+   "ledgerAfterHash": "a7f561be036c2135ef634defd570f47d4d6a922860fc48054a5beddf931e3914",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q3",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "b1c40b1d911579ad5ea1e09ed5af9987a6c6b7ad2158edd133c5f2d67afc11fa",
+   "ledgerAfterHash": "b1c40b1d911579ad5ea1e09ed5af9987a6c6b7ad2158edd133c5f2d67afc11fa",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q5",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "59afe1cc1f4a0f72c04441df1ed45da07f5a543608b95c7d631b404340859eba",
+   "ledgerAfterHash": "59afe1cc1f4a0f72c04441df1ed45da07f5a543608b95c7d631b404340859eba",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "math-051-a3",
+   "unit": "drafts/quiz-rework/math/math-051.json",
+   "sourcePath": "drafts/quiz-rework/math/math-051.json",
+   "frozenHash": "fe5f74f85e78bd00c32b17bbca1b54ffe037e989750523f9568c051939fd317c",
+   "ledgerAfterHash": "fe5f74f85e78bd00c32b17bbca1b54ffe037e989750523f9568c051939fd317c",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    1
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "math-016-c3",
+   "unit": "drafts/quiz-rework/math/math-016.json",
+   "sourcePath": "drafts/quiz-rework/math/math-016.json",
+   "frozenHash": "2578ac631734a65d235c6b5be15c4538192516ce3c2c34766b5a386af18f220e",
+   "ledgerAfterHash": "2578ac631734a65d235c6b5be15c4538192516ce3c2c34766b5a386af18f220e",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    2
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "math-014-q3",
+   "unit": "drafts/quiz-rework/math/math-014.json",
+   "sourcePath": "drafts/quiz-rework/math/math-014.json",
+   "frozenHash": "0eb1b51e4bdf89e5d8bed29d96aa3fac7e98144ea1492bc9d7073af01a0f0ee9",
+   "ledgerAfterHash": "2cfa8b637c4936232bd97476043ef64c0552d64d568f977afd617ddde1d8ce8a",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    0,
+    3
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "math-039-c2",
+   "unit": "drafts/quiz-rework/math/math-039.json",
+   "sourcePath": "drafts/quiz-rework/math/math-039.json",
+   "frozenHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
+   "ledgerAfterHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    2
+   ],
+   "optionCount": 4,
+   "flags": [
+    "泄答候选：非答案选项逐字出现在【正确】段：'2πR⁵/15'"
+   ]
+  },
+  {
+   "qid": "math-039-c3",
+   "unit": "drafts/quiz-rework/math/math-039.json",
+   "sourcePath": "drafts/quiz-rework/math/math-039.json",
+   "frozenHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
+   "ledgerAfterHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    3
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "math-064-q1",
+   "unit": "drafts/quiz-rework/math/math-064.json",
+   "sourcePath": "drafts/quiz-rework/math/math-064.json",
+   "frozenHash": "52f5d23faed7e70285059d8a6cfef4adaf89cf92632bc3f266330842b00db8c7",
+   "ledgerAfterHash": "685efa1fe43569f8f127fd9b920bac4f5e6285aa342d8645fcbe27600dfc0f1d",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    1
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "math-019-c1",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "6f8846a1b6210b27d11e3803bfb06f305501dd5432b57d8d909fb3743dbcc0c2",
+   "ledgerAfterHash": "6f8846a1b6210b27d11e3803bfb06f305501dd5432b57d8d909fb3743dbcc0c2",
+   "phase2Action": "保留",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "optionCount": 4,
+   "flags": [
+    "泄答候选：非答案选项逐字出现在【正确】段：'a=5/3'"
+   ]
+  },
+  {
+   "qid": "math-019-c2",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "3cef035239c026ccd0a964f8dcee3a0cbe8520fd9474f39779a6678cc210cd1c",
+   "ledgerAfterHash": "3cef035239c026ccd0a964f8dcee3a0cbe8520fd9474f39779a6678cc210cd1c",
+   "phase2Action": "保留",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "math-019-c3",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "2b2a8886fed66291e2e0ba7a6c17b0b27884c4a9da7f4e443879a21d1819b245",
+   "ledgerAfterHash": "2b2a8886fed66291e2e0ba7a6c17b0b27884c4a9da7f4e443879a21d1819b245",
+   "phase2Action": "保留",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q2",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "cdd3bffafc912d183c9a744ecdc543a6285d7489c9bc2794be3def747dbb23aa",
+   "ledgerAfterHash": "cdd3bffafc912d183c9a744ecdc543a6285d7489c9bc2794be3def747dbb23aa",
+   "phase2Action": "保留",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q4",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "84a40e921c3c6cd1dd7978c458499c679aa00754d1ae88ad0080b0307beeaacf",
+   "ledgerAfterHash": "84a40e921c3c6cd1dd7978c458499c679aa00754d1ae88ad0080b0307beeaacf",
+   "phase2Action": "保留",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2026-11-30-math-024-s0-q2",
+   "unit": "h6-2026-11-30-math-024-s0",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-30-math-024-s0/questions.json",
+   "frozenHash": "97d50e1dcec44b201d22721e3d036f21962f595c1b4ae2263f6bd45f81786e0e",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2026-11-30-math-024-s0-q3",
+   "unit": "h6-2026-11-30-math-024-s0",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-30-math-024-s0/questions.json",
+   "frozenHash": "49e67479e7f1cc7390b4d53a1329f0402e59a2f7bca8a13c57e2f784a8c2048d",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2026-11-30-math-024-s0-q4",
+   "unit": "h6-2026-11-30-math-024-s0",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-30-math-024-s0/questions.json",
+   "frozenHash": "2012e2aac0e9af301a5a101e820cc26850db42e54a389155bcde0568f13aae4f",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-06-07-probability-keep-w23-q1",
+   "unit": "h6-2027-06-07-probability-keep-w23",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-07-probability-keep-w23/questions.json",
+   "frozenHash": "56e0bc5ba155090ee97fbe32af7cf91036e3cc6d5060dbf9b98e7c5f6d0a0186",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q1",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "6068beb175a21dd38cf691492fc3d8d0d13704c39ddabc29c16c4ff2dd6c9971",
+   "ledgerAfterHash": "6068beb175a21dd38cf691492fc3d8d0d13704c39ddabc29c16c4ff2dd6c9971",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q2",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "831e8301969942463084dcfee48fc9f898c8f481a3c3a071f782015001f50a2e",
+   "ledgerAfterHash": "831e8301969942463084dcfee48fc9f898c8f481a3c3a071f782015001f50a2e",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q3",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "a6f1ae55f33b53aa9a62eff03975c0dca9bf3fa8fcadf990d74a3653f36b596a",
+   "ledgerAfterHash": "a6f1ae55f33b53aa9a62eff03975c0dca9bf3fa8fcadf990d74a3653f36b596a",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q4",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "bc95ba2862c70f408c28d4d213461a4e37884ae767b5cd0c227f25923b45b738",
+   "ledgerAfterHash": "bc95ba2862c70f408c28d4d213461a4e37884ae767b5cd0c227f25923b45b738",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": [
+    "泄答候选：非答案选项逐字出现在【正确】段：'16 字节'"
+   ]
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q5",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "d8244865a20f27ceea0e8a56ca81ff71565d9729edabb99cd13bd95539b0bed7",
+   "ledgerAfterHash": "d8244865a20f27ceea0e8a56ca81ff71565d9729edabb99cd13bd95539b0bed7",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cs-083-q1",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "2596ccbafaad506b6076625c9078c2aa7eb0ce79b5de8de95b8df4622d928207",
+   "ledgerAfterHash": "2596ccbafaad506b6076625c9078c2aa7eb0ce79b5de8de95b8df4622d928207",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cs-083-q2",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "55ab40aeb7779c261d7b1e751f86fc59334033701b2935996c50a31bc8d3f726",
+   "ledgerAfterHash": "55ab40aeb7779c261d7b1e751f86fc59334033701b2935996c50a31bc8d3f726",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cs-083-q3",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "97293737d5b0453be05090e897a5289782b6a062e6b9e514bf39c17d30c580c1",
+   "ledgerAfterHash": "97293737d5b0453be05090e897a5289782b6a062e6b9e514bf39c17d30c580c1",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    2
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cs-083-c1",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "1014a4ef66a751e3d12584694435c13301140509c2f8c31a460248b520221d38",
+   "ledgerAfterHash": "1014a4ef66a751e3d12584694435c13301140509c2f8c31a460248b520221d38",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cs-094-q1",
+   "unit": "drafts/quiz-rework/cs/cs-094.json",
+   "sourcePath": "drafts/quiz-rework/cs/cs-094.json",
+   "frozenHash": "0c409dd4c9931d728a18268d62db60c7e54ae750189136447d76f0c73030e8d0",
+   "ledgerAfterHash": "0c409dd4c9931d728a18268d62db60c7e54ae750189136447d76f0c73030e8d0",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cpp-076-q2",
+   "unit": "drafts/quiz-rework/cpp/cpp-076.json",
+   "sourcePath": "drafts/quiz-rework/cpp/cpp-076.json",
+   "frozenHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+   "ledgerAfterHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-07-04-cpp-keep-w26-q1",
+   "unit": "h6-2027-07-04-cpp-keep-w26",
+   "sourcePath": "drafts/task-quizzes/h6-2027-07-04-cpp-keep-w26/questions.json",
+   "frozenHash": "c93f1d7260c3610a062ead35c9deb50b8d1486147650dbd08732dd1d76979d6b",
+   "ledgerAfterHash": "c93f1d7260c3610a062ead35c9deb50b8d1486147650dbd08732dd1d76979d6b",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q1",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "200ccbb0018c75ec958a74bb442f2d11b0391c6187c45bc553d43bcbdce21b6b",
+   "ledgerAfterHash": "200ccbb0018c75ec958a74bb442f2d11b0391c6187c45bc553d43bcbdce21b6b",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q2",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "d7569decd2fb5ade60ace54f4b393c76593ce1d394d4ee4902f73053f3a45a06",
+   "ledgerAfterHash": "d7569decd2fb5ade60ace54f4b393c76593ce1d394d4ee4902f73053f3a45a06",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q3",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "8ab51cc94590bf2d994dab30624b9e8dda3f3712dedb726a5ac96ab5134f2a11",
+   "ledgerAfterHash": "8ab51cc94590bf2d994dab30624b9e8dda3f3712dedb726a5ac96ab5134f2a11",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q4",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "013c4a5cf7763124271bc2f04df072f3ce3651ab159e95a20733efedf99a6b12",
+   "ledgerAfterHash": "013c4a5cf7763124271bc2f04df072f3ce3651ab159e95a20733efedf99a6b12",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q5",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "47e0df27ddd20f931e9e8137f0a9ff3e08132a2dac82a5ff48d9cfdc7abc4fb5",
+   "ledgerAfterHash": "47e0df27ddd20f931e9e8137f0a9ff3e08132a2dac82a5ff48d9cfdc7abc4fb5",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    3
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-03-06-cs-128-r2-q3",
+   "unit": "h6-2027-03-06-cs-128-r2",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-06-cs-128-r2/questions.json",
+   "frozenHash": "1f86323fda588293804be67594d3cfb9c5e3cf0c253d3369573591d0b2e8bd5f",
+   "ledgerAfterHash": "1f86323fda588293804be67594d3cfb9c5e3cf0c253d3369573591d0b2e8bd5f",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-03-06-cs-128-r2-q5",
+   "unit": "h6-2027-03-06-cs-128-r2",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-06-cs-128-r2/questions.json",
+   "frozenHash": "af5aae2b2c88bc573fc24b129f7a429ed7bc831faefc4d09f474d3557bd40d50",
+   "ledgerAfterHash": "af5aae2b2c88bc573fc24b129f7a429ed7bc831faefc4d09f474d3557bd40d50",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cs-128-a3",
+   "unit": "drafts/quiz-rework/cs/cs-128.json",
+   "sourcePath": "drafts/quiz-rework/cs/cs-128.json",
+   "frozenHash": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0",
+   "ledgerAfterHash": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cs-128-a1",
+   "unit": "drafts/quiz-rework/cs/cs-128.json",
+   "sourcePath": "drafts/quiz-rework/cs/cs-128.json",
+   "frozenHash": "0158c47e889263e2ef70f4d4a4327aac0534110d037c3c0d30373932a94e3ebf",
+   "ledgerAfterHash": "f1101e8c972ee20d0d8b9548bf65c846025b68f55afcbba472b8c7956e796747",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cs-119-q1",
+   "unit": "drafts/quiz-rework/cs/cs-119.json",
+   "sourcePath": "drafts/quiz-rework/cs/cs-119.json",
+   "frozenHash": "c90e22832db3b1a7334bd562409fcd61dd1193ece5cd5272e7eb631f1ce255e0",
+   "ledgerAfterHash": "c90e22832db3b1a7334bd562409fcd61dd1193ece5cd5272e7eb631f1ce255e0",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    1
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "cs-119-q2",
+   "unit": "drafts/quiz-rework/cs/cs-119.json",
+   "sourcePath": "drafts/quiz-rework/cs/cs-119.json",
+   "frozenHash": "2c6d82db0aa70a6b5fde6e2581f1f7a563f19ba36db469d1a65d0f7462a7f9c1",
+   "ledgerAfterHash": "2c6d82db0aa70a6b5fde6e2581f1f7a563f19ba36db469d1a65d0f7462a7f9c1",
+   "phase2Action": null,
+   "knownDefect": true,
+   "answers": [
+    2
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-01-17-english-132-r2-q1",
+   "unit": "h6-2027-01-17-english-132-r2",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-17-english-132-r2/questions.json",
+   "frozenHash": "5ae03b649695a6ab232eacde1381f18bdf0f2b12b9b9526a2a52f018fe1ddbfd",
+   "ledgerAfterHash": "5ae03b649695a6ab232eacde1381f18bdf0f2b12b9b9526a2a52f018fe1ddbfd",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  },
+  {
+   "qid": "h6-2027-01-17-english-132-r2-q2",
+   "unit": "h6-2027-01-17-english-132-r2",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-17-english-132-r2/questions.json",
+   "frozenHash": "52ff602f7f11c89df7a9b7c075a95db99db9f20712383794ff2e6ecf487f53b1",
+   "ledgerAfterHash": "52ff602f7f11c89df7a9b7c075a95db99db9f20712383794ff2e6ecf487f53b1",
+   "phase2Action": "重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "optionCount": 4,
+   "flags": []
+  }
+ ],
+ "leakCandidates": [
+  {
+   "qid": "math-019-q2",
+   "option": "1/(3√3)",
+   "index": 0,
+   "snippet": "f′(x)=3x²−1=0 给出驻点 x=±1/√3，两个驻点都落在 [−1,1] 内。计算四个候选值：f(1/√3)=(1/√3)³−1/√3=1/(3√3)−1/√3=−2/(3√3)，f(−1/√3)=2/(3√3)，端点 f(−1)"
+  },
+  {
+   "qid": "math-039-c2",
+   "option": "2πR⁵/15",
+   "index": 0,
+   "snippet": "用球坐标，Ω 为 0≤ρ≤R、0≤φ≤π/2、0≤θ≤2π。 先算 ∭x²dV：x²=ρ²sin²φcos²θ，被积函数乘体积元得 ρ⁴sin³φcos²θ，三个方向分离： ∫₀^Rρ⁴dρ=R⁵/5，∫₀^{π/2}sin³φ dφ=2/"
+  },
+  {
+   "qid": "math-019-c1",
+   "option": "a=5/3",
+   "index": 0,
+   "snippet": "f′(x)=3x²−3a=3(x−√a)(x+√a)，在 [0,2] 上唯一驻点为 x=√a。分情形讨论： ① 若 √a≥2（即 a≥4），f 在 [0,2] 上递减，最小值 f(2)=8−6a+1=9−6a，令 9−6a=−1 得 a=5"
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q4",
+   "option": "16 字节",
+   "index": 3,
+   "snippet": "最大递归深度 ⌊log₂1024⌋=10，即最深时同时存在 10 层尚未返回的调用帧；每层帧占 2×4+8=16 字节；栈空间为 10×16=160 字节。复算：10 层×16 字节=160 字节。 "
+  }
+ ]
+}

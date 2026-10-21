@@ -1,0 +1,3496 @@
+{
+ "freezeSha": "9c5c44d",
+ "ledgers": [
+  "requirements/medium-plus-2026-10-21/ledger/phase1-read-19.json",
+  "requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-19.json"
+ ],
+ "knownDefectSource": "requirements/medium-plus-2026-10-21/known-defect-handoff.json",
+ "coverage": {
+  "unitsExpected": 22,
+  "unitsRead": 22,
+  "questionsExpected": 140,
+  "questionsRead": 140,
+  "knownDefectAdded": 26,
+  "hashChecked": 70,
+  "hashMismatch": 0,
+  "missingSources": 0,
+  "missingDetail": [],
+  "hashMismatchDetail": []
+ },
+ "entries": [
+  {
+   "qid": "r6-2026-10-22-math-008-q1",
+   "unit": "r6-2026-10-22-math-008",
+   "nodeId": "math-008",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/r6-2026-10-22-math-008/questions.json",
+   "frozenHash": "59b60c475d0a608851f1a66b8e62523451d9aaaa611248171712f9e075f7424d",
+   "ledgerAfterHash": "59b60c475d0a608851f1a66b8e62523451d9aaaa611248171712f9e075f7424d",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "数列 aₙ=(n+1)/(n−1)（n≥2）收敛于 1。把 |aₙ−1| 化简后按定义求解：要使 |aₙ−1|<0.05 对一切 n≥N₀ 恒成立的最小正整数 N₀ 是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "r6-2026-10-22-math-008-q2",
+   "unit": "r6-2026-10-22-math-008",
+   "nodeId": "math-008",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/r6-2026-10-22-math-008/questions.json",
+   "frozenHash": "4659e19dd3e0b5ad2c77ff58defcb0e08a6a628aa47676ee20af61147eb8dcea",
+   "ledgerAfterHash": "4659e19dd3e0b5ad2c77ff58defcb0e08a6a628aa47676ee20af61147eb8dcea",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设数列 {aₙ} 收敛于 A，记 N(ε) 为使「对一切 n>N 都有 |aₙ−A|<ε」成立的最小正整数 N。下列判断中一定成立的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "r6-2026-10-22-math-008-q3",
+   "unit": "r6-2026-10-22-math-008",
+   "nodeId": "math-008",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/r6-2026-10-22-math-008/questions.json",
+   "frozenHash": "e62ab5c6c1a0b69a06c198ff3957096e9a31709505a9caae0529e4fd2931ea6d",
+   "ledgerAfterHash": "e62ab5c6c1a0b69a06c198ff3957096e9a31709505a9caae0529e4fd2931ea6d",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设 aₙ = 3 + (−1)ⁿ/(n+1)。若要求 |aₙ−3|<ε 对一切 n≥10 恒成立，则 ε 的取值范围是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "r6-2026-10-22-math-008-q4",
+   "unit": "r6-2026-10-22-math-008",
+   "nodeId": "math-008",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/r6-2026-10-22-math-008/questions.json",
+   "frozenHash": "e3270aba83b6d8d3abd2f4062cd78fa72e469310d2b709cc0246313f41b072b6",
+   "ledgerAfterHash": "e3270aba83b6d8d3abd2f4062cd78fa72e469310d2b709cc0246313f41b072b6",
+   "phase2Action": "微修",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设 aₙ=(−1)ⁿ·n/(n+1)。用 ε-N 定义的否定证明 {aₙ} 不收敛于 0，下列论证正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "r6-2026-10-22-math-008-q5",
+   "unit": "r6-2026-10-22-math-008",
+   "nodeId": "math-008",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/r6-2026-10-22-math-008/questions.json",
+   "frozenHash": "92efed694b40aaf659e1dd79f14a931bdb0b8e94c8949270773743ce3bf51c6d",
+   "ledgerAfterHash": "92efed694b40aaf659e1dd79f14a931bdb0b8e94c8949270773743ce3bf51c6d",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设 aₙ = 2 + 1/(n+1)。下列关于用 ε-N 定义验证 lim aₙ = 2 的过程，正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-q1",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "b228b6df3151d1ada249833e03714b3d68ee87a5c50e79c0daa5311cc86d3594",
+   "ledgerAfterHash": "b228b6df3151d1ada249833e03714b3d68ee87a5c50e79c0daa5311cc86d3594",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "下列关于函数的极值与最值的说法中，正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-q2",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "a85a08828133a78d57b6ef5c82e1cf44be9fd93b306092ce49918415bac4317e",
+   "ledgerAfterHash": "a85a08828133a78d57b6ef5c82e1cf44be9fd93b306092ce49918415bac4317e",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "函数 f(x)=x³−x 在闭区间 [−1,1] 上的最大值是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-q3",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "faafa5d3b6f6335d4acd88584a8651a90f5d2d9ea20e68fe3d66b99fa45b96c5",
+   "ledgerAfterHash": "faafa5d3b6f6335d4acd88584a8651a90f5d2d9ea20e68fe3d66b99fa45b96c5",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "关于函数的单调性与极值，下列结论正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-a1",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "895c2793d2d4cd2522cd5b1d8a7f320fe0f897eee219c02cc13e557437d43db6",
+   "ledgerAfterHash": "895c2793d2d4cd2522cd5b1d8a7f320fe0f897eee219c02cc13e557437d43db6",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "函数 f(x)=x³−3x²+1 的单调递减区间是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-a2",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "711e1705c33cc0660d5c15d4adea000f82d9b77f0fc056a893223ea69226adcb",
+   "ledgerAfterHash": "711e1705c33cc0660d5c15d4adea000f82d9b77f0fc056a893223ea69226adcb",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "若 f(x)=x³+ax²+3x 在 (−∞,+∞) 上单调递增，则 a 的取值范围是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-a3",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "3c51983f8bdddf9ebf2bc9f74e081206ef34c77ad1e865898aa615fce6493a2d",
+   "ledgerAfterHash": "3c51983f8bdddf9ebf2bc9f74e081206ef34c77ad1e865898aa615fce6493a2d",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "用 20 m 长的篱笆靠一面墙围一个矩形菜园（靠墙的一边不需要篱笆），则菜园面积的最大值是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-a4",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "889cb4219d57650e36ad8f9598856f4ea5657cb6a087888721081d3bc23386a6",
+   "ledgerAfterHash": "889cb4219d57650e36ad8f9598856f4ea5657cb6a087888721081d3bc23386a6",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "设 f(x)=x³−3x。下列关于 f 在 [−2,2] 上的说法，正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-c1",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "6f8846a1b6210b27d11e3803bfb06f305501dd5432b57d8d909fb3743dbcc0c2",
+   "ledgerAfterHash": "6f8846a1b6210b27d11e3803bfb06f305501dd5432b57d8d909fb3743dbcc0c2",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "设 a>0，函数 f(x)=x³−3ax+1 在 [0,2] 上的最小值为 −1，则 a 的值为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-c2",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "3cef035239c026ccd0a964f8dcee3a0cbe8520fd9474f39779a6678cc210cd1c",
+   "ledgerAfterHash": "3cef035239c026ccd0a964f8dcee3a0cbe8520fd9474f39779a6678cc210cd1c",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "函数 f(x)=x³−3x²+1 在 [−1,4] 上的最大值与最小值之和是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-019-c3",
+   "unit": "drafts/quiz-rework/math/math-019.json",
+   "nodeId": "math-019",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-019.json",
+   "frozenHash": "2b2a8886fed66291e2e0ba7a6c17b0b27884c4a9da7f4e443879a21d1819b245",
+   "ledgerAfterHash": "2b2a8886fed66291e2e0ba7a6c17b0b27884c4a9da7f4e443879a21d1819b245",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "若对任意 x∈[1,3]，不等式 x²−ax+4≥0 恒成立，则 a 的取值范围是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-30-math-024-s0-q1",
+   "unit": "h6-2026-11-30-math-024-s0",
+   "nodeId": "math-024",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-30-math-024-s0/questions.json",
+   "frozenHash": "16ad95421115261ecf1c884d74fd1b6c27fb6e044a57504655e7d159c8d531a1",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "分部积分公式是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-30-math-024-s0-q2",
+   "unit": "h6-2026-11-30-math-024-s0",
+   "nodeId": "math-024",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-30-math-024-s0/questions.json",
+   "frozenHash": "97d50e1dcec44b201d22721e3d036f21962f595c1b4ae2263f6bd45f81786e0e",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "不定积分 ∫x e^x dx 等于：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-30-math-024-s0-q3",
+   "unit": "h6-2026-11-30-math-024-s0",
+   "nodeId": "math-024",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-30-math-024-s0/questions.json",
+   "frozenHash": "49e67479e7f1cc7390b4d53a1329f0402e59a2f7bca8a13c57e2f784a8c2048d",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "不定积分 ∫x cos x dx 等于：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-30-math-024-s0-q4",
+   "unit": "h6-2026-11-30-math-024-s0",
+   "nodeId": "math-024",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-30-math-024-s0/questions.json",
+   "frozenHash": "2012e2aac0e9af301a5a101e820cc26850db42e54a389155bcde0568f13aae4f",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "计算 ∫x² ln x dx 时，按「反、对、幂、三、指」的选 u 顺序，应取：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-30-math-024-s0-q5",
+   "unit": "h6-2026-11-30-math-024-s0",
+   "nodeId": "math-024",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-30-math-024-s0/questions.json",
+   "frozenHash": "554cf97efe69ab6a7c06c9cde541585b5b37dabd2b2d3d4b708f163eb6fe952a",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于分部积分，下列表述正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-q1",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "134792012523cd2499d5027a1900d1d732786ee2a82d90aded32561e2fbe7297",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 1,
+   "prompt": "设 P、Q 在单连通区域 D 内有连续的一阶偏导数，则曲线积分 ∫_L P dx+Q dy 在 D 内与路径无关的充要条件是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-q2",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "dc08cef6ba949c5a445cf545150565141ec2a10c4a81c4e195935b726ff28ae8",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 1,
+   "prompt": "斯托克斯公式把沿空间闭曲线 Γ 的环流 ∮_Γ P dx+Q dy+R dz 转化为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-q3",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "19060f64c1ce46ddfa22baac1868e6abc1b86b56acf2dc1a0dbef45184f6d1e2",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "设 F=(P,Q,R) 在空间单连通区域 Ω 内有连续偏导。下列结论中正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-a1",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "0fca3b8a806f4d4f58b6008abf68cb5838576e4ab921e8fb88f2acc749d25745",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "设 F=(y cos x, sin x+2y)，则其势函数 u(x,y)（取 u(0,0)=0）为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-a2",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "0621e417288aa994d50037819d80aee8b85edd81e68a52e923f3ffc951e8a0a3",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "设 F=(a x y+y², x²+2xy) 在平面上为保守场，则常数 a=？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-a3",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "43b1d6f793ae4e380498a56e4e559048c6919dc5a9d57e23c690130c94d31fad",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "在力场 F=(y e^x, e^x+2y) 作用下，质点从 (0,0) 沿任一路径移到 (1,1)，场力所做的功为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-a4",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "15d7a94fc513951a3d416bff2295ede09a82ecdfd1f2c6740ba7a4eb111d976e",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "设 Γ 为单位圆 x²+y²=1（位于 z=0 平面上），从 z 轴正向看去为逆时针，F=(−y, x, z)。下列结论中正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-c1",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "4486a2fae9944fca23cd7b757d8ac86cd0e5732f62fca4c995ecfec7a04fe284",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "设 Γ 为顶点依次为 A(1,0,0)、B(0,1,0)、C(0,0,1) 的三角形边界，取 A→B→C→A 的方向，则 ∮_Γ x² dx+yz dy+z² dz=？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-c2",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "edd38f98e9003da5ad78973952a164f457fa536c4d24c7e25327397a074b3f14",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "设 Γ 为柱面 x²+y²=1 与平面 x+y+z=2 的交线，从 z 轴正向看去为逆时针，则 ∮_Γ y dx+z dy+x dz=？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-044-c3",
+   "unit": "drafts/quiz-rework/math/math-044.json",
+   "nodeId": "math-044",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-044.json",
+   "frozenHash": "6abee402a59be3e64fdb1a9e50877b8592f08acd3a250d6a30cc313c8cdac037",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "设 Γ 为球面 x²+y²+z²=1 与平面 x+y+z=0 的交线，从 z 轴正向看去为逆时针，则 ∮_Γ z dx+x dy+y dz=？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q1",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "nodeId": "math-049",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "a7f561be036c2135ef634defd570f47d4d6a922860fc48054a5beddf931e3914",
+   "ledgerAfterHash": "a7f561be036c2135ef634defd570f47d4d6a922860fc48054a5beddf931e3914",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设三阶行列式 D 的三行依次为 (1, 2, 3)、(4, 5, 6)、(7, 8, 10)。下列说法正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q2",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "nodeId": "math-049",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "cdd3bffafc912d183c9a744ecdc543a6285d7489c9bc2794be3def747dbb23aa",
+   "ledgerAfterHash": "cdd3bffafc912d183c9a744ecdc543a6285d7489c9bc2794be3def747dbb23aa",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设 A 为 3 阶方阵，|A| = 12。先把 A 的第二行乘以 3 得到矩阵，再交换所得矩阵的第一列与第二列，最终得到 B。则 |B| 等于：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q3",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "nodeId": "math-049",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "b1c40b1d911579ad5ea1e09ed5af9987a6c6b7ad2158edd133c5f2d67afc11fa",
+   "ledgerAfterHash": "b1c40b1d911579ad5ea1e09ed5af9987a6c6b7ad2158edd133c5f2d67afc11fa",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设 A 为 3 阶方阵，|A|=2，B=−3A。则 |B| 与 |Bᵀ| 的关系是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q4",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "nodeId": "math-049",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "84a40e921c3c6cd1dd7978c458499c679aa00754d1ae88ad0080b0307beeaacf",
+   "ledgerAfterHash": "84a40e921c3c6cd1dd7978c458499c679aa00754d1ae88ad0080b0307beeaacf",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设三阶行列式 D 的各行依次为 (1, 2, 3)、(2, 5, 3)、(1, 0, 8)。用倍加变换把它化为三角形后计算，D 的值为：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-25-math-049-s0-q5",
+   "unit": "h6-2027-01-25-math-049-s0",
+   "nodeId": "math-049",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-25-math-049-s0/questions.json",
+   "frozenHash": "59afe1cc1f4a0f72c04441df1ed45da07f5a543608b95c7d631b404340859eba",
+   "ledgerAfterHash": "59afe1cc1f4a0f72c04441df1ed45da07f5a543608b95c7d631b404340859eba",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设 D 为 3 阶行列式。关于 D 的性质，下列结论正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-07-probability-keep-w23-q1",
+   "unit": "h6-2027-06-07-probability-keep-w23",
+   "nodeId": "math-057",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-07-probability-keep-w23/questions.json",
+   "frozenHash": "56e0bc5ba155090ee97fbe32af7cf91036e3cc6d5060dbf9b98e7c5f6d0a0186",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "袋中有 3 个红球、2 个白球，不放回地依次取球。已知第一次取到的是白球，则第二次取到红球的概率为：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-07-probability-keep-w23-q2",
+   "unit": "h6-2027-06-07-probability-keep-w23",
+   "nodeId": "math-057",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-07-probability-keep-w23/questions.json",
+   "frozenHash": "75d8493e6f1bbcaa61d98be64c3c21b9119971e4c75f25c54535dd37f35e3c46",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "某病的患病率为 1%。检测对患者呈阳性的概率为 0.99，对非患者呈阳性的概率为 0.01。某人检测结果为阳性，他实际患病的概率为：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-07-probability-keep-w23-q3",
+   "unit": "h6-2027-06-07-probability-keep-w23",
+   "nodeId": "math-057",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-07-probability-keep-w23/questions.json",
+   "frozenHash": "6ad346e3c4bccc8c8786fd113b093c7097a52124c9becdb97ab06114b0d8d67a",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "某仓库的货物来自三家供应商，供货比例分别为 50%、30%、20%，次品率分别为 1%、2%、3%。要计算任取一件为次品的概率，应使用：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-07-probability-keep-w23-q4",
+   "unit": "h6-2027-06-07-probability-keep-w23",
+   "nodeId": "math-057",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-07-probability-keep-w23/questions.json",
+   "frozenHash": "9e78070fa1087db3bfc9e840dca4da8644499c57033a13c4a81398b949dc5f83",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "袋中有 4 个红球、6 个白球，不放回地依次取两只。已知第二次取到的是红球，则第一次取到的也是红球的概率为：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-07-probability-keep-w23-q5",
+   "unit": "h6-2027-06-07-probability-keep-w23",
+   "nodeId": "math-057",
+   "subject": "math",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-07-probability-keep-w23/questions.json",
+   "frozenHash": "7e34a8a7505909a31a4592d53302a1cdb0385f76ed1d26b84c71f1977d7e96d8",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "某厂甲、乙两条生产线的产量分别占 70% 与 30%，两条线的次品率不同，产品混放。已知抽到一件次品，要判断它来自哪条线。下列表述正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q1",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "nodeId": "cs-081",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "6068beb175a21dd38cf691492fc3d8d0d13704c39ddabc29c16c4ff2dd6c9971",
+   "ledgerAfterHash": "6068beb175a21dd38cf691492fc3d8d0d13704c39ddabc29c16c4ff2dd6c9971",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "下列程序段中，语句 s 在 n=6 时的执行次数是： for (i = 1; i <= n; ++i)     for (j = i; j <= n; ++j)         if (i + j > n) ++s;",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q2",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "nodeId": "cs-081",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "831e8301969942463084dcfee48fc9f898c8f481a3c3a071f782015001f50a2e",
+   "ledgerAfterHash": "831e8301969942463084dcfee48fc9f898c8f481a3c3a071f782015001f50a2e",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设 T(1)=1，且对 n≥2 有 T(n)=2T(n−1)+1。则 T(5) 等于：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q3",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "nodeId": "cs-081",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "a6f1ae55f33b53aa9a62eff03975c0dca9bf3fa8fcadf990d74a3653f36b596a",
+   "ledgerAfterHash": "a6f1ae55f33b53aa9a62eff03975c0dca9bf3fa8fcadf990d74a3653f36b596a",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "执行下列程序段后，s 的值是： i = 1; s = 0; while (i <= 100) {     s = s + i;     i = i * 3; }",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q4",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "nodeId": "cs-081",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "bc95ba2862c70f408c28d4d213461a4e37884ae767b5cd0c227f25923b45b738",
+   "ledgerAfterHash": "bc95ba2862c70f408c28d4d213461a4e37884ae767b5cd0c227f25923b45b738",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "某递归算法在问题规模 n 时的最大递归深度为 ⌊log₂n⌋，在 64 位系统中每层调用帧需保存 2 个 int（各占 4 字节）和 1 个指针（占 8 字节）。当 n=1024 时，该递归过程占用的栈空间约为：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-06-17-ds-keep-w24-q5",
+   "unit": "h6-2027-06-17-ds-keep-w24",
+   "nodeId": "cs-081",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-06-17-ds-keep-w24/questions.json",
+   "frozenHash": "d8244865a20f27ceea0e8a56ca81ff71565d9729edabb99cd13bd95539b0bed7",
+   "ledgerAfterHash": "d8244865a20f27ceea0e8a56ca81ff71565d9729edabb99cd13bd95539b0bed7",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于语句频度与时间、空间开销的关系，下列判断正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-q1",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "2596ccbafaad506b6076625c9078c2aa7eb0ce79b5de8de95b8df4622d928207",
+   "ledgerAfterHash": "2596ccbafaad506b6076625c9078c2aa7eb0ce79b5de8de95b8df4622d928207",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "元素 1、2、3、4 依次入栈，每个元素入栈后可随时出栈。若出栈序列的第一个元素是 3，则这样的不同出栈序列共有多少个？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-q2",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "55ab40aeb7779c261d7b1e751f86fc59334033701b2935996c50a31bc8d3f726",
+   "ledgerAfterHash": "55ab40aeb7779c261d7b1e751f86fc59334033701b2935996c50a31bc8d3f726",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "循环队列 Q[0..MaxSize−1] 用下标 front 与 rear 表示，front 指向队头元素，rear 指向队尾元素的下一个位置。下列说法正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-q3",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "97293737d5b0453be05090e897a5289782b6a062e6b9e514bf39c17d30c580c1",
+   "ledgerAfterHash": "97293737d5b0453be05090e897a5289782b6a062e6b9e514bf39c17d30c580c1",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "关于栈与队列的结构特性，下列结论正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-a1",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "66c48568e2cd91f0da7e6d7c1b051c94cb6c9b49453729ad7ef4ff725cd6bf03",
+   "ledgerAfterHash": "66c48568e2cd91f0da7e6d7c1b051c94cb6c9b49453729ad7ef4ff725cd6bf03",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "循环队列 Q[0..49] 中，front=15，rear=40，front 指向队头元素，rear 指向队尾元素的下一个位置。当前队列中的元素个数是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-a2",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "4dd8774b4516cdb26dddfbeb479e179971fd6b9574c35ebd29e32224abc99fba",
+   "ledgerAfterHash": "4dd8774b4516cdb26dddfbeb479e179971fd6b9574c35ebd29e32224abc99fba",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "循环队列数组容量 MaxSize=60，采用牺牲一个单元判满。当前 front=10，队列中有 45 个元素，则 rear 的值是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-a3",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "7d6731826d6b0f6a9e3ae58c90a17c0f580622840c1cdbfd39e32be59748b21c",
+   "ledgerAfterHash": "7d6731826d6b0f6a9e3ae58c90a17c0f580622840c1cdbfd39e32be59748b21c",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "循环队列容量为 10（牺牲一个单元判满），初始 front=rear=0。依次执行：入队 a、b、c；出队一次；入队 d、e；出队一次。此时 (front,rear) 是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-a4",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "aea68a6dc864fe2ca707749a5beaa5f27141bc6a9fe7028db340c4962c5b0d27",
+   "ledgerAfterHash": "aea68a6dc864fe2ca707749a5beaa5f27141bc6a9fe7028db340c4962c5b0d27",
+   "phase2Action": "微修",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "关于栈与队列的应用及指针变化，下列结论正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-c1",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "1014a4ef66a751e3d12584694435c13301140509c2f8c31a460248b520221d38",
+   "ledgerAfterHash": "1014a4ef66a751e3d12584694435c13301140509c2f8c31a460248b520221d38",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "元素 1、2、3、4、5 依次入栈，每个元素入栈后可随时出栈。下列出栈序列中不可能出现的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-c2",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "39bfc5b3a0dca467e312514c3bc863d9ca0897350da4b10c3f1ceb64db1ae682",
+   "ledgerAfterHash": "39bfc5b3a0dca467e312514c3bc863d9ca0897350da4b10c3f1ceb64db1ae682",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "循环队列 Q[0..6]（MaxSize=7）采用牺牲一个单元判满，front 指向队头元素，rear 指向队尾元素的下一个位置，初始为空。依次执行：入队 1、2、3、4、5；出队两次；入队 6、7、8。此时 (front,rear) 是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-083-c3",
+   "unit": "drafts/quiz-rework/cs/cs-083.json",
+   "nodeId": "cs-083",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-083.json",
+   "frozenHash": "8c5fe36c042c46f71b868c1555e67de85330896dd7c1af7334ebd2530d01a527",
+   "ledgerAfterHash": "8c5fe36c042c46f71b868c1555e67de85330896dd7c1af7334ebd2530d01a527",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "设栈 S 初始为空，元素 a、b、c、d、e 依次入栈，每个元素出栈后立即进入队列 Q。若最终队列中元素依次为 b、d、c、e、a，则栈 S 的容量至少应为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-13-cs-093-r2-q1",
+   "unit": "h6-2027-05-13-cs-093-r2",
+   "nodeId": "cs-093",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-13-cs-093-r2/questions.json",
+   "frozenHash": "63faa8149f47282a4a5d507f29547731128dd81b7c6cac087f0b432e70a6fcf5",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于平衡二叉树（AVL）与红黑树，下列说法正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-13-cs-093-r2-q2",
+   "unit": "h6-2027-05-13-cs-093-r2",
+   "nodeId": "cs-093",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-13-cs-093-r2/questions.json",
+   "frozenHash": "358408b795cbf99001d2564e24cd73ad5d4d1b3ff402da014d731f740acfcc8a",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "从空树开始，依次插入 30、10、20 建立 AVL 树。插入 20 后为恢复平衡需要进行的调整是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-13-cs-093-r2-q3",
+   "unit": "h6-2027-05-13-cs-093-r2",
+   "nodeId": "cs-093",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-13-cs-093-r2/questions.json",
+   "frozenHash": "b03e8143ae4fd106afd3823dfe614f51a01800acb04ea153cf76611415658ac8",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "设高度为 h 的 AVL 树最少含有 N(h) 个结点（空树高度为 0，单结点高度为 1）。N(5) 的值是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-13-cs-093-r2-q4",
+   "unit": "h6-2027-05-13-cs-093-r2",
+   "nodeId": "cs-093",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-13-cs-093-r2/questions.json",
+   "frozenHash": "f269f6026de83d8d0a4e23195ac83e16e3b5bb35bfbcfe70cacddb8edd9fb1f1",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "从空树开始，依次插入 50、30、70、20、40、60、80 建立二叉排序树。对该树进行中序遍历，得到的序列是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-13-cs-093-r2-q5",
+   "unit": "h6-2027-05-13-cs-093-r2",
+   "nodeId": "cs-093",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-13-cs-093-r2/questions.json",
+   "frozenHash": "168d558f36d7240a77819c2ebf2b8a6ec1cc671c787ed036353226e0f3421638",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于二叉排序树、AVL 树与红黑树，下列表述正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q1",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "nodeId": "cs-098",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "200ccbb0018c75ec958a74bb442f2d11b0391c6187c45bc553d43bcbdce21b6b",
+   "ledgerAfterHash": "200ccbb0018c75ec958a74bb442f2d11b0391c6187c45bc553d43bcbdce21b6b",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "8 位补码运算：x 的位型是 0111 1111（真值 +127），y 的位型是 0000 0001（真值 +1）。用 8 位补码做 x + y，得到的 8 位位型是 1000 0000。按补码规则解释这一结果，正确的说法是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q2",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "nodeId": "cs-098",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "d7569decd2fb5ade60ace54f4b393c76593ce1d394d4ee4902f73053f3a45a06",
+   "ledgerAfterHash": "d7569decd2fb5ade60ace54f4b393c76593ce1d394d4ee4902f73053f3a45a06",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "已知 [x]补 = 0011 0100（真值 +52），[y]补 = 1101 1110（真值 −34）。用 8 位补码计算 [x − y]补，得到的 8 位位型是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q3",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "nodeId": "cs-098",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "8ab51cc94590bf2d994dab30624b9e8dda3f3712dedb726a5ac96ab5134f2a11",
+   "ledgerAfterHash": "8ab51cc94590bf2d994dab30624b9e8dda3f3712dedb726a5ac96ab5134f2a11",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "同一个 8 位位型 1111 1111，分别按「补码」和按「无符号数」两种规则解释，得到的结果不同。下列说法正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q4",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "nodeId": "cs-098",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "013c4a5cf7763124271bc2f04df072f3ce3651ab159e95a20733efedf99a6b12",
+   "ledgerAfterHash": "013c4a5cf7763124271bc2f04df072f3ce3651ab159e95a20733efedf99a6b12",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "仍取 x = +127、y = +1 这两个数。若改用 9 位补码（1 位符号位 + 8 位数值位）表示并相加，得到的 9 位结果位型是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-11-09-cs-098-s1-q5",
+   "unit": "h6-2026-11-09-cs-098-s1",
+   "nodeId": "cs-098",
+   "subject": "cs-0",
+   "sourcePath": "drafts/task-quizzes/h6-2026-11-09-cs-098-s1/questions.json",
+   "frozenHash": "47e0df27ddd20f931e9e8137f0a9ff3e08132a2dac82a5ff48d9cfdc7abc4fb5",
+   "ledgerAfterHash": "47e0df27ddd20f931e9e8137f0a9ff3e08132a2dac82a5ff48d9cfdc7abc4fb5",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于 n 位补码，下列判断正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-14-cs-107-r2-q1",
+   "unit": "h6-2027-03-14-cs-107-r2",
+   "nodeId": "cs-107",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-14-cs-107-r2/questions.json",
+   "frozenHash": "71c8a4b14844769a177804b4c1b8e08d4d9b8a1bd2cbb2e83a7a1a83338c5d34",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "采用程序查询方式进行输入输出时，设备准备数据期间 CPU 的工作状态是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-14-cs-107-r2-q2",
+   "unit": "h6-2027-03-14-cs-107-r2",
+   "nodeId": "cs-107",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-14-cs-107-r2/questions.json",
+   "frozenHash": "74dbf51e36e26828007ed7ef445c5f581c908795475051f93f2d5e0a51d00eab",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "主机要与硬盘成块传送大量数据，最适合采用的 I/O 方式及理由是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-14-cs-107-r2-q3",
+   "unit": "h6-2027-03-14-cs-107-r2",
+   "nodeId": "cs-107",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-14-cs-107-r2/questions.json",
+   "frozenHash": "129d17736a800e685ed44786a625e403b6e8c4845592d6a2d540200a331a7916",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "某设备每隔 10 μs 向 CPU 发出一次中断请求，CPU 每次响应该中断平均需要 2 μs。CPU 用于该设备的时间占整机时间的比例约为：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-14-cs-107-r2-q4",
+   "unit": "h6-2027-03-14-cs-107-r2",
+   "nodeId": "cs-107",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-14-cs-107-r2/questions.json",
+   "frozenHash": "5c701fe3efaa9a42a8aef6ea2478a527dbf8c6ad15b58bf4aca708457dc1a859",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "与中断方式相比，DMA 方式在数据传送上的主要区别是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-14-cs-107-r2-q5",
+   "unit": "h6-2027-03-14-cs-107-r2",
+   "nodeId": "cs-107",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-14-cs-107-r2/questions.json",
+   "frozenHash": "b3a5ba3b168411129c4d03fdce79631ab9c872d77a002d4d57e5e44faf91c92f",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于三种 I/O 方式的适用场合，下列说法正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-q1",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "086438b4ef7bb4dc72161cf7db46fe1cad8d9a1757b15e9f7a6eac2f0f3cd25d",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 1,
+   "prompt": "用户程序调用 C 库函数 fopen 打开一个文件，该请求最终必须交给内核完成。用户态转入内核态所依靠的是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-q2",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "ad49adfd3e90053f2a1d4bbfb64e339b87a304fcf3032e920c50414771229205",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 1,
+   "prompt": "某 CPU 把指令分为特权指令与非特权指令。下列指令中，只能在核心态执行的是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-q3",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "6d017c305cba99958ef057581e59795e0d6530526b9f6c1e33327701ee64f125",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "关于中断与异常的分类及处理，下列结论正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-a1",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "38a6d3d93891469e9544a8ce72ba98e0b0c7c94f50705845eb50513e380119ee",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "某程序运行中执行 10⁶ 次文件读写系统调用，每次系统调用（含态切换）耗时 2 μs；另执行 10⁷ 次普通函数调用，每次 0.1 μs。系统调用开销占总开销的比例约为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-a2",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "feb380d31a19eec2a053ffe434f621b8862e4f6a51443025afa2b9bd5e4c52d6",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "某系统调用需要传递 6 个参数。按通用做法，这 6 个参数最可能如何传给内核？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-a3",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "fa01a72a42eb67a893c2b4a0e0c7ee8a0b9b9f3e6205e6649550eba9579cbbf4",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "程序员把设备驱动的一部分放到用户态库中，直接用普通 load/store 指令读写网卡控制寄存器。程序运行时触发保护性异常，最可能的原因是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-a4",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "8f500c08bddc54d090dc7e6fb207716addad9f27b9bbb0524dcccb4fd3d61334",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "关于系统调用的实现与执行，下列说法正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-c1",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "310a802e194061c155558499480325b8f7b5f880ad896315100391c4f19efdff",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "某程序每秒发起 10⁵ 次系统调用，每次进入、服务与返回共 4 μs。若改为每次系统调用批量处理 100 条记录，使调用次数降为原来的 1/100，则 CPU 用于系统调用的时间比例由多少降为多少？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-c2",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "7a0ac8981e4c4f67af89941fcc4652c77c45ec6be7bd3995d9e4822c58d460b5",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "某程序依次执行：调用 read 读文件（期间发生 1 次缺页）、调用 write 输出、执行 1000 次浮点乘法（全在用户态完成）；此外在用户态执行期间被时钟中断打断 2 次。read 与 write 均为系统调用。用户态到内核态的切换次数是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-108-c3",
+   "unit": "drafts/quiz-rework/cs/cs-108.json",
+   "nodeId": "cs-108",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-108.json",
+   "frozenHash": "decbf4fd0baee241cd3b81322bb64ebb09a9d30e872a2c5b17d50c796e70fa0c",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "某数据访问若每次都用系统调用完成需 5 μs；若改为用户态库函数每次 0.5 μs，但首次需一次性把 1 MB 数据复制到用户空间，耗时 200 μs。要使库函数方案的总时间更短，访问次数至少为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-04-12-cs-115-r2-q1",
+   "unit": "h6-2027-04-12-cs-115-r2",
+   "nodeId": "cs-115",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-04-12-cs-115-r2/questions.json",
+   "frozenHash": "a6b93d61c31dd60f0c25dce19562337d195a92c7a188d360048397939c38e756",
+   "ledgerAfterHash": "a6b93d61c31dd60f0c25dce19562337d195a92c7a188d360048397939c38e756",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "某数据文件有 2000 个盘块，需要频繁按逻辑块号随机访问，且文件还可能继续增大。综合考虑访问方式与扩展性，最合适的物理分配方式是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-04-12-cs-115-r2-q2",
+   "unit": "h6-2027-04-12-cs-115-r2",
+   "nodeId": "cs-115",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-04-12-cs-115-r2/questions.json",
+   "frozenHash": "39aae66d6f90034faf77a2653cbcaa02b0c91c5a80bf141e9c948973e63b9eb0",
+   "ledgerAfterHash": "39aae66d6f90034faf77a2653cbcaa02b0c91c5a80bf141e9c948973e63b9eb0",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "某文件采用连续分配，占用盘块 10 至 19 号，紧随其后的 20 号盘块已被另一文件占用。现在文件要追加 3 个盘块的数据，正确的判断是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-04-12-cs-115-r2-q3",
+   "unit": "h6-2027-04-12-cs-115-r2",
+   "nodeId": "cs-115",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-04-12-cs-115-r2/questions.json",
+   "frozenHash": "4d8212166469e6622427e8254aec440ce4cb63c6ae336428d4467d0bc1193315",
+   "ledgerAfterHash": "4d8212166469e6622427e8254aec440ce4cb63c6ae336428d4467d0bc1193315",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "UNIX 类系统采用索引节点（inode）存放文件描述信息后，目录项的内容相应变为：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-04-12-cs-115-r2-q4",
+   "unit": "h6-2027-04-12-cs-115-r2",
+   "nodeId": "cs-115",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-04-12-cs-115-r2/questions.json",
+   "frozenHash": "5fdce895376031f52eba5ae831e101973a235584dd6f10744edeceb01b25db41",
+   "ledgerAfterHash": "5fdce895376031f52eba5ae831e101973a235584dd6f10744edeceb01b25db41",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "要让文件 F 同时出现在文件系统 A 和另一个不同的文件系统 B 中，且 B 中删除该目录项不影响 A 中的 F，应采用的共享方式及理由是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-04-12-cs-115-r2-q5",
+   "unit": "h6-2027-04-12-cs-115-r2",
+   "nodeId": "cs-115",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-04-12-cs-115-r2/questions.json",
+   "frozenHash": "bae940ad612e3cbcefecd941a13d7be1bd5a1bf7e3e50cbe391e1c0d08cf103b",
+   "ledgerAfterHash": "bae940ad612e3cbcefecd941a13d7be1bd5a1bf7e3e50cbe391e1c0d08cf103b",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "某文件系统按名存取文件。下面四个情形中，描述正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-12-cs-120-r2-q1",
+   "unit": "h6-2027-01-12-cs-120-r2",
+   "nodeId": "cs-120",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-12-cs-120-r2/questions.json",
+   "frozenHash": "3965dca561738e99de6015ae8680d5911dd1678aa6a873f60974b7c7227d793e",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "同样是给帧定界，零比特填充法与字节填充法的本质区别是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-12-cs-120-r2-q2",
+   "unit": "h6-2027-01-12-cs-120-r2",
+   "nodeId": "cs-120",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-12-cs-120-r2/questions.json",
+   "frozenHash": "c6f4565774a02ed266a14e37b306d9d87a025ea81b09a0975f60aa4702cce4b7",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "同样是链路层检错手段，奇偶校验与 CRC 的差别在于：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-12-cs-120-r2-q3",
+   "unit": "h6-2027-01-12-cs-120-r2",
+   "nodeId": "cs-120",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-12-cs-120-r2/questions.json",
+   "frozenHash": "feee3decc4a34c25ecd0eef1034e587ee009f8585559bd246aec96f99af3c048",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于停等协议与滑动窗口机制的关系，正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-12-cs-120-r2-q4",
+   "unit": "h6-2027-01-12-cs-120-r2",
+   "nodeId": "cs-120",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-12-cs-120-r2/questions.json",
+   "frozenHash": "ae98990401169f73fb37029c23d15b6e99685bf204d5b24dec1bef9206bf12fc",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "采用 n 位编号时，后退 N 帧（GBN）与选择重传（SR）协议在出错后重传范围上的区别是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-12-cs-120-r2-q5",
+   "unit": "h6-2027-01-12-cs-120-r2",
+   "nodeId": "cs-120",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-12-cs-120-r2/questions.json",
+   "frozenHash": "7db3b4c793cb3d2dafd9d31badf0c08f956eaff9c204c65d5d23ce09ba39e0ab",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "帧序号用 3 位编号，采用选择重传（SR）协议。若发送窗口取 3，接收窗口最大还能取：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-06-cs-128-r2-q1",
+   "unit": "h6-2027-03-06-cs-128-r2",
+   "nodeId": "cs-128",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-06-cs-128-r2/questions.json",
+   "frozenHash": "89b7e25485f4a09c4f213412a435524f0dadf04d4ef64dae3b63a8a4bb7d139b",
+   "ledgerAfterHash": "89b7e25485f4a09c4f213412a435524f0dadf04d4ef64dae3b63a8a4bb7d139b",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "「数据报在端到端传输中源 IP 与目的 IP 地址保持不变」这一结论，在什么前提下才成立：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-06-cs-128-r2-q2",
+   "unit": "h6-2027-03-06-cs-128-r2",
+   "nodeId": "cs-128",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-06-cs-128-r2/questions.json",
+   "frozenHash": "3124e84f1090f1053d4296745dd13b254ed38d0a26b94fedaebc537e79db44e8",
+   "ledgerAfterHash": "3124e84f1090f1053d4296745dd13b254ed38d0a26b94fedaebc537e79db44e8",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "主机 A 的地址为 192.168.1.10，子网掩码 255.255.255.0；默认网关为 192.168.1.1。A 要向另一网络中的服务器 S（地址 10.0.0.5）发送数据。A 首先应当用 ARP 解析的对象是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-06-cs-128-r2-q3",
+   "unit": "h6-2027-03-06-cs-128-r2",
+   "nodeId": "cs-128",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-06-cs-128-r2/questions.json",
+   "frozenHash": "1f86323fda588293804be67594d3cfb9c5e3cf0c253d3369573591d0b2e8bd5f",
+   "ledgerAfterHash": "1f86323fda588293804be67594d3cfb9c5e3cf0c253d3369573591d0b2e8bd5f",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "一条速率为 100 Mb/s 的链路，同一时刻只能传送一个分组，两个分组依次发送：先发一个 1000 字节的分组，发完后接着发一个 2000 字节的分组。不计传播时延、排队时延与处理时延。从开始发送第一个分组到第二个分组全部发送完毕，两个分组的发送时延合计是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-06-cs-128-r2-q4",
+   "unit": "h6-2027-03-06-cs-128-r2",
+   "nodeId": "cs-128",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-06-cs-128-r2/questions.json",
+   "frozenHash": "6845b432ce08579a49bd607ac7d55ee2ebb694d52943e159e82e5c5bcdbac9df",
+   "ledgerAfterHash": "6845b432ce08579a49bd607ac7d55ee2ebb694d52943e159e82e5c5bcdbac9df",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "浏览器已通过 DNS 拿到某 Web 服务器的 IP 地址，本地也没有该页面的缓存。在浏览器真正发出 HTTP GET 请求报文之前，必须先完成的一步是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-03-06-cs-128-r2-q5",
+   "unit": "h6-2027-03-06-cs-128-r2",
+   "nodeId": "cs-128",
+   "subject": "cs-1",
+   "sourcePath": "drafts/task-quizzes/h6-2027-03-06-cs-128-r2/questions.json",
+   "frozenHash": "af5aae2b2c88bc573fc24b129f7a429ed7bc831faefc4d09f474d3557bd40d50",
+   "ledgerAfterHash": "af5aae2b2c88bc573fc24b129f7a429ed7bc831faefc4d09f474d3557bd40d50",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于分组在网络中传输时各类时延的构成与影响因素，下列判断正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-11-english-vocab-keep-w19-q1",
+   "unit": "h6-2027-05-11-english-vocab-keep-w19",
+   "nodeId": "english-129",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-11-english-vocab-keep-w19/questions.json",
+   "frozenHash": "71693bcc83a77051dfa1ef808d78e238c00a1942b73530331a145c9393e17c69",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "词表 G 中，proof 在 \"A receipt is proof that you paid the bill.\" 一句中的词性和用法是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-11-english-vocab-keep-w19-q2",
+   "unit": "h6-2027-05-11-english-vocab-keep-w19",
+   "nodeId": "english-129",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-11-english-vocab-keep-w19/questions.json",
+   "frozenHash": "b3e74e02435927d61562613cf845944f808a06df3796579367a76b076e328d5d",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "词表 G 中，prove 在 \"The test results prove that the method works.\" 一句中的用法是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-11-english-vocab-keep-w19-q3",
+   "unit": "h6-2027-05-11-english-vocab-keep-w19",
+   "nodeId": "english-129",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-11-english-vocab-keep-w19/questions.json",
+   "frozenHash": "1fdbc71711343ee5dcfa3cd108679b39bb3df7ac9cf6421186c236d651fac0e2",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "词表 G 中，choice 在 \"Leaving early was the wisest choice we made.\" 一句中的词性是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-11-english-vocab-keep-w19-q4",
+   "unit": "h6-2027-05-11-english-vocab-keep-w19",
+   "nodeId": "english-129",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-11-english-vocab-keep-w19/questions.json",
+   "frozenHash": "bc7d39163ba8b8843733dad193b2d80bc412a1cdaeb6d639dd479bef6dec9119",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "词表 G 中，succeed 在 \"Who will succeed the retired manager?\" 一句中的意思是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-05-11-english-vocab-keep-w19-q5",
+   "unit": "h6-2027-05-11-english-vocab-keep-w19",
+   "nodeId": "english-129",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-05-11-english-vocab-keep-w19/questions.json",
+   "frozenHash": "05ec7ca7a154188f975cf1686cce5d06823a336ef9cbe5b8e06c91dfa28ab5d4",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "对 proof/prove、choice/choose、succeed/success 这类同族词，通过句法结构推导词性与词义时，下列做法正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-17-english-132-r2-q1",
+   "unit": "h6-2027-01-17-english-132-r2",
+   "nodeId": "english-132",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-17-english-132-r2/questions.json",
+   "frozenHash": "5ae03b649695a6ab232eacde1381f18bdf0f2b12b9b9526a2a52f018fe1ddbfd",
+   "ledgerAfterHash": "5ae03b649695a6ab232eacde1381f18bdf0f2b12b9b9526a2a52f018fe1ddbfd",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "（自编例句，非真题原文） 句子：The suggestion that we leave early was rejected. 该句中 that 不能省略，理由是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-17-english-132-r2-q2",
+   "unit": "h6-2027-01-17-english-132-r2",
+   "nodeId": "english-132",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-17-english-132-r2/questions.json",
+   "frozenHash": "52ff602f7f11c89df7a9b7c075a95db99db9f20712383794ff2e6ecf487f53b1",
+   "ledgerAfterHash": "52ff602f7f11c89df7a9b7c075a95db99db9f20712383794ff2e6ecf487f53b1",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "（自编例句，非真题原文） 要用一个连词引出时间状语从句，表达「他到达的同时，门正好关上了」——两个动作都极短，都不构成一段时间。下列连词选择与理由都恰当的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-17-english-132-r2-q3",
+   "unit": "h6-2027-01-17-english-132-r2",
+   "nodeId": "english-132",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-17-english-132-r2/questions.json",
+   "frozenHash": "1843d3f5a1f9e19f93e23410b7a056a15d2af3f6bbb4755648bf3435f0f6cdeb",
+   "ledgerAfterHash": "1843d3f5a1f9e19f93e23410b7a056a15d2af3f6bbb4755648bf3435f0f6cdeb",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "（自编例句，非真题原文） 句子：I don't know whether to leave or stay. 这里用 whether 不用 if，依据的前提是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-17-english-132-r2-q4",
+   "unit": "h6-2027-01-17-english-132-r2",
+   "nodeId": "english-132",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-17-english-132-r2/questions.json",
+   "frozenHash": "d9ec49a0b64320a90e39c7b80f095175bd6dac9b78931bf87a605dc73d2bce28",
+   "ledgerAfterHash": "d9ec49a0b64320a90e39c7b80f095175bd6dac9b78931bf87a605dc73d2bce28",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "Everything that can be done has been done. 一句中，定语从句用 that 而不用 which 引导，依据的前提是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-01-17-english-132-r2-q5",
+   "unit": "h6-2027-01-17-english-132-r2",
+   "nodeId": "english-132",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-01-17-english-132-r2/questions.json",
+   "frozenHash": "81ef04395111416ee01946e8722a955866650156441e74eaa01b769142a63ab8",
+   "ledgerAfterHash": "81ef04395111416ee01946e8722a955866650156441e74eaa01b769142a63ab8",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "（自编例句，非真题原文） 下列四句中，从句连接词使用正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-q1",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "a09a7b82b87f3d1b2cb46577b0f50f7cace5b0cbdb5c3de18fbc108c4449b47c",
+   "ledgerAfterHash": "a09a7b82b87f3d1b2cb46577b0f50f7cace5b0cbdb5c3de18fbc108c4449b47c",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "（自编材料，非真题原文） 句子：The proposal that the committee submitted yesterday was approved without discussion. 删除修饰成分后，剩下的主干是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-q2",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "dc3e07771d31e77460960464a65fe754c556addeb6b5f0e6e9494bb01e44206a",
+   "ledgerAfterHash": "dc3e07771d31e77460960464a65fe754c556addeb6b5f0e6e9494bb01e44206a",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "（自编材料，非真题原文） 句子：The data, which the lab collected last spring, show a clear trend, although the sample was small. 句中两处逗号分别引入了什么结构？",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-q3",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "f8baadb21685474b7f13c530e575360ef99a9671d02a0dbfc88572b71a2edb8c",
+   "ledgerAfterHash": "f8baadb21685474b7f13c530e575360ef99a9671d02a0dbfc88572b71a2edb8c",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "（自编材料，非真题原文） 关于下列句子中的省略，判断正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-a1",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "45e621d7540b0e097b4523d9629b80814fa36563c1712023a7ab0dfaff458d9b",
+   "ledgerAfterHash": "45e621d7540b0e097b4523d9629b80814fa36563c1712023a7ab0dfaff458d9b",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "（自编材料，非真题原文） Researchers have long assumed that memory declines steadily with age. This assumption shaped both clinical practice and public expectation: older patients were routinely described as poor historians of their own symptoms, and families were advised to speak for them. Yet a series of studies comparing adults of different ages on tasks that require accumulated knowledge — from vocabulary to the interpretation of social conflict — has produced a different picture. In these studies, performance often rises well into the sixties and seventies, and the decline that does appear is concentrated in the speed of processing new information rather than in stored knowledge. The original assumption, it turns out, described one kind of memory and generalised it to all. The distinction matters for how we design tests of memory. 文中 This assumption 指的是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-a2",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "b67c0a5bb2eec0d639155ebccf01556ee7296e369f7264b43743e07cfceb2e64",
+   "ledgerAfterHash": "b67c0a5bb2eec0d639155ebccf01556ee7296e369f7264b43743e07cfceb2e64",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "（自编材料，非真题原文） 句子：While important, the report is not conclusive. While 从句中省略的成分是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-a3",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "8eb6b10aec474e3b4fc90aa0f99491ac70e6096b818f3c320bda52578b6051be",
+   "ledgerAfterHash": "8eb6b10aec474e3b4fc90aa0f99491ac70e6096b818f3c320bda52578b6051be",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "（自编材料，非真题原文） 句子：The assumption that economic growth will automatically reduce poverty, an idea long taken for granted, has been questioned by evidence from several developing countries. 最准确的译文是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-a4",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "d6a83a962d547366296b2f9a7cb5e1e1d27803d79420c7f0763ddd20950271c5",
+   "ledgerAfterHash": "d6a83a962d547366296b2f9a7cb5e1e1d27803d79420c7f0763ddd20950271c5",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "（自编材料，非真题原文） Critics of remote work often argue that it weakens collaboration. Their evidence, however, comes mainly from surveys conducted in 2020, when most employees had never worked from home before. More recent studies, which compare teams that have chosen remote work with those that have not, find little difference in the quality of joint projects. What does differ is the speed at which new employees become integrated, a point the critics rarely mention. Even here the picture is mixed: remote newcomers take longer to learn informal norms, but they also report asking more questions in their first months, because written channels make it easier to admit uncertainty without losing face. None of this settles the argument, but it does suggest that the case against remote work is less secure than its advocates assume. 关于文中的结构与指代，判断正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-c1",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "7fd6e0e79282160f465427fa0bc8e8ec62c825e8ce17068fd3406bd230f4e874",
+   "ledgerAfterHash": "7fd6e0e79282160f465427fa0bc8e8ec62c825e8ce17068fd3406bd230f4e874",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "（自编材料，非真题原文） 句子：What is often overlooked in discussions of automation is the extent to which the tasks that remain after machines take over depend on judgement rather than on rules. 该句的主语和系动词是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-c2",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "c21c946945030a48f37fe75a56cd8ef1cf14f673dd267008da40f286708d4df3",
+   "ledgerAfterHash": "c21c946945030a48f37fe75a56cd8ef1cf14f673dd267008da40f286708d4df3",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "（自编材料，非真题原文） For years, policymakers have treated public libraries as a luxury that prosperous cities can afford and poorer ones can postpone. The reasoning seems tidy: when budgets tighten, keep what is essential and cut what is not. Yet the libraries that have closed in recent years were rarely the quiet reading rooms of this picture. They were the ones offering job-search help, language classes and warm space in winter. The savings were immediate and easy to report; the costs, spread across families and years, were invisible. It is not surprising, therefore, that the closures have been defended with statistics about borrowing rates, which measure only one of the services a library provides. What is surprising is how rarely the defenders have been asked what those other services were worth. 作者对关闭公共图书馆的态度是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "english-133-c3",
+   "unit": "drafts/quiz-rework/english/english-133.json",
+   "nodeId": "english-133",
+   "subject": "engl",
+   "sourcePath": "drafts/quiz-rework/english/english-133.json",
+   "frozenHash": "e093c179677dd78c5c190e17607859263c91f16de15aec302dab042fbb02d70c",
+   "ledgerAfterHash": "e093c179677dd78c5c190e17607859263c91f16de15aec302dab042fbb02d70c",
+   "phase2Action": "保留",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "（自编材料，非真题原文） 句子：The claim that remote work harms innovation, advanced most forcefully by managers whose own experience predates the tools now in common use, rests on evidence that is thinner than its confidence suggests. 对该句结构分析正确的是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-02-06-english-142-r2-q1",
+   "unit": "h6-2027-02-06-english-142-r2",
+   "nodeId": "english-142",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-02-06-english-142-r2/questions.json",
+   "frozenHash": "c79a0552aef7900534c6771515d649a424ae4b0777cd1bf0007d0d0725523106",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "描述段选材的适用条件，判断正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-02-06-english-142-r2-q2",
+   "unit": "h6-2027-02-06-english-142-r2",
+   "nodeId": "english-142",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-02-06-english-142-r2/questions.json",
+   "frozenHash": "921942632b834f2d6a70fb460dd2b28cad7203bac180cfd81ed0293268f66901",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "素材图片中寓意段立意的前提条件应当是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-02-06-english-142-r2-q3",
+   "unit": "h6-2027-02-06-english-142-r2",
+   "nodeId": "english-142",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-02-06-english-142-r2/questions.json",
+   "frozenHash": "f6d5cb12a06089ec1da6ff2f32860938296f32b8c9e5314eb6cd00142cd98b44",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "结尾段行动建议的适用边界应当是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-02-06-english-142-r2-q4",
+   "unit": "h6-2027-02-06-english-142-r2",
+   "nodeId": "english-142",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-02-06-english-142-r2/questions.json",
+   "frozenHash": "ea5350a28fe977124dc735004076bd1e77558d137c7376bb97aebc2989fd7d65",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "二轮辨析：论证段写了两个例子，都与「善意与担当」无关，只与「都市生活节奏快」有关。这一段的正确处理是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-02-06-english-142-r2-q5",
+   "unit": "h6-2027-02-06-english-142-r2",
+   "nodeId": "english-142",
+   "subject": "engl",
+   "sourcePath": "drafts/task-quizzes/h6-2027-02-06-english-142-r2/questions.json",
+   "frozenHash": "8c9848caaa19f61594ec96daaeae4efe1445f56a6eb352c1c5be1f433c745ba9",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "二轮回看：下列做法符合图画作文前提要求的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-07-04-cpp-keep-w26-q1",
+   "unit": "h6-2027-07-04-cpp-keep-w26",
+   "nodeId": "cpp-067",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2027-07-04-cpp-keep-w26/questions.json",
+   "frozenHash": "c93f1d7260c3610a062ead35c9deb50b8d1486147650dbd08732dd1d76979d6b",
+   "ledgerAfterHash": "c93f1d7260c3610a062ead35c9deb50b8d1486147650dbd08732dd1d76979d6b",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "程序（C++17）如下：  #include <iostream> int main(){ int a; std::cout << a + 1; return 0; }  用 g++ -std=c++17 -Wall -Wextra 编译它，编译器给出 warning: 'a' is used uninitialized，编译命令返回 0，可执行文件正常生成。下列判断正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-07-04-cpp-keep-w26-q2",
+   "unit": "h6-2027-07-04-cpp-keep-w26",
+   "nodeId": "cpp-067",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2027-07-04-cpp-keep-w26/questions.json",
+   "frozenHash": "dce7c3ae46a959c5a10c943c2ab9aaeab8e74999037101f0f008fa83563c7fe8",
+   "ledgerAfterHash": "dce7c3ae46a959c5a10c943c2ab9aaeab8e74999037101f0f008fa83563c7fe8",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "场景（C++17）：目录里有源文件 sum.cpp 和上次编译生成的可执行文件 sum.exe。同学在 sum.cpp 里漏写了一个分号，执行 g++ -std=c++17 -Wall -Wextra sum.cpp -o sum.exe 后编译失败，随后双击 sum.exe。下列说法正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-07-04-cpp-keep-w26-q3",
+   "unit": "h6-2027-07-04-cpp-keep-w26",
+   "nodeId": "cpp-067",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2027-07-04-cpp-keep-w26/questions.json",
+   "frozenHash": "56bbcefeb3361d39277423ba6de79e86e100ecdf4cbdfc8470d54580e6ed170c",
+   "ledgerAfterHash": "56bbcefeb3361d39277423ba6de79e86e100ecdf4cbdfc8470d54580e6ed170c",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "程序（C++17）如下：  #include <iostream> int main(){ char c = 'B'; std::cout << c << \" \" << 'B' << \" \" << (int)c; return 0; }  程序的输出是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-07-04-cpp-keep-w26-q4",
+   "unit": "h6-2027-07-04-cpp-keep-w26",
+   "nodeId": "cpp-067",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2027-07-04-cpp-keep-w26/questions.json",
+   "frozenHash": "c830902fd95d0c4a9b998c06ec292e8d03b4cffef298ac4dcbdc6a24c4ac72e3",
+   "ledgerAfterHash": "c830902fd95d0c4a9b998c06ec292e8d03b4cffef298ac4dcbdc6a24c4ac72e3",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "程序（C++17）如下：  #include <iostream> int main(){ int x = 0, s = 0; while (std::cin >> x) { s += x; } std::cout << s; return 0; }  运行时从键盘输入一行 1 2 x 4（回车确认）。程序的输出是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2027-07-04-cpp-keep-w26-q5",
+   "unit": "h6-2027-07-04-cpp-keep-w26",
+   "nodeId": "cpp-067",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2027-07-04-cpp-keep-w26/questions.json",
+   "frozenHash": "1c81587f86d27e66e9a15cf91755b22b7672b2ab5b231191a536d1c997b61a8f",
+   "ledgerAfterHash": "1c81587f86d27e66e9a15cf91755b22b7672b2ab5b231191a536d1c997b61a8f",
+   "phase2Action": "重写",
+   "phase2Status": "中等以上估计通过",
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于 C++ 程序的保存、编译、运行三个环节，下列判断正确的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-12-25-cpp-078-r2-q1",
+   "unit": "h6-2026-12-25-cpp-078-r2",
+   "nodeId": "cpp-078",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2026-12-25-cpp-078-r2/questions.json",
+   "frozenHash": "10182a22152eefe904bc87423fa307218fb1c5b399922ca3d4f9053ff360bdac",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "阅读以下代码（C++17）： #include <iostream> int f(int n){ if(n<=0)return 0; return n+f(n-2); } int main(){ std::cout<<f(7)<<' '<<f(4); } 程序输出：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-12-25-cpp-078-r2-q2",
+   "unit": "h6-2026-12-25-cpp-078-r2",
+   "nodeId": "cpp-078",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2026-12-25-cpp-078-r2/questions.json",
+   "frozenHash": "387278ec66ac287c4297881095116ad48642eaced54cce994d07964d01003cf1",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "沿用示例函数 int sum(int n){ if(n==0)return 0; return n+sum(n-1); }。调用 sum(-1) 会发生什么？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-12-25-cpp-078-r2-q3",
+   "unit": "h6-2026-12-25-cpp-078-r2",
+   "nodeId": "cpp-078",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2026-12-25-cpp-078-r2/questions.json",
+   "frozenHash": "010e5550191a6ad62cd30e4534495c7c40184e2aeda6e23433c7fa2fb5f42ce0",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "一个递归函数能够对允许的输入正常终止，需要同时满足的前提是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-12-25-cpp-078-r2-q4",
+   "unit": "h6-2026-12-25-cpp-078-r2",
+   "nodeId": "cpp-078",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2026-12-25-cpp-078-r2/questions.json",
+   "frozenHash": "eaddb4d93a06ab7aa16e5e2f3ec7990a881a6799d56b8eb6b8276453b7dfae68",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "下列哪类问题适合直接写成递归求解？",
+   "optionCount": 4
+  },
+  {
+   "qid": "h6-2026-12-25-cpp-078-r2-q5",
+   "unit": "h6-2026-12-25-cpp-078-r2",
+   "nodeId": "cpp-078",
+   "subject": "cpp-",
+   "sourcePath": "drafts/task-quizzes/h6-2026-12-25-cpp-078-r2/questions.json",
+   "frozenHash": "9227080c2b282cdcffb0083f85bcf40b43e903d2646066022879ba3d94c7a649",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    3
+   ],
+   "type": null,
+   "difficulty": null,
+   "prompt": "关于递归的适用前提，下列说法成立的有：",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-q1",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "887012ee088d5b6b564a567d28eb52e7c5c3a565fc2271a168f722b20616e235",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 1,
+   "prompt": "马克思主义哲学认为，物质的唯一特性是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-q2",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "2aaf4bb207cc28761c54bc0b30c642bfb1a7005d0db109f622d521f51573df5d",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "待重写",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 1,
+   "prompt": "唯物辩证法的总特征是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-q3",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "782359b24dd6dd05b82fd94860e23d25db569caa530ebd1a7e5d1802b6d3f34d",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "关于意识，下列判断正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-a1",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "6843f5526b2a6820d1672baa3450fdc3a1ff30d62d285f355110af186695e0d8",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "某行业上下游企业相互依存、互为市场，但在价格谈判中又反复博弈、此消彼长。这一情形最能说明？",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-a2",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "5018b1c7bed713d49fe3aa629d489d88663df70aa75f68f0d7e7b5c8b27e967b",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "「牵牛要牵牛鼻子」这一说法所体现的方法论是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-a3",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "2211c1a2a840a622aa141828bb704305297539a13d1eea6ef246499a96b7157d",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "一种治疗方案在小范围试验中有效，推广后发现对部分人群无效，研究者据此调整了用药方案。这一过程说明？",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-a4",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "4e2784c972720e34745edcbec3d1a112c31a87a132c51d1af69160fa3fa90ac5",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "关于社会存在与社会意识的关系，下列判断正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-c1",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "d9bf61bc58fdc4c79bb1ae58a5467c3755247ce9c01cfb26f7f004a5504c4e57",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "关于感性认识与理性认识的关系，下列表述正确的是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-c2",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "47248c0b36818866644b33c29f24be84c224a5428443b803476615260f1bb85f",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "关于矛盾的普遍性与特殊性的关系，下列理解正确的是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "politics-144-c3",
+   "unit": "drafts/quiz-rework/politics/politics-144.json",
+   "nodeId": "politics-144",
+   "subject": "poli",
+   "sourcePath": "drafts/quiz-rework/politics/politics-144.json",
+   "frozenHash": "8a061fd481735049c6207d8d999128b19316a1304a849453cba493ad211b4c5b",
+   "ledgerAfterHash": null,
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": "中等以上估计通过",
+   "knownDefect": false,
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "某地推广一项节水技术，初期数据显示可减少用水两成；三年后发现，因维护成本较高，部分农户弃用，实际节水效果低于预期。据此，下列判断正确的是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-128-a3",
+   "unit": "drafts/quiz-rework/cs/cs-128.json",
+   "nodeId": "cs-128",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-128.json",
+   "frozenHash": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0",
+   "ledgerAfterHash": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    1
+   ],
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "主机 A 与 Web 服务器 S 不在同一网段，A 的默认网关为 G。A 发出的以太网帧到达 G 时，该帧的源 MAC 地址是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-128-a1",
+   "unit": "drafts/quiz-rework/cs/cs-128.json",
+   "nodeId": "cs-128",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-128.json",
+   "frozenHash": "0158c47e889263e2ef70f4d4a4327aac0534110d037c3c0d30373932a94e3ebf",
+   "ledgerAfterHash": "f1101e8c972ee20d0d8b9548bf65c846025b68f55afcbba472b8c7956e796747",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": false,
+   "recordedAssetAnswers": [
+    0
+   ],
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "一个 1000 字节的分组采用存储转发，经甲→乙（10 Mb/s）与乙→丙（100 Mb/s）两段链路从甲传到丙。两段链路长度均为 1000 km，信号传播速度均为 2×10⁸ m/s。忽略处理与排队时延，总时延约为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-128-c3",
+   "unit": "drafts/quiz-rework/cs/cs-128.json",
+   "nodeId": "cs-128",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-128.json",
+   "frozenHash": "963ebc65982efda488f17999c10026deeb73206b444106713df30403bfc988c6",
+   "ledgerAfterHash": "05cff3afdea24cceadb95002a2365e8cdcf8008f5e5b6807f9948a3ab762ade1",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": false,
+   "recordedAssetAnswers": [
+    1
+   ],
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "某 TCP 连接 MSS=1000 字节，初始 cwnd=1 MSS，慢开始门限足够大，RTT=100 ms，忽略发送时延与确认时延。传输 1000 个 MSS 的数据至少需要多少个 RTT？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-119-q1",
+   "unit": "drafts/quiz-rework/cs/cs-119.json",
+   "nodeId": "cs-119",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-119.json",
+   "frozenHash": "c90e22832db3b1a7334bd562409fcd61dd1193ece5cd5272e7eb631f1ce255e0",
+   "ledgerAfterHash": "c90e22832db3b1a7334bd562409fcd61dd1193ece5cd5272e7eb631f1ce255e0",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    1
+   ],
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "某理想低通信道带宽为 3 kHz。若该信道实际只能达到 10 kbps，则其码元种类数至多为多少？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-119-q2",
+   "unit": "drafts/quiz-rework/cs/cs-119.json",
+   "nodeId": "cs-119",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-119.json",
+   "frozenHash": "2c6d82db0aa70a6b5fde6e2581f1f7a563f19ba36db469d1a65d0f7462a7f9c1",
+   "ledgerAfterHash": "2c6d82db0aa70a6b5fde6e2581f1f7a563f19ba36db469d1a65d0f7462a7f9c1",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    2
+   ],
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "某电话信道带宽为 3 kHz，信噪比为 30 dB。按香农定理，该信道的极限数据率约为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-094-q1",
+   "unit": "drafts/quiz-rework/cs/cs-094.json",
+   "nodeId": "cs-094",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-094.json",
+   "frozenHash": "0c409dd4c9931d728a18268d62db60c7e54ae750189136447d76f0c73030e8d0",
+   "ledgerAfterHash": "0c409dd4c9931d728a18268d62db60c7e54ae750189136447d76f0c73030e8d0",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    0
+   ],
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "某数据库表有 1 亿条记录存放在磁盘上，需要按主键做等值查询和范围查询。磁盘块大小为 4 KB，B+ 树的每个结点恰好占满一个块，每个索引项占 16 B（关键字加指针），叶结点的索引项指向一条记录。根为第 1 层、叶结点在最底层时，这批记录的 B+ 树层数至少是多少？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-051-a3",
+   "unit": "drafts/quiz-rework/math/math-051.json",
+   "nodeId": "math-051",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-051.json",
+   "frozenHash": "fe5f74f85e78bd00c32b17bbca1b54ffe037e989750523f9568c051939fd317c",
+   "ledgerAfterHash": "fe5f74f85e78bd00c32b17bbca1b54ffe037e989750523f9568c051939fd317c",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    3
+   ],
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "三个 3 维向量 α₁=(1,1,2)、α₂=(2,3,1)、α₃=(1,0,5) 构成的向量组的秩为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-016-c3",
+   "unit": "drafts/quiz-rework/math/math-016.json",
+   "nodeId": "math-016",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-016.json",
+   "frozenHash": "2578ac631734a65d235c6b5be15c4538192516ce3c2c34766b5a386af18f220e",
+   "ledgerAfterHash": "2578ac631734a65d235c6b5be15c4538192516ce3c2c34766b5a386af18f220e",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    1
+   ],
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "设 f 在 [0,1] 上可导，f(0)=0，且对任意 x∈(0,1) 有 |f′(x)|≤2，则 |f(1)| 的最大值为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-014-q3",
+   "unit": "drafts/quiz-rework/math/math-014.json",
+   "nodeId": "math-014",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-014.json",
+   "frozenHash": "0eb1b51e4bdf89e5d8bed29d96aa3fac7e98144ea1492bc9d7073af01a0f0ee9",
+   "ledgerAfterHash": "2cfa8b637c4936232bd97476043ef64c0552d64d568f977afd617ddde1d8ce8a",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": false,
+   "recordedAssetAnswers": [
+    0,
+    1,
+    2
+   ],
+   "answers": [
+    0,
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "设 f(x) = x·e^x。则下列结论中正确的有（  ）",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-039-a3",
+   "unit": "drafts/quiz-rework/math/math-039.json",
+   "nodeId": "math-039",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-039.json",
+   "frozenHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f",
+   "ledgerAfterHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    2
+   ],
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "由旋转抛物面 z=x²+y² 与平面 z=4 围成的立体的体积为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-039-c2",
+   "unit": "drafts/quiz-rework/math/math-039.json",
+   "nodeId": "math-039",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-039.json",
+   "frozenHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
+   "ledgerAfterHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    2
+   ],
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "设 Ω: x²+y²+z²≤R²，z≥0，则 ∭_Ω (x²+y²)dV 的值为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-039-c3",
+   "unit": "drafts/quiz-rework/math/math-039.json",
+   "nodeId": "math-039",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-039.json",
+   "frozenHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
+   "ledgerAfterHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    3
+   ],
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "设 Ω 为球体 x²+y²+z²≤2z 与锥体 z≥√(x²+y²) 的公共部分，则 Ω 的体积为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-064-q1",
+   "unit": "drafts/quiz-rework/math/math-064.json",
+   "nodeId": "math-064",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-064.json",
+   "frozenHash": "52f5d23faed7e70285059d8a6cfef4adaf89cf92632bc3f266330842b00db8c7",
+   "ledgerAfterHash": "685efa1fe43569f8f127fd9b920bac4f5e6285aa342d8645fcbe27600dfc0f1d",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": false,
+   "recordedAssetAnswers": [
+    3
+   ],
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "设 X₁,…,Xₙ 是来自正态总体 N(μ,σ²) 的样本，μ、σ² 均未知。下列各量中，是统计量的是（  ）",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-060-c2",
+   "unit": "drafts/quiz-rework/math/math-060.json",
+   "nodeId": "math-060",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-060.json",
+   "frozenHash": "dfca55ad628d628cf44b0613dad1cdc59e72364cef1d966671f77f858ae45acf",
+   "ledgerAfterHash": "2a26dafe6c6cde21e9a307628bd7b98fa3302f3982e8f8c7e2d9a8126d19e56f",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": false,
+   "recordedAssetAnswers": [
+    1
+   ],
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "设 X~B(3, p)，其中 0<p<1，且 P(X=1)=P(X=2)，则 p 与 P(X≥1) 分别为？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-052-q1",
+   "unit": "drafts/quiz-rework/math/math-052.json",
+   "nodeId": "math-052",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-052.json",
+   "frozenHash": "cced695d4cb10c6c460e8c7852a3472ab6bb84f15b7bf23ceffae1c9dd96a162",
+   "ledgerAfterHash": "cced695d4cb10c6c460e8c7852a3472ab6bb84f15b7bf23ceffae1c9dd96a162",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    0
+   ],
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "设向量组 α₁,α₂,α₃ 线性相关。下列结论中不一定成立的是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-030-q1",
+   "unit": "drafts/quiz-rework/math/math-030.json",
+   "nodeId": "math-030",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-030.json",
+   "frozenHash": "e2df0fc12d9bf3aef70f99a4505bafd318974eea6e5ce47ece6048add4818274",
+   "ledgerAfterHash": "e2df0fc12d9bf3aef70f99a4505bafd318974eea6e5ce47ece6048add4818274",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    1
+   ],
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "微分方程 y″+2y′+5y=0 的通解是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-030-q2",
+   "unit": "drafts/quiz-rework/math/math-030.json",
+   "nodeId": "math-030",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-030.json",
+   "frozenHash": "56716af29cfb790b5d667c8d6b9d16bbfd0057c8df022861e426fb1e0cff5f8e",
+   "ledgerAfterHash": "56716af29cfb790b5d667c8d6b9d16bbfd0057c8df022861e426fb1e0cff5f8e",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    0
+   ],
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "满足 y″=e^x、y(0)=0、y′(0)=1 的解是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-090-a1",
+   "unit": "drafts/quiz-rework/cs/cs-090.json",
+   "nodeId": "cs-090",
+   "subject": "cs-0",
+   "sourcePath": "drafts/quiz-rework/cs/cs-090.json",
+   "frozenHash": "2387010e49a5377e04432d2f2111ade36f0ec25d11776eeee7af205b81740508",
+   "ledgerAfterHash": "1b7ca6d77cce79a040c9add6bbc6bb85e038ba7f8b40deed5013e735d161d1f8",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": false,
+   "recordedAssetAnswers": [
+    2
+   ],
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "带权无向图有顶点 V1~V6，边及权值为：V1V2=1、V2V3=2、V3V4=3、V4V5=4、V5V6=5、V1V6=6、V2V5=7、V3V6=8。该图最小生成树的权值是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-116-a2",
+   "unit": "drafts/quiz-rework/cs/cs-116.json",
+   "nodeId": "cs-116",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-116.json",
+   "frozenHash": "87f001c1d59565e17b86ac4a75b842ab10fc5fb82f57e6414b471a280518101d",
+   "ledgerAfterHash": "87f001c1d59565e17b86ac4a75b842ab10fc5fb82f57e6414b471a280518101d",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    1
+   ],
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "某磁盘用位图管理空闲块，块大小为 4 KB，位图共占 1 MB。若要为某个文件分配一段连续的 100 个块，下列判断正确的是：",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-103-c2",
+   "unit": "drafts/quiz-rework/cs/cs-103.json",
+   "nodeId": "cs-103",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-103.json",
+   "frozenHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74",
+   "ledgerAfterHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    3
+   ],
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 3,
+   "prompt": "某机按字节编址，指令字长 16 位，相对寻址的位移量字段 8 位（补码）。指令存放在 3FF0H 处，转移目标地址的范围是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cs-113-q3",
+   "unit": "drafts/quiz-rework/cs/cs-113.json",
+   "nodeId": "cs-113",
+   "subject": "cs-1",
+   "sourcePath": "drafts/quiz-rework/cs/cs-113.json",
+   "frozenHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
+   "ledgerAfterHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    0,
+    1,
+    2
+   ],
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "关于分页与分段两种管理方式，下列结论正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cpp-076-q1",
+   "unit": "drafts/quiz-rework/cpp/cpp-076.json",
+   "nodeId": "cpp-076",
+   "subject": "cpp-",
+   "sourcePath": "drafts/quiz-rework/cpp/cpp-076.json",
+   "frozenHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
+   "ledgerAfterHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    2
+   ],
+   "answers": [
+    2
+   ],
+   "type": null,
+   "difficulty": 1,
+   "prompt": "定义一个只写 struct Student { int id; }; 的结构体，其成员 id 的默认访问权限是？",
+   "optionCount": 4
+  },
+  {
+   "qid": "cpp-076-q2",
+   "unit": "drafts/quiz-rework/cpp/cpp-076.json",
+   "nodeId": "cpp-076",
+   "subject": "cpp-",
+   "sourcePath": "drafts/quiz-rework/cpp/cpp-076.json",
+   "frozenHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+   "ledgerAfterHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    0
+   ],
+   "answers": [
+    0
+   ],
+   "type": null,
+   "difficulty": 1,
+   "prompt": "程序如下，输出是？ struct Point { int x; int y; }; int main() {     Point p{1, 2};     std::cout << p.x + p.y; }",
+   "optionCount": 4
+  },
+  {
+   "qid": "cpp-076-a1",
+   "unit": "drafts/quiz-rework/cpp/cpp-076.json",
+   "nodeId": "cpp-076",
+   "subject": "cpp-",
+   "sourcePath": "drafts/quiz-rework/cpp/cpp-076.json",
+   "frozenHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
+   "ledgerAfterHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    1
+   ],
+   "answers": [
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "程序如下，输出是？ struct Student { std::string name; int score; }; Student s[3] = {{\"Ann\", 80}, {\"Bob\", 92}, {\"Cid\", 75}}; int i = 0; while (i < 3 && s[i].score < 90) ++i; std::cout << s[i].name;",
+   "optionCount": 4
+  },
+  {
+   "qid": "cpp-076-q3",
+   "unit": "drafts/quiz-rework/cpp/cpp-076.json",
+   "nodeId": "cpp-076",
+   "subject": "cpp-",
+   "sourcePath": "drafts/quiz-rework/cpp/cpp-076.json",
+   "frozenHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
+   "ledgerAfterHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    0,
+    1
+   ],
+   "answers": [
+    0,
+    1
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "关于结构体的定义与使用，下列说法正确的有？",
+   "optionCount": 4
+  },
+  {
+   "qid": "math-053-a2",
+   "unit": "drafts/quiz-rework/math/math-053.json",
+   "nodeId": "math-053",
+   "subject": "math",
+   "sourcePath": "drafts/quiz-rework/math/math-053.json",
+   "frozenHash": "4bfcca5dc7bd1a706cd905b0d91c08a322f54a73f13345750e9c403d641faf97",
+   "ledgerAfterHash": "4bfcca5dc7bd1a706cd905b0d91c08a322f54a73f13345750e9c403d641faf97",
+   "phase2Action": null,
+   "phase2Status": null,
+   "phase1Status": null,
+   "knownDefect": true,
+   "snapshotHashMatches": true,
+   "recordedAssetAnswers": [
+    3
+   ],
+   "answers": [
+    3
+   ],
+   "type": null,
+   "difficulty": 2,
+   "prompt": "若方程组 x₁+x₂+x₃=1，x₁+2x₂+3x₃=2，x₁+4x₂+a x₃=b 有无穷多解，则 a+b 的值为？",
+   "optionCount": 4
+  }
+ ]
+}
