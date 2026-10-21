@@ -38,6 +38,45 @@ def read_ledger(path: Path):
         return None
 
 
+def expected_units(batch_path: Path) -> tuple[set[str], int]:
+    """Return (dir set, question total) a group must cover to count as delivered."""
+    try:
+        data = json.loads(batch_path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return set(), 0
+    dirs = set()
+    total = 0
+    for unit in data.get("units", []):
+        if isinstance(unit, dict) and unit.get("dir"):
+            dirs.add(unit["dir"])
+            total += int(unit.get("questions") or 0)
+    return dirs, total
+
+
+def delivered_group(ledger_path: Path, batch_path: Path) -> tuple[bool, int, int]:
+    """A ledger counts as delivered only when it covers every unit of its batch.
+
+    Returns (complete, units_seen, questions_seen).  A half-written ledger is
+    reported separately instead of being folded into the aggregate numbers.
+    """
+    data = read_ledger(ledger_path)
+    if not data:
+        return False, 0, 0
+    want_dirs, want_q = expected_units(batch_path)
+    seen_dirs: set[str] = set()
+    seen_q = 0
+    for unit in data.get("units", []):
+        if not isinstance(unit, dict):
+            continue
+        if unit.get("dir"):
+            seen_dirs.add(unit["dir"])
+        for question in unit.get("questions", []):
+            if isinstance(question, dict):
+                seen_q += 1
+    complete = bool(want_dirs) and seen_dirs >= want_dirs and seen_q >= want_q
+    return complete, len(seen_dirs), seen_q
+
+
 def main() -> None:
     stdout_only = "--stdout" in sys.argv
 
@@ -55,6 +94,7 @@ def main() -> None:
             }
 
     per_group: dict[str, dict] = {}
+    in_progress_p1: list[tuple[str, int, int]] = []
     per_status = Counter()
     per_subject: dict[str, Counter] = defaultdict(Counter)
     issues = Counter()
@@ -62,9 +102,11 @@ def main() -> None:
     covered_dirs: set[str] = set()
 
     for path in sorted(LEDGER.glob("phase1-read-*.json")):
-        data = read_ledger(path)
-        if not data:
+        complete, seen_units, seen_q = delivered_group(path, BATCHES / path.name)
+        if not complete:
+            in_progress_p1.append((path.stem, seen_units, seen_q))
             continue
+        data = read_ledger(path)
         counts = Counter()
         for unit in data.get("units", []):
             if not isinstance(unit, dict):
@@ -118,6 +160,10 @@ def main() -> None:
                  f"（{audited * 100 // max(total_manifest, 1)}%）")
     lines.append(f"- 已落盘台账：{len(per_group)} / 25 组")
     lines.append("")
+    if in_progress_p1:
+        lines.append("> 进行中（台账已部分落盘，**未计入下表与统计**）："
+                     + "；".join(f"{g} {u} 份 / {q} 题" for g, u, q in in_progress_p1))
+        lines.append("")
     lines.append("| 组号 | 源稿 | 题目 | 学术通过 | 中等以上 | 范围待核实 | 待重写 | 接入阻塞 |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
     for name in sorted(per_group):
@@ -171,14 +217,17 @@ def main() -> None:
 
     # ---- 阶段二（实质改写）进度 ----
     p2_batches: dict[str, dict] = {}
+    in_progress_p2: list[tuple[str, int, int]] = []
     p2_actions = Counter()
     p2_status = Counter()
     p2_units = 0
     p2_questions = 0
     for path in sorted(LEDGER.glob("phase2-rewrite-*.json")):
-        data = read_ledger(path)
-        if not data:
+        complete, seen_units, seen_q = delivered_group(path, BATCHES / path.name)
+        if not complete:
+            in_progress_p2.append((path.stem, seen_units, seen_q))
             continue
+        data = read_ledger(path)
         acts = Counter()
         stats = Counter()
         uq = 0
@@ -209,6 +258,10 @@ def main() -> None:
                  f"（{p2_questions * 100 // max(total_manifest, 1)}%）")
     lines.append(f"- 已落盘台账：{len(p2_batches)} / 50 组")
     lines.append("")
+    if in_progress_p2:
+        lines.append("> 进行中（台账已部分落盘，**未计入下表与统计**）："
+                     + "；".join(f"{g} {u} 份 / {q} 题" for g, u, q in in_progress_p2))
+        lines.append("")
     lines.append("| 批次 | 源稿 | 题目 | 重写 | 微修 | 保留 | 学术通过 | 中等以上 | 待重写 |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
     for name in sorted(p2_batches):
