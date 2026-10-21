@@ -73,7 +73,7 @@ def build_prompt(group: str, part_idx: int, total_parts: int, units: list) -> st
 - **严禁**执行任何 git 命令（add/commit/push/reset/stash/clean/--force 都不许），
   不删任何 Git 锁文件，不覆盖他人改动。
 - **严禁**创建项目副本、克隆、worktree 或临时镜像。
-- 临时脚本与改写前快照写 `F:\\学习app\\build\\p2r{group[-2:]}{part_idx}\\` 下，交付前清理。
+- 临时脚本与改写前快照写 `F:\\学习app\\build\\p2r{group[-2:]}p{part_idx}\\` 下，交付前清理。
 - 本轮是题稿工作，**不升 App 版本**，不动 `app/build.gradle.kts`。
 
 # 起步（按顺序）
@@ -87,7 +87,7 @@ def build_prompt(group: str, part_idx: int, total_parts: int, units: list) -> st
    `AUDIT_CRITERIA.md`。
 4. **先拍改写前快照**再动手：`beforeHash` 的唯一来源是「动手改之前」的磁盘现文。
    把你这几份源稿的 `questions.json`（或知识点稿整文件）复制到
-   `F:\\学习app\\build\\p2r{group[-2:]}{part_idx}\\snap\\` 下；
+   `F:\\学习app\\build\\p2r{group[-2:]}p{part_idx}\\snap\\` 下；
    **验证快照保真**：对「不打算改」的题，快照题对象必须与磁盘当前值逐字一致。
 
 # 改写要求

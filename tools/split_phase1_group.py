@@ -53,7 +53,7 @@ def build_prompt(group: str, part_idx: int, total_parts: int, units: list) -> st
   **严禁**改 `requirements/medium-plus-2026-10-21/ledger/{group}.json`（中心统一合并）。
 - **严禁**执行任何 git 命令（add/commit/push/reset/stash/clean/--force 都不许），
   不删任何 Git 锁文件，不覆盖他人改动。
-- **严禁**创建项目副本。临时脚本写 `F:\\学习app\\build\\p1r{group[-2:]}{part_idx}\\` 下。
+- **严禁**创建项目副本。临时脚本写 `F:\\学习app\\build\\p1r{group[-2:]}p{part_idx}\\` 下。
 - 本阶段**只读不改题**；本轮是审稿工作，**不升 App 版本**，不动 `app/build.gradle.kts`。
 
 # 必读（按顺序）
