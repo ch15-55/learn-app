@@ -59,6 +59,7 @@
 | `tools/check_live_asset_defects.py` | 把已查实的缺陷与正式资产逐条对账，列出**此刻就在用户手上生效**的活缺陷 | 只读 |
 | `tools/check_answer_key_alignment.py` + `tools/make_answer_key_candidates.py` | 扫「非答案选项文本逐字出现在【正确】段」的**候选**，按分片注入两阶段提示词 | 只读，**是候选不是结论**（子串碰撞与中间量会误报，真正的语义矛盾反而扫不出） |
 | `tools/verify_phase2_keep_hashes.py` | 独立复算「保留」题逐字未改、「改写」题 `afterHash` 与磁盘相符 | 只读，不复用 `check_phase2_ledger` 的判定 |
+| `tools/check_phase1_option_truth.py` | 交叉核对阶段一台账「标 true 的选项数」与源稿实际答案数，区分台账自相矛盾与刻意的答案键分歧 | 只读；本轮新增 V-14 背后的工具 |
 | `tools/run_acceptance.py` | V-1~V-13 一张表；`--full` 连 Gradle 夹具一起跑 | 只读 |
 | `tools/extract_phase1_digest.py` | 把阶段一台账里某阶段二批次需要的记录抽成一个小 JSON，worker 直接读 | 只读派生物，落在 `build/` |
 | `tools/make_delegate_prompt.py` + `tools/merge_parts.py` | 委派分片机制：按题量均衡切分 + 按批次原始顺序合并台账 | 往返测试已通过；因孙 Agent 不可派，实际走兜底分支 |
@@ -67,9 +68,18 @@
 ## 五、验收
 
 ```powershell
-python tools/run_acceptance.py          # V-1~V-13 汇总表（跳过 Gradle 夹具）
+python tools/run_acceptance.py          # V-1~V-14 汇总表（跳过 Gradle 夹具）
 python tools/run_acceptance.py --full   # 连 V-4 两个 Kotlin 夹具一起跑
 ```
+
+> **V-14 为本轮新增**：`tools/check_phase1_option_truth.py --all` 交叉核对阶段一台账的
+> 「标 true 的选项数」与源稿实际答案数。`check_phase1_ledger.py` 只查台账自身形状，
+> 台账把错误选项标成 true 也能过；V-14 补上这一层，并区分
+> **台账自相矛盾**（判失败）与**台账已说明的答案键分歧**（刻意的审稿发现，只报告）。
+> 全库实测：17 组 2,349 题，**台账自相矛盾 0 处**；已说明的答案键分歧 6 处
+> （`english-reading-keep-w16` q4/q5、`math-062-c2`、`cs-112-r2-q2`、
+> `math-019-s0-q5`、`cs-119-s1-q1`），这 6 处均已在阶段一判为待重写并写明理由。
+
 
 ## 六、App 线交接（详见 app-line-handoff.md）
 
