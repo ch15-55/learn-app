@@ -4,8 +4,8 @@
   "taskId": "h6:co#keep#2027-W15",
   "assessmentId": "assess-h6-2027-04-15-co-keep-w15-v1",
   "nodeId": "cs-097",
-  "revision": 1,
-  "revisionNote": "首版：二轮巩固周更稿；本稿只取 CPI 的四个深化小点（加权平均、反求占比、反求 CPI、CPI 随程序变化）与流水线 CPI 一项，零融合。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二「全量审改至考研中等及以上」）：q1、q2 只改 manifest 中的 difficulty（1→2，与实际内容强度一致）并微调解析措辞，题干与答案未改；q3 实质重写——把两个「时间取值型」干扰项换成机制性错误（主频单位错、时间单位错），并补全单位换算；q4 实质重写——由「解释原因」改为用数据算出并作有据判断；q5 实质重写——消除原正确项「流水线加深可降低理想 CPI」与解析的自相矛盾，改写为「理想 CPI 与级数无关、实际 CPI 因停顿大于 1」，并新增「延迟 vs 吞吐」的干扰项。考点仍限于本节点的 CPI 深化小节，未引入新的体系结构内容；taskId、nodeId、assessmentId、scope.fingerprint 与题目 id 全部不变。",
   "scope": {
     "fingerprint": "6cf3d58c471b",
     "scopeVersion": "v1",
@@ -59,8 +59,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-15-co-keep-w15-q2",
@@ -72,8 +72,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-15-co-keep-w15-q3",
@@ -85,21 +85,21 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-15-co-keep-w15-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": [
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-15-co-keep-w15-q5",
@@ -111,22 +111,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的「回看本学习线已学范围、复看薄弱点」范围与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题用 Python 的 Fraction 精确复算：q1 算 3/5×1+2/5×4=11/5=2.2，并复算算术平均 2.5、只算 B 类 1.6、直接相加 5.0；q2 解 5−4x=2 得 x=3/4，B 类占比 1/4=25%，并复算均分 50%、差值比 4/5=80%；q3 算 1.5×10⁻³×2×10⁹=3×10⁶，÷10⁶=3，并复算按 1ms 得 2、按 3ms 得 6；q4 用加权公式核对四选项；q5 复核理想 CPI 下限为 1、实际 CPI=1+平均停顿周期。",
-    "result": "5题答案与解析复核一致；四选项互异；五题均为单选，答案位置覆盖 0、1、2、3 四处；逐题时长之和 3.5 分钟",
+    "method": "逐题独立复算（Python fractions.Fraction）：q1 加权平均 0.6×1+0.4×4 = 11/5 = 2.2；错源 F(5,2)=2.5（算术平均）、0.4×4=8/5=1.6（只算 B 类）、1+4=5（直接相加）。q2 设 A 类占比 x：x·1+(1−x)·5 = 2 ⇒ 5−4x = 2 ⇒ x = 3/4，B 类占比 1/4；错源 3/4（对象弄反）、1/2（默认均分）、(5−1)/5 = 4/5（用 CPI 差作比）。q3 周期总数 1.5×10⁻³ s × 2×10⁹ Hz = 3×10⁶，÷1×10⁶ 条 = 3；错源：把时间数值当 CPI 得 1.5、主频取 200 MHz 得 3×10⁵/10⁶ = 0.3、时间取 1.5 s 得 3×10⁹/10⁶ = 3000。q4 优化后 0.25×4 + 0.75×2 = 2.5；核对 0.25×6 + 0.75×2 = 3.0，优化只改变 A 类贡献 0.25×(6−4) = 0.5，故 3.0−0.5 = 2.5；错源 3.0（用旧 CPI）、3.5（占比对调 0.75×4+0.25×2）、4.0（只取 A 类新 CPI）。q5 理想 CPI = 1 与级数 k 无关：4 级流水中单条指令延迟为 4 个时钟周期，但流水线每周期仍完成 1 条指令，故每条指令平均占用周期数（理想 CPI）仍为 1；实际 CPI = 1 + 平均停顿周期数 > 1。",
+    "result": "5 题答案与解析复核一致；q3、q4、q5 的四个选项互异且各有可闭合的机制错因；q5 原自相矛盾已消除（理想 CPI 不再被写成可随加深而低于 1）。",
     "unverifiedFacts": [
-      "王道指南具体页码与课后习题题号未核实，manifest 留空",
-      "「计算机系统与性能」各小节名与纸书目录的准确划分以用户所购版本为准"
+      "王道《2027年计算机组成原理考研复习指导》具体页码与课后习题题号未逐题核实，manifest 留空",
+      "「计算机系统与性能」小节在纸书中的准确段落划分以用户所购版本目录为准"
     ]
   },
   "prewritten": true,

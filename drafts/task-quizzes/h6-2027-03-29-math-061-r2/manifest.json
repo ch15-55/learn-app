@@ -4,8 +4,8 @@
   "taskId": "h6:math-061#r2",
   "assessmentId": "assess-h6-2027-03-29-math-061-r2-v1",
   "nodeId": "math-061",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿。本小步回看「多维随机变量与条件分布」的适用条件与易混点，题稿测边缘密度的求法、边缘与条件密度的联算、条件概率、独立性判定依据、独立与边缘的关系；联合分布函数性质与联合分布律/密度的归一化已由同节点 math-061#0 覆盖，本稿换素材不重复其数值。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二「全量审改至考研中等及以上」）：q1 实质重写——由「默写边缘密度公式」改为给出具体联合密度与支撑条件的求值题，须先从 0<y<x<1 读出积分限 0 到 x，再做一次非平凡积分；q2、q3、q4、q5 只补写解析（补归一化自检、补事件方向说明、补可计算的反例），题干与答案未改。考点仍限于当日回看的「多维随机变量与条件分布」小节（边缘、条件分布与独立性）；taskId、nodeId、assessmentId、scope.fingerprint 与题目 id 全部不变。",
   "scope": {
     "fingerprint": "e0d51db63e8a",
     "scopeVersion": "v1",
@@ -52,15 +52,16 @@
     {
       "id": "h6-2027-03-29-math-061-r2-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": [
-        "G1"
+        "G1",
+        "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，依赖任务 math-061#0 在档案中尚未确认完成，不能当作已学，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-03-29-math-061-r2-q2",
@@ -74,7 +75,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-03-29-math-061-r2-q3",
@@ -92,7 +93,7 @@
     {
       "id": "h6-2027-03-29-math-061-r2-q4",
       "type": "单选",
-      "mode": "推断",
+      "mode": "概念",
       "currentGoals": [
         "G3"
       ],
@@ -114,21 +115,21 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；同 q1，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮范围（多维随机变量与条件分布，回看适用条件与易混点）与节点目标自编；密度与数值均为自拟，未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13 + fractions.Fraction）：q2 计算 ∫_0^x 2dy=2x 与 2/(2x)=1/x，并验证 ∫_0^x (1/x)dy=1；q3 计算 f_X(1/2)=1、条件密度 2、∫_0^(1/4)2dy=1/2，并复算错源 1/4、1/8、3/4；q4 计算 f_X=x+1/2、f_Y=y+1/2，乘积与 x+y 在 (0,0) 处分别为 1/4 与 0，故不独立；q5 逐条判定，用 f=x+y 在单位正方形上作矩形支撑的反例。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题；单选正确项下标 1、3、0、0 覆盖 3 个位置；q2 的两个边缘密度与 q3 的条件密度均可由同一 f 复核，链条自洽。",
+    "method": "逐题独立复算：q1 支撑 0<y<x<1 ⇒ 对 y 积分为 ∫_0^x 2y dy = x²；归一化自检 f_X(x)=x²、f_Y(y)=∫_y^1 2x dx = 1−y²，∫_0^1 x² dx + ∫_0^1 (1−y²) dy = 1/3 + 2/3 = 1。错因路径复算：把 2y 当常数得 2x；漏系数 2 得 x²/2；积分限写成 0 到 1 得 1。q2 独立复算 f_X(x)=∫_0^x 2dy=2x、f(y|x)=2/(2x)=1/x；归一化自检取 x=1/4 时正确条件密度为 4，∫_0^{1/4} 4dy=1。q3 独立复算 x=1/2 处 f_X=1、条件密度 2、支撑 (0,1/2)，P(Y<1/4|X=1/2)=∫_0^{1/4} 2dy=1/2；补集 P(Y≥1/4)=∫_{1/4}^{1/2} 2dy=1/2，与正解数值巧合相同。q4 归一化检验 ∫_0^1∫_0^1 (x+y)dxdy = 1/2+1/2 = 1；f_X(x)=x+1/2、f_Y(y)=y+1/2，取 x=y=0 时 f=0 而 f_X f_Y=1/4，故不可分离。q5 独立性三种等价表述的判定不变：事件独立、分布函数可分离、密度可分离三者等价，矩形支撑只是必要条件。",
+    "result": "5 题答案与解析复核一致；q1 四个选项互异（x²/2x/x²/2/1），q2~q5 题干与答案未改；五题全部落在当日回看范围内。",
     "unverifiedFacts": [
-      "张宇分册中「边缘分布、条件分布、独立性」小节的准确页码与例题编号未核实，manifest 留空",
-      "该小节对「几乎处处相等」的表述深度以用户所购版本为准"
+      "张宇分册第12讲相关小节的具体页码与例题题号未核实，manifest 留空",
+      "配套练习的实际题号未核实，题稿不引用纸书题号"
     ]
   },
   "prewritten": true,

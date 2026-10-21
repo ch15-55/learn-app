@@ -5,17 +5,17 @@
   "questions": [
     {
       "id": "h6-2027-04-03-english-reading-keep-w13-q1",
-      "prompt": "「剥离修饰、只留主谓宾」这一找主干的做法，成立的前提是：",
+      "prompt": "用「剥离修饰、只留主谓宾」的办法核对共享文本中的四句，下列处理符合这一办法的是：",
       "options": [
-        "只要删得掉、句子变短，删掉的部分就一定是修饰成分",
-        "剥离时可以顺手调整词序，让剩下的部分读起来更顺口",
-        "剥离定语和状语后，剩下的主谓宾仍连成一句完整通顺的话",
-        "句子越长主干越长，剥离的数量决定主干的长度"
+        "句4 \"The manager handed her the report this morning.\" 里 the report 与 her 都是双宾结构的核心成分，不能当修饰层剥；剥掉 the report 后剩下的 The manager handed her 不是完整句子",
+        "句1 \"The old bridge across the river collapsed last winter.\" 里 across the river 是定语要剥去，last winter 是状语却必须保留，因为它决定句子是否完整",
+        "句2 \"The children seem very quiet today.\" 里 today 是状语要剥去，very quiet 是表语也应一并剥掉，剥完剩下的 The children seem 才是主干",
+        "句3 \"Our team won the final match.\" 里 the final match 是宾语，可以像定语那样剥去，剥完剩下的 Our team won 就是主干"
       ],
       "answers": [
-        2
+        0
       ],
-      "explanation": "剥离法的检验标准是「剩余部分仍是完整的句子」：句1 剥去 across the river（定语）与 last winter（状语）后，The bridge collapsed 仍是主谓完整、讲得通的话，这才说明剥离正确——前提正是「剥完仍通顺」。「只要删得掉、句子变短，删掉的部分就一定是修饰成分」这一项错：删减本身不构成判断依据，删掉谓语或宾语句子也会变短，但句子就残缺了；「剥离时可以顺手调整词序，让剩下的部分读起来更顺口」这一项错：主干须保持原句词序，调序会掩盖成分关系，核对时反而失真；「句子越长主干越长，剥离的数量决定主干的长度」这一项错：主干长度由谓语类型决定（不及物动词只有主谓，双宾语有四个核心成分），与句子总长无关。当前知识起作用的一步：把「剥离后仍通顺」当作成分判断的检验前提，而不是凭删减动作本身下结论。复习定位：句子主干与基本成分 · 用本组四个句子各做一次「剥离—核对」，删完先读一遍确认主干通顺再定成分。",
+      "explanation": "证据句：句1、句2、句3、句4。剥离法的适用对象是修饰层（定语、状语），核心成分（主语、谓语、宾语、表语）不在可剥之列。所以「剥掉以后剩下的仍是一句通顺的话」只能证明被剥掉的那一层确属修饰；反过来去剥核心成分必然残缺，但残缺并不说明被剥的那部分就是修饰。句4 的 handed 带双宾语，her 与 the report 都是核心成分，剥掉 the report 后剩下的 The manager handed her 不成完整句子（动作缺少被递出去的东西），这一层剥不得，所以把 the report 与 her 当作修饰层剥掉是不符合这一办法的处理。「句1 …last winter 是状语却必须保留，因为它决定句子是否完整」这一项错在把状语当成了核心成分：last winter 正是修饰层，剥掉后 The old bridge collapsed 仍然通顺，句子是否完整只由核心成分决定，与状语在不在场无关。「句2 …very quiet 是表语也应一并剥掉，剥完剩下的 The children seem 才是主干」这一项错在把表语当成了修饰层：very 修饰 quiet，是程度副词；quiet 本身是系动词后的表语，属核心成分，剥掉后 The children seem 不成句子。表语与状语必须分家，句2 里可剥的是 today 这个时间状语。「句3 …the final match 是宾语，可以像定语那样剥去」这一项错在把宾语当成了修饰层：won the final match 整体是主谓宾结构，the final match 是 won 的直接宾语，剥掉后 Our team won 缺少动作对象，不成完整句子；宾语与定语的分别正在于「能否被剥」。当前知识起作用的一步：先把成分分成核心层与修饰层，再看剥离能不能执行，而不是先剥再回头给结果找说法。复习定位：句子主干与基本成分 · 把四句分成「可剥」（across the river、last winter、today、this morning）与「不可剥」（the bridge、collapsed、seem、quiet、her、the report、won、the final match）两栏，再对每栏各写一句理由。",
       "materials": {
         "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
         "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",
@@ -34,7 +34,7 @@
       "answers": [
         0
       ],
-      "explanation": "证据句：句1。先定谓语 collapsed，再回溯主语 the bridge——across the river 是修饰 bridge 的定语，last winter 是时间状语；collapsed 后没有宾语，因为 collapse（倒塌）是不及物动词，动作不涉及对象，所以本句主干是主谓结构 The bridge collapsed。「across the river 是宾语，主干是 The bridge collapsed across the river」这一项错：宾语须由及物动词直接带出，collapse 不及物，across the river 是介词短语作定语；「last winter 是宾语」这一项错：它回答「何时倒塌」，是时间状语，不是动作承受者；「该句成分残缺，主干无法确定」这一项错：主谓结构本身就是完整的句子类型，无宾语不等于残缺。当前知识起作用的一步：判断动词及物性，决定主干是「主谓」还是「主谓宾」。复习定位：句子主干与基本成分 · 复看「不及物动词→主谓结构」的判定，把句1 与句3（won 带宾语）并排对比。",
+      "explanation": "证据句：句1。先定谓语 collapsed，再回溯主语 the bridge——across the river 是修饰 bridge 的定语，last winter 是时间状语；collapsed 后没有宾语，因为 collapse（倒塌）是不及物动词，动作不涉及对象，所以本句主干是主谓结构 The bridge collapsed。作为对照，句3 \"Our team won the final match.\" 的谓语 won 是及物动词，它后面直接带宾语 the final match，因此句3 的主干是主谓宾结构 Our team won the final match，共有三个核心成分；同一套剥离法作用在句3 上，剥不掉任何东西，因为句3 里没有修饰层，the final match 是核心成分而不是可以剥掉的修饰。由此得到操作次序：先判动词及物性，再定主干是主谓还是主谓宾，不能按「主干就是主谓宾」这句口诀直接去套。「across the river 是宾语，主干是 The bridge collapsed across the river」这一项错：宾语须由及物动词直接带出，collapse 不及物，across the river 是介词短语作定语。「last winter 是宾语」这一项错：它回答「何时倒塌」，是时间状语，不是动作承受者。「该句成分残缺，主干无法确定」这一项错：主谓结构本身就是完整的句子类型，无宾语不等于残缺。当前知识起作用的一步：判断动词及物性，决定主干是「主谓」还是「主谓宾」。复习定位：句子主干与基本成分 · 复看「不及物动词→主谓结构」的判定，把句1 与句3（won 带宾语）并排对比，分别写出两句的主干与核心成分个数。",
       "materials": {
         "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
         "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",
@@ -53,7 +53,7 @@
       "answers": [
         1
       ],
-      "explanation": "证据句：句2。seem 是系动词，不表示动作、只起联系作用，其后说明主语状态的成分是表语：very quiet 说明 the children「此刻很安静」，today 是时间状语。「宾语，seem 动作的承受者」这一项错：seem 不表示动作，quiet 不是被「承受」的对象；「状语，修饰 seem 的程度」这一项错：说明程度的是 very（修饰 quiet），quiet 整体是在说明主语，不是修饰动词；「定语，修饰 children」这一项错：定语紧邻名词（如句1 中 old 修饰 bridge），quiet 位于谓语之后，位置与功能都不是定语。当前知识起作用的一步：先判动词类型——系动词后的成分是表语，不属于主干里「宾语」那一格。复习定位：句子主干与基本成分 · 复看「系动词+表语」小类，把句2 与句3 的宾语结构对比标注。",
+      "explanation": "证据句：句2。seem 是系动词，不表示动作、只起联系作用，其后说明主语状态的成分是表语：very quiet 说明 the children「此刻很安静」。这一条判定可以拆成两句可核的话：第一，quiet 是表语；第二，very 修饰的是 quiet，不是 seem——very 是修饰 quiet 的程度副词，quiet 整个词组在句中作表语。还有一条位置判据：表语位于系动词之后、主语之后，它不与名词相邻；定语则紧邻它所修饰的名词（如句1 中 old 修饰 bridge）。有了这条位置判据，把 quiet 说成修饰 children 的定语就站不住——quiet 既不挨着 children，也不在名词位置上。另外要同 today 分家：today 是时间状语，可以剥离；very quiet 是表语，属核心成分，不可剥。「宾语，seem 动作的承受者」这一项错：seem 不表示动作，quiet 不是被「承受」的对象。「状语，修饰 seem 的程度」这一项错：说明程度的是 very（修饰 quiet），quiet 整体是在说明主语，不是修饰动词；状语也不与系动词构成这种搭配。「定语，修饰 children」这一项错：定语紧邻名词（如句1 中 old 修饰 bridge），quiet 位于谓语之后，位置与功能都不是定语。当前知识起作用的一步：先判动词类型——系动词后的成分是表语，不属于主干里「宾语」那一格。复习定位：句子主干与基本成分 · 复看「系动词+表语」小类，把句2 与句3 的宾语结构对比标注，并标出句2 中唯一可剥的成分 today。",
       "materials": {
         "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
         "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",
@@ -64,15 +64,15 @@
       "id": "h6-2027-04-03-english-reading-keep-w13-q4",
       "prompt": "句4 \"The manager handed her the report this morning.\" 中 handed 后两个名词短语的成分，判断正确的是：",
       "options": [
-        "her 是宾语，the report 是宾语补足语，说明 her 的身份",
-        "只有 the report 是宾语，her 是定语",
-        "her 与 the report 是并列主语",
-        "her 与 the report 都是 handed 的宾语，前者指人（间接宾语），后者指物（直接宾语）"
+        "her 是宾语，the report 是宾语补足语，用来说明 her 的身份",
+        "只有 the report 是宾语，her 是定语，修饰前面的某个名词",
+        "her 与 the report 是并列主语，与 the manager 一起构成主语",
+        "her 与 the report 都是 handed 的宾语，分别是间接宾语与直接宾语"
       ],
       "answers": [
         3
       ],
-      "explanation": "证据句：句4。handed（递给）可带双宾语：her 回答「递给谁」，the report 回答「递什么」，两者都是 handed 的宾语——指人的 her 是间接宾语，指物的 the report 是直接宾语，主干含主谓加双宾四个核心成分。「her 是宾语，the report 是宾语补足语，说明 her 的身份」这一项错：the report 不是在说明 her 的身份，而是递交的东西，能改写为 handed the report to her 而句意不变，这正是双宾语的特征；「只有 the report 是宾语，her 是定语」这一项错：her 不修饰任何名词，去掉它句子就不知道递给谁；「her 与 the report 是并列主语」这一项错：主语只有 the manager，两者都位于谓语之后。当前知识起作用的一步：用「能改写成 to/for 短语」验证间接宾语，与宾补区分。复习定位：句子主干与基本成分 · 复看双宾结构，把句4 改写成 handed the report to her 并对照成分标注。",
+      "explanation": "证据句：句4。handed（递给）可带双宾语：her 回答「递给谁」，the report 回答「递什么」，两者都是 handed 的宾语——指人的 her 是间接宾语，指物的 the report 是直接宾语，主干含主谓加双宾四个核心成分。改写验证：把原句改写成 The manager handed the report to her，句意不变（「递给她那份报告」与「把报告递给她」是一回事），所以 her 是间接宾语而不是宾补。若 the report 真是宾语补足语（即说明 her 的身份），改写成 to her 之后 would hand her the report 的修饰关系就变了——the report 变成被递给的对象，her 变成接受者，这正是两种结构在改写后的分界。另外要标出 this morning 这个时间状语，它属可剥的修饰层，与 her、the report 这类不可剥的核心成分形成对照。「her 是宾语，the report 是宾语补足语，用来说明 her 的身份」这一项错：the report 不是在说明 her 的身份，而是递交的东西，能改写为 handed the report to her 而句意不变，这正是双宾语的特征。「只有 the report 是宾语，her 是定语，修饰前面的某个名词」这一项错：her 不修饰任何名词，去掉它句子就不知道递给谁。「her 与 the report 是并列主语，与 the manager 一起构成主语」这一项错：主语只有 the manager，两者都位于谓语之后。当前知识起作用的一步：用「改写后句意是否改变」验证间接宾语，与宾补区分。复习定位：句子主干与基本成分 · 复看双宾结构，把句4 改写成 handed the report to her 并对照成分标注，再标出可剥的 this morning。",
       "materials": {
         "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
         "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",
@@ -81,18 +81,18 @@
     },
     {
       "id": "h6-2027-04-03-english-reading-keep-w13-q5",
-      "prompt": "用「删去后主干仍通顺」来核对成分判断时，下列做法正确的有：",
+      "prompt": "用「改写验证法」核对共享文本中四句的成分，下列判断正确的有：",
       "options": [
-        "删去句末的 last winter 后句子仍通顺，说明它是状语",
-        "删去谓语动词后剩下的部分仍通顺，说明谓语是修饰成分",
-        "删去宾语 the report 后句子仍完整，说明所有句子的宾语都可删",
-        "剥离定语从句后主句仍通顺，说明它是修饰成分"
+        "把句4 \"The manager handed her the report this morning.\" 改写为 The manager handed the report to her，句意不变，说明 her 是间接宾语而不是定语",
+        "把句2 \"The children seem very quiet today.\" 改写为 The children are very quiet today，句意与成分结构都不变，可见 quiet 在两句中都是表语",
+        "把句1 \"The old bridge across the river collapsed last winter.\" 改写为 The old bridge collapsed the river last winter，句意不变，说明 across the river 是状语而不是定语",
+        "把句4 \"The manager handed her the report this morning.\" 改写为 The manager handed the report for her，句意也不变，因此 her 是介词宾语而不是间接宾语"
       ],
       "answers": [
         0,
-        3
+        1
       ],
-      "explanation": "正确项「删去句末的 last winter 后句子仍通顺」：句1 剥去 last winter 得 The bridge collapsed，句子仍完整，证明它是可有可无的时间状语；正确项「剥离定语从句后主句仍通顺」：定语从句是名词的修饰层，剥掉后主句核心不损，这正是「从修饰外围向主干核心收缩」的核对思路。「删去谓语动词后剩下的部分仍通顺，说明谓语是修饰成分」这一项错：谓语是主干的锚点，删掉谓语剩下的是短语不是句子，通顺与否无从谈起；「删去宾语 the report 后句子仍完整，说明所有句子的宾语都可删」这一项错：handed 的动作必须有承受对象，删后 handed her 语义残缺，双宾结构里宾语是核心成分，不能一概而论。当前知识起作用的一步：核对法的前提是「只剥修饰层」，谓语与宾语这类核心成分不在可剥之列。复习定位：句子主干与基本成分 · 复看「可剥/不可剥」清单，把四句里能删与不能删的成分分两栏列出。",
+      "explanation": "改写验证法的操作是：把待判成分改写成一个功能等价的短语（宾语常改写为 to/for 短语），若改写后整句意思不变，说明原成分的位置就是该成分；若意思变了，原句就不是那种结构。句4 的 The manager handed the report to her 与原句 The manager handed her the report this morning 意思完全相同（递给她那份报告），所以 her 是间接宾语，而不是修饰名词的定语——her 不修饰任何名词；同理 the report 是直接宾语。句2 的 seem 与 be 都是系动词，改写为 The children are very quiet today 后意思与成分结构都不变，quiet 仍跟在系动词之后作表语，说明表语的判定不因系动词换成另一个系动词而改变。「把句1 改写为 The old bridge collapsed the river last winter，句意不变，across the river 是状语」这一项错：collapse 是不及物动词，collapsed 后面不能带宾语，The old bridge collapsed the river 根本不成句子，验证的前提就不成立；原句里 across the river 修饰 the bridge，是定语而不是状语。「把句4 改写为 The manager handed the report for her，句意也不变，her 是介词宾语」这一项错：handed the report for her 说的是「为她的缘故递出报告」，与「递给她」不是一回事，句意已经变了；改写验证的要点正是「句意不变」这一条，句意一变就不能据此改判成分，恰恰说明原句的 her 只能是间接宾语。当前知识起作用的一步：改写之后先核句意有没有变，再看成分归属；句意变了就说明原结构不是该结构。复习定位：句子主干与基本成分 · 把句4 依次改写为 handed the report to her 与 handed the report for her，两次都念一遍，比较句意差别，再对照成分标注。",
       "materials": {
         "sharedTextId": "h6-2027-04-03-english-reading-keep-w13-text-1",
         "sharedText": "句1: The old bridge across the river collapsed last winter.\n句2: The children seem very quiet today.\n句3: Our team won the final match.\n句4: The manager handed her the report this morning.",

@@ -4,8 +4,8 @@
   "taskId": "h6:politics-150#0",
   "assessmentId": "assess-h6-2027-07-07-politics-150-s0-v1",
   "nodeId": "politics-150",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「考试年度与来源核验」1段，题稿只测考试年度核验、来源权威性核对、事件日期与发布日期的区分核对、过期材料排除，不测国内/国际重大事件时间线与政策主旨（后续小步内容，且需当年教材实际文本）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二「全量审改至考研中等及以上」）：q1、q2、q4、q5 实质重写，q3 解析微修。q1 由「选方法」改为用甲乙两份材料的具体标注信息做取舍判定；q2 由「选来源」改为对甲乙丙丁戊五个来源逐条判定缺的是权威性、日期还是可追溯性；q4 由「凭常识排除」改为材料筛选的例外情形（印刷年份与适用考试年不一致），与 q1、q5 判据错开；q5 由「复述三条结论」改为用三步核验清单逐条处理一份具体讲义的四个条目。q3 题干、选项与答案均未改，仅按阶段一指令把误判后果、记录样例与按内容引用选项三点补进解析。全程不预写任何具体时政事件、政策结论或人物讲话；taskId、nodeId、assessmentId、scope.fingerprint 与题目 id 全部不变。",
   "scope": {
     "fingerprint": "9fe4dc9b5123",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-07-politics-150-s0-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-07-politics-150-s0-q3",
@@ -64,7 +64,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-07-politics-150-s0-q4",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-07-politics-150-s0-q5",
@@ -86,21 +86,21 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（思想政治理论 → 形势与政策 → 「考试年度与来源核验」1段）与节点目标自编；题目均为材料核验方法层面，不编造任何具体时政事件内容、领导人讲话原文或纸书段落",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 复核考试年度核验依据（出版标注与适用考试年），确认三个干扰项分别对应「数量无关」「新旧方向弄反」「厚度无关特征」三种误读；q2 复核来源权威性与可追溯性两要素，三个干扰项分别缺「权威」「可追溯」「可复查」；q3 复核事件发生日期与来源发布日期的区分（对应节点 pitfalls：不得把「发布日期与事件日期永远相同」当作核对标准），确认正确项与错误项判定一致；q4 复核过期材料排除依据为年度与大纲适配；q5 逐项判定，确认错误项正是节点 pitfalls 所列误判。无数学计算，无需数值复算。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项下标覆盖 1、2、1、3、[0,1,2]，满足位置覆盖要求；五题全部落在当日「考试年度与来源核验」段落范围内，未涉及具体时政事件内容",
+    "method": "逐题按「考试年度—来源—日期」三步核验标准复核：q1 读甲乙两份材料的适用考试年与收录区间，比较覆盖区间与目标考试年 2027 的关系，不按条数多少判断；q2 对甲（官网+日期）、乙（官网转载但无日期）、丙（截图无出处）、丁（论坛记忆帖）、戊（机构白皮书、有日期、属机构解读）逐条判缺项；q4 比较三册的印刷年份与适用考试年标注，确认二者可不一致；q5 对讲义的四个条目逐条套用三步核验。",
+    "result": "5 题答案与解析复核一致；q3 题为解析微修，答案未变；四选项互异，正确项不因字数偏长而可猜；五题均只考材料核验方法，未出现任何具体时政事件或政策结论。",
     "unverifiedFacts": [
-      "用户实际选定的当年教材书名、版本与页码未核实，manifest 留空",
-      "「考试年度与来源核验」段落在纸书中的准确位置以用户所购版本目录为准"
+      "用户所选当年合法教材的具体版本与页码未核实，manifest 留空",
+      "题干中的材料标注（适用考试年、收录区间、来源类型）均为教学用虚构示例，不代表任何真实出版物的实际情况"
     ]
   },
   "prewritten": true,

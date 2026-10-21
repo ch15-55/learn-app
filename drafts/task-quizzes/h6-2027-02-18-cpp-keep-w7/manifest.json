@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W7",
   "assessmentId": "assess-h6-2027-02-18-cpp-keep-w7-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 9 份，回到角度档位第 4 档「数值/过程追踪」但素材全新：考整数除法取整、负数输入、自增赋值与同一程序两次运行的追踪，代码、数值与第 4 份稿完全不同。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二「全量审改至考研中等及以上」）：五题全部实质重写，并按阶段一指令把每题改成需要多步推演或由实测反推的形式。q1 由单行整数除法改为「整型提升时机」题（double c=a/b 先做 int 除法再转 double，输出 2 2）；q2 由「读入两个数求和」改为「cin 数值解析边界」题（输入 3-4，符号位属于数值本身，且 3 > -4 为真）；q3 由单条赋值改为多步状态追踪（6 → 10 → 96）；q4 由「两次运行的观察」改为「由两格输出反推输入」；q5 由流程常识陈述改为「由现象定阶段」的诊断多选题。五个程序均用 g++ -std=c++17 -Wall -Wextra 真实编译运行核对输出；taskId、nodeId、assessmentId、scope.fingerprint 与题目 id 全部不变。",
   "scope": {
     "fingerprint": "ce5fbef7cef7",
     "scopeVersion": "v1",
@@ -55,8 +55,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-18-cpp-keep-w7-q2",
@@ -68,8 +68,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-18-cpp-keep-w7-q3",
@@ -81,8 +81,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-18-cpp-keep-w7-q4",
@@ -94,8 +94,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-18-cpp-keep-w7-q5",
@@ -108,19 +108,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部片段：12/5 实际输出 2；输入「-8 3」输出 -5；x=6 再 x=x+4 输出 10；同一程序输入「10 21」输出 31。另用 Python 复核 12÷5 商 2 余 2、-8+3=-5、6+4=10、10+21=31。",
-    "result": "q1—q4 输出与 g++ 实际运行一致；q5 逐项判定成立；四选项互异，单选 4 题、多选 1 题",
+    "method": "五个程序用 g++ -std=c++17 -Wall -Wextra 编译后逐个真实运行，输出取自实际运行结果：q1（无输入）输出 2 2；q2 输入 3-4 输出 -12 1，输入 3 4 输出 12 0，输入 -8-3 与 -8 -3 均输出 24 0，输入 abc 输出 0 0；q3（无输入）输出 96；q4 输入 10 20 输出 -10 30，输入 11 20 输出 -9 31，输入 10 19 输出 -9 29，输入 19 10 输出 9 29。q4 的反推另用两式求解复核：由 a-b=-9、a+b=31 解得 a=11、b=20。",
+    "result": "5 题答案与实测输出逐项一致；q2 的四个选项全部由 cin 的真实解析规则推出，q4 的四个候选输入全部实跑过并给出各自的两格输出；单选 4 题、多选 1 题，与答案项数一致。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
       "同节点其余日期题稿的具体题目内容以各稿文件为准"

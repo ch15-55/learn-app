@@ -4,8 +4,8 @@
   "taskId": "h6:cs-124#2",
   "assessmentId": "assess-h6-2026-12-23-cs-124-s2-v1",
   "nodeId": "cs-124",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「ICMP与NAT」的本小节讲解与例题（范围 4.2.7 ICMP），题稿按第3档「典型错误辨析」只测 ICMP 的层次封装、差错报告与询问报文分类、不发送差错报告的例外与 ping 的机制，NAT 留给小步4专测。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二「全量审改至考研中等及以上」）：q1、q2、q5 实质重写——q1 由「复述 ICMP 的层次与封装」改为由抓包现象反推层次与封装后果；q2 由「背报文分类表」改为由类型码反推用途与触发情形，并与 q4 错开考点；q5 由「复述 ping 机制」改为由抓包现象反推机制层次与报文类型。q3、q4 只补写解析（q3 按阶段一指令把三个干扰项换成同一判据下的对照取值，并把因果说辞改为规范表述；q4 补上源点抑制已废弃的结论并把改变路由写实），题干、选项与答案未改。考点仍限于当日只读的 4.2.7 ICMP 小节，未越到 NAT、IPv6 ICMPv6 等未读内容；taskId、nodeId、assessmentId、scope.fingerprint 与题目 id 全部不变。",
   "scope": {
     "fingerprint": "35f635a6d5c0",
     "scopeVersion": "v1",
@@ -36,24 +36,24 @@
     {
       "id": "h6-2026-12-23-cs-124-s2-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-23-cs-124-s2-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-23-cs-124-s2-q3",
@@ -64,7 +64,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-23-cs-124-s2-q4",
@@ -74,30 +74,30 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-23-cs-124-s2-q5",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第4章 网络层 → 4.2.7 ICMP 的本小节讲解与例题）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 复核「网络层协议+IP 封装」两层要点，确认应用层/链路层/脱离 IP 三个干扰项的错因；q2 用「单向报告差错 vs 成对问答」判据核对分类，确认回送、时间戳、掩码三组均为询问类；q3 对照不应发送差错报告的例外列表（多播、特殊地址、非首分片），确认其余三项均为应发送情形；q4 逐项归属，回送请求判为询问类故不选；q5 复核 ping=回送请求/回答一问一答，排除 TCP 握手、ARP、DHCP 三个干扰机制。全部为概念判定，无需数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「ICMP」小节范围内",
+    "method": "逐题独立复核：q1 由「ICMP 报文被封装在 IP 数据报内、IP 首部协议字段为 1」反推：协议字段值 1 即表示 IP 数据报的数据部分是 ICMP 报文，故 ICMP 属网络层协议但由 IP 承载；若不封装 IP，链路层帧格式中没有承载 ICMP 的位置，收发两端都无法识别。q2 核对类型码 12 = 参数问题（Parameter Problem），属差错报告类，由发现问题的路由器单向发出，触发情形是数据报首部存在无法处理的问题；并与 q4 的正确集合 {终点不可达, 超时, 改变路由} 错开，参数问题不在其中。q3 核对 ICMP 不应发送差错报告的例外：不得对多播目的地址的数据报发送差错报告；而单播、广播与首部字段有差错的普通数据报都应发送相应差错报告。q5 核对 ping 机制：发出 ICMP 回送请求（询问报文），收到回送回答构成一次往返，RTT 是往返时延，不涉及 TCP/ARP/DHCP。",
+    "result": "5 题答案与解析复核一致；q2 与 q4 的考点已错开（q2 考类型码→用途，q4 考类别归属），q1、q5 的干扰项均为真实误解路径；单选 4 题、多选 1 题，与答案项数一致。",
     "unverifiedFacts": [
       "王道指南具体页码（4.2.7 ICMP · p150）与课后习题题号未逐题核实，manifest 留空",
       "「源点抑制报文」是否列入教材当前差错报告列表以所购版本为准，解析已注明"

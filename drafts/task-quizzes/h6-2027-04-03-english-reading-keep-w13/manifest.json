@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W13",
   "assessmentId": "assess-h6-2027-04-03-english-reading-keep-w13-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「成立条件与前提（第2份）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二「全量审改至考研中等及以上」）：q1、q5 实质重写，q2、q3、q4 解析微修。q1 由「复述方法前提」改为在共享例句上判定剥离步骤能否成立（正确项落在句4 双宾结构的the report 不可剥，干扰项分别为误留状语、误剥表语、误剥宾语）；q5 由「与 q1 同一判据」改为考 to/for 改写验证法，与 q1 判据不再重叠，并且四项全部落在共享文本真实存在的句子上（原第④项「剥离定语从句」在四句中无对应成分，已删除）。q2、q3、q4 题干、选项与答案均未改，仅按阶段一指令把阶段一指出的解析要点提到正文层级。共享文本四句自编例句未改；taskId、nodeId、assessmentId、scope.fingerprint 与题目 id 全部不变。",
   "scope": {
     "fingerprint": "0b9c1c9c5612",
     "scopeVersion": "v1",
@@ -55,8 +55,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-03-english-reading-keep-w13-q2",
@@ -68,8 +68,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-03-english-reading-keep-w13-q3",
@@ -81,8 +81,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-03-english-reading-keep-w13-q4",
@@ -94,8 +94,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-03-english-reading-keep-w13-q5",
@@ -107,11 +107,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
@@ -121,11 +121,11 @@
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
+    "method": "逐题回到共享文本的四个句子核对：q1 逐项确认四句里哪些成分属修饰层（across the river、last winter、today、this morning）、哪些属核心层（the bridge、collapsed、seem、quiet、her、the report、won、the final match）；q5 对三处改写逐一念一遍并判断句意是否改变：handed the report to her 与原句同义、The children are very quiet today 与 seem 版同义、The old bridge collapsed the river 不成句子（collapse 不及物）、handed the report for her 句意已变。",
+    "result": "5 题答案与解析复核一致；q1、q5 为重写题，q2、q3、q4 题干与答案未变、仅解析微修；四选项互异，正确项不因字数偏长而可猜；全部题目可在共享文本四句内自足作答。",
     "unverifiedFacts": [
-      "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
-      "本组例句为自编，非用户当日所读真题文章原文"
+      "张剑黄皮书具体篇目与页码未核实，manifest 留空",
+      "共享文本为自编精读例句（materials.note 已标注），非用户当日真题文章"
     ]
   },
   "prewritten": true,
