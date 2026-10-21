@@ -37,10 +37,10 @@
       "deductedMinutes": 335,
       "capacityMinutes": 325,
       "targetMinutes": 290,
-      "actualMinutes": 285,
+      "actualMinutes": 290,
       "englishMinutes": 45,
-      "utilization": 0.877,
-      "taskCount": 6,
+      "utilization": 0.892,
+      "taskCount": 8,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -49,14 +49,14 @@
         "probability"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "math": 177,
-        "linear": 35,
-        "probability": 28
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "probability": 28,
+        "linear": 40,
+        "math": 177
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-      "note": "未达 90%：实排 285 / 目标 290（差 5 分钟），仍有 15 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·数学预备知识",
+      "note": "引擎不可行记录：2026-10-19 块长约束：高数 的一块按真实空档缩短到 52 分钟（原计划 88 分钟）；引擎不可行记录：2026-10-19 块长约束：高数 的一块按真实空档缩短到 21 分钟（原计划 36 分钟）"
     },
     {
       "date": "2026-10-20",
@@ -71,10 +71,10 @@
       "deductedMinutes": 340,
       "capacityMinutes": 320,
       "targetMinutes": 285,
-      "actualMinutes": 261,
+      "actualMinutes": 275,
       "englishMinutes": 45,
-      "utilization": 0.816,
-      "taskCount": 7,
+      "utilization": 0.859,
+      "taskCount": 9,
       "tracks": [
         "co",
         "ds",
@@ -84,15 +84,15 @@
         "os"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "co": 120,
-        "net": 48,
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "os": 21,
         "ds": 28,
-        "os": 20
+        "net": 48,
+        "co": 133
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第1章 计算机系统概述；王道《2027年计算机网络考研复·第1章 计算机网络概述；王道《2027年数据结构考研复习·数据结构",
-      "note": "引擎不可行记录：2026-10-20 块长约束：计组 还有 23 分钟没有排进当天；内部未放入：2026-10-20 待安排：计组 的后续内容（块长约束：当天该分支还剩 23 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 261 / 目标 285（差 24 分钟），仍有 29 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第1章 计算机网络概述",
+      "note": "引擎不可行记录：2026-10-20 块长约束：计组 的一块按真实空档缩短到 23 分钟（原计划 71 分钟）；引擎不可行记录：2026-10-20 块长约束：计组 的一块按真实空档缩短到 20 分钟（原计划 48 分钟）；引擎不可行记录：2026-10-20 块长约束：计组 的一块按真实空档缩短到 18 分钟（原计划 28 分钟）；引擎不可行记录：2026-10-20 块长约束：计组 只剩 10 分钟，不足一个 ≥15 分钟的整块（已排 4 块，当天剩余空档 15 分钟）；内部未放入：2026-10-20 待安排：计组 的收尾（块长约束：这一支只剩 10 分钟，不足一个 ≥15 分钟的整块，已排 4 块，当天剩余空档 15 分钟）；未达 90%：实排 275 / 目标 285（差 10 分钟），仍有 15 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
     },
     {
       "date": "2026-10-21",
@@ -107,10 +107,10 @@
       "deductedMinutes": 215,
       "capacityMinutes": 445,
       "targetMinutes": 400,
-      "actualMinutes": 335,
+      "actualMinutes": 400,
       "englishMinutes": 60,
-      "utilization": 0.753,
-      "taskCount": 6,
+      "utilization": 0.899,
+      "taskCount": 8,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -121,12 +121,12 @@
       "trackMinutes": {
         "english-vocabulary": 30,
         "english-reading": 30,
-        "math": 180,
+        "probability": 40,
         "linear": 55,
-        "probability": 40
+        "math": 245
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-      "note": "引擎不可行记录：2026-10-21 块长约束：高数 还有 65 分钟没有排进当天；内部未放入：2026-10-21 待安排：高数 的后续内容（块长约束：当天该分支还剩 65 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 335 / 目标 400（差 65 分钟），仍有 80 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·数学预备知识",
+      "note": "引擎不可行记录：2026-10-21 块长约束：高数 的一块按真实空档缩短到 66 分钟（原计划 81 分钟）"
     },
     {
       "date": "2026-10-22",
@@ -141,26 +141,28 @@
       "deductedMinutes": 455,
       "capacityMinutes": 205,
       "targetMinutes": 180,
-      "actualMinutes": 165,
+      "actualMinutes": 180,
       "englishMinutes": 45,
-      "utilization": 0.805,
-      "taskCount": 6,
+      "utilization": 0.878,
+      "taskCount": 7,
       "tracks": [
         "co",
         "ds",
         "english-reading",
         "english-vocabulary",
-        "net"
+        "net",
+        "os"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "co": 78,
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "ds": 15,
+        "os": 15,
         "net": 27,
-        "ds": 15
+        "co": 78
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第2章 数据的表示和运算；王道《2027年计算机网络考研复·第1章 计算机网络概述；王道《2027年数据结构考研复习·数据结构",
-      "note": "引擎不可行记录：2026-10-22 块长约束：操作系统 的一块没有排进当天空档；引擎不可行记录：2026-10-22 块长约束：操作系统 还有 15 分钟没有排进当天；内部未放入：2026-10-22 待安排：操作系统·进程与线程（块长约束：当天没有能放下 ≥15 分钟整块的空档）；内部未放入：2026-10-22 待安排：操作系统 的后续内容（块长约束：当天该分支还剩 15 分钟，已达 2 块上限或空档已用完）；当天缺分支：os（每支至少 15 分钟的完整内容块）；未达 90%：实排 165 / 目标 180（差 15 分钟），仍有 20 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年数据结构考研复习·数据结构；王道《2027年操作系统考研复习·操作系统；王道《2027年计算机网络考研复·第1章 计算机网络概述",
+      "note": "引擎不可行记录：2026-10-22 块长约束：计组 的一块按真实空档缩短到 63 分钟（原计划 78 分钟）"
     },
     {
       "date": "2026-10-23",
@@ -175,10 +177,10 @@
       "deductedMinutes": 440,
       "capacityMinutes": 220,
       "targetMinutes": 195,
-      "actualMinutes": 189,
+      "actualMinutes": 195,
       "englishMinutes": 45,
-      "utilization": 0.859,
-      "taskCount": 6,
+      "utilization": 0.886,
+      "taskCount": 7,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -187,14 +189,14 @@
         "probability"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "math": 109,
-        "linear": 20,
-        "probability": 15
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "probability": 17,
+        "linear": 24,
+        "math": 109
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-      "note": "未达 90%：实排 189 / 目标 195（差 6 分钟），剩余空档 11 分钟不足一个完整块 —— 属块长/前置约束"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·函数、极限与连续",
+      "note": "引擎不可行记录：2026-10-23 块长约束：高数 的一块按真实空档缩短到 39 分钟（原计划 54 分钟）"
     },
     {
       "date": "2026-10-24",
@@ -209,10 +211,10 @@
       "deductedMinutes": 0,
       "capacityMinutes": 660,
       "targetMinutes": 590,
-      "actualMinutes": 394,
+      "actualMinutes": 590,
       "englishMinutes": 60,
-      "utilization": 0.597,
-      "taskCount": 8,
+      "utilization": 0.894,
+      "taskCount": 10,
       "tracks": [
         "co",
         "ds",
@@ -224,13 +226,13 @@
       "trackMinutes": {
         "english-vocabulary": 30,
         "english-reading": 30,
-        "co": 120,
-        "net": 106,
-        "ds": 60,
-        "os": 48
+        "os": 63,
+        "ds": 76,
+        "net": 121,
+        "co": 270
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第2章 数据的表示和运算；王道《2027年计算机组成原理考·第3章 存储系统；王道《2027年计算机网络考研复·第2章 物理层",
-      "note": "引擎不可行记录：2026-10-24 块长约束：计组 还有 195 分钟没有排进当天；内部未放入：2026-10-24 待安排：计组 的后续内容（块长约束：当天该分支还剩 195 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 394 / 目标 590（差 196 分钟），仍有 226 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第2章 物理层",
+      "note": "引擎不可行记录：2026-10-24 块长约束：计组 的一块按真实空档缩短到 75 分钟（原计划 90 分钟）"
     },
     {
       "date": "2026-10-25",
@@ -245,10 +247,10 @@
       "deductedMinutes": 0,
       "capacityMinutes": 660,
       "targetMinutes": 590,
-      "actualMinutes": 388,
+      "actualMinutes": 590,
       "englishMinutes": 60,
-      "utilization": 0.588,
-      "taskCount": 6,
+      "utilization": 0.894,
+      "taskCount": 9,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -259,12 +261,12 @@
       "trackMinutes": {
         "english-vocabulary": 30,
         "english-reading": 30,
-        "math": 180,
-        "linear": 86,
-        "probability": 62
+        "probability": 118,
+        "linear": 142,
+        "math": 270
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·高等数学分册》·函数、极限与连续；张宇《基础30讲·线性代数分册》·线性代数",
-      "note": "引擎不可行记录：2026-10-25 块长约束：高数 还有 202 分钟没有排进当天；内部未放入：2026-10-25 待安排：高数 的后续内容（块长约束：当天该分支还剩 202 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 388 / 目标 590（差 202 分钟），仍有 237 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·函数、极限与连续",
+      "note": "正常"
     }
   ],
   "busiestDay": {
@@ -280,10 +282,10 @@
     "deductedMinutes": 450,
     "capacityMinutes": 210,
     "targetMinutes": 185,
-    "actualMinutes": 184,
+    "actualMinutes": 175,
     "englishMinutes": 45,
-    "utilization": 0.876,
-    "taskCount": 7,
+    "utilization": 0.833,
+    "taskCount": 6,
     "tracks": [
       "co",
       "ds",
@@ -293,15 +295,15 @@
       "os"
     ],
     "trackMinutes": {
-      "english-vocabulary": 30,
-      "english-reading": 15,
-      "co": 81,
+      "english-vocabulary": 22,
+      "english-reading": 23,
+      "os": 15,
+      "ds": 16,
       "net": 28,
-      "ds": 15,
-      "os": 15
+      "co": 71
     },
-    "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第5章 中央处理器；王道《2027年计算机网络考研复·第3章 数据链路层；王道《2027年数据结构考研复习·数据结构",
-    "note": "未达 90%：实排 184 / 目标 185（差 1 分钟），剩余空档 1 分钟不足一个完整块 —— 属块长/前置约束"
+    "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第3章 数据链路层",
+    "note": "引擎不可行记录：2026-11-01 块长约束：计组 的一块按真实空档缩短到 71 分钟（原计划 81 分钟）；引擎不可行记录：2026-11-01 块长约束：计组 只剩 10 分钟，不足一个 ≥15 分钟的整块（已排 1 块，当天剩余空档 15 分钟）；内部未放入：2026-11-01 待安排：计组 的收尾（块长约束：这一支只剩 10 分钟，不足一个 ≥15 分钟的整块，已排 1 块，当天剩余空档 15 分钟）；未达 90%：实排 175 / 目标 185（差 10 分钟），仍有 15 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
   },
   "emptyDay": {
     "date": "2026-10-24",
@@ -316,10 +318,10 @@
     "deductedMinutes": 0,
     "capacityMinutes": 660,
     "targetMinutes": 590,
-    "actualMinutes": 394,
+    "actualMinutes": 590,
     "englishMinutes": 60,
-    "utilization": 0.597,
-    "taskCount": 8,
+    "utilization": 0.894,
+    "taskCount": 10,
     "tracks": [
       "co",
       "ds",
@@ -331,13 +333,13 @@
     "trackMinutes": {
       "english-vocabulary": 30,
       "english-reading": 30,
-      "co": 120,
-      "net": 106,
-      "ds": 60,
-      "os": 48
+      "os": 63,
+      "ds": 76,
+      "net": 121,
+      "co": 270
     },
-    "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第2章 数据的表示和运算；王道《2027年计算机组成原理考·第3章 存储系统；王道《2027年计算机网络考研复·第2章 物理层",
-    "note": "引擎不可行记录：2026-10-24 块长约束：计组 还有 195 分钟没有排进当天；内部未放入：2026-10-24 待安排：计组 的后续内容（块长约束：当天该分支还剩 195 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 394 / 目标 590（差 196 分钟），仍有 226 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+    "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第2章 物理层",
+    "note": "引擎不可行记录：2026-10-24 块长约束：计组 的一块按真实空档缩短到 75 分钟（原计划 90 分钟）"
   },
   "nearRange14": [
     {
@@ -353,10 +355,10 @@
       "deductedMinutes": 335,
       "capacityMinutes": 325,
       "targetMinutes": 290,
-      "actualMinutes": 285,
+      "actualMinutes": 290,
       "englishMinutes": 45,
-      "utilization": 0.877,
-      "taskCount": 6,
+      "utilization": 0.892,
+      "taskCount": 8,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -365,14 +367,14 @@
         "probability"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "math": 177,
-        "linear": 35,
-        "probability": 28
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "probability": 28,
+        "linear": 40,
+        "math": 177
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-      "note": "未达 90%：实排 285 / 目标 290（差 5 分钟），仍有 15 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·数学预备知识",
+      "note": "引擎不可行记录：2026-10-19 块长约束：高数 的一块按真实空档缩短到 52 分钟（原计划 88 分钟）；引擎不可行记录：2026-10-19 块长约束：高数 的一块按真实空档缩短到 21 分钟（原计划 36 分钟）"
     },
     {
       "date": "2026-10-20",
@@ -387,10 +389,10 @@
       "deductedMinutes": 340,
       "capacityMinutes": 320,
       "targetMinutes": 285,
-      "actualMinutes": 261,
+      "actualMinutes": 275,
       "englishMinutes": 45,
-      "utilization": 0.816,
-      "taskCount": 7,
+      "utilization": 0.859,
+      "taskCount": 9,
       "tracks": [
         "co",
         "ds",
@@ -400,15 +402,15 @@
         "os"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "co": 120,
-        "net": 48,
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "os": 21,
         "ds": 28,
-        "os": 20
+        "net": 48,
+        "co": 133
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第1章 计算机系统概述；王道《2027年计算机网络考研复·第1章 计算机网络概述；王道《2027年数据结构考研复习·数据结构",
-      "note": "引擎不可行记录：2026-10-20 块长约束：计组 还有 23 分钟没有排进当天；内部未放入：2026-10-20 待安排：计组 的后续内容（块长约束：当天该分支还剩 23 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 261 / 目标 285（差 24 分钟），仍有 29 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第1章 计算机网络概述",
+      "note": "引擎不可行记录：2026-10-20 块长约束：计组 的一块按真实空档缩短到 23 分钟（原计划 71 分钟）；引擎不可行记录：2026-10-20 块长约束：计组 的一块按真实空档缩短到 20 分钟（原计划 48 分钟）；引擎不可行记录：2026-10-20 块长约束：计组 的一块按真实空档缩短到 18 分钟（原计划 28 分钟）；引擎不可行记录：2026-10-20 块长约束：计组 只剩 10 分钟，不足一个 ≥15 分钟的整块（已排 4 块，当天剩余空档 15 分钟）；内部未放入：2026-10-20 待安排：计组 的收尾（块长约束：这一支只剩 10 分钟，不足一个 ≥15 分钟的整块，已排 4 块，当天剩余空档 15 分钟）；未达 90%：实排 275 / 目标 285（差 10 分钟），仍有 15 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
     },
     {
       "date": "2026-10-21",
@@ -423,10 +425,10 @@
       "deductedMinutes": 215,
       "capacityMinutes": 445,
       "targetMinutes": 400,
-      "actualMinutes": 335,
+      "actualMinutes": 400,
       "englishMinutes": 60,
-      "utilization": 0.753,
-      "taskCount": 6,
+      "utilization": 0.899,
+      "taskCount": 8,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -437,12 +439,12 @@
       "trackMinutes": {
         "english-vocabulary": 30,
         "english-reading": 30,
-        "math": 180,
+        "probability": 40,
         "linear": 55,
-        "probability": 40
+        "math": 245
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-      "note": "引擎不可行记录：2026-10-21 块长约束：高数 还有 65 分钟没有排进当天；内部未放入：2026-10-21 待安排：高数 的后续内容（块长约束：当天该分支还剩 65 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 335 / 目标 400（差 65 分钟），仍有 80 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·数学预备知识",
+      "note": "引擎不可行记录：2026-10-21 块长约束：高数 的一块按真实空档缩短到 66 分钟（原计划 81 分钟）"
     },
     {
       "date": "2026-10-22",
@@ -457,26 +459,28 @@
       "deductedMinutes": 455,
       "capacityMinutes": 205,
       "targetMinutes": 180,
-      "actualMinutes": 165,
+      "actualMinutes": 180,
       "englishMinutes": 45,
-      "utilization": 0.805,
-      "taskCount": 6,
+      "utilization": 0.878,
+      "taskCount": 7,
       "tracks": [
         "co",
         "ds",
         "english-reading",
         "english-vocabulary",
-        "net"
+        "net",
+        "os"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "co": 78,
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "ds": 15,
+        "os": 15,
         "net": 27,
-        "ds": 15
+        "co": 78
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第2章 数据的表示和运算；王道《2027年计算机网络考研复·第1章 计算机网络概述；王道《2027年数据结构考研复习·数据结构",
-      "note": "引擎不可行记录：2026-10-22 块长约束：操作系统 的一块没有排进当天空档；引擎不可行记录：2026-10-22 块长约束：操作系统 还有 15 分钟没有排进当天；内部未放入：2026-10-22 待安排：操作系统·进程与线程（块长约束：当天没有能放下 ≥15 分钟整块的空档）；内部未放入：2026-10-22 待安排：操作系统 的后续内容（块长约束：当天该分支还剩 15 分钟，已达 2 块上限或空档已用完）；当天缺分支：os（每支至少 15 分钟的完整内容块）；未达 90%：实排 165 / 目标 180（差 15 分钟），仍有 20 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年数据结构考研复习·数据结构；王道《2027年操作系统考研复习·操作系统；王道《2027年计算机网络考研复·第1章 计算机网络概述",
+      "note": "引擎不可行记录：2026-10-22 块长约束：计组 的一块按真实空档缩短到 63 分钟（原计划 78 分钟）"
     },
     {
       "date": "2026-10-23",
@@ -491,10 +495,10 @@
       "deductedMinutes": 440,
       "capacityMinutes": 220,
       "targetMinutes": 195,
-      "actualMinutes": 189,
+      "actualMinutes": 195,
       "englishMinutes": 45,
-      "utilization": 0.859,
-      "taskCount": 6,
+      "utilization": 0.886,
+      "taskCount": 7,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -503,14 +507,14 @@
         "probability"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "math": 109,
-        "linear": 20,
-        "probability": 15
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "probability": 17,
+        "linear": 24,
+        "math": 109
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-      "note": "未达 90%：实排 189 / 目标 195（差 6 分钟），剩余空档 11 分钟不足一个完整块 —— 属块长/前置约束"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·函数、极限与连续",
+      "note": "引擎不可行记录：2026-10-23 块长约束：高数 的一块按真实空档缩短到 39 分钟（原计划 54 分钟）"
     },
     {
       "date": "2026-10-24",
@@ -525,10 +529,10 @@
       "deductedMinutes": 0,
       "capacityMinutes": 660,
       "targetMinutes": 590,
-      "actualMinutes": 394,
+      "actualMinutes": 590,
       "englishMinutes": 60,
-      "utilization": 0.597,
-      "taskCount": 8,
+      "utilization": 0.894,
+      "taskCount": 10,
       "tracks": [
         "co",
         "ds",
@@ -540,13 +544,13 @@
       "trackMinutes": {
         "english-vocabulary": 30,
         "english-reading": 30,
-        "co": 120,
-        "net": 106,
-        "ds": 60,
-        "os": 48
+        "os": 63,
+        "ds": 76,
+        "net": 121,
+        "co": 270
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第2章 数据的表示和运算；王道《2027年计算机组成原理考·第3章 存储系统；王道《2027年计算机网络考研复·第2章 物理层",
-      "note": "引擎不可行记录：2026-10-24 块长约束：计组 还有 195 分钟没有排进当天；内部未放入：2026-10-24 待安排：计组 的后续内容（块长约束：当天该分支还剩 195 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 394 / 目标 590（差 196 分钟），仍有 226 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第2章 物理层",
+      "note": "引擎不可行记录：2026-10-24 块长约束：计组 的一块按真实空档缩短到 75 分钟（原计划 90 分钟）"
     },
     {
       "date": "2026-10-25",
@@ -561,10 +565,10 @@
       "deductedMinutes": 0,
       "capacityMinutes": 660,
       "targetMinutes": 590,
-      "actualMinutes": 388,
+      "actualMinutes": 590,
       "englishMinutes": 60,
-      "utilization": 0.588,
-      "taskCount": 6,
+      "utilization": 0.894,
+      "taskCount": 9,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -575,12 +579,12 @@
       "trackMinutes": {
         "english-vocabulary": 30,
         "english-reading": 30,
-        "math": 180,
-        "linear": 86,
-        "probability": 62
+        "probability": 118,
+        "linear": 142,
+        "math": 270
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·高等数学分册》·函数、极限与连续；张宇《基础30讲·线性代数分册》·线性代数",
-      "note": "引擎不可行记录：2026-10-25 块长约束：高数 还有 202 分钟没有排进当天；内部未放入：2026-10-25 待安排：高数 的后续内容（块长约束：当天该分支还剩 202 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 388 / 目标 590（差 202 分钟），仍有 237 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·函数、极限与连续",
+      "note": "正常"
     },
     {
       "date": "2026-10-26",
@@ -595,10 +599,10 @@
       "deductedMinutes": 335,
       "capacityMinutes": 325,
       "targetMinutes": 290,
-      "actualMinutes": 264,
+      "actualMinutes": 290,
       "englishMinutes": 45,
-      "utilization": 0.812,
-      "taskCount": 7,
+      "utilization": 0.892,
+      "taskCount": 9,
       "tracks": [
         "co",
         "ds",
@@ -608,15 +612,15 @@
         "os"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "co": 120,
-        "net": 49,
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "os": 22,
         "ds": 28,
-        "os": 22
+        "net": 49,
+        "co": 146
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第3章 存储系统；王道《2027年计算机网络考研复·第2章 物理层；王道《2027年数据结构考研复习·数据结构",
-      "note": "引擎不可行记录：2026-10-26 块长约束：计组 还有 26 分钟没有排进当天；内部未放入：2026-10-26 待安排：计组 的后续内容（块长约束：当天该分支还剩 26 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 264 / 目标 290（差 26 分钟），仍有 26 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第2章 物理层",
+      "note": "引擎不可行记录：2026-10-26 块长约束：计组 的一块按真实空档缩短到 43 分钟（原计划 73 分钟）；引擎不可行记录：2026-10-26 块长约束：计组 的一块按真实空档缩短到 15 分钟（原计划 30 分钟）"
     },
     {
       "date": "2026-10-27",
@@ -631,10 +635,10 @@
       "deductedMinutes": 0,
       "capacityMinutes": 660,
       "targetMinutes": 590,
-      "actualMinutes": 388,
+      "actualMinutes": 590,
       "englishMinutes": 60,
-      "utilization": 0.588,
-      "taskCount": 6,
+      "utilization": 0.894,
+      "taskCount": 9,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -645,12 +649,12 @@
       "trackMinutes": {
         "english-vocabulary": 30,
         "english-reading": 30,
-        "math": 180,
-        "linear": 86,
-        "probability": 62
+        "probability": 118,
+        "linear": 142,
+        "math": 270
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·函数、极限与连续；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-      "note": "引擎不可行记录：2026-10-27 块长约束：高数 还有 202 分钟没有排进当天；内部未放入：2026-10-27 待安排：高数 的后续内容（块长约束：当天该分支还剩 202 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 388 / 目标 590（差 202 分钟），仍有 237 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·一元函数微分学",
+      "note": "正常"
     },
     {
       "date": "2026-10-28",
@@ -665,10 +669,10 @@
       "deductedMinutes": 0,
       "capacityMinutes": 660,
       "targetMinutes": 590,
-      "actualMinutes": 394,
+      "actualMinutes": 590,
       "englishMinutes": 60,
-      "utilization": 0.597,
-      "taskCount": 8,
+      "utilization": 0.894,
+      "taskCount": 10,
       "tracks": [
         "co",
         "ds",
@@ -680,13 +684,13 @@
       "trackMinutes": {
         "english-vocabulary": 30,
         "english-reading": 30,
-        "co": 120,
-        "net": 106,
-        "ds": 60,
-        "os": 48
+        "os": 63,
+        "ds": 76,
+        "net": 121,
+        "co": 270
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第3章 存储系统；王道《2027年计算机网络考研复·第3章 数据链路层；王道《2027年数据结构考研复习·数据结构",
-      "note": "引擎不可行记录：2026-10-28 块长约束：计组 还有 195 分钟没有排进当天；内部未放入：2026-10-28 待安排：计组 的后续内容（块长约束：当天该分支还剩 195 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 394 / 目标 590（差 196 分钟），仍有 226 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第3章 数据链路层",
+      "note": "引擎不可行记录：2026-10-28 块长约束：计组 的一块按真实空档缩短到 75 分钟（原计划 90 分钟）"
     },
     {
       "date": "2026-10-29",
@@ -701,10 +705,10 @@
       "deductedMinutes": 455,
       "capacityMinutes": 205,
       "targetMinutes": 180,
-      "actualMinutes": 172,
+      "actualMinutes": 166,
       "englishMinutes": 45,
-      "utilization": 0.839,
-      "taskCount": 5,
+      "utilization": 0.81,
+      "taskCount": 7,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -713,14 +717,14 @@
         "probability"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "math": 90,
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "probability": 16,
         "linear": 22,
-        "probability": 15
+        "math": 83
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·函数、极限与连续；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-      "note": "未达 90%：实排 172 / 目标 180（差 8 分钟），仍有 18 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·一元函数微分学",
+      "note": "引擎不可行记录：2026-10-29 块长约束：高数 的一块按真实空档缩短到 19 分钟（原计划 48 分钟）；引擎不可行记录：2026-10-29 块长约束：高数 的一块按真实空档缩短到 15 分钟（原计划 29 分钟）；引擎不可行记录：2026-10-29 块长约束：高数 只剩 14 分钟，不足一个 ≥15 分钟的整块（已排 3 块，当天剩余空档 15 分钟）；内部未放入：2026-10-29 待安排：高数 的收尾（块长约束：这一支只剩 14 分钟，不足一个 ≥15 分钟的整块，已排 3 块，当天剩余空档 15 分钟）；未达 90%：实排 166 / 目标 180（差 14 分钟），仍有 15 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
     },
     {
       "date": "2026-10-30",
@@ -738,7 +742,7 @@
       "actualMinutes": 195,
       "englishMinutes": 45,
       "utilization": 0.886,
-      "taskCount": 7,
+      "taskCount": 6,
       "tracks": [
         "co",
         "ds",
@@ -748,14 +752,14 @@
         "os"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "co": 88,
-        "net": 30,
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "os": 15,
         "ds": 17,
-        "os": 15
+        "net": 30,
+        "co": 88
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第4章 指令系统；王道《2027年计算机网络考研复·第3章 数据链路层；王道《2027年数据结构考研复习·数据结构",
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第3章 数据链路层",
       "note": "正常"
     },
     {
@@ -771,10 +775,10 @@
       "deductedMinutes": 0,
       "capacityMinutes": 660,
       "targetMinutes": 590,
-      "actualMinutes": 388,
+      "actualMinutes": 590,
       "englishMinutes": 60,
-      "utilization": 0.588,
-      "taskCount": 6,
+      "utilization": 0.894,
+      "taskCount": 10,
       "tracks": [
         "english-reading",
         "english-vocabulary",
@@ -785,12 +789,12 @@
       "trackMinutes": {
         "english-vocabulary": 30,
         "english-reading": 30,
-        "math": 180,
-        "linear": 86,
-        "probability": 62
+        "probability": 170,
+        "linear": 90,
+        "math": 270
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·高等数学分册》·函数、极限与连续；张宇《基础30讲·高等数学分册》·一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-      "note": "引擎不可行记录：2026-10-31 块长约束：高数 还有 202 分钟没有排进当天；内部未放入：2026-10-31 待安排：高数 的后续内容（块长约束：当天该分支还剩 202 分钟，已达 2 块上限或空档已用完）；未达 90%：实排 388 / 目标 590（差 202 分钟），仍有 237 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；张宇《基础30讲·概率论与数理统·概率论与数理统计；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·高等数学分册》·一元函数微分学",
+      "note": "引擎不可行记录：2026-10-31 块长约束：高数 的一块按真实空档缩短到 50 分钟（原计划 90 分钟）"
     },
     {
       "date": "2026-11-01",
@@ -805,10 +809,10 @@
       "deductedMinutes": 450,
       "capacityMinutes": 210,
       "targetMinutes": 185,
-      "actualMinutes": 184,
+      "actualMinutes": 175,
       "englishMinutes": 45,
-      "utilization": 0.876,
-      "taskCount": 7,
+      "utilization": 0.833,
+      "taskCount": 6,
       "tracks": [
         "co",
         "ds",
@@ -818,40 +822,42 @@
         "os"
       ],
       "trackMinutes": {
-        "english-vocabulary": 30,
-        "english-reading": 15,
-        "co": 81,
+        "english-vocabulary": 22,
+        "english-reading": 23,
+        "os": 15,
+        "ds": 16,
         "net": 28,
-        "ds": 15,
-        "os": 15
+        "co": 71
       },
-      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年计算机组成原理考·第5章 中央处理器；王道《2027年计算机网络考研复·第3章 数据链路层；王道《2027年数据结构考研复习·数据结构",
-      "note": "未达 90%：实排 184 / 目标 185（差 1 分钟），剩余空档 1 分钟不足一个完整块 —— 属块长/前置约束"
+      "materialSummary": "张剑黄皮书·英语一历年真题解析（·阅读理解·从你所购真题册第一；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构；王道《2027年计算机网络考研复·第3章 数据链路层",
+      "note": "引擎不可行记录：2026-11-01 块长约束：计组 的一块按真实空档缩短到 71 分钟（原计划 81 分钟）；引擎不可行记录：2026-11-01 块长约束：计组 只剩 10 分钟，不足一个 ≥15 分钟的整块（已排 1 块，当天剩余空档 15 分钟）；内部未放入：2026-11-01 待安排：计组 的收尾（块长约束：这一支只剩 10 分钟，不足一个 ≥15 分钟的整块，已排 1 块，当天剩余空档 15 分钟）；未达 90%：实排 175 / 目标 185（差 10 分钟），仍有 15 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
     }
   ],
   "nearRangeUnplaced": [
-    "2026-10-20 待安排：计组 的后续内容（块长约束：当天该分支还剩 23 分钟，已达 2 块上限或空档已用完）",
-    "2026-10-21 待安排：高数 的后续内容（块长约束：当天该分支还剩 65 分钟，已达 2 块上限或空档已用完）",
-    "2026-10-22 待安排：操作系统·进程与线程（块长约束：当天没有能放下 ≥15 分钟整块的空档）",
-    "2026-10-22 待安排：操作系统 的后续内容（块长约束：当天该分支还剩 15 分钟，已达 2 块上限或空档已用完）",
-    "2026-10-24 待安排：计组 的后续内容（块长约束：当天该分支还剩 195 分钟，已达 2 块上限或空档已用完）",
-    "2026-10-25 待安排：高数 的后续内容（块长约束：当天该分支还剩 202 分钟，已达 2 块上限或空档已用完）",
-    "2026-10-26 待安排：计组 的后续内容（块长约束：当天该分支还剩 26 分钟，已达 2 块上限或空档已用完）",
-    "2026-10-27 待安排：高数 的后续内容（块长约束：当天该分支还剩 202 分钟，已达 2 块上限或空档已用完）",
-    "2026-10-28 待安排：计组 的后续内容（块长约束：当天该分支还剩 195 分钟，已达 2 块上限或空档已用完）",
-    "2026-10-31 待安排：高数 的后续内容（块长约束：当天该分支还剩 202 分钟，已达 2 块上限或空档已用完）"
+    "2026-10-20 待安排：计组 的收尾（块长约束：这一支只剩 10 分钟，不足一个 ≥15 分钟的整块，已排 4 块，当天剩余空档 15 分钟）",
+    "2026-10-29 待安排：高数 的收尾（块长约束：这一支只剩 14 分钟，不足一个 ≥15 分钟的整块，已排 3 块，当天剩余空档 15 分钟）",
+    "2026-11-01 待安排：计组 的收尾（块长约束：这一支只剩 10 分钟，不足一个 ≥15 分钟的整块，已排 1 块，当天剩余空档 15 分钟）"
   ],
   "nearRangeInfeasible": [
-    "2026-10-20 块长约束：计组 还有 23 分钟没有排进当天",
-    "2026-10-21 块长约束：高数 还有 65 分钟没有排进当天",
-    "2026-10-22 块长约束：操作系统 的一块没有排进当天空档",
-    "2026-10-22 块长约束：操作系统 还有 15 分钟没有排进当天",
-    "2026-10-24 块长约束：计组 还有 195 分钟没有排进当天",
-    "2026-10-25 块长约束：高数 还有 202 分钟没有排进当天",
-    "2026-10-26 块长约束：计组 还有 26 分钟没有排进当天",
-    "2026-10-27 块长约束：高数 还有 202 分钟没有排进当天",
-    "2026-10-28 块长约束：计组 还有 195 分钟没有排进当天",
-    "2026-10-31 块长约束：高数 还有 202 分钟没有排进当天"
+    "2026-10-19 块长约束：高数 的一块按真实空档缩短到 52 分钟（原计划 88 分钟）",
+    "2026-10-19 块长约束：高数 的一块按真实空档缩短到 21 分钟（原计划 36 分钟）",
+    "2026-10-20 块长约束：计组 的一块按真实空档缩短到 23 分钟（原计划 71 分钟）",
+    "2026-10-20 块长约束：计组 的一块按真实空档缩短到 20 分钟（原计划 48 分钟）",
+    "2026-10-20 块长约束：计组 的一块按真实空档缩短到 18 分钟（原计划 28 分钟）",
+    "2026-10-20 块长约束：计组 只剩 10 分钟，不足一个 ≥15 分钟的整块（已排 4 块，当天剩余空档 15 分钟）",
+    "2026-10-21 块长约束：高数 的一块按真实空档缩短到 66 分钟（原计划 81 分钟）",
+    "2026-10-22 块长约束：计组 的一块按真实空档缩短到 63 分钟（原计划 78 分钟）",
+    "2026-10-23 块长约束：高数 的一块按真实空档缩短到 39 分钟（原计划 54 分钟）",
+    "2026-10-24 块长约束：计组 的一块按真实空档缩短到 75 分钟（原计划 90 分钟）",
+    "2026-10-26 块长约束：计组 的一块按真实空档缩短到 43 分钟（原计划 73 分钟）",
+    "2026-10-26 块长约束：计组 的一块按真实空档缩短到 15 分钟（原计划 30 分钟）",
+    "2026-10-28 块长约束：计组 的一块按真实空档缩短到 75 分钟（原计划 90 分钟）",
+    "2026-10-29 块长约束：高数 的一块按真实空档缩短到 19 分钟（原计划 48 分钟）",
+    "2026-10-29 块长约束：高数 的一块按真实空档缩短到 15 分钟（原计划 29 分钟）",
+    "2026-10-29 块长约束：高数 只剩 14 分钟，不足一个 ≥15 分钟的整块（已排 3 块，当天剩余空档 15 分钟）",
+    "2026-10-31 块长约束：高数 的一块按真实空档缩短到 50 分钟（原计划 90 分钟）",
+    "2026-11-01 块长约束：计组 的一块按真实空档缩短到 71 分钟（原计划 81 分钟）",
+    "2026-11-01 块长约束：计组 只剩 10 分钟，不足一个 ≥15 分钟的整块（已排 1 块，当天剩余空档 15 分钟）"
   ],
   "oldVsNew": [
     {
@@ -871,7 +877,7 @@
       "sameWindowActualMinutes": 170,
       "newCapacityMinutes": 325,
       "newTargetMinutes": 290,
-      "newActualMinutes": 285,
+      "newActualMinutes": 290,
       "newTracks": [
         "english-reading",
         "english-vocabulary",
@@ -879,7 +885,7 @@
         "math",
         "probability"
       ],
-      "deltaVsOldCeiling": 260
+      "deltaVsOldCeiling": 265
     },
     {
       "date": "2026-10-20",
@@ -895,10 +901,10 @@
       "oldStructuralLimit": "同一 subjectId 每天最多 2 块：数学三支最多同时覆盖 2 支，408 四支最多同时覆盖 2 支；编码桶在 C++ 未完成时整线给 C++",
       "sameWindowCapacityMinutes": 185,
       "sameWindowTargetMinutes": 165,
-      "sameWindowActualMinutes": 150,
+      "sameWindowActualMinutes": 165,
       "newCapacityMinutes": 320,
       "newTargetMinutes": 285,
-      "newActualMinutes": 261,
+      "newActualMinutes": 275,
       "newTracks": [
         "co",
         "ds",
@@ -907,7 +913,7 @@
         "net",
         "os"
       ],
-      "deltaVsOldCeiling": 234
+      "deltaVsOldCeiling": 248
     },
     {
       "date": "2026-10-21",
@@ -923,10 +929,10 @@
       "oldStructuralLimit": "同一 subjectId 每天最多 2 块：数学三支最多同时覆盖 2 支，408 四支最多同时覆盖 2 支；编码桶在 C++ 未完成时整线给 C++",
       "sameWindowCapacityMinutes": 265,
       "sameWindowTargetMinutes": 235,
-      "sameWindowActualMinutes": 231,
+      "sameWindowActualMinutes": 233,
       "newCapacityMinutes": 445,
       "newTargetMinutes": 400,
-      "newActualMinutes": 335,
+      "newActualMinutes": 400,
       "newTracks": [
         "english-reading",
         "english-vocabulary",
@@ -934,7 +940,7 @@
         "math",
         "probability"
       ],
-      "deltaVsOldCeiling": 306
+      "deltaVsOldCeiling": 371
     },
     {
       "date": "2026-10-22",
@@ -950,18 +956,19 @@
       "oldStructuralLimit": "同一 subjectId 每天最多 2 块：数学三支最多同时覆盖 2 支，408 四支最多同时覆盖 2 支；编码桶在 C++ 未完成时整线给 C++",
       "sameWindowCapacityMinutes": 115,
       "sameWindowTargetMinutes": 100,
-      "sameWindowActualMinutes": 100,
+      "sameWindowActualMinutes": 90,
       "newCapacityMinutes": 205,
       "newTargetMinutes": 180,
-      "newActualMinutes": 165,
+      "newActualMinutes": 180,
       "newTracks": [
         "co",
         "ds",
         "english-reading",
         "english-vocabulary",
-        "net"
+        "net",
+        "os"
       ],
-      "deltaVsOldCeiling": 134
+      "deltaVsOldCeiling": 149
     },
     {
       "date": "2026-10-23",
@@ -980,7 +987,7 @@
       "sameWindowActualMinutes": 75,
       "newCapacityMinutes": 220,
       "newTargetMinutes": 195,
-      "newActualMinutes": 189,
+      "newActualMinutes": 195,
       "newTracks": [
         "english-reading",
         "english-vocabulary",
@@ -988,7 +995,7 @@
         "math",
         "probability"
       ],
-      "deltaVsOldCeiling": 156
+      "deltaVsOldCeiling": 162
     },
     {
       "date": "2026-10-24",
@@ -1004,10 +1011,10 @@
       "oldStructuralLimit": "同一 subjectId 每天最多 2 块：数学三支最多同时覆盖 2 支，408 四支最多同时覆盖 2 支；编码桶在 C++ 未完成时整线给 C++",
       "sameWindowCapacityMinutes": 480,
       "sameWindowTargetMinutes": 430,
-      "sameWindowActualMinutes": 316,
+      "sameWindowActualMinutes": 430,
       "newCapacityMinutes": 660,
       "newTargetMinutes": 590,
-      "newActualMinutes": 394,
+      "newActualMinutes": 590,
       "newTracks": [
         "co",
         "ds",
@@ -1016,7 +1023,7 @@
         "net",
         "os"
       ],
-      "deltaVsOldCeiling": 359
+      "deltaVsOldCeiling": 555
     },
     {
       "date": "2026-10-25",
@@ -1032,10 +1039,10 @@
       "oldStructuralLimit": "同一 subjectId 每天最多 2 块：数学三支最多同时覆盖 2 支，408 四支最多同时覆盖 2 支；编码桶在 C++ 未完成时整线给 C++",
       "sameWindowCapacityMinutes": 480,
       "sameWindowTargetMinutes": 430,
-      "sameWindowActualMinutes": 343,
+      "sameWindowActualMinutes": 430,
       "newCapacityMinutes": 660,
       "newTargetMinutes": 590,
-      "newActualMinutes": 388,
+      "newActualMinutes": 590,
       "newTracks": [
         "english-reading",
         "english-vocabulary",
@@ -1043,7 +1050,7 @@
         "math",
         "probability"
       ],
-      "deltaVsOldCeiling": 351
+      "deltaVsOldCeiling": 553
     },
     {
       "date": "2026-10-26",
@@ -1059,10 +1066,10 @@
       "oldStructuralLimit": "同一 subjectId 每天最多 2 块：数学三支最多同时覆盖 2 支，408 四支最多同时覆盖 2 支；编码桶在 C++ 未完成时整线给 C++",
       "sameWindowCapacityMinutes": 190,
       "sameWindowTargetMinutes": 170,
-      "sameWindowActualMinutes": 155,
+      "sameWindowActualMinutes": 170,
       "newCapacityMinutes": 325,
       "newTargetMinutes": 290,
-      "newActualMinutes": 264,
+      "newActualMinutes": 290,
       "newTracks": [
         "co",
         "ds",
@@ -1071,7 +1078,7 @@
         "net",
         "os"
       ],
-      "deltaVsOldCeiling": 225
+      "deltaVsOldCeiling": 251
     },
     {
       "date": "2026-10-27",
@@ -1087,10 +1094,10 @@
       "oldStructuralLimit": "同一 subjectId 每天最多 2 块：数学三支最多同时覆盖 2 支，408 四支最多同时覆盖 2 支；编码桶在 C++ 未完成时整线给 C++",
       "sameWindowCapacityMinutes": 480,
       "sameWindowTargetMinutes": 430,
-      "sameWindowActualMinutes": 343,
+      "sameWindowActualMinutes": 430,
       "newCapacityMinutes": 660,
       "newTargetMinutes": 590,
-      "newActualMinutes": 388,
+      "newActualMinutes": 590,
       "newTracks": [
         "english-reading",
         "english-vocabulary",
@@ -1098,7 +1105,7 @@
         "math",
         "probability"
       ],
-      "deltaVsOldCeiling": 347
+      "deltaVsOldCeiling": 549
     },
     {
       "date": "2026-10-28",
@@ -1114,10 +1121,10 @@
       "oldStructuralLimit": "同一 subjectId 每天最多 2 块：数学三支最多同时覆盖 2 支，408 四支最多同时覆盖 2 支；编码桶在 C++ 未完成时整线给 C++",
       "sameWindowCapacityMinutes": 480,
       "sameWindowTargetMinutes": 430,
-      "sameWindowActualMinutes": 316,
+      "sameWindowActualMinutes": 430,
       "newCapacityMinutes": 660,
       "newTargetMinutes": 590,
-      "newActualMinutes": 394,
+      "newActualMinutes": 590,
       "newTracks": [
         "co",
         "ds",
@@ -1126,7 +1133,7 @@
         "net",
         "os"
       ],
-      "deltaVsOldCeiling": 351
+      "deltaVsOldCeiling": 547
     },
     {
       "date": "2026-10-29",
@@ -1145,7 +1152,7 @@
       "sameWindowActualMinutes": 100,
       "newCapacityMinutes": 205,
       "newTargetMinutes": 180,
-      "newActualMinutes": 172,
+      "newActualMinutes": 166,
       "newTracks": [
         "english-reading",
         "english-vocabulary",
@@ -1153,7 +1160,7 @@
         "math",
         "probability"
       ],
-      "deltaVsOldCeiling": 127
+      "deltaVsOldCeiling": 121
     },
     {
       "date": "2026-10-30",
@@ -1197,10 +1204,10 @@
       "oldStructuralLimit": "同一 subjectId 每天最多 2 块：数学三支最多同时覆盖 2 支，408 四支最多同时覆盖 2 支；编码桶在 C++ 未完成时整线给 C++",
       "sameWindowCapacityMinutes": 480,
       "sameWindowTargetMinutes": 430,
-      "sameWindowActualMinutes": 343,
+      "sameWindowActualMinutes": 430,
       "newCapacityMinutes": 660,
       "newTargetMinutes": 590,
-      "newActualMinutes": 388,
+      "newActualMinutes": 590,
       "newTracks": [
         "english-reading",
         "english-vocabulary",
@@ -1208,7 +1215,7 @@
         "math",
         "probability"
       ],
-      "deltaVsOldCeiling": 339
+      "deltaVsOldCeiling": 541
     },
     {
       "date": "2026-11-01",
@@ -1227,7 +1234,7 @@
       "sameWindowActualMinutes": 90,
       "newCapacityMinutes": 210,
       "newTargetMinutes": 185,
-      "newActualMinutes": 184,
+      "newActualMinutes": 175,
       "newTracks": [
         "co",
         "ds",
@@ -1236,7 +1243,7 @@
         "net",
         "os"
       ],
-      "deltaVsOldCeiling": 133
+      "deltaVsOldCeiling": 124
     }
   ],
   "horizon": {
@@ -7185,12 +7192,12 @@
       "taskId": "r7:2026-10-19:math-001:理解",
       "title": "张宇《基础30讲·高等数学分册》配套《零基础通关讲义》 · 实数、区间与绝对值 · 小步1",
       "kind": "理解",
-      "minutes": 90,
+      "minutes": 89,
       "track": "math",
       "book": "张宇《基础30讲·高等数学分册》配套《零基础通关讲义》",
       "chapter": "数学预备知识 → 实数、区间与绝对值",
       "read": "打开「数学预备知识」中「实数、区间与绝对值」小节，只读「数轴」的本小节讲解与例题。",
-      "practice": "本小节基础例题/配套习题，从第1题开始只做12 道；先遮住解答，核对后结束。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。",
+      "practice": "本小节基础例题/配套习题，从第1题开始只做12 道；先遮住解答，核对后结束。 最后用5分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。",
       "wrapUp": "完成对应5题小测；时间到了可以停，不追加整章任务。"
     },
     {
@@ -7198,12 +7205,12 @@
       "taskId": "r7:2026-10-20:cs-097:理解",
       "title": "王道《2027年计算机组成原理考研复习指导》 · 计算机系统与性能 · 小步1",
       "kind": "理解",
-      "minutes": 60,
+      "minutes": 72,
       "track": "co",
       "book": "王道《2027年计算机组成原理考研复习指导》",
       "chapter": "第1章 计算机系统概述 → 计算机系统与性能",
       "read": "2026年12月初试适用版（2027考研） · 1.2 系统层次结构。只完成下面指定的小段，不要求一次读完所列页码。打开「第1章 计算机系统概述」的「计算机系统与性能」相关小节，只读「层次结构」的本小节讲解与例题，不要求读完整章。",
-      "practice": "1.2 系统层次结构 的配套练习：本章课后习题·选择题，找本小节对应题，从第1题起只做8 道；核对书后答案并圈一个错因。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。",
+      "practice": "1.2 系统层次结构 的配套练习：本章课后习题·选择题，找本小节对应题，从第1题起只做10 道；核对书后答案并圈一个错因。 最后用3分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。",
       "wrapUp": "完成对应5题小测；时间到了可以停，不追加整章任务。"
     },
     {
@@ -7211,12 +7218,12 @@
       "taskId": "r7:2026-10-19:english-130:理解",
       "title": "张剑黄皮书·英语一历年真题解析 · 句子主干与基本成分 · 小步1",
       "kind": "理解",
-      "minutes": 15,
+      "minutes": 23,
       "track": "english-reading",
       "book": "张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）",
       "chapter": "阅读理解·从你所购真题册第一套的第1篇开始，之后沿书签继续 → 句子主干与基本成分",
       "read": "沿上次书签只精读4句：先找主干，再对照精读解析；读完一篇才换下一篇。",
-      "practice": "本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用1分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。",
+      "practice": "本篇阅读题从第1题继续，只做1道，回原文画出证据；本篇已做完就重看一道旧错题。 最后用4分钟逐项解释已选答案；每增加一分钟，多检查一个判断依据。",
       "wrapUp": "完成对应5题小测；时间到了可以停，不追加整章任务。"
     }
   ],
