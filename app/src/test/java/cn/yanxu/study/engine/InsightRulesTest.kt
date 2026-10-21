@@ -63,7 +63,7 @@ class InsightRulesTest {
         assertEquals(90, suggestion.suggestedDailyMinutes)
     }
 
-    @Test fun `weekly suggestion reduces when completion is low`() {
+    @Test fun `weekly suggestion narrows content instead of shrinking the daily budget`() {
         val s = StudySnapshot(
             profiles = listOf(UserProfile(dailyMinutes = 90)),
             nodes = listOf(node),
@@ -72,9 +72,11 @@ class InsightRulesTest {
         )
         val suggestion = s.weeklySuggestion(LocalDate.parse("2026-10-19"))
         assertTrue(suggestion.enoughData)
-        assertTrue(suggestion.headline.contains("调小"))
-        assertEquals(80, suggestion.suggestedDailyMinutes)
-        assertTrue(suggestion.preview.contains("已完成记录不动"))
+        // 2026-10-21 起不再有"每天加减几分钟"：每天的量由当天真实可排容量决定。
+        assertTrue(suggestion.headline.contains("收窄"))
+        assertEquals(90, suggestion.suggestedDailyMinutes)
+        assertTrue(suggestion.preview.contains("已完成记录"))
+        assertTrue(suggestion.action.contains("重排"))
     }
 
     @Test fun `resume card prefers a running timer and never creates another task`() {

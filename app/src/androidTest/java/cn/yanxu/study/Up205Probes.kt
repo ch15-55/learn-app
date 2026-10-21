@@ -387,7 +387,7 @@ class Up205QuizBindingProbe {
             put("tasks", arr)
             put("allQuizRecords", s.versions.count { it.id.startsWith("task-quiz:") })
             put("allTasks", s.tasks.size)
-            put("r6Tasks", s.tasks.count { it.id.startsWith("r6:") })
+            put("generatedTasks", s.tasks.count { it.id.startsWith("r${cn.yanxu.study.engine.Planner.RULE_VERSION}:") })
             put("h6Tasks", s.tasks.count { it.id.startsWith("h6:") })
             put("tasksWithQuiz", s.tasks.count { cn.yanxu.study.data.taskQuiz(s, it).questions.size == 5 })
         })

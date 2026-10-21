@@ -7,33 +7,50 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cn.yanxu.study.data.*
+import cn.yanxu.study.engine.FoundationHorizon
+import cn.yanxu.study.engine.IntensiveSchedule
 import cn.yanxu.study.engine.StudyProgram
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
+/**
+ * 容量口径编辑器。
+ *
+ * 旧的"起步 25 分钟、每天加 2 分钟、封顶 180 分钟"整块撤掉：强度改由
+ * [IntensiveSchedule] 按当天真实可排容量的 90% 决定，没有起步也没有封顶。
+ * 这里只保留与新口径真正相关的内容：
+ * - 启用双主线排程（[StudyProgram.enabled]）；
+ * - 排程起始日（[StudyProgram.startDate]：从哪天开始排，也是逐日交替的锚点）；
+ * - 只读事实：英语保底分钟、双主线逐日交替的分支、每天时长的算法、一轮目标日、当前可用时间。
+ *
+ * 旧字段 initialMinutes / dailyStep / ceilingMinutes 只是兼容读取，活动排程不再使用：
+ * 保存时原样带回，不清零也不填成非法值，validate() 不会因此失败，界面也不再显示"每天加 2 分钟"。
+ */
 @Composable fun StudyProgramEditor(vm:StudyViewModel,s:StudySnapshot,close:()->Unit) {
-    val previous=remember{StudyProgram.from(s) ?: StudyProgram(startDate=LocalDate.now().toString())}
+    // 没有排程记录时用一份干净的默认值：兼容字段不写 25/2/180，避免把旧的"起步/加量/封顶"数字又种回去。
+    val previous=remember{StudyProgram.from(s) ?: StudyProgram(startDate=LocalDate.now().toString(),initialMinutes=0,dailyStep=0,ceilingMinutes=0)}
     var enabled by remember{mutableStateOf(previous.enabled)}
-    var initial by remember{mutableStateOf(previous.initialMinutes.toString())}
-    var step by remember{mutableStateOf(previous.dailyStep.toString())}
-    var ceiling by remember{mutableStateOf(previous.ceilingMinutes.toString())}
-    var restart by remember{mutableStateOf(false)}
-    AlertDialog(close,title={Text("小步学习与本学期重点")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
-        Row { Checkbox(enabled,{enabled=it});Text("启用本学期小步模式",Modifier.padding(top=12.dp)) }
-        Text("每块按科目定长：数学90、408 60、英语/C++ 45、政治30；同一科目一天最多两块，第二块至少45分钟；当天预算不足90分钟时集中一块并按天轮换科目。每块至少15分钟，含5题小测。")
-        Field("当前起步总时长（25–360分钟）",initial,{initial=it})
-        Row {listOf(25,120,180,240).forEach{m->TextButton({initial=m.toString();if((ceiling.toIntOrNull() ?: 0)<m)ceiling=m.toString()}){Text("$m")}}}
-        Field("稳定完成后每天加（1–10分钟）",step,{step=it})
-        Field("逐渐达到的每日目标（不超过600分钟）",ceiling,{ceiling=it})
-        val growthDays=runCatching{((ceiling.toInt()-initial.toInt()).coerceAtLeast(0)+step.toInt()-1)/step.toInt()}.getOrNull()
-        growthDays?.let{Text(if((ceiling.toIntOrNull() ?: 0)<=(initial.toIntOrNull() ?: 0))"起步已经等于上限，达标后不会再自动加长。" else "按每次达标后加量，约需${it}个达标日达到目标；可随时直接调整当前时长。")}
-        Row { Checkbox(restart,{restart=it});Text("重新从今天计算达标天数",Modifier.padding(top=12.dp)) }
-        Text(if(restart)"将放弃此前累计的达标天数，从今天重新起步。" else "只改增幅或上限时，保留原来的起步日和已经累计的达标天数。",style=MaterialTheme.typography.bodySmall)
-        Text("前一天完成至少80%的安排、已做小测平均不低于60分时才加一点；漏学不追赶。课表、课前后15分钟和休息优先，空闲不足就少排。",style=MaterialTheme.typography.bodySmall)
-        Text("未来安排按能稳定完成预览；真正到当天会重新核对。当前书的版本尚未核实时按章节定位，不填未经确认的纸书页码。",style=MaterialTheme.typography.bodySmall)
-    }},confirmButton={TextButton({vm.act("已按本学期重点重新安排未开始任务"){
-        vm.repo.saveProgram(previous.copy(enabled=enabled,startDate=if(restart)LocalDate.now().toString() else previous.startDate,initialMinutes=initial.toInt(),dailyStep=step.toInt(),ceilingMinutes=ceiling.toInt()))
-        withContext(Dispatchers.Main){close()}
-    }}){Text("保存并重排")}},dismissButton={TextButton(close){Text("取消")}})
+    var startDate by remember{mutableStateOf(previous.startDate)}
+    val perDay=(1..7).map{ AvailabilityTemplate.mergedMinutes(s.availability,it) }
+    val restDays=s.availability.filter{it.rest}.map{it.dayOfWeek}.distinct().size
+    val weekMinutes=perDay.sum()
+    AlertDialog(close,title={Text("每日容量口径与排程起始日")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
+        Row { Checkbox(enabled,{enabled=it});Text("启用双主线排程",Modifier.padding(top=12.dp)) }
+        Text("每天英语实际学习至少 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟：词汇和阅读都要有实质安排，不只是提醒或打卡。")
+        Text("另一条主线逐日交替：数学日 = 高数、线代、概率三支都学；408 日 = 数据结构、操作系统、计组、计网四支都学。当天该分支都会排上。")
+        Text("每天时长 = 当天真实可排容量 × ${(IntensiveSchedule.TARGET_UTILIZATION*100).toInt()}%，向下取整到 5 分钟。容量已经扣掉课程、换课缓冲、你的挡期和休息日，所以课多的一天自然少排，空课白天才是真正能用的时间。没有起步，也没有封顶。")
+        Text("一轮目标 ${FoundationHorizon.ROUND_ONE_END}。当天放不下的内容只进内部记录，界面上不展示欠账或缺口清单，也不算完成。")
+        Text("当前可用时间：每周共 $weekMinutes 分钟（平均每天 ${weekMinutes/7} 分钟）${if(restDays>0)"；其中 $restDays 天是你自己标出的休息日，不安排学习" else ""}。可用时间在「计划 → 课表与时间」里改。",style=MaterialTheme.typography.bodySmall)
+        Field("排程起始日 YYYY-MM-DD",startDate,{startDate=it})
+        Text("起始日之前不排学习；它也是数学日 / 408 日逐日交替的锚点。",style=MaterialTheme.typography.bodySmall)
+        TextButton({startDate=LocalDate.now().toString()}){Text("改成今天")}
+    }},confirmButton={TextButton({
+        val parsed=runCatching{LocalDate.parse(startDate)}.getOrNull()
+        if(parsed==null){vm.message.value="请填写正确的排程起始日 YYYY-MM-DD";return@TextButton}
+        vm.act("已按新的容量口径重新安排未开始任务"){
+            vm.repo.saveProgram(previous.copy(enabled=enabled,startDate=parsed.toString()))
+            withContext(Dispatchers.Main){close()}
+        }
+    }){Text("保存并重排")}},dismissButton={TextButton(close){Text("取消")}})
 }

@@ -81,7 +81,7 @@ class LiveScheduleDeviceTest {
     }
 
     @Test fun legacyDailyRefreshAlsoPreservesTheExistingTaskInsteadOfGeneratingAReplacement() = runBlocking(Dispatchers.IO) {
-        val t = seed("r6:$day:cpp-067:基础")
+        val t = seed("r7:$day:cpp-067:基础")
         repo.putRecord("task-identity:${t.id}", TaskIdentity("generated"))
         repo.plan(now.toLocalDate(), days = 1, now = now.plusMinutes(1))
         val after = repo.snapshot()

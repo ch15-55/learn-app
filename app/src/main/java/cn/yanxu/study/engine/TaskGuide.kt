@@ -20,7 +20,7 @@ data class TaskGuide(val output:String,val practice:String,val reason:String,val
                 while(sizes.sum()>task.minutes){val i=(0..3).filter{sizes[it]>1}.maxByOrNull{sizes[it]} ?: break;sizes[i]--}
                 while(sizes.sum()<task.minutes)sizes[2]++
                 val labels=listOf("打开${f["书籍"]} → ${f["章节"]}",f["今天只读"].orEmpty(),f["今天只做"].orEmpty(),"核对答案，只记一个卡点，不扩成整章任务。","做本任务的5道小测，记录结果；这一步也计入本块时间。")
-                return TaskGuide("${f["今天只读"]}\n${f["今天只做"]}",f["今天只做"].orEmpty(),"按本学期高数、计组、计网、C++和英语词汇阅读推进；先做很小的一块，结束就算完成。",labels.mapIndexed{i,t->GuideStep(t,sizes[i])})
+                return TaskGuide("${f["今天只读"]}\n${f["今天只做"]}",f["今天只做"].orEmpty(),"按本学期高数、线代、概率、408 四科（数据结构、操作系统、计组、计网）和英语词汇阅读推进；按当天真实空档排成一个完整内容块，做完这一块就算完成。",labels.mapIndexed{i,t->GuideStep(t,sizes[i])})
             }
             val recall=task.kind in listOf("复习","回顾")
             val learning=task.kind in listOf("理解","补基础","巩固","基础")

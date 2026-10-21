@@ -123,36 +123,38 @@ fun StudySnapshot.weeklySuggestion(today: LocalDate = LocalDate.now()): WeeklySu
     val headline: String
     val action: String
     val suggested: Int
+    // 每天的安排由当天真实可排空档决定（课表、挡期、正常作息先扣掉），没有"每天加/减几分钟"这回事。
+    // 这里只给内容结构上的建议：哪些分支该收窄、哪些该补，不改每日预算数字。
     when {
         !enough -> { headline = "先积累几天记录，再看是否调整"; action = ""; suggested = profile.dailyMinutes }
         completionRate < 0.6 -> {
-            headline = "先把每天的量调小一点，换稳定完成"
-            action = "每天少 10 分钟，连续一周后再看"
-            suggested = (profile.dailyMinutes - 10).coerceAtLeast(25)
+            headline = "完成率偏低，先收窄当天内容"
+            action = "按当天真实空档重排：内容多就压缩当天块长，完成后再补"
+            suggested = profile.dailyMinutes
         }
         accuracy.isNotEmpty() && accuracy.average() < 65 -> {
             headline = "先补错题和基础，不急着加新内容"
-            action = "本周每天留 15 分钟给错题复习，不增加总时长"
+            action = "本周优先排错题复习与基础章节，新内容往后放"
             suggested = profile.dailyMinutes
         }
         effMin > planned * 1.25 && planned > 0 -> {
             headline = "实际耗时高于估计，先校准预计时长"
-            action = "保留当前每日预算，把同类任务估计上调 10 分钟"
+            action = "保留当天的容量安排，把同类任务估计上调 10 分钟"
             suggested = profile.dailyMinutes
         }
         hardDays >= 2 -> {
             headline = "这周偏吃力，先稳住节奏"
-            action = "每天少 5 分钟，休息不压缩"
-            suggested = (profile.dailyMinutes - 5).coerceAtLeast(25)
+            action = "按当天真实空档重排，休息不压缩"
+            suggested = profile.dailyMinutes
         }
         else -> {
             headline = "先保持当前节奏，不额外加码"
-            action = "维持每天 ${profile.dailyMinutes} 分钟"
+            action = "维持按当天真实空档的安排"
             suggested = profile.dailyMinutes
         }
     }
-    val preview = if (!enough) "应用后不会改变每日预算。" else
-        "应用后每日预算 ${profile.dailyMinutes} → ${suggested} 分钟；只调整后续新安排，已完成记录不动；不把减掉的量堆到次日。"
+    val preview = if (!enough) "记录不足时不提出调整。" else
+        "重排只按当天真实可排空档重新安排未开始的任务；已完成记录、真实计时、成绩与小测作答都不动；放不下的内容只在内部保留，不在前台显示缺口。"
     return WeeklySuggestion(enough, headline, basis, preview, action, suggested)
 }
 

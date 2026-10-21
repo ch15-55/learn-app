@@ -117,7 +117,7 @@ import androidx.activity.result.contract.ActivityResultContracts
             if(resume!=null)item{TextButton({open(resume.id)}){Text("继续刚才 · ${resume.title}")}}
         }
         item{MotivationPanel(vm,initial=if((context as? android.app.Activity)?.intent?.getBooleanExtra("show-roast",false)==true)Voice.ROAST else Voice.ENCOURAGEMENT,canSwitch=true,masked=privacy)}
-        item{TextButton({programEdit=true}){Text("调整每日时长与增长节奏 · 目标${target}分钟")}}
+        item{TextButton({programEdit=true}){Text("每日容量口径 · 今日目标${target}分钟")}}
         val lastBackup=s.record<Long>("last-external-backup") ?: 0L
         if(s.hasAnyLearning() && System.currentTimeMillis()-lastBackup>7L*86400000)item{SurfaceCard{
             Text(if(lastBackup==0L)"学习记录值得留一份备份" else "距上次备份已超过7天",style=MaterialTheme.typography.titleMedium)
@@ -144,7 +144,8 @@ import androidx.activity.result.contract.ActivityResultContracts
                         Metric("完成 · 任务","$completed / ${active.size}",Modifier.weight(1f))
                     }
                     Text("目标 $target 分钟 · 已完成 $completed / ${active.size} 项",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
-                    StudyProgram.from(s)?.takeIf{it.enabled}?.let{Text("${it.initialMinutes}分钟起步 · 稳定后每天只加${it.dailyStep}分钟 · 目标${it.ceilingMinutes}分钟",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)}
+                    // 旧的"起步 + 每天加 N 分钟 + 封顶"说明已经失效：强度由当天真实可排空档决定。
+                    Text("每天英语至少 30 分钟，另一条主线在数学日与 408 日之间逐日交替；当天时长按真实空档安排。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
                 }
             }
             }
@@ -156,14 +157,8 @@ import androidx.activity.result.contract.ActivityResultContracts
                 Text("手机管控 · 专注一小时")
             }
         }
-        val blockProgram=StudyProgram.from(s)?.takeIf{it.enabled}
-        if(blockProgram!=null && blockProgram.initialMinutes<90)item{DetailDisclosure("整块学习说明，不改变当前节奏"){
-            Text("现在是 ${blockProgram.initialMinutes} 分钟起步。数学块要 90 分钟、408 要 60 分钟才连得起来；当前预算排不出整块，只会按天轮换一科。")
-            TextButton({vm.act("已切换到整块学习：数学90 / 408 60 / 英语30"){
-                vm.repo.saveProgram(blockProgram.copy(initialMinutes=180,ceilingMinutes=maxOf(blockProgram.ceilingMinutes,600)))
-            }}){Text("切换到 180 分钟")}
-            Text("这是可选项。轻量模式会保留，随时可以改回。",style=MaterialTheme.typography.bodySmall)
-        }}
+        // 旧的"整块学习说明 + 切换到 180 分钟"入口已经撤掉：现在没有起步时长，也没有 180 分钟封顶，
+        // 强度由当天真实可排容量决定，不需要用户手动切换模式。
         s.record<RolloverRecord>("task-notice:$dateText")?.let{notice->item{SurfaceCard{
             Text("还有${notice.moved.size}项任务没完成",style=MaterialTheme.typography.titleMedium)
             Text("自动顺延已关闭，原任务留在原日期，可继续学习或手动调整。")

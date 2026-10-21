@@ -734,8 +734,12 @@ private suspend fun Repository.queryPrefs(): AiActionOutcome {
     val s = snapshot()
     val p = s.profile
     val b = s.breakSettings()
+    val today = java.time.LocalDate.now()
+    val capacity = cn.yanxu.study.engine.IntensiveSchedule.grossCapacityMinutes(s, today)
+    val target = cn.yanxu.study.engine.IntensiveSchedule.targetMinutes(s, today)
     return AiActionOutcome(true, "当前偏好",
-        "每日目标 ${p.dailyMinutes} 分钟 · 学期开始 ${p.semesterStart} · 政治起步 ${p.politicsStart}\n" +
+        "每天的安排按当天真实可排空档自动计算（课表、换课缓冲、挡期、正常作息先扣掉）；今天可排 $capacity 分钟，目标约 $target 分钟。\n" +
+            "学期开始 ${p.semesterStart} · 政治起步 ${p.politicsStart}\n" +
             "休息提醒 ${if (b.enabled) "开" else "关"}（每 ${b.intervalMinutes} 分钟）· 复习间隔 ${p.reviewIntervals}")
 }
 

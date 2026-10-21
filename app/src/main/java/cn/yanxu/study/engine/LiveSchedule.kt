@@ -48,8 +48,14 @@ object LiveSchedule {
                 (notBefore + remaining).coerceAtMost(1440)))
         }
         val program = StudyProgram.from(s)?.takeIf { it.enabled }
-        fun budget(day: LocalDate): Int = if (program == null) Planner.suggestedMinutes(s, day) else
-            holidayAdjustedMinutes(program.minutes(s, day, today), s.inHoliday(day), s.academicCalendar()?.holidayMinutes ?: 0)
+        // 预算按当天真实可排容量算：今天的分母只算"此刻之后"的部分，已经过去的分钟不计入 90% 的分母。
+        // 旧的"起步 25 分钟、每天加 2 分钟、封顶 180 分钟"不再参与。
+        fun budget(day: LocalDate): Int {
+            val from = if (day == today) notBefore else 0
+            val base = if (program == null) Planner.suggestedMinutes(s, day, from)
+            else IntensiveSchedule.targetMinutes(s, day, from)
+            return holidayAdjustedMinutes(base, s.inHoliday(day), s.academicCalendar()?.holidayMinutes ?: 0)
+        }
 
         val placed = mutableListOf<Pair<LearningTask, TaskAssignment>>()
         var cursorDay = today
@@ -59,7 +65,12 @@ object LiveSchedule {
             var found = false
             while (day <= end) {
                 val date = day.toString()
-                val used = memory.tasks.filter { it.date == date && it.status != "已延期" }.sumOf { it.minutes }
+                // 今天已经过去的任务不占用"此刻之后"的额度，避免把早上的时间和现在的额度算两遍。
+                val endedBefore = if (day == today)
+                    memory.assignments.filter { it.date == date && it.endMinute <= notBefore }.map { it.taskId }.toSet()
+                else emptySet()
+                val used = memory.tasks.filter { it.date == date && it.status != "已延期" && it.id !in endedBefore }
+                    .sumOf { it.minutes }
                 val collision = memory.tasks.any { it.date == date && it.nodeId == t.nodeId && it.kind == t.kind }
                 val floor = if (day == cursorDay) cursorMinute else 0
                 val daySlots = memory.assignments.filter { it.date == date }

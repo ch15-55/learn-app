@@ -162,15 +162,16 @@ class LiveScheduleTest {
         assertEquals(binding, after.versions.first { it.id == binding.id })
     }
 
-    @Test fun carryingUnfinishedWorkCannotEarnTheNextDaysWorkloadIncrease() {
+    @Test fun carryingUnfinishedWorkDoesNotChangeTheNextDaysCapacityBasedTarget() {
         val tomorrow = now.toLocalDate().plusDays(1)
         val done = task("done", status = "已完成")
         val moved = task("moved", date = tomorrow.toString())
         val s = snapshot(listOf(done, moved), emptyList()).copy(versions = listOf(
             StudyPlanVersion("confirmed-day:$today", 0, 6, Gson().toJson(ConfirmedDay(today, listOf("done", "moved"))))))
         val program = StudyProgram(startDate = today)
-        assertEquals(27, program.minutes(s, tomorrow, tomorrow))
+        // 新规则没有"达标就加量"：第二天的目标只由当天的真实可排容量决定（09:00–12:00 与 19:00–21:00 共 300 分钟）。
+        assertEquals(270, program.minutes(s, tomorrow, tomorrow))
         val honest = s.copy(versions = s.versions + StudyPlanVersion("live-schedule-moved:$today", 0, 6, "[\"moved\"]"))
-        assertEquals(25, program.minutes(honest, tomorrow, tomorrow))
+        assertEquals(program.minutes(s, tomorrow, tomorrow), program.minutes(honest, tomorrow, tomorrow))
     }
 }

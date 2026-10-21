@@ -15,15 +15,26 @@ data class GeneratedPlan(
      * 放不下的内容：只在内部保留，写进内部记录，不进界面（PLAN06）。
      * 与 notes 分开，避免“放不下的清单”被当成普通说明展示到今日页。
      */
-    val unplaced: List<String> = emptyList()
+    val unplaced: List<String> = emptyList(),
+    /**
+     * 本轮确定的学习日类型（日期 → "math" / "cs"）。由 Repository 持久化到
+     * [IntensiveSchedule.DAY_KIND_RECORD]，保证重开 App、19 点重排、重新生成时
+     * 同一天不会突然变成另一类学习日。
+     */
+    val dayKinds: Map<String, String> = emptyMap(),
+    /**
+     * 不可行原因（内部审计用）。容量真的放不下完整分支组合时写这里：
+     * 精确说明是容量不足、前置未达还是块长约束，前台不展示缺口清单。
+     */
+    val infeasible: List<String> = emptyList()
 )
 data class ReviewResult(val mastery: MasteryRecord, val review: ReviewSchedule)
 
 object Planner {
-    const val RULE_VERSION = 6
+    /** 2026-10-21：日结构改为高强度双主线（英语每天 ≥30 分钟 + 数学日/408 日交替），旧的渐进排程退出。 */
+    const val RULE_VERSION = 7
     const val BREAK_MINUTES = 5
     const val COURSE_BUFFER = 15
-    private val growth = listOf(120, 150, 180, 210, 240, 300)
     val masteryLabels = listOf("未学习", "初步理解", "基础掌握", "可以独立解题", "熟练应用", "需要重新巩固")
     /** 自报的应用题型：用户在完成表单里自己选的类型，不等于系统核验。 */
     val applicationModes = setOf("计算题", "算法题", "综合题")
@@ -79,7 +90,13 @@ object Planner {
             (course.parity == 0 || week % 2 == course.parity % 2)
     }
 
-    fun freeSlots(s: StudySnapshot, date: LocalDate): List<MinuteSlot> {
+    /**
+     * 当天的空档。
+     *
+     * `ignoreAssignments=true` 时不扣掉已经排进去的任务，用于算"当天总可排容量"；
+     * 默认仍然扣掉已排任务（放置新块时用）。
+     */
+    fun freeSlots(s: StudySnapshot, date: LocalDate, ignoreAssignments: Boolean = false): List<MinuteSlot> {
         val avail = s.availability.filter { it.dayOfWeek == date.dayOfWeek.value }
         if (avail.any { it.rest }) return emptyList()
         var free = avail.sortedBy { it.startMinute }.fold(emptyList<MinuteSlot>()) { acc, a ->
@@ -91,24 +108,22 @@ object Planner {
         s.courses.filter { s.courseActiveOn(it, date) }.forEach {
             free = subtract(free, MinuteSlot((it.startMinute-COURSE_BUFFER).coerceAtLeast(0), (it.endMinute+COURSE_BUFFER).coerceAtMost(1440)))
         }
-        s.assignments.filter { it.date == date.toString() && s.tasks.any { t -> t.id == it.taskId && t.status != "已延期" } }.forEach {
-            free = subtract(free, MinuteSlot(it.startMinute-BREAK_MINUTES, it.endMinute+BREAK_MINUTES))
+        if (!ignoreAssignments) {
+            s.assignments.filter { it.date == date.toString() && s.tasks.any { t -> t.id == it.taskId && t.status != "已延期" } }.forEach {
+                free = subtract(free, MinuteSlot(it.startMinute-BREAK_MINUTES, it.endMinute+BREAK_MINUTES))
+            }
         }
         return free
     }
 
-    fun suggestedMinutes(s: StudySnapshot, date: LocalDate): Int {
-        val calendar = s.academicCalendar()
-        val base = StudyProgram.from(s)?.takeIf{it.enabled}?.let{it.minutes(s,date)} ?: run {
-            val fortnight = (ChronoUnit.DAYS.between(LocalDate.parse(s.profile.startDate), date).coerceAtLeast(0) / 14).toInt().coerceAtMost(5)
-            val recent = s.tasks.filter { it.date >= date.minusDays(7).toString() && it.date < date.toString() && it.status != "已延期" }
-            val attempts = s.attempts.filter { it.date >= date.minusDays(7).toString() && it.date < date.toString() }
-            val stable = recent.size >= 10 && recent.count { it.status in listOf("已完成", "等待复习") }.toDouble() / recent.size >= .8 && attempts.isNotEmpty() && attempts.map { it.accuracy }.average() >= 80
-            if (s.profile.willingToIncrease && stable) max(s.profile.dailyMinutes, growth[fortnight]) else s.profile.dailyMinutes
-        }
-        val holiday = s.inHoliday(date)
-        return holidayAdjustedMinutes(base, holiday, calendar?.holidayMinutes ?: 0)
-    }
+    /**
+     * 当天目标专注分钟。
+     *
+     * 旧的"起步 25 分钟、每天加 2 分钟、封顶 180 分钟"以及 profile 的日预算阶梯都已经退出：
+     * 现在按真实可排容量的 90% 给目标，容量由课表、挡期和正常作息决定。
+     */
+    fun suggestedMinutes(s: StudySnapshot, date: LocalDate, notBeforeMinute: Int = 0): Int =
+        IntensiveSchedule.targetMinutes(s, date, notBeforeMinute)
 
     fun prerequisitesMet(node: SyllabusNode, records: List<MasteryRecord>): Boolean =
         node.prerequisites.split(',').filter { it.isNotBlank() }.all { id -> records.any { it.nodeId == id && it.state in 2..4 } }

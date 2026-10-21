@@ -22,7 +22,7 @@ import java.time.LocalDate
     var major by rememberSaveable{mutableStateOf(s.goal.major)}
     var exam by rememberSaveable{mutableStateOf(s.goal.examDate)}
     var start by rememberSaveable{mutableStateOf(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)).toString())}
-    var minutes by rememberSaveable{mutableStateOf("25")}
+    var minutes by rememberSaveable{mutableStateOf("120")}
     var base by rememberSaveable{mutableIntStateOf(0)}
     var courseDialog by remember{mutableStateOf(false)}
     val diagnostics=remember{vm.repo.curriculum.getAsJsonArray("diagnostics").map{it.asJsonObject}}
@@ -47,9 +47,9 @@ import java.time.LocalDate
                 SurfaceCard { Text("11408 · 长期目标 410 分"); Text("数学一 135 · 408 130 · 英语一 75 · 政治 70。可在「我的」中修改；目标不代表录取保证。",style=MaterialTheme.typography.bodySmall) }
             }
             1 -> { Choice("选择当前基础",listOf("从基础重建开始","课程学过，但需要系统巩固","能做基础题，想逐项摸底"),base,{base=it}); Text("这个选择只用于引导，实际掌握度由你的摸底与后续独立练习建立。"); Text("摸底可跳过，之后在知识树逐项确认。") }
-            2 -> { Field("起步每天总分钟（25–360）",minutes,{minutes=it}); Text("默认从 25 分钟起步，上限先留在 180。稳定完成后再每天加约 2 分钟。已经有整块时间可以改成 120 或 180；起步写到和上限一样时，达标后不会再自动加长。"); Text("你提供的课表优先；数学优先白天、计组计网/C++优先下午、英语优先晚上，无合适时段才换时段。忙课日不追赶。")
+            2 -> { Field("每天学习总时长参考（25–360 分钟）",minutes,{minutes=it}); Text("这个数字只是你的整体目标参考。每天实际排多少由当天真实可排容量决定：课程、挡期与正常作息先扣掉，剩余容量的约 90% 排进去。从第一天就是高强度，不再从 25 分钟起步往上加，也没有 180 分钟封顶。"); Text("你提供的课表优先；数学优先白天、408（计组计网、数据结构、操作系统）优先下午、英语优先晚上，无合适时段才换时段。忙课日不追赶。")
                 val chosen=minutes.toIntOrNull()
-                if(chosen!=null && chosen>=maxOf(180,chosen))Text("起步已经达到当前上限，达标后不会再自动加长。要继续增加，需要以后把上限调高。",color=MaterialTheme.colorScheme.primary) }
+                if(chosen!=null)Text("参考值 $chosen 分钟/天；当天实际安排以真实容量为准。",style=MaterialTheme.typography.bodySmall) }
             3 -> {
                 Text(if(s.courses.any{it.id.startsWith("personal:")})"已载入的课表会直接用于安排，不会被另一份预设课表覆盖。保存前仍可以改。" else "还没有载入课表。可以先补充固定课，计划会避开这些时间。")
                 if(s.courses.isNotEmpty())Text("已载入 ${s.courses.distinctBy{listOf(it.name,it.dayOfWeek,it.startMinute,it.endMinute)}.size} 组课程，按实际周次避让。")
@@ -74,7 +74,8 @@ import java.time.LocalDate
             if(!valid){vm.message.value="请检查日期、学校和学习时间";return@TextButton}
             vm.act("已跳过摸底，第一周计划已生成"){
                 vm.repo.saveProfile(s.profile.copy(startDate=start,dailyMinutes=minutes.toInt(),onboarded=true),s.goal.copy(school=school,major=major,examDate=exam),emptyMap())
-                vm.repo.saveProgram(cn.yanxu.study.engine.StudyProgram(startDate=start,initialMinutes=minutes.toInt(),ceilingMinutes=maxOf(180,minutes.toInt())),replan=false)
+                val prior=cn.yanxu.study.engine.StudyProgram.from(s)
+                vm.repo.saveProgram((prior?:cn.yanxu.study.engine.StudyProgram(startDate=start)).copy(enabled=true,startDate=start,initialMinutes=minutes.toInt(),ceilingMinutes=minutes.toInt()),replan=false)
                 vm.repo.planFoundation(maxOf(LocalDate.now(),LocalDate.parse(start)))
             }
         }){Text("稍后摸底")}
@@ -87,7 +88,8 @@ import java.time.LocalDate
                     if(valid)step++ else vm.message.value="请检查日期、学校和学习时间"
                 } else vm.act("第一周计划已生成") {
                     vm.repo.saveProfile(s.profile.copy(startDate=start,dailyMinutes=minutes.toInt(),onboarded=true),s.goal.copy(school=school,major=major,examDate=exam),scores.toMap())
-                    vm.repo.saveProgram(cn.yanxu.study.engine.StudyProgram(startDate=start,initialMinutes=minutes.toInt(),ceilingMinutes=maxOf(180,minutes.toInt())),replan=false)
+                    val prior=cn.yanxu.study.engine.StudyProgram.from(s)
+                vm.repo.saveProgram((prior?:cn.yanxu.study.engine.StudyProgram(startDate=start)).copy(enabled=true,startDate=start,initialMinutes=minutes.toInt(),ceilingMinutes=minutes.toInt()),replan=false)
                     vm.repo.planFoundation(maxOf(LocalDate.now(),LocalDate.parse(start)))
                 }
             },Modifier.weight(1f),enabled=!busy){Text(if(step==4)"建立我的学习计划" else "继续")}

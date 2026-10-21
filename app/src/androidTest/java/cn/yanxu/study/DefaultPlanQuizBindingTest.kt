@@ -80,8 +80,8 @@ class DefaultPlanQuizBindingTest {
         // 模拟 2.0.5 存量：任务行存在、没有任何 task-quiz 记录。
         val s0 = repo.snapshot()
         val math = s0.nodes.first { it.id == "math-008" }
-        val reading = LearningTask("r6:$today:math-008:理解", math.id, today.toString(), "${math.title} · 理解", 30, "理解")
-        val practice = LearningTask("r6:$today:math-008:练习", math.id, today.toString(), "${math.title} · 练习", 30, "练习")
+        val reading = LearningTask("r7:$today:math-008:理解", math.id, today.toString(), "${math.title} · 理解", 30, "理解")
+        val practice = LearningTask("r7:$today:math-008:练习", math.id, today.toString(), "${math.title} · 练习", 30, "练习")
         repo.dao.putTasks(listOf(reading, practice))
         assertEquals(0, repo.snapshot().versions.count { it.id.startsWith("task-quiz:") })
 
@@ -97,7 +97,7 @@ class DefaultPlanQuizBindingTest {
     @Test fun advancedBookmarkRejectsTheStepZeroPaper() = runBlocking {
         val s0 = repo.snapshot()
         val math = s0.nodes.first { it.id == "math-008" }
-        val task = LearningTask("r6:$today:math-008:理解", math.id, today.toString(), "${math.title} · 理解", 30, "理解")
+        val task = LearningTask("r7:$today:math-008:理解", math.id, today.toString(), "${math.title} · 理解", 30, "理解")
         repo.dao.putTasks(listOf(task))
         repo.bindScheduledQuizzes(listOf(task))
         assertTrue(taskQuiz(repo.snapshot(), task).questions.isNotEmpty())
@@ -112,7 +112,7 @@ class DefaultPlanQuizBindingTest {
     @Test fun existingSubmissionSurvivesScopeChange() = runBlocking {
         val s0 = repo.snapshot()
         val math = s0.nodes.first { it.id == "math-008" }
-        val task = LearningTask("r6:$today:math-008:理解", math.id, today.toString(), "${math.title} · 理解", 30, "理解")
+        val task = LearningTask("r7:$today:math-008:理解", math.id, today.toString(), "${math.title} · 理解", 30, "理解")
         repo.dao.putTasks(listOf(task))
         repo.bindScheduledQuizzes(listOf(task))
         val binding = repo.snapshot().record<TaskQuizBinding>("task-quiz:${task.id}")!!

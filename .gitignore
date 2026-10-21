@@ -36,3 +36,6 @@ dist/**/*.zip
 drafts/task-quizzes/_backup*/
 __pycache__/
 *.pyc
+
+# 并行开发分支的隔离构建输出目录（每个分支一个槽位），不进入版本控制
+build-out/

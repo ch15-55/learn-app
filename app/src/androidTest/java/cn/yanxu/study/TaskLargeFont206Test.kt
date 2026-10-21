@@ -52,7 +52,7 @@ class TaskLargeFont206Test {
         repo.saveProfile(s.profile.copy(onboarded = true, startDate = LocalDate.now().toString()), s.goal)
         repo.dao.clearAvailability()
         repo.dao.putAvailability((1..7).map { StudyAvailability("lf-$it", it, 0, 1440) })
-        task = LearningTask("r6:${LocalDate.now()}:math-008:理解", "math-008", LocalDate.now().toString(),
+        task = LearningTask("r7:${LocalDate.now()}:math-008:理解", "math-008", LocalDate.now().toString(),
             "数列极限 · 理解", 30, "理解")
         repo.dao.putTasks(listOf(task))
         repo.bindScheduledQuizzes(listOf(task))

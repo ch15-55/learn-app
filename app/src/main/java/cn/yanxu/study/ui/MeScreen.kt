@@ -106,7 +106,8 @@ import java.time.LocalDate
             Text(s.goal.school,style=MaterialTheme.typography.titleLarge);Text(s.goal.major)
             Text("${s.goal.subjects} · 目标 ${s.goal.math+s.goal.cs+s.goal.english+s.goal.politics} 分")
             Text("${s.goal.examDate}${if(s.goal.provisional)"（预计日期，待官方公布）" else ""}")
-            Text(if(program?.enabled==true)"小步模式 · 今日目标 ${program.minutes(s,LocalDate.now())} 分钟" else "每天 ${s.profile.dailyMinutes} 分钟 · ${s.profile.startDate} 开始")
+            val todayTarget=program?.takeIf{it.enabled}?.minutes(s,LocalDate.now()) ?: -1
+            Text(if(todayTarget>0)"双主线 · 今日目标 $todayTarget 分钟（当天可排容量的 90%）" else if(todayTarget==0)"双主线 · 今日没有可排容量，不安排学习" else "每天 ${s.profile.dailyMinutes} 分钟 · ${s.profile.startDate} 开始")
             TextButton({edit=true}){Text("编辑目标与规划规则")}
         } }
         item { SurfaceCard {
@@ -122,10 +123,10 @@ import java.time.LocalDate
             Text("对话、错题分析、OCR、分题、目录和课表共用这一套密钥；实际模型 ${cn.yanxu.study.engine.AiWire.DEFAULT_MODEL}。",style=MaterialTheme.typography.labelSmall)
         } }
         item { SurfaceCard {
-            Text("按你手头的书，小步推进",style=MaterialTheme.typography.titleMedium)
-            Text("张宇高数 · 王道计组和计网 · C++ · 黄皮书词汇与阅读")
-            Text(if(program?.enabled==true)"${program.initialMinutes} 分钟起步，稳定完成后每天总量加 ${program.dailyStep} 分钟，逐渐到 ${program.ceilingMinutes} 分钟。上课与休息优先。" else "小步模式已暂停，使用常规目标。",style=MaterialTheme.typography.bodySmall)
-            TextButton({programEdit=true}){Text("调整每日时长与增长节奏")}
+            Text("按你手头的书，双主线推进",style=MaterialTheme.typography.titleMedium)
+            Text("张宇高数·线代·概率三册 · 王道 408 四科（计组、计网、数据结构、操作系统）· 黄皮书词汇与阅读")
+            Text(if(program?.enabled==true)"每天英语实际学习至少 30 分钟；另一条主线在数学日（高数、线代、概率）与 408 日（数据结构、操作系统、计组、计网）之间逐日交替，当天该分支都排上。每天时长按当天真实可排容量自动算：课程、挡期与正常作息先扣掉，剩余容量的约 90% 排进去，没有起步和封顶。上课与休息优先。" else "双主线排程已暂停，使用常规安排。",style=MaterialTheme.typography.bodySmall)
+            TextButton({programEdit=true}){Text("调整容量口径与排程起始日")}
         } }
         item { SurfaceCard {
             Text("学习工具与个人档案",style=MaterialTheme.typography.titleMedium)
@@ -311,11 +312,10 @@ import java.time.LocalDate
         Field("考试科目代码",subjects,{subjects=it});Text("内置课程按11408组织，改变科目后请同步调整学习材料。",style=MaterialTheme.typography.bodySmall)
         Field("初试 YYYY-MM-DD",date,{date=it});Row{Checkbox(provisional,{provisional=it});Text("预计日期，尚待官方公布",Modifier.padding(top=12.dp))}
         Field("数学目标（0–150）",math,{math=it},numeric=true);Field("408目标（0–150）",cs,{cs=it},numeric=true);Field("英语目标（0–100）",english,{english=it},numeric=true);Field("政治目标（0–100）",politics,{politics=it},numeric=true)
-        if(StudyProgram.from(s)?.enabled!=true)Field("常规模式每日目标分钟（20–600）",minutes,{minutes=it},numeric=true)
+        if(StudyProgram.from(s)?.enabled!=true)Field("每日目标参考分钟（20–600）",minutes,{minutes=it},numeric=true)
         Field("学习开始 YYYY-MM-DD",start,{start=it});Field("学期第1周周一 YYYY-MM-DD",semester,{semester=it})
         Field("政治开始 YYYY-MM-DD",politicsStart,{politicsStart=it});Field("复习间隔天数（递增，英文逗号分隔）",intervals,{intervals=it})
-        if(StudyProgram.from(s)?.enabled!=true)Row{Checkbox(growth,{growth=it});Text("近期完成稳定后，允许建议增加时长",Modifier.padding(top=12.dp))}
-        if(StudyProgram.from(s)?.enabled!=true)Text("默认增长阶段：120→150→180→210→240→300分钟，每阶段两周。未达稳定条件则维持当前时长。",style=MaterialTheme.typography.bodySmall)
+        if(StudyProgram.from(s)?.enabled!=true)Text("每天实际排多少按当天真实可排容量算：课程、挡期与正常作息先扣掉，剩下容量的约 90% 排进去。没有逐级增长阶段，也不追着补。",style=MaterialTheme.typography.bodySmall)
     }},confirmButton={TextButton({vm.act("目标已保存，后续计划已更新"){
         require(school.isNotBlank() && major.isNotBlank())
         vm.repo.saveProfile(s.profile.copy(startDate=start,dailyMinutes=minutes.toInt(),willingToIncrease=growth,semesterStart=semester,politicsStart=politicsStart,reviewIntervals=intervals),

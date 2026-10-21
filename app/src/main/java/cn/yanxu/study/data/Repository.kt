@@ -66,8 +66,8 @@ class Repository(val context: Context, val db: StudyDatabase) {
             saveProgram(StudyProgram(startDate=maxOf(LocalDate.now(),LocalDate.parse(p.startDate)).toString()),replan=p.onboarded)
         }
         if(dao.versions().none{it.id=="repair:program-block-1.7.1"}) {
-            // 只记录"已提示过整块学习"，不改写用户已经选好的起步时长。
-            // 需要更多时间时，首页给一次可见的“切换到 180 分钟”按钮，由用户自己决定。
+            // 只记录"已提示过整块学习"。2026-10-21 起首页那个"切换到 180 分钟"入口已经撤掉：
+            // 现在没有起步时长也没有 180 分钟封顶，强度按当天真实可排容量决定，不再需要用户手动切换模式。
             putRecord("repair:program-block-1.7.1",true)
         }
         if(dao.versions().none{it.id=="repair:wrong-merge-1.7.6"} || dao.versions().none{it.id=="repair:wrong-merge-1.7.7"}) {
@@ -89,6 +89,19 @@ class Repository(val context: Context, val db: StudyDatabase) {
             dao.putNodes(dao.nodes().filter{(it.id=="math-049" && it.prerequisites=="math-048") || (it.id=="math-057" && it.prerequisites=="math-056") || (it.id=="cs-081" && it.prerequisites=="cpp-080")}.map{it.copy(prerequisites=if(it.id=="math-057")"math-022" else "")})
             putRecord("repair:independent-tracks-v2",true)
         }
+        if(dao.versions().none{it.id=="repair:independent-tracks-v3"}) {
+            // 2026-10-21 高强度双主线：线代、概率、数据结构、操作系统各自从本分支可学的第一节开始，
+            // 不再被"必须先学完另一条线"挡住。真实前置仍然保留：
+            // 行列式与随机事件需要极限与连续（math-008）；数据结构与操作系统的第一节没有更早的必需前置。
+            // C++ 不再挡住数据结构，只作为 408 材料里的代码练习。
+            dao.putNodes(dao.nodes().filter{
+                (it.id=="math-049" && it.prerequisites!="math-008") ||
+                (it.id=="math-057" && it.prerequisites!="math-008") ||
+                (it.id=="cs-081" && it.prerequisites!="") ||
+                (it.id=="cs-108" && it.prerequisites!="")
+            }.map{ if(it.id=="math-049"||it.id=="math-057") it.copy(prerequisites="math-008") else it.copy(prerequisites="") })
+            putRecord("repair:independent-tracks-v3",true)
+        }
         if(dao.versions().none{it.id=="repair:completion-v2"}) {
             dao.putTasks(dao.tasks().filter{t->t.status=="需要巩固" && dao.attempts().any{it.taskId==t.id && it.mode !in setOf("知识点小测","应用小测")}}.map{it.copy(status="等待复习")})
             putRecord("repair:completion-v2",true)
@@ -102,6 +115,12 @@ class Repository(val context: Context, val db: StudyDatabase) {
                     objective=if(upgrade!=null && n.objective==upgrade["oldObjective"].asString)upgrade["objective"].asString else n.objective)
             })
             putRecord("repair:content-v3",true)
+        }
+        // 2026-10-21 高强度双主线：内置默认可用时段从每天 180 分钟扩到正常作息下的整段白天与晚上，
+        // 让"有充足空档"的日子真的排得满；用户自己设定的窗口与休息日原样保留。
+        // 迁移幂等，每次启动执行都安全。
+        if(AvailabilityTemplate.apply(dao, dao.availability())) {
+            putRecord(AvailabilityTemplate.VERSION, "内置默认可用时段已升级为 v2：工作日 08:00–12:00 / 13:30–17:30 / 19:00–22:30，周末 08:30–12:00 / 13:00–17:30 / 19:00–23:00；用户自定义窗口与休息日未改动。")
         }
     }
 
@@ -167,9 +186,10 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val minute=if(from==today)((now.hour*60+now.minute+4)/5*5).coerceAtMost(1440) else 0
         val generatedTasks=before.tasks.filter{before.identity(it).origin=="generated" && it.date>=from.toString()}
         fun untouched(t:LearningTask)=before.replannable(t,from)
-        val program=StudyProgram.from(before)?.takeIf{it.enabled}
-        val overBudget=program!=null && generatedTasks.filter{it.status!="已延期"}.groupBy{it.date}.any{(date,tasks)->
-            tasks.any{untouched(it)} && tasks.sumOf{it.minutes}>program.minutes(before,LocalDate.parse(date),today)
+        // 超出真实可排容量才是缺陷（会撞课或越窗）；低于 90% 是"还可以再充实"，
+        // 不是必须重排的理由——否则每次打开首页都会触发一次全量重排。
+        val overBudget=generatedTasks.filter{it.status!="已延期"}.groupBy{it.date}.any{(date,tasks)->
+            tasks.any{untouched(it)} && tasks.sumOf{it.minutes}>IntensiveSchedule.grossCapacityMinutes(before,LocalDate.parse(date))
         }
         val needsRepair=overBudget || generatedTasks.any{t->untouched(t) && (!t.id.startsWith("r${Planner.RULE_VERSION}:") ||
             (t.date==today.toString() && (before.assignments.any{it.taskId==t.id && it.startMinute<now.hour*60+now.minute} ||
@@ -197,6 +217,11 @@ class Repository(val context: Context, val db: StudyDatabase) {
         // 放不下的内容只在内部保留：不进计划页、提醒、欠账或缺口清单（PLAN06）。
         // 同一天多次 plan 覆盖同一条记录，不会累加重复条目。
         putRecord("plan-unplaced:$from",generated.unplaced.joinToString("\n"))
+        // 不可行原因同样只进内部审计：前台不展示缺口清单。
+        putRecord("plan-infeasible:$from",generated.infeasible.joinToString("\n"))
+        // 学习日类型持久化：重开 App、19 点重排、重新生成时，同一天不会突然变成另一类。
+        if(generated.dayKinds.isNotEmpty())putDayKinds(generated.dayKinds)
+        else persistDayKindsFor(generated.tasks.map{it.date})
         generated.tasks.forEach{putRecord("task-identity:${it.id}",TaskIdentity("generated",step=StudyMaterials.fields(it.customSource)["小步序号"]?.toIntOrNull() ?: 1))}
         migrateLegacyQuizBindings(snapshot().tasks)
         // R01：不仅给这次新生成的任务补卷，也要给存量未完成任务补上；
@@ -205,6 +230,27 @@ class Repository(val context: Context, val db: StudyDatabase) {
         bindScheduledQuizzes((generated.tasks+openTasks).distinctBy{it.id})
         refreshLiveSchedule(now)
         if(from==today)confirmDay(today)
+    }
+
+    /**
+     * 学习日类型（数学日 / 408 日）持久化。
+     *
+     * 键是日期，值是 "math" / "cs"。旧记录里没有这个字段时按锚点逐日交替推导，不需要迁移；
+     * 写入后重开 App、19 点重排、重新生成都读到同一份类型，同一天不会突然变成另一类。
+     */
+    private suspend fun putDayKinds(kinds: Map<String, String>) {
+        val current = snapshot().record<Map<String, String>>(IntensiveSchedule.DAY_KIND_RECORD).orEmpty()
+        val merged = current + kinds
+        if (merged != current) putRecord(IntensiveSchedule.DAY_KIND_RECORD, merged)
+    }
+
+    /** 按确定性规则把已排日期的学习日类型写进记录。 */
+    private suspend fun persistDayKindsFor(dates: List<String>) {
+        val s = snapshot()
+        val kinds = dates.filter { it.isNotBlank() }.distinct().associateWith { d ->
+            IntensiveSchedule.dayKind(s, LocalDate.parse(d)).code
+        }
+        if (kinds.isNotEmpty()) putDayKinds(kinds)
     }
 
     /** 近程 plan() 仍最多 84 天。全程计划只从这里进入，失败时事务回滚，旧任务还在。 */
@@ -263,6 +309,10 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val changed=accepted.count{t->val o=old[t.id];o==null || o.date!=t.date || o.kind!=t.kind || o.customSource!=t.customSource}+drop.count{t->accepted.none{it.id==t.id}}
         putRecord(FoundationHorizon.RECORD,projected.summary.copy(previousEnd=previous?.foundationEnd ?: "",changedTasks=changed))
         putRecord(FoundationHorizon.AUDIT,projected.audit)
+        // 学习日类型持久化：全程计划在生成阶段交换过相邻日类型时，把结果一起写下来，
+        // 重开 App、19 点重排、重新生成时同一天不会突然变成另一类。
+        if(projected.dayKinds.isNotEmpty())putDayKinds(projected.dayKinds)
+        else persistDayKindsFor(accepted.map { it.date })
         migrateLegacyQuizBindings(snapshot().tasks)
         bindScheduledQuizzes(accepted)
         putRecord("replan-undo",ReplanBackup(from.toString(),beforeTasks,beforeAssignments,accepted.map{it.id}))

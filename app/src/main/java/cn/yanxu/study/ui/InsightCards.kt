@@ -38,7 +38,6 @@ fun TimeCalibrationCard(s: StudySnapshot) {
 fun WeeklySuggestionCard(vm: StudyViewModel, s: StudySnapshot) {
     val suggestion = remember(s.tasks, s.sessions, s.attempts, s.versions, s.profile.dailyMinutes) { s.weeklySuggestion() }
     var confirm by remember { mutableStateOf(false) }
-    var undoOpen by remember { mutableStateOf(false) }
     val hasUndo = s.versions.any { it.id == "weekly-minutes-undo" }
     SurfaceCard {
         Text("本周一个调整建议", style = MaterialTheme.typography.titleMedium)
@@ -48,42 +47,27 @@ fun WeeklySuggestionCard(vm: StudyViewModel, s: StudySnapshot) {
             Text("可选动作：${suggestion.action}", style = MaterialTheme.typography.bodyMedium)
             Text(suggestion.preview, style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (suggestion.suggestedDailyMinutes != s.profile.dailyMinutes) {
-                    TextButton({ confirm = true }) { Text("预览影响并应用") }
-                }
-                if (hasUndo) TextButton({ undoOpen = true }) { Text("撤回上次调整") }
+                // 每天的量由当天真实可排空档决定，没有"每天加减几分钟"的开关；真正的动作是按空档重排。
+                TextButton({ confirm = true }) { Text("预览影响并重排") }
+                if (hasUndo) TextButton({ vm.act("已按今天的真实空档重排") { vm.repo.plan(java.time.LocalDate.now(), recalculate = true) } }) { Text("按今天空档重排") }
             }
         } else {
             Text("不编趋势、不编目标分差；等有足够记录再给建议。", style = MaterialTheme.typography.bodySmall)
         }
-        Text("只改每日预算，不把减掉的量堆到次日，也不会改已完成记录。", style = MaterialTheme.typography.labelSmall)
+        Text("每天的安排按当天真实可排时间自动计算（课表、挡期、正常作息先扣掉）；这里只提示完成情况，不改已完成记录。", style = MaterialTheme.typography.labelSmall)
     }
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("应用这个每周调整？") },
+            title = { Text("按今天的真实空档重排？") },
             text = { Text(suggestion.preview + "\n\n依据：\n" + suggestion.basis.joinToString("\n") { "· $it" }) },
             confirmButton = {
                 TextButton({
                     confirm = false
-                    vm.act("已应用本周调整") { vm.repo.applyWeeklyMinutes(suggestion.suggestedDailyMinutes) }
-                }) { Text("确认应用") }
+                    vm.act("已按今天的真实空档重排") { vm.repo.plan(java.time.LocalDate.now(), recalculate = true) }
+                }) { Text("确认重排") }
             },
             dismissButton = { TextButton({ confirm = false }) { Text("再看看") } }
-        )
-    }
-    if (undoOpen) {
-        AlertDialog(
-            onDismissRequest = { undoOpen = false },
-            title = { Text("撤回上次每周调整？") },
-            text = { Text("只恢复每日预算并重排未来未开始任务；之后产生的真实学习记录保留。") },
-            confirmButton = {
-                TextButton({
-                    undoOpen = false
-                    vm.act("已撤回上周调整") { vm.repo.undoWeeklyMinutes() }
-                }) { Text("撤回") }
-            },
-            dismissButton = { TextButton({ undoOpen = false }) { Text("取消") } }
         )
     }
 }

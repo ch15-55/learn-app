@@ -43,7 +43,7 @@ import java.util.UUID
                 val upcoming=s.tasks.filter{it.date>=today.toString() && it.date<until && s.shownInCurrentPlan(it)}.groupBy{it.date}.toSortedMap()
                 LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
                     item { DetailDisclosure("如何调整学习安排") { Text("这里只显示近14天。更远的每天任务在全程计划里。后续任务为预排，前置未达标时先巩固。点击可编辑；长按上下拖动，每移动48dp调整15分钟，冲突时保留原安排。",style=MaterialTheme.typography.bodySmall) } }
-                    if(upcoming.isEmpty())item { SurfaceCard { Text("从一个小目标开始",style=MaterialTheme.typography.titleMedium);Text("近14天还没有任务。确认课表与学习窗口后，更新全程基础计划。",style=MaterialTheme.typography.bodyMedium) } }
+                    if(upcoming.isEmpty())item { SurfaceCard { Text("近 14 天还没有可显示的安排",style=MaterialTheme.typography.titleMedium);Text("确认课表与学习窗口后，更新全程基础计划。",style=MaterialTheme.typography.bodyMedium) } }
                     upcoming.forEach { (date,tasks)->
                         item{Text(date,style=MaterialTheme.typography.titleMedium)}
                         items(tasks.sortedBy{t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440},key={it.id}){DraggableTask(vm,s,it,openQuiz,open)}
@@ -309,7 +309,7 @@ import java.util.UUID
             }
         }
         if(s.courses.isEmpty())item{Text("尚未添加课程。请先确认大学课程与作业占用时间。")}
-        item { Section("当前学习窗口") { (1..7).forEach { day->
+        item { Section("当前学习窗口","学习窗口 = 你当天真正能用来学习的时间。课程、换课缓冲和你的挡期会先扣掉，剩下容量的约 90% 排进当天任务；没有课的白天同样算可用时间。标成休息日的那天不安排学习。") { (1..7).forEach { day->
             val a=s.availability.filter{it.dayOfWeek==day}
             Text("周$day  ${if(a.any{it.rest})"休息日" else a.joinToString(" / "){clock(it.startMinute)+"–"+clock(it.endMinute)}}")
         } } }
@@ -371,14 +371,16 @@ private data class DayWindows(val rest:Boolean,val ranges:List<Pair<String,Strin
     fun update(next:DayWindows){drafts=drafts+mapOf(day to next)}
     AlertDialog(close,title={Text("学习窗口与休息日")},text={Column(Modifier.heightIn(max=480.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
         Row(Modifier.horizontalScroll(rememberScrollState())){(1..7).forEach{d->FilterChip(day==d,{day=d},label={Text("周$d")})}}
+        Text("这里写的是你当天可以学习的整段时间；课程、换课缓冲和你的挡期会在排程时另外扣掉。标成休息日的那天不安排学习。",style=MaterialTheme.typography.bodySmall)
         Text("切换星期会留下这一天还没保存的修改。一次保存会写入所有改过的星期。",style=MaterialTheme.typography.bodySmall)
         var hinted by remember{mutableStateOf(setOf<Int>())}
         Row(Modifier.fillMaxWidth().toggleable(value=current.rest,role=androidx.compose.ui.semantics.Role.Checkbox,onValueChange={checked->
             if(!checked && current.ranges.isEmpty()){update(current.copy(rest=false,ranges=listOf("19:00" to "21:00")));hinted=hinted+day}
             else update(current.copy(rest=checked))
         }),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
-            Checkbox(current.rest,null);Text("这一天休息")
+            Checkbox(current.rest,null);Text("这一天不安排学习（休息日）")
         }
+        if(current.rest)Text("休息日是你自己明确挡下的时间，系统不会自动把它改回来；当天没有合法容量时，理由会记在内部，不会伪称已经排满。",style=MaterialTheme.typography.bodySmall)
         if(!current.rest){
             if(day in hinted)Text("已放上一段 19:00–21:00，保存前不会写入。可以改时间，或重新标成休息日。",style=MaterialTheme.typography.bodySmall)
             current.ranges.forEachIndexed{index,range->
@@ -396,6 +398,7 @@ private data class DayWindows(val rest:Boolean,val ranges:List<Pair<String,Strin
             val source=drafts.getValue(day)
             drafts=drafts+(1..5).associateWith{source.copy(ranges=source.ranges.toList())}
         }){Text("把这一天复制到周一至周五")}
+        Text("保存后这一天完全按你写的时间安排：默认模板里的其它时段不会自动补回来，也不会被改宽。",style=MaterialTheme.typography.bodySmall)
     }},confirmButton={TextButton({vm.act("学习窗口已保存"){
         val initial=(1..7).associateWith{load(it)}
         val changed=drafts.filter{(d,value)->value!=initial[d]}
