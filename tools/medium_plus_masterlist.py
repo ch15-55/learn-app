@@ -77,6 +77,48 @@ def delivered_group(ledger_path: Path, batch_path: Path) -> tuple[bool, int, int
     return complete, len(seen_dirs), seen_q
 
 
+def group_ledger_paths(group: str) -> list[Path]:
+    """All ledger files that together make up one group.
+
+    A group may currently be split across `<group>.part-K.json` shard ledgers
+    (the center merges them with tools/merge_parts.py once every shard is
+    done).  Both shapes must be counted, otherwise the master list would drop
+    every source file that has been reviewed but not yet merged.
+    """
+    paths = []
+    whole = LEDGER / f"{group}.json"
+    if whole.exists():
+        paths.append(whole)
+    paths.extend(sorted(LEDGER.glob(f"{group}.part-*.json")))
+    return paths
+
+
+def merged_group_units(group: str) -> tuple[dict, list[str]]:
+    """Merge a group's ledger shards into {dir: unit} plus the list of sources."""
+    units: dict[str, dict] = {}
+    from_files: list[str] = []
+    for p in group_ledger_paths(group):
+        data = read_ledger(p)
+        if not data:
+            continue
+        from_files.append(p.name)
+        for unit in data.get("units", []):
+            if isinstance(unit, dict) and unit.get("dir"):
+                units.setdefault(unit["dir"], unit)
+    return units, from_files
+
+
+def delivered_group_from_units(units: dict, batch_path: Path) -> tuple[bool, int, int]:
+    want_dirs, want_q = expected_units(batch_path)
+    seen_q = 0
+    for unit in units.values():
+        for question in unit.get("questions", []):
+            if isinstance(question, dict):
+                seen_q += 1
+    complete = bool(want_dirs) and set(units) >= want_dirs and seen_q >= want_q
+    return complete, len(units), seen_q
+
+
 def main() -> None:
     stdout_only = "--stdout" in sys.argv
 
@@ -101,16 +143,17 @@ def main() -> None:
     unresolved: list[tuple[str, str, str]] = []
     covered_dirs: set[str] = set()
 
-    for path in sorted(LEDGER.glob("phase1-read-*.json")):
-        complete, seen_units, seen_q = delivered_group(path, BATCHES / path.name)
-        if not complete:
-            in_progress_p1.append((path.stem, seen_units, seen_q))
+    for group in sorted({p.stem for p in BATCHES.glob("phase1-read-*.json")}):
+        units, from_files = merged_group_units(group)
+        if not units:
             continue
-        data = read_ledger(path)
+        complete, seen_units, seen_q = delivered_group_from_units(
+            units, BATCHES / f"{group}.json")
+        if not complete:
+            in_progress_p1.append((group, seen_units, seen_q))
+            continue
         counts = Counter()
-        for unit in data.get("units", []):
-            if not isinstance(unit, dict):
-                continue
+        for unit in units.values():
             rel = unit.get("dir", "")
             covered_dirs.add(rel)
             for question in unit.get("questions", []):
@@ -126,8 +169,8 @@ def main() -> None:
                     issues[issue] += 1
                 if status in ("待重写", "范围待核实", "接入阻塞"):
                     unresolved.append((rel, question.get("id", ""), status))
-        per_group[path.stem] = {
-            "units": len(data.get("units", [])),
+        per_group[group] = {
+            "units": len(units),
             "questions": sum(counts.values()),
             "counts": counts,
         }
@@ -222,25 +265,29 @@ def main() -> None:
     p2_status = Counter()
     p2_units = 0
     p2_questions = 0
-    for path in sorted(LEDGER.glob("phase2-rewrite-*.json")):
-        complete, seen_units, seen_q = delivered_group(path, BATCHES / path.name)
-        if not complete:
-            in_progress_p2.append((path.stem, seen_units, seen_q))
+    # 阶段二按 batch 清单迭代，再把该批的台账分片合并进来；
+    # 直接 glob ledger/phase2-rewrite-*.json 会误匹配 .part-K.json，
+    # 也会因为 batches/ 下没有同名分片而取不到期望集。
+    for batch_path in sorted(BATCHES.glob("phase2-rewrite-*.json")):
+        group = batch_path.stem
+        units, from_files = merged_group_units(group)
+        if not units:
             continue
-        data = read_ledger(path)
+        complete, seen_units, seen_q = delivered_group_from_units(units, batch_path)
+        if not complete:
+            in_progress_p2.append((group, seen_units, seen_q))
+            continue
         acts = Counter()
         stats = Counter()
         uq = 0
-        for unit in data.get("units", []):
-            if not isinstance(unit, dict):
-                continue
+        for unit in units.values():
             uq += 1
             for question in unit.get("questions", []):
                 if not isinstance(question, dict):
                     continue
                 acts[question.get("action", "")] += 1
                 stats[question.get("status", "")] += 1
-        p2_batches[path.stem] = {
+        p2_batches[group] = {
             "units": uq,
             "questions": sum(acts.values()),
             "actions": acts,
