@@ -124,6 +124,23 @@ SHARD_PROMPT = """你是「全量审改至考研中等及以上」项目的**阶
 - **不得编造正确率、区分度、实测难度、预期提分**；只能写「内容判断为中等/较难」。
   没有真正做独立复核就写「自检」，**不虚构另一位审稿人**。
 
+> **版本号：** 先读仓库根 `VERSIONING.md`。当前源码基线为 **2.0.17 / versionCode 60**。
+> 常规正式更新只递增第三位（2.0.17 → 2.0.18）；只有用户明确要求才递增第二位，
+> 第一位不自行调整。`versionCode` 从已用最大值继续递增，不重置；
+> 同批提交/构建重试不反复升版。
+> **本轮是审稿工作，不升 App 版本**：只读不改 App 源码、不改 `app/build.gradle.kts`；
+> 读 `VERSIONING.md` 时只能核对基线，禁止替后续阶段改 APK 写版本号。
+>
+> **Git 备份与交付：** 仓库为 https://github.com/ch15-55/learn-app ；
+> 先读 `AGENTS.md` 与 `GIT_WORKFLOW.md`。本轮已授权中心统一提交推送：
+> 子 Agent **不执行 git 命令**（不得 add/commit/push/reset/stash/clean/--force，
+> 也不得删除任何 Git 锁文件）。交付前只需要写入你的分片台账即可停手；
+> 中心核对分支、运行 `python tools/git_backup_check.py` 与
+> `git diff --cached --check`、分批提交后推送 `origin/main`，
+> 用 `git ls-remote origin refs/heads/main` 核对 SHA。
+> 推送失败保留本地提交并如实写「尚未推送」，不强推、不覆盖他人改动。
+> 跨会话不靠聊天对账，进度、阻塞写进 `requirements/medium-plus-2026-10-21/handoff.md`。
+
 ### 完成标准
 
 1. 分片台账写成且能被 `json.load` 解析。

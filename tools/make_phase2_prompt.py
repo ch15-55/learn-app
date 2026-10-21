@@ -180,7 +180,27 @@ def main() -> None:
 - **保留原有行尾**（CRLF 或 LF，按文件原样）：读原文件的字节特征再照写，
   改写时不要把整份文件的行尾统一成另一种。
 - 不上传密钥、私人学习数据、缓存或本地构建产物。
-- 版本号：本轮是**题稿工作，不升 App 版本**（见 `VERSIONING.md`）。
+
+> **版本号：** 先读仓库根 `VERSIONING.md`。当前源码基线为 **2.0.17 / versionCode 60**。
+> 常规正式更新只递增第三位（2.0.17 → 2.0.18）；只有用户明确要求才递增第二位，
+> 第一位不自行调整。`versionCode` 从已用最大值继续递增，不重置；
+> 同批提交/构建重试不反复升版。
+> **本轮是题稿工作，不升 App 版本**：未集成、纯题稿/纯文档工作不增 versionCode；
+> 题稿修订写进源稿 + 台账即可，不动 `app/build.gradle.kts`。
+> 沿用签名和包名，保护学习数据；未生成、未核验新 APK 时，
+> **不伪造 `dist/manifest.json` 的版本或 APK 哈希**。
+>
+> **Git 备份与交付：** 仓库为 https://github.com/ch15-55/learn-app ；
+> 先读 `AGENTS.md` 与 `GIT_WORKFLOW.md`。本轮已授权中心统一提交推送：
+> 子 Agent **不执行 git 命令**（不得 add/commit/push/reset/stash/clean/--force，
+> 也不得删除任何 Git 锁文件）。交付前先读对应阶段的 brief 与
+> `AUDIT_CRITERIA.md`，写源稿 + 台账即可停手；
+> 中心核对分支、运行 `python tools/git_backup_check.py` 与
+> `git diff --cached --check`、分批提交后推送 `origin/main`，
+> 用 `git ls-remote origin refs/heads/main` 核对 SHA。
+> 推送失败保留本地提交并如实写「尚未推送」，不强推、不覆盖他人改动、不复写他人暂存。
+> 中心向 App 线的交接走 `requirements/medium-plus-2026-10-21/handoff.md` 与
+> `requirements/medium-plus-2026-10-21/app-line-handoff.md`，不靠聊天对账。
 
 ### 完成标准
 

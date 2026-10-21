@@ -1,0 +1,629 @@
+{
+ "name": "已知缺陷对账 — 给 App 线修正式 assets 用",
+ "note": "本表对账 `drafts/quiz-rework/*.json` 与 `app/src/main/assets/task_quizzes.json` 的 26 项 KNOWN 题目。中心只改源稿；本表交给 App 线消费。",
+ "policy": {
+  "thisLine": "题目线仅改源稿、不动正式 assets、不构建 APK",
+  "appLine": "App 线在阶段二 50/50 完成 + H-0 重建时同步本表",
+  "synced": "True = 源稿已修改；False = 源稿正确仅资产陈旧"
+ },
+ "nowFixes": [
+  {
+   "nodeId": "cs-128",
+   "suffix": "a3",
+   "answer": "0",
+   "correctOption": "A 的 MAC 地址",
+   "indepVerdict": "源 answers=[1]、资产 answers=[1] 均错。问「A 发往 G 时该帧的源 MAC」，因 A 与 S 跨网段、源 MAC 是 A 自己的网卡 = 选项 0。",
+   "sourceHashAfter": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0"
+  }
+ ],
+ "defects": [
+  {
+   "nodeId": "cs-128",
+   "suffix": "a3",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-128.json",
+   "sourceId": "cs-128-a3",
+   "sourceAnswers": [
+    0
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0",
+   "sourceOptions": [
+    "A 的 MAC 地址",
+    "G 的 MAC 地址",
+    "S 的 MAC 地址",
+    "全 1 广播地址"
+   ],
+   "sourcePrompt": "主机 A 与 Web 服务器 S 不在同一网段，A 的默认网关为 G。A 发出的以太网帧到达 G 时，该帧的源 MAC 地址是？",
+   "assetAnswers": [
+    1
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "8cf10a531a2809f97c4d181cd28c5901946a47f6169e03fc937e2389a95d1925"
+  },
+  {
+   "nodeId": "cs-128",
+   "suffix": "a1",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-128.json",
+   "sourceId": "cs-128-a1",
+   "sourceAnswers": [
+    0
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "f1101e8c972ee20d0d8b9548bf65c846025b68f55afcbba472b8c7956e796747",
+   "sourceOptions": [
+    "0.8 ms",
+    "8 ms",
+    "0.08 ms",
+    "1 ms"
+   ],
+   "sourcePrompt": "一个 1000 字节的报文段在 10 Mb/s 的链路上发送，其发送时延是？",
+   "assetAnswers": [
+    0
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "f1101e8c972ee20d0d8b9548bf65c846025b68f55afcbba472b8c7956e796747"
+  },
+  {
+   "nodeId": "cs-128",
+   "suffix": "c3",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-128.json",
+   "sourceId": "cs-128-c3",
+   "sourceAnswers": [
+    1
+   ],
+   "sourceDifficulty": 3,
+   "sourceHash": "05cff3afdea24cceadb95002a2365e8cdcf8008f5e5b6807f9948a3ab762ade1",
+   "sourceOptions": [
+    "9 个",
+    "10 个",
+    "11 个",
+    "12 个"
+   ],
+   "sourcePrompt": "某 TCP 连接 MSS=1000 字节，初始 cwnd=1 MSS，慢开始门限足够大，RTT=100 ms，忽略发送时延与确认时延。传输 1000 个 MSS 的数据至少需要多少个 RTT？",
+   "assetAnswers": [
+    1
+   ],
+   "assetDifficulty": 3,
+   "assetHash": "05cff3afdea24cceadb95002a2365e8cdcf8008f5e5b6807f9948a3ab762ade1"
+  },
+  {
+   "nodeId": "cs-119",
+   "suffix": "q1",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-119.json",
+   "sourceId": "cs-119-q1",
+   "sourceAnswers": [
+    1
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "c90e22832db3b1a7334bd562409fcd61dd1193ece5cd5272e7eb631f1ce255e0",
+   "sourceOptions": [
+    "4 种",
+    "3 种",
+    "2 种",
+    "10 种"
+   ],
+   "sourcePrompt": "某理想低通信道带宽为 3 kHz。若该信道实际只能达到 10 kbps，则其码元种类数至多为多少？",
+   "assetAnswers": [
+    1
+   ],
+   "assetDifficulty": 1,
+   "assetHash": "26eafca17810eb6f180eb32d8c9a3155620087eb4e37ea9d152c1524f39117b0"
+  },
+  {
+   "nodeId": "cs-119",
+   "suffix": "q2",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-119.json",
+   "sourceId": "cs-119-q2",
+   "sourceAnswers": [
+    2
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "2c6d82db0aa70a6b5fde6e2581f1f7a563f19ba36db469d1a65d0f7462a7f9c1",
+   "sourceOptions": [
+    "约 9 kbps",
+    "约 3 kbps",
+    "约 30 kbps",
+    "约 300 kbps"
+   ],
+   "sourcePrompt": "某电话信道带宽为 3 kHz，信噪比为 30 dB。按香农定理，该信道的极限数据率约为？",
+   "assetAnswers": [
+    2
+   ],
+   "assetDifficulty": 1,
+   "assetHash": "7a3a905ce38895d8001b7c7322ba46a9942587e42cae7211d64a98d5f1414c6e"
+  },
+  {
+   "nodeId": "cs-094",
+   "suffix": "q1",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-094.json",
+   "sourceId": "cs-094-q1",
+   "sourceAnswers": [
+    0
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "0c409dd4c9931d728a18268d62db60c7e54ae750189136447d76f0c73030e8d0",
+   "sourceOptions": [
+    "4 层：3 层最多容纳 256³≈1.68×10⁷ 条记录，不足 1 亿条，4 层才够",
+    "3 层：256³≈1.68×10⁷ 条已超过 1 亿条，3 层就够用",
+    "2 层：每块放 256 个索引项，2 层就能覆盖 1 亿条记录",
+    "27 层：B+ 树虽每块能放 256 个索引项，但查找要逐层读块，层数与二叉排序树相同"
+   ],
+   "sourcePrompt": "某数据库表有 1 亿条记录存放在磁盘上，需要按主键做等值查询和范围查询。磁盘块大小为 4 KB，B+ 树的每个结点恰好占满一个块，每个索引项占 16 B（关键字加指针），叶结点的索引项指向一条记录。根为第 1 层、叶结点在最底层时，这批记录的 B+ 树层数至少是多少？",
+   "assetAnswers": [
+    0
+   ],
+   "assetDifficulty": 1,
+   "assetHash": "2d9977a482eec410de6a866ef8ef66885c23eb0af4f8814e188610e3802f2c33"
+  },
+  {
+   "nodeId": "math-051",
+   "suffix": "a3",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-051.json",
+   "sourceId": "math-051-a3",
+   "sourceAnswers": [
+    1
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "fe5f74f85e78bd00c32b17bbca1b54ffe037e989750523f9568c051939fd317c",
+   "sourceOptions": [
+    "1",
+    "2",
+    "0",
+    "3"
+   ],
+   "sourcePrompt": "三个 3 维向量 α₁=(1,1,2)、α₂=(2,3,1)、α₃=(1,0,5) 构成的向量组的秩为？",
+   "assetAnswers": [
+    3
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "54fb4a3692f001a98c7cffb48c045b4405720600fbf610cd8d20950eaf792915"
+  },
+  {
+   "nodeId": "math-016",
+   "suffix": "c3",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-016.json",
+   "sourceId": "math-016-c3",
+   "sourceAnswers": [
+    2
+   ],
+   "sourceDifficulty": 3,
+   "sourceHash": "2578ac631734a65d235c6b5be15c4538192516ce3c2c34766b5a386af18f220e",
+   "sourceOptions": [
+    "0",
+    "1",
+    "2",
+    "4"
+   ],
+   "sourcePrompt": "设 f 在 [0,1] 上可导，f(0)=0，且对任意 x∈(0,1) 有 |f′(x)|≤2，则 |f(1)| 的最大值为？",
+   "assetAnswers": [
+    1
+   ],
+   "assetDifficulty": 3,
+   "assetHash": "10901e44d75297a911ddc25d0103239a5754b8dec9b00587d4dc52360d129b81"
+  },
+  {
+   "nodeId": "math-014",
+   "suffix": "q3",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-014.json",
+   "sourceId": "math-014-q3",
+   "sourceAnswers": [
+    0,
+    1,
+    2
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "2cfa8b637c4936232bd97476043ef64c0552d64d568f977afd617ddde1d8ce8a",
+   "sourceOptions": [
+    "(fg)′=f′g+fg′",
+    "(f/g)′=(f′g−fg′)/g²（g≠0）",
+    "(f(g(x)))′=f′(g(x))g′(x)",
+    "(f+g)′=f′+g′ 且 (fg)′=f′g′"
+   ],
+   "sourcePrompt": "关于求导法则，下列结论中正确的有？",
+   "assetAnswers": [
+    0,
+    1,
+    2
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "2cfa8b637c4936232bd97476043ef64c0552d64d568f977afd617ddde1d8ce8a"
+  },
+  {
+   "nodeId": "math-039",
+   "suffix": "a3",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-039.json",
+   "sourceId": "math-039-a3",
+   "sourceAnswers": [
+    2
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f",
+   "sourceOptions": [
+    "V=4π",
+    "V=16π/3",
+    "V=8π",
+    "V=32π/3"
+   ],
+   "sourcePrompt": "由旋转抛物面 z=x²+y² 与平面 z=4 围成的立体的体积为？",
+   "assetAnswers": [
+    2
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f"
+  },
+  {
+   "nodeId": "math-039",
+   "suffix": "c2",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-039.json",
+   "sourceId": "math-039-c2",
+   "sourceAnswers": [
+    2
+   ],
+   "sourceDifficulty": 3,
+   "sourceHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
+   "sourceOptions": [
+    "2πR⁵/15",
+    "4πR⁵/5",
+    "4πR⁵/15",
+    "8πR⁵/15"
+   ],
+   "sourcePrompt": "设 Ω: x²+y²+z²≤R²，z≥0，则 ∭_Ω (x²+y²)dV 的值为？",
+   "assetAnswers": [
+    2
+   ],
+   "assetDifficulty": 3,
+   "assetHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35"
+  },
+  {
+   "nodeId": "math-039",
+   "suffix": "c3",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-039.json",
+   "sourceId": "math-039-c3",
+   "sourceAnswers": [
+    3
+   ],
+   "sourceDifficulty": 3,
+   "sourceHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
+   "sourceOptions": [
+    "V=2π/3",
+    "V=π/2",
+    "V=4π/3",
+    "V=π"
+   ],
+   "sourcePrompt": "设 Ω 为球体 x²+y²+z²≤2z 与锥体 z≥√(x²+y²) 的公共部分，则 Ω 的体积为？",
+   "assetAnswers": [
+    3
+   ],
+   "assetDifficulty": 3,
+   "assetHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa"
+  },
+  {
+   "nodeId": "math-064",
+   "suffix": "q1",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-064.json",
+   "sourceId": "math-064-q1",
+   "sourceAnswers": [
+    3
+   ],
+   "sourceDifficulty": 1,
+   "sourceHash": "685efa1fe43569f8f127fd9b920bac4f5e6285aa342d8645fcbe27600dfc0f1d",
+   "sourceOptions": [
+    "样本均值 X̄",
+    "样本方差 S²",
+    "样本极差 R",
+    "(X₁−μ)/σ"
+   ],
+   "sourcePrompt": "设 X₁,…,Xₙ 是来自正态总体 N(μ,σ²) 的样本，其中 μ、σ² 均未知。下列各量中不能作为统计量的是？",
+   "assetAnswers": [
+    3
+   ],
+   "assetDifficulty": 1,
+   "assetHash": "685efa1fe43569f8f127fd9b920bac4f5e6285aa342d8645fcbe27600dfc0f1d"
+  },
+  {
+   "nodeId": "math-060",
+   "suffix": "c2",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-060.json",
+   "sourceId": "math-060-c2",
+   "sourceAnswers": [
+    1
+   ],
+   "sourceDifficulty": 3,
+   "sourceHash": "2a26dafe6c6cde21e9a307628bd7b98fa3302f3982e8f8c7e2d9a8126d19e56f",
+   "sourceOptions": [
+    "1/2 与 3/4",
+    "1/2 与 7/8",
+    "1/3 与 7/8",
+    "1/2 与 1/8"
+   ],
+   "sourcePrompt": "设 X~B(3,p)，且 P(X=1)=P(X=2)，则 p 与 P(X≥1) 分别为？",
+   "assetAnswers": [
+    1
+   ],
+   "assetDifficulty": 3,
+   "assetHash": "2a26dafe6c6cde21e9a307628bd7b98fa3302f3982e8f8c7e2d9a8126d19e56f"
+  },
+  {
+   "nodeId": "math-052",
+   "suffix": "q1",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-052.json",
+   "sourceId": "math-052-q1",
+   "sourceAnswers": [
+    3
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "cced695d4cb10c6c460e8c7852a3472ab6bb84f15b7bf23ceffae1c9dd96a162",
+   "sourceOptions": [
+    "存在不全为零的系数，使三者线性组合为零",
+    "该向量组的秩小于 3",
+    "其中必有一个向量可由其余两个表示",
+    "其中必有两个向量成比例"
+   ],
+   "sourcePrompt": "设向量组 α₁,α₂,α₃ 线性相关。下列结论中不一定成立的是？",
+   "assetAnswers": [
+    0
+   ],
+   "assetDifficulty": 1,
+   "assetHash": "5c2aae2d864c206a2d0c388fc17410e8d49374b9f072c2528dc72453b5e3fb19"
+  },
+  {
+   "nodeId": "math-030",
+   "suffix": "q1",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-030.json",
+   "sourceId": "math-030-q1",
+   "sourceAnswers": [
+    1
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "e2df0fc12d9bf3aef70f99a4505bafd318974eea6e5ce47ece6048add4818274",
+   "sourceOptions": [
+    "y=C₁cos 2x+C₂sin 2x",
+    "y=C₁e^(−x)cos 2x+C₂e^(−x)sin 2x",
+    "y=C₁e^(−x)cos x+C₂e^(−x)sin x",
+    "y=C₁e^(−x)+C₂e^(x)"
+   ],
+   "sourcePrompt": "微分方程 y″+2y′+5y=0 的通解是？",
+   "assetAnswers": [
+    1
+   ],
+   "assetDifficulty": 1,
+   "assetHash": "96e59135986f11534f141c7972597d049c68c9cdbdaa61c628b46056a9bca1f7"
+  },
+  {
+   "nodeId": "math-030",
+   "suffix": "q2",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-030.json",
+   "sourceId": "math-030-q2",
+   "sourceAnswers": [
+    0
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "56716af29cfb790b5d667c8d6b9d16bbfd0057c8df022861e426fb1e0cff5f8e",
+   "sourceOptions": [
+    "y=e^x−1",
+    "y=e^x",
+    "y=e^x+x−1",
+    "y=1−e^x"
+   ],
+   "sourcePrompt": "满足 y″=e^x、y(0)=0、y′(0)=1 的解是？",
+   "assetAnswers": [
+    0
+   ],
+   "assetDifficulty": 1,
+   "assetHash": "079f7b83fce2a184cda8cb698236ce84bc1b61d9d8fa1b2301096b0c6783856e"
+  },
+  {
+   "nodeId": "cs-090",
+   "suffix": "a1",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-090.json",
+   "sourceId": "cs-090-a1",
+   "sourceAnswers": [
+    2
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "1b7ca6d77cce79a040c9add6bbc6bb85e038ba7f8b40deed5013e735d161d1f8",
+   "sourceOptions": [
+    "14",
+    "16",
+    "15",
+    "17"
+   ],
+   "sourcePrompt": "带权无向图有顶点 V1~V6，边及权值为：V1V2=6、V1V3=1、V1V4=5、V2V3=5、V2V5=3、V3V4=5、V3V5=6、V3V6=4、V4V6=2、V5V6=6。该图最小生成树的权值是？",
+   "assetAnswers": [
+    2
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "1b7ca6d77cce79a040c9add6bbc6bb85e038ba7f8b40deed5013e735d161d1f8"
+  },
+  {
+   "nodeId": "cs-116",
+   "suffix": "a2",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-116.json",
+   "sourceId": "cs-116-a2",
+   "sourceAnswers": [
+    0
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "87f001c1d59565e17b86ac4a75b842ab10fc5fb82f57e6414b471a280518101d",
+   "sourceOptions": [
+    "共 2²³ 块、32 GB，位图中 100 个连续的 0 才表示一段连续空闲区",
+    "共 2²³ 块、32 GB，位图中 100 个 0 即可，不要求相邻",
+    "共 2²⁰ 块、4 GB，位图中 100 个连续的 0 表示连续空闲区",
+    "共 2²³ 块、32 GB，位图中 100 个连续的 1 表示连续空闲区"
+   ],
+   "sourcePrompt": "某磁盘用位图管理空闲块，块大小为 4 KB，位图共占 1 MB。若要为某个文件分配一段连续的 100 个块，下列判断正确的是：",
+   "assetAnswers": [
+    1
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "f05fe5a49524fcc92ae8e29dfbd5c763ee09f3c66480153d4d7947bb2dfec1e1"
+  },
+  {
+   "nodeId": "cs-103",
+   "suffix": "c2",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-103.json",
+   "sourceId": "cs-103-c2",
+   "sourceAnswers": [
+    3
+   ],
+   "sourceDifficulty": 3,
+   "sourceHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74",
+   "sourceOptions": [
+    "3F70H～406FH",
+    "3EF0H～3FF1H",
+    "3F71H～4070H",
+    "3F72H～4071H"
+   ],
+   "sourcePrompt": "某机按字节编址，指令字长 16 位，相对寻址的位移量字段 8 位（补码）。指令存放在 3FF0H 处，转移目标地址的范围是？",
+   "assetAnswers": [
+    3
+   ],
+   "assetDifficulty": 3,
+   "assetHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74"
+  },
+  {
+   "nodeId": "cs-113",
+   "suffix": "q3",
+   "sourcePath": "drafts\\quiz-rework\\cs\\cs-113.json",
+   "sourceId": "cs-113-q3",
+   "sourceAnswers": [
+    0,
+    1,
+    2
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
+   "sourceOptions": [
+    "页长由系统固定，段长由程序的逻辑结构决定",
+    "分页产生内部碎片，分段产生外部碎片",
+    "分页地址空间是一维的，分段地址空间是二维的",
+    "分页和分段都要求程序员显式给出段名"
+   ],
+   "sourcePrompt": "关于分页与分段两种管理方式，下列结论正确的有？",
+   "assetAnswers": [
+    0,
+    1,
+    2
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574"
+  },
+  {
+   "nodeId": "cpp-076",
+   "suffix": "q1",
+   "sourcePath": "drafts\\quiz-rework\\cpp\\cpp-076.json",
+   "sourceId": "cpp-076-q1",
+   "sourceAnswers": [
+    2
+   ],
+   "sourceDifficulty": 1,
+   "sourceHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
+   "sourceOptions": [
+    "private",
+    "protected",
+    "public",
+    "取决于编译器"
+   ],
+   "sourcePrompt": "定义一个只写 struct Student { int id; }; 的结构体，其成员 id 的默认访问权限是？",
+   "assetAnswers": [
+    2
+   ],
+   "assetDifficulty": 1,
+   "assetHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2"
+  },
+  {
+   "nodeId": "cpp-076",
+   "suffix": "q2",
+   "sourcePath": "drafts\\quiz-rework\\cpp\\cpp-076.json",
+   "sourceId": "cpp-076-q2",
+   "sourceAnswers": [
+    0
+   ],
+   "sourceDifficulty": 1,
+   "sourceHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+   "sourceOptions": [
+    "3，x 与 y 相加",
+    "12，两个成员拼接",
+    "0，聚合初始化失败",
+    "编译错误，缺少构造函数"
+   ],
+   "sourcePrompt": "程序如下，输出是？\nstruct Point { int x; int y; };\nint main() {\n    Point p{1, 2};\n    std::cout << p.x + p.y;\n}",
+   "assetAnswers": [
+    0
+   ],
+   "assetDifficulty": 1,
+   "assetHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb"
+  },
+  {
+   "nodeId": "cpp-076",
+   "suffix": "a1",
+   "sourcePath": "drafts\\quiz-rework\\cpp\\cpp-076.json",
+   "sourceId": "cpp-076-a1",
+   "sourceAnswers": [
+    1
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
+   "sourceOptions": [
+    "Ann",
+    "Bob",
+    "Cid",
+    "越界访问"
+   ],
+   "sourcePrompt": "程序如下，输出是？\nstruct Student { std::string name; int score; };\nStudent s[3] = {{\"Ann\", 80}, {\"Bob\", 92}, {\"Cid\", 75}};\nint i = 0;\nwhile (i < 3 && s[i].score < 90) ++i;\nstd::cout << s[i].name;",
+   "assetAnswers": [
+    1
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04"
+  },
+  {
+   "nodeId": "cpp-076",
+   "suffix": "q3",
+   "sourcePath": "drafts\\quiz-rework\\cpp\\cpp-076.json",
+   "sourceId": "cpp-076-q3",
+   "sourceAnswers": [
+    0,
+    1
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
+   "sourceOptions": [
+    "struct 默认 public，class 默认 private",
+    "聚合初始化按成员声明顺序依次赋值",
+    "两个结构体对象可以直接用 == 比较",
+    "结构体类型内部不能定义成员函数"
+   ],
+   "sourcePrompt": "关于结构体的定义与使用，下列说法正确的有？",
+   "assetAnswers": [
+    0,
+    1
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820"
+  },
+  {
+   "nodeId": "math-053",
+   "suffix": "a2",
+   "sourcePath": "drafts\\quiz-rework\\math\\math-053.json",
+   "sourceId": "math-053-a2",
+   "sourceAnswers": [
+    3
+   ],
+   "sourceDifficulty": 2,
+   "sourceHash": "4bfcca5dc7bd1a706cd905b0d91c08a322f54a73f13345750e9c403d641faf97",
+   "sourceOptions": [
+    "a+b=7",
+    "a+b=8",
+    "a+b=4",
+    "a+b=11"
+   ],
+   "sourcePrompt": "若方程组 x₁+x₂+x₃=1，x₁+2x₂+3x₃=2，x₁+4x₂+a x₃=b 有无穷多解，则 a+b 的值为？",
+   "assetAnswers": [
+    3
+   ],
+   "assetDifficulty": 2,
+   "assetHash": "55d5c529de2cab3a3008591a03653fbe3daec6801ce00321ab2baeb3b8005743"
+  }
+ ]
+}
