@@ -1,0 +1,75 @@
+{
+  "date": "2026-10-21",
+  "apk": {
+    "version": "2.0.17",
+    "versionCode": 60,
+    "bytes": 19099776,
+    "sha256": "edc710a1de5f17ff739e20eae2e8e8e6c9b2e7540979d19d2fc596f8a942f352",
+    "sourceCommit": "6bbeecfec064c22c0b2e356c2d633ae9268356c0",
+    "sameInstalledShaBeforeAfter": true
+  },
+  "device": {
+    "avd": "yanxu-live-reflow",
+    "serial": "emulator-5678",
+    "api": 33
+  },
+  "method": "release instrumentation on the unchanged official APK; isolated in-memory Room repositories, asset timetable plus explicitly synthetic boundary fixtures; no model calls or UI journey claim",
+  "counts": {
+    "executed": 7,
+    "passed": 3,
+    "failed": 4,
+    "skipped": 0
+  },
+  "findings": [
+    {
+      "id": "R217-01",
+      "priority": "P1",
+      "title": "Live reflow carries English to tomorrow while 60 legal minutes remain today",
+      "evidence": "evening-english.json",
+      "actualEnglishMinutes": 0,
+      "expectedMinimum": 30
+    },
+    {
+      "id": "R217-02",
+      "priority": "P1",
+      "title": "Generated mathematics carried into persisted CS day",
+      "evidence": "cross-day-kind.json",
+      "actualTargetDate": "2026-10-22",
+      "actualTargetDayKind": "cs"
+    },
+    {
+      "id": "R217-03",
+      "priority": "P1",
+      "title": "90 percent rounding reduces feasible 30-minute English minimum to 25",
+      "evidence": "thirty-minute-boundary.json",
+      "capacity": 30,
+      "target": 25,
+      "actualEnglishMinutes": 25
+    },
+    {
+      "id": "R217-04",
+      "priority": "P2",
+      "title": "Equal CO/network weights produce a 152/51 allocation",
+      "evidence": "allocation-weights.json",
+      "totalBudget": 315,
+      "co": 152,
+      "net": 51,
+      "ds": 29,
+      "os": 23,
+      "english": 60
+    }
+  ],
+  "passedCases": [
+    "Fresh two-day Repository.plan covers all requested tracks with legal slots",
+    "Current-morning unscheduled task actually moved into remaining current window",
+    "Recalculation preserves completed task and its practice evidence"
+  ],
+  "buildBoundary": {
+    "normalCurrentSourceBuild": "blocked by concurrent PDF edits; not a release defect finding",
+    "testApk": "Reused existing release compile classpath in configured integrator output; skip production Kotlin tasks with local ignored init script; compiled instrumentation only; no App package rebuilt/installed from moving source"
+  },
+  "appSourceChangedByThisAudit": false,
+  "distChangedByThisAudit": false,
+  "realModelRequests": 0,
+  "fullUiOrPhysicalDeviceAcceptance": false
+}

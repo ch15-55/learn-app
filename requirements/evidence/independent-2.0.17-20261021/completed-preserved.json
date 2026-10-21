@@ -1,0 +1,26 @@
+{
+  "completed": {
+    "customSource": "",
+    "date": "2026-10-21",
+    "difficulty": 1,
+    "evidenceWaiver": "",
+    "id": "audit-completed",
+    "kind": "理解",
+    "minutes": 30,
+    "nodeId": "math-008",
+    "note": "",
+    "status": "已完成",
+    "steps": 0,
+    "title": "合成已完成"
+  },
+  "attempt": {
+    "accuracy": 80,
+    "comment": "保留的真实格式证据",
+    "date": "2026-10-21",
+    "id": "audit-attempt",
+    "independence": 0,
+    "mode": "基础",
+    "nodeId": "math-008",
+    "taskId": "audit-completed"
+  }
+}

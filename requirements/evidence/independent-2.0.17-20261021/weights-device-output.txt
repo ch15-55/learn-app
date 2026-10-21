@@ -1,0 +1,41 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+cn.yanxu.study.Independent217ScheduleAuditTest:
+INSTRUMENTATION_STATUS: test=equal408WeightsShouldNotGiveCoTripleTheNetworkTime
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Identical declared weights produced co=152 and net=51 minutes
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at cn.yanxu.study.Independent217ScheduleAuditTest.equal408WeightsShouldNotGiveCoTripleTheNetworkTime(Independent217ScheduleAuditTest.kt:153)
+
+INSTRUMENTATION_STATUS: stream=
+Error in equal408WeightsShouldNotGiveCoTripleTheNetworkTime(cn.yanxu.study.Independent217ScheduleAuditTest):
+java.lang.AssertionError: Identical declared weights produced co=152 and net=51 minutes
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at cn.yanxu.study.Independent217ScheduleAuditTest.equal408WeightsShouldNotGiveCoTripleTheNetworkTime(Independent217ScheduleAuditTest.kt:153)
+
+INSTRUMENTATION_STATUS: test=equal408WeightsShouldNotGiveCoTripleTheNetworkTime
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.185
+There was 1 failure:
+1) equal408WeightsShouldNotGiveCoTripleTheNetworkTime(cn.yanxu.study.Independent217ScheduleAuditTest)
+java.lang.AssertionError: Identical declared weights produced co=152 and net=51 minutes
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at cn.yanxu.study.Independent217ScheduleAuditTest.equal408WeightsShouldNotGiveCoTripleTheNetworkTime(Independent217ScheduleAuditTest.kt:153)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

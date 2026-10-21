@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    {
+      "id": "r7:2026-10-21:english-134:理解",
+      "date": "2026-10-22",
+      "node": "english-134",
+      "track": "english-reading",
+      "minutes": 30,
+      "start": 545,
+      "end": 575,
+      "status": "未开始",
+      "material": ""
+    },
+    {
+      "id": "r7:2026-10-21:math-008:理解",
+      "date": "2026-10-22",
+      "node": "math-008",
+      "track": "math",
+      "minutes": 60,
+      "start": 480,
+      "end": 540,
+      "status": "未开始",
+      "material": ""
+    }
+  ],
+  "wrongDayIds": [
+    "r7:2026-10-21:math-008:理解"
+  ],
+  "overrides": {
+    "2026-10-21": "math",
+    "2026-10-22": "cs",
+    "2026-10-23": "math"
+  }
+}
