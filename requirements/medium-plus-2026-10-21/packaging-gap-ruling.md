@@ -186,3 +186,8 @@ python tools/diff_generated_assets.py     # 复验：应报 changed=0
   以本文件 H-0 为准（口径更全：不止 3 题，而是缺 1,205 题）。
 - 本轮**未修改任何正式资产**，也未构建 APK；
   `tools/diff_generated_assets.py` 是新增的只读核验工具。
+
+> **交接项已合并去重**：本文件的 H-0 在统一交接单
+> [`app-line-handoff.md`](app-line-handoff.md) 中同样是 **H-0**，
+> 并补齐了"一次性全量 vs 分批灰度"的产品拍板项、H-1 复跑清单与 H-2 账本同步项。
+> 交接单是唯一入口。
