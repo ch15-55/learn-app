@@ -154,6 +154,16 @@ python tools/check_quiz_rework.py drafts/quiz-rework/cs      # cs-094、cs-119 �
 | V-12 | 打包缺口 | 同 V-11 的 `only-in-regenerated` | 阶段二完成后重新生成，资产应为 **380 卷 / 1,900 题**，`only-in-regenerated=0` |
 | V-13 | 任务卷难度下限 | `python tools/check_h6_difficulty_floor.py` | 任务卷 `difficulty=1` 归零；无非法取值；manifest 元数据无漂移 |
 
+### 一次性跑完 V-1~V-13
+
+```powershell
+python tools/run_acceptance.py          # 汇总表（跳过 Gradle 夹具）
+python tools/run_acceptance.py --full   # 连 V-4 的两个 Kotlin 夹具一起跑
+```
+
+该工具只读、逐项独立跑，输出一张 V-1~V-13 的 PASS/FAIL/SKIP 汇总表与每项实测值。
+表末固定打印「PASS n / FAIL n / SKIP n」，**只反映当前工作区实测，不代替逐条人工核对**。
+
 **V-1 到 V-13 任一项不达标，不得声称「全部题目达到中等以上」。**
 
 > **V-13 是本轮补上的缺口**：难度下限此前只在知识点稿侧（V-1，`check_quiz_rework.py`，150 节点）
