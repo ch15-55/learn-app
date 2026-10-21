@@ -122,6 +122,20 @@ def check_unit(unit: dict) -> list[str]:
                     problems.append(f"[难度下限] {qid}: manifest 难度=1（简单题已废止，下限 {DIFF_MIN}）")
                 elif difficulty not in (2, 3):
                     problems.append(f"[难度取值] {qid}: manifest 难度={difficulty!r}，应为 2 或 3")
+
+    # 任务卷：manifest 的总用时必须等于逐题用时之和（批次 05 收尾时发现两卷对不上）
+    if manifest and not is_node:
+        total = manifest.get("totalEstimatedMinutes")
+        per = []
+        for x in (manifest.get("questions") or []):
+            if isinstance(x, dict) and isinstance(x.get("estimatedMinutes"), (int, float)):
+                per.append(float(x["estimatedMinutes"]))
+        if isinstance(total, (int, float)) and per:
+            diff = round(abs(float(total) - sum(per)), 6)
+            if diff > 1e-6:
+                problems.append(
+                    f"[用时不一致] {unit.get('dir')}: manifest.totalEstimatedMinutes={total} "
+                    f"但逐题之和={round(sum(per), 6)}（差 {diff}）")
     return problems
 
 
@@ -172,7 +186,7 @@ def main() -> int:
                 for p in problems:
                     print(f"  {p}")
             else:
-                print("通过：长度泄答 0、难度下限达标、答案项数合法、解析四段齐全")
+                print("通过：长度泄答 0、难度下限达标、答案项数合法、解析四段齐全、任务卷总用时与逐题之和对齐")
 
     if args.all:
         print(f"扫描 {len(groups)} 批 / 源稿 {total_units} 份 / 题目 {total_q} 道")
