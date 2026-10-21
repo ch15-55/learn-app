@@ -26,6 +26,8 @@ for p in sorted(glob.glob(os.path.join(LEDGER, f"{prefix}-*.json"))):
         print(f"{name}: JSON 解析失败 {exc}")
         continue
     units = d.get("units", [])
+    # Agent 正在增量写盘时，units 里可能暂时混入非对象项，跳过而不是让整个统计崩掉。
+    units = [u for u in units if isinstance(u, dict)]
     nq = sum(len(u.get("questions", []) or []) for u in units)
     done[name] = (len(units), nq)
 
