@@ -28,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "requirements" / "medium-plus-2026-10-21" / "ledger"
+BATCHES = ROOT / "requirements" / "medium-plus-2026-10-21" / "batches"
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -86,6 +87,22 @@ def honesty_violations(text: str) -> list[str]:
     return hits
 
 
+def source_question_count(unit: dict) -> int:
+    """How many questions the unit's source file actually has."""
+    rel = unit.get("dir", "")
+    if unit.get("kind") == "task":
+        path = ROOT / "drafts" / "task-quizzes" / rel / "questions.json"
+    else:
+        path = ROOT / rel
+    if not path.exists():
+        return -1
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return -1
+    return len(data.get("questions") or [])
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print("用法: python tools/check_phase1_ledger.py phase1-read-NN")
@@ -105,6 +122,28 @@ def main() -> int:
     units = [u for u in data.get("units", []) if isinstance(u, dict)]
     total = 0
     status_count: dict[str, int] = {}
+
+    # 覆盖核对：清单里的每一份源稿都必须在台账中，且题数与源文件一致。
+    manifest_path = BATCHES / f"{name}.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        by_dir = {u.get("dir"): u for u in units}
+        for unit in manifest.get("units", []):
+            rel = unit.get("dir", "?")
+            entry = by_dir.get(rel)
+            if entry is None:
+                errors.append(f"[未覆盖] 清单里的 {rel} 不在台账中")
+                continue
+            expected = source_question_count(unit)
+            actual = len([q for q in entry.get("questions", []) if isinstance(q, dict)])
+            if expected >= 0 and actual != expected:
+                errors.append(f"[题数不符] {rel} 源文件 {expected} 题，台账 {actual} 题")
+        for rel in by_dir:
+            if rel not in {u.get("dir") for u in manifest.get("units", [])}:
+                errors.append(f"[越界] 台账含清单外源稿 {rel}")
+    else:
+        errors.append(f"[缺清单] 找不到分片清单 {manifest_path}")
+
     for unit in units:
         rel = unit.get("dir", "?")
         questions = [q for q in unit.get("questions", []) if isinstance(q, dict)]
