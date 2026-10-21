@@ -327,13 +327,15 @@ class BackupManager(private val repo: Repository) {
     }
 
     suspend fun restore(preview: RestorePreview) {
-        // Keep a local safety backup before replacing any existing records.
-        val safety=File(repo.context.filesDir,"before-restore-${System.currentTimeMillis()}.zip")
-        exportSafety(safety)
+        // 预览暂存已被丢弃或失效时直接说清楚，不要等到复制附件时才报一串路径错误。
+        require(preview.staging.isDirectory) { "这次恢复预览已经失效，请重新选择备份文件再恢复" }
         val created=mutableListOf<File>()
         val oldPreferences=repo.exportPreferences()
         var committed=false
         try {
+            // Keep a local safety backup before replacing any existing records.
+            val safety=File(repo.context.filesDir,"before-restore-${System.currentTimeMillis()}.zip")
+            exportSafety(safety)
             val omitted=preview.omittedAttachments.toSet()
             val raw=preview.bundle.data
             val evidence=(raw.images.map{it.fileName}+raw.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
@@ -400,6 +402,9 @@ class BackupManager(private val repo: Repository) {
             discard(preview)
         } catch(e: Exception) {
             if(!committed){created.forEach{it.delete()};repo.restorePreferences(oldPreferences);resyncSchedules()}
+            // 恢复失败也要释放预览暂存：里面是全部附件的解压副本。
+            // 应用的缓存清理只删可重建缓存、明确保留 restore-*，不释放就会一直堆在应用缓存里。
+            runCatching { discard(preview) }
             throw e
         }
     }

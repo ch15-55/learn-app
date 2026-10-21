@@ -1,0 +1,336 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+cn.yanxu.study.ParallelBackupRecoveryDeviceTest:
+INSTRUMENTATION_STATUS: test=b05SafetyCopyCanBeRestoredBackToStateA
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 状态 B 必须与状态 A 不同. Actual: {task.title=合成夹具：数列极限, task.minutes=30, task.kind=基础, task.status=已完成, task.nodeId=math-008, session.seconds=1800, attempt.accuracy=80, attempt.independence=1, attempt.comment=合成作答记录, wrong.reason=合成错因：把 Cache 映射算成组相联, wrong.solution=合成订正：按行取模, wrong.errorType=合成错因类型, wrong.evidenceId=4a0e8127-ca3a-4598-9ccb-76d0e88898fd, image.caption=合成题图, bookmark.locator=第2讲第3段, card.title=合成概念卡, card.explanation=行号取模映射到唯一行, chat.draft=未发送的中文草稿「引号」
+第二行, action.before=合成撤回依据：修改前标题, action.after=合成撤回依据：修改后标题, action.undoable=true}
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b05SafetyCopyCanBeRestoredBackToStateA$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:490)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b05SafetyCopyCanBeRestoredBackToStateA(ParallelBackupRecoveryDeviceTest.kt:475)
+
+INSTRUMENTATION_STATUS: stream=
+Error in b05SafetyCopyCanBeRestoredBackToStateA(cn.yanxu.study.ParallelBackupRecoveryDeviceTest):
+java.lang.AssertionError: 状态 B 必须与状态 A 不同. Actual: {task.title=合成夹具：数列极限, task.minutes=30, task.kind=基础, task.status=已完成, task.nodeId=math-008, session.seconds=1800, attempt.accuracy=80, attempt.independence=1, attempt.comment=合成作答记录, wrong.reason=合成错因：把 Cache 映射算成组相联, wrong.solution=合成订正：按行取模, wrong.errorType=合成错因类型, wrong.evidenceId=4a0e8127-ca3a-4598-9ccb-76d0e88898fd, image.caption=合成题图, bookmark.locator=第2讲第3段, card.title=合成概念卡, card.explanation=行号取模映射到唯一行, chat.draft=未发送的中文草稿「引号」
+第二行, action.before=合成撤回依据：修改前标题, action.after=合成撤回依据：修改后标题, action.undoable=true}
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b05SafetyCopyCanBeRestoredBackToStateA$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:490)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b05SafetyCopyCanBeRestoredBackToStateA(ParallelBackupRecoveryDeviceTest.kt:475)
+
+INSTRUMENTATION_STATUS: test=b05SafetyCopyCanBeRestoredBackToStateA
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=b03InvalidPackagesAreRejectedWithoutTouchingTheLibrary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=b03InvalidPackagesAreRejectedWithoutTouchingTheLibrary
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=b06CredentialsStayOutOfZipAndTempFilesAreReleased
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=b06CredentialsStayOutOfZipAndTempFilesAreReleased
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: 附件丢失：par-b-ghost.jpg
+	at cn.yanxu.study.data.BackupManager.attachmentFiles(BackupManager.kt:93)
+	at cn.yanxu.study.data.BackupManager.writeExportZip(BackupManager.kt:115)
+	at cn.yanxu.study.data.BackupManager.access$writeExportZip(BackupManager.kt:74)
+	at cn.yanxu.study.data.BackupManager$writeExportZip$1.invokeSuspend(Unknown Source:15)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete(ParallelBackupRecoveryDeviceTest.kt:532)
+
+INSTRUMENTATION_STATUS: stream=
+Error in b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete(cn.yanxu.study.ParallelBackupRecoveryDeviceTest):
+java.lang.IllegalArgumentException: 附件丢失：par-b-ghost.jpg
+	at cn.yanxu.study.data.BackupManager.attachmentFiles(BackupManager.kt:93)
+	at cn.yanxu.study.data.BackupManager.writeExportZip(BackupManager.kt:115)
+	at cn.yanxu.study.data.BackupManager.access$writeExportZip(BackupManager.kt:74)
+	at cn.yanxu.study.data.BackupManager$writeExportZip$1.invokeSuspend(Unknown Source:15)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete(ParallelBackupRecoveryDeviceTest.kt:532)
+
+INSTRUMENTATION_STATUS: test=b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 恢复失败后预览暂存必须释放
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:470)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen(ParallelBackupRecoveryDeviceTest.kt:425)
+
+INSTRUMENTATION_STATUS: stream=
+Error in b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen(cn.yanxu.study.ParallelBackupRecoveryDeviceTest):
+java.lang.AssertionError: 恢复失败后预览暂存必须释放
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:470)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen(ParallelBackupRecoveryDeviceTest.kt:425)
+
+INSTRUMENTATION_STATUS: test=b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=b01FullRoundTripKeepsDomainValuesAndRealAttachments
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 原会话附件应仍在（恢复前）
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b01FullRoundTripKeepsDomainValuesAndRealAttachments$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:330)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b01FullRoundTripKeepsDomainValuesAndRealAttachments(ParallelBackupRecoveryDeviceTest.kt:222)
+
+INSTRUMENTATION_STATUS: stream=
+Error in b01FullRoundTripKeepsDomainValuesAndRealAttachments(cn.yanxu.study.ParallelBackupRecoveryDeviceTest):
+java.lang.AssertionError: 原会话附件应仍在（恢复前）
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b01FullRoundTripKeepsDomainValuesAndRealAttachments$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:330)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b01FullRoundTripKeepsDomainValuesAndRealAttachments(ParallelBackupRecoveryDeviceTest.kt:222)
+
+INSTRUMENTATION_STATUS: test=b01FullRoundTripKeepsDomainValuesAndRealAttachments
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelBackupRecoveryDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 丢弃预览不得记下外部备份时间
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:353)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging(ParallelBackupRecoveryDeviceTest.kt:338)
+
+INSTRUMENTATION_STATUS: stream=
+Error in b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging(cn.yanxu.study.ParallelBackupRecoveryDeviceTest):
+java.lang.AssertionError: 丢弃预览不得记下外部备份时间
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:353)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging(ParallelBackupRecoveryDeviceTest.kt:338)
+
+INSTRUMENTATION_STATUS: test=b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 2.352
+There were 5 failures:
+1) b05SafetyCopyCanBeRestoredBackToStateA(cn.yanxu.study.ParallelBackupRecoveryDeviceTest)
+java.lang.AssertionError: 状态 B 必须与状态 A 不同. Actual: {task.title=合成夹具：数列极限, task.minutes=30, task.kind=基础, task.status=已完成, task.nodeId=math-008, session.seconds=1800, attempt.accuracy=80, attempt.independence=1, attempt.comment=合成作答记录, wrong.reason=合成错因：把 Cache 映射算成组相联, wrong.solution=合成订正：按行取模, wrong.errorType=合成错因类型, wrong.evidenceId=4a0e8127-ca3a-4598-9ccb-76d0e88898fd, image.caption=合成题图, bookmark.locator=第2讲第3段, card.title=合成概念卡, card.explanation=行号取模映射到唯一行, chat.draft=未发送的中文草稿「引号」
+第二行, action.before=合成撤回依据：修改前标题, action.after=合成撤回依据：修改后标题, action.undoable=true}
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b05SafetyCopyCanBeRestoredBackToStateA$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:490)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b05SafetyCopyCanBeRestoredBackToStateA(ParallelBackupRecoveryDeviceTest.kt:475)
+2) b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete(cn.yanxu.study.ParallelBackupRecoveryDeviceTest)
+java.lang.IllegalArgumentException: 附件丢失：par-b-ghost.jpg
+	at cn.yanxu.study.data.BackupManager.attachmentFiles(BackupManager.kt:93)
+	at cn.yanxu.study.data.BackupManager.writeExportZip(BackupManager.kt:115)
+	at cn.yanxu.study.data.BackupManager.access$writeExportZip(BackupManager.kt:74)
+	at cn.yanxu.study.data.BackupManager$writeExportZip$1.invokeSuspend(Unknown Source:15)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete(ParallelBackupRecoveryDeviceTest.kt:532)
+3) b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen(cn.yanxu.study.ParallelBackupRecoveryDeviceTest)
+java.lang.AssertionError: 恢复失败后预览暂存必须释放
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:470)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen(ParallelBackupRecoveryDeviceTest.kt:425)
+4) b01FullRoundTripKeepsDomainValuesAndRealAttachments(cn.yanxu.study.ParallelBackupRecoveryDeviceTest)
+java.lang.AssertionError: 原会话附件应仍在（恢复前）
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b01FullRoundTripKeepsDomainValuesAndRealAttachments$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:330)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b01FullRoundTripKeepsDomainValuesAndRealAttachments(ParallelBackupRecoveryDeviceTest.kt:222)
+5) b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging(cn.yanxu.study.ParallelBackupRecoveryDeviceTest)
+java.lang.AssertionError: 丢弃预览不得记下外部备份时间
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest$b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging$1.invokeSuspend(ParallelBackupRecoveryDeviceTest.kt:353)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+	at cn.yanxu.study.ParallelBackupRecoveryDeviceTest.b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging(ParallelBackupRecoveryDeviceTest.kt:338)
+
+FAILURES!!!
+Tests run: 7,  Failures: 5
+
+
+INSTRUMENTATION_CODE: -1
