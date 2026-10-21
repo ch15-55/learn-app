@@ -17,8 +17,11 @@
 2. `F:\学习app\requirements\medium-plus-2026-10-21\AUDIT_CRITERIA.md` — 判定标准（中等及以上的定义、学科核查重点、状态口径）
 3. `F:\学习app\requirements\medium-plus-2026-10-21\batches\<GROUP>.json` — 你的分片清单（`units[]` 是你负责的源稿）
 4. **阶段一台账**：你清单里每个源稿的 `units[].phase1Ledger` 指向它所在的那份台账。
-   读 `F:\学习app\requirements\medium-plus-2026-10-21\ledger\<phase1Ledger>.json`，
-   按 `dir` 定位你的源稿，取该题的 `status` 与 `rewriteDirective`。
+   清单里已经给出了完整路径，**直接用 `units[].phase1LedgerPath` 读盘，不要自己拼路径**：
+   - `phase1LedgerPath`：该台账的绝对路径（Windows，用 `F:\学习app\...`）
+   - `phase1LedgerFile`：台账文件名（`phase1-read-NN.json`）
+   - `phase1Ledger`：台账组号（`phase1-read-NN`）
+   在该台账里按 `dir` 定位你的源稿，取该题的 `status` 与 `rewriteDirective`。
    **不要遍历全部 25 份台账**，只读你需要的。
 
 可选查阅（按需，不必全读）：`drafts/task-quizzes/AUTHORING-H6.md`（任务卷三件套格式）、

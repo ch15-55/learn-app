@@ -29,7 +29,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（基础轮小步1，20分钟轻任务）。本小步只读「连续定义」的2个讲解段，题稿只测定义式 lim(x→a)f(x)=f(a)、三个条件缺一不可、分界点三步判断、连续与有极限的强弱关系；不测间断点分类与闭区间性质（本节后面才读），也不测导数（math-013）。",
       "bookSection": "第1讲「连续与间断点」中「连续定义」的2个讲解段",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "node",
@@ -48,7 +50,9 @@
       "revisionNote": "",
       "bookSection": "定积分应用",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "task",
@@ -72,7 +76,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「行阶梯形与秩的不等式」的本小节讲解与例题，题稿只测非零行数读数、具体矩阵化阶梯形求秩、乘积与和的秩不等式、含参数矩阵秩的跳跃；不测极大无关组、向量组的秩（后续小节）。",
       "bookSection": "「矩阵的秩」中「行阶梯形与秩的不等式」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "task",
@@ -96,7 +102,9 @@
       "revisionNote": "首版：h6 全程计划预写的二轮稿；本份按「成立条件与前提」角度写，围绕 next 数组的计算约定、主串指针不回退的前提、O(n+m) 的构成与两算法的适用差别，不重复基础稿的朴素匹配逐趟计数（模式串与主串全部换新）。",
       "bookSection": "「串与模式匹配」的适用条件和易混点（回看本小节）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "node",
@@ -115,7 +123,9 @@
       "revisionNote": "",
       "bookSection": "拓扑排序与关键路径",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "task",
@@ -139,7 +149,9 @@
       "revisionNote": "首版：二轮预写稿；本小步回看「Cache 与映射」的适用条件与易混点，题稿只测替换算法的启用前提、路数与组号的换算、写策略搭配条件及 LRU 过程跟踪，不重复首轮的定义复述与地址三段求位数。",
       "bookSection": "「Cache 与映射」的适用条件和易混点回看",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "task",
@@ -163,7 +175,9 @@
       "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 5 份角度（场景应用）编写：五题各给一个具体情境（视频会议偏差、局域网拷贝提速、抓包找字段、卫星链路装满管道、一次 HTTP 请求），从情境选对判断与做法，数值（240 ms/10 Mb/s/300000 B）与既有稿全部不同。",
       "bookSection": "回看本学习线已学范围（以本节点：分层逻辑通信、封装字段归属、时延分类、带宽时延积的场景判断为主）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "task",
@@ -187,7 +201,9 @@
       "revisionNote": "首版：h6 全程计划预写稿。本节点（english-129 词汇摸底与词根）的第 7 份稿，按「角度档位」分工考「适用条件与前提」，词表 词表 K 及全部题干、句子素材全新，不与前稿（含 h6-2026-10-26-english-vocab-keep-w44 词表 D 及一轮词表 A/B/C）重复；只测当日范围（回看已学词汇、复看薄弱点），零融合。",
       "bookSection": "词汇 · 二轮巩固（今天只读：本周回看这一学习线已经学过的范围；今天只做：复看薄弱点和已有错题）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "task",
@@ -212,7 +228,9 @@
       "revisionNote": "本次仅压缩小测预计用时（15 分钟任务由 4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。",
       "bookSection": "自编短文（非真题原文）",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "node",
@@ -231,7 +249,9 @@
       "revisionNote": "",
       "bookSection": "图画作文与论证",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     },
     {
       "kind": "task",
@@ -255,7 +275,9 @@
       "revisionNote": "首版：h6 全程计划二轮预写稿；本小步只回看「循环与循环不变量」的适用条件和易混点，题稿只测 while 判断时机与终止前提、边界开闭、for/while 选用条件；同节点首份稿（h6-2026-11-05-cpp-070-s0）已考 for 最小示例与三要素顺序，本稿素材全新（减半循环、1到9累加）不重复。",
       "bookSection": "「循环与循环不变量」的适用条件和易混点（二轮回看）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-03"
+      "phase1Ledger": "phase1-read-03",
+      "phase1LedgerFile": "phase1-read-03.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-03.json"
     }
   ]
 }

@@ -19,6 +19,7 @@ TASK_DIR = ROOT / "drafts" / "task-quizzes"
 REWORK_DIR = ROOT / "drafts" / "quiz-rework"
 BRIEF_DIR = ROOT / "drafts" / "_authoring-briefs-h6"
 OUT = ROOT / "requirements" / "medium-plus-2026-10-21" / "batches"
+LEDGER_DIR = ROOT / "requirements" / "medium-plus-2026-10-21" / "ledger"
 
 PHASE1_GROUPS = 25
 PHASE2_GROUPS = 50
@@ -214,7 +215,11 @@ def main() -> int:
     p2 = chunk(all_units, PHASE2_GROUPS)
     for i, units in enumerate(p2, 1):
         for u in units:
-            u["phase1Ledger"] = phase1_of.get(u["dir"], "")
+            ledger = phase1_of.get(u["dir"], "")
+            u["phase1Ledger"] = ledger
+            # 完整文件名与绝对路径：改稿人直接按这两个字段读盘，不靠拼后缀。
+            u["phase1LedgerFile"] = f"{ledger}.json" if ledger else ""
+            u["phase1LedgerPath"] = str(LEDGER_DIR / f"{ledger}.json") if ledger else ""
         write_manifest(OUT / f"phase2-rewrite-{i:02d}.json", f"phase2-rewrite-{i:02d}", 2, units, total_units, total_questions)
 
     summary = {

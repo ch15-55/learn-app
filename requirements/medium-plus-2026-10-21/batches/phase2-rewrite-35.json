@@ -30,7 +30,9 @@
       "revisionNote": "首版：h6 全程计划预写稿。本任务为「可微」二轮回看，题稿只测可微的充要条件、余项阶数、连续不可微的边界（∛x）、补定义后由差商判定可微，素材避开基础稿用过的 x³−2x、x²sin(1/x)、A 的识别题。",
       "bookSection": "「微分与近似计算」中「可微」的适用条件与易混点（二轮回看）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "node",
@@ -49,7 +51,9 @@
       "revisionNote": "",
       "bookSection": "多元复合与隐函数求导",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "task",
@@ -74,7 +78,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（预计二轮，只有该学习线基础真正完成后才算实际二轮）。本稿回看「特征值、特征向量与相似」的适用条件与易混点，只测可对角化的充要条件与充分条件的区别、几何重数与代数重数的核对、相似不变量、矩阵多项式特征值的行列式；不测特征方程的直接展开与特征向量的定义（math-054#0 已覆盖）。",
       "bookSection": "「特征值、特征向量与相似」中「可对角化条件」「相似不变量」的适用条件与易混点",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "task",
@@ -98,7 +104,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「邻接矩阵表」的本小节讲解与例题，题稿只测矩阵构造与 1 的个数、O(V²) 空间、行和出度列和入度、随机存取代价，不测 BFS/DFS 的遍历过程（属同一节点后续小步）。角度档位 1（定义与要素）。",
       "bookSection": "「图的表示与遍历」中「邻接矩阵表」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "node",
@@ -117,7 +125,9 @@
       "revisionNote": "",
       "bookSection": "算术逻辑单元",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "task",
@@ -141,7 +151,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读 5.2 指令执行过程中「微操作」的本小节讲解与例题，题稿只测微操作定义、取指微操作含义、间址周期触发条件与执行序列的差异来源，不测硬布线与微程序实现。",
       "bookSection": "「微操作」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "task",
@@ -165,7 +177,9 @@
       "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 12 份角度（第 2 档：适用条件与前提，素材全新）编写：考总时延求和式的忽略前提、帧逐段有效的边界条件、RTT 折算前提、服务与接口分离前提，题干与 W18 及其他既有稿不重复。",
       "bookSection": "回看本学习线已学范围（以本节点：总时延简化式前提、帧的有效边界、RTT 口径、服务与接口分离为主）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "task",
@@ -188,7 +202,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位为「过程追踪」（把拆词过程走一遍），自编词表 H（international/mislead/overwork/subdivide/imperfect/underpass），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
       "bookSection": "「词汇」二轮巩固复看（节点 english-129：主动回忆、词性和语境义），本周回看已学范围",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "task",
@@ -212,7 +228,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只测「完形填空」的基础做法（句法位置＋固定搭配、上下文态度、衔接词替代关系、破折号对照逻辑），素材为全新自编完形短文 P5，不测新题型（english-139 节点内容）。",
       "bookSection": "「完形填空」小步1：先找主干、回原文画证据、逐项解释答案",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "node",
@@ -231,7 +249,9 @@
       "revisionNote": "",
       "bookSection": "数组与越界",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     },
     {
       "kind": "task",
@@ -255,7 +275,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「地址」最小示例，题稿只测地址、解引用、空指针与示例追踪，不测指针运算（p+n、下标推进）与交换函数（留待后续小步）。",
       "bookSection": "「地址」最小示例讲解（int x=3; int* p=&x; *p=7;，预期输出 7）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-10"
+      "phase1Ledger": "phase1-read-10",
+      "phase1LedgerFile": "phase1-read-10.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-10.json"
     }
   ]
 }

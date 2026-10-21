@@ -29,7 +29,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（基础轮小步1）。本小步只读「三角型极限与指数型极限的标准形式」，题稿只测 lim(sin x/x)=1 的两个前提、凑系数的三角型变式、(1+ax)^(b/x) 与 (1+a/x)^(bx) 的指数型通式；不测 1^∞ 型的取对数处理与幂指函数求导（二轮及导数节点内容）。",
       "bookSection": "第1讲「两个重要极限」中「三角型极限与指数型极限的标准形式」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "node",
@@ -48,7 +50,9 @@
       "revisionNote": "",
       "bookSection": "微积分基本定理",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "task",
@@ -72,7 +76,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「矩阵运算」的本小节讲解与例题，题稿只测乘法可行条件与结果阶数、行乘列的元素计算、乘法的非交换与零因子、转置与数乘的运算律；初等变换与逆矩阵属本小节之后的内容，本稿不测。",
       "bookSection": "「矩阵与逆矩阵」中「矩阵运算」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "task",
@@ -96,7 +102,9 @@
       "revisionNote": "首版：h6 全程计划预写的二轮稿；本份按「成立条件与前提」角度写，围绕对称矩阵压缩的依据、下三角下标映射的正反两向、单元数与节省比例，不重复基础稿的多维地址计算（数值与矩阵阶数全部换新）。",
       "bookSection": "「数组与特殊矩阵」的适用条件和易混点（回看本小节）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "node",
@@ -115,7 +123,9 @@
       "revisionNote": "",
       "bookSection": "最小生成树",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "task",
@@ -140,7 +150,9 @@
       "revisionNote": "首版：二轮综合稿；本稿按「场景应用与容量计算」角度命题，只取存储层次三条变化方向、地址线定容量、芯片字位扩展、SRAM/DRAM 选型、四条结论辨析，数值与情境全部新编，不重复小步1/2/3 的局部性定义与地址线单一换算题面。",
       "bookSection": "「存储层次与主存」的适用条件与易混点：层次变化方向、地址与容量、芯片扩展、SRAM/DRAM 选型",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "task",
@@ -164,7 +176,9 @@
       "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围的薄弱点，题稿按本节点第 3 份角度（典型错误辨析）编写：逐条给出错误说法并辨析，素材（说法、数值）与既有稿（h6-2026-10-28-cs-118-1 封装专题、h6-2027-01-06-cs-118-r2 时延计算、r6 两稿）全部不同。",
       "bookSection": "回看本学习线已学范围（以本节点：分层、封装、时延与带宽时延积的薄弱点和易错说法为主）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "task",
@@ -188,7 +202,9 @@
       "revisionNote": "首版：h6 全程计划预写稿。本节点（english-129 词汇摸底与词根）的第 5 份稿，按「角度档位」分工考「场景应用」，词表 词表 I 及全部题干、句子素材全新，不与前稿（含 h6-2026-10-26-english-vocab-keep-w44 词表 D 及一轮词表 A/B/C）重复；只测当日范围（回看已学词汇、复看薄弱点），零融合。",
       "bookSection": "词汇 · 二轮巩固（今天只读：本周回看这一学习线已经学过的范围；今天只做：复看薄弱点和已有错题）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "task",
@@ -211,7 +227,9 @@
       "revisionNote": "本次仅压缩小测预计用时（15 分钟任务由 4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。",
       "bookSection": "自编短文（非真题原文）",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "node",
@@ -230,7 +248,9 @@
       "revisionNote": "",
       "bookSection": "翻译",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     },
     {
       "kind": "task",
@@ -254,7 +274,9 @@
       "revisionNote": "首版：h6 全程计划二轮预写稿；本小步只回看「条件与分支」的适用条件和易混点，题稿只测 switch 适用类型与贯穿、=与== 易混点、短路求值前提；同节点首份稿（h6-2026-10-30-cpp-069）已考 if/else 基础执行与布尔表达式类型，本稿素材全新不重复。",
       "bookSection": "「条件与分支」的适用条件和易混点（二轮回看）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-01"
+      "phase1Ledger": "phase1-read-01",
+      "phase1LedgerFile": "phase1-read-01.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-01.json"
     }
   ]
 }

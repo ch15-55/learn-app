@@ -29,7 +29,9 @@
       "revisionNote": "范围回归修订：原稿第3、4、5题考「收敛数列的有界性」与「单调有界准则」，超出当日 customSource 只读的「邻近性」小节；本版三天题目全部重限于 ε-N 定义范围内（表述、求 N、定义否定、日常说法辨析），核心目标同步改为当日实际范围对应的目标。原 revision 1 的事实错误（范围超界）已记录，未在使用中的历史作答需按 revision 2 题目重新开始。",
       "bookSection": "「邻近性」小节（ε-N 定义部分）讲解与例题",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "node",
@@ -48,7 +50,9 @@
       "revisionNote": "",
       "bookSection": "微分与近似计算",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "task",
@@ -71,7 +75,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第16讲「数项级数与正项判别」中「部分和」小节，题稿只测部分和定义、由部分和求通项/求和、收敛的必要条件，不测比较判别与比值判别（同小节后续小步内容）。",
       "bookSection": "第16讲「数项级数与正项判别」中「部分和」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "node",
@@ -90,7 +96,9 @@
       "revisionNote": "",
       "bookSection": "参数估计",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "task",
@@ -115,7 +123,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮）。本小步回看「假设检验」的适用条件与易混点，题稿测两类错误的定义与概率计算、α 与 β 的制约关系、p 值判决、显著性水平的含义；原假设的含义与设定已由 math-066#0 覆盖，本稿不重复。",
       "bookSection": "「假设检验」中两类错误、显著性水平与 p 值的适用条件及易混点（二轮回看）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "task",
@@ -140,7 +150,9 @@
       "revisionNote": "",
       "bookSection": "1.2 系统层次结构",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "task",
@@ -165,7 +177,9 @@
       "revisionNote": "首版：h6 全程计划二轮预写稿；本小步回看「内存管理」的适用条件和易混点，题稿测分页分段划分依据、分页地址变换计算、越界与缺页中断区分、分段越界检查依据、分页分段性质对比，素材（页大小、页表、地址值）全新，不与基础稿 h6-2027-02-14-cs-113-s0（只测分区）重复。",
       "bookSection": "「内存管理」整节点：分区、分页存储、分段存储、地址变换与保护",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "task",
@@ -189,7 +203,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读 6.3 FTP（讲解p277）配套的「邮件与FTP」本小节讲解与例题，题稿按「典型错误辨析」角度只测 FTP 双连接机制、SMTP/POP3 推拉分工与 MIME 前提，不测 DNS 与 HTTP（其他小步已覆盖）。",
       "bookSection": "「邮件与FTP」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "node",
@@ -208,7 +224,9 @@
       "revisionNote": "",
       "bookSection": "词汇摸底与词根",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "task",
@@ -232,7 +250,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更任务，只回看「句子主干与基本成分」已学范围中谓语识别的前提、主干提取步骤、成分边界与省略补全，不出新知识、不升级三轮，与同节点第一份稿（定义与要素档，句子示例全新）不撞题。",
       "bookSection": "「句子主干与基本成分」已学范围回看（谓语识别前提、主干提取步骤、定状补边界、祈使句省略）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     },
     {
       "kind": "task",
@@ -256,7 +276,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 19 份，再入角度档位第 4 档「数值/过程追踪」但素材全新：两条 cout 连排、含整数除法的赋值链、乘加混合输入流、endl 换行追踪与赋值覆盖判定，代码与数值与第 9、14 份稿完全不同。",
       "bookSection": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-15"
+      "phase1Ledger": "phase1-read-15",
+      "phase1LedgerFile": "phase1-read-15.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-15.json"
     }
   ]
 }

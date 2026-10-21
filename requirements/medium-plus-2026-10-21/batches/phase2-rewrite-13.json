@@ -30,7 +30,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第2讲「数列极限」中「邻近性」的2个讲解段，题稿只测邻近性的含义、ε 与 n 的换算、邻域区间与量词结构，不测收敛定义、单调有界准则（属后续小步）。",
       "bookSection": "「数列极限」中「邻近性」的2个讲解段",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "node",
@@ -49,7 +51,9 @@
       "revisionNote": "",
       "bookSection": "导数定义与几何意义",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -72,7 +76,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第18讲「第二类曲面积分与高斯公式」中「通量」小节，题稿只测通量的点积定义、符号判据与平面片/闭曲面上的通量计算，不测散度与高斯公式（同小节后续小步内容）。",
       "bookSection": "第18讲「第二类曲面积分与高斯公式」中「通量」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "node",
@@ -91,7 +97,9 @@
       "revisionNote": "",
       "bookSection": "大数定律与中心极限定理",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -116,7 +124,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮）。本小步回看「参数估计」的适用条件与易混点，题稿测最大似然的边界型参数与不变性、无偏估计量的方差比较、置信区间长度随容量的缩放、三条评价标准；矩估计的定义与单参数反解已由 math-065#0 覆盖，本稿不重复。",
       "bookSection": "「参数估计」中最大似然、估计量评价与置信区间的适用条件及易混点（二轮回看）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -140,7 +150,9 @@
       "revisionNote": "",
       "bookSection": "1.2 系统层次结构（「层次结构」本小节讲解与例题）",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -164,7 +176,9 @@
       "revisionNote": "首版：h6 全程计划二轮预写稿；本小步回看「死锁」的适用条件和易混点，题稿测预防策略与条件的对应、银行家算法安全性判定、避免/预防/检测解除的归类、安全与不安全状态的关系，素材（资源数、分配矩阵）全新，不与基础稿 h6-2027-02-13-cs-112-s0（只测必要条件）重复。",
       "bookSection": "「死锁」整节点：必要条件、预防、避免（银行家算法）、检测与解除",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "node",
@@ -183,7 +197,9 @@
       "revisionNote": "",
       "bookSection": "应用层",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -207,7 +223,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读 6.2 DNS 的本小节讲解与例题，题稿只测 DNS 功能定义、层次域名结构、服务器类型与迭代/递归查询、传输层选型，不测 HTTP、邮件与 FTP（后续小步内容）。",
       "bookSection": "「DNS」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -230,7 +248,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「场景应用（第10份，素材全新）」，例句与题目素材全新，不与同节点其它稿重复。",
       "bookSection": "句子主干与基本成分：谓语识别、主谓宾、定状补（本节点已学范围回看）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -254,7 +274,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 17 份，再入角度档位第 2 档「适用条件与前提」但素材全新：考先声明后使用的条件、同行多语句的分号条件、必须有 main 的链接条件、字符串引号成对条件与输入输出来源去向，与第 7、12 份稿（cin/cout 前提、std::、换行、输入格式）的具体考点不重复。",
       "bookSection": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     }
   ]
 }

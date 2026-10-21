@@ -29,7 +29,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（基础轮小步1）。本小步只读「差商极限」的本小节讲解与例题，题稿只测定义式的结构、用定义求 1/x 的导数、差商换元求 f′(1)、分界点可导定参数、可导与连续的关系；不测求导公式与法则（后续小节）、不测高阶导数与微分。",
       "bookSection": "第3讲「导数定义与几何意义」中「差商极限」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "node",
@@ -48,7 +50,9 @@
       "revisionNote": "",
       "bookSection": "可降阶与高阶线性方程",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "task",
@@ -72,7 +76,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「线性组合」的本小节讲解与例题，题稿只测线性组合的定义与系数、由分量方程求组合系数、能否表示的判定、组合的合并化简；线性相关与极大无关组属本小节之后的内容，本稿不测。",
       "bookSection": "「向量组与线性相关」中「线性组合」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "task",
@@ -96,7 +102,9 @@
       "revisionNote": "首版：h6 全程计划预写的二轮稿；本份按「成立条件与前提」角度写，围绕由序列还原树的条件、哪些组合能唯一确定、非递归与层序所需辅助结构的前提、按输出形式选遍历次序，不重复基础稿的结构性质计数（树与序列全部换新）。",
       "bookSection": "「树、二叉树与遍历」的适用条件和易混点（回看本小节）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "node",
@@ -115,7 +123,9 @@
       "revisionNote": "",
       "bookSection": "B树、B+树与散列",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "task",
@@ -139,7 +149,9 @@
       "revisionNote": "首版：二轮预写稿；本小步回看「虚拟存储与页表」的适用条件与易混点，题稿只测 TLB 未命中与缺页的层级区分、EAT 的两条路径与前提、页大小取舍、二级页表的动机，不重复首轮的虚地址字段复述。",
       "bookSection": "「虚拟存储与页表」的适用条件和易混点回看",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "task",
@@ -163,7 +175,9 @@
       "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 7 份角度（第 2 档：适用条件与前提，素材全新）编写：考发送时延的单位统一前提、带宽时延积的单向时延口径、对等层逻辑对话的协议前提、存储转发累加的成立条件，题干与既有稿不重复。",
       "bookSection": "回看本学习线已学范围（以本节点：时延公式前提、带宽时延积口径、对等层逻辑通信条件、存储转发条件为主）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "task",
@@ -187,7 +201,9 @@
       "revisionNote": "首版：h6 全程计划预写稿。本节点（english-129 词汇摸底与词根）的第 9 份稿，按「角度档位」分工考「拆解过程追踪」，词表 词表 M 及全部题干、句子素材全新，不与前稿（含 h6-2026-10-26-english-vocab-keep-w44 词表 D 及一轮词表 A/B/C）重复；只测当日范围（回看已学词汇、复看薄弱点），零融合。",
       "bookSection": "词汇 · 二轮巩固（今天只读：本周回看这一学习线已经学过的范围；今天只做：复看薄弱点和已有错题）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "task",
@@ -211,7 +227,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本任务为二轮回看，只测「语境词汇与搭配」的适用条件与易混点（多义义项选择、易混搭配、近义辨析），题干素材为全新自编词表 D，不测节点基础阶段已覆盖的基础提取方法，也不越到 english-136 的阅读推断。",
       "bookSection": "「语境词汇与搭配」节点二轮回看：适用条件与易混点（多义、搭配、近义辨析）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "node",
@@ -230,7 +248,9 @@
       "revisionNote": "",
       "bookSection": "编译运行与输入输出",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     },
     {
       "kind": "task",
@@ -254,7 +274,9 @@
       "revisionNote": "首版：h6 全程计划二轮预写稿；本小步只回看「函数与参数」的适用条件和易混点，题稿只测值传递不外溢的前提、引用形参的适用时机、作用域生命周期与返回路径；同节点首份稿（h6-2026-11-06-cpp-071-s0）已考 twice 最小示例与 return 语义，本稿素材全新（bump 双参数、f 分支返回）不重复。",
       "bookSection": "「函数与参数」的适用条件和易混点（二轮回看）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-05"
+      "phase1Ledger": "phase1-read-05",
+      "phase1LedgerFile": "phase1-read-05.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-05.json"
     }
   ]
 }

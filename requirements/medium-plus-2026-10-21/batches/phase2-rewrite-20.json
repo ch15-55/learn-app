@@ -29,7 +29,9 @@
       "revisionNote": "范围回归修订（整日重写）：原稿五题全部考「单调有界准则与递推数列」，属第2讲另一小节，超出当日 customSource 只读的「邻近性」范围；原 q3 还存在「对本题第 1 题的数列」的跨题依赖。本版五题全部重限于 ε-N 定义范围内（求 N、带符号数列、定义否定、N 对 ε 的依赖性、定义综合），题干全部自包含。原 revision 1 的范围错误已记录，历史作答中的旧题快照不篡改。",
       "bookSection": "「邻近性」小节（ε-N 定义部分）讲解与例题",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "node",
@@ -48,7 +50,9 @@
       "revisionNote": "",
       "bookSection": "凹凸、拐点与渐近线",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "task",
@@ -71,7 +75,9 @@
       "revisionNote": "首版：二轮预写稿；同节点第2档（适用条件与前提），回看「行列式」的性质前提与易混点：方阵、倍加的两行、n 阶数乘指数、|A|=0 的充分条件、代数余子式符号；素材与基础稿 h6:math-049#0（3 阶消元与性质条目）全部错开，数值、矩阵与问法均不重复。",
       "bookSection": "「行列式」的适用条件与易混点（二轮回看）+ 配套强化练习",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "task",
@@ -95,7 +101,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）。本周只回看数据结构学习线已学范围里的「算法与复杂度」，题稿按「场景应用」角度出题：二分查找次数估算、找最大值的比较下界、集合判重的做法选择、输出型任务的辅助空间、规模与常数因子的权衡，不引入新知识点。",
       "bookSection": "已学范围回看：常见算法的复杂度估算与按场景选做法",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "node",
@@ -114,7 +122,9 @@
       "revisionNote": "",
       "bookSection": "数组与特殊矩阵",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "task",
@@ -139,7 +149,9 @@
       "revisionNote": "首版：二轮综合稿；本稿按「典型错误辨析与适用条件」角度命题，只取溢出判据、阶码/尾数分工、定点与浮点差别、移码偏移、三套表示易混点，全部换用新数值，不重复小步1、小步2 的进制与补码求值题面。",
       "bookSection": "「数据表示与运算」的适用条件与易混点：溢出判断、浮点字段分工、定点与浮点、移码",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "task",
@@ -163,7 +175,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「空间管理」的本小节讲解与例题，题稿只测空闲空间管理方法（位图、空闲表、空闲链、成组链接）的定义要素与盘块号换算，不测磁盘调度、可靠性（后续内容）与文件分配方式（前序节点 cs-115 已考）。",
       "bookSection": "「空间管理」的本小节讲解与例题（位图法、空闲表法、空闲链表法、成组链接法）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "task",
@@ -187,7 +201,9 @@
       "revisionNote": "首版：h6 全程计划预写稿，二轮任务（english-129#r2），依据当日 customSource「回看适用条件和易混点」范围编写。",
       "bookSection": "「词汇摸底与词根」二轮回看：适用条件与易混点",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "task",
@@ -211,7 +227,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；「长难句拆解」第 1 小步（基础），题稿只测定义与要素：插入语识别、评注性插入语、状语从句省略前提、指代还原，不测从句层次的进一步划分（english-132 已覆盖）。",
       "bookSection": "「长难句拆解」第 1 小步：主干、插入语、省略与指代的讲解与例句",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "node",
@@ -230,7 +248,9 @@
       "revisionNote": "",
       "bookSection": "短篇阅读与定位",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     },
     {
       "kind": "task",
@@ -255,7 +275,9 @@
       "revisionNote": "本次仅压缩小测预计用时（15 分钟任务由 4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。",
       "bookSection": "「源文件到可执行程序」与任务给定最小示例",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-20"
+      "phase1Ledger": "phase1-read-20",
+      "phase1LedgerFile": "phase1-read-20.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-20.json"
     }
   ]
 }

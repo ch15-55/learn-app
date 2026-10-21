@@ -30,7 +30,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第5讲「单调性、极值与最值」中「驻点」的2个讲解段，题稿只测驻点定义、求驻点、驻点与极值点/不可导点的关系，不测单调区间判定、最值与实际优化（同节点后续内容）。",
       "bookSection": "第5讲「单调性、极值与最值」中「驻点」的2个讲解段",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "node",
@@ -49,7 +51,9 @@
       "revisionNote": "",
       "bookSection": "三重积分与换元",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "task",
@@ -74,7 +78,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（预计二轮，只有该学习线基础真正完成后才算实际二轮）。本稿回看「二次型与正定矩阵」的适用条件与易混点，只测正定的充要条件、顺序主子式判别法的用法边界、惯性定理的不变量、含参数正定的取值范围、秩与惯性指数的区别；不测二次型矩阵的写法与标准形的求法（math-056#0 已覆盖）。",
       "bookSection": "「二次型与正定矩阵」中「正定判别」「惯性定理」的适用条件与易混点",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "task",
@@ -98,7 +104,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「Dijkstra」的本小节讲解与例题，题稿只测逐轮确定次序、最短路长度、非负权前提、贪心宣布的依据与松弛行为，不测 Floyd 与负权回路的判定（属同一节点后续小步）。角度档位 1（定义与要素）。",
       "bookSection": "「最短路径」中「Dijkstra」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "node",
@@ -117,7 +125,9 @@
       "revisionNote": "",
       "bookSection": "指令系统与寻址",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "task",
@@ -141,7 +151,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读 5.6 指令流水线中「吞吐率」本小节，题稿只测吞吐率公式、加速比定义、流水线总时间与吞吐率/单条延迟辨析，不测数据/控制冒险（后续小步）。",
       "bookSection": "「5.6 指令流水线」中「吞吐率」的本小节讲解与例题（目标：吞吐率、加速比）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "task",
@@ -165,7 +177,9 @@
       "revisionNote": "首版：h6 全程计划基础预写稿；本小步只读「奈奎斯特与香农定理」的本小节讲解与例题，题稿按本节点第 2 份角度（适用条件与前提）编写：只测两定理的前提与结论、双限制取小、dB 换算与代入，不测编码调制（上一小步已覆盖）。",
       "bookSection": "「奈奎斯特与香农定理」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "task",
@@ -188,7 +202,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位循环回「典型错误辨析」但素材全新，本稿辨析 un- 加在动词前（相反动作）与加在形容词前（否定）两种用法及 re-/pre-/mis-/dis- 分工，自编词表 L（unlock/uneven/preview/reconnect/misunderstand/discourage），与同节点其它周稿零重复。",
       "bookSection": "「词汇」二轮巩固复看（节点 english-129：主动回忆、词性和语境义），本周回看已学范围",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "task",
@@ -212,7 +228,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只测「翻译」的基础做法（找谓语定主语、强调结构拆框、否定范围保留、语境义选词），素材为全新自编句组 S1–S3，不引入未学语法概念。",
       "bookSection": "「翻译」小步1：独立翻译3个句子、对照解析修改并说明原因",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "node",
@@ -231,7 +249,9 @@
       "revisionNote": "",
       "bookSection": "结构体与对象",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     },
     {
       "kind": "task",
@@ -255,7 +275,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「成员」最小示例，题稿只测成员、成员访问、聚合初始化落位与 struct 默认 public，不测构造函数、成员函数与按成绩查找练习。",
       "bookSection": "「成员」最小示例讲解（struct Point { int x; int y; }; Point p{2,3};，预期输出 5）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-14"
+      "phase1Ledger": "phase1-read-14",
+      "phase1LedgerFile": "phase1-read-14.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-14.json"
     }
   ]
 }

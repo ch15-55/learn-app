@@ -30,7 +30,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第6讲「泰勒公式」中「展开点」小节，题稿只测展开点对系数、幂次、可展开性与误差的影响，不测余项的定量估计、常用函数高阶展开表与用泰勒公式求极限（同节其余内容）。",
       "bookSection": "第6讲「泰勒公式」中「展开点」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "node",
@@ -49,7 +51,9 @@
       "revisionNote": "",
       "bookSection": "二重积分与极坐标",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -74,7 +78,9 @@
       "revisionNote": "首版：h6 全程计划预写稿。本小步只读「标准形」，题稿只测二次型的矩阵表示（交叉项对半分）、正交变换化标准形、配方法化标准形、标准形系数与特征值的关系、标准形不唯一；不测惯性定理与正定判别（本节点二轮范围）。",
       "bookSection": "「二次型与正定矩阵」中「标准形」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -98,7 +104,9 @@
       "revisionNote": "首版：h6 全程计划二轮预写稿；本轮回看「最小生成树」的适用条件与易混点，题稿覆盖生成树边数前提、稠密图选算法的代价前提、权值互异与唯一性的条件、割性质对最小跨割边的判定，角度档位 2（成立条件与前提），图与数值与基础稿 h6-2027-02-05-cs-090-s0 全部换新。",
       "bookSection": "「最小生成树」的适用条件与易混点（Prim、Kruskal、割性质）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "node",
@@ -117,7 +125,9 @@
       "revisionNote": "",
       "bookSection": "虚拟存储与页表",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -141,7 +151,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮）；本稿回看「CPU 数据通路与控制」的适用条件与易混点，题稿围绕硬布线/微程序选型、机器指令与微指令两级关系、取指边界、微操作并行条件等易混点出题，与基础稿（cs-104#0~#3）素材与角度错开。",
       "bookSection": "「CPU 数据通路与控制」的适用条件与易混点（目标：取指执行、微操作、硬布线微程序）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -166,7 +178,9 @@
       "revisionNote": "首版：h6 全程计划基础预写稿；本小步只读「编码调制」的本小节讲解与例题，题稿按本节点第 1 份角度（定义与要素）编写：只测码元定义、波特率与比特率关系、曼彻斯特编码要素、基本调制方式对应、状态数换算，不测奈奎斯特与香农定理（下一个小步的范围）。",
       "bookSection": "「编码调制」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -189,7 +203,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位循环回「适用条件与前提」但素材全新，自编词表 K（announce/cautious/deeply/exchange/illegal/possibility），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
       "bookSection": "「词汇」二轮巩固复看（节点 english-129：主动回忆、词性和语境义），本周回看已学范围",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -213,7 +229,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本任务为二轮回看，按「适用条件与易混点」档位只测指代方向（This 须前文支撑）、部分否定的修正关系、句际功能判断与结论强度，素材为全新自编短文 P8，与同节点基础任务短文 P7 不重复。",
       "bookSection": "「新题型」节点二轮回看：适用条件与易混点（衔接、指代、复现和段落排序）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "node",
@@ -232,7 +250,9 @@
       "revisionNote": "",
       "bookSection": "引用与参数传递",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     },
     {
       "kind": "task",
@@ -255,7 +275,9 @@
       "revisionNote": "首版：h6 全程计划二轮预写稿；按角度档位第 2 份只测适用条件与前提：绑定不可改、悬空引用产生条件、const 引用只读前提、只读大对象选 const 引用；素材与同节点 s0 稿全部不同。",
       "bookSection": "「引用与参数传递」的适用条件和易混点（二轮回看，含 const 引用与悬空引用）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-13"
+      "phase1Ledger": "phase1-read-13",
+      "phase1LedgerFile": "phase1-read-13.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-13.json"
     }
   ]
 }

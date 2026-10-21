@@ -28,7 +28,9 @@
       "revisionNote": "范围回归修订：原 manifest 把节点级目标（按定义求 N、N 的性质）误列为当日核心目标而未出对应题；本版核心目标改为与当日实际考查对应的定义否定与定义推论目标，题目内容不变（本就落在定义范围内）。",
       "bookSection": "「邻近性」小节（ε-N 定义及其否定）讲解与例题",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "node",
@@ -47,7 +49,9 @@
       "revisionNote": "",
       "bookSection": "泰勒公式",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "task",
@@ -70,7 +74,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第16讲「傅里叶级数」中「周期延拓」小节，题稿只测奇偶延拓的构造、周期延拓的定义与折回求值，不测傅里叶系数计算、正余弦展开与收敛定理（同小节后续小步内容）。",
       "bookSection": "第16讲「傅里叶级数」中「周期延拓」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "task",
@@ -94,7 +100,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）。本周只回看数据结构学习线已学范围里的「算法与复杂度」，题稿按「典型错误辨析」角度出题：只辨析化简、最好情况、辅助空间、平均值插值四类常见误判，不引入新的复杂度知识点。",
       "bookSection": "已学范围回看：大 O 化简、最好/最坏/平均复杂度、空间复杂度的常见误判",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "node",
@@ -113,7 +121,9 @@
       "revisionNote": "",
       "bookSection": "顺序表与链表",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "task",
@@ -137,7 +147,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「进制」的本小节讲解与例题，题稿只测位权、按权展开、二—十互转、十—二小数转换与二—十六分组，不测补码、定点浮点与溢出（后续小步范围）。",
       "bookSection": "「2.1 数制与编码」中「进制」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "task",
@@ -161,7 +173,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「文件结构」的本小节讲解与例题，题稿只测文件逻辑结构/物理结构的定义、连续/隐式链接/索引三种分配方式的要素与地址映射，不测文件目录、索引节点与文件共享（后续小步内容）。",
       "bookSection": "「文件结构」的本小节讲解与例题（文件的逻辑结构与物理结构：连续、链接、索引分配）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "task",
@@ -185,7 +199,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「跨层地址变化」的本小节讲解与例题，题稿按「定义与要素」角度只测 MAC 逐跳变化与 IP 端到端不变、ARP 功能、路由器转发三步与设备层次，不测路由算法细节与端到端时延计算（二轮任务 h6:cs-128#r2 另测）。",
       "bookSection": "「跨层地址变化」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "node",
@@ -204,7 +220,9 @@
       "revisionNote": "",
       "bookSection": "从句与并列结构",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "task",
@@ -228,7 +246,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；「从句与并列结构」第 1 小步（基础），题稿只测定义与要素：宾语/定语/状语从句的功能边界、连接词 that 与 what 的要素、并列与从属的分界，不测连接词省略等二轮内容。",
       "bookSection": "「从句与并列结构」第 1 小步：名词性、定语、状语从句边界的讲解与例句",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     },
     {
       "kind": "task",
@@ -252,7 +272,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 22 份，再入角度档位第 2 档「适用条件与前提」但素材全新：考标识符命名条件、重复声明条件、空语句条件、大小写一致条件与编译通过综合判定，与第 7、12、17 份稿（声明、分号、main、引号、std::、输入格式）的具体考点不重复。",
       "bookSection": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-18"
+      "phase1Ledger": "phase1-read-18",
+      "phase1LedgerFile": "phase1-read-18.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-18.json"
     }
   ]
 }

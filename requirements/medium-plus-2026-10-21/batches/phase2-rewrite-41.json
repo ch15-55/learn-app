@@ -30,7 +30,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第5讲「曲率与弧微分」中「弧长变化和曲率定义」小节，题稿只测弧微分与曲率定义、曲率与曲率半径的计算，不测曲率圆与曲率中心、渐屈线，也不测用定积分求弧长（第10讲内容）。",
       "bookSection": "第5讲「曲率与弧微分」中「弧长变化和曲率定义」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "node",
@@ -49,7 +51,9 @@
       "revisionNote": "",
       "bookSection": "第一类曲线积分与曲面积分",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -74,7 +78,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮）。本稿只测「随机事件与概率」的成立条件与前提：加法公式何时无需条件、条件概率的分母要求、全概率公式对完备事件组的三项要求、贝叶斯公式的分子分母结构。事件运算的纯符号表示与运算律已由 math-057#0 覆盖，故不重复；独立性属 math-058，不提前测。",
       "bookSection": "「随机事件与概率」的适用条件与易混点：加法公式、条件概率、全概率公式、贝叶斯公式",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -98,7 +104,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；当日只读「有向无环图」小节，本稿只测 AOV 网与拓扑排序的定义、存在性判据、入度归零排序过程与拓扑序列计数，不测 AOE 网、最早最晚事件与关键路径（留给同节点二轮稿）。",
       "bookSection": "「拓扑排序与关键路径」中「有向无环图」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "node",
@@ -117,7 +125,9 @@
       "revisionNote": "",
       "bookSection": "指令流水线",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -141,7 +151,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第6章 总线中「仲裁」本小节，题稿只测仲裁的定义、集中式三种方式（链式查询/计数器定时/独立请求）与优先级规则，不测同步异步通信、传输带宽（后续小步）。",
       "bookSection": "「第6章 总线」中「仲裁」的本小节讲解与例题（目标：仲裁）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -166,7 +178,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮任务回看「物理层」全章，题稿按同节点第 4 份的角度档位定位为「数值/过程追踪」，全程用全新数值（4kHz/4状态、4kHz/20dB、2kHz/16状态配20kb/s、10Mb/s曼彻斯特、4kHz/16状态多选），不重复第 1～3 份的题干与数值。",
       "bookSection": "「物理层」全章：编码调制、奈奎斯特与香农定理的适用条件和易混点",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -189,7 +203,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位循环回「场景应用」但素材全新，自编词表 N（congratulate/hesitate/ignore/receive/volunteer/urge），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
       "bookSection": "「词汇」二轮巩固复看（节点 english-129：主动回忆、词性和语境义），本周回看已学范围",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -213,7 +229,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步为「应用文写作」基础轮小步1，题稿只测目的、称呼、段落功能与语体四要素，不测图画作文（english-142）与真题限时训练（english-143）。",
       "bookSection": "「应用文写作」小节：目的、称呼、段落功能与语体（正式请求句式）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -237,7 +255,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「栈堆」最小示例，题稿只测 make_unique 创建/使用/自动释放、局部对象生存期与两条禁令（不返回局部地址、不重复 delete），不测 vector 方案与手动 new/delete 细节。",
       "bookSection": "「栈堆」最小示例讲解（auto p=std::make_unique<int>(5); std::cout<<*p;，预期输出 5）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "node",
@@ -256,7 +276,9 @@
       "revisionNote": "",
       "bookSection": "递归与调用栈",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     }
   ]
 }

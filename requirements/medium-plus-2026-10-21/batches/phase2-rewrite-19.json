@@ -30,7 +30,9 @@
       "revisionNote": "范围回归修订（整日重写）：原稿五题全部考「收敛数列的有界性」，属第2讲另一小节，超出当日 customSource 只读的「邻近性」范围；本版五题全部重限于 ε-N 定义范围内（化简放缩、N 与 ε 的关系、趋近方向、定义否定、定义四步综合），核心目标同步改写。原 revision 1 的范围错误已记录，历史作答中的旧题快照不篡改。",
       "bookSection": "「邻近性」小节（ε-N 定义部分）讲解与例题",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "node",
@@ -49,7 +51,9 @@
       "revisionNote": "",
       "bookSection": "单调性、极值与最值",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "task",
@@ -72,7 +76,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「行列式」中「性质」小节，按同节点多稿的第1档（定义与要素）出题：性质条目、倍加化三角形、多步变换记账；不测按行列展开的代数余子式细节（同节点后续小步内容），二轮稿另按第2档（适用条件与易混）出题。",
       "bookSection": "「行列式」中「性质」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "task",
@@ -96,7 +102,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）。本周只回看数据结构学习线已学范围里的「算法与复杂度」，题稿按「数值与过程追踪」角度出题：给定规模逐层数频度、按递推逐项求值、按倍数步长数次数、递归深度对应栈空间，不引入新知识点。",
       "bookSection": "已学范围回看：语句频度统计、递推求值与辅助空间计数",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "node",
@@ -115,7 +123,9 @@
       "revisionNote": "",
       "bookSection": "栈与队列",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "task",
@@ -140,7 +150,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「补码」的本小节讲解与例题，题稿只测补码范围、真值求补码、补码加法、补码求真值与补码性质，不测进制转换（前序小步）与浮点表示。",
       "bookSection": "「数据表示与运算」中「补码」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "task",
@@ -164,7 +176,9 @@
       "revisionNote": "首版：h6 全程计划二轮预写稿；本任务回看「文件与目录」的适用条件和易混点，题稿围绕分配方式选型条件、连续分配扩展受限、inode 瘦身前提、硬链接/符号链接条件展开，角度为本节点第 2 份，与一轮稿（cs-115#0 的文件结构定义与地址映射）不重复，题干与数值全新。",
       "bookSection": "「文件与目录」整节回看：物理分配方式适用条件、文件目录与索引节点、文件共享（硬链接/符号链接）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "task",
@@ -188,7 +202,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮回看「综合协议分析」，本稿按「适用条件与前提」角度出题：IP 不变的成立条件、ARP 解析对象的判断规则、时延公式与单位前提、HTTP 前置步骤的前提；素材与基础步题稿（地址变化定义角度）不重复。",
       "bookSection": "「综合协议分析」整体回看：跨层地址变化、路由、连接与报文时序的适用条件和易混点（二轮）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "task",
@@ -212,7 +228,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮任务，回看「从句与并列结构」的适用条件和易混点：that 的省略前提、when 与 while 的分界、if 与 whether 的句法位置、that 与 which 的先行词条件；例句全部换新，与基础第 1 小步稿（h6-2026-11-12-english-132-s0）不撞题。",
       "bookSection": "「从句与并列结构」的适用条件与易混点回看（连接词省略、when/while、if/whether、that/which）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "node",
@@ -231,7 +249,9 @@
       "revisionNote": "",
       "bookSection": "长难句拆解",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     },
     {
       "kind": "task",
@@ -255,7 +275,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 23 份，再入角度档位第 3 档「典型错误辨析」但素材全新：辨析警告与错误、保存与编译、求值与照抄、链式读入与两条读入的等价性，与第 2、8、13、18 份稿的具体辨析对不重复。",
       "bookSection": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-19"
+      "phase1Ledger": "phase1-read-19",
+      "phase1LedgerFile": "phase1-read-19.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-19.json"
     }
   ]
 }

@@ -29,7 +29,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第15讲「一阶微分方程」中「可分离变量」小节，题稿只测分离步骤、初值定常数、求导回验与被除法丢掉的特解，不测齐次方程、一阶线性方程与伯努利方程（同节其余内容）。",
       "bookSection": "第15讲「一阶微分方程」中「可分离变量」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "node",
@@ -48,7 +50,9 @@
       "revisionNote": "",
       "bookSection": "行列式",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "task",
@@ -73,7 +77,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮）。本稿走「成立条件与前提」角度档位，与 math-058#0 分工：只测互斥与独立的前提冲突、三事件独立的等式数目、独立下「至少一个」的算法、伯努利公式的三块结构、独立性的保持性质；定义与并联结构的入门题已在基础稿出现，不重复。",
       "bookSection": "「独立性与重复试验」的适用条件与易混点：互斥与独立、多事件独立的等式组、伯努利模型的前提",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "task",
@@ -97,7 +103,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；当日只读「结构选择」小节，本稿只测「按操作需求选结构」的判据与四类典型场景（表头插删、取最小值、稀疏图存储、随机访问）；正确性、复杂度与边界的综合辨析留给同节点二轮稿。",
       "bookSection": "「综合算法设计」中「结构选择」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "task",
@@ -121,7 +129,9 @@
       "revisionNote": "首版：h6 全程计划预写稿。cs-108 节点第 5 份稿，按角度档位分工取「场景应用」：鼠标中断响应场景、保存文档场景、死循环与时钟中断场景、用户态执行特权指令场景、编译程序活动归属场景；五个情境均为本批全新。",
       "bookSection": "「操作系统运行机制」中内核态与用户态、中断与异常、系统调用相关小节（二轮回看范围）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "node",
@@ -140,7 +150,9 @@
       "revisionNote": "",
       "bookSection": "内存管理",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "task",
@@ -165,7 +177,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮任务回看「网络层与IPv4」全章，题稿按同节点第 2 份的角度档位定位为「适用条件与前提」，只测 CIDR 聚合前提、最长前缀匹配的适用场景、分片触发条件与 DF/MF/偏移边界、主机数反解前缀的边界条件、同/异网直接与间接交付判定，不重复第 1 份（子网定义与要素）的题干与数值。",
       "bookSection": "「网络层与IPv4」全章：子网、CIDR、分片与转发的适用条件和易混点",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "task",
@@ -189,7 +203,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本任务为词汇学习线二轮巩固（周保持）的第29份同节点稿，档位循环回第4档「过程推导」但素材全新：只测逐层拆解（un-＋believe＋able、care→careless→carelessly）与句法位置验证词性，词表 L 与前 28 份稿无重合词。",
       "bookSection": "本周回看词汇学习线已学范围；复看薄弱点和已有错题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "task",
@@ -213,7 +229,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本任务为 cpp 学习线二轮巩固（周更），按角度分工只测数值/过程追踪（运算优先级、变量赋值追踪、输入输出追踪、管线顺序），三个代码片段均已用 g++ -std=c++17 实测（输出分别为 2、12、6）；片段与数值与同节点其他稿全部不同。",
       "bookSection": "「编译运行与输入输出」小节：运算求值、变量赋值与输入输出过程追踪",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "task",
@@ -237,7 +255,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「物质与意识」1 段，题稿只测物质定义、第一性问题、意识本质与能动作用，不测联系发展、矛盾分析等后续目标。",
       "bookSection": "「物质与意识」讲解段（当日只读 1 段）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     },
     {
       "kind": "node",
@@ -256,7 +276,9 @@
       "revisionNote": "",
       "bookSection": "思想道德与法治",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-24"
+      "phase1Ledger": "phase1-read-24",
+      "phase1LedgerFile": "phase1-read-24.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-24.json"
     }
   ]
 }

@@ -29,7 +29,9 @@
       "revisionNote": "范围回归修订：原 manifest 把节点级目标（收敛必有界、有界不收敛、单调有界准则）误列为当日核心目标，五题实际只覆盖其中一部分；本版核心目标改为与当日「邻近性」范围对应的目标，题目内容不变（本就落在定义范围内）。",
       "bookSection": "「邻近性」小节（ε-N 定义部分）讲解与例题",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "node",
@@ -48,7 +50,9 @@
       "revisionNote": "",
       "bookSection": "罗尔与拉格朗日中值定理",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -71,7 +75,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第16讲「交错级数与绝对收敛」中「莱布尼茨判别」小节，题稿只测判别的三个条件、具体交错级数的收敛判断与条件收敛辨析，不测任意项级数的一般判别与幂级数（后续讲次内容）。",
       "bookSection": "第16讲「交错级数与绝对收敛」中「莱布尼茨判别」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "node",
@@ -90,7 +96,9 @@
       "revisionNote": "",
       "bookSection": "假设检验",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -114,7 +122,9 @@
       "revisionNote": "首版：h6 全程计划预写稿。本小步只读「算法与复杂度」中「问题规模」的本小节讲解与例题，题稿只测问题规模的含义、规模与 T(n) 的自变量关系、按给定规模统计频度，不测最好/最坏/平均复杂度与大 O 记号（属后续小步）。",
       "bookSection": "「算法与复杂度」中「问题规模」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -139,7 +149,9 @@
       "revisionNote": "",
       "bookSection": "1.2 系统层次结构",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -163,7 +175,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读「OPT」的本小节讲解与例题，题稿只测 OPT 的淘汰标准、缺页追踪、理论最优性与不可实现性，不测 FIFO/LRU 的细节与 Belady 现象（后续小步覆盖，仅在辨析层面提及方向区别）。",
       "bookSection": "「请求分页与页面置换」中「OPT」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -187,7 +201,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步范围 6.4 电子邮件（讲解p283–285），题稿按「数值/过程追踪」角度只测邮件收发三段链路的协议时序、服务器缓存时序、POP3 读取模式与网页邮箱变体，不测 DNS、HTTP 连接方式与 FTP 双连接（其他小步已覆盖）。",
       "bookSection": "「电子邮件」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "node",
@@ -206,7 +222,9 @@
       "revisionNote": "",
       "bookSection": "句子主干与基本成分",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -230,7 +248,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步为「时态、语态与非谓语」第 1 小步（基础），题稿只测定义与要素：过去完成时的时间锚点、被动语态的构成与选用、不定式作目的状语、分词的逻辑主语，不测从句内容（english-132 起才学）。",
       "bookSection": "「时态、语态与非谓语」第 1 小步：谓语时态与非谓语逻辑主语的讲解与例句",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     },
     {
       "kind": "task",
@@ -254,7 +274,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 20 份，再入角度档位第 5 档「场景应用」但素材全新：报错处理顺序、拷贝 exe 直接运行、为固定输出补输入、验证做法与读入失败处置，情境与第 5、15 份稿不同。",
       "bookSection": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-16"
+      "phase1Ledger": "phase1-read-16",
+      "phase1LedgerFile": "phase1-read-16.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-16.json"
     }
   ]
 }

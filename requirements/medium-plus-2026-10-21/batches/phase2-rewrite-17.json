@@ -28,7 +28,9 @@
       "revisionNote": "范围回归修订：原 manifest 五题全部挂在 G2 一个目标上，其余四个目标（含当日未读小节的收敛必有界、单调有界准则）空挂；本版核心目标改为与当日「邻近性」范围对应的目标并保证五题全覆盖，题目内容不变（本就落在定义范围内）。",
       "bookSection": "「邻近性」小节（ε-N 定义部分）讲解与例题",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "node",
@@ -47,7 +49,9 @@
       "revisionNote": "",
       "bookSection": "柯西中值定理与洛必达法则",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "task",
@@ -70,7 +74,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；本小步只读第16讲「幂级数与函数展开」中「收敛半径」小节，题稿只测半径的含义、比值法求半径、平移与缺项型半径，不测端点敛散性的具体判定与函数展开（同小节后续小步内容）。",
       "bookSection": "第16讲「幂级数与函数展开」中「收敛半径」的本小节讲解与例题",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "node",
@@ -89,7 +95,9 @@
       "revisionNote": "",
       "bookSection": "算法与复杂度",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "task",
@@ -113,7 +121,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮）。本小步回看「算法与复杂度」的适用条件与易混点，题稿测最好/最坏/平均三种复杂度的区分与加权平均、递归式逐层展开、大 O 定义的两要素；问题规模的含义与频度统计已由 cs-081#0 覆盖，本稿不重复。",
       "bookSection": "「算法与复杂度」中最好/最坏/平均复杂度、递归式展开与大 O 记号的适用条件（二轮回看）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "task",
@@ -138,7 +148,9 @@
       "revisionNote": "",
       "bookSection": "1.2 系统层次结构",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "task",
@@ -162,7 +174,9 @@
       "revisionNote": "首版：h6 全程计划二轮预写稿；本任务回看「请求分页与页面置换」的适用条件和易混点，题稿围绕成立前提、FIFO 与 Belady 异常、LRU 实现前提、工作集与抖动判定条件展开，不重复一轮稿（cs-114#0）已考的 OPT 定义与序列追踪，数值与访问序列全新。",
       "bookSection": "「请求分页与页面置换」整节回看：请求分页的前提机构、页面置换算法（FIFO/LRU）、抖动与工作集",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "task",
@@ -186,7 +200,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮回看「应用层」整体，本稿按「场景应用」角度出题，在具体情境中串用 DNS、HTTP、FTP、邮件协议与端口知识；场景与素材均与四个基础小步题稿不同，不重复其题干与数值。",
       "bookSection": "「应用层」整体回看：DNS、HTTP、邮件与FTP的适用条件和易混点（二轮）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "node",
@@ -205,7 +221,9 @@
       "revisionNote": "",
       "bookSection": "时态、语态与非谓语",
       "briefFile": "",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "task",
@@ -229,7 +247,9 @@
       "revisionNote": "首版：h6 全程计划预写稿；二轮任务，回看「时态、语态与非谓语」的适用条件和易混点：过去完成时的前提、被动语态的前提、分词逻辑主语一致前提、主将从现前提；例句全部换新，与基础第 1 小步稿（h6-2026-11-05-english-131-s0）不撞题。",
       "bookSection": "「时态、语态与非谓语」的适用条件与易混点回看（时态锚点、语态前提、逻辑主语、主将从现）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     },
     {
       "kind": "task",
@@ -253,7 +273,9 @@
       "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 21 份，再入角度档位第 1 档「定义与要素」但素材全新：考编译、变量、语句、std::endl 的定义与文件内容配对，与第 6、11、16 份稿（工具职责、预处理、源/可执行文件、std::、cin/cout）的具体定义内容不重复。",
       "bookSection": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）",
       "briefFile": "drafts/_authoring-briefs-h6/batch-*.json",
-      "phase1Ledger": "phase1-read-17"
+      "phase1Ledger": "phase1-read-17",
+      "phase1LedgerFile": "phase1-read-17.json",
+      "phase1LedgerPath": "F:\\学习app\\requirements\\medium-plus-2026-10-21\\ledger\\phase1-read-17.json"
     }
   ]
 }
