@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W15",
   "assessmentId": "assess-h6-2027-04-13-cpp-keep-w15-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 15 份，角度档位第 5 档「场景应用」但素材全新：报错处置、重复运行、两行输出写法、交付文件选择、现象—做法配对，情境与第 5、10 份稿不同。",
+  "revision": 2,
+  "revisionNote": "第 2 轮改写（medium-plus-2026-10-21 阶段二）：五题全部重新处理，重点是把干扰项从「明显不成立的动作」换成真实存在的错误改法，并让每题都要求一次具体推演。q1 由「报错后选一个修复动作」改为给出一段会报 'x' was not declared in this scope 的真实代码，四个选项分别是改名、只赋值、声明位置放错、补声明——只有补声明真正产生声明，其余三条各有一句可复现的报错原文；q2 由「再运行一次即可」改为分辨「改数据」与「改程序」：同一次运行用不同输入、改源码不重编译、改 exe 文件名、以为要删掉重编，四项各自对应一条实测结果；q3 题面与答案不变，仅在解析里补一条 std::endl 的同题对照并写上三段实测 stdout 字节（可复算）；q4 由「指出哪个文件能运行」改为按交付要求做条件选择，同一批文件在「交可执行文件」与「交源码」两种要求下要交的东西不同；q5 由「现象—做法配对」改为给出真实代码后逐项判断改动效果，四个选项分别是改运算符优先级、正常运行结果、删读入项、删换行符，正确项位置不再固定在前三。本卷承担「转义序列与运算符方向」，兄弟卷 h6-2027-03-18-cpp-keep-w11 的 q3 承担「多条输出语句的拼接与分隔」，分工写入本说明。当日范围与任务指纹未变，仍只测「编译运行与输入输出」已学范围；逐题用时由 3.5 分钟调整为 9.5 分钟。",
   "scope": {
     "fingerprint": "91fbdb3a03e4",
     "scopeVersion": "v1",
@@ -29,47 +29,51 @@
   "coreGoals": [
     {
       "id": "G1",
-      "text": "会根据「名字未声明」的报错选择正确的修复做法"
+      "text": "会在一段代码里分层定位编译期错误（声明层、语法层），并给出对应修法"
     },
     {
       "id": "G2",
-      "text": "会判断「再试一组输入」时的正确操作"
+      "text": "会判断哪些改动必须重新编译、哪些只需要重新运行"
     },
     {
       "id": "G3",
-      "text": "会为两行显示的输出选择正确的写法"
+      "text": "会为两行输出选择正确写法，并推演改写某一行后输出或编译结果的变化"
     },
     {
       "id": "G4",
-      "text": "会分辨「能直接运行的程序」对应哪个文件"
+      "text": "会按交付要求选择该交的文件，并说明选它的理由"
+    },
+    {
+      "id": "G5",
+      "text": "会按运算符优先级判断表达式如何结合，并识别未初始化变量带来的未定义行为"
     }
   ],
   "questions": [
     {
       "id": "h6-2027-04-13-cpp-keep-w15-q1",
-      "type": "单选",
-      "mode": "推断",
+      "type": "多选",
+      "mode": "执行",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-13-cpp-keep-w15-q2",
-      "type": "单选",
-      "mode": "推断",
+      "type": "多选",
+      "mode": "执行",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-13-cpp-keep-w15-q3",
@@ -81,12 +85,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-13-cpp-keep-w15-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": [
         "G4"
@@ -94,36 +98,36 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-13-cpp-keep-w15-q5",
       "type": "多选",
-      "mode": "推断",
+      "mode": "执行",
       "currentGoals": [
-        "G1",
-        "G2",
-        "G4"
+        "G3",
+        "G5"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
+    "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；题面中的代码片段为本次自编并已用 g++ -std=c++17 -Wall -Wextra 实际编译运行；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [1]；与实测「未声明变量报 'x' was not declared in this scope」一致；答案 [2]；与「可执行文件可重复运行」的节点讲解一致；答案 [2]；g++ 实测输出两行 Tom、12；答案 [3]；与节点「源文件≠程序」的讲解一致；答案 [0,1,2]；错误项与「exe 是机器指令非文本」矛盾。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "逐题实跑 g++ -std=c++17 -Wall -Wextra（MinGW-w64 g++ 8.1.0），编译片段与变体各存一份 .cpp，把 stdout 抓成字节串核对。q1：原片段编译报错 'x' was not declared in this scope（退出码 1）；补 int x = 0; 的版本退出码 0 且无警告；改名 X 的版本报错变为 'X' was not declared in this scope；只写 x = 5; 的版本在赋值行报同一个错；把声明挪到使用之后的版本仍在读入行报错。q2：编译出 sum.exe，用输入文件分别喂 3 4 与 10 20，两次输出 7 与 30；把同一份源码的加号改成减号并重新编译，新 exe 对 10 20 输出 -10，而未重新编译的旧 exe 仍输出 30；把 sum.exe 改名为 sum2.exe 后运行，对 10 20 仍输出 30。q3：四个选项各编译运行一次——>> 方向的版本编译失败，报 no match for 'operator>>' (operand types are 'std::ostream' and 'const char [5]')；\"Tom 12\" 版本 stdout 字节 54-6F-6D-20-31-32；\"Tom\\n\"<<12 版本字节 54-6F-6D-0D-0A-31-32；\"Tom\\\\n12\" 版本字节 54-6F-6D-5C-6E-31-32；另补 std::endl 对照版本，字节同为 54-6F-6D-0D-0A-31-32。q4：读取 sum.exe 前两字节为 4D-5A（MZ，PE 可执行文件头），与「交的是可执行文件」这一要求对应。q5：原程序喂入 2 3 时 stdout 字节 35-0D-0A；删掉 << '\\n' 的版本字节为 35；删掉 >> b 的版本编译时给出警告 'b' may be used uninitialized [-Wmaybe-uninitialized]，本次运行输出 2 但属不确定结果；把 >> b 改成 >> a + b 的版本编译失败，报 no match for 'operator>>' (operand types are 'std::istream' and 'int')。",
+    "result": "5 题答案与解析复核一致：q1=[1,3]、q2=[0,3]、q3=[2]、q4=[2,3]、q5=[1,3]。四选项互异；五题答案位置依次为 {1,3}、{0,3}、{2}、{2,3}、{1,3}，覆盖 0、1、2、3 四个下标。每道错项的错因都对应一条实测得到的报错原文或字节序列，没有一条靠「这样做显然不对」来排除。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
+      "未初始化变量 b 的具体读数不可预测，本轮实测的那一次输出 2 不作任何保证",
       "同节点其余日期题稿的具体题目内容以各稿文件为准"
     ]
   },

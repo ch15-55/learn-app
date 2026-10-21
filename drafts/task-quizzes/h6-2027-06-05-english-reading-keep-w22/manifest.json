@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W22",
   "assessmentId": "assess-h6-2027-06-05-english-reading-keep-w22-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「典型错误辨析（第8份，素材全新）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "第 2 轮改写（medium-plus-2026-10-21 阶段二）：五题全部实质重写，并整份更换了自编例句。原卷四条例句都是 6–8 词短句，题干又先写明「典型误判：把 X 当成 Y」，把待排除的方向一并交给考生，且多选答案集合恒为 {0,1,2}（错项固定在末位），与同节点 12 份周更卷同形。本轮改为：四句自编长句（23–29 词，见 materials.sharedText，仍标注自编、非真题原文）；q1 在一个长句里同时判别定语从句与多个介词短语的挂靠对象；q2 在多层嵌套中定位全句谓语并区分施事者与原因状语；q3 改用 find + 宾语后形容词（避开兄弟卷的 kept + 形容词 句型），用被动改写判定宾补；q4 在同一句里并列复合宾语与双宾两种结构，各做一次检验；q5 改为逐项重新做「删修饰 + 检验主干」，四个选项统一成「删去 <引号内片段> 后剩下的是不是完整句子」的同一模板，其中两个错项分别卡在「删掉谓语」与「删掉双宾的直接宾语」。本轮同时修掉两处硬伤：q5 原答案标成 [1,2]，与解析自身的判定（选项0 成立、选项2 错误）相反，正确集合应为 [0,1]；q3 原选项长度正确项均长 98 字、错项均长 45 字，长度比 2.18 超过 1.6 的泄答阈值，已把两个错项改写为同样长度的实质性误解（就近判定的定语读法、把说服力当发现方式）。五题答案集合为 {0,2}、{0,1}、{0,2}、{0,1}、{0,1}，正确项平均长度 ÷ 错项平均长度分别为 1.14、1.45、1.10、1.46、1.01，均在 1.6 阈值内。难度改判为 q1=2、q2=3、q3=2、q4=3、q5=2。当日范围与任务指纹未变，仍只测「句子主干与基本成分」已学范围；逐题用时由 5.5 分钟调整为 11.0 分钟。",
   "scope": {
     "fingerprint": "52ab43c4f74e",
     "scopeVersion": "v1",
@@ -47,7 +47,7 @@
   "questions": [
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": [
         "G1"
@@ -55,12 +55,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": [
         "G2"
@@ -68,12 +68,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": [
         "G3"
@@ -81,12 +81,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": [
         "G4"
@@ -94,39 +94,42 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G1",
+        "G2",
+        "G3",
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
     "materials": {
       "sharedTextId": "h6-2027-06-05-english-reading-keep-w22-text-1",
-      "note": "自编精读例句（4句），非用户当日真题文章"
+      "note": "自编精读例句（4句，23–29 词），非用户当日真题文章、非任何真题原文"
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
+    "method": "逐题对自编的四句长句做成分标注并核验。句1：定语从句 who had been waiting outside the committee room for nearly two hours （限定 the secretary，删去后 The secretary finally handed ... 仍完整）、两个修饰 waiting 的状语（outside the committee room、for nearly two hours）、介宾结构 handed the draft report to the new chairman 与时间状语从句 after the meeting had been adjourned；句2：定语从句 that the research team submitted last month、全句被动谓语 has been criticized、施事者状语 by several reviewers、原因状语 for its unclear methodology and its reliance on a single small sample；句3：found 的宾语 the arguments of her colleague、宾补 surprisingly persuasive（被动改写 The arguments were found surprisingly persuasive 通顺）、时间状语从句 once the supporting data had been presented in full detail at the conference；句4：复合宾语 made the patient take the medicine（被动改写 The patient was made to take the medicine 通顺）、双宾 gave the same patient a written schedule（to 改写 gave a written schedule to the same patient 句意不变）以及两个状语的挂靠点。q5 的四个选项各写出删去前后的完整句子并逐一核对：句1 删从句→主干完整（真），句3 删时间状语从句→主干完整（真），句2 删 has been criticized→只剩名词短语、缺谓语（假），句4 删 a written schedule→只剩间接宾语、缺被给的东西（假）。四个句子的词数用空格计数分别为 29、27、23、24 词。全部材料为本次自编，materials.note 已标注「非用户当日真题文章、非任何真题原文」。用脚本按「正确项平均长度 ÷ 错项平均长度」逐题复算长度比。",
+    "result": "5 题答案与解析复核一致：q1=[0,2]、q2=[0,1]、q3=[0,2]、q4=[0,1]、q5=[0,1]。四选项互异；五题答案位置依次为 {0,2}、{0,1}、{0,2}、{0,1}、{0,1}，覆盖 0、1、2 三个下标。长度比逐题复算为 1.14、1.45、1.10、1.46、1.01，全部 ≤ 1.6。原卷四条例句已整体替换为本次自编的四句长句，materials 已在五题中同步写全同一份 sharedText。q5 答案由原稿的 [1,2] 改为 [0,1]（原稿与解析自述相反，属实质错误）；q3 两个错项已改写为等长选项，长度比由 2.18 降到 1.10。",
     "unverifiedFacts": [
-      "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
-      "本组例句为自编，非用户当日所读真题文章原文"
+      "四句例句均为本轮自编，未对照任何真题原文，不声称来自真题或任何教辅",
+      "英语一阅读的题源材料未提供，本卷只做句子成分层面的辨析，不涉及篇章主旨或作者态度",
+      "q5 各选项引用的剩余片段按原句逐字抄写，尚未由第三方以英语母语者视角复核表述是否自然"
     ]
   },
   "prewritten": true,

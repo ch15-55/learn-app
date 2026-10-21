@@ -5,99 +5,102 @@
   "questions": [
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q1",
-      "prompt": "句1 典型误判：把 beside the window 当成修饰 waved 的状语。正确辨析是：",
+      "prompt": "句1：\"The secretary who had been waiting outside the committee room for nearly two hours finally handed the draft report to the new chairman after the meeting had been adjourned.\" 下列判断正确的有？",
       "options": [
-        "beside the window 修饰 waved，是地点状语；at us 是定语",
-        "beside the window 是宾语，waved 的承受者",
-        "beside the window 与 at us 都是定语，共同修饰 the woman",
-        "它紧跟 the woman、限定指哪位女士，是定语；修饰 waved 的状语是 at us"
+        "who had been waiting outside the committee room for nearly two hours 是修饰 the secretary 的定语从句，不是状语",
+        "outside the committee room 与 for nearly two hours 都是修饰 the secretary 的定语，与 the secretary 构成限定关系",
+        "to the new chairman 是介词短语形式的间接宾语，the draft report 才是直接宾语",
+        "outside the committee room 限定的是哪位秘书，属定语"
       ],
       "answers": [
-        3
+        0,
+        2
       ],
-      "explanation": "证据句：句1。beside the window 紧跟主语名词 the woman，起限定作用——指「窗边的那位女士」，移走后不知说谁，这是定语特征；waved 是不及物动词，修饰它的是 at us（朝我们）与 cheerfully（高兴地）两个状语。「beside the window 修饰 waved，是地点状语；at us 是定语」这一项把两读判反：at us 回答「朝谁挥手」，是状语；「beside the window 是宾语，waved 的承受者」这一项错：waved 不及物，没有宾语，介词短语也不能作宾语；「beside the window 与 at us 都是定语，共同修饰 the woman」这一项错：at us 与 the woman 无限定关系，它是修饰 waved 的状语。当前知识起作用的一步：同一类介词短语的两读辨析，用「移走是否变义」定归属。复习定位：句子主干与基本成分 · 复看「介词短语定/状两读」，把句1 的三个介词短语分别标注。",
+      "explanation": "【正确】「who had been waiting outside the committee room for nearly two hours 是修饰 the secretary 的定语从句，不是状语」这一项成立：句1 的主干是 The secretary ... finally handed the draft report to the new chairman ...，从句的逻辑主语是 the secretary（是这位秘书在等），限定「是哪一位秘书」，属限定性定语从句；若读成状语，句子就变成「这位秘书一直在某个地方等」，限定作用与句意都不同。「to the new chairman 是介词短语形式的间接宾语，the draft report 才是直接宾语」这一项成立：handed the draft report to the new chairman 中，被交出去的是 the draft report（直接宾语），接受者是 to the new chairman（介词短语形式的间接宾语）；能改写成 handed the draft report to the new chairman 而句意不变，正是间接宾语的检验标志。\n【错项】「outside the committee room 与 for nearly two hours 都是修饰 the secretary 的定语，与 the secretary 构成限定关系」这一项错误：这两个介词短语位于从句内部，修饰的是从句的谓语 waiting，回答「在哪儿等」「等了多久」，属状语；限定「是哪位秘书」的是整个 who had been waiting ... 这个定语从句，二者层次不同，删掉这两个介词短语后从句与全句仍然成立。「outside the committee room 限定的是哪位秘书，属定语」这一项错误：同一处介词短语被误判了两次，outside the committee room 只交代等待的地点，不提供限定信息；把它当定语，是把从句内的状语提升成了主句层面的限定成分。\n【考点】当前知识用在两处：一是「介词短语的定/状两读」——先判断它跟被限定的名词（the secretary）走，还是跟谓语（waiting）走；二是「双宾与介词宾语的检验」——用 to 改写判断 the draft report 与 to the new chairman 谁是被传递的东西。两处都得先确定修饰对象或受事对象，再贴成分标签。\n【复习定位】句子主干与基本成分 · 复看「介词短语的定/状两读」与「双宾与介词宾语」，对句1 的三个介词短语（outside the committee room、for nearly two hours、to the new chairman）和一个定语从句各做一次「删去是否仍完整」检验，把结论记成「修饰对象—成分」两栏表。",
       "materials": {
         "sharedTextId": "h6-2027-06-05-english-reading-keep-w22-text-1",
-        "sharedText": "句1: The woman beside the window waved at us cheerfully.\n句2: The children kept the room clean all day.\n句3: The player who scored the goal celebrated loudly.\n句4: The waiter brought the guest a glass of water.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The secretary who had been waiting outside the committee room for nearly two hours finally handed the draft report to the new chairman after the meeting had been adjourned.\n句2: The proposal that the research team submitted last month has been criticized by several reviewers for its unclear methodology and its reliance on a single small sample.\n句3: The professor found the arguments of her colleague surprisingly persuasive once the supporting data had been presented in full detail at the conference.\n句4: The nurse made the patient take the medicine on time, and the doctor gave the same patient a written schedule for the following week.",
+        "note": "自编精读例句（4句，23–29 词），非用户当日真题文章、非任何真题原文；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q2",
-      "prompt": "句3 典型误判：把 scored 当全句谓语。正确辨析是：",
+      "prompt": "句2：\"The proposal that the research team submitted last month has been criticized by several reviewers for its unclear methodology and its reliance on a single small sample.\" 下列判断正确的有？",
       "options": [
-        "scored 与 celebrated 并列，都是全句谓语",
-        "scored 是全句谓语，celebrated 是它的宾补",
-        "celebrated 是全句谓语；scored 只是定语从句内的谓语",
-        "the goal 是全句宾语，scored 属系动词用法"
+        "全句谓语是 has been criticized，the proposal 是主语",
+        "that the research team submitted last month 是修饰 the proposal 的定语从句，其中的 submitted 不是全句谓语",
+        "last month 修饰的是 has been criticized，而不是 submitted",
+        "by several reviewers 是方式状语，说明批评是用何种方式进行的"
       ],
       "answers": [
-        2
+        0,
+        1
       ],
-      "explanation": "证据句：句3。who scored the goal 是修饰 the player 的定语从句，scored 只在从句内部陈述 who；全句陈述对象是 the player，谓语是 celebrated——不及物用法，loudly 是方式状语；剥离从句后 The player celebrated loudly 仍完整。「scored 与 celebrated 并列，都是全句谓语」这一项错：并列谓语须由并列连词连接且同处一个陈述层，两句动词分属从句与主句；「scored 是全句谓语，celebrated 是宾补」这一项错：celebrated 是动词，不是补充身份或状态的形容词/名词，谈不上宾补；「the goal 是全句宾语，scored 是系动词」这一项错：the goal 只是从句内部 scored 的宾语，scored 是行为动词不是系动词。当前知识起作用的一步：全句谓语只认主句陈述层的限定动词。复习定位：句子主干与基本成分 · 复看「从句动词不升格」易错点，把句3 两个动词标出所属层。",
+      "explanation": "【正确】「全句谓语是 has been criticized，the proposal 是主语」这一项成立：全句陈述的对象是 the proposal（那个提案），对它作出的陈述是 has been criticized（受到批评）；剥去定语从句后 The proposal has been criticized by several reviewers for its unclear methodology ... 主干完整。「that the research team submitted last month 是修饰 the proposal 的定语从句，其中的 submitted 不是全句谓语」这一项成立：submitted 只在从句内部陈述「研究团队提交了什么」，与主句的 has been criticized 分处两个陈述层。\n【错项】「last month 修饰的是 has been criticized，而不是 submitted」这一项错误：last month 位于从句内部、紧跟 submitted，修饰的是「提交」这一动作的时间；主句是被动结构，by several reviewers 已经标出动作的发出者，不靠时间状语补足。「by several reviewers 是方式状语，说明批评是用何种方式进行的」这一项错误：by 引导的是动作的发出者（施事者），不是方式；读成方式状语等于把那几位评审者当成「批评的方式」而不是批评的人。\n【考点】当前知识用在「全句谓语只认主句陈述层的限定动词」这一步：被动结构里的助动词与过去分词要合起来看作一个谓语，不能只取其中一个动词，也不能把从句里的 submitted 升格成全句谓语。\n【复习定位】句子主干与基本成分 · 复看「谓语识别与从句动词不升格」，对句2 剥去定语从句写出主干，再把 by 短语与 for 短语分别归到「施事者」与「原因」两类状语上。",
       "materials": {
         "sharedTextId": "h6-2027-06-05-english-reading-keep-w22-text-1",
-        "sharedText": "句1: The woman beside the window waved at us cheerfully.\n句2: The children kept the room clean all day.\n句3: The player who scored the goal celebrated loudly.\n句4: The waiter brought the guest a glass of water.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The secretary who had been waiting outside the committee room for nearly two hours finally handed the draft report to the new chairman after the meeting had been adjourned.\n句2: The proposal that the research team submitted last month has been criticized by several reviewers for its unclear methodology and its reliance on a single small sample.\n句3: The professor found the arguments of her colleague surprisingly persuasive once the supporting data had been presented in full detail at the conference.\n句4: The nurse made the patient take the medicine on time, and the doctor gave the same patient a written schedule for the following week.",
+        "note": "自编精读例句（4句，23–29 词），非用户当日真题文章、非任何真题原文；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q3",
-      "prompt": "句2 典型误判：把 clean 当定语。句2 \"The children kept the room clean all day.\" 的正确辨析要点是：",
+      "prompt": "句3：\"The professor found the arguments of her colleague surprisingly persuasive once the supporting data had been presented in full detail at the conference.\" 下列判断正确的有？",
       "options": [
-        "clean 说明 the room 被保持的状态，是宾语补足语而非定语",
-        "clean 紧跟名词 the room 出现，所以一定是定语",
-        "clean 说明 kept 这个动作的方式，属于方式状语",
-        "clean 是表语，说明主语 the children 的品质"
+        "surprisingly persuasive 在本句中是宾语补足语，被动改写为 The arguments were found surprisingly persuasive 成立",
+        "persuasive 出现在 the arguments of her colleague 之后，按宾语后形容词的位置就近判定，它一定是修饰 the arguments 的定语",
+        "once the supporting data had been presented in full detail at the conference 是时间状语从句，其中 presented 不是全句谓语",
+        "persuasive 说明的是「教授发现」这一动作的方式或途径，属于方式状语，所以 the arguments of her colleague 只是 found 的状语而不是宾语"
       ],
       "answers": [
-        0
+        0,
+        2
       ],
-      "explanation": "证据句：句2。kept（保持）带宾语 the room，clean 补充「房间被保持干净」这一状态，是宾语补足语；被动检验成立：The room was kept clean。定语须直接限定名词本身，而 clean 表达的是动作维持的状态。「clean 紧跟名词 the room，所以一定是定语」这一项错：宾语后的形容词有两读，紧跟名词不自动成为定语，要看它是否补充状态；「clean 说明 kept 这个动作的方式，是方式状语」这一项错：方式状语回答「怎么保持」，clean 说的是房间的状态；「clean 是表语，说明主语 the children 的品质」这一项错：干净的是房间不是孩子，clean 与主语没有陈述关系。当前知识起作用的一步：宾语后形容词先按「状态补充」检验，用被动句确认宾补。复习定位：句子主干与基本成分 · 复看「宾语后形容词的两读」，用句2 做被动检验并记录结论。",
+      "explanation": "【正确】「surprisingly persuasive 在本句中是宾语补足语，被动改写为 The arguments were found surprisingly persuasive 成立」这一项成立：found 后的 the arguments of her colleague 是宾语，persuasive 补充的是「这些论证被看成怎样」这一状态；被动改写 The arguments were found surprisingly persuasive 通顺，正是宾语补足语的标志。「once the supporting data had been presented in full detail at the conference 是时间状语从句，其中 presented 不是全句谓语」这一项成立：该从句说明「在数据被完整展示之后」这一时间条件，presented 只在从句内部作谓语，全句谓语仍是 found。\n【错项】「persuasive 出现在 the arguments of her colleague 之后，按宾语后形容词的位置就近判定，它一定是修饰 the arguments 的定语」这一项错误：宾语之后的形容词本来就有定语与宾补两读，「在宾语后面」只说明位置，不决定是哪一种读法；读成定语会把「教授认为这些论证有说服力」变成「她同事那些有说服力的论证」，句意已经改变，必须靠被动改写检验才能定。「persuasive 说明的是「教授发现」这一动作的方式或途径，属于方式状语，所以 the arguments of her colleague 只是 found 的状语而不是宾语」这一项错误：方式状语回答「怎么发现」，而 persuasive 说的是论证本身的说服力；found 的宾语正是 the arguments of her colleague，状语不会占住这个位置。\n【考点】当前知识用在「宾语后形容词先按状态补充检验、再用被动改写确认」这一步：只凭位置不能判定定语与宾补，必须能把 The arguments were found surprisingly persuasive 读通。\n【复习定位】句子主干与基本成分 · 复看「宾语后形容词的两读」，对句3 的 persuasive 做一次被动改写，并把两读各自的句意差别与判定依据分别记下来。",
       "materials": {
         "sharedTextId": "h6-2027-06-05-english-reading-keep-w22-text-1",
-        "sharedText": "句1: The woman beside the window waved at us cheerfully.\n句2: The children kept the room clean all day.\n句3: The player who scored the goal celebrated loudly.\n句4: The waiter brought the guest a glass of water.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The secretary who had been waiting outside the committee room for nearly two hours finally handed the draft report to the new chairman after the meeting had been adjourned.\n句2: The proposal that the research team submitted last month has been criticized by several reviewers for its unclear methodology and its reliance on a single small sample.\n句3: The professor found the arguments of her colleague surprisingly persuasive once the supporting data had been presented in full detail at the conference.\n句4: The nurse made the patient take the medicine on time, and the doctor gave the same patient a written schedule for the following week.",
+        "note": "自编精读例句（4句，23–29 词），非用户当日真题文章、非任何真题原文；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q4",
-      "prompt": "句4 误判为宾补结构时，句4 \"The waiter brought the guest a glass of water.\" 的辨析依据是：",
+      "prompt": "句4：\"The nurse made the patient take the medicine on time, and the doctor gave the same patient a written schedule for the following week.\" 下列判断正确的有？",
       "options": [
-        "the guest 说明 a glass of water 的身份，是宾语补足语",
-        "the guest 是句子的主语，waiter 是间接宾语",
-        "a glass of water 是宾语补足语，the guest 是直接宾语",
-        "the guest 表示「带给谁」，可改写为 to 短语，是间接宾语"
+        "made the patient take the medicine 是复合宾语结构，take the medicine 是宾补，被动改写为 The patient was made to take the medicine 成立",
+        "gave the same patient a written schedule 是双宾结构，the same patient 是间接宾语，a written schedule 是直接宾语",
+        "本句中 the patient、take the medicine 与 the same patient 都是直接宾语，a written schedule 是宾语补足语",
+        "on time 与 for the following week 都修饰 made，说明医生开这两张处方与安排的时间"
       ],
       "answers": [
-        3
+        0,
+        1
       ],
-      "explanation": "证据句：句4。brought（带来）带双宾语：the guest 回答「带给谁」，能改写为 brought a glass of water to the guest 而句意不变——这是间接宾语的检验标志；a glass of water 是被传递的东西，作直接宾语。「the guest 说明 a glass of water 的身份，是宾语补足语」这一项错：the guest 不是水杯的身份或状态，而是接受者；「the guest 是主语，waiter 是间接宾语」这一项错：主语是 the waiter，the guest 在谓语之后作宾语；「a glass of water 是宾语补足语，the guest 是直接宾语」这一项错：a glass of water 是传递物，作直接宾语，宾补应说明宾语的身份/状态而非动作对象。当前知识起作用的一步：用 to 改写检验间接宾语，与宾补划清界限。复习定位：句子主干与基本成分 · 复看「双宾 vs 宾补」辨析，把句4 做一次 to 改写检验。",
+      "explanation": "【正确】「made the patient take the medicine 是复合宾语结构，take the medicine 是宾补，被动改写为 The patient was made to take the medicine 成立」这一项成立：make 后的 the patient 与 take the medicine 一起构成复合宾语，take the medicine 说明「让病人做什么」；被动改写成 The patient was made to take the medicine 后意思不变，这正是复合宾语与宾补的标志。「gave the same patient a written schedule 是双宾结构，the same patient 是间接宾语，a written schedule 是直接宾语」这一项成立：give 的两个宾语一前一后，the same patient 回答「给谁」，a written schedule 是被给出的东西（直接宾语）；改写成 gave a written schedule to the same patient 句意不变，这是间接宾语的检验标志。\n【错项】「本句中 the patient、take the medicine 与 the same patient 都是直接宾语，a written schedule 是宾语补足语」这一项错误：这句话把三种结构混在了一起——复合宾语中的前项 the patient 与后项 take the medicine 并不是两个直接宾语，双宾中的 the same patient 是间接宾语，a written schedule 才是直接宾语；本句没有任何一处是宾语补足语。「on time 与 for the following week 都修饰 made，说明医生开这两张处方与安排的时间」这一项错误：on time 紧跟 take the medicine，说明的是「服药的时间」；for the following week 修饰 written schedule（书面安排覆盖的时间），两者都挂在各自的动词或名词上，与 made 无关。\n【考点】当前知识用在「同一份材料里要分别对复合宾语与双宾各做一次检验（被动改写 / to 改写）」这一步：两种句型的检验方法不同，不能把一种句型的结论套到另一种上。\n【复习定位】句子主干与基本成分 · 复看「双宾与宾补的辨析」，对句4 的 made 与 gave 各写一次改写检验，并把 on time、for the following week 两个状语的挂靠点分别标出。",
       "materials": {
         "sharedTextId": "h6-2027-06-05-english-reading-keep-w22-text-1",
-        "sharedText": "句1: The woman beside the window waved at us cheerfully.\n句2: The children kept the room clean all day.\n句3: The player who scored the goal celebrated loudly.\n句4: The waiter brought the guest a glass of water.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The secretary who had been waiting outside the committee room for nearly two hours finally handed the draft report to the new chairman after the meeting had been adjourned.\n句2: The proposal that the research team submitted last month has been criticized by several reviewers for its unclear methodology and its reliance on a single small sample.\n句3: The professor found the arguments of her colleague surprisingly persuasive once the supporting data had been presented in full detail at the conference.\n句4: The nurse made the patient take the medicine on time, and the doctor gave the same patient a written schedule for the following week.",
+        "note": "自编精读例句（4句，23–29 词），非用户当日真题文章、非任何真题原文；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-06-05-english-reading-keep-w22-q5",
-      "prompt": "回顾这组句子暴露的易错点，下列说法正确的有：",
+      "prompt": "把下列引号内标出的部分从对应的句子里删去后，剩下的部分仍然是完整句子的有？",
       "options": [
-        "句1 中 cheerfully 修饰 waved，是状语，不是定语",
-        "句3 的全句谓语 celebrated 是不及物用法，loudly 是状语",
-        "句2 的 all day 是时间状语，不属于主干",
-        "句4 的 a glass of water 与 the guest 都是直接宾语"
+        "句1 删去「who had been waiting outside the committee room for nearly two hours」后，剩下的是「The secretary finally handed the draft report to the new chairman after the meeting had been adjourned」这样的完整句子",
+        "句3 删去「once the supporting data had been presented in full detail at the conference」后，剩下的是「The professor found the arguments of her colleague surprisingly persuasive」这样的完整句子",
+        "句2 删去「has been criticized」后，剩下的是「The proposal that the research team submitted last month by several reviewers for its unclear methodology and its reliance on a single small sample」这样的完整句子",
+        "句4 中「the doctor gave the same patient a written schedule for the following week」删去「a written schedule」后，剩下的是「the doctor gave the same patient for the following week」这样的完整句子"
       ],
       "answers": [
         0,
-        1,
-        2
+        1
       ],
-      "explanation": "正确项「cheerfully 修饰 waved，是状语」：副词说明「挥得高兴」，修饰谓语；正确项「celebrated 是不及物用法，loudly 是状语」：celebrate 在此不接宾语，主干是 The player celebrated；正确项「all day 是时间状语，不属于主干」：剥去后 The children kept the room clean 仍完整。「句4 的 a glass of water 与 the guest 都是直接宾语」这一项错：a glass of water 是直接宾语，the guest 是间接宾语，两者功能不同，不能都算直接宾语。当前知识起作用的一步：状语与双宾的标注要在辨析后落笔，不能凭语感。复习定位：句子主干与基本成分 · 复看「状语识别与双宾标注」，把四句的状语和宾语分别清点一遍。",
+      "explanation": "【正确】「句1 删去「who had been waiting outside the committee room for nearly two hours」后，剩下的是完整句子」这一项成立：被删掉的是主语 the secretary 后面整个定语从句，剩下 The secretary finally handed the draft report to the new chairman after the meeting had been adjourned，主谓宾与两个状语都齐全，修饰成分被整体剥离，没有留下悬空的成分。「句3 删去「once the supporting data had been presented in full detail at the conference」后，剩下的是完整句子」这一项成立：被删掉的是时间状语从句，剩下 The professor found the arguments of her colleague surprisingly persuasive，主干与宾补都完整。\n【错项】「句2 删去「has been criticized」后，剩下的是完整句子」这一项错误：被删掉的正是主句的谓语，剩下的 The proposal that the research team submitted last month by several reviewers for its unclear methodology and its reliance on a single small sample 只是一个名词短语，没有谓语，不能成句；这也说明「定语从句可以整体删去」与「谓语不能删去」是两回事，不能把两者当成同一种删除。「句4 中「the doctor gave the same patient a written schedule for the following week」删去「a written schedule」后，剩下的是完整句子」这一项错误：被删掉的是双宾结构中的直接宾语，剩下的 the doctor gave the same patient for the following week 只有间接宾语与状语，give 后面缺了被给的东西，句子不成立。\n【考点】当前知识用在「剥修饰 + 检验主干」这一步，并且要把两种删法分开：删掉整体修饰（定语从句、状语从句）主干仍然完整，删掉谓语或直接宾语则句子不再成立。\n【复习定位】句子主干与基本成分 · 复看「删去修饰后核对主干」，对四句各做一次删除练习，并把「主干是否完整」与「句型是否改变」分成两栏分别记录。",
       "materials": {
         "sharedTextId": "h6-2027-06-05-english-reading-keep-w22-text-1",
-        "sharedText": "句1: The woman beside the window waved at us cheerfully.\n句2: The children kept the room clean all day.\n句3: The player who scored the goal celebrated loudly.\n句4: The waiter brought the guest a glass of water.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedText": "句1: The secretary who had been waiting outside the committee room for nearly two hours finally handed the draft report to the new chairman after the meeting had been adjourned.\n句2: The proposal that the research team submitted last month has been criticized by several reviewers for its unclear methodology and its reliance on a single small sample.\n句3: The professor found the arguments of her colleague surprisingly persuasive once the supporting data had been presented in full detail at the conference.\n句4: The nurse made the patient take the medicine on time, and the doctor gave the same patient a written schedule for the following week.",
+        "note": "自编精读例句（4句，23–29 词），非用户当日真题文章、非任何真题原文；本组题目为自编"
       }
     }
   ]

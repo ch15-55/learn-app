@@ -4,8 +4,8 @@
   "taskId": "h6:cs-111#r2",
   "assessmentId": "assess-h6-2027-03-17-cs-111-r2-v1",
   "nodeId": "cs-111",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本小步回看「同步与互斥」的适用条件和易混点，题稿测信号量取值含义、PV 追踪、管程组成与互斥方式、信号量实现互斥的 P/V 位置，素材（信号量初值、进程数）全新，不与基础稿 h6-2027-02-12-cs-111-s0（只测临界区与四准则）重复。",
+  "revision": 2,
+  "revisionNote": "第 2 轮改写（medium-plus-2026-10-21 阶段二）：五题全部实质重写。原卷 q1、q3、q4、q5 都是定义原句或固定结构复述，q2 虽难度够，但有一个干扰项「S=0」的错因按原文写法推不出该值，且与同节点知识点稿 cs-111-c1 同型换皮。本轮改为：q1 由给定的 P/V 过程推出 S 与队列长度的对应（多选）；q2 改为初值 1、三进程 P、P1 再 V 的完整追踪并重设四个选项，使每条错因都能一步步算出选项上的数值；q3 改为信号量与管程在同一段代码上的机制对比（多选）；q4 改为互斥信号量的「名额账」推演，从一段写错的代码推出 mutex 变成 2 与互斥失效；q5 改为同步型信号量（初值 0）的等待语义，考点与 q1 的互斥型取值含义分工。当日范围与任务指纹未变，仍限「同步与互斥」节点；逐题用时由 6.5 分钟调整为 10.0 分钟。",
   "scope": {
     "fingerprint": "a2e6c90ee158",
     "scopeVersion": "v1",
@@ -35,72 +35,87 @@
   "questions": [
     {
       "id": "h6-2027-03-17-cs-111-r2-q1",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-17-cs-111-r2-q2",
       "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-17-cs-111-r2-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-17-cs-111-r2-q4",
       "type": "单选",
-      "mode": "执行",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-17-cs-111-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第2章 进程与线程 → 同步与互斥 · 二轮回看适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python（fractions.Fraction）独立复算 q2 的 PV 追踪：初值 S=2，A/B/C/D 依次 P 得 1、0、−1、−2（C、D 阻塞），A 再 V 得 −1，等待进程数 = max(0, −S) = 1；三个干扰项分别对应「漏算 A 的 V 得 −2」「漏算 C/D 两次 P 得 1」「误以为唤醒后队列清空得 0」。q1 对照信号量取值含义逐项核对；q3 对照管程定义（共享数据+操作+同步控制封装、一次一个进程）核对；q4 推演初值 1 时四种 P/V 排列的效果（丢钥、多钥、只放不收）；q5 逐条核对 P/V 阻塞唤醒行为与管程自动互斥。",
-    "result": "q2 答案 S=−1、等待 1 复算成立，干扰项 −2/1/0 各有明确错源；其余四题答案与解析复核一致；四选项互异；单选4题、多选1题；答案下标覆盖 0/1/2/3；五题全部落在「同步与互斥」节点回看范围内，且不与基础稿（临界区四准则）重复",
+    "method": "用 Python 写了一段记录型信号量的逐步模拟（语义：P 先减一，减到负数则阻塞入队；V 先加一，再从队列中唤醒一个）并打印每一步的 S 与队列，核对了五题的所有数值与队列长度：q1 的 S 依次为 0、−1、0、1，队列依次为 []、[P2]、[]、[]；q2 的 S 依次为 0、−1、−2、−1，队列依次为 []、[P2]、[P2,P3]、[P3]；q4 的 mutex 依次为 0、1、2；并对每条干扰项写出能算出该选项值的错误路径——q2 的 −2 对应「漏算最后一次 V」（1−3=−2）、0 对应「把加一次与归还名额各算一次」（−2+1+1=0）、1 对应「误以为一次 V 补回初值」；q4 的 −1 对应「把两次 V 误当成少一次」、0 对应「误以为 V 可逆」、编译报错一项由语义（P/V 均为合法调用）排除。q1、q3、q5 为概念判断，逐条按 P/V 语义、管程定义与信号量适用范围核对，四项真伪与答案集合一致。",
+    "result": "5 题答案与解析复核一致：q1=[0,3]、q2=[1]（S = −1，1 个等待）、q3=[0,1]、q4=[2]（多释放一个名额，mutex 变为 2）、q5=[0,1]。四选项互异；五题答案位置依次覆盖 {0,3}、{1}、{0,1}、{2}、{0,1}，共出现 0、1、2、3 四个下标。原稿 q2 那个推不出选项值的错因已删除，不再保留。",
     "unverifiedFacts": [
-      "王道指南信号量与管程小节具体页码未核实，manifest 留空",
-      "q4 的缓冲区共享情境为自编简化模型，只考 P/V 位置规则"
+      "王道指南「信号量与管程」小节的具体页码未核实，manifest 留空",
+      "q4 的缓冲区共享情境为自编简化模型，只考 P/V 位置规则，不代表任何具体同步原语的标准实现"
     ]
   },
   "prewritten": true,
