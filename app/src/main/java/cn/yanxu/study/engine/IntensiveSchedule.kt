@@ -187,13 +187,19 @@ object IntensiveSchedule {
     /**
      * 当天目标专注分钟：总容量的 90%，向下取整到 5 分钟。
      *
-     * 容量不足 30 分钟时返回 0 —— 那种情况不是"时间少"，而是"当天放不下英语"，
-     * 调用方必须按不可行记录精确原因，不能伪造安排。
+     * 容量不足 [ENGLISH_MIN_MINUTES] 分钟时返回 0 —— 那种情况不是"时间少"，
+     * 而是"当天放不下英语保底"，调用方必须按不可行记录精确原因，不能伪造安排。
+     *
+     * 2026-10-21 (R217-03)：英语每天 30 分钟是硬要求，90% 利用率不能把它压回去——
+     * 容量恰为 30 时，原来 [floor(30*0.9/5)*5] = 25；现改为
+     * `max(ENGLISH_MIN_MINUTES, floor(capacity*0.9/5)*5)`。
+     * 仍受 capacity 上限钳制，无法在越窗或虚构时长下硬撑。
      */
     fun targetMinutes(s: StudySnapshot, date: LocalDate, notBeforeMinute: Int = 0): Int {
         val capacity = grossCapacityMinutes(s, date, notBeforeMinute)
         if (capacity < ENGLISH_MIN_MINUTES) return 0
-        return ((capacity * TARGET_UTILIZATION).toInt() / 5) * 5
+        val soft = ((capacity * TARGET_UTILIZATION).toInt() / 5) * 5
+        return maxOf(ENGLISH_MIN_MINUTES, soft).coerceAtMost(capacity)
     }
 
     /**
@@ -203,8 +209,15 @@ object IntensiveSchedule {
      * - 数学日：高数 3 份、线代 2 份、概率 2 份；
      * - 408 日：计组 2.5 份、计网 2.5 份、数据结构 2 份、操作系统 2 份。
      *
-     * 容量较小时按合法容量收敛，不硬塞示例分钟数；
-     * 分不到一个完整内容块（< [MIN_BLOCK]）的分支放进 missingTracks，由调用方记内部原因。
+     * 2026-10-21 (R217-04)：旧实现按顺序给支分配，但每次循环都从已扣减的 rest 取 share、
+     * 分母却仍用原始 sum，后面支的份额被递减的分子压低；最后把剩余 rest 全部塞给首支。
+     * 新算法用**单趟最大余数法**：
+     *   1. 同份 rest + sum 算每支的精确浮点份额；
+     *   2. 向下取整得到 floor 份额；
+     *   3. 把每个余数 (≤ tracks) 派给当前小数部分最大的支；小数相同时轮转派发，
+     *      避免同权重的支被稳定排序抢光余量。
+     * 同权重在无其它约束时只差 1 分钟。容量较小时按合法容量收敛，分不到一个完整内容块
+     * （< [MIN_BLOCK]）的分支放进 missingTracks，由调用方记内部原因，不伪造安排。
      */
     fun allocate(target: Int, kind: DayKind): Allocation {
         val tracks = tracksOf(kind)
@@ -216,7 +229,7 @@ object IntensiveSchedule {
             target >= 180 -> 45
             else -> ENGLISH_MIN_MINUTES
         }.coerceAtMost(target)
-        var rest = target - english
+        val rest = target - english
         val weights = when (kind) {
             DayKind.MATH -> mapOf("math" to 3.0, "linear" to 2.0, "probability" to 2.0)
             DayKind.CS -> mapOf("co" to 2.5, "net" to 2.5, "ds" to 2.0, "os" to 2.0)
@@ -224,21 +237,29 @@ object IntensiveSchedule {
         val sum = weights.values.sum()
         val minutes = linkedMapOf<String, Int>("english" to english)
         val missing = mutableListOf<String>()
-        // 按权重从大到小先保证每一支都有内容块，再把余额补给最大的那支。
-        for (t in tracks.sortedByDescending { weights.getValue(it) }) {
-            if (rest < MIN_BLOCK) {
-                missing += t
-                continue
-            }
-            val share = (rest * weights.getValue(t) / sum).toInt()
-            val give = share.coerceAtLeast(MIN_BLOCK).coerceAtMost(rest)
-            minutes[t] = give
-            rest -= give
+        if (rest <= 0) {
+            return Allocation(minutes, tracks, "只够安排英语，今天没有主线支的份额")
         }
-        if (rest > 0) {
-            val key = minutes.entries.filter { it.key != "english" }.maxByOrNull { it.value }?.key
-            if (key != null) minutes[key] = minutes.getValue(key) + rest else minutes["english"] = english + rest
+        // 1) 各支精确浮点份额（共一份 rest + sum）。
+        val exact = tracks.associateWith { rest.toDouble() * weights.getValue(it) / sum }
+        // 2) 向下取整得到 floor 份额，剩余整数按小数部分从大到小循环派发。
+        val placed = tracks.associateWith { exact.getValue(it).toInt() }.toMutableMap()
+        var leftover = rest - placed.values.sum()
+        // round-robin over the sorted key list so that ties between branches don't pile on the first.
+        val order = tracks.sortedWith(
+            compareByDescending<Double> { exact.getValue(it) - placed.getValue(it).toDouble() }
+                .thenBy { tracks.indexOf(it) }
+        )
+        var roundIdx = 0
+        while (leftover > 0) {
+            val t = order[roundIdx % order.size]
+            placed[t] = placed.getValue(t) + 1
+            leftover -= 1
+            roundIdx += 1
         }
+        // 3) 记录没达到 MIN_BLOCK 的支为 missing；下面把缺的如实写进分配。
+        placed.forEach { (t, m) -> if (m < MIN_BLOCK) missing += t }
+        placed.forEach { (t, m) -> if (m > 0) minutes[t] = m }
         val note = if (missing.isEmpty()) ""
         else "容量不足以给 ${missing.joinToString("、")} 各安排一个完整内容块（每支至少 ${MIN_BLOCK} 分钟）"
         return Allocation(minutes, missing, note)

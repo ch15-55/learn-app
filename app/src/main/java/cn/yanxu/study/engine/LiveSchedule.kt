@@ -3,6 +3,8 @@ package cn.yanxu.study.engine
 import cn.yanxu.study.data.*
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.temporal.ChronoUnit
+import kotlin.math.floor
 
 /** Reassign existing work, never regenerate its content or its assessment identity. */
 data class LiveScheduleResult(
@@ -57,10 +59,51 @@ object LiveSchedule {
             return holidayAdjustedMinutes(base, s.inHoliday(day), s.academicCalendar()?.holidayMinutes ?: 0)
         }
 
+        // R217-02：自动生成任务跨天重排须核对目标日 dayKind 与该任务 track 的兼容性。
+        // 英语两条基础线、数学预备段、未归类 cs 与用户手工固定的例外任务不挑日；
+        // math/linear/probability 只能进数学日，co/net/ds/os 只能进 408 日。
+        val dayKindOverrides = s.record<Map<String, String>>(IntensiveSchedule.DAY_KIND_RECORD).orEmpty()
+        val anchorDate = IntensiveSchedule.anchor(s)
+        val nodesById = s.nodes.associateBy { it.id }
+        fun dayKindOf(date: LocalDate): IntensiveSchedule.DayKind {
+            IntensiveSchedule.DayKind.of(dayKindOverrides[date.toString()])?.let { return it }
+            val offset = ChronoUnit.DAYS.between(anchorDate, date)
+            return if (floor(offset.toDouble() / 2.0) * 2.0 == offset.toDouble())
+                IntensiveSchedule.DayKind.MATH else IntensiveSchedule.DayKind.CS
+        }
+        fun compatibleTrackDay(t: LearningTask, day: LocalDate): Boolean {
+            val n = nodesById[t.nodeId] ?: return true
+            val track = IntensiveSchedule.trackOf(n)
+            when {
+                track == "english-vocabulary" || track == "english-reading" -> return true
+                track == "preparation" || track == "unclassified-cs" -> return true
+                slotsByTask[t.id]?.manuallyMoved == true -> return true
+            }
+            val targetKind = dayKindOf(day)
+            return when (track) {
+                "math", "linear", "probability" -> targetKind == IntensiveSchedule.DayKind.MATH
+                "co", "net", "ds", "os" -> targetKind == IntensiveSchedule.DayKind.CS
+                else -> true
+            }
+        }
+        fun isEnglishTrack(t: LearningTask): Boolean {
+            val n = nodesById[t.nodeId] ?: return false
+            val track = IntensiveSchedule.trackOf(n)
+            return track == "english-vocabulary" || track == "english-reading"
+        }
+
         val placed = mutableListOf<Pair<LearningTask, TaskAssignment>>()
         var cursorDay = today
         var cursorMinute = notBefore
-        for (t in candidates) {
+        // R217-01：英语任务排在非英语任务之前，内部仍按原 (date, startMinute, id) 排序；
+        // 这样在 today 仅剩一个合法空档时，英语不会被非英语任务的 cursor 推到次日。
+        val ordered = candidates.sortedWith(compareBy<LearningTask>(
+            { if (isEnglishTrack(it)) 0 else 1 },
+            { it.date },
+            { slotsByTask[it.id]?.startMinute ?: 1440 },
+            { it.id }
+        ))
+        for (t in ordered) {
             var day = maxOf(today, cursorDay, LocalDate.parse(t.date))
             var found = false
             while (day <= end) {
@@ -90,6 +133,11 @@ object LiveSchedule {
                     found = true
                     break
                 }
+                // R217-02：日类型与 track 不兼容时直接跳到下一天，不靠改标签或假完成。
+                if (!compatibleTrackDay(t, day)) {
+                    day = day.plusDays(1)
+                    continue
+                }
                 day = day.plusDays(1)
             }
             // Keep the existing learning order: later prerequisites cannot jump an unplaced step.
@@ -98,11 +146,11 @@ object LiveSchedule {
         // Unplaced records remain intact in Room. Avoid colliding with their original unique
         // (date,node,kind) keys if an earlier task was moved onto one of those dates.
         while (placed.isNotEmpty()) {
-            val unplacedKeys = candidates.drop(placed.size).map { Triple(it.date, it.nodeId, it.kind) }.toSet()
+            val unplacedKeys = ordered.drop(placed.size).map { Triple(it.date, it.nodeId, it.kind) }.toSet()
             val conflict = placed.indexOfFirst { (t, _) -> Triple(t.date, t.nodeId, t.kind) in unplacedKeys }
             if (conflict < 0) break
             placed.subList(conflict, placed.size).clear()
         }
-        return LiveScheduleResult(placed.map { it.first }, placed.map { it.second }, candidates.drop(placed.size).map { it.id })
+        return LiveScheduleResult(placed.map { it.first }, placed.map { it.second }, ordered.drop(placed.size).map { it.id })
     }
 }
