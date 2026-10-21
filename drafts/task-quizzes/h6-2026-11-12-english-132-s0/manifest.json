@@ -4,8 +4,8 @@
   "taskId": "h6:english-132#0",
   "assessmentId": "assess-h6-2026-11-12-english-132-s0-v1",
   "nodeId": "english-132",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；「从句与并列结构」第 1 小步（基础），题稿只测定义与要素：宾语/定语/状语从句的功能边界、连接词 that 与 what 的要素、并列与从属的分界，不测连接词省略等二轮内容。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：范围不变（当日只读「从句与并列结构」第 1 小步：名词性、定语、状语从句边界），scope.fingerprint 不动。五题全部重写，例句全部换成新自编材料并逐题标注「自编材料，非真题原文」：q1 由 6 词最短句的术语配对改为带被动结构的宾语从句判定（须同时用位置判据与成分判据）；q2 由单句状语从句识别改为 because 状语从句与 why 定语从句的同框对照；q3 由单句状语从句识别改为 and 连接并列分句并在分句内部再判一层定语从句的两层分析；q4 由「题干已给出填 what 的答案、只问理由」改为分析 what 从句在从句中充当什么成分；q5 由「三真一假复述本卷前四题结论」改为同一长句中状语从句与定语从句的层次判定（两真两假）。题号、assessmentId、taskId、nodeId 均未变；五题的 manifest difficulty 由 1 改为 2（简单题已废止）。",
   "scope": {
     "fingerprint": "e3be0c5fdc8d",
     "scopeVersion": "v1",
@@ -27,77 +27,102 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "识别名词性从句：that 从句作宾语，that 在从句中不充当成分" },
-    { "id": "G2", "text": "识别定语从句：紧跟先行词、修饰名词，关系词在从句中充当成分" },
-    { "id": "G3", "text": "识别状语从句：修饰整个主句，表时间、原因、条件等" },
-    { "id": "G4", "text": "分清连接词 that 与 what 的要素差异，以及并列结构与从属结构的地位差异" }
+    {
+      "id": "G1",
+      "text": "识别名词性从句：that 从句作宾语，that 在从句中不充当成分"
+    },
+    {
+      "id": "G2",
+      "text": "识别定语从句：紧跟先行词、修饰名词，关系词在从句中充当成分"
+    },
+    {
+      "id": "G3",
+      "text": "识别状语从句：修饰整个主句，表时间、原因、条件等"
+    },
+    {
+      "id": "G4",
+      "text": "分清连接词 that 与 what 的要素差异，以及并列结构与从属结构的地位差异"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-12-english-132-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-12-english-132-s0-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-12-english-132-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-12-english-132-s0-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-12-english-132-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3", "G4"],
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（从句与并列结构 · 小步1，目标「名词性、定语、状语从句边界」）与节点目标自编；全部例句为自编，未引用纸书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立核对语法事实：q1 复核 I know that he is right. 中 that 从句作 know 的宾语（节点易错点：非修饰 right）；q2 复核 The book that I borrowed yesterday is due tomorrow. 主干 The book is due tomorrow.、从句为 the book 的定语且 that 作 borrowed 宾语；q3 复核 because 从句为原因状语（删去后主句完整）；q4 复核 ____ he said surprised everyone. 从句内部 said 缺宾语故须 what（what 兼当成分）；q5 逐项判定四条论断真假，错误项「并列后一分句从属于前一分句」与并列定义矛盾。全部例句与本节点二轮稿（h6-2027-01-17-english-132-r2）及同批次其他任务例句不同。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题；单选正确项位置为 1/2/3/0，覆盖 4 个不同下标；全部内容落在当日小步范围内",
+    "method": "逐题独立核对语法事实（全部为自编例句，无计算项）：q1 复核 I heard that the deadline had been moved. —— heard 为及物动词，从句整体作宾语；从句 the deadline had been moved 成分齐全、that 不充当成分，故排除定语从句；that 前为动词，排除同位语从句；全句主语是 I，排除主语从句。q2 复核两句对照：句首带逗号的 Because 从句删去后主句 the meeting was postponed 仍完整，是原因状语从句；the reason why he arrived late 中 why 从句紧跟先行词 the reason、说明“哪一个原因”，是定语从句。q3 复核 and 两侧 The data that had been collected were sent to the lab 与 the report was finished on time 各有完整主谓、地位平等构成并列；句内 that had been collected 中 that 作 collected 的宾语，是限制性定语从句。q4 复核 He asked me what I had finished. —— what 从句作 asked 的宾语，从句内 finished 缺宾语，由 what 充当，等于 the thing that。q5 复核 Because the equipment was out of order, the experiment that had been scheduled for Monday was postponed. —— 句首 because 从句说明主句原因且删去后主句完整；that 从句紧跟 the experiment、that 作 scheduled 的宾语，是限制性定语从句。全部例句与同节点知识点稿 english-132.json、基础卷旧稿及二轮卷 h6-2027-01-17-english-132-r2 的例句均不同。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选正确项位置覆盖 1、2、3 三个下标；长度泄答比依次为 0.89、1.11、1.29、1.26、0.89，均低于 1.6 阈值；五题全部落在当日小步范围内，题面均标注「自编材料，非真题原文」。",
     "unverifiedFacts": [
       "黄皮书对应讲解页码未核实，manifest 留空",
       "「从句与并列结构」小节在纸书中的准确段落划分以用户所购版本为准"

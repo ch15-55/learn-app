@@ -5,79 +5,84 @@
   "questions": [
     {
       "id": "h6-2027-01-20-english-133-r2-q1",
-      "prompt": "My brother, a doctor in Beijing, rarely visits us. 一句中，a doctor in Beijing 用双逗号隔开。判断它是插入性同位语的前提是：",
+      "prompt": "（自编例句）比较两句：\n(A) My brother, a doctor in Beijing, rarely visits us.\n(B) My brother who is a doctor in Beijing rarely visits us.\n下列判断正确的是？",
       "options": [
-        "它紧挨主语，位置决定它的身份",
-        "它是补充说明，删去后主干完整",
-        "它没有谓语动词，所以只能算定语",
-        "brother 是单数名词，须补充职业"
+        "两句中 a doctor in Beijing 与 who is a doctor in Beijing 都由双逗号隔开，所以它们的成分类型也相同",
+        "(A) 中 a doctor in Beijing 由双逗号隔开、删去后句意不变，是插入性同位语；(B) 中 who is a doctor in Beijing 是限制性定语从句",
+        "(B) 中删去 who is a doctor in Beijing 之后主干仍然完整，所以 (B) 中该成分也是插入语，这一步判断错了",
+        "判定插入语只看双逗号这一形态，与删去之后主干和句意是否完整都没有任何关系"
       ],
       "answers": [
         1
       ],
-      "explanation": "a doctor in Beijing 是对 my brother 身份的补充说明，删去后句子 My brother rarely visits us. 依然完整——「可删且删后主干完整」正是判定插入性成分的前提，主干为 My brother rarely visits us.「它紧挨主语，位置决定身份」不对：位置相近只是表象，定语从句也常紧挨主语，判定靠可删性；「它没有谓语动词，所以只能算定语」不对：没有谓语的成分不止定语一种，同位语、状语同样无谓语；「brother 是单数名词，须补充职业」不对：是否补充职业是写作选择，与成分判定无关。当前知识的作用点：拆长句前先用「删去检验」把插入性成分与主干分开。复习定位：长难句拆解 · 回看适用条件（插入语的判定），把这句删去插入语再复原，各读一遍。",
+      "explanation": "【正确】(A) 中 a doctor in Beijing 由双逗号隔开，删去后主干 My brother rarely visits us. 完整、句意不变（仍指同一位 brother），符合插入性成分的判定前提；(B) 中 who is a doctor in Beijing 没有双逗号隔开，是限制性定语从句，它把 brother 具体限定为那位医生，删去后虽然句子仍通顺，但所指的人变了，因此不是可删的插入成分。\n【错项】\"都由双逗号隔开，所以它们的成分类型也相同\"这一项错在 (B) 中根本没有双逗号，且 (A)(B) 的成分类型一个是非限制性同位语、一个是限制性定语从句，本质不同；\"(B) 中删去 who is a doctor in Beijing 之后主干仍然完整，所以 (B) 中该成分也是插入语，这一步判断错了\"这一项把\"删去后成句\"当成了\"插入语\"的充分条件，插入性的判据是删去后句意也不变，而 (B) 删去后句意改变（不再特指那位医生）；\"判定插入语只看双逗号这一形态，与删去之后主干和句意是否完整都没有任何关系\"这一项错在把常见形态当充分条件，例如 The manager, who is tired after the long meeting, left the office early. 中的 who 从句同样被双逗号隔开，却不是插入语。\n【考点】插入语判定的前提是\"可删且删后主干与句意都完整\"，双逗号只是常见形态；本题必须对两句分别做删除实验，才能区分非限制性同位语与限制性定语从句。\n【复习定位】长难句拆解 · 回看适用条件（插入语的判定），把 (A)(B) 各删一次再复原，比较删后句意是否变化。",
       "materials": null
     },
     {
       "id": "h6-2027-01-20-english-133-r2-q2",
-      "prompt": "Though tired, she continued working. 成立；Though tired, the work continued. 不成立。省略能不能成立的判断前提是：",
+      "prompt": "（自编例句）\n(A) Though tired, she continued working.\n(B) Though tired, the work continued.\n(C) The work, though well designed, was finished late.\n下列判断正确的有：",
       "options": [
-        "though 引导的从句一律可省去主语和 be",
-        "work 是单数名词，不能与 tired 搭配",
-        "continued 是延续动词，要求从句先发生",
-        "省略部分的逻辑主语须与主句主语一致"
-      ],
-      "answers": [
-        3
-      ],
-      "explanation": "第一句省略的是 she was——主句主语 she 确实累，省略后逻辑主语仍与主句主语一致，成立；第二句省略后变成 the work was tired，工作不会累，逻辑主语错位，不成立。前提是「省略部分的逻辑主语必须与主句主语一致」。「though 引导的从句一律可省去主语和 be」不对：主语不一致时省略会造成悬垂结构，不是一律可省；「work 是单数名词，不能与 tired 搭配」不对：问题不在单复数，而在 work 没有「疲劳」的语义；「continued 是延续动词，要求从句先发生」不对：时间先后与省略成立与否无关。当前知识的作用点：见到省略先补出被省的主语和 be，再核对逻辑主语归属。复习定位：长难句拆解 · 回看适用条件（省略的前提），把不成立的句子改写为正确的从句形式。",
-      "materials": null
-    },
-    {
-      "id": "h6-2027-01-20-english-133-r2-q3",
-      "prompt": "It is clear that the project needs more time. 一句中，it 的作用与普通指代不同，原因是：",
-      "options": [
-        "it 只是形式主语，真正主语是 that 从句",
-        "it 指代 the project，为避免重复而前置",
-        "it 指代天气环境一类，翻译时省去",
-        "that 从句是 it 的同位语，解释其内容"
-      ],
-      "answers": [
-        0
-      ],
-      "explanation": "句中 it 不指代任何名词，只是占据主语位置的先行词，真正的主语是后面的 that 从句——「形式主语 it」与「指代 it」的区分前提是：it 后是否跟了 be 加 that 从句的完整主语内容。「it 指代 the project」不对：若 it 指项目，句子变成「项目很清楚」且与从句内容重复，语义不通；「it 指代天气环境」不对：那类 it 见于 It is raining. 等，本句后有完整 that 从句；「that 从句是 it 的同位语」不对：同位语解释名词，it 是占位形式词而非名词，从句实为主语。当前知识的作用点：指代还原前先排除形式主语 it，否则会把占位词当成指代对象。复习定位：长难句拆解 · 回看适用条件（it 的两类用法），改写为 That the project needs more time is clear. 并比较。",
-      "materials": null
-    },
-    {
-      "id": "h6-2027-01-20-english-133-r2-q4",
-      "prompt": "The teacher as well as the students was excited. 一句中，谓语用 was 而不是 were，依据的前提是：",
-      "options": [
-        "excited 是形容词，谓语形式随它而变",
-        "as well as 后的名词决定谓语的单复数",
-        "主语是 the teacher，as well as 短语不改变主语",
-        "过去时的谓语一律采用单数形式"
-      ],
-      "answers": [
-        2
-      ],
-      "explanation": "as well as 引导的成分是插入性附加语，真正的主语仍是 the teacher（单数），谓语随之用 was——「这类短语不改变主语」正是主谓一致的前提；若并列连词是 and，两方才合并为复数主语。「excited 是形容词，谓语形式随它而变」不对：excited 是表语，不影响谓语数；「as well as 后的名词决定谓语单复数」不对：这正是本句的陷阱，附加语不影响主谓一致；「过去时谓语一律单数」不对：过去时复数主语照样用 were。当前知识的作用点：识别插入性附加成分后，谓语只跟真正主语保持一致。复习定位：长难句拆解 · 回看适用条件（主谓一致与插入成分），把 as well as 换成 and 比较谓语变化。",
-      "materials": null
-    },
-    {
-      "id": "h6-2027-01-20-english-133-r2-q5",
-      "prompt": "关于长难句拆解中判断结构的适用前提，下列表述正确的有：",
-      "options": [
-        "双逗号隔开且删后主句完整的成分，先按插入语处理",
-        "it 后接 be 加 that 从句时，it 多为形式主语",
-        "as well as 连接的附加成分不影响主语单复数",
-        "省略只看形式，被省主语与主句是否一致无关紧要"
+        "(A) 中被省的是 she was，逻辑主语与主句主语 she 一致，省略成立",
+        "(B) 中省略后逻辑主语只能是 the work，the work 不能 tired，构成悬垂结构，省略不成立",
+        "(C) 中 well designed 由双逗号隔开且删去后主干 The work was finished late. 完整，属插入成分；删除检验与 (A)(B) 的省略检验是两种不同的操作",
+        "(B) 若把主句改为 The work continued with a tired team.，则省略成立"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "「双逗号隔开且删后主句完整的成分，先按插入语处理」正确：可删性检验是插入语判定的第一步。「it 后接 be 加 that 从句时，it 多为形式主语」正确：如 It is clear that the project needs more time.，it 占主语位、从句才是真主语。「as well as 连接的附加成分不影响主语单复数」正确：谓语只跟 as well as 之前的真正主语一致。「省略只看形式，被省主语与主句是否一致无关紧要」不对：省略成立的必要前提正是逻辑主语与主句主语一致，不一致就是悬垂结构，如 Though tired, the work continued. 不成立。当前知识的作用点：可删检验、形式主语识别、附加语不改变主语、省略须主语一致，四条前提覆盖长句拆解的主要判断点。复习定位：长难句拆解 · 回看适用条件与易混点，用四条前提各核一个已读长句。",
+      "explanation": "【正确】(A) 省略的是 she was：主句主语 she 确实累，被省成分的逻辑主语与主句主语一致，省略成立。(B) 若照同样方式补成 the work was tired，工作不会累，被省成分的逻辑主语只能是 the work，与主句主语错位，构成悬垂结构，省略不成立。(C) 中 well designed 由双逗号隔开、删去后主干 The work was finished late. 完整，属插入成分；这与 (A)(B) 考查的\"被省成分的逻辑主语\"是两种不同的检验，不能混为一谈。\n【错项】\"(B) 若把主句改为 The work continued with a tired team.，则省略成立\"这一项错在忽略了 with a tired team 是介词短语：改后省略的仍是 Though tired，被省成分的逻辑主语仍然是 the work，介词短语并不提供可作 tired 的主语，省略依旧不成立——这正是本题要卡住的\"改写一下就能绕过\"的误解路径。\n【考点】省略能否成立取决于被省成分的逻辑主语能否与主句主语一致；遇到省略先补出被省的主语和 be，再核对逻辑主语归属，并区分\"省略检验\"与\"删除检验\"。\n【复习定位】长难句拆解 · 回看适用条件（省略的前提），把 (B) 改写成三种不同主句再分别补出被省成分，看哪一种仍然不成立。",
+      "materials": null
+    },
+    {
+      "id": "h6-2027-01-20-english-133-r2-q3",
+      "prompt": "（自编例句）\n(1) It is clear that the project needs more time.\n(2) It took him two hours to finish the report.\n(3) The manager made it clear that the project needed more time.\n(4) It is raining again.\n下列判断正确的有：",
+      "options": [
+        "(4) 中 it 是形式主语，指代天气，与前面三句里的 it 属同一类用法",
+        "(1) 中 it 是形式主语，真正主语是 that 从句",
+        "(2) 中 it 是形式主语，to finish the report 是不定式短语、才是真正的主语",
+        "(3) 中 it 是形式宾语，that 从句才是真正的宾语"
+      ],
+      "answers": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "【正确】(1) 中 it 不指代任何名词，只占据主语位置，真正的主语是 that 从句 the project needs more time，改写为 That the project needs more time is clear. 句意不变。(2) 中 it 同样只占主语位，to finish the report 这一不定式短语才是真正主语，整句意为\"他花了两小时完成报告\"。(3) 中 it 是形式宾语，真正作宾语的是 that 从句 the project needed more time，make it clear that… 的固定结构就是\"把……说清楚\"。\n【错项】\"(4) 中 it 是形式主语，指代天气，与前面三句里的 it 属同一类用法\"这一项错在自相矛盾：it 若指代天气就是无人称指代，并非形式主语；形式主语的后面必须接充当真正主语的成分，而 (4) 后面没有任何从句或不定式。\n【考点】区分形式主语 it 与指代 it 的前提是看 it 后面有没有接充当真正主语的成分（that 从句、不定式短语）；形式宾语 it 则要连同后面的 that 从句一起看，整体上宾语位置被 it 占住。\n【复习定位】长难句拆解 · 回看适用条件（it 的两类用法），把 (1)(2) 各改写成真正主语前置的形式，再把 (3) 的宾语从句提出来比较。",
+      "materials": null
+    },
+    {
+      "id": "h6-2027-01-20-english-133-r2-q4",
+      "prompt": "（自编例句）下列各句中，括号内所示的谓语形式与该句真正的主语一致的是：",
+      "options": [
+        "The teacher as well as the students (was) excited.",
+        "The teacher together with the students (were) excited.",
+        "The teacher and the students (was) excited.",
+        "The students as well as the teacher (were) excited."
+      ],
+      "answers": [
+        0,
+        3
+      ],
+      "explanation": "【正确】as well as 引导的是插入性附加语，不与前面的名词合并成主语，真正的主语仍是 as well as 之前的那个名词：The teacher as well as the students (was) excited. 的真正主语是单数 the teacher，用 was 正确；The students as well as the teacher (were) excited. 的真正主语是复数 the students，用 were 正确。\n【错项】The teacher together with the students (were) excited. 错在把 together with 当成了并列连词：together with 与 as well as 同为附加语，真正主语仍是单数 the teacher，谓语应用 was；The teacher and the students (was) excited. 错在没认出 and 会把两个名词合并成复数主语 the teacher and the students，谓语应用 were。\n【考点】主谓一致只跟真正主语走；as well as、together with 这类附加语不改变主语，而 and 这类并列连词会把主语合并。判断的关键是分清\"附加语\"与\"并列成分\"，而不是看句中有几个名词。\n【复习定位】长难句拆解 · 回看适用条件（主谓一致与插入成分），把 as well as、together with、and 三种结构各造一句，逐句标出真正主语。",
+      "materials": null
+    },
+    {
+      "id": "h6-2027-01-20-english-133-r2-q5",
+      "prompt": "（自编例句）下列各句的主干还原，正确的有：",
+      "options": [
+        "Though tired, she continued working. → 主干 she continued working.，前置让步状语从句可删",
+        "It is clear that the project needs more time. → 主干 it is clear.，that 从句为真正主语",
+        "The teacher as well as the students was excited. → 主干 the teacher was excited.，as well as 短语为附加语",
+        "上面三句的主干中都没有被省成分，也就是说这三句里都不存在把主语或 be 动词省略掉的写法，与第一句的省略无关"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】第一句的前置让步状语从句 Though tired 可删，剩下主干 she continued working. 完整可读；第二句的主干是 it is clear.，that 从句是真正主语（形式主语 it 只占位）；第三句的 as well as the students 是附加语，删去后主干为 the teacher was excited.。\n【错项】\"上面三句的主干中都没有被省成分，也就是说这三句里都不存在把主语或 be 动词省略掉的写法，与第一句的省略无关\"这一项错在忽略第一句的省略：Though tired 中被省的是 she was，补回后是 Though she was tired, she continued working.，所以第一句的主干之外确实含有被省成分，被省成分的逻辑主语 she 与主句主语一致，故省略成立。\n【考点】拆长句要先分清三类可拆成分：可删的插入或附加成分、可补回的省略成分、以及充当真正主语或宾语的从句；三类各自的检验方式不同（删除检验、补全检验、成分定位），混用就会还原错主干。\n【复习定位】长难句拆解 · 回看适用条件与易混点，用删除检验、补全检验、成分定位三步各拆一句已读长难句，并把主干与被省成分分别标出来。",
       "materials": null
     }
   ]

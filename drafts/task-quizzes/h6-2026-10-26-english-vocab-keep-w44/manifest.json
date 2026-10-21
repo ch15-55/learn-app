@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2026-W44",
   "assessmentId": "assess-h6-2026-10-26-english-vocab-keep-w44-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为词汇学习线的二轮巩固（周保持），不排新学内容，只测复看方法与已学范围内词汇的语境义/词性。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部实质改写。第 1 轮把第 5 题写成「学习方法正确的有」的多选，既不测英语能力又把任务原文变成答案，本版按「考点由学习方法判断迁移到巩固应用」的规则替换为一条真正的英语题（四句中找出一句搭配不成立）；当日范围（复看薄弱点和已有错题）与 scope.fingerprint 74c02d307721 不变，nodeId/taskId/assessmentId 一律不动，coreGoals G4 的表述相应改为「把已学词表的语境句逐条核对、找出被写错的搭配」，并保留「不编造错题」的约束。其余四题：q1 由「认固定搭配 table of contents」改为 remarks 的两个真实义项在句中的辨析；q2 由「冠词＋词＋名词 ⇒ 形容词」改为同一词在两句中一作名词一作形容词的位置判定；q3 由「the＋词＋动词 ⇒ 名词」改为同一词名词/动词两处并置；q4 由「背 -able 的固定含义」改为 frag- 与 -ile 的构词分析并回句验证。词表由 6 条扩为 10 条（新增 4 条均为自编材料），sharedTextId 相应由 text-1 改为 text-2。",
   "scope": {
     "fingerprint": "74c02d307721",
     "scopeVersion": "v1",
@@ -27,80 +27,104 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能在语境句中判定一词多性/多义的词（主动回忆）" },
-    { "id": "G2", "text": "能凭句法位置判定单词在句中的词性" },
-    { "id": "G3", "text": "能用词根加词缀拆解词义并回句验证" },
-    { "id": "G4", "text": "能按二轮巩固要求复看薄弱点与已有错题，不编造错题" }
+    {
+      "id": "G1",
+      "text": "能在语境句中判定一词多性/多义的词（主动回忆）"
+    },
+    {
+      "id": "G2",
+      "text": "能凭句法位置判定单词在句中的词性"
+    },
+    {
+      "id": "G3",
+      "text": "能用词根加词缀拆解词义并回句验证"
+    },
+    {
+      "id": "G4",
+      "text": "能按二轮巩固要求把已学词表的语境句逐条核对、找出被写错的搭配（巩固应用，不编造错题）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-10-26-english-vocab-keep-w44-q1",
       "type": "单选",
       "mode": "词义",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
       "difficulty": 2,
-      "estimatedMinutes": 0.6
+      "estimatedMinutes": 1.2
     },
     {
       "id": "h6-2026-10-26-english-vocab-keep-w44-q2",
       "type": "单选",
       "mode": "词性",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 0.6
+      "estimatedMinutes": 1.2
     },
     {
       "id": "h6-2026-10-26-english-vocab-keep-w44-q3",
       "type": "单选",
       "mode": "词性",
-      "currentGoals": ["G2", "G1"],
+      "currentGoals": [
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 0.6
+      "estimatedMinutes": 1.2
     },
     {
       "id": "h6-2026-10-26-english-vocab-keep-w44-q4",
       "type": "单选",
       "mode": "词根",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.6
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
     },
     {
       "id": "h6-2026-10-26-english-vocab-keep-w44-q5",
-      "type": "多选",
-      "mode": "方法",
-      "currentGoals": ["G4"],
+      "type": "单选",
+      "mode": "句法",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.6
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 6.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；词表为自编语境句，非用户当日真题文章与个人词表",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 table of contents 固定搭配，确认 content 为名词「内容/目录」，并区分一轮词表 B 中形容词用法；q2 核对「冠词＋词＋名词」位置，确认 reliable 为形容词；q3 核对「the＋词＋动词」结构，确认 forecast 为名词，并区分一轮词表 B 中动词用法；q4 核对 rely+-able→reliable 的词缀拆解；q5 逐项对照任务原文「复看薄弱点和已有错题」「没有新错题就不编造错题」「不重复排一份新学任务」。五题共用同一份自编词表 D（6条语境句），无题干重复。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「二轮巩固 · 词汇」范围内",
+    "method": "逐题独立复核（英语语法与搭配事实核对，未联网、未引用词典版次页码）：q1 核对 remarks 作主语且带 on the new policy 话题、与 drew sharp criticism 的主谓语义关系，确定为「言论」，并逐条排除「迹象」（remarks 的另一真实义项，句中无观察推断关系）、「结果效果」「报酬酬金」；q2 核对第 2 条 The content of the report（名词，作主语中心词）与第 7 条 was content with（形容词，作表语）的句法位置；q3 核对第 5 条 The forecast said rain（the＋词＋谓语 ⇒ 名词）与第 8 条 forecast the outcome（词＋宾语作谓语 ⇒ 动词）；q4 核对 frag-＋-ile 的构词分析并用句中 easily broken 回句验证；q5 逐句核对四条搭配：content with（形容词表语）、forecast of（名词性结构）、frequent practice（定语）成立，而 As the deadline approach 中主语 the deadline 为第三人称单数、谓语须为 approaches，原形 approach 不成立。",
+    "result": "5 题答案与解析复核一致；四选项互异；五题均为单选且各 1 个答案；单选正确项位置为 0、3、2、2、1，覆盖 4 个不同下标，任一下标不超过 2 次（节点级 english-129 keep-w 周更卷的答案位置分布仍在「覆盖 ≥3 个下标、任一下标 ≤4」之内）；五题全部落在当日「二轮巩固 · 词汇」范围内，材料为自编并如实标注。",
     "unverifiedFacts": [
       "黄皮书具体页码与真题文章未核实，manifest 留空",
-      "本周实际已学词目与已有错题以用户复习记录为准，本稿按巩固任务通用方法设计，不指定具体错题"
+      "本周实际已学词目与已有错题以用户复习记录为准，本稿按巩固任务通用方法设计，不指定具体错题",
+      "remarks 的「迹象」义、fragile 的词源拆解依据英语通用词源与用法常识，未引用具体词典版次或页码"
     ]
   },
   "prewritten": true,

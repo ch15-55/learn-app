@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W23",
   "assessmentId": "assess-h6-2027-06-13-cpp-keep-w23-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 22 份，再入角度档位第 2 档「适用条件与前提」但素材全新：考标识符命名条件、重复声明条件、空语句条件、大小写一致条件与编译通过综合判定，与第 7、12、17 份稿（声明、分号、main、引号、std::、输入格式）的具体考点不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：范围不变（周更巩固任务，回看 cpp-067「编译运行与输入输出」已学范围），scope.fingerprint 不动。q1 由「一眼见非法的标识符」改为「编译通过但运行时整数除以零异常终止」的行为类别题，直接落在节点目标「编译错误与运行错误」的分界上（实测编译退出码 0、运行退出码 0xC0000094）；q2 由「同一作用域重复声明」改为「内层作用域遮蔽、输出先 2 后 1」的运行结果题（实测输出 2/1 两行）；q4 微修：素材由 Std::cout 换成 std::Endl，避开同节点 h6-2027-04-22-cpp-keep-w16-q3 的同素材重复，考点（区分大小写、编译期报错）不变，并补记编译器的 suggested alternative 提示；q3、q5 经阶段一复核为中等以上，题面逐字保留未改。五题的 manifest difficulty 由 1 改为 2（简单题已废止）。",
   "scope": {
     "fingerprint": "c8adb441cb4c",
     "scopeVersion": "v1",
@@ -48,28 +48,29 @@
     {
       "id": "h6-2027-06-13-cpp-keep-w23-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
-        "G1"
+        "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-13-cpp-keep-w23-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
-        "G2"
+        "G2",
+        "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-13-cpp-keep-w23-q3",
@@ -81,8 +82,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-06-13-cpp-keep-w23-q4",
@@ -94,8 +95,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-06-13-cpp-keep-w23-q5",
@@ -109,19 +110,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 6.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [3]；g++ 实测 int 1_num; 编译报错；答案 [0]；g++ 实测报 redeclaration of 'int a'；答案 [2]；g++ 实测输出 1；答案 [3]；g++ 实测报 'Std' has not been declared；答案 [1,2]；g++ 实测四种写法两过两报错。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "用 g++ -std=c++17 -Wall -Wextra 真编译运行全部代码片段并记录实际输出：q1 代码 build/p2r18p2/cpp/q1_divzero.cpp，编译退出码 0 且无任何警告，运行退出码 3221225620（0xC0000094，整数除零异常），无输出；q2 代码 build/p2r18p2/cpp/q2_scope.cpp，编译退出码 0 且无警告，运行输出为 '2\\n1\\n' 两行；q3 沿用阶段一实测（int x = 1;; 后多余分号为空语句，程序输出 1）；q4 代码 build/p2r18p2/cpp/q4_endl.cpp，编译退出码 1，诊断原文 error: 'Endl' is not a member of 'std'，并附 note: suggested alternative: 'endl'；q5 沿用阶段一实测（四种写法中两种编译通过并分别输出 3 与 ok，std::cout<<; 报 expected primary-expression before ';' token，std::cin>>y 报 'y' was not declared in this scope）。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选正确项位置覆盖 1、2、3 三个下标；长度泄答比依次为 1.14、0.85、0.92、1.08、1.28，均低于 1.6 阈值；五题全部落在 cpp-067「编译运行与输入输出」的已学范围内；q3、q5 的题面与解析逐字保留，与基线哈希一致。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
       "同节点其余日期题稿的具体题目内容以各稿文件为准"

@@ -4,8 +4,8 @@
   "taskId": "h6:cs-085#0",
   "assessmentId": "assess-h6-2027-01-29-cs-085-s0-v1",
   "nodeId": "cs-085",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「朴素匹配」，题稿只测逐趟对齐、失配回退、实际与最坏比较次数、O(nm) 的来源，不测 KMP、next 数组与前缀函数（后续小步内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二实质改写，范围与指纹不变（当日仍只读「朴素匹配」，不测 KMP、next 数组与前缀函数）。q1 把符号式起点改为代入具体数值：失配时 i=7、j=3，须自己算出本趟起点 i−j+1=5、后移一位得 6，答案由「读公式」变成「代入计算」，并与 q5 拉开。q2 保留原题，只把解析改成六趟对照表（3、1、5、1、1、5，合计 16），使逐趟计数可核。q3 保留原样不动。q4 由「最坏时间复杂度是 O(nm)」重写为「最坏情形下重复比较次数是 (m−1)(n−m)」：原题正确项自带推导公式、与 q3 换皮重复，本题改为区分「总比较次数」与「重复比较次数」两个计数口径，并把 (m−1) 的来源（两趟重叠的字符数）写清，全程不越出朴素匹配。q5 重写四个选项，消除与 q1/q3/q4 的重复：把原来那条「已比较过的字符不会被重复比较」的错误说法扶正为正确项，并新增「不需要预处理模式串」，错误项换成「失配后退回主串第 1 个字符重新开始」这一更贴近真实误解的路径。",
   "scope": {
     "fingerprint": "161111318665",
     "scopeVersion": "v1",
@@ -27,17 +27,31 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说清失配后主串起点后移一位、模式串指针回到第 1 位的回退规则" },
-    { "id": "G2", "text": "能按给定主串与模式串逐趟数出实际字符比较次数" },
-    { "id": "G3", "text": "会算最坏情况下 m(n−m+1) 次比较，区分趟数与每趟次数" },
-    { "id": "G4", "text": "说清 O(nm) 的来历：起点上限 n−m+1 与每趟上限 m 相乘" }
+    {
+      "id": "G1",
+      "text": "说清失配后主串起点后移一位、模式串指针回到第 1 位的回退规则"
+    },
+    {
+      "id": "G2",
+      "text": "能按给定主串与模式串逐趟数出实际字符比较次数"
+    },
+    {
+      "id": "G3",
+      "text": "会算最坏情况下 m(n−m+1) 次比较，区分趟数与每趟次数"
+    },
+    {
+      "id": "G4",
+      "text": "说清 O(nm) 的来历：起点上限 n−m+1 与每趟上限 m 相乘"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-29-cs-085-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题均为空，前序任务未确认完成，无已学证据；本稿为预写稿，不能把预计完成的前序任务当作既成事实。",
@@ -48,7 +62,9 @@
       "id": "h6-2027-01-29-cs-085-s0-q2",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
@@ -59,7 +75,9 @@
       "id": "h6-2027-01-29-cs-085-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
@@ -70,23 +88,28 @@
       "id": "h6-2027-01-29-cs-085-s0-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2027-01-29-cs-085-s0-q5",
-      "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
       "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-29-cs-085-s0-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     }
   ],
   "totalEstimatedMinutes": 6.5,
@@ -96,8 +119,8 @@
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 模拟朴素匹配）：q2 对 s=ababcabcacbab、t=abcac 逐趟计数，得 6 趟、每趟 3、1、5、1、1、5 次，合计 16 次，首次匹配位置 6，并核对 30（6×5 满算）、15（第 3 趟少 1 次）、11（只数相等字符）三个错源；q3 算 (20−4+1)×4=68，并核对 80（起点取 20）、64（起点取 n−m）、20（只算主串长）三个错源；q1 复核 i−j+2 的推导，确认 j=1 时它与 i+1 重合；q4 复核最坏界为 m(n−m+1) 的量级 O(nm)；q5 逐条判定，确认「不重复比较」与回退机制矛盾。",
-    "result": "5题答案与解析复核一致；q2 比较 16 次与 q3 最坏 68 次均由脚本逐趟模拟验证；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「朴素匹配」范围内",
+    "method": "用 Python 脚本模拟朴素匹配：q2 对 s=ababcabcacbab、t=abcac 逐趟计数，得起点 1..6 的比较次数 3、1、5、1、1、5，合计 16，首次匹配位置 6，并核对 30（6×5 满算）、15（起点 3 少 1 次）、11（只数相等字符）三个错源；q3 复算 (20−4+1)×4=68，并核对 80（起点取 20）、64（起点取 n−m）、20（只算主串长）三个错源；q1 代入 i=7、j=3 复算本趟起点 i−j+1=5、后移一位 i−j+2=6，并确认 j=1 时 i−j+2 才与 i+1 重合；q4 复算重复比较次数 (m−1)(n−m)：n=6、m=3 时为 2×3=6，总比较 3×4=12，新比较 6 次，用主串 aaaaaa、模式串 aab 逐趟手数得 3+3+3+3=12 且后三趟各重复 2 个字符，与公式一致；q5 逐条判定四条过程特征，确认「失配后退回主串开头」与起点只后移一位矛盾。",
+    "result": "5 题答案与解析复核一致：q1=[2]、q2=[0]、q3=[1]、q4=[3]、q5=[0,1,2]；四选项互异；单选 4 题、多选 1 题，与答案个数一致；五题全部落在当日「朴素匹配」范围内，未引入 KMP；逐题用时 1.0+1.5+1.5+1.5+1.0=6.5 与 totalEstimatedMinutes 一致。",
     "unverifiedFacts": [
       "王道指南本小节的具体页码与课后例题题号未逐题核实，manifest 留空",
       "「朴素匹配」在纸书中的准确段落划分以用户所购版本目录为准"

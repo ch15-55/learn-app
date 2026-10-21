@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2026-W50",
   "assessmentId": "assess-h6-2026-12-07-english-vocab-keep-w50-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本节点（english-129 词汇摸底与词根）的第 6 份稿，按「角度档位」分工考「定义与要素」，词表 词表 J 及全部题干、句子素材全新，不与前稿（含 h6-2026-10-26-english-vocab-keep-w44 词表 D 及一轮词表 A/B/C）重复；只测当日范围（回看已学词汇、复看薄弱点），零融合。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：当日范围（词汇 · 二轮巩固，回看已学词汇、复看薄弱点）与材料性质（自编语境句词表，非真题原文、非用户个人词表）均不变，taskId/nodeId/assessmentId/scope.fingerprint 一律保持原值。五题全部由「给语境句选一个中文释义」重写为需要语境证据才能作答的题：①词表第 1 条补入从句 which her parents had once expected her to give up，使 ambition 的「他人施加的期待」成为可辨的近邻干扰项；②q1 由「选中文释义」改为同语义场四项（艳羡/长远志向/短期欲望/他人要求）中的语境义判断；③q2 由「crucial 是什么意思」改为搭配与词义强度的多选（crucial 修饰 role、vital 可替换、important 语气偏弱、crucial 非名词）；④q3 改考 candidate（此前未被任何题使用），四个选项为「已录取/已胜出待公布/待甄选/所有来访者」的近邻义项；⑤q4 改为 fatigue 名词与 fatigued 动词的词性—词义对照；⑥q5 由「泛泛学习建议」改为对六条语境句的复看多选，candidate、eliminate 两个原本未被考查的词已进入考查范围，材料与设问不再脱节。逐题难度标签由 1 改为 2（简单题已废止），逐题用时按真实推理量重估（合计 6.0 分钟，超出原 3.0 分钟预算，冲突已记入 review.md）。",
   "scope": {
     "fingerprint": "46e1c766761a",
     "scopeVersion": "v1",
@@ -56,12 +56,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-12-07-english-vocab-keep-w50-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": [
         "G1",
@@ -70,8 +70,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-07-english-vocab-keep-w50-q3",
@@ -84,21 +84,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-12-07-english-vocab-keep-w50-q4",
       "type": "单选",
       "mode": "概念",
       "currentGoals": [
+        "G2",
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-12-07-english-vocab-keep-w50-q5",
@@ -106,27 +107,29 @@
       "mode": "概念",
       "currentGoals": [
         "G4",
+        "G1",
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 6.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读/只做范围（词汇 · 二轮巩固）与节点目标（主动回忆、词性和语境义）自编；词表 词表 J 与语境句均为自编，非真题原文，不冒充黄皮书原题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核（词汇题，无数值计算）：回查 sharedText 中目标词所在语境句，核对词性判断、词义选择、前缀拆解或情景选词的每一步；逐条核对解析中对各干扰项错因的表述是否与选项内容一一对应；确认每题答案唯一（或多选集合明确）且能由文本推出；确认解析按内容引用选项、无位置指代。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项覆盖 4 个不同位置；五题全部落在当日「词汇 · 二轮巩固」范围内",
+    "method": "逐题独立复核（词汇题，无数值计算）：回查 sharedText 中目标词所在语境句，对每个选项分别做「代回原句检验」并记录讲得通/讲不通的具体原因；q1 逐项检验 ambition 的四个同语义场义项能否与 is to do 及 which 从句并存；q2 逐项检验 crucial 的搭配、词性与语体强度（crucial / vital / important）；q3 逐项检验 candidate 的四个近邻义项与 introduce themselves、each 的相容性；q4 对照名词用法与动词用法两句，确认词性与施动者；q5 逐条回读六条语境句的证据句判定四项；另用与阶段二同一口径逐题算长度比（q1 0.87、q2 1.10、q3 0.84、q4 1.05、q5 0.95，均 ≤ 1.6），并核对五题 materials.sharedText 逐字一致（脚本核对：唯一文本 1 份）。",
+    "result": "5 题答案与解析复核一致：q1 答案 [1]、q2 答案 [0,1]、q3 答案 [2]、q4 答案 [3]、q5 答案 [0,1]；四选项互异；单选 3 题、多选 2 题，与答案数一致；单选正确项覆盖位置 1、2、3 三个不同位置（多选另占 0、1）；五题全部落在当日「词汇 · 二轮巩固」范围内；词表 J 六个词全部被考查，材料与设问不再脱节；长度泄答为 0。",
     "unverifiedFacts": [
       "黄皮书具体页码与题号未核实，manifest 留空",
-      "节点词表（用户个人词表）当日实际内容未提供，本稿按自编词表出题，未冒充个人词表原文"
+      "节点词表（用户个人词表）当日实际内容未提供，本稿按自编词表出题，未冒充个人词表原文",
+      "原 brief 给出的题面用时预算为 3.0 分钟，本轮按真实推理量重估为 6.0 分钟；预算冲突已记入 review.md，未改动 scope.taskMinutes（15 分钟）"
     ]
   },
   "prewritten": true,

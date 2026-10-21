@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-070#0",
   "assessmentId": "assess-h6-2026-11-05-cpp-070-s0-v1",
   "nodeId": "cpp-070",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划基础预写稿；本小步只看「for」的一个最小示例（1到5求和、上界改0检查），题稿只测 for 三要素、终止条件与累计量，不测 while 与素数判定（属本节点后续小步）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：本小步当日只读范围不变（for 最小示例：1 到 5 求和、上界改 0 检查），scope.fingerprint 与 taskId/nodeId/assessmentId 全部保持原值。改动集中在把五题从「记忆与一步代入」提到需要逐轮追踪与条件辨析的中等档：q1 由「求原示例输出」改为「只改一处使输出恰为 20」的诊断题（四个选项各对应一条可算出的错误路径）；q2 由「背 for 三要素书写顺序」改为「i++<=5 的副作用使循环体读到自增后的值」的行为题；q3 保留上界改 0 的题面，补强解析中「判断在先、循环体零次执行、sum 保持初值」这一层；q4 保留步长 2 的题面，修正第三个选项——原文「9」不由其所写错因推出（按该错因手算应为 20），改为「20」使数值与错因严格对应；q5 由「三要素与累计量的一般性汇总」改为对参考程序做三处改动的分别判定，令路数/边界/增量/初值成为必答项。逐题难度标签由 1 改为 2 或 3（简单题已废止），逐题用时按真实推理量重新估计（合计 9.5 分钟，超出原 3.0 分钟的题面预算，冲突已记入 review.md）。",
   "scope": {
     "fingerprint": "16479ec92df0",
     "scopeVersion": "v1",
@@ -37,34 +37,34 @@
       "id": "h6-2026-11-05-cpp-070-s0-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3", "G1"],
+      "currentGoals": ["G3", "G1", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-05-cpp-070-s0-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "执行",
+      "currentGoals": ["G1", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-11-05-cpp-070-s0-q3",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2"],
+      "currentGoals": ["G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-05-cpp-070-s0-q4",
@@ -75,31 +75,32 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-05-cpp-070-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G2", "G4", "G1"],
+      "mode": "执行",
+      "currentGoals": ["G2", "G4", "G1", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 循环与循环不变量 → 「for」最小示例：for 累加 1 到 5、上界改 0 检查）与节点目标自编；最小示例代码取自任务原文",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案：q1 最小示例输出 15；q3 上界改为 0 输出 0（循环体零次执行）；q4 步长 2 版本输出 12。概念题逐项对照 for 语义复核：三要素顺序、条件先于循环体判断、三部分均可省略（条件省略视为恒真）、i<=5 与 i<5 执行次数相差一。",
-    "result": "5 题答案与解析复核一致；q1 实测 15、q3 实测 0、q4 实测 12；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「for 最小示例」范围内",
+    "method": "代码题一律用 g++ -std=c++17 -Wall -Wextra 真编译运行定答案（单一可执行文件按 argv 选择 11 个变体，逐个运行并记录输出）：原最小示例输出 15；把条件改成 i<6 输出 15；把条件改成 i<=6 输出 21；把 sum 初值改成 5 输出 20；把增量改成 i+=2 输出 9；把条件写成 i++<=5 输出 12；把条件改成 i<5 输出 10；把增量改成 i++ 输出 15；步长 2 版本（i=2,i<=6,i+=2）输出 12；起点 1、末轮 6 的步长 2 版本输出 9；上界改成 0 输出 0。概念题逐项对照 for 语义复核。",
+    "result": "5 题答案与解析复核一致：q1 答案 [2]（实测 20）、q2 答案 [0]（实测 12）、q3 答案 [1]（实测 0）、q4 答案 [1]（实测 12）、q5 答案 [0,1,2]（实测 10 / 15 / 9）；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「for 最小示例」范围内（未引入 while、break/continue、嵌套循环等后续小步内容）。",
     "unverifiedFacts": [
-      "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空"
+      "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空",
+      "原 brief 给出的题面用时预算为 3.0 分钟，本轮按真实推理量重估为 9.5 分钟；预算冲突已记入 review.md，未擅自改动 scope.taskMinutes"
     ]
   },
   "prewritten": true,

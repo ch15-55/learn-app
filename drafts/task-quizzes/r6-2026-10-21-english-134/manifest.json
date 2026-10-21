@@ -4,7 +4,7 @@
   "taskId": "r6:2026-10-21:english-134:理解",
   "assessmentId": "assess-r6-2026-10-21-english-134-v1",
   "nodeId": "english-134",
-  "revision": 2,
+  "revision": 3,
   "prewritten": true,
   "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
   "scope": {
@@ -56,8 +56,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.35
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "r6-2026-10-21-english-134-q2",
@@ -69,8 +69,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "r6-2026-10-21-english-134-q3",
@@ -82,8 +82,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "r6-2026-10-21-english-134-q4",
@@ -95,8 +95,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "r6-2026-10-21-english-134-q5",
@@ -108,17 +108,17 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 0.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 4.5,
   "sharedMaterial": {
     "sharedTextId": "r6-2026-10-21-english-134-text-1",
     "sourceType": "自编短文",
     "groupRelation": "五题共用同一篇短文；每题的 materials.sharedText 字段内嵌全文，sharedTextId 标明组关系；接入方必须保证五题展示时文本可见且为同一版本",
     "appReadiness": "当前运行协议没有共享材料字段，本稿 questions.json 以每题内嵌全文的方式保证可见；未实现组关系渲染前，不得宣称本阅读小测已在App可用",
-    "text": "In 2019, the school district of Wenatchee, Washington, moved its start time from 7:30 to 8:30 for high school students. The change was not popular with parents who relied on an early drop-off before work. Two years later, the district published its results: attendance rose, disciplinary referrals fell by half, and the average grade of tenth graders climbed noticeably.\n\nThe findings echo a growing body of research. Teenagers' body clocks shift during puberty, making it hard for them to fall asleep before eleven o'clock, yet they still need eight to ten hours of sleep. When schools begin before 8:00, many students are awake long before their brains are ready to learn.\n\nSome districts that tried later starts have rolled them back, citing the cost of rescheduling bus routes. Researchers counter that the schedule is itself a kind of instruction: it teaches students whether their wellbeing is taken seriously."
+    "text": "In 2019, the school district of Wenatchee, Washington, moved its start time from 7:30 to 8:30 for high school students. The change was not popular with parents who relied on an early drop-off before work. Two years later, the district published its results: attendance rose, disciplinary referrals fell by half, and the average grade of tenth graders climbed noticeably.\n\nThe findings echo a growing body of research. Teenagers' body clocks shift during puberty, making it hard for them to fall asleep before eleven o'clock, yet they still need eight to ten hours of sleep. When schools begin before 8:00, many students are awake long before their brains are ready to learn. The objections to later starts, however, do not survive the evidence.\n\nSome districts that tried later starts have rolled them back, citing the cost of rescheduling bus routes. Researchers counter that the schedule is itself a kind of instruction: it teaches students whether their wellbeing is taken seriously."
   },
   "source": {
     "type": "自编",
@@ -130,11 +130,12 @@
     "materials": "见 sharedMaterial 与各题 materials.sharedText"
   },
   "independentReview": {
-    "method": "逐题回文核对：每题在短文 C 中标出依据句；q1 核对冒号后三项结果与家长态度的对照；q2 依据 citing the cost of rescheduling bus routes 验证 rolled them back 的语境义；q4 检查证据取舍与 counter 对象以判定作者态度；q5 逐项独立判定四个陈述",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题共用同一文本（sharedTextId r6-2026-10-21-english-134-text-1）且五处 materials.sharedText 逐字一致；答案均可从文本及一步合理推理得出",
+    "method": "逐题回文核对：每题在短文中标出依据句；q1 核对冒号后三项结果与家长态度的对照；q2 依据 citing the cost of rescheduling bus routes 验证 rolled them back 的语境义，并用 have tried / have rolled them back 的完成体确认回退对象是已实施的做法；q3 依据第二段两句生理节律与「大脑未准备好」的表述作一步推断，并回文核对「四小时睡眠」「所有学区」两处干扰；q4 检查新增作者评价句、证据取舍与 counter 对象三处信号是否同向；q5 逐项独立判定四个陈述；另用与阶段二同一口径逐题算长度比（q1 1.42、q2 1.08、q3 1.30、q4 0.94、q5 1.09，均 ≤ 1.6）。",
+    "result": "5 题答案与解析复核一致：q1 答案 [0]、q2 答案 [3]、q3 答案 [2]、q4 答案 [1]、q5 答案 [0,1,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题共用同一文本（sharedTextId r6-2026-10-21-english-134-text-1），五处 materials.sharedText 与 manifest.sharedMaterial.text 逐字一致（脚本核对：唯一文本 1 份）；答案均可从文本及一步合理推理得出；长度泄答已清零。",
     "unverifiedFacts": [
       "真题册年份、套次、篇号与书签位置未核实，manifest 留空",
-      "个人词表内容未提供，本稿未按词表命题"
+      "个人词表内容未提供，本稿未按词表命题",
+      "原 brief 给出的题面用时预算为 3.0 分钟，本轮按真实推理量重估为 4.5 分钟；预算冲突已记入 review.md，未改动 scope.taskMinutes（15 分钟）"
     ]
   },
   "binding": {
@@ -143,5 +144,5 @@
     "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用；本稿为预写稿，若当日实际提供的真题原文与本稿自编短文不一致，须据真题原文重命题并升 revision",
     "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
   },
-  "revisionNote": "本次仅压缩小测预计用时（15 分钟任务由 4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。"
+  "revisionNote": "第 3 版（阶段二实质改写）：任务范围与材料性质不变（自编短文，非黄皮书真题原文），taskId/nodeId/assessmentId/scope.fingerprint 一律保持原值。改动五处：①短文第二段末补入一句作者自己的评价 The objections to later starts, however, do not survive the evidence.，使态度题不再只能靠转述推断；②q4 四个选项按「反对/支持/中立（误判：全文只是转述）/数据不足」重写，其中把「中立」一项改写为贴近误区的表述；③q2 第三个选项由「组织力量重新评估实施效果」改为「推迟实施或暂缓实施」，与正解构成真正可混的一对（原文用 have tried / have rolled them back，说明改变已经推出过）；④q1、q3、q5 四个选项按同一口径重新配平长度，消除「正确项明显最长」的长度泄答（q1 由 1.56 倍降至 1.42 倍、q3 由 1.87 倍降至 1.30 倍、q5 由 1.79 倍降至 1.09 倍），选项内容与答案未变；⑤逐题难度标签由 1 改为 2（简单题已废止），逐题用时按真实推理量重估（合计 4.5 分钟，超出原 3.0 分钟预算，冲突已记入 review.md）。"
 }

@@ -4,8 +4,8 @@
   "taskId": "h6:cs-098#0",
   "assessmentId": "assess-h6-2026-11-02-cs-098-s0-v1",
   "nodeId": "cs-098",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「进制」的本小节讲解与例题，题稿只测位权、按权展开、二—十互转、十—二小数转换与二—十六分组，不测补码、定点浮点与溢出（后续小步范围）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部按「难度须达中等及以上」重写，考点仍限于当日只读的「进制」小节，范围指纹不变。q1 由「复述位权定义」改为跨四种基数的按权展开比较（位权概念迁移到比较任务）；q2 由二→十机械展开改为十六进制含小数的反向分组与补零；q3 由执行乘 2 取整改为判定转换是否终止并识别循环节；q4 由十六进制正向查表改为二进制到八进制的三位分组与补零；q5 由「三真一假的定义复述」改为互斥判断集合（整数/小数两条转换路径与两种分组规则各需一次真实操作）。选项顺序按卷内答案分布要求重排，选项内容与判真伪未改。仍不测补码、定点浮点与溢出（后续小步范围）。",
   "scope": {
     "fingerprint": "82933b4963d0",
     "scopeVersion": "v1",
@@ -27,77 +27,105 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "理解位权概念，会用按权展开把 R 进制数化为十进制" },
-    { "id": "G2", "text": "会把含小数部分的二进制数按权展开成十进制" },
-    { "id": "G3", "text": "会用乘 2 取整法把十进制小数转成二进制并正序读取" },
-    { "id": "G4", "text": "掌握一位十六进制与四位二进制的对应，能按组展开" }
+    {
+      "id": "G1",
+      "text": "理解位权概念，会用按权展开把 R 进制数化为十进制"
+    },
+    {
+      "id": "G2",
+      "text": "能在不同基数的数码串之间作数值比较，先展开再比较"
+    },
+    {
+      "id": "G3",
+      "text": "会用乘 2 取整法把十进制小数转成二进制，并判断转换是否终止、正序读取"
+    },
+    {
+      "id": "G4",
+      "text": "掌握一十六进制对四位二进制、一八进制对三位二进制的对应，能按组展开并正确补零"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-02-cs-098-s0-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-02-cs-098-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2", "G1"],
+      "currentGoals": [
+        "G4",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-02-cs-098-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-02-cs-098-s0-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-02-cs-098-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G3", "G4"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 4.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第2章 数据的表示和运算 → 2.1 数制与编码 → 「进制」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核并用 Python（fractions.Fraction 精确分数）复算：q2 按权展开 8+4+0+1+1/2+0+1/8=109/8=13.625，并核对三个干扰项的错位来源；q3 用 Fraction(6875,10000) 连续乘 2 取整，得整数序列 1、0、1、1，正序 0.1011；q4 用 format(0x3D7,'012b') 得 001111010111，按四位分组 0011 1101 0111；q1、q5 逐项核对位权定义与整数/小数两条转换路径的取整、取余及读取顺序。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项位置覆盖 0、1、3 三个下标；五题全部落在当日「进制」小节范围内",
+    "method": "逐题独立复核并用 Python（fractions.Fraction 精确分数，不用浮点判等）复算：q1 按权展开 (1101)₂=13、(13)₁₆=19、(23)₁₀=23、(30)₈=24，最大者为 (30)₈；q2 展开 (1A.4)₁₆ = 1×16+10+4/16 = 105/4 = 26.25，四个候选串按权展开分别为 105/4、53/2、101/16+26=421/16、420，只有 0001 1010.0100 与原值相等；q3 用 Fraction(1,10) 连续乘 2 取整，得数字串 00011…，余数在第 2 步后重复、循环节 0011，故不终止；并核算 0.0001₂=1/16、0.1000₂=1/2、0.0001001001001₂(前12位)=585/8192；q4 (1101.101)₂=109/8=13.625，三个错项分别为 27/2、397/8、93/8；q5 手算 100 除 2 取余序列 0,0,1,0,0,1,1 逆序得 1100100，按权展开 100，三位一组 144₈=100、四位一组补零后 64H=100。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选答案位置覆盖 1、2、3 三个下标；五题全部落在当日「进制」小节范围内，未出现补码、定点浮点与溢出。",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
       "「进制」小节在纸书中的准确段落划分以用户所购版本目录为准"

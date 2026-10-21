@@ -4,8 +4,8 @@
   "taskId": "r6:2026-10-21:math-008:理解",
   "assessmentId": "assess-r6-2026-10-21-math-008-v1",
   "nodeId": "math-008",
-  "revision": 2,
-  "revisionNote": "范围回归修订：原 manifest 把节点级目标（按定义求 N、N 的性质）误列为当日核心目标而未出对应题；本版核心目标改为与当日实际考查对应的定义否定与定义推论目标，题目内容不变（本就落在定义范围内）。",
+  "revision": 3,
+  "revisionNote": "阶段二实质改写：q1 由「照抄否定定义」改为判定四个表述中哪一个与否定定义等价（三个错项各需一条反例，含 ε 依赖 N 的恒真化）；q2 换成新数列 aₙ=2+(−1)ⁿ·n/(n+1)，考点改为「上确界取不到时 ε 只能取小」并卡住 ε 依赖 N 与单项证据两条路径；q3 微修：把「极限是 +∞」的术语争议换成可判的推理错误，把「ε=1 只能证 A=0」换成更强的假命题，并补一条「n 被定死」的错误路径；q4 由恒等式原句改为条件组合多选（补「符号从某项起不变」后由符号定出收敛到 A 还是 −A）；q5 由三真一假改为互斥判断集合（∀ε∃N 与 ∃N∀ε 的次序、有限项改动不影响极限）。题号、答案身份与范围指纹未动。",
   "scope": {
     "fingerprint": "5f23b4be7e24",
     "scopeVersion": "v1",
@@ -27,38 +27,53 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能用定义的否定（量词顺序颠倒）准确表述 lim(n→∞) aₙ≠A 的含义" },
-    { "id": "G2", "text": "能用定义否定论证具体数列不收敛于某常数，正确选择 ε 与 n" },
-    { "id": "G3", "text": "掌握由定义导出的判别：|aₙ−A| 不趋于 0 ⟹ 不收敛于 A；|aₙ|→0 ⟺ aₙ→0" }
+    {
+      "id": "G1",
+      "text": "能用定义的否定（量词顺序颠倒）准确表述 lim(n→∞) aₙ≠A 的含义"
+    },
+    {
+      "id": "G2",
+      "text": "能用定义否定论证具体数列不收敛于某常数，正确选择 ε 与 n"
+    },
+    {
+      "id": "G3",
+      "text": "掌握由定义导出的判别：|aₙ−A| 不趋于 0 ⟹ 不收敛于 A；|aₙ|→0 ⟺ aₙ→0"
+    }
   ],
   "questions": [
     {
       "id": "r6-2026-10-21-math-008-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-21-math-008-q2",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-21-math-008-q3",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
@@ -67,36 +82,41 @@
     },
     {
       "id": "r6-2026-10-21-math-008-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-21-math-008-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第2讲 数列极限「邻近性」小节）自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算：q1 核对否定表述的量词顺序「存在 ε、任意 N、存在 n>N 使 |aₙ−A|≥ε」，逐项排除三种错序；q2 复算 (−1)ⁿ 对 ε=1 的完整论证，核对 ε=3 方向错误、单项验证不充分、偶数项理由错位三种干扰；q3 复核 aₙ=n 对任意 A 取 ε=1 的论证；q4 复核 |aₙ|→0 ⟺ aₙ→0 及其三个反例（|aₙ|→1 时 (−1)ⁿ 不收敛等）；q5 逐项判定正确集合为 {0,1,3}。",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题全部落在当日「邻近性」范围内（定义否定及由定义直接得出的判别）",
+    "method": "逐题独立复算（Python 3 + fractions.Fraction 精确有理数，不作浮点等值判断）：q1 用 aₙ=(−1)ⁿ/A=1、aₙ=1+1/n/A=2、bₙ=1/n/A=0 三组反例分别验证四个表述与否定定义的关系；q2 逐项复算 |aₙ−2|=n/(n+1) 对 n=1..7 的取值，验证 n/(n+1)≥1/2 当且仅当 n≥1、恒 <1；q3 复算 |n−A|≥n−|A|>1 在 n>|A|+1 时成立，并复算 aₙ=1−1/n 的 |aₙ−1|=1/n；q4 复算 aₙ=(−1)ⁿA 的 |aₙ|=|A| 与 aₙ≡−A 的收敛值；q5 复算 aₙ=1/n 时 1/(N₀+1)>1/(2N₀)（N₀=100 时 1/101>1/200）与 aₙ=2+(−1)ⁿ 时 |aₙ−2|=1。",
+    "result": "五题的答案集合与逐项独立判定一致：q1=[1]、q2=[1]、q3=[3]、q4=[1,3]、q5=[1,3]；四选项互异、无「以上皆是」类措辞；每个数值型错项的错因都算得出该选项上的数（q2 的 ε=1 得 n/(n+1)<1、q3 的 |n−A|=2 与固定 n、q5 的 1/101>1/200）；五题全部落在当日「邻近性」小节的 ε-N 定义及其否定与直接推论范围内。",
     "unverifiedFacts": [
       "张宇分册具体页码与例题题号未核实，manifest 留空",
       "「邻近性」小节在纸书中的准确小节名以用户所购分册目录为准"

@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "english-132-q1",
-      "prompt": "（自编材料，非真题原文）\n句子：I know that he is right.\n句中 that 引导的从句是？",
+      "prompt": "（自编材料，非真题原文）\n句子：The claim that the company will expand proved false.\n句中 that 从句是？",
       "options": [
         "宾语从句",
         "定语从句",
@@ -13,16 +13,16 @@
         "同位语从句"
       ],
       "answers": [
-        0
+        3
       ],
-      "explanation": "【正确】know 是及物动词，that he is right 整体作 know 的宾语，说明「知道」的内容，是宾语从句。\n【错项】「定语从句」要求 that 在从句中充当成分且前面有先行词，本句 that 前是动词 know，没有先行词；「主语从句」要求从句位于句首或由形式主语 It 引出，本句从句在动词之后；「同位语从句」要求前面是 fact、news、idea 等抽象名词，本句前面是动词。\n【考点】that 从句的类型由位置和先行词决定：动词后是宾语从句，抽象名词后可能是同位语从句。\n【复习定位】从句与并列结构·把 that 从句按「动词后、名词后、句首」三类各找两个例句。",
-      "difficulty": 1,
+      "explanation": "【正确】The claim 是全句的主语，that the company will expand 说明的正是 the claim 的内容；that 在从句中不充当任何成分（the company will expand 主谓齐全），因此是同位语从句。\n【错项】“定语从句”错在 that 从句内部成分完整、that 不充当主语或宾语，而定语从句的关系词必须在从句中充当成分；“宾语从句”错在 that 前面是名词 The claim 而不是及物动词，宾语从句必须跟在动词之后作宾语；“主语从句”错在全句的主语已经是 The claim，若 that 从句作主语，句子的主语就该是整个从句，而该从句在主语之后起的是说明其内容的作用。\n【考点】that 从句的类型要同时看两条线索：that 前面是什么成分（名词、动词还是句首）决定它是同位语从句、宾语从句还是主语从句；that 在从句中是否充当成分决定同位语从句与定语从句的分界。\n【复习定位】从句与并列结构·先用“that 后面的句子是否完整”区分同位语从句与定语从句，再看 that 前是名词还是动词，把从句归到名词性从句的哪一类。",
+      "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true
     },
     {
       "id": "english-132-q2",
-      "prompt": "（自编材料，非真题原文）\n句子：______ he said at the meeting surprised everyone.\n空格处应填？",
+      "prompt": "（自编材料，非真题原文）\n句子：______ the committee approved last week surprised the market.\n空格处应填？",
       "options": [
         "That",
         "What",
@@ -32,8 +32,8 @@
       "answers": [
         1
       ],
-      "explanation": "【正确】said 是及物动词，后面缺宾语，空格处需要既能引导主语从句又能充当 said 宾语的关系词，What 相当于 the thing that，符合要求。\n【错项】That 引导主语从句时从句必须完整，而 said 后缺宾语，用 That 会造成宾语缺失；Which 表示「哪一个」，需要有明确的选择范围，本句没有；Whether 表示「是否」，从句仍需完整，同样无法填补 said 的宾语。\n【考点】名词性从句的连接词选择取决于从句是否缺成分：缺主语或宾语用 what，不缺成分用 that 或 whether。\n【复习定位】从句与并列结构·对每个名词性从句先数成分，缺什么补什么。",
-      "difficulty": 1,
+      "explanation": "【正确】surprised the market 是主句的谓语，所以空缺部分引导的是一个主语从句；从句 the committee approved last week 中 approved 是及物动词、后面缺宾语（委员会批准了什么），空格处必须既能引导名词性从句、又在从句中充当成分，What 相当于 the thing that，正好补上这个位置，故填 What。\n【错项】“That”引导名词性从句时不充当任何成分，填入后 approved 仍然缺宾语，从句不完整；“Which”不能引导主语从句（名词性从句作主语时只能用 that、whether、what），而且 which 还要求有明确的选择范围，本句没有；“Whether”引导的从句必须成分完整，填入后 approved 仍缺宾语，且 whether 从句作主语时需名词化（如 the question whether…），本句不成立。\n【考点】名词性从句连接词的选择取决于从句是否缺成分：缺主语或宾语用 what，不缺成分才用 that 或 whether；本题还要先由 surprised the market 判出这是主语从句，才能把候选词收敛到 that、whether、what 三者之内。\n【复习定位】从句与并列结构·对每个名词性从句先数成分、缺什么补什么；先划出主句谓语，再判断空缺位置引导的是哪一类名词性从句。",
+      "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true
     },

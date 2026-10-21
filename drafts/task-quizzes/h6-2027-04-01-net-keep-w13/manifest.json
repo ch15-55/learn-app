@@ -4,8 +4,8 @@
   "taskId": "h6:net#keep#2027-W13",
   "assessmentId": "assess-h6-2027-04-01-net-keep-w13-v1",
   "nodeId": "cs-118",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 4 份角度（数值/过程追踪）编写：五题全部为小数值计算与逐层/逐段追踪，数值（2000B/4Mb/s、1500km、300B 封装、2Mb/s×25ms、1250B×3 段）与既有稿全部不同。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：本任务为二轮巩固型 keep 任务，当日范围（回看计算机网络学习线已学范围）不变，taskId/nodeId/assessmentId/scope.fingerprint 一律保持原值。改动集中在把 q1、q2 从「一次公式代入 + 数量级错项」提到需要整合与条件组合的中等档：q1 改为「发送时延＋传播时延」的总时延题，四个选项分别对应相减、只算一项等可算出的错误路径；q2 改为「带宽由 4 Mb/s 提到 8 Mb/s 后哪些量会变」的多选题，令「带宽只进入发送时延公式」成为必答项；q3、q4 题面与选项未动，只把难度标签由 1 改为 2 并按真实推理量重估用时；q5 删去题干中括注的「（三段链路）」——原文把关键中间结果直接给出，属审稿判定的缺陷，现在段数必须由「两个路由器」自行推出，其余题面与选项不变、解析补写段数来源。逐题用时合计由 3.5 分钟改为 8.5 分钟，超出原题面预算，冲突已记入 review.md，未改动 scope.taskMinutes。",
   "scope": {
     "fingerprint": "01da0f6ba74a",
     "scopeVersion": "v1",
@@ -37,23 +37,23 @@
       "id": "h6-2027-04-01-net-keep-w13-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1"],
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-01-net-keep-w13-q2",
-      "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-01-net-keep-w13-q3",
@@ -63,8 +63,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-01-net-keep-w13-q4",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-01-net-keep-w13-q5",
@@ -85,21 +85,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点性能指标与封装的数值追踪；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 逐题独立复算：q1 发送时延 = 2000×8 ÷ 4×10⁶ = 4 ms，干扰项对应「漏乘 8 得 0.5 ms」「按 2 Mb/s 得 8 ms」「按 0.5 Mb/s 得 32 ms」；q2 传播时延 = 1.5×10⁶ ÷ 3×10⁸ = 5 ms，干扰项对应「150 km」「按 10⁸ m/s」「按 3×10⁷ m/s」；q3 封装累加 300+20+20+12+2 = 354 B，干扰项 340（漏链路层首尾 14）、334（漏网络层首部 20）、322（再漏链路层首部 12）；q4 带宽时延积 = 2×10⁶ × 0.025 = 50000 bit = 6250 B，干扰项对应「漏除 8 得 50000 B」「时延按 2.5 ms 得 625 B」「带宽按 20 Mb/s 得 62500 B」；q5 单段 1250×8 ÷ 10⁷ = 1 ms，存储转发三段 3 ms，干扰项对应「只算一段」「段数按路由器数算 2 段」「按四段多算」。",
-    "result": "5题答案与解析复核一致：4 ms、5 ms、354 B、6250 B、3 ms 全部复算通过；四选项互异；单选5题",
+    "method": "Python + fractions.Fraction 逐题独立复算（精确分数，不用浮点等值判断）：q1 发送时延 = Fraction(16000,4000000) = 4 ms、传播时延 = Fraction(1500000,200000000) = 7.5 ms、总时延 = 23/2 = 11.5 ms，干扰项对应「两时延相减 = 3.5 ms」「只算发送 = 4 ms」「只算传播 = 7.5 ms」；q2 带宽提到 8 Mb/s 后发送时延 = Fraction(16000,8000000) = 2 ms、传播时延仍 7.5 ms、总时延 = 19/2 = 9.5 ms，唯一错项 5.75 ms = 23/4 正是「总时延减半」这条误解算出的值；q3 封装累加 300+20+20+12+2 = 354 B，干扰项 340（漏链路层首尾 14）、334（漏网络层首部 20）、322（再漏链路层首部 12）；q4 带宽时延积 = 2×10⁶ × Fraction(25,1000) = 50000 bit = 6250 B，干扰项对应「漏除 8 得 50000 B」「时延按 2.5 ms 得 625 B」「带宽按 20 Mb/s 得 62500 B」；q5 单段 = Fraction(10000,10000000) = 1 ms，段数 = 路由器数 + 1 = 3，三段 3 ms，干扰项对应「只算一段」「段数按路由器数算 2 段」「按四段多算」。",
+    "result": "5 题答案与解析复核一致：q1 = 11.5 ms、q2 = 三个为真（9.5 ms/2 ms/7.5 ms）、q3 = 354 B、q4 = 6250 B、q5 = 3 ms，全部复算通过；四选项互异；单选 4 题、多选 1 题；五题全部落在本学习线已学的时延与封装范围内",
     "unverifiedFacts": [
-      "王道指南具体页码未核实，manifest 留空"
+      "王道指南具体页码未核实，manifest 留空",
+      "原 brief 给出的题面用时预算为 3.5 分钟，本轮按真实推理量重估为 8.5 分钟；预算冲突已记入 review.md，未改动 scope.taskMinutes（30 分钟）"
     ]
   },
   "prewritten": true,

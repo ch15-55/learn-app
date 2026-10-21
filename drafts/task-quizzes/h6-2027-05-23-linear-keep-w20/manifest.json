@@ -4,8 +4,8 @@
   "taskId": "h6:linear#keep#2027-W20",
   "assessmentId": "assess-h6-2027-05-23-linear-keep-w20-v1",
   "nodeId": "math-049",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。二轮巩固只回看「行列式」已学范围，本稿按角度档位第 1 档（定义与要素）分工，只测项数与取法、对角线法则适用阶数、三角形行列式的值、按行展开的构成要素；不测性质符号记账（math-049#0 已覆盖）、不测 |kA| 与零行列式条件（math-049#r2 已覆盖）、不测化三角数值流程（本批次 W25 稿覆盖）。",
+  "revision": 2,
+  "revisionNote": "阶段二改写（中等及以上难度）：五题全部实质改写。q1 由「三阶行列式有几项」改为「含 a₂₁ 的项有几个、符号如何分布」，须自己按「每行每列各取一个」列项并按排列奇偶定号；q2 由「对角线法则适用几阶」改为「四阶时两条对角线覆盖几项、还剩几项无着落」，须自己做项数覆盖论证；q3 改为同一行列式用对角线法则与按第三行展开两条路径各算一遍并互相校验（原解析用的是按第一行展开，与题干指定的方法不一致）；q4 改为给出具体上三角矩阵作判断，须自己说明上三角非零元为何不参与；q5 改为互斥的四项判断（正负号项计数、代数余子式符号规律、n!/2−1 的错数、「某行全为零 ⇒ 余子式也为零」的误解）。答案位置覆盖 0/1/2/3 四个下标。范围指纹、assessmentId、taskId、nodeId、题目 id 均未改动。",
   "scope": {
     "fingerprint": "e91724f9dac7",
     "scopeVersion": "v1",
@@ -28,7 +28,7 @@
   },
   "coreGoals": [
     { "id": "G1", "text": "说清 n 阶行列式的项数与取法：共 n! 项，每项由不同行不同列的 n 个元素相乘" },
-    { "id": "G2", "text": "明确对角线法则的适用边界：只在二阶与三阶行列式成立" },
+    { "id": "G2", "text": "明确对角线法则的适用边界：只在二阶与三阶成立" },
     { "id": "G3", "text": "会用主对角线元素之积直接读出上（下）三角与对角行列式的值" },
     { "id": "G4", "text": "掌握按行（列）展开的构成要素，并在具体三阶行列式上用对角线法则算出数值" }
   ],
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery=0、attempts=0、sessions 与错题全空；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故无已学证据可援引。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-23-linear-keep-w20-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-23-linear-keep-w20-q3",
@@ -63,19 +63,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-05-23-linear-keep-w20-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-23-linear-keep-w20-q5",
@@ -85,19 +85,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮巩固范围（线性代数 · 行列式已学内容）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python + fractions.Fraction 独立复算：q3 以符号展开逐项核对 D = 2·(3·2−1·1) − 1·(1·2−1·0) + 0·(1·1−3·0) = 10 − 2 = 8，并复算三个干扰项来源（12 = 中间项符号取反得 10+2；10 = 漏掉中间项；5 = 只算余子式 3·2−1·1 未乘 a₁₁）；q1 核对 3! = 6 项、每项 3 个因子；q2 核对四阶 4! = 24 项与两条对角线最多覆盖 8 项；q4 用三阶上三角与下三角各一例，按定义展开与按对角元相乘结果一致；q5 逐项判定，确认「四阶用对角线法则」与项数结构矛盾。",
-    "result": "q3 精确值 8（Fraction 复算与手算一致）；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题全部落在「行列式」已学范围，未越到矩阵、秩、向量组",
+    "method": "用 Python 精确复算（脚本 build/p2r21p1/verify_math.py）：q1 用 itertools.permutations 枚举三阶行列式的全部 6 项及其逆序数，筛出含 a₂₁ 的项恰 2 项、其中正号 1 项负号 1 项；q2 复算 4!=24、两条对角线各 4 项共覆盖 8 项、其余 16 项；q3 双路复算：对角线法则 12−4=8，按第三行展开 0×2+1×(−2)+2×5=8，按第一行展开 2×5−1×2+0=8，并反演三个干扰项 12（只算主对角线方向）、4（只算副对角线方向）、−8（整体取反）；q4 复算上三角行列式 |1 2 3; 0 4 5; 0 0 6| = 1×4×6 = 24，并核对三个干扰项 720（全部非零元之积）、60（每行取一个非零元）、34（误把上三角 2×5 加进来）；q5 复算 n=4 时正负号项各 12 项、错数 n!/2−1=11，并用 |1 2 3; 0 0 0; 4 5 6| 验证「某行全为零 ⇒ D=0」而 M₁₁=|0 0; 5 6|=30≠0。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题全部落在「行列式」已学范围，未越到矩阵、秩、向量组；答案下标覆盖 0/1/2/3",
     "unverifiedFacts": [
       "张宇线性代数分册中「行列式」小节的页码与例题编号未核实，manifest 留空",
       "「n 阶行列式定义」在纸书中的准确表述（是否引入逆序数记号）以用户所购版本目录为准"

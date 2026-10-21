@@ -4,8 +4,8 @@
   "taskId": "h6:cs-116#r2",
   "assessmentId": "assess-h6-2027-04-16-cs-116-r2-v1",
   "nodeId": "cs-116",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本任务回看「文件系统与磁盘」的适用条件和易混点，按节点 exercises 要求配位图容量与 SCAN 调度计算各一题，另考空闲管理选型条件与可靠性；角度为本节点第 2 份，与一轮稿（cs-116#0 的空间管理定义与盘块号换算）不重复，数值全新。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：按「中等及以上」口径重写 q1、q4、q5，q2 原样保留，q3 只修解析里一处不成立的错因措辞（把「67 相当于只按就近乱序挑」改为可复算的「67 是第 2 个被服务的请求」）。q1 由「按需求查表选型」改为两个子需求（分配 8 个连续盘块 + 快速回答最大连续空闲区）并置的四方法比较，每个错项对应一种具体能力缺口，并避开与兄弟卷 h6-2027-02-17-cs-116-s0-q5 选项 0 的逐句同构；q4 由「选名词」改为逐盘推演故障后果（条带化丢一条带、镜像＋条带加速不满足任意单盘故障、共阵列备份不构成独立副本）；q5 由「三条原句并排」改为同一队列下 SCAN 与 SSTF 两种规则的可复算服务顺序对照。选项一律按内容引用，不依赖位置。",
   "scope": {
     "fingerprint": "f2d5653488a5",
     "scopeVersion": "v1",
@@ -27,80 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "按「查找连续空闲区」等使用条件为空间管理方法选型" },
-    { "id": "G2", "text": "由磁盘容量与盘块大小计算位图所需存储空间（含位折字节）" },
-    { "id": "G3", "text": "执行 SCAN（电梯算法）调度，按方向与折返规则排出请求服务顺序" },
-    { "id": "G4", "text": "区分提高速度与提高可靠性的安排，说明镜像满足单盘损坏恢复的条件" }
+    {
+      "id": "G1",
+      "text": "按「查找连续空闲区」等使用条件为空间管理方法选型"
+    },
+    {
+      "id": "G2",
+      "text": "由磁盘容量与盘块大小计算位图所需存储空间（含位折字节）"
+    },
+    {
+      "id": "G3",
+      "text": "执行 SCAN（电梯算法）调度，按方向与折返规则排出请求服务顺序"
+    },
+    {
+      "id": "G4",
+      "text": "区分提高速度与提高可靠性的安排，说明镜像满足单盘损坏恢复的条件"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-04-16-cs-116-r2-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-16-cs-116-r2-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-16-cs-116-r2-q3",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-16-cs-116-r2-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-16-cs-116-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G3", "G2", "G4"],
+      "mode": "执行",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 回看范围（第4章 文件系统与磁盘：适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题；SCAN 例的磁道数据为经典教学数据（53 号起、队列 98/183/37/122/14/124/65/67），题干表述为本稿自编",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 独立复算：q2 盘块总数 = 160×1024×1024 KB ÷ 4 KB = 41,943,040 块，位图 = 41,943,040 位 ÷ 8 = 5,242,880 B = 5 MB，与答案一致，干扰项对应「漏除 8 得 40 MB」「按 2 KB 重算得 10 MB」「按 8 KB 重算得 2.5 MB」；q3 按 SCAN 规则从 53 沿增大方向排出 65,67,98,122,124,183 后折返服务 37,14，第 7 个为 37，已用脚本核对顺序；q1/q4/q5 逐项判定，错误项「碎片整理增大容量」与盘块总数不变的事实矛盾。",
-    "result": "5题答案与解析复核一致；位图容量 5 MB、SCAN 第 7 个服务 37 号磁道均复算通过；四选项互异；单选4题、多选1题",
+    "method": "逐题独立复核并用 Python 复算：q1 为机制判断（四种空闲空间管理方法对「能否分配 8 个连续盘块」与「能否快速回答最大连续空闲区」两个子需求的能力边界），逐项核对每个错项缺的是哪一项能力；q2 位图容量 = 160×1024×1024 KB ÷ 4 KB = 41,943,040 块，位图 = 41,943,040 ÷ 8 = 5,242,880 B = 5 MB，并复算三个错源（1 位当 1 字节得 40 MB、按 2 KB 盘块得 10 MB、按 8 KB 盘块得 2.5 MB）；q3 按 SCAN 规则排服务顺序得 [65,67,98,122,124,183,37,14]，第 7 个 = 37、第 8 个 = 14；q5 另排 SSTF 得 [65,67,37,14,98,122,124,183]，第 1 个 = 65、第 7 个 = 124；q4 为逐盘故障后果推演（条带化丢整条带、镜像＋条带加速在盘 3/4 故障时丢条带数据、共阵列备份两份同损）。",
+    "result": "5 题答案与解析复核一致；q3 的措辞修正后仍与脚本排序结果一致（SSTF 排序单独复算为 [65,67,37,14,98,122,124,183]，其第 7 个是 124，原解析把它说成「只按就近乱序挑会得到 67」不成立，已删除该说法）；四选项互异；单选 4 题、多选 1 题（3 项）；正确项位置 1、0、1、1、0/2/3。",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空",
-      "SCAN 折返条件（到介质端点 vs 到最大请求处折返）不同教材约定略有差异，题干已声明按「该方向尽头」处理，两种约定下请求服务顺序相同"
+      "SCAN 折返条件（到介质端点 vs 到最大请求处折返）不同教材约定略有差异，题干已声明按「该方向尽头」处理，两种约定下请求服务顺序相同",
+      "SSTF 在本卷中只作为与 SCAN 对照的同小节调度算法出现，题干已写明其规则"
     ]
   },
   "prewritten": true,

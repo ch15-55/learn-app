@@ -4,8 +4,8 @@
   "taskId": "h6:cs-099#0",
   "assessmentId": "assess-h6-2026-11-16-cs-099-s0-v1",
   "nodeId": "cs-099",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「加法器」的本小节讲解与例题，题稿只测全加器逻辑、串行进位延迟、补码加法溢出、CF/OF 区分与 ALU 基本功能，不测乘除法细节（后续小节）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：按「中等及以上」口径重写 q1、q2、q4、q5 四题，q3 原样保留（答案、解析、四项判定均正确，只把 manifest 里已废止的 difficulty=1 改为实际判定的 2）。q1 由「认符号表达式」改为真值表配对多选，必须逐组做位级加法并区分本位和与进位；q2 由「级数×单级延迟」改为非均匀延迟下找进位链并逐级累加（含换型后 40+20+10+20=90ns）；q4 由「单组操作数问 CF/OF」改为两组操作数并置的多选，必须对每组分别做无符号与补码两种解释；q5 改为挂在同一台加法器/ALU 上的互斥判断集合（去掉「CF 与 OF 总同时置 1」这类同卷泄题项）。四题均消除跨卷换皮与同卷泄题，选项按内容引用，不依赖位置。",
   "scope": {
     "fingerprint": "72b574bdf976",
     "scopeVersion": "v1",
@@ -27,81 +27,109 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "写出全加器的和与进位表达式，并能与半加器区分" },
-    { "id": "G2", "text": "理解串行进位加法器的延迟与位数成正比，会做延迟累加" },
-    { "id": "G3", "text": "会用「符号位进位异或次高位进位」判断补码加法溢出" },
-    { "id": "G4", "text": "区分无符号进位标志 CF 与有符号溢出标志 OF" },
-    { "id": "G5", "text": "知道全加器的构成与 ALU 能执行算术及按位逻辑运算" }
+    {
+      "id": "G1",
+      "text": "写出全加器的和与进位表达式，并能与半加器区分"
+    },
+    {
+      "id": "G2",
+      "text": "理解串行进位加法器的延迟与位数成正比，会做延迟累加"
+    },
+    {
+      "id": "G3",
+      "text": "会用「符号位进位异或次高位进位」判断补码加法溢出"
+    },
+    {
+      "id": "G4",
+      "text": "区分无符号进位标志 CF 与有符号溢出标志 OF"
+    },
+    {
+      "id": "G5",
+      "text": "知道全加器的构成与 ALU 能执行算术及按位逻辑运算"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-16-cs-099-s0-q1",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "type": "多选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-16-cs-099-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-16-cs-099-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-16-cs-099-s0-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-16-cs-099-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5", "G2"],
+      "currentGoals": [
+        "G5",
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第2章 数据的表示和运算 → 2.2 运算方法和运算电路 → 「加法器」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核并用 Python 复算：q1 以 A、B、C_in 八行真值核对 S=A⊕B⊕C_in、C_out=AB+C_in(A⊕B)；q2 算 4×20=80ns 并核对三个错源（2 级 40ns、1 级 20ns、5 级 100ns）；q3 用 0x4C+0x59=0xA5 得 1010 0101，真值 76+89=165>127 判溢出，并按 C₈=0、C₇=1 算 OF=1；q4 用 0xFF+0x01=0x100，CF=1，补码 −1+1=0 故 OF=0；q5 逐条核对半加器构成、串行延迟与 ALU 功能，确认「CF 与 OF 总同时置 1」与 −1+1 反例矛盾。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项位置覆盖 0、1、2、3 四个下标；五题全部落在当日「加法器」小节范围内",
+    "method": "逐题独立复算（Python 3，fractions/整数精确运算）：q1 用 itertools 穷举 A、B、C_in ∈{0,1} 共 8 组，逐组算「三数之和的最低位」与「进位」并与四个选项的对应关系比对，输出 S 序列 0,1,1,0,1,0,1,1、C_out 序列 0,0,0,1,0,1,1,1；q2 逐级累加 40+20+10+20=90ns，并复算三个干扰项对应的路径 4×30=120、30+20+10+20=80、40+20+10=70；q3 复算 76+89=165>127、位型 1010 0101、C₈=0 且 C₇=1 使 OF=1；q4 对两组操作数分别做 8 位逐位加得 C₈/C₇ 与真值：无符号 127+1=128（CF=0、OF=1）、127+129=256（CF=1）且补码 127+(−127)=0（OF=0）；q5 复算 0+0+1=1 得 S=1、C_out=0，以及 4 位 4×20=80ns、8 位 8×20=160ns。",
+    "result": "5 题答案与解析复核一致，四个选项的对应关系与错因数值逐项对上；单选 1 题、多选 3 题（分别为 2 项、2 项、3 项），均在 2~3 项内；正确项位置为 1、0/1/2、1、0/1、0/2/3；解析中无「选项 A」式位置指代，四段（正确/错项/考点/复习定位）齐全。",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
-      "「加法器」小节在纸书中的准确段落划分以用户所购版本目录为准"
+      "「加法器」小节在纸书中的准确段落划分以用户所购版本目录为准",
+      "q5 中 ALU 的操作数选择信号与按位运算路径按教材通用描述给出，未引用具体芯片手册"
     ]
   },
   "prewritten": true,

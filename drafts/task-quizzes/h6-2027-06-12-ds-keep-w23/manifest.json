@@ -4,8 +4,8 @@
   "taskId": "h6:ds#keep#2027-W23",
   "assessmentId": "assess-h6-2027-06-12-ds-keep-w23-v1",
   "nodeId": "cs-081",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）。本周只回看数据结构学习线已学范围里的「算法与复杂度」，题稿按「典型错误辨析」角度出题：只辨析化简、最好情况、辅助空间、平均值插值四类常见误判，不引入新的复杂度知识点。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写：q1 由「把 2n+5 化简成 O(n)」改为「判定哪些表达式与 2n²+3n+5 同属一个渐近类」（两个正确项需先化简再逐个比阶，三个错项分别是低一阶、高一阶与插值）；q2 由「最好情况是不是复杂度」的定义辨析改为「先数出最好情形的执行次数再取阶」；q3 由「输入空间要不要计入」的定义复述改为「对四种具体做法逐一数辅助空间」（递归栈深度是本题的陷阱）；q4 保留考点但把结论改准并按复算更正阶段一建议（固定分布 q<1 时平均恒为 Θ(n²)，「多数情形占优」并不成立，见台账 changeSummary）；q5 由三真一假改为互斥判断集合，两个错项分别配「最坏冒充平均」与「渐近结论当逐点结论」的数值反例。题号、答案身份与范围指纹未动。",
   "scope": {
     "fingerprint": "4b59b90e1fbe",
     "scopeVersion": "v1",
@@ -27,80 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "识别并改正「保留系数、保留低阶项」的化简错误" },
-    { "id": "G2", "text": "辨析最好情况与整体复杂度，避免以特例代表全体" },
-    { "id": "G3", "text": "正确界定辅助空间与输入本身占用，只把前者计入空间复杂度" },
-    { "id": "G4", "text": "说明平均复杂度由输入分布决定，不能由两端插值得到" }
+    {
+      "id": "G1",
+      "text": "识别并改正「保留系数、保留低阶项」的化简错误"
+    },
+    {
+      "id": "G2",
+      "text": "辨析最好情况与整体复杂度，避免以特例代表全体"
+    },
+    {
+      "id": "G3",
+      "text": "正确界定辅助空间与输入本身占用，只把前者计入空间复杂度"
+    },
+    {
+      "id": "G4",
+      "text": "说明平均复杂度由输入分布决定，不能由两端插值得到"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-06-12-ds-keep-w23-q1",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "type": "多选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：设备快照（startDate=2026-10-18）中 mastery、attempts、sessions、错题全为空，cs-081 的前序任务均未确认完成；本稿为预写稿，不能把计划中的复习当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-12-ds-keep-w23-q2",
       "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G2"],
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-12-ds-keep-w23-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-06-12-ds-keep-w23-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-06-12-ds-keep-w23-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮巩固范围（回看数据结构学习线已学范围、复看薄弱点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立核对：q1 用大 O 定义验证 2n+5≤3n（n≥5），确认 O(2n) 与 O(n) 同属一个渐近类、O(2n+5) 未做任何化简；q2 用「同一算法在有序输入下比较 1 次、逆序下比较 n 次」的对照说明最好情况不能代表整体；q3 对就地逆置（辅助空间常数）与归并（辅助空间 O(n)）两种做法分别列出输入与额外占用；q4 用两种输入分布（均匀、多数有序）算出不同的平均值阶，确认不存在插值公式；q5 逐条检查是否与「只留主项」原则一致。本题无求和类运算，数值仅做量级核对。",
-    "result": "5 题答案与解析复核一致：q1=0、q2=2、q3=0、q4=1、q5=[0,1,2]；四选项互异，单选 4 题、多选 1 题与答案数一致；四个单选正确项分布在 0、2、0、1 三个不同下标",
+    "method": "逐题独立复算（Python 3，精确整数与 Fraction，不用浮点等值判断）：q1 逐个 n=1..8 代入验证 2n²+3n+5≤3n²（最小成立点 n₀=5）与 n²+n+1≤3n²（n₀=1），并用比值 2 log n→∞、1/n→0、1/√n→0 判定另外两个候选不同阶；q2 复算 n−1 与 n(n−1)/2 在 n=10、100 时的取值并取阶；q3 逐一列出四种做法的额外申请（临时变量 / 与输入等长的临时数组 / 三个下标变量 / 递归栈深度 n）；q4 用 Fraction 复算 A(n)=qn+(1−q)n² 在 q=0.9、0.1、0.5 与 n=10、100、1000 时的取值，确认三者同为 Θ(n²)；q5 用 n=10 时甲 n²=100 次、乙 1000n·log₂n≈33219 次构造逐点反例。",
+    "result": "五题答案与逐项独立判定一致：q1→[0,1]、q2→[1]、q3→[0,2]、q4→[0]、q5→[0,3]；四选项互异、无「以上皆是」类措辞；每个数值型错项的错因都算得出对应数值（q1 的 n₀=5、q4 的 0.9n+0.1n² 在 n=1000 时为 100900、q5 的 n=10 时 100 与 33219）；单选与多选正确答案分布在位置 0、1、2、3；五题仍全部落在已学范围「大 O 化简、最好/最坏/平均复杂度、空间复杂度」内。",
     "unverifiedFacts": [
-      "王道数据结构中复杂度分析章的页码与例题编号未核实，manifest 留空",
-      "本周实际错题尚未产生，本稿按常见误判自编，不冒充用户的真实错题"
+      "同节点 cs-081 的其它周更卷（h6-2027-01-25-cs-081-s0、h6-2027-02-14-cs-081-r2）已实读比对，但阶段一台账所记「r2-q5 下标0/2/3 与本卷 q4 同族」的表述与磁盘现文不符，本轮以磁盘现文为准重做比对",
+      "本卷为周更回看稿，未新增任何超出已学范围的知识点"
     ]
   },
   "prewritten": true,
