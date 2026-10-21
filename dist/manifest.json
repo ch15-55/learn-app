@@ -1,19 +1,19 @@
 {
   "name": "YanXu",
-  "version": "2.0.16",
-  "versionCode": 59,
-  "builtAt": "2026-10-21T13:25:13+08:00",
+  "version": "2.0.17",
+  "versionCode": 60,
+  "builtAt": "2026-10-21T16:30:18+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 19083394,
-  "sha256": "4dfa899af90d0468cd1954e69854333125850986d8a8636b364267b8aff58a4e",
+  "bytes": 19099776,
+  "sha256": "edc710a1de5f17ff739e20eae2e8e8e6c9b2e7540979d19d2fc596f8a942f352",
   "minSdk": 26,
   "targetSdk": 36,
-  "sourceCommit": "a39607ed1e814bec9d29107587d1b8ac8db429e6",
-  "previousReleaseSha256": "b14d89c53e30c5b2c9d188e5387d535641233e9ced2a9e9bb6029ef81a8775fe",
-  "previousRelease": "2.0.15 / versionCode 58",
+  "sourceCommit": "6bbeecfec064c22c0b2e356c2d633ae9268356c0",
+  "previousReleaseSha256": "4dfa899af90d0468cd1954e69854333125850986d8a8636b364267b8aff58a4e",
+  "previousRelease": "2.0.16 / versionCode 59",
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
@@ -24,40 +24,61 @@
     "note": "Same signing key as 2.0.15 and 2.0.14; certificate digest unchanged, so in-place upgrade keeps user data."
   },
   "change": {
-    "summary": "修掉恢复失败后确认框不关闭的界面缺陷：恢复确认改走 actResult，成功与失败都走完成回调；备份层失败时预览暂存已被释放，确认框一并关闭并给出失败原因与「重新选择备份」的下一步，不再显示「备份已恢复」；重复点击不会启动第二次恢复；「计时未暂停」的前置拒绝与真实恢复失败分开处理。",
+    "summary": "取消阶梯，从第一天采用高强度双主线排程：每天英语实际学习至少 30 分钟；另一条主线在数学日（高数、线代、概率三支都学）与 408 日（数据结构、操作系统、计组、计网四支都学）之间逐日交替；每天时长按当天真实可排容量的 90% 兑现，不再有 25 分钟起步、每天加量与 180 分钟封顶；取消线代/概率/数据结构/操作系统的学期末推迟与 C++ 整线替代；默认可用时间模板扩到正常作息下的整段白天与晚上；界面去掉失效的起步/加量/封顶说明。",
     "files": [
-      "app/src/main/java/cn/yanxu/study/ui/MeScreen.kt"
+      "app/src/main/java/cn/yanxu/study/engine/IntensiveSchedule.kt",
+      "app/src/main/java/cn/yanxu/study/engine/StudyProgram.kt",
+      "app/src/main/java/cn/yanxu/study/engine/Planner.kt",
+      "app/src/main/java/cn/yanxu/study/engine/GentlePlanner.kt",
+      "app/src/main/java/cn/yanxu/study/engine/DailyPlanner.kt",
+      "app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt",
+      "app/src/main/java/cn/yanxu/study/engine/LiveSchedule.kt",
+      "app/src/main/java/cn/yanxu/study/data/Repository.kt",
+      "app/src/main/java/cn/yanxu/study/data/AvailabilityTemplate.kt",
+      "app/src/main/java/cn/yanxu/study/ui/MeScreen.kt",
+      "app/src/main/java/cn/yanxu/study/ui/StudyProgramEditor.kt",
+      "app/src/main/java/cn/yanxu/study/ui/TodayScreen.kt",
+      "app/src/main/java/cn/yanxu/study/ui/Onboarding.kt",
+      "app/src/main/java/cn/yanxu/study/ui/PlanScreen.kt",
+      "app/src/main/java/cn/yanxu/study/ui/InsightCards.kt"
     ],
     "schemaChanged": false,
     "toolRegistryChanged": false,
-    "localDataScopeChanged": false
+    "localDataScopeChanged": false,
+    "questionAssetsChanged": false,
+    "note": "课程树 app/src/main/assets/curriculum.json 的四个前置按真实依赖放宽（线代/概率→极限与连续，数据结构/操作系统不再被挡），题库资产本身未改。"
   },
   "provenance": {
-    "note": "本版构建输入全部是已提交状态：sourceCommit 指向包含 D2 修复与版本号的那次提交，构建前后核对了工作区没有会进入包内的未提交修改。2.0.15 的来源缺口见 history[0] 与补充报告。",
+    "note": "本版构建输入全部是已提交状态：sourceCommit 指向包含本轮排程改造与版本号的那次提交，构建前后各核一次提交与文件摘要。",
     "sourceDescriptionComplete": true,
-    "baseCommit": "a39607ed1e814bec9d29107587d1b8ac8db429e6",
-    "baseCommitRole": "构建时的已提交产品源码状态：ui/MeScreen.kt 的恢复失败界面修复 + 版本号 2.0.16 / versionCode 59。",
-    "builtAt": "2026-10-21T13:25:13+08:00",
+    "baseCommit": "6bbeecfec064c22c0b2e356c2d633ae9268356c0",
+    "baseCommitRole": "构建时的已提交产品源码状态：高强度双主线排程改造 + 版本号 2.0.17 / versionCode 60。",
+    "builtAt": "2026-10-21T16:30:18+08:00",
     "uncommittedAtBuildTime": null,
     "buildInputCheck": {
-      "appTreeCleanBeforeBuild": true,
-      "appTreeCleanAfterBuild": true,
-      "headBeforeBuild": "a39607ed1e814bec9d29107587d1b8ac8db429e6",
-      "headAfterBuild": "a39607ed1e814bec9d29107587d1b8ac8db429e6",
-      "meScreenBlob": "3bfe5d2fe96c0979ffd0fef8185043c1d22d0e69",
-      "meScreenSha256": "743e3bfdede3ec32ee4cfa7ca90e4f578334e458cc8b22e82f166dbf2e9795e4",
-      "backupManagerBlob": "5f916e1dec71c82004fdf3becbd48645dfe8cb10",
-      "backupManagerSha256": "fcae781addfc0fd596ad07d18a881423a1be489c3a54c03dfbe3db3891f9a189",
-      "buildRoot": "F:/yanxu-build/int-restore-ui",
-      "note": "构建前后各核一次提交、blob 与文件摘要；输入在构建过程中没有变化。未提交修改由所属工作线先 checkpoint，没有把别人的工作混进本包。"
+      "buildRoot": "F:/yanxu-build/integrator",
+      "note": "构建输出在仓库外的 ASCII 路径（Windows 非 ASCII 路径会让 JDK 17 test-worker 加载不到类）；源码始终在 F:\\学习app，未复制项目。"
     },
     "notClaimed": [
       "不宣称与历史版本逐字节可复现",
-      "不宣称跑过历史全量发布门禁（tools/package_validation.py 的完整门禁本轮未跑）"
+      "本轮没有设备（adb / 模拟器），设备端回归与覆盖升级未跑",
+      "tools/package_validation.py 的完整门禁本轮未跑"
     ],
-    "supplementaryReport": "requirements/acceptance-integration-restore-ui-and-real-ai.md"
+    "supplementaryReport": "requirements/acceptance-intensive-english-math-408.md"
   },
   "history": [
+    {
+      "version": "2.0.16",
+      "versionCode": 59,
+      "sha256": "4dfa899af90d0468cd1954e69854333125850986d8a8636b364267b8aff58a4e",
+      "bytes": 19083394,
+      "builtAt": "2026-10-21T13:25:13+08:00",
+      "sourceCommit": "a39607ed1e814bec9d29107587d1b8ac8db429e6",
+      "sourceCommitRole": "上一版（2.0.16）的产物身份，保留历史语义。",
+      "notClaimed": [
+        "该历史条目不声称是本包的构建输入"
+      ]
+    },
     {
       "version": "2.0.15",
       "versionCode": 58,
@@ -86,34 +107,19 @@
     }
   ],
   "tests": {
-    "device": 11,
+    "unit": 600,
+    "unitFailed": 0,
+    "unitNote": "本轮 JVM 单元回归（app/src/test，--rerun-tasks）：82 个测试类 / 600 个用例 / 失败 0 / 错误 0。",
+    "device": 0,
     "deviceFailed": 0,
     "deviceSkipped": 0,
-    "deviceSuites": [
-      "RestoreFailureUiDeviceTest (2)",
-      "ParallelBackupCancelUiDeviceTest (2)",
-      "ParallelBackupRecoveryDeviceTest (7)"
-    ],
-    "deviceNote": "Run on this 2.0.16 release package on the round's own AVD yanxu-int-restore (emulator-5690); the other host emulator was left untouched.",
-    "deviceScope": "只跑受影响的检查：新增的恢复失败界面路径 + 既有备份取消/中途失败回归。没有为凑总数重跑无关场景。",
-    "unit": 0,
-    "unitNote": "本轮没有重跑单元测试：AI 实现未改动（只改了 ui/MeScreen.kt 的恢复失败界面）。2.0.15 的 39 项单元、35 项设备结果属于历史包，不继承为本包的验证。",
-    "realAiDevice": 1,
-    "realAiDeviceSuites": [
-      "RealDeepSeekNegationQueryTest (1) — 真实 DeepSeek 复验 RAI01 / RAI02 两条原始自然指令"
-    ],
-    "realAiDeviceNote": "跑在本包上（跑前跑后设备 base.apk SHA-256 均为 4dfa899a…58a4e）；确认/撤回走 ViewModel 入口 + 真实传输，聊天页按钮点击层未验收；生成请求 6 次，账单未读取。",
-    "notInherited": "已发行 2.0.15 上的 9 项备份设备用例不直接算作本包验证；本包上重跑了对应 9 项并全部通过。",
-    "upgrade": {
-      "from": "2.0.15 / code 58（已发行包，设备 base.apk SHA-256 与 dist 一致）",
-      "method": "adb install -r（不卸载、不 pm clear）",
-      "firstInstallTimePreserved": true,
-      "fixtures": "本轮合成夹具：任务、作答、计时、书签、中文草稿、题图（可解码 JPEG）、PDF（可打开）、会话附件",
-      "contentChecked": "逐项比对内容（标题/状态/时长/知识点/正确率/独立度/评语/计时秒数/书签/草稿/附件名与文件），不是只比行数",
-      "note": "窄检：只覆盖一条合成夹具链，不宣称跑过历史升级链。"
-    },
-    "evidence": "requirements/evidence/integration-restore-ui-20261021/",
-    "report": "requirements/acceptance-integration-restore-ui-and-real-ai.md"
+    "deviceNote": "**未跑**：本机没有 adb 与模拟器（SDK 里没有 platform-tools / emulator），本轮无法执行 androidTest 设备用例。",
+    "deviceScope": "未跑，不虚构通过。",
+    "realAiDevice": 0,
+    "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
+    "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
+    "evidence": "requirements/evidence/intensive-20261021/",
+    "report": "requirements/acceptance-intensive-english-math-408.md"
   },
   "lint": {
     "vital": "passed inside final assembleRelease",
@@ -122,39 +128,32 @@
   "ai": {
     "toolRegistry": 40,
     "localDataTypes": 15,
-    "paidGenerationCalls": 6,
-    "realGenerationVerified": true,
-    "realGenerationScope": "只覆盖 RAI01 / RAI02 两条原始自然指令（修复后，在本包上复验通过）；不覆盖其余 38 工具、识图与聊天页按钮点击层",
-    "realGenerationBlockedBy": null,
-    "model": "deepseek-flash",
-    "realGenerationRequests": 6,
-    "realGenerationRequestBudget": 10,
+    "paidGenerationCalls": 0,
+    "realGenerationVerified": false,
+    "realGenerationScope": "本轮只改排程与界面说明，未调用真实模型。",
+    "realGenerationBlockedBy": "本轮不需要真实模型验证（没有改动 AI 行为）",
+    "model": null,
+    "realGenerationRequests": 0,
+    "realGenerationRequestBudget": 0,
     "usage": {
-      "promptTokens": 16998,
-      "completionTokens": 1207,
-      "totalTokens": 18205,
-      "note": "已含全部工具回灌请求；账单未读取，实际费用未知，不写 0 元"
+      "note": "本轮没有真实生成请求，账单未读取，实际费用未知，不写 0 元"
     },
-    "realGenerationVerifiedAt": "2026-10-21（2.0.16 正式包上复验：设备 base.apk SHA-256 与本产物一致）",
-    "realRecheckHarness": "app/src/androidTest/java/cn/yanxu/study/RealDeepSeekNegationQueryTest.kt（opt-in，一次性回环内存通道，请求预算 10）",
-    "recheckState": "passed_for_RAI01_and_RAI02",
-    "recheckReport": "requirements/acceptance-real-ai-recheck-2.0.16.md",
-    "historyNote": "更早的 2.0.14 轮次也发生过真实 DeepSeek 调用（17 次生成 + 1 次模型列表查询，GET 不计入生成）。",
+    "realGenerationVerifiedAt": null,
     "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
   },
   "packageValidation": false,
-  "packageValidationNote": "Legacy package_validation.py full-suite gates not rerun; aapt2 badging, apksigner, zipalign and the installed base.apk identity independently verified.",
-  "installedBaseApkSha256Matches": true,
+  "packageValidationNote": "Legacy package_validation.py full-suite gates not rerun; aapt badging, apksigner 证书与 SHA-256 独立核验。",
+  "installedBaseApkSha256Matches": null,
   "questionAssetsChanged": false,
   "notRunThisVersion": [
-    "real image upload and multimodal recognition",
+    "device (androidTest) regression — no adb / emulator on this host",
+    "overwrite upgrade continuity on a device",
+    "real DeepSeek generation",
     "the other 38 tools and the remaining editable data types",
-    "full application regression",
-    "seeded historical upgrade chain",
     "physical device",
     "TalkBack",
-    "performance p50/p95",
-    "chat-screen result-card button clicks for the confirm/undo result cards"
+    "performance p50/p95"
   ],
-  "report": "requirements/acceptance-integration-restore-ui-and-real-ai.md"
+  "report": "requirements/acceptance-intensive-english-math-408.md",
+  "installedBaseApkSha256Note": "未跑：本轮没有设备，无法核对设备上的 base.apk 身份。"
 }
