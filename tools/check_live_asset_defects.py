@@ -32,6 +32,7 @@ KNOWN = [
     ('cs-119', 'q2', '与同节点 a3 参数完全重复、答案相同', 'phase1-read-05'),
     ('cs-094', 'q1', '接入阻塞：difficulty=1，check_quiz_rework 直接 FAIL', 'phase1-read-05'),
     ('math-051', 'a3', '答案键指错：answers=[3] 指向错误选项', 'phase1-read-01'),
+    ('math-016', 'c3', '答案键指错：answers=[1] 应为 [2]（MVT 上界 2 可取到）；**源稿已由中心修正，待 H-0 重建后资产才同步**', 'phase1-read-16'),
     ('math-014', 'q3', '背公式即可作答，难度低于中等', 'phase1-read-14'),
     ('math-039', 'a3', '解析错因陈述与数值不符', 'phase1-read-14'),
     ('math-039', 'c2', '解析错因陈述与数值不符', 'phase1-read-14'),
