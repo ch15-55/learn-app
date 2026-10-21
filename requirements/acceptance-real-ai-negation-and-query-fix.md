@@ -106,12 +106,19 @@
 设备命令（只用本轮自建 AVD，不碰其它进程的设备）：
 
 ```
+# 1) 本轮自建 AVD（宿主机上其它模拟器属于别的进程，不要动）
+F:\android-toolchain\sdk\emulator\emulator.exe -avd yanxu-live-reflow -port 5679 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+adb -s emulator-5679 wait-for-device
+
+# 2) 装包并跑本轮 + 相关 AI 用例
 adb -s emulator-5679 install -r dist/YanXu.apk
 adb -s emulator-5679 install -r -t <androidTest apk>
 adb -s emulator-5679 shell am instrument -w -e ownedAvd yanxu-live-reflow \
   -e class "cn.yanxu.study.AiScopeDeviceTest,cn.yanxu.study.AiActionNewToolsTest,cn.yanxu.study.AiLocalDataDeviceTest,cn.yanxu.study.AiActionDeviceTest" \
   cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner
 ```
+
+构建侧注意事项：本机 `JAVA_HOME` 指向 JDK 25，Gradle 8.11.1 的 Kotlin DSL 会直接失败（`IllegalArgumentException: 25.0.1`）。本轮用 `JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot` 构建；题目线并行构建占用默认构建目录时，用 `-Pyanxu.buildRoot=F:/yanxu-build/<本轮目录>` 分开输出，避免互相锁文件（这只是换构建输出目录，不是复制项目）。
 
 ### 真实服务（本轮未跑：待凭据）
 
