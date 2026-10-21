@@ -113,8 +113,8 @@
         {
           "id": "h6-2027-01-01-math-001-r2-q1",
           "action": "重写 | 保留 | 微修",
-          "beforeHash": "改前 questions.json 全文 sha256",
-          "afterHash": "改后 sha256",
+          "beforeHash": "改前该题对象的 sha256（见下方哈希口径）",
+          "afterHash": "改后该题对象的 sha256（改完写盘后再算）",
           "problemCategory": "定义原句识别 | 公式直接代入 | 明显无关干扰项 | 只改数字 | 背过词成员判断 | 泛泛学习建议 | 答案由长度暴露 | 学术错误 | 范围越界 | 其他",
           "changeSummary": "改了什么：考点、情境、卡住的错误路径",
           "independentSolveAfter": "新版独立推导/编译输出/原文证据",
@@ -134,12 +134,38 @@
 
 3. **新写一份题**时如实标注「自编」，不得冒充纸书原题或真题。
 
+### 哈希口径（验收工具会逐题比对，必须一致）
+
+`beforeHash` / `afterHash` 都是**该题对象本身**的 sha256，不是整个文件：
+
+```python
+import hashlib, json
+payload = json.dumps(question, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+hashlib.sha256(payload.encode("utf-8")).hexdigest()
+```
+
+- `beforeHash`：**动手改之前**对题对象算一次，存下来；
+- `afterHash`：**写盘之后**对磁盘上现在的题对象算一次，存下来；
+- `action = 保留` 时两者必须相同；
+- 验收工具 `tools/check_phase2_ledger.py <你的组号>` 会把台账里的 `afterHash`
+  与磁盘现文重算值逐题比对，**对不上就判"声称已改但文件没落"**。
+
 ## 完成标准
 
 1. 台账中 `待重写` / `范围待核实` / `接入阻塞` 的题**全部**已实质改写或如实标为仍待处理。
 2. 改写的题**实际达到中等及以上**，且难度依据针对该题。
 3. 三件套同步、结构自检通过、JSON 可解析。
 4. 你**只改了**清单内的源稿 + 你的 `phase2-<组号>.json` 台账。
+5. **台账自检通过**：
+
+   ```powershell
+   python tools/check_phase2_ledger.py <你的组号>
+   ```
+
+   这一步会逐题核对：清单里的源稿是否都在台账中、源稿里的题是否都在台账中、
+   字段是否齐全、`optionTruthAfter` 标 true 的项数是否等于该题实际答案数、
+   `afterHash` 是否等于磁盘现文重算值。**它不检查学术质量，只检查你说的话和文件对不对得上。**
+   必须 exit 0 才算完成；有问题按提示改台账或改文件，直到通过。
 
 ## 汇报格式（最终回复）
 
