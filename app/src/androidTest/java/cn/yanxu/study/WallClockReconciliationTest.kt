@@ -103,6 +103,31 @@ class WallClockReconciliationTest {
     private fun auditedUnits(s: StudySnapshot): Set<String> =
         s.record<List<ScopeRow>>(FoundationHorizon.AUDIT).orEmpty().map { it.id }.toSet()
 
+    /** 当前轮的审计表（逐单元的去向：状态 + 原因）。 */
+    private fun auditRows(s: StudySnapshot): List<ScopeRow> =
+        s.record<List<ScopeRow>>(FoundationHorizon.AUDIT).orEmpty()
+
+    /**
+     * 二轮巩固的**内容身份**：`<节点>#<小节>#keep`。
+     * 它的调度身份是 `<学习线>#keep#年-周`，两者在 2.0.10 起就是分开的：
+     * 审计表按内容身份记录基础与二轮单元，二轮巩固的内容身份不在审计表里，
+     * 由缺稿映射审计（219 / 183）逐行覆盖——这是已知且唯一的例外。
+     */
+    private fun isKeepContentId(id: String): Boolean = id.endsWith("#keep")
+
+    /**
+     * 二轮巩固的**周次调度身份**：`<学习线>#keep#年-周`。
+     * 它每周都变，不是内容身份，不能混进内容单元的审计表冒充"有去向"。
+     */
+    private fun isKeepScheduledId(id: String): Boolean = id.contains("#keep#")
+
+    /**
+     * 词汇练习单元：`<节点>#practice#N`。
+     * 它是词汇批次（`<节点>#vocab#N`）的练习步，不是独立的内容单元，
+     * 审计表按批次记去向，所以练习步不单独出现在审计表里。
+     */
+    private fun isVocabPracticeId(id: String): Boolean = id.contains("#practice#")
+
     private fun dump(name: String, value: Any) {
         File(app.getExternalFilesDir(null), "$tag-$name.json")
             .writeText(repo.gson.toJson(value))
@@ -131,6 +156,70 @@ class WallClockReconciliationTest {
             val s = repo.snapshot()
             val placed = placedUnits(s)
             val audited = auditedUnits(s)
+            // 当前轮审计表：基础与二轮单元逐个有去向，状态与原因必须与实际相符。
+            val audit = auditRows(s)
+            val auditById = audit.associateBy { it.id }
+            // 命名空间纯净：二轮巩固的周次调度身份（<学习线>#keep#年-周）不是内容身份，
+            // 不能混进内容单元的审计表冒充"有去向"。
+            val keepScheduledIds = audit.map { it.id }.filter { isKeepScheduledId(it) }
+            assertTrue(
+                "审计表混进了二轮巩固的周次调度身份：$keepScheduledIds",
+                keepScheduledIds.isEmpty()
+            )
+            // 审计表里有两类行：内容单元的去向，和"范围待核实/范围缺失"的提醒行。
+            // 两者分开核对，不能把提醒行当成内容单元的去向，也不能反过来。
+            val contentRows = audit.filter { !it.id.contains(":") && it.trackId != "未归类" }
+            val noticeRows = audit.filter { it !in contentRows }
+            // 内容单元：状态与原因必须齐全，不能只写一个词。
+            contentRows.forEach { row ->
+                assertTrue(
+                    "去向状态必须明确（${row.id}）：${row.state}",
+                    row.state in setOf("已完成", "已安排", "暂未安排")
+                )
+                assertTrue("去向原因不能为空（${row.id}）", row.reason.isNotBlank())
+            }
+            // 提醒行：同样必须有原因，不能只有状态。
+            noticeRows.forEach { row ->
+                assertTrue("提醒行必须写明原因（${row.id}）", row.reason.isNotBlank())
+            }
+            // 当前快照里真正有任务的内容单元。
+            val taskUnits = s.tasks.map { unitOf(it, s) }.filter { it.isNotBlank() }.toSet()
+            // 审计表说"已安排"的，库里必须真的有这个单元的任务，不能凭空写。
+            val scheduledWithoutTask = audit.filter { it.state == "已安排" }.map { it.id }
+                .filter { id -> !isKeepContentId(id) && id !in taskUnits }
+            assertTrue(
+                "审计表写成已安排，但库里没有这个单元的任何任务：$scheduledWithoutTask",
+                scheduledWithoutTask.isEmpty()
+            )
+            // 审计表说"暂未安排"的，理由不能写着已排入。
+            val pendingSayingScheduled = audit.filter { it.state == "暂未安排" }
+                .filter { it.reason.contains("已排入") }.map { it.id }
+            assertTrue(
+                "审计表写成暂未安排，理由却写的是已排入：$pendingSayingScheduled",
+                pendingSayingScheduled.isEmpty()
+            )
+            // 当前计划窗口里真正带时段的内容单元。
+            val plannedUnits = s.assignments.filter { it.date >= from.toString() }
+                .mapNotNull { a -> s.tasks.firstOrNull { it.id == a.taskId } }
+                .map { unitOf(it, s) }.filter { it.isNotBlank() }.toSet()
+            // 两类明确列出的例外：二轮巩固的内容身份、词汇练习步。
+            // 它们不是审计表覆盖的内容单元，但也不能悄悄放过——数量与名单都要落盘。
+            val plannedExcluded = plannedUnits.filter { isKeepContentId(it) || isVocabPracticeId(it) }
+            val plannedTracked = plannedUnits - plannedExcluded.toSet()
+            // 在计划里带时段的单元，审计表必须逐个有行。
+            val missingRow = plannedTracked.filter { it !in auditById }
+            assertTrue(
+                "这些已排入计划的内容单元在当前轮审计表里没有去向：$missingRow",
+                missingRow.isEmpty()
+            )
+            // 二轮单元的"已完成"必须有已完成的任务作依据
+            // （基础单元的"已完成"来自纸书小节，不对应任务）。
+            audit.filter { it.state == "已完成" && it.id.endsWith("#r2") }.forEach { row ->
+                assertTrue(
+                    "二轮单元写成已完成，但没有已完成的任务：${row.id}",
+                    s.tasks.any { it.finished() && unitOf(it, s) == row.id }
+                )
+            }
             val assignments = s.assignments.groupBy { it.taskId }
             val duplicates = assignments.filter { it.value.size > 1 }.keys
             assertTrue("同一任务不能有多条时段（$label）：$duplicates", duplicates.isEmpty())
@@ -162,8 +251,25 @@ class WallClockReconciliationTest {
             val previousSnapshot = previous
             if (previousSnapshot != null) {
                 // 1) 没有无去向的消失
-                //    先收集、不断言：这一轮的状态必须先落盘，否则失败时只剩一句报错。
-                val lost = placedUnits(previousSnapshot) - placed - auditedUnits(previousSnapshot)
+                //    上一轮在计划里的内容单元，这一轮要么仍在计划里，要么在**当前轮**审计表里有明确去向。
+                //    旧写法减的是上一轮的审计表：审计表覆盖全部基础与二轮单元，减完必然为空，
+                //    这条断言恒真、证明不了任何事；这里改成用当前轮审计表逐单元核对状态与原因。
+                val lost = placedUnits(previousSnapshot) - placed
+                val lostTracked = lost.filter { !isKeepContentId(it) && !isVocabPracticeId(it) }
+                val noDestination = lostTracked.filter { it !in auditById }
+                assertTrue(
+                    "这些内容单元既不在计划里，当前轮审计表也没有去向：$noDestination",
+                    noDestination.isEmpty()
+                )
+                lostTracked.forEach { u ->
+                    val row = auditById.getValue(u)
+                    // 它这一轮确实没被排进计划：状态只能是"暂未安排"或"已完成"，
+                    // 写成"已安排"就与事实矛盾。
+                    assertTrue(
+                        "掉出计划的内容单元状态与实际不符（$u）：${row.state} / ${row.reason}",
+                        row.state == "暂未安排" || row.state == "已完成"
+                    )
+                }
                 lostRounds += mapOf("from" to previousLabel, "to" to label, "lost" to lost.sorted())
                 // 2) 学习状态不因重排丢失
                 previousSnapshot.tasks.filter { it.finished() }.forEach { done ->
@@ -190,6 +296,10 @@ class WallClockReconciliationTest {
                 "keepPlaced" to placed.filter { it.contains("#keep#") }.sorted(),
                 "auditSample" to audited.sorted().take(20),
                 "auditRound2" to audited.filter { it.endsWith("#r2") }.sorted(),
+                "auditStates" to audit.groupingBy { it.state }.eachCount(),
+                "auditPendingSample" to audit.filter { it.state == "暂未安排" }.map { it.id to it.reason }.take(10),
+                "plannedKeepContent" to plannedUnits.filter { isKeepContentId(it) }.sorted(),
+                "plannedVocabPracticeCount" to plannedUnits.count { isVocabPracticeId(it) },
                 "unfinished" to s.record<FoundationSummary>(FoundationHorizon.RECORD)?.unfinished.orEmpty().size
             )
             // 每轮都先落盘：断言失败时也要留下这一轮的完整状态，不能只留一句报错。
@@ -201,17 +311,31 @@ class WallClockReconciliationTest {
         dump("lostRounds", lostRounds)
         assertTrue("四个时点都必须真的排出计划", rounds.all { (it["tasks"] as Int) > 0 })
         // 1) 没有无去向的消失：
-        //    基础单元和二轮单元都由审计表逐个列出去向（已完成/已安排/暂未安排），
-        //    出现在计划里，就必须还能在计划里或审计表里找到。
+        //    基础与二轮单元由审计表逐个列出去向（已完成/已安排/暂未安排），
+        //    每一轮都在循环里按**当前轮**审计表逐单元核对过状态与原因。
         //    唯一例外是"二轮巩固"的**周次调度身份**（<学习线>#keep#年-周）：
         //    它每周都变，本来就不是内容身份，不能用来判断内容有没有消失；
         //    二轮巩固的内容身份是 <节点>#<小节>#keep，由缺稿映射审计（219/183）逐行覆盖。
+        // 每一轮里都已经逐单元核对过：掉出计划的单元在**当前轮**审计表里有明确去向
+        // （有行、状态明确、原因非空），见循环内的断言。
+        // 掉出计划本身是允许的——重排本来就会把挤不下的单元挪走；
+        // 不允许的是"掉了却没人接"。
+        // 这里做跨轮汇总，并把三类身份分开记账，不混成一张表。
         val lostAll = lostRounds.flatMap { (it["lost"] as List<*>) }.map { it.toString() }
-        val lostContent = lostAll.filterNot { it.contains("#keep#") }
+        val lostTracked = lostAll.filterNot { isKeepContentId(it) || isVocabPracticeId(it) }
+        val lostKeep = lostAll.filter { isKeepContentId(it) }
+        val lostVocab = lostAll.filter { isVocabPracticeId(it) }
+        val finalSnapshot = repo.snapshot()
+        val finalPlaced = placedUnits(finalSnapshot)
+        val finalAuditIds = auditRows(finalSnapshot).map { it.id }.toSet()
+        val unexplained = lostTracked.filter { it !in finalPlaced && it !in finalAuditIds }
         assertTrue(
-            "这些内容单元既不在计划里，也没有内部记录：$lostContent",
-            lostContent.isEmpty()
+            "这些内容单元掉出计划后既不在计划里，也没有任何内部去向：$unexplained",
+            unexplained.isEmpty()
         )
+        // 二轮巩固与词汇练习步这两类例外必须显式记账，不能悄悄放过。
+        dump("lostKeep", lostKeep)
+        dump("lostVocabPractice", lostVocab)
     }
 
     // ---------------------------------------------------------------- 用例 2

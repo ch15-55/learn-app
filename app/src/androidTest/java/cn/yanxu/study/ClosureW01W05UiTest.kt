@@ -507,10 +507,31 @@ class ClosureW01W05UiTest {
     // ---------------------------------------------------------------- W01
     /**
      * W01：卡住对话框的"材料找不到"必须能进到本页书签/资料区，
-     * 而不是只把对话框关掉。这里断言：点完按钮后，页面上的"我的书签 · 接着读的位置"
-     * 真的出现在屏幕上，且原任务仍在、计时没有被清掉。
+     * 而不是只把对话框关掉。
+     *
+     * 断言分三层，缺一层就等于没测：
+     * 1. **真的进去了**：书签面板的标题出现（说明页面切到了书签区，不是把对话框关了）；
+     * 2. **内容已展开**：折叠状态下只有一行标题，
+     *    所以还要断言只有展开后才有的字段出现——标题出现不能算到达内容；
+     * 3. **内容对应当前知识点**：夹具给 w-task 的知识点 n1 写一条真实书签，
+     *    同时给另一个知识点 n2 写一条不同的书签；
+     *    面板里必须出现 n1 的实际位置与下次题号，且不能出现 n2 的位置。
+     *
+     * 全程走真实入口（今日页 → 任务页 → 卡住了 → 材料找不到 → 打开书签与下次位置），
+     * 不调用任何私有状态直接打开书签面板。
      */
     @Test fun W01_stuckMaterialEntryReachesTheRealBookmarkArea() {
+        // 合法书签夹具：写真实的书签记录，不靠内部状态绕过入口。
+        runBlocking(Dispatchers.IO) {
+            app.repository.putRecord(
+                "book-progress:n1",
+                BookProgress("n1", book = "高数上册", locator = "第3章 第42页 极限定义", nextExercise = "7")
+            )
+            app.repository.putRecord(
+                "book-progress:n2",
+                BookProgress("n2", book = "另一本教材", locator = "第9章 第99页 别的知识点", nextExercise = "3")
+            )
+        }
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitText("今日")
             scroll("收口验证任务")
@@ -525,10 +546,29 @@ class ClosureW01W05UiTest {
             assertTrue("材料找不到分支没有材料入口按钮", entry.fetchSemanticsNodes().isNotEmpty())
             entry.onFirst().performClick()
             rule.waitForIdle()
-            // 关键断言：到达本页书签区，而不是仅关闭对话框。
-            // 书签面板从卡住对话框打开时必须**展开**：只看到一行标题不算到达内容。
+            // 1) 到达本页书签区，而不是仅关闭对话框。
             waitText("我的书签 · 接着读的位置")
+            // 2) 面板必须**展开**：折叠时只有一行标题，
+            //    "校准已学起点"与书签字段都在展开区里，看得到才算到达内容。
             waitText("校准已学起点")
+            scrollIntoView("接着读的位置：章节 / 页码 / 段句")
+            scrollIntoView("下次从第几题开始")
+            // 3) 实际内容可见，且对应当前知识点 n1（不是 n2）。
+            val fieldValues = rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true)
+                .fetchSemanticsNodes().mapNotNull { editableTextOf(it) }.filter { it.isNotBlank() }
+            assertTrue("书签面板里没有读到任何输入框内容：$fieldValues", fieldValues.isNotEmpty())
+            assertTrue(
+                "书签面板没有显示当前知识点 n1 的实际位置：$fieldValues",
+                fieldValues.any { it.contains("第3章 第42页") }
+            )
+            assertTrue(
+                "书签面板没有显示当前知识点 n1 的下次题号：$fieldValues",
+                fieldValues.any { it.trim() == "7" }
+            )
+            assertFalse(
+                "书签面板显示了别的知识点 n2 的书签：$fieldValues",
+                fieldValues.any { it.contains("第9章 第99页") }
+            )
             // 原任务还在，未被改成完成
             assertFalse(snapshot().tasks.first { it.id == "w-task" }.finished())
             assertTrue(snapshot().attempts.isEmpty())
