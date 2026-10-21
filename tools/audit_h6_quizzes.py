@@ -25,7 +25,11 @@ info = {'tasks': 0, 'questions': 0, 'prompts': 0, 'durations': 0.0}
 prompt_owner = {}
 ratios = []
 
-for qdir in sorted(BASE.glob('h6-*')):
+# 覆盖全部任务卷：h6-* 是当前稿，r6-* 是 25 份旧稿（同样要审，不能漏）。
+# 排除 _backup* 备份目录——备份不是作者源稿。
+for qdir in sorted(p for p in BASE.iterdir()
+                   if p.is_dir() and not p.name.startswith('_')
+                   and (p / 'questions.json').exists()):
     qp, mp = qdir / 'questions.json', qdir / 'manifest.json'
     if not qp.exists():
         continue
