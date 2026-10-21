@@ -4,8 +4,8 @@
   "taskId": "h6:cs-125#0",
   "assessmentId": "assess-h6-2026-12-25-cs-125-s0-v1",
   "nodeId": "cs-125",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「UDP/TCP」的本小节讲解与例题（范围 5.2 UDP），题稿按第1档「定义与要素」只测 UDP 首部字段、服务特征、面向报文含义、长度字段计算与特点清单，不测 TCP 序号确认与连接管理（小步2内容）。",
+  "revision": 2,
+"revisionNote": "第 2 版（阶段二审改）：任务范围未变，仍只测「UDP/TCP」小节的 UDP 部分（5.2 UDP）。q1 由「背首部字段清单」改为「用长度字段做计算并量化首部开销」：2000 字节数据 ⇒ 长度字段 2008 字节，并比较 8 字节 UDP 首部与 20 字节 IP 首部各自占其数据报总长的比例之比约 2.5 倍；q2 由「背服务特征」改为「用服务特征解释实时应用为何选 UDP、改用 TCP 后延迟如何变化」；q3 由「记住面向报文」改为「用三次具体写入判断 UDP 收到几个报、TCP 收到什么」；q4 由「一次加法」升级为「UDP 长度口径 + IP 分片 + 片偏移单位」三步串联；q5 保留多选形式，把正确项[1] 换成校验和含伪首部这条机制判断，把错项[2] 换成「长度字段参与校验和 ⇒ UDP 具备差错恢复能力」这一真实误解，并对正确项[0] 补上组播地址的条件说明。q1–q4 的 difficulty 由已废止的 1 改为 2。scope.fingerprint 不动。",
   "scope": {
     "fingerprint": "330e9bb3a565",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-25-cs-125-s0-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-25-cs-125-s0-q3",
@@ -64,7 +64,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-25-cs-125-s0-q4",
@@ -75,7 +75,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-12-25-cs-125-s0-q5",
@@ -86,7 +86,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 0.5
     }
   ],
   "totalEstimatedMinutes": 6.0,
@@ -96,8 +96,8 @@
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 对照 UDP 首部四字段清单，确认 TCP 字段（序号/确认号、窗口/紧急指针）与 IP 字段两个干扰来源；q2 复核「无连接+尽最大努力」两个特征词；q3 复核面向报文=保留边界，与 TCP 面向字节流对照；q4 用 Python fractions.Fraction 复算 UDP 长度字段：8+1000=1008，并复核三个干扰项来源（只算数据 1000、数据减首部 992、按 2 字节单位 2000）；q5 逐项判定特点清单，确认「序号确认号用于重传」与 UDP 首部构成矛盾。数值结论：8+1000=1008（Fraction 精确）。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「5.2 UDP」小节范围内",
+"method": "本轮用 Python 脚本 build/p2r08/calc_u9.py 逐题复算：q1 长度 = 8+2000 = 2008，UDP 首部占比 8/2008≈0.40%，IP 首部占比 20/2028≈0.99%，两者之比≈2.5；q2、q3 按 UDP 无连接/无拥塞控制/无重传与保留报文边界三条性质逐条核验四种说法；q3 复算三次写入长度 100+400+300=800 字节、UDP 各报长度 108/408/308 字节；q4 复算 IP 数据部分 2008−20=1988 字节、应用数据 2000 字节，第一片 1480 字节、第二片 520 字节，片偏移 0 与 1480/8=185，共 2 片；q5 逐条核对组播/校验和伪首部/无拥塞控制三条真命题与「检错≠恢复」的错解。",
+"result": "5 题答案与解析复核一致：q1=[2]（2008 字节、约 2.5 倍）、q2=[0]、q3=[3]、q4=[1]（2 片、偏移 0 与 185）、q5=[0,1,3]。四选项互异；单选 4 题、多选 1 题，与各题 type 一致；单选正确项下标为 2、0、3、1，配合 q5 的 0/1/3 后全卷覆盖 0、1、2、3 四个位置；逐题用时之和 1.5+1.5+1.5+1.0+0.5=6.0 分钟，与 totalEstimatedMinutes 一致；逐题核对正确项平均长度 ÷ 错项平均长度均 ≤1.6；五题全部落在 5.2 UDP 范围内，未测 TCP 序号确认与连接管理。",
     "unverifiedFacts": [
       "王道指南具体页码（讲解p229–230、习题p231起）与课后习题题号未逐题核实，manifest 留空",
       "「UDP/TCP」小节在纸书中的准确段落划分以用户所购版本目录为准"

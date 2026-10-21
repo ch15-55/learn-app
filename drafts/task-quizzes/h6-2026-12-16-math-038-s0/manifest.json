@@ -4,8 +4,8 @@
   "taskId": "h6:math-038#0",
   "assessmentId": "assess-h6-2026-12-16-math-038-s0-v1",
   "nodeId": "math-038",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第14讲「二重积分与极坐标」中「区域描述」的2个讲解段，题稿只测不等式组描述、上下边界确定与积分次序改换，不测极坐标变换、面积元与积分计算。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改）：五道题全部实质重写，考点仍严格限定在第14讲「二重积分与极坐标」的「区域描述」两段内。q1 由「抛物线与直线围成的区域用 X 型表示」改为「同一区域改写成 Y 型、且必须分两段」；q2 由「圆盘第一象限部分」改为「圆盘被直线 y=x 截出一半、写成 X 型」，须先解交点 2x²=4 定 x 范围；q3 改为「两种积分次序都可写、且是否需要分段」的辨析题；q4 改为「抛物线与直线围成的区域写成 Y 型、必须分两段」；q5 改为四条需要逐条给理由的 X 型性质判断（两条真两条假）。全部 difficulty 由已废止的 1 改为 2。任务范围未变，scope.fingerprint 不动。任务给定的 totalQuizMinutes=3.0 未改（逐题用时之和仍为 3.0），但五道中等题的 3 分钟预算明显不足，已在 review.md 记录该任务粒度冲突并给出调整建议。",
   "scope": {
     "fingerprint": "3afd1a8c7705",
     "scopeVersion": "v1",
@@ -41,7 +41,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/wrong 全空，无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 0.5
     },
     {
@@ -52,7 +52,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 0.5
     },
     {
@@ -63,7 +63,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 0.5
     },
     {
@@ -74,7 +74,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 0.5
     },
     {
@@ -85,7 +85,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     }
   ],
@@ -96,8 +96,8 @@
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，fractions.Fraction 取样验证）：q1 解 x²=x 得交点 0、1，并对 x=1/10,3/10,1/2,7/10,9/10 逐点比较 x² 与 x，确认在 (0,1) 内 x²<x；q2 以 x²+y²=4 解出 y=√(4−x²)，检查 x=0、1、2 处的边界值；q3 求三线交点 (0,0)、(0,1)、(1,1)，按 y 分层验证 x∈[0,y]；q4 求 y=√x 与 y=0、x=4 的交点 (0,0)、(4,2)，按 x 分层验证 y∈[0,√x]；q5 逐项核对 X 型定义的三要素，并以 y=x² 与 y=x 为例说明边界可以不是直线。",
-    "result": "5题答案与解析复核一致：q1=[1]、q2=[2]、q3=[0]、q4=[0]、q5=[0,1,3]；四选项互异，单选4题、多选1题，与答案数一致；五题全部落在当日「区域描述」讲解段范围内",
+    "method": "本轮用 Python 脚本 build/p2r08/calc_u3.py 做随机取样复算（每题 20 万个随机点，比对 X 型与 Y 型两种描述是否给出同一集合）：q1 由 x²=2x 得 (0,0)、由 x=1 得 (1,1) 与 (1,2)，X 型 0≤x≤1、x²≤y≤2x 与 Y 型「0≤y≤1 时 y/2≤x≤√y；1≤y≤2 时 y/2≤x≤1」取样不一致数 0/200000；q2 由 2x²=4 得交点 x=±√2=1.4142135623730951，X 型 −√2≤x≤√2、x≤y≤√(4−x²) 与该集合取样不一致数 0/200000；q3 由交点 (0,0)、(0,1)、(1,1) 得 X 型 0≤x≤1、x²≤y≤1 与 Y 型 0≤y≤1、0≤x≤√y 取样不一致数 0/200000；q4 由 x²+x−2=0 得交点 (1,1) 与 (−2,4)，X 型 −2≤x≤1、x²≤y≤2−x 与 Y 型「0≤y≤1 时 −√y≤x≤√y；1≤y≤4 时 −√y≤x≤2−y」取样不一致数 0/200000（首版把 y 的上限误取为 2、漏掉交点 (−2,4)，被取样检验查出并改正）；q5 用 φ₁=φ₂ 且在 x≤0 取 0、x>0 取 1 的构造验证 D 断裂为两条线段，故「逐点 φ₁≤φ₂ 则 D 连通」为假。",
+    "result": "5 题答案与解析复核一致：q1=[0]（两段式 Y 型）、q2=[0]（−√2≤x≤√2，x≤y≤√(4−x²)）、q3=[0]（X 型与 Y 型都成立）、q4=[0]（两段式 Y 型）、q5=[0,1]；四选项互异，单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「区域描述」讲解段范围内，未引入极坐标、面积元或积分计算。逐题核对正确项平均长度 ÷ 错项平均长度：q1≈1.24、q2≈1.05、q3≈1.34、q4≈1.44、q5≈1.18，均 ≤1.6。",
     "unverifiedFacts": [
       "张宇分册第14讲具体页码与「区域描述」两段的段落划分未逐页核实，manifest 留空",
       "配套练习第1题起的实际题号未核实，题稿不引用纸书题号"
