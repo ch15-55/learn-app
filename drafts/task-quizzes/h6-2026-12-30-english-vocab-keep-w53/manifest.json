@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2026-W53",
   "assessmentId": "assess-h6-2026-12-30-english-vocab-keep-w53-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本节点（english-129 词汇摸底与词根）的第 9 份稿，按「角度档位」分工考「拆解过程追踪」，词表 词表 M 及全部题干、句子素材全新，不与前稿（含 h6-2026-10-26-english-vocab-keep-w44 词表 D 及一轮词表 A/B/C）重复；只测当日范围（回看已学词汇、复看薄弱点），零融合。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改至考研中等及以上）。五题全部实质改写，题目 id、assessmentId、taskId、nodeId 与范围指纹 871121c5c63c 未动。原卷 q1–q4 是同一模板「把某词按词根拆解」且干扰项为荒谬组合，q5 是泛泛的学习方法提问，本版换成四种不同的设问角度：q1 语境决定义项（transfer 的两个义项由主语与宾语类型区分）、q2 同根词互证（telescope/telephone/television 的 tele- 与后半段含义）、q3 拆解错误诊断（三种拆法哪一种与证据句相容）、q4 同根词族辨义（progress/congress/regress/aggressive 的 -gress），q5 改为落到具体词条的多选。词表 M 由 6 条扩为 11 条（第 7–11 条 telephone/television/congress/regress/aggressive 为同根互证新增条目，全部自编），materials.note 已如实标注自编与非真题原文。五题解析全部改写为四段式并按选项内容引用。manifest.coreGoals 保留 G4（复看薄弱点）作为本节点目标，但本卷不再有以 G4 为唯一落点的题。",
   "scope": {
     "fingerprint": "871121c5c63c",
     "scopeVersion": "v1",
@@ -56,22 +56,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-30-english-vocab-keep-w53-q2",
       "type": "单选",
       "mode": "概念",
       "currentGoals": [
-        "G1",
-        "G3"
+        "G3",
+        "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-30-english-vocab-keep-w53-q3",
@@ -84,47 +84,47 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-30-english-vocab-keep-w53-q4",
       "type": "单选",
       "mode": "概念",
       "currentGoals": [
-        "G1",
-        "G3"
+        "G3",
+        "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-30-english-vocab-keep-w53-q5",
       "type": "多选",
       "mode": "概念",
       "currentGoals": [
-        "G4",
-        "G2"
+        "G2",
+        "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读/只做范围（词汇 · 二轮巩固）与节点目标（主动回忆、词性和语境义）自编；词表 词表 M 与语境句均为自编，非真题原文，不冒充黄皮书原题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核（词汇题，无数值计算）：回查 sharedText 中目标词所在语境句，核对词性判断、词义选择、前缀拆解或情景选词的每一步；逐条核对解析中对各干扰项错因的表述是否与选项内容一一对应；确认每题答案唯一（或多选集合明确）且能由文本推出；确认解析按内容引用选项、无位置指代。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项覆盖 4 个不同位置；五题全部落在当日「词汇 · 二轮巩固」范围内",
+    "method": "逐题独立复核（词汇题，无数值计算）：回查 sharedText 中目标词所在语境句，核对每题选项所主张的词义、词根归属与判断线索是否与句子一致；逐条核对解析中对每个错项错因的表述是否与选项内容一一对应且能算出该选项所主张的具体结论；确认每题答案唯一（或多选集合明确）且能由文本推出；确认解析按内容引用选项、无位置指代，且四段齐全。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题（正确项落在 4 个不同下标）、多选 1 题（3 项），与答案数一致；正确项平均长 ÷ 错项平均长依次为 1.36 / 1.27 / 1.28 / 1.28 / 1.15，均 ≤ 1.6；五题设问角度互不相同（语境义项 / 同根互证 / 拆解诊断 / 词族辨义 / 具体条目多选），全部落在「词汇 · 二轮巩固」范围内",
     "unverifiedFacts": [
       "黄皮书具体页码与题号未核实，manifest 留空",
       "节点词表（用户个人词表）当日实际内容未提供，本稿按自编词表出题，未冒充个人词表原文"

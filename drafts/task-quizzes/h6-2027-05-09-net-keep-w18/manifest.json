@@ -4,8 +4,8 @@
   "taskId": "h6:net#keep#2027-W18",
   "assessmentId": "assess-h6-2027-05-09-net-keep-w18-v1",
   "nodeId": "cs-118",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 7 份角度（第 2 档：适用条件与前提，素材全新）编写：考发送时延的单位统一前提、带宽时延积的单向时延口径、对等层逻辑对话的协议前提、存储转发累加的成立条件，题干与既有稿不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改至考研中等及以上）。q1–q4 题干、选项、答案均未动，只重写解析为四段式并按阶段一台账补足错因：q1 补「公式与介质无关，介质影响的是传播时延不是发送时延」以区分第三个错项的错误性质；q2 补量纲直觉（带宽×传播时延 = bit/s × s = bit，代入 RTT 会翻倍）。q3 修正一处实质错误：第 1 版磁盘现文的 answers 指向「必须同一厂商」这一错误选项，本版只重排选项顺序（选项文字集合不变）使正确项落到下标 2，题干与答案数量不变。q5 整体重写为带具体语境的计算题（1500 B、10 Mb/s、3 路由器 4 段链路、1000 km 光纤、传播速率 2×10⁸ m/s），去掉与 q1/q2 结论的重复，并使「按链路段数而不是路由器个数累加」在给定语境中判断。本次（第 2 版续）另修两处合规问题：q2 四个选项按长度泄答阈值（正确项平均长 ÷ 错项平均长 ≤ 1.6）配平——只把三个错项的措辞写长并同步更新解析中按内容引用的选项文字，选项语义、答案与题干均未变；manifest 五题 difficulty 由 1 全部改为 2（简单题配额已废止，q5 因需同时完成单位换算、段数判定与带宽时延积三处计算判为 3），estimatedMinutes 与 totalEstimatedMinutes 按真实推理量重估，review.md 同步为第 2 版。",
   "scope": {
     "fingerprint": "d439c6d46f15",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-05-09-net-keep-w18-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-09-net-keep-w18-q3",
@@ -63,8 +63,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-09-net-keep-w18-q4",
@@ -74,30 +74,30 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-09-net-keep-w18-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G1", "G2", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点各公式的适用条件与前提；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核前提条件表述：q1 复核「1000 B ÷ 100 Mb/s 须先 ×8」的例子（8000 bit ÷ 10⁸ b/s = 0.08 ms，Python 验证数值自洽），确认干扰项对应「无所谓单位」「规定错误混用」「限定介质」三种误读；q2 复核带宽时延积取单向传播时延、RTT 折半的口径；q3 复核对等层逻辑对话的协议一致前提，并对照节点 pitfalls「同层协议实体必须物理直连」的误判；q4 复核存储转发累加的三个前提（存储转发、同速率、忽略其他时延）；q5 逐项判定，错误项「带宽影响传播时延」与传播时延公式矛盾。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；全部落在当日已学范围的前提与条件上",
+    "method": "阶段二第 2 版复算（Python fractions.Fraction 精确计算，非浮点抽样）：q1 复核「1000 B ÷ 100 Mb/s 须先 ×8」的例子——8000 bit ÷ 10⁸ bit/s = 1/12500 s = 8×10⁻⁵ s，若直接相除得 1/100000 s = 1×10⁻⁵ s，精确比值 = 8；q2 复核带宽时延积取单向传播时延、RTT 折半的口径，并用「(bit/s)×s = bit」的量纲自洽性说明代入 RTT 会翻倍；q3 复核对等层逻辑对话的协议一致前提，并对照节点 pitfalls「同层协议实体必须物理直连」的误判；q4 复核存储转发累加的三个前提（存储转发、同速率、忽略其他时延）；q5 逐项精确复算：1500 B×8 = 12000 bit，12000 ÷ 10⁷ = 6/5 ms（发送时延），10⁶ m ÷ 2×10⁸ m/s = 5 ms（单段传播时延），4 段链路总传播 = 20 ms，总时延 = 4×6/5 + 4×5 = 124/5 = 24.8 ms，而错误项所写 4×6/5 + 3×5 = 99/5 = 19.8 ms 恰好少一段 5 ms 传播时延，带宽时延积 = 10⁷ × 5×10⁻³ = 50000 bit。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；q5 的三个正确项与一个错误项的数值全部可精确复算（1.2 ms / 20 ms / 50000 bit / 19.8 ms）；q2 选项长度已配平到正确项平均长 ÷ 错项平均长 = 1.25（阈值 1.6）；五题仍落在当日已学范围的前提与条件上",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空"
     ]

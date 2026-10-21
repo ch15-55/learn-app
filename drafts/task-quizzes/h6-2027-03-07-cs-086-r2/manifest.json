@@ -4,8 +4,8 @@
   "taskId": "h6:cs-086#r2",
   "assessmentId": "assess-h6-2027-03-07-cs-086-r2-v1",
   "nodeId": "cs-086",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写的二轮稿；本份按「成立条件与前提」角度写，围绕由序列还原树的条件、哪些组合能唯一确定、非递归与层序所需辅助结构的前提、按输出形式选遍历次序，不重复基础稿的结构性质计数（树与序列全部换新）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二改写，目标考研中等及以上）：消除原卷同卷泄题——q2 由「背结论」改为「由前序 ABC、后序 CBA 推出满足条件的二叉树共有几棵」，必须自己枚举 2×2=4 棵结构，顺带把「前序加后序不能唯一确定」的反例变成必答步骤；q4 换成互斥的判断集合（递归遍历的时间/空间代价与递归、非递归的访问次序），不再复述 q2、q3 的结论；q5 由「哪种遍历对应哪种表达式」改为「按给定的表达式树写出后缀表达式」，必须逐层按后序输出并反向读回验证；q1 保留还原题，补上「根(左子树,右子树)」的树形与三处错因的精确区分；q3 保留辅助结构题，补上三结点例（A 的孩子 B、C）说明改用栈后次序变成 A、C、B；q2 的【正确】段本轮补正为完整反证（若 A 同时有左右两个孩子，后序迫使 C 作左孩子、B 作右孩子，那前序应是 A C B，与题给的 A B C 矛盾，故 A 只有一个孩子）。仍不测哈夫曼树、线索二叉树、并查集等本节之外内容。",
   "scope": {
     "fingerprint": "44f6c0150b26",
     "scopeVersion": "v1",
@@ -42,7 +42,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题均为空；基础任务 h6:cs-086#0 在快照中未确认完成，二轮前提未成立，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-07-cs-086-r2-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-03-07-cs-086-r2-q3",
@@ -64,7 +64,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-07-cs-086-r2-q4",
@@ -75,7 +75,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-07-cs-086-r2-q5",
@@ -86,18 +86,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（回看「树、二叉树与遍历」适用条件和易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 按前序与中序递归建树并输出后序）：q1 建树得 A(左 B(D,E)，右 C(F,G))，后序为 D E B F G C A，并逐字核对三个干扰序列的差异位置；q2 用两结点树（B 为左孩子 / B 为右孩子）验证前序 AB、后序 BA 两棵不同树给出同一对序列，确认前序加后序不唯一；q3 复核中序非递归的压栈—弹栈—转右三步，以及层序必须用队列的理由；q4 逐条判定；q5 复核表达式树的后序即后缀表达式、前序即前缀表达式。",
-    "result": "5题答案与解析复核一致；q1 后序 D E B F G C A 由建树脚本验证；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在本节点「适用条件和易混点」范围",
+    "method": "本轮用 Python 脚本按前序/中序递归还原二叉树并输出各遍历序列，逐题核对：q1 还原得 A(B(D,E),C(F,G))，后序 D E B F G C A，并逐字核对三个错序列的差异位置；q2 穷举全部 30 棵带标号的三结点二叉树（递归按「选根 + 划分子集」生成），筛出前序 ABC、后序 CBA 的恰好 4 棵：A(·,B(·,C))、A(·,B(C,·))、A(B(·,C),·)、A(B(C,·),·)，逐棵写出的前序与后序都等于题给序列；q3 用三结点例（A 的孩子 B、C）验证层序改用栈后出栈次序变成 A、C、B，与层序 A、B、C 矛盾；q4 按递归调用栈深度＝树高核对空间复杂度 O(h)，并对照递归/非递归中序的访问序列；q5 按后序逐层输出得 a b c × + d −，并反向读回验证为 a+b×c−d。",
+    "result": "5 题答案与解析复核一致：q1=[2]、q2=[1]（4 棵）、q3=[3]、q4=[0,2]、q5=[0]；四选项互异；单选 4 题、多选 1 题，与答案数一致；逐题用时 2.0+3.0+2.0+2.0+2.5=11.5 与 totalEstimatedMinutes 一致；五题均落在本节点「树、二叉树与遍历」范围内，q4 只考查递归/非递归遍历的实现代价，未引入新章节。",
     "unverifiedFacts": [
       "王道指南本小节的具体页码与配套练习题号未逐题核实，manifest 留空",
       "二轮是否真正进入（基础任务 cs-086#0 是否完成）待当日记录确认"

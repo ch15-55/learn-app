@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-071#r2",
   "assessmentId": "assess-h6-2026-12-15-cpp-071-r2-v1",
   "nodeId": "cpp-071",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本小步只回看「函数与参数」的适用条件和易混点，题稿只测值传递不外溢的前提、引用形参的适用时机、作用域生命周期与返回路径；同节点首份稿（h6-2026-11-06-cpp-071-s0）已考 twice 最小示例与 return 语义，本稿素材全新（bump 双参数、f 分支返回）不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改至考研中等及以上）。五题全部实质改写，题目 id、assessmentId、taskId、nodeId 与范围指纹fingerprint=2497d93a0e78 未动：q1 由「输出什么」升级为「三种改法下输出分别是什么」，把值传递、引用传递、指针传递放进同一段程序里对比，输出 310/310/31029 全部由 g++ -std=c++17 -Wall -Wextra 实测确定；q2 由「选出正确做法」改为「三个具体需求各选什么传递方式」，干扰项换成由真实语义推出的误解（用 int& 绑定数组、值传递加 return、const 引用交回结果）；q3 由「选定义」改为「由输出反推变量性质」，并加入 static 对照；q4 由「一次求值」改为「三个调用各走哪条 return 再算术」，输出 -1 实测确定；q5 由「哪条前提成立」改为「三段缺陷代码分别在哪个阶段、以什么信息报错」，三条报错原文均为实测输出。五题解析全部改写为四段式（【正确】/【错项】/【考点】/【复习定位】）并按选项内容引用，无位置指代。",
   "scope": {
     "fingerprint": "2497d93a0e78",
     "scopeVersion": "v1",
@@ -27,80 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "掌握值传递不外溢的前提：函数内修改只作用于副本，影响实参须改用引用形参" },
-    { "id": "G2", "text": "分清局部变量的作用域与生命周期：函数内有效、每次调用重建、返回即销毁" },
-    { "id": "G3", "text": "能追踪多 return 路径的函数：return 即结束，按输入分派唯一返回值" },
-    { "id": "G4", "text": "掌握函数定义与调用的前提：先声明后调用、返回类型与 return 类型兼容" }
+    {
+      "id": "G1",
+      "text": "掌握值传递不外溢的前提：函数内修改只作用于副本，影响实参须改用引用形参"
+    },
+    {
+      "id": "G2",
+      "text": "分清局部变量的作用域与生命周期：函数内有效、每次调用重建、返回即销毁"
+    },
+    {
+      "id": "G3",
+      "text": "能追踪多 return 路径的函数：return 即结束，按输入分派唯一返回值"
+    },
+    {
+      "id": "G4",
+      "text": "掌握函数定义与调用的前提：先声明后调用、返回类型与 return 类型兼容"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-15-cpp-071-r2-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-15-cpp-071-r2-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-15-cpp-071-r2-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-15-cpp-071-r2-q4",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-15-cpp-071-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G4", "G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 函数与参数 · 二轮回看适用条件和易混点）与节点目标自编；素材与同节点首份稿（twice 最小示例）不重复",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案：q1 bump 版本输出 29（形参改 int& 后为 310）；q4 分支返回版本输出 1 -1（n 取 −2、0、7 分别得 -1、-1、1）。概念题逐项对照语言语义复核：值传递副本机制、引用形参绑定、局部变量随调用重建、先声明后调用、返回类型与 return 类型转换兼容；干扰项各对应次数回写、末尾赋值、void 自动生效等真实误判。",
-    "result": "5 题答案与解析复核一致；q1 实测 29、q4 实测 1 -1；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「函数与参数」二轮回看范围内，与首份稿无题干重复",
+    "method": "代码题一律用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案（脚本 build/p2r30p2/cpp_experiments.py，原始命令与输出见该脚本运行结果）：q1 实测值传递版输出 29、int& 版输出 310、int* 版输出 310、函数内加一行输出版输出 31029；q3 实测普通局部变量版输出 33、static 版输出 35、全局版输出 35；q4 实测 f(0)=0、f(-2)=-1、f(3)=1，整式 f(0)+f(-2)*f(3) 输出 -1；q5 实测三段缺陷代码的编译报错原文分别为 'f' was not declared in this scope、invalid conversion from 'const char*' to 'int'、cannot bind non-const lvalue reference of type 'int&' to an rvalue of type 'int'，三段退出码均为 1。q2 是概念题，按「是否需要写回实参」与「实参是否为大对象」逐条核对三组需求。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；正确项平均长 ÷ 错项平均长依次为 1.26 / 1.34 / 1.38 / 1.27 / 1.14，均 ≤ 1.6；五题全部落在当日「函数与参数」二轮回看范围内，与同节点首份稿（h6-2026-11-06-cpp-071-s0）无题干重复",
     "unverifiedFacts": [
       "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空",
-      "静态局部变量的保留行为超出本小步范围，题稿仅在解析中说明不属于考点"
+      "静态局部变量与全局变量的对照仅出现在解析中作反证，本卷不单独设题考查"
     ]
   },
   "prewritten": true,

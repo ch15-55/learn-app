@@ -4,8 +4,8 @@
   "taskId": "h6:english-135#r2",
   "assessmentId": "assess-h6-2027-01-28-english-135-r2-v1",
   "nodeId": "english-135",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为二轮回看，只测「语境词汇与搭配」的适用条件与易混点（多义义项选择、易混搭配、近义辨析），题干素材为全新自编词表 D，不测节点基础阶段已覆盖的基础提取方法，也不越到 english-136 的阅读推断。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改至考研中等及以上）。q1、q3、q5 题干/选项/答案未动，只把解析改写为四段式（【正确】/【错项】/【考点】/【复习定位】）并补上可迁移判据：q1 补「占比义要求句中出现明确的比例或份额（如 account for 40% of sales）」，q3 补「受管辖义要求 to 后接施事方，本句 to 后是 change（事物）」，q5 补「address 作「向……讲话」时主语通常是人或群体，本句主语是 policy」。q2 实质重写：原题问 apply 接哪个介词，而证据句里已写出 to，答案被原句直接暴露、干扰项 with/at 是不可能搭配；新版改为产出型判断——以词表第 6 条给出的 apply to（适用）为已知，给出新句 Students must apply ___ the scholarship before the deadline，要求考生判断填 for 还是 to 并说明依据，四个选项覆盖 apply for/apply to 互换、申请对象错位与「两词皆可」三种真实误解。q4 实质重写：原题两个正确项都是原句直认、第 4 项是稻草人；新版把词表 D 扩到 9 条（新增第 8、9 条 rise/raise 对照句，均为自编），正确项改为必须由成对原句证据推出的判断（raise 及物带宾语、rise 不及物不接宾语），错误项换成「义项正确但对象错位」（把动词 cover 说成书的封面）与「丢掉否定」（does not cover 读成承担旅费）两种真实误读。难度：manifest 五题 difficulty 由 1 全部改为 2（简单题配额已废止），q4 因需先比较成对原句再回推第 5 条判为 3；用时按真实推理量重估，review.md 同步为第 2 版。",
   "scope": {
     "fingerprint": "d39ae372b8c9",
     "scopeVersion": "v1",
@@ -27,77 +27,100 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "在语境中区分多义词的义项（account for 的解释/占比、be subject to 的管辖/可能会有、address 的地址/处理）" },
-    { "id": "G2", "text": "辨析易混搭配：apply to（适用）与 apply for（申请）" },
-    { "id": "G3", "text": "掌握固定搭配的含义与用法：raise awareness、cover costs" },
-    { "id": "G4", "text": "用近形词的词性差异（raise 与 rise）排除错误搭配" }
+    {
+      "id": "G1",
+      "text": "在语境中区分多义词的义项（account for 的解释/占比、be subject to 的管辖/可能会有、address 的地址/处理）"
+    },
+    {
+      "id": "G2",
+      "text": "辨析易混搭配：apply to（适用）与 apply for（申请）"
+    },
+    {
+      "id": "G3",
+      "text": "掌握固定搭配的含义与用法：raise awareness、cover costs"
+    },
+    {
+      "id": "G4",
+      "text": "用近形词的词性差异（raise 与 rise）排除错误搭配"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-28-english-135-r2-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-28-english-135-r2-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-28-english-135-r2-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-28-english-135-r2-q4",
       "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G3", "G4"],
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-01-28-english-135-r2-q5",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（回看「语境词汇与搭配」的适用条件和易混点）与节点目标（多义、搭配、近义辨析）自编词表 D 与题目；未引用任何真题原文，不冒充真题原题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 复核 account for 在「破裂水管→水费上涨」因果句中的「解释原因」义项，并核对三个干扰项分别对应 cover 的「支付」义、account for 的「占比」义与凭空的「丢失」义；q2 复核原句 apply to tickets 的介词与「适用」义，apply for（申请）等干扰搭配逐个排除；q3 复核 be subject to change 的「可能会有」义与「主题」「管辖」「已变成」三个干扰义；q4 逐项判定 raise awareness（提高意识）、cover（支付），并按 rise 不及物、raise 及物核对近形差异；q5 复核 address 在「政策—需求」动宾关系中的「处理」义。全部答案均能由词表原句加基础语法唯一推出。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项分布 0/0/2/1 共4个不同位置）、多选1题，与答案数一致；五题全部落在当日「语境词汇与搭配」二轮回看范围内",
+    "method": "阶段二第 2 版逐题独立复核（英语题以给定文本为据，不引用真题）：q1 由「破裂水管→水费上涨」的句内因果锁定 account for 的「解释原因」义，并用「占比义须有比例信息」这条规则排除「占据最大份额」；q2 以词表第 6 条 apply to 的实际用法为已知，逐项判定新句应填 for（申请得到奖学金）而非 to（适用于规定），并核对「申请对象是 the scholarship、before the deadline 是时间状语」这一句法事实；q3 由 to 后接的是 change（事物、变化）而非施事方，判定 be subject to 取「可能会有、易受影响」义；q4 用新增的第 8、9 条成对原句比较 rise（不及物、无宾语）与 raise（及物、带宾语 their prices），据此判定第 5 条 the rise in the water bill 后面不能接宾语，同时核对两个错误项分别为「同形异义对象错位」与「丢掉否定 does not」；q5 由宾语类型（needs 无法被写地址）与主语类型（policy 不能发表演讲）两条线索锁定 address 的「处理、回应」义。全部答案均可由词表 D 的自编原句唯一推出。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题（正确项分布 0/0/2/1）、多选 1 题，与答案数一致；五题全部落在当日「语境词汇与搭配」二轮回看范围内；长度泄答检查：五题正确项平均长 ÷ 错项平均长 = 0.83 / 0.92 / 1.08 / 1.38 / 0.75，均 ≤ 1.6",
     "unverifiedFacts": [
       "黄皮书对应页码与题号未核实，manifest 留空",
       "节点 node.verified=false，词汇节点在小节中的准确划分以用户实际材料为准"
