@@ -5,40 +5,36 @@
   "questions": [
     {
       "id": "h6-2027-04-05-english-reading-keep-w14-q1",
-      "prompt": "句1 中 in the lab 的成分最易误判，正确辨析是：",
+      "prompt": "句1「The students in the lab finished the experiment before noon.」中，in the lab 与 before noon 的成分判断，正确的是：",
       "options": [
-        "它紧跟 the students、限定指哪些学生，是定语；修饰 finished 的状语应是 before noon",
-        "它修饰 finished，是地点状语；before noon 是定语",
-        "它是 finished 的宾语，表示动作发生的场所",
-        "它与 before noon 都是定语，共同修饰 the experiment"
+        "in the lab 是限定 the students 的定语，before noon 是修饰 finished 的时间状语",
+        "in the lab 是修饰 finished 的地点状语，before noon 是限定 the experiment 的定语",
+        "in the lab 与 before noon 都是限定名词的定语，二者共同修饰 the experiment",
+        "in the lab 是 finished 的宾语，before noon 是修饰 the experiment 的定语"
       ],
-      "answers": [
-        0
-      ],
-      "explanation": "证据句：句1。in the lab 紧跟在主语名词 the students 之后，起限定作用——指「实验室里的那些学生」，移走后全句意思立刻变化，这是定语特征；真正修饰谓语 finished 的是时间状语 before noon（回答「何时完成」）。「它修饰 finished，是地点状语；before noon 是定语」这一项错：若修饰 finished，介词短语通常放在宾语之后（finished the experiment in the lab），此处紧跟主语名词，按定语理解；before noon 回答「何时」，不是定语；「它是 finished 的宾语」这一项错：宾语由及物动词直接带出，finish 的宾语是 the experiment，介词短语不能作宾语；「它与 before noon 都是定语，共同修饰 the experiment」这一项错：before noon 是时间状语，不修饰名词。当前知识起作用的一步：介词短语先看位置与限定对象——紧跟名词作定语、修饰动词作状语。复习定位：句子主干与基本成分 · 复看「介词短语定/状两读」辨析，把句1 的 in the lab 与 before noon 分别标注核对。",
+      "answers": [0],
+      "explanation": "证据句：句1。先看位置与限定对象：in the lab 紧跟在名词短语 the students 之后，把它移走后「哪些学生」就不确定了，这是后置定语的特征；before noon 回答的是「何时完成」，是修饰 finished 的时间状语。所以正确项是「in the lab 是限定 the students 的定语，before noon 是修饰 finished 的时间状语」。「in the lab 是修饰 finished 的地点状语，before noon 是限定 the experiment 的定语」这一项错在两处：介词短语紧跟名词短语时作后置定语，若要作地点状语应当后置到宾语之后（finished the experiment in the lab）；before noon 回答的是时间，不限定任何名词，作不了定语。「in the lab 与 before noon 都是限定名词的定语，二者共同修饰 the experiment」这一项错在两点：before noon 是时间状语不是定语；in the lab 限定的是 the students 而不是 the experiment。「in the lab 是 finished 的宾语，before noon 是修饰 the experiment 的定语」这一项错在：finish 的宾语是 the experiment，介词短语不能作宾语；before noon 同样不是定语。当前知识起作用的一步：介词短语先按位置与限定对象定归属——紧跟名词作定语、修饰动词作状语，再用「移走变义」验证。复习定位：句子主干与基本成分 · 复看「介词短语定/状两读」辨析，把句1 的 in the lab 与 before noon 分别标注核对，并各写一句移走试验。",
       "materials": {
         "sharedTextId": "h6-2027-04-05-english-reading-keep-w14-text-1",
         "sharedText": "句1: The students in the lab finished the experiment before noon.\n句2: The teacher found the classroom empty after class.\n句3: The girl who sits behind me draws comic strips.\n句4: My father bought my brother a new bicycle.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "note": "自编精读例句（4句），非真题原文；本组题目为自编，不冒充任何真题原文"
       }
     },
     {
       "id": "h6-2027-04-05-english-reading-keep-w14-q2",
-      "prompt": "句3 \"The girl who sits behind me draws comic strips.\" 全句谓语是哪个？典型错误是把从句动词当全句谓语：",
+      "prompt": "句3「The girl who sits behind me draws comic strips.」中，who sits behind me 属于什么从句、把它整段剥离之后全句的主干是什么，判断正确的是：",
       "options": [
-        "sits，因为它是句中第一个出现的动词",
-        "draws，sits 只是定语从句内的谓语",
-        "sits 和 draws 共同构成并列谓语",
-        "behind，介词也能充当谓语，与动词平级"
+        "状语从句，剥离后主干是 The girl draws comic strips",
+        "定语从句，剥离后主干是 The girl draws comic strips",
+        "定语从句，剥离后主干是 The girl draws comic strips behind me",
+        "名词性从句，剥离后主干是 The girl draws comic strips"
       ],
-      "answers": [
-        1
-      ],
-      "explanation": "证据句：句3。who sits behind me 是修饰 the girl 的定语从句，sits 只在从句内部对 who（即 the girl）陈述；全句的陈述对象是 the girl，谓语是 draws，宾语 comic strips——剥离从句后 The girl draws comic strips 仍完整，可验证 draws 才是全句谓语。「sits，因为它是句中第一个出现的动词」这一项错：出现顺序不决定地位，从句动词先出现也仍只是「从句内谓语」；「sits 和 draws 共同构成并列谓语」这一项错：并列谓语须由 and、or 等连接且同处一个陈述层，两句动词分属主句与从句；「behind，介词也能充当谓语」这一项错：介词短语只能作定语或状语，不能承担谓语功能。当前知识起作用的一步：全句谓语必须是限定动词，且只认「主句陈述层」的那个。复习定位：句子主干与基本成分 · 复看「主句谓语 vs 从句谓语」易错点，把句3 的两个动词各标归属层。",
+      "answers": [1],
+      "explanation": "证据句：句3。who sits behind me 是修饰 the girl 的定语从句：who 在从句中作主语，sits 是从句内部的谓语，整段修饰前面的名词 the girl；把它连同 behind me 一起剥掉，The girl draws comic strips 仍然完整通顺，说明全句谓语是 draws、宾语是 comic strips。所以正确项是「定语从句，剥离后主干是 The girl draws comic strips」。「状语从句，剥离后主干是 The girl draws comic strips」这一项错在从句类型：who 引导的从句修饰前面的名词 the girl，是定语从句而不是说明时间地点的状语从句。「定语从句，剥离后主干是 The girl draws comic strips behind me」这一项错在剥离的位置：behind me 属于 who sits behind me 这个从句的内部，不是主句的成分；剥掉从句时它必须一起剥掉，留在主干里就把状语错当成了修饰 comic strips。「名词性从句，剥离后主干是 The girl draws comic strips」这一项错在从句类型：who 引导的从句自带主语 who 和谓语 sits，是一个完整的谓语结构，它充当的是修饰 the girl 的定语从句，而不是与 the girl 并列充当主语的名词性从句。当前知识起作用的一步：用「剥离检验」确认全句谓语与主干——只认主句陈述层上的那个限定动词，从句里的动词不计入；同时按「是否修饰前面的名词」判定从句类型。复习定位：句子主干与基本成分 · 复看「主句谓语 vs 从句谓语」易错点，把句3 的两个动词各标归属层，并做一次完整的剥离检验记录。",
       "materials": {
         "sharedTextId": "h6-2027-04-05-english-reading-keep-w14-text-1",
         "sharedText": "句1: The students in the lab finished the experiment before noon.\n句2: The teacher found the classroom empty after class.\n句3: The girl who sits behind me draws comic strips.\n句4: My father bought my brother a new bicycle.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "note": "自编精读例句（4句），非真题原文；本组题目为自编，不冒充任何真题原文"
       }
     },
     {
@@ -50,14 +46,12 @@
         "empty 补充说明 the classroom 被「发现」时的状态，是宾语补足语",
         "empty 与 the classroom 并列，是第二个直接宾语"
       ],
-      "answers": [
-        2
-      ],
-      "explanation": "证据句：句2。found（发现）后先接宾语 the classroom，empty 说明「发现时教室处于什么状态」，是对宾语状态的补充，属于「动词+宾语+宾语补足语」结构；剥掉 empty 后 found the classroom 意思已不完整，可见 empty 是句意必需的补充层。「empty 紧跟名词 the classroom，所以一定是修饰名词的定语」这一项错：宾语后的形容词有两读，须看它是否说明「宾语的状态」，found the classroom empty 正是宾补用法；「empty 说明 found 这个动作的方式」这一项错：方式状语回答「怎么找」，而 empty 说的是教室的状态；「empty 与 the classroom 并列，是第二个直接宾语」这一项错：found 不能同时有两个动作对象，且 empty 是形容词不能作宾语。当前知识起作用的一步：宾语后形容词先按「状态补充」检验，锁定宾补。复习定位：句子主干与基本成分 · 复看「宾补与定语在宾语后的区分」，把句2 与句1 中紧跟名词的介词短语对照。",
+      "answers": [2],
+      "explanation": "证据句：句2。found（发现）后先接宾语 the classroom，empty 说明「发现时教室处于什么状态」，是对宾语状态的补充，属于「动词 + 宾语 + 宾语补足语」结构；剥掉 empty 后 found the classroom 意思已不完整，可见 empty 是句意必需的补充层。「empty 紧跟名词 the classroom，所以一定是修饰名词的定语」这一项错：宾语后的形容词有两读，须看它是否说明「宾语的状态」；若 empty 真是定语，英文应写成 the empty classroom（词序与结构都不同），而不是 found the classroom empty。「empty 说明 found 这个动作的方式，是方式状语」这一项错：方式状语回答「怎么找」，而 empty 说的是教室的状态。「empty 与 the classroom 并列，是第二个直接宾语」这一项错：found 不能同时带两个动作对象，而且 empty 是形容词，本就不能作宾语。当前知识起作用的一步：宾语后形容词先按「是否说明宾语的状态」检验，锁定宾补，再用「剥除后句意是否完整」复核。复习定位：句子主干与基本成分 · 复看「宾补与定语在宾语后的区分」，把句2 与句1 中紧跟名词的介词短语对照，各做一次剥除检验。",
       "materials": {
         "sharedTextId": "h6-2027-04-05-english-reading-keep-w14-text-1",
         "sharedText": "句1: The students in the lab finished the experiment before noon.\n句2: The teacher found the classroom empty after class.\n句3: The girl who sits behind me draws comic strips.\n句4: My father bought my brother a new bicycle.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "note": "自编精读例句（4句），非真题原文；本组题目为自编，不冒充任何真题原文"
       }
     },
     {
@@ -65,38 +59,33 @@
       "prompt": "对比句4 与句2：句4 \"My father bought my brother a new bicycle.\" 中 my brother 为何不是宾语补足语？辨析依据是：",
       "options": [
         "my brother 是宾语补足语，因为它是表示人的名词；empty 是定语，因为它是形容词",
-        "两者都是宾语补足语，因为都出现在宾语的后面",
+        "两者都是宾语补足语，因为都紧跟在宾语之后、都由名词或形容词充当",
         "my brother 是定语，修饰 a new bicycle；empty 是状语，修饰 bought",
         "my brother 表示「买给谁」，可改写为 for my brother，是间接宾语"
       ],
-      "answers": [
-        3
-      ],
-      "explanation": "证据句：句4。bought（买）带双宾语：my brother 回答「买给谁」，能自然改写为 bought a new bicycle for my brother 而句意不变——这是间接宾语的检验标志；句2 的 empty 不能这样改写，它说明 classroom 的状态，是宾语补足语，两类成分功能不同。「my brother 是宾语补足语，因为它是表示人的名词」这一项错：词性与「指人」都不是判断标准，宾补须说明宾语的身份或状态，my brother 说明的是接受者；「两者都是宾语补足语，因为都出现在宾语后面」这一项错：位置相近不等于功能相同，双宾语的两个宾语彼此并列，宾补从属于宾语；「my brother 是定语，修饰 a new bicycle；empty 是状语，修饰 bought」这一项错：my brother 与自行车之间不是所属或限定关系，empty 也不是说明动作方式。当前知识起作用的一步：用 to/for 改写检验间接宾语，把它与宾补分开。复习定位：句子主干与基本成分 · 复看「双宾语 vs 宾补」对照表，把句4 与句2 各做一次改写检验。",
+      "answers": [3],
+      "explanation": "证据句：句4。bought（买）带双宾语：my brother 回答「买给谁」，能自然改写为 bought a new bicycle for my brother 而句意不变——这是间接宾语的检验标志；句2 的 empty 不能这样改写，它说明 classroom 的状态，是宾语补足语，两类成分功能不同。检验可以照做两步：先试着把该名词短语移到 for/to 介词短语位置，句意不变即为间接宾语；改写不通、且该成分说明的是宾语的状态，那它就是宾补。「my brother 是宾语补足语，因为它是表示人的名词；empty 是定语，因为它是形容词」这一项错：词性与「指人」都不是判断标准，宾补须说明宾语的身份或状态，而 my brother 说明的是接受者；empty 也不是定语。「两者都是宾语补足语，因为都紧跟在宾语之后、都由名词或形容词充当」这一项错：位置相近不等于功能相同，双宾语的两个宾语彼此并列（谁、什么），宾补则从属于宾语并说明其状态。「my brother 是定语，修饰 a new bicycle；empty 是状语，修饰 bought」这一项错：my brother 与自行车之间不是所属或限定关系，empty 也不是说明动作方式。当前知识起作用的一步：用 to/for 改写检验把间接宾语与宾补分开，不靠语感或词性。复习定位：句子主干与基本成分 · 复看「双宾语 vs 宾补」对照表，把句4 与句2 各做一次改写检验。",
       "materials": {
         "sharedTextId": "h6-2027-04-05-english-reading-keep-w14-text-1",
         "sharedText": "句1: The students in the lab finished the experiment before noon.\n句2: The teacher found the classroom empty after class.\n句3: The girl who sits behind me draws comic strips.\n句4: My father bought my brother a new bicycle.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "note": "自编精读例句（4句），非真题原文；本组题目为自编，不冒充任何真题原文"
       }
     },
     {
       "id": "h6-2027-04-05-english-reading-keep-w14-q5",
-      "prompt": "复盘本组易错点，下列辨析结论正确的有：",
+      "prompt": "对下面四个新例句的成分判断，正确的有：",
       "options": [
-        "介词短语紧跟名词后、起限定作用时先按定语处理，再看它是否更像修饰动词的状语",
-        "句中第一个出现的动词一定是全句谓语，从句动词不作数",
-        "形容词出现在宾语之后时，先区分它是定语、宾语补足语还是与宾语并列的成分",
-        "间接宾语与宾语补足语都紧跟宾语，功能相同，可以随意互换"
+        "句5 中 me 是间接宾语，可改写为 sent a postcard to me 而句意不变",
+        "句6 中 empty 是宾语补足语，剥掉它后 found the room 句意不完整",
+        "句5 中 from Beijing 是限定 postcard 的定语，指明寄自北京的明信片",
+        "句7 中 to the chief engineer 是直接宾语，the old blueprint 是间接宾语"
       ],
-      "answers": [
-        0,
-        2
-      ],
-      "explanation": "正确项「介词短语紧跟名词后、起限定作用时先按定语处理」：句1 的 in the lab 就是先按定语理解、再用「移走变义」验证，这一顺序能避开「当作状语」的误判；正确项「形容词出现在宾语之后时，先区分它是定语、宾语补足语还是与宾语并列的成分」：句2 的 empty 经检验是宾补，说明这一步辨析不可跳过。「句中第一个出现的动词一定是全句谓语，从句动词不作数」这一项错：句3 中 sits 先出现，却只在定语从句内作谓语，全句谓语是后出现的 draws；「间接宾语与宾语补足语都紧跟宾语，功能相同，可以随意互换」这一项错：句4 的 my brother（间接宾语）与句2 的 empty（宾补）位置相近但功能不同，前者可改写为 for 短语、后者不能，互换会破坏结构。当前知识起作用的一步：把「位置→功能→改写检验」的辨析顺序用于两类高频误判。复习定位：句子主干与基本成分 · 复看两个高频易错点（介短两读、宾补与双宾），各挑一句做检验记录。",
+      "answers": [0, 1],
+      "explanation": "证据句：句5、句6、句7。「句5 中 me 是间接宾语，可改写为 sent a postcard to me 而句意不变」正确：sent me a postcard 与 sent a postcard to me 句意相同，me 回答的是「给谁」，能改写为 for/to 短语，按两步检验法可判为间接宾语。「句6 中 empty 是宾语补足语，剥掉它后 found the room 句意不完整」正确：empty 说明「发现时房间处于什么状态」，是补充宾语状态的成分；剥掉后 We found the room 只剩「我们发现这间房」，句意不完整。「句5 中 from Beijing 是限定 postcard 的定语，指明寄自北京的明信片」错误：from Beijing 回答的是「从什么地方寄出」，是修饰 sent 的地点状语；postcard 本身并不需要靠它来限定，去掉后 postcard 的所指并未改变。「句7 中 to the chief engineer 是直接宾语，the old blueprint 是间接宾语」错误：两个成分的角色正好颠倒了——the old blueprint 是直接宾语，回答「给了什么」；to the chief engineer 是间接宾语，回答「给了谁」，它可以改写为 gave the chief engineer the old blueprint。当前知识起作用的一步：把「位置→功能→改写检验」的顺序用到没做过的句子上，而不是把本卷前四题的结论照抄一遍——本题四句都是新例句，结论必须逐条重新推出。复习定位：句子主干与基本成分 · 复看「双宾语与宾补」两处易错点，另取两句自编新句各做一次改写检验与一次剥除检验。",
       "materials": {
-        "sharedTextId": "h6-2027-04-05-english-reading-keep-w14-text-1",
-        "sharedText": "句1: The students in the lab finished the experiment before noon.\n句2: The teacher found the classroom empty after class.\n句3: The girl who sits behind me draws comic strips.\n句4: My father bought my brother a new bicycle.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
+        "sharedTextId": "h6-2027-04-05-english-reading-keep-w14-text-2",
+        "sharedText": "句5: My sister sent me a postcard from Beijing last week.\n句6: We found the room empty after the storm.\n句7: The engineer gave the old blueprint to the chief engineer.\n句8: There are three books on the desk.",
+        "note": "自编精读例句（4句），非真题原文；本组题目为自编，不冒充任何真题原文"
       }
     }
   ]

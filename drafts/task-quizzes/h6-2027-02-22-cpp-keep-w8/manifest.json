@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W8",
   "assessmentId": "assess-h6-2027-02-22-cpp-keep-w8-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 10 份，回到角度档位第 5 档「场景应用」但素材全新：考拼写报错归因、三连读入、由输出反推输入、「打开」与「运行」的差别，情境与第 5 份稿不同。",
+  "revision": 2,
+  "revisionNote": "第 2 版：全量审改（阶段二）五题全部实质改写。q1 由「认一条 std::cot 报错」改为两段代码与两条编译错误的逐段归因：甲缺分号报 expected ';' before 'std'，乙报 'cot' is not a member of 'std' 并 suggested alternative: 'cout'；q2 由「选链式读入写法」改为选运行结果——std::cin >> a, b, c; 是逗号表达式，实测输入 5 9 1 输出 5 0 0 并报 warning: right operand of comma operator has no effect；q3 由「45÷5」改为整数除法下由输出反推输入（a=7、显示 3，实测 7/1=7、7/2=3、7/3=2、7/4=1、7/7=1、7/8=0）；q4 由「双击为什么打开代码」改为编译—运行链路的多选（文本源码、必须编译链接、编译通过≠运行无误、改扩展名无效）；q5 由「泛泛排查建议」改为把输出现象定位到具体语句的多选（实测 (a+b)*2=14、a+b*2=11、(a+b)/2=3、(a-b)*2=-2）。q4 由单选改为多选，q2 重排选项使答案落在下标 2。五题难度均由 1 提为 2。任务范围、assessmentId、题号、scope.fingerprint 均未改动。",
   "scope": {
     "fingerprint": "ed7f6e00c785",
     "scopeVersion": "v1",
@@ -55,8 +55,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-22-cpp-keep-w8-q2",
@@ -68,8 +68,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-02-22-cpp-keep-w8-q3",
@@ -81,12 +81,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-22-cpp-keep-w8-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": [
         "G4"
@@ -94,8 +94,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-22-cpp-keep-w8-q5",
@@ -108,19 +108,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 实测：std::cot 报 'cot' is not a member of 'std'；三连读入程序输入「5 9 1」求和输出 15；a=5、b=9 时 cout<<a*b 输出 45。双击行为按文件类型常识与节点讲解核对。",
-    "result": "q1 报错形态、q2 三连读入、q3 乘积输出均与实测一致；q4、q5 按节点讲解核对；四选项互异，单选 4 题、多选 1 题",
+    "method": "全部用 g++ -std=c++17 -Wall -Wextra 真编译并运行，命令与输出如下：q1 甲（case4.cpp：第 4 行 std::cin >> a >> b 缺分号）编译报 'case4.cpp:4:23: error: expected \\';\\' before \\'std\\''，编译器在第 4 行下方提示补分号；乙（case6.cpp：std::cot << x）编译报 'case6.cpp:5:10: error: \\'cot\\' is not a member of \\'std\\''，并附 'note: suggested alternative: \\'cout\\''；干扰项另编 case7.cpp（改成 std::cin >> a, b）实测仍报 expected ';' before 'std'，并多出 warning: right operand of comma operator has no effect；q2（case1.cpp：std::cin >> a, b, c;）编译通过但有 2 条 warning: right operand of comma operator has no effect，输入 5 9 1 运行输出 5 0 0；对照 case3.cpp（std::cin >> a >> b >> c;）输入 5 9 1 输出 5 9 1；q3（cpp_probe.cpp：a=7 逐个试除数）实测 7/1=7、7/2=3、7/3=2、7/4=1、7/7=1、7/8=0，只有 b=2 使 7/b 显示 3；q5（case5.cpp：输入 3 和 4）实测 (a+b)*2=14、a+b*2=11、(a+b)/2=3、(a-b)*2=-2；q4 为机制判断，按节点「源文件到可执行程序」讲解核对。",
+    "result": "5 题答案与解析复核一致：q1=[0]、q2=[2]（5 0 0）、q3=[1]（2）、q4=[0,1]、q5=[0,1,2]；四选项互异；单选 3 题、多选 2 题，多选答案项数均为 2–3 项；单选答案位置覆盖 0、1、2 三个下标；逐题「正确项平均长 ÷ 错项平均长」为 0.77、1.00、1.00、1.10、0.99，均低于 1.6 的长度泄答阈值；题面引用的报错原文与运行输出均与 g++ 实测一致；五题全部落在当日「编译运行与输入输出」节点范围内。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
       "同节点其余日期题稿的具体题目内容以各稿文件为准"

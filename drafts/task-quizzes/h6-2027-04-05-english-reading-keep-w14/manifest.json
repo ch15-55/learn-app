@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W14",
   "assessmentId": "assess-h6-2027-04-05-english-reading-keep-w14-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「典型错误辨析（第3份）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版：全量审改（阶段二）实质改写 q1、q2、q5，q3、q4 仅修解析与选项长度。q1 由「in the lab 的成分最易误判」改为四项等长同构的 2×2 判别（in the lab 与 before noon 的成分各取两种判断），四项长度 62/64/56/60，最长/最短 1.11 倍，不再由长度暴露答案；q2 去掉题干里「典型错误是把从句动词当全句谓语」这一提示，把四个选项改为「从句类型 + 剥离后主干」的同构判断；q5 由「复盘本组易错点」（四个选项即前四题结论复述）改为在四个新例句（句5—句8）上独立做改写检验与剥除检验的多选。q3 补写「若 empty 是定语应写成 the empty classroom」的词序对照并补足「形容词不能作宾语」；q4 把「两者都是宾语补足语」一项补齐到 31 字符，四项最长/最短由 2.43 降到 1.65。materials.note 统一改为「非真题原文」。五题难度均由 1 提为 2。任务范围、assessmentId、题号、scope.fingerprint 均未改动。",
   "scope": {
     "fingerprint": "63c37aaf7eda",
     "scopeVersion": "v1",
@@ -48,15 +48,15 @@
     {
       "id": "h6-2027-04-05-english-reading-keep-w14-q1",
       "type": "单选",
-      "mode": "推断",
+      "mode": "概念",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-05-english-reading-keep-w14-q2",
@@ -68,8 +68,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-05-english-reading-keep-w14-q3",
@@ -81,26 +81,26 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-04-05-english-reading-keep-w14-q4",
       "type": "单选",
-      "mode": "推断",
+      "mode": "概念",
       "currentGoals": [
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-05-english-reading-keep-w14-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G1",
         "G3"
@@ -108,11 +108,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 7.0,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
@@ -122,11 +122,10 @@
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
-    "unverifiedFacts": [
-      "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
-      "本组例句为自编，非用户当日所读真题文章原文"
+    "method": "逐题按英语句子成分判据独立复核并实测选项长度：q1 对句1 先按位置与限定对象判 in the lab 为限定 the students 的后置定语、before noon 为修饰 finished 的时间状语，并用「地点状语应后置到宾语之后」「finish 的宾语是 the experiment」两条排除法逐条否掉另外三项，实测四项长度 62/64/56/60，最长/最短 1.11；q2 确认 who 引导的从句自带主语 who 与谓语 sits、是修饰 the girl 的定语从句而非状语从句或名词性从句，剥掉整句（含 behind me）后主干为 The girl draws comic strips；q3 用「若 empty 是定语应写成 the empty classroom」与「剥掉 empty 后 found the classroom 句意不完整」两条检验确认宾补；q4 用 to/for 改写检验确认 my brother 是间接宾语、empty 不能改写故为宾补，并把原 21 字符的短项补齐到 31 字符，实测四项 46/31/51/44，最长/最短由 2.43 降到 1.65；q5 逐条核对新例句：sent me a postcard 可改写为 sent a postcard to me，found the room empty 剥掉 empty 后句意不完整，from Beijing 是地点状语而非定语，gave the old blueprint to the chief engineer 的直接宾语是 blueprint。",
+    "result": "5 题答案与解析复核一致：q1=[0]、q2=[1]、q3=[2]、q4=[3]、q5=[0,1]；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选答案位置覆盖 0、1、2、3 四个下标；逐题「正确项平均长 ÷ 错项平均长」为 1.03、0.91、1.26、1.03、0.88，均低于 1.6 的长度泄答阈值；q1 的四项最长/最短 1.11、q4 的 1.65；解析中一律按内容引用选项原文，无「选项 A」「第 N 项」式位置指代；五题全部落在节点 english-130「句子主干与基本成分」范围内。",
+    "unverifiedFacts": [      "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
+      "本组例句（句1—句8）均为自编，非真题原文，也非用户当日所读文章原文"
     ]
   },
   "prewritten": true,
