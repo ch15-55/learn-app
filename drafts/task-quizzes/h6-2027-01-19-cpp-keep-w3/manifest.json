@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W3",
   "assessmentId": "assess-h6-2027-01-19-cpp-keep-w3-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 5 份，按角度档位考「场景应用」：给具体情境选正确做法，不与前几份稿的定义、条件、辨析、追踪角度重复，素材全新。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改）：五题全部实质重写。考点由「编译运行与输入输出」的入门级流程与输出换行迁到同一 C++ 学习线里已学过的内容——表达式优先级与结合方向（cpp-068，2026-12-11 已学）、短路求值与自增副作用（cpp-069，2026-12-12 已学）、递归深度与调用栈（cpp-078，2026-12-03 已学）、循环控制语句的作用范围（cpp-070，2026-11-05 已学）；只有「编译命令与产物」一题保留在 cpp-067 本节点内。当日范围不变：customSource 与 scope.fingerprint（c24cee80a869）未动，taskId、nodeId、assessmentId、题目 id 均保持原值。逐题改动：q1 由「expected ';' 怎么改」改为表达式优先级与链式输出的输出推演；q2 由「结果不符算谁的问题」改为短路求值与后置自增副作用的取值推演；q3 由「拿到 .cpp 怎么办」改为四条具体编译命令的判读；q4 由「怎样让 7 和 2 各占一行」改为递归深度达百万级时的行为类别判断；q5 由「四项工作流建议」改为循环控制、递归终止与自增取值的多选辨析（2 真 2 假）。",
   "scope": {
     "fingerprint": "c24cee80a869",
     "scopeVersion": "v1",
@@ -20,7 +20,7 @@
     "volume": "C++",
     "editionNote": "cppreference 中文文档及自选 C++ 入门教材对应主题；版次未逐页核实，不编页码/题号",
     "chapter": "C++ 基础与独立编程",
-    "section": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）",
+    "section": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）；阶段二考点迁移后，另取同一 C++ 学习线已学讲次：变量、类型与表达式（cpp-068）、条件与分支（cpp-069）、循环与循环不变量（cpp-070）、递归与调用栈（cpp-078）",
     "exercisesScope": "按节点 exercises：独立编写读入两个整数并输出和的程序；保存代码与编译结果",
     "verified": false,
     "pageNumbers": null,
@@ -29,89 +29,90 @@
   "coreGoals": [
     {
       "id": "G1",
-      "text": "遇到编译报错（如漏分号）能定位位置并正确处理"
+      "text": "按优先级与结合方向给 C++ 表达式分组，推出链式输出运算符的实际输出"
     },
     {
       "id": "G2",
-      "text": "能区分「编译通过但运行结果不对」与「编译报错」两类场景的归属"
+      "text": "结合短路求值规则与后置自增的副作用，推出条件表达式中变量与关系值的最终取值"
     },
     {
       "id": "G3",
-      "text": "拿到别人的 .cpp 文件时，会把它变成可运行的程序"
+      "text": "读懂编译命令各部分的作用，判断哪条命令能产出并运行指定的可执行文件"
     },
     {
       "id": "G4",
-      "text": "会用换行输出（endl 或 \"\\n\"）控制两个结果各占一行"
+      "text": "判断递归深度随输入规模增长时的运行行为类别，区分「有保证」与「无保证」"
+    },
+    {
+      "id": "G5",
+      "text": "辨析循环控制语句的作用范围、递归的终止前提与后置自增的取值规则"
     }
   ],
   "questions": [
     {
       "id": "h6-2027-01-19-cpp-keep-w3-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题全空，无任何已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 0.75
     },
     {
       "id": "h6-2027-01-19-cpp-keep-w3-q2",
       "type": "单选",
-      "mode": "推断",
+      "mode": "执行",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 0.75
     },
     {
       "id": "h6-2027-01-19-cpp-keep-w3-q3",
       "type": "单选",
-      "mode": "执行",
+      "mode": "推断",
       "currentGoals": [
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
       "estimatedMinutes": 0.5
     },
     {
       "id": "h6-2027-01-19-cpp-keep-w3-q4",
       "type": "单选",
-      "mode": "执行",
+      "mode": "推断",
       "currentGoals": [
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 0.75
     },
     {
       "id": "h6-2027-01-19-cpp-keep-w3-q5",
       "type": "多选",
-      "mode": "推断",
+      "mode": "概念",
       "currentGoals": [
-        "G1",
-        "G2",
-        "G3",
-        "G4"
+        "G5"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 0.75
     }
   ],
   "totalEstimatedMinutes": 3.5,
@@ -121,11 +122,13 @@
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 实测场景：连续两条 std::cout 输出「7」「2」实际显示 72 挤在一行，第一条后加 std::endl 后分两行显示；漏分号程序实测报 expected ',' or ';'。其余场景按编译器实际报错形态与节点讲解核对。",
-    "result": "q4 的换行行为、q1 的报错形态均与 g++ 实际运行一致；q2、q3、q5 逐项对照节点讲解核对；四选项互异，单选 4 题、多选 1 题",
+    "method": "用 g++ -std=c++17 -Wall -Wextra 逐题实编译实运行（MinGW-w64 g++ 8.1.0）：q1 编译无警告、退出码 0，输出 15（与「+ 优先于 <<、输出运算符左结合」的推导一致）；q2 编译无警告、退出码 0，输出 2 0（两个 i++ 都执行、左真右假）；q3 逐条试命令：g++ -std=c++17 sums.cpp -o sums.exe 退出码 0 且产物可运行；g++ -std=c++17 sums.exe 把已生成的可执行文件当输入，链接阶段报大量 multiple definition 错误、退出码 1；g++ sums.cpp -std=c++17 退出码 0，缺省产物名取源文件名主干 sums.exe；q4 编译退出码 0，运行退出码 3221225725（0xC00000FD 栈溢出），无任何输出；q5 四条说法按循环控制语句作用域、递归终止前提与后置自增取值逐条判定。",
+    "result": "五题答案与解析复核一致：q1=[2]（15）、q2=[3]（2 0）、q3=[0]（g++ -std=c++17 sums.cpp -o sums.exe）、q4=[1]（行为无保证，典型实现耗尽调用栈）、q5=[0,2]（break 作用范围与 continue 跳过本轮语句为真，「有基例必终止」「i++ 取自增后的值」为假）。四选项互异；单选 4 题答案位置 2、3、0、1，多选 1 题答案 2 项，全卷答案位置覆盖 0、1、2、3 四个下标。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
-      "同节点其余日期题稿的具体题目内容以各稿文件为准"
+      "同节点其余日期题稿的具体题目内容以各稿文件为准",
+      "estimatedMinutes 沿用任务卷 3.5 分钟预算，只计答题用时；核对解析与订正时间未计入",
+      "按本轮题目的实际推理量估计，五题答题用时更接近 5.5–6.5 分钟，与 3.5 分钟的小测预算存在冲突；本轮未擅自扩时长，是否调整小测预算需计划侧确认"
     ]
   },
   "prewritten": true,

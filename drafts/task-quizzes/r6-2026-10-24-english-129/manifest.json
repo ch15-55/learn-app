@@ -4,7 +4,7 @@
   "taskId": "r6:2026-10-24:english-129:理解",
   "assessmentId": "assess-r6-2026-10-24-english-129-v1",
   "nodeId": "english-129",
-  "revision": 1,
+  "revision": 2,
   "scope": {
     "fingerprint": "7feb0167ccda",
     "scopeVersion": "v1",
@@ -26,76 +26,102 @@
     "pageNote": "未提供真题文章与个人词表，按规范不编造"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能在语境中判断单词的词义" },
-    { "id": "G2", "text": "能判断单词在句中的词性" },
-    { "id": "G3", "text": "能识别常见词根词缀的含义（un- 否定、re- 再/重新、mis- 错/坏）" },
-    { "id": "G4", "text": "能描述主动回忆的正确步骤（遮住释义先自测，再核对并标记）" },
-    { "id": "G5", "text": "能从阅读文章中摘录生词并连同语境一起积累" }
+    {
+      "id": "G1",
+      "text": "能在语境中判断单词的词义"
+    },
+    {
+      "id": "G2",
+      "text": "能判断单词在句中的词性"
+    },
+    {
+      "id": "G3",
+      "text": "能识别常见词根词缀的含义（un- 否定、re- 再/重新、mis- 错/坏）"
+    },
+    {
+      "id": "G4",
+      "text": "能描述主动回忆的正确步骤（遮住释义先自测，再核对并标记）"
+    },
+    {
+      "id": "G5",
+      "text": "能从阅读文章中摘录生词并连同语境一起积累"
+    }
   ],
   "questions": [
     {
       "id": "r6-2026-10-24-english-129-q1",
       "type": "单选",
       "mode": "语境义",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只测当日词表语境义（G1）。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
     },
     {
       "id": "r6-2026-10-24-english-129-q2",
       "type": "单选",
       "mode": "词性",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只测当日词表中的词性判断（G2）。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.1
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
     },
     {
       "id": "r6-2026-10-24-english-129-q3",
       "type": "单选",
       "mode": "词根",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只测当日词表中的 re- 词缀（G3）。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.4
     },
     {
       "id": "r6-2026-10-24-english-129-q4",
       "type": "单选",
       "mode": "方法",
-      "currentGoals": ["G4", "G5"],
+      "currentGoals": [
+        "G4",
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题以「摘录连同原句整理成词表」为前提测主动回忆步骤（G4/G5）。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.2
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-24-english-129-q5",
       "type": "多选",
       "mode": "词根",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题综合 un-/re-/mis- 三词缀（G3），pre- 仅作干扰项不设考点。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 5.8,
+  "totalEstimatedMinutes": 6.8,
   "sharedMaterial": {
     "sharedTextId": "r6-2026-10-24-english-129-text-1",
     "sourceType": "自编词表",
-    "groupRelation": "五题共用同一份自编词表 B（12词，每词配一个语境句）；每题的 materials.sharedText 字段内嵌词表全文，sharedTextId 标明组关系；接入方必须保证五题展示时词表可见且为同一版本",
+    "groupRelation": "五题共用同一份自编词表 B（12 词，每词配一个语境句）；每题的 materials.sharedText 字段内嵌词表全文，sharedTextId 标明组关系；接入方必须保证五题展示时词表可见且为同一版本。第 2 版调整了词表条目：contract、content、rebuild 的例句改由 q1、q2、q3 题干自带，词表改列 misread、rebuilt、comfortable、predictable。",
     "appReadiness": "当前运行协议没有共享材料字段，本稿 questions.json 以每题内嵌全文的方式保证可见；未实现组关系渲染前，不得宣称本词汇小测已在App可用",
-    "text": "1. reduce — The city plans to reduce traffic in the centre by charging a small fee.\n2. rebuild — After the fire, the town decided to rebuild the old library first.\n3. unpredictable — The weather here is unpredictable: sunshine and storms in one hour.\n4. mislead — The graph was drawn to mislead readers about the real cost.\n5. forecast — Nobody can forecast the result of the experiment with confidence.\n6. abstract — The lecture was too abstract for students who had never studied philosophy.\n7. contract — The two companies signed a three-year contract last week.\n8. subject — Maths was her favourite subject at school, but she now works in design.\n9. object — A strange object was found on the beach after the storm.\n10. content — She is content with the current design and wants no further changes.\n11. frequent — Frequent breaks help workers stay focused during long tasks.\n12. significant — The new policy produced a significant drop in traffic accidents."
+    "text": "1. reduce — The city plans to reduce traffic in the centre by charging a small fee.\n2. unpredictable — The weather here is unpredictable: sunshine and storms in one hour.\n3. misread — The headline misread the survey and reported the opposite result.\n4. rebuilt — The old bridge was rebuilt after the flood of 2024.\n5. comfortable — The new office chair is comfortable enough for a full shift.\n6. predictable — The bus timetable is predictable: it leaves at 8:10 every morning.\n7. forecast — Nobody can forecast the result of the experiment with confidence.\n8. abstract — The lecture was too abstract for students who had never studied philosophy.\n9. subject — Maths was her favourite subject at school, but she now works in design.\n10. object — A strange object was found on the beach after the storm.\n11. frequent — Frequent breaks help workers stay focused during long tasks.\n12. significant — The new policy produced a significant drop in traffic accidents."
   },
   "source": {
     "type": "自编",
@@ -107,11 +133,12 @@
     "materials": "见 sharedMaterial"
   },
   "independentReview": {
-    "method": "逐题回词表核对：每题在词表中标出依据句；确认题干关键词与词表句的对应；多选逐项独立判定；核对 re- 词缀、un-/mis- 含义与 content 词性判断；确认五题 materials.sharedText 完全一致且唯一",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题共用同一份词表且组关系明确；答案均可从词表原句及任务今天只读/只做原文得出",
+    "method": "逐题回词表与题干核对（材料为自编语境句词表，不冒充真题原文）：q1 核对两句中 contract 的搭配（signed a three-year contract / metal contracts as it cools）并确认四个选项都是 contract 的真实义项；q2 核对 content 在 is content with 后的表语位置与 The content of the design 的主语位置，确认四个选项长度完全相同；q3 由 build + re- 推出 rebuild，再用「火灾之后决定先重建旧图书馆」回句检验，并逐条确认 unbuild（否定义）、misbuild（错义）、prebuild（事先义）与语境矛盾；q4 用 contract / content 的一词多义与 abstract / significant 的义项单一作对照，检验「提取无唯一目标」这一归因，并逐条排除词性、线索、词频三种归因；q5 逐条判定：misread（mis- 错 + read 读）、uncomfortable（un- 否定 + comfortable）为真，reduce 的 re- 不表「再」、predictable 的实际义为「可预期的」为假。",
+    "result": "5 题答案与解析复核一致：q1=[2]（收缩）、q2=[1]（形容词／名词）、q3=[3]（rebuild）、q4=[0]、q5=[0,1]。四选项互异；单选 4 题答案下标 2、1、3、0，多选 1 题答案 2 项；全卷正确项覆盖 0、1、2、3 四个下标；各题「正确项平均长度 ÷ 错项平均长度」分别为 0.75、1.06、0.91、1.02、0.78，均未超过 1.9；五题的 materials.sharedText 与 manifest.sharedMaterial.text 逐字一致。",
     "unverifiedFacts": [
       "当日真题文章原文未提供，本稿以自编词表替代，未冒充真题",
-      "个人词表内容未提供，本稿未按真实个人词表命题"
+      "个人词表内容未提供，本稿未按真实个人词表命题",
+      "本稿为旧稿（无 authoring brief），范围依据为 manifest.coreGoals 与 manifest.book.section；用时 6.8 分钟只计答题"
     ]
   },
   "binding": {
@@ -121,5 +148,6 @@
     "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
   },
   "prewritten": true,
-  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "revisionNote": "第 2 版（阶段二审改至考研中等及以上）：五题全部实质重写，考点由「词表成员识别 / 定义复述 / 泛泛学习建议」升级为语境义辨析、同形异用词性判断、词缀义推出后回句检验、主动回忆失效原因归因。q1 改为 contract 两处义项的对比辨析（干扰项全部取自 contract 的真实义项：合同、契约、收缩、订立合同）；q2 改为 content 在两句中的词性对比，四个选项统一写成「词性／词性」以消除长度泄答；q3 改为用词缀义推出整词并回句检验（rebuild / unbuild / misbuild / prebuild）；q4 由「哪种做法更好」改为可核对的归因题（为什么两个多义词在主动回忆中总卡住）；q5 改为多选 2 真 2 假的词缀义判定（mis-、un- 为真项，reduce 的 re- 与 predictable 的 pre- 为落差项）。词表随之调整：删去 rebuild、contract、content 三条（其例句已由对应题干自带，改由题干提供语境），补入 misread、rebuilt、comfortable、predictable 四条，使 q5 的四个候选词各有独立语境句。当日范围不变：customSource 与 scope.fingerprint（7feb0167ccda）未动，taskId、nodeId、assessmentId 保持原值。"
 }
