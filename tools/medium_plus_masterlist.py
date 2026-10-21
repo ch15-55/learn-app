@@ -169,6 +169,66 @@ def main() -> None:
         lines.append(f"| {issue} | {n} |")
     lines.append("")
 
+    # ---- 阶段二（实质改写）进度 ----
+    p2_batches: dict[str, dict] = {}
+    p2_actions = Counter()
+    p2_status = Counter()
+    p2_units = 0
+    p2_questions = 0
+    for path in sorted(LEDGER.glob("phase2-rewrite-*.json")):
+        data = read_ledger(path)
+        if not data:
+            continue
+        acts = Counter()
+        stats = Counter()
+        uq = 0
+        for unit in data.get("units", []):
+            if not isinstance(unit, dict):
+                continue
+            uq += 1
+            for question in unit.get("questions", []):
+                if not isinstance(question, dict):
+                    continue
+                acts[question.get("action", "")] += 1
+                stats[question.get("status", "")] += 1
+        p2_batches[path.stem] = {
+            "units": uq,
+            "questions": sum(acts.values()),
+            "actions": acts,
+            "status": stats,
+        }
+        p2_actions += acts
+        p2_status += stats
+        p2_units += uq
+        p2_questions += sum(acts.values())
+
+    lines.append("## 七、阶段二（实质改写）进度")
+    lines.append("")
+    lines.append(f"- 分母：{len(manifest_units)} 份 / {total_manifest} 题")
+    lines.append(f"- 已改：{p2_units} 份 / {p2_questions} 题"
+                 f"（{p2_questions * 100 // max(total_manifest, 1)}%）")
+    lines.append(f"- 已落盘台账：{len(p2_batches)} / 50 组")
+    lines.append("")
+    lines.append("| 批次 | 源稿 | 题目 | 重写 | 微修 | 保留 | 学术通过 | 中等以上 | 待重写 |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for name in sorted(p2_batches):
+        b = p2_batches[name]
+        a = b["actions"]
+        s = b["status"]
+        lines.append(
+            f"| {name} | {b['units']} | {b['questions']} | {a.get('重写', 0)} | {a.get('微修', 0)} | "
+            f"{a.get('保留', 0)} | {s.get('学术通过', 0)} | {s.get('中等以上估计通过', 0)} | "
+            f"{s.get('待重写', 0)} |")
+    lines.append("")
+    lines.append(f"合计动作：重写 {p2_actions.get('重写', 0)} / 微修 {p2_actions.get('微修', 0)} / "
+                 f"保留 {p2_actions.get('保留', 0)}；改后状态：学术通过 {p2_status.get('学术通过', 0)} / "
+                 f"中等以上估计通过 {p2_status.get('中等以上估计通过', 0)} / "
+                 f"待重写 {p2_status.get('待重写', 0)} / 接入阻塞 {p2_status.get('接入阻塞', 0)}。")
+    lines.append("")
+    lines.append("> 阶段二只认「题面真的改了、且改后达中等以上」；"
+                 "「保留」题的前后哈希逐题比对一致，不算改动量。")
+    lines.append("")
+
     if not stdout_only:
         OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
