@@ -33,16 +33,35 @@ data class QuizBank(val format:String,val version:Int,val nodes:Map<String,List<
         val random=kotlin.random.Random(seed)
         val graded=all.filter{it.difficulty!=null}
         if(graded.size>=5){
-            // v3 分层题库：2 道中等多选（概念多选 + 应用多选）+ 1 道简单单选 + 2 道困难单选。
-            // 小测只有 5 题，无法精确复刻题库的 20/50/30，这里保证简单与困难每次至少各占 1、2 题，
-            // 且 3 单选 + 2 多选的结构约束不被破坏；应用多选（a4，applied:true）每卷必出，保留应用层证据。
-            val multi=graded.filter{it.multiple}.shuffled(random).take(2)
-            val easy=graded.filter{it.difficulty==1 && !it.multiple}.shuffled(random).take(1)
-            val hard=graded.filter{it.difficulty==3}.shuffled(random).take(2)
-            return (multi+easy+hard).shuffled(random)
+            // 全量中等以上题库：简单题已废止，题库只有中等(2)与较难(3)。
+            // 旧逻辑依赖「2 多选 + 1 简单 + 2 困难」，删掉简单题后会只剩 4 题，
+            // 且多选集合与困难集合可能取到同一题。这里改为：
+            //   1) 多选池取 2 道，应用多选优先，保证应用层证据不丢；
+            //   2) 单选池取 3 道，较难单选优先，凑满 3 单选 + 2 多选；
+            //   3) 全部按题号去重，保证恰好 5 个不同题目；
+            //   4) 只有确实不够 5 题时才用剩余题兜底，避免把多选数凑成 3。
+            val multiPool=graded.filter{it.multiple}.shuffled(random)
+            val singlePool=graded.filter{!it.multiple}.shuffled(random)
+            val chosenMulti=LinkedHashSet<QuizQuestion>()
+            multiPool.filter{it.applied==true}.forEach{ if(chosenMulti.size<2)chosenMulti.add(it) }
+            multiPool.forEach{ if(chosenMulti.size<2)chosenMulti.add(it) }
+            val chosenSingle=LinkedHashSet<QuizQuestion>()
+            singlePool.filter{it.difficulty==3}.forEach{ if(chosenSingle.size<3)chosenSingle.add(it) }
+            singlePool.forEach{ if(chosenSingle.size<3)chosenSingle.add(it) }
+            val picked=LinkedHashSet<QuizQuestion>()
+            (chosenMulti+chosenSingle).forEach{picked.add(it)}
+            if(picked.size<5){
+                graded.filter{!picked.contains(it)}.shuffled(random).forEach{ if(picked.size<5)picked.add(it) }
+            }
+            if(picked.size>=5)return picked.toList().shuffled(random)
         }
-        val applications=all.filter{it.id.contains("-a")}.shuffled(random).take(1)
-        return applications+all.filter{!it.multiple && it !in applications}.shuffled(random).take(3-applications.size)+all.filter{it.multiple}.shuffled(random).take(2)
+        // 旧题库兜底（无 difficulty 字段的存量题）：同样保证 3 单选 + 2 多选且题号不重复。
+        val picked=LinkedHashSet<QuizQuestion>()
+        all.filter{it.id.contains("-a")}.shuffled(random).take(1).forEach{picked.add(it)}
+        all.filter{!it.multiple && it !in picked}.shuffled(random).forEach{ if(picked.count{q->!q.multiple}<3)picked.add(it) }
+        all.filter{it.multiple && it !in picked}.shuffled(random).forEach{ if(picked.count{q->q.multiple}<2)picked.add(it) }
+        all.filter{it !in picked}.shuffled(random).forEach{ if(picked.size<5)picked.add(it) }
+        return picked.toList()
     }
     fun validate() {
         require(format=="yanxu-quiz-bank" && version in 1..2)

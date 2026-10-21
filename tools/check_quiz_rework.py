@@ -5,11 +5,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# 槽位 -> (难度下限, 是否多选)。新通过题的难度下限是「中等」(2)：
+# 旧的 q1/q2 简单题槽位保留编号与多选结构，但内容必须达到中等及以上。
 SLOTS = [
-    ("q1", 1, False), ("q2", 1, False), ("q3", 2, True), ("a1", 2, False),
+    ("q1", 2, False), ("q2", 2, False), ("q3", 2, True), ("a1", 2, False),
     ("a2", 2, False), ("a3", 2, False), ("a4", 2, True),
     ("c1", 3, False), ("c2", 3, False), ("c3", 3, False),
 ]
+# 允许的难度取值：2=中等，3=较难。1=简单 已废止，不再作为新通过题的取值。
+ALLOWED_DIFFICULTIES = (2, 3)
 MODES = {"概念", "计算", "执行", "推断"}
 FIELDS = {"id", "prompt", "options", "answers", "explanation", "difficulty", "mode", "coversCurrent"}
 OPTIONAL = {"applied"}
@@ -89,7 +93,9 @@ def check_node(path: Path, node_ids: set) -> list:
         if len(ans) == 1:
             answer_pos[ans[0]] += 1
 
-        if slot["difficulty"] != want_diff:
+        if slot["difficulty"] not in ALLOWED_DIFFICULTIES:
+            errs.append(f"{tag}: difficulty 必须是 2(中等)或 3(较难)，实际 {slot['difficulty']}")
+        elif slot["difficulty"] != want_diff:
             errs.append(f"{tag}: difficulty 应为 {want_diff}，实际 {slot['difficulty']}")
         else:
             dist[want_diff] += 1
@@ -115,8 +121,8 @@ def check_node(path: Path, node_ids: set) -> list:
         if min(lens) > 0 and max(lens) / min(lens) > 2.2:
             errs.append(f"{tag}: 选项长度失衡 {lens}")
 
-    if dist != {1: 2, 2: 5, 3: 3}:
-        errs.append(f"{nid}: 难度分布应为 简单2/中等5/困难3，实际 {dist}")
+    if dist != {1: 0, 2: 7, 3: 3}:
+        errs.append(f"{nid}: 难度分布应为 中等7/较难3（简单题已废止），实际 {dist}")
     if max(answer_pos.values()) > 4:
         errs.append(f"{nid}: 正确项位置过于集中 {answer_pos}")
     if sum(1 for v in answer_pos.values() if v > 0) < 3:
@@ -155,7 +161,7 @@ def main():
     passed = len(files) - len({e.split("/")[0].split(":")[0] for e in all_errs})
     print(f"\n节点 {len(files)} 个，通过 {max(passed, 0)} 个，问题 {len(all_errs)} 条")
     if total:
-        print(f"题目 {total} 道：简单 {dist[1]} ({dist[1]*100//total}%) / 中等 {dist[2]} ({dist[2]*100//total}%) / 困难 {dist[3]} ({dist[3]*100//total}%)")
+        print(f"题目 {total} 道：中等 {dist[2]} ({dist[2]*100//total}%) / 较难 {dist[3]} ({dist[3]*100//total}%)；简单题 {dist[1]}（废止）")
     return 1 if all_errs else 0
 
 

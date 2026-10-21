@@ -57,17 +57,32 @@ shared = {o: c for o, c in opt_pool.items() if c > 2}
 print(f"[2] 跨节点复用>2 次的选项文本：{len(shared)} 条（最高 {max(opt_pool.values())} 次）")
 
 # 4. sampling invariants, mirroring QuizBank.questions(nodeId, seed)
+# 全量中等以上题库：简单题已废止，题库只有中等(2)与较难(3)。
+# 取题规则与 App 端一致：2 多选 + 2 较难单选 + 1 中等单选，按 id 去重后恰好 5 题。
 def sample(qs, seed):
     graded = [q for q in qs if q.get('difficulty') is not None]
     if len(graded) < 5:
         return None
     r = random.Random(seed)
     multi = [q for q in graded if len(q['answers']) > 1]
-    easy = [q for q in graded if q['difficulty'] == 1 and len(q['answers']) == 1]
-    hard = [q for q in graded if q['difficulty'] == 3]
-    if len(multi) < 2 or len(easy) < 1 or len(hard) < 2:
+    hard_single = [q for q in graded if len(q['answers']) == 1 and q['difficulty'] == 3]
+    mid_single = [q for q in graded if len(q['answers']) == 1 and q['difficulty'] != 3]
+    if len(multi) < 2 or len(hard_single) < 2 or not mid_single:
         return None
-    return r.sample(multi, 2) + r.sample(easy, 1) + r.sample(hard, 2)
+    picked = []
+    seen = set()
+    for q in r.sample(multi, 2) + r.sample(hard_single, 2) + r.sample(mid_single, 1):
+        if q['id'] not in seen:
+            seen.add(q['id'])
+            picked.append(q)
+    if len(picked) < 5:
+        for q in r.sample(graded, len(graded)):
+            if q['id'] not in seen:
+                seen.add(q['id'])
+                picked.append(q)
+                if len(picked) == 5:
+                    break
+    return picked if len(picked) == 5 else None
 
 
 bad = Counter()
@@ -83,14 +98,16 @@ for nid, qs in NODES.items():
         trials += 1
         if len(picks) != 5:
             bad['not-5'] += 1
+        if len({q['id'] for q in picks}) != 5:
+            bad['duplicate-id'] += 1
         if sum(1 for q in picks if len(q['answers']) > 1) != 2:
             bad['multiple!=2'] += 1
         if sum(1 for q in picks if len(q['answers']) == 1) != 3:
             bad['single!=3'] += 1
         d = Counter(q['difficulty'] for q in picks)
         dist_sample[tuple(sorted(d.items()))] += 1
-        if d.get(1, 0) < 1:
-            bad['no-easy'] += 1
+        if d.get(1, 0) > 0:
+            bad['has-easy'] += 1
         if d.get(3, 0) < 2:
             bad['fewer-than-2-hard'] += 1
         if not any(q.get('applied') for q in picks):
