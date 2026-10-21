@@ -1,0 +1,26 @@
+{
+  "fromVersion": "2.0.17 / versionCode 60",
+  "fromSha256": "edc710a1de5f17ff739e20eae2e8e8e6c9b2e7540979d19d2fc596f8a942f352",
+  "toVersion": "2.0.18 / versionCode 61",
+  "toSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "installCommand": "adb -s emulator-5762 install -r 'F:\\学习app\\build\\r218\\YanXu-2.0.18-release.apk'",
+  "device": "yanxu-live-reflow (emulator-5762, Android 13 API33)",
+  "firstInstallTimeBefore": "2026-10-21 23:00:55",
+  "firstInstallTimeAfter": "2026-10-21 23:00:55",
+  "seedSuite": "cn.yanxu.study.Upgrade218SeedTest",
+  "verifySuite": "cn.yanxu.study.Upgrade218VerifyTest",
+  "seedOutput": "device-upgrade-seed.txt",
+  "verifyOutput": "device-upgrade-verify.txt",
+  "dataChecks": [
+    {"name": "任务与状态（upg218-done 仍在，完成态未被改写）", "passed": true},
+    {"name": "任务笔记（upg218-manual 的 note）", "passed": true},
+    {"name": "成绩（PracticeAttempt accuracy=88）", "passed": true},
+    {"name": "书签（book-progress 的 locator）", "passed": true},
+    {"name": "草稿（task-note-draft 记录）", "passed": true},
+    {"name": "五题绑定（task-quiz 记录）", "passed": true},
+    {"name": "课表两条（大学课程 / 临时挡期，名称与类别）", "passed": true},
+    {"name": "可用时间窗口（540–1260）", "passed": true},
+    {"name": "升级后默认口径是「每天没有课」，显式切回后持久化", "passed": true}
+  ],
+  "note": "旧包是本机保留的 dist/YanXu.apk（2.0.17/code 60）。播种在 2.0.17 上跑（只用 2.0.17 已有 API），覆盖安装后启动一次 App 让 Room 迁移与 initialize 真跑一遍，再读回同一份库逐条核对。firstInstallTime 前后相同即未卸载；仅此不足以证明数据没丢，所以另有上面 9 条代表数据读回。"
+}

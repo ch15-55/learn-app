@@ -1,71 +1,140 @@
 {
   "name": "YanXu",
-  "version": "2.0.17",
-  "versionCode": 60,
-  "builtAt": "2026-10-21T16:30:18+08:00",
+  "version": "2.0.18",
+  "versionCode": 61,
+  "builtAt": "2026-10-22T07:23:45.391461+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 19099776,
-  "sha256": "edc710a1de5f17ff739e20eae2e8e8e6c9b2e7540979d19d2fc596f8a942f352",
+  "bytes": 19116156,
+  "sha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
   "minSdk": 26,
   "targetSdk": 36,
-  "sourceCommit": "6bbeecfec064c22c0b2e356c2d633ae9268356c0",
-  "previousReleaseSha256": "4dfa899af90d0468cd1954e69854333125850986d8a8636b364267b8aff58a4e",
-  "previousRelease": "2.0.16 / versionCode 59",
+  "sourceCommit": "80e03061d3641953ea8f93ebebe808dba545aaa2",
+  "sourceInputs": {
+    "release": {
+      "files": 205,
+      "sha256": "9e81ce8bf985ae9a9947218d1e76bfcc6505de135610c79a263e6dbcc76cc900"
+    },
+    "unit": {
+      "files": 86,
+      "sha256": "863ba65aa4d3b91071a4b4337c483a03f95de801b5a04cd7da54567792e123d1"
+    },
+    "device": {
+      "files": 75,
+      "sha256": "7ad93cff083a7f0a0e04c90b563d9f07f06ab5964103b622072eb609c941df08"
+    }
+  },
+  "previousReleaseSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "previousRelease": "2.0.18 / versionCode 61",
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
-    "v1": false,
+    "v1": true,
     "v2": true,
     "v3": true,
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-    "note": "Same signing key as 2.0.15 and 2.0.14; certificate digest unchanged, so in-place upgrade keeps user data."
+    "note": "Same signing key as 2.0.17 and 2.0.16; certificate digest unchanged, so in-place upgrade keeps user data."
   },
-  "change": {
-    "summary": "取消阶梯，从第一天采用高强度双主线排程：每天英语实际学习至少 30 分钟；另一条主线在数学日（高数、线代、概率三支都学）与 408 日（数据结构、操作系统、计组、计网四支都学）之间逐日交替；每天时长按当天真实可排容量的 90% 兑现，不再有 25 分钟起步、每天加量与 180 分钟封顶；取消线代/概率/数据结构/操作系统的学期末推迟与 C++ 整线替代；默认可用时间模板扩到正常作息下的整段白天与晚上；界面去掉失效的起步/加量/封顶说明。",
-    "files": [
-      "app/src/main/java/cn/yanxu/study/engine/IntensiveSchedule.kt",
-      "app/src/main/java/cn/yanxu/study/engine/StudyProgram.kt",
-      "app/src/main/java/cn/yanxu/study/engine/Planner.kt",
-      "app/src/main/java/cn/yanxu/study/engine/GentlePlanner.kt",
-      "app/src/main/java/cn/yanxu/study/engine/DailyPlanner.kt",
-      "app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt",
-      "app/src/main/java/cn/yanxu/study/engine/LiveSchedule.kt",
-      "app/src/main/java/cn/yanxu/study/data/Repository.kt",
-      "app/src/main/java/cn/yanxu/study/data/AvailabilityTemplate.kt",
-      "app/src/main/java/cn/yanxu/study/ui/MeScreen.kt",
-      "app/src/main/java/cn/yanxu/study/ui/StudyProgramEditor.kt",
-      "app/src/main/java/cn/yanxu/study/ui/TodayScreen.kt",
-      "app/src/main/java/cn/yanxu/study/ui/Onboarding.kt",
-      "app/src/main/java/cn/yanxu/study/ui/PlanScreen.kt",
-      "app/src/main/java/cn/yanxu/study/ui/InsightCards.kt"
+  "tests": {
+    "unit": 636,
+    "unitFailed": 0,
+    "unitClasses": 85,
+    "unitSkipped": 0,
+    "unitNote": "JVM 单元回归：85 个测试类 / 636 个用例 / 失败 0 / 错误 0 / 跳过 0。",
+    "device": 14,
+    "deviceFailed": 0,
+    "deviceSuites": 6,
+    "deviceNote": "设备套件在 release 变体候选包上实跑：6 份全绿证据 / 14 个用例，逐份核对 APK SHA-256 与设备 base.apk 摘要。",
+    "deviceScope": "cn.yanxu.study.ExamFocusDeviceTest=3; cn.yanxu.study.Independent217ScheduleAuditTest=7; cn.yanxu.study.ExamFocusProcessRestartTest@phase1SeedAndSwitchToAvoidCourses=1; cn.yanxu.study.ExamFocusProcessRestartTest@phase2VerifyAfterRealProcessRestart=1; cn.yanxu.study.ExamFocusProcessRestartTest@phase3SwitchBackAndVerifyAfterSecondRestart=1; cn.yanxu.study.ExamFocusProcessRestartTest@phase4VerifyIgnoreModeAfterSecondRestart=1",
+    "triagedFailures": [
+      {
+        "suite": "cn.yanxu.study.ParallelPdfReadingComfortTest",
+        "failingCases": [
+          "p01_真实双指缩放与单指拖动改变页面内容且适宽复位",
+          "p02_关闭后重开同一资料恢复页码且旋转不回首页"
+        ],
+        "rootCause": "失败点是夹具的 UI 定位/等待超时（scrollTo 找不到节点、阅读器没出现），随同批跑哪些用例而变（顺序相关）；同一批用例在 debug 对照上失败完全相同，说明不是 release 候选引入的回归。归属 PDF 线的已提交测试夹具。",
+        "variantControl": {
+          "variant": "debug",
+          "evidenceFile": "device-pdf-a-control-debug.txt",
+          "controlApkSha256": "f201d4e007c9cb6bf5dfc1064f5c397b27447d2cf8854f3b1ff7a4624cc8e652"
+        },
+        "status": "已登记：不是本候选引入的回归（对照变体同样失败）"
+      },
+      {
+        "suite": "cn.yanxu.study.ParallelPdfReadingComfortTest",
+        "failingCases": [
+          "p04_快速连续翻页与切换资料不会留下错页",
+          "p04_损坏文件给出可理解错误并能返回"
+        ],
+        "rootCause": "p04_损坏文件 的失败信息显示**产品行为是对的**：错误文案在（打不开/读不了，内容为「这份资料打不开（文件可能已损坏），可以返回讲解继续学习」）、原PDF页面节点为 0；失败的是已提交测试里的助手 openImportedReader 硬性要求「渲染出 PDF 页面节点」，而损坏文件本来就不该有页面（PDF 线自己未提交的新版已把这条断言改成现行契约）。另一条是夹具定位超时。debug 对照上这两条同样失败（还多一条），说明不是 release 候选引入的回归。",
+        "variantControl": {
+          "variant": "debug",
+          "evidenceFile": "device-pdf-b-control-debug.txt",
+          "controlApkSha256": "f201d4e007c9cb6bf5dfc1064f5c397b27447d2cf8854f3b1ff7a4624cc8e652"
+        },
+        "status": "已登记：不是本候选引入的回归（对照变体同样失败）"
+      }
     ],
-    "schemaChanged": false,
-    "toolRegistryChanged": false,
-    "localDataScopeChanged": false,
-    "questionAssetsChanged": false,
-    "note": "课程树 app/src/main/assets/curriculum.json 的四个前置按真实依赖放宽（线代/概率→极限与连续，数据结构/操作系统不再被挡），题库资产本身未改。"
+    "triagedFailuresNote": "登记的失败套件**没有**被当成通过：它在清单里单列，失败用例与对照证据都写明；对照证据证明该失败与本候选包无关。",
+    "realAiDevice": 0,
+    "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
+    "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
+    "evidence": "dist/validation/2.0.18/"
   },
-  "provenance": {
-    "note": "本版构建输入全部是已提交状态：sourceCommit 指向包含本轮排程改造与版本号的那次提交，构建前后各核一次提交与文件摘要。",
-    "sourceDescriptionComplete": true,
-    "baseCommit": "6bbeecfec064c22c0b2e356c2d633ae9268356c0",
-    "baseCommitRole": "构建时的已提交产品源码状态：高强度双主线排程改造 + 版本号 2.0.17 / versionCode 60。",
-    "builtAt": "2026-10-21T16:30:18+08:00",
-    "uncommittedAtBuildTime": null,
-    "buildInputCheck": {
-      "buildRoot": "F:/yanxu-build/integrator",
-      "note": "构建输出在仓库外的 ASCII 路径（Windows 非 ASCII 路径会让 JDK 17 test-worker 加载不到类）；源码始终在 F:\\学习app，未复制项目。"
+  "lint": {
+    "lintDebug": "0 errors, 58 warnings"
+  },
+  "ai": {
+    "toolRegistry": 40,
+    "localDataTypes": 15,
+    "paidGenerationCalls": 0,
+    "realGenerationVerified": false,
+    "realGenerationScope": "本轮只改排程口径与 PDF 舒适阅读，未调用真实模型，没有生成请求。",
+    "model": null,
+    "realGenerationRequests": 0,
+    "realGenerationRequestBudget": 0,
+    "usage": {
+      "note": "本轮没有真实生成请求，账单未读取，实际费用未知，不写 0 元"
     },
-    "notClaimed": [
-      "不宣称与历史版本逐字节可复现",
-      "本轮没有设备（adb / 模拟器），设备端回归与覆盖升级未跑",
-      "tools/package_validation.py 的完整门禁本轮未跑"
-    ],
-    "supplementaryReport": "requirements/acceptance-intensive-english-math-408.md"
+    "realGenerationVerifiedAt": null,
+    "historyNote": "历史上 2.0.16 已在同一正式包上完成真实 DeepSeek 复验（requirements/acceptance-real-ai-recheck-2.0.16.md）；本轮未调用模型，不代表项目从未联网。",
+    "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
   },
+  "packageValidation": true,
+  "packageValidationNote": "本轮用改造后的 package_validation.py 门禁：包身份 + 装机核验凭据 + JVM 单测 + lint + 分套件设备证据 + 覆盖升级证据，全部齐备才更新 dist。",
+  "provenance": {
+    "buildTimeReleaseInputs": {
+      "files": 205,
+      "sha256": "9e81ce8bf985ae9a9947218d1e76bfcc6505de135610c79a263e6dbcc76cc900",
+      "note": "构建时（2026-10-21 22:40–22:50）工作区的产品输入指纹；构建前后两次 --compare 为 IDENTICAL，构建期间没有并行写入导致来源漂移。"
+    },
+    "productTreeCommit": "3faffbb",
+    "productTreeCheck": {
+      "checked": 205,
+      "mismatchCount": 1,
+      "mismatches": [
+        {
+          "path": "app/src/main/java/cn/yanxu/study/ui/PdfMaterialDialog.kt",
+          "reason": "PDF 线在候选包构建完成之后继续改了这个文件；候选包不含这处后续改动，其余 204 个产品输入与该提交逐字节一致（行尾归一化后比对）。"
+        }
+      ],
+      "how": "python tools/release_input_hash.py --verify-commit 3faffbb"
+    },
+    "includes": [
+      "R217 排程口径与修复：330de06 / a711db3 / c31ecc4 / 77f2d22",
+      "PDF 舒适阅读：8c395b1",
+      "本轮发行补充：0e7bc6f（设备用例）/ 4703faf（输入指纹与门禁）/ 3faffbb（lint 阻塞修复，随阶段一提交入库）"
+    ],
+    "notClaimed": [
+      "不宣称与历史版本逐字节可复现：同一份源码重新打包会得到不同 SHA-256（本轮实测 b42ba3cc… → 2e8baa47…，源指纹不变）",
+      "不宣称包含 PDF 线在构建之后继续改动的那一处文件",
+      "本地 dist 发行不等于 GitHub Release，也不等于对外分发"
+    ]
+  },
+  "installedBaseApkSha256Matches": true,
   "history": [
     {
       "version": "2.0.16",
@@ -104,56 +173,39 @@
         "keyAssertion": "b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen 的「恢复失败后预览暂存必须释放」在 2.0.14 上失败、在该包上通过"
       },
       "supplementaryReport": "requirements/release-provenance-2.0.15.md"
+    },
+    {
+      "version": "2.0.17",
+      "versionCode": 60,
+      "sha256": "edc710a1de5f17ff739e20eae2e8e8e6c9b2e7540979d19d2fc596f8a942f352",
+      "bytes": 19099776,
+      "builtAt": "2026-10-21T16:30:18+08:00",
+      "sourceCommit": "6bbeecfec064c22c0b2e356c2d633ae9268356c0",
+      "sourceCommitRole": "上一版的产物身份，保留历史语义。",
+      "notClaimed": [
+        "该历史条目不声称是本包的构建输入"
+      ]
+    },
+    {
+      "version": "2.0.18",
+      "versionCode": 61,
+      "sha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+      "bytes": 19116156,
+      "builtAt": "2026-10-22T07:21:57.509490+08:00",
+      "sourceCommit": "80e03061d3641953ea8f93ebebe808dba545aaa2",
+      "sourceCommitRole": "上一版的产物身份，保留历史语义。",
+      "notClaimed": [
+        "该历史条目不声称是本包的构建输入"
+      ]
     }
   ],
-  "tests": {
-    "unit": 600,
-    "unitFailed": 0,
-    "unitNote": "本轮 JVM 单元回归（app/src/test，--rerun-tasks）：82 个测试类 / 600 个用例 / 失败 0 / 错误 0。",
-    "device": 0,
-    "deviceFailed": 0,
-    "deviceSkipped": 0,
-    "deviceNote": "**未跑**：本机没有 adb 与模拟器（SDK 里没有 platform-tools / emulator），本轮无法执行 androidTest 设备用例。",
-    "deviceScope": "未跑，不虚构通过。",
-    "realAiDevice": 0,
-    "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
-    "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
-    "evidence": "requirements/evidence/intensive-20261021/",
-    "report": "requirements/acceptance-intensive-english-math-408.md"
-  },
-  "lint": {
-    "vital": "passed inside final assembleRelease",
-    "lintDebug": "not run"
-  },
-  "ai": {
-    "toolRegistry": 40,
-    "localDataTypes": 15,
-    "paidGenerationCalls": 0,
-    "realGenerationVerified": false,
-    "realGenerationScope": "本轮只改排程与界面说明，未调用真实模型。",
-    "realGenerationBlockedBy": "本轮不需要真实模型验证（没有改动 AI 行为）",
-    "model": null,
-    "realGenerationRequests": 0,
-    "realGenerationRequestBudget": 0,
-    "usage": {
-      "note": "本轮没有真实生成请求，账单未读取，实际费用未知，不写 0 元"
-    },
-    "realGenerationVerifiedAt": null,
-    "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
-  },
-  "packageValidation": false,
-  "packageValidationNote": "Legacy package_validation.py full-suite gates not rerun; aapt badging, apksigner 证书与 SHA-256 独立核验。",
-  "installedBaseApkSha256Matches": null,
   "questionAssetsChanged": false,
   "notRunThisVersion": [
-    "device (androidTest) regression — no adb / emulator on this host",
-    "overwrite upgrade continuity on a device",
-    "real DeepSeek generation",
-    "the other 38 tools and the remaining editable data types",
     "physical device",
     "TalkBack",
+    "Android 16 runtime",
+    "seven-day observation",
+    "real DeepSeek generation this version",
     "performance p50/p95"
-  ],
-  "report": "requirements/acceptance-intensive-english-math-408.md",
-  "installedBaseApkSha256Note": "未跑：本轮没有设备，无法核对设备上的 base.apk 身份。"
+  ]
 }

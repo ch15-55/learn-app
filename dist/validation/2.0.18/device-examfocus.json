@@ -1,0 +1,10 @@
+{
+  "suite": "cn.yanxu.study.ExamFocusDeviceTest",
+  "variant": "release",
+  "apkSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "installedBaseApkSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "device": "yanxu-live-reflow (emulator-5762, Android 13 API33)",
+  "runId": "adb -s emulator-5762 shell am instrument -w -e ownedAvd yanxu-live-reflow -e class cn.yanxu.study.ExamFocusDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-examfocus.txt",
+  "note": "第零节口径的设备侧补验 3 例：模式持久化（重开仍生效）、个人挡期两种模式都挡而学校课程按模式挡、重复实时顺延不抖动。"
+}

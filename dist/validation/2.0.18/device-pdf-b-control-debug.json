@@ -1,0 +1,12 @@
+{
+  "suite": "cn.yanxu.study.ParallelPdfReadingComfortTest",
+  "role": "variantControl",
+  "variant": "debug",
+  "part": "B (7 例)",
+  "apkSha256": "f201d4e007c9cb6bf5dfc1064f5c397b27447d2cf8854f3b1ff7a4624cc8e652",
+  "installedBaseApkSha256": "f201d4e007c9cb6bf5dfc1064f5c397b27447d2cf8854f3b1ff7a4624cc8e652",
+  "device": "yanxu-live-reflow (emulator-5762, Android 13 API33)",
+  "runId": "adb -s emulator-5762 shell am instrument -w -e ownedAvd yanxu-live-reflow -e class cn.yanxu.study.ParallelPdfReadingComfortTest#<B 批 7 例> cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-pdf-b-control-debug.txt",
+  "note": "对照运行：debug 变体上失败 3 条，覆盖 release 候选上的 2 条失败（多的一条是 p03_搜索命中页预览），说明这套夹具本身顺序相关、不稳定，而不是 release 候选带来的回归。"
+}

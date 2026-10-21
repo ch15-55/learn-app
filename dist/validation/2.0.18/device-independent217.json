@@ -1,0 +1,10 @@
+{
+  "suite": "cn.yanxu.study.Independent217ScheduleAuditTest",
+  "variant": "release",
+  "apkSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "installedBaseApkSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "device": "yanxu-live-reflow (emulator-5762, Android 13 API33)",
+  "runId": "adb -s emulator-5762 shell am instrument -w -e ownedAvd yanxu-live-reflow -e class cn.yanxu.study.Independent217ScheduleAuditTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-independent217.txt",
+  "note": "R217 历史审计 7 例，测试文件未改、未删、未跳过、未放宽断言；2.0.17 上同一份文件是 3 过 4 败。"
+}

@@ -1,0 +1,23 @@
+{
+  "suite": "cn.yanxu.study.ParallelPdfReadingComfortTest",
+  "variant": "release",
+  "part": "A (6 例)",
+  "apkSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "installedBaseApkSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "device": "yanxu-live-reflow (emulator-5762, Android 13 API33)",
+  "runId": "adb -s emulator-5762 shell am instrument -w -e ownedAvd yanxu-live-reflow -e class cn.yanxu.study.ParallelPdfReadingComfortTest#p01_真实双指缩放与单指拖动改变页面内容且适宽复位,... cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-pdf-a-release.txt",
+  "note": "PDF 套件用**已提交版本**（HEAD）的测试源码执行（工作区里 PDF 线那份未提交中间态新增了必 NPE 的 rule.activityRule.scenario.recreate()，本轮未改他们的文件）。产品源码未被排除或改动。",
+  "triage": {
+    "failingCases": [
+      "p02_关闭后重开同一资料恢复页码且旋转不回首页",
+      "p01_真实双指缩放与单指拖动改变页面内容且适宽复位"
+    ],
+    "rootCause": "失败点是夹具的 UI 定位/等待超时（scrollTo 找不到节点、阅读器没出现），随同批跑哪些用例而变（顺序相关）；同一批用例在 debug 对照上失败完全相同，说明不是 release 候选引入的回归。归属 PDF 线的已提交测试夹具。",
+    "variantControl": {
+      "variant": "debug",
+      "evidenceFile": "device-pdf-a-control-debug.txt",
+      "controlApkSha256": "f201d4e007c9cb6bf5dfc1064f5c397b27447d2cf8854f3b1ff7a4624cc8e652"
+    }
+  }
+}

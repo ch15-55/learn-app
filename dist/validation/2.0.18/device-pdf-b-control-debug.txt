@@ -1,0 +1,62 @@
+
+cn.yanxu.study.ParallelPdfReadingComfortTest:
+Error in p04_快速连续翻页与切换资料不会留下错页(cn.yanxu.study.ParallelPdfReadingComfortTest):
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:82)
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes$default(TestOwner.kt:74)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:249)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:245)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.scrollTo(ParallelPdfReadingComfortCommitted.kt:195)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.openImportedReader(ParallelPdfReadingComfortCommitted.kt:218)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p04_快速连续翻页与切换资料不会留下错页(ParallelPdfReadingComfortCommitted.kt:678)
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+...
+Error in p03_搜索命中页预览打开真实命中页并高亮已识别文字(cn.yanxu.study.ParallelPdfReadingComfortTest):
+java.lang.IllegalArgumentException: List has more than one element.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:618)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p03_搜索命中页预览打开真实命中页并高亮已识别文字(ParallelPdfReadingComfortCommitted.kt:609)
+.
+Error in p04_损坏文件给出可理解错误并能返回(cn.yanxu.study.ParallelPdfReadingComfortTest):
+java.lang.AssertionError: 点了「阅读 合成资料A-0」但阅读器没出现。阅读按钮 1 个；面板「打开本节原文」 1 个；错误文案 [(打不开, 1), (读不了, 1)]（诊断节点 1 个，内容：这份资料打不开（文件可能已损坏），可以返回讲解继续学习）；原PDF节点 0 个
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.openImportedReader(ParallelPdfReadingComfortCommitted.kt:239)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p04_损坏文件给出可理解错误并能返回(ParallelPdfReadingComfortCommitted.kt:646)
+	... 53 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.openImportedReader(ParallelPdfReadingComfortCommitted.kt:227)
+	... 55 more
+
+
+Time: 54.331
+There were 3 failures:
+1) p04_快速连续翻页与切换资料不会留下错页(cn.yanxu.study.ParallelPdfReadingComfortTest)
+java.lang.IllegalStateException: No compose hierarchies found in the app. Possible reasons include: (1) the Activity that calls setContent did not launch; (2) setContent was not called; (3) setContent was called before the ComposeTestRule ran. If setContent is called by the Activity, make sure the Activity is launched after the ComposeTestRule runs
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes(TestOwner.kt:82)
+	at androidx.compose.ui.test.TestOwnerKt.getAllSemanticsNodes$default(TestOwner.kt:74)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes(SemanticsNodeInteraction.kt:249)
+	at androidx.compose.ui.test.SemanticsNodeInteractionCollection.fetchSemanticsNodes$default(SemanticsNodeInteraction.kt:245)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.scrollTo(ParallelPdfReadingComfortCommitted.kt:195)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.openImportedReader(ParallelPdfReadingComfortCommitted.kt:218)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p04_快速连续翻页与切换资料不会留下错页(ParallelPdfReadingComfortCommitted.kt:678)
+2) p03_搜索命中页预览打开真实命中页并高亮已识别文字(cn.yanxu.study.ParallelPdfReadingComfortTest)
+java.lang.IllegalArgumentException: List has more than one element.
+	at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:618)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p03_搜索命中页预览打开真实命中页并高亮已识别文字(ParallelPdfReadingComfortCommitted.kt:609)
+3) p04_损坏文件给出可理解错误并能返回(cn.yanxu.study.ParallelPdfReadingComfortTest)
+java.lang.AssertionError: 点了「阅读 合成资料A-0」但阅读器没出现。阅读按钮 1 个；面板「打开本节原文」 1 个；错误文案 [(打不开, 1), (读不了, 1)]（诊断节点 1 个，内容：这份资料打不开（文件可能已损坏），可以返回讲解继续学习）；原PDF节点 0 个
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.openImportedReader(ParallelPdfReadingComfortCommitted.kt:239)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p04_损坏文件给出可理解错误并能返回(ParallelPdfReadingComfortCommitted.kt:646)
+	... 53 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.openImportedReader(ParallelPdfReadingComfortCommitted.kt:227)
+	... 55 more
+
+FAILURES!!!
+Tests run: 7,  Failures: 3
+
+

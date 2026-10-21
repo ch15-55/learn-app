@@ -1,0 +1,35 @@
+
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+cn.yanxu.study.ParallelPdfReadingComfortTest:.
+Error in p02_关闭后重开同一资料恢复页码且旋转不回首页(cn.yanxu.study.ParallelPdfReadingComfortTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p02_关闭后重开同一资料恢复页码且旋转不回首页(ParallelPdfReadingComfortCommitted.kt:526)
+
+Error in p01_真实双指缩放与单指拖动改变页面内容且适宽复位(cn.yanxu.study.ParallelPdfReadingComfortTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 8000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p01_真实双指缩放与单指拖动改变页面内容且适宽复位(ParallelPdfReadingComfortCommitted.kt:321)
+...
+
+Time: 60.838
+There were 2 failures:
+1) p02_关闭后重开同一资料恢复页码且旋转不回首页(cn.yanxu.study.ParallelPdfReadingComfortTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 20000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p02_关闭后重开同一资料恢复页码且旋转不回首页(ParallelPdfReadingComfortCommitted.kt:526)
+2) p01_真实双指缩放与单指拖动改变页面内容且适宽复位(cn.yanxu.study.ParallelPdfReadingComfortTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 8000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p01_真实双指缩放与单指拖动改变页面内容且适宽复位(ParallelPdfReadingComfortCommitted.kt:321)
+
+FAILURES!!!
+Tests run: 6,  Failures: 2
+
+

@@ -1,0 +1,23 @@
+{
+  "suite": "cn.yanxu.study.ParallelPdfReadingComfortTest",
+  "variant": "release",
+  "part": "B (7 例)",
+  "apkSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "installedBaseApkSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+  "device": "yanxu-live-reflow (emulator-5762, Android 13 API33)",
+  "runId": "adb -s emulator-5762 shell am instrument -w -e ownedAvd yanxu-live-reflow -e class cn.yanxu.study.ParallelPdfReadingComfortTest#p03_从任务打开PDF再返回仍在原任务且不改完成状态,... cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-pdf-b-release.txt",
+  "note": "同 A 批：PDF 套件用已提交版本执行，产品源码未被改动。",
+  "triage": {
+    "failingCases": [
+      "p04_快速连续翻页与切换资料不会留下错页",
+      "p04_损坏文件给出可理解错误并能返回"
+    ],
+    "rootCause": "p04_损坏文件 的失败信息显示**产品行为是对的**：错误文案在（打不开/读不了，内容为「这份资料打不开（文件可能已损坏），可以返回讲解继续学习」）、原PDF页面节点为 0；失败的是已提交测试里的助手 openImportedReader 硬性要求「渲染出 PDF 页面节点」，而损坏文件本来就不该有页面（PDF 线自己未提交的新版已把这条断言改成现行契约）。另一条是夹具定位超时。debug 对照上这两条同样失败（还多一条），说明不是 release 候选引入的回归。",
+    "variantControl": {
+      "variant": "debug",
+      "evidenceFile": "device-pdf-b-control-debug.txt",
+      "controlApkSha256": "f201d4e007c9cb6bf5dfc1064f5c397b27447d2cf8854f3b1ff7a4624cc8e652"
+    }
+  }
+}

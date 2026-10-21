@@ -1,0 +1,12 @@
+{
+  "suite": "cn.yanxu.study.ParallelPdfReadingComfortTest",
+  "role": "variantControl",
+  "variant": "debug",
+  "part": "A (6 例)",
+  "apkSha256": "f201d4e007c9cb6bf5dfc1064f5c397b27447d2cf8854f3b1ff7a4624cc8e652",
+  "installedBaseApkSha256": "f201d4e007c9cb6bf5dfc1064f5c397b27447d2cf8854f3b1ff7a4624cc8e652",
+  "device": "yanxu-live-reflow (emulator-5762, Android 13 API33)",
+  "runId": "adb -s emulator-5762 shell am instrument -w -e ownedAvd yanxu-live-reflow -e class cn.yanxu.study.ParallelPdfReadingComfortTest#<A 批 6 例> cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-pdf-a-control-debug.txt",
+  "note": "对照运行：同一份已提交测试源码，改在 **debug 变体**包上跑。失败用例与 release 候选上完全相同，用来证明这些失败不是 release 候选引入的。"
+}
