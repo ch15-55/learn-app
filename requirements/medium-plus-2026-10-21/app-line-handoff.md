@@ -148,8 +148,8 @@ python tools/diff_generated_assets.py       # 复验：两个资产都应报 cha
 
 | 项 | 位置 | 问题 | 验收标准 |
 |---|---|---|---|
-| H-4 | `app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt` 的 `vocabularyQuestions` / `shortVocabulary` | 5 题中最多 1 题（填空分支）达中等，其余属"背过词的成员判断" | 每题须能定位文本证据（用户真实原句）或可核实的搭配关系；"释义是哪个"式成员判断不得作为主检测 |
-| H-5 | `app/src/main/java/cn/yanxu/study/engine/ReadingQuiz.kt` 的 `word(1)` / `word(2)` | 纯词义识别题不达标 | 5 题中纯词义识别题不超过 1 题 |
+| H-4 | `app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt`（**行 16** `vocabularyQuestions` / **行 43** `shortVocabulary`） | 5 题中最多 1 题（填空分支）达中等，其余属"背过词的成员判断"。**`shortVocabulary`（词表不足 5 词时走的分支）5 题全部是成员判断**——slot 0/2 问「语境义是哪一项」、slot 3 问「哪一项是已记下的释义」、slot 1/4 反向问「这个释义对应哪个已记录词」，且该分支**完全不引用 `progress.passage`** | 每题须能定位文本证据（用户真实原句）或可核实的搭配关系；"释义是哪个"式成员判断不得作为主检测 |
+| H-5 | `app/src/main/java/cn/yanxu/study/engine/ReadingQuiz.kt` 的 `word(i)`（行 26 / 行 35 两处） | 纯词义识别题不达标 | 5 题中纯词义识别题不超过 1 题 |
 
 **为什么本轮没改**：两项都需要真实材料，或需要改动用户学习记录的读取路径
 （读用户真实原句），超出本轮授权。本轮不假装完成。
