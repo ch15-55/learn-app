@@ -2072,9 +2072,9 @@
      "id": "cs-118-c2",
      "action": "微修",
      "beforeHash": "787117d90cd0d91148608136a39ba6b255a2ecc6174f8ea1cb31e3944385eb39",
-     "afterHash": "7971d77361f2b1ead9dd666c79d1022859a1e1ed13518c94b9a36eba20a659c8",
-     "problemCategory": "错项数值与独立复算不精确：按 50 Mbps 计算应为约 1.68 s，原写 1.6 s／解析中「50 Mbps 为中间链路」的措辞不准确",
-     "changeSummary": "题干、答案 8.4 s 与考点未动；本轮做两处修正：一是最小改动的数值校正——错项「1.6 s」改为「1.7 s」（按 50 Mbps 精确算是 1.68 s），解析同步给出精确值；二是解析措辞修正——50 Mbps 处在第三段而不是中间一段。选项文本因此变化，optionTruthAfter 按新文本重写。",
+     "afterHash": "ad9967f67a2f8f482fc1555e6d909b518142bfc798fc354b7699eeacbc681a03",
+     "problemCategory": "错项数值与独立复算不精确：按 50 Mbps 计算应为约 1.68 s，原写 1.6 s／解析中「50 Mbps 为中间链路」的措辞不准确；另「84 s」错项原写的推导路径（10 MB 当成 10⁸ bit）实际只能得到 10 s，推不出该选项值",
+     "changeSummary": "题干、答案 8.4 s 与考点未动；本轮做三处修正：一是数值校正——错项「1.6 s」改为「1.7 s」（按 50 Mbps 精确算是 1.68 s），解析同步给出精确值；二是解析措辞修正——50 Mbps 处在第三段而不是中间一段；三是**错因路径修正**——「84 s」原写的推导（把 10 MB 当成 10⁸ bit）实际只能得到 10 s，推不出该选项值，改为「把文件大小多算一个数量级（当成 100 MB，即 1.048576×10⁸ B = 8.388608×10⁸ bit）再按 10 Mbps 算得 ≈83.9 s」，与选项值严格对应。选项文本因此变化，optionTruthAfter 按新文本重写。",
      "independentSolveAfter": "三段链路串联，端到端吞吐量由最慢的一段决定，即 10 Mbps；文件 10 MB（1 MB=2²⁰ B）= 10×1048576 B = 10485760 B = 83886080 bit；传输时间 = 83886080 ÷ 10×10⁶ ≈ 8.39 s，约 8.4 s。Python 3.14.4 复算：bit 数 = 10×2²⁰×8 = 83886080；÷10⁷ = 8.388608 s；÷10⁸ = 0.8388608 s；÷5×10⁷ = 1.6777216 s，三者分别对应 8.4 s、0.84 s、1.6 s 三个错项。",
      "optionTruthAfter": [
       {
@@ -2095,14 +2095,14 @@
       {
        "text": "84 s",
        "verdict": "false",
-       "why": "把 10 MB 当成 10⁸ bit 后又按 10 Mbps 计算，放大了 10 倍"
+       "why": "把文件大小多算一个数量级（当成 100 MB，即 1.048576×10⁸ B = 8.388608×10⁸ bit），再按 10 Mbps 算得 ≈83.9 s"
       }
      ],
      "answerCheck": "answers=[2] 指向「8.4 s」，与独立复算一致；四选项互异，单选恰一项。",
-     "difficultyRationale": "本题的推理是「先定位瓶颈、再统一单位」两段：必须认识到串联链路的端到端吞吐量取各段速率的最小值（其余段的富余带宽不能叠加），然后把 10 MB（2²⁰ 进制）换算成比特再除以瓶颈速率——这里同时有「1 MB=2²⁰ B」与「Mbps=10⁶ bit/s」两处单位约定，三个错项恰好对应忽略瓶颈（0.84 s）、取错段（1.6 s）与字节比特混淆（84 s）。最迷惑的错误路径是「84 s」——它用对了瓶颈却把 10 MB 当成 10⁸ bit，正好把两处约定各错一半。内容判断为较难。",
+     "difficultyRationale": "本题的推理是「先定位瓶颈、再统一单位」两段：必须认识到串联链路的端到端吞吐量取各段速率的最小值（其余段的富余带宽不能叠加），然后把 10 MB（2²⁰ 进制）换算成比特再除以瓶颈速率——这里同时有「1 MB=2²⁰ B」与「Mbps=10⁶ bit/s」两处单位约定，三个错项恰好对应忽略瓶颈（0.84 s）、取错段（1.7 s）与字节数量级算错（84 s）。最迷惑的错误路径是「84 s」——它用对了瓶颈却把文件大小多算了一个数量级，把 10 MB 当成 100 MB。内容判断为较难。",
      "currentKnowledgeUse": "objective「时延与带宽」在本题落地到瓶颈链路模型，curriculum nodes[cs-118] 的 exercises「计算传输传播时延」覆盖此型；使用真实。",
      "estimatedMinutes": 3.0,
-     "verification": "Python 3.14.4（fractions.Fraction）复算：文件 10×2²⁰×8=83886080 bit；按 10 Mbps 为 8.388608 s≈8.4 s（答案项），按 100 Mbps 为 0.8388608 s≈0.84 s，按 50 Mbps 为 1.6777216 s≈1.7 s；把 10 MB 当成 10⁸ bit 再按 10 Mbps 算得 10 s，再放大 10 倍即 84 s 量级；四选项长度 6/5/5/4，正确项与错项长度比 1.00 ≤ 1.6。",
+     "verification": "Python 3.14.4（fractions.Fraction）复算：文件 10×2²⁰×8=83886080 bit；按 10 Mbps 为 8.388608 s≈8.4 s（答案项），按 100 Mbps 为 0.8388608 s≈0.84 s，按 50 Mbps 为 1.6777216 s≈1.7 s；把文件大小当成 100 MB 得 838860800 bit，按 10 Mbps 为 83.88608 s≈84 s，与「84 s」选项严格对应；四选项长度 6/5/5/4，正确项与错项长度比 1.00 ≤ 1.6。",
      "status": "学术通过"
     },
     {
@@ -2353,7 +2353,7 @@
      "id": "h6-2027-02-08-english-reading-keep-w6-q1",
      "action": "重写",
      "beforeHash": "e827a68256fbeccc5412e20d0d192b559b897aee4d945f2848870003bf970062",
-     "afterHash": "2604a9c5df1875e900491650ff1f2fc45d103b42337ac8ee295208c5028c44eb",
+     "afterHash": "d9fd7b17c6a7b01b99f5eecfdae719a85310aab087df16eca5422e1bc185923f",
      "problemCategory": "跨卷换皮：与其它卷的介词短语内成分误判同构／浅层成分识别：答案＝主语中心词／干扰项质量／difficulty 标签为 1",
      "changeSummary": "原题问句子的主语是什么，答案就是主语中心词，属一步定位。改写为「改写后丢失了哪部分信息」：句3 \"The problems in Chapter 3 must be solved before Friday.\" 删去 in Chapter 3 后句子仍成立但所指范围被放宽，问丢失的是什么。答对必须同时看出 (a) in Chapter 3 是限定性介词短语、(b) 限定性成分删去后名词的所指会变、(c) 其余成分未被动过。",
      "independentSolveAfter": "句3 中 \"in Chapter 3\" 是介词短语作定语，修饰主语中心词 problems，把所谈问题限定在第 3 章的那一批；去掉后 \"The problems must be solved before Friday.\" 语法成立，但 problems 的所指由特指放宽为泛指，丢失的正是这层限定。被动语态 must be solved 与时间状语 before Friday 在改写前后未变。",
@@ -2390,7 +2390,7 @@
      "id": "h6-2027-02-08-english-reading-keep-w6-q2",
      "action": "重写",
      "beforeHash": "c654e62cf834669f0e139a439f6a47993d95896bc0af9292c567e58151a8de11",
-     "afterHash": "ae3c381f756644f40bad63664c105bd8f5b786fe808700fd13327e0f47ab6bc0",
+     "afterHash": "ab406e2454aaf383ae34cafe28bd3bf0c7337b3d8c09ba67970017990fc7e8f7",
      "problemCategory": "跨卷换皮：与其它卷的从句谓语顶替主句谓语同构／浅层成分识别：答案＝主句限定动词／干扰项质量／difficulty 标签为 1",
      "changeSummary": "原题问句子的谓语是什么，答案是主句限定动词，一步定位。改写为「删去限制性定语从句后，句子的含义发生了什么变化」：句1 \"The books that the librarian ordered last week have finally arrived.\" 要求答出所谈图书的范围由「图书管理员上周订购的那批」放宽为「那些书」。答对必须看出该从句无逗号因而有限定作用，且限定的是 the books 的所指范围。",
      "independentSolveAfter": "句1 的 that 从句无逗号，是限制性定语从句，限制 the books 指「图书管理员上周订购的那一批」；删去后主句 \"The books have finally arrived.\" 语法成立但所指由特指放宽为泛指。主句谓语 have finally arrived 在删去前后未变，主语始终是 the books。",
@@ -2427,7 +2427,7 @@
      "id": "h6-2027-02-08-english-reading-keep-w6-q3",
      "action": "重写",
      "beforeHash": "992dcd93fca76886d4d556b394c1b1b30a48472092b603ef73faae0ecdbec259",
-     "afterHash": "bcbbec76f90ec7c6d36f6d65119673ff1c291d9a938709011590fdcc086d7264",
+     "afterHash": "386eee8d6d87fe73089ad8f71fcedf8c649ab6406f397a7ea96ba95d9316b8a2",
      "problemCategory": "跨卷换皮（强）：与其它卷的 keep+宾语+形容词 题几乎逐字同构／浅层成分识别：答案＝宾补／difficulty 标签为 1",
      "changeSummary": "原题是「kept the room tidy」中 tidy 是不是宾补，与另一卷几乎同题。改用另一类结构：句4 \"The manager asked his team to finish the report by Friday.\"，问 \"to finish the report by Friday\" 的成分。答对必须用 ask sb to do 的句型条件判定不定式是宾语补足语，并把它与「第二个并列宾语」「修饰 his team 的定语」「时间状语」三种误判区分开，尤其要看出句末的 by Friday 修饰的是 finish 而不是整个不定式。",
      "independentSolveAfter": "ask sb to do sth 是固定句型：his team 作 ask 的宾语（不定式的逻辑主语），to finish the report 作宾语补足语，说明「被要求去做的事」；by Friday 是修饰 finish 的时间状语，不参与充当宾补。不定式是动词性结构，不能与 his team 并列构成双宾语；它跟在宾语之后说明动作内容，也不是修饰 his team 的定语。",
@@ -2464,7 +2464,7 @@
      "id": "h6-2027-02-08-english-reading-keep-w6-q4",
      "action": "重写",
      "beforeHash": "fcb06469ecd3e96fbfd0e68e1786e08cb4403635a671c5f991c6f1897d1133e5",
-     "afterHash": "25ed1c7e415b4b0add1d1f9fa26f83e0d0726a5d802c6fd632a50d38c2484c82",
+     "afterHash": "f1f1ca337d8d11ee42c8ab24baccf07bbddee47b9c0b29cf257c725ce25e38f3",
      "problemCategory": "跨卷换皮：与其它卷的 send+人+物 双宾语判定同构／浅层成分识别／difficulty 标签为 1",
      "changeSummary": "原题问「her 和 a birthday card 各是什么成分」，答案是双宾语的两个位置，一步定位。改写为句型对比题：句4 \"The manager asked his team to finish the report.\" 与句5 \"The manager gave his team a hard deadline.\" 中，\"his team\" 的功能分别是是什么。答对必须看出同一位置的宾语在两句中功能不同，因为动词搭配不同（ask sb to do 与 give sb sth）。",
      "independentSolveAfter": "句4 用 ask sb to do sth 句型，his team 是被要求去做事的人，作 ask 的宾语；句5 用 give sb sth 句型，his team 是动作接受者，作间接宾语，a hard deadline 才是直接宾语。两句中名词短语位置相同而成分不同，说明成分由动词搭配决定而非由位置决定；句4 的主语是 The manager，his team 不可能是主语；宾补是被说明的对象而非被说明者。",
@@ -2501,7 +2501,7 @@
      "id": "h6-2027-02-08-english-reading-keep-w6-q5",
      "action": "重写",
      "beforeHash": "72840bfc231a5f946f7cfaa1ede51c8a165746d409ab4f665a5bae7f0661ac0d",
-     "afterHash": "2aa5e2104abcf62c2fa77b67a75d9d2dc8adc63c9b0862ebb06a3eaf5e4d5eef",
+     "afterHash": "437624192f336b48efadbe33a0f7016cbb17a91cb41c1dd41c313bee59b10f21",
      "problemCategory": "同卷/跨卷模板重复：方法论多选与 english-130 节点其余卷的同类第 5 题同构／泛泛学习建议型／干扰项质量／difficulty 标签为 1",
      "changeSummary": "原题是「为避免找主干时的典型误判，下列做法正确的有」的方法论多选，其唯一错误项是已被本卷其它题证伪的明显错误，属 AUDIT_CRITERIA 明列的不达标类型。改写为逐句判断的多选（2 真 2 假）：四条分别对句1、句4/句5、句1、句2 作判断，覆盖介词短语作定语、限制性从句、双宾语与主句谓语识别三类误判，两个错项各自需要一条具体证据才能否掉。",
      "independentSolveAfter": "句3 中 in Chapter 3 是介词短语作定语，不能充当主语（主语中心词是 problems），第一条为真；句1 的 that 从句无逗号，是限制性定语从句而非非限制性，删去后含义也会变，第二条为假；句4 用 ask sb to do、句5 用 give sb sth，his team 在句4 中是宾语而非间接宾语，第三条为假；句2 用逗号隔开 who 从句，是非限制性定语从句，从句谓语 lives，主句谓语 is visiting，第四条为真。",
@@ -2579,7 +2579,7 @@
      "difficultyRationale": "关键推理是分清「代码是否合法」与「程序算出什么」两个阶段各自的职责，这与「背下错误分类表」不同；「编译阶段检查了循环次数」这一项专门针对把编译器想成过于能干的学生的误解。",
      "currentKnowledgeUse": "G1（辨析一个具体问题属于编译错误还是其他类别）在本题以「阶段职责」的形式落地，比单纯分类更进一步。",
      "estimatedMinutes": 2.5,
-     "verification": "本机实测：g++ -std=c++17 -Wall -Wextra 编译 build/p2r04_cpp/q1_sum.cpp 无警告，运行输出 10，退出码 0；四选项长度 37/32/30/39，长度比 0.91 ≤ 1.6。",
+     "verification": "本机实测：g++ -std=c++17 -Wall -Wextra 编译 临时工程（build/ 下，用后已清理）中的 q1_sum.cpp 无警告，运行输出 10，退出码 0；四选项长度 37/32/30/39，长度比 0.91 ≤ 1.6。",
      "status": "学术通过"
     },
     {
@@ -2653,7 +2653,7 @@
      "difficultyRationale": "关键推理是「连写两次 >> 会读两个数」这一具体规则加上箭头方向；「输出 34」与「输出 3」分别对应读数个数与求和项数两种不同的误读，而「方向相反」一项数值正确、方向错误，迫使学生必须同时把两件事说对。",
      "currentKnowledgeUse": "G3（>> 与 << 的方向与数据流向）在本题与具体数值绑定考查，答案唯一且可实测。",
      "estimatedMinutes": 2.0,
-     "verification": "本机实测：g++ -std=c++17 -Wall -Wextra 编译 build/p2r04_cpp/q3_sum2.cpp 无警告，以标准输入 \"3 4\" 运行（Start-Process -RedirectStandardInput）输出 7，退出码 0；四选项长度 30/30/30/28，长度比 1.02 ≤ 1.6。",
+     "verification": "本机实测：g++ -std=c++17 -Wall -Wextra 编译 临时工程（build/ 下，用后已清理）中的 q3_sum2.cpp 无警告，以标准输入 \"3 4\" 运行（Start-Process -RedirectStandardInput）输出 7，退出码 0；四选项长度 30/30/30/28，长度比 1.02 ≤ 1.6。",
      "status": "学术通过"
     },
     {
@@ -2690,7 +2690,7 @@
      "difficultyRationale": "关键推理是以「文件内容有没有被翻译成机器指令」为判据，而不是以扩展名为判据；「程序正常运行但没有输出」这一项专门针对把改名理解成某种编辑操作的误解。",
      "currentKnowledgeUse": "G4（识别「只改扩展名」与「真编译」的本质差别）在本题落到可观察的现象与原因上，答案由本机实测给出而非记忆。",
      "estimatedMinutes": 2.0,
-     "verification": "本机实测：把 build/p2r04_cpp/q1_sum.cpp 的内容原样写入 renamed_only.exe 后启动，系统报「由于以下错误，无法运行此命令: 该版本的 %1 与你运行的 Windows 版本不兼容」；对照真正编译出的 q1_sum.exe 可正常运行并输出 10；四选项长度 42/38/26/33，长度比 1.30 ≤ 1.6。",
+     "verification": "本机实测：把 临时工程（build/ 下，用后已清理）中的 q1_sum.cpp 的内容原样写入 renamed_only.exe 后启动，系统报「由于以下错误，无法运行此命令: 该版本的 %1 与你运行的 Windows 版本不兼容」；对照真正编译出的 q1_sum.exe 可正常运行并输出 10；四选项长度 42/38/26/33，长度比 1.30 ≤ 1.6。",
      "status": "学术通过"
     },
     {
@@ -2727,7 +2727,7 @@
      "difficultyRationale": "关键推理是分辨「编译期可判定的静态性质」与「只有运行才知道的动态事实」：第二条必须靠实测才敢否掉，第四条则要理解编译器的判断边界；2 真 2 假使随机选两项的命中概率降到约六分之一。",
      "currentKnowledgeUse": "G1（辨析编译错误与其他类别）在本题被扩展为「发现时机」的四条具体判断，比原来的清单分类更细。",
      "estimatedMinutes": 2.5,
-     "verification": "本机实测：g++ -std=c++17 -Wall -Wextra 编译 build/p2r04_cpp/q5_cin.cpp 无警告、退出码 0，以标准输入 \"abc\" 运行输出 x=0 fail=1；四选项长度 38/27/36/29，长度比 1.32 ≤ 1.6。",
+     "verification": "本机实测：g++ -std=c++17 -Wall -Wextra 编译 临时工程（build/ 下，用后已清理）中的 q5_cin.cpp 无警告、退出码 0，以标准输入 \"abc\" 运行输出 x=0 fail=1；四选项长度 38/27/36/29，长度比 1.32 ≤ 1.6。",
      "status": "学术通过"
     }
    ]
