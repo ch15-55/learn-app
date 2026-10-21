@@ -128,8 +128,17 @@
 | V-10 | 阶段二台账逐组质量 | `python tools/check_phase2_ledger.py phase2-rewrite-NN` | 50 组全部 exit 0（含 afterHash 与磁盘现文相符） |
 | V-11 | 打包资产与源稿一致 | `python tools/diff_generated_assets.py` | `horizon_task_quizzes.json` changed=0；`task_quizzes.json` changed=0 |
 | V-12 | 打包缺口 | 同 V-11 的 `only-in-regenerated` | 阶段二完成后重新生成，资产应为 **380 卷 / 1,900 题**，`only-in-regenerated=0` |
+| V-13 | 任务卷难度下限 | `python tools/check_h6_difficulty_floor.py` | 任务卷 `difficulty=1` 归零；无非法取值；manifest 元数据无漂移 |
 
-**V-1 到 V-12 任一项不达标，不得声称「全部题目达到中等以上」。**
+**V-1 到 V-13 任一项不达标，不得声称「全部题目达到中等以上」。**
+
+> **V-13 是本轮补上的缺口**：难度下限此前只在知识点稿侧（V-1，`check_quiz_rework.py`，150 节点）
+> 有机器闸门，**任务卷这一侧 405 份 / 2,025 题没有任何机器校验**。
+> 新增的 `tools/check_h6_difficulty_floor.py` 按 manifest 侧读难度
+> （h6 的 `questions.json` 不带 `difficulty`，难度写在 `manifest.questions[].difficulty`），
+> 拦截 `difficulty=1`、非法取值与 manifest/题目元数据漂移。
+> 改写前基线：**1,339 处违规**（1,078 道题 `difficulty=1` + 261 个 `scope.taskDifficulty=1` 的简单任务），
+> 这正是阶段二要消灭的主体。
 
 > **V-12 的执行顺序不能颠倒**：重新生成打包资产会把 241 份从未上线的卷一次性推给用户，
 > 而这批卷里已知有 17 处长度泄答、8 处 h6 卷的长度泄答与多处学术缺陷。
