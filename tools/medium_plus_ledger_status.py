@@ -20,6 +20,10 @@ for p in glob.glob(os.path.join(BATCH, f"{prefix}-*.json")):
 done = {}
 for p in sorted(glob.glob(os.path.join(LEDGER, f"{prefix}-*.json"))):
     name = os.path.basename(p)[:-5]
+    # 分片台账（<group>.part-K.json / <group>.gap-K.json）是中心合并前的中间态，
+    # 必须排除，否则同一个组会被重复计数（曾把 555 份算成 575 份）。
+    if ".part-" in name or ".gap-" in name:
+        continue
     try:
         d = json.load(io.open(p, encoding="utf-8"))
     except Exception as exc:

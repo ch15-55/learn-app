@@ -15,10 +15,8 @@
 ## 二、阶段一（通读）进度
 
 - 分母：555 份 / 3525 题
-- 已审：357 份 / 2265 题（64%）
-- 已落盘台账：16 / 25 组
-
-> 进行中（台账已部分落盘，**未计入下表与统计**）：phase1-read-17 17 份 / 110 题；phase1-read-18 15 份 / 95 题；phase1-read-19 11 份 / 70 题；phase1-read-20 11 份 / 70 题；phase1-read-21 8 份 / 50 题
+- 已审：555 份 / 3525 题（100%）
+- 已落盘台账：25 / 25 组
 
 | 组号 | 源稿 | 题目 | 学术通过 | 中等以上 | 范围待核实 | 待重写 | 接入阻塞 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -38,30 +36,39 @@
 | phase1-read-14 | 22 | 140 | 0 | 85 | 0 | 55 | 0 |
 | phase1-read-15 | 22 | 140 | 0 | 63 | 0 | 77 | 0 |
 | phase1-read-16 | 22 | 140 | 0 | 63 | 0 | 77 | 0 |
+| phase1-read-17 | 22 | 140 | 0 | 45 | 0 | 95 | 0 |
+| phase1-read-18 | 22 | 140 | 1 | 60 | 0 | 79 | 0 |
+| phase1-read-19 | 22 | 140 | 0 | 65 | 0 | 75 | 0 |
+| phase1-read-20 | 22 | 140 | 0 | 50 | 1 | 89 | 0 |
+| phase1-read-21 | 22 | 140 | 0 | 34 | 0 | 106 | 0 |
+| phase1-read-22 | 22 | 140 | 20 | 38 | 0 | 82 | 0 |
+| phase1-read-23 | 22 | 140 | 0 | 39 | 2 | 99 | 0 |
+| phase1-read-24 | 22 | 140 | 9 | 24 | 0 | 107 | 0 |
+| phase1-read-25 | 22 | 140 | 0 | 39 | 0 | 101 | 0 |
 
 ## 三、状态分布（分母 = 已审题数）
 
 | 状态 | 题数 | 占比 | 是否可接入 |
 |---|---:|---:|---|
-| 学术通过 | 121 | 5% | ✅ 是 |
-| 中等以上估计通过 | 1157 | 51% | ✅ 是 |
-| 范围待核实 | 0 | 0% | ❌ 否 |
-| 待重写 | 982 | 43% | ❌ 否 |
+| 学术通过 | 151 | 4% | ✅ 是 |
+| 中等以上估计通过 | 1551 | 44% | ✅ 是 |
+| 范围待核实 | 3 | 0% | ❌ 否 |
+| 待重写 | 1815 | 51% | ❌ 否 |
 | 接入阻塞 | 5 | 0% | ❌ 否 |
 
 ## 四、按知识点分布
 
 | 知识点 | 已审 | 学术通过 | 中等以上 | 范围待核实 | 待重写 | 接入阻塞 |
 |---|---:|---:|---:|---:|---:|---:|
-| cpp | 280 | 2 | 144 | 0 | 134 | 0 |
-| cs | 785 | 44 | 411 | 0 | 327 | 3 |
-| english | 300 | 18 | 124 | 0 | 158 | 0 |
-| math | 875 | 56 | 473 | 0 | 344 | 2 |
-| politics | 25 | 1 | 5 | 0 | 19 | 0 |
+| cpp | 400 | 2 | 172 | 1 | 225 | 0 |
+| cs | 1250 | 53 | 560 | 0 | 634 | 3 |
+| english | 535 | 22 | 201 | 0 | 312 | 0 |
+| math | 1235 | 73 | 585 | 2 | 573 | 2 |
+| politics | 105 | 1 | 33 | 0 | 71 | 0 |
 
 ## 五、待处理条目（不计可接入）
 
-共 **987** 道题在阶段一被判为「待重写 / 范围待核实 / 接入阻塞」，是阶段二必须处理或如实标注仍待处理的对象。
+共 **1823** 道题在阶段一被判为「待重写 / 范围待核实 / 接入阻塞」，是阶段二必须处理或如实标注仍待处理的对象。
 
 | 源稿 | 题号 | 状态 |
 |---|---|---|
@@ -1052,69 +1059,934 @@
 | drafts/quiz-rework/cpp/cpp-078.json | cpp-078-q1 | 待重写 |
 | drafts/quiz-rework/cpp/cpp-078.json | cpp-078-q2 | 待重写 |
 | drafts/quiz-rework/cpp/cpp-078.json | cpp-078-q3 | 待重写 |
+| r6-2026-10-20-math-008 | r6-2026-10-20-math-008-q1 | 待重写 |
+| r6-2026-10-20-math-008 | r6-2026-10-20-math-008-q2 | 待重写 |
+| r6-2026-10-20-math-008 | r6-2026-10-20-math-008-q4 | 待重写 |
+| r6-2026-10-20-math-008 | r6-2026-10-20-math-008-q5 | 待重写 |
+| drafts/quiz-rework/math/math-017.json | math-017-q1 | 待重写 |
+| drafts/quiz-rework/math/math-017.json | math-017-q2 | 待重写 |
+| drafts/quiz-rework/math/math-017.json | math-017-a1 | 待重写 |
+| drafts/quiz-rework/math/math-017.json | math-017-a3 | 待重写 |
+| drafts/quiz-rework/math/math-017.json | math-017-c1 | 待重写 |
+| h6-2026-11-28-math-022-s0 | h6-2026-11-28-math-022-s0-q1 | 待重写 |
+| h6-2026-11-28-math-022-s0 | h6-2026-11-28-math-022-s0-q2 | 待重写 |
+| h6-2026-11-28-math-022-s0 | h6-2026-11-28-math-022-s0-q3 | 待重写 |
+| h6-2026-11-28-math-022-s0 | h6-2026-11-28-math-022-s0-q5 | 待重写 |
+| drafts/quiz-rework/math/math-042.json | math-042-q1 | 待重写 |
+| drafts/quiz-rework/math/math-042.json | math-042-q2 | 待重写 |
+| drafts/quiz-rework/math/math-042.json | math-042-a2 | 待重写 |
+| drafts/quiz-rework/math/math-042.json | math-042-a3 | 待重写 |
+| drafts/quiz-rework/math/math-042.json | math-042-c1 | 待重写 |
+| drafts/quiz-rework/math/math-042.json | math-042-c3 | 待重写 |
+| h6-2026-12-25-math-047-s0 | h6-2026-12-25-math-047-s0-q1 | 待重写 |
+| h6-2026-12-25-math-047-s0 | h6-2026-12-25-math-047-s0-q2 | 待重写 |
+| h6-2026-12-25-math-047-s0 | h6-2026-12-25-math-047-s0-q4 | 待重写 |
+| h6-2026-12-25-math-047-s0 | h6-2026-12-25-math-047-s0-q5 | 待重写 |
+| h6-2027-05-18-probability-keep-w20 | h6-2027-05-18-probability-keep-w20-q1 | 待重写 |
+| h6-2027-05-18-probability-keep-w20 | h6-2027-05-18-probability-keep-w20-q2 | 待重写 |
+| h6-2027-05-18-probability-keep-w20 | h6-2027-05-18-probability-keep-w20-q3 | 待重写 |
+| h6-2027-05-18-probability-keep-w20 | h6-2027-05-18-probability-keep-w20-q4 | 待重写 |
+| drafts/quiz-rework/cs/cs-081.json | cs-081-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-081.json | cs-081-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-081.json | cs-081-a3 | 待重写 |
+| drafts/quiz-rework/cs/cs-081.json | cs-081-c3 | 待重写 |
+| h6-2027-02-14-cs-081-r2 | h6-2027-02-14-cs-081-r2-q1 | 待重写 |
+| h6-2027-02-14-cs-081-r2 | h6-2027-02-14-cs-081-r2-q4 | 待重写 |
+| h6-2027-02-14-cs-081-r2 | h6-2027-02-14-cs-081-r2-q5 | 待重写 |
+| h6-2027-04-25-cs-092-r2 | h6-2027-04-25-cs-092-r2-q5 | 待重写 |
+| r6-2026-10-24-cs-097 | r6-2026-10-24-cs-097-q1 | 待重写 |
+| r6-2026-10-24-cs-097 | r6-2026-10-24-cs-097-q2 | 待重写 |
+| r6-2026-10-24-cs-097 | r6-2026-10-24-cs-097-q3 | 待重写 |
+| r6-2026-10-24-cs-097 | r6-2026-10-24-cs-097-q4 | 待重写 |
+| r6-2026-10-24-cs-097 | r6-2026-10-24-cs-097-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-106.json | cs-106-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-106.json | cs-106-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-106.json | cs-106-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-106.json | cs-106-a3 | 待重写 |
+| drafts/quiz-rework/cs/cs-106.json | cs-106-a4 | 待重写 |
+| drafts/quiz-rework/cs/cs-106.json | cs-106-c3 | 待重写 |
+| h6-2027-03-10-cs-106-r2 | h6-2027-03-10-cs-106-r2-q3 | 待重写 |
+| h6-2027-03-10-cs-106-r2 | h6-2027-03-10-cs-106-r2-q5 | 待重写 |
+| h6-2027-04-09-cs-114-r2 | h6-2027-04-09-cs-114-r2-q1 | 待重写 |
+| h6-2027-04-09-cs-114-r2 | h6-2027-04-09-cs-114-r2-q2 | 待重写 |
+| h6-2027-04-09-cs-114-r2 | h6-2027-04-09-cs-114-r2-q3 | 待重写 |
+| h6-2027-04-09-cs-114-r2 | h6-2027-04-09-cs-114-r2-q4 | 待重写 |
+| h6-2027-04-09-cs-114-r2 | h6-2027-04-09-cs-114-r2-q5 | 待重写 |
+| h6-2026-11-25-cs-120-s0 | h6-2026-11-25-cs-120-s0-q1 | 待重写 |
+| h6-2026-11-25-cs-120-s0 | h6-2026-11-25-cs-120-s0-q3 | 待重写 |
+| h6-2026-11-25-cs-120-s0 | h6-2026-11-25-cs-120-s0-q4 | 待重写 |
+| h6-2026-11-25-cs-120-s0 | h6-2026-11-25-cs-120-s0-q5 | 待重写 |
+| h6-2027-03-01-cs-127-r2 | h6-2027-03-01-cs-127-r2-q1 | 待重写 |
+| h6-2027-03-01-cs-127-r2 | h6-2027-03-01-cs-127-r2-q2 | 待重写 |
+| h6-2027-03-01-cs-127-r2 | h6-2027-03-01-cs-127-r2-q3 | 待重写 |
+| h6-2027-03-01-cs-127-r2 | h6-2027-03-01-cs-127-r2-q4 | 待重写 |
+| h6-2027-03-01-cs-127-r2 | h6-2027-03-01-cs-127-r2-q5 | 待重写 |
+| h6-2027-04-06-english-vocab-keep-w14 | h6-2027-04-06-english-vocab-keep-w14-q1 | 待重写 |
+| h6-2027-04-06-english-vocab-keep-w14 | h6-2027-04-06-english-vocab-keep-w14-q2 | 待重写 |
+| h6-2027-04-06-english-vocab-keep-w14 | h6-2027-04-06-english-vocab-keep-w14-q3 | 待重写 |
+| h6-2027-04-06-english-vocab-keep-w14 | h6-2027-04-06-english-vocab-keep-w14-q4 | 待重写 |
+| h6-2027-04-06-english-vocab-keep-w14 | h6-2027-04-06-english-vocab-keep-w14-q5 | 待重写 |
+| drafts/quiz-rework/english/english-131.json | english-131-q1 | 待重写 |
+| drafts/quiz-rework/english/english-131.json | english-131-q3 | 待重写 |
+| drafts/quiz-rework/english/english-131.json | english-131-a1 | 待重写 |
+| drafts/quiz-rework/english/english-131.json | english-131-a4 | 待重写 |
+| h6-2026-12-26-english-131-r2 | h6-2026-12-26-english-131-r2-q1 | 待重写 |
+| h6-2026-12-26-english-131-r2 | h6-2026-12-26-english-131-r2-q2 | 待重写 |
+| h6-2026-12-26-english-131-r2 | h6-2026-12-26-english-131-r2-q3 | 待重写 |
+| h6-2026-12-26-english-131-r2 | h6-2026-12-26-english-131-r2-q4 | 待重写 |
+| h6-2026-12-26-english-131-r2 | h6-2026-12-26-english-131-r2-q5 | 待重写 |
+| h6-2027-02-05-english-141-r2 | h6-2027-02-05-english-141-r2-q1 | 待重写 |
+| h6-2027-02-05-english-141-r2 | h6-2027-02-05-english-141-r2-q2 | 待重写 |
+| h6-2027-02-05-english-141-r2 | h6-2027-02-05-english-141-r2-q3 | 待重写 |
+| h6-2027-02-05-english-141-r2 | h6-2027-02-05-english-141-r2-q4 | 待重写 |
+| h6-2027-02-05-english-141-r2 | h6-2027-02-05-english-141-r2-q5 | 待重写 |
+| h6-2027-06-04-cpp-keep-w22 | h6-2027-06-04-cpp-keep-w22-q1 | 待重写 |
+| h6-2027-06-04-cpp-keep-w22 | h6-2027-06-04-cpp-keep-w22-q2 | 待重写 |
+| h6-2027-06-04-cpp-keep-w22 | h6-2027-06-04-cpp-keep-w22-q3 | 待重写 |
+| h6-2027-06-04-cpp-keep-w22 | h6-2027-06-04-cpp-keep-w22-q4 | 待重写 |
+| h6-2027-06-04-cpp-keep-w22 | h6-2027-06-04-cpp-keep-w22-q5 | 待重写 |
+| h6-2026-12-23-cpp-077-r2 | h6-2026-12-23-cpp-077-r2-q3 | 待重写 |
+| h6-2026-12-23-cpp-077-r2 | h6-2026-12-23-cpp-077-r2-q4 | 待重写 |
+| h6-2026-12-23-cpp-077-r2 | h6-2026-12-23-cpp-077-r2-q5 | 待重写 |
+| drafts/quiz-rework/cpp/cpp-079.json | cpp-079-q1 | 待重写 |
+| drafts/quiz-rework/cpp/cpp-079.json | cpp-079-q3 | 待重写 |
+| drafts/quiz-rework/cpp/cpp-079.json | cpp-079-a3 | 待重写 |
+| drafts/quiz-rework/cpp/cpp-079.json | cpp-079-a4 | 待重写 |
+| drafts/quiz-rework/cpp/cpp-079.json | cpp-079-c1 | 待重写 |
+| drafts/quiz-rework/cpp/cpp-079.json | cpp-079-c3 | 待重写 |
+| r6-2026-10-21-math-008 | r6-2026-10-21-math-008-q1 | 待重写 |
+| r6-2026-10-21-math-008 | r6-2026-10-21-math-008-q2 | 待重写 |
+| r6-2026-10-21-math-008 | r6-2026-10-21-math-008-q4 | 待重写 |
+| r6-2026-10-21-math-008 | r6-2026-10-21-math-008-q5 | 待重写 |
+| drafts/quiz-rework/math/math-018.json | math-018-q1 | 待重写 |
+| drafts/quiz-rework/math/math-018.json | math-018-q2 | 待重写 |
+| drafts/quiz-rework/math/math-018.json | math-018-a3 | 待重写 |
+| drafts/quiz-rework/math/math-018.json | math-018-a4 | 待重写 |
+| h6-2026-11-29-math-023-s0 | h6-2026-11-29-math-023-s0-q1 | 待重写 |
+| h6-2026-11-29-math-023-s0 | h6-2026-11-29-math-023-s0-q3 | 待重写 |
+| h6-2026-11-29-math-023-s0 | h6-2026-11-29-math-023-s0-q4 | 待重写 |
+| h6-2026-11-29-math-023-s0 | h6-2026-11-29-math-023-s0-q5 | 待重写 |
+| drafts/quiz-rework/math/math-043.json | math-043-q1 | 待重写 |
+| drafts/quiz-rework/math/math-043.json | math-043-q2 | 待重写 |
+| drafts/quiz-rework/math/math-043.json | math-043-q3 | 待重写 |
+| drafts/quiz-rework/math/math-043.json | math-043-a1 | 待重写 |
+| drafts/quiz-rework/math/math-043.json | math-043-a3 | 待重写 |
+| drafts/quiz-rework/math/math-043.json | math-043-a4 | 待重写 |
+| h6-2026-12-26-math-048-s0 | h6-2026-12-26-math-048-s0-q1 | 待重写 |
+| h6-2026-12-26-math-048-s0 | h6-2026-12-26-math-048-s0-q2 | 待重写 |
+| h6-2026-12-26-math-048-s0 | h6-2026-12-26-math-048-s0-q4 | 待重写 |
+| h6-2026-12-26-math-048-s0 | h6-2026-12-26-math-048-s0-q5 | 待重写 |
+| h6-2027-06-02-probability-keep-w22 | h6-2027-06-02-probability-keep-w22-q1 | 待重写 |
+| h6-2027-06-02-probability-keep-w22 | h6-2027-06-02-probability-keep-w22-q3 | 待重写 |
+| h6-2027-06-02-probability-keep-w22 | h6-2027-06-02-probability-keep-w22-q4 | 待重写 |
+| h6-2027-06-02-probability-keep-w22 | h6-2027-06-02-probability-keep-w22-q5 | 待重写 |
+| h6-2027-06-12-ds-keep-w23 | h6-2027-06-12-ds-keep-w23-q1 | 待重写 |
+| h6-2027-06-12-ds-keep-w23 | h6-2027-06-12-ds-keep-w23-q2 | 待重写 |
+| h6-2027-06-12-ds-keep-w23 | h6-2027-06-12-ds-keep-w23-q3 | 待重写 |
+| h6-2027-06-12-ds-keep-w23 | h6-2027-06-12-ds-keep-w23-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-082.json | cs-082-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-082.json | cs-082-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-082.json | cs-082-a1 | 待重写 |
+| drafts/quiz-rework/cs/cs-082.json | cs-082-a2 | 待重写 |
+| drafts/quiz-rework/cs/cs-082.json | cs-082-a3 | 待重写 |
+| h6-2027-02-08-cs-093-s0 | h6-2027-02-08-cs-093-s0-q1 | 待重写 |
+| h6-2027-02-08-cs-093-s0 | h6-2027-02-08-cs-093-s0-q3 | 待重写 |
+| h6-2027-02-08-cs-093-s0 | h6-2027-02-08-cs-093-s0-q5 | 待重写 |
+| h6-2026-11-02-cs-098-s0 | h6-2026-11-02-cs-098-s0-q1 | 待重写 |
+| h6-2026-11-02-cs-098-s0 | h6-2026-11-02-cs-098-s0-q2 | 待重写 |
+| h6-2026-11-02-cs-098-s0 | h6-2026-11-02-cs-098-s0-q3 | 待重写 |
+| h6-2026-11-02-cs-098-s0 | h6-2026-11-02-cs-098-s0-q4 | 待重写 |
+| h6-2026-11-02-cs-098-s0 | h6-2026-11-02-cs-098-s0-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-107.json | cs-107-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-107.json | cs-107-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-107.json | cs-107-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-107.json | cs-107-a2 | 待重写 |
+| drafts/quiz-rework/cs/cs-107.json | cs-107-a4 | 待重写 |
+| drafts/quiz-rework/cs/cs-107.json | cs-107-c3 | 待重写 |
+| h6-2026-12-20-cs-107-s0 | h6-2026-12-20-cs-107-s0-q1 | 待重写 |
+| h6-2026-12-20-cs-107-s0 | h6-2026-12-20-cs-107-s0-q3 | 待重写 |
+| h6-2026-12-20-cs-107-s0 | h6-2026-12-20-cs-107-s0-q5 | 待重写 |
+| h6-2027-02-16-cs-115-s0 | h6-2027-02-16-cs-115-s0-q1 | 待重写 |
+| h6-2027-02-16-cs-115-s0 | h6-2027-02-16-cs-115-s0-q5 | 待重写 |
+| h6-2026-12-01-cs-120-s1 | h6-2026-12-01-cs-120-s1-q2 | 待重写 |
+| h6-2027-01-01-cs-128-s0 | h6-2027-01-01-cs-128-s0-q5 | 待重写 |
+| h6-2027-04-14-english-vocab-keep-w15 | h6-2027-04-14-english-vocab-keep-w15-q1 | 待重写 |
+| h6-2027-04-14-english-vocab-keep-w15 | h6-2027-04-14-english-vocab-keep-w15-q2 | 待重写 |
+| h6-2027-04-14-english-vocab-keep-w15 | h6-2027-04-14-english-vocab-keep-w15-q3 | 待重写 |
+| h6-2027-04-14-english-vocab-keep-w15 | h6-2027-04-14-english-vocab-keep-w15-q4 | 待重写 |
+| h6-2027-04-14-english-vocab-keep-w15 | h6-2027-04-14-english-vocab-keep-w15-q5 | 待重写 |
+| drafts/quiz-rework/english/english-132.json | english-132-q1 | 待重写 |
+| h6-2026-11-12-english-132-s0 | h6-2026-11-12-english-132-s0-q1 | 待重写 |
+| h6-2026-11-12-english-132-s0 | h6-2026-11-12-english-132-s0-q2 | 待重写 |
+| h6-2026-11-12-english-132-s0 | h6-2026-11-12-english-132-s0-q3 | 待重写 |
+| h6-2026-11-12-english-132-s0 | h6-2026-11-12-english-132-s0-q4 | 待重写 |
+| h6-2026-11-12-english-132-s0 | h6-2026-11-12-english-132-s0-q5 | 待重写 |
+| h6-2026-12-17-english-142-s0 | h6-2026-12-17-english-142-s0-q1 | 待重写 |
+| h6-2026-12-17-english-142-s0 | h6-2026-12-17-english-142-s0-q2 | 待重写 |
+| h6-2026-12-17-english-142-s0 | h6-2026-12-17-english-142-s0-q3 | 待重写 |
+| h6-2026-12-17-english-142-s0 | h6-2026-12-17-english-142-s0-q4 | 待重写 |
+| h6-2026-12-17-english-142-s0 | h6-2026-12-17-english-142-s0-q5 | 待重写 |
+| h6-2027-06-13-cpp-keep-w23 | h6-2027-06-13-cpp-keep-w23-q1 | 待重写 |
+| h6-2027-06-13-cpp-keep-w23 | h6-2027-06-13-cpp-keep-w23-q2 | 待重写 |
+| h6-2026-12-03-cpp-078-s0 | h6-2026-12-03-cpp-078-s0-q3 | 待重写 |
+| h6-2026-12-03-cpp-078-s0 | h6-2026-12-03-cpp-078-s0-q5 | 待重写 |
+| drafts/quiz-rework/cpp/cpp-080.json | cpp-080-q1 | 待重写 |
+| drafts/quiz-rework/cpp/cpp-080.json | cpp-080-q2 | 待重写 |
+| drafts/quiz-rework/cpp/cpp-080.json | cpp-080-q3 | 待重写 |
+| r6-2026-10-22-math-008 | r6-2026-10-22-math-008-q1 | 待重写 |
+| r6-2026-10-22-math-008 | r6-2026-10-22-math-008-q2 | 待重写 |
+| r6-2026-10-22-math-008 | r6-2026-10-22-math-008-q3 | 待重写 |
+| r6-2026-10-22-math-008 | r6-2026-10-22-math-008-q4 | 待重写 |
+| r6-2026-10-22-math-008 | r6-2026-10-22-math-008-q5 | 待重写 |
+| drafts/quiz-rework/math/math-019.json | math-019-q1 | 待重写 |
+| drafts/quiz-rework/math/math-019.json | math-019-q2 | 待重写 |
+| drafts/quiz-rework/math/math-019.json | math-019-a1 | 待重写 |
+| drafts/quiz-rework/math/math-019.json | math-019-a3 | 待重写 |
+| h6-2026-11-30-math-024-s0 | h6-2026-11-30-math-024-s0-q1 | 待重写 |
+| h6-2026-11-30-math-024-s0 | h6-2026-11-30-math-024-s0-q2 | 待重写 |
+| h6-2026-11-30-math-024-s0 | h6-2026-11-30-math-024-s0-q3 | 待重写 |
+| h6-2026-11-30-math-024-s0 | h6-2026-11-30-math-024-s0-q4 | 待重写 |
+| h6-2026-11-30-math-024-s0 | h6-2026-11-30-math-024-s0-q5 | 待重写 |
+| drafts/quiz-rework/math/math-044.json | math-044-q1 | 待重写 |
+| drafts/quiz-rework/math/math-044.json | math-044-q2 | 待重写 |
+| drafts/quiz-rework/math/math-044.json | math-044-a2 | 待重写 |
+| drafts/quiz-rework/math/math-044.json | math-044-a3 | 待重写 |
+| drafts/quiz-rework/math/math-044.json | math-044-c2 | 待重写 |
+| h6-2027-01-25-math-049-s0 | h6-2027-01-25-math-049-s0-q1 | 待重写 |
+| h6-2027-01-25-math-049-s0 | h6-2027-01-25-math-049-s0-q3 | 待重写 |
+| h6-2027-01-25-math-049-s0 | h6-2027-01-25-math-049-s0-q5 | 待重写 |
+| h6-2027-06-07-probability-keep-w23 | h6-2027-06-07-probability-keep-w23-q1 | 待重写 |
+| h6-2027-06-07-probability-keep-w23 | h6-2027-06-07-probability-keep-w23-q3 | 待重写 |
+| h6-2027-06-17-ds-keep-w24 | h6-2027-06-17-ds-keep-w24-q2 | 待重写 |
+| h6-2027-06-17-ds-keep-w24 | h6-2027-06-17-ds-keep-w24-q4 | 待重写 |
+| h6-2027-06-17-ds-keep-w24 | h6-2027-06-17-ds-keep-w24-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-083.json | cs-083-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-083.json | cs-083-q3 | 待重写 |
+| h6-2027-05-13-cs-093-r2 | h6-2027-05-13-cs-093-r2-q1 | 待重写 |
+| h6-2027-05-13-cs-093-r2 | h6-2027-05-13-cs-093-r2-q2 | 待重写 |
+| h6-2027-05-13-cs-093-r2 | h6-2027-05-13-cs-093-r2-q3 | 待重写 |
+| h6-2027-05-13-cs-093-r2 | h6-2027-05-13-cs-093-r2-q5 | 待重写 |
+| h6-2026-11-09-cs-098-s1 | h6-2026-11-09-cs-098-s1-q1 | 待重写 |
+| h6-2026-11-09-cs-098-s1 | h6-2026-11-09-cs-098-s1-q2 | 待重写 |
+| h6-2026-11-09-cs-098-s1 | h6-2026-11-09-cs-098-s1-q4 | 待重写 |
+| h6-2026-11-09-cs-098-s1 | h6-2026-11-09-cs-098-s1-q5 | 待重写 |
+| h6-2027-03-14-cs-107-r2 | h6-2027-03-14-cs-107-r2-q1 | 待重写 |
+| h6-2027-03-14-cs-107-r2 | h6-2027-03-14-cs-107-r2-q2 | 待重写 |
+| h6-2027-03-14-cs-107-r2 | h6-2027-03-14-cs-107-r2-q3 | 待重写 |
+| h6-2027-03-14-cs-107-r2 | h6-2027-03-14-cs-107-r2-q4 | 待重写 |
+| h6-2027-03-14-cs-107-r2 | h6-2027-03-14-cs-107-r2-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-108.json | cs-108-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-108.json | cs-108-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-108.json | cs-108-a1 | 待重写 |
+| drafts/quiz-rework/cs/cs-108.json | cs-108-a2 | 待重写 |
+| h6-2027-04-12-cs-115-r2 | h6-2027-04-12-cs-115-r2-q5 | 待重写 |
+| h6-2027-01-12-cs-120-r2 | h6-2027-01-12-cs-120-r2-q3 | 待重写 |
+| h6-2027-03-06-cs-128-r2 | h6-2027-03-06-cs-128-r2-q3 | 待重写 |
+| h6-2027-03-06-cs-128-r2 | h6-2027-03-06-cs-128-r2-q5 | 待重写 |
+| h6-2027-05-11-english-vocab-keep-w19 | h6-2027-05-11-english-vocab-keep-w19-q1 | 待重写 |
+| h6-2027-05-11-english-vocab-keep-w19 | h6-2027-05-11-english-vocab-keep-w19-q2 | 待重写 |
+| h6-2027-05-11-english-vocab-keep-w19 | h6-2027-05-11-english-vocab-keep-w19-q3 | 待重写 |
+| h6-2027-05-11-english-vocab-keep-w19 | h6-2027-05-11-english-vocab-keep-w19-q4 | 待重写 |
+| h6-2027-05-11-english-vocab-keep-w19 | h6-2027-05-11-english-vocab-keep-w19-q5 | 待重写 |
+| h6-2027-01-17-english-132-r2 | h6-2027-01-17-english-132-r2-q1 | 待重写 |
+| h6-2027-01-17-english-132-r2 | h6-2027-01-17-english-132-r2-q2 | 待重写 |
+| h6-2027-01-17-english-132-r2 | h6-2027-01-17-english-132-r2-q3 | 待重写 |
+| h6-2027-01-17-english-132-r2 | h6-2027-01-17-english-132-r2-q5 | 待重写 |
+| drafts/quiz-rework/english/english-133.json | english-133-q1 | 待重写 |
+| drafts/quiz-rework/english/english-133.json | english-133-q2 | 待重写 |
+| h6-2027-02-06-english-142-r2 | h6-2027-02-06-english-142-r2-q1 | 待重写 |
+| h6-2027-02-06-english-142-r2 | h6-2027-02-06-english-142-r2-q2 | 待重写 |
+| h6-2027-02-06-english-142-r2 | h6-2027-02-06-english-142-r2-q3 | 待重写 |
+| h6-2027-02-06-english-142-r2 | h6-2027-02-06-english-142-r2-q5 | 待重写 |
+| h6-2027-07-04-cpp-keep-w26 | h6-2027-07-04-cpp-keep-w26-q1 | 待重写 |
+| h6-2027-07-04-cpp-keep-w26 | h6-2027-07-04-cpp-keep-w26-q2 | 待重写 |
+| h6-2027-07-04-cpp-keep-w26 | h6-2027-07-04-cpp-keep-w26-q3 | 待重写 |
+| h6-2027-07-04-cpp-keep-w26 | h6-2027-07-04-cpp-keep-w26-q4 | 待重写 |
+| h6-2027-07-04-cpp-keep-w26 | h6-2027-07-04-cpp-keep-w26-q5 | 待重写 |
+| h6-2026-12-25-cpp-078-r2 | h6-2026-12-25-cpp-078-r2-q3 | 待重写 |
+| h6-2026-12-25-cpp-078-r2 | h6-2026-12-25-cpp-078-r2-q4 | 待重写 |
+| h6-2026-12-25-cpp-078-r2 | h6-2026-12-25-cpp-078-r2-q5 | 待重写 |
+| drafts/quiz-rework/politics/politics-144.json | politics-144-q1 | 待重写 |
+| drafts/quiz-rework/politics/politics-144.json | politics-144-q2 | 待重写 |
+| r6-2026-10-23-math-008 | r6-2026-10-23-math-008-q1 | 待重写 |
+| r6-2026-10-23-math-008 | r6-2026-10-23-math-008-q2 | 待重写 |
+| r6-2026-10-23-math-008 | r6-2026-10-23-math-008-q3 | 待重写 |
+| r6-2026-10-23-math-008 | r6-2026-10-23-math-008-q5 | 待重写 |
+| drafts/quiz-rework/math/math-020.json | math-020-q1 | 待重写 |
+| drafts/quiz-rework/math/math-020.json | math-020-q2 | 待重写 |
+| drafts/quiz-rework/math/math-020.json | math-020-a2 | 待重写 |
+| drafts/quiz-rework/math/math-020.json | math-020-a3 | 待重写 |
+| drafts/quiz-rework/math/math-020.json | math-020-a4 | 待重写 |
+| drafts/quiz-rework/math/math-020.json | math-020-c2 | 待重写 |
+| h6-2026-12-01-math-025-s0 | h6-2026-12-01-math-025-s0-q1 | 待重写 |
+| h6-2026-12-01-math-025-s0 | h6-2026-12-01-math-025-s0-q2 | 范围待核实 |
+| h6-2026-12-01-math-025-s0 | h6-2026-12-01-math-025-s0-q3 | 待重写 |
+| drafts/quiz-rework/math/math-045.json | math-045-q1 | 待重写 |
+| drafts/quiz-rework/math/math-045.json | math-045-q2 | 待重写 |
+| drafts/quiz-rework/math/math-045.json | math-045-c2 | 待重写 |
+| h6-2027-03-08-math-049-r2 | h6-2027-03-08-math-049-r2-q1 | 待重写 |
+| h6-2027-03-08-math-049-r2 | h6-2027-03-08-math-049-r2-q2 | 待重写 |
+| h6-2027-03-08-math-049-r2 | h6-2027-03-08-math-049-r2-q4 | 待重写 |
+| h6-2027-03-08-math-049-r2 | h6-2027-03-08-math-049-r2-q5 | 待重写 |
+| h6-2027-06-20-probability-keep-w24 | h6-2027-06-20-probability-keep-w24-q1 | 待重写 |
+| h6-2027-06-20-probability-keep-w24 | h6-2027-06-20-probability-keep-w24-q2 | 待重写 |
+| h6-2027-06-20-probability-keep-w24 | h6-2027-06-20-probability-keep-w24-q3 | 待重写 |
+| h6-2027-06-20-probability-keep-w24 | h6-2027-06-20-probability-keep-w24-q5 | 待重写 |
+| h6-2027-07-03-ds-keep-w26 | h6-2027-07-03-ds-keep-w26-q1 | 待重写 |
+| h6-2027-07-03-ds-keep-w26 | h6-2027-07-03-ds-keep-w26-q4 | 待重写 |
+| h6-2027-07-03-ds-keep-w26 | h6-2027-07-03-ds-keep-w26-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-084.json | cs-084-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-084.json | cs-084-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-084.json | cs-084-c2 | 待重写 |
+| h6-2027-02-09-cs-094-s0 | h6-2027-02-09-cs-094-s0-q1 | 待重写 |
+| h6-2027-02-09-cs-094-s0 | h6-2027-02-09-cs-094-s0-q2 | 待重写 |
+| h6-2027-01-03-cs-098-r2 | h6-2027-01-03-cs-098-r2-q2 | 待重写 |
+| h6-2027-01-03-cs-098-r2 | h6-2027-01-03-cs-098-r2-q4 | 待重写 |
+| h6-2027-02-01-cs-108-s0 | h6-2027-02-01-cs-108-s0-q1 | 待重写 |
+| h6-2027-02-01-cs-108-s0 | h6-2027-02-01-cs-108-s0-q2 | 待重写 |
+| h6-2027-02-01-cs-108-s0 | h6-2027-02-01-cs-108-s0-q3 | 待重写 |
+| h6-2027-02-01-cs-108-s0 | h6-2027-02-01-cs-108-s0-q4 | 待重写 |
+| drafts/quiz-rework/cs/cs-109.json | cs-109-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-109.json | cs-109-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-109.json | cs-109-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-109.json | cs-109-a1 | 待重写 |
+| drafts/quiz-rework/cs/cs-109.json | cs-109-a4 | 待重写 |
+| h6-2027-02-17-cs-116-s0 | h6-2027-02-17-cs-116-s0-q1 | 待重写 |
+| h6-2027-02-17-cs-116-s0 | h6-2027-02-17-cs-116-s0-q2 | 待重写 |
+| h6-2027-02-17-cs-116-s0 | h6-2027-02-17-cs-116-s0-q3 | 待重写 |
+| h6-2027-02-17-cs-116-s0 | h6-2027-02-17-cs-116-s0-q4 | 待重写 |
+| h6-2027-02-17-cs-116-s0 | h6-2027-02-17-cs-116-s0-q5 | 待重写 |
+| h6-2026-12-02-cs-121-s0 | h6-2026-12-02-cs-121-s0-q1 | 待重写 |
+| h6-2026-12-02-cs-121-s0 | h6-2026-12-02-cs-121-s0-q2 | 待重写 |
+| h6-2026-12-02-cs-121-s0 | h6-2026-12-02-cs-121-s0-q3 | 待重写 |
+| h6-2026-12-02-cs-121-s0 | h6-2026-12-02-cs-121-s0-q4 | 待重写 |
+| h6-2026-12-02-cs-121-s0 | h6-2026-12-02-cs-121-s0-q5 | 待重写 |
+| h6-2026-10-25-english-129-r2 | h6-2026-10-25-english-129-r2-q1 | 待重写 |
+| h6-2026-10-25-english-129-r2 | h6-2026-10-25-english-129-r2-q2 | 待重写 |
+| h6-2026-10-25-english-129-r2 | h6-2026-10-25-english-129-r2-q3 | 待重写 |
+| h6-2026-10-25-english-129-r2 | h6-2026-10-25-english-129-r2-q4 | 待重写 |
+| h6-2026-10-25-english-129-r2 | h6-2026-10-25-english-129-r2-q5 | 待重写 |
+| h6-2027-05-20-english-vocab-keep-w20 | h6-2027-05-20-english-vocab-keep-w20-q1 | 待重写 |
+| h6-2027-05-20-english-vocab-keep-w20 | h6-2027-05-20-english-vocab-keep-w20-q2 | 待重写 |
+| h6-2027-05-20-english-vocab-keep-w20 | h6-2027-05-20-english-vocab-keep-w20-q3 | 待重写 |
+| h6-2027-05-20-english-vocab-keep-w20 | h6-2027-05-20-english-vocab-keep-w20-q4 | 待重写 |
+| h6-2027-05-20-english-vocab-keep-w20 | h6-2027-05-20-english-vocab-keep-w20-q5 | 待重写 |
+| h6-2026-11-18-english-133-s0 | h6-2026-11-18-english-133-s0-q1 | 待重写 |
+| h6-2026-11-18-english-133-s0 | h6-2026-11-18-english-133-s0-q2 | 待重写 |
+| h6-2026-11-18-english-133-s0 | h6-2026-11-18-english-133-s0-q3 | 待重写 |
+| h6-2026-11-18-english-133-s0 | h6-2026-11-18-english-133-s0-q4 | 待重写 |
+| h6-2026-11-18-english-133-s0 | h6-2026-11-18-english-133-s0-q5 | 待重写 |
+| drafts/quiz-rework/english/english-134.json | english-134-q2 | 待重写 |
+| drafts/quiz-rework/english/english-134.json | english-134-a3 | 待重写 |
+| drafts/quiz-rework/english/english-134.json | english-134-c3 | 待重写 |
+| h6-2026-12-23-english-143-s0 | h6-2026-12-23-english-143-s0-q1 | 待重写 |
+| h6-2026-12-23-english-143-s0 | h6-2026-12-23-english-143-s0-q2 | 待重写 |
+| h6-2026-12-23-english-143-s0 | h6-2026-12-23-english-143-s0-q3 | 待重写 |
+| h6-2026-12-23-english-143-s0 | h6-2026-12-23-english-143-s0-q4 | 待重写 |
+| h6-2026-12-23-english-143-s0 | h6-2026-12-23-english-143-s0-q5 | 待重写 |
+| r6-2026-10-20-cpp-067 | r6-2026-10-20-cpp-067-q1 | 待重写 |
+| r6-2026-10-20-cpp-067 | r6-2026-10-20-cpp-067-q2 | 待重写 |
+| r6-2026-10-20-cpp-067 | r6-2026-10-20-cpp-067-q3 | 待重写 |
+| r6-2026-10-20-cpp-067 | r6-2026-10-20-cpp-067-q4 | 待重写 |
+| r6-2026-10-20-cpp-067 | r6-2026-10-20-cpp-067-q5 | 待重写 |
+| h6-2026-12-04-cpp-079-s0 | h6-2026-12-04-cpp-079-s0-q1 | 待重写 |
+| h6-2026-12-04-cpp-079-s0 | h6-2026-12-04-cpp-079-s0-q2 | 待重写 |
+| h6-2026-12-04-cpp-079-s0 | h6-2026-12-04-cpp-079-s0-q3 | 待重写 |
+| h6-2026-12-04-cpp-079-s0 | h6-2026-12-04-cpp-079-s0-q4 | 待重写 |
+| h6-2026-12-04-cpp-079-s0 | h6-2026-12-04-cpp-079-s0-q5 | 待重写 |
+| drafts/quiz-rework/politics/politics-145.json | politics-145-q1 | 待重写 |
+| drafts/quiz-rework/politics/politics-145.json | politics-145-q2 | 待重写 |
+| drafts/quiz-rework/politics/politics-145.json | politics-145-q3 | 待重写 |
+| drafts/quiz-rework/politics/politics-145.json | politics-145-a4 | 待重写 |
+| r6-2026-10-24-math-008 | r6-2026-10-24-math-008-q1 | 待重写 |
+| r6-2026-10-24-math-008 | r6-2026-10-24-math-008-q2 | 待重写 |
+| r6-2026-10-24-math-008 | r6-2026-10-24-math-008-q3 | 待重写 |
+| r6-2026-10-24-math-008 | r6-2026-10-24-math-008-q4 | 待重写 |
+| r6-2026-10-24-math-008 | r6-2026-10-24-math-008-q5 | 待重写 |
+| drafts/quiz-rework/math/math-021.json | math-021-q1 | 待重写 |
+| drafts/quiz-rework/math/math-021.json | math-021-q2 | 待重写 |
+| drafts/quiz-rework/math/math-021.json | math-021-q3 | 待重写 |
+| drafts/quiz-rework/math/math-021.json | math-021-a1 | 待重写 |
+| drafts/quiz-rework/math/math-021.json | math-021-a2 | 待重写 |
+| drafts/quiz-rework/math/math-021.json | math-021-a3 | 待重写 |
+| drafts/quiz-rework/math/math-021.json | math-021-a4 | 待重写 |
+| drafts/quiz-rework/math/math-021.json | math-021-c3 | 待重写 |
+| h6-2026-12-03-math-026-s0 | h6-2026-12-03-math-026-s0-q1 | 待重写 |
+| h6-2026-12-03-math-026-s0 | h6-2026-12-03-math-026-s0-q2 | 待重写 |
+| h6-2026-12-03-math-026-s0 | h6-2026-12-03-math-026-s0-q3 | 待重写 |
+| h6-2026-12-03-math-026-s0 | h6-2026-12-03-math-026-s0-q4 | 待重写 |
+| h6-2026-12-03-math-026-s0 | h6-2026-12-03-math-026-s0-q5 | 待重写 |
+| drafts/quiz-rework/math/math-046.json | math-046-q1 | 待重写 |
+| drafts/quiz-rework/math/math-046.json | math-046-q2 | 待重写 |
+| drafts/quiz-rework/math/math-046.json | math-046-q3 | 待重写 |
+| drafts/quiz-rework/math/math-046.json | math-046-a1 | 待重写 |
+| drafts/quiz-rework/math/math-046.json | math-046-a4 | 待重写 |
+| drafts/quiz-rework/math/math-046.json | math-046-c1 | 待重写 |
+| h6-2027-05-23-linear-keep-w20 | h6-2027-05-23-linear-keep-w20-q1 | 待重写 |
+| h6-2027-05-23-linear-keep-w20 | h6-2027-05-23-linear-keep-w20-q2 | 待重写 |
+| h6-2027-05-23-linear-keep-w20 | h6-2027-05-23-linear-keep-w20-q3 | 待重写 |
+| h6-2027-05-23-linear-keep-w20 | h6-2027-05-23-linear-keep-w20-q4 | 待重写 |
+| h6-2027-05-23-linear-keep-w20 | h6-2027-05-23-linear-keep-w20-q5 | 待重写 |
+| h6-2027-06-29-probability-keep-w26 | h6-2027-06-29-probability-keep-w26-q5 | 待重写 |
+| h6-2027-01-26-cs-082-s0 | h6-2027-01-26-cs-082-s0-q1 | 待重写 |
+| h6-2027-01-26-cs-082-s0 | h6-2027-01-26-cs-082-s0-q4 | 待重写 |
+| drafts/quiz-rework/cs/cs-085.json | cs-085-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-085.json | cs-085-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-085.json | cs-085-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-085.json | cs-085-a1 | 待重写 |
+| drafts/quiz-rework/cs/cs-085.json | cs-085-a2 | 待重写 |
+| drafts/quiz-rework/cs/cs-085.json | cs-085-a3 | 待重写 |
+| drafts/quiz-rework/cs/cs-085.json | cs-085-a4 | 待重写 |
+| drafts/quiz-rework/cs/cs-085.json | cs-085-c1 | 待重写 |
+| drafts/quiz-rework/cs/cs-085.json | cs-085-c3 | 待重写 |
+| h6-2027-05-26-cs-094-r2 | h6-2027-05-26-cs-094-r2-q1 | 待重写 |
+| h6-2027-05-26-cs-094-r2 | h6-2027-05-26-cs-094-r2-q2 | 待重写 |
+| h6-2027-05-26-cs-094-r2 | h6-2027-05-26-cs-094-r2-q3 | 待重写 |
+| h6-2027-05-26-cs-094-r2 | h6-2027-05-26-cs-094-r2-q4 | 待重写 |
+| h6-2026-11-16-cs-099-s0 | h6-2026-11-16-cs-099-s0-q1 | 待重写 |
+| h6-2026-11-16-cs-099-s0 | h6-2026-11-16-cs-099-s0-q2 | 待重写 |
+| h6-2026-11-16-cs-099-s0 | h6-2026-11-16-cs-099-s0-q5 | 待重写 |
+| h6-2027-02-21-cs-108-r2 | h6-2027-02-21-cs-108-r2-q1 | 待重写 |
+| h6-2027-02-21-cs-108-r2 | h6-2027-02-21-cs-108-r2-q2 | 待重写 |
+| h6-2027-02-21-cs-108-r2 | h6-2027-02-21-cs-108-r2-q3 | 待重写 |
+| h6-2027-02-21-cs-108-r2 | h6-2027-02-21-cs-108-r2-q4 | 待重写 |
+| h6-2027-02-21-cs-108-r2 | h6-2027-02-21-cs-108-r2-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-110.json | cs-110-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-110.json | cs-110-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-110.json | cs-110-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-110.json | cs-110-a3 | 待重写 |
+| drafts/quiz-rework/cs/cs-110.json | cs-110-c1 | 待重写 |
+| drafts/quiz-rework/cs/cs-110.json | cs-110-c2 | 待重写 |
+| drafts/quiz-rework/cs/cs-110.json | cs-110-c3 | 待重写 |
+| h6-2027-04-16-cs-116-r2 | h6-2027-04-16-cs-116-r2-q1 | 待重写 |
+| h6-2027-04-16-cs-116-r2 | h6-2027-04-16-cs-116-r2-q4 | 待重写 |
+| h6-2027-04-16-cs-116-r2 | h6-2027-04-16-cs-116-r2-q5 | 待重写 |
+| h6-2026-12-08-cs-121-s1 | h6-2026-12-08-cs-121-s1-q1 | 待重写 |
+| h6-2026-12-08-cs-121-s1 | h6-2026-12-08-cs-121-s1-q2 | 待重写 |
+| h6-2026-12-08-cs-121-s1 | h6-2026-12-08-cs-121-s1-q3 | 待重写 |
+| h6-2026-12-08-cs-121-s1 | h6-2026-12-08-cs-121-s1-q4 | 待重写 |
+| h6-2026-10-26-english-vocab-keep-w44 | h6-2026-10-26-english-vocab-keep-w44-q1 | 待重写 |
+| h6-2026-10-26-english-vocab-keep-w44 | h6-2026-10-26-english-vocab-keep-w44-q2 | 待重写 |
+| h6-2026-10-26-english-vocab-keep-w44 | h6-2026-10-26-english-vocab-keep-w44-q3 | 待重写 |
+| h6-2026-10-26-english-vocab-keep-w44 | h6-2026-10-26-english-vocab-keep-w44-q4 | 待重写 |
+| h6-2026-10-26-english-vocab-keep-w44 | h6-2026-10-26-english-vocab-keep-w44-q5 | 待重写 |
+| h6-2027-05-24-english-vocab-keep-w21 | h6-2027-05-24-english-vocab-keep-w21-q1 | 待重写 |
+| h6-2027-05-24-english-vocab-keep-w21 | h6-2027-05-24-english-vocab-keep-w21-q2 | 待重写 |
+| h6-2027-05-24-english-vocab-keep-w21 | h6-2027-05-24-english-vocab-keep-w21-q3 | 待重写 |
+| h6-2027-05-24-english-vocab-keep-w21 | h6-2027-05-24-english-vocab-keep-w21-q4 | 待重写 |
+| h6-2027-05-24-english-vocab-keep-w21 | h6-2027-05-24-english-vocab-keep-w21-q5 | 待重写 |
+| h6-2027-01-20-english-133-r2 | h6-2027-01-20-english-133-r2-q1 | 待重写 |
+| h6-2027-01-20-english-133-r2 | h6-2027-01-20-english-133-r2-q2 | 待重写 |
+| h6-2027-01-20-english-133-r2 | h6-2027-01-20-english-133-r2-q3 | 待重写 |
+| h6-2027-01-20-english-133-r2 | h6-2027-01-20-english-133-r2-q4 | 待重写 |
+| h6-2027-01-20-english-133-r2 | h6-2027-01-20-english-133-r2-q5 | 待重写 |
+| drafts/quiz-rework/english/english-135.json | english-135-q1 | 待重写 |
+| drafts/quiz-rework/english/english-135.json | english-135-q2 | 待重写 |
+| drafts/quiz-rework/english/english-135.json | english-135-q3 | 待重写 |
+| drafts/quiz-rework/english/english-135.json | english-135-a4 | 待重写 |
+| h6-2027-02-07-english-143-r2 | h6-2027-02-07-english-143-r2-q1 | 待重写 |
+| h6-2027-02-07-english-143-r2 | h6-2027-02-07-english-143-r2-q2 | 待重写 |
+| h6-2027-02-07-english-143-r2 | h6-2027-02-07-english-143-r2-q3 | 待重写 |
+| h6-2027-02-07-english-143-r2 | h6-2027-02-07-english-143-r2-q4 | 待重写 |
+| h6-2027-02-07-english-143-r2 | h6-2027-02-07-english-143-r2-q5 | 待重写 |
+| r6-2026-10-21-cpp-067 | r6-2026-10-21-cpp-067-q1 | 待重写 |
+| r6-2026-10-21-cpp-067 | r6-2026-10-21-cpp-067-q2 | 待重写 |
+| r6-2026-10-21-cpp-067 | r6-2026-10-21-cpp-067-q3 | 待重写 |
+| r6-2026-10-21-cpp-067 | r6-2026-10-21-cpp-067-q4 | 待重写 |
+| r6-2026-10-21-cpp-067 | r6-2026-10-21-cpp-067-q5 | 待重写 |
+| h6-2026-12-27-cpp-079-r2 | h6-2026-12-27-cpp-079-r2-q1 | 待重写 |
+| h6-2026-12-27-cpp-079-r2 | h6-2026-12-27-cpp-079-r2-q2 | 待重写 |
+| h6-2026-12-27-cpp-079-r2 | h6-2026-12-27-cpp-079-r2-q4 | 待重写 |
+| drafts/quiz-rework/politics/politics-146.json | politics-146-q1 | 待重写 |
+| drafts/quiz-rework/politics/politics-146.json | politics-146-q2 | 待重写 |
+| drafts/quiz-rework/politics/politics-146.json | politics-146-q3 | 待重写 |
+| drafts/quiz-rework/politics/politics-146.json | politics-146-a3 | 待重写 |
+| drafts/quiz-rework/politics/politics-146.json | politics-146-c1 | 待重写 |
+| drafts/quiz-rework/politics/politics-146.json | politics-146-c2 | 待重写 |
+| drafts/quiz-rework/politics/politics-146.json | politics-146-c3 | 待重写 |
+| h6-2026-11-07-math-009-s0 | h6-2026-11-07-math-009-s0-q1 | 待重写 |
+| h6-2026-11-07-math-009-s0 | h6-2026-11-07-math-009-s0-q3 | 待重写 |
+| h6-2026-11-07-math-009-s0 | h6-2026-11-07-math-009-s0-q5 | 待重写 |
+| drafts/quiz-rework/math/math-022.json | math-022-q1 | 待重写 |
+| drafts/quiz-rework/math/math-022.json | math-022-q2 | 待重写 |
+| drafts/quiz-rework/math/math-022.json | math-022-a1 | 待重写 |
+| drafts/quiz-rework/math/math-022.json | math-022-a2 | 待重写 |
+| drafts/quiz-rework/math/math-022.json | math-022-a4 | 待重写 |
+| h6-2026-12-04-math-027-s0 | h6-2026-12-04-math-027-s0-q2 | 待重写 |
+| h6-2026-12-04-math-027-s0 | h6-2026-12-04-math-027-s0-q3 | 待重写 |
+| h6-2026-12-04-math-027-s0 | h6-2026-12-04-math-027-s0-q5 | 待重写 |
+| drafts/quiz-rework/math/math-047.json | math-047-q2 | 待重写 |
+| drafts/quiz-rework/math/math-047.json | math-047-a1 | 待重写 |
+| drafts/quiz-rework/math/math-047.json | math-047-c2 | 待重写 |
+| h6-2027-05-29-linear-keep-w21 | h6-2027-05-29-linear-keep-w21-q1 | 待重写 |
+| h6-2027-05-29-linear-keep-w21 | h6-2027-05-29-linear-keep-w21-q3 | 待重写 |
+| h6-2027-05-29-linear-keep-w21 | h6-2027-05-29-linear-keep-w21-q5 | 待重写 |
+| h6-2027-07-07-probability-keep-w27 | h6-2027-07-07-probability-keep-w27-q1 | 待重写 |
+| h6-2027-07-07-probability-keep-w27 | h6-2027-07-07-probability-keep-w27-q4 | 待重写 |
+| h6-2027-07-07-probability-keep-w27 | h6-2027-07-07-probability-keep-w27-q5 | 待重写 |
+| h6-2027-02-17-cs-082-r2 | h6-2027-02-17-cs-082-r2-q3 | 待重写 |
+| h6-2027-02-17-cs-082-r2 | h6-2027-02-17-cs-082-r2-q4 | 待重写 |
+| drafts/quiz-rework/cs/cs-086.json | cs-086-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-086.json | cs-086-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-086.json | cs-086-a1 | 待重写 |
+| drafts/quiz-rework/cs/cs-086.json | cs-086-a3 | 待重写 |
+| drafts/quiz-rework/cs/cs-086.json | cs-086-c1 | 待重写 |
+| h6-2027-02-10-cs-095-s0 | h6-2027-02-10-cs-095-s0-q1 | 待重写 |
+| h6-2027-02-10-cs-095-s0 | h6-2027-02-10-cs-095-s0-q2 | 待重写 |
+| h6-2027-02-10-cs-095-s0 | h6-2027-02-10-cs-095-s0-q3 | 待重写 |
+| h6-2027-02-10-cs-095-s0 | h6-2027-02-10-cs-095-s0-q4 | 待重写 |
+| h6-2027-02-10-cs-095-s0 | h6-2027-02-10-cs-095-s0-q5 | 待重写 |
+| h6-2027-01-05-cs-099-r2 | h6-2027-01-05-cs-099-r2-q1 | 待重写 |
+| h6-2027-01-05-cs-099-r2 | h6-2027-01-05-cs-099-r2-q2 | 待重写 |
+| h6-2027-01-05-cs-099-r2 | h6-2027-01-05-cs-099-r2-q3 | 待重写 |
+| h6-2027-01-05-cs-099-r2 | h6-2027-01-05-cs-099-r2-q4 | 待重写 |
+| h6-2027-01-05-cs-099-r2 | h6-2027-01-05-cs-099-r2-q5 | 待重写 |
+| h6-2027-04-30-os-keep-w17 | h6-2027-04-30-os-keep-w17-q1 | 待重写 |
+| h6-2027-04-30-os-keep-w17 | h6-2027-04-30-os-keep-w17-q2 | 待重写 |
+| h6-2027-04-30-os-keep-w17 | h6-2027-04-30-os-keep-w17-q3 | 待重写 |
+| h6-2027-04-30-os-keep-w17 | h6-2027-04-30-os-keep-w17-q4 | 待重写 |
+| drafts/quiz-rework/cs/cs-111.json | cs-111-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-111.json | cs-111-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-111.json | cs-111-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-111.json | cs-111-a1 | 待重写 |
+| drafts/quiz-rework/cs/cs-111.json | cs-111-a2 | 待重写 |
+| drafts/quiz-rework/cs/cs-111.json | cs-111-a3 | 待重写 |
+| drafts/quiz-rework/cs/cs-111.json | cs-111-a4 | 待重写 |
+| h6-2027-02-18-cs-117-s0 | h6-2027-02-18-cs-117-s0-q1 | 待重写 |
+| h6-2027-02-18-cs-117-s0 | h6-2027-02-18-cs-117-s0-q4 | 待重写 |
+| h6-2027-02-18-cs-117-s0 | h6-2027-02-18-cs-117-s0-q5 | 待重写 |
+| h6-2027-01-16-cs-121-r2 | h6-2027-01-16-cs-121-r2-q1 | 待重写 |
+| h6-2027-01-16-cs-121-r2 | h6-2027-01-16-cs-121-r2-q3 | 待重写 |
+| h6-2027-01-16-cs-121-r2 | h6-2027-01-16-cs-121-r2-q4 | 待重写 |
+| h6-2027-01-16-cs-121-r2 | h6-2027-01-16-cs-121-r2-q5 | 待重写 |
+| h6-2026-11-02-english-vocab-keep-w45 | h6-2026-11-02-english-vocab-keep-w45-q1 | 待重写 |
+| h6-2026-11-02-english-vocab-keep-w45 | h6-2026-11-02-english-vocab-keep-w45-q4 | 待重写 |
+| h6-2026-11-02-english-vocab-keep-w45 | h6-2026-11-02-english-vocab-keep-w45-q5 | 待重写 |
+| h6-2026-11-19-english-134-s0 | h6-2026-11-19-english-134-s0-q2 | 待重写 |
+| h6-2026-11-19-english-134-s0 | h6-2026-11-19-english-134-s0-q4 | 待重写 |
+| drafts/quiz-rework/english/english-136.json | english-136-q1 | 待重写 |
+| drafts/quiz-rework/english/english-136.json | english-136-q2 | 待重写 |
+| drafts/quiz-rework/english/english-136.json | english-136-q3 | 待重写 |
+| h6-2026-12-10-cpp-067-r2 | h6-2026-12-10-cpp-067-r2-q1 | 待重写 |
+| h6-2026-12-10-cpp-067-r2 | h6-2026-12-10-cpp-067-r2-q3 | 待重写 |
+| h6-2026-12-10-cpp-067-r2 | h6-2026-12-10-cpp-067-r2-q4 | 待重写 |
+| h6-2026-12-10-cpp-067-r2 | h6-2026-12-10-cpp-067-r2-q5 | 待重写 |
+| r6-2026-10-22-cpp-067 | r6-2026-10-22-cpp-067-q1 | 待重写 |
+| r6-2026-10-22-cpp-067 | r6-2026-10-22-cpp-067-q2 | 待重写 |
+| r6-2026-10-22-cpp-067 | r6-2026-10-22-cpp-067-q3 | 待重写 |
+| r6-2026-10-22-cpp-067 | r6-2026-10-22-cpp-067-q4 | 待重写 |
+| r6-2026-10-22-cpp-067 | r6-2026-10-22-cpp-067-q5 | 待重写 |
+| h6-2026-12-09-cpp-080-s0 | h6-2026-12-09-cpp-080-s0-q1 | 待重写 |
+| h6-2026-12-09-cpp-080-s0 | h6-2026-12-09-cpp-080-s0-q2 | 待重写 |
+| h6-2026-12-09-cpp-080-s0 | h6-2026-12-09-cpp-080-s0-q3 | 待重写 |
+| h6-2026-12-09-cpp-080-s0 | h6-2026-12-09-cpp-080-s0-q4 | 待重写 |
+| h6-2026-12-09-cpp-080-s0 | h6-2026-12-09-cpp-080-s0-q5 | 待重写 |
+| drafts/quiz-rework/politics/politics-147.json | politics-147-q1 | 待重写 |
+| drafts/quiz-rework/politics/politics-147.json | politics-147-q2 | 待重写 |
+| drafts/quiz-rework/politics/politics-147.json | politics-147-q3 | 待重写 |
+| drafts/quiz-rework/politics/politics-147.json | politics-147-a3 | 待重写 |
+| drafts/quiz-rework/politics/politics-147.json | politics-147-c2 | 待重写 |
+| h6-2027-04-26-math-009-r2 | h6-2027-04-26-math-009-r2-q1 | 待重写 |
+| h6-2027-04-26-math-009-r2 | h6-2027-04-26-math-009-r2-q4 | 待重写 |
+| h6-2027-04-26-math-009-r2 | h6-2027-04-26-math-009-r2-q5 | 待重写 |
+| drafts/quiz-rework/math/math-023.json | math-023-q1 | 待重写 |
+| drafts/quiz-rework/math/math-023.json | math-023-q2 | 待重写 |
+| drafts/quiz-rework/math/math-023.json | math-023-q3 | 待重写 |
+| drafts/quiz-rework/math/math-023.json | math-023-a1 | 待重写 |
+| drafts/quiz-rework/math/math-023.json | math-023-a2 | 待重写 |
+| drafts/quiz-rework/math/math-023.json | math-023-a4 | 待重写 |
+| drafts/quiz-rework/math/math-023.json | math-023-c1 | 范围待核实 |
+| drafts/quiz-rework/math/math-023.json | math-023-c2 | 待重写 |
+| h6-2026-12-05-math-028-s0 | h6-2026-12-05-math-028-s0-q1 | 待重写 |
+| h6-2026-12-05-math-028-s0 | h6-2026-12-05-math-028-s0-q2 | 待重写 |
+| h6-2026-12-05-math-028-s0 | h6-2026-12-05-math-028-s0-q5 | 待重写 |
+| drafts/quiz-rework/math/math-048.json | math-048-q1 | 待重写 |
+| drafts/quiz-rework/math/math-048.json | math-048-q2 | 待重写 |
+| h6-2027-06-16-linear-keep-w24 | h6-2027-06-16-linear-keep-w24-q2 | 待重写 |
+| h6-2027-06-16-linear-keep-w24 | h6-2027-06-16-linear-keep-w24-q4 | 待重写 |
+| h6-2027-01-30-math-058-s0 | h6-2027-01-30-math-058-s0-q1 | 待重写 |
+| h6-2027-01-30-math-058-s0 | h6-2027-01-30-math-058-s0-q3 | 待重写 |
+| h6-2027-01-30-math-058-s0 | h6-2027-01-30-math-058-s0-q5 | 待重写 |
+| h6-2027-01-27-cs-083-s0 | h6-2027-01-27-cs-083-s0-q2 | 待重写 |
+| h6-2027-01-27-cs-083-s0 | h6-2027-01-27-cs-083-s0-q3 | 待重写 |
+| h6-2027-01-27-cs-083-s0 | h6-2027-01-27-cs-083-s0-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-087.json | cs-087-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-087.json | cs-087-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-087.json | cs-087-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-087.json | cs-087-a1 | 待重写 |
+| drafts/quiz-rework/cs/cs-087.json | cs-087-a2 | 待重写 |
+| drafts/quiz-rework/cs/cs-087.json | cs-087-a4 | 待重写 |
+| drafts/quiz-rework/cs/cs-087.json | cs-087-c2 | 待重写 |
+| drafts/quiz-rework/cs/cs-087.json | cs-087-c3 | 待重写 |
+| h6-2027-05-31-cs-095-r2 | h6-2027-05-31-cs-095-r2-q1 | 待重写 |
+| h6-2027-05-31-cs-095-r2 | h6-2027-05-31-cs-095-r2-q2 | 待重写 |
+| h6-2027-05-31-cs-095-r2 | h6-2027-05-31-cs-095-r2-q3 | 待重写 |
+| h6-2027-05-31-cs-095-r2 | h6-2027-05-31-cs-095-r2-q4 | 待重写 |
+| h6-2027-05-31-cs-095-r2 | h6-2027-05-31-cs-095-r2-q5 | 待重写 |
+| h6-2026-11-23-cs-100-s0 | h6-2026-11-23-cs-100-s0-q1 | 待重写 |
+| h6-2026-11-23-cs-100-s0 | h6-2026-11-23-cs-100-s0-q2 | 待重写 |
+| h6-2026-11-23-cs-100-s0 | h6-2026-11-23-cs-100-s0-q3 | 待重写 |
+| h6-2026-11-23-cs-100-s0 | h6-2026-11-23-cs-100-s0-q4 | 待重写 |
+| h6-2026-11-23-cs-100-s0 | h6-2026-11-23-cs-100-s0-q5 | 待重写 |
+| h6-2027-05-14-os-keep-w19 | h6-2027-05-14-os-keep-w19-q1 | 待重写 |
+| h6-2027-05-14-os-keep-w19 | h6-2027-05-14-os-keep-w19-q2 | 待重写 |
+| h6-2027-05-14-os-keep-w19 | h6-2027-05-14-os-keep-w19-q3 | 待重写 |
+| h6-2027-05-14-os-keep-w19 | h6-2027-05-14-os-keep-w19-q4 | 待重写 |
+| h6-2027-05-14-os-keep-w19 | h6-2027-05-14-os-keep-w19-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-112.json | cs-112-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-112.json | cs-112-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-112.json | cs-112-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-112.json | cs-112-a2 | 待重写 |
+| drafts/quiz-rework/cs/cs-112.json | cs-112-a3 | 待重写 |
+| drafts/quiz-rework/cs/cs-112.json | cs-112-a4 | 待重写 |
+| h6-2027-04-21-cs-117-r2 | h6-2027-04-21-cs-117-r2-q1 | 待重写 |
+| h6-2027-04-21-cs-117-r2 | h6-2027-04-21-cs-117-r2-q2 | 待重写 |
+| h6-2027-04-21-cs-117-r2 | h6-2027-04-21-cs-117-r2-q3 | 待重写 |
+| h6-2027-04-21-cs-117-r2 | h6-2027-04-21-cs-117-r2-q4 | 待重写 |
+| h6-2027-04-21-cs-117-r2 | h6-2027-04-21-cs-117-r2-q5 | 待重写 |
+| h6-2026-12-09-cs-122-s0 | h6-2026-12-09-cs-122-s0-q1 | 待重写 |
+| h6-2026-12-09-cs-122-s0 | h6-2026-12-09-cs-122-s0-q2 | 待重写 |
+| h6-2026-12-09-cs-122-s0 | h6-2026-12-09-cs-122-s0-q3 | 待重写 |
+| h6-2026-12-09-cs-122-s0 | h6-2026-12-09-cs-122-s0-q4 | 待重写 |
+| h6-2026-11-09-english-vocab-keep-w46 | h6-2026-11-09-english-vocab-keep-w46-q1 | 待重写 |
+| h6-2026-11-09-english-vocab-keep-w46 | h6-2026-11-09-english-vocab-keep-w46-q2 | 待重写 |
+| h6-2026-11-09-english-vocab-keep-w46 | h6-2026-11-09-english-vocab-keep-w46-q3 | 待重写 |
+| h6-2026-11-09-english-vocab-keep-w46 | h6-2026-11-09-english-vocab-keep-w46-q4 | 待重写 |
+| h6-2026-11-09-english-vocab-keep-w46 | h6-2026-11-09-english-vocab-keep-w46-q5 | 待重写 |
+| h6-2027-06-25-english-vocab-keep-w25 | h6-2027-06-25-english-vocab-keep-w25-q1 | 待重写 |
+| h6-2027-06-25-english-vocab-keep-w25 | h6-2027-06-25-english-vocab-keep-w25-q2 | 待重写 |
+| h6-2027-06-25-english-vocab-keep-w25 | h6-2027-06-25-english-vocab-keep-w25-q3 | 待重写 |
+| h6-2027-06-25-english-vocab-keep-w25 | h6-2027-06-25-english-vocab-keep-w25-q4 | 待重写 |
+| h6-2027-06-25-english-vocab-keep-w25 | h6-2027-06-25-english-vocab-keep-w25-q5 | 待重写 |
+| h6-2027-01-27-english-134-r2 | h6-2027-01-27-english-134-r2-q1 | 待重写 |
+| h6-2027-01-27-english-134-r2 | h6-2027-01-27-english-134-r2-q2 | 待重写 |
+| h6-2027-01-27-english-134-r2 | h6-2027-01-27-english-134-r2-q3 | 待重写 |
+| h6-2027-01-27-english-134-r2 | h6-2027-01-27-english-134-r2-q4 | 待重写 |
+| h6-2027-01-27-english-134-r2 | h6-2027-01-27-english-134-r2-q5 | 待重写 |
+| drafts/quiz-rework/english/english-137.json | english-137-q1 | 待重写 |
+| drafts/quiz-rework/english/english-137.json | english-137-q2 | 待重写 |
+| drafts/quiz-rework/english/english-137.json | english-137-q3 | 待重写 |
+| drafts/quiz-rework/english/english-137.json | english-137-a1 | 待重写 |
+| drafts/quiz-rework/english/english-137.json | english-137-a4 | 待重写 |
+| h6-2026-12-31-cpp-keep-w53 | h6-2026-12-31-cpp-keep-w53-q1 | 待重写 |
+| h6-2026-12-31-cpp-keep-w53 | h6-2026-12-31-cpp-keep-w53-q2 | 待重写 |
+| h6-2026-12-31-cpp-keep-w53 | h6-2026-12-31-cpp-keep-w53-q3 | 待重写 |
+| h6-2026-12-31-cpp-keep-w53 | h6-2026-12-31-cpp-keep-w53-q4 | 待重写 |
+| h6-2026-12-31-cpp-keep-w53 | h6-2026-12-31-cpp-keep-w53-q5 | 待重写 |
+| r6-2026-10-23-cpp-067 | r6-2026-10-23-cpp-067-q1 | 待重写 |
+| r6-2026-10-23-cpp-067 | r6-2026-10-23-cpp-067-q2 | 待重写 |
+| r6-2026-10-23-cpp-067 | r6-2026-10-23-cpp-067-q3 | 待重写 |
+| r6-2026-10-23-cpp-067 | r6-2026-10-23-cpp-067-q4 | 待重写 |
+| r6-2026-10-23-cpp-067 | r6-2026-10-23-cpp-067-q5 | 范围待核实 |
+| h6-2026-12-29-cpp-080-r2 | h6-2026-12-29-cpp-080-r2-q1 | 待重写 |
+| h6-2026-12-29-cpp-080-r2 | h6-2026-12-29-cpp-080-r2-q2 | 待重写 |
+| drafts/quiz-rework/politics/politics-148.json | politics-148-q1 | 待重写 |
+| drafts/quiz-rework/politics/politics-148.json | politics-148-q2 | 待重写 |
+| drafts/quiz-rework/politics/politics-148.json | politics-148-q3 | 待重写 |
+| drafts/quiz-rework/politics/politics-148.json | politics-148-a1 | 待重写 |
+| drafts/quiz-rework/politics/politics-148.json | politics-148-a2 | 待重写 |
+| drafts/quiz-rework/politics/politics-148.json | politics-148-a3 | 待重写 |
+| drafts/quiz-rework/politics/politics-148.json | politics-148-a4 | 待重写 |
+| h6-2026-11-08-math-010-s0 | h6-2026-11-08-math-010-s0-q1 | 待重写 |
+| h6-2026-11-08-math-010-s0 | h6-2026-11-08-math-010-s0-q2 | 待重写 |
+| h6-2026-11-08-math-010-s0 | h6-2026-11-08-math-010-s0-q4 | 待重写 |
+| h6-2026-11-08-math-010-s0 | h6-2026-11-08-math-010-s0-q5 | 待重写 |
+| drafts/quiz-rework/math/math-024.json | math-024-q1 | 待重写 |
+| drafts/quiz-rework/math/math-024.json | math-024-q2 | 待重写 |
+| drafts/quiz-rework/math/math-024.json | math-024-q3 | 待重写 |
+| drafts/quiz-rework/math/math-024.json | math-024-a1 | 待重写 |
+| drafts/quiz-rework/math/math-024.json | math-024-a2 | 待重写 |
+| drafts/quiz-rework/math/math-024.json | math-024-a3 | 待重写 |
+| drafts/quiz-rework/math/math-024.json | math-024-a4 | 待重写 |
+| drafts/quiz-rework/math/math-024.json | math-024-c3 | 待重写 |
+| h6-2026-12-06-math-029-s0 | h6-2026-12-06-math-029-s0-q1 | 待重写 |
+| h6-2026-12-06-math-029-s0 | h6-2026-12-06-math-029-s0-q2 | 待重写 |
+| h6-2026-12-06-math-029-s0 | h6-2026-12-06-math-029-s0-q3 | 待重写 |
+| h6-2026-12-06-math-029-s0 | h6-2026-12-06-math-029-s0-q5 | 待重写 |
+| drafts/quiz-rework/math/math-049.json | math-049-q1 | 待重写 |
+| drafts/quiz-rework/math/math-049.json | math-049-q2 | 待重写 |
+| drafts/quiz-rework/math/math-049.json | math-049-q3 | 待重写 |
+| drafts/quiz-rework/math/math-049.json | math-049-a1 | 待重写 |
+| drafts/quiz-rework/math/math-049.json | math-049-a2 | 待重写 |
+| drafts/quiz-rework/math/math-049.json | math-049-a4 | 待重写 |
+| drafts/quiz-rework/math/math-049.json | math-049-c3 | 待重写 |
+| h6-2027-06-24-linear-keep-w25 | h6-2027-06-24-linear-keep-w25-q1 | 待重写 |
+| h6-2027-06-24-linear-keep-w25 | h6-2027-06-24-linear-keep-w25-q2 | 待重写 |
+| h6-2027-06-24-linear-keep-w25 | h6-2027-06-24-linear-keep-w25-q4 | 待重写 |
+| h6-2027-06-24-linear-keep-w25 | h6-2027-06-24-linear-keep-w25-q5 | 待重写 |
+| h6-2027-03-09-math-058-r2 | h6-2027-03-09-math-058-r2-q1 | 待重写 |
+| h6-2027-03-09-math-058-r2 | h6-2027-03-09-math-058-r2-q4 | 待重写 |
+| h6-2027-03-09-math-058-r2 | h6-2027-03-09-math-058-r2-q5 | 待重写 |
+| h6-2027-02-20-cs-083-r2 | h6-2027-02-20-cs-083-r2-q1 | 待重写 |
+| h6-2027-02-20-cs-083-r2 | h6-2027-02-20-cs-083-r2-q2 | 待重写 |
+| h6-2027-02-20-cs-083-r2 | h6-2027-02-20-cs-083-r2-q4 | 待重写 |
+| h6-2027-02-20-cs-083-r2 | h6-2027-02-20-cs-083-r2-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-088.json | cs-088-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-088.json | cs-088-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-088.json | cs-088-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-088.json | cs-088-a2 | 待重写 |
+| drafts/quiz-rework/cs/cs-088.json | cs-088-a3 | 待重写 |
+| drafts/quiz-rework/cs/cs-088.json | cs-088-a4 | 待重写 |
+| drafts/quiz-rework/cs/cs-088.json | cs-088-c1 | 待重写 |
+| drafts/quiz-rework/cs/cs-088.json | cs-088-c3 | 待重写 |
+| h6-2027-02-12-cs-096-s0 | h6-2027-02-12-cs-096-s0-q1 | 待重写 |
+| h6-2027-02-12-cs-096-s0 | h6-2027-02-12-cs-096-s0-q2 | 待重写 |
+| h6-2027-02-12-cs-096-s0 | h6-2027-02-12-cs-096-s0-q3 | 待重写 |
+| h6-2027-02-12-cs-096-s0 | h6-2027-02-12-cs-096-s0-q4 | 待重写 |
+| h6-2027-02-12-cs-096-s0 | h6-2027-02-12-cs-096-s0-q5 | 待重写 |
+| h6-2026-11-28-cs-100-s1 | h6-2026-11-28-cs-100-s1-q1 | 待重写 |
+| h6-2026-11-28-cs-100-s1 | h6-2026-11-28-cs-100-s1-q2 | 待重写 |
+| h6-2026-11-28-cs-100-s1 | h6-2026-11-28-cs-100-s1-q3 | 待重写 |
+| h6-2026-11-28-cs-100-s1 | h6-2026-11-28-cs-100-s1-q4 | 待重写 |
+| h6-2026-11-28-cs-100-s1 | h6-2026-11-28-cs-100-s1-q5 | 待重写 |
+| h6-2027-05-21-os-keep-w20 | h6-2027-05-21-os-keep-w20-q1 | 待重写 |
+| h6-2027-05-21-os-keep-w20 | h6-2027-05-21-os-keep-w20-q2 | 待重写 |
+| h6-2027-05-21-os-keep-w20 | h6-2027-05-21-os-keep-w20-q3 | 待重写 |
+| h6-2027-05-21-os-keep-w20 | h6-2027-05-21-os-keep-w20-q4 | 待重写 |
+| drafts/quiz-rework/cs/cs-113.json | cs-113-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-113.json | cs-113-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-113.json | cs-113-q3 | 待重写 |
+| drafts/quiz-rework/cs/cs-113.json | cs-113-a1 | 待重写 |
+| drafts/quiz-rework/cs/cs-113.json | cs-113-a3 | 待重写 |
+| drafts/quiz-rework/cs/cs-113.json | cs-113-a4 | 待重写 |
+| drafts/quiz-rework/cs/cs-113.json | cs-113-c2 | 待重写 |
+| h6-2026-10-28-cs-118-1 | h6-2026-10-28-cs-118-1-q1 | 待重写 |
+| h6-2026-10-28-cs-118-1 | h6-2026-10-28-cs-118-1-q2 | 待重写 |
+| h6-2026-10-28-cs-118-1 | h6-2026-10-28-cs-118-1-q3 | 待重写 |
+| h6-2026-10-28-cs-118-1 | h6-2026-10-28-cs-118-1-q4 | 待重写 |
+| h6-2026-10-28-cs-118-1 | h6-2026-10-28-cs-118-1-q5 | 待重写 |
+| h6-2027-01-18-cs-122-r2 | h6-2027-01-18-cs-122-r2-q1 | 待重写 |
+| h6-2027-01-18-cs-122-r2 | h6-2027-01-18-cs-122-r2-q2 | 待重写 |
+| h6-2027-01-18-cs-122-r2 | h6-2027-01-18-cs-122-r2-q3 | 待重写 |
+| h6-2026-11-16-english-vocab-keep-w47 | h6-2026-11-16-english-vocab-keep-w47-q1 | 待重写 |
+| h6-2026-11-16-english-vocab-keep-w47 | h6-2026-11-16-english-vocab-keep-w47-q2 | 待重写 |
+| h6-2026-11-16-english-vocab-keep-w47 | h6-2026-11-16-english-vocab-keep-w47-q3 | 待重写 |
+| h6-2026-11-16-english-vocab-keep-w47 | h6-2026-11-16-english-vocab-keep-w47-q4 | 待重写 |
+| h6-2026-11-16-english-vocab-keep-w47 | h6-2026-11-16-english-vocab-keep-w47-q5 | 待重写 |
+| h6-2027-07-02-english-vocab-keep-w26 | h6-2027-07-02-english-vocab-keep-w26-q1 | 待重写 |
+| h6-2027-07-02-english-vocab-keep-w26 | h6-2027-07-02-english-vocab-keep-w26-q2 | 待重写 |
+| h6-2027-07-02-english-vocab-keep-w26 | h6-2027-07-02-english-vocab-keep-w26-q3 | 待重写 |
+| h6-2027-07-02-english-vocab-keep-w26 | h6-2027-07-02-english-vocab-keep-w26-q4 | 待重写 |
+| h6-2027-07-02-english-vocab-keep-w26 | h6-2027-07-02-english-vocab-keep-w26-q5 | 待重写 |
+| r6-2026-10-18-english-134 | r6-2026-10-18-english-134-q1 | 待重写 |
+| r6-2026-10-18-english-134 | r6-2026-10-18-english-134-q2 | 待重写 |
+| drafts/quiz-rework/english/english-138.json | english-138-q1 | 待重写 |
+| drafts/quiz-rework/english/english-138.json | english-138-q2 | 待重写 |
+| drafts/quiz-rework/english/english-138.json | english-138-a3 | 待重写 |
+| h6-2027-01-07-cpp-keep-w1 | h6-2027-01-07-cpp-keep-w1-q1 | 待重写 |
+| h6-2027-01-07-cpp-keep-w1 | h6-2027-01-07-cpp-keep-w1-q2 | 待重写 |
+| h6-2027-01-07-cpp-keep-w1 | h6-2027-01-07-cpp-keep-w1-q3 | 待重写 |
+| h6-2027-01-07-cpp-keep-w1 | h6-2027-01-07-cpp-keep-w1-q4 | 待重写 |
+| h6-2027-01-07-cpp-keep-w1 | h6-2027-01-07-cpp-keep-w1-q5 | 待重写 |
+| h6-2026-12-11-cpp-068-r2 | h6-2026-12-11-cpp-068-r2-q1 | 待重写 |
+| h6-2026-12-11-cpp-068-r2 | h6-2026-12-11-cpp-068-r2-q3 | 待重写 |
+| h6-2026-12-11-cpp-068-r2 | h6-2026-12-11-cpp-068-r2-q4 | 待重写 |
+| h6-2026-12-11-cpp-068-r2 | h6-2026-12-11-cpp-068-r2-q5 | 待重写 |
+| h6-2027-07-01-politics-144-s0 | h6-2027-07-01-politics-144-s0-q1 | 待重写 |
+| h6-2027-07-01-politics-144-s0 | h6-2027-07-01-politics-144-s0-q2 | 待重写 |
+| h6-2027-07-01-politics-144-s0 | h6-2027-07-01-politics-144-s0-q3 | 待重写 |
+| h6-2027-07-01-politics-144-s0 | h6-2027-07-01-politics-144-s0-q4 | 待重写 |
+| h6-2027-07-01-politics-144-s0 | h6-2027-07-01-politics-144-s0-q5 | 待重写 |
+| drafts/quiz-rework/politics/politics-149.json | politics-149-q1 | 待重写 |
+| drafts/quiz-rework/politics/politics-149.json | politics-149-q2 | 待重写 |
+| drafts/quiz-rework/politics/politics-149.json | politics-149-q3 | 待重写 |
+| drafts/quiz-rework/politics/politics-149.json | politics-149-a1 | 待重写 |
+| drafts/quiz-rework/politics/politics-149.json | politics-149-a4 | 待重写 |
+| drafts/quiz-rework/politics/politics-149.json | politics-149-c1 | 待重写 |
+| drafts/quiz-rework/politics/politics-149.json | politics-149-c3 | 待重写 |
+| h6-2027-05-02-math-010-r2 | h6-2027-05-02-math-010-r2-q1 | 待重写 |
+| h6-2027-05-02-math-010-r2 | h6-2027-05-02-math-010-r2-q3 | 待重写 |
+| h6-2027-05-02-math-010-r2 | h6-2027-05-02-math-010-r2-q4 | 待重写 |
+| h6-2027-05-02-math-010-r2 | h6-2027-05-02-math-010-r2-q5 | 待重写 |
+| drafts/quiz-rework/math/math-025.json | math-025-q1 | 待重写 |
+| drafts/quiz-rework/math/math-025.json | math-025-q2 | 待重写 |
+| drafts/quiz-rework/math/math-025.json | math-025-a1 | 待重写 |
+| drafts/quiz-rework/math/math-025.json | math-025-a2 | 待重写 |
+| drafts/quiz-rework/math/math-025.json | math-025-a3 | 待重写 |
+| drafts/quiz-rework/math/math-025.json | math-025-a4 | 待重写 |
+| drafts/quiz-rework/math/math-025.json | math-025-c3 | 待重写 |
+| h6-2026-12-07-math-030-s0 | h6-2026-12-07-math-030-s0-q1 | 待重写 |
+| h6-2026-12-07-math-030-s0 | h6-2026-12-07-math-030-s0-q2 | 待重写 |
+| h6-2026-12-07-math-030-s0 | h6-2026-12-07-math-030-s0-q3 | 待重写 |
+| h6-2026-12-07-math-030-s0 | h6-2026-12-07-math-030-s0-q4 | 待重写 |
+| h6-2026-12-07-math-030-s0 | h6-2026-12-07-math-030-s0-q5 | 待重写 |
+| h6-2027-07-06-linear-keep-w27 | h6-2027-07-06-linear-keep-w27-q1 | 待重写 |
+| h6-2027-07-06-linear-keep-w27 | h6-2027-07-06-linear-keep-w27-q2 | 待重写 |
+| h6-2027-07-06-linear-keep-w27 | h6-2027-07-06-linear-keep-w27-q4 | 待重写 |
+| h6-2027-07-06-linear-keep-w27 | h6-2027-07-06-linear-keep-w27-q5 | 待重写 |
+| drafts/quiz-rework/math/math-050.json | math-050-q1 | 待重写 |
+| drafts/quiz-rework/math/math-050.json | math-050-q2 | 待重写 |
+| drafts/quiz-rework/math/math-050.json | math-050-q3 | 待重写 |
+| drafts/quiz-rework/math/math-050.json | math-050-a1 | 待重写 |
+| drafts/quiz-rework/math/math-050.json | math-050-a2 | 待重写 |
+| drafts/quiz-rework/math/math-050.json | math-050-a3 | 待重写 |
+| h6-2027-01-31-math-059-s0 | h6-2027-01-31-math-059-s0-q1 | 待重写 |
+| h6-2027-01-31-math-059-s0 | h6-2027-01-31-math-059-s0-q2 | 待重写 |
+| h6-2027-01-31-math-059-s0 | h6-2027-01-31-math-059-s0-q4 | 待重写 |
+| h6-2027-01-28-cs-084-s0 | h6-2027-01-28-cs-084-s0-q3 | 待重写 |
+| h6-2027-01-28-cs-084-s0 | h6-2027-01-28-cs-084-s0-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-089.json | cs-089-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-089.json | cs-089-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-089.json | cs-089-a2 | 待重写 |
+| drafts/quiz-rework/cs/cs-089.json | cs-089-a4 | 待重写 |
+| h6-2027-06-03-cs-096-r2 | h6-2027-06-03-cs-096-r2-q1 | 待重写 |
+| h6-2027-06-03-cs-096-r2 | h6-2027-06-03-cs-096-r2-q2 | 待重写 |
+| h6-2027-06-03-cs-096-r2 | h6-2027-06-03-cs-096-r2-q3 | 待重写 |
+| h6-2027-06-03-cs-096-r2 | h6-2027-06-03-cs-096-r2-q4 | 待重写 |
+| h6-2027-06-03-cs-096-r2 | h6-2027-06-03-cs-096-r2-q5 | 待重写 |
+| h6-2026-11-29-cs-100-s2 | h6-2026-11-29-cs-100-s2-q1 | 待重写 |
+| h6-2026-11-29-cs-100-s2 | h6-2026-11-29-cs-100-s2-q2 | 待重写 |
+| h6-2026-11-29-cs-100-s2 | h6-2026-11-29-cs-100-s2-q3 | 待重写 |
+| h6-2026-11-29-cs-100-s2 | h6-2026-11-29-cs-100-s2-q4 | 待重写 |
+| h6-2026-11-29-cs-100-s2 | h6-2026-11-29-cs-100-s2-q5 | 待重写 |
+| h6-2027-05-27-os-keep-w21 | h6-2027-05-27-os-keep-w21-q1 | 待重写 |
+| h6-2027-05-27-os-keep-w21 | h6-2027-05-27-os-keep-w21-q2 | 待重写 |
+| h6-2027-05-27-os-keep-w21 | h6-2027-05-27-os-keep-w21-q3 | 待重写 |
+| h6-2027-05-27-os-keep-w21 | h6-2027-05-27-os-keep-w21-q4 | 待重写 |
+| h6-2027-05-27-os-keep-w21 | h6-2027-05-27-os-keep-w21-q5 | 待重写 |
+| drafts/quiz-rework/cs/cs-114.json | cs-114-q1 | 待重写 |
+| drafts/quiz-rework/cs/cs-114.json | cs-114-q2 | 待重写 |
+| drafts/quiz-rework/cs/cs-114.json | cs-114-q3 | 待重写 |
+| h6-2027-01-06-cs-118-r2 | h6-2027-01-06-cs-118-r2-q1 | 待重写 |
+| h6-2027-01-06-cs-118-r2 | h6-2027-01-06-cs-118-r2-q2 | 待重写 |
+| h6-2027-01-06-cs-118-r2 | h6-2027-01-06-cs-118-r2-q3 | 待重写 |
+| h6-2027-01-06-cs-118-r2 | h6-2027-01-06-cs-118-r2-q4 | 待重写 |
+| h6-2027-01-06-cs-118-r2 | h6-2027-01-06-cs-118-r2-q5 | 待重写 |
+| h6-2026-12-15-cs-123-s0 | h6-2026-12-15-cs-123-s0-q1 | 待重写 |
+| h6-2026-12-15-cs-123-s0 | h6-2026-12-15-cs-123-s0-q2 | 待重写 |
+| h6-2026-12-15-cs-123-s0 | h6-2026-12-15-cs-123-s0-q3 | 待重写 |
+| h6-2026-12-15-cs-123-s0 | h6-2026-12-15-cs-123-s0-q5 | 待重写 |
+| h6-2026-11-23-english-vocab-keep-w48 | h6-2026-11-23-english-vocab-keep-w48-q1 | 待重写 |
+| h6-2026-11-23-english-vocab-keep-w48 | h6-2026-11-23-english-vocab-keep-w48-q2 | 待重写 |
+| h6-2026-11-23-english-vocab-keep-w48 | h6-2026-11-23-english-vocab-keep-w48-q3 | 待重写 |
+| h6-2026-11-23-english-vocab-keep-w48 | h6-2026-11-23-english-vocab-keep-w48-q4 | 待重写 |
+| h6-2026-11-23-english-vocab-keep-w48 | h6-2026-11-23-english-vocab-keep-w48-q5 | 待重写 |
+| r6-2026-10-23-english-129 | r6-2026-10-23-english-129-q1 | 待重写 |
+| r6-2026-10-23-english-129 | r6-2026-10-23-english-129-q3 | 待重写 |
+| r6-2026-10-23-english-129 | r6-2026-10-23-english-129-q4 | 待重写 |
+| r6-2026-10-23-english-129 | r6-2026-10-23-english-129-q5 | 待重写 |
+| r6-2026-10-19-english-134 | r6-2026-10-19-english-134-q1 | 待重写 |
+| r6-2026-10-19-english-134 | r6-2026-10-19-english-134-q5 | 待重写 |
+| drafts/quiz-rework/english/english-139.json | english-139-q1 | 待重写 |
+| drafts/quiz-rework/english/english-139.json | english-139-q2 | 待重写 |
+| drafts/quiz-rework/english/english-139.json | english-139-a4 | 待重写 |
+| h6-2027-01-13-cpp-keep-w2 | h6-2027-01-13-cpp-keep-w2-q1 | 待重写 |
+| h6-2027-01-13-cpp-keep-w2 | h6-2027-01-13-cpp-keep-w2-q2 | 待重写 |
+| h6-2027-01-13-cpp-keep-w2 | h6-2027-01-13-cpp-keep-w2-q3 | 待重写 |
+| h6-2027-01-13-cpp-keep-w2 | h6-2027-01-13-cpp-keep-w2-q4 | 待重写 |
+| h6-2027-01-13-cpp-keep-w2 | h6-2027-01-13-cpp-keep-w2-q5 | 待重写 |
+| h6-2026-10-30-cpp-069 | h6-2026-10-30-cpp-069-q1 | 待重写 |
+| h6-2026-10-30-cpp-069 | h6-2026-10-30-cpp-069-q2 | 待重写 |
+| h6-2026-10-30-cpp-069 | h6-2026-10-30-cpp-069-q3 | 待重写 |
+| h6-2026-10-30-cpp-069 | h6-2026-10-30-cpp-069-q4 | 待重写 |
+| h6-2026-10-30-cpp-069 | h6-2026-10-30-cpp-069-q5 | 待重写 |
+| h6-2027-07-02-politics-145-s0 | h6-2027-07-02-politics-145-s0-q1 | 待重写 |
+| h6-2027-07-02-politics-145-s0 | h6-2027-07-02-politics-145-s0-q2 | 待重写 |
+| h6-2027-07-02-politics-145-s0 | h6-2027-07-02-politics-145-s0-q3 | 待重写 |
+| h6-2027-07-02-politics-145-s0 | h6-2027-07-02-politics-145-s0-q4 | 待重写 |
+| h6-2027-07-02-politics-145-s0 | h6-2027-07-02-politics-145-s0-q5 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-q1 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-q2 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-q3 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-a1 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-a2 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-a3 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-a4 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-c1 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-c2 | 待重写 |
+| drafts/quiz-rework/politics/politics-150.json | politics-150-c3 | 待重写 |
 
 ## 六、缺陷类型频次（阶段一 issueTypes）
 
 | 缺陷类型 | 次数 |
 |---|---:|
-| 难度低于中等 | 559 |
-| 定义原句识别 | 268 |
-| 公式直接代入 | 166 |
+| 难度低于中等 | 1221 |
+| 定义原句识别 | 542 |
+| 公式直接代入 | 286 |
+| 跨卷换皮重复 | 121 |
 | difficulty 标签已废止 | 104 |
+| 干扰项荒谬 | 98 |
+| 多选三真一假 | 87 |
+| 干扰项明显无关 | 78 |
 | 难度接近中等下沿 | 61 |
 | difficulty=1 已废止 | 59 |
+| 解析错因陈述与数值不符 | 58 |
+| 干扰项错因与数值对不上 | 55 |
+| 答案由措辞直接暴露 | 49 |
 | 干扰项错因质量偏弱 | 47 |
-| 干扰项荒谬 | 41 |
+| 同卷泄题 | 42 |
+| 同卷重复 | 42 |
+| 低于中等 | 41 |
+| 明显无关的干扰项 | 39 |
 | 槽位不符 | 38 |
+| 干扰项明显荒谬 | 36 |
+| 与兄弟卷换皮重复 | 35 |
 | 低于中等难度 | 34 |
 | 与兄弟卷同知识点重复 | 31 |
 | 难度标签 difficulty=1 | 30 |
-| 跨卷换皮重复 | 28 |
 | 难度标签为 1 | 28 |
-| 与兄弟卷换皮重复 | 26 |
 | difficulty 标签偏低 | 25 |
 | 难度处于中等下沿 | 25 |
+| 明显无关干扰项 | 25 |
+| 多选三真一假型 | 24 |
 | 与兄弟卷同构换皮 | 23 |
 | 难度标签为已废止的 1 | 23 |
+| 泛泛学习建议 | 22 |
 | 槽位偏低 | 22 |
-| 同卷泄题 | 21 |
 | 干扰项质量偏弱 | 21 |
+| 干扰项明显不成立 | 21 |
+| 正确项同一结论复述 | 21 |
 | 标签与内容不一致 | 20 |
+| 干扰项一眼可辨 | 20 |
 | 难度标签违规(difficulty=1 简单档) | 18 |
-| 干扰项明显无关 | 17 |
+| 题干直接给出关键中间结果 | 16 |
+| 同卷换皮重复 | 15 |
+| 只改数字 | 15 |
 | 多选正确项多为命题复述 | 15 |
+| 答案由措辞与长度暴露 | 15 |
 | 学术错误 | 14 |
 | 与同卷 q5 重复 | 14 |
-| 只改数字 | 13 |
 | 难度标签违规(difficulty=1 已废止) | 12 |
-| 明显无关干扰项 | 12 |
 | 与 q1 同族 | 12 |
-| 干扰项一眼可辨 | 12 |
+| 难度贴线 | 12 |
+| 背过词的成员判断 | 11 |
 | difficulty 标签 1 | 11 |
+| 难度标签与接入闸门冲突 | 11 |
+| 接入闸门：difficulty=1（简单题已废止） | 11 |
 | 任务粒度冲突 | 10 |
 | difficulty 标签已废止（校验器 FAIL） | 10 |
 | 正确项措辞偏长（轻度泄题） | 10 |
 | 与兄弟卷同型 | 10 |
+| 与本卷前四题重复 | 10 |
 | 多选 3/4 正确项猜中率偏高 | 9 |
 | 与同卷换皮重复 | 9 |
 | 解析错因与选项值矛盾 | 9 |
 | 难度标签与内容不一致 | 9 |
-| 解析错因陈述与数值不符 | 9 |
 | 概念清单式多选 | 9 |
+| 难度标签为1（简单） | 9 |
+| 多选三真一假结构 | 9 |
+| difficulty标签为1 | 9 |
+| 干扰项偏弱 | 8 |
 | 标签偏低 | 8 |
 | difficulty 标签为 1（_SPEC.md 已废止该档） | 8 |
 | 三真一假的真值结构偏易猜 | 8 |
 | 卷内重复 | 8 |
-| 答案由措辞直接暴露 | 8 |
 | 背表即可作答 | 8 |
 | 选项长度泄题 | 8 |
 | 多选错项固定在末位 | 8 |
+| 与基础卷同知识点重复 | 8 |
+| 答案键与解析自相矛盾 | 8 |
 | 答案由荒谬干扰项排除确定 | 8 |
+| 跨卷同模板 | 8 |
+| 答案由题干直接给出 | 8 |
+| 词表为自编无法核已学范围 | 8 |
 | 答案由长度暴露 | 7 |
+| 答案由措辞暴露 | 7 |
 | 卷内泄题 | 7 |
 | manifest difficulty 标签低于内容 | 7 |
 | 新增思维要求不足 | 7 |
 | 与兄弟卷同考点 | 7 |
+| 定义原句复述 | 7 |
 | 正确项措辞偏长 | 6 |
 | 简单槽位内容不足 | 6 |
 | 干扰项强度偏弱 | 6 |
@@ -1129,13 +2001,13 @@
 | 干扰项含荒谬项（可排除法速答） | 6 |
 | 与 q2 同族 | 6 |
 | 素材重复 | 6 |
-| 同卷重复 | 6 |
 | 解析错因表述错误 | 6 |
-| 干扰项错因与数值对不上 | 6 |
-| 与本卷前四题重复 | 6 |
-| 泛泛学习建议 | 5 |
-| 答案由措辞暴露 | 5 |
+| 干扰项无效 | 6 |
+| 难度标签为1违反节点0简单口径 | 6 |
+| 难度标签违反规范（difficulty=1） | 6 |
+| 难度标签低于下限（difficulty=1） | 6 |
 | 机械单步运算 | 5 |
+| 解析错因表述不精确 | 5 |
 | 范围/任务粒度冲突 | 5 |
 | 干扰项荒谬、无真实误解路径 | 5 |
 | 解析错因与选项值不符 | 5 |
@@ -1149,6 +2021,13 @@
 | 与知识点稿换皮重复 | 5 |
 | 与兄弟卷同题重复 | 5 |
 | 与二轮卷同考点换皮 | 5 |
+| 多选三真一假降级为排除 | 5 |
+| 题干缺约定致歧义 | 5 |
+| 多选三真一假型结构 | 5 |
+| 接入闸门报错（difficulty=1） | 5 |
+| 题干与选项全英文违反英语卷中文题干规范 | 5 |
+| 难度标签偏高（c槽位未达三步以上推导） | 5 |
+| 多选三真一假（唯一错项荒谬，多选退化为排除） | 5 |
 | difficulty 标签与内容不符 | 4 |
 | 难度标签偏高 | 4 |
 | 机械匹配（题干即词表句直译） | 4 |
@@ -1157,12 +2036,10 @@
 | 结论原句识别 | 4 |
 | 解析错因不成立 | 4 |
 | 词义回忆式选义 | 4 |
-| 解析错因表述不精确 | 4 |
 | 语境推理缺失 | 4 |
 | 机械套公式 | 4 |
 | 非考研同型内容 | 4 |
 | 无推理量 | 4 |
-| 明显无关的干扰项 | 4 |
 | 定义原句识别（背过词根即可作答） | 4 |
 | 推理量偏低 | 4 |
 | 题干直接给出中文义项 | 4 |
@@ -1178,7 +2055,6 @@
 | 题干自带待排除的误判方向 | 4 |
 | 例句过短、判别量小 | 4 |
 | 与兄弟卷 s0 同题型模板 | 4 |
-| 干扰项明显不成立 | 4 |
 | 词义直查（背过词即答） | 4 |
 | 干扰项与语境无关联 | 4 |
 | 目标词未被真正考查 | 4 |
@@ -1187,12 +2063,19 @@
 | 解析错因与数值不对应 | 4 |
 | 概念清单式判断 | 4 |
 | 无代码或数据支撑 | 4 |
+| 义项识别低于中等 | 4 |
+| 同卷四题同构（只换考点） | 4 |
+| 同卷结构同构 | 4 |
+| 同卷同知识点重复 | 4 |
+| 排除荒谬项 | 4 |
+| 难度标签 difficulty=1 已废止 | 4 |
+| 同卷换皮重复（q1~q4 同构） | 4 |
+| 泛泛学习建议（方法论问答） | 4 |
 | 解析有错（按 AUDIT_CRITERIA 第一节口径不计通过） | 3 |
 | 错因与选项数值不匹配 | 3 |
 | 定义级识别 | 3 |
 | 干扰项明显与原文相反 | 3 |
 | 与 q1 考点重复 | 3 |
-| 干扰项偏弱 | 3 |
 | 正确项偏长 | 3 |
 | 定理直接复述 | 3 |
 | 与 curriculum 节点 pitfall 同题 | 3 |
@@ -1206,6 +2089,7 @@
 | 定义原句识别（部分选项） | 3 |
 | 规则原句识别 | 3 |
 | 目标技能可被绕开 | 3 |
+| 与同卷 q1 重复 | 3 |
 | 与同卷 q1、q2 重复 | 3 |
 | 与知识点稿素材重复 | 3 |
 | 答案错误 | 3 |
@@ -1221,15 +2105,34 @@
 | 违反难度 1 废止 | 3 |
 | 槽位要求未满足 | 3 |
 | 干扰项错因表述不精确 | 3 |
+| 干扰项错因不可复算 | 3 |
 | 与兄弟卷命题重复 | 3 |
 | 构词法片段义识别 | 3 |
 | 选项措辞暴露答案 | 3 |
 | 标签与实际难度不一致 | 3 |
+| 结论识别 | 3 |
 | 与同节点任务卷同构换皮 | 3 |
 | 答案由选项括注直接暴露 | 3 |
+| 与本卷q5泄题 | 3 |
+| 答案由长度或措辞直接暴露 | 3 |
+| 同一结论的命题复述 | 3 |
+| 同卷三题同构（只换考点） | 3 |
+| 题干缺少必要区分 | 3 |
+| 与节点稿同型重复 | 3 |
+| 当前知识挂名 | 3 |
+| 多选三真一假型风险 | 3 |
+| 选项雷同 | 3 |
+| 同卷自我泄题 | 3 |
+| 记忆性判断 | 3 |
+| 同卷轻度泄题 | 3 |
+| 节点易错点原句复述 | 3 |
+| 多选三真一假型成规模缺陷 | 3 |
+| 正确项与错误项非互斥判断 | 3 |
+| 难度标签（3）与内容明显不符 | 3 |
 | 情境不承载推理 | 2 |
 | 答案下标错误 | 2 |
 | 与 q2 同型 | 2 |
+| 干扰项近似重复 | 2 |
 | 错因推不出所标值 | 2 |
 | 难度标签与内容一致但低于门槛 | 2 |
 | 错项双重错误过于明显 | 2 |
@@ -1240,23 +2143,22 @@
 | 错因表述不严谨 | 2 |
 | 与 q5 选项重复 | 2 |
 | 与 q3 换皮重复 | 2 |
+| 否定问法 | 2 |
 | 无概念辨析 | 2 |
 | 与 q5 重复 | 2 |
 | 与任务性质不匹配 | 2 |
 | 例句偏短 | 2 |
-| 干扰项明显荒谬 | 2 |
+| 泛泛方法建议 | 2 |
 | 定理清单复述 | 2 |
 | 错误选项来源不可证 | 2 |
 | 解析数值错误 | 2 |
 | 干扰项同源 | 2 |
 | 解析含位置指代 | 2 |
-| 同卷换皮重复 | 2 |
 | 正确项措辞不严谨 | 2 |
 | 三个正确项为性质复述 | 2 |
 | 两个错误项属明显无关的荒谬项，区分度不足 | 2 |
 | 干扰项质量不足 | 2 |
 | difficulty=1（_SPEC.md 已废止该档） | 2 |
-| 背过词的成员判断 | 2 |
 | 与考研同型题差距明显 | 2 |
 | 成员判断式提问 | 2 |
 | 术语原句识别 | 2 |
@@ -1288,8 +2190,8 @@
 | 与 a3 同族 | 2 |
 | 未增加新思维要求 | 2 |
 | 与同卷同型重复 | 2 |
+| 与同卷 q2 同构换皮 | 2 |
 | 题面条件不足 | 2 |
-| 与同卷 q1 重复 | 2 |
 | 与兄弟卷结论重复 | 2 |
 | 与兄弟卷素材重复 | 2 |
 | 与同卷 q2、q3 重复 | 2 |
@@ -1318,12 +2220,11 @@
 | 与 q1 同型 | 2 |
 | 背公式即可作答 | 2 |
 | 槽位部分不符 | 2 |
-| 干扰项错因不可复算 | 2 |
 | 同卷素材重复 | 2 |
 | 与同节点知识点稿换皮重复 | 2 |
 | 槽位难度不符 | 2 |
-| 答案键与解析自相矛盾 | 2 |
 | 结构分析存在双解风险 | 2 |
+| 正确项一眼可辨 | 2 |
 | 多选正确项比例过高 | 2 |
 | 选项为二乘二穷举排列 | 2 |
 | 干扰项错因依据偏弱 | 2 |
@@ -1333,7 +2234,48 @@
 | 多选正确项均为命题复述 | 2 |
 | 答案由长度与完整度直接暴露 | 2 |
 | 与同节点任务卷同题干重复 | 2 |
+| 答案键指向错误选项 | 2 |
 | 与兄弟卷同型重复 | 2 |
+| 与知识点稿cs-114-a4换皮重复 | 2 |
+| 与本卷q1q4泄题 | 2 |
+| 与活题泄题 | 2 |
+| 短材料不足以支撑中等推理 | 2 |
+| 与本卷q1q2同型换皮重复 | 2 |
+| 与同卷 q1 考点重复 | 2 |
+| 解析错因陈述与事实不符 | 2 |
+| 与节点稿同题重复 | 2 |
+| 干扰项自相矛盾 | 2 |
+| 答案由长度与措辞直接暴露 | 2 |
+| 与 q3 同构换皮 | 2 |
+| 标签与实测难度不一致 | 2 |
+| 干扰项错因表述不唯一 | 2 |
+| 跨题换皮重复 | 2 |
+| 题干复述风险 | 2 |
+| 机械手算 | 2 |
+| 与同卷其它题内容重复 | 2 |
+| 节点级模板重复 | 2 |
+| 词根词缀拆解退化为背诵 | 2 |
+| 与同卷c1同模板 | 2 |
+| 与同卷a1同模板 | 2 |
+| 结论辨析（定义原句级） | 2 |
+| 结论辨析（教材对比句的直白错解） | 2 |
+| 正确项措辞暴露倾向（唯一非绝对表述项） | 2 |
+| 与兄弟卷最小示例家族重复 | 2 |
+| 成员判断/查表题 | 2 |
+| schema 违规：difficulty=1 已废止 | 2 |
+| 同卷同构 | 2 |
+| 难度档位已废止 | 2 |
+| 多选答案键重复 | 2 |
+| 同文件内母题重复 | 2 |
+| 干扰项过弱 | 2 |
+| 干扰项为算术滑档 | 2 |
+| 答案由长度直接暴露 | 2 |
+| 两个干扰项明显无关 | 2 |
+| 解析引用本卷词表外的例词 | 2 |
+| difficulty 标签违反 _SPEC（实测 1，应为 2） | 2 |
+| 定义/术语识别 | 2 |
+| 答案由措辞/版式直接暴露 | 2 |
+| 跨卷换皮重复（r6-2026-10-22-cpp-067-q3/q4） | 2 |
 | 选项无推理量 | 1 |
 | 与任务卷 h6-2027-01-01-math-001-r2-q2 换皮 | 1 |
 | 选项靠自相矛盾排除 | 1 |
@@ -1361,7 +2303,6 @@
 | 选项长度偏斜 | 1 |
 | 与 q3 同型 | 1 |
 | 与前四题泄题 | 1 |
-| 干扰项近似重复 | 1 |
 | 与 q4 同型换皮 | 1 |
 | 错因措辞不严谨 | 1 |
 | 解析措辞多此一语 | 1 |
@@ -1437,11 +2378,9 @@
 | 路数未成为必答项 | 1 |
 | 与 q4 主线重叠 | 1 |
 | 与 q1 主线重叠 | 1 |
-| 否定问法 | 1 |
 | 缺概念辨析 | 1 |
 | 纯数值记忆 | 1 |
 | 与 q3 选项 1 重复 | 1 |
-| 泛泛方法建议 | 1 |
 | 题目类型为阅读最易档 | 1 |
 | 立场信号偏弱 | 1 |
 | 干扰项区分度一般 | 1 |
@@ -2090,7 +3029,6 @@
 | 教材标准例题 | 1 |
 | 二阶偏导范围待确认 | 1 |
 | 与同卷 q3 同构换皮 | 1 |
-| 与同卷 q2 同构换皮 | 1 |
 | 干扰项跨题重复 | 1 |
 | 与同卷 q1、q4 重复 | 1 |
 | 正确项可猜 | 1 |
@@ -2396,7 +3334,6 @@
 | 与兄弟卷 r2-q1 同知识点重复 | 1 |
 | 与兄弟卷 r2-q3、r2-q4 同知识点重复 | 1 |
 | 与兄弟卷 r2-q2 同构换皮 | 1 |
-| 与基础卷同知识点重复 | 1 |
 | 与基础卷 s2-q1、s2-q4 同知识点重复 | 1 |
 | 与基础卷同题换皮 | 1 |
 | 与基础卷同构换皮 | 1 |
@@ -2466,7 +3403,6 @@
 | 与兄弟卷只改数字 | 1 |
 | 词形透明度导致语境推断被短路 | 1 |
 | 解析检验法不足以排除干扰项 | 1 |
-| 正确项一眼可辨 | 1 |
 | 题面缺 include 指令（自包含性不足） | 1 |
 | 题面未标注语言标准版本 | 1 |
 | 题面缺类型定义（自包含性不足） | 1 |
@@ -2551,10 +3487,8 @@
 | 只换包装 | 1 |
 | 与同卷 a1 同构 | 1 |
 | 干扰项本身为真命题 | 1 |
-| 答案键指向错误选项 | 1 |
 | 正式资产同样带错键 | 1 |
 | 与同卷 q4 重复 | 1 |
-| 结论识别 | 1 |
 | 缺少可计算的判据 | 1 |
 | 与同卷 q1/q2 重复 | 1 |
 | 干扰项明显可排除 | 1 |
@@ -2577,14 +3511,576 @@
 | 与任务卷同型换皮 | 1 |
 | 与本卷 q1 重复 | 1 |
 | 正确项可凭背诵教材原句直接得出 | 1 |
+| 解析按序号引用选项 | 1 |
+| 解析复算数值不准确 | 1 |
+| 与本卷q1q2q3泄题 | 1 |
+| 与本卷q2q4同模板换皮重复 | 1 |
+| 与本卷q1q4同模板换皮重复 | 1 |
+| 与本卷q1q2同模板换皮重复 | 1 |
+| 与知识点稿cs-081-q2换皮重复 | 1 |
+| 与知识点稿cs-106-q2换皮重复 | 1 |
+| 与本卷q1q2泄题 | 1 |
+| 干扰项被题干直接排除 | 1 |
+| 与知识点稿cs-114-c3换皮重复 | 1 |
+| 与知识点稿cs-114-q2泄题 | 1 |
+| 与知识点稿cs-120-q1换皮重复 | 1 |
+| 干扰项同类可一并排除 | 1 |
+| 与本卷q1q2q4泄题 | 1 |
+| 规则直接套用（by＋时间点→完成时） | 1 |
+| 与同卷 q2/q3/q4 重复 | 1 |
+| 解析逐项复述选项原文 | 1 |
+| 与基础卷换皮重复（同一句式同一考点） | 1 |
+| 答案由材料措辞直接暴露 | 1 |
+| 与同卷 q1/q2/q3 重复 | 1 |
+| 同卷四题同构（只换被定义对象） | 1 |
+| 正确项表述不严谨 | 1 |
+| 正确项表述不完整（漏刷新） | 1 |
+| manifest 自述与实读不符 | 1 |
+| 同卷难度不均 | 1 |
+| 同节点知识点稿已用更好形式考同一考点 | 1 |
+| 与基础卷换皮重复（选项命题几乎逐字相同） | 1 |
+| 事实回忆（原句识别） | 1 |
+| 题干数字为装饰未参与推理 | 1 |
+| 干扰项较易排除（本题处于中等下限） | 1 |
+| 难度低于中等（选项为互斥事实的罗列） | 1 |
+| 解析错因陈述与实际机制不符 | 1 |
+| 难度低于中等（正确项为著名惯用法识别） | 1 |
+| 与同卷 q3 考点重叠 | 1 |
+| 解析未区分「最坏单次」与「均摊」的可证伪性 | 1 |
+| 干扰项自身内部不自洽 | 1 |
+| 难度中等但题面未给足推理空间 | 1 |
+| 干扰项自身内部不自洽（次数序列非单调） | 1 |
+| 难度中等但错项质量不足 | 1 |
+| 定义原句机械取反 | 1 |
+| 同一错因三次复述 | 1 |
+| 与同卷 q4 数据重复 | 1 |
+| 与同卷 q3 数据重复 | 1 |
+| 与同卷 c3 同型 | 1 |
+| 与同卷 a3 同型 | 1 |
+| 答案键错误 | 1 |
+| 题干给出结论 | 1 |
+| 与同卷 q1 递推重复 | 1 |
+| 干扰项错因陈述不可复现 | 1 |
+| 题干措辞不严 | 1 |
+| 解析考点段与题面情形不对应 | 1 |
+| 与兄弟卷同选项骨架 | 1 |
+| 与同卷 a4 同函数重复 | 1 |
+| 背口诀代替判断 | 1 |
+| 超出当日小节范围 | 1 |
+| 与同卷 a1 同型 | 1 |
+| 与同节点其它周卷换皮重复 | 1 |
+| 与节点稿同递推式 | 1 |
+| 与同节点其它周卷同型重复 | 1 |
+| 与节点稿同素材 | 1 |
+| 干扰项括注与数值不符 | 1 |
+| 词义成员判断 | 1 |
+| 干扰项错因路径偏弱 | 1 |
+| 选项长度轻微失衡 | 1 |
+| 干扰项3表述存在歧义 | 1 |
+| 与同稿 a4 同函数重复 | 1 |
+| 跨题泄题 | 1 |
+| 与同稿 a1 同函数重复 | 1 |
+| 约定依赖同稿 q2 | 1 |
+| 超出当日只读小节（需牛顿-莱布尼茨） | 1 |
+| 正确项长度偏长 | 1 |
+| 与同稿 q1/a2 同一考点簇 | 1 |
+| 干扰项错因陈述含糊 | 1 |
+| 干扰项与正确项在题设下等价 | 1 |
+| 答案不唯一 | 1 |
+| 选项未写明前提（倍加须两行不同） | 1 |
+| 单次估算 | 1 |
+| 与同卷 q5 选项重复 | 1 |
+| 场景选型题的选项自证 | 1 |
+| 泛泛正确陈述 | 1 |
+| 跨卷考点重叠 | 1 |
+| 解析推导在 i=1 处不成立 | 1 |
+| 约定未写明（总字长是否固定） | 1 |
+| 单次加法 | 1 |
+| 与同卷 q2/q3 结论重复 | 1 |
+| 解析错因与选项对不上 | 1 |
+| 单次乘法 | 1 |
+| 与同卷 q2 考点重复 | 1 |
+| 同卷模板换数 | 1 |
+| 与本卷 q2 换皮重复 | 1 |
+| 跨卷模板重复 | 1 |
+| 细节定位直读 | 1 |
+| 多选结构 3/1，第四项明显无据 | 1 |
+| 与 c3 换皮重复 | 1 |
+| 与 a2 换皮重复 | 1 |
+| 同卷取材高度集中 | 1 |
+| 与本卷 q2 只改数字 | 1 |
+| 与本卷 q1 只改数字 | 1 |
+| 与本卷 q4 重复 | 1 |
+| 答案已写在当日学习材料中（泄题） | 1 |
+| 机器候选为假阳性 | 1 |
+| 与本卷 q1 泄题 | 1 |
+| 与本卷 a1 同模板 | 1 |
+| 与q2换皮重复 | 1 |
+| 与a1同卷换皮重复 | 1 |
+| 超出考研大纲应用深度（需核验） | 1 |
+| 背标准例子 | 1 |
+| 同卷同族重复（与q1/a1/a4） | 1 |
+| 解析文本含乱码/中英混杂 | 1 |
+| 同卷自我泄题（与q5） | 1 |
+| 解析方法与题干指定方法不一致 | 1 |
+| 跨卷同题干模板 | 1 |
+| 跨卷同公式族（与r2-q3） | 1 |
+| 跨卷同模板（与cs-082-r2-q5镜像） | 1 |
+| 背结论 | 1 |
+| 单步机械换算 | 1 |
+| 解析推导链自相矛盾 | 1 |
+| 条件辨析过浅 | 1 |
+| 按结论直接套用 | 1 |
+| 解析补充题干未给条件 | 1 |
+| 符号约定未声明 | 1 |
+| review 自述与实算冲突 | 1 |
+| 跨卷换皮重复（与 h6-2027-01-05-cs-099-r2-q4 仅操作数不同） | 1 |
+| 事件分类排除式 | 1 |
+| 场景匹配无推理 | 1 |
+| 干扰项与题设直接矛盾 | 1 |
+| 错因路径不自洽 | 1 |
+| 选型靠记忆 | 1 |
+| 与兄弟卷内容重复 | 1 |
+| 解析措辞不精确（67 一项的附加说明推不出该值） | 1 |
+| 与同卷 q2/q3 内容重复 | 1 |
+| 规则复述 | 1 |
+| 与兄弟卷事实重叠 | 1 |
+| 条件链被直接写进选项 | 1 |
+| 语境义判断退化为查固定搭配 | 1 |
+| 词性判断仅凭单一位置线索 | 1 |
+| 词性词义可由定冠词直接判定 | 1 |
+| 词缀含义背诵 | 1 |
+| 与同节点后续卷角度重复 | 1 |
+| 答案由任务原文直接暴露 | 1 |
+| 前缀含义背诵 | 1 |
+| 角度低于同节点已有卷次 | 1 |
+| 与同节点 w48 角度重复 | 1 |
+| 同卷与同节点重复考同一前缀 | 1 |
+| 错项明显不成立 | 1 |
+| 判定规则背诵 | 1 |
+| 与兄弟卷考点重合 | 1 |
+| 与兄弟卷同一规则换例重复 | 1 |
+| 未新增思维要求 | 1 |
+| 形式主语识别靠标记词 | 1 |
+| 规则背诵 | 1 |
+| 错项被同卷题直接证伪 | 1 |
+| 与同卷 q3 考点重复 | 1 |
+| 干扰项与英语实际用法冲突（big rain 有争议） | 1 |
+| 背搭配 | 1 |
+| 与同卷 a2/a3 换皮重复 | 1 |
+| 与兄弟卷 s0-q1 条目重叠 | 1 |
+| 与同卷 q2 术语重复 | 1 |
+| 跨卷换皮重复（与同节点 s0-q4 几乎同题） | 1 |
+| 跨卷换皮重复（与同节点 s0-q5 同槽位同构） | 1 |
+| 与同卷 q2/q4 泄题 | 1 |
+| 同卷泄题（与 q5 共享两项） | 1 |
+| 只改数字/同模板换皮 | 1 |
+| 同卷泄题（复述 q1/q3 结论） | 1 |
+| 与同卷 q4 结论重叠 | 1 |
+| 与同卷 q3 结论重叠 | 1 |
+| 干扰项为术语堆叠而非真实误解 | 1 |
+| 与同卷 q1 同型 | 1 |
+| 概念与层面混排 | 1 |
+| 与同卷 c3 情境型重复 | 1 |
+| 结论与解析的推理未在题面体现 | 1 |
+| 与同卷 c1 结论重叠 | 1 |
+| 干扰项与史实实质相符致答案存疑 | 1 |
+| 解析错因陈述与史实不符 | 1 |
+| 同卷与q5选项重复 | 1 |
+| 跨卷换皮重复（与 h6-2027-04-26-math-009-r2） | 1 |
+| 与同卷q1/q5内容重叠（保留项提醒，非阻断） | 1 |
+| 与同卷q2同型重复 | 1 |
+| 卷内泄题（复述q1/q3/q4结论） | 1 |
+| 与同卷a1同模板重复 | 1 |
+| 跨卷换皮重复（与 h6-2026-11-28-math-022-s0-q3 同一命题集合） | 1 |
+| 难度低于中等（定理原句识别） | 1 |
+| 与同卷q1同模板重复 | 1 |
+| 卷内复述（与q2同源结论） | 1 |
+| 题干未写 p 的取值范围（按全体实数理解，解析亦按 p≤1 处理） | 1 |
+| 与同卷q5结论重复 | 1 |
+| 与同卷q1同模板（q1的一般情形的特例） | 1 |
+| 与同卷q2同模板 | 1 |
+| 卷内复述q1/q3/q4结论（泄题） | 1 |
+| 定理直接套用（内容判断为中等偏下） | 1 |
+| 与兄弟卷同型（求半径一步题） | 1 |
+| 定义原句识别（选项0/2 直接复述定义） | 1 |
+| 节点内反例重复（与a4、c3 共用 Σxⁿ/n） | 1 |
+| 跨卷换皮重复（与 h6-2026-12-25-math-047-s0-q3 同一级数同一组选项） | 1 |
+| 公式直接代入（比值法一步） | 1 |
+| 夹逼时端点等号可取的说明只在解析中给出，题干未写「端点处敛散性单独检验」 | 1 |
+| 真值与近似值的基准已在题干写清，但错误项「3/4」的错因依赖学生自己选错基准，区分度一般 | 1 |
+| 多选三真一假结构（三个正确项为不同维度的事实，但第四项可由其余三项推出） | 1 |
+| 与同卷q3、c3共用同一反例 Σxⁿ/n | 1 |
+| 解析措辞与错误选项字面重复（机器候选，已实读确认） | 1 |
+| 解析推导步骤有误（自相矛盾） | 1 |
+| 解析所给推导路径按字面执行会得到 10 而非 8 | 1 |
+| 与兄弟卷 h6-2027-07-06-linear-keep-w27 角度重叠 | 1 |
+| 定理可被直接套用（内容判断为中等偏下） | 1 |
+| 卷内泄题（复述q1与q2结论） | 1 |
+| 性质原句识别 | 1 |
+| 干扰项同构（两个选项错因相同） | 1 |
+| 未覆盖G3的「两行必须不同」前提 | 1 |
+| 与兄弟卷 h6-2027-07-06-linear-keep-w27-q5 选项0 重叠 | 1 |
+| 公式记忆型（核心目标要求的「净计数解释」未被考到） | 1 |
+| 源稿与线上资产不一致（线上已改写为另一情境） | 1 |
+| 与同节点任务卷 h6-2027-02-23-math-057-r2-q4 错误式同型 | 1 |
+| 跨卷换皮重复（与 h6-2027-05-18-probability-keep-w20-q5 选项2 同一命题） | 1 |
+| 卷内泄题（选项2 与 q2 互证） | 1 |
+| 与兄弟卷 h6-2027-06-29-probability-keep-w26-q5 选项0 同型 | 1 |
+| 与兄弟卷 h6-2027-01-26-cs-082-s0-q4 选项3 同型 | 1 |
+| 与同卷q4选项重复 | 1 |
+| 解析错因陈述与数值不符（干扰值31 对应的错误路径算出的是 31.5） | 1 |
+| 干扰项错因与数值对不上（缺可复算路径） | 1 |
+| 卷内泄题（选项1 与 q1 答案同型） | 1 |
+| 与兄弟卷 h6-2027-01-26-cs-082-s0-q5 同型（同一选型题的正反两面） | 1 |
+| 跨卷换皮重复（与 h6-2027-01-30-cs-086-s0-q1 同一题） | 1 |
+| 与兄弟卷 h6-2027-01-30-cs-086-s0-q5 选项0 同一命题 | 1 |
+| 跨卷换皮重复（与 h6-2027-03-07-cs-086-r2-q1 完全相同的序列与同一组选项） | 1 |
+| 与同卷c2同族且两题结点总数皆为奇数（偶数分支未作为正解出现） | 1 |
+| 解析错因陈述与数值不符（两处干扰项的错因描述与该选项的序列对不上） | 1 |
+| 干扰项本身有歧义（同一串可由不止一种错误产生） | 1 |
+| 解析结构描述与自产后序自相矛盾（把 H 说成 F 的左孩子，实为 F 的右孩子） | 1 |
+| 机械执行型追踪（趟次状态逐步搬运） | 1 |
+| 干扰项仅为算术滑数 | 1 |
+| 结论记忆型辨析（2×2 网格） | 1 |
+| 解析表述不严谨（与精确复算不符） | 1 |
+| 多选三真一假型（三个正确项为同类结论复述，错项一眼可排） | 1 |
+| 解析事实错误（把「稳定」列为插入类共同点） | 1 |
+| 题干缺约定（加 0 是否计入累加次数） | 1 |
+| 结论记忆型（次数直接背结论） | 1 |
+| 干扰项与题干不自洽（3 次加法对某些乘数成立） | 1 |
+| 公式直接代入（SF⊕OF） | 1 |
+| 跨卷换皮重复（与 cs-099-s0-q4 同题干同选项集，仅换两个操作数） | 1 |
+| 解析措辞不严谨（把截断后的低 8 位说成「得到 0」） | 1 |
+| 答案位置分布（同节点同槽答案下标重复） | 1 |
+| 多选三真一假型（错项为荒谬命题，答题退化为排除） | 1 |
+| 跨卷同构卷尾题（与 cs-099-s0-q5 同型且答案集合同为 [0,1,2]） | 1 |
+| 明显无关的干扰项（选项3荒谬） | 1 |
+| 跨卷同题族重复（与 w19-q2、w20-q2、w25-q3 同属「系统调用的态变化」题族） | 1 |
+| 跨卷换皮重复（与 cs-108-r2-q2 同模板：四事件各标一类；所用例子在 w21-q3 出现） | 1 |
+| 跨卷换皮重复（与 w21-q4、w23-q4、w26-q1 同一知识点同一依据） | 1 |
+| 跨卷换皮重复（与 w22-q4 正确项为同一断言） | 1 |
+| 题干用「错误的有」双否定，需注意判读方向（已核对无误） | 1 |
+| 干扰项与正确项不属于同一语义类别 | 1 |
+| 机械执行型（两步 P 操作） | 1 |
+| 与 a1 同模板（仅过程数不同） | 1 |
+| 多选三真一假型（三个正确项为同性质陈述，错项一眼可排） | 1 |
+| 解析错因陈述与数值不符（两个错项的错因都算不出选项上的数） | 1 |
+| 机械计数型（5 步 P 操作） | 1 |
+| 题干术语不严谨（3 台打印机用「互斥信号量」） | 1 |
+| 结论套用（分段解读无场景） | 1 |
+| 干扰项过于荒谬（选项3） | 1 |
+| 答案由长度与措辞直接暴露（正确项 32 字、其余 17–21 字） | 1 |
+| 正确项自带答案关键词（「死锁」「无法进入」） | 1 |
+| 内容达标但呈现需修（不改考点） | 1 |
+| 多选三真一假型（错项为明显错误的初值断言） | 1 |
+| 与 q2/a1 同模板（但新增 V 操作的双效作用，属同一模板的升级） | 1 |
+| 题干依赖 materials 共享文本（若不与题干同屏渲染则不可解） | 1 |
+| 「所需信号量个数」依赖实现约定（每边一个 vs 汇合点用一个计数信号量），题干未写明 | 1 |
+| 三个错项均与正确项不属于同一语义类别（明显无关的干扰项） | 1 |
+| 选项为 2×2 全组合，答对需同时定对两个维度 | 1 |
+| 卷内与 q5 的「打印机独占、磁盘可共享」断言重叠 | 1 |
+| 题干同时问「行为」与「安全性来源」两件事，需两段推理 | 1 |
+| 干扰项1 是真实的另一半（不安全分配方式） | 1 |
+| 三个错项均为正确项的直接否定（明显无关的干扰项） | 1 |
+| 答案位置/长度线索（正确项 39 字为全卷最长） | 1 |
+| 多选三真一假型（错项为明显荒谬的「取代」论） | 1 |
+| 选项长度与正确性高度相关（两项正确项 45/46 字，错项 29 字） | 1 |
+| 答案由长度直接暴露（正确项 46 字、其余 37/23/23 字） | 1 |
+| 选项长度线索（正确项 36 字、其余 26/29/23 字，比值 24%，属轻度） | 1 |
+| 答案由长度直接暴露（正确项 41 字、其余 26/26/26 字） | 1 |
+| 结论辨析（教材三条要点的直白错解） | 1 |
+| 答案由长度直接暴露（正确项 48 字、其余 29/28/33 字） | 1 |
+| 答案由长度与措辞同时暴露（正确项 48 字、其余 37/28/32 字，且自带「VLAN 边界」「三层设备中转」等答案关键词） | 1 |
+| 内容推理达标但呈现需修（不改考点） | 1 |
+| 干扰项多为非该词的义项（「失败」「修改、完善」不是 abandon 的义项） | 1 |
+| 选项只考单词层面的义项识别，未用到节点目标里的搭配/句法证据 | 1 |
+| 干扰项质量偏低（「停止、终止」并非 decline 的义项） | 1 |
+| 卷内与 q1/q2 同型（词表句语境判断），三题连排时区分度受限 | 1 |
+| 三个错项中有两个不是 faint 的义项（「刺眼、明亮」「温暖、柔和」为凑数项） | 1 |
+| 泛泛学习建议（不属于考核性题目） | 1 |
+| 多选三真一假型（错项为明显荒谬的「硬套第一义」） | 1 |
+| 跨卷换皮重复（与另外 18 份兄弟卷的 q5 同一模板、多数答案集合同为 [0,1,2]） | 1 |
+| 题干依赖 materials 共享文本（第 5、6 条原句不在题干内），若接入端未把共享文本与题干同屏渲染则本题不可解 | 1 |
+| 错项3 的排除理由偏弱（「our 表明是顾客点的菜」不足以排除「命令」义） | 1 |
+| 选项长度线索（正确项 14 字为全卷最长的三项之一，差值仅 1–2 字，属轻度） | 1 |
+| 材料为 141 词自编短文，承载中等推理的余量有限 | 1 |
+| 单句证据直读（细节定位题只需在原文中找到一句话） | 1 |
+| 材料 141 词、单段两句，不足以支撑中等推理 | 1 |
+| 选项长度线索（正确项 17 字为该题最长，比次长项多 2 字，属轻度） | 1 |
+| 材料偏短（141 词），段落功能可推演的余量有限 | 1 |
+| 单句证据直读（题干关键词与证据句中的时间对照词一一对应） | 1 |
+| 材料 141 词，不足以支撑中等推理 | 1 |
+| 选项长度线索（正确项 12 字为该题最长，比次长项多 2 字，属轻度） | 1 |
+| 材料 141 词，观点题的推理余量有限 | 1 |
+| 原文细节直查 | 1 |
+| 干扰项含原文反义词与文中无据项 | 1 |
+| 原文因果直取 | 1 |
+| 干扰项多为文中无据项 | 1 |
+| 解析把「决定幅度」当作「能否减排的条件」 | 1 |
+| 干扰项错因与数值对不上（不适用：无数值项） | 1 |
+| 正确项措辞暴露倾向（唯一抽象指代项） | 1 |
+| 干扰项强度偏弱（下标2、下标3 与短文无实质关联） | 1 |
+| 干扰项强度偏弱（下标1、下标3 与排放结论不同话题） | 1 |
+| 干扰项强度偏弱（其中一项可由措辞排除） | 1 |
+| 措辞暴露（「一定」） | 1 |
+| 跨卷换皮重复（与 r6-2026-10-21-cpp-067-q5、h6-2026-12-31-cpp-keep-w53-q5 同构） | 1 |
+| 干扰项可凭一条事实全部排除 | 1 |
+| 卷内同构（与 q2、q5 同考一张流程表） | 1 |
+| 题干直接给出关键中间结果（选项自带产物描述） | 1 |
+| 卷内同构（与 q1、q5 同考一张流程表） | 1 |
+| 只改数字（与同卷 q4 同构） | 1 |
+| 只改数字（与同卷 q3 同构） | 1 |
+| 卷内同构（与 q1、q2 同考一张流程表） | 1 |
+| 只改数字（与同卷 q2、q3 同构） | 1 |
+| 只改数字（与同卷 q1、q3 同构） | 1 |
+| 只改数字（与同卷 q1、q2 同构） | 1 |
+| 答案由措辞直接暴露（正确项最长最完整） | 1 |
+| 与同卷 q4 共用同一组数字实为一题两问 | 1 |
+| 跨卷换皮重复（与 h6-2027-07-04-politics-147-s0-q2 同题） | 1 |
+| 跨卷换皮重复（与 h6-2027-07-04-politics-147-s0-q3/q5 同源） | 1 |
+| 干扰项荒谬（三个错项均非教材概念） | 1 |
+| 正确项措辞暴露倾向（三项限定写全、错项均为绝对化表述） | 1 |
+| 干扰项不对题（三个错项均与材料无关） | 1 |
+| 解析考点措辞与教材惯用表述不一致（不改变答案） | 1 |
+| 正确项措辞暴露倾向（唯一完整表述且最长） | 1 |
+| 范围依据不足 | 1 |
+| 选项越出题设 | 1 |
+| 同卷同模板 | 1 |
+| 干扰项错因路径牵强 | 1 |
+| 多选三真一假型偏轻 | 1 |
+| 下限难度 | 1 |
+| 跨卷同知识不同问法 | 1 |
+| 机械执行 | 1 |
+| 范围归属不可核实 | 1 |
+| 记忆对照表 | 1 |
+| 题干措辞不严谨致歧义 | 1 |
+| 干扰项不互斥 | 1 |
+| 同表重复（a1/a2/c1 共用一张资源表） | 1 |
+| 解析提前给出 a2 的答案（a1→a2 泄题，缺陷记在 a2） | 1 |
+| 同稿泄题（a1 解析已写出 a2 的正确选项） | 1 |
+| 与 a1/c1 共用同一张资源表 | 1 |
+| 与 q3/c2 知识点重叠 | 1 |
+| 与 q3 内容重叠 | 1 |
+| 与 a1/a2 共用同一张资源表（同表三题） | 1 |
+| 题干不自包含（「条件同上」） | 1 |
+| 同卷泄题（选项0 直接印出 q2/q3 的答案公式） | 1 |
+| 解析错因未覆盖选项全部断言 | 1 |
+| 与知识点题库 cs-122-q1 同一组场景数据（换皮风险） | 1 |
+| 干扰项构造瑕疵 | 1 |
+| 解析措辞缺陷 | 1 |
+| 选项缺少材料内文本证据 | 1 |
+| 解析措辞不严谨 | 1 |
+| 答案为原文直译 | 1 |
+| 与同卷q2证据句重合 | 1 |
+| 干扰项措辞把结论写进选项 | 1 |
+| 干扰项冗余 | 1 |
+| 以未定义行为充当必然现象 | 1 |
+| 与同节点兄弟卷实质同题 | 1 |
+| 题干不自包含 | 1 |
+| 引用题外任务材料 | 1 |
+| 范围证据不足 | 1 |
+| 选项措辞不严 | 1 |
+| C++题干未标标准版本 | 1 |
+| 与同卷c1结论重叠 | 1 |
+| 选项为事件—地位配对记忆 | 1 |
+| 错项同义冗余 | 1 |
+| 依赖记忆等价式 | 1 |
+| 多选排除式 | 1 |
+| 执行型标准题 | 1 |
+| 机械展开计算 | 1 |
+| 干扰项仅为邻近数值 | 1 |
+| 跨稿同构（与 keep-w25-q3 同族） | 1 |
+| 与同文件 c2 换皮重复 | 1 |
+| 干扰项与解析重复劳动 | 1 |
+| 跨卷同型连续 | 1 |
+| 跨稿同构（与 math-049-c2/c3 同一矩阵族） | 1 |
+| 跨卷同型 | 1 |
+| 同卷与 q5 内容重合 | 1 |
+| 同卷与 q4 内容重合 | 1 |
+| 条件分支未展开 | 1 |
+| 跨卷换皮重复（与 math-058#0-q4 同模板） | 1 |
+| 干扰项数值对应真实错路但缺分支讨论 | 1 |
+| 跨卷结论重复 | 1 |
+| 同卷内容重复 | 1 |
+| 弱情景包装 | 1 |
+| 单选多解 | 1 |
+| 解析概念错误 | 1 |
+| 高于中等 | 1 |
+| 与同文件 q3 内容重复 | 1 |
+| 干扰项与题干条件部分重叠易生歧义 | 1 |
+| 干扰项也满足题干条件（答案不唯一） | 1 |
+| 干扰项含本卷 q2 考点造成卷内概念串扰 | 1 |
+| 记忆对照表型选择 | 1 |
+| 干扰项与兄弟卷共用 | 1 |
+| 同卷泄题（复述本卷 q1/q2/q3 正确项） | 1 |
+| 同卷换皮重复（与 q3 同命题） | 1 |
+| 同卷换皮重复（与 q1 同命题） | 1 |
+| 干扰项同质化 | 1 |
+| 与本卷a4考点重叠 | 1 |
+| 与本卷c2、c3关系链同构 | 1 |
+| 与本卷q3考点重叠 | 1 |
+| 与本卷c2同属多级推演 | 1 |
+| 干扰项均为「被满足的请求」需完成全部模拟 | 1 |
+| 与本卷a2关系链同构 | 1 |
+| 推理链仅两步 | 1 |
+| 与r6-2026-10-20-cs-118-q3跨卷换皮重复 | 1 |
+| 与本卷q3镜像重复 | 1 |
+| 机械计算无推理量 | 1 |
+| 与本卷q1镜像重复（同卷泄题） | 1 |
+| 背过对应表的成员判断 | 1 |
+| 与r6-2026-10-21-cs-118-q4跨卷换皮重复 | 1 |
+| 定义原句识别（多选三项均为定义复述） | 1 |
+| 与r6-2026-10-21-cs-118-q1/q3跨卷换皮重复 | 1 |
+| 与本卷manifest.revisionNote声明的范围自相矛盾 | 1 |
+| 与知识点级cs-122同题无新增思维要求 | 1 |
+| 与知识点级cs-122-q3/a1同题无新增思维要求 | 1 |
+| 与本卷q1同属前缀长度边界 | 1 |
+| 与知识点级cs-122-a4同族但方向相反 | 1 |
+| 解析泄露q4答案 | 1 |
+| 解析引用题面不存在的词表I | 1 |
+| 解析被q1与q3泄露答案 | 1 |
+| 与同节点w48/w12同一模板 | 1 |
+| 解析用位置指代（正确项0/1/2、错误项3） | 1 |
+| 与本卷q1-q4信息重复 | 1 |
+| 与同节点w21同一模板 | 1 |
+| 解析错项标签错位（正确项被判为错项、选项0无解释） | 1 |
+| 与本卷q5正确项同源（同卷重复） | 1 |
+| 与本卷q1共用末句证据 | 1 |
+| 正确项与本卷q2同源（同卷信息重复） | 1 |
+| 与本卷q1同属表层功能判断 | 1 |
+| 三篇材料在节点内反复复用 | 1 |
+| 正确项与干扰项在句法上难以区分 | 1 |
+| 解析错因陈述不严谨 | 1 |
+| 潜在双解歧义 | 1 |
+| 与本卷c2考点重叠（c2答案即a4的正确答案之一） | 1 |
+| 与本卷a4考点重叠（a4的正确选项直接给出本题答案） | 1 |
+| 干扰项中三项为非固定搭配 | 1 |
+| 干扰项与错误路径的对应关系部分不成立 | 1 |
+| 与本卷q4干扰项同型重复 | 1 |
+| 与本卷q2干扰项同型重复 | 1 |
+| 跨卷换皮重复（与节点级cpp-068-q1同一命题） | 1 |
+| 与节点级cpp-068-a1同型 | 1 |
+| 与本卷q5选项2内容重叠 | 1 |
+| 跨卷换皮重复（与节点级cpp-068-a2同一知识点只改方向与数字） | 1 |
+| 与本卷前四题内容重叠（复述式汇总） | 1 |
+| 与节点级cpp-068-q1/q3内容重叠 | 1 |
+| 跨卷换皮重复（与节点级politics-144-q1同一命题） | 1 |
+| 跨卷换皮重复（与节点级politics-144-q3同源表述） | 1 |
+| 与本卷q2/q3内容重叠（复述式汇总） | 1 |
+| 解析【正确】段复述错项原文（泄题风险） | 1 |
+| 多选降级为排除 | 1 |
+| 背定义+套用 | 1 |
+| 干扰项为同一维度的不同个人标记 | 1 |
+| 错因陈述的教材依据未标注版次 | 1 |
+| 干扰项中两项为明显错项 | 1 |
+| 错因陈述依赖旧版教材表述 | 1 |
+| 难度标签偏高（c槽位未达分类讨论要求） | 1 |
+| 槽位角色不符（q1 应为概念/条件辨析） | 1 |
+| 同卷换皮重复（与 a1） | 1 |
+| 同卷换皮重复（与 q2） | 1 |
+| 槽位角色不符（a3 应为情境应用） | 1 |
+| 槽位难度不足（c3 槽要求较难） | 1 |
+| 与 q2 同构换皮 | 1 |
+| 干扰项为变量混淆型（无推导价值） | 1 |
+| 干扰项互异但均为一次验算可得 | 1 |
+| 解析表述不准确 | 1 |
+| 跨卷换皮重复（与 w21-q4） | 1 |
+| 同卷泄题（q4 题干给出 q3 的答案） | 1 |
+| 同卷泄题（题干给出 q3 的答案） | 1 |
+| 跨卷换皮重复（与 w25-q5） | 1 |
+| 跨卷换皮重复（与 s0-q5） | 1 |
+| 跨卷换皮重复（与 r2-q1/r2-q4） | 1 |
+| 跨卷换皮重复（与 r2-q5） | 1 |
+| 槽位角色不符（a1 应为基础计算，两步以内） | 1 |
+| 干扰项错因与数值不构成独立路径 | 1 |
+| 情境过薄 | 1 |
+| 多选形态接近「三真一假」型（三个正确项分属不同命题，非同一结论复述） | 1 |
+| 干扰项只违反一条显然条件 | 1 |
+| 关键判别点（右连续）未被考查 | 1 |
+| 多选形态为三真一假（存在排除法可解风险） | 1 |
+| 同卷结构同构（与 q2、q4） | 1 |
+| 同卷结构同构（与 q1、q4） | 1 |
+| 同卷与 q1/q2 概念化重复 | 1 |
+| 同卷结构同构（与 q1、q2） | 1 |
+| 同卷与 q1/q2/q3 概念化重复 | 1 |
+| 跨卷换皮重复（与 cs-089-s0-q1） | 1 |
+| 同卷与 a2 同一等式 | 1 |
+| 跨卷换皮重复（与 cs-089-s0-q2） | 1 |
+| 多选形态为三真一假（错误项可凭常识排除，存在排除法可解风险） | 1 |
+| 跨卷换皮重复（与 cs-089-r2-q1） | 1 |
+| 本节点缺 DFS 题（角度缺口） | 1 |
+| 同卷与 q1 同一等式（2E） | 1 |
+| 错误项显而易见 | 1 |
+| 同节点跨卷重复（与 cs-089-r2-q4） | 1 |
+| 解析结论未经编译验证（现由本台账补验） | 1 |
+| review.md 自述与答案矛盾 | 1 |
+| 结论直接回忆 | 1 |
+| 槽位要求未满足（q1 须条件辨析、不得定义原句识别） | 1 |
+| 槽位要求未满足（q2 须与 q1 不同角度的条件辨析） | 1 |
+| 同卷考点重复 | 1 |
+| 干扰项错因未覆盖选项的全部数值（仅 4 帧的 11 次缺一条可复现说明） | 1 |
+| 定义/公式原句识别 | 1 |
+| 干扰项错因构造偏牵强 | 1 |
+| 题干/选项暴露关键中间结果 | 1 |
+| 答案位置固定 | 1 |
+| 题干直接给出关键中间结果/解题方法 | 1 |
+| 跨卷换皮重复（同节点 r2-q2 已用同一考点） | 1 |
+| 定义/常量识别 | 1 |
+| 与本卷前四题连线松散 | 1 |
+| 选项2 表述有误（把观众与听觉混淆） | 1 |
+| 跨卷换皮重复（节点内 20+ 卷同模板） | 1 |
+| 语境直读 | 1 |
+| 定义/词缀义识别 | 1 |
+| review.md 自述与题面矛盾 | 1 |
+| 解析使用位置指代（违反按内容引用选项的硬规则） | 1 |
+| 答案由长度/措辞直接暴露 | 1 |
+| 短材料非真题的负荷说明不足 | 1 |
+| 答案由长度暴露（正确项为原文逐句直译） | 1 |
+| 解析表述重复冗赘（对两个错项的解释被合并成一句） | 1 |
+| 跨卷换皮重复（同节点五份 r6 卷第 5 题同型） | 1 |
+| 题干自带词表（答案直接来源） | 1 |
+| 干扰项内部句序引用错误（选项2 称『第三句的 third 与第四句的 experiment』，实际 third 在第二句、experiment 在第三句） | 1 |
+| 选项存在次优读法（In addition 也能与下文衔接） | 1 |
+| 同卷模板与 q3 重复 | 1 |
+| 定义原句识别（流水线顺序背诵） | 1 |
+| 跨卷换皮重复（r6-2026-10-22-cpp-067-q1、keep-w1-q3） | 1 |
+| 难度低于中等（一次两位数以内运算） | 1 |
+| 同卷换皮（与 q3 同模板） | 1 |
+| 难度低于中等（一次减法） | 1 |
+| 同卷换皮（与 q2 同模板只换运算符与数字） | 1 |
+| 定义原句识别（阶段产物复述） | 1 |
+| 跨卷换皮重复（节点级 cpp-067-q1、r6-2026-10-22-cpp-067-q5） | 1 |
+| 跨卷换皮重复（keep-w1-q5、节点级 cpp-067-a4） | 1 |
+| 题干直接给出答案（任务说明已写明输入 0 输出 0） | 1 |
+| 同卷递进重复（与 q1 同为输入 0 问输出） | 1 |
+| 与兄弟卷分工不足（同节点 r2 卷与节点级稿已覆盖更深角度） | 1 |
+| 定义原句识别（关系表达式结果类型） | 1 |
+| 题干缺约定（关系表达式结果类型与 bool 的隐式转换未在题干声明） | 1 |
+| 难度低于中等（单次合取求值） | 1 |
+| 范围证据不足（输入 2 与 manifest.exercisesScope『只测 0 和 1』有张力） | 1 |
+| 同卷复述（选项复述 q1/q2 的规则） | 1 |
+| 跨卷同题重复（节点级 politics-145-q1） | 1 |
+| 与同卷 q1/q3 同型（连续定义再认） | 1 |
+| 与同卷 q1/q2 同型（连续定义再认） | 1 |
+| 定义原句识别（教材原句再认） | 1 |
+| 选项措辞含混（选项0 自带『二者关系被颠倒表述』造成自指式表述） | 1 |
+| 同卷复述（选项复述 q2/q4 的结论） | 1 |
+| 泛泛学习建议（方法论问答而非知识判断） | 1 |
+| 干扰项质量偏低（三个错项皆为不可取做法） | 1 |
+| 干扰项质量偏低（三个错项皆为极端做法） | 1 |
+| 定义原句识别（主旨与举措的概念辨析） | 1 |
+| 多选二真二假但两错项一眼可排（多选退化为排除） | 1 |
+| 明显无关的干扰项（错项皆为显然荒谬的一刀切表述） | 1 |
+| 干扰项与正确项不在同阶 | 1 |
 
 ## 七、阶段二（实质改写）进度
 
 - 分母：555 份 / 3525 题
-- 已改：104 份 / 655 题（18%）
-- 已落盘台账：9 / 50 组
+- 已改：247 份 / 1565 题（44%）
+- 已落盘台账：22 / 50 组
 
-> 进行中（台账已部分落盘，**未计入下表与统计**）：phase2-rewrite-08 9 份 / 60 题；phase2-rewrite-14 5 份 / 35 题
+> 进行中（台账已部分落盘，**未计入下表与统计**）：phase2-rewrite-08 9 份 / 60 题；phase2-rewrite-21 9 份 / 55 题
 
 | 批次 | 源稿 | 题目 | 重写 | 微修 | 保留 | 学术通过 | 中等以上 | 待重写 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -2596,9 +4092,22 @@
 | phase2-rewrite-06 | 11 | 70 | 33 | 37 | 0 | 0 | 70 | 0 |
 | phase2-rewrite-07 | 11 | 70 | 43 | 14 | 13 | 43 | 27 | 0 |
 | phase2-rewrite-09 | 11 | 70 | 22 | 15 | 33 | 0 | 70 | 0 |
-| phase2-rewrite-10 | 11 | 70 | 27 | 31 | 12 | 0 | 70 | 0 |
+| phase2-rewrite-10 | 11 | 70 | 36 | 22 | 12 | 0 | 70 | 0 |
+| phase2-rewrite-11 | 11 | 70 | 63 | 4 | 3 | 0 | 70 | 0 |
+| phase2-rewrite-12 | 11 | 70 | 46 | 23 | 1 | 0 | 70 | 0 |
+| phase2-rewrite-13 | 11 | 70 | 41 | 22 | 7 | 0 | 70 | 0 |
+| phase2-rewrite-14 | 11 | 70 | 27 | 25 | 18 | 0 | 69 | 0 |
+| phase2-rewrite-15 | 11 | 70 | 42 | 13 | 15 | 0 | 70 | 0 |
+| phase2-rewrite-16 | 11 | 70 | 38 | 16 | 16 | 0 | 70 | 0 |
+| phase2-rewrite-17 | 11 | 70 | 52 | 13 | 5 | 0 | 70 | 0 |
+| phase2-rewrite-18 | 11 | 70 | 39 | 8 | 23 | 5 | 65 | 0 |
+| phase2-rewrite-19 | 11 | 70 | 38 | 2 | 30 | 0 | 70 | 0 |
+| phase2-rewrite-20 | 11 | 70 | 44 | 10 | 16 | 17 | 53 | 0 |
+| phase2-rewrite-22 | 11 | 70 | 39 | 11 | 20 | 12 | 58 | 0 |
+| phase2-rewrite-26 | 11 | 70 | 28 | 25 | 17 | 20 | 50 | 0 |
+| phase2-rewrite-27 | 11 | 70 | 27 | 35 | 8 | 0 | 70 | 0 |
 
-合计动作：重写 293 / 微修 201 / 保留 161；改后状态：学术通过 278 / 中等以上估计通过 377 / 待重写 0 / 接入阻塞 0。
+合计动作：重写 826 / 微修 399 / 保留 340；改后状态：学术通过 332 / 中等以上估计通过 1232 / 待重写 0 / 接入阻塞 1。
 
 > 阶段二只认「题面真的改了、且改后达中等以上」；「保留」题的前后哈希逐题比对一致，不算改动量。
 
