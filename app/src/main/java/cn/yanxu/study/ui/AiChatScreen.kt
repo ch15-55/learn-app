@@ -101,9 +101,25 @@ fun AiChatScreen(
         }
     }
     val messageKey = session?.messages?.lastOrNull()?.let { "${it.id}:${it.status}:${it.text.length}" }
+    // 跳去目标页（概念卡/任务/错题/书签）时记住当前视口，回来时回到同一处，
+    // 否则会被「自动跟到最新消息」甩到会话末尾，刚才那张卡要找不回来。
+    var returnAnchorIndex by rememberSaveable { mutableStateOf(-1) }
+    var returnAnchorOffset by rememberSaveable { mutableStateOf(0) }
+    fun captureReturnAnchor() {
+        returnAnchorIndex = listState.firstVisibleItemIndex
+        returnAnchorOffset = listState.firstVisibleItemScrollOffset
+    }
     LaunchedEffect(messageKey) {
         val count = session?.messages?.size ?: 0
-        if (follow && count > 0) listState.animateScrollToItem(count - 1)
+        if (count == 0) return@LaunchedEffect
+        val anchor = returnAnchorIndex
+        if (anchor in 0 until count) {
+            // 有返回锚点：先回到刚才那张卡所在的位置，别跳到末尾。
+            returnAnchorIndex = -1
+            listState.scrollToItem(anchor.coerceAtMost(count - 1), returnAnchorOffset)
+        } else if (follow) {
+            listState.animateScrollToItem(count - 1)
+        }
     }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(ChatLimits.MAX_ATTACHMENTS)) { uris ->
@@ -184,8 +200,11 @@ fun AiChatScreen(
             items(session?.messages.orEmpty(), key = { it.id }) { message ->
                 ChatBubble(vm, message, running = running && message.id == session?.running?.id,
                     onRetry = { sessionId?.let { vm.retryChat(it, message.id) { err -> error = err } } },
-                    onOpenTask = onOpenTask, onOpenNote = onOpenNote, onOpenWrong = onOpenWrong,
-                    onOpenBookmark = onOpenBookmark, onOpenTimetable = onOpenTimetable,
+                    onOpenTask = { id -> captureReturnAnchor(); onOpenTask(id) },
+                    onOpenNote = { id -> captureReturnAnchor(); onOpenNote(id) },
+                    onOpenWrong = { id -> captureReturnAnchor(); onOpenWrong(id) },
+                    onOpenBookmark = { id -> captureReturnAnchor(); onOpenBookmark(id) },
+                    onOpenTimetable = onOpenTimetable,
                     onOpenReminder = onOpenReminder, onOpenBackup = onOpenBackup,
                     onOpenHistory = { historyShown = true })
             }
@@ -223,10 +242,16 @@ fun AiChatScreen(
         }
         Surface(tonalElevation = 3.dp) {
             Row(Modifier.fillMaxWidth().imePadding().padding(8.dp), verticalAlignment = Alignment.Bottom) {
-                IconButton({
-                    pickerSessionId = sessionId
-                    picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                }, enabled = sessionId != null && !running && !attaching && (session?.draftAttachments?.size ?: 0) < ChatLimits.MAX_ATTACHMENTS) {
+                // 附件与发送是聊天页最常点的两个按钮：图标本身是 40dp，
+                // 这里把可点区域补到 48dp（无障碍推荐的最小触摸目标）。
+                IconButton(
+                    {
+                        pickerSessionId = sessionId
+                        picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    },
+                    enabled = sessionId != null && !running && !attaching && (session?.draftAttachments?.size ?: 0) < ChatLimits.MAX_ATTACHMENTS,
+                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                ) {
                     Icon(Icons.Outlined.Image, "添加图片（可多选，最多 ${ChatLimits.MAX_ATTACHMENTS} 张）")
                 }
                 OutlinedTextField(
@@ -245,7 +270,11 @@ fun AiChatScreen(
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { send() })
                 )
-                IconButton(onClick = { send() }, enabled = sessionId != null && !running && !attaching && (input.isNotBlank() || (session?.draftAttachments?.isNotEmpty() == true))) {
+                IconButton(
+                    onClick = { send() },
+                    enabled = sessionId != null && !running && !attaching && (input.isNotBlank() || (session?.draftAttachments?.isNotEmpty() == true)),
+                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                ) {
                     Icon(Icons.Outlined.Send, "发送")
                 }
             }

@@ -44,6 +44,17 @@ def main() -> None:
     ledgers = sorted({u.get("phase1LedgerFile", "") for u in units if u.get("phase1LedgerFile")})
     ak_candidates = ak_candidates_for(group)
 
+    # 预生成阶段一摘录：省掉每个 worker 自己写解析脚本的那几分钟
+    digest = ROOT / "build" / "p2digests" / f"{group}.json"
+    if not digest.exists():
+        try:
+            import subprocess
+            subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "extract_phase1_digest.py"), group],
+                cwd=str(ROOT), capture_output=True, timeout=120, check=False)
+        except Exception:  # noqa: BLE001
+            pass
+
     print(f"""你是「全量审改至考研中等及以上」项目的**阶段二改稿人**，负责 **{group}** 组。
 
 工作目录（项目根）：`F:\\学习app`（Windows，PowerShell 7）。所有路径用该绝对路径。
@@ -64,8 +75,14 @@ def main() -> None:
 {chr(10).join(f'- {u["dir"]}（{u.get("questions", "?")} 题，{u.get("kind", "?")}）' for u in units)}
 
 阶段一台账：{("、".join(ledgers))}。
-**按清单里的 `units[].phase1LedgerPath` 绝对路径直接读盘，不要自己拼组号**；
-在台账里按 `dir` 定位你的源稿，取该题 `status` 与 `rewriteDirective`。不要遍历全部 25 份台账。
+
+**用中心已生成好的摘录文件，不要自己写解析脚本去啃台账**：
+`F:\\学习app\\build\\p2digests\\{group}.json`（若不存在，自己跑一次
+`python tools/extract_phase1_digest.py {group}` 生成）。
+它按 `dir` 列好你这组每一份源稿的每一道题，含 `status`、`optionTruth`（四项判真伪与错因）、
+`answerCheck`、`difficultyRationale`、`currentKnowledgeUse`、`rewriteDirective`、`evidence`，
+外加每份源稿的 `scopeNote` / `crossChecks` 和 `sourcePath`（源稿位置）。
+**读台账原件只在你需要核对原文措辞时才做**——不要遍历全部 25 份台账。
 
 ### 你的任务
 
