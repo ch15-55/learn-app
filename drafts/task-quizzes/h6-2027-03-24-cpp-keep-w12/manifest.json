@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W12",
   "assessmentId": "assess-h6-2027-03-24-cpp-keep-w12-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 13 份，再入角度档位第 3 档「典型错误辨析」但素材全新：辨析数值与文本混合输出、逻辑错误类别、缺头文件后果与链式输出拼接，与第 8 份稿（辨析档）的考点不重复。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二全量审改）：q2 原为「结果总差 1 该归哪类错」的空泛提问、干扰项荒谬且缺源码，已改为给出真实可编译的两版源码（a*b 输出 24、误改成 a+b 输出 10），要求据实归类；q3 原为「删掉 #include 会怎样」的规则原句识别，已改为 std::cout 之后再写裸 cout 这一真实陷阱，答案要靠命名空间限定名的作用域才能判断；q4 原为与 q1 同族的纯 << 链拼接（a*b<<a−b 输出 121），已改为 if/else 分支 + 分支后独立输出，需要同时判分支与拼接；q5 原为三条真一条假的判断集，已改成两真两假的互斥判断集。q1 保留（数值与文本混合输出），只把 manifest 难度由 1 修正为 2。本轮所有题目标注（C++17）并经 g++ -std=c++17 -Wall -Wextra 实测。assessmentId、taskId、nodeId、scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "7fd89b112bf6",
     "scopeVersion": "v1",
@@ -55,34 +55,34 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-03-24-cpp-keep-w12-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-24-cpp-keep-w12-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-24-cpp-keep-w12-q4",
@@ -94,13 +94,13 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-24-cpp-keep-w12-q5",
       "type": "多选",
-      "mode": "推断",
+      "mode": "概念",
       "currentGoals": [
         "G2",
         "G3",
@@ -109,22 +109,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 7.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行：cout<<a<<\"+\"<<b（a=2,b=9）实际输出 2+9；cout<<a*b<<a-b（a=4,b=3）实际输出 121；删去 #include <iostream> 报 'cout' is not a member of 'std'。另用 Python 复核 2+9=11、4×3=12、4-3=1。",
-    "result": "q1、q4 输出与实测一致；q2、q3、q5 逐项对照节点讲解与实测核对；四选项互异，单选 4 题、多选 1 题",
+    "method": "本机 g++ 8.1.0，命令统一为 g++ -std=c++17 -Wall -Wextra。q1（保留题复核）：int a=2,b=9; std::cout<<a<<\"+\"<<b; 编译无警告，真实输出 2+9，与题面一致。q2：int a=6,b=4; std::cout<<a*b; 编译无警告、运行输出 24；把语句改成 std::cout<<a+b; 后同样编译无警告、运行输出 10，两版都通过即可证明属逻辑错误。q3：std::cout<<\"A\"; cout<<\"B\"; 编译失败，g++ 报 'cout' was not declared in this scope，退出码 1；在同一文件加一行 using namespace std; 后编译通过、运行输出 AB，两条实测共同确认「限定名不引入短名」。q4：if(a>b) std::cout<<a+b; else std::cout<<b-a; std::cout<<a*b; 编译无警告、运行输出 56，与解析一致。q5 的四个判断按「在哪个阶段暴露」逐条归位，不涉及可执行输出。",
+    "result": "q1=[1]（2+9）、q2=[2]、q3=[1]、q4=[0]（56）、q5=[0,2]，与实际编译运行结果一致。q3 的错误信息为 g++ 实际输出，不是杜撰；q5 为两真两假的互斥判断集，不是三真一假。所有题目均标注（C++17），不涉及 C++20 行为。",
     "unverifiedFacts": [
-      "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
-      "同节点其余日期题稿的具体题目内容以各稿文件为准"
+      "「编译运行与输入输出」节点的教材页码与例题出处未核实，manifest 留空",
+      "本小节配套练习的题量以用户实际持有的版本为准"
     ]
   },
   "prewritten": true,

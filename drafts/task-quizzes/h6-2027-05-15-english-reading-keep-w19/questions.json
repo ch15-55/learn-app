@@ -4,23 +4,21 @@
   "nodeId": "english-130",
   "questions": [
     {
-      "id": "h6-2027-05-15-english-reading-keep-w19-q1",
-      "prompt": "按「句子成分」的定义，「谓语」的要点是：",
-      "options": [
-        "句中第一个出现的动词，不论处在哪一层结构里",
-        "说明主语「做什么」或「处于什么状态」的限定动词，是主干的锚点",
-        "句子末尾表示动作结果的那个词",
-        "能与主语位置对调后句子仍成立的成分"
-      ],
-      "answers": [
-        1
-      ],
-      "explanation": "定义核对：谓语是对主语加以陈述的限定动词——句1 的 stood 陈述 guard「站着」，句3 的 made 陈述 doctor「使病人…」，它决定主语是谁、宾语是什么，所以找主干从谓语起步。「句中第一个出现的动词，不论处在哪一层结构里」这一项错：从句或插入结构里的动词出现更早，但不陈述全句主语，不能凭出现顺序定谓语；「句子末尾表示动作结果的那个词」这一项错：谓语位置由结构决定，句4 的谓语 showed 在句子中部，末尾的 temple 是宾语内部成分；「能与主语位置对调后句子仍成立的成分」这一项错：对调是改写手法不是定义，谓语的资格来自「限定动词陈述主语」，不来自位置对调。当前知识起作用的一步：先立谓语的定义要点，再谈找主干的顺序。复习定位：句子主干与基本成分 · 复看「谓语=对主语的陈述」定义，用句1 和句4 各指出谓语并说明理由。",
-      "materials": {
-        "sharedTextId": "h6-2027-05-15-english-reading-keep-w19-text-1",
-        "sharedText": "句1: A tall guard stood at the gate all night.\n句2: The loud music from next door annoyed the neighbors.\n句3: The doctor made the patient comfortable.\n句4: The guide showed the tourists the ancient temple.",
-        "note": "自编精读例句（4句），非用户当日真题文章；本组题目为自编"
-      }
+          "id": "h6-2027-05-15-english-reading-keep-w19-q1",
+          "prompt": "对照下列两句的成分分析，正确的一项是：",
+          "options": [
+                "句5 的主干是 The old bridge washed out，after the heavy storm 是状语",
+                "句5 的谓语是 out，因为它在该句中是最靠后的动词",
+                "句6 中 kept 的宾语补足语是 under review，说明提议仍在审阅",
+                "句6 的主干是 The committee kept for a month，删去了被审阅的对象"
+          ],
+          "answers": [0],
+          "explanation": "自编例句（非真题原文）：句5 The old bridge washed out after the heavy storm. 句6 The committee kept the proposal under review for a month.\n【正确】句5 的谓语是 washed out（wash out 是不及物短语动词，整体作谓语），主语核心是 the old bridge，old 与 the 是修饰 bridge 的定语；after the heavy storm 是介词短语，回答「在什么时候冲毁的」，作时间状语，修饰整个谓语。剥掉定语与状语后主干 The old bridge washed out 仍能独立成句，符合找主干的要求。\n【错项】把句5 的谓语说成 out 的一项，误按「动词离主语近」或「在句末」的位置感去找谓语，而 out 只是 wash out 这个短语动词的后半段，单独一个副词不能陈述主语；把 under review 说成句6 的宾补的一项，忽略了 under 是介词、under review 是介词短语，介词短语在句中作状语（提议仍处于「审阅中」这一状态）而不是补足宾语的成分——句6 的宾语是 the proposal，kept 后没有形容词一类的宾补；说句6 的主干要删去被审阅对象的一项，是把定成分（删宾语）当成剥定语与状语，主干必须是「主语 + 谓语 + 宾语」的完整框架，the proposal 不能删。\n【考点】找主干先定谓语（陈述主语的限定动词或短语动词），再保留主语核心与宾语，剥掉前置形容词、后置介词短语与介词短语状语；介词短语不能作宾补。\n【复习定位】句子主干与基本成分 · 复看「谓语识别与主干剥离」，对 wash out 与 keep 这两个动词各判一次及物性，再逐层剥掉句5、句6 的定语与状语。",
+          "materials": {
+                "sharedTextId": "h6-2027-05-15-english-reading-keep-w19-text-2",
+                "sharedText": "句5: The old bridge washed out after the heavy storm.\n句6: The committee kept the proposal under review for a month.",
+                "note": "自编精读例句（句5、句6），非用户当日真题文章；本组题目为自编"
+          }
     },
     {
       "id": "h6-2027-05-15-english-reading-keep-w19-q2",

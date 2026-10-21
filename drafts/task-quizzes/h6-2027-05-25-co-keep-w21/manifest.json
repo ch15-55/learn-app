@@ -4,8 +4,8 @@
   "taskId": "h6:co#keep#2027-W21",
   "assessmentId": "assess-h6-2027-05-25-co-keep-w21-v1",
   "nodeId": "cs-097",
-  "revision": 1,
-  "revisionNote": "首版：二轮巩固周更稿；本稿只取基准套件的几何平均、代表性局限、几何平均计算、可比条件、微基准特点五个小点，零融合。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二全量审改）：五题题干、选项、答案与解析经逐题复核，答案、四项判真伪、解析中的错因均正确，难度按内容判断为中等，因此本轮未改动任何题面，只把 manifest 的 difficulty 由 1 修正为 2（简单题已废止，下限为 2），并按真实推理量重估逐题用时。复核中同时如实记录一处遗留风险：q1、q2、q5 的部分干扰项偏弱（明显荒谬项较容易被排除），本轮按「不破坏已判通过的题」处理，只在台账中登记，未擅自重写。assessmentId、taskId、nodeId、scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "c50a87e5d910",
     "scopeVersion": "v1",
@@ -59,8 +59,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-25-co-keep-w21-q2",
@@ -72,8 +72,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-25-co-keep-w21-q3",
@@ -85,8 +85,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-25-co-keep-w21-q4",
@@ -98,8 +98,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-25-co-keep-w21-q5",
@@ -111,22 +111,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的「回看本学习线已学范围、复看薄弱点」范围与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题复核：q1、q2、q4、q5 逐项核对基准程序的汇总方式、代表性边界、可比条件与微基准定位；q3 用 Python 复算 (1.5×2×3)^(1/3)=9^(1/3)=2.08008，并复算算术平均 (1.5+2+3)/3=2.16667、求和 6.5、最小值 1.5，确认四选项互异且只有几何平均项成立。",
-    "result": "5题答案与解析复核一致；四选项互异；五题均为单选，答案位置覆盖 0、1、2、3 四处；逐题时长之和 3.5 分钟",
+    "method": "逐题独立复算与反例检验。q1：几何平均 (∏sᵢ)^(1/n) 是连乘开方，量纲为各子项比值，改变单位不改变其值，且不会被单个大幅领先的子项主导；算术平均则会把不同量纲直接相加，故 q1 的正确项成立、其余三项分别对应「几何=算术」「只看最高项」「可换算时钟周期」三条误解。q2：基准程序只是有代表性的负载，具体应用的指令混合与访存模式可能落在覆盖范围之外，故得分高不保证该应用也快；三条错项分别对应「只能在特定品牌运行」「与执行时间无关」「无法统计指令条数」，均可由事实否定。q3：(1.5 × 2 × 3)^(1/3) = 9^(1/3) ≈ 2.0801，四舍五入为 2.08；算术平均 (1.5+2+3)/3 = 6.5/3 ≈ 2.1667 即 2.17；直接相加为 6.5；取最小值为 1.5，四个选项分别对应错用算术平均、直接相加、取最小值与正确值，逐项算过。q4：可比性来自控制变量（同版本程序、同编译选项、同输入、同运行环境），三条错项分别引入额外变量、只测一次取最好、换汇总方式。q5：微基准变量少、便于定位，代价是脱离真实负载不能直接外推；三条错项分别与这三点相反。",
+    "result": "q1=[2]、q2=[0]、q3=[1]、q4=[0]、q5=[3]，与独立复核一致，五题均未改动题面。答案位置覆盖 0、1、2、3，无过度集中；每题正确项都不是最长项，无长度泄答。遗留风险如实记录：q1、q2、q5 各有 1~2 个明显荒谬的干扰项，排除法仍可部分奏效，本轮按「保留已判通过的题」处理，未改写。",
     "unverifiedFacts": [
-      "王道指南具体页码与课后习题题号未核实，manifest 留空",
-      "「计算机系统与性能」各小节名与纸书目录的准确划分以用户所购版本为准"
+      "「计算机系统与性能」中「基准程序」小节的页码与例题出处未核实，manifest 留空",
+      "本小节配套练习的题量以用户实际持有的版本为准"
     ]
   },
   "prewritten": true,

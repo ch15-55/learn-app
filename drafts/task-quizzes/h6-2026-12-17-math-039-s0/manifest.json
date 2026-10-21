@@ -4,8 +4,8 @@
   "taskId": "h6:math-039#0",
   "assessmentId": "assess-h6-2026-12-17-math-039-s0-v1",
   "nodeId": "math-039",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第18讲「三重积分与换元」中「柱坐标」的本小节讲解与例题，题稿只测柱坐标变换、体积元、曲面方程改写与体积计算，不测球坐标与一般换元的雅可比。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二全量审改）：q1 原为「柱坐标体积元等于什么」的定义原句识别，且与 q5 的判断项内容复述，已改写为「斜平面上界写成 z = r cosθ + 2 后求体积」，必须先改写曲面方程、定限，再用三角项在整周期上积分为 0 这一关键；q2 原为「圆柱体体积」的直接套公式，已改写为「上下界都是抛物面时先解交点、定上下顺序再积分」。q3/q4/q5 保留（抛物面与平面的体积、球体在柱坐标下的定限、两曲面方程改写判断，四项判真伪与解析经复核均正确）。assessmentId、taskId、nodeId、scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "8c7108a3fc1e",
     "scopeVersion": "v1",
@@ -27,39 +27,62 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "掌握柱坐标变换 x=r cosθ、y=r sinθ、z=z 与体积元 r dr dθ dz" },
-    { "id": "G2", "text": "会把柱面、球面、抛物面等曲面方程改写成柱坐标形式" },
-    { "id": "G3", "text": "会在柱坐标下定出 r、θ、z 的范围，特别是上下界为曲面时的处理" },
-    { "id": "G4", "text": "会用柱坐标计算柱体与抛物面围成的简单立体体积" }
+    {
+      "id": "G1",
+      "text": "掌握柱坐标变换 x=r cosθ、y=r sinθ、z=z 与体积元 r dr dθ dz"
+    },
+    {
+      "id": "G2",
+      "text": "会把柱面、球面、抛物面等曲面方程改写成柱坐标形式"
+    },
+    {
+      "id": "G3",
+      "text": "会在柱坐标下定出 r、θ、z 的范围，特别是上下界为曲面时的处理"
+    },
+    {
+      "id": "G4",
+      "text": "会用柱坐标计算柱体与抛物面围成的简单立体体积"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-17-math-039-s0-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/wrong 全空，无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-17-math-039-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-17-math-039-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G4", "G3"],
+      "currentGoals": [
+        "G4",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
@@ -70,7 +93,10 @@
       "id": "h6-2026-12-17-math-039-s0-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2", "G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
@@ -81,7 +107,10 @@
       "id": "h6-2026-12-17-math-039-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
@@ -89,18 +118,18 @@
       "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第18讲 重积分与场积分 → 三重积分与换元 → 「柱坐标」小节）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，fractions.Fraction 精确）：q1 由 x=r cosθ、y=r sinθ 计算雅可比行列式得 r；q2 计算 ∫₀^{2π}dθ·∫₀²r dr·3=2π·2·3=12π，并与 πR²h 互验；q3 计算 ∫₀²(4−r²)r dr=[2r²−r⁴/4]₀²=4，乘 2π 得 8π，并复算错源 16π（圆柱近似）、4π（漏 2π）、32π/3（内层漏乘 r，∫₀²(4−r²)dr=16/3）；q4 由 r²+z²=4 解出 z=±√(4−r²)、r∈[0,2]；q5 逐项替换验证：柱面 r=R、球面 r²+z²=R²。",
-    "result": "5题答案与解析复核一致：q1=[2]、q2=[3]（12π）、q3=[1]（8π）、q4=[0]、q5=[0,1]；四选项互异，单选4题、多选1题，与答案数一致；五题全部落在当日「柱坐标」小节范围内",
+    "method": "用 Python fractions.Fraction 逐项复算新题，不心算。q1：内层积分 ∫₀¹(r cosθ+2)r dr = cosθ/3 + 1，三角项在 0..2π 上积分为 0，得 V = 2π；三条错路各自算一遍——漏乘 r 得 4π、θ 只取 0..π 得 π、半径误取 2 得 8π，与选项逐一相符。q2：交点 4 − r² = r² − 4 给出 r = 2，高度 8 − 2r²，内层 ∫₀²(8−2r²)r dr = 16 − 8 = 8，对 θ 积分得 16π；三条错路——下界当 z = 0 得 8π、高度写成 8 − r² 得 24π、漏乘 r 得 64π/3，亦逐项算出。另实读保留题 q3/q4/q5，确认新题不再考「体积元是什么」这一已被 q5 覆盖的定义点，q1 考斜平面定限与三角项积分，q2 考双曲面交点与上下顺序，与 q3 的单曲面 + 平面、q4 的球体定限不重合。",
+    "result": "q1=[2]（2π）、q2=[3]（16π）、q3=[1]（8π）、q4=[0]（正确项为完整定限串）、q5=[0,1]，单选答案下标覆盖 0、1、2、3，无过度集中。两道新题的四个选项长度接近（q1 均为 2~3 字符，q2 为 2~6 字符且正确项非最长），解析按内容指代选项。",
     "unverifiedFacts": [
-      "张宇分册第18讲具体页码与「柱坐标」小节段落划分未逐页核实，manifest 留空",
-      "配套练习第1题起的实际题号未核实，题稿不引用纸书题号"
+      "第18讲「三重积分与换元」中「柱坐标」小节的页码与例题题号未核实，manifest 留空",
+      "本小节配套习题的题量以用户实际持有的版本为准"
     ]
   },
   "prewritten": true,

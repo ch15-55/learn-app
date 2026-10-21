@@ -4,8 +4,8 @@
   "taskId": "h6:cs-110#r2",
   "assessmentId": "assess-h6-2027-03-03-cs-110-r2-v1",
   "nodeId": "cs-110",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本小步回看「处理机调度」的适用条件和易混点，题稿测 SJF/SRTN 关系、RR 排队规则与周转计算、静态/动态优先级、算法适用场景与四算法性质对比，素材（进程数、数值、情境）全新，不与基础稿 h6-2027-02-11-cs-110-s0（只测 FCFS）重复。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二全量审改）：q2 的题干原先没有写清「时间片边界时刻先入队新到达者还是先入队被抢占者」，执行序列存在两种读法；且两个错项「6」与「8」的标注错因算不出对应的选项值（按标注路径分别会得 4 与 6）。本轮在题干中显式写死边界入队约定，并把选项改为 9/7/5/8，使每个错项都有一条能算出该值的错误路径。q3、q4 内容与解析经复核正确，只把 manifest 难度由 1 修正为 2（理由见 review.md）。q1、q5 保留。assessmentId、taskId、nodeId、scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "1193d0d52099",
     "scopeVersion": "v1",
@@ -27,18 +27,35 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "分清 SJF 与最短剩余时间优先（SRTN）：同一排序依据、非抢占与抢占之别" },
-    { "id": "G2", "text": "会按 RR 的入队规则（新到达与被抢占者都排队尾）确定执行序列并计算周转时间" },
-    { "id": "G3", "text": "分清静态优先级（创建时定、运行期不变）与动态优先级（可随运行情况调整）" },
-    { "id": "G4", "text": "按系统类型（批处理/分时/实时）匹配调度算法，说出适用条件" },
-    { "id": "G5", "text": "对比四种算法的性质：SJF 省平均周转但有饥饿、RR 有切换开销、FCFS 无饥饿但短作业等待长" }
+    {
+      "id": "G1",
+      "text": "分清 SJF 与最短剩余时间优先（SRTN）：同一排序依据、非抢占与抢占之别"
+    },
+    {
+      "id": "G2",
+      "text": "会按 RR 的入队规则（新到达与被抢占者都排队尾）确定执行序列并计算周转时间"
+    },
+    {
+      "id": "G3",
+      "text": "分清静态优先级（创建时定、运行期不变）与动态优先级（可随运行情况调整）"
+    },
+    {
+      "id": "G4",
+      "text": "按系统类型（批处理/分时/实时）匹配调度算法，说出适用条件"
+    },
+    {
+      "id": "G5",
+      "text": "对比四种算法的性质：SJF 省平均周转但有饥饿、RR 有切换开销、FCFS 无饥饿但短作业等待长"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-03-03-cs-110-r2-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -49,7 +66,22 @@
       "id": "h6-2027-03-03-cs-110-r2-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-03-03-cs-110-r2-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -57,32 +89,26 @@
       "estimatedMinutes": 1.5
     },
     {
-      "id": "h6-2027-03-03-cs-110-r2-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
       "id": "h6-2027-03-03-cs-110-r2-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-03-cs-110-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5", "G1"],
+      "currentGoals": [
+        "G5",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -90,18 +116,18 @@
       "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第2章 进程与线程 → 处理机调度 · 二轮回看适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python（fractions.Fraction）独立复算 q2 的 RR 调度：时间片 q=2，按「新到达者入队尾、被抢占者排其后、同刻先入队者在前」逐步模拟，得执行序列 P1(0–2)→P2(2–4完成)→P3(4–6)→P1(6–8)→P3(8–9完成)→P1(9–11完成)；P3 周转 9−2=7，P1 周转 11，平均周转 7。三个干扰项分别对应「t=4 漏掉 P3 在队首得 6」「完成时刻 9 当周转」「P3 提前完成于 8 得 8」。q1/q3/q5 对照各算法定义属性逐项核对，q4 由分时系统响应需求推导 RR 适用。",
-    "result": "q2 答案 7 复算成立，干扰项 6/9/8 各有明确错源；其余四题答案与解析复核一致；四选项互异；单选4题、多选1题；答案下标覆盖 0/1/2/3；五题全部落在「处理机调度」节点回看范围内，数值与基础稿（FCFS 例）不重复",
+    "method": "逐题按算法定义复算并逐步写出队列。q2（重做）：按写明的边界入队约定逐步排队得执行序列 P1(0–2，剩 4)→P2(2–4 完成)→P3(4–6，剩 1)→P1(6–8，剩 2)→P3(8–9 完成)→P1(9–11 完成)，总运行量 6+2+3 = 11 与 P1 的完成时刻吻合；P3 周转 = 9 − 2 = 7。并另按另一种边界读法重算一次，P3 仍在 9 时刻完成，答案对两种读法都成立。三个错项各自复算：漏减到达时刻得 9、忘记 t=6 被抢占得完成于 7 故 7 − 2 = 5、把到达时刻误记为 1 得 9 − 1 = 8。q3/q4 复核：静态优先级在创建时定、运行期不变，动态优先级可随等待时间调整，两者差别只在调整时机；分时系统要保证及时响应，只有时间片轮转让每个就绪请求都能在一个时间片内得到服务。",
+    "result": "q1=[0]（未改动）、q2=[1]（7）、q3=[2]（未改动）、q4=[3]（未改动）、q5=[0,1,2]（未改动）。q2 四个数值选项长度一致，正确项既非最长也非最短；题干已写死边界入队约定，不再有读法歧义。",
     "unverifiedFacts": [
-      "王道指南调度算法小节具体页码未核实，manifest 留空",
-      "RR 入队顺序的约定已在题干中显式给出，以题干约定为准"
+      "第2章「处理机调度」各小节的页码与例题题号未核实，manifest 留空",
+      "本小节配套习题的题量以用户实际持有的版本为准"
     ]
   },
   "prewritten": true,

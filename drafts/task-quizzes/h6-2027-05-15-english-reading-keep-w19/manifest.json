@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W19",
   "assessmentId": "assess-h6-2027-05-15-english-reading-keep-w19-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「定义与要素（第6份，素材全新）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二全量审改）：q1 原为「按定义判断谓语的要点」，属定义原句识别，且正确项明显长于其余三项（长度比 1.73 超阈值）、措辞自带动词与主干的提示，可读题即作答。已改为对两句自编新例句做成分分析，正确项要求先识别 wash out 是短语动词、再区分介词短语状语与宾补、并理解主干不能删宾语；同时为本题单独挂了两句自编材料（text-2），与 q2–q5 共用的 text-1 不重叠。q2–q5 内容与解析经复核正确，只把 manifest 难度由 1 修正为 2（理由见 review.md）。assessmentId、taskId、nodeId、scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "16bb98ff2aec",
     "scopeVersion": "v1",
@@ -48,28 +48,30 @@
     {
       "id": "h6-2027-05-15-english-reading-keep-w19-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
-        "G1"
+        "G1",
+        "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-15-english-reading-keep-w19-q2",
       "type": "单选",
       "mode": "推断",
       "currentGoals": [
-        "G1"
+        "G1",
+        "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-05-15-english-reading-keep-w19-q3",
@@ -81,8 +83,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-05-15-english-reading-keep-w19-q4",
@@ -94,26 +96,26 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-15-english-reading-keep-w19-q5",
       "type": "多选",
       "mode": "概念",
       "currentGoals": [
+        "G4",
         "G2",
-        "G3",
-        "G4"
+        "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 6.5,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
@@ -123,11 +125,11 @@
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
+    "method": "本组材料全部自编，materials.note 已标「自编，非真题原文」，不冒充真题文章。q1（新）：逐词回指原文——句5 的 washed out 是不及物短语动词、after the heavy storm 由介词 after 引出故为状语、old 是前置定语，据此定出主干 The old bridge washed out；再逐项排除：out 是短语动词后半段不能独立作谓语；under review 由介词 under 引出是状语而非宾补，句6 的宾语是 the proposal 且 kept 后没有形容词作宾补；「删去被审阅对象」违反主干须保留宾语的要求。q2–q5 复核：句1 的 stood 是不及物动词、at the gate 与 all night 都是状语；句2 的 loud 与 from next door 都是可剥离的修饰、主干为 The music annoyed the neighbors；句3 的 comfortable 由被动句 The patient was made comfortable 验证为宾补而非宾语；句4 的 showed the tourists the ancient temple 可改写为 showed the ancient temple to the tourists 验证双宾。",
+    "result": "q1=[0]（句5 主干）、q2=[0]、q3=[0]、q4=[3]、q5=[0,1,2]，与独立复算一致。q1 四个选项长度接近（正确项既非最长也非最短），题干不出现「谓语」「主干」等提示答案的措辞对照，正确答案不能靠措辞直接读出。",
     "unverifiedFacts": [
-      "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
-      "本组例句为自编，非用户当日所读真题文章原文"
+      "本节点已学范围依据 h6 计划 brief 的 customSource 文本判定，教材页码与例句出处未核实",
+      "本小节配套练习的题量以用户实际持有的版本为准"
     ]
   },
   "prewritten": true,

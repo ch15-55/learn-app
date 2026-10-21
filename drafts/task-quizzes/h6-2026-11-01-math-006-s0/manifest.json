@@ -4,8 +4,8 @@
   "taskId": "h6:math-006#0",
   "assessmentId": "assess-h6-2026-11-01-math-006-s0-v1",
   "nodeId": "math-006",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「数列基础」中「通项」的讲解与例题，题稿只测等差/等比通项公式、由两项求通项、由通项求指定项与 n 的取值范围，不测递推公式与前 n 项和（属后续小步）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二全量审改）：q1/q3/q4 原为公式直接代入（q1「已知首项公差求通项」、q3「已知首项公比求通项」、q4「把 n=5 代入三项式」），已按同一学习线内已学的通项内容实质改写为：q1 由两个下标和不同的和式联立求 a₁、d 再求指定项；q3 由相隔 3 步的两项反解公比与首项（考查奇次幂不带 ± 号）；q4 把等差通项与等比通项放在同一个式子里求指定项。q2 保留（由两项求通项，四项判真伪与解析均正确），仅把 manifest 难度由 1 修正为 2，理由见 review.md。q5 保留。assessmentId、taskId、nodeId、scope.fingerprint 均不变；本轮未触及递推公式与前 n 项和（属后续小步）。",
   "scope": {
     "fingerprint": "3585452362f0",
     "scopeVersion": "v1",
@@ -27,62 +27,92 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "等差数列通项 aₙ=a₁+(n−1)d，步数是 n−1 而不是 n" },
-    { "id": "G2", "text": "由已知两项求公差与首项，再写出通项并用两项回代验证" },
-    { "id": "G3", "text": "等比数列通项 aₙ=a₁qⁿ⁻¹，首项作系数、公比作底数" },
-    { "id": "G4", "text": "把指定序号代入通项求出该项的值" },
-    { "id": "G5", "text": "通项公式的两要素：n 的表达式与 n 的取值范围（n 从 1 起）" }
+    {
+      "id": "G1",
+      "text": "等差数列通项 aₙ=a₁+(n−1)d，步数是 n−1 而不是 n"
+    },
+    {
+      "id": "G2",
+      "text": "由已知两项求公差与首项，再写出通项并用两项回代验证"
+    },
+    {
+      "id": "G3",
+      "text": "等比数列通项 aₙ=a₁qⁿ⁻¹，首项作系数、公比作底数"
+    },
+    {
+      "id": "G4",
+      "text": "把指定序号代入通项求出该项的值"
+    },
+    {
+      "id": "G5",
+      "text": "通项公式的两要素：n 的表达式与 n 的取值范围（n 从 1 起）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-01-math-006-s0-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题全空，无任何已学证据；本稿为预写稿，本节点前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-01-math-006-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2", "G1"],
+      "currentGoals": [
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-01-math-006-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-01-math-006-s0-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-01-math-006-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5", "G4"],
+      "currentGoals": [
+        "G5",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
@@ -90,15 +120,15 @@
       "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 6.0,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的只读范围（数学预备知识 → 数列基础 → 只读「通项」小节讲解与例题）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python + fractions.Fraction 逐项复算，不心算：q1 由 aₙ=2+3(n−1) 生成前四项 2、5、8、11，与 3n−1 逐项相等，三个干扰式 3n+2、2n+3、3n−3 在 n=1 处分别得 5、5、0 均不等于首项 2；q2 由 d=(15−7)/(7−3)=2、a₁=7−2×2=3 得 aₙ=2n+1，代 n=3、7 得 7、15，干扰式 4n−5 与 n+4 在 n=7 处分别得 23、11；q3 由 3×2ⁿ⁻¹ 得前三项 3、6、12，干扰式 3·2ⁿ 得 6、12、24，2·3ⁿ⁻¹ 得 2、6、18，3·2ⁿ⁺¹ 得 12、24、48；q4 直接算 5²−5+1=21，并核 25、20、26 三个错值来源。",
-    "result": "5 题答案与解析复核一致：q1=[0]（3n−1）；q2=[1]（2n+1）；q3=[2]（3·2ⁿ⁻¹）；q4=[3]（21）；q5=[0,2]。四选项互异，单选 4 题答案位置覆盖 0、1、2、3 四个下标；q3 已剔除与正确项等价的写法（3·2ⁿ 与 6·2ⁿ⁻¹ 恒等，故不并列为两个选项）。",
+    "method": "用 Python fractions.Fraction 逐项复算新题，不心算。q1：把两个和式写成 2a₁+(i+j−2)d 的方程组，解得 d=1、a₁=5，a₁₂=16；再按三条错路各算一遍——系数写成 i+j 得 a₁₂=15、把 2a₁ 当 a₁ 得 21、相减次序写反取 d=−1 得 5，三个错值与选项逐一相符。q3：q²=a₅/a₃=36/4=9 在实数域有 q=3 与 q=−3 两个值，a₁=a₃/q²=4/9 与符号无关；错路 a₃/q=4/3、a₅=36、a₃q=12 亦逐项算出，并分别代入 q=3 与 q=−3 两次数列验算第 3、5 项。q4：d=(15−7)/4=2、a₁=3、a₆=13，2⁵=32，b₆=45；错路 13+2⁴=29、只算等比部分 32、aₙ 误写 2n 得 44，均复算相符。另实读兄弟稿 drafts/task-quizzes/h6-2027-02-12-math-006-r2，确认本轮三题与该稿 q2「a₂=7、a₅=19 求通项」不是同一模板：本题不由两项直接反求通项，而是联立和式或反解首项与公比。",
+    "result": "q1=[0]（16）、q2=[1]（2n+1，未改动）、q3=[2]（4/9）、q4=[3]（45）、q5=[0,2]（未改动）。四道单选的正确项仍分别落在下标 0、1、2、3，无过度集中；四个数值选项长度接近，正确项均非最长项；解析按内容指代选项，未出现「第一项/选项 A」等位置指代。",
     "unverifiedFacts": [
       "《零基础通关讲义》中「数列基础」小节「通项」部分的页码与例题题号未核实，manifest 留空",
       "本小节配套习题的题量（计划 7 道）以用户实际持有的版本为准"
