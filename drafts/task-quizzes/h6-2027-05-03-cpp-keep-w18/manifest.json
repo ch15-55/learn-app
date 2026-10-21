@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W18",
   "assessmentId": "assess-h6-2027-05-03-cpp-keep-w18-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 17 份，再入角度档位第 2 档「适用条件与前提」但素材全新：考先声明后使用的条件、同行多语句的分号条件、必须有 main 的链接条件、字符串引号成对条件与输入输出来源去向，与第 7、12 份稿（cin/cout 前提、std::、换行、输入格式）的具体考点不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二「全量审改至考研中等及以上」改稿。五题全部由无代码的概念问答改为「给出可编译代码 + 读编译器真实报错/真实输出 → 作判断」的场景题，素材与考法全新：q1 用未声明变量在编译期被拒，q2 用同行多语句漏分号，q3 用缺 main 在链接期才暴露，q4 用字符串字面量里要输出引号所需的转义写法，q5 用 cin>> 与 cout<< 的一次实际读写追踪。五段代码均已用 g++ -std=c++17 -Wall -Wextra 真编译运行，命令与实际输出写进解析与 independentReview；范围仍限本节点「编译运行与输入输出」，未引入类、模板、指针等未学概念；assessmentId、taskId、nodeId、unitId 与 scope.fingerprint 一律未改。",
   "scope": {
     "fingerprint": "30fbc78bacf3",
     "scopeVersion": "v1",
@@ -48,59 +48,59 @@
     {
       "id": "h6-2027-05-03-cpp-keep-w18-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-03-cpp-keep-w18-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-03-cpp-keep-w18-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-03-cpp-keep-w18-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-03-cpp-keep-w18-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "执行",
       "currentGoals": [
         "G1",
         "G4"
@@ -108,21 +108,23 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [0]；与实测「未声明即用报错」一致；答案 [1]；与节点「分号是语句结束标志」的讲解一致；答案 [2]；g++ 实测删去 main 后链接报 undefined reference、生成失败；答案 [3]；g++ 实测缺引号报 missing terminating \" character；答案 [0,1,2]；错误项与「cout 只输出」矛盾。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "真编译真运行：用 g++ -std=c++17 -Wall -Wextra 编译题面代码与全部候选改法，片段放在 build/p2r13p2/cpp/ 下逐个编译并记录退出码与 stderr 首行；涉及运行结果的（q1 读入 21、q2 补分号后运行、q4 四种输出写法、q5 分别喂 12 34 与 12,34）另跑一次可执行文件取实际输出。逐题独立判定：q1 比较四种改法下 g++ 报的第一行错误，只有补 int n; 的一处退出码 0；q2 比较补分号/补逗号/补句号/删整行四种改法的编译结果与屏幕输出；q3 看编译与链接分两段的实际报错位置；q4 比较四种输出语句的编译退出码与屏幕输出；q5 分别喂两组输入，看 a、b 的取值与屏幕输出。",
+    "result": "q1：原码报 error: 'n' was not declared in this scope（退出码 1）；改输出/改 Main/加 using namespace std. 三种改法报错原样保留（改 Main 另加 warning: no return statement in function returning non-void）；补 int n; 后退出码 0、输入 21 输出 42，答案 [0] 成立。q2：原码报 error: expected ',' or ';' before 'std' 与 warning: unused variable 'b'；补分号后退出码 0、输出 3；补逗号改报 error: qualified-id in declaration before '<<' token；补句号报错与不补时相同；删整行虽能编过但输出 1、改变了原意，答案 [3] 成立。q3：编译阶段无报错，链接阶段报 undefined reference to `WinMain' 与 collect2.exe: error: ld returned 1 exit status，答案 [1] 成立。q4：转义写法退出码 0、输出 He said \"hi\".；未转义写法报 error: unable to find string literal operator 'operator\"\"hi'；单引号写法编译通过但只有 warning: character constant too long for its type 且输出为一串无意义数字；拆两段输出不会产生引号，答案 [2] 成立。q5：喂入 12 34 时 a=12、b=34、屏幕输出 46；喂入 12,34 时 a=12、cin >> b 失败并把 b 置 0、屏幕输出 12，证明 b 并未读到 34，答案 [0,1] 成立。五题四选项互异，单选 4 题、多选 1 题，答案数与题型一致；正确项平均长度 ÷ 错项平均长度分别为 0.82 / 0.97 / 1.19 / 1.08 / 0.76，均不超过 1.6。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
+      "缺 main 时 MinGW-w64 链接器报的是 undefined reference to `WinMain'（Windows 子系统入口名），Linux 环境下会报 `main'；本稿只描述本机实测到的行为类别，不依赖具体符号名",
+      "多字符字符常量的取值由实现定义，q4 只据「不会输出目标文字」判定其错误，不宣称具体数值",
       "同节点其余日期题稿的具体题目内容以各稿文件为准"
     ]
   },

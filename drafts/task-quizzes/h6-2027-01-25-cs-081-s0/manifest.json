@@ -4,8 +4,8 @@
   "taskId": "h6:cs-081#0",
   "assessmentId": "assess-h6-2027-01-25-cs-081-s0-v1",
   "nodeId": "cs-081",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本小步只读「算法与复杂度」中「问题规模」的本小节讲解与例题，题稿只测问题规模的含义、规模与 T(n) 的自变量关系、按给定规模统计频度，不测最好/最坏/平均复杂度与大 O 记号（属后续小步）。",
+  "revision": 2,
+  "revisionNote": "阶段二重写（phase2-rewrite-16 第 1/2 分片）：q1 由「问问题规模是什么」改为在「邻接表存图、遍历全部顶点并统计度数（含孤立顶点）」这一具体问题上选规模；q2 由「单点实测不能推广」改为解 (n−5)(n+2)>0 求乙反超甲的最小正整数 n；q4 与兄弟卷 h6-2026-06-17-ds-keep-w24-q3 换皮重复，改为多选并新增可复算的差分关系 f(2n)−f(n)=1；q5 由勾叉清单改为矩阵乘法换一种规模定义后的判断。q3 内容与答案不变，仅把解析统一为四段并调整选项顺序以分散答案位置。题目 id、assessmentId/taskId/nodeId 与 scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "460a329808ce",
     "scopeVersion": "v1",
@@ -27,39 +27,57 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说出问题规模的含义与常见度量（元素个数、矩阵阶数、顶点数等）" },
-    { "id": "G2", "text": "说明复杂度是规模的函数，比较算法要比增长趋势而非单点耗时" },
-    { "id": "G3", "text": "按给定规模逐层统计循环语句的执行次数" },
-    { "id": "G4", "text": "识别循环变量按倍数增长时次数呈对数级而非线性" }
+    {
+      "id": "G1",
+      "text": "说出问题规模的含义与常见度量（元素个数、矩阵阶数、顶点数等）"
+    },
+    {
+      "id": "G2",
+      "text": "说明复杂度是规模的函数，比较算法要比增长趋势而非单点耗时"
+    },
+    {
+      "id": "G3",
+      "text": "按给定规模逐层统计循环语句的执行次数"
+    },
+    {
+      "id": "G4",
+      "text": "识别循环变量按倍数增长时次数呈对数级而非线性"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-25-cs-081-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：设备快照（startDate=2026-10-18）中 mastery、attempts、sessions、错题全为空，本节点依赖为「无」但仍无任何已完成任务记录；本稿为预写稿，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-25-cs-081-s0-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-25-cs-081-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
@@ -68,36 +86,41 @@
     },
     {
       "id": "h6-2027-01-25-cs-081-s0-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-25-cs-081-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据：同上，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的只读范围（算法与复杂度 → 「问题规模」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题用 Python 复算（整数运算，无浮点比较）：q3 按内外层界求 Σ(i=1..10) i=10×11/2=55，并核对干扰项 100=10²、45=9×10/2、10=外层次数；q4 用 while 模拟 i=1、2、4、… 的取值，确认 n=64 时执行 7 次，对应 ⌊log₂64⌋+1=7、log₂64=6，故次数与 log₂n 同阶；q1、q2、q5 按问题规模的定义与「规模是 T(n) 自变量」这一条逐项判定。",
-    "result": "5 题答案与解析复核一致：q1=0、q2=1、q3=2、q4=3、q5=[0,1,2]；四选项互异，单选 4 题、多选 1 题与答案数一致；55 与 7 两个复算值与解析一致",
+    "method": "逐题用 Python 独立复算：q1 以 n=100、m=99（星形图加孤立点）说明遍历仍需访问 100 个顶点，规模应取顶点数；q2 逐个 n∈[1,59] 核对 n²>3n+10 ⟺ n>5，并复算 n=5 时 25=25、n=6 时 36>28 及两条错误路径（n=4、n=3）；q3 复算 Σ(i=1..10) i=55 与干扰项 100/45/10；q4 用 ⌊log₂n⌋+1 复算 f(64)=7、f(1024)=11，并逐一验证 f(2n)−f(n)=1；q5 复算 (n²)^(3/2)=n³ 的数值对应。另用 tools/check_phase2_content.py 核长度泄答、难度下限、答案项数与总用时一致。",
+    "result": "5 题答案与解析复核一致：q1→[2]、q2→[1]、q3→[1]、q4→[0,1]、q5→[0,3]；四选项互异；单选 3 题、多选 2 题，与答案数一致；单选正确项覆盖 2、1 两个位置（多选题不计入分布）；五题均落在当日「问题规模」范围内。",
     "unverifiedFacts": [
       "王道数据结构中「算法与复杂度」章的具体页码与例题编号未核实，manifest 留空",
       "纸书中问题规模一节的举例以用户所购版本目录为准"

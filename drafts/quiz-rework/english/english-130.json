@@ -5,36 +5,36 @@
   "questions": [
     {
       "id": "english-130-q1",
-      "prompt": "（自编材料，非真题原文）\n句子：The students read books in the library every afternoon.\n该句的主语是？",
+      "prompt": "（自编材料，非真题原文）\n句子：The students who joined the reading club last month have passed the final exam.\n该句的主语是？",
       "options": [
-        "The students",
-        "The library",
-        "The afternoon",
-        "The books"
+        "The students who joined the reading club last month",
+        "The reading club which the students joined last month",
+        "The final exam that the students have passed",
+        "The month in which the students joined the reading club"
       ],
       "answers": [
         0
       ],
-      "explanation": "【正确】句子主语是动作的发出者。read 的发出者是 The students，故主语为 The students；in the library 与 every afternoon 分别说明地点和时间，都是状语。\n【错项】「The library」出现在介词 in 之后，是地点状语的一部分，不能作主语；「The afternoon」在 every 之后，是时间状语；「The books」是 read 的宾语，是动作的承受者而非发出者。\n【考点】找主语先找谓语动词，再问「谁做了什么」，介词短语内部的名词一律不是主语。\n【复习定位】句子主干与基本成分·对五个句子先划谓语，再用「谁 + 谓语 + 什么」提问确定主宾。",
-      "difficulty": 1,
-      "mode": "概念",
+      "explanation": "【正确】主句骨架是 The students ... have passed the final exam，谓语是 have passed。主语中心词是 students，其后的 who joined the reading club last month 是修饰主语的限制性定语从句，须整段划掉才能确定主语的范围，因此主语是 The students who joined the reading club last month。\n【错项】「The reading club which the students joined last month」错在整段都落在修饰主语的定语从句内部，the reading club 是从句里 joined 的宾语，不可能充当全句主语；「The final exam that the students have passed」错在这是 passed 的宾语，宾语是动作的承受者，不能作主语；「The month in which the students joined the reading club」错在这是介词短语作时间状语，说明从句动作发生的时间，与主语无关。\n【考点】找主语要先找主句谓语 have passed，再用括号把 who 引导的定语从句整体括起来，括掉之后剩下的主语中心词才是答案，不能从修饰成分内部挑主语。\n【复习定位】句子主干与基本成分·对带定语从句的句子，先用括号括起 who / which 引导的从句，再在剩下的部分里找主语中心词与谓语。",
+      "difficulty": 2,
+      "mode": "推断",
       "coversCurrent": true
     },
     {
       "id": "english-130-q2",
-      "prompt": "（自编材料，非真题原文）\n句子：The old bridge collapsed suddenly last night.\n该句的谓语动词是？",
+      "prompt": "（自编材料，非真题原文）\n句子：Having finished the report, the manager left the office early.\n该句的谓语动词是？",
       "options": [
-        "suddenly",
-        "The old bridge",
-        "last night",
-        "collapsed"
+        "Having",
+        "finished",
+        "left",
+        "report"
       ],
       "answers": [
-        3
+        2
       ],
-      "explanation": "【正确】谓语是说明主语动作或状态的动词。collapsed 表示 The old bridge 发生的动作，且带有时态标记 -ed，是谓语动词。\n【错项】「The old bridge」是主语，是谓语的陈述对象；「suddenly」是方式状语，修饰 collapsed；「last night」是时间状语。三者都不是谓语。\n【考点】谓语只能由动词充当，一个简单句只有一个谓语动词（并列谓语除外）。\n【复习定位】句子主干与基本成分·在每个句子中只圈出带时态或人称变化的那个动词。",
-      "difficulty": 1,
-      "mode": "概念",
+      "explanation": "【正确】句中能带时态标记、且与主句主语 the manager 直接构成主谓关系的限定动词只有 left（过去式），它就是本句的谓语。句首 Having finished the report 是现在分词短语作时间状语，交代「写完报告之后」，其逻辑主语是 the manager，本身不充当谓语。\n【错项】「Having」错在这是现在分词的构成成分，既非动词原形也非带时态变化的限定动词；「finished」错在它是现在分词短语 Having finished the report 内部的动词，分词短语作状语时不与主句主语构成主谓关系，属非谓语；「report」错在这是 Having finished the report 里的宾语，是名词，不充当谓语。\n【考点】谓语必须由限定动词充当；限定动词的判据是带时态或人称变化并能与主句主语直接构成主谓关系，分词与不定式等非谓语形式一律排除。\n【复习定位】句子主干与基本成分·对每个句子先用括号括掉所有分词短语与非谓语结构，剩下的那个带时态标记的动词就是谓语。",
+      "difficulty": 2,
+      "mode": "推断",
       "coversCurrent": true
     },
     {
@@ -43,7 +43,7 @@
       "options": [
         "She gave him a book. 中 him 是间接宾语",
         "They elected him chairman. 中 chairman 是宾语补足语",
-        "He runs fast. 中 fast 是宾语",
+        "He runs fast. 中 fast 是宾语，因为 fast 在句中紧跟在动词 run 之后",
         "The book on the desk is mine. 中 on the desk 是定语"
       ],
       "answers": [
@@ -51,7 +51,7 @@
         1,
         3
       ],
-      "explanation": "【正确】give 可带双宾语，him 是动作的接受者（间接宾语），a book 是被给予之物（直接宾语）。elect 带宾语补足语，chairman 补充说明 him 的身份，与 him 构成逻辑上的主表关系。on the desk 修饰 The book，说明是哪一本书，作后置定语。\n【错项】「He runs fast. 中 fast 是宾语」错在把副词当宾语：fast 说明 run 的方式，是方式状语；run 在这里是不及物动词，整句没有宾语。\n【考点】宾语补足语与宾语之间有逻辑主表关系，可用「宾语 + be + 补语」检验；状语只修饰谓语，不说明宾语的身份。\n【复习定位】句子主干与基本成分·用「宾语 + be + 补语」能否成立来区分宾补与状语。",
+      "explanation": "【正确】give 可带双宾语，him 是动作的接受者（间接宾语），a book 是被给予之物（直接宾语）。elect 带宾语补足语，chairman 补充说明 him 的身份，与 him 构成逻辑上的主表关系。on the desk 修饰 The book，说明是哪一本书，作后置定语。\n【错项】「He runs fast. 中 fast 是宾语，因为 fast 在句中紧跟在动词 run 之后」错在把「紧跟在动词后面」当成了判据：fast 是副词，说明 run 的方式，是方式状语；run 在这里是不及物动词，整句没有宾语，动词后面跟成分并不能证明那个成分是宾语。\n【考点】宾语补足语与宾语之间有逻辑主表关系，可用「宾语 + be + 补语」检验；状语只修饰谓语，不说明宾语的身份。\n【复习定位】句子主干与基本成分·用「宾语 + be + 补语」能否成立来区分宾补与状语。",
       "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true
@@ -151,15 +151,15 @@
       "id": "english-130-c2",
       "prompt": "（自编材料，非真题原文）\n句子：Of the many factors that contribute to traffic congestion, the lack of coordinated planning among neighboring districts is perhaps the most difficult to address.\n该句的主语是？",
       "options": [
-        "traffic congestion",
-        "the many factors",
+        "traffic congestion that the many factors contribute to",
+        "the many factors that contribute to traffic congestion",
         "the lack of coordinated planning",
-        "neighboring districts"
+        "neighboring districts without coordination"
       ],
       "answers": [
         2
       ],
-      "explanation": "【正确】句首 Of the many factors that contribute to traffic congestion 是介词短语作状语，提前是为了承接上文；主句从 the lack 开始，主语中心词是 lack，of coordinated planning among neighboring districts 是后置定语，is 是系动词，the most difficult to address 是表语。故主语是 the lack of coordinated planning。\n【错项】traffic congestion 在 that 从句内部，是 contribute to 的宾语；the many factors 是句首介词 of 的宾语，整个介词短语作状语；neighboring districts 在 among 之后，是定语的一部分。\n【考点】句首介词短语作状语时，主语要越过整个介词短语往后找，不能取介词后的名词。\n【复习定位】句子主干与基本成分·遇到 Of 开头的句子，先划掉到逗号为止的整个介词短语。",
+      "explanation": "【正确】句首 Of the many factors that contribute to traffic congestion 是介词短语作状语，提前是为了承接上文；主句从 the lack 开始，主语中心词是 lack，of coordinated planning among neighboring districts 是后置定语，is 是系动词，the most difficult to address 是表语。故主语是 the lack of coordinated planning。\n【错项】traffic congestion that the many factors contribute to 整段落在 that 从句内部，是 contribute to 的宾语所在；the many factors that contribute to traffic congestion 是句首介词 Of 的宾语，整个介词短语作状语提前；neighboring districts without coordination 只是定语里的名词，句子讲的是「协调规划不足」这件事本身，不是「缺少协调的邻近地区」。\n【考点】句首介词短语作状语时，主语要越过整个介词短语往后找，不能取介词后的名词，也不能取从句内部的宾语。\n【复习定位】句子主干与基本成分·遇到 Of 开头的句子，先划掉到逗号为止的整个介词短语，再在逗号之后找主语中心词。",
       "difficulty": 3,
       "mode": "推断",
       "coversCurrent": true

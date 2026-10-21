@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W26",
   "assessmentId": "assess-h6-2027-06-30-english-reading-keep-w26-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更任务，只回看「句子主干与基本成分」已学范围中谓语识别的前提、主干提取步骤、成分边界与省略补全，不出新知识、不升级三轮，与同节点第一份稿（定义与要素档，句子示例全新）不撞题。",
+  "revision": 2,
+  "revisionNote": "阶段二审改第 2 版（原第 1 版：q1 只问步骤不提供可检验的句子，q2 与兄弟卷 english-130-r2-q3 同型换皮，q5 多选三项为同卷 q1、q2、q4 的结论复述）：q1 重写——给出一句自编句，要求按「先谓语、再定发出者与承受者」实际提取主干，四个选项分别是三种错误主干；q2 微修——把过去分词定语句换成不定式目的状语句，避开与兄弟卷 english-130-r2-q3（现在分词作状语）的同型换皮，仍在「非谓语不作谓语」的已学范围内；q3、q4 保留——题面不变，只改难度标签与用时；q5 重写——改为在同一个自编句上逐条判定（多选），不再复述同卷其余各题的结论。题号、assessmentId、taskId、nodeId、scope.fingerprint 均不变；难度标签由 1 改为按内容判定的 2/3。",
   "scope": {
     "fingerprint": "a9fd5fd4bd81",
     "scopeVersion": "v1",
@@ -27,80 +27,104 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "谓语识别的前提：一个简单句以谓语动词为枢纽，非谓语形式（分词、不定式）不能单独作谓语" },
-    { "id": "G2", "text": "主干提取的适用步骤：先锁定谓语，再确定动作的发出者（主语）与承受者（宾语）" },
-    { "id": "G3", "text": "成分边界条件：介词短语只能作定语或状语；宾语只出现在及物动词后；用可删性检验状语" },
-    { "id": "G4", "text": "省略与补全：祈使句省略的主语可按句式唯一补出 you" }
+    {
+      "id": "G1",
+      "text": "谓语识别的前提：一个简单句以谓语动词为枢纽，非谓语形式（分词、不定式）不能单独作谓语"
+    },
+    {
+      "id": "G2",
+      "text": "主干提取的适用步骤：先锁定谓语，再确定动作的发出者（主语）与承受者（宾语）"
+    },
+    {
+      "id": "G3",
+      "text": "成分边界条件：介词短语只能作定语或状语；宾语只出现在及物动词后；用可删性检验状语"
+    },
+    {
+      "id": "G4",
+      "text": "省略与补全：祈使句省略的主语可按句式唯一补出 you"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-06-30-english-reading-keep-w26-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-30-english-reading-keep-w26-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-30-english-reading-keep-w26-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-30-english-reading-keep-w26-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-30-english-reading-keep-w26-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看「阅读」学习线已学范围，复看薄弱点）与节点目标（主谓宾、定状补与谓语识别）自编；全部例句为自编，未引用纸书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立核对语法事实：q2 复核 The letter written by Mr. Hill arrived this morning. 的谓语唯一为 arrived，written 为过去分词后置定语；q4 复核 arrive 为不及物动词、at platform three 为介词短语作地点状语（删去后 The train arrived. 仍完整）；q3 复核祈使句省略主语 you 可唯一补出；q1、q5 逐条核对「先谓语后主宾」「非谓语不作谓语」「介词短语不作谓语」与「句首名词必为主语」四条论断的真假；四个例句均与本节点已有稿件（h6-2026-10-29-english-130）例句不同。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题；单选正确项位置覆盖 1/2/3/2 共 3 个不同下标；全部内容落在「句子主干与基本成分」已学范围回看之内",
+    "method": "阶段二第 2 版逐题独立核对语法事实：q1 复核 During the final exam, the monitor collected the papers from each desk. 的唯一限定动词是 collected，发出者 the monitor、承受者 the papers，from each desk 为介词短语状语，四个选项逐一对应一种错误主干；q2 复核 To pass the exam, he studied every evening. 中不定式短语表目的、只能作状语，谓语为 studied，四项错因分别为缺助动词、按及物性判断、按位置定主语；q3、q4 题面未改动，另复核祈使句省略主语可补出 you、arrive 不及物且 at platform three 作地点状语；q5 在 The proposal written by the committee was approved after a long discussion. 一句上核对过去分词后置定语、was approved 为谓语、after a long discussion 可删（删后句意完整）、the committee 位于介词 by 之后不是主语。另核对：例句全部自编并标注来源、四选项互异、单选 4 题各 1 项、多选 1 题 2 项、选项长度比均不超过 1.6、无位置指代、无超出「句子主干与基本成分」已学范围的概念（未引入定语从句、虚拟语气）。",
+    "result": "5 题答案与解析复核一致；q3、q4 题面未改动（保留），q1、q5 实质改写，q2 微调句式避开与兄弟卷 english-130-r2-q3 的同型换皮；全部内容落在 brief 声明的「句子主干与基本成分」已学范围回看之内。",
     "unverifiedFacts": [
       "黄皮书对应讲解页码未核实，manifest 留空",
-      "回看范围内用户实际薄弱点以当日学习记录为准，题稿按节点通用易错点编写"
+      "回看范围内用户实际薄弱点以当日学习记录为准，题稿按节点通用易错点编写",
+      "q1、q2、q5 的例句为自编，未取自纸书原句"
     ]
   },
   "prewritten": true,

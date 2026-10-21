@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W21",
   "assessmentId": "assess-h6-2027-05-28-cpp-keep-w21-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 20 份，再入角度档位第 5 档「场景应用」但素材全新：报错处理顺序、拷贝 exe 直接运行、为固定输出补输入、验证做法与读入失败处置，情境与第 5、15 份稿不同。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二「全量审改至考研中等及以上」）：五题全部实质重写。q1 改为给出 g++ 真实的两条 error 输出，要求从四个具体改法中选出唯一能一次通过编译的那一处（用根因定位代替「先修第一条」的常识）；q2 改为「拷来的 exe 缺 DLL 提示」场景，要求在四个做法中挑出唯一真正能跑起来的那个（用「编译产物依赖运行时」代替「exe 能直接跑」的常识）；q3 改为在四段可编译的改法中选出唯一正确的（读入类型、读入个数、输出运算三处都要对上）；q4 改为「程序本意输出平均数但用了整数除法」，要求选出真正能暴露该问题的验证方法与输入组合；q5 改为围绕 C++11 起「提取失败时目标变量被置 0 且流进入失败状态」这一实测事实的处置判断。全部代码片段用 g++ -std=c++17 -Wall -Wextra 真编译运行，命令与输出记入 independentReview。考点仍在当日「编译运行与输入输出」节点范围内，未升 App 版本。",
   "scope": {
     "fingerprint": "00146224e6fa",
     "scopeVersion": "v1",
@@ -55,21 +55,21 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-28-cpp-keep-w21-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-28-cpp-keep-w21-q3",
@@ -81,8 +81,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-28-cpp-keep-w21-q4",
@@ -94,8 +94,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-28-cpp-keep-w21-q5",
@@ -107,22 +107,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
+    "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题；全部代码片段与报错输出为自建样例在本机实测所得",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [1]；与节点「报错信息按顺序排列」的讲解一致；答案 [2]；与节点「exe 是编译产物可直接运行」一致；答案 [1]；与节点「cin 引入运行时输入」的讲解一致；答案 [3]；与节点 exercises「编写并核对程序」一致；答案 [0,1,2]；错误项把格式问题误判为程序损坏。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "用 g++ 8.1.0（MinGW-w64）实机编译运行全部代码片段，命令形如 g++ -std=c++17 -Wall -Wextra <file>.cpp -o <file>.exe，输出用文件重定向喂入。q1：基线 sum.cpp（缺分号）编译 exit=1，报出 q1.cpp:4:5: error: expected ',' or ';' before 'int' 与 q1.cpp:5:22: error: 'b' was not declared in this scope；四个候选改法逐个编译，补分号版 exit=0，改第 4 行为 int b = 0, c = 1; 版 exit=1 仍在 4:5 报同一错，把第 5 行 b 改成 a 版 exit=1 仍报同一错，加 #include <cstring> 版 exit=1 报同一错（行号整体下移一行）。q3：四个候选改法分别编译 exit=0，输入 3 4 时实际输出依次为 103（char 版，'3'+'4' 即 51+52）、7（正确版）、3（只读一个数，b 保持 0）、12（输出乘积）。q4：程序 (a+b)/2 输入 1 3 输出 2、输入 3 4 输出 3、输入 4 4 输出 4，退出码均为 0，用以确认「两数之和为偶数时整数除法测不出问题」。q5：int n; std::cin >> n; 后打印 n 与 std::cin.fail()，输入 a 时输出 n=0 fail=1，输入 12 时输出 n=12 fail=0，据此确认 C++11 起提取失败时目标变量被置 0 并置 failbit。q2 的缺 DLL 提示为 Windows MinGW 运行库依赖的常见现象，未在本机复现缺失 DLL 的环境，判分点放在「编译产物与运行库绑定、改名不改变内容」这一可推理的机制上。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；q1/q3/q4/q5 的关键数值与报错文本均来自本机实测输出，解析中给出的 7 / 103 / 3 / 12、2 / 3 / 4、n=0 fail=1 等数值与实测逐项相符；五题全部落在「编译运行与输入输出」节点的已学范围内，未引入继承、模板、并发等未学主题",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
-      "同节点其余日期题稿的具体题目内容以各稿文件为准"
+      "q2 所述「缺少 libstdc++-6.dll」的具体提示文案随 MinGW 版本与 Windows 版本略有差异，本机未复现缺 DLL 的环境"
     ]
   },
   "prewritten": true,

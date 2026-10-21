@@ -1,0 +1,2717 @@
+{
+ "groupId": "phase2-rewrite-15",
+ "agent": "phase2-worker（中心合并）",
+ "phase": 2,
+ "hashRule": "sha256(json.dumps(question, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\")))",
+ "beforeHashNote": "beforeHash 取自改写前快照；afterHash 由中心按同一口径对磁盘现文重算。",
+ "summary": {
+  "units": 11,
+  "questions": 70,
+  "mergedFrom": [
+   "phase2-rewrite-15.part-1.json",
+   "phase2-rewrite-15.part-2.json"
+  ]
+ },
+ "units": [
+  {
+   "dir": "r6-2026-10-18-math-008",
+   "kind": "task",
+   "nodeId": "math-008",
+   "taskId": "r6:2026-10-18:math-008:理解",
+   "revisionBefore": 2,
+   "revisionAfter": 3,
+   "questions": [
+    {
+     "id": "r6-2026-10-18-math-008-q1",
+     "action": "重写",
+     "beforeHash": "e42796f506d7043316ae129bc9c9008d9fb6f6270893da6214c79db97b20f58c",
+     "afterHash": "dc7487967b089090875f729667062adccd18b7dc9fd0dd2be180b6b3d3b85c4d",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "由「复述 ε-N 定义原文」改为对给定数列作判定：题干只给「各项都落在区间 (−1,1) 内」，考生须自己把这条信息翻译成「只对 ε=1 成立」，从而逼出量词「对任意 ε>0」；三个错项分别对应「取一个 ε」「有界即收敛」「必须达到」三种真实误解，并各配可当场验证的反例。",
+     "independentSolveAfter": "aₙ=(−1)ⁿ/2 的各项都在 (−1,1) 内，但 |aₙ|=1/2 恒成立，取 ε=1/4 时对一切 n 都不满足 |aₙ|<ε，且该列正负交替不收敛；aₙ=1/(n+1) 的各项都不等于 0 却对任意 ε>0 满足定义。据此只有「不能断定」成立。",
+     "optionTruthAfter": [
+      {
+       "text": "不能断定：ε=1 只保证各项落在 0 的 1-邻域内，而定义要求对任意 ε>0 都成立",
+       "verdict": "true",
+       "why": "区间 (−1,1) 只提供 ε=1 这一个取值；反例 aₙ=(−1)ⁿ/2（|aₙ|=1/2，取 ε=1/4 不满足）说明这一条信息不足以覆盖任意 ε>0。"
+      },
+      {
+       "text": "可以断定：ε=1 已是正数，全部项落在 0 的 1-邻域内即满足 ε-N 定义",
+       "verdict": "false",
+       "why": "把「对任意 ε」弱化成「取一个 ε」：aₙ=(−1)ⁿ/2 在 ε=1 时成立却在 ε=1/4 时失败，故不能断定。"
+      },
+      {
+       "text": "可以断定：各项有界且到 0 的距离不超过 1，故必收敛于 0",
+       "verdict": "false",
+       "why": "把有界当成收敛的充分条件：aₙ=(−1)ⁿ/2 有界（且距离不超过 1）却不收敛。"
+      },
+      {
+       "text": "不能断定：只有各项恰好等于 0 时才能断定收敛于 0",
+       "verdict": "false",
+       "why": "把「任意接近」加强成「必须达到」：aₙ=1/(n+1) 各项都非 0 却收敛于 0。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与逐项判定一致（正确项下标 0）；0 起始下标、单选恰一项、四项互异。",
+     "difficultyRationale": "关键推理是把一条区间包含关系翻译成它只对应哪一个 ε，并意识到定义要求的是「任意 ε」。最迷惑的错误路径是「各项有界且距离不超过 1 故收敛」，考生必须自己构造有界不收敛的振荡列才能排除它，无法靠背定义作答；正确项的措辞也不含任何提示词。",
+     "currentKnowledgeUse": "G1「用 ε-N 语言表述极限含义」在「ε=1 只覆盖一个 ε」这一步直接起作用；G4 的「单个 ε 的滥用」是错项 2 的实质。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算 |(−1)ⁿ/2|≡1/2 与 1/(n+1)≠0；逐项核对三个错项的反例成立；长度比 1.36 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "r6-2026-10-18-math-008-q2",
+     "action": "重写",
+     "beforeHash": "fd247f9ca67d294d87edf8e6e4c8effa9f9ddf55cfed7d83c7112a8d4e27ae56",
+     "afterHash": "8be09af290bfad779c352cf5686adf27f8acbf966ac2d45e7a1a5fd0c46c80f9",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "由「aₙ=1/n 一次取倒数代入」改为有理式通项的距离化简 + 最小受约束项 n=N+1 的错位判断 + 严格不等号边界（同时避开兄弟卷 h6-2026-11-06-math-008-s0-q2 的同题）；三个错项分别对应漏 +3、错位一步、严格号放宽。",
+     "independentSolveAfter": "|aₙ−1|=|(n+1)−(n+3)|/(n+3)=2/(n+3)；受约束的最小项 n=N+1 给出 2/(N+4)<1/100 ⟺ N+4>200 ⟺ N>196，最小正整数 N=197。Fraction 复算：N=196 时 n=197 处 2/200=1/100 不满足严格小于，N=197 时 n=198 处 2/201<1/100 成立。",
+     "optionTruthAfter": [
+      {
+       "text": "200",
+       "verdict": "false",
+       "why": "把距离写成 2/n（漏掉分母的 +3），由 2/n<1/100 得 n>200，最小 N=200。"
+      },
+      {
+       "text": "198",
+       "verdict": "false",
+       "why": "把受约束的最小项当成 n=N，漏掉 N→n 的错位，写成 2/(N+3)<1/100 得 N>197，取 N=198。"
+      },
+      {
+       "text": "197",
+       "verdict": "true",
+       "why": "2/(N+4)<1/100 ⟺ N>196，最小正整数 N=197，边界两侧均已复算。"
+      },
+      {
+       "text": "196",
+       "verdict": "false",
+       "why": "把严格不等号放宽成非严格，得 2/(N+4)≤1/100 ⟺ N≥196，少走了边界这一步。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立复算一致（正确项下标 2）；四个数值互异，单选恰一项。",
+     "difficultyRationale": "必须先化简距离，再判断约束落在哪个项上（N 与 n 的错位），最后守住严格不等号，三步互相依赖；最迷惑的是 198，它与正确值只差 1 却来自一条看似自洽的错误路径（把 n=N 当受约束项），逼出对「对一切 n>N」这句约束力的辨析。",
+     "currentKnowledgeUse": "G2「化简 |aₙ−A| 并按定义求 N，区分最小 N 与可行 N」在化简与边界检验两步起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算 2/(N+4)<1/100 的临界值 N=197，以及 N=196、197 的边界真假；三条错因的算式均能复算出选项上的数值。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "r6-2026-10-18-math-008-q3",
+     "action": "重写",
+     "beforeHash": "68a5413bedd4cfa5c2339647d70a81efd598a3f101926c11edbd2ff1e849daab",
+     "afterHash": "3776bdb7ef4b4ef01223b3cea42ec50e0310e5ba36c22b81d0037685d90d5624",
+     "problemCategory": "答案由措辞直接暴露",
+     "changeSummary": "去掉以「对。/错。」开头的措辞提示与写在选项里的现成反例；改为「距离单调递减 ⇒ 收敛于 A」的断言，考生须自己构造带振荡的数列；正确项不再是最长的措辞修正型选项。",
+     "independentSolveAfter": "取 aₙ=A+(−1)ⁿ(1+1/n)，则 |aₙ−A|=1+1/n 从某项起严格递减，而该列在 A 两侧振荡不收敛；取 aₙ=1/(n+1)，各项均非 0 却收敛于 0。故断言不成立，只有「距离单调递减不能保证数列本身有极限」这一反驳成立。",
+     "optionTruthAfter": [
+      {
+       "text": "成立：距离单调递减说明该列不会剧烈波动，故必有极限且等于 A",
+       "verdict": "false",
+       "why": "把距离序列的收敛当成原数列的收敛：aₙ=A+(−1)ⁿ(1+1/n) 的距离递减而数列振荡。"
+      },
+      {
+       "text": "不成立：距离单调递减只保证它趋于某个非负数，不能保证数列本身有极限",
+       "verdict": "true",
+       "why": "距离序列单调非负故有极限，但原数列未必有极限；上面构造中距离趋于 1，数列仍振荡。"
+      },
+      {
+       "text": "不成立：|aₙ−A| 单调递减时其极限必为 0，因为 A 是被逼近的对象",
+       "verdict": "false",
+       "why": "距离的极限可以是非零数：上面构造中 |aₙ−A|=1+1/n→1。"
+      },
+      {
+       "text": "不成立：只有 |aₙ−A| 恒等于 0 时才可能断定收敛于 A",
+       "verdict": "false",
+       "why": "把结论说过头：aₙ=1/(n+1) 各项都不等于 0 却收敛于 0。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与逐项判定一致（正确项下标 1）；四项互异，单选恰一项；长度比 1.02。",
+     "difficultyRationale": "本题要求考生自己构造一个「距离严格递减而数列振荡」的构造，这是日常说法与 ε-N 定义之间的关键落差，无法靠记住定义作答；原版把反例写在选项里、并用「对。/错。」标注答案，本版两项泄露都已消除。",
+     "currentKnowledgeUse": "G4「区分定义与「越来越接近」等日常说法」在判断「距离递减」与「收敛」的差别这一步起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算 |aₙ−A|=1+1/n 严格递减（n=1..5 为 2、3/2、4/3、5/4、6/5）与 aₙ=1/(n+1) 各项非 0；逐项核对三个错项。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "r6-2026-10-18-math-008-q4",
+     "action": "微修",
+     "beforeHash": "2eccd4a64406c0bcf3313292912d941d1871c0c0d9e2691ae617d2d13267b7cc",
+     "afterHash": "7725a44a3dae3e2a43f23e8aec86e34a2dfa610d7847313d17af405da7968e55",
+     "problemCategory": "其他",
+     "changeSummary": "保留题面与考点，只修解析：补全否定式三要素的对应说明、把不等号链由「>1≥1/2」改为「>1>1/2」以免读者误以为需验证等号、把三条错项按内容逐一引述并给出可当场否证的具体数值；同时把正确项下标由 0 调为 3，使本卷单选答案分布覆盖 0/1/2/3。",
+     "independentSolveAfter": "(n+1)/n 在 n=1,2,3,4 处为 2、3/2、4/3、5/4，恒大于 1，故 |aₙ|>1>1/2 对一切 n 成立，否定式三要素齐备；n=1 时 |a₁|=2 恰等于 2，「<2」不成立；aₙ=(−1)ⁿ/n 正负交替却收敛于 0，说明交替不是理由。",
+     "optionTruthAfter": [
+      {
+       "text": "取 ε=2，则 |aₙ|<2 对一切正整数 n 都成立，所以该数列不收敛于 0",
+       "verdict": "false",
+       "why": "方向相反：距离小于某正数支持收敛；且前提不真，n=1 时 |a₁|=2 恰等于 2。"
+      },
+      {
+       "text": "只需验证 n=1 时 |a₁|=2>0，就可以断言这个数列不收敛于 0",
+       "verdict": "false",
+       "why": "用有限项代替「对任意 N」的量化，真正的理由是 |aₙ|>1 这一统一下界，与首项无关。"
+      },
+      {
+       "text": "因为数列各项正负交替、上下振荡，所以它一定不收敛于 0",
+       "verdict": "false",
+       "why": "把外观振荡当理由：aₙ=(−1)ⁿ/n 同样交替而 |aₙ|=1/n 可被任意小的 ε 压住。"
+      },
+      {
+       "text": "取 ε=1/2，则对任意 N 任取 n>N 都有 |aₙ|=(n+1)/n>1>1/2，故不收敛于 0",
+       "verdict": "true",
+       "why": "存在 ε=1/2、对任意 N 存在 n>N（取 n=N+1）违反不等式，否定式三要素全部落实。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与逐项判定一致（正确项下标 3）；四项互异，单选恰一项。",
+     "difficultyRationale": "保留原题：它要求考生自己写出定义否定式的量词翻转并判断哪个论证结构与之吻合，最迷惑的路径是形式相似但 ε 取值方向相反的那一项，不属定义原句识别。按本轮要求只修解析表述与选项下标，不动内容。",
+     "currentKnowledgeUse": "G3「用定义的否定论证不收敛」在量词链与 ε 取值方向两步起作用。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python fractions 复算 (n+1)/n 在 n=1..4 的取值与恒 >1；核对 |a₁|=2 不满足「<2」；长度比 1.55 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "r6-2026-10-18-math-008-q5",
+     "action": "重写",
+     "beforeHash": "d5f34e988a838bfc623b142893c9fd818717820d7538ac07c331fde37af06721",
+     "afterHash": "da2f047a5b0e76c2f454ef241720b8794e8e9e441c196233cdff9525b16815a7",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "由「三条机械代入（两个 ε 各解一次不等式 + 一句 N 只需存在）」改为多选：正确项给出「化简距离 + 受约束的最小项是 n=N+1」这一真正的判断，另有一条给出 ε=0.05 时的最小 N=58；错项分别对应把 n=N 当受约束项与把严格不等号的边界方向取反。",
+     "independentSolveAfter": "|aₙ−2|=|(2n+1)−2(n+2)|/(n+2)=3/(n+2)；受约束的最小项 n=N+1 给出 3/(N+3)<1/20 ⟺ N+3>60 ⟺ N>57，最小正整数 N=58。Fraction 复算：N=57 时 n=58 处 3/60=1/20 不满足严格小于，N=58 时 n=59 处 3/61<1/20 成立。",
+     "optionTruthAfter": [
+      {
+       "text": "|aₙ−2| = 3/(n+2)，受约束的最小项是 n=N+1，故条件为 3/(N+3)<ε",
+       "verdict": "true",
+       "why": "化简正确，且把约束放在最小的受约束项 n=N+1 上，这是定义要求的。"
+      },
+      {
+       "text": "|aₙ−2| = 3/(n+2)，故条件等价于 3/(N+2)<ε",
+       "verdict": "false",
+       "why": "把受约束的最小项当成 n=N，漏掉 N→n 的错位一步。"
+      },
+      {
+       "text": "取 ε=0.05 时，满足条件的最小正整数 N 是 58",
+       "verdict": "true",
+       "why": "3/(N+3)<1/20 ⟺ N>57，最小正整数 N=58，边界两侧已复算。"
+      },
+      {
+       "text": "取 ε=0.05 时，满足条件的最小正整数 N 是 57",
+       "verdict": "false",
+       "why": "解出 N>57 后把边界值直接取成 57；N=57 时 n=58 处 3/60=0.05 不满足严格小于。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与逐项判定一致（两真两假）；0 起始下标、多选两项、四项互异。",
+     "difficultyRationale": "两个正确项分别要求化简与边界判断，两个错项分别卡住「错位一步」与「严格不等号取整方向」这两个具体操作失误，考生必须自己动手解一次才能区分，不能靠背公式；与同卷 q2 的 ε-N 求 N 分工不同（本题给出 N 关于 ε 的结构性条件并配多选判真）。",
+     "currentKnowledgeUse": "G2「化简并求 N，区分最小 N 与可行 N」在两条正确项上起作用；G4「识别单个 ε 的滥用」体现在错项的取整方向上。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python fractions 复算 3/(N+3)<1/20 的临界值 N=58 与 N=57/N=58 的边界真假；两条错因的算式均可复算出选项上的数值。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/math/math-015.json",
+   "kind": "node",
+   "nodeId": "math-015",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "math-015-q1",
+     "action": "重写",
+     "beforeHash": "dabcad563b616ca548f777ec0e4441d4efc895460f576aea8b9ced9e671a6acb",
+     "afterHash": "13b3bf836dfbfd9ab3edee5a075911bb2c26851c203a3b786c540fea3fef034d",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "槽位要求「概念辨析/条件辨析」，原题是纯计算；改为给出 f(x)=x·sin(1/x)（f(0)=0），要求分别判断连续性与可微性，考生须自己算差商 sin(1/h) 与 f(h) 并对照可微定义中的「A 为有限常数」。",
+     "independentSolveAfter": "f(h)/h = sin(1/h)：取 h=1/(2kπ) 时为 0，取 h=1/(2kπ+π/2) 时为 1，极限不存在，故无可微的 A；|f(h)|≤|h|→0=f(0)，故 f 在 0 处连续。",
+     "optionTruthAfter": [
+      {
+       "text": "f 在 0 处连续但不可微，因为差商 f(h)/h = sin(1/h) 在 h→0 时没有极限",
+       "verdict": "true",
+       "why": "连续性由 |f(h)|≤|h| 得到；差商 sin(1/h) 振荡无极限，没有有限的 A，故不可微。"
+      },
+      {
+       "text": "f 在 0 处不可微，因为 f 在 0 处不连续",
+       "verdict": "false",
+       "why": "前提就错：|f(h)|≤|h| 说明 f 在 0 处连续。"
+      },
+      {
+       "text": "f 在 0 处可微，微分系数 A = 1，因为 sin(1/h) 的取值始终在 [−1,1] 内",
+       "verdict": "false",
+       "why": "把有界当成极限存在；sin(1/h) 在 [−1,1] 内振荡，不能充当 A。"
+      },
+      {
+       "text": "f 在 0 处可微，微分系数 A = 0，因为 f(h) = h·sin(1/h) 趋于 0",
+       "verdict": "false",
+       "why": "把连续性条件 f(h)→0 当成可微条件；差商 f(h)/h = sin(1/h) 仍不收敛。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与逐项判定一致（正确项下标 0）；四项互异、单选恰一项；长度比 1.22。",
+     "difficultyRationale": "考生必须自己写出差商并识别出它没有极限，才能区分「连续但不可微」与「可微」；最迷惑的路径是拿 f(h)→0 去推出 A=0，那是连续性的条件而不是可微的条件。",
+     "currentKnowledgeUse": "「可微、微分形式」在差商极限这一步起作用；线性近似只在余项概念上被触及，不作考查。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算 h=1/(6π) 时 sin=0、h=1/(6π+π/2) 时 sin≈0.479（数值上取两个不同取值即可说明无极限），并核对 |f(h)|≤|h|。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-015-q2",
+     "action": "重写",
+     "beforeHash": "761d74e48f14bdfc15045bf743919713aa374a4d3ccf67b57c75f2805749742e",
+     "afterHash": "2e6dcafde40dad06b1bfccd6b40155dd2a1ac07088c49f649930d808a3332f6a",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "避开兄弟卷反复考的「可微 ⇔ 可导」结论，改为给出 f(x)=x^{2/3}（f(0)=0），要求从差商 x^{−1/3} 的左右极限出发判断是否存在有限 A，同时卡住「用 x≠0 处的导数公式在 0 处代入」这一真实错误路径。",
+     "independentSolveAfter": "差商 x^{2/3}/x = x^{−1/3}：x→0− 时趋于 −∞、x→0+ 时趋于 +∞，不存在有限极限，故没有有限的 A，不可微；0≤x^{2/3}≤|x|→0=f(0)，连续。",
+     "optionTruthAfter": [
+      {
+       "text": "f 在 0 处连续但不可微，左、右差商 x^{−1/3} 分别趋于 −∞ 与 +∞，找不到有限的 A",
+       "verdict": "true",
+       "why": "差商左右极限都不是有限数，而可微定义要求 A 为有限常数。"
+      },
+      {
+       "text": "f 在 0 处不可微，因为 f 在 0 处不连续",
+       "verdict": "false",
+       "why": "前提就错：0≤x^{2/3}≤|x| 说明 f 在 0 处连续。"
+      },
+      {
+       "text": "f 在 0 处可微，微分系数 A = 0，因为 f(0) = 0",
+       "verdict": "false",
+       "why": "把函数值 f(0) 当成线性主部系数；A 只能由差商的极限给出。"
+      },
+      {
+       "text": "f 在 0 处可微，微分系数 A = 2/3，因为 f′(x) = (2/3)x^{−1/3}",
+       "verdict": "false",
+       "why": "把 x≠0 处的导数公式拿到 0 处代入，x^{−1/3} 在 0 处没有意义。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与逐项判定一致（正确项下标 0）；四项互异、单选恰一项。",
+     "difficultyRationale": "要判定不可微，必须自己算出差商并分别取左右极限，再对照「A 必须是有限常数」；「用 x≠0 处的导数公式在 0 处代入」是最常见的错误路径，须靠左极限为 −∞ 这一点排除，背定义无法排除它。",
+     "currentKnowledgeUse": "「可微」的差商极限形式与「A 为有限常数」这一条同时起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算 x=1e-3 时 x^{−1/3}=10、x=−1e-3 时 x^{−1/3}=−10，说明左右极限方向与发散性；核对 0≤x^{2/3}≤|x|。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-015-q3",
+     "action": "重写",
+     "beforeHash": "80249be671f40309ccb57ece272da4226efa9c6eb5ae4bf34da0087309a203d6",
+     "afterHash": "12779017988f2f77eb88dcc1feaf624501f4613450fc598c07bffacc1df697a9",
+     "problemCategory": "多选正确项比例过高",
+     "changeSummary": "由「三条结论复述 + 一条 |x| 反例」改为四条互斥判断：dy 的数值、余项的阶、两个比值的极限，以及「微分等于增量」这一错误命题；前三条各需一次运算，第四条需用多项式展开才能否掉。",
+     "independentSolveAfter": "由 Δy = 2Δx + o(Δx)：dy = 2dx = 0.02；Δy − dy = o(Δx)；Δy/Δx = 2 + o(Δx)/Δx → 2，Δy/dy → 1；「Δy 一定等于 dy」被 f(x)=x² 在 x=1 处 Δy=0.0201≠0.02 否掉。",
+     "optionTruthAfter": [
+      {
+       "text": "dy = f′(1)·dx，当 dx=0.01 时 dy = 0.02",
+       "verdict": "true",
+       "why": "dy = f′(1)·dx = 2×0.01 = 0.02。"
+      },
+      {
+       "text": "Δy − dy = o(Δx)，即余项是比 Δx 高阶的无穷小",
+       "verdict": "true",
+       "why": "可微定义给出 Δy = f′(1)Δx + o(Δx)，减掉线性主部即得。"
+      },
+      {
+       "text": "当 Δx→0 时 Δy/Δx 趋于 2，而 Δy 与 dy 的比值趋于 1",
+       "verdict": "true",
+       "why": "除以 Δx 得 2 + o(1)；再除以 dy = 2Δx 得 1 + o(1)。"
+      },
+      {
+       "text": "Δy 一定等于 dy，因为微分就是函数在该点的增量",
+       "verdict": "false",
+       "why": "微分只是线性主部：f(x)=x² 在 x=1 处 Δy=0.0201 而 dy=0.02。"
+      }
+     ],
+     "answerCheck": "answers=[0,1,2] 与逐项判定一致（三真一假）；多选三项、四项互异。",
+     "difficultyRationale": "三个正确项分属数值、阶、比值三个不同侧面，每项都要动手算一次；最迷惑的是「Δy/dy 趋于 1」——它容易让人以为 Δy 与 dy 相等，从而误判第 4 项。",
+     "currentKnowledgeUse": "「微分是增量的线性主部、余项是 o(Δx)」在三条正确项与错误项的否证中各起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算 Δy/Δx 的极限结构与 Δy/dy→1；用 f(x)=x² 在 x=1、Δx=0.01 处复算 Δy=0.0201≠dy=0.02。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-015-a1",
+     "action": "重写",
+     "beforeHash": "a917750616d2ea18e6c3303c503012bb8c4ab458d95abdc91fa0351d76f42526",
+     "afterHash": "bef21bae8691e2d39e2527fc07871184996140974d6e6112f9d111e7bf034f20",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "避开兄弟卷 h6-2026-11-17-math-015-s0-q3 的「换一个函数求同一个 dy」模板；改为在 x=1 处 y′(1)=0 的构造，考生须同时判断 dy 与 Δy：微分在驻点为零而增量并不为零。",
+     "independentSolveAfter": "y′(x)=e^(−x)(1−x)，y′(1)=e^(−1)·0=0，故 dy=0；Δy = 1.01·e^(−1.01) − e^(−1) ≈ −1.83×10⁻⁵ ≠ 0。",
+     "optionTruthAfter": [
+      {
+       "text": "y′(x)=e^(−x)(1−x)，故在 x=1 处 y′=0，dy=0，且 Δy=0",
+       "verdict": "false",
+       "why": "把「微分等于零」当成「增量等于零」，驻点处二者可以不同。"
+      },
+      {
+       "text": "y′(x)=e^(−x)(1−x)，故在 x=1 处 y′=0，dy=0，而 Δy≠0",
+       "verdict": "true",
+       "why": "乘积法则与链式法则给出 y′(1)=0，dy=0；而 Δy ≈ −1.83×10⁻⁵ ≠ 0。"
+      },
+      {
+       "text": "y′(x)=e^(−x)(1+x)，故在 x=1 处 y′=2e^(−1)，dy≈0.0074",
+       "verdict": "false",
+       "why": "求导时把 (1−x) 写成 (1+x)，0.0074 正是这条错误路径的产物。"
+      },
+      {
+       "text": "y′(x)=e^(−x)(1−x)，故在 x=1 处 y′=e^(−1)，dy≈0.0037",
+       "verdict": "false",
+       "why": "把 (1−x) 在 x=1 处的值当成 1，漏掉 1−1=0，得 e^(−1)×0.01 ≈ 0.0037。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与逐项判定一致（正确项下标 1）；四项互异、单选恰一项。",
+     "difficultyRationale": "除求导外还要求分清「微分是线性主部」与「增量」，在驻点处二者分离；三个错因分别对应漏乘 (1−x) 的零、把 (1−x) 写成 (1+x)、把 (1−x) 的值当成 1，都是可复算的具体路径。",
+     "currentKnowledgeUse": "「微分形式与线性主部」在 dy 与 Δy 的对比这一步起作用；乘积法则与链式法则来自前置节点 math-014。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算 y′(1)=0、Δy=1.01e^(−1.01)−e^(−1)≈−1.83×10⁻⁵、2e^(−1)×0.01≈0.0074、e^(−1)×0.01≈0.0037。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-015-a2",
+     "action": "重写",
+     "beforeHash": "f3ae8cd391d8922b281559f3158ce2b4762f2c4be99dc8cc1d64388261b48b93",
+     "afterHash": "93771f28ea408ffe41eea6c576355f12f8ffe4a48ca766178fb1b3c263bb2e9d",
+     "problemCategory": "槽位不符",
+     "changeSummary": "槽位要求「含参数或反向求解」，原题是纯正向计算；改为由 dy 反解基点 x₀，并要求处理方程有两个根 (±0.2) 的取舍；三个错项分别对应只取正根、忘记开方、系数与右端互换。",
+     "independentSolveAfter": "dy = 3x₀²·0.1 = 0.012 ⟹ x₀² = 0.012/0.3 = 0.04 ⟹ x₀ = ±0.2；Fraction 复算 0.012/0.3 = 1/25，回代 3×0.04×0.1 = 0.012。",
+     "optionTruthAfter": [
+      {
+       "text": "x₀ = 0.2",
+       "verdict": "false",
+       "why": "只取正根，丢掉同样满足条件的 −0.2（f′ 只含 x₀ 的平方，与符号无关）。"
+      },
+      {
+       "text": "x₀ = 0.04",
+       "verdict": "false",
+       "why": "把解出的 x₀² = 0.04 直接当成 x₀，漏掉开方。"
+      },
+      {
+       "text": "x₀ = 0.6",
+       "verdict": "false",
+       "why": "反解时把系数挪错，写成 x₀² = 3×0.12 = 0.36；正确方程是 3x₀² = 0.12。"
+      },
+      {
+       "text": "x₀ = ±0.2",
+       "verdict": "true",
+       "why": "x₀² = 0.04 开方得 ±0.2，两根都使 3x₀²×0.1 = 0.012。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与逐项判定一致（正确项下标 3）；四个取值互异，单选恰一项。",
+     "difficultyRationale": "需要「由微分反解导数 → 再解关于基点的方程 → 处理解集」三步，并意识到 f′(x₀)=3x₀² 不含符号信息，两个根都要保留；最迷惑的是 0.6，它来自一条看似自洽的系数挪位。",
+     "currentKnowledgeUse": "「微分形式 dy=f′(x₀)Δx」在反解的第一步起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算 0.012/0.3 = 1/25 = 0.04 与回代 3×0.04×0.1 = 0.012；三条错因的算式均可复算出选项上的数值。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-015-a3",
+     "action": "重写",
+     "beforeHash": "a9973b1089fdf9a42a4f8235fef9256029e54a18c77bb6cc06858c407b2974fd",
+     "afterHash": "e827656f581a82e8d76205e0da7ae75a03cd2f41e8afb2a732356c02af2af145",
+     "problemCategory": "干扰项错因与数值不对应",
+     "changeSummary": "原题的四个选项是正确答案的 2 倍、0.5 倍、1 倍、10 倍，解析给出的三条错因都算不出所标数值；改为「测量误差给在周长上」的情境，须先把面积写成周长的函数再对周长求微分，四个选项各对应一条可复算的错误路径。",
+     "independentSolveAfter": "A = C²/(4π)，dA/dC = C/(2π) = 10/π，|dA| ≤ (10/π)×0.1 = 1/π ≈ 0.318 cm²；复核错误路径：2π×20×0.1 = 4π（把周长当半径）、(20/π)×0.1 = 2/π（分母漏 2）、2π·(10/π)×0.1 = 2（漏掉 dr=dC/(2π) 的换算）。",
+     "optionTruthAfter": [
+      {
+       "text": "1/π cm²",
+       "verdict": "true",
+       "why": "A = C²/(4π) ⟹ dA = (C/(2π))dC，代入 C=20、|dC|≤0.1 得 1/π cm²。"
+      },
+      {
+       "text": "2/π cm²",
+       "verdict": "false",
+       "why": "把 dA/dC = C/(2π) 写成 C/π（分母漏掉 2），按此路径得 (20/π)×0.1 = 2/π。"
+      },
+      {
+       "text": "4π cm²",
+       "verdict": "false",
+       "why": "把周长 20 当成半径 r，直接套 dA = 2πr·dr 得 2π×20×0.1 = 4π。"
+      },
+      {
+       "text": "2 cm²",
+       "verdict": "false",
+       "why": "由 C 求出 r = 10/π 后却把 ΔC 直接当成 Δr，算成 2π·(10/π)×0.1 = 2。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与逐项判定一致（正确项下标 0）；四个数值互异，单选恰一项。",
+     "difficultyRationale": "关键推理是「误差给在哪个量上，就对哪个量求微分」，考生须先把面积写成周长的函数并把误差正确传递到半径；三个错因分别对应测错对象、漏系数与漏换算，都必须动手算过才能排除。",
+     "currentKnowledgeUse": "「线性近似用于误差估计」在把 dA 与 dC 联系起来这一步起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算 1/π≈0.3183、2/π≈0.6366、4π≈12.566、2.0，与解析列出的错误路径一一对应。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-015-a4",
+     "action": "重写",
+     "beforeHash": "1e287c3a6167805f3c0b4d7a1f468d7be28ada44c78ac7c0acf3d31662082469",
+     "afterHash": "e9c79425ec656b37d83e0a7b4371e26ff81e9de201bfefa13099b0dd8efdcf31",
+     "problemCategory": "超出节点前置范围",
+     "changeSummary": "原题用 ln 展开断言「Δy 小于 dy」「余项与 dx² 同阶」，依据落在 math-017/math-018/math-020（洛必达、Taylor、凹凸性），超出本节点前置链；改为 y=x³ 在 x=2 处的多项式展开，三条正确项全部只靠可微定义与多项式展开即可判定。",
+     "independentSolveAfter": "y′(2)=12 ⟹ dy=0.12；Δy=(2.01)³−8 = 120601/1000000 = 0.120601；Δy−dy = 0.000601 = (Δx)²(3x₀+Δx)，与 Δx 的比值 0.0601 → 0，是比 Δx 高阶的无穷小；Δy/dy = 1.005 ≠ 1。",
+     "optionTruthAfter": [
+      {
+       "text": "dy = 0.12，而 Δy = 0.120601，故 Δy − dy = 0.000601",
+       "verdict": "true",
+       "why": "逐项复算一致。"
+      },
+      {
+       "text": "Δy − dy = 0.000601，是比 Δx = 0.01 高阶的无穷小",
+       "verdict": "true",
+       "why": "(Δy−dy)/Δx = 0.0601 → 0，故余项是 o(Δx)。"
+      },
+      {
+       "text": "Δy 与 dy 的比值 Δy/dy 等于 1，故二者完全相同",
+       "verdict": "false",
+       "why": "Δy/dy = 0.120601/0.12 = 1.005 ≠ 1，微分只是线性主部。"
+      },
+      {
+       "text": "Δy − dy 与 Δx 同阶，即 Δy − dy = 0.01",
+       "verdict": "false",
+       "why": "余项是 o(Δx) 而不是与 Δx 同阶，且实际数值 0.000601 与 0.01 差一个量级以上。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与逐项判定一致（两真两假）；多选两项、四项互异。",
+     "difficultyRationale": "两个正确项分别要求数值复算与阶的判定（用比值而不是背结论），两个错误项分别把「微分等于增量」和「余项与 Δx 同阶」当作事实；全部论证只需多项式展开，不越出前置链。",
+     "currentKnowledgeUse": "「微分是线性主部、余项是 o(Δx)」在两条正确项与错误项的否证中起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算 (201/100)³−8 = 120601/1000000、dy=3/25、余项 601/1000000，并核对 (Δx)²(6+0.01)=601/1000000 与比值 0.0601。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-015-c1",
+     "action": "微修",
+     "beforeHash": "15f8774f36a43e2ccc7fce72c69431f41d9e1f16716169281d0f48109d05de33",
+     "afterHash": "ba42150e642ef133dacabd063d96fcc5a0496e9e0f97147611086e382c920547",
+     "problemCategory": "干扰项错因与数值不对应",
+     "changeSummary": "保留题面与正确项 2.005，只把两条算不出所标数值的错项换成可复算路径：2.05 → 2.02（把 f′(8) 误取为 1/3，漏掉 8^{−2/3}=1/4），2.002 → 2.0003（把 8^{−2/3} 算成 1/64，得 f′(8)=1/192、dy=0.0003125）；解析补上与真值 8.06^{1/3} 的近似质量比较。",
+     "independentSolveAfter": "f′(8) = (1/3)·8^{−2/3} = (1/3)·(1/2)² = 1/12，dy = (1/12)×0.06 = 0.005，f(8.06) ≈ 2.005；真值 8.06^{1/3} = 2.0049875518，相差约 1.2×10⁻⁵。错误路径复核：(1/4)×0.06 = 0.015、(1/3)×0.06 = 0.02、(1/192)×0.06 = 0.0003125。",
+     "optionTruthAfter": [
+      {
+       "text": "2.015",
+       "verdict": "false",
+       "why": "求导时漏掉系数 1/3，f′(8) 记成 1/4，dy = 0.015。"
+      },
+      {
+       "text": "2.02",
+       "verdict": "false",
+       "why": "把 f′(8) 直接记成 1/3，漏掉因子 8^{−2/3}=1/4，dy = 0.02。"
+      },
+      {
+       "text": "2.0003",
+       "verdict": "false",
+       "why": "把 8^{−2/3} 算成 1/64，f′(8)=1/192，dy = 0.0003125，近似值 2.0003125 ≈ 2.0003。"
+      },
+      {
+       "text": "2.005",
+       "verdict": "true",
+       "why": "f′(8)=1/12，dy=0.005，近似值 2+0.005 = 2.005，与真值相差约 1.2×10⁻⁵。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与逐项判定一致（正确项下标 3）；四个数值互异，单选恰一项。",
+     "difficultyRationale": "保留原题的三步依赖：选基点（使 f(x₀) 可算）、分数幂导数值、乘增量并加上 f(x₀)；本轮只把两条编造出来的错因换成真实可复算的误算路径，不改考点与难度判定。",
+     "currentKnowledgeUse": "「线性近似 f(x₀+dx) ≈ f(x₀)+f′(x₀)dx」完整使用，基点选择即本节点 objective 的核心动作。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python fractions 复算 f′(8)=1/12、dy=1/200、近似值 401/200，及三条错误路径的 0.015、0.02、0.0003125；Python 复算 8.06^{1/3}=2.0049875518。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-015-c2",
+     "action": "重写",
+     "beforeHash": "0ca09aaf9647915df58ed1cf1be907393ec8d178d807b654731c173895ed3774",
+     "afterHash": "21eb3d1c198f296229d0233e432059f9e13d242a3d4dd3b1e1147f7bc767a50a",
+     "problemCategory": "与兄弟卷同题重复",
+     "changeSummary": "原题 f=x² 在 x=1 处算 Δy−dy，与兄弟卷 h6-2027-07-05-math-015-r2-q2 同题且只是一步计算；改为 f(x)=x·ln x 在 x=2 处的线性近似，联合乘积法则、微分形式与线性近似三步，四个选项给出同一量级的表达式。",
+     "independentSolveAfter": "f(2) = 2ln2，f′(2) = ln2+1，f(2.01) ≈ 2ln2 + (ln2+1)×0.01；错误路径分别为 (ln2−1)×0.01、(ln2+0)×0.01、(1+0)×0.01。",
+     "optionTruthAfter": [
+      {
+       "text": "2ln2 + (ln2 − 1)×0.01",
+       "verdict": "false",
+       "why": "把导数写成 ln x − 1，常数项符号错。"
+      },
+      {
+       "text": "2ln2 + (ln2 + 0)×0.01",
+       "verdict": "false",
+       "why": "用 f′(x)=ln x，丢掉乘积法则贡献的 1。"
+      },
+      {
+       "text": "2ln2 + (1 + 0)×0.01",
+       "verdict": "false",
+       "why": "把 f′(2) 记成 1，丢掉 ln 2 项。"
+      },
+      {
+       "text": "2ln2 + (ln2 + 1)×0.01",
+       "verdict": "true",
+       "why": "f(2)=2ln2、f′(2)=ln2+1，线性近似即 f(x₀)+f′(x₀)Δx。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与逐项判定一致（正确项下标 3）；四个表达式互异，单选恰一项。",
+     "difficultyRationale": "须同时用到乘积法则（含常数项 1 的来源）、微分形式与线性近似三处；两个最迷惑的错误项都是「漏掉乘积法则贡献的那一项」，只有把 f′ 完整推导出来才能排除。",
+     "currentKnowledgeUse": "「微分形式与线性近似」在最后一步起作用，乘积法则来自前置节点 math-014。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python 复算 f(2)=2ln2、f′(2)=ln2+1（≈1.6931），并核对 (ln2−1)×0.01、(ln2+0)×0.01、(1+0)×0.01 三条错误路径的系数。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-015-c3",
+     "action": "重写",
+     "beforeHash": "56101603cc8395cbdadeb9e2a3ee2bc3e46edf431af381f5d07b4be438af7fb5",
+     "afterHash": "c9dc5de61fdb7a2d5ea182f626936cd7ead7efd181264b84906aacab715dc477",
+     "problemCategory": "槽位不符",
+     "changeSummary": "槽位要求构造/反例/恒成立类完整推理，原题是公式代入；改为「截断误差恒小于 0.01 对哪些基点成立」的恒成立问题，考生须自己展开余项并发现基点 x₀ 被抵消。",
+     "independentSolveAfter": "对 y=x²：Δy − dy = [(x₀+Δx)² − x₀²] − 2x₀Δx = (Δx)²，与 x₀ 无关；故 |Δx|<0.1 时余项 <0.01 对一切 x₀ 成立。Fraction 复算 x₀ = 0、1、5、−3 时余项都等于 1/10000（Δx=0.01）。",
+     "optionTruthAfter": [
+      {
+       "text": "只对 |x₀| < 0.1 成立，其余基点的误差都会超标",
+       "verdict": "false",
+       "why": "把 |Δx| < 0.1 的限制错记到基点 x₀ 头上。"
+      },
+      {
+       "text": "对一切 x₀ 都成立，因为余项恰为 (Δx)²，与 x₀ 无关",
+       "verdict": "true",
+       "why": "展开后 x₀ 被消掉，余项只由 Δx 决定，故对一切基点都成立。"
+      },
+      {
+       "text": "只对 x₀ = 0 成立，因为基点越远二阶项越大",
+       "verdict": "false",
+       "why": "以为余项含 x₀ 因子；展开中 x₀ 完全抵消，不存在「基点越远误差越大」。"
+      },
+      {
+       "text": "对一切 x₀ 都成立，且误差的大小与 Δx 无关",
+       "verdict": "false",
+       "why": "前半句对、后半句错：余项恰为 (Δx)²，正说明误差随 Δx 变化。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与逐项判定一致（正确项下标 1）；四项互异，单选恰一项。",
+     "difficultyRationale": "须自己完成二阶展开并讨论参数（基点）是否影响结论，最迷惑的是「基点越远误差越大」这一凭直觉的说法，只有把 x₀ 消掉才能否掉它；错误项「误差与 Δx 无关」则要求考生注意到余项恰是 Δx 的函数。",
+     "currentKnowledgeUse": "「线性近似的截断误差」在展开 Δy−dy 并判断其阶与依赖关系这一步起作用。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python fractions 对 x₀ ∈ {0,1,5,−3} 复算余项恒为 (Δx)² = 1/10000（Δx=0.01），确认与基点无关。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2026-12-23-math-045-s0",
+   "kind": "task",
+   "nodeId": "math-045",
+   "taskId": "h6:math-045#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-12-23-math-045-s0-q1",
+     "action": "重写",
+     "beforeHash": "897bc8f2e98270b353b8987d0c3d29075c5f8ac7e9b92f6c66a1571f014b5d21",
+     "afterHash": "06623991b04b1eace522a3d9c40210e7f38a16345a46bf49e38f393222bdc4bb",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "由「辨认 aₙ=S_n−S_{n−1} 这一恒等式」改为必须自己由 S_n=3^n−1 还原通项并判断敛散，含 n=1 时 S_0=0 的约定；四个选项同时在通项写法与敛散结论上互斥。",
+     "independentSolveAfter": "a_n = S_n − S_{n−1} = 3^n − 3^{n−1} = 2·3^{n−1}（n≥2）；a_1 = S_1 − S_0 = 2 = 2·3^0，通项对一切 n≥1 成立；S_n = 3^n − 1 → +∞，部分和极限不存在，级数发散。",
+     "optionTruthAfter": [
+      {
+       "text": "a_n = 2·3^{n−1}，且级数收敛，和为 2",
+       "verdict": "false",
+       "why": "通项正确而敛散结论错：部分和趋于 +∞，且首项 a_1=2 不能当作级数的和。"
+      },
+      {
+       "text": "a_n = 2·3^{n−1} − 1，且级数发散，因为通项不趋于 0",
+       "verdict": "false",
+       "why": "相减时多留了一个 −1（两个 −1 应相消），通项写错。"
+      },
+      {
+       "text": "a_n = 2·3^{n−1}，且级数发散，因为 S_n = 3^n − 1 趋于 +∞",
+       "verdict": "true",
+       "why": "通项与敛散结论都正确：部分和极限不存在即发散。"
+      },
+      {
+       "text": "a_n = 3^n，且级数发散，因为部分和 S_n 趋于 +∞",
+       "verdict": "false",
+       "why": "相减时把 3^{n−1} 漏掉，通项应为 2·3^{n−1}。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与逐项判定一致（正确项下标 2）；四项互异，单选恰一项。",
+     "difficultyRationale": "考生必须自己完成「相邻部分和相减还原通项 + 处理 n=1 的 S_0 约定 + 由部分和极限判敛散」三件事，不能靠认出恒等式作答；四个选项中有两个在通项上错、一个在敛散上错，须分别检验。",
+     "currentKnowledgeUse": "G1「由相邻部分和之差还原通项」在还原这一步起作用，G2「收敛等价于部分和极限存在」在判敛散这一步起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算 S_1−S_0 = 2 = 2·3^0、S_n−S_{n−1} = 2·3^{n−1}（n=2,5），并确认 3^n−1 → +∞。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-23-math-045-s0-q2",
+     "action": "重写",
+     "beforeHash": "e70abe17367e8383954b912b0a0fa6bcb065155d4d9ee6713468b82402928810",
+     "afterHash": "e293dff658f850a311f2b9e87f92e2e5126ee04d4ba6b418cd80c2c5c2e4bf7e",
+     "problemCategory": "题干已给出关键中间结果",
+     "changeSummary": "题干原先直接给出 S_n = 1−1/(n+1)，考生只需取一次极限；改为不给任何中间结果，要求自己裂项构造部分和再取极限，三个错因分别对应裂项未消去首项、只取首项、只累加到第 3 项。",
+     "independentSolveAfter": "1/(k(k+1)) = 1/k − 1/(k+1)，S_n = 1 − 1/(n+1)；Fraction 复算 n=8 时逐项累加得 8/9，与 1−1/9 精确相等，极限为 1。错误路径复核：S_3 = 1/2+1/6+1/12 = 3/4；S_n = 1+1/2−1/(n+1) → 3/2。",
+     "optionTruthAfter": [
+      {
+       "text": "3/2",
+       "verdict": "false",
+       "why": "裂项后把首两项 1/1 与 1/2 留在结果里没有消去，S_n = 1+1/2−1/(n+1) → 3/2。"
+      },
+      {
+       "text": "1/2",
+       "verdict": "false",
+       "why": "只取首项 a_1 = 1/2 就作答，没有构造部分和。"
+      },
+      {
+       "text": "3/4",
+       "verdict": "false",
+       "why": "只累加到第 3 项：S_3 = 1/2+1/6+1/12 = 3/4，Fraction 复算一致，但它只是部分和。"
+      },
+      {
+       "text": "1",
+       "verdict": "true",
+       "why": "S_n = 1−1/(n+1) → 1，这是部分和数列的极限，即级数的和。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与逐项判定一致（正确项下标 3）；四个数值互异，单选恰一项。",
+     "difficultyRationale": "关键推理是「求和必须先造部分和」：考生须自己完成裂项与相消，而不能从题干读出部分和表达式；最迷惑的是 3/4，它是一个精确算出的部分和，只差「还要取极限」这一步。",
+     "currentKnowledgeUse": "G2「级数收敛等价于部分和数列极限存在，级数的和就是该极限」的前一半（自己造 S_n）与后一半（取极限）都被考查。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算 S_8 = 8/9 = 1−1/9、S_3 = 3/4，以及 1+1/2−1/(n+1) 的极限 3/2。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-23-math-045-s0-q3",
+     "action": "重写",
+     "beforeHash": "10e1b886e3eef528383fea9d88047359011bee8db89bba09d4442543165d8512",
+     "afterHash": "418bb63cc1fec4f5af567676c687a949e53633aa07d96778bfd8cc973fa1044d",
+     "problemCategory": "题干已给出关键中间结果",
+     "changeSummary": "题干原先直接给出部分和序列 1、0、1、0、…，考生只需看出它不收敛；改为不给任何中间结果，要求自己累加并按奇偶拆成两个子列；正确项同时给出部分和振荡与通项不趋于零两条路径。",
+     "independentSolveAfter": "S_1 = −1、S_2 = 0、S_3 = −1、S_4 = 0：奇数下标恒 −1、偶数下标恒 0，两子列极限不同，部分和极限不存在，级数发散；另由 a_n = (−1)^n 不趋于 0 走必要条件路径。",
+     "optionTruthAfter": [
+      {
+       "text": "发散：部分和 S_n 在奇数下标为 −1、偶数下标为 0，两子列极限不同，通项也不趋于 0",
+       "verdict": "true",
+       "why": "两条路径都成立：两子列极限不同，且必要条件被违反。"
+      },
+      {
+       "text": "收敛，和为 −1：因为部分和数列的极限就等于首项 S_1 = −1",
+       "verdict": "false",
+       "why": "把首项当成部分和的极限；S_2 = 0 已经不同于 S_1。"
+      },
+      {
+       "text": "收敛，和为 −1/2：因为部分和在 0 与 −1 之间振荡，应取两个子列极限的平均",
+       "verdict": "false",
+       "why": "给振荡序列安了「取平均」的操作；极限若存在必须唯一。"
+      },
+      {
+       "text": "收敛，和为 0：因为部分和数列的极限就等于 S_2 = 0",
+       "verdict": "false",
+       "why": "把第二项部分和当成极限；S_4 = 0 之后还有 S_5 = −1。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与逐项判定一致（正确项下标 0）；四项互异，单选恰一项。",
+     "difficultyRationale": "考生须自己累加前几项、发现奇偶规律，再由两个子列极限不同下结论；「取平均」这一错误路径是真实误解，必须靠「极限唯一」才能排除。",
+     "currentKnowledgeUse": "G2「收敛 ⇔ 部分和数列极限存在且唯一」在两个子列极限比较这一步起作用，G3 的必要条件作为第二条路径被调用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 逐项累加 (−1)^n 得部分和 −1、0、−1、0、−1，两子列极限不同；并核对通项 (−1)^n 不趋于 0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-23-math-045-s0-q4",
+     "action": "微修",
+     "beforeHash": "29612d567493ab52a3d47c5df9b172cee1f3210d6e83eed36157f3954d83850b",
+     "afterHash": "7caa28d86de1c79f3ba88a0dc08f7654cd86cb571781491d9bd229ea9255ba03",
+     "problemCategory": "难度接近中等下沿",
+     "changeSummary": "保留题面与答案，只重写解析：把「由 a_n=S_n−S_{n−1} 及 S_n→S 得 a_n→0」补成先说明 S_n 与 S_{n−1} 同趋于 S 再作差；把反例写成可核验的构造（在 n=2^k 处取 1/k²、其余取 0，并写明 2^k·a_{2^k}=2^k/k²→∞）；解析按四段式补齐考点与复习定位。",
+     "independentSolveAfter": "由 a_n = S_n − S_{n−1} 且 S_n、S_{n−1} 同趋于 S 得 lim a_n = S−S = 0；反例：a_{2^k}=1/k²、其余为 0，Σa_n = Σ1/k² 收敛而 n·a_n 在子列上为 2^k/k² → ∞；Σ(1/2)^n 的部分和趋于 1，否定「lim S_n = 0」。",
+     "optionTruthAfter": [
+      {
+       "text": "lim S_n = 0",
+       "verdict": "false",
+       "why": "lim S_n 正是级数的和，可为任意值；Σ(1/2)^n 的部分和 1−2^{−n} → 1。"
+      },
+      {
+       "text": "lim a_n = 0",
+       "verdict": "true",
+       "why": "由 a_n = S_n − S_{n−1} 与 S_n → S 直接得到，是收敛的必要条件。"
+      },
+      {
+       "text": "数列 {a_n} 单调递减",
+       "verdict": "false",
+       "why": "收敛级数的通项可以正负交替，如 Σ(−1)^{n−1}/n²。"
+      },
+      {
+       "text": "lim n·a_n = 0",
+       "verdict": "false",
+       "why": "反例：a_{2^k}=1/k²、其余为 0，级数收敛而 2^k/k² → ∞。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与逐项判定一致（正确项下标 1）；四项互异，单选恰一项。",
+     "difficultyRationale": "保留原题：考生须自己把「收敛」拆到通项上，最迷惑的是「lim n·a_n=0」这条加强式，须用稀疏反例才能否掉；按本轮要求只补解析表述与证据完整度，不改内容。",
+     "currentKnowledgeUse": "G3「收敛的必要条件是通项趋于零」得到实质考查，G1 的部分和恒等式在此被当作推理工具。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python fractions 复算 Σ(1/2)^n 的部分和 1−2^{−n} → 1 与 2^k/k² → ∞。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-23-math-045-s0-q5",
+     "action": "微修",
+     "beforeHash": "15eb2325fb4957f29a89afa8f1d537a674c514cdff3e42e865f4b00aeb94a9b2",
+     "afterHash": "67059088a532ef68b51f2e655239a144e75d09aeed5843e2e6fd8bd96c68793d",
+     "problemCategory": "多选正确项多为命题复述",
+     "changeSummary": "保留题面结构与答案集合 [0,1,3]，只做两处针对性修改：把「级数收敛等价于部分和数列收敛」这条定义复述换成需要用「收敛数列有界」才能判定的「部分和必有界但未必单调」；把「改变前有限项」一条补上「一般会改变它的和」，并在解析中补出对应的论证。",
+     "independentSolveAfter": "收敛 ⇒ 部分和收敛 ⇒ 部分和有界（前置性质），但 S_n 未必单调（Σ(−1)^{n−1}/n² 收敛而 S_n 摆动）；部分和无界 ⇒ 不收敛 ⇒ 发散；改前 m 项后 n>m 时新 S_n = 旧 S_n + 常数，尾部极限存在性不变而和随之平移；调和级数说明通项趋于 0 不足以保证收敛。",
+     "optionTruthAfter": [
+      {
+       "text": "若级数 Σa_n 收敛，则其部分和数列 {S_n} 必有界，但未必单调",
+       "verdict": "true",
+       "why": "收敛数列必有界；单调性不成立，如 Σ(−1)^{n−1}/n² 收敛而 S_n 来回摆动。"
+      },
+      {
+       "text": "若部分和数列无界，则级数一定发散",
+       "verdict": "true",
+       "why": "收敛数列必有界的逆否命题：部分和无界 ⟹ 部分和不收敛 ⟹ 级数发散。"
+      },
+      {
+       "text": "若 lim a_n = 0，则级数一定收敛",
+       "verdict": "false",
+       "why": "把必要条件当充分条件：调和级数 Σ1/n 通项趋于 0 而部分和趋于 +∞。"
+      },
+      {
+       "text": "改变级数前有限项的值，不改变它的敛散性，但一般会改变它的和",
+       "verdict": "true",
+       "why": "n>m 时新部分和等于旧部分和加一个常数，尾部极限存在性不变而和随之平移。"
+      }
+     ],
+     "answerCheck": "answers=[0,1,3] 与逐项判定一致（三真一假）；四项互异，多选三项。",
+     "difficultyRationale": "三个正确项各自需要一次独立推理（收敛数列有界的逆否使用、有限项修改只平移尾部、单调性未必成立），唯一的错误项需调和级数反例；按本轮要求只把定义复述换成需要推理的命题，不改整体结构与答案集合。",
+     "currentKnowledgeUse": "G1、G2、G3 三条目标合并考查：G1 的部分和恒等式用于第 3 项的论证，G2 用于第 0 与第 2 项，G3 用于第 2 项的反例。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算调和级数 S_1000 ≈ 7.4855 且单调增长，验证「通项趋于 0 而级数发散」。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/math/math-065.json",
+   "kind": "node",
+   "nodeId": "math-065",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "math-065-q1",
+     "action": "重写",
+     "beforeHash": "83100cefc7a77300af0f35a164e3cacc0de0b21940b7ab14f0ff4a0e2e5d2237",
+     "afterHash": "c6ed4c23a923f5ae681b71e0224fa274d1de9f4c53b09e0f30664361f644d078",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "由「矩估计准则的四选一识别」改为必须自己求总体二阶矩 E(X²)=θ/(θ+2)、匹配样本二阶矩、解方程并检查解落在 θ>0 内；四个错因分别对应「样本矩不能等于总体矩」「系数与分母互换」「单调性判断失误」三类真实误解。",
+     "independentSolveAfter": "E(X²)=∫₀¹x²·θx^{θ−1}dx=θ∫₀¹x^{θ+1}dx=θ/(θ+2)；令其等于 m₂ 得 θ=2m₂/(1−m₂)；d/dθ[θ/(θ+2)]=2/(θ+2)²>0 故唯一；0<m₂<1 故解为正。",
+     "optionTruthAfter": [
+      {
+       "text": "方程有唯一解 θ = 2m₂/(1−m₂)，且因 0<m₂<1，该解恒为正数",
+       "verdict": "true",
+       "why": "解式与参数范围检查都正确，左端关于 θ 严格递增保证唯一。"
+      },
+      {
+       "text": "方程无解，因为样本二阶矩一般不等于某个总体矩",
+       "verdict": "false",
+       "why": "把矩估计的核心操作（令样本矩等于总体矩）当成不可能。"
+      },
+      {
+       "text": "方程的解为 θ = m₂/(2−m₂)，与用一阶矩得到的估计相同",
+       "verdict": "false",
+       "why": "反解时把系数与分母中的 2 互换；一阶矩方程给出 θ=m₁/(1−m₁)，两者一般不同。"
+      },
+      {
+       "text": "方程有多解，因为 θ/(θ+2) 关于 θ 并不单调",
+       "verdict": "false",
+       "why": "单调性判断失误：d/dθ[θ/(θ+2)]=2/(θ+2)²>0，方程有唯一解。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与逐项判定一致（正确项下标 0）；四项互异，单选恰一项。",
+     "difficultyRationale": "必须完成「积分求矩 → 匹配样本矩 → 解方程 → 检查解的参数范围与唯一性」的全链条，任一步缺失都得不到正确项；「有界/单调性」类错误路径须靠导数符号才能排除。",
+     "currentKnowledgeUse": "objective 中的「矩估计」被完整使用（求总体矩、匹配样本矩、解参数），前置的定积分与导数用于求矩与判单调。",
+     "estimatedMinutes": 2.0,
+     "verification": "sympy/手算复算 ∫₀¹θx^{θ+1}dx=θ/(θ+2)、d/dθ[θ/(θ+2)]=2/(θ+2)²，并核对 m₂=3/5 时 θ=3。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-065-q2",
+     "action": "重写",
+     "beforeHash": "4d09044c294add87a336976f5725d4af0cbec4823c4a2e67c6c0e22511d911a9",
+     "afterHash": "813f40f23489ffac291555bef74d5d638729065d80650b66c1eeb66b9f7b4d6b",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "由「背无偏性的判别式」改为必须自己算出 E(X̄²)=μ²+σ²/n，再逐个候选项检验是否给出 μ² 的无偏估计；错项分别对应加号、减掉 σ²、混合 μ 与 μ² 三条路径。",
+     "independentSolveAfter": "E(X̄²)=(E(X̄))²+D(X̄)=μ²+σ²/n，故 X̄²−σ²/n 的期望为 μ²。Fraction 复核（μ=3、σ²=2、n=10）：E(X̄²)=46/5，减去 1/5 得 9=μ²。",
+     "optionTruthAfter": [
+      {
+       "text": "X̄² + σ²/n",
+       "verdict": "false",
+       "why": "期望为 μ²+2σ²/n（复核 47/5≠9），不是 μ²。"
+      },
+      {
+       "text": "X̄² − σ²/n",
+       "verdict": "true",
+       "why": "期望为 μ²+σ²/n−σ²/n=μ²，是 μ² 的无偏估计。"
+      },
+      {
+       "text": "X̄² − σ²",
+       "verdict": "false",
+       "why": "期望为 μ²−σ²(n−1)/n（复核 36/5≠9），减去的量与 n 有关。"
+      },
+      {
+       "text": "2X̄² − X̄",
+       "verdict": "false",
+       "why": "期望为 2(μ²+σ²/n)−μ（复核 77/5），形式上无法成为 μ² 的无偏估计。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与逐项判定一致（正确项下标 1）；四个表达式互异，单选恰一项。",
+     "difficultyRationale": "关键推理是先求出 E(X̄²) 这一非平凡的量，再逐项代入；考生若只记住「E(X̄)=μ」而不会处理二阶矩，就无法排除三个看似合理的表达式。",
+     "currentKnowledgeUse": "objective 的「估计量评价」中的无偏性被实质使用，E(X̄²)=μ²+σ²/n 来自前置节点 math-064 的抽样分布结论。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复核 E(X̄²)=μ²+σ²/n（μ=3、σ²=2、n=10 时为 46/5）及四个候选项的期望值。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-065-q3",
+     "action": "微修",
+     "beforeHash": "862d864e698f9224a857e6ef38124113b2a578a561690cecee18e31ac462b71c",
+     "afterHash": "369a5dbb5d83d34ce495a6d5afc9eee90481a007967948f2e81761f124dc6ac3",
+     "problemCategory": "与兄弟卷同知识点重复",
+     "changeSummary": "保留选项结构与答案集合 [0,2]，只做两处针对性修改：把两条错误项的措辞补足（「最大似然估计一定是无偏的估计量」「一致的估计量一定也是无偏的估计量」），使解析能按内容引述；并在解析中写明与兄弟卷 h6-2027-05-06-math-065-r2-q5 的分工，避免两份材料被判为同题。",
+     "independentSolveAfter": "有效性 = 在无偏估计之间比较方差；E(X̄)=μ 对任何期望存在的总体成立；U(0,θ) 的 MLE 为 M 而 E(M)=nθ/(n+1)≠θ；θ̂ₙ=θ+1/n 相合却有偏 1/n。",
+     "optionTruthAfter": [
+      {
+       "text": "同为无偏估计时，方差越小越有效",
+       "verdict": "true",
+       "why": "有效性的定义：以无偏为前提比较方差。"
+      },
+      {
+       "text": "最大似然估计一定是无偏的估计量",
+       "verdict": "false",
+       "why": "无偏不是最大似然的固有性质：U(0,θ) 的 MLE 为 M，E(M)=nθ/(n+1)≠θ。"
+      },
+      {
+       "text": "样本均值是总体均值的无偏估计",
+       "verdict": "true",
+       "why": "E(X̄)=(1/n)·nμ=μ，对任何期望存在的总体成立。"
+      },
+      {
+       "text": "一致的估计量一定也是无偏的估计量",
+       "verdict": "false",
+       "why": "相合只要求依概率收敛，允许随 n 消失的系统偏差，如 θ̂ₙ=θ+1/n。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与逐项判定一致（两真两假）；四项互异，多选两项。",
+     "difficultyRationale": "保留原题：三条评价标准各管不同层面，须把「有效以无偏为前提」「最大似然可有偏」「相合允许系统偏差」三条分开；按本轮要求只补措辞与分工说明，不动考点与答案。",
+     "currentKnowledgeUse": "objective 的「估计量评价」被实质考查；「最大似然」在错误项中用于卡住「MLE 必无偏」的误解。",
+     "estimatedMinutes": 1.5,
+     "verification": "sympy 复核 E(M)=nθ/(n+1)；核对 θ̂ₙ=θ+1/n 相合而有偏；长度比 0.94 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-065-a1",
+     "action": "微修",
+     "beforeHash": "fc98bf8ae43fa85d3c7e29bfecd86988e15d2c9ae6229d479c8e64d4ed344154",
+     "afterHash": "04bb4d2ad7987ddaad9b16c05e460a1f7d8169e7ebb2595f84e140b7e591984a",
+     "problemCategory": "解析错因与数值不对应",
+     "changeSummary": "保留题面与答案，把解析里算不出所标数值的错项「3.0」换成可复算的「4.0」：把 E(X) 的分母误写成 θ+2，则 θ/(θ+2)=2/3 给出 3θ=2θ+4 即 θ=4；同时在【正确】段补上回代检验 θ=2 时 E(X)=2/3。",
+     "independentSolveAfter": "E(X)=θ/(θ+1)=2/3 ⟹ 3θ=2θ+2 ⟹ θ=2，Fraction 复算 Fraction(2,3)/(1−Fraction(2,3))=2；错误路径 θ/(θ+2)=2/3 ⟹ θ=4。",
+     "optionTruthAfter": [
+      {
+       "text": "0.5",
+       "verdict": "false",
+       "why": "反解时把 θ=E/(1−E) 与 θ=1/E−1 搞混：1/(2/3)−1=1/2。"
+      },
+      {
+       "text": "1.0",
+       "verdict": "false",
+       "why": "把样本均值误取为 1/2：(1/2)/(1−1/2)=1。"
+      },
+      {
+       "text": "2.0",
+       "verdict": "true",
+       "why": "θ/(θ+1)=2/3 交叉相乘得 3θ=2θ+2，即 θ=2；回代 E(X)=2/3 ✓。"
+      },
+      {
+       "text": "4.0",
+       "verdict": "false",
+       "why": "把 E(X) 的分母写成 θ+2（实际是 θ+1）：3θ=2θ+4 得 θ=4。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与逐项判定一致（正确项下标 2）；四个数值互异，单选恰一项。",
+     "difficultyRationale": "保留原题：第一步是对含参数幂次的密度积分出 E(X)，第二步是匹配样本矩解分式方程，两步都有易错点；按本轮要求只把对不上数值的错因改成可复算路径并补回代检验。",
+     "currentKnowledgeUse": "objective 的「矩估计」被完整使用（积分求总体矩 → 匹配样本矩 → 解参数 → 回代）。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算 θ=2（Fraction(2,3)/(1−Fraction(2,3))=2）与错误路径 θ=4（Fraction(4,6)=Fraction(2,3)）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-065-a2",
+     "action": "保留",
+     "beforeHash": "55ad134d8c41c9b50365026a29022a3ac65cc91d6996c411e686af15d6387be1",
+     "afterHash": "55ad134d8c41c9b50365026a29022a3ac65cc91d6996c411e686af15d6387be1",
+     "problemCategory": "答案可由记忆公式直达",
+     "changeSummary": "不改题面与解析：阶段一台账判为「中等以上估计通过」，本轮只核对不作修改——三个错因的方差数值（13/5、13/16、5/4）均可复算，解析中已给出「组合仍无偏」与「独立使交叉项消失」的完整推导。",
+     "independentSolveAfter": "Var = 4c²+(1−c)²=5c²−2c+1，极小点 c=1/5，Var=4/5；Var(4/5)=13/5、Var(1/4)=13/16、Var(1/2)=5/4，均大于 4/5。",
+     "optionTruthAfter": [
+      {
+       "text": "1/5",
+       "verdict": "true",
+       "why": "Var=5c²−2c+1 在 c=1/5 处最小，Var=4/5；等于记忆公式 D₂/(D₁+D₂)。"
+      },
+      {
+       "text": "4/5",
+       "verdict": "false",
+       "why": "权重与方差按正比分配，方向相反：Var(4/5)=13/5 远大于 4/5。"
+      },
+      {
+       "text": "1/4",
+       "verdict": "false",
+       "why": "用 D₂/D₁=1/4 作权重，分母漏掉 D₂：Var(1/4)=13/16>4/5。"
+      },
+      {
+       "text": "1/2",
+       "verdict": "false",
+       "why": "取简单平均：Var(1/2)=5/4>4/5。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与逐项判定一致（正确项下标 0）；四个数值互异，单选恰一项。",
+     "difficultyRationale": "阶段一已判中等：须先确认组合仍无偏，再用独立性消去交叉项并求二次函数极值，三个错因都可用「代入该 c 算 Var 与最优值比较」当场否掉；本轮不作修改。",
+     "currentKnowledgeUse": "objective 的「估计量评价」被实质使用，并与前置的方差公式联动。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions 复算极小点 c=1/5、Var=4/5 与三个错项的方差 13/5、13/16、5/4。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-065-a3",
+     "action": "重写",
+     "beforeHash": "73474fdc7f02b0d9952021a2f5a06f3db73e38859548784c5deb454bbc38c2ea",
+     "afterHash": "2e79d53b4c3145e9a397cec1b980de52e35e6969eb12362c935c8f742c6e9b45",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "由「把三个因子相乘得到区间」改为情境应用：两套测量方案要使区间半宽相同，须由目标半宽反解样本量，并处理开方、取整与达标方向；三个错因分别对应用错标准差、把 √n 当 n、向下取整。",
+     "independentSolveAfter": "甲方案半宽 1.96×3/√16=1.47，乙方案 1.96×2/√25=0.784；令甲=乙 得 3/√n=0.4 ⟹ √n=7.5 ⟹ n=56.25，取最小可行整数 57。复核 n=57 半宽 ≈0.7788 < 0.784，n=56 半宽 ≈0.7857 > 0.784。",
+     "optionTruthAfter": [
+      {
+       "text": "25",
+       "verdict": "false",
+       "why": "把甲方案的标准差误取成乙方案的 2：1.96×2/√n=0.784 得 √n=5，即 n=25。"
+      },
+      {
+       "text": "8",
+       "verdict": "false",
+       "why": "把 √n 当成 n：解出 √n=7.5 后误当作 n=7.5 再向上取整得 8。"
+      },
+      {
+       "text": "57",
+       "verdict": "true",
+       "why": "n=56.25 须取满足半宽严格小于 0.784 的最小整数 57（复核 0.7788 < 0.784）。"
+      },
+      {
+       "text": "56",
+       "verdict": "false",
+       "why": "把 56.25 向下取整；n=56 时半宽 ≈0.7857 仍大于目标，未达标。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与逐项判定一致（正确项下标 2）；四个数值互异，单选恰一项。",
+     "difficultyRationale": "关键推理是「由目标半宽反解样本量」，且必须自己处理 √n 与取整方向；最迷惑的是 56，它只差 1 却来自向下取整，须在 n=56 与 n=57 两处各算一次半宽才能排除。",
+     "currentKnowledgeUse": "置信区间半宽公式 z·σ/√n 在两处半宽计算与反解中起作用；区间长度随 n 变化的机制与兄弟卷 r2-q4 的分工在解析中说明（那一卷只问长度随 n 的变化，本题要求反解样本量）。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python 复算 1.96×3/√16=1.47、1.96×2/√25=0.784、(1.96×3/0.784)²=56.25、n=56 时半宽 0.7857、n=57 时 0.7788。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-065-a4",
+     "action": "重写",
+     "beforeHash": "a7c1212a520a7f57d58338ebc2cae75ecdbf25633e11949b8ec83ef8b2917897",
+     "afterHash": "c1edcac9882f43ef400f0361e9766d5234f20ce3787af87ae748c715b7cade0e",
+     "problemCategory": "多选正确项多为命题复述",
+     "changeSummary": "由「三条结论复述 + 一条频率学派误读」改为由一个具体区间出发：反算标准误、判断提高置信水平的效果、判断样本量加倍的效果，其中「n 加倍长度减半」是错的（应为 1/√2），可当场否证。",
+     "independentSolveAfter": "半宽 1.3 = 1.96·标准误 ⟹ 标准误 = 1.3/1.96 ≈ 0.663；99% 的分位数 2.576 > 1.96 故区间变宽；n 加倍时长度变为原来的 1/√2 ≈ 0.707 而非一半；频率学派的 0.95 指重复抽样中约 95% 的区间覆盖 μ。",
+     "optionTruthAfter": [
+      {
+       "text": "该区间对应的标准误为 σ/√n ≈ 0.663，因为半宽 1.3 = 1.96·标准误",
+       "verdict": "true",
+       "why": "1.3/1.96 ≈ 0.6633，由已给的区间反算标准误。"
+      },
+      {
+       "text": "若把置信水平提高到 99%，在样本量与标准差不变时区间会变宽",
+       "verdict": "true",
+       "why": "分位数由 1.96 增大到 2.576，半宽随之增大。"
+      },
+      {
+       "text": "可以说总体均值落在 (10.2, 12.8) 的概率是 0.95",
+       "verdict": "false",
+       "why": "频率学派的经典误读：μ 是固定参数，随机的是区间端点，0.95 说的是重复抽样中约 95% 的区间覆盖 μ。"
+      },
+      {
+       "text": "若把样本量加倍且 σ 已知不变，则区间长度会缩短为原来的一半",
+       "verdict": "false",
+       "why": "长度 ∝ 1/√n，n 加倍后为原来的 1/√2 ≈ 0.707；要减半须把 n 增加到 4 倍。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与逐项判定一致（两真两假）；四项互异，多选两项。",
+     "difficultyRationale": "两个正确项各需一次具体推演（反算标准误、换分位数），两个错误项分别是频率学派的经典误读与「n 加倍 ⇒ 长度减半」的算术失误；后者必须自己算出 1/√2 才能排除。",
+     "currentKnowledgeUse": "置信区间的半宽结构与置信水平的含义被实质考查；与兄弟卷 r2-q4 的分工在解析中说明（那一卷只问 n 增大则变窄，本题给出具体区间要求反算与定量判断）。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算 1.3/1.96 ≈ 0.6633、1/√2 ≈ 0.7071。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-065-c1",
+     "action": "微修",
+     "beforeHash": "e73a40e5e506dda4bbab1ba7df096a7e8c7415036c2413e7f4567c2b7ed9111a",
+     "afterHash": "20030740e17e7556d284acad661072dd4e536e09c35a357f8ac964f43f94f613",
+     "problemCategory": "其他",
+     "changeSummary": "保留题面、选项与答案，只在【正确】段补上参数范围检验：θ̂=3/2 满足 θ>−1，而错误项 2/5 对应的路径实际给出 θ=−3/5 违反参数范围；三条错因的算式本已可复算，本轮未改。",
+     "independentSolveAfter": "lnL=5ln(θ+1)+θΣln xᵢ，求导 5/(θ+1)+Σln xᵢ=0，代入 Σln xᵢ=−2 得 θ+1=5/2，θ̂=3/2；θ>−1 检验通过，错误路径给出的 θ=−3/5 违反范围。",
+     "optionTruthAfter": [
+      {
+       "text": "θ̂=1/2",
+       "verdict": "false",
+       "why": "5/2−2=1/2：把 Σln xᵢ 的绝对值当成了要减去的量。"
+      },
+      {
+       "text": "θ̂=3/2",
+       "verdict": "true",
+       "why": "5/(θ+1)=2 ⟹ θ+1=5/2 ⟹ θ=3/2，且落在 θ>−1 内。"
+      },
+      {
+       "text": "θ̂=2/5",
+       "verdict": "false",
+       "why": "把 5/(θ+1)=2 反解成 θ+1=2/5，对应 θ=−3/5 违反 θ>−1。"
+      },
+      {
+       "text": "θ̂=5/2",
+       "verdict": "false",
+       "why": "解到 θ+1=5/2 就停住，把中间量当成了 θ 的估计值。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与逐项判定一致（正确项下标 1）；四个数值互异，单选恰一项。",
+     "difficultyRationale": "保留原题：似然→取对数→求导→解方程四步互相依赖，且参数范围判断是新补上的一步；按本轮要求只补解析中的范围检验，不动内容。",
+     "currentKnowledgeUse": "objective 的「最大似然估计」被完整考查，含 log-似然技巧与参数范围检验。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python fractions 复算 Fraction(5,2)−1=Fraction(3,2)，并核对反解方向错时 θ=−3/5 违反 θ>−1。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-065-c2",
+     "action": "微修",
+     "beforeHash": "6635bd5a51cefb456cb87a248ea5092da41032ff4814e44d9868df1f38b49f72",
+     "afterHash": "126a2ab6f24c70c48f53b58d8b78a4977fe956b89e1fc32a43c651ddcdf6266e",
+     "problemCategory": "解析错因与数值不对应",
+     "changeSummary": "保留题面、选项与答案，只重写两条算不出所标数值的错因：「(n+1)θ/n」改为「把比值 n/(n+1) 取倒数」这条可复算路径，「(n−1)θ/n」改为「尾积分公式中把指数写成 n−1」；「2X̄ 与 θ/2」补齐两处错误；在【正确】段补上「MLE 有偏、乘 (n+1)/n 修正后无偏」。",
+     "independentSolveAfter": "L(θ)=θ^{−n}（θ≥M）递减 ⟹ θ̂=M；E(M)=∫₀^θ x·n x^{n−1}/θⁿ dx = nθ/(n+1)；错误路径：把 n/(n+1) 取倒数得 (n+1)θ/n；尾积分 E(M)=∫₀^θ[1−(x/θ)^n]dx 把指数写成 n−1 得 θ−θ/n=(n−1)θ/n；E(2X̄)=θ≠θ/2。",
+     "optionTruthAfter": [
+      {
+       "text": "M 与 nθ/(n+1)",
+       "verdict": "true",
+       "why": "θ̂=M 与 E(M)=nθ/(n+1) 都正确。"
+      },
+      {
+       "text": "M 与 (n+1)θ/n",
+       "verdict": "false",
+       "why": "把比值 n/(n+1) 取倒数写成 (n+1)/n；修正量 (n+1)M/n 的期望是 θ 而不是 (n+1)θ/n。"
+      },
+      {
+       "text": "2X̄ 与 θ/2",
+       "verdict": "false",
+       "why": "两处错误：MLE 是 M 而非矩估计 2X̄；且 E(2X̄)=θ 不等于 θ/2。"
+      },
+      {
+       "text": "M 与 (n−1)θ/n",
+       "verdict": "false",
+       "why": "用尾积分公式时把指数写成 n−1：θ−θ/n=(n−1)θ/n。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与逐项判定一致（正确项下标 0）；四项互异，单选恰一项。",
+     "difficultyRationale": "保留原题：支撑集依赖参数的似然须看单调性、次序统计量的期望须由积分算出，两条都是考研高频考法；按本轮要求只把编造出来的错因换成可复算路径。",
+     "currentKnowledgeUse": "objective 的「最大似然」与「估计量评价」交叉考查（似然单调性判据 + MLE 的有偏性及修正）。",
+     "estimatedMinutes": 3.0,
+     "verification": "sympy/手算复算 E(M)=nθ/(n+1)、E((n+1)M/n)=θ、尾积分指数写成 n−1 时得 (n−1)θ/n、E(2X̄)=θ。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-065-c3",
+     "action": "保留",
+     "beforeHash": "5f24df6e9c4b224b9993714efd7f2298d3a797a55f5b030573fdd84a9d8c96ea",
+     "afterHash": "5f24df6e9c4b224b9993714efd7f2298d3a797a55f5b030573fdd84a9d8c96ea",
+     "problemCategory": "答案可由记忆公式直达",
+     "changeSummary": "不改题面与解析：阶段一台账判为「中等以上估计通过」，本轮只核对不作修改——MSE 的偏差—方差分解、顶点与三个错因的数值（1/5、1、5/4）均可复算，解析中已写明与 a=1 的比较。",
+     "independentSolveAfter": "MSE(aθ̂)=a²·1+(2a−2)²=5a²−8a+4，顶点 a=4/5，MSE=4/5 < MSE(1)=1；错误路径：4/(4+1)=1/5、(4+1)/4=5/4。",
+     "optionTruthAfter": [
+      {
+       "text": "0.2",
+       "verdict": "false",
+       "why": "把 θ²/(θ²+D)=4/5 的分子分母写反，得 1/5。"
+      },
+      {
+       "text": "1.0",
+       "verdict": "false",
+       "why": "坚持使用无偏估计，忽略引入适当偏差可换方差下降；MSE(1)=1>4/5。"
+      },
+      {
+       "text": "1.25",
+       "verdict": "false",
+       "why": "把 θ²/(θ²+D) 颠倒成 (θ²+D)/θ²=5/4。"
+      },
+      {
+       "text": "0.8",
+       "verdict": "true",
+       "why": "MSE=5a²−8a+4 的顶点为 a=4/5，此时 MSE=4/5 最小。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与逐项判定一致（正确项下标 3）；四个数值互异，单选恰一项。",
+     "difficultyRationale": "阶段一已判中等：须自行完成 MSE 的偏差—方差分解并与无偏估计比较，核心认知是「最优估计未必无偏」；本轮不作修改。",
+     "currentKnowledgeUse": "objective 的「估计量评价」被深化到 MSE 层面，与 a2 的方差最小化、c2 的 MLE 有偏性形成完整链条。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python fractions 复算 MSE=5a²−8a+4、a=4/5 时 MSE=4/5、MSE(1)=1、4/(4+1)=1/5、(4+1)/4=5/4。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-05-08-math-066-r2",
+   "kind": "task",
+   "nodeId": "math-066",
+   "taskId": "h6:math-066#r2",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-05-08-math-066-r2-q1",
+     "action": "重写",
+     "beforeHash": "ba0d34258f0294dea65f220322c517d2da01cc76e79535234246d2144d1dadd6",
+     "afterHash": "2a6f8bb7213568f2815ce8dbaf40e3a4c9dff7e3fa8d2b34d776f71b96a03004",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "由「第一类错误这个名词对应哪一格」改为把具体药厂情境（真而拒、假而不拒）填进 2×2 决策表并辨认概率记号；三个错项分别对应「α 与 β 互补」「记号对调」「把正确决策的概率填进错误格」。",
+     "independentSolveAfter": "2×2 表四格：真而拒记 α（弃真）、假而不拒记 β（取伪）、真而不拒记 1−α、假而拒记 1−β；α+β 一般小于 1，不互为补事件。",
+     "optionTruthAfter": [
+      {
+       "text": "两者合起来的概率恒等于 1，因为它们互为补事件",
+       "verdict": "false",
+       "why": "把「α 与 1−α」的互补关系套到 α 与 β 上，α+β 一般小于 1。"
+      },
+      {
+       "text": "前者是第二类错误、概率为 β；后者是第一类错误、概率为 α",
+       "verdict": "false",
+       "why": "两类错误的方向被对调：弃真（真而拒）是第一类，取伪（假而不拒）是第二类。"
+      },
+      {
+       "text": "前者是第一类错误、概率为 α；后者是第二类错误、概率为 β",
+       "verdict": "true",
+       "why": "两格的方向与概率记号都正确。"
+      },
+      {
+       "text": "前者是第一类错误、概率为 1−α；后者是第二类错误、概率为 1−β",
+       "verdict": "false",
+       "why": "把两个正确决策格子的概率填进了错误格：1−α 与 1−β 对应决策正确的两格。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与逐项判定一致（正确项下标 2）；四项互异，单选恰一项。",
+     "difficultyRationale": "考生须自己把情境事件翻译成 2×2 表的行列并辨认每格的概率，而不是记住一条名词对应；「α+β 互补」与「把 1−α、1−β 填进错误格」两条是真实误读。",
+     "currentKnowledgeUse": "G1「按 H₀ 的真假与结论区分两类错误及其概率 α、β」在填表与记号辨认两步起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐格核对 2×2 决策表；四个选项的长度比 1.02 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-05-08-math-066-r2-q2",
+     "action": "重写",
+     "beforeHash": "ab5143d42cdb1ee6d29bb72c81bcde6d5f816f705f8b22d35d8a86dabe0d4471",
+     "afterHash": "88d8e7962355eb21658ebd8a983c4b70814282e3dbb67e3c54b1c9cc04a272c5",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "由「给定拒绝域算一个 α」改为在 n=5、p=0.5 下逐个复算四个候选拒绝域的 α 并与显著性水平 0.05 比较；三个错项分别对应「拒绝域放宽到至少 4 次」「放宽到至少 3 次」「临界点错一格」。",
+     "independentSolveAfter": "H₀ 下 X~B(5,0.5)，P(X=k)=C(5,k)/32：P(X=5)=1/32、P(X=4)=5/32、P(X≥4)=6/32=3/16、P(X≥3)=1/2；只有 1/32 ≤ 0.05 满足要求。",
+     "optionTruthAfter": [
+      {
+       "text": "X ≥ 4，其 α = P(X≥4 | p=0.5) = 6/32",
+       "verdict": "false",
+       "why": "拒绝域放宽到「至少 4 次」，α = (5+1)/32 = 6/32 = 0.1875 > 0.05。"
+      },
+      {
+       "text": "X ≥ 3，其 α = P(X≥3 | p=0.5) = 1/2",
+       "verdict": "false",
+       "why": "拒绝域放宽到「至少 3 次」，α = (10+5+1)/32 = 1/2 > 0.05。"
+      },
+      {
+       "text": "X = 4，其 α = P(X=4 | p=0.5) = 5/32",
+       "verdict": "false",
+       "why": "临界点错一格：α = 5/32 ≈ 0.156 > 0.05。"
+      },
+      {
+       "text": "X = 5，其 α = P(X=5 | p=0.5) = 1/32",
+       "verdict": "true",
+       "why": "1/32 ≈ 0.03125 ≤ 0.05，是四个候选中唯一满足要求的拒绝域。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与逐项判定一致（正确项下标 3）；四项互异，单选恰一项。",
+     "difficultyRationale": "考生须在 H₀ 下自己列出二项分布并逐个候选复算，再与阈值比较；四个选项都给出了各自正确的 α 数值，因此必须真正算过才能分辨，不能凭「看起来像小概率」判断。",
+     "currentKnowledgeUse": "G2「在离散型分布下按给定拒绝域计算第一类错误概率 α」在四次二项概率复算与比较中起作用。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python fractions 复算 C(5,k)/32 各值与 P(X≥4)=6/32、P(X≥3)=1/2、P(X=4)=5/32、P(X=5)=1/32。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-05-08-math-066-r2-q3",
+     "action": "微修",
+     "beforeHash": "676d1342ee6fcfa804f2152e86b37de97c21aeed97b8bfaeff9da68ec4496d79",
+     "afterHash": "02f00d61459335fa78f78dca2c8b1d3f0274131b108a625bcd0b8f3d6d6d9f81",
+     "problemCategory": "难度接近中等下沿",
+     "changeSummary": "保留题面、选项与答案，只重写解析：按四段式补齐，并在【错项】段补出「β 随不拒绝区移动」这一机制说明，在【复习定位】段写明与本卷 q5 的分工，避免两题重复。",
+     "independentSolveAfter": "α、β 由同一块拒绝域从两侧量出：n 固定时缩小拒绝域则 α 减、β 增；α+β 一般小于 1 且随 n 变化；同时压低两者只能增大 n。",
+     "optionTruthAfter": [
+      {
+       "text": "减小 α 也会使 β 减小，两者同向变化",
+       "verdict": "false",
+       "why": "与拒绝域收缩的实际效果相反，应为反向变化。"
+      },
+      {
+       "text": "α 与 β 之和恒等于 1，与样本容量无关",
+       "verdict": "false",
+       "why": "把「α 与 1−α」的互补关系套到 β 上，α+β 一般小于 1 且随 n 变化。"
+      },
+      {
+       "text": "β 只由备择假设决定，与拒绝域的位置无关",
+       "verdict": "false",
+       "why": "β=P(不拒绝 H₀|H₁ 为真)，不拒绝区随拒绝域移动，β 恰恰由拒绝域位置决定。"
+      },
+      {
+       "text": "减小 α 会使 β 增大；同时减小两者只能增大样本容量",
+       "verdict": "true",
+       "why": "此消彼长的机制与唯一出路都成立。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与逐项判定一致（正确项下标 3）；四项互异，单选恰一项。",
+     "difficultyRationale": "保留原题：须把两张分布与一条可移动的拒绝域在脑中连起来，答对与否取决于是否理解「同一块拒绝域从两侧量面积」这一中介机制；按本轮要求只补解析与分工说明。",
+     "currentKnowledgeUse": "G3「n 固定时 α 与 β 的此消彼长，以及同时减小两者的唯一途径」被直接、完整考查。",
+     "estimatedMinutes": 2.0,
+     "verification": "按机制逐项复核；长度比 1.33 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-05-08-math-066-r2-q4",
+     "action": "重写",
+     "beforeHash": "0bcfc93a7c6f349eb184fd907a7cf5f7fbe28edba8ff1c0ff4432ab9b762c6b9",
+     "afterHash": "80f7b2190e2f62970addb721242bb8f2dbf4cd1b52ac1b9e0b62af53cc08dc51",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "由「比较 0.03 与 0.05 两个数」改为必须先由备择假设定下单侧还是双侧再算 p 值，并选用 z=1.98、α=0.03 使单双侧结论相反（0.0239 拒绝、0.0478 不拒），使单双侧的选择成为判别点。",
+     "independentSolveAfter": "单侧 p = 1 − Φ(1.98) = 1 − 0.9761 = 0.0239 < 0.03 ⟹ 拒绝 H₀；双侧 p = 2×0.0239 = 0.0478 > 0.03 ⟹ 不拒绝，两者结论相反。",
+     "optionTruthAfter": [
+      {
+       "text": "不拒绝 H₀，因为双侧 p 值为 0.0478，已超过显著性水平 0.03",
+       "verdict": "false",
+       "why": "本题备择假设是单侧的 μ>0，只能取右尾概率 0.0239，据此应拒绝。"
+      },
+      {
+       "text": "拒绝 H₀，因为单侧 p 值为 0.0239，小于显著性水平 0.03",
+       "verdict": "true",
+       "why": "单侧 p = 1−Φ(1.98)=0.0239 < 0.03，按 p≤α 拒绝。"
+      },
+      {
+       "text": "拒绝 H₀，因为 p 值与显著性水平无关，只要检验统计量为正就拒绝",
+       "verdict": "false",
+       "why": "判决必须比较 p 与 α，z 为正只说明偏离方向。"
+      },
+      {
+       "text": "无法判断，还需知道样本容量才能确定单侧还是双侧",
+       "verdict": "false",
+       "why": "单双侧由备择假设方向决定，与 n 无关；p 值已把样本信息汇总成一个数。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与逐项判定一致（正确项下标 1）；四项互异，单选恰一项。",
+     "difficultyRationale": "关键推理是「单双侧由备择假设决定」，且本题数值取使得单双侧结论相反，逼出真正的判断而不是比大小；最迷惑的是第一条，它算出的数值本身正确却用错了 p 值。",
+     "currentKnowledgeUse": "G4「用 p 值与显著性水平比较作出判决」在 p 值的计算与判决两步起作用。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算 1−0.9761 = 0.0239 与 2×0.0239 = 0.0478，与 α=0.03 的比较结果分别为拒绝与不拒绝。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-05-08-math-066-r2-q5",
+     "action": "重写",
+     "beforeHash": "e7b982420a9ab31bd2e6caa2ddc68521c1a9c15e77a05825f9aca8a199e6d1c2",
+     "afterHash": "37ddfbdcea139f79b3d93b78596f71bc0df234ee0b34d4550374dceba8342877",
+     "problemCategory": "与同卷 q3 同源",
+     "changeSummary": "由「三条结论复述 + 一条与 q3 同源的错误项」改为给出一个具体情境（z=1.30 与临界值 1.645，n 扩大四倍而观测不变）：正确项要求用 z=(x̄−μ₀)/(σ/√n) 算出 z 翻倍从而结论翻转，另一条考查 α 的风险上限含义；错误项改为「样本量扩大后结论不变」与「α 是本次出错的概率」。",
+     "independentSolveAfter": "z = (x̄−μ₀)/(σ/√n)，n 扩大四倍则 σ/√n 减半、z 翻倍：1.30→2.60 > 1.645，结论由不拒绝变为拒绝；α=0.05 是第一类错误概率的上限，不等于本次结论出错的概率。",
+     "optionTruthAfter": [
+      {
+       "text": "样本量扩大四倍后 z 变为 2.60，超过临界值 1.645，结论变为拒绝 H₀",
+       "verdict": "true",
+       "why": "σ/√n 减半使 z 翻倍，2.60 > 1.645，结论翻转。"
+      },
+      {
+       "text": "样本量扩大四倍后结论不会改变，因为观测数据本身没有变化",
+       "verdict": "false",
+       "why": "只盯着样本均值，忘了标准误 σ/√n 随 n 缩小正是 z 抬高的原因。"
+      },
+      {
+       "text": "α = 0.05 是事先设定的第一类错误概率上限，约束的是 H₀ 为真时错误拒绝的风险",
+       "verdict": "true",
+       "why": "这正是显著性水平的定义式含义。"
+      },
+      {
+       "text": "α = 0.05 表示本次这个检验得出错误结论的概率就是 5%",
+       "verdict": "false",
+       "why": "把长期重复抽样下的频率性质读成本次结论出错的概率。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与逐项判定一致（两真两假）；四项互异，多选两项。",
+     "difficultyRationale": "关键推理是标准误随 n 按 1/√n 缩小从而检验统计量翻倍，考生必须自己把 z 重算一次才能判断结论是否翻转；「α 是本次错误概率」是本节点最经典的误读，须靠「参数固定、区间随机」的观念才能排除。",
+     "currentKnowledgeUse": "G5「正确表述显著性水平的含义与检验结论所带的风险」在 α 的含义一条上起作用；G3 的样本容量机制在第 0 项的 z 计算中起作用，与 q3 的分工在解析中写明。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python 复算 1.30×2 = 2.60 与临界值 1.645 的比较；长度比 1.43 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "r6-2026-10-22-cs-097",
+   "kind": "task",
+   "nodeId": "cs-097",
+   "taskId": "r6:2026-10-22:cs-097:理解",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "r6-2026-10-22-cs-097-q1",
+     "action": "重写",
+     "problemCategory": "定义原句识别 | 难度低于中等 | 与兄弟卷同题重复",
+     "changeSummary": "由「复述编译方式与解释方式的工作过程对照」改为场景判定：给出「逐句译立即执行／源程序全程在内存／全程无独立目标程序文件」三条现象，要求推出运行方式与必须驻留的程序；四个选项分别对应编译方式驻留编译器、解释方式无需翻译程序、汇编程序逐句译高级语言三条具体误解。",
+     "independentSolveAfter": "遮住答案独立判：三条现象同时成立只有解释方式——解释程序驻留内存，翻译一句执行一句，不产出独立目标程序，源程序必须与解释程序配合才能运行。逐项核：「以编译方式运行、编译器全程驻留」假（编译是执行前整体翻译，执行阶段只有目标程序在跑）；「以解释方式运行、不需要任何翻译程序驻留」假（无独立目标程序时必须由解释程序配合源程序现场翻译）；「以汇编方式运行、汇编程序逐句翻译高级语言源程序」假（对象与工作方式双错）。结论：正确集合 {1}，与 answers=[1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "该程序以编译方式运行，编译器必须全程驻留内存",
+       "verdict": "false",
+       "why": "真实错因路径：把逐句翻译当成编译方式；编译方式在执行前整体翻译并生成目标程序，执行阶段编译器不必驻留，方向正好相反。"
+      },
+      {
+       "text": "该程序以解释方式运行，解释程序必须驻留内存",
+       "verdict": "true",
+       "why": "由「逐句译立即执行」「源程序全程在内存」「全程无独立目标程序」三条现象同时推出：解释方式不产出独立目标程序，必须由驻留内存的解释程序配合源程序现场翻译。"
+      },
+      {
+       "text": "该程序以解释方式运行，执行阶段不需要任何翻译程序驻留",
+       "verdict": "false",
+       "why": "真实错因路径：漏掉解释方式的驻留要求；解释方式没有独立目标程序，翻译程序不在场就无从执行。"
+      },
+      {
+       "text": "该程序以汇编方式运行，由汇编程序逐句翻译该高级语言源程序",
+       "verdict": "false",
+       "why": "真实错因路径：两头都错——汇编程序处理的是汇编语言源程序而非高级语言源程序，且它一次性完成翻译，不逐句执行。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立复算一致（正确项位于下标 1）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "考生须把题面给出的三条运行现象逐条提取，再与两种方式各自的工作形态对照，最后同时给出「方式」与「驻留者」两个结论；「解释方式不需要翻译程序驻留」这一项必须靠「不产出独立目标程序」这一后果才能排除，不是背定义可得。",
+     "currentKnowledgeUse": "G4「能区分编译方式与解释方式的工作过程与是否生成目标程序」在两处起作用：先由翻译时机与产物判定方式，再由「谁在场」判定驻留要求。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四项判定（见 optionTruthAfter 的 why）；核对四选项互异、单选恰一项、答案下标 1、长度泄答比 0.83、无位置指代；未引入 1.2 节以外概念。",
+     "status": "中等以上估计通过",
+     "beforeHash": "e66e74908f1d515ad258d4908625b256970efc150df6e257a1a4a14bd80a4551",
+     "afterHash": "d9f0941348324d10fa71010d75d15010627b9c212e36c6ca3b6438e7b512d52a"
+    },
+    {
+     "id": "r6-2026-10-22-cs-097-q2",
+     "action": "重写",
+     "problemCategory": "定义原句识别 | 难度低于中等 | 与兄弟卷同知识点重复",
+     "changeSummary": "由「复述解释方式的两句要点」改为把编译方式的性质迁移到工程场景：逐行即时执行的需求用编译方式实现时的主要障碍；原选项「执行速度一定快于编译方式」的弱错因（教材未给出这种必然结论）本轮不再使用，改由场景推障碍。",
+     "independentSolveAfter": "遮住答案独立判：编译方式在执行前一次性完整翻译，改一行源码就必须整体重译，编译进行中没有可执行结果，故逐行即时执行无法实现。逐项核：「编译方式不能生成目标程序」假（编译方式恰恰产出目标程序）；「解释方式不能处理高级语言」假（解释方式处理的正是高级语言源程序）；「可执行文件必须由解释程序启动」假（需要解释程序的是解释方式）。结论：正确集合 {3}，与 answers=[3] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "编译方式不能生成目标程序，程序根本无法运行",
+       "verdict": "false",
+       "why": "真实错因路径：把编译方式的能力说反了；编译方式恰恰产出目标程序，问题不在于不能生成。"
+      },
+      {
+       "text": "解释方式不能处理高级语言，只能处理汇编语言",
+       "verdict": "false",
+       "why": "真实错因路径：把两种翻译工具的处理对象对调；解释方式处理的正是高级语言源程序，汇编程序才处理汇编语言源程序。"
+      },
+      {
+       "text": "编译方式生成的可执行文件必须由解释程序启动才能运行",
+       "verdict": "false",
+       "why": "真实错因路径：把两种方式混用；编译方式生成的目标程序可直接执行，需要解释程序配合的恰恰是解释方式。"
+      },
+      {
+       "text": "每次修改都要重新编译整个程序，无法做到逐行即时执行",
+       "verdict": "true",
+       "why": "由「编译方式在执行前一次性完整翻译」这一性质推出：改一行就得整体重译一遍，编译过程中没有可执行结果，逐行即时执行因此无法实现。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立复算一致（正确项位于下标 3）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "题目不再问「两种方式各有什么特点」，而是给出一个工程需求并要求考生把「执行前一次性翻译」的性质迁移为实际代价；三个错误项分别对应能力说反、工具对象对调、两种方式混用三条真实误解。",
+     "currentKnowledgeUse": "G4 被实质使用：只有知道编译方式「执行前一次性翻译」，才能推出「改一行就要重译一遍」这一障碍；顺带用到 G3 的工具对象对应来排除两个错项。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四项判定；核对答案下标 3、长度泄答比 1.12、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "d4b806e881c3fdf34d9e3f4e084e02729f4beecedca76748a9ba049245fbfca5",
+     "afterHash": "2e14d4bb41fdc6bd26b1e34360a63be7bb074a45b7fe8a2c214136db1c67d025"
+    },
+    {
+     "id": "r6-2026-10-22-cs-097-q3",
+     "action": "重写",
+     "problemCategory": "题干已给出判别特征 | 难度低于中等 | 与兄弟卷同知识点重复",
+     "changeSummary": "由「题面直接给出解释方式的定义原句」改为反向链路判定：给出「编译整体翻译 → 链接装配 → 运行阶段只余可执行文件、源程序与编译器均不在场」，要求反推方式与链上各工具的分工；与本卷解释方式场景题（q1）分工错开。",
+     "independentSolveAfter": "遮住答案独立判：编译程序整体翻译、链接程序装配、可执行文件独立运行，正是编译方式的完整链路，执行阶段源程序与编译器都不必驻留。逐项核：「采用解释方式、目标程序由链接程序逐句生成」假（解释方式不生成独立目标程序，链接程序只装配不翻译）；「采用编译方式但必须保留编译器调试」假（把调试需求当成运行阶段的驻留要求）；「采用汇编方式、链接程序翻译汇编语言」假（工具分工错）。结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "该程序采用编译方式，运行阶段不需要源程序与编译器在场",
+       "verdict": "true",
+       "why": "编译—链接—运行三步各自到场谁一目了然：执行阶段运行的只是已链接好的可执行文件，源程序与编译器都不必驻留。"
+      },
+      {
+       "text": "该程序采用解释方式，因为目标程序是由链接程序逐句生成",
+       "verdict": "false",
+       "why": "真实错因路径：解释方式不生成独立目标程序；链接程序只负责装配，不做翻译，更不会逐句生成。"
+      },
+      {
+       "text": "该程序采用编译方式，但运行阶段必须保留编译器才能调试",
+       "verdict": "false",
+       "why": "真实错因路径：把调试需求当成运行阶段的驻留要求；调试是另一次编译与运行的事，与本次执行无关。"
+      },
+      {
+       "text": "该程序采用汇编方式，链接程序负责把汇编语言翻译成机器语言",
+       "verdict": "false",
+       "why": "真实错因路径：工具分工错；把汇编语言翻译成机器语言的是汇编程序，链接程序只做装配。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立复算一致（正确项位于下标 0）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "考生须由「运行阶段谁在场」反推整条链上的方式与三种翻译工具分工，三个错误项分别落在「解释方式与链接职责」「调试与运行阶段的混淆」「汇编与链接的分工」上，不能靠认定义排除。",
+     "currentKnowledgeUse": "G4 与 G5 同时被使用：G4 给出「编译方式在执行前整体翻译并生成目标程序」，G5 要求把场景拆到编译程序、链接程序与运行阶段。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四项判定；核对答案下标 0、长度泄答比 0.96、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "9152d9f3778055fffbe01292be167d9168c751855f1e631a11a042e6e7b6b65d",
+     "afterHash": "988a3511db47fa8524b7536e1f01092f74115043ada0d313b7d8496d0ed370eb"
+    },
+    {
+     "id": "r6-2026-10-22-cs-097-q4",
+     "action": "重写",
+     "problemCategory": "定义原句识别 | 难度低于中等 | 与兄弟卷同知识点重复",
+     "changeSummary": "由「四个名词中的一次归属判断」改为层次定位：题面给出自底向上五层顺序，要求走「工具→它处理的语言→所在层」两跳并比较高低，覆盖 G3 与 G1 的联合使用，不再考名词对号入座。",
+     "independentSolveAfter": "遮住答案独立判：汇编程序处理汇编语言源程序，对应 M3 汇编语言机器层；编译程序处理高级语言源程序，对应 M4 高级语言机器层；自底向上 M3 在 M4 之下。逐项核：「汇编程序属 M4、编译程序属 M3」假（层次与高低一并对调）；「两者都属 M1」假（翻译工具属各自语言层，M1 之下才是 M0）；「两者同属 M4、汇编程序是编译程序特例」假（层次划分依据是所用语言，汇编语言在 M3）。结论：正确集合 {2}，与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "汇编程序属于 M4 层、编译程序属于 M3 层，M4 在 M3 之下",
+       "verdict": "false",
+       "why": "真实错因路径：把工具与其处理语言的对应关系弄反，层次高低也随之颠倒；处理汇编语言的是汇编程序（M3），处理高级语言的是编译程序（M4）。"
+      },
+      {
+       "text": "两者都属于 M1 层，只是处理的对象不同",
+       "verdict": "false",
+       "why": "真实错因路径：把翻译工具一律压在传统机器层；翻译工具属于各自对应的语言层，M1 传统机器层之下才是 M0 微程序机器层。"
+      },
+      {
+       "text": "汇编程序属于 M3 层、编译程序属于 M4 层，M3 在 M4 之下",
+       "verdict": "true",
+       "why": "语言—工具—层次三跳都对：汇编语言在 M3、高级语言在 M4，自底向上 M3 在 M4 之下。"
+      },
+      {
+       "text": "两者同属 M4 层，汇编程序是编译程序的一种特例",
+       "verdict": "false",
+       "why": "真实错因路径：忽略了层次划分依据的是所用语言不同；M4 承载高级语言，汇编语言在 M3，两类工具不在同一层。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立复算一致（正确项位于下标 2）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "题目要求两跳映射（工具→语言→层次）后再比较高低，四个选项互为「对调／压层／同层」三种误判；题面已写出五层顺序以免考死记，难度来自映射与比较本身。",
+     "currentKnowledgeUse": "G3「区分机器语言、汇编语言、高级语言及其所属层次」与 G1「自底向上说出各层顺序」在同题内联合使用。",
+     "estimatedMinutes": 2.0,
+     "verification": "独立复核五层顺序 M0→M1→M2→M3→M4 与两类工具的对应；核对答案下标 2、长度泄答比 1.31、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "a6747ae0ae4ee9bca461bb5172a15c2238922b63bebba6fb667b7d07ce115697",
+     "afterHash": "21f32cd0547ab76cd0abc630aac8681ae87f77b22c87d21d4029d33f94c7c2ab"
+    },
+    {
+     "id": "r6-2026-10-22-cs-097-q5",
+     "action": "重写",
+     "problemCategory": "多选正确项多为命题复述 | 难度低于中等 | 与兄弟卷同知识点重复",
+     "changeSummary": "由「三条教材成句复述」改为在一条具体程序链（P→T→E）上逐项判定两种方式的差别：两个正确项分别落在解释方式的驻留要求与产物形态上，两个错误项分别是「运行 E 要有编译器」与「E 只能执行一次」两条常见误解；不再重复五层顺序与透明性。",
+     "independentSolveAfter": "遮住答案独立判：解释方式不生成独立目标程序，执行阶段只有源程序与解释程序在场，也没有可独立运行的产物；编译方式生成的目标程序可脱离源程序与编译器反复执行。逐项核：「运行 P 必须同时驻留 P 与解释程序」真；「解释方式不产出可独立运行的产物」真；「运行 E 必须有编译器驻留」假（E 已链接好，只需目标程序本身）；「E 只能执行一次、P 可反复执行」假（两者都可反复执行，差别在是否需要现场翻译）。结论：正确集合 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "运行 P 时内存中必须同时驻留 P 与解释程序",
+       "verdict": "true",
+       "why": "由「解释方式不生成独立目标程序」推出驻留要求：没有独立产物，执行阶段只能靠源程序与解释程序配合。"
+      },
+      {
+       "text": "用解释方式执行 P 时不会产出可独立运行的产物",
+       "verdict": "true",
+       "why": "翻译一句、执行一句，全程没有独立目标程序，因此没有可独立运行的产物。"
+      },
+      {
+       "text": "运行 E 时内存中必须有编译器驻留",
+       "verdict": "false",
+       "why": "真实错因路径：把编译阶段的工具拉进执行阶段；E 是已链接好的可执行文件，运行它只需要目标程序本身。"
+      },
+      {
+       "text": "E 与 P 的差别在于 E 只能执行一次，而 P 可以反复执行",
+       "verdict": "false",
+       "why": "真实错因路径：把两种方式的差别找错了地方；目标程序与源程序都可反复执行，差别在于 E 无需现场翻译。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立复算一致（多选恰两项）；0 起始下标、下标不重复；四个选项互异。",
+     "difficultyRationale": "多选的两项正确落在两个互不重复的判断点（驻留要求、产物形态），两个错误项对应「把编译工具拉进运行阶段」「把差别归到执行次数上」两条真实误解，需在一条具体程序链上推理，不能凭复述勾选。",
+     "currentKnowledgeUse": "G4 在具体程序链上被实质使用：判断每项成立与否都要用「是否生成目标程序」「运行时谁在场」两条判据；G5 用于识别链上的编译、链接与执行阶段。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐项独立复核四项判定；核对答案下标 {0,1}、多选两项、长度泄答比 0.96、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "2f1de6eee512526f6e40bd85c620a2aa96971d93f5bb1750debf15b7a78942fa",
+     "afterHash": "56172a3acb9d5b3c9089a79cb9eefba4a2421e5bd5bee393c5d11f4c0d086dd5"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-03-26-cs-113-r2",
+   "kind": "task",
+   "nodeId": "cs-113",
+   "taskId": "h6:cs-113#r2",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-03-26-cs-113-r2-q1",
+     "action": "微修",
+     "problemCategory": "干扰项错因同型（页段对调重复出现两次） | 难度接近中等下沿",
+     "changeSummary": "去掉题干「回看分页与分段的基本属性」的提示性措辞，并把两个同型的「页段对调」错项改写为三种不同误解：性质对调（保留）、段长决定者与段表内容（改写）、页大小决定者（改写）；正确项与其余内容不动。",
+     "independentSolveAfter": "遮住答案独立判：页是物理划分、大小固定由系统决定、对用户透明；段是逻辑划分、大小随程序逻辑单位可变，正因段长可变，段表项必须记段长。逐项核：「页按逻辑意义划分、段按固定大小机械划分」假（性质对调）；「段的大小由硬件规定，段表项因此不必记录每段长度」假（段长由程序内容决定，且正因为可变才必须记长度）；「页是物理划分且大小由系统规定，段是逻辑划分但大小由用户在编程时指定」假（段大小由程序逻辑单位决定，不由用户指定）；「页的大小由用户程序在运行时动态申请确定」假（页大小系统预先规定）。结论：正确集合 {2}，与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "页按用户程序的逻辑意义划分，大小由程序模块决定；段按固定大小机械划分",
+       "verdict": "false",
+       "why": "真实错因路径：把两者的性质整体对调；按逻辑意义划分的是段，按固定大小机械划分、对用户透明的是页。"
+      },
+      {
+       "text": "段的大小由硬件规定，段表项因此不必记录每段长度",
+       "verdict": "false",
+       "why": "真实错因路径：把「段长可变」与「段表不记长度」混为一谈；段长由程序内容决定，正因可变，段表项才必须记录每段长度。"
+      },
+      {
+       "text": "页是物理划分，大小固定由系统决定；段是逻辑划分，大小随程序逻辑单位可变",
+       "verdict": "true",
+       "why": "两组属性都判对：划分依据（物理/逻辑）与大小决定者（系统/程序逻辑单位）均正确。"
+      },
+      {
+       "text": "页的大小由用户程序在运行时动态申请确定",
+       "verdict": "false",
+       "why": "真实错因路径：弄错页大小的决定者；页大小是系统事先规定的固定值，用户程序只能在给定页大小下划分地址空间。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立复算一致（正确项仍位于下标 2）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "微修后四个错项分别编码四种不同误解（性质对调、段长决定者与表项内容、页大小决定者），不再有两项同型；考生仍须交叉核对两组属性，并靠「段表为何必须记段长」这一后果排除其中一项。",
+     "currentKnowledgeUse": "G1「分清页（物理划分、大小固定、用户透明）与段（逻辑划分、大小可变、用户可见）」仍是主考点，G5 的「表项内容」差异在微修后的错项中被显式考到。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四项判定；核对答案下标 2、长度泄答比 1.38、四选项互异、无位置指代；题干去掉了提示性措辞。",
+     "status": "中等以上估计通过",
+     "beforeHash": "489455697a0c87fc76fc6e6fea019b7008685e1c1ce51a17ee26755a26665a87",
+     "afterHash": "6a9d5835399b3a34656bc39207420af2398211a9f51b1438519594ca8b5c55fc"
+    },
+    {
+     "id": "h6-2027-03-26-cs-113-r2-q2",
+     "action": "保留",
+     "problemCategory": "难度接近中等下沿（台账未列实质缺陷，本轮按规则保留）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只把 manifest 的难度标签由 1 改为 2（内容判定）、用时按真实推理量调整为 2.0 分钟，并更新三件套的修订说明。",
+     "independentSolveAfter": "题面未改动，独立复算与阶段一一致：页大小 2048，页号 = 5000 // 2048 = 2，偏移 = 5000 % 2048 = 904，页表[2] = 7，物理地址 = 7×2048 + 904 = 15240；错值 14336 = 7×2048（漏加偏移）、5000 = 2×2048+904（把页号当块号）、19336 = 14336+5000（把整个逻辑地址加到块首址上）。结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "15240",
+       "verdict": "true",
+       "why": "除、查、加三步：页号 2、偏移 904、查表得块 7，物理地址 = 7×2048+904 = 14336+904 = 15240，与独立复算一致。"
+      },
+      {
+       "text": "14336",
+       "verdict": "false",
+       "why": "真实错因路径：算出块首址 7×2048 = 14336 后漏加了 904 的页内偏移，只停在块首。"
+      },
+      {
+       "text": "5000",
+       "verdict": "false",
+       "why": "真实错因路径：没有查页表，把页号 2 当作块号使用（2×2048+904 = 5000，恰好把逻辑地址原样复原，迷惑性最强）。"
+      },
+      {
+       "text": "19336",
+       "verdict": "false",
+       "why": "真实错因路径：把整个逻辑地址 5000 加到块首址上（14336+5000 = 19336），而偏移只应是页内余数 904。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立复算一致（正确项位于下标 0）；0 起始下标、单选恰一项；四个选项互异；题面未改动故 beforeHash 与 afterHash 相同。",
+     "difficultyRationale": "保留原判：三步变换有依赖关系，四个数值选项分别绑定一条具体算错路径，其中「5000」迷惑性最强，必须真的查一次页表才能排除；四个数值等长、无措辞线索。",
+     "currentKnowledgeUse": "G2「按除、查、加三步完成分页地址变换」被完整考查，三步全部真实执行。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算 5000//2048=2、5000%2048=904、7×2048+904=15240，并复算三个错值 14336/5000/19336；核对答案下标 0、长度泄答比 1.07、题面字节未变（beforeHash=afterHash）。",
+     "status": "中等以上估计通过",
+     "beforeHash": "0b4f5497d5287eef8ce2e4b33475bfe4882b18b74ef51299d2c76c938f89aa25",
+     "afterHash": "0b4f5497d5287eef8ce2e4b33475bfe4882b18b74ef51299d2c76c938f89aa25"
+    },
+    {
+     "id": "h6-2027-03-26-cs-113-r2-q3",
+     "action": "微修",
+     "problemCategory": "干扰项表述不严谨 | 难度接近中等下沿",
+     "changeSummary": "把表述不严谨的干扰项「物理地址 = 4×1024 + 404 = 4500 附近的一个块地址」改为明确的错误路径「跳过越界检查直接查表算出物理地址 4×1024+404=4500」；并在题面补上「其中页 2 已装入内存」，使缺页路径成为真实诱因而非陪衬。答案与正确项不动。",
+     "independentSolveAfter": "遮住答案独立判：4500 // 1024 = 4，4500 % 1024 = 404；页表长度 4 → 合法页号 0～3，页号 4 在查表之前即越界，产生越界中断，不进入调页流程。逐项核：「页号为 4、查表得块号后算出物理地址 4×1024+404=4500」假（页表无页 4 表项，且该算式恰等于逻辑地址，正是跳过查表与页号偏移两步的典型结果）；「自动扩充页表」假（页表长度由地址空间决定，越界是拦截而非扩表理由）；「产生缺页中断」假（缺页的前提是页号合法、该页不在内存）；「产生越界中断」真。结论：正确集合 {2}，与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "正常变换，页号为 4，查表得到块号后直接算出物理地址 4×1024+404=4500",
+       "verdict": "false",
+       "why": "真实错因路径：跳过越界检查直接查表；页表里没有页 4 的表项，无从查得块号，而这个算式恰等于逻辑地址，正是漏做页号与偏移两步的典型结果。"
+      },
+      {
+       "text": "正常变换，页号超过 4 时系统会自动扩充页表后再继续变换",
+       "verdict": "false",
+       "why": "真实错因路径：以为页表长度可以按需扩展；页表长度由进程地址空间范围决定，越界正是保护机制在起作用。"
+      },
+      {
+       "text": "产生越界中断，页号 4 超出页表长度规定的合法范围 0～3，访问被拒绝",
+       "verdict": "true",
+       "why": "页号 4 与页表长度 4 比较后越界，地址变换机构在查表之前触发越界中断，访问被拒绝，是本题唯一的正确处置。"
+      },
+      {
+       "text": "产生缺页中断，因为页 4 尚未装入内存，系统要先调页再继续",
+       "verdict": "false",
+       "why": "真实错因路径：把越界中断与缺页中断混为一谈；缺页中断的前提是页号合法、只是该页不在内存，本题页号 4 本身就不合法。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立复算一致（正确项仍位于下标 2）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "微修后错误项的错点单一化为「未做越界检查」，不再与表述瑕疵混在一起；题面补入「页 2 已装入内存」使缺页路径有了真实诱因，排除它必须靠「页号 4 已越界、走不到调页」这一判定。",
+     "currentKnowledgeUse": "G3「分清越界中断与缺页中断的触发条件」被完整考查，且两个中断的区分成为唯一的判别点。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算 4500//1024=4、4500%1024=404，页表长度 4 → 合法页号 0～3；核对答案下标 2、长度泄答比 1.06、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "6ab2fa0490090bd54506a821bb7f24643b13195fd86b32fb4ff477114b169879",
+     "afterHash": "1ac74544232a9f4da6a3fc72000a28a611468229c2cbcb0633fb25b80b3f75b1"
+    },
+    {
+     "id": "h6-2027-03-26-cs-113-r2-q4",
+     "action": "重写",
+     "problemCategory": "选项长度差（正确项最长） | 难度接近中等下沿",
+     "changeSummary": "由「说出越界检查的依据」升级为按给定数据实际执行两步检查：给出段表 4 项、各段段长 60/120/40/80 与一次访问 (段号 2, 段内偏移 50)，四个选项分别是段号越界、变换算式错、取错段长与合法访问四种判定。",
+     "independentSolveAfter": "遮住答案独立判：段号 2 < 段表长度 4，第一步通过；取段 2 的段长 40 与偏移 50 比较，50 ≥ 40，越界中断。逐项核：「段号 2 在段表范围内但 50 ≥ 段 2 的段长 40，越界中断」真；「段号 2 超出段表长度 4」假（2 < 4，段号合法）；「一切正常，物理地址 = 段号×段长 + 偏移」假（分段不按段号乘段长，须查段表取基址再加偏移）；「50 < 段 0 的段长 60，访问正常」假（取错段的段长）。结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "段号 2 在段表范围内，但 50 ≥ 段 2 的段长 40，产生越界中断",
+       "verdict": "true",
+       "why": "两步检查都走对：段号 2 < 段表长度 4，偏移 50 ≥ 本段段长 40，故越界中断。"
+      },
+      {
+       "text": "段号 2 已超出段表长度 4，同样产生越界中断",
+       "verdict": "false",
+       "why": "真实错因路径：第一步就判错；段号 2 小于段表长度 4，段号本身合法，越界原因出在偏移而不是段号。"
+      },
+      {
+       "text": "一切正常，物理地址 = 段号×段长 + 偏移 = 2×40+50",
+       "verdict": "false",
+       "why": "真实错因路径：分段变换不做这种乘法；段号只是段表索引，须先查段表取基址再加段内偏移。"
+      },
+      {
+       "text": "段号 2 合法且 50 < 段 0 的段长 60，访问正常",
+       "verdict": "false",
+       "why": "真实错因路径：取错了段的段长；偏移要跟它所在那一段的段长比，段 2 的段长是 40 而非段 0 的 60。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立复算一致（正确项位于下标 0）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "题目从「说出依据」变为「执行两步检查」，两个环节（段号对段表长度、偏移对本段段长）各自都可能出错，三个错误项分别对应停在错误环节、取错段长与误用乘法变换；答案不再是最长项（长度比 1.29）。",
+     "currentKnowledgeUse": "G4「分段越界检查的两步依据：段号查段表长度、偏移比该段段长」由「复述」变为「按数据执行」，两个检查对象与先后顺序都必须由考生自己落到具体数字上。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算段表长度 4、段 2 段长 40、偏移 50 ≥ 40 → 越界；核对答案下标 0、长度泄答比 1.29、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "5df2a87555f98116cbce82884c57d5800eb954b29cdc49ef4fff3297f2c491d7",
+     "afterHash": "e6e28695b7fa03a1aaeebde48086c6a2fd9ef948a5c76db369ba1d3e9f02ac37"
+    },
+    {
+     "id": "h6-2027-03-26-cs-113-r2-q5",
+     "action": "重写",
+     "problemCategory": "多选正确项多为命题复述 | 与同卷 q1 内容重复 | 难度低于中等",
+     "changeSummary": "由三条定义式复述改为在一组具体段长（20/50/30/40）上逐条判定：两项正确项分别落在「段长可变故地址必须带段号」与「分页一维、分段二维」，两个错误项分别是「对齐可把分段地址变一维」与「页表项与段表项都只记块号」。",
+     "independentSolveAfter": "遮住答案独立判：段长各不相同，同一偏移值在不同段指向不同位置，故分段地址必须写成 (段号, 段内偏移)；分页中一个地址值线性拆成页号与偏移即可定位。逐项核：「段长各不相同故分段地址必须带段号」真；「分页一维、一个地址值即可拆出页号与页内偏移」真；「按 4KB 对齐后段与页对应固定，分段地址变一维」假（对齐不取消段号这一维）；「页表项与段表项都只需记录块号」假（页表项不需记页长、段表项必须记段长）。结论：正确集合 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "段长各不相同，同一偏移值在不同段中指向不同位置，因此分段地址必须带段号",
+       "verdict": "true",
+       "why": "段长可变使段内偏移脱离段号失去意义，所以分段地址必须写成 (段号, 段内偏移) 两个量。"
+      },
+      {
+       "text": "分页的逻辑地址空间是一维的，一个地址值即可拆出页号与页内偏移",
+       "verdict": "true",
+       "why": "分页中一个地址值线性地拆成页号与偏移即可定位，这是分页与分段在地址维度上的关键差别。"
+      },
+      {
+       "text": "若把每个段先按 4KB 对齐再切页，段与页的对应关系就固定下来，分段地址空间也变成一维",
+       "verdict": "false",
+       "why": "真实错因路径：把「对齐」当成「地址维度」；对齐只决定各段被切成哪些页，同一偏移值在不同段仍指向不同位置，段号这一维不能取消。"
+      },
+      {
+       "text": "页表项与段表项都只需记录块号，不必记录长度",
+       "verdict": "false",
+       "why": "真实错因路径：抹掉了两者的差别；页大小固定故页表项只记块号，段长可变故段表项必须记每段长度。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立复算一致（多选恰两项）；0 起始下标、下标不重复；四个选项互异。",
+     "difficultyRationale": "多选两项正确分别落在「二维地址的成因」与「一维对照」两个判断点上，两个错误项各对应一条真实误解；与同卷 q1 的「物理/逻辑、固定/可变」两组属性不再重叠，需在具体段长数据上走通因果链。",
+     "currentKnowledgeUse": "G5「分页分段三组对照」中的「一维/二维」与表项内容两组在给定数据上被考查；G1 的段长可变作为前提被使用。",
+     "estimatedMinutes": 2.5,
+     "verification": "逐项独立复核四项判定；核对答案下标 {0,1}、多选两项、长度泄答比 1.02、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "2643298b31623d29a7a42e008e02ad129547c83551e636f2898c97e59e10fb61",
+     "afterHash": "8b2f72b157966fec41fd3bfa660b508381ea0078cbb14ebc7d6ac086eca5c81f"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2026-12-30-cs-127-s2",
+   "kind": "task",
+   "nodeId": "cs-127",
+   "taskId": "h6:cs-127#2",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-12-30-cs-127-s2-q1",
+     "action": "重写",
+     "problemCategory": "定义原句识别 | 干扰项明显无关 | 难度低于中等",
+     "changeSummary": "由「对双连接设计的理解是哪一句」改为按报文判定归属：四个选项分别是 USER/PASS 命令、150/226 状态行应答、文件属性清单应答与文件内容数据块，考生须先判报文类型再落到连接上。",
+     "independentSolveAfter": "遮住答案独立判：控制连接（服务器 21 端口）在会话期间保持，传送命令与应答；每传一个文件另建数据连接传送文件内容。逐项核：USER/PASS 命令走控制连接；150/226 状态行是命令的应答，也走控制连接；文件属性清单是对 LIST 等命令的应答，仍在控制连接；只有文件内容数据块走数据连接。结论：正确集合 {3}，与 answers=[3] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "客户认证时提交的 USER 与 PASS 命令",
+       "verdict": "false",
+       "why": "真实错因路径：以为认证信息走数据连接；FTP 用它建立会话，用户名与口令走控制通道。"
+      },
+      {
+       "text": "服务器对某条命令的应答，如 150、226 状态行",
+       "verdict": "false",
+       "why": "真实错因路径：以为应答与文件数据同路；150 表示即将开始传送、226 表示传送完成，状态行与命令一一对应，都在控制通道。"
+      },
+      {
+       "text": "服务器返回的文件属性清单，如文件名与大小",
+       "verdict": "false",
+       "why": "真实错因路径：把属性清单当作文件内容；这类清单是对 LIST 等命令的应答，属控制信息。"
+      },
+      {
+       "text": "传送某个文件时的那段文件内容数据块本身",
+       "verdict": "true",
+       "why": "数据连接专传文件内容，控制信息不随数据同路传送，这正是带外传送的含义。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立复算一致（正确项位于下标 3）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "考生须先把每条报文判定为命令、应答还是文件数据，再落到连接上；三个错误项都是真实的 FTP 报文，只有靠「控制连接传命令与应答」这一分工才能逐条排除。",
+     "currentKnowledgeUse": "G1「辨析 FTP 双连接的分工与控制信息带外传送的含义」被落到具体报文归属上考查，而非复述分工。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四个报文的连接归属；核对答案下标 3、长度泄答比 0.84、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "209c9977558a7b4f533ef2f3dc0fa24d993f7ff8f6bccf22efcda108f9985d3b",
+     "afterHash": "e86fe550a2011001ca14d21c11f8bf5219227f24da5b45d26c277eb3f7119d20"
+    },
+    {
+     "id": "h6-2026-12-30-cs-127-s2-q2",
+     "action": "保留",
+     "problemCategory": "难度接近中等下沿 | 正确项长度略长于其余三项（均在阈值内，本轮按规则保留）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只把 manifest 的难度标签由 1 改为 2、用时按真实推理量调整为 1.5 分钟，并更新三件套的修订说明。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：发送方用户代理用 SMTP 把邮件推送给发送方邮件服务器，服务器之间用 SMTP 转发，接收方用户代理用 POP3 或 IMAP 从接收方邮件服务器拉取。逐项核：「发信用 POP3 推送、收信用 SMTP 拉取」假（方向整体说反）；「发信收信都用 SMTP」假（读取端由 POP3/IMAP 承担）；「发信收信都用 POP3、SMTP 只在服务器内部转发时才用」假（用户代理把邮件提交给发送方服务器用的也是 SMTP）；「发信用 SMTP 推送、收信用 POP3（或 IMAP）拉取」真。结论：正确集合 {3}，与 answers=[3] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "发信用 POP3 推送，收信用 SMTP 拉取，两个方向恰好对调",
+       "verdict": "false",
+       "why": "真实错因路径：把两个协议的方向整体说反；POP3 只用于读取，SMTP 只用于推送与转发。"
+      },
+      {
+       "text": "发信和收信都用 SMTP，因为邮件系统只有这一种协议",
+       "verdict": "false",
+       "why": "真实错因路径：以为 SMTP 覆盖整个邮件系统；读取端由 POP3/IMAP 承担，SMTP 不提供从服务器取信的服务。"
+      },
+      {
+       "text": "发信和收信都用 POP3，SMTP 只在服务器内部转发时才用",
+       "verdict": "false",
+       "why": "真实错因路径：只记住 SMTP 的服务器间转发用途，漏掉用户代理提交邮件时也用 SMTP，这是最有迷惑性的错误项。"
+      },
+      {
+       "text": "发信用 SMTP 推送到邮件服务器，收信用 POP3（或 IMAP）从服务器拉取",
+       "verdict": "true",
+       "why": "「推出去、拉回来」的分工判对，且点明接收端可以是 POP3 或 IMAP 两种协议。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立复算一致（正确项位于下标 3）；0 起始下标、单选恰一项；四个选项互异；题面未改动故 beforeHash 与 afterHash 相同。",
+     "difficultyRationale": "保留原判：最有价值的干扰项是「SMTP 只在服务器内部转发时才用」这一常见部分误解，排除它必须确切知道「用户代理→发送方服务器」这一段同样走 SMTP；长度泄答比 1.36，在 1.6 阈值内。",
+     "currentKnowledgeUse": "G2「辨析 SMTP 与 POP3/IMAP 的方向分工」被完整考查。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四项判定与「推/拉」方向链；核对答案下标 3、长度泄答比 1.36、题面字节未变（beforeHash=afterHash）。",
+     "status": "中等以上估计通过",
+     "beforeHash": "5aa6213a9b8aec408bbc0e66a34a441aa2bf3f06985b7d09eae1eb2e25592877",
+     "afterHash": "5aa6213a9b8aec408bbc0e66a34a441aa2bf3f06985b7d09eae1eb2e25592877"
+    },
+    {
+     "id": "h6-2026-12-30-cs-127-s2-q3",
+     "action": "重写",
+     "problemCategory": "答案由长度与完整度直接暴露 | 定义原句识别 | 干扰项明显无关 | 难度低于中等",
+     "changeSummary": "由「对 SMTP 限制与扩展的理解」改为在一封含 JPEG 图片的具体邮件上逐项判定（多选）：两项正确项分别落在 7 位 ASCII 前提与解码责任上，两个错误项分别是夸大 MIME 作用与以为 SMTP 自动分片；同时消除原题正确项多出 13 字的长度优势。",
+     "independentSolveAfter": "遮住答案独立判：SMTP 报文体按 7 位 ASCII 处理，JPEG 之类二进制直接发送会破坏报文结构，须先经 MIME 编码；解码由接收端用户代理完成，SMTP 只负责传输。逐项核：「不经扩展直接发二进制会与 7 位 ASCII 前提冲突」真；「接收端由用户代理解码还原，SMTP 只负责传输」真；「MIME 替换 SMTP 报文首部、SMTP 不再需要 ASCII 文本」假（MIME 是增补首部字段并编码内容，不改写 SMTP 结构）；「邮件超限时 SMTP 自动分片」假（协议与服务器都有大小限制，超限被拒收或退回）。结论：正确集合 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "若不经这类扩展直接发送二进制内容，会与 SMTP 的 7 位 ASCII 前提冲突",
+       "verdict": "true",
+       "why": "SMTP 的报文体按 7 位 ASCII 码处理，二进制数据直接塞入会破坏报文结构，这正是要用扩展做编码的原因。"
+      },
+      {
+       "text": "接收端由用户代理负责解码还原图片内容，SMTP 本身只负责传输",
+       "verdict": "true",
+       "why": "编码与解码都在客户端一侧完成，服务器与 SMTP 只搬运编码后的报文。"
+      },
+      {
+       "text": "MIME 的作用是替换 SMTP 的报文首部，使 SMTP 不再需要 ASCII 文本",
+       "verdict": "false",
+       "why": "真实错因路径：夸大扩展的作用；MIME 是在 SMTP 报文之上增补首部字段并对内容编码，SMTP 的 7 位 ASCII 前提依然存在。"
+      },
+      {
+       "text": "邮件体积超过服务器上限时，SMTP 协议会自动分片传输",
+       "verdict": "false",
+       "why": "真实错因路径：把协议能力说成无上限；协议与服务器实现都有大小限制，超限邮件会被拒收或退回，分片不是 SMTP 的行为。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立复算一致（多选恰两项）；0 起始下标、下标不重复；四个选项互异。",
+     "difficultyRationale": "考生须在一封具体邮件上分别判定「编码前提」「编码/解码责任」「扩展的作用边界」「超限处置」四件事，两个错误项都不是靠常识一眼排除；长度泄答比降到 1.03，答案不能由完整度定位。",
+     "currentKnowledgeUse": "G3「辨析 SMTP 的 7 位 ASCII 前提与 MIME 扩展的关系」被落到具体邮件上考查，并要求指出解码由谁负责。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐项独立复核四项判定；核对答案下标 {0,1}、多选两项、长度泄答比 1.03、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "af6ebba55a5043ccffc8bc62b89794acc734edf3e52ef077901362f3221831ce",
+     "afterHash": "fbdfd7388ebf87d423a921251cb4ccef51cc7f719602f025b560dc1aa10e81e6"
+    },
+    {
+     "id": "h6-2026-12-30-cs-127-s2-q4",
+     "action": "保留",
+     "problemCategory": "难度接近中等下沿 | 与同卷 q1 内容相邻（q1 本轮改为报文归属后重叠已消除，本轮按规则保留）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只把 manifest 的难度标签由 1 改为 2、用时按真实推理量调整为 1.5 分钟，并更新三件套的修订说明。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：主动模式下控制连接用服务器 21 端口、会话期间保持；数据连接由服务器从 20 端口向客户指定端口发起、传文件时临时建立、传完即关。逐项核：「控制连接用 20、数据连接用 21 且传文件时才建立」假（端口对调且控制连接全程保持）；「两条连接都用 21」假（抹掉端口区分）；「控制连接用 21 且全程保持，数据连接用 20 临时建立」真；「两条连接都由客户发起并全程保持」假（主动模式由服务器发起，且数据连接传完即关）。结论：正确集合 {2}，与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "控制连接用 20，数据连接用 21，两条都在传文件时才建立",
+       "verdict": "false",
+       "why": "真实错因路径：把 20 与 21 两个端口记反了；控制连接在会话开始时建立并全程保持，不是传文件时才建立。"
+      },
+      {
+       "text": "控制连接与数据连接都用 21，只是报文类型不同",
+       "verdict": "false",
+       "why": "真实错因路径：认为两条连接可以共用同一端口；主动模式下数据连接用的是服务器的 20 端口。"
+      },
+      {
+       "text": "控制连接用 21 且全程保持，数据连接用 20 在传文件时临时建立",
+       "verdict": "true",
+       "why": "端口与生命周期两个要素都判对，数据连接由服务器 20 端口发起也隐含在内，是唯一正确项。"
+      },
+      {
+       "text": "两条连接都由客户发起并全程保持，端口由客户随机指定",
+       "verdict": "false",
+       "why": "真实错因路径：把主动模式记成被动模式；主动模式下数据连接由服务器发起，且传完即关而非全程保持。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立复算一致（正确项位于下标 2）；0 起始下标、单选恰一项；四个选项互异；题面未改动故 beforeHash 与 afterHash 相同。",
+     "difficultyRationale": "保留原判：要把一条完整描述拆成端口、生命周期、发起方三个正交要素并逐项判断，三个错误项分别对应端口记忆、共端口与主动/被动混淆三条真实误解；长度泄答比 1.29 在阈值内。",
+     "currentKnowledgeUse": "G4「辨析 FTP 两条连接的端口、生命周期与发起方」被完整考查；本卷 q1 本轮改为报文归属判定后，两题考点不再重叠。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核三要素判定；核对答案下标 2、长度泄答比 1.29、题面字节未变（beforeHash=afterHash）；与本卷 q1 逐项比对确认无同题重复。",
+     "status": "中等以上估计通过",
+     "beforeHash": "a2accb7a7d32172a3fa5944613d08ffa293d492e671e4d1a6a4942cbe19d81aa",
+     "afterHash": "a2accb7a7d32172a3fa5944613d08ffa293d492e671e4d1a6a4942cbe19d81aa"
+    },
+    {
+     "id": "h6-2026-12-30-cs-127-s2-q5",
+     "action": "重写",
+     "problemCategory": "多选正确项多为命题复述 | 与同卷 q1、q4 内容重复 | 难度低于中等",
+     "changeSummary": "由「FTP 与邮件机制对照的三条复述」改为在邮件系统的存储与取信机制上判定（多选）：两项正确项分别落在「服务器缓存使双方不必同时在线」与「POP3 取回的是接收方服务器上的副本」，两个错误项分别是点对点直接投递与取信对象搞错；不再与本卷 q1、q4 重复。",
+     "independentSolveAfter": "遮住答案独立判：邮件先进入接收方邮件服务器并由其 7×24 小时在线保存，接收方再用 POP3/IMAP 从接收方服务器取回。逐项核：「接收方邮件服务器保存邮件副本，这正是收发双方不必同时在线的原因」真；「POP3 取回的是接收方邮件服务器上保存的副本」真；「发送方用户代理把邮件直接投递给接收方主机，接收方主机必须常开」假（点对点投递不可行）；「POP3 取信需要发送方邮件服务器与接收方用户代理直接建立连接」假（POP3 连的是接收方服务器）。结论：正确集合 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "接收方邮件服务器保存邮件副本，这正是收发双方不必同时在线的原因",
+       "verdict": "true",
+       "why": "邮件先进入接收方邮件服务器并由它 7×24 小时在线保存，发送方随时投递、接收方上线后再取，双方无需同时在线。"
+      },
+      {
+       "text": "接收方用 POP3 取信时，取回的是接收方邮件服务器上保存的副本",
+       "verdict": "true",
+       "why": "POP3 是接收方用户代理向接收方邮件服务器发起的读取，取回的是服务器上保存的那份。"
+      },
+      {
+       "text": "发送方用户代理把邮件直接投递给接收方主机，因此接收方主机必须常开",
+       "verdict": "false",
+       "why": "真实错因路径：以为邮件是点对点投递；对方主机不常开时，直接投递根本无法实现。"
+      },
+      {
+       "text": "POP3 取信需要发送方邮件服务器与接收方用户代理直接建立一条连接",
+       "verdict": "false",
+       "why": "真实错因路径：搞错取信的对象；POP3 连接的是接收方邮件服务器，发送方服务器不参与用户取信这一段。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立复算一致（多选恰两项）；0 起始下标、下标不重复；四个选项互异。",
+     "difficultyRationale": "多选两项正确落在「谁保存」与「取信连到谁」两个互不重复的判断点上，两个错误项分别是点对点投递与取信对象两条真实误解；不再复述同卷 q1、q4 的结论。",
+     "currentKnowledgeUse": "G4「邮件服务器缓存的必要性」与 G2「SMTP 推送、POP3 拉取的方向分工」在同一条链路上被考查。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐项独立复核四项判定；核对答案下标 {0,1}、多选两项、长度泄答比 0.97、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "a89e7433d8ceaa03813f07977619260dcbf7e0d1961286bd3a506aee8b213ef9",
+     "afterHash": "e3096b8110845edce6695516bf0ea040f4ed0717db270ff23d94f4de86619c15"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/english/english-129.json",
+   "kind": "node",
+   "nodeId": "english-129",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "english-129-q1",
+     "action": "重写",
+     "problemCategory": "词根释义直接识别 | 干扰项明显无关 | 难度低于中等",
+     "changeSummary": "由「给出六个 dict 族词、问词根含义」改为「已知词根与前缀义项、推断未列出的新词 antedate 在句中的意思」：须把 ante-（前）、dict（说）、-ate（使……）三个成分合成整词义再放回句子核对，四个选项是四种对同一构词的不同读法。",
+     "independentSolveAfter": "遮住答案独立判：ante- 表「前」、dict 表「说」、-ate 表「使……」，合为「使之在前」，即早于、在……之前；句中 The treaty antedates the reform by decades 意为该条约比那场改革早了数十年。逐项核：「晚于」假（前缀方向反）；「废止、撤销」假（只抓 -ate，丢掉 ante- 与 dict）；「使之提前一天」假（把「前」当成具体时间位移）。结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "早于（在……之前）",
+       "verdict": "true",
+       "why": "ante-（前）+ dict（说）+ -ate（使……）合为「使之在前」，与句中的 by decades 一致。"
+      },
+      {
+       "text": "晚于（在……之后）",
+       "verdict": "false",
+       "why": "真实错因路径：把前缀方向弄反；ante- 表「前」不表「后」。"
+      },
+      {
+       "text": "废止、撤销（某项规定）",
+       "verdict": "false",
+       "why": "真实错因路径：只抓住 -ate 的动词意味而丢掉 ante- 与 dict；-ate 单独并不表示废止。"
+      },
+      {
+       "text": "使之提前一天（日期前移）",
+       "verdict": "false",
+       "why": "真实错因路径：把「前」当成具体时间位移；「在前」讲的是先后关系，不是一天的移动。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立复算一致（正确项位于下标 0）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "考生须把三个构词成分合成整词义，再用句子的时间副词验证；三个错误项分别对应前缀方向反、丢掉构词成分、把相对先后当成绝对位移三种读法，均无法靠词形熟悉度排除。",
+     "currentKnowledgeUse": "节点 objective「主动回忆、词性和语境义」中的「主动回忆」被实质使用——回忆的是词根与前缀义项，并用来推断未列出的新词。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四项判定；核对答案下标 0、长度泄答比 0.84、选项最长/最短 12/9=1.33（阈值 2.2）、四选项互异、无位置指代；字段集仍为 id/prompt/options/answers/explanation/difficulty/mode/coversCurrent。",
+     "status": "中等以上估计通过",
+     "beforeHash": "cf05ded3fc80252f18aa9ee129b6497172c643df1fad0c79426d22d6bb75d32d",
+     "afterHash": "d0d5fcd4c3663df0c3f06a561e918d7916a72ce73b32f7783d49499a5203c963"
+    },
+    {
+     "id": "english-129-q2",
+     "action": "重写",
+     "problemCategory": "后缀词性直接识别 | 干扰项明显无关 | 难度低于中等",
+     "changeSummary": "由「问 -ify 的构词功能」改为「由后缀造词并用句法位置复核」：给出一句带空格的句子，四个选项各给一个词形加一个词性判断，考生须同时判断词形是否成立与该位置是否需要该词性；四个选项分别错在词形、词性或两者。",
+     "independentSolveAfter": "遮住答案独立判：-ify 构成动词，clarify 是动词，will 之后需要动词，The committee will clarify the report before Friday. 成立。逐项核：「purify（名词）」假（purify 是动词）；「beauty（形容词）」假（beauty 是名词，-ify 构成的是 beautify，形容词也不能作 will 的谓语）；「classification（副词）」假（是名词，副词靠 -ly 构成，且名词不能作谓语）。结论：正确集合 {1}，与 answers=[1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "purify（名词）",
+       "verdict": "false",
+       "why": "真实错因路径：词形与词性两处都错；purify 同样是 -ify 动词，意为「使纯净」，是动词不是名词。"
+      },
+      {
+       "text": "clarify（动词）",
+       "verdict": "true",
+       "why": "-ify 构成动词，clarify 意为「使……清楚」，放在 will 之后作谓语并以 the report 为宾语，句子成立。"
+      },
+      {
+       "text": "beauty（形容词）",
+       "verdict": "false",
+       "why": "真实错因路径：词形就不对；beauty 是名词「美」，-ify 构成的是动词 beautify，且形容词不能充当 will 的谓语。"
+      },
+      {
+       "text": "classification（副词）",
+       "verdict": "false",
+       "why": "真实错因路径：词性与词形都不合；classification 是名词「分类」，副词要由 -ly 一类成分构成，名词也不能作谓语。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立复算一致（正确项位于下标 1）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "作答须同时过两关：认出哪个词形由 -ify 构成动词，以及 will 之后的位置需要动词；三个错误项分别在词形、词性、谓语位置三处设障，不能只认后缀表作答。",
+     "currentKnowledgeUse": "节点 objective 中的「词性」被实质使用，并由句法位置复核，构成 objective 三项中最难的一层。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四项判定；核对答案下标 1、长度泄答比 0.85、选项最长/最短 18/10=1.8（阈值 2.2）、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "991cc396fd3bf1047f47c5a9967008d31d53bf11a8a6d8d64987e51864512e05",
+     "afterHash": "dcde67105db676cc6dc88e0805dd856630601b7bf18068cf4b80b20cdcdab695"
+    },
+    {
+     "id": "english-129-q3",
+     "action": "重写",
+     "problemCategory": "多选正确项多为命题复述 | 难度低于中等",
+     "changeSummary": "由「三条词根释义的复述」改为在具体词上分辨否定前缀与重复前缀（多选）：四个选项各给一个真实词与前缀义判断，两项正确项分属 un-（否定）与 re-（再次），两项错误项分别是把 re- 当否定、把 un- 当再次，正是节点 pitfall 点名的误判。",
+     "independentSolveAfter": "遮住答案独立判：un- 在形容词前表否定（unhappy、unable、unfair），re- 表再次（rewrite、rebuild、reconsider）。逐项核：「unhappy — un- 表否定」真；「rewrite — re- 表否定」假（rewrite 是「再写一遍」）；「rebuild — re- 表再次」真；「uncover — un- 表再次」假（un- 是否定/去除一类前缀，uncover 是「揭开」，方向相反）。结论：正确集合 {0,2}，与 answers=[0,2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "unhappy — un- 表否定，整体义为「不快乐的」",
+       "verdict": "true",
+       "why": "un- 加在形容词前表示否定，unhappy 即不快乐的，同族 unfair、unable 也是否定义。"
+      },
+      {
+       "text": "rewrite — re- 表否定，整体义为「不再写」",
+       "verdict": "false",
+       "why": "真实错因路径：把重复前缀 re- 误当成否定前缀；rewrite 是「再写一遍」，否定意义由 un-/in-/dis- 承担。"
+      },
+      {
+       "text": "rebuild — re- 表再次，整体义为「重建」",
+       "verdict": "true",
+       "why": "re- 是重复前缀，rebuild 即再次建造、重建。"
+      },
+      {
+       "text": "uncover — un- 表再次，整体义为「再次遮盖」",
+       "verdict": "false",
+       "why": "真实错因路径：把否定前缀 un- 误当成重复前缀；uncover 是「把盖住的东西揭开」，与「再次遮盖」方向相反。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与独立复算一致（多选恰两项）；0 起始下标、下标不重复；四个选项互异。",
+     "difficultyRationale": "多选两项正确分属两个不同前缀义（否定、再次），两个错误项正是把两类前缀互换的具体误读；考生须用整词义反查前缀义，不能按词形相近下手。",
+     "currentKnowledgeUse": "节点 objective「主动回忆」与 pitfalls 点名的「un- 通常表示否定而非再次」被落到四个真实词上作对比判断。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四项判定；核对答案下标 {0,2}、多选两项、长度泄答比 0.98、选项最长/最短 28/26（阈值 2.2）、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "5b209c1b5de6cc94b1c8c15907ed100bf4b9c6fdee25ce52ff1516c4b57ff197",
+     "afterHash": "5d20f8b3b98d58520b11f43afc4d77f4a9f7ad7b8b5d20d44062897e85344275"
+    },
+    {
+     "id": "english-129-a1",
+     "action": "保留",
+     "problemCategory": "阶段一判为中等以上估计通过，本轮保留（台账未列实质缺陷）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只按阶段一结论保留，未调整任何内容（节点稿无 manifest，难度与 mode 均维持合规）。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：遮住答案与解析独立判定。句子 The new policy was meant to curb inflation, but it did little to check the rise in food prices. 中 check 与句首的 curb 并列出现，but 表转折：前半句说这项政策本想抑制通胀，后半句说它对食品价格上涨几乎没起什么抑制作用，因此 check 取「抑制、遏止」义而非「检查」。逐项核：「检查」假——check 的「检查」义要求宾语是可逐项核对的对象（账目、机器、设备），the rise（上涨这一趋势）不构成检查对象；「抑制」真（正确项），curb 与 check 在此构成同义替换，正是 but 前后所连接的；「存放」假——check in luggage 一类「存放」义与句中「对价格上涨起什么作用」的语境无关；「核对」假——「核对」强调与标准逐项比对，同样不能以 the rise 为宾语。独立结论：正确集合 {1}，与 answers=[1] 一致；0 起始下标、单选恰一项、四个选项互异，**答案与解析本身没有学术错误**。",
+     "optionTruthAfter": [
+      {
+       "text": "检查",
+       "verdict": "false",
+       "why": "真实错因路径：取 check 最常见义项硬套。check 的「检查」义要求宾语是可逐项核对的对象（账目、机器），the rise 是一段趋势，不是检查对象；句中的 curb 已经给出同义提示。"
+      },
+      {
+       "text": "抑制",
+       "verdict": "true",
+       "why": "curb 与 check 在「抑制、遏止某种趋势」这一义项上同义并置，but 的转折要求后半句与前半句同指一件事（政策对通胀与食品价格上涨的作用），故取抑制义。"
+      },
+      {
+       "text": "存放",
+       "verdict": "false",
+       "why": "真实错因路径：把 check in luggage 一类短语义硬套进来，与「对价格上涨起什么作用」的语境完全无关。"
+      },
+      {
+       "text": "核对",
+       "verdict": "false",
+       "why": "真实错因路径：把「核对」义套在不可核对的宾语上。核对强调与标准逐项比对，the rise 没有可比对的标准；这一项与「检查」是同一错误路径的近邻变体。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立复算一致（正确项位于下标 1）；0 起始下标、单选恰一项；四个选项互异（长度均 2 字，无长度线索）。",
+     "difficultyRationale": "本题是典型的多义词语境锁定题：check 有「检查/抑制/存放/核对」四个真实义项，全部是真实词义而非编造项，考生必须靠句中 but 的转折结构、句首 curb 的同义并置，以及宾语 the rise 的语义类型（趋势不可逐项核对）三重线索共同锁定「抑制」。四个错误项中「检查」与「核对」是两个真正会被选中的近邻误读——只背 check 最常见义项、或者只看到「核对」一词的字面，都会误选；排除它们必须同时用到搭配（宾语类型）与上下文（转折与同义并置），这正是 AUDIT_CRITERIA 第五节英语条所要求的「语境义、搭配」「干扰项有细微但明确的错误」。相对不足：句子由出题人自编且句式简单（but 前后的呼应一目了然），不需要在长难句中定位证据，难度偏中等下沿。内容判断：中等。（本轮按规则保留，未作改动。）",
+     "currentKnowledgeUse": "节点 objective 中的「语境义」被实质考查——题干给的是一个含多义词的句子，要求考生用搭配与上下文结构判定义项，而不是回忆义项表。",
+     "estimatedMinutes": 1.5,
+     "verification": "题面字节未变（beforeHash 与 afterHash 相同），本轮仅复核对选项互异、答案项数与解析四段齐全、长度泄答比值在阈值内。",
+     "status": "中等以上估计通过",
+     "beforeHash": "12227c75618b5754542c69fbbd79a7bd86c44b38796ec2d04a9b0073f460282e",
+     "afterHash": "12227c75618b5754542c69fbbd79a7bd86c44b38796ec2d04a9b0073f460282e"
+    },
+    {
+     "id": "english-129-a2",
+     "action": "保留",
+     "problemCategory": "阶段一判为中等以上估计通过，本轮保留（台账未列实质缺陷）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只按阶段一结论保留，未调整任何内容（节点稿无 manifest，难度与 mode 均维持合规）。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：遮住答案与解析独立判定。句意为「新政策旨在减轻低收入家庭的负担」。逐项核：alleviate 意为「减轻（痛苦、问题）」，与 burden（负担）搭配自然，词根 lev- 表「轻」、al- 表「朝向」，合为「使变轻」，为真（正确项）；elevate 意为「提升、抬高」，与「减轻负担」方向相反，为假；allocate 意为「分配」，宾语应为资金、资源，不能是 burden，为假；alienate 意为「使疏远」，宾语通常是人，与句意无关，为假。独立结论：正确集合 {0}，与 answers=[0] 一致；0 起始下标、单选恰一项、四个选项互异，**答案与解析本身没有学术错误**。",
+     "optionTruthAfter": [
+      {
+       "text": "alleviate",
+       "verdict": "true",
+       "why": "alleviate 意为「减轻（痛苦、问题）」，与 burden 搭配自然，词根 lev-（轻）+ al-（朝向）合成「使变轻」，与「旨在减轻……负担」的语境完全吻合。"
+      },
+      {
+       "text": "elevate",
+       "verdict": "false",
+       "why": "真实错因路径：词形相近而语义方向相反——elevate 是「提升、抬高」，与「减轻负担」相反；词根 e- 表向上、levare 表举起，与 lev- 表轻不同源。"
+      },
+      {
+       "text": "allocate",
+       "verdict": "false",
+       "why": "真实错因路径：把「分配」义套上不合适的宾语。allocate 的宾语应是资金、资源等可分配物，不能是 burden（负担）。"
+      },
+      {
+       "text": "alienate",
+       "verdict": "false",
+       "why": "真实错因路径：词形相近但义项完全无关——alienate 是「使疏远」，宾语通常是人（人际关系），与「政策减轻家庭负担」这一主语为政策、宾语为负担的搭配结构不相容。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立复算一致（正确项位于下标 0）；0 起始下标、单选恰一项；四个选项互异（长度 9/7/8/8 字，正确项最长 2 字，不构成实质线索）。",
+     "difficultyRationale": "本题是近形词辨析：四个选项都是真实存在的英语词，且 alleviate/elevate/allocate/alienate 词形高度接近，仅凭形状无法排除，必须回到词根与搭配——lev-（轻）对应 alleviate，e-（向上）对应 elevate，al-（他/他人）对应 alienate，而 allocate 的宾语是资源不是负担。三个错误项分别是方向相反、宾语类型不合、义项完全无关三种不同的误判路径，属于 AUDIT_CRITERIA 第五节英语条要求的「搭配」与「细微但明确的错误」。考生需要先把中文句子译成英文语境（burden 的常见动词搭配），再在四个近形词之间作取舍。相对不足：句式简单，「减轻负担 → alleviate」的搭配在常见词汇表里基本可查，干扰项之间的区分主要靠词根知识，难度偏中等下沿。内容判断：中等。（本轮按规则保留，未作改动。）",
+     "currentKnowledgeUse": "节点 objective 中的「语境义」与「词性」被实质考查——四个近形词词性相同，只能靠词根语义与宾语搭配区分；题干要求考生从中文句意反推英文动词。",
+     "estimatedMinutes": 1.5,
+     "verification": "题面字节未变（beforeHash 与 afterHash 相同），本轮仅复核对选项互异、答案项数与解析四段齐全、长度泄答比值在阈值内。",
+     "status": "中等以上估计通过",
+     "beforeHash": "b8900777bef714822fef161302fd2ea6fab5b4afacf8ab811fa8b2963507addc",
+     "afterHash": "b8900777bef714822fef161302fd2ea6fab5b4afacf8ab811fa8b2963507addc"
+    },
+    {
+     "id": "english-129-a3",
+     "action": "保留",
+     "problemCategory": "阶段一判为中等以上估计通过，本轮保留（台账未列实质缺陷）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只按阶段一结论保留，未调整任何内容（节点稿无 manifest，难度与 mode 均维持合规）。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：遮住答案与解析独立判定。句子 The results were ______ shaped by the sample that was selected. 中，were 是句中已有的谓语，______ 位于 were 与过去分词 shaped 之间，作状语修饰 shaped，故须用副词。逐项核：undeniable（形容词）假——形容词不能直接修饰过去分词 shaped，只能修饰名词或作表语；denial（名词）假——名词不能作状语；undeniably（副词）真（正确项）——「不可否认地受到……影响」，与 were shaped 构成完整的被动结构；deny（动词）假——句中已有谓语 were，不能再出现第二个谓语动词。独立结论：正确集合 {2}，与 answers=[2] 一致；0 起始下标、单选恰一项、四个选项互异，**答案与解析本身没有学术错误**。",
+     "optionTruthAfter": [
+      {
+       "text": "undeniable（形容词）",
+       "verdict": "false",
+       "why": "真实错因路径：只按词族熟悉度选词。形容词只能修饰名词或作表语，不能修饰过去分词 shaped；句中该位置需要的是状语。"
+      },
+      {
+       "text": "denial（名词）",
+       "verdict": "false",
+       "why": "真实错因路径：选了同词族的名词。名词不能作状语，The results were denial shaped… 结构不成立。"
+      },
+      {
+       "text": "undeniably（副词）",
+       "verdict": "true",
+       "why": "空格在 were 与过去分词 shaped 之间作状语，副词正确，与 were shaped 构成「不可否认地受到……影响」。"
+      },
+      {
+       "text": "deny（动词）",
+       "verdict": "false",
+       "why": "真实错因路径：忽略句中已有谓语 were。句中已有限定动词 were，不能再插入第二个谓语动词 deny。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立复算一致（正确项位于下标 2）；0 起始下标、单选恰一项；四个选项互异（长度 15/10/14/8 字，正确项居中，无长度线索）。",
+     "difficultyRationale": "本题要求考生先定位空格在句中的句法位置（were 之后、过去分词 shaped 之前，作状语），再据此在同词族的四个词（形容词/名词/副词/动词原形）中选词，最后还要用「句中已有谓语 were」这条约束排除动词原形。这三条约束各自独立、任何一条被忽略都会落到某个错误项上：只看词族会选形容词或名词，只看「-ly 类副词」而不看位置关系也说不通，而 deny 这一项专门检验考生是否检查了谓语数量。这属 AUDIT_CRITERIA 第五节英语条所要求的「词性」与句法位置判定，干扰项是同一词族里真实存在的四种词性（细微但明确）。相对不足：句子由出题人自编、结构简单（不是长难句），且 deny 这一项的错误较为明显，难度偏中等下沿。内容判断：中等。（本轮按规则保留，未作改动。）",
+     "currentKnowledgeUse": "节点 objective 中的「词性」被实质考查——四个选项同属一词族，只能靠句法位置与谓语约束区分，不能靠词义；这也是节点 exercises「把不认识的词写入个人词表并造句」所指向的用法。",
+     "estimatedMinutes": 1.5,
+     "verification": "题面字节未变（beforeHash 与 afterHash 相同），本轮仅复核对选项互异、答案项数与解析四段齐全、长度泄答比值在阈值内。",
+     "status": "中等以上估计通过",
+     "beforeHash": "e14d0a5a75345423fa328d69574e04eae784a0cdf39d75e7323e18ef38f6f08a",
+     "afterHash": "e14d0a5a75345423fa328d69574e04eae784a0cdf39d75e7323e18ef38f6f08a"
+    },
+    {
+     "id": "english-129-a4",
+     "action": "重写",
+     "problemCategory": "多选正确项多为命题复述 | 与同卷 q2 同型 | 难度低于中等",
+     "changeSummary": "由「后缀—词性对应表的复述」改为找不符项的判定：题面给出 -ize、-tion 的后缀提示，四个选项各给一个词形与词性判断，要求选出与实际词性不符的两项（modernization 是名词不是形容词、national 是形容词不是动词），与 q2 的「造词+句法复核」不再同型。",
+     "independentSolveAfter": "遮住答案独立判：-ation 是名词后缀故 modernization 是名词「现代化」；national 是形容词「国家的」；apologize 以 -ize 结尾是动词；reduction 以 -tion 结尾是名词。逐项核：「modernization — 形容词」不符（真值项指其判断错误）；「apologize — 动词」相符；「national — 动词」不符；「reduction — 名词」相符。结论：正确集合 {0,2}，与 answers=[0,2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "modernization — 形容词",
+       "verdict": "true",
+       "why": "判断与实际词性不符：-ation 是名词后缀，modernization 是名词「现代化」，不能作形容词用。"
+      },
+      {
+       "text": "apologize — 动词",
+       "verdict": "false",
+       "why": "判断与实际词性相符：apologize 以 -ize 结尾，正是动词「道歉」，与题给后缀提示一致。"
+      },
+      {
+       "text": "national — 动词",
+       "verdict": "true",
+       "why": "判断与实际词性不符：national 是形容词「国家的」，不带任何动词后缀，作动词讲不通。"
+      },
+      {
+       "text": "reduction — 名词",
+       "verdict": "false",
+       "why": "判断与实际词性相符：reduction 以 -tion 结尾，是名词「减少」，与题给后缀提示一致。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与独立复算一致（多选恰两项）；0 起始下标、下标不重复；四个选项互异；本题为多选槽位 a4，正确项恰 2 个。",
+     "difficultyRationale": "多选两项正确分别是「名词后缀被误判成形容词」与「形容词被误判成动词」，须逐词由后缀判定实际词性；与 q2 的构词—句法复核不同型，且不再是三条对应表的复述。",
+     "currentKnowledgeUse": "节点 objective 中的「词性」被用于推断未列出的词的词性并检验给出的判断，与节点 exercises「造句核对用法」方向一致。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项独立复核四项判定；核对答案下标 {0,2}、多选两项、长度泄答比 1.14、选项最长/最短 19/13（阈值 2.2）、四选项互异、无位置指代；applied 标记与 coversCurrent、mode 保持合规。",
+     "status": "中等以上估计通过",
+     "beforeHash": "43828975f2a1608a8c71f56baae97b0ca5a5e117c91df11a1fa41c63fe9461cc",
+     "afterHash": "ba0f1a6e0653dab69513b3015d25bd2fb92a490dab50834b5ef4b0b6540440c2"
+    },
+    {
+     "id": "english-129-c1",
+     "action": "保留",
+     "problemCategory": "阶段一判为中等以上估计通过，本轮保留（台账未列实质缺陷）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只按阶段一结论保留，未调整任何内容（节点稿无 manifest，难度与 mode 均维持合规）。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：遮住答案与解析独立判定。句子 The two accounts of the accident are not ______: one says the car stopped, the other that it accelerated. 冒号后给出两个相互对立的说法（一辆车停下、另一辆车加速），not ______ 表示两份叙述彼此不能并存。逐项核：consistent 真（正确项）——consistent 意为「前后一致的」，描述说法与说法之间是否相符；constant 假——constant 强调「持续不断」，主语应是过程或状态，不能描述两份叙述之间的关系；continual 假——continual 强调「反复发生」，描述事件频率，与「两份叙述是否相符」无关；contiguous 假——contiguous 意为「地域上相邻的」，用于地块、房间。独立结论：正确集合 {0}，与 answers=[0] 一致；0 起始下标、单选恰一项、四个选项互异，**答案与解析本身没有学术错误**。",
+     "optionTruthAfter": [
+      {
+       "text": "consistent",
+       "verdict": "true",
+       "why": "冒号后的两个对立说法说明两份叙述彼此矛盾，not consistent（不一致）正是该结构要表达的关系；consistent 描述的正是「说法与说法」之间是否相符。"
+      },
+      {
+       "text": "constant",
+       "verdict": "false",
+       "why": "真实错因路径：按「连续不断」的日常义硬套。constant 的主语应是过程或状态（constant pressure），不能描述两份事故叙述之间的关系。"
+      },
+      {
+       "text": "continual",
+       "verdict": "false",
+       "why": "真实错因路径：把「反复发生」义套到主语为叙述的句子里。continual 描述事件的频率，不描述两份叙述是否相符。"
+      },
+      {
+       "text": "contiguous",
+       "verdict": "false",
+       "why": "真实错因路径：把「相邻」义套错对象。contiguous 描述地块、房间在空间上的相邻，与叙述内容无关。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立复算一致（正确项位于下标 0）；0 起始下标、单选恰一项；四个选项互异（长度 10/8/9/10 字，正确项与次长项同长，无长度线索）。",
+     "difficultyRationale": "本题要求考生先用冒号后的证据（一个说停下、一个说加速）判断出「两份叙述相互矛盾」，再据此在四个词性同属形容词、但描述维度不同的候选中选定描述「说法与说法是否相符」的 consistent。三个错误项各代表一个真实的维度误配：constant 属时间持续、continual 属事件频率、contiguous 属空间相邻——考生若不先确定主语是「叙述」而是「事故过程」，就会滑向 constant 或 continual。这属 AUDIT_CRITERIA 第五节英语条要求的「语境义」与「细微但明确的错误」，也符合判定标准第二节「辨析边界」。相对不足：四个词之间的差别靠「主语类型」这一条线索即可全部解决，句子自编、结构简单，没有需要跨句整合的证据，难度偏中等下沿。内容判断：中等。（本轮按规则保留，未作改动。）",
+     "currentKnowledgeUse": "节点 objective 中的「语境义」被实质考查——必须由冒号后的内容判断出语义关系，再选择与之匹配的形容词，而非凭词义强弱取舍。",
+     "estimatedMinutes": 1.5,
+     "verification": "题面字节未变（beforeHash 与 afterHash 相同），本轮仅复核对选项互异、答案项数与解析四段齐全、长度泄答比值在阈值内。",
+     "status": "中等以上估计通过",
+     "beforeHash": "0a9cce289865e1b738aab7d4ea32fb3a0bda99012dfd7b41c88d9b29ee4e17c4",
+     "afterHash": "0a9cce289865e1b738aab7d4ea32fb3a0bda99012dfd7b41c88d9b29ee4e17c4"
+    },
+    {
+     "id": "english-129-c2",
+     "action": "保留",
+     "problemCategory": "阶段一判为中等以上估计通过，本轮保留（台账未列实质缺陷）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只按阶段一结论保留，未调整任何内容（节点稿无 manifest，难度与 mode 均维持合规）。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：遮住答案与解析独立判定。circumspect 由 circum-（环绕）与 spect（看）构成，字面是「向四周看」；句子给出解释性同义结构：reads every footnote、looking around the whole document rather than at the headline figure，即不只看醒目的头条数字而是把整份文件看一遍。逐项核：「显眼的」假——那对应 conspicuous（词根 spic 也表「看」，但义为「被看见、引人注目」，方向相反）；「慷慨的」假——对应 generous，与「看」无关；「草率的」假——这是 circumspect 的反义，上下文「读完每一处脚注」恰恰否定草率；「谨慎的」真（正确项）。独立结论：正确集合 {3}，与 answers=[3] 一致；0 起始下标、单选恰一项、四个选项互异，**答案与解析本身没有学术错误**。",
+     "optionTruthAfter": [
+      {
+       "text": "显眼的",
+       "verdict": "false",
+       "why": "真实错因路径：把词根「看」直接译成「显眼」。conspicuous 的词根 spic 也表「看」，但义为「被看见、引人注目」，与 circumspect「四处查看、审慎」的构词方向不同。"
+      },
+      {
+       "text": "慷慨的",
+       "verdict": "false",
+       "why": "真实错因路径：与词根语义完全脱钩，generous 与「看」无关，构词上找不到对应。"
+      },
+      {
+       "text": "草率的",
+       "verdict": "false",
+       "why": "真实错因路径：选了反义词。上下文 reads every footnote、rather than at the headline figure 恰恰否定草率，褒贬方向被反转。"
+      },
+      {
+       "text": "谨慎的",
+       "verdict": "true",
+       "why": "circum-（环绕）+ spect（看）=「向四周看」，与「读完每一处脚注而非只看头条数字」互相印证，是唯一正确项。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立复算一致（正确项位于下标 3）；0 起始下标、单选恰一项；四个选项互异（长度均 3 字，无长度线索）。",
+     "difficultyRationale": "本题要求考生在词形陌生的情况下完成三步推断：先由构词（circum- 环绕 + spect 看）得到「向四周看」的字面义，再由上下文（把整份文件看一遍而不是只看头条数字）确定褒贬方向，最后在四个义项中选出「谨慎」。其中第一个干扰项是真正有迷惑性的——conspicuous 与 circumspect 同含 spect 词根，「显眼」与「四处看」在词根层面极易混淆，排除它必须靠构词方向（spic = 被看见 vs circum+spect = 向四周看）而不是靠「显眼与谨慎不像近义词」这种直觉；第三个干扰项（草率的）是反义词，考的是褒贬判定。这满足 AUDIT_CRITERIA 第五节英语条「合理推断」与「细微但明确的错误」。相对不足：句子由出题人自编并把解释性同义结构直接摆在面上（reads every footnote、rather than at the headline figure），推断链条偏短，难度偏中等下沿。内容判断：中等。（本轮按规则保留，未作改动。）",
+     "currentKnowledgeUse": "节点 objective 中的「主动回忆」与「语境义」被实质考查——考生要靠词根构词与上下文共同推断一个未列出的生词义，这正是节点 exercises「把不认识的词写入个人词表并造句」所对应的能力。",
+     "estimatedMinutes": 2.0,
+     "verification": "题面字节未变（beforeHash 与 afterHash 相同），本轮仅复核对选项互异、答案项数与解析四段齐全、长度泄答比值在阈值内。",
+     "status": "中等以上估计通过",
+     "beforeHash": "455449d705ac182f6b9db096e9c1b7e21e56a3ff40d4e446875f88b639bd792c",
+     "afterHash": "455449d705ac182f6b9db096e9c1b7e21e56a3ff40d4e446875f88b639bd792c"
+    },
+    {
+     "id": "english-129-c3",
+     "action": "保留",
+     "problemCategory": "阶段一判为中等以上估计通过，本轮保留（台账未列实质缺陷）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只按阶段一结论保留，未调整任何内容（节点稿无 manifest，难度与 mode 均维持合规）。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：遮住答案与解析独立判定。五个句子中 address 出现四次：句一 The committee will address the concerns raised by residents.（宾语是 concerns，关切的事）；句二 Please address the envelope to the dean.（宾语是 envelope）；句三 She addressed the meeting for twenty minutes.（宾语是 meeting）；句四 The report addresses the question of funding.（宾语是 question）；句五 He addressed his remarks to the chairman.（宾语是 remarks）。逐项核：「在信封上写地址」对应句二；「向与会者发表讲话」对应句三；「处理、探讨某个问题」为真（正确项）——句一的宾语是 concerns，义为「着手处理、探讨」，与句四的 addresses the question of funding 同属「处理、探讨某个问题」，二者最接近；「把话讲给某人听」对应句五。独立结论：正确集合 {2}，与 answers=[2] 一致；0 起始下标、单选恰一项、四个选项互异，**答案与解析本身没有学术错误**。",
+     "optionTruthAfter": [
+      {
+       "text": "在信封上写地址",
+       "verdict": "false",
+       "why": "真实错因路径：对应句二的用法（address the envelope to the dean），句一的宾语不是 envelope，句中也没有「写地址」的语境。"
+      },
+      {
+       "text": "向与会者发表讲话",
+       "verdict": "false",
+       "why": "真实错因路径：对应句三的用法（addressed the meeting for twenty minutes），句一的宾语是 concerns 而不是会议或听众。"
+      },
+      {
+       "text": "处理、探讨某个问题",
+       "verdict": "true",
+       "why": "句一 address 的宾语是 concerns，义为「着手处理、探讨」，与句四 addresses the question of funding 同属「处理、探讨某个问题」，是最接近的一项。"
+      },
+      {
+       "text": "把话讲给某人听",
+       "verdict": "false",
+       "why": "真实错因路径：对应句五的用法（addressed his remarks to the chairman），仍保留「朝向」的引申义，没有引申为「处理」。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立复算一致（正确项位于下标 2）；0 起始下标、单选恰一项；四个选项互异（长度 7/8/9/7 字，正确项最长 1 字，无实质线索）。",
+     "difficultyRationale": "本题要求考生把同一个动词在四个真实语境中的义项并列，然后靠「宾语类型决定义项」这一判据做出取舍：句一的宾语是 concerns（关切的事），因此取「处理、探讨」，而不是另外三个真实义项（写地址、对人讲话、把话讲给某人听）。三个干扰项不是编造项，而是 address 的真实用法，考生必须逐个把选项映射回对应句子、确认它对应的是哪一句，再确认句一不是那一句。这符合 AUDIT_CRITERIA 第五节英语条「语境义、搭配」「指代与同义改写」「干扰项有细微但明确的错误」。相对不足：句一是五句中唯一以 concerns 为宾语的一句，选项的对应关系一眼可见；且题干只要求「最接近」而非要求写出完整译文，难度偏中等下沿。内容判断：中等。（本轮按规则保留，未作改动。）",
+     "currentKnowledgeUse": "节点 objective 中的「语境义」被实质考查——判定依据是宾语类型与上下文，属节点 exercises「造句核对用法」所对应的能力。",
+     "estimatedMinutes": 2.0,
+     "verification": "题面字节未变（beforeHash 与 afterHash 相同），本轮仅复核对选项互异、答案项数与解析四段齐全、长度泄答比值在阈值内。",
+     "status": "中等以上估计通过",
+     "beforeHash": "001354380848c9172a7c2a31084b8be30b1b13fe35baf6380f044dfbe875e8c3",
+     "afterHash": "001354380848c9172a7c2a31084b8be30b1b13fe35baf6380f044dfbe875e8c3"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-06-30-english-reading-keep-w26",
+   "kind": "task",
+   "nodeId": "english-130",
+   "taskId": "h6:english-reading#keep#2027-W26",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-06-30-english-reading-keep-w26-q1",
+     "action": "重写",
+     "problemCategory": "定义原句识别 | 未提供具体句子供检验 | 难度低于中等",
+     "changeSummary": "由「主干提取的正确前置步骤是哪一步」改为给出一句自编句并要求实际提取主干：During the final exam, the monitor collected the papers from each desk.，四个选项分别是三种错误主干（前置状语当主语、漏宾语、施受颠倒）。",
+     "independentSolveAfter": "遮住答案独立判：唯一限定动词是 collected；发出者 the monitor，承受者 the papers；During the final exam 是时间状语，from each desk 是介词短语状语，均不进主干。逐项核：「During the final exam / collected / the papers」假（介词短语不能作主语）；「The monitor / collected」假（collect 及物，漏宾语句意不完整）；「The papers / collected / The monitor」假（施受颠倒）。结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "The monitor / collected / the papers",
+       "verdict": "true",
+       "why": "先定唯一限定动词 collected，再定发出者 the monitor 与承受者 the papers，主干完整正确。"
+      },
+      {
+       "text": "During the final exam / collected / the papers",
+       "verdict": "false",
+       "why": "真实错因路径：把前置的时间状语当成主语；介词短语不能充当主语，句首出现名词不等于主语在这里成立。"
+      },
+      {
+       "text": "The monitor / collected",
+       "verdict": "false",
+       "why": "真实错因路径：漏掉了宾语；collect 在本句是及物动词，缺 the papers 句意不完整，主干必须含宾语。"
+      },
+      {
+       "text": "The papers / collected / The monitor",
+       "verdict": "false",
+       "why": "真实错因路径：把施动者与承受者对调；the papers 是被收走的对象，the monitor 才是发出动作的人。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立复算一致（正确项位于下标 0）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "题目提供可检验的真实句子，考生须执行三步（定唯一谓语、定发出者与承受者、用边界条件排除三种错误主干），而不是背步骤；三个错误项分别落在位置、完整性、施受关系上，均需语法知识才能排除。",
+     "currentKnowledgeUse": "G2「先锁定谓语，再确定动作的发出者与承受者」被完整执行，并用到 G3 的「宾语只出现在及物动词后、介词短语不作主语」两条边界。",
+     "estimatedMinutes": 2.0,
+     "verification": "独立复核例句的唯一谓语、主谓宾与两个状语的归属；核对答案下标 0、长度泄答比 1.03、四选项互异、无位置指代；例句为自编并已标注。",
+     "status": "中等以上估计通过",
+     "beforeHash": "50ccb2688df4832e591c2e809a6018e4525cb0155c3041fdbd9e7ec87c6745fc",
+     "afterHash": "9ecb369d4cea8c8e93268233ac3013bf5574fc340195e3045e24da1edd867a51"
+    },
+    {
+     "id": "h6-2027-06-30-english-reading-keep-w26-q2",
+     "action": "微修",
+     "problemCategory": "与兄弟卷 english-130-r2-q3 同构换皮 | 难度接近中等下沿",
+     "changeSummary": "把过去分词定语句 The letter written by Mr. Hill... 换成不定式目的状语句 To pass the exam, he studied every evening.，四个选项随之重写为「缺助动词」「按动词及物性判断」「按位置定主语」三条真实误解，避开与兄弟卷 english-130-r2-q3（现在分词作状语）的同型换皮；考点仍是「非谓语不作谓语」，仍在已学范围内。",
+     "independentSolveAfter": "遮住答案独立判：To pass the exam 是不定式短语表目的，只能作状语；英语的谓语必须是限定动词，本句谓语是 studied。逐项核：「缺少助动词，动作没有真正发生」假（作目的状语的不定式本就不带助动词，补 to be 会变成从句谓语）；「pass 是及物动词，需要宾语才能作谓语」假（不定式短语整体不能作谓语，且 pass 的宾语 the exam 已齐备）；「he 不是主语，因为不定式也在句首」假（主语由谓语决定，发出者是 he）。结论：正确集合 {1}，与 answers=[1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "To pass the exam 缺少助动词，动作没有真正发生",
+       "verdict": "false",
+       "why": "真实错因路径：以为不定式必须配助动词才成句；作目的状语的不定式本来就不带助动词，补上 to be 反而会把它变成从句的谓语。"
+      },
+      {
+       "text": "To pass the exam 是不定式短语表目的，只能作状语，不能单独作谓语",
+       "verdict": "true",
+       "why": "英语的谓语必须是限定动词，本句谓语是 studied，不定式短语不能单独充当谓语，这正是谓语识别的前提。"
+      },
+      {
+       "text": "To pass the exam 里的 pass 是及物动词，需要宾语才能作谓语",
+       "verdict": "false",
+       "why": "真实错因路径：把短语整体能否作谓语与其中动词的及物性混为一谈；且句中 pass 的宾语 the exam 已经齐备。"
+      },
+      {
+       "text": "he 不是主语，因为 To pass the exam 也出现在句首",
+       "verdict": "false",
+       "why": "真实错因路径：按位置判主语；主语由谓语决定，句首的不定式短语是状语而非主语。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立复算一致（正确项位于下标 1）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "微修后考点由「过去分词作定语」换成「不定式作目的状语」，但推理要求不变且更贴近常见错误：考生须同时排除缺助动词、按及物性判断与按位置定主语三条路径，与兄弟卷的现在分词题不构成同型换皮。",
+     "currentKnowledgeUse": "G1「非谓语形式（分词、不定式）不能单独作谓语」被完整考查，且用上了「主语由谓语决定」这一配套规则。",
+     "estimatedMinutes": 2.0,
+     "verification": "独立复核例句的唯一限定动词为 studied、不定式短语作目的状语；核对答案下标 1、长度泄答比 1.14、四选项互异、无位置指代；与 english-130-r2-q3 实读比对确认考点不同型。",
+     "status": "中等以上估计通过",
+     "beforeHash": "08111fbabc9ee2fb2f293615692f087936840f389b0e99201de1272277eea337",
+     "afterHash": "388a439d781e5926e88eac0381d0ba3c3419543537576e40b87c333251f58478"
+    },
+    {
+     "id": "h6-2027-06-30-english-reading-keep-w26-q3",
+     "action": "保留",
+     "problemCategory": "难度接近中等下沿（台账未列实质缺陷，本轮按规则保留）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只把 manifest 的难度标签由 1 改为 2、用时按真实推理量调整为 1.5 分钟，并更新三件套的修订说明。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：Open the window, please. 是祈使句，句首 Open 是谓语，the window 是宾语，省略的主语按句式唯一补出为 you。逐项核：「the window 是主语」假（它是动作对象）；「please 是主语」假（礼貌副词）；「没有主语也无法补出」假（省略不等于无从补出）；「省略的 you 指听话的人」真。结论：正确集合 {3}，与 answers=[3] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "the window，它是动作的对象",
+       "verdict": "false",
+       "why": "真实错因路径：把宾语当主语；the window 是 open 的宾语、动作的承受者，主语是省略掉的听话人 you。"
+      },
+      {
+       "text": "please，礼貌词可充当主语",
+       "verdict": "false",
+       "why": "真实错因路径：按位置误判词性；please 是礼貌副词，修饰整个祈使句，不占据主语位置。"
+      },
+      {
+       "text": "没有主语，也无法补出",
+       "verdict": "false",
+       "why": "真实错因路径：以为祈使句真的没有主语；省略的主语可按句式唯一补出 you。"
+      },
+      {
+       "text": "省略了的 you，指听话的人",
+       "verdict": "true",
+       "why": "准确给出祈使句的省略主语及其补全依据（Open (you) the window, please. 成立）。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立复算一致（正确项位于下标 3）；0 起始下标、单选恰一项；四个选项互异；题面未改动故 beforeHash 与 afterHash 相同。",
+     "difficultyRationale": "保留原判：三个错误项对应把宾语当主语、把礼貌词按位置误判、认为祈使句没有主语三条真实误判；排除第三项须真正掌握「省略可唯一补出 you」并能写出补全式。",
+     "currentKnowledgeUse": "G4「祈使句省略的主语可按句式唯一补出 you」被完整考查，且直接落在节点 pitfalls（主语误判）上。",
+     "estimatedMinutes": 1.5,
+     "verification": "独立复核祈使句的省略主语补全；核对答案下标 3、长度泄答比 0.98、题面字节未变（beforeHash=afterHash）。",
+     "status": "中等以上估计通过",
+     "beforeHash": "52a50e6db5240c59a3c8d9c9781ab1fc7b4babce19e97fe96420e17ae38d3985",
+     "afterHash": "52a50e6db5240c59a3c8d9c9781ab1fc7b4babce19e97fe96420e17ae38d3985"
+    },
+    {
+     "id": "h6-2027-06-30-english-reading-keep-w26-q4",
+     "action": "保留",
+     "problemCategory": "难度接近中等下沿 | 与兄弟卷 english-130-s0-q3 同构换皮（台账未列实质缺陷，本轮按规则保留）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只把 manifest 的难度标签由 1 改为 2、用时按真实推理量调整为 1.5 分钟，并更新三件套的修订说明。",
+     "independentSolveAfter": "题面未改动，独立复核与阶段一一致：arrive 是不及物动词，at platform three 是介词短语作地点状语，删去后 The train arrived. 仍完整。逐项核：「宾语，arrive 是及物动词」假（arrive 不及物）；「定语，修饰 the train」假（说明的是动作发生的地点）；「状语，说明到达的地点」真；「补语，补足 train 的身份」假（句中无成分说明 train 是什么）。结论：正确集合 {2}，与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "宾语，arrive 是及物动词",
+       "verdict": "false",
+       "why": "真实错因路径：把 arrive 当成及物动词；arrive 不及物，只能接介词短语（arrive at / arrive in）。"
+      },
+      {
+       "text": "定语，修饰 the train",
+       "verdict": "false",
+       "why": "真实错因路径：按介词短语就修饰名词的印象作答；定语说明名词特征，这里说明的是 arrived 这个动作发生的地点。"
+      },
+      {
+       "text": "状语，说明到达的地点",
+       "verdict": "true",
+       "why": "动词及物性加可删性检验双证：arrive 不及物，删去 at platform three 后 The train arrived. 仍完整。"
+      },
+      {
+       "text": "补语，补足 train 的身份",
+       "verdict": "false",
+       "why": "真实错因路径：误用补语概念；句中没有任何成分在说明 train 是什么。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立复算一致（正确项位于下标 2）；0 起始下标、单选恰一项；四个选项互异；题面未改动故 beforeHash 与 afterHash 相同。",
+     "difficultyRationale": "保留原判：须用两条互相独立的证据（arrive 不及物、可删性检验）确定介词短语成分，三个错误项对应三条真实的成分判定错路；正确项反而是四项中最短的一项，无外观线索。",
+     "currentKnowledgeUse": "G3「介词短语只能作定语或状语；宾语只出现在及物动词后；用可删性检验状语」被完整考查。",
+     "estimatedMinutes": 1.5,
+     "verification": "独立复核 arrive 的及物性与删去检验；核对答案下标 2、长度泄答比 0.67、题面字节未变（beforeHash=afterHash）。",
+     "status": "中等以上估计通过",
+     "beforeHash": "e3b8d3d1e738c210ed6d499b5f561fd50b7557225b610e1366d56566ed1f38ef",
+     "afterHash": "e3b8d3d1e738c210ed6d499b5f561fd50b7557225b610e1366d56566ed1f38ef"
+    },
+    {
+     "id": "h6-2027-06-30-english-reading-keep-w26-q5",
+     "action": "重写",
+     "problemCategory": "多选正确项多为命题复述 | 与同卷 q1、q2、q4 重复 | 难度低于中等",
+     "changeSummary": "由「把同卷前三题的结论收拢勾选」改为在同一个自编句上逐条判定（多选）：The proposal written by the committee was approved after a long discussion.，两项正确项分别落在过去分词后置定语与可删性判状语，两个错误项分别是「by 之后的 the committee 是主语」与「句首第一个名词必为主语」。",
+     "independentSolveAfter": "遮住答案独立判：written by the committee 是过去分词短语作后置定语，谓语是被动结构的 was approved；after a long discussion 作状语，删去后句子仍完整；the committee 位于介词 by 之后是施动者而非主语；主语是 The proposal。逐项核：「written by the committee 作后置定语、was approved 才是谓语」真；「after a long discussion 作状语，删去后仍完整」真；「the committee 是全句主语」假；「句首第一个名词必定是主语、无须核对谓语」假（主语常被定语隔开）。结论：正确集合 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "written by the committee 是过去分词短语作后置定语，was approved 才是谓语",
+       "verdict": "true",
+       "why": "非谓语短语修饰前面的 the proposal，本句的谓语是被动结构的 was approved。"
+      },
+      {
+       "text": "after a long discussion 作状语，删去后句子仍然完整",
+       "verdict": "true",
+       "why": "删去它，The proposal written by the committee was approved. 仍然完整，说明它交代的是时间背景而不是名词特征。"
+      },
+      {
+       "text": "the committee 是全句的主语，它与 was approved 构成主谓关系",
+       "verdict": "false",
+       "why": "真实错因路径：忽略了 by 的作用；the committee 位于介词 by 之后，是过去分词短语里的施动者，全句主语是 The proposal。"
+      },
+      {
+       "text": "The proposal 在句首，所以句首第一个名词必定是主语，无须再核对谓语",
+       "verdict": "false",
+       "why": "真实错因路径：把本句的巧合当成一般规律；主语常被定语或状语隔开，不核对谓语就会把修饰成分误当中心词。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立复算一致（多选恰两项）；0 起始下标、下标不重复；四个选项互异。",
+     "difficultyRationale": "多选两项正确落在「非谓语排除」与「可删性判状语」两个判断点上，两个错误项分别是 by 短语归属与「句首名词即主语」的一般性误解；与同卷 q1、q2、q4 不再重复结论。",
+     "currentKnowledgeUse": "G1「非谓语不能单独作谓语」、G2「主干提取步骤」与 G3「可删性检验」在同一个句子上联合使用。",
+     "estimatedMinutes": 2.5,
+     "verification": "独立复核例句的谓语、非谓语短语、状语可删性与主语归属；核对答案下标 {0,1}、多选两项、长度泄答比 1.12、四选项互异、无位置指代；例句为自编并已标注。",
+     "status": "中等以上估计通过",
+     "beforeHash": "15076c9b52acb7f6f5c8f47ba5a8d4050cb804402b52f380157cb37e9619dfa1",
+     "afterHash": "d932e4fdca78c19736c8d49daeef886b5b7777e5fb4c91227d0f7ada1b6224c6"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-05-19-cpp-keep-w20",
+   "kind": "task",
+   "nodeId": "cpp-067",
+   "taskId": "h6:cpp#keep#2027-W20",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-05-19-cpp-keep-w20-q1",
+     "action": "保留",
+     "problemCategory": "难度接近中等下沿 | 与同节点前一周 cpp-keep-w19-q4 考点相邻（台账未列实质缺陷，本轮按规则保留）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只把 manifest 的难度标签由 1 改为 2、用时按真实推理量调整为 1.5 分钟，并更新三件套的修订说明。",
+     "independentSolveAfter": "题面未改动，独立复算与实编译验证与阶段一一致：g++ -std=c++17 编译通过、运行 stdout 为 x=10（第一条语句输出文本 x=，第二条语句输出 7+3 的求值结果 10）。逐项核：「x=7+3」假（表达式当文本）；「10」假（漏掉文本段）；「x=」假（以为表达式不输出）；「x=10」真。结论：正确集合 {2}，与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "x=7+3",
+       "verdict": "false",
+       "why": "真实错因路径：把双引号外的表达式当成了双引号内的文本；7+3 不在引号里，要先求值再输出数值 10。"
+      },
+      {
+       "text": "10",
+       "verdict": "false",
+       "why": "真实错因路径：只算了第二条语句，漏掉第一条语句输出的文本 x=。"
+      },
+      {
+       "text": "x=10",
+       "verdict": "true",
+       "why": "第一条语句输出文本 x=，第二条语句输出 7+3 的求值结果 10，两者按执行顺序连排为 x=10；实编译运行输出与之完全一致。"
+      },
+      {
+       "text": "x=",
+       "verdict": "false",
+       "why": "真实错因路径：以为流插入表达式时不产生任何输出；7+3 的结果 10 会紧接在 x= 之后写出。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立复算一致（正确项位于下标 2）；0 起始下标、单选恰一项；四个选项互异；题面未改动故 beforeHash 与 afterHash 相同。",
+     "difficultyRationale": "保留原判：须同时处理两处 << 语义（字面量不做求值、表达式先求值）与「输出按执行顺序连排、无自动分隔符」这一事实，三个错误项对应三条真实误读；长度泄答比 1.33 在阈值内。",
+     "currentKnowledgeUse": "G1「会追踪两条 cout 按执行顺序连排的输出」被完整考查。",
+     "estimatedMinutes": 1.5,
+     "verification": "g++ -std=c++17 -Wall -Wextra 编译运行原程序，stdout 为 x=10，与答案一致；核对答案下标 2、长度泄答比 1.33、题面字节未变（beforeHash=afterHash）。",
+     "status": "中等以上估计通过",
+     "beforeHash": "f9152ce1e392d7bd2ca613079125140e75f5b5fdee2a5308543fe5c21741c2be",
+     "afterHash": "f9152ce1e392d7bd2ca613079125140e75f5b5fdee2a5308543fe5c21741c2be"
+    },
+    {
+     "id": "h6-2027-05-19-cpp-keep-w20-q2",
+     "action": "保留",
+     "problemCategory": "难度接近中等下沿（台账未列实质缺陷，本轮按规则保留）",
+     "changeSummary": "题面、选项、答案、解析全部未改动；本轮只把 manifest 的难度标签由 1 改为 2、用时按真实推理量调整为 1.5 分钟，并更新三件套的修订说明。",
+     "independentSolveAfter": "题面未改动，独立复算与实编译验证与阶段一一致：n=3 → n=n*3 得 9 → n=n-4 得 5 → n=n/2 整数除法截断为 2，stdout 为 2。逐项核：「3」假（停在初值）；「9」假（停在第一步）；「5」假（漏掉整数除法）；「2」真。结论：正确集合 {3}，与 answers=[3] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "3",
+       "verdict": "false",
+       "why": "真实错因路径：停在初值，把后面三步赋值全漏掉了。"
+      },
+      {
+       "text": "9",
+       "verdict": "false",
+       "why": "真实错因路径：只跟到第一步乘法就作答，漏掉了随后的减 4 与除 2。"
+      },
+      {
+       "text": "5",
+       "verdict": "false",
+       "why": "真实错因路径：跟到第三步却漏了最后的整数除法，若误以为 5/2=2.5 或当作浮点除法就会选它。"
+      },
+      {
+       "text": "2",
+       "verdict": "true",
+       "why": "3→9→5→5/2（整数除法舍去小数）→2；实编译运行输出恰为 2。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立复算一致（正确项位于下标 3）；0 起始下标、单选恰一项；四个选项互异；题面未改动故 beforeHash 与 afterHash 相同。",
+     "difficultyRationale": "保留原判：四步赋值链每步都用旧值算新值再覆盖，末步叠加整数除法向零截断，三个错误项对应三种跑错位置，必须逐步推进才能落到 2。",
+     "currentKnowledgeUse": "G2「会追踪含整数除法的多步赋值链」被完整考查。",
+     "estimatedMinutes": 1.5,
+     "verification": "g++ -std=c++17 -Wall -Wextra 编译运行原程序，stdout 为 2；Python 复核 3→9→5→5//2=2；核对答案下标 3、长度泄答比 1.00、题面字节未变（beforeHash=afterHash）。",
+     "status": "中等以上估计通过",
+     "beforeHash": "dd7654573cbca806a536e82b2f5ce94f9150af390c3e0593392a5fc97c3f3c8f",
+     "afterHash": "dd7654573cbca806a536e82b2f5ce94f9150af390c3e0593392a5fc97c3f3c8f"
+    },
+    {
+     "id": "h6-2027-05-19-cpp-keep-w20-q3",
+     "action": "微修",
+     "problemCategory": "答案由长度暴露（长度泄答比 1.67 超阈值） | 只改数字（同构） | 难度接近中等下沿",
+     "changeSummary": "原题正确项「16 10」长 5 字而两个错项各 2 字，正确项是错项平均长的 1.67 倍，触发长度泄答闸门（阈值 1.6）。本轮把输出表达式改为 a*b+a 与 (a+b)*2 的混合优先级形式，四个数值选项全部 5 字，四个错值分别对应顺序颠倒、漏加 a、漏乘 2 三条具体错算路径。",
+     "independentSolveAfter": "遮住答案独立算：cin 读入 a=8、b=2；a*b+a = 8×2+8 = 16+8 = 24；(a+b)*2 = (8+2)×2 = 10×2 = 20；输出 24 20。逐项核：「20 24」假（顺序颠倒）；「16 20」假（只算到 8×2 = 16，漏加 a）；「24 10」假（只算到 8+2 = 10，漏乘 2）；「24 20」真。g++ -std=c++17 -Wall -Wextra 编译运行，标准输入 8 2 时 stdout 恰为「24 20」。结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "24 20",
+       "verdict": "true",
+       "why": "a*b+a = 8×2+8 = 24、(a+b)*2 = (8+2)×2 = 20；g++ 实测标准输入 8 2 时 stdout 恰为「24 20」。"
+      },
+      {
+       "text": "20 24",
+       "verdict": "false",
+       "why": "真实错因路径：把两段输出的先后颠倒了；输出链严格按书写顺序求值与写出，先 a*b+a 后 (a+b)*2。"
+      },
+      {
+       "text": "16 20",
+       "verdict": "false",
+       "why": "真实错因路径：第一段少算一项；a*b+a = 16+8 = 24，只做到 8×2 = 16 就停下。"
+      },
+      {
+       "text": "24 10",
+       "verdict": "false",
+       "why": "真实错因路径：第二段少乘一次；(a+b)*2 = 10×2 = 20，只做到 8+2 = 10 就停下。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立复算及实测一致（正确项位于下标 0）；0 起始下标、单选恰一项；四个选项互异且等长（长度泄答比 1.00）。",
+     "difficultyRationale": "微修后题目同时要求按优先级与结合性求值：a*b+a 须先乘后加，(a+b)*2 须先算括号再乘，两个错误项各对应漏掉一步的算错路径；四个等长数值选项使答案不可由外观定位。",
+     "currentKnowledgeUse": "G3「会追踪乘加混合的输入输出取值流」被完整考查，并新增运算符优先级与结合性的运用。",
+     "estimatedMinutes": 2.0,
+     "verification": "g++ -std=c++17 -Wall -Wextra 编译运行新程序，标准输入 8 2 时 stdout 为「24 20」；Python 复核 8×2+8=24、(8+2)×2=20、8×2=16、8+2=10；核对答案下标 0、长度泄答比 1.00、四选项互异。",
+     "status": "中等以上估计通过",
+     "beforeHash": "bf0d39afa7bbb0f069be7e80cce6baa956b2914597baa8641a34179fb7766e31",
+     "afterHash": "7676939e40bff032624129f84986bc3046d1000b26eb8423e95c3fd0546b3907"
+    },
+    {
+     "id": "h6-2027-05-19-cpp-keep-w20-q4",
+     "action": "重写",
+     "problemCategory": "单一事实判断 | 与同卷 q1 的输出连排知识重叠 | 难度低于中等",
+     "changeSummary": "由「只考 endl 会换行这一条事实」改为在一条混排输出链上判定每段的落位：程序含三次 endl 与两段连续插入，四个选项分别是一行全部连排、把末尾 endl 当只刷新、把 endl 当空格三种具体误读与正确的三行排布。",
+     "independentSolveAfter": "遮住答案独立算：第一条语句输出 A1 后换行；第二条语句输出 B2 后再换行，接着输出 C3。g++ -std=c++17 -Wall -Wextra 编译运行，stdout 恰为「A1\\nB2\\nC3」。逐项核：「一行 A1B2C3」假（忽略 endl 换行）；「两行 A1、B2C3」假（把末尾 endl 当成只刷新不换行）；「一行 A1 B2 C3 用空格分隔」假（把 endl 当空格，endl 输出的是换行而非空格字符）；「三行 A1、B2、C3」真。结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "三行依次是 A1、B2、C3",
+       "verdict": "true",
+       "why": "两次 endl 各换一行，实测 stdout 为「A1\\nB2\\nC3」，三行排布与之完全一致。"
+      },
+      {
+       "text": "一行输出 A1B2C3",
+       "verdict": "false",
+       "why": "真实错因路径：忽略了 std::endl 的换行作用，把两次插入与两次 endl 当成同一种输出。"
+      },
+      {
+       "text": "两行依次是 A1、B2C3",
+       "verdict": "false",
+       "why": "真实错因路径：把第二个 std::endl 当成只刷新不换行；endl 输出的是换行，C 一定落在 B2 之后的新行。"
+      },
+      {
+       "text": "一行输出 A1 B2 C3，字符之间用空格分隔",
+       "verdict": "false",
+       "why": "真实错因路径：把 std::endl 当成了空格；endl 起换行作用，既不输出空格字符，也不会在插入之间加分隔。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与实编译输出一致（正确项位于下标 0）；0 起始下标、单选恰一项；四个选项互异。",
+     "difficultyRationale": "考生须在混排输出链上逐段判断落位，并区分「连续插入无分隔符」「endl 换行」「endl 不是空格」三件事；三个错误项分别对应忽略换行、只认最后一次换行、把 endl 当空格三条具体误读，比单认一条事实多一层落位推理。",
+     "currentKnowledgeUse": "G4「会追踪 endl 对输出布局的影响」由识别单条事实升级为在多段输出中定位每一段的行位置。",
+     "estimatedMinutes": 2.0,
+     "verification": "g++ -std=c++17 -Wall -Wextra 编译运行新程序，stdout 为「A1\\nB2\\nC3」三行；核对答案下标 0、长度泄答比 0.89、四选项互异、无位置指代。",
+     "status": "中等以上估计通过",
+     "beforeHash": "0578c616e22a0eefca730d1ce9f5930805f1b6655650ea28e20543aa92f69963",
+     "afterHash": "807a8120889bf8ac6642f5ea2b22b55eb5e980a0e02b2cf29673507eeed60bdc"
+    },
+    {
+     "id": "h6-2027-05-19-cpp-keep-w20-q5",
+     "action": "重写",
+     "problemCategory": "多选正确项多为命题复述 | 两个正确项是同一事实的两种说法 | 第三正确项属泛泛常识 | 难度低于中等",
+     "changeSummary": "由「一真一常识凑成三真」改为两变量状态追踪：程序为 int a=1; int b=a; a=a+9; b=b+a;，三个正确项分别落在输出结果、赋值覆盖时机与等价改写三个不同判断点，错误项是「b 保存的一直是最初的 1」。",
+     "independentSolveAfter": "遮住答案独立算并实编译：a=1 → b=a 得 b=1 → a=a+9 用旧值 1 得 10 → b=b+a 用 b 的旧值 1 与 a 的当前值 10 得 11；输出 10 11。g++ -std=c++17 -Wall -Wextra 编译运行，stdout 恰为「10 11」。逐项核：「输出为 10 11」真；「b=b+a 后 b 为 11，因这一步加的是 b 的旧值 1 与 a 已被覆盖后的 10」真；「改成 b=a+b 输出不变，因加法满足交换律」真（参与相加的两个数仍是 1 与 10）；「输出为 10 1，b 保存的一直是最初的 1」假（b 在 b=b+a 处已被覆盖成 11）。结论：正确集合 {0,1,2}，与 answers=[0,1,2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "输出为 10 11",
+       "verdict": "true",
+       "why": "实测 stdout 恰为「10 11」：a 被覆盖为 10，b 在最后一步被覆盖为 11。"
+      },
+      {
+       "text": "b=b+a 执行后 b 为 11，因为这一步加的是 b 的旧值 1 与 a 已被覆盖后的值 10",
+       "verdict": "true",
+       "why": "赋值先算右边再写回左边，参与相加的是 b 自己的旧值 1 与 a 在上一步被覆盖成的 10。"
+      },
+      {
+       "text": "若把 b=b+a 改成 b=a+b，输出不变，因为加法满足交换律",
+       "verdict": "true",
+       "why": "两式参与相加的都是 1 与 10，交换加数不改变和，b 仍为 11，输出仍是 10 11。"
+      },
+      {
+       "text": "输出为 10 1，因为 b 保存的一直是最初的 1",
+       "verdict": "false",
+       "why": "真实错因路径：忽略了覆盖；b 在 b=b+a 这一步已被重新赋成 11，输出语句读到的是 b 的当前值。"
+      }
+     ],
+     "answerCheck": "answers=[0,1,2] 与实编译输出一致（多选恰三项）；0 起始下标、下标不重复；四个选项互异。",
+     "difficultyRationale": "三个正确项分别落在输出结果、赋值覆盖时机（用旧值算新值）与等价改写三个互不重复的判断点上；排除错误项必须真正做一次两变量状态追踪，通用常识（如「要先编译」）已被删除。",
+     "currentKnowledgeUse": "G4「赋值覆盖与输出时机」被完整考查，G2 的多步赋值链在此成为必要前提。",
+     "estimatedMinutes": 2.0,
+     "verification": "g++ -std=c++17 -Wall -Wextra 编译运行新程序，stdout 为「10 11」；逐步写出 a=1→b=1→a=10→b=11；核对答案下标 {0,1,2}、多选三项、长度泄答比 1.19、四选项互异。",
+     "status": "中等以上估计通过",
+     "beforeHash": "f42167ecca7623b648603b9620aac84a8dfaa037af0a7fefc54f514d4e130f14",
+     "afterHash": "38d1037ae87399d0724cc52f363a5e515ccd6e6cce8784dc35942b6d812b1c06"
+    }
+   ]
+  }
+ ]
+}

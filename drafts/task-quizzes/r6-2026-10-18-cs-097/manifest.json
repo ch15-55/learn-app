@@ -4,14 +4,14 @@
   "taskId": "r6:2026-10-18:cs-097:理解",
   "assessmentId": "assess-r6-2026-10-18-cs-097-v1",
   "nodeId": "cs-097",
-  "revision": 1,
+  "revision": 2,
   "scope": {
     "fingerprint": "a561b41ab87e",
     "scopeVersion": "v1",
     "taskDate": "2026-10-18",
     "taskMinutes": 60,
     "taskKind": "理解",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -26,81 +26,107 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能按自底向上顺序说出计算机系统的层次划分，并说明相邻层的依赖关系" },
-    { "id": "G2", "text": "能区分机器语言、汇编语言、高级语言及其对应的翻译程序" },
-    { "id": "G3", "text": "能区分编译与解释两种执行方式的本质差异（是否生成目标程序）" },
-    { "id": "G4", "text": "能解释「透明性」的含义，并判断不同层级用户视角下的常见实例" }
+    {
+      "id": "G1",
+      "text": "能按自底向上顺序说出计算机系统的层次划分，并说明相邻层的依赖关系"
+    },
+    {
+      "id": "G2",
+      "text": "能区分机器语言、汇编语言、高级语言及其对应的翻译程序"
+    },
+    {
+      "id": "G3",
+      "text": "能区分编译与解释两种执行方式的本质差异（是否生成目标程序）"
+    },
+    {
+      "id": "G4",
+      "text": "能解释「透明性」的含义，并判断不同层级用户视角下的常见实例"
+    }
   ],
   "questions": [
     {
       "id": "r6-2026-10-18-cs-097-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-18-cs-097-q2",
       "type": "单选",
-      "mode": "概念辨析",
-      "currentGoals": ["G3", "G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-18-cs-097-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-18-cs-097-q4",
       "type": "单选",
-      "mode": "应用判断",
-      "currentGoals": ["G4", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-18-cs-097-q5",
       "type": "多选",
-      "mode": "概念综合",
-      "currentGoals": ["G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据节点 cs-097 的 objective/exercises/pitfalls 与任务当日 customSource 范围（1.2 系统层次结构）自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：第1题对照五级层次划分图核对顺序；第2题以「是否生成目标程序」为分界核对编译/解释描述；第3、4题用透明性定义与「看不见≠不需要」逐项排除；第5题按三种语言与翻译程序对应关系逐项判定",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；无未学概念（未涉及CPI、时钟周期、主频、性能指标等今日范围外内容）",
+    "method": "逐题独立复核：q1 按自底向上 M0→M4 的层次次序，核对「汇编语言机器层夹在高级语言机器层与传统机器层之间」与「M2 由机器指令与操作系统指令共同构成」两条是否成立，并逐条排除把编译/汇编对象说反、把翻译说成可选项的两项；q2 用「是否生成独立目标程序」这条分界判断编译方式与解释方式在运行期各自谁必须在场、以及两种方式的终点是否都是机器指令；q3、q4 用透明性定义（从事物存在的某角度观察不到）逐项判定，并对「透明=不存在」「透明=可绕过接口」「透明=离硬件越近越不透明」三条误解分别给出反例；q5 把 C 工具链的每个环节挂到层次结构上，核对链接属 M2 服务、装入后由硬件取指执行、解释方式不需要链接这三条；同时逐题统计四个选项的字符数，检查正确项平均长 ÷ 错项平均长。",
+    "result": "五题答案与解析复核一致：q1 正确集合为下标 0、2；q2 正确下标 0；q3 正确下标 1；q4 正确下标 2；q5 正确集合为下标 0、3。四选项互异、无「以上皆是/皆非」类表述、无跨题指代、无位置指代（解析一律按内容引用选项）。正确项平均长 ÷ 错项平均长依次为 1.14 / 1.18 / 0.91 / 1.09 / 1.36，均不超过 1.6。单选 3 题、多选 2 题，答案数与题型一致，单选答案落在下标 0、1、2 三个位置；五题全部落在 1.2 系统层次结构范围内，未引入 CPI、时钟周期、Cache 等当日范围外内容。",
     "unverifiedFacts": [
       "王道2027版第1章小节编号与名称以用户所购纸书目录为准，任务文本记载为「1.2 系统层次结构」",
       "具体页码未核实，manifest 留空",
-      "「微程序机器/硬联逻辑」的最底层表述以所购版本教材原文为准"
+      "「微程序机器/硬联逻辑」的最底层表述以所购版本教材原文为准",
+      "同节点其它 r6/h6 卷（r6-2026-10-19/22/23/24-cs-097 等）的题面以各稿文件为准，本稿只声明不与本稿重复"
     ]
   },
   "binding": {
@@ -109,5 +135,6 @@
     "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
     "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
   },
-  "scopeNote": "节点 objective 含「CPI、时钟与性能」，但当日任务 customSource 明确今天只读 1.2 系统层次结构（层次结构小节），故本稿不覆盖 CPI/时钟/性能，属后续小步范围；节点易错点（CPU执行时间公式）同属后续范围，未纳入。"
+  "scopeNote": "节点 objective 含「CPI、时钟与性能」，但当日任务 customSource 明确今天只读 1.2 系统层次结构（层次结构小节），故本稿不覆盖 CPI/时钟/性能，属后续小步范围；节点易错点（CPU执行时间公式）同属后续范围，未纳入。",
+  "revisionNote": "第 2 版：阶段二「全量审改至考研中等及以上」改稿。原稿五题中四题属「定义原句识别」（默写五层顺序、背透明性定义、复述语言—翻译程序对照表），难度低于中等，且与同节点其它 r6/h6 卷重复。本版把考点从「记定义」改成「在具体情境里作归属判断」：q1 考四个层次与两种翻译程序的对应，q2 考同一段程序分别用编译方式与解释方式运行时「谁必须在场、终点是否都是机器指令」，q3 考用透明性解释乘法器实现不可见的现象，q4 保留原场景并把四个选项长度拉平、去掉正确项的额外交代，q5 考一条 C 工具链各环节的层次归属。q1、q5 改为多选，q2、q3、q4 仍为单选，三道单选答案分别落在下标 0、1、2 上；范围仍限 1.2 系统层次结构，assessmentId、taskId、nodeId、unitId 与 scope.fingerprint 一律未改。"
 }

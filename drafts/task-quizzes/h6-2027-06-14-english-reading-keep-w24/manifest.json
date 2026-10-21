@@ -4,15 +4,15 @@
   "taskId": "h6:english-reading#keep#2027-W24",
   "assessmentId": "assess-h6-2027-06-14-english-reading-keep-w24-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「场景应用（第10份，素材全新）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二「全量审改至考研中等及以上」改稿。原稿五题的四个选项中，正确项一律是最长的一项（q1 28 字、q2 33 字、q3 36 字、q4 44 字），且 q4 把题干给出的「借给谁、借什么」提示原样搬进正确项，构成「答案由长度与措辞直接暴露」；q5 又是 q1、q2、q4 三题结论的汇总复述，卷内增量近乎为零。本版：q1 改为考「抽主干时哪些成分可剥离」，q2 四个选项拉平并补上被动检验这一步，q3 换成自编新句 The little boy is very tired now.，考本卷此前一句未考的表语，q4 把提示从选项里拿走、只留在题干，q5 改为四句合并比较状语与表语的归属，并把句3 由地点状语例句换成表语例句，避开本节点 w22-q1、w26-q4 已反复考查的地点状语句型。自编例句已在题面与 manifest 中如实标注「自编，非真题原文」；范围仍限节点「句子主干与基本成分」已学范围；assessmentId、taskId、nodeId、unitId 与 scope.fingerprint 一律未改。",
   "scope": {
     "fingerprint": "3aea75ad7703",
     "scopeVersion": "v1",
     "taskDate": "2027-06-14",
     "taskMinutes": 30,
     "taskKind": "二轮巩固",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -51,8 +51,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-14-english-reading-keep-w24-q2",
@@ -64,21 +64,22 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-14-english-reading-keep-w24-q3",
       "type": "单选",
       "mode": "推断",
       "currentGoals": [
+        "G2",
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-14-english-reading-keep-w24-q4",
@@ -90,8 +91,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-14-english-reading-keep-w24-q5",
@@ -104,25 +105,26 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
     "materials": {
       "sharedTextId": "h6-2027-06-14-english-reading-keep-w24-text-1",
-      "note": "自编精读例句（4句），非用户当日真题文章"
+      "note": "自编精读例句（4句），非真题原文；本组题目为自编，不冒充黄皮书或真题原文"
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
+    "method": "逐题独立复核：对照共享例句逐句独立判定谓语性质（及物/不及物/系动词）、主语、宾语、定语、状语、宾补与表语的归属，确认每题正确项的推导成立；q1 用「剥掉修饰层后句意是否仍完整」检验可剥离性；q2 用被动改写 Anna was elected president 检验 president 是宾补而非并列宾语；q3 先判 is 为系动词，再据此区分表语与时间状语，并检验「剥掉 tired 后 The little boy is 不成句」；q4 用 to 改写句意不变检验间接宾语；q5 把四句按「系动词后/及物动词后」分栏后逐个成分落位。四个错误选项逐一写出具体错因并核对与例句事实相符；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致，并逐题统计四个选项的字符数，检查正确项平均长 ÷ 错项平均长。本稿无计算题，不涉及数值复算。",
+    "result": "五题答案与解析复核一致：q1 正确下标 0；q2 正确下标 0；q3 正确下标 1；q4 正确下标 2；q5 正确集合为下标 0、1。四选项互异；单选 4 题、多选 1 题，与答案数一致；正确项平均长 ÷ 错项平均长依次为 1.27 / 1.11 / 1.21 / 1.34 / 1.05，均不超过 1.6，原稿「正确项一律最长」的暴露已消除；五题全部落在「句子主干与基本成分」节点已学范围内，共享例句为自编并已如实标注。",
     "unverifiedFacts": [
       "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
-      "本组例句为自编，非用户当日所读真题文章原文"
+      "本组例句为自编，非用户当日所读真题文章原文",
+      "同节点其它周更卷（w19/w21/w22/w23/w25/w26）的题面以各稿文件为准；本版已把句3 由地点状语例句换成表语例句，以避开 w22-q1、w26-q4 反复考查的同一句型"
     ]
   },
   "prewritten": true,

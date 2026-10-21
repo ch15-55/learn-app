@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W20",
   "assessmentId": "assess-h6-2027-05-19-cpp-keep-w20-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 19 份，再入角度档位第 4 档「数值/过程追踪」但素材全新：两条 cout 连排、含整数除法的赋值链、乘加混合输入流、endl 换行追踪与赋值覆盖判定，代码与数值与第 9、14 份稿完全不同。",
+  "revision": 2,
+  "revisionNote": "阶段二审改第 2 版（原第 1 版：q4 只考「endl 会换行」这一条事实，q5 多选三项中两项是同一事实的两种说法、第三项是通用常识）：q1、q2 保留——原题输出追踪与整数除法赋值链的四个数值选项各自错源明确，本轮只改难度标签与用时，未动题面；q3 微修——原题正确项「16 10」比错项平均长度多出 67%，触发长度泄答闸门（阈值 1.6），改为把表达式换成 a*b+a 与 (a+b)*2 的混合优先级题，四个等长数值选项各对应一条具体错算路径（已用 g++ 实测）；q4 重写——由「认 endl」升级为在一条混排输出链上判定每段落位（已用 g++ 实测三行排布）；q5 重写——改为两变量状态追踪，三个正确项分别落在输出结果、覆盖时机与等价改写三个不同判断点（已用 g++ 实测输出 10 11）。题号、assessmentId、taskId、nodeId、scope.fingerprint 均不变；难度标签由 1 改为按内容判定的 2/3。",
   "scope": {
     "fingerprint": "d9084a81c592",
     "scopeVersion": "v1",
@@ -55,8 +55,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-19-cpp-keep-w20-q2",
@@ -68,8 +68,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-19-cpp-keep-w20-q3",
@@ -81,8 +81,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-19-cpp-keep-w20-q4",
@@ -94,36 +94,37 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-19-cpp-keep-w20-q5",
       "type": "多选",
       "mode": "执行",
       "currentGoals": [
-        "G2",
-        "G4"
+        "G4",
+        "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译运行全部代码片段并记录实际输出：答案 [2]（x=10）；g++ 实测输出 x=10，Python 复核 7+3=10；答案 [3]（2）；g++ 实测输出 2，Python 复核 3→9→5→5//2=2；答案 [0]（16 10）；g++ 实测输入 8 2 输出 16 10；答案 [1]；g++ 实测输出两行 12、3；答案 [0,1,3]；错误项与「赋值覆盖旧值」矛盾；g++ 实测输出 10。概念题逐项对照节点讲解与实测结论核对。",
-    "result": "5 题答案与解析复核一致；四选项互异，单选 4 题、多选 1 题；五题全部落在「编译运行与输入输出」节点的已学范围内",
+    "method": "阶段二第 2 版逐题复核，全部代码片段用 g++ -std=c++17 -Wall -Wextra 真实编译运行并记录实际输出：q1 题面未改动，另编译运行核对输出为 x=10；q2 题面未改动，另编译运行核对输出为 2（3→9→5→5/2 整数除法截断为 2）；q3 新程序编译运行，标准输入 8 2 时 stdout 为「24 20」，并用 Python 复核 8×2+8=24、8+2=10、8×2=16、(8+2)×2=20，三个错值分别对应漏加 a、漏乘 2 与顺序颠倒；q4 新程序编译运行，stdout 为「A1\\nB2\\nC3」三行，据此拟写四个选项；q5 新程序编译运行，stdout 为「10 11」，并逐步写出 a=1→b=1→a=10→b=11 的赋值覆盖过程。另核对：四选项互异、单选 4 题各 1 项、多选 1 题 3 项、选项长度比均不超过 1.6、无位置指代、未引入类、模板、指针等未学概念。",
+    "result": "5 题答案与解析复核一致；q1、q2 题面未改动（保留），q3 微修、q4、q5 实质改写；五题全部落在「编译运行与输入输出」节点的已学范围内。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
-      "同节点其余日期题稿的具体题目内容以各稿文件为准"
+      "同节点其余日期题稿的具体题目内容以各稿文件为准",
+      "q4、q5 的新程序为自编，已用 g++ -std=c++17 -Wall -Wextra 实编译运行核对输出"
     ]
   },
   "prewritten": true,

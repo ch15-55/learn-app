@@ -4,8 +4,8 @@
   "taskId": "h6:cs-127#2",
   "assessmentId": "assess-h6-2026-12-30-cs-127-s2-v1",
   "nodeId": "cs-127",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 6.3 FTP（讲解p277）配套的「邮件与FTP」本小节讲解与例题，题稿按「典型错误辨析」角度只测 FTP 双连接机制、SMTP/POP3 推拉分工与 MIME 前提，不测 DNS 与 HTTP（其他小步已覆盖）。",
+  "revision": 2,
+  "revisionNote": "阶段二审改第 2 版（原第 1 版：q1 为教材成句识别且三个错项多为编造性说法，q3 正确项比次长项多 13 字形成长度泄答，q5 多选三项为命题复述且与 q1、q4 同源）：q1 重写——改为按报文判定归属连接，四个选项分别是命令、状态行应答、属性清单应答与文件数据块；q2 保留——原题「推出去、拉回来」的方向链与三条真实误解成立，本轮只改难度标签与用时，未动题面；q3 重写——改为在一封含图片的具体邮件上逐项判定（多选），两项正确项分别落在 ASCII 前提与解码责任，去掉长度优势；q4 保留——原题端口、生命周期、发起方三要素判定成立，本轮只改难度标签与用时，未动题面；q5 重写——改为在邮件系统的存储与取信机制上判定（多选），去掉与 q1、q4 的同源复述。题号、assessmentId、taskId、nodeId、scope.fingerprint 均不变；难度标签由 1/2 改为按内容判定的 2/3。",
   "scope": {
     "fingerprint": "1689efebefb5",
     "scopeVersion": "v1",
@@ -27,39 +27,31 @@
     "pageNote": "讲解p277、习题p278起为计划所列页码，未核实具体题目，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "辨析 FTP 双连接的分工（控制连接传命令、数据连接传文件）与「控制信息带外传送」的含义" },
-    { "id": "G2", "text": "辨析 SMTP（推送发送）与 POP3/IMAP（拉取读取）的方向分工" },
-    { "id": "G3", "text": "辨析 SMTP 的 7 位 ASCII 前提与 MIME 扩展的关系" },
-    { "id": "G4", "text": "辨析 FTP 两条连接的端口（21/20）、生命周期与发起方，以及邮件服务器缓存的必要性" }
+    {
+      "id": "G1",
+      "text": "辨析 FTP 双连接的分工（控制连接传命令、数据连接传文件）与「控制信息带外传送」的含义"
+    },
+    {
+      "id": "G2",
+      "text": "辨析 SMTP（推送发送）与 POP3/IMAP（拉取读取）的方向分工"
+    },
+    {
+      "id": "G3",
+      "text": "辨析 SMTP 的 7 位 ASCII 前提与 MIME 扩展的关系"
+    },
+    {
+      "id": "G4",
+      "text": "辨析 FTP 两条连接的端口（21/20）、生命周期与发起方，以及邮件服务器缓存的必要性"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-30-cs-127-s2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2026-12-30-cs-127-s2-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2026-12-30-cs-127-s2-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "场景",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -67,10 +59,38 @@
       "estimatedMinutes": 1.5
     },
     {
+      "id": "h6-2026-12-30-cs-127-s2-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-30-cs-127-s2-q3",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
       "id": "h6-2026-12-30-cs-127-s2-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
@@ -80,27 +100,31 @@
     {
       "id": "h6-2026-12-30-cs-127-s2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G4", "G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第6章 应用层 → 6.3 FTP 及「邮件与FTP」本小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算：q1 逐项核对双连接分工与三个误读（备份说、编码说、冗余说）；q2 核对「推出去 SMTP、拉回来 POP3/IMAP」的方向链；q3 核对 7 位 ASCII 前提与 MIME 角色的三项夸大/反向误读；q4 逐要素核对 21/20 端口、全程/临时生命周期、客户/服务器发起方向；q5 逐项判定带外传送、服务器缓存意义、数据连接生命周期与「直接投递到对方主机」的错误。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题（正确项分布 1/3/0/2 共 4 个位置）、多选 1 题，与答案数一致；五题全部落在当日「邮件与FTP」小节范围内",
+    "method": "阶段二第 2 版逐题独立复核：q1 逐条判定四个报文是命令、状态行应答、属性清单应答还是文件数据，并核对它们分别落在控制连接与数据连接；q2 题面未改动，另按「推出去 SMTP、拉回来 POP3/IMAP」方向链复核三个错项（方向对调、以为只有 SMTP、以为 SMTP 只用于服务器间转发）；q3 逐项核对 SMTP 的 7 位 ASCII 前提、MIME 的增补与编码角色、接收端用户代理的解码责任、超限邮件被拒收或退回；q4 题面未改动，另按主动模式的端口 21/20、生命周期、发起方三要素复核；q5 在「谁保存、取信连到谁」两个问题上逐项核对，错因分别为点对点投递误解与取信对象搞错。另核对：四选项互异、单选 4 题各 1 项、多选 1 题 2 项、选项长度比均不超过 1.6、无位置指代、无超出「邮件与FTP」小节的概念。",
+    "result": "5 题答案与解析复核一致；q2、q4 题面未改动（保留），q1、q3、q5 实质改写；五题全部落在 brief 声明的「邮件与FTP」小节范围内，不测 DNS 与 HTTP（由 cs-127#0、cs-127#1 覆盖）。",
     "unverifiedFacts": [
       "王道指南 6.3 FTP 具体页码（讲解p277、习题p278起）与课后习题题号未逐题核实",
-      "「主动模式数据连接由服务器从 20 端口发起」为主动模式约定，被动模式（PASV）端口另行协商，题干已限定主动模式"
+      "「主动模式数据连接由服务器从 20 端口发起」为主动模式约定，被动模式（PASV）端口另行协商，题干已限定主动模式",
+      "q1 中的「文件属性清单走控制连接」依据 FTP 应答与文件内容的分工，属自编场景，未取自教材原题"
     ]
   },
   "prewritten": true,
