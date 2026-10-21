@@ -4,8 +4,8 @@
   "taskId": "h6:english-130#0",
   "assessmentId": "assess-h6-2026-10-29-english-130-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步为「沿上次书签只精读4句：先找主干，再对照精读解析」，题稿围绕自编4句考主干与基本成分识别。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改至考研中等及以上）：q2、q5 实质重写，q1、q3、q4 保留。manifest 逐题 difficulty：q2、q3 由 1 改为 2（简单题标签已废止，阶段一已判两题内容已达中等），其余三题仍为 2。q2 由「quickly 是什么成分」这一初中水平的副词识别，改为考修饰关系的层次归属：last spring 到底修饰从句谓语 joined、主句谓语 solved、从句宾语 the team 还是主句宾语 the problem，四个选项覆盖「同层修饰」「跨层误挂」「把状语当定语」「够不到主句」四条真实误解，必须先定主句谓语再把定语从句整体剥离才能定位；q5 由「泛泛的方法建议」改为对本卷 4 句的真实复看多选：四项分别要求回到具体句子做成分分析（主语与其后定语从句、双宾语与宾补的成对对照、剥离后主干仍成立、状语与宾补功能不同），正确集合为 2 真 2 假。材料仍为同一份自编 4 句（sharedText 未变），未引入任何真题原文或新章节。当日范围不变：customSource 与 scope.fingerprint（42aa4adb76a0）未动，taskId、nodeId、assessmentId 均保持原值，题目 id 不变。",
   "scope": {
     "fingerprint": "42aa4adb76a0",
     "scopeVersion": "v1",
@@ -52,7 +52,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
@@ -63,7 +63,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
@@ -96,11 +96,12 @@
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 拆分句1成分（主语 The engineer＋定语 young＋定语从句 who joined the team last spring；谓语 solved；宾语 the problem；状语 quickly），确认主干唯一；q2 确认 quickly 为副词作状语，不能修饰名词；q3 确认 in the garden 回答「在哪里」，为地点状语，且剥离后句2仍完整；q4 确认 captain 说明 him 的身份，为宾语补足语，并与句3 的双宾语结构对照区分；q5 逐项对照「找谓语→定主宾→剥离定状补→区分宾补」的精读顺序。四题共用同一份自编4句文本，无题干重复。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「句子主干与基本成分」范围内",
+    "method": "英语题按「答案必须能从给定文本唯一推出」逐项核对，不靠词表成员身份判断：q2 先切分句1 的层次——主句 The young engineer solved the problem ＋ 定语从句 who joined the team last spring，确认 last spring 位于从句内部且紧跟谓语 joined，四个选项分别对应同层修饰（真）、跨层误挂、状语当定语、够不到主句（假）；q5 逐条回四句验证：句1 主语为名词短语且后接定语从句（真）、句3 双宾语与句4 宾补成对对照（真）、句1 剥离后 The engineer solved the problem 仍成立（假项）、句2 的 in the garden 是地点状语而句4 的 captain 是宾补（假项）。",
+    "result": "五题答案与解析复核一致：q1=[2]、q2=[0]、q3=[3]、q4=[1]、q5=[0,1]。四选项互异；单选 4 题答案位置 2、0、3、1，多选 1 题答案 2 项，全卷正确项覆盖 0、1、2、3 四个下标；各题正确项平均长度 ÷ 错项平均长度分别为 0.97、1.01、0.67、1.59、1.03，均未超过 1.9；q2 与 q5 的题干在 drafts/task-quizzes 全库内无完全相同者；五题共用同一份 sharedText，未改动例句材料。",
     "unverifiedFacts": [
-      "黄皮书具体页码与当日精读文章未核实，manifest 留空",
-      "「沿上次书签」所指的具体文章篇目以用户当日阅读进度为准，本稿用自编4句覆盖同一能力点"
+      "「沿上次书签只精读4句」中的用户原始例句无法核对（materials 为自编例句，已如实标注非真题原文）",
+      "英语一历年真题解析中该小节的具体页码与题号未核实，manifest 留空",
+      "estimatedMinutes 按任务 5.5 分钟预算重新分配（q5 由 1.5 保持、其余各 1.0），只计答题用时；核对解析与订正时间未计入"
     ]
   },
   "prewritten": true,

@@ -4,8 +4,8 @@
   "taskId": "h6:math-002#r2",
   "assessmentId": "assess-h6-2027-01-02-math-002-r2-v1",
   "nodeId": "math-002",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮）；本小步为「代数与分式运算」的适用条件与易混点回看，题稿只测约分的非零前提、通分与最简公分母、二次三项式分解、分子分母同为零的辨析，不测分式方程与不等式。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改至考研中等及以上）：五题中 q3、q5 实质重写，q1、q2、q4 保留。q3 由「十字相乘一步分解 2x²−7x+3」改为求根法分解（算判别式 Δ=25、用带 2a 的求根公式定根 3 与 1/2、再把二次项系数 2 提出写成整数因式），错项分别对应「漏 2a」「漏提二次项系数 2」「符号全反」三条真实算错路径；q5 由「两条教材原话式正确陈述 + 两条结论复述」改为四条需逐条给依据的辨析命题（通分时被乘因式不得为零、0/0 与 0 的区别、通分分子须整体加括号、约分后定义域变小），正确集合由 3 真 1 假改为 2 真 2 假。当日范围不变：customSource 与 scope.fingerprint（376a658b291d）未动，taskId、nodeId、assessmentId 均保持原值，题目 id 不变。",
   "scope": {
     "fingerprint": "376a658b291d",
     "scopeVersion": "v1",
@@ -42,7 +42,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题全空，无任何已学证据；本稿为预写稿，前序任务（math-002#0）尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-02-math-002-r2-q2",
@@ -53,7 +53,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-02-math-002-r2-q3",
@@ -64,7 +64,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-02-math-002-r2-q4",
@@ -75,7 +75,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-02-math-002-r2-q5",
@@ -86,7 +86,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     }
   ],
   "totalEstimatedMinutes": 9.0,
@@ -96,11 +96,12 @@
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python + fractions.Fraction 在若干整数点逐一代入、精确比较两式是否恒等（不用浮点、不靠心算）：q1 比较 (x²−1)/(x−1) 与 x+1 在 x=2、3、0、−2 处相等，并在 x=1 处确认原式分母为零；q2 比较 1/(x−1)−1/(x+1) 与 2/(x²−1) 在 x=2、3、5、−3 处得 2/3、1/4、1/12、1/4，全部相等；q3 用判别式 49−24=25 求根 3 与 1/2，再以 2(x−3)(x−1/2) 得 (2x−1)(x−3)，并在 x=0、1、2、5、−2 处与 2x²−7x+3 比对；q4 比较 (x²−9)/(x²+x−12) 与 (x+3)/(x+4) 在 x=0、2、5、−2 处相等，并确认 x=3 时分母为零，另用 x=5 逐个排除三个干扰项。",
-    "result": "5 题答案与解析复核一致：q1=[0]；q2=[1]（2/(x²−1)）；q3=[3]（(2x−1)(x−3)）；q4=[2]（(x+3)/(x+4)）；q5=[0,1]。四选项互异，单选 4 题答案位置覆盖 0、1、3、2 四个下标；干扰项中的 (2x+1)(x−3)、(2x−3)(x+1)、(2x−1)(x+3) 在 x=0 处分别取值 −3、−3、−3 而原式取 3，均可排除。",
+    "method": "用 Python 3.14 + fractions.Fraction 精确复算本轮改动的两题，不作浮点等值判断：q3 先复算判别式 25 与两根 (7±5)/4 得 3 与 1/2，再把 2(x−3)(x−1/2) 展开还原为 2x²−7x+3，并逐个展开三个错项 (x−1)(x−6)=x²−7x+6、(x−3)(x−1/2)=x²−7x/2+3/2、(2x+1)(x−3)=2x²−5x−3，与原式逐项比对；q5 逐条判定：反例取 1/(x+1) 通分到 (x+1)(x+2)，在 x=−2 处被乘因子 (x+2)=0，原式有定义而通分式为 0/0；约去 x+1 的反例取 (x+1)/(x²−1)=1/(x−1)，原式定义域 x≠±1、化简式定义域 x≠1；通分分子须加括号的反例取 1/(x−1)−1/(x+1)，分子 (x+1)−(x−1)=2 而不写括号算得 0。",
+    "result": "五题答案与解析复核一致：q1=[0]、q2=[1]、q3=[1]（(2x−1)(x−3)）、q4=[2]（(x+3)/(x+4)）、q5=[1,2]。四选项互异；单选 4 题答案位置 0、1、1、2，多选 1 题答案 2 项，全卷正确项覆盖 0、1、2 三个下标；各题正确项平均长度 ÷ 错项平均长度分别为 1.02、0.92、1.00、1.00、1.00，均未超过 1.9；q3 与 q5 的题干与选项在 drafts/task-quizzes 全库内无完全相同者。",
     "unverifiedFacts": [
       "《零基础通关讲义》中「代数与分式运算」的具体页码与例题题号未核实，manifest 留空",
-      "二轮强化练习的实际题量与题型以用户持有版本为准"
+      "二轮强化练习的实际题量与题型以用户持有版本为准",
+      "estimatedMinutes 按任务 9.0 分钟预算重新分配（q3 由 1.5 提到 2.0、q5 由 1.5 提到 2.5），只计答题用时；核对解析与订正时间未计入"
     ]
   },
   "prewritten": true,

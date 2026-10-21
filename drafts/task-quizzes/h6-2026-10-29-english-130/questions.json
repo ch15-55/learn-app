@@ -24,17 +24,17 @@
     },
     {
       "id": "h6-2026-10-29-english-130-q2",
-      "prompt": "精读句1 中，quickly 是什么句子成分？",
+      "prompt": "精读句1 中，last spring 在句中修饰哪一部分、属于哪一层次？",
       "options": [
-        "定语，修饰 problem",
-        "宾语补足语，补充说明 problem",
-        "状语，修饰谓语 solved",
-        "主语的一部分"
+        "修饰定语从句的谓语 joined，属于从句内部的时间状语",
+        "修饰主句谓语 solved，属于主句内部的时间状语",
+        "修饰从句的宾语 the team，说明该团队成立的时间",
+        "修饰全句的宾语 the problem，说明该问题被提出的时间"
       ],
       "answers": [
-        2
+        0
       ],
-      "explanation": "证据句：\"The young engineer who joined the team last spring solved the problem quickly.\" quickly 位于句末，修饰谓语 solved，说明「解决得怎么样、多快」，是状语。「定语，修饰 problem」这一项不对：定语直接修饰名词（如句1 中 young 修饰 engineer），而 quickly 是副词，不能作定语，也不与 problem 紧邻搭配；「宾语补足语，补充说明 problem」这一项不对：补足语用于补充说明宾语的身份或状态（可对照句4 中 captain 补充说明 him 的身份），quickly 不说明 problem 的身份或状态；「主语的一部分」这一项不对：主语是 The engineer，quickly 与主语没有任何修饰关系。当前知识起作用的一步：判断一个成分是定语还是状语，先看它修饰的是名词还是动词/整个句子。复习定位：句子主干与基本成分 · 今天只读「先找主干，再对照精读解析」；把句1 的 young、who joined the team last spring、quickly 三个修饰成分分别标注为定语、定语从句、状语。",
+      "explanation": "证据句：\"The young engineer who joined the team last spring solved the problem quickly.\" last spring 紧跟在从句谓语 joined 之后，位置落在定语从句 who joined the team last spring 的内部，所以它修饰的是 joined，说明「加入是在去年春天」，属于从句内部的时间状语。「修饰主句谓语 solved，属于主句内部的时间状语」不对：主句谓语 solved 排在整个定语从句之后，last spring 与它之间隔着一个完整的关系从句，既不与 solved 同层，也不可能充当它的状语。「修饰从句的宾语 the team，说明该团队成立的时间」不对：the team 是 joined 的宾语，last spring 是状语而不是定语，句中也没有任何结构让这个时间短语去限定 the team；把状语当定语是中式英语里最常见的误判。「修饰全句的宾语 the problem，说明该问题被提出的时间」不对：the problem 是主句 solved 的宾语，last spring 位于定语从句之内，位置与层次上都够不到主句的宾语。当前知识起作用的一步：判断一个成分修饰谁，先定主句谓语 solved，再把定语从句整体剥离，剩下的 last spring 自然落在从句里——修饰关系由层次决定，不由离哪个名词近决定。复习定位：句子主干与基本成分 · 今天只读「先找主干，再对照精读解析」；把句1 的层次画出来：主句 The engineer solved the problem ＋ 定语从句 who joined the team last spring，再标出 last spring 属于从句内部、修饰谓语 joined。",
       "materials": {
         "sharedTextId": "h6-2026-10-29-english-130-text-1",
         "sharedText": "句1: The young engineer who joined the team last spring solved the problem quickly.\n句2: My grandmother reads the newspaper in the garden every morning.\n句3: The committee gave the students a clear answer.\n句4: They elected him captain last year.",
@@ -81,19 +81,18 @@
     },
     {
       "id": "h6-2026-10-29-english-130-q5",
-      "prompt": "找句子主干、识别基本成分时，下列做法正确的有？",
+      "prompt": "对句 1 至句 4，下列判断正确的有：",
       "options": [
-        "先定位谓语动词，再回溯它的主语、前伸它的宾语",
-        "定语、状语可以先剥离，剥离后剩下的主谓宾仍应讲得通",
-        "宾语补足语补充说明宾语的身份或状态，找主干时要把它与宾语区分开",
-        "主干必须保留句中全部修饰成分，否则句意一定会改变"
+        "句 1 的主语是名词短语，其后接定语从句 who joined the team last spring",
+        "句 3 与句 4 谓语后各接两个名词性成分，但句 3 是双宾语、句 4 是宾补",
+        "句 1 剥离 who 从句与 quickly 之后，剩下的主干便不再成立",
+        "句 2 的 in the garden 修饰 newspaper，与句 4 的 captain 作用相同"
       ],
       "answers": [
         0,
-        1,
-        2
+        1
       ],
-      "explanation": "正确项 0：谓语动词是句子的锚点，先找到它才能确定主语（在其前）与宾语（在其后），这是找主干的稳顺序。正确项 1：修饰成分剥离后核心仍应成立——句1 剥去 young、who joined the team last spring、quickly 后，The engineer solved the problem 仍完整；句2 剥去 in the garden、every morning 后，My grandmother reads the newspaper 仍完整。正确项 2：宾语补足语与宾语功能不同，如句4 \"They elected him captain last year.\" 中 him 是宾语、captain 补充说明 him 的身份，二者要分开标注。错误项 3：主干的意义在于「最简核心」，修饰成分提供细节而非主干本身，剥掉定语、状语句子依然成立（上面两句就是证据），说「必须保留全部修饰成分」是把主干与句子全貌混为一谈。当前知识起作用的一步：把「找谓语→定主宾→剥离定状补→区分宾补」连成固定顺序。复习定位：句子主干与基本成分 · 今天只读「沿上次书签只精读4句：先找主干，再对照精读解析」；把四句的主干各写一遍，对照精读解析检查遗漏。",
+      "explanation": "「句 1 的主语是名词短语，其后接定语从句 who joined the team last spring」正确：句1 的主语是 the young engineer 这个名词短语，后面由关系代词 who 引导定语从句 who joined the team last spring 修饰它，剥掉定语后主干是 The engineer solved the problem。「句 3 与句 4 谓语后各接两个名词性成分，但句 3 是双宾语、句 4 是宾补」正确：句3 The committee gave the students a clear answer 中 the students 与 a clear answer 都与 gave 直接搭配、彼此并列，是双宾语；句4 They elected him captain last year 中 captain 并不与 elected 并列搭配，而是补充说明 him 被选任后的身份，是宾语补足语。「句 1 剥离 who 从句与 quickly 之后，剩下的主干便不再成立」错误：剥离后 The engineer solved the problem 仍是完整的主谓宾，句意不变，这正是「主干」这一概念所要求的可检验性；quickly 修饰的是谓语 solved，与主句的宾语 the problem 并不构成限定关系。「句 2 的 in the garden 修饰 newspaper，与句 4 的 captain 作用相同」错误：句2 的 in the garden 回答的是「在哪里读」，是地点状语，修饰谓语 reads，与 newspaper 之间没有限定关系（the newspaper in the garden 才是否定式）；句4 的 captain 是宾语补足语，补充说明 him 的身份，与状语的功能完全不同，两者既不同类也不同层。当前知识起作用的一步：把「找谓语→定主宾→剥离定状→区分宾补与双宾语」连成固定顺序，再回到四句逐一验证。复习定位：句子主干与基本成分 · 今天只读「沿上次书签只精读4句：先找主干，再对照精读解析」；把四句的主干各写一遍，并给每处修饰成分标出它修饰的是哪一层的成分。",
       "materials": {
         "sharedTextId": "h6-2026-10-29-english-130-text-1",
         "sharedText": "句1: The young engineer who joined the team last spring solved the problem quickly.\n句2: My grandmother reads the newspaper in the garden every morning.\n句3: The committee gave the students a clear answer.\n句4: They elected him captain last year.",
