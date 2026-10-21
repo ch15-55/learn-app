@@ -72,6 +72,22 @@
     "LiveScheduleDeviceTest.runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession",
     "LiveScheduleDeviceTest.returningToTheForegroundUpdatesThePlanAndKeepsTheSameTaskId"
   ],
+  "refreshMechanisms": {
+    "foregroundOnStart": {
+      "path": "Root.kt ON_START -> StudyViewModel.reconcileSchedule() -> Repository.plan() -> refreshLiveSchedule(now)",
+      "measured": "回到前台后 14 毫秒完成重排（设备落盘 e02-foreground-refresh.txt：movedAfterMs=14）",
+      "note": "是 ON_START 本身生效，不是等到下一个 30 秒周期"
+    },
+    "inProcessPeriodic": {
+      "path": "StudyViewModel: while(isActive){ delay(30000); reconcileSchedule() }",
+      "measured": "进程存活时每 30 秒校正一次"
+    },
+    "notClaimed": [
+      "进程被杀后仍每 30 秒后台运行（未验收，不作承诺）",
+      "后台保活",
+      "冷启动首个 ON_START（此时快照可能未加载完成）"
+    ]
+  },
   "internalDestinationChannels": [
     { "key": "plan-unplaced:<日期>", "what": "近程计划当天放不下的内容", "evidence": "plan-unplaced.json" },
     { "key": "foundation-horizon:audit", "what": "全程方案每个基础与二轮单元的去向（状态+原因）", "evidence": "wallclock-rounds-summary.json" },

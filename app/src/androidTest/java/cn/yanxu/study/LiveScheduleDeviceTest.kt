@@ -13,6 +13,7 @@ import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
+import java.io.File
 import java.time.LocalDateTime
 
 /** Own in-memory Room DB: never clear the installed application's learning database. */
@@ -230,17 +231,27 @@ class LiveScheduleDeviceTest {
                 // 回到前台：ON_START 会触发 vm.reconcileSchedule()
                 scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
             }
+            val resumedAt = android.os.SystemClock.elapsedRealtime()
             // 等前台校正把任务排到当前时刻之后
             // （活跃进程每 30 秒也会校正一次，这里给足这个窗口）
             var moved = false
+            var movedAfterMs = -1L
             var tries = 0
             while (tries++ < 90) {
                 val snap = appRepo.snapshot()
                 val hit = snap.assignments.firstOrNull { it.taskId == fixtureId }
                 val internal = snap.record<List<String>>(LiveSchedule.UNPLACED).orEmpty()
-                if ((hit != null && hit.startMinute >= minute) || internal.contains(fixtureId)) { moved = true; break }
+                if ((hit != null && hit.startMinute >= minute) || internal.contains(fixtureId)) {
+                    moved = true
+                    movedAfterMs = android.os.SystemClock.elapsedRealtime() - resumedAt
+                    break
+                }
                 delay(500)
             }
+            // 落盘：回到前台之后多久才看到更新（用来区分"前台 ON_START 立刻校正"
+            // 和"活跃进程 30 秒周期校正"，两者不是一回事）。
+            File(app.getExternalFilesDir(null), "e02-foreground-refresh.txt")
+                .writeText("movedAfterMs=$movedAfterMs moved=$moved clock=$clock minute=$minute")
             // 读回同一个任务 ID
             val after = appRepo.snapshot()
             val task = after.tasks.firstOrNull { it.id == fixtureId }
