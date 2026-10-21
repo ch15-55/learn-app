@@ -4,8 +4,8 @@
   "taskId": "h6:net#keep#2027-W10",
   "assessmentId": "assess-h6-2027-03-11-net-keep-w10-v1",
   "nodeId": "cs-118",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围的薄弱点，题稿按本节点第 3 份角度（典型错误辨析）编写：逐条给出错误说法并辨析，素材（说法、数值）与既有稿（h6-2026-10-28-cs-118-1 封装专题、h6-2027-01-06-cs-118-r2 时延计算、r6 两稿）全部不同。",
+  "revision": 2,
+  "revisionNote": "阶段二审改（第 2/2 分片）：题号、assessmentId/taskId/nodeId、scope.fingerprint 全部未动。五题难度由 1 上调到 2。q1 由「辨认表述」重写为「定量比较」：2 km 链路、传播速率 2×10⁸ m/s、2000 B 报文、带宽 10→100 Mb/s，要分别算发送时延与传播时延再相加，四个数值选项各对应一条可复算的错误路径（1.61 ms＝总时延与带宽无关；0.16 ms＝漏掉传播时延；0.017 ms＝把总时延整体除以 10）。q2 由「公式辨认」重写为「算错在哪儿」：给出 500 B 报文与一段错误算式，四个选项分别是错因加正确数值（0.4 ms／0.05 ms／10 μs／0.4 s），量纲荒谬的干扰项全部换成可算的错值。q3 保留考点，三个过于明显的干扰项换成「责任错配给相邻层」「把定界责任推给物理层」「颠倒两层先后」。q4 去掉「正确/错误」前缀的前缀二分结构，改为具体协议设计的权衡判断（合并应用层与运输层的直接代价）。q5 把 100 ms 改成可自然算出的 0.1 ms（漏字节到比特换算，正确值 0.8 ms），错因改为确定陈述；台账建议的「总时延缩到 1/10」干扰项未采纳，因为 q1 已覆盖同一机制，避免同卷重复。",
   "scope": {
     "fingerprint": "16be28d70942",
     "scopeVersion": "v1",
@@ -36,24 +36,24 @@
     {
       "id": "h6-2027-03-11-net-keep-w10-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-11-net-keep-w10-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-11-net-keep-w10-q3",
@@ -63,41 +63,41 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-11-net-keep-w10-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-11-net-keep-w10-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G4", "G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点（分层、封装、时延与带宽时延积）易错说法；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 用传播时延公式（信道长度÷传播速率）核对带宽升级不影响传播速度；q2 核对发送时延公式（数据长度÷发送速率）与被冒用的传播公式；q3 沿五层核对封装动作，确认物理层无首部可加；q4 用「分层收益与代价」两面核对；q5 复算 1000×8 ÷ 10⁷ s = 0.8 ms（fractions.Fraction），确认错误说法项的实际值为 0.8 ms 而非 100 ms。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题；全部说法与既有稿不重复",
+    "method": "逐题独立复核并用 Python 精确复算（fractions 精确值）：q1 算发送时延 16000 bit ÷ 10×10⁶ bit/s = 1.6 ms、升级后 16000 ÷ 10⁸ = 0.16 ms，传播时延 2000 m ÷ 2×10⁸ m/s = 1×10⁻⁵ s = 0.01 ms，总时延 0.17 ms，并复算三个错值 1.61 ms（总时延不随带宽变）、0.16 ms（漏传播时延）、0.017 ms（总时延整体÷10）；q2 算 500 B = 4000 bit，4000 ÷ 10×10⁶ = 4×10⁻⁴ s = 0.4 ms，复算漏换算 500 ÷ 10×10⁶ = 5×10⁻⁵ s = 0.05 ms、误读成 kb/s 时 4000 ÷ 10⁴ = 0.4 s，并确认 2×10³ ÷ 2×10⁸ = 1×10⁻⁵ s = 10 μs 正是传播时延；q3 沿五层核对封装动作与四组责任归属；q4 逐条核对「合并层要自己实现会话与流控」与其余三条代价说法；q5 复算 1000 B = 8000 bit、8000 ÷ 10×10⁶ = 8×10⁻⁴ s = 0.8 ms，以及漏换算 1000 ÷ 10×10⁶ = 1×10⁻⁴ s = 0.1 ms（差 8 倍）。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；所有数值型错项都能由指定错误路径复算出精确值；五题全部落在当日「网络体系结构与性能」复看范围内",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空"
     ]

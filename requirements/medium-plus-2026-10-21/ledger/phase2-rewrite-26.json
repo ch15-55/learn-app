@@ -1,0 +1,2717 @@
+{
+ "groupId": "phase2-rewrite-26",
+ "agent": "phase2-worker（中心合并）",
+ "phase": 2,
+ "hashRule": "sha256(json.dumps(question, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\")))",
+ "beforeHashNote": "beforeHash 取自改写前快照；afterHash 由中心按同一口径对磁盘现文重算。",
+ "summary": {
+  "units": 11,
+  "questions": 70,
+  "mergedFrom": [
+   "phase2-rewrite-26.part-1.json",
+   "phase2-rewrite-26.part-2.json"
+  ]
+ },
+ "units": [
+  {
+   "dir": "h6-2026-11-10-math-011-s0",
+   "kind": "task",
+   "nodeId": "math-011",
+   "taskId": "h6:math-011#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-11-10-math-011-s0-q1",
+     "action": "重写",
+     "beforeHash": "b3e07a458256b7cc92fc87d20b4c3665cb3259c233ac725de6b74b46667eb210",
+     "afterHash": "77565cf0c71920ca876172fb7809e2121265bfeb03424f0e1e4ae4b1820d0de8",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "把「记住 lim(sin x/x)=1 的两个前提」改成角度制下的换算题：x 以度计时 lim(x→0) sin(2x)/x = π/90，必须先把 2x 度换算成 xπ/90 弧度再用标准形式；卡住「不管角度制直接套弧度制结论得 2」与「把 π/180 与 π/90 混淆」两条路径。",
+     "independentSolveAfter": "2x 度 = 2x·π/180 = xπ/90 弧度 ⇒ sin(2x)≈xπ/90 ⇒ 原式 = π/90。Python 复核：x=1e-6 时 sin(2x·π/180)/x = 0.034906585040，π/90 = 0.034906585040；同一式子按弧度制算得 1.999999999999（即错项「2」）。",
+     "optionTruthAfter": [
+      {
+       "text": "π/90",
+       "verdict": "true",
+       "why": "角度制下 2x 度 = xπ/90 弧度，sin(2x)≈xπ/90，除以 x 得 π/90。"
+      },
+      {
+       "text": "2",
+       "verdict": "false",
+       "why": "弧度制下的结论 lim(x→0) sin(2x)/x=2，题设给的是角度制，换算步骤被跳过。"
+      },
+      {
+       "text": "π/180",
+       "verdict": "false",
+       "why": "只把 x 度换算成 xπ/180 弧度，漏掉 sin 内部的系数 2，应为 2π/180=π/90。"
+      },
+      {
+       "text": "π/45",
+       "verdict": "false",
+       "why": "把 2x 度换算成 4x·π/180 弧度，系数 2 用了两次，4π/180=π/45。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标，四个选项互异且数值互不相等。",
+     "difficultyRationale": "关键推理是把「弧度制」这个前提从要背的结论变成必须执行的换算动作：先判断题设给的是角度制，再把角换算成弧度，最后套标准极限。错项「2」正是无条件套用弧度制结论的产物，只有真做了换算才能排除；错项「π/180」「π/45」分别对应漏乘系数 2 与系数重复使用。与考研真题对照：真题考的是在具体设定（角度制、趋近方向、单侧）下该式的取值，而不是问「这个极限的前提是什么」，本题把前提转为工具，属中档起步的内容判断为中等。",
+     "currentKnowledgeUse": "直接用到 G1（lim(sin x/x)=1 的两个前提）：「弧度制」这一条若不落到换算上，题目无法解答；G2 的凑系数在换算后同样成立。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python 数值复算（math.sin，x=1e-6）：sin(2x·π/180)/x = 0.034906585040 与 π/90 一致；弧度制对照值 1.999999999999 对应错项「2」；长度泄答比 1.20 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-11-10-math-011-s0-q2",
+     "action": "重写",
+     "beforeHash": "1587e7bf33b7ff4fcbb41b1edf0773e0f43cb3dfe938d4318cc5c942e8aab3f1",
+     "afterHash": "1da9a81227644460e8ac910b5f9f8a4a5d5be9c0e7c4e0b106524f022958b441",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "原题 lim(x→0) sin 3x/x 只需一步凑系数、且正确项是最短项；改成 lim(x→0) sin 2x/sin 3x，分子分母要同时凑系数，卡住「只凑一边」（得 2 或 1/3）与「系数取反」（得 3/2）三条路径。",
+     "independentSolveAfter": "sin 2x/sin 3x = [2·(sin 2x/2x)]/[3·(sin 3x/3x)] = (2/3)·(sin 2x/2x)/(sin 3x/3x) ⇒ 2/3。Python 复核：x=1e-6 时 sin(2x)/sin(3x) = 0.666666666667。",
+     "optionTruthAfter": [
+      {
+       "text": "2/3",
+       "verdict": "true",
+       "why": "两边同时凑系数后系数比为 2/3，两个标准极限都趋于 1。"
+      },
+      {
+       "text": "3/2",
+       "verdict": "false",
+       "why": "系数比取反，写成 3·(sin 3x/3x) 在上、2·(sin 2x/2x) 在下。"
+      },
+      {
+       "text": "2",
+       "verdict": "false",
+       "why": "只把分子凑成 2·(sin 2x/2x)，把分母的 sin 3x 当成 1，得 2·1/1=2。"
+      },
+      {
+       "text": "1/3",
+       "verdict": "false",
+       "why": "只把分母凑成 3·(sin 3x/3x)，把分子的 sin 2x 当成 1，得 1/3·1/1=1/3。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选 1 项，下标正确，四项互异。",
+     "difficultyRationale": "关键推理是识别「分子分母各有一个系数，必须同时提出」，两步之间有依赖：只处理一边就会得到 2 或 1/3，系数取反则得到 3/2，三条错路都需要真的动过手才能被排除，不能靠背一个数蒙对。与考研真题对照：真题的三角型极限几乎都带系数且要求把多余系数提到极限外，属基础到中档过渡；本题比单侧凑系数多出「两边同时处理」这一层，内容判断为中等。",
+     "currentKnowledgeUse": "用到 G2（把多余系数提到极限外），且必须同时作用于分子与分母，旧知识在此不是套用而是被检验。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 数值复算：x=1e-6 时 sin(2x)/sin(3x) = 0.666666666667（目标 2/3），x=1e-8 时 0.666666666666666；错项 2、1/3、3/2 的算式已在解析中逐步写出；长度泄答比 1.29 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-11-10-math-011-s0-q3",
+     "action": "保留",
+     "beforeHash": "dc57e9e1e5587b95eac3bcb16d2a6635c492251bd13a2997f20c5afeeb8ea3e8",
+     "afterHash": "dc57e9e1e5587b95eac3bcb16d2a6635c492251bd13a2997f20c5afeeb8ea3e8",
+     "problemCategory": "选项长度偏斜",
+     "status": "中等以上估计通过",
+     "changeSummary": "复核后未改：题干、选项、答案与解析逐条成立，长度泄答比 1.20 ≤ 1.6，未达必须修的阈值。",
+     "independentSolveAfter": "(1+2x)^(1/x) 配凑成 [(1+2x)^(1/(2x))]²，括号内令 u=2x 得 e，故为 e²。Python：x=1e-8 时 7.3890560254 对照 e²=7.3890560989。",
+     "answerCheck": "answers=[1] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "关键推理是配凑：要让 (1+ax)^(b/x) 的底数与指数互为倒数，须把 1/x 改写为 2·(1/(2x)) 再把平方提出；错项「e」「2e」「√e」分别是只套 e、系数位置搞错、配凑方向反了三种产物。与考研真题对照：带系数的指数型配凑属中档起步，内容判断为中等。",
+     "currentKnowledgeUse": "用到 G3/G4（指数型两种写法与通式 e^(ab) 的配凑），是当日核心目标之一。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python 数值复算 (1+2x)^(1/x) = 7.3890560254 对照 e² = 7.3890560989；长度泄答比 1.20 ≤ 1.6；解析四段与四项判真伪齐全。",
+     "optionTruthAfter": [
+      {
+       "text": "e",
+       "verdict": "false",
+       "why": "只套用 (1+x)^(1/x)→e，忽略括号内的一次项是 2x，指数要相应配成 2 倍；是「直接套 e」这一路径。"
+      },
+      {
+       "text": "e²",
+       "verdict": "true",
+       "why": "配凑成 [(1+2x)^(1/(2x))]² 后得 e²。"
+      },
+      {
+       "text": "2e",
+       "verdict": "false",
+       "why": "把指数上的系数 2 当成 e 的外面倍数，实际 2 要进 e 的指数；是「系数位置搞错」这一路径。"
+      },
+      {
+       "text": "√e",
+       "verdict": "false",
+       "why": "把 2 放到分母，等于算成 [(1+2x)^(1/(2x))]^(1/2)，配凑方向反了；是「配凑时开根号」这一路径。"
+      }
+     ]
+    },
+    {
+     "id": "h6-2026-11-10-math-011-s0-q4",
+     "action": "重写",
+     "beforeHash": "60590a79a2c7fa96acaee4f15377790ace0f3ddb1d51b51b59421e124773ac6a",
+     "afterHash": "e02b9f19382051c16b4eb2c386fd900c75e992eb7a0f0248f3c354da878746a0",
+     "problemCategory": "答案由长度暴露",
+     "changeSummary": "题干与正确答案 e^(−2) 不变，四个选项重写为同一「e 的 k 次方」形式（e 的 2 次方 / e 的 −1 次方 / e 的 −2 次方 / e 的 0 次方），消除旧版长度比 2.00 的泄答；四个错因各自对应一条可算出的错误路径。",
+     "independentSolveAfter": "通式 lim(x→∞)(1+a/x)^(bx)=e^(ab)：a=−1、b=2 ⇒ e^(−2)。Python 复核：x=1e8 时 (1−1/x)^(2x) = 0.135335280523，e^(−2) = 0.135335283237。",
+     "optionTruthAfter": [
+      {
+       "text": "e 的 2 次方",
+       "verdict": "false",
+       "why": "把底数的一次项当成正的 1，漏掉负号，即取 a=1、b=2。"
+      },
+      {
+       "text": "e 的 −1 次方",
+       "verdict": "false",
+       "why": "只取到 a=−1、b=1，漏掉指数上的系数 2。"
+      },
+      {
+       "text": "e 的 −2 次方",
+       "verdict": "true",
+       "why": "a=−1、b=2，通式 e^(ab)=e^(−2)；配凑法 [(1+(−1/x))^(−x)]^(−2) 同结果。"
+      },
+      {
+       "text": "e 的 0 次方",
+       "verdict": "false",
+       "why": "把「底数趋于 1」当成整个幂趋于 1（即 e^0=1），忽略指数 2x 也趋于无穷。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选 1 项，下标正确，四项数值互不相等。",
+     "difficultyRationale": "内容难度与 q3 同档（通式识别 + 负号 + 指数系数进 e 的指数），属中等；本题的旧版缺陷是正确项长达 6 字符而错项均值 3 字符，长度比 2.00，读者只挑最长选项即可得 2/3 正确率。改写后四项同构同长（8/9/9/8 字符，长度比 1.08），长度不再泄答，思维要求不变。",
+     "currentKnowledgeUse": "用到 G4（通式 (1+a/x)^(bx)→e^(ab)）与 G3 的底数一次项识别，负号处理仍在当日范围内。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python 数值复算：(1−1/x)^(2x) 在 x=1e8 时 = 0.135335280523，与 e^(−2)=0.135335283237 一致；长度泄答比实测 1.08 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-11-10-math-011-s0-q5",
+     "action": "重写",
+     "beforeHash": "534e88976d71735cc35762b38e195f2c4a91cbb8b314220d5f0b2ebde7354e9a",
+     "afterHash": "f402e12817d3ef7c83ee63bde51f56be753c74d180284fe4875d4217440d056b",
+     "problemCategory": "与前四题泄题",
+     "changeSummary": "保留多选结构与答案集合 {0,1,2}，把三条正确表述换成不在前四题出现的新素材（负系数的一次项 (1−x)^(1/x)=e^(−1)、三角型拆项 (sin 5x−sin 3x)/x=2、指数型乘积 (1+3/x)^(2x)=e⁶），错误项改为 (1−1/x)^x 被误判为等于 e；使 q5 不再复述 q1–q4 的结论。",
+     "independentSolveAfter": "逐条：①(1−x)^(1/x) 按 (1+ax)^(b/x)→e^(ab) 取 a=−1、b=1 得 e^(−1)（Python：x=1e-6 时 0.367879257221 对照 e^(−1)=0.367879441171）；②(sin 5x−sin 3x)/x = 5−3 = 2（x=1e-6 时 1.999999999984）；③(1+3/x)^(2x) 取 a=3、b=2 得 e⁶（x=1e8 时 403.4287603890 对照 403.4287934927）；④(1−1/x)^x = e^(−1) ≠ e（x=1e8 时 0.367879437484），故该条为错项。",
+     "optionTruthAfter": [
+      {
+       "text": "lim(x→0)(1−x)^(1/x)=e^(−1)，底数里的一次项是 −x 时 e 的指数取 −1",
+       "verdict": "true",
+       "why": "(1+ax)^(b/x)→e^(ab) 中 a=−1、b=1，得 e^(−1)。"
+      },
+      {
+       "text": "lim(x→0)(sin 5x − sin 3x)/x=2，两个系数分别相减后提到极限外",
+       "verdict": "true",
+       "why": "拆项凑系数后得 5·1−3·1=2。"
+      },
+      {
+       "text": "lim(x→∞)(1+3/x)^(2x)=e⁶，指数是底数一次项系数与指数系数的乘积",
+       "verdict": "true",
+       "why": "(1+a/x)^(bx)→e^(ab) 中 a=3、b=2，得 e⁶。"
+      },
+      {
+       "text": "lim(x→∞)(1−1/x)^x=e，与 lim(x→∞)(1+1/x)^x=e 是同一个结论",
+       "verdict": "false",
+       "why": "按通式 a=−1、b=1 应得 e^(−1)，底数一次项的符号变了 e 的指数就必须变。"
+      }
+     ],
+     "answerCheck": "answers=[0,1,2] 与独立判定一致；多选 3 项在允许区间内，下标 0 起始、互异，四项互异。",
+     "difficultyRationale": "四条表述都是新素材，做完后仍须逐条现算：负系数要进 e 的指数、三角型要拆两项凑系数、指数型要把两个一次项系数相乘，错误项则要真正用通式才能否定（照抄 e 会中招）。与考研真题对照：真题多选不会把同卷前面的答案再当选项列一遍，旧版正是这种泄题；改写后 q5 收口的是「系数与符号怎么进 e 的指数」这一条通式规律，内容判断为中等（多选三项，含一条必错的辨析）。",
+     "currentKnowledgeUse": "四项覆盖 G1–G4：负系数的一次项（G3/G4）、三角型拆项凑系数（G2）、指数型通式的系数乘积（G4）。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python 数值复算四条表述（x=1e-6 与 x=1e8）：0.367879257221、1.999999999984、403.4287603890、0.367879437484；长度泄答比 0.94 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/math/math-026.json",
+   "kind": "node",
+   "nodeId": "math-026",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "math-026-q1",
+     "action": "重写",
+     "beforeHash": "1f016eae0c0add9fbfaa6121b115df34d9c842f4f3315cc54e399de11ff7623c",
+     "afterHash": "fe560799fceac0a51db3c90fe67b180b7b6079e13e6be3ad439c06c4bf31661a",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "原题是把 FTC 第一部分原样套一次（difficulty=1 已被判废止）；改成前提与边界辨析：f 在 (0,1] 连续、f(0)=0 时，F(x)=∫₀ˣf(t)dt 的可导性与连续性分别如何，四个选项各配一个反例，卡住「f(0) 决定 F′(0)」「f 不连续 ⇒ F 不可导」「可积 ⇒ 可导」三条路径。difficulty 由 1 改为 2。",
+     "independentSolveAfter": "f 在 (0,1] 连续 ⇒ F 在 (0,1] 可导且 F′(x)=f(x)（FTC 第一部分）；f 可积 ⇒ |F(x+h)−F(x)|≤M|h| ⇒ F 在 [0,1] 连续。反例复算：f(t)=1(t>0), f(0)=0 ⇒ F(x)=x ⇒ F′(0)=1≠f(0)=0；f(t)=t(t>0), f(0)=0 ⇒ F(x)=x²/2 ⇒ F′(0)=0 存在；f(t)=1(0≤t≤1/2), 0(1/2<t≤1) ⇒ F(x)=x (x≤1/2)、F(x)=1/2 (x>1/2)，x=1/2 处左右导数 1 与 0，F 不可导。",
+     "optionTruthAfter": [
+      {
+       "text": "F 在 (0,1] 上可导且 F′(x)=f(x)，且 F 在 [0,1] 上连续",
+       "verdict": "true",
+       "why": "FTC 的两种表述：连续 ⇒ 可导且 F′=f；可积 ⇒ 连续。"
+      },
+      {
+       "text": "由 f(0)=0 可知 F′(0)=0，故 F 在 0 处可导",
+       "verdict": "false",
+       "why": "f(0) 的单点值不进入积分，反例 f(t)=1(t>0), f(0)=0 给出 F′(0)=1≠0。"
+      },
+      {
+       "text": "f 在 0 处不连续，所以 F 在 0 处一定不可导",
+       "verdict": "false",
+       "why": "反例 f(t)=t(t>0), f(0)=0 给出 F(x)=x²/2，F′(0)=0 存在。"
+      },
+      {
+       "text": "f 在 [0,1] 上可积，所以 F 在 [0,1] 上可导",
+       "verdict": "false",
+       "why": "反例 f 在 1/2 处跳变时 F(x)=x（x≤1/2）、1/2（x>1/2），在 1/2 处不可导。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选 1 项，下标正确，四项互异。",
+     "difficultyRationale": "关键推理是把 FTC 的两条结论按前提强度分层（连续⇒可导、可积⇒连续），并意识到 f 的单点取值与 F 的导数无关；三个错项分别对应「单点值决定导数」「不连续必不可导」「可积即可导」三种真实误解，都必须靠反例才能排除，不能靠背定义。与考研真题对照：数一/数二选择题里「变上限积分在 f 不连续处的可导性」属标准中档辨析点，本题内容判断为中等。",
+     "currentKnowledgeUse": "直接考本节两条定理的适用边界：连续是可导的前提、可积是连续的前提，考点落在前提条件辨析而不是公式代入。",
+     "estimatedMinutes": 1.8,
+     "verification": "三个反例逐一代入求导验证（解析中已写出 F 的显式表达式）；check_quiz_rework 口径：难度分布 {1:0, 2:7, 3:3}、答案位置分布 {0:2,1:2,2:2,3:2}、选项长度比 1.58 ≤ 2.2、长度泄答比 1.41 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-026-q2",
+     "action": "重写",
+     "beforeHash": "5f17a7e4336a6b20cedacf9662b2315488458b33becc61d5f40cb3890bff1b36",
+     "afterHash": "6180901575318ee62a0bd5b272746603dc6017c9179b70a4faeea0c9665362cf",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "原题是 ∫₀¹x²dx 的机械求值（difficulty=1 已废止）；改成几何意义辨析：曲线 y=x² 与直线 y=x 围成图形的面积，必须先求交点、再判上下界、再作差积分，卡住「只积一条曲线」（1/2、1/3）与「两块面积相加」（5/6）三条路径。difficulty 由 1 改为 2。",
+     "independentSolveAfter": "交点 x²=x ⇒ x=0,1；[0,1] 上 x−x²=x(1−x)≥0，直线在上；面积 = ∫₀¹(x−x²)dx = 1/2−1/3 = 1/6。Python fractions.Fraction 复算：Fraction(1,2)−Fraction(1,3)=Fraction(1,6)；错项 5/6 = Fraction(1,2)+Fraction(1,3) = Fraction(5,6)。",
+     "optionTruthAfter": [
+      {
+       "text": "1/2",
+       "verdict": "false",
+       "why": "只积了直线下的面积 ∫₀¹x dx = 1/2，漏掉抛物线部分。"
+      },
+      {
+       "text": "1/3",
+       "verdict": "false",
+       "why": "只积了抛物线下的面积 ∫₀¹x² dx = 1/3，漏掉直线部分。"
+      },
+      {
+       "text": "1/6",
+       "verdict": "true",
+       "why": "交点定区间、判上下界后作差：1/2−1/3=1/6。"
+      },
+      {
+       "text": "5/6",
+       "verdict": "false",
+       "why": "把两块面积相加 1/2+1/3=5/6，而围成图形的面积是上界减下界。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选 1 项，下标正确，四项互异且数值互不相等。",
+     "difficultyRationale": "关键推理有三步且互相依赖：求交点定积分区间、判上下界、最后作差而不是相加；三个错项都来自不同的建模失误（漏一条曲线、加不減、把绝对面积相加），学生必须先画出上下界才能排除。与考研真题对照：定积分求平面图形面积是考研数一/数二高频中档题，本题要求先定交点并判上下界，属中等。",
+     "currentKnowledgeUse": "使用本节的牛顿-莱布尼茨公式与定积分的几何意义（面积=上界减下界），几何意义是本节点可检验的核心。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python fractions.Fraction 复算：1/2−1/3=1/6，1/2+1/3=5/6；选项长度全为 3 字符，max/min=1.0 ≤ 2.2，长度泄答比 1.00 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-026-q3",
+     "action": "保留",
+     "beforeHash": "4462179bce1e05aee19cad2046a9af2be3fc1438517b33e7993f9165d1e17b30",
+     "afterHash": "4462179bce1e05aee19cad2046a9af2be3fc1438517b33e7993f9165d1e17b30",
+     "problemCategory": "定义原句识别",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：四条判断逐条成立，多选答案集合 {0,2,3} 与解析一致。",
+     "independentSolveAfter": "f 连续 ⇒ F 可导且 F′=f；f 可积 ⇒ |F(x+h)−F(x)|≤M|h| ⇒ F 连续；定积分的积分变量是哑变量。",
+     "answerCheck": "answers=[0,2,3] 与独立判定一致；多选 3 项在允许区间内，下标 0 起始、互异。",
+     "difficultyRationale": "关键推理是把 FTC 的两种表述分层：②（把 f 记成 f′）是最具迷惑性的误记，③还需要不等式估计支撑而非纯定义。与考研真题对照：数一/数二选择题中「变上限积分的可导性与连续性」是标准中档辨析点，内容判断为中等。",
+     "currentKnowledgeUse": "四项全部落在「微积分基本定理」本节：FTC 的两种表述与哑变量约定，未超纲。",
+     "estimatedMinutes": 1.8,
+     "verification": "③的连续性用 |F(x+h)−F(x)|≤M|h| 复核，②用「求一次导还原 f、再求一次导才得 f′」的层次否定；长度泄答比 0.78 ≤ 1.6。",
+     "optionTruthAfter": [
+      {
+       "text": "连续函数的变上限积分可导且导数为 f(x)",
+       "verdict": "true",
+       "why": "FTC 第一部分，条件与结论都对，导数还原的是被积函数本身。"
+      },
+      {
+       "text": "d/dx∫ₐˣf(t)dt = f′(x)",
+       "verdict": "false",
+       "why": "把被积函数与它的导函数弄混；本题只求一次导，正确结果是 f(x)，再求一次导才是 f′(x)。"
+      },
+      {
+       "text": "可积函数的变上限积分仍然连续",
+       "verdict": "true",
+       "why": "由 |F(x+h)−F(x)|≤M|h| 可得 f 可积即 F 连续，这比①的结论更弱但覆盖更广。"
+      },
+      {
+       "text": "定积分的值与积分变量记号无关",
+       "verdict": "true",
+       "why": "积分变量是哑变量，换名不改变被积函数与区间，积分值不变。"
+      }
+     ]
+    },
+    {
+     "id": "math-026-a1",
+     "action": "保留",
+     "beforeHash": "68efaf2613a5ab46b5968ec08011b301798ec41f775103e4483e355a70a58def",
+     "afterHash": "68efaf2613a5ab46b5968ec08011b301798ec41f775103e4483e355a70a58def",
+     "problemCategory": "公式直接代入",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：链式法则与显式积分两路一致，四个错因与所标值一一对应。",
+     "independentSolveAfter": "d/dx∫₀^(x²)sin t dt = sin(x²)·2x；显式 F(x)=1−cos(x²) 求导同结果，x=1 时两法同为 2sin 1。",
+     "answerCheck": "answers=[1] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "关键推理是识别「上限是 x 的函数」并据此乘上限导数，两步之间有依赖；错项分别捕捉漏乘、把原函数当被积函数、拿上限当上限导数三条路径，其中「拿上限当上限导数」最隐蔽。与考研真题对照：变上限积分求导（上限为 x²）属基础到中档过渡的常见题型，内容判断为中等。",
+     "currentKnowledgeUse": "实质使用本节点的「变上限积分求导 + 上限是函数时的链式法则」，是当日范围的核心。",
+     "estimatedMinutes": 1.5,
+     "verification": "双路独立验证：链式法则 2x·sin(x²)，显式积分 F(x)=1−cos(x²) 求导同结果；长度泄答比 1.11 ≤ 1.6。",
+     "optionTruthAfter": [
+      {
+       "text": "sin(x²)",
+       "verdict": "false",
+       "why": "只做了上限代入、漏乘上限导数 2x；是「代上限就收工」这一路径，也是本题最常见的错法。"
+      },
+      {
+       "text": "2x sin(x²)",
+       "verdict": "true",
+       "why": "代上限得 sin(x²)，再乘上限导数 2x，两步齐全。"
+      },
+      {
+       "text": "2x cos(x²)",
+       "verdict": "false",
+       "why": "把被积函数 sin t 的原函数 −cos t 当成被积函数本身再求导，函数与符号都错；是「先求原函数再乘上限导数」的顺序错。"
+      },
+      {
+       "text": "x² sin(x²)",
+       "verdict": "false",
+       "why": "把上限 u=x² 本身当成导数因子，真实的上限导数是 2x；是「拿上限当上限导数」这一路径。"
+      }
+     ]
+    },
+    {
+     "id": "math-026-a2",
+     "action": "微修",
+     "beforeHash": "5e5e8141030458040b291289da512e3ae2dfb0f4b2d1fb3da279b8b65c163379",
+     "afterHash": "d2c3b47feedc4ed429838d00d35bc8cc9ade50ecdc9ca01055f3c07fe58459cf",
+     "problemCategory": "学术错误",
+     "changeSummary": "解析错因与选项值不自洽：原解析称「把 a²+a 读成 a²=9 后的开方结果」根本推不出 3。改为「把 a²+a 里的 +a 读成 −a，方程变成 a²−a=6，解得 a=3」，并补上回代 ∫₀³(2x+1)dx=12≠6 的反证。题干、选项与答案不变。",
+     "independentSolveAfter": "∫₀ᵃ(2x+1)dx = a²+a = 6 ⇒ a²+a−6=0 ⇒ (a+3)(a−2)=0 ⇒ a=2（舍去 −3）。Python fractions.Fraction 复算：2²+2=6 ✓，3²+3=12≠6（错项 3 的来源），1²+1=2≠6，6²+6=42≠6。",
+     "optionTruthAfter": [
+      {
+       "text": "3",
+       "verdict": "false",
+       "why": "把 a²+a 的 +a 读成 −a 得 a²−a=6，解得 a=3；回代得 12≠6，与题设矛盾。"
+      },
+      {
+       "text": "6",
+       "verdict": "false",
+       "why": "把积分值 6 当成 a 本身；a=6 时积分为 42。"
+      },
+      {
+       "text": "1",
+       "verdict": "false",
+       "why": "a=1 时积分为 2，远小于 6。"
+      },
+      {
+       "text": "2",
+       "verdict": "true",
+       "why": "a²+a=6 的两根 2 与 −3 中，由 a>0 取 2，回代 4+2=6 ✓。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "内容难度不变且合格：含参定积分方程须先积出关于 a 的表达式、解一元二次、再按 a>0 舍根并回代，第三步（舍根与回代）是多数学生漏掉的一步，错项 3 现在对应一条真正可达的错误路径。与考研真题对照：含参积分方程 + 条件取舍属考研数一/数二中档题型，内容判断为中等。",
+     "currentKnowledgeUse": "使用本节的牛顿-莱布尼茨公式与「上限为未知参数的定积分方程」这一本节方法；一元二次求根属先前已学内容。",
+     "estimatedMinutes": 1.8,
+     "verification": "Python fractions.Fraction 复算 a=2→6、a=3→12、a=1→2、a=6→42；错项 3 的错误路径已写成可核算的 a²−a=6；解析四段齐全，长度泄答比 1.00 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-026-a3",
+     "action": "重写",
+     "beforeHash": "5feaceace63321f2334ebd5c0e0b870d7aaa129fe6db8f09c74c37e68757c397",
+     "afterHash": "a7e994575f5b9d3da8411e961efa32930ede0ce1ef08be75c0b4524094b2b1c1",
+     "problemCategory": "情境不承载推理",
+     "changeSummary": "原题 v(t)=t²+1 在 [0,2] 上恒正，位移与路程没有差别，情境不承载推理；改成 v(t)=t−1 在 [0,3] 上变号，问路程，必须先求零点 t=1 再分段取绝对值积分，卡住「位移当路程」（1.5）、「只算一段」（2、0.5）三条路径。",
+     "independentSolveAfter": "零点 t=1；∫₀³|t−1|dt = ∫₀¹(1−t)dt + ∫₁³(t−1)dt = 1/2 + 2 = 5/2 = 2.5 米。Python fractions.Fraction 复算：seg1 = 1−1/2 = 1/2，seg2 = (9/2−3)−(1/2−1) = 2，合计 5/2；位移 ∫₀³(t−1)dt = 9/2−3 = 3/2。",
+     "optionTruthAfter": [
+      {
+       "text": "2.5 米",
+       "verdict": "true",
+       "why": "分段取绝对值后 1/2+2=5/2。"
+      },
+      {
+       "text": "1.5 米",
+       "verdict": "false",
+       "why": "算的是位移 ∫₀³(t−1)dt = 9/2−3 = 3/2，负面积被相抵。"
+      },
+      {
+       "text": "2 米",
+       "verdict": "false",
+       "why": "只算 t=1 之后的 ∫₁³(t−1)dt = 2，漏掉前半段。"
+      },
+      {
+       "text": "0.5 米",
+       "verdict": "false",
+       "why": "只算 t=1 之前的 ∫₀¹(1−t)dt = 1/2，漏掉后半段。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选 1 项，下标正确，四项互异。",
+     "difficultyRationale": "关键推理是建模之后的符号判断：速度在 t=1 变号，位移与路程必须分开，答路程就必须在零点处分段并对负段取绝对值。错项 1.5 是「位移当路程」这一最常见的直觉误用，三个错项分别对应相抵、漏前半段、漏后半段，都需要真的分段才能暴露。与考研真题对照：变号速度下的位移与路程是考研数一/数二的中档题型，本题内容判断为中等。",
+     "currentKnowledgeUse": "使用本节的牛顿-莱布尼茨公式与「分段处理变号」的方法，并用上定积分的物理意义。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions.Fraction 复算：1/2+2=5/2，位移 3/2，单段 2 与 1/2；选项长度 [5,5,3,5]，max/min=1.67 ≤ 2.2，长度泄答比 1.15 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-026-a4",
+     "action": "保留",
+     "beforeHash": "577bea6122b2352930dc2be758d97ddb110e6c3ec5239b6a202bdfce3a8ba55f",
+     "afterHash": "577bea6122b2352930dc2be758d97ddb110e6c3ec5239b6a202bdfce3a8ba55f",
+     "problemCategory": "学术错误",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：F(x)=x³/3−x 的代值、求导、极值与奇偶性判断逐条成立。",
+     "independentSolveAfter": "F(1)=1/3−1=−2/3；F′(x)=x²−1；F′(1)=0 且左右由负变正 ⇒ x=1 为极小值点；F(2)=2/3 与 F(−2)=−2/3 互为相反数，故不等。",
+     "answerCheck": "answers=[0,1,2] 与独立判定一致；多选 3 项在允许区间内，下标 0 起始、互异。",
+     "difficultyRationale": "关键推理是把同一个变上限积分当作三种角色使用；最有迷惑性的错误路径是④，须真正写出 F(x)=x³/3−x 才能否定「F 是偶函数」的直觉。与考研真题对照：这种「变上限积分 + 极值判定 + 对称性误判」组合属考研数一/数二中档偏上题型，内容判断为中等。",
+     "currentKnowledgeUse": "实质使用本节点两半：FTC 求导与牛顿-莱布尼茨求值，并合成到同一函数上分析；极值判据属已学工具。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions.Fraction 复算 F(1)=−2/3、F(2)=2/3、F(−2)=−2/3 与导数变号；长度泄答比 1.10 ≤ 1.6。",
+     "optionTruthAfter": [
+      {
+       "text": "F(1)=−2/3",
+       "verdict": "true",
+       "why": "F(1)=1³/3−1=−2/3，直接代入。"
+      },
+      {
+       "text": "F′(x)=x²−1",
+       "verdict": "true",
+       "why": "FTC 第一部分，导数还原被积函数。"
+      },
+      {
+       "text": "F 在 x=1 处取得极小值",
+       "verdict": "true",
+       "why": "F′(1)=0 且导数在 1 两侧由负变正，是极小值点；注意 x=−1 是极大值点。"
+      },
+      {
+       "text": "F(2)=F(−2)",
+       "verdict": "false",
+       "why": "F(2)=2/3 而 F(−2)=−2/3，二者互为相反数；错在把 F 当成偶函数，根源是 F 含 x³/3 的奇函数项加一次项。"
+      }
+     ]
+    },
+    {
+     "id": "math-026-c1",
+     "action": "微修",
+     "beforeHash": "38a2c48a6f43160642cba0de269b204ceb87947a0de8f0fff9628c01809c9e8e",
+     "afterHash": "ff18ff4e068d99a427648e7fb426d1c37d101e061beaa5ecbc45e6c14c073d34",
+     "problemCategory": "解析有错（按 AUDIT_CRITERIA 第一节口径不计通过）",
+     "changeSummary": "题干、选项与答案不变，只修两处错因：原解析称「把 e^(x²) 与 eˣ 混为一谈」推不出 e²，改为「把上限项 e^(x²)·2x 在 x=1 处的值 2e 误读成 e²」；「0」一项补上「F(1)=e−e=0 是函数值不是导数」的辨析。",
+     "independentSolveAfter": "F(x)=∫ₓ^(x²)eᵗdt = e^(x²)−eˣ ⇒ F′(x)=2xe^(x²)−eˣ ⇒ F′(1)=2e−e=e。Python 复核 2*math.e − math.e − math.e ≈ 0（误差 < 1e-12）；x=1 时 e^(x²)=e≠e²，说明原错因确实推不出 e²。",
+     "optionTruthAfter": [
+      {
+       "text": "2e",
+       "verdict": "false",
+       "why": "只算上限 x² 那一项，漏减下限 x 的贡献 eˣ。"
+      },
+      {
+       "text": "e²",
+       "verdict": "false",
+       "why": "把上限项 e^(x²)·2x 在 x=1 处的值 2e 误读成 e²；x=1 时 e^(x²)=e≠e²。"
+      },
+      {
+       "text": "e",
+       "verdict": "true",
+       "why": "F′(1)=2e−e=e，上下限两项都算且符号正确。"
+      },
+      {
+       "text": "0",
+       "verdict": "false",
+       "why": "上下限只在 x=1 这一瞬间相等，导数是极限过程；F(1)=e−e=0 是函数值不是导数。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "内容难度不变且合格：上下限都含 x 的变上限积分要先拆成两个标准形，上限项乘上限导数 2x、下限项取负并乘下限导数 1，符号与系数两步都易错；最有迷惑性的仍是「看到 x=1 时上下限相等就以为积分为 0」。与考研真题对照：上下限皆变且被积函数为指数的变上限积分是考研数一/数二较难题型的标准形态，内容判断为较难。",
+     "currentKnowledgeUse": "直接考查本节点核心：变上限积分求导在上下限皆为函数时的完整形式，属当日范围内、未超纲。",
+     "estimatedMinutes": 2.2,
+     "verification": "双路独立验证：拆项求导 2xe^(x²)−eˣ 在 x=1 处 = 2e−e = e（Python 浮点误差 < 1e-12）；显式 F(x)=e^(x²)−eˣ 求导同结果；长度泄答比 0.60 ≤ 1.6。",
+     "status": "学术通过"
+    },
+    {
+     "id": "math-026-c2",
+     "action": "保留",
+     "beforeHash": "ac29803cc37fc00fc7379a47e86e096849c0b0b8cf9256a8b7fbedf187ef9a89",
+     "afterHash": "ac29803cc37fc00fc7379a47e86e096849c0b0b8cf9256a8b7fbedf187ef9a89",
+     "problemCategory": "公式直接代入",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：分段积分与几何面积两路一致，四个错因可核算。",
+     "independentSolveAfter": "∫₀³|x−1|dx = ∫₀¹(1−x)dx + ∫₁³(x−1)dx = 1/2 + 2 = 5/2；几何核对：两块直角三角形面积 1/2 与 2。",
+     "answerCheck": "answers=[1] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "关键推理是先找变号点 x=1 再分两段积分；最容易漏的是「负面积相抵」的直觉（错项 3/2 正是把 ∫(x−1) 当答案）。与积分面积结合属考研数一/数二高频中档题型，内容判断为中等。",
+     "currentKnowledgeUse": "使用本节点「牛顿-莱布尼茨 + 分段处理变号」的常规方法，属当日范围。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions.Fraction 复算 seg1=1/2、seg2=2、合计 5/2，几何面积核对一致；长度泄答比 1.00 ≤ 1.6。",
+     "optionTruthAfter": [
+      {
+       "text": "3/2",
+       "verdict": "false",
+       "why": "忽略绝对值直接算 ∫₀³(x−1)dx = 9/2−3 = 3/2，把 [0,1] 上的负面积与 [1,3] 上的正面积相抵；是「不拆段、负面积相消」这一路径。"
+      },
+      {
+       "text": "5/2",
+       "verdict": "true",
+       "why": "分段后 1/2+2=5/2，与几何面积一致。"
+      },
+      {
+       "text": "1/2",
+       "verdict": "false",
+       "why": "只算了 [0,1] 这一段，漏掉 [1,3] 上面积为 2 的大三角形；是「只算到第一个零点就停」这一路径。"
+      },
+      {
+       "text": "9/2",
+       "verdict": "false",
+       "why": "把被积函数当成 x，算的是 ∫₀³x dx=9/2，既丢了平移也丢了绝对值；是「连被积函数都读错」这一路径。"
+      }
+     ]
+    },
+    {
+     "id": "math-026-c3",
+     "action": "保留",
+     "beforeHash": "a1bfe04ecf36bd8e3636f6697c6abbe26715476cbb6b3054c7011421c6efe445",
+     "afterHash": "a1bfe04ecf36bd8e3636f6697c6abbe26715476cbb6b3054c7011421c6efe445",
+     "problemCategory": "公式直接代入",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：设常数 A 后的一次方程解法与回代检验均成立。",
+     "independentSolveAfter": "A=∫₀¹f(t)dt 为常数 ⇒ A=1/2+2A ⇒ A=−1/2；回代 f(x)=x−1 时 ∫₀¹(x−1)dx=−1/2 与 A 自洽。",
+     "answerCheck": "answers=[3] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "关键推理是识别「∫₀¹f(t)dt 与 x 无关，是常数 A」，再代回两边同积分得一次方程并回代检验；学生若不先「设 A」就无从下手。与考研真题对照：把隐式定义方程化为显式属中档偏难，内容判断为中等偏较难。",
+     "currentKnowledgeUse": "使用本节点的牛顿-莱布尼茨公式与「定积分是数」这一核心认识，方法（设常数代回再积分）是本节方法论。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python fractions.Fraction 复算三条错源 A=−1/3、−2/3、−1/6 与正确值 −1/2，并回代验证恒等式；长度泄答比 1.00 ≤ 1.6。",
+     "optionTruthAfter": [
+      {
+       "text": "−1/3",
+       "verdict": "false",
+       "why": "把 ∫₀¹x dx 误算成 1/3（那是 ∫₀¹x²dx），方程变成 A=1/3+2A ⇒ A=−1/3；是「基本积分值记错」这一路径。"
+      },
+      {
+       "text": "−2/3",
+       "verdict": "false",
+       "why": "把 ∫₀¹x dx 误算成 2/3（与 ∫₀¹√x dx 混淆），方程变成 A=2/3+2A ⇒ A=−2/3；同属记错基本积分值。"
+      },
+      {
+       "text": "−1/6",
+       "verdict": "false",
+       "why": "把 ∫₀¹1dx 误算成 2，方程变成 A=1/2+4A ⇒ A=−1/6；是「常数项的积分长度算错」这一路径。"
+      },
+      {
+       "text": "−1/2",
+       "verdict": "true",
+       "why": "A=1/2+2A ⇒ A=−1/2，回代自洽。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-01-26-math-050-s0",
+   "kind": "task",
+   "nodeId": "math-050",
+   "taskId": "h6:math-050#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-01-26-math-050-s0-q1",
+     "action": "重写",
+     "beforeHash": "7a31f1ad7e057a85d23f21c5bec6cfe0f032576e9b8676cd8417c880a1f8fc78",
+     "afterHash": "bca951acdd01308ff8a76d6bd65af0c5317b1a675665c7cadad1403a2b6dd12d",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "原题只套「左列数=右行数、结果左行×右列」两条规则，且两个错项近似重复；改成 A 为 m×n、B 为 n×m 且 m≠n 的设定，要求对 AB 与 BA 各做一次可行性判断并各取一次阶数，卡住「阶数不同就不可乘」「以为 AB=BA」「结果阶数取成 n×n」三条路径。",
+     "independentSolveAfter": "AB = (m×n)(n×m) 内维 n=n 成立 ⇒ m×m；BA = (n×m)(m×n) 内维 m=m 成立 ⇒ n×n；m≠n 故两个乘积阶数不同，不可能相等。",
+     "optionTruthAfter": [
+      {
+       "text": "AB 存在且为 m×m 矩阵，BA 存在且为 n×n 矩阵",
+       "verdict": "true",
+       "why": "两次可行性判断都通过，阶数分别取左行×右列。"
+      },
+      {
+       "text": "AB 与 BA 阶数相同，因此 AB = BA",
+       "verdict": "false",
+       "why": "m≠n 时阶数本就不同（m×m 与 n×n），且阶数不同的矩阵谈不上相等。"
+      },
+      {
+       "text": "AB 存在但 BA 不存在，因为两个乘积的内维不同",
+       "verdict": "false",
+       "why": "AB 的内维 n=n、BA 的内维 m=m，两个都恰好匹配。"
+      },
+      {
+       "text": "AB 与 BA 都存在，且阶数都是 n×n 矩阵",
+       "verdict": "false",
+       "why": "结果的行只由左矩阵行数决定、列只由右矩阵列数决定，AB 是 m×m、BA 是 n×n。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选 1 项，下标正确，四项互异。",
+     "difficultyRationale": "关键推理是同一套规则要在两个乘积上各用一遍，并且 m≠n 这个条件真正参与推理：它既否掉「阶数相同」，也让「BA 不存在」这一错觉站不住脚。错项 2 与错项 4 分别对应「阶数相同即相等」和「结果阶数取错」，都必须做过两次判断才能排除。与考研真题对照：真题会在给定具体矩阵时要求同时判断 AB 与 BA 的关系或阶数，纯背两条规则的题不会单独出现，本题属中档起步，内容判断为中等。",
+     "currentKnowledgeUse": "直接使用 G1（乘法可行条件与结果阶数），并要求把它应用到两个乘积上，是当日范围的核心目标。",
+     "estimatedMinutes": 2.0,
+     "verification": "按「左列数=右行数、结果左行×右列」逐步复算 AB 与 BA（m×m 与 n×n），并核对 m≠n 的推论；长度泄答比 1.21 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-26-math-050-s0-q2",
+     "action": "重写",
+     "beforeHash": "b483b323a54b854b050bbd797064c6e4b3b27c51088a6f6f6ac67e9ba5df1c9d",
+     "afterHash": "3ebe3dcc56ed0a71ae692f6460b35872b9d63adec69ee75b016e0b613675ccb7",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "原题是 2×2 的四个二阶内积机械计算，且与 q4 的三阶内积同型换皮；改成含参矩阵的连乘题 (AB)²，需先算 AB 再连乘一次，并与 (BA)² 对比；错项覆盖 (BA)²、只乘一次、逐元素平方三条可算路径。",
+     "independentSolveAfter": "A=[[1,a],[0,1]]、B=[[0,1],[1,0]] ⇒ AB=[[a,1],[1,0]] ⇒ (AB)²=[[a²+1,a],[a,1]]；BA=[[0,1],[1,a]] ⇒ (BA)²=[[1,a],[a,a²+1]]，a≠0 时二者不等。Python fractions.Fraction 取 a=0、2、3/2、−1 四组逐一复算，结果全部吻合；逐元素平方为 [[a²,1],[1,0]]。",
+     "optionTruthAfter": [
+      {
+       "text": "[[a²+1, a], [a, 1]]",
+       "verdict": "true",
+       "why": "先算 AB=[[a,1],[1,0]]，再连乘一次得 (AB)²=[[a²+1,a],[a,1]]。"
+      },
+      {
+       "text": "[[1, a], [a, a²+1]]",
+       "verdict": "false",
+       "why": "算成了 (BA)²：BA=[[0,1],[1,a]]，(BA)²=[[1,a],[a,a²+1]]，与 (AB)² 一般不等。"
+      },
+      {
+       "text": "[[a, 1], [1, 0]]",
+       "verdict": "false",
+       "why": "只乘了一次，把 AB 本身当成了 (AB)²。"
+      },
+      {
+       "text": "[[a², 1], [1, 0]]",
+       "verdict": "false",
+       "why": "把每个元素各自平方，没有做行乘列的内积。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选 1 项，下标正确，四项互异。",
+     "difficultyRationale": "关键推理是含参连乘中的次序跟踪：学生必须把 AB 与 BA 都算到底，才能判断 (AB)² 与 (BA)² 并不相等；只做一次乘法（错项 3）或把乘法退化成逐元素相乘（错项 4）都会得到形式上很像的矩阵。与考研真题对照：真题常给含参矩阵要求算 (AB)² 并与 (BA)² 比较，属中档题型；本题与同卷 q4（三阶内积）在数值结构与思维动作上错开，内容判断为中等。",
+     "currentKnowledgeUse": "直接使用 G2（行乘列内积），并把「乘法次序不可交换」从结论变成计算结果，是当日范围的核心。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python fractions.Fraction 精确复算 a=0、2、3/2、−1 四组：AB、(AB)²、BA、(BA)² 与逐元素平方全部吻合；长度泄答比 1.10 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-26-math-050-s0-q3",
+     "action": "保留",
+     "beforeHash": "4667a18631ad1d194a9f0ba04638ad8b3b709c3ce8985fc703c5af5228f5753f",
+     "afterHash": "4667a18631ad1d194a9f0ba04638ad8b3b709c3ce8985fc703c5af5228f5753f",
+     "problemCategory": "干扰项荒谬",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：AB=O 而 BA≠O 的定位与解析逐条成立。",
+     "independentSolveAfter": "A=[[1,0],[0,0]]、B=[[0,0],[1,0]] ⇒ AB=O，BA=[[0,0],[1,0]]≠O。",
+     "answerCheck": "answers=[2] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "关键推理是必须分别算两次乘积才能定位「零因子在哪一侧」；最有迷惑性的错误路径是错项「AB 为零矩阵，BA 也为零矩阵」，对应「AB=O 推出 BA=O」这一真实误解。与考研真题对照：线代选择题考过「AB=O 是否推出 BA=O」，属中档辨析，内容判断为中等。",
+     "currentKnowledgeUse": "直接考查 G3（乘法不满足交换律、AB=O 不能推出 BA=O），是当日核心目标。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python fractions.Fraction 复算 AB=[[0,0],[0,0]]、BA=[[0,0],[1,0]]；长度泄答比 1.04 ≤ 1.6。",
+     "optionTruthAfter": [
+      {
+       "text": "AB 为零矩阵，BA 也为零矩阵",
+       "verdict": "false",
+       "why": "把「一边为零」推广成「两边都为零」；A 的第二行全零只保证 AB 全零，与 BA 无关；是「零因子位置不分左右」这一路径。"
+      },
+      {
+       "text": "AB 与 BA 都不为零矩阵",
+       "verdict": "false",
+       "why": "没实际计算：A 的第二行全零已经保证 AB 全零。"
+      },
+      {
+       "text": "AB 为零矩阵，BA 不为零矩阵",
+       "verdict": "true",
+       "why": "AB=O 而 BA=[[0,0],[1,0]]≠O，说明 AB=O 不推出 BA=O。"
+      },
+      {
+       "text": "AB 不为零矩阵，BA 为零矩阵",
+       "verdict": "false",
+       "why": "把两者结论对调，实际是 AB 为零、BA 不为零。"
+      }
+     ]
+    },
+    {
+     "id": "h6-2027-01-26-math-050-s0-q4",
+     "action": "微修",
+     "beforeHash": "b4f662de1f12b36171ade65cd7b4b2517c5ef2647b8f119b95514f000ac6243b",
+     "afterHash": "09685cf60c286c89b0fe730474dddb307695c27665ed92b7543270f7fe63425f",
+     "problemCategory": "错因与选项数值不匹配",
+     "changeSummary": "题干与正确答案不变；原错项「[[5,2],[5,6]]」的错因（把 0+1+3 算成 6）算不出 6，与选项不自洽。改为「[[5,2],[5,5]]」，错因写成「误取 B 的第一列 (1,2,1) 与 A 的第二行 (0,1,3) 作内积，得 0·1+1·2+3·1=5」，可精确算出 5。",
+     "independentSolveAfter": "A=[[1,2,0],[0,1,3]]、B=[[1,0],[2,1],[1,1]] ⇒ AB=[[5,2],[5,4]]（Python fractions.Fraction 复算一致）。错源复算：(2,1) 漏 3·1 得 2；误取 B 的第一列 (1,2,1) 得 0·1+1·2+3·1=5；两列对调得 [[2,5],[4,5]]；正确 (2,2)=0·0+1·1+3·1=4。",
+     "optionTruthAfter": [
+      {
+       "text": "[[5, 2], [2, 4]]",
+       "verdict": "false",
+       "why": "算 (2,1) 时漏掉 3·1，得到 0+2+0=2。"
+      },
+      {
+       "text": "[[5, 2], [5, 5]]",
+       "verdict": "false",
+       "why": "算 (2,2) 时误取 B 的第一列 (1,2,1)，得 0·1+1·2+3·1=5。"
+      },
+      {
+       "text": "[[2, 5], [4, 5]]",
+       "verdict": "false",
+       "why": "把正确结果的两列对调；它不是 BA，BA 应是 3×3。"
+      },
+      {
+       "text": "[[5, 2], [5, 4]]",
+       "verdict": "true",
+       "why": "四个三阶内积逐一算得 5、2、5、4。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立判定一致；单选 1 项，下标正确，四项互异。",
+     "difficultyRationale": "内容难度不变且合格：三阶内积要把三个乘积全加上，漏一项或取错列都会错，错项分别捕捉这两种失误且都不是荒谬项；本次只把不自洽的错因修成可核算的一条，不降低推理要求。与考研真题对照：真实真题给 3×3 乘法并要求识别错误算法，本题给 2×3·3×2，略浅但属中档，内容判断为中等。",
+     "currentKnowledgeUse": "直接考查 G2 的三阶内积，属当日范围。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions.Fraction 复算 AB=[[5,2],[5,4]]，并逐条复算三个错源（2、5、行列对调）；长度泄答比 1.00 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-26-math-050-s0-q5",
+     "action": "保留",
+     "beforeHash": "1fa251ffcad8fcb4316640c7219298096bb0f58dfa566c19b070051153838f82",
+     "afterHash": "1fa251ffcad8fcb4316640c7219298096bb0f58dfa566c19b070051153838f82",
+     "problemCategory": "定义原句识别",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：转置次序反转与反例均成立。",
+     "independentSolveAfter": "元素级定义给出 (AB)ᵀ=BᵀAᵀ；反例 A=[[1,0],[0,0]]、B=[[0,1],[0,0]] 时 AB=[[0,1],[0,0]]、BA=O。",
+     "answerCheck": "answers=[0,1,2] 与独立判定一致；多选 3 项在允许区间内，下标 0 起始、互异。",
+     "difficultyRationale": "关键推理是①必须用元素级定义理解「次序反转」，④要自己构造反例才能否定；与考研真题对照：转置性质与乘积次序是考研线代选择题的标准中档辨析点，内容判断为中等。",
+     "currentKnowledgeUse": "直接考查 G4（转置与数乘运算律，特别是 (AB)ᵀ 的次序反转），是当日核心目标。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 精确复算反例与转置结论；长度泄答比 0.88 ≤ 1.6。",
+     "optionTruthAfter": [
+      {
+       "text": "(AB)ᵀ = BᵀAᵀ，因子次序要反过来",
+       "verdict": "true",
+       "why": "由元素级转置的定义直接得到，次序反转是核心。"
+      },
+      {
+       "text": "(A + B)ᵀ = Aᵀ + Bᵀ",
+       "verdict": "true",
+       "why": "两者都是逐元素运算，顺序可换。"
+      },
+      {
+       "text": "(kA)ᵀ = kAᵀ",
+       "verdict": "true",
+       "why": "数乘逐元素作用，换位不改变。"
+      },
+      {
+       "text": "同阶方阵 A、B 恒有 AB = BA",
+       "verdict": "false",
+       "why": "同阶只保证两个乘积都有意义；A=[[1,0],[0,0]]、B=[[0,1],[0,0]] 时 AB=[[0,1],[0,0]]、BA=O。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-02-26-cs-084-r2",
+   "kind": "task",
+   "nodeId": "cs-084",
+   "taskId": "h6:cs-084#r2",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-02-26-cs-084-r2-q1",
+     "action": "重写",
+     "beforeHash": "b4a6a7d746a0204f8e9afa2d6e779d460a0db63c378f424ccef9f9dbdc665f2a",
+     "afterHash": "6cc63868c676f456b9ab7abb59160fde7cbe9ef403b9340c35c56b9fc52f30aa",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "原题是 k=i(i−1)/2+j 的一次正向代入，条件全由题干给足；改成定位上三角元素 A[3][6]：必须先用对称性 a[3][6]=a[6][3] 对调下标再套公式，与 q2 的反向定位错开；错因重写为三条可核算路径（旧版「21」项的错因推不出 21）。",
+     "independentSolveAfter": "A[3][6] 在上三角 ⇒ 对调为 A[6][3] ⇒ k=6×5/2+3=18。Python 整数复算：6×5//2+3=18、3×2//2+6=9（不对调）、6×5//2+6=21（列号取 6）、6×5//2=15（只算行累计）。",
+     "optionTruthAfter": [
+      {
+       "text": "18",
+       "verdict": "true",
+       "why": "对调成 A[6][3] 后 k=6×5/2+3=18。"
+      },
+      {
+       "text": "9",
+       "verdict": "false",
+       "why": "不换算下标，直接把 (3,6) 代入公式 3×2/2+6=9；上三角在 B 中没有位置。"
+      },
+      {
+       "text": "21",
+       "verdict": "false",
+       "why": "对调后把列号也取成 6，等于求 A[6][6] 的位置 6×5/2+6=21。"
+      },
+      {
+       "text": "15",
+       "verdict": "false",
+       "why": "只算了第 6 行之前的累计 6×5/2=15，漏掉行内序号 3。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选 1 项，下标正确，四项数值互不相等。",
+     "difficultyRationale": "关键推理是第一步的判断：A[3][6] 的行号小于列号，不在下三角里，必须依对称性对调后才谈得上下标；不做这一步的错项 9 算的是一个在 B 中根本不存在的元素。三个错项分别对应「不对调」「对调后列号取错」「只算行首累计」，都要求真的动手定位才能排除。与考研真题对照：真题中「对称矩阵只存一半时给上三角元素求存储位置」是常见中档题型，内容判断为中等。",
+     "currentKnowledgeUse": "实质用到 G1（对称性依据与读上三角时交换下标）与 G2（下三角按行优先下标映射），是当日两个核心目标的合成。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 整数复算四个数值 18/9/21/15 及其来源算式；长度泄答比 1.20 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-26-cs-084-r2-q2",
+     "action": "微修",
+     "beforeHash": "374020bfb093aabcba354d1835ac7f5a39aa6278ef1acc49a071e36d6ee215e7",
+     "afterHash": "18186e682b5e951b35628c2bbde135e5523d8b2ed8e363ad584c9d0d048c6ac9",
+     "problemCategory": "错因措辞不严谨",
+     "changeSummary": "题干、选项与答案不变；只把「A[5][5]」这一项的错因改写为严格对应：「行首偏移取成了第 5 行之前的累计 10（少算一整行），按 10+5=15 定位，落在位置 15 而不是 20」。",
+     "independentSolveAfter": "行末累计 1,3,6,10,15,21；15<20≤21 ⇒ i=6，j=20−15=5 ⇒ A[6][5]；正推 6×5/2+5=20。错源位置复算：A[5][5]=10+5=15、A[6][6]=15+6=21、A[7][4]=21+4=25。",
+     "optionTruthAfter": [
+      {
+       "text": "A[5][5]",
+       "verdict": "false",
+       "why": "行首偏移取成第 5 行之前的累计 10，按 10+5=15 定位，落在位置 15 而非 20。"
+      },
+      {
+       "text": "A[6][5]",
+       "verdict": "true",
+       "why": "15<20≤21 定位到第 6 行，行内序号 20−15=5，正推 15+5=20 与题设一致。"
+      },
+      {
+       "text": "A[6][6]",
+       "verdict": "false",
+       "why": "行内序号取到行末 6，得 15+6=21。"
+      },
+      {
+       "text": "A[7][4]",
+       "verdict": "false",
+       "why": "行首累计误取 21（第 6 行末）后又加列号，得 21+4=25，多跨一整行。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "内容难度不变且合格：两步有依赖的反推，先用行末累计 15、21 夹住 k=20，再用 k 减上一行末累计求列号，两步必须用同一套下三角约定；四个错项分别对应「行偏移少一行」「行内序号算到行末」「行首累计取成行末后又加列号」，学生不能靠背一个数字蒙对。与考研真题对照：真题中「已知压缩后第 k 个元素反求 i、j」属常见中等题型，内容判断为中等。",
+     "currentKnowledgeUse": "直接用到 G2 与 G3（下三角按行优先下标映射、由一维下标反推二维下标、行末累计 i(i+1)/2），属真实使用当前知识。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python 复算三角形数 1,3,6,10,15,21 与四个错源位置 15、21、25；长度泄答比 1.00 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-26-cs-084-r2-q3",
+     "action": "微修",
+     "beforeHash": "f8c07fdb13e562baf0d3a20d1efe4146dbce0d4c04d7854bf7bf26d0f188b8c6",
+     "afterHash": "5348b47106f4f23eca3078ac2ec0db088613dbcb5060e609c47336a13926ad81",
+     "problemCategory": "解析措辞多此一语",
+     "changeSummary": "题干、选项与答案不变；把解析里「a[i][j]=a[j][i]（i≠j 时）」改为「（对角线元素平凡成立）」，避免被读成「对角线不成立」；并把最后一句「复习定位」与 q1 统一为同一具体动作。",
+     "independentSolveAfter": "对称性给出 a[i][j]=a[j][i]，故上三角元素在下三角有同值副本，读 i<j 时交换为 (j,i) 再套下三角公式；三个错项分别把依据换成有序性、下三角全零、相邻推算，均与对称性无关。",
+     "optionTruthAfter": [
+      {
+       "text": "依据是矩阵元素按行递增，读取时用行号直接定位",
+       "verdict": "false",
+       "why": "把对称性换成有序性，与能否省掉一半存储无关。"
+      },
+      {
+       "text": "依据是下三角全为零，读取上三角时按零元素处理",
+       "verdict": "false",
+       "why": "混淆对称矩阵与上三角矩阵；对称矩阵下三角一般非零。"
+      },
+      {
+       "text": "依据是 a[i][j]=a[j][i]，读上三角时交换下标",
+       "verdict": "true",
+       "why": "对称性给出上三角与下三角的同值对应，交换下标正是其直接用法。"
+      },
+      {
+       "text": "依据是上三角可由对角线元素推算，读取时相邻取值",
+       "verdict": "false",
+       "why": "混淆对称矩阵与三对角矩阵；对称性给的是行列互换相等。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "内容难度不变且合格：要把「依据」与「读取做法」两层同时对上，三个错项分别是学生真实混淆过的相邻概念（有序矩阵、上三角矩阵、三对角矩阵），不是荒谬项。与考研真题对照：408 真题在「对称矩阵压缩的依据/单元数/下标」上的干扰项也多为上述相邻概念的混淆，本题难度与之一致，内容判断为中等。",
+     "currentKnowledgeUse": "直接考 G1（对称性依据 a[i][j]=a[j][i] 与读上三角时交换下标的做法），依据与做法互为条件。",
+     "estimatedMinutes": 1.0,
+     "verification": "与教材定义逐项比对（对称性含对角线平凡情形）；无外部争议，未引用未核实的一手资料；长度泄答比 1.30 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-26-cs-084-r2-q4",
+     "action": "重写",
+     "beforeHash": "c4f4f91a4b8287aaaa1a688f7e29b6407d415bd41b6f3b0410a2f8858ac1981c",
+     "afterHash": "ed17e82822ff1dbc4b654908e0b9223a6e248267eabda0f741136619287bc0cb",
+     "problemCategory": "多选 3/4 正确项猜中率偏高",
+     "changeSummary": "由「3 真 1 假」改为「2 真 2 假」，答案集合由 [0,1,2] 改为 [0,1]：保留「单元数 n(n+1)/2」为真项，新增「第 i 行在 B 中的单元区间 [i(i−1)/2+1, i(i+1)/2]」为真项，把「仍可用 k=i(i+1)/2+j 定位」改为干扰项（行末累计被误当行首偏移），并把「任何矩阵去掉主对角线都能压一半」写实为干扰项。",
+     "independentSolveAfter": "第 i 行之前累计 i(i−1)/2，本行 i 个元素 ⇒ 区间 [i(i−1)/2+1, i(i+1)/2]，i=6 时 [16,21]（Python 复算一致）；单元数 n(n+1)/2：n=8→36、n=12→78；而 k=i(i+1)/2+j 用的是行末累计值，定位不到目标元素。",
+     "optionTruthAfter": [
+      {
+       "text": "n 阶对称矩阵只存下三角（含对角线）时，共需 n(n+1)/2 个单元",
+       "verdict": "true",
+       "why": "第 i 行存 i 个元素，累加得 n(n+1)/2，n=8 时 36、n=12 时 78。"
+      },
+      {
+       "text": "按行优先存放下三角时，第 i 行的元素在 B 中占据的单元区间是 [i(i−1)/2+1, i(i+1)/2]",
+       "verdict": "true",
+       "why": "行首偏移 i(i−1)/2 加本行 i 个元素，右端点即行末累计 i(i+1)/2。"
+      },
+      {
+       "text": "压缩后仍可用 k=i(i+1)/2+j 直接定位第 i 行第 j 个元素",
+       "verdict": "false",
+       "why": "i(i+1)/2 是行末累计值，元素自身的下标公式是 k=i(i−1)/2+j。"
+      },
+      {
+       "text": "任何 n 阶矩阵去掉主对角线后都能压缩成原来的一半空间",
+       "verdict": "false",
+       "why": "压缩依据是 a[i][j]=a[j][i]，一般矩阵丢掉的上三角无法还原。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立判定一致；多选 2 项在允许区间内，下标 0 起始、互异，四项互异。",
+     "difficultyRationale": "两条真项分别要求从「逐行元素个数」推出单元数与「行首偏移+本行元素个数」推出区间，不是复述结论；两个错项是学生真实持有的误解（把行末累计当行首偏移、一般矩阵也能压一半），后者与对称性前提直接冲突。与考研真题对照：408 真题多选常见「n 阶对称矩阵压缩后的单元数/存储量/下标公式」组合判断，本题与之同型；两条真项要求现推而非背，随机选 2 项的猜中率也从约 1/6 变为约 1/6 且不再有 3/4 的高猜中率，内容判断为中等。",
+     "currentKnowledgeUse": "用到 G1（对称性依据）与 G4（单元数与前提条件），并直接考「公式可用的前提」与行区间的推导，属真实使用当前知识。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算第 6 行区间 [16,21]、n=8→36、n=12→78；四项长度 [35,55,36,27]，max/min=1.96 ≤ 2.2，长度泄答比 1.43 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-26-cs-084-r2-q5",
+     "action": "微修",
+     "beforeHash": "7048fe7d069b73c666008e538b2da20997b1024fe8818796f13bdbc134ce0cca",
+     "afterHash": "10612af4737599c4f5327bc4cab934551d05bf2e6adefd685f2bc1df1626f159",
+     "problemCategory": "与 q4 首项结论轻度重复",
+     "changeSummary": "情境由 10 阶换成 12 阶并改用精确分数，避免与 q4 的「n(n+1)/2 个单元」指向同一结论；答案由 45% 改为 11/24，干扰项改为保存比例 13/24、只留对角线 11/12、近似一半 1/2。",
+     "independentSolveAfter": "完整 12×12=144 个单元，压缩后 12×13/2=78 个，节省 66 个，66/144=11/24（Python fractions.Fraction 复算一致）；保存比例 78/144=13/24；只留对角线 (144−12)/144=132/144=11/12；11/24 与 1/2 相差 1/24。",
+     "optionTruthAfter": [
+      {
+       "text": "11/24",
+       "verdict": "true",
+       "why": "(144−78)/144 = 66/144 = 11/24。"
+      },
+      {
+       "text": "13/24",
+       "verdict": "false",
+       "why": "算的是压缩后保留下来的比例 78/144，把「保存了多少」当成「节省了多少」。"
+      },
+      {
+       "text": "11/12",
+       "verdict": "false",
+       "why": "把压缩理解成只保留主对角线上的 12 个元素，(144−12)/144=11/12。"
+      },
+      {
+       "text": "1/2",
+       "verdict": "false",
+       "why": "把「n 较大时接近一半」当成精确值，n=12 时 11/24 与 1/2 仍差 1/24。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选 1 项，下标正确，四项互异。",
+     "difficultyRationale": "内容难度不变且合格：必须先求压缩后单元数、再求节省量、再除以原单元数，并识别题目问的是节省而非保存；三个错项分别对应近似化、问反对象、误解压缩方式三条路径，学生不能只背「对称矩阵省一半」。与考研真题对照：408 压缩存储题常以「n 阶对称矩阵压缩后节省多少存储空间」的形式出现，属中等题，内容判断为中等。",
+     "currentKnowledgeUse": "用到 G4（压缩后单元数 n(n+1)/2 与节省比例，并说明压缩的前提条件），并用上 n 较小时「接近一半」不成立的边界判断。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python fractions.Fraction 复算 78、144、66/144=11/24、78/144=13/24、132/144=11/12；长度泄答比 1.15 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/cs/cs-090.json",
+   "kind": "node",
+   "nodeId": "cs-090",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "cs-090-q1",
+     "action": "重写",
+     "beforeHash": "29ff4ebe2386b95241f39151f59e2b8f1225234e9076cd6ceb98150dda3509c9",
+     "afterHash": "7a5fc42c887e6c9967c30995e100792a0437f94c2a4eb30fb0c256fc828c0fd6",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "原题只是背「树有 V−1 条边」（difficulty=1 已废止）；改成由生成树性质做推断：边 e 属于某棵生成树当且仅当删去 e 后图仍连通，须用「桥」这一判据证成并否定，干扰项覆盖「连通图每条边都在某棵生成树」「不同生成树边数可能不同」「边数是 |V|+1」三条真实误解。difficulty 由 1 改为 2。",
+     "independentSolveAfter": "e ∈ 某棵生成树 ⟺ e 不是桥 ⟺ G−e 仍连通：e 为桥时含 e 的树删掉 e 必断开；G−e 连通时取 G−e 的生成树再补 e 即得 G 的生成树。Python 穷举反例图（两个三角形共用顶点 c，公共边 c−d 为桥）：枚举全部 3 边生成树，均不含 c−d。",
+     "optionTruthAfter": [
+      {
+       "text": "只要 G 是连通图，G 中每条边都属于 G 的某一棵生成树",
+       "verdict": "false",
+       "why": "忽略了桥：两个三角形共用顶点构成的图里，公共边是桥，不属于任何生成树。"
+      },
+      {
+       "text": "e 属于 G 的某棵生成树，当且仅当从 G 中删去 e 后 G 仍然连通",
+       "verdict": "true",
+       "why": "e 在某棵生成树中 ⟺ e 不是桥 ⟺ G−e 连通，两个方向都有证明。"
+      },
+      {
+       "text": "G 的不同的生成树中所含的边数可能互不相同",
+       "verdict": "false",
+       "why": "生成树的边数恒为 V−1，与选哪些边无关。"
+      },
+      {
+       "text": "G 的每一棵生成树都恰好含有 |V|+1 条边",
+       "verdict": "false",
+       "why": "边数应是 |V|−1，把顶点数加 1 记错了。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立判定一致；单选 1 项，下标正确，四项互异。",
+     "difficultyRationale": "关键推理是「桥—生成树」这一对应关系，必须自己论证两个方向才能确认「当且仅当」；三个错项分别对应「连通即全部可入树」「边数可能不同」「边数记成 |V|+1」，都是学生真实持有的误解。与 408 考研真题对照：真题在生成树部分考过边数、唯一性、割性质与桥的辨析，本题属该档中档辨析，内容判断为中等。",
+     "currentKnowledgeUse": "使用本节点的生成树定义与性质（连通、无环、含全部顶点、边数 V−1），并把定义用于判断边与生成树的关系，属当日范围。",
+     "estimatedMinutes": 1.8,
+     "verification": "Python 枚举两个三角形共用顶点的 5 顶点图的全部 3 边生成树，确认公共边不在任何一棵中（反例有效）；check_quiz_rework 口径：难度分布 {1:0, 2:7, 3:3}、答案位置分布 {0:2, 1:3, 2:1, 3:2}、选项长度比 1.71 ≤ 2.2、长度泄答比 1.42 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-090-q2",
+     "action": "微修",
+     "beforeHash": "c4ac681439edcb5a929f8c89a677085ebe83f43f3ac4ff4b713ae79bf0519b4b",
+     "afterHash": "357b073dbac60451a6f5ac4a510d6118e61fdb549e395d9bc37f5e835c4ad427",
+     "problemCategory": "difficulty 标签与内容不符",
+     "changeSummary": "题干、选项与答案不变；difficulty 由 1 改为 2（与内容一致，简单题已废止），并在解析中补上具体的量级比较 E log₂E ≈ 5×10⁵×18.93 ≈ 9.5×10⁶ > V²=10⁶，使「Kruskal 排序代价低于 O(V²)」这一错项可被读者自行复算。",
+     "independentSolveAfter": "V=1000 ⇒ V²=10⁶；E=5×10⁵ ⇒ E log₂E ≈ 5×10⁵×18.93 ≈ 9.47×10⁶ > 10⁶，故稠密图上 Prim 的 O(V²) 更优，Kruskal 适合稀疏图。",
+     "optionTruthAfter": [
+      {
+       "text": "Prim，邻接矩阵实现为 O(V²)",
+       "verdict": "true",
+       "why": "稠密图上 O(V²)=10⁶ 优于 Kruskal 的 O(E log E)≈9.5×10⁶。"
+      },
+      {
+       "text": "Kruskal，排序代价低于 O(V²)",
+       "verdict": "false",
+       "why": "E≈V²/2 时 E log E = V² log V > V²，log 因子被漏掉才会这样判断。"
+      },
+      {
+       "text": "Kruskal，更适合稠密图",
+       "verdict": "false",
+       "why": "适用场景说反，Kruskal 适合稀疏图。"
+      },
+      {
+       "text": "Prim，在稀疏图上更优",
+       "verdict": "false",
+       "why": "同样说反，稀疏图上 Kruskal 的 O(E log E) 更省。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "内容难度合格且与标签修正后一致：先由 E≈V²/2 判定稠密，再写出两算法复杂度并代入具体量级比较；最有迷惑性的错误路径是「Kruskal 排序代价低于 O(V²)」，必须算出 9.5×10⁶ 与 10⁶ 的对比才能排除。与 408 考研真题对照：「给规模数字选算法并作复杂度比较」是 408 近年真题的常见中档题型，内容判断为中等。",
+     "currentKnowledgeUse": "使用本节点 Prim/Kruskal 的复杂度与适用密度，属当日范围。",
+     "estimatedMinutes": 1.8,
+     "verification": "Python 复算 V²=10⁶、E log₂E≈9.47×10⁶；长度泄答比与选项互异性复检通过。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-090-q3",
+     "action": "保留",
+     "beforeHash": "400333c3c3ae07d4efb9e4502662f92600fbf65b0f507efe4761f62eadc5c4e8",
+     "afterHash": "400333c3c3ae07d4efb9e4502662f92600fbf65b0f507efe4761f62eadc5c4e8",
+     "problemCategory": "定义原句识别",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：三条真项与「MST 路径≠最短路」的反例均成立。",
+     "independentSolveAfter": "边权 AB=1、BC=10、AC=2 时 MST={AB,AC} 权 3，树上 B→C 路径长 1+2=3，而原图最短路 BC=10。",
+     "answerCheck": "answers=[0,1,2] 与独立判定一致；多选 3 项在允许区间内，下标 0 起始、互异。",
+     "difficultyRationale": "关键推理是把最小生成树的三个层面（最优性、唯一性、路径性质）分开，④要求自己构造反例，最易被选中的错误路径是「树里只有一条路所以那条路就是最短路」。与 408 考研真题对照：MST 唯一性条件与「MST 路径≠最短路」是反复强调的易混点，属中档。",
+     "currentKnowledgeUse": "四项全部落在「最小生成树」本节的三条性质，④用到本节之外但已学的基本图论概念（最短路定义），未越章。",
+     "estimatedMinutes": 2.0,
+     "verification": "独立反例验证（AB=1、BC=10、AC=2）与全等权三角形 3 棵 MST 的计数；长度泄答比复检通过。",
+     "optionTruthAfter": [
+      {
+       "text": "同一个连通图的不同最小生成树，权值之和一定相同",
+       "verdict": "true",
+       "why": "最小权值是图的一个数，达到该数的方案权和自然相同。"
+      },
+      {
+       "text": "一个连通图的最小生成树可能不唯一",
+       "verdict": "true",
+       "why": "存在等权边时可选方案不唯一，如全等权三角形有 3 棵最小生成树。"
+      },
+      {
+       "text": "若图中所有边权互不相同，则最小生成树唯一",
+       "verdict": "true",
+       "why": "每一步的最小安全边唯一，Kruskal/Prim 的结果唯一。"
+      },
+      {
+       "text": "最小生成树中任意两点间的路径，一定是原图中这两点的最短路径",
+       "verdict": "false",
+       "why": "最小生成树只保证总权最小，不保证路径最短；反例：边权 AB=1、BC=10、AC=2 时最小生成树为 AB+AC，树上 B→C 长 3，而原图最短路 BC=10。"
+      }
+     ]
+    },
+    {
+     "id": "cs-090-a1",
+     "action": "重写",
+     "beforeHash": "1b7ca6d77cce79a040c9add6bbc6bb85e038ba7f8b40deed5013e735d161d1f8",
+     "afterHash": "2387010e49a5377e04432d2f2111ade36f0ec25d11776eeee7af205b81740508",
+     "problemCategory": "错因与选项数值不匹配",
+     "changeSummary": "原题三个错因按原写法分别算出 10、20、20（21），没有一个等于所标的 14、16、17，且 14 在该图上不可达。重做为一张新图（V1V2=1、V2V3=2、V3V4=3、V4V5=4、V5V6=5、V1V6=6、V2V5=7、V3V6=8），使同卷不再有三题共用同一张图；错项改为 21（把成环边 V1V6=6 计入）、10（只取 4 条边，V6 孤立）、18（接入 V5 时误选 V2V5=7），三条错因都能精确算出所标值。",
+     "independentSolveAfter": "Kruskal：V1V2=1、V2V3=2、V3V4=3、V4V5=4、V5V6=5，选满 5 条边，权值 1+2+3+4+5=15；此后 V1V6=6 两端已连通会成环，舍弃。Python 穷举该图全部 C(8,5)=56 种五边组合，筛出生成树后最小权值 15 且唯一，18 可达；错源算式 1+2+3+4+5+6=21、1+2+3+4=10、1+2+3+7+5=18。",
+     "optionTruthAfter": [
+      {
+       "text": "21",
+       "verdict": "false",
+       "why": "把成环的 V1V6=6 也计入，得 1+2+3+4+5+6=21，含环的子图不是生成树。"
+      },
+      {
+       "text": "10",
+       "verdict": "false",
+       "why": "只取前 4 条边 1+2+3+4=10，此时 V6 仍孤立，不是生成树。"
+      },
+      {
+       "text": "15",
+       "verdict": "true",
+       "why": "Kruskal 选到 V5V6=5 时 5 条边已连通全部 6 个顶点，总权 15。"
+      },
+      {
+       "text": "18",
+       "verdict": "false",
+       "why": "接入 V5 时误选 V2V5=7 代替 V4V5=4，得 1+2+3+7+5=18，是生成树但不是最小的。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选 1 项，下标正确，四项数值互不相等。",
+     "difficultyRationale": "关键推理是 Kruskal 的「排序—判环—选满 V−1 条即停」，本图里 V1V6=6 的权值小于 V2V5=7，是最容易被误选的一条；错项 18 给出「树仍是树但不是最小的」这一更隐蔽的路径，读者必须既判环又比较权值才能排除。与 408 考研真题对照：「给带权图求 MST 权值」是 408 高频中档题，本题用新图避免与同卷 c2、c3 换皮，内容判断为中等。",
+     "currentKnowledgeUse": "使用本节点 Kruskal 的选边与判环流程及生成树边数 V−1，属当日范围。",
+     "estimatedMinutes": 2.2,
+     "verification": "Python 穷举全部 56 种五边组合，生成树权值集合的最小值为 15（唯一），18 在集合中；选项长度均为 2 字符，长度泄答比 1.00 ≤ 1.6、max/min=1.0 ≤ 2.2。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-090-a2",
+     "action": "保留",
+     "beforeHash": "02afb0b9ae9881e8e43d001af86782844df147c6d0c38478273f390b4c67d5a9",
+     "afterHash": "02afb0b9ae9881e8e43d001af86782844df147c6d0c38478273f390b4c67d5a9",
+     "problemCategory": "公式直接代入",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：平移 (V−1) 的结构判断与回代均成立。",
+     "independentSolveAfter": "6 顶点 ⇒ 生成树 5 条边；每条边权 +1 使任一树权 +5 ⇒ 20+5=25，且所有树同增同量，相对优劣不变。",
+     "answerCheck": "answers=[3] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "关键推理是「所有边同加一个常数 ⇒ 所有生成树同增 V−1 ⇒ 最优解不变」，是真正的结构判断；三个错项对应「只加一次」「边数记成 4」「边数记成 6」三种计数错误。与 408 考研真题对照：这类「等量平移后 MST 权值」属中档偏易，但需两步且依赖边数公式，达到中等下限。",
+     "currentKnowledgeUse": "使用本节点的生成树边数公式与最小生成树的优化含义，属当日范围。",
+     "estimatedMinutes": 1.5,
+     "verification": "独立复算：6 顶点 ⇒ 5 条边，20+5=25；错项 21/24/26 分别对应 +1、+4、+6；长度泄答比复检通过。",
+     "optionTruthAfter": [
+      {
+       "text": "21",
+       "verdict": "false",
+       "why": "只给一条边加了 1；是「以为只影响一条边」这一路径。"
+      },
+      {
+       "text": "24",
+       "verdict": "false",
+       "why": "按 4 条边计算，少算了一条；是「生成树边数记错」这一路径。"
+      },
+      {
+       "text": "26",
+       "verdict": "false",
+       "why": "按 6 条边计算，把顶点数当成了边数。"
+      },
+      {
+       "text": "25",
+       "verdict": "true",
+       "why": "5 条边各加 1，总权 +5，且排序不变故最小生成树不变。"
+      }
+     ]
+    },
+    {
+     "id": "cs-090-a3",
+     "action": "微修",
+     "beforeHash": "f0f4da1ac5b4d1ea487fd48d2253c51284d2c7853497e23e89374fb3aa0b3bc4",
+     "afterHash": "3bc2a9f7b545600fc9c53a3a77f11ac1077c0add8a03807ebcccdcf6af315a9a",
+     "problemCategory": "错因表述含混",
+     "changeSummary": "题干、选项与答案不变；把「12」这一项含糊的错因（错选 CD=8 中的部分费用，或把 BD 记成 7）改为唯一可算的一条：「把连接两个分量的边 BD=5 误记成 7，得 1+2+2+7=12」，使四个错因与各自数值一一对应。",
+     "independentSolveAfter": "Kruskal：BC=1、AC=2、DE=2、BD=5，共 4 条边，总造价 1+2+2+5=10；AB=4 会成环不可选。错源复算：1+2+2+7=12（BD 误记为 7）、1+2+2+4=9（误选成环的 AB=4，此时 D、E 未连通）、1+2+6+5=14（DE 的 2 误记为 6）。",
+     "optionTruthAfter": [
+      {
+       "text": "12",
+       "verdict": "false",
+       "why": "把连接两个分量的边 BD=5 误记成 7，得 1+2+2+7=12。"
+      },
+      {
+       "text": "10",
+       "verdict": "true",
+       "why": "1+2+2+5=10，选满 4 条边且全体连通。"
+      },
+      {
+       "text": "9",
+       "verdict": "false",
+       "why": "选了成环的 AB=4 代替 BD=5，得 1+2+2+4=9，此时 D、E 仍未与 A、B、C 连通。"
+      },
+      {
+       "text": "14",
+       "verdict": "false",
+       "why": "把 DE 的 2 误记成 6，得 1+2+6+5=14。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "内容难度合格：工程情境抽象为最小生成树只是包装，真正考点是「选到 DE=2 后两分量尚未连通，必须用 BD=5 而不是成环的 AB=4」这一判环与连通性判断，错项 9 正是漏判环的产物。与考研真题对照：建图 + Kruskal + 判环属 408 图算法应用的中档题，接近真实真题的「读图—抽象—套算法」流程，内容判断为中等。",
+     "currentKnowledgeUse": "使用本节点 Kruskal 的判环与选边流程及生成树边数，属当日范围。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 复算选边序列 (B,C,1)、(A,C,2)、(D,E,2)、(B,D,5) 总权 10 与三个错源 12、9、14；长度泄答比 1.20 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-090-a4",
+     "action": "微修",
+     "beforeHash": "96d2fb3086bfc364a1a5612f925ca29805be6f3271d119b885006ad231090142",
+     "afterHash": "9c9e92ba0bf68d81d4b4c094faecdd1be80c090fe8afe1ede084c8c381b35b72",
+     "problemCategory": "答案由长度暴露",
+     "changeSummary": "阶段一漏检的长度泄答：错项「Prim 算法更适合稀疏图」仅 13 字符，而三条正确项 26/27/28 字符，正确项平均长 ÷ 错项平均长 = 2.08 > 1.6。把该错项改写为「Prim 算法在稀疏图上比 Kruskal 更节省时间」并同步解析中的引文，考点与答案集合不变。",
+     "independentSolveAfter": "Prim（邻接矩阵）O(V²) 与边数无关，适合稠密图；Kruskal 的 O(E log E) 在稀疏图上更省，故「Prim 在稀疏图上更优」为错项。V=1000、E=5×10⁵ 时 10⁶ < 9.5×10⁶ 佐证同一结论。",
+     "optionTruthAfter": [
+      {
+       "text": "Prim 从任意一个顶点开始，都能得到一棵最小生成树",
+       "verdict": "true",
+       "why": "起点只影响选边顺序与树形状，不影响总权最小（割性质保证）。"
+      },
+      {
+       "text": "Kruskal 按边权递增选边，若加入后形成回路则舍弃",
+       "verdict": "true",
+       "why": "这正是 Kruskal 的核心步骤。"
+      },
+      {
+       "text": "Prim 算法在稀疏图上比 Kruskal 更节省时间",
+       "verdict": "false",
+       "why": "Prim 用邻接矩阵实现是 O(V²)，与边数无关，适合稠密图；稀疏图上 Kruskal 的 O(E log E) 更省。"
+      },
+      {
+       "text": "Prim 每步选择连接已选顶点集合与未选顶点集合的最小边",
+       "verdict": "true",
+       "why": "这是 Prim 的选边规则，由割性质保证贪心正确。"
+      }
+     ],
+     "answerCheck": "answers=[0,1,3] 与独立判定一致；多选 3 项在允许区间内，下标 0 起始、互异，四项互异。",
+     "difficultyRationale": "内容难度不变且合格：四个判断覆盖两种算法的选边规则、起点无关性与适用密度，③的否定需要「Prim 的 O(V²) 与 E 无关」这一具体机制而不是印象。本次只消除长度泄答，不降低任何推理要求。与考研真题对照：算法适用场景的辨析是 408 高频点，本题与之一致，内容判断为中等。",
+     "currentKnowledgeUse": "四项全部落在「最小生成树」本节的 Prim/Kruskal 机制与复杂度，属当日范围。",
+     "estimatedMinutes": 2.0,
+     "verification": "复算 O(V²)=10⁶ 与 O(E log E)≈9.5×10⁶；改写后选项长度 [27,27,22,28]，长度泄答比 1.23 ≤ 1.6、max/min=1.27 ≤ 2.2。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-090-c1",
+     "action": "保留",
+     "beforeHash": "77361edcb953151b6b7654ca52d41593218f98e406f4e8b9e428a23bb3301135",
+     "afterHash": "77361edcb953151b6b7654ca52d41593218f98e406f4e8b9e428a23bb3301135",
+     "problemCategory": "公式直接代入",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：等权分组计数与穷举一致。",
+     "independentSolveAfter": "三角形 ABC 三条权 1 的边任取两条（3 种）× D 经 BD 或 CD 连入（2 种）= 6 棵，每棵权 1+1+2=4；穷举 8 棵生成树中权 4 的恰 6 棵。",
+     "answerCheck": "answers=[3] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "关键推理是等权边分组 + 乘法原理 + 「每种组合权值相同才都是最小」，还要识别「三条权 1 的边构成三角形、不能全取」。与 408 考研真题对照：「MST 棵数计数」是 408 选择题中偏难的计数型考点，本题与之同型，内容判断为较难。",
+     "currentKnowledgeUse": "使用本节点的等权边分组、Kruskal 判环与生成树边数，属当日范围。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python 穷举 4 顶点 5 边图的 8 棵生成树，权值 4 的 6 棵、权值 5 的 2 棵；长度泄答比复检通过。",
+     "optionTruthAfter": [
+      {
+       "text": "3",
+       "verdict": "false",
+       "why": "只数了三角形内部取两条边的方案（3 种），漏掉 D 的两种接入方式；是「把乘法原理退化成加法」这一路径。"
+      },
+      {
+       "text": "4",
+       "verdict": "false",
+       "why": "只给 D 算了一种接法（3×1=3 被写成 4 属凑数），漏掉 BD/CD 两条等权边的选择。"
+      },
+      {
+       "text": "5",
+       "verdict": "false",
+       "why": "在三角形三种取法之外只少算了一种 D 的选择；是「漏乘一次」这一路径。"
+      },
+      {
+       "text": "6",
+       "verdict": "true",
+       "why": "3（三角形内取两条权 1 边）×2（D 经 BD 或 CD 连入）=6，且每棵权值都是 4。"
+      }
+     ]
+    },
+    {
+     "id": "cs-090-c2",
+     "action": "保留",
+     "beforeHash": "bcc2d68884d7097d6b2350f3d25d37b8326f40b78d6e6df527e503ecd42c70f7",
+     "afterHash": "bcc2d68884d7097d6b2350f3d25d37b8326f40b78d6e6df527e503ecd42c70f7",
+     "problemCategory": "公式直接代入",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：Prim 逐轮候选集复算与解析一致。",
+     "independentSolveAfter": "已选 {V1} → V1V3=1；已选 {V1,V3} → V3V6=4；已选 {V1,V3,V6} → V4V6=2 为第 3 条。",
+     "answerCheck": "answers=[0] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "关键推理是每轮只能从横跨割的边中选最小，必须逐轮维护已选集合；最有迷惑性的错误路径是 V2V5=3（权值更小但两端都未入选），只有真画出「已选/未选」才能排除。与 408 考研真题对照：「按 Prim 求第 k 条选中的边」属偏难的手工执行型考点，内容判断为较难。",
+     "currentKnowledgeUse": "使用本节点的 Prim 选边规则（割性质）与生成树边数，属当日范围。",
+     "estimatedMinutes": 2.5,
+     "verification": "独立模拟 Prim 的已选集合枚举，选边序列 (V1,V3,1)→(V3,V6,4)→(V6,V4,2)→(V3,V2,5)→(V2,V5,3)；长度泄答比复检通过。",
+     "optionTruthAfter": [
+      {
+       "text": "V4V6，权值 2",
+       "verdict": "true",
+       "why": "第 3 轮已选 {V1,V3,V6}，V4V6=2 是横跨割的最小边。"
+      },
+      {
+       "text": "V3V6，权值 4",
+       "verdict": "false",
+       "why": "这是第 2 条被选入的边，不是第 3 条。"
+      },
+      {
+       "text": "V2V3，权值 5",
+       "verdict": "false",
+       "why": "要等到 V2 被选入后它才可能横跨割，此时排在更后面。"
+      },
+      {
+       "text": "V2V5，权值 3",
+       "verdict": "false",
+       "why": "权值虽小，但 V2、V5 都未入选，这条边两端同在未选集合内，不在当前割上；是「按权值最小而非按割选边」这一路径。"
+      }
+     ]
+    },
+    {
+     "id": "cs-090-c3",
+     "action": "保留",
+     "beforeHash": "410a4db1ad54b6692410a702078ca417557699f5793b57e7c7654fe0ee4bcd55",
+     "afterHash": "410a4db1ad54b6692410a702078ca417557699f5793b57e7c7654fe0ee4bcd55",
+     "problemCategory": "错因与选项值不匹配",
+     "status": "学术通过",
+     "changeSummary": "复核后未改：删边后重新 Kruskal 的权值 19 与三条错因均可核算。",
+     "independentSolveAfter": "删去 V1V3 后选边 (V4,V6,2)、(V2,V5,3)、(V3,V6,4)、(V1,V4,5)、(V2,V3,5)，总权 19；穷举该图生成树最小权为 19。",
+     "answerCheck": "answers=[1] 与独立判定一致；单选 1 项，下标正确。",
+     "difficultyRationale": "关键推理是「删掉树边后原 MST 失效，必须在横跨被切断两分部的非树边中找最小者替换」，且 V1 的新接入边要在 V1V4=5 与 V1V2=6 中取小。与 408 考研真题对照：「删边/加边后 MST 如何变化」是 408 图算法较难档的经典变式考法，内容判断为较难。",
+     "currentKnowledgeUse": "使用本节点的 Kruskal 与割性质（横跨割最小边），属当日范围。",
+     "estimatedMinutes": 2.8,
+     "verification": "独立复算删边后的选边序列与总权 19，并与原图 15 对照；长度泄答比复检通过。",
+     "optionTruthAfter": [
+      {
+       "text": "15",
+       "verdict": "false",
+       "why": "仍按原最小生成树计算，忘了 V1V3 已被删去；是「没有重新计算」这一路径。"
+      },
+      {
+       "text": "19",
+       "verdict": "true",
+       "why": "删边后重新 Kruskal 得 2+3+4+5+5=19。"
+      },
+      {
+       "text": "17",
+       "verdict": "false",
+       "why": "把 V1V4 的 5 误记成 3，得 2+3+4+3+5=17；是「读错边权」这一路径。"
+      },
+      {
+       "text": "21",
+       "verdict": "false",
+       "why": "误选 V1V2=6 与 V5V6=6 来连接，得 2+3+4+6+6=21；是「用了更大的边还多算一条」这一路径。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-01-11-cs-100-r2",
+   "kind": "task",
+   "nodeId": "cs-100",
+   "taskId": "h6:cs-100#r2",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-01-11-cs-100-r2-q1",
+     "action": "微修",
+     "beforeHash": "f30e0d59574125dadddd8fb0ada9b0b1c83b265a6d88c2f7e2d3af0d45b49976",
+     "afterHash": "48c2dc15db69eaf958e1fb342bcd26ee9ed7b9bd256847ad4ac35e8641dbfbc3",
+     "problemCategory": "干扰项强度不足",
+     "changeSummary": "题面与答案不变，把三个错项从「整体倒置」改成「只错一条方向」的真实失真表述（位价递增／速度递增／位价不变），逼学生逐条确认三条方向而不是整体排除；解析补成四段并逐项写明错因。",
+     "independentSolveAfter": "逐条比对存储层次自上而下的三条方向：速度递减、容量递增、位价递减，三条同时成立。错源分别是位价方向说反（位价按每位计价，容量越大每位成本摊得越薄）、速度方向说反（下层离 CPU 更远更慢）、把位价当成不随层次变化的量。",
+     "optionTruthAfter": [
+      {
+       "text": "速度递减、容量递增、位价递增",
+       "verdict": "false",
+       "why": "位价方向被说反：下层容量大，每位成本被摊得越薄，位价必然更低而不是更高。"
+      },
+      {
+       "text": "速度递增、容量递增、位价递减",
+       "verdict": "false",
+       "why": "速度方向被说反：下层离 CPU 更远、访问更慢，上层才是更快的。"
+      },
+      {
+       "text": "速度递减、容量递增、位价不变",
+       "verdict": "false",
+       "why": "把位价当成不随层次变化的量，丢掉了「位价随容量摊薄而递减」这条判断依据。"
+      },
+      {
+       "text": "速度递减、容量递增、位价递减",
+       "verdict": "true",
+       "why": "速度递减、容量递增、位价递减三条方向同时成立，与存储层次自上而下的规律一致。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立判定一致；单选恰 1 项，0 起始下标；四个选项互异且四条方向组合互斥，题面与改写前逐字一致。",
+     "difficultyRationale": "关键推理是三条方向必须同时成立、任何一条反向即错；最有迷惑性的路径是「看到容量递增就以为整条都对」或凭「金字塔」印象整体排除。与考研 408 真题「存储层次方向性判断」同型，真题干扰项多为「一两条方向颠倒」的组合，本题把干扰项从整条倒置改为单条失真，必须逐条核对。内容判断为中等。",
+     "currentKnowledgeUse": "直接考 G1（存储层次自上而下速度递减、容量递增、位价递减），三条方向全部用到，非挂名。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐条比对教材「存储层次金字塔」定义与位价按位计价的限定；三个错项各错一条且错因可写出；长度泄答比 1.00 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-11-cs-100-r2-q2",
+     "action": "重写",
+     "beforeHash": "add475ce8c7858fb5b261e0d46f3ef7d671fd63a274a5dfd97ec072a71a56f71",
+     "afterHash": "32fe01bb11907f82e3108146ef1c7d0aa3c0de168ad77262f3f50bb4550db841",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "由「按字节编址、24 根地址线一次换算」重写为「条件辨析＋换算」：按字编址、字长 32 位、地址总线 30 根中有 2 根用于 I/O 端口选择，学生必须同时判断编址单位（字＝4 字节）与可用寻址线数（30−2＝28）；四个数值选项各对应一条可复算的错误路径，量纲荒谬项全部替换为精确错值。",
+     "independentSolveAfter": "寻址线 30−2=28 根；按字编址，每字 4 B；2²⁸ × 4 B = 1073741824 B = 1GB。Python 复算三个错值：2³⁰×4 B=4294967296 B=4GB（把 30 根全当寻址线）、2²⁷×4 B=536870912 B=512MB（多扣一根地址线）、2²⁸ B=268435456 B=256MB（把编址单位当字节）。",
+     "optionTruthAfter": [
+      {
+       "text": "1GB",
+       "verdict": "true",
+       "why": "正确：28 根寻址线 → 2²⁸ 个字，每字 4 B，容量 2²⁸×4 B = 1073741824 B = 1GB。"
+      },
+      {
+       "text": "4GB",
+       "verdict": "false",
+       "why": "把 30 根地址线全部当成寻址线：2³⁰×4 B = 4294967296 B = 4GB，漏了 2 根 I/O 选择线。"
+      },
+      {
+       "text": "512MB",
+       "verdict": "false",
+       "why": "把 I/O 占用的线数多算一根：2²⁷×4 B = 536870912 B = 512MB。"
+      },
+      {
+       "text": "256MB",
+       "verdict": "false",
+       "why": "把编址单位当成字节：2²⁸ B = 268435456 B = 256MB，忘了按字编址时一字为 4 字节。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个数值互异且与磁盘现文一致。",
+     "difficultyRationale": "关键推理是「先定编址单位、再定可用线数、最后换算」三步，其中编址单位（字 vs 字节）与地址线是否全部用于存储编址这两个前提必须先判断，原题只给一个换算属机械代入。与 408 真题「字长、编址方式、地址位数联合定容量」同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接考 G2（由地址线根数与编址单位算最大可寻址容量），且编址单位与线数扣除两步都要真正用到。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 精确复算：2**28*4=1073741824 B=1GB、2**30*4=4294967296 B=4GB、2**27*4=536870912 B=512MB、2**28=268435456 B=256MB；每个错项数值都能由指定错误路径算出；长度泄答比 0.69 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-11-cs-100-r2-q3",
+     "action": "微修",
+     "beforeHash": "51ea0bd7af126f5349e9cb0c019fc49874b2cfe978b5f4aa888cc1d1ca28a7b4",
+     "afterHash": "bec981623cab1cafc050b8d30001f5d8619b466471352f9d95333694484d660f",
+     "problemCategory": "解析错因笼统",
+     "changeSummary": "题面、选项与答案保留（8 片），按台账要求把解析补成【正确】【错项】【考点】【复习定位】四段，并把三个错因改写成可复算的推导。台账建议的「3M×16 位、余数另用他种芯片补」变体未采用：3 组字扩展不是 408 常规设计，易引学术争议，改为只加固解析与错因。",
+     "independentSolveAfter": "字扩展 4M÷1M=4 组；位扩展 16÷8=2 片/组；4×2=8 片。错源：只算位扩展得 2、只算字扩展得 4、两个倍数相乘后又多乘一次位扩展倍数得 4×2×2=16。",
+     "optionTruthAfter": [
+      {
+       "text": "2 片",
+       "verdict": "false",
+       "why": "只做了位扩展：算出每组要 2 片，却漏掉还需要 4 组字扩展。"
+      },
+      {
+       "text": "4 片",
+       "verdict": "false",
+       "why": "只做了字扩展：算出 4 组，却漏掉每组内要 2 片并联才能凑够 16 位。"
+      },
+      {
+       "text": "8 片",
+       "verdict": "true",
+       "why": "正确：字扩展 4M÷1M=4 组，位扩展 16÷8=2 片/组，4×2=8 片。"
+      },
+      {
+       "text": "16 片",
+       "verdict": "false",
+       "why": "把两个倍数的乘积 4×2=8 又多乘了一次位扩展倍数，得 4×2×2=16，重复相乘。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选恰 1 项，0 起始下标；题面与选项与改写前逐字一致，仅解析重写。",
+     "difficultyRationale": "关键推理是要把「单元数不够」与「位宽不够」两个维度分别算再相乘，缺一维落到 2 或 4、相乘后再乘落到 16，四项覆盖三种片面处理。与 408 真题「用某规格芯片组成 64K×32 位需多少片」同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接考 G3（按字扩展与位扩展两个维度计算所需芯片片数），两个维度都要真正用到。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python 复算 4×2=8 并逐条核对 2、4、16 三个错源；解析四段齐全、按内容引用选项、无位置指代；长度泄答比 0.90 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-11-cs-100-r2-q4",
+     "action": "微修",
+     "beforeHash": "b4353c2177e203f6daa13e3c6e2855c4ffcb3468683dc573b7c4c49474c84e5d",
+     "afterHash": "2d32eb9692b416073bf22d0e3327f36e86f3acbcd989e5b2f1aba8e0ae6d27a5",
+     "problemCategory": "干扰项强度不足",
+     "changeSummary": "按台账把第四项「两者可以随意互换」换成更贴近真实误解的「只要容量够大，Cache 也可以用 DRAM 实现以降低成本」，第一项改成「SRAM 集成度高、单位成本低，适合做低成本的大容量主存」；解析补上刷新开销与命中时间的因果链。",
+     "independentSolveAfter": "Cache 在层次顶端要求命中时间极短，SRAM 用触发器、无需刷新、速度快，匹配该要求；主存容量大、单位成本要求高，DRAM 用电容、集成度高、价格低但需刷新。四个错项的错因分别落在 SRAM 特性说反、存储元说反、忽略速度与刷新开销三条路径上。",
+     "optionTruthAfter": [
+      {
+       "text": "SRAM 集成度高、单位成本低，适合做低成本的大容量主存",
+       "verdict": "false",
+       "why": "把 SRAM 特性说反：SRAM 集成度低、成本高，这正是它只能做小容量 Cache 的原因。"
+      },
+      {
+       "text": "Cache 要求速度快，SRAM 用触发器、无需刷新且速度快",
+       "verdict": "true",
+       "why": "正确：Cache 要求命中时间极短，SRAM 用触发器、无需刷新、速度快，匹配该要求。"
+      },
+      {
+       "text": "DRAM 用触发器存储，速度快，适合做 Cache",
+       "verdict": "false",
+       "why": "把两种存储元说反：触发器是 SRAM 的存储元，DRAM 用电容且速度较慢。"
+      },
+      {
+       "text": "只要容量够大，Cache 也可以用 DRAM 实现以降低成本",
+       "verdict": "false",
+       "why": "忽略速度与刷新开销：DRAM 访问慢且要周期刷新，刷新时间必然计入访存时间，容量再大也不满足 Cache 的时间要求。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立判定一致；单选恰 1 项，0 起始下标；四个选项互异。",
+     "difficultyRationale": "关键推理是把「层次位置→速度与成本要求→存储元特性」这条因果链匹配起来，尤其要否掉「容量够大就可以用 DRAM 做 Cache」这一看起来合理的省钱想法。与 408 真题「Cache 采用 SRAM、主存采用 DRAM，原因是……」的辨析题同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接考 G4（根据速度与成本要求为 Cache、主存选择 SRAM 或 DRAM），并用到 G1 的层次位置概念，属真实使用当前知识。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项核对器件特性与层次要求的对应关系；三个错项的错因均能独立成立；长度泄答比 1.08 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-11-cs-100-r2-q5",
+     "action": "微修",
+     "beforeHash": "4e3ae649fd4d3dc3d25c8c36a287c218b554ddb3d6b5928ef09516bdd5866298",
+     "afterHash": "f74c7aa3c787e51eba200c9388c210bcc29ce2f7bf470a8006163cd049164577",
+     "problemCategory": "同卷重复",
+     "changeSummary": "压成 2 真 2 假：真项改为「Cache 的命中率越高，平均访问时间越接近 Cache 的访问时间」与「主存按字节编址时，可寻址的最大字节数由地址总线的位数决定」，与 q1/q2/q4 的结论不重复；错项改为「越下层的存储器访问速度越快，因为地址译码级数更少」与「只要 DRAM 刷新周期足够长，就可以用 DRAM 实现 Cache 而不损失性能」两条隐蔽错误，替掉原来双重错误、过于明显的「DRAM 不需要刷新」。",
+     "independentSolveAfter": "平均访问时间 = 命中率×Cache 访问时间 + (1−命中率)×主存访问时间，命中率趋近 1 时平均值趋近 Cache 访问时间；n 根地址线给出 2ⁿ 个字节地址。两个错项的错误路径分别是「把下层的容量优势当成速度优势」与「把刷新周期可调当成刷新开销可忽略」。",
+     "optionTruthAfter": [
+      {
+       "text": "Cache 的命中率越高，平均访问时间越接近 Cache 的访问时间",
+       "verdict": "true",
+       "why": "正确：平均访问时间 = 命中率×Cache 访问时间 + (1−命中率)×主存访问时间，命中率趋近 1 时平均值趋近 Cache 的访问时间。"
+      },
+      {
+       "text": "主存按字节编址时，可寻址的最大字节数由地址总线的位数决定",
+       "verdict": "true",
+       "why": "正确：n 根地址线给出 2ⁿ 个字节地址，容量就是 2ⁿ 字节。"
+      },
+      {
+       "text": "存储层次中越下层的存储器访问速度越快，因为地址译码级数更少",
+       "verdict": "false",
+       "why": "把下层的容量优势当成了速度优势：下层的优势是容量大、位价低，访问速度一律更慢，译码级数少并不是下层更快的原因。"
+      },
+      {
+       "text": "只要 DRAM 的刷新周期足够长，就可以用 DRAM 实现 Cache 而不损失性能",
+       "verdict": "false",
+       "why": "把刷新周期可调当成了刷新开销可忽略：刷新时间总要占用访存时间，而 Cache 的命中时间要求极短，用 DRAM 实现必然损失性能。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立判定一致；多选恰 2 项（在 2–3 区间内），0 起始下标且互异；四个选项互异。",
+     "difficultyRationale": "关键推理是把层次位置、平均访问时间与命中率先行的关系、编址方式、刷新特性四类结论分开核对，两条错项都不与原文正面冲突而是要靠机制否掉。与 408 真题「存储层次相关说法正确的有」多选同型。内容判断为中等。",
+     "currentKnowledgeUse": "综合考 G1（层次方向）、G2（地址线定容量）、G4（SRAM/DRAM 选型）与命中率先行的平均访问时间，四条当前目标都在用，且不与同卷 q1/q2/q4 重复。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐条判定四项并写出每个错项的具体错误路径；长度泄答比 0.87 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-03-11-net-keep-w10",
+   "kind": "task",
+   "nodeId": "cs-118",
+   "taskId": "h6:net#keep#2027-W10",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-03-11-net-keep-w10-q1",
+     "action": "重写",
+     "beforeHash": "94a0a01e691ff1816a95fbce889251085e36667ed5f4837903cf5e35d116fd24",
+     "afterHash": "b438283fd3f72d7622bd65fe623f673ee6fbf149fe91f50db9595e1d8de013c5",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "由「辨认一句说法对不对」重写为「用公式定量比较」：给 2 km 链路、传播速率 2×10⁸ m/s、2000 B 报文与 10→100 Mb/s 的带宽升级，答案须把发送时延与传播时延分开算再相加；四个选项改为具体毫秒数，各对应一条可复算的错误路径。解析按四段式改写，逐项写明每个错误选项的算式。",
+     "independentSolveAfter": "发送时延 16000 bit ÷ 10×10⁶ bit/s = 1.6 ms，升级后 16000 ÷ 10⁸ = 0.16 ms；传播时延 2000 m ÷ 2×10⁸ m/s = 1×10⁻⁵ s = 0.01 ms，与带宽无关；升级后总时延 0.16 + 0.01 = 0.17 ms。Python 复算错值：1.61 ms（认为总时延与带宽无关）、0.16 ms（漏掉传播时延）、0.017 ms（把总时延整体除以 10）。",
+     "optionTruthAfter": [
+      {
+       "text": "1.61 ms",
+       "verdict": "false",
+       "why": "错在认为总时延与带宽无关：发送时延的分母就是发送速率，带宽提高 10 倍后总时延应从 1.61 ms 降到 0.17 ms。"
+      },
+      {
+       "text": "0.16 ms",
+       "verdict": "false",
+       "why": "错在只算升级后的发送时延、把 0.01 ms 的传播时延整段漏掉。"
+      },
+      {
+       "text": "0.17 ms",
+       "verdict": "true",
+       "why": "正确：发送时延 0.16 ms + 传播时延 0.01 ms = 0.17 ms。"
+      },
+      {
+       "text": "0.017 ms",
+       "verdict": "false",
+       "why": "错在把升级后的总时延整体除以 10（0.17÷10），即把传播时延也当成随带宽缩小的那一份。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选恰 1 项，0 起始下标；四个数值互异且与磁盘现文一致。",
+     "difficultyRationale": "关键推理是要把两个时延分开算再相加，并认清带宽只出现在发送时延的分母上；最有迷惑性的两条错误路径是「把总时延整体按带宽比例缩放」与「漏掉传播时延」，两者都能给出看起来合理的毫秒数。与 408 真题「给链路参数后算端到端时延、判断瓶颈在谁」同型。内容判断为中等。",
+     "currentKnowledgeUse": "用到 G1（辨析发送速率与传播速率混淆），但必须落到两个时延公式的分别计算与量级比较上，不能只认表述。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 精确复算：16000/1e7=0.0016 s、16000/1e8=0.00016 s、2000/2e8=1e-05 s、总时延 0.00017 s=0.17 ms；三个错值均可由指定路径算出；长度泄答比 0.95 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-03-11-net-keep-w10-q2",
+     "action": "重写",
+     "beforeHash": "34e108683d85c11067c4443c0eeb8eecef2fc03fc4723375dfa41e0a6514fe60",
+     "afterHash": "f4ac28f0610ae8a9992529f08b8f88b894e89cbd7d0fce41e1c3b7c110add3a2",
+     "problemCategory": "公式直接代入",
+     "changeSummary": "由「哪个公式是哪个」重写为「算错在哪儿」：给出 500 B 报文与一段错误算式，四个选项分别是错因加正确数值（0.4 ms／0.05 ms／10 μs／0.4 s），量纲荒谬的三个干扰项全部换成可算的错值。",
+     "independentSolveAfter": "500 B = 4000 bit；发送时延 = 4000 ÷ 10×10⁶ bit/s = 4×10⁻⁴ s = 0.4 ms。错源：漏字节→比特换算 500 ÷ 10⁷ = 5×10⁻⁵ s = 0.05 ms；题中算式 2×10³ ÷ 2×10⁸ = 1×10⁻⁵ s = 10 μs 其实是传播时延；把 Mb/s 当 kb/s 则 4000 ÷ 10⁴ = 0.4 s。",
+     "optionTruthAfter": [
+      {
+       "text": "错在把传播时延的公式当成了发送时延；正确的发送时延是 0.4 ms",
+       "verdict": "true",
+       "why": "正确：发送时延 = 数据长度(bit) ÷ 发送速率 = 4000 ÷ 10×10⁶ = 0.4 ms，题中算式用的是传播时延公式。"
+      },
+      {
+       "text": "错在漏把字节换算成比特；正确的发送时延是 0.05 ms",
+       "verdict": "false",
+       "why": "只漏了字节到比特的换算：500 ÷ 10×10⁶ = 0.05 ms，比正确值小 8 倍。"
+      },
+      {
+       "text": "算式本身没有错，10 μs 就是发送时延",
+       "verdict": "false",
+       "why": "把传播时延的结果当成了发送时延：2×10³ ÷ 2×10⁸ = 10 μs，正是 2000 m ÷ 2×10⁸ m/s 的传播时延，与报文的比特数无关。"
+      },
+      {
+       "text": "错在把 Mb/s 当成了 kb/s；正确的发送时延是 0.4 s",
+       "verdict": "false",
+       "why": "把 10 Mb/s 读成 10 kb/s：4000 ÷ 10⁴ = 0.4 s，比正确值大 1000 倍。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个选项互异。",
+     "difficultyRationale": "关键推理是先用公式的分子分母定位错在哪一步，再用量级核对；「漏比特换算」与「把 Mb 当 kb」是学生真实持有的单位级错误，都能算出确切数值，答错是因为算错而不是认错标签。与 408 真题「给报文长度、带宽、链路长度、传播速率后分别算两种时延」同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接考 G2（识别用传播时延公式冒充发送时延并写出正确公式），且必须把两个公式分别代入才算得出来。",
+     "estimatedMinutes": 1.5,
+     "verification": "Python 精确复算 4000/1e7=0.0004 s=0.4 ms、500/1e7=0.00005 s=0.05 ms、2000/2e8=1e-05 s=10 μs、4000/1e4=0.4 s；长度泄答比 1.24 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-03-11-net-keep-w10-q3",
+     "action": "微修",
+     "beforeHash": "a23927ef216d8023629b7d7da17b410fda7fc69f2552f8f40e345736bee814ca",
+     "afterHash": "f47e7cb50db682c72731a71ca6aca8aaf81274669ae85e4822d6338df0a90c49",
+     "problemCategory": "干扰项强度不足",
+     "changeSummary": "保留题干与考点，三个过于明显的干扰项换成「看起来合理但确实错」的版本：运输层首部责任错配给网络层、帧定界责任推给物理层、颠倒网络层与数据链路层的先后；解析补成四段并逐项写明。",
+     "independentSolveAfter": "沿五层复核封装动作：应用层数据→运输层报文段→网络层分组→数据链路层帧→物理层比特流，封装止于数据链路层，物理层只转换不发首部；三个新错项的错误路径分别落在责任错配、层次责任推诿与先后颠倒。",
+     "optionTruthAfter": [
+      {
+       "text": "运输层加首部这步错了：报文段的首部由网络层统一加上",
+       "verdict": "false",
+       "why": "把加首部的责任错配给相邻层：运输层加的是运输层首部，网络层加的是网络层首部，两层各加各的。"
+      },
+      {
+       "text": "物理层这步错了：物理层不再加首部和尾部，只把帧转换成比特流送入传输介质",
+       "verdict": "true",
+       "why": "正确：封装到数据链路层形成帧就到底，物理层只把帧转换成比特流送入介质，没有自己的首部可加。"
+      },
+      {
+       "text": "数据链路层加尾部这步错了：帧的定界信息由物理层的编码方式隐含提供",
+       "verdict": "false",
+       "why": "把定界责任推给物理层：帧定界与差错检测由数据链路层的首尾字段承担，物理层只做比特传输与编码。"
+      },
+      {
+       "text": "网络层加首部这步错了：分组头由数据链路层在转发时补上",
+       "verdict": "false",
+       "why": "颠倒两层先后：分组由网络层加首部形成，再交给数据链路层加首尾形成帧，顺序不能倒。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立判定一致；单选恰 1 项，0 起始下标；四个选项互异，题面与改写前逐字一致。",
+     "difficultyRationale": "关键推理是逐句核对一段封装描述，每一处都要回忆「哪一层加什么、哪一层到哪为止」；新干扰项都是真实可持有的层次职责错配，不再是「运输层不加首部」这类一眼可辨的荒谬项。与 408 真题「给一段封装描述问哪一步错了」同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接对应 G3（辨析封装边界错误），并覆盖了「每一层加什么」这一当前知识。",
+     "estimatedMinutes": 1.5,
+     "verification": "沿五层逐句复核封装动作与各层责任，四个选项的错因逐条写出；长度泄答比 1.27 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-03-11-net-keep-w10-q4",
+     "action": "重写",
+     "beforeHash": "26c0e1ecebc10d8724472685f80b4145963598d277bc2723ae4d91324c0e94b0",
+     "afterHash": "4dd174995061832a47fb49b52b2f559b67694424645112c62b1ec4759e2ddac2",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "去掉「正确/错误」前缀的二分结构，把考点从绝对化措辞辨析改为具体协议设计的权衡判断：应用层与运输层合并的直接代价；四个选项都是具体代价陈述，错误项分别错在端到端原则、合并目的与「网络层首部不变 ⇒ 总开销不变」的推理。",
+     "independentSolveAfter": "合并后原由应用层与运输层分别提供的会话管理、流量控制、可靠传输必须由合并后的层自己实现，协议复杂度上升；其余三条都不是合并的直接代价：中间设备按层工作由端到端原则决定，与合并无关；合并要省掉的正是两层之间那次封装拆装；网络层首部保留不等于总首部开销不变。",
+     "optionTruthAfter": [
+      {
+       "text": "会话与流控信息必须由合并后的层自行实现，协议复杂度上升",
+       "verdict": "true",
+       "why": "正确：合并后原由两层分别提供的会话管理、流量控制、可靠传输要由合并层自己实现，协议复杂度上升。"
+      },
+      {
+       "text": "无法再按层复用中间设备",
+       "verdict": "false",
+       "why": "把分层与中间设备的关系搞混：路由器等中间设备按层工作由端到端原则决定，与应用层、运输层是否合并无关。"
+      },
+      {
+       "text": "应用层数据需在合并层内部再拆装一次",
+       "verdict": "false",
+       "why": "与合并的目的相反：合并要省掉的正是应用层与运输层之间那次封装与拆装。"
+      },
+      {
+       "text": "网络层的 IP 首部仍要保留，因此合并后首部开销一点没少",
+       "verdict": "false",
+       "why": "把「网络层首部不变」推成「总开销不变」：被省掉的是应用层首部与运输层首部，总首部开销确实减少。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个选项互异。",
+     "difficultyRationale": "关键推理是就具体设计作利弊权衡，而不是判措辞对错；最有迷惑性的错误路径是「网络层首部仍在所以没省到什么」与「分层与中间设备绑定」。与 408 真题「就具体协议栈设计作利弊分析」同型。内容判断为中等。",
+     "currentKnowledgeUse": "用到 G4（分层的收益与代价两面），但必须落到具体合并方案的代价清单上。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐条核对分层的收益（模块化、灵活性）与代价（首部开销、封装处理、功能过碎）；长度泄答比 1.45 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-03-11-net-keep-w10-q5",
+     "action": "重写",
+     "beforeHash": "ee2499323f60e214d34f0a9d07ace15333bbbe385d66395856856ef07ee5bbe2",
+     "afterHash": "5f22c5747defaa0460f26abc46b4d434533c48c760d99fe34d26e28af9cb947a",
+     "problemCategory": "干扰项错因与数值对不上",
+     "changeSummary": "把「1000 B 报文发送时延 100 ms」改为可自然算出的 0.1 ms（漏字节到比特换算，正确值 0.8 ms），错因由「很可能是」改为确定陈述；第四条改为「提高带宽可以同时缩短发送时延与传播时延，两者都按带宽的倍数同步缩短」。台账建议的「总时延缩到 1/10」干扰项未采用，因为 q1 已覆盖同一机制，避免同卷重复。",
+     "independentSolveAfter": "1000 B = 8000 bit；8000 ÷ 10×10⁶ = 8×10⁻⁴ s = 0.8 ms；漏换算 1000 ÷ 10×10⁶ = 1×10⁻⁴ s = 0.1 ms，正好差 8 倍；原「100 ms」无任何自然推导路径（与 0.8 ms 差 125 倍）。带宽时延积 = 带宽 × 单向传播时延，其值就是链路上同时在传播的比特数上限。",
+     "optionTruthAfter": [
+      {
+       "text": "「链路带宽 10 Mb/s」表示该链路每秒最多能发送 10×10⁶ 个比特",
+       "verdict": "true",
+       "why": "正确：Mb/s 即 10⁶ 比特每秒，×10 即每秒 10×10⁶ 比特。"
+      },
+      {
+       "text": "「带宽时延积 = 带宽 × 单向传播时延」，数值越大表示链路这条「管道」能容纳的比特越多",
+       "verdict": "true",
+       "why": "正确：带宽时延积等于链路上同时在传播的比特数上限，即这条管道能容纳的比特量。"
+      },
+      {
+       "text": "「1000 B 的报文在 10 Mb/s 链路上的发送时延是 0.1 ms」",
+       "verdict": "false",
+       "why": "漏了字节到比特换算：1000 B = 8000 bit，8000 ÷ 10×10⁶ = 0.8 ms；把 1000 当比特送进公式得 0.1 ms，正好差 8 倍。"
+      },
+      {
+       "text": "提高带宽可以同时缩短发送时延与传播时延，两者都按带宽的倍数同步缩短",
+       "verdict": "false",
+       "why": "把传播时延也算进带宽的作用范围：传播时延的分子是链路长度、分母是介质中的传播速率，都不含带宽。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立判定一致；多选恰 2 项（在 2–3 区间内），0 起始下标且互异；四个选项互异。",
+     "difficultyRationale": "2 真 2 假的结构里两条错项各需一次定量核对（漏比特换算、传播时延不随带宽变），不能只靠认定义；与 408 真题「带宽时延积与两种时延的定量判断」同型。内容判断为中等。",
+     "currentKnowledgeUse": "用到 G4（带宽时延积与时延相关错误说法）与 G1（发送/传播速率之分）。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python 精确复算 8000/1e7=0.0008 s=0.8 ms、1000/1e7=0.0001 s=0.1 ms；长度泄答比 1.14 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2026-11-30-english-vocab-keep-w49",
+   "kind": "task",
+   "nodeId": "english-129",
+   "taskId": "h6:english-vocabulary#keep#2026-W49",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-11-30-english-vocab-keep-w49-q1",
+     "action": "重写",
+     "beforeHash": "3264471ca780fd18dfbbb2bac4e99b9e3053da8106eb811e6f2d36c4b19b20ea",
+     "afterHash": "5e77128c8c79e6913c9d4b4e10495ff3385ddf34a4891e3b27c4201bf07fd5fa",
+     "problemCategory": "背过词成员判断",
+     "changeSummary": "词表重编（bargain 只留动词例句、reluctant 改用 about 结构、新增 cancel 一条）；本题由「中文题干＝词表例句直译、答案字符串匹配」改为考同一词两处语境的义项配对，四个选项是义项配对，区分依据是 until 后面接的是具体时刻还是条件。",
+     "independentSolveAfter": "①The weekly meeting was postponed until next Monday because of the storm：until + 明确新日期且会议保留＝改期；②The government postponed the decision until more data were available：until + 条件，被推迟的是「作出决定」这一动作本身＝暂缓处理。故配对为「①改期、②暂缓处理」。错误配对的路径：①取消（与 until next Monday 冲突）、②改期（until 后不是日期）、①暂缓（①有明确新日期）、②取消（postpone≠cancel）。",
+     "optionTruthAfter": [
+      {
+       "text": "①是取消，会议不再举行；②是改期，决定改到了新的日期",
+       "verdict": "false",
+       "why": "①错在把 postpone 读成取消：until next Monday 明确说会议还会开；②错在把 until more data were available 当成新日期，它给的是条件。"
+      },
+      {
+       "text": "①是暂缓处理，会议暂时不办；②是取消，决定不再作出",
+       "verdict": "false",
+       "why": "①错在把有明确新日期的改期读成搁置；②错在把 postpone 与 cancel 混为一谈，postpone 是推迟、cancel 是不再进行。"
+      },
+      {
+       "text": "①是改期，活动保留只是换了时间；②是暂缓处理，暂不作决定",
+       "verdict": "true",
+       "why": "正确：①until next Monday 给出明确新时间点且会议保留＝改期；②until 后给的是条件、被推迟的是「作出决定」这个动作＝暂缓处理。"
+      },
+      {
+       "text": "①是改期，活动保留只是换了时间；②是取消，决定不再作出",
+       "verdict": "false",
+       "why": "①对；②错在把推迟说成取消，postpone 与 cancel 语义相反。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选恰 1 项，0 起始下标；四个义项配对互异。",
+     "difficultyRationale": "关键推理是同一词在不同语境下的义项分离，依据是 until 后面接具体时刻还是接条件；最有迷惑性的路径是见 postpone 就一律取「推迟」而不看后续安排，以及以为用 cancel 替换后句意仍通顺（until next Monday 恰恰否掉取消）。与考研英语一语境义题同型。内容判断为中等。",
+     "currentKnowledgeUse": "用到 G1（给具体情境定词义）与 G3（靠情景细节区分近义词），且必须落到句子细读而非词表回认。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐句回查自编词表两句语境：①until next Monday＝新时间点且活动保留，②until more data were available＝条件；四个义项配对的错误理由逐条写明；答案可由文本唯一推出；长度泄答比 1.08 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-11-30-english-vocab-keep-w49-q2",
+     "action": "重写",
+     "beforeHash": "a6212b71b604e57de471db8cbb35db8672290909dab504cf27962a6bb0ac69d0",
+     "afterHash": "1e2b9f619dcb763627ab9ed1848bbaf20635e7507268fffa83dae3265f61b2c2",
+     "problemCategory": "同卷重复",
+     "changeSummary": "与 q1 拉开角度：q1 考同词多义项配对，q2 改考 vanish 与 disappear / fade away / escape 四个同场近义的释义侧重差异，答案不再是可以从词表「认出哪个词」的选择，而是四条释义中的一条。",
+     "independentSolveAfter": "句中 no one ever saw him in that building again 表明彻底不见、不可复现＝vanish 的核心侧重；disappear 只说离开视野、未必不可复现；fade away 强调逐渐变淡；escape 要求有被追赶的情境，而句中只是从侧门离开。故选「彻底不见，此后无法再被找到」。",
+     "optionTruthAfter": [
+      {
+       "text": "只是从视野中消失，未必不可复现",
+       "verdict": "false",
+       "why": "这是 disappear 的侧重：只说从视野里不见，不排除以后还能再出现，而句中 ever … again 恰恰排除了「未必」这一层。"
+      },
+      {
+       "text": "彻底不见，此后无法再被找到",
+       "verdict": "true",
+       "why": "正确：no one ever saw him … again 表明彻底不见、不可复现，正是 vanish 的核心限制。"
+      },
+      {
+       "text": "逐渐变淡、以至于看不见",
+       "verdict": "false",
+       "why": "这是 fade away 的侧重，强调逐渐减弱直至消失，句中没有任何「逐渐」的线索。"
+      },
+      {
+       "text": "逃脱追赶、避开追捕",
+       "verdict": "false",
+       "why": "这是 escape 的侧重，要求有被追赶或被困的情境，句中只说从侧门离开，没有人追。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立判定一致；单选恰 1 项，0 起始下标；四条释义互异。",
+     "difficultyRationale": "关键推理是把四个同场近义词的语义限制逐条与句中细节对照；最有迷惑性的路径是把 disappear 当成 vanish 的等价替换（漏掉「不可复现」这一层）与把 escape 当成「消失」的泛化。与考研英语一近义辨析题同型。内容判断为中等。",
+     "currentKnowledgeUse": "用到 G1（语境选词）与 G2（代回检验：把四个候选词代回句子后看哪一个与 ever … again 相容）。",
+     "estimatedMinutes": 1.5,
+     "verification": "把四个候选词逐个代回自编语境句核对搭配与句义，四条释义的排除理由逐条写明；长度泄答比 1.11 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-11-30-english-vocab-keep-w49-q3",
+     "action": "重写",
+     "beforeHash": "bb932f4227ab98a014ce521a3b22db8ca94300d81cf345d630d17a60e2919fa4",
+     "afterHash": "154aa677b5c33737fdfaadd921205d0c25beb0e46ee9ba6c8589fa2eabe38a83",
+     "problemCategory": "背过词成员判断",
+     "changeSummary": "改为考 bargain 的词性与搭配：题面另给新句（词表里只保留 bargain 的动词例句），四个选项给出「词 + 词性」的组合，答对须同时选对词与词性。",
+     "independentSolveAfter": "got a real ___ 的空格是 a real 后的名词中心语；冒号后的 a wool coat at half the original price 说明所填词指那件半价大衣，即「划算的交易/便宜货」，故为名词 bargain。错项路径：动词（不能作 a real 的中心语，且句中无交涉过程）、动名词（词性可行但语义是过程，与「半价买到大衣」不合）、形容词（a + 形容词不能作宾语中心语）。",
+     "optionTruthAfter": [
+      {
+       "text": "bargain，作动词，指与卖主讨价还价",
+       "verdict": "false",
+       "why": "词性错：动词不能跟在冠词 a real 之后作宾语中心语，句中也没有与卖主交涉的过程。"
+      },
+      {
+       "text": "bargaining，作动名词，指讨价还价这一过程",
+       "verdict": "false",
+       "why": "词性上可以作 a real 的中心语，但语义不合：冒号后解释的是那件半价大衣本身，不是讨价还价的动作。"
+      },
+      {
+       "text": "bargain，作形容词，指可以议价的",
+       "verdict": "false",
+       "why": "词性与句法都错：形容词不能被冠词 a real 直接修饰成宾语中心语，bargain 在此也没有形容词用法。"
+      },
+      {
+       "text": "bargain，作名词，指划算的交易或便宜货",
+       "verdict": "true",
+       "why": "正确：空格在 got a real ___ 中是名词中心语，冒号后的「半价大衣」说明所填词指划算的交易或便宜货，故用名词 bargain。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立判定一致；单选恰 1 项，0 起始下标；四个「词 + 词性」组合互异。",
+     "difficultyRationale": "关键推理是先判句法位置（名词中心语）再判词义定义项，词形认得出来不算过关；最有迷惑性的路径是只认词形不判词性，以及看到动名词能作中心语就选它。与考研英语一「词性 + 语境」题同型。内容判断为中等。",
+     "currentKnowledgeUse": "用到 G1（选出最贴切的词）与 G2（代回检验搭配与句义），两者缺一都答不对。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐个选项核对词性与句法位置、语义与冒号后解释是否一致；长度泄答比 1.03 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-11-30-english-vocab-keep-w49-q4",
+     "action": "重写",
+     "beforeHash": "1352908e72a9ea2da310098f1ddd206234e426b5353f413678669dff4611e3ab",
+     "afterHash": "22d432f126ddb42e238659620f062f0d1a1497c546dc8e96cdae51915d99f2b6",
+     "problemCategory": "背过词成员判断",
+     "changeSummary": "改为考 be reluctant to do 的固定结构，从词性（形容词须配 be）、结构（to + 动词原形）、语义（与 eager/willing 相反）三层分别设错；词表里 reluctant 改用 be reluctant about 结构，避免现成例句直接给出答案。",
+     "independentSolveAfter": "reluctant 是形容词，不能单独作谓语，必须借 be 动词构成表语，后接 to + 动词原形构成 be reluctant to do sth.；be reluctant that 不合语法；语义上 reluctant 是「不情愿」，与 eager、willing 相反。词表里给出的是 be reluctant about sth.，与句中的 to do 结构不是同一搭配。",
+     "optionTruthAfter": [
+      {
+       "text": "reluctant 是形容词，须配 be 动词，后接 to + 动词原形，构成 be reluctant to do sth. 的固定结构",
+       "verdict": "true",
+       "why": "正确：reluctant 是形容词，须配 be 动词，后接 to + 动词原形，构成 be reluctant to do sth. 的固定结构。"
+      },
+      {
+       "text": "reluctant 可直接作谓语动词，如 He reluctant to admit the error",
+       "verdict": "false",
+       "why": "词性错：reluctant 不能单独作谓语，He reluctant to admit the error 语法不成立。"
+      },
+      {
+       "text": "reluctant 后可以接 that 从句，如 He was reluctant that he had made a mistake",
+       "verdict": "false",
+       "why": "搭配错：固定结构是 be reluctant to do sth.，be reluctant that … 不合语法。"
+      },
+      {
+       "text": "reluctant 与 eager、willing 意思相近，都表示「愿意」，只是语气更客气",
+       "verdict": "false",
+       "why": "语义错：reluctant 是「不情愿的」，与 eager、willing 的「急切、愿意」正好相反。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个说法互异。",
+     "difficultyRationale": "关键推理是把固定搭配拆成词性、结构、语义三层分别判断，任何一层不成立就能排除该说法；最有迷惑性的路径是只按词义相近而忽略 be reluctant to do 的固定结构，以及把 reluctant 与 happy/eager 当成同义。与考研英语一「固定结构辨析」题同型。内容判断为中等。",
+     "currentKnowledgeUse": "用到 G2（把候选词代回空位检查搭配与句义）与 G3（靠情景细节区分近义词），两层都要用到。",
+     "estimatedMinutes": 1.5,
+     "verification": "词性、结构、语义三层逐条核对；与词表里的 be reluctant about 结构对照，确认两条搭配被区分；长度泄答比 1.25 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-11-30-english-vocab-keep-w49-q5",
+     "action": "重写",
+     "beforeHash": "6f8f392445d0ef77279ebf68e640f074057e4182a949032cad41b1d845088f82",
+     "afterHash": "73f5dcfc7ac441547bc77966885874a00e0dfbf9ed152b23ab00ac7f1a85a3fb",
+     "problemCategory": "泛泛学习建议",
+     "changeSummary": "多选由「哪种学习做法更好」改为可核对的语境判断：postpone 与 cancel 在两句中能否互换，2 真 2 假，两个错项分别错在「把改期与取消当成一回事」和「用计划落空这一共同点掩盖两词差别」。",
+     "independentSolveAfter": "周例会句 postponed until next Monday 说明会议仍会举行，postpone 换成 cancel 后与 until next Monday 冲突，句意不成立；夜班渡轮句 cancelled 表示彻底取消，cancel 换成 postpone 后句意不成立。故两条真项成立、两条「仍然成立」的错项不成立。",
+     "optionTruthAfter": [
+      {
+       "text": "周例会那句的 postpone 换成 cancel 后句意不成立：until next Monday 说明会议仍会举行，而 cancel 表示不再举行",
+       "verdict": "true",
+       "why": "正确：until next Monday 说明会议仍会举行，cancel 表示不再举行，替换后与句意冲突。"
+      },
+      {
+       "text": "夜班渡轮那句的 cancel 换成 postpone 后句意不成立：cancel 表示彻底取消，postpone 表示改期推迟",
+       "verdict": "true",
+       "why": "正确：cancel 是彻底取消，postpone 是延后改期，渡轮被取消后并不存在「改期后照常开航」这层意思。"
+      },
+      {
+       "text": "周例会那句的 postpone 换成 cancel 后句意仍然成立，两者都表示会议没按原定时间开",
+       "verdict": "false",
+       "why": "错在把「改期」与「取消」当成一回事：postpone 保留活动只换时间，cancel 是活动不再进行，until next Monday 正是「保留活动」的铁证。"
+      },
+      {
+       "text": "夜班渡轮那句的 cancel 换成 postpone 后句意仍然成立，两者都表示计划最终落空",
+       "verdict": "false",
+       "why": "错在用「计划落空」这一共同点掩盖两词的核心差别：postpone 之后仍有一次照常的航行，cancel 之后没有。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立判定一致；多选恰 2 项（在 2–3 区间内），0 起始下标且互异；四个说法互异。",
+     "difficultyRationale": "关键推理是看句中细节（until next Monday、活动是否保留）而不是笼统判断「postpone 与 cancel 差不多」；最有迷惑性的路径是用「计划落空」这一共同点掩盖两词差别。与考研英语一同义辨析题同型。内容判断为中等。",
+     "currentKnowledgeUse": "用到 G3（靠情景细节区分近义词）与 G2（把候选词代回句中检验句义），两道真项都必须靠句中细节支撑。",
+     "estimatedMinutes": 1.5,
+     "verification": "两句替换逐条检验并写出成立与不成立的理由；长度泄答比 1.47 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "r6-2026-10-20-english-134",
+   "kind": "task",
+   "nodeId": "english-134",
+   "taskId": "r6:2026-10-20:english-134:理解",
+   "revisionBefore": 2,
+   "revisionAfter": 3,
+   "questions": [
+    {
+     "id": "r6-2026-10-20-english-134-q1",
+     "action": "重写",
+     "beforeHash": "d3e95cba6e4b8e8692a8843ea33c0d823802f5ae54d9656f981946362840b161",
+     "afterHash": "e2097f9e19b27e59e36f9ab70beed7a1170c1937d381b75aafe639cf574590f7",
+     "problemCategory": "明显无关干扰项",
+     "changeSummary": "把三个「与原文明显相反」的干扰项换成「方向合理但范围或因果有偏」的概括：只覆盖交通一面并把 living room 推成居住空间变化／因果倒置且与第三段相反／过度引申预测固定坐班被取代；同时把选项长度压到接近，消灭原先正确项最长的长度泄露。",
+     "independentSolveAfter": "依据第一段 working from home has settled into a habit rather than an emergency、第二段 The effects reach beyond the living room、第三段 flexibility has a price 与 Junior staff … fewer informal conversations，主旨＝居家办公已从应急做法变成习惯，其影响波及交通与人际交往等方面；三个错项分别错在范围不全、因果倒置、过度引申。",
+     "optionTruthAfter": [
+      {
+       "text": "居家办公已从应急做法变成习惯，其影响波及交通与人际交往等方面",
+       "verdict": "true",
+       "why": "正确：第一段给出「已成习惯」，第二段把影响扩到居住之外，第三段补上人际交往上的代价，三处合起来才是主旨。"
+      },
+      {
+       "text": "居家办公已成为常态，城市的交通与居住空间分布正在随之改变",
+       "verdict": "false",
+       "why": "方向对但范围只取交通一面，漏掉第三段讲的职场人际交往，还把 reach beyond the living room 推成了居住空间分布的改变，文中无此说。"
+      },
+      {
+       "text": "通勤时间的减少说明远程办公对公司协作的负面影响大于其收益",
+       "verdict": "false",
+       "why": "因果倒置：通勤时间减少是居家办公带来的结果而非论据，且第三段说的恰恰是灵活性有代价，方向与原文相反。"
+      },
+      {
+       "text": "弹性工作安排最终将取代固定坐班制度成为主流做法",
+       "verdict": "false",
+       "why": "过度引申：全文只描述已发生的现象与雇家的体会，没有作出「取代固定坐班」这一预测。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个概括互异。",
+     "difficultyRationale": "关键推理是概括要同时容纳「已成习惯」与「交通、人际交往」两面，并识别「范围不全／因果倒置／过度引申」三种伪概括；与考研英语一主旨题干扰项的形态（方向对但范围偏窄、因果倒置、引申过度）一致，不再是排除明显相反项即可。内容判断为中等。",
+     "currentKnowledgeUse": "对应核心目标「能概括短文主旨」，且考查概括时的取舍与范围控制（三个错项都要求读者回原文核对覆盖面）。",
+     "estimatedMinutes": 1.5,
+     "verification": "三处依据句逐句核对，四个选项的覆盖面逐条比对；长度泄答比 1.14 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "r6-2026-10-20-english-134-q2",
+     "action": "重写",
+     "beforeHash": "0e20204bac8faa24c1ec4be8ed6f26c1c801d9a545af947854ade1b3f0e93f07",
+     "afterHash": "1a13c0192d7d132994a5cacc68467d69a1917604bcbc77cd299f2e7b12808f69",
+     "problemCategory": "答案由长度暴露",
+     "changeSummary": "消灭长度泄答（改写前 13/21/14/32，正确项 2.00 倍）：四项改为等长单句，只保留「数据对调」这一有价值的干扰（2.6 days 与 one in four 互换对象、研究对象缩小为其中四分之一、one in four 扩大为全体），并保证唯一正确项同时写全两个数字。",
+     "independentSolveAfter": "依据 In a recent study of twelve large employers, employees spent an average of 2.6 days a week at home, and one in four had moved house specifically to gain a shorter journey to the office：2.6 天对应全体 employees，one in four 对应 moved house，twelve large employers 是研究样本；只有同时写全两个数字且对象都没错位的那一项成立。",
+     "optionTruthAfter": [
+      {
+       "text": "员工平均每周在家工作 2.6 天，四分之一的人为缩短通勤而搬过家",
+       "verdict": "true",
+       "why": "正确：2.6 天是全体被调查员工的平均在家天数，one in four 是其中为获得更短路程而搬家的人，两个数字的对象分别对上。"
+      },
+      {
+       "text": "四分之一的员工平均每周在家工作 2.6 天，其余为正常到岗",
+       "verdict": "false",
+       "why": "把 2.6 days 与 one in four 的对象对调：原文的 2.6 天是全体 employees 的平均，不是四分之一那个群体的平均；「其余为正常到岗」更是原文没有的信息。"
+      },
+      {
+       "text": "所有员工都为缩短通勤而搬过家，平均每周在家工作 2.6 天",
+       "verdict": "false",
+       "why": "把 one in four 扩大成全体，原文明确只有四分之一的人为获得更短路程而搬家。"
+      },
+      {
+       "text": "十二家大型雇主中四分之一的员工平均每周在家工作 2.6 天",
+       "verdict": "false",
+       "why": "既把研究对象（十二家大型雇主）缩小成其中四分之一，又把 2.6 天挂到四分之一的人身上，是两组数据对调后的改写。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个选项等长且互异。",
+     "difficultyRationale": "关键推理是逐个数字回原文找它的对象，并识别三类改写（对调、扩大、缩小）；原题靠「唯一最长的选项同时含两个数字」就能猜中，现在必须真正完成数字—对象配对。与考研英语一细节题的干扰项形态一致。内容判断为中等。",
+     "currentKnowledgeUse": "对应核心目标「能按题干关键词回原文定位细节并取证」，并落在数字与对象的配对这一步。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐个数字回原文核对象，四项判定逐条写出；长度泄答比 1.10 ≤ 1.6（改写前为 2.00）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "r6-2026-10-20-english-134-q3",
+     "action": "重写",
+     "beforeHash": "0a0abf0d9c9d3631a5ec60df5722622960211597a134aa3facaa3daded06e8cd",
+     "afterHash": "27dccb8f0488ecb595b775633b5b2c26f88efeca1e8b7e2864c01c6f58124225",
+     "problemCategory": "原文细节复述",
+     "changeSummary": "由原文细节复述改为整合两处证据的推论：问「留在路上的人的行程反而更长」最可能由哪两点共同造成，三个错项分别引入文外的油价上涨、地铁班次与整体拥堵，并按四个选项长度配平（正确项不再最长）。",
+     "independentSolveAfter": "第二段四处证据合成因果链：2.6 days a week at home 与 Traffic counts on Monday mornings … have dropped by about fifteen percent 说明放弃开车的人不少；the drivers still on the road at peak times are often those with no alternative 说明留下的是没有替代方案的人；their journeys have grown slower, not faster 说明行程被拉长。故两点应为「放弃开车的人减少」与「剩下的人不得不开车去更远的地方上班」。",
+     "optionTruthAfter": [
+      {
+       "text": "放弃开车的人减少，剩下的人不得不开车去更远的地方上班",
+       "verdict": "true",
+       "why": "正确：文本证据是「开车的人变少」「留下的是没有替代方案的人」「他们的行程更慢」，两点合起来即放弃开车的人减少、剩下的人不得不开车去更远的地方上班。"
+      },
+      {
+       "text": "油价上涨推高了开车成本，且地铁班次减少使部分人改开汽车",
+       "verdict": "false",
+       "why": "引入文外原因：油价上涨与地铁班次减少全文都未提及；且「地铁班次减少使部分人改开汽车」与「留下的是 no alternative 的人」相矛盾。"
+      },
+      {
+       "text": "城市道路拥堵加剧拉长了所有通勤时间，且油价上涨使开车变得不划算",
+       "verdict": "false",
+       "why": "把个别现象推成「所有通勤时间」，原文说的是仍需开车的那部分人行程变慢；油价上涨同样是文外原因。"
+      },
+      {
+       "text": "地铁班次减少使公交不再可靠，且城市道路拥堵加剧让车程普遍变长",
+       "verdict": "false",
+       "why": "两个原因都是文外的，地铁班次与整体拥堵全文未提，无法由文本推出。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个原因组合互异。",
+     "difficultyRationale": "关键推理是把第二段的分散证据整合成因果链，并拒绝文外解释；最有迷惑性的路径是只抓 no alternative 一处就下结论（忽略 grown slower 的机制）与把 plausible 但文中无据的外部原因当作推断依据。与考研英语一推断题的形态一致。内容判断为中等。",
+     "currentKnowledgeUse": "对应核心目标「能基于文本作出合理推断」，落在跨句、跨分句的证据整合这一步。",
+     "estimatedMinutes": 2.0,
+     "verification": "把第二段四处证据写成因果链再逐项比对四个原因组合；长度泄答比 0.89 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "r6-2026-10-20-english-134-q4",
+     "action": "微修",
+     "beforeHash": "e8b40a696af0ee0b02716f1fff6f027546200730394854390fb13bc7951c5928",
+     "afterHash": "1f028c8428ba639bbc595e0ead4a523340bd30b7c22ffdad01319a83876f4ede",
+     "problemCategory": "干扰项强度不足",
+     "changeSummary": "保留考点，改写正确项措辞并新增 those with no alternative（表语而非先行词）这一强干扰项，把本题从「找最近的名词」升级为「分清主语与表语」；四个选项长度重新配平。",
+     "independentSolveAfter": "their 紧跟在主语 the drivers still on the road at peak times 之后；those with no alternative 是主语后的表语；their journeys 的语义与主语相容，故 their 回指高峰时段仍在路上行驶的那批司机；transit agencies 与 one in four had moved house 分别属前一句与第一段，不在同一指代链上。",
+     "optionTruthAfter": [
+      {
+       "text": "transit agencies 的工作人员",
+       "verdict": "false",
+       "why": "张冠李戴：transit agencies 出现在前一句，报告的是 Friday ridership，与本句主语不在同一条指代链上。"
+      },
+      {
+       "text": "those with no alternative（那些没有其他出行选择的人）",
+       "verdict": "false",
+       "why": "形近而位置错：those with no alternative 是本句的表语，不是先行词，判断指代要看主语位置。"
+      },
+      {
+       "text": "高峰时段仍在路上行驶的那批司机",
+       "verdict": "true",
+       "why": "正确：their 紧跟在主语 the drivers still on the road at peak times 之后，their journeys 的语义也与主语相容。"
+      },
+      {
+       "text": "为缩短通勤而搬过家的四分之一员工",
+       "verdict": "false",
+       "why": "跨段错接：这是第一段 one in four had moved house 所指的人群，与第二段末句不在同一指代链上。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选恰 1 项，0 起始下标；四个候选名词短语在原文中均有出处。",
+     "difficultyRationale": "关键推理是回前句找先行词并排除同篇出现的其他名词短语；新干扰项 those with no alternative 离代词更近却是表语，必须靠语法位置而非距离判断。与考研英语一指代题同型。内容判断为中等。",
+     "currentKnowledgeUse": "对应核心目标「能按题干关键词回原文定位细节并取证」中的定位与取证能力，并落在英语专条点名的「指代关系」上。",
+     "estimatedMinutes": 1.0,
+     "verification": "指代链与语法位置逐条核对；长度泄答比 0.58 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "r6-2026-10-20-english-134-q5",
+     "action": "微修",
+     "beforeHash": "252e1b4d293a05da93e662e0594914204a2fcb7f3d47e6fa6bedc9375a21dbfe",
+     "afterHash": "116b264a42ca173db6dc0b20fdb01131819892c47fa5465833aa12a324c51275",
+     "problemCategory": "同卷重复",
+     "changeSummary": "压成 2 真 2 假：第一条改为真但推不出的干扰项（原文并未把搬了家的人与没搬的人分组比较），第四条改为 some/all 混用（「所有城市」）；两个真项保留在第一、三段取证，与 q1/q2 不重复。",
+     "independentSolveAfter": "真项：Three years after the pandemic forced millions indoors（居家办公已持续约三年）、the kind of chance exchange that used to teach newcomers how work really gets done（新员工过去靠偶然交流了解工作实际）；假项：原文没有把搬家者与未搬家者的在家时长分组比较，several cities 被扩大成所有城市。",
+     "optionTruthAfter": [
+      {
+       "text": "新员工过去常靠与资深同事的偶然交流了解工作实际如何进行",
+       "verdict": "true",
+       "why": "正确：依据第三段 the kind of chance exchange that used to teach newcomers how work really gets done，used to 说明是过去的情况、chance exchange 对应「偶然交流」。"
+      },
+      {
+       "text": "居家办公已持续了大约三年",
+       "verdict": "true",
+       "why": "正确：依据第一段 Three years after the pandemic forced millions indoors, working from home has settled into a habit。"
+      },
+      {
+       "text": "搬了家的四分之一员工平均每周在家工作的时间更长",
+       "verdict": "false",
+       "why": "添加了原文没有的比较：原文只说全体员工平均每周在家 2.6 天，没有把搬了家的人与没搬的人分开比较。"
+      },
+      {
+       "text": "所有城市的周一早晨交通量都下降了约 15%",
+       "verdict": "false",
+       "why": "把 several cities 扩大成所有城市；原文只说若干城市周一早晨交通量下降约 15%。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立判定一致；多选恰 2 项（在 2–3 区间内），0 起始下标且互异；四个陈述可逐项独立判定。",
+     "difficultyRationale": "关键推理是跨三段分别取证并逐条核对，两个错项分别踩「添加分组比较」与「some→all」两类范围改动；与考研英语一判断题的形态一致。内容判断为中等。",
+     "currentKnowledgeUse": "对应核心目标的取证与证据整合能力，三个陈述需分别回三段定位。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项回文核对并写明范围改动点；长度泄答比 0.89 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/english/english-140.json",
+   "kind": "node",
+   "nodeId": "english-140",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "english-140-q1",
+     "action": "重写",
+     "beforeHash": "6972b004cac87cbbab8542baa6c3650d2bc9964e87eb35c0712430c2ddf2fc35",
+     "afterHash": "cf1d7923da64a3b3325df2d64c5d8defe3f40239fe3f8aa287ac729420979431",
+     "problemCategory": "定义原句识别",
+     "changeSummary": "由「指出主干」改为「必须做出译法选择」：同一句自编长句给出四个候选译文，正确项守住同位语从句的译法与被动、分词后置定语的处理，三个错项分别对应升级词义（challenge→推翻）、漏限定词（automatically）、增译结论（「显然不成立」）；difficulty 由 1 改为 2，mode 由「概念」改为「执行」。",
+     "independentSolveAfter": "原句主干 The assumption … has been challenged；that 从句是 assumption 的同位语从句，drawn from the past two decades 是 evidence 的后置定语。逐项判定：「已受到过去二十年证据的质疑」三项翻译要点齐全；「彻底推翻」把 has been challenged 的强度升级为证伪；漏掉 automatically 后变成「经济增长会缩小收入差距」的断言；「它显然不成立」是原文没有的结论。",
+     "optionTruthAfter": [
+      {
+       "text": "「经济增长会自动缩小收入差距」这一假设，已受到过去二十年证据的质疑。",
+       "verdict": "true",
+       "why": "正确：同位语从句译成「……这一假设」，被动与 drawn from 后置定语都保留，不增不减。"
+      },
+      {
+       "text": "过去二十年的证据彻底推翻了「经济增长会自动缩小收入差距」这一假设。",
+       "verdict": "false",
+       "why": "把 challenged 升级成「彻底推翻、证伪」，原文只说「受到质疑」。"
+      },
+      {
+       "text": "「经济增长会缩小收入差距」这一假设，已受到过去二十年证据的质疑。",
+       "verdict": "false",
+       "why": "漏译 automatically，原文限定的是「会自动地」缩小，正是这一自动性成为被质疑的对象。"
+      },
+      {
+       "text": "被过去二十年证据质疑的，是「经济增长会自动缩小收入差距」这一假设，它显然不成立。",
+       "verdict": "false",
+       "why": "增译「它显然不成立」，原文只提出质疑，未下结论。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个译文互异。",
+     "difficultyRationale": "关键推理是必须做出译法选择并守住三条忠实性约束（词义强度、限定词、增删），而不是指出主干；三个错项分别对应「升级词义」「漏限定词」「增结论」三种真实失分点。与考研英语一翻译的评分失分点同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接考「翻译」节点的忠实性原则（不增不减不漏、保持词义强度）与同位语从句的译法处理。",
+     "estimatedMinutes": 1.5,
+     "verification": "逐项比对：challenge≠推翻、automatically 必须译出、原文无「不成立」结论；解析四段齐全、无位置指代；长度泄答比 0.97 ≤ 1.6，最长/最短 1.25 ≤ 2.2。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "english-140-q2",
+     "action": "重写",
+     "beforeHash": "2d608fa459b974b51e07325fde6860f4177498b14d38742932b46a3c4fabd284",
+     "afterHash": "b970cfcbc566737045f42ad7839d0f7999182e92d4b433263905af2542464da6",
+     "problemCategory": "背过词成员判断",
+     "changeSummary": "删掉题干里的释义词表（原题把「appreciate v. 意识到」直接给出，等于把答案摊开），改为两句自编语境句，要求学生判断两句中该词义项是否相同并给出句①的义项；四个选项是「相同/不同 + 义项」的组合，difficulty 由 1 改为 2。",
+     "independentSolveAfter": "句①的 appreciate 后接 how 引导的名词性从句，宾语是「追查速度有多快」这一命题，不能作为感谢对象，故取「意识到、认识到」；句②的宾语是同事在事故后给予的帮助，是别人给的好处，取「感激」。两句义项不同，故选「句①意识到、句②感激」。",
+     "optionTruthAfter": [
+      {
+       "text": "相同：两句都是「感激」，appreciate 在两句里没有义项差别",
+       "verdict": "false",
+       "why": "把 appreciate 一律按最高频义项处理：句①的宾语是 how 从句而不是别人给的好意，说感激讲不通。"
+      },
+      {
+       "text": "不同：句①是「意识到、认识到」，句②是「感激」",
+       "verdict": "true",
+       "why": "正确：句①的宾语是命题，取「意识到、认识到」；句②的宾语是同事给的好处，取「感激」，两句义项不同。"
+      },
+      {
+       "text": "不同：句①是「欣赏、赏识」，句②是「感激」",
+       "verdict": "false",
+       "why": "把「意识到」误判成「欣赏」：欣赏要求对象有可取之处，而句①讲的是追查速度这类中性事实。"
+      },
+      {
+       "text": "相同：两句都是「意识到、认识到」",
+       "verdict": "false",
+       "why": "忽略句②的宾语是同事给的帮助，那正是典型的感激对象。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立判定一致；单选恰 1 项，0 起始下标；四个组合互异。",
+     "difficultyRationale": "关键推理是义项由宾语类型锁定，题面不提供任何词表，义项只能由上下文推出；最有迷惑性的路径是按最高频义项「感激」直接套两句。与考研英语一「由上下文定词义」真题同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接考「翻译」节点的词义取舍：由宾语类型判断 appreciate 的义项，并落到两道自编语境句上。",
+     "estimatedMinutes": 1.0,
+     "verification": "两句自编语境句逐句核对宾语类型；长度泄答比 0.99 ≤ 1.6，最长/最短 2.06 ≤ 2.2；解析四段齐全、无位置指代。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "english-140-q3",
+     "action": "微修",
+     "beforeHash": "9525d45b98a7b7e76373fcc616df85b07ea18c57102d0f46faeef0d5f132af97",
+     "afterHash": "244109424647a2bd14a2fdf909236aa44a538ef6215e6fc200f74b9b0a74c676",
+     "problemCategory": "基础语法识别",
+     "changeSummary": "保留题面与答案集合 {0,1,2}，按台账把两项基础判断换成需要文本证据的判断：第一项改为「not uncommon 语气上等于「并不罕见」，说明批评界的这种误判相当普遍，而不是罕见」，第二项改为「critics 把 change in fashion 误当成 change in substance」并把 mistake A for B 的方向写实；对举一项的错因补上「与 fashion 无法构成真正对立」的证据。",
+     "independentSolveAfter": "not uncommon = not + uncommon，字面「并非不常见」＝「并不罕见」，说的是批评界的误判相当普遍；mistake A for B 中 A 是被误认的对象、B 是被误认成的对象，本句 critics 误认的是 change in fashion、被误认成 change in substance；句首 It 只是替 for critics to mistake… 这一不定式结构占位的形式主语；substance 在与 fashion 的对举中只能是「实质」。",
+     "optionTruthAfter": [
+      {
+       "text": "not uncommon 语气上等于「并不罕见」，说明批评界的这种误判相当普遍，而不是罕见",
+       "verdict": "true",
+       "why": "正确：not uncommon 是双重否定，落到中文是「并不罕见」，说明这种误判相当普遍而不是罕见。"
+      },
+      {
+       "text": "critics 把 change in fashion 误当成 change in substance",
+       "verdict": "true",
+       "why": "正确：mistake A for B 中 A 是被误认的对象、B 是被误认成的对象，本句误认的是 fashion、被误认成 substance。"
+      },
+      {
+       "text": "句首 It 是形式主语，真正的主语是后面的不定式结构",
+       "verdict": "true",
+       "why": "正确：句首 It 只是替 for critics to mistake… 这一不定式结构占位的形式主语，真正的主语是后置不定式。"
+      },
+      {
+       "text": "substance 在此意为「物质」，与 fashion 构成具体与抽象的对比",
+       "verdict": "false",
+       "why": "把 substance 降成「物质」，与 fashion 无法构成「表面与实质」的对举，全句的批评意味消失。"
+      }
+     ],
+     "answerCheck": "answers=[0,1,2] 与独立判定一致；多选恰 3 项（在 2–3 区间内），0 起始下标且互异；四个选项互异。",
+     "difficultyRationale": "关键推理是回到文本的对举结构与固定搭配去定词义和方向，不能按词频猜；最有迷惑性的错误路径是错项「substance 意为物质」——它是常见义项，却与 fashion 构不成真正的对立。与考研英语一阅读题中「依据对举定词义」的考法一致。内容判断为中等。",
+     "currentKnowledgeUse": "实质使用「翻译」节点的词义取舍（对举定词义）与结构识别（形式主语、否定之否定），未超纲。",
+     "estimatedMinutes": 1.5,
+     "verification": "结构与语义复核；选项长度 45/51/26/39，最长/最短 1.96 ≤ 2.2，正确项均值 ÷ 错项均值 1.04 ≤ 1.6；tools/check_quiz_rework.py 对 english-140 零报错。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "english-140-a1",
+     "action": "保留",
+     "beforeHash": "6a78750759700a4d3b1e54d83fe2e5b6267022502f4c1f552f211445fc00dcdf",
+     "afterHash": "6a78750759700a4d3b1e54d83fe2e5b6267022502f4c1f552f211445fc00dcdf",
+     "problemCategory": "学术错误",
+     "changeSummary": "保留不改：题面、选项、答案与解析均复核无误，不为修改量破坏好题。",
+     "independentSolveAfter": "主干 Mistakes are rarely corrected；because 从句说明原因，the people who made them 与 the ones who review the work 是同一批人。译文「项目早期犯下的错误很少在事后得到纠正，因为当初犯错的人正是负责审核的人」保留否定、被动与两个定语从句的同一性。",
+     "optionTruthAfter": [
+      {
+       "text": "项目早期的错误往往由后来接手的人纠正，因为审核者正是当初的犯错者。",
+       "verdict": "false",
+       "why": "把 rarely 译成「往往」并把 the people who made them 换成「后来接手的人」，否定与施动者两处都错。"
+      },
+      {
+       "text": "项目早期的错误之所以很少被纠正，是因为审核者没有参与项目的前期工作。",
+       "verdict": "false",
+       "why": "把原因改成「审核者没有参与项目的前期工作」，原文说的是参与者即审核者。"
+      },
+      {
+       "text": "项目早期犯下的错误很少在事后得到纠正，因为当初犯错的人正是负责审核的人。",
+       "verdict": "true",
+       "why": "正确：保留「很少被纠正」这一否定与被动关系，并把两个定语从句还原为「当初犯错的人正是负责审核的人」。"
+      },
+      {
+       "text": "项目早期的错误很少在事后被发现，因为审核工作被交给了项目以外的人。",
+       "verdict": "false",
+       "why": "把 corrected 换成「被发现」，并把审核者换成「项目以外的人」，属改写而非翻译。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选恰 1 项，0 起始下标；四个译文互异。",
+     "difficultyRationale": "关键推理是先做结构判定（主干 + 两个定语从句的先行词是否同一），再逐句比对译文有没有丢失否定、有没有更换施动者、有没有增补；错项「往往由后来接手的人纠正」是最能迷惑人的设计——只看后半句会以为它对。与考研英语一翻译的「保留否定、保持先行词指代一致」评分点相当。内容判断为中等。",
+     "currentKnowledgeUse": "使用「翻译」节点的指代一致、否定保留与不增不减原则，属当日范围。",
+     "estimatedMinutes": 2.0,
+     "verification": "原文引证 'Mistakes made early in a project are rarely corrected later, because the people who made them are the ones who review the work.'；长度泄答比 1.08 ≤ 1.6；check_quiz_rework 对该题零报错。",
+     "status": "学术通过"
+    },
+    {
+     "id": "english-140-a2",
+     "action": "保留",
+     "beforeHash": "8df965d5b5c92362a23183bdbe229ebe53d159998a240658eb14471ac59e68aa",
+     "afterHash": "8df965d5b5c92362a23183bdbe229ebe53d159998a240658eb14471ac59e68aa",
+     "problemCategory": "学术错误",
+     "changeSummary": "保留不改：题面、选项、答案与解析均复核无误。",
+     "independentSolveAfter": "Not all the differences … can be explained by age 是部分否定，none of them should be dismissed as noise 是全否定；正确译文「两组之间的差异并非都能用年龄解释，其中任何一项也不应被当作噪声忽略」两级否定范围都保留。",
+     "optionTruthAfter": [
+      {
+       "text": "两组之间的所有差异都不能用年龄解释，因此都应被视为噪声。",
+       "verdict": "false",
+       "why": "把部分否定扩大为全否定，同时把 none…should be dismissed 译成「都应被视为噪声」，否定方向完全反了。"
+      },
+      {
+       "text": "两组差异大多可由年龄解释，个别差异可以视为噪声。",
+       "verdict": "false",
+       "why": "把原文的「并非全部」改成「大多」，又把「不应视为噪声」改成「可以视为噪声」。"
+      },
+      {
+       "text": "年龄足以解释两组间的全部差异，没有一项属于噪声。",
+       "verdict": "false",
+       "why": "全肯定，与 Not all 直接冲突，后半句同样丢掉了否定。"
+      },
+      {
+       "text": "两组之间的差异并非都能用年龄解释，其中任何一项也不应被当作噪声忽略。",
+       "verdict": "true",
+       "why": "正确：Not all…can 是部分否定，none of them should 是全否定，两级否定范围都保留，并用「也不应」承接并列关系。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立判定一致；单选恰 1 项，0 起始下标；四个译文互异。",
+     "difficultyRationale": "关键推理是分清三种否定量级：Not all（部分否定）、none（全否定）与相邻的情态否定；三个错项分别代表「部分否定被当全否定」「量级被降级为大多」「否定被整体抹去」，都是翻译中真实高发的错误，不能靠大意选出。与考研英语一翻译的否定与数量范围考点同型。内容判断为中等。",
+     "currentKnowledgeUse": "使用「翻译」节点的否定范围保持原则，属当日范围。",
+     "estimatedMinutes": 1.5,
+     "verification": "原文引证 'Not all the differences … can be explained by age, and none of them should be dismissed as noise.'；长度泄答比 1.34 ≤ 1.6；check_quiz_rework 对该题零报错。",
+     "status": "学术通过"
+    },
+    {
+     "id": "english-140-a3",
+     "action": "保留",
+     "beforeHash": "b50a855fbfa6d5523b03bf692a8dac6ab4d1e5ffcc68a8cc9d97b878397fc341",
+     "afterHash": "b50a855fbfa6d5523b03bf692a8dac6ab4d1e5ffcc68a8cc9d97b878397fc341",
+     "problemCategory": "学术错误",
+     "changeSummary": "保留不改：题面、选项、答案与解析均复核无误。",
+     "independentSolveAfter": "argues that 引出观点（译「认为」）；which spend heavily on roads while neglecting buses 是限制性定语从句修饰 cities；end up paying twice 由冒号后的 once for… and again for… 具体说明，they 指道路。正确译文四项对应，无增无删。",
+     "optionTruthAfter": [
+      {
+       "text": "该书认为，把大量资金投向道路却忽视公交的城市最终要付两次钱：一次修路，一次为道路造成的拥堵买单。",
+       "verdict": "true",
+       "why": "正确：argues that 译为「认为」，限制性定语从句与 while 的对比保留，twice 由冒号后的 once…and again… 落实，they=roads。"
+      },
+      {
+       "text": "该书主张城市应把修路资金转投公交，否则拥堵会让修路成本翻倍。",
+       "verdict": "false",
+       "why": "把陈述观点改成提出主张，并凭空加入「转投」。"
+      },
+      {
+       "text": "该书认为凡修路较多的城市都会忽视公交，并因此支付双倍的道路费用。",
+       "verdict": "false",
+       "why": "误解 paying twice 为「成本翻倍」，原文是修路与拥堵各付一次，不是成本翻倍。"
+      },
+      {
+       "text": "该书指出，公交投入不足的城市会用修路收入补贴拥堵造成的损失。",
+       "verdict": "false",
+       "why": "把限制性定语从句改成全称判断「凡…都」，并加入原文没有的必然性。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个译文互异。",
+     "difficultyRationale": "关键推理是分清「argues 的观点」与「advises 的建议」，并守住限制性定语从句的范围（不能扩成「凡…都」）；最有迷惑性的错误路径是错项「主张城市应把修路资金转投公交」，它读起来完全通顺，却把原文的描述变成劝告并新增了「转投」这一动作。与考研英语一翻译「增添、删改、改变原意」的扣分点相当。内容判断为中等。",
+     "currentKnowledgeUse": "使用「翻译」节点的忠实性原则（不增不减、保持定语从句范围与情态语气），属当日范围。",
+     "estimatedMinutes": 2.0,
+     "verification": "原文引证 'The book argues that cities which spend heavily on roads while neglecting buses end up paying twice: once for the roads and again for the congestion they create.'；长度泄答比 1.57 ≤ 1.6；check_quiz_rework 对该题零报错。",
+     "status": "学术通过"
+    },
+    {
+     "id": "english-140-a4",
+     "action": "微修",
+     "beforeHash": "5c0f8144768e0b33d23f085ecc9203fcd88af1fb0e1bf7c3edaff85f6d8035bf",
+     "afterHash": "44122e838c2b245ccaa90b5b7af7983dc0279c57ffe87639841b348a5031a250",
+     "problemCategory": "答案由长度暴露",
+     "changeSummary": "考点、选项顺序、答案与解析均保留，只把错误项「句中的 it 是形式主语，译文没有把它译出，属于信息漏译」补长为「……没有把它逐字译出，因此就属于信息漏译」，使正确项平均长 ÷ 错项平均长由 1.74 降到 1.47，消除长度泄答；判定与错因未变。",
+     "independentSolveAfter": "the more…the less… 对应「越……越……」；plausible 是「看似可信的」，the less plausible it seems 即「越显得不可信」；something as complex as language 补出「功能」这一范畴词属允许的具体化；句中 it 是形式主语，替代 that 从句，从句内容已完整译出，不构成漏译。",
+     "optionTruthAfter": [
+      {
+       "text": "译文用「越……越……」保留了 the more... the less... 的比较结构",
+       "verdict": "true",
+       "why": "正确：the more…the less… 用「越……越……」对应，程度方向保留。"
+      },
+      {
+       "text": "plausible 本义为「可信的」，the less plausible 处理为「越难以相信」符合原意",
+       "verdict": "true",
+       "why": "正确：plausible 是「看似可信的」，the less plausible 译成「越难以相信」保留了程度方向。"
+      },
+      {
+       "text": "something as complex as language 补出「功能」这一范畴词，属合理增补",
+       "verdict": "true",
+       "why": "正确：something as complex as language 补出「功能」这一范畴词，属允许的具体化。"
+      },
+      {
+       "text": "句中的 it 是形式主语，译文没有把它逐字译出，因此就属于信息漏译",
+       "verdict": "false",
+       "why": "误判句型：it 是形式主语，替代的是 that 从句，从句内容已完整译出，不构成漏译。"
+      }
+     ],
+     "answerCheck": "answers=[0,1,2] 与独立判定一致；多选恰 3 项（在 2–3 区间内），0 起始下标且互异；改后四项判定与改写前完全相同。",
+     "difficultyRationale": "关键推理有三层：比较结构的对应、seems 的弱化语气、以及「形式主语在汉译中省略不等于漏译」这一判断标准；最易误选为真的是「形式主语没译出＝漏译」，要排除它必须知道漏译的判定标准是信息缺失。与考研英语一翻译评分中「形式主语的省略不扣分、增补范畴词可接受」一致。内容判断为中等。",
+     "currentKnowledgeUse": "使用「翻译」节点的语气保留、增补省略与形式主语处理规则，属当日范围。",
+     "estimatedMinutes": 1.5,
+     "verification": "长度复算：改写前 44/52/50/28 → 正确项均值 ÷ 错项均值 1.74（超 1.6 阈值），改写后 44/52/50/33 → 1.47；判定未变；check_quiz_rework 对该题零报错。",
+     "status": "学术通过"
+    },
+    {
+     "id": "english-140-c1",
+     "action": "微修",
+     "beforeHash": "7e94b1c102cc237001743b3284e3e45a3a6f2fe978cc46e0127d965eeb135b09",
+     "afterHash": "fdc88959bc8e2cd7ea92045d7efc8f6820ea8253ef5e04aaaa54babb48a3b9b2",
+     "problemCategory": "答案由长度暴露",
+     "changeSummary": "考点、选项顺序、答案与解析均保留，只把两个错误项补长（the evidence 一项补「（忽略了 not 的否定）」、markets 一项补「冒号后条件从句的内部」），使正确项平均长 ÷ 错项平均长由 1.64 降到 1.47，消除长度泄答；四个选项的判定与错因未变。",
+     "independentSolveAfter": "What 从句整句作主语；is 之后是表语，not…but… 把 the evidence 否定掉，重心在 but 之后的 the question it leaves us with；冒号后的 why 从句是对 question 的同位说明。四个候选划分分别错在把宾补当表语、把被否掉的陪衬当主语、把插入条件从句当主句成分。",
+     "optionTruthAfter": [
+      {
+       "text": "主语是 the argument，表语是 difficult to dismiss 这一形容词短语，属主系表结构",
+       "verdict": "false",
+       "why": "把主语从句内部的宾语当成主语，且 difficult to dismiss 是宾语补足语，不是表语。"
+      },
+      {
+       "text": "主语是 What makes the argument difficult to dismiss，表语是 the question it leaves us with",
+       "verdict": "true",
+       "why": "正确：What 从句整句作主语，not…but… 表语重心在 but 之后的 the question it leaves us with，冒号后为同位说明。"
+      },
+      {
+       "text": "主语是 the evidence，表语是 which is thin 这一非限定定语从句，属主系表结构（忽略了 not 的否定）",
+       "verdict": "false",
+       "why": "忽略 not…but 的否定部分，the evidence 只是被否定掉的陪衬，which is thin 是其非限定定语。"
+      },
+      {
+       "text": "主语是 markets，表语是 so efficient 这一形容词短语，来自冒号后条件从句的内部",
+       "verdict": "false",
+       "why": "把冒号后插入的条件从句误作主句成分，if markets are so efficient 只是疑问句内部的让步条件。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立判定一致；单选恰 1 项，0 起始下标；四个候选划分互异。",
+     "difficultyRationale": "关键推理是在三层嵌套（What 主语从句 + not…but 表语 + 冒号内同位说明含条件从句）里同时定位主语与表语，并识别 not 分支是被否定的陪衬；最有迷惑性的错误路径是错项「主语是 the argument」与错项「主语是 markets」。与考研英语一长难句拆分能力同型。内容判断为较难。",
+     "currentKnowledgeUse": "使用「翻译」节点的长难句主干切分与逻辑关系（not…but 重心）判断，属当日范围。",
+     "estimatedMinutes": 2.5,
+     "verification": "长度复算：改写前 56/83/51/45 → 1.64（超 1.6 阈值），改写后 56/83/64/49 → 1.47，最长/最短 1.69 ≤ 2.2；判定未变；check_quiz_rework 对该题零报错。",
+     "status": "学术通过"
+    },
+    {
+     "id": "english-140-c2",
+     "action": "保留",
+     "beforeHash": "40f988fb6943caa6daf37e9ae76b45e445601bb6cfe886d95be9b7b08f94f95c",
+     "afterHash": "40f988fb6943caa6daf37e9ae76b45e445601bb6cfe886d95be9b7b08f94f95c",
+     "problemCategory": "学术错误",
+     "changeSummary": "保留不改：题面、选项、答案与解析均复核无误，长度泄答比 1.27 亦在阈值内。",
+     "independentSolveAfter": "less A than B 是「与其说 A，不如说 B」，重心在 B；A reluctance to revise 是名词化结构，汉译还原为动词；in the face of inconvenient data 是「面对不利数据」的让步情境状语。正确译文三层都对应。",
+     "optionTruthAfter": [
+      {
+       "text": "面对不便的数据仍拒绝修改理论，说明这一理论比想象中更加严谨。",
+       "verdict": "false",
+       "why": "把 less…than 的比较判反，原文恰恰否认严谨。"
+      },
+      {
+       "text": "不愿修改理论是因为数据不足，这恰恰证明该理论原本只是一种猜测。",
+       "verdict": "false",
+       "why": "把 inconvenient（不利、难以处理）误解为「不足」，并把转折关系改成因果，后半句也丢掉了 refusal to admit 的否认语气。"
+      },
+      {
+       "text": "面对不利数据仍不愿修正理论，与其说是严谨，不如说是拒绝承认该理论本就只是猜测。",
+       "verdict": "true",
+       "why": "正确：less A than B 重心在 B，名词化结构还原为动词，in the face of inconvenient data 译为「面对不利数据」。"
+      },
+      {
+       "text": "理论越严谨，就越少因数据不便而修改，也就越不愿承认它只是猜测。",
+       "verdict": "false",
+       "why": "凭空造出 the more…the less 的比例结构，原文并无比较级递进。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选恰 1 项，0 起始下标；四个译文互异。",
+     "difficultyRationale": "关键推理是 less A than B 的重心判定（A 被否定、B 被肯定）以及名词化结构的还原；最有迷惑性的错误路径是错项「不愿修改理论是因为数据不足……」，它因果化了原文的让步对比并把 inconvenient 换成「不足」，读起来完全通顺却改变了论证方向。与考研英语一翻译「改变逻辑关系」的典型扣分点同型。内容判断为较难。",
+     "currentKnowledgeUse": "使用「翻译」节点的比较结构重心、名词化还原与逻辑关系保持，属当日范围。",
+     "estimatedMinutes": 2.5,
+     "verification": "原文引证 'A reluctance to revise a theory in the face of inconvenient data is less a sign of rigor than a refusal to admit that the theory was ever a guess.'；长度泄答比 1.27 ≤ 1.6；check_quiz_rework 对该题零报错。",
+     "status": "学术通过"
+    },
+    {
+     "id": "english-140-c3",
+     "action": "微修",
+     "beforeHash": "aca15f8e0518f87ba91a88c2b277192d1c43a2f1283b5abe9d7aac5ee557f2a6",
+     "afterHash": "87b534c1cd8b4f58c697b4e8eddbc4f8bf1197538dd83c69f681fa467911da89",
+     "problemCategory": "答案由长度暴露",
+     "changeSummary": "考点、选项顺序、答案与解析均保留，只把三个错误项补长（增加「这一安排」「应得的好处」「公平地、平均地」等限定语），使正确项平均长 ÷ 错项平均长由 1.99 降到 1.55，消除长度泄答；四个选项的判定与错因未变。",
+     "independentSolveAfter": "However convincing…may look 是让步状语从句（无论看起来多么有说服力），主句 cannot be used to justify 表否定；两个 whose 并列分别说明 costs 与 benefits 的流向，those who are least able to bear them 与 those who need them least 形成对照。三个错项分别错在删掉让步与否定、把让步改成「缺乏说服力」、把描述性对照改成规范性主张。",
+     "optionTruthAfter": [
+      {
+       "text": "该模型颇具说服力，因此可以用它来说明成本为何要由最无力承担者负担这一安排。",
+       "verdict": "false",
+       "why": "把 however 的让步与 cannot 的否定一并删去，语义反转。"
+      },
+      {
+       "text": "该模型缺乏说服力，所以无法证明该政策最终让最需要的人真正得到应得的好处。",
+       "verdict": "false",
+       "why": "把让步从句的「无论多么有说服力」改成「缺乏说服力」，且后半句把 costs 的流向换成 benefits。"
+      },
+      {
+       "text": "无论模型看起来如何，政策的成本与收益都应当公平地、平均地分配给最需要的人。",
+       "verdict": "false",
+       "why": "把原文的描述性对照改成规范性主张，属于改写而非翻译。"
+      },
+      {
+       "text": "无论该模型看起来多么有说服力，都不能用它为一个政策辩护：该政策的成本落在最无力承担者身上，收益却归于最不需要的人。",
+       "verdict": "true",
+       "why": "正确：让步、否定与两组 whose 对照全部保留，两个 whose 并列分别译出。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立判定一致；单选恰 1 项，0 起始下标；四个译文互异。",
+     "difficultyRationale": "关键推理是三层叠加：让步状语从句的语意、主句的否定立场、以及两个并列 whose 的分别归属（costs 与 benefits 不能互换）；最有迷惑性的错误路径是错项「该模型缺乏说服力……」，它把「无论多么有说服力」直接改判为「缺乏说服力」，让步与否定两层都被改写。与考研英语一翻译的让步结构处理同型。内容判断为较难。",
+     "currentKnowledgeUse": "使用「翻译」节点的让步结构处理、否定保留与并列定语从句的分别译出，属当日范围。",
+     "estimatedMinutes": 2.5,
+     "verification": "长度复算：改写前 31/27/28/57 → 1.99（超 1.6 阈值），改写后 37/36/37/57 → 1.55，最长/最短 1.58 ≤ 2.2；判定未变；check_quiz_rework 对该题零报错。",
+     "status": "学术通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2026-12-12-cpp-069-r2",
+   "kind": "task",
+   "nodeId": "cpp-069",
+   "taskId": "h6:cpp-069#r2",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-12-12-cpp-069-r2-q1",
+     "action": "微修",
+     "beforeHash": "6d167955722068e1b814ce0cb513ab23da49e676ebc5bc45528b6be41d858e5f",
+     "afterHash": "f909823bf7f8a6c94b6f431cf0c71cd518d4ec3dc407fe2c1ccdafc3601a2edc",
+     "problemCategory": "干扰项强度不足",
+     "changeSummary": "把 switch 程序改为「case 2 块内两条语句 + case 3 带 break + switch 之后还有一条语句」，四个选项改为具体输出串，锁定「漏执行同一 case 块内的语句」「忽略 break 贯穿到 default」「以为 break 结束整个 main」三条错误路径；解析补成四段并引用实编译输出。",
+     "independentSolveAfter": "实编译运行：g++ -std=c++17 -Wall -Wextra 编译 exit 0（对 case 2 给出 -Wimplicit-fallthrough 警告），运行输出 BbCE——命中 case 2 先打印 B 再打印同一块内的小写 b，无 break 下穿到 case 3 打印 C，遇 case 3 的 break 退出 switch，switch 之后的 std::cout<<\"E\" 继续打印 E。错源：BCE（漏同一块内第二条语句）、BbCDE（忽略 case 3 的 break）、BbC（以为 break 结束 main）。",
+     "optionTruthAfter": [
+      {
+       "text": "BbCE",
+       "verdict": "true",
+       "why": "正确：命中 case 2 后先打印 B 再打印同一块内的 b，无 break 下穿到 case 3 打印 C，遇 break 退出 switch，switch 之后打印 E。"
+      },
+      {
+       "text": "BCE",
+       "verdict": "false",
+       "why": "漏掉 case 2 块内第二条语句打印的小写 b，错在把一个 case 标签当成只对应一条语句。"
+      },
+      {
+       "text": "BbCDE",
+       "verdict": "false",
+       "why": "多出 D，错在忽略 case 3 末尾的 break，以为还能贯穿到 default。"
+      },
+      {
+       "text": "BbC",
+       "verdict": "false",
+       "why": "少了 E，错在以为 break 结束的是整个 main 函数，而 break 只终止所在的 switch 语句。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个输出串互异。",
+     "difficultyRationale": "关键推理是要走完「命中入口→同一 case 块内两条语句顺序执行→无 break 下穿→case 3 的 break 截断→switch 后语句继续」五步；「命中即跳出」与「以为 break 结束程序」是初学者最常见的两条错误路径。与考研 C++ 输出推演题同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接对应 G2（case 贯穿规则：无 break 时顺序下穿，遇 break 或 switch 末尾才结束），并用到 G1 的 switch 适用前提。",
+     "estimatedMinutes": 1.5,
+     "verification": "MinGW-W64 g++ 8.1.0 实编译实运行：g++ -std=c++17 -Wall -Wextra -o cpp_q1.exe cpp_q1.cpp → exit 0，仅 case 2 处 -Wimplicit-fallthrough 警告；运行输出 BbCE，与三个错项的推导逐条比对；长度泄答比 1.09 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-12-cpp-069-r2-q2",
+     "action": "微修",
+     "beforeHash": "5804ca85930934c806bf281cf9406c99cab80e50851f224ced7fc16f3bc1fac0",
+     "afterHash": "b7f06dfefceb5231da094108667afc8cff6a0a4118f6cde0f2d3dd4a33208b5d",
+     "problemCategory": "干扰项强度不足",
+     "changeSummary": "第四个错项按台账改为「必须是 int，且各 case 值必须从小到大排列」（同时卡住类型限定过严与顺序限定过严两条路径），解析补上「case 值互异，重复值会编译报错」这一已实测结论，并把 char/枚举/非连续 case 值的编译结果写进解析。",
+     "independentSolveAfter": "实编译核对：switch(char)、switch(枚举)、case 值取 1/5/10 的 switch(int) 三份程序编译 exit 0 且运行输出 BG1|E；switch(double) 报 error: switch quantity not an integer（exit 1）；两个 case 1 报 error: duplicate case value（exit 1）；case 标签写运行时变量报 error: the value of 'k' is not usable in a constant expression（exit 1）。",
+     "optionTruthAfter": [
+      {
+       "text": "只能是 bool 类型，因为 switch 做的是真假判断",
+       "verdict": "false",
+       "why": "把 switch 当成 if 式真假二选一：bool 只是最小的整数类型，switch 是按值多路分派。"
+      },
+      {
+       "text": "任何类型都可以，包括 double 和 std::string",
+       "verdict": "false",
+       "why": "浮点与类类型没有整值语义，用 g++ 编译 switch(double) 报 error: switch quantity not an integer。"
+      },
+      {
+       "text": "必须是整型或枚举类型，如 int、char、枚举",
+       "verdict": "true",
+       "why": "正确：条件必须是整型或枚举，int、char、枚举都合法；case 值互异即可、不必连续（实测 case 1/5/10 通过）。"
+      },
+      {
+       "text": "必须是 int，且各 case 值必须从小到大排列",
+       "verdict": "false",
+       "why": "错在两处：char 与枚举同样合法；标签的书写次序只影响排版，命中只取决于标签值与条件值是否相等。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立判定一致；单选恰 1 项，0 起始下标；四个选项互异。",
+     "difficultyRationale": "关键推理是把握前提的精确边界：条件类型、标签常量性、标签互异性三件事各自独立，第四个错项同时违反其中两条，必须分别指出而不是笼统说「不严谨」。与考研 C++「switch 适用条件」辨析题同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接对应 G1（switch 的适用前提：条件须为整型/枚举，case 标签须为互异的编译期常量）。",
+     "estimatedMinutes": 1.0,
+     "verification": "g++ -std=c++17 -Wall -Wextra 实编译四组程序并记录 exit code 与报错原文（见 independentSolveAfter）；长度泄答比 0.85 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-12-cpp-069-r2-q3",
+     "action": "微修",
+     "beforeHash": "1fd0ea93612e90ab9a6aea1be96e4697c5d4d4b7c2cac956cc81fce67ba8318a",
+     "afterHash": "1e93cdf20c99a7886779f8e0f30c5c54057c34fd328fc763dcf159451ee4ce56",
+     "problemCategory": "干扰项强度不足",
+     "changeSummary": "改为「输出与 x 终值同时判断」，四个选项必须同时答对分支走向与副作用；第三个错项改为「输出 B x=5」（条件判假却认下副作用）的组合错误。",
+     "independentSolveAfter": "实编译运行：g++ -std=c++17 -Wall -Wextra 编译 exit 0（给出 -Wparentheses 建议加括号的警告），运行输出 A x=5——x=5 是赋值表达式，值即 x 的新值 5，非零为真走 then 分支打印 A，随后打印 x 的终值 5。错源：A x=0（以为条件里赋值不改 x）、B x=0（把 x=5 读成 x==5）、B x=5（条件判假却认下副作用）。",
+     "optionTruthAfter": [
+      {
+       "text": "输出 A x=5，条件为真且 x 被改成 5",
+       "verdict": "true",
+       "why": "正确：x=5 是赋值表达式，值即 x 的新值 5，非零为真走 then 分支打印 A，随后打印 x 的终值 5。"
+      },
+      {
+       "text": "输出 A x=0，条件为真但 x 的值不受影响",
+       "verdict": "false",
+       "why": "以为条件里的赋值只产生临时值、不改 x，实际 x 已被改写为 5。"
+      },
+      {
+       "text": "输出 B x=0，条件为假且 x 未被赋值",
+       "verdict": "false",
+       "why": "把 x=5 读成了比较 x==5，x==5 在 x 初值为 0 时才为假而输出 B。"
+      },
+      {
+       "text": "输出 B x=5，条件为假但赋值仍然发生",
+       "verdict": "false",
+       "why": "把条件判成假的同时又认下赋值的副作用：副作用确实发生，但被赋的值 5 非零，条件为真。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个选项互异。",
+     "difficultyRationale": "关键推理是要同时说清条件为真与 x 被改写两件事，缺一就答不全；「赋值发生在条件求值时」是初学者最难建立的模型，三个错项分别覆盖「当成比较」「以为条件为假且无副作用」与「半对半错」的组合。与考研 C++「= 与 == 混用」题同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接对应 G3（分清 = 与 ==：条件里的赋值表达式的值是被赋的值，非零即为真），并用到「条件有副作用」这一当前知识。",
+     "estimatedMinutes": 1.0,
+     "verification": "g++ -std=c++17 -Wall -Wextra 实编译运行，输出 A x=5，-Wparentheses 警告不影响行为；对照写法 x==5 实测输出 B x=0；长度泄答比 1.03 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-12-cpp-069-r2-q4",
+     "action": "微修",
+     "beforeHash": "e3cd2b92fa291cd108bc6b6aaa882386abde1d6c41823172ae00ade4db49b99a",
+     "afterHash": "563cfa982db5289c2c303201b8768784a0d0c15d77045dfcf3a8b419d39cc10d",
+     "problemCategory": "干扰项强度不足",
+     "changeSummary": "n 由 0 改为 2，使 && 左侧为真、右侧必须求值，四个选项各自给出具体理由；新增「结论对但理由错」的组合项「Y，但右侧的 10/2 不会被求值」，并把 || 变体放进解析作对照。",
+     "independentSolveAfter": "实编译运行：g++ -std=c++17 -Wall -Wextra 编译 exit 0 无警告，运行输出 Y——n=2 时 n!=0 为真，&& 左侧为真不能决定整体，仍须求值 10/n，10/2=5>1 成立。对照程序把 && 换成 || 且 n=2 时同样输出 Y，但原因是 || 左侧为真即把整个条件短路掉，右侧 10/2 根本没有被求值。",
+     "optionTruthAfter": [
+      {
+       "text": "Y，n!=0 为真后右侧被求值，10/2=5 大于 1",
+       "verdict": "true",
+       "why": "正确：左侧为真不能决定整体，仍要看右侧，10/2=5>1 成立故输出 Y。"
+      },
+      {
+       "text": "N，&& 一律短路掉右侧，10/2 从未被求值",
+       "verdict": "false",
+       "why": "把 && 当成 ||：短路只在左侧已经决定结果时才发生，这里左侧为真，结果仍取决于右侧。"
+      },
+      {
+       "text": "N，n!=0 被判为假而直接进入 else 分支",
+       "verdict": "false",
+       "why": "读反了 != 的含义，2 不等于 0 为真。"
+      },
+      {
+       "text": "Y，但右侧的 10/2 不会被求值",
+       "verdict": "false",
+       "why": "结果对而理由错：&& 左侧为真时右侧必须求值才能定出整个条件。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立判定一致；单选恰 1 项，0 起始下标；四个选项互异。",
+     "difficultyRationale": "关键推理是把求值顺序与副作用结合：不仅要判断输出是 Y，还要判断右侧 10/n 会不会被执行；「&& 两侧都会求值」和「&& 一律短路掉右侧」是最常见的两条误解，而「结论对但理由错」一项专门卡住只背规则不辨方向的人。与考研 C++「短路求值 + 副作用」题同型。内容判断为中等。",
+     "currentKnowledgeUse": "直接对应 G4（掌握 && 与 || 的短路求值前提及其防错用法），且是「防错用法」这一半的正面考查。",
+     "estimatedMinutes": 1.5,
+     "verification": "g++ -std=c++17 -Wall -Wextra 实编译运行，输出 Y；|| 对照程序 n=2 时同样输出 Y 且右侧未被求值（无除零）；长度泄答比 1.27 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-12-cpp-069-r2-q5",
+     "action": "微修",
+     "beforeHash": "76712a669b582103156c373b9b06d20857ed495464d9e5111185fc96d07fc1ef",
+     "afterHash": "915eb696a1eb998025430fe8067c593f6434e0c161388d56d51d4b1a2e822105",
+     "problemCategory": "同卷重复",
+     "changeSummary": "压成 2 真 2 假：真项换成不与 q1/q2/q3/q4 重复的「break 只终止所在的 switch」「未命中的 case 分支不执行、default 只在无命中时执行」，错项换成「case 标签可以是运行时变量，程序在运行时逐个比较」与「|| 的右操作数总会被求值，只是结果可能被忽略」。",
+     "independentSolveAfter": "实编译：case 标签写运行时变量报 error: the value of 'k' is not usable in a constant expression（exit 1）；两个 case 1 报 error: duplicate case value（exit 1）；x=9 的两份程序实测 default 无论写在 case 前或后都执行（输出 D|D），case 1 命中输出 P，switch 之后的 E 照常打印（输出 D|D|P|E）。",
+     "optionTruthAfter": [
+      {
+       "text": "break 只终止所在的 switch 语句，其后的语句仍会继续执行",
+       "verdict": "true",
+       "why": "正确：break 退出 switch 而不退出整个程序，switch 之后的语句照常执行（首题程序实测输出 BbCE）。"
+      },
+      {
+       "text": "switch 中未被命中的 case 分支不会执行，default 只在无任何 case 命中时执行",
+       "verdict": "true",
+       "why": "正确：switch 直接跳到与条件值相等的标签处，此前写下的 case 语句不执行；default 写在 case 之前同样有效（x=9 实测输出 D|D）。"
+      },
+      {
+       "text": "case 标签可以是运行时变量，程序在运行时逐个比较",
+       "verdict": "false",
+       "why": "标签必须是编译期常量表达式，写 case k（普通 int 变量）时编译器报 not usable in a constant expression；标签还必须互不相同。"
+      },
+      {
+       "text": "逻辑或 || 的右操作数总会被求值，只是结果可能被忽略",
+       "verdict": "false",
+       "why": "忽略了短路：|| 左侧为真时整体已确定为真，右操作数不会被求值。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立判定一致；多选恰 2 项（在 2–3 区间内），0 起始下标且互异；四个选项互异。",
+     "difficultyRationale": "关键推理是把四类前提（标签前提、分支入口与 default 的执行条件、短路方向、break 的作用范围）合并检查，其中「case 标签是运行时变量」和「|| 右侧总会被求值」都是学生真实持有的误解，必须靠举例或实测否定。与考研 C++「分支前提多选」题同型。内容判断为中等。",
+     "currentKnowledgeUse": "综合考 G1（标签前提）、G2（贯穿与 break 作用范围）、G4（短路方向）三条当前目标，且不与同卷 q1/q2/q3/q4 重复。",
+     "estimatedMinutes": 1.5,
+     "verification": "g++ -std=c++17 -Wall -Wextra 实编译四组程序（default 位置、命中、编译期标签、重复标签）并记录输出与报错；长度泄答比 1.58 ≤ 1.6。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  }
+ ]
+}

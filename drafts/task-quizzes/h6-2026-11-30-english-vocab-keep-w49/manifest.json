@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2026-W49",
   "assessmentId": "assess-h6-2026-11-30-english-vocab-keep-w49-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本节点（english-129 词汇摸底与词根）的第 5 份稿，按「角度档位」分工考「场景应用」，词表 词表 I 及全部题干、句子素材全新，不与前稿（含 h6-2026-10-26-english-vocab-keep-w44 词表 D 及一轮词表 A/B/C）重复；只测当日范围（回看已学词汇、复看薄弱点），零融合。",
+  "revision": 2,
+  "revisionNote": "阶段二审改（第 2/2 分片）：题号、assessmentId/taskId/nodeId、scope.fingerprint 全部未动，五题全部实质重写。原稿五题的中文题干都是词表例句的直译，答案由字符串匹配直接给出，违反「不考词表成员判断／背过词」；本轮做法：①词表重编为 7 条自编语境句（新增 cancel 一条；bargain 只保留动词例句、reluctant 改用 be reluctant about 结构），使被考词的现成例句不再与答案同时给出；②q1 改考同一词两处语境的义项配对（改期 vs 暂缓处理），四个选项是义项配对而非无关词；③q2 改考 vanish 与 disappear / fade away / escape 的释义侧重差异，答案不再是「选词表里那个词」；④q3 改考 bargain 的词性与搭配，答案须同时选对词与词性；⑤q4 改考 be reluctant to do 的固定结构，从词性、结构、语义三层分别设错；⑥q5 多选由「哪种学习做法更好」改为可核对的 postpone 与 cancel 替换判断，2 真 2 假。难度由 1 上调到 2，用时按真实推理量重估。",
   "scope": {
     "fingerprint": "5da23bf58d7a",
     "scopeVersion": "v1",
@@ -56,8 +56,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-30-english-vocab-keep-w49-q2",
@@ -70,8 +70,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-30-english-vocab-keep-w49-q3",
@@ -79,52 +79,52 @@
       "mode": "推断",
       "currentGoals": [
         "G1",
-        "G3"
+        "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-30-english-vocab-keep-w49-q4",
       "type": "单选",
       "mode": "推断",
       "currentGoals": [
-        "G1",
-        "G2"
+        "G2",
+        "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-30-english-vocab-keep-w49-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
-        "G4",
+        "G3",
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 7.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读/只做范围（词汇 · 二轮巩固）与节点目标（主动回忆、词性和语境义）自编；词表 词表 I 与语境句均为自编，非真题原文，不冒充黄皮书原题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核（词汇题，无数值计算）：回查 sharedText 中目标词所在语境句，核对词性判断、词义选择、前缀拆解或情景选词的每一步；逐条核对解析中对各干扰项错因的表述是否与选项内容一一对应；确认每题答案唯一（或多选集合明确）且能由文本推出；确认解析按内容引用选项、无位置指代。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项覆盖 4 个不同位置；五题全部落在当日「词汇 · 二轮巩固」范围内",
+    "method": "逐题独立复核（词汇题，无数值计算）：q1 逐句回查词表里 postpone 的两处语境，按 until 后接具体时刻还是接条件区分「改期」与「暂缓处理」，再核对四个义项配对中每个错误配对各自的错在哪一步；q2 以 vanished 与 disappear / fade away / escape 的语义限制为四条释义，核对每条释义能否被句中 ever … again 这一细节排除；q3 核对空格在 got a real ___ 中要作名词中心语，四个词性选项的句法与语义各自错在哪；q4 核对 be reluctant to do 的词性、结构、语义三层前提，并确认词表里的 be reluctant about 与句中的 to do 结构不是同一搭配；q5 逐条核对 postpone 与 cancel 在两句中的替换是否成立、理由是否与句中 until next Monday 一致。全部逐条确认解析按内容引用选项、无位置指代。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项覆盖 0、1、2、3 四个不同下标；五题答案均可由自编词表语境句唯一推出，不再出现「中文题干＝词表句直译、答案由字符串匹配给出」；五题全部落在当日「词汇 · 二轮巩固」范围内",
     "unverifiedFacts": [
       "黄皮书具体页码与题号未核实，manifest 留空",
       "节点词表（用户个人词表）当日实际内容未提供，本稿按自编词表出题，未冒充个人词表原文"

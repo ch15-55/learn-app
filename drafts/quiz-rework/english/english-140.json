@@ -5,35 +5,35 @@
   "questions": [
     {
       "id": "english-140-q1",
-      "prompt": "（自编材料，非真题原文）\n句子：The assumption that economic growth will automatically reduce inequality has been challenged by evidence drawn from the past two decades.\n该句的主干（主语与谓语）是？",
+      "prompt": "（自编材料，非真题原文）\n句子：The assumption that economic growth will automatically reduce inequality has been challenged by evidence drawn from the past two decades.\n下列译文最准确的是：",
       "options": [
-        "主语是 The assumption，谓语是 has been challenged，为被动语态",
-        "主语是 economic growth，谓语是 will reduce，为主动语态",
-        "主语是 evidence，谓语是 has challenged，为主动语态",
-        "主语是 inequality，谓语是 has been challenged，为被动语态"
+        "「经济增长会自动缩小收入差距」这一假设，已受到过去二十年证据的质疑。",
+        "过去二十年的证据彻底推翻了「经济增长会自动缩小收入差距」这一假设。",
+        "「经济增长会缩小收入差距」这一假设，已受到过去二十年证据的质疑。",
+        "被过去二十年证据质疑的，是「经济增长会自动缩小收入差距」这一假设，它显然不成立。"
       ],
       "answers": [
         0
       ],
-      "explanation": "【正确】句中 that 引导的是 assumption 的同位语从句，说明「假设」的具体内容，不能独立作主干；drawn from the past two decades 是 evidence 的后置定语。剥掉这两处修饰后，剩下的 The assumption ... has been challenged by evidence 即为主干，谓语为被动语态。\n【错项】「主语是 economic growth，谓语是 will reduce」把同位语从句内部的成分当成了主句成分，该从句整体只修饰 assumption；「主语是 evidence，谓语是 has challenged」把 by 引出的施动者误作主语，被动句中 by 短语不是主语；「主语是 inequality，谓语是 has been challenged」把从句宾语误作主句主语，主谓一致上也无法与 has been 对应。\n【考点】翻译前先做结构切分：同位语从句、分词后置定语、by 短语都不进入主干，主干只保留主句的主语与谓语。\n【复习定位】翻译·对三个含同位语从句的长句各做一次「去修饰留主干」的划线练习，再回填修饰成分。",
-      "difficulty": 1,
-      "mode": "概念",
+      "explanation": "【正确】原句主干是 The assumption ... has been challenged；that 从句是 assumption 的同位语从句，说明「假设」的具体内容，drawn from the past two decades 是 evidence 的后置定语，被动与分词都不能丢掉。译文把同位语从句处理成「……这一假设」，把 has been challenged 译成「已受到……的质疑」，把 drawn from 处理成「过去二十年证据」，不增不减。\n【错项】「过去二十年的证据彻底推翻了……」错在把 challenged 升级成「推翻、证伪」：原文只是说这一假设「受到质疑」，并没有断定它已被驳倒，译成「彻底推翻」把论证强度改掉了；「『经济增长会缩小收入差距』这一假设……」错在漏译 automatically：原文限定的是「会自动地」缩小，正是这个未经证实的自动性才成为被质疑的对象，漏掉后变成「经济增长会缩小收入差距」这一断言；「被过去二十年证据质疑的，是……这一假设，它显然不成立」前半句意思不错，后半句「它显然不成立」是原文没有的增译，原文只提出质疑，并未下「不成立」的结论。\n【考点】翻译的忠实性是硬约束：动词强度不得升级（challenge 不等于推翻）、限定词不得漏译（automatically）、原文没有的判断不得增补（「显然不成立」）；同位语从句译成「……这一假设」是本句的关键处理。\n【复习定位】翻译·把本句拆成「主干—同位语从句—分词定语—被动与情态」四层，逐层对照译文，标出每个限定词与动词强度的落点。",
+      "difficulty": 2,
+      "mode": "执行",
       "coversCurrent": true
     },
     {
       "id": "english-140-q2",
-      "prompt": "（自编材料，非真题原文）\n词表：subject v. 使遭受；appreciate v. 意识到；address v. 处理；assume v. 假定；observe v. 评论、指出；reflect v. 反映。\n句子：The report observes that few hospitals appreciate how quickly their equipment becomes obsolete.\n句中 appreciate 的意思是？",
+      "prompt": "（自编材料，非真题原文）\n句子①：Few managers appreciate how quickly a small accounting error can be traced once the records are digitised.\n句子②：She appreciated the help her colleague gave her after the accident.\n两句中 appreciate 的义项是否相同？若不同，句①应译为什么？",
       "options": [
-        "感激",
-        "意识到",
-        "欣赏",
-        "增值"
+        "相同：两句都是「感激」，appreciate 在两句里没有义项差别",
+        "不同：句①是「意识到、认识到」，句②是「感激」",
+        "不同：句①是「欣赏、赏识」，句②是「感激」",
+        "相同：两句都是「意识到、认识到」"
       ],
       "answers": [
         1
       ],
-      "explanation": "【正确】appreciate 后接 how quickly their equipment becomes obsolete 这一宾语从句，从句内容是「设备过时得多快」，属于认知对象而非值得感谢或欣赏的事物，故取「意识到」。全句意为：报告指出，很少有医院意识到自己的设备过时得有多快。\n【错项】「感激」要求宾语是他人给予的帮助或好意，设备过时的速度不能成为感激对象；「欣赏」要求宾语具有审美或价值上的可取之处，与 obsolete 的负面语义冲突；「增值」是 appreciate 作不及物动词时的义项，此处后接从句，句法上不成立。\n【考点】一词多义由宾语类型锁定：appreciate 接抽象从句时多为「意识到、理解」，接人接物时才可能是「感激、欣赏」。\n【复习定位】翻译·为 appreciate、observe、assume、reflect 四个动词各列两个义项，并各配一个可判断义项的宾语类型。",
-      "difficulty": 1,
+      "explanation": "【正确】句①中 appreciate 后面接 how 引导的名词性从句，从句讲的是「记录数字化之后，小小的账务错误能被追查得有多快」这样一个命题，命题不是「值得感谢」的对象，所以这里的 appreciate 只能取「意识到、认识到」；句②中 appreciate 后面是同事在事故后给予的帮助，是别人给的好处，取「感激」。两句义项不同。\n【错项】「相同：两句都是「感激」，appreciate 在两句里没有义项差别」错在把 appreciate 一律按最高频义项处理：句①的宾语是 how 从句而不是他人给的好意，说感激讲不通；「不同：句①是「欣赏、赏识」」错在把「意识到」误判成「欣赏」：欣赏要求对象有可取之处，而句①讲的是追查速度这类中性事实，且 appreciate 接 how 从句时取的是认知义；「相同：两句都是「意识到、认识到」」错在忽略了句②的宾语是同事给的帮助，那正是典型的感激对象。\n【考点】一词多义由宾语类型锁定：appreciate 接 how/that 从句这类命题时取「意识到」，接别人给的好处时才取「感激、欣赏」；题面不提供词表，义项只能由上下文推出。\n【复习定位】翻译·为 appreciate、observe、assume、reflect 四个动词各写两个义项，并各配一个能判断义项的宾语类型（命题 / 别人给的好处），遮住释义回忆一次。",
+      "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true
     },
@@ -41,8 +41,8 @@
       "id": "english-140-q3",
       "prompt": "（自编材料，非真题原文）\n句子：It is not uncommon for critics to mistake a change in fashion for a change in substance.\n关于该句结构与词义的处理，正确的有？",
       "options": [
-        "not uncommon 是双重否定，意为「并不罕见」",
-        "mistake A for B 意为「把 A 误认为 B」",
+        "not uncommon 语气上等于「并不罕见」，说明批评界的这种误判相当普遍，而不是罕见",
+        "critics 把 change in fashion 误当成 change in substance",
         "句首 It 是形式主语，真正的主语是后面的不定式结构",
         "substance 在此意为「物质」，与 fashion 构成具体与抽象的对比"
       ],
@@ -51,7 +51,7 @@
         1,
         2
       ],
-      "explanation": "【正确】not 加 uncommon 构成双重否定，字面为「并非不常见」，落到中文即「并不罕见」；mistake A for B 是固定搭配，意为把前者误认作后者；句首 It 没有实义，只是替 for critics to mistake... 这一不定式结构占位，真正的主语是其后置的不定式。\n【错项】「substance 意为「物质」」把哲学术语降成了具体名词：此处 a change in substance 与 a change in fashion 对举，指「实质上的变化」，若译成「物质的变化」，与「时尚的变化」无法构成真正的对立，全句的批评意味也随之消失。\n【考点】翻译时的词义选择要看对举结构：与 fashion（表面风尚）相对的 substance 只能是「实质」，不能取最常见的「物质」。\n【复习定位】翻译·把 substance、fashion、appearance 三个词放进「表面与实质」的对举框架，各写一个对举句。",
+      "explanation": "【正确】not 加 uncommon 构成双重否定，落到中文是「并不罕见」，因此该句说的是批评界把「风尚之变」误认成「实质之变」这种误判相当普遍，而不是罕见；mistake A for B 中 A 是被误认的对象、B 是被误认成的对象，本句 critics 误认的是 change in fashion，把它错当成了 change in substance，两个方向不能互换；句首 It 只是替 for critics to mistake... 这一不定式结构占位的形式主语，真正的主语是其后置的不定式。\n【错项】「substance 意为「物质」」把哲学术语降成了具体名词：此处 a change in substance 与 a change in fashion 对举，指「实质上的变化」，若译成「物质的变化」，与「时尚的变化」无法构成真正的对立，全句的批评意味也随之消失。\n【考点】翻译时的词义选择要看对举结构：与 fashion（表面风尚）相对的 substance 只能是「实质」，不能取最常见的「物质」；mistake A for B 的方向也必须固定，先确定谁是 A、谁是 B 再落笔。\n【复习定位】翻译·把 substance、fashion、appearance 三个词放进「表面与实质」的对举框架，各写一个对举句，并标出 mistake A for B 里 A、B 各自对应哪一边。",
       "difficulty": 2,
       "mode": "概念",
       "coversCurrent": true
@@ -117,7 +117,7 @@
         "译文用「越……越……」保留了 the more... the less... 的比较结构",
         "plausible 本义为「可信的」，the less plausible 处理为「越难以相信」符合原意",
         "something as complex as language 补出「功能」这一范畴词，属合理增补",
-        "句中的 it 是形式主语，译文没有把它译出，属于信息漏译"
+        "句中的 it 是形式主语，译文没有把它逐字译出，因此就属于信息漏译"
       ],
       "answers": [
         0,
@@ -136,8 +136,8 @@
       "options": [
         "主语是 the argument，表语是 difficult to dismiss 这一形容词短语，属主系表结构",
         "主语是 What makes the argument difficult to dismiss，表语是 the question it leaves us with",
-        "主语是 the evidence，表语是 which is thin 这一非限定定语从句，属主系表结构",
-        "主语是 markets，表语是 so efficient 这一形容词短语，来自条件从句内部"
+        "主语是 the evidence，表语是 which is thin 这一非限定定语从句，属主系表结构（忽略了 not 的否定）",
+        "主语是 markets，表语是 so efficient 这一形容词短语，来自冒号后条件从句的内部"
       ],
       "answers": [
         1
@@ -168,9 +168,9 @@
       "id": "english-140-c3",
       "prompt": "（自编材料，非真题原文）\n句子：However convincing the model may look, it cannot be used to justify a policy whose costs fall on those who are least able to bear them and whose benefits accrue to those who need them least.\n下列译文最准确的是？",
       "options": [
-        "该模型颇具说服力，因此可以用来说明成本为何由最无力承担者负担。",
-        "该模型缺乏说服力，所以无法证明该政策让最需要的人受益。",
-        "无论模型如何，政策的成本与收益都应平均分配给最需要的人。",
+        "该模型颇具说服力，因此可以用它来说明成本为何要由最无力承担者负担这一安排。",
+        "该模型缺乏说服力，所以无法证明该政策最终让最需要的人真正得到应得的好处。",
+        "无论模型看起来如何，政策的成本与收益都应当公平地、平均地分配给最需要的人。",
         "无论该模型看起来多么有说服力，都不能用它为一个政策辩护：该政策的成本落在最无力承担者身上，收益却归于最不需要的人。"
       ],
       "answers": [

@@ -4,7 +4,7 @@
   "taskId": "r6:2026-10-20:english-134:理解",
   "assessmentId": "assess-r6-2026-10-20-english-134-v1",
   "nodeId": "english-134",
-  "revision": 2,
+  "revision": 3,
   "prewritten": true,
   "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
   "scope": {
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.35
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-20-english-134-q2",
@@ -65,8 +65,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-20-english-134-q3",
@@ -78,8 +78,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-20-english-134-q4",
@@ -91,8 +91,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "r6-2026-10-20-english-134-q5",
@@ -105,11 +105,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 7.5,
   "sharedMaterial": {
     "sharedTextId": "r6-2026-10-20-english-134-text-1",
     "sourceType": "自编短文",
@@ -127,8 +127,8 @@
     "materials": "见 sharedMaterial 与各题 materials.sharedText"
   },
   "independentReview": {
-    "method": "逐题回文核对：每题在短文 B 中标出依据句；q2 核对 2.6 days / one in four / fifteen percent 三处数值与各自对象的对应；q4 沿指代链确认 their 回指 drivers；q5 逐项独立判定四个陈述",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题共用同一文本（sharedTextId r6-2026-10-20-english-134-text-1）且五处 materials.sharedText 逐字一致；答案均可从文本及一步合理推理得出",
+    "method": "逐题回文核对：每题在短文 B 中标出依据句；q1 用第一段 habit、第二段 The effects reach beyond the living room 与第三段 flexibility has a price / fewer informal conversations 三处检验主旨是否覆盖代价一面，并逐条核对三个错项分别错在范围不全、因果倒置、过度引申；q2 核对 2.6 days / one in four / twelve large employers 三处数值与各自对象的对应，确认只有同时写全两个数字且对象不错位的那一项完全成立；q3 把第二段四处证据（2.6 days at home、traffic dropped 15%、drivers ... those with no alternative、journeys grown slower）合成一条因果链，再逐条确认三个错项都引入了原文没有的外部原因；q4 沿指代链确认 their 回指 the drivers 而非表语 those with no alternative；q5 逐项独立判定四个陈述，并确认两个错项分别错在添加分组比较与把 several 扩大为 all。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题（2真2假），与答案数一致；五题共用同一文本（sharedTextId r6-2026-10-20-english-134-text-1）且五处 materials.sharedText 逐字一致；逐题正确项平均长 ÷ 错项平均长为 1.15、1.08、1.00、0.70、0.81，均 ≤ 1.6；答案均可从文本及一步合理推理得出",
     "unverifiedFacts": [
       "真题册年份、套次、篇号与书签位置未核实，manifest 留空",
       "个人词表内容未提供，本稿未按词表命题"
@@ -140,5 +140,5 @@
     "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用；本稿为预写稿，若当日实际提供的真题原文与本稿自编短文不一致，须据真题原文重命题并升 revision",
     "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
   },
-  "revisionNote": "本次仅压缩小测预计用时（15 分钟任务由 4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。"
+  "revisionNote": "阶段二审改（第 2/2 分片）：题号、assessmentId/taskId/nodeId、scope.fingerprint 与自编短文全部未动，revision 由 2 递增到 3。q1 把三个「与原文明显相反」的干扰项换成「方向合理但范围或因果有偏」的概括（只覆盖交通一面并把 living room 推成居住空间变化／因果倒置且与第三段相反／过度引申预测固定坐班被取代）。q2 消灭长度泄答（原先 13/21/14/32，正确项 2.00 倍）：四项改为等长单句，只保留「数据对调」这一有价值的干扰（2.6 days 与 one in four 互换对象、把研究对象缩小成四分之一、把 one in four 扩大为全体），并保证唯一正确项同时写全两个数字。q3 由原文细节复述改为整合两处证据的推论：问「留在路上的人行程反而更长」最可能由哪两点共同造成，三个错项分别引入文外的油价上涨、地铁班次、整体拥堵，并按四个选项长度配平。q4 保留考点并加固：改写正确项措辞，新增 those with no alternative（表语而非先行词）这一强干扰项。q5 压成 2 真 2 假，错误项改为「搬了家的四分之一员工在家时间更长」（原文无分组比较）与「所有城市的周一早晨交通量下降约 15%」（several 扩大为 all）。五题难度由 1 上调到 2，用时按真实推理量重估。"
 }

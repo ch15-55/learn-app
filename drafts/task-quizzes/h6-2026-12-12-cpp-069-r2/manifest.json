@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-069#r2",
   "assessmentId": "assess-h6-2026-12-12-cpp-069-r2-v1",
   "nodeId": "cpp-069",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本小步只回看「条件与分支」的适用条件和易混点，题稿只测 switch 适用类型与贯穿、=与== 易混点、短路求值前提；同节点首份稿（h6-2026-10-30-cpp-069）已考 if/else 基础执行与布尔表达式类型，本稿素材全新不重复。",
+  "revision": 2,
+  "revisionNote": "阶段二审改（第 2/2 分片）：考点与题号不变，逐题实质加固。q1 把 switch 程序改为「同一 case 块内两条语句 + case 3 带 break + switch 后还有一条语句」，选项改为具体输出串，锁定「漏执行同一块内语句」「忽略 break 贯穿到 default」「以为 break 结束整个 main」三条错误路径；q2 把第四个错项改为「必须是 int 且 case 值必须从小到大排列」，并在解析中补上「case 值互异，重复值编译报错」；q3 改写为「输出与 x 终值同时判断」，四个选项必须同时答对分支走向和副作用；q4 把 n 由 0 改为 2，使 && 左侧为真、右侧必须求值，干扰项含「结论对但理由错」的组合；q5 压成 2 真 2 假，真项换成不与 q1/q2/q3/q4 重复的「break 作用范围」「未命中分支与 default 的执行条件」，错项换成「case 标签可为运行时变量」「|| 右操作数总被求值」。五题难度由 1/2 上调到 2，并按真实推理量重估用时。",
   "scope": {
     "fingerprint": "43b82efaffc8",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-12-cpp-069-r2-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-12-12-cpp-069-r2-q3",
@@ -63,8 +63,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-12-12-cpp-069-r2-q4",
@@ -75,7 +75,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-12-cpp-069-r2-q5",
@@ -85,19 +85,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 6.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 条件与分支 · 二轮回看适用条件和易混点）与节点目标自编；未冒充 cppreference 原文或教材原题",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案：q1 switch 贯穿程序输出 BC（-Wall 有贯穿警告，行为确定）；q3 条件写 x=5 的程序输出 A 且 x 变 5；q4 短路程序输出 N 且未发生除零。概念题逐项对照语言规则复核：switch 条件须整型/枚举、case 标签须互异常量、|| 左真不求右。",
-    "result": "5 题答案与解析复核一致；q1 实测 BC、q3 实测 A（x=5）、q4 实测 N 无除零；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「条件与分支」二轮回看范围内，与同节点首份稿的 if/else 基础执行题无重复",
+    "method": "代码题全部真编译真运行（MinGW-W64 g++ 8.1.0，命令 g++ -std=c++17 -Wall -Wextra）：q1 编译 exit 0、对 case 2 给出 -Wimplicit-fallthrough 警告，运行输出 BbCE；q3 编译 exit 0、给出 -Wparentheses 警告，运行输出 A x=5；q4 编译 exit 0 无警告，运行输出 Y，同一程序把 && 换成 || 且 n=2 时输出 Y（左侧为真即短路）；q2 的 char/枚举/非连续 case 值三份程序编译 exit 0、运行输出 BG1|E，switch(double) 报 error: switch quantity not an integer（exit 1），重复 case 1 报 error: duplicate case value（exit 1），case 标签写运行时变量报 error: the value of 'k' is not usable in a constant expression（exit 1）；q5 用 x=9 的两份程序实测 default 无论写在 case 前或后都执行（输出 D|D），case 1 命中输出 P，switch 之后的 E 照常打印（输出 D|D|P|E）。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题的每条错因都能对应一条可复现的错误路径；五题全部落在当日「条件与分支」二轮回看范围内",
     "unverifiedFacts": [
       "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空"
     ]
