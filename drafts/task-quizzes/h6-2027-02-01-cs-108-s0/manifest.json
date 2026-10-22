@@ -4,8 +4,8 @@
   "taskId": "h6:cs-108#0",
   "assessmentId": "assess-h6-2027-02-01-cs-108-s0-v1",
   "nodeId": "cs-108",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（基础）。本小步只读「内核用户态」，题稿只测两态区别、特权指令判别、系统调用的切换次数计算与受控入口、核心态操作范围，不测中断异常的分类细节（留给本节点二轮稿按档位考）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改）：q1 由「两态本质区别」的复述改为「用户态执行特权指令后会发生什么」的两真两假判断集合（硬件检查特权级、引发异常返回用户态为真；自动提权代劳、必然终止进程为假）；q2 由四条指令分类改为四条具体操作的两真两假集合，重点区分「库函数调用」与「其中的系统调用」；q3 删去题干里给出口径的「一进一出」提示，改为考生自己确定每次调用的切换段数，三个错项（只数进入、漏一次返回、每次算三段）都能算到底；q4 由「说出受控入口」改为描述 printf 调用全过程的两真两假判断；q5 内容达标，原样保留。",
   "scope": {
     "fingerprint": "2badb0442e0b",
     "scopeVersion": "v1",
@@ -35,25 +35,25 @@
   "questions": [
     {
       "id": "h6-2027-02-01-cs-108-s0-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-01-cs-108-s0-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-02-01-cs-108-s0-q3",
@@ -64,18 +64,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-01-cs-108-s0-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。同第1题，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-02-01-cs-108-s0-q5",
@@ -86,18 +86,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（操作系统概念与系统调用 → 「内核用户态」小节）与节点目标（内核用户态、中断异常与服务）自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算：q3 用 Python 精确计算 3×2=6 次切换，并复核三个干扰项错源（只算一次进出的 2 次、漏返回的 3 次、每次按 4 段的 12 次）；q1 复核两态区别的判据是可执行指令范围，排除主频、访存能力等错误说法；q2 复核 I/O 指令的特权属性与算术、访存、过程调用的非特权属性；q4 复核陷入指令是用户程序请求内核服务的唯一受控入口；q5 逐项判定，确认置时钟与 I/O 指令为特权操作，printf 与除法为用户态可执行。",
-    "result": "5 题答案与解析复核一致；q3 复算结果 6 次与答案一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「内核用户态」小节范围内",
+    "method": "第2版逐题独立复算与机制复核：q3 按「一次系统调用 = 陷入进入核心态 1 次 + 服务完成后返回用户态 1 次」得 3×2=6，并逐条复算三个错项：只数进入得 3、漏掉最后一次返回得 5、把每次调用当三段得 9；q1 复核「特权级检查 → 异常 → 内核处理 → 返回用户态」的机制链，并确认异常不等于终止进程；q2 复核四条操作本身是否执行特权指令（普通访存与库函数调用在用户态、写盘与改页表在核心态）；q4 复核「用户态库函数 → 内部系统调用陷入 → 核心态写设备 → 返回用户态」的调用链与返回方向；q5 逐项判定置时钟与 I/O 指令为特权、printf 与除法为非特权。",
+    "result": "第2版5题答案与解析复核一致：q1→[0,1]、q2→[1,3]、q3→[0]、q4→[0,1]、q5→[0,1]；四选项互异；多选4题、单选1题，与答案数一致；五题全部落在当日「内核用户态」小节范围内",
     "unverifiedFacts": [
       "王道操作系统指南具体页码未核实，manifest 留空",
       "「内核用户态」小节在纸书中的准确段落划分以用户所购版本目录为准"

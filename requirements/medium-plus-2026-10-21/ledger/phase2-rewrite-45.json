@@ -1,0 +1,2557 @@
+{
+ "groupId": "phase2-rewrite-45",
+ "agent": "phase2-worker（分片合并）",
+ "phase": 2,
+ "hashRule": "sha256(json.dumps(question, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\")))",
+ "beforeHashNote": "beforeHash 由各分片 Agent 在改写前快照时取自磁盘现文；afterHash 为同一口径下磁盘现文。",
+ "summary": {
+  "units": 11,
+  "questions": 70,
+  "mergedFrom": [
+   "phase2-rewrite-45.part-1.json",
+   "phase2-rewrite-45.part-2.json"
+  ]
+ },
+ "units": [
+  {
+   "dir": "h6-2026-12-01-math-025-s0",
+   "kind": "task",
+   "nodeId": "math-025",
+   "taskId": "h6:math-025#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-12-01-math-025-s0-q1",
+     "action": "重写",
+     "beforeHash": "415235c32e9c5d2f72c325e76daa629d1fc8a63ebacf9931237f51481cd65879",
+     "afterHash": "72ae913d19c5ae1ca057ba1fe76e9718b04b9a9114cf863e27d65bccf3bcb868",
+     "problemCategory": "定义原句识别（改为定义要素与符号/条件配对）",
+     "changeSummary": "题面由「定义过程依次是」改为「用定积分定义计算 ∫₀¹f(x)dx，下列做法正确的是」，四个选项改为带分点、ξᵢ、和式、λ 的完整步骤描述：正确项同时给出分割、取点、和式、λ→0 四要素；三个错项分别对应以 n→∞ 代替 λ→0、先取极限后构造和式、默认取点方式无关（狄利克雷型反例）。",
+     "independentSolveAfter": "定积分定义要求：分割 [a,b]、每小区间任取 ξᵢ、构造和式 Σf(ξᵢ)Δxᵢ、令最大区间长 λ=max(xᵢ−xᵢ₋₁)→0 取极限。逐项判定：仅首项四要素齐全；「只取 n→∞」在分割不均匀时 λ 可能不趋于 0，和式极限不存在；「先取极限再分割」无取极限的对象；「矩形面积求和不必说明取点方式」只在 f 可积时成立。独立解出唯一正确项为首项。",
+     "optionTruthAfter": [
+      {
+       "option": "① 在 [0,1] 内插入分点 0=x₀<…<xₙ=1，取 ξᵢ∈[xᵢ₋₁,xᵢ]，作和式 Σf(ξᵢ)(xᵢ−xᵢ₋₁)，令 λ=max(xᵢ−xᵢ₋₁)→0 取极限",
+       "verdict": "true"
+      },
+      {
+       "option": "② 在每个小区间上取中点得到 ξᵢ 后，只对 Σf(ξᵢ)(xᵢ−xᵢ₋₁) 取 n→∞ 的极限，即使分割并不等分，也不必另外说明 λ→0",
+       "verdict": "false"
+      },
+      {
+       "option": "③ 先令 n→∞ 取极限，再把 [0,1] 等分为 n 个小区间并取各区间的中点作和式，最后回头补做分割",
+       "verdict": "false"
+      },
+      {
+       "option": "④ 用各小区间上的矩形面积代替曲边梯形面积求和后直接令 n→∞，不必说明取点方式，也不必说明 λ→0",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项，0 起始下标；独立推导得正确集合 {0}，与 answers=[0] 一致；四选项互异。",
+     "difficultyRationale": "关键推理是把定义的四步与各自携带的符号和条件配起来，并辨析「λ→0」与「n→∞」的区别；最有迷惑性的错误路径是第二项（考生习惯把「n→∞」当成取极限的条件），但只要检查分割是否均匀即可击穿；第三项（先取极限）需要看出取极限必须有对象。较原「四个词排序」有实质提升，判为中等偏上（3）。",
+     "currentKnowledgeUse": "落在当日只读小节「分割求和极限」的主干：分割、取点、和式、λ 四个要素以及可积时极限与分割/取点无关这一条，都要真正用上；未引入同节后续的区间可加性等性质。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐要素核对定义四步与 λ→0 的条件；三条错因各给可复现路径（n→∞ 代替 λ→0、次序颠倒、狄利克雷型取点反例）；长度泄答比 1.27（正确项平均长÷错项平均长，阈值 1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-01-math-025-s0-q2",
+     "action": "重写",
+     "beforeHash": "749ef04672ce5bd8642e8a49c792868eadbe7ae543cc21a8dd66d1b18ab70265",
+     "afterHash": "c28efcdc93bbf4729e993da06de9e064a7a54bde8fa78cc9701ad5fb2b5bd37c",
+     "problemCategory": "超出当日只读小节（需牛顿-莱布尼茨）+ 与同卷 q3 同构换皮",
+     "changeSummary": "题面由 Sₙ=(1/n)(e^(1/n)+…+e^(n/n)) 改为 Sₙ=(1/n)Σ(i/n)²，四个选项改为 1/2、1/3、2/3、0；求值全程只用平方和公式与有理数运算，删去必须用牛顿-莱布尼茨公式的 e^x 版本；错项分别对应漏平方、平方和公式系数记错、每项趋零。",
+     "independentSolveAfter": "Sₙ=(1/n)Σ(i/n)² 是 [0,1] 上 f(x)=x² 的黎曼和（Δx=1/n、ξᵢ=i/n）。用 Σi²=n(n+1)(2n+1)/6 得 Sₙ=(n+1)(2n+1)/(6n²)→1/3。Fraction 复算 n=10 得 77/200、n=1000 得 667667/2000000，与闭式逐字相等。漏平方得 (n+1)/(2n)→1/2；ξᵢ≡1 得 1；每项趋零得 0。",
+     "optionTruthAfter": [
+      {
+       "option": "1/2",
+       "verdict": "false"
+      },
+      {
+       "option": "1/3",
+       "verdict": "true"
+      },
+      {
+       "option": "2/3",
+       "verdict": "false"
+      },
+      {
+       "option": "0",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项，0 起始下标；独立推导得 {1}，与 answers=[1] 一致；四选项互异。",
+     "difficultyRationale": "需两步：先由 (1/n)Σ(i/n)² 判定 Δx、ξᵢ 与被积函数 x²，再把和式封闭求和并取极限；错误路径「漏平方」要求考生先意识到自己认错了被积函数，有鉴别力。较原题（识别 + 用牛顿-莱布尼茨求值）去掉越界工具但仍保留识别与封闭两步，判为中等（2）。",
+     "currentKnowledgeUse": "只用到当日「分割求和极限」：黎曼和的识别与先求和封闭再取极限；明确不越界到牛顿-莱布尼茨公式。",
+     "estimatedMinutes": 2.0,
+     "verification": "Python fractions.Fraction 精确复算（Sₙ 闭式、n=10 与 n=1000 的精确值、三个错项对应的闭式），无浮点抽样；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-01-math-025-s0-q3",
+     "action": "重写",
+     "beforeHash": "931d10860ad4252c2aa72b9e06b066878e5c4b79dcd573fbd1f30ac1d973f457",
+     "afterHash": "97f1c2dc9b451ed6db4bf5fd2938c1ead2e98f26f4c183cf38cbb24490efaf69",
+     "problemCategory": "与同卷 q2 同构换皮 + 难度低于中等",
+     "changeSummary": "由单值题改为 Sₙ 与 Tₙ 两个和式的两真两假判断集合：两个极限分别为 1/2 与 1/3，「差别只在末项系数故极限相同」与「每项都含 1/n 故极限都是 0」为假，考点从「算一个极限」变成「对两个不同被积函数的和式同时作判断」。",
+     "independentSolveAfter": "Sₙ=(1/n²)Σi=(n+1)/(2n)→1/2（n=10 为 11/20，n=1000 为 1001/2000）；Tₙ=(1/n³)Σi²=(n+1)(2n+1)/(6n²)→1/3（n=10 为 77/200，n=1000 为 667667/2000000）。二者被积函数分别是 x 与 x²，极限不同；每项含 1/n 但项数 n 同时增长，合并后不趋于 0。",
+     "optionTruthAfter": [
+      {
+       "option": "lim Sₙ = 1/2",
+       "verdict": "true"
+      },
+      {
+       "option": "lim Tₙ = 1/3",
+       "verdict": "true"
+      },
+      {
+       "option": "Sₙ 与 Tₙ 的差别只在末项的系数，故两者的极限相同",
+       "verdict": "false"
+      },
+      {
+       "option": "两者的每一项都含因子 1/n，故两者的极限都是 0",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导得 {0,1}，与 answers=[0,1] 一致；四选项互异。",
+     "difficultyRationale": "考生必须分别把两个和式封闭求和，才能同时否定「极限相同」与「极限都是 0」，两个错项都不是一眼可辨的记号错误而是真实的推理错误；最有迷惑性的是「差别只在末项系数」这一条，它要求考生先看清被积函数不同。判为中等偏上（3）。",
+     "currentKnowledgeUse": "当日「分割求和极限」主干：同一 (1/n) 形式下取点中 i/n 的幂次决定被积函数是 x 还是 x²；先求和封闭再取极限。",
+     "estimatedMinutes": 3.0,
+     "verification": "Fraction 精确复算两个闭式与 n=10、n=1000 的精确值；两个错项各自给出可复现路径（被积函数不同、每项趋零忽略项数）；长度泄答比 0.48。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-01-math-025-s0-q4",
+     "action": "保留",
+     "beforeHash": "eaa6a8ab4c219cd7710a3842005d738f23cdbba686287fe76b2bcd6fde35391b",
+     "afterHash": "eaa6a8ab4c219cd7710a3842005d738f23cdbba686287fe76b2bcd6fde35391b",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "|x| 在 [−1,1] 上连续 ⇒ 必可积；1/x、1/x² 在 0 附近无界 ⇒ 无界不可积；狄利克雷型函数有界但两种取点给出和式 1 与 0 ⇒ 极限不存在、不可积。独立解得正确集合 {1}。",
+     "optionTruthAfter": [
+      {
+       "option": "f(x)=1/x（x≠0 时），f(0)=0",
+       "verdict": "false"
+      },
+      {
+       "option": "f(x)=|x|（x∈[−1,1]）",
+       "verdict": "true"
+      },
+      {
+       "option": "f(x)=1/x²（x≠0 时），f(0)=0",
+       "verdict": "false"
+      },
+      {
+       "option": "f(x)=1（有理点），f(x)=0（无理点）",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {1} 与 answers=[1] 一致；四选项互异；哈希与 HEAD 相同。",
+     "difficultyRationale": "四个函数分属两种不同的不可积机制（无界 / 有界但极限随取点变化），考生不能只用一个准则；狄利克雷型选项是有价值的陷阱。阶段一判中等以上，故原样保留。",
+     "currentKnowledgeUse": "当日目标「可积的必要条件（有界）与充分条件（连续）」的主承载题，须真正区分必要与充分。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐项核对有界性与和式取点行为；与 HEAD 逐字比对哈希一致；长度泄答比在阈值内。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-01-math-025-s0-q5",
+     "action": "重写",
+     "beforeHash": "ba8c87b87a11ce9974ce6b366c30d9233cef0dfa8c97ef72b4710f1a52398fdb",
+     "afterHash": "b40ba32679680a4bc4d4e6e2c4144b0603c9385dcca5e0adb72434ed3b3711e9",
+     "problemCategory": "多选三真一假结构 + 正确项偏长",
+     "changeSummary": "由三真一假改为两真两假的互斥判断集合：真项为「连续⇒任意分割任意取点同一极限」与「定积分是代数和、可正可负可为零」；假项为「只要某一组分割取点的和式有极限即可判定可积」与「有界则和式极限存在且与取点方式无关」，两个假项各带一个反例论证。",
+     "independentSolveAfter": "可积的定义要求对一切分割与取点有同一极限，故「连续⇒同一极限」真；狄利克雷型函数在有理点/无理点两种取点下和式分别为 1 与 0，既否掉「单一序列有极限即可积」也否掉「有界则与取点无关」。定积分是和式极限，f(ξᵢ) 可正可负（∫₀¹x dx=1/2、∫₀¹(1/2−x)dx=0、∫₀¹(−x)dx=−1/2），故代数和项真。正确集合 {0,2}。",
+     "optionTruthAfter": [
+      {
+       "option": "若 f 在 [a,b] 上连续，则对任意分割与任意取点，和式极限都存在且相同",
+       "verdict": "true"
+      },
+      {
+       "option": "只要某一组分割与取点下的和式有极限，就可判定 f 在 [a,b] 上可积",
+       "verdict": "false"
+      },
+      {
+       "option": "定积分是和式的极限，其值可以为正、为负或为零",
+       "verdict": "true"
+      },
+      {
+       "option": "若 f 在 [a,b] 上有界，则和式极限存在且与取点方式无关",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,2} 与 answers=[0,2] 一致；四选项互异。",
+     "difficultyRationale": "四个选项分属定义、判据、代数和三条不同结论，两个假项都必须自己构造反例才能否掉（不能靠找唯一假项作答）；最有迷惑性的是「有界则与取点无关」，它把必要条件当充分条件。判为中等偏上（3）。",
+     "currentKnowledgeUse": "当日「分割求和极限」与「可积与面积符号」同时被考：极限与分割/取点无关、定积分是代数和、有界必要而非充分，三点都是当日小节主干。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条判定并用狄利克雷型函数与三个积分实例（1/2、0、−1/2）作证；长度泄答比 1.02。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/math/math-045.json",
+   "kind": "node",
+   "nodeId": "math-045",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "math-045-q1",
+     "action": "重写",
+     "beforeHash": "df03eed2ba409731d7d54d3fbb1ecb69e28736c6b783d359d116ff190893e3bd",
+     "afterHash": "db661cb6c217c82a781bd479a22f1774e605286a8996b620b9478ff7a094ad0f",
+     "problemCategory": "公式直接代入（改为由和反求参数的判断集合）",
+     "changeSummary": "题面由「Σ(1/3)^n 的和是多少」改为「已知等比级数的和为 1/3 且 |q|<1，判断哪几组 (a₁,q) 正确」，四个选项改为四组具体的 (a₁,q) 组合，正确集合为两组 {2,3}；原题一次公式代入即可，现题须先用 a₁/(1−q)=1/3 反推并对每组回代检验。",
+     "independentSolveAfter": "a₁/(1−q)=1/3 ⇒ a₁=(1−q)/3。四组代入：①(1/3)/(1−1/2)=2/3 不符；②(1/2)/(1−1/3)=3/4 不符；③(2/9)/(1−1/3)=(2/9)/(2/3)=1/3 相符且 |q|=1/3<1；④(1/4)/(1−1/4)=(1/4)/(3/4)=1/3 相符。独立解得正确集合 {2,3}。",
+     "optionTruthAfter": [
+      {
+       "option": "a₁=1/3，q=1/2",
+       "verdict": "false"
+      },
+      {
+       "option": "a₁=1/2，q=1/3",
+       "verdict": "false"
+      },
+      {
+       "option": "a₁=2/9，q=1/3",
+       "verdict": "true"
+      },
+      {
+       "option": "a₁=1/4，q=1/4",
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {2,3} 与 answers=[2,3] 一致；四选项互异。",
+     "difficultyRationale": "关键推理是由和反推参数并逐组回代：同一个和 1/3 对应多组 (a₁,q)，必须意识到这不是唯一解并逐组验算，两条错项分别对应「把首项与公比配错」和「把首项取成公比」两种具体配对错误。较原题的一次代入有实质提升，判为中等（2）。",
+     "currentKnowledgeUse": "本节点「等比级数 |q|<1 收敛、和为 a₁/(1−q)」与「解出参数后必须回代检验收敛条件」同时落在主干，不可绕过。",
+     "estimatedMinutes": 3.0,
+     "verification": "fractions.Fraction 精确复算四组 (a₁,q) 的和（2/3、3/4、1/3、1/3）；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-045-q2",
+     "action": "重写",
+     "beforeHash": "e6ed0dd2bc90b8f4e6b3f0cdd5ac12878dee0c4677b6202631c37c9d9d4a57d5",
+     "afterHash": "10a562edc2e2c3f1abfcf5316a8bd2470705508097f82ef96c8e5a41e4b229ea",
+     "problemCategory": "定义原句识别（改为需要分界与速率辨析的判断集合）",
+     "changeSummary": "题面由「p 级数收敛的充要条件」改为「关于 Σ1/n^p 的四条结论判断」，正确集合 {0,1}：真项为 p>1 收敛、p≤1 发散与 p=1 时部分和按对数级增长；假项为 p<0 时收敛（实为通项不趋零）与 p=1 时收敛但和为无穷（自相矛盾）。",
+     "independentSolveAfter": "p=2 时 1/n²<1/(n(n−1)) 且后者部分和 1−1/n<1 有界 ⇒ 收敛；p=1 时取 n=2^k，块 [2^j,2^{j+1}) 内每项介于 1/2^{j+1} 与 1/2^j，故 1+k/2<S_{2^k}<1+k，部分和对数级增长且发散；p<0 时通项 n^{−p}≥n 不趋零 ⇒ 发散。独立解得正确集合 {0,1}。",
+     "optionTruthAfter": [
+      {
+       "option": "p>1 时级数收敛，p≤1 时级数发散",
+       "verdict": "true"
+      },
+      {
+       "option": "p=1 时级数发散，且其部分和按对数级增长",
+       "verdict": "true"
+      },
+      {
+       "option": "p<0 时级数收敛，且其部分和趋于无穷",
+       "verdict": "false"
+      },
+      {
+       "option": "p=1 时级数收敛，只是它的和等于无穷大",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,1} 与 answers=[0,1] 一致；四选项互异。",
+     "difficultyRationale": "两个真项需要两种不同推理：p 级数的分界判据与 p=1 时的分块估计（Θ(log n)）；两个假项分别是「只看 p 的符号不查通项」与「把和为无穷当成收敛」。最有迷惑性的是第二项，它要求考生自己算出部分和的增长阶而不是复述结论。判为中等偏上（3）。",
+     "currentKnowledgeUse": "本节点 p 级数判据与收敛必要条件（通项趋零）同时被考，落在主干且不可绕过。",
+     "estimatedMinutes": 3.0,
+     "verification": "用分块估计精确复算 S_{2^k} 的上下界（k=5 时落在 (3.5,6)、k=10 时落在 (6,11)）与 p<0 的通项行为；长度泄答比 1.03。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-045-q3",
+     "action": "重写",
+     "beforeHash": "997077ef9875af33501549ad1982b63b7e14a092e65ae33fa943677c7f6b891f",
+     "afterHash": "d4162afe6223dbafa8608bfa42d22d42cf2aadebeacbc7be783d7df0f3b4ea63",
+     "problemCategory": "多选三真一假结构（改为互斥的两真两假判断集合）",
+     "changeSummary": "四条判断重排为两真两假：「Σu_n 收敛 ⇒ Σu_n² 收敛」真、「Σu_n 发散 ⇒ Σu_n² 发散」假、「lim u_{n+1}/u_n=1/2 ⇒ Σu_n 收敛」真、「lim u_{n+1}/u_n=1/2 ⇒ Σu_n² 发散」假；两个假项各用同一反例 u_n=1/n 与比值平方两条不同路径击穿。",
+     "independentSolveAfter": "Σu_n 收敛且 u_n>0 ⇒ u_n→0 ⇒ n 充分大后 u_n²<u_n，由比较判别法 Σu_n² 收敛；lim u_{n+1}/u_n=1/2<1 由比值判别法得 Σu_n 收敛，且 lim u_{n+1}²/u_n²=1/4<1 得 Σu_n² 收敛，故第四项为假；u_n=1/n 时 Σu_n 发散而 Σ1/n² 收敛，故第二项为假。独立解得正确集合 {0,2}。",
+     "optionTruthAfter": [
+      {
+       "option": "若 Σu_n 收敛，则 Σu_n² 收敛",
+       "verdict": "true"
+      },
+      {
+       "option": "若 Σu_n 发散，则 Σu_n² 发散",
+       "verdict": "false"
+      },
+      {
+       "option": "若 lim u_{n+1}/u_n = 1/2，则 Σu_n 收敛",
+       "verdict": "true"
+      },
+      {
+       "option": "若 lim u_{n+1}/u_n = 1/2，则 Σu_n² 发散",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,2} 与 answers=[0,2] 一致；四选项互异。",
+     "difficultyRationale": "两个假项都不能靠排除唯一假项解决，必须分别构造反例（u_n=1/n）与比值平方换算；最有迷惑性的是第二项，因为「发散级数平方后更发散」是常见直觉。判为中等（2）。",
+     "currentKnowledgeUse": "本节点的比较判别法、比值判别法与收敛必要条件三项工具分别落在四条判断上，属对当前知识的实质使用。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条给出反例与比值换算；长度泄答比 0.98。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-045-a1",
+     "action": "保留",
+     "beforeHash": "c28b9d5d626fb90b168aa40e8904c5ecebefa78227060c8e829d27922ae613ac",
+     "afterHash": "c28b9d5d626fb90b168aa40e8904c5ecebefa78227060c8e829d27922ae613ac",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "裂项 1/(n(n+2))=(1/2)(1/n−1/(n+2))，S_N=(1/2)(1+1/2−1/(N+1)−1/(N+2))→3/4；三个错项分别对应只取首项 1/2、漏系数 1/2 得 3/2、首项再乘 1/2 得 1/4。独立解得正确集合 {3}。",
+     "optionTruthAfter": [
+      {
+       "option": "1/2",
+       "verdict": "false"
+      },
+      {
+       "option": "3/2",
+       "verdict": "false"
+      },
+      {
+       "option": "1/4",
+       "verdict": "false"
+      },
+      {
+       "option": "3/4",
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {3} 与 answers=[3] 一致；四选项互异；哈希与 HEAD 相同。",
+     "difficultyRationale": "两步：先做部分分式分解定出系数 1/2，再在部分和里保留未相消的有限项；三个错项都是尾部处理的具体失误且能算到底。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "本节点「裂项相消求部分和再取极限」的主干，必须真写出保留项才能作答。",
+     "estimatedMinutes": 2.0,
+     "verification": "Fraction 精确复算 S_N 与极限；与 HEAD 逐字比对哈希一致；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-045-a2",
+     "action": "保留",
+     "beforeHash": "ad4e2d1f2eaa9ef194f271daee7eec94283a9604d73f37df6033f4af3e8a7b7a",
+     "afterHash": "ad4e2d1f2eaa9ef194f271daee7eec94283a9604d73f37df6033f4af3e8a7b7a",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "Σ(a/3)^n 从 n=1 起，和为 (a/3)/(1−a/3)=a/(3−a)；令其等于 1/2 得 3a=3，a=1，且 |r|=1/3<1。独立解得正确集合 {1}。",
+     "optionTruthAfter": [
+      {
+       "option": "2",
+       "verdict": "false"
+      },
+      {
+       "option": "1",
+       "verdict": "true"
+      },
+      {
+       "option": "3",
+       "verdict": "false"
+      },
+      {
+       "option": "4",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {1} 与 answers=[1] 一致；四选项互异；哈希与 HEAD 相同。",
+     "difficultyRationale": "求和公式的逆向使用并须回代检验收敛条件；三个错项分别落在「解方程出错」与「越出收敛域」两类真实失误上。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "本节点「求和公式 + |q|<1 + 回代检验」的核心组合用法。",
+     "estimatedMinutes": 2.0,
+     "verification": "Fraction 精确复算 a=1 时的公比与和；与 HEAD 哈希一致；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-045-a3",
+     "action": "重写",
+     "beforeHash": "8ca3e354da7da450907a01e2f61805416c7c4de5a8913b35966b42b2c4282388",
+     "afterHash": "7787e4430f7b7a717aea7448f324e50c9643e0573d36d8a6ae4108a7e7dfad98",
+     "problemCategory": "与同稿 q1/a2 同一考点簇（补第二问，使建模与不等式求解都成为必答点）",
+     "changeSummary": "保留药代动力学情境与 20% 残留设定，新增第二问「累计总量首次达到稳态值 90% 所需的最少服药次数」，四个选项改为「稳态值 + 次数」的组合（125 mg/2 次、100 mg/2 次、200 mg/4 次、150 mg/3 次），正确项为首项；三个错项分别对应忽略累积、残留率误记为 1/2、残留率误记为 1/3，两项数值都能按该误解精确算出。",
+     "independentSolveAfter": "稳态 = 100/(1−0.2)=125 mg；第 n 次累计 = 125(1−0.2^n)，要求 ≥0.9×125 即 0.2^n≤0.1，最小整数 n=2（n=1 得 0.8<0.9，n=2 得 0.96≥0.9）。错项复算：忽略累积得 100 mg；残留率记成 1/2 得稳态 200 mg 且 log0.1/log0.5≈3.32→4 次；残留率记成 1/3 得稳态 150 mg 且 log0.1/log0.3≈2.10→3 次。独立解得正确集合 {0}。",
+     "optionTruthAfter": [
+      {
+       "option": "125 mg，2 次",
+       "verdict": "true"
+      },
+      {
+       "option": "100 mg，2 次",
+       "verdict": "false"
+      },
+      {
+       "option": "200 mg，4 次",
+       "verdict": "false"
+      },
+      {
+       "option": "150 mg，3 次",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项，0 起始下标；独立推导 {0} 与 answers=[0] 一致；四选项互异。",
+     "difficultyRationale": "除建模（首项是 100、公比是 0.2）外，还须解不等式 1−0.2^n≥0.9 并取整，两个错项把「残留率记成 1/2」「记成 1/3」两种整体误解贯彻到两个数值上，必须自己重算才能识破。判为中等偏上（3）。",
+     "currentKnowledgeUse": "本节点「等比级数求和 + 收敛条件」在现实模型中的用法，并把结果接到一个对数不等式的求解上。",
+     "estimatedMinutes": 3.0,
+     "verification": "Fraction 精确复算稳态 125/1 与 0.2^1>0.1、0.2^2≤0.1；三个错项各按其误解路径复算到底；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-045-a4",
+     "action": "保留",
+     "beforeHash": "be543294d733af2b40e3cae9c44af70b8870b3a1c970939a824c7dfa0dbd666d",
+     "afterHash": "be543294d733af2b40e3cae9c44af70b8870b3a1c970939a824c7dfa0dbd666d",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "1/(n²+n) 裂项后部分和 1−1/(n+1)→1 收敛；2^n/n! 相邻项比值 2/(n+1)→0 收敛；1/√n 是 p=1/2 级数发散；n/(n²+1)≥1/(2n) 与调和级数比较发散。独立解得正确集合 {0,2}。",
+     "optionTruthAfter": [
+      {
+       "option": "Σ 1/(n²+n)",
+       "verdict": "true"
+      },
+      {
+       "option": "Σ 1/√n",
+       "verdict": "false"
+      },
+      {
+       "option": "Σ 2^n/n!",
+       "verdict": "true"
+      },
+      {
+       "option": "Σ n/(n²+1)",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,2} 与 answers=[0,2] 一致；哈希与 HEAD 相同。",
+     "difficultyRationale": "价值在方法选择：四条通项分别要求裂项、p 级数、比值判别、比较判别；「Σ n/(n²+1)」分母像 n² 是典型陷阱。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "本节点「正项判别」三种工具在一题内被同时调用，是按通项特征选方法的主承载题。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条给出判别依据（裂项、p 级数、比值 2/(n+1)、与 1/(2n) 比较）；与 HEAD 哈希一致；长度泄答比 1.12。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-045-c1",
+     "action": "微修",
+     "beforeHash": "7e5d27324e6ffa22f31c52e0e46eeb1810721aa80ff78e55fe9c17e45d68f427",
+     "afterHash": "65b59b55c5cce71ecec10a1a91b15a9fd6413bbb0abf31ca795bd545c5027b8f",
+     "problemCategory": "干扰项错因陈述含糊（「发散」一项的错因写反了方向）",
+     "changeSummary": "题面、选项、答案不变，只改解析【错项】段对「发散」一项的错因表述：由「误以为底数趋于 1/2 就发散，忽略了指数 n 使通项以 (1/2)^n 的速度衰减」改为「把根值判别法的判据记反：算出 ⁿ√uₙ→1/2 后，1/2<1 恰恰给出收敛」，使其成为可复现的真实错误路径；同时把「无法判定」一项的错因写清为「误以为根值极限等于 1」。",
+     "independentSolveAfter": "ⁿ√u_n=n/(2n+1)→1/2<1，根值判别法给出收敛；n=10 时 10/21≈0.4762、n=100 时 100/201≈0.4975、n=1000 时 1000/2001≈0.4998，单调趋近 1/2 且始终小于 1。条件收敛项错在正项级数不存在该情形。独立解得正确集合 {1}。",
+     "optionTruthAfter": [
+      {
+       "option": "发散",
+       "verdict": "false"
+      },
+      {
+       "option": "收敛",
+       "verdict": "true"
+      },
+      {
+       "option": "条件收敛",
+       "verdict": "false"
+      },
+      {
+       "option": "无法判定",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {1} 与 answers=[1] 一致；哈希与 HEAD 不同（仅解析改写）。",
+     "difficultyRationale": "需要识别「分式的 n 次幂」这一通项形态并主动去取 n 次根，是方法选择动作；错项设计不变。阶段一判中等以上，本轮只修解析措辞使其可复算。",
+     "currentKnowledgeUse": "本节点根值判别法的主承载题，先认出取根对象才能用。",
+     "estimatedMinutes": 2.5,
+     "verification": "数值复算 n=10、100、1000 的根值并确认单调趋近 1/2；解析三条错因改为可复现路径；长度泄答比 0.6。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-045-c2",
+     "action": "重写",
+     "beforeHash": "a7917fda469122e907b52f6ef751b175c5fc11b2b28a52887a1c61fc183184cd",
+     "afterHash": "fd8004abb0c0d4ddc20e4d162af133c8a27d12d199af16683034262662a10b1a",
+     "problemCategory": "干扰项与正确项在题设下等价，答案不唯一",
+     "changeSummary": "把错项「a<e」换成「a<2」：在题设 a>0 之下它与正确项 0<a<e 不等价（是后者的真子集），答案唯一性恢复；四个选项改为 0<a<1、a<2、0<a<e、0<a≤e，正确项为第三项。同时把解析中 n=1000 时 (1000/1001)^1000≈0.3677 的数值误差改为 0.3681。",
+     "independentSolveAfter": "u_{n+1}/u_n=a·(n/(n+1))^n→a/e，故 a<e 收敛、a>e 发散；a=e 时比值 e/(1+1/n)^n>1，u_n 递增且不趋零，发散，正确范围 0<a<e。错项复算：a=2 时比值极限 2/e≈0.7358<1 收敛，故 0<a<1 过窄；把 (n/(n+1))^n 误记为 1/2 会解出 a<2，但 a=2.5 亦收敛，故 a<2 不是正确范围；a=e 端点发散，故 0<a≤e 错。独立解得正确集合 {2}。",
+     "optionTruthAfter": [
+      {
+       "option": "0<a<1",
+       "verdict": "false"
+      },
+      {
+       "option": "a<2",
+       "verdict": "false"
+      },
+      {
+       "option": "0<a<e",
+       "verdict": "true"
+      },
+      {
+       "option": "0<a≤e",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项，0 起始下标；独立推导 {2} 与 answers=[2] 一致；四选项互异且在题设 a>0 下两两不等价。",
+     "difficultyRationale": "考生必须自己算比值并把 (n/(n+1))^n 的极限识别为 1/e，还要单独处理端点 a=e；「a<2」这条新错项对应把 1/e 误记成 1/2 的具体失误，可精确复算。判为中等偏上（3）。",
+     "currentKnowledgeUse": "本节点比值判别法 + 端点单独讨论 + (1+1/n)^n→e 的初等极限，全落在当日范围内。",
+     "estimatedMinutes": 3.0,
+     "verification": "数值复算 (n/(n+1))^n 在 n=10 时 0.3855、n=1000 时 0.3681，趋近 1/e≈0.3679；三条错因各自算到底等于选项值；长度泄答比 1.15。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-045-c3",
+     "action": "保留",
+     "beforeHash": "4985ce2a9b81a561c905c3ac325e920cf0251c01e0203b5b4862e0bdfd245c15",
+     "afterHash": "4985ce2a9b81a561c905c3ac325e920cf0251c01e0203b5b4862e0bdfd245c15",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "(√u_n−1/n)²≥0 给出 √u_n/n≤(u_n+1/n²)/2，右端两个级数都收敛，故 Σ√u_n/n 必收敛；u_n=1/n² 时 √u_n/n=1/n² 也收敛。独立解得正确集合 {0}。",
+     "optionTruthAfter": [
+      {
+       "option": "一定收敛",
+       "verdict": "true"
+      },
+      {
+       "option": "一定发散",
+       "verdict": "false"
+      },
+      {
+       "option": "可能发散",
+       "verdict": "false"
+      },
+      {
+       "option": "无法判定",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {0} 与 answers=[0] 一致；哈希与 HEAD 相同。",
+     "difficultyRationale": "乘积型通项须自己构造比较对象，(√u_n−1/n)²≥0 这一步不是自然想到的；「可能发散」是真实误解。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "本节点唯一训练「由已知收敛构造新的比较」的一题，构造步骤不可绕过。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条复核不等式与反例；与 HEAD 哈希一致；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-06-20-probability-keep-w24",
+   "kind": "task",
+   "nodeId": "math-057",
+   "taskId": "h6:probability#keep#2027-W24",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-06-20-probability-keep-w24-q1",
+     "action": "重写",
+     "beforeHash": "6868452c282bdb4a21751eaf7dc37dda729ae7491a2405eb86165cd08859fcd4",
+     "afterHash": "ee39888c4a178a4ba91d1aaeb4ead8713f70f958dca1b5c9b54932bc02ebc5f6",
+     "problemCategory": "定义原句识别 + 难度低于中等（改为集合层与计算层的两真两假判断集合）",
+     "changeSummary": "题面由「事件可表示为」的单选改为关于「三次检验中至少两次合格」的四条判断：并集不重复计数（真）、多写 A₁A₂A₃ 会重复计数（假）、补事件是 Ā₁Ā₂Ā₃（假）、独立且 p=0.8 时 P=0.896（真），正确集合 {0,3}。",
+     "independentSolveAfter": "「至少两次合格」= (A₁A₂ ∪ A₁A₃ ∪ A₂A₃)，三次全合格的样本点同时落在三项里但取并不重复计数；补事件是「至少两次不合格」= Ā₁Ā₂ ∪ Ā₁Ā₃ ∪ Ā₂Ā₃，Ā₁Ā₂Ā₃ 只是它的一部分（三次全合格的样本点不在 Ā₁Ā₂Ā₃ 内）；独立时 P=C(3,2)·0.8²·0.2+0.8³=3·0.128+0.512=0.896（Fraction 精确值 112/125）。独立解得正确集合 {0,3}。",
+     "optionTruthAfter": [
+      {
+       "option": "可表示为 A₁A₂ ∪ A₁A₃ ∪ A₂A₃，且三次全合格的样本点在其中只被计一次",
+       "verdict": "true"
+      },
+      {
+       "option": "可表示为 A₁A₂ ∪ A₁A₃ ∪ A₂A₃ ∪ A₁A₂A₃，且这样写会把三次全合格的样本点计算两次",
+       "verdict": "false"
+      },
+      {
+       "option": "其补事件为 Ā₁Ā₂Ā₃，即「三次都不合格」",
+       "verdict": "false"
+      },
+      {
+       "option": "若三次检验互不影响且每次合格的概率为 0.8，则该事件的概率为 0.896",
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,3} 与 answers=[0,3] 一致；四选项互异。",
+     "difficultyRationale": "考生必须同时在集合层（并集不重复计数、补事件要「至少/至多」对偶）与计算层（二项分布恰两次 + 三次全合格）作答；最有迷惑性的是第二项，它把「多项式写法」误当成「重复计数」，需要真的理解并集语义才能否掉。判为中等偏上（3）。",
+     "currentKnowledgeUse": "已学范围「事件运算」的主干：计数说法翻译成并、补事件的写法与二项型概率计算，均不可绕过；零融合旧知识（keep-w 定位）。",
+     "estimatedMinutes": 3.0,
+     "verification": "Fraction 精确复算 P=112/125=0.896；两个假项各给样本点级反驳；长度泄答比 1.07。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-06-20-probability-keep-w24-q2",
+     "action": "重写",
+     "beforeHash": "d3606749fd8807cfd2f1f24460b67fa76166600e25c1433f2e773e07ecddad5a",
+     "afterHash": "ee03d8217b17eee06bb29ebd7b9e9f22db9f3c359677d60a9dccaf2841ca4fed",
+     "problemCategory": "公式直接代入（改为需要反例与关系辨析的判断集合）",
+     "changeSummary": "题面改为关于 A⊂B 的四条判断：P(A) ≤ P(B) 且 P(B−A)=P(B)−P(A)（真）、P(A)=P(B) ⇒ A=B（假）、A⊂B ⇒ A 与 B 互斥（假）、P(A∪B)=P(B) 且 P(A−B)=0（真），正确集合 {0,3}。",
+     "independentSolveAfter": "A⊂B ⇒ AB=A、A∪B=B，故 P(A)≤P(B)、P(B−A)=P(B)−P(A)、P(A∪B)=P(B)、A−B=∅⇒P(A−B)=0，两个真项成立；掷一枚骰子取 A={1}、B={2}，P(A)=P(B)=1/6 而 A≠B，否掉第二项；A⊂B 时 A∩B=A≠∅，否掉第三项。独立解得正确集合 {0,3}。",
+     "optionTruthAfter": [
+      {
+       "option": "P(A) ≤ P(B)，且 P(B − A) = P(B) − P(A)",
+       "verdict": "true"
+      },
+      {
+       "option": "若 P(A) = P(B)，则 A = B（作为事件）",
+       "verdict": "false"
+      },
+      {
+       "option": "若 A ⊂ B，则 A 与 B 互斥",
+       "verdict": "false"
+      },
+      {
+       "option": "P(A ∪ B) = P(B)，且 P(A − B) = 0",
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,3} 与 answers=[0,3] 一致；四选项互异。",
+     "difficultyRationale": "两个假项都不能靠排除唯一假项解决：必须自己构造「概率相等但集合不同」的反例，并辨析包含与互斥的方向相反；最有迷惑性的是第三项，它把包含与互斥当成同一族关系。判为中等偏上（3）。",
+     "currentKnowledgeUse": "已学范围「事件关系与概率单调性」：由 A⊂B 推出 AB=A、A∪B=B，再落到概率式；并要求辨析概率相等与集合相等。",
+     "estimatedMinutes": 3.0,
+     "verification": "用集合恒等式逐步推出两个真项，用掷骰子反例与 A∩B=A≠∅ 击穿两个假项；长度泄答比 1.47。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-06-20-probability-keep-w24-q3",
+     "action": "重写",
+     "beforeHash": "985f66c5fdda78de062f0edc0f7e54c3c4a92a99115b7a20b50ad15325f19f74",
+     "afterHash": "cf0fb28fe7e90244fbd452bffdf6bc3a79202d907d8cb142ac5852e37597c834",
+     "problemCategory": "公式直接代入（改为否定对象辨析的两真两假判断集合）",
+     "changeSummary": "题面改为同时给出「至少有一个不发生」与「至多有一个发生」两个目标事件，四条判断为：前者=(ABC)̄=Ā∪B̄∪C̄（真）、后者=(A∪B∪C)̄=ĀB̄∪ĀC̄∪B̄C̄（真）、两者同一事件（假）、前者的补是它自己（假），正确集合 {0,1}。",
+     "independentSolveAfter": "「至少有一个不发生」否定的是合取 ABC，故 = (ABC)̄ = Ā∪B̄∪C̄；「至多有一个发生」否定的是析取 A∪B∪C，故 = (A∪B∪C)̄ = ĀB̄∪ĀC̄∪B̄C̄。取样本点「A、B 发生而 C 不发生」：它落在前者而不落在后者，故两者不同；前者的补 = ABC（三者都发生），不可能等于前者本身。独立解得正确集合 {0,1}。",
+     "optionTruthAfter": [
+      {
+       "option": "前者可表示为 (ABC)̄ = Ā ∪ B̄ ∪ C̄",
+       "verdict": "true"
+      },
+      {
+       "option": "后者可表示为 (A∪B∪C)̄ = ĀB̄ ∪ ĀC̄ ∪ B̄C̄",
+       "verdict": "true"
+      },
+      {
+       "option": "前者与后者是同一个事件，二者的说法可以互相替换使用",
+       "verdict": "false"
+      },
+      {
+       "option": "前者的补事件是「A、B、C 中至少有一个不发生」，即前者本身",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,1} 与 answers=[0,1] 一致；四选项互异。",
+     "difficultyRationale": "关键是先确定否定对象再展开，两个真项都需要这一步；两个假项分别对应「否定对象混淆」与「补事件套错对象」，是本题真正要卡的两条误解。判为中等偏上（3）。",
+     "currentKnowledgeUse": "已学范围「德摩根律」与补事件的读法：本题正是该知识点的高频辨析点，必须自己判断否定的是合取还是析取。",
+     "estimatedMinutes": 3.0,
+     "verification": "两次德摩根展开逐项核对；用具体样本点与「补事件等于自身则为空集」的论证否掉两个假项；长度泄答比 1.11。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-06-20-probability-keep-w24-q4",
+     "action": "保留",
+     "beforeHash": "26c3b64f87b923e8e995f60591d4af613a61a55f69dad1c2ee95bb867df0e438",
+     "afterHash": "26c3b64f87b923e8e995f60591d4af613a61a55f69dad1c2ee95bb867df0e438",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "穷举 36 个有序结果，和为 8 的有 (2,6)、(3,5)、(4,4)、(5,3)、(6,2) 共 5 个等可能，其中第一枚为 3 的只有 (3,5)，故条件概率 1/5。独立解得正确集合 {3}。",
+     "optionTruthAfter": [
+      {
+       "option": "1/6",
+       "verdict": "false"
+      },
+      {
+       "option": "1/36",
+       "verdict": "false"
+      },
+      {
+       "option": "5/36",
+       "verdict": "false"
+      },
+      {
+       "option": "1/5",
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {3} 与 answers=[3] 一致；四选项互异；哈希与 HEAD 相同。",
+     "difficultyRationale": "需在缩减后的样本空间里枚举 5 个有序结果（不能漏 (4,4)、(5,3)），再数出 1 个；三个干扰项分别是无条件概率、联合概率、条件事件的概率，都是考生随手写下的中间量。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "已学范围「古典概型中的条件概率」主承载题，须真正枚举缩减后的样本空间。",
+     "estimatedMinutes": 1.5,
+     "verification": "穷举 36 个有序结果得 5 与 1；与 HEAD 逐字比对哈希一致；长度泄答比 0.82。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-06-20-probability-keep-w24-q5",
+     "action": "重写",
+     "beforeHash": "c8bf1a762c2d23a07d8cf001db655667d5032551690e4e5b05436ba0c7b3aea0",
+     "afterHash": "fd88f04ea95a342571588c6fe73dedb4c84e3cbdfc7bbab485174cf369135f69",
+     "problemCategory": "跨卷换皮重复 + 多选三真一假结构",
+     "changeSummary": "去掉与兄弟卷 h6-2027-01-29-math-057-s0 重复的「互斥 vs 对立」单考点式与三真一假结构，改为四条的互斥判断集合：对立 ⇒ 概率互补（真）、A⊂B ⇒ 互斥（假）、互斥 ⇒ P(A∪B)=P(A)+P(B)（真）、A⊂B ⇒ P(A∪B)=P(A)+P(B)（假），正确集合 {0,2}。",
+     "independentSolveAfter": "AB=∅ 且 A∪B=Ω 即对立的定义性刻画，此时 B=Ā，P(B)=1−P(A)；AB=∅ 时互斥事件可直接相加；A⊂B 时 A∩B=A≠∅ 故不互斥，且 A∪B=B 使 P(A∪B)=P(B)≠P(A)+P(B)（P(A)>0 时）。独立解得正确集合 {0,2}。",
+     "optionTruthAfter": [
+      {
+       "option": "若 AB = ∅ 且 A ∪ B = Ω，则 A 与 B 互为对立事件，且 P(B) = 1 − P(A)",
+       "verdict": "true"
+      },
+      {
+       "option": "若 A ⊂ B，则 A 与 B 互斥，即两者不能同时发生",
+       "verdict": "false"
+      },
+      {
+       "option": "若 AB = ∅，则 P(A ∪ B) = P(A) + P(B)",
+       "verdict": "true"
+      },
+      {
+       "option": "若 A ⊂ B，则 P(A ∪ B) = P(A) + P(B)",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,2} 与 answers=[0,2] 一致；四选项互异。",
+     "difficultyRationale": "四条分别考对立、包含、互斥可加性、包含下的加法失效，每条都要一个机制后果支撑；最有迷惑性的是第二项（把包含当互斥）与第四项（不查前提就用可加公式）。判为中等偏上（3）。",
+     "currentKnowledgeUse": "已学范围「包含、互斥、对立、差四种关系的要素差别」主承载题，与同卷 q2 互补而不重复。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条用定义与集合恒等式验证；两个假项各给一处具体矛盾（A∩B=A≠∅、A∪B=B 使等式少 P(A)）；长度泄答比 1.43。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-02-09-cs-094-s0",
+   "kind": "task",
+   "nodeId": "cs-094",
+   "taskId": "h6:cs-094#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-02-09-cs-094-s0-q1",
+     "action": "重写",
+     "beforeHash": "cfa4b9bb5d9d89a6548204a941e7e52ef26a2786ca8c77d9d0edc1bc5b4c2830",
+     "afterHash": "4dbb56c0e7a7350ef08dcaebbfc9828d98da723202f6be930189aec64ec22302",
+     "problemCategory": "定义原句识别（改为覆盖两套刻度的两真两假判断集合）",
+     "changeSummary": "题面由「非根非叶结点最少有几棵子树」改为关于 5 阶 B 树结点约束的四条判断，正确集合 {0,1}：每结点最多 5 棵子树、4 个关键字（真）、非根非叶结点最少 3 棵子树、2 个关键字（真）、4 个关键字的结点有 4 棵子树（假）、非根非叶结点最少 2 棵子树、3 个关键字（假）。",
+     "independentSolveAfter": "m=5：每结点最多 m=5 棵子树、m−1=4 个关键字；非根非叶结点至少 ⌈5/2⌉=3 棵子树，即至少 2 个关键字；任一结点关键字数 = 子树数 − 1，故 4 个关键字对应 5 棵子树。第三项把 +1 的换算记反，第四项把子树刻度与关键字刻度互换（「2 棵子树」是 4 阶 B 树的下界 ⌈4/2⌉=2）。独立解得正确集合 {0,1}。",
+     "optionTruthAfter": [
+      {
+       "option": "每个结点最多有 5 棵子树、4 个关键字",
+       "verdict": "true"
+      },
+      {
+       "option": "除根结点外的非叶结点最少有 3 棵子树、2 个关键字",
+       "verdict": "true"
+      },
+      {
+       "option": "关键字数为 4 个的结点有 4 棵子树",
+       "verdict": "false"
+      },
+      {
+       "option": "除根结点外的非叶结点最少有 2 棵子树、3 个关键字",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,1} 与 answers=[0,1] 一致；四选项互异。",
+     "difficultyRationale": "关键推理是同时掌握子树刻度与关键字刻度并会做 +1 换算：原题只问一个数且题干已排除根结点，现题要求考生在四个判断之间自己区分「上限、下限、两套刻度」；最有迷惑性的是第四项，它用 4 阶的下界冒充 5 阶。判为中等偏上（3）。",
+     "currentKnowledgeUse": "当日「多路查找」小节的主干：阶对结点上下界的规定与两套刻度的换算，直接为同卷 q3 的按层容量计算铺垫。",
+     "estimatedMinutes": 3.0,
+     "verification": "用 ⌈5/2⌉=3、⌈5/2⌉−1=2 与「关键字数 = 子树数 − 1」逐条核对；两个错项各给可复算的误解路径；长度泄答比 1.02。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-09-cs-094-s0-q2",
+     "action": "重写",
+     "beforeHash": "35218ca77699697dfe6f9966bf484377ca5d692fe2a3818a5b61c4096d8022b9",
+     "afterHash": "e3043bacbc1190c633fe504d037529a1ffdf6c5b1ff6d71cda1390b8dfcf4756",
+     "problemCategory": "解析错因陈述与数值不符 + 干扰项错因与数值对不上",
+     "changeSummary": "题面与正确答案（根为 40、70）保留，四个选项改为 40、70 / 40、60、70 / 40、80 / 50，解析重写：原「40、60、70」一条的错因按字面复算走不通（第一次上升 60 后根只能是 [60]），本版改为三条可复现路径——第二次分裂后误把 60 留在根中、第二次分裂取偏右的 80、第一次分裂即取偏右的 50。",
+     "independentSolveAfter": "用标准 B 树插入算法实跑（build/p2r45p1/btree_sim.py）：插入 20/30/40/50 后根 [20,30,40,50]；插入 60 后 40 上升为根，孩子 [20,30]、[50,60]；插入 70、80 后右孩子 [50,60,70,80]；插入 90 后右孩子 5 个关键字，第 3 个 70 上升，根为 [40,70]，孩子 [20,30]、[50,60]、[80,90]。错项复现：把 60 留在根得 [40,60,70]；第二次取偏右的 80 得 [40,80]、孩子 [20,30]、[50,60,70]、[90]；第一次取偏右的 50（脚本变体实跑）得根 [50]、孩子 [20,30,40] 与 [60,70,80,90]。独立解得正确集合 {0}。",
+     "optionTruthAfter": [
+      {
+       "option": "40、70",
+       "verdict": "true"
+      },
+      {
+       "option": "40、60、70",
+       "verdict": "false"
+      },
+      {
+       "option": "40、80",
+       "verdict": "false"
+      },
+      {
+       "option": "50",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项，0 起始下标；独立推导 {0} 与 answers=[0] 一致；四选项互异。",
+     "difficultyRationale": "必须逐次追踪两次分裂、记住「5 个关键字取第 3 个」并在每次分裂后跟踪父子结构，三个错项分别对应第二次分裂的落点错误、两次分裂各自的落点偏移；本题的推理量在本节点里最高，判为中等偏上（3）。",
+     "currentKnowledgeUse": "当日「多路查找」小节的核心操作：结点满时取中间关键字上升完成分裂，属实质使用，未越界到散列部分。",
+     "estimatedMinutes": 4.0,
+     "verification": "脚本 build/p2r45p1/btree_sim.py 实跑标准插入与「每次取偏右一个」变体两种情形，逐次打印根与孩子结构，三个错项各有可达路径；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-09-cs-094-s0-q3",
+     "action": "保留",
+     "beforeHash": "57ae56ffa521cbc61344001b8641f0ef5d1e0076af2af0d8f4e25c5dfb31d61b",
+     "afterHash": "57ae56ffa521cbc61344001b8641f0ef5d1e0076af2af0d8f4e25c5dfb31d61b",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "高度 3：第 1/2/3 层结点最多 1、5、25 个，合计 31 个；每结点最多 4 个关键字，故最多 124 个。三个错项分别为按 30 个结点算得 120、按每结点 5 个关键字算得 125、只算底层得 100。独立解得正确集合 {0}。",
+     "optionTruthAfter": [
+      {
+       "option": "124 个",
+       "verdict": "true"
+      },
+      {
+       "option": "120 个",
+       "verdict": "false"
+      },
+      {
+       "option": "125 个",
+       "verdict": "false"
+      },
+      {
+       "option": "100 个",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {0} 与 answers=[0] 一致；四选项互异；哈希与 HEAD 相同。",
+     "difficultyRationale": "须同时使用「每结点最多 m 棵子树」与「每结点最多 m−1 个关键字」两套上限并逐层累加；「125 个」这个整齐的 5³ 极具迷惑性但刻度用错。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "manifest.coreGoals G3「按层计算容量」的主承载题。",
+     "estimatedMinutes": 2.5,
+     "verification": "复算 (1+5+25)×4=124 与三个错项的 120/125/100；与 HEAD 逐字比对哈希一致；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-09-cs-094-s0-q4",
+     "action": "保留",
+     "beforeHash": "c35a4c8c96fcd65b42c28ebe2c3bf7c1789c107de1257d010603884d0f65d01d",
+     "afterHash": "c35a4c8c96fcd65b42c28ebe2c3bf7c1789c107de1257d010603884d0f65d01d",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "B+ 树全部关键字与记录指针下沉到叶层、非叶层只作索引，故查找必到叶层；叶结点按键值链接成有序链，支持范围扫描。三个错项分别是把记录存放位置对调、否认叶链、把命中位置说反。独立解得正确集合 {1}。",
+     "optionTruthAfter": [
+      {
+       "option": "B+ 树的非叶结点也存放记录本身，B 树的非叶结点只作索引",
+       "verdict": "false"
+      },
+      {
+       "option": "B+ 树所有关键字都出现在叶结点，非叶结点只作索引",
+       "verdict": "true"
+      },
+      {
+       "option": "B+ 树的叶结点之间没有链接，因此不能顺序访问",
+       "verdict": "false"
+      },
+      {
+       "option": "B 树的查找一定在叶结点命中，B+ 树可在非叶结点命中",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {1} 与 answers=[1] 一致；哈希与 HEAD 相同。",
+     "difficultyRationale": "须同时掌握「记录与命中位置在哪一层」与「叶结点是否链接」两条线索，三个错项是这些线索的三种误读。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "manifest.coreGoals G4 的主承载题。",
+     "estimatedMinutes": 2.5,
+     "verification": "逐项对照 B 树与 B+ 树的关键字分布、命中位置、叶链三方面；与 HEAD 哈希一致；长度泄答比 0.95。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-09-cs-094-s0-q5",
+     "action": "保留",
+     "beforeHash": "7bf67c827918b9b8b5f798b1ea4f4b05d6925128b98edb1c32e0b5ebc531ae11",
+     "afterHash": "7bf67c827918b9b8b5f798b1ea4f4b05d6925128b98edb1c32e0b5ebc531ae11",
+     "problemCategory": "无（阶段一判中等以上估计通过；与 q4 存在同卷知识点复述，已在台账中记为遗留观察，未改题）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "B 树叶层齐平故整树平衡；m 阶 B 树结点最多 m 棵子树、m−1 个关键字；B+ 树叶链支持范围查询。三条真项成立，「B 树的查找只能在叶结点命中」为假（B 树关键字带记录指针，中途结点即可命中）。独立解得正确集合 {0,1,3}。",
+     "optionTruthAfter": [
+      {
+       "option": "B 树中所有叶结点都出现在同一层，整棵树是平衡的",
+       "verdict": "true"
+      },
+      {
+       "option": "m 阶 B 树每个结点最多有 m 棵子树、m−1 个关键字",
+       "verdict": "true"
+      },
+      {
+       "option": "B 树的查找只能在叶结点命中，中途结点只用于导航",
+       "verdict": "false"
+      },
+      {
+       "option": "B+ 树的叶结点按键值链接，适合按范围顺序查找",
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "多选三真一假；独立推导 {0,1,3} 与 answers=[0,1,3] 一致；哈希与 HEAD 相同。",
+     "difficultyRationale": "四条分别落在平衡性、阶定义、B+ 树叶链与命中位置四个结构性质上，真项需各给一条机制理由；但唯一假项与 q4 的错项是同一知识点的复述、且为三真一假结构，独立性弱于同卷其它题。阶段一判中等以上，本轮按「不破坏好题」保留，如实登记这一观察。",
+     "currentKnowledgeUse": "manifest.coreGoals G1 与 G4 的结构性质部分。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐项对照结构定义；与 HEAD 逐字比对哈希一致；长度泄答比 1.06。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-02-01-cs-108-s0",
+   "kind": "task",
+   "nodeId": "cs-108",
+   "taskId": "h6:cs-108#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-02-01-cs-108-s0-q1",
+     "action": "重写",
+     "beforeHash": "e0541a704aa1807e5d4af90f0c322e031948444e582747ab6da39295ba29f0cb",
+     "afterHash": "6d43d6d7efa48641b27f2082a4c5f24aeb29d14d05be069f03b916c1eb39af26",
+     "problemCategory": "定义原句识别 + 干扰项一眼可辨（改为行为后果型判断集合）",
+     "changeSummary": "题面由「两态的本质区别是什么」改为「用户态程序执行了一条启动磁盘 I/O 的指令后，CPU 的反应」的四条判断，正确集合 {0,1}：硬件检查特权级（真）、引发异常由内核处理后返回用户态（真）、CPU 自动提权并代劳 I/O（假）、进程被直接终止（假）。",
+     "independentSolveAfter": "I/O 指令是特权指令，用户态执行时硬件检查特权级不符 → 触发异常 → 转入核心态由内核处理 → 处理完返回用户态；异常不等于终止进程，用户程序也不能靠一条指令自行提权。独立解得正确集合 {0,1}。",
+     "optionTruthAfter": [
+      {
+       "option": "该指令属于特权指令，在用户态执行时硬件会检查特权级",
+       "verdict": "true"
+      },
+      {
+       "option": "用户态执行该指令会引发异常，由操作系统处理后再返回用户态",
+       "verdict": "true"
+      },
+      {
+       "option": "CPU 会自动切换到核心态，由硬件替用户程序完成这次磁盘 I/O",
+       "verdict": "false"
+      },
+      {
+       "option": "进程会因这条非法指令被内核直接终止",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,1} 与 answers=[0,1] 一致；四选项互异。",
+     "difficultyRationale": "必须用「特权指令 + 硬件特权级检查 + 异常处理」三条当前知识推出行为后果，而不是复述定义；两个假项分别是「自动提权代劳」与「异常即终止」两条真实误解，需要机制知识才能否掉。判为中等（2）。",
+     "currentKnowledgeUse": "manifest.coreGoals G1「核心态与用户态的本质区别（可执行指令范围）」的行为后果形式，主干不可绕过。",
+     "estimatedMinutes": 2.5,
+     "verification": "逐条按机制链核对；两个错项各写明误解点（切换只能由受控机制触发、异常可恢复）；长度泄答比 1.08。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-01-cs-108-s0-q2",
+     "action": "重写",
+     "beforeHash": "6175496adb78ef57be72a006e9b8370c0cbadc4c62efeb98e4f56dac2f5204e3",
+     "afterHash": "f872f97111e32b47fd4677862e23eaad819d6773e3b2422e4212aa39d8869645",
+     "problemCategory": "定义原句识别 + 干扰项一眼可辨（改为具体操作的四条裁决）",
+     "changeSummary": "题面由「下列指令中必须在核心态执行的是」改为四条具体操作的两真两假判断：读自己地址空间的变量（假）、请求内核把磁盘块写入指定文件（真）、调用库函数 printf 输出（假）、内核修改页表以更新地址映射（真），正确集合 {1,3}。",
+     "independentSolveAfter": "普通 load/store 不是特权指令，用户态读自己的变量全程用户态；磁盘块的写入由内核文件系统与驱动完成，必须核心态；printf 是用户态库函数，其内部写设备那一步才陷入核心态，故「调用 printf」这一步本身在用户态；页表是整个进程的地址空间映射，改写它属特权操作。独立解得正确集合 {1,3}。",
+     "optionTruthAfter": [
+      {
+       "option": "用户程序读一个自己地址空间内的变量",
+       "verdict": "false"
+      },
+      {
+       "option": "用户程序请求内核把一个磁盘块写入指定文件",
+       "verdict": "true"
+      },
+      {
+       "option": "用户程序调用库函数 printf 输出",
+       "verdict": "false"
+      },
+      {
+       "option": "内核修改页表以更新地址映射",
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {1,3} 与 answers=[1,3] 一致；四选项互异。",
+     "difficultyRationale": "关键是分清「库函数调用」与「其中的系统调用」两层，并把普通访存从特权操作中排除；printf 一项最具迷惑性（表面输出到设备像特权操作），必须自己说出「这一步本身是否执行特权指令」这一判据。判为中等偏上（3）。",
+     "currentKnowledgeUse": "manifest.coreGoals G2「判别哪些指令属于特权指令」与 G4「系统调用是受控入口」同时落在本题主干。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条按「这一步本身是否执行特权指令」判定；两个错项各写明误解点；长度泄答比 0.92。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-01-cs-108-s0-q3",
+     "action": "重写",
+     "beforeHash": "09cef2836d62d61e8f1dfd0fb84951fea7fa0c0567dec68ece1bb16bdd6090c4",
+     "afterHash": "afb68c9c4ec777192e6cb87a2ea7c3abd15e9e070a70d2b7e067732c1f16cd75",
+     "problemCategory": "解析错因与选项对不上 + 题干直接给出关键中间结果",
+     "changeSummary": "题干删去「每次系统调用都包含一次进入和一次返回」这一给出口径的提示，改为只说明 3 次系统调用、期间无中断；四个选项改为 6、3、5、9 次，三个错因分别对应只数进入核心态、漏掉最后一次返回、把每次调用当三段（进入/内核服务/返回各一次），全部能算到底。",
+     "independentSolveAfter": "一次系统调用 = 陷入进入核心态 1 次 + 服务完成后返回用户态 1 次 = 2 段切换；3 次共 6 次。错项复算：只数进入得 3；3 进入 + 2 返回 = 5；3×3 = 9。独立解得正确集合 {0}。",
+     "optionTruthAfter": [
+      {
+       "option": "6 次",
+       "verdict": "true"
+      },
+      {
+       "option": "3 次",
+       "verdict": "false"
+      },
+      {
+       "option": "5 次",
+       "verdict": "false"
+      },
+      {
+       "option": "9 次",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项，0 起始下标；独立推导 {0} 与 answers=[0] 一致；四选项互异。",
+     "difficultyRationale": "原题把核心机制写进题干、解析还解释了不在选项里的「2 次」并漏了「4 次」；本版要求考生自己确定一次调用的切换段数，再逐项排除三种计数口径。推理量属中等（2），不再是纯乘法。",
+     "currentKnowledgeUse": "manifest.coreGoals G3「多次系统调用引起的 CPU 状态切换次数」的主干，须自己建立「一进一出」的两段模型。",
+     "estimatedMinutes": 2.0,
+     "verification": "按 3×2 复算 6，并逐条复算 3、5、9 三条错因；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-01-cs-108-s0-q4",
+     "action": "重写",
+     "beforeHash": "5fa6d46c888dba90466e808d0de5d09d6dd330a57396a634afab1aff12fc066c",
+     "afterHash": "10db7dbf3d0ef6d6f4aad72e08eab3ebd5f05adf7f27303621a8f25517081742",
+     "problemCategory": "定义原句识别 + 干扰项一眼可辨（改为调用链全过程的两真两假）",
+     "changeSummary": "题面由「用户程序需要操作系统服务时正确的做法是」改为描述 printf 调用全过程的四条判断，正确集合 {0,1}：库函数代码在用户态执行（真）、内部写设备触发系统调用陷入核心态（真）、全程无状态切换（假）、返回后停在核心态（假）。",
+     "independentSolveAfter": "printf 是用户态库函数，调用它的代码在用户态执行；库函数内部真正写设备时以系统调用陷入核心态，由内核驱动完成后再返回用户态继续执行库函数剩余部分。故「全程在用户态、无状态切换」与「返回后停在核心态」均不成立。独立解得正确集合 {0,1}。",
+     "optionTruthAfter": [
+      {
+       "option": "printf 的库函数代码本身在用户态执行",
+       "verdict": "true"
+      },
+      {
+       "option": "其中向终端输出字符的那一步会触发一次系统调用，陷入核心态由内核完成",
+       "verdict": "true"
+      },
+      {
+       "option": "整个调用 printf 的过程中进程一直处于用户态，没有任何状态切换",
+       "verdict": "false"
+      },
+      {
+       "option": "printf 返回后程序停在核心态，要等内核调度才回到用户态",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,1} 与 answers=[0,1] 一致；四选项互异。",
+     "difficultyRationale": "要分清库函数、系统调用、特权指令与返回路径四个层次，并能指出状态切换发生在库函数内部而非调用边界上；「返回后停在核心态」这一条专门考返回方向。判为中等偏上（3）。",
+     "currentKnowledgeUse": "manifest.coreGoals G4「系统调用是受控入口（陷入—服务—返回）」的主干，与同卷 q2 的「库函数 vs 系统调用」互相呼应。",
+     "estimatedMinutes": 3.0,
+     "verification": "按调用链四段逐层核对；两个错项各写明与哪一段机制冲突；长度泄答比 0.84。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-02-01-cs-108-s0-q5",
+     "action": "保留",
+     "beforeHash": "ff0749dc576012e253c3db1926636b41390eb9c1c7ecb7753e76af847b2bf848",
+     "afterHash": "ff0749dc576012e253c3db1926636b41390eb9c1c7ecb7753e76af847b2bf848",
+     "problemCategory": "无（阶段一判中等以上估计通过；与同卷 q2 的重复因 q2 改写后已消除）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "置时钟与 I/O 指令是特权操作，必须核心态；printf 是用户态库函数，调用本身在用户态；除法指令非特权，除零异常是另一回事。独立解得正确集合 {0,1}。",
+     "optionTruthAfter": [
+      {
+       "option": "把系统时钟设置为指定时刻",
+       "verdict": "true"
+      },
+      {
+       "option": "执行 I/O 指令启动外设",
+       "verdict": "true"
+      },
+      {
+       "option": "调用 printf 输出一段文字",
+       "verdict": "false"
+      },
+      {
+       "option": "执行一次除法运算",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,1} 与 answers=[0,1] 一致；哈希与 HEAD 相同。",
+     "difficultyRationale": "四条表述都像系统级或用户级操作，考生必须用同一条判据逐条裁决；printf 与除法是精心设计的反直觉陷阱。阶段一判中等以上；原重复项「执行 I/O 指令启动外设」在 q2 改写后不再重复，故原样保留。",
+     "currentKnowledgeUse": "manifest.coreGoals G2 与 G4 的共同落点：判别时看「这一步本身是否执行特权指令」。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐项判定并复述两条反直觉项的理由；与 HEAD 逐字比对哈希一致；长度泄答比 1.04。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/cs/cs-109.json",
+   "kind": "node",
+   "nodeId": "cs-109",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "cs-109-q1",
+     "action": "重写",
+     "beforeHash": "b265f283afae9ac191f61f8721ac55f4e72bc2e5cd88ea651a02f12d52f2f507",
+     "afterHash": "f62620e35363c768d469d2a4a7b34e70f1f5717da41d5668907359745bf8639e",
+     "problemCategory": "定义原句识别 + 干扰项一眼可辨（改为区分「等 CPU」与「等事件」的情境题）",
+     "changeSummary": "题面由「进程执行读磁盘指令后暂停，此时状态是什么」改为带具体情境（单核、就绪队列中已有 Q、read() 阻塞式调用）的四个状态判断：正确项「阻塞态：等待磁盘数据到达后被唤醒转入就绪态」；三个错项分别是「就绪态（等 CPU）」「终止态」「仍在运行态只是变慢」。",
+     "independentSolveAfter": "read() 是阻塞式系统调用，数据未到则 P 交出 CPU 并等待「磁盘数据到达」这一事件，故处于阻塞态，数据到达后由中断处理程序唤醒进入就绪队列（排在 Q 之后）。就绪态的判据是只差处理器，而 P 缺的是数据；终止态后不再被调度，而 P 还会被唤醒；等待 I/O 必须交出 CPU，状态标签随之改变。独立解得正确集合 {1}。",
+     "optionTruthAfter": [
+      {
+       "option": "就绪态：只等 Q 让出 CPU 后即可继续执行读操作",
+       "verdict": "false"
+      },
+      {
+       "option": "阻塞态：等待磁盘数据到达后被唤醒转入就绪态",
+       "verdict": "true"
+      },
+      {
+       "option": "终止态：因为 read() 未能正常返回",
+       "verdict": "false"
+      },
+      {
+       "option": "运行态：只是执行速度变慢，数据到达前也能继续执行后续指令",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项，0 起始下标；独立推导 {1} 与 answers=[1] 一致；四选项互异。",
+     "difficultyRationale": "关键推理是按「在等什么」区分就绪与阻塞：题中 CPU 是给足了、就绪队列里还排着 Q，这一条件专门用来卡「等 CPU」的错路；「仍在运行态只是变慢」与「终止态」两条错项则要求考生区分「暂时挂起」与「结束」。较原题的三态标签识别有实质提升，判为中等（2）。",
+     "currentKnowledgeUse": "节点「进程三态与转换条件」主承载题：运行→阻塞的触发条件与阻塞→就绪的唤醒路径都在解题链路上被使用。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐项按「等 CPU / 等事件 / 已结束」三判据核对；长度泄答比 0.85。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-109-q2",
+     "action": "重写",
+     "beforeHash": "c4844cbd2502b3f6188fe3404f0d16d380fe86c7298e068d6cd3f2f38464f2a9",
+     "afterHash": "9247106d87843d3566615db4da15ca6be96984be06e01f6b3d839dbb829807d8",
+     "problemCategory": "定义原句识别 + 干扰项明显无关（改为需求—结构映射题）",
+     "changeSummary": "题面由「靠哪种数据结构记录进程的断点、状态与资源信息」改为给出三项系统需求与三种候选结构（P1 只存指令地址、P2 只存地址映射、P3 含标识/寄存器现场/到达时间/已打开文件清单）的映射判断，正确集合 {0,3}；两个错项分别断言 P1 能恢复现场、P2 能支撑资源回收。",
+     "independentSolveAfter": "P3 含指令地址与寄存器现场→可恢复执行现场，含到达时间→可排序，含已打开文件清单→可回收文件资源，故能同时支撑三项需求，且其字段分别对应 PCB 的标识信息、处理机状态与调度信息、资源管理信息。P1 缺寄存器现场等处理机状态，无法恢复现场；P2 只是虚拟地址到物理地址的映射，不含文件与资源占用记录，也不能供调度读取状态。独立解得正确集合 {0,3}。",
+     "optionTruthAfter": [
+      {
+       "option": "P3 能同时支撑①②③三件事",
+       "verdict": "true"
+      },
+      {
+       "option": "P1 能支撑①「进程被中断后恢复执行现场」",
+       "verdict": "false"
+      },
+      {
+       "option": "P2 能支撑③「回收进程占用的文件与内存」",
+       "verdict": "false"
+      },
+      {
+       "option": "P3 所列信息分别对应 PCB 的标识信息、处理机状态与调度信息、资源管理信息",
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,3} 与 answers=[0,3] 一致；四选项互异。",
+     "difficultyRationale": "必须把三项需求逐条映射到具体字段，而不是认出「PCB」这个名字；最有迷惑性的是 P2——每个进程确实各有一张页表、也的确与进程有关，但只存映射、支撑不了资源回收与调度。判为中等偏上（3）。",
+     "currentKnowledgeUse": "节点「进程与线程」中 PCB 的定义、作用与四类内容，落在解题链路上而非复述。",
+     "estimatedMinutes": 3.0,
+     "verification": "按「需求→所需字段→结构是否具备」逐条核对两个错项；长度泄答比 1.26。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-109-q3",
+     "action": "重写",
+     "beforeHash": "c1238be9a04905f6d3f38f140c3c9120977140ebf2a4a8311b73d82e295bc77d",
+     "afterHash": "7b5294c91feb0a7adf21da0dc9b886f1168012b7712770f32f5d02f4b5625d7c",
+     "problemCategory": "多选三真一假 + 难度低于中等（改为四段事件的状态判定集合）",
+     "changeSummary": "题面由「三态之间的转换描述」改为给出四段连续事件（被调度取得 CPU、write() 时磁盘忙、中断把 P 放回就绪队列尾部、调度再次选中 P）并逐段判断状态，正确集合 {0,1}；两个错项分别是「第 (3) 段结束处于运行态」「第 (4) 段结束处于就绪态」。",
+     "independentSolveAfter": "(1) 被调度并分配 CPU → 运行态；(2) write() 时磁盘忙、进程等待 I/O → 阻塞态；(3) 中断处理程序只把 P 放回就绪队列尾部，此时它仍未拿到 CPU（队列里还有 Q）→ 就绪态而非运行态；(4) 调度再次选中 P 并交出 CPU → 运行态而非就绪态。独立解得正确集合 {0,1}。",
+     "optionTruthAfter": [
+      {
+       "option": "第 (1) 段结束时 P 处于运行态",
+       "verdict": "true"
+      },
+      {
+       "option": "第 (2) 段结束时 P 处于阻塞态",
+       "verdict": "true"
+      },
+      {
+       "option": "第 (3) 段结束时 P 处于运行态",
+       "verdict": "false"
+      },
+      {
+       "option": "第 (4) 段结束时 P 处于就绪态",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,1} 与 answers=[0,1] 一致；四选项互异。",
+     "difficultyRationale": "把「事件发生」与「拿到 CPU」分开判断是本题的真正考点：第 (3)(4) 段专门用来卡「唤醒即可运行」「被选中仍是就绪」两条路径，四条判断都是互斥的状态判定，不能靠排除唯一假项作答。判为中等偏上（3）。",
+     "currentKnowledgeUse": "节点「三态与转换条件」主承载题，须自己把具体事件映射到状态名。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐段给出状态判定依据，特别写明第 (3)(4) 段的「有没有拿到 CPU」；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-109-a1",
+     "action": "重写",
+     "beforeHash": "41bca4ad6d89a6d47eedadb8445188cbc524835f84f603c5803b95cd5442258f",
+     "afterHash": "1d4dc811edaf731ddc977e2a1547f5af592055c0aa9abaf48bb30495ed8e4e39",
+     "problemCategory": "干扰项错因与数值对不上（解析称「按 1200 周期算」却算得 6% 而选项写 10%）",
+     "changeSummary": "题面与计算口径不变，第四个选项由「约 10%」改为「约 6%」，使其与解析所述错因（把全部切换都按跨进程的 1200 周期计算）真正对上；解析三条错因全部补上复算式（1%、4%、6%）。",
+     "independentSolveAfter": "加权平均 0.8×200+0.2×1200=400 周期/次；10⁵×400=4×10⁷ 周期；2 GHz=2×10⁹ 周期/秒；占比 4×10⁷÷2×10⁹=2%。错项复算：只用 200 周期得 1%；加权结果 400 再加一次得 800、占比 4%；全部按 1200 周期得 6%。独立解得正确集合 {2}。",
+     "optionTruthAfter": [
+      {
+       "option": "约 1%",
+       "verdict": "false"
+      },
+      {
+       "option": "约 4%",
+       "verdict": "false"
+      },
+      {
+       "option": "约 2%",
+       "verdict": "true"
+      },
+      {
+       "option": "约 6%",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项，0 起始下标；独立推导 {2} 与 answers=[2] 一致；四选项互异。",
+     "difficultyRationale": "推理量本身足够（先加权、再乘次数、再统一到主频），本轮修掉的是「解析错因算不到选项值」这一硬缺陷：改后每个干扰项的算式都能算到底正好等于选项值，不再把选 6% 的考生引向错误结论。判为中等（2）。",
+     "currentKnowledgeUse": "节点「线程切换开销的加权计算」主承载题，须自己做加权与单位统一。",
+     "estimatedMinutes": 2.5,
+     "verification": "逐条复算 1%、4%、6% 三条干扰项并核对等于选项值；长度泄答比 1.0。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-109-a2",
+     "action": "保留",
+     "beforeHash": "a5f079d52b0cd4929b5679f52491fd5df80ef819e26bf085eebb1cd5c43ef713",
+     "afterHash": "a5f079d52b0cd4929b5679f52491fd5df80ef819e26bf085eebb1cd5c43ef713",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "由「一个线程阻塞而进程内其它线程照跑」反推内核必须能分别调度进程内的多个执行实体，故只能是内核级线程模型；纯用户级多对一会让整个进程阻塞，协程同样由用户态调度、阻塞性质相同，单线程进程不存在「其他线程」。独立解得正确集合 {0}。",
+     "optionTruthAfter": [
+      {
+       "option": "内核级线程（一对一或多对多）",
+       "verdict": "true"
+      },
+      {
+       "option": "纯用户级线程（多对一）",
+       "verdict": "false"
+      },
+      {
+       "option": "协程模型，与内核线程无关",
+       "verdict": "false"
+      },
+      {
+       "option": "单线程进程，只有一个执行流",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {0} 与 answers=[0] 一致；四选项互异；哈希与 HEAD 相同。",
+     "difficultyRationale": "关键推理是从现象反推线程模型（先想清楚「谁在被调度」），协程这一项是最容易被误当成「不会阻塞整进程」的第二种用户态方案。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "节点「线程模型与阻塞传播范围」主承载题，须真的用它做模型判别。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐项复核模型特征；与 HEAD 逐字比对哈希一致；长度泄答比 1.17。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-109-a3",
+     "action": "保留",
+     "beforeHash": "7fc6871f68e3db53810d6152db0c2b7cbc5b07e9749d02caf6421fc6d630843c",
+     "afterHash": "7fc6871f68e3db53810d6152db0c2b7cbc5b07e9749d02caf6421fc6d630843c",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "纯用户级线程下内核只把进程当一个调度实体，时钟中断打断后仍返回同一执行流，线程库得不到运行机会，T2 饿死；「内核按时间片抢占后 T2 运行」只对内核级线程成立，缺页异常不会切换执行流，硬件也不调度用户级线程。独立解得正确集合 {1}。",
+     "optionTruthAfter": [
+      {
+       "option": "内核按时间片抢占该进程，T2 随后运行",
+       "verdict": "false"
+      },
+      {
+       "option": "内核只看到一个进程，不会抢占，线程库无机会切换",
+       "verdict": "true"
+      },
+      {
+       "option": "T1 的死循环会触发缺页异常，从而切换到 T2",
+       "verdict": "false"
+      },
+      {
+       "option": "用户级线程由硬件直接调度，T2 会立即接管 CPU",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {1} 与 answers=[1] 一致；哈希与 HEAD 相同。",
+     "difficultyRationale": "关键推理是把「时钟中断」与「线程切换」分开，必须知道中断返回后仍落在同一执行流、用户态线程的切换只能由线程库主动触发。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "节点「用户级线程与内核级线程的调度机制差异」主承载题，与 a2 角度不同、不构成换皮重复。",
+     "estimatedMinutes": 2.5,
+     "verification": "逐项复核机制解释；与 HEAD 哈希一致；长度泄答比 1.03。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-109-a4",
+     "action": "重写",
+     "beforeHash": "8ccbb4d539ecca56168eb3a96989cc173aaf2aa1219324afc1ab592030aeb4d7",
+     "afterHash": "f9a81f465a4f66275f78ff844fdef5ff9c5c7433f08755081eb4e441d1996823",
+     "problemCategory": "多选三真一假 + 同卷重复（改为资源归属的两真两假判断集合）",
+     "changeSummary": "题面由「进程与线程的关系」的四条结论改为「同一进程内多个线程对系统资源的共享」的四条判断，正确集合 {0,1}：共享代码段/全局数据段/堆（真）、共享地址空间与页表（真）、各线程独享代码段与全局数据区（假）、切换线程必须换页表基址并刷新 TLB（假）。",
+     "independentSolveAfter": "代码段、全局数据段、堆、地址空间、页表、打开文件表属进程级共享，故 ①②为真；线程私有的是栈、寄存器与程序计数器，故 ③为假；同进程内切换线程地址空间不变、页表基址不变且无需刷新 TLB（这是线程切换比进程切换便宜的原因），故 ④为假。独立解得正确集合 {0,1}。",
+     "optionTruthAfter": [
+      {
+       "option": "同一进程的各线程共享代码段、全局数据段与堆",
+       "verdict": "true"
+      },
+      {
+       "option": "同一进程的各线程共享该进程的地址空间与页表",
+       "verdict": "true"
+      },
+      {
+       "option": "同一进程的各线程各自独享代码段与全局数据区",
+       "verdict": "false"
+      },
+      {
+       "option": "同一进程内切换线程时必须切换页表基址并刷新 TLB",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "多选两真两假，下标 0 起始；独立推导 {0,1} 与 answers=[0,1] 一致；四选项互异。",
+     "difficultyRationale": "原题的三条正确项其实是同一结论的三种复述，可靠排除法拿下；本版两条真项分属「内存内容」与「地址空间机制」两个层面，两个错项要求考生区分线程私有与进程级共享、并说清切换开销的来源。判为中等偏上（3）。",
+     "currentKnowledgeUse": "节点「进程与线程的资源划分」主承载题，资源归属两级划分直接决定答案。",
+     "estimatedMinutes": 3.0,
+     "verification": "按「线程私有 vs 进程级共享」逐项判定，并复核 TLB 刷新只发生在进程切换这一事实；长度泄答比 0.91。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-109-c1",
+     "action": "保留",
+     "beforeHash": "bfc195c7245f13d212b4515d6c7c1044862836b1d3c55a75fe87291f3cc8ad3c",
+     "afterHash": "bfc195c7245f13d212b4515d6c7c1044862836b1d3c55a75fe87291f3cc8ad3c",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "单次进程切换 32+200+300=532 周期，单次线程切换 32+100=132 周期；5×10⁴×532+2×10⁵×132=2.66×10⁷+2.64×10⁷=5.3×10⁷ 周期，÷10⁹ 得 5.3%。错项复算：只算进程切换 2.66%；进程切换那笔重复一次 7.96%；总量翻倍 10.6%。独立解得正确集合 {3}。",
+     "optionTruthAfter": [
+      {
+       "option": "约 2.7%",
+       "verdict": "false"
+      },
+      {
+       "option": "约 8%",
+       "verdict": "false"
+      },
+      {
+       "option": "约 10.6%",
+       "verdict": "false"
+      },
+      {
+       "option": "约 5.3%",
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {3} 与 answers=[3] 一致；哈希与 HEAD 相同。",
+     "difficultyRationale": "须自行拆出进程切换与线程切换的单次开销构成（TLB 刷新与调度只在进程切换中出现），再分项累加并统一到主频；四个选项与各自错因一一对应。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "节点「进程切换与线程切换的组成差异」主承载题，结构差异直接决定哪些项计入。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条复算 2.66%、7.96%、10.64% 与选项值；与 HEAD 哈希一致；长度泄答比 1.06。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-109-c2",
+     "action": "保留",
+     "beforeHash": "6c885197a723885a67acb18a8c2fe527148908474126f3874abab088bca67833",
+     "afterHash": "6c885197a723885a67acb18a8c2fe527148908474126f3874abab088bca67833",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "纯用户级线程下整个进程作为一个阻塞单位，三线程串行：每线程 2+3+1=6 ms，共 18 ms。错项复算：内核级时间轴 12 ms；只计两次 I/O 等待 15 ms；漏掉尾部 3×1 ms CPU 段 9 ms。独立解得正确集合 {0}。",
+     "optionTruthAfter": [
+      {
+       "option": "18 ms",
+       "verdict": "true"
+      },
+      {
+       "option": "12 ms",
+       "verdict": "false"
+      },
+      {
+       "option": "15 ms",
+       "verdict": "false"
+      },
+      {
+       "option": "9 ms",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {0} 与 answers=[0] 一致；哈希与 HEAD 相同。",
+     "difficultyRationale": "关键推理是先由「纯用户级线程」推出「进程整体阻塞、I/O 不重叠」再压成串行时间线；答错者多半直接套内核级时间轴得 12 ms。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "节点「用户级线程的阻塞粒度导致 I/O 不重叠」主承载题，知识在解题链路上被真实使用。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条复算 12、15、9 ms 与选项值；与 HEAD 哈希一致；长度泄答比 1.07。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-109-c3",
+     "action": "保留",
+     "beforeHash": "17c455c90f97dcdfbbf23db47c1fdfdf67272a81783fce09f0a4a1b34625ff03",
+     "afterHash": "17c455c90f97dcdfbbf23db47c1fdfdf67272a81783fce09f0a4a1b34625ff03",
+     "problemCategory": "无（阶段一判中等以上估计通过）",
+     "changeSummary": "未改动，题面、选项、答案与解析与 HEAD 完全一致（哈希相同）。",
+     "independentSolveAfter": "x=x+1 拆为读、加、写三条指令：串行交错得 2，两线程都先读到 0 得 1，故 x∈{1,2}；0 不可能出现，因为至少有一个线程会写入 1。独立解得正确集合 {2}。",
+     "optionTruthAfter": [
+      {
+       "option": "一定是 2",
+       "verdict": "false"
+      },
+      {
+       "option": "一定是 1",
+       "verdict": "false"
+      },
+      {
+       "option": "可能是 1 或 2",
+       "verdict": "true"
+      },
+      {
+       "option": "可能是 0 或 2",
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "单选恰一项；独立推导 {2} 与 answers=[2] 一致；哈希与 HEAD 相同。",
+     "difficultyRationale": "必须自己把 x=x+1 拆成三条机器指令并枚举交错；能推出 x∈{1,2} 只说明知道有竞态，排除 0 还要求看清「至少有一次写回必然发生」。四个选项以「一定/可能」成对出现。阶段一判中等以上，原样保留。",
+     "currentKnowledgeUse": "节点「共享地址空间带来的竞态与丢失更新」主承载题，须靠指令级交错分析才能作答。",
+     "estimatedMinutes": 3.0,
+     "verification": "枚举两种交错并复核 0 的不可能性；与 HEAD 哈希一致；长度泄答比 1.42。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2026-12-02-cs-121-s0",
+   "kind": "task",
+   "nodeId": "cs-121",
+   "taskId": "h6:cs-121#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-12-02-cs-121-s0-q1",
+     "action": "重写",
+     "beforeHash": "0bcf4d778439079181e8de46a10adae3ec5ceaf563d7015dd8f43c5bbe5cf8f8",
+     "afterHash": "f4bcb63dd1b4fa5e823ce08b62373be625fe835be8567a60889c7263f458e7c1",
+     "problemCategory": "定义原句识别 / 干扰项明显无关 / 难度低于中等",
+     "changeSummary": "题干由「传统以太网的服务特征是」改为对一次 CSMA/CD 共享介质上 1500 字节数据帧的四问情景判断（是否建连接、FCS 失败如何处理、碰撞丢失是否重传、最终由谁保证送达）；四个选项改为四种服务模型的完整表述，干扰项换成虚电路+链路层重传、未确认帧缓存补发、检错即纠错三种近邻误解。",
+     "independentSolveAfter": "由题干四问逐条对照：以太网不握手建连接→无连接；接收方 FCS 校验失败只能丢弃→无恢复动作；链路层无确认与重传→碰撞丢失不重传；帧丢失后由高层协议补救→纠错在高层。四问全部落在「无连接、尽最大努力交付、纠错交高层」三条服务特征上，得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "H 不与 G 建立连接；G 校验失败就丢弃该帧；链路层不重传；最终送达由高层协议负责",
+       "verdict": "true",
+       "why": "逐问对应无连接、只丢弃不恢复、链路层不重传、纠错在高层，四问全对。"
+      },
+      {
+       "text": "H 先与 G 建立虚电路再发帧；G 校验失败时由链路层重传该帧；帧的可靠交付在链路层完成",
+       "verdict": "false",
+       "why": "把虚电路服务与链路层重传两套机制安到以太网：以太网不建连接、不做链路层确认与重传。"
+      },
+      {
+       "text": "G 校验失败时把该帧缓存下来并请求补发；碰撞丢失的帧也由 MAC 层自动重传补齐",
+       "verdict": "false",
+       "why": "以太网没有「未确认帧缓存再补发」这个环节；碰撞后的重传由发送方按退避算法自行发起，且与校验失败无关。"
+      },
+      {
+       "text": "G 对收到的每一帧都做校验并自动恢复传输中丢失的帧；以太网在链路层提供可靠的帧交付",
+       "verdict": "false",
+       "why": "把检错与纠错混为一谈：FCS 校验由接收方做，但失败只能丢弃，链路层无任何恢复机制。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；解析【正确】段陈述的整句与 answers 指向项逐字对应，【错项】段覆盖其余三项且按内容引用、无位置指代。",
+     "difficultyRationale": "关键推理是把四条服务特征分别落到一次收发过程的具体环节：第 (1) 问要求判断有无握手，第 (2)(3) 问要求区分「链路层重传」与「碰撞后由发送方自行重发」，第 (4) 问要求区分检错与纠错的责任层。干扰项不再是明显异类，而是「面向连接」「逐帧确认」「自动恢复」三种真实误解，考生必须逐问排除才能确认唯一完整表述，推理量达到中等。",
+     "currentKnowledgeUse": "对应 coreGoals G1（传统以太网无连接、尽最大努力交付的服务特征）：知识在第 (1) 到第 (4) 问逐条起作用，不再是定义复述。manifest 记无已学证据（预写稿，前序任务未确认完成），零融合符合规范。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐问对照服务特征复核；四选项长度相近，长度泄答比 1.24（≤1.6）；无浮点计算。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-02-cs-121-s0-q2",
+     "action": "重写",
+     "beforeHash": "981001a204933d174d63b8bb59e374faf3458e9c795d3cae276147e0be8e0d75",
+     "afterHash": "f5f0790f0d8768e6aa52135f3d78e9de70e957dcebe0da5ae7ebeb40a43ef4ee",
+     "problemCategory": "定义原句识别 / 干扰项明显无关 / 难度低于中等",
+     "changeSummary": "题干由「MAC 地址的要素是」改为三问情景题：同一块网卡在办公室接入交换机与通过 VPN 接入两次发帧的源 MAC 是否相同、全球唯一靠什么分配体系保证、目的 MAC 与 IP 目的地址分别由谁在什么环节确定。干扰项换成「随网络变化」「操作系统按网络生成」「管理员自行约定」三种近邻误解。",
+     "independentSolveAfter": "MAC 固化在网卡 ROM 上、随网卡走，故两次发帧源 MAC 相同；全球唯一靠 IEEE 分配厂商标识（前 24 位）、厂商再分配内部序号（后 24 位）的两级体系；目的 MAC 由发送方查转发表得到，IP 目的地址由网络层路由与协议处理确定。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "两次发帧的源 MAC 相同：该地址固化在网卡上，随网卡走；全球唯一靠 IEEE 分配厂商标识、厂商再分配内部序号保证",
+       "verdict": "true",
+       "why": "固化随网卡与两级分配保唯一两点都对，同时成立。"
+      },
+      {
+       "text": "两次发帧的源 MAC 不同：MAC 地址随接入的网络而变，全球唯一靠各网络运营者在本地登记后互不冲突来保证",
+       "verdict": "false",
+       "why": "方向搞反：随位置变化的是 IP 地址；本地登记只能保证局域网内不冲突，保证不了全球唯一。"
+      },
+      {
+       "text": "两次发帧的源 MAC 相同：该地址由操作系统按接入的网络自动生成，全球唯一靠运营商的地址池统一登记来保证",
+       "verdict": "false",
+       "why": "MAC 由厂商在制造时写入网卡 ROM，不是操作系统按网络生成，唯一性也不靠运营商地址池。"
+      },
+      {
+       "text": "两次发帧的源 MAC 相同：该地址固化在网卡上；全球唯一靠各网络管理员自行约定；帧的目的 MAC 与 IP 目的地址在应用层一并确定",
+       "verdict": "false",
+       "why": "唯一性靠 IEEE 与厂商分配体系而非管理员约定；目的 MAC 由链路层查转发表确定、IP 目的地址由网络层确定，不在应用层一并填写。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生必须把「固化随网卡」用到第 (1) 问（两次接入相同），把「全球唯一靠两级分配」用到第 (2) 问（排除本地登记/运营商地址池两种误解），把「MAC 属链路层、IP 属网络层」用到第 (3) 问，三个错项各对应一条真实误解而非异类，推理量达到中等。",
+     "currentKnowledgeUse": "对应 coreGoals G2（MAC 地址三要素：48 位、固化在网卡 ROM、全球唯一）：知识在三次比较与分层判断中真实使用；本节点不融合其它已学知识。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐条核对地址要素与分层归属；长度泄答比 1.14（≤1.6）；无计算。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-02-cs-121-s0-q3",
+     "action": "重写",
+     "beforeHash": "e8c31ea3f731042af535ff5f5e54548bc56963347fb9a0613bcaa401f6e27c0e",
+     "afterHash": "c6f22660b845a201f3cebbeae05d511104727a0ac47bfc9f142d6de06da4e19d",
+     "problemCategory": "定义原句识别 / 干扰项明显无关 / 难度低于中等",
+     "changeSummary": "题干由「类型字段的作用是」改为对 0x0806、68 字节数据帧的三问：帧长是多少字节且是否填充、按哪个字段交给哪个协议模块、目的 MAC 不在交换表时如何转发与类型字段是否参与。干扰项改为 68/74/86 字节、填充到 1518、按目的地址字段分派、丢弃未知单播等可核对说法。",
+     "independentSolveAfter": "帧长 = 6 + 6 + 2 + 68 + 4 = 86 字节，落在 64～1518 字节内，不需填充；类型字段 0x0806 指示数据为 ARP，接收方据此交给 ARP 处理；交换机转发只看目的 MAC，未命中即泛洪，类型字段不参与转发判断。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "帧长 6+6+2+68+4 = 86 字节，超过 64 字节无需填充；接收方依据类型字段 0x0806 把数据交给 ARP 处理；目的 MAC 不在交换表中时交换机泛洪转发，类型字段不参与转发判断",
+       "verdict": "true",
+       "why": "86 字节复算正确、协议分派依据正确、泛洪与类型字段无关三点全对。"
+      },
+      {
+       "text": "帧长 68 字节，低于 64 字节需要填充；接收方依据 FCS 字段把数据交给 ARP 处理；交换表中查不到目的 MAC 时交换机按类型字段选择转发端口",
+       "verdict": "false",
+       "why": "只算数据部分得 68；FCS 只检错不指示协议；转发不按类型字段选端口。"
+      },
+      {
+       "text": "帧长 86 字节，需要填充到 1518 字节；接收方依据目的地址字段把数据交给 ARP 处理；目的 MAC 不在交换表中时交换机直接丢弃该帧",
+       "verdict": "false",
+       "why": "1518 是上限不是填充目标；目的地址字段不指示协议；未知单播应泛洪而非丢弃。"
+      },
+      {
+       "text": "帧长 6+6+2+68 = 74 字节（不含 FCS），低于 64 字节需要填充；接收方依据类型字段把数据交给 ARP 处理；交换机按目的 MAC 的低 6 位做散列转发",
+       "verdict": "false",
+       "why": "6+6+2+68 = 82 字节，算不出 74；82 与 86 都 ≥64 字节无需填充；查不到时应泛洪而非散列转发。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生必须同时完成帧长复算（86 字节并判断是否在 64～1518 内）、协议分派依据的定位，以及区分「目的 MAC 查表转发」与「类型字段分派」两条链路；三个错项的数值（68、74、1518）与行为（丢弃、散列转发、按 FCS 分派）都可被逐字复核，不能靠排除明显荒谬项作答，难度为中等偏上。",
+     "currentKnowledgeUse": "对应 coreGoals G3（类型字段的多路分解作用）：知识用在第 (2) 问的分派依据，第 (1)(3) 问用它把「类型/长度 2 字节计入帧长」与「转发不依赖类型字段」两条边界钉住。",
+     "estimatedMinutes": 2.5,
+     "verification": "整数复算 6+6+2+68+4=86、6+6+2+68=82 与 64/1518 区间判定；长度泄答比 1.19（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-02-cs-121-s0-q4",
+     "action": "重写",
+     "beforeHash": "c49570872cd0faffbd165c823eb0c0d6574e10f4ddbe3cbd3c2d7376faf2377f",
+     "afterHash": "feb3d8d427c134a573f5c6002806e1728c3f59e10bd5981dc87ff0ca557fd380",
+     "problemCategory": "定义原句识别 / 干扰项明显无关 / 难度低于中等",
+     "changeSummary": "题干由「前导码属于哪里」改为 46 字节数据帧的三处计算：帧长与是否最小帧长、线路从第一个比特到帧尾的占线字节、FCS 覆盖范围与字节数。干扰项换成把前导码计入帧长、漏掉 FCS、把 64 说成最大帧长、把帧间隔并入 FCS 四种近邻错误。",
+     "independentSolveAfter": "帧长 = 6 + 6 + 2 + 46 + 4 = 64 字节，恰为最短帧长；占线 = 64 + 8 = 72 字节；FCS 覆盖目的地址到数据部分 = 6 + 6 + 2 + 46 = 60 字节。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "帧长 6+6+2+46+4 = 64 字节，正好是最小帧长；连同前导码 8 字节共占 72 字节；FCS 只覆盖目的地址到数据部分共 60 字节",
+       "verdict": "true",
+       "why": "64、72、60 三个数全部正确，且正确区分了帧长与占线字节。"
+      },
+      {
+       "text": "帧长 6+6+2+46+4+8 = 72 字节，正好是最小帧长；连同前导码共占 80 字节；FCS 覆盖包括前导码在内的全部 72 字节",
+       "verdict": "false",
+       "why": "把前导码算进 MAC 帧：帧长是 64、占线 72；FCS 不覆盖前导码。"
+      },
+      {
+       "text": "帧长 6+6+2+46 = 60 字节（不含 FCS），正好是最小帧长；连同前导码共占 68 字节；FCS 覆盖目的地址到数据部分共 60 字节",
+       "verdict": "false",
+       "why": "漏掉 FCS 的 4 字节：帧长 64、占线 72 字节，与 60/68 都不符。"
+      },
+      {
+       "text": "帧长 64 字节，是最大帧长；连同前导码共占 72 字节；FCS 覆盖目的地址到数据部分共 60 字节，帧间隔的 96 比特也算在 FCS 覆盖之内",
+       "verdict": "false",
+       "why": "64 字节是下限而非上限；帧间隔 96 比特不属于任何一帧，不在 FCS 覆盖范围内。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生必须把「前导码不属于 MAC 帧」这一知识变成三个可算的数：帧长 64、占线 72、FCS 覆盖 60，并据此排除把前导码并入帧长与 FCS、把 FCS 漏出帧长、把 96 比特帧间隔并入校验范围三种错误，属于「知识 + 边界辨析 + 计算」的组合，难度中等。",
+     "currentKnowledgeUse": "对应 coreGoals G4（前导码与 MAC 帧结构的区分）：知识用在第 (2)(3) 问——前导码在帧之外、不计入帧长也不参与 FCS；第 (1) 问要求用字段构成把该区分落到具体字节数。",
+     "estimatedMinutes": 2.0,
+     "verification": "整数复算 64 / 72 / 60 三个数并核对 64～1518 区间；长度泄答比 1.21（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-02-cs-121-s0-q5",
+     "action": "重写",
+     "beforeHash": "07f8bfb5b6953b273b90134756bc792d2ddde10e707dcce0abb7cdd77a9a6df1",
+     "afterHash": "b04f1ba8e5a1d73013f264854da82d85c96a5c464b6b56a2e5c74e7a608663a1",
+     "problemCategory": "定义原句识别 / 干扰项明显无关 / 难度低于中等",
+     "changeSummary": "题干由「这样规定的主要目的是」改为 10 Mb/s、5 μs/km、2 km 条件下的定量验算：争用期 2τ、按「帧发送时间 ≥ 争用期」算出的最小帧长、标准 64 字节对应的发送时间是否满足、换速到 100 Mb/s 后的后果与新的帧长下限。干扰项用 τ 与 2τ 混用、速率换算搞反、比值与结论自相矛盾三种可复算的错误。",
+     "independentSolveAfter": "τ = 5 μs/km × 2 km = 10 μs，2τ = 20 μs；10 Mb/s 下帧长下限 = 20 μs × 10 Mb/s ÷ 8 = 25 字节；标准 64 字节 = 512 bit ÷ 10 Mb/s = 51.2 μs > 20 μs 满足；换 100 Mb/s 后 64 字节仅 5.12 μs < 20 μs 会漏检碰撞，下限须升到 250 字节。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "争用期 2τ = 5 μs/km × 2 km × 2 = 20 μs；据此帧长下限为 20 μs × 10 Mb/s ÷ 8 = 25 字节，标准 64 字节对应 51.2 μs 满足要求；换成 100 Mb/s 后 64 字节只发 5.12 μs，碰撞可能来不及检出，下限应提高到 250 字节",
+       "verdict": "true",
+       "why": "20 μs、25 字节、51.2 μs、5.12 μs、250 字节五个数全部复算正确，因果链完整。"
+      },
+      {
+       "text": "争用期 2τ = 5 μs/km × 2 km = 10 μs；据此帧长下限为 10 μs × 10 Mb/s ÷ 8 = 12.5 字节，标准 64 字节远大于它；换成 100 Mb/s 后帧长下限不变，仍取 64 字节",
+       "verdict": "false",
+       "why": "争用期是往返 2τ = 20 μs 而非单程 10 μs；速率提高后发送时间缩短，帧长下限必须提高而非沿用 64 字节。"
+      },
+      {
+       "text": "争用期 2τ = 20 μs；据此帧长下限 25 字节成立，但标准规定的 64 字节已经过大、不必再满足时序约束；换成 100 Mb/s 后 64 字节的发送时间变成 51.2 μs，仍然安全，速率变化不必重新核对",
+       "verdict": "false",
+       "why": "速率升到 100 Mb/s 后 64 字节的发送时间是 512 bit ÷ 100 Mb/s = 5.12 μs，不是 51.2 μs，5.12 μs 远小于 20 μs 极不安全。"
+      },
+      {
+       "text": "争用期 2τ = 20 μs；帧长下限直接取标准规定的 64 字节、无需计算；换成 100 Mb/s 后 64 字节的发送时间缩到 5.12 μs，发送方仍能检出碰撞，下限无需提高，因为速率只影响发送快慢",
+       "verdict": "false",
+       "why": "选项自身给出的 5.12 μs 与「仍能检出碰撞」矛盾：5.12 μs < 20 μs，碰撞信号返回前帧已发完，正是必须提高下限的情形；速率恰恰改变了帧发送时间。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段的五个数与 answers 指向项一致，【错项】段逐条给出可复算的错因并按内容引用。",
+     "difficultyRationale": "考生要自己搭出「帧长下限 ← 帧发送时间 ≥ 争用期 2τ ← 传播时延与速率」这条链，四步前后依赖：任一步算错（把 2τ 当 τ、把速率搞反）都会落到对应错项上，且还要把结论推到换速后的新下限 250 字节，属中等偏上。",
+     "currentKnowledgeUse": "对应 coreGoals G5（最短帧长目的：发完一帧前能检测到碰撞）：知识是这条链的约束条件本身，必须在给定速率与时延下算出帧长下限才谈得上「目的」。",
+     "estimatedMinutes": 3.0,
+     "verification": "精确单位换算复核（μs、Mb/s、bit、byte 全部整除，无浮点抽样）；长度泄答比 1.17（≤1.6）。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-05-20-english-vocab-keep-w20",
+   "kind": "task",
+   "nodeId": "english-129",
+   "taskId": "h6:english-vocabulary#keep#2027-W20",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-05-20-english-vocab-keep-w20-q1",
+     "action": "重写",
+     "beforeHash": "0f051fe718737faf047c83770f266e115d5e2b98835f6b249c48ff8257ec808d",
+     "afterHash": "7fb11488232bec5d6d0a0b1262e5fc2a648a78c6721061d78700155eb6b6210a",
+     "problemCategory": "干扰项明显无关 / 难度低于中等 / 同卷结构同构",
+     "changeSummary": "题干由「订好餐桌选哪个词」改为带两条细节条件的场景题：周六晚上 7 点的四人桌且要预付定金，并追问「先留位、稍后确认」时动词如何改变；选项改为四个英文说法（reserve/book/hold/order），干扰项换成材料内已有的近邻词。",
+     "independentSolveAfter": "材料第 1 条给出 reserve（提前预订，否则等一小时）；第 7 条给出 book 且 booked table needs no deposit，与「预付定金」冲突；第 8 条给出 hold 只保留二十分钟，与「周六晚 7 点」冲突；第 9 条给出 order 是点套餐。唯一成立的是 reserve，且「先留位稍后确认」对应 hold，两者差别在时长承诺。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "reserve a table for Saturday 7 p.m. and pay a deposit；若只是先留位、稍后确认，则应说 hold a table，前者锁定到具体的日期与钟点，后者只保留二十分钟",
+       "verdict": "true",
+       "why": "与材料第 1、8 条一致，且说清了 reserve 与 hold 的时长承诺差别。"
+      },
+      {
+       "text": "book a table for Saturday 7 p.m. and pay a deposit；若只是先留位、稍后确认，仍是 book，只是把定金改到当天付，动词不变",
+       "verdict": "false",
+       "why": "材料第 7 条写明 booked table needs no deposit，与「预付定金」条件冲突；留位场景的动词是 hold 而非 book。"
+      },
+      {
+       "text": "hold a table for twenty minutes while you park；若只是先留位、稍后确认，则应说 reserve，只有这样才能把定金提前付掉",
+       "verdict": "false",
+       "why": "把两个词的场景对调：hold 只暂留二十分钟，不覆盖「周六晚 7 点」；先留位稍后确认正是 hold 的用法。"
+      },
+      {
+       "text": "order a set meal for two through the app；若只是先留位、稍后确认，则应说 hold，区别只在于有没有点餐",
+       "verdict": "false",
+       "why": "order 的宾语是套餐（材料第 9 条），属于点餐，与留一张四人桌不是同一件事。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条以材料条目为依据证伪并按内容引用。",
+     "difficultyRationale": "正确项要同时满足场景的两条细节（指定时段、预付定金），排除项分别是材料里真实存在、但被某条细节否掉的 book、hold、order，考生必须把材料读全并逐条比对，才能唯一确定；不再靠「订位」二字与词义直配，推理量达到中等。",
+     "currentKnowledgeUse": "对应 coreGoals G1（按场景动作方向选对 reserve）：知识在「锁定资源 + 指定时段 + 是否要定金」的组合判断中被真实使用。",
+     "estimatedMinutes": 1.5,
+     "verification": "答案由给定自编文本唯一推出；材料标注「自编，非真题原文」；长度泄答比 1.31（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-05-20-english-vocab-keep-w20-q2",
+     "action": "重写",
+     "beforeHash": "0338c65885ba9653f231ce6f7ed997c322e5f3330fc765e81f0f1547decb8d09",
+     "afterHash": "8ee272b4b67980aa6150b149f47e2af6434553c2dc96029b34b74db6916717ae",
+     "problemCategory": "干扰项明显无关 / 难度低于中等 / 选项带中文释义",
+     "changeSummary": "题干由「借用你的笔记选哪个词」改为两个方向相反的完整情境各选一词，并要求说出第二句中说话人角色的变化；选项删去中文释义，只保留英文词与角色说明，干扰项改为 lend/borrow 互换与「角色不变」的说法。",
+     "independentSolveAfter": "第 (1) 句主语是 I、宾语是 your notes，动作向内取 → borrow（材料第 3 条原句同型）；第 (2) 句主语是 you、me 是受借者，动作向外给 → lend（材料第 2 条同型），说话人由借用方变成拥有方。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "(1) 用 borrow、(2) 用 lend；第二句里说话人换成了笔记的拥有方，动作方向也从「向对方取」变成「把东西交给对方」",
+       "verdict": "true",
+       "why": "两个动词与角色判断均正确，方向变化也说对了。"
+      },
+      {
+       "text": "(1) 用 lend、(2) 用 borrow；第二句里说话人仍是想要笔记的一方，动作方向不变，只是把疑问句的语序调换了一下",
+       "verdict": "false",
+       "why": "两个动词都选反了；第 (2) 句说话人由借用方变成拥有方，角色确实变了，不是语序问题。"
+      },
+      {
+       "text": "(1) 用 borrow、(2) 用 borrow；两处的主语都是想要拿到笔记的一方，方向都是向内借入，只是礼貌程度不同",
+       "verdict": "false",
+       "why": "第 (2) 句主语是 you（拥有方），动作是给出，与第 (1) 句角色相反；礼貌程度与 borrow/lend 的选择无关。"
+      },
+      {
+       "text": "(1) 用 lend、(2) 用 lend；两处都是拥有方主动把笔记交出去，方向一致，只是第二句多了一个 me 作间接宾语",
+       "verdict": "false",
+       "why": "第 (1) 句主语是 I、不是笔记拥有方，材料第 3 条原句用的正是 borrow。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "选项已删去中文释义，考生只能靠「主语是谁、动作朝哪边」判断；两个情境方向相反，干扰项正是「中文借字不分方向」的典型错误与「角色不变」的想当然，必须逐句核实主语才能作答，推理量达到中等。",
+     "currentKnowledgeUse": "对应 coreGoals G2（按主语角色区分 borrow 与 lend）：知识在两处主语判定与角色互换说明中被真实使用，不再靠中文释义直配。",
+     "estimatedMinutes": 1.5,
+     "verification": "答案由给定自编文本唯一推出；长度泄答比 1.05（≤1.6）；选项无中文释义。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-05-20-english-vocab-keep-w20-q3",
+     "action": "重写",
+     "beforeHash": "230e7e2b29a0f6e3fd255a451bb91deccfd90e5e4e9a4dc817ddd062040bb451",
+     "afterHash": "ce54a6c0bf8d2c9ddf2abcc98b150804b11847c016fc27e7438917ffbb380c68",
+     "problemCategory": "与本卷 q2 换皮重复 / 难度低于中等",
+     "changeSummary": "由「图书馆把笔记本借给学生选哪个词」改为考 lend 的结构与语序：判定 (1)(2)(3) 三句分别是 lend sth to sb 还是 lend sb sth，并指出问句里被提前的是哪个成分；选项不再重复 q2 的方向判断。",
+     "independentSolveAfter": "(1) The library lends laptops to students：物在前、受借者用 to 引出 → lend sth to sb；(2) She lent me her bike 与 (3) Could you lend me your notes：受借者在前、物在后 → lend sb sth；问句提前的是间接宾语 me 而不是 your notes。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "(1) 是 lend sth to sb：物在前、受借者用 to 引出；(2)(3) 是 lend sb sth：受借者在前、物在后；(3) 疑问句里提前的是受借者 me，而不是 your notes",
+       "verdict": "true",
+       "why": "三句结构判定与问句提前成分全部正确。"
+      },
+      {
+       "text": "(1) 是 lend sb sth：物在前、受借者用 to 引出；(2)(3) 把物提前、受借者留在句末；(3) 提前的是 your notes 这个直接宾语",
+       "verdict": "false",
+       "why": "sb sth 结构中受借者在物之前且不用 to 引出，与第 (1) 句写法不符；问句提前的是 me，不是 your notes。"
+      },
+      {
+       "text": "(1)(2)(3) 都是 lend sb sth 一种结构，三句之间的差别只在主语是谁和时态是过去还是现在，与受借者有没有用 to 引出无关",
+       "verdict": "false",
+       "why": "第 (1) 句用 to 引出 students，属 lend sth to sb，与第 (2)(3) 句结构不同。"
+      },
+      {
+       "text": "(1)(2)(3) 都是 lend sth to sb 一种结构，疑问句里被提前的是 to 引导的受借者，所以句子才显得客气；但第 (2)(3) 句里受借者是直接跟在动词后的 me",
+       "verdict": "false",
+       "why": "第 (2)(3) 句的受借者是直接宾语位置的 me、没有 to 引导，被提前的正是这个 me。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "与 q2 分工明确：q2 练方向与角色，q3 练结构与语序，考生要判断 to 引导成分的位置、间接宾语是否提前，这是句法层面的辨析而非词义辨析，不能靠认识单词作答；干扰项分别对应「结构记反」「提前成分记反」「三句同构」三种真实误解，推理量达到中等。",
+     "currentKnowledgeUse": "对应 coreGoals G2（borrow 与 lend 的方向对立）的同一批动词，但使用角度换成结构与语序，与 q2 不重复。",
+     "estimatedMinutes": 1.5,
+     "verification": "答案由给定自编文本唯一推出；长度泄答比 1.26（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-05-20-english-vocab-keep-w20-q4",
+     "action": "重写",
+     "beforeHash": "9521951ca73457d8341bdcbf25bf6b96d7fed7cd022cea657bdf690b20ff11f0",
+     "afterHash": "2fbd8e9d6a539a9593e57f690d414e552326c0ccb2255593364793aa74bdfb3f",
+     "problemCategory": "干扰项明显无关 / 难度低于中等 / 选项带中文释义",
+     "changeSummary": "题干由「周末做家教挣外快选哪个词」改为两个钱流方向相反的句子各选一词，并追问「靠投资收益得到一笔钱」为何不再是材料中 earn 的用法；选项删去中文释义，改用 earn out、pay off 作同词族近邻干扰。",
+     "independentSolveAfter": "(1) 钱通过劳动流入本人、手段 by tutoring → earn（材料第 4 条）；(2) 钱按期流出给出租方 → pay（材料第 10 条）；earn out 兑现奖金（第 12 条）、pay off 还清贷款（第 11 条）均与两句不符；投资收益不属材料第 4 条 by tutoring 的劳动手段，故超出材料中 earn 的用法。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "(1) 用 earn、(2) 用 pay；前者是钱通过劳动流入本人，后者是钱流出给房东；而「靠投资收益得到一笔钱」不再是 earn 的用法，因为材料第 4 条里 earn 的手段是 by tutoring 这一劳动",
+       "verdict": "true",
+       "why": "两个动词、钱流方向与追问的解释都正确。"
+      },
+      {
+       "text": "(1) 用 earn out、(2) 用 pay off；earn out 要等交易完成后才兑现奖金（材料第 12 条），pay off 是一次把贷款还清（材料第 11 条），与这两句的动作都不对应",
+       "verdict": "false",
+       "why": "两词材料中确实存在，但适用对象分别是奖金与贷款，与家教零花收入、按期付租都不对应。"
+      },
+      {
+       "text": "(1) 用 pay、(2) 用 earn；前者是她在付出租金、后者是他在挣得收入，两个方向正好与句意相反；按材料，钱流入本人用 earn、流出给他人用 pay",
+       "verdict": "false",
+       "why": "两个词都选反了，选项自带的判据恰恰说明正确填法与它的写法相反。"
+      },
+      {
+       "text": "(1) 用 earn、(2) 用 pay off；earn 是通过劳动挣得收入，pay off 用于把欠款一次还清（材料第 11 条），与「每月付一次房租」不对应；租金是按期支付，不是还清",
+       "verdict": "false",
+       "why": "第 (2) 句错在用 pay off：材料第 10 条给的正是按期支付的 pay，pay off 针对欠款（第 11 条贷款）。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条以材料条目证伪并按内容引用。",
+     "difficultyRationale": "干扰项不再是 cost/waste 这类异类，而是材料中真实存在的同词族近邻 earn out、pay off，考生必须同时用钱流方向与材料给出的用途（奖金兑现／还清贷款／按期支付）两把尺子才能排除；还要解释 earn 的语义前提（by tutoring 的劳动手段），推理量达到中等。",
+     "currentKnowledgeUse": "对应 coreGoals G3（按钱流方向区分 earn 与 pay）：钱流方向是主判据，材料给出的用途是用来排除近邻干扰；save 的目的线索仍在材料第 6 条保留，未在本题占用。",
+     "estimatedMinutes": 1.5,
+     "verification": "答案由给定自编文本唯一推出；长度泄答比 1.18（≤1.6）；选项无中文释义。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-05-20-english-vocab-keep-w20-q5",
+     "action": "重写",
+     "beforeHash": "a9bcba4e7abe0710e5caf1f1588aa3d137f0389f483bba7a68779d2de128cfbf",
+     "afterHash": "807b6eddd4e1a726c73319c9d5cd634bc87785b17f6324165e62f4785bcf6557",
+     "problemCategory": "多选三真一假 / 与本卷前四题重复 / 跨卷模板重复 / 难度低于中等",
+     "changeSummary": "由「复述选词三步法」改为考本任务真实的复盘动作：四个互斥选项两真两假（如实记「本轮无新错题」、错因分三类为真；把没做过的词表标成已复盘、把本周任务升级为三轮为假），不再复述前四题结论。",
+     "independentSolveAfter": "本任务范围是「复看薄弱点和已有错题，没有新错题就不编造错题」，且不升级三轮：如实记录「本轮无新错题」为真，把没做过的词表标成已复盘为假（谎报进度），错因分「不认识词义／角色或词性判错／近义未辨」分别处理为真（对应本卷 q1–q4 的不同判据），复盘结束把任务升级为三周并拉进新词表为假（超出本周巩固范围）。得 {0,2}，与 answers=[0,2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "本周没有新错题时，就如实记下「本轮无新错题」，不为凑满复盘数量而编造错题",
+       "verdict": "true",
+       "why": "与 brief「没有新错题就不编造错题」直接对应。"
+      },
+      {
+       "text": "为让复盘看起来更完整，把本周根本没做过的词表也标成「已复盘」，下周再补",
+       "verdict": "false",
+       "why": "把没做的事记成做过，复盘范围与真实进度脱节。"
+      },
+      {
+       "text": "把出错词的错因分成「不认识词义 / 角色或词性判错 / 近义未辨」三类分别处理，不统统记成粗心",
+       "verdict": "true",
+       "why": "三类错因分别对应认词、重练角色与方向、同语义场对比三种改进动作，笼统记成粗心会让同类错误复发。"
+      },
+      {
+       "text": "复盘一结束就把本周任务升级为下一轮的三周任务，把新的词表也排进本周的复看范围",
+       "verdict": "false",
+       "why": "本周是巩固复看，范围是已学词汇；把未学词表并进来属于升级为下一轮任务，超出本任务边界。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与独立推导得到的正确集合 {0,2} 一致；多选 2 项、四选项互异、无「三真一假」；【正确】段与【错项】段逐条覆盖四个选项、与 answers 一致。",
+     "difficultyRationale": "四个选项是四条互斥的复盘动作，各用到本任务特有的一条约束（不编造错题、错因要分类、不升级三轮、不得谎报进度），不能再靠读完前四题把结论复述一遍；与 w49 卷的「三方法论 + 一荒谬项」结构也已拉开。",
+     "currentKnowledgeUse": "对应 coreGoals G4（二轮巩固要求复看薄弱点与已有错题、不编造错题、不升级三轮）：G4 在两个正确项与两个错误项上逐条真实使用；G2、G3 通过「错因要分类」与本卷前四题接上。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐条对照本任务范围判定；长度泄答比 1.14（≤1.6）。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2026-12-23-english-143-s0",
+   "kind": "task",
+   "nodeId": "english-143",
+   "taskId": "h6:english-143#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-12-23-english-143-s0-q1",
+     "action": "重写",
+     "beforeHash": "64915ac4dae5231c5134aebacec33ae6fa250dae9e08efb1d40a4f234e9c909e",
+     "afterHash": "fe7e91344c6d27d2e84ac3cddd709ce5ff2cde5359457515b5181555f9e90e37",
+     "problemCategory": "泛泛学习建议 / 定义原句识别 / 难度低于中等",
+     "changeSummary": "题干由「严格计时的要求应当是」改为给定三篇的计划/实际用时与正确率的自编记录，要求算出总用时与计划总用时、定位超时篇目、判断下一轮先改哪个环节、区分必须记录与无用记录；干扰项换成「总用时算成 45」「三篇一起改」「把正确率当无用数据」三种带具体数字的错误路径。",
+     "independentSolveAfter": "实际用时 14+24+15=53，计划 15×3=45，整场超 8 分钟；分篇超时 1/9/0 分钟，故超时集中在 Text 2；下一轮压到 45 分钟以内只能从 Text 2 的 8 分钟找，方向指向该篇正确率最低（2/5）且备注点名的第 3 题回读与定位环节；必须记录各篇实际用时与超时位置，心流自评不可复算、属无用记录。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "总用时 53 分钟、计划总用时 45 分钟，超出的 8 分钟集中在 Text 2（该篇超计划 9 分钟，Text 1 提前抵消 1 分钟）；要压到 45 分钟以内，最该改 Text 2 第 3 题回读两段仍未定位的环节，依据是它唯一超出计划且正确率最低（2/5）；必须记录各篇实际用时与超时位置，心流自评无用",
+       "verdict": "true",
+       "why": "53/45/8/9 四个数复算正确，定位、依据与记录取舍三问全对。"
+      },
+      {
+       "text": "总用时 45 分钟、计划总用时 45 分钟，Text 2 的超时被 Text 1 提前完成抵消掉了；最该改的是 Text 1，因为它比计划少用 1 分钟说明节奏不对；记录「做了几篇」就够了，用时明细与超时位置都是无用记录",
+       "verdict": "false",
+       "why": "14+24+15=53≠45；提前完成的篇目不是失控点；用时明细与超时位置正是定位失控的数据。"
+      },
+      {
+       "text": "总用时 53 分钟、计划总用时 45 分钟；最该改的是三篇一起改，因为任何一篇都没有富余时间；「第 3 题回读两段仍未定位」这类备注属无用记录，正确率数据同样无用，既然都要一起改就不用分辨",
+       "verdict": "false",
+       "why": "只有 Text 2 超出计划（24>15），Text 1 提前、Text 3 正好用满；超时位置与正确率都是支持判断的第二条数据。"
+      },
+      {
+       "text": "总用时 53 分钟、计划总用时 45 分钟；最该改的是提高 Text 3 的正确率，因为它用时正好等于计划、没有余量；「正确率 4/5」这类数据属无用记录，用时明细必须记，因为要算总用时并定位超时",
+       "verdict": "false",
+       "why": "Text 3 用时正好等于计划并未超时；正确率是与用时并列的第二条判断依据（2/5 对 4/5），不能列为无用。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生必须自己完成用时归因：分篇求差并排序、再用正确率与备注交叉定位到第 3 题、最后判断哪些数据可复算；三个错项各自对应一种真实误算或误判（总用时错算、把小幅波动当失控、把用时明细与正确率当无用），不能靠排除荒谬项作答，难度中等偏上。",
+     "currentKnowledgeUse": "对应 coreGoals G1（严格计时三要素）：三要素分别对应「超时是真实失控」「53 与 45 可复算」「8 分钟定位到 Text 2 与题位」，知识在解题链路上被真实使用。",
+     "estimatedMinutes": 2.5,
+     "verification": "整数复算 53/45/8/9/1/0/2 与 4/5、2/5；长度泄答比 1.53（≤1.6）；日志为自编并已在题干注明。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-23-english-143-s0-q2",
+     "action": "重写",
+     "beforeHash": "4a828d58ae010c3b71f0bd41b773ce9d9e0b9d3d46abb28b3a4a8a88bec106b1",
+     "afterHash": "081260c83b0aca74536cb3e006e63dafd6d8ec2854c5091dbacb06d95e1f6b55",
+     "problemCategory": "泛泛学习建议 / 定义原句识别 / 干扰项明显无关",
+     "changeSummary": "题干由「一条合格的错因记录最少应当包含什么」改为给出一条只有正确答案与原文、错因写成「感觉」的残缺记录，要求认出缺哪一项、说明回原文要查什么才能把「感觉」归类、以及两周后怎样才算验证通过；干扰项换成「补原文即可」「缺题号日期」「正确答案不该抄」三种省事做法。",
+     "independentSolveAfter": "对照错因记录四要素，记录已有正确项（「每三年复核一次」那一项）与原文依据，缺自己的原选择（「这项政策应当取消」那一项）与错因类别（只写「感觉」）；补错因须回原文确认「这项政策应当取消」那一项对应哪一句（定位错还是词义不辨），再看该句在论证中的作用（推断过度还是主观附加）；两周后遮住答案、能独立指出原文那句依据才算通过。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "缺的是自己的原选择与错因类别：只记正确答案和原文，重做时无法判断自己是否又走到同一条错路；补错因要回原文确认「这项政策应当取消」那一项对应哪一句、属于定位错还是词义不辨；两周后遮住答案、能独立指出原文那句依据才算通过",
+       "verdict": "true",
+       "why": "缺项判定、回原文的操作与通过标准三部分都对。"
+      },
+      {
+       "text": "缺的是原文引文：记录里已有正确答案和自己的选择，把原文补上就行，不必再分错因类别；两周后只要选出的选项与答案一致，就算这条错因已经纠正，能选对就说明方法没问题了",
+       "verdict": "false",
+       "why": "记录里已有原文引文，缺的是原选择与错因类别；通过标准是独立复现证据，不是选对。"
+      },
+      {
+       "text": "缺的是题号与日期：这些信息方便日后查找，其余照现在这样记就够；错因统一写成「感觉」或「粗心」不影响复盘效果，重做时对着解析看一遍原文就行，不必自己找证据",
+       "verdict": "false",
+       "why": "笼统标签把定位错、词义不辨、推断过度混成一类；题号日期不是关键缺口，原选择与错因类别才是。"
+      },
+      {
+       "text": "缺的是正确答案：正确答案应该自己重新推出来而不是抄答案，原文可以省略；两周后重做时只要能想起正确答案是哪一项，就算验证通过，错因是次要的",
+       "verdict": "false",
+       "why": "正确项与原选择构成对照，正确项不可省；原文是让错因可复现的证据，省略后无从验证。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生要在一条真实残缺记录上逐项对照四要素、认出关键缺口，再把「感觉」转成可操作的类别（回原文找对应句与该句作用），并给出可检验的通过标准；三个错项都是「省事但会失效」的做法，必须说清每种省事为什么失效，难度中等偏上。",
+     "currentKnowledgeUse": "对应 coreGoals G2（错因记录四要素）：知识在「认出缺项 → 补错因 → 定通过标准」的连续处理中被真实使用，不再是清单复述。",
+     "estimatedMinutes": 2.5,
+     "verification": "逐项对照四要素核对；长度泄答比 1.34（≤1.6）；错题记录为自编并已在题干注明。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-23-english-143-s0-q3",
+     "action": "重写",
+     "beforeHash": "b5339807a551e7b98e63f4913681cd21069b16092a984f4f1f0b8eddf19d9a33",
+     "afterHash": "bdbc99dc6ce19823b8f9a0ee4f5845109fd600b164584a4357d36ad4cc22c33d",
+     "problemCategory": "干扰项明显无关 / 难度低于中等 / 泛泛学习建议",
+     "changeSummary": "题干由「一条日志首先说明什么」改为给三篇计划 15、实际 16/27/18 分钟的记录加一条回读备注，要求自己算出各篇超时分钟数、完成归因、判断哪两条记录支持结论以及哪些记录无用；干扰项换成「三篇都失控」「把 Text 3 当失控点」「没有失控篇目」三种与算式冲突的判断。",
+     "independentSolveAfter": "超时分别为 16−15=1、27−15=12、18−15=3 分钟；只有 Text 2 的 12 分钟属失控，其余为小幅波动；优先改 Text 2 内部两道回读三段以上的题，依据是分篇用时偏离最大与备注点名回读两条信息同时指向它；每题用时与错因类别有用，心流自评无用。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "失控的是 Text 2，超时 27 − 15 = 12 分钟，Text 1 超时 1 分钟、Text 3 超时 3 分钟只算小幅波动；应优先改 Text 2 那两道回读三段以上的题，依据是用时偏离最大且带着回读线索；每题用时与错因类别有用，心流自评与判断无关",
+       "verdict": "true",
+       "why": "1/12/3 三个超时数复算正确，定位、依据与记录取舍三部分都对。"
+      },
+      {
+       "text": "三篇都失控，Text 2 超时 12 分钟、Text 3 超时 3 分钟、Text 1 超时 1 分钟；应优先改 Text 1，因为它是第一篇、会影响后面两篇的节奏；错题编号对本次判断无用，每题用时也用不上",
+       "verdict": "false",
+       "why": "1、3 分钟是小幅波动不构成失控；Text 1 用时最接近计划没有优先权；错题编号与每题用时正是把 12 分钟落到题位的数据。"
+      },
+      {
+       "text": "失控的是 Text 3，超时 3 分钟；Text 2 的 27 分钟里有回读，属于必要时间、不应算超时；应优先改 Text 3，依据是它超时的分钟数最大，回读线索说明它确实该多练",
+       "verdict": "false",
+       "why": "Text 3 只超 3 分钟，分钟数最大的是 Text 2 的 12 分钟；回读正是要被定位的失控动作，不能从超时里排除。"
+      },
+      {
+       "text": "没有失控篇目，三篇都在 15 分钟计划上下浮动 3 分钟以内，属于正常波动；当时的心流自评最有用，可以解释当天的状态；每题用时与错因类别都是无用记录",
+       "verdict": "false",
+       "why": "Text 2 超出 12 分钟远超 3 分钟；每题用时与错因类别是把归因落到题位与原因的必需数据。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "题干不再给出超时原因，考生必须自己从三条用时数据里算出偏离幅度并排序，再与备注中的回读线索交叉定位，四个选项给出的超时判断与算式一一冲突，需逐项复算才能排除；难度中等偏上。",
+     "currentKnowledgeUse": "对应 coreGoals G3（用时分配记录用于定位失控环节）：知识是从用时数据到失控环节的归因方法本身，必须真正使用才能作答。",
+     "estimatedMinutes": 2.5,
+     "verification": "整数复算 1/12/3 分钟；长度泄答比 1.45（≤1.6）；记录为自编并已在题干注明。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-23-english-143-s0-q4",
+     "action": "重写",
+     "beforeHash": "497fb52415ea1b16115068680e146366ca6867272b26e30ef44c926d6a55cf95",
+     "afterHash": "1886c6fbf49c67a187a3a2aed7a18dd358eae88717a816b98258ec5435ecb08c",
+     "problemCategory": "定义原句识别 / 干扰项明显无关 / 难度低于中等",
+     "changeSummary": "题干由「二次复盘的正确做法是」改为判定一次具体重做（三天后重做、带着上次选中那一项的理由、遮住选项又选了同一项、翻开原文找到原句）算不算通过，并要求指出即使选对仍缺哪一步证据；干扰项换成「选对且找到依据即通过」「只需补记用时」「记得答案就没法补救」三种说法。",
+     "independentSolveAfter": "通过标准是隔期 + 遮住答案 + 独立复现原文证据三项；案例满足隔期，但回忆起点带着旧选项与旧理由，翻开原文核对属事后核对而非独立定位，故不算通过；缺的一步是先不看旧答案独立判断出依据、再翻开原文核对一致。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "不算通过：回忆的起点仍然带着上次的选项与理由，不能证明方法已掌握；缺的是「遮住答案独立定位并复述证据句」这一步，若他能先不看旧答案独立判断出依据、再翻开原文核对一致，才算通过",
+       "verdict": "true",
+       "why": "不通过的判定理由与缺的那一步都指到「独立复现证据」这一判据上。"
+      },
+      {
+       "text": "算通过：答案与上次相同、并且已经找到了原文那句依据，两项要求都满足了；不必再补任何步骤，用时也不必记，因为复盘只看方法不看速度",
+       "verdict": "false",
+       "why": "找到依据发生在想起并选定 B 之后，属事后核对而非独立复现；用时属严格计时环节，不能顶替这一步。"
+      },
+      {
+       "text": "算通过但要补记录：只要把这次的用时也记下来就算完成，独立判断原文证据这一步本任务并不要求；旧答案是上次做过、这次记住的，属正常记忆",
+       "verdict": "false",
+       "why": "把「补记录」当成缺的步骤；独立判断原文证据正是本任务的通过标准。"
+      },
+      {
+       "text": "不算通过，而且无法补救：既然能想起上次选过 B，就说明记忆已经形成印象，隔几天重做也不可能再独立复现证据，除非把原文整段背下来才行",
+       "verdict": "false",
+       "why": "结论方向对但理由错：隔期遮答案重做正是为绕开旧记忆，能否独立复现取决于是否先不看旧答案，而非不可能。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生要把通过标准拆成三项条件并逐项核对案例（隔期满足、遮答案满足、独立复现证据不满足），还要辨析「凭记忆核对原文」与「独立定位后核对」的区别；第四个错项结论方向对但理由错，是必须辨析的陷阱，难度中等。",
+     "currentKnowledgeUse": "对应 coreGoals G4（二次复盘以隔期重做、独立复现原文证据为通过标准）：知识用在案例的三条件逐条核对上。",
+     "estimatedMinutes": 2.0,
+     "verification": "三条件逐条核对案例；长度泄答比 1.35（≤1.6）；案例为自编并已在题干注明。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-23-english-143-s0-q5",
+     "action": "重写",
+     "beforeHash": "917bd5a0c3787182a4dfa3eec10b0a512bd021c366d823e6090effca52790ede",
+     "afterHash": "6fb9edc99cef122285d6400c09ea3f9277ac28de0b9ec3f9e4a0507cefa85cdd",
+     "problemCategory": "多选三真一假 / 与本卷前四题重复 / 泛泛学习建议 / 难度低于中等",
+     "changeSummary": "题干由「一次规范的真题限时训练应包含的环节」改为给出一份只做两件事的一周训练记录（掐表做完 Text 1–4 并记每篇用时、对完答案抄错题），要求指出缺的两个环节、只能补一个时的优先次序、以及哪些是已做对、哪些只是「看起来像做了」；选项改为两真两假的互斥判断。",
+     "independentSolveAfter": "已做对的是严格计时环节（掐表连续完成、共用时 52 分钟、记下每篇用时）；缺的是错因记录与二次复盘——抄题只留题面与答案、没有原选择与原文证据；只能补一个时先补隔期遮答案重做，因为错因记录须由重做来检验。得 {0,2}，与 answers=[0,2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "缺的是「逐题写错因并附原文证据」与「隔期遮答案重做」：前者不做就无法在重做时判断自己是否又走同一条错路，后者不做就分不清是记住了答案还是掌握了方法；若只补一个，先补隔期重做，因为错因记录若没有重做来检验，仍旧无法验证",
+       "verdict": "true",
+       "why": "缺的两个环节、不可省的理由与补的优先次序都正确。"
+      },
+      {
+       "text": "他并没有缺环节：掐表做完、记下每篇用时、抄下错题已经构成完整闭环；「错因」和「重做」只是形式，抄一遍错题就等于复盘，用时记了也只是一组数字",
+       "verdict": "false",
+       "why": "抄题是誊写，不产生错因也不检验方法；用时记录的价值正在于定位失控环节。"
+      },
+      {
+       "text": "已经做对、可以不再补的是「按规定时间连续完成并记录各部分用时」；只是「看起来像做了」的是「抄下错题」——抄录只留下题面与答案，没有留下自己当时的思路与原文依据，无法支撑后面的重做",
+       "verdict": "true",
+       "why": "已做对与只是看起来做了的两项判定都正确，且说明了差别所在。"
+      },
+      {
+       "text": "缺的是「掐表完成」与「记录每篇用时」这两件事，必须补做；抄错题本身就是多余的干扰，越少抄越容易复盘，把时间省下来直接背答案就行",
+       "verdict": "false",
+       "why": "把已完成的严格计时环节当成缺口；抄错题不多余，只是不能替代错因记录与二次复盘。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与独立推导得到的正确集合 {0,2} 一致；多选 2 项、四选项互异、非三真一假结构；【正确】段与【错项】段逐条覆盖四个选项、与 answers 一致。",
+     "difficultyRationale": "考生必须从一份真实的不完整记录里分清「已完成」「只是看起来做了」「真正缺失」三类，并给出补的优先次序与理由；两个错误项一个宣称闭环已完成、一个把已完成环节当成缺口，都必须靠具体动作对照才能排除；难度中等偏上。",
+     "currentKnowledgeUse": "对应 coreGoals G1、G2、G4（严格计时、错因记录、二次复盘三环节合成闭环）：三条目标在缺项判定与优先次序中被真实使用；G3 体现在「记下每篇用时」与「超时位置」这类可用数据的区分上。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条对照本任务三环节核对；长度泄答比 1.49（≤1.6）；记录为自编并已在题干注明。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2026-12-04-cpp-079-s0",
+   "kind": "task",
+   "nodeId": "cpp-079",
+   "taskId": "h6:cpp-079#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-12-04-cpp-079-s0-q1",
+     "action": "重写",
+     "beforeHash": "bf784dfa004a92bbbbb30916c86590dfe32a326a50383ce52dfccbf9d70bbe0a",
+     "afterHash": "cb79e6196f611b0cc56648266d0df36ae802dc885242b10e4976117de84e8830",
+     "problemCategory": "定义原句识别 / 难度低于中等",
+     "changeSummary": "题干由「执行 a{3,1,2} 之后关于 a 的说法」改为并列比较四种写法（a{3}、b(3)、c、d{3,1,2}）的元素个数与取值，改成两真两假的多选，四个选项分别对应「花括号列出元素」「圆括号给个数」「默认构造为空」「自动排序」四种语义。",
+     "independentSolveAfter": "实测 g++ -std=c++17 -Wall -Wextra 运行结果 a.size=1 a[0]=3；b.size=3 b=000；c.size=0；d.size=3 d=312。故 (a)(b) 两条正确，(c) 错在把默认构造当成了 b 的构造，(d) 错在认为 vector 会自动排序。得 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "a 的元素个数是 1，元素的值是 3",
+       "verdict": "true",
+       "why": "实测 a.size=1、a[0]=3，花括号初始化列表按书写顺序存入。"
+      },
+      {
+       "text": "b 的元素个数是 3，三个元素的值都是 0",
+       "verdict": "true",
+       "why": "实测 b.size=3、三个元素均为 0，圆括号里的整数是元素个数。"
+      },
+      {
+       "text": "c 的元素个数是 3，三个元素的值都是 0",
+       "verdict": "false",
+       "why": "实测 c.size=0；默认构造得到空容器，那三个 0 来自 b 的构造方式。"
+      },
+      {
+       "text": "d 的元素个数是 3，且元素已经按从小到大排列",
+       "verdict": "false",
+       "why": "实测 d 为 312：个数是 3 不错，但顺序是书写顺序，vector 不自动排序。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立推导得到的正确集合 {0,1} 一致；多选 2 项、四选项互异；【正确】段与【错项】段逐条覆盖四个选项、与 answers 一致。",
+     "difficultyRationale": "考生必须分清花括号「列出哪些元素」、圆括号「要几个元素」、不写初始化器「空容器」三种语义，并把「自动排序」这一常见误解排除；四个选项互斥且全部可由实测逐条判定，难度中等。",
+     "currentKnowledgeUse": "对应 coreGoals G1（初始化列表构造时元素个数与顺序在创建时确定）：知识被用来区分三种构造语义并判断 d 的顺序，不是属性识别。",
+     "estimatedMinutes": 2.0,
+     "verification": "g++ -std=c++17 -Wall -Wextra 实编译运行，编译返回码 0、stderr 为空，输出 a.size=1 a[0]=3 / b.size=3 b=000 / c.size=0 / d.size=3 d=312；长度泄答比 0.89（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-04-cpp-079-s0-q2",
+     "action": "重写",
+     "beforeHash": "154b70fa747090082e868a0f814b0148a3c452258e1a37c837364d1de25cf8dd",
+     "afterHash": "9c93da8533726b907b162e4e8f6bb5ba38711474f5c42d719c4a7f350a367a91",
+     "problemCategory": "答案已写在当日学习材料中（泄题） / 难度低于中等",
+     "changeSummary": "题干由材料里的示例程序（正确答案 123 已在当日材料中）换成本轮新程序：std::greater<int>() 降序 + 三元分隔符，要求预测完整输出；并在解析中追问「去掉比较器」与「改成 for(int x:a) 且每元素后多输出逗号」两种变体的结果。",
+     "independentSolveAfter": "a 初始 {3,1,2}；std::greater<int> 使 sort 降序得 {3,2,1}；循环中三元表达式在非末位输出逗号、末位输出换行，故 stdout 为 3,2,1 后跟一个换行。实测输出与之一致。变体：去掉比较器 → 1,2,3；改成 for(int x:a) 每元素后加逗号 → 3,2,1,（末位多一个逗号）。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "3,2,1，随后是一个换行符",
+       "verdict": "true",
+       "why": "实测 stdout 为 3,2,1 后跟换行，与推导一致。"
+      },
+      {
+       "text": "1,2,3，随后是一个换行符",
+       "verdict": "false",
+       "why": "忽略了 std::greater<int> 把比较改成大于，得到的是降序；默认才是升序。"
+      },
+      {
+       "text": "3,2,1，随后是一个逗号，没有换行",
+       "verdict": "false",
+       "why": "三元表达式的末位分支是换行，逗号只出现在数字之间。"
+      },
+      {
+       "text": "3,1,2，随后是一个换行符",
+       "verdict": "false",
+       "why": "sort 会对给定范围整体重排，实测首数字为 3，元素顺序已被改变。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生要同时处理比较器语义与输出格式两处推演，并能把整行输出拼出来；两个追问还要求把同一段代码改写后再预测，因此不能靠一次记忆作答；原题「答案抄材料」的泄题问题随换程序一并解决。难度中等。",
+     "currentKnowledgeUse": "对应 coreGoals G2（std::sort 排序）与 G3（范围 for 遍历并预测完整输出）：两条知识同时用于完整输出预测。",
+     "estimatedMinutes": 2.0,
+     "verification": "g++ -std=c++17 -Wall -Wextra 实编译运行，编译返回码 0、stderr 为空，stdout 为 3,2,1 后跟换行；长度泄答比 0.91（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-04-cpp-079-s0-q3",
+     "action": "重写",
+     "beforeHash": "d90e1098a141d1ee926c96e7f59d753051e47c6fb47eb92ecad40820112afd21",
+     "afterHash": "860c193bc30345d5e63c55b7812d86902af836049ada83cd2a2adbabfdb04c40",
+     "problemCategory": "定义原句识别 / 难度低于中等",
+     "changeSummary": "题干由「std::sort(a.begin(), a.end()) 所处理的元素范围用区间表示是」改为在具体容器 a{50,30,10,20,40} 上执行 sort(a.begin()+1, a.end()-1) 的结果与参与排序的下标，四个选项分别对应「整条容器」「把右端点算进去」「两端取反」三种区间误读。",
+     "independentSolveAfter": "begin()+1 指向下标 1，end()-1 指向下标 4；半开区间 [begin+1, end-1) 只含下标 1、2、3，即 {30,10,20} 排成 {10,20,30}；下标 0 的 50 与下标 4 的 40 留在原位，结果 50 10 20 30 40（实测一致）。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "50 10 20 30 40，只有下标 1、2、3 这三个元素参与了排序，首元素 50 与末元素 40 都不在本次排序范围内",
+       "verdict": "true",
+       "why": "实测输出 50 10 20 30 40，参与排序的下标正是 1、2、3。"
+      },
+      {
+       "text": "10 20 30 40 50，从首元素到末元素的全部 5 个元素都参与了排序",
+       "verdict": "false",
+       "why": "起点已是 begin()+1，首元素 50 不在范围内，实测首元素仍为 50。"
+      },
+      {
+       "text": "50 10 20 30 40，但参与排序的是下标 1 到 4 的四个元素，末元素 40 也被排进了区间",
+       "verdict": "false",
+       "why": "end()-1 指向末元素本身，而半开区间不含 end() 所在位置，末元素 40 未参与排序。"
+      },
+      {
+       "text": "50 30 10 20 40，参与排序的是下标 1 到 3 的元素，排序区间取的是左开右闭的 (begin+1, end-1]",
+       "verdict": "false",
+       "why": "左端点 begin()+1 是被包含的（30 被排进前三位），右端 end()-1 不被包含；实测结果为 50 10 20 30 40，不是原样。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生必须把半开区间约定落到 5 个元素的具体下标上，才能判断哪三个元素参与排序、两个留在原位；三个错项分别对应「起点用错」「右端点算进去」「两端取反」三种真实误读，可用逐元素枚举复核，难度中等偏上。",
+     "currentKnowledgeUse": "对应 coreGoals G2（半开区间 [begin, end)）：知识由背写法变成在具体容器上的下标推演，是本卷最贴近实操的一问。",
+     "estimatedMinutes": 2.5,
+     "verification": "g++ -std=c++17 -Wall -Wextra 实编译运行，编译返回码 0，输出 after sort(begin+1,end-1): 50 10 20 30 40；长度泄答比 1.22（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-04-cpp-079-s0-q4",
+     "action": "重写",
+     "beforeHash": "c8229e45a79df7f932d09593061f96ac2ab2aaf9ecf7a7f78de449556046f20e",
+     "afterHash": "ee2c61a124e3e6c272463452ea484265985a3ed122497bd50798d2f7790ff2e6",
+     "problemCategory": "定义原句识别 / 干扰项明显无关 / 难度低于中等",
+     "changeSummary": "题干由「对空 vector 执行 sort 的结果」升级为在 (a)(b)(c)(d) 四次调用中判别哪一次是未定义行为（问行为类别），干扰项换成「空容器会崩溃」「给迭代器赋非法值」「元素太少无法比较」三种近邻误解，并要求在解析中给出本机实测表现与标准依据的差别。",
+     "independentSolveAfter": "(a) 空容器 begin()==end()，[begin,end) 为空范围，良定义（实测 size=0）；(b) sort(c.begin()+1, c.begin()) 范围首尾颠倒，违反 first<=last，属未定义行为（本机实测异常终止，返回码 3221226356，但表现不作承诺）；(c) d.begin()=d.end() 只是自赋值，仍是空范围，良定义（实测 size=0）；(d) 单元素区间良定义（实测 size=1、值 1）。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "(b) std::sort(c.begin()+1, c.begin()); —— 范围首尾颠倒，超出了 [first, last) 要求 first <= last 的约定",
+       "verdict": "true",
+       "why": "反向区间是本题唯一的未定义行为；本机实测异常终止，标准上属未定义。"
+      },
+      {
+       "text": "(a) std::sort(b.begin(), b.end()); —— 空容器上排序时 begin() 等于 end()，算法会访问无效元素而崩溃；空区间没有元素可比，排序无从下手",
+       "verdict": "false",
+       "why": "空区间在算法做任何比较前就结束，是良定义；实测 (a) 输出 size=0、返回码 0、无崩溃。"
+      },
+      {
+       "text": "(c) 先执行 d.begin() = d.end() 再排序 —— 给迭代器赋了非法值，随后对无效范围排序；迭代器一旦失效，后续解引用都是未定义行为",
+       "verdict": "false",
+       "why": "d 是空容器，begin() 与 end() 本是同一个迭代器，自赋值不使它失效，排序的仍是空范围；实测 (c) 输出 size=0。"
+      },
+      {
+       "text": "(d) std::sort(e.begin(), e.end()); —— 元素太少无法比较，属于未定义行为；只有一个元素时排序无从进行",
+       "verdict": "false",
+       "why": "单元素区间非空且良定义，排序不做任何比较，元素值保持 1；实测 (d) 输出 size=1 value=1。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生要逐个判定四次调用的行为类别，关键在于分清「空范围（良定义）」与「反向范围（未定义）」这一对只差 first<=last 的近邻情形；三个错项都是对未定义行为的常见误解，难度中等偏上。",
+     "currentKnowledgeUse": "对应 coreGoals G4（空 vector 的排序与遍历行为）：知识被用来区分良定义与未定义行为，与「反向区间」对照后才成立。",
+     "estimatedMinutes": 2.5,
+     "verification": "g++ -std=c++17 -Wall -Wextra 实编译运行：(a)(c)(d) 合并程序编译返回码 0、输出 size=0 / size=0 / size=1 value=1、返回码 0；(b) 反向区间程序编译返回码 0、运行异常终止（返回码 3221226356 / 0xC0000374），已在解析中注明该表现不作为标准结论；长度泄答比 1.11（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2026-12-04-cpp-079-s0-q5",
+     "action": "重写",
+     "beforeHash": "a1303943597433ed23bbf3bb9914433a0dd362dfbe178911e9c5c3a72a57ce73",
+     "afterHash": "87d0f3d1af732a00dc5c36d35dfe2207e05fc660d6fe085ee18dd4c9e35867b7",
+     "problemCategory": "难度低于中等 / 同卷结构同构",
+     "changeSummary": "题干由「关于 for (int x : a) 的说法正确的有」改为预测 auto / const auto& / auto& 三段循环串联后的完整输出串，并要求说明第一处修改为何没写回；干扰项换成「按值也写回」「范围 for 不能改容器」「auto& 等同 auto」三种近邻误解。",
+     "independentSolveAfter": "第一段 for (auto s : a) 中 s 是 std::string 副本，改动不写回，a 仍为 {\"x\",\"y\"}，第二段打印 xy；输出 |；第三段 for (auto& s : a) 取到引用，s += \"?\" 把元素改为 {\"x?\",\"y?\"}，末段打印 x?y?。实测 stdout 为 xy|x?y?。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "xy|x?y?：第一个循环的 s 是副本，s += \"!\" 改不到容器里的元素，所以先打印出 xy；第二个循环用 auto& 取到引用，s += \"?\" 直接改到了 a 的元素里，最后打印出 x?y?",
+       "verdict": "true",
+       "why": "实测输出 xy|x?y?，两种循环头的语义判定与写回情况都正确。"
+      },
+      {
+       "text": "x!y!|x?y?：第一个循环虽然按值取 s，但 s += \"!\" 仍会写回容器里的元素；按值遍历与按引用遍历在效果上完全一样，改动都会落到 a 上",
+       "verdict": "false",
+       "why": "auto 是值类型、每轮拷贝一份，改副本动不到容器；实测前半段输出是 xy。"
+      },
+      {
+       "text": "xy|x?y?：因为范围 for 不会修改容器，任何对 s 的修改都不会生效，第二个循环同样不改变 a；auto& 在这里也只是只读绑定，不能改元素",
+       "verdict": "false",
+       "why": "结论碰巧对但理由错：auto& 绑定的是容器元素的引用，实测第三段确实把 a 改成 {\"x?\",\"y?\"}。"
+      },
+      {
+       "text": "xy|xy：auto& 只是按值遍历的另一种写法，与 auto 的效果完全相同，修改 s 只是改了本地副本，两个循环都不会动到容器里的元素",
+       "verdict": "false",
+       "why": "auto& 是引用而非别名写法，实测末段输出为 x?y?，说明第三段改到了容器。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生必须按顺序追踪三种循环头（值拷贝、只读引用、可写引用）下的容器状态变化，才能拼出整行输出串；第三个错项「结论对、理由错」是必须辨析的陷阱，难度中等偏上。",
+     "currentKnowledgeUse": "对应 coreGoals G3（范围 for 遍历并预测完整输出）与 G2（半开区间）：知识用在三段循环的逐轮状态推演上，不再是认出一个结论。",
+     "estimatedMinutes": 2.5,
+     "verification": "g++ -std=c++17 -Wall -Wextra 实编译运行，编译返回码 0、stderr 为空，stdout 为 xy|x?y?；长度泄答比 1.38（≤1.6）。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/politics/politics-145.json",
+   "kind": "node",
+   "nodeId": "politics-145",
+   "taskId": "h6:politics-145#node",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "politics-145-q1",
+     "action": "重写",
+     "beforeHash": "7500e53f2f50e9ac8cf0be52d2f88525f706a6009f10f34ca75b55de87480fca",
+     "afterHash": "fa665309335c017fe26f7f348fe67653a17e31eb4365a22089a9df824e5df3b5",
+     "problemCategory": "定义原句识别 / 干扰项明显无关 / 难度低于中等",
+     "changeSummary": "题干由「商品的两个因素是」改为两个具体事实的连续判断：自用大米（不进入交换）是不是商品、待售机器的使用价值与价值各由什么形成、其价值量由什么决定且与个别劳动时间是否必然相等；干扰项换成「劳动产品即商品」「价值由具体劳动单独创造且等于个别劳动时间」「只有消费品才有使用价值、供求决定价值量」三种近邻误解。",
+     "independentSolveAfter": "商品是用来交换的劳动产品：自用大米不用于交换故不是商品；待售机器是商品，同时有使用价值与价值（使用价值满足需要、价值由抽象劳动形成）；其价值量由生产机器的社会必要劳动时间决定，与该企业实际耗费的个别劳动时间不必然相等。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "自用大米不是商品，因为没有用来交换；机器是商品，同时具有使用价值与价值；其价值量由生产机器的社会必要劳动时间决定，与该企业实际耗费的个别劳动时间不必相等",
+       "verdict": "true",
+       "why": "三问全对：商品的条件是用于交换、二因素缺一不可、价值量由社会必要劳动时间决定。"
+      },
+      {
+       "text": "自用大米是商品，因为它同样耗费了劳动、也具有使用价值；机器不是商品，机器只是生产资料、不直接满足消费需要；机器的价值量由它的使用年限长短决定",
+       "verdict": "false",
+       "why": "劳动产品不等于商品；生产资料同样可作商品；价值量与使用年限无关。"
+      },
+      {
+       "text": "自用大米不是商品，因为它没有进入交换；机器是商品，但它的使用价值与价值都由本企业工人的具体劳动单独创造，价值量就等于本企业实际耗费的劳动时间",
+       "verdict": "false",
+       "why": "价值由抽象劳动形成而非具体劳动；价值量按社会必要劳动时间计算，等于个别劳动时间只是特例。"
+      },
+      {
+       "text": "自用大米不是商品；机器也不是商品，因为只有直接用于消费的劳动产品才谈得上使用价值和价值；机器的价值量由市场供求关系的高低决定",
+       "verdict": "false",
+       "why": "是否直接消费不是商品的条件；供求只影响价格，不决定价值量。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "考生必须连续做三次判断：商品与劳动产品的分界、机器二因素各自的形成来源、价值量决定者与个别劳动时间的关系；三个错项都取自真实易混点（消费用途、具体劳动、供求），不能靠排除异类作答，难度中等。",
+     "currentKnowledgeUse": "对应本节点「商品二因素」当前知识：知识在具体商品判定中连续使用，不再是定义复述；节点稿 coversCurrent 固定 true、不做跨点融合。",
+     "estimatedMinutes": 2.0,
+     "verification": "三问逐条比对教材原理；长度泄答比 1.13（≤1.6）；无计算。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-145-q2",
+     "action": "重写",
+     "beforeHash": "d042803b0b94998a16c7fe4db7b1b9efcba9b1181af04d84ef90332610b1c8ad",
+     "afterHash": "033b960c99ddde8d64ed0722a109f9cd97e2d3ae8a1ffdfebeb086804499570c",
+     "problemCategory": "定义原句识别 / 难度低于中等 / 机器候选为假阳性",
+     "changeSummary": "题干由「决定商品价值量大小的是」改为给社会必要劳动时间 8 小时并列出三个现象（生产率提高一倍、供不应求致价格上涨 20%、某企业个别劳动时间降到 4 小时），要求分别判断价值量与价格如何变化并说明理由；干扰项换成「生产率提高使价值量提高一倍」「供求使价值量提高」「个别劳动时间使价值量变 4 小时」三种可核对的错解。",
+     "independentSolveAfter": "(1) 行业劳动生产率提高一倍→单位商品社会必要劳动时间由 8 小时减为 4 小时→价值量减半；(2) 供求只改变价格，价值量仍由 8 小时决定，价格涨 20% 不改价值量；(3) 个别劳动时间 4 小时低于社会必要劳动时间 8 小时→该企业获超额剩余价值，商品按社会价值出售、价值量不变。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "(1) 生产率提高一倍使单位商品的社会必要劳动时间减半，价值量随之减半；(2) 供求只改变价格、不改变价值量，价格上涨 20% 后价值量仍由 8 小时的社会必要劳动时间决定；(3) 个别劳动时间降到 4 小时只使该企业获得超额剩余价值，商品仍按社会价值出售、价值量不变",
+       "verdict": "true",
+       "why": "三小问分别落在「经由社会必要劳动时间起作用」「供求只作用于价格」「个别价值与超额剩余价值」三条上。"
+      },
+      {
+       "text": "(1) 生产率提高一倍使价值量提高一倍，因为同样的时间里能生产更多商品、每个商品更值钱；(2) 供求使价值量提高 20%，因为价格上涨说明价值本身变大了；(3) 个别劳动时间降到 4 小时后该商品的价值量变为 4 小时",
+       "verdict": "false",
+       "why": "生产率提高使社会必要劳动时间减半、价值量减半；价格上涨属价格现象；个别劳动时间决定的是个别价值。"
+      },
+      {
+       "text": "(1) 生产率提高一倍使单位商品的社会必要劳动时间减少、价值量随之减少；(2) 供不应求使该商品的社会必要劳动时间增加、价值量提高 20%；(3) 个别劳动时间降到 4 小时后该商品按 4 小时的价值量出售",
+       "verdict": "false",
+       "why": "第 (1) 问对；供求不改变社会必要劳动时间与价值量；商品按社会价值出售，不按 4 小时的个别价值出售。"
+      },
+      {
+       "text": "(1) 生产率提高一倍使价值量减半；(2) 供求使价格围绕价值上下波动，属于价格规律，价值量不受供求影响；(3) 个别劳动时间降到 4 小时使该企业按社会价值 8 小时出售，但价值量随之变为 4 小时",
+       "verdict": "false",
+       "why": "第 (1)(2) 问对；第 (3) 问自相矛盾——既按社会价值 8 小时出售，价值量就仍是 8 小时对应的量，不会变成 4 小时。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用；原「非答案选项文本逐字出现在解析【正确】段」的机器候选为假阳性已消解（【正确】段只讲正确项内容）。",
+     "difficultyRationale": "三小问分别要调动三条不同原理，考生必须自己判断劳动生产率是经由社会必要劳动时间起作用、供求只作用于价格、个别劳动时间只形成个别价值；三个错项每条都有具体可复算或可指认的错误（8→4 小时的减半方向、20% 归到价值量、4 小时与 8 小时混用），难度中等偏上。",
+     "currentKnowledgeUse": "对应本节点「价值量的决定因素」当前知识：知识在三个现象的逐条归因中被真实使用；节点稿不做跨点融合。",
+     "estimatedMinutes": 2.5,
+     "verification": "8→4 小时、4 小时 vs 8 小时、20% 三处数值与原理逐条核对；长度泄答比 1.29（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-145-q3",
+     "action": "重写",
+     "beforeHash": "249374a53c0f4fb314bc5c6c64072b6dfbf5fdeb5dc3c6296209f01aa77cc04e",
+     "afterHash": "2096dfef0afbca28b2bc207855bb8ab7863566e7f6da42ef5940871b8fe33279",
+     "problemCategory": "多选三真一假 / 难度低于中等 / 与本卷 q1 泄题",
+     "changeSummary": "题干由「关于具体劳动和抽象劳动，下列判断正确的有」改为给出四个具体劳动过程 (a) 木匠做椅子、(b) 矿工挖矿交厂、(c) 甲厂用时少于行业平均、(d) 同一批工人在两家用时几乎相同，要求逐个过程判断具体劳动与抽象劳动的落点；选项改为两真两假的互斥命题，不再是「三真一假」结构。",
+     "independentSolveAfter": "(a) 具体劳动形成使用价值、抽象劳动形成价值——成立；(c) 甲厂个别价值低于社会价值但按社会价值出售、获得超额剩余价值——成立；(b) 矿石交给工厂前未进入交换，不是商品——不成立；(d) 用时几乎相同只能说个别价值接近，且商品按社会价值出售——不成立。得 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "(a) 中椅子的使用价值由木匠的具体劳动形成，其价值由抽象劳动形成",
+       "verdict": "true",
+       "why": "劳动二重性与商品二因素一一对应，表述准确。"
+      },
+      {
+       "text": "(c) 中甲厂用时少于行业平均，个别价值低于社会价值，但商品仍按社会价值出售，该厂获得超额剩余价值",
+       "verdict": "true",
+       "why": "个别价值与社会价值的口径差别判断正确，超额剩余价值来源正确。"
+      },
+      {
+       "text": "(b) 中矿石交给工厂之前就已经是商品，因为挖矿同样耗费了劳动并具有使用价值",
+       "verdict": "false",
+       "why": "商品须是用来交换的劳动产品；矿石未进入交换，只是劳动产品。"
+      },
+      {
+       "text": "(d) 中两家企业用时几乎相同，两家企业的个别价值与社会价值都必然相等，商品按个别价值出售",
+       "verdict": "false",
+       "why": "「几乎相同」推不出「必然相等」；商品按社会价值出售而非按个别价值出售。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立推导得到的正确集合 {0,1} 一致；多选 2 项、四选项互异、非三真一假；【正确】段与【错项】段逐条覆盖四个选项、与 answers 一致。",
+     "difficultyRationale": "四个选项各自需要一次独立判断（劳动二重性对应、个别价值口径、交换条件、必然性与出售口径），考生必须逐个过程读懂才能定真伪，不再是复述三条结论；与本卷 q1 的二因素定义也不重复，难度中等偏上。",
+     "currentKnowledgeUse": "对应本节点「劳动二重性」当前知识：知识在四个具体生产过程的判断中被真实使用；节点稿不做跨点融合。",
+     "estimatedMinutes": 2.0,
+     "verification": "四个过程逐条核对；长度泄答比 0.99（≤1.6）；无计算。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-145-a1",
+     "action": "微修",
+     "beforeHash": "3c9798baf515eea4ba6780a6c90f73f38980a8b171e9b88df4e544e600b4d130",
+     "afterHash": "f31f4a10f450d79da851cc3db1c5c2cd67e8c4e99b977f1d76d3400b7431618f",
+     "problemCategory": "干扰项错因表述不唯一",
+     "changeSummary": "保留原题与答案，仅把「48 小时」这一错项的错因改写为可唯一复算的表述：「把已实现的 36 小时与 12 小时超额剩余价值相加」（36 + 12 = 48），替换原先「把产量与社会必要劳动时间重复放大，多算了一轮」的歧义措辞；其余三项错因与解析不动。",
+     "independentSolveAfter": "单件按社会价值 6 小时、6 件 → 价值总量 36 小时；企业个别劳动 6 × 4 = 24 小时，差额 12 小时为超额剩余价值。四个选项的错因分别可算出 24（6×4）、30（(4+6)÷2×6）、48（36+12），与选项数值一一对应。得 {1}，与 answers=[1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "24 小时",
+       "verdict": "false",
+       "why": "6 件 × 4 小时 = 24 小时，是个别价值总量，不是按社会价值实现的价值总量。"
+      },
+      {
+       "text": "36 小时",
+       "verdict": "true",
+       "why": "6 件 × 6 小时 = 36 小时社会必要劳动，与 12 小时超额剩余价值相区分。"
+      },
+      {
+       "text": "30 小时",
+       "verdict": "false",
+       "why": "(4+6)÷2 = 5 小时，5 × 6 = 30 小时，是两种劳动时间的混合估算。"
+      },
+      {
+       "text": "48 小时",
+       "verdict": "false",
+       "why": "36 + 12 = 48 小时（12 = 6 × (6−4)），是把已实现的价值总量与超额剩余价值又加了一遍。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立推导得到的正确集合 {1} 一致；单选恰一项、下标 0 起始、四选项互异；三个错项的错因代入后分别得 24、30、48 小时，与选项数值一一对应。",
+     "difficultyRationale": "维持原判：关键推理是分清「价值总量按社会价值计、个别劳动时间只用来算个别价值与差额」两个口径，三个错项各对应一条可复算的错算路径，数值全部对得上，内容判断为中等。",
+     "currentKnowledgeUse": "对应本节点「价值量由社会必要劳动时间决定、个别劳动时间只影响个别价值与获利」这一当前知识，仍需用它选择计算口径才能作答。",
+     "estimatedMinutes": 2.0,
+     "verification": "复算 24 / 30 / 36 / 48 四数与各自错因一一对应；长度泄答比 1.00（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-145-a2",
+     "action": "保留",
+     "beforeHash": "8b52618ef9b3754f350e882a08774fba397caf2e7dfdfc7da582c5c036b9b415",
+     "afterHash": "8b52618ef9b3754f350e882a08774fba397caf2e7dfdfc7da582c5c036b9b415",
+     "problemCategory": "中等以上估计通过",
+     "changeSummary": "按阶段一结论保留：四步算式与三个错因全部可复算、两个比率的分母差别正是本题信息量所在，本轮不作任何改动。",
+     "independentSolveAfter": "剩余价值率 100% → 剩余价值量 = 40 × 100% = 40 万元；利润率 = 40 ÷ (60+40) = 40%。错因复算：40÷60 = 66.7%、60×100% = 60 万元（利润率 60÷100 = 60%）、40÷140 = 28.6%。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "40 万元、40%",
+       "verdict": "true",
+       "why": "m = 40×100% = 40 万元，p′ = 40÷100 = 40%，两式分母不同。"
+      },
+      {
+       "text": "40 万元、66.7%",
+       "verdict": "false",
+       "why": "40 ÷ 60 = 66.7%，用不变资本作分母。"
+      },
+      {
+       "text": "60 万元、60%",
+       "verdict": "false",
+       "why": "60 × 100% = 60 万元，用不变资本乘剩余价值率；其利润率 60 ÷ 100 = 60% 亦错。"
+      },
+      {
+       "text": "40 万元、28.6%",
+       "verdict": "false",
+       "why": "40 ÷ 140 = 28.6%，把可变资本重复计入预付总资本。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；三个错因代入后分别得 66.7%、60 万元/60%、28.6%，与选项数值精确对应。",
+     "difficultyRationale": "维持原判：必须同时用对基数（可变资本）与分母（预付总资本）才能得到两个数，三个错项分别是三种真实错算，内容判断为中等。",
+     "currentKnowledgeUse": "对应本节点「剩余价值率与利润率的区别在分母」这一当前知识，仍需用它选择分母才能作答。",
+     "estimatedMinutes": 2.0,
+     "verification": "复算 40/66.7/60/28.6 四组数值；长度泄答比 0.87（≤1.6）；本轮未改动，前后哈希相同。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-145-a3",
+     "action": "保留",
+     "beforeHash": "5e8787f050ec211554af1e929d0c25fdd1914b4705e99a044117699930c37e9d",
+     "afterHash": "5e8787f050ec211554af1e929d0c25fdd1914b4705e99a044117699930c37e9d",
+     "problemCategory": "中等以上估计通过",
+     "changeSummary": "按阶段一结论保留：一次交易中货币先后执行两个职能、且流通手段与支付手段的分界在钱货是否同时完成，本轮不作任何改动。",
+     "independentSolveAfter": "标价 5000 元是观念上的货币衡量价值 → 价值尺度；付款与提货同时完成 → 流通手段。干扰项复算：贮藏无材料依据、支付手段需钱货分离、跨国结算无从谈起。得 {3}，与 answers=[3] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "流通手段、贮藏手段",
+       "verdict": "false",
+       "why": "材料中货币即刻完成交换，没有退出流通被保存的情形。"
+      },
+      {
+       "text": "价值尺度、支付手段",
+       "verdict": "false",
+       "why": "支付手段以钱货分离为条件，此处钱货同时两清。"
+      },
+      {
+       "text": "支付手段、世界货币",
+       "verdict": "false",
+       "why": "既无赊账，也无国与国之间的结算，两个职能都不成立。"
+      },
+      {
+       "text": "价值尺度、流通手段",
+       "verdict": "true",
+       "why": "标价对应价值尺度，钱货两清对应流通手段。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立推导得到的正确集合 {3} 一致；单选恰一项、下标 0 起始、四选项互异；【正确】段与 answers 指向项一致，【错项】段逐条覆盖其余三项并按内容引用。",
+     "difficultyRationale": "维持原判：须把「标价」与「当场钱货两清」两个时刻分别对应到不同职能，且要靠分界规则排除「支付手段」这一高频错误，内容判断为中等。",
+     "currentKnowledgeUse": "对应本节点「货币职能及其区分」这一当前知识，仍需用它判定具体情境中的职能归属。",
+     "estimatedMinutes": 1.5,
+     "verification": "四职能逐条对应场景核对；长度泄答比 1.00（≤1.6）；本轮未改动，前后哈希相同。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-145-a4",
+     "action": "重写",
+     "beforeHash": "498031d58ab5f3922647800686b99250d66d0de8c3b7d12f49501800f73c4d58",
+     "afterHash": "eac08d8f7165459d24941d98986621c5eef8f17d5365460f5618ce91776b7b2d",
+     "problemCategory": "多选三真一假 / 难度低于中等",
+     "changeSummary": "题干由「关于资本循环与资本周转，下列判断正确的有」改为给出四种资本构成与周转时间情形（①c=60 v=40 3 个月、②c=80 v=20 4 个月、③c=60 v=40 6 个月、④c=40 v=60 3 个月），要求判断周转速度排序与「固定资本比重」这条规律成立的条件；选项改为两真两假的互斥命题，每项都需先算 12÷周转月数。",
+     "independentSolveAfter": "年周转次数：①12÷3=4、②12÷4=3、③12÷6=2、④12÷3=4，故速度排序 ①=④ > ② > ③；①与③固定资本占比同为 60% 而速度不同（4 次对 2 次），说明「固定资本比重越大周转越慢」只在其他条件不变时成立，速度首先由周转时间决定。得 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "②周转 4 个月、年周转 3 次，③周转 6 个月、年周转 2 次，①与④同为 3 个月、年周转 4 次；四者周转速度由快到慢是 ①=④ > ② > ③，周转速度与周转时间成反比",
+       "verdict": "true",
+       "why": "四个年周转次数与排序都由 12÷周转月数算出，且正确指出速度与周转时间成反比。"
+      },
+      {
+       "text": "①与③的固定资本在预付总资本中的占比同为 60%，而①一年周转 4 次、③只周转 2 次，二者速度相同是不可能的；这说明固定资本比重相同只是「其他条件」相同，在周转时间不同时周转速度由周转时间决定",
+       "verdict": "true",
+       "why": "用①与③的对照检验出「固定资本比重」是条件性结论而非唯一因素，判断成立。"
+      },
+      {
+       "text": "④的固定资本占比只有 40%、四者中最低，所以④的资本周转速度最快，比①还快一倍；固定资本比重越小周转越快的规律在这里被直接套用，不必再看周转时间",
+       "verdict": "false",
+       "why": "④与①周转时间同为 3 个月、年周转都是 4 次，速度相同、倍数为 1，不可能快一倍。"
+      },
+      {
+       "text": "②的固定资本占比 80% 最高，所以②的资本周转速度最慢；它比③更慢的原因是固定资本比重大，而不是周转时间更长；这一结论没有核对②与③的年周转次数，方向也弄反了",
+       "verdict": "false",
+       "why": "②年周转 3 次、③年周转 2 次，最慢的是③；③更慢的原因是周转时间 6 个月更长。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立推导得到的正确集合 {0,1} 一致；多选 2 项、四选项互异、非三真一假结构；【正确】段与【错项】段逐条覆盖四个选项、与 answers 一致。",
+     "difficultyRationale": "每项都要先把周转月数换算成年周转次数再判断，两个错误项的错因都能由 12÷月数精确算出（④与①都是 4 次、② 3 次、③ 2 次），不能靠排除荒谬项作答，难度中等偏上。",
+     "currentKnowledgeUse": "对应本节点「资本循环与资本周转」当前知识：知识在「周转时间 → 年周转次数 → 速度排序」与「固定资本比重成立的条件」两步推演中被真实使用；节点稿不做跨点融合。",
+     "estimatedMinutes": 2.5,
+     "verification": "整数复算 12÷3=4、12÷4=3、12÷6=2 与速度排序；长度泄答比 1.22（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-145-c1",
+     "action": "微修",
+     "beforeHash": "41ed22120f77d6839abb404756e23f9294de051326c9aa3e56af73a77ee05c7a",
+     "afterHash": "e0d04b31701c4138fca309c18d52210377272bb362e9497b5483bf033c69e372",
+     "problemCategory": "干扰项错因表述不唯一",
+     "changeSummary": "保留原题与答案，仅把「400%」这一错项的错因改写为可唯一复算的表述：「把剩余劳动时间误按工作日全长 8 小时计算、分母仍用减半后的必要劳动时间 2 小时」（8 ÷ 2 = 400%），替换原先「把工作日误当作随劳动生产率同比例延长」的歧义措辞；其余三项错因与解析不动。",
+     "independentSolveAfter": "生产率提高一倍→劳动力价值减半→必要劳动时间 4→2 小时；工作日 8 小时不变→剩余劳动 6 小时；剩余价值率 = 6 ÷ 2 = 300%。错因复算：4÷4=100%、8÷4=200%、8÷2=400%，与选项数值一一对应。得 {2}，与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "100%",
+       "verdict": "false",
+       "why": "4 ÷ 4 = 100%，是提高前的结果。"
+      },
+      {
+       "text": "200%",
+       "verdict": "false",
+       "why": "8 ÷ 4 = 200%，只把剩余劳动翻倍却漏掉必要劳动时间缩短。"
+      },
+      {
+       "text": "300%",
+       "verdict": "true",
+       "why": "必要劳动 2 小时、剩余劳动 6 小时，6 ÷ 2 = 300%。"
+      },
+      {
+       "text": "400%",
+       "verdict": "false",
+       "why": "8 ÷ 2 = 400%，把剩余劳动时间按工作日全长 8 小时算、分母仍用 2 小时。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导得到的正确集合 {2} 一致；单选恰一项、下标 0 起始、四选项互异；三个错因代入后分别得 100%、200%、400%，与选项数值一一对应。",
+     "difficultyRationale": "维持原判：四步因果链（价值减半→必要劳动缩短→剩余劳动延长→重算比率），链上任一步漏掉都会落到某个错项上，内容判断为较难。",
+     "currentKnowledgeUse": "对应本节点「相对剩余价值以社会劳动生产率提高为条件」这一当前知识，仍需靠它串联四步才能作答。",
+     "estimatedMinutes": 2.5,
+     "verification": "复算 100% / 200% / 300% / 400% 四个数与各自错因；长度泄答比 1.00（≤1.6）。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-145-c2",
+     "action": "保留",
+     "beforeHash": "9eebac924ab5d42f2fb1adc6dba027bef74991a2f84c76cd240b8af68f0a0abf",
+     "afterHash": "9eebac924ab5d42f2fb1adc6dba027bef74991a2f84c76cd240b8af68f0a0abf",
+     "problemCategory": "中等以上估计通过",
+     "changeSummary": "按阶段一结论保留：先换算年周转次数再用 M′ = m′ × n 的三步链条质量好、错因全部可复算，本轮不作任何改动。",
+     "independentSolveAfter": "甲 12÷3 = 4 次、乙 12÷6 = 2 次；剩余价值率相同，年剩余价值率之比 = 4 ÷ 2 = 2 倍。错因复算：未比周转次数=1、6÷4=1.5、只取 4 未与 2 相除=4。得 {2}，与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "甲与乙相等",
+       "verdict": "false",
+       "why": "只比较剩余价值率，忽略周转次数对年剩余价值量的放大作用。"
+      },
+      {
+       "text": "1.5 倍",
+       "verdict": "false",
+       "why": "6 ÷ 4 = 1.5，是周转时间之比，方向与倍数关系相反。"
+      },
+      {
+       "text": "2 倍",
+       "verdict": "true",
+       "why": "4 ÷ 2 = 2，由年周转次数之比得出。"
+      },
+      {
+       "text": "4 倍",
+       "verdict": "false",
+       "why": "只取甲的周转次数 4，未与乙的 2 次相除。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导得到的正确集合 {2} 一致；单选恰一项、下标 0 起始、四选项互异；三个错因代入后分别得 1、1.5、4，与选项数值一一对应。",
+     "difficultyRationale": "维持原判：三步且前后依赖的链条，须自己完成从时间到次数的转换，内容判断为较难。",
+     "currentKnowledgeUse": "对应本节点「年剩余价值率 = 剩余价值率 × 年周转次数」这一当前知识，仍需用它把两个企业换算到同一口径。",
+     "estimatedMinutes": 2.0,
+     "verification": "复算 4 / 2 次与 2 倍；长度泄答比 0.69（≤1.6）；本轮未改动，前后哈希相同。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-145-c3",
+     "action": "保留",
+     "beforeHash": "323bc49faf16fa80f360487f43782dfff64497bb9c3233688f5bd9d9ace058bb",
+     "afterHash": "323bc49faf16fa80f360487f43782dfff64497bb9c3233688f5bd9d9ace058bb",
+     "problemCategory": "中等以上估计通过 / 与本卷 a1 同模板",
+     "changeSummary": "按阶段一结论保留：四步算式完整、三个错因全部可复算，本轮不作任何改动（与 a1 的模板重合问题记录在案，留待后续批次处理）。",
+     "independentSolveAfter": "单件社会价值 8×10 = 80 元，10 件共 800 元；单件个别价值 4×10 = 40 元，差额 40 元，10 件共 400 元。错因复算：40×10=400、80×10=800 全算成超额、400 与 0。得 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "800 元、400 元",
+       "verdict": "true",
+       "why": "80×10=800 总量、40×10=400 差额，两口径分开计算。"
+      },
+      {
+       "text": "400 元、400 元",
+       "verdict": "false",
+       "why": "40×10=400，是用个别价值当价值总量。"
+      },
+      {
+       "text": "800 元、800 元",
+       "verdict": "false",
+       "why": "把全部价值总量都算成超额剩余价值，忽略个别劳动本身也形成价值。"
+      },
+      {
+       "text": "400 元、0 元",
+       "verdict": "false",
+       "why": "既用个别价值当总量，又否认差额存在。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导得到的正确集合 {0} 一致；单选恰一项、下标 0 起始、四选项互异；三个错因代入后分别得 400/400、800/800、400/0，与选项数值一一对应。",
+     "difficultyRationale": "维持原判：须同时保持「总量按社会价值」「超额按差额」两个口径不混用，内容判断为较难。",
+     "currentKnowledgeUse": "对应本节点「价值总量按社会价值、超额剩余价值为差额、两口径不可混用」这一当前知识，仍需用它选择计算口径。",
+     "estimatedMinutes": 2.5,
+     "verification": "复算 80/40/800/400 四个数；长度泄答比 1.06（≤1.6）；本轮未改动，前后哈希相同。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  }
+ ]
+}

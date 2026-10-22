@@ -4,8 +4,8 @@
   "taskId": "h6:probability#keep#2027-W24",
   "assessmentId": "assess-h6-2027-06-20-probability-keep-w24-v1",
   "nodeId": "math-057",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固·周更）。本稿回到「定义与要素」档位但素材全新：三次检验的合格次数、A⊂B 的包含关系、三事件的德摩根、骰子点数和的条件概率、四种事件关系的要素区分；不使用 math-057#0 已用的差事件与运算律原题。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改）：q1 由单选改为两真两假的判断集合（并集不重复计数、补事件是「至少两次不合格」、独立时 P=0.896）；q2 改为两真两假（覆盖「概率相等≠集合相等」的反例与「包含≠互斥」）；q3 改为两真两假的德摩根辨析（否定合取 vs 否定析取）；q5 改为两真两假的互斥判断集合，去掉与兄弟卷重复的「互斥 vs 对立」单选题式与三真一假结构；q4 枚举型条件概率题内容达标，原样保留。",
   "scope": {
     "fingerprint": "3917f995d2ce",
     "scopeVersion": "v1",
@@ -36,36 +36,36 @@
   "questions": [
     {
       "id": "h6-2027-06-20-probability-keep-w24-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务在档案中均未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-06-20-probability-keep-w24-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-06-20-probability-keep-w24-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-06-20-probability-keep-w24-q4",
@@ -75,8 +75,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-20-probability-keep-w24-q5",
@@ -86,19 +86,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 13.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的只读范围（本周回看概率论与数理统计已学范围）与节点目标自编；三次检验与骰子情境均为自拟，未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核（Python 3 + fractions.Fraction）：q1 用「三次中恰有 2 次合格」的 3 个样本点 + 「3 次全合格」的 1 个，核对 A₁A₂∪A₁A₃∪A₂A₃ 覆盖且不遗漏；q2 用 A⊂B 的集合恒等式 AB=A、A∪B=B 验证 P(B−A)=P(B)−P(A)；q3 用德摩根律 (ABC)̄=Ā∪B̄∪C̄ 验证；q4 穷举两枚骰子的 36 个有序结果，筛出和为 8 的 5 个，其中第一枚为 3 的 1 个，得 1/5；q5 逐项验证，并为「互斥不蕴含对立」构造反例（骰子取 1 与取 2，取到 3 时二者都不发生）。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题；正确项下标 2、1、0、3 覆盖 4 个位置；q4 的样本点数为穷举结果，非估算。",
+    "method": "第2版逐题独立复核（Python 3.13，fractions.Fraction 精确计算）：q1 用二项分布精确复算 C(3,2)·(4/5)²·(1/5)+(4/5)³=112/125=0.896，并用样本点逐个核对并集表达式与补事件（补事件是 Ā₁Ā₂ ∪ Ā₁Ā₃ ∪ Ā₂Ā₃ 而非 Ā₁Ā₂Ā₃）；q2 用集合恒等式 AB=A、A∪B=B 推出 P(B−A)=P(B)−P(A)、P(A−B)=0，并以掷骰子 A={1}、B={2} 说明 P(A)=P(B)=1/6 而 A≠B；q3 用德摩根律分别展开 (ABC)̄ 与 (A∪B∪C)̄，并取「A、B 发生而 C 不发生」的样本点说明两事件不同；q4 穷举两枚骰子的 36 个有序结果，筛出和为 8 的 5 个，其中第一枚为 3 的 1 个，得 1/5；q5 逐条验证并为「互斥 vs 对立」「包含 vs 互斥」「可加公式的适用前提」给出会与反例。",
+    "result": "第2版5题答案与解析复核一致：q1→[0,3]、q2→[0,3]、q3→[0,1]、q4→[3]、q5→[0,2]；多选4题均为两真两假、单选1题；四选项互异；正确项平均长÷错项平均长均不超过 1.6；全部落在已学的事件关系与运算范围内。",
     "unverifiedFacts": [
       "本学习线周更任务对应的纸书复习页码未核实，manifest 留空",
       "用户实际薄弱点与错题清单尚未产生，本稿不预写具体错题号"

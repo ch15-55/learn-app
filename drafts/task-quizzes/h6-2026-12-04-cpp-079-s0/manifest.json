@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-079#0",
   "assessmentId": "assess-h6-2026-12-04-cpp-079-s0-v1",
   "nodeId": "cpp-079",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「vector」的最小示例，题稿只测 vector 初始化、sort 与半开区间、范围 for、空 vector 验证，不测 map/set 的细节操作（留给后续小步与二轮稿，本稿不越界）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改）：五题全部实质改写，并解决原 q2「答案 123 已在当日材料里」的泄题问题——新 q2 用的是与材料不同的程序（std::greater<int> 降序 + 三元分隔符），输出 3,2,1 不再抄材料。q1 改为同时比较 a{3} / b(3) / c / d{3,1,2} 四种构造的个数与取值（两真两假多选）；q2 改为预测完整输出并追问「去掉比较器」「改成 for(int x:a) 每元素后加逗号」两种变体；q3 改为在 a{50,30,10,20,40} 上执行 sort(begin+1, end-1) 的具体结果与区间落点；q4 改为在四次调用中判别哪一次是未定义行为（反向区间），并给出本机实测表现与标准依据的差别；q5 改为预测 auto / const auto& / auto& 三种循环头串联后的完整输出。五题均已用 g++ -std=c++17 -Wall -Wextra 真编译真运行，命令与输出写入解析。难度由 1 上调到 2/3，总用时由 5.0 分钟调整为 11.5 分钟；题目 id、assessmentId、taskId、nodeId、scope.fingerprint 均未改动。",
   "scope": {
     "fingerprint": "6ad8f1aea3cc",
     "scopeVersion": "v1",
@@ -27,77 +27,101 @@
     "pageNote": "页码待核实，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "理解 std::vector 初始化列表构造：元素个数与顺序在创建时确定" },
-    { "id": "G2", "text": "会用 std::sort 对 vector 升序排序，理解迭代器半开区间 [begin, end)" },
-    { "id": "G3", "text": "会用范围 for 遍历 vector 并预测完整输出" },
-    { "id": "G4", "text": "知道空 vector 的排序与遍历行为（范围为空、安全返回）" }
+    {
+      "id": "G1",
+      "text": "理解 std::vector 初始化列表构造：元素个数与顺序在创建时确定"
+    },
+    {
+      "id": "G2",
+      "text": "会用 std::sort 对 vector 升序排序，理解迭代器半开区间 [begin, end)"
+    },
+    {
+      "id": "G3",
+      "text": "会用范围 for 遍历 vector 并预测完整输出"
+    },
+    {
+      "id": "G4",
+      "text": "知道空 vector 的排序与遍历行为（范围为空、安全返回）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-04-cpp-079-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-04-cpp-079-s0-q2",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2", "G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-04-cpp-079-s0-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-04-cpp-079-s0-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "执行",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-04-cpp-079-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G3", "G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（「vector」的一个最小示例：初始化、std::sort、范围 for、半开区间说明、空 vector 验证）与节点目标自编；未引用纸书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "g++ -std=c++17 -Wall -Wextra 实编译运行 q2 与 q4 的代码：示例程序实际输出 123；把 a 换成空 vector 后排序无输出、无报错、不崩溃（已实测）。q1 初始化列表语义按标准行为核对（按书写顺序存放、不排序、不固定长度）；q3 复核半开区间约定（begin 指首元素、end 指最后元素的下一位置）；q5 逐项判定值拷贝与引用的区别，确认 int x 为值拷贝、范围 for 不引入排序。未做任何浮点计算，无需 Fraction 复算。",
-    "result": "5 题答案与实测输出/标准行为一致：q2 输出 123、q4 安全返回；四选项互异；单选 4 题、多选 1 题与答案数一致；五题全部落在当日「vector 最小示例」范围内",
+    "method": "阶段二第2版实测复核，全部为 g++ 8.1.0 (MinGW-w64) 真实编译运行：q1 输出 a.size=1 a[0]=3 / b.size=3 b=000 / c.size=0 / d.size=3 d=312；q2 输出 3,2,1 后跟换行；q3 输出 after sort(begin+1,end-1): 50 10 20 30 40；q4 中 (a)(c)(d) 三个程序编译返回码 0、运行输出 size=0 / size=0 / size=1 value=1 且无崩溃，(b) 反向区间程序本机异常终止（返回码 3221226356 / 0xC0000374），标准上仍判为未定义行为、本机表现不作承诺；q5 输出 xy|x?y?。六个源文件编译返回码均为 0、stderr 为空。无需浮点复算。",
+    "result": "5 题答案与实测输出一致，四选项互异；q1、q5 为多选 2 项、其余单选；逐题长度泄答比均 ≤1.6（0.89/0.91/1.22/1.11/1.38）；五题仍落在当日「vector 最小示例」范围内；难度调整为 2/3，逐题用时之和 11.5 分钟与 totalEstimatedMinutes 相等",
     "unverifiedFacts": [
       "自选入门教材的具体版次与页码未核实，manifest 留空",
       "cppreference 网页措辞未逐字核对，半开区间等表述按通行标准语义自编"

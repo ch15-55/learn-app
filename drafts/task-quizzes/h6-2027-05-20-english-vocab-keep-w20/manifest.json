@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W20",
   "assessmentId": "assess-h6-2027-05-20-english-vocab-keep-w20-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为词汇学习线二轮巩固（周保持）的第25份同节点稿，按角度档位分工取「场景应用」档：只测给定中文情境选对动词（reserve/lend/borrow/earn/save 等）的方向与角色核对，词表 H 为全新素材，与前 24 份稿无重合词。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改）：五题全部实质改写，选项全部改为英文、删去中文释义，干扰项换成同语义场近邻词（book/order/hold 与 reserve，pay/pay off/earn out 与 earn/pay）。q1 由「订位选哪个词」改为在「周六晚 7 点四人桌 + 预付定金」场景下比较 reserve/book/hold/order，并追问「先留位稍后确认」时的动词变化；q2 改为两个方向相反的情境各选词并说明说话人角色变化；q3 改为 lend sth to sb 与 lend sb sth 的结构与问句语序辨析，与 q2 的方向角度不重复；q4 改为 earn/pay 与 earn out/pay off 的钱流方向辨析并追问投资收益为何不再是 earn 的用法；q5 由「复述选词方法」改为本任务真实复盘动作的多选（不编造错题、错因分三类为真，凑数标已复盘、升级三轮为假）。自编语境句词表由 6 条扩到 12 条（新增 book/hold/order/pay/pay off/earn out），全部为自编、非真题原文。难度由 1 上调到 2，总用时由 3.5 分钟调整为 8.0 分钟；题目 id、assessmentId、taskId、nodeId、scope.fingerprint 均未改动。",
   "scope": {
     "fingerprint": "c65e404cf2e8",
     "scopeVersion": "v1",
@@ -27,77 +27,101 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能按场景动作方向选对 reserve（预订资源）" },
-    { "id": "G2", "text": "能按主语角色区分 borrow（向内借）与 lend（向外借）" },
-    { "id": "G3", "text": "能按钱流方向区分 earn（流入挣得）与 pay（流出支付），并用目的线索确认 save（储蓄）" },
-    { "id": "G4", "text": "能按二轮巩固要求复看薄弱点与已有错题，不编造错题、不升级三轮" }
+    {
+      "id": "G1",
+      "text": "能按场景动作方向选对 reserve（预订资源）"
+    },
+    {
+      "id": "G2",
+      "text": "能按主语角色区分 borrow（向内借）与 lend（向外借）"
+    },
+    {
+      "id": "G3",
+      "text": "能按钱流方向区分 earn（流入挣得）与 pay（流出支付），并用目的线索确认 save（储蓄）"
+    },
+    {
+      "id": "G4",
+      "text": "能按二轮巩固要求复看薄弱点与已有错题，不编造错题、不升级三轮"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-05-20-english-vocab-keep-w20-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-20-english-vocab-keep-w20-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-20-english-vocab-keep-w20-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-20-english-vocab-keep-w20-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-20-english-vocab-keep-w20-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2", "G3", "G4"],
+      "currentGoals": [
+        "G2",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；词表 H（reserve/lend/borrow/earn/spend/save 六条语境句）为自编，非用户当日真题文章与个人词表",
+    "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；自编语境句词表（12 条：reserve/lend/borrow/earn/spend/save/book/hold/order/pay/pay off/earn out）为自编，非用户当日真题文章与个人词表，非真题原文",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核场景选词：q1 核对「锁定资源＋位子宾语」→reserve；q2 核对「我方借入＋对方笔记」→borrow，并核对 lend 换入后动作方向相反；q3 核对「图书馆（拥有方）作主语＋lend sth to sb」→lend；q4 核对「劳动者主语＋钱流入＋by 手段」→earn，并核对 pay/cost/waste 的钱流方向或主语类别不符；q5 逐项复核「角色→方向→目的线索」选词顺序，错误项「只看中文释义」用 borrow/lend 同译「借」但方向相反证伪。五题共用词表 H。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项下标覆盖 0/1/2/3 四个位置；五题全部落在当日「二轮巩固 · 词汇」范围内",
+    "method": "逐题独立复核（阶段二第2版）：q1 用材料第 1、7、8、9 条排除 book（booked table needs no deposit）、hold（只保留二十分钟）、order（set meal 是点餐），得 reserve；q2 用第 2、3 条判定 (1) borrow、(2) lend 并说明角色互换；q3 逐句判定 (1) lend sth to sb、(2)(3) lend sb sth，问句提前的是 me；q4 用第 4、10 条判定 earn/pay，用第 11、12 条排除 pay off、earn out，并说明投资收益超出材料中 by tutoring 的劳动手段；q5 逐条按本任务「复看薄弱点与已有错题、不编造错题、不升级三轮」判定两个正确项与两个错误项。所有答案都能由给定自编文本唯一推出，未考词表成员身份。",
+    "result": "5 题答案与独立推导一致，四选项互异；q5 为多选 2 项、其余单选；逐题长度泄答比均 ≤1.6；五题仍落在当日「二轮巩固 · 词汇」范围内；难度统一为 2，逐题用时之和 8.0 分钟与 totalEstimatedMinutes 相等",
     "unverifiedFacts": [
       "黄皮书具体页码与真题文章未核实，manifest 留空",
       "本周实际已学词目与已有错题以用户复习记录为准，本稿按巩固任务通用方法设计，不指定具体错题"

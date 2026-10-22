@@ -4,8 +4,8 @@
   "taskId": "h6:english-143#0",
   "assessmentId": "assess-h6-2026-12-23-english-143-s0-v1",
   "nodeId": "english-143",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步为「真题限时训练」基础轮小步1，题稿只测严格计时、错因记录与二次复盘三环节的要素，不测图画作文（english-142）等前序节点。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改）：五题全部实质改写，由「应该怎样做」改为「给定一次真实训练记录后作判断」。q1 给出三篇的计划/实际用时与正确率，要求算总用时 53 与计划 45、定位超时篇目并指出必须记录与无用记录；q2 给出一条缺项的错题记录（只有正确答案与原文、错因写成「感觉」），要求补齐原选择与错因类别并说明回原文要查什么；q3 给出三篇用时（16/27/18 分钟）要求自己算出超时 1/12/3 分钟并完成归因；q4 给出一次重做案例，要求判定是否算通过并指出缺哪一步证据；q5 给出一份不完整的一周训练记录，要求指出缺的两个环节、只能补一个时先补哪个、哪些只是「看起来像做了」。日志与错题记录均为自编示例，题干已注明非真题原文。难度由 1 上调到 2/3，总用时由 5.0 分钟调整为 12.5 分钟；题目 id、assessmentId、taskId、nodeId、scope.fingerprint 均未改动。",
   "scope": {
     "fingerprint": "6caa3077a3e7",
     "scopeVersion": "v1",
@@ -27,77 +27,101 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "严格计时三要素：按规定时间连续完成、记录实际用时、记录各部分分配" },
-    { "id": "G2", "text": "错因记录四要素：正确项、原选择、原文依据、错因类别" },
-    { "id": "G3", "text": "用时分配记录用于定位失控环节，服务错因与复盘" },
-    { "id": "G4", "text": "二次复盘以隔期重做、独立复现原文证据为通过标准" }
+    {
+      "id": "G1",
+      "text": "严格计时三要素：按规定时间连续完成、记录实际用时、记录各部分分配"
+    },
+    {
+      "id": "G2",
+      "text": "错因记录四要素：正确项、原选择、原文依据、错因类别"
+    },
+    {
+      "id": "G3",
+      "text": "用时分配记录用于定位失控环节，服务错因与复盘"
+    },
+    {
+      "id": "G4",
+      "text": "二次复盘以隔期重做、独立复现原文证据为通过标准"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-23-english-143-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-23-english-143-s0-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-23-english-143-s0-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-23-english-143-s0-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-23-english-143-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G4"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（英语一 → 真题限时训练：严格计时、错因与二次复盘）与节点目标自编；q3 训练日志为自编示例，未引用任何纸书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题复核：q1 核对严格计时三要素，对照节点核对点「限时训练应记录实际用时及各部分分配」「无限暂停不能仍记为严格计时」；q2 核对错因记录四要素与三种偷工做法；q3 依自编日志推断复盘对象（回读与定位环节）；q4 核对二次复盘的间隔与通过标准；q5 逐项判定，确认错误项「暂停查词只看分数」与三环节要求矛盾。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「真题限时训练」小节范围内",
+    "method": "逐题独立复核（阶段二第2版）：q1 复算 14+24+15=53、15×3=45、超时 8 分钟并按篇定位 Text 2 超 9 分钟；q2 对照错因记录四要素核对出缺「原选择」与「错因类别」，并给出回原文核对的两步；q3 复算超时 1/12/3 分钟，确认只有 Text 2 属失控；q4 按「隔期 + 遮答案 + 独立复现证据」三条判定不算通过，并指出缺的那一步；q5 按严格计时/错因记录/二次复盘三环节核对缺项与已做对项，确认先补隔期重做。全部为自编示例数据，算式均可外部复算，无浮点抽样。",
+    "result": "5 题答案与独立推导一致，四选项互异；q5 为多选 2 项、其余单选；逐题长度泄答比均 ≤1.6；五题仍落在当日「真题限时训练」小节范围内；难度调整为 2/3，逐题用时之和 12.5 分钟与 totalEstimatedMinutes 相等",
     "unverifiedFacts": [
       "黄皮书中真题限时训练对应的具体真题年份与题号未核实，manifest 留空",
       "「真题限时训练」小节在纸书中的准确段落划分以用户所购版本目录为准"

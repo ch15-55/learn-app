@@ -4,8 +4,8 @@
   "taskId": "h6:cs-121#0",
   "assessmentId": "assess-h6-2026-12-02-cs-121-s0-v1",
   "nodeId": "cs-121",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「以太网」小节，题稿按同节点第 1 份的角度档位定位为「定义与要素」，只测以太网服务特征、MAC 地址要素、MAC 帧类型字段、前导码定位、最短帧长目的，不测交换表学习、集线器与交换机对比（第 2 份及二轮内容）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改）：五题全部实质改写。q1 由「问服务特征定义」改为对一次具体收发过程的四问情景判断（无连接/只丢弃不恢复/不重传/纠错在高层）；q2 由「问 MAC 三要素」改为办公室接入与 VPN 接入两次发帧下的地址归属与全球唯一机制判断；q3 改为对 0x0806、68 字节数据帧的帧长计算、协议分派与交换机泛洪三问；q4 改为 46 字节数据帧的帧长、占线字节与 FCS 覆盖范围计算；q5 改为 10 Mb/s、5 μs/km、2 km 条件下的争用期与帧长下限定量验算（含换速到 100 Mb/s 的后果）。五题难度由 1 上调到 2/3，总用时由 6.5 分钟调整为 11.5 分钟；题目 id、assessmentId、taskId、nodeId、scope.fingerprint 均未改动。",
   "scope": {
     "fingerprint": "c67f6d4e2ecd",
     "scopeVersion": "v1",
@@ -27,78 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "记住传统以太网「无连接、尽最大努力交付」的服务特征" },
-    { "id": "G2", "text": "掌握 MAC 地址三要素：48 位、固化在网卡 ROM、全球唯一" },
-    { "id": "G3", "text": "明确 MAC 帧类型字段的多路分解作用" },
-    { "id": "G4", "text": "分清前导码与 MAC 帧结构：发送硬件加剥、不计入帧长与 FCS" },
-    { "id": "G5", "text": "说出最短帧长的目的：保证发完前能检测到碰撞（帧长时间 ≥ 争用期）" }
+    {
+      "id": "G1",
+      "text": "记住传统以太网「无连接、尽最大努力交付」的服务特征"
+    },
+    {
+      "id": "G2",
+      "text": "掌握 MAC 地址三要素：48 位、固化在网卡 ROM、全球唯一"
+    },
+    {
+      "id": "G3",
+      "text": "明确 MAC 帧类型字段的多路分解作用"
+    },
+    {
+      "id": "G4",
+      "text": "分清前导码与 MAC 帧结构：发送硬件加剥、不计入帧长与 FCS"
+    },
+    {
+      "id": "G5",
+      "text": "说出最短帧长的目的：保证发完前能检测到碰撞（帧长时间 ≥ 争用期）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-02-cs-121-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-02-cs-121-s0-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-02-cs-121-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-02-cs-121-s0-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-02-cs-121-s0-q5",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G5"],
+      "currentGoals": [
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（「3.6 局域网」中「以太网」小节讲解与例题）与节点目标自编；本稿为 cs-121 节点第 1 份稿；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题概念复核：q1 对照「无连接 + 尽最大努力交付」的服务定义，确认三个干扰项分别对应虚电路、逐帧确认、自动恢复三种误加；q2 核对 MAC 地址 48 位/固化/全球唯一三要素，干扰项对应 IPv4 地址、动态地址、长度与位置错误；q3 核对类型字段的多路分解用途（0x0800/0x0806 示例），排除跳数、校验、优先级三种张冠李戴；q4 核对前导码「发送方硬件加、接收方硬件剥、不计帧长与 FCS」，确认 64 字节最短帧长不含前导码；q5 追踪「碰撞信号往返时间 2τ ≤ 帧发送时间」的因果链，确认最短帧长保护的是发送方碰撞检测。",
-    "result": "5题答案与解析复核一致；四选项互异；均为单选，与答案数一致；五题全部落在当日「以太网」小节范围内，正确项下标覆盖 2/0/1/3/2",
+    "method": "逐题独立复核（阶段二第2版）：q1 按「无连接、只丢弃不恢复、不重传、纠错在高层」四条服务特征逐问对照收发过程；q2 用「固化随网卡、IEEE 与厂商两级分配保唯一、MAC 由链路层定而 IP 由网络层定」逐条核对两次接入的源 MAC 与目的地址归属；q3 按 6+6+2+68+4=86 字节复算帧长并确认落在 64～1518 字节内无需填充，确认类型字段只做协议分派、目的 MAC 未命中即泛洪；q4 按 6+6+2+46+4=64 字节复算帧长与占线 72 字节，FCS 覆盖 60 字节；q5 按 τ=5 μs/km×2 km=10 μs、2τ=20 μs 复算争用期，10 Mb/s 下下限 25 字节、64 字节对应 51.2 μs，换速到 100 Mb/s 后 64 字节仅 5.12 μs、帧长下限须升至 250 字节。全部为精确整数运算，无浮点抽样。",
+    "result": "5 题答案与独立推导一致，四选项互异、均为单选；逐题长度泄答比均 ≤1.6；五题仍落在当日「以太网」小节范围内；难度由 1 调整为 2/3，逐题用时之和 11.5 分钟与 totalEstimatedMinutes 相等",
     "unverifiedFacts": [
       "王道指南「以太网」小节在纸书中的准确段落划分与课后习题题号未逐题核实，manifest 留空",
       "类型字段取值 0x0800/0x0806 为通用以太网约定，非教材专属表述"
