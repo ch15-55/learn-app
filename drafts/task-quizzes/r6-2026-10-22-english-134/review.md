@@ -1,10 +1,11 @@
-# 审核：r6-2026-10-22:english-134:理解
+# 审核：r6-2026-10-22:english-134:理解（第 3 版 · 阶段二审改）
 
 - **任务**：张剑黄皮书·英语一历年真题解析（2026年12月初试适用版）· 短篇阅读与定位 · 小步1（难度1，15分钟，状态：未开始）
 - **实际章节**：阅读理解·从真题册第一套的第 1 篇开始 → 短篇阅读与定位；沿书签只精读4句（先找主干，再对照精读解析）；本篇阅读题从第1题起只做1道，回原文画证据
-- **5题总预计用时**：3 分钟（0.35 + 0.65 + 0.65 + 0.65 + 0.7），计入任务时间，约占任务时长 20%
-- **assessmentId**：assess-r6-2026-10-22-english-134-v1（修订号 2，范围指纹 0d27f0cc4a51）
-- **本版修订**：仅压缩小测预计用时（15 分钟任务由 4.4–4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。
+- **5题总预计用时**：4.0 分钟（0.6 + 0.8 + 0.8 + 0.8 + 1.0），计入任务时间，约占任务时长 27%
+- **assessmentId**：assess-r6-2026-10-22-english-134-v1（修订号 3，范围指纹 0d27f0cc4a51）
+- **本版修订（第 2 版）**：仅压缩小测预计用时（15 分钟任务由 4.4–4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。
+- **第3版修订（阶段二审改至考研中等及以上，phase2-rewrite-28 第 2/2 分片）**：五题 manifest 难度标签一律由 1 改为 2（q1–q4 的实际推理量已达中等，原标签偏低）；五题解析统一改写为【正确】【错项】【考点】【复习定位】四段并逐项按内容引用选项——原 q5 用「0 依据……1 依据……2 依据」按位置引用选项，接入方打乱选项顺序后引用会指向错误内容；原 q1、q3 为散文式解析（q3 还把三个错项并成一句「3 项 都是…」，且缺当前知识作用一段），本版按内容逐项给出错因。q1–q5 的题干、选项、答案与自编短文均字节未改。
 
 ## 共同文本
 
@@ -13,10 +14,10 @@
 | 题号 | 当前核心目标 | 融合旧知识 | 旧知识已学证据 | 解题为何需要当前知识 | 答案及校验 |
 |---|---|---|---|---|---|
 | q1 | G1 主旨 | 无 | 无（mastery=0、attempts=0，无已完成任务） | 三个干扰项分别过度绝对、说反学生态度、说反末段让步，须抓住结论限定语才能排除 | 答案 [3]；依据句 But when the goal is deep comprehension of a long, difficult argument, the printed page still holds an advantage 已复核 |
-| q2 | G2 细节定位 | 无 | 无 | 须抓 not because... but because... 结构，识别被否定的前因 | 答案 [2]；依据句 ...but because scrolling invites a quicker, shallower kind of reading 已核对；选项3恰为原文否定项、选项0/1无依据 |
-| q3 | G3 词义推测 | 无 | 无 | landmarks 须据 stable map 与 page forty-two 的比喻关系判断为位置参照点 | 答案 [1]；依据句 A printed page gives a stable map... 与 A screen offers no such landmarks... 已核对 |
-| q4 | G4 段落功能 | 无 | 无 | 须识别段首 None of this means 的限定功能，区分「限定」与「否定」 | 答案 [0]；段内 For short texts... 与 still holds an advantage 两句已圈出核对；选项3说反、选项1无新数据、选项2无依据 |
-| q5 | G2/G5 细节与推断 | 无 | 无 | 三个正确项分置三段，须逐项回文；干扰项把 summarize 误作背诵 | 答案 [1,2,3]；most will insist / stable map 与 no such landmarks / often more convenient 三处已圈出核对 |
+| q2 | G2 细节定位 | 无 | 无 | 须抓 not because... but because... 结构，识别被否定的前因 | 答案 [2]；依据句 ...but because scrolling invites a quicker, shallower kind of reading 已核对；错误项「屏幕上的字更小、更难看清」恰为原文否定项、另两项无依据 |
+| q3 | G3 词义推测 | 无 | 无 | landmarks 须据 stable map 与 page forty-two 的比喻关系判断为位置参照点 | 答案 [1]；依据句 A printed page gives a stable map... 与 A screen offers no such landmarks... 已核对；三个错误项分别对应字面联想（印刷错误、招牌）与无关联想（亮度设置项） |
+| q4 | G4 段落功能 | 无 | 无 | 须识别段首 None of this means 的限定功能，区分「限定」与「否定」 | 答案 [0]；段内 For short texts... 与 still holds an advantage 两句已圈出核对；错误项「全盘否定」说反、「引入新的实验数据」无新数据、「呼吁禁用」无依据 |
+| q5 | G2/G5 细节与推断 | 无 | 无 | 三个正确项分置三段，须逐项回文；干扰项把 summarize 误作 memorize | 答案 [1,2,3]；most will insist / stable map 与 no such landmarks / often more convenient 三处已圈出核对 |
 
 ## 覆盖情况
 
@@ -40,7 +41,9 @@
 
 - 无计算。短文为自编，词数与句长按15分钟轻量任务控制（约130词）。
 - 无歧义：每题答案均有唯一依据句；q3 词义有 map 与 page forty-two 两个句内线索；q4 段落功能有段首信号句与段内回收句双重支持。
-- 选项互异：q1 选项0与2为两种绝对化但错因不同（一切场景更差 vs 完全不适合），q5 四个陈述可逐项独立判定，无同义重复。
+- 选项互异：q1 的两个绝对化错误项错因不同（一切场景更差 vs 完全不适合），q5 四个陈述可逐项独立判定，无同义重复。
+- 长度泄答核对：逐题「正确项平均长 ÷ 错项平均长」为 1.55 / 0.86 / 1.20 / 0.88 / 0.81，均低于 1.6 阈值。
+- 第3版复核：五题解析均按内容引用选项，无位置指代、无跨题指代。
 
 ## 融合说明
 

@@ -4,7 +4,7 @@
   "taskId": "h6:english-134#0",
   "assessmentId": "assess-h6-2026-11-19-english-134-s0-v1",
   "nodeId": "english-134",
-  "revision": 1,
+  "revision": 2,
   "revisionNote": "首版：h6 全程计划预写稿；「短篇阅读与定位」第 1 小步（基础），题稿用自编短文（141 词，标注非真题原文）测主旨、细节定位、段落功能、态度变化与观点句五类基本题型，不考词汇表背诵与语法细节。",
   "scope": {
     "fingerprint": "7c835bf17a39",
@@ -27,80 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "主旨题：综合各段核心对象与收尾评价句概括全文大意" },
-    { "id": "G2", "text": "细节定位：用题干关键词定位证据句，按 not...but 等结构确定重心" },
-    { "id": "G3", "text": "段落功能：判断列举的数据服务于哪句话的主题" },
-    { "id": "G4", "text": "态度与观点：抓 initially/now 等时间对照词；区分字面列举与价值判断句" }
+    {
+      "id": "G1",
+      "text": "主旨题：综合各段核心对象与收尾评价句概括全文大意"
+    },
+    {
+      "id": "G2",
+      "text": "细节定位：用题干关键词定位证据句，按 not...but 等结构确定重心"
+    },
+    {
+      "id": "G3",
+      "text": "段落功能：判断列举的数据服务于哪句话的主题"
+    },
+    {
+      "id": "G4",
+      "text": "态度与观点：抓 initially/now 等时间对照词；区分字面列举与价值判断句"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-19-english-134-s0-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-19-english-134-s0-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-19-english-134-s0-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-19-english-134-s0-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-19-english-134-s0-q5",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（短篇阅读与定位 · 小步1，目标「主旨、段落功能、细节定位」）与节点目标自编；短文为自编材料（141 词），标注「非真题原文」，不冒充黄皮书真题",
-    "materials": "五题共用 sharedText h6-2026-11-19-english-134-s0-text-1（自编短文 Greenhill seed library，非真题原文）"
+    "basis": "依据任务当日 customSource 读范围（短篇阅读与定位 · 小步1，目标「主旨、段落功能、细节定位」）与节点目标自编；短文为自编材料（241 词，第 2 版扩充），标注「自编短文，非真题原文」，不冒充黄皮书真题",
+    "materials": "五题共用 sharedText h6-2026-11-19-english-134-s0-text-1（自编短文 Greenhill seed library，241 词，第 2 版在保留前四段原文的前提下新增第四段，非真题原文）"
   },
   "independentReview": {
-    "method": "逐题独立核对文本证据：q1 复核三段核心对象均为种子图书馆（运作方式、运行情况、价值总结）；q2 证据句 most members joined not to save money but to taste vegetables they could not find in stores，not...but 重心在 but 之后；q3 复核 240 households 与调查句同段且服务于项目运行情况；q4 证据句 initially doubted / now funds 的时间对照；q5 证据句 real value is not the seeds themselves + grow an interest in where food comes from；四个干扰项均在文中无支持句。短文为自编（141 词），与 r6 旧稿阅读材料（reading corners 主题）及本节点二轮稿（h6-2027-01-27-english-134-r2，另编短文）不同。",
-    "result": "5题答案与解析复核一致；四选项互异；全部单选；正确项位置为 1/1/0/0/2，覆盖 3 个不同下标；全部答案可从文本证据直接推出",
+    "method": "逐题回原文核对（英语题无数值计算）：q1 复核四段核心对象均为种子图书馆（运作方式、运行情况、价值总结、第二年的运作细节），新增第四段未引入新的核心对象，主旨判断不变；q2 逐项回原文定位——正确项分别对应第一段 “borrow ... for free ... return new seeds collected from their plants at the end of the season” 与第四段 “lending paper lists of old varieties” / “keeps a notebook of the varieties that have come back each year”；错项一对应第二段 “joined not to save money but to taste vegetables they could not find in stores” 的 not...but 重心被读反，错项二对应第一段 “as supermarkets demanded uniform produce” 被替换成压价；q3 复核第二段的 240 households 与调查句同段且同服务于项目运行情况；q4 复核 “The town council, which initially doubted the project, now funds a small greenhouse” 的方向与时间点，并确认全篇未交代转变动因，故「原文没有写出转变的原因」成立；q5 复核第三段 “real value is not the seeds themselves” 与 “grow an interest in where food comes from” 未受扩写影响。全部解析按内容引用选项，无位置指代。",
+    "result": "五题答案与解析逐条复核一致：q1 答案 [1]、q2 答案 [0,2]、q3 答案 [0]、q4 答案 [0,1]、q5 答案 [2]；四选项互异、无「以上皆是」类选项；单选 3 题各 1 项、多选 2 题各 2 项；长度泄答比 1.14/0.96/1.16/1.06/1.29 全部 ≤ 1.6；单选正确项覆盖下标 1、0、2 三个位置；共享短文 241 词，扩写后仍标注「自编短文，非真题原文」。",
     "unverifiedFacts": [
       "黄皮书对应讲解页码未核实，manifest 留空",
-      "自编短文为教学材料，不代表任何真实事件与真实机构"
+      "自编短文为教学材料，不代表任何真实事件与真实机构",
+      "brief 的题目编号（second step 目标「态度与观点」）在当日 customSource 枚举之外但属张剑黄皮书英语一阅读的标准题型，仍在本节点「短篇阅读与定位」范围内"
     ]
   },
   "prewritten": true,

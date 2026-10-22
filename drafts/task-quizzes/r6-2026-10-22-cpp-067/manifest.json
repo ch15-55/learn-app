@@ -4,7 +4,8 @@
   "taskId": "r6:2026-10-22:cpp-067:理解",
   "assessmentId": "assess-r6-2026-10-22-cpp-067-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：q1 由「排四种阶段顺序」改为「四阶段与各自产物的对应关系」，四个选项为四种错位排布，须逐阶段说出产物才能定位；q2 改为宏展开实测题（宏体括号与实参替换位置的三个可复算错值）；q3 改为读入覆盖初值加两步表达式求值（正确值 14）；q4 改为读入失败时的状态题（第一次提取失败置 a 为 0、第二次提取未执行使 b 保持 9，正确值 9）；q5 由「三真一假」改为编译错误与运行错误的互斥判断集合（2 真 2 假）。五题均以 g++ -std=c++17 -Wall -Wextra 真实编译运行取证，题干标注（C++17）。",
   "scope": {
     "fingerprint": "b766bbf97480",
     "scopeVersion": "v1",
@@ -25,60 +26,80 @@
     "pageNote": "未指定具体文档页码，按规范留空"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能描述从 C++ 源文件到可执行程序的主要阶段" },
-    { "id": "G3", "text": "能读懂任务给定的最小示例程序（cin 读入、cout 输出）" },
-    { "id": "G4", "text": "能根据给定输入预测程序的确定输出" }
+    {
+      "id": "G1",
+      "text": "能描述从 C++ 源文件到可执行程序的主要阶段"
+    },
+    {
+      "id": "G3",
+      "text": "能读懂任务给定的最小示例程序（cin 读入、cout 输出）"
+    },
+    {
+      "id": "G4",
+      "text": "能根据给定输入预测程序的确定输出"
+    }
   ],
   "questions": [
     {
       "id": "r6-2026-10-22-cpp-067-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "r6-2026-10-22-cpp-067-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "r6-2026-10-22-cpp-067-q2",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-22-cpp-067-q3",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3", "G4"],
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.25
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-22-cpp-067-q4",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.25
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "r6-2026-10-22-cpp-067-q5",
       "type": "多选",
       "mode": "概念综合",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
@@ -86,15 +107,15 @@
       "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据节点 cpp-067 的 objective/exercises/pitfalls 与任务当日 customSource 范围自编；未引用任何教程原文，不冒充教材原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python 按整数算术独立复算代码追踪题：q3 输入 '3 4' → a=3,b=4 → a*b=12；q4 输入 '-6 7' → a=-6,b=7 → a*b=-42；核对干扰项来源：7=a+b、34 为字符拼接、0 为误用声明初值、42 为去掉负号、-1 为符号误用，均不等于正确值；并确认 int 至少可表示 -32767..32767，-42 未越界，「编译错误」干扰项不成立。q1/q2/q5 为阶段流程概念题，按事实库第 3 条逐项核对：预处理（#include、翻译单元）→ 编译（检查+目标代码）→ 汇编（目标文件）→ 链接（可执行程序）。",
-    "result": "两道代码追踪题输出与蓝图一致（12、-42），Python 复算 PASS；5 题答案与解析复核一致；四选项互异；单选 1 项、多选 3 项，与答案数一致；五题覆盖所列 G1/G3/G4 全部核心目标；无未学概念（仅用四阶段流程、cin/cout、整数乘法）",
+    "method": "真实编译取证（g++ 8.1.0，Windows，命令均带 -std=c++17 -Wall -Wextra）：(1) 分阶段产物：g++ -E main.cpp -o main.i（翻译单元，文本，约 844 KB）、g++ -S main.cpp -o main.s（汇编代码）、g++ -c main.cpp -o main.o（含机器指令的目标文件）、g++ main.o -o main.exe（可执行程序），四步退出码均为 0；(2) 宏展开题：g++ -std=c++17 -Wall -Wextra q2_macro.cpp -o q2_macro.exe 后实跑输出 16 4，另按错因复算 7=3+1*3+1、12=3*4、9=3*3，与三个错项逐一吻合；(3) 读入覆盖初值题：q3_trace.cpp 实跑输入 3 4 输出 14；(4) 读入失败题：q4_fail.cpp 实跑输入 abc 输出 9，探针 q4_probe.cpp 打印 a=0 b=9 fail=1，错因复算 16=7+9、7=7+0、0=0+0；(5) 编译错误与运行错误题：c1（未声明标识符）编译退出码 1 报 'y' was not declared in this scope；c2（字符串字面量初始化 int）编译退出码 1 报 invalid conversion from 'const char*' to 'int'；c3（数组越界）编译退出码 0 且运行打印 0；c4（整数除零）编译退出码 0、运行时退出码 -1073741676。",
+    "result": "五题答案与解析逐条复核一致：q1 答案 [0]、q2 答案 [2]、q3 答案 [1]、q4 答案 [2]、q5 答案 [0,1]；四选项互异、无「以上皆是」类选项、解析无位置指代；单选 4 题各 1 项、多选 1 题 2 项；任务卷总用时 9.5 分钟等于逐题之和（1.5+2.0+1.5+2.5+2.0）；五题全部落在 G1/G3/G4 内，未引入 STL、类与继承、模板、指针等未在当日范围内的内容。",
     "unverifiedFacts": [
       "cppreference 中文文档及自选教材的具体小节名与页码未核实，manifest 留空",
       "本任务为未来日期预写稿，fingerprint 按 task-index.json 原样取用，当日实际范围以届时任务材料为准"

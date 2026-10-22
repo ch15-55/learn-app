@@ -4,8 +4,8 @@
   "taskId": "h6:english-137#r2",
   "assessmentId": "assess-h6-2027-01-30-english-137-r2-v1",
   "nodeId": "english-137",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为二轮回看，按「适用条件与易混点」档位只测 however/meanwhile/because 的功能辨析、因果直接原因定位、限定语气与限制句识别，素材为全新自编短文 P4，与同节点基础任务短文 P3 不重复。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：仍只测「作者态度与篇章逻辑」节点的二轮回看（转折、因果、例证与语气），材料仍是自编短文 P4，未越到阅读细节推断、完形、新题型与翻译。改动：五题题干全部改写，考点由「信号词叫什么」升级为「信号词管辖到哪一句、限制句压住的是哪一句」；q1 由问 however 的方向改为要求读者自己圈出转折两端并判断两句关系；q2 由定位单一直接原因升级为区分「更早的背景条件」与「直接触发原因」两个层次；q3 由问 meanwhile 单一功能改为与 however 的功能作比较；q4 由泛泛的语气判断升级为必须同时引出三处原文依据才能说准作者的判断；q5 三项真项全部改为要求指出信息范围，错误项换成 For now 句误读，解除了与同卷各题的自泄结构；五题难度由 1 升为 2/3，逐题用时按真实推理量重分配、总和仍为 3.5 分钟。",
   "scope": {
     "fingerprint": "0d1e0a3b4134",
     "scopeVersion": "v1",
@@ -27,66 +27,90 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "辨析 however、because、meanwhile、for now 等信号词的功能" },
-    { "id": "G2", "text": "定位因果链中的直接原因（when funding dried up）" },
-    { "id": "G3", "text": "判断作者语气中的限定与不确定表述（will have to wait）" },
-    { "id": "G4", "text": "识别对乐观信息的限制句（This does not mean…）" }
+    {
+      "id": "G1",
+      "text": "辨析 however、because、meanwhile、for now 等信号词的功能"
+    },
+    {
+      "id": "G2",
+      "text": "定位因果链中的直接原因（when funding dried up）"
+    },
+    {
+      "id": "G3",
+      "text": "判断作者语气中的限定与不确定表述（will have to wait）"
+    },
+    {
+      "id": "G4",
+      "text": "识别对乐观信息的限制句（This does not mean…）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-30-english-137-r2-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.7
     },
     {
       "id": "h6-2027-01-30-english-137-r2-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 0.8
     },
     {
       "id": "h6-2027-01-30-english-137-r2-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.6
     },
     {
       "id": "h6-2027-01-30-english-137-r2-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 0.8
     },
     {
       "id": "h6-2027-01-30-english-137-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G4"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 0.6
     }
   ],
   "totalEstimatedMinutes": 3.5,
@@ -96,11 +120,11 @@
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 however 前后「早期失败→近年改观」的信息方向，并排除「举例」「监管结果」「消费者现状」三处错位；q2 核对 when funding dried up 为倒闭的直接原因，三个干扰项分别对应开头旧问题、无中生有的配送变慢、与倒闭无因果的监管研究；q3 核对 meanwhile 的「并行」功能并与 therefore（顺承）、however（转折）区分；q4 核对 will have to wait 的「尚无定论」语气，其余三项分别与补贴依赖、无时间表、正面进展的原文信息矛盾；q5 逐项核对 however 功能、because 因果、限制句内容，排除「已稳定盈利」（与 search for a profitable model 及倒闭案例矛盾）。全部答案均可由短文 P4 原文唯一推出。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项分布 0/3/2/3 共3个不同位置）、多选1题，与答案数一致；五题全部落在当日「作者态度与篇章逻辑」二轮回看范围内",
+    "method": "本轮逐题以短文 P4 的原句为唯一依据独立判定：q1 把 however 前后两句分别抄出，确认前句给出「早期尝试失败」的判断、后句给出「近三年市内建仓」的进展，并核三个错项（引举例证、缩小判断范围、与前句同一件事）；q2 把 subsidies 句与 funding dried up 句并置，确认后者是直接原因、前者是背景条件，并核三个错项（互不相关、when 只是时间状语、文中没有原因）；q3 并列比较 however 句与 meanwhile 句，确认一个是转折、一个是并行，并核「都相反」「都顺承推出结论」「都是主旨句」三个错项；q4 综合引用配送时间降到三十分钟以内、仍在 search for a profitable model、will have to wait for the next funding cycle 三处，确认作者的判断是「可行但盈利模式未成形、暂不给最终评判」；q5 逐条回到对应原句圈定信号词或限制句所管辖的范围，并核 For now 句误读这一错项。",
+    "result": "5 题答案与解析复核一致；单选 4 题、多选 1 题，答案项数与题型一致；q1—q4 单选正确项分别落在 0、3、1、2 四个不同下标（选项已按「单选答案位置至少覆盖 3 个」排布）；四选项互异；逐题 estimatedMinutes 之和 3.5 与 manifest.totalEstimatedMinutes 及 brief 的 totalQuizMinutes 一致；五题均以短文 P4 的给定原句为依据，未引入原文之外的判断。",
     "unverifiedFacts": [
       "黄皮书对应页码与题号未核实，manifest 留空",
-      "短文 P4 为自编，非用户当日所读纸书原文"
+      "短文 P4 为自编材料（非用户当日真题文章），已在 materials.note 中标明"
     ]
   },
   "prewritten": true,

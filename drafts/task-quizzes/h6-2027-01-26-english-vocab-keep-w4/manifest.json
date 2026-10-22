@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W4",
   "assessmentId": "assess-h6-2027-01-26-english-vocab-keep-w4-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位为「典型错误辨析」（最易混的前缀怎么分），自编词表 G（unfriendly/disagree/preschool/unable/replay/nonstop），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：仍只测「词汇」节点的二轮巩固复看（词缀义分工、词缀义加词根义还原整词、语境中确定核心词义），未越到本节点之外的词性判断框架与真题题型。改动有三：其一，本稿自编词表由「词表 G」改名为「词表 H」——更早的 h6-2026-11-16-english-vocab-keep-w47 已用过「词表 G」且内容不同（两份词表只有 nonstop 一词重合），本稿承接本节点 W2 的词表 E、W3 的词表 F 顺延编号；其二，第 6 条 nonstop 的例句改为自编新句（The express train left at 6 a.m. ...），不再与兄弟稿的航班 nonstop 句重合；其三，五题全部改写：q1 由「un- 固定义」改为在语境中判定 unable 的整词义（区分「不能出席」与「缺乏能力」）；q2 由「比较 re- 与 un-」改为换前缀的反事实检验（replay→unplay 会让原句动作讲不通）；q3 由「pre- 固定义」改为要求把 pre- 落到词根所指现实事物的时间起点上；q4 由「nonstop 等于不停的」改为必须用原句「仍在运行」这一证据锁定「中途没有停靠」并排除三种引申误读；q5 由「三条前缀义项并列」改为四条分属不同机制、每条都要回原句验证的判断。五题难度由 1 升为 2/3，逐题用时按真实推理量重分配、总和仍为 3.5 分钟。",
   "scope": {
     "fingerprint": "02112abd1bb4",
     "scopeVersion": "v1",
@@ -27,65 +27,92 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "分辨 un-、re-、pre-、dis-、non- 的含义分工" },
-    { "id": "G2", "text": "用「词缀义＋词根义」还原整词义并回句验证" },
-    { "id": "G3", "text": "在语境中确定 nonstop、unable 等词的核心词义" }
+    {
+      "id": "G1",
+      "text": "分辨 un-、re-、pre-、dis-、non- 的含义分工"
+    },
+    {
+      "id": "G2",
+      "text": "用「词缀义＋词根义」还原整词义并回句验证"
+    },
+    {
+      "id": "G3",
+      "text": "在语境中确定 nonstop、unable 等词的核心词义"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-26-english-vocab-keep-w4-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.7
     },
     {
       "id": "h6-2027-01-26-english-vocab-keep-w4-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.7
     },
     {
       "id": "h6-2027-01-26-english-vocab-keep-w4-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 0.6
     },
     {
       "id": "h6-2027-01-26-english-vocab-keep-w4-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.7
     },
     {
       "id": "h6-2027-01-26-english-vocab-keep-w4-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 0.8
     }
   ],
   "totalEstimatedMinutes": 3.5,
@@ -95,11 +122,11 @@
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 un-+friendly→「不友好」与原句 but he was just shy 的转折吻合，干扰项 re-/pre-/de- 均与节点易错点对照；q2 核对 re-「再次」（replay 重放）与 un-「否定」的分工，否定解会与「看重放」语境矛盾；q3 核对 pre-「之前」（preschool 学前班）；q4 核对 non-+stop→「不停的、直达的」与 from Beijing to Shanghai 直达语境；q5 逐项核对四条词缀判断，确认 re-≠un- 为错误项。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 1/1/0/3）、多选1题，与答案数一致；五题全部落在词汇二轮巩固的前缀辨析范围内",
+    "method": "本轮逐题按「以给定文本为据」独立判定：q1 用词表 H 第 4 条回句验证 unable＝不能出席，并逐条核三个错项的错因（只取词根 able 的能力义、丢掉 un- 的否定、把 because 从句读成改期）；q2 由第 5 条的动作「看比赛的重放」推出 re- 必须取「再次」，un- 会把播放取消，并核「向前播放」「在之前播放」两个错项分别属于 de- 与 pre- 的义项；q3 由第 3 条推出 pre- 限定的是 school 所指的上学阶段的时间起点；q4 由第 6 条「记者上车时仍在运行」锁定「中途没有停靠」，并核三条由「不停」引申出的误读无原文依据；q5 逐条回原文核对四项，其中「否定类前缀可以互换」与「换 preview 后动词改变」两项的错因已逐句写清。另核对五题选项互异、答案集合完整、解析按内容引用选项、无位置指代。",
+    "result": "5 题答案与解析复核一致；单选 4 题、多选 1 题，答案项数与题型一致；q1—q4 单选正确项分别落在 2、0、3、1 四个不同下标；四选项互异；逐题 estimatedMinutes 之和 3.5 与 manifest.totalEstimatedMinutes 及 brief 的 totalQuizMinutes 一致；五题均以词表 H 的给定原句为唯一依据，未引入词表外的新词。",
     "unverifiedFacts": [
-      "黄皮书词汇部分具体页码未核实，manifest 留空",
-      "用户个人词表实际收录词与本题自编词表 G 的重合度未知，题稿仅按节点已学范围自编"
+      "黄皮书对应页码与题号未核实，manifest 留空",
+      "词表 H 为自编材料（非用户当日真题文章与个人词表），已在 materials.note 与题干中标明"
     ]
   },
   "prewritten": true,

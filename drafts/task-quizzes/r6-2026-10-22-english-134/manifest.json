@@ -4,7 +4,7 @@
   "taskId": "r6:2026-10-22:english-134:理解",
   "assessmentId": "assess-r6-2026-10-22-english-134-v1",
   "nodeId": "english-134",
-  "revision": 2,
+  "revision": 3,
   "prewritten": true,
   "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
   "scope": {
@@ -60,8 +60,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.35
+      "difficulty": 2,
+      "estimatedMinutes": 0.6
     },
     {
       "id": "r6-2026-10-22-english-134-q2",
@@ -73,8 +73,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 0.8
     },
     {
       "id": "r6-2026-10-22-english-134-q3",
@@ -86,8 +86,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 0.8
     },
     {
       "id": "r6-2026-10-22-english-134-q4",
@@ -99,8 +99,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.65
+      "difficulty": 2,
+      "estimatedMinutes": 0.8
     },
     {
       "id": "r6-2026-10-22-english-134-q5",
@@ -113,11 +113,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 4.0,
   "sharedMaterial": {
     "sharedTextId": "r6-2026-10-22-english-134-text-1",
     "sourceType": "自编短文",
@@ -135,8 +135,8 @@
     "materials": "见 sharedMaterial 与各题 materials.sharedText"
   },
   "independentReview": {
-    "method": "逐题回文核对：每题在短文 D 中标出依据句；q2 核对 not because... but because... 结构；q3 依据 stable map 与 page forty-two 验证 landmarks 的语境义；q4 检查段首 None of this means 的限定功能；q5 逐项独立判定四个陈述",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题共用同一文本（sharedTextId r6-2026-10-22-english-134-text-1）且五处 materials.sharedText 逐字一致；答案均可从文本及一步合理推理得出",
+    "method": "阶段二本轮逐题回文核对短文 D：q1 以末段 “when the goal is deep comprehension of a long, difficult argument, the printed page still holds an advantage” 与 “For short texts and quick lookups they are often more convenient” 两句并置确定主旨的限定边界；q2 核对 not because… but because… 结构（真正原因在 but 之后）；q3 依据 stable map / page forty-two / no such landmarks 验证 landmarks 的语境义；q4 检查段首 “None of this means…” 与 “But when…” 两处信号句的限定与收束功能；q5 逐项独立判定四个陈述，并核对原解析中的位置指代（0/1/2）已全部改为按内容引用。",
+    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题共用同一文本（sharedTextId r6-2026-10-22-english-134-text-1）且五处 materials.sharedText 逐字一致；答案均可从文本及一步合理推理得出；五题难度标签统一为 2",
     "unverifiedFacts": [
       "真题册年份、套次、篇号与书签位置未核实，manifest 留空",
       "个人词表内容未提供，本稿未按词表命题"
@@ -148,5 +148,5 @@
     "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用；本稿为预写稿，若当日实际提供的真题原文与本稿自编短文不一致，须据真题原文重命题并升 revision",
     "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
   },
-  "revisionNote": "本次仅压缩小测预计用时（15 分钟任务由 4.5 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。"
+  "revisionNote": "第3版（阶段二审改至考研中等及以上，phase2-rewrite-28 第 2/2 分片）：五题 manifest 难度标签一律由 1 改为 2（q1–q4 实际推理量已达中等，原标签偏低）；五题解析全部改写为【正确】【错项】【考点】【复习定位】四段并逐项按内容引用选项——q5 原文用「0 依据……1 依据……2 依据」按位置引用选项，接入方打乱选项顺序后引用会指向错误内容，本版改为按内容引用；q1、q3 由散文式解析改为同一四段结构（q3 原把三个错项并成一句「3 项 都是…」，且缺当前知识作用一段），推导、证据与答案均未改。q1–q5 的题干、选项、答案与短文（r6-2026-10-22-english-134-text-1）字节未改。"
 }

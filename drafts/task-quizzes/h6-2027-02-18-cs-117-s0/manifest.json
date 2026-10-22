@@ -4,7 +4,7 @@
   "taskId": "h6:cs-117#0",
   "assessmentId": "assess-h6-2027-02-18-cs-117-s0-v1",
   "nodeId": "cs-117",
-  "revision": 1,
+  "revision": 2,
   "revisionNote": "首版：h6 全程计划预写稿；本小步只读「设备分配」的本小节讲解与例题，题稿只测设备分配的数据结构、独占/共享分类、安全分配方式与设备独立性，不测缓冲与 SPOOLing（后续小步内容，cs-117#r2 二轮稿再覆盖）。",
   "scope": {
     "fingerprint": "ab36e1bd1ece",
@@ -27,77 +27,99 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说明设备控制表（DCT）的构成及 DCT→COCT→CHCT 指针链" },
-    { "id": "G2", "text": "区分独占设备与可共享设备，并说明打印机/磁盘的归属" },
-    { "id": "G3", "text": "说明安全分配方式「请求即阻塞」及其对死锁条件的破坏" },
-    { "id": "G4", "text": "说明设备独立性：逻辑设备名与物理设备名经 LUT 映射" }
+    {
+      "id": "G1",
+      "text": "说明设备控制表（DCT）的构成及 DCT→COCT→CHCT 指针链"
+    },
+    {
+      "id": "G2",
+      "text": "区分独占设备与可共享设备，并说明打印机/磁盘的归属"
+    },
+    {
+      "id": "G3",
+      "text": "说明安全分配方式「请求即阻塞」及其对死锁条件的破坏"
+    },
+    {
+      "id": "G4",
+      "text": "说明设备独立性：逻辑设备名与物理设备名经 LUT 映射"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-18-cs-117-s0-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-18-cs-117-s0-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-18-cs-117-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-18-cs-117-s0-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-18-cs-117-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G3", "G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第5章 输入输出管理 → 「设备分配」本小节讲解与例题）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 DCT 字段（标识、状态、等待队列、指向 COCT 的指针）与三个干扰项的错域（作业表/空闲空间/代码存放）；q2 核对独占/共享分类与打印机、磁盘的典型归属；q3 核对安全分配「请求即阻塞」破坏「请求与保持」死锁条件的机制，并确认干扰项描述的是不安全分配；q4 核对逻辑设备名—LUT—物理设备映射；q5 逐项判定，错误项「设备分配表取代 DCT」与两表分工矛盾。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题；五题全部落在当日「设备分配」小节范围内，无数学数值需 Fraction 复算",
+    "method": "逐题独立复核（408 概念题，无数值需复算）：q1 按教材「设备分配中的数据结构」逐条核对 DCT/COCT/CHCT 三级表的字段与查找路径，两个错项分别错在「查表起点与分配对象」（把设备请求改分给控制器下别的设备）与「把 DCT 与作业控制表混为一谈」；q2 保留原题并复核打印机（独占，输出不可交叉）与磁盘（可共享，按块调度）的归属；q3 保留原题并复核安全分配「请求即阻塞」破坏死锁「请求与保持」条件的机制；q4 按「逻辑设备名 → LUT → 物理设备」的映射链核对：改映射属系统侧操作，程序侧无须改；登记设备不等于 LUT 映射自动更新；程序写死物理设备名即失去设备独立性；q5 按「等待队列逐设备、登记在 DCT；分配须逐级确认设备→控制器→通道」核对两个错项。",
+    "result": "五题答案与解析逐条复核一致：q1 答案 [0,2]、q2 答案 [2]（保留）、q3 答案 [0]（保留）、q4 答案 [0]、q5 答案 [0,1]；四选项互异、无「以上皆是」类选项、解析无位置指代；单选 3 题各 1 项、多选 2 题各 2 项；长度泄答比 1.42/1.09/1.10/0.87/1.33 全部 ≤ 1.6；任务卷总用时 9.0 分钟等于逐题之和（2.0+1.5+1.5+2.0+2.0）；五题全部落在当日「设备分配」小节范围内。",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空",
       "「设备分配」小节在纸书中的准确段落划分以用户所购版本目录为准"

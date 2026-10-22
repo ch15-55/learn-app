@@ -4,8 +4,8 @@
   "taskId": "h6:cs-088#r2",
   "assessmentId": "assess-h6-2027-03-22-cs-088-r2-v1",
   "nodeId": "cs-088",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本轮回看「哈夫曼树与编码」的适用条件与易混点，题稿覆盖贪心合并的选择规则、结点数与度的结构前提、前缀码条件、最优性不等于前缀性四条，角度档位 2（成立条件与前提），权值集合与基础稿 h6-2027-02-03-cs-088-s0 全部换新。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质审改）：q2 由「每一步应当合并的是哪两棵子树」的规则原句识别题改为条件辨析题——对权值 {2,3,4,9}，若第一轮错误地合并 2 与 4 而非当前最小的 2 与 3，考察所得树的 WPL、结点度、前缀性与叶深度四个后果；difficulty 由 2 改为 3，mode 由「概念」改为「推断」。q1、q3、q4、q5 的题干、选项、答案未动，解析按阶段一意见补出可复现的推导：q1 补出 93、95 两条完整合并序列与叶深度，q3 把「8 个」的错误来源改写成可复现的数法（9−1=8 或 2n−2），q4 列全 6 对前缀比较，q5 补出 A/B/C 三字符的平均码长可核算对比（14/11 与 2）。题目范围、scope.fingerprint 与 assessmentId 均未变。",
   "scope": {
     "fingerprint": "c4bd08b6a259",
     "scopeVersion": "v1",
@@ -27,77 +27,101 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "掌握贪心合并的前提：每轮取当前根权值最小的两棵子树，共合并 n−1 次" },
-    { "id": "G2", "text": "说明哈夫曼树的结构前提：度为 0 或 2，n 个叶子配 n−1 个内部结点" },
-    { "id": "G3", "text": "理解前缀码的成立条件：任一码字都不是另一码字的前缀" },
-    { "id": "G4", "text": "区分「前缀性」与「平均码长最短」，说明最优性的来源" }
+    {
+      "id": "G1",
+      "text": "掌握贪心合并的前提：每轮取当前根权值最小的两棵子树，共合并 n−1 次"
+    },
+    {
+      "id": "G2",
+      "text": "说明哈夫曼树的结构前提：度为 0 或 2，n 个叶子配 n−1 个内部结点"
+    },
+    {
+      "id": "G3",
+      "text": "理解前缀码的成立条件：任一码字都不是另一码字的前缀"
+    },
+    {
+      "id": "G4",
+      "text": "区分「前缀性」与「平均码长最短」，说明最优性的来源"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-03-22-cs-088-r2-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照中 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本轮为预计二轮，基础轮尚未确认完成，按规范不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-03-22-cs-088-r2-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-03-22-cs-088-r2-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-22-cs-088-r2-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-03-22-cs-088-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2", "G3", "G4"],
+      "currentGoals": [
+        "G2",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮回看范围（数据结构 → 哈夫曼树与编码，适用条件与易混点）自编；未引用纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "写临时 Python 脚本（v13_t4.py）真实模拟：用堆按「取最小两棵」对权值 {3,5,8,11,14} 做四轮合并，得内部结点权值序列 8、16、25、41，和为 90；脚本同时输出各叶深度（3、5 为 3 层，8、11、14 为 2 层），逐叶回算 11×2+14×2+8×2+3×3+5×3=90，与内部结点之和一致；另用「取最大两棵」的规则跑出 137，用「3 与 8 先合并」的错序跑出 93、用「5 与 8 先合并」的错序跑出 95，作为三个干扰项的可复现来源；q3 由合并次数 n−1 推内部结点数；q4 用程序对四组码字两两做 startswith 检查，只有 0、10、110、111 组无前缀关系。",
-    "result": "脚本输出与题稿一致：q1=90（干扰 93、95、137 各有可复现的错序）；q2 选「当前权值最小的两棵子树」；q3 内部结点 4 个；q4 唯一前缀码为 0、10、110、111；q5 正确项 A、B、C，错误项为「前缀性即最优」",
+    "method": "阶段二逐题用 Python 复算（build/p2r34/huff.py，heapq 真实模拟哈夫曼合并并回算叶深度）：q1 权值 {3,5,8,11,14} 得内部结点序列 8、16、25、41，WPL=90，逐叶 11×2+14×2+8×2+3×3+5×3=90；把首轮改成合并 3 与 8 得内部结点 11、16、25、41（WPL=93），改成合并 5 与 8 得 13、14、27、41（WPL=95），两条错序与题稿干扰值逐一对上。q2 权值 {2,3,4,9} 正确合并得 5、9、18，WPL=32、叶深 2:3、3:3、4:2、9:1；首轮改成合并 2 与 4 得 6、9、18，WPL=33、叶深 2:3、3:2、4:3、9:1。q3 由 5−1=4 次合并得内部结点 4、总结点 9。q4 用程序对四组码字两两做前缀检查：第 1 组无违规，第 2、3 组各 6 对违规，第 4 组 2 对违规（01→011、10→100）。q5 权值 {8,2,1} 合并 1+2=3、3+8=11，WPL=14，叶深 A:1、B:2、C:2，等长编码平均 2 位、哈夫曼平均 14/11≈1.27。另计算五题正确项平均长度 ÷ 错项平均长度：0.857 / 1.227 / 1.000 / 0.923 / 1.050，均 ≤1.6。",
+    "result": "5 题答案与解析复核一致：q1→[3]（90）、q2→[0]（WPL=33）、q3→[2]（4 个）、q4→[0]、q5→[0,1,2]；四选项互异；单选 4 题、多选 1 题，正确项个数与 answers 长度一致；答案位置覆盖 0/1/2/3；五题均落在「哈夫曼树与编码」范围内。",
     "unverifiedFacts": [
       "王道指南「贪心合并」「前缀码」小节的页码与例题题号未核实，manifest 留空",
       "该节点在纸书中的小节切分以用户所购版本目录为准"

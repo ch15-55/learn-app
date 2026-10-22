@@ -4,8 +4,8 @@
   "taskId": "h6:cs-104#0",
   "assessmentId": "assess-h6-2026-12-11-cs-104-s0-v1",
   "nodeId": "cs-104",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 5.1 CPU基本结构中「取指执行」的本小节讲解与例题，题稿只测取指通路的寄存器次序与 PC/IR 职责，不测微程序控制与数据通路的多周期时序。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：仍只测「取指执行」小节的取指通路次序、PC/IR/MDR 职责与 PC 自增量，未引入微程序控制与数据通路时序。改动：q1 题干补上「按字节编址、地址与数据分经两条总线」的条件，使通路次序必须由「MAR 只接地址总线、MDR 只接数据总线」推出；q4 题干补上「按字节编址」，使 PC 自增量可判定；q1—q5 解析重写，逐项错因写明违反哪条原则，q1/q3 补总线层信息与 IR/MDR 的差别，q2 补「IR 地址码到执行阶段才生效」，q4 补 0x1000/0x1004 的可核数字对照与变长情形，q5 补「执行阶段要访存几次取决于操作码与寻址方式」的机制与 ADD X, 5 的例子。五题难度统一由 1 升为 2（简单题已废止），用时估计按真实推理量重分配，逐题之和仍为 3.0 分钟。",
   "scope": {
     "fingerprint": "023250be1104",
     "scopeVersion": "v1",
@@ -27,66 +27,91 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "记住取指通路的寄存器次序 PC→MAR→主存→MDR→IR，理解地址先出、数据后回" },
-    { "id": "G2", "text": "分清 PC、IR、MDR 的职责：地址、当前指令、数据" },
-    { "id": "G3", "text": "理解 PC 自增量等于本条指令长度，取指后指向下一条指令" },
-    { "id": "G4", "text": "分清取指阶段取指令与执行阶段可能取操作数的分工" }
+    {
+      "id": "G1",
+      "text": "记住取指通路的寄存器次序 PC→MAR→主存→MDR→IR，理解地址先出、数据后回"
+    },
+    {
+      "id": "G2",
+      "text": "分清 PC、IR、MDR 的职责：地址、当前指令、数据"
+    },
+    {
+      "id": "G3",
+      "text": "理解 PC 自增量等于本条指令长度，取指后指向下一条指令"
+    },
+    {
+      "id": "G4",
+      "text": "分清取指阶段取指令与执行阶段可能取操作数的分工"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-11-cs-104-s0-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.7
     },
     {
       "id": "h6-2026-12-11-cs-104-s0-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2", "G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.6
     },
     {
       "id": "h6-2026-12-11-cs-104-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 0.5
     },
     {
       "id": "h6-2026-12-11-cs-104-s0-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.7
     },
     {
       "id": "h6-2026-12-11-cs-104-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3", "G4"],
+      "currentGoals": [
+        "G1",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 0.5
     }
   ],
   "totalEstimatedMinutes": 3.0,
@@ -96,8 +121,8 @@
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立核对取指微操作序列：q1 按 MAR 接地址总线、MDR 接数据总线的连接关系确认通路为 PC→MAR→主存→MDR→IR，其余三项均为寄存器位置对调或起点错误；q2、q3 按「PC 管地址、IR 管指令、MDR 管数据」三行职责判定；q4 按「PC 增量=指令字节数」分别验证 1/2/4 字节指令下 PC 的落点，确认「加 1」只在单字节指令成立；q5 逐项核对取指/执行阶段的分工与 PC 自增依据。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；q1 四项均由同一组寄存器排列而成，仅次序不同，答案唯一；五题均在「取指执行」小节范围",
+    "method": "本轮逐题独立复核：q1 按「PC 的内容进 MAR → MAR 经地址总线选中主存 → 指令经数据总线进 MDR → MDR 送 IR」逐段核对四条通路，确认只有「PC→MAR→主存→MDR→IR」既满足地址先出、数据后回，又满足 MAR 只接地址总线、MDR 只接数据总线；三条错项分别对应「数据总线寄存器送出地址」「起点是 MAR 且 IR/MDR 顺序颠倒」「拿尚未装入的 IR 当地址来源」；q2 按顺序执行时地址由 PC 自增、IR 地址码属操作数字段到执行阶段才生效判定；q3 按 IR 在取指结束即固定、MDR 随时被访存结果覆盖这一差别核对四个寄存器角色；q4 用 4 字节指令、当前地址 0x1000 复算：取指后 PC=0x1004，按「加 1」则 PC=0x1001 落在指令第 2 个字节上，据此判「加 1 与指令长度无关」只在 1 字节指令时成立；q5 按取指取指令、执行取操作数逐项判定，并用 ADD X, 5 说明执行阶段必须再访存取数。",
+    "result": "5 题答案与解析复核一致；单选 4 题、多选 1 题，答案项数与题型一致；q1—q4 单选正确项分别落在 1、3、0、2 四个不同下标；四选项互异；逐题 estimatedMinutes 之和 3.0 与 manifest.totalEstimatedMinutes 及 brief 的 totalQuizMinutes 一致；五题仍全部落在「取指执行」小节范围内。",
     "unverifiedFacts": [
       "王道指南 5.1 节页码与课后习题题号未核实，manifest 留空",
       "CPU 内部是否采用单总线结构影响微操作条数，本稿只按通用寄存器传送关系判定，不指定具体总线结构"

@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-073#r2",
   "assessmentId": "assess-h6-2026-12-17-cpp-073-r2-v1",
   "nodeId": "cpp-073",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本小步只回看「字符串基础」的适用条件和易混点，题稿只测 cin>> 的空白分界、末字符下标 size()-1、string 赋值复制独立性、getline 的选用前提；同节点首份稿（h6-2026-11-13-cpp-073-s0）已考 getline 最小示例与 size 长度语义，本稿素材全新（ab cd 输入、abcd 下标、地址整行）不重复。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：仍只测「字符串基础」二轮回看的四个小点（cin>> 的空白分界、末字符下标、string 赋值的复制独立性、按「空白是否属于内容」选用读取方式），未越到回文、词频预处理、子串查找与字符串流。改动：q1 由「读一个词」改为同一次输入里连续两次提取并追问两个长度，四个选项按可核数值给出；q2 由「末字符下标」改为四个下标写法的合法性判断，并把 s[s.size()] 的行为按 C++11 起的规定更正为「合法但取到结尾空字符」、把 s.at(s.size()) 的行为更正为「抛 std::out_of_range」；q3 由「两个对象的复制」改为三个对象、含一次按字符修改的情形；q4 由「读地址选哪个方式」改为需要先定读取粒度、再设计切分步骤的情境题，并与兄弟稿 s0 的命题错开；q5 三条待判项分属分隔符参数、换行边界与动态长度三个不同机制；核心目标 G2 的表述按 C++11 起的标准行为作了更正；五题难度由 1 升为 2/3，逐题用时按真实推理量重分配、总和仍为 3.0 分钟。",
   "scope": {
     "fingerprint": "c184be33fa66",
     "scopeVersion": "v1",
@@ -27,66 +27,90 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "掌握 cin>> 的空白分界前提：读到第一个空白停止，空白不进入字符串" },
-    { "id": "G2", "text": "掌握末字符定位：下标 0 起始，最后一个字符是 s[size()-1]，s[size()] 属越界" },
-    { "id": "G3", "text": "理解 string 赋值是内容复制：复制后两个对象独立变化" },
-    { "id": "G4", "text": "能按「空白是否属于内容」选用 getline 或 cin>>，并知道 getline 的默认结束标志" }
+    {
+      "id": "G1",
+      "text": "掌握 cin>> 的空白分界前提：读到第一个空白停止，空白不进入字符串"
+    },
+    {
+      "id": "G2",
+      "text": "掌握末字符定位：下标 0 起始，最后一个字符是 s[size()-1]；s[size()] 自 C++11 起合法但取到的是结尾空字符，s.at(s.size()) 会抛 std::out_of_range"
+    },
+    {
+      "id": "G3",
+      "text": "理解 string 赋值是内容复制：复制后两个对象独立变化"
+    },
+    {
+      "id": "G4",
+      "text": "能按「空白是否属于内容」选用 getline 或 cin>>，并知道 getline 的默认结束标志"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-17-cpp-073-r2-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.6
     },
     {
       "id": "h6-2026-12-17-cpp-073-r2-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.6
     },
     {
       "id": "h6-2026-12-17-cpp-073-r2-q3",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 0.6
     },
     {
       "id": "h6-2026-12-17-cpp-073-r2-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 0.6
     },
     {
       "id": "h6-2026-12-17-cpp-073-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G4"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 0.6
     }
   ],
   "totalEstimatedMinutes": 3.0,
@@ -96,10 +120,11 @@
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行并以管道喂入定答案：q1 输入 ab cd 时 cin>> 版本输出 2；q3 复制拼接程序输出 ab abc。概念题逐项对照语言规则复核：cin>> 空白分界、末字符下标 size()-1（s[size()] 越界不可依赖）、string 赋值为内容复制、getline 默认以换行为结束标志、size() 随内容变化；干扰项各对应 getline 误用、负下标、别名误认等真实误判。",
-    "result": "5 题答案与解析复核一致；q1 实测 2（ab cd）、q3 实测 ab abc；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「字符串基础」二轮回看范围内，与首份稿无题干重复",
+    "method": "本轮逐题真编译真运行核对（g++ MinGW-W64 8.1.0，-std=c++17 -Wall -Wextra）：q1 以标准输入重定向喂入 No 12 Road，实测输出 No|12|2:2；q2 对 abcde 实测 s[s.size()-1]=e、s[s.size()] 为结尾空字符、s.at(s.size()) 抛 std::out_of_range、s[s.length()-2]=d；q3 实测输出 ab Xb abc；q4 以标准输入重定向喂入 Room 101, Building A，实测 getline 读到整行、find 返回 8、切出 Room 101 与 Building A，而两次 cin>> 提取得到的是 Room 与 101,；q5 实测 getline(cin, s, ';') 读 second;part 得到 second、长度 6（分号被丢弃），getline(cin, s) 读 hello world 得 size=11，两次 s += \"ab\" 后长度增加 4。",
+    "result": "5 题答案与解析复核一致；单选 4 题、多选 1 题，答案项数与题型一致；q1—q4 单选正确项分别落在 1、2、0、0 四个下标中的三个不同位置（覆盖 3 个，满足「至少 3 个」）；四选项互异；逐题 estimatedMinutes 之和 3.0 与 manifest.totalEstimatedMinutes 及 brief 的 totalQuizMinutes 一致；五题仍全部落在「字符串基础」二轮回看范围内。",
     "unverifiedFacts": [
-      "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空"
+      "自选 C++ 入门教材对应页码未核实，manifest 留空",
+      "本题所用代码片段与输入数据均为自编，按 C++17 行为判定，不冒充教材原题"
     ]
   },
   "prewritten": true,

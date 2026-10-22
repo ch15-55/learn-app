@@ -4,8 +4,8 @@
   "taskId": "h6:net#keep#2027-W16",
   "assessmentId": "assess-h6-2027-04-23-net-keep-w16-v1",
   "nodeId": "cs-118",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 5 份角度（场景应用）编写：五题各给一个具体情境（视频会议偏差、局域网拷贝提速、抓包找字段、卫星链路装满管道、一次 HTTP 请求），从情境选对判断与做法，数值（240 ms/10 Mb/s/300000 B）与既有稿全部不同。",
+  "revision": 3,
+  "revisionNote": "第3版（阶段二审改至考研中等及以上，phase2-rewrite-28 第 2/2 分片）：实质重写 q3——由「目的 IP 地址在哪层首部」的记忆定位题改为机制判断题，给出「帧目的 MAC 逐跳变化、分组目的 IP 始终不变」的抓包现象，要求区分逐跳字段与端到端字段，三个错项分别对应「MAC 是端到端」「IP 是逐跳」「首部变化等于分组拆分」三条真实误解路径；答案由 [1] 改为 [1]（位置不变、文本全换），单选答案位置为 2、0、1、2 四处。q1、q4、q5 微修：把散文式解析整理为【正确】【错项】【考点】【复习定位】四段并逐项按内容引用选项，判定内容与原解析一致（q1 另按阶段一要求把「排队时延随负载波动、与空闲/繁忙不变相矛盾」的排除过程写得更可检验）；q2 题干、选项、答案、解析字节未改。",
   "scope": {
     "fingerprint": "4b62d645947b",
     "scopeVersion": "v1",
@@ -27,77 +27,99 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "在具体情境中判断哪类时延占主导并选择有效优化手段" },
-    { "id": "G2", "text": "在封装结构中定位各层控制信息（IP 地址在哪层首部）" },
-    { "id": "G3", "text": "在场景中运用带宽时延积判断装满链路管道所需的数据量" },
-    { "id": "G4", "text": "在一次真实请求的情境中判断封装/解封装与对等层逻辑通信的正确描述" }
+    {
+      "id": "G1",
+      "text": "在具体情境中判断哪类时延占主导并选择有效优化手段"
+    },
+    {
+      "id": "G2",
+      "text": "在封装结构中定位各层控制信息（IP 地址在哪层首部）"
+    },
+    {
+      "id": "G3",
+      "text": "在场景中运用带宽时延积判断装满链路管道所需的数据量"
+    },
+    {
+      "id": "G4",
+      "text": "在一次真实请求的情境中判断封装/解封装与对等层逻辑通信的正确描述"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-04-23-net-keep-w16-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-04-23-net-keep-w16-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-23-net-keep-w16-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-23-net-keep-w16-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-04-23-net-keep-w16-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 7.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点分层、封装、时延、带宽时延积的场景应用；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 逐题独立复算：q1、q2 为情境判断，复核四类时延的决定因素与场景占比逻辑；q3 复核 IP 地址属网络层首部、物理地址属链路层首部、端口属运输层首部的归属关系；q4 带宽时延积 = 10×10⁶ × 0.24 = 2400000 bit ÷ 8 = 300000 B，干扰项对应「bit 当 B 得 2400000 B」「时延按 300 ms 得 375000 B」「带宽按 1 Mb/s 得 30000 B」；q5 逐项判定，错误项「以完整 HTTP 报文为单位传输」与封装后按帧传送的事实矛盾。",
-    "result": "5题答案与解析复核一致：q4 的 300000 B 及三个干扰项数值全部复算通过；四选项互异；单选4题、多选1题，与答案数一致",
+    "method": "阶段二本轮复算（Python + fractions.Fraction 精确有理数，不用浮点抽样）：q1 按「是否随负载变化／是否随数据量变化／典型量级」三条判据逐项排除四类时延；q2 用 Fraction 精确估算传播时延 = 100 m ÷ (2×10⁸ m/s) = 1/2000000 s = 0.5 μs，缩到 1 m 只省 0.495 μs，发送时延随带宽成反比，100→200 Mb/s 为 1/2、100→1000 Mb/s 为 1/10；q3 重写后逐项独立判读——MAC 由每一段链路各自封装故逐跳变化，IP 首部端到端只封装一次故保持不变，三个错项分别与观察或机制矛盾；q4 带宽时延积 = 10×10⁶ b/s × 240×10⁻³ s = 2400000 bit，÷8 = 300000 B，三个错项各当计算题做一遍：按 300 ms 得 10⁶×0.3/8 = 375000 B、bit 当 Byte 得 2400000 B、按 1 Mb/s 得 10⁶×0.24/8 = 30000 B；q5 逐项判定，错误项「以完整 HTTP 报文为单位传输」与链路上传帧和比特流矛盾。全部五题按内容引用选项，无位置指代；各题正确项与错项平均长度之比 0.95／1.18／1.21／1.00／1.20，均低于 1.6。",
+    "result": "5题答案与解析复核一致：q4 的 300000 B 及三个干扰项数值全部复算通过；q2 的两个干扰项错因分别可算出 0.495 μs 与 1/2 的缩短比例；q3 重写后三个错项各对应一条可复述的错误机制；四选项互异；单选4题、多选1题，与答案数一致；五题难度标签统一为 2",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空",
       "卫星链路 240 ms、光纤传播速率等情境数值为自编教学用条件，非实测数据"

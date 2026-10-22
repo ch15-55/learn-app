@@ -4,8 +4,8 @@
   "taskId": "h6:math-054#0",
   "assessmentId": "assess-h6-2027-02-03-math-054-s0-v1",
   "nodeId": "math-054",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本小步只读「特征方程」，题稿只测特征向量定义中的非零要求、二阶与三阶特征方程的解法、特征值之和与积同迹和行列式的关系；不测可对角化条件与相似矩阵（留给本节点二轮）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质审改）：q1 由「复述特征向量定义」的四选一改为四项互斥判断的多选（正确集合 [0,2]，两真两假），把定义与特征方程的来源连起来考，并补上反例 A=[[0,1],[1,0]]，difficulty 由 1 改为 2；q5 的第四项由「实矩阵的特征值一定都是实数」改写为「实矩阵的特征值可能不是实数，但其中至少有一个一定是实数」，使四个选项长度接近（原第四项最短且是唯一错项，构成「选最短即可排除」的旁路），difficulty 由 2 改为 3；q2、q3、q4 的题干、选项、答案未动，解析按阶段一意见补出可复现的检验与展开过程。题目范围、scope.fingerprint 与 assessmentId 均未变。",
   "scope": {
     "fingerprint": "e8cd0cfde531",
     "scopeVersion": "v1",
@@ -27,29 +27,48 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "按定义判断特征向量，牢记「非零向量」与「Aα = λα」两条同时成立" },
-    { "id": "G2", "text": "会用 |λE − A| = 0 解二阶矩阵的特征值，不把对角元直接当特征值" },
-    { "id": "G3", "text": "由特征方程在 λ = 0 处的取值得到特征值之积等于行列式" },
-    { "id": "G4", "text": "会展开三阶特征方程，并从因式指数读出重特征值" },
-    { "id": "G5", "text": "掌握特征方程与韦达关系：和等于迹、积等于行列式" }
+    {
+      "id": "G1",
+      "text": "按定义判断特征向量，牢记「非零向量」与「Aα = λα」两条同时成立"
+    },
+    {
+      "id": "G2",
+      "text": "会用 |λE − A| = 0 解二阶矩阵的特征值，不把对角元直接当特征值"
+    },
+    {
+      "id": "G3",
+      "text": "由特征方程在 λ = 0 处的取值得到特征值之积等于行列式"
+    },
+    {
+      "id": "G4",
+      "text": "会展开三阶特征方程，并从因式指数读出重特征值"
+    },
+    {
+      "id": "G5",
+      "text": "掌握特征方程与韦达关系：和等于迹、积等于行列式"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-03-math-054-s0-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-03-math-054-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
@@ -60,45 +79,52 @@
       "id": "h6-2027-02-03-math-054-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-03-math-054-s0-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-03-math-054-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5", "G1"],
+      "currentGoals": [
+        "G5",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（特征值、特征向量与相似 → 「特征方程」）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python + fractions.Fraction 复算：q2 的 |λE − A| = (λ−3)(λ−4) − 2 = λ² − 7λ + 10，根为 5 与 2，并用 tr = 7、|A| = 10 双向核对，另代入 λ = −5 得 70、λ = −2 得 28 排除干扰项；q3 由 |−A| = (−1)³|A| 得 |A| = (−1)·2·4 = −8，并用 tr = 5 区分「和」与「积」两个干扰项；q4 按第二行展开得 (λ−2)(λ−1)²，核对 tr = 4、|A| = 2，并代入 λ = −1 得 −12 排除取反的一组；q1、q5 用定义与 λ = 0 处的取值逐项核对。",
-    "result": "q2 = 5 与 2、q3 = −8、q4 = 1（二重）与 2 均经 Fraction 精确复算与迹、行列式双向核对确认；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题全部落在「特征方程」范围内",
+    "method": "阶段二逐题独立复算（Python 3.13 + fractions.Fraction / 整数行列式展开）：q1 逐项判定——Aα=λα 且 α≠0 ⟹ (λE−A)α=0 有非零解 ⟹ |λE−A|=0（真）；|λE−A|=0 只保证「存在」非零解，反例 A=[[0,1],[1,0]]、λ=1 时取 α=(1,0)ᵀ 得 Aα=(0,1)ᵀ≠λα（假）；A(cα)=cAα=λ(cα) 且 cα≠0（真）；反例同前，|λE−A|=λ²−1=0 得特征值 ±1 而主对角元都是 0（假）。q2 的 |λE−A|=(λ−3)(λ−4)−2=λ²−7λ+10，根为 5 与 2，并代入 λ=−5 得 70、λ=−2 得 28；q3 由 |−A|=(−1)³|A| 与 (0+1)(0−2)(0−4)=8 得 |A|=−8；q4 按第二行展开 (λ−2)|λ−1 0; −1 λ−1|=(λ−2)(λ−1)²，核对 tr=4、|A|=2，代入 λ=−1 得 −12；q5 逐条判定并用 [[0,−1],[1,0]] 的 |λE−A|=λ²+1 说明 ±i 且无实特征值。另计算五题正确项平均长度 ÷ 错项平均长度：1.279 / 0.833 / 1.500 / 0.923 / 1.037，均 ≤1.6。",
+    "result": "5 题答案与解析复核一致：q1→[0,2]（多选）、q2→[1]、q3→[2]、q4→[3]、q5→[0,1,2]（多选）；四选项互异；单选 3 题、多选 2 题，正确项个数与 answers 长度一致；答案位置覆盖 0/1/2/3；五题全部落在「特征方程」范围内。",
     "unverifiedFacts": [
       "张宇线性代数分册中「特征方程」的页码与例题编号未核实，manifest 留空",
       "课后习题第1题起的实际题号未核实，本稿不预写题号"

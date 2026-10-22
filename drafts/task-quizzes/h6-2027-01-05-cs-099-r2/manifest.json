@@ -4,7 +4,7 @@
   "taskId": "h6:cs-099#r2",
   "assessmentId": "assess-h6-2027-01-05-cs-099-r2-v1",
   "nodeId": "cs-099",
-  "revision": 1,
+  "revision": 2,
   "revisionNote": "首版：二轮综合稿；本稿按「典型错误辨析」角度命题，只取进位与溢出、原码一位乘操作次数、有符号比较标志、CF/OF 同现与运算方法适用条件五点，数值与情境全部新编，不重复小步1 的全加器表达式与串行延迟题面。",
   "scope": {
     "fingerprint": "5b7335670374",
@@ -27,81 +27,109 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "分清进位（无符号越界）与溢出（补码越界）的判据与适用对象" },
-    { "id": "G2", "text": "知道 n 位原码一位乘法需要 n 次累加与 n 次右移，符号单独处理" },
-    { "id": "G3", "text": "会用 SF ⊕ OF 判断有符号数大小，用 CF 判断无符号数大小" },
-    { "id": "G4", "text": "能对同一加法同时算出 CF 与 OF，并解释两者不同步的情形" },
-    { "id": "G5", "text": "理解补码把减法化为加法、标志位服务不同数解释的适用条件" }
+    {
+      "id": "G1",
+      "text": "分清进位（无符号越界）与溢出（补码越界）的判据与适用对象"
+    },
+    {
+      "id": "G2",
+      "text": "知道 n 位原码一位乘法需要 n 次累加与 n 次右移，符号单独处理"
+    },
+    {
+      "id": "G3",
+      "text": "会用 SF ⊕ OF 判断有符号数大小，用 CF 判断无符号数大小"
+    },
+    {
+      "id": "G4",
+      "text": "能对同一加法同时算出 CF 与 OF，并解释两者不同步的情形"
+    },
+    {
+      "id": "G5",
+      "text": "理解补码把减法化为加法、标志位服务不同数解释的适用条件"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-05-cs-099-r2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-05-cs-099-r2-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-05-cs-099-r2-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-05-cs-099-r2-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-05-cs-099-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5", "G1", "G2"],
+      "currentGoals": [
+        "G5",
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第2章 数据的表示和运算 → 算术逻辑单元，回看适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核并用 Python 复算：q1 以 0xFF+0x01（CF=1、OF=0）与 0x4C+0x59（CF=0、OF=1）分别验证进位与溢出可分离；q2 按乘数位数 4 核对「4 次累加、4 次右移」，并核对符号位单独处理；q3 核对有符号比较用 SF⊕OF、无符号用 CF；q4 算 0x80+0x80=0x100，C₈=1、C₇=0、OF=1，得 CF=1、OF=1；q5 逐条核对原码乘符号处理、补码减法化加法、OF 的有符号语义，并以 −1+1 否定「CF=1 必溢出」。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项位置覆盖 0、1、2、3 四个下标；五题全部落在「算术逻辑单元」二轮复看范围内",
+    "method": "逐位仿真复算（Python 脚本 build/p2r22p2/verify_cs099.py，对 8 位加法逐位求和并记录进入符号位的进位 C₇ 与最高位向外的进位 C₈，再按 OF = C₇⊕C₈、CF = C₈ 计算）：0111 1111+0000 0001 → CF=0 OF=1 SF=1 ZF=0；1000 0000+1000 0000 → CF=1 OF=1 SF=0 ZF=1；1111 1111+1111 1111 → CF=1 OF=0 SF=1 ZF=0（−1+−1=−2 未越界、255+255=510 回绕）；0101 0000+0101 0000 → CF=0 OF=1 SF=1 ZF=0；0100 1100+0101 1001 → CF=0 OF=1 SF=1 ZF=0。比较题：1000 0000 − 0000 0001 化为加 [−B]补 = 1111 1111，得 0111 1111，CF=1 OF=1 SF=0 ZF=0，SF⊕OF=1，真值 −129<1。原码一位乘：乘数 1101/1010/1011/1001/0111 一律 4 次累加、4 次右移（加 0 也计一次口径），非零累加口径分别为 3/2/3/2/3 次。",
+    "result": "五题答案与解析逐条复核一致：q1 答案 [2]（唯一 CF=1 而 OF=0 的一组）、q2 答案 [0,1]、q3 答案 [1]、q4 答案 [0,2]、q5 答案 [0,1]；四选项互异、无「以上皆是」类选项、解析无位置指代；单选 2 题各 1 项、多选 3 题各 2 项；长度泄答比 1.00/0.58/1.17/1.38/1.43 全部 ≤ 1.6；任务卷总用时 10.0 分钟等于逐题之和（2.0×5）。",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
-      "原码一位乘法的具体手算表格以用户所购版本教材写法为准，题稿只考操作次数"
+      "原码一位乘法的具体手算表格以用户所购版本教材写法为准，题稿只考操作次数与符号处理",
+      "阶段一台账摘录中「乘数 1010 中有三个 1」「非零累加恰为 3 次」的说法与本次复算不符（1010 只有两个 1，非零累加为 2 次），本稿按复算结果写题，阶段一台账未回改"
     ]
   },
   "prewritten": true,

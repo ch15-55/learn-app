@@ -4,8 +4,8 @@
   "taskId": "h6:linear#keep#2027-W21",
   "assessmentId": "assess-h6-2027-05-29-linear-keep-w21-v1",
   "nodeId": "math-049",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。二轮巩固只回看「行列式」已学范围，本稿按角度档位第 2 档（成立条件与前提）分工，只测展开定理的可选行/列前提、异乘变零、代数余子式的符号前提、倍加要求两行不同；不测项数与取法（本批次 W20 稿覆盖）、不测易混淆项辨析（W24 稿覆盖）、不测化三角数值流程（W25 稿覆盖）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：范围不变（仍为「行列式」小节的按行（列）展开定理、异乘变零、代数余子式、倍加/倍乘/互换，只回看已学范围）。q1 由「展开路径相同」的定义原句识别改为必须写出两条展开式的数值计算题（三阶行列式按第二行与按第三列各展开一次并比对）；q3 由「三真一假」复述 q1/q2 结论改为互斥判断集合（代数余子式的 (−1)^(i+j) 符号因子在 (2,1) 与 (1,3) 两处的取值）；q5 由性质原句识别改为覆盖 G3「两行必须不同」前提的单选（同一行倍加退化为整行乘 3）。q2（异乘变零）、q4（由 D 反推余子式）原样保留。不测项数与取法（W20）、易混辨析（W24）、化三角数值流程（W25）。",
   "scope": {
     "fingerprint": "ace8860bf434",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery=0、attempts=0、sessions 与错题全空；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故无已学证据可援引。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-29-linear-keep-w21-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-05-29-linear-keep-w21-q3",
@@ -64,7 +64,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-29-linear-keep-w21-q4",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-05-29-linear-keep-w21-q5",
@@ -86,18 +86,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮巩固范围（线性代数 · 行列式已学内容）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python + fractions.Fraction 独立复算：q4 由 D = a₂₁·A₂₁ = 3·(−1)^(2+1)·M₂₁ 得 12 = −3M₂₁，M₂₁ = −4（Fraction 精确求解，并回代 −3×(−4) = 12 验证）；q2 以三阶例子验证「异乘」等价于把第三行换成第一行后展开，两行相同故为 0；q1 分别按第二行与第三列展开同一三阶例，核对两条路径结果相同；q5 用二阶矩阵逐项验算倍加保值、整行乘 2 翻倍、互换变号、整列乘 2 翻倍。",
-    "result": "q4 精确值 −4（回代校验 3·(−1)·(−4) = 12）；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题全部落在「行列式」展开定理与性质前提的已学范围",
+    "method": "阶段二第2版逐题独立复算（Python 3 + sympy 1.14，精确整数/有理数运算，无浮点抽样）：q1 取 D = |2 1 0; 1 3 2; 0 1 4|，sympy 求 det = 16，按第 2 行展开得 (−4, 8, −2) 三个代数余子式、结果 16，按第 3 列展开得 (1, −2, 5) 三个代数余子式、结果 16；并复算三个错项路径：漏符号因子的按行展开 1×4+3×8+2×2 = 32、按列展开误取 A₂₃ = +2 得 0×1+2×2+4×5 = 24、按列展开整体带负号得 −16。q2 保留题原样复算（把第三行换成第一行后两行相同故为 0）。q3 复算第 2 行代数余子式 (−4, 8, −2) 与第 3 列 (1, −2, 5)，确认 (2+1) 为奇 ⇒ A₂₁ = −M₂₁、(1+3) 为偶 ⇒ A₁₃ = +M₁₃。q4 保留题原样复算：12 = 3×(−1)×M₂₁ ⇒ M₂₁ = −4，回代 3×(−1)×(−4) = 12 ✓。q5 用 sympy 对 D = |2 1 0; 1 3 2; 0 1 4|（det = 16）逐项复算：第 1 行换成 3 倍后 det = 48 = 3×16，倍加仍为 16，互换为 −16，整列乘 2 为 32。",
+    "result": "5 题答案与解析复核一致：q1=[2]（两条展开路径都得 16）、q2=[1]（0）、q3=[0,2]（A₂₁ = −M₂₁ 与 Aᵢⱼ = (−1)^(i+j)Mᵢⱼ）、q4=[1]（−4）、q5=[0]（同一行倍加 ⇒ 3 倍）；四选项互异；单选 4 题答案下标 2、1、1、0，多选 1 题答案下标 0、2；各题选项长度比 0.98/0.60/0.86/1.00/1.31，均 ≤1.6；逐题时长 2.5+1.0+2.0+1.0+2.0 = 8.5 与 totalEstimatedMinutes 一致。",
     "unverifiedFacts": [
       "张宇线性代数分册中「按行展开」与「异乘变零」的页码及定理编号未核实，manifest 留空",
       "纸书是否把异乘变零单列为定理（或仅作例题结论）以用户所购版本目录为准"
