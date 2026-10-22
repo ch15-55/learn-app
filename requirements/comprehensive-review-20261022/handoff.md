@@ -34,6 +34,8 @@ next-fix-prompt.md同时要求定性纸书完成、恢复失败重选和PDF剩�
 
 ### 后续提示词（2026-10-22）
 
+- prompt-daily-use-risks-r1-r3.md：供原日常线继续处理7289dcc的恢复stage所有权、失败切换保留旧计时、异步重排异常三个边界，要求先可控反例后修复与同包验收。本次仅写实施提示词，不修改对方App源码。
+
 - prompt-balance-foundation-finish-dates.md：按剩余基础工作量均衡结束日期，独立审计分支cc35cfb已备份。
 - prompt-close-daily-use-and-release-2.0.19.md：以实际2.0.19为起点，要求收尾保存/纸书/安全副本三链路定性与修复、接入排程均衡和已验收题目、冻结同包回归。本次仅写提示词，未执行其中App修复与测试，不升版、不改dist、不改其他线所有权。
 
