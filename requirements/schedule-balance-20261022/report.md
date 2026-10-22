@@ -76,7 +76,7 @@
 ## 4. 验证（可复算）
 
 ```
-# 全量单测（本轮实测 665 例 / 0 失败，89 个测试类）
+# 全量单测（本轮实测 683 例 / 0 失败 / 0 跳过，92 个测试类）
 cd 'F:\学习app'; $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot'
 ./gradlew --project-cache-dir build/gradle-cache-balance :app:testDebugUnitTest --console=plain
 
@@ -86,6 +86,14 @@ cd 'F:\学习app'; $env:JAVA_HOME='C:\Program Files\Eclipse Adoptium\jdk-17.0.20
 python tools/verify_schedule_balance.py --self-test   # 正反样本自测
 python tools/verify_schedule_balance.py               # 复核交付数据
 ```
+
+测试读数取自 `F:\yanxu-build\743691007\app\test-results\testDebugUnitTest\TEST-*.xml`
+（92 个 XML、tests 合计 683、failures 0、errors 0、skipped 0，同一次运行写入）。
+
+**验证口径说明（不夸大）**：单测是在**共享工作区**跑的，里面同时有本轮改动与并行线的并发未提交改动。
+本轮分支是 `origin/main` + 本轮 15 个文件，**故意不含**并行线在 `LiveSchedule.kt` 里的 4 行改动
+（"手工/已开始的任务留在原日"）与其余并发文件；仓库规则禁止复制项目或另建工作树，
+因此没有单独编译"只含本分支"的树。这一差异只影响并行线自己那条行为，不影响本轮的排程改动。
 
 `tools/verify_schedule_balance.py` 的判定（读 JSON，判 7 条）：七支都有行、
 新口径最后一门不晚于旧口径、新口径结束差不大于旧口径、新口径未排入 = 0、
@@ -129,5 +137,9 @@ python tools/verify_schedule_balance.py               # 复核交付数据
 - **没有升版本**：`app/build.gradle.kts` 已被并行线改成 2.0.19/code62（未提交），本轮不碰该文件，
   不抢占其他线的版本号；本轮是代码/测试交付，没有新的正式包验收。
 - 分支 `task/schedule-balance-20261022`，基线 `origin/main`（ed51577）。
+  提交：`2865a7e`（主改动，15 个文件）+ `9f43e4e`（注释澄清）。
+  远端已推送并核对：`git ls-remote origin refs/heads/task/schedule-balance-20261022` =
+  `9f43e4e119891524c20bc468b4092109c3340316`。
   共享工作区当前在 `task/parallel-pdf-comfort` 且有他人未提交改动，本线用**独立 Git 索引**
   只提交自己的文件，不切换共享分支、不 reset、不 clean、不提交他人内容。
+  提交前跑过 `python tools/git_backup_check.py`（files=766 bytes=6386750 problems=0）。

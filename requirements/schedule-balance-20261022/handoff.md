@@ -5,6 +5,8 @@
 ## 交付
 
 - 分支：`task/schedule-balance-20261022`（基线 `origin/main` = ed51577）
+- 提交：`2865a7e`（主改动，15 个文件）+ `9f43e4e`（注释澄清）；
+  远端已推送并核对 `git ls-remote` = `9f43e4e119891524c20bc468b4092109c3340316`。
 - 代码：`engine/TrackWorkload.kt`（新增）、`engine/IntensiveSchedule.kt`、`engine/FoundationHorizon.kt`、
   `engine/GentlePlanner.kt`、`engine/LiveSchedule.kt`、`engine/ExamWeek.kt`、`data/BackupManager.kt`
 - 测试：`app/src/test/java/cn/yanxu/study/engine/ScheduleBalanceWorkloadTest.kt`（新增，11 例），
@@ -41,7 +43,9 @@
   本线用**独立 Git 索引**只提交自己的文件，没有切换共享分支、没有 reset/clean、没有提交他人内容。
   `app/build.gradle.kts` 已被并行线改成 2.0.19/code62（未提交），本轮**不升版本、不碰该文件**。
 - 本轮是**代码 + 测试交付**，没有新的正式包验收；不要把单测全绿当成正式包通过。
-- 全量单测实测：665 例 / 0 失败（89 个测试类）。复算命令见报告第 4 节。
+- 全量单测实测：**683 例 / 0 失败 / 0 跳过**（92 个测试类）。复算命令见报告第 4 节。
+  注意：单测在共享工作区跑（同时含并行线的并发未提交改动）；本分支是 `origin/main` + 本轮 15 个文件，
+  故意不含并行线 `LiveSchedule.kt` 的 4 行改动，仓库规则不允许复制项目单独编译分支树。
 
 ## 还没做的（不在本轮范围）
 
