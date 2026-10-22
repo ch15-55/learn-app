@@ -5,17 +5,18 @@
   "questions": [
     {
       "id": "h6-2027-04-24-english-reading-keep-w16-q1",
-      "prompt": "阅读中遇到句1，想快速抓住句意，最有效的第一步是：",
+      "prompt": "场景：对句1 The young waiter dropped the tray on the floor. 做成分标注，下列判断正确的有：",
       "options": [
-        "先逐个查清 dropped 等词的详细词义，再决定主干",
-        "先数清全句共有多少个单词和短语再读句意",
-        "先找谓语 dropped，再定主语与宾语，修饰成分靠后",
-        "先把句末的 on the floor 精确翻译出来再说"
+        "谓语是 dropped，宾语是 the tray",
+        "the tray 是宾语补足语，说明被掉落动作的结果",
+        "on the floor 是地点状语，说明掉落的位置，不属于主干",
+        "the tray 与 on the floor 并列，都是 dropped 的直接宾语"
       ],
       "answers": [
+        0,
         2
       ],
-      "explanation": "场景应用：读句子的效率路径是「先抓主干」——谓语 dropped 是锚点，主语 waiter（young 是定语）与宾语 tray 定位后，「年轻服务员掉了托盘」的核心意思已经成立，on the floor 只补「掉在哪」。「先查 dropped 的详细词义，再决定主干」这一项错：主干结构比单个词义优先，逐词查询会拖慢整体理解；「先数清全句共有多少个单词和短语」这一项错：词数与成分结构无关，不产生句意；「先把 on the floor 精确翻译出来再说」这一项错：on the floor 是状语，属于外围信息，先处理修饰层会让主干迟迟立不起来。当前知识起作用的一步：把「先找谓语→定主宾」当作阅读抓句意的固定动作。复习定位：句子主干与基本成分 · 复看找主干步骤，用句1 按「谓语→主语→宾语→外围」顺序走一遍。",
+      "explanation": "【正确推导】“谓语是 dropped，宾语是 the tray”成立：句1 The young waiter dropped the tray on the floor. 中 dropped 是全句唯一的谓语，the tray 是它直接带的宾语，the young waiter 是主语名词短语。“on the floor 是地点状语，说明掉落的位置，不属于主干”成立：on the floor 由介词 on 引出，回答「掉在哪里」，是修饰谓语的地点状语；剥离后 The young waiter dropped the tray 仍然通顺，说明它不进主干。 【错项错因】“the tray 是宾语补足语，说明被掉落动作的结果”错在把宾语当成宾补：宾补是补充说明宾语身份或状态的成分（同一个节点里的 make the patient comfortable 就是这一类），the tray 是被掉落的承受对象，不是对别的成分的补充说明。“the tray 与 on the floor 并列，都是 dropped 的直接宾语”错在以为一个动词能带两个并列宾语：drop 在此只带一个宾语，而 on the floor 带介词、只能作状语，两者不可能并列作宾语。 【当前知识作用】节点「主谓宾、定状补与谓语识别」要求先定谓语、再分主谓宾与外围成分，本题必须真的做一次成分切分才能作答。 【复习定位】句子主干与基本成分 · 谓语识别与主谓宾小节，用句1 标出主干，再把定语与状语分别剥离一次核对。",
       "materials": {
         "sharedTextId": "h6-2027-04-24-english-reading-keep-w16-text-1",
         "sharedText": "句1: The young waiter dropped the tray on the floor.\n句2: Everyone in the office calls their boss Mr. Lee.\n句3: The bus stops at the corner every hour.\n句4: The professor gave the new student a reading list.",
@@ -24,17 +25,18 @@
     },
     {
       "id": "h6-2027-04-24-english-reading-keep-w16-q2",
-      "prompt": "场景：读完句2，想知道「Mr. Lee 和 their boss 是什么关系」，成分判断是：",
+      "prompt": "场景：读完句2 Everyone in the office calls their boss Mr. Lee.，做成分标注，下列判断正确的有：",
       "options": [
+        "their boss 与 Mr. Lee 构成双宾结构，分别作间接宾语与直接宾语",
         "Mr. Lee 是宾语补足语，补充说明 their boss 被称呼的身份",
-        "Mr. Lee 是直接宾语，与 their boss 并列同作 calls 的宾语",
         "Mr. Lee 是定语，限定 their boss 的范围",
-        "Mr. Lee 是时间状语，与 in the office 并列"
+        "in the office 是地点状语，修饰 calls，去掉后句子仍成立"
       ],
       "answers": [
-        0
+        1,
+        3
       ],
-      "explanation": "场景应用：句2 里 calls（称呼）属于「把某人称作什么」的动词，their boss 是宾语，Mr. Lee 补充说明「老板被叫作李先生」这一身份，是宾语补足语；可用被动检验：Their boss is called Mr. Lee 成立。「Mr. Lee 是直接宾语，与 their boss 并列同作 calls 的宾语」这一项错：并列宾语应是两个被作用的对象，而 Mr. Lee 是赋予 boss 的称呼，与双宾语的「给谁/给什么」不同；「Mr. Lee 是定语，限定 their boss 的范围」这一项错：定语须紧邻名词起限定作用，Mr. Lee 在宾语之后补身份；「Mr. Lee 是时间状语，与 in the office 并列」这一项错：它是一个称呼名词，与时间毫无关系。当前知识起作用的一步：称呼类动词后的名词按宾补理解，用被动句验证。复习定位：句子主干与基本成分 · 复看宾语补足语，用句2 做「改为被动」检验。",
+      "explanation": "【正确推导】“in the office 是地点状语，修饰 calls，去掉后句子仍成立”成立：句2 Everyone in the office calls their boss Mr. Lee. 的主语是 Everyone，in the office 由介词 in 引出、回答「在哪里称呼」，是修饰谓语 calls 的地点状语；删去后 Everyone calls their boss Mr. Lee. 依然通顺。“Mr. Lee 是宾语补足语，补充说明 their boss 被称呼的身份”成立：calls 在此是「把某人称作……」的动词，Mr. Lee 给出的正是 boss 的称号（身份），属于说明宾语身份的宾语补足语；检验办法是改写：本句不能改写成 calls Mr. Lee to their boss（改了就不成句、句意也变），而双宾语句可以改写成 give sb sth → give sth to sb，所以 Mr. Lee 不是间接宾语。 【错项错因】“their boss 与 Mr. Lee 构成双宾结构，分别作间接宾语与直接宾语”错在按「动词＋人＋物」一律判双宾：give sb sth 里的 sb 是接受者、sth 是受事，而 calls 后面第二项给的是身份而不是物，故为宾补而非双宾。“Mr. Lee 是定语，限定 their boss 的范围”错在按相邻关系安放定语：定语放在被修饰名词之前（their boss 那一串），Mr. Lee 跟在宾语之后补身份，是补足成分而不是定语。 【当前知识作用】节点「识别宾语补足语与表语，把它们与定语、状语区分开」直接决定本题取舍；to-短语改写是本节点反复训练的检验法，用于把宾补与双宾分开。 【复习定位】句子主干与基本成分 · 宾语补足语小节，用句2 做一次「改写成 to 短语是否成立」的检验并重新标注成分。",
       "materials": {
         "sharedTextId": "h6-2027-04-24-english-reading-keep-w16-text-1",
         "sharedText": "句1: The young waiter dropped the tray on the floor.\n句2: Everyone in the office calls their boss Mr. Lee.\n句3: The bus stops at the corner every hour.\n句4: The professor gave the new student a reading list.",
@@ -62,17 +64,18 @@
     },
     {
       "id": "h6-2027-04-24-english-reading-keep-w16-q4",
-      "prompt": "场景：借阅场景读到句4，想知道「给谁、给什么」，成分判断是：",
+      "prompt": "场景：读到句4 The professor gave the new student a reading list.，要确认 the new student 与 a reading list 分别是间接宾语（给谁）与直接宾语（给什么），下列判断正确的有：",
       "options": [
-        "the student 是直接宾语，two novels 是间接宾语",
-        "the student 是宾语补足语，说明 two novels 的读者身份",
-        "the student 是间接宾语（借给谁），two novels 是直接宾语（借什么）",
-        "two novels 是定语，修饰 the student"
+        "改写成 The professor gave to the new student a reading list. 后句意不变，说明 to 短语可以随意前置",
+        "改写成 The professor was given a reading list by the new student. 后句意不变，施事与受事没有互换",
+        "改写成 The professor gave a reading list to the new student. 后句意不变，这正是双宾结构的标志",
+        "原句里 the new student 是间接宾语（给谁），a reading list 是直接宾语（给什么）"
       ],
       "answers": [
-        2
+        2,
+        3
       ],
-      "explanation": "场景应用：句4 里 lent（借出）带双宾语，问「借给谁」得 the student（间接宾语），问「借什么」得 two novels（直接宾语）；改写为 lent two novels to the student 句意不变，可验证。「the student 是直接宾语，two novels 是间接宾语」这一项错：直接宾语是动作的直接承受者（书被借出），间接宾语才是接受者，两项对调了；「the student 是宾语补足语，说明 two novels 的读者身份」这一项错：the student 不说明 novels 的状态，且能改写为 to 短语，是间接宾语的特征；「two novels 是定语，修饰 the student」这一项错：two novels 与 the student 无修饰关系，二者是并列的两个宾语。当前知识起作用的一步：借出类动词按双宾语处理，用 to 改写验证。复习定位：句子主干与基本成分 · 复看双宾结构，把句4 改写为 to 短语并重标成分。",
+      "explanation": "【正确推导】“改写成 The professor gave a reading list to the new student. 后句意不变，这正是双宾结构的标志”成立：give sb sth 与 give sth to sb 是同一件事的两种语序，改写后句意不变，说明原句里 the new student 与 a reading list 分别是间接宾语与直接宾语。“原句里 the new student 是间接宾语（给谁），a reading list 是直接宾语（给什么）”成立：the new student 是接受者（给谁），a reading list 是被给的东西（给什么），主语是 The professor。 【错项错因】“改写成 The professor gave to the new student a reading list. 后句意不变，说明 to 短语可以随意前置”错在以为介词短语能插在动词与间接宾语之间：give sb sth 的间接宾语必须紧跟动词，把 to 短语提前后不成句，也不再是同一个结构。“改写成 The professor was given a reading list by the new student. 后句意不变，施事与受事没有互换”错在忽略 give 的方向性：被动改写把施事与受事对调，意思变成「那个学生给了教授一份书单」，与原句相反。 【当前知识作用】节点「识别双宾结构：间接宾语（给谁）与直接宾语（给什么）」决定两个正确项；「to/for 短语改写」是本节点用来检验双宾结构的固定方法。 【复习定位】句子主干与基本成分 · 双宾结构小节，把句4 改写成 to 短语，并把两个名词短语重新标成间接宾语与直接宾语。",
       "materials": {
         "sharedTextId": "h6-2027-04-24-english-reading-keep-w16-text-1",
         "sharedText": "句1: The young waiter dropped the tray on the floor.\n句2: Everyone in the office calls their boss Mr. Lee.\n句3: The bus stops at the corner every hour.\n句4: The professor gave the new student a reading list.",
@@ -81,19 +84,18 @@
     },
     {
       "id": "h6-2027-04-24-english-reading-keep-w16-q5",
-      "prompt": "用这组句子自查「场景找成分」，下列判断正确的有：",
+      "prompt": "场景：用「删去修饰后核对」的方法检查这组句子，下列判断正确的有：",
       "options": [
-        "句1 的主干是 The waiter dropped the tray，young 与 on the floor 都可剥离",
-        "句2 的主干是 Everyone calls their boss Mr. Lee，宾补是句意的必要部分",
-        "句4 改写为 lent two novels to the student 后句意不变，可佐证双宾结构",
-        "句3 的 every hour 必须进主干，因为时间信息最重要"
+        "句2 删去 Mr. Lee 后 Everyone calls their boss 不成句，说明 Mr. Lee 是句意必要的成分",
+        "句4 删去 a reading list 后 The professor gave the new student 不成立，说明 a reading list 是地点状语",
+        "句1 删去 young 后 The waiter dropped the tray 仍成立，说明 young 是定语而不是主语",
+        "句4 删去 the new student 后 The professor gave a reading list 仍成立，所以 the new student 是可以随意省略的成分"
       ],
       "answers": [
         0,
-        1,
         2
       ],
-      "explanation": "正确项「句1 的主干是 The waiter dropped the tray」：young 修饰 waiter、on the floor 修饰 dropped，都可剥离且剩余部分通顺；正确项「句2 的主干是 Everyone calls their boss Mr. Lee」：calls 的结构里宾补是必要成分，去掉 Mr. Lee 句子不成立；正确项「句4 改写为 lent two novels to the student 后句意不变」：这正是间接宾语的检验标志，佐证双宾结构。「句3 的 every hour 必须进主干，因为时间信息最重要」这一项错：信息重要性不改变成分性质，every hour 是时间状语，主干只有 The bus stops。当前知识起作用的一步：场景里觉得「重要」的信息未必属于主干，成分归属由结构决定。复习定位：句子主干与基本成分 · 复看「主干与信息重要性」的区分，把句3 的主干与状语分栏写出。",
+      "explanation": "【正确推导】“句1 删去 young 后 The waiter dropped the tray 仍成立，说明 young 是定语而不是主语”成立：young 是修饰 waiter 的定语，剥离后主干 The waiter dropped the tray 仍然通顺，主语是 The waiter。“句2 删去 Mr. Lee 后 Everyone calls their boss 不成句，说明 Mr. Lee 是句意必要的成分”成立：Mr. Lee 承担「被称作什么」这一信息，删去后 calls 后面没有可用的补足成分，句子立不住。 【错项错因】“句4 删去 the new student 后 The professor gave a reading list 仍成立，所以 the new student 是可以随意省略的成分”错在把「句子仍然合语法」当成「成分可以省略」：the new student 是间接宾语（给谁），删掉之后句子形式上还立得住，给的对象却消失了，句意已经改变。“句4 删去 a reading list 后 The professor gave the new student 不成立，说明 a reading list 是地点状语”错在成分定性：a reading list 是被给的东西，是直接宾语，与地点无关。 【当前知识作用】节点练习法「标出句子主干、删去修饰后翻译并核对」是本题的直接工具；本节点的 exercises 正是这一条，学生必须自己动手删减并判断删减后句意是否改变。 【复习定位】句子主干与基本成分 · 删去修饰核对法，把句1、句2、句4 各做一次删减，并在旁边写明「可删/不可删」的理由。",
       "materials": {
         "sharedTextId": "h6-2027-04-24-english-reading-keep-w16-text-1",
         "sharedText": "句1: The young waiter dropped the tray on the floor.\n句2: Everyone in the office calls their boss Mr. Lee.\n句3: The bus stops at the corner every hour.\n句4: The professor gave the new student a reading list.",

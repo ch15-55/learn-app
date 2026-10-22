@@ -4,8 +4,8 @@
   "taskId": "h6:english-134#r2",
   "assessmentId": "assess-h6-2027-01-27-english-134-r2-v1",
   "nodeId": "english-134",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮任务，回看「短篇阅读与定位」的适用条件和易混点：细节定位的步骤、同义替换核对、限定词核对、主旨概括范围、推断的边界；另编自编短文（131 词，标注非真题原文），与基础第 1 小步稿（h6-2026-11-19-english-134-s0，seed library 短文）不撞题。",
+  "revision": 3,
+  "revisionNote": "第 3 版（阶段二实质改写）：q5 的两条错项由「文中根本不存在的业务与扩张计划」（一眼可废的荒谬项）换成两条有文本依据但推理越界的说法——「作者用两本记录推断居民生活方式」（原文只提修理记录一本，且用 suspects 标明是推测）与「七成当场修好说明大多数最终被彻底修好」（把 on the spot 偷换成最终修好，而其余三成是 taken home for later repair）；两个正确项与其余四题的题面保持不变。范围未变，仍只测「短篇阅读与定位」回看范围，assessmentId、taskId、nodeId、scope.fingerprint 一律不动。",
   "scope": {
     "fingerprint": "4758bd232421",
     "scopeVersion": "v1",
@@ -27,77 +27,99 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "细节定位的前提：先锁题干关键词，再核对数字与方向，不凭印象选" },
-    { "id": "G2", "text": "定位靠同义表达而非字面复现：题干关键词与原文的替换关系" },
-    { "id": "G3", "text": "选项核对的前提：逐项核对证据句的限定词（对象、次序、范围）" },
-    { "id": "G4", "text": "主旨覆盖全文落点；推断以比喻句的字面隐喻为界，不添业务细节" }
+    {
+      "id": "G1",
+      "text": "细节定位的前提：先锁题干关键词，再核对数字与方向，不凭印象选"
+    },
+    {
+      "id": "G2",
+      "text": "定位靠同义表达而非字面复现：题干关键词与原文的替换关系"
+    },
+    {
+      "id": "G3",
+      "text": "选项核对的前提：逐项核对证据句的限定词（对象、次序、范围）"
+    },
+    {
+      "id": "G4",
+      "text": "主旨覆盖全文落点；推断以比喻句的字面隐喻为界，不添业务细节"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-27-english-134-r2-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-27-english-134-r2-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-27-english-134-r2-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-27-english-134-r2-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-27-english-134-r2-q5",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（回看「短篇阅读与定位」的适用条件和易混点）与节点目标自编；短文为自编材料（131 词），标注「非真题原文」，不冒充黄皮书真题",
     "materials": "五题共用 sharedText h6-2027-01-27-english-134-r2-text-1（自编短文 repair café，非真题原文）"
   },
   "independentReview": {
-    "method": "逐题独立核对文本证据：q1 证据句 about seventy per cent of the items brought in were repaired on the spot，干扰项对应「方向搞反（三成）」「无此数字（五成）」「夸大到全部」三种误读；q2 证据句 started the café after noticing how quickly people threw away small appliances，正确项为其同义表达，验证「定位靠同义不靠字面」；q3 证据句 lamps are the most common failure, followed by umbrellas，逐项核对对象与次序限定词；q4 复核三段共同落点为咖啡馆运作与深层意义；q5 比喻句 It repairs the habit of throwing things away. 推论一步到位，三个干扰项均添加了文中不存在的业务细节（回收买卖、第二家店、半价售卖）。短文为自编（131 词），与 r6 旧稿（reading corners）、本节点基础稿（seed library）主题均不同。",
-    "result": "5题答案与解析复核一致；四选项互异；全部单选；正确项位置为 1/0/2/3/3，覆盖 4 个不同下标；全部答案可从文本证据直接推出",
+    "method": "逐题回查 materials.sharedText（自编 repair café 短文）的具体证据句：q1 证据句 about seventy per cent of the items brought in were repaired on the spot, while the rest — mostly small kitchen appliances — were taken home for later repair，核对 seventy per cent 的补语范围、on the spot 与 for later repair 的时间限定，以及 the rest 补出的三成与构成；q2 证据句 Founder Ben Ortiz started the café after noticing how quickly people threw away small appliances，核对 started ... after noticing 的因果位置，题干「丢弃速度快」与 how quickly people threw away 为同义替换，并排除原文只作背景交代的 unused rooms、volunteers、watch the repair 三处；q3 证据句 lamps are the most common failure, followed by umbrellas 与 lamps are the most common donation, followed by umbrellas，逐项核对 most common 修饰的是 failure 还是 donation、followed by 定的是第二名；q4 逐段写段意（运作方式 / 起因与运行数据 / 社会意义）后核对四个概括各覆盖哪几段；q5 核对 everyone is asked to watch the repair and help where possible 与 It repairs the habit of throwing things away. 的合并推论，并确认 suspects 标记的是推测而非已证事实。；第 3 版追加：q5 逐条回到证据句核对两条新错项——Ortiz admits the repair notebook still lists more lamps than any other item, and he suspects that this says as much about how people live… 只提到 repair notebook 一本、且 suspects 是推测；A recent count showed that about seventy per cent of the items brought in were repaired on the spot, while the rest — mostly small kitchen appliances — were taken home for later repair 区分了「当场」与「以后再修」",
+    "result": "5 题答案与解析逐项互证一致；四选项互异；q2、q4 为单选（答案下标 2、3），q1、q3、q5 为多选（答案 [0,1]、[2,3]、[0,1]），答案项数符合单选 1 项、多选 2–3 项；五题全部可由短文唯一推出，干扰项均为具体误读而非荒谬项",
     "unverifiedFacts": [
       "黄皮书对应讲解页码未核实，manifest 留空",
       "自编短文为教学材料，不代表任何真实事件与真实机构"

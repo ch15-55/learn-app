@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W8",
   "assessmentId": "assess-h6-2027-02-28-english-vocab-keep-w8-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位循环回「适用条件与前提」但素材全新，自编词表 K（announce/cautious/deeply/exchange/illegal/possibility），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部原位重写，词表 K（announce/cautious/deeply/exchange/illegal/possibility）与自编语境句保持不变（不引入已学范围外的新词），materials.note 补充说明题干中补充的例句同样为自编。q1 由「在词表句中找动词」改为同一词族动词/名词的词性对照；q2 由「判断 cautious 的词性」改为判断改写句 Be cautiously … 是否成立（答案集合 {1,3}），错项对应「以为 cautious 是副词」「以为副词也能作表语」；q3 由「找出 deeply 是副词」改为副词在被动结构中的位置与堆叠规则（答案集合 {0,2}）；q4 由「语境直接泄露词义」改为构词（il- + legal）与替代词 so 指代方向两条并用（答案集合 {2,3}）；q5 由「复述前四题结论」改为 exchange 的动名两用与近义词 interchange 的差异（答案集合 {0,2}）。题目 id、taskId、nodeId、assessmentId、scope.fingerprint 一律未改；范围未变故 scope 指纹不动。 【用时说明】逐题估计用时之和已按改写后的真实推理量重估，与 brief 的 totalQuizMinutes 存在差额，冲突与调整建议记在 review.md 的「用时与任务预算的冲突」一节，本轮未改任务时长与 scope 指纹。",
   "scope": {
     "fingerprint": "e984d2b384b0",
     "scopeVersion": "v1",
@@ -27,79 +27,102 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "凭位置与搭配判断 announced、cautious、deeply、possibility 的词性" },
-    { "id": "G2", "text": "在语境（标牌约束）中确定 illegal 的词义" },
-    { "id": "G3", "text": "辨析形容词与副词的误判（cautious 表语位、deeply 修饰位）" }
+    {
+      "id": "G1",
+      "text": "凭位置与搭配判断 announced、cautious、deeply、possibility 的词性"
+    },
+    {
+      "id": "G2",
+      "text": "在语境（标牌约束）中确定 illegal 的词义"
+    },
+    {
+      "id": "G3",
+      "text": "辨析形容词与副词的误判（cautious 表语位、deeply 修饰位）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-28-english-vocab-keep-w8-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-28-english-vocab-keep-w8-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-28-english-vocab-keep-w8-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-28-english-vocab-keep-w8-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-28-english-vocab-keep-w8-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 7.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇二轮巩固：本周回看已学范围，复看薄弱点和已有错题）与节点目标自编词表 K 与五题；未引用任何真题原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对主语＋过去式＋宾语的主谓宾框架判定 announced 为动词；q2 核对 Be＋表语位判定 cautious 为形容词（副词/名词/动词均不进此位）；q3 核对 be＋副词＋过去分词的被动结构判定 deeply 修饰 moved；q4 核对 il-（il+legal）否定前缀与「标牌写着不行」的语境，整词为「非法的」；q5 逐项回原句核对 deeply/possibility/illegal/cautious 四条词性判断，确认 cautious 副词说为错误项。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 2/2/3/1）、多选1题，与答案数一致；五题全部落在词汇二轮巩固的词性与位置判断范围内",
+    "method": "英语题按「答案必须能从给定文本唯一推出」逐题复核，不用词表成员身份判断：q1 以主谓宾框架核对 announced 的谓语位置，再以 make an announcement 核对 announcement 的宾语位置；q2 用「祈使句 Be + 形容词」的表语位规则核对改写句，再用「副词修饰动词须紧贴被修饰成分、不能隔着 when 从句」核对另一项；q3 以 be + 过去分词 的被动结构核对 deeply 的词性与修饰对象，并用副词可并列堆叠（She was deeply, quietly moved …）排除「必须紧贴」这一过度规则；q4 用构词 il- + legal 核对词义，用替代词 so 的向前指代方向排除「指别处标牌」一项，用「没有说明期限」不等于「有期限」排除临时义；q5 用主谓宾框架核对动词用法，用冠词 a + 形容词 brief 与 of views 后置定语核对名词用法，用近义词不等于同义词排除 interchange 一项，用「词义不变不等于词性不变」排除最后一项。五题答案集合独立数出后与磁盘 answers 比对；选项长度逐条实算后核对长度泄答比。",
+    "result": "五题答案集合独立判定与写盘后一致：q1 [2]、q2 [1,3]、q3 [0,2]、q4 [2,3]、q5 [0,2]；逐项判定表与磁盘 options 文本逐字一致，verdict 为 true 的下标集合等于磁盘 answers；四选项互异、无「以上皆是」类选项、解析按内容引用选项文字（不使用「选项 A」式位置指代）；长度泄答比实算为 1.06、1.19、1.08、1.34、1.30，均低于 1.6；五题答案位置覆盖 0、1、2、3 四个下标；manifest 逐题难度与用时已同步，totalEstimatedMinutes=7.5 与逐题之和一致。",
     "unverifiedFacts": [
       "黄皮书词汇部分具体页码未核实，manifest 留空",
-      "用户个人词表实际收录词与本题自编词表 K 的重合度未知，题稿仅按节点已学范围自编"
+      "用户个人词表实际收录词与本题自编词表 K 的重合度未知，题稿仅按节点已学范围自编",
+      "题干中补充的例句（The airline made an announcement … / Be cautiously … / She was moved deeply … / After a brief exchange of views …）均为自编，用于提供判断依据，不冒充真题原文"
     ]
   },
   "prewritten": true,

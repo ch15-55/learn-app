@@ -4,15 +4,15 @@
   "taskId": "h6:cs-105#0",
   "assessmentId": "assess-h6-2026-12-18-cs-105-s0-v1",
   "nodeId": "cs-105",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 5.6 指令流水线中「吞吐率」本小节，题稿只测吞吐率公式、加速比定义、流水线总时间与吞吐率/单条延迟辨析，不测数据/控制冒险（后续小步）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部重写为中等档。q1 由「k+(n−1) 套公式」改为甲、乙两条不同段数与不同节拍的流水线吞吐率比较，须先取各自瓶颈段再作商；q2 由「求一个吞吐率数值」改为四选三的多选，同一程序上同时判定装填后节拍、总时间 1004×2ns=2008ns、平均吞吐率 4.98×10⁸ 与稳定值 5×10⁸ 的关系，并替换原无可复算错因的「2 亿条/秒」；q3 由「50ns÷20ns 一次除法」改为 5 段各 2ns、1000 条指令的加速比计算，须同时算出未流水 10000ns 与流水 2008ns，并辨出「恰好 5 倍」是上限而非实测值；q4 保留题干主轴，换掉超出当日「吞吐率」小节范围的干扰项「段数越多吞吐率一定越高」，改为同范围内的「吞吐率等于各段吞吐率之和」；q5 由复述前四题结论的多选改为「吞吐率 vs 单条指令延迟」的四条互斥判断，消除同卷重复。考点范围、当日只读范围与 scope.fingerprint 未变。",
   "scope": {
     "fingerprint": "1e74cb549db1",
     "scopeVersion": "v1",
     "taskDate": "2026-12-18",
     "taskMinutes": 42,
     "taskKind": "基础",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -37,67 +37,67 @@
       "id": "h6-2026-12-18-cs-105-s0-q1",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1"],
+      "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-18-cs-105-s0-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-18-cs-105-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": ["G1", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-18-cs-105-s0-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": ["G2", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-12-18-cs-105-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": ["G2", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 4.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第5章 中央处理器 → 5.6 指令流水线 → 「吞吐率」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python fractions.Fraction 精确复算：q1 总时间 k+(n−1)=4+(10−1)=13 周期；q2 k=5、n=1000、每段2ns，总周期=5+999=1004，总时间=1004×2=2008ns，吞吐率=1000/2008ns=125000000000/251≈4.98×10⁸ 条/秒（约 5×10⁸ 条/秒=5亿条/秒），稳定吞吐率=1/2ns=5×10⁸ 条/秒，两者一致；q3 加速比=50/20=5/2=2.5 倍；q4、q5 为概念判定，复核流水线主要提高吞吐率而非单条延迟（对应节点 pitfalls）。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；计算题数值均经 Fraction 精确复算；五题全部落在当日「吞吐率」小节范围内",
+    "method": "用 Python fractions.Fraction 精确复算（脚本 build/p2r39/verify_cs105.py）：q1 甲 1/2ns=5×10⁸ 条/秒、乙 1/1.5ns=6.6667×10⁸ 条/秒，比值 Fraction(2,1.5)=4/3≈1.33，错项 6/4=1.5、1.5/2=0.75 均可复算；q2 总周期 5+999=1004、总时间 1004×2=2008ns、平均吞吐率 1000/2008ns=4.9801×10⁸、稳定值 5×10⁸，多一条指令只加 1 个周期即 2ns，而 10ns=5 段×2ns 是一条指令独占流水线的耗时；q3 未流水 1000×5×2=10000ns、流水 1004×2=2008ns、加速比 10000/2008≈4.98，错项 10000/1004≈9.96（把周期数当时间）与 10000/4016≈2.49（每周期耗时乘两次）均可复算；q4、q5 为概念判定，逐条核对「瓶颈段决定吞吐率」「分段不缩短单条延迟」。",
+    "result": "5 题答案与解析逐项复核一致；四选项互异；单选 3 题、多选 2 题且答案数与逐项判定相符；计算题数值均经 Fraction 精确复算；五题全部落在当日「吞吐率」小节范围内；长度泄答比均 ≤1.6。",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
       "「吞吐率」小节在纸书中的准确段落划分以用户所购版本目录为准"

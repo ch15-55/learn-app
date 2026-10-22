@@ -4,15 +4,15 @@
   "taskId": "h6:math-019#0",
   "assessmentId": "assess-h6-2026-11-23-math-019-s0-v1",
   "nodeId": "math-019",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第5讲「单调性、极值与最值」中「驻点」的2个讲解段，题稿只测驻点定义、求驻点、驻点与极值点/不可导点的关系，不测单调区间判定、最值与实际优化（同节点后续内容）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：范围不变，仍只测第5讲「驻点」2个讲解段内的驻点概念，不测单调区间判定、最值与实际优化。q1 由「背驻点定义」改为四项命题辨析（零点/驻点/二阶导为零/费马引理），须自造三个多项式反例；q2 由「求 x³−3x 的驻点」改为含参题「f(x)=x³−3x²+ax 在 (0,2) 内恰有两个互不相同的驻点」，须用判别式与两根位置取交集并查端点，并消除与同节点知识点稿 math-019-q1（x³−3x）的换皮重复；q3 内容与解析逐字保留，仅把难度标签由 1 修正为 2；q4 由四选项 2×2 组合改为多选「正确的有」，解除与 q3 同构的选项复用；q5 由存在答案存疑的「驻点与极值点关系」多选改为具体函数 f(x)=x³−x⁴ 的驻点/极值点个数判断，消除同卷泄题并修掉「f′(x₀)=0 是必要条件」的前提缺失。",
   "scope": {
     "fingerprint": "e683333e243e",
     "scopeVersion": "v1",
     "taskDate": "2026-11-23",
     "taskMinutes": 22,
     "taskKind": "基础",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -42,8 +42,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-23-math-019-s0-q2",
@@ -52,9 +52,9 @@
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。判别式与二次根的区间定位属已学代数工具，不新开章节。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-11-23-math-019-s0-q3",
@@ -64,41 +64,41 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-11-23-math-019-s0-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-23-math-019-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G5", "G3", "G4"],
+      "mode": "计算",
+      "currentGoals": ["G5", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第5讲 → 「驻点」2 个讲解段）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13 + fractions.Fraction）：q2 对 f(x)=x³−3x 求 f′(x)=3x²−3，代 x=1、−1、0 得 0、0、−3，确认驻点为 ±1；q3 比较 x³ 在 ±10⁻³ 处的函数值 10⁻⁹ 与 −10⁻⁹，符号相反且 f′≥0，确认 0 不是极值点；q4 取 |x| 在 0 处左右差商 1 与 −1，确认不可导而 f(0)=0 为最小值；q1、q5 按定义与费马引理核对。",
-    "result": "5 题答案与解析复核一致：q1→[1]、q2→[0]、q3→[2]、q4→[3]、q5→[0,2,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在「驻点」讲解段范围内。",
+    "method": "逐题独立复算（Python 3.13 + sympy）：q1 用 d/dx 反例逐条否证——f=x+1 的零点 x=−1 处 f′=1；f=x²+1 的 f′(0)=0 而 f(0)=1；f=x³+x 的 f″(0)=0 而 f′(0)=1；费马引理项按「可导前提已在题干中」判真。q2 对 f=x³−3x²+ax 求 f′=3x²−6x+a，sympy 给出判别式 36−12a 与根 1∓√(9−3a)/3，逐个 a 值（−1、0、0.5、1、2.9、3、3.1、4）扫描两根是否同落 (0,2)，结论 a∈(0,3)。q3 沿用原稿的 x³ 两侧函数值与 f′≥0 论证（题面逐字未改）。q4 用 sympy limit 求 |x|/x 的左右极限得 1 与 −1，确认 f′(0) 不存在，并核对 |x|≥0=|0|。q5 求 f′=x²(3−4x)，根为 0 与 3/4，采样 f′(−0.1)=0.034、f′(0.1)=0.026、f′(0.7)=0.098、f′(0.8)=−0.128，确认 0 处不变号、3/4 处由正变负，f(3/4)=27/256。",
+    "result": "5 题答案与解析复核一致：q1→[3]、q2→[0]、q3→[2]、q4→[0,2]、q5→[0,1]；四选项互异；单选 3 题、多选 2 题，答案数与题型一致；五题均落在「驻点」讲解段范围内；每个含数值的干扰项都复算到该精确数值（如 a=−1 时根为 1±2√3/3、a=3 时 f′=3(x−1)²、f(3/4)=27/256）。",
     "unverifiedFacts": [
       "张宇分册第5讲「驻点」讲解段的页码未核实，manifest 留空",
       "配套练习需做 3 道，具体题号以用户所购版本为准，未预写题号"

@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W11",
   "assessmentId": "assess-h6-2027-03-18-cpp-keep-w11-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 12 份，再入角度档位第 2 档「适用条件与前提」但素材全新：考改动生效顺序、std:: 前缀条件、换行输出条件与合法输入形式判定，与第 7 份稿（条件档）的具体考点不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部重写。原 q1–q3 是流程/规则识记题、干扰项含一眼可排除项，原 q4 干扰项含两个浅层误解项，原 q5 是与前四题逐条重叠的清单题且含自相矛盾的错误项。改后：q1 改为“改名≠编译 + 旧 exe 不自动更新 + 必须重编重跑”的多选诊断（G1）；q2 改为三段代码的编译诊断（缺 std:: 前缀 / 名字空间名大小写写错）（G2）；q3 改为给出程序后判断确切行数与每行内容（G3）；q4 改为四种输入下输出结果的判定多选，必须区分空白与标点（G4）；q5 改为入口函数名写错导致链接阶段报 undefined reference 的诊断（G1、G2）。素材全新，与同节点其它周更卷的题面不重复；本轮全部结论由 g++ 8.1.0 实测取得。",
   "scope": {
     "fingerprint": "a91635ddd1d2",
     "scopeVersion": "v1",
@@ -47,29 +47,29 @@
   "questions": [
     {
       "id": "h6-2027-03-18-cpp-keep-w11-q1",
-      "type": "单选",
-      "mode": "概念",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-18-cpp-keep-w11-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-18-cpp-keep-w11-q3",
@@ -81,12 +81,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-18-cpp-keep-w11-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "执行",
       "currentGoals": [
         "G4"
@@ -94,12 +94,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-18-cpp-keep-w11-q5",
-      "type": "多选",
+      "type": "单选",
       "mode": "推断",
       "currentGoals": [
         "G1",
@@ -108,22 +108,23 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 实测：不加 using 时必须写 std::cin/std::cout，只写 cin 报未声明；cout 连续输出不换行、加 endl 换行；「3 4」与两行输入均读入成功，「3,4」读取失败。改动生效顺序按节点阶段讲解核对。",
-    "result": "q2 名字限定、q3 换行、q4 输入形式均与实测一致；q1、q5 按节点讲解核对；四选项互异，单选 4 题、多选 1 题",
+    "method": "本轮全部结论由本机实测取得，命令均为 g++ -std=c++17 -Wall -Wextra（g++ 8.1.0 MinGW），源码与可执行产物放在 build/p2r08/cpp 下：(1) 改名实测：把 hello.cpp 复制成 renamed.exe 后直接运行，报 WinError 216（该版本与你运行的 Windows 版本不兼容），证明改名不产生可执行产物；(2) 旧产物实测：编译出输出 old-text 的 exe，改源码为 new-text 后不重编、仍跑旧 exe 输出 old-text，重新编译链接后输出 new-text；(3) 名字限定实测：不带 std:: 前缀的 A 段编译失败报 'cin' was not declared in this scope（note: suggested alternative: 'std::cin'），写 Std:: 的 B 段报 'Std' has not been declared，带 std:: 前缀的 C 段 rc=0；(4) 输出实测：题中程序运行输出原文为 'a=3\\nb=4\\nend'，共 3 行、末行无换行；(5) 输入实测：'3 4'→3,4；'3\\n4'→3,4；'3,4'→3,0；'0x3 4'→0,0；'abc'→0,0；(6) 入口符号实测：int Main() 链接失败，报 undefined reference to `WinMain' 与 ld returned 1 exit status。另按选项逐项独立判定真伪，并核对长度泄答比与答案项数。",
+    "result": "五题答案与实测一致：q1 答案 [0,1,2]、q2 答案 [0]、q3 答案 [0]、q4 答案 [0,1]、q5 答案 [0]；多选 2 题各 2 项、单选 3 题各 1 项；四选项互异、无位置指代、无跨题指代；题号 h6-2027-03-18-cpp-keep-w11-q1..q5 保持不变。",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
-      "同节点其余日期题稿的具体题目内容以各稿文件为准"
+      "同节点其余日期题稿的具体题目内容以各稿文件为准；本稿只与已实读的同节点卷比对，未逐份通读全部同节点卷",
+      "链接阶段报错文本与平台相关：本机 MinGW 为 undefined reference to `WinMain'，其他平台可能写作 undefined reference to `main'"
     ]
   },
   "prewritten": true,

@@ -4,8 +4,8 @@
   "taskId": "h6:english-reading#keep#2027-W16",
   "assessmentId": "assess-h6-2027-04-24-english-reading-keep-w16-v1",
   "nodeId": "english-130",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固任务，范围为节点「句子主干与基本成分」已学整体，按同节点角度档位分工取「场景应用（第5份）」，例句与题目素材全新，不与同节点其它稿重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：q1、q2、q4、q5 重写，q3 逐字保留。原 q1 是「哪种读句策略更有效」的方法建议题（泛泛学习建议、干扰项荒谬、正确项最长）；原 q2 解析用「被动检验」区分宾补与双宾，而被动句在双宾读法下同样成立，检验无效，且干扰项含「时间状语」这种一眼即错项；原 q4、q5 的选项与解析谈 lent 与 two novels，而本稿共享例句句4 是 The professor gave the new student a reading list.，题面与自带材料不一致、接入后必错，且与兄弟卷 h6-2027-06-14-english-reading-keep-w24 的 q4、q5 为同一组选项的换皮重复。改后：q1 改为对句1 的成分标注多选（谓语、宾语、地点状语 vs 宾补误判与并列宾语误判）；q2 改为对句2 的成分标注多选（地点状语、宾补的 to-短语改写检验 vs 双宾误判与定语误判）；q4 改为句4 双宾结构的改写检验多选（give sb sth ↔ give sth to sb、被动改写施受对调）；q5 改为用「删去修饰后核对」法跨句判断多选（定语可剥离、宾补不可删、间接宾语可省略之误、宾语误判为状语）。共享例句与材料标注未改，仍为自编、非真题原文。",
   "scope": {
     "fingerprint": "8afd158f4757",
     "scopeVersion": "v1",
@@ -43,29 +43,31 @@
   "questions": [
     {
       "id": "h6-2027-04-24-english-reading-keep-w16-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": [
-        "G1"
-      ],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2027-04-24-english-reading-keep-w16-q2",
-      "type": "单选",
-      "mode": "推断",
-      "currentGoals": [
+        "G1",
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-04-24-english-reading-keep-w16-q2",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-24-english-reading-keep-w16-q3",
@@ -77,12 +79,12 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-04-24-english-reading-keep-w16-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": [
         "G3"
@@ -90,8 +92,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-24-english-reading-keep-w16-q5",
@@ -104,11 +106,11 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据节点目标（主谓宾、定状补与谓语识别）与当日 customSource 的二轮巩固范围自编；共享例句为自编（sharedText），非真题原文，不冒充黄皮书原题",
@@ -118,11 +120,12 @@
     }
   },
   "independentReview": {
-    "method": "逐题独立复核：对照共享例句逐句核对谓语、主语、宾语、定语、状语、宾补与双宾的标注，确认正确项推导成立；四个干扰项逐一写出具体错因并核对与例句事实相符；多选题逐项独立判定对错；全稿检查四选项互异、无位置指代、无跨题指代、答案数与题型一致、单选正确项不过长、5 题单选答案覆盖至少 3 个下标。本稿无计算题，不涉及数值复算。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在「句子主干与基本成分」节点已学范围内",
+    "method": "逐题独立复核（不看原解析）：只依据本卷 sharedText 的四句例句重新切分成分，再逐项判定真伪。q1：判句1 的谓语 dropped、主语 The young waiter、宾语 the tray、on the floor 为地点状语；并逐条写明两个错项的具体误解路径（把宾语当宾补、以为一个动词带两个并列宾语）。q2：判句2 的主语 Everyone、calls 的地点状语 in the office、Mr. Lee 为身份类宾补；用「本句不能改写成 calls Mr. Lee to their boss、双宾句却能改写成 give sb sth → give sth to sb」作为区分检验，替换原解析中无效的被动检验。q3：沿用原题，仅复核 stop 在此不及物、at the corner 为地点状语、every hour 为时间状语、主干为 The bus stops。q4：以 sharedText 句4 The professor gave the new student a reading list. 为准，核对 give sb sth ↔ give sth to sb 改写、to 短语前置不成句、被动改写施受对调三条判断。q5：用「删去修饰后核对」逐句试删，核对句1 删 young、句2 删 Mr. Lee、句4 删 the new student 与删 a reading list 的结果。另核对：四选项互异、答案下标 0 起始、多选 2 项、单选 1 项、长度泄答比均低于 1.6、与同节点兄弟卷 h6-2027-06-14-english-reading-keep-w24 的题面与选项不重复（已实读该卷 q2、q4、q5）。本稿无计算题，不涉及数值复算。",
+    "result": "五题答案与独立判定一致：q1 [0,2]、q2 [1,3]、q3 [1]（逐字保留，答案未动）、q4 [2,3]、q5 [0,2]；多选 4 题各 2 项、单选 1 题 1 项；四选项互异、无位置指代、无跨题指代；题号 h6-2027-04-24-english-reading-keep-w16-q1..q5 保持不变；共享例句与 materials.note 未改。",
     "unverifiedFacts": [
       "黄皮书具体页码与对应真题篇号未核实，manifest 留空",
-      "本组例句为自编，非用户当日所读真题文章原文"
+      "本组例句为自编，非用户当日所读真题文章原文",
+      "同节点其余日期题稿的具体题目内容以各稿文件为准；本稿只与已实读的 h6-2027-06-14-english-reading-keep-w24 比对，未逐份通读全部同节点卷"
     ]
   },
   "prewritten": true,

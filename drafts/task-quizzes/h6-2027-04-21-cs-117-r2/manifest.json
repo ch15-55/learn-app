@@ -4,8 +4,8 @@
   "taskId": "h6:cs-117#r2",
   "assessmentId": "assess-h6-2027-04-21-cs-117-r2-v1",
   "nodeId": "cs-117",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本任务回看「输入输出管理」的适用条件和易混点，题稿围绕缓冲的作用边界、单/双缓冲时间计算、SPOOLing 的组成前提展开；角度为本节点第 2 份，与一轮稿（cs-117#0 的设备分配数据结构与策略）不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二改稿）：五题按「必须自己画时间轴或算一遍」的要求重写/改写——q1 给 T=8、M=1、C=5 的单缓冲时序，考查并行段与「缓冲只能缓和不能消除等待」的边界；q2 用 T=9、M=2、C=6 区分稳态每块耗时与 n 块总耗时（首块装入 17 ms，10 块共 116 ms），并做 T 降低、M 增大两次参数变化；q3 把 T、M、C 完整写进题干（不再用「条件同上」），用双缓冲公式 max(T, C+M) = 9 ms 并做 C 增大的重算；q4 改为并发打印场景（甲 200 页、乙 5 页），由队列顺序推出「提交即可返回」与「物理上仍逐份串行」；q5 重写为 C > T 时单缓冲与双缓冲每块耗时相等（都是 9 ms）的边界情形，并给出参数改成 C = 1 ms 后「单缓冲 5 ms、双缓冲 3 ms」的对照与设备侧空闲 6 ms 的计算，不再复述 q2、q3 的答案公式与数值。范围未变，仍只测「输入输出管理」回看范围，assessmentId、taskId、nodeId、scope.fingerprint 一律不动。",
   "scope": {
     "fingerprint": "e7ace0aed9a6",
     "scopeVersion": "v1",
@@ -27,77 +27,100 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说明缓冲的作用边界：缓和速度差异、减少中断、提高并行，但不改变设备固有速度" },
-    { "id": "G2", "text": "会算单缓冲 max(C,T)+M 与双缓冲 max(T,C+M) 的每块数据处理耗时" },
-    { "id": "G3", "text": "说明 SPOOLing 的组成前提：磁盘输入/输出井、请求打印队列、假脱机进程" },
-    { "id": "G4", "text": "区分「逻辑共享（提交接口）」与「物理独占（打印头）」，说明 SPOOLing 改造的实质" }
+    {
+      "id": "G1",
+      "text": "说明缓冲的作用边界：缓和速度差异、减少中断、提高并行，但不改变设备固有速度"
+    },
+    {
+      "id": "G2",
+      "text": "会算单缓冲 max(C,T)+M 与双缓冲 max(T,C+M) 的每块数据处理耗时"
+    },
+    {
+      "id": "G3",
+      "text": "说明 SPOOLing 的组成前提：磁盘输入/输出井、请求打印队列、假脱机进程"
+    },
+    {
+      "id": "G4",
+      "text": "区分「逻辑共享（提交接口）」与「物理独占（打印头）」，说明 SPOOLing 改造的实质"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-04-21-cs-117-r2-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-21-cs-117-r2-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-21-cs-117-r2-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-04-21-cs-117-r2-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
       "estimatedMinutes": 1.5
-    },
-    {
-      "id": "h6-2027-04-21-cs-117-r2-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-04-21-cs-117-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2", "G1", "G4"],
+      "currentGoals": [
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 回看范围（第5章 输入输出管理：适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题；缓冲计算数据（T=9、M=2、C=6）为本稿自编",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 独立复算：q2 单缓冲 max(6, 9) + 2 = 11 ms，与答案一致，干扰项对应「漏加 M 得 9」「漏输入 T 得 8（C+M）」「全串行 17（T+M+C）」；q3 双缓冲 max(9, 6+2) = max(9, 8) = 9 ms，干扰项对应「误用单缓冲公式得 11」「串行 15」「漏比较 T 得 8」；q1/q4/q5 逐项判定，错误项「打印数据同时出现在纸面」与 SPOOLing 逐份输出的机制矛盾。",
-    "result": "5题答案与解析复核一致；单缓冲 11 ms、双缓冲 9 ms 均复算通过；四选项互异；单选4题、多选1题",
+    "method": "Python + fractions 精确复算（缓冲计算全部用整数）：q1 单缓冲 max(5,8)+1 = 9 ms，双缓冲 max(8, 5+1) = 6 ms（并行段由 1 段变 2 段）；q2 单缓冲 max(6,9)+2 = 11 ms，10 块总耗时 9+2+6 + 9×11 = 116 ms，T 降到 3 后 max(3,6)+2 = 8 ms，M 增到 5 后 max(6,9)+5 = 14 ms；q3 双缓冲 max(9, 6+2) = 9 ms，C 增到 12 后 max(9, 12+2) = 14 ms，串行算法 9+2+6 = 17 ms、T+C = 15 ms（上一版的「15 ms 来自 T+M+C」表述已按算式改正）；q4 甲 200 页×1 ms = 200 ms，队列顺序决定乙 5 页在甲之后开始；q5 单缓冲 max(7,3)+2 = 9 ms 与双缓冲 max(3, 7+2) = 9 ms 相等，C 改成 1 后单缓冲 max(1,3)+2 = 5 ms、双缓冲 max(3, 1+2) = 3 ms，设备空闲 9−3 = 6 ms。",
+    "result": "5 题答案与解析逐项互证一致；四选项互异；五题均为多选，答案项数 2 或 3，符合多选 2–3 项；q5 与 q2、q3 不再共用数值与答案公式（同卷泄题已消除）；五题全部落在当日「输入输出管理」回看范围内",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空",
       "单/双缓冲时间公式（max(C,T)+M 与 max(T,C+M)）以王道教材口径为准，题干已声明稳定流水状态"

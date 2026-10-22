@@ -4,15 +4,15 @@
   "taskId": "h6:english-vocabulary#keep#2027-W11",
   "assessmentId": "assess-h6-2027-03-15-english-vocab-keep-w11-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位循环回「典型错误辨析」但素材全新，本稿辨析 un- 加在动词前（相反动作）与加在形容词前（否定）两种用法及 re-/pre-/mis-/dis- 分工，自编词表 L（unlock/uneven/preview/reconnect/misunderstand/discourage），与同节点其它周稿零重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部重写，并更正首版「与同节点其它周稿零重复」这一不成立的自我声明。q1、q2 由「某前缀在某词缀位上表示什么」改为在语境中判定整词义（unlock 取「解除锁定」而非「不锁」，uneven 取「不平的」而非「反转某个动作」）；q3 由「re- 表示什么」改为判断 reconnect 所指动作的方向，以 re-/un-/mis-/pre- 四种前缀的动作描述作干扰项；q4 由 misunderstand 的整词义改为多义词 dispute 的两义辨析，必须靠两句的因果顺序定位义项；q5 保留多选形式但换掉与前四题结论复述的选项，改为 pre- 与 re- 的时间轴对照、discourage 的 dis- 义与搭配、misunderstand 的 mis- 义三条互斥判断。词表 L 同步改为第 2 版：preview 换成 prepay（避开 keep-w47 卷同题）、新增 dispute 一条，sharedTextId 相应改为 -text-2。考点范围、当日只读范围与 scope.fingerprint 未变。",
   "scope": {
     "fingerprint": "0a5836cdbe17",
     "scopeVersion": "v1",
     "taskDate": "2027-03-15",
     "taskMinutes": 30,
     "taskKind": "二轮巩固",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,76 +27,98 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "区分 un- 加在动词前（相反动作）与加在形容词前（否定）两种用法" },
-    { "id": "G2", "text": "分辨 re-、pre-、mis-、dis- 的含义" },
-    { "id": "G3", "text": "在语境中确定 misunderstand、discourage 等词义" }
+    {
+      "id": "G1",
+      "text": "区分 un- 加在动词前（相反动作）与加在形容词前（否定）两种用法"
+    },
+    {
+      "id": "G2",
+      "text": "分辨 re-、pre-、mis-、dis- 的含义"
+    },
+    {
+      "id": "G3",
+      "text": "在语境中确定 misunderstand、discourage 等词义"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-03-15-english-vocab-keep-w11-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-15-english-vocab-keep-w11-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-15-english-vocab-keep-w11-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-15-english-vocab-keep-w11-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-15-english-vocab-keep-w11-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇二轮巩固：本周回看已学范围，复看薄弱点和已有错题）与节点目标、节点易错点（un- 表否定）自编词表 L 与五题；未引用任何真题原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 un-+lock（动词）＝「解锁」的相反动作义，与「输入口令后打开」语境吻合；q2 核对 un-+even（形容词）＝「不平的」与杯子会滑的因果，两题构成 un- 两种用法的对照；q3 核对 re-「再次」（重新连接打印机）；q4 核对 mis-+understand＝「误解」与 answered the wrong part 的因果；q5 逐项核对 un- 两种用法、pre-（preview 预映）、mis-（误解），确认 dis-「再次鼓劲」为错误项（实为「使气馁」，低分没让她泄气）。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 1/2/0/3）、多选1题，与答案数一致；五题全部落在词汇二轮巩固的前缀用法辨析范围内",
+    "method": "逐题独立复核（英文题以给定文本为唯一依据，答案不靠记忆词表成员身份）：q1 以第1条原句的因果「输入正确口令后应用打开」判定 unlock 取「解除锁定」，排除否定义读法；q2 以第2条原句的因果「桌面不平所以杯子滑走」判定 uneven 取「不平的」，排除把动词位 un- 套到形容词上；q3 以第4条原句的掉线—再连回过程判定 reconnect 指「再一次接回」，并逐一对照 un-/mis-/pre- 三种前缀的动作方向；q4 以第7条两句的因果顺序判定前一句 dispute 为「提出异议」，并排除把它读成「撤销」；q5 逐条回原句核对 prepay 的 pre-、discourage 的 dis- 与 from doing 搭配、misunderstand 的 mis- 义，核对唯一错误项把 pre- 与 re- 说成同义。",
+    "result": "5 题答案与解析逐项复核一致；四选项互异；单选 4 题、多选 1 题，答案数与逐项判定相符；每个干扰项都有具体误读路径（否定义读法、动词位/形容词位错配、前缀认错、多义项跨句搬用、由前缀半猜词义）；五题全部落在「词汇」二轮巩固复看的前缀用法与语境义范围内；长度泄答比均 ≤1.6。",
     "unverifiedFacts": [
       "黄皮书词汇部分具体页码未核实，manifest 留空",
       "用户个人词表实际收录词与本题自编词表 L 的重合度未知，题稿仅按节点已学范围自编"

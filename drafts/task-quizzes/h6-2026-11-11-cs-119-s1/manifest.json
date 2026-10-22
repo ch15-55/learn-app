@@ -4,15 +4,15 @@
   "taskId": "h6:cs-119#1",
   "assessmentId": "assess-h6-2026-11-11-cs-119-s1-v1",
   "nodeId": "cs-119",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划基础预写稿；本小步只读「奈奎斯特与香农定理」的本小节讲解与例题，题稿按本节点第 2 份角度（适用条件与前提）编写：只测两定理的前提与结论、双限制取小、dB 换算与代入，不测编码调制（上一小步已覆盖）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部重写。q1 解决阶段一发现的单选唯一性冲突（原题把「有噪声信道中极限码元速率仍为 2W」判为假，而本项目知识点稿 cs-119 与二轮卷 r2-q3 按「双限制取小」口径把它当成立），改为在题干写明口径后区分「码元速率上限」与「信息速率上限」两个限制对象；q2 撤走题干中明写的香农公式，改用 2 kHz/10 dB 的新参数做两次代入（带宽翻倍→速率翻倍、S/N 翻十倍→速率只增约 1.92 倍），并换掉与知识点稿 cs-119-q2、二轮卷 r2-q2 同参数的旧题面；q3 由「取大/取小/相加/只看一个」的口诀选择题改为必须分别算出 32000 与 26632.8 b/s 再判定瓶颈来源；q4 由「给 dB 求容量」改为「无噪 12 kb/s → 噪声等于信号功率后降到 3 kb/s」并加一步「降状态数救不回来」的机制判断；q5 保留三条正确结论，把假项换成需要推理才能否掉的「超过 2W 波特仍可靠增加每码元比特数提高比特率」，并把 dB 换算由 30 dB 改为 40 dB 以避开与本卷 q4 的重复。考点范围、当日只读范围与 scope.fingerprint 未变。",
   "scope": {
     "fingerprint": "cea788c43aee",
     "scopeVersion": "v1",
     "taskDate": "2026-11-11",
     "taskMinutes": 60,
     "taskKind": "基础",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,77 +27,105 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "掌握奈奎斯特定理的前提（无噪声理想信道）与结论（极限波特率 2W）" },
-    { "id": "G2", "text": "掌握香农公式的变量清单：C 只由带宽 W 与信噪比 S/N 决定" },
-    { "id": "G3", "text": "掌握两定理联合使用的前提：分别计算、取较小者" },
-    { "id": "G4", "text": "会做 dB 与信噪比的换算（30 dB → 1000）并代入香农公式" }
+    {
+      "id": "G1",
+      "text": "掌握奈奎斯特定理的前提（无噪声理想信道）与结论（极限波特率 2W）"
+    },
+    {
+      "id": "G2",
+      "text": "掌握香农公式的变量清单：C 只由带宽 W 与信噪比 S/N 决定"
+    },
+    {
+      "id": "G3",
+      "text": "掌握两定理联合使用的前提：分别计算、取较小者"
+    },
+    {
+      "id": "G4",
+      "text": "会做 dB 与信噪比的换算（30 dB → 1000）并代入香农公式"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-11-cs-119-s1-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-11-cs-119-s1-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-11-11-cs-119-s1-q3",
       "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G3"],
+      "mode": "计算",
+      "currentGoals": [
+        "G3",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-11-cs-119-s1-q4",
-      "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G4", "G2"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-11-cs-119-s1-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G4"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第2章 物理层 → 2.1 通信基础 → 「奈奎斯特与香农定理」本小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "Python 逐题独立复算：q1、q2、q3 为定理前提与结论复核，q3 复核「双限制取小」逻辑；q4 复算 30 dB → S/N = 10^(30/10) = 1000，C = 3000 × log₂(1001) ≈ 29901.7 b/s ≈ 30 kb/s，三个干扰项各对应「S/N 按 2⁵ 得 15000」「按 20 dB 得 S/N=100 → 19974.6」「带宽按 6 kHz 得 59803.4」；q5 复算 10 lg(1000) = 30 dB 验证换算项，并逐项判定错误项「无限制提高码元速率」与奈氏 2W 上限矛盾。",
-    "result": "5题答案与解析复核一致：约 30 kb/s 及三个干扰项数值全部复算通过；四选项互异；单选4题、多选1题，与答案数一致；全部落在当日「奈奎斯特与香农定理」小节范围内",
+    "method": "用 Python 精确复算（脚本 build/p2r39/verify_cs119.py）：q1 奈氏 2W=6000 波特、香农 3000*log2(101)=19974.6 b/s；q2 C(2000,10dB)=6918.9 b/s=6.92 kb/s、C(4000,10dB)=13837.7 b/s=13.84 kb/s、C(2000,20dB)=13316.4 b/s=13.32 kb/s（相对 10 dB 为 1.9247 倍，错项 69 kb/s 来自把 S/N 线性放大 10 倍的读法 6.92×10=69.2）；q3 奈氏 2*4000*log2(16)=32000 b/s、香农 4000*log2(101)=26632.8 b/s、相加错算 58632.8 b/s；q4 无噪 2*3000*log2(4)=12000 b/s、S/N=1 时 3000*log2(2)=3000 b/s、2 状态时 6000*log2(2)=6000 b/s；q5 10*lg10(10000)=40.0 dB。",
+    "result": "5 题答案与解析逐项复核一致；四选项互异；单选 2 题、多选 3 题，答案数与逐项判定相符；全部数值干扰项的错因均可精确算出该数值；五题全部落在当日「奈奎斯特与香农定理」小节范围内；长度泄答比均 ≤1.6。",
     "unverifiedFacts": [
       "王道指南具体页码（讲解p42–44、习题p44起）未逐题核实，manifest 留空",
       "「奈奎斯特与香农定理」小节在纸书中的准确段落划分以用户所购版本目录为准"

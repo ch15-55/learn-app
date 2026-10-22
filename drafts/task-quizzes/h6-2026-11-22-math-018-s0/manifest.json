@@ -4,8 +4,8 @@
   "taskId": "h6:math-018#0",
   "assessmentId": "assess-h6-2026-11-22-math-018-s0-v1",
   "nodeId": "math-018",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第6讲「泰勒公式」中「展开点」小节，题稿只测展开点对系数、幂次、可展开性与误差的影响，不测余项的定量估计、常用函数高阶展开表与用泰勒公式求极限（同节其余内容）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：五题全部重写。q1 改为「把 eˣ 在 x₀=1 的二阶泰勒多项式整理成 Ax²+Bx+C」，逼出幂次基准从 (x−1) 到 x 的换算与三条件核验；q2 改为 ln x 在 x₀=1 与 x₀=2 的两个一阶多项式对照，必须分别算出常数项与斜率并检验匹配位置；q3 改用 f(x)=x|x| 区分「连续、一阶可导、二阶不可导」三层门槛；q4 改为麦克劳林多项式与 x₀=1 处二阶多项式的匹配性质判断（含 M(0)≠T(0) 与 M−T 非常数两条反例）；q5 改为关于展开点的四条互斥判断集合（多项式一般不同 / 在各自展开点处函数值相等 / 次数由阶数决定 / 连续不足以展开到任意阶）。当日只读范围不变，仍不测余项的定量估计、常用函数高阶展开表与用泰勒公式求极限。",
   "scope": {
     "fingerprint": "91d913a78294",
     "scopeVersion": "v1",
@@ -49,40 +49,40 @@
       "id": "h6-2026-11-22-math-018-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": ["G1", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-22-math-018-s0-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
-    },
-    {
-      "id": "h6-2026-11-22-math-018-s0-q4",
       "type": "单选",
       "mode": "推断",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2026-11-22-math-018-s0-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": ["G3", "G5"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-11-22-math-018-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3", "G5"],
+      "currentGoals": ["G1", "G4", "G5"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -90,15 +90,15 @@
       "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第6讲 → 「展开点」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，math.e 与 math.log 精确到双精度）：q1 在 x=1.05、1.2 处比较 e[1+(x−1)+(x−1)²/2] 与 eˣ，误差分别为 −5.73×10⁻⁵、−3.81×10⁻³，与三阶项量级 e|x−1|³/6=5.66×10⁻⁵、3.62×10⁻³ 同阶，确认二阶系数为 e/2；q2 在 x=2.05、2.2 处比较 ln 2+(x−2)/2 与 ln x，误差 3.07×10⁻⁴、4.69×10⁻³，符号与二阶项 −(x−2)²/8 一致；q3、q4 按定义域与系数公式判定；q5 由余项 (x−x₀)^(n+1) 说明误差随距离增大。",
-    "result": "5 题答案与解析复核一致：q1→[2]、q2→[0]、q3→[3]、q4→[0]、q5→[0,1,2]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在「展开点」小节范围内。",
+    "method": "Python 3.14 + sympy 符号复算（scripts 见 build/p2r38/work/verify_math018.py）：q1 对 eˣ 在 x₀=1 取 series 得 T₂=E·x²/2+E/2，故 A=e/2、B=0、C=e/2；把四个候选逐一代入 x=1 检验「值、一阶导数、二阶导数」三项，仅 ① 三项全等于 e，②值=5e/2、③值=2e、④值=e 但二阶导数=0≠e。q2 对 ln x 在 x₀=1、2 各取一阶 series：T₁=x−1、T₂=x/2−1+ln 2；T₁(1)=0、T₁(2)=1、T₂(1)=ln 2−1/2、T₂(2)=ln 2，斜率 1 与 1/2。q3 对 f=x·Abs(x)：f(0)=0，f′(0)=lim|h|=0，f″(0) 左右极限分别为 2 与 −2（不相等，故不存在），lim f=0 说明连续。q4 得 M=x²/2+x+1、T=E·x²/2+E/2，M(0)=1、M′(0)=1、T(1)=E、T′(1)=E、T(0)=E/2≠1，M−T=−E x²/2+x²/2+x−E/2+1 含一次与二次项。q5 用 eˣ 两个展开点的二阶式次数均为 2，验证「次数由阶数决定」。",
+    "result": "5 题答案与解析复核一致：q1→[0]、q2→[0]、q3→[0]、q4→[0]、q5→[0,1]；四选项互异；单选 4 题、多选 1 题，与答案数一致；长度泄答比 1.29/1.03/1.17/1.27/1.18 均远低于 1.6 阈值；五题均落在「展开点」小节范围内。",
     "unverifiedFacts": [
       "张宇分册第6讲「展开点」小节的页码与例题编号未核实，manifest 留空",
       "配套练习需做 12 道，具体题号以用户所购版本为准，未预写题号"

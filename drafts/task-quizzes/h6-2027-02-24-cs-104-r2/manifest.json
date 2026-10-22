@@ -4,8 +4,8 @@
   "taskId": "h6:cs-104#r2",
   "assessmentId": "assess-h6-2027-02-24-cs-104-r2-v1",
   "nodeId": "cs-104",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮）；本稿回看「CPU 数据通路与控制」的适用条件与易混点，题稿围绕硬布线/微程序选型、机器指令与微指令两级关系、取指边界、微操作并行条件等易混点出题，与基础稿（cs-104#0~#3）素材与角度错开。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部原位重写，考点与素材相对基础稿 cs-104#0~#3 错开。q1 由「背选型口诀」改为「给定约束作选型」：新增指令且尽量不重新设计组合逻辑，错项分别对应「以为硬布线也有控制存储器」「以为微程序存主存」「以为硬布线不支持变长指令」三条真实误解；q2 由「两级关系正面记忆」推进到「操作码形成微地址」的入口定位，与基础卷 s2-q1（存放位置）、s2-q4（一条机器指令对应一段微程序）分工；q3 改为在给定取指微操作序列上判断边界与先后依赖（答案集合 {0,3}），不再重复「PC 已自增指向下一条」的记忆题；q4 改为在四条具体微操作上判定可并行的组合（答案集合 {1,2}），错项分别对应「只查数据来源」「把共享 ALU 当成不冲突」；q5 改为控制器与微操作关系的判断集合（答案集合 {0,2}），错项对应「微指令＝微操作」「硬布线也有微指令」两条误解，不再复述前四题结论。题目 id、taskId、nodeId、assessmentId、scope.fingerprint 一律未改；scope 未变故指纹不动。 【用时说明】逐题估计用时之和已按改写后的真实推理量重估，与 brief 的 totalQuizMinutes 存在差额，冲突与调整建议记在 review.md 的「用时与任务预算的冲突」一节，本轮未改任务时长与 scope 指纹。",
   "scope": {
     "fingerprint": "ab9d38345280",
     "scopeVersion": "v1",
@@ -27,80 +27,104 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "掌握硬布线/微程序控制器的适用场合与选型依据" },
-    { "id": "G2", "text": "分清机器指令与微指令的两级关系（一对多、分处主存与控制存储器）" },
-    { "id": "G3", "text": "把握取指阶段的边界条件（PC 已更新指向下一条）" },
-    { "id": "G4", "text": "理解微操作并行的成立条件（无资源冲突、无数据依赖）" }
+    {
+      "id": "G1",
+      "text": "掌握硬布线/微程序控制器的适用场合与选型依据"
+    },
+    {
+      "id": "G2",
+      "text": "分清机器指令与微指令的两级关系（一对多、分处主存与控制存储器）"
+    },
+    {
+      "id": "G3",
+      "text": "把握取指阶段的边界条件（PC 已更新指向下一条）"
+    },
+    {
+      "id": "G4",
+      "text": "理解微操作并行的成立条件（无资源冲突、无数据依赖）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-24-cs-104-r2-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；本稿为二轮预写稿，前序 cs-104#0~#3 在快照中均未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-24-cs-104-r2-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-24-cs-104-r2-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-24-cs-104-r2-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-24-cs-104-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2", "G4"],
+      "currentGoals": [
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（回看「CPU 数据通路与控制」的适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核（概念题，无数值计算）：q1 复核两种控制器选型依据（速度→硬布线、灵活易扩展→微程序），三个干扰项分别对应「硬布线软件实现」「微程序绝对慢」「速度用微程序」三种误读；q2 复核机器指令/微指令两级关系与一对多映射，干扰项分别对应「同存主存」「一一对应」「程序员写微指令」；q3 复核取指边界（PC 已自增指向下一条），干扰项含本节点 pitfalls 的「操作数定下一条指令」误判；q4 复核微操作并行条件（无资源冲突、无数据依赖）；q5 逐项判定，错误项「硬布线无微操作」与微操作通用性矛盾。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「适用条件与易混点」范围内，与基础稿角度错开",
+    "method": "本轮为概念型题，无数值计算；逐题独立复核路径：q1 先按题给约束（新增指令、不重新设计组合逻辑）反推可选方案，再逐条核四个选项与两种控制器性质的对应，并核对「硬布线无控制存储器」「微程序在控制存储器而非主存」「指令长度与控制器无关」三条事实；q2 以「操作码→微地址→控制存储器单元」为主线判定入口定位，核对其余三项是否把指令地址、顺序位置与微地址混同；q3 在给定的 PC→MAR / MAR→MDR / MDR→IR / PC→PC+4 序列上逐步追踪每个寄存器的值，确认 MAR 在访存前已锁存本条指令地址、且 PC 先自增会送错地址；q4 逐对检查 M1—M4 的部件争用与数据依赖（ALU 被 M1/M2/M3 共用，M3 的输入来自 M1 的输出）；q5 用「微操作通用、控制信号来源不同、水平微指令含多个微命令、控存一般用 ROM」四条事实逐项判定。答案集合全部独立数出后与 options 真值表比对；选项长度逐条量过，正确项平均长与错项平均长之比均低于 1.2。",
+    "result": "五题答案集合独立复算与写盘后一致：q1 {0}、q2 {2}、q3 {0,3}、q4 {1,2}、q5 {0,2}；每题正确项集合与逐项判定表一一对应，无多选漏项或误判；四选项互异、无「以上皆是」类选项、无位置指代、题干自包含；五题答案位置覆盖 0/1/2/3 四个下标；manifest 逐题难度与用时已同步，totalEstimatedMinutes=10.0 与逐题之和一致。",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
-      "「适用条件与易混点」在纸书中的准确划分以用户所购版本目录为准"
+      "「适用条件与易混点」在纸书中的准确划分以用户所购版本目录为准",
+      "微程序控制器的控制存储器是否一律由片上 ROM 构成，取决于具体设计；本题按「一般由 ROM 实现、读出快于主存」的常规表述出题"
     ]
   },
   "prewritten": true,

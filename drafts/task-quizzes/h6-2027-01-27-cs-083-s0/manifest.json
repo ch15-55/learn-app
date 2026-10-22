@@ -4,8 +4,8 @@
   "taskId": "h6:cs-083#0",
   "assessmentId": "assess-h6-2027-01-27-cs-083-s0-v1",
   "nodeId": "cs-083",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「LIFO」，题稿只测栈的单端操作、后进先出、操作序列跟踪与出栈序列合法性，不测 FIFO 与循环队列判满判空（后续小步内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：本小步只读「LIFO」，题稿只测栈的单端操作、后进先出、操作序列跟踪与出栈序列合法性，不测 FIFO 与循环队列判满判空（后续小步内容）。q1（出栈序列可行性）与 q4（出栈序列计数）逐字保留；q2 由「七步机械跟踪」改为基线加两个变体的多选，必须在改动后的操作串上重新跟踪；q3 由「复述 LIFO 根源」改为机制与取出次序的四项判断多选，两条正确项是机制与后果、两条错项是「进入次序=取出次序」与「随处可删」；q5 由「三条同义复述 + 一条荒谬项」改为四个指定元素能否最先出栈的互斥判断，两条正确项各有可执行的操作串、两条错项各有具体误解路径。考点范围、taskId、nodeId、assessmentId、scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "22fb8eb8dee6",
     "scopeVersion": "v1",
@@ -42,29 +42,29 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题均为空，前序任务未确认完成，无已学证据；本稿为预写稿，不能把预计完成的前序任务当作既成事实。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-27-cs-083-s0-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "执行",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-27-cs-083-s0-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-27-cs-083-s0-q4",
@@ -80,27 +80,28 @@
     {
       "id": "h6-2027-01-27-cs-083-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2"],
+      "mode": "推断",
+      "currentGoals": ["G3", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（数据结构 → 栈与队列 → 「LIFO」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算：q1 用 Python 穷举 4 个元素「压入/弹出」的全部合法过程，得到 14 个可行出栈序列，确认 4、1、2、3 不在其中，三个干扰序列均在；q2 逐步模拟压 A、B、C、弹、压 D、弹、弹，得输出 C、D、B；q3 核对 LIFO 的结构条件只有一个操作端；q4 用同一穷举程序对 n=3 计算，可行序列 123、132、213、231、321 共 5 个，与全排列 6 个相比只排除 312；q5 逐条判定，确认「可指定取出任意元素」与单端约束矛盾。",
-    "result": "5题答案与解析复核一致；q1 结果由穷举程序验证（n=4 可行序列 14 个，4、1、2、3 不可行），q4 结果 5 种同样由程序验证；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「LIFO」范围内",
+    "method": "本轮用 Python 3 穷举复算（脚本 build/p2r23/verify_all.py，D 段共 12 项检查全部通过）。q1：穷举 n=4 的「压入/弹出」全部合法过程，得 14 个可行出栈序列，确认 4、1、2、3 不在其中，而 3、4、2、1、2、4、3、1、3、2、4、1 三项均在。q4：同一程序对 n=3 得 5 个可行序列 123、132、213、231、321，3、1、2 被排除。q2：自写栈模拟器逐步跟踪基线（压 A、压 B、压 C、弹、压 D、弹、弹）得输出 C、D、B 且结束时栈中剩 A；把第 4 步改为「压入 E」重跑得输出 D、E、C；把第 5 步改为「压入 B」重跑得输出 C、B、B。q5：对 n=4 穷举，统计以各元素开头的可行序列，验证 4 最先出栈的序列必为 4、3、2、1（四个必须全压入），2 最先出栈的可行序列不存在全压入形态，从而确认四条判断的真假。",
+    "result": "5 题答案与解析复核一致：q1=[2]（4、1、2、3 不可行）、q2=[0,2]（基线 C、D、B；改压 B 后 C、B、B）、q3=[0,1]（压住机制、逆序取出）、q4=[1]（5 种）、q5=[1,2]（2 与 3 可最先出栈）；四选项互异；单选 2 题、多选 3 题，与 answers 项数一致；五题全部落在当日「LIFO」范围内。",
     "unverifiedFacts": [
       "王道指南本小节的具体页码与课后例题题号未逐题核实，manifest 留空",
-      "「LIFO」在纸书中的准确段落划分以用户所购版本目录为准"
+      "「LIFO」在纸书中的准确段落划分以用户所购版本目录为准",
+      "q4 的考点（出栈序列计数）在 customSource 的「今天只读/目标」中未点名，本卷依据取自 manifest.coreGoals G4，教材小节归属本机不可核实"
     ]
   },
   "prewritten": true,

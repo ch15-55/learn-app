@@ -4,8 +4,8 @@
   "taskId": "h6:linear#keep#2027-W24",
   "assessmentId": "assess-h6-2027-06-16-linear-keep-w24-v1",
   "nodeId": "math-049",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。二轮巩固只回看「行列式」已学范围，本稿按角度档位第 3 档（典型错误辨析）分工，只辨析副对角线符号、「零多即三角」误判、拆项范围、两次互换的符号记账；不测定义项数（W20 稿）、展开前提（W21 稿）、化三角数值流程（W25 稿）、计算路径选择（W27 稿）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：本卷原本五题中有三题是定义复述级（拆项范围、互换次数记账、多选三真一假），现按中等及以上重写。q1 保留题面、答案与选项，只重写解析：原来解析里把四阶反对角也讲了出来，会把 q5 中关于四阶的选项直接泄掉，改后解析只讲二阶与三阶。q2 由「拆项性质的定义辨认」改成必须先按元素配对拆开、再分别算两个行列式并相加的数值题，错项对应「整行搬运式错误拆分」「只算一个行列式」两条可复算路径。q3 原题与答案逐字保留。q4 由「数交换次数」改成给出初值 D = 7 的三步连续操作（换行、换行、整行乘 2），必须逐步记账才能得出 14。q5 的三真一假多选改成两真两假，且把「三阶反对角要乘符号」换成「四阶反对角要乘符号」，与 q1 脱开。考点范围、taskId、nodeId、assessmentId、scope.fingerprint 均不变。",
   "scope": {
     "fingerprint": "1acc8ef14bce",
     "scopeVersion": "v1",
@@ -42,18 +42,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery=0、attempts=0、sessions 与错题全空；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故无已学证据可援引。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-16-linear-keep-w24-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-16-linear-keep-w24-q3",
@@ -64,18 +64,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-16-linear-keep-w24-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-16-linear-keep-w24-q5",
@@ -85,22 +85,23 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮巩固范围（线性代数 · 行列式已学内容）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python + fractions.Fraction 独立复算：q1 对 [[0,0,3],[0,2,0],[1,0,0]] 精确求值得 −6，并按第一行单项展开复核 3·(+1)·(−2) = −6；q3 对 [[1,0,2],[0,3,0],[4,0,5]] 按第一行展开得 15 − 24 = −9；q4 记两次对换符号 (−1)² = +1；q5 用 2×2 反例 [[0,1],[1,0]]（|A| = −1）验证「对角元含零则行列式为零」不成立，并核对 n=2、3、4 的 (−1)^(n(n−1)/2) 依次为 −1、−1、+1。",
-    "result": "q1 = −6、q3 = −9（Fraction 精确复算，与手算一致）；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题全部落在「行列式」已学范围",
+    "method": "本轮用 Python 3 + sympy 1.14.0 逐题独立复算（脚本 build/p2r23/verify_all.py，C 段共 16 项检查全部通过）。q1：det([[0,0,3],[0,2,0],[1,0,0]]) = −6，副对角元之积 6，排列符号 (−1)^3 = −1，两条路径一致。q2：复算正确拆分得 det([[1,3,4],[1,0,2],[0,2,1]]) = 1 与 det([[2,0,0],[1,0,2],[0,2,1]]) = −8，两者之和 = −7；直接按第一行展开 det([[3,3,4],[1,0,2],[0,2,1]]) = −7；错误拆分 det([[2,3,4],[1,0,2],[0,2,1]]) = −3，故错值 1 + (−3) = −2 与选项一致。q3：det([[1,0,2],[0,3,0],[4,0,5]]) = −9，主对角元之积 15，24 − 15 = 9。q4：用 Fraction 逐步记账 7 → −7 → 7 → 14，并复算三条错误路径 −14、7、−7。q5：复算 det([[0,1,0],[1,0,0],[0,0,1]]) = −1 作为「对角元含零则值为零」的反例，并核对 (−1)^6 = +1、n = 4 反对角符号为正。",
+    "result": "5 题答案与解析复核一致：q1 = −6、q2 = −7、q3 = −9、q4 = 14、q5 = [0,1]（整行为零则值为零、整行乘 −1 变号）；四选项互异；单选 4 题、多选 1 题，与 answers 项数一致；5 题全部落在「行列式」已学范围；正确项平均长度 ÷ 错项平均长度依次为 0.67、0.80、0.86、1.00、0.91，均不超过 1.6。",
     "unverifiedFacts": [
       "张宇线性代数分册中「副对角线行列式」「拆项性质」的页码与例题编号未核实，manifest 留空",
-      "纸书对「反对角行列式」使用「副对角线」还是「次对角线」称呼，以用户所购版本为准"
+      "纸书对「反对角行列式」使用「副对角线」还是「次对角线」称呼，以用户所购版本为准",
+      "同节点 math-049 的 7 份兄弟卷已由阶段一实读比对；本轮 q2 的第一行形如 (1+2, 3, 4) 的拆项题与兄弟卷各题均不同构，但 w25 稿也出现过四阶反对角求值，q5 的四阶选项与它是否算换皮由中心复核裁定"
     ]
   },
   "prewritten": true,

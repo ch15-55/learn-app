@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2026-W46",
   "assessmentId": "assess-h6-2026-11-09-english-vocab-keep-w46-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本节点（english-129 词汇摸底与词根）的第 2 份稿，按「角度档位」分工考「适用条件与前提」，词表 词表 F 及全部题干、句子素材全新，不与前稿（含 h6-2026-10-26-english-vocab-keep-w44 词表 D 及一轮词表 A/B/C）重复；只测当日范围（回看已学词汇、复看薄弱点），零融合。",
+  "revision": 3,
+  "revisionNote": "第 3 版（阶段二实质改写）：五题全部重写，考点从「读一句自编语境句、答出句法事实」改为「在一篇自编短文里对同一个词的多次用法做语境义与搭配前提判断」。材料从 13 条孤立语境句列表换成一 篇 241 词的 自编短文（含本卷词表 F 的六个目标词 transform / submit / obtain / perform / extend / demonstrate，各出现处上下文不同），题干统一改为「结合短文……判断正确的有」，解析四段按内容引用选项。逐题改动：q1 考 transform（直接接宾语）与 transform into（into 是「转变为」义项的搭配前提）的区分，错项是「主语只能是机构」「差别与 into 无关」两条误读；q2 考 perform 的两次出现（performed almost no change、performs her pitch）的义项与及物性，错项是「只出现一次且表示表演」「改成 performed of … 意思不变」；q3 考 extend / obtain / demonstrate 三个词的语境义，末项用 extend 与 continue 的义项差别卡住「近义词当同义词」；q4 考短文中 Priya 与 Hanne 两种立场的证据整合与推断边界，错项是「费用接近即效果相当」「改口即承认项目无用」；q5 考 submit something to something 与 submit to something 的结构差别，错项是「to 是固定介词表示屈服」「改写后意思不变」。范围未变，仍只测当日词汇二轮巩固范围；assessmentId、taskId、nodeId、scope.fingerprint 一律不动。",
   "scope": {
     "fingerprint": "3b78c8064cd6",
     "scopeVersion": "v1",
@@ -47,7 +47,21 @@
   "questions": [
     {
       "id": "h6-2026-11-09-english-vocab-keep-w46-q1",
-      "type": "单选",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-09-english-vocab-keep-w46-q2",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": [
         "G1",
@@ -56,78 +70,63 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2026-11-09-english-vocab-keep-w46-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": [
-        "G2",
-        "G1"
-      ],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-09-english-vocab-keep-w46-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": [
-        "G3",
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-09-english-vocab-keep-w46-q4",
-      "type": "单选",
-      "mode": "概念",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": [
-        "G3",
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-09-english-vocab-keep-w46-q5",
       "type": "多选",
       "mode": "概念",
       "currentGoals": [
-        "G4",
-        "G2"
+        "G2",
+        "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读/只做范围（词汇 · 二轮巩固）与节点目标（主动回忆、词性和语境义）自编；词表 词表 F 与语境句均为自编，非真题原文，不冒充黄皮书原题",
+    "basis": "依据任务当日 customSource 只读/只做范围（词汇 · 二轮巩固）与节点目标（主动回忆、词性与语境义）自编；本卷材料为一篇 241 词的自编短文，词表 F（2026-W46 用）六个目标词在文中各有语境，非真题原文，不冒充黄皮书原题，也不冒充用户个人词表原文",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核（词汇题，无数值计算）：回查 sharedText 中目标词所在语境句，核对词性判断、词义选择、前缀拆解或情景选词的每一步；逐条核对解析中对各干扰项错因的表述是否与选项内容一一对应；确认每题答案唯一（或多选集合明确）且能由文本推出；确认解析按内容引用选项、无位置指代。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项覆盖 4 个不同位置；五题全部落在当日「词汇 · 二轮巩固」范围内",
+    "method": "逐题回到短文原文核对：q1 定位 We transformed the way people think about their health 与 You cannot transform a company into a place where people rest 两句，分别确认 transform 后是宾语（the way people think about their health）与介词短语（into a place where people rest），并用「去掉 into 后『变成』含义是否还在」检验搭配前提；q2 逐处清点 perform 出现次数（performed almost no change、performs her pitch，共两次），核对两处宾语类别（change / pitch 均非节目），并验证 performed of almost no change 不成立；q3 核对 extend the programme for another year、obtained estimates for both plans、demonstrate its benefits more forcefully 三处的宾语与义项，用 extend→continue、obtain→get、demonstrate→show 的替换检验近义不等价；q4 把短文里的事实句（三年未改排班、两笔费用接近）与评价句（回报显而易见、值得推广）分开，确认费用接近推不出效果相当、改口推不出项目无用；q5 拆末段 submits every claim … to the same evidence standard 的结构，确认submit something to something 与 submit to something 是两个结构。",
+    "result": "5 题答案与解析逐项互证一致；四选项互异、无「以上皆是」类选项；五题均为多选、答案项数 2，符合多选 2–3 项；每题答案都能由同一篇短文的句子唯一推出，不考词表成员身份；五题全部落在当日「词汇 · 二轮巩固」范围内；正确项平均长度 ÷ 错项平均长度分别为 1.57/1.48/1.25/1.22/1.18，均 ≤ 1.6",
     "unverifiedFacts": [
       "黄皮书具体页码与题号未核实，manifest 留空",
-      "节点词表（用户个人词表）当日实际内容未提供，本稿按自编词表出题，未冒充个人词表原文"
+      "节点词表（用户个人词表）当日实际内容未提供，本稿按自编短文出题，未冒充个人词表原文",
+      "自编短文为 241 词（自编短文，非真题原文），真题整篇阅读负荷另计，未按真题篇幅宣称"
     ]
   },
   "prewritten": true,

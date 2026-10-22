@@ -4,8 +4,8 @@
   "taskId": "h6:cs-090#r2",
   "assessmentId": "assess-h6-2027-04-08-cs-090-r2-v1",
   "nodeId": "cs-090",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本轮回看「最小生成树」的适用条件与易混点，题稿覆盖生成树边数前提、稠密图选算法的代价前提、权值互异与唯一性的条件、割性质对最小跨割边的判定，角度档位 2（成立条件与前提），图与数值与基础稿 h6-2027-02-05-cs-090-s0 全部换新。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：q1、q3、q5 重写。q1 由「n 个顶点的生成树有几条边」改为「判断一个给定的 5 顶点 5 边子图是不是生成树」，须同时用连通、无回路、边数 n−1 三道检查，并含「去掉一条边凑够 n−1 条就以为是树」的真实陷阱。q3 由有歧义的单选（「棵数」误读为「边数」）改为多选，给定 5 顶点 5 边带权图，要求判断不唯一的原因、棵数、总权与某条等权边是否必入选。q5 重写并消除原选项「取绝对值后也能用 Kruskal」的措辞歧义，改为四条互斥断言（Kruskal 步骤、等权下两算法输出可能不同、负权需预处理、权值互异时两算法输出必相同）。q2、q4 逐字保留（答案与解析经复算无误）。当日二轮回看范围不变。",
   "scope": {
     "fingerprint": "d07071f1d63f",
     "scopeVersion": "v1",
@@ -36,13 +36,13 @@
     {
       "id": "h6-2027-04-08-cs-090-r2-q1",
       "type": "单选",
-      "mode": "计算",
+      "mode": "概念",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照中 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本轮为预计二轮，基础轮尚未确认完成，按规范不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-08-cs-090-r2-q2",
@@ -53,18 +53,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-08-cs-090-r2-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-08-cs-090-r2-q4",
@@ -75,29 +75,29 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-08-cs-090-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3", "G4"],
+      "currentGoals": ["G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮回看范围（数据结构 → 最小生成树，适用条件与易混点）自编；q4 的割与跨割边为自拟数据，未引用纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "写临时 Python 脚本（v13_t8.py）复算：对含 (v1,v4)=7、(v2,v4)=6、(v2,v5)=2、(v3,v4)=4 及两条内部边的 5 顶点图跑 Kruskal，得 MST 为 (v2,v5)=2、(v1,v2)=3、(v3,v4)=4、(v4,v5)=5，总权 14，并核对割 {v1,v2,v3}/{v4,v5} 的跨割边排序为 2、4、6、7，最小跨割边 (v2,v5) 确在 MST 中；q1 由 n−1 得 8 顶点为 7 条边；q2 以 V=500、E≈120000 代入 O(V²) 与 O(E log E) 比较量级；q3 用穷举脚本列出等权三顶点图的两棵最小生成树（总权均为 3），再用权值互异的图确认最小总权只被一棵树达到。",
-    "result": "脚本输出与题稿一致：q1=7 条；q2 稠密图选 Prim 的 O(V²)；q3 权值互异则唯一；q4 最小跨割边 (v2,v5) 必属某棵最小生成树；q5 正确项 A、B、C，错误项为「取绝对值后可用 Kruskal」",
+    "method": "Python 3.14 穷举复算（脚本 build/p2r38/work/verify_cs090r2.py）：q1 对边集 {(v1,v2),(v2,v3),(v3,v1),(v3,v4),(v4,v5)} 输出边数 5（n−1=4）、连通 True、含回路 True；去掉 (v3,v4) 后边数 4 而连通 False。q3 对 5 顶点 5 边图枚举全部生成树得 3 棵，其中最小生成树恰 2 棵（{(v1,v2),(v1,v3),(v3,v4),(v4,v5)} 与 {(v1,v2),(v2,v3),(v3,v4),(v4,v5)}），总权均为 10，全部生成树总权集合为 {10,11}，且并非所有最小生成树都含 (v1,v3)。q5 对三顶点等权例 (1,2,2) 枚举等权边的全部并列次序，确认 Kruskal 与 Prim 各自都可能取到 {(v1,v2),(v1,v3)} 或 {(v1,v2),(v2,v3)}（两者总权均为 3），因而输出可能不同；对权值互异例两者输出相同。原 q4 复算保留：对含 (v1,v4)=7、(v2,v4)=6、(v2,v5)=2、(v3,v4)=4 及两条内部边的 5 顶点图跑 Kruskal 得总权 14，割 {v1,v2,v3}/{v4,v5} 的跨割边排序 2、4、6、7，最小跨割边 (v2,v5) 确在 MST 中。",
+    "result": "5 题答案与解析复核一致：q1→[0]、q2→[3]、q3→[0,2]、q4→[2]、q5→[0,1]；四选项互异；单选 3 题、多选 2 题，与答案数一致；长度泄答比 1.26/0.86/0.86/1.14/1.00 均不高于 1.6 阈值；5 题全部落在「最小生成树」小节范围内",
     "unverifiedFacts": [
       "王道指南「Prim」「Kruskal」「割性质」小节的页码与例题题号未核实，manifest 留空",
       "该节点在纸书中的小节切分以用户所购版本目录为准"

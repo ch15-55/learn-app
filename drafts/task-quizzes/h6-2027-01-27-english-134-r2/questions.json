@@ -5,58 +5,60 @@
   "questions": [
     {
       "id": "h6-2027-01-27-english-134-r2-q1",
-      "prompt": "根据短文，被带到修理咖啡馆的物品约有百分之多少当场修好？",
+      "prompt": "根据短文，被带到修理咖啡馆的物品中，当场修好的与带回家以后再修的各占多少？下列判断正确的有：",
       "options": [
-        "约五成",
-        "约七成",
-        "约三成",
-        "百分之百"
+        "当场就修好的物品约占送来物品的七成",
+        "带回家以后再修的物品约占三成，其中多数是小家电",
+        "文中给出的七成指的是所有送修物品最终被彻底修好的比例",
+        "文中只交代了当场修好的比例，带回家的那一部分没有提到"
       ],
       "answers": [
+        0,
         1
       ],
-      "explanation": "证据句：\"A recent count showed about seventy per cent of the items brought in were repaired on the spot.\" seventy per cent 即约七成，定位关键词是 count 与 repaired on the spot。「约五成」不对：文中没有出现 50 或 half 的数字；「约三成」不对：三成是被修好之外的比例（约三成未修好），属于把数据方向搞反的典型错算；「百分之百」不对：seventy per cent 明确不是全部，若全部修好则无需统计比例。当前知识的作用点：细节定位先锁关键词，再核对数字与方向，不凭印象选。复习定位：短篇阅读与定位 · 回看适用条件（细节定位的步骤），把证据句抄一遍并圈出比例词。",
+      "explanation": "【正确】证据句：\"A recent count showed that about seventy per cent of the items brought in were repaired on the spot, while the rest — mostly small kitchen appliances — were taken home for later repair.\" 句中 seventy per cent 的补语是 the items brought in，说明统计范围是「送来的全部物品」；were repaired on the spot 说明其中当场修好的占七成，故第一个正确项成立。while the rest 引出其余部分，mostly small kitchen appliances 与 were taken home for later repair 说明带回家的约占三成且以小家电为主，故第二个正确项成立。\n【错项】「文中给出的七成指的是所有送修物品最终被彻底修好的比例」这一项错在把 on the spot（当场）偷换成「最终彻底修好」：带回家的那一部分被明说为 taken home for later repair，说明当场修好与最终修好是两回事，七成只对应前者。\n「文中只交代了当场修好的比例，带回家的那一部分没有提到」这一项错在只读了证据句的前半句：后半句 the rest — mostly small kitchen appliances — were taken home for later repair 已经交代了带回家的比例与构成。\n【考点】当前知识（细节定位要先锁关键词、再核对数字与方向）起作用的两步：先由 seventy per cent 与 the rest 确认两个方向互补的比例，再由 on the spot 与 for later repair 这组限定语区分「当场」与「后来」。\n【复习定位】短篇阅读与定位 · 回看适用条件（细节定位的步骤）：把含百分比的证据句整句抄下，在 seventy per cent、the rest、on the spot、later 四处分别画线，并给每处标上「指向谁、限到什么范围」。",
       "materials": {
         "sharedTextId": "h6-2027-01-27-english-134-r2-text-1",
-        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\nFounder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed about seventy per cent of the items brought in were repaired on the spot. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas.\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\"",
+        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\n\nThe centre had a few unused rooms, and broken things were carried out of them every week. Founder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed that about seventy per cent of the items brought in were repaired on the spot, while the rest — mostly small kitchen appliances — were taken home for later repair. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas. Ortiz keeps a second notebook of donated parts, and lamps are the most common donation, followed by umbrellas.\n\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\" Ortiz admits the repair notebook still lists more lamps than any other item, and he suspects that this says as much about how people live as about how they treat broken things.",
         "note": "自编短文，非真题原文"
       }
     },
     {
       "id": "h6-2027-01-27-english-134-r2-q2",
-      "prompt": "奥尔蒂斯创办这家修理咖啡馆的起因是什么？",
+      "prompt": "奥尔蒂斯最初注意到、后来促成他创办修理咖啡馆的现象是什么？",
       "options": [
-        "发现人们轻易扔掉小家电",
-        "社区中心缺少长桌座椅",
-        "灯具和雨伞的故障率上升",
-        "志愿者需要固定聚会场地"
+        "社区中心闲置房间的使用率一直很低",
+        "志愿者的修复手艺后继无人",
+        "人们丢弃小家电的速度很快",
+        "来修理的居民大多不会自己动手修东西"
       ],
       "answers": [
-        0
+        2
       ],
-      "explanation": "证据句：\"Founder Ben Ortiz started the café after noticing how quickly people threw away small appliances.\" started...after noticing 说明起因是注意到人们扔掉小家电的速度之快，选项中的「轻易扔掉小家电」是 threw away small appliances 的同义表达。「社区中心缺少长桌座椅」不对：长桌是咖啡馆当天的布置，不是创办起因；「灯具和雨伞的故障率上升」不对：灯具、雨伞是记录本里的统计结果，发生在创办之后，时间与逻辑都不符；「志愿者需要固定聚会场地」不对：志愿者到场是为帮忙修理，文中没有聚会场地的需要。当前知识的作用点：定位细节要结合题干关键词（started...after）与原文的同义表达，而不是只找字面相同的词——这正是本节点易错点的正确方向。复习定位：短篇阅读与定位 · 回看适用条件（同义替换的核对），把题干关键词与原文表达配成一组同义词。",
+      "explanation": "【正确】证据句：\"Founder Ben Ortiz started the café after noticing how quickly people threw away small appliances.\" started the café after noticing 标出因果关系：先「注意到」某个现象，后「创办」咖啡馆，被注意到的现象就是 people threw away small appliances（人们把小家电扔掉），题干所说「丢弃速度快」正是 how quickly people threw away 的同义表达。\n【错项】「社区中心闲置房间的使用率一直很低」这一项错在把背景当成了动因：原文 \"The centre had a few unused rooms, and broken things were carried out of them every week.\" 只交代社区中心原本有空房间、坏东西不断被扔出去这一背景，没有说创办咖啡馆是因为房间使用率低。\n「志愿者的修复手艺后继无人」这一项错在把文中的另一处内容搬到了因果位上：文中提到有志愿者来帮忙修东西，并没有说修复手艺面临传承断层。\n「来修理的居民大多不会自己动手修东西」这一项错在方向相反：原文 \"everyone is asked to watch the repair and help where possible\" 说的是大家被邀请围观并尽可能动手帮忙，而不是居民不会修。\n【考点】当前知识（定位靠同义表达而非字面复现）起作用的一步：把题干关键词「注意到—丢弃速度快」与原文 how quickly people threw away small appliances 对成同义关系，同时用 started ... after noticing 判出哪个信息处在动因位置、哪个只是背景。\n【复习定位】短篇阅读与定位 · 回看适用条件（同义替换的核对）：给短文里所有表示「起因」的句型（started after noticing、because、prompted by）各配一个题干，写出题干的同义表达与原文原词的对应表。",
       "materials": {
         "sharedTextId": "h6-2027-01-27-english-134-r2-text-1",
-        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\nFounder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed about seventy per cent of the items brought in were repaired on the spot. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas.\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\"",
+        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\n\nThe centre had a few unused rooms, and broken things were carried out of them every week. Founder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed that about seventy per cent of the items brought in were repaired on the spot, while the rest — mostly small kitchen appliances — were taken home for later repair. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas. Ortiz keeps a second notebook of donated parts, and lamps are the most common donation, followed by umbrellas.\n\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\" Ortiz admits the repair notebook still lists more lamps than any other item, and he suspects that this says as much about how people live as about how they treat broken things.",
         "note": "自编短文，非真题原文"
       }
     },
     {
       "id": "h6-2027-01-27-english-134-r2-q3",
-      "prompt": "关于修理咖啡馆的记录本，下列哪项与原文相符？",
+      "prompt": "关于修理咖啡馆的两本记录，下列判断正确的有：",
       "options": [
-        "记录显示雨伞的故障多于灯具",
-        "记录由每位到访居民轮流保管",
-        "记录显示灯具故障最多，雨伞次之",
-        "记录只登记没能修好的物品"
+        "修理记录中登记的雨伞故障比灯具还多",
+        "捐赠零件的记录中雨伞最多，灯具排在其次",
+        "修理记录中登记的是故障情况，灯具的故障最多，雨伞次之",
+        "捐赠零件的记录中登记的是捐赠种类，灯具最多，雨伞次之"
       ],
       "answers": [
-        2
+        2,
+        3
       ],
-      "explanation": "证据句：\"lamps are the most common failure, followed by umbrellas\"。most common failure 说明灯具故障最多，followed by umbrellas 说明雨伞排在其后，与「灯具故障最多，雨伞次之」相符。「记录显示雨伞的故障多于灯具」不对：把 most common 的对象说反了；「记录由每位到访居民轮流保管」不对：文中只说 the café keeps a notebook，保管者没有展开；「记录只登记没能修好的物品」不对：记录对象是 repairs（修理情况），约七成物品当场修好也被统计在内。当前知识的作用点：核对选项与证据句的每个限定词（对象、次序、范围），字面复现 lâmp、umbrella 不代表选项正确。复习定位：短篇阅读与定位 · 回看适用条件（限定词核对），圈出证据句的 most common 与 followed by。",
+      "explanation": "【正确】证据句一：\"The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas.\" 这本记录登记的是 repairs（修理情况），其中 most common failure 的对象是 failure（故障），故灯具的故障最多、雨伞次之。证据句二：\"Ortiz keeps a second notebook of donated parts, and lamps are the most common donation, followed by umbrellas.\" 这本记录登记的是 donated parts（捐赠的零件），most common donation 的对象是 donation（捐赠物），故同样是灯具最多、雨伞次之。两个正确项都把「记录的对象」与「排序」两重限定核对了一遍。\n【错项】「修理记录中雨伞的故障多于灯具」这一项错在把 most common 的对象说反了：原文明确说 lamps are the most common failure，灯具才是最多的一项，umbrellas 由 followed by 引出，排在第二。\n「捐赠零件的记录中雨伞最多，灯具次之」这一项错在把另一句的排序照搬过来：捐赠记录那一句同样是 lamps ... followed by umbrellas，灯具最多；两本记录用的是同一组词，但排序方向并没有互换。\n【考点】当前知识（逐项核对证据句的限定词——对象、次序、范围）起作用的三步：先确认每本记录登记的是「故障」还是「捐赠」，再确认 most common 修饰的是哪个名词，最后用 followed by 定下第二名的次序。\n【复习定位】短篇阅读与定位 · 回看适用条件（限定词核对）：把短文里两处 most common / followed by 分别圈出，并在旁边写「这里的 most common 说的是什么、followed by 接的是谁」，再看两处写的是不是同一组词。",
       "materials": {
         "sharedTextId": "h6-2027-01-27-english-134-r2-text-1",
-        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\nFounder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed about seventy per cent of the items brought in were repaired on the spot. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas.\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\"",
+        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\n\nThe centre had a few unused rooms, and broken things were carried out of them every week. Founder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed that about seventy per cent of the items brought in were repaired on the spot, while the rest — mostly small kitchen appliances — were taken home for later repair. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas. Ortiz keeps a second notebook of donated parts, and lamps are the most common donation, followed by umbrellas.\n\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\" Ortiz admits the repair notebook still lists more lamps than any other item, and he suspects that this says as much about how people live as about how they treat broken things.",
         "note": "自编短文，非真题原文"
       }
     },
@@ -64,37 +66,38 @@
       "id": "h6-2027-01-27-english-134-r2-q4",
       "prompt": "这篇短文的主要内容是什么？",
       "options": [
-        "小家电报废问题的研究报告",
-        "修理咖啡馆如何招募志愿者",
-        "雨伞与灯具维修技术的比较",
-        "一家修理咖啡馆及其深层意义"
+        "一家社区机构让修理成为邻里日常活动",
+        "修理咖啡馆的运行数据与其社会意义",
+        "志愿者的修理技能如何在社区中传承",
+        "维修记录如何揭示居民最常丢弃的物品"
       ],
       "answers": [
-        3
+        1
       ],
-      "explanation": "第一段讲运作方式（隔周六、志愿修理、免费），第二段讲创办起因与运行数据，第三段借奥尔蒂斯的话点出深层意义（\"It repairs the habit of throwing things away.\"），全文主体是「一家修理咖啡馆及其深层意义」。「小家电报废问题的研究报告」不对：统计数字只是文中的例证，且研究对象是咖啡馆不是家电报废；「修理咖啡馆如何招募志愿者」不对：志愿者只是到场帮忙，文中没有招募内容；「雨伞与灯具维修技术的比较」不对：两者只出现在故障统计里，没有技术比较。当前知识的作用点：主旨要覆盖全文三段的共同落点，不能只用某一段的关键词冒充主旨。复习定位：短篇阅读与定位 · 回看适用条件（主旨题的概括范围），用一句话合并三段段意。",
+      "explanation": "【正确】第一段讲咖啡馆的运作方式（隔周六开放、志愿者免费修、居民围观参与），第二段讲创办起因与运行数据（七成当场修好、两本记录），第三段借奥尔蒂斯的话点出社会意义（\"It repairs the habit of throwing things away.\"）。主旨必须覆盖这三段的共同落点，只有「修理咖啡馆的运行数据与其社会意义」把第二段的数据与第三段的意义都收进来。\n【错项】「一家社区机构让修理成为邻里日常活动」这一项只覆盖第一段：日常活动是咖啡馆的运作方式，第三段提出的「改变丢弃习惯」这一层意思没有落进来，属于以偏概全。\n「志愿者的修理技能如何在社区中传承」这一项在文中没有落点：全文没有讨论技能的传授与传承，志愿者是活动的一部分而不是话题。\n「维修记录如何揭示居民最常丢弃的物品」这一项只覆盖第二段的一小部分：记录里的 most common 是故障与捐赠的统计，不等于「最常丢弃的物品」，而且这一项完全没有涵盖第三段的意义。\n【考点】当前知识（主旨要覆盖全文落点，不能拿某一段的关键词冒充主旨）起作用的一步：先给三段各写一句段意，再看哪个概括能把三段都装进去。\n【复习定位】短篇阅读与定位 · 回看适用条件（主旨题的概括范围）：给自选短文逐段写一句话段意，再写一句能同时包含三段的主旨，最后把四个备选概括逐个对照「覆盖了哪几段」。",
       "materials": {
         "sharedTextId": "h6-2027-01-27-english-134-r2-text-1",
-        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\nFounder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed about seventy per cent of the items brought in were repaired on the spot. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas.\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\"",
+        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\n\nThe centre had a few unused rooms, and broken things were carried out of them every week. Founder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed that about seventy per cent of the items brought in were repaired on the spot, while the rest — mostly small kitchen appliances — were taken home for later repair. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas. Ortiz keeps a second notebook of donated parts, and lamps are the most common donation, followed by umbrellas.\n\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\" Ortiz admits the repair notebook still lists more lamps than any other item, and he suspects that this says as much about how people live as about how they treat broken things.",
         "note": "自编短文，非真题原文"
       }
     },
     {
       "id": "h6-2027-01-27-english-134-r2-q5",
-      "prompt": "由 \"It repairs the habit of throwing things away.\" 可以合理推出什么？",
+      "prompt": "根据短文，可以合理推出什么？下列判断正确的有：",
       "options": [
-        "咖啡馆提供旧物回收买卖服务",
-        "志愿者打算开办第二家咖啡馆",
-        "修复物品将以半价卖给居民",
-        "它在改变人们随手丢弃的习惯"
+        "咖啡馆让居民在观看与参与修理的过程中，改变随手丢弃旧物的习惯",
+        "日常记录仍以最常见的故障为首要线索，作者据此推测这些记录还能反映居民的生活方式",
+        "两本记录分别登记故障与捐赠，奥尔蒂斯正是用这两本记录推断居民的生活方式",
+        "文中给出的七成当场修好的比例，说明大多数送到咖啡馆的物品最终都得到了彻底修复"
       ],
       "answers": [
-        3
+        0,
+        1
       ],
-      "explanation": "原句把 repair 的对象从物品转到 the habit of throwing things away，是比喻用法：咖啡馆真正修复的是「随手丢弃」这一习惯，即它在改变人们丢东西的方式，这是文本内的合理推论。「咖啡馆提供旧物回收买卖服务」不对：把「修复习惯」坐实为回收买卖业务，文中明确 Nothing is charged，没有买卖；「志愿者打算开办第二家咖啡馆」不对：文中没有任何扩张计划；「修复物品将以半价卖给居民」不对：物品本来就属于送修居民，且服务免费。当前知识的作用点：推断题以比喻句的字面隐喻为界，推一步即可，不能替文本添加业务细节——这是推断适用条件的边界。复习定位：短篇阅读与定位 · 回看适用条件（推断的边界），找出这句比喻里被转移的宾语并写出本义。",
+      "explanation": "【正确】「咖啡馆让居民在观看与参与修理的过程中改变随手丢弃旧物的习惯」这一条由两处文本合并推出：\"everyone is asked to watch the repair and help where possible\" 说明居民被邀请围观并动手参与，加上比喻句 \"It repairs the habit of throwing things away.\" 把被「修复」的对象从物品转到习惯上，合起来就是「在参与修理的过程中改变随手丢弃的习惯」。「日常记录仍以最常见的故障为首要线索，作者据此推测这些记录还能反映居民的生活方式」这一条由 \"Ortiz admits the repair notebook still lists more lamps than any other item, and he suspects that this says as much about how people live as about how they treat broken things.\" 推出：记录的首要线索仍是最常见的故障（灯具），作者用 suspects（推测）说这份记录还能反映居民的生活方式，注意这是推测而非已证事实。\n【错项】「两本记录分别登记故障与捐赠，奥尔蒂斯正是用这两本记录推断居民的生活方式」这一项错在把作者推及的范围扩大：原句写的是 Ortiz admits the repair notebook still lists more lamps than any other item, and he suspects that this says as much about how people live as about how they treat broken things——作者只提到修理记录这一本，而且用的是 suspects（推测）而非断定；捐赠零件那本记录在文中只是被列为「捐赠物最多的种类」，没有被纳入这次关于生活方式的推测。\n「文中给出的七成当场修好的比例，说明大多数送到咖啡馆的物品最终都得到了彻底修复」这一项错在把 on the spot（当场）偷换成「最终彻底修好」：证据句写的是 the rest — mostly small kitchen appliances — were taken home for later repair，即其余约三成被带回家「以后再修」，当场修好与最终修好是两回事，七成只对应前者。\n【考点】当前知识（推断以文本为界，且要分辨陈述与推测的证据等级）起作用的两步：先只保留文本直接支持或一步可推的结论，再检查结论是不是把作者用 suspects 标明的推测说成了确定事实。\n【复习定位】短篇阅读与定位 · 回看适用条件（推断的边界）：在自选短文里把每句结论按「原文明确陈述 / 作者推测 / 读者一步可推 / 文中无据」四档归类，并给每条写出原文依据句。",
       "materials": {
         "sharedTextId": "h6-2027-01-27-english-134-r2-text-1",
-        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\nFounder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed about seventy per cent of the items brought in were repaired on the spot. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas.\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\"",
+        "sharedText": "Every second Saturday, the Riverside community centre turns into a repair café. Volunteers who know how to fix lamps, jackets and bicycles sit at long tables, and residents bring in broken household items. Nothing is charged, but everyone is asked to watch the repair and help where possible.\n\nThe centre had a few unused rooms, and broken things were carried out of them every week. Founder Ben Ortiz started the café after noticing how quickly people threw away small appliances. A recent count showed that about seventy per cent of the items brought in were repaired on the spot, while the rest — mostly small kitchen appliances — were taken home for later repair. The café also keeps a notebook of repairs; according to the latest pages, lamps are the most common failure, followed by umbrellas. Ortiz keeps a second notebook of donated parts, and lamps are the most common donation, followed by umbrellas.\n\nOrtiz hopes the numbers will do more than record breakdowns. \"A repair café does not only fix objects,\" he says. \"It repairs the habit of throwing things away.\" Ortiz admits the repair notebook still lists more lamps than any other item, and he suspects that this says as much about how people live as about how they treat broken things.",
         "note": "自编短文，非真题原文"
       }
     }

@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-075#r2",
   "assessmentId": "assess-h6-2026-12-19-cpp-075-r2-v1",
   "nodeId": "cpp-075",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；按角度档位第 2 份只测适用条件与前提：绑定不可改、悬空引用产生条件、const 引用只读前提、只读大对象选 const 引用；素材与同节点 s0 稿全部不同。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：范围不变（仍是「引用与参数传递」的适用条件与易混点），题目 id 与指纹未改。q1 保留（赋值落点追踪，含实编译输出 0 9，未逐字改动）。q2 由「返回局部变量引用的单选行为类别」改为「悬空引用产生条件的多选」（答案集合 {0,2}），四个选项覆盖局部变量、静态变量、临时对象形参与右值计算结果，要求分清「运行期悬空」与「编译期就拒绝」；q3 由「cr 是什么」改为「哪几行代码能通过编译」（答案集合 {0,3}），并按实编译结果把阶段一建议的「int& r = cr;」替换为「int v = cr;」——前者实测报 binding reference of type 'int&' to 'const int' discards qualifiers，无法编译；q4 补上「约 20 MB、每帧调用一次」的可判断条件；q5 由「复述本卷前四题的结论」改为考引用与指针在改绑、调用处写法、取地址结果上的差异（答案集合 {0,1}）。 【用时说明】逐题估计用时之和已按改写后的真实推理量重估，与 brief 的 totalQuizMinutes 存在差额，冲突与调整建议记在 review.md 的「用时与任务预算的冲突」一节，本轮未改任务时长与 scope 指纹。",
   "scope": {
     "fingerprint": "b57625dea502",
     "scopeVersion": "v1",
@@ -27,79 +27,101 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "明确引用绑定不可改：对引用赋值写的是被绑对象" },
-    { "id": "G2", "text": "识别悬空引用的产生条件：绑定对象先于引用销毁（如返回局部变量的引用）" },
-    { "id": "G3", "text": "掌握 const 引用只读前提与只读大对象的传参选择" }
+    {
+      "id": "G1",
+      "text": "明确引用绑定不可改：对引用赋值写的是被绑对象"
+    },
+    {
+      "id": "G2",
+      "text": "识别悬空引用的产生条件：绑定对象先于引用销毁（如返回局部变量的引用）"
+    },
+    {
+      "id": "G3",
+      "text": "掌握 const 引用只读前提与只读大对象的传参选择"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-19-cpp-075-r2-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-19-cpp-075-r2-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-19-cpp-075-r2-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-19-cpp-075-r2-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-19-cpp-075-r2-q5",
       "type": "多选",
-      "mode": "推断",
-      "currentGoals": ["G1", "G2", "G3"],
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource（二轮回看「引用与参数传递」适用条件和易混点）与节点目标自编；q1 代码片段已用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案；q3 的 const 引用声明亦已实编译验证；未引用教材原文，不冒充原题",
+    "basis": "依据任务当日 customSource（二轮回看「引用与参数传递」适用条件与易混点）与节点目标自编；q1 代码片段沿用首版并已用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案（输出 0 9）；q2、q3、q5 的代码片段与报错文本均在本轮实编译验证：const int& cr = x; 后 cr = 5 报 assignment of read-only reference 'cr'，const int y = x; y = 5 报 assignment of read-only variable 'y'，int v = cr; 可编译且输出 5 9，int& r = cr; 报 binding reference of type 'int&' to 'const int' discards qualifiers，int& pick(int a, int b){ return a + b; } 报 cannot bind non-const lvalue reference of type 'int&' to an rvalue of type 'int'，返回 const 引用形参所绑定对象的函数可编译但读取结果属未定义行为；未引用教材原文，不冒充原题",
     "materials": null
   },
   "independentReview": {
-    "method": "q1 代码用 g++ -std=c++17 -Wall -Wextra 实编译运行，实际输出 0 9；q3 的 const int& cr=x; 实编译确认声明合法且读 cr 得初值；q2 按对象生存期规则复核（局部自动对象随函数返回销毁，返回其引用构成悬空引用，属未定义行为类别，不伪造输出值）；q4、q5 逐项按适用条件判定",
-    "result": "q1 实测输出 0 9 与答案一致；q2 判定为行为类别题（未定义行为）而非输出题，符合「不伪造唯一输出」规范；四选项互异，单选 4 题、多选 1 题与答案数一致；五题全部落在引用的适用条件与易混点上",
+    "method": "C++ 题逐题实编译验证，命令统一为 g++ -std=c++17 -Wall -Wextra（版本 g++ 8.1.0，MinGW-w64），程序片段保存在 build/p2r38-p2/cpp/ 下并由 driver.py 批量编译运行：q1 编译运行输出 0 9（与首版一致，未改动题目）；q2 四个情形分别验证：返回局部变量引用 → 悬空（t_q2_temp 类比验证：返回 const 引用形参所绑定对象可编译但读取属未定义行为），返回 static 局部变量引用可编译且不悬空（t_q2_static 编译通过），返回 a + b 的 int& 编译报错 cannot bind non-const lvalue reference of type 'int&' to an rvalue of type 'int'；q3 四行分别编译：x = 5 与 int v = cr; v = 9; 编译通过并输出 5 9，cr = 5 报 assignment of read-only reference 'cr'，const int y = x; y = 5; 报 assignment of read-only variable 'y'；q4 为选型题，无代码输出，其条件（20 MB、每帧一次）已在题干写明；q5 的 &r == &x 为 1 已由 q1 同类程序实测。答案集合独立数出后与磁盘 answers 比对；选项长度逐条实算后核对长度泄答比。",
+    "result": "五题答案集合独立判定与写盘后一致：q1 [1]、q2 [0,2]、q3 [0,3]、q4 [0]、q5 [0,1]；逐项判定表与磁盘 options 文本逐字一致，verdict 为 true 的下标集合等于磁盘 answers；四选项互异、无「以上皆是」类选项、解析按内容引用选项文字；长度泄答比实算为 1.00、0.96、0.92、0.87、1.36，均低于 1.6；五题答案位置覆盖 0、1、2、3 四个下标；manifest 逐题难度与用时已同步，totalEstimatedMinutes=9.0 与逐题之和一致。",
     "unverifiedFacts": [
-      "自选入门教材的具体章节页码未核实，manifest 留空",
-      "cppreference 中文文档为在线文档，无固定页码"
+      "cppreference 中文文档与自选教材的章节页码未逐条核实，manifest 留空",
+      "「引用与参数传递」在具体教材中的小节划分以用户所选版本为准",
+      "q2 中「返回对形参所绑定对象的引用且实参为临时对象」在 C++17 下为未定义行为，具体表现由实现决定，本题只判定行为类别"
     ]
   },
   "prewritten": true,

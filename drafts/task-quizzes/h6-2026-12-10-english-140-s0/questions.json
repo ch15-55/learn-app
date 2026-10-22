@@ -7,13 +7,15 @@
       "id": "h6-2026-12-10-english-140-s0-q1",
       "prompt": "翻译句 S1 时，首先应确认其主语。S1 的主语是：",
       "options": [
-        "the committee（委员会）",
-        "what 引导的主语从句 \"What the committee decided last week\"",
-        "last week（上周）",
-        "how 引导的从句 \"how local schools spend their limited budgets\""
+        "what 引导的主语从句（委员会上周的决定那件事）",
+        "the committee，即委员会这个机构本身，而非那件事",
+        "last week，即从句内的时间状语，不是主语",
+        "how 引导的宾语从句，位于 has changed 之后"
       ],
-      "answers": [1],
-      "explanation": "S1 谓语是 has changed，其前整个 \"What the committee decided last week\" 是主语从句（what 在从句中作 decided 的宾语），句子大意为「委员会上周的决定改变了……」。「the committee」不对：它只是主语从句内部 decided 的施动者，不能直接充当全句主语，否则 has changed 缺少主语衔接；「last week」不对：last week 是从句内的时间状语，状语不能作主语；「how 引导的从句」不对：how 从句位于 changed 之后，是 changed 的宾语从句，不是主语。当前知识起作用的一步：翻译前先「找谓语、定主语」，谓语前的主语从句整体充当主语。复习定位：翻译 · 小步1（结构分析）；把 S1 的主干（从句主语＋has changed＋宾语从句）画成括号图。",
+      "answers": [
+        0
+      ],
+      "explanation": "【正确推导】S1 为 \"What the committee decided last week has changed how local schools spend their limited budgets.\"：句中唯一的限定动词是 has changed，其前整个 \"What the committee decided last week\" 充当主语（what 在从句中作 decided 的宾语），其后 how local schools spend their limited budgets 是 has changed 的宾语从句，句子大意为「委员会上周的决定改变了……」。所以主语是「what 引导的主语从句（委员会上周的决定那件事）」。【错项】「the committee，即委员会这个机构本身，而非那件事」错：它只是主语从句内部 decided 的施动者，若把它提为全句主语，has changed 就失去主语衔接；主语是那件事，不是做决定的那个机构。「last week，即从句内的时间状语，不是主语」错：last week 是从句内的时间状语，状语不作主语。「how 引导的宾语从句，位于 has changed 之后」错：该从句位于 changed 之后，是 has changed 的宾语从句而非主语从句。【当前知识的作用】当前知识「翻译前先定结构：找谓语、确认主语（主语从句整体作主语）」是本题唯一的考点：核心动作正是先锁定唯一限定动词 has changed，再判断其前后的成分归属。【复习定位】翻译 · 小步1（结构分析）：把 S1 的主干画成括号图（主语从句）＋ has changed ＋（宾语从句），并在主语从句与宾语从句上分别标注各自的引导词。",
       "materials": {
         "sharedTextId": "h6-2026-12-10-english-140-s0-text-1",
         "sharedText": "S1: What the committee decided last week has changed how local schools spend their limited budgets.\nS2: It is not the tools themselves that improve learning, but the way teachers use them.\nS3: Rarely does a single study settle a debate that involves so many families.",
@@ -29,8 +31,10 @@
         "teachers 一个单词",
         "not…but 的整体对比"
       ],
-      "answers": [3],
-      "explanation": "It is… that… 框住的是 \"not the tools themselves, but the way teachers use them\"，强调结构强调的是 not A but B 的整体对比：真正改善学习的不是工具，而是教师使用工具的方式。「the tools themselves」不对：工具本身恰是被 not 否定的一半，单选它就丢掉了 but 之后的肯定部分；「the way」不对：强调的是整个名词短语 the way teachers use them，不是 way 一个词；「teachers」不对：teachers 是 way 后定语从句的主语，不是被强调成分。当前知识起作用的一步：先剥掉 It is… that 框架，再看被强调的完整并列结构。复习定位：翻译 · 结构分析（强调句 not…but）；把 S2 去框后的普通语序写一遍再对照翻译。",
+      "answers": [
+        3
+      ],
+      "explanation": "【正确推导】It is … that … 框住的是 \"not the tools themselves, but the way teachers use them\"，强调结构强调的是 not A but B 的整体对比：真正改善学习的不是工具本身，而是教师使用工具的方式。所以被强调的部分是「not…but 的整体对比」。【错项】「工具本身（被否定的一半）」错：只取 not 之后的这一半就丢掉了 but 之后的肯定部分，句子的对比信息随之丢失，译出来只剩「不是工具本身」，原意被削掉一半。「way 一个单词」错：the way teachers use them 是完整的名词短语（the way 后带定语从句），被强调的是整个短语而不是 way 这一个词。「teachers 一个单词」错：teachers 是 the way 后定语从句的主语，位置比被强调成分更深一层，不可能是被强调的对象。【当前知识的作用】当前知识「拆解强调结构 It is…that… 的 not…but 整体对比」是本题唯一的考点：剥框这一步不可省略，框内框住的是完整结构而不是某个显眼的名词。【复习定位】翻译 · 结构分析（强调句 not…but）：把 S2 去框后的普通语序写一遍（the tools themselves do not improve learning, but the way teachers use them does），再对照原句确认被强调的是整组对比。",
       "materials": {
         "sharedTextId": "h6-2026-12-10-english-140-s0-text-1",
         "sharedText": "S1: What the committee decided last week has changed how local schools spend their limited budgets.\nS2: It is not the tools themselves that improve learning, but the way teachers use them.\nS3: Rarely does a single study settle a debate that involves so many families.",
@@ -46,8 +50,10 @@
         "一项研究已经彻底解决了争论",
         "争论从未牵涉这么多的家庭"
       ],
-      "answers": [0],
-      "explanation": "rarely（很少）是否定副词，提到句首引起部分倒装（does 提至主语前），全句意为「很少有一项研究能平息这场涉及众多家庭的争论」，即「单靠一项研究很难了结争论」。「没有任何研究曾经讨论过这场争论」不对：rarely 表频率低，不是 never 的全盘否定，且原句说的是 settle（平息）而非 discuss（讨论）；「一项研究已经彻底解决了争论」不对：方向相反，rarely 恰恰否定「能轻易解决」；「争论从未牵涉这么多的家庭」不对：that involves so many families 是修饰 debate 的定语从句，是肯定信息，不在否定范围内。当前知识起作用的一步：否定词开头的句子要先定否定范围，防止把否定扩到定语从句。复习定位：翻译 · 否定范围的保留（节点易错点：不能随意删掉否定词）；把 S3 的否定范围（只限定 rarely 后的主句动作）标注出来。",
+      "answers": [
+        0
+      ],
+      "explanation": "【正确推导】rarely（很少）是否定副词，提到句首引起部分倒装（does 提到主语 a single study 之前），全句意为「很少有一项研究能平息这场涉及众多家庭的争论」，即「单靠一项研究很难平息这场争论」。所以正确理解是「单靠一项研究很难平息这场争论」。【错项】「没有任何研究曾经讨论过这场争论」错：rarely 表频率低，不是 never 式的全盘否定；而且原句说的是 settle（平息）而不是 discuss（讨论），连对象都换了。「一项研究已经彻底解决了争论」错：方向相反，rarely 恰恰否定「能轻易平息」这一说法。「争论从未牵涉这么多的家庭」错：that involves so many families 是修饰 debate 的定语从句，属肯定信息，不在否定范围内，不能随 rarely 一起被否定。【当前知识的作用】当前知识「保留否定范围：rarely 开头的部分倒装与否定只及主句动作」是本题唯一的考点：必须同时完成识别部分倒装、确定否定作用对象、区分定语从句的肯定信息三步。【复习定位】翻译 · 否定范围的保留（节点易错点：不能随意删掉否定词）：把 S3 的否定范围标注出来（只限于 rarely 后的主句动作 settle），再把定语从句 that involves so many families 标为肯定信息。",
       "materials": {
         "sharedTextId": "h6-2026-12-10-english-140-s0-text-1",
         "sharedText": "S1: What the committee decided last week has changed how local schools spend their limited budgets.\nS2: It is not the tools themselves that improve learning, but the way teachers use them.\nS3: Rarely does a single study settle a debate that involves so many families.",
@@ -56,15 +62,19 @@
     },
     {
       "id": "h6-2026-12-10-english-140-s0-q4",
-      "prompt": "句 S1 中 \"limited budgets\" 译成中文，最恰当的是：",
+      "prompt": "翻译句 S1 中的 \"local schools spend their limited budgets\" 时，下列判断正确的有：（多选）",
       "options": [
-        "已被取消的预算",
-        "无限的预算",
-        "有限的预算",
-        "受限制的篮子"
+        "budgets 宜译作「预算」，因为它是 spend 的宾语，指学校可支配的经费额度",
+        "limited 修饰的是预算额度的有限程度，译作「有限的」；译成「无限的」方向相反，译成「已被取消的」则是把 cancel 的义混入",
+        "how 引导的宾语从句宜译作「当地学校如何使用有限的预算」这一方式状语，不保留 how 的疑问语气",
+        "budgets 宜译作「拨款申请」，因为 local schools 是要向上级申请才有钱花"
       ],
-      "answers": [2],
-      "explanation": "limited 意为「有限的」，budgets 在教育语境中指「预算」，limited budgets 即「有限的预算」，与学校「如何花钱」的语境一致。「已被取消的预算」不对：limited 没有「取消」义，取消是 cancel；「无限的预算」不对：方向正好相反；「受限制的篮子」不对：budget 在此不是「篮子」的本义，机械照搬字面义是翻译大忌。当前知识起作用的一步：词义选择要在「语境义优先」原则下排除本义直译。复习定位：翻译 · 词义选择与中文表达；把 budget 的「预算」义与字面「篮子」义各配一句，标出判断依据。",
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确推导】S1 全句为 \"What the committee decided last week has changed how local schools spend their limited budgets.\" 其中 local schools spend their limited budgets 的宾语是 budgets，指的是学校可以支配并花出去的经费额度，故宜译作「预算」；limited 修饰的是这个额度的有限程度，译作「有限的」，译成「无限的」方向相反，译成「已被取消的」是把 cancel 的义混进来；how 引导的是宾语从句，在中文里宜译成「当地学校如何使用有限的预算」这样的方式状语，不保留 how 的疑问语气。所以「budgets 宜译作「预算」，因为它是 spend 的宾语，指学校可支配的经费额度」「limited 修饰的是预算额度的有限程度，译作「有限的」；译成「无限的」方向相反，译成「已被取消的」则是把 cancel 的义混入」「how 引导的宾语从句宜译作「当地学校如何使用有限的预算」这一方式状语，不保留 how 的疑问语气」三项成立。【错项】「budgets 宜译作「拨款申请」，因为 local schools 是要向上级申请才有钱花」错在把 spend 的方向读反了：句中 spend 表示把钱花出去（支出），与 apply for（向上级申请拨款）的方向正相反；整句说的是委员会的决定改变了学校花钱的方式，并没有出现「申请」这一动作。【当前知识的作用】当前知识「语境义优先选词，排除字面直译」在本题要求同时判断两个词：budget 的所指要靠 spend 的宾语位置与 school 的语境确定，而不能照字面取「篮子」；limited 则要靠方向判断排除「无限的」与 cancel 的误读；本题还把「从句的译法」并入同一道题，与找谓语定主语的做法接在一起。【复习定位】翻译 · 词义选择与中文表达：把 S1 中 budgets 一词的三种候选处理（预算／账单或凭据／拨款申请）与 spend 的方向逐个对上，标出依据句；再把 how 从句的中文译法写成一行，与英文原形对照。",
       "materials": {
         "sharedTextId": "h6-2026-12-10-english-140-s0-text-1",
         "sharedText": "S1: What the committee decided last week has changed how local schools spend their limited budgets.\nS2: It is not the tools themselves that improve learning, but the way teachers use them.\nS3: Rarely does a single study settle a debate that involves so many families.",
@@ -73,15 +83,19 @@
     },
     {
       "id": "h6-2026-12-10-english-140-s0-q5",
-      "prompt": "关于句 S1–S3 的翻译，下列判断正确的有：（多选）",
+      "prompt": "关于句 S1–S3 的翻译处理，下列判断正确的有：（多选）",
       "options": [
-        "S1 宜把主语从句译为「委员会上周的决定」，再接「改变了……」",
-        "S2 可译为「真正改善学习的不是工具本身，而是教师使用工具的方式」",
-        "S3 用 rarely 开头引起部分倒装，助动词 does 提到主语之前",
-        "S3 应译为「一项研究经常能平息这场争论」"
+        "S2 的 them 指代 the tools，中文译文中应回译为「工具」，不能译成「他们」，也不宜随意省略",
+        "S3 的 Rarely 引起的是部分倒装，译成中文不必保留倒装语序，但「很少」这一否定词义必须保留",
+        "S1 中 last week 是从句内的时间状语，译作「委员会上周的决定」时应当把这一时间信息保留下来",
+        "S2 中的 them 在中文里可以省掉不译，因为中文多用「它们」显得累赘"
       ],
-      "answers": [0, 1, 2],
-      "explanation": "正确项一：主语从句译成名词性短语「委员会上周的决定」符合中文表达习惯，再接「改变了……」主句。正确项二：强调结构 not…but 译成「不是……而是……」完整保留对比。正确项三：rarely 置于句首引起部分倒装，助动词 does 提到主语 a single study 之前，是 S3 的显性语法特征。错误项：「S3 应译为『一项研究经常能平息这场争论』」不对：rarely 是「很少」，译成「经常」等于删掉了否定词，正是节点易错点——翻译应保留否定、数量和条件范围。当前知识起作用的一步：翻译三步——先定结构、再选词义、最后核对该保留的否定与范围。复习定位：翻译 · 结构分析、词义选择与中文表达（节点目标）；把 S3 的错误译法与正确译法并排抄写对比。",
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确推导】「S2 的 them 指代 the tools，中文译文中应回译为「工具」，不能译成「他们」，也不宜随意省略」成立：S2 的 them 回指 the tools，中文没有性数变化，译作「他们」会改变所指。「S3 的 Rarely 引起的是部分倒装，译成中文不必保留倒装语序，但「很少」这一否定词义必须保留」成立：倒装是英语的语序安排，中文按正常语序即可，但 rarely 的「很少」不能丢。「S1 中 last week 是从句内的时间状语，译作「委员会上周的决定」时应当把这一时间信息保留下来」成立：时间状语属于从句内容，中文译作名词短语时须一并译出，否则「委员会的决定」失去了「上周」这一限定。所以这三项成立。【错项】「S2 中的 them 在中文里可以省掉不译，因为中文多用「它们」显得累赘」错在把指代信息当作可省的冗余：句中「教师使用它们的方式」若省去受事，中文读者无法确定「改善学习」靠的是工具还是别的对象，属于译文指代不明。【当前知识的作用】当前知识「保留否定范围」在本题落到第二条上——语序可以不还原、否定必须还原；「找谓语定主语、拆解强调结构」在本题落到第一条与第三条上——先看清 them 回指什么、last week 挂在哪一层，再决定译文放什么；本组三项目标共同支撑三条正确项。【复习定位】翻译 · 结构分析与中文表达：把 S2 的 them 与 the tools、S1 的 last week 分别圈出来并写出各自的中文回译，再把 S3 的 rarely 与中文译文里的「很少」并排抄写，确认语序可平移而否定不可删。",
       "materials": {
         "sharedTextId": "h6-2026-12-10-english-140-s0-text-1",
         "sharedText": "S1: What the committee decided last week has changed how local schools spend their limited budgets.\nS2: It is not the tools themselves that improve learning, but the way teachers use them.\nS3: Rarely does a single study settle a debate that involves so many families.",

@@ -4,15 +4,15 @@
   "taskId": "h6:cpp-076#0",
   "assessmentId": "assess-h6-2026-11-26-cpp-076-s0-v1",
   "nodeId": "cpp-076",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「成员」最小示例，题稿只测成员、成员访问、聚合初始化落位与 struct 默认 public，不测构造函数、成员函数与按成绩查找练习。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部重写为中等档，并补齐 C++17 口径与自包含片段。q1 不再照抄当日教材的最小示例（Point p{2,3} 预期 5）与知识点稿 cpp-076-q2 的同一模板，改用新类型 Pair p{6,4} 求乘积；q2 修正首版「24」的错因与数值对不上的缺陷（首版说 24 来自「以为 h 也跟着变了」，实际该路径会得到 36），并把程序升级为两次写入（r.w=6; r.h=r.w+1;），正确值 42；q3 换掉无推理路径的干扰项「一个对象同一时刻只能读写其中某一个成员」，改为「修改 p.x 之后 p.y 也会随之改变」这一真实误解，示例值改为 Point p{4,1}；q4 不再问「struct 默认是什么权限」这一在本节点已出现四次的老形态，改为类外整体初始化能否编译的可观察后果（struct Student { int id; int score; }; Student s = {5};），仍只用 struct、不引入 class 概念；q5 题目与答案未动，仅在题干补注（C++17）口径。当日只读范围与 scope.fingerprint 未变。",
   "scope": {
     "fingerprint": "07be114e7920",
     "scopeVersion": "v1",
     "taskDate": "2026-11-26",
     "taskMinutes": 45,
     "taskKind": "基础",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,77 +27,104 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "理解对象与成员的关系：对象内含按声明排列的各成员变量" },
-    { "id": "G2", "text": "掌握成员访问与修改：对象用点号 p.x 读写成员" },
-    { "id": "G3", "text": "掌握聚合初始化 {a,b} 按声明顺序给成员赋初值" },
-    { "id": "G4", "text": "记住 struct 成员未写标号时默认 public" }
+    {
+      "id": "G1",
+      "text": "理解对象与成员的关系：对象内含按声明排列的各成员变量"
+    },
+    {
+      "id": "G2",
+      "text": "掌握成员访问与修改：对象用点号 p.x 读写成员"
+    },
+    {
+      "id": "G3",
+      "text": "掌握聚合初始化 {a,b} 按声明顺序给成员赋初值"
+    },
+    {
+      "id": "G4",
+      "text": "记住 struct 成员未写标号时默认 public"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-26-cpp-076-s0-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3", "G1"],
+      "currentGoals": [
+        "G3",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-26-cpp-076-s0-q2",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-26-cpp-076-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-26-cpp-076-s0-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-26-cpp-076-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3", "G2", "G4"],
+      "currentGoals": [
+        "G3",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 结构体与对象 → 「成员」最小示例）与节点目标自编；q1、q2 代码片段均已用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案；未引用教材原文，不冒充原题",
+    "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 结构体与对象 → 「成员」最小示例）与节点目标自编；q1、q2 代码片段与 q4 的编译失败均已用 g++ -std=c++17 -Wall -Wextra 实编译验证定答案；未引用教材原文，不冒充原题",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行：q1 代码实际输出 5，且按示例练习改为 {0,0} 后实测输出 0；q2 代码实际输出 30；概念题逐项对照 struct 定义、聚合初始化顺序语义与节点 pitfalls（struct 默认 public）复核；多选 q5 逐项判定并与两次实测互证",
-    "result": "q1 实测输出 5、q2 实测输出 30，与答案一致；q5 「r.w=6 合法」与 q2 实测互证；四选项互异，单选 4 题、多选 1 题与答案数一致；五题全部落在当日「成员」最小示例范围内",
+    "method": "代码题全部用 g++ -std=c++17 -Wall -Wextra 实编译运行（脚本 build/p2r39/verify_cpp076_s0.cpp）：q1 实际输出 q1 out=24；q2 实际输出 q2 out=42；q3 实际输出 q3 out=9 1（改 pt.x 后 pt.y 仍为 1，证实两个成员彼此独立）；q5 实测 q5 r.h=5 r.w=4，改 r.w=6 后 r.h=5 r.w=6；q4 单独编译（build/p2r39/verify_cpp076_s0_q4.cpp）通过并输出 s.id=5 s.score=0 t.id=5 t.score=90，证实初值个数少于成员个数仍然合法、未列出的成员被值初始化为 0（-Wextra 下给出 missing initializer 警告）。",
+    "result": "q1 实测 24、q2 实测 42、q3 实测 9 1、q4 实测编译通过且 score=0、q5 实测 r.h=5 r.w=4，与答案与解析一致；四选项互异；单选 4 题、多选 1 题与答案数一致；五题全部落在当日「成员」最小示例范围内；长度泄答比均 ≤1.6。",
     "unverifiedFacts": [
       "自选入门教材的具体章节页码未核实，manifest 留空",
       "cppreference 中文文档为在线文档，无固定页码"
