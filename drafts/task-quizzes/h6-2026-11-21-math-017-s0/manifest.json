@@ -4,8 +4,8 @@
   "taskId": "h6:math-017#0",
   "assessmentId": "assess-h6-2026-11-21-math-017-s0-v1",
   "nodeId": "math-017",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第6讲「柯西中值定理与洛必达法则」中「未定式及法则使用条件」小节，题稿只测未定式类型识别、三条使用前提、法则失效的反例与 0·∞ 的转化，不测柯西中值定理的证明与用它证不等式（同节其余内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：q1 改为「哪些极限可以直接用洛必达法则」的多选并把 1^∞、0·∞ 两类必须先转化的情形作为干扰，q2 改为带双参数的分类题（先由类型定出 b=0 再把 a 带到底），q3 保留结论并把第 4 个选项升级为「法则失效 ⇒ 原极限无法确定」这一结构性误读，q4 改为必须完成 0·∞ 型转化并求出结果的题（四个选项给出转化方式与结果），q5 改为对四种具体情形逐条判定法则前提是否满足的多选。答案：q1=[1,2]、q2=[0]、q3=[0]、q4=[0]、q5=[0,1]。当日范围（只读第6讲「未定式及法则使用条件」小节）未变，scope.fingerprint 不动。",
   "scope": {
     "fingerprint": "6aa2b9a10e88",
     "scopeVersion": "v1",
@@ -27,40 +27,64 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "识别 0/0、∞/∞、0·∞、1^∞ 等类型，知道哪些要先转化" },
-    { "id": "G2", "text": "复述洛必达法则的三条前提：类型、可导且分母导数非零、比值极限存在或为无穷" },
-    { "id": "G3", "text": "识别 f′/g′ 无极限导致法则失效、但原极限仍存在的情形" },
-    { "id": "G4", "text": "把 0·∞ 型改写成 ∞/∞ 型后再用法则" },
-    { "id": "G5", "text": "连续两次使用法则时每次都重新核对类型与分母导数" }
+    {
+      "id": "G1",
+      "text": "识别 0/0、∞/∞、0·∞、1^∞ 等类型，知道哪些要先转化"
+    },
+    {
+      "id": "G2",
+      "text": "复述洛必达法则的三条前提：类型、可导且分母导数非零、比值极限存在或为无穷"
+    },
+    {
+      "id": "G3",
+      "text": "识别 f′/g′ 无极限导致法则失效、但原极限仍存在的情形"
+    },
+    {
+      "id": "G4",
+      "text": "把 0·∞ 型改写成 ∞/∞ 型后再用法则"
+    },
+    {
+      "id": "G5",
+      "text": "连续两次使用法则时每次都重新核对类型与分母导数"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-21-math-017-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-21-math-017-s0-q2",
       "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G5", "G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-11-21-math-017-s0-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -70,35 +94,41 @@
     {
       "id": "h6-2026-11-21-math-017-s0-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-11-21-math-017-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第6讲 → 「未定式及法则使用条件」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13）：q2 取 x=10⁻²、10⁻³、10⁻⁴ 计算 (e^{2x}−1−2x)/x² 得 2.0134、2.00133、2.00013，极限为 2，并用两次求导核对 (2e^{2x}−2)/(2x)→4e^{2x}/2→2；q3 取 x=10⁴ 得 (x+sin x)/x=0.9999694→1，同时 1+cos(10⁴)=0.0478 说明求导后比值无极限；q1 逐一判断四式的分子分母趋势；q4 用 x=10⁻⁴ 验证 x·ln x=−0.00092→0，并核对改写 ln x/(1/x) 后为 ∞/∞。",
-    "result": "5 题答案与解析复核一致：q1→[1]、q2→[2]、q3→[0]、q4→[3]、q5→[0,1,2]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在「未定式及法则使用条件」范围内。",
+    "method": "本轮逐题独立复算（Python 3.13，math 模块）：q1 逐式判型并数值核验——x·ln x 在 x=10⁻⁴ 处为 −0.00092103（0·∞ 型），(1−cos x)/x² 在 x=10⁻⁴ 处为 0.49999999696（0/0 型），(3x²+1)/(x²+2) 在 x=10³ 处为 2.99999500001（∞/∞ 型），(1+1/x)ˣ 在 x=1000 处为 2.7169239322355936（1^∞ 型）；q2 对 a=0、0.5、1、2、−3 分别在 x=10⁻²、10⁻³ 处计算 (e^{ax}−1−bx)/x²，得 a=2 时 2.013400267557759 与 2.0013340003028484（趋于 2=a²/2）、a=1 时 0.5001667083845766（趋于 1/2）、a=−3 时 4.495503373000594（趋于 9/2）、a=0 时恒为 0（=a²/2），并复算三条错因路径分别给出 a/2、a²、1/2；q3 取 x=10⁴ 得 (x+sin x)/x=0.9999694385611112、1+cos(10⁴)=0.04784463174098519；q4 对 α=0.5、1、2 在 x=10⁻³、10⁻⁶ 处核验 x^α·ln x 趋于 0，并核验改写后求导比值 (1/x)/(−α/x^{α+1}) = −x^α/α 趋于 0；q5 用反例 f(x)=1、g(x)=x 核验「分子趋非零常数、分母趋 0」时 f′/g′=0/x=0 与原式发散无关。",
+    "result": "5 题答案与解析复核一致：q1→[1,2]、q2→[0]、q3→[0]、q4→[0]、q5→[0,1]；四选项互异；单选 3 题、多选 2 题（各 2 项），与答案项数一致；五题均落在「未定式及法则使用条件」范围内，且不再有原 q1、q4 同族的问题。",
     "unverifiedFacts": [
       "张宇分册第6讲本小节的页码与例题编号未核实，manifest 留空",
       "配套练习需做 12 道，具体题号以用户所购版本为准，未预写题号"

@@ -4,8 +4,8 @@
   "taskId": "h6:english-139#0",
   "assessmentId": "assess-h6-2026-12-09-english-139-s0-v1",
   "nodeId": "english-139",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只测「新题型」的基础做法（选句填空看空格两侧、定语从句指代、复现衔接、This＋名词的前文指代前提），素材为全新自编短文 P7，不测翻译（english-140 节点内容）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：保留 q1-q4 的题面与答案（阶段一判定为中等以上估计通过），仅按阶段二要求把难度标签由已废止的 1 调整为 2；q5 整题重写——原 q5 的三个正确项都是同卷 q1、q3 已给结论的复述、唯一新增项只是细节复述，已换成对新材料（自编短文 P8 四句）逐项作新证据判断的多选题，答案由 [0,1,2] 改为 [0,1]，并按四段式重写解析；题号、taskId、nodeId、assessmentId 与范围指纹 000217596013 均未改动。",
   "scope": {
     "fingerprint": "000217596013",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-09-english-139-s0-q2",
@@ -52,7 +52,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
@@ -63,7 +63,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
@@ -74,7 +74,7 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
@@ -85,19 +85,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 6.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读/只做范围（精读找主干、完成1组填句并写出连接依据）与节点目标（衔接、指代、复现和段落排序）自编短文 P7 与题目；未引用任何真题原文，不冒充真题原题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对空格前优势清单与后文 however 转折的走向，正确句「无日光种植带来切实优势」总括前文并承接转折，三个干扰句分别因「无关复现」「与优势矛盾」「与后文成本冲突」排除；q2 核对 which 紧邻先行词 mushrooms 且从句比较方向（比绿叶菜需光更少）自洽，排除 the lights（方向颠倒）、the founders（语义不通）、leafy greens（比较基准自身比较）；q3 核对 price 与 electricity is its biggest cost 的同义复指及 Even so 的让步结构，三个干扰项均为优势或观感信息；q4 核对 This＋单数名词需前文具体问题支撑的规则，排除「单词复现即可」「后文补救」「处处可插」三种误读；q5 逐项核对 however 方向、Even so 让步、LED 功能三处原文，排除「电费低廉」（与 biggest cost 相反）。全部答案均可由短文 P7 原文唯一推出。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项分布 0/2/3/1 共4个不同位置）、多选1题，与答案数一致；五题全部落在当日「新题型」小步1范围内",
+    "method": "逐题独立复核（本轮）；q1-q4 题面未改，沿用阶段一逐句核对结论：q1 空格前优势清单与后文 however 转折方向一致，三个干扰句分别因「无关复现」「与优势矛盾」「与后文成本冲突」排除；q2 由 which 紧邻先行词 mushrooms 与从句比较方向（比绿叶菜需光更少）共同定指；q3 的 price 与 electricity is its biggest cost 构成同义复指，Even so 为让步结构；q4 依「This＋单数名词需前文具体问题支撑」规则排除「单词复现即可」「后文补救」「处处可插」三种误读。q5 为本轮重写题：把新写的自编短文 P8 四句逐句回原文核对——句1 的 its vegetables 与句2 的 The vegetables 同指同一批蔬菜（复现成立），however 标出「就近销售、快速送达」到「租金三倍」的转折（转折成立），Even so 后的句4 仍围绕菜园价值这一话题（不是新话题），且 Even so 表让步不表结果（不是因果）；两个正确项、两个错误项均由原文唯一推出。另用 python 复算逐题长度泄答比：q1 0.91、q2 0.75、q3 0.91、q4 0.88、q5 1.33，均不超过 1.6 阈值。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项分布 0/2/3/1 共4个不同位置）、多选1题（重写后答案 [0,1]，长度比 1.33），与答案数一致；难度标签全部为 2（中等）；逐题用时 1.5+1.0+1.0+1.0+2.0=6.5 分钟，与 totalEstimatedMinutes 相等；五题全部落在当日「新题型」小步1范围内",
     "unverifiedFacts": [
       "黄皮书对应页码与题号未核实，manifest 留空",
       "短文 P7 为自编，非用户当日所读纸书原文"

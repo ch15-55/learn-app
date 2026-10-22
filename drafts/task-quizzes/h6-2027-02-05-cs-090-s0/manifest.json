@@ -4,8 +4,8 @@
   "taskId": "h6:cs-090#0",
   "assessmentId": "assess-h6-2027-02-05-cs-090-s0-v1",
   "nodeId": "cs-090",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「Prim」的本小节讲解与例题，题稿只测跨割取最小边的规则、逐步选边与总权、起点不影响结果、Prim 的适用条件与复杂度，不测 Kruskal 的加边判环流程（属同一节点后续小步）。角度档位 1（定义与要素）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：q1 保留题面、选项与答案，把解析改写为【正确】/【错项】/【考点】/【复习定位】四段式并补上逐轮跨割边集合的完整推演；q2 由「原图求总权」改为「把 (v1,v4) 的权值由 5 改为 0 后重新执行 Prim」，答案不再等于 q1 的求和，且必须识别出生成树结构本身换了一条边；q3 改为「从 v4 出发与从 v1 出发的结果相比」，落在起点可任选、总权不变而选边次序不同这一点上；q4 换用另一张 5 顶点图（其中全图最小边 (v4,v5) 因两端都在树外而不能进入首轮候选），考第二轮的跨割最小边；q5 保留多选结构，把「负权必须先剔除」这一误判升级为带具体反例的表述。答案：q1=[1]、q2=[1]、q3=[0]、q4=[1]、q5=[0,1,2]。当日只读「Prim」小节范围未变，scope.fingerprint 不动。",
   "scope": {
     "fingerprint": "5c7c174bcafe",
     "scopeVersion": "v1",
@@ -27,80 +27,106 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说明 Prim 每轮的选边规则：在跨当前割的边中取权值最小者" },
-    { "id": "G2", "text": "在给定带权图上逐步执行 Prim，写出选边次序与生成树总权值" },
-    { "id": "G3", "text": "说明起点可任选、结果总权值不变，并识别第一轮候选边" },
-    { "id": "G4", "text": "说明 Prim 的适用条件（连通无向带权）与 O(V²) 的复杂度来源" }
+    {
+      "id": "G1",
+      "text": "说明 Prim 每轮的选边规则：在跨当前割的边中取权值最小者"
+    },
+    {
+      "id": "G2",
+      "text": "在给定带权图上逐步执行 Prim，写出选边次序与生成树总权值"
+    },
+    {
+      "id": "G3",
+      "text": "说明起点可任选、结果总权值不变，并识别第一轮候选边"
+    },
+    {
+      "id": "G4",
+      "text": "说明 Prim 的适用条件（连通无向带权）与 O(V²) 的复杂度来源"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-05-cs-090-s0-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本稿为预写稿，前序任务（cs-089 等）尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-02-05-cs-090-s0-q2",
       "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-02-05-cs-090-s0-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2027-02-05-cs-090-s0-q4",
-      "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2027-02-05-cs-090-s0-q4",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-05-cs-090-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3", "G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 13.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（数据结构 → 最小生成树 → 「Prim」小节）与节点目标自编；图为自拟 6 顶点 10 边带权图，未引用纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "写临时 Python 脚本（v13_t7.py）真实执行 Prim：以邻接字典建 6 顶点 10 边带权图，用集合 S 维护树内顶点，每轮枚举跨割边取最小，起点 v1 得 (1,3,1)、(3,6,4)、(6,4,2)、(3,2,5)、(2,5,3)，总权 15；起点换成 v4 重跑，首边为 (4,6) 权 2、总权仍 15；再用 Kruskal（按权升序加边、并查集判环）独立求解，取边 1、2、3、4、5 共 5 条、总权 15，与 Prim 互证；并分别计算三种偏离情形：末步改选 (3,5)=6 得 18、把 (3,6) 的 4 当 5 得 16、漏 (4,6)=2 得 13。",
-    "result": "脚本输出与题稿一致：q1 选边次序 (v1,v3)→(v3,v6)→(v6,v4)→(v3,v2)→(v2,v5)；q2 总权 15（干扰 18、16、13 各有可复现来源）；q3 规则为跨割取最小边；q4 首边 (v4,v6) 权 2；q5 正确项 A、B、C，错误项为「必须剔除负权边」",
+    "method": "本轮用 Python 逐轮模拟 Prim 复算（build/p2r37/part1/verify_u4.py）：图 A 从 v1 出发得 (v1,v3)1、(v3,v6)4、(v6,v4)2、(v3,v2)5、(v2,v5)3，总权 15；图 A 从 v4 出发得 (v4,v6)2、(v6,v3)4、(v3,v1)1、(v3,v2)5、(v2,v5)3，总权同为 15，两次执行的边集相同、次序不同；图 A 把 (v1,v4) 权值改为 0 后从 v1 出发得 (v1,v4)0、(v1,v3)1、(v4,v6)2、(v3,v2)5、(v2,v5)3，总权 11，边集由 {(v1,v3),(v4,v6),(v2,v5),(v3,v6),(v2,v3)} 变为 {(v1,v3),(v1,v4),(v2,v5),(v4,v6),(v2,v3)}，即 (v3,v6) 被 (v1,v4) 顶掉；图 B 从 v1 出发得 (v1,v3)2、(v3,v2)2、(v2,v5)4、(v5,v4)1，总权 9，并逐轮列出跨割候选集：第 1 轮 {2,3,7}、第 2 轮 {2,3,5,6,7}、第 3 轮 {4,5,6,7}、第 4 轮 {1,6,7}，确认全图最小边 (v4,v5)=1 直到第四轮才进入候选集。",
+    "result": "5 题答案与解析复核一致：q1→[1]、q2→[1]、q3→[0]、q4→[1]、q5→[0,1,2]；四选项互异；单选 4 题、多选 1 题（3 项），与答案项数一致；五题都落在当日「Prim」小节范围内，未引入 Kruskal 的加边判环流程；五题分别使用图 A（图 A 改权）、图 B 两套素材，卷内不再挤在同一张图上互相泄题。",
     "unverifiedFacts": [
-      "王道指南「Prim」小节的页码与例题题号未核实，manifest 留空",
-      "该小节在纸书中的段落切分以用户所购版本目录为准"
+      "王道《2027年数据结构考研复习指导》「Prim」小节的页码与例题编号未核实，manifest 留空",
+      "配套练习需做 8 道，具体题号以用户所购版本为准，未预写题号"
     ]
   },
   "prewritten": true,

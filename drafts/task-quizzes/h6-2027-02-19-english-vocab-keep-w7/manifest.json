@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W7",
   "assessmentId": "assess-h6-2027-02-19-english-vocab-keep-w7-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位循环回「定义与要素」但素材全新，自编词表 J（attempt/detect/enable/surround/unwilling/transplant），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：词表 J 的六个词保留（与同节点其它周稿零重复），但全部换成新的自编语境句，五题从「词义直查」改为「语境义取舍 + 词性/句法判断」：q1 考 attempt 在两句中的词性与用法对比；q2 考 detect 的四个近义义项与句中宾语性质、时序、so early 三处证据是否相容；q3 考 enable 的四个近义义项与句中两个后果从句的关系；q4 考 surround 的被动语态、施动者/受动者与句法成分归属；q5 改为两真两假的多选，考 unwilling 的 un- 构词回句验证与 transplant 的名词用法及搭配。assessmentId、taskId、nodeId、scope.fingerprint、题目 id 一律未改。",
   "scope": {
     "fingerprint": "0a9376584b8f",
     "scopeVersion": "v1",
@@ -27,76 +27,99 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "在语境句中主动回忆 attempt、detect、enable、surround 的词义" },
-    { "id": "G2", "text": "拆解 unwilling（un- 否定）与 transplant（trans- 转移）并回句验证" },
-    { "id": "G3", "text": "判断 attempt、enable 在原句中的词性与用法" }
+    {
+      "id": "G1",
+      "text": "在语境句中主动回忆 attempt、detect、enable、surround 的词义"
+    },
+    {
+      "id": "G2",
+      "text": "拆解 unwilling（un- 否定）与 transplant（trans- 转移）并回句验证"
+    },
+    {
+      "id": "G3",
+      "text": "判断 attempt、enable 在原句中的词性与用法"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇二轮巩固：本周回看已学范围，复看薄弱点和已有错题）与节点目标自编词表 J 与五题；未引用任何真题原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 first＋attempt＋at 短语的名词框架，「尝试」义与 failed/ worked 的对举吻合；q2 核对 detect「察觉、检测出」与自动发现电量低的语境，排除更换/充电/删除；q3 核对 enable sb to do sth「使能够」，强制/阻止/测量均与建桥便利不符；q4 核对 surround「环绕」与墙-园空间关系；q5 逐项回原句核对 unwilling（un- 否定）、transplant（trans- 转移＋plant 种植）、attempt 名词与 enable「使能够」，确认「使不能够」为错误项。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 0/3/1/0）、多选1题，与答案数一致；五题全部落在词汇二轮巩固范围内，词表 J 与其它周稿零重复",
+    "method": "逐题回材料核对（英语科要求答案可由给定文本唯一推出）。q1：核对 “Attempts to reopen the closed mine failed twice, and the third attempt finally satisfied the company’s safety requirements.” —— 第一处 attempt 为名词短语中心词（谓语是 failed），第二处 the third attempt 同样为名词，两处同指一次尝试，差别由 failed twice 与 finally satisfied 对举给出；据此排除「第一处是动词」「第二处指被尝试的对象」「第三处是意图义」三项。q2：核对 “The sensor detects a slight drop in temperature before the freezer warms up, which is why the alert appears so early.” —— detect 的宾语是物理状态 a slight drop；which 从句给出因果；so early 给出时间线索；据此排除「判定/判决」「决定/选择」「延迟/耽搁」三项。q3：核对 “The scholarship enabled her to finish the final year without taking a second loan, which she had never expected to afford.” —— enable sb to do sth 结构，加上 without taking a second loan 与 had never expected to afford 两处后果共同支持「使能够」，排除「迫使」「授权」「使恶化」。q4：核对 “The committee was surrounded by reporters once the result was announced, and by noon three television crews had joined them.” —— was + 过去分词 + by 为被动语态，施动者 reporters、受动者 the committee，them 指记者与摄制组，by noon 属第二分句；据此排除主动式、「环绕测量」义与时间状语三项。q5：核对第 5、6 句 —— un- 是否定前缀，a heart transplant 为名词短语，the patient 是手术对象而非器官，at first 未交代后来；据此确定正确集合为 {0,2}。",
+    "result": "5 题答案与解析一致；四选项互异；q5 为多选 2 项，其余 4 题为单选；正确项位置覆盖 0/1/2/3 四个下标；五题全部落在词汇二轮巩固复看范围内，答案均可由材料原文唯一推出，未考「词表成员身份」；选项长度泄答比均 ≤ 1.6。",
     "unverifiedFacts": [
       "黄皮书词汇部分具体页码未核实，manifest 留空",
       "用户个人词表实际收录词与本题自编词表 J 的重合度未知，题稿仅按节点已学范围自编"

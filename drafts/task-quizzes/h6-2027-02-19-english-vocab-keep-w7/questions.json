@@ -5,98 +5,97 @@
   "questions": [
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q1",
-      "prompt": "词表 J 中，attempt 在 \"Her first attempt at baking bread failed, but the second worked.\" 一句中的词性和意思是？",
+      "prompt": "材料第 1 句 “Attempts to reopen the closed mine failed twice, and the third attempt finally satisfied the company's safety requirements.” 中 attempt 的词性与用法，正确的是：",
       "options": [
-        "名词，意为「尝试」",
-        "名词，意为「失败」",
-        "动词，意为「烘烤」",
-        "形容词，意为「第二批的」"
+        "两处 attempt 都是名词，都指一次「尝试」；第三次的尝试与前两次不同，它最终满足了公司的安全要求",
+        "第一处 attempt 是动词（attempt to reopen 意为「试图重新开采」），第二处才是名词用法",
+        "两处 attempt 的词义不同：第一处指「尝试的行为」，第二处指「被尝试的那件事」本身",
+        "第三处 attempt 表示「打算、意图」，与前两处表示的「尝试」并不是同一个义项"
       ],
       "answers": [
         0
       ],
-      "explanation": "证据句（词表第1条）：\"Her first attempt at baking bread failed, but the second worked.\" attempt 受序数词 first 限定、后接 at 短语，是名词「尝试」——第一次尝试失败了，第二次成功。「名词，意为『失败』」不对：句中承担「失败」义的是谓语 failed，attempt 只是那件事本身；「动词，意为『烘烤』」不对：baking 才是「烘烤」，attempt 在名词短语内部；「形容词，意为『第二批的』」不对：first 是序数词修饰 attempt，attempt 本身不表「第二批」。当前知识起作用的一步：凭「first＋词＋at 短语」的框架同时锁定词性与词义。复习定位：词汇摸底与词根 · 二轮巩固复看薄弱点（attempt 名词「尝试」与动词「试图」两种用法，本句为名词）。",
+      "explanation": "【正确】证据句（材料第 1 句）：“Attempts to reopen the closed mine failed twice, and the third attempt finally satisfied the company's safety requirements.” 第一处 “Attempts to reopen the closed mine” 是名词短语作主语，句子的谓语是 failed，所以 attempt 是名词「尝试」，后面接的 to reopen 是介词短语说明尝试的内容；第二处 “the third attempt” 同样由序数词 the third 限定作名词。两处指的 都是一次尝试，句中的区别由 failed twice 与 finally satisfied the company's safety requirements 这一对举给出：前两次失败，第三次满足了公司的安全要求。\n【错项】「第一处 attempt 是动词……」错在把 “attempt to reopen the closed mine” 整个当成动词谓语：动词谓语是 failed，attempt 在这里是名词（名词用法后面才接 to do）。「两处 attempt 的词义不同：第一处指『尝试的行为』，第二处指『被尝试的那件事』本身」错在把 the third attempt 理解成被尝试的对象：the third 限定的是「第三（次）尝试」，它与前两次并列，同指尝试这件事，结果由后半句交代。「第三处 attempt 表示『打算、意图』……」错在没有句中证据支持「意图」义：the third attempt 与前面的 Attempts 平行出现、由 the third 标明次序，句中只交代了它的结局而没有任何表示打算的成分。\n【考点】词性判断要靠句中框架：受序数词限定、后面接 to do 的成分是名词；语境义取舍要靠句内其它成分提供的证据，而不是靠对多义词的印象。\n【复习定位】词汇·二轮巩固复看 attempt 一词：遮住释义回忆「attempt 作名词（a first attempt at ...）与作动词（attempt to do）两种用法」的差别，再把本句的两处 attempt 逐处判回框架中。",
       "materials": {
         "sharedTextId": "h6-2027-02-19-english-vocab-keep-w7-text-1",
-        "sharedText": "1. attempt — Her first attempt at baking bread failed, but the second worked.\n2. detect — The app can detect when the battery is low.\n3. enable — The new bridge enables villagers to reach the town in ten minutes.\n4. surround — Tall walls surround the old garden.\n5. unwilling — She was unwilling to share her notes at first.\n6. transplant — The doctors scheduled a heart transplant for the patient.",
+        "sharedText": "1. attempt — Attempts to reopen the closed mine failed twice, and the third attempt finally satisfied the company's safety requirements.\n2. detect — The sensor detects a slight drop in temperature before the freezer warms up, which is why the alert appears so early.\n3. enable — The scholarship enabled her to finish the final year without taking a second loan, which she had never expected to afford.\n4. surround — The committee was surrounded by reporters once the result was announced, and by noon three television crews had joined them.\n5. unwilling — She was unwilling to share her notes at first, and said only that she had not had time to write them properly.\n6. transplant — The doctors scheduled a heart transplant for the patient, explaining that the wait for a matching organ had lasted two years.",
         "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q2",
-      "prompt": "词表 J 中，detect 在 \"The app can detect when the battery is low.\" 一句中的意思是？",
+      "prompt": "材料第 2 句 “The sensor detects a slight drop in temperature before the freezer warms up, which is why the alert appears so early.” 中 detect 的词义，正确的是：",
       "options": [
-        "更换、替换",
-        "充电、蓄电",
-        "删除、清空",
-        "察觉、检测出"
+        "判定、判决；这一义项用于对是非争端作出裁断，与句中 a slight drop（一次温降）这样的宾语并不相配",
+        "察觉、检测出；句中「因此警报出现得早」的因果说明，正是因为传感器先检测到了温降",
+        "决定、选择；此义下 sensor 成了决策者，与句中「先检测、后报警」的时序相矛盾",
+        "延迟、耽搁；此义与句中 appears so early（出现得早）直接冲突"
       ],
       "answers": [
-        3
+        1
       ],
-      "explanation": "证据句（词表第2条）：\"The app can detect when the battery is low.\" 应用能 detect 电量低的状态，即自动「察觉、检测出」并提示。「更换、替换」不对：句中没有任何换电池的动作，检测在先、处理在后；「充电、蓄电」不对：句中说的不是充电行为，而是发现电量不足；「删除、清空」不对：句中没有删除任何内容的表述。当前知识起作用的一步：由「应用自动发现电量低」的语境确定 detect 的核心词义。复习定位：词汇摸底与词根 · 二轮巩固复看薄弱点（detect 察觉、检测出，回看个人词表第2条）。",
+      "explanation": "【正确】证据句（材料第 2 句）：“The sensor detects a slight drop in temperature before the freezer warms up, which is why the alert appears so early.” 传感器 detect 的宾语是 a slight drop（一次温度下降）这一物理状态，detect 在此即「察觉、检测出」；后半句 “which is why the alert appears so early” 给出因果：正因为先检测到了温降，警报才出现得早。\n【错项】「判定、判决……」错在义项与宾语类型不相配：判定、判决用于对是非争端作出裁断，而句中被检测的对象是一次温降，句中也没有任何是非争端。「决定、选择……」错在忽略了时序：sensor 出现在 detect 的主语位置，它先发现温降，警报随后才出现，sensor 是发现者而不是决策者。「延迟、耽搁……」错在与句中时间线索直接冲突：appears so early 明说的是「出现得早」，与延迟义相反。\n【考点】语境义要靠句内证据取舍：本题的证据是宾语的性质（物理状态）、主客体的时序关系，以及 which 从句给出的因果与时间线索。\n【复习定位】词汇·二轮巩固复看 detect 一词：把「检测出」与「判决」「决定」「延迟」四个义项逐个代回句中，看哪一个能与「温降」「先……后……」「so early」三处线索同时相容。",
       "materials": {
         "sharedTextId": "h6-2027-02-19-english-vocab-keep-w7-text-1",
-        "sharedText": "1. attempt — Her first attempt at baking bread failed, but the second worked.\n2. detect — The app can detect when the battery is low.\n3. enable — The new bridge enables villagers to reach the town in ten minutes.\n4. surround — Tall walls surround the old garden.\n5. unwilling — She was unwilling to share her notes at first.\n6. transplant — The doctors scheduled a heart transplant for the patient.",
+        "sharedText": "1. attempt — Attempts to reopen the closed mine failed twice, and the third attempt finally satisfied the company's safety requirements.\n2. detect — The sensor detects a slight drop in temperature before the freezer warms up, which is why the alert appears so early.\n3. enable — The scholarship enabled her to finish the final year without taking a second loan, which she had never expected to afford.\n4. surround — The committee was surrounded by reporters once the result was announced, and by noon three television crews had joined them.\n5. unwilling — She was unwilling to share her notes at first, and said only that she had not had time to write them properly.\n6. transplant — The doctors scheduled a heart transplant for the patient, explaining that the wait for a matching organ had lasted two years.",
         "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q3",
-      "prompt": "词表 J 中，enable 在 \"The new bridge enables villagers to reach the town in ten minutes.\" 一句中的意思是？",
+      "prompt": "材料第 3 句 “The scholarship enabled her to finish the final year without taking a second loan, which she had never expected to afford.” 中 enabled 的词义，正确的是：",
       "options": [
-        "迫使、强迫",
-        "使能够、使可行",
-        "阻止、妨碍",
-        "计算、测量"
+        "迫使、强迫；后半句说明她原本就无力负担最后一学年的全部学费",
+        "授权、允许；后半句说明她原本可以自己去借第二笔贷款完成最后一学年",
+        "使能够、使可行；后半句「不必再借第二笔贷款」正是这一作用的结果——没有奖学金她就付不起最后一学年",
+        "使恶化、使更糟；后半句说明没有第二笔贷款她就根本无法完成学业"
       ],
       "answers": [
-        1
+        2
       ],
-      "explanation": "证据句（词表第3条）：\"The new bridge enables villagers to reach the town in ten minutes.\" 新桥让村民十分钟能到镇上——enable 是「使能够、使可行」，enable sb to do sth 是固定结构。「迫使、强迫」不对：句中是提供了便利而非施加强制，强制义与「十分钟可达」的便利语境不符；「阻止、妨碍」不对：方向正好相反，桥是打通而不是阻断；「计算、测量」不对：句中没有任何计算或测量动作。当前知识起作用的一步：凭 enable sb to do sth 结构与「建桥带来便利」的语境锁定词义。复习定位：词汇摸底与词根 · 二轮巩固复看薄弱点（enable sb to do sth 搭配，词表 J 第3条）。",
+      "explanation": "【正确】证据句（材料第 3 句）：“The scholarship enabled her to finish the final year without taking a second loan, which she had never expected to afford.” “enable sb to do sth” 是固定结构，此处 enabled 是「使能够、使可行」：正是这笔奖学金让她得以完成最后一学年。句末 “which she had never expected to afford” 说的是她原本没想到自己负担得起，「without taking a second loan」则说明不必再借第二笔贷款——两者合起来正是「使能够」这一作用的结果。\n【错项】「迫使、强迫……」错在词义方向：后半句「她原本就无力负担」这一部分与句意相符，但奖学金提供的是机会与能力，句中没有任何强制的语义成分，forced/compelled 与 enable 的固定搭配 enable sb to do sth 也对不上。「授权、允许……」错在语义场与后半句都不合：授权义不涉及负担能力，而句中恰恰说的是付不起，与「本来可以自己去借第二笔贷款」相反。「使恶化、使更糟……」错在方向相反：句中说的是得以完成学业，而不是情况变坏。\n【考点】enable 的近义义项要用句中后果来取舍：enable sb to do sth 表示「使之能够做某事」，后果应是可能性增加而非强迫或恶化。\n【复习定位】词汇·二轮巩固复看 enable 一词：默写 enable sb to do sth 的结构，并把「使能够」「迫使」「授权」「使恶化」四个义项分别代入本句，看哪一个能同时解释 without taking a second loan 与 had never expected to afford。",
       "materials": {
         "sharedTextId": "h6-2027-02-19-english-vocab-keep-w7-text-1",
-        "sharedText": "1. attempt — Her first attempt at baking bread failed, but the second worked.\n2. detect — The app can detect when the battery is low.\n3. enable — The new bridge enables villagers to reach the town in ten minutes.\n4. surround — Tall walls surround the old garden.\n5. unwilling — She was unwilling to share her notes at first.\n6. transplant — The doctors scheduled a heart transplant for the patient.",
+        "sharedText": "1. attempt — Attempts to reopen the closed mine failed twice, and the third attempt finally satisfied the company's safety requirements.\n2. detect — The sensor detects a slight drop in temperature before the freezer warms up, which is why the alert appears so early.\n3. enable — The scholarship enabled her to finish the final year without taking a second loan, which she had never expected to afford.\n4. surround — The committee was surrounded by reporters once the result was announced, and by noon three television crews had joined them.\n5. unwilling — She was unwilling to share her notes at first, and said only that she had not had time to write them properly.\n6. transplant — The doctors scheduled a heart transplant for the patient, explaining that the wait for a matching organ had lasted two years.",
         "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q4",
-      "prompt": "词表 J 中，surround 在 \"Tall walls surround the old garden.\" 一句中的意思是？",
+      "prompt": "材料第 4 句 “The committee was surrounded by reporters once the result was announced, and by noon three television crews had joined them.” 中 surrounded 的用法，正确的是：",
       "options": [
-        "环绕、围住",
-        "拆除、拆掉",
-        "粉刷、装修",
-        "测量、丈量"
+        "是主动式，意为 committee 主动围住了到场的那些记者们和摄制组",
+        "是「环绕测量」义，句中的 them 指的是被测量出来的尺寸数值",
+        "与 by noon 构成时间状语，说明围住这个动作发生在中午之前",
+        "是被动式，意为「被……围住」；施动者是 reporters，committee 是被围住的一方"
       ],
       "answers": [
-        0
+        3
       ],
-      "explanation": "证据句（词表第4条）：\"Tall walls surround the old garden.\" 高墙把老花园围在中间——surround 是「环绕、围住」，walls 作主语、garden 被围在其中。「拆除、拆掉」不对：墙若被拆掉就无法「围住」，且句中无拆除动作；「粉刷、装修」不对：句中说的是墙的位置关系，不是对墙的加工；「测量、丈量」不对：句中没有度量行为。当前知识起作用的一步：由「高墙与花园」的空间关系确定 surround「环绕」的词义。复习定位：词汇摸底与词根 · 二轮巩固复看薄弱点（surround 环绕，回看个人词表第4条）。",
+      "explanation": "【正确】证据句（材料第 4 句）：“The committee was surrounded by reporters once the result was announced, and by noon three television crews had joined them.” “was surrounded by” 是被动结构：施动者是 by 后面的 reporters，被动者是充当主语的 the committee，surround 在此意为「被……围住」。后半句 “three television crews had joined them” 中的 them 指的正是 reporters，说明人越来越多，委员会被围住这一状态在延续。\n【错项】「是主动式，意为 committee 主动围住了……」错在忽略了 was 与 by 构成的被动语态以及施动者、受动者的位置：句子没有把 reporters 写成 committee 的宾语。「是『环绕测量』义……」错在既无度量对象也无数量信息：them 指的是记者与摄制组这类人，不是尺寸，句中全句也没有任何数量或尺度可测。「与 by noon 构成时间状语……」错在误判句子成分：by noon 属于并列的第二个分句，修饰的是 three television crews had joined them，与 surrounded 无关。\n【考点】读语境义先看句子结构：被动语态的 be + 过去分词 + by 结构给出施动者与受动者；多义词先按结构定用法，再按搭配定词义。\n【复习定位】词汇·二轮巩固复看 surround 一词：把主动式与被动式的例句各写一条，再把本句的施动者、受动者与时间状语分别圈出来，确认 by noon 属于哪个分句。",
       "materials": {
         "sharedTextId": "h6-2027-02-19-english-vocab-keep-w7-text-1",
-        "sharedText": "1. attempt — Her first attempt at baking bread failed, but the second worked.\n2. detect — The app can detect when the battery is low.\n3. enable — The new bridge enables villagers to reach the town in ten minutes.\n4. surround — Tall walls surround the old garden.\n5. unwilling — She was unwilling to share her notes at first.\n6. transplant — The doctors scheduled a heart transplant for the patient.",
+        "sharedText": "1. attempt — Attempts to reopen the closed mine failed twice, and the third attempt finally satisfied the company's safety requirements.\n2. detect — The sensor detects a slight drop in temperature before the freezer warms up, which is why the alert appears so early.\n3. enable — The scholarship enabled her to finish the final year without taking a second loan, which she had never expected to afford.\n4. surround — The committee was surrounded by reporters once the result was announced, and by noon three television crews had joined them.\n5. unwilling — She was unwilling to share her notes at first, and said only that she had not had time to write them properly.\n6. transplant — The doctors scheduled a heart transplant for the patient, explaining that the wait for a matching organ had lasted two years.",
         "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-02-19-english-vocab-keep-w7-q5",
-      "prompt": "根据词表 J 的原句，下列判断正确的有？",
+      "prompt": "根据材料第 5、6 句 “She was unwilling to share her notes at first, and said only that she had not had time to write them properly.” 与 “The doctors scheduled a heart transplant for the patient, explaining that the wait for a matching organ had lasted two years.”，下列判断正确的有：",
       "options": [
-        "unwilling 的 un- 表示否定，整词是「不愿意的」",
-        "transplant 由 trans-（转移）与 plant（种植）构成，意为「移植」",
-        "attempt 在 “Her first attempt at baking bread” 里是名词",
-        "enable 在 “The new bridge enables villagers to reach the town” 里是「使不能够」"
+        "unwilling 由 un-（否定）与 willing（愿意）构成，意为「不愿意的」，与句中 at first 的时间限定并不冲突",
+        "第 5 句的 at first 说明她后来变得愿意分享笔记，先前的犹豫已被后文否定",
+        "transplant 在第 6 句里是名词，a heart transplant 指心脏移植手术；句中「等待相匹配的器官」也印证这一点",
+        "transplant 在第 6 句里是动词，the patient 就是被移植的那颗心脏"
       ],
       "answers": [
         0,
-        1,
         2
       ],
-      "explanation": "正确项：词表第5条 \"She was unwilling to share her notes at first.\" 里 un- 是否定前缀，willing「愿意」加 un- 得「不愿意的」；词表第6条 \"The doctors scheduled a heart transplant for the patient.\" 里 trans- 表示「转移、从一处到另一处」，plant 此处指「种植」，心脏 transplant 即「移植」；词表第1条 attempt 受 first 限定、接 at 短语，是名词「尝试」。错误项：词表第3条 \"The new bridge enables villagers to reach the town in ten minutes.\" 里 enable 是「使能够」——新桥带来的是便利，不是「使不能够」。当前知识起作用的一步：整词义由「词缀＋词根」与原句语境共同确定。复习定位：词汇摸底与词根 · 词表 J 第1、3、5、6条，遮住释义重忆一遍。",
+      "explanation": "【正确】「unwilling 由 un-（否定）与 willing（愿意）构成……」成立：un- 是否定前缀，加在 willing（愿意）上得到「不愿意的」，句中 “She was unwilling to share her notes at first” 即「起初不愿意分享笔记」，与 at first 所作的时间限定并不冲突。「transplant 在第 6 句里是名词……」成立：“a heart transplant” 是名词短语，指心脏移植手术；句中 “the doctors scheduled … for the patient” 与 “the wait for a matching organ（等待相匹配的器官）” 两处搭配都表明这里说的是器官移植。\n【错项】「第 5 句的 at first 说明她后来变得愿意分享笔记……」错在过度解读：at first 只限定了「起初」这一时间，句子并没有交代后来如何，后半句 “said only that she had not had time to write them properly” 只是给出她当时的解释。「transplant 在第 6 句里是动词，the patient 就是被移植的那颗心脏」错在词性判断：句中 transplant 前有 a heart 作限定语，a heart transplant 是名词短语而非动词短语；the patient 是接受手术的人，不是被移植的器官，与 “the wait for a matching organ” 也对不上。\n【考点】构词分析（un- 否定、trans- 转移）要回句验证：前缀决定词义方向，句法结构决定词性，二者都不能只凭记忆。\n【复习定位】词汇·二轮巩固复看 unwilling 与 transplant 两词：先用 un-、trans- 拆出词义方向，再用本材料第 5、6 句分别验证词性与搭配，并把 at first、a heart transplant 两处结构标出来。",
       "materials": {
         "sharedTextId": "h6-2027-02-19-english-vocab-keep-w7-text-1",
-        "sharedText": "1. attempt — Her first attempt at baking bread failed, but the second worked.\n2. detect — The app can detect when the battery is low.\n3. enable — The new bridge enables villagers to reach the town in ten minutes.\n4. surround — Tall walls surround the old garden.\n5. unwilling — She was unwilling to share her notes at first.\n6. transplant — The doctors scheduled a heart transplant for the patient.",
+        "sharedText": "1. attempt — Attempts to reopen the closed mine failed twice, and the third attempt finally satisfied the company's safety requirements.\n2. detect — The sensor detects a slight drop in temperature before the freezer warms up, which is why the alert appears so early.\n3. enable — The scholarship enabled her to finish the final year without taking a second loan, which she had never expected to afford.\n4. surround — The committee was surrounded by reporters once the result was announced, and by noon three television crews had joined them.\n5. unwilling — She was unwilling to share her notes at first, and said only that she had not had time to write them properly.\n6. transplant — The doctors scheduled a heart transplant for the patient, explaining that the wait for a matching organ had lasted two years.",
         "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
       }
     }

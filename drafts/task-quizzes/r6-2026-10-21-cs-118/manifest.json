@@ -4,7 +4,7 @@
   "taskId": "r6:2026-10-21:cs-118:理解",
   "assessmentId": "assess-r6-2026-10-21-cs-118-v1",
   "nodeId": "cs-118",
-  "revision": 1,
+  "revision": 2,
   "scope": {
     "fingerprint": "27ea10128841",
     "scopeVersion": "v1",
@@ -25,78 +25,106 @@
     "pageNote": "任务材料给出讲解页码范围 p1–8，但小节对应页码未逐一核实，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能按顺序说出 OSI 参考模型各层名称，并说明 TCP/IP 四层与五层模型的对应关系" },
-    { "id": "G2", "text": "能说明分层的目的与好处" },
-    { "id": "G3", "text": "能辨析实体、协议、接口、服务四个基本概念及其水平/垂直关系" },
-    { "id": "G4", "text": "能判断常见网络功能所属的层次" },
-    { "id": "G5", "text": "能描述数据在各层间逐层传递的过程与同层逻辑通信的含义" }
+    {
+      "id": "G1",
+      "text": "能按顺序说出 OSI 参考模型各层名称，并说明 TCP/IP 四层与五层模型的对应关系"
+    },
+    {
+      "id": "G2",
+      "text": "能说明分层的目的与好处"
+    },
+    {
+      "id": "G3",
+      "text": "能辨析实体、协议、接口、服务四个基本概念及其水平/垂直关系"
+    },
+    {
+      "id": "G4",
+      "text": "能判断常见网络功能所属的层次"
+    },
+    {
+      "id": "G5",
+      "text": "能描述数据在各层间逐层传递的过程与同层逻辑通信的含义"
+    }
   ],
   "questions": [
     {
       "id": "r6-2026-10-21-cs-118-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-21-cs-118-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-21-cs-118-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G5"],
+      "mode": "计算",
+      "currentGoals": [
+        "G4",
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-21-cs-118-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4", "G5"],
+      "currentGoals": [
+        "G4",
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-21-cs-118-q5",
       "type": "多选",
-      "mode": "概念综合",
-      "currentGoals": ["G1", "G2", "G3"],
+      "mode": "概念",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 7.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据节点 cs-118 的 objective/exercises/pitfalls 与任务当日 customSource 范围自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题对照批次可用事实库人工复核：第1题核对协议（水平）与服务（垂直）的定义及三个干扰项的错因；第2题核对实体/对等实体定义与易错点「不要求物理线路直连」；第3题核对同层逻辑通信「逻辑直接、实际逐层经下层服务」；第4题核对各层数据单元（比特/帧/分组/报文段）与功能归属（端到端与端口寻址=运输层），逐项确认正确项为 {2}；第5题逐项判定正确项集合为 {0,1,2}，确认选项3服务方向颠倒为错",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；无未学概念（题目仅用当日范围内的实体/协议/接口/服务、逻辑通信、数据单元与功能归属、TCP/IP 对应关系与分层好处）；总预计用时 7.0 分钟 ≤ 7.5 分钟上限；与 10-20 同日节点题稿的题目、选项措辞、干扰项素材无重复",
+    "method": "逐题独立复算与复核。q1：沿 A 的运输层→本机接口→网络层→…→物理层→媒体→B 的运输层逐层核对，确认垂直方向靠服务与接口、水平方向靠同一套运输层协议；复核三条错因分别对应「服务跨结点直达」「接口跨机器」「协议不依赖下层服务」。q2：按「同一层 且 不同机器」两个条件逐对核对 ①②③④，确认只有①③成立。q3：复算 100 + 20 + 20 + 14 + 4 = 158 B；错项 118 B 对应 100 + 14 + 4（把封装当替换、丢上层首部），其余两个错项分别对应「只有物理层有逻辑通信」「逻辑通信等于物理直连」。q4：逐项在层次—数据单元—功能三轴上核对，确认只有运输层一项两轴都对。q5：逐项判断合并两层的语义耦合，确认「运输层+网络层耦合最浅」与「合并后须保持向上层提供的服务不变」两项成立。",
+    "result": "5 题答案与解析一致；四选项互异；q5 为多选 2 项，其余 4 题为单选；正确项位置覆盖 0/2/3 三个下标；五题均落在当日「分层」小节范围内，未越到时延、带宽、TCP 机制；选项长度泄答比均 ≤ 1.6。",
     "unverifiedFacts": [
       "王道教材「分层」小节对应页码未逐一核实，manifest 留空",
       "「分层」小节在纸书中的准确小节名以用户所购版本目录为准"
@@ -109,5 +137,6 @@
     "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
   },
   "prewritten": true,
-  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部重写或重排，去掉定义原句识别式题面与「正确项最长」的措辞提示。q1 改为落到一条具体的 A→B 运输层交付链路，辨析协议（跨结点、水平）与服务/接口（同结点内、垂直）；q2 改为四对实体的对等性逐对核对；q3 改为逐层封装的首部叠加计算（100+20+20+14+4=158 B）并与逻辑通信合判；q4 保留「层次—数据单元—功能」三轴交叉核对但换用不同层的组合并把两个错项改成「功能张冠李戴」型；q5 改为合并相邻两层对分层解耦影响的判断。assessmentId、taskId、nodeId、scope.fingerprint、题目 id 一律未改。"
 }
