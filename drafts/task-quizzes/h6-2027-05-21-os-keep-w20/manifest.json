@@ -4,8 +4,8 @@
   "taskId": "h6:os#keep#2027-W20",
   "assessmentId": "assess-h6-2027-05-21-os-keep-w20-v1",
   "nodeId": "cs-108",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。cs-108 节点第 5 份稿，按角度档位分工取「场景应用」：鼠标中断响应场景、保存文档场景、死循环与时钟中断场景、用户态执行特权指令场景、编译程序活动归属场景；五个情境均为本批全新。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二全量审改）：范围不变，仍只测第1章「操作系统运行机制」中的内核态/用户态、中断与异常、系统调用，不越界到进程、内存与文件；五个情境仍是自编（本节点没有真实错题，customSource 写明「没有新错题就不编造错题」，故不虚构错题号）。本轮重写 q1–q4、微修 q5：q1 加入「屏蔽字置 1 + 一条长指令」的条件，要求同时判断响应时机、屏蔽语义与中断来源；q2 改为 1 MB 追加写入的完整路径（含页缓存与写队列），与本卷 q4 不再是同一命题；q3 改用 10 ms 时钟中断与 0.2 ms 处理时间的占比计算，把「周期性与占比」变成解题必需；q4 改为访问设备内存映射区触发保护异常，须区分特权级检查、地址翻译与链接三类成因；q5 打散选项措辞、去掉「编译」「中断」关键词直给，并在题干补上判定约定以消除「是否必须」的歧义。更正第 1 版 revisionNote 中「五个情境均为本批全新」的表述：cs-108 节点现有 s0、r2、本卷与节点稿 cs-108.json 共 4 份，第 1 版并非全新。",
   "scope": {
     "fingerprint": "5c39759de7ee",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-21-os-keep-w20-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-21-os-keep-w20-q3",
@@ -63,8 +63,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-21-os-keep-w20-q4",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-21-os-keep-w20-q5",
@@ -85,19 +85,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（二轮巩固·回看已学范围：内核态用户态、中断异常、系统调用）与节点目标自编；未引用纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核场景推理：q1 按外中断响应规则（指令间隙响应、进核执行处理程序）核对三个干扰项（直写缓冲区、程序轮询、立即终止进程）均违反规则；q2 核对写盘必须经系统调用进核，干扰项「用户态完成」「直接执行 I/O 特权指令」「无特权状态」分别违反特权指令限制与状态模型；q3 核对时钟中断不依赖程序行为、正常算术运算不一定溢出、系统不会失去控制；q4 核对用户态执行特权指令→非法指令异常→进核处理链路；q5 逐项判定中断处理程序在核心态执行、词法分析与命名规则检查属用户态编译器工作。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；单选正确项位置覆盖 2/1/3；五题均落在节点已学范围内",
+    "method": "逐题独立复核场景推理（Python 3.14 脚本核算占比与逐条判定）：q1 按「指令间隙响应 → 查屏蔽字 → 允许则转核心态」三步核对四个选项（立即中止指令、屏蔽即丢弃、设备保存请求等程序来取）分别违反哪一条；q2 按「陷入→校验 fd 与权限→页缓存与写队列→返回」四步核对三个错项（用户态直写 I/O 特权指令、内核后台线程旁路页缓存、fsync 之前不进写队列）；q3 用 Python 复算核心态占比 0.2 ms ÷ 10 ms = 2%、用户态 98%，并逐条核对「依赖系统调用才响应」「可推迟」「全程不被抢占」三条错误推论；q4 按拦截点核对三条错误成因（地址翻译未映射、运行时链接补特权代码、非法指令被静默跳过）；q5 按「是否执行中断处理程序 / 是否需要内核服务或特权指令」逐项判定四条活动。",
+    "result": "5 题答案与解析复核一致：q1→[2]、q2→[0]、q3→[0]、q4→[0]、q5→[0,2]；四选项互异；单选 4 题、多选 1 题（2 项），与答案数一致；单选正确项下标覆盖 0/2 多个位置；五题均落在节点已学范围内；逐题正确项平均长 ÷ 错项平均长均 ≤ 1.6。",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未核实，manifest 留空",
       "「操作系统运行机制」相关小节在纸书中的准确划分以用户所购版本目录为准"

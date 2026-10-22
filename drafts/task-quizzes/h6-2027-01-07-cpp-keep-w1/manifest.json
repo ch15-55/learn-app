@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W1",
   "assessmentId": "assess-h6-2027-01-07-cpp-keep-w1-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为 cpp 学习线二轮巩固（周更），按角度分工只测数值/过程追踪（运算优先级、变量赋值追踪、输入输出追踪、管线顺序），三个代码片段均已用 g++ -std=c++17 实测（输出分别为 2、12、6）；片段与数值与同节点其他稿全部不同。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二改写，phase2-rewrite-49 分片 u9）：五题全部实质改写，考点实质与设问方式均更换，难度由 1 提到 2/3（中等及以上档）。q1 由「12-5*2 的优先级」换成含整数除法与取模的混合表达式 17/5*2+17%5（实测输出 8），三个错项分别对应截断方向、同级左结合、% 取余不取商三种真实失误；q2 由「cin 读 9 加 3」换成 int 与 double 连续提取遇「4.7 3」的流指针情境（实测 a=4、b=0.7、输出 4.7），错项为「4.7 被整体吞掉」「整数提取整段失败」「double 不能以小数点开头」三种机制误解；q3 由「背保存→编译→运行→输出顺序」换成「改 util.cpp 后只重编 main.cpp 就链接」的目标文件陈旧情境（实测输出仍是 5，重编 util.o 后才变 6）；q4 由「a=a+2 赋值追踪」换成前缀/后缀自增的表达式值与变量状态分离（实测输出 7 5 7）；q5 由「四句概念多选」换成「改源码后忘重编译」的具体场景多选，答案集合由 [0,1,2] 改为 [0,2]。五个代码片段与 q3 的两个目标文件场景均在本机用 g++ 8.1.0 -std=c++17 -Wall -Wextra 真实编译运行，真实输出与退出码写入解析；解析全部改为【正确】【错项】【考点】【复习定位】四段并按选项内容逐条引用；长度泄答比 q1 1.189 / q2 1.244 / q3 1.311 / q4 1.308 / q5 1.333，均 ≤1.6。scope.fingerprint、book、coreGoals 与任务计划字段未动，仅题目元数据难度与用时重估。",
   "scope": {
     "fingerprint": "506ecc1f22cb",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-07-cpp-keep-w1-q2",
@@ -52,19 +52,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-07-cpp-keep-w1-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "场景",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-07-cpp-keep-w1-q4",
@@ -74,33 +74,34 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-07-cpp-keep-w1-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "场景",
       "currentGoals": ["G4", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（cpp 学习线二轮巩固：回看已学范围、复看薄弱点）与节点目标自编；三个代码片段均已实测运行，未引用任何纸书原文，不冒充教材原题",
+    "basis": "依据任务当日 customSource 只读范围（cpp 学习线二轮巩固：回看已学范围、复看薄弱点）与节点目标自编；q1、q2、q4、q5 的代码片段与 q3 的 main.cpp/util.cpp 两文件场景均已在本机用 g++ 8.1.0 -std=c++17 -Wall -Wextra 真实编译并运行（含带输入的两道题，输出与退出码写入解析），未引用任何纸书原文，不冒充教材原题",
     "materials": null
   },
   "independentReview": {
-    "method": "三个片段用 g++ -std=c++17 -Wall -Wextra 编译运行实测：q1 输出 2（12-5*2，乘法优先）；q2 输入 9 输出 12；q4 输出 6（a=a+2 后输出 a）。另用 Python 复核：12-5*2=2、9+3=12、4+2=6，与实测一致；三个干扰项的数值各有真实错源（从左到右误推=14、丢变量=10、回显=9/拼接=93/初值=4/拼接=42 等），无凑数项。",
-    "result": "5 题答案与解析复核一致；三个代码题与实测输出一致（2、12、6）；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在 cpp-067 已学范围（编译运行与输入输出）内",
+    "method": "本机 g++ 8.1.0 (x86_64-posix-seh-rev0, MinGW-w64) 逐题复跑：q1 编译 q1.cpp 退出码 0、运行输出 8；q2 编译 q2.cpp 退出码 0、输入「4.7 3」时探针程序读到 a=4、b=0.7、a+b 输出 4.7（另测输入「3 4.7」为 a=3、b=4.7、输出 7.7）；q3 分四步实测——-c util.cpp 与 -c main.cpp 均退出码 0，链接运行输出 5，改 util.cpp 为 a*b 后只重编 main.cpp 再链接运行仍输出 5，重编 util.o 再链接输出 6；q4 编译退出码 0、运行输出 7 5 7；q5 用 ×2 版编译运行输入 8 输出 16，改源码为 ×3 后不重编译直接运行旧可执行文件仍输出 16，重编译后输出 24，输入写成「  8」仍输出 16。另用 Python 复核四段解析标记齐全、位置指代 0 处、四个选项前 12 字均出现在解析中、长度泄答比分别为 1.189/1.244/1.311/1.308/1.333。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题（2 项），与答案数一致；五个代码场景与实测结果逐字一致（8、4.7、5/5/6、7 5 7、16/24/16）；长度泄答比均 ≤1.6；五题全部落在 cpp-067 已学范围（编译运行与输入输出：运算求值、变量赋值与输入输出过程追踪）内",
     "unverifiedFacts": [
       "cppreference 中文文档与入门教材的具体小节页码未核实，manifest 留空",
-      "整数运算优先级与赋值语义由 C++ 标准规定，输出跨平台确定"
+      "整数除法截断、前缀/后缀自增的表达式值、cin 提取规则均由 C++17 标准规定，本机实测输出跨平台确定",
+      "q3 的「链接器不读 .cpp 源码、目标文件固化编译时的实现」按工具链常规行为表述，不同构建系统（如增量构建工具）会替用户自动重编受影响的目标文件"
     ]
   },
   "prewritten": true,

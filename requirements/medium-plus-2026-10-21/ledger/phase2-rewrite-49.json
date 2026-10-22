@@ -1,0 +1,2641 @@
+{
+ "groupId": "phase2-rewrite-49",
+ "agent": "phase2-worker（中心合并）",
+ "phase": 2,
+ "hashRule": "sha256(json.dumps(question, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\")))",
+ "beforeHashNote": "beforeHash 取自改写前快照；afterHash 由中心按同一口径对磁盘现文重算。",
+ "summary": {
+  "units": 11,
+  "questions": 70,
+  "mergedFrom": [
+   "phase2-rewrite-49.drafts-quiz-rework-politics-politics-149.json",
+   "phase2-rewrite-49.h6-2027-01-07-cpp-keep-w1.json",
+   "phase2-rewrite-49.h6-2027-01-18-cs-122-r2.json",
+   "phase2-rewrite-49.h6-2027-07-01-politics-144-s0.json",
+   "phase2-rewrite-49.h6-2027-07-02-english-vocab-keep-w26.json",
+   "phase2-rewrite-49.part-1.json"
+  ]
+ },
+ "units": [
+  {
+   "dir": "h6-2026-12-06-math-029-s0",
+   "kind": "task",
+   "nodeId": "math-029",
+   "taskId": "h6:math-029#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2026-12-06-math-029-s0-q1",
+     "action": "重写",
+     "beforeHash": "91d01280022d2e86e55285d0e8d9ee6497621d6cb96297763a04d948ee78448d",
+     "afterHash": "5efb49f65b0f08fd27cb97f9b82ba69e206b93345d78e102a0f62115c0501c0f",
+     "problemCategory": "定义原句识别（原题只复述分离步骤，未落到具体方程）、低于中等",
+     "changeSummary": "整题替换：题干改为在 y′=(1+y)·cos x 上比较四个具体做法，四个选项分别对应「积分丢绝对值」「未真正分离」「把 x 因子挪到 y 侧」「正确分离并积分」；解析改为四段并逐条给出错因与反例。",
+     "independentSolveAfter": "分离得 dy/(1+y)=cos x dx，∫dy/(1+y)=ln|1+y|、∫cos x dx=sin x，故 ln|1+y|=sin x+C，解出 y=C·e^{sin x}−1；反例 y=−1−e^{sin x} 满足 y′=(1+y)cos x 而 ln(1+y) 无实数值，说明丢掉绝对值会漏掉一整支解。",
+     "optionTruthAfter": [
+      {
+       "text": "两边同除 1+y 得 dy/(1+y) = cos x dx，积分得 ln|1+y| = sin x + C",
+       "verdict": "true",
+       "why": "正确：分离与积分都对且保留绝对值，反例 y=−1−e^{sin x} 所对应的那一支由它覆盖。"
+      },
+      {
+       "text": "两边同除 1+y 得 dy/(1+y) = cos x dx，积分得 ln(1+y) = sin x + C",
+       "verdict": "false",
+       "why": "错因：积分时丢掉绝对值，1+y<0 的分支被漏掉（y=−1−e^{sin x} 是解但 ln(1+y) 无实数值）。"
+      },
+      {
+       "text": "两边不除 1+y，直接写成 dy = (1+y)·cos x dx",
+       "verdict": "false",
+       "why": "错因：没有除以 g(y)=1+y，等式右侧仍含 y，无法对两侧各自积分。"
+      },
+      {
+       "text": "两边同除 cos x，得 dy/cos x = (1+y) dx",
+       "verdict": "false",
+       "why": "错因：把 x 的因子 cos x 挪到 y 侧，左端 dy/cos x 含 x，不是关于 y 的积分。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；解析【正确】段与答案指向项一致，无自相矛盾。",
+     "difficultyRationale": "必须在具体方程上真正分离并积分，还要辨析 ∫dy/(1+y) 的绝对值这一考研细节；最容易误选的是丢掉绝对值那条——在 1+y>0 的区间看不出问题，只有自己构造 1+y<0 的反例才能排除。",
+     "currentKnowledgeUse": "G1（识别可分离变量方程并写出分离与积分两步）是本题唯一被用到的知识且完全决定答案；旧知识证据为空（预写稿），零融合符合规范。",
+     "estimatedMinutes": 2.0,
+     "verification": "sympy 复算 ∫dy/(1+y)=ln|1+y|、∫cos x dx=sin x 并构造反例函数；长度泄答 1.43 ≤ 1.6；manifest 难度 2 ≥ 下限，totalEstimatedMinutes 与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2026-12-06-math-029-s0-q2",
+     "action": "重写",
+     "beforeHash": "9474998dc896367c62e30368ce99d8074d76bfdfaed377712284e395529c7ab6",
+     "afterHash": "9cead00880bd373130f10aa1349415626d8a90a70fbba87d0759997294458606",
+     "problemCategory": "低于中等、与 q3 同卷换皮重复（原题只是一次直线代入）",
+     "changeSummary": "题干改为负初值 y(0)=−1 并问 x=1 处的值，四个选项为 e、−e、−e²、−2，分别对应「常数取正号」「正确」「∫2x dx 写成 2x」「指数型解当多项式」；解析改为四段并逐条给出算式。",
+     "independentSolveAfter": "dy/y=2x dx ⇒ ln|y|=x²+C₁ ⇒ y=C·e^{x²}；由 y(0)=−1 得 C=−1，故 y(1)=−e，回验 y′=−2x·e^{x²}=2xy。错源：漏负号得 e；∫2x dx 写成 2x 得 −e²；把解写成 −(1+x²) 得 −2。",
+     "optionTruthAfter": [
+      {
+       "text": "e",
+       "verdict": "false",
+       "why": "错因：取正支 C=1，所得解 y=e^{x²} 满足的是 y(0)=1，与题设的 −1 矛盾。"
+      },
+      {
+       "text": "−e",
+       "verdict": "true",
+       "why": "正确：ln|y|=x²+C₁ 给出 y=C·e^{x²}，C=−1，y(1)=−e，且求导回验 y′=2xy 成立。"
+      },
+      {
+       "text": "−e²",
+       "verdict": "false",
+       "why": "错因：把 ∫2x dx 算成 2x（指数上少除以 2）得 y=−e^{2x}；回验 y′=−2e^{2x} 而 2xy=−2x·e^{2x}，仅 x=1 时相等。"
+      },
+      {
+       "text": "−2",
+       "verdict": "false",
+       "why": "错因：把指数型解当多项式 y=−(1+x²)，y′=−2x 而 2xy=−2x(1+x²)，除 x=0 外处处不等。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立推导一致；单选恰一项、0 起始下标、四项互异；三个错值各能由一条具体算式复算出来。",
+     "difficultyRationale": "负初值迫使考生处理 ln|y| 的绝对值分支，再由积分定指数、由初值定负号，最后还要用求导回验排除近似形式；三个错项都是真实可复算的失误，不是荒谬项。",
+     "currentKnowledgeUse": "G2（解 y′=2xy 型方程、用初值定常数、求导回验）在本题完整用到；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 2.5,
+     "verification": "sympy 复算 ln|y|=x²+C₁ → y=C·e^{x²} 与三个错源；长度泄答 1.00 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2026-12-06-math-029-s0-q3",
+     "action": "重写",
+     "beforeHash": "d278d82cf5579772494d116b0b0966c22b91741d5e535598eaff8d07d285bdad",
+     "afterHash": "1d409021d2ed4c7b425cb0867273d223dbdd8a5976999ddbfda10b7782a77ea5",
+     "problemCategory": "同卷换皮重复、同卷泄题（与 q2 同为「分离—积分—定常数」三步）",
+     "changeSummary": "题干改为在四个函数中选出「既是 y′=xy 的解又过点 (1, e^{−1/2})」；考点从认指数系数转为由点定常数并同时核对「是解」与「过点」两个条件；解析改为四段。",
+     "independentSolveAfter": "dy/y=x dx ⇒ ln|y|=x²/2+C₁ ⇒ y=C·e^{x²/2}；代入点 (1, e^{−1/2}) 得 C=e^{−1}，故 y=e^{−1}·e^{x²/2}；回验 y′=e^{−1}·x·e^{x²/2}=xy，y(1)=e^{−1}·e^{1/2}=e^{−1/2}。",
+     "optionTruthAfter": [
+      {
+       "text": "y = e^{−1}·e^{x²/2}",
+       "verdict": "true",
+       "why": "正确：通解形状正确，常数 C=e^{−1} 由所给点定出，方程与过点两个条件同时满足。"
+      },
+      {
+       "text": "y = e^{−1/2}·e^{x²/2}",
+       "verdict": "false",
+       "why": "错因：把点的纵坐标 e^{−1/2} 直接当成常数 C，代入 x=1 得 y(1)=e^{−1/2}·e^{1/2}=1≠e^{−1/2}。"
+      },
+      {
+       "text": "y = e^{−3/2}·e^{x²}",
+       "verdict": "false",
+       "why": "错因：把 ∫x dx 写成 x²（漏掉 1/2），y′=2x·e^{−3/2}·e^{x²}≠xy；虽过点但不是方程的解。"
+      },
+      {
+       "text": "y = e^{−3/2}·e^{x²/2}",
+       "verdict": "false",
+       "why": "错因：常数多除了一个 e^{1/2}，y(1)=e^{−3/2}·e^{1/2}=e^{−1}≠e^{−1/2}，不满足过点条件。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个候选的「是否解/是否过点」两个判定逐条可复算。",
+     "difficultyRationale": "要把通解形状（系数 1/2）、常数 C 的确定（由点定）与两个条件的核对立起来看；其中「过点但不是解」与「是解但不过点」两类干扰项逼考生分别核对两个条件，而不是只验一个。",
+     "currentKnowledgeUse": "G3（解 y′=xy 型方程并正确处理指数上的系数 1/2）在本题被用作解题主路径；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 3.0,
+     "verification": "sympy 复算通解、C 的确定与四个候选的两项判定；长度泄答 1.06 ≤ 1.6；manifest 难度 3 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2026-12-06-math-029-s0-q4",
+     "action": "微修",
+     "beforeHash": "24d7c5916e622decc61d9ea3cd875bf05981dec1a5912d199ab5ba4667a8f995",
+     "afterHash": "88c02e2ffaecea5ffd5a74a62b99075231de1984dd2cd07e07c1226db3dc29ac",
+     "problemCategory": "题干与选项无误（阶段一判定学术通过），仅解析未按四段结构组织",
+     "changeSummary": "题干、选项、答案未动；只把解析由单段叙述改为【正确】【错项】【考点】【复习定位】四段，并把四个候选解改为按内容引用。",
+     "independentSolveAfter": "除以 y² 的前提是 y≠0；y≡0 代入得 0=0，是解且不在通解 y=−1/(x+C) 内；y=x 代入得 1=x² 仅在 ±1 成立；y=1 代入得 0=1；y=−1/x 是通解 C=0 的特例。",
+     "optionTruthAfter": [
+      {
+       "text": "y=x",
+       "verdict": "false",
+       "why": "错因：y=x 代入得左边 1、右边 x²，只在 x=±1 处成立，不是解。"
+      },
+      {
+       "text": "y=1",
+       "verdict": "false",
+       "why": "错因：y=1 代入得左边 0、右边 1，不是解；被丢掉的必须是使 g(y)=y² 为 0 的常值。"
+      },
+      {
+       "text": "y=0",
+       "verdict": "true",
+       "why": "正确：y≡0 满足方程，且无法写成 −1/(x+C)，故是被除法丢掉且不在通解内的特解。"
+      },
+      {
+       "text": "y=−1/x",
+       "verdict": "false",
+       "why": "错因：y=−1/x 是通解 y=−1/(x+C) 在 C=0 时的特例，已经包含在通解里。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四段解析与答案指向项一致。",
+     "difficultyRationale": "题目内容本身质量合格：必须走完「除法前提 → g 的零点 → 代回检验 → 与通解比对」四步才能断定，本轮不动内容，仅统一解析结构以满足本批交付要求。",
+     "currentKnowledgeUse": "G4（除以 g(y) 可能丢掉 g(y)=0 的常数解，须单独检查）是本题唯一考点且被完整使用；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 2.0,
+     "verification": "复算四个候选代入 y′=y² 的结果与通解形式；长度泄答 1.00 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "学术通过"
+    },
+    {
+     "id": "h6-2026-12-06-math-029-s0-q5",
+     "action": "重写",
+     "beforeHash": "cef9a9dd7508b70b5bd5fa23f4c3aed9262eb63cb996a49e6f35139d901fc15e",
+     "afterHash": "6732b44f5ddb2373e317528cff46b34e3c3ad1c2c696d0dc16bd917cceb4c2bb",
+     "problemCategory": "多选三真一假、明显无关的干扰项",
+     "changeSummary": "整题替换：改为对方程 y′=x·y 的四条判断（分离式、通解含任意常数、零点特解检查、初值 y(0)=0 的解），两条真两条假，每条都要动手核对，不再是三条流程陈述加一条荒谬陈述。",
+     "independentSolveAfter": "通解 y=C·e^{x²/2}（C 任意），故「y=e^{x²/2}」漏掉一整族解；由 y(0)=C=0 得只有 y≡0，不存在非零解；除以 y 的前提是 y≠0，须单独检验 y≡0；分离式 ∫dy/y=∫x dx 成立。",
+     "optionTruthAfter": [
+      {
+       "text": "分离变量时，两边分别积分可以写成 ∫dy/y = ∫x dx",
+       "verdict": "true",
+       "why": "正确：y′=x·y 右端可拆成只含 x 与只含 y 的两个因子，分离式 ∫dy/y=∫x dx 成立。"
+      },
+      {
+       "text": "该方程的通解可以写成 y = e^{x²/2}",
+       "verdict": "false",
+       "why": "错因：通解漏掉任意常数 C，丢掉了 C=−1 对应的 y=−e^{x²/2} 等一整族解。"
+      },
+      {
+       "text": "除以 y 之前必须单独检验常数解 y=0 是否满足原方程",
+       "verdict": "true",
+       "why": "正确：除以 y 的前提是 y≠0，而 y≡0 满足原方程，必须单独检验并补回。"
+      },
+      {
+       "text": "给定初值 y(0)=0 时，除 y≡0 外还存在非零解",
+       "verdict": "false",
+       "why": "错因：由 y(0)=C·e^{0}=C=0 得 C=0，解只能是 y≡0，不存在非零解。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与独立推导一致；多选恰两项、0 起始下标、四项互异；两个错项各由一条明确算式否证。",
+     "difficultyRationale": "四条陈述分属不同维度（分离式、通解形式、漏解检查、初值唯一性），排除任何一条都必须动笔算一次，而不是靠常识排除一条荒谬项；两个错项（漏常数、误认为存在非零解）都是考生真实会犯的错。",
+     "currentKnowledgeUse": "G1（分离与积分两步）与 G4（除以 g(y) 丢常数解须单独检查）在本题同时被用到；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 3.0,
+     "verification": "sympy 复算通解与 C=0 的含义；长度泄答 1.09 ≤ 1.6；manifest 难度 3 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/math/math-049.json",
+   "kind": "node",
+   "nodeId": "math-049",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "math-049-q1",
+     "action": "重写",
+     "beforeHash": "c98129a6195b19b17869e5737058c370429736790a5c081f249d7d3d5bd4ba20",
+     "afterHash": "0660b175057fe2340aaa97267ff508c319c099ac38cb135fd3ae4d9cd18dd94b",
+     "problemCategory": "定义原句识别、低于中等（原题只需认一条换行性质）",
+     "changeSummary": "整题替换：给出 det A=5 与三步变换（交换第 1、2 行；第 3 行加上第 1 行的 2 倍；第 2 行每元素乘 3），四个选项 15、−15、−45、−5 分别对应漏变号、正确、把倍加误当数乘、漏倍乘；解析改为四段并逐条给出算式。",
+     "independentSolveAfter": "逐次记账：交换 → ×(−1) 得 −5；倍加 → 行列式不变仍 −5；数乘 3 → ×3 得 −15。错源：漏变号 5×3=15；把「加 2 倍」误成「改为 3 倍」得 (−5)×3×3=−45；漏数乘得 −5。sympy 用 det=5 的具体矩阵复核三条变换的因子关系。",
+     "optionTruthAfter": [
+      {
+       "text": "15",
+       "verdict": "false",
+       "why": "错因：漏掉交换两行的变号，按 5×1×3 得 15。"
+      },
+      {
+       "text": "−15",
+       "verdict": "true",
+       "why": "正确：逐次记账 (−1)×1×3×5=−15，与三步变换的结果一致。"
+      },
+      {
+       "text": "−45",
+       "verdict": "false",
+       "why": "错因：把「第 3 行加上第 1 行的 2 倍」误当成把该行改为另一行的 3 倍，行列式被乘 3：(−5)×3×3=−45。"
+      },
+      {
+       "text": "−5",
+       "verdict": "false",
+       "why": "错因：漏掉第③步的数乘，只做交换与倍加得 −5。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个数值各有唯一可复算的来路。",
+     "difficultyRationale": "难度来自「三类初等变换中哪一类改变行列式的值」这一判据与逐次记账，而不是记住一条性质；最容易错的是把倍加当成数乘（−45），必须自己把每一步的乘法因子列出来才能排除。",
+     "currentKnowledgeUse": "G1 的行列式换行性质与倍加、倍乘两条性质联用才解得出来；节点稿无旧知识融合字段与已学证据，不推断已学范围。",
+     "estimatedMinutes": 2.0,
+     "verification": "sympy 复核三步变换后的行列式值与三个错源；长度泄答 1.14 ≤ 1.6；节点稿难度 2 ≥ 下限，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "math-049-q2",
+     "action": "重写",
+     "beforeHash": "37e7553cbf1732bf609e447eb26a633e93fac7ff591b4949813e6113e1734e63",
+     "afterHash": "cd9b9b8a692411a4f60e6a6980445cd3b707bf685dc00091388c88fc9aaf2ab6",
+     "problemCategory": "公式直接代入；原解析两个错因复算不出选项上的数（−8、24 对不上）",
+     "changeSummary": "整题替换：题干改为非上三角的 |1 2 3; 2 5 8; 4 7 9|，必须先化三角；三个错项全部改为可精确复算的 −3（漏最后一步）、−5（消元系数符号错）、3（漏步又取绝对值），正确值 −1。",
+     "independentSolveAfter": "R2←R2−2R1=(0,1,2)、R3←R3−4R1=(0,−1,−3)、R3←R3+R2=(0,0,−1)，对角积 1×1×(−1)=−1；sympy 直接求 det 与按行展开 −11+28−18 两条路径都得 −1。错源复算：漏最后一步 1×1×(−3)=−3；写成 R3←R3−R2 得对角 (1,1,−5)=−5；再取绝对值得 3。",
+     "optionTruthAfter": [
+      {
+       "text": "−3",
+       "verdict": "false",
+       "why": "错因：漏掉 R3←R3+R2 这一步，直接取对角线乘积 1×1×(−3)=−3。"
+      },
+      {
+       "text": "−5",
+       "verdict": "false",
+       "why": "错因：消元时写成 R3←R3−R2（系数符号错），得 (0,−2,−5)，对角乘积 1×1×(−5)=−5。"
+      },
+      {
+       "text": "3",
+       "verdict": "false",
+       "why": "错因：在漏步与符号错之外又对乘积取了绝对值，1×1×|−3|=3。"
+      },
+      {
+       "text": "−1",
+       "verdict": "true",
+       "why": "正确：化上三角后对角线乘积 1×1×(−1)=−1，与按第一行展开 −11+28−18=−1 一致。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个数值各有唯一可复算的来路。",
+     "difficultyRationale": "必须自己选择消元顺序并把最后一步的系数符号算对，主观干扰项 −5 与 −3 都落在「差一点就对」的邻域；不再是把一个公式代一次。",
+     "currentKnowledgeUse": "节点稿「行列式的化三角形法与对角线乘积」被真实用于选择化三角路径并取积；无旧知识融合字段与已学证据。",
+     "estimatedMinutes": 2.5,
+     "verification": "sympy 复算 det=−1、化三角后对角积 −1 及三个错源的对角积；长度泄答 1.00 ≤ 1.6；难度 2 ≥ 下限，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "math-049-q3",
+     "action": "重写",
+     "beforeHash": "4399ee36952e52a1c435dbc13bf6b48d9f4b68f7b2d62e7b43c09843ad5a695b",
+     "afterHash": "cb9d2a063f61a470c0fd9f31143d9ec7a93f1708f25cf7da638d687982207474",
+     "problemCategory": "多选三真一假、明显无关的干扰项",
+     "changeSummary": "整题替换：改为「设 4 阶行列式 D=6，四个结论中正确的有」，前两条是性质陈述（倍加不变、交换变号 −6），后两条是必须自己构造反例的逆命题（D=0 必有两行成比例 / 必有某行全零）。",
+     "independentSolveAfter": "倍加不改变行列式（D 仍为 6）、交换两行使 D=−6，两条为真；反例 M=(1 0 0 0; 0 1 0 0; 1 1 0 0; 0 0 1 0) 的 det=0，但任意两行不成比例且无全零行，否证第三条；反例 N=(1 0 0 0; 2 0 0 0; 0 1 0 0; 0 0 1 0) 的 det=0 而各行均非零，否证第四条。",
+     "optionTruthAfter": [
+      {
+       "text": "把某一行加上另一行的 3 倍后，行列式的值仍为 6",
+       "verdict": "true",
+       "why": "正确：倍加变换不改变行列式的值，D 仍为 6。"
+      },
+      {
+       "text": "交换任意两行后，行列式的值变为 −6",
+       "verdict": "true",
+       "why": "正确：交换两行使行列式变号，D 由 6 变为 −6。"
+      },
+      {
+       "text": "若行列式为零，则必有两行成比例",
+       "verdict": "false",
+       "why": "错因：相关不等于成比例，反例 M 中 det=0 但没有两行成比例。"
+      },
+      {
+       "text": "若行列式为零，则必有某一行全为零",
+       "verdict": "false",
+       "why": "错因：行列式为零不必有全零行，反例 N 中 det=0 而各行均非零。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立推导一致；多选恰两项、0 起始下标、四项互异；两个反例的行列式与行关系已逐条复核。",
+     "difficultyRationale": "两个错误项都是需要自己构造 4 阶矩阵反例才能否证的命题，构造不出来就只能靠印象选；这比原来「认表 + 排除一条逆命题」有实质推理量。",
+     "currentKnowledgeUse": "节点稿「行列式性质与线性相关的关系」被真实用于构造反例；无旧知识融合字段与已学证据。",
+     "estimatedMinutes": 3.0,
+     "verification": "sympy 复核两反例 det=0、两两不成比例且无全零行；长度泄答 1.19 ≤ 1.6；难度 3，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "math-049-a1",
+     "action": "重写",
+     "beforeHash": "06eb098bd3967b885232c63cb9ea5a6e397f87007212ee8a1dda9f1e8ade28f7",
+     "afterHash": "6251d0181b2999bee810a8f8b3f2c4bd69dd302dd041edd0b7e842e282654cc4",
+     "problemCategory": "低于中等、机械展开计算（原题无任何判断成分）",
+     "changeSummary": "题干换成第 3 列有两个 0 的 |2 −1 0; 1 3 0; 4 0 5|，迫使先选展开对象；四个选项 25（二阶行列式符号错）、30（只算首项）、35（正确）、−35（末项符号取反）各自可精确复算。",
+     "independentSolveAfter": "按第 3 列展开 det = 5×|2 −1; 1 3| = 5×(6+1) = 35；按第 1 行展开 2×15+5 = 35。错源：二阶算成 2×3−1×1=5 → 25；只算首项 2×15=30；末项符号取反 −5×7=−35。",
+     "optionTruthAfter": [
+      {
+       "text": "25",
+       "verdict": "false",
+       "why": "错因：二阶行列式算成 2×3−1×1=5，得 5×5=25。"
+      },
+      {
+       "text": "30",
+       "verdict": "false",
+       "why": "错因：按第 1 行展开只算首项 2×15=30，漏掉第二项 +5。"
+      },
+      {
+       "text": "35",
+       "verdict": "true",
+       "why": "正确：按第 3 列展开 5×(2×3−(−1)×1)=5×7=35，与按第 1 行展开一致。"
+      },
+      {
+       "text": "−35",
+       "verdict": "false",
+       "why": "错因：展开时末项符号取反，−5×7=−35。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个数值各有唯一可复算的来路。",
+     "difficultyRationale": "在第 3 列有两个 0 的矩阵上，展开对象的选择与符号处理要同时做对；三个错项分别是符号错、漏项与符号取反，都是手算时高频出现的真实失误。",
+     "currentKnowledgeUse": "节点稿「按行（列）展开与代数余子式符号」被完整用到；无旧知识融合字段与已学证据。",
+     "estimatedMinutes": 2.5,
+     "verification": "sympy 复算 det=35 与三个错源；长度泄答 1.13 ≤ 1.6；难度 2 ≥ 下限，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "math-049-a2",
+     "action": "重写",
+     "beforeHash": "3a3a295116e9450c91a4408971833345b38359e7209455e4331d2a0853d6d2aa",
+     "afterHash": "b4c3b52edf1c195b490ea39354a2fdf0619e707131407def882cc6922bb7351d",
+     "problemCategory": "公式直接代入；干扰项只是邻近数值而非某条错误路径的产物",
+     "changeSummary": "题干改为 |a 1 2; 3 4 a; 5 6 a| = 0 求所有实根：展开后是二次式 a²−a+2=0、判别式 −7<0，结论为无实根；三个错项分别对应常数项符号错、漏常数项、一次项符号错，根代回均不为零。",
+     "independentSolveAfter": "展开得 −2a²+2a−4=0 ⟺ a²−a+2=0，Δ=1−8=−7<0，实数范围内无解；sympy 求根得 (1±i√7)/2。错源根：a²−a−2=0 → a=2,−1（det 分别为 −8、−8）；漏常数项 → a=0,1（det 均为 −4）；a²+a−2=0 → a=1,−2（det 为 −4、−16），代回都不为零。",
+     "optionTruthAfter": [
+      {
+       "text": "无实根",
+       "verdict": "true",
+       "why": "正确：Δ=−7<0，实数范围内无解；代回 a=0、1、2 得 det=−4、−4、−8，均不为零。"
+      },
+      {
+       "text": "a = 2 或 a = −1",
+       "verdict": "false",
+       "why": "错因：常数项符号写错（a²−a−2=0）得 a=2 或 a=−1，det 分别为 −8、−8≠0。"
+      },
+      {
+       "text": "a = 0 或 a = 1",
+       "verdict": "false",
+       "why": "错因：漏掉常数项（−2a²+2a=0）得 a=0 或 a=1，det 分别为 −4、−4≠0。"
+      },
+      {
+       "text": "a = 1 或 a = −2",
+       "verdict": "false",
+       "why": "错因：一次项符号写错（a²+a−2=0）得 a=1 或 a=−2，det 分别为 −4、−16≠0。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个选项各有唯一可复算的来路。",
+     "difficultyRationale": "必须把行列式整理成关于 a 的二次式并算判别式，还要意识到结论可能是「无实根」；三个错项都对应展开中的具体符号错误，且都必须代回检验才能识别。",
+     "currentKnowledgeUse": "节点稿「含参数行列式先展开再解方程并代回验证」在本题被完整用到；无旧知识融合字段与已学证据。",
+     "estimatedMinutes": 3.0,
+     "verification": "sympy 复算 det=−2a²+2a−4、Δ=−28（对应首项 1 的 a²−a+2 为 −7）、六个代回值；长度泄答 0.25 ≤ 1.6；难度 3，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "math-049-a3",
+     "action": "保留",
+     "beforeHash": "442a221281292824c6e76e4fd37dc9dd2b86ddcfb9a7f72dd2913151f4bbe490",
+     "afterHash": "442a221281292824c6e76e4fd37dc9dd2b86ddcfb9a7f72dd2913151f4bbe490",
+     "problemCategory": "阶段一判定：学术通过；本轮未发现必须修的问题",
+     "changeSummary": "本轮未改动：题对象字节与 HEAD 基线逐字相同（git diff 为空），保留原解析四段与选项。",
+     "independentSolveAfter": "|1 2 1; 3 5 1; 4 k 1| = 2k−13，令其为 0 得 k=13/2；斜率法 5+3/2=13/2 互证；三个错值 k=6、7、11/2 分别对应斜率算成 1、完全不用共线条件、斜率取成 1/2。",
+     "optionTruthAfter": [
+      {
+       "text": "k=6",
+       "verdict": "false",
+       "why": "错因：把 AB 的斜率 3/2 误算成 1，得 k=6；代入 det=2·6−13=−1≠0。"
+      },
+      {
+       "text": "k=13/2",
+       "verdict": "true",
+       "why": "正确：三点共线 ⇔ 行列式为零，det=2k−13=0 得 k=13/2，与斜率法一致。"
+      },
+      {
+       "text": "k=7",
+       "verdict": "false",
+       "why": "错因：把 C 的横坐标 4 加到 B 的纵坐标上得 k=7，未用共线条件；det=1≠0。"
+      },
+      {
+       "text": "k=11/2",
+       "verdict": "false",
+       "why": "错因：斜率取成 1/2 得 k=11/2；det=11−13=−2≠0。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立推导一致；单选恰一项、0 起始下标、四项互异；解析四段齐全且按内容引用选项。",
+     "difficultyRationale": "须把几何条件翻译成 3 阶行列式为零并自行排出含补 1 列的结构，再展开求 k，属跨知识点的转化；干扰项各自对应一条可复算的错误路径。",
+     "currentKnowledgeUse": "节点稿「行列式与几何条件（面积、共线）的对应」被真实用于把共线转成行列式方程；无旧知识融合字段与已学证据。",
+     "estimatedMinutes": 1.5,
+     "verification": "本轮未改动，beforeHash 与 afterHash 相同（git diff 为空）；阶段一 sympy 复算结论沿用；长度泄答 0.79 ≤ 1.6，难度 2，字段集合规。",
+     "status": "学术通过"
+    },
+    {
+     "id": "math-049-a4",
+     "action": "重写",
+     "beforeHash": "884f3b47f75c09045f3d55591f6539c22d8b88376072c31a18a8880a9aee60a3",
+     "afterHash": "a934169ac1a5144b9eaed6ce68c55989a4cccf86dc2889d219bf7a1b04321f26",
+     "problemCategory": "多选三真一假、公式直接代入",
+     "changeSummary": "由多选改为单选：设 A 为 4 阶、det A=2，四条结论中只有「det(2A)=32」一定成立；另三条分别对应 (−1)ⁿ 符号因子错、det(Aᵀ+A) 不能由 det A 推出、det(A²+A) 不能由 det A 推出，均给出可复算的反例 A=diag(2,1,1,1)。",
+     "independentSolveAfter": "det(2A)=2⁴×2=32 必然成立；det(−A)=(−1)⁴×2=2≠−2；取 A=diag(2,1,1,1)，det(Aᵀ+A)=4×2×2×2=32≠4，det(A²+A)=6×2×2×2=48≠0。",
+     "optionTruthAfter": [
+      {
+       "text": "det(2A) = 32",
+       "verdict": "true",
+       "why": "正确：det(kA)=kⁿdet A，n=4、k=2 时为 16×2=32，由 det A 的值直接推出。"
+      },
+      {
+       "text": "det(−A) = −2",
+       "verdict": "false",
+       "why": "错因：把 (−1)ⁿ 当成 −1；n=4 为偶数，det(−A)=2。"
+      },
+      {
+       "text": "det(Aᵀ+A) = 4",
+       "verdict": "false",
+       "why": "错因：det(Aᵀ+A) 不能由 det A 推出；反例 A=diag(2,1,1,1) 给出 32≠4。"
+      },
+      {
+       "text": "det(A²+A) = 0",
+       "verdict": "false",
+       "why": "错因：det(A²+A)=det A·det(A+I) 取决于 A+I 是否奇异；反例给出 48≠0。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；三条错项均有具体反例数值。",
+     "difficultyRationale": "三条错误结论都「看起来只差一个因子」，必须先判断哪些结论真能由 det A 推出，再对推不出的两条各自构造 4 阶反例算一遍，才敢选唯一成立的那条。",
+     "currentKnowledgeUse": "节点稿「行列式在数乘、转置、乘积下的变换规律」在本题既用于算 det(2A)，也用于判断 det(Aᵀ+A)、det(A²+A) 不能直接套公式；无旧知识融合字段与已学证据。",
+     "estimatedMinutes": 3.0,
+     "verification": "sympy 复算 det(2A)=32、det(−A)=2、det(Aᵀ+A)=32、det(A²+A)=48；长度泄答 0.84 ≤ 1.6；难度 3，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "math-049-c1",
+     "action": "保留",
+     "beforeHash": "45c23fbeb7b111637b679a01ac37c5e2ec3b69ef4199373061685de0860dec93",
+     "afterHash": "45c23fbeb7b111637b679a01ac37c5e2ec3b69ef4199373061685de0860dec93",
+     "problemCategory": "阶段一判定：学术通过；本轮未发现必须修的问题",
+     "changeSummary": "本轮未改动：题对象字节与 HEAD 基线逐字相同（git diff 为空），保留原解析四段与选项。",
+     "independentSolveAfter": "各列加到第一列提公因子 10 → 行相减得零行 → 降阶三阶行列式 16 → 原式 10×16=160；三个错值 −160、80、−80 分别对应余子式取反、行和误算成 5、两处同时错。",
+     "optionTruthAfter": [
+      {
+       "text": "−160",
+       "verdict": "false",
+       "why": "错因：三阶余子式整体取反，−10×16=−160。"
+      },
+      {
+       "text": "−80",
+       "verdict": "false",
+       "why": "错因：列和 10 误算成 5，得 5×16=80。"
+      },
+      {
+       "text": "80",
+       "verdict": "false",
+       "why": "错因：列和减半与符号取反同时发生，−5×16=−80。"
+      },
+      {
+       "text": "160",
+       "verdict": "true",
+       "why": "正确：提公因子 10 后降阶得余子式 16，原式 160，与 sympy 直接求 det 一致。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立推导一致；单选恰一项、0 起始下标、四项互异；解析四段齐全。",
+     "difficultyRationale": "识别「各行元素和相等」并据此选路径（列相加提公因子再降阶），存在真正的解法选择；干扰项各自对应一条可复算的错误操作。",
+     "currentKnowledgeUse": "节点稿「行列式的结构化计算」被真实用于选择解法；无旧知识融合字段与已学证据。",
+     "estimatedMinutes": 2.5,
+     "verification": "本轮未改动，beforeHash 与 afterHash 相同；阶段一 sympy 复算结论沿用；长度泄答 1.00 ≤ 1.6，难度 3，字段集合规。",
+     "status": "学术通过"
+    },
+    {
+     "id": "math-049-c2",
+     "action": "保留",
+     "beforeHash": "638d4d752e5d1605aeb16378c3b5080935ce2c22f8f8ff50f35811c9fc34eeed",
+     "afterHash": "638d4d752e5d1605aeb16378c3b5080935ce2c22f8f8ff50f35811c9fc34eeed",
+     "problemCategory": "阶段一判定：中等以上估计通过；本轮未发现必须修的问题（跨稿同构提示留待中心跨卷协调）",
+     "changeSummary": "本轮未改动：题对象字节与 HEAD 基线逐字相同（git diff 为空），保留原解析四段与选项。",
+     "independentSolveAfter": "行列提公因子 a+2 → 降阶得 (a−1)² → 原式 (a+2)(a−1)²；因平方项非负且仅在 a=1 为零，故为正 ⇔ a>−2 且 a≠1；三个错项分别漏零点、只考虑一次因子、把平方当一次因子。",
+     "optionTruthAfter": [
+      {
+       "text": "a>−2 且 a≠1",
+       "verdict": "true",
+       "why": "正确：(a+2)(a−1)²>0 ⇔ a>−2 且 a≠1；a=0 得 2>0、a=1 得 0，均已核对。"
+      },
+      {
+       "text": "只需 a>−2",
+       "verdict": "false",
+       "why": "错因：漏掉 a=1 时行列式为零的排除；a=1 处值为 0。"
+      },
+      {
+       "text": "只需 a>1",
+       "verdict": "false",
+       "why": "错因：把 (a−1)² 当成只能取正的一次因子，丢掉 (−2,1) 段；a=0 处值为 2>0。"
+      },
+      {
+       "text": "a<−2 或 a>1",
+       "verdict": "false",
+       "why": "错因：把 (a−1)² 当成一次因子 (a−1) 做符号讨论；a=0、a=−1 处值为 2、4，均落在该选项之外。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；解析四段齐全。",
+     "difficultyRationale": "须先化简得到因式分解，再意识到偶次因子在整个区间非负并单独排除其零点，三步在题内闭合；干扰项按「是否想到偶次因子」分层。",
+     "currentKnowledgeUse": "节点稿「含参数行列式的化简与符号讨论」被完整用到；无旧知识融合字段与已学证据。",
+     "estimatedMinutes": 3.0,
+     "verification": "本轮未改动，beforeHash 与 afterHash 相同；阶段一 sympy 复算结论沿用；长度泄答 1.14 ≤ 1.6，难度 3，字段集合规。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "math-049-c3",
+     "action": "重写",
+     "beforeHash": "d1e0dcb70543e7f6e8ba91dd63fbdf91cbcc1741d4a9931f190a9848446b14e2",
+     "afterHash": "ef07d4d4bc70551e7af4c660bf7cd50a9114d90f38077a7486cd69577ebfa7cc",
+     "problemCategory": "与同文件 c2 换皮重复、低于中等",
+     "changeSummary": "整题替换：改为 4 阶「主对角全 a、其余全 b、b>0」的行列式为正的充要条件；det=(a−b)³(a+3b)，三次因子与一次因子必须同号，需整段讨论；三个错项分别对应漏掉 a<−3b 段、把同号写成并集、把「不等于零」当成「大于零」。",
+     "independentSolveAfter": "sympy 因式分解得 det=(a−b)³(a+3b)；b>0 时 −3b<b，故 det>0 ⟺ a>b 或 a<−3b。检验 a=2,b=1 → 5>0；a=−4,b=1 → 125>0；a=0,b=1 → −3<0。",
+     "optionTruthAfter": [
+      {
+       "text": "a > b",
+       "verdict": "false",
+       "why": "错因：只覆盖同号中的「都正」一段，漏掉 a<−3b（a=−4、b=1 时 det=125>0）。"
+      },
+      {
+       "text": "a > −3b 或 a < b",
+       "verdict": "false",
+       "why": "错因：把同号要求写成两个区间的并集；a=0、b=1 时该选项成立而 det=−3<0。"
+      },
+      {
+       "text": "a > b 或 a < −3b",
+       "verdict": "true",
+       "why": "正确：(a−b)³ 与 (a+3b) 同号 ⟹ a>b 或 a<−3b（b>0 时 −3b<b）。"
+      },
+      {
+       "text": "a ≠ b 且 a ≠ −3b",
+       "verdict": "false",
+       "why": "错因：把「行列式不等于零」当成「大于零」；a=0、b=1 时该选项成立而 det=−3<0。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导一致；单选恰一项、0 起始下标、四项互异；三个错项均可用具体 (a,b) 取值否证。",
+     "difficultyRationale": "三次因子的符号与一次因子必须配对讨论，还要处理 b>0 带来的两个临界值次序（−3b<b），比 c2 的偶次因子多一层讨论；干扰项 1 与 3 都能被一个具体取值推翻。",
+     "currentKnowledgeUse": "节点稿「特殊结构行列式的化简与符号讨论」在本题由 3 阶推广到 4 阶奇次因子；无旧知识融合字段与已学证据。",
+     "estimatedMinutes": 3.0,
+     "verification": "sympy 因式分解与三组 (a,b) 取值复算；长度泄答 1.27 ≤ 1.6；难度 3，字段集合规。",
+     "status": "待重写"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-03-09-math-058-r2",
+   "kind": "task",
+   "nodeId": "math-058",
+   "taskId": "h6:math-058#r2",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-03-09-math-058-r2-q1",
+     "action": "重写",
+     "beforeHash": "99b8d4ce04d71209ac540448e7c27551211143040cd29eae8a2bbc43739d2e7a",
+     "afterHash": "cc0b4108f369943e72f48e75d9de738398052c3021e12d4067c664d1943899da",
+     "problemCategory": "低于中等、条件分支未展开（题干把「概率为正」这一前提直接写出）",
+     "changeSummary": "整题替换：由单选改为多选，四条判断分别带不同前提（互斥且正概率、互斥且含零概率、互补且 0<P(A)<1、互斥且概率和小于 1），须逐条自行核对独立等式；解析改为四段并逐条给出概率算式。",
+     "independentSolveAfter": "互斥 ⇒ P(AB)=0；正概率时 P(A)P(B)>0 故不独立；含零概率时两边同为 0 故独立；互补且 0<P(A)<1 时 P(A)(1−P(A))>0 故不独立；互斥且 P(A)+P(B)<1 时乘积可正可零，不能据此判定。",
+     "optionTruthAfter": [
+      {
+       "text": "若 P(A)>0、P(B)>0 且 A 与 B 互斥，则 A 与 B 不独立",
+       "verdict": "true",
+       "why": "正确：P(AB)=0 而 P(A)P(B)>0，独立等式 P(AB)=P(A)P(B) 被破坏。"
+      },
+      {
+       "text": "若 A 与 B 互斥，且其中至少有一个事件的概率为 0，则 A 与 B 相互独立",
+       "verdict": "true",
+       "why": "正确：P(AB)=0 且 P(A)P(B)=0，两边同为 0，独立等式成立。"
+      },
+      {
+       "text": "若 A 与 B 互补，且 0<P(A)<1，则 A 与 B 独立",
+       "verdict": "false",
+       "why": "错因：互补时 P(AB)=0，而 0<P(A)<1 使 P(A)P(B)=P(A)(1−P(A))>0（如 0.5×0.5=0.25），独立等式被破坏。"
+      },
+      {
+       "text": "若 A 与 B 互斥且 P(A)+P(B)<1，则 A 与 B 独立",
+       "verdict": "false",
+       "why": "错因：互斥本身不保证独立；P(A)=0.5、P(B)=0.3 时乘积 0.15≠0，且概率和为 0 时两事件概率可能有一个为 0 而独立，故该条件不足以判定。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立推导一致；多选恰两项、0 起始下标、四项互异；四条判断的前提互不重叠。",
+     "difficultyRationale": "前提不再由题干代给，四条判断的结论随「是否含零概率」「是否互补」而变，考生必须逐条代回独立等式；其中第 4 条还要求意识到同一条件在不同数值下结论相反。",
+     "currentKnowledgeUse": "G1（互斥与独立的前提冲突）与 G5（零概率事件的独立性保持）在本题合成一处使用；旧知识融合与已学证据字段为空，零融合可接受。",
+     "estimatedMinutes": 3.0,
+     "verification": "Fraction 复算 0.2、0.25、0.15 等具体乘积并逐条判定；长度泄答 1.08 ≤ 1.6；manifest 难度 3 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-03-09-math-058-r2-q2",
+     "action": "微修",
+     "beforeHash": "1059240778c9ff1f9e9e2924f8578eb5dd157d4127530a7cddfa2514bccd518b",
+     "afterHash": "f41c5d63fc6aca25837761e1a351ff6f47e277b52a0c1e0b36aab19167676581",
+     "problemCategory": "题干与选项无误（阶段一判定学术通过），仅解析未按四段结构组织",
+     "changeSummary": "题干、选项、答案未动；解析改为四段，并把「两两独立不充分」的论证落到两个具体反例（掷两枚硬币、取 A=B=C）。",
+     "independentSolveAfter": "C(3,2)+C(3,3)=4，与通式 2ⁿ−n−1 在 n=3 时一致；反例一：掷两枚硬币取 A=第一枚正、B=第二枚正、C=两枚不同，两两独立而 P(ABC)=0≠1/4；反例二：取 A=B=C（概率 1/2），单条三事件等式成立但 P(AB)=1/2≠1/4。",
+     "optionTruthAfter": [
+      {
+       "text": "3 个：只需三对事件两两独立即可",
+       "verdict": "false",
+       "why": "错因：漏掉 P(ABC)=P(A)P(B)P(C) 一条；掷两枚硬币的反例给出两两独立而 P(ABC)=0≠1/4。"
+      },
+      {
+       "text": "1 个：只需 P(ABC) = P(A)P(B)P(C)",
+       "verdict": "false",
+       "why": "错因：漏掉三对乘积关系；取 A=B=C（概率 1/2）时 P(ABC)=1/2 成立但 P(AB)=1/2≠1/4。"
+      },
+      {
+       "text": "4 个：三对两两之积再加三事件之积",
+       "verdict": "true",
+       "why": "正确：三对两两之积加三事件之积共 4 条，与 2ⁿ−n−1=4 一致。"
+      },
+      {
+       "text": "2 个：只需 P(AB) 与 P(ABC) 两个等式",
+       "verdict": "false",
+       "why": "错因：只验证 P(AB) 与 P(ABC) 两条，漏掉含 C 的另外两对乘积关系。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四段解析与答案指向项一致。",
+     "difficultyRationale": "题目内容本身合格：关键推理是把定义翻译成「对所有 k≥2 的子集成立」再数等式；本轮不动内容，仅统一解析结构。",
+     "currentKnowledgeUse": "G2（三事件相互独立需 4 个等式、两两独立不充分）被真实用于计数与判充分性；旧知识融合与已学证据字段为空。",
+     "estimatedMinutes": 2.0,
+     "verification": "复算组合数与两个反例；长度泄答 1.00 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "学术通过"
+    },
+    {
+     "id": "h6-2027-03-09-math-058-r2-q3",
+     "action": "微修",
+     "beforeHash": "a5ad43a249dbb0975d04da062de42b8fa28d81b8ccff507a9bed6a8be2c4858d",
+     "afterHash": "6b1196e166ba9d0552c73bac19c422561219868ec2dc76b05f8eeacfc58a2161",
+     "problemCategory": "题干与选项无误（阶段一判定中等以上估计通过），仅解析未按四段结构组织",
+     "changeSummary": "题干、选项、答案未动；解析改为四段，并把三个错值分别对应到具体算式（1−P(ABC)、P(ABC)、P(都不发生)）。",
+     "independentSolveAfter": "P(ĀB̄C̄)=0.5×0.4×0.3=0.06，故 P(至少一个)=1−0.06=0.94；P(ABC)=0.5×0.6×0.7=0.21；0.94+0.06=1 核对通过。",
+     "optionTruthAfter": [
+      {
+       "text": "0.94",
+       "verdict": "true",
+       "why": "正确：1−0.5×0.4×0.3=0.94，且与 P(ABC)=0.21 相加为 1。"
+      },
+      {
+       "text": "0.79",
+       "verdict": "false",
+       "why": "错因：补事件取错对象，1−P(ABC)=0.79 对应的是「至少一个不发生」。"
+      },
+      {
+       "text": "0.21",
+       "verdict": "false",
+       "why": "错因：算成了 P(ABC)=0.5×0.6×0.7=0.21，即三个都发生。"
+      },
+      {
+       "text": "0.06",
+       "verdict": "false",
+       "why": "错因：算到 P(ĀB̄C̄)=0.06 就停，忘了所求是它的补。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四段解析与答案指向项一致。",
+     "difficultyRationale": "题目内容本身合格：需做方法选择（取补 vs 直接展开）并用上「取补后仍独立」；本轮不动内容，仅统一解析结构。",
+     "currentKnowledgeUse": "G3（用补事件与独立性计算「至少一个发生」）被真实用于方法选择；旧知识融合与已学证据字段为空。",
+     "estimatedMinutes": 2.0,
+     "verification": "Fraction 复算 47/50、21/100、3/50；长度泄答 1.00 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-03-09-math-058-r2-q4",
+     "action": "重写",
+     "beforeHash": "845aa4f08107ff84d81e847b8616a59d847f1efd26793a358560cd96b42f21fb",
+     "afterHash": "34dbdefcb09a605bb22c42014d92ed550ed664a8fb0ed80549e4e27b5cc2161b",
+     "problemCategory": "低于中等、跨卷换皮重复（原题只需三块公式代入，无任何判断）",
+     "changeSummary": "整题替换：改为射手 4 次射击、每次命中 0.8，求「至少命中 3 次」的概率，须辨析「恰有 k 次」与「至少 k 次」的边界；四个选项 0.4096（只算恰有 3 次）、0.1536（k 写成 2）、0.8192（正确）、0.9728（补集取成至少 2 次）各自可精确复算。",
+     "independentSolveAfter": "P(X=3)=C(4,3)·0.8³·0.2=0.4096，P(X=4)=0.8⁴=0.4096，合计 0.8192；核对 1−P(X≤2)=1−(0.0016+0.0256+0.1536)=0.8192。",
+     "optionTruthAfter": [
+      {
+       "text": "0.4096",
+       "verdict": "false",
+       "why": "错因：只算恰有 3 次 0.4096，漏掉四次全中的 0.8⁴=0.4096。"
+      },
+      {
+       "text": "0.1536",
+       "verdict": "false",
+       "why": "错因：k 写成 2，C(4,2)·0.8²·0.2²=6×0.64×0.04=0.1536。"
+      },
+      {
+       "text": "0.8192",
+       "verdict": "true",
+       "why": "正确：P(X≥3)=C(4,3)·0.8³·0.2+0.8⁴=0.4096+0.4096=0.8192，与 1−P(X≤2) 一致。"
+      },
+      {
+       "text": "0.9728",
+       "verdict": "false",
+       "why": "错因：补集取成 1−P(X≤1)=1−(0.0016+0.0256)=0.9728，那是「至少命中 2 次」。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个数值各有唯一可复算的来路。",
+     "difficultyRationale": "伯努利三块结构不变，但必须先判断「至少 k 次」要按 k 到 n 逐项相加或取 1−P(X≤k−1)；干扰项 0.9728 与 0.4096 都是只算一段的真实失误。",
+     "currentKnowledgeUse": "G4（把伯努利公式拆成组合数、成功幂、失败幂三块并正确代入 n、k、p）在本题被完整用到；旧知识融合与已学证据字段为空。",
+     "estimatedMinutes": 2.5,
+     "verification": "Fraction 复算 0.8192、0.4096、0.1536、0.9728；长度泄答 1.00 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-03-09-math-058-r2-q5",
+     "action": "重写",
+     "beforeHash": "4a743584f378e941b69ae2e4290b8755874fcaf576e5372ae84b3c279655613f",
+     "afterHash": "c62e96671b9dcc6d8218ed43132ae511ccc8fc6403ce0583ec9d657db8512769",
+     "problemCategory": "多选三真一假、跨卷结论重复（错项与本卷 q2 已讨论过的误解重叠）",
+     "changeSummary": "整题替换：改为四条需动手计算的判断（交集、补事件的交集、并集漏交集项、并集公式误用到交集），两条真两条假；不再用「两两独立推整体独立」这一 q2 已考的断言。",
+     "independentSolveAfter": "P(A∩B)=0.5×0.4=0.2；P(Ā∩B̄)=0.5×0.6=0.3；P(A∪B)=0.5+0.4−0.2=0.7，故「P(A∪B)=0.9」与「P(A∩B)=0.7」两条都错。",
+     "optionTruthAfter": [
+      {
+       "text": "P(A∩B) = P(A)P(B) = 0.2",
+       "verdict": "true",
+       "why": "正确：相互独立给出 P(A∩B)=P(A)P(B)=0.2。"
+      },
+      {
+       "text": "P(Ā∩B̄) = P(Ā)P(B̄) = 0.3",
+       "verdict": "true",
+       "why": "正确：取补后仍独立，P(Ā∩B̄)=0.5×0.6=0.3。"
+      },
+      {
+       "text": "P(A∪B) = P(A)+P(B) = 0.9",
+       "verdict": "false",
+       "why": "错因：并集公式漏掉交集项，得 0.9；正确值 0.5+0.4−0.2=0.7。"
+      },
+      {
+       "text": "P(A∩B) = P(A)+P(B)−P(A∩B) = 0.7",
+       "verdict": "false",
+       "why": "错因：把并集公式套到交集上，0.5+0.4−0.2=0.7 实为 P(A∪B)，而 P(A∩B)=0.2。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立推导一致；多选恰两项、0 起始下标、四项互异；两个错项各有具体算式否证。",
+     "difficultyRationale": "四条陈述分属不同公式（乘法公式、取补、加法公式、公式误用），排除任何一条都必须写一次算式；「并集公式误用到交集」这类错项不是一眼可见的荒谬项。",
+     "currentKnowledgeUse": "G5（独立性的保持性质）在本题与概率加法公式配套使用；旧知识融合与已学证据字段为空，零融合可接受。",
+     "estimatedMinutes": 2.5,
+     "verification": "Fraction 复算 1/5、3/10、7/10；长度泄答 1.05 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-02-12-cs-096-s0",
+   "kind": "task",
+   "nodeId": "cs-096",
+   "taskId": "h6:cs-096#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-02-12-cs-096-s0-q1",
+     "action": "重写",
+     "beforeHash": "57eb97ecb6b17de9e9f9ad56d00217ee730600d9ab072f77765a5e4655234f22",
+     "afterHash": "8d617f43312436d3ec78f9298537dabde789b6f6e8c74a74231a3ef9f14f76bb",
+     "problemCategory": "定义原句识别、明显无关的干扰项、难度低于中等",
+     "changeSummary": "整题替换：给出三组频次（按下标随机访问 10⁶ 次、任意位置插入删除各 10 次、顺序遍历 10 次）与四个「结构—理由」组合，须把频次代入单次代价才能排除三项；解析改为四段并逐条给出机制错因。",
+     "independentSolveAfter": "顺序表：随机访问 O(1) 支撑 10⁶ 次，插删 O(n) 只 20 次，遍历 O(n) 只 10 次，三条全部相容；单链表按下标访问 O(n) 支撑不了 10⁶ 次且任意位置插入要先找前驱；散列不保序、不支持按下标定位；堆只维护偏序。",
+     "optionTruthAfter": [
+      {
+       "text": "顺序表——按下标访问是 O(1)，插入删除次数很少，搬移代价可以忽略",
+       "verdict": "true",
+       "why": "正确：三组操作的频次与顺序表的单次代价全部相容（10⁶ 次随机访问、20 次插删、10 次遍历）。"
+      },
+      {
+       "text": "单链表——链表插入删除恒为 O(1)，与在任意位置插入无关",
+       "verdict": "false",
+       "why": "错因：单链表在任意位置插入要先沿指针找到前驱，是 O(n)；且 10⁶ 次按下标访问在链表上为 O(n)。"
+      },
+      {
+       "text": "散列表——它能同时支持按下标随机访问与从头到尾顺序遍历",
+       "verdict": "false",
+       "why": "错因：散列不保持任何次序，也不支持按序号定位，只有等值查找才是它的 O(1) 强项。"
+      },
+      {
+       "text": "小根堆——它能同时支持按下标随机访问与按关键字等值查找",
+       "verdict": "false",
+       "why": "错因：堆只维护偏序，既不支持按下标随机访问，也不支持按关键字查找，只能逐个弹出。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个选项为互斥的「结构—理由」组合。",
+     "difficultyRationale": "必须先列操作清单、代入频次、再逐条对照候选结构的单次代价；「10⁶ 次」这一量级正是把单链表排除掉的判据，靠直觉答「链表插入删除快」就会选错。",
+     "currentKnowledgeUse": "G1（结构选择的依据是主要操作的种类与执行频率）在本题必须真正代入频次才能作答；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条按定义核对四个结构的单次代价并用频次取舍；长度泄答 1.28 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-02-12-cs-096-s0-q2",
+     "action": "重写",
+     "beforeHash": "187554f6d138360a6a49abe85f867e73fa29a09bf1a257307e3aff2926e3dd29",
+     "afterHash": "9427a1f0913f9274ac53cf95f0a83be33296ced166c3e5277918be2ceef25a29",
+     "problemCategory": "明显无关的干扰项、难度低于中等（四个选项里只有一个是可行候选）",
+     "changeSummary": "整题替换：给出四组条件（表头插删 10⁶ 次、按下标访问 10 次、顺序遍历 10 次、规模未知）与四个方案；顺序表因频次主次颠倒被排除，循环队列因不能头插被排除，小根堆因无位置语义被排除；解析改为四段。",
+     "independentSolveAfter": "表头插删 10⁶ 次是主导操作，需 O(1)：带头结点单链表满足，且顺序遍历是其自然方向、结点按需申请；顺序表表头插入 O(n) 遇 10⁶ 次不可接受；队列只能在队尾插入；堆不支持位置语义与顺序遍历。",
+     "optionTruthAfter": [
+      {
+       "text": "带头结点的单链表——表头插删只改头结点附近的指针，且顺序遍历是链表的自然方向",
+       "verdict": "true",
+       "why": "正确：表头插删 O(1)、顺序遍历是链表的自然方向、结点按需申请故规模未知也无妨。"
+      },
+      {
+       "text": "顺序表——按下标随机访问有优势，表头插入虽要搬移但只做少量次数",
+       "verdict": "false",
+       "why": "错因：把频次主次颠倒——表头插删 10⁶ 次而按下标访问只有 10 次，顺序表表头插入 O(n) 不可承受。"
+      },
+      {
+       "text": "循环队列——队头删除是 O(1)，可以满足表头删除的要求",
+       "verdict": "false",
+       "why": "错因：循环队列只能在队尾插入、队头删除，无法在表头插入，只满足了要求的一半。"
+      },
+      {
+       "text": "小根堆——插入与删除都是 O(log n)，足以支撑频繁的表头操作",
+       "verdict": "false",
+       "why": "错因：堆的插入是放到堆尾再上滤、删除是删堆顶再下滤，既无表头位置语义也不保证顺序遍历。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个选项都能被一条机制理由否证。",
+     "difficultyRationale": "两个可行结构（顺序表与链表）都要靠频次主次才能分开，是真正的取舍题；最容易误选的是「顺序表——按下标随机访问有优势」，它只有在读清 10⁶ 与 10 之后才被排除。",
+     "currentKnowledgeUse": "G2（按「固定位置频繁插删」与「随机访问」两类需求分别选择链式或顺序结构）在本题必须代入频次才能作答；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条按定义核对四个方案的机制与频次；长度泄答 1.19 ≤ 1.6；manifest 难度 3 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-02-12-cs-096-s0-q3",
+     "action": "重写",
+     "beforeHash": "41177e26e5b6f72552aed5839c21198dc2a16429cdb023bed6fdb464b0a129f7",
+     "afterHash": "0d7f4a684b00a7ad37e9c4ad037975190b708d65b6d273c4bc2293e54c2854a3",
+     "problemCategory": "干扰项也满足题干条件（答案不唯一）、题干缺约定致歧义",
+     "changeSummary": "整题替换：题干补上「插入一个元素为 O(log n) 量级」「偶尔遍历全部元素但不要求有序」两条约定，使有序数组被合法排除；答案仍为小根堆，四个选项的排除理由逐条可复算；解析改为四段。",
+     "independentSolveAfter": "小根堆三项全满足；有序数组读 A[0] 取最小也是 O(1) 但插入需 O(n) 搬移，违反①；散列表插入期望 O(1) 但取最小须全表扫描 O(n)，违反②；二叉排序树插入平均 O(log n) 但取最小要沿左链走到最左结点，代价为树高 h，违反②。",
+     "optionTruthAfter": [
+      {
+       "text": "有序数组",
+       "verdict": "false",
+       "why": "错因：有序数组插入需定位后整体后移 O(n)，违反「插入为 O(log n) 量级」这一约定。"
+      },
+      {
+       "text": "散列表",
+       "verdict": "false",
+       "why": "错因：散列不保持大小次序，取最小只能全表扫描 O(n)，违反 O(1) 取最小。"
+      },
+      {
+       "text": "二叉排序树",
+       "verdict": "false",
+       "why": "错因：取最小要沿左指针走到最左结点，代价为树高 h（平均 O(log n)）而非 O(1)。"
+      },
+      {
+       "text": "小根堆",
+       "verdict": "true",
+       "why": "正确：堆顶 O(1)、上滤 O(log n)、遍历 O(n) 无序输出，三条要求全部满足。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立推导一致；单选恰一项、0 起始下标、四项互异；题干三条约定使四个选项各有唯一判定。",
+     "difficultyRationale": "补齐约定后，考生必须用「插入代价」把有序数组排除，而不是靠「堆能取极值」这一字面线索；这正是原题答案不唯一的根源，现已消除。",
+     "currentKnowledgeUse": "G3（需要 O(1) 取极值时选择堆，并说明堆与有序数组、二叉排序树的代价差异）被真实用于三条代价比较；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 2.5,
+     "verification": "heapq 实测读堆顶 O(1)、上滤 O(log n)，并逐条核对三个排除理由；长度泄答 0.75 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-02-12-cs-096-s0-q4",
+     "action": "重写",
+     "beforeHash": "ac0e4708552cf789d2809b8ad62d3a86efba029a399fdbe90589dd24acbf31d5",
+     "afterHash": "9347a4a03fe07fe41e52ab7648f59f295e2a0766bb3b7aa0c33ef2d7cd4f0a4f",
+     "problemCategory": "公式直接代入、干扰项为算术滑档（未真正比较两种存储）",
+     "changeSummary": "整题替换：n、e 抬到 10⁵、10⁶，并同时要求判断存储量与选型；三个错项分别对应「每条边只存一次」「边数固定所以相同」「与顶点数无关」三条具体误解；解析改为四段并给出两量级对比。",
+     "independentSolveAfter": "邻接矩阵单元数 n²=(10⁵)²=10¹⁰ 个，与边数无关；邻接表为 n+2e=10⁵+2×10⁶≈2.1×10⁶ 个，相差约 5×10³ 倍，稀疏图应选邻接表。",
+     "optionTruthAfter": [
+      {
+       "text": "邻接表更省空间，邻接矩阵要占满 n² 个单元",
+       "verdict": "true",
+       "why": "正确：矩阵占满 n²=10¹⁰ 个单元，邻接表只需 O(n+e)≈2.1×10⁶ 个，稀疏图选邻接表。"
+      },
+      {
+       "text": "邻接矩阵更省空间，因为无向图每条边在矩阵里只存一次",
+       "verdict": "false",
+       "why": "错因：矩阵里每条无向边占两个对称单元，且无论边多不多都要占满 n²=10¹⁰ 个单元。"
+      },
+      {
+       "text": "两者空间相同，因为边数已经固定",
+       "verdict": "false",
+       "why": "错因：两种存储分别由 n² 与 n+2e 决定，本例相差四个数量级，「边数固定」不能让它们相等。"
+      },
+      {
+       "text": "邻接表的空间是 O(e)，与顶点数无关",
+       "verdict": "false",
+       "why": "错因：邻接表还有 n 个头结点，量级是 O(n+e) 而非 O(e)，「与顶点数无关」的说法本身错误。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个选项为互斥的「结论+理由」组合。",
+     "difficultyRationale": "必须把两个量级真的算出来才能确认选型；三个错项分别对应计数口径混淆（对称单元、只看边数、漏掉头结点），排除都必须靠计数而不是印象。",
+     "currentKnowledgeUse": "G4（按 n 与 e 的关系选择邻接矩阵或邻接表，并算出各自的存储量级）在本��被完整用到；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python 复算 (10⁵)²=10¹⁰ 与 10⁵+2×10⁶≈2.1×10⁶；长度泄答 1.07 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-02-12-cs-096-s0-q5",
+     "action": "重写",
+     "beforeHash": "60dc33ec52a662a683db5c56c006cbb352e343a3262eacec52790242b1a3df07",
+     "afterHash": "665e5d5af404b97ff676e9fd1b7d833b9486833cf608bd405b3c862cec0ea694",
+     "problemCategory": "多选三真一假、答案由措辞直接暴露",
+     "changeSummary": "整题替换：改为两条需算式支撑的正确结论（图存储用邻接表、10⁶ 元素等值查找用散列）加两条可复算的错误结论（把矩阵非零元当单元数、用堆做按关键字查找）；解析改为四段。",
+     "independentSolveAfter": "n=10⁵、e=2×10⁵ 时邻接表单元数 10⁵+2×2×10⁵=5×10⁵，邻接矩阵要占 n²=10¹⁰ 个单元；散列做等值查找平均 O(1)，「不要求有序」正好避开其不支持范围查询的短板；堆没有按关键字查找的能力。",
+     "optionTruthAfter": [
+      {
+       "text": "该图用邻接表存储更省空间，约 5×10⁵ 个单元，而邻接矩阵占 10¹⁰ 个单元",
+       "verdict": "true",
+       "why": "正确：邻接表 5×10⁵ 个单元，邻接矩阵 10¹⁰ 个单元，前者少约 2×10⁴ 倍。"
+      },
+      {
+       "text": "该图用邻接矩阵存储时只需 2e = 4×10⁵ 个单元",
+       "verdict": "false",
+       "why": "错因：2e=4×10⁵ 是矩阵的非零元个数，矩阵仍要占满 n²=10¹⁰ 个单元。"
+      },
+      {
+       "text": "用散列表做等值查找平均 O(1)，「不要求有序」正避开其不支持范围查询的短板",
+       "verdict": "true",
+       "why": "正确：散列平均 O(1) 完成等值查找，「不要求有序」正好避开其不支持范围查询与有序遍历的短板。"
+      },
+      {
+       "text": "用小根堆做等值查找，代价为 O(log n)",
+       "verdict": "false",
+       "why": "错因：堆只维护偏序，根本没有按关键字查找的能力，只能逐个弹出，代价远大于 O(log n)。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与独立推导一致；多选恰两项、0 起始下标、四项互异；两条真结论各有算式支撑。",
+     "difficultyRationale": "两条真结论都要算量级才能确认，两个错项都踩在真实误区上（把非零元当占用单元、把堆当查找结构），排除必须经过计数与机制判断。",
+     "currentKnowledgeUse": "G1、G3、G4 在本题以图存储与等值查找两组需求横向对照；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 3.0,
+     "verification": "Python 复算 5×10⁵ 与 10¹⁰ 并逐条核对两个错项；长度泄答 1.45 ≤ 1.6；manifest 难度 3 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-05-21-os-keep-w20",
+   "kind": "task",
+   "nodeId": "cs-108",
+   "taskId": "h6:os#keep#2027-W20",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-05-21-os-keep-w20-q1",
+     "action": "重写",
+     "beforeHash": "398134a8b129c731d90e537ba0bc3258c8bf14cefa8f918a4af143943c2c1ef6",
+     "afterHash": "110b92bf2b01a6ad7cc2133ca319d18a6556e064ec214fd9cf51afd3df4ba974",
+     "problemCategory": "难度低于中等、明显无关的干扰项、同卷换皮重复（与 q3 同命题）",
+     "changeSummary": "整题替换：加入「屏蔽字置 1 + 一条长指令」的条件，四个选项分别卡住「立即中止指令」「屏蔽即丢弃」「设备保存请求等程序来取」，正确项要串起响应时机、屏蔽语义与中断来源；解析改为四段。",
+     "independentSolveAfter": "中断在指令间隙检查请求 → 查屏蔽字，为 1 则此刻不响应但记录请求，清零后仍可响应 → 允许响应时保存断点、置状态字并转核心态执行处理程序 → 返回用户态。",
+     "optionTruthAfter": [
+      {
+       "text": "立即中止当前指令的执行，转入核心态处理鼠标中断",
+       "verdict": "false",
+       "why": "错因：中断只在指令执行结束时响应，正在执行的指令必须执行到底，不会被中止。"
+      },
+      {
+       "text": "当前指令执行完毕后，因屏蔽字为 1 这次中断被丢弃，鼠标事件丢失",
+       "verdict": "false",
+       "why": "错因：把「不响应」当成「丢弃」，被屏蔽的请求会被记录，屏蔽字清零后仍可响应，事件不会丢失。"
+      },
+      {
+       "text": "当前指令执行完毕后检查中断请求，屏蔽字为 1 则不予响应并记下请求，屏蔽字清零后仍可响应",
+       "verdict": "true",
+       "why": "正确：指令执行完检查请求，屏蔽字为 1 则不响应但记下请求，清零后仍可响应。"
+      },
+      {
+       "text": "中断请求被保存在鼠标设备内部，直到 P 主动读取设备状态寄存器时才交给 CPU",
+       "verdict": "false",
+       "why": "错因：把中断机制说成轮询；外中断由外设主动提出，CPU 在指令间隙自行检查并响应。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个选项各有唯一可辩护的误解路径。",
+     "difficultyRationale": "三个错项分别对应指令完整性铁律、屏蔽字语义与中断来源三条真实规则，排除都要靠机制而不是常识；与 q3 的角度（周期与占比）不同，不再是同一命题换触点。",
+     "currentKnowledgeUse": "G4（区分中断与异常的来源与响应）与 G2（进入核心态的途径）在本题合成一处推理；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 2.5,
+     "verification": "逐条按外中断响应规则核对四个选项；长度泄答 1.43 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-05-21-os-keep-w20-q2",
+     "action": "重写",
+     "beforeHash": "5a9cb96ce8485b9b8d65ef15939683cd60f9bef37d81555e05f59291ad5554f0",
+     "afterHash": "e24d8c2f4dac12862d0cb4e1922a4b4bd7e034eaf27f4faa007d5f5e62839a48",
+     "problemCategory": "跨卷换皮重复、明显无关的干扰项、难度低于中等",
+     "changeSummary": "整题替换：改为 1 MB 追加写入的完整路径（含页缓存与写队列、fsync 语义），与本卷 q4 的同一命题脱开；三个错项分别为用户态直写 I/O 指令、内核旁路页缓存、fsync 之前不进写队列；解析改为四段。",
+     "independentSolveAfter": "写盘需特权指令 → 只能经系统调用陷入 → 内核校验 fd 与权限 → 数据经页缓存进入写队列并写盘 → 返回用户态；fsync 只是强制刷脏页，不是数据进入写队列的前提。",
+     "optionTruthAfter": [
+      {
+       "text": "用户态执行系统调用陷入核心态，内核校验文件描述符与权限后完成写盘，再恢复用户态继续执行应用",
+       "verdict": "true",
+       "why": "正确：陷入→校验 fd 与权限→页缓存与写队列→返回用户态，四步完整。"
+      },
+      {
+       "text": "用户态直接执行写设备寄存器指令完成写入，因为文件已由应用打开，权限检查可以跳过",
+       "verdict": "false",
+       "why": "错因：I/O 指令是特权指令，用户态执行会触发非法指令类异常；权限检查也不能跳过。"
+      },
+      {
+       "text": "内核在后台线程中直接读取应用缓冲区并写盘，应用全程处于核心态，不会被打断",
+       "verdict": "false",
+       "why": "错因：应用等待期间仍处于用户态、会被时钟中断打断；内核也不会绕过页缓存直接读用户缓冲区。"
+      },
+      {
+       "text": "写入被推迟到应用显式调用 fsync 之后，之前的数据只进入页缓存且不会出现在内核的写队列中",
+       "verdict": "false",
+       "why": "错因：写调用返回时数据已进入页缓存并进入内核写队列，fsync 只是强制刷脏页。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；三个错项各有具体机制错因。",
+     "difficultyRationale": "须把系统调用机制与写回语义（页缓存、脏页、fsync）串成一条链才能排除后两项；这是本卷唯一考「系统调用过程 + 内核数据通路」的题，与 q4 的特权级拦截不是同一命题。",
+     "currentKnowledgeUse": "G3（系统调用是受控入口及其执行过程）与 G1（特权指令只能在核心态执行）同时被用到；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 2.5,
+     "verification": "逐条按「陷入→校验→缓存与写队列→返回」核对四个选项；长度泄答 1.20 ≤ 1.6；manifest 难度 3 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-05-21-os-keep-w20-q3",
+     "action": "重写",
+     "beforeHash": "2957f23d8da465894e0ceabbda3531d7c26d2006735abb8f036a42e58a7ffab9",
+     "afterHash": "96d1e70534f53aa39d8fa1400e16e7c8f08e72ada4e0f521daac9fcbe1113d87",
+     "problemCategory": "同卷换皮重复（与 q1 同命题）、干扰项同质化、难度低于中等",
+     "changeSummary": "整题替换：引入 10 ms 周期与 0.2 ms 处理时长，须算出核心态占比 2%，并把「用户程序全程不被抢占」做成半真半假的强干扰；解析改为四段。",
+     "independentSolveAfter": "核心态占比 = 0.2 ms ÷ 10 ms = 2%，用户态 98%；时钟中断是外中断，每 10 ms 至少一次用户态→核心态切换，与是否调用系统调用无关。",
+     "optionTruthAfter": [
+      {
+       "text": "每 10 ms 至少发生一次用户态→核心态的切换，核心态时间占比约 2%，说明用户态程序即使不调用系统调用也会被操作系统打断",
+       "verdict": "true",
+       "why": "正确：2% 的核心态占比算得，且说明用户态程序即使不调用系统调用也会被操作系统打断。"
+      },
+      {
+       "text": "时钟中断只有在用户程序调用系统调用时才会被响应，因此核心态时间占比为 0",
+       "verdict": "false",
+       "why": "错因：把外中断与系统调用混为一谈；且题设已给处理耗时 0.2 ms，占比不可能是 0。"
+      },
+      {
+       "text": "时钟中断会被推迟到用户程序主动调用系统调用时才处理，对实时性无影响",
+       "verdict": "false",
+       "why": "错因：时钟中断按到达时刻响应、不会被推迟，而推迟恰恰会破坏实时性。"
+      },
+      {
+       "text": "时钟中断每 10 ms 触发一次且处理程序耗时 0.2 ms，因此用户态时间占比为 98%，且用户程序全程不被抢占",
+       "verdict": "false",
+       "why": "错因：98% 这个数值正确，但「用户程序全程不被抢占」与时钟中断的抢占机制直接矛盾。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；占比 2% 已复算。",
+     "difficultyRationale": "必须做一次占比换算并把结论与抢占机制挂上；干扰项 3 是半真半假型（数值对、结论错），排除它要靠机制而不是算术。",
+     "currentKnowledgeUse": "G2（进入核心态只能经由中断/异常）与 G4（区分中断与异常的来源）在本题合成一处推理；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 2.5,
+     "verification": "Python 复算 0.2/10=2% 与 1−2%=98%；长度泄答 1.50 ≤ 1.6；manifest 难度 3 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-05-21-os-keep-w20-q4",
+     "action": "重写",
+     "beforeHash": "6c839c376c76667575d3ac3eaad02299065a2afaa6bd69970b57578f1ef34bc3",
+     "afterHash": "06869bdc27a2a2963fcd0249852beac34b52a6f034e1581fa6c32d3019f38537",
+     "problemCategory": "跨卷换皮重复、明显无关的干扰项、难度低于中等",
+     "changeSummary": "整题替换：改为访问设备内存映射区触发保护异常，须区分特权级检查、地址翻译（缺页）、链接错误三类成因；不再有「磁盘拒绝响应」这类不可辩护的干扰项；解析改为四段。",
+     "independentSolveAfter": "用户态执行访问设备寄存器的特权指令 → 状态位检查失败 → 保护异常（内中断）→ 转核心态 → 内核处理，通常终止该程序。",
+     "optionTruthAfter": [
+      {
+       "text": "触发原因是用户态无权执行访问设备寄存器的特权指令，CPU 产生保护异常并转入核心态，由内核处理",
+       "verdict": "true",
+       "why": "正确：特权级检查失败产生保护异常，CPU 转入核心态由内核处理。"
+      },
+      {
+       "text": "触发原因是该寄存器地址不存在于用户地址空间中，属于地址翻译错误，与特权级无关",
+       "verdict": "false",
+       "why": "错因：拦截点是特权级检查而非地址翻译；设备内存映射区地址通常有效，未映射才是缺页异常。"
+      },
+      {
+       "text": "触发原因是程序未正确链接驱动库，链接器在运行时补入特权代码即可解决",
+       "verdict": "false",
+       "why": "错因：链接器不在运行时补入特权代码，特权级检查是硬件行为，任何用户态代码都绕不过去。"
+      },
+      {
+       "text": "触发原因是用户态访问设备寄存器属于非法指令，因此该程序只是被跳过该条指令后继续运行，不产生任何状态切换",
+       "verdict": "false",
+       "why": "错因：非法指令不会被静默跳过，必须产生异常并转入核心态，否则异常处理机制形同虚设。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个选项各有唯一可辩护的误解路径。",
+     "difficultyRationale": "三个错项是三类真实成因的混淆，考生须准确说出硬件在哪一步拦截；比原题「正常执行 / 磁盘拒绝 / 被跳过」这种不可辩护的干扰项有实质判别力。",
+     "currentKnowledgeUse": "G1（特权指令只能在核心态执行）与 G4（区分中断与异常的处理方式）被真实用于定位拦截点；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐条按「特权级检查→异常→进核」链路核对四个选项；长度泄答 1.16 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "待重写"
+    },
+    {
+     "id": "h6-2027-05-21-os-keep-w20-q5",
+     "action": "微修",
+     "beforeHash": "83dc4f3c59a03c31ca074e4acb80183171e5399d793a326ac769a1f21262db0d",
+     "afterHash": "a05a79f7d8524e03510d7a657f8c7a6b260b1416839a0f386084cb7d3312a6d8",
+     "problemCategory": "判定标准存在「是否必须」的边界歧义、选项措辞使答案可由关键词直给",
+     "changeSummary": "题干补上判定约定「不需要任何特权指令、也不触碰内核数据结构，则视为不必在核心态完成」；四个选项改为不含「编译」「中断」字样的形式（缓冲区维护、进程调度、词法切分、命名规则），答案与考点不变；解析改为四段。",
+     "independentSolveAfter": "按「是否执行中断处理程序 / 是否需要内核服务或特权指令」判定：缓冲区维护与进程调度属内核，词法切分与命名规则检查属编译器在用户态的计算。",
+     "optionTruthAfter": [
+      {
+       "text": "把键盘输入的字符交给前台进程并维护输入缓冲区",
+       "verdict": "true",
+       "why": "正确：键盘中断的处理与内核输入缓冲区的维护必须在核心态。"
+      },
+      {
+       "text": "把源文件中的注释与空白跳过，只保留有效 token",
+       "verdict": "false",
+       "why": "错因：词法切分是编译器在用户态对用户缓冲区的计算，不涉及特权指令与内核数据结构。"
+      },
+      {
+       "text": "在多个就绪进程之间重新选择下一个运行的进程",
+       "verdict": "true",
+       "why": "正确：就绪队列由内核维护，进程切换涉及特权指令与地址空间切换，属核心态。"
+      },
+      {
+       "text": "检查标识符是否符合语言的命名规则",
+       "verdict": "false",
+       "why": "错因：命名规则检查是编译器前端在用户态完成的语法检查，与内核无关。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与独立推导一致；多选恰两项、0 起始下标、四项互异；判定标准唯一。",
+     "difficultyRationale": "题目内容本身是本卷质量最高的一题（要求抵抗「运行期间一直在响应中断，所以编译也在核心态」的合理误推）；本轮只收紧措辞与判定标准，避免关键词匹配直接命中。",
+     "currentKnowledgeUse": "G2（进入核心态的途径）与 G1（用户态与核心态的区别）在本题被用作划分一批陌生活动的判据；旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 2.0,
+     "verification": "逐项按判据核对四个活动；长度泄答 1.00 ≤ 1.6；manifest 难度 2 ≥ 下限，用时与逐题之和一致。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/cs/cs-113.json",
+   "kind": "node",
+   "nodeId": "cs-113",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 0,
+   "questions": [
+    {
+     "id": "cs-113-q1",
+     "action": "重写",
+     "beforeHash": "f3ef144a6aedc803a2e3c24ab1b830ea245f4c6987c73b19728c0075c248a09f",
+     "afterHash": "4321a9d22082a8ec072130fdd4743fb98e20c5c92abe5aeef24bc33db39eb022",
+     "problemCategory": "公式直接代入、难度低于中等、难度标签为 1 违反节点口径",
+     "changeSummary": "整题替换：不再直接给页大小，改为给「页表项中用于寻址页面的位数为 20 位」，须把偏移位=log₂(页大小) 与页号位=32−偏移位两条关系联立；四个选项的页号位数（22、21、20、19）逐条可算；解析改为四段。",
+     "independentSolveAfter": "偏移位=log₂(页大小)，页号位=32−偏移位=20 ⟹ 偏移 12 位 ⟹ 页大小 2¹² B=4 KB；1 KB→偏移 10 位→页号 22 位，2 KB→11 位→21 位，8 KB→13 位→19 位，均与 20 位不符。",
+     "optionTruthAfter": [
+      {
+       "text": "1 KB",
+       "verdict": "false",
+       "why": "错因：1 KB 的偏移为 10 位，页号应为 32−10=22 位，与实测的 20 位不符。"
+      },
+      {
+       "text": "2 KB",
+       "verdict": "false",
+       "why": "错因：2 KB 的偏移为 11 位，页号应为 32−11=21 位，与实测的 20 位不符。"
+      },
+      {
+       "text": "4 KB",
+       "verdict": "true",
+       "why": "正确：4 KB=2¹² B，偏移 12 位，页号 32−12=20 位，两条关系同时满足。"
+      },
+      {
+       "text": "8 KB",
+       "verdict": "false",
+       "why": "错因：8 KB 的偏移为 13 位，页号应为 32−13=19 位，比实测少一位。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导一致；单选恰一项、0 起始下标、四项互异；每个错项都写出该页大小对应的页号位数。",
+     "difficultyRationale": "必须把两条关系联立才能定位页大小；只算 log₂(页大小) 或只算 32−log₂(页大小) 都会落到某个具体选项上，三个错项正是这样算出来的。",
+     "currentKnowledgeUse": "节点稿「分页地址结构＝页号 + 页内偏移」被真实用到且完全决定答案；_SPEC 规定节点稿不做跨点融合，故无旧知识整合要求。",
+     "estimatedMinutes": 2.0,
+     "verification": "按 2^k 逐个复算偏移位与页号位；长度泄答 1.14 ≤ 1.6；难度 2 ≥ 下限，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "cs-113-q2",
+     "action": "重写",
+     "beforeHash": "f0c174e6e341fba8b62986becfc5086e1d39203f101e8913d9974ea242e5519f",
+     "afterHash": "9fc6d352d5c3a23791555ad5f68866e72786397767adb40dda9df1197ab93fcd",
+     "problemCategory": "定义原句识别、干扰项明显无关、难度低于中等",
+     "changeSummary": "整题替换：给出动态分区的具体布局（100 已分配、200 空闲、150 已分配、80 空闲）与一次首次适应 120 KB 的分配，问分配后外部碎片总量；四个选项 280（漏分配）、160（正确）、80（只算被切分那块）、0（以为动态分区无碎片）。",
+     "independentSolveAfter": "首次适应从低地址找第一个足够大的空闲区：200 KB 区满足 120 KB，余 80 KB；另一块 80 KB 空闲区保留。外部碎片 = 80+80 = 160 KB；分配前空闲总量 280 KB 可作反证基线。",
+     "optionTruthAfter": [
+      {
+       "text": "280 KB",
+       "verdict": "false",
+       "why": "错因：漏掉分配这一步，280 KB 是分配前的空闲总量，分配 120 KB 后应为 160 KB。"
+      },
+      {
+       "text": "160 KB",
+       "verdict": "true",
+       "why": "正确：两块空闲区各 80 KB，合计 160 KB，且都不连续，属外部碎片。"
+      },
+      {
+       "text": "80 KB",
+       "verdict": "false",
+       "why": "错因：只统计被切分后剩下的 200−120=80 KB，漏掉另一块 80 KB 的空闲区。"
+      },
+      {
+       "text": "0 KB",
+       "verdict": "false",
+       "why": "错因：动态分区回收后留下分散空闲区，正是外部碎片，不会是 0。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立推导一致；单选恰一项、0 起始下标、四项互异；四个数值各有唯一可复算的来路。",
+     "difficultyRationale": "要跟踪一次首次适应分配后空闲区表的变化，并分清「被切分的那块」与「全部空闲」两个口径；判定依据不再由题干给出，而要考生自己把外部碎片的定义套到布局上。",
+     "currentKnowledgeUse": "节点稿「动态分区分配中的外部碎片」被真实用于跟踪首次适应的分配结果；无旧知识融合要求。",
+     "estimatedMinutes": 2.5,
+     "verification": "逐步模拟首次适应并复算 80、160、280、0 四个数值；长度泄答 1.20 ≤ 1.6；难度 2 ≥ 下限，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "cs-113-q3",
+     "action": "重写",
+     "beforeHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
+     "afterHash": "0020ffb79b159782ec61a0b0e1c1a313ddb4df01b96f12842db626de4a6bef02",
+     "problemCategory": "定义原句识别（四个选项是教材对比表原句）、与本卷 a4 考点重叠",
+     "changeSummary": "整题替换：给出具体段长（6 KB、2 KB、10 KB）与页大小 4 KB，四条说法中两条真（分页页框数 2+1+3=6、共享是分段的优势）两条假（分段不需连续、并非都不产生外部碎片）；解析改为四段并给出算式。",
+     "independentSolveAfter": "分页：⌈6/4⌉+⌈2/4⌉+⌈10/4⌉=2+1+3=6 个页框；分段：3 段、段长不等、可离散装入，故会留下分散空闲区（外部碎片）；共享由段表项被多个进程指向同一段实现。",
+     "optionTruthAfter": [
+      {
+       "text": "改用分页装入该程序时，三个段分别占用 2、1、3 个页框，共 6 个页框",
+       "verdict": "true",
+       "why": "正确：分页按段向上取整，2+1+3=6 个页框。"
+      },
+      {
+       "text": "改用分段装入该程序时，三个段必须占用一整块 18 KB 的连续内存",
+       "verdict": "false",
+       "why": "错因：分段是离散装入，各段不必占用一整块 18 KB 的连续空间。"
+      },
+      {
+       "text": "分段方式下共享库段可以被多个进程共享，这是分段相对分页的优势",
+       "verdict": "true",
+       "why": "正确：段表项可被多个进程的段表指向同一段，是分段相对分页的优势。"
+      },
+      {
+       "text": "无论采用分页还是分段，装入该程序都不会在内存中产生外部碎片",
+       "verdict": "false",
+       "why": "错因：分段长不等、离散装入，会在已装入的段之间留下分散空闲区即外部碎片。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与独立推导一致；多选恰两项、0 起始下标、四项互异；页框数与段数均已复算。",
+     "difficultyRationale": "必须在给定段长与页大小下自己算出页框数，并分清「分段需连续」与「分段有外部碎片」这两个常见反直觉点；不是背对比表。",
+     "currentKnowledgeUse": "节点稿「分页与分段在划分依据、碎片类型上的差异」被用于具体场景推演；无旧知识融合要求。",
+     "estimatedMinutes": 3.0,
+     "verification": "复算 ⌈6/4⌉+⌈2/4⌉+⌈10/4⌉=6 与三段离散装入的碎片结论；长度泄答 1.06 ≤ 1.6；难度 3，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "cs-113-a1",
+     "action": "重写",
+     "beforeHash": "825ef1b8c89b961a6bf3e3b1e5bae14290485a4126bfc113c7d448f95f602445",
+     "afterHash": "dcf4e7720e23dd76c4d368e6349ede6c474b5a2626c841e55147deeee2cbfbab",
+     "problemCategory": "干扰项错因与数值对不上（4556、1476 按其所述错因复算不出）、解析错因陈述与数值不符",
+     "changeSummary": "题干补上「已知所访问的页已在内存中」消除缺页歧义；三个错项改为可精确复算的 2500（漏查表）、4548（误用页框 4）、1476（误用页框 1），正确值 3524；解析改为四段并逐条写出算式。",
+     "independentSolveAfter": "页号=2500÷1024=2，偏移=2500−2×1024=452，查表得页框 3，物理地址=3×1024+452=3524；错源：把页号 2 当页框 → 2×1024+452=2500；误用页框 4 → 4548；误用页框 1 → 1476。",
+     "optionTruthAfter": [
+      {
+       "text": "2500",
+       "verdict": "false",
+       "why": "错因：漏掉页表映射，把页号 2 当作页框号，2×1024+452=2500。"
+      },
+      {
+       "text": "4548",
+       "verdict": "false",
+       "why": "错因：误用页框 4，4×1024+452=4548，而该页表中页框号只有 5、8、3、6。"
+      },
+      {
+       "text": "1476",
+       "verdict": "false",
+       "why": "错因：误用页框 1，1×1024+452=1476；偏移取对而页框号取错。"
+      },
+      {
+       "text": "3524",
+       "verdict": "true",
+       "why": "正确：页号 2、偏移 452、页框 3，3×1024+452=3524，且 3524−452=3072=3×1024。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立推导一致；单选恰一项、0 起始下标、四项互异；每个错值都有同一条算式（帧×1024+452）的精确来路。",
+     "difficultyRationale": "必须固定写「页号、偏移、乘加」三行才能定位错误是在查表还是偏移；三个错值都落在同一条乘加算式上，可逐条排除。",
+     "currentKnowledgeUse": "节点稿「页式地址变换＝查表得页框号、偏移不变」被完整用到；无旧知识融合要求。",
+     "estimatedMinutes": 2.0,
+     "verification": "复算 2×1024+452=2500、4×1024+452=4548、1×1024+452=1476、3×1024+452=3524；长度泄答 1.00 ≤ 1.6；难度 2 ≥ 下限，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "cs-113-a2",
+     "action": "保留",
+     "beforeHash": "40e37bab688f358e98d1c062836ba90525737c8b87ee1cd61aae0cd9b0b18dfd",
+     "afterHash": "40e37bab688f358e98d1c062836ba90525737c8b87ee1cd61aae0cd9b0b18dfd",
+     "problemCategory": "阶段一判定：中等以上估计通过；本轮未发现必须修的问题（与本卷 c3 的关系链同构提示留待中心跨题协调）",
+     "changeSummary": "本轮未改动：题对象字节与 HEAD 基线逐字相同（git diff 为空），保留原解析四段与选项。",
+     "independentSolveAfter": "页表项数=2 MB÷4 B=2¹⁹ 项=页面数，页大小=2³²÷2¹⁹=2¹³ B=8 KB；三个错值 4 KB、16 KB、2 KB 分别对应页表 4 MB、1 MB、8 MB，与题给的 2 MB 不符。",
+     "optionTruthAfter": [
+      {
+       "text": "8 KB",
+       "verdict": "true",
+       "why": "正确：2¹⁹ 个页面对应页大小 2³²÷2¹⁹=2¹³ B=8 KB。"
+      },
+      {
+       "text": "4 KB",
+       "verdict": "false",
+       "why": "错因：4 KB 需 2²⁰ 个页面，页表应为 4 MB，与题给的 2 MB 不符。"
+      },
+      {
+       "text": "16 KB",
+       "verdict": "false",
+       "why": "错因：16 KB 需 2¹⁸ 个页面，页表应为 1 MB，与题给的 2 MB 不符。"
+      },
+      {
+       "text": "2 KB",
+       "verdict": "false",
+       "why": "错因：2 KB 需 2²¹ 个页面，页表应为 8 MB，与题给的 2 MB 不符。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；解析四段齐全且每个错值带完整算式。",
+     "difficultyRationale": "须把「地址位数—页大小—页表项长—页表大小」四个量串成一条链并反解，两步之间有依赖；干扰项数值各自对应一条可复算的错误操作。",
+     "currentKnowledgeUse": "节点稿「页表大小＝页表项数×项长、页表项数＝地址空间÷页大小」被真实使用且是解题全部路径；无旧知识融合要求。",
+     "estimatedMinutes": 2.0,
+     "verification": "本轮未改动，beforeHash 与 afterHash 相同；阶段一复算结论沿用；长度泄答 1.00 ≤ 1.6，难度 2，字段集合规。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-113-a3",
+     "action": "重写",
+     "beforeHash": "aacb9f4f4562285b94922169e4c012bd41e71b43daf9fd1edcdd1b74c0882403",
+     "afterHash": "8ad3a244a3128122533fb6c93e143487a5325c9bf7a5ceba324c7bcfb5849683",
+     "problemCategory": "答案由措辞直接暴露（正确项复现题干关键词）、干扰项明显无关",
+     "changeSummary": "整题替换：题干改写为不含「模块」「共享」字样的需求描述（同一份只读数据同时装入、私有数据互不可见、代码长度 40 KB–3 MB、不希望大量不连续空闲块），正确项只写机制不写结论；解析改为四段并逐条给出机制错因。",
+     "independentSolveAfter": "分段：按逻辑单位划分、段长不等、段表项含段长与基址与保护位，多个进程的段表可指向同一段（共享），保护位保证私有数据隔离；固定分区边界固定、无共享保护机制；分页消除外部碎片但页边界与逻辑单位无关、共享靠写时复制；连续分配既不能共享也无保护位。",
+     "optionTruthAfter": [
+      {
+       "text": "固定分区，分区大小在系统启动时确定",
+       "verdict": "false",
+       "why": "错因：分区边界启动时定死，长度 40 KB–3 MB 的进程无法各就其位，也没有按逻辑单位共享与保护的表结构。"
+      },
+      {
+       "text": "单道连续分配，把整个程序装入一段内存",
+       "verdict": "false",
+       "why": "错因：整块连续装入无法让各进程共享同一份数据，也无法设置保护边界。"
+      },
+      {
+       "text": "分段，按程序的逻辑单位划分，段表项含段长、基址与保护位",
+       "verdict": "true",
+       "why": "正确：分段按逻辑单位划分，段表项含段长、基址与保护位，可共享且可隔离，满足三项需求。"
+      },
+      {
+       "text": "分页，按固定大小切分以消除外部碎片",
+       "verdict": "false",
+       "why": "错因：分页只能满足消除外部碎片这一条，页边界与逻辑单位无关，共享靠写时复制而非题述语义。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导一致；单选恰一项、0 起始下标、四项互异；题干不再出现与正确项重合的关键词。",
+     "difficultyRationale": "必须把四条需求分别映射到机制，并判断哪一机制能同时满足；分页这条强干扰实现了「消除外部碎片」，但满足不了共享与保护，要说清为什么。",
+     "currentKnowledgeUse": "节点稿「分段面向逻辑结构、天然支持按逻辑单位共享与保护；分页面向物理、便于消除外部碎片」被用于需求→机制的映射；无旧知识融合要求。",
+     "estimatedMinutes": 3.0,
+     "verification": "逐条按机制核对四个方案；长度泄答 1.06 ≤ 1.6；难度 3，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "cs-113-a4",
+     "action": "重写",
+     "beforeHash": "71cf46b1a6c3ba092ca31c2838cd5929aac7e0d6cfe9251fc0bf7ab9c2183742",
+     "afterHash": "118963158a1e6fd6fc20995c3ef2e89f1712ee4ab2e9413a96814bdd4ff2c12a",
+     "problemCategory": "定义原句识别、整表记忆、难度低于中等",
+     "changeSummary": "整题替换：给出固定分区 1000 KB、分区 200/300/500 KB 与作业 120/260/450 KB 的具体数据，四条说法中两条真（第一分区浪费 80 KB、内部碎片合计 170 KB）两条假（动态分区仍有 170 KB 内部碎片、固定分区有页表与保护位）；解析改为四段并给出算式。",
+     "independentSolveAfter": "内部碎片依次 200−120=80、300−260=40、500−450=50，合计 170 KB；动态分区无内部碎片而会出现外部碎片；固定分区没有按作业建立的页表结构，越界靠分区界限检查。",
+     "optionTruthAfter": [
+      {
+       "text": "第一个分区内部浪费了 80 KB",
+       "verdict": "true",
+       "why": "正确：200−120=80 KB，第一分区内部被浪费且不可再分配。"
+      },
+      {
+       "text": "装入三个作业后，分区内部被浪费的空闲空间共 170 KB",
+       "verdict": "true",
+       "why": "正确：80+40+50=170 KB，是三个分区内部的内部碎片总量。"
+      },
+      {
+       "text": "若改用动态分区分配装入同样的三个作业，被浪费在已分配区内部的空闲空间仍为 170 KB",
+       "verdict": "false",
+       "why": "错因：动态分区按作业实际大小切分，不产生内部碎片，那 170 KB 变成外部碎片。"
+      },
+      {
+       "text": "固定分区下可以像分页那样为每个作业建立页表，用保护位禁止其它进程越界访问",
+       "verdict": "false",
+       "why": "错因：固定分区没有按作业建立的页表与保护位，越界靠分区大小这一固定界限检查。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立推导一致；多选恰两项、0 起始下标、四项互异；170 KB 已按分区逐个复算。",
+     "difficultyRationale": "每个说法都要回到具体数据算一遍才能判定，不再是整表记忆；两个错项分别考「内/外碎片归属」与「表结构归属」两个真实易混点。",
+     "currentKnowledgeUse": "节点稿「三种管理方式的碎片类型与页表项/段表项字段」被用于具体数据推演；无旧知识融合要求。",
+     "estimatedMinutes": 3.0,
+     "verification": "复算 80、40、50 与合计 170，并核对两条错项的机制；长度泄答 0.50 ≤ 1.6；难度 3，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "cs-113-c1",
+     "action": "保留",
+     "beforeHash": "114b82801e861752f2f40332f9e0e6338a90e9fe82ea5ed6250422331bcc4fcd",
+     "afterHash": "114b82801e861752f2f40332f9e0e6338a90e9fe82ea5ed6250422331bcc4fcd",
+     "problemCategory": "阶段一判定：中等以上估计通过；本轮未发现必须修的问题",
+     "changeSummary": "本轮未改动：题对象字节与 HEAD 基线逐字相同（git diff 为空），保留原解析四段与选项。",
+     "independentSolveAfter": "首次适应逐步模拟：212 KB 命中 500 KB 区余 288 KB；417 KB 命中 600 KB 区余 183 KB；112 KB 命中 288 KB 区余 176 KB；余下空闲 100、176、200、300、183，最大 300 KB < 426 KB，故 426 KB 无法满足。",
+     "optionTruthAfter": [
+      {
+       "text": "212 KB",
+       "verdict": "false",
+       "why": "错因：212 KB 由 500 KB 区满足，剩余 288 KB，请求可被满足。"
+      },
+      {
+       "text": "417 KB",
+       "verdict": "false",
+       "why": "错因：417 KB 由 600 KB 区满足，剩余 183 KB，请求可被满足。"
+      },
+      {
+       "text": "426 KB",
+       "verdict": "true",
+       "why": "正确：三次分配后最大连续空闲块只有 300 KB，426 KB 无法满足。"
+      },
+      {
+       "text": "112 KB",
+       "verdict": "false",
+       "why": "错因：112 KB 由上一步剩下的 288 KB 区满足，剩余 176 KB，请求可被满足。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导一致；单选恰一项、0 起始下标、四项互异；解析四段齐全且逐步数字与模拟一致。",
+     "difficultyRationale": "须带状态跟踪三次分配后的空闲区集合才能回答第四个请求，属三步以上推导；干扰项都是真实可达的分配结果。",
+     "currentKnowledgeUse": "节点稿「首次适应的搜索规则、空闲区表的更新、连续块 vs 总量」被真实使用且是解题全部路径；无旧知识融合要求。",
+     "estimatedMinutes": 2.5,
+     "verification": "本轮未改动，beforeHash 与 afterHash 相同；阶段一逐步模拟结论沿用；长度泄答 1.00 ≤ 1.6，难度 3，字段集合规。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "cs-113-c2",
+     "action": "重写",
+     "beforeHash": "2f0291586009d16e94d3ef51647f7f3064502dcfea8aba46bda651eef4180adf",
+     "afterHash": "506f90c99d8fc412f120534ab0ff7ad810cba94de045c4c200254800a06580ed",
+     "problemCategory": "干扰项错因与数值对不上（「512 项，2048 项，2 MB」按其所述 9+11 拆分复算为 4 MB）、解析错因陈述与数值不符",
+     "changeSummary": "题干与正确项保留；第三个错项改为「2048 项，512 项，2 MB」（位数分配 11+9 自洽，2 MB 只是一张二级页表的大小，漏乘 2048 张，应为 4 MB），使三个错项各自可精确复算；解析改为四段。",
+     "independentSolveAfter": "偏移 12 位 → 页号 20 位 → 两级各 10 位 → 目录 1024 项、每表 1024 项、每表 1024×4 B=4 KB、最多 1024 张表 → 4 MB。错源：漏乘表数得 4 KB；位数 11+10 超出 20 位页号；位数 11+9 自洽但 2 MB 只是单表大小，应为 2048×2 KB=4 MB。",
+     "optionTruthAfter": [
+      {
+       "text": "1024 项，1024 项，4 MB",
+       "verdict": "true",
+       "why": "正确：1024 项、1024 项，每表 4 KB、最多 1024 张表，总计 4 MB。"
+      },
+      {
+       "text": "1024 项，1024 项，4 KB",
+       "verdict": "false",
+       "why": "错因：只算了一张二级页表自身的大小 1024×4 B=4 KB，漏乘表数 1024 张，应为 4 MB。"
+      },
+      {
+       "text": "2048 项，1024 项，8 MB",
+       "verdict": "false",
+       "why": "错因：目录 2¹¹ 项与每表 2¹⁰ 项使两级位数 11+10=21 超过 20 位页号；8 MB=2048 张×1024 项×4 B 数值自洽但位数分配错误。"
+      },
+      {
+       "text": "2048 项，512 项，2 MB",
+       "verdict": "false",
+       "why": "错因：位数 11+9=20 自洽，但 2 MB 只是一张二级页表的大小（512×4 B=2 KB），漏乘 2048 张，应为 4 MB。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导一致；单选恰一项、0 起始下标、四项互异；三个错项各有唯一可复算的算式。",
+     "difficultyRationale": "三步链（偏移位→均分→每表大小与表数）必须走完才能作答，且三个错项分别卡在链的不同环节；原来的第三条错因与数值对不上，已重做成数值自洽。",
+     "currentKnowledgeUse": "节点稿「多级页表的位数均分、每级页表大小与页大小的关系」被完整用到；无旧知识融合要求。",
+     "estimatedMinutes": 3.0,
+     "verification": "复算 1024×4 B=4 KB、1024×4 KB=4 MB、2048×1024×4 B=8 MB、2048×2 KB=4 MB；长度泄答 1.00 ≤ 1.6；难度 3，字段集合规。",
+     "status": "待重写"
+    },
+    {
+     "id": "cs-113-c3",
+     "action": "保留",
+     "beforeHash": "e4f3a2a1e926455fbbfab35b99f60721abc58cbc533bcd3c50e4e9f8fd5cda04",
+     "afterHash": "e4f3a2a1e926455fbbfab35b99f60721abc58cbc533bcd3c50e4e9f8fd5cda04",
+     "problemCategory": "阶段一判定：中等以上估计通过；本轮未发现必须修的问题（与本卷 a2 的关系链同构提示留待中心跨题协调）",
+     "changeSummary": "本轮未改动：题对象字节与 HEAD 基线逐字相同（git diff 为空），保留原解析四段与选项。",
+     "independentSolveAfter": "页表不超过一页 ⇒ 项数 ≤ 4 KB÷4 B = 1024 ⇒ 空间 ≤ 1024×4 KB = 4 MB（22 位地址）；三个错值 1 MB、2 MB、8 MB 分别对应 256 项、512 项（每项 8 B）、2048 项。",
+     "optionTruthAfter": [
+      {
+       "text": "1 MB",
+       "verdict": "false",
+       "why": "错因：把项数算成 256（少除了 4），256×4 KB=1 MB。"
+      },
+      {
+       "text": "2 MB",
+       "verdict": "false",
+       "why": "错因：误以为每项占 8 B，4096÷8=512 项，512×4 KB=2 MB。"
+      },
+      {
+       "text": "8 MB",
+       "verdict": "false",
+       "why": "错因：误以为一页可放 2048 项，2048×4 KB=8 MB。"
+      },
+      {
+       "text": "4 MB",
+       "verdict": "true",
+       "why": "正确：4096÷4=1024 项，1024×4 KB=4 MB，即 22 位逻辑地址。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立推导一致；单选恰一项、0 起始下标、四项互异；解析四段齐全且每个错值带算式。",
+     "difficultyRationale": "把「页表自身的空间约束」换算成「可寻址空间上限」的两步推导，且第二步的「上限」概念不是公式代入可得；干扰项数值各自对应一条可复算的错误操作。",
+     "currentKnowledgeUse": "节点稿「页表空间约束与可寻址空间的关系、单级页表的覆盖上限」被真实使用且是解题全部路径；无旧知识融合要求。",
+     "estimatedMinutes": 2.5,
+     "verification": "本轮未改动，beforeHash 与 afterHash 相同；阶段一复算结论沿用；长度泄答 1.00 ≤ 1.6，难度 3，字段集合规。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-01-18-cs-122-r2",
+   "kind": "task",
+   "nodeId": "cs-122",
+   "taskId": "h6:cs-122#r2",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-01-18-cs-122-r2-q1",
+     "action": "重写",
+     "beforeHash": "b5ca5f75905c374b860d8dc09b64c4ac2fbaecc611ce71cdd90ddd369433c747",
+     "afterHash": "6194562500f111ac920249d98fcbc956161a7e1e7ade7aa1cc1eca096f2fa8e6",
+     "problemCategory": "计算机网络·网络层·CIDR 聚合前提与覆盖区间判定",
+     "changeSummary": "基线题是纯概念题「使用 CIDR 把若干网络聚合成一个更短前缀，其成立前提是：」，四个选项为四句不带任何具体地址的前提描述（任意几个网络都能聚合／只有前缀长度相同才能聚合／前缀长度取平均／地址连续且边界对齐才成立），考生只需认一句定义即可作答，正确项 3 个中的 1 个，解析是一整段无小标题的散文。改写后题面给出具体地址块：持有 10.90.0.0/24、10.90.1.0/24、10.90.2.0/24、10.90.3.0/24 四个 /24 前缀，另有 10.90.8.0/24 一个，要求选出「可以宣告的聚合路由」。四个选项全部重写为同一句式的四个具体前缀判定：10.90.0.0/22 恰好覆盖四个 /24（正确）、10.90.0.0/21 覆盖范围更大但多覆盖 10.90.4.0/24～10.90.7.0/24、10.90.0.0/20 能同时容纳 10.90.8.0/24 但中间跨空洞且多覆盖 11 个 /24、10.90.0.0/23 只覆盖前两个 /24 漏掉后两个。每一个选项都必须把块大小算出来（2^(32−p)）并与原地址集合求差集才能定，无法凭「聚合要连续要对齐」这句话直接勾选。解析由整段散文改为【正确】【错项】【考点】【复习定位】四段，三个错项分别给出多覆盖 1024 个地址、跨 10.90.4.0/24～10.90.7.0/24 空洞且多覆盖 11 个 /24、漏覆盖 512 个地址三组精确数量。四项长度 42／61／64／48 字，最长÷最短 1.52，正确项均值÷错项均值 1.27。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：第一步把题面给定的地址集合抄清——持有 10.90.0.0/24、10.90.1.0/24、10.90.2.0/24、10.90.3.0/24 四个 /24（第三字节 0/1/2/3），另有 10.90.8.0/24（第三字节 8）。第二步按「块大小 = 2^(32−p)」逐个候选算覆盖区间：/22 块大小 1024，10.90.0.0/22 的第三字节步进 4，区间是第三字节 0—3，恰好等于 10.90.0.0/24～10.90.3.0/24 四块共 4×256 = 1024 个地址，与原集合完全相等，块起点第三字节 0 是 4 的倍数、边界对齐，成立；/21 块大小 2048，10.90.0.0/21 第三字节步进 8，区间是 0—7，与原四个 /24 求差得 10.90.4.0/24～10.90.7.0/24 共 4×256 = 1024 个多覆盖地址，宣告出去会揽进别人的地址，不成立；/20 块大小 4096，10.90.0.0/20 第三字节步进 16，区间是 0—15，确实同时包含第三字节为 8 的 10.90.8.0/24，但与原五个 /24 求差后多覆盖 11 个 /24，且 10.90.0.0/22 与 10.90.8.0/24 之间隔着第三字节 4—7 的空洞，地址不连续，不成立；/23 块大小 512，10.90.0.0/23 区间是第三字节 0—1，只含前两个 /24，与原四个 /24 求差漏掉 10.90.2.0/24、10.90.3.0/24 共 512 个地址，表达不全，不成立。结论：正确选项序号集合 = {2}。",
+     "optionTruthAfter": [
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "一致。题面 answers=[2] 与我独立重解得到的正确集合 {2} 相同；单选题恰 1 项、0 起始下标、四项互异（无同义重复），答案唯一确定。长度泄答按两个口径实测：最长选项 64 字÷最短选项 42 字 = 1.52；正确项 64 字÷错项平均 (42+61+48)/3 = 50.33 字 = 1.27，均低于 1.6 阈值；正确项虽是最长的一个选项，但长度差仅 22 字，且其余三项长度也集中在 42—61 字之间，不构成可用的长度线索。解析四段（【正确】【错项】【考点】【复习定位】）齐全，逐项按内容引用了选项原文（四个选项的前 12 字均在解析中完整出现，脚本核对 4/4），无「选项 A/B」「第几项」式位置指代（正则扫描命中 0 处）。",
+     "difficultyRationale": "考的是把「连续 + 按 2 的幂次对齐 + 不多不少」三条前提真正用起来：题目不给出任何一条前提，只给五个具体 /24，要求考生自己算出每个候选前缀的块大小与覆盖区间，再与原集合做差集。干扰项的迷惑点被设计成三个不同的具体机制而不是同义反复：/21 的诱人之处在于它确实覆盖全部四个 /24、确实能省表项，错在「多覆盖 1024 个地址」；/20 的诱人之处在于它确实同时容纳 10.90.8.0/24 与 10.90.0.0/24，错在中间跨着空洞且多覆盖 11 个 /24，是真正的「用更短的掩码凑」式误解；/23 的诱人之处在于它是「更短的前缀」，错在只表达了一半地址、漏掉 512 个。要否掉这三项，考生必须分别数出多覆盖多少、少覆盖多少，不能只背前提。选项长度拉平后没有长度线索可借，题面也不直接点出任何一条前提，考生只能自己把三个前提逐条对着数字验。",
+     "currentKnowledgeUse": "当前知识 G1「掌握 CIDR 聚合的前提：地址连续且聚合块边界按 2 的幂次对齐」是本题主干且不可挂名：三个错项分别对应前提的三条（不连续、边界不精确、覆盖集合不相等）的失效方式，G1 若不牢，四项里三项都会被选。范围落在 book.chapter「第4章 网络层」、book.section「「网络层与IPv4」全章：子网、CIDR、分片与转发的适用条件和易混点」的 CIDR 聚合部分；manifest 的 book.pageNumbers 为 null、pageNote 写明未核实页码，故本条不引用页码。旧知识融合为空（manifest 中 q1 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空，fusionReason 写明无已学证据、零融合），故本条不写融合。",
+     "estimatedMinutes": 2.5,
+     "verification": "实际执行：(1) 用 Python ipaddress 复算 10.90.0.0/22 的地址集合与四个 /24 的并集完全相等（集合相等断言通过）、/21 相对原集合多覆盖 1024 个地址、/23 漏覆盖 512 个地址、10.90.0.0/20 同时包含 10.90.8.0/24 且多覆盖 11 个 /24；(2) 先不看 answers 字段，按块大小与覆盖区间逐项重判，得 {2}，与题面 answers=[2] 一致；(3) 解析结构检查：本题【正确】【错项】【考点】【复习定位】四段标记齐全（脚本计数 4/4），正则扫描「选项A／第几项／前一项」等位置指代式表达命中 0 处；(4) 引用方式检查：取每个选项前 12 字在解析中检索，4/4 全部命中，确认解析按内容引用选项；(5) 长度泄答按「最长÷最短」与「正确项均值÷错项均值」两个口径复算为 1.52 与 1.27，均低于 1.6 阈值；(6) 四项互异性与 0 起始下标已脚本确认；(7) 基线/磁盘哈希用与 tools/check_phase2_ledger.py 相同的序列化方式（json.dumps(ensure_ascii=False, sort_keys=True, separators=(',',':'))）重算，前后不同，确认本题确已改写。未做的：未编造纸书页码、未引用真题来源、未做实机路由表抓取（无可用设备环境），故不写任何抓包或设备验证结果。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-18-cs-122-r2-q2",
+     "action": "重写",
+     "beforeHash": "2da0fc141897dce88fb4914b8e54d31dcb09c2b63bb2d45dd4fdd22a7be5554f",
+     "afterHash": "31483d26491f890abccf5f352f1c2388faf71c578133cbd7e9ea198e3fefc231",
+     "problemCategory": "计算机网络·网络层·最长前缀匹配与路由表项边界判定",
+     "changeSummary": "基线题是纯概念题「路由表中多个前缀都能匹配同一个目的地址时，按最长前缀匹配原则应选用：」，四个选项为四句不带具体表项的原则复述（前缀最长／前缀最短／排在最上面／任意一条），正确答案几乎是题干同义改写，解析同样是一整段散文。改写后题面给出四条具体路由表项 192.0.2.0/24 → A、192.0.2.128/25 → B、192.0.2.192/26 → C、0.0.0.0/0 → D，与一个具体目的地址 192.0.2.200，要求逐条判断真伪的多选题：目的地址同时匹配四条表项、按最长前缀匹配应走路由器 C（正确）、192.0.2.192/26 的掩码是 255.255.255.192 且按位与得 192.0.2.192（正确）、删除 /26 表项后数据报会因找不到匹配而丢弃（错，默认路由永远匹配）、若目的地址改为 192.0.2.191 仍应走路由器 C（错，191 落在 /25 内）。题型由单选改为 2 正 2 误多选，题干不再替考生说出「最长前缀匹配」这四个字，必须自己逐条按位与再比前缀长度。解析改为【正确】【错项】【考点】【复习定位】四段，两个错项分别给出「删表项退化为 /25 而非丢弃」与「191 的二进制 10111111₂ & 11000000₂ = 10000000₂ = 128 落回 /25」的具体算式。四项长度 49／47／44／73 字，最长÷最短 1.55，正确项均值÷错项均值 1.25。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：第一步抄清表项——192.0.2.0/24（前缀长 24，第三字节 0—255）、192.0.2.128/25（前缀长 25，第三字节 128—255）、192.0.2.192/26（前缀长 26，第三字节 192—255）、0.0.0.0/0（前缀长 0，匹配一切）。第二步对目的地址 192.0.2.200（第三字节 2、第四字节 200）逐条判断：第三字节 2 落在 0—255 内、128—255 内、192—255 内，故四条表项全部匹配，前缀长度依次 24、25、26、0，最长的是 /26，故按最长前缀匹配转发给路由器 C，判真。第三步核验 /26 的具体性：200 的二进制 11001000₂ 与掩码 255.255.255.192 的低六位 11000000₂ 相与得 11000000₂ = 192，网络地址 192.0.2.192 与表项一致，判真。第四步否掉「删除 /26 后找不到匹配而丢弃」：删掉 /26 后剩余 /24、/25、/0 三条，200 仍同时匹配 /24（第三字节 2）、/25（128—255）与 /0，最长匹配退化为 /25 转给路由器 B，绝不会因无匹配而丢弃，判假。第五步否掉「改为 192.0.2.191 仍走路由器 C」：191 的二进制 10111111₂ 与 /26 掩码 11000000₂ 相与得 10000000₂ = 128，网络地址 192.0.2.128，已落在 /25 内而不在 /26 内，最长匹配变成 /25，应转给路由器 B，判假。结论：正确选项序号集合 = {1, 3}。",
+     "optionTruthAfter": [
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "一致。题面 answers=[1,3] 与我独立重解得到的正确集合 {1,3} 相同；多选题命中 2 项（在多选 2—3 项的常见区间内）、0 起始下标、四项互异无同义重复，答案唯一确定。长度泄答按两个口径实测：最长选项 73 字÷最短选项 44 字 = 1.55（最长项即正确项之一，差值 29 字，仍在同量级）；正确项平均 (47+73)/2 = 60 字÷错项平均 (49+44)/2 = 46.5 字 = 1.25，均低于 1.6 阈值。解析四段（【正确】【错项】【考点】【复习定位】）齐全，逐项按内容引用了选项原文（四个选项前 12 字均在解析中出现，脚本核对 4/4），无位置指代（正则扫描命中 0 处）。",
+     "difficultyRationale": "考的是最长前缀匹配在一次具体查表中的落实，且必须自己动手算：题面给的是四条表项和两个候选目的地址，规则本身没有被说出，考生须对 192.0.2.200 逐条做匹配判断、再比前缀长度（24/25/26/0），还要对 192.0.2.191 重做一遍。四个选项落在四个不同的判断点上：一条考「全部匹配后取最长」，一条考「按位与验算表项是否真含该地址」，一条考「默认路由 0.0.0.0/0 永远匹配、所以不会无匹配可丢」，一条考「/26 的下界边界 192.0.2.192，191 差一位就落回 /25」。两个错项的迷惑性是真实的：删除表项后「没有更具体的表项了」很容易被误读成「没有匹配的表项了」，而 191 与 200 只差一个最低位，正是考察是否真按 8 位块边界算过而非凭感觉。四个选项句式与长度拉平，长度不提供线索，题面也不给规则句，考生只能逐条算。",
+     "currentKnowledgeUse": "当前知识 G2「在多前缀重叠时应用最长前缀匹配规则选表项」是本题主干且不可挂名：本题的答案完全由「哪条前缀最长且匹配」决定，且 191 的边界判断要求把前缀长度的语义落到具体位上。此外用到同批 coreGoals 的 G5（以两地址按位与掩码的结果是否相等判定归属）作为「192.0.2.200 与掩码相与得 192.0.2.192」的验算手段。范围落在 book.chapter「第4章 网络层」、book.section「「网络层与IPv4」全章：子网、CIDR、分片与转发的适用条件和易混点」的转发与子网划分部分；manifest 的 book.pageNumbers 为 null，故本条不写页码。旧知识融合为空（manifest 中 q2 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空），故本条不写融合。",
+     "estimatedMinutes": 3.0,
+     "verification": "实际执行：(1) 用 Python ipaddress 逐条复算 192.0.2.200 匹配 /24、/25、/26、/0 四条表项（匹配数 = 4，最长前缀 = 192.0.2.192/26）、192.0.2.191 匹配的最长前缀为 192.0.2.128/25、删除 /26 后仍有 3 条表项匹配（不会无匹配丢弃），三组断言全部通过；(2) 先不看 answers 字段重判四选项真伪，得 {1,3}，与题面一致；(3) 解析结构检查：四段标记齐全（脚本计数 4/4），位置指代式表达正则扫描命中 0 处；(4) 引用方式检查：每个选项前 12 字在解析中检索，4/4 全部命中，确认按内容引用选项；(5) 长度泄答按两个口径复算为 1.55 与 1.25，均低于 1.6 阈值；(6) 四项互异性与 0 起始下标已脚本确认；(7) 基线/磁盘哈希用与 tools/check_phase2_ledger.py 相同的序列化方式重算，前后不同，确认本题确已改写。未做的：未编造纸书页码、未引用真题来源、未做真实路由器配置验证（无设备环境），故不写任何设备验证结果。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-18-cs-122-r2-q3",
+     "action": "重写",
+     "beforeHash": "68547231c0b3eb8138b2836dd56c62e1d4e2140ad5cdece96712c985c513a908",
+     "afterHash": "766674ba5194718c9d3fb5a9b005a8a32a67c1f18d9d3b5850211e373e19e747",
+     "problemCategory": "计算机网络·网络层·IPv4 分片触发条件与 DF/MF/偏移字段实算",
+     "changeSummary": "基线题是纯概念题「关于 IPv4 数据报分片的触发条件与边界，正确的是：」，四个选项为四句不带数值的规则罗列（每过路由器都分片／DF=1 时拆得更短／偏移以比特计且 MF 标第一片／超 MTU 且 DF=0 才分片），正确项是题干同义改写，且基线解析自述「答案由长度直接暴露」。改写后题面给出具体数据报与具体链路：一个总长 2000 字节（含 20 字节 IP 首部）、首部 DF=0、MF=0 的 IPv4 数据报要经过一条 MTU 为 1500 字节的链路，要求逐条判断的多选题：被分成 2 片且两片数据部分为 1480 字节与 500 字节（正确）、第二片的分片偏移字段值为 185 即从第 1481 个字节开始（正确）、第二片首部 DF 位被置为 1 以禁止后续再分片（错，DF 由源主机置位并被各片照抄）、分片后各片总长度字段仍为 2000 字节（错，两片总长分别是 1500 与 520）。每条都必须实算：数据部分 2000−20 = 1980，每片上限 1500−20 = 1480 且 1480 = 185×8 是 8 的整数倍，1980 = 1480 + 500，第二片偏移 1480÷8 = 185。解析改为【正确】【错项】【考点】【复习定位】四段，两条错项各配一组精确算式。四项长度 46／32／38／41 字，最长÷最短 1.44，正确项均值÷错项均值 1.15。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：第一步把题面给定的事实抄清——数据报总长 2000 字节，已含 20 字节 IP 首部，故数据部分共 1980 字节；首部 DF=0、MF=0；出链路 MTU=1500 字节。第一步算触发条件：总长 2000 > MTU 1500，且 DF=0（允许分片），两个条件同时满足，故必须分片。第二步算分片：每片首部仍占 20 字节，故每片数据部分上限 1500−20 = 1480 字节；1480 ÷ 8 = 185 是整数，满足非末片数据长度须为 8 的整数倍；1980 = 1480 + 500，恰好两片，数据部分分别是 1480 字节与 500 字节，片总长分别是 1500 与 520，判真。第三步算第二片偏移：第二片之前已有 1480 字节原始数据，1480 ÷ 8 = 185，故偏移字段值为 185，它从原始数据报的第 1481 个数据字节开始；配合 MF 位——第一片 MF=1（后面还有分片）、第二片 MF=0（这是最后一片），判真。第四步否掉「第二片首部 DF 位被置为 1」：DF 是源主机在原始数据报上置位的「不要分片」标志，逻辑上被各分片照抄，原始数据报 DF=0 故各片 DF 仍为 0；把 DF 置 1 的真实后果是让下游路由器在超 MTU 时直接丢弃并回送 ICMP 差错，而不是「禁止分片」，判假。第五步否掉「各片总长度字段仍为 2000 字节」：总长度字段记录的是本片首部加本片数据的字节数，分片后第一片 20+1480 = 1500、第二片 20+500 = 520，字段随片改变，目的主机正是靠各片总长与偏移把它拼回 2000 字节，判假。结论：正确选项序号集合 = {0, 2}。",
+     "optionTruthAfter": [
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "一致。题面 answers=[0,2] 与我独立重解得到的正确集合 {0,2} 相同；多选题命中 2 项、0 起始下标、四项互异（无同义重复），答案唯一确定。长度泄答按两个口径实测：最长选项 46 字÷最短选项 32 字 = 1.44；正确项平均 (46+38)/2 = 42 字÷错项平均 (32+41)/2 = 36.5 字 = 1.15，均低于 1.6 阈值，且本题是五题中泄答比最低的一题。解析四段（【正确】【错项】【考点】【复习定位】）齐全，逐项按内容引用了选项原文（四个选项前 12 字均在解析中出现，脚本核对 4/4），无位置指代（正则扫描命中 0 处）。",
+     "difficultyRationale": "考的是把分片的触发条件与三个字段的语义绑在一次具体实算上，而不是背三条定义。题面给足 2000 字节总长、20 字节首部、MTU 1500、DF=0、MF=0 五个初态，考生必须依次做：数据部分 1980 → 每片上限 1480 且检验 1480 是否为 8 的整数倍 → 1980 ÷ 1480 得 2 片并定出 1480/500 → 第二片偏移 1480÷8 = 185 → 配合 MF 位与总长度字段（1500 与 520）收尾。三个环节之间有依赖，第二步的 8 字节对齐检验若跳过，第三步的 185 与末片长度就都算不出来。干扰项的迷惑点是真实误解：「DF=1 以禁止再分片」把 DF 的语义方向记反了，「总长度字段仍为 2000」把首部字段当成了全报文属性，两者都不是一眼可见的荒谬项，必须靠「DF 由源主机置位并照抄」「总长字段按片填写」这两条机制才能否掉。选项长度拉平且错项长度反而最短，长度不提供线索。",
+     "currentKnowledgeUse": "当前知识 G3「明确分片的触发条件（超 MTU 且 DF=0）与 DF/MF/偏移字段语义」是本题主干且不可挂名：四个选项分别落在触发条件、偏移单位与取值、DF 的置位主体与后果、总长度字段按片填写四个子面上，G3 若不牢四项里至少两项会被选。范围落在 book.chapter「第4章 网络层」、book.section「「网络层与IPv4」全章：子网、CIDR、分片与转发的适用条件和易混点」的分片部分；manifest 的 book.pageNumbers 为 null、pageNote 写明未核实页码，故本条不引用页码。manifest 的 unverifiedFacts 已声明「DF=1 且超 MTU 时丢弃并回送 ICMP 差错」为通用 IPv4 行为表述、以教材表述为准，本题按该口径作答并在此标注。旧知识融合为空（manifest 中 q3 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空），故本条不写融合。",
+     "estimatedMinutes": 3.0,
+     "verification": "实际执行：(1) 用 Python 复算全部整数除法：数据部分 2000−20 = 1980、每片上限 1500−20 = 1480、1480 % 8 == 0 且 1480//8 = 185、1980 = 1480 + 500（故 2 片）、片总长 1500 与 520、末片数据 500 > 0，全部断言通过；(2) 先不看 answers 字段，按触发条件→分片→偏移→字段语义逐项重判，得 {0,2}，与题面一致；(3) 解析结构检查：四段标记齐全（脚本计数 4/4），位置指代式表达正则扫描命中 0 处；(4) 引用方式检查：每个选项前 12 字在解析中检索，4/4 全部命中，确认按内容引用选项；(5) 长度泄答按两个口径复算为 1.44 与 1.15，均低于 1.6 阈值；(6) 四项互异性与 0 起始下标已脚本确认；(7) 基线/磁盘哈希用与 tools/check_phase2_ledger.py 相同的序列化方式重算，前后不同，确认本题确已改写。未做的：未编造纸书页码、未引用真题来源、未做真实抓包验证（无设备环境），故不写任何抓包结果。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-18-cs-122-r2-q4",
+     "action": "重写",
+     "beforeHash": "d88ec46d1eb258feae03d9a44b94d305d45a4077fd4c7f8c528dbb7246ec5ba6",
+     "afterHash": "b48026fcf5b570c2558e46a2d724e2d4e1e49acbef3d239fc39d5eb4b713f072",
+     "problemCategory": "计算机网络·网络层·子网划分的双约束反解与块边界对齐",
+     "changeSummary": "基线题是单约束反解题「某子网需要容纳至少 100 台主机。满足这一需求的前提下，前缀最长可取：」，四个选项只有 /24、/25、/26、/27 四个前缀字面值，考生只需代一次 2^m−2 就能作答，阶段一审计判其为「难度贴线」并要求「增加一个约束维度并与知识点级 cs-122-a3 拉开（a3 是子网数+每子网主机数双约束，本题是单约束）」。本版据此重写为双约束题：某单位分到 10.88.0.0/21（共 2048 个地址），要划成 4 个等大子网块分给 4 个部门，每部门至少 300 台主机，各块连续排布且不跨出 /21。四个选项重写为四句带双约束的判断：掩码是 /23 且每块 2⁹−2 = 510 ≥ 300、/21 中恰好划 2² = 4 个 /23（正确）；也可以用 /22，因为每块 2¹⁰−2 = 1022 而 /21 中能划 2¹ = 2 个 /22，仍够分给 4 个部门（错，块数不够）；四个子网块依次是 10.88.0.0/23、10.88.2.0/23、10.88.4.0/23、10.88.6.0/23，恰好用完全部 2048 个地址（正确）；用 /24 时每块 2⁸−2 = 254 其实已足够满足 300 台（错，254 < 300）。答案由单选 [1] 改为多选 [0,2]，且两个错项分别只违反其中一个约束，逼考生把两个不等式都算出来。解析改为【正确】【错项】【考点】【复习定位】四段，两条错项各给精确数字。四项长度 74／71／76／55 字，最长÷最短 1.38，正确项均值÷错项均值 1.19。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：第一步把题面给定的事实抄清——地址块 10.88.0.0/21，2^(21−16)×256 = 32×256 = 2048 个地址；要求 4 个等大子网块、每块至少 300 台可用主机；各块连续排布且不跨出 /21。第二步先解主机数约束：每块主机位 m 位，可用地址 2^m−2，m=8 时 254 < 300 不够，m=9 时 510 ≥ 300 够，故 m ≥ 9。第三步解块数约束：从 /21 到 /23 是再借 2 位，可划 2² = 4 个 /23，正好 4 个块，满足 4 个部门。第四步验总量与边界：4×512 = 2048 与 /21 总量相等，无剩余也无溢出；/23 的块起点第三字节步进 2，四个块起点为 10.88.0.0、10.88.2.0、10.88.4.0、10.88.6.0，连续且按 2 的幂次对齐，落在 10.88.0.0/21 之内。两个约束同时成立的唯一掩码是 /23，判真；四个子网块的具体地址与「恰好用完 2048 个地址」这一陈述与上述推导一致，判真。第五步否掉「也可以用 /22」：/22 每块占 1024 个地址，主机数 2¹⁰−2 = 1022 ≥ 300 满足，但 2048 ÷ 1024 = 2，只能划出 2¹ = 2 个 /22，连 4 个部门的一半都分不出来，块数约束不满足，判假。第六步否掉「用 /24 足够」：/24 每块 2⁸−2 = 254 个可用地址，254 < 300，主机数约束不满足（虽然 /21 能划出 8 个 /24、块数够），判假。结论：正确选项序号集合 = {0, 2}。",
+     "optionTruthAfter": [
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      }
+     ],
+     "answerCheck": "一致。题面 answers=[0,2] 与我独立重解得到的正确集合 {0,2} 相同；多选题命中 2 项、0 起始下标、四项互异（四个选项分别对应不同掩码与不同约束违反方式，无同义重复），答案唯一确定。长度泄答按两个口径实测：最长选项 76 字÷最短选项 55 字 = 1.38；正确项平均 (74+76)/2 = 75 字÷错项平均 (71+55)/2 = 63 字 = 1.19，均低于 1.6 阈值。解析四段（【正确】【错项】【考点】【复习定位】）齐全，逐项按内容引用了选项原文（四个选项前 12 字均在解析中出现，脚本核对 4/4），无位置指代（正则扫描命中 0 处）。",
+     "difficultyRationale": "考的是双约束下的前缀反解，且两个约束必须同时成立。基线只有「≥100 台 → 前缀最长」一条链，一步代公式即得；本版要求同时解出「块数 2^k ≥ 4」与「每块 2^m−2 ≥ 300」两个不等式，再验第三个条件 2^k×2^m ≤ 2048 与块起点对齐，因此是三步而不是一步。两个错项被刻意设计成各只违反一个约束：/22 满足主机数却卡在块数（2 个不够 4 个部门），/24 满足块数却卡在主机数（254 < 300），考生若只算其中一个不等式就会误选，且必须真的把两个候选的块数都数出来才能定位错因。第三个条件也不白给：/23 的 4×512 恰好等于 2048 意味着这四块无缝铺满整个 /21，起点第三字节 0/2/4/6 连续对齐，这一句把「连续排布、不跨出 /21」的题面约束用到了具体地址上。选项长度拉平（最长÷最短 1.38），长度不提供线索。",
+     "currentKnowledgeUse": "当前知识 G4「用「2^m−2 ≥ 需求」反解最小主机位数与前缀长度」是本题主干且不可挂名：两个错项都精确落在这一步的算术结果上（2¹⁰−2 = 1022 与 2⁸−2 = 254），G4 若不牢考生会用「1022 看起来够大」或「/24 看起来够细」直接选错。此外用到同批 coreGoals 的 G1（块边界按 2 的幂次对齐，对应四个 /23 起点 0/2/4/6 的连续对齐判定）。范围落在 book.chapter「第4章 网络层」、book.section「「网络层与IPv4」全章：子网、CIDR、分片与转发的适用条件和易混点」的子网划分部分；manifest 的 book.pageNumbers 为 null，故本条不写页码。旧知识融合为空（manifest 中 q4 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空），故本条不写融合。",
+     "estimatedMinutes": 3.0,
+     "verification": "实际执行：(1) 用 Python 复算 2⁹−2 = 510 ≥ 300、2⁸−2 = 254 < 300、2¹⁰−2 = 1022、2² = 4 个 /23、4×512 = 2048 与 /21 总量相等、2048 // 1024 = 2（/22 只能划 2 个），全部断言通过；(2) 先不看 answers 字段，按主机数约束→块数约束→总量与对齐验算→逐个错项定位的顺序重判，得 {0,2}，与题面一致；(3) 解析结构检查：四段标记齐全（脚本计数 4/4），位置指代式表达正则扫描命中 0 处；(4) 引用方式检查：每个选项前 12 字在解析中检索，4/4 全部命中，确认按内容引用选项；(5) 长度泄答按两个口径复算为 1.38 与 1.19，均低于 1.6 阈值；(6) 四项互异性与 0 起始下标已脚本确认；(7) 基线/磁盘哈希用与 tools/check_phase2_ledger.py 相同的序列化方式重算，前后不同，确认本题确已改写。未做的：未编造纸书页码、未引用真题来源、未做真实配置下发验证（无设备环境），故不写任何设备验证结果。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-18-cs-122-r2-q5",
+     "action": "重写",
+     "beforeHash": "91decad503fb7d29a29e8c1530a13417c2f9f7a7cc1059f115f5ca89eb0d3370",
+     "afterHash": "c67a0e86b4c9c611d7acefd4ee37ba3a1d4030278bdd460ece3507f7923482e3",
+     "problemCategory": "计算机网络·网络层·直接/间接交付判定与 ARP 成帧前置条件",
+     "changeSummary": "基线题是单选概念题「主机地址为 172.16.5.34，掩码 255.255.255.224（/27），向 172.16.5.47 发送分组，转发方式的判定结果是：」，四个选项为「直接交付／交默认网关／广播／不是本机地址就丢弃」四句定性判断，阶段一审计判为「难度贴线」「两个干扰项明显无关」并要求「补上第二步推理并替换两个荒谬错项」。本版重写为四维多选题：主机 H 地址 192.168.30.66、掩码 255.255.255.192（/26）、默认网关 192.168.30.65，四个选项分别落在同子网直交（目的地址 192.168.30.100 落在 192.168.30.64/26 内，正确）、跨子网交网关（目的地址改为 192.168.30.200，正确）、误用目的 IP 构造帧的目的 MAC 且「无需先做 ARP」（错，同子网直交也要 ARP）、误以前 24 位相同即判同子网（错，/26 要求前 26 位相同）。基线的两个荒谬错项（向整个网络广播、非本机地址就丢弃）被整条替换为上述两条真实误解。解析改为【正确】【错项】【考点】【复习定位】四段，四个选项的判定各配一组按位与算式（66&192=64、100&192=64、200&192=192）。四项长度 46／49／61／64 字，最长÷最短 1.39，正确项均值÷错项均值 1.32。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：第一步抄清初态——H 的地址 192.168.30.66，掩码 255.255.255.192（/26），默认网关 192.168.30.65。第二步算 H 自己的网络地址：66 的二进制 01000010₂ 与掩码低六位 11000000₂ 相与得 01000000₂ = 64，故 H 在 192.168.30.64/26 内，该块地址范围 192.168.30.64—192.168.30.127，可分配主机地址 192.168.30.65—192.168.30.126，广播 192.168.30.127。第三步判定目的地址 192.168.30.100：100 的二进制 01100100₂ 与 11000000₂ 相与同样得 64，网络地址 192.168.30.64，与 H 相同，故同子网且 100 是合法主机地址，判定为直接交付，帧直接发给目的主机，不经默认网关，判真。第四步判定目的地址 192.168.30.200：200 的二进制 11001000₂ 与 11000000₂ 相与得 11000000₂ = 192，网络地址 192.168.30.192/26，与 H 的 192.168.30.64/26 不同，属跨子网，H 把帧交给本子网内的默认网关 192.168.30.65 由其转发，判真。第五步否掉「可以直接用目的 IP 地址构造帧的目的 MAC，无需先做 ARP」：帧首部的目的 MAC 是 48 位链路层地址，与 32 位 IP 地址格式不同，即使同子网直交，H 也必须先用 ARP 解析出目的主机的 MAC 才能成帧，判假。第六步否掉「以前 24 位相同即判同子网」：判定依据是掩码指定的位数，/26 要求前 26 位相同，前 24 位相同只是必要条件；192.168.30.200 与 H 的第四字节按 11000000₂ 相与分别得 192 与 64，网络地址不同，属不同子网，判假。结论：正确选项序号集合 = {2, 3}。",
+     "optionTruthAfter": [
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "true"
+      }
+     ],
+     "answerCheck": "一致。题面 answers=[2,3] 与我独立重解得到的正确集合 {2,3} 相同；多选题命中 2 项、0 起始下标、四项互异（四个选项分别落在直交/交网关/ARP 成帧/同网判据四个不同维度，无同义重复），答案唯一确定。长度泄答按两个口径实测：最长选项 64 字÷最短选项 46 字 = 1.39；正确项平均 (61+64)/2 = 62.5 字÷错项平均 (46+49)/2 = 47.5 字 = 1.32，均低于 1.6 阈值。解析四段（【正确】【错项】【考点】【复习定位】）齐全，逐项按内容引用了选项原文（四个选项前 12 字均在解析中出现，脚本核对 4/4），无位置指代（正则扫描命中 0 处）。",
+     "difficultyRationale": "基线的缺陷很具体：除正确项外的三个错项里有两个（向整个网络广播、不是本机地址就丢弃）根本不需计算即可排除，推理链只有「一次按位与 + 一次归属判断」。本版把两个荒谬错项换成两条真实误解（误用 IP 构造 MAC 且跳过 ARP、误以前 24 位判同网），并保留「直交 vs 交网关」这一条主线，四个选项分处四个维度，因此不能只凭一条规则勾一个。判定要真算：先要意识到 /26 要向第四段借 6 位、块边界在第四段按 64 对齐，才能把 66、100 归入 192.168.30.64/27… 准确说 192.168.30.64/26 而把 200 排除；再要能指出 192.168.30.65 落在本子网内故可作默认网关。其中「前 24 位相同」这条错因对应的是真实高频误解（学生常按 /24 的直觉判同网），必须自己按位与才能否掉，不能靠常识。选项长度拉平（最长÷最短 1.39），长度不提供线索。",
+     "currentKnowledgeUse": "当前知识 G5「以两地址按位与掩码的结果是否相等判定直接/间接交付」是本题主干且不可挂名：四个选项里有两个正确项的分野完全由按位与结果（64 对 64、64 对 192）决定，另有两条错项分别考 ARP 成帧前置条件与「同网判据取掩码位数而非固定 24 位」这两个必须靠 G5 的判定方式才能否掉的前提。范围落在 book.chapter「第4章 网络层」、book.section「「网络层与IPv4」全章：子网、CIDR、分片与转发的适用条件和易混点」的转发部分；manifest 的 book.pageNumbers 为 null，故本条不写页码。旧知识融合为空（manifest 中 q5 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空），故本条不写融合。",
+     "estimatedMinutes": 2.5,
+     "verification": "实际执行：(1) 用 Python ipaddress 与位运算复算：网络块 192.168.30.64/26、66 & 255.255.255.192 = 64、100 & 掩码 = 64（同子网且为合法主机地址）、200 & 掩码 = 192（跨子网）、可用主机区间 192.168.30.65—192.168.30.126，全部断言通过；(2) 先不看 answers 字段，按四维逐项重判，得 {2,3}，与题面一致；(3) 解析结构检查：四段标记齐全（脚本计数 4/4），位置指代式表达正则扫描命中 0 处；(4) 引用方式检查：每个选项前 12 字在解析中检索，4/4 全部命中，确认按内容引用选项；(5) 长度泄答按两个口径复算为 1.39 与 1.32，均低于 1.6 阈值；(6) 四项互异性与 0 起始下标已脚本确认；(7) 基线/磁盘哈希用与 tools/check_phase2_ledger.py 相同的序列化方式重算，前后不同，确认本题确已改写。未做的：未编造纸书页码、未引用真题来源、未做真实抓包或 ARP 观测（无设备环境），故不写任何抓包结果。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-07-02-english-vocab-keep-w26",
+   "kind": "task",
+   "nodeId": "english-129",
+   "taskId": "h6:english-vocabulary#keep#2027-W26",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-07-02-english-vocab-keep-w26-q1",
+     "action": "重写",
+     "beforeHash": "23d908a877f33069a6c69f56cdc7836cd3a1cb0245ea17baca7515c9109c50fa",
+     "afterHash": "468bf6d6e028ff8a61a09258be2f1570e4bc62b1ce86d81ef16cc41649e5c777",
+     "problemCategory": "难度低于中等｜答案由措辞直接暴露｜干扰项明显无关｜解析引用本卷词表外的例词｜词表为自编无法核已学范围",
+     "changeSummary": "设问由「unbelievable 的构成和意思是？」改为「四段拆解链中哪一步的判断依据与原句一致」，四个选项全部写成拆解链而非结论句。正确项要求同时说清 -able 的形容词功能（believe→believable「可相信的」）与 un- 的否定功能（得「难以置信的」），并用第1条原句「价格高得让人不敢相信」回句验证惊讶语气。三个错项换成三种可复原的真实误读：把 un- 读成语气加强（「非常可信」）、把否定读成对可信性的范围限定（以「价格有具体数额」推出价格可信、进而否掉 un-）、把 -able 读成「充满」。原首版解析引用的 invisible、hopeful 等词表外例词已全部删除，解析改为四段式并按内容引用选项。长度泄答比 1.01。",
+     "independentSolveAfter": "独立推导：believe（动词词基）＋-able（构成形容词「能够被……的」）→ believable「可相信的」；＋un-（否定前缀）→ unbelievable「难以置信的」。回句验证：第1条 \"The price of the old painting is unbelievable.\" 说的是价格高得让人不敢相信，与「难以置信」吻合，故「-able 把动词变成形容词「可相信的」，un- 再否掉它，得「难以置信的」，与句中惊讶语气一致」成立，正确集合 {1}。三条错项分别证伪：un- 是否定而非程度加强（程度用 very）；句中惊讶的是价格高低而非价格是否属实，「有具体数额」不能否掉 un-；-able 在 believable 中表「能够被……的」，「充满相信」在英语里不成立。独立结论 {1} 与 answers=[1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "believable 已是「可相信的」，再加 un- 只是把语气加强为「非常可信」，整词义不变",
+       "verdict": "false",
+       "why": "把 un- 当成程度成分：un- 是否定前缀，把整词义翻向相反方向；表示「非常」另用 very 一类程度词。首版解析点名的易误判「un- 表否定而非再次」在本题被换成「un- 表加强」这一同类真实误读。"
+      },
+      {
+       "text": "-able 把动词变成形容词「可相信的」，un- 再否掉它，得「难以置信的」，与句中惊讶语气一致",
+       "verdict": "true",
+       "why": "证据句（词表第1条）：believe→believable→unbelievable 三层顺序成立，-able 表「能够被……的」、un- 表否定；原句「价格高得让人不敢相信」的惊讶语气与「难以置信的」吻合。"
+      },
+      {
+       "text": "un- 作用于整词表示「不可相信」，但句中那幅画的价格有具体数额，说明这个价格是可信的",
+       "verdict": "false",
+       "why": "句意的落点是价格高得离谱（数量上的惊讶），不是「这个价格是否真实可信」的核实；价格有具体数额与「难以置信」并不冲突，un- 否定的是「可相信」这一评价。"
+      },
+      {
+       "text": "整词由 un-＋believe＋able 三段拼成，其中 -able 在此表「充满」，整词意为「充满相信」",
+       "verdict": "false",
+       "why": "后缀义错配：-able 在 believable 里表示「能够被……的」（可以相信的），不表「充满」；按「充满相信」去读，整词义在英语里不成立。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立推导的正确集合 {1} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 1.01（正确项 48 字 ÷ 错项平均 47.7 字）≤1.6；解析四段齐全（【正确】【错项】【考点】【复习定位】）且按内容引用四个选项，无位置指代（正则全文零命中）。",
+     "difficultyRationale": "关键推理有两步：先自己产出 believe→believable→unbelievable 的三层拆解并说出每层成分的功能，再把整词义拿回原句的惊讶语气上验证。为何不能靠背定义或代入：四个选项全是拆解链，没有一个直接写出「unbelievable＝难以置信的」这一答案，考生必须同时判定 -able 的功能、un- 的功能与整词—句意的一致性；首版那种「正确项自带完整答案」的路子已不存在。最有迷惑性的错误路径是「un- 读成语气加强」与「用价格有数额否掉 un-」——前者靠「程度用 very」才能排除，后者要靠分辨「数量惊讶」与「真伪核实」两种语义焦点才能排除，都不是荒谬项。选项长度拉平（47/48/43/53）后无长度线索可借。",
+     "currentKnowledgeUse": "当前知识 G1「能按『词基→后缀→前缀』逐层拆解 unbelievable 并回句验证词义」在本题主干起作用且不可挂名：不会逐层拆解就选不出，也不会回句验证就只能靠排除荒谬项猜。旧知识证据为空（mastery=0、attempts=0、无已完成任务），零融合符合规范。",
+     "estimatedMinutes": 1.2,
+     "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单（该工具报出的 3 处长度泄答属其他任务）；python tools/check_h6_difficulty_floor.py：本卷无违规条目；正则 `选项\\s*[0-3一二三四A-D]|第\\s*[0-3一二三四]\\s*(?:个)?选项` 对本卷五题解析全文零命中。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-07-02-english-vocab-keep-w26-q2",
+     "action": "重写",
+     "beforeHash": "9830b6b93088250043aea4b4a1cf33ed74558a0f0a8d03651f36c07675011b94",
+     "afterHash": "c4c67fcde8b910d92a959259f9f53fe569506946e0685e7785e4f81958fc7081",
+     "problemCategory": "难度低于中等｜答案由措辞直接暴露｜干扰项明显无关｜解析引用本卷词表外的例词｜词表为自编无法核已学范围",
+     "changeSummary": "设问由「incorrect 的构成和意思是？」改为「前缀义＋词性＋整词义」三层联合判断，四个选项都是对同一句中 incorrect 的完整处理方案。正确项必须同时判定 in- 是否定前缀、incorrect 在 are 后作表语因而是形容词、整词义为「不正确的」三层。错项全部重写为靠位置才能排除的真实误解：把 are 后的表语误判成名词同位语、误判成 some answers 的后置定语；另一条保留「in- 表向内」的读法但改写为「整词意为校对进去的、incorrect 是动词」，因动词不能作 be 动词后的表语而被排除。原首版解析引用的 invisible 例词已删除。长度泄答比 0.88（正确项不是最长）。",
+     "independentSolveAfter": "独立推导：correct 是形容词「正确的」，加否定前缀 in- 得 incorrect「不正确的」；第2条 \"Some answers on the sheet are incorrect.\" 中 incorrect 紧跟 are 之后作表语，are 后接的是主语补语，不是同位语也不是宾语，故 incorrect 在此是形容词。因此「in- 是否定前缀，incorrect 在 are 后作表语，是形容词，意为「不正确的」」成立，正确集合 {3}。三条错项证伪：动词不能作 are 后的表语且句中无校对动作；同位语须跟在名词后面（the answers, incorrect），本句结构放不进；some answers 已被 on the sheet 限定作主语，无位置再让 incorrect 作后置定语。独立结论 {3} 与 answers=[3] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "in- 在此表「向内」，整词意为「校对进去的」，incorrect 在句中是动词",
+       "verdict": "false",
+       "why": "两处错：动词不能作 be 动词后的表语（are 之后的 incorrect 是表语）；且句意只是在判断答案对错，没有任何校对动作，整词义与「校对」无关。"
+      },
+      {
+       "text": "in- 是否定前缀，但 incorrect 在此是名词，作 some answers 的同位语，意为「错误答案」",
+       "verdict": "false",
+       "why": "句法位置错：同位语要跟在名词后面（the answers, incorrect），are 之后的成分只能是表语，本句放不进同位语；「错误答案」这一整词义来自「不正确的那些答案」，incorrect 本身只贡献「不正确的」。"
+      },
+      {
+       "text": "in- 是否定前缀，incorrect 意为「不正确的」，但它在句中作 some answers 的后置定语",
+       "verdict": "false",
+       "why": "位置与结构双错：some answers 已被介词短语 on the sheet 限定并作主语，句中没有位置再让 incorrect 作其后置定语；are 之后的成分只能是表语。"
+      },
+      {
+       "text": "in- 是否定前缀，incorrect 在 are 后作表语，是形容词，意为「不正确的」",
+       "verdict": "true",
+       "why": "证据句（词表第2条）：correct 加否定前缀 in- 得 incorrect「不正确的」；are 之后的表语位直接确定它的形容词身份，三层判断同时成立。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立推导的正确集合 {3} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 0.88（正确项 44 字 ÷ 错项平均 50 字）≤1.6；解析四段齐全且按内容引用四个选项，无位置指代。",
+     "difficultyRationale": "关键推理是把三层（前缀义、词性、整词义）绑在一句里同时判定，其中词性必须靠「are 后只能接表语」这一句法事实拿下。为何不能靠背定义或代入：首版把「in- 表否定，意为不正确的」整句写在正确项里，考生只需挑一个不荒唐的；现在四个选项都给出完整的处理方案，要选对必须真的把位置证据用上。最有迷惑性的错误路径是「名词同位语」与「后置定语」这两条——它们都把 incorrect 放到 some answers 一侧，只有知道 be 动词后的成分是表语、且 some answers 已被 on the sheet 限定，才能分别排除；「in- 表向内」一条则是首版的真实前缀误读，改写后仍需靠「动词不能作表语」排除。",
+     "currentKnowledgeUse": "当前知识 G2「能确认 in- 的否定用法（incorrect）」在本题主干起作用且不可挂名：前缀义认错、词性认错、整词义认错三者都会导致选错，必须三层同时成立。旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 1.2,
+     "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单；python tools/check_h6_difficulty_floor.py：本卷无违规条目；位置指代正则对本卷解析全文零命中。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-07-02-english-vocab-keep-w26-q3",
+     "action": "重写",
+     "beforeHash": "18f3bbbbc99aa4a8ddba7536670df320ee9192ff4faa8ce94c348fbf8624c63e",
+     "afterHash": "1b06d790520069c08bb682a18e6d54e6ca6a3ae5265700dad3374e08139c4118",
+     "problemCategory": "难度低于中等｜答案由措辞直接暴露｜干扰项明显无关｜词表为自编无法核已学范围",
+     "changeSummary": "设问由单词构词题改为两词对照题：把第3条 reuse 与第4条 rewrite 放进同一情境，四条选项全部在「re- 的含义是什么」上分岔。正确项要求用两句各自的目的状语共同支持「两处 re- 都表再次」；三个错项换成有迷惑性的读法：两处都表「向后」、re- 只表示动作方向与是否重复无关、reuse 表「再次」而 rewrite 表「反过来」。首版的两个荒谬错项（「rewrote 的拼写说明 re- 是过去式标记」「与 recycle 完全同义、只能指回收垃圾」）已删除。解析改为四段式并按内容引用选项、逐项引用两处原句。长度泄答比 1.07。",
+     "independentSolveAfter": "独立推导：第3条 \"We reuse glass jars to store spices.\" 的目的状语 to store spices 说明玻璃罐先前用过、现在「再」拿来装调料 → reuse 的 re- 表「再次」；第4条 \"She rewrote the last paragraph to make it clearer.\" 的目的状语 to make it clearer 说明末段原来就有一版、现在「又」写一遍求更清楚 → rewrite 的 re- 同样表「再次」。两句线索合起来支持同一判断，正确项成立，正确集合 {0}。三条错项证伪：rewrite 的词义就是「重写」、rewrote 是「又写了一遍」，没有「反过来写」；两句的目的状语都是往前推进（用来装调料、为了更清楚）而非回退；use 与 write 都是一次性动作，reuse 与 rewrite 相对它们的增量正是 re- 带来的「再一次」。独立结论 {0} 与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "两处 re- 都表「再次」：reuse 把罐子再用来装调料，rewrite 把段落重写一遍求更清楚",
+       "verdict": "true",
+       "why": "证据句（词表第3、4条）：to store spices 与 to make it clearer 两条目的线索分别把罐子与段落指为「先前有过、现在再来一次」，共同支持两处 re- 同表「再次」。"
+      },
+      {
+       "text": "reuse 的 re- 表「再次」，rewrite 的 re- 表「反过来」，两处含义并不相同",
+       "verdict": "false",
+       "why": "rewrite 的词义就是「重写」，rewrote 是「又写了一遍」，英语里没有「反过来写」这层意思；两处 re- 同义，不能靠「含义不同」把 rewrite 单独拆出去。"
+      },
+      {
+       "text": "两处 re- 都表「向后」：reuse 是把罐子退回，rewrite 是把段落往回写",
+       "verdict": "false",
+       "why": "两句的目的状语都不指向回退：to store spices 是「用来装调料」而非退回，to make it clearer 是「为了更清楚」，方向都是往前改。"
+      },
+      {
+       "text": "两处 re- 只表示动作的方向，与动作是否重复无关，故 reuse 与 rewrite 意思相近",
+       "verdict": "false",
+       "why": "把 re- 的作用看偏：reuse 与 use、rewrite 与 write 的差别全在「再一次」这一层，正是 re- 带来的重复义，而非方向；且 reuse（再使用）与 rewrite（重写）本就不等价。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导的正确集合 {0} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 1.07（正确项 49 字 ÷ 错项平均 45.7 字）≤1.6；解析四段齐全且按内容引用四个选项，无位置指代。",
+     "difficultyRationale": "关键推理是把两句的语境线索合起来支持一个判断，并同时排除「向后」「只是方向」「rewrite 表反过来」三种读法。为何不能靠背定义或代入：题面不再问「reuse 是什么意思」这种查表题，四个选项都指向 re- 的语义层，考生必须自己从两条目的状语里读出「再一次」；只背一条「re- 表再次」也不够，还要用目的状语排除反向读法与方向读法。最有迷惑性的错误路径是「rewrite 表反过来」（只看 rewrote 的形式容易联想「回写」）与「只表示方向」这两种——前者要靠 rewrite 的词义与句意共同否掉，后者要靠 use/write 与 reuse/rewrite 的语义增量对比才能否掉，都不能靠荒谬性排除。",
+     "currentKnowledgeUse": "当前知识 G2「能确认 re- 的『再次』用法（reuse）」在本题主干起作用且不可挂名：必须由两句语境线索自己产出结论，并排除三个方向性误读。旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 1.3,
+     "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单；python tools/check_h6_difficulty_floor.py：本卷无违规条目；位置指代正则对本卷解析全文零命中。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-07-02-english-vocab-keep-w26-q4",
+     "action": "重写",
+     "beforeHash": "886b7c8327570b3c5d271d19ae4ade25d5713c164bfdc508752f5325775bb853",
+     "afterHash": "8053debd5716d0c28521a26ef03ea2a2ca623950993dfd173f4b8404101907f9",
+     "problemCategory": "难度低于中等｜答案由措辞直接暴露｜干扰项明显无关｜词表为自编无法核已学范围",
+     "changeSummary": "设问由单词构词题改为两词对照题：自编第7条 careless 语境句 \"The careless child broke the cup.\" 补入词表 L，与第6条 carelessly 对照。正确项必须靠两处句法位置分别认定词性——第7条 careless 在名词 child 之前作定语（形容词），第6条 carelessly 在动词 left 之前作状语（副词）。错项换成两种真实误解：把 -less 与比较级 less 混为一谈（都表「较少」）、把 -ly 读成改义（由「粗心」变「礼貌」）；另保留一条位置型错项（两词都是副词）。首版解析引用的 hopeful 例词已删除。词表 L 由 6 条扩为 7 条，新增条目为自编语境句，已如实标注。长度泄答比 1.22。",
+     "independentSolveAfter": "独立推导：care（关心）＋-less（没有……的）→ careless「粗心的」；＋-ly（把形容词变成副词）→ carelessly「粗心地」。第7条 \"The careless child broke the cup.\" 中 careless 位于名词 child 之前作定语 → 形容词；第6条 \"He carelessly left the door unlocked all night.\" 中 carelessly 位于动词 left 之前作状语 → 副词；两处位置共同确定「careless 是形容词、在第7条中作定语修饰 child；carelessly 是副词、在第6条中修饰 left」成立，正确集合 {2}。三条错项证伪：第7条 careless 前面是名词 child 而非动词（该句动词是 broke），「都在动词之前」不成立；-less 是后缀表「没有……的」，less 是比较级原级表「较少」，词性与义项都不同；-ly 只把形容词转成副词、不给词基本身换义，「由粗心变礼貌」在英语里不成立。独立结论 {2} 与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "careless 与 carelessly 都是副词，因为两句里它们都出现在动词之前",
+       "verdict": "false",
+       "why": "位置事实错：第7条里 careless 出现在名词 child 之前而不是动词之前（该句动词是 broke）；同一词形也不可能靠位置既是定语又是副词。"
+      },
+      {
+       "text": "careless 中的 -less 与 less 意思相同，都表示「较少」，故 careless 即「关心得较少」",
+       "verdict": "false",
+       "why": "后缀与比较级混淆：-less 是后缀、表「没有……的」（粗心的＝没有关心的），less 是比较级原级、表「较少」，两者词性与义项都不同；「关心得较少」在句中也不成立。"
+      },
+      {
+       "text": "careless 是形容词，在第7条中作定语修饰 child；carelessly 是副词，在第6条中修饰 left",
+       "verdict": "true",
+       "why": "证据句（词表第6、7条）：the careless child 的定语位确认 careless 为形容词；carelessly left 的状语位确认 carelessly 为副词；两个位置证据与三层构词（care→careless→carelessly）一致。"
+      },
+      {
+       "text": "-ly 使 carelessly 的词义由「粗心」变为「礼貌」，故第6条说的是礼貌地离开",
+       "verdict": "false",
+       "why": "-ly 只把形容词转成副词，不给词基本身换上别的词义；第6条说的是粗心地让门整夜没锁，「礼貌」这层意思不来自 -ly。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导的正确集合 {2} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 1.22（正确项 58 字 ÷ 错项平均 47.7 字）≤1.6；解析四段齐全且按内容引用四个选项，无位置指代。",
+     "difficultyRationale": "关键推理是三层构词加两处句法位置的联合：位置分别定词性，后缀义定「没有」还是「较少」，-ly 的功能定它只管词性不管词义。为何不能靠背定义或代入：首版的错项「关心得较少地」在句中根本不通、可以一句话排除，本轮换成 -less 与 less 的真实混淆（两者确实都出现在 careless 的字面上），必须知道 -less 是后缀、less 是比较级原级才能排除；-ly 改义那条同样是真实的形近误解。最有迷惑性的错误路径是「都是副词」——它靠一个似是而非的位置印象成立，只有真去比对第7条里动词是 broke、careless 前面是名词 child，才能排除。",
+     "currentKnowledgeUse": "当前知识 G3「能逐层拆解 care→careless→carelessly 并区分 -less 与 -ly 的功能」在本题主干起作用且不可挂名：-less 与 less 的区分、-ly 的功能边界，两处句法位置的判定，三者缺一都选不出。旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 1.3,
+     "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单；python tools/check_h6_difficulty_floor.py：本卷无违规条目；位置指代正则对本卷解析全文零命中。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-07-02-english-vocab-keep-w26-q5",
+     "action": "重写",
+     "beforeHash": "3e3c96195d9a41cef1fbf0f7ee2d1ab402b926d776fc770638e1369e8726f486",
+     "afterHash": "fafade5dcf5c399620f853ea3c9103d03cc5003e428410f3a82e644e14422bc3",
+     "problemCategory": "多选三真一假型｜干扰项明显无关｜解析用位置指代（正确项0/1/2、错误项3）｜与本卷q1-q4信息重复｜与同节点w21同一模板",
+     "changeSummary": "首版 q5 是「三个词各是什么词性」的静态归类，三个正确项都只支撑同一结论、第四项是「artist 与 painter 可无条件互换」的荒谬项，且解析通篇用「正确项 0/1/2、错误项 3」位置指代、正确项结论在 q2、q3 解析里已先行给出。本轮改为多选且两个正确项落在不同维度：-ist 使 art 获得指人能力（artist 由 art 加 -ist 构成、去掉 -ist 的 art 不能指人）、rewrote 是 re- 加 write 的过去式 wrote（词尾 i→o 标记过去时、re- 不表时态）。两个错项换成可判定的具体误解：artist 是动词作 painted 的施事、artist 与 rewrote 都是名词。解析改为四段式并按内容引用选项，彻底去掉位置指代。答案位置由首版 [0,1,2] 改为 [0,2]。长度泄答比 1.21。",
+     "independentSolveAfter": "独立推导：第5条 \"The artist painted a large mural on the wall.\" 中 artist 由 art（艺术）加 -ist（从事某领域的人）构成，-ist 是让 art 从抽象的「艺术」变成能指人的「艺术家」的关键成分，故「artist 由 art 加 -ist 构成，-ist 表从事某领域的人，去掉 -ist 的 art 不能指人」成立；第4条 \"She rewrote the last paragraph to make it clearer.\" 中 rewrote = re- + wrote（write 的过去式），write→wrote 靠词尾元音 i→o 标记过去时，re- 承担「再写一遍」的重复义而非时态，故第二条成立。正确集合 {0,2}。两条错项证伪：artist 位于 The 之后作主语中心词，若是动词则「The + 动词」缺主语中心词、句子不成立，且 -ist 是表人后缀给出名词身份；rewrote 由动词 write 变来、在句中作谓语（She rewrote…），i→o 只标记过去式不把它变成名词。独立结论 {0,2} 与 answers=[0,2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "第5条 artist 由 art 加 -ist 构成，-ist 表「从事某领域的人」，去掉 -ist 的 art 不能指人",
+       "verdict": "true",
+       "why": "证据句（词表第5条）：The artist painted… 中 artist 作主语中心词，靠 The 之后的位置与 -ist 表人两层证据认定；正因 -ist 才能指人，去掉它的 art 只能指「艺术」这门抽象事物。"
+      },
+      {
+       "text": "第5条 artist 由 art 加 -ist 构成，-ist 表「从事某领域的人」，但 artist 在句中是动词，作 painted 的施事",
+       "verdict": "false",
+       "why": "词性与句法位置双错：带表人后缀的 artist 是名词，句中位于定冠词 The 之后、谓语 painted 之前作主语中心词；若它是动词，「The + 动词」就缺主语中心词，句子根本不成立。"
+      },
+      {
+       "text": "第4条 rewrote 是 re- 加 write 的过去式 wrote，词尾由 i 变 o 是过去式的标志，re- 本身不表时态",
+       "verdict": "true",
+       "why": "证据句（词表第4条）：re+wrote=rewrote，write 变 wrote 的词尾 i→o 正是过去式标志，re- 承担的仍是「再写一遍」的重复义；这一条与前一条落在不同维度（词缀造指称能力 vs 词尾标时态），须分别判断。"
+      },
+      {
+       "text": "第5条 artist 与第4条 rewrote 都是「词基加词缀」构成的名词，故 rewrote 在句中也作主语",
+       "verdict": "false",
+       "why": "把构词方式直接等同于词性：rewrote 由动词 write 变来、在句中作谓语（She rewrote…），i→o 只标记它已是过去式，不把它变成名词；artist 是名词则靠 The 之后的主语中心词位与 -ist 表人认定。"
+      }
+     ],
+     "answerCheck": "answers=[0,2] 与独立推导的正确集合 {0,2} 一致；多选 2 项（在 2–3 区间内）、0 起始下标、四项互异；长度泄答比 0.98（正确项平均 63 字 ÷ 错项平均 64 字）≤1.6；解析四段齐全且按内容引用四个选项，无位置指代（首版的「正确项 0/1/2、错误项 3」写法已彻底删除）。",
+     "difficultyRationale": "关键推理是「同一个词缀功能与词性判定必须分开落到两个不同维度」：-ist 决定能否指人（造名词能力），词尾 i→o 只标过去时（不改变词性），而 rewrote 的词性由谓语位定、artist 的词性由主语中心词位定。为何不能靠背定义或代入：两个正确项分属造词能力与时态标记两轴，背一条「-ist 表人」只能答对一半，背一条「过去式变元音」也只覆盖另一半；答对必须分别说清理由。最有迷惑性的错误路径是「artist 是动词」（靠 art 兼作动词「绘画」的联想）与「rewrote 是名词」（把「词基加词缀」直接读成名词）——前者要靠 The 之后的主语中心词位排除，后者要靠 She rewrote… 的谓语位与 i→o 的功能排除，都不是荒谬项。",
+     "currentKnowledgeUse": "当前知识 G1「能按『词基→后缀→前缀』逐层拆解并回句验证词义」在本题主干起作用（-ist 与词尾的逐层拆解）、G2「re- 的『再次』用法」在 rewrote 一条上起作用（re- 不表时态）、G4「按二轮巩固要求复看薄弱点与已有错题，不编造错题」体现为只取本词表自编语境句作素材、不引入新词。旧知识证据为空，零融合符合规范。",
+     "estimatedMinutes": 1.8,
+     "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单；python tools/check_h6_difficulty_floor.py：本卷无违规条目；位置指代正则 `选项\\s*[0-3一二三四A-D]|第\\s*[0-3一二三四]\\s*(?:个)?选项` 对本卷五题解析全文零命中（首版 q5 的「正确项 0/1/2、错误项 3」已不存在）。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-01-07-cpp-keep-w1",
+   "kind": "task",
+   "nodeId": "cpp-067",
+   "taskId": "h6:cpp#keep#2027-W1",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-01-07-cpp-keep-w1-q1",
+     "action": "重写",
+     "beforeHash": "30b876e0a8761853a85c3485059dd3dec2370c045aea1b7634eaeb085b332a4d",
+     "afterHash": "1e4ebf1687478e1cc5d0a49abd05d2282836c6befe847d9690c0a3f7574cee55",
+     "optionTruthAfter": [
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "false"
+      }
+     ],
+     "problemCategory": "C++·表达式求值·运算优先级与整数除法语义",
+     "changeSummary": "基线题是单选「以下程序（C++17）编译运行后的输出是：int x = 12, y = 5; cout << x - y * 2」，只有一个乘减二元表达式，正确项是「2（乘法优先：12 - (5*2) = 12 - 10）」，基线解析虽已四段化但考点只有一个「乘法先于减法」，难度为 1。改写后题面换成混合表达式 int a = 17, b = 5; cout << a / b * 2 + a % b，考点实质由「单一优先级」换成「整数除法截断 + 乘除同级左结合 + 取余语义」三件事叠加；干扰项也整体换机制：「10（把 17/5 当成进位得 4……）」是截断方向错、「3（把 a/b*2 当成 a/(b×2)……）」是结合方向错、「9（把 17%5 也当成 17/5 的商 3 来相加……）」是 % 与 / 语义混淆，不再是基线那种「丢变量/跳过运算」的凑数错项。选项长度 40／38／44／37 字，泄答比 1.189。解析改为【正确】【错项】【考点】【复习定位】四段，并把真实编译运行结果（输出 8）写入。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：第一步定优先级——/ 与 % 同属乘除级，高于 +，先算；/ 与 * 同级，按从左到右左结合。第二步定整数语义——a 与 b 都是 int，a/b 走整数除法，向零截断，17/5=3；a%b 取余，17%5=2。第三步按序求值——a/b 得 3，3×2 得 6，a%b 得 2，末项 6+2=8。第四步逐项核对：「8（17/5 整除得 3，3×2 得 6，17%5 得 2，6 加 2 得 8）」与上述逐步求值完全一致，判真；「10（把 17/5 当成进位得 4，4×2 得 8，再加余数 2 得 10）」错在整数除法不是进位，17/5 只能是 3，判假；「3（把 a/b*2 当成 a/(b×2)，17/10 整除得 1，再加余数 2 得 3）」错在 / 与 * 同级必须左结合，不能先算 b×2，判假；「9（把 17%5 也当成 17/5 的商 3 来相加，6 加 3 得 9）」错在 % 取余不取商，判假。结论：正确选项序号集合 = {0}。",
+     "answerCheck": "一致。题面 answers=[0] 与我独立重解得到的正确集合 {0} 相同；单选恰 1 项、0 起始下标、四项互异（8／10／3／9 互异，且四者的括号说明各自对应不同错因、无同义重复），答案唯一确定不依赖措辞或长度线索。长度泄答实测：最长 44 字、最短 37 字，比值 1.189 ≤ 1.6 阈值，正确项 40 字既不是最长也不是最短。解析四段（【正确】【错项】【考点】【复习定位】）齐全，四个选项的原文（含括号内的推算过程）被逐条整段引用，无「选项 A/B」「第一项」式位置指代（正则扫描位置指代式表达命中 0 处）。",
+     "difficultyRationale": "考的不是「乘法优先」这一条规则，而是三条规则叠在同一个表达式里后的复合判定：整数除法向零截断（不是四舍五入也不是取小数）、/ 与 * 同级左结合、% 取余不取商。三个错项分别卡在这三处，且都不能靠「这条明显荒谬」排除：「10」用的是四舍五入进位这一在小学整数除法里就有的错误习惯，只是被大量学生带进 C++；「3」用的是先乘后除的直觉习惯，数学里先乘后除往往也对，只有在 / 与 * 同级时才会错；「9」用的是「余数与商搞混」，是初学阶段最常见的读题错误。选项被拉平到 37—44 字，长度不泄露答案，考生必须自己在草稿上分两级（先乘除级、再加减级）并对每一步判整数语义，才能得到唯一答案，属于基本运算但要求分步建模的中等档题。",
+     "currentKnowledgeUse": "当前知识 G1「按运算优先级追踪表达式求值（乘法先于减法）」是本题主干且不可挂名：改写后虽然去掉了单纯的乘减二元式，但 G1 的方法（先定优先级、再定结合方向、最后按类型求值）正是解开本题唯一路径，基线那种「背一条规则」的知识水平不足以区分四个错项。范围落在 book.chapter「C++ 基础与独立编程」、book.section「「编译运行与输入输出」小节：运算求值、变量赋值与输入输出过程追踪」的运算求值部分；manifest 未核实纸书页码、pageNumbers 为 null，本条不引用页码。旧知识融合为空（manifest 中 q1 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空），无已学依据可引，故不写融合。",
+     "estimatedMinutes": 1.5,
+     "verification": "实际执行：(1) 用 g++ 8.1.0 (x86_64-posix-seh-rev0, MinGW-w64) -std=c++17 -Wall -Wextra 编译 build/p2r49/q1.cpp，退出码 0、无警告，运行输出 8，与题面正确项一致；(2) 先不看 answers 字段，按「/ % 高于 +、/ 与 * 同级左结合、整数除法向零截断、% 取余」逐项重判四个选项真伪，得 {0}，与题面一致；(3) 解析结构检查：本题【正确】【错项】【考点】【复习定位】四段标记齐全（脚本计数 4/4），正则扫描「选项A／A项／第一项／前一项」等位置指代式表达命中 0 处；(4) 引用方式检查：取每个选项前 12 字在解析中检索，4/4 全部命中，确认解析按内容引用选项；(5) 长度泄答复算 44 ÷ 37 = 1.189，低于 1.6 阈值；(6) 四项互异性、0 起始下标、答案项数与题型一致均已脚本确认。未做的：未编造纸书页码、未引用真题来源、未做难度实测抽样（无答题数据），难度只作估计。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-07-cpp-keep-w1-q2",
+     "action": "重写",
+     "beforeHash": "50e8541103303aafcdec73dde91f4edf5fa4a2db1316e874fd81c2838e0564de",
+     "afterHash": "7fa277a696d0c4bad08ee24a15230469e1b6140995c376691eb5fbcf9bc0e424",
+     "optionTruthAfter": [
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "false"
+      }
+     ],
+     "problemCategory": "C++·输入输出过程追踪·cin 提取与流指针停位",
+     "changeSummary": "基线题是单选「以下程序（C++17）编译运行时从键盘输入 9（回车确认），输出是：int n; cin >> n; cout << n + 3」，正确项「12（读入 9 存入 n，输出 n+3 的和）」，考点只有「cin 读一个整数再加 3」，难度为 1，三个错项是「原样回显／拼接成 93／只输出常量 3」这类低价值错项。改写后题面给出输入「4.7 3」，程序换成 int a; double b; cin >> a >> b; cout << a + b；考点实质由「读一个整数」换成「连续两次提取在同一个流上的停位问题」：整数提取取走数字 4 后停在小数点上，随后的 double 提取只跳过空白、不跳过小数点，于是读出 .7 得 0.7，末尾的 3 根本没被读到。干扰项整体换成三种真实机制误解：「7（整数提取把 4.7 整体读走并截断成 4，下一次提取接着读到 3）」、「0.7（认为整数提取遇到小数点就整段失败，a 被置为 0）」、「4（认为 double 不能以小数点开头，第二次提取失败使 b 被置为 0）」。选项长度 56／45／45／48 字，泄答比 1.244。解析改为四段并写入实测读数。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：先按标准规则推流的位置——对 int 的 >> 提取从输入流里取出可选符号后连续的十进制数字，遇到小数点这类不属于整数的字符即停止，已取走的数字 4 有效，小数点留在流中且该次提取成功；随后对 double 的 >> 提取按标准只跳过空白字符，而流的当前位置正是那个小数点，小数点不属于空白，于是提取从当前位置开始读出 .7，double 允许以小数点开头，转换为数值是 0.7，本次提取同样成功；输入里剩下的 3 无人读取（程序只用两次提取）。因此 a=4、b=0.7，a+b 由 int 4 提升为 double 后得 4.7，cout << a + b 输出 4.7。逐项核对：「4.7（整数提取只读走数字 4，余下的 .7 被下一个 double 读成 0.7，4 加 0.7 得 4.7）」与推演一致，判真；「7（整数提取把 4.7 整体读走并截断成 4，下一次提取接着读到 3，4 加 3 得 7）」错在整数提取不吞小数点、流停在小数点上，第二次提取拿到的是 .7 而非 3，判假；「0.7（认为整数提取遇到小数点就整段失败，a 被置为 0，再读到 0.7 相加得 0.7）」错在整数提取是成功的（a=4），只有提取完全失败才会把目标置 0，判假；「4（认为 double 不能以小数点开头，第二次提取失败使 b 被置为 0，4 加 0 得 4）」错在 .7 是合法浮点写法，提取成功得 0.7，判假。结论：正确选项序号集合 = {0}。",
+     "answerCheck": "一致。题面 answers=[0] 与我独立重解得到的正确集合 {0} 相同；单选恰 1 项、0 起始下标、四项互异（4.7／7／0.7／4 四个数值互不相同，说明文字分别对应四种不同机制），答案唯一确定。长度泄答实测：最长 56 字（正确项）、最短 45 字，比值 1.244 ≤ 1.6 阈值。解析四段（【正确】【错项】【考点】【复习定位】）齐全，四个选项原文整条引用，无位置指代。正确项本身是四项里最长的一个（56 字），但只比最短项多 11 字、比第二长项少 8 字，长度不构成可用的解题线索（三个错项长度分布在 45—48 字之间）。",
+     "difficultyRationale": "考的是 cin 提取语义里最容易被「输入是一个整体字符串」的直觉掩盖的一段：提取是按目标类型逐字符进行的，遇到类型不接受的字符就停下并把已取部分交出去，流指针随之停位；下一步提取从停位处继续，且只跳过空白。三个错项恰好覆盖三种典型误解——把数字连同小数点一起吞掉、把「遇到非法字符」误解为「整段失败并置 0」、以及不知道浮点字面量允许以小数点开头；这三条都是初学阶段真实会犯的错，不是编造的荒唐说法，而否掉它们必须先在心里模拟流指针的位置，而不是背「cin 会跳过空白」这一条规则。选项拉平到 45—56 字，长度不给线索；题目给的输入串只有 5 个字符却需要两段提取推理，属于本卷最难的一题（manifest 难度记 3）。",
+     "currentKnowledgeUse": "当前知识 G2「追踪 cin 读入与表达式求值、cout 输出的全过程」是本题主干且不可挂名：G2 的「全过程」二字决定了必须分段模拟提取过程，若只知道「cin 能读一个整数」就只能排除两个错项，剩下的 4.7 与 0.7 无法区分。本题用到的当前知识还有同批 coreGoals 中 G1 的前置结论（int 与 double 参与算术时的类型提升，决定 4 + 0.7 输出 4.7 而非 4）与 G4 的求值环节（cout << 求值结果）。范围落在 book.chapter「C++ 基础与独立编程」、book.section「「编译运行与输入输出」小节：运算求值、变量赋值与输入输出过程追踪」的输入输出部分；manifest 未核实纸书页码、pageNumbers 为 null，本条不引用页码。旧知识融合为空（manifest 中 q2 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空），无已学依据可引，故不写融合。",
+     "estimatedMinutes": 2,
+     "verification": "实际执行：(1) 用 g++ 8.1.0 -std=c++17 -Wall -Wextra 编译 build/p2r49/q2.cpp（退出码 0、无警告）与探针 build/p2r49/q2_probe.cpp（把 a、b 分别打印，退出码 0）；(2) 以文件重定向方式喂入输入「4.7 3」，探针读到 a=4 b=0.7 sum=4.7，题面程序输出 4.7；换输入「3 4.7」得 a=3 b=4.7 sum=7.7，确认行为随输入而变、非固定输出；(3) 先不看 answers 字段，按「整数提取停位、double 只跳过空白、.7 是合法浮点」逐项重判四个选项真伪，得 {0}，与题面一致；(4) 解析结构检查：四段标记齐全（脚本计数 4/4），位置指代式表达正则扫描命中 0 处；(5) 引用方式检查：每个选项前 12 字在解析中命中 4/4；(6) 长度泄答复算 56 ÷ 45 = 1.244，低于 1.6 阈值；(7) 四项互异性、0 起始下标、答案项数与题型一致已脚本确认。未做的：未编造纸书页码、未引用真题来源、未做难度实测抽样（无答题数据），难度只作估计。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-07-cpp-keep-w1-q3",
+     "action": "重写",
+     "beforeHash": "fd97764eb1ff68e95643e9354fe4e7339cbd6215e7e1d317e27b3ddeeae262b5",
+     "afterHash": "9934473e23e5a4e19a8c44fc16f25673c045eecb96312d945e1e2978b8d47be5",
+     "optionTruthAfter": [
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "false"
+      }
+     ],
+     "problemCategory": "C++·源文件到可执行程序·目标文件陈旧与重编译要求",
+     "changeSummary": "基线题是纯概念单选「从写下 sum.cpp 源文件到在屏幕上看到输出，完整的先后顺序是」，四个选项是流程排序（保存→编译链接→运行→输出 为唯一正确项），无代码、无实测，难度为 1。改写后题面换成双文件工程的具体情境：util.cpp 定义 int add(int a, int b){ return a + b; }，main.cpp 声明并调用 add(2, 3)，同学把 util.cpp 改成 return a * b; 并保存后，只重新编译了 main.cpp 就链接运行；考点实质由「背流程顺序」换成「目标文件固化了编译时的实现，因而改了哪个源文件就必须重编哪个目标文件」。四个选项整体重写为四种现象判断：「链接阶段就会失败，链接器报 undefined reference，因为 util.o 里已经没有 add 这个符号了」错在符号没丢、「链接成功并能运行，输出仍是 5，因为参与链接的 util.o 还是改动前编译出来的旧目标文件」为正确项、「链接成功并能运行，输出是 6，因为 util.cpp 已经保存过，链接器会重新读取源码再生成机器指令」错在链接器不读源码、「编译 main.cpp 这一步就会失败，因为调用 add 的地方需要与改动后的实现保持一致」错在编译器不检查被调用函数的实现。选项长度 59／56／50／45 字，泄答比 1.311。解析改为四段并写入四步实测的输出。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：先分清三个阶段的职责——编译器读 .cpp 源码、生成该翻译单元的目标文件（.o），机器指令在此时就已固化进 .o；链接器只做符号解析与目标文件合并，不读 .cpp 源码，也不生成新的实现代码；运行阶段执行的是链接产物。回到情境：util.cpp 被改成 return a * b; 后，只重新编译 main.cpp 意味着 util.o 仍是改动前用 return a + b; 编译出来的旧目标文件，其中的 add 定义与旧实现原封不动；main.o 里对 add 的调用点也照旧，符号 add 在 util.o 中存在，链接器解析得到，链接成功，运行时执行的仍是旧实现，于是 add(2, 3) 仍得 5。只有把 util.cpp 也重新编译成新的 util.o 再链接，输出才会变成 6。逐项核对：「链接阶段就会失败，链接器报 undefined reference，因为 util.o 里已经没有 add 这个符号了」——util.o 里 add 一直在，链接不会失败，判假；「链接成功并能运行，输出仍是 5，因为参与链接的 util.o 还是改动前编译出来的旧目标文件，装的是旧的加法实现」与上述推演一致，判真；「链接成功并能运行，输出是 6，因为 util.cpp 已经保存过，链接器会重新读取源码再生成机器指令」——链接器不读源码，机器指令早在编译 util.cpp 时定死，判假；「编译 main.cpp 这一步就会失败，因为调用 add 的地方需要与改动后的实现保持一致」——main.cpp 的声明没变，编译通过，编译器不检查被调用函数的实现体，判假。结论：正确选项序号集合 = {1}。",
+     "answerCheck": "一致。题面 answers=[1] 与我独立重解得到的正确集合 {1} 相同；单选恰 1 项、0 起始下标、四项互异且四种现象描述互不重复（链接失败／输出 5／输出 6／编译失败），答案唯一确定。长度泄答实测：最长 59 字、最短 45 字，比值 1.311 ≤ 1.6 阈值；正确项 56 字不是最长项。解析四段（【正确】【错项】【考点】【复习定位】）齐全，四个选项原文整条引用，无位置指代。",
+     "difficultyRationale": "考的是「编译产物固化源码」这一层：改源码之后旧目标文件不会自己变，因此「改哪个源文件就重编哪个目标文件」；要答对此题，考生必须知道链接器只做符号解析与合并、不读 .cpp 源码，也必须知道编译器不检查被调用函数的实现细节。这两点都超出「保存→编译→运行→输出」的顺序背诵，属于本节点里最容易被误解的机制。三个错项都设有真实的吸引力：「链接阶段就会失败」利用了「改了代码就可能编不过」的常识；「输出是 6」利用了「我明明改了并保存了」的直觉，与「链接器会重新读取源码」这一错误机制绑在一起，只有懂链接器职责的人才能拆掉；「编译 main.cpp 就会失败」利用了「声明与实现必须一致」的朴素看法。选项拉平到 45—59 字，长度不泄露，且必须靠机制推理而非排除「明显荒谬项」来作答。",
+     "currentKnowledgeUse": "当前知识 G4「复述「保存→编译链接→运行→输出」管线顺序与重编译要求」是本题主干且不可挂名：G4 后半句「重编译要求」正是本题的考查点，而前半句的管线顺序只够让考生把三个选项里的阶段名称读懂，答对还要额外知道「目标文件里装的是编译那一刻的源码」与「链接器不读源码」。范围落在 book.chapter「C++ 基础与独立编程」、book.section「「编译运行与输入输出」小节：运算求值、变量赋值与输入输出过程追踪」以及节点目标「源文件到可执行程序」；manifest 未核实纸书页码、pageNumbers 为 null，本条不引用页码。旧知识融合为空（manifest 中 q3 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空），无已学依据可引，故不写融合。",
+     "estimatedMinutes": 2,
+     "verification": "实际执行：(1) 在 build/p2r49/ 下用 g++ 8.1.0 -std=c++17 -Wall -Wextra -c util_old.cpp 与 -c main.cpp，两步退出码均为 0，产出 util.o 与 main.o；(2) 链接运行输出 5；(3) 把 util.cpp 改成 return a * b; 保存后只重新编译 main.cpp（退出码 0），再链接运行，输出仍为 5；(4) 再把 util.cpp 编译成 util_new.o 并链接，运行输出 6，四步输出序列 5／5／6 与解析所述一致；(5) 先不看 answers 字段，按「编译固化源码、链接器只解析符号与合并」逐项重判四个选项真伪，得 {1}，与题面一致；(6) 解析结构检查：四段标记齐全（脚本计数 4/4），位置指代式表达正则扫描命中 0 处；(7) 引用方式检查：每个选项前 12 字在解析中命中 4/4；(8) 长度泄答复算 59 ÷ 45 = 1.311，低于 1.6 阈值；(9) 四项互异性、0 起始下标、答案项数与题型一致已脚本确认。未做的：未编造纸书页码、未引用真题来源、未做难度实测抽样（无答题数据），难度只作估计。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-07-cpp-keep-w1-q4",
+     "action": "重写",
+     "beforeHash": "fc3178c9c71d47bc77da31235c5e53f2e5efb82c8d6e672acdf9cb5db90bfec7",
+     "afterHash": "5f6ad183d146fa4e454b35598c7e86e03467a00197e022e6a37725442ce39577",
+     "optionTruthAfter": [
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "false"
+      }
+     ],
+     "problemCategory": "C++·变量赋值状态追踪·自增表达式的值与副作用",
+     "changeSummary": "基线题是单选「以下程序（C++17）编译运行后的输出是：int a = 4; a = a + 2; cout << a」，正确项「6（a 先加 2 变成 6，再被输出）」，考点只有一次普通赋值，难度为 1，错项是「保持初值 4／拼接成 42／int 不能再赋值」这类伪错误。改写后题面换成 int i = 5; int j = i++; int k = ++i; cout << i << \" \" << j << \" \" << k;，考点实质由「赋值后变量的新值」换成「自增表达式的值与被修改变量状态是两条独立的事实」：后缀 i++ 先交出旧值 5 再把 i 改成 6，前缀 ++i 先把 i 改成 7 再交出 7。三个错项整体换成三种真实的读值错法：「6 5 6（把 i++ 当成 ++i 处理，两次都先自增再取值，i 最后停在 6）」、「7 6 7（误以为 i++ 会把自增后的 6 交给 j，而 i 自己仍留在 5 没变）」、「5 5 5（以为两次自增的结果都没有传出来，i 也停在初值 5 上没有再变过）」。选项长度 51／41／43／39 字，泄答比 1.308。解析改为四段并写入实测输出 7 5 7。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：按 C++17 语义逐语句追踪变量状态——i 初始化为 5；执行 int j = i++ 时，自增表达式的值是「自增之前的旧值」，先把 5 拷给 j，再对 i 做副作用使其变为 6，故 j=5、i=6；执行 int k = ++i 时，自增表达式的值是「自增之后的新值」，先把 i 变为 7，再把 7 拷给 k，故 k=7、i=7；最后 cout 依次输出 i、j、k，即 7 5 7。逐项核对：「7 5 7（i++ 先把旧值 5 交给 j 再自增，++i 先把 i 自增成 7 再把 7 交给 k）」与逐步追踪一致，判真；「6 5 6（把 i++ 当成 ++i 处理，两次都先自增再取值，i 最后停在 6）」——若两次都先自增，i 应为 7 而非 6，且 j 应为 6，输出会是 6 6 6，判假；「7 6 7（误以为 i++ 会把自增后的 6 交给 j，而 i 自己仍留在 5 没变）」——后缀自增必定同时改 i，i 变成 6，j 拿旧值 5，两者不可能对调，判假；「5 5 5（以为两次自增的结果都没有传出来，i 也停在初值 5 上没有再变过）」——i++ 与 ++i 都带副作用，副作用作用于 i，i 最终必为 7，判假。结论：正确选项序号集合 = {0}。",
+     "answerCheck": "一致。题面 answers=[0] 与我独立重解得到的正确集合 {0} 相同；单选恰 1 项、0 起始下标、四项互异（7 5 7／6 5 6／7 6 7／5 5 5 四个三元组互不相同），答案唯一确定。长度泄答实测：最长 51 字、最短 39 字，比值 1.308 ≤ 1.6 阈值；正确项 51 字为最长项，但只比最短项多 12 字，且三个错项长度 39—43 字相互接近，长度不构成解题线索。解析四段（【正确】【错项】【考点】【复习定位】）齐全，四个选项原文整条引用，无位置指代。",
+     "difficultyRationale": "考的是后缀与前缀自增在「表达式的值」和「变量的新状态」这两件事上的分离，这是初学阶段最经典的混淆点，考研层面同样常在表达式求值题里以「i++ 与 ++i 混用」的形式出现。要答对必须同时说出两件事：j 拿到的是自增前的旧值 5、i 被改成了 6；k 拿到的是自增后的新值 7、i 保持 7；只记其中一件就会选错。三个错项分别对应「把 i++ 当 ++i」（两处都取新值）、「把旧值新值与变量状态对调」（j 拿到 6、i 停在 5）、「认为副作用不存在」（i 不变）三种真实混淆，且都不是一眼荒谬的说法——尤其第二项只错在 i 的最终值上而 j 的取值是对的，比第一项更容易上钩。选项被拉平到 39—51 字，长度不泄露答案，需要在草稿上逐语句写出 i、j、k 三者的状态才能作答。",
+     "currentKnowledgeUse": "当前知识 G3「追踪变量赋值后的状态变化（a = a + 2）」是本题主干且不可挂名：G3 的方法就是「每执行一条语句就更新变量的取值表」，改写后把这条方法用在自增表达式这种「一次语句改两处事实」的情形上；不知道 G3 的追踪方法就只能背「后缀取值在前、前缀自增在前」这条结论，一旦语句变多就无从验证。范围落在 book.chapter「C++ 基础与独立编程」、book.section「「编译运行与输入输出」小节：运算求值、变量赋值与输入输出过程追踪」的变量赋值部分；manifest 未核实纸书页码、pageNumbers 为 null，本条不引用页码。旧知识融合为空（manifest 中 q4 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空），无已学依据可引，故不写融合。",
+     "estimatedMinutes": 1.5,
+     "verification": "实际执行：(1) 用 g++ 8.1.0 -std=c++17 -Wall -Wextra 编译 build/p2r49/q4.cpp，退出码 0、无警告，运行输出 7 5 7，与题面正确项逐字一致；(2) 先不看 answers 字段，按「后缀取旧值并改状态、前缀先改状态再取新值」逐项重判四个选项真伪，得 {0}，与题面一致；(3) 解析结构检查：四段标记齐全（脚本计数 4/4），位置指代式表达正则扫描命中 0 处；(4) 引用方式检查：每个选项前 12 字在解析中命中 4/4；(5) 长度泄答复算 51 ÷ 39 = 1.308，低于 1.6 阈值；(6) 四项互异性、0 起始下标、答案项数与题型一致已脚本确认。未做的：未编造纸书页码、未引用真题来源、未做难度实测抽样（无答题数据），难度只作估计。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-01-07-cpp-keep-w1-q5",
+     "action": "重写",
+     "beforeHash": "04f3e3cfa589811b83003acabfaa5a45c6841156cb6499d842f1b5fbd47a7f9e",
+     "afterHash": "7e8900e85e5325a8134c3a11f4d3980a1f8b678f1be1b1363eab3b606de5d6f1",
+     "optionTruthAfter": [
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      },
+      {
+       "verdict": "true"
+      },
+      {
+       "verdict": "false"
+      }
+     ],
+     "problemCategory": "C++·输入输出与重编译·可执行文件是上一次编译链接的产物",
+     "changeSummary": "基线题是多选「关于「从源文件到输出」的全过程，下列说法正确的有」，四个选项是四句脱离情境的判断（编译链接后才能运行／>> 跳过前导空白／cout 输出表达式值／旧可执行文件会自动更新），正确集合 [0,1,2]，只有第四项是错的，难度为 1。改写后题面给出一段具体程序（int n; cin >> n; cout << n * 2，输入 8 输出 16）与一次具体改动（把源码里的 2 改成 3 并保存，但忘了重新编译就直接运行旧可执行文件），四个选项整体改写为这一情境下的判断：正确项一「重新编译链接之前，直接运行旧的可执行文件得到的仍是 16，因为可执行文件是上次编译链接时生成的静态产物」、正确项二「即使输入写成「  8」（数字前带空格），cin >> n 仍能读出 8 并输出 16，因为整数提取会跳过前导空白」；错误项一「保存源码这一步就已经让程序行为变成输出 24，保存与编译是互相独立、互不影响的两件事」、错误项二「std::cout << n * 2 打印的是表达式 n * 2 的文本，屏幕上会显示这几个字符而不是计算结果」。答案集合由 [0,1,2] 改为 [0,2]，并把基线那三项「正确」的抽象判断改造成带具体数值（16／24／8）的可核对断言。选项长度 51／42／56／55 字，泄答比 1.333。解析改为四段并写入三次实测输出。",
+     "independentSolveAfter": "独立重解（先不看 answers 字段）：先还原题面事实——程序读入 n 后输出 n * 2，输入 8 时得 16；随后源码里的 2 被改成 3 并保存，但没重新编译。分三条判断链：第一条关于「跑的是哪一份机器指令」：可执行文件是上一次编译链接时由工具链生成的产物，其内容固化在生成那一刻；保存源码只改了磁盘上的源文件文本，不会让旧可执行文件里的机器指令改变，所以直接运行旧可执行文件输出仍是 16，重新编译链接后才输出 24。第二条关于「读进来的是什么」：cin 的整数提取会跳过输入中的前导空白，输入写成「  8」时照样读出 8，因此输出仍是 16。第三条关于「算出来的是什么」：cout << 先对右操作数求值再输出求值结果，屏幕上显示的是 16 这个数值，不是表达式 n * 2 的文本。逐项核对：「重新编译链接之前，直接运行旧的可执行文件得到的仍是 16，因为可执行文件是上次编译链接时生成的静态产物」与第一条一致，判真；「保存源码这一步就已经让程序行为变成输出 24，保存与编译是互相独立、互不影响的两件事」与第一条矛盾（保存不会改变已生成的可执行文件），判假；「即使输入写成「  8」（数字前带空格），cin >> n 仍能读出 8 并输出 16，因为整数提取会跳过前导空白」与第二条一致，判真；「std::cout << n * 2 打印的是表达式 n * 2 的文本，屏幕上会显示这几个字符而不是计算结果」与第三条矛盾，判假。结论：正确选项序号集合 = {0, 2}。",
+     "answerCheck": "一致。题面 answers=[0,2] 与我独立重解得到的正确集合 {0,2} 相同；多选恰 2 项、0 起始下标、四项互异（两项正确项分别讲「旧可执行文件」与「前导空白」，两项错误项分别讲「保存即生效」与「输出表达式文本」，无同义重复），答案唯一确定且与基线的 [0,1,2] 不同构。长度泄答实测：最长 56 字、最短 42 字，比值 1.333 ≤ 1.6 阈值；两个正确项长度 51 与 56，两个错误项长度 42 与 55，长度在正确/错误之间交错，不泄露答案。解析四段（【正确】【错项】【考点】【复习定位】）齐全，四个选项原文整条引用，无位置指代。",
+     "difficultyRationale": "本题把「读入—求值—输出—重编译」四段放进同一个具体情境里考，要求考生同时回答三个不同层次的问题：读进来的数值是什么、求值后输出什么、以及当前运行的是哪一份机器指令。基线版只把这四段拆成四句孤立判断，考生勾选「>> 跳过空白」几乎不必真懂提取规则；改写后这三问互相咬合——判断「保存是否生效」必须先知道可执行文件是上次编译链接的产物，判断「输出 24 还是 16」必须先知道旧可执行文件没变，判断「前导空格有无影响」必须真知道整数提取跳空白。两个错误项都设计成前半句像真的：「保存源码这一步就已经让程序行为变成输出 24，保存与编译是互相独立」用的是「我明明改了文件」的直觉；「cout << n * 2 打印的是表达式文本」用的是「<< 只是把右边的字打出来」的朴素理解。选项拉平到 42—56 字且正确/错误项长度交错，长度不构成线索。",
+     "currentKnowledgeUse": "当前知识 G2「追踪 cin 读入与表达式求值、cout 输出的全过程」与 G4「复述「保存→编译链接→运行→输出」管线顺序与重编译要求」在本题里必须同时到场且缺一不可：缺 G2 就判不出「前导空格仍读出 8」这一正确项，缺 G4 就判不出「旧可执行文件仍输出 16」这一正确项，而两个错误项恰好分别打在这两条知识上（把保存当成生效、误解 << 的输出对象）。范围落在 book.chapter「C++ 基础与独立编程」、book.section「「编译运行与输入输出」小节：运算求值、变量赋值与输入输出过程追踪」，以及节点目标「源文件到可执行程序、编译错误与运行错误」；manifest 未核实纸书页码、pageNumbers 为 null，本条不引用页码。旧知识融合为空（manifest 中 q5 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空），无已学依据可引，故不写融合。",
+     "estimatedMinutes": 2,
+     "verification": "实际执行：(1) 用 g++ 8.1.0 -std=c++17 -Wall -Wextra 编译 build/p2r49/q5_v1.cpp（×2 版，退出码 0），以文件重定向喂入输入 8，运行输出 16；(2) 把源码改成 ×3 版 build/p2r49/q5_v2.cpp 编译出 q5v2.exe，喂入输入 8 输出 24；(3) 不重新编译、直接运行第 (1) 步的旧可执行文件，喂入输入 8 仍输出 16，验证「保存后旧可执行文件不变」；(4) 把输入写成「  8」（数字前带两个空格，文件 build/p2r49/in_q5_ws.txt）喂给旧可执行文件，仍输出 16，验证整数提取跳过前导空白；(5) 先不看 answers 字段，按「旧可执行文件／前导空白／表达式求值输出」三条链逐项重判四个选项真伪，得 {0,2}，与题面一致；(6) 解析结构检查：四段标记齐全（脚本计数 4/4），位置指代式表达正则扫描命中 0 处；(7) 引用方式检查：每个选项前 12 字在解析中命中 4/4；(8) 长度泄答复算 56 ÷ 42 = 1.333，低于 1.6 阈值；(9) 四项互异性、0 起始下标、答案项数与题型一致已脚本确认。未做的：未编造纸书页码、未引用真题来源、未做难度实测抽样（无答题数据），难度只作估计。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "h6-2027-07-01-politics-144-s0",
+   "kind": "task",
+   "nodeId": "politics-144",
+   "taskId": "h6:politics-144#0",
+   "revisionBefore": 1,
+   "revisionAfter": 2,
+   "questions": [
+    {
+     "id": "h6-2027-07-01-politics-144-s0-q1",
+     "action": "重写",
+     "beforeHash": "f8f7678e8c59458b9066876c09949eacfd04f6ac826a18a91c4601240e30721a",
+     "afterHash": "8c26cccf3f7b4887da3939eec3f331c3fb673013a1a95d2232b563c296e4b142",
+     "problemCategory": "定义原句识别｜干扰项明显无关｜难度低于中等｜与节点级卷 politics-144-q1 题干完全相同（跨卷换皮）",
+     "changeSummary": "原题是「马克思主义哲学认为，物质的唯一特性是：」，与已上线的节点级卷 drafts/quiz-rework/politics/politics-144.json 的 politics-144-q1 题干完全相同，只有选项从裸词换成带解释的说法；三个错项（可知性、广延性）根本不在马克思主义哲学的相关提法之列，属定义原句识别加明显无关干扰项。改写为两段哲学主张的归属辨析：「物是观念的集合」与「自然界的一切秩序都是绝对理念在自身运动中的展开」，考生须先按哲学基本问题第一方面判定二者同属唯心主义，再按「所讲精神是否超个人、是否先于并独立于人而存在」区分主观唯心主义与客观唯心主义。三个错项换成三条真实误解：两种唯心主义归属对调、把哲学基本问题第一方面错记为二元论与唯物主义的分歧、把本原问题缩小成意识来源问题。考点实质更换，与节点级卷不再同题。",
+     "independentSolveAfter": "遮住答案与解析独立推导。哲学基本问题第一方面的划分标准是物质与意识何者为世界本原：主张物质先于意识为唯物主义，主张意识先于物质为唯心主义。「物是观念的集合」把个人的感觉与观念当作世界的本原，主体的个人观念被抬为世界本原，属主观唯心主义；「自然界的一切秩序都是绝对理念在自身运动中的展开」中的绝对理念是超个人、先于并独立于人的精神实体，属客观唯心主义。逐项判定：把前者说成客观唯心、后者说成主观唯心是归属对调，错；说前者属二元论、后者属唯物主义，错在前者本是唯心主义且后者用绝对理念解释自然不是唯物主义；说二者都肯定物质先于意识存在，错在二者都以精神为本原。独立结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "前者把个人的感觉和观念当作世界的本原，属主观唯心主义；后者把先于并独立于人的绝对精神当作本原，属客观唯心主义",
+       "verdict": "true",
+       "why": "「物是观念的集合」以个人的感觉与观念为本原，属主观唯心主义；「绝对理念展开自然界」中的绝对理念超个人且先于独立于人而存在，属客观唯心主义；两者都颠倒物质与意识关系，与唯物主义分属不同阵营。"
+      },
+      {
+       "text": "前者把超个人的绝对精神当作世界的本原，属客观唯心主义；后者把个人的观念当作本原，属主观唯心主义，两种归属正好对调",
+       "verdict": "false",
+       "why": "真实错因路径：把「绝对理念」这类超个人的精神实体误记为个人的主观观念，同时把个人的感觉观念误记为超个人的绝对实体，阵营判定整个颠倒。"
+      },
+      {
+       "text": "前者认为物质与意识同为世界本原，属二元论；后者认为物质决定意识，属唯物主义阵营，二者其实是同一种唯物立场",
+       "verdict": "false",
+       "why": "真实错因路径：把哲学基本问题第一方面的分歧错记为二元论与唯物主义的分歧。前者是以观念取代物质本原的唯心主义，不是承认物质与意识同为本原的二元论；后者用绝对理念解释自然，谈不上「物质决定意识」。"
+      },
+      {
+       "text": "两种主张虽然结论不同，但都肯定物质先于意识而存在，差别只在于对意识来源和认识途径的解释方式",
+       "verdict": "false",
+       "why": "真实错因路径：把哲学基本问题第一方面缩小成意识来源与认识途径的差异，从而取消了本原问题的划分；两种主张都把精神当作世界本原，都没有肯定物质先于意识而存在。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导的正确集合 {0} 一致；单选恰 1 项、0 起始下标、四项互异无同义重复；长度泄答比 1.24（选项最长 56 字 ÷ 最短 45 字），含题干口径 1.51，均 ≤1.6；正确项 54 字 ÷ 四项平均 51.8 字 = 1.04，无长度线索；解析四段齐全（【正确】【错项】【考点】【复习定位】）并按内容引用四个选项，无「选项A/下标/第几项」式位置指代。",
+     "difficultyRationale": "关键推理是两级的：先按本原问题判定二者同属唯心主义，再按「精神是否超个人、是否独立于人而存在」把主观唯心主义与客观唯心主义分开。这一步不能靠背定义拿到，因为原题的答案是整句照抄、错项是哲学中不存在的提法；改写后三个错项都成立得像一段哲学观点，排除它们必须各自说出一条依据（归属对调、阵营误记、问题偷换）。最有迷惑性的错误路径是「两种归属对调」与「错记为二元论与唯物主义的分歧」两条：前者只需把两个唯心主义名称互换就会误选，后者是不少考生把哲学基本问题第一方面与「物质与意识都是本原」的二元论混为一谈时的真实表述，都无法靠荒谬性排除。",
+     "currentKnowledgeUse": "当前知识 G2「理解物质第一性、意识第二性的唯物主义基本立场」在本题主干且不可挂名：不掌握哲学基本问题第一方面的划分标准，就无法判定两段主张的阵营归属；在此基础上再作唯心主义内部的形态区分，正处在当日「物质与意识」段内。旧知识证据为空（mastery=0、attempts=0、当日任务未开始），零融合符合规范。",
+     "estimatedMinutes": 2.0,
+     "verification": "以 Python 复算 sha256（tools/check_phase2_ledger.py 的 question_hash 序列化方式：ensure_ascii=False、sort_keys=True、separators=(',',':')）：HEAD 基线 beforeHash=f8f7678e8c59458b9066876c09949eacfd04f6ac826a18a91c4601240e30721a，磁盘现文 afterHash=8c26cccf3f7b4887da3939eec3f331c3fb673013a1a95d2232b563c296e4b142。另用脚本逐题核对解析分段标记（【正确】【错项】【考点】【复习定位】各 1 次）、四个选项是否在解析中按内容被引用（全部命中）、位置指代词表（选项A/下标/第几项）命中 0、长度比 1.24 与含题干 1.51。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-07-01-politics-144-s0-q2",
+     "action": "重写",
+     "beforeHash": "e924fe4032929dc107f290ebaa745b08ab84d0161b559502adb4c981160a7f12",
+     "afterHash": "df87822ef76cbfa2eaefd486abeb1750e6c58cb14bd916954fe9b2ad68a8a139",
+     "problemCategory": "定义原句识别｜干扰项明显无关｜难度低于中等｜与节点级卷 politics-144-q3 同源表述（跨卷换皮）",
+     "changeSummary": "原题是「关于意识的本质，正确的说法是：意识是客观存在在人脑中的主观映象」，与节点级卷 politics-144-q3 的选项「意识是客观存在的主观映象」同源，正确项是教材原句整句照抄，三个错项分别是分泌物说、灵魂说、镜像说等被明确否定过的著名错误说法，排除它们不需要正面辨析。改写为生成式模型写作情境的哲学判读：模型写出通顺甚至训练语料中没有的段落，考生须按意识的本质「客观内容加主观形式」及其对人脑器官基础的依赖来判断这一现象的哲学含义。三个错项换成当下最常见的真实误解：由语言表现相似推出机器具有与人同质的意识、把「生成新表述」偷换成意识脱离物质独立存在、把语言层面的相似当作意识是镜像式复制的证明。考点实质更换。",
+     "independentSolveAfter": "遮住答案与解析独立推导。意识的本质是客观存在在人脑中的主观映象：内容来自客观世界，形式是主观的；人脑是意识的物质器官基础，社会实践是意识产生与发展的条件。生成式模型的输出是训练语料中人类意识成果在算法程序里的再现与加工，其物质载体与材料来源都离不开人和客观世界，不构成脱离物质条件的独立意识。逐项判定：机器具有与人同质的意识和独立主观世界，错在由语言表现相似直接推出具有意识，且机器不具人脑这一器官基础；意识可脱离人脑和物质世界独立存在并创造新观念，错在把形式上的重新组合（主动创造性）当成摆脱物质依赖；意识只是照相式复写、不含任何形式加工，错在忽略意识形式的主观性与主动创造性，写出训练文本中没有的段落恰恰是主动创造性的表现。独立结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "模型写出的一切文字都来自人类既有的意识成果，其生成仍以人脑这一物质器官和人类社会实践为依托，并未出现脱离物质条件的独立意识",
+       "verdict": "true",
+       "why": "意识内容来自客观世界、形式以人脑机能呈现，机器写作只是人类意识内容在算法中的再现与加工，材料与器官基础都离不开人和客观世界，不能推出脱离物质条件的独立意识。"
+      },
+      {
+       "text": "模型能够生成与人无异的语言，说明机器已经具有了与人同质的意识和完全独立的主观世界，超出了语言表现所能说明的范围",
+       "verdict": "false",
+       "why": "真实错因路径：由语言表现的相似直接推出具有意识。语言是意识的外在表现而非意识本身，语言能力强弱不能证明有无意识，机器也不具备人脑这一物质器官基础。"
+      },
+      {
+       "text": "模型能写出训练文本中没有的内容，说明意识可以脱离人脑和物质世界而独立存在，并由此创造出全新的观念内容",
+       "verdict": "false",
+       "why": "真实错因路径：把生成新表述偷换成意识脱离物质而独立存在。意识内容的来源始终是客观世界与人的实践，形式上的重新组合正是意识主动创造性的体现，而非摆脱物质依赖。"
+      },
+      {
+       "text": "模型文章在语言层面与人类文章别无二致，说明意识只是对客观世界的照相式复制，不包含任何形式上的加工与创造",
+       "verdict": "false",
+       "why": "真实错因路径：把意识理解为镜像式复制。意识形式是主观的，具有目的性、计划性和主动创造性；能写出训练文本中没有的段落正是主动创造性的表现。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导的正确集合 {0} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 1.22（选项最长 61 字 ÷ 最短 50 字），含题干口径 1.22，均 ≤1.6；正确项 61 字 ÷ 四项平均 54.2 字 = 1.12；解析四段齐全并按内容引用四个选项，无位置指代。",
+     "difficultyRationale": "关键推理是把一个新技术现象放回意识的本质规定中作判定：内容来源是否客观、形式是否为主观、器官基础是否具备、是否具有主动创造性，四条都要用到才判得准。不能靠背定义拿到，因为原题答案即教材原句、错项都是被点名否定的老说法；改写后三个错项都是当下真实流通的说法，排除它们必须逐条指出推理断点（「语言相似推出意识」「新表述推出脱离物质」「语言相似推出镜像复制」）。最有迷惑性的错误路径是「由语言相似推出机器具有意识」，这是本题材料本身最容易诱导的联想，必须靠意识与语言的外在表现之别以及器官基础的缺位才能否掉。",
+     "currentKnowledgeUse": "当前知识 G3「理解意识是客观存在在人脑中的主观映象，依赖物质」在本题主干且不可挂名：只有先立住内容客观、形式主观、器官基础三条，才能判读机器写作现象。题面情境自编，不引入后续目标。旧知识证据为空（mastery=0、attempts=0），零融合符合规范。",
+     "estimatedMinutes": 2.5,
+     "verification": "以 Python 复算 sha256（question_hash 同款序列化）：HEAD 基线 beforeHash=e924fe4032929dc107f290ebaa745b08ab84d0161b559502adb4c981160a7f12，磁盘现文 afterHash=df87822ef76cbfa2eaefd486abeb1750e6c58cb14bd916954fe9b2ad68a8a139。脚本核对：解析四段标记各 1 次、四个选项均按内容被引用、位置指代词命中 0、长度比 1.22、含题干 1.22。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-07-01-politics-144-s0-q3",
+     "action": "重写",
+     "beforeHash": "9de22f1596a00ff0dc33b74ee3431142f26b000a2e0c90187e21dcf1af9d15c9",
+     "afterHash": "7492cb1c6f766b10f1363ea31e8ba688fcad8dbbba9a3275c89bdcc966ba5eb9",
+     "problemCategory": "答案由措辞直接暴露（题干与正确项近乎同义）｜干扰项明显无关｜难度低于中等",
+     "changeSummary": "原题题干是「「意识具有能动作用」的正确理解是：」，把要考的命题原样写进题干，正确项是唯一完整列出两个前提的一条，三个错项分别是「直接改变」「不受限制」「没有反作用」这类一眼可见的绝对化说法，答案基本由措辞暴露。改写为工程队两种做法的情境推演：一队跳过勘测直接施工导致返工延误，改组后先勘测再出方案再施工顺利验收。考生必须自己把「为什么两种结局不同」归因到能动作用的两条前提上（须经由实践这一中介环节、须以尊重客观规律为前提），答案不能从题干措辞直接读出。三个错项换成三条真实误解：把能动创造性当作不受规律制约的主观随意性、把方案差别缩成执行细节从而抹掉意识的作用、把客观规律当成代替实践的力量。",
+     "independentSolveAfter": "遮住答案与解析独立推导。意识的能动作用有两个前提：一是能动作用须经由实践这一中介环节实现，观念本身不具有直接现实性；二是能动性的发挥以尊重客观规律和物质条件为前提。材料中一队方案漂亮却与实际地质条件不符而返工延误，正是不经勘测、不尊重规律时能动作用越界的代价；改组后先勘测再出方案再施工顺利验收，说明意识提供目的与方案，再由实践转化为现实。逐项判定：可以在未掌握规律时自主设计现实、勘测只是形式要求，错在把能动性当作主观随意性；两方案差别仅在执行细节、意识能动作用与验收无关，错在把方案是否符合客观实际这一内容差别抹掉；按勘测数据施工就必然成功、规律替人自动完成实践环节，错在把规律当成代替实践的力量。独立结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "意识的能动作用必须通过实践这一中介环节才能实现，而且其发挥要以尊重客观规律为前提，这是方案能否落地的关键",
+       "verdict": "true",
+       "why": "意识只提供目的、方案与指导，观念不具直接现实性，须经由人的实践转化为现实；能动性又以尊重客观规律和物质条件为前提，两条前提正好解释返工与顺利验收的差别。"
+      },
+      {
+       "text": "意识既然具有能动创造性，就可以在尚未掌握客观规律的情况下自主设计现实，勘测不过是流程上的形式要求",
+       "verdict": "false",
+       "why": "真实错因路径：把能动创造性理解为不受规律制约的主观随意性。能动性恰恰以尊重客观规律为前提，脱离规律设计方案，实践会以返工和延误否掉这一方案。"
+      },
+      {
+       "text": "两个方案在纸面上都很完整，差别仅在执行细节，说明意识的能动作用与工程最终能否通过验收并无关系",
+       "verdict": "false",
+       "why": "真实错因路径：把两个方案的差别缩成执行细节。方案是否符合实际地质条件本身就是内容上的差别，纸面完整不等于符合客观实际，由此断言意识与验收无关是抹掉了意识的作用。"
+      },
+      {
+       "text": "只要严格按勘测数据施工就必然成功，说明客观规律会替人自动完成实践这一环节，不必再由人组织施工",
+       "verdict": "false",
+       "why": "真实错因路径：把规律当成代替实践的力量。规律只提供客观约束与可能，改造客观世界的活动仍须由人通过实践来完成，勘测数据要经人整理、转化为方案并组织施工才起作用。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导的正确集合 {0} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 1.13（选项最长 52 字 ÷ 最短 46 字），含题干口径 1.41，均 ≤1.6；正确项 52 字 ÷ 四项平均 48.0 字 = 1.08；解析四段齐全并按内容引用四个选项，无位置指代。",
+     "difficultyRationale": "关键推理是对同一对结局作归因，必须同时用到「经由实践中介」和「尊重客观规律」两条前提才能解释两种结果，答案不能从题干措辞读出（题干不再出现「能动作用」字样，而是叙述工程做法）。为何不能靠背定义：原题把待考命题整句写进题干，背不背书都能照抄正确项；改写后要自己把实践环节与规律条件对号，缺一条前提就解释不了「为什么改组后成功」。最有迷惑性的错误路径是「方案差别仅在执行细节、意识与验收无关」——它把意识的作用整个抹掉，与同节点真实存在的「物质决定意识 ⇒ 意识无作用」误解同源，但必须指出方案内容差别才能排除。",
+     "currentKnowledgeUse": "当前知识 G4「理解意识的能动作用要以实践和客观规律为前提，并知道反作用」在本题主干且不可挂名：两条前提缺一就答不出。题面不引入实践与认识章节的知识点，只用「实践是改造客观世界的活动」这一物质与意识段内的常识性表述。旧知识证据为空（mastery=0、attempts=0），零融合符合规范。",
+     "estimatedMinutes": 2.0,
+     "verification": "以 Python 复算 sha256（question_hash 同款序列化）：HEAD 基线 beforeHash=9de22f1596a00ff0dc33b74ee3431142f26b000a2e0c90187e21dcf1af9d15c9，磁盘现文 afterHash=7492cb1c6f766b10f1363ea31e8ba688fcad8dbbba9a3275c89bdcc966ba5eb9。脚本核对：解析四段标记各 1 次、四个选项均按内容被引用、位置指代词命中 0、长度比 1.13、含题干 1.41。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-07-01-politics-144-s0-q4",
+     "action": "重写",
+     "beforeHash": "56d0ac404122f9d38d32160ad9289992711b11e42e9b8668f2f12bca7d7d362a",
+     "afterHash": "279aa458d6d8666a642c25024f33c142c7a7d53eed608535b051cb973435b4b4",
+     "problemCategory": "答案由措辞直接暴露｜干扰项明显无关｜难度低于中等｜与同卷 q5 结论复述重叠",
+     "changeSummary": "原题题干是「「意识具有能动作用」的正确理解是：」，与同卷 q4 同构（题干暴露待考命题），三个错项是「想什么就成什么」「不受任何条件限制」「没有任何反作用」等一眼可排的绝对化说法。改写为某地盲目上马项目造成资源浪费、后经调查研究调整方向后产业结构好转的情境，要求考生给出这一正一反所体现的哲学判断，即意识反作用的方向性（正确意识促进、错误的意识阻碍）。三个错项换成三条真实误解：把物质决定意识读成决定即没有反作用、以为意识内容来源客观就决定了错误意识也不会造成阻碍、把意识的反作用说成无需通过实践即可直接改造客观事物。原题解析提到但从未设题考查的「反作用方向」由此成为本题的独立考点，也不再与 q5 简单复述。",
+     "independentSolveAfter": "遮住答案与解析独立推导。物质决定意识确立的是谁在先、谁居本原地位，意识对物质的发展同样具有能动的反作用，且反作用有明确方向：正确的意识促进事物发展，错误的意识阻碍事物发展。材料中盲目上马造成的资源浪费与调整方向后的产业好转，正是一反两面的对应。逐项判定：意识的反作用只是事后的说明性反映、不能影响实际进程，错在把决定读成单向的决定，调查研究的结论恰恰改变了后续实践的方向；意识内容来源客观则错误意识也不会造成阻碍，错在把内容来源与作用效果混为一谈，错误意识同样以客观材料为基础却会把实践引向错误方向；反作用无需通过实践即可直接改造客观事物、调查研究本身就是改造手段，错在取消了实践这一中介环节，意识不具有直接现实性。独立结论：正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "意识对物质的发展具有能动的反作用，正确的意识促进事物发展，错误的意识阻碍事物发展，二者方向并不相同",
+       "verdict": "true",
+       "why": "物质决定意识不取消意识的反作用；盲目上马项目造成资源浪费属错误意识阻碍发展，调整方向后产业好转属正确意识促进发展，这一正一反体现反作用的完整方向性。"
+      },
+      {
+       "text": "物质决定意识，因此意识的反作用只是一种事后的说明性反映，不能影响物质发展的实际进程和方向",
+       "verdict": "false",
+       "why": "真实错因路径：把「决定」读成单向决定。物质决定意识确立的是本原地位与先后顺序，调查研究的结论恰恰改变了后续实践的方向与结果，反作用不是事后说明。"
+      },
+      {
+       "text": "只要意识的内容来源于客观世界，错误的意识也不会对事物的发展产生阻碍作用，内容的客观性决定了效果",
+       "verdict": "false",
+       "why": "真实错因路径：只看内容来源不看反作用方向。内容来源客观是各种意识的共同特征，错误意识同样以客观材料为基础，却会把实践引向错误方向从而阻碍发展。"
+      },
+      {
+       "text": "意识的反作用无需通过实践就能直接改造客观事物，调查研究本身就属于直接改造现实并改变发展的手段",
+       "verdict": "false",
+       "why": "真实错因路径：取消实践这一中介环节。意识活动本身不具有直接现实性，调查研究形成的认识要转化为改变现实的力量，仍须通过后续决策与实践落实。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导的正确集合 {0} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 1.11（选项最长 49 字 ÷ 最短 44 字），含题干口径 1.34，均 ≤1.6；正确项 49 字 ÷ 四项平均 46.5 字 = 1.05；解析四段齐全并按内容引用四个选项，无位置指代。",
+     "difficultyRationale": "关键推理是把材料中的一反两面对应到反作用的方向性上，并同时辨明决定作用与反作用不是单向关系（这是阶段一复核指出的原题最有迷惑性的错误路径，现改由题面材料逼出而非靠措辞）。不能靠背定义：原题的正确项与题干近乎同义，而本版题干只叙述事实不给命题，考生须自行概括出哲学判断。三个错项分别对应「单向决定」「来源即效果」「取消实践中介」三条在现实讨论中常见的说法，均需给出依据才能排除，不能靠荒谬性排除。",
+     "currentKnowledgeUse": "当前知识 G4「并知道反作用」与 G2「物质第一性、意识第二性」在本题同时起作用：反作用方向对应 G4，决定作用与反作用不可单向化对应 G2，两条合起来才能把材料讲完整。旧知识证据为空（mastery=0、attempts=0），零融合符合规范。",
+     "estimatedMinutes": 2.0,
+     "verification": "以 Python 复算 sha256（question_hash 同款序列化）：HEAD 基线 beforeHash=56d0ac404122f9d38d32160ad9289992711b11e42e9b8668f2f12bca7d7d362a，磁盘现文 afterHash=279aa458d6d8666a642c25024f33c142c7a7d53eed608535b051cb973435b4b4。脚本核对：解析四段标记各 1 次、四个选项均按内容被引用、位置指代词命中 0、长度比 1.11、含题干 1.34。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "h6-2027-07-01-politics-144-s0-q5",
+     "action": "重写",
+     "beforeHash": "44d120fe4d8c0a1a8a923065055238e4e87d8f6e5aebb207c23387814adec521",
+     "afterHash": "3f61bdcaaabdd6a01383fff2a0a09859383c21a2656bdd09706975916159f1b4",
+     "problemCategory": "多选三真一假型成规模缺陷｜与同卷 q2/q3/q4 结论复述重叠｜难度低于中等",
+     "changeSummary": "原题是「下列关于物质与意识关系的表述，正确的有：」，三个正确项分别是本卷 q2（物质第一性/决定意识）、q3（主观映象的两面）、q4（反作用）的复述，唯一错项「意识可以脱离物质而独立存在并创造物质」荒谬，整题降级为排除法。改写为 2 真 2 假的互斥判断集合：两个正确项改为物质范畴中「唯一特性 vs 根本属性」提法不可互换、以及意识活动具有目的性与计划性（在行动前先形成目的、方案、步骤）；两个错项改为「由物质的客观实在性推出认识上的可知论」和「由物质决定意识推出意识没有反作用」两条真实误解。结构上不再是三真一假，正确项也不再是同卷其他题答案的复述。",
+     "independentSolveAfter": "遮住答案与解析独立推导，逐项判断。物质范畴的共同本质是客观实在性，这是物质的唯一特性；运动是物质的存在方式和根本属性，两个提法各有确定所指，不可互换，故「客观实在性是物质的唯一特性，运动是物质的存在方式和根本属性，这两个提法不能互换使用」为真。意识活动不是对现实的被动复制，具有目的性和计划性，人在行动之前先在头脑中形成目的、方案和步骤，故「意识活动具有目的性和计划性……」为真。「物质是客观实在的，因而世界上的一切现象都可以被直接感知」为假：客观实在性说的是物质不依赖于人的意识而存在，不等于一切现象都已被认识，认识深度受主客观条件制约。「物质决定意识意味着意识对物质的发展没有反作用」为假：决定作用不取消反作用，把意识理解为被动反映会抹掉主动创造性。独立结论：正确集合 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "客观实在性是物质的唯一特性，运动是物质的存在方式和根本属性，这两个提法不能互换使用",
+       "verdict": "true",
+       "why": "哲学物质范畴的共同本质是客观实在性（唯一特性），运动是物质的存在方式和根本属性，两个提法各有确定所指，把存在方式当作唯一特性会混淆物质范畴的不同规定。"
+      },
+      {
+       "text": "意识活动具有目的性和计划性，人在行动之前先在头脑中形成行动的目的、方案和步骤",
+       "verdict": "true",
+       "why": "意识活动不是对现实的被动复制，它具有目的性和计划性，人总是先在头脑中形成关于行动目标的设想与方案，再通过实践把它变为现实，这是意识能动作用的具体表现之一。"
+      },
+      {
+       "text": "物质是客观实在的，因而世界上的一切现象都可以被直接感知，不存在尚待认识的事物",
+       "verdict": "false",
+       "why": "真实错因路径：由物质的客观实在性推出认识上的可知论。客观实在性说的是物质不依赖于人的意识而存在，并不等于一切现象都已被认识，认识深度受主客观条件制约。"
+      },
+      {
+       "text": "物质决定意识意味着意识对物质的发展没有反作用，意识只是对物质世界的被动反映",
+       "verdict": "false",
+       "why": "真实错因路径：把决定作用单向化。物质决定意识不否认意识的能动反作用，把意识仅理解为被动反映就把意识的主动创造性一并抹掉。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立推导的正确集合 {0,1} 一致；多选 2 项（在 2 项区间内）、0 起始下标、四项互异；长度泄答比 1.11（选项最长 41 字 ÷ 最短 37 字），含题干口径 1.46，均 ≤1.6；两个正确项平均 39.5 字 ÷ 四项平均 38.5 字 = 1.03；解析四段齐全并按内容引用四个选项，无位置指代。",
+     "difficultyRationale": "关键推理是逐项判定四条互斥判断，其中两个错项都不是荒谬说法，而是真实流传的理解偏差：由客观实在性推出可知论、由决定推出无反作用，要排除它们必须各说出一条原理；而两个正确项又要求区分物质范畴的两个提法与意识活动的一个特征，不能靠整段背诵一次性勾出。不能靠背定义：原题三个正确项是同段结论的复述、只靠排除荒谬错项即可作答；改写后必须真正调用「唯一特性 vs 根本属性」「目的性计划性」两条具体规定。最有迷惑性的错误路径是「物质决定意识意味着意识没有反作用」，它抓的是「决定」的字面意义，须用反作用的存在才能否掉。",
+     "currentKnowledgeUse": "当前知识 G1「记住物质的唯一特性是客观实在性，区分根本属性（运动）」是本题第「客观实在性是物质的唯一特性……」一项的不可挂名依据；G2 用于排除「单向决定」误解；G4 用于肯定意识活动的目的性与计划性并排除可知论误解。三条当前知识各承担一处判定，缺任一条都会导致错判。旧知识证据为空（mastery=0、attempts=0），零融合符合规范。",
+     "estimatedMinutes": 2.5,
+     "verification": "以 Python 复算 sha256（question_hash 同款序列化）：HEAD 基线 beforeHash=44d120fe4d8c0a1a8a923065055238e4e87d8f6e5aebb207c23387814adec521，磁盘现文 afterHash=3f61bdcaaabdd6a01383fff2a0a09859383c21a2656bdd09706975916159f1b4。脚本核对：解析四段标记各 1 次、四个选项均按内容被引用、位置指代词命中 0、长度比 1.11、含题干 1.46、多选真项数 2 与 len(answers)=2 相符。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  },
+  {
+   "dir": "drafts/quiz-rework/politics/politics-149.json",
+   "kind": "node",
+   "nodeId": "politics-149",
+   "taskId": "",
+   "revisionBefore": 0,
+   "revisionAfter": 1,
+   "questions": [
+    {
+     "id": "politics-149-q1",
+     "action": "重写",
+     "beforeHash": "e7b590362fcedece825721e03aa2ecad06447e1d28ef5ecf19ee840c6f636473",
+     "afterHash": "4536964d5ad8339ef2399411f549fd92f03dd78d7f791c4dbaddd896373d7c42",
+     "problemCategory": "定义原句识别 / 难度低于中等 / 干扰项明显无关",
+     "changeSummary": "把「人生观的核心是哪个」的背诵题改为四个命题式的地位判断：正确项是人生目的决定人生态度方向与人生价值取向；三个错项分别是决定关系颠倒（人生态度决定人生价值的高低）、二者关系颠倒（人生价值是人生目的的前提）、作用范围缩小（人生观与人生道路的选择无关），均由真前提推出，需逐条判定。题干补出「三方面构成」这一条件，正确项不再靠词表记忆定位；难度由 1 升为 2。",
+     "independentSolveAfter": "遮住答案独立推导：人生观包含人生目的、人生态度、人生价值，其中人生目的是核心和统摄性要素，回答人为什么活着，因而决定人生态度的方向和人生价值的取向 → 正确集合 {0}；「人生态度决定人生价值的高低」把决定关系颠倒；「人生价值是人生目的的前提」把二者关系颠倒；「人生观与人生道路的选择无关」缩小了作用范围 → 与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "人生目的决定人生态度的方向和人生价值的取向",
+       "verdict": "true",
+       "why": "人生目的是人生观的统摄性要素，决定人生态度的方向和人生价值的取向，与教材表述一致。"
+      },
+      {
+       "text": "人生态度决定人生价值的高低，勤奋与否全看个人",
+       "verdict": "false",
+       "why": "把决定关系颠倒：人生态度是人生目的在人们对待生活态度上的表现，影响人生价值的实现，却不决定人生价值的高低。"
+      },
+      {
+       "text": "人生价值是人生目的得以确立的前提条件",
+       "verdict": "false",
+       "why": "颠倒二者关系：人生目的规定人生价值的取向，人生价值是人生目的在人生活动中的体现和评价，而不是其前提。"
+      },
+      {
+       "text": "人生观只影响个人修养，与人生道路的选择无关",
+       "verdict": "false",
+       "why": "缩小人生观的作用范围：人生观对人生道路的选择具有导向作用，不能说只影响个人修养。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导的正确集合 {0} 一致；单选恰 1 项、0 起始下标、四项互异；解析【正确】段与所指选项内容一致，三个错项逐一给出错因。",
+     "difficultyRationale": "关键推理是辨析「谁决定谁」：三个错项分别把决定关系、关系先后、作用范围写反，考生必须知道人生目的在三者中的统摄地位才能逐条排除，无法靠「不属于人生观的构成」这类无关项排除。最有迷惑性的错误路径是把人生态度当成决定者。",
+     "currentKnowledgeUse": "当前知识（思想道德与法治·人生观的三个组成部分及其核心地位）在每条命题的真假判定中直接起作用：需要调用「人生目的是统摄性要素」「人生态度是表现」「人生价值是体现与评价」三条原理，本题推理全部落在该知识点内，未引入跨点旧知识。",
+     "estimatedMinutes": 1.0,
+     "verification": "python tools/check_quiz_rework.py drafts/quiz-rework/politics：politics-149 无 FAIL 行；build/p2r49/check.py 复算选项长度 [21,22,18,21]、max/min=1.22、正确项均值比=1.03；本人独立复解结论 {0} 与 answers=[0] 一致。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-149-q2",
+     "action": "重写",
+     "beforeHash": "31fc1ac885210d742853a7b67e7cbadc2a61cd52d3f5cec7e89c799e3fb5a93d",
+     "afterHash": "d97999fd3029cb40e5ad1224608d985d25dabc3824f98bb91f3101d7a29a928b",
+     "problemCategory": "背过词的成员判断 / 难度低于中等 / 解析复述错项原文（泄题风险）",
+     "changeSummary": "把「社会主义核心价值观社会层面的价值取向是哪四个」的背词题改为层面功能归类题：材料给出社区治理条例中「扩大居民有序参与、保障不同群体平等权利与机会」这一真实举措，要求判断它体现哪一层面的要求；四个选项为三个层面的功能表述加一个「三个层面都同样适用」的夸大项。解析不再逐字复述错项词表，也不再要求默写十二个词。",
+     "independentSolveAfter": "遮住答案独立推导：核心价值观分国家层面价值目标（建设什么样的国家）、社会层面价值取向（建设什么样的社会）、公民个人层面价值准则（培育什么样的公民）。材料讲居民参与公共事务与平等机会，属社会关系与制度安排 → 社会层面，对应「社会层面的价值取向，回答建设什么样的社会」→ 正确集合 {1}；国家层面与公民个人层面两项表述本身成立但不符合材料；「三个层面都同样适用」夸大适用面 → 与 answers=[1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "国家层面的价值目标，回答建设什么样的国家",
+       "verdict": "false",
+       "why": "国家层面回答的是建设什么样的国家；材料讲社区居民参与与平等机会，属社会领域的制度安排。"
+      },
+      {
+       "text": "社会层面的价值取向，回答建设什么样的社会",
+       "verdict": "true",
+       "why": "社会层面回答的是建设什么样的社会；扩大居民公共事务参与、保障平等权利与机会正是社会关系与制度安排，属该层面要求。"
+      },
+      {
+       "text": "公民个人层面的价值准则，回答培育什么样的公民",
+       "verdict": "false",
+       "why": "公民个人层面回答的是培育什么样的公民；条例规定的是社区治理中居民参与的规则，不是对个人品德的培育。"
+      },
+      {
+       "text": "三个层面的价值要求在这一举措中都同样适用",
+       "verdict": "false",
+       "why": "夸大适用面：三个层面各自回答不同的问题，这一举措直接对应的是社会层面的价值取向。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立推导的正确集合 {1} 一致；单选恰 1 项、0 起始下标、四项互异；解析按内容引用选项，未出现位置指代。",
+     "difficultyRationale": "关键推理是用层面功能判准把具体举措归类，而不是认词表：材料里带有跨层词汇干扰（民主属国家层面词，平等、公正、法治才是社会层面词），还必须辨出「三个层面都同样适用」这一由真前提推出的夸大结论，属条件辨析而非记忆识别。",
+     "currentKnowledgeUse": "当前知识（社会主义核心价值观三个层面及各层回答的问题）就是本题唯一且真实使用的知识，判准即「每层回答建设什么样的国家／社会／公民」；本节点不跨点融合。",
+     "estimatedMinutes": 1.2,
+     "verification": "python tools/check_quiz_rework.py：politics-149 无 FAIL；build/p2r49/check.py 复算选项长度 [20,20,22,20]、max/min=1.10、正确项均值比=0.97；独立复解结论 {1} 与 answers=[1] 一致。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-149-q3",
+     "action": "重写",
+     "beforeHash": "06cc3ba053233ddbb8dbc8b0e495414c5080b502943255819f7684f392f35f1f",
+     "afterHash": "ed75656788c22f1c035d94aed5b3b0ee7689cfbcd3229db2bfd5c95235de8761",
+     "problemCategory": "多选降级为排除 / 定义原句识别 / 难度低于中等",
+     "changeSummary": "把三真一假式的「个人理想与社会理想」多选改为四个同维度命题的判断集合：两项真命题（社会理想规定个人理想方向；社会理想源于众多个人理想的凝练和升华），加两项由真前提推出的假结论（个人理想决定社会理想的内容和水平；个人理想与社会理想有差别即本质对立），正确集合不再由排除荒谬项确定。",
+     "independentSolveAfter": "遮住答案独立推导：个人理想与社会理想辩证统一——社会理想规定个人理想的方向（真）；社会理想不是凭空产生的，而是对众多个人理想的凝练和升华（真）；社会理想最终靠一个个具体的人通过实践实现，故个人理想可以汇入社会理想却不能决定其内容与水平（假）；二者可能有差别甚至冲突但本质统一，有差别推不出本质对立（假）→ 正确集合 {0,1}，与 answers=[0,1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "社会理想规定个人理想的方向",
+       "verdict": "true",
+       "why": "社会理想规定个人理想的方向，个人理想以社会理想为指引。"
+      },
+      {
+       "text": "社会理想源于众多个人理想的凝练和升华",
+       "verdict": "true",
+       "why": "社会理想不是凭空产生的，它是对众多个人理想的凝练和升华。"
+      },
+      {
+       "text": "个人理想决定社会理想的内容和水平",
+       "verdict": "false",
+       "why": "决定方向颠倒：社会理想来自众多个人理想的升华与人民群众的共同实践，不能由某个个人的理想决定其内容与水平。"
+      },
+      {
+       "text": "个人理想与社会理想有差别即本质对立",
+       "verdict": "false",
+       "why": "由「有差别」推出「本质对立」不成立：二者可能在一定条件下有差别甚至冲突，但本质上是统一的。"
+      }
+     ],
+     "answerCheck": "answers=[0,1] 与独立推导的正确集合 {0,1} 一致；多选 2 项、0 起始下标、四项互异；解析的【错项】段覆盖全部两个错项。",
+     "difficultyRationale": "关键推理是逐条判定「指引—升华—依靠」三层的方向：两个错项都以真事实（存在个人理想、二者存在差别）为前提推出错误结论，必须真正理解统一性才排除；不能靠「哪项听起来荒谬」定位答案，这是与改前「排除明显错项」的本质差别。",
+     "currentKnowledgeUse": "当前知识（个人理想与社会理想辩证统一关系的三个层面）是本题唯一的判定依据，三条正确项与两条错误项全部落在同一知识点内部，未引入未学内容。",
+     "estimatedMinutes": 1.2,
+     "verification": "python tools/check_quiz_rework.py：politics-149 无 FAIL；build/p2r49/check.py 复算选项长度 [13,18,16,17]、max/min=1.38、正确项均值比=0.94；独立复解结论 {0,1} 与 answers=[0,1] 一致。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-149-a1",
+     "action": "重写",
+     "beforeHash": "afbc01761eaec053dfe9f63f08ae47033c5a8a2b9f05937d5471bb69eeb40f1c",
+     "afterHash": "d9b4ad38735c2bc93bdcb2974b2a2887ca93379098d5fa6f106e9bc07b8cedf4",
+     "problemCategory": "背定义+套用 / 难度低于中等 / 干扰项为同一维度的不同个人标记",
+     "changeSummary": "把「评价标准是贡献」的一步套用题改为两步判断的情境题：先由「改进工艺、降低能耗、本人收入不高」判断其社会价值是否客观存在，再判断人生价值的评价依据；干扰项由原「收入／职位／名声」这类同一维度个人标记，换成三条真前提推出的错误结论（割裂自我价值与社会价值、以外在标记代替贡献、把分配补偿当作价值实现条件）。",
+     "independentSolveAfter": "遮住答案独立推导：人生价值包括自我价值和社会价值，评价人生价值最根本的看对社会和他人所作的贡献。改进工艺使产品质量提升、能耗下降，受益的是企业和使用者 → 这部分社会价值由客观贡献决定，与本人收入高低无关 → 「他的社会价值客观存在，不因收入不高而减少」真；「自我价值的实现就是自我需要的满足，与社会需要无关」割裂了二者（假）；「人生价值的高低主要看收入、职位等外在标记」以外在标记代替贡献（假）；「只有社会补偿到位，他的人生价值才算真正实现」把分配补偿当作价值实现条件（假）→ 正确集合 {2}，与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "自我价值的实现就是自我需要的满足，与社会需要无关",
+       "verdict": "false",
+       "why": "割裂自我价值与社会价值：自我价值通过社会价值来实现，人正是在满足社会需要的过程中满足个人需要。"
+      },
+      {
+       "text": "人生价值的高低主要看收入、职位等外在标记",
+       "verdict": "false",
+       "why": "以外在标记代替贡献：收入受行业、岗位与分配机制影响，职位只说明分工位置，二者都不等于贡献。"
+      },
+      {
+       "text": "他的社会价值客观存在，不因收入不高而减少",
+       "verdict": "true",
+       "why": "社会价值由客观贡献决定：改进工艺、降低能耗使企业和使用者受益，这部分价值不因本人收入不高而减少。"
+      },
+      {
+       "text": "只有社会补偿到位，他的人生价值才算真正实现",
+       "verdict": "false",
+       "why": "把分配补偿当作价值实现的条件：补偿是否到位属于社会公平问题，不能反过来决定人生价值是否成立。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导的正确集合 {2} 一致；单选恰 1 项、0 起始下标、四项互异；解析逐项说明四个选项的错因。",
+     "difficultyRationale": "关键推理是区分「价值的客观存在」「价值的评价尺度」「分配上的补偿」三件事：题干特意给出收入不高这一张力，若考生把分配结果当尺度就会误选；三个错项都以真命题（自我需要重要、外在标记存在、补偿问题存在）为前提推出错误结论，排除它们需要真正分辨三个概念。",
+     "currentKnowledgeUse": "当前知识（人生价值的评价标准看贡献、自我价值通过社会价值实现和确证）在两步判断中都直接起作用；本节点不跨点融合。",
+     "estimatedMinutes": 1.5,
+     "verification": "python tools/check_quiz_rework.py：politics-149 无 FAIL；build/p2r49/check.py 复算选项长度 [24,20,20,21]、max/min=1.20、正确项均值比=0.92；独立复解结论 {2} 与 answers=[2] 一致。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-149-a2",
+     "action": "保留",
+     "beforeHash": "0b78ded15a84578c9d879a10dd7ef9a718f660f6802b25183a3a64ccd7316109",
+     "afterHash": "0b78ded15a84578c9d879a10dd7ef9a718f660f6802b25183a3a64ccd7316109",
+     "problemCategory": "难度贴线（阶段一判定为中等以上估计通过，本轮不改）",
+     "changeSummary": "保留，字节与 HEAD 基线完全相同。阶段一列出的两项 issueTypes——难度贴线、错因陈述的教材依据未标注版次——均为说明性风险而非实质错误：解析的错因只陈述「阶级性」「历史性」是法律与道德共有的属性，不依赖具体版次的条目表述，也未点名任何版本的教材措辞；机器校验项（解析四段齐全、无位置指代、长度比、难度、答案项数）全部通过。在没有实质缺陷的情况下改动只会增加风险，故不改一字。",
+     "independentSolveAfter": "遮住答案独立推导：题干问的是「区别于」——须找出只有一方具有的性质。国家强制力是法律的实现方式；阶级性在阶级社会中为法律与道德共有；历史性亦为二者共有；只有道德依靠社会舆论、传统习俗和内心信念维系 → 正确集合 {3}，与 answers=[3] 一致（与基线相同）。",
+     "optionTruthAfter": [
+      {
+       "text": "由国家强制力保证实施，具有强制性",
+       "verdict": "false",
+       "why": "国家强制力是法律的实现方式与特征，道德不具备。"
+      },
+      {
+       "text": "具有鲜明的阶级性，反映统治阶级意志",
+       "verdict": "false",
+       "why": "阶级性在阶级社会中为法律与道德共有的属性，不能用来区分二者。"
+      },
+      {
+       "text": "随社会发展而变化，具有历史继承性",
+       "verdict": "false",
+       "why": "历史性同样是法律与道德共有的属性，也不能用作区别点。"
+      },
+      {
+       "text": "依靠社会舆论、传统习俗和内心信念维系",
+       "verdict": "true",
+       "why": "依靠社会舆论、传统习俗和内心信念维系是道德特有的实现方式，构成道德与法律的根本分野。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立推导的正确集合 {3} 一致；单选恰 1 项、0 起始下标、四项互异；beforeHash 与 afterHash 相同，可证未改动一字。",
+     "difficultyRationale": "保留阶段一判定：题面问「区别于」，要求把法律的特征与二者共有的属性筛掉，最有迷惑性的是「由国家强制力保证实施，具有强制性」这一对法律完全正确却属法律特征的表述，排除它需要辨析「区别点必须是只有一方具有的性质」，属中等偏下但仍需辨析，未退化为定义原句识别。",
+     "currentKnowledgeUse": "当前知识（道德与法律的分野，核心是维系力量不同）是本题唯一且真实使用的知识；本节点不跨点融合。",
+     "estimatedMinutes": 1.0,
+     "verification": "beforeHash==afterHash（哈希相等即字节未改）；build/p2r49/check.py 复算选项长度 [16,17,16,18]、max/min=1.12、正确项均值比=1.10；python tools/check_quiz_rework.py：politics-149 无 FAIL。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-149-a3",
+     "action": "重写",
+     "beforeHash": "69e10efc19d368d63c6254ab3b8af7d8f791e9433059ff7136f30138780e72bd",
+     "afterHash": "7503f79b04211bf220d3f265f184f7f125e0d4164ec448eecfcd4616e1193758",
+     "problemCategory": "干扰项中两项为明显错项 / 答案由长度暴露（改前最长/最短=25/15=1.67，超 1.6 阈值）",
+     "changeSummary": "按阶段一 rewriteDirective 升级为情境诊断题：题面给出「既然权利可以放弃，那么对方依法应当履行的义务也可以由我宣布放弃」的误解，要求指出错因；四个选项全部从权利义务原理推一步结论（权利可放弃但法定义务有强制性／权利义务一一对等／放弃权利使义务范围缩小／义务自动消灭），替换原来的明显错项，并使选项长度配平到 max/min=1.15。",
+     "independentSolveAfter": "遮住答案独立推导：权利与义务相互依存、不可分离，没有无义务的权利也没有无权利的义务；权利人在一定情形下可放弃权利，但对方依法应履行的法定义务具有强制性，不因权利人放弃而免除 → 「权利在一定情形下可以放弃，但法定义务具有强制性」真；「权利与义务一一对等，放弃权利就等于免除对方义务」把依存夸大为数量对等（假）；「放弃权利会使义务范围缩小」由依存推出错误结论（假）；「权利一旦放弃，法定义务自动消灭」与强制性直接冲突（假）→ 正确集合 {0}，与 answers=[0] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "权利在一定情形下可以放弃，但法定义务具有强制性",
+       "verdict": "true",
+       "why": "权利在一定情形下可以放弃，但法定义务具有强制性，不因权利人的放弃而免除。"
+      },
+      {
+       "text": "权利与义务一一对等，放弃权利就等于免除对方义务",
+       "verdict": "false",
+       "why": "把「相互依存」夸大为数量上的完全对等：放弃一项权利只及于该权利本身，不会消灭对方的法定义务。"
+      },
+      {
+       "text": "权利与义务相互依存，放弃权利会使义务范围缩小",
+       "verdict": "false",
+       "why": "由「相互依存」推出错误结论：依存指二者在逻辑上不可分离，不是义务范围随权利变动而缩小。"
+      },
+      {
+       "text": "权利一旦放弃，对应的法定义务随之自动消灭",
+       "verdict": "false",
+       "why": "与法定义务的强制性直接冲突，错误性质与「放弃即免除」一条相同。"
+      }
+     ],
+     "answerCheck": "answers=[0] 与独立推导的正确集合 {0} 一致；单选恰 1 项、0 起始下标、四项互异；解析四个选项的错因逐一给出。",
+     "difficultyRationale": "关键推理是辨析「相互依存」与「完全对等」，并区分「权利可放弃」与「义务不可放弃」两条规则：三个错项都是由真前提推出结论，不能靠荒谬感排除，需要回到「依存≠对等」「法定义务不可随意放弃」两条原理逐条判断；改前最强干扰项是明显错项，排除成本过低。",
+     "currentKnowledgeUse": "当前知识（权利与义务相互依存、对应存在；法定义务不可随意放弃）在每一条选项的判定中直接使用；本节点不跨点融合。",
+     "estimatedMinutes": 1.3,
+     "verification": "python tools/check_quiz_rework.py：politics-149 无 FAIL；build/p2r49/check.py 复算选项长度 [23,23,22,20]、max/min=1.15、正确项均值比=1.06；独立复解结论 {0} 与 answers=[0] 一致。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-149-a4",
+     "action": "重写",
+     "beforeHash": "9fff159d02d6f34386dd8925644b697429dd1160240c91decde25e4a3a26260f",
+     "afterHash": "319b2d2760023d37c9bb9205e6cb2bcfe0e4fd5cc93ae57676874e2cb522a5c9",
+     "problemCategory": "多选三真一假型成规模缺陷 / 背过词的成员判断 / 错因陈述依赖旧版教材表述",
+     "changeSummary": "把「社会公德的主要内容包括」的清单分项式多选改为四个道德领域的归属判断：三个正确项分别说明社会公德、职业道德、家庭美德各自的内容范围，一个错误项把个人品德误作社会公德的组成部分（由真前提推出的从属关系错误），替代原来的「明显错项」；同时删去版本敏感的「诚实守信」条目表述，解析改用「适用于什么生活场域」的判准，不依赖具体版次条目清单。",
+     "independentSolveAfter": "遮住答案独立推导：社会公德用于公共生活（文明礼貌、助人为乐、爱护公物等）；职业道德用于职业活动（爱岗敬业、办事公道、服务群众）；家庭美德用于家庭生活（尊老爱幼、男女平等、夫妻和睦等）；个人品德用于自身修养，与社会公德并列而非包含 → 前三项真、末项假 → 正确集合 {0,1,2}，与 answers=[0,1,2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "社会公德涵盖文明礼貌、助人为乐、爱护公物等公共生活要求",
+       "verdict": "true",
+       "why": "社会公德用于公共生活，文明礼貌、助人为乐、爱护公物等均在其内容范围内。"
+      },
+      {
+       "text": "职业道德以爱岗敬业、办事公道、服务群众为基本内容",
+       "verdict": "true",
+       "why": "职业道德用于职业活动，爱岗敬业、办事公道、服务群众是其基本内容。"
+      },
+      {
+       "text": "家庭美德围绕尊老爱幼、男女平等、夫妻和睦等家庭关系展开",
+       "verdict": "true",
+       "why": "家庭美德用于家庭生活，尊老爱幼、男女平等、夫妻和睦等均在其内容范围内。"
+      },
+      {
+       "text": "个人品德属于社会公德的组成部分，二者是包含关系",
+       "verdict": "false",
+       "why": "把并列关系误作从属关系：个人品德与社会公德同属道德建设的不同领域，前者管自身修养、后者管公共生活，二者并列。"
+      }
+     ],
+     "answerCheck": "answers=[0,1,2] 与独立推导的正确集合 {0,1,2} 一致；多选 3 项、0 起始下标、四项互异；解析【错项】段覆盖唯一错项并说明错在何种关系误读。",
+     "difficultyRationale": "关键推理是按「行为发生在什么生活场域」判断条目归属，而不是背条目表；错误项不是荒谬项，而是把「四个领域并列」这一真实结构误读为包含，属需要辨析的真前提错误结论，命中多选题的互斥判断集合要求。",
+     "currentKnowledgeUse": "当前知识（道德建设四个领域的适用范围与条目归属）在四个选项的判定中真实使用；为规避教材版次差异，解析只讲适用场域判准，不逐条列举可能随版次变化的条目。",
+     "estimatedMinutes": 1.5,
+     "verification": "python tools/check_quiz_rework.py：politics-149 无 FAIL；build/p2r49/check.py 复算选项长度 [27,24,27,23]、max/min=1.17、正确项均值比=1.13；独立复解结论 {0,1,2} 与 answers=[0,1,2] 一致。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-149-c1",
+     "action": "重写",
+     "beforeHash": "ad863e6d2da4db0d97fb1d4f9979e77d2db274d58106fded6edf21866468faf6",
+     "afterHash": "d43f671a31bd48f0a00a5d5f46479cedf8507c789b15ea67f5ed43264b3bbf5f",
+     "problemCategory": "定义原句识别 / 干扰项明显无关 / 难度标签偏高（c 槽位未达三步推导）",
+     "changeSummary": "把「法律与道德的关系」的三步叙述题改为材料推演题：材料给出立法禁止欺诈、诚信经营评选与行业自律公约两项举措并行后的效果（欺诈投诉下降、纠纷调解成功率上升），要求从材料推出结论；三个错项分别为把道德的实现方式换成国家强制力、夸大调整范围完全重合、把自律公约效力置于法律之上，均为由真前提推出的错误结论。解析中的三步叙述移入题面结构。",
+     "independentSolveAfter": "遮住答案独立推导：立法规定「商户不得对消费者欺诈」，体现法律把社会的道德要求上升为国家强制力保证实施的行为规范；诚信经营评选与行业自律公约靠社会舆论、行业认同和内心信念维系，体现道德的实现方式；两项并行后欺诈投诉下降而调解成功率上升，说明二者调整范围有交集而实现方式不同，需要结合施行 → 正确集合 {2}；「道德须依靠国家强制力」与材料的评选与公约机制矛盾（假）；「调整范围完全重合」夸大重合程度（假）；「自律公约效力高于法律」不成立（假）→ 与 answers=[2] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "道德须依靠国家强制力，才能在市场领域真正发挥作用",
+       "verdict": "false",
+       "why": "把道德的实现方式换成了法律的：材料中的评选与自律公约恰恰是靠舆论与信念起作用的。"
+      },
+      {
+       "text": "法律与道德调整范围完全重合，法律足以承担全部治理",
+       "verdict": "false",
+       "why": "夸大重合程度：法律主要约束底线行为，道德还约束大量法律不加干预的行为。"
+      },
+      {
+       "text": "法律与道德内容上相互吸收、实现方式不同，须结合施行",
+       "verdict": "true",
+       "why": "立法体现法律吸收社会的道德要求，评选与公约体现道德的实现方式；两者结合施行才能同时取得投诉下降与调解成功率上升。"
+      },
+      {
+       "text": "行业自律公约效力高于法律，可在争议中优先适用",
+       "verdict": "false",
+       "why": "自律公约不具有国家强制力，效力不能高于法律，更不能在争议中排除法律的适用。"
+      }
+     ],
+     "answerCheck": "answers=[2] 与独立推导的正确集合 {2} 一致；单选恰 1 项、0 起始下标、四项互异；解析按材料与选项内容引用，未出现位置指代。",
+     "difficultyRationale": "关键推理是把材料中的两条举措分别映射到两种实现方式，再由「并行后两项指标同时改善」推出「须结合施行」，属三步以上推导；三个错项都需要靠材料细节（评选与公约靠舆论、法律靠强制力）才能排除，符合 c 槽位难度要求，改前 c1 只是认出唯一正确的总判断。",
+     "currentKnowledgeUse": "当前知识（法律与道德同源、互补、不可替代）在材料映射的两步中真实使用；本节点不跨点融合。",
+     "estimatedMinutes": 1.8,
+     "verification": "python tools/check_quiz_rework.py：politics-149 无 FAIL；build/p2r49/check.py 复算选项长度 [24,24,25,22]、max/min=1.14、正确项均值比=1.07；独立复解结论 {2} 与 answers=[2] 一致。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-149-c2",
+     "action": "重写",
+     "beforeHash": "5baea068704b28b263193f88f10bc9827ffe5f00d50102b16050527d970be646",
+     "afterHash": "4c62c38268403c8b06ec76e4b43e4a70cd2e2caad218936cb308cf7221b9929c",
+     "problemCategory": "难度贴线 / 难度标签偏高（c 槽位未达分类讨论要求）",
+     "changeSummary": "把「宪法的地位和效力」的单点识别题改为效力层级情境题：材料给出地方性法规与上位法冲突却仍被要求执行、以及两部法律规定不一致两种情形，要求判断宪法与普通法律的效力关系；错误项把「特别法优先」跨效力层级套用、否认宪法对公民与地方性法规的效力，均需辨析效力层级前提才能排除，达到 c 槽位的分类讨论要求。",
+     "independentSolveAfter": "遮住答案独立推导：宪法是国家的根本法，具有最高法律效力，一切法律、行政法规和地方性法规都不得同宪法相抵触，与宪法相抵触的法律条款无效；特别法优先只适用于同一效力层级内部的法律之间；地方性法规与上位法冲突时适用上位法优先 → 「宪法效力高于普通法律，与宪法相抵触的法律条款无效」真；「特别法优先即可排除宪法审查」用错层级（假）；「宪法只约束国家机关」否认宪法对公民和规范性文件的效力（假）；「地方性法规可因特别法优先而执行」跨层级套用（假）→ 正确集合 {3}，与 answers=[3] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "法律之间不一致时，特别法优先即可排除宪法审查",
+       "verdict": "false",
+       "why": "特别法优先只适用于同一效力层级内部的法律之间，不能排除宪法的最高效力。"
+      },
+      {
+       "text": "宪法只约束国家机关，不影响地方性法规的效力",
+       "verdict": "false",
+       "why": "宪法是全体公民的根本活动准则，也是审查地方性法规效力的最高依据，不能说只约束国家机关。"
+      },
+      {
+       "text": "地方性法规与上位法不一致，仍可因特别法优先而执行",
+       "verdict": "false",
+       "why": "地方性法规与上位法不属于同一效力层级，冲突时适用上位法优先，跨层级套用特别法优先不成立。"
+      },
+      {
+       "text": "宪法效力高于普通法律，与宪法相抵触的法律条款无效",
+       "verdict": "true",
+       "why": "宪法具有最高法律效力，一切法律、行政法规和地方性法规都不得同宪法相抵触，抵触的法律条款无效。"
+      }
+     ],
+     "answerCheck": "answers=[3] 与独立推导的正确集合 {3} 一致；单选恰 1 项、0 起始下标、四项互异；解析按内容引用选项并逐项给出错因。",
+     "difficultyRationale": "关键推理是给「特别法优先」补上适用前提（同一效力层级），并用材料中的两处冲突分别检验上位法优先与特别法优先的适用范围；错误项是真实存在的法律原则被跨层级套用，属真前提推出的错误结论，不是明显荒谬项，符合 c 槽位「需要分类讨论」的要求。",
+     "currentKnowledgeUse": "当前知识（宪法根本法地位的内容、效力、程序三点，以及特别法优先的适用前提）在材料两处冲突的处理中真实使用；未引入宪法之外的未学章节。",
+     "estimatedMinutes": 1.8,
+     "verification": "python tools/check_quiz_rework.py：politics-149 无 FAIL；build/p2r49/check.py 复算选项长度 [22,21,24,24]、max/min=1.14、正确项均值比=1.07；独立复解结论 {3} 与 answers=[3] 一致。",
+     "status": "中等以上估计通过"
+    },
+    {
+     "id": "politics-149-c3",
+     "action": "重写",
+     "beforeHash": "0241614ae9fd2d2ea9781d12ec531d02fa63695aef87c0478277c08a302eb112",
+     "afterHash": "b07cb3521a1f5f135b9fb932c1f273953abcae7a3f7351226b8e6d71a53b9bef",
+     "problemCategory": "题干直接给出关键中间结果 / 答案由措辞直接暴露 / 难度标签偏高（c 槽位未达三步推导）",
+     "changeSummary": "把题干并列「既违法又不道德」两个事实、答案可从题干直接读出的题，改为单向材料题：只给「违反行业职业规范但未违反现行法律」一个事实，要求由此作推论；错项包括把「不违法」直推「不道德」、把违反职业规范直推违法、断言二者互不相干，替换原来的明显荒谬项集合；答案不再能从题干直接读出。",
+     "independentSolveAfter": "遮住答案独立推导：被告的行为违反行业职业规范却未违反现行法律 → 该行为不道德但不违法 → 法律只划行为底线，道德的评价范围超出法律 → 二者调整范围有交叉但不等同 → 正确集合 {1}；「只要不违法就谈不上不道德」与材料事实相反（假）；「违反职业规范即构成违法」与材料事实相反（假）；「法律与道德互不相干」否定了二者在内容上的相互吸收（假）→ 与 answers=[1] 一致。",
+     "optionTruthAfter": [
+      {
+       "text": "只要不违法就谈不上不道德，道德只约束少数人",
+       "verdict": "false",
+       "why": "由「不违法」推出「不道德」不成立：法律只规定行为底线，道德还约束大量不违法的行为，材料中的行为正是不违法却失德。"
+      },
+      {
+       "text": "该行为不道德但不违法，说明二者调整范围有交叉但不等同",
+       "verdict": "true",
+       "why": "违反行业职业规范而未违反现行法律，说明道德的评价范围超出法律划定的底线，二者交叉但不等同。"
+      },
+      {
+       "text": "违反职业规范即构成违法，说明法律已吸收全部道德要求",
+       "verdict": "false",
+       "why": "与材料事实相反：材料恰恰表明违反职业规范的行为可能并不违法，法律并没有吸收全部道德要求。"
+      },
+      {
+       "text": "法律与道德互不相干，分别调整经济行为和内心信念",
+       "verdict": "false",
+       "why": "否定二者在内容上的相互吸收：法律的规定中包含社会的道德要求，道德为法律提供价值支撑，二者并非各管一摊。"
+      }
+     ],
+     "answerCheck": "answers=[1] 与独立推导的正确集合 {1} 一致；单选恰 1 项、0 起始下标、四项互异；解析【错项】段逐条给出三个错项的具体错因。",
+     "difficultyRationale": "关键推理是从单向事实（只有道德评价、没有违法）推出交叉关系并划清边界，须辨析「交叉≠等同」与「单向≠双向」；三个错项中两个与材料事实直接矛盾、一个否定了内容吸收，都需要真正作推论而不是读取题干，符合 c 槽位完整推理的要求。",
+     "currentKnowledgeUse": "当前知识（法律与道德为交叉关系：违法常同时违背道德、违背道德却未必违法）在推论成立与否的判定中真实使用；本节点不跨点融合。",
+     "estimatedMinutes": 1.8,
+     "verification": "python tools/check_quiz_rework.py：politics-149 无 FAIL；build/p2r49/check.py 复算选项长度 [21,26,25,23]、max/min=1.24、正确项均值比=1.13；独立复解结论 {1} 与 answers=[1] 一致。",
+     "status": "中等以上估计通过"
+    }
+   ]
+  }
+ ]
+}

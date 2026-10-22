@@ -4,8 +4,8 @@
   "taskId": "h6:math-029#0",
   "assessmentId": "assess-h6-2026-12-06-math-029-s0-v1",
   "nodeId": "math-029",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第15讲「一阶微分方程」中「可分离变量」小节，题稿只测分离步骤、初值定常数、求导回验与被除法丢掉的特解，不测齐次方程、一阶线性方程与伯努利方程（同节其余内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二全量审改）：仍只测第15讲「一阶微分方程」中「可分离变量」小节，范围与目标不变，不测齐次方程、一阶线性方程与伯努利方程。本轮重写 q1、q2、q3、q5，q4 仅把解析改为四段结构：q1 由「复述分离步骤」改为在 y′=(1+y)cos x 上辨认四个具体做法（绝对值、未分离、x 因子错位），q2 改为负初值分支并在 x=1 处求值，q3 改为「是解且过给定点」的函数判别（考点从认系数转为定常数并回验），q5 由三真一假陈述改为四条需动手核对的判断（分离式、通解含任意常数、零点特解检查、初值唯一性）；q4 题干与选项未动，只把解析整理为【正确】【错项】【考点】【复习定位】四段并按内容引用选项。",
   "scope": {
     "fingerprint": "525dc182d807",
     "scopeVersion": "v1",
@@ -36,13 +36,13 @@
     {
       "id": "h6-2026-12-06-math-029-s0-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-06-math-029-s0-q2",
@@ -53,18 +53,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-06-math-029-s0-q3",
       "type": "单选",
-      "mode": "计算",
+      "mode": "推断",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-12-06-math-029-s0-q4",
@@ -75,29 +75,29 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-06-math-029-s0-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第15讲 → 「一阶微分方程」→「可分离变量」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，中心差分 h=1e-6 对候选解求导并与右端比较）：q2 对 y=e^(x²) 在 x=0.4、1.1 处求数值导数，得 0.9388086968、7.3776662353，与 2xy 的 0.9388086968、7.3776662356 一致；同时核对 y=e^(2x) 的导数为 2e^(2x)、y=1+x² 的导数为 2x、y=e^(x²)+1 的 y(0)=2；q3 对 y=2e^(x²/2) 求数值导数，得 0.8666296541、4.0287548595，与 xy 的 0.8666296541、4.0287548595 一致；核对 y=2e^(x²)、y=e^(x²/2)+1、y=2+x²/2 均不满足；q4 把 y=0 代入 y′=y² 得 0=0，并确认通解 y=−1/(x+C) 不恒为零；q1、q5 按分离步骤与 g(y)=0 的补检查逐条判定。",
-    "result": "5题答案与解析复核一致：q1→[3]、q2→[0]、q3→[1]、q4→[2]、q5→[0,1,2]；四选项互异；单选4题覆盖 0/1/2/3 四个位置，多选1题，与答案数一致；五题全部落在「可分离变量」小节范围内。",
+    "method": "逐题独立复算（Python 3.14 + sympy 1.14，符号/有理数精确计算，不用浮点抽样）：q1 复算 ∫dy/(1+y)=ln|1+y|、∫cos x dx=sin x，并对错误写法取反例 y=−1−e^{sin x} 代入 y′=(1+y)cos x 验证其确为解而 ln(1+y) 无实数值；q2 复算 ln|y|=x²+C₁ ⇒ y=C·e^{x²}，代入 y(0)=−1 得 C=−1、y(1)=−e，并逐条复算错源 e（符号错）、−e²（∫2x dx 写成 2x）、−2（指数型当多项式）；q3 复算通解 y=C·e^{x²/2}，代入 (1, e^{−1/2}) 得 C=e^{−1}，并对四个候选项逐条验证「是否满足方程」与「是否满足初值」两个条件；q4 把 y≡0、y≡1、y≡x、y≡−1/x 逐一代入 y′=y² 判定；q5 复算通解 y=C·e^{x²/2} 与 C=0 的含义。",
+    "result": "5 题答案与解析复核一致：q1→[0]、q2→[1]、q3→[0]、q4→[2]、q5→[0,2]；四选项互异；单选 4 题覆盖 0/1/2/3 四个位置，多选 1 题（2 项），与答案数一致；五题全部落在「可分离变量」小节范围内；逐题正确项平均长 ÷ 错项平均长 ≤ 1.6。",
     "unverifiedFacts": [
       "张宇分册第15讲本小节的页码与例题编号未核实，manifest 留空",
       "「可分离变量」在纸书中的段落划分以用户所购版本目录为准",

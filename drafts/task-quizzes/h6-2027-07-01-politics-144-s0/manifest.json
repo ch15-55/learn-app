@@ -4,8 +4,8 @@
   "taskId": "h6:politics-144#0",
   "assessmentId": "assess-h6-2027-07-01-politics-144-s0-v1",
   "nodeId": "politics-144",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「物质与意识」1 段，题稿只测物质定义、第一性问题、意识本质与能动作用，不测联系发展、矛盾分析等后续目标。",
+  "revision": 2,
+  "revisionNote": "第2版：阶段二 phase2-rewrite-49 实质改写。上一版五题被判「待重写」（定义原句识别、干扰项明显无关、多选三真一假、与节点级卷 politics-144-q1/q3 换皮重复）。本版保持 taskId/assessmentId/nodeId/scope.fingerprint/book/coreGoals 不变，仅改写题面与解析：q1 改为唯物/唯心（含主观唯心与客观唯心两级归属）的命题归属辨析；q2 改为生成式模型写作情境下的意识本质辨析；q3 改为工程返工与验收情境下的能动作用前提辨析；q4 改为盲目上马与调整方向情境下的反作用方向辨析；q5 改为 2 真 2 假的互斥判断集合（唯一特性与根本属性、意识活动的目的性计划性、可知论误解、单向决定误解），不再是三真一假型。五题均不再复述节点级卷的「唯一特性是什么」「意识三层面」原句题，也未引入联系发展、矛盾分析、实践与认识等后续目标。",
   "scope": {
     "fingerprint": "68421f7f131f",
     "scopeVersion": "v1",
@@ -27,84 +27,110 @@
     "pageNote": "教材版本与页码待核实，范围来自已配置知识点，没有编造章节"
   },
   "coreGoals": [
-    { "id": "G1", "text": "记住物质的唯一特性是客观实在性，区分根本属性（运动）" },
-    { "id": "G2", "text": "理解物质第一性、意识第二性的唯物主义基本立场" },
-    { "id": "G3", "text": "理解意识是客观存在在人脑中的主观映象，依赖物质" },
-    { "id": "G4", "text": "理解意识的能动作用要以实践和客观规律为前提，并知道反作用" }
+    {
+      "id": "G1",
+      "text": "记住物质的唯一特性是客观实在性，区分根本属性（运动）"
+    },
+    {
+      "id": "G2",
+      "text": "理解物质第一性、意识第二性的唯物主义基本立场"
+    },
+    {
+      "id": "G3",
+      "text": "理解意识是客观存在在人脑中的主观映象，依赖物质"
+    },
+    {
+      "id": "G4",
+      "text": "理解意识的能动作用要以实践和客观规律为前提，并知道反作用"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-07-01-politics-144-s0-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据：设备快照 mastery=0、attempts=0，当日任务均为未开始，本稿仍是预写稿，不能把未学内容当已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-01-politics-144-s0-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据：设备快照 mastery=0、attempts=0，当日任务均为未开始，本稿仍是预写稿，不能把未学内容当已学，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-07-01-politics-144-s0-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据：设备快照 mastery=0、attempts=0，当日任务均为未开始，本稿仍是预写稿，不能把未学内容当已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-01-politics-144-s0-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "fusionReason": "无已学证据：设备快照 mastery=0、attempts=0，当日任务均为未开始，本稿仍是预写稿，不能把未学内容当已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-01-politics-144-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2", "G3", "G4"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "fusionReason": "无已学证据：设备快照 mastery=0、attempts=0，当日任务均为未开始，本稿仍是预写稿，不能把未学内容当已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（马克思主义基本原理「物质与意识」1 段）与节点目标自编；未引用教材原文整段，不编造领导人讲话，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题按马克思主义基本原理通行教材表述复核：物质的唯一特性（客观实在性）与根本属性（运动）两提法分列；唯物/唯心/二元论按第一性问题划分；意识本质按「客观内容+主观形式」两面复核；能动作用按「通过实践+受规律制约」复核；q5 逐项判定，确认「脱离物质独立存在并创造物质」与物质第一性直接矛盾。无数值计算，无需 Fraction 复算。",
-    "result": "5 题答案与通行教材表述一致；四选项互异；单选 4 题、多选 1 题与答案数一致；错误项均对应明确错因（唯心立场、二元论、分泌物说、镜像说、夸大能动、否认反作用、脱离载体）；五题全部落在当日「物质与意识」范围内",
+    "method": "逐题按马克思主义基本原理通行教材表述复核：q1 用哲学基本问题第一方面的划分标准判唯物/唯心，并按「所讲精神是否超个人、是否独立于人而存在」区分主观唯心与客观唯心；q2 按意识本质「客观内容+主观形式」及其对物质与人脑器官基础的依赖判读机器写作现象；q3 按能动作用两前提（经由实践中介、受客观规律制约）复核；q4 按反作用方向（正确意识促进、错误意识阻碍）与决定作用不可单向化复核；q5 逐项判定互斥判断集合，两个错项分别落在「可知论误解」与「单向决定误解」上。无计算题，不需要数值复算。",
+    "result": "5 题独立推导结论与题面 answers 全部一致（q1=[0]、q2=[0]、q3=[0]、q4=[0]、q5=[0,1]）；4 道单选各 1 项、1 道多选 2 项，均为 0 起始下标；四项互异无同义重复；解析四段齐全并按内容引用选项，无位置指代；每题最长选项与最短选项之比均 ≤1.6；五题全部落在当日「物质与意识」段范围内，未越界到联系发展、矛盾分析、实践与认识等后续目标。",
     "unverifiedFacts": [
-      "用户所选教材的年份版次与页码未核实，manifest 留空",
-      "「物质与意识」小节在纸书中的准确段落划分以用户所购版本为准"
+      "用户所选教材的年份版次与页码未核实，manifest.book.pageNumbers 仍留空",
+      "「物质与意识」小节在纸书中的准确段落划分以用户所购版本为准",
+      "题面工程、模型写作、产业调整三处情境均为自编，非教材原文、不冒充真题"
     ]
   },
   "prewritten": true,
-  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "prewrittenNote": "未来日期任务的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用。第2版仅改写题面与解析，范围指纹与核心目标未变，故 scope.fingerprint 保持 68421f7f131f。",
   "binding": {
     "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
     "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",

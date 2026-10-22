@@ -4,8 +4,8 @@
   "taskId": "h6:cs-096#0",
   "assessmentId": "assess-h6-2027-02-12-cs-096-s0-v1",
   "nodeId": "cs-096",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；当日只读「结构选择」小节，本稿只测「按操作需求选结构」的判据与四类典型场景（表头插删、取最小值、稀疏图存储、随机访问）；正确性、复杂度与边界的综合辨析留给同节点二轮稿。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二全量审改）：范围不变，仍只测「结构选择」小节，不考链表反转、树高、图可达性等留给二轮稿 h6-2027-06-03-cs-096-r2 的内容。本轮五题全部重写：q1 由「复述选型判据」改为在给出频次（随机访问 10⁶ 次、任意位置插删各 10 次、顺序遍历 10 次）的场景里做「操作—代价—频次」匹配；q2 改为表头插删 10⁶ 次与按下标访问 10 次的取舍，须先读清频次主次；q3 补上「插入 O(log n)、遍历不要求有序」两条约定，消除「有序数组也满足」的歧义；q4 把 n、e 抬到 10⁵、10⁶ 使两种存储的量级真正可比；q5 由「三真一假」改为两条需算式支撑的正确结论加两条可复算的错误结论。",
   "scope": {
     "fingerprint": "aabbed73796b",
     "scopeVersion": "v1",
@@ -36,13 +36,13 @@
     {
       "id": "h6-2027-02-12-cs-096-s0-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务 cs-095 与本节点前序小步尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-02-12-cs-096-s0-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-02-12-cs-096-s0-q3",
@@ -63,8 +63,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-12-cs-096-s0-q4",
@@ -75,29 +75,29 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-12-cs-096-s0-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1", "G3", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 14.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（数据结构 → 综合算法设计 → 「结构选择」小节）与节点目标自编；场景与规模均为自设，未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python 3.13 脚本实跑与复算：q4 计算 1000×1000＝1000000（10⁶），并与邻接表的 1000 个头结点＋2×2000 个边结点＝5000（5×10³）对比，脚本打印两数量级确认稀疏图差距；q3 用 heapq 维护动态集合，验证读 heap[0] 取最小为 O(1)、插入为 O(log n)；q2 以带头结点单链表在表头做插入删除各 O(1) 的指针操作，与顺序表表头插入需移动 n 个元素对比；q1、q5 逐项对照「操作种类与频率」这一判据。",
-    "result": "5 题答案与解析复核一致：q4 邻接矩阵 10⁶ 个元素、邻接表约 5×10³ 个单元；q3 堆顶即最小值，取最小 O(1)；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「结构选择」小节范围内",
+    "method": "逐题独立复算与逐项判定（Python 3.14 脚本核算数量级，结构语义逐条按定义核对）：q1、q2 把操作频次逐条代入候选结构的单次代价，得到「高频操作必须 O(1)/O(log n)、低频操作可接受 O(n)」的唯一相容方案（q1 顺序表、q2 带头结点单链表）；q3 用 Python 3.14 + heapq 实测：heap[0] 读堆顶取最小为 O(1)、heappush 后堆序调整步数为 O(log n)，并核对有序数组插入需搬移 n 个元素、二叉排序树取最小需沿左链走到最左结点、散列表取最小须全表扫描；q4 复算 n = 10⁵、e = 10⁶ 时邻接矩阵单元数 (10⁵)² = 10¹⁰、邻接表单元数 10⁵ + 2×10⁶ ≈ 2.1×10⁶；q5 复算 n = 10⁵、e = 2×10⁵ 时邻接表 10⁵ + 4×10⁵ = 5×10⁵ 与矩阵 10¹⁰，并逐条核对两个错项的算式来源。",
+    "result": "5 题答案与解析复核一致：q1→[0]、q2→[0]、q3→[3]、q4→[0]、q5→[0,2]；四选项互异；单选 4 题、多选 1 题（2 项），与答案数一致；五题全部落在当日「结构选择」小节范围内；逐题正确项平均长 ÷ 错项平均长均 ≤ 1.6；manifest 难度均 ≥ 2，totalEstimatedMinutes 与逐题之和一致。",
     "unverifiedFacts": [
       "王道指南具体页码与本小节课后习题题号未逐题核实，manifest 留空",
       "「结构选择」小节在纸书中的归属章节以用户所购版本目录为准"
