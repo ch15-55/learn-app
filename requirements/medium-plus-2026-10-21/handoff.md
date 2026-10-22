@@ -422,3 +422,47 @@
 - 交接物：冻结索引 `requirements/medium-plus-2026-10-21/freeze-index-phase2.json`；
   分支 `task/question-audit-2026-10-21`，远端 `f259c1bf856f6b5d7a6e24dc6079ff4bc909892d`。
 
+## 十一、2026-10-22 15:55 对续做会话「全量闸门 42/50」通报的复现结果
+
+对方会话（批次 45–50 线）通报：全量 50 批闸门通过 42 / 未过 8（31、33、37、40、41、42、43、44），
+两类失败形态为「正式组台账缺失」与「content 闸门报 difficulty=1」，并列出 12 道具体题目；
+另给出全局复算「单元 509/555、无效 46、题级 295 行无台账」，以及两项待办（批次 23 的 cs-087-q1 标签、交接文件）。
+
+**本线在当前工作目录 `F:\学习app` 现场复跑，该结论不成立。**
+
+### 11.1 复现结果（命令与输出）
+
+| 对方结论 | 本线实测 | 证据 |
+|---|---|---|
+| 8 批「无正式组台账」 | 8 个正式组台账**全部存在且已入库**，各 11 份 / 70 题 | `requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-{31,33,37,40,41,42,43,44}.json` |
+| 8 批闸门未过 | `python build/_allgates.py 31 33 37 40 41 42 43 44` → **已跑 8 批 × 2 闸门，失败 0** | — |
+| 全量 42/50 | `python build/_allgates.py` → **已跑 50 批 × 2 闸门，失败 0** | — |
+| 12 道题 difficulty=1 | 现文全部 ≥2：math-017-s0-q1=2、math-037-q1=2、math-057-s0-q1=2、cs-104-q1=2、english-141-s0-q1/q2=2、cs-120-s0-q1/q2=**3**、cpp-078-s0-q1/q2=2、math-044-q1/q2=2 | `tools/check_h6_difficulty_floor.py --quiet` → tasks=405、questions=2025、**violations=0**；`tools/check_quiz_rework.py` → 150 节点 0 问题 |
+| 单元 509/555、题级 295 行无台账 | 555/555 源稿、3,525/3,525 题、50/50 批、未解决 0；保留题 637/637 与 `git show HEAD:` 逐字一致，非保留题 2,888/2,888 afterHash 相符 | `tools/medium_plus_ledger_status.py phase2`、`build/_list_unresolved.py`、`tools/verify_phase2_keep_hashes.py` |
+| 待办 A：批次 23 的 cs-087-q1 标签与事实矛盾 | **已不存在**：现为 action=重写、beforeHash≠afterHash、status=**学术通过**，changeSummary/verification 带实证（先序+中序还原脚本，40 项检查全过） | `ledger/phase2-rewrite-23.json` |
+| 待办 B：交接文件 | `requirements/medium-plus-2026-10-21/handoff-45-50.md` 已存在且已入库 | — |
+
+判断：对方读到的是**末轮收口之前的快照或旧工作副本**，其数字对应的是 15:00 之前的状态；
+已要求对方在 `F:\学习app` 现场用上述四条命令复跑并回传 CWD 与命令原文。
+
+### 11.2 对方提交已全部并入远端
+
+对方 6 个批次提交与 1 个修正提交，经 `git merge-base --is-ancestor` 逐个核对，**全部已在远端分支历史中**：
+`7787d04`（批次 45）、`9194ab0`（46）、`1a7d31d`（47）、`4e33dce`（48）、`b3a18fb`（49）、`605cc2e`（50）、`1a675f4`（批次 46 台账 24 条状态标签修正 + 总清单刷新）。
+远端 `refs/heads/task/question-audit-2026-10-21` = `636d46e6b267f72f820f211a9734524fc47a399a`。
+
+### 11.3 事故留档（对方自报，已修复）
+
+对方自写的 `build/qstate/_normalize_piece_schema.py` 写回时把最后一个文件内容写进了每个碎片，
+破坏了批次 47 的 4 份台账碎片。**源稿未受损**；已改为机械重建基座（`build/qstate/_rebuild_piece_base.py`，
+哈希直接 import 闸门实现）+ worker 逐题实写叙述字段，并补了自测脚本，批次 47 最终双闸门通过。
+工具脚本一律留在 `build/`（已 gitignore），不入主干。
+
+### 11.4 交叉引用与分工收口
+
+- 续做会话的独立交接文件：`requirements/medium-plus-2026-10-21/handoff-45-50.md`（已入库，本线不改）。
+- 分工边界不变：**阶段二 23–44 与 45–50 全部只读**，任何一方不得再派 worker 重写；
+  题目线已无待认领批次，后续只接受只读复核结论。
+- 交接物：冻结索引 `requirements/medium-plus-2026-10-21/freeze-index-phase2.json`；
+  分支 `task/question-audit-2026-10-21`，远端 `636d46e6b267f72f820f211a9734524fc47a399a`。
+
