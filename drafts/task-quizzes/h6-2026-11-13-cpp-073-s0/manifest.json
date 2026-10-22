@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-073#0",
   "assessmentId": "assess-h6-2026-11-13-cpp-073-s0-v1",
   "nodeId": "cpp-073",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划基础预写稿；本小步只看「std::string」的一个最小示例（getline 读入、size 计长，输入 a b 预期 3、空行预期 0），题稿只测 getline 整行读取、size 长度语义、getline 与 cin>> 区别及字符串下标编号，不测回文判断与词频（属本节点后续练习）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：沿用任务给定的最小示例、assessmentId、taskId、nodeId 与 scope.fingerprint 不变，把五题全部从「定义识别 / 单点复述」改为需要自己推演输出的执行与方案判断题——q1 由「输入 a b 时 size() 是多少」改为「先 cin>> 再 getline 后两个串的长度」，必须同时用上「>> 遇空白即停但不吃掉那个空白」与「getline 保留行内全部字符」两条规则；q2 由「空行输出多少」改为「连续两次 getline 分别读到什么」，把空行从「长度 0」升级为「读到空串而非读取失败」的边界判断；q3 由「size() 是什么的定义题」改为「同时输出长度、首字符、末字符、末字符下标」，把四个量分开核对（阶段一标为待重写）；q4 由「getline 与 cin>> 的区别」的定义辨析改为「先读整行再读下一行整数」的正确读法顺序选择，四项各对应一种真实读法误解；q5 由三真一假的复述汇总改为四组输入长度的独立比较多选。题号、答案集合结构（4 单选 + 1 多选）与范围均未改动。",
   "scope": {
     "fingerprint": "e7f643a4b780",
     "scopeVersion": "v1",
@@ -29,20 +29,20 @@
   "coreGoals": [
     { "id": "G1", "text": "掌握 getline 的整行读取行为：空格保留、换行符为界且不进入字符串" },
     { "id": "G2", "text": "掌握 size() 的长度语义：返回字符个数，空串为 0（非首字符编码）" },
-    { "id": "G3", "text": "分清 getline 与 cin>> 的适用场景：整行（含空格）与单个词" },
-    { "id": "G4", "text": "理解字符串下标从 0 编号，size() 随内容变化" }
+    { "id": "G3", "text": "分清 getline 与 cin>> 的适用场景：整行（含空格）与单个词，并判断读完后输入流里剩下什么" },
+    { "id": "G4", "text": "理解字符串下标从 0 编号，末字符下标是 size()-1，size() 随内容变化" }
   ],
   "questions": [
     {
       "id": "h6-2026-11-13-cpp-073-s0-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1"],
+      "currentGoals": ["G1", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-13-cpp-073-s0-q2",
@@ -53,51 +53,51 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-13-cpp-073-s0-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": ["G2", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-13-cpp-073-s0-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": ["G1", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-11-13-cpp-073-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G4"],
+      "mode": "推断",
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 字符串基础 → 「std::string」最小示例：getline 读入、size 计长；输入 a b 预期 3、空行预期 0；解释 getline 与 cin>> 区别）与节点目标自编；最小示例代码取自任务原文",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行并以管道喂入定答案：q1 输入 a b 时 getline 版本输出 3；q2 输入空行时输出 0。概念题逐项对照语言规则复核：getline 以换行为界且换行不进入字符串、size() 返回长度（节点 pitfalls 核对点：非首字符编码）、cin>> 按空白分隔读单词、s[i] 从 0 编号；q1 的 2 对应 cin>> 误用、q3 的「首字符编码」对应节点易误判。",
-    "result": "5 题答案与解析复核一致；q1 实测 3（a b）、q2 实测 0（空行）；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「std::string 最小示例」范围内",
+    "method": "所有执行题用 g++ -std=c++17 -Wall -Wextra 实编译运行核对（build/p2r33/prog_073.cpp，COMPILE_OK rc=0，无警告），并用 Python 按精确字节喂 stdin（避免 shell 管道注入 BOM）：q1 输入 \"a  b\" 得 a.size=1、b=[  b] b.size=3；q2 输入 \"a b\" + 空行得 s1.size=3、s2.size=0；q3 输入 \"a b\" 输出 [3 a b 2]；q4 输入 \"Room 402 B\" + \"42\" 得 s.size=10、n=42；q5 长度对照 \"a b\"=3、\"ab\"=2、\"a  b\"=4、\" \"=1、空行=0。方案题 q4 逐项核对四种读法在输入流中的剩余状态；概念题 q3 逐项核对长度、首字符、末字符、末字符下标四个量。另按 check_phase2_content.py 口径复算每题长度泄答比（正确项均长 ÷ 错项均长 ≤ 1.6）与答案项数。",
+    "result": "5 题答案与解析复核一致：q1 答案 [1]（1 3）、q2 答案 [2]（3 0）、q3 答案 [3]（3 a b 2）、q4 答案 [0]、q5 答案 [0,2]；单选答案位置分布 1/2/3/0，四个下标各出现一次；单选 4 题、多选 1 题；长度泄答比均 ≤ 1.6；manifest 五题 difficulty 取 2/3，无 1；总用时 11.5 分钟与逐题之和一致；五题全部落在当日「std::string 最小示例」范围内，未引入 back()、substr、stoi 等未学 API",
     "unverifiedFacts": [
       "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空"
     ]

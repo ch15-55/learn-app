@@ -4,15 +4,15 @@
   "taskId": "h6:net#keep#2027-W23",
   "assessmentId": "assess-h6-2027-06-11-net-keep-w23-v1",
   "nodeId": "cs-118",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 10 份角度（第 5 档：场景应用，素材全新）编写：四个新情境（5000 km 光纤探测、宿舍大文件拷贝、首比特到达时刻、充满管道的在途数据量），数值（10 Gb/s、1 m、10 Mb/s/1000 B、5 Mb/s×20 ms）与既有稿全部不同。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部重写。q1 由「长距离小探测包等待偏长的原因」改为两条链路（卫星 10 Gb/s/25 ms 与地面光纤 1 Gb/s/50 ms）传同一份 100 MB 数据的方案比较，须分别算出两条链路的发送时延与总时延再比较；q2 由「短距离大文件哪种做法最有效」改为长距离大文件场景的时延构成判断集（并新增「分块不改变同一链路总发送时间」这一新判断）；q3 由「首比特抵达时刻」改为「首末比特抵达时刻之差」，答案落在发送时延上，与首轮卷 cs-118-r2 q2 的问法错开；q4 由「填满管道需要多少在途数据」改为「1 MB 在途数据能否填满链路」的比较判断；q5 改为时延构成与影响因素的辨析集合，不再复述 q1–q4 的结论。所有数值用 fractions.Fraction 精确复算，素材与同节点其它周卷、首轮卷均不重复。",
   "scope": {
     "fingerprint": "2b0c32e48511",
     "scopeVersion": "v1",
     "taskDate": "2027-06-11",
     "taskMinutes": 30,
     "taskKind": "二轮巩固",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,80 +27,105 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "在长距离小数据场景判断传播时延主导" },
-    { "id": "G2", "text": "在短距离大数据场景判断发送时延主导并选对优化手段" },
-    { "id": "G3", "text": "区分「第一个比特」与「最后一个比特」的到达时刻口径" },
-    { "id": "G4", "text": "把带宽时延积用作「充满管道所需在途数据量」的判断" }
+    {
+      "id": "G1",
+      "text": "在长距离小数据场景判断传播时延主导"
+    },
+    {
+      "id": "G2",
+      "text": "在短距离大数据场景判断发送时延主导并选对优化手段"
+    },
+    {
+      "id": "G3",
+      "text": "区分「第一个比特」与「最后一个比特」的到达时刻口径"
+    },
+    {
+      "id": "G4",
+      "text": "把带宽时延积用作「充满管道所需在途数据量」的判断"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-06-11-net-keep-w23-q1",
       "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-06-11-net-keep-w23-q2",
-      "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-06-11-net-keep-w23-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-11-net-keep-w23-q4",
       "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-11-net-keep-w23-q5",
       "type": "多选",
-      "mode": "推断",
-      "currentGoals": ["G1", "G2", "G4"],
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点时延与带宽时延积的场景应用；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 逐题独立复算：q1 传播时延 = 5×10⁶ ÷ 2×10⁸ = 25 ms（单向），往返约 50 ms；q2 场景判断，复核 1 m 链路传播时延约 5 ns 量级（1 ÷ 2×10⁸ = 5×10⁻⁹ s）、瓶颈在发送时延；q3 发送时延 = 1000×8 ÷ 10⁷ = 0.8 ms，首比特到达 = 传播时延 10 ms，末比特到达 = 0.8+10 = 10.8 ms，干扰项各对应一种口径混淆；q4 带宽时延积 = 5×10⁶ × 0.02 = 100000 bit ÷ 8 = 12500 B，干扰项对应「漏÷8 得 100000 B」「时延按 2 ms 得 1250 B」「带宽按 50 Mb/s 得 125000 B」；q5 逐项判定，错误项「带宽提高缩短传播时延」与传播时延公式矛盾。",
-    "result": "5题答案与解析复核一致：25 ms、5 ns、0.8 ms/10 ms/10.8 ms、12500 B 全部复算通过；四选项互异；单选4题、多选1题，与答案数一致",
+    "method": "Python + fractions.Fraction 精确复算（无浮点抽样）：q1 卫星发送 100×10⁶ B×8 ÷ 10×10⁹ b/s = 80 ms、总 105 ms；光纤发送 800 ms、总 850 ms；错源 130 ms = 80 ms + 50 ms（混用两条链路的时延）。q2 传播 = 2×10⁶ ÷ 2×10⁸ = 10 ms，发送 = 200×10⁶×8 ÷ 10⁸ = 16 s，总 16.01 s；带宽升到 1 Gb/s 后发送 1.6 s、总 1.61 s（传播仍 10 ms）；切成 10 份顺序发送总发送时间仍 16 s。q3 发送 = 2500×8 ÷ 5×10⁷ = 0.4 ms，首比特 20 ms 抵达、末比特 20.4 ms 抵达，时刻差 0.4 ms。q4 带宽时延积 = 2×10⁶ × 0.25 = 5×10⁵ bit = 62500 B，1 MB = 10⁶ B 是它的 16 倍。q5 首部占比 1000/1040 ≈ 96.2%、10000/10040 ≈ 99.6%。",
+    "result": "5 题答案与解析逐条复核一致；四选项互异；单选 3 题、多选 2 题，答案项数合法；每个数值型干扰项的错因都能复算到选项上的确切数值；五题与同节点其它周卷（w10/w13/w16/w17/w18/w19/w22/w24/w25）及首轮卷 cs-118-r2 的问法与数值均不重复。",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空",
-      "5000 km 光纤、10 Gb/s、宿舍直连等情境数值为自编教学用条件，非实测数据"
+      "卫星链路 10 Gb/s/25 ms、地面光纤 1 Gb/s/50 ms、100 MB 与 200 MB 文件等情境数值为自编教学用条件，非实测数据"
     ]
   },
   "prewritten": true,

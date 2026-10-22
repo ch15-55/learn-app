@@ -4,8 +4,8 @@
   "taskId": "h6:english-141#0",
   "assessmentId": "assess-h6-2026-12-16-english-141-s0-v1",
   "nodeId": "english-141",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步为「应用文写作」基础轮小步1，题稿只测目的、称呼、段落功能与语体四要素，不测图画作文（english-142）与真题限时训练（english-143）。",
+  "revision": 2,
+  "revisionNote": "第2版：阶段二实质改写（重写 4 题、微修 1 题）。首版五题是「功能/语体是什么」的概念复述（difficulty=1），干扰项多为一眼荒谬项（用寒暄占满首段、威胁与最后通牒、编造截止日期），且 q5 复述 q1～q3 的结论；本版保留同一份自编便函素材与 sharedText（材料未改），五题全部改为「必须用素材才答得出的判断题」：q1 改成删掉首段目的句的反事实判断、q2 改成改落款后的多选影响分析、q3 改成同一目的四种写法的取舍、q4 由单选升级为逐段功能命名的多选、q5 换成四条需要动笔才能判的写作做法。与同节点二轮卷 h6-2027-02-05-english-141-r2 错开判分点。范围仍限应用文写作四要素，scope.fingerprint 不变。",
   "scope": {
     "fingerprint": "81706869145f",
     "scopeVersion": "v1",
@@ -27,80 +27,106 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "开头段开门见山点明写信目的，全文围绕目的展开" },
-    { "id": "G2", "text": "称呼与落款的正式程度一致（头衔+姓 配正式敬语）" },
-    { "id": "G3", "text": "正文段的功能：用理由支撑请求，而非重复或无关铺陈" },
-    { "id": "G4", "text": "正式请求用 I would appreciate it if… 类委婉句式，不用命令口吻" }
+    {
+      "id": "G1",
+      "text": "开头段开门见山点明写信目的，全文围绕目的展开"
+    },
+    {
+      "id": "G2",
+      "text": "称呼与落款的正式程度一致（头衔+姓 配正式敬语）"
+    },
+    {
+      "id": "G3",
+      "text": "正文段的功能：用理由支撑请求，而非重复或无关铺陈"
+    },
+    {
+      "id": "G4",
+      "text": "正式请求用 I would appreciate it if… 类委婉句式，不用命令口吻"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-16-english-141-s0-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-12-16-english-141-s0-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-16-english-141-s0-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-16-english-141-s0-q4",
-      "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G3"],
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-16-english-141-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G4", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 7.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（英语一 → 应用文写作：目的、称呼、段落功能与语体）与节点目标自编；sharedText 为自编便函样例并已标注非真题原文，未引用任何纸书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题复核：q1 核对首段功能与三种干扰写法（铺垫过长、寒暄占段、省略目的）；q2 核对称呼与落款的正式度一致性；q3 核对 I would appreciate it if… 的语体与功能，并对照节点核对点「正式请求可使用 I would appreciate it if…」；q4 依据样例文本判定段落功能；q5 逐项判定，确认错误项「编造截止日期」与如实传达要求矛盾。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「应用文写作」小节范围内",
+    "method": "逐题独立复核（依据自编便函素材）：q1 逐句回素材比对首段目的句与第二段理由句，判断删句后是「功能失效」还是「格式失效」；q2 逐项分析把 Yours sincerely 换成 See you 对语体、前后一致性、正文内容、署名四项的影响；q3 对四条同目的写法同时检查请求方向与语体层次；q4 给素材三段逐段命名功能并判断各段必要性；q5 逐条判断四条写作做法是否可成立。全库题干查重脚本 build/p2r41/dup_prompts.py 扫描任务卷，重复题干 0 条。",
+    "result": "5 题答案与解析逐条一致；四选项互异；单选 2 题、多选 3 题与答案项数一致；逐题长度比 1.24/1.30/1.18/1.26/1.28 均 ≤ 1.6；sharedText 与 sharedTextId 与首版一致，材料未改",
     "unverifiedFacts": [
-      "黄皮书中应用文写作对应的具体真题年份与题号未核实，manifest 留空",
-      "「应用文写作」小节在纸书中的准确段落划分以用户所购版本目录为准"
+      "黄皮书应用文写作部分具体页码与篇目未核实，manifest 留空",
+      "素材便函为自编，非真题原文，materials.note 已标明"
     ]
   },
   "prewritten": true,

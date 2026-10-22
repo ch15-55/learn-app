@@ -4,8 +4,8 @@
   "taskId": "h6:math-053#r2",
   "assessmentId": "assess-h6-2027-04-11-math-053-r2-v1",
   "nodeId": "math-053",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（预计二轮，只有该学习线基础真正完成后才算实际二轮）。本稿回看「线性方程组」的适用条件与易混点，只测唯一解的充要条件、含参数无解的行列式临界值、通解中任意常数个数的前提、系数和为 1 的非齐次解组合、解集封闭性的适用边界；不测解空间与基础解系的定义（math-053#0 已覆盖）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质审改）：本稿回看「线性方程组」的适用条件与易混点，只测唯一解的充要条件、含参数无解的行列式临界值、通解中任意常数个数的前提、系数和为 1 的非齐次解组合、解集封闭性的适用边界；不测解空间与基础解系的定义（math-053#0 已覆盖）。本版改动：q1 把可按措辞排除的「r(A) = n，而 r(A|b) 允许大于 n」换成等式式的「r(A) = r(A|b)，且 r(A) ≤ n」，错因改为「只保证有解、未保证唯一」；q2 把三个靠逐个回代排除的干扰项换成由具体展开失误算出的值（a = 6 漏掉展开第三项、a = 8 第二项常数符号错、a = −4 第三行展开漏余子式符号），学生必须真的展开行列式才能排除；q3 整题重写，改考「自由变量个数与任意常数的挂载位置」及「解集是零空间的 2 维仿射子集」，不再沿用首轮 q4 已用的通解公式形式，改为多选；q5 把与首轮 q5 重复的「解空间维数是 n − r(A)」换成「若 Ax = 0 只有零解，则 Ax = b 要么无解、要么有唯一解」，与同卷的错误项配成一对。scope.fingerprint 与 assessmentId 不变。",
   "scope": {
     "fingerprint": "dccf1ec649e9",
     "scopeVersion": "v1",
@@ -54,18 +54,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-11-math-053-r2-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": ["G3", "G5"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-04-11-math-053-r2-q4",
@@ -76,7 +76,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-11-math-053-r2-q5",
@@ -87,18 +87,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮范围（线性方程组的适用条件和易混点）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python + fractions.Fraction 精确复算：q2 的系数行列式按第一列展开为 (2a−8) − (a−2) + (4−2) = a−4，代入 a=4 得 0、a=0 得 −4、a=5 得 1、a=1 得 −3；再对 a=4 的增广矩阵 [[1,1,1,1],[1,2,2,2],[1,4,4,3]] 做行变换，得 r(A)=2、r(A|b)=3，确认无解；a=0、a=5、a=1 时 r(A)=r(A|b)=3，均有唯一解；q1、q3、q4、q5 用 A(η₁+η₂)=2b、A(η₁−η₂)=0、A((η₁+η₂)/2)=b 与 n−r(A)=2 逐项核对。",
-    "result": "q2 的唯一临界值 a = 4（此时无解）与其余三个取值的唯一解结论均经 Fraction 精确复算确认；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题全部落在「线性方程组」当日二轮范围内",
+    "method": "用 Python + fractions.Fraction 精确复算（脚本 build/p2r33/p1/scripts/verify_math053.py）：q2 的系数行列式按第一行展开为 1·(2a−8) − 1·(a−2) + 1·(4−2) = a−4，脚本复算 det(4)=0、det(6)=2、det(8)=4、det(−4)=−8、det(0)=−4、det(5)=1、det(1)=−3；并逐条复算三个错因路径：漏展开第三项得 2a−8−(a−2)=a−6（a=6 处成立）、第二项常数写成 (a+2) 得 2a−8−(a+2)+2=a−8（a=8 处成立）、第三行展开漏余子式符号得 0+4+a=a+4（a=−4 处成立）；a=4 的增广矩阵行变换 R2−R1=(0,1,1|1)、R3−R1=(0,3,3|2)、R3−3R2=(0,0,0|−1) 得矛盾行，确认无解。q1、q3、q4、q5 用 n−r(A)=4−2=2、解集 = η + 零空间（维数 2）、b≠0 时零向量不在解集内、两解之差落在零空间故两特解线性相关、A(η₁±η₂) 与 A((η₁+η₂)/2) 的右端计算，以及 A=[1;0]、b=(0,1) 的反例逐项核对。",
+    "result": "5 题答案与解析复核一致：q1→[0]、q2→[1]、q3→[0,1]、q4→[3]、q5→[0,1,2]；四选项互异；单选 3 题、多选 2 题，与答案个数一致；q2 的三个错项都必须靠真实展开行列式才能排除；五题全部落在「线性方程组」当日二轮范围内。",
     "unverifiedFacts": [
       "张宇线性代数分册中「含参数方程组讨论」的页码与例题编号未核实，manifest 留空",
       "「二轮」为预计轮次，实际是否进入二轮取决于该学习线基础任务是否真正完成"

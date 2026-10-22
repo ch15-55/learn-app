@@ -4,8 +4,8 @@
   "taskId": "h6:cs-106#0",
   "assessmentId": "assess-h6-2026-12-19-cs-106-s0-v1",
   "nodeId": "cs-106",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第6章 总线中「仲裁」本小节，题稿只测仲裁的定义、集中式三种方式（链式查询/计数器定时/独立请求）与优先级规则，不测同步异步通信、传输带宽（后续小步）。",
+  "revision": 2,
+  "revisionNote": "第2版：阶段二实质改写。首版五题全部是名词—定义级（difficulty=1），按「全量审改至考研中等及以上」口径原位重写：q1 由「给机制命名」改为场景化的机制—职责同构辨别；q2 由「列三种方式清单」改为看电路结构反推归属；q3 由「复述链式查询优先级」改为在四台设备的菊花链上判定优先级次序与 D2 故障影响范围；q4 由「记计数器结论」改为改计数起点后推一轮放行顺序并与链式查询对比；q5 由「复述本卷前两题结论」改为三种方式之间的性质归属多选。范围仍限「仲裁」小节，不测同步异步通信与总线带宽计算（后续小步）；scope.fingerprint 不变。",
   "scope": {
     "fingerprint": "ed9686836f0c",
     "scopeVersion": "v1",
@@ -27,77 +27,100 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "理解总线仲裁的定义与职责（分配总线使用权）" },
-    { "id": "G2", "text": "掌握集中式仲裁三种方式：链式查询、计数器定时查询、独立请求" },
-    { "id": "G3", "text": "掌握链式查询的优先级规则（距仲裁器越近优先级越高）及优缺点" },
-    { "id": "G4", "text": "掌握计数器定时查询的优先级可编程特性" }
+    {
+      "id": "G1",
+      "text": "理解总线仲裁的定义与职责（分配总线使用权）"
+    },
+    {
+      "id": "G2",
+      "text": "掌握集中式仲裁三种方式：链式查询、计数器定时查询、独立请求"
+    },
+    {
+      "id": "G3",
+      "text": "掌握链式查询的优先级规则（距仲裁器越近优先级越高）及优缺点"
+    },
+    {
+      "id": "G4",
+      "text": "掌握计数器定时查询的优先级可编程特性"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-19-cs-106-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-19-cs-106-s0-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-19-cs-106-s0-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-19-cs-106-s0-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-19-cs-106-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第6章 总线 → 「仲裁」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核（概念题，无数值计算）：q1 复核仲裁职责（分配总线使用权），干扰项复用/握手/带宽各对应不同概念；q2 复核集中式仲裁三方式（链式查询、计数器定时、独立请求），其余为分布式/令牌等；q3 复核链式查询优先级（距仲裁器越近越高、越远越低）与优缺点（简单但可靠性差）；q4 复核计数器定时查询的优先级可编程特性；q5 逐项判定，错误项「仲裁提高带宽」与仲裁职责矛盾。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「仲裁」小节范围内",
+    "method": "逐题独立复核（概念题，无数值计算）：q1 复核仲裁与复用/握手/带宽的职责边界；q2 复核三种集中式方式的连线结构并逐一对照四段电路描述；q3 在纸上画 D1→D2→D3→D4 菊花链，标出允许信号方向与 D2 断点，得出 D1 优先、D3/D4 被阻断；q4 列出 D0～D3 循环计数并把起点移到 D2，逐步点名得 D2→D3→D0→D1；q5 逐条判定三种方式的优先级来源。",
+    "result": "5 题答案与解析逐条一致；四选项互异；单选 4 题、多选 1 题与答案项数一致；逐题长度比 1.13/0.92/1.10/0.89/0.93 均 ≤ 1.6；五题全部落在当日「仲裁」小节范围内",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
       "「仲裁」小节在纸书中的准确段落划分以用户所购版本目录为准"

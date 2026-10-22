@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-077#0",
   "assessmentId": "assess-h6-2026-11-27-cpp-077-s0-v1",
   "nodeId": "cpp-077",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「栈堆」最小示例，题稿只测 make_unique 创建/使用/自动释放、局部对象生存期与两条禁令（不返回局部地址、不重复 delete），不测 vector 方案与手动 new/delete 细节。",
+  "revision": 2,
+  "revisionNote": "第2版：阶段二实质改写（五题全部重写）。首版五题是定义级（difficulty=1），且 q1 的干扰项「3」没有错因路径，q2～q4 的正确项均为教材定义原句。本版全部改成必须真编译运行或真推演才能作答的题：q1 所有权移动后原指针的状态与空指针解引用的行为类别、q2 用析构打印把释放时点做成可观测量、q3 构造与析构的完整时序追踪、q4 把四段代码归类到泄漏/use-after-free/悬空访问/重复释放、q5 考 get() 与 release() 对所有权的影响及「释放≠立即归还操作系统」。与同节点二轮卷 h6-2026-12-23-cpp-077-r2 错开判分点（该卷考拷贝被禁、返回局部地址、何时该放堆、RAII 识别、以及含「unique_ptr 不可拷贝」的多选）。范围仍限「栈堆」最小示例与内存/生命周期概念，scope.fingerprint 不变。",
   "scope": {
     "fingerprint": "1df798cce3fe",
     "scopeVersion": "v1",
@@ -27,80 +27,109 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "理解 make_unique 在堆上创建对象并由 unique_ptr 管理，*p 访问该对象" },
-    { "id": "G2", "text": "掌握「p 离开作用域自动释放所管对象」的 RAII 行为" },
-    { "id": "G3", "text": "理解局部自动对象通常在离开作用域时销毁" },
-    { "id": "G4", "text": "记住示例两条禁令：不返回局部变量地址、不重复 delete" }
+    {
+      "id": "G1",
+      "text": "理解 make_unique 在堆上创建对象并由 unique_ptr 管理，*p 访问该对象"
+    },
+    {
+      "id": "G2",
+      "text": "掌握「p 离开作用域自动释放所管对象」的 RAII 行为"
+    },
+    {
+      "id": "G3",
+      "text": "理解局部自动对象通常在离开作用域时销毁"
+    },
+    {
+      "id": "G4",
+      "text": "记住示例两条禁令：不返回局部变量地址、不重复 delete"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-27-cpp-077-s0-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-27-cpp-077-s0-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-27-cpp-077-s0-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "执行",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-27-cpp-077-s0-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-27-cpp-077-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2", "G3", "G4"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 内存与生命周期 → 「栈堆」最小示例，C++14 起可编译，本稿按规范以 C++17 编译验证）与节点目标自编；q1 代码已用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案；未引用教材原文，不冒充原题",
     "materials": null
   },
   "independentReview": {
-    "method": "q1 代码用 g++ -std=c++17 -Wall -Wextra 实编译运行，实际输出 5；q2、q4 对照 unique_ptr 独占管理、栈放指针/堆放对象的语义复核；q3 对照节点 pitfalls（局部自动对象通常在离开作用域时销毁）复核；q5 逐项判定并与示例注记两条禁令互证",
-    "result": "q1 实测输出 5 与答案一致；其余为概念判定题，各错误项均有明确错源；四选项互异，单选 4 题、多选 1 题与答案数一致；五题全部落在当日「栈堆」最小示例范围内",
+    "method": "五段代码全部用本机 g++ 8.1.0 以 g++ -std=c++17 -Wall -Wextra 实编译运行（源码与可执行文件存于 build/p2r41/）：t1_move.cpp 输出 q=5 p_null=1；t1b_null_deref.cpp 在解引用 *p 处以访问冲突终止（退出码 -1073741819）；t2_dtor_scope.cpp 输出 in bye out；t3_order.cpp 输出 ctor 1 ctor 2 dtor 2 dtor 1；t4a_leak.cpp 输出 leak-case still defined, *p=6 且正常结束；t4b_uaf.cpp 输出 16066736；t5_get_release.cpp 输出 raw=5 rel=5 null=1。本机 g++ 未提供 -lasan，未能做 sanitizer 复核。",
+    "result": "5 题答案与实编译输出逐条一致；四选项互异；单选 4 题、多选 1 题与答案项数一致；逐题长度比 1.29/1.14/1.16/0.97/0.93 均 ≤ 1.6；五题全部落在当日「栈堆」最小示例范围内",
     "unverifiedFacts": [
       "自选入门教材的具体章节页码未核实，manifest 留空",
-      "cppreference 中文文档为在线文档，无固定页码"
+      "cppreference 中文文档为在线文档，无固定页码",
+      "本机 g++ 8.1.0 未链接 -lasan，use-after-free 只能以标准结论与实测垃圾值说明，未做 sanitizer 复核"
     ]
   },
   "prewritten": true,

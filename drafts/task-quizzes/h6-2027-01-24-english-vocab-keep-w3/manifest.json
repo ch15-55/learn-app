@@ -4,15 +4,15 @@
   "taskId": "h6:english-vocabulary#keep#2027-W3",
   "assessmentId": "assess-h6-2027-01-24-english-vocab-keep-w3-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位为「适用条件与前提」（词在什么位置、什么搭配下成立），自编词表 F（gather/release/annual/fund/brief/appoint），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部重写。词表 F 换成自编词表 G（issue / release / gather / fund / annual / appoint，各两句不同义项的语境句），题型由「认位置定词性」改为「同一词形的多个义项靠宾语语义与搭配选义项」，四个干扰项全部取自该词的真实义项而非句法上不可能的荒谬项；q4 改为跨两句比较 funded 与 fund 的词性与义项；q5 改为 annual 与 appoint 的对照多选，错误项取自「annual 的名词义」「appointed 的形容词义」两处真实易混用法。词表 G 的六个目标词经脚本逐卷扫描，未与同节点其它周卷的词表条目重合（annual、release、issue 仅在 w46、w11、r6-2026-10-23 的短文正文中偶然出现，非其目标词表条目）。",
   "scope": {
     "fingerprint": "e45be239c9f0",
     "scopeVersion": "v1",
     "taskDate": "2027-01-24",
     "taskMinutes": 30,
     "taskKind": "二轮巩固",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,79 +27,105 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "凭句中位置与搭配判断 release、annual、gathered、funds 的词性" },
-    { "id": "G2", "text": "用语境确认词义适用（raised funds 指「钱款」而非动作）" },
-    { "id": "G3", "text": "对照易混词性用法（形容词定语 vs 名词、谓语动词 vs 名词）" }
+    {
+      "id": "G1",
+      "text": "凭句中位置与搭配判断 issue、release、gather、fund、annual、appoint 的词性"
+    },
+    {
+      "id": "G2",
+      "text": "用语境确认词义适用：同一词形的多个义项由宾语语义与主宾搭配决定"
+    },
+    {
+      "id": "G3",
+      "text": "对照易混词性用法（形容词定语 vs 名词、谓语动词 vs 名词）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-24-english-vocab-keep-w3-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-24-english-vocab-keep-w3-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-24-english-vocab-keep-w3-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-24-english-vocab-keep-w3-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-01-24-english-vocab-keep-w3-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇二轮巩固：本周回看已学范围，复看薄弱点和已有错题）与节点目标自编词表 F 与五题；未引用任何真题原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 will+release+its new phone 的动宾结构判定动词，三个干扰项分别对应名词/形容词/副词的句法禁区；q2 核对冠词 an＋annual＋event 定语框架；q3 核对主语后谓语位（gathered 为过去式动词）；q4 核对 raised 为谓语、funds 为复数名词宾语「钱款」；q5 逐项回原句核对四条判断，确认 gathered 名词说为错误项。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 2/0/3/0）、多选1题，与答案数一致；五题全部落在词汇二轮巩固的词性与位置判断范围内",
+    "method": "逐题独立复核（答案以给定语境句为唯一依据）：q1 独立判定 issue 在 \"raised a number of issues\" 中为名词、义为「问题、议题」，并逐条核验「期刊、期号」「签发证件」「发行股票」三义项各自需要的位置与宾语条件；q2 独立判定 release 在 \"released the results of the trial\" 中为「公布、发布」，核验「上映（需影片宾语）」「释放（需被拘押者宾语）」「拨付（需款项宾语）」三义项均与本句宾语与主语搭配不符；q3 独立判定 gather 在 \"gathered data from two hundred hospitals\" 中为「收集」，并与同词表第 6 条 \"A crowd gathered...\" 的「聚集」义对照，确认区分靠宾语是 data 还是 people；q4 独立判定第 7 条 funded 为谓语动词「出资」、第 8 条 fund 为被 a small 修饰的名词「一笔专款」，并核验三个错项各自把词性倒置或套错；q5 独立判定 annual 在第 9 条为形容词定语「年度的」、appoint 在第 10 条为动词「任命」，并核验两个错项分别取自 annual 的名词义与 appointed 的形容词义（均为该词的真实用法，但在本句不成立）。另用脚本扫描同节点全部周卷，确认词表 G 六个目标词未与其它卷的词表条目重合。",
+    "result": "5 题答案与解析逐条复核一致；四选项互异，且四个干扰项全部是该词的真实义项或真实词性用法，不再有句法上不可能的荒谬项；单选 4 题、多选 1 题（2 真），答案项数合法；每题都能在词表 G 的具体语境句中定位唯一依据；五题全部落在词汇二轮巩固的「词性 + 语境义」范围内。",
     "unverifiedFacts": [
       "黄皮书词汇部分具体页码未核实，manifest 留空",
-      "用户个人词表实际收录词与本题自编词表 F 的重合度未知，题稿仅按节点已学范围自编"
+      "用户个人词表实际收录词与本题自编词表 G 的重合度未知，题稿仅按节点已学范围自编",
+      "issue、release、gather、fund、annual、appoint 六个词在英语一词汇大纲中的具体标注未逐词核实，本稿只按高频常用词处理"
     ]
   },
   "prewritten": true,

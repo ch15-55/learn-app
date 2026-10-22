@@ -4,8 +4,8 @@
   "taskId": "h6:math-021#0",
   "assessmentId": "assess-h6-2026-11-27-math-021-s0-v1",
   "nodeId": "math-021",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第5讲「曲率与弧微分」中「弧长变化和曲率定义」小节，题稿只测弧微分与曲率定义、曲率与曲率半径的计算，不测曲率圆与曲率中心、渐屈线，也不测用定积分求弧长（第10讲内容）。",
+  "revision": 2,
+  "revisionNote": "第2版：阶段二「全量审改至考研中等及以上」实质改写。q1 由「曲率定义原句识别」改为两曲线同点曲率之比（必须先由 dα/ds 推出分母是弧长微元，再算两条曲线在 x=1 处的 K 作比）；q2 由「单点代入公式」改为由曲率反解横坐标并用「切线斜率为正」取舍对称根；q3 由「背弧微分公式」改为弧长变化率与斜率关系的四条判断（ds/dx=√(1+f′²)≥1 的恒成立性）；q4 由「求单点曲率半径」改为「曲率 K 与曲率半径 R 的关系」的单选：先反解出 R=2√2 对应的两个对称点，再用「取倒数后不等方向翻转」与单调性排除三个错项；q5 保留原题逐字未改（阶段一已判中等以上），仅修 manifest 审稿记录里 q5 答案写错的一处文字。范围未变：仍只测「弧长变化和曲率定义」小节，不引入曲率圆、曲率中心、渐屈线，也不用定积分求弧长，scope.fingerprint 不动。",
   "scope": {
     "fingerprint": "190f4d00c798",
     "scopeVersion": "v1",
@@ -27,78 +27,106 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说出曲率的定义：切线倾角对弧长的变化率的绝对值" },
-    { "id": "G2", "text": "用 K=|y″|/(1+y′²)^(3/2) 计算给定点处的曲率" },
-    { "id": "G3", "text": "写出弧微分 ds=√(1+y′²)|dx|，并说明它就是弧长对 x 的变化率" },
-    { "id": "G4", "text": "由曲率求曲率半径 R=1/K" },
-    { "id": "G5", "text": "判断直线、圆的曲率与弯曲程度、切线斜率之间的关系" }
+    {
+      "id": "G1",
+      "text": "说出曲率的定义：切线倾角对弧长的变化率的绝对值"
+    },
+    {
+      "id": "G2",
+      "text": "用 K=|y″|/(1+y′²)^(3/2) 计算给定点处的曲率"
+    },
+    {
+      "id": "G3",
+      "text": "写出弧微分 ds=√(1+y′²)|dx|，并说明它就是弧长对 x 的变化率"
+    },
+    {
+      "id": "G4",
+      "text": "由曲率求曲率半径 R=1/K"
+    },
+    {
+      "id": "G5",
+      "text": "判断直线、圆的曲率与弯曲程度、切线斜率之间的关系"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-27-math-021-s0-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-27-math-021-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-27-math-021-s0-q3",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
       "estimatedMinutes": 1.5
-    },
-    {
-      "id": "h6-2026-11-27-math-021-s0-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2026-11-27-math-021-s0-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-27-math-021-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5", "G4"],
+      "currentGoals": [
+        "G5",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第5讲 → 「曲率与弧微分」→「弧长变化和曲率定义」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，fractions.Fraction 与 decimal.Decimal，precision=40）：曲率一律按 K=|y″|/(1+y′²)^(3/2) 先算 1+y′²、再开方、再乘一次；q2 对 y=x² 取 y′(1)=2、y″=2，得 K=2/(5√5)=0.1788854382，与 2√5/25 的 40 位小数完全一致，并复算三个错源 √5/25=0.0894427191、2/5=0.4000000000、2√5/5=0.8944271910；q3 用 f(x)=x² 在 x=1.3 处求中心差分得 ds/dx=2.7856776554，与 √(1+(2x)²)=2.7856776554 逐位相同，验证 ds²=dx²+dy²；q4 对 y=ln x 取 y′(1)=1、y″(1)=−1，得 K=1/(2√2)=0.3535533906，R=2√2=2.8284271247，并复算干扰值 √2=1.4142135624、2、√2/2=0.7071067812；q1 由 α=arctan y′ 微分核对 K=|dα/ds|=|y″|/(1+y′²)^(3/2)，确认 |dα/dx| 少一个因子 √(1+y′²)；q5 用直线（dα=0）、圆（2π/2πR=1/R）、y=x² 在 (1,1)（R=5√5/2≈5.59 而斜率 2）三例逐项核对。",
-    "result": "5题答案与解析复核一致：q1→[0]、q2→[1]、q3→[2]、q4→[3]、q5→[0,1,2]；四选项互异；单选4题覆盖 0/1/2/3 四个位置，多选1题，与答案数一致；五题全部落在「弧长变化和曲率定义」小节范围内。",
+    "method": "第2版逐题独立复算（Python 3 + sympy 精确符号运算）：q1 对 y=x²、y=x³ 在 x=1 处求导代入 K=|y″|/(1+y′²)^{3/2}，得 K(C₁)=2√5/25=0.178885438200、K(C₂)=3√10/50=0.189736659610，比值化简为 2√2/3=0.942809041582，三个干扰值 2/3（用 |dα/dx|=|y″|/(1+y′²) 之比）、1/3（只比 |y″|）、3√2/4（比值取反）也逐个算出。q2 解 2/(1+4x²)^{3/2}=1/4 得 x=±√3/2（符号解与数值 −0.866025/0.866025 核对），斜率 2x>0 取正根；干扰值 √3（误用 y′=x）、√7/2（漏开 3/2 次方）、3/4（把 x² 当 x）均由对应错误路径解出。q3 由 ds/dx=√(1+f′²)≥1 推得 s 恒增且 ds/dx=1 ⟺ f′=0。q4（单选版）对 y=x²/2 得 K=(1+x²)^{−3/2}、R=(1+x²)^{3/2}，极限 lim_{x→∞}K=0、x=0 处 K=1（最大值）、R=1（最小值），解 R=2√2 得 x=±1。q5 沿用第1版复核：直线 dα=0、圆 2π/(2πR)=1/R、y=x² 在 (1,1) 处 R=5√5/2≈5.5901699437 而切线斜率 2。",
+    "result": "5题答案与解析复核一致：q1→[0]、q2→[0]、q3→[0,1]、q4→[3]、q5→[0,2,3]（第1版此处曾误记为 q5→[0,1,2]，本版已按磁盘现文更正）；四选项互异；单选2题覆盖 0/1/2/3 中的 0 与 1 两处、多选3题，五题全部落在「弧长变化和曲率定义」小节范围内。q4 由多选改为单选后，全卷单选答案下标为 0、2、3，覆盖 3 个位置（满足 h6 规范第 8 条）。",
     "unverifiedFacts": [
       "张宇分册第5讲本小节的页码与例题编号未核实，manifest 留空",
       "「弧长变化和曲率定义」在纸书中的段落划分以用户所购版本目录为准",

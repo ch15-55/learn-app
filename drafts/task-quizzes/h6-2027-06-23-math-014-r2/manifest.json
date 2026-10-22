@@ -4,8 +4,8 @@
   "taskId": "h6:math-014#r2",
   "assessmentId": "assess-h6-2027-06-23-math-014-r2-v1",
   "nodeId": "math-014",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本任务为「复合」二轮回看，题稿只测链式法则的适用条件与失效边界（外层求值点、内层不可导时的复合可导性、含参数与分段复合），素材避开基础稿用过的 (2x+1)⁵、ln(cos 2x)、√(x²+3)。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质审改）：本任务为「复合」二轮回看，题稿只测链式法则的适用条件与失效边界（外层求值点、内层不可导时的复合可导性、含参数与分段复合），素材避开基础稿用过的 (2x+1)⁵、ln(cos 2x)、√(x²+3)。本版改动：q3 把无法由 8a(a+1)³=0 推出的干扰项「a=−2」换成「不存在满足条件的 a」（错因：只盯第一个因子 8a，因 a≠0 就断定方程无解，忽略 (a+1)³ 可为 0）；q4 的右段补上常数项 c，连续性不再自动成立，答案由「a=b」改为「a=b 且 c=0」，干扰项同步改为 a=−b、a=2+b、a=b 但 c 任意，每项错因均可复算；q5 全部换成与 q1、q2 及首轮稿不重复的适用条件判断（复合连续性结论、漏内层条件、把结论当前提、链式法则前提齐备），正确项为「f 在 g(a) 处连续且 g 在 a 处连续 ⇒ f∘g 在 a 处连续」与「f 在 g(a) 处可导且 g 在 a 处可导 ⇒ f∘g 在 a 处可导」；q1 逐字保留，q2 仅在解析中补一句「|x|²=x² 对一切实数成立」。scope.fingerprint 与 assessmentId 不变。",
   "scope": {
     "fingerprint": "2a37d32d631b",
     "scopeVersion": "v1",
@@ -75,8 +75,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-06-23-math-014-r2-q5",
@@ -86,19 +86,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮回看范围（求导法则与高阶导数 → 「复合」的适用条件与易混点）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13 + fractions.Fraction）：q3 对 y=(ax²+1)⁴ 在 x=1 求 y′(1)=8a(a+1)³，逐一代 a=−1、1、−2 得 0、64、16，并对 a=−1 取差商得 1.6×10⁻²⁰≈0，确认 a=−1；q4 左导数 a·cos 0=a，右导数 2x+b 在 0 处为 b，连续性两侧均为 0 自动成立，故 a=b；q2 用 h(x)=x² 的定义差商与 0 对照，并核对 g′(0) 左右差商为 −1 与 1；q1、q5 按条件逐项判定，并用 f(u)=|u|、g(x)=x 与 f(u)=u²、g(x)=|x| 两个组合分别验证「外层不可导」「内层不可导」两种失效方向。",
-    "result": "5 题答案与解析复核一致：q1→[1]、q2→[3]、q3→[0]、q4→[2]、q5→[0,2]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在「复合」二轮范围。",
+    "method": "逐题独立复算（Python 3，fractions.Fraction，脚本 build/p2r33/p1/scripts/verify_math014.py）：q3 对 y=(ax²+1)⁴ 求 y′(1)=8a(a+1)³，脚本逐一代入 a=−1、0、1、−2 得 0、0、64、16，并枚举方程 8a(a+1)³=0 的实根只有 0 与 −1，确认 a≠0 下唯一解 a=−1；q4 按「连续→左极限 0=f(0)=c 得 c=0，再由左导数 a·cos 0=a 与右导数 2·0+b=b 得 a=b」逐步核对，并用差商脚本验 f(u)=|u|、g(x)=|x| 的左右差商分别为 −1 与 +1（g′(0) 不存在）；q2 用 h(x)=|x|²=x² 的定义差商核对 h′(0)=0；q5 的两条假命题分别用反例核验：f(u)=u、g(x)=|x| 时复合 |x| 在 0 处左右差商为 −1 与 +1（不可导），f(u)=|u|、g(x)=x² 时复合 x² 在 0 处可导而 f 在 0 处左右差商为 −1 与 +1（不可导）；q1 按条件逐项核验并用 f(u)=|u|、g(x)=x 与 f(u)=u、g(x)=|x| 分别验证「外层不可导」「内层不可导」两种失效方向。",
+    "result": "5 题答案与解析复核一致：q1→[1]、q2→[3]、q3→[0]、q4→[0]、q5→[0,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；q4 的连续性步骤给出 c=0、导数步骤给出 a=b，两步互不替代；五题均落在「复合」二轮范围。",
     "unverifiedFacts": [
       "张宇分册本小节页码与例题编号未核实，manifest 留空",
       "「复合」小节在纸书中的段落划分以用户所购版本目录为准"

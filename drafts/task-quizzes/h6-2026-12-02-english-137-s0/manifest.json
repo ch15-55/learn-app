@@ -4,8 +4,8 @@
   "taskId": "h6:english-137#0",
   "assessmentId": "assess-h6-2026-12-02-english-137-s0-v1",
   "nodeId": "english-137",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只测「作者态度与篇章逻辑」的基础做法（however 的转折功能、例证与结论对应、therefore 的因果顺承、态度强度汇总），素材为全新自编短文 P3，不测完形填空（english-138 节点内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：沿用自编短文 P3 与 assessmentId、taskId、nodeId、scope.fingerprint 不变，把五题全部从「信号词定义识别」升级为需要回原文定位并做推理的判断题——q1 由「however 起什么作用」改为「however 一句传达的意思最合理」，考 more balanced 与「彻底推翻」的边界；q2 由「该数据说明什么」改为考例证的限定词（about / one third / slightly / short）能否被读宽；q3 由「therefore 的结论是哪句」改为考 therefore 前后依据与结论的顺承方向，并让两个干扰项都取自 therefore 之后的让步段、不能靠位置排除；q4 保留态度题但把「作者态度」与「多数议员的态度」分开，考查表态主体归属；q5 由「篇章逻辑汇总」改为考论证次序与 Even so 的让步功能，与 q1—q4 结论去重。题号、答案集合结构（4 单选 + 1 多选）与短文材料均未改动。",
   "scope": {
     "fingerprint": "16802c53d9a2",
     "scopeVersion": "v1",
@@ -27,22 +27,22 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "识别 however 的转折功能（非举例）" },
-    { "id": "G2", "text": "找例证与其说明的结论之间的对应" },
-    { "id": "G3", "text": "识别 therefore 的因果顺承并找其依据" },
-    { "id": "G4", "text": "汇总语气信号判断作者态度及其强度" }
+    { "id": "G1", "text": "识别 however 的转折功能（非举例），并判断它「转向了什么」与「没有否定什么」" },
+    { "id": "G2", "text": "找例证与其说明的结论之间的对应，并核对结论的限定语有没有被读宽" },
+    { "id": "G3", "text": "识别 therefore 的因果顺承并找其依据，切分依据—结论—让步三段" },
+    { "id": "G4", "text": "汇总语气信号判断作者态度及其强度，并分清表态主体是作者还是被引述者" }
   ],
   "questions": [
     {
       "id": "h6-2026-12-02-english-137-s0-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-02-english-137-s0-q2",
@@ -52,19 +52,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-02-english-137-s0-q3",
       "type": "单选",
-      "mode": "执行",
+      "mode": "推断",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-02-english-137-s0-q4",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-02-english-137-s0-q5",
@@ -85,19 +85,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读/只做范围（精读找主干、画结构、标记态度依据）与节点目标（转折、因果、例证与语气）自编短文 P3 与题目；未引用任何真题原文，不冒充真题原题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 however 前后信息方向（抱怨→平衡证据），并确认三个干扰项分别误把 however 当举例、指向文末数据缺口、指向 therefore 后的决定；q2 核对替代出行数据与 which slightly reduced downtown congestion 的直接关联，三个干扰项分别对应照片、数据缺口、限速措施三处无关信息；q3 核对 therefore 引出的市政会决定，其余三项均位于 therefore 之后属让步信息；q4 汇总 balanced story、批评保留、better than a blanket ban 三处语气，核对「谨慎认可」为最接近的态度，其余三项强度失真；q5 逐项核对 however 方向、therefore 依据、批评者指向，排除「照片支持扩大」的误读。全部答案均可由短文 P3 原文唯一推出。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项分布 1/0/3/2 共4个不同位置）、多选1题，与答案数一致；五题全部落在当日「作者态度与篇章逻辑」小步1范围内",
+    "method": "逐题遮住原答案重解，答案只以短文 P3 原文为据：q1 回到 however 句，确认 more balanced 表示「前文看法不足以代表全部情况」而非「彻底推翻」，并核对暖季质疑属 therefore 之后的让步段；q2 逐个限定词（about one third、short car rides、slightly reduced、downtown）核对该例证真正支撑的结论范围与程度，三个干扰项分别对应「完全取代」「全市三成」「彻底消除」三类读宽；q3 按原文次序确认 therefore 之前是两项发现、之后是决定与让步，therefore 表示顺承而非因果反转；q4 汇总 a more balanced story、Even so 与结尾表态句，并把表态主体判为多数市政会议员而非作者；q5 按「负面印象—研究证据—决定—限定—收束」五段核对论证次序与 Even so 的让步功能。另按 check_phase2_content.py 口径复算每题长度泄答比（正确项均长 ÷ 错项均长 ≤ 1.6）与答案项数，四选项互异、无位置指代、无跨题指代。",
+    "result": "5 题答案与解析复核一致：q1 答案 [1]、q2 答案 [2]、q3 答案 [3]、q4 答案 [0]、q5 答案 [0,1]（多选 2 项）；单选答案位置分布 1/2/3/0，四个下标各出现一次；单选 4 题、多选 1 题；长度泄答比 q1=1.24、q2=1.00、q3=0.99、q4=1.31、q5=1.03，均 ≤ 1.6；manifest 五题 difficulty 取 2/3，无 1；总用时 11.0 分钟与逐题之和一致；五题全部落在当日「作者态度与篇章逻辑」小步1范围内",
     "unverifiedFacts": [
       "黄皮书对应页码与题号未核实，manifest 留空",
       "短文 P3 为自编，非用户当日所读纸书原文"

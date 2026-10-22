@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W13",
   "assessmentId": "assess-h6-2027-04-02-english-vocab-keep-w13-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位循环回「场景应用」但素材全新，自编词表 N（congratulate/hesitate/ignore/receive/volunteer/urge），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
+  "revision": 2,
+  "revisionNote": "第2版：阶段二实质改写（五题全部重写）。首版五题是「中文情境→在词表里挑词」的选择题（difficulty=1），且正确项带中文括注把答案直接写出来，命中「答案由措辞直接暴露」与「难度低于中等」。本版保留同一份自编词表 N 与同一条 sharedText（材料未改），但把五题全部改为「由词表原句取证再判断」：q1 考 congratulate 的介词搭配变体、q2 考 Don't hesitate to do 的说话人/受话人角色、q3 考 ignore 与 kept driving 合起来的语境义、q4 由第5、6条对比推出 volunteer 与 urge 的差别、q5 多选在「搭配结构」与「语气强度」两条线上各判两条。词表、范围与 sharedTextId 均不变，scope.fingerprint 不变。",
   "scope": {
     "fingerprint": "2a775b36b2c2",
     "scopeVersion": "v1",
@@ -27,76 +27,98 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "按具体情境选用合适的动词（congratulate、ignore、volunteer 等）" },
-    { "id": "G2", "text": "掌握 congratulate sb on sth、hesitate to do、volunteer to do、urge sb to do 等搭配" },
-    { "id": "G3", "text": "用词表原句核对场景说法的正误（urge 力劝 vs 强迫）" }
+    {
+      "id": "G1",
+      "text": "按具体情境选用合适的动词（congratulate、ignore、volunteer 等）"
+    },
+    {
+      "id": "G2",
+      "text": "掌握 congratulate sb on sth、hesitate to do、volunteer to do、urge sb to do 等搭配"
+    },
+    {
+      "id": "G3",
+      "text": "用词表原句核对场景说法的正误（urge 力劝 vs 强迫）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-04-02-english-vocab-keep-w13-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-04-02-english-vocab-keep-w13-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-04-02-english-vocab-keep-w13-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-04-02-english-vocab-keep-w13-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-04-02-english-vocab-keep-w13-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2", "G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 6.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇二轮巩固：本周回看已学范围，复看薄弱点和已有错题）与节点目标自编词表 N 与五题；未引用任何真题原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 congratulate sb on sth「就某事祝贺」与道贺情境，hesitate/ignore/urge 功能均不符；q2 核对 Don't hesitate to do 句式，ignore/receive 不接 to do、volunteer 语义相反；q3 核对 ignore「不理会」与 kept driving 的执意行为，receive 只表接收缺「无视」义；q4 核对 volunteer to do「自愿做」与「没人强迫」的情境；q5 逐项回原句核对 congratulate on/hesitate to/ignore 三条与 urge「力劝」，确认「强迫」为错误项（词义强弱之分）。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 0/1/2/3）、多选1题，与答案数一致；五题全部落在词汇二轮巩固的场景选词范围内",
+    "method": "逐题独立复核（依据词表 N 自编原句）：q1 回第1条 \"The whole class congratulated her on winning the contest.\" 核对 congratulate 的对象与 on 引出的事由，逐一排除 to sb / for sth / that 从句三种变体；q2 回第2条 \"Don't hesitate to call me if you need help.\" 判定说话人、受话人与否定范围；q3 回第3条 \"He ignored the warning light and kept driving.\" 由 kept driving 推出「看见而不理会」；q4 对比第5条与第6条的主语—动词关系，推出 volunteer 与 urge 的差别；q5 逐项回原句核对搭配位置与语气强度。全库题干查重脚本 build/p2r41/dup_prompts.py 扫描任务卷，重复题干 0 条。",
+    "result": "5 题答案与解析逐条一致；四选项互异；单选 4 题、多选 1 题与答案项数一致；逐题长度比 1.08/0.86/1.15/1.07/1.01 均 ≤ 1.6；sharedText 与 sharedTextId 与首版一致，材料未改",
     "unverifiedFacts": [
       "黄皮书词汇部分具体页码未核实，manifest 留空",
       "用户个人词表实际收录词与本题自编词表 N 的重合度未知，题稿仅按节点已学范围自编"
