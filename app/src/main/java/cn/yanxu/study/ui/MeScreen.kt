@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -36,7 +37,7 @@ import java.time.LocalDate
     var operationsOpen by remember{mutableStateOf(false)}
     var programEdit by remember{mutableStateOf(false)}
     val program=remember(s.versions){StudyProgram.from(s)}
-    var restore by remember{mutableStateOf<RestorePreview?>(null)}
+    val restore by vm.restorePreview.collectAsStateWithLifecycle()
     // 恢复进行中：防止重复点击再起一次恢复（第二次只会拿到已失效的预览再报一次错，还会重复生成安全副本）。
     var restoreRunning by remember{mutableStateOf(false)}
     var plan by remember{mutableStateOf<ImportedPlan?>(null)}
@@ -81,9 +82,9 @@ import java.time.LocalDate
         }
     }
     val load=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
-        context.endExternalPicker();if(uri!=null)vm.act{
-        require(vm.timerTask.value==null){"请先暂停学习计时再恢复"}
-        val preview=vm.backups.preview(uri);withContext(Dispatchers.Main){restore=preview}
+        context.endExternalPicker();if(uri!=null){
+        if(vm.timerTask.value!=null)vm.message.value="请先暂停学习计时再恢复"
+        else vm.previewBackup(uri)
     }}
     val progress=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")){uri->
         context.endExternalPicker();if(uri!=null)vm.act("学习进度已导出，不包含原始照片"){vm.backups.exportProgress(uri)}
@@ -225,7 +226,7 @@ import java.time.LocalDate
             safety.forEach{file->
                 val stamp=java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(19)
                 val id=file.name.removePrefix("before-restore-").removeSuffix(".zip")
-                TextButton({vm.act{val p=vm.backups.preview(android.net.Uri.fromFile(file));withContext(Dispatchers.Main){restore=p}}}){Text("恢复前安全副本：$stamp · $id")}
+                TextButton({vm.previewBackup(android.net.Uri.fromFile(file))}){Text("恢复前安全副本：$stamp · $id")}
             }
             val held=java.io.File(vm.repo.context.filesDir,"exports").listFiles()?.filter{isHeldExport(it)}?.sortedByDescending{it.lastModified()}.orEmpty()
             if(held.isNotEmpty()){
@@ -266,7 +267,7 @@ import java.time.LocalDate
     if(edit)ProfileEditor(vm,s){edit=false}
     if(programEdit)StudyProgramEditor(vm,s){programEdit=false}
     restore?.let{r->Confirm("恢复备份？","备份含 ${r.bundle.data.tasks.size} 项任务、${r.bundle.data.images.size} 份附件、${r.bundle.data.attempts.size} 次练习。当前数据将被替换；恢复前自动保存本地安全副本。${if(r.safetyNote.isBlank())"" else "\n\n"+r.safetyNote}",
-        {vm.act{vm.backups.discard(r)};restore=null},
+        {vm.discardRestorePreview()},
         {
             when{
                 // 已经在恢复中：不再启动第二次恢复，也不重复生成安全副本、不覆盖数据。
@@ -279,9 +280,9 @@ import java.time.LocalDate
                     // 这时必须关掉这个确认框，不能让人抱着失效的预览反复确认。
                     vm.actResult({vm.backups.restore(r)}){err->
                         restoreRunning=false
-                        if(err==null){restore=null;vm.message.value="备份已恢复"}
+                        vm.restorePreview.value=null
+                        if(err==null){vm.message.value="备份已恢复"}
                         else{
-                            restore=null
                             val reason=err.trim().trimEnd('。')
                             vm.message.value="恢复失败：$reason。请重新选择备份后再恢复。"
                         }

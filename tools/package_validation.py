@@ -33,6 +33,16 @@ RESTART_MARKER = "processRestart"
 TRIAGE_ROLE = "variantControl"
 
 
+def question_assets_changed(provenance: dict) -> tuple[list[str], bool | None]:
+    """题库是否变动必须由 provenance 显式给出，不能在门禁里写死 false。"""
+    if not isinstance(provenance, dict) or "questionAssetsChanged" not in provenance:
+        return ["provenance 缺少 questionAssetsChanged，必须显式写 true 或 false"], None
+    value = provenance["questionAssetsChanged"]
+    if type(value) is not bool:
+        return [f"provenance.questionAssetsChanged 必须是 JSON 布尔值，实际是 {type(value).__name__}"], None
+    return [], value
+
+
 def _failing_cases(text: str) -> list[str]:
     """从原始输出里抽出失败用例名（按行首 "N) name(class)" 形态）。"""
     names = []
@@ -374,6 +384,8 @@ def main() -> int:
     provenance = {}
     if args.provenance and args.provenance.is_file():
         provenance = json.loads(args.provenance.read_text(encoding="utf-8"))
+    asset_problems, assets_changed = question_assets_changed(provenance)
+    problems += asset_problems
 
     report = {
         "ok": not problems,
@@ -481,7 +493,7 @@ def main() -> int:
         "provenance": provenance,
         "installedBaseApkSha256Matches": True,
         "history": history,
-        "questionAssetsChanged": False,
+        "questionAssetsChanged": assets_changed,
         "notRunThisVersion": [
             "physical device", "TalkBack", "Android 16 runtime", "seven-day observation",
             "real DeepSeek generation this version", "performance p50/p95",

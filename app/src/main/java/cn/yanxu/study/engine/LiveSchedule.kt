@@ -73,6 +73,10 @@ object LiveSchedule {
                 track == "english-vocabulary" || track == "english-reading" -> return true
                 track == "preparation" || track == "unclassified-cs" -> return true
                 slotsByTask[t.id]?.manuallyMoved == true -> return true
+                // 手工放在这一天的任务，以及已经有作答或计时的任务，留在原日。
+                // 日类型只约束自动生成的任务，不能把用户正在做的这一项挪走。
+                s.identity(t).origin == "manual" -> return true
+                s.attempts.any { it.taskId == t.id } || s.sessions.any { it.taskId == t.id } -> return true
             }
             val targetKind = dayKindOf(day)
             return when (track) {

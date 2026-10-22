@@ -264,6 +264,15 @@ def main() -> int:
     empty_sha, empty_text, empty_history = pv.previous_release({}, newer)
     cases.append(("反例-没有上一版证据时不编造", empty_sha is None and empty_text is None and empty_history == [], empty_history))
 
+    problems, value = pv.question_assets_changed({"questionAssetsChanged": True})
+    cases.append(("正例-题库变动声明为 true", problems == [] and value is True, problems))
+    problems, value = pv.question_assets_changed({"questionAssetsChanged": False})
+    cases.append(("正例-题库变动声明为 false", problems == [] and value is False, problems))
+    problems, value = pv.question_assets_changed({})
+    cases.append(("反例-缺少题库变动声明", bool(problems) and value is None, problems))
+    problems, value = pv.question_assets_changed({"questionAssetsChanged": "false"})
+    cases.append(("反例-题库变动声明不是布尔", bool(problems) and value is None, problems))
+
     failed = [name for name, ok, _ in cases if not ok]
     for name, ok, problems in cases:
         print(f"[{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f" -> {problems}"))

@@ -40,16 +40,24 @@ class StudyTimerService:Service() {
                 prefs.edit().clear().commit();saveError.value=false;task.value=null;seconds.value=0;stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return@withLock
             }
             val requested=intent?.getStringExtra("task")
-            if(requested!=null && requested!=prefs.getString("task",null)) {
+            val existing=prefs.getString("task",null)
+            val id=requested ?: existing
+            if(id==null){stopSelf();return@withLock}
+            // 先确认任务还在，再把计时身份写进偏好。确认失败不能清掉另一次已经绑定的会话。
+            try {
+                repo.db.withTransaction {
+                    val current=repo.dao.tasks().find{it.id==id}
+                    require(current!=null && !current.finished() && current.status!="已延期"){"该任务已结束，请打开当前学习任务"}
+                    if(current.status=="未开始")repo.dao.putTasks(listOf(current.copy(status="学习中")))
+                }
+            } catch(e: Exception) {
+                if(e is kotlinx.coroutines.CancellationException) throw e
+                if(requested==null){prefs.edit().clear().commit();task.value=null;seconds.value=0}
+                stopSelf();return@withLock
+            }
+            if(requested!=null && requested!=existing) {
                 val nowElapsed=SystemClock.elapsedRealtime()
                 prefs.edit().putString("task",requested).putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putInt("boot",boot()).putLong("carried",0).putLong("savedSlice",0).commit()
-            }
-            val id=prefs.getString("task",null)
-            if(id==null){stopSelf();return@withLock}
-            repo.db.withTransaction {
-                val current=repo.dao.tasks().find{it.id==id}
-                require(current!=null && !current.finished() && current.status!="已延期"){"该任务已结束，请打开当前学习任务"}
-                if(current.status=="未开始")repo.dao.putTasks(listOf(current.copy(status="学习中")))
             }
             task.value=id
             ticker=scope.launch {
@@ -60,7 +68,7 @@ class StudyTimerService:Service() {
                     stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
                 }
             }
-        }}.invokeOnCompletion{error->if(error!=null){prefs.edit().clear().commit();task.value=null;seconds.value=0;stopSelf()}}
+        }}
         return START_STICKY
     }
     private suspend fun flush(force:Boolean=false) {

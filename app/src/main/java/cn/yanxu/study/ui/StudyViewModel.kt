@@ -45,6 +45,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
     val busy=MutableStateFlow(false)
     val message=MutableStateFlow<String?>(null)
+    /** 恢复预览只存在这里。读 ZIP 不占操作锁，避免和启动重排互相卡住。 */
+    val restorePreview=MutableStateFlow<RestorePreview?>(null)
     val startupError=MutableStateFlow<String?>(null)
     val timerTask=StudyTimerService.task
     val timerSeconds=StudyTimerService.seconds
@@ -117,18 +119,65 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
           }
         }
     }
-    /** 失败把原因交回调用方，便于对话框恢复按钮并保留输入。成功时 error 为 null。 */
+    /**
+     * 失败把原因交回调用方，便于对话框恢复按钮并保留输入。成功时 error 为 null。
+     * 回调在操作锁释放之后执行，调用方可以再发起下一次保存，不会自己等自己。
+     */
     fun actResult(block: suspend ()->Unit, onDone: (String?)->Unit) {
         viewModelScope.launch {
-            actions.withLock {
+            val error=actions.withLock {
                 busy.value=true
-                val error=try { withContext(Dispatchers.IO){ block(); state.value=repo.snapshot() }; null }
+                try { withContext(Dispatchers.IO){ block(); state.value=repo.snapshot() }; null }
                 catch(e: CancellationException){ throw e }
                 catch(e: Exception){ recordFault(e,"对话框保存"); inputError(e) }
                 finally { busy.value=false }
-                onDone(error)
+            }
+            onDone(error)
+        }
+    }
+    /** 学习记录已经落盘之后再重排。重排失败不收回完成记录，只留下可重试标记。 */
+    fun refreshScheduleAfterSave() {
+        viewModelScope.launch {
+            actions.withLock {
+                val failed=withContext(Dispatchers.IO) {
+                    val planned=runCatching { repo.plan(LocalDate.now().plusDays(1), recalculate=true) }
+                    val error=planned.exceptionOrNull()
+                    if(error is CancellationException) throw error
+                    if(error!=null) {
+                        repo.putRecord("schedule-retry", LocalDate.now().plusDays(1).toString())
+                        true
+                    } else {
+                        state.value=repo.snapshot()
+                        false
+                    }
+                }
+                if(failed) message.value="完成成功，排程待重试"
+                TodayWidgetProvider.refresh(getApplication())
             }
         }
+    }
+    /** 只读 ZIP。不进操作锁，启动时的重排不会挡住「恢复备份？」 */
+    fun previewBackup(uri: android.net.Uri) {
+        viewModelScope.launch {
+            val parsed=withContext(Dispatchers.IO){ runCatching { backups.preview(uri) } }
+            parsed.onSuccess { next ->
+                val previous=restorePreview.value
+                restorePreview.value=next
+                if(previous!=null && previous.staging!=next.staging) {
+                    launch(Dispatchers.IO){ runCatching { backups.discard(previous) } }
+                }
+            }.onFailure { error ->
+                if(error is CancellationException) throw error
+                val exception=error as? Exception ?: IllegalStateException(error)
+                message.value=inputError(exception)
+                launch { recordFault(exception, "恢复预览") }
+            }
+        }
+    }
+    fun discardRestorePreview() {
+        val current=restorePreview.value ?: return
+        restorePreview.value=null
+        viewModelScope.launch(Dispatchers.IO){ runCatching { backups.discard(current) } }
     }
     private val draftEpoch=mutableMapOf<String,Int>()
     fun currentDraftEpoch(key:String)=draftEpoch[key] ?: 0

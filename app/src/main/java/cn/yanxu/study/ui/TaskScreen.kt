@@ -391,7 +391,6 @@ import kotlinx.coroutines.launch
           noteSealed=true
           noteEpoch=vm.bumpDraftEpoch(noteKey)
           vm.pauseTimer()
-          var scheduleFailed=false
           var alreadyRecorded=false
           vm.actResult({
               val current=vm.repo.dao.tasks().first{it.id==task.id}
@@ -399,24 +398,22 @@ import kotlinx.coroutines.launch
               else {
                   vm.repo.complete(task,finishAccuracy,finishIndependence,finishWaiver,finishMode,note,progress)
                   vm.repo.dao.deleteVersion(noteKey)
-                  val planned=runCatching{vm.repo.plan(LocalDate.now().plusDays(1),recalculate=true)}
-                  planned.exceptionOrNull()?.rethrowIfCancelled()
-                  scheduleFailed=planned.isFailure
-                  if(scheduleFailed)vm.repo.putRecord("schedule-retry",LocalDate.now().plusDays(1).toString())
               }
           }){err->
               if(err==null){
                   vm.message.value=when{
                       alreadyRecorded->"这项学习已经记录，没有再次提交"
-                      scheduleFailed->"完成成功，排程待重试"
                       else->"学习已记录，下一步从实际书签继续"
                   }
                   finishOpen=false
+                  done(null)
+                  // 完成记录已经提交。全程重排放在锁外，失败只标记重试，不把对话框留在「保存中…」。
+                  if(!alreadyRecorded) vm.refreshScheduleAfterSave()
               } else {
                   noteSealed=false
                   if(err.contains("学习证据"))needEvidence=true
+                  done(err)
               }
-              done(err)
           }
       }
     if(showUndo)AlertDialog({showUndo=false},title={Text("撤销或更正这次完成")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
