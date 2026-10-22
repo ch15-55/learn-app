@@ -1,0 +1,161 @@
+{
+  "groupId": "phase2-rewrite-47",
+  "agent": "phase2-worker-47u3b",
+  "units": [
+    {
+      "dir": "h6-2026-12-10-cpp-067-r2",
+      "kind": "task",
+      "nodeId": "cpp-067",
+      "taskId": "h6:cpp-067#r2",
+      "revisionBefore": 0,
+      "revisionAfter": 0,
+      "questions": [
+        {
+          "id": "h6-2026-12-10-cpp-067-r2-q1",
+          "action": "重写",
+          "beforeHash": "d907816dcd5215e4e7af10ae3bf67b922b03a8f5ac3b5da1d5af17c257c67d36",
+          "afterHash": "d733d3ca77153275ca116c487ada712677a29c7261d630e49955fda653d5e4e0",
+          "optionTruthAfter": [
+            {
+              "verdict": "true"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "基线题是一道背定义型单选：题干问「一个 .cpp 源文件要变成能运行的程序，必须经过的两个关键阶段是」，四个选项分别是「编译与链接」「只需编译，链接可选」「保存即完成转换」「先运行程序，报错之后系统再自动翻译」，正确项即选项 0，错误项中「先运行再翻译」这类说法明显荒谬，达不到中等难度。改后换成 Windows 上的真实场景：同一份 hello.cpp 被改名成 hello.exe 后双击提示「不是有效的 Win32 应用程序」，随后只做 -c（只编译）却在目录里只得到 hello.o 而无可执行文件，问「哪一项正确说明这两件事的共同原因」。正确项重写为「改名只换掉文件后缀、并不会产生机器指令，而只编译只产出目标文件，可执行程序要靠链接器把目标文件与库合成」，把改名与 -c 两半合成一条因果；三个错项换成各指向一条真实但不同的原因——「编译器版本过旧」「漏了 #include <iostream> 预处理被打断」「Windows 装不了 C++ 工具链」，三者都必须在题面给定的两个观察面前被否掉。答案下标仍为 0，但选项内容整体重写。",
+          "independentSolveAfter": "独立重新解答：先自己写一份 hello.cpp（#include <iostream>、输出 hello），把它复制成 hello.exe，用 certutil -hashfile 比对两者 SHA-256：hello.cpp 与 hello.exe 同为 3433be63e64588d16a73ffafa117ffbb15fe9f206c69749dfa921100b5454d35，文件大小同为 88 字节，说明改名后的文件仍是同一份文本源码，里面没有 PE/COFF 头、没有任何机器指令，Windows 加载器按后缀去解析二进制格式自然失败，这就是「不是有效的 Win32 应用程序」的直接来源。再跑 g++ -std=c++17 -Wall -Wextra -c hello.cpp -o hello.o：退出码 0，生成 hello.o（2338 字节），目录内除了那个 88 字节的 hello.exe 之外没有任何新的 .exe，说明 -c 这一步只做翻译，不做链接，自然得不到可执行程序；改跑 g++ -std=c++17 -Wall -Wextra hello.cpp -o hello_real.exe 才退出码 0、产出 hello_real.exe（56837 字节）。两件事的共同原因因此是同一条：机器指令只能由工具链在编译/链接中生成，文件后缀只是名字，改名不会让文本变成可执行文件。逐项判定：选项 0 成立（上述两条实测同时支撑）；选项 1「编译器版本过旧」错——同一条 -c 命令退出码 0 并照常生成 hello.o，版本新旧既不决定这一步的产物，也与后缀无关；选项 2「漏了 #include <iostream>，预处理就被打断」错——真漏了这个头文件，预处理阶段就报错、hello.o 根本生成不出来，与题面「已经拿到 hello.o」直接矛盾；选项 3「Windows 装不了工具链」错——同一台机器上完整编译链接正常产出 hello_real.exe。正确选项序号集合 = {0}。",
+          "answerCheck": "一致。题面 answers=[0]，我独立重新编译运行后逐项判定得到的正确集合为 {0}（下标 0 起始，两处一致）；同时与基座 optionTruthAfter（true/false/false/false）一致。依据是三条本机实测：hello.cpp 与改名后的 hello.exe 的 SHA-256 相同且文件仅 88 字节（内容仍是文本源码）、g++ -c 退出码 0 只生成 hello.o（2338 字节）且目录内无 .exe、完整编译链接退出码 0 生成 hello_real.exe（56837 字节）。三个错项各自与题面观察或本机实测矛盾。",
+          "difficultyRationale": "考的是把「文件后缀 ≠ 可执行格式」与「-c 只产出目标文件」两个观察归到同一条工具链因果上，而不是背诵「编译→链接→运行」这条流程本身。需要 C++ 工具链概念（源文件、目标文件、链接器合成可执行文件）与操作系统层面的知识（Windows 按 PE/COFF 格式加载可执行文件，后缀只是名字，文本文件不是二进制因而无法被加载）。干扰项的迷惑点在于都不是荒谬项而是三条真实存在的常见故障原因：漏 #include <iostream> 是新手最高频的真实错误，编译器版本过旧与「Windows 装不了工具链」是「把问题归给环境」这一普遍逃避思路的代表，考生必须用题面观察本身去否掉它们（hello.o 已经生成 ⇒ 预处理没被打断；同机链接成功 ⇒ 工具链可用）。最有迷惑性的错误路径是选项 2，它在别的题里就是真命题，只有把题面的「已经拿到 hello.o」这条硬观察用起来才排得掉。",
+          "currentKnowledgeUse": "本卷为 2026-12-10 的预写稿，manifest 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空，无已学证据，故零融合、不引用旧知识。当前知识用到 manifest coreGoals 的 G1「源文件到可执行程序必须经编译与链接两个阶段」：本题的「只做 -c 只得到目标文件、可执行文件要靠链接器把目标文件与库合成」这半边正是 G1；同时正面承接该节点的 pitfall「改扩展名不等于完成编译」，这半边对应题面的「改名 hello.exe 报不是有效的 Win32 应用程序」。book 定位为 chapter「C++ 基础与独立编程 → 编译运行与输入输出」、section「「编译运行与输入输出」小节：源文件到可执行程序、编译错误与运行错误（适用条件与易混点）」；manifest 的 book.verified 为 false、pageNumbers 为 null，故不写页码、不写教材原题出处。",
+          "verification": "本机 MinGW g++ 8.1.0（x86_64-posix-seh-rev0）真实执行，工作目录 build/qstate/ledger47/q1/。实际做过的步骤：①certutil -hashfile hello.cpp SHA256 → 3433be63e64588d16a73ffafa117ffbb15fe9f206c69749dfa921100b5454d35；②复制为 hello.exe 后再算 SHA256 → 完全相同，文件 88 字节，仍是文本源码；③g++ -std=c++17 -Wall -Wextra -c hello.cpp -o hello.o → 退出码 0，目录内新增 hello.o（2338 字节），无新 .exe；④g++ -std=c++17 -Wall -Wextra hello.cpp -o hello_real.exe → 退出码 0，生成 hello_real.exe（56837 字节）。未做的一项如实说明：直接双击/运行那个 88 字节的 hello.exe 会弹出系统「不是有效的 Win32 应用程序」对话框并阻塞命令行，故该弹窗未在命令行复现，题面把它作为给定观察前提，我只用已实测的「同内容同哈希」「-c 只产目标文件」两条证据支撑结论。核对了四项答案真伪（1 真 3 假）、答案下标与解析中的引用、解析四段（【正确】【错项】【考点】【复习定位】）齐全且按选项内容引用、四选项互异、正确项平均长度 34 字 ÷ 错项平均 31 字 = 1.09 ≤ 1.6。",
+          "problemCategory": "C++·编译链接与文件后缀（源文件到可执行文件）"
+        },
+        {
+          "id": "h6-2026-12-10-cpp-067-r2-q2",
+          "action": "重写",
+          "beforeHash": "d1d9f1bb255519fb3e733c95a747e0ed1832ba011137fb6a7b9c943bbf5d4d10",
+          "afterHash": "714f5c6bc88a488a63b449fa5b764db9a763c594aa3b98af10463449a5938123",
+          "optionTruthAfter": [
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "true"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "基线题的代码片段是 int x = \"hi\";（用字符串字面量初始化 int），四个选项为「能通过编译并正常运行，输出 hi」「编译阶段报错：字符串字面量不能初始化 int」「能通过编译，运行时程序异常终止退出」「编译能通过，到链接阶段才报错」。本轮把代码换成 int x = 3; std::cout << x * \"hi\" << std::endl;（int 与字符串字面量相乘），与兄弟卷 r6-2026-10-21-cpp-067-q3 的 int x = \"abc\" 形态错开，避免同一考点跨卷换皮。四个选项同步改写为等长句式并加固措辞：正确项由「编译阶段报错：字符串字面量不能初始化 int」改为「编译阶段就被拒绝，编译器报这两个操作数不能用于乘号运算」，错项「能通过编译并正常运行，程序会按写下的这行语句继续执行」「能生成可执行文件，运行到输出那一行才会异常终止」「编译能通过，链接阶段会因找不到相关符号而失败」各自指向一条具体但错误的机制。答案下标仍为 1，选项内容整体重写。",
+          "independentSolveAfter": "独立重新解答：读代码求类型——x 是 int，\"hi\" 是字符串字面量，类型为 const char[3]（在多数表达式中退化为 const char*）。C++ 内建算术运算符没有 int × const char[3] 的重载，编译器在语义分析时找不到合法的候选，错误必在编译阶段暴露，程序根本没有可执行文件可运行。我自己把这一行原样写进 t2.cpp 编译验证：g++ -std=c++17 -Wall -Wextra t2.cpp -o t2.exe 输出 t2.cpp:2:39: error: invalid operands of types 'int' and 'const char [3]' to binary 'operator*'（并带 ~~^~~~~~ 下划线提示），退出码 1，目录内既没有 t2.o 也没有 t2.exe。逐项判定：选项 0「能通过编译并正常运行」错——编译器直接拒绝，命令行里连可执行文件都不生成，程序没有运行的机会；选项 1「编译阶段就被拒绝，报这两个操作数不能用于乘号运算」成立，与实测报错原文和退出码 1 一致；选项 2「能生成可执行文件，运行到输出那一行才异常终止」错——运算符与操作数类型的不匹配是编译期的静态检查项，不会拖到执行期；选项 3「编译能通过，链接阶段因找不到相关符号失败」错——链接器只做符号解析（函数/变量有没有定义），不做类型检查，这类问题在编译器那里已被拒，根本到不了链接器。正确选项序号集合 = {1}。",
+          "answerCheck": "一致。题面 answers=[1]，我独立编译后逐项判定得到的正确集合为 {1}（0 起始下标，两处一致），并与基座 optionTruthAfter（false/true/false/false）一致。依据是本机 g++ -std=c++17 -Wall -Wextra 编译 t2.cpp 的真实输出 error: invalid operands of types 'int' and 'const char [3]' to binary 'operator*'、退出码 1、且目录下无 .o 无 .exe 三个事实；三个错项分别因「无产物」「问题不会拖到运行期」「链接器不做类型检查」被否。",
+          "difficultyRationale": "考的是「类型系统 + 运算符重载集合 + 三个阶段的职责边界」三者叠在一起的应用题。需要 C++ 基本类型知识（int 是算术类型、字符串字面量的类型是 const char[N]、内建算术运算符只接受算术类型且需经标准转换）以及编译/链接/运行三段各自的职责。干扰项的迷惑点：选项 0 与 2 都建立在「字符串会隐式转成某种数值或指针」这一似是而非的直觉上，是初学者最常见的两个错误模型（一个以为能跑、一个以为运行才炸）；选项 3 考的是「类型问题归链接器管」这一高频错配，很多考生记得「链接器管符号」就顺手把所有编译不过的问题都推给链接阶段。三条错项都不是荒谬项，需要真的读懂 int 与 const char[3] 的类型差异、并把报错原文的阶段归属对上才能排除。",
+          "currentKnowledgeUse": "本卷为 2026-12-10 的预写稿，manifest 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空，无已学证据，故零融合、不引用旧知识。当前知识用到 manifest coreGoals 的 G2「类型不匹配等编译错误发生在编译阶段，阻止生成可执行文件」：本题把 G2 落到一段具体代码上——先认出 int 与 const char[3] 不能相乘（类型匹配层面的知识），再把「编译阶段拒绝、连目标文件都没有」对号入座（错误阶段归属层面的知识）。book 定位为 chapter「C++ 基础与独立编程 → 编译运行与输入输出」、section「「编译运行与输入输出」小节：源文件到可执行程序、编译错误与运行错误（适用条件与易混点）」；manifest 的 book.verified 为 false、pageNumbers 为 null，故不写页码、不写教材原题出处。",
+          "verification": "本机 MinGW g++ 8.1.0 真实执行，工作目录 build/qstate/ledger47/q2/。实际做过的步骤：写入与题面逐字一致的 t2.cpp 后执行 g++ -std=c++17 -Wall -Wextra t2.cpp -o t2.exe，真实输出为 error: invalid operands of types 'int' and 'const char [3]' to binary 'operator*'（附源码行与 ~~~^~~~~~ 指示），退出码 1；随后列出该目录文件，确认既无 t2.o 也无 t2.exe 产物。核对了四项答案真伪（1 真 3 假）、答案下标与解析引用一致、解析四段（【正确】【错项】【考点】【复习定位】）齐全且按选项内容引用、四选项互异、正确项平均 25 字 ÷ 错项平均 21.9 字 = 1.14 ≤ 1.6。",
+          "problemCategory": "C++·类型匹配与编译期错误（运算符与操作数）"
+        },
+        {
+          "id": "h6-2026-12-10-cpp-067-r2-q3",
+          "action": "重写",
+          "beforeHash": "65a0be9b9ddb5e8de6433d527920d460af313b3559247e27b3e9a2747c756008",
+          "afterHash": "91212fb7f90bc8e7020f2ab867c598260d82c35438bd992175c57543915a2b9f",
+          "optionTruthAfter": [
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "true"
+            },
+            {
+              "verdict": "false"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "基线题题干是「下列情况中，属于运行错误的是」，四个选项各自直接带阶段标签——「少写了一个分号，编译器指出语法错误」「把 main 拼写成 mian，链接器找不到程序入口」「程序已编译通过，运行时用 0 作除数导致异常终止」「忘写 #include <iostream>，cout 未声明，编译不通过」，答案由措辞直接暴露，背一句「运行错误是程序跑起来以后才出的问题」即可作答。改后题干改为「下面四种情形，哪一种属于运行错误，即程序已经成功生成并开始执行之后才暴露的问题？（只问暴露的阶段与错误类别，不问具体输出结果）」，四个选项去掉全部阶段标签，换成四种具体情形：if 语句后漏写分号、main 误写成 mian、int a = 0 后运行到输出 b / a 那一行、调用 std::sqrt 未包含 <cmath> 头文件。考生必须自己判断每种情形暴露在哪一步，答错任何一个阶段的归属都会误选。答案下标仍为 2，但四个选项的文本整体重写。",
+          "independentSolveAfter": "独立重新解答：把四种情形各造一个最小程序逐一真实编译/运行，判定暴露阶段。①if 后漏分号（t3a_missing_semicolon.cpp）：g++ -std=c++17 -Wall -Wextra 报 error: expected ';' before 'std'，退出码 1，属编译阶段（语法错误），故选项 0 错。②main 写成 mian（t3b_mian.cpp）：g++ -c 退出码 0 并生成 t3b.o（2166 字节），说明翻译单元本身没有任何编译错误；完整链接时输出 undefined reference to `WinMain' 与 collect2.exe: error: ld returned 1 exit status，退出码 1，缺的是入口符号，属链接阶段，故选项 1 错。③int a = 0; int b = 7; 后输出 b / a（t3c_div_zero.cpp）：编译退出码 0、正常生成 t3c.exe（56709 字节），程序开始执行后才在除法那一行暴露问题，运行退出码 -1073741676（0xC0000094，整数除零），属运行阶段，故选项 2 成立。④调用 std::sqrt 未包含 <cmath>（t3d_no_cmath.cpp）：报 error: 'sqrt' is not a member of 'std'，退出码 1，属编译阶段的名字查找失败，故选项 3 错。补充边界说明：按 C++17 标准整数除零属未定义行为，标准不保证具体表现，本机表现为除零异常终止，但本题只问阶段与类别，结论不依赖于这一具体退出码。正确选项序号集合 = {2}。",
+          "answerCheck": "一致。题面 answers=[2]，我独立构造四个最小程序复跑后得到的正确集合为 {2}（0 起始下标，两处一致），并与基座 optionTruthAfter（false/false/true/false）一致。依据是四组本机实测：漏分号报 error: expected ';' before 'std'（退出码 1，编译阶段）、mian 拼写 -c 退出码 0 而完整链接报 undefined reference to `WinMain'（链接阶段）、除零程序编译退出码 0 且运行退出码 -1073741676（运行阶段）、缺 <cmath> 报 error: 'sqrt' is not a member of 'std'（退出码 1，编译阶段）。",
+          "difficultyRationale": "考的是「错误类别」这一判据能否落到具体程序上——判据是「程序是否已经成功生成并开始执行」，需要考生自己给每个情形定位到预处理/编译/链接/运行四段中的一段。需要 C++ 语法规则、名字查找与命名空间（std::sqrt 需 <cmath>）、链接期入口符号、整数除零属未定义行为等知识。干扰项的迷惑点在于三个错项全是真实存在的错误类型，且分属三个不同阶段：漏分号是语法错误、mian 是链接期符号缺失、缺头文件是名字查找失败——它们的共同点只是「都属于真错误」，考生若按「哪个错误最严重/最像我见过的」去选就会误中；要排除它们必须把四个最小程序各编译一次、观察报错究竟出现在哪一步，选项里不再有阶段标签可抄。特别提示「main 拼错」在只编译时是零报错的（t3b.o 正常生成），这一点最反直觉，也正是必须实做而不能背定义的原因。",
+          "currentKnowledgeUse": "本卷为 2026-12-10 的预写稿，manifest 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空，无已学证据，故零融合、不引用旧知识。当前知识用到 manifest coreGoals 的 G3「运行错误发生在程序成功生成并开始执行之后（如除以 0）」：本题把 G3 反过来用作判据——四个选项都不标阶段，考生须用 G3 的定义（程序是否已成功生成并开始执行）逐个归位；同时仍需 G1「编译与链接两阶段」来区分 mian 拼写属链接阶段、缺分号与缺头文件属编译阶段。book 定位为 chapter「C++ 基础与独立编程 → 编译运行与输入输出」、section「「编译运行与输入输出」小节：源文件到可执行程序、编译错误与运行错误（适用条件与易混点）」；manifest 的 book.verified 为 false、pageNumbers 为 null，故不写页码、不写教材原题出处。",
+          "verification": "本机 MinGW g++ 8.1.0 真实执行，工作目录 build/qstate/ledger47/q3/。实际做过的步骤：①g++ -std=c++17 -Wall -Wextra t3a_missing_semicolon.cpp -o t3a.exe → error: expected ';' before 'std'，退出码 1；②g++ -std=c++17 -c t3b_mian.cpp -o t3b.o → 退出码 0、生成 t3b.o（2166 字节）；g++ -std=c++17 t3b_mian.cpp -o t3b.exe → undefined reference to `WinMain' + collect2.exe: error: ld returned 1 exit status，退出码 1；③g++ -std=c++17 -Wall -Wextra t3c_div_zero.cpp -o t3c.exe → 退出码 0、生成 t3c.exe（56709 字节），运行 t3c.exe → 退出码 -1073741676；④g++ -std=c++17 -Wall -Wextra t3d_no_cmath.cpp -o t3d.exe → error: 'sqrt' is not a member of 'std'，退出码 1。核对了四项答案真伪（1 真 3 假）、答案下标与解析引用一致、解析四段（【正确】【错项】【考点】【复习定位】）齐全且按选项内容引用、四选项互异、正确项平均 22 字 ÷ 错项平均 20.2 字 = 1.09 ≤ 1.6。",
+          "problemCategory": "C++·运行错误与错误阶段判定（编译/链接/运行归属）"
+        },
+        {
+          "id": "h6-2026-12-10-cpp-067-r2-q4",
+          "action": "重写",
+          "beforeHash": "c27ca211f3aa90b488a035bd52946afe81f815aecf2f71522b1b3c1bb93507e8",
+          "afterHash": "357c5724b67e56a434e278c306892c36652efa2a5986ad4c99bc64ad3e245aa7",
+          "optionTruthAfter": [
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "true"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "基线题是纯抽象阶段辨析：题干「某个函数在头文件里声明了，但整个工程里没有任何地方给出它的定义。调用它时，错误最可能出现在哪个阶段」，四个选项直接列阶段名（链接阶段/编译阶段「编译器一定会报」/运行阶段「程序会先输出一个随机结果再继续」/不会报错），错项措辞带「一定」「随机结果」这类明显不成立的信号。改后给出具体三文件工程：util.h 中声明 int compute(int x);、util.cpp 故意不给实现、main.cpp 中调用 compute(1)，问「用 g++ 分别做编译与链接这个工程时，下面哪一组现象与实际一致」。四个选项换成同阶真实情形：「编译 util.cpp 时编译器就报 compute 未定义，链接因此不会开始」「编译通过，链接时报 undefined reference，compute 没有定义」「编译与链接都通过，运行时才因找不到实现而崩溃退出」「编译通过，链接也通过，但 compute 的返回值不确定」；并去掉「一定」等暴露性措辞。答案下标由基线的 0 改为 1，四个选项文本整体重写。",
+          "independentSolveAfter": "独立重新解答：自己搭出与题面同构的三文件工程（util.h: int compute(int x);；util.cpp: 只 include 头文件、不给定义；main.cpp: include 头文件并调用 compute(1)），然后分两步编译。①g++ -std=c++17 -Wall -Wextra -c util.cpp -o util.o → 退出码 0、生成 util.o（450 字节），零报错；②g++ -std=c++17 -Wall -Wextra -c main.cpp -o main.o → 退出码 0、生成 main.o（2246 字节），零报错——编译器只凭 util.h 里的声明就完成了类型检查并生成了调用点，它不做跨翻译单元的符号解析。③完整链接 g++ -std=c++17 -Wall -Wextra main.cpp util.cpp -o t4.exe → 输出 undefined reference to `compute(int)' 与 collect2.exe: error: ld returned 1 exit status，退出码 1，目录内只有 main.o 与 util.o，没有 t4.exe。逐项判定：选项 0「编译 util.cpp 时编译器就报 compute 未定义，链接因此不会开始」错——util.cpp 自己根本没有调用 compute，-c 实测退出码 0、零报错；选项 1「编译通过，链接时报 undefined reference，compute 没有定义」成立，与实测报错原文与退出码 1 完全一致；选项 2「编译与链接都通过，运行时才因找不到实现而崩溃」错——链接已失败，根本不存在可执行文件，程序从未被创建，无从崩溃；选项 3「编译通过，链接也通过，但 compute 的返回值不确定」错——没有定义就没有可被解析成机器地址的符号，链接必然失败，不存在「链接通过但返回不确定」这一情形。正确选项序号集合 = {1}。",
+          "answerCheck": "一致。题面 answers=[1]，我独立搭建三文件工程并分步编译/链接后得到的正确集合为 {1}（0 起始下标，两处一致），并与基座 optionTruthAfter（false/true/false/false）一致。依据是三组本机实测：util.cpp -c 退出码 0 生成 util.o（450 字节）、main.cpp -c 退出码 0 生成 main.o（2246 字节）、完整链接报 undefined reference to `compute(int)' 与 collect2.exe: error: ld returned 1 exit status 且退出码 1、目录内无 t4.exe。",
+          "difficultyRationale": "考的是编译与链接两份职责在真实多文件工程里的落点。需要 C++ 声明与定义的区别、翻译单元（每个 .cpp 独立编译成目标文件）、目标文件中的未定义符号引用、链接器做符号解析并把标准库与启动代码接入等知识。干扰项的迷惑点在于三个错项都是同阶的真实机理而非荒谬说法：选项 0 考「编译器会不会跨文件去找定义」这一高频误解（很多人以为编译器会全局检查工程）；选项 3 考「链接通过就等于语义正确、结果可能不确定」这种少见但真实的错误直觉；选项 2 考「报错会不会被推迟到运行时」。三者在只背一句「声明够了编译过、定义缺失链接错」时都可能凭印象误判，必须真的先 -c 再完整链接各跑一次、看到两阶段各自的产物与报错才定位得到。",
+          "currentKnowledgeUse": "本卷为 2026-12-10 的预写稿，manifest 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空，无已学证据，故零融合、不引用旧知识。当前知识用到 manifest coreGoals 的 G4「声明无定义的符号错误出现在链接阶段」：本题正是 G4 的教科书场景，必须自己区分「编译器做语法/语义/类型检查」与「链接器做符号解析」两份职责；同时用上 G1「源文件到可执行程序必须经编译与链接两个阶段」来解释 -c 与完整链接产物的差别。book 定位为 chapter「C++ 基础与独立编程 → 编译运行与输入输出」、section「「编译运行与输入输出」小节：源文件到可执行程序、编译错误与运行错误（适用条件与易混点）」；manifest 的 book.verified 为 false、pageNumbers 为 null，故不写页码、不写教材原题出处。",
+          "verification": "本机 MinGW g++ 8.1.0 真实执行，工作目录 build/qstate/ledger47/q4/，源文件为 util.h（声明 int compute(int x);）、util.cpp（只 include 头文件、故意不给定义）、main.cpp（include 头文件并调用 compute(1)）。实际做过的步骤：①g++ -std=c++17 -Wall -Wextra -c util.cpp -o util.o → 退出码 0、生成 util.o（450 字节）；②g++ -std=c++17 -Wall -Wextra -c main.cpp -o main.o → 退出码 0、生成 main.o（2246 字节）；③g++ -std=c++17 -Wall -Wextra main.cpp util.cpp -o t4.exe → undefined reference to `compute(int)' + collect2.exe: error: ld returned 1 exit status，退出码 1，目录内无 t4.exe。核对了四项答案真伪（1 真 3 假）、答案下标与解析引用一致、解析四段（【正确】【错项】【考点】【复习定位】）齐全且按选项内容引用、四选项互异、正确项平均 30 字 ÷ 错项平均 23.3 字 = 1.29 ≤ 1.6。",
+          "problemCategory": "C++·编译与链接的职责分工（声明无定义）"
+        },
+        {
+          "id": "h6-2026-12-10-cpp-067-r2-q5",
+          "action": "重写",
+          "beforeHash": "bae4e73dadaafb0c281237ab3074e2371a0cba23f36c1094caa938ddaef52533",
+          "afterHash": "756e8fc653376369ab869a2e0477eb7318804bd73279a17d365a2009fe4ae409",
+          "optionTruthAfter": [
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "true"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "true"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "基线题是多选「关于编译错误与运行错误的区分，下列说法正确的有」，三个正确项是「少分号、类型不匹配这类问题多在编译阶段暴露」「编译通过不代表程序正确，运行错误仍可能发生」「链接错误常见于函数只有声明却没有定义」，错项是「只要编译通过，程序在任何输入下都会正常工作」；答案集合 [0,1,2]，属三真一假型，且与兄弟卷 r6-2026-10-21-cpp-067-q5、h6-2026-12-31-cpp-keep-w53-q5 同构，选项措辞直接暴露「多在…暴露」这类正确项的共同语气。改后题干改为「关于一个 C++ 程序在编译、链接、运行三个阶段的产物与报错，下面哪些判断是正确的？」，四选项全部改写为机制判断：说真的一条是「链接器解析 compute 时找不到定义，说明这个函数在工程里只有声明没有定义」，另一条说真的是「编译链接全部通过、运行也没有崩溃，但输出与设计意图不符，说明编译器不负责判断程序是否实现了需求」；说假的两条是「编译阶段产出的目标文件里已经含有运行所需的全部机器代码，链接只是把它换个名字」与「程序用 0 作除数时异常终止，说明编译器在此之前已检查并默认拒绝了这种写法」。答案集合由 [0,1,2] 改为 [1,3]，与兄弟卷不再同构。",
+          "independentSolveAfter": "独立重新解答：把四条判断分别归到「产物归属」与「错误归属」两类，用本机实测逐条核。①选项 0「目标文件里已含运行所需的全部机器代码，链接只是改名」错——目标文件只含本翻译单元的代码和对外部符号的引用，链接阶段还要把标准库与启动代码接进来；实测 g++ -c 只得到 hello.o（2338 字节）根本不能直接运行，改成完整链接才产出 hello_real.exe（56837 字节），链接做的是合成而不是改名。②选项 1「链接器解析 compute 时找不到定义，说明这个函数在工程里只有声明没有定义」对——实测 -c 编译 util.cpp 与 main.cpp 均退出码 0，完整链接报 undefined reference to `compute(int)'，正是「只有声明没有定义」在链接阶段的典型表现。③选项 2「用 0 作除数时异常终止，说明编译器此前已检查并默认拒绝了这种写法」错——实测除零程序 t3c_div_zero.cpp 编译退出码 0、正常生成 t3c.exe（56709 字节），编译器不检查除数的运行期取值，除零是执行时才暴露的（运行退出码 -1073741676），所以「编译器此前已检查并拒绝」是倒因为果。④选项 3「编译链接全部通过、运行也没有崩溃，但输出与设计意图不符，说明编译器不负责判断程序是否实现了需求」对——编译与链接只保证代码符合语言规则、符号能被解析，编译器手里没有需求文档，输出与意图不符属逻辑层面问题，不是编译器漏查了它该查的东西。正确选项序号集合 = {1,3}。",
+          "answerCheck": "一致。题面 answers=[1,3]，我独立编译运行后逐条判定得到的正确集合为 {1,3}（0 起始下标，两处一致），并与基座 optionTruthAfter（false/true/false/true）一致；多选恰 2 项。依据是三组本机实测：-c 产 hello.o（2338 字节）而完整链接产 hello_real.exe（56837 字节）证明目标文件不含全部机器代码、链接是合成；-c 两次退出码 0 而完整链接报 undefined reference to `compute(int)' 支撑选项 1；除零程序编译退出码 0 且运行退出码 -1073741676 否掉选项 2 的「编译器已检查并拒绝」。",
+          "difficultyRationale": "考三个阶段的产物归属与错误归属（各自产出什么、各自报什么错），需要 C++ 工具链知识（目标文件内容、链接器合成的对象、运行期行为）与软件工程层面的需求验证意识同时在场。干扰项的迷惑点：选项 0 混淆「目标文件 vs 可执行文件」，很多人以为 -c 出来的 .o 也能双击运行，答对要真的把两个产物拿出来看；选项 2 用「既然运行崩了，那一定是编译器检查过并默认拒绝了」这种倒因为果的推理把运行期行为解释成编译期行为，这是很常见的思维错误；选项 3 反而是最容易被误判为「错」的一条——考生会本能地认为「编译器当然应该保证程序是对的」，必须区分「符合语言规则」与「满足需求」这两件事才能选对。四个选项分属同维度的机制判断，不能靠荒谬性排除，只能靠实测的产物与退出码逐条落实。",
+          "currentKnowledgeUse": "本卷为 2026-12-10 的预写稿，manifest 的 fusedOldKnowledge 与 oldKnowledgeEvidence 均为空，无已学证据，故零融合、不引用旧知识。当前知识用到 manifest coreGoals 的 G1（产物归属：编译出目标文件、链接出可执行文件，两步不可省）、G2（错误归属：类型不匹配等在编译阶段暴露）与 G4（错误归属：声明无定义的符号错误在链接阶段），三者合起来构成本题所问的阶段分工；选项 3 涉及的「编译器不判断是否满足需求」落在该小节的节点目标「源文件到可执行程序、编译错误与运行错误」范围内。book 定位为 chapter「C++ 基础与独立编程 → 编译运行与输入输出」、section「「编译运行与输入输出」小节：源文件到可执行程序、编译错误与运行错误（适用条件与易混点）」；manifest 的 book.verified 为 false、pageNumbers 为 null，故不写页码、不写教材原题出处。",
+          "verification": "本机 MinGW g++ 8.1.0 真实执行，复用本卷自建的三组实测证据（工作目录 build/qstate/ledger47/）：①build/qstate/ledger47/q1/ 中 g++ -c hello.cpp 退出码 0、生成 hello.o（2338 字节）且目录内无可执行文件，完整链接 hello.cpp -o hello_real.exe 退出码 0、生成 hello_real.exe（56837 字节）——证明目标文件不含全部机器代码、链接是合成而非改名，否掉选项 0；②build/qstate/ledger47/q4/ 中 -c util.cpp 与 -c main.cpp 均退出码 0，完整链接报 undefined reference to `compute(int)' + collect2.exe: error: ld returned 1 exit status、退出码 1，支撑选项 1；③build/qstate/ledger47/q3/ 中除零程序编译退出码 0、生成 t3c.exe（56709 字节），运行退出码 -1073741676，否掉选项 2。选项 3 为机制判断，依据是编译与链接的职责定义（只保证符合语言规则、符号可解析），无对应可运行程序，未编造实测。核对了四项答案真伪（2 真 2 假）、答案下标与解析引用一致、解析四段（【正确】【错项】【考点】【复习定位】）齐全且按选项内容引用、四选项互异、正确项平均 35 字 ÷ 错项平均 30.4 字 = 1.15 ≤ 1.6。",
+          "problemCategory": "C++·编译链接运行三阶段的产物与错误归属"
+        }
+      ]
+    }
+  ]
+}

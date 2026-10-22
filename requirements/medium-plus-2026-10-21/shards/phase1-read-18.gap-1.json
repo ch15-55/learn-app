@@ -1,0 +1,66 @@
+[
+ {
+  "kind": "task",
+  "dir": "h6-2027-06-13-cpp-keep-w23",
+  "nodeId": "cpp-067",
+  "taskId": "h6:cpp#keep#2027-W23",
+  "assessmentId": "assess-h6-2027-06-13-cpp-keep-w23-v1",
+  "revision": 1,
+  "subject": "cpp",
+  "date": "",
+  "withinDeadline": false,
+  "hasBrief": true,
+  "questions": 5,
+  "scopeFingerprint": "c8adb441cb4c",
+  "coreGoals": [
+   "会判断变量名的合法条件",
+   "会判断同一名字重复声明的后果",
+   "会判断多余分号（空语句）是否合法",
+   "会综合判定一段写法能否通过编译"
+  ],
+  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 22 份，再入角度档位第 2 档「适用条件与前提」但素材全新：考标识符命名条件、重复声明条件、空语句条件、大小写一致条件与编译通过综合判定，与第 7、12、17 份稿（声明、分号、main、引号、std::、输入格式）的具体考点不重复。",
+  "bookSection": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）",
+  "briefFile": "drafts/_authoring-briefs-h6/batch-*.json"
+ },
+ {
+  "kind": "task",
+  "dir": "h6-2026-12-03-cpp-078-s0",
+  "nodeId": "cpp-078",
+  "taskId": "h6:cpp-078#0",
+  "assessmentId": "assess-h6-2026-12-03-cpp-078-s0-v1",
+  "revision": 1,
+  "subject": "cpp",
+  "date": "",
+  "withinDeadline": false,
+  "hasBrief": true,
+  "questions": 5,
+  "scopeFingerprint": "e0acffabee17",
+  "coreGoals": [
+   "理解基例（递归出口）的作用：条件满足时停止调用并给出确定返回值",
+   "掌握递推展开：每层「当前 n + 子调用」，直到基例",
+   "会手画 sum(3) 的调用栈：3→2→1→0 压栈、回溯逐层相加",
+   "知道基例缺失的后果：调用链不停，最终栈耗尽"
+  ],
+  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「基例」最小示例，题稿只测基例作用、递推展开、调用栈压栈/回溯与基例缺失后果，不测二分递归与栈深定量分析。",
+  "bookSection": "「基例」最小示例讲解（int sum(int n){ if(n==0)return 0; return n+sum(n-1); }，预期输出 6 0）",
+  "briefFile": "drafts/_authoring-briefs-h6/batch-*.json"
+ },
+ {
+  "kind": "node",
+  "dir": "drafts/quiz-rework/cpp/cpp-080.json",
+  "nodeId": "cpp-080",
+  "taskId": "",
+  "assessmentId": "",
+  "revision": 0,
+  "subject": "cpp",
+  "date": "",
+  "withinDeadline": true,
+  "hasBrief": false,
+  "questions": 10,
+  "scopeFingerprint": "",
+  "coreGoals": [],
+  "revisionNote": "",
+  "bookSection": "复杂度与基础结构",
+  "briefFile": ""
+ }
+]

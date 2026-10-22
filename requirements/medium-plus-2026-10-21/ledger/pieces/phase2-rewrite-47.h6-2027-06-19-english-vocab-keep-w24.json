@@ -1,0 +1,161 @@
+{
+  "groupId": "phase2-rewrite-47",
+  "agent": "p2r47-english-w24",
+  "units": [
+    {
+      "dir": "h6-2027-06-19-english-vocab-keep-w24",
+      "kind": "task",
+      "nodeId": "english-129",
+      "taskId": "h6:english-vocabulary#keep#2027-W24",
+      "revisionBefore": 0,
+      "revisionAfter": 0,
+      "questions": [
+        {
+          "id": "h6-2027-06-19-english-vocab-keep-w24-q1",
+          "action": "重写",
+          "beforeHash": "ddc72cf60234d78a55e3a9f1c1de3b77e5ad7b40fe863a9f4833afee5a1a7399",
+          "afterHash": "c66a69914897c03699a7f474f0ac451c0cdd5a780874757ed15de39b887ffe7b",
+          "optionTruthAfter": [
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "true"
+            },
+            {
+              "verdict": "false"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "对比 HEAD 基线（drafts/task-quizzes/h6-2027-06-19-english-vocab-keep-w24/questions.json）：题面由「词表 J 中，flat 在 “The tire went flat on the way to work.” 一句中的词性和意思是？」改写为「词表 J 第1条（自编语境句，非真题原文）：…句中 flat 取哪一个义项？它的词性与该义项的意思是什么？」，点明是义项选择而非泛问词性词义。四个选项文字与顺序完全未动（公寓房／平坦／瘪／不冒泡），答案仍为 [2]。解析重写为【正确】【错项】【考点】【复习定位】四段：基线中分散的「主语是 tire、go 是系动词」被集中到【正确】段，并新增显式判别句「本句中三个形容词义项的适用主语互不相同，只有『瘪』能接轮胎作主语」；【错项】段逐项按选项内容引述（如「形容词，意为『（饮料）不冒泡的』」），不再出现位置指代；【考点】段绑定 G1「凭主语类别（轮胎）选定 flat 的义项」。materials.note 增补「自编，非真题原文」，把非真题来源写实。manifest 侧难度由 1 改为 2、逐题用时由 0.7 改为 1.0（台账基座的 estimatedMinutes 为中心重建口径的 5，不随本项改动）。",
+          "independentSolveAfter": "独立重解 q1：先把证据句结构化——主语 the tire（轮胎），谓语 went（此处为系动词「变得」），表语 flat，状语 on the way to work。表语位置先排除名词义：英式名词义「一套公寓房」需要「人住在某处」这类语境，且名词不能跟在系动词 went 之后作表语性补语，故第 1 项排除。剩下三个形容词义按主语类别逐一核验：①「平坦的、平整的」适用主语是地面、路面（a flat road），轮胎「平坦」不成话，排除；②「（饮料）不冒泡的」适用主语是汽水、啤酒等饮料，轮胎不会「不冒泡」，排除；③「瘪的、没气的」正是轮胎漏气、扎钉后失去气压的状态，与系动词 went 构成「轮胎变得瘪的」，成立。四个选项判完，只有第 3 项「形容词，意为『瘪的、没气的』」正确。正确选项序号集合：{2}。",
+          "answerCheck": "一致。独立解答得到的正确选项序号集合 {2}（第 3 项「形容词，意为『瘪的、没气的』」）与题面 answers 字段 [2] 完全相同；选项 4 个、答案项 1 个，符合单选型。独立解答与题面解析【正确】段给出的依据同向（均为「tire 主语 + go 系动词」），排除项与【错项】段的排除理由一致，未出现独立结论与题面冲突的情况。",
+          "difficultyRationale": "考点是 flat 在系动词 went 之后作表语时的义项选择，需要三样知识同时到位：一是系表结构识别（知道此处 went 是「变得」而非「走」）；二是 flat 四个义项（英式名词公寓房、形容词平坦、形容词瘪、形容词不冒泡）各自的搭配主语条件；三是「轮胎变瘪」这一生活常识可用来反证平坦义与不冒泡义。干扰项的迷惑点：三个形容词义项词性与句法位置完全相同，唯一能区分它们的只有主语类别（tire 对 路面／饮料），若考生只凭「flat＝平的」的中文联想就会误选「平坦的、平整的」；名词公寓房义则要靠「能否作系动词表语」跨类排除，比同词性义项辨析多一层词性判断。以上不是查一个中文释义就能拿到答案的题，达到考研中等以上水平。",
+          "currentKnowledgeUse": "对应 manifest.coreGoals 的 G1「能凭主语类别（轮胎/火车等）选定 flat、leave 的义项」；知识落在 manifest.book.chapter「英语一 → 词汇（二轮巩固 · 周保持）」与 book.section「本周回看词汇学习线已学范围；复看薄弱点和已有错题」的范围内，用的是本周词汇回看线里的多义词义项启用条件判断。本题未融合旧知识（manifest 记 fusedOldKnowledge 为空、oldKnowledgeEvidence 为空，无已学证据可援引），故不写页码、题号或真题出处。",
+          "verification": "实际做了：①用题目自身给出的 materials.sharedText 第 1 条原句作证据，确认与题干引用逐字一致；②脱离题面解析独立逐项判完 4 个选项，分别以「名词义不能作系动词表语」「平坦义主语须为路面」「不冒泡义主语须为饮料」三条硬条件排除，只保留『瘪的、没气的』；③把独立结论 {2} 与题面 answers [2]、与题面解析【正确】段所述义项三方对齐，结果一致；④逐项检查题面解析四段（【正确】【错项】【考点】【复习定位】）齐全，且【错项】段覆盖另外三个选项、引用的是选项文字内容而非「选项 A」「第 2 项」这类序号指代；⑤检查选项层面无判别线索泄露（选项只给义项、不含「轮胎」等提示），长度泄答比沿用本稿 review.md 既有记录 0.98（本轮未另做测量，不声称做过新测量）；⑥核对题干「自编语境句，非真题原文」标注与 materials.note 一致，未虚构真题来源、页码或难度实测数据。",
+          "problemCategory": "英语·词汇辨析·多义词义项选择"
+        },
+        {
+          "id": "h6-2027-06-19-english-vocab-keep-w24-q2",
+          "action": "重写",
+          "beforeHash": "484921a518b3431f33a4c08ab846ac6dceb2f9482a7d3bb02505fb8d1caf27a2",
+          "afterHash": "96af53e07ff9d78a93aadf15d9fec01e63d078e9aa703afa4c826b494f9d9ee7",
+          "optionTruthAfter": [
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "true"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "对比 HEAD 基线：题面由「词表 J 中，present 在 “All the students were present at the meeting.” 一句中的词性和意思是？」改写为「词表 J 第2条（自编语境句，非真题原文）：…句中 present 取哪一个义项？它的词性与该义项的意思是什么？判断时指出决定义项的句法线索。」，补上「指出句法线索」这一作答要求。选项释义本轮拉齐重写：基线「名词，意为『礼物』」→「名词，意为『一件礼物』」；「名词，意为『现在、目前』」保持；「动词，意为『提交、呈上』」→「动词，意为『呈上、递交某物』」；「形容词，意为『在场的、出席的』」→「形容词，意为『出席、在场的』」，答案仍为 [3]。改写目的是让正确项不再是最长项（review.md 记录长度泄答比由 1.36 降到 1.14），选项本身不含 be present at 这类直给线索。解析重写为四段式：【正确】段把基线的「判定前提有两个」明确为「were 之后的表语位置 + 后接地点状语 at the meeting」，【错项】段为名词「现在、目前」义补上硬依据「此义常与 the 搭配（at present 目前），而本句中 present 前无 the，且位于表语位置」，并保留「动词 present 需主语主动呈交某物」的反证；【考点】段绑定 G2。",
+          "independentSolveAfter": "独立重解 q2：先把证据句结构化——主语 All the students，谓语 were（be 动词），表语 present，地点状语 at the meeting。表语位置先排除动词义：第 3 项「动词，意为『呈上、递交某物』」要求主语主动呈交某物（present a report），而本句谓语已由 were 承担、句中没有任何可呈交的宾语，主语 students 是「到会的人」而非呈交者，排除。剩下两个名词义与一个形容词义：名词「一件礼物」需赠送语境（a birthday present），本句无赠送动作，排除；名词「现在、目前」在英语中几乎固定作 at present（前面带 the），本句 present 前无 the、且处在表语位置，作不了「现在」义，排除；剩下的形容词「出席、在场的」由 be present at 这一固定结构直接确认——were present at the meeting 即「都出席了会议」。四个选项判完，唯一成立的是第 4 项「形容词，意为『出席、在场的』」。正确选项序号集合：{3}。",
+          "answerCheck": "一致。独立解答得到 {3}（第 4 项「形容词，意为『出席、在场的』」），与题面 answers [3] 相同；选项 4 个、答案项 1 个，符合单选型。我独立用的判别线索（表语位置 + be present at 固定结构 + present 前无 the）与题面解析【正确】段陈述的线索一致，没有出现独立判断与题面答案或解析冲突的情况。",
+          "difficultyRationale": "本题考 present 的跨类多义辨析（两个名词义＋一个动词义＋一个形容词义），要求同时掌握四组条件：①be present at 这一「出席」固定结构的整体记忆；②present 作「现在」时与 the 的固定搭配（at present 目前）；③英语表语位置的词性约束（形容词/名词可作表语，动词不能跟在 be 动词之后）；④present 作「礼物」需赠送语境、作「递交」需主动呈交宾语。干扰项迷惑点在于「现在」与「出席」都是高频义且一为名词一为形容词，不细看 present 前有无 the 与 be present at 搭配就会误判；名词「礼物」与动词「递交」同源，容易让考生以为句中省略了赠送或呈交行为；两个名词义之间还互相掩护（都不含 be present 结构），进一步抬高区分成本。属考研中等以上。",
+          "currentKnowledgeUse": "对应 G2「能凭固定结构（be present at）与抽象宾语（catch the name）选定 present、catch 的义项」；落在 manifest.book.chapter「英语一 → 词汇（二轮巩固 · 周保持）」／book.section「本周回看词汇学习线已学范围；复看薄弱点和已有错题」的本周词汇回看范围，只使用 be present at 结构与词性位置这类本周义项判定知识。manifest 记 fusedOldKnowledge 为空、oldKnowledgeEvidence 为空，未融合旧知识，故不写页码、题号或真题出处。",
+          "verification": "实际做了：①以 materials.sharedText 第 2 条原句为证据，核对题干引用逐字一致；②脱离题面解析独立逐项判定 4 项，分别用「主语非呈交者、句中无可呈交宾语」排除动词义、用「无赠送语境」排除礼物义、用「present 前无 the 且处表语位」排除『现在』义，只留 be present at 对应的形容词义；③独立结论 {3} 与 answers [3]、与题面解析【正确】段三方一致；④逐项检查题面解析四段齐全，【错项】段逐条覆盖其余三项且均以选项内容引述，未出现序号指代；⑤检查选项层面无判别线索泄露，四个选项释义经本轮改写后拉齐，长度泄答比沿用本稿 review.md 既有记录 1.14（本轮未另做测量，不声称新测），且选项中未出现 be present at 等直给提示；⑥核对「自编语境句，非真题原文」标注与 materials.note 一致，未虚构真题来源、页码或难度实测数据。",
+          "problemCategory": "英语·词汇辨析·同形异词性与固定结构"
+        },
+        {
+          "id": "h6-2027-06-19-english-vocab-keep-w24-q3",
+          "action": "重写",
+          "beforeHash": "45f431feec8415346a8970a70c71e3938bdb0463c4ae4f88bb679010f7877c22",
+          "afterHash": "6c21192710bd14178e31c6060a35b67e867c8c3d2cf03e160548c32ccc12e372",
+          "optionTruthAfter": [
+            {
+              "verdict": "true"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "对比 HEAD 基线：题面由「词表 J 中，leave 在 “The train leaves in ten minutes.” 一句中的意思是？」改写为「词表 J 第3条（自编语境句，非真题原文）：…句中 leave 的意思是哪一个义项？」，把泛问改为义项选择问法。选项由带括注改为四条纯释义且长度拉齐：「发车、开出（车船作主语）」→「发车、开出、启程离站」；「辞去（工作或职位）」→「辞去工作、辞去职位」；「把……留下、忘带」→「把……留下、忘带某物」；「名词，指『准假、休假』」保持不变。关键改动是删掉正确项里的「（车船作主语）」——该括注等于把 G1 的判别条件直接递出去，删除后判别点必须由考生自己完成；答案仍为 [0]，选项顺序未动。解析重写为四段式：【正确】段把基线的「判定前提是主语类别」改写为主语、谓语及物性、时间状语三个成分共同确定；【考点】段新增反证说明「若主语换成 a worker，本句的 leave 就该取『辞职』义」，把 G1 的对照关系写明。",
+          "independentSolveAfter": "独立重解 q3：证据句 The train leaves in ten minutes。结构：主语 The train（火车），谓语 leave（第三人称单数 leaves），状语 in ten minutes（十分钟后），无宾语。先按词性与宾语强制切分：第 4 项「名词，指『准假、休假』」不能充当本句谓语（作名词时前面需带冠词或形容词搭配，如 sick leave），排除；第 3 项「把……留下、忘带某物」是及物义，需宾语（leave the key at home），本句 leave 后无宾语，而 in ten minutes 是时间状语不是宾语，排除；第 2 项「辞去工作、辞去职位」其宾语应是 job、position 之类且主语是人，本句主语是火车、无宾语、无辞职语境，排除。剩下第 1 项「发车、开出、启程离站」：交通工具作主语、leave 作不及物谓语、in ten minutes 给出时间条件，主干即「火车十分钟后发车」，成立。正确选项序号集合：{0}。",
+          "answerCheck": "一致。独立解答得 {0}（第 1 项「发车、开出、启程离站」），与题面 answers [0] 相同；选项 4 个、答案项 1 个，符合单选型。题面解析【正确】段所述的「主语是 the train、leave 为不及物谓语、in ten minutes 为时间条件」与我独立得到的判定链逐项对应，未出现独立结论与题面冲突的情况。",
+          "difficultyRationale": "本题考 leave 的词义与词性双判：动词「发车/开出」、动词「辞职」、及物动词「留下/忘带」、名词「准假/休假」四条候选。需要考生具备：一是不及物义与及物义的宾语强制意识（The train leaves 对比 leave the key at home）；二是「交通工具发车」这一固定搭配语义；三是名词义 leave 不能作谓语、且需冠词或形容词搭配的常识；四是主语类别（火车对人）决定取「发车」还是「辞职」。干扰项迷惑点：名词「准假」与动词「留下」同形，学生极易凭「leave＝离开」的中文直觉先想到「把……留下」而不看本句宾语缺失；「辞职」义在中文语义场里与「离开」相邻，误选风险高。更关键的是基线版把「（车船作主语）」直接写在正确项里，等于把 G1 的判别条件送出去；本轮删去该括注后，必须由考生自己完成主语类别判定，难度因此上升，符合考研中等以上。",
+          "currentKnowledgeUse": "对应 G1「能凭主语类别（轮胎/火车等）选定 flat、leave 的义项」；位于 manifest.book.chapter「英语一 → 词汇（二轮巩固 · 周保持）」、book.section「本周回看词汇学习线已学范围；复看薄弱点和已有错题」范围内，用的是本周回看线里的多义动词义项启用条件。manifest 记 fusedOldKnowledge 为空、oldKnowledgeEvidence 为空，无旧知识融合，不引用页码、题号或真题出处。",
+          "verification": "实际做了：①按 materials.sharedText 第 3 条原句核对题干引用逐字一致；②脱离题面解析独立逐项判定，先按宾语强制与谓语位置排除名词义与及物义（留下），再按主语类别排除辞职义，只留发车义；③独立结论 {0} 与 answers [0]、与题面解析【正确】段三方一致；④逐项检查题面解析四段齐全，【错项】段逐条覆盖其余三项且以选项内容引述，未出现序号指代；⑤检查选项层面无判别线索泄露：本轮已把四项改写为等长纯释义并删除正确项括注「（车船作主语）」，长度泄答比沿用本稿 review.md 既有记录 1.00（本轮未另做测量，不声称新测）；⑥核对「自编语境句，非真题原文」标注与 materials.note 一致，未虚构真题来源、页码或难度实测数据。",
+          "problemCategory": "英语·词汇辨析·动词义项与及物性"
+        },
+        {
+          "id": "h6-2027-06-19-english-vocab-keep-w24-q4",
+          "action": "重写",
+          "beforeHash": "4dc5b890533eae9d6dd6adb8ef8ee61d12cc37790e94f8e76c52b4b5f057c895",
+          "afterHash": "b3309417bf2e1162c6f676e301dce1514409074373df6e0056a031722dd7b967",
+          "optionTruthAfter": [
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "true"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "对比 HEAD 基线：题面由「词表 J 中，catch 在 “I didn't catch the name of the street.” 一句中的意思是？」改写为「词表 J 第4条（自编语境句，非真题原文）：…句中 catch 的意思是哪一个义项？」。四个选项由基线的带括注式改写为同一句式的四条义项描述：「抓住、逮住（用手抓）」→「抓住、逮住某个人或某只动物」；「感染上（catch a cold）」→「感染上感冒或流感等疾病」；「接住（接住球或落下物）」→「接住球或坠落下来的东西」；「听清、听清楚（话语、名字）」→「听清、听明白对方讲的话」。关键改动是删去正确项里的「（话语、名字）」——该括注正是 G2 的判别线索，等于把答案条件写在选项上；答案仍为 [3]，选项顺序未动。解析重写为四段式：【正确】段把基线的「没听清街名」表述改成先点明宾语 the name of the street 属「听到的内容」这一抽象宾语类别，【考点】段改述为以宾语类别为判别动作。",
+          "independentSolveAfter": "独立重解 q4：证据句 I didn't catch the name of the street。结构：主语 I，谓语 didn't catch（否定形式），宾语 the name of the street（街名）。否定词 didn't 只改变形式与时态，不改变 catch 的义项选择，先看宾语类别：宾语是「街名」，属听到的内容/信息这一抽象宾语。第 1 项「抓住、逮住某个人或某只动物」要求宾语是可用手抓住的人或动物，街名不是可抓对象，句中也没有被抓住的人或动物，排除；第 2 项「感染上感冒或流感等疾病」是固定搭配 catch a cold / catch flu，宾语必须是疾病名称，而本句宾语是街名，排除；第 3 项「接住球或坠落下来的东西」要求存在投掷或坠落的运动场景与可接住的实物宾语，句中没有任何这类成分，排除。剩下第 4 项「听清、听明白对方讲的话」：didn't catch the name of the street 即「没听清街名」，成立。正确选项序号集合：{3}。",
+          "answerCheck": "一致。独立解答得 {3}（第 4 项「听清、听明白对方讲的话」），与题面 answers [3] 相同；选项 4 个、答案项 1 个，符合单选型。题面解析【正确】段的判定依据（宾语 the name of the street 属「听到的内容」类别）与我的独立判定链一致，无独立结论与题面冲突的情况。",
+          "difficultyRationale": "本题考 catch 的四义辨析，核心判别动作是宾语类别而非主语或时间。需要考生掌握：①catch 表「听清／听明白」时通常接话、名字、单词等听觉信息对象；②catch a cold / catch flu 是疾病固定搭配，宾语类别被锁死为疾病名；③catch 的「抓住」义要求具体可抓对象；④catch 的「接住」义要求投掷或坠落场景与实物宾语；⑤didn't + 动词原形的否定结构不参与义项判定这一常识。干扰项迷惑点在于「抓住」「接住」都是高频义，学生若不细看宾语是 the name of the street 就会凭「catch＝抓住」误选；「感染上」则是靠搭配而非宾语即可排除的中间档干扰。基线版把「（话语、名字）」写在正确项里，等于直接泄露 G2 的判别线索；本轮删去后必须靠宾语类别自行判定，难度上升，达到考研中等以上。",
+          "currentKnowledgeUse": "对应 G2「能凭固定结构（be present at）与抽象宾语（catch the name）选定 present、catch 的义项」；落在 manifest.book.chapter「英语一 → 词汇（二轮巩固 · 周保持）」与 book.section「本周回看词汇学习线已学范围；复看薄弱点和已有错题」的本周词汇回看范围，只用词义与宾语搭配这类本周义项判定知识。manifest 记 fusedOldKnowledge 为空、oldKnowledgeEvidence 为空，无旧知识融合，不写页码、题号或真题出处。",
+          "verification": "实际做了：①以 materials.sharedText 第 4 条原句核对题干引用逐字一致；②脱离题面解析独立逐项判定，先按宾语类别逐条排除「抓住」「感染」「接住」三义，只留「听清」义；③独立结论 {3} 与 answers [3]、与题面解析【正确】段三方一致；④逐项检查题面解析四段齐全，【错项】段覆盖其余三项且按选项内容引述，未出现序号指代；⑤检查选项层面无判别线索泄露：本轮已改为四条同一句式的义项描述并删去正确项括注「（话语、名字）」，长度泄答比沿用本稿 review.md 既有记录 0.94（本轮未另做测量，不声称新测）；⑥核对「自编语境句，非真题原文」标注与 materials.note 一致，未虚构真题来源、页码或难度实测数据。",
+          "problemCategory": "英语·词汇辨析·动词义项与宾语类别"
+        },
+        {
+          "id": "h6-2027-06-19-english-vocab-keep-w24-q5",
+          "action": "重写",
+          "beforeHash": "c3588b78aedf1acd5cbf3731724a74cb86f1a07e38d666be9d16734cb46d157f",
+          "afterHash": "9cb50dd41cabe56e967afabb41abe35a87d897104a66e9399ab18c535b4a343b",
+          "optionTruthAfter": [
+            {
+              "verdict": "true"
+            },
+            {
+              "verdict": "true"
+            },
+            {
+              "verdict": "false"
+            },
+            {
+              "verdict": "false"
+            }
+          ],
+          "estimatedMinutes": 5,
+          "status": "中等以上估计通过",
+          "changeSummary": "对比 HEAD 基线：题面由「关于第5、6条中 fine 与 order 的用法，下列判断正确的有？」改写为把第 5、6 条原句直接写进题干——「词表 J 第5、6条（自编语境句，非真题原文）：第5条为 The library fines readers who return books late.，第6条为 The waiter took our order.。关于这两句中 fine 与 order 的用法，下列判断正确的有？」，解除对 materials 共享文本渲染的依赖。四个选项由基线的长句改写为等长同一句式：「fine 处于谓语位置并带宾语 readers，是动词，意为『罚款』」→「第5条 fine 带宾语 readers，是动词，意为『罚款』」；「order 在 take our order 中指『所点的菜』，take one's order 即『记录点菜』」→「第6条 order 作宾语指『所点的菜』，take 即『记下点单』」；错误项一并改写为「第5条 fine 作形容词，意为『好的』，从句说准时还书」「第6条 order 指『命令』，take 表示服务员向顾客下达指令」。改写使长度泄答比由 1.61（越过 1.6 阈值）降到 1.05（review.md 既有记录）。解析重写为四段式，其中「order 取『命令』义」的排除理由由基线偏弱的「our 表明是顾客点的菜」换成硬依据：take 不能表示「下达」，下达命令用 give/issue an order，并补充 our 属顾客一方、方向与服务员下令相反。答案 [0,1] 与选项顺序未变。",
+          "independentSolveAfter": "独立重解 q5，逐句拆解。第 5 条 The library fines readers who return books late：The library 作主语，fines 是第三人称单数谓语，readers 作宾语，who return books late 是修饰 readers 的定语从句，给出「迟还书」这一受罚情形。据此 fine 必为动词、意为「罚款」，对应第 1 项，判定成立；第 3 项「第5条 fine 作形容词，意为『好的』，从句说准时还书」被两处独立证据证伪：若 fine 为形容词，句子结构变成「图书馆 好的 读者」，与它所处的谓语位置以及句中实有的宾语 readers 都矛盾；且从句 return books late 是「迟还书」，与该选项声称的「准时还书」正好相反。第 6 条 The waiter took our order：The waiter 作主语，took 作谓语，our order 作宾语（our 为物主限定语，指顾客一方所点的东西）。英语中 take one's order 是餐馆业固定说法，意为「记下顾客所点的菜/单」，故 order 在此是名词、指「所点的菜」，take 表示「记下点单」，第 2 项成立；第 4 项「第6条 order 指『命令』，take 表示服务员向顾客下达指令」被硬依据证伪：take 不能表示「下达」，下达命令的英语是 give/issue an order，且句中 our 一方是顾客，方向与服务员向顾客下令相反。综合两条原句，成立的判断是第 1 项与第 2 项。正确选项序号集合：{0,1}。",
+          "answerCheck": "一致。独立解答得 {0,1}（第 1 项「第5条 fine 带宾语 readers，是动词，意为『罚款』」与第 2 项「第6条 order 作宾语指『所点的菜』，take 即『记下点单』」），与题面 answers [0,1] 相同；本题 4 个选项中 2 个正确项，与题面多选型（manifest type 记「多选」）一致。两个正确项与题面解析【正确】段的两段内容一一对应（分别对应第 5 条与第 6 条），无遗漏项或多余项；两个错误项也各自在独立推理中被具体证据推翻。",
+          "difficultyRationale": "本题是本组唯一的双句多选题，难度在于每句都要同时判定词性与义项：第 5 条要区分形容词 fine（好的）与动词 fine（罚款），第 6 条要区分名词 order（所点的菜）与名词 order（命令）以及动词 take 的搭配义。需要掌握：①词性由谓语位置＋宾语强制确定（The library 后接 readers，fine 只能是动词）；②形容词与动词同形词的语境分辨（从句 return books late 给出处罚语境）；③固定搭配 take one's order（记下点单）的整体记忆；④give/issue an order（下达命令）与 take an order（接受/记下订单）的对比；⑤物主限定语 our 的所指方向。干扰项的迷惑点有两层：其一是 fine 的形容词义，fine 表「好的、很棒」在英语中频率很高，「图书馆夸奖读者」的语意画面比「罚款」更容易被想当然接受，但从句的时态与内容把「准时还书」直接否掉；其二是 order 的「命令」义，order 表示命令同样是高频词，「服务员下令点菜」的画面在中文里并不违和，若没有 take 不能作「下达」讲这一硬排除，学生很容易凭画面感误选。两条语句合并考察、且每个错误项都需要至少两处证据才能推翻，属考研中等以上（manifest 判 difficulty 3，为本组最高）。",
+          "currentKnowledgeUse": "对应 G3「能凭句法位置与固定搭配（take one's order）判定 fine 的动词用法与 order 的名词义项」，并体现 G4「能按二轮巩固要求复看薄弱点与已有错题，不编造错题、不升级三轮」——全部素材取自本词表 J 的六条自编语境句，未引入新词或新任务层级。范围对齐 manifest.book.chapter「英语一 → 词汇（二轮巩固 · 周保持）」与 book.section「本周回看词汇学习线已学范围；复看薄弱点和已有错题」，以及 book.exercisesScope「复看薄弱点和已有错题；没有新错题就不编造错题」。manifest 记 fusedOldKnowledge 为空、oldKnowledgeEvidence 为空，不引用页码、真题题号或用户个人词表。",
+          "verification": "实际做了：①逐句核对题干所引第 5、6 条原句与 materials.sharedText 第 5、6 条逐字一致（The library fines readers who return books late. / The waiter took our order.），确认答案由给定材料支持，而不是靠外部知识补齐；②脱离题面解析独立重解两个语句，分别用「谓语位置＋宾语 readers」认定 fine 为动词罚款、用「从句 return books late 是迟还书且与谓语位置、宾语矛盾」否定形容词义、用「take one's order 固定搭配 + take 不能作『下达』讲（下达用 give/issue an order）」判定 order 为所点的菜并否定命令义；③独立结论 {0,1} 与 answers [0,1]、与解析【正确】段的两段说明三方一致；④逐项检查题面解析四段齐全，【错项】段逐条覆盖两个错误项并引用选项文字而非序号；⑤检查选项长度与提示：本轮四条选项已改写为等长同一句式，长度泄答比沿用本稿 review.md 既有记录（由 1.61 降到 1.05，本轮未另做测量），并确认本轮未改动答案与选项顺序；⑥核对自编标注：题干写明「自编语境句，非真题原文」，materials.note 一致，解析【复习定位】段亦声明非真题原文，未虚构真题出处、页码或难度实测数据。",
+          "problemCategory": "英语·词汇辨析·词性判定与固定搭配（多选）"
+        }
+      ]
+    }
+  ]
+}

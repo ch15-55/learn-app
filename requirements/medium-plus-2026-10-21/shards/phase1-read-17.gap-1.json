@@ -1,0 +1,111 @@
+[
+ {
+  "kind": "task",
+  "dir": "h6-2026-12-26-english-131-r2",
+  "nodeId": "english-131",
+  "taskId": "h6:english-131#r2",
+  "assessmentId": "assess-h6-2026-12-26-english-131-r2-v1",
+  "revision": 1,
+  "subject": "english",
+  "date": "",
+  "withinDeadline": false,
+  "hasBrief": true,
+  "questions": 5,
+  "scopeFingerprint": "7e41a68f4f1b",
+  "coreGoals": [
+   "明确过去完成时的适用前提：存在过去参照点，且动作先于它发生",
+   "明确被动语态的适用前提：执行者不明/不重要，信息重心在承受者",
+   "明确分词作状语的前提：分词逻辑主语必须与主句主语一致（否则悬垂）",
+   "明确时间、条件状语从句表将来的前提：从句用一般现在时（主将从现）"
+  ],
+  "revisionNote": "首版：h6 全程计划预写稿；二轮任务，回看「时态、语态与非谓语」的适用条件和易混点：过去完成时的前提、被动语态的前提、分词逻辑主语一致前提、主将从现前提；例句全部换新，与基础第 1 小步稿（h6-2026-11-05-english-131-s0）不撞题。",
+  "bookSection": "「时态、语态与非谓语」的适用条件与易混点回看（时态锚点、语态前提、逻辑主语、主将从现）",
+  "briefFile": "drafts/_authoring-briefs-h6/batch-*.json"
+ },
+ {
+  "kind": "task",
+  "dir": "h6-2027-02-05-english-141-r2",
+  "nodeId": "english-141",
+  "taskId": "h6:english-141#r2",
+  "assessmentId": "assess-h6-2027-02-05-english-141-r2-v1",
+  "revision": 1,
+  "subject": "english",
+  "date": "",
+  "withinDeadline": false,
+  "hasBrief": true,
+  "questions": 5,
+  "scopeFingerprint": "cc7eeffbb2f4",
+  "coreGoals": [
+   "以收信人身份与熟悉程度为前提选择正式或非正式语体",
+   "正式请求句式 I would appreciate it if… 的适用前提（正式场合+请求内容）",
+   "动笔前明确目的与期望结果，内容点由目的派生",
+   "语体一致性：称呼、句式、结尾在同一封信内匹配"
+  ],
+  "revisionNote": "首版：h6 全程计划预写稿；本小步为「应用文写作」二轮回看，按角度分工只测适用条件与前提（语体与场合匹配、目的先行），素材（场景清单）与基础稿（便函样例）完全不同，不重复基础稿的四要素定义题。",
+  "bookSection": "「应用文写作」小节：适用条件与易混点（语体与场合匹配、目的先行）",
+  "briefFile": "drafts/_authoring-briefs-h6/batch-*.json"
+ },
+ {
+  "kind": "task",
+  "dir": "h6-2027-06-04-cpp-keep-w22",
+  "nodeId": "cpp-067",
+  "taskId": "h6:cpp#keep#2027-W22",
+  "assessmentId": "assess-h6-2027-06-04-cpp-keep-w22-v1",
+  "revision": 1,
+  "subject": "cpp",
+  "date": "",
+  "withinDeadline": false,
+  "hasBrief": true,
+  "questions": 5,
+  "scopeFingerprint": "675b7fb6d76e",
+  "coreGoals": [
+   "能定义「编译」这一步骤的输入与输出",
+   "能定义「变量」的三要素",
+   "能定义「语句」及其结束标志",
+   "能定义 std::endl 的作用与文件内容配对"
+  ],
+  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 21 份，再入角度档位第 1 档「定义与要素」但素材全新：考编译、变量、语句、std::endl 的定义与文件内容配对，与第 6、11、16 份稿（工具职责、预处理、源/可执行文件、std::、cin/cout）的具体定义内容不重复。",
+  "bookSection": "「编译运行与输入输出」节点讲解与练习（源文件到可执行程序、编译错误与运行错误、std::cin/std::cout 基本用法）",
+  "briefFile": "drafts/_authoring-briefs-h6/batch-*.json"
+ },
+ {
+  "kind": "task",
+  "dir": "h6-2026-12-23-cpp-077-r2",
+  "nodeId": "cpp-077",
+  "taskId": "h6:cpp-077#r2",
+  "assessmentId": "assess-h6-2026-12-23-cpp-077-r2-v1",
+  "revision": 1,
+  "subject": "cpp",
+  "date": "",
+  "withinDeadline": false,
+  "hasBrief": true,
+  "questions": 5,
+  "scopeFingerprint": "a67b2a63ecbe",
+  "coreGoals": [
+   "明确 unique_ptr 独占所有权前提：拷贝不可行，转移才交权",
+   "识别悬空访问的产生条件：地址所指对象先于指针失效",
+   "掌握栈/堆选用依据与 RAII（交给局部对象、离开作用域自动清理）"
+  ],
+  "revisionNote": "首版：h6 全程计划二轮预写稿；按角度档位第 2 份只测适用条件与前提：unique_ptr 独占不可拷贝、悬空访问产生条件、栈/堆选用依据、RAII 做法；素材与同节点 s0 稿全部不同。",
+  "bookSection": "「内存与生命周期」的适用条件和易混点（二轮回看）",
+  "briefFile": "drafts/_authoring-briefs-h6/batch-*.json"
+ },
+ {
+  "kind": "node",
+  "dir": "drafts/quiz-rework/cpp/cpp-079.json",
+  "nodeId": "cpp-079",
+  "taskId": "",
+  "assessmentId": "",
+  "revision": 0,
+  "subject": "cpp",
+  "date": "",
+  "withinDeadline": true,
+  "hasBrief": false,
+  "questions": 10,
+  "scopeFingerprint": "",
+  "coreGoals": [],
+  "revisionNote": "",
+  "bookSection": "STL 容器与算法",
+  "briefFile": ""
+ }
+]

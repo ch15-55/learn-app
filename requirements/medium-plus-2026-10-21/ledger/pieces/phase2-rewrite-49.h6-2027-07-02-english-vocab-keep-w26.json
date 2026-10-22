@@ -1,0 +1,201 @@
+{
+  "groupId": "phase2-rewrite-49",
+  "agent": "p2r49",
+  "units": [
+    {
+      "dir": "h6-2027-07-02-english-vocab-keep-w26",
+      "kind": "task",
+      "nodeId": "english-129",
+      "taskId": "h6:english-vocabulary#keep#2027-W26",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2027-07-02-english-vocab-keep-w26-q1",
+          "action": "重写",
+          "beforeHash": "23d908a877f33069a6c69f56cdc7836cd3a1cb0245ea17baca7515c9109c50fa",
+          "afterHash": "468bf6d6e028ff8a61a09258be2f1570e4bc62b1ce86d81ef16cc41649e5c777",
+          "problemCategory": "难度低于中等｜答案由措辞直接暴露｜干扰项明显无关｜解析引用本卷词表外的例词｜词表为自编无法核已学范围",
+          "changeSummary": "设问由「unbelievable 的构成和意思是？」改为「四段拆解链中哪一步的判断依据与原句一致」，四个选项全部写成拆解链而非结论句。正确项要求同时说清 -able 的形容词功能（believe→believable「可相信的」）与 un- 的否定功能（得「难以置信的」），并用第1条原句「价格高得让人不敢相信」回句验证惊讶语气。三个错项换成三种可复原的真实误读：把 un- 读成语气加强（「非常可信」）、把否定读成对可信性的范围限定（以「价格有具体数额」推出价格可信、进而否掉 un-）、把 -able 读成「充满」。原首版解析引用的 invisible、hopeful 等词表外例词已全部删除，解析改为四段式并按内容引用选项。长度泄答比 1.01。",
+          "independentSolveAfter": "独立推导：believe（动词词基）＋-able（构成形容词「能够被……的」）→ believable「可相信的」；＋un-（否定前缀）→ unbelievable「难以置信的」。回句验证：第1条 \"The price of the old painting is unbelievable.\" 说的是价格高得让人不敢相信，与「难以置信」吻合，故「-able 把动词变成形容词「可相信的」，un- 再否掉它，得「难以置信的」，与句中惊讶语气一致」成立，正确集合 {1}。三条错项分别证伪：un- 是否定而非程度加强（程度用 very）；句中惊讶的是价格高低而非价格是否属实，「有具体数额」不能否掉 un-；-able 在 believable 中表「能够被……的」，「充满相信」在英语里不成立。独立结论 {1} 与 answers=[1] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "believable 已是「可相信的」，再加 un- 只是把语气加强为「非常可信」，整词义不变",
+              "verdict": "false",
+              "why": "把 un- 当成程度成分：un- 是否定前缀，把整词义翻向相反方向；表示「非常」另用 very 一类程度词。首版解析点名的易误判「un- 表否定而非再次」在本题被换成「un- 表加强」这一同类真实误读。"
+            },
+            {
+              "text": "-able 把动词变成形容词「可相信的」，un- 再否掉它，得「难以置信的」，与句中惊讶语气一致",
+              "verdict": "true",
+              "why": "证据句（词表第1条）：believe→believable→unbelievable 三层顺序成立，-able 表「能够被……的」、un- 表否定；原句「价格高得让人不敢相信」的惊讶语气与「难以置信的」吻合。"
+            },
+            {
+              "text": "un- 作用于整词表示「不可相信」，但句中那幅画的价格有具体数额，说明这个价格是可信的",
+              "verdict": "false",
+              "why": "句意的落点是价格高得离谱（数量上的惊讶），不是「这个价格是否真实可信」的核实；价格有具体数额与「难以置信」并不冲突，un- 否定的是「可相信」这一评价。"
+            },
+            {
+              "text": "整词由 un-＋believe＋able 三段拼成，其中 -able 在此表「充满」，整词意为「充满相信」",
+              "verdict": "false",
+              "why": "后缀义错配：-able 在 believable 里表示「能够被……的」（可以相信的），不表「充满」；按「充满相信」去读，整词义在英语里不成立。"
+            }
+          ],
+          "answerCheck": "answers=[1] 与独立推导的正确集合 {1} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 1.01（正确项 48 字 ÷ 错项平均 47.7 字）≤1.6；解析四段齐全（【正确】【错项】【考点】【复习定位】）且按内容引用四个选项，无位置指代（正则全文零命中）。",
+          "difficultyRationale": "关键推理有两步：先自己产出 believe→believable→unbelievable 的三层拆解并说出每层成分的功能，再把整词义拿回原句的惊讶语气上验证。为何不能靠背定义或代入：四个选项全是拆解链，没有一个直接写出「unbelievable＝难以置信的」这一答案，考生必须同时判定 -able 的功能、un- 的功能与整词—句意的一致性；首版那种「正确项自带完整答案」的路子已不存在。最有迷惑性的错误路径是「un- 读成语气加强」与「用价格有数额否掉 un-」——前者靠「程度用 very」才能排除，后者要靠分辨「数量惊讶」与「真伪核实」两种语义焦点才能排除，都不是荒谬项。选项长度拉平（47/48/43/53）后无长度线索可借。",
+          "currentKnowledgeUse": "当前知识 G1「能按『词基→后缀→前缀』逐层拆解 unbelievable 并回句验证词义」在本题主干起作用且不可挂名：不会逐层拆解就选不出，也不会回句验证就只能靠排除荒谬项猜。旧知识证据为空（mastery=0、attempts=0、无已完成任务），零融合符合规范。",
+          "estimatedMinutes": 1.2,
+          "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单（该工具报出的 3 处长度泄答属其他任务）；python tools/check_h6_difficulty_floor.py：本卷无违规条目；正则 `选项\\s*[0-3一二三四A-D]|第\\s*[0-3一二三四]\\s*(?:个)?选项` 对本卷五题解析全文零命中。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2027-07-02-english-vocab-keep-w26-q2",
+          "action": "重写",
+          "beforeHash": "9830b6b93088250043aea4b4a1cf33ed74558a0f0a8d03651f36c07675011b94",
+          "afterHash": "c4c67fcde8b910d92a959259f9f53fe569506946e0685e7785e4f81958fc7081",
+          "problemCategory": "难度低于中等｜答案由措辞直接暴露｜干扰项明显无关｜解析引用本卷词表外的例词｜词表为自编无法核已学范围",
+          "changeSummary": "设问由「incorrect 的构成和意思是？」改为「前缀义＋词性＋整词义」三层联合判断，四个选项都是对同一句中 incorrect 的完整处理方案。正确项必须同时判定 in- 是否定前缀、incorrect 在 are 后作表语因而是形容词、整词义为「不正确的」三层。错项全部重写为靠位置才能排除的真实误解：把 are 后的表语误判成名词同位语、误判成 some answers 的后置定语；另一条保留「in- 表向内」的读法但改写为「整词意为校对进去的、incorrect 是动词」，因动词不能作 be 动词后的表语而被排除。原首版解析引用的 invisible 例词已删除。长度泄答比 0.88（正确项不是最长）。",
+          "independentSolveAfter": "独立推导：correct 是形容词「正确的」，加否定前缀 in- 得 incorrect「不正确的」；第2条 \"Some answers on the sheet are incorrect.\" 中 incorrect 紧跟 are 之后作表语，are 后接的是主语补语，不是同位语也不是宾语，故 incorrect 在此是形容词。因此「in- 是否定前缀，incorrect 在 are 后作表语，是形容词，意为「不正确的」」成立，正确集合 {3}。三条错项证伪：动词不能作 are 后的表语且句中无校对动作；同位语须跟在名词后面（the answers, incorrect），本句结构放不进；some answers 已被 on the sheet 限定作主语，无位置再让 incorrect 作后置定语。独立结论 {3} 与 answers=[3] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "in- 在此表「向内」，整词意为「校对进去的」，incorrect 在句中是动词",
+              "verdict": "false",
+              "why": "两处错：动词不能作 be 动词后的表语（are 之后的 incorrect 是表语）；且句意只是在判断答案对错，没有任何校对动作，整词义与「校对」无关。"
+            },
+            {
+              "text": "in- 是否定前缀，但 incorrect 在此是名词，作 some answers 的同位语，意为「错误答案」",
+              "verdict": "false",
+              "why": "句法位置错：同位语要跟在名词后面（the answers, incorrect），are 之后的成分只能是表语，本句放不进同位语；「错误答案」这一整词义来自「不正确的那些答案」，incorrect 本身只贡献「不正确的」。"
+            },
+            {
+              "text": "in- 是否定前缀，incorrect 意为「不正确的」，但它在句中作 some answers 的后置定语",
+              "verdict": "false",
+              "why": "位置与结构双错：some answers 已被介词短语 on the sheet 限定并作主语，句中没有位置再让 incorrect 作其后置定语；are 之后的成分只能是表语。"
+            },
+            {
+              "text": "in- 是否定前缀，incorrect 在 are 后作表语，是形容词，意为「不正确的」",
+              "verdict": "true",
+              "why": "证据句（词表第2条）：correct 加否定前缀 in- 得 incorrect「不正确的」；are 之后的表语位直接确定它的形容词身份，三层判断同时成立。"
+            }
+          ],
+          "answerCheck": "answers=[3] 与独立推导的正确集合 {3} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 0.88（正确项 44 字 ÷ 错项平均 50 字）≤1.6；解析四段齐全且按内容引用四个选项，无位置指代。",
+          "difficultyRationale": "关键推理是把三层（前缀义、词性、整词义）绑在一句里同时判定，其中词性必须靠「are 后只能接表语」这一句法事实拿下。为何不能靠背定义或代入：首版把「in- 表否定，意为不正确的」整句写在正确项里，考生只需挑一个不荒唐的；现在四个选项都给出完整的处理方案，要选对必须真的把位置证据用上。最有迷惑性的错误路径是「名词同位语」与「后置定语」这两条——它们都把 incorrect 放到 some answers 一侧，只有知道 be 动词后的成分是表语、且 some answers 已被 on the sheet 限定，才能分别排除；「in- 表向内」一条则是首版的真实前缀误读，改写后仍需靠「动词不能作表语」排除。",
+          "currentKnowledgeUse": "当前知识 G2「能确认 in- 的否定用法（incorrect）」在本题主干起作用且不可挂名：前缀义认错、词性认错、整词义认错三者都会导致选错，必须三层同时成立。旧知识证据为空，零融合符合规范。",
+          "estimatedMinutes": 1.2,
+          "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单；python tools/check_h6_difficulty_floor.py：本卷无违规条目；位置指代正则对本卷解析全文零命中。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2027-07-02-english-vocab-keep-w26-q3",
+          "action": "重写",
+          "beforeHash": "18f3bbbbc99aa4a8ddba7536670df320ee9192ff4faa8ce94c348fbf8624c63e",
+          "afterHash": "1b06d790520069c08bb682a18e6d54e6ca6a3ae5265700dad3374e08139c4118",
+          "problemCategory": "难度低于中等｜答案由措辞直接暴露｜干扰项明显无关｜词表为自编无法核已学范围",
+          "changeSummary": "设问由单词构词题改为两词对照题：把第3条 reuse 与第4条 rewrite 放进同一情境，四条选项全部在「re- 的含义是什么」上分岔。正确项要求用两句各自的目的状语共同支持「两处 re- 都表再次」；三个错项换成有迷惑性的读法：两处都表「向后」、re- 只表示动作方向与是否重复无关、reuse 表「再次」而 rewrite 表「反过来」。首版的两个荒谬错项（「rewrote 的拼写说明 re- 是过去式标记」「与 recycle 完全同义、只能指回收垃圾」）已删除。解析改为四段式并按内容引用选项、逐项引用两处原句。长度泄答比 1.07。",
+          "independentSolveAfter": "独立推导：第3条 \"We reuse glass jars to store spices.\" 的目的状语 to store spices 说明玻璃罐先前用过、现在「再」拿来装调料 → reuse 的 re- 表「再次」；第4条 \"She rewrote the last paragraph to make it clearer.\" 的目的状语 to make it clearer 说明末段原来就有一版、现在「又」写一遍求更清楚 → rewrite 的 re- 同样表「再次」。两句线索合起来支持同一判断，正确项成立，正确集合 {0}。三条错项证伪：rewrite 的词义就是「重写」、rewrote 是「又写了一遍」，没有「反过来写」；两句的目的状语都是往前推进（用来装调料、为了更清楚）而非回退；use 与 write 都是一次性动作，reuse 与 rewrite 相对它们的增量正是 re- 带来的「再一次」。独立结论 {0} 与 answers=[0] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "两处 re- 都表「再次」：reuse 把罐子再用来装调料，rewrite 把段落重写一遍求更清楚",
+              "verdict": "true",
+              "why": "证据句（词表第3、4条）：to store spices 与 to make it clearer 两条目的线索分别把罐子与段落指为「先前有过、现在再来一次」，共同支持两处 re- 同表「再次」。"
+            },
+            {
+              "text": "reuse 的 re- 表「再次」，rewrite 的 re- 表「反过来」，两处含义并不相同",
+              "verdict": "false",
+              "why": "rewrite 的词义就是「重写」，rewrote 是「又写了一遍」，英语里没有「反过来写」这层意思；两处 re- 同义，不能靠「含义不同」把 rewrite 单独拆出去。"
+            },
+            {
+              "text": "两处 re- 都表「向后」：reuse 是把罐子退回，rewrite 是把段落往回写",
+              "verdict": "false",
+              "why": "两句的目的状语都不指向回退：to store spices 是「用来装调料」而非退回，to make it clearer 是「为了更清楚」，方向都是往前改。"
+            },
+            {
+              "text": "两处 re- 只表示动作的方向，与动作是否重复无关，故 reuse 与 rewrite 意思相近",
+              "verdict": "false",
+              "why": "把 re- 的作用看偏：reuse 与 use、rewrite 与 write 的差别全在「再一次」这一层，正是 re- 带来的重复义，而非方向；且 reuse（再使用）与 rewrite（重写）本就不等价。"
+            }
+          ],
+          "answerCheck": "answers=[0] 与独立推导的正确集合 {0} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 1.07（正确项 49 字 ÷ 错项平均 45.7 字）≤1.6；解析四段齐全且按内容引用四个选项，无位置指代。",
+          "difficultyRationale": "关键推理是把两句的语境线索合起来支持一个判断，并同时排除「向后」「只是方向」「rewrite 表反过来」三种读法。为何不能靠背定义或代入：题面不再问「reuse 是什么意思」这种查表题，四个选项都指向 re- 的语义层，考生必须自己从两条目的状语里读出「再一次」；只背一条「re- 表再次」也不够，还要用目的状语排除反向读法与方向读法。最有迷惑性的错误路径是「rewrite 表反过来」（只看 rewrote 的形式容易联想「回写」）与「只表示方向」这两种——前者要靠 rewrite 的词义与句意共同否掉，后者要靠 use/write 与 reuse/rewrite 的语义增量对比才能否掉，都不能靠荒谬性排除。",
+          "currentKnowledgeUse": "当前知识 G2「能确认 re- 的『再次』用法（reuse）」在本题主干起作用且不可挂名：必须由两句语境线索自己产出结论，并排除三个方向性误读。旧知识证据为空，零融合符合规范。",
+          "estimatedMinutes": 1.3,
+          "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单；python tools/check_h6_difficulty_floor.py：本卷无违规条目；位置指代正则对本卷解析全文零命中。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2027-07-02-english-vocab-keep-w26-q4",
+          "action": "重写",
+          "beforeHash": "886b7c8327570b3c5d271d19ae4ade25d5713c164bfdc508752f5325775bb853",
+          "afterHash": "8053debd5716d0c28521a26ef03ea2a2ca623950993dfd173f4b8404101907f9",
+          "problemCategory": "难度低于中等｜答案由措辞直接暴露｜干扰项明显无关｜词表为自编无法核已学范围",
+          "changeSummary": "设问由单词构词题改为两词对照题：自编第7条 careless 语境句 \"The careless child broke the cup.\" 补入词表 L，与第6条 carelessly 对照。正确项必须靠两处句法位置分别认定词性——第7条 careless 在名词 child 之前作定语（形容词），第6条 carelessly 在动词 left 之前作状语（副词）。错项换成两种真实误解：把 -less 与比较级 less 混为一谈（都表「较少」）、把 -ly 读成改义（由「粗心」变「礼貌」）；另保留一条位置型错项（两词都是副词）。首版解析引用的 hopeful 例词已删除。词表 L 由 6 条扩为 7 条，新增条目为自编语境句，已如实标注。长度泄答比 1.22。",
+          "independentSolveAfter": "独立推导：care（关心）＋-less（没有……的）→ careless「粗心的」；＋-ly（把形容词变成副词）→ carelessly「粗心地」。第7条 \"The careless child broke the cup.\" 中 careless 位于名词 child 之前作定语 → 形容词；第6条 \"He carelessly left the door unlocked all night.\" 中 carelessly 位于动词 left 之前作状语 → 副词；两处位置共同确定「careless 是形容词、在第7条中作定语修饰 child；carelessly 是副词、在第6条中修饰 left」成立，正确集合 {2}。三条错项证伪：第7条 careless 前面是名词 child 而非动词（该句动词是 broke），「都在动词之前」不成立；-less 是后缀表「没有……的」，less 是比较级原级表「较少」，词性与义项都不同；-ly 只把形容词转成副词、不给词基本身换义，「由粗心变礼貌」在英语里不成立。独立结论 {2} 与 answers=[2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "careless 与 carelessly 都是副词，因为两句里它们都出现在动词之前",
+              "verdict": "false",
+              "why": "位置事实错：第7条里 careless 出现在名词 child 之前而不是动词之前（该句动词是 broke）；同一词形也不可能靠位置既是定语又是副词。"
+            },
+            {
+              "text": "careless 中的 -less 与 less 意思相同，都表示「较少」，故 careless 即「关心得较少」",
+              "verdict": "false",
+              "why": "后缀与比较级混淆：-less 是后缀、表「没有……的」（粗心的＝没有关心的），less 是比较级原级、表「较少」，两者词性与义项都不同；「关心得较少」在句中也不成立。"
+            },
+            {
+              "text": "careless 是形容词，在第7条中作定语修饰 child；carelessly 是副词，在第6条中修饰 left",
+              "verdict": "true",
+              "why": "证据句（词表第6、7条）：the careless child 的定语位确认 careless 为形容词；carelessly left 的状语位确认 carelessly 为副词；两个位置证据与三层构词（care→careless→carelessly）一致。"
+            },
+            {
+              "text": "-ly 使 carelessly 的词义由「粗心」变为「礼貌」，故第6条说的是礼貌地离开",
+              "verdict": "false",
+              "why": "-ly 只把形容词转成副词，不给词基本身换上别的词义；第6条说的是粗心地让门整夜没锁，「礼貌」这层意思不来自 -ly。"
+            }
+          ],
+          "answerCheck": "answers=[2] 与独立推导的正确集合 {2} 一致；单选恰 1 项、0 起始下标、四项互异；长度泄答比 1.22（正确项 58 字 ÷ 错项平均 47.7 字）≤1.6；解析四段齐全且按内容引用四个选项，无位置指代。",
+          "difficultyRationale": "关键推理是三层构词加两处句法位置的联合：位置分别定词性，后缀义定「没有」还是「较少」，-ly 的功能定它只管词性不管词义。为何不能靠背定义或代入：首版的错项「关心得较少地」在句中根本不通、可以一句话排除，本轮换成 -less 与 less 的真实混淆（两者确实都出现在 careless 的字面上），必须知道 -less 是后缀、less 是比较级原级才能排除；-ly 改义那条同样是真实的形近误解。最有迷惑性的错误路径是「都是副词」——它靠一个似是而非的位置印象成立，只有真去比对第7条里动词是 broke、careless 前面是名词 child，才能排除。",
+          "currentKnowledgeUse": "当前知识 G3「能逐层拆解 care→careless→carelessly 并区分 -less 与 -ly 的功能」在本题主干起作用且不可挂名：-less 与 less 的区分、-ly 的功能边界，两处句法位置的判定，三者缺一都选不出。旧知识证据为空，零融合符合规范。",
+          "estimatedMinutes": 1.3,
+          "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单；python tools/check_h6_difficulty_floor.py：本卷无违规条目；位置指代正则对本卷解析全文零命中。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2027-07-02-english-vocab-keep-w26-q5",
+          "action": "重写",
+          "beforeHash": "3e3c96195d9a41cef1fbf0f7ee2d1ab402b926d776fc770638e1369e8726f486",
+          "afterHash": "fafade5dcf5c399620f853ea3c9103d03cc5003e428410f3a82e644e14422bc3",
+          "problemCategory": "多选三真一假型｜干扰项明显无关｜解析用位置指代（正确项0/1/2、错误项3）｜与本卷q1-q4信息重复｜与同节点w21同一模板",
+          "changeSummary": "首版 q5 是「三个词各是什么词性」的静态归类，三个正确项都只支撑同一结论、第四项是「artist 与 painter 可无条件互换」的荒谬项，且解析通篇用「正确项 0/1/2、错误项 3」位置指代、正确项结论在 q2、q3 解析里已先行给出。本轮改为多选且两个正确项落在不同维度：-ist 使 art 获得指人能力（artist 由 art 加 -ist 构成、去掉 -ist 的 art 不能指人）、rewrote 是 re- 加 write 的过去式 wrote（词尾 i→o 标记过去时、re- 不表时态）。两个错项换成可判定的具体误解：artist 是动词作 painted 的施事、artist 与 rewrote 都是名词。解析改为四段式并按内容引用选项，彻底去掉位置指代。答案位置由首版 [0,1,2] 改为 [0,2]。长度泄答比 0.98。",
+          "independentSolveAfter": "独立推导：第5条 \"The artist painted a large mural on the wall.\" 中 artist 由 art（艺术）加 -ist（从事某领域的人）构成，-ist 是让 art 从抽象的「艺术」变成能指人的「艺术家」的关键成分，故「artist 由 art 加 -ist 构成，-ist 表从事某领域的人，去掉 -ist 的 art 不能指人」成立；第4条 \"She rewrote the last paragraph to make it clearer.\" 中 rewrote = re- + wrote（write 的过去式），write→wrote 靠词尾元音 i→o 标记过去时，re- 承担「再写一遍」的重复义而非时态，故第二条成立。正确集合 {0,2}。两条错项证伪：artist 位于 The 之后作主语中心词，若是动词则「The + 动词」缺主语中心词、句子不成立，且 -ist 是表人后缀给出名词身份；rewrote 由动词 write 变来、在句中作谓语（She rewrote…），i→o 只标记过去式不把它变成名词。独立结论 {0,2} 与 answers=[0,2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "第5条 artist 由 art 加 -ist 构成，-ist 表「从事某领域的人」，去掉 -ist 的 art 不能指人",
+              "verdict": "true",
+              "why": "证据句（词表第5条）：The artist painted… 中 artist 作主语中心词，靠 The 之后的位置与 -ist 表人两层证据认定；正因 -ist 才能指人，去掉它的 art 只能指「艺术」这门抽象事物。"
+            },
+            {
+              "text": "第5条 artist 由 art 加 -ist 构成，-ist 表「从事某领域的人」，但 artist 在句中是动词，作 painted 的施事",
+              "verdict": "false",
+              "why": "词性与句法位置双错：带表人后缀的 artist 是名词，句中位于定冠词 The 之后、谓语 painted 之前作主语中心词；若它是动词，「The + 动词」就缺主语中心词，句子根本不成立。"
+            },
+            {
+              "text": "第4条 rewrote 是 re- 加 write 的过去式 wrote，词尾由 i 变 o 是过去式的标志，re- 本身不表时态",
+              "verdict": "true",
+              "why": "证据句（词表第4条）：re+wrote=rewrote，write 变 wrote 的词尾 i→o 正是过去式标志，re- 承担的仍是「再写一遍」的重复义；这一条与前一条落在不同维度（词缀造指称能力 vs 词尾标时态），须分别判断。"
+            },
+            {
+              "text": "第5条 artist 与第4条 rewrote 都是「词基加词缀」构成的名词，故 rewrote 在句中也作主语",
+              "verdict": "false",
+              "why": "把构词方式直接等同于词性：rewrote 由动词 write 变来、在句中作谓语（She rewrote…），i→o 只标记它已是过去式，不把它变成名词；artist 是名词则靠 The 之后的主语中心词位与 -ist 表人认定。"
+            }
+          ],
+          "answerCheck": "answers=[0,2] 与独立推导的正确集合 {0,2} 一致；多选 2 项（在 2–3 区间内）、0 起始下标、四项互异；长度泄答比 0.98（正确项平均 63 字 ÷ 错项平均 64 字）≤1.6；解析四段齐全且按内容引用四个选项，无位置指代（首版的「正确项 0/1/2、错误项 3」写法已彻底删除）。",
+          "difficultyRationale": "关键推理是「同一个词缀功能与词性判定必须分开落到两个不同维度」：-ist 决定能否指人（造名词能力），词尾 i→o 只标过去时（不改变词性），而 rewrote 的词性由谓语位定、artist 的词性由主语中心词位定。为何不能靠背定义或代入：两个正确项分属造词能力与时态标记两轴，背一条「-ist 表人」只能答对一半，背一条「过去式变元音」也只覆盖另一半；答对必须分别说清理由。最有迷惑性的错误路径是「artist 是动词」（靠 art 兼作动词「绘画」的联想）与「rewrote 是名词」（把「词基加词缀」直接读成名词）——前者要靠 The 之后的主语中心词位排除，后者要靠 She rewrote… 的谓语位与 i→o 的功能排除，都不是荒谬项。",
+          "currentKnowledgeUse": "当前知识 G1「能按『词基→后缀→前缀』逐层拆解并回句验证词义」在本题主干起作用（-ist 与词尾的逐层拆解）、G2「re- 的『再次』用法」在 rewrote 一条上起作用（re- 不表时态）、G4「按二轮巩固要求复看薄弱点与已有错题，不编造错题」体现为只取本词表自编语境句作素材、不引入新词。旧知识证据为空，零融合符合规范。",
+          "estimatedMinutes": 1.8,
+          "verification": "python tools/check_answer_key_alignment.py --paths=drafts/task-quizzes/h6-2027-07-02-english-vocab-keep-w26：扫描 5 题，错误 0 处、提示 0 处；python tools/audit_h6_quizzes.py：本卷未进入长度泄答与结构问题清单；python tools/check_h6_difficulty_floor.py：本卷无违规条目；位置指代正则 `选项\\s*[0-3一二三四A-D]|第\\s*[0-3一二三四]\\s*(?:个)?选项` 对本卷五题解析全文零命中（首版 q5 的「正确项 0/1/2、错误项 3」已不存在）。",
+          "status": "中等以上估计通过"
+        }
+      ]
+    }
+  ]
+}
