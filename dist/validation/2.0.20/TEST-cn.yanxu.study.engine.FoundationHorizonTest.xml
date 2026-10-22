@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.FoundationHorizonTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2026-10-22T11:32:00" hostname="LEADER" time="10.857">
+  <properties/>
+  <testcase name="hashInTaskIdRoundTripsThroughTheRoute" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.001"/>
+  <testcase name="round2DoesNotStarveFoundationOrExceedBudget" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.295"/>
+  <testcase name="calculusRound2DoesNotFinishMathParent" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.599"/>
+  <testcase name="finishedTaskWithoutBookmarkDoesNotCompleteTheNode" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.179"/>
+  <testcase name="exportAndFilterKeepRoundScopeAndDependencies" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.299"/>
+  <testcase name="laterTimetableIsLabeledAsEstimate" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.35"/>
+  <testcase name="missingScopeDoesNotClaimComplete" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.15"/>
+  <testcase name="planIdErrorsDistinguishIllegalDuplicateAndAcceptHash" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.0"/>
+  <testcase name="politicsStartsLateAndStaysInScope" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.174"/>
+  <testcase name="futureDependentIsPlannedButRealPrerequisiteStaysUnmet" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.224"/>
+  <testcase name="finishedStepKeepsANewStepAndTheSectionCursor" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.055"/>
+  <testcase name="vocabularySampleDoesNotFinishTheTrack" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.138"/>
+  <testcase name="tracksCutOverIndependentlyAndTIsTheLatest" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.106"/>
+  <testcase name="restDaysStayEmptyAndMoveTheEndLater" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.315"/>
+  <testcase name="finishedReadingDoesNotLeaveAMonthGap" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.235"/>
+  <testcase name="aFullCourseDoesNotBecomeStudyTime" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.306"/>
+  <testcase name="planExportDropsHiddenForecastsAndKeepsFinishedRows" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.0"/>
+  <testcase name="shortExamShowsDelayWithoutCuttingScope" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.043"/>
+  <testcase name="futureHoldDoesNotUnlockSuccessorEarly" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.027"/>
+  <testcase name="earlyFinishMovesThatLineToRound2WithoutDeletingOthers" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.254"/>
+  <testcase name="protectedWorkStaysAndOnlyUnstartedUnitsMove" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.259"/>
+  <testcase name="workBeyond84DaysIsNotTruncated" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="2.572"/>
+  <testcase name="repeatProjectionKeepsIdentity" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.232"/>
+  <testcase name="tomorrowReplanKeepsTodaysOtherTaskAndContinuesTheFinishedOne" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.463"/>
+  <testcase name="manualDateMoveKeepsUnitAndSource" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.282"/>
+  <testcase name="contentChangeUpdatesScopeButKeepsUnitId" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.145"/>
+  <testcase name="enabledPoliticsWithoutNodesIsNotComplete" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.134"/>
+  <testcase name="coRound2RunsWhileNetStaysOnFoundation" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.028"/>
+  <testcase name="earlyTracksEachGetAFirstRoundWhileLaterFoundationContinues" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.381"/>
+  <testcase name="nearTermGeneratorStillCapsAt84AndFullCatalogIsCovered" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="2.608"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

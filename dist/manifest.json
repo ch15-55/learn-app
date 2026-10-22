@@ -1,33 +1,33 @@
 {
   "name": "YanXu",
-  "version": "2.0.19",
-  "versionCode": 62,
-  "builtAt": "2026-10-22T11:33:22.395445+08:00",
+  "version": "2.0.20",
+  "versionCode": 63,
+  "builtAt": "2026-10-22T21:02:03.622277+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 19132699,
-  "sha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "bytes": 20366079,
+  "sha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
   "minSdk": 26,
   "targetSdk": 36,
-  "sourceCommit": "48f42511c3b1e15391c16136ec45f75f29015bcc",
+  "sourceCommit": "60599544c9c97cca813e9e4cb2c3606f3e3b00f0",
   "sourceInputs": {
     "release": {
-      "files": 206,
-      "sha256": "1dd131663fdf0af3ccdb5856b401fffb638eb57afaac2077f7c4d47856bed43b"
+      "files": 211,
+      "sha256": "295e7a429ed2f4a5dbf4225d0947e70f68d023273a40bd2f708fc4dc87945a3b"
     },
     "unit": {
-      "files": 89,
-      "sha256": "4bc2fc2b7d3b6fe42f2d3bdafffc567b543234974c807ed43bd848e21d700878"
+      "files": 95,
+      "sha256": "3da545a7439cd88a628eab39483e8ccc15fda50d6f516ac3ca9cc2e0647c201d"
     },
     "device": {
-      "files": 77,
-      "sha256": "c678a387c066c1b7e7e5cc274d6617e2ee513789c781776a4952d357a723a82f"
+      "files": 85,
+      "sha256": "784846ebe649e89a3dfb265496778a04df8bb1f9125f1ec152a775e4227b829a"
     }
   },
-  "previousReleaseSha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
-  "previousRelease": "2.0.18 / versionCode 61",
+  "previousReleaseSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "previousRelease": "2.0.19 / versionCode 62",
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
@@ -38,32 +38,32 @@
     "note": "Same signing key as 2.0.17 and 2.0.16; certificate digest unchanged, so in-place upgrade keeps user data."
   },
   "tests": {
-    "unit": 653,
+    "unit": 709,
     "unitFailed": 0,
-    "unitClasses": 88,
+    "unitClasses": 94,
     "unitSkipped": 0,
-    "unitNote": "JVM 单元回归：88 个测试类 / 653 个用例 / 失败 0 / 错误 0 / 跳过 0。",
-    "device": 15,
+    "unitNote": "JVM 单元回归：94 个测试类 / 709 个用例 / 失败 0 / 错误 0 / 跳过 0。",
+    "device": 34,
     "deviceFailed": 0,
-    "deviceSuites": 9,
-    "deviceNote": "设备套件在 release 变体候选包上实跑：9 份全绿证据 / 15 个用例，逐份核对 APK SHA-256 与设备 base.apk 摘要。",
-    "deviceScope": "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest=1; cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest=1; cn.yanxu.study.Comprehensive20261022DeviceTest=2; cn.yanxu.study.TaskLargeFont206Test=2; cn.yanxu.study.ParallelPdfReadingComfortTest=2; cn.yanxu.study.StudyFlowDeviceTest=2; cn.yanxu.study.RestoreFailureUiDeviceTest=1; cn.yanxu.study.RealTimetableReplayTest=3; cn.yanxu.study.Upgrade218VerifyTest=1",
+    "deviceSuites": 14,
+    "deviceNote": "设备套件在 release 变体候选包上实跑：14 份全绿证据 / 34 个用例，逐份核对 APK SHA-256 与设备 base.apk 摘要。",
+    "deviceScope": "cn.yanxu.study.DailyUseCompletionDeviceTest=4; cn.yanxu.study.DailyUseRestoreRotationDeviceTest=1; cn.yanxu.study.DailyUseTimerServiceDeviceTest=3; cn.yanxu.study.DailyUseRestoreZipDeviceTest=4; cn.yanxu.study.BookEntryDeviceTest=2; cn.yanxu.study.NavigationTest=1; cn.yanxu.study.RestoreFailureUiDeviceTest=2; cn.yanxu.study.QuizRetryClosureTest=9; cn.yanxu.study.QuizRetryUiDeviceTest@read=1; cn.yanxu.study.QuizRetryUiDeviceTest=1; cn.yanxu.study.QuizRetryUiDeviceTest=1; cn.yanxu.study.TaskQuizDeviceTest=1; cn.yanxu.study.ExamFocusDeviceTest=3; cn.yanxu.study.Upgrade220VerifyTest=1",
     "triagedFailures": [],
     "triagedFailuresNote": "登记的失败套件**没有**被当成通过：它在清单里单列，失败用例与对照证据都写明；对照证据证明该失败与本候选包无关。",
     "realAiDevice": 0,
     "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
     "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
-    "evidence": "dist/validation/2.0.19/"
+    "evidence": "dist/validation/2.0.20/"
   },
   "lint": {
-    "lintDebug": "0 errors, 58 warnings"
+    "lintDebug": "0 errors, 55 warnings"
   },
   "ai": {
     "toolRegistry": 40,
     "localDataTypes": 15,
     "paidGenerationCalls": 0,
     "realGenerationVerified": false,
-    "realGenerationScope": "本轮只改排程口径与 PDF 舒适阅读，未调用真实模型，没有生成请求。",
+    "realGenerationScope": "本门禁没有调用真实模型，也没有生成请求。产品改了什么以 provenance 为准。",
     "model": null,
     "realGenerationRequests": 0,
     "realGenerationRequestBudget": 0,
@@ -77,26 +77,23 @@
   "packageValidation": true,
   "packageValidationNote": "本轮用改造后的 package_validation.py 门禁：包身份 + 装机核验凭据 + JVM 单测 + lint + 分套件设备证据 + 覆盖升级证据，全部齐备才更新 dist。",
   "provenance": {
+    "round": "center-closure-20261022",
+    "realModel": "本轮没有调用真实模型，没有生成请求",
     "questionAssetsChanged": true,
-    "acceptedAnswerKeys": [
-      "math-016-c3",
-      "math-051-a3",
-      "cs-128-a3"
+    "notRun": [
+      "真机",
+      "Android 16",
+      "TalkBack",
+      "真实模型",
+      "实际学习速度",
+      "七天观察"
     ],
-    "answerOnly": "题干和选项未改，只改了这三题的正确下标。旧已提交答卷不重判。",
-    "gateHardcodesQuestionAssetsChangedFalse": true,
-    "realModelCalls": 0,
-    "realModelNote": "本轮没有 Key，没有调用 DeepSeek，不能把本地执行层的通过说成模型抗注入通过。",
-    "otherLineWorkingTreeEditsAfterThisApk": [
-      "app/src/main/java/cn/yanxu/study/data/BackupManager.kt",
-      "app/src/main/java/cn/yanxu/study/engine/ExamWeek.kt",
-      "app/src/main/java/cn/yanxu/study/engine/GentlePlanner.kt",
-      "app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt",
-      "app/src/main/java/cn/yanxu/study/engine/IntensiveSchedule.kt",
-      "app/src/main/java/cn/yanxu/study/engine/TrackWorkload.kt"
-    ],
-    "apkBuiltAt": "2026-10-22T10:57:03",
-    "sourceCommit": "48f42511c3b1e15391c16136ec45f75f29015bcc"
+    "includes": [
+      "按冻结稿重建 3525 题，含 380 份 h6 与 25 份 r6",
+      "错题写入现有错题本，重做与第一次成绩分开保存",
+      "恢复失败后可以重选同一份副本",
+      "候选版本 2.0.20 / versionCode 63"
+    ]
   },
   "installedBaseApkSha256Matches": true,
   "history": [
@@ -161,9 +158,21 @@
       "notClaimed": [
         "该历史条目不声称是本包的构建输入"
       ]
+    },
+    {
+      "version": "2.0.19",
+      "versionCode": 62,
+      "sha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+      "bytes": 19132699,
+      "builtAt": "2026-10-22T11:33:22.395445+08:00",
+      "sourceCommit": "48f42511c3b1e15391c16136ec45f75f29015bcc",
+      "sourceCommitRole": "上一版的产物身份，保留历史语义。",
+      "notClaimed": [
+        "该历史条目不声称是本包的构建输入"
+      ]
     }
   ],
-  "questionAssetsChanged": false,
+  "questionAssetsChanged": true,
   "notRunThisVersion": [
     "physical device",
     "TalkBack",

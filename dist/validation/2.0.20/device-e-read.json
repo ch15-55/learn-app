@@ -1,0 +1,16 @@
+{
+  "variant": "release",
+  "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022 -e phase read -e class cn.yanxu.study.QuizRetryUiDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "installedBaseApkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "outputFile": "device-e-read.txt",
+  "apkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API33)",
+  "processRestart": true,
+  "phase": "read",
+  "killCommand": "adb -s emulator-5782 shell am force-stop cn.yanxu.study",
+  "pidBefore": "12927",
+  "pidAfter": "13054",
+  "pidSource": "adb logcat -b events am_proc_start/am_kill",
+  "processNote": "seed instrumentation process 12927 started 11:48:41 and was killed at 11:48:59 with reason finished inst. Host then ran am force-stop. read instrumentation started as process 13054 at 11:49:02 and exited at 11:49:12. PIDs are from the events buffer of this same run, not placeholders."
+}

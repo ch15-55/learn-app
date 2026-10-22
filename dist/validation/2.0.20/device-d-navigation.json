@@ -1,0 +1,9 @@
+{
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022 -e class cn.yanxu.study.NavigationTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "installedBaseApkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "suite": "cn.yanxu.study.NavigationTest",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API33)",
+  "apkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "outputFile": "device-d-navigation.txt",
+  "variant": "release"
+}

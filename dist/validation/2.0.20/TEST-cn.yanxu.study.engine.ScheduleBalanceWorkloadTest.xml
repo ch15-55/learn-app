@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-10-22T11:32:22" hostname="LEADER" time="29.816">
+  <properties/>
+  <testcase name="futureDayKindsFollowTheRemainingWorkload" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="2.483"/>
+  <testcase name="aUnitThatCannotFitWholeStaysUnplacedWithExplicitResidual" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="3.233"/>
+  <testcase name="unplacedMinutesAreInternalOnlyWithRealReason" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="3.596"/>
+  <testcase name="finishedWorkStaysAndRemainingShrinks" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="2.433"/>
+  <testcase name="placedUnitIsNeverTruncatedBelowItsWholeContent" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.833"/>
+  <testcase name="dailyCapacityIsRespected" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="1.1"/>
+  <testcase name="sameDayContinuationIsOrderedAndDoesNotCollide" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="1.406"/>
+  <testcase name="legacyAndNewOnTheSameInput" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="3.219"/>
+  <testcase name="roundTwoStartsAfterTheFoundationEnds" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="1.253"/>
+  <testcase name="realDoneUnitsAreNotCountedAsRemainingAndNotAsResidual" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="1.301"/>
+  <testcase name="workloadModelUsesRealExerciseCounts" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.011"/>
+  <testcase name="repeatProjectionIsStable" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="3.269"/>
+  <testcase name="everyUnitHasADestinationAndNoOverlap" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="1.506"/>
+  <testcase name="longLineGetsMoreWhileShortLinesKeepAMeaningfulBlock" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.83"/>
+  <testcase name="noCrossUnitMinuteBorrowing" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="1.022"/>
+  <testcase name="everyStudyDayKeepsTheWholeTrack" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="1.103"/>
+  <testcase name="everyUnitConservesItsOwnMinutes" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="1.195"/>
+  <system-out><![CDATA[== 旧口径（2026-10-22 之前） ==
+起点=2026-10-22  截止=2027-03-31  计划任务=903  基础任务=201  计划总分钟=38672  天数=161  日均=240
+预计基础结束=2027-03-31  完成=false  七支内部未放入=7
+支 | 名称 | 单元 | 完成 | 估计剩余分钟 | 基础分钟 | 复习分钟 | 每周分钟 | 任务数 | 预计基础结束 | 进入二轮
+math | 高等数学 | 89 | 0 | 5890 | 7440 | 0 | 360 | 82 | 2027-03-31 | 
+linear | 线性代数 | 8 | 0 | 640 | 720 | 2477 | 360 | 77 | 2026-11-21 | 2026-11-23
+probability | 概率论与数理统计 | 10 | 0 | 800 | 900 | 2554 | 360 | 78 | 2026-11-25 | 2026-11-27
+co | 计算机组成原理 | 19 | 0 | 1520 | 1140 | 2593 | 240 | 86 | 2026-11-28 | 2026-11-30
+net | 计算机网络 | 41 | 0 | 2770 | 2460 | 1938 | 240 | 86 | 2027-01-11 | 2027-01-13
+ds | 数据结构 | 16 | 0 | 1280 | 960 | 2684 | 240 | 88 | 2026-11-22 | 2026-11-24
+os | 操作系统 | 10 | 0 | 800 | 600 | 2576 | 240 | 85 | 2026-11-10 | 2026-11-12
+最早结束=2026-11-10 最晚结束=2027-03-31 相差=141 天
+未放入：math-045#0#1 一轮目标 2027-03-31 前没有排入
+未放入：math-046#0 一轮目标 2027-03-31 前没有排入
+未放入：math-046#0#1 一轮目标 2027-03-31 前没有排入
+未放入：math-047#0 一轮目标 2027-03-31 前没有排入
+未放入：math-047#0#1 一轮目标 2027-03-31 前没有排入
+未放入：math-048#0 一轮目标 2027-03-31 前没有排入
+未放入：math-048#0#1 一轮目标 2027-03-31 前没有排入
+抽样 2026-10-22（math）：总 120 分钟 / 目标 620 分钟：english-vocabulary 1块/30分 math 1块/90分
+抽样 2026-11-10（cs）：总 300 分钟 / 目标 620 分钟：english-reading 1块/30分 english-vocabulary 1块/30分 ds 1块/60分 os 1块/60分 co 1块/60分 net 1块/60分
+抽样 2026-11-24（cs）：总 334 分钟 / 目标 620 分钟：english-reading 1块/30分 english-vocabulary 1块/30分 ds 2块/124分 os 1块/30分 co 1块/60分 net 1块/60分
+容量审计：前置/内容约束：linear、probability 今天没有可执行的小节（前置未完成：先学「行列式」的前置 math-008；前置未完成：先学「随机事件与概率」的前置 math-008）
+容量审计：块数约束：同一支一天最多排 2 块（当天目标 620 分钟，实际排入 300 分钟），剩下的实质内容要等下一个学习日
+容量审计：前置/内容约束：linear、probability 今天没有可执行的小节（前置未完成：先学「行列式」的前置 math-008；前置未完成：先学「随机事件与概率」的前置 math-008）
+容量审计：块数约束：同一支一天最多排 2 块（当天目标 645 分钟，实际排入 300 分钟），剩下的实质内容要等下一个学习日
+容量审计：前置/内容约束：linear、probability 今天没有可执行的小节（前置未完成：先学「行列式」的前置 math-008；前置未完成：先学「随机事件与概率」的前置 math-008）
+容量审计：块数约束：同一支一天最多排 2 块（当天目标 620 分钟，实际排入 300 分钟），剩下的实质内容要等下一个学习日
+
+== 新口径（按剩余工作量分配） ==
+起点=2026-10-22  截止=2027-03-31  计划任务=1057  基础任务=293  计划总分钟=42897  天数=161  日均=266
+预计基础结束=2026-12-16  完成=false  七支内部未放入=0
+支 | 名称 | 单元 | 完成 | 估计剩余分钟 | 基础分钟 | 复习分钟 | 每周分钟 | 任务数 | 预计基础结束 | 进入二轮
+math | 高等数学 | 116 | 0 | 7210 | 7210 | 4452 | 986 | 205 | 2026-12-15 | 2026-12-17
+linear | 线性代数 | 18 | 0 | 1140 | 1140 | 1765 | 484 | 90 | 2026-11-15 | 2026-11-17
+probability | 概率论与数理统计 | 20 | 0 | 1420 | 1420 | 1775 | 433 | 89 | 2026-11-21 | 2026-11-22
+co | 计算机组成原理 | 32 | 0 | 2071 | 2071 | 1602 | 337 | 90 | 2026-12-05 | 2026-12-08
+net | 计算机网络 | 42 | 0 | 2646 | 2646 | 1570 | 325 | 99 | 2026-12-16 | 2026-12-18
+ds | 数据结构 | 26 | 0 | 1798 | 1798 | 1967 | 418 | 88 | 2026-12-05 | 2026-12-08
+os | 操作系统 | 14 | 0 | 1042 | 1042 | 1550 | 204 | 74 | 2026-11-23 | 2026-11-26
+最早结束=2026-11-15 最晚结束=2026-12-16 相差=31 天
+抽样 2026-10-22（math）：总 299 分钟 / 目标 620 分钟：english-reading 1块/95分 english-vocabulary 1块/78分 math 2块/126分
+抽样 2026-11-10（cs）：总 398 分钟 / 目标 620 分钟：english-reading 1块/30分 english-vocabulary 1块/30分 os 1块/60分 ds 1块/60分 co 2块/109分 net 2块/109分
+抽样 2026-11-24（math）：总 438 分钟 / 目标 620 分钟：english-reading 1块/30分 english-vocabulary 1块/30分 linear 1块/80分 probability 1块/80分 math 4块/218分
+容量审计：前置/内容约束：linear、probability 今天没有可执行的小节（前置未完成：先学「行列式」的前置 math-008；前置未完成：先学「随机事件与概率」的前置 math-008）
+容量审计：前置/内容约束：linear、probability 今天没有可执行的小节（前置未完成：先学「行列式」的前置 math-008；前置未完成：先学「随机事件与概率」的前置 math-008）
+容量审计：块数约束：同一支一天最多排 4 块（当天目标 645 分钟，实际排入 566 分钟），剩下的实质内容要等下一个学习日
+容量审计：前置/内容约束：linear、probability 今天没有可执行的小节（前置未完成：先学「行列式」的前置 math-008；前置未完成：先学「随机事件与概率」的前置 math-008）
+容量审计：前置/内容约束：linear、probability 今天没有可执行的小节（前置未完成：先学「行列式」的前置 math-008；前置未完成：先学「随机事件与概率」的前置 math-008）
+容量审计：内容已排完：当天各学习线可排的内容都已落位，剩余 125 分钟没有对应的可执行单元
+
+缺覆盖：8 天-支：[2026-10-22 linear, 2026-10-22 probability, 2026-10-23 linear, 2026-10-23 probability, 2026-10-25 linear, 2026-10-25 probability, 2026-10-26 linear, 2026-10-26 probability]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

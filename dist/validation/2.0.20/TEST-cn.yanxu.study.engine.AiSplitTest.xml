@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.AiSplitTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-22T11:31:44" hostname="LEADER" time="0.015">
+  <properties/>
+  <testcase name="parse two questions with normalized crop and page" classname="cn.yanxu.study.engine.AiSplitTest" time="0.012"/>
+  <testcase name="parser rejects one question or missing statements" classname="cn.yanxu.study.engine.AiSplitTest" time="0.003"/>
+  <testcase name="invalid coordinates fall back to no crop instead of guessing" classname="cn.yanxu.study.engine.AiSplitTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

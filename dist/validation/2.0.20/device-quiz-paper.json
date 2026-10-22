@@ -1,0 +1,9 @@
+{
+  "suite": "cn.yanxu.study.TaskQuizDeviceTest",
+  "variant": "release",
+  "installedBaseApkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "outputFile": "device-quiz-paper.txt",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API33)",
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022 -e class cn.yanxu.study.TaskQuizDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "apkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc"
+}

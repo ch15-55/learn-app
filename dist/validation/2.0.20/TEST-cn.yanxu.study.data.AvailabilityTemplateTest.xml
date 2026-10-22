@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.data.AvailabilityTemplateTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-22T11:31:43" hostname="LEADER" time="0.023">
+  <properties/>
+  <testcase name="空的可用时段不会被凭空塞进一套时间" classname="cn.yanxu.study.data.AvailabilityTemplateTest" time="0.015"/>
+  <testcase name="只增不减：新的可用时间完整覆盖旧窗口" classname="cn.yanxu.study.data.AvailabilityTemplateTest" time="0.002"/>
+  <testcase name="迁移幂等：连续调用两次结果相同，不产生重复行" classname="cn.yanxu.study.data.AvailabilityTemplateTest" time="0.002"/>
+  <testcase name="旧播种行被新模板替换，每天的可排时间明显大于 180 分钟" classname="cn.yanxu.study.data.AvailabilityTemplateTest" time="0.001"/>
+  <testcase name="迁移不触碰其它天的用户行" classname="cn.yanxu.study.data.AvailabilityTemplateTest" time="0.001"/>
+  <testcase name="用户自己管理的某一天不会被自动补进默认模板" classname="cn.yanxu.study.data.AvailabilityTemplateTest" time="0.0"/>
+  <testcase name="默认模板不替用户决定休息日" classname="cn.yanxu.study.data.AvailabilityTemplateTest" time="0.0"/>
+  <testcase name="用户自定义行原样保留，不被删除也不被改时段" classname="cn.yanxu.study.data.AvailabilityTemplateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

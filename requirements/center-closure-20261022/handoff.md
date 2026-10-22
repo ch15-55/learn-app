@@ -201,10 +201,18 @@
 
 二轮后段大约每天 105 分钟，是英语加上 30 分钟巩固，每个知识点只有一段真实二轮（内容封顶 60 分钟）。书本练习的第二套目录和事先存在的错题队列没有再变成新的单元。0.643 / 0.242 **没有**填满大约 620 分钟的目标。没有加空任务，没有把同一题重复刷进计划。
 
-### 8.5 五个测试缝与尚未做的正式包
+### 8.5 五个测试缝与 2.0.20 正式包
 
 `StudyViewModel` 的 `restoreBeforeRun`、`schedulePlanOverride`、`scheduleRetryOverride`、`scheduleStateOverride`、`scheduleWidgetOverride` 仍是默认 null 的内存变量。正式路径走 `repo.plan`、排程重试、快照和 `TodayWidgetProvider.refresh`。普通用户、AI、外部 Intent、偏好都不能打开它们。设备用例在 androidTest 里赋值，跑完会置回。没有删这些反例。
 
-版本仍是 **2.0.19 / code 62**。2.0.20 / 63 仍未占用，因为还没有打候选包。已安装的是 debug APK，不是 release，也不是 `ab14147a…` 那个正式包。没有跑 `tools/package_validation.py`，没有做从真实 2.0.19 字节的覆盖升级，没有把 C 的 12 例和 D01–D03 放到同一个 release 变体上重跑。真机、Android 16、TalkBack、真实模型、实际学习速度、七天观察都未验。不要写成验收完成，也不要写成 8.5。
+可安装的正式包是 **2.0.20 / versionCode 63**，SHA-256 `295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc`，20366079 字节，`dist/YanXu.apk`。release 输入指纹 `295e7a429ed2f4a5dbf4225d0947e70f68d023273a40bd2f708fc4dc87945a3b`，来源提交 `60599544c9c97cca813e9e4cb2c3606f3e3b00f0`。签名证书 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`，与 2.0.19 相同。v1 为 false，v2/v3 为 true。不是可调试包。
+
+上一版仍是 2.0.19 / 62，SHA-256 `ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7`。覆盖升级在 `emulator-5782`（AVD `yanxu-center-final-20261022`，Android 13，API 33）上用 `adb install -r`，没有 uninstall，没有 pm clear，`firstInstallTime` 前后都是 2026-10-22 10:37:54。升级后读回了任务、成绩 88、书签、草稿、五题绑定、照片和 1 页 PDF。
+
+同一正式包上的设备证据是 14 套、34 例，全部 `OK`，装机 base.apk 哈希与候选包一致：完成 4、计时 3、ZIP 4、旋转 1、书架 2、导航 1、恢复 2、错题闭环 9、错题界面/播种/读回各 1、配卷小测 1、排程 3、升级核对 1。旋转夹具补了 `personal-timetable:v1`，避免启动时导入课表并整库重排。小测点的是首页实际打开的那份卷。导航在推进界面时钟后通过，用时 235 秒；直接调用全程排程是 56.3 秒。这些都不是 debug 历史。
+
+`package_validation.py --check-only` 的结果是 `ok: true`、`problems: []`。JVM 是这次构建目录里的 94 个类、709 例、失败 0、错误 0、跳过 0，不是把 705 或 653 改写成新结果。lint 是 0 error、55 warning。题库声明 `questionAssetsChanged: true`。没有调用真实模型。
+
+未验：真机、Android 16、TalkBack、真实模型、实际学习速度、七天观察。不要写成全部环境通过，也不要写成 8.5。main 仍是 `ed515774865ecaa702206c0f1fac8cbf73ad3acd`，任务分支推送不是已合 main。
 
 adb 可执行文件是 `F:\android-toolchain\sdk\platform-tools\adb.exe`。中文路径安装用 `subst` 临时盘，用完要 `subst <盘符> /d`。清库用例必须带 `-e ownedAvd yanxu-center-final-20261022`。

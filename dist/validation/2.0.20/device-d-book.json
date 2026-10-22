@@ -1,0 +1,9 @@
+{
+  "variant": "release",
+  "suite": "cn.yanxu.study.BookEntryDeviceTest",
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022  -e class cn.yanxu.study.BookEntryDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "installedBaseApkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "outputFile": "device-d-book.txt",
+  "apkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API33)"
+}

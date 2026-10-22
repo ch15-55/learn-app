@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.Acceptance202TimetableTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-22T11:31:44" hostname="LEADER" time="0.045">
+  <properties/>
+  <testcase name="countWithTwoWeekdaysCountsOccurrencesInsteadOfWeeks" classname="cn.yanxu.study.engine.Acceptance202TimetableTest" time="0.026"/>
+  <testcase name="tzidIsAppliedAndUnknownZoneIsRejected" classname="cn.yanxu.study.engine.Acceptance202TimetableTest" time="0.004"/>
+  <testcase name="utcCalendarIsConvertedOrExplicitlyRejected" classname="cn.yanxu.study.engine.Acceptance202TimetableTest" time="0.002"/>
+  <testcase name="excludedLessonIsNotSilentlyReintroduced" classname="cn.yanxu.study.engine.Acceptance202TimetableTest" time="0.001"/>
+  <testcase name="crossMidnightCalendarIsNotSilentlyChangedToSameDay" classname="cn.yanxu.study.engine.Acceptance202TimetableTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

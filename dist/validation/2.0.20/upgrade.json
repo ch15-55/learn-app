@@ -1,0 +1,46 @@
+{
+  "toSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "pidBefore": "",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API33)",
+  "killCommand": "adb -s emulator-5782 shell am force-stop cn.yanxu.study",
+  "fromSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "note": "先覆盖安装核实过的 2.0.19，播种后 force-stop，再 adb install -r 2.0.20。没有 uninstall，两次版本之间没有 pm clear。",
+  "fromVersion": "2.0.19 / versionCode 62",
+  "firstInstallTimeBefore": "2026-10-22 10:37:54",
+  "toVersion": "2.0.20 / versionCode 63",
+  "pidAfterStart": "12543",
+  "installCommand": "adb -s emulator-5782 install -r C:\\Users\\33719\\AppData\\Local\\Temp\\yanxu-220-candidate.apk",
+  "pidAfterForceStop": "stopped",
+  "dataChecks": [
+    {
+      "passed": true,
+      "name": "任务与完成态（upg220-done）"
+    },
+    {
+      "passed": true,
+      "name": "成绩 accuracy=88"
+    },
+    {
+      "passed": true,
+      "name": "书签"
+    },
+    {
+      "passed": true,
+      "name": "草稿"
+    },
+    {
+      "passed": true,
+      "name": "五题绑定"
+    },
+    {
+      "passed": true,
+      "name": "照片可解码"
+    },
+    {
+      "passed": true,
+      "name": "PDF 页数 1"
+    }
+  ],
+  "firstInstallTimeAfter": "2026-10-22 10:37:54",
+  "upgradeProcessNote": "After install -r of 2.0.20, am start brought up process 12543 at 11:47:56. am force-stop killed it at 11:48:04 (am_kill reason: from pid 12636). Verify then ran in new process 12684."
+}
