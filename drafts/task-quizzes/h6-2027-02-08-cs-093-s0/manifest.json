@@ -4,8 +4,8 @@
   "taskId": "h6:cs-093#0",
   "assessmentId": "assess-h6-2027-02-08-cs-093-s0-v1",
   "nodeId": "cs-093",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；当日只读「二分」小节，本稿只测折半查找的前提、low/high/mid 执行过程、判定树与 ASL、最多比较次数；BST、AVL、红黑树留给同节点二轮稿。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：按「中等及以上」口径重写 q1、q2、q3、q5，q4（⌊log₂n⌋＋1 求最多比较次数）逐字保留。q1 由「复述两个前提」改为判断四种存储结构下折半查找能否保持 O(log n)（链表项须用「轮数×每轮定位代价」的乘法推理排除）；q2 把不可达的干扰序列「27、31、39」换成实跑可达的「27、31、39、43」并同步修正解析的错因陈述；q3 把数学上不可达的干扰值 2.5、3.5 换成精确可达的 25/11 与 37/11；q5 由「三真一假且与 q1、q4 重复」改为四条互斥判断（不成功查找的上界、满二叉树的 ASL、判定树的左右平衡、mid 取 low 的退化）。范围不变（仍只测当日「二分」小节），scope.fingerprint 与 assessmentId、taskId、nodeId 均不动。",
   "scope": {
     "fingerprint": "1876d2be1934",
     "scopeVersion": "v1",
@@ -27,53 +27,73 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说出折半查找的两个前提：表有序、顺序存储可随机访问中点" },
-    { "id": "G2", "text": "按 low、high、mid 的更新规则逐步执行查找，写出被比较的元素序列" },
-    { "id": "G3", "text": "画出折半查找判定树，按层数加权计算查找成功的 ASL" },
-    { "id": "G4", "text": "由 ⌊log₂n⌋＋1 求出给定 n 时的最多比较次数" }
+    {
+      "id": "G1",
+      "text": "说出折半查找的两个前提：表有序、顺序存储可随机访问中点"
+    },
+    {
+      "id": "G2",
+      "text": "按 low、high、mid 的更新规则逐步执行查找，写出被比较的元素序列"
+    },
+    {
+      "id": "G3",
+      "text": "画出折半查找判定树，按层数加权计算查找成功的 ASL"
+    },
+    {
+      "id": "G4",
+      "text": "由 ⌊log₂n⌋＋1 求出给定 n 时的最多比较次数"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-08-cs-093-s0-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务（cs-092 及本节点前序小步）尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-08-cs-093-s0-q2",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-08-cs-093-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-08-cs-093-s0-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，零融合。",
       "difficulty": 2,
       "estimatedMinutes": 1.5
     },
@@ -81,23 +101,26 @@
       "id": "h6-2027-02-08-cs-093-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（数据结构 → 查找与平衡树 → 「二分」小节）与节点目标自编；有序表数据为自设，未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python 3.13 脚本实跑复核：q2 以 A=[7,11,15,19,23,27,31,35,39,43,47]、mid=(low+high)//2 实现折半查找，查找 43 时脚本记录比较序列 [27, 39, 43]，返回下标 9，共 3 次；同时打印 15→[27,15]、7→[27,15,7]、47→[27,39,43,47]、50→[27,39,43,47] 均未命中，确认判定逻辑与终止条件正确。q3 以递归函数逐层统计判定树结点数，输出各层结点数 {1:1, 2:2, 3:4, 4:4}，加权和 1×1+2×2+3×4+4×4=33，33/11=3.0，与选项 3 一致。q4 用 math.floor(math.log2(1000))+1 得 10，并核对 2^9-1=511<1000≤1023=2^10-1。q1、q5 逐项对照「有序＋随机访问」前提与判定树性质。",
-    "result": "5 题答案与解析复核一致：q2 比较序列 27、39、43，q3 的 ASL＝33/11＝3，q4 最多 10 次（⌊log₂1000⌋＋1）；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「二分」小节范围内",
+    "method": "本轮逐题独立复算与实跑（Python 3.14，build/p2r43/verify_math.py）：q1 用「轮数×每轮定位代价」逐个算：数组有序表为 O(log n)×O(1)=O(log n)；链表有序表为 O(log n)×O(n)=O(n log n)；数组无序表比较结果无法指示方向、退化为顺序扫描；链表无序表两条前提都不满足。q2 用 mid=(low+high)//2 实跑：查找 43 的正确序列为 [27, 39, 43]；「第二轮误把 low 当 mid、其后恢复正常规则」实跑序列为 [27, 31, 39, 43]，与新选项逐字一致；「命中后不停止」实跑为 [27, 39, 43, 47]；「首轮 mid 取 5」实跑为 [23, 35, 43]。q3 逐层展开判定树，各层结点数为 1、2、4、4，层数和 33，ASL=33/11=3；错项复算 (1+4+12+8)/11=25/11、(1+4+12+20)/11=37/11，树高 4。q4 为保留题，复核 2⁹=512≤1000<1024=2¹⁰ ⇒ ⌊log₂1000⌋+1=10，2⁹−1=511<1000≤1023=2¹⁰−1。q5 复算不成功查找的比较次数上界＝树高＝⌊log₂n⌋＋1；满二叉树 n=2^k−1 的 ASL 公式给出 n=7 时 17/7≈2.43≠3、n=15 时 49/15≈3.27≠4；对 n=11 与 n=1023 逐结点检查左右子树结点个数之差，均无超过 1 的情形。",
+    "result": "五题答案与解析复核一致：q1→[0]、q2→[0]、q3→[3]、q4→[1]、q5→[0,2]；四选项互异；单选 4 题、多选 1 题；q3 的两个分数干扰项均可达且与解析所述错因一一对应；五题全部落在当日「二分」小节范围内，未引入 BST、AVL、红黑树。",
     "unverifiedFacts": [
       "王道指南具体页码与本小节课后习题题号未逐题核实，manifest 留空",
       "「二分」小节在纸书中的准确段落划分以用户所购版本目录为准"

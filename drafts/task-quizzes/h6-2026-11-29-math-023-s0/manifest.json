@@ -4,8 +4,8 @@
   "taskId": "h6:math-023#0",
   "assessmentId": "assess-h6-2026-11-29-math-023-s0-v1",
   "nodeId": "math-023",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第9讲「换元积分」中「第一类与第二类换元的条件」小节，题稿只测两类换元的形式、对 φ 与 ψ 的可导性要求、回代与求导回验，不测三角代换的具体技巧与定积分换元（后续节点内容）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：按「中等及以上」口径重写 q1、q3、q4、q5，q2 逐字保留。q1 由「复述凑微分定义」改为逐式判定「哪些积分能凑出 du」的多选（考 dφ 与被积式因子的逐项对照）；q3 由 ∫2x cos(x²)dx 的直接代入改为 ∫(4x+2)e^(x²+x)dx（凑微分 + 提出系数 2 + 回代 + 求导回验）；q4 新增为第二类换元合法性判定（ψ 单调性、ψ′ 的零点是否落在积分区间内）；q5 由「三真一假且与 q1、q2 逐字重复」改为四条互斥的条件与边界判断（第一类不需单调、第一类 φ′≡0 的退化情形、第二类 ψ′=0 的影响、第二类 ψ′≠0 的必要性）。范围不变（仍只测第9讲「第一类与第二类换元的条件」小节），scope.fingerprint 与 assessmentId、taskId、nodeId 均不动。",
   "scope": {
     "fingerprint": "ce628ed55bf1",
     "scopeVersion": "v1",
@@ -47,16 +47,16 @@
   "questions": [
     {
       "id": "h6-2026-11-29-math-023-s0-q1",
-      "type": "单选",
-      "mode": "概念",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-29-math-023-s0-q2",
@@ -67,7 +67,7 @@
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，零融合。",
       "difficulty": 2,
       "estimatedMinutes": 2.0
     },
@@ -81,22 +81,22 @@
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，零融合。",
       "difficulty": 2,
       "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-29-math-023-s0-q4",
       "type": "单选",
-      "mode": "计算",
+      "mode": "推断",
       "currentGoals": [
-        "G3"
+        "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-11-29-math-023-s0-q5",
@@ -104,29 +104,29 @@
       "mode": "概念",
       "currentGoals": [
         "G1",
-        "G2",
-        "G4"
+        "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，零融合。",
       "difficulty": 2,
       "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第9讲 → 「换元积分」→「第一类与第二类换元的条件」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，中心差分 h=1e-6 校验各选项的导数）：q3 对 sin(x²)、cos(x²)、2sin(x²)、sin(2x) 在 x=0.7 与 1.6 处求数值导数，得 1.235266、−0.658876、2.470532、0.339934，只有 sin(x²) 的导数与 2x cos(x²)（同点 1.235266、−2.673884）逐位一致；q4 对 (1/2)e^(x²)、e^(x²)、2e^(x²)、(1/2)e^(2x) 求数值导数，只有 (1/2)e^(x²) 与 x e^(x²) 一致（x=0.7 处 1.142621、x=1.6 处 20.697308）；q1 按 dφ(x)=φ′(x)dx 核对四个选项能否化为 f(u)du；q2 用 x=t³ 在 t=0 处 ψ′=0 说明反函数不可导；q5 逐条判定。",
-    "result": "5题答案与解析复核一致：q1→[0]、q2→[1]、q3→[2]、q4→[3]、q5→[0,1,2]；四选项互异；单选4题覆盖 0/1/2/3 四个位置，多选1题，与答案数一致；五题全部落在「第一类与第二类换元的条件」小节范围内。",
+    "method": "本轮逐题独立复算（Python 3.14，build/p2r43/verify_math.py）：q1 对四个候选式逐个写出 dφ 并与被积式中除 f(·) 外的因子对照——u=x² 时 du=2x dx 与 ∫f(x²)·2x dx 的微分部分一致；u=sin x 时 du=cos x dx 与 ∫f(sin x)cos x dx 一致；∫f(x)e^(x/2)dx 若要凑出 du 需 φ′=e^(x/2)，积分得 φ=2e^(x/2)，此时内层不是 x，故不可换；∫f(x³)dx 取 u=x³ 时 du=3x²dx，被积式中无 x² 因子。q3 用中心差分求导回验：2e^(x²+x) 的数值导数在 x=0.7/1.6/−0.4 处分别为 15.7779898 / 538.2007898 / 0.3146511，与被积函数 (4x+2)e^(x²+x) 的同点值逐位一致；三个错项的导数分别为 3.287081 / 13.148325 / 3.264632（x=0.7 处），均与被积函数不符。q4 逐点检查 ψ′：x=t³ 在 [1,2] 上 3t²≥3≠0 且严格单调；x=t³ 在 [−1,1] 上 ψ′(0)=0；x=sin t 在 [0,π] 上 cos(π/2)=0 且该点在区间内；x=t² 在 [−1,1] 上不单调（数值逐点比较给出 False）。q5 逐条按定义判真伪：φ′≡0 ⇒ φ 为常函数 ⇒ 被积函数恒为 0 ⇒ 原函数为常数（真）；第二类换元合法性只取决于反函数是否存在且可导，与被积函数在该点是否有界无关（假）。q2 为逐字保留题，答案 [1] 未动，其反例 x=t³ 在 t=0 处 ψ′=0 的结论与 q4 的复算一致。",
+    "result": "五题答案与解析复核一致：q1→[0,2]、q2→[1]、q3→[0]、q4→[0]、q5→[0,1]；四选项互异；单选 3 题、多选 2 题，选项文字与 answers 一致；五题全部落在第9讲「第一类与第二类换元的条件」小节范围内，未引入三角代换的具体积分技巧、定积分换元与分部积分。",
     "unverifiedFacts": [
       "张宇分册第9讲本小节的页码与例题编号未核实，manifest 留空",
       "「第一类与第二类换元的条件」在纸书中的段落划分以用户所购版本目录为准",
-      "配套练习需做12道，具体题号以用户所购版本为准，未预写题号"
+      "配套练习需做12道，具体题号以用户所购版本为准，未预写题号",
+      "q4 中「sin t 在 [0, π] 上严格单调」按 cos t ≥ 0（仅在 t=π/2 处为 0）判定，为解析式结论，未做浮点逐点比较"
     ]
   },
   "prewritten": true,

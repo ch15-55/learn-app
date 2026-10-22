@@ -4,8 +4,8 @@
   "taskId": "h6:cs-091#r2",
   "assessmentId": "assess-h6-2027-04-20-cs-091-r2-v1",
   "nodeId": "cs-091",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本轮回看「最短路径」的适用条件与易混点，题稿覆盖 Dijkstra 因负权失效的具体条件、Floyd 允许负权但不允许负权回路的边界、两算法的代价与源点数、Floyd 三重循环的语义，角度档位 2（成立条件与前提），图与矩阵与基础稿 h6-2027-02-06-cs-091-s0 全部换新。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：五题逐题盲解复核后重写，卷内分工重排。q1 换成 4 顶点负权图，除 v2 的过早确定外还让 v4 的距离同时出错，必须区分「算法输出」与「真实最短距离」；q2 换成新的 4 阶距离矩阵并改问 k=2 轮之后的中间值 d[1][3]，考 Floyd 最外层 k 的中转语义；q3 改为具体含负权回路的 4 顶点图上的多选判断，干扰项分别对应「能正确求解」「改权即可」；q4 改为场景选算法题（8 顶点、任意两点、含负权弧但无负权回路）；q5 改为机制推演多选，逐轮推进 Floyd 得 d[1][4]=1 并判循环次序不可交换。范围指纹不变（同一天、同一个小节，只换题目不改范围）。",
   "scope": {
     "fingerprint": "81fe7a1045fe",
     "scopeVersion": "v1",
@@ -27,77 +27,101 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说明 Dijkstra 因负权边失效的具体机制：顶点被过早确定后无法回改" },
-    { "id": "G2", "text": "说明 Floyd 的适用边界：允许负权边、不允许负权回路" },
-    { "id": "G3", "text": "区分单源与全源，说明两种算法的代价 O(V²) 与 O(V³)" },
-    { "id": "G4", "text": "解释 Floyd 三重循环的语义：最外层枚举中转顶点 k" }
+    {
+      "id": "G1",
+      "text": "说明 Dijkstra 因负权边失效的具体机制：顶点被过早确定后无法回改"
+    },
+    {
+      "id": "G2",
+      "text": "说明 Floyd 的适用边界：允许负权边、不允许负权回路"
+    },
+    {
+      "id": "G3",
+      "text": "区分单源与全源，说明两种算法的代价 O(V²) 与 O(V³)"
+    },
+    {
+      "id": "G4",
+      "text": "解释 Floyd 三重循环的语义：最外层枚举中转顶点 k"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-04-20-cs-091-r2-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照中 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本轮为预计二轮，基础轮尚未确认完成，按规范不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-20-cs-091-r2-q2",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
+      "fusionReason": "未融合：设备快照中 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本轮为预计二轮，基础轮尚未确认完成，按规范不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-20-cs-091-r2-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
+      "fusionReason": "未融合：设备快照中 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本轮为预计二轮，基础轮尚未确认完成，按规范不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-20-cs-091-r2-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
+      "fusionReason": "未融合：设备快照中 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本轮为预计二轮，基础轮尚未确认完成，按规范不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-20-cs-091-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "fusionReason": "未融合：设备快照中 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本轮为预计二轮，基础轮尚未确认完成，按规范不能当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮回看范围（数据结构 → 最短路径，适用条件与易混点）自编；负权反例图与 4 阶距离矩阵均为自拟数据，未引用纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "写临时 Python 脚本（v13_t10.py）真实执行：对负权图 v1→v2=1、v1→v3=2、v3→v2=−2 跑 Dijkstra，输出 dist[v2]=1（真实 2−2=0），确认「过早确定后无法回改」；对 4 阶初始矩阵（0 9 ∞ 21 / ∞ 0 6 ∞ / ∞ ∞ 0 3 / 12 ∞ ∞ 0）逐轮跑 Floyd，打印每一轮后的第 1 行，得 k=2 时 d[1][3]=15、k=3 时 d[1][4]=18、最终矩阵第 1 行为 0、9、15、18；另对含负权回路的三顶点图（v1→v2=1、v2→v3=−3、v3→v1=1）跑 Floyd，对角线出现 −1、−1、−2，确认负权回路的检测信号。",
-    "result": "脚本输出与题稿一致：q1 Dijkstra 输出 1、真实 0；q2 d[1][4]=18（干扰 21、15、30 分别对应直达、停在中途、绕一圈）；q3 不能处理含负权回路的图；q4 正确表述为「Floyd 允许负权边但不允许负权回路，O(V³)」；q5 正确项 A、B、C，错误项为「两者对负权限制相同」",
+    "method": "写临时 Python 脚本（build/p2r40/verify_u4.py）真实执行，不靠手工推演：q1 用自写 Dijkstra（含已确定顶点不再更新）跑 4 顶点图，得确定次序 v1(0)、v2(1)、v3(2)、v4(4)，输出 dist=[0,1,2,4]；再用 Bellman-Ford 复核真实最短距离=[0,0,2,3]。q2 用 Floyd 逐轮打印矩阵：k=1 后 d[4][2]=6；k=2 后 d[1][3]=7、d[4][3]=9；k=3 后 d[2][4]=8；k=4 后 d[2][1]=10、d[3][1]=7。q3 对含负权回路的 4 顶点图跑 Floyd，k=3 后对角线出现 −1、−1、−2；并核对 v4 的出弧集合为空、回路 v1→v2→v3→v1 权值合计为 −1。q5 对 v1→v2=1、v2→v3=−1、v3→v4=1、v1→v4=5 逐轮跑 Floyd：k=2 后 d[1][3]=0，k=3 后 d[1][4]=1；并用同一脚本跑 Dijkstra 与 Bellman-Ford 作对照。",
+    "result": "脚本输出与题稿一致：q1→[1]（算法输出 v2=1、v4=4，真实 0 与 3）；q2→[0]（k=2 轮后 d[1][3]=7）；q3→[0,3]（负权回路使对角线出现负值；v4 无出弧故 d[4][1]=∞）；q4→[3]（Floyd 一次运行得全源、O(V³)、允许负权弧只禁负权回路）；q5→[0,1]（d[1][4]=1；该图无回路故无负权回路）；单选 3 题、多选 2 题，与答案数一致；四选项互异；长度泄答比 q1 1.14、q2 1.13、q3 1.12、q4 1.08、q5 1.51，全部 ≤1.6。",
     "unverifiedFacts": [
       "王道指南「Floyd 及负权限制」小节的页码与例题题号未核实，manifest 留空",
       "该节点在纸书中的小节切分以用户所购版本目录为准"

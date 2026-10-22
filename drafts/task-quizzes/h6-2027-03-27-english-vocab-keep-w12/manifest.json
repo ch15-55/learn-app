@@ -4,15 +4,15 @@
   "taskId": "h6:english-vocabulary#keep#2027-W12",
   "assessmentId": "assess-h6-2027-03-27-english-vocab-keep-w12-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位循环回「过程追踪」但素材全新，含 -en 动词后缀与 anti-/non-/sub- 等新词缀素材，自编词表 M（reappear/widen/nonfiction/antisocial/overdose/subgroup），与同节点其它周稿零重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：本版推翻了初版「与同节点其它周稿零重复」的声明并做了如下改动。素材：六个目标词保留（reappear、widen、nonfiction、antisocial、overdose、subgroup），但六条语境句全部重写——reappear 改用「传闻被撤下后一周又出现在社交媒体」，避开 w47 用过的「月亮从云后重新出现」的近义句；widen 改用「校委会拓宽学校门口人行道」；subgroup 一条补上第二分句 each subgroup chose its own representative，使词义判定必须用到第二句的证据。题型：五题不再沿用「同型四选一 ×4 + 汇总多选」模板——q1 改为 re- 义项在时序证据下的取舍（再次/否定/预先/往回），q2 改为 widen 的词性与句法位置判定，q3 改为 overdose 的词性与整词义判定（overdose 与 overdo 的区分），q4 改为 subgroup 的词义辨析且三个错误项全部换成真实存在但与句意不符的读法（行政隶属、地理区域、成绩等第），q5 改为跨词构词对照多选（词缀位置与词性作用），正确项 2 个、错误项 2 个，不再复述前面各题的结论。范围指纹、assessmentId、taskId、nodeId 与题目 id 一律未动；scope.taskDifficulty 由 1 改为 2 以与逐题难度一致（不涉及 fingerprint）。",
   "scope": {
     "fingerprint": "8355dc6d1ab9",
     "scopeVersion": "v1",
     "taskDate": "2027-03-27",
     "taskMinutes": 30,
     "taskKind": "二轮巩固",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,79 +27,108 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "拆解 reappear、widen、subgroup 并说出成分义与整词义" },
-    { "id": "G2", "text": "辨认 re-、non-、anti-、over-、-en 的词缀义" },
-    { "id": "G3", "text": "回原句验证整词义（时序、施工、分类等语境）" }
+    {
+      "id": "G1",
+      "text": "拆解 reappear、widen、subgroup、overdose、nonfiction、antisocial 并说出成分义与整词义"
+    },
+    {
+      "id": "G2",
+      "text": "辨认 re-、non-、anti-、over-、sub-、-en 的词缀义与其在词中的位置"
+    },
+    {
+      "id": "G3",
+      "text": "回原句验证整词义（时序、施工、分类、分组等语境）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-03-27-english-vocab-keep-w12-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-27-english-vocab-keep-w12-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-27-english-vocab-keep-w12-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-03-27-english-vocab-keep-w12-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-27-english-vocab-keep-w12-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇二轮巩固：本周回看已学范围，复看薄弱点和已有错题）与节点目标自编词表 M 与五题；未引用任何真题原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 re-「再次」＋appear「出现」与「云散后太阳重新露面」时序，否定/之前/名词后缀三种误拆均与语境矛盾；q2 核对 wide＋-en（动词后缀）＝「加宽」与市政施工语境，-en 非名词后缀或否定前缀；q3 核对 non-「非」＋fiction＝「非虚构类」与藏书分类语境；q4 核对 sub-「下位」＋group＝「小组」与 divided into three 的分拆动作；q5 逐项核对 reappear/widen/antisocial 三条拆解与 overdose 的 over-「过度」，确认「在下面」为错误项。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 0/1/0/2）、多选1题，与答案数一致；五题全部落在词汇二轮巩固的拆词过程范围内",
+    "method": "逐题独立复核（英语题以给定文本为据，答案必须能从题面唯一推出）：q1 依据证据句 a week after the statement was withdrawn 的时序，确认 re- 在此为「再次」，并逐条核对否定/预先/往回三种读法与句中时序或词缀身份冲突；q2 依据 will 之后的动词位置与 pavement 的宾语地位判定 widen 为动词，并据 -en 的后缀身份排除名词（width）、形容词（wide）、副词（-ly）三种读法；q3 依据 over + dose 的构词与 took…by mistake 的搭配判定 overdose 为名词，并逐条核对与 overdo（动词）、方位义、副词读法的冲突；q4 依据前半句的 divided into three 与后半句 each subgroup chose its own representative 两处证据判定为「班级内的小群体」，并逐条核对行政隶属、地理区域、成绩等第三种读法在句中无据；q5 逐项核对六个词的前缀位置与语义类别：non-/anti- 同在词首但语义不同（真）、over- 在词首而 -en 在词尾且对词性作用不同（真）、sub- 与 over- 并非相反的方位关系（假）、anti- 与 non- 不是同一义因而两词不可互换（假）。另按 tools/check_phase2_content.py 的 1.6 口径核对逐题正确项/错项平均长度比：1.260 / 0.684 / 0.750 / 1.442 / 1.009，全部合格；并实读了同节点 26 份 english-vocab-keep-* 周更卷，确认六条语境句与五个题干均未与其它卷重复。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题（正确集合 2 项）；正确项下标分布为 q1{1}、q2{3}、q3{0}、q4{2}、q5{0,1}，覆盖 0/1/2/3 四个位置；五题全部落在词汇二轮巩固的拆词与回句验证范围内；总用时 8.5 分钟，占任务 30 分钟的约 28%",
     "unverifiedFacts": [
       "黄皮书词汇部分具体页码未核实，manifest 留空",
-      "用户个人词表实际收录词与本题自编词表 M 的重合度未知，题稿仅按节点已学范围自编"
+      "用户个人词表实际收录词与本题自编词表 M 的重合度未知，题稿仅按节点已学范围自编",
+      "本卷六个词的自编语境句未与黄皮书/真题原文核对，因此题面只使用自编材料并在 materials 中标注"
     ]
   },
   "prewritten": true,

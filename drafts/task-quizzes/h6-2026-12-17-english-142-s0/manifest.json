@@ -4,8 +4,8 @@
   "taskId": "h6:english-142#0",
   "assessmentId": "assess-h6-2026-12-17-english-142-s0-v1",
   "nodeId": "english-142",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步为「图画作文与论证」基础轮小步1，题稿只测描述、寓意、论证与行动建议四部分的功能与边界，不测应用文写作（english-141）与真题限时训练（english-143）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：当日只读范围不变，仍只测「图画作文与论证」小节的描述、寓意、论证与行动建议四部分，不测应用文写作（english-141）与真题限时训练（english-143）。素材仍是同一段自编图片描述（非真题原图），已在每题题干中写明。五题全部实质重写：q1 由「描述段应当是什么」的功能复述改为四句候选首句的取舍判断——正确项只写可见要素，三个错项分别是「先给评价」「由细节直接跳到寓意」「凭空推测」；q2 由「细节的用法规范」改为四条候选寓意的筛选——两条正确项各自对应一处画面细节（灯、写着「坚持」的笔记本），两个错项分别是「与细节无关的泛论」与「与画面矛盾」；q3 由「论证段写法复述」改为对一段具体论证的诊断，三个错项是删例证、改语体、加字数三种无效修改建议；q4 由「结尾段规范复述」改为四条候选建议的筛选，正确项须同时满足「回扣寓意」与「可执行」；q5 由「四段结论的汇总复述」改为对一份提纲的分段归属与段内标准诊断，两个错项分别错在忽略了描述段的存在与把「属于结尾段」等同于「建议可执行」。",
   "scope": {
     "fingerprint": "115757951df1",
     "scopeVersion": "v1",
@@ -27,80 +27,105 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "描述段客观交代可见要素，不虚构图中没有的关键人物" },
-    { "id": "G2", "text": "寓意由画面细节自然引出，有据可依" },
-    { "id": "G3", "text": "论证段以理由和例证支撑寓意，不脱靶" },
-    { "id": "G4", "text": "结尾段回扣寓意并给出切实可行的行动建议" }
+    {
+      "id": "G1",
+      "text": "描述段客观交代可见要素，不虚构图中没有的关键人物"
+    },
+    {
+      "id": "G2",
+      "text": "寓意由画面细节自然引出，有据可依"
+    },
+    {
+      "id": "G3",
+      "text": "论证段以理由和例证支撑寓意，不脱靶"
+    },
+    {
+      "id": "G4",
+      "text": "结尾段回扣寓意并给出切实可行的行动建议"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-17-english-142-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-17-english-142-s0-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-17-english-142-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-17-english-142-s0-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-17-english-142-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（英语一 → 图画作文与论证：描述、寓意、论证与行动建议）与节点目标自编；sharedText 为自编图片描述并已标注非真题原图，未引用任何纸书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题复核：q1 核对描述段功能边界，对照节点核对点「图画描述应先准确交代可见要素」；q2 核对细节→象征义的提炼路径与三种误用；q3 核对论证段理由—例证—寓意的对应关系；q4 核对结尾段回扣寓意＋可行建议的功能；q5 逐项判定，确认错误项「描述段可虚构情节」与可见要素要求矛盾。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「图画作文与论证」小节范围内",
+    "method": "逐题独立复核，答案只以本题给出的素材与文本为据（素材为自编图片描述，非真题原图）：q1 把四个候选首句逐句与素材对照，核对是否只含「人物 / 动作 / 场景 / 物件」四类可见要素，并逐个写出越界类型（先评价、跳到寓意、凭空推测）；q2 把四条候选寓意逐条与素材细节对应：灯对应「知识为人指路」，写着「坚持」的笔记本对应「长期坚持」，而「环境比在家更合适」无画面依据、「买不起书」与伸手取书的动作矛盾；q3 逐句核对所给论证段的主张（对自己许下的承诺非常重要）与两条理由（人人赶时间、公交拥挤）是否指向同一件事，并确认三个错项都是不触及支撑关系的无效建议；q4 用「回扣寓意」「具体可执行」两条判据逐条筛四条建议；q5 把提纲四句逐句归到描述 / 寓意 / 论证 / 结尾四段，再逐句检查段内标准（论证要例证、结尾要可执行）。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 2 题、多选 3 题（q2、q4、q5 各 2 个正确项），与答案数一致；五题的正确项下标合起来覆盖 0、1、2 三个位置，单选题落在 0；五题全部落在当日「图画作文与论证」小节范围内；每题所用素材与文本均在题干中完整给出，可独立作答。",
     "unverifiedFacts": [
       "黄皮书中图画作文对应的具体真题年份与题号未核实，manifest 留空",
-      "「图画作文与论证」小节在纸书中的准确段落划分以用户所购版本目录为准"
+      "「图画作文与论证」小节在纸书中的准确段落划分以用户所购版本目录为准",
+      "素材为自编图片描述，非真题原图；所给英文论证段为自编，非真题原文"
     ]
   },
   "prewritten": true,

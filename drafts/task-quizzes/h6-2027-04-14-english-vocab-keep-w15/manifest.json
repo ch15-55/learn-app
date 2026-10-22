@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W15",
   "assessmentId": "assess-h6-2027-04-14-english-vocab-keep-w15-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为词汇学习线二轮巩固（周保持）的第23份同节点稿，按角度档位分工取「典型错误辨析」档：只测形近/音近易混词对（accept-except、advice-advise、principal-principle）的区分，词表 F 为全新素材，与前 22 份稿无重合词。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：本任务仍是词汇学习线二轮巩固（周保持）的第 23 份同节点稿，角度档位仍为「典型错误辨析」，素材仍是自编词表 F 六句（与同节点其它 28 份周卷零词面重合，已由阶段一全量比对确认），不新增用户错题、不升级三轮。五题全部实质重写：q1 由「accept 的义项四选一」改为给前缀线索（ac- 加以 / ex- 离开）后由构词推出两个词的词义方向；q2 由「except 的义项四选一」改为互换检验，要求同时用到 accept 与 except 两个义项，并把「词义错位」与「语法不成立」两种误判分开；q3 由「advice 的词性」改为 advice / advise 的词性、句型与可数性四项判断；q4 由「principal 与 principle 的说法汇总」改为词性、词义与替换检验四项判断；q5 由「词表第 5、6 句的三真一假复述」改为两组词尾线索的自查（词尾—词性—可否互换），并把原先只在解析里出现、题干无从作答的第 5、6 句直接写进题干与选项。",
   "scope": {
     "fingerprint": "63d973a0bcee",
     "scopeVersion": "v1",
@@ -27,80 +27,105 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能区分 accept（接受）与 except（除……之外）的词义方向" },
-    { "id": "G2", "text": "能凭词尾拼写与句法位置区分 advice（名词）与 advise（动词）" },
-    { "id": "G3", "text": "能区分 principal（形容词「主要的」/名词「校长」）与 principle（名词「原则」）" },
-    { "id": "G4", "text": "能按二轮巩固要求复看薄弱点与已有错题，不编造错题、不升级三轮" }
+    {
+      "id": "G1",
+      "text": "能区分 accept（接受）与 except（除……之外）的词义方向"
+    },
+    {
+      "id": "G2",
+      "text": "能凭词尾拼写与句法位置区分 advice（名词）与 advise（动词）"
+    },
+    {
+      "id": "G3",
+      "text": "能区分 principal（形容词「主要的」/名词「校长」）与 principle（名词「原则」）"
+    },
+    {
+      "id": "G4",
+      "text": "能按二轮巩固要求复看薄弱点与已有错题，不编造错题、不升级三轮"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-04-14-english-vocab-keep-w15-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-14-english-vocab-keep-w15-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-14-english-vocab-keep-w15-q3",
-      "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-04-14-english-vocab-keep-w15-q4",
-      "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-04-14-english-vocab-keep-w15-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3", "G4"],
+      "currentGoals": [
+        "G2",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；词表 F（accept/except/advice/advise/principal/principle 六条语境句）为自编，非用户当日真题文章与个人词表",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核易混词对：q1、q2 交叉核对 accept「接受」与 except「除外」的词义方向，确认互换后两句分别与「读两遍合同」「every day」语境矛盾；q3、q4 核对 -ice 名词 / -ise 动词词尾规律，并核对句法位置（gave 后宾语位 / 谓语位带宾语与不定式）；q5 核对第5句 principal 作定语形容词、第6句 principle 作名词，错误项「只能作名词」被第5句直接证伪。五题共用词表 F，三对易混词均为词典标准义项对照。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项下标覆盖 0/1/2 三个位置；五题全部落在当日「二轮巩固 · 词汇」范围内",
+    "method": "逐题独立复核（答案只以题干给出的语境句与已给出的线索为据，材料为自编、非真题原文）：q1 用题干给的前缀线索（ac- 加以 / ex- 离开）逐项推出 accept 与 except 的词义方向，并核对每个错项的错误路径；q2 做互换检验：把句 (2) 的 except 换成 accept，逐字核对 every day 的「天天」与换后读法「每天接受开门」自相矛盾，同时确认「替换后语法仍成立、错的是词义方向」这一判断；q3 逐句核对 advice / advise 的词性（−ice / −ise 词尾 + 宾语位 / 谓语位）、advise + 宾语 + 不定式句型，以及 advice 作「建议、忠告」时不可数；q4 逐句核对 principal 在第 5 句作定语形容词、principle 在第 6 句作名词，并做替换检验（principal ↔ principle 不可换）；q5 合并核对两组词的词尾线索与句中成分，并逐一验证两个错项所声称的「可互换」在具体句子里不成立。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 2 题、多选 3 题（q3、q4、q5 各 2 个正确项），与答案数一致；五题的正确项下标合起来覆盖 0、1、2 三个位置，单选题落在 0 与 1；五题全部落在当日「二轮巩固 · 词汇」范围内；五题所用证据句均在题干中完整给出，可独立作答。",
     "unverifiedFacts": [
       "黄皮书具体页码与真题文章未核实，manifest 留空",
-      "本周实际已学词目与已有错题以用户复习记录为准，本稿按巩固任务通用方法设计，不指定具体错题"
+      "本周实际已学词目与已有错题以用户复习记录为准，本稿按巩固任务通用方法设计，不指定具体错题",
+      "词表 F 六句为自编语境句，ac- / ex- / −ice / −ise / −al / −le 等构词线索已在题干中给出，不依赖教材里的词源讲解"
     ]
   },
   "prewritten": true,

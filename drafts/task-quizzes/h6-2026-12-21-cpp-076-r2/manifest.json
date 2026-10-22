@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-076#r2",
   "assessmentId": "assess-h6-2026-12-21-cpp-076-r2-v1",
   "nodeId": "cpp-076",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；按角度档位第 2 份只测适用条件与前提：聚合初始化的成员可见性前提、struct/class 默认权限、未初始化成员值不确定、点号与箭头的选用；素材与同节点 s0 稿全部不同。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：五题全部重做，每一项判断都用 g++ 8.1.0 -std=c++17 -Wall -Wextra 实编译核对，解析中给出实测报错原文与运行输出。q1 由「加 private 成员后是否还能编译」改为「怎样改才能同时满足合法、z 仍私有、a.x=2、a.y=3」，四个选项分别对应删标号、补公有构造函数、加默认成员初始化器、改写成 class 四条改法，实测确认只有补公有构造函数一条同时满足三项要求。q2 由「背 struct 默认 public、class 默认 private」改为场景选用题：要求「字段外部可读写」且「能用 {id, score} 做聚合初始化」，四个候选定义分别被默认权限、用户提供的构造函数、private: 标号范围三条规则排除，并已排除 class 加 public: 造成的双解（该写法实测同样是聚合类型，会造成两个正确答案，故未采用）。q3 由「读一个未初始化成员」升级为「未初始化成员流入计算」，四个选项分别是值不可依赖、恒为 1、编译失败、必定崩溃，实测编译通过但给出 -Wuninitialized 告警，运行输出恰为 z=1，解析据此说明「恒为 1」不成立（该次输出只是栈残留）。q4 由「对象用点号、指针用箭头」升级为含对象、对象指针、指针的指针与数组的场景，四个选项分别给出表达式与求值结果，实测输出 p->y=2、(*pp)->y=2、arr[1].y=8、(*p).x=1，唯一取到 6 的是 arr[0].y；同时实测确认 arr->y 合法（数组名退化为指针），故未把它当作非法干扰项。q5 由「三句结论复述」改为四段代码逐条判定（两真两假），考查花括号列表的赋值用法、未列出成员的值初始化、圆括号与花括号不等价、同名对象重复声明报错。范围指纹、assessmentId、taskId、nodeId 与题目 id 一律未动。",
   "scope": {
     "fingerprint": "98b34189c8a6",
     "scopeVersion": "v1",
@@ -27,79 +27,100 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "明确聚合初始化 {a,b} 的适用前提：成员无 private/protected 标号" },
-    { "id": "G2", "text": "分清 struct 与 class 的默认成员访问权限及选用依据" },
-    { "id": "G3", "text": "掌握成员访问方式的前提（对象点号/指针箭头）与未初始化成员值不确定的边界" }
+    {
+      "id": "G1",
+      "text": "明确聚合初始化 {a,b} 的适用前提：成员无 private/protected 标号"
+    },
+    {
+      "id": "G2",
+      "text": "分清 struct 与 class 的默认成员访问权限及选用依据"
+    },
+    {
+      "id": "G3",
+      "text": "掌握成员访问方式的前提（对象点号/指针箭头）与未初始化成员值不确定的边界"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-21-cpp-076-r2-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-21-cpp-076-r2-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-21-cpp-076-r2-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-21-cpp-076-r2-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-21-cpp-076-r2-q5",
       "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（二轮回看「结构体与对象」适用条件和易混点）与节点目标自编；q1 的「成员含 private 后 P a{2,3} 编译失败」已用 g++ -std=c++17 实编译验证（报错 no matching function for call to 'P::P'）；未引用教材原文，不冒充原题",
     "materials": null
   },
   "independentReview": {
-    "method": "q1 写 struct P{int x; int y; private: int z;}; 与 P a{2,3}; 用 g++ -std=c++17 实编译，确认报错，答案据此定为「无法通过编译」；q2 对照 struct 默认 public、class 默认 private 的语言规则，并与 s0 示例可编译事实互证；q3 按局部对象不自动清零的规则判为「值不确定」类别，不伪造输出值；q4、q5 逐项按访问规则判定",
-    "result": "q1 实编译确认 {2,3} 写法报错，与答案一致；q3 判定为「值不确定」类别而非具体输出，符合「不伪造确定输出」规范；四选项互异，单选 4 题、多选 1 题与答案数一致；五题全部落在结构体与对象的适用条件与易混点上",
+    "method": "逐题独立编译复核（g++ 8.1.0，命令 g++ -std=c++17 -Wall -Wextra <file> -o <exe>，复核脚本见 build/p2r40/p2/cpp076_ok.cpp、cpp076_ok2.cpp、cpp076_ok3.cpp、cpp076_fail.cpp）：q1 逐条编译四种改法——原定义 P a{2,3} 报 no matching function for call to 'P::P(<brace-enclosed initializer list>)'；补公有构造函数 P(int a,int b): x(a), y(b) {} 后编译通过，运行输出 a.x=2 a.y=3；加 int z = 0; 后仍报同一错误；改写成 class P { public: ...; private: int z; }; 后仍报同一错误。q2 逐条编译四个候选定义——struct 版 Student s{1,2.5} 通过并输出 s.id=1 s.score=2.5；class 默认私有版报 no matching function for call to 'Student::Student(<brace-enclosed initializer list>)'；带用户构造函数版编译通过但已非聚合（{1,2.5} 走构造函数）；private: 版外部访问与聚合初始化均不成立。另实测 class Student { public: int id; double score; }; Student s{1,2.5} 也编译通过并输出 id=1、score=2.5，确认该写法会造成双解，故未列入选项。q3 编译 P p; int z = p.x + 1; 得到告警 'p.P::x' is used uninitialized in this function [-Wuninitialized]，程序运行输出 z=1（栈残留，非语言保证）。q4 编译运行输出 p->y=2、(*pp)->y=2、arr[1].y=8、(*p).x=1，据此 arr[0].y=6；另实测 arr->y 编译通过（数组名退化为指针），故不作为非法干扰项；p.x 编译报 request for member 'x' in 'p', which is of pointer type 'Point*' (maybe you meant to use '->' ?)。q5 实测 P a{2,3} 输出 a.x=2 a.y=3；a = {4,5} 的赋值形式编译通过并输出 a.x=4 a.y=5；P e{2} 输出 e.x=2 e.y=0 并给 -Wmissing-field-initializers 告警；P f(1,2) 报 no matching function for call to 'P::P(int, int)'；重复声明 P a{4,5} 报 redeclaration of 'P a'。另按 tools/check_phase2_content.py 的 1.6 口径核对逐题正确项/错项平均长度比：0.975 / 0.695 / 1.206 / 1.172 / 1.012，全部合格。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题（正确集合 2 项）；正确项下标分布为 q1{1}、q2{0}、q3{0}、q4{0}、q5{0,1}，覆盖 0/1 为主；五题全部落在「结构体与对象」的适用条件与易混点范围内；总用时 9.5 分钟，占任务 15 分钟的约 63%",
     "unverifiedFacts": [
-      "自选入门教材的具体章节页码未核实，manifest 留空",
-      "cppreference 中文文档为在线文档，无固定页码"
+      "cppreference 中文文档与自选入门教材的具体章节与页码未核实，manifest 留空",
+      "本机 g++ 为 8.1.0（MinGW-w64），仅支持到 C++17；本卷所有结论均在 -std=c++17 下实测，其它标准版本的措辞可能略有差异"
     ]
   },
   "prewritten": true,

@@ -5,98 +5,97 @@
   "questions": [
     {
       "id": "h6-2027-02-04-english-140-r2-q1",
-      "prompt": "翻译一道句子题时，规范的解题步骤应当是：",
+      "prompt": "翻译素材第 1 句 “Not every student who studies hard passes the exam easily.” 时，按「结构分析→词义选择→中文表达」三步处理，正确的是（  ）",
       "options": [
-        "先拆清句子主干与修饰关系，再在语境中确定词义，最后按中文习惯重组表达",
-        "先按词典第一个义项逐词直译，再严格按英文语序排成中文",
-        "先凭语感写成中文，句子结构等到写不下去时再回头分析",
-        "先只抓关键词的意思，主干与修饰关系不必单独分析"
+        "先凭 passes 的常见义译成「通过」，再据这个译法反推主干与定语从句该在哪里断开",
+        "先定主干与定语从句，再定 passes「通过」、easily「轻松地」，最后按中文语序重组表达",
+        "先按中文习惯把整句直接写成通顺的中文，再回头补出主干成分与各层修饰关系",
+        "三个环节可以同时进行：一边查词义一边定结构，不必先单独完成结构分析这一步"
       ],
       "answers": [
-        0
+        1
       ],
-      "explanation": "翻译的核心工作是三步：先做结构分析，找出主谓宾和各层修饰关系；再做词义选择，结合语境在多个义项中锁定最贴切的一个；最后做中文表达，按中文的语序和习惯重组，而不是照搬英文结构。「先按词典第一个义项逐词直译，再严格按英文语序排成中文」这一项错：词典首义常常不合语境，逐词直译加照搬英文语序正是翻译腔的两大来源；「先凭语感写成中文，结构写不下去再回头分析」这一项错：结构分析是起点，语感先行会把主从关系理错，事后补救容易漏译或错译；「先只抓关键词的意思，主干与修饰关系不必单独分析」这一项错：只对关键词不管结构，修饰关系挂错对象后整句意思会偏。当前知识起作用的一步：把翻译拆成结构分析、词义选择、中文表达三个环节，并按顺序执行。复习定位：「翻译」小节 · 结构分析（节点目标：结构分析、词义选择与中文表达）；任选一句做过的翻译题，先把主干和修饰关系用括号标出来再动笔。",
+      "explanation": "正确推导：把三步套到素材第 1 句上。结构分析——主干是 Not every student … passes the exam easily（主语 Not every student、谓语 passes、宾语 the exam，easily 为状语），who studies hard 是修饰 student 的定语从句；词义选择——passes 在此取「通过（考试）」，hard 在从句中取「刻苦地」，easily 取「轻松地」；中文表达——按中文语序重组为「并非每个刻苦学习的学生都能轻松通过考试」，否定与数量范围都保住。因此「先定主干与定语从句，再定 passes「通过」、easily「轻松地」，最后按中文语序重组表达」这一项为真。「先凭 passes 的常见义译成「通过」，再据这个译法反推主干与定语从句该在哪里断开」这一项错在颠倒了依赖顺序：结构分析是词义选择的前提，主干与从句边界先定下来，passes、hard、easily 的取舍才有判断范围；先定词义再反推结构正是本节点列出的易错路径。「先按中文习惯把整句直接写成通顺的中文，再回头补出主干成分与各层修饰关系」这一项错在把语感先行当成方法：中文先行容易把 Not every 的部分否定和 who studies hard 的修饰对象处理错，事后补救容易漏译或错译。「三个环节可以同时进行：一边查词义一边定结构，不必先单独完成结构分析这一步」这一项错在否定了三步之间的依赖：结构分析没做完，词义选择就没有判断范围（passes 后面接的是 the exam 还是别的成分），中文表达更无从重组。当前知识起作用的一步：把「结构分析→词义选择→中文表达」当作有先后依赖的固定次序执行，而不是一句泛泛的做题建议。复习定位：「翻译」小节 · 结构分析（节点目标：结构分析、词义选择与中文表达）；拿素材第 1 句先标主干与定语从句，再写词义取舍，最后写出中文并核对否定与数量。",
       "materials": {
         "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
-        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The proposal that the committee delayed until all members had submitted their reports was finally passed.\n3. More than one factor contributed to the decline in sales.\n4. Not every student who does not attend the review session can pass the final exam.\n5. 某同学的译文（自编示例，用于改译练习）：每个用功的学生都轻松通过了考试；委员会通过的提案直到所有成员都提交了报告才获通过；不止一个因素促成了销售下滑。",
         "note": "自编语境句，非用户当日真题文章；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-02-04-english-140-r2-q2",
-      "prompt": "翻译素材第 1 句 “Not every student who studies hard passes the exam easily.” 中，not every 的含义与译法应当是：",
+      "prompt": "翻译素材第 4 句 “Not every student who does not attend the review session can pass the final exam.” 时，下列译文正确的是？",
       "options": [
-        "所有刻苦学习的学生都不容易通过考试，整句全盘否定",
-        "并非每个刻苦学习的学生都轻松通过考试，保留部分否定的量",
-        "每个刻苦学习的学生都能通过考试，只译肯定部分",
-        "有些不刻苦的学生反而轻松通过，把否定对象换到不刻苦者身上"
+        "并非每个不参加复习会的学生都能通过期末考试",
+        "所有不参加复习会的学生都能通过期末考试",
+        "并非每个参加复习会的学生都能通过期末考试",
+        "没有不参加复习会的学生能通过期末考试"
       ],
       "answers": [
-        1
+        0
       ],
-      "explanation": "not every 是部分否定：否定词 not 作用于 every，意思是「并非每一个都」，译文须同时保住否定和数量范围——“并非每个刻苦学习的学生都轻松通过考试”。「所有刻苦学习的学生都不容易通过考试」这一项错：那是全否定（no student 或 every…not 的误解），把「部分不是」扩大成「全都不是」，既丢了原句的量，也加重了否定；「每个刻苦学习的学生都能通过考试」这一项错：为了句子顺口把 not 直接删掉，这正是节点易错点——翻译不得随意删掉否定词；「有些不刻苦的学生反而轻松通过」这一项错：原句根本没有谈论不刻苦的学生，把否定转移到句外的新对象上，条件范围被改变了。当前知识起作用的一步：识别 not＋every 的部分否定结构，并核对译文是否同时保留否定与数量。复习定位：「翻译」小节 · 词义选择（易混点：否定、数量与条件范围的保留）；把 not every / every…not / none 三种情况各译一遍，对比否定范围的差别。",
+      "explanation": "正确推导：素材第 4 句里有两层否定辖域。外层 Not every 对「学生」作部分否定，内层 does not 修饰 attend；句子的意思是：先由 who does not attend the review session 圈定「不参加复习会的学生」这一类人，再由 not every 对这一类人作部分否定。因此「并非每个不参加复习会的学生都能通过期末考试」这一项为真。「所有不参加复习会的学生都能通过期末考试」这一项错在丢掉了外层否定：只保留了定语从句里的 does not，把 Not every 整个删掉，句意由「并非都」放大成「全都」，否定范围被改变。「并非每个参加复习会的学生都能通过期末考试」这一项错在否定辖域错位：句中圈定人群的是「不参加复习会的学生」，译文却把这一类人说成了「参加复习会的学生」，内外两层否定的作用对象被调换，句意正好相反。「没有不参加复习会的学生能通过期末考试」这一项错在把部分否定读成全盘否定：Not every 的字面是「并非每一个都」，不是「一个都没有」；译成「没有……能」就把「部分不是」放大成「全都不是」。当前知识起作用的一步：逐层追踪否定的辖域——先确定定语从句圈出的是哪一类人，再确定 not every 对这一类人作的是部分否定还是全否定。复习定位：「翻译」小节 · 词义选择（易混点：否定、数量与条件范围的保留）；把 not every / not all / every…not / none 四种结构各译一遍并标出否定辖域，再与本题对照。",
       "materials": {
         "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
-        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The proposal that the committee delayed until all members had submitted their reports was finally passed.\n3. More than one factor contributed to the decline in sales.\n4. Not every student who does not attend the review session can pass the final exam.\n5. 某同学的译文（自编示例，用于改译练习）：每个用功的学生都轻松通过了考试；委员会通过的提案直到所有成员都提交了报告才获通过；不止一个因素促成了销售下滑。",
         "note": "自编语境句，非用户当日真题文章；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-02-04-english-140-r2-q3",
-      "prompt": "翻译素材第 3 句 “More than one factor contributed to the decline in sales.” 中，contributed to 的意思是：",
+      "prompt": "翻译素材第 3 句 “More than one factor contributed to the decline in sales.” 时，contributed to 的处理与全句表达，正确的是？",
       "options": [
-        "捐赠、捐助",
-        "抑制、拖累并使之逆转",
-        "促成、是……的原因之一",
-        "如实记录并对外公布"
+        "contributed to 取「捐助」，全句译为「不止一个因素为销售下滑捐出了资金」",
+        "contributed to 取「拖累并扭转」，全句译为「不止一个因素拖住了下滑并使之回升」",
+        "contributed to 取「促成」，全句译为「不止一个因素促成了销售的下滑」",
+        "contributed to 取「促成」，但 more than one 被译成「唯一的因素」"
       ],
       "answers": [
         2
       ],
-      "explanation": "证据句（素材第 3 句）：“More than one factor contributed to the decline in sales.” 宾语是 the decline in sales「销售下滑」，主语是 factor「因素」，因素对结果的关系是「促成」，全句译为“不止一个因素促成了销售的下滑”。「捐赠、捐助」不对：那是 contribute money to the charity 一类对具体钱物的用法，本句宾语是抽象的下滑趋势，不存在捐给谁；「抑制、拖累并使之逆转」不对：句中下滑已经发生，因素是推动它而不是阻止或扭转它，方向说反了；「如实记录并对外公布」不对：contribute 没有公布义，句子也没有任何记录、披露的内容。当前知识起作用的一步：由主语（factor）与宾语（decline）的搭配关系在多个义项中选定位。复习定位：「翻译」小节 · 词义选择；把 contribute to 与 result in、lead to 归为一组「因素→结果」搭配各造一句，注意主语必须是原因的一方。",
+      "explanation": "正确推导：素材第 3 句中，主语 factor「因素」与宾语 the decline in sales「销售下滑」构成「原因→结果」的关系，contribute to 在此取「促成、是……的原因之一」；more than one 表明因素不止一个，不能译成「唯一的因素」。全句应译为「不止一个因素促成了销售的下滑」，故「contributed to 取「促成」，全句译为「不止一个因素促成了销售的下滑」」这一项为真。「contributed to 取「促成」，但 more than one 被译成「唯一的因素」」这一项错在数量范围：more than one 是「不止一个」，译成「唯一」把多因改成单因，与原文相反。「contributed to 取「捐助」，全句译为「不止一个因素为销售下滑捐出了资金」」这一项错在义项：contribute 的「捐赠」义要求宾语是钱或财物（如 contribute money to the charity），本句宾语是 the decline in sales 这一趋势，根本不存在捐给谁。「contributed to 取「拖累并扭转」，全句译为「不止一个因素拖住了下滑并使之回升」」这一项错在因果方向：句中的下滑已经发生（the decline 是既成事实），因素是促成它的一方，译成「扭转」把方向说反了。当前知识起作用的一步：由主语与宾语的搭配关系在 contribute 的多个真实义项中选定「原因→结果」这一支，再据 more than one 校准数量范围。复习定位：「翻译」小节 · 词义选择；把 contribute to 与 result in、lead to、result from 归为一组「因素→结果」搭配各造一句，并留意 more than one / one of 的数量译法。",
       "materials": {
         "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
-        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The proposal that the committee delayed until all members had submitted their reports was finally passed.\n3. More than one factor contributed to the decline in sales.\n4. Not every student who does not attend the review session can pass the final exam.\n5. 某同学的译文（自编示例，用于改译练习）：每个用功的学生都轻松通过了考试；委员会通过的提案直到所有成员都提交了报告才获通过；不止一个因素促成了销售下滑。",
         "note": "自编语境句，非用户当日真题文章；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-02-04-english-140-r2-q4",
-      "prompt": "翻译素材第 2 句 “The committee delayed the meeting until all members had submitted their reports.” 中，主句的主干是：",
+      "prompt": "翻译素材第 2 句 “The proposal that the committee delayed until all members had submitted their reports was finally passed.” 中，主干与两个从句的归属，正确的是（  ）",
       "options": [
-        "The meeting delayed the committee，until 从句作定语修饰 the meeting",
-        "delayed 在此是形容词作表语，全句为系表结构",
-        "until all members 是介词短语，单独修饰主语 the committee",
-        "The committee delayed the meeting，until 引导时间状语从句"
+        "主干是 The proposal that the committee delayed…；was finally passed 是作宾语的从句",
+        "主干是 the committee delayed the meeting；until 引导的是修饰 the proposal 的定语从句",
+        "主干是 The proposal was finally passed；that 从句与 until 从句都属于修饰 the proposal 的定语从句",
+        "主干是 The proposal … was finally passed；that 引导定语从句修饰 the proposal，until 引导时间状语从句修饰 delayed"
       ],
       "answers": [
         3
       ],
-      "explanation": "这句的主干是“委员会推迟了会议”：主语 the committee，谓语 delayed，宾语 the meeting；until all members had submitted their reports 是时间状语从句，说明推迟到的界限。注意 had submitted 是过去完成时，表示提交发生在推迟这个动作设立的时间点之前。「The meeting delayed the committee」这一项错：主宾颠倒，delay 的施动者是有决定权的委员会，被推迟的是会议；「delayed 在此是形容词作系表结构」不对：delay 是及物动词且带了宾语 the meeting，若是系表结构后面不会接宾语；「until all members 是介词短语修饰 the committee」不对：until 后面跟的是含主谓（all members had submitted）的完整从句，是状语从句，而且它修饰的是推迟动作的时间界限，不是委员会。当前知识起作用的一步：结构分析先行，先定主干再挂状语从句，从句时态的完成含义在译文中要交代。复习定位：「翻译」小节 · 结构分析（主干与 until 时间状语从句）；给这句先画「主—谓—宾」三框，再把 until 从句用箭头挂到谓语上。",
+      "explanation": "正确推导：素材第 2 句的主干是 The proposal … was finally passed（主语 The proposal，被动谓语 was finally passed）；that the committee delayed … 是修饰 The proposal 的定语从句，until all members had submitted their reports 是挂在 delayed 上的时间状语从句，其中 had submitted 的过去完成时说明「提交报告」发生在「推迟」这一动作设立之前。因此「主干是 The proposal … was finally passed；that 引导定语从句修饰 the proposal，until 引导时间状语从句修饰 delayed」这一项为真。「主干是 The proposal that the committee delayed…；was finally passed 是作宾语的从句」这一项错在把主句谓语当成了从句：was finally passed 是主句谓语（被动语态，the proposal 被通过），句中没有任何能带它作宾语的动词。「主干是 the committee delayed the meeting；until 引导的是修饰 the proposal 的定语从句」这一项错在两层：主句不是 the committee delayed the meeting（原句主语是 The proposal，the committee 位于定语从句内充当 delayed 的施动者）；until 后面跟的是自带主谓的完整从句，只能作状语从句，不能作修饰 the proposal 的定语从句。「主干是 The proposal was finally passed；that 从句与 until 从句都属于修饰 the proposal 的定语从句」这一项错在从句定性：until all members had submitted their reports 内部自带主谓（all members / had submitted），是状语从句；两个从句都作定语会得出「提案被一份报告提交了」这种错误理解。当前知识起作用的一步：先剥离两个从句定出主干，再逐个判定引导词、从句成分与修饰对象，并把 had submitted 的完成时含义写进译文。复习定位：「翻译」小节 · 结构分析（主干与定语从句、状语从句）；给这句画「主句—定语从句—状语从句」三框，再把 until 从句挂到 delayed 上，并标出 had submitted 的时态含义。",
       "materials": {
         "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
-        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The proposal that the committee delayed until all members had submitted their reports was finally passed.\n3. More than one factor contributed to the decline in sales.\n4. Not every student who does not attend the review session can pass the final exam.\n5. 某同学的译文（自编示例，用于改译练习）：每个用功的学生都轻松通过了考试；委员会通过的提案直到所有成员都提交了报告才获通过；不止一个因素促成了销售下滑。",
         "note": "自编语境句，非用户当日真题文章；本组题目为自编"
       }
     },
     {
       "id": "h6-2027-02-04-english-140-r2-q5",
-      "prompt": "关于翻译中否定、数量与条件范围的处理，下列做法正确的有：",
+      "prompt": "素材第 5 条给出某同学的译文（自编示例）。下列改法正确的有？",
       "options": [
-        "not every 表示部分否定，译文要保留「并非都」的量，不能译成全都",
-        "原文的否定词不可以为了句子顺口而随意删去",
-        "until 引导的时间界限要译出「直到……为止」的范围，不能只译动作不译界限",
-        "为了中文更通顺，可以把 until 从句里的完成时含义省略不译"
+        "把「委员会通过的提案直到所有成员都提交了报告才获通过」里的「委员会」删去，改为「该提案直到所有成员都提交了报告才获通过」——委员会只在从句里，主句不必出现它",
+        "把「每个用功的学生都轻松通过了考试」改为「并非每个刻苦学习的学生都能轻松通过考试」——否定与数量都要保住",
+        "把第 3 句的「不止一个因素促成了销售下滑」改为「唯一的因素促成了销售下滑」——中文这样说更简洁",
+        "把「委员会通过的提案直到所有成员都提交了报告才获通过」改为「委员会把提案推迟到所有成员都提交报告之后，该提案才最终获得通过」——补回主干与 until 的时间界限"
       ],
       "answers": [
-        0,
         1,
-        2
+        3
       ],
-      "explanation": "「not every 表示部分否定……」这一项：否定词落在 every 上，范围是「并非每一个」，译成「全都」就把部分否定放大成全否定。「原文的否定词不可以为了句子顺口而随意删去」这一项：这正是节点核对过的易错点——翻译应保留否定、数量和条件范围，删否定词会改变句义真假。「until 引导的时间界限要译出……」这一项：until 是条件范围的一部分，只译「推迟了会议」不译「直到所有成员都交了报告」就丢了信息。「可以把 until 从句里的完成时含义省略不译」这一项错：had submitted 的完成时表明提交先于推迟决定，省掉它会造成时间顺序错乱，属于为顺口牺牲准确。当前知识起作用的一步：以「否定、数量、条件范围三项必须保留」为核对清单逐句自查。复习定位：「翻译」小节 · 中文表达（核对清单：否定、数量、条件范围）；把自己最近一次译文逐项对照这三条检查一遍。",
+      "explanation": "正确推导：素材第 5 条是某同学的译文（自编示例），须逐处核对否定、数量与条件范围三项。「把「每个用功的学生都轻松通过了考试」改为「并非每个刻苦学习的学生都能轻松通过考试」——否定与数量都要保住」为真：原句 Not every student … 表达的是部分否定，错译丢掉 Not every 后变成「全都通过」，否定与数量范围同时被抹掉，必须补回。「把「委员会通过的提案直到所有成员都提交了报告才获通过」改为「委员会把提案推迟到所有成员都提交报告之后，该提案才最终获得通过」——补回主干与 until 的时间界限」为真：原句主语是 The proposal，the committee 在定语从句内充当 delayed 的施动者，错译把「委员会」与「通过」挂成了施动关系，又把 until 的界限与 was finally passed 的先后弄反，译文须同时补回主干与 until 的时间界限。「把「委员会通过的提案直到所有成员都提交了报告才获通过」里的「委员会」删去，改为「该提案直到所有成员都提交了报告才获通过」——委员会只在从句里，主句不必出现它」这一项错在丢信息并擅改语义：删去委员会后译文变成「该提案直到所有成员都提交了报告才获通过」，把原文的「推迟到……之后」改写成「直到……才获通过」，既抹掉了「推迟」这一动作，又给「通过」加上了原文没有的时间限制；委员会虽在定语从句里，删掉它并不会让译文更接近原文。「把第 3 句的「不止一个因素促成了销售下滑」改为「唯一的因素促成了销售下滑」——中文这样说更简洁」这一项错在数量范围：more than one 是「不止一个」，改成「唯一」就把多因改成单因，属于为顺口牺牲准确。当前知识起作用的一步：把「否定、数量、条件范围三项必须保留」当作核对清单，逐句逐处对照译文，而不是复述规则本身。复习定位：「翻译」小节 · 中文表达（核对清单：否定、数量、条件范围）；拿自己最近一次译文，逐句标出否定词、数量词与条件/时间界限，再检查这三类信息是否都译出。",
       "materials": {
         "sharedTextId": "h6-2027-02-04-english-140-r2-text-1",
-        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The committee delayed the meeting until all members had submitted their reports.\n3. More than one factor contributed to the decline in sales.",
+        "sharedText": "自编翻译练习句（非真题原文）：\n1. Not every student who studies hard passes the exam easily.\n2. The proposal that the committee delayed until all members had submitted their reports was finally passed.\n3. More than one factor contributed to the decline in sales.\n4. Not every student who does not attend the review session can pass the final exam.\n5. 某同学的译文（自编示例，用于改译练习）：每个用功的学生都轻松通过了考试；委员会通过的提案直到所有成员都提交了报告才获通过；不止一个因素促成了销售下滑。",
         "note": "自编语境句，非用户当日真题文章；本组题目为自编"
       }
     }

@@ -4,15 +4,15 @@
   "taskId": "h6:math-057#0",
   "assessmentId": "assess-h6-2027-01-29-math-057-s0-v1",
   "nodeId": "math-057",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本小步只读「事件运算」，题稿只测差事件与补事件的表示、数量词（恰有一个）的翻译、互斥与对立的分界、分配律化简、德摩根律与吸收律；不测条件概率、全概率与贝叶斯公式（后续小节）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：五题逐题盲解复核后重写。判别点全部改为「可在具体样本空间上逐点核验」或「必须自己动手化简」，不再靠背表达式与数补集个数。q1 改为编号球情境，选项改为样本点集合；q2 给出 Ω={1,…,6} 与具体 A、B、C，要求逐点核出「恰有一个」；q3 给出 Ω 与具体 A、B，要求同时判 A∩B=∅ 与 A∪B=Ω；q4 换成需连用分配律、BB̄=∅、吸收律三步的表达式 (A∪B)(A∪B̄)∪(A∪B̄)C̄；q5 保留多选但四条全部换成需动手化简的新等式，并补上可复算反例。难度由 taskDifficulty=1 提到 2；范围指纹不变（同一天、同一个小节，只换题目不改范围）。",
   "scope": {
     "fingerprint": "6d45b617354d",
     "scopeVersion": "v1",
     "taskDate": "2027-01-29",
     "taskMinutes": 90,
     "taskKind": "基础",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,43 +27,64 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "会把「A 发生而 B 不发生」写成 AB̄，并与 ĀB、AB、A ∪ B 区分" },
-    { "id": "G2", "text": "会把「恰有一个发生」翻译成三个互斥情形的并" },
-    { "id": "G3", "text": "分清互斥（AB = ∅）与对立（AB = ∅ 且 A ∪ B = Ω）" },
-    { "id": "G4", "text": "会用分配律与 BB̄ = ∅ 化简事件表达式" },
-    { "id": "G5", "text": "掌握德摩根律、差事件定义与吸收律三条基本运算律" }
+    {
+      "id": "G1",
+      "text": "会把「A 发生而 B 不发生」写成 AB̄，并与 ĀB、AB、A ∪ B 区分"
+    },
+    {
+      "id": "G2",
+      "text": "会把「恰有一个发生」翻译成三个互斥情形的并"
+    },
+    {
+      "id": "G3",
+      "text": "分清互斥（AB = ∅）与对立（AB = ∅ 且 A ∪ B = Ω）"
+    },
+    {
+      "id": "G4",
+      "text": "会用分配律与 BB̄ = ∅ 化简事件表达式"
+    },
+    {
+      "id": "G5",
+      "text": "掌握德摩根律、差事件定义与吸收律三条基本运算律"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-29-math-057-s0-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "执行",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合；本版五题只使用当日「事件运算」小节内的定义与运算律，不引入概率计算。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-29-math-057-s0-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合；本版五题只使用当日「事件运算」小节内的定义与运算律，不引入概率计算。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-01-29-math-057-s0-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合；本版五题只使用当日「事件运算」小节内的定义与运算律，不引入概率计算。",
       "difficulty": 2,
       "estimatedMinutes": 2.0
     },
@@ -71,34 +92,38 @@
       "id": "h6-2027-01-29-math-057-s0-q4",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合；本版五题只使用当日「事件运算」小节内的定义与运算律，不引入概率计算。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-01-29-math-057-s0-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G5"],
+      "mode": "推断",
+      "currentGoals": [
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合；本版五题只使用当日「事件运算」小节内的定义与运算律，不引入概率计算。",
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（随机事件与概率 → 「事件运算」）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "本题组不含数值计算，改用真值表穷举代替 Fraction 复算：对含 A、B 的题穷举 2²=4 种发生组合，对含 A、B、C 的题穷举 2³=8 种组合，逐行核对每个选项的真假。q1 逐行比较 A ∩ B̄ 与四个选项，仅第一项在「A 发生、B 不发生」时为真；q4 逐行算 (A ∪ B)(A ∪ B̄)，四行结果与 A 完全一致，并在 A = ∅ 时验证 B、A ∪ B、AB 三项分别出错；q2 的 8 种组合中 AB̄C̄ ∪ ĀBC̄ ∪ ĀB̄C 恰在三个「只有一个发生」的组合上为真，而 ABC̄ ∪ AB̄C ∪ ĀBC 恰在三个「两个发生」的组合上为真；q3 用掷骰子的 A={1}、B={2} 说明互斥不对立；q5 逐条用分配律与吸收律推导。",
-    "result": "q1 = AB̄、q2 = 恰有一个的三个互斥情形之并、q4 = A 均经真值表逐行核对确认；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题全部落在「事件运算」范围内，未涉及条件概率与贝叶斯公式",
+    "method": "本题组不含数值计算，改用 Python 穷举真值表代替分数复算（脚本 build/p2r40/verify_u3.py）：q1 在 Ω={1,…,8}、A={1,2,3}、B={3,4,5} 上算出 A−B={1,2}、B−A={4,5}、A∩B={3}、A∪B={1,2,3,4,5}；q2 在 Ω={1,…,6}、A={1,2}、B={2,3,4}、C={5,6} 上逐点统计，得到「恰有一个」={1,3,4,5,6}、「至少一个」={1,2,3,4,5,6}、「恰有两个」={2}、「只有 C」={5,6}；q3 在 Ω={1,…,6}、A={1,2}、B={3,4} 上核出 A∩B=∅ 而 A∪B={1,2,3,4}≠Ω；q4 对 A、B、C 的 2³=8 种发生组合逐行计算原式，结果恒等于 A∪B̄C̄，并逐行找到三个干扰项各自第一次出错的行；q5 同样穷举 8 行，三条成立式在全部 8 行都成立，而「A ∪ (A ∩ B) = A ∩ B」在 A 发生而 B 不发生的两行上不成立。",
+    "result": "5 题答案与解析复核一致：q1→[0]、q2→[1]、q3→[2]、q4→[3]、q5→[1,2,3]；单选 4 题、多选 1 题，与答案数一致；四选项互异；长度泄答比 q1 0.79、q2 1.57、q3 1.29、q4 1.41、q5 1.00，全部 ≤1.6；五题均落在「事件运算」范围内，未涉及加法公式、条件概率、全概率与贝叶斯公式。",
     "unverifiedFacts": [
       "张宇概率论与数理统计分册中「事件运算」的页码与例题编号未核实，manifest 留空",
       "课后习题第1题起的实际题号未核实，本稿不预写题号"
