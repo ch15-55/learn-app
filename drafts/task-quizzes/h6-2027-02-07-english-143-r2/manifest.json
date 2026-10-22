@@ -4,8 +4,8 @@
   "taskId": "h6:english-143#r2",
   "assessmentId": "assess-h6-2027-02-07-english-143-r2-v1",
   "nodeId": "english-143",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步为「真题限时训练」二轮回看，按角度分工只测适用条件与前提（整卷限时的前提、用时记录的真实性前提、错因分析适用范围、复盘间隔与判定），素材与基础稿（三环节要素题）完全不同，不重复定义题。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改）：五题全部实质改写。原版是「把定义原句复述一遍」的选择题，正确项一律最长（长度泄答），q4、q5 与兄弟卷 s0 同槽位换皮重复。新版改为情境判定：q1 给三条具体条件判断整卷限时前提是否成立、q2 给一份用时记录并要求算出 54/61/7/4/3/57 六个数才能判定记录可用、q3 给四条具体答题记录逐条判定是否分析与分析到哪一层、q4 给两次具体复盘行为判定是否通过、q5 把三条前提迁移到训练后该留下什么数据；情境材料均为自编并在题干标注「自编材料，非真题原文情境」；解析改为四段式并按选项文字引用；难度由 1/2 混合改为 q2=3、其余 2；未改 assessmentId/taskId/nodeId/scope.fingerprint。",
   "scope": {
     "fingerprint": "8a63db7b0a95",
     "scopeVersion": "v1",
@@ -27,77 +27,100 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "整卷限时训练的适用前提：分题型练习已完成＋完整时段" },
-    { "id": "G2", "text": "用时记录成立的前提：真实连续计时，暂停如实扣除或注明" },
-    { "id": "G3", "text": "错因分析的适用范围：错题与蒙对但讲不出证据的题" },
-    { "id": "G4", "text": "二次复盘的前提：隔一两天重做，以独立复现证据为判定标准" }
+    {
+      "id": "G1",
+      "text": "整卷限时训练的适用前提：分题型练习已完成＋完整时段"
+    },
+    {
+      "id": "G2",
+      "text": "用时记录成立的前提：真实连续计时，暂停如实扣除或注明"
+    },
+    {
+      "id": "G3",
+      "text": "错因分析的适用范围：错题与蒙对但讲不出证据的题"
+    },
+    {
+      "id": "G4",
+      "text": "二次复盘的前提：隔一两天重做，以独立复现证据为判定标准"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-07-english-143-r2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-07-english-143-r2-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-07-english-143-r2-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2027-02-07-english-143-r2-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-02-07-english-143-r2-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-07-english-143-r2-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2", "G4"],
+      "currentGoals": [
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 7.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（英语一 → 真题限时训练：回看适用条件与易混点）与节点目标自编，未引用任何纸书原文，不冒充真题",
+    "basis": "依据任务当日 customSource 只读范围（英语一 → 真题限时训练：回看适用条件与易混点）与节点目标自编；五题情境材料均为自编并已在题干内标注「自编材料，非真题原文情境」，未引用任何纸书原文，不冒充真题。",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题复核：q1 核对整卷限时两个前提（分题型练习已完成＋完整时段）与三种越界情形；q2 核对用时记录的真实性前提，对照节点核对点「限时训练应记录实际用时及各部分分配」；q3 核对错因分析适用范围（含蒙对的题）；q4 核对复盘间隔与判定标准；q5 逐项判定，确认错误项「用『最后做完了』替代用时记录」与真实性前提矛盾。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「真题限时训练」小节范围内",
+    "method": "q1 逐条对撞前提：①阅读已做完并订正＝分题型练习已完成，②两小时连堂不吃饭不查词＝完整时段，③词汇第一轮已背完，三条都支持前提成立；q2 复算用时账：14+19+21=54，61−54=7，7−4=3，61−4=57，逐项判定记录不可直接用于定位与如实扣除后可复盘；q3 逐条判定第 1 题归「定位」、第 2 题属蒙对但无证据须分析、第 3 题有依据不需分析、第 4 题错因须落到词义环节；q4 判定当天写两行加抄选项属记忆性复盘、三天后说不出原文依据故不算通过；q5 逐条判定记录真实、暂停如实、回原文找证据三条成立，第四条与本卷判据冲突。",
+    "result": "5题答案与逐条推导一致；四选项互异；单选2题（q1、q4为多选，q2多选，q3多选）答案项数分别为 1/2/2/2/3，与题型一致；答案下标 q1=[1]、q2=[0,1]、q3=[2,3]、q4=[0,3]、q5=[0,1,2]，各题内部与跨题均不重复同一组；长度泄答比 1.54/1.34/1.17/1.27/1.29，均 ≤1.6；难度 q2=3、其余 2。",
     "unverifiedFacts": [
       "黄皮书中真题限时训练对应的具体真题年份与题号未核实，manifest 留空",
       "「真题限时训练」小节在纸书中的准确段落划分以用户所购版本目录为准"

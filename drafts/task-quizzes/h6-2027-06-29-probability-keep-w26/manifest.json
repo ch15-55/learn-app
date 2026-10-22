@@ -4,8 +4,8 @@
   "taskId": "h6:probability#keep#2027-W26",
   "assessmentId": "assess-h6-2027-06-29-probability-keep-w26-v1",
   "nodeId": "math-057",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固·周更）。本稿走「成立条件与前提」角度档位，且素材与 math-057#r2 不同：切块可加性、乘法公式的分母条件、可列可加性只需互斥、条件概率比较的等价变形、条件事件在条件概率中成为必然事件。不测独立性（属 math-058）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改 phase2-rewrite-46 第1片）：q3、q5 实质重写，q1、q2、q4 只改解析（题干、选项、答案不变）。q3 由「该性质对事件列的要求是」的四选项单选改为多选：可列可加性只要求两两互斥，零概率事件不影响可加性，并集不必覆盖 Ω（那是完备事件组的条件），正确集合为「两两互斥即可」与「放宽成允许零概率事件仍成立」。q5 去掉「因为条件 B 下 B 必发生」这句自曝错因，改为四条需要一次计算或推导的判断：正确项为 P(A∪B|B)=1 且 P(Ā∩B|B)=0、以及 P(A|B) 与 P(B|A) 在 P(A)=P(B) 时必相等；两个错项分别是「P(A∪B|B)=P(A|B)」（实际为 1 与 P(AB)/P(B) 之差）与「由 P(A|B)>P(B|A) 可推出 P(A)<P(B)」（方向反了，实为 P(A)>P(B)）。q1、q2、q4 的解析改写为【正确】/【错项】/【考点】/【复习定位】四段并补上具体概率数值的复算，题干与选项未动。难度标签与逐题用时按本轮实际判定写入，题目 id、assessmentId、taskId、nodeId、scope.fingerprint 未变。",
   "scope": {
     "fingerprint": "1ec9a7bbc396",
     "scopeVersion": "v1",
@@ -27,78 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "识别无需附加条件的切块可加式 P(A)=P(AB)+P(AB̄)，并看穿多余的「须互斥」前提" },
-    { "id": "G2", "text": "写出乘法公式 P(ABC)=P(A)P(B|A)P(C|AB) 的两个分母条件" },
-    { "id": "G3", "text": "区分可列可加性所需的「两两互斥」与完备事件组所需的「并为 Ω」" },
-    { "id": "G4", "text": "把 P(A|B)>P(A) 等价变形为 P(B|A)>P(B)，并处理不等号方向" },
-    { "id": "G5", "text": "记住条件事件在条件概率下成为必然事件，据此化简含它的并与交" }
+    {
+      "id": "G1",
+      "text": "识别无需附加条件的切块可加式 P(A)=P(AB)+P(AB̄)，并看穿多余的「须互斥」前提"
+    },
+    {
+      "id": "G2",
+      "text": "写出乘法公式 P(ABC)=P(A)P(B|A)P(C|AB) 的两个分母条件"
+    },
+    {
+      "id": "G3",
+      "text": "区分可列可加性所需的「两两互斥」与完备事件组所需的「并为 Ω」"
+    },
+    {
+      "id": "G4",
+      "text": "把 P(A|B)>P(A) 等价变形为 P(B|A)>P(B)，并处理不等号方向"
+    },
+    {
+      "id": "G5",
+      "text": "记住条件事件在条件概率下成为必然事件，据此化简含它的并与交"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-06-29-probability-keep-w26-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务在档案中均未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-29-probability-keep-w26-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-29-probability-keep-w26-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-06-29-probability-keep-w26-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-29-probability-keep-w26-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G2", "G5"],
+      "mode": "推断",
+      "currentGoals": [
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的只读范围（本周回看概率论与数理统计已学范围）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核（Python 3 + fractions.Fraction 构造反例与代入验证）：q1 以 A=[0,0.5]、B=[0,0.5] 等具体事件验证 P(A)=P(AB)+P(AB̄) 恒成立，并验证无互斥要求；q2 检查两个条件概率分母 P(A)、P(AB) 必须为正，并用 P(AB)=0 说明第二个条件概率无定义；q3 对照可列可加性只要求互斥，另举并集小于 Ω 但等式仍成立的例子；q4 用 P(A)=0.4、P(B)=0.5、P(AB)=0.25 代入，P(A|B)=0.5>0.4、P(B|A)=0.625>0.5，方向一致；q5 用定义展开 P(A∪B|B)=P(B)/P(B)=1，与 P(A|B) 一般不等。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题（3 个正确项）；正确项下标 1、0、3、2 覆盖 4 个位置；q4 的等价变形在两个方向上都用同一组数值验证过。",
+    "method": "逐题独立复算（具体概率数值代入 + 公式推导）：q1 取 P(A)=0.3、P(B)=0.2、P(AB)=0.1，复算 P(A∪B)=0.4、P(AB̄)=0.2、P(Ā∪B̄)=0.9 与 1−P(A)P(B)=0.94 不等；q2 用 P(A)=0.5、P(AB)=0 复算 P(C|AB) 出现 0/0；q3 用 A₁=Ω、A₂=∅ 与 Ω={1,2}、A₁=∅、A₂={1} 两个例子验证零概率与不覆盖 Ω 时等式仍成立；q4 取 P(A)=0.4、P(B)=0.3、P(AB)=0.2，复算 P(A|B)=2/3、P(B|A)=0.5；q5 复算 P((A∪B)B)/P(B)=1、P(ĀB)/P(B)=0，以及由 P(A|B)>P(B|A) 推出 P(A)>P(B) 的方向。",
+    "result": "5 题答案与解析复核一致：q1→[1]、q2→[0]、q3→[0,3]、q4→[2]、q5→[0,2]；四选项互异；多选题各 2 项正确；长度泄答比逐题 ≤1.6；五题仍全部落在「随机事件与概率」已学范围内。",
     "unverifiedFacts": [
       "本学习线周更任务对应的纸书复习页码未核实，manifest 留空",
       "用户实际薄弱点与错题清单尚未产生，本稿不预写具体错题号"

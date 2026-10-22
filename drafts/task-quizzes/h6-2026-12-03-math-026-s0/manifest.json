@@ -4,8 +4,8 @@
   "taskId": "h6:math-026#0",
   "assessmentId": "assess-h6-2026-12-03-math-026-s0-v1",
   "nodeId": "math-026",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第9讲「微积分基本定理」中「变上限积分与牛顿莱布尼茨公式」小节，题稿只测变上限求导、复合上限求导与 N-L 公式，不测上下限同时为函数、变上限积分的极限与泰勒型应用（同节后续内容）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二审改 phase2-rewrite-46 第1片）：五题全部实质重写。q1 由「默写变上限求导公式」改为「可积是否足以保证 Φ 可导」的边界判断（跳跃间断反例给出左右导数 0 与 1）；q2 改为复合上限公式的适用条件辨析（f≡0 时左边为 0 而 φ′(x)=1；φ 连续但不可导时 φ(x)=|x)、f(t)≡1 给出 ∫₀^{|x|}1 dt=|x| 在 0 处左右导数 −1 与 1）；q3 改为「求导+定积分+极值」的组合判断（h′(x)=x(x−1) 的符号表，h(1)=−1/6 为最小值，误取 x=1/2 得 −1/12）；q4 改为牛顿-莱布尼茨公式解参数（∫_{−1}^{2}(x²+k)dx=5 ⇒ k=2/3，三个错项分别对应漏减下限、区间看成 [−1,1]、丢负号）；q5 改为四条结论的逐条判定（区间可加与 N-L 公式成立；「φ 跑到 [a,b] 之外则公式一律不适用」用 f(t)=t 于 [−2,2]、φ(x)=x 反例推翻；复合公式多出 φ(a) 项用 a=1、φ≡1、f≡1 复算推翻）。难度标签由 1/1/1/1/1 改为 3/3/3/2/3，逐题用时改为 2.5/2.5/3/3/3 分钟，总用时 3.0→14.0 分钟。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 一律未动。",
   "scope": {
     "fingerprint": "9706ab1b6ab0",
     "scopeVersion": "v1",
@@ -50,40 +50,40 @@
       "type": "单选",
       "mode": "概念",
       "currentGoals": [
-        "G1",
-        "G4"
-      ],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2026-12-03-math-026-s0-q2",
-      "type": "单选",
-      "mode": "计算",
-      "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据；本稿为 2026-12-03 的预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
-      "id": "h6-2026-12-03-math-026-s0-q3",
-      "type": "单选",
-      "mode": "计算",
+      "id": "h6-2026-12-03-math-026-s0-q2",
+      "type": "多选",
+      "mode": "概念",
       "currentGoals": [
         "G2"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据；本稿为 2026-12-03 的预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2026-12-03-math-026-s0-q3",
+      "type": "多选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为 2026-12-03 的预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-12-03-math-026-s0-q4",
@@ -94,9 +94,9 @@
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据；本稿为 2026-12-03 的预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-12-03-math-026-s0-q5",
@@ -105,24 +105,25 @@
       "currentGoals": [
         "G1",
         "G2",
+        "G3",
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "无已学证据；本稿为 2026-12-03 的预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 14.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第9讲 → 「微积分基本定理」→「变上限积分与牛顿莱布尼茨公式」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，fractions.Fraction 精确计算）：q2 先算 ∫₀ˣt²dt=x³/3 再求导得 x²，与直接代上限的结果一致，并核对 x³/3 是积分本身、2x 是对 x² 再求导；q3 对 sin(x²) 求导得 2x cos(x²)，说明 2x sin(x²) 是「代上限乘上限导数」的正确结果，而 cos(x²) 与 2x cos(x²) 分别漏乘上限导数或多求一次导；q4 用 Fraction 算 F(2)−F(1)=4−1=3，并核对 1（区间长度）、2（f(1)）、4（只代上限）三个错源；q1 用 Φ(x+h)−Φ(x)=f(ξ)h 的差商推导核对；q5 逐条判定，错误项用「求导回到 f(x) 而非 f′(x)」反驳。",
-    "result": "5题答案与解析复核一致：q1→[1]、q2→[0]、q3→[2]、q4→[3]、q5→[0,1,2]；四选项互异；单选4题覆盖 0/1/2/3 四个位置，多选1题，与答案数一致；五题全部落在「变上限积分与牛顿莱布尼茨公式」小节范围内。",
+    "method": "逐题独立复算（手算 + Python fractions 精确分数核对）：q1 用 f(t)=0（t<0）、1（t≥0）于 [−1,1] 复算 Φ 在 0 处左导数 0、右导数 1；用 f(t)=t² 于 [0,2] 复算 Φ(x+h)−Φ(x)=xh+h² 与 f(x)h=x²h 在 x=1、h=1 时分别为 2 与 1；用 f(t)=t²+1 于 [0,1] 复算 Φ′=x²+1 与 f(x)−f(a)=x² 相差 1。q2 复算 ∫₀^{|x|}1 dt=|x| 在 0 处左右导数 −1 与 1，以及 f≡0 时左边 0 与 φ′(x)=1 的差；q3 复算 h(x)=x³/3−x²/2、h(1)=−1/6、h(1/2)=−1/12、h′(2)=2、h(2)=2/3；q4 复算 ∫_{−1}^{2}x²dx=3、∫_{−1}^{1}x²dx=2/3，三个错因分别得 7/9、13/6、8/9；q5 复算 f(t)=t 于 [−2,2]、a=0、φ(x)=x 时 d/dx∫₀ˣt dt=x 与 f(φ(x))φ′(x)=x 相等，以及 a=1、φ≡1、f≡1 时右边多出 φ(a)=1 而左边为 0。",
+    "result": "5 题答案与解析复核一致：q1→[1]、q2→[0,1]、q3→[0,2]、q4→[2]、q5→[0,3]；四选项互异；多选题均为 2 项正确；长度泄答比逐题 ≤1.6；五题仍全部落在「变上限积分与牛顿莱布尼茨公式」小节范围内。",
     "unverifiedFacts": [
       "张宇分册第9讲本小节的页码与例题编号未核实，manifest 留空",
       "「变上限积分与牛顿莱布尼茨公式」在纸书中的段落划分以用户所购版本目录为准",

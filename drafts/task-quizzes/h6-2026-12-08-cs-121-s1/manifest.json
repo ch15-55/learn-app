@@ -4,8 +4,8 @@
   "taskId": "h6:cs-121#1",
   "assessmentId": "assess-h6-2026-12-08-cs-121-s1-v1",
   "nodeId": "cs-121",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「3.8 数据链路层设备」中「MAC」小节，题稿按同节点第 2 份的角度档位定位为「适用条件与前提」，只测交换机自学习要素、查表不中泛洪的前提、集线器与交换机转发方式适用条件、全双工下无需 CSMA/CD 的条件链与一次交换表过程推演，不重复第 1 份（以太网定义与要素）的内容。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改）：q1～q4 由「背定义」改为「给定初态做推演」——q1 给三帧求自学习后的表项、q2 给四端口初态求泛洪范围与新增表项、q3 给两段互不相连的以太网数冲突域、q4 给四条链路逐条判断是否需要 CSMA/CD；q5 原样保留（阶段一判为中等以上估计通过，本轮未改动，题面已自含端口与初态）。四道重写题的选项均改为可复算的具体数值或具体判断，解析改为四段式并按内容引用选项；难度由 1 全部改为 2，题面补齐端口号、链路层次与初态等 408 所需信息；本轮未改 assessmentId/taskId/nodeId/scope.fingerprint。",
   "scope": {
     "fingerprint": "c58a41949bad",
     "scopeVersion": "v1",
@@ -27,78 +27,105 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "明确自学习的登记要素：源 MAC 地址 + 帧进入的端口" },
-    { "id": "G2", "text": "明确转发决策分支：查到目的表项则定向转发，查不到则向其余端口泛洪" },
-    { "id": "G3", "text": "辨析集线器（物理层、共享冲突域）与交换机（按 MAC 转发、隔离冲突域）的适用条件" },
-    { "id": "G4", "text": "掌握「端口隔离冲突域 + 全双工 → 不必使用 CSMA/CD」的条件链" },
-    { "id": "G5", "text": "按「先学习源地址、再查目的地址」推演一次完整的交换表转发过程" }
+    {
+      "id": "G1",
+      "text": "明确自学习的登记要素：源 MAC 地址 + 帧进入的端口"
+    },
+    {
+      "id": "G2",
+      "text": "明确转发决策分支：查到目的表项则定向转发，查不到则向其余端口泛洪"
+    },
+    {
+      "id": "G3",
+      "text": "辨析集线器（物理层、共享冲突域）与交换机（按 MAC 转发、隔离冲突域）的适用条件"
+    },
+    {
+      "id": "G4",
+      "text": "掌握「端口隔离冲突域 + 全双工 → 不必使用 CSMA/CD」的条件链"
+    },
+    {
+      "id": "G5",
+      "text": "按「先学习源地址、再查目的地址」推演一次完整的交换表转发过程"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-08-cs-121-s1-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "执行",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-08-cs-121-s1-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-08-cs-121-s1-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "执行",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-08-cs-121-s1-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "执行",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-08-cs-121-s1-q5",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G5", "G1", "G2"],
+      "currentGoals": [
+        "G5",
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.0
     }
   ],
-  "totalEstimatedMinutes": 4.0,
+  "totalEstimatedMinutes": 7.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（「3.8 数据链路层设备」中「MAC」小节讲解与例题）与节点目标自编；本稿为 cs-121 节点第 2 份稿，与第 1 份（以太网定义与要素）题干无重复；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "q1～q4 逐项概念复核：自学习登记「源 MAC + 入端口」（排除目的地址、IP、全登记三种误写）；查表不中→泛洪（排除丢弃、错端口、缓存等待）；集线器物理层广播式共享冲突域 vs 交换机查表转发隔离冲突域（排除能力对调、层级错位、差别抹平）；全双工 + 端口隔离 → 无争用需求故不需 CSMA/CD（排除路由许可、半双工争用、逐帧清表）。q5 按规则逐步推演：A→B 学习 (A,1) 并泛洪至端口 2、3；B→A 学习 (B,2)，查得 (A,1)，从端口 1 定向转发；三个干扰项分别对应来路记忆误解、表项内容不符、已学习仍泛洪。",
-    "result": "5题答案与解析复核一致；四选项互异；均为单选，与答案数一致；五题全部落在当日「MAC」小节范围内，正确项下标覆盖 1/3/0/2/1",
+    "method": "q1 逐步登记三帧的源 MAC 与入端口，得表项 A—1、B—2、D—3，并逐条否证「登记目的地址」「登记目的而非源」「目的已知就不学习」三条错路；q2 先学习 B—端口 2、再查 D 查不到，得泛洪端口集合 {1,3,4}，并否证「按物理位置定向」「登记目的 D」「把进入端口也算进泛洪」；q3 数冲突域：集线器侧 1 个 + 交换机已接线端口 4 个 = 5，逐条否证 2/9/4 三个数并各自给出算法；q4 逐链路判定：H2-H3 同接一台集线器同一冲突域需 CSMA/CD，H1-H2 经交换机分属不同冲突域，H4-S 共享集线器信道且集线器不识别 MAC；q5 未改动。",
+    "result": "5题答案与逐条推演一致；四选项互异；单选 5 题与答案数一致；答案下标 0/3/2/1/1 覆盖 4 个不同下标；长度泄答比分别 0.55/1.03/0.82/1.00/0.75，均 ≤1.6；难度全部为 2。",
     "unverifiedFacts": [
       "「MAC」小节在纸书中的准确段落划分与课后习题题号未逐题核实，manifest 留空",
       "交换表表项老化机制在解析中仅提及名称，未展开数值，具体老化时间以教材表述为准"
