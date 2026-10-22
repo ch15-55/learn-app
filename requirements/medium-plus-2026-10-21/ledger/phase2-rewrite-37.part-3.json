@@ -1,0 +1,776 @@
+{
+  "groupId": "phase2-rewrite-37",
+  "agent": "phase2-worker-37p3",
+  "units": [
+    {
+      "dir": "h6-2026-12-09-english-139-s0",
+      "kind": "task",
+      "nodeId": "english-139",
+      "taskId": "h6:english-139#0",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-12-09-english-139-s0-q1",
+          "action": "保留",
+          "beforeHash": "2f7df2f1fa2abe97873686002796081cc4f317aedeb8dcf3c6f7977b79b561b0",
+          "afterHash": "2f7df2f1fa2abe97873686002796081cc4f317aedeb8dcf3c6f7977b79b561b0",
+          "problemCategory": "干扰项的矛盾点较直白",
+          "changeSummary": "题面、选项、答案、解析全部保留（阶段一判定为中等以上估计通过）；本轮只把 manifest 中已废止的难度标签 1 调整为 2，逐题用时按真实推理量由 1.0 调为 1.5。",
+          "independentSolveAfter": "遮住答案逐项判真伪：空格前是连续优势（恒温、四小时到店、运输成本低），空格后 however 一转说点灯成本高、电费是最大开支，故「Growing without daylight brings real advantages.」总括前文并为转折搭桥；「The shelter was built during the Second World War.」只是借 shelter 一词复现、与「优势—代价」链条无关；「Most customers prefer vegetables flown in from abroad.」与就近种植自产自销的前提相反；「Electricity prices have fallen sharply in recent years.」抽走了 however 的转折落点。正确项为下标 0，与 answers=[0] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "Growing without daylight brings real advantages.",
+              "verdict": "true",
+              "why": "成立：总括空格前的连续优势，并为后文 however 的代价转折搭好落点；是唯一正确项，与 answers=[0] 一致。"
+            },
+            {
+              "text": "The shelter was built during the Second World War.",
+              "verdict": "false",
+              "why": "真实错因路径：抓 shelter 一词做表面词汇复现。判定：该句是背景信息，既不总括前文优势也接不上后文 however 的成本转折。"
+            },
+            {
+              "text": "Most customers prefer vegetables flown in from abroad.",
+              "verdict": "false",
+              "why": "真实错因路径：只看句子自身是否通顺，不查与上下文的一致性。判定：空运进口菜与「农场离市中心近、运输成本低」的前提相反，插入后上下文自相矛盾。"
+            },
+            {
+              "text": "Electricity prices have fallen sharply in recent years.",
+              "verdict": "false",
+              "why": "真实错因路径：只顾句意通顺，忽略转折落点方向。判定：后文说 electricity is its biggest cost，若插入「电价大跌」，however 失去转折对象，前后逻辑冲突。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与独立判定一致；0 起始下标，单选恰一项，四项互异；长度泄答比 0.91 ≤ 1.6。",
+          "difficultyRationale": "须先判定空格的篇章功能（总括前文优势、为 however 转折搭桥），再逐个检验候选句能否同时满足承上与启下；三个错误项分别对应词汇复现、只顾句意、忽略转折落点三条真实路径。内容判断：中等。",
+          "currentKnowledgeUse": "「衔接、指代、复现和段落排序」中的「依据空格前后信息与衔接词方向选句」在唯一步骤起作用，且必须用于具体短文定位，属实质使用。",
+          "estimatedMinutes": 1.5,
+          "verification": "python 复算长度泄答比 0.91（sha256 前后哈希由 git show HEAD 与磁盘现文分别重算，见分片台账）；短文 P7 原文逐句回读核对，未调用编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2026-12-09-english-139-s0-q2",
+          "action": "保留",
+          "beforeHash": "3a0480ba788a8b5a4e79ba1dab69f547b2dae3dacbf8d583bffc58044ba30ea1",
+          "afterHash": "3a0480ba788a8b5a4e79ba1dab69f547b2dae3dacbf8d583bffc58044ba30ea1",
+          "problemCategory": "错误项 the lights 的排除依赖比较结构，路径较短",
+          "changeSummary": "题面、选项、答案、解析全部保留；仅把 manifest 难度标签 1 调整为 2，用时保持 1.0。",
+          "independentSolveAfter": "遮住答案逐项判真伪：末句 The team is now testing mushrooms, which need even less light than leafy greens. 中 which 修饰紧邻先行词 mushrooms；「the lights（LED 灯条）」若作先行词会让「灯条需要的光比绿叶菜还少」比较方向颠倒；「the founders（创始人）」不会需要光照；「leafy greens（绿叶菜）」处于 than 之后是比较基准，若 which 指它就成自身比较。正确项为下标 2，与 answers=[2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "the lights（LED 灯条）",
+              "verdict": "false",
+              "why": "真实错因路径：只看最近的名词就抓先行词，忽略比较结构方向。判定：从句主语必须是需要光的事物，灯条是提供光源的设备，指代它造成比较方向颠倒。"
+            },
+            {
+              "text": "the founders（创始人）",
+              "verdict": "false",
+              "why": "真实错因路径：抓材料中出现过的人称名词，忽略从句谓语语义。判定：need even less light 的主语必须是需要光照的事物，人不会需要光照。"
+            },
+            {
+              "text": "mushrooms（蘑菇）",
+              "verdict": "true",
+              "why": "成立：which 修饰紧邻的先行词 mushrooms，从句比较关系自洽，与前文「正在试验蘑菇」衔接；是唯一正确项，与 answers=[2] 一致。"
+            },
+            {
+              "text": "leafy greens（绿叶菜）",
+              "verdict": "false",
+              "why": "真实错因路径：把比较基准 than leafy greens 误当先行词。判定：若 which 指向它，从句变成「绿叶菜需要的光比绿叶菜还少」的自身比较。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与独立判定一致；单选恰一项，四项互异；长度泄答比 0.75 ≤ 1.6。",
+          "difficultyRationale": "不能只靠就近原则作答：三个错误项都是材料中真实出现过的名词，须用从句谓语语义与比较结构逐个排除，the lights 对应「就近抓词导致比较方向颠倒」，leafy greens 对应「把比较基准当先行词导致自身比较」。内容判断：中等。",
+          "currentKnowledgeUse": "「定语从句指代」在唯一步骤起作用，用的是「先行词位置 + 从句内部关系」双证据判定路径，属实质使用。",
+          "estimatedMinutes": 1.0,
+          "verification": "python 复算长度泄答比 0.75；短文 P7 末句逐词回读核对，未调用编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2026-12-09-english-139-s0-q3",
+          "action": "保留",
+          "beforeHash": "c58e2dc15e13c1aa06f7387252757a58d004d62f00cf319e4e120649088df4d9",
+          "afterHash": "c58e2dc15e13c1aa06f7387252757a58d004d62f00cf319e4e120649088df4d9",
+          "problemCategory": "三个错误项均为材料中其他事实，干扰强度中等",
+          "changeSummary": "题面、选项、答案、解析全部保留；仅把 manifest 难度标签 1 调整为 2，用时保持 1.0。",
+          "independentSolveAfter": "遮住答案逐项判真伪：price 出现在 Even so, the founders believe that growing food near the people who eat it is worth the price. 中；前句刚说 electricity is its biggest cost，构成同义复现（成本↔价钱）；「蔬菜四小时内送达商店」与「代价」方向相反；「恒温使作物不受季节影响」是种植优势而非要付出的价钱；「周末游客说隧道像科幻电影」是观感描写，与成本无关。正确项为下标 3，与 answers=[3] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "蔬菜四小时内送达商店",
+              "verdict": "false",
+              "why": "真实错因路径：把邻近的物流信息误当成 price 的所指。判定：price 与「代价、开支」同向，四小时到店是优势，语义场相反。"
+            },
+            {
+              "text": "恒温使作物不受季节影响",
+              "verdict": "false",
+              "why": "真实错因路径：把前文另一处优势信息当成价格来源。判定：恒温与季节无关说的是种植条件，与「付出代价」无涉。"
+            },
+            {
+              "text": "周末游客说隧道像科幻电影",
+              "verdict": "false",
+              "why": "真实错因路径：把与话题最远的句子拉来充数。判定：该句是观感描写，既不涉及成本也不能被 price 指代。"
+            },
+            {
+              "text": "电费是公司最大的开支",
+              "verdict": "true",
+              "why": "成立：紧邻前句 electricity is its biggest cost 与本句 worth the price 构成同义复现，Even so 提示让步后回到创办者立场；是唯一正确项，与 answers=[3] 一致。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与独立判定一致；单选恰一项，四项互异；长度泄答比 0.91 ≤ 1.6。",
+          "difficultyRationale": "两步定位：先判定 price 在让步句中指向「代价」这一语义角色，再回到材料找出同义复现的承载句，并注意 Even so 是让步后回到主线。三个错误项都是材料真实事实，须靠语义同指而非位置邻近来排除。内容判断：中等。",
+          "currentKnowledgeUse": "「识别复现衔接（同义复指）与让步结构（Even so）」在唯一步骤起作用，用的是其操作路径，属实质使用。",
+          "estimatedMinutes": 1.0,
+          "verification": "python 复算长度泄答比 0.91；短文 P7 相关三句回原文核对，未调用编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2026-12-09-english-139-s0-q4",
+          "action": "保留",
+          "beforeHash": "72a07f1c29e10e3dc14b4a0e70a7a546a43a5a7efccb0032bcde3037c4524e4c",
+          "afterHash": "72a07f1c29e10e3dc14b4a0e70a7a546a43a5a7efccb0032bcde3037c4524e4c",
+          "problemCategory": "题面给出的是通用规则而非材料内定位，材料利用偏弱",
+          "changeSummary": "题面、选项、答案、解析全部保留；仅把 manifest 难度标签 1 调整为 2，用时保持 1.0。",
+          "independentSolveAfter": "遮住答案逐项判真伪：待插入句 This problem has grown worse in recent years. 属「特指＋需前文支撑」，插句成立的前提是前文已明确陈述某个具体问题（材料中「点灯成本高、电费是最大开支」即是一个明确问题）；「只要前文出现过 problem 这个单词即可」把词汇复现当成指代成立的条件；「只要后文马上给出解决办法即可」把指代方向弄反；「无论插在哪里都能自然衔接」缺无所指会造成指代落空。正确项为下标 1，与 answers=[1] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "只要前文出现过 problem 这个单词即可",
+              "verdict": "false",
+              "why": "真实错因路径：把词汇复现当成指代成立的条件。判定：指代要求所指内容一致，同一个词形不保证指向同一事物。"
+            },
+            {
+              "text": "前文已具体陈述某个明确的问题",
+              "verdict": "true",
+              "why": "成立：This＋单数名词需要前文提供相应的所指内容，材料中「点灯成本高、电费是最大开支」正是一个明确问题；是唯一正确项，与 answers=[1] 一致。"
+            },
+            {
+              "text": "只要后文马上给出解决办法即可",
+              "verdict": "false",
+              "why": "真实错因路径：把指代方向弄反，认为 This 可以指向后文。判定：所指必须在后文出现之前已被建立，后文给办法救不了前文缺失的问题描述。"
+            },
+            {
+              "text": "无论插在哪里都能自然衔接",
+              "verdict": "false",
+              "why": "真实错因路径：把特指表达的插入当作无约束操作。判定：缺无所指的特指表达会造成指代落空，插入位置必须落在所指内容之后。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与独立判定一致；单选恰一项，四项互异；长度泄答比 0.88 ≤ 1.6。",
+          "difficultyRationale": "正面命中节点 pitfalls 点名的易错点，须理解「指代靠所指内容而非词汇复现」并能说出理由，最有迷惑性的错误项不能靠语感排除；另一个错误项对应「This 的指代方向朝前」这一具体误解。内容判断：中等。",
+          "currentKnowledgeUse": "「掌握 This＋名词需要前文指代支撑的规则」在唯一步骤起作用，并要求把它应用到给定短文判断插入位置是否成立，属实质使用。",
+          "estimatedMinutes": 1.0,
+          "verification": "python 复算长度泄答比 0.88；短文 P7 中「已建立的问题」逐句回读核对，未调用编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2026-12-09-english-139-s0-q5",
+          "action": "重写",
+          "beforeHash": "6d11423bbb666f4402402da3fc18b9b3f9642e38454fd84bcb5d42c769bf5b8d",
+          "afterHash": "f18217c6a8730267f46caee4908a6b72d017d3ef3526eec4e7e9ca57eab3c3af",
+          "problemCategory": "同卷复述；唯一新增项为直接细节复述；难度低于中等",
+          "changeSummary": "整题重写：原 q5 的三个正确项分别是同卷 q1（however 转折）与 q3（Even so 让步）已给结论的复述、唯一新增项只是把「LED 替代阳光并恒温」一句细节复述一遍，与同节点二轮稿 q5 同一模板，低于中等。新版改用另一段自编短文 P8 的四句（材料标注「自编短文（短文 P8，四句），非用户当日真题文章」），四个待判项要求在 P8 上逐项作新的证据判断：句1 与句2 的蔬菜同指复现、however 的转折落点、Even so 是让步不是新话题也不是因果；答案由 [0,1,2] 改为 [0,1]，两个错误项分别对应「误把让步当另起话题」「误把 Even so 当因果结果」两条真实误读路径；解析改为四段式并按内容引用选项。",
+          "independentSolveAfter": "逐项回 P8 原文核对：句1 A school garden sells its vegetables to a restaurant across the street. 与句2 The vegetables reach the kitchen within two hours of picking. 共用同一话题「这批蔬菜」，its vegetables 与 The vegetables 同指，复现成立；句3 The rent of the plot, however, is three times... 中的 however 把叙述从「就近销售、快速送达」转到「租金是村外田地三倍」这一不利条件，转折成立；句4 Even so, the head teacher says the garden teaches the children more than it earns. 中 Even so 表让步，后句仍在谈菜园的价值这一话题，不是新话题；Even so 不表示结果，句3 与句4 之间不是因果。正确集合为 {0,1}，与 answers=[0,1] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "句2 的 The vegetables 复现的是句1 的 its vegetables",
+              "verdict": "true",
+              "why": "成立：句1 说菜园把自家蔬菜卖给街对面的餐馆，句2 说这些蔬菜采摘后两小时内送到厨房，同指同一批蔬菜，属语义同指复现；是正确项之一，与 answers=[0,1] 一致。"
+            },
+            {
+              "text": "句3 的 however 提示租金更贵与句1、句2 的「就近销售、快速送达」构成转折",
+              "verdict": "true",
+              "why": "成立：however 紧跟 The rent of the plot 之后，把叙述从「就近销售、快速送达」转到「租金是村外田地三倍」，转折落点清楚；是正确项之一，与 answers=[0,1] 一致。"
+            },
+            {
+              "text": "句4 的 Even so 引出的是与前三句无关的一个全新话题",
+              "verdict": "false",
+              "why": "真实错因路径：把让步连接词当成话题转换标志。判定：Even so 表示「尽管如此」，句4 仍围绕菜园值不值得这一话题，是让步之后的回应与坚持立场，不是另起话题。"
+            },
+            {
+              "text": "句3 与句4 之间构成因果关系，Even so 在句中表示的正是结果",
+              "verdict": "false",
+              "why": "真实错因路径：把 Even so 读成因果连接词。判定：Even so 表让步不表结果，它引出的是承认租金高之后仍坚持做下去的选择，因果方向恰好相反。"
+            }
+          ],
+          "answerCheck": "answers=[0,1]，与独立判定一致；多选 2 项（符合 2~3 项），四项互异；长度泄答比 1.33 ≤ 1.6；解析逐项给出原文依据且引用选项内容而非位置。",
+          "difficultyRationale": "每个待判项都必须回到 P8 原文作一次新的定位或方向判断：先判句1、句2 是不是同一批蔬菜（复现），再判 however 的转折落点在哪一句，再判 Even so 是让步还是新话题/因果；不能靠回查 q1、q3 的结论或语感作答，误判 Even so 的两条路径（另起话题、因果结果）都需要读者自己区分让步与话题推进、让步与因果。内容判断：中等。",
+          "currentKnowledgeUse": "「衔接、指代、复现和段落排序」在唯一步骤起作用，用到的是「依据衔接词方向判断信息走向」与「依据所指内容判断同义复现」两条操作路径，是在新材料上的实质使用而非结论复述。",
+          "estimatedMinutes": 2.0,
+          "verification": "python 复算长度泄答比 1.33 与四个选项长度 [43,42,30,34]；解析引文与 P8 原文逐句比对一致；解析中四个选项文本均逐字出现在解析内（脚本核对 IN-EXPL 全部命中）；未调用编译（英语题无编译步骤）。",
+          "status": "中等以上估计通过"
+        }
+      ]
+    },
+    {
+      "dir": "drafts/quiz-rework/cpp/cpp-074.json",
+      "kind": "node",
+      "nodeId": "cpp-074",
+      "taskId": "",
+      "revisionBefore": 0,
+      "revisionAfter": 0,
+      "questions": [
+        {
+          "id": "cpp-074-q1",
+          "action": "微修",
+          "beforeHash": "254de4991cd2883a55c3bea464870755b091aa3e707683ba5fcc3e532ab7b27d",
+          "afterHash": "306fcbe0bd15c15baae8880c9051fe65544876ac1091159f16e5b03bc4816dde",
+          "problemCategory": "难度标签为已废止的 1",
+          "changeSummary": "只把 difficulty 由已废止的 1 改为 2（节点难度分布必须为中等 7/较难 3），题面、选项、答案、解析一字未改；保留原因：阶段一判定为中等以上估计通过，推理虽只有一层（p 指向 x，故 *p 即 x），但三个错误项分别对应「*p 与 p 混淆」「以为指针未初始化」「以为 &x 的类型不是 int*」三条真实误解。",
+          "independentSolveAfter": "int x = 5; int* p = &x; std::cout << *p; —— &x 的类型是 int*，与 p 的类型一致，p 指向 x，*p 访问该地址上的对象，值为 5；输出 p 才是地址；p 已初始化，不存在未初始化情形。正确项为下标 0，与 answers=[0] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "5，p 指向 x 的值",
+              "verdict": "true",
+              "why": "成立：&x 取得地址存入 p，*p 解引用访问该地址上的对象即 x，值为 5；g++ -std=c++17 实编译运行输出 5，退出码 0；是唯一正确项，与 answers=[0] 一致。"
+            },
+            {
+              "text": "x 的地址，类型为 int*",
+              "verdict": "false",
+              "why": "真实错因路径：把解引用与取地址对调。判定：p 的值就是地址（输出它应写 p），*p 的类型是 int、其值是对象里的 5。"
+            },
+            {
+              "text": "0，指针未初始化",
+              "verdict": "false",
+              "why": "真实错因路径：忽略 p 的初始化语句。判定：p 由 &x 完成初始化，指向的对象有确定的值 5。"
+            },
+            {
+              "text": "编译错误，类型不匹配",
+              "verdict": "false",
+              "why": "真实错因路径：误以为 &x 的类型是 int。判定：取地址表达式的类型正是 int*，实编译退出码 0。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与独立判定一致；单选恰一项，四项互异；长度泄答比 1.03 ≤ 1.6。",
+          "difficultyRationale": "须同时判断 p 的值是地址、*p 的值是对象内容，并看出 p 已被 &x 初始化（这是排除「未初始化」的依据）；三个错误项来自三条真实误解。内容判断：中等偏下沿，按要求标 2。",
+          "currentKnowledgeUse": "「& 取地址与 * 解引用是一对互逆操作、*p 的类型是 int 而不是指针」在唯一步骤起作用，且必须用于实际代码追踪才能排除三个错误项，属实质使用。",
+          "estimatedMinutes": 1.0,
+          "verification": "python 复算长度泄答比 1.03；阶段一已用 g++ -std=c++17 实编译运行（输出 5、sizeof(int)=4），本轮未改题面，未重复编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "cpp-074-q2",
+          "action": "微修",
+          "beforeHash": "2452978b5587faaca7e2d0af258f1748714f5b8c234bca39668f77c445066e48",
+          "afterHash": "ed8d92eee0a4b307cc6f9a027d6f5be2b49284a6af51b29d88a0136045a7a751",
+          "problemCategory": "难度标签为已废止的 1；与同节点任务卷覆盖同一事实",
+          "changeSummary": "只把 difficulty 由已废止的 1 改为 2，题面、选项、答案、解析一字未改；保留原因：阶段一判定为中等以上估计通过，考点（空指针解引用属未定义行为、必须先判空）与同节点任务卷重合属正常覆盖，不是题内重复。",
+          "independentSolveAfter": "int* p = nullptr; —— nullptr 不指向任何对象，对它解引用是未定义行为，标准既不保证读到某个值也不保证崩溃；使用前必须用 if (p != nullptr) 之类判断；指针与 nullptr 的比较正是标准推荐的判空写法。正确项为下标 2，与 answers=[2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "解引用得到 0，空指针可安全使用",
+              "verdict": "false",
+              "why": "真实错因路径：把空指针的「地址值 0」当成它「所指对象的值 0」。判定：空指针不指向任何对象，没有可读的对象值；C++11 之后用 nullptr 正是为了避免与整数 0 混同。"
+            },
+            {
+              "text": "解引用得到随机值，随后崩溃",
+              "verdict": "false",
+              "why": "真实错因路径：把未定义行为描述成必定崩溃。判定：标准对解引用空指针不作任何规定，结果不可预测，既不保证读到某个值也不保证崩溃。"
+            },
+            {
+              "text": "解引用是未定义行为，必须先判空",
+              "verdict": "true",
+              "why": "成立：使用前必须用 if (p != nullptr) 判断，确认指向有效对象后才能解引用；是唯一正确项，与 answers=[2] 一致。"
+            },
+            {
+              "text": "p 不能与 nullptr 做比较",
+              "verdict": "false",
+              "why": "真实错因路径：以为空指针不能参与比较。判定：指针与 nullptr 比较正是标准推荐的判空写法。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与独立判定一致；单选恰一项，四项互异；长度泄答比 0.98 ≤ 1.6。",
+          "difficultyRationale": "须区分「未定义行为」与「读到 0」「必定崩溃」三种说法：标准不保证任何结果，只有「先判空」是唯一可依赖的处置，三个错误项对应三条真实误解。内容判断：中等，按要求标 2。",
+          "currentKnowledgeUse": "「空指针只可用于比较和判空，解引用前必须保证指向有效对象」在唯一步骤起作用，并要求对三个具体说法逐一判真伪，属实质使用。",
+          "estimatedMinutes": 1.0,
+          "verification": "python 复算长度泄答比 0.98；本题只问语义类别不要求运行 UB 分支，故未执行未定义行为；题面未改，未重复编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "cpp-074-q3",
+          "action": "保留",
+          "beforeHash": "3757ac2e6338f34e313909d4b8fc2f8a9891ec6bef965895b233b1ad3e96d045",
+          "afterHash": "3757ac2e6338f34e313909d4b8fc2f8a9891ec6bef965895b233b1ad3e96d045",
+          "problemCategory": "第 4 项与同卷 q2 重复；第 1、2 项在 a2/a4/c3 被再次考查",
+          "changeSummary": "题面、选项、答案、解析一字未改（保留：阶段一判定为中等以上估计通过，多选两项与答案数一致，解析四段齐全）。",
+          "independentSolveAfter": "设 int x = 1; int a[5]; int* p = a; ——「对 int x，&x 的类型是 int*」成立；「同类型指针相减得到元素个数」成立（结果是 ptrdiff_t 元素数，不是字节差）；「指针加 1 后地址值增加 1 字节」不成立，指针算术以元素为单位，int* 加 1 前进 sizeof(int) 字节；「空指针解引用会得到 0」不成立，解引用空指针是未定义行为。正确集合 {0,2}，与 answers=[0,2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "对 int x，&x 的类型是 int*",
+              "verdict": "true",
+              "why": "成立：取地址表达式的类型是「指向 x 的指针类型」int*；是正确项之一，与 answers=[0,2] 一致。"
+            },
+            {
+              "text": "指针加 1 后地址值增加 1 字节",
+              "verdict": "false",
+              "why": "真实错因路径：把指针算术的单位当字节。判定：指针算术以所指类型为单位，int* 加 1 前进 sizeof(int) 字节。"
+            },
+            {
+              "text": "同类型指针相减得到元素个数",
+              "verdict": "true",
+              "why": "成立：两个同类型指针相减的结果是二者之间相隔的元素个数，类型为 ptrdiff_t；是正确项之一，与 answers=[0,2] 一致。"
+            },
+            {
+              "text": "空指针解引用会得到 0",
+              "verdict": "false",
+              "why": "真实错因路径：把空指针的地址值当成对象值。判定：空指针不指向任何对象，解引用是未定义行为，不会返回有定义的值。"
+            }
+          ],
+          "answerCheck": "answers=[0,2]，与独立判定一致；多选 2 项，四项互异；长度泄答比 1.18 ≤ 1.6。",
+          "difficultyRationale": "四个判断分落在取地址类型、指针算术单位、指针差语义、空指针语义四个侧面，其中「加 1 加 1 字节」与「相减得字节数」是高频误判，须靠单位区分排除。内容判断：中等。",
+          "currentKnowledgeUse": "「指针与地址」节点目标在唯一步骤起作用，须区分 sizeof 单位与元素单位，属实质使用。",
+          "estimatedMinutes": 1.5,
+          "verification": "python 复算长度泄答比 1.18；题面未改，阶段一已实编译核对（退出码 0），本轮未重复编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "cpp-074-a1",
+          "action": "保留",
+          "beforeHash": "4cb21d9f5fe6a13decc23f9d6660b4ec34211fe0916301d4dc52ddb984e34cde",
+          "afterHash": "4cb21d9f5fe6a13decc23f9d6660b4ec34211fe0916301d4dc52ddb984e34cde",
+          "problemCategory": "两个干扰项（11、22）区分度偏弱",
+          "changeSummary": "题面、选项、答案、解析一字未改（保留：阶段一判定为中等以上估计通过，且本轮未发现需要修正的事实性问题；题内四个选项互异，解析逐项给出错因）。",
+          "independentSolveAfter": "void swap(int* a, int* b){ int t=*a; *a=*b; *b=t; } 传入 &x、&y 后，函数内解引用写入直接改到调用者的对象，t 保存的是 *a 的值 1，交换后 x=2、y=1，输出 21。",
+          "optionTruthAfter": [
+            {
+              "text": "12",
+              "verdict": "false",
+              "why": "真实错因路径：把指针形参当成了值传递。判定：&x、&y 把对象地址传入，*a、*b 直接读写调用者的对象，输出应为 21。"
+            },
+            {
+              "text": "21",
+              "verdict": "true",
+              "why": "成立：实编译运行输出 21；是唯一正确项，与 answers=[1] 一致。"
+            },
+            {
+              "text": "11",
+              "verdict": "false",
+              "why": "真实错因路径：误以为两个对象被写成同一个值。判定：t 只保存旧值，*a、*b 被写成对方的值，x、y 分别是 2 和 1。"
+            },
+            {
+              "text": "22",
+              "verdict": "false",
+              "why": "真实错因路径：把单向赋值误当成交换。判定：只有 *a=*b 这一步生效时两个对象才会同为 2，但随后 *b=t 又把 y 写回 1。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与独立判定一致；单选恰一项，四项互异；长度泄答比 1.00 ≤ 1.6。",
+          "difficultyRationale": "须把「传地址—解引用写入—回到调用者对象」这条链走通才能排除「按值传递」这一读法，三个错误项对应三条真实误解。内容判断：中等。",
+          "currentKnowledgeUse": "「指针传参把对象本身交给函数，解引用写入才能带回修改」在唯一步骤起作用，属实质使用。",
+          "estimatedMinutes": 1.5,
+          "verification": "python 复算长度泄答比 1.00；阶段一已实编译运行（输出 21），本轮题面未改，未重复编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "cpp-074-a2",
+          "action": "保留",
+          "beforeHash": "becbef93600048f886a633d93db7624ec6680c25efb7d1e7bcbfccb638636b8b",
+          "afterHash": "becbef93600048f886a633d93db7624ec6680c25efb7d1e7bcbfccb638636b8b",
+          "problemCategory": "与同卷 a4/c3 属同一「元素偏移」族",
+          "changeSummary": "题面、选项、答案、解析一字未改（保留：阶段一判定为中等以上估计通过；本轮 c3 已换成边界合法性判定题，元素偏移族的第三次重复已消除，故本题不再需要改）。",
+          "independentSolveAfter": "int a[6] = {1,2,3,4,5,6}; int* p = &a[4]; —— p-3 落在 a[1] 值为 2；p[-1] 等价于 *(p-1)，落在 a[3] 值为 4；输出 2 4。",
+          "optionTruthAfter": [
+            {
+              "text": "4 2",
+              "verdict": "false",
+              "why": "真实错因路径：把两个表达式的结果对调，误以为 p-3 得到 a[3]。判定：p-3 落在 a[1]，值 2；p[-1] 落在 a[3]，值 4。"
+            },
+            {
+              "text": "2 3",
+              "verdict": "false",
+              "why": "真实错因路径：第一个正确，但把 p[-1] 当成了 a[2]。判定：p[-1] 等价于 *(p-1)，落在 a[3]，值为 4。"
+            },
+            {
+              "text": "3 4",
+              "verdict": "false",
+              "why": "真实错因路径：把 p-3 当成了 a[2]。判定：p-3 从 a[4] 回退三格落在 a[1]，值为 2。"
+            },
+            {
+              "text": "2 4",
+              "verdict": "true",
+              "why": "成立：实编译运行输出 2 4；是唯一正确项，与 answers=[3] 一致。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与独立判定一致；单选恰一项，四项互异；长度泄答比 1.00 ≤ 1.6。",
+          "difficultyRationale": "须把 p 指向 a[4] 这一基准与两次偏移的格数一起数清，三个错误项对应三次不同的数错。内容判断：中等。",
+          "currentKnowledgeUse": "「指针的加减以元素为单位，负下标 p[-1] 与 *(p-1) 等价」在唯一步骤起作用，属实质使用。",
+          "estimatedMinutes": 1.5,
+          "verification": "python 复算长度泄答比 1.00；阶段一已实编译运行（输出 2 4），本轮题面未改，未重复编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "cpp-074-a3",
+          "action": "微修",
+          "beforeHash": "d2cac3f3f7820d3701f08a275becaffeab7adc1de4bfb8bd598c3ece294281c8",
+          "afterHash": "799bc7b64937efad5d5c4ee513995a16caab983f23765ae24e795b82b3cfb306",
+          "problemCategory": "解析措辞失准（称「输出 1 2」，但程序无输出语句）",
+          "changeSummary": "只改解析中「用 g++ -std=c++17 编译运行，输出 1 2」这一句：原程序 main 里没有任何输出语句，运行时不会有任何输出；改为说明「屏幕上不会出现任何内容，x 与 y 的值仍分别是 1 和 2（若在 main 末尾补一句 std::cout << x << y，才会输出 1 2）」。题面、选项、答案不动。",
+          "independentSolveAfter": "void swap(int* a, int* b){ int* t = a; a = b; b = t; } 交换的只是形参指针副本的指向，全程没有写 *a、*b，所以 x 与 y 的值仍为 1 和 2。",
+          "optionTruthAfter": [
+            {
+              "text": "缺少 return 语句，交换结果被丢弃",
+              "verdict": "false",
+              "why": "真实错因路径：把 void 函数缺 return 当成出错原因。判定：函数返回 void 本就不需要返回值，问题出在只交换了形参指针、没有解引用写入。"
+            },
+            {
+              "text": "交换的是形参指针本身，未写回所指对象",
+              "verdict": "true",
+              "why": "成立：形参 a、b 是指针类型的局部变量，三句赋值只让形参互换指向，从未写 *a、*b，x、y 的值不变，仍为 1 和 2；是唯一正确项，与 answers=[1] 一致。"
+            },
+            {
+              "text": "调用时应传指针的引用，否则编译失败",
+              "verdict": "false",
+              "why": "真实错因路径：误以为传指针需要引用形参。判定：传 int* 给 int* 形参完全合法，实编译退出码 0。"
+            },
+            {
+              "text": "指针不能作为函数参数",
+              "verdict": "false",
+              "why": "真实错因路径：与事实相反。判定：指针作形参是标准用法，本题程序正是在这样调用。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与独立判定一致；单选恰一项，四项互异；长度泄答比 1.15 ≤ 1.6。",
+          "difficultyRationale": "须区分「交换了形参指针」与「交换了指针所指对象」两层，四个选项中有三个承载真实误解。内容判断：中等。",
+          "currentKnowledgeUse": "「指针形参本身也是值传递，只有通过 * 写入所指对象才能影响调用者」在唯一步骤起作用，属实质使用。",
+          "estimatedMinutes": 1.5,
+          "verification": "本轮实编译核对：g++ -std=c++17 -Wall -Wextra build/p2r37/cpp074_a3_check.cpp -o build/p2r37/cpp074_a3_check.exe，退出码 0；运行输出 1 2（该检查程序在 main 末尾补了一行输出语句，原题程序无输出语句）；python 复算长度泄答比 1.15。 【源码】复算程序（cpp074_a3_check.cpp，删除临时目录前记入台账）：\n// cpp-074 a3: verify the function swaps only the local copies (no output statement in the original).\n#include <iostream>\n\nvoid swap(int* a, int* b) { int* t = a; a = b; b = t; }\n\nint main() {\n    int x = 1, y = 2;\n    swap(&x, &y);\n    std::cout << x << \" \" << y << \"\\n\";  // 仅本检查程序补的一行，原题程序没有输出语句\n    return 0;\n}",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "cpp-074-a4",
+          "action": "保留",
+          "beforeHash": "37894b5c63cb5bd601d71c993fa213a524d4054e373e8ef1363375c7f9608a50",
+          "afterHash": "37894b5c63cb5bd601d71c993fa213a524d4054e373e8ef1363375c7f9608a50",
+          "problemCategory": "与同卷 q3/a2/c3 属同一「元素偏移」族",
+          "changeSummary": "题面、选项、答案、解析一字未改（保留：阶段一判定为中等以上估计通过；多选三项与答案数一致，解析已区分「能形成」与「能解引用」）。",
+          "independentSolveAfter": "int a[4] = {1,2,3,4}; int* p = a; int* q = &a[3]; —— q-p=3；p+4 与 q+1 都是 a+4，是尾后指针，可形成可比较但不可解引用；p[2] 按定义即 *(p+2)，值为 3；*q+1 先解引用得 4 再加 1 得 5，故「*q + 1 的值为 4」不成立。",
+          "optionTruthAfter": [
+            {
+              "text": "q − p 的值为 3",
+              "verdict": "true",
+              "why": "成立：q 指向 a[3]、p 指向 a[0]，相隔 3 个元素；是正确项之一，与 answers=[0,1,3] 一致。"
+            },
+            {
+              "text": "p + 4 与 q + 1 指向同一位置",
+              "verdict": "true",
+              "why": "成立：两者都等于 a+4，即尾后指针位置，可以形成并可比较；是正确项之一，与 answers=[0,1,3] 一致。"
+            },
+            {
+              "text": "*q + 1 的值为 4",
+              "verdict": "false",
+              "why": "真实错因路径：优先级读错。判定：先解引用得 a[3]=4，再加 1 应为 5，不是 4。"
+            },
+            {
+              "text": "p[2] 等价于 *(p + 2)",
+              "verdict": "true",
+              "why": "成立：下标与解引用可互相改写，p[2] 就是 *(p+2)，值为 3；是正确项之一，与 answers=[0,1,3] 一致。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,3]，与独立判定一致；多选 3 项（符合 2~3），四项互异；长度泄答比 1.33 ≤ 1.6。",
+          "difficultyRationale": "尾后指针一项要求区分「能形成」与「能解引用」，*q+1 一项要求先解引用再相加，两个错误方向都来自真实的优先级与边界误解。内容判断：中等。",
+          "currentKnowledgeUse": "「指针差值是元素个数，尾后指针合法但不可解引用，下标与解引用可互换」在唯一步骤起作用，属实质使用。",
+          "estimatedMinutes": 1.5,
+          "verification": "python 复算长度泄答比 1.33；阶段一已实编译核对（三个表达式依次为 3、同一地址、3），本轮题面未改，未重复编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "cpp-074-c1",
+          "action": "保留",
+          "beforeHash": "7790f0ccf033f05b0ddd941300c3912b37f30d26a1cd98de316cd91ceb70c3c1",
+          "afterHash": "7790f0ccf033f05b0ddd941300c3912b37f30d26a1cd98de316cd91ceb70c3c1",
+          "problemCategory": "与同卷 q3/a4 的偏移族相邻",
+          "changeSummary": "题面、选项、答案、解析一字未改（保留：阶段一判定为中等以上估计通过，解析已写清终止条件保证最后一次访问落在 a[n-1]）。",
+          "independentSolveAfter": "int a[6] = {3,-1,4,-1,5,-9}; p 从 a 出发，每次 p += 2，依次指向 a[0]=3、a[2]=4、a[4]=5，三者都大于 0，累加得 12；p 再前进到 a+6 时 while 条件为假而退出，不会访问 a[6]。",
+          "optionTruthAfter": [
+            {
+              "text": "11",
+              "verdict": "false",
+              "why": "真实错因路径：漏项或把负值当正。判定：三个取样点是 a[0]=3、a[2]=4、a[4]=5，合计 12。"
+            },
+            {
+              "text": "8",
+              "verdict": "false",
+              "why": "真实错因路径：只累加了两个取样点。判定：步长 2、数组长 6，共取到 a[0]、a[2]、a[4] 三个点，漏掉任一个都得不到 8。"
+            },
+            {
+              "text": "12",
+              "verdict": "true",
+              "why": "成立：3+4+5=12，实编译运行输出 12；是唯一正确项，与 answers=[2] 一致。"
+            },
+            {
+              "text": "13",
+              "verdict": "false",
+              "why": "真实错因路径：把 −1 的绝对值也算进去。判定：取样点是 a[0]、a[2]、a[4]，全是正值，−1 根本没有被访问到。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与独立判定一致；单选恰一项，四项互异；长度泄答比 1.20 ≤ 1.6。",
+          "difficultyRationale": "须同时数清步长 2 下的取样下标与 while 的终止边界，才知道访问的是 a[0]、a[2]、a[4] 而不会越到 a[6]，三个错误项对应漏取、少数、把负值计入三条路径。内容判断：较难。",
+          "currentKnowledgeUse": "「指针作为循环变量时，终止条件 p < a+n 保证最后一次访问落在 a[n-1]，步长决定取样位置」在唯一步骤起作用，属实质使用。",
+          "estimatedMinutes": 2.0,
+          "verification": "python 复算长度泄答比 1.20；阶段一已实编译运行（输出 12），本轮题面未改，未重复编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "cpp-074-c2",
+          "action": "保留",
+          "beforeHash": "f66a5dc90d1e91df3d1aed21628a44d6ea6c358a38eba3c649b71d8402415d19",
+          "afterHash": "f66a5dc90d1e91df3d1aed21628a44d6ea6c358a38eba3c649b71d8402415d19",
+          "problemCategory": "难度标签与内容一致（较难档）",
+          "changeSummary": "题面、选项、答案、解析一字未改（保留：阶段一判定为中等以上估计通过，解析已逐轮写出 lo/hi 的收缩过程）。",
+          "independentSolveAfter": "初始 lo=a、hi=a+7：第一轮 mid=a+3 指向 7，7<9 故 lo=a+4；第二轮 lo 与 hi 相差 3，mid=a+5 指向 11，11≥9 故 hi=a+5；第三轮 mid=a+4 指向 9，9≥9 故 hi=a+4；此时 lo==hi 退出，lo-a=4、*lo=9。",
+          "optionTruthAfter": [
+            {
+              "text": "4 9",
+              "verdict": "true",
+              "why": "成立：三轮收缩后 lo 停在 a[4]，输出 4 9，实编译运行一致；是唯一正确项，与 answers=[0] 一致。"
+            },
+            {
+              "text": "3 9",
+              "verdict": "false",
+              "why": "真实错因路径：少走一轮。判定：第三轮 mid 指向 a[4] 的 9 时 9≥9 成立，hi 移到 a[4]，lo 仍在 a[4]，下标是 4 不是 3。"
+            },
+            {
+              "text": "4 7",
+              "verdict": "false",
+              "why": "真实错因路径：把 lo 停在小于目标的元素上。判定：lo 只会向更大的下标推进，不会停在 a[3]=7。"
+            },
+            {
+              "text": "5 9",
+              "verdict": "false",
+              "why": "真实错因路径：多走一轮。判定：lo 在第二、三轮都没有被推到 a[5]，最终 lo-a=4。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与独立判定一致；单选恰一项，四项互异；长度泄答比 1.00 ≤ 1.6。",
+          "difficultyRationale": "须按 lo=mid+1 与 hi=mid 的搭配逐轮推演整个收缩过程，才能确定最终落点的下标与取值，四个选项对应三种不同的收缩走法。内容判断：较难。",
+          "currentKnowledgeUse": "「二分收缩区间时 lo=mid+1 与 hi=mid 的搭配决定最终落点，指针差值给出下标」在唯一步骤起作用，属实质使用。",
+          "estimatedMinutes": 2.5,
+          "verification": "python 复算长度泄答比 1.00；阶段一已实编译运行（输出 4 9），本轮题面未改，未重复编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "cpp-074-c3",
+          "action": "重写",
+          "beforeHash": "372f94b7283c7f0f5364d2ba31ba10322a35fdbeaa32fb3005f85835bed74195",
+          "afterHash": "ce1c7ef23f7a353523b3e4b7a28802370ea3b18924dd64ec8cb410515ab90080",
+          "problemCategory": "与同卷 a2/a4 属同一「元素偏移」族，未增加新思维要求；槽位 c3 要求构造/反例/恒成立/最值类，本题只是同族第三次追踪；错误项只是 q3 已考过的字节/元素之别",
+          "changeSummary": "整题重写：原 c3 只是把指针差、负下标再算一遍（3 3 1），与 a2、a4 同族第三次重复，且唯一错误项「12 3 1」重复 q3 已考过的字节/元素之别。新版改为判定合法边界：给出 int a[6]={2,4,6,8,10,12}; int* p=&a[1]; 与五个表达式 ① *(p+3) ② *(p-1) ③ p[-2] ④ *(p+5) ⑤ p+5==a+6，问「结果被标准明确定义的有几项」，答案由「3 3 1」改为 3 项（①、②、⑤）。考点从偏移计算升级为合法性判定：须分别认出「数组内」「首元素本身」「尾后指针可形成可比较但不可解引用」「越出一格到首元素之前」四种位置；未定义行为只问行为类别、不追问取值。",
+          "independentSolveAfter": "p=&a[1]：① *(p+3) 落在 a[4]=10，在数组内，有定义；② *(p-1) 落在 a[0]=2，正是首元素，有定义；③ p[-2] 等价于 *(p-2)，p-2 落到 a[0] 之前（相当于 a[-1]），越出数组下界，解引用是未定义行为；④ *(p+5) 落到 a[6]，是尾后指针所在位置，尾后指针可形成但不可解引用，解引用是未定义行为；⑤ p+5 即 &a[1]+5 = a+6，是尾后指针，与 a+6（同一数组的尾后指针）比较，比较有定义且为真。故有定义的是 ①、②、⑤，共 3 项。",
+          "optionTruthAfter": [
+            {
+              "text": "3 项：*(p+3)、*(p-1) 与 p+5==a+6 有定义",
+              "verdict": "true",
+              "why": "成立：①落在 a[4]、②落在 a[0]（首元素本身）、⑤的两个指针都是尾后指针 a+6，可以比较；三者结果均被标准明确定义，实编译运行输出 10、2、1；是唯一正确项，与 answers=[0] 一致。"
+            },
+            {
+              "text": "2 项：只有 *(p+3) 与 *(p-1) 有定义",
+              "verdict": "false",
+              "why": "真实错因路径：把「尾后指针不能解引用」误当成「尾后指针完全不能使用」。判定：尾后指针可以形成、可以参与比较与指针运算，只有解引用它才是未定义行为，故 ⑤ 有定义。"
+            },
+            {
+              "text": "4 项：p[-2] 与 *(p+5) 也都有定义",
+              "verdict": "false",
+              "why": "真实错因路径：把越界当成可以取值。判定：③ p[-2] 等价于 *(p-2)，落到 a[0] 之前；④ *(p+5) 落到 a[6] 的尾后指针位置；两者解引用都是未定义行为。"
+            },
+            {
+              "text": "5 项：五个表达式全部有定义，越界的只是取值不是合法性",
+              "verdict": "false",
+              "why": "真实错因路径：把未定义行为降格成「有定义但取值不定」。判定：标准对越界解引用根本不给任何结果，属于未定义行为，不存在「有定义但取值不定」这一档。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与独立判定一致；单选恰一项（c3 槽位按 _SPEC 必须为单选），四项互异；长度泄答比 1.25 ≤ 1.6；选项最长/最短 1.33 ≤ 2.2。",
+          "difficultyRationale": "不能靠算偏移取值蒙对：③、④ 的取值无法确定，必须改问「是否有定义」；要把尾后指针（可形成可比较、不可解引用）与「越出一格到首元素之前」区分开，五个表达式分别落在数组内、首元素本身、数组下界之外、尾后指针位置、尾后指针比较五种情形上。错误项分别对应「尾后指针完全不可用」「越界可取值」「未定义行为只是取值不定」三条真实误读。内容判断：较难。",
+          "currentKnowledgeUse": "「指针与地址」节点目标在唯一步骤起作用，用到的是「指针算术的合法范围以数组为界、尾后指针可形成不可解引用」这一条边界规则，且必须落到具体表达式上逐个判定，属实质使用。",
+          "estimatedMinutes": 2.5,
+          "verification": "实编译运行：g++ -std=c++17 -Wall -Wextra build/p2r37/cpp074_c3_check.cpp -o build/p2r37/cpp074_c3_check.exe，退出码 0；输出 *[1] *(p+3) = 10、*[2] *(p-1) = 2、*[5] p+5==a+6 = 1、p+5-a = 6 与 a+6-a = 6（确认 p+5 即 a+6，同为尾后指针）；③、④ 属未定义行为，按规范只判定行为类别，未执行越界解引用。python 复算长度泄答比 1.25、选项长度 [32,26,24,27]。 【源码】复算程序（cpp074_c3_check.cpp，删除临时目录前记入台账）：\n// cpp-074 c3 (new): boundary legality of pointer expressions (C++17).\n// Only the *defined* expressions are executed; the UB ones are reasoned about,\n// never run.\n#include <iostream>\n\nint main() {\n    int a[6] = {2, 4, 6, 8, 10, 12};\n    int* p = &a[1];\n    std::cout << \"[1] *(p+3)   = \" << *(p + 3) << \"\\n\";\n    std::cout << \"[2] *(p-1)   = \" << *(p - 1) << \"\\n\";\n    std::cout << \"[5] p+5==a+6 = \" << (p + 5 == a + 6) << \"\\n\";\n    std::cout << \"[5] p+5-a   = \" << (p + 5 - a) << \" ; a+6-a = \" << (a + 6 - a) << \"\\n\";\n    std::cout << \"[5] a+6 is one-past-end, *(&a[5]) = \" << a[5] << \"\\n\";\n    return 0;\n}",
+          "status": "中等以上估计通过"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-11-20-cpp-075-s0",
+      "kind": "task",
+      "nodeId": "cpp-075",
+      "taskId": "h6:cpp-075#0",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-11-20-cpp-075-s0-q1",
+          "action": "重写",
+          "beforeHash": "34bb62094398bb2cf539cbe4856289ae01405c1950155197426ec4dd79b92306",
+          "afterHash": "34c602f1745204d4baba7b784f0beea2c39076cfd704724807e8ccff0eddb6f1",
+          "problemCategory": "定义原句识别；干扰项质量偏弱；难度低于中等；难度标签为已废止的 1",
+          "changeSummary": "整题重写：原 q1 只是「r 是 a 的别名」的原文识别（答案就是定义句本身），四个选项里两个明显荒谬，推理高度不足。新版改为必须按操作序列判断对象状态的执行题：给出 int a=3; int b=9; int& r=a; r=b; ++r; std::cout << a << \" \" << b;，问输出。答案由 [1] 改为 [0]（10 9）。考点仍在「别名」：r = b 是把 b 的值写进 a（写本体）、++r 继续写同一个本体、r 全程不因赋值而改绑。干扰项分别对应「漏掉 ++r」「以为 ++r 改的是 b」「以为引用赋值不写本体」三条真实误读。",
+          "independentSolveAfter": "逐步执行：int& r = a 使 r 成为 a 的别名；r = b 把 b 的值 9 写进 a（a=9，b 仍 9，r 仍绑定 a）；++r 对 a 自增，a=10，b 不变；输出 10 9。用 g++ -std=c++17 -Wall -Wextra 实编译运行，输出 10 9；附加打印 (&r == &a) 得 1，证明 r 未改绑。",
+          "optionTruthAfter": [
+            {
+              "text": "10 9",
+              "verdict": "true",
+              "why": "成立：r = b 写本体使 a=9，++r 再把 a 抬到 10，b 全程不变；实编译运行输出 10 9；是唯一正确项，与 answers=[0] 一致。"
+            },
+            {
+              "text": "9 9",
+              "verdict": "false",
+              "why": "真实错因路径：只跟到 r = b 一步，漏掉 ++r 对 a 的写入。判定：++r 改的仍是同一个本体 a，a 必为 10。"
+            },
+            {
+              "text": "10 10",
+              "verdict": "false",
+              "why": "真实错因路径：把 ++r 当成对 b 的自增。判定：r 从来没有绑定过 b，b 的值全程是 9，不会变成 10。"
+            },
+            {
+              "text": "3 9",
+              "verdict": "false",
+              "why": "真实错因路径：以为引用赋值不写本体、把 r 当成副本。判定：r 与 a 是同一个对象的两个名字，r = b 必然改到 a，a 不会是 3。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与独立判定一致；单选恰一项，四项互异；长度泄答比 1.09 ≤ 1.6。",
+          "difficultyRationale": "必须把「r = b 写本体」与「++r 仍是同一个本体」两步串起来才能得出 a=10、b=9；只看一步就得 9 9，误以为 ++r 作用在 b 上就得 10 10，误以为引用是副本就得 3 9。三个错误项都对应真实的跟踪失误，不是荒谬项。内容判断：中等。",
+          "currentKnowledgeUse": "「引用是已有对象的别名：绑定后不可改绑，赋值即写本体」在唯一步骤起作用，且必须用于逐步代码追踪才能排除三个错误项，属实质使用。",
+          "estimatedMinutes": 1.5,
+          "verification": "实编译运行：g++ -std=c++17 -Wall -Wextra build/p2r37/cpp075_q1_check.cpp -o build/p2r37/cpp075_q1_check.exe，退出码 0；输出 [q1] a b = 10 9 与 [q1] r==&a ? 1；python 复算长度泄答比 1.09（选项长度 [4,3,5,3]）。 【源码】复算程序（cpp075_q1_check.cpp，删除临时目录前记入台账）：\n// cpp-075 (task) verification for the rewritten q1 / q3 / q5 claims (C++17).\n#include <iostream>\n\n// --- q1: 引用赋值即写本体，别名不因赋值而改绑 ---\nint main() {\n    int a = 3;\n    int b = 9;\n    int& r = a;\n    r = b;   // 写本体：a = 9，b 仍是 9，r 仍绑定 a\n    ++r;     // a = 10\n    std::cout << \"[q1] a b = \" << a << \" \" << b << \"\\n\";\n    std::cout << \"[q1] r==&a ? \" << (&r == &a) << \"\\n\";\n    return 0;\n}",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2026-11-20-cpp-075-s0-q2",
+          "action": "保留",
+          "beforeHash": "d89c3c8fab8e782ff3b215e8d226a23ab474d6b5979f68da68a9b3306ca5c7d1",
+          "afterHash": "d89c3c8fab8e782ff3b215e8d226a23ab474d6b5979f68da68a9b3306ca5c7d1",
+          "problemCategory": "推理高度偏低，属中等下沿；难度标签为已废止的 1",
+          "changeSummary": "题面、选项、答案、解析全部保留（阶段一判定为中等以上估计通过）；仅把 manifest 里已废止的难度标签 1 调整为 2，用时保持 1.0。",
+          "independentSolveAfter": "void inc(int& x){ ++x; } 两次调用中 ++x 都直接作用在实参 a 上：第一次 3 变 4，第二次 4 变 5，输出 5；传引用时调用处直接写变量名 inc(a)，不需要任何特殊符号。",
+          "optionTruthAfter": [
+            {
+              "text": "4",
+              "verdict": "false",
+              "why": "真实错因路径：只算第一次调用。判定：两次 inc 各经引用真正改到 a，a 依次为 4、5。"
+            },
+            {
+              "text": "5",
+              "verdict": "true",
+              "why": "成立：实编译运行输出 5；是唯一正确项，与 answers=[1] 一致。"
+            },
+            {
+              "text": "3",
+              "verdict": "false",
+              "why": "真实错因路径：按值传递来理解。判定：若形参写成 int x，函数里 ++x 只改副本，但本代码用的是引用。"
+            },
+            {
+              "text": "编译错误",
+              "verdict": "false",
+              "why": "真实错因路径：以为传引用需要特殊写法。判定：调用处直接写变量名 inc(a) 完全合法，实编译退出码 0。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与独立判定一致；单选恰一项，四项互异；长度泄答比 0.50 ≤ 1.6。",
+          "difficultyRationale": "须判断引用形参上的 ++x 是否落到实参，错误项分别对应「只算一次」「按值传递理解」「以为调用写法非法」三条真实误读；但推理只有一层（引用改实参），属中等下沿。内容判断：中等偏下沿，按要求标 2。",
+          "currentKnowledgeUse": "「引用传参时，函数内对形参的修改就是对接收到的那个对象的修改」在唯一步骤起作用，属实质使用。",
+          "estimatedMinutes": 1.0,
+          "verification": "python 复算长度泄答比 0.50；阶段一已用 g++ -std=c++17 实编译运行（输出 5），本轮题面未改，未重复编译。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2026-11-20-cpp-075-s0-q3",
+          "action": "重写",
+          "beforeHash": "c49099ceed23988626618cb54f4955338aa1b2a9605384122822c50ad90925ce",
+          "afterHash": "6c9f846b2f72cbecaa31b60c442175299b01538a4954d62fdb889f44680d482d",
+          "problemCategory": "干扰项质量偏弱（两项无依据）；推理高度不足（一条规则即可作答）；与同卷 q2 为同一程序形状的镜像，增量仅在形参类型；难度低于中等；难度标签为已废止的 1",
+          "changeSummary": "整题重写：原 q3 只有 void inc(int x){ ++x; } 一次调用，答对只需一条「值传递改副本」的规则，且与同卷 q2（同一函数形状、只换形参类型）是镜像，两个错误项「0」「7」没有真实错源。新版改为 void f(int x, int& y){ ++x; ++y; x = 100; } 在 main 里被调用两次，输出 a 与 b：值形参 x 的两次修改都只落在副本上、引用形参 y 的 ++y 每次都改到实参 b。答案由 [0]（输出 3）改为 [0]（输出 3 6）。四个错误项分别对应「只算一次调用」「以为 x = 100 写回实参 a」「以为引用形参也只改副本」，全部有可算出的来源。",
+          "independentSolveAfter": "第一次调用：x 是 a 的副本 3，++x 使副本变 4；++y 使 b 由 4 变 5；x = 100 仍只改副本。第二次调用：x 重新取 a 的当前值 3，++x 变 4；++y 使 b 由 5 变 6；x = 100 仍只改副本。a 全程没有被赋值过，仍是 3，b 为 6，输出 3 6。用 g++ -std=c++17 -Wall -Wextra 实编译运行，输出 3 6。",
+          "optionTruthAfter": [
+            {
+              "text": "3 6",
+              "verdict": "true",
+              "why": "成立：值形参 x 的两次修改都只改副本，引用形参 y 的两次 ++y 把 b 由 4 抬到 6；实编译运行输出 3 6；是唯一正确项，与 answers=[0] 一致。"
+            },
+            {
+              "text": "3 5",
+              "verdict": "false",
+              "why": "真实错因路径：只算了第一次调用。判定：两次 f(a,b) 各自对 b 做了一次 ++y，b 应当是 4+1+1=6。"
+            },
+            {
+              "text": "100 6",
+              "verdict": "false",
+              "why": "真实错因路径：以为值形参里最后那句 x = 100 会写回实参 a。判定：x 是副本，写不回 a，a 也没有被赋过 100。"
+            },
+            {
+              "text": "3 4",
+              "verdict": "false",
+              "why": "真实错因路径：把引用形参 y 也当成了值传递。判定：y 就是 b 本身，++y 必然改到 b，b 不可能还是 4。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与独立判定一致；单选恰一项，四项互异；长度泄答比 0.82 ≤ 1.6。",
+          "difficultyRationale": "同一次调用里两种形参并存，读者必须逐个形参判断「改的是副本还是本体」，还要跨两次调用累加 b 的变化（4→5→6）；三个错误项各自对应一种真实的跟踪失误（漏一次调用、误判值形参回写、误判引用形参只改副本），没有一个是靠荒谬表述排除的。内容判断：中等。",
+          "currentKnowledgeUse": "「掌握引用传参会改到实参、值传递只改副本的对比」在唯一步骤起作用，且必须用在同一函数的两种形参上作逐形参判定，属实质使用。",
+          "estimatedMinutes": 1.5,
+          "verification": "实编译运行：g++ -std=c++17 -Wall -Wextra build/p2r37/cpp075_q3_check.cpp -o build/p2r37/cpp075_q3_check.exe，退出码 0；输出 [q3] a b = 3 6；python 复算长度泄答比 0.82（选项长度 [3,3,5,3]）。 【源码】复算程序（cpp075_q3_check.cpp，删除临时目录前记入台账）：\n// cpp-075 (task) verification for the rewritten q3 (值形参与引用形参并存 + 两次调用).\n#include <iostream>\n\nvoid f(int x, int& y) {\n    ++x;      // 只改副本\n    ++y;      // 改到实参 b\n    x = 100;  // 仍只改副本\n}\n\nint main() {\n    int a = 3, b = 4;\n    f(a, b);\n    f(a, b);\n    std::cout << \"[q3] a b = \" << a << \" \" << b << \"\\n\";\n    return 0;\n}",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2026-11-20-cpp-075-s0-q4",
+          "action": "保留",
+          "beforeHash": "b0660f2e19e516065968668431117e62ff4649a123067a47f4649b397d37413e",
+          "afterHash": "b0660f2e19e516065968668431117e62ff4649a123067a47f4649b397d37413e",
+          "problemCategory": "干扰项中「r2」一项可编译，读者需先做完两轴判断才能排除；难度标签为已废止的 1",
+          "changeSummary": "题面、选项、答案、解析全部保留（阶段一判定为中等以上估计通过）；仅把 manifest 里已废止的难度标签 1 调整为 2，用时由 1.0 调为 1.5。",
+          "independentSolveAfter": "已有 int a = 5; ——「int& r;（随后再写 r = a;）」声明时未初始化，无法通过编译，不存在先声明后绑定的引用；「int r2 = a; int& r = r2;」能编译但 r 绑定的是 r2 而非 a，不满足「成为 a 的别名」；「int* p = &a; int& r = p;」类型不符，int& 只能绑 int 对象，编译报错；「int& r = a;」声明即初始化，r 成为 a 的别名。正确项为下标 3，与 answers=[3] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "int& r;（随后再写 r = a;）",
+              "verdict": "false",
+              "why": "真实错因路径：以为引用可以先声明后绑定。判定：声明引用时未初始化无法通过编译，之后的 r = a 只是赋值而非绑定。"
+            },
+            {
+              "text": "int r2 = a; int& r = r2;",
+              "verdict": "false",
+              "why": "真实错因路径：只做了「能否编译」这一轴判断。判定：它能编译，但 r 绑定的是 r2 而非 a，此后改 r 只改 r2，a 不受影响。"
+            },
+            {
+              "text": "int* p = &a; int& r = p;",
+              "verdict": "false",
+              "why": "真实错因路径：以为地址可以绑给引用。判定：r 声明为 int&，只能绑 int 对象，不能绑到指针变量 p 上，编译报错。"
+            },
+            {
+              "text": "int& r = a;",
+              "verdict": "true",
+              "why": "成立：引用声明时就必须初始化，int& r = a; 让 r 在诞生那一刻成为 a 的别名；是唯一正确项，与 answers=[3] 一致。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与独立判定一致；单选恰一项，四项互异；长度泄答比 0.49 ≤ 1.6。",
+          "difficultyRationale": "须先做「能否编译」再做「绑定对象是谁」两轴判断，才能排除可编译但绑错对象的干扰项 r2，以及类型不符与未初始化两种失败方式。内容判断：中等。",
+          "currentKnowledgeUse": "「知道引用声明时就必须初始化，且类型须与被绑对象一致」在唯一步骤起作用，属实质使用。",
+          "estimatedMinutes": 1.5,
+          "verification": "python 复算长度泄答比 0.49；q4 各声明按编译规则逐条核对（未初始化引用与 int& 绑指针均无法通过编译），本轮题面未改。",
+          "status": "中等以上估计通过"
+        },
+        {
+          "id": "h6-2026-11-20-cpp-075-s0-q5",
+          "action": "重写",
+          "beforeHash": "e153fa84fb96a43e0e58dc31344aa980e3bbfb2fcf267ca831264b38f2abeeee",
+          "afterHash": "12f5576a5324d3b446d1adc99d1cb6d1b841a26b66cd40cff25c780b50e43995",
+          "problemCategory": "同卷复述（三个正确项均为 q1、q2、q3 的结论）；唯一新增内容是唯一错误项；难度低于中等",
+          "changeSummary": "整题重写：原 q5 的三个正确项分别是 q1（别名定义）、q2（引用传参改实参）、q3（值传递只改副本）的结论复述，唯一新增内容是错误项「引用与指针完全相同」，属于同卷复述、低于中等。新版保留多选形式，但四个待判项全部要求在新代码上作判断：① int& r = a; 之后写 r = b，a 的值会变成 b 的值（正确：赋值写本体）；② 同样写法下 r 会改为绑定 b（错误：赋值不改绑）；③ 把 int& r = a; 改写成 int r = a; 后 r 与 a 没有任何关联（正确：去掉 & 即成独立副本）；④ 引用形参调用处必须写 f(&a)（错误：应直接写实参名，写 &a 反而编译不过）。答案由 [0,1,3] 改为 [0,2]。",
+          "independentSolveAfter": "逐项核对：① 对 r 赋值就是把 b 的当前值 7 写进 a，实编译运行 r = b 之后 a 为 7、b 仍为 7，成立；② 实编译运行 (&r == &a) 为 1，r 始终绑定 a，赋值不改绑，不成立；③ 实编译运行 int c = a; c = 99; 之后 a 保持不变，成立；④ 实编译 byref(&a) 报 invalid conversion from 'int*' to 'int'，编译退出码 1，引用形参只能直接写实参名，不成立。正确集合 {0,2}，与 answers=[0,2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "int& r = a; 之后再写 r = b，a 的值会变成 b 的值",
+              "verdict": "true",
+              "why": "成立：r 是 a 的别名，对 r 赋值就是往 a 里写值，写进去的是 b 的当前值 7；实编译运行后 a 为 7、b 仍为 7；是正确项之一，与 answers=[0,2] 一致。"
+            },
+            {
+              "text": "int& r = a; 之后再写 r = b，r 会改为绑定 b",
+              "verdict": "false",
+              "why": "真实错因路径：把赋值当成改绑。判定：引用一经初始化就固定绑定，实编译运行 (&r == &a) 为 1，r 始终绑定 a，被写进去的是 b 的值而不是换了一个对象。"
+            },
+            {
+              "text": "把 int& r = a; 改写成 int r = a; 后，改 r 就不再影响 a",
+              "verdict": "true",
+              "why": "成立：去掉 & 之后 r 是全新的普通对象，初始化时只复制 a 的值，此后改 r 不再动到 a；实编译运行 int c = a; c = 99; 之后 a 保持不变；是正确项之一，与 answers=[0,2] 一致。"
+            },
+            {
+              "text": "形参声明为 int& 时，调用处必须写成 f(&a)，否则编译不通过",
+              "verdict": "false",
+              "why": "真实错因路径：把指针的传参写法套到引用上。判定：引用形参直接用实参的名字调用，写 f(&a) 反而编译不过，实编译报 invalid conversion from 'int*' to 'int'，退出码 1。"
+            }
+          ],
+          "answerCheck": "answers=[0,2]，与独立判定一致；多选 2 项（符合 2~3 项），四项互异；长度泄答比 1.21 ≤ 1.6。",
+          "difficultyRationale": "四个待判项分别落在「赋值写本体」「赋值不改绑」「声明形式决定是否还有关联」「引用形参的调用写法」四个侧面，读者必须在新代码上分别判断，不能回查 q1/q2/q3 的结论；两个错误项分别对应「把赋值当改绑」与「把指针写法套到引用上」两条真实误读。内容判断：中等。",
+          "currentKnowledgeUse": "「理解引用是已有对象的别名：绑定后不可改绑，赋值即写本体」与「引用传参会改到实参」在唯一步骤起作用，且每项都要落到具体写法上判断，属实质使用。",
+          "estimatedMinutes": 2.0,
+          "verification": "实编译运行：g++ -std=c++17 -Wall -Wextra build/p2r37/cpp075_q5_check.cpp -o build/p2r37/cpp075_q5_check.exe，退出码 0；输出 [q5-1] a = 7 且 (&r==&a) 为 1、[q5-2] a 保持 7 而 c = 99、[q5-3] byref(a) 后 a = 8；反例 g++ -std=c++17 -Wall -Wextra build/p2r37/cpp075_q5_bad.cpp 退出码 1，报 invalid conversion from 'int*' to 'int' 与 cannot bind rvalue '(int)(& a)' to 'int&'；python 复算长度泄答比 1.21（选项长度 [35,32,45,34]）。 【源码】复算程序（cpp075_q5_check.cpp，删除临时目录前记入台账）：\n// cpp-075 (task) verification for the rewritten q5 claims (C++17).\n#include <iostream>\n\nvoid byref(int& x) { ++x; }\n\nint main() {\n    int a = 5, b = 7;\n\n    // 1) r = b 写本体，不改绑\n    int& r = a;\n    r = b;\n    std::cout << \"[q5-1] a = \" << a << \" ; &r==&a ? \" << (&r == &a) << \"\\n\";\n\n    // 2) int r = a; 是独立副本\n    int c = a;\n    c = 99;\n    std::cout << \"[q5-2] a = \" << a << \" ; c = \" << c << \"\\n\";\n\n    // 3) 引用形参调用处直接写变量名\n    byref(a);\n    std::cout << \"[q5-3] a after byref(a) = \" << a << \"\\n\";\n    return 0;\n} 【源码】反例程序（cpp075_q5_bad.cpp）：\n// cpp-075 (task) q5 第四项的反例：把 &a 传给 int& 形参必须编译失败。\n#include <iostream>\n\nvoid byref(int& x) { ++x; }\n\nint main() {\n    int a = 5;\n    byref(&a);  // 预期编译错误：int* 不能绑定到 int&\n    std::cout << a << \"\\n\";\n    return 0;\n}",
+          "status": "中等以上估计通过"
+        }
+      ]
+    }
+  ]
+}
