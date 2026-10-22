@@ -230,6 +230,49 @@ def main() -> int:
     problems, _ = pv.validate_lint(WORK / "lint")
     cases.append(("反例-lint 有 error", any("lint 有" in p for p in problems), problems))
 
+    true_sig = "Verified using v1 scheme (JAR signing): true\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\n"
+    false_sig = "Verified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\n"
+    flags = pv.signing_flags(true_sig)
+    cases.append(("正例-v1 为 true 时标记为真", flags["v1"] is True and flags["v2"] is True and flags["v3"] is True, flags))
+    flags = pv.signing_flags(false_sig)
+    cases.append(("反例-v1 行写 false 时不能记成已签名", flags["v1"] is False and flags["v2"] is True and flags["v3"] is False, flags))
+    flags = pv.signing_flags("Verified using v2 scheme (APK Signature Scheme v2): true\n")
+    cases.append(("反例-缺 v1 行记为 false", flags["v1"] is False and flags["v3"] is False, flags))
+
+    current = "b" * 64
+    older = "a" * 64
+    newer = "c" * 64
+    prev_sha, prev_text, history = pv.previous_release(
+        {"version": "2.0.18", "versionCode": 61, "sha256": older, "bytes": 10, "builtAt": "t", "sourceCommit": "abc", "history": []},
+        current)
+    cases.append(("正例-不同包升级指向上一版", prev_sha == older and prev_text.startswith("2.0.18") and history[-1]["sha256"] == older, history))
+    again_sha, _, again_history = pv.previous_release(
+        {"version": "2.0.19", "versionCode": 62, "sha256": current, "history": history},
+        current)
+    cases.append(("正例-同包重复发行不自指且历史去重",
+                  again_sha == older and all(item.get("sha256") != current for item in again_history)
+                  and sum(1 for item in again_history if item.get("sha256") == older) == 1,
+                  again_history))
+    self_sha, self_text, self_history = pv.previous_release(
+        {"version": "2.0.19", "versionCode": 62, "sha256": current,
+         "history": [{"version": "2.0.18", "versionCode": 61, "sha256": older},
+                     {"version": "2.0.19", "versionCode": 62, "sha256": current}]},
+        current)
+    cases.append(("反例-清单已自指时修回真实上一版",
+                  self_sha == older and self_text.startswith("2.0.18") and all(item.get("sha256") != current for item in self_history),
+                  self_history))
+    empty_sha, empty_text, empty_history = pv.previous_release({}, newer)
+    cases.append(("反例-没有上一版证据时不编造", empty_sha is None and empty_text is None and empty_history == [], empty_history))
+
+    problems, value = pv.question_assets_changed({"questionAssetsChanged": True})
+    cases.append(("正例-题库变动声明为 true", problems == [] and value is True, problems))
+    problems, value = pv.question_assets_changed({"questionAssetsChanged": False})
+    cases.append(("正例-题库变动声明为 false", problems == [] and value is False, problems))
+    problems, value = pv.question_assets_changed({})
+    cases.append(("反例-缺少题库变动声明", bool(problems) and value is None, problems))
+    problems, value = pv.question_assets_changed({"questionAssetsChanged": "false"})
+    cases.append(("反例-题库变动声明不是布尔", bool(problems) and value is None, problems))
+
     failed = [name for name, ok, _ in cases if not ok]
     for name, ok, problems in cases:
         print(f"[{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f" -> {problems}"))

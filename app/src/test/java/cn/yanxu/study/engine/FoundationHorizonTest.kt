@@ -67,25 +67,30 @@ class FoundationHorizonTest {
     }
 
     @Test fun workBeyond84DaysIsNotTruncated() {
-        val nodes = (1..100).map { node("m-$it", "math", "custom:math", "高数单元$it", it) }
+        // 400 个单元：新口径下一支一天最多 4 块，这批内容要排到 84 天以外，
+        // 全程投影必须把它排完，不能因为近程生成器的 84 天上限就截断。
+        val nodes = (1..400).map { node("m-$it", "math", "custom:math", "高数单元$it", it) }
         val s = snap(nodes, politics = "2099-01-01")
         val p = pure(s)
         assertTrue(p.summary.blockers.joinToString(), p.summary.complete)
         val span = ChronoUnit.DAYS.between(day, LocalDate.parse(p.summary.foundationEnd)) + 1
         assertTrue("跨度 $span", span > 84)
-        val ids = (1..100).map { "m-$it#0" }.toSet()
-        assertEquals(ids, p.tasks.filter { it.kind == "基础" }.map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet())
+        val ids = (1..400).map { "m-$it#0" }.toSet()
+        val placed = p.tasks.filter { FoundationHorizon.isFoundationRound(it.kind) }
+            .map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet()
+        assertEquals(ids, placed)
     }
 
     @Test fun coRound2RunsWhileNetStaysOnFoundation() {
+        // 计网的内容比计组多得多：计组基础一结束就进二轮，计网还在基础阶段。
         val nodes = listOf(node("co-1", "cs", "custom:co", "计组概述", 1)) +
-            (1..3).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
+            (1..6).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
         val p = pure(snap(nodes, minutes = 120, politics = "2099-01-01"))
         val coBase = p.tasks.filter { it.nodeId == "co-1" && it.kind == "基础" }
         val coRound = p.tasks.filter { it.nodeId == "co-1" && it.kind == "二轮" }
-        val net = p.tasks.filter { it.nodeId.startsWith("net-") && it.kind == "基础" }
+        val net = p.tasks.filter { it.nodeId.startsWith("net-") && FoundationHorizon.isFoundationRound(it.kind) }
         assertEquals(1, coBase.size)
-        assertEquals(3, net.size)
+        assertEquals(6, net.size)
         assertTrue(coRound.isNotEmpty())
         assertTrue(coRound.all { it.date > coBase.single().date })
         assertTrue(net.maxOf { it.date } >= coRound.minOf { it.date })
@@ -157,7 +162,11 @@ class FoundationHorizonTest {
         val p = pure(s)
         val a = p.tasks.first { it.nodeId == "a-1" && it.kind == "基础" }
         val b = p.tasks.first { it.nodeId == "b-1" && it.kind == "基础" }
-        assertTrue(a.date < b.date)
+        // 前置必须先完成：要么在前一天，要么在同一天的前一块之后。
+        // 同一天按先后排多块是允许的，后块以完成前块为条件，不绕过前置。
+        val aEnd = p.assignments.first { it.taskId == a.id }.endMinute
+        val bStart = p.assignments.first { it.taskId == b.id }.startMinute
+        assertTrue("前置没有排在后面：$a -> $b", a.date < b.date || (a.date == b.date && bStart >= aEnd))
         assertTrue(FoundationHorizon.sourceField(b.customSource, "依赖").contains("a-1"))
         assertFalse(Planner.prerequisitesMet(nodes.first { it.id == "b-1" }, s.mastery))
     }
@@ -245,7 +254,9 @@ class FoundationHorizonTest {
 
     @Test fun shortExamShowsDelayWithoutCuttingScope() {
         val nodes = (1..15).map { node("m-$it", "math", "custom:math", "单元$it", it) }
-        val p = pure(snap(nodes, exam = day.plusDays(3).toString(), politics = "2099-01-01"))
+        // 考期就在明天：基础要排到第 4 天，**必须**如实说会晚，
+        // 并且不能靠删范围或提高每天时长来"赶上"。
+        val p = pure(snap(nodes, exam = day.plusDays(1).toString(), politics = "2099-01-01"))
         assertTrue(p.summary.examNote.contains("晚") && p.summary.examNote.contains("没有删减") && p.summary.examNote.contains("没有提高"))
         assertEquals(15, p.tasks.count { it.kind == "基础" })
         assertTrue(p.summary.examNote.contains("预计"))
@@ -333,7 +344,7 @@ class FoundationHorizonTest {
         assertTrue(politicsOpen.isBefore(LocalDate.parse(s.profile.politicsStart)))
         assertTrue(full.tasks.all { it.date <= FoundationHorizon.ROUND_ONE_END })
         assertTrue(full.tasks.filter { it.nodeId.startsWith("politics") }.all { !LocalDate.parse(it.date).isBefore(politicsOpen) })
-        assertTrue(full.tasks.count { it.nodeId == "cs-118" && it.kind == "基础" } > OwnedBooks.sectionCount("cs-118"))
+        assertTrue(full.tasks.count { it.nodeId == "cs-118" && FoundationHorizon.isFoundationRound(it.kind) } > OwnedBooks.sectionCount("cs-118"))
         assertFalse(full.summary.complete)
         val gate = FoundationHorizon.semesterEnd(s)
         listOf("linear", "probability", "ds", "os").forEach { track ->
@@ -349,7 +360,7 @@ class FoundationHorizonTest {
         }
         val triples = full.tasks.map { Triple(it.date, it.nodeId, it.kind) }
         assertEquals(triples.size, triples.distinct().size)
-        val foundationIds = full.tasks.filter { it.kind == "基础" }.map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet()
+        val foundationIds = full.tasks.filter { FoundationHorizon.isFoundationRound(it.kind) }.map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet()
         val uncovered = full.summary.unfinished.filter { it !in foundationIds && !it.startsWith("custom-") }
         if (full.summary.complete) assertTrue(full.summary.foundationEnd.isNotBlank()) else assertTrue(full.summary.unfinished.isNotEmpty())
         assertTrue(uncovered.joinToString(), uncovered.isEmpty() || !full.summary.complete)
@@ -412,13 +423,17 @@ class FoundationHorizonTest {
         val done1 = first.copy(status = "已完成")
         val s1 = snap(nodes, politics = "2099-01-01", tasks = listOf(done1), versions = listOf(progress("3")))
         assertEquals(0, FoundationHorizon.completedSections(s1, "m-1"))
-        val second = FoundationHorizon.project(s1, day.plusDays(1)).tasks.first { it.kind == "基础" }
+        // 续排的下一步仍然是**基础**（首块或续块）：同一天同一知识点不能有两条同类型任务，
+        // 所以当天下面已经有同知识点的基础任务时，新排的那条走"基础续"。
+        val second = FoundationHorizon.project(s1, day.plusDays(1)).tasks
+            .first { FoundationHorizon.isFoundationRound(it.kind) }
         assertEquals("h6:m-1#0#1", second.id)
         assertTrue(second.customSource, second.customSource.contains("第3题"))
         assertEquals(0, FoundationHorizon.completedSections(s1, "m-1"))
         val done2 = second.copy(status = "已完成")
         val s2 = snap(nodes, politics = "2099-01-01", tasks = listOf(done1, done2), versions = listOf(progress("6")))
-        val third = FoundationHorizon.project(s2, day.plusDays(2)).tasks.first { it.kind == "基础" }
+        val third = FoundationHorizon.project(s2, day.plusDays(2)).tasks
+            .first { FoundationHorizon.isFoundationRound(it.kind) }
         assertEquals("h6:m-1#0#2", third.id)
         assertTrue(third.customSource.contains("第6题"))
         assertTrue(listOf(done1.id, done2.id).all { id -> third.id != id })

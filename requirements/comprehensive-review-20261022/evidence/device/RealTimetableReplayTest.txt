@@ -1,0 +1,191 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RealTimetableReplayTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=
+
+cn.yanxu.study.RealTimetableReplayTest:
+
+INSTRUMENTATION_STATUS: test=narrowWindowOnRealTimetable
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RealTimetableReplayTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 收窄后消失的任务必须被明确记为未放入（内部保留），不能静默丢失：removed=75 unfinished=9
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.RealTimetableReplayTest$narrowWindowOnRealTimetable$1.invokeSuspend(RealTimetableReplayTest.kt:187)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.RealTimetableReplayTest.narrowWindowOnRealTimetable(RealTimetableReplayTest.kt:136)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in narrowWindowOnRealTimetable(cn.yanxu.study.RealTimetableReplayTest):
+
+java.lang.AssertionError: 收窄后消失的任务必须被明确记为未放入（内部保留），不能静默丢失：removed=75 unfinished=9
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.RealTimetableReplayTest$narrowWindowOnRealTimetable$1.invokeSuspend(RealTimetableReplayTest.kt:187)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.RealTimetableReplayTest.narrowWindowOnRealTimetable(RealTimetableReplayTest.kt:136)
+
+
+
+INSTRUMENTATION_STATUS: test=narrowWindowOnRealTimetable
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RealTimetableReplayTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=deferLineageBeforeAfter
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RealTimetableReplayTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=deferLineageBeforeAfter
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RealTimetableReplayTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=replayHistoricalRealConfiguration
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RealTimetableReplayTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=3
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=replayHistoricalRealConfiguration
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 135.304
+
+There was 1 failure:
+
+1) narrowWindowOnRealTimetable(cn.yanxu.study.RealTimetableReplayTest)
+
+java.lang.AssertionError: 收窄后消失的任务必须被明确记为未放入（内部保留），不能静默丢失：removed=75 unfinished=9
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.RealTimetableReplayTest$narrowWindowOnRealTimetable$1.invokeSuspend(RealTimetableReplayTest.kt:187)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.RealTimetableReplayTest.narrowWindowOnRealTimetable(RealTimetableReplayTest.kt:136)
+
+
+
+FAILURES!!!
+
+Tests run: 3,  Failures: 1
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

@@ -28,10 +28,23 @@ data class DailyLine(
     val completedTasks: List<LearningTask>,
     val pendingTasks: List<LearningTask>
 ) {
+    val titleText: String get() = when {
+        emptyDay -> "今天没有排任务"
+        reached -> "今天到这里就够了"
+        completed == 0 -> "今天还没开始"
+        else -> "今天还在进行"
+    }
     val lineText: String get() = when {
-        emptyDay -> "这一天没有排上学习任务，不计完成量，也不误称全部完成。"
+        emptyDay -> "这一天没有排上学习任务，不计完成量，也不记成已经做完。"
         reached -> "今天排了 $total 项，已经全部完成；到这里就可以结束。"
-        else -> "今天排了 $total 项；已完成 $completed 项，还剩 $pending 项。做到这里就够了。"
+        completed == 0 -> {
+            val next = pendingTasks.firstOrNull()?.let { "下一步：${it.title}。" }.orEmpty()
+            "今天排了 $total 项，还没开始；还剩 $pending 项。$next"
+        }
+        else -> {
+            val next = pendingTasks.firstOrNull()?.let { "下一步：${it.title}。" }.orEmpty()
+            "今天排了 $total 项，正在进行；已完成 $completed 项，还剩 $pending 项。$next"
+        }
     }
 }
 

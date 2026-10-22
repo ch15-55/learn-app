@@ -328,6 +328,22 @@ fun List<QuizQuestion>.legalPaper():Boolean = size==5 && map{it.id}.distinct().s
 fun sameOrderedPaper(left:List<QuizQuestion>, right:List<QuizQuestion>):Boolean =
     left.size==right.size && left.map{it.orderedSeal()}==right.map{it.orderedSeal()}
 
+/** 题干和选项顺序都没变时，只换答案键仍是同一张卷上的选择。 */
+fun samePromptAndOptions(left:List<QuizQuestion>, right:List<QuizQuestion>):Boolean =
+    left.size==right.size && left.zip(right).all { (a,b)-> a.id==b.id && a.prompt==b.prompt && a.options==b.options }
+
+/**
+ * 未提交草稿：题干或选项变了就作废并留下原因；只改答案时保留选择。
+ * 不读、不写已提交的成绩或错题快照。
+ */
+fun refreshedDraft(old:QuizDraft, marked:List<QuizQuestion>):QuizDraft {
+    if(!old.active)return old
+    if(sameOrderedPaper(old.questions, marked))return old
+    if(samePromptAndOptions(old.questions, marked))return old.copy(questions=marked, invalidatedReason=null)
+    return old.copy(active=false, selections=List(5){0},
+        invalidatedReason="这份卷换了题或换了选项顺序，之前的答题草稿没有带过来。")
+}
+
 /** 卷身份加每题的选项顺序。只带题号和范围指纹时不能代替这份印章。 */
 fun quizPaperSeal(assessmentId:String, questions:List<QuizQuestion>):String {
     val raw=assessmentId+"\u0001"+questions.joinToString("\u0001"){it.orderedSeal()}
@@ -497,11 +513,9 @@ suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
         val assessment=if(vocab!=null)"vocab:${task.id}" else paper?.assessmentId.orEmpty()
         if(objective.isBlank() || assessment.isBlank()){noteQuizMiss(task,QuizMiss.BIND_FAILED,scope,"题卷身份为空");return@forEach}
         val oldDraft=s.record<QuizDraft>("quiz-draft:${task.id}")
-        if(oldDraft?.active==true && !sameOrderedPaper(oldDraft.questions,marked)){
-            // 2.0.11：卷身份或选项顺序变了，旧草稿不能按旧下标套到新卷上。
-            // 作废时记下原因，界面要把这件事告诉用户，不能静默丢弃。
-            putRecord("quiz-draft:${task.id}",oldDraft.copy(active=false,selections=List(5){0},
-                invalidatedReason="这份卷换了题或换了选项顺序，之前的答题草稿没有带过来。"))
+        if(oldDraft?.active==true){
+            val refreshed=refreshedDraft(oldDraft,marked)
+            if(refreshed!=oldDraft)putRecord("quiz-draft:${task.id}",refreshed)
         }
         putRecord("task-quiz:${task.id}",TaskQuizBinding(assessment,fingerprint,objective,marked,marked.map{it.applied==true},emptyList(),scope.unitId,identity))
         dao.deleteVersion("quiz-miss:${task.id}")

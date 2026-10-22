@@ -33,6 +33,16 @@ RESTART_MARKER = "processRestart"
 TRIAGE_ROLE = "variantControl"
 
 
+def question_assets_changed(provenance: dict) -> tuple[list[str], bool | None]:
+    """题库是否变动必须由 provenance 显式给出，不能在门禁里写死 false。"""
+    if not isinstance(provenance, dict) or "questionAssetsChanged" not in provenance:
+        return ["provenance 缺少 questionAssetsChanged，必须显式写 true 或 false"], None
+    value = provenance["questionAssetsChanged"]
+    if type(value) is not bool:
+        return [f"provenance.questionAssetsChanged 必须是 JSON 布尔值，实际是 {type(value).__name__}"], None
+    return [], value
+
+
 def _failing_cases(text: str) -> list[str]:
     """从原始输出里抽出失败用例名（按行首 "N) name(class)" 形态）。"""
     names = []
@@ -237,6 +247,62 @@ def validate_lint(build_dir: Path) -> tuple[list[str], dict]:
 
 # ---------------------------------------------------------------- 主流程
 
+def signing_flags(signature: str) -> dict:
+    """apksigner 的 scheme 行以 ': true' 或 ': false' 结尾。缺行算 false，不能把 false 子串当成已签名。"""
+    def flag(label: str) -> bool:
+        for line in signature.splitlines():
+            if label in line and ":" in line:
+                return line.rsplit(":", 1)[-1].strip().lower() == "true"
+        return False
+    return {
+        "v1": flag("Verified using v1 scheme (JAR signing)"),
+        "v2": flag("Verified using v2 scheme (APK Signature Scheme v2)"),
+        "v3": flag("Verified using v3 scheme (APK Signature Scheme v3)"),
+    }
+
+
+def _history_entry(src: dict) -> dict:
+    return {
+        "version": src.get("version"),
+        "versionCode": src.get("versionCode"),
+        "sha256": src.get("sha256"),
+        "bytes": src.get("bytes"),
+        "builtAt": src.get("builtAt"),
+        "sourceCommit": src.get("sourceCommit"),
+        "sourceCommitRole": "上一版的产物身份，保留历史语义。",
+        "notClaimed": ["该历史条目不声称是本包的构建输入"],
+    }
+
+
+def previous_release(prev: dict, current_sha: str) -> tuple:
+    """返回 (上一版 sha256, 上一版说明, 去重后的历史)。当前包不能指向自己。"""
+    history = []
+    seen = set()
+    for item in prev.get("history") or []:
+        sha = item.get("sha256")
+        if not sha or sha == current_sha or sha in seen:
+            continue
+        seen.add(sha)
+        history.append(item)
+    prev_sha = prev.get("sha256")
+    if prev_sha and prev_sha != current_sha and prev.get("version"):
+        if prev_sha not in seen:
+            history.append(_history_entry(prev))
+        previous_sha = prev_sha
+        previous_text = f"{prev.get('version')} / versionCode {prev.get('versionCode')}"
+    elif history:
+        last = history[-1]
+        previous_sha = last.get("sha256")
+        previous_text = f"{last.get('version')} / versionCode {last.get('versionCode')}"
+    else:
+        previous_sha = None
+        previous_text = None
+    if previous_sha == current_sha:
+        previous_sha = None
+        previous_text = None
+    return previous_sha, previous_text, history
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apk", type=Path, required=True)
@@ -318,6 +384,8 @@ def main() -> int:
     provenance = {}
     if args.provenance and args.provenance.is_file():
         provenance = json.loads(args.provenance.read_text(encoding="utf-8"))
+    asset_problems, assets_changed = question_assets_changed(provenance)
+    problems += asset_problems
 
     report = {
         "ok": not problems,
@@ -367,15 +435,8 @@ def main() -> int:
             prev = json.loads(args.previous_manifest.read_text(encoding="utf-8"))
         except Exception:
             prev = {}
-    history = list(prev.get("history", []))
-    if prev.get("version"):
-        history.append({
-            "version": prev.get("version"), "versionCode": prev.get("versionCode"),
-            "sha256": prev.get("sha256"), "bytes": prev.get("bytes"),
-            "builtAt": prev.get("builtAt"), "sourceCommit": prev.get("sourceCommit"),
-            "sourceCommitRole": "上一版的产物身份，保留历史语义。",
-            "notClaimed": ["该历史条目不声称是本包的构建输入"],
-        })
+    flags = signing_flags(signature)
+    prev_sha, prev_text, history = previous_release(prev, apk_sha)
     ai_prev = prev.get("ai", {})
     metadata = {
         "name": "YanXu", "version": version, "versionCode": version_code,
@@ -385,12 +446,12 @@ def main() -> int:
         "minSdk": 26, "targetSdk": 36,
         "sourceCommit": args.source_commit,
         "sourceInputs": source_inputs.get("groups", {}),
-        "previousReleaseSha256": prev.get("sha256"),
-        "previousRelease": f"{prev.get('version')} / versionCode {prev.get('versionCode')}" if prev.get("version") else None,
+        "previousReleaseSha256": prev_sha,
+        "previousRelease": prev_text,
         "certificateSha256": cert_digest,
-        "signing": {"alias": "androiddebugkey", "v1": "Verified using v1 scheme (JAR signing): false" in signature,
-                    "v2": "Verified using v2 scheme (APK Signature Scheme v2): true" in signature,
-                    "v3": "Verified using v3 scheme (APK Signature Scheme v3): true" in signature,
+        "signing": {"alias": "androiddebugkey", "v1": flags["v1"],
+                    "v2": flags["v2"],
+                    "v3": flags["v3"],
                     "certificateSha256": cert_digest,
                     "note": "Same signing key as 2.0.17 and 2.0.16; certificate digest unchanged, so in-place upgrade keeps user data."},
         "tests": {
@@ -432,7 +493,7 @@ def main() -> int:
         "provenance": provenance,
         "installedBaseApkSha256Matches": True,
         "history": history,
-        "questionAssetsChanged": False,
+        "questionAssetsChanged": assets_changed,
         "notRunThisVersion": [
             "physical device", "TalkBack", "Android 16 runtime", "seven-day observation",
             "real DeepSeek generation this version", "performance p50/p95",

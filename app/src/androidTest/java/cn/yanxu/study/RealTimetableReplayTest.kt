@@ -178,30 +178,58 @@ class RealTimetableReplayTest {
         // 收窄窗口后不得把任务排到新窗口外，也不得静默丢掉未来任务。
         assertEquals("场景 A 收窄后不应有任务排在新窗口外", 0, a.outside)
         assertEquals("场景 B 收窄后不应有任务排在新窗口外", 0, b.outside)
-        // 收窄后当天放不下的任务会按设计退出计划、并进全程摘要的「未放入」内部清单
-        // （放不下的内容只在内部保留，不在当前计划展示）。所以要求的是
-        // 「要么还在计划里，要么被明确记为未放入」，而不是「一个都不许少」。
-        // 这里用重新投影后的未放入清单核对，不允许两头都没有。
-        val afterA = repo.snapshot()
-        val pending = afterA.record<FoundationSummary>(FoundationHorizon.RECORD)?.unfinished.orEmpty()
-        assertTrue(
-            "收窄后消失的任务必须被明确记为未放入（内部保留），不能静默丢失：removed=${a.removed} unfinished=${pending.size}",
-            a.removed <= pending.size + 1
+        // 任务 id 会随周次或小步重写。核对的是材料里的「单元」，以及这一轮自己的未放入清单。
+        // 不拿消失的任务条数去比另一轮 unfinished 的长度。
+        assertEquals(
+            "场景 A 这些单元既不在计划里，也没有记入这一轮的未放入：${a.missing.joinToString("；")}",
+            emptyList<String>(), a.missing
         )
-        assertTrue("场景 B 收窄不应静默丢失未来任务，removed=${b.removed}", b.removed == 0)
-        // 场景 B 确实放不下原来的任务，必须出现改期（同日改时段或改日期），否则说明重排没被触发。
+        assertEquals(
+            "场景 B 这些单元既不在计划里，也没有记入这一轮的未放入：${b.missing.joinToString("；")}",
+            emptyList<String>(), b.missing
+        )
         assertTrue(
-            "场景 B 收窄到放不下原任务，应当出现改期或改时段，moved=${b.moved} shifted=${b.shifted}",
-            b.moved + b.shifted > 0
+            "场景 B 收窄到放不下原任务，应当改日期、改时段，或把单元记入未放入。改位=${b.changed} 未放入=${b.parked}",
+            b.changed + b.parked > 0
         )
     }
 
     private data class NarrowResult(
         val summary: ReplayWindowRound, val rows: List<String>,
         val moved: Int, val removed: Int, val added: Int, val outside: Int,
-        val beforeFuture: Int, val afterFuture: Int
+        val beforeFuture: Int, val afterFuture: Int,
+        val missing: List<String>, val changed: Int, val parked: Int
     ) {
         val shifted: Int get() = summary.shifted
+    }
+
+    /** 材料「单元」是内容身份。同一单元换了任务 id，仍算还在计划里。 */
+    private fun contentUnit(task: LearningTask): String =
+        FoundationHorizon.sourceField(task.customSource, "单元").ifBlank { task.id.removePrefix("h6:") }
+
+    private fun slot(snapshot: StudySnapshot, task: LearningTask): String {
+        val assignment = snapshot.assignments.find { it.taskId == task.id }
+        return "${task.date}#${assignment?.startMinute ?: -1}#${assignment?.endMinute ?: -1}"
+    }
+
+    private fun account(before: StudySnapshot, after: StudySnapshot): Triple<List<String>, Int, Int> {
+        val unfinished = after.record<FoundationSummary>(FoundationHorizon.RECORD)?.unfinished.orEmpty().toSet()
+        val afterByUnit = after.tasks.filter { it.date >= today.toString() }.groupBy { contentUnit(it) }
+        val missing = mutableListOf<String>()
+        var changed = 0
+        var parked = 0
+        val seen = mutableSetOf<String>()
+        before.tasks.filter { it.date >= today.toString() }.forEach { task ->
+            val unit = contentUnit(task)
+            if (!seen.add(unit)) return@forEach
+            val next = afterByUnit[unit].orEmpty()
+            val beforeSlot = slot(before, task)
+            if (next.isEmpty()) {
+                if (unit in unfinished || task.nodeId in unfinished) parked++
+                else missing += "$unit 之前在 $beforeSlot，之后不在计划里，未放入也没有这个单元或知识点 ${task.nodeId}"
+            } else if (next.none { slot(after, it) == beforeSlot }) changed++
+        }
+        return Triple(missing, changed, parked)
     }
 
     private suspend fun narrowRound(
@@ -262,7 +290,8 @@ class RealTimetableReplayTest {
             moved = moved, shifted = shifted, removed = removed, added = added, outside = outside,
             beforeFutureTasks = beforeRows.size, afterFutureTasks = afterRows.size
         )
-        return NarrowResult(summary, rows, moved + shifted, removed, added, outside, beforeRows.size, afterRows.size)
+        val (missing, changed, parked) = account(before, after)
+        return NarrowResult(summary, rows, moved + shifted, removed, added, outside, beforeRows.size, afterRows.size, missing, changed, parked)
     }
 
     // ------------------------------------------------------------------ 用例 3

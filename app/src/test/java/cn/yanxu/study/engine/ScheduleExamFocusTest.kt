@@ -203,10 +203,10 @@ class ScheduleExamFocusTest {
         val slot = TaskAssignment("cc-a", started.id, today.toString(), 610, 640)
         val course = CourseSchedule("cc", "高数", today.dayOfWeek.value, 600, 700, 1, 30, 0, today.toString(), "大学课程")
         val base = snapshot(tasks = listOf(started), assignments = listOf(slot), nodes = listOf(mathNode("math-008", 8)))
-        assertFalse("忽略课程时不应判为冲突", base.copy(courses = listOf(course)).courseConflict(course))
+        assertFalse("忽略课程时不应判为冲突", base.copy(courses = listOf(course)).courseConflict(course, today = today))
         val avoiding = base.copy(versions = base.versions + StudyPlanVersion(
             ExamFocusMode.RECORD, 0, Planner.RULE_VERSION, gson.toJson(ExamFocus(false))))
-        assertTrue("避让模式下原碰撞断言仍应成立", avoiding.copy(courses = listOf(course)).courseConflict(course))
+        assertTrue("避让模式下原碰撞断言仍应成立", avoiding.copy(courses = listOf(course)).courseConflict(course, today = today))
     }
 
     /** 换两门课的手工重排共用同一模式。 */

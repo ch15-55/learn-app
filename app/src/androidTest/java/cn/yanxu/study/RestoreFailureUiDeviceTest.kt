@@ -53,6 +53,7 @@ class RestoreFailureUiDeviceTest {
     private var pdfName = ""
     private var chatName = ""
     private var secondClickLanded = false
+    private lateinit var originalSafetyId: String
 
     private fun shell(command: String): String {
         val fd = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
@@ -92,6 +93,21 @@ class RestoreFailureUiDeviceTest {
         else if (substring) rule.onAllNodesWithText(text, substring = true).onFirst().performClick()
         else rule.onAllNodesWithText(text).onFirst().performClick()
         rule.waitForIdle()
+    }
+
+    /** 按这一轮安全副本文件名里的时间戳点，不靠同一分钟里 mtime 相同的另一份。 */
+    private fun openSafetyCopy(id: String) {
+        scrollTo(id, substring = true)
+        tap(id, substring = true)
+        try {
+            waitText("恢复备份？")
+        } catch (e: Throwable) {
+            val fault = runBlocking(Dispatchers.IO) { app.repository.snapshot().record<FaultEntry>("last-fault") }
+            throw AssertionError(
+                "点安全副本 $id 后没有出现「恢复备份？」。最近失败：${fault?.source} ${fault?.message} @ ${fault?.at}",
+                e
+            )
+        }
     }
 
     /** 把 LazyColumn 滚到目标文本。列表项没被合成前 onAllNodesWithText 找不到它，所以必须先滚。 */
@@ -225,6 +241,7 @@ class RestoreFailureUiDeviceTest {
         ))
         manager.restore(manager.preview(Uri.fromFile(zip)))
         assertEquals("本轮只应存在一份恢复前安全副本", 1, safetyCopies().size)
+        originalSafetyId = safetyCopies().single().removePrefix("before-restore-").removeSuffix(".zip")
 
         // 恢复是「替换」语义：附件文件会被改名成新的 UUID，所以夹具标识要在恢复之后重新读一次。
         val restored = r.snapshot()
@@ -260,10 +277,7 @@ class RestoreFailureUiDeviceTest {
         waitText("今日")
         tap("我的")
         scrollTo("数据备份与恢复")
-        scrollTo("恢复前安全副本：", substring = true)
-        tap("恢复前安全副本：", substring = true)
-        // 真的弹出恢复确认框。
-        waitText("恢复备份？")
+        openSafetyCopy(originalSafetyId)
         val stagingDuringPreview = cacheRestoreDirs()
         assertEquals("预览后应恰好多出一份恢复暂存", beforeRestoreDirs.size + 1, stagingDuringPreview.size)
         val staleStaging = stagingDuringPreview.first { it !in beforeRestoreDirs }
@@ -319,11 +333,8 @@ class RestoreFailureUiDeviceTest {
         scrollTo("恢复前安全副本：", substring = true)
         val entries = rule.onAllNodes(hasText("恢复前安全副本：", substring = true) and hasClickAction()).fetchSemanticsNodes()
         assertEquals("失败尝试自己也会留下一份安全副本，列表里应有两份", 2, entries.size)
-        // 列表按时间倒序：第 0 份是失败尝试自己生成的那份（内容=状态 A），
-        // 第 1 份才是用户原本选中的那份（内容=状态 B）。这里重新选回原来那份。
-        rule.onAllNodes(hasText("恢复前安全副本：", substring = true) and hasClickAction()).onLast().performClick()
-        rule.waitForIdle()
-        waitText("恢复备份？")
+        // 重新选回本轮最初那份（内容是状态 B）。文件名里的时间戳唯一，不按 mtime 猜最后一条。
+        openSafetyCopy(originalSafetyId)
 
         val stagingBeforeSuccess = cacheRestoreDirs()
         assertEquals("重新选择后应生成新的预览暂存", beforeRestoreDirs.size + 1, stagingBeforeSuccess.size)
@@ -363,9 +374,7 @@ class RestoreFailureUiDeviceTest {
         waitText("今日")
         tap("我的")
         scrollTo("数据备份与恢复")
-        scrollTo("恢复前安全副本：", substring = true)
-        tap("恢复前安全副本：", substring = true)
-        waitText("恢复备份？")
+        openSafetyCopy(originalSafetyId)
         val stagingDuringPreview = cacheRestoreDirs()
         assertEquals("预览后应恰好多出一份恢复暂存", beforeRestoreDirs.size + 1, stagingDuringPreview.size)
 

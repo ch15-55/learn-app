@@ -173,11 +173,11 @@ fun StudySnapshot.shownInCurrentPlan(t:LearningTask):Boolean {
 }
 /** 第零节：课程冲突只在"避开上课时间"口径下才算冲突；忽略课程时课程不再把已排时段挡回来。
  * 个人挡期（临时挡期）两种口径下都继续挡。 */
-fun StudySnapshot.courseConflict(course:CourseSchedule,semester:String=profile.semesterStart)=
+fun StudySnapshot.courseConflict(course:CourseSchedule,semester:String=profile.semesterStart,today:LocalDate=LocalDate.now())=
     ExamFocusMode.occupies(this,course)&&assignments.any{a->
     val t=tasks.find{it.id==a.taskId}
-    val forecast=t!=null && replaceable(t,LocalDate.now()) && identity(t).origin in setOf("generated","horizon","continuation")
-    t!=null && t.status!="已延期" && t.date>=LocalDate.now().toString() && !forecast &&
+    val forecast=t!=null && replaceable(t,today) && identity(t).origin in setOf("generated","horizon","continuation")
+    t!=null && t.status!="已延期" && t.date>=today.toString() && !forecast &&
         courseActiveOn(course,LocalDate.parse(a.date)) && a.startMinute<course.endMinute+Planner.COURSE_BUFFER && a.endMinute>course.startMinute-Planner.COURSE_BUFFER
 }
 suspend fun Repository.confirmDay(date:LocalDate) {

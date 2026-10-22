@@ -1,0 +1,10 @@
+{
+  "suite": "cn.yanxu.study.RestoreFailureUiDeviceTest",
+  "variant": "release",
+  "apkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "installedBaseApkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "device": "yanxu-comprehensive-20261022 (emulator-5770, Android 13 API33)",
+  "runId": "adb -s emulator-5770 shell am instrument -w -e ownedAvd yanxu-comprehensive-20261022 -e class cn.yanxu.study.RestoreFailureUiDeviceTest#timerNotPausedKeepsPreviewValidAndDoesNotStartRestore cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-restore-timer.txt",
+  "note": "计时未暂停时预览保持有效且不开始恢复。失败后重选那条链路本轮没有走通。"
+}

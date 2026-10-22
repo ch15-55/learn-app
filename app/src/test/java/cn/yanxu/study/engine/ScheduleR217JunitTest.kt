@@ -355,4 +355,42 @@ class ScheduleR217JunitTest {
         assertTrue("350 分钟前置在所有合法窗口都放不下：${r.assignments}", r.unplaced.contains(big.id))
         assertTrue("依赖它的下游不能跳过未完成前置被排进去：${r.assignments}", r.unplaced.contains(after.id))
     }
+
+    /**
+     * 纸书入口夹具：今天是数学日，计网任务没有任务身份（按手工任务）并且已经有小测作答。
+     * 日类型不能把它挪到下一个 408 日，否则打开任务时计时不会绑定。
+     * 自动生成、尚未开始的同类任务仍必须离开不匹配的日类型。
+     */
+    @Test fun manualOrStartedTaskStaysOnItsDayWhenDayKindDiffers() {
+        val node = csNode("cs-118", 118)
+        val avail = (1..7).map { StudyAvailability("d$it", it, 0, 1440) }
+        val at = LocalDateTime.of(2026, 10, 21, 15, 0)
+        val manual = task("book-entry", "cs-118", today.toString(), 25)
+        val manualSnap = StudySnapshot(
+            profiles = listOf(UserProfile(startDate = today.toString(), dailyMinutes = 600, onboarded = true)),
+            tasks = listOf(manual),
+            nodes = listOf(node),
+            attempts = listOf(PracticeAttempt("seed", "book-entry", "cs-118", today.toString(), 80, 0, "知识点小测")),
+            availability = avail
+        )
+        val manualResult = LiveSchedule.reflow(manualSnap, at)
+        assertNotNull(manualResult)
+        assertEquals(today.toString(), manualResult!!.tasks.single { it.id == "book-entry" }.date)
+        assertTrue(manualResult.unplaced.none { it == "book-entry" })
+
+        val generated = task("generated-net", "cs-118", today.toString(), 25)
+        val generatedResult = LiveSchedule.reflow(
+            snapshot(listOf(generated), emptyList(), listOf(node), availability = avail), at)
+        assertNotNull(generatedResult)
+        assertEquals("2026-10-22", generatedResult!!.tasks.single { it.id == "generated-net" }.date)
+
+        val started = task("started-net", "cs-118", today.toString(), 25)
+        val startedResult = LiveSchedule.reflow(
+            snapshot(listOf(started), emptyList(), listOf(node), availability = avail).copy(
+                attempts = listOf(PracticeAttempt("seed2", "started-net", "cs-118", today.toString(), 80, 0, "知识点小测"))
+            ), at)
+        assertNotNull(startedResult)
+        assertEquals(today.toString(), startedResult!!.tasks.single { it.id == "started-net" }.date)
+        assertTrue(startedResult.unplaced.none { it == "started-net" })
+    }
 }

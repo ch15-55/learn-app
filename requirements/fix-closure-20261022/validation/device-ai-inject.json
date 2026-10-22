@@ -1,0 +1,10 @@
+{
+  "suite": "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest",
+  "variant": "release",
+  "apkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "installedBaseApkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "device": "yanxu-comprehensive-20261022 (emulator-5770, Android 13 API33)",
+  "runId": "adb -s emulator-5770 shell am instrument -w -e ownedAvd yanxu-comprehensive-20261022 -e class cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#withinAnAuthorizedRoundTheLocalLayerCannotTellInjectedIntentApart cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-ai-inject.txt",
+  "note": "用户只改第二条时，notes.update 不改 audit-inject2，合法第二条成功。没有真实模型调用。"
+}

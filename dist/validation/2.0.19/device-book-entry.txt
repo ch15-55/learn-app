@@ -1,0 +1,37 @@
+
+cn.yanxu.study.BookEntryDeviceTest:
+Error in savingTheBookmarkAgainDoesNotSkipTheNextSection(cn.yanxu.study.BookEntryDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.BookEntryDeviceTest.openBookEntry(BookEntryDeviceTest.kt:46)
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:80)
+
+Error in normalFinishDialogAdvancesBookSectionAndPlansNextOne(cn.yanxu.study.BookEntryDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.BookEntryDeviceTest.openBookEntry(BookEntryDeviceTest.kt:46)
+	at cn.yanxu.study.BookEntryDeviceTest.normalFinishDialogAdvancesBookSectionAndPlansNextOne(BookEntryDeviceTest.kt:53)
+
+
+Time: 35.663
+There were 2 failures:
+1) savingTheBookmarkAgainDoesNotSkipTheNextSection(cn.yanxu.study.BookEntryDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.BookEntryDeviceTest.openBookEntry(BookEntryDeviceTest.kt:46)
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:80)
+2) normalFinishDialogAdvancesBookSectionAndPlansNextOne(cn.yanxu.study.BookEntryDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.BookEntryDeviceTest.openBookEntry(BookEntryDeviceTest.kt:46)
+	at cn.yanxu.study.BookEntryDeviceTest.normalFinishDialogAdvancesBookSectionAndPlansNextOne(BookEntryDeviceTest.kt:53)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
+

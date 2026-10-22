@@ -1,3 +1,9 @@
+import java.io.File
+import java.io.FileOutputStream
+import java.nio.file.Files
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -11,8 +17,8 @@ android {
         applicationId = "cn.yanxu.study"
         minSdk = 26
         targetSdk = 36
-        versionCode = 61
-        versionName = "2.0.18"
+        versionCode = 62
+        versionName = "2.0.19"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
@@ -40,6 +46,18 @@ android {
     testOptions { unitTests.isReturnDefaultValues = true; unitTests.all{it.systemProperty("yanxu.assets",file("src/main/assets").absolutePath)} }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
+// Gradle 8.11 把 worker 类路径写进 @argfile，编码是 JVM 默认字符集（本仓库为 UTF-8）。
+// Windows 启动器却按系统 ANSI 代码页读取 @argfile。路径里的中文会被读坏，测试类在 BuiltinClassLoader 里找不到。
+// 正式类和依赖仍留在仓库 build/。交给 worker 的 -cp 只放一个 ASCII 路径上的清单 JAR，
+// 清单 Class-Path 用百分号编码的 file URI，和已跑通的 648 例直接 JUnit 同一原理。
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    doFirst {
+        val entries = classpath.files.toList()
+        val repoJar = layout.buildDirectory.file("unicode-classpath/${name}.jar").get().asFile
+        writeUriClasspathJar(repoJar, entries)
+        setClasspath(project.files(asciiTransportJar(repoJar)))
+    }
+}
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
     implementation(platform(libs.compose.bom))
@@ -62,7 +80,42 @@ dependencies {
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.android.test)
     androidTestImplementation(libs.compose.test)
-    debugImplementation(libs.compose.test.manifest)
+    androidTestImplementation(libs.compose.test.manifest)
+}
+
+fun writeUriClasspathJar(dest: File, files: Iterable<File>) {
+    val uris = files.map { file ->
+        var uri = file.toURI().toASCIIString()
+        if (uri.startsWith("file:/") && !uri.startsWith("file:///")) uri = "file://" + uri.removePrefix("file:")
+        if (file.isDirectory && !uri.endsWith("/")) uri += "/"
+        uri
+    }
+    val logical = "Class-Path: " + uris.joinToString(" ")
+    check(logical.all { it.code < 128 }) { "类路径清单含非 ASCII，worker 无法稳定读取" }
+    val folded = logical.chunked(70).joinToString("\r\n ")
+    val text = "Manifest-Version: 1.0\r\n$folded\r\n\r\n"
+    dest.parentFile?.mkdirs()
+    ZipOutputStream(FileOutputStream(dest)).use { zip ->
+        zip.putNextEntry(ZipEntry("META-INF/MANIFEST.MF"))
+        zip.write(text.toByteArray(Charsets.US_ASCII))
+        zip.closeEntry()
+    }
+}
+
+fun asciiTransportJar(repoJar: File): File {
+    if (repoJar.absolutePath.none { it.code > 127 }) return repoJar
+    val root = File(System.getenv("LOCALAPPDATA") ?: System.getProperty("java.io.tmpdir"), "yanxu-unicode-classpath")
+    root.mkdirs()
+    val link = File(root, repoJar.name)
+    if (link.exists()) link.delete()
+    try {
+        Files.createSymbolicLink(link.toPath(), repoJar.absoluteFile.toPath())
+    } catch (_: Exception) {
+        repoJar.copyTo(link, overwrite = true)
+    }
+    check(link.absolutePath.none { it.code > 127 }) { "测试类路径转运文件不在 ASCII 路径上：${link.absolutePath}" }
+    check(link.isFile) { "测试类路径转运文件没有生成：${link.absolutePath}" }
+    return link
 }
 
 

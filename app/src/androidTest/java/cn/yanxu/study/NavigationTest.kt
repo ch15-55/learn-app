@@ -48,9 +48,8 @@ class NavigationTest {
         }
         rule.onNodeWithText("建立我的学习计划").performScrollTo().performClick()
         rule.waitUntil(30000){rule.onAllNodesWithText("把今天，学扎实。").fetchSemanticsNodes().isNotEmpty()}
-        // 2.0.x 的任务类型已变化；按真实排程取当天第一项，不再假设旧 kind。
-        val task=runBlocking(Dispatchers.IO){ApplicationProvider.getApplicationContext<YanXuApp>().repository.snapshot().tasks.first{it.date==java.time.LocalDate.now().toString()}}
-        // 首页主任务卡显示短标题；按实际卡片标题打开，随后再用完整标题核对完成/未完成列表。
+        // 首页焦点卡不是数据库里的第一条。按与首页相同的当前计划、未完成、最早开始时间取任务。
+        val task=runBlocking(Dispatchers.IO){ApplicationProvider.getApplicationContext<YanXuApp>().repository.snapshot().focusedTodayTask()}
         val heading=cn.yanxu.study.engine.StudyMaterials.focusHeading(task.customSource,task.title).first
         rule.onAllNodesWithText(heading).onFirst().performScrollTo().performClick()
         rule.mainClock.advanceTimeBy(1000);rule.waitForIdle()

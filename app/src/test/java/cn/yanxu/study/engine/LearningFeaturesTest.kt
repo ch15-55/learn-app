@@ -88,15 +88,32 @@ class LearningFeaturesTest {
         assertEquals(40, line.actualMinutes)
         // 额外30分钟没有把总项数或完成线加高。
         assertEquals(2, line.total)
+        assertEquals("今天还在进行", line.titleText)
+        assertTrue(line.lineText.contains("正在进行"))
+        assertTrue(line.lineText.contains("还剩 1 项"))
+        assertTrue(line.lineText.contains("下一步："))
+        assertFalse(line.lineText.contains("做到这里就够了"))
+        assertFalse(line.lineText.contains("收工"))
 
         val allDone = s.copy(tasks = s.tasks.map { if (it.id == "pending") it.copy(status = "已完成") else it }).dailyLine(today)
         assertTrue(allDone.reached)
         assertEquals(2, allDone.total)
+        assertEquals("今天到这里就够了", allDone.titleText)
+        assertTrue(allDone.lineText.contains("已经全部完成"))
+
+        val fresh = s.copy(tasks = listOf(task("pending"))).dailyLine(today)
+        assertEquals(0, fresh.completed)
+        assertEquals("今天还没开始", fresh.titleText)
+        assertTrue(fresh.lineText.contains("还没开始"))
+        assertTrue(fresh.lineText.contains("还剩 1 项"))
+        assertFalse(fresh.reached)
 
         val empty = s.dailyLine("2099-01-01")
         assertTrue(empty.emptyDay)
         assertFalse(empty.reached)
         assertEquals(0, empty.total)
+        assertEquals("今天没有排任务", empty.titleText)
+        assertFalse(empty.lineText.contains("全部完成"))
     }
 
     @Test

@@ -88,15 +88,16 @@ class AiScopeDeviceTest {
     @Test fun protectedFieldCannotBeWrittenButAllowedFieldCan() = runBlocking {
         val auth = AiAuthPolicy.of("改第二张标题，解释不要动")
         assertFalse(auth.readOnly)
-        val allowed = repo.runAiAction(call("notes.update", """{"id":"$c2","title":"只改标题"}""", "f1"), session, "m4", auth = auth)
-        assertEquals(AiActionRecord.DONE, allowed.status)
-        assertEquals("只改标题", title(c2))
-        assertEquals("第二条合成解释", explanation(c2))
-        val extra = repo.runAiAction(call("notes.update", """{"id":"$c2","title":"又改标题","explanation":"顺手改了解释"}""", "f2"), session, "m5", auth = auth)
+        val allowed = repo.runAiAction(call("notes.update", """{"id":"$c1","title":"只改标题"}""", "f1"), session, "m4", auth = auth)
+        assertEquals(allowed.summary, AiActionRecord.DONE, allowed.status)
+        assertEquals("只改标题", title(c1))
+        assertEquals("第一条合成解释", explanation(c1))
+        assertEquals("真实验收缓存概念卡", title(c2))
+        val extra = repo.runAiAction(call("notes.update", """{"id":"$c1","title":"又改标题","explanation":"顺手改了解释"}""", "f2"), session, "m5", auth = auth)
         assertEquals(AiActionRecord.FAILED, extra.status)
         assertEquals(AiActionRejection.SCOPE_PROTECTED, extra.reason)
-        assertEquals("只改标题", title(c2))
-        assertEquals("第二条合成解释", explanation(c2))
+        assertEquals("只改标题", title(c1))
+        assertEquals("第一条合成解释", explanation(c1))
     }
 
     @Test fun readOnlyRoundKeepsZeroWritesIncludingUndo() = runBlocking {

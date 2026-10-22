@@ -1,0 +1,18 @@
+{
+  "questionAssetsChanged": true,
+  "acceptedAnswerKeys": ["math-016-c3", "math-051-a3", "cs-128-a3"],
+  "answerOnly": "题干和选项未改，只改了这三题的正确下标。旧已提交答卷不重判。",
+  "gateHardcodesQuestionAssetsChangedFalse": true,
+  "realModelCalls": 0,
+  "realModelNote": "本轮没有 Key，没有调用 DeepSeek，不能把本地执行层的通过说成模型抗注入通过。",
+  "otherLineWorkingTreeEditsAfterThisApk": [
+    "app/src/main/java/cn/yanxu/study/data/BackupManager.kt",
+    "app/src/main/java/cn/yanxu/study/engine/ExamWeek.kt",
+    "app/src/main/java/cn/yanxu/study/engine/GentlePlanner.kt",
+    "app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt",
+    "app/src/main/java/cn/yanxu/study/engine/IntensiveSchedule.kt",
+    "app/src/main/java/cn/yanxu/study/engine/TrackWorkload.kt"
+  ],
+  "apkBuiltAt": "2026-10-22T10:57:03",
+  "sourceCommit": "48f42511c3b1e15391c16136ec45f75f29015bcc"
+}

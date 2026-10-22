@@ -1,5 +1,6 @@
 package cn.yanxu.study
 
+import android.content.Intent
 import android.os.Build
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -18,6 +19,7 @@ class BookEntryDeviceTest {
     @get:Rule val rule=createEmptyComposeRule()
     private val app=ApplicationProvider.getApplicationContext<YanXuApp>()
     private val today=LocalDate.now()
+    private lateinit var knowledgeTitle: String
 
     @Before fun seed() {
         Assume.assumeTrue(Build.HARDWARE in listOf("ranchu","goldfish"))
@@ -29,17 +31,26 @@ class BookEntryDeviceTest {
             val s=repo.snapshot();repo.saveProfile(s.profile.copy(startDate=today.toString(),onboarded=true),s.goal)
             repo.dao.clearAvailability();repo.dao.putAvailability((1..7).map{StudyAvailability("book-$it",it,0,1440)})
             val node=s.nodes.first{it.id=="cs-118"};val material=StudyMaterials.assignment(node,25,1)
+            knowledgeTitle=node.title
             repo.dao.putTasks(listOf(LearningTask("book-entry",node.id,today.toString(),material.title,25,"理解",customSource=material.text)))
             // 真实用户先做完五题小测，再在完成对话框确认小节完成。
             repo.dao.putAttempts(listOf(PracticeAttempt("seed-quiz","book-entry",node.id,today.toString(),80,0,"知识点小测")))
         }
     }
 
+    private fun openBookEntry(): ActivityScenario<MainActivity> {
+        val intent=Intent(app, MainActivity::class.java).putExtra(MainActivity.EXTRA_WIDGET_TASK, "book-entry")
+        val scenario=ActivityScenario.launch<MainActivity>(intent)
+        rule.waitUntil(30000){rule.onAllNodesWithText("学习任务").fetchSemanticsNodes().isNotEmpty()}
+        rule.waitUntil(15000){rule.onAllNodesWithText(knowledgeTitle, substring=true).fetchSemanticsNodes().isNotEmpty()}
+        rule.waitUntil(15000){app.getSharedPreferences("study-timer",0).getString("task","")=="book-entry"}
+        val cursor=runBlocking{app.repository.snapshot().progress("cs-118").sectionIndex}
+        assertEquals("提交前应停在「$knowledgeTitle」这一节",0,cursor)
+        return scenario
+    }
+
     @Test fun normalFinishDialogAdvancesBookSectionAndPlansNextOne() {
-        ActivityScenario.launch(MainActivity::class.java).use {
-            rule.waitUntil(30000){rule.onAllNodesWithText("开始专注").fetchSemanticsNodes().isNotEmpty()}
-            rule.onNodeWithText("开始专注").performClick()
-            rule.waitUntil(10000){rule.onAllNodesWithText("学习任务").fetchSemanticsNodes().isNotEmpty()}
+        openBookEntry().use {
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("全部独立完成"))
             rule.onNodeWithText("全部独立完成").performScrollTo().performClick()
             rule.onNodeWithText("提交本次学习").performScrollTo().performClick()
@@ -66,10 +77,7 @@ class BookEntryDeviceTest {
     }
 
     @Test fun savingTheBookmarkAgainDoesNotSkipTheNextSection() {
-        ActivityScenario.launch(MainActivity::class.java).use {
-            rule.waitUntil(30000){rule.onAllNodesWithText("开始专注").fetchSemanticsNodes().isNotEmpty()}
-            rule.onNodeWithText("开始专注").performClick()
-            rule.waitUntil(10000){rule.onAllNodesWithText("学习任务").fetchSemanticsNodes().isNotEmpty()}
+        openBookEntry().use {
             rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("全部独立完成"))
             rule.onNodeWithText("全部独立完成").performScrollTo().performClick()
             rule.onNodeWithText("提交本次学习").performScrollTo().performClick()

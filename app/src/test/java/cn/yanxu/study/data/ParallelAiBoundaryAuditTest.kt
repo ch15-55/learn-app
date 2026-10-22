@@ -23,6 +23,7 @@ class ParallelAiBoundaryAuditTest {
         val auth = AiAuthPolicy.of("把第二条标题改成「已修订」，第一条不要动")
         assertFalse(auth.readOnly)
         assertEquals("两条不同的保护对象不能合并", listOf("第一条"), auth.scope.entityReferences)
+        assertEquals(listOf(2), auth.scope.targetOrdinals)
 
         val two = AiAuthPolicy.of("把第二条标题改成「已修订」，第二条不要动")
         assertFalse(two.readOnly)

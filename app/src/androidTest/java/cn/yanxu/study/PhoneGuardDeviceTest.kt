@@ -22,9 +22,11 @@ class PhoneGuardDeviceTest {
         val app=ApplicationProvider.getApplicationContext<YanXuApp>()
         fun shell(command:String)=ui.executeShellCommand(command).use { ParcelFileDescriptor.AutoCloseInputStream(it).bufferedReader().readText().trim() }
         fun waitFor(message:String,predicate:()->Boolean) {
-            val until=SystemClock.elapsedRealtime()+15000
+            val started=SystemClock.elapsedRealtime()
+            val until=started+15000
             while(SystemClock.elapsedRealtime()<until) { if(predicate())return;SystemClock.sleep(100) }
-            fail(message)
+            val foreground=shell("dumpsys activity activities").lineSequence().filter{it.contains("topResumedActivity=")}.joinToString()
+            fail("$message；等待 ${SystemClock.elapsedRealtime()-started}ms；前台=$foreground")
         }
         fun find(current:AccessibilityNodeInfo?,text:String):AccessibilityNodeInfo? {
             if(current==null)return null

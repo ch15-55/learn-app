@@ -22,7 +22,16 @@ data class TrackSummary(
     val round2Placed: Int,
     val status: String,
     val gaps: List<String>,
-    val opens: String
+    val opens: String,
+    /**
+     * 2026-10-22：这一支还剩多少**基础分钟**（真实工作量口径的估计）。
+     * 旧记录没有这个字段，按 0 读，不动历史数据。
+     */
+    val remainingMinutes: Int = 0,
+    /** 2026-10-22：这一支在最近一周实际分到的分钟。 */
+    val weeklyMinutes: Int = 0,
+    /** 2026-10-22：估时里有没有用到保守默认（教材没写可数的练习条目）。 */
+    val estimated: Boolean = false
 )
 
 data class FoundationSummary(
@@ -81,6 +90,30 @@ object FoundationHorizon {
     const val MAINTAIN_INTERVAL_DAYS = 14
     /** 词汇与阅读是英语主项。正常周大约每 7 天有一次可执行的词汇练习，不靠把间隔放到 28 天才补一次。 */
     const val VOCAB_GAP_DAYS = 7
+    /**
+     * 一批词汇的内容分钟（估计）。
+     *
+     * 词表范围确认后才知道批数，但每批多少词没有核对过，
+     * 所以按一轮"选词 + 回忆 + 对照"估 30 分钟，标成估计，不编造词数。
+     */
+    const val VOCAB_BATCH_CONTENT_MINUTES = 30
+
+    /**
+     * 基础块的两种任务类型。
+     *
+     * 2026-10-22：同一小节的后续步（这一节的第 2 步、第 3 步）可以排在**同一天**，
+     * 接着上一块做完——这是"当天按先后排多块"的前提。
+     * 但数据库的唯一索引是 date+nodeId+kind，同一个知识点同一天只能有一条同类型任务，
+     * 所以续块用另一种任务类型区分。续块仍然是**基础**，不是二轮。
+     */
+    const val FOUNDATION_KIND = "基础"
+    const val FOUNDATION_CONTINUE_KIND = "基础续"
+
+    /** 基础轮次：首块与续块都算基础。 */
+    fun isFoundationRound(round: String) = round == FOUNDATION_KIND || round == FOUNDATION_CONTINUE_KIND
+
+    /** 基础已结束的支，今天留一块必要的二轮/巩固复习。 */
+    const val REVIEW_BLOCK_MINUTES = 30
 
     /** 本阶段的主学习线：数学三支 + 408 四支。 */
     private val mainTracks = listOf("math", "linear", "probability", "co", "net", "ds", "os")
@@ -92,7 +125,15 @@ object FoundationHorizon {
     private val supportTracks = setOf("cpp")
     /** 同一支学习线一天最多几块。块长 45–90 分钟，拆太碎反而做不完。 */
     private const val MAX_BLOCKS_PER_TRACK = 2
-
+    /**
+     * 2026-10-22 新口径下同一支一天最多几块。
+     *
+     * 真正的上限是**当天容量**（90% 的可排专注分钟），不是这个数；
+     * 这里只留一个防呆的硬上限，避免某一支把一天全部吃掉。
+     * 4 块 × 一块 60–95 分钟 = 4–6 小时，是一个人一天能连续啃下来的强度；
+     * 块数再多就不是"高强度"而是把一天排成流水线了。
+     */
+    private const val MAX_BLOCKS_PER_TRACK_NEW = 4
     private val tracksBySubject = mapOf(
         "math" to listOf("math", "linear", "probability"),
         "cs" to listOf("co", "net", "ds", "os"),
@@ -119,7 +160,18 @@ object FoundationHorizon {
     fun filterTasks(tasks: List<LearningTask>, month: String, track: String, round: String) = tasks.filter { t ->
         (month == "全部" || month.isBlank() || t.date.startsWith(month)) &&
             (track == "全部" || track.isBlank() || sourceField(t.customSource, "学习线") == track) &&
-            (round == "全部" || round.isBlank() || sourceField(t.customSource, "轮次") == round)
+            (round == "全部" || round.isBlank() || roundMatches(sourceField(t.customSource, "轮次"), round))
+    }
+
+    /**
+     * 轮次筛选。
+     *
+     * 2026-10-22：基础有首块与续块两种任务类型（同一小节的后续步），
+     * 按"基础"筛选时两类都要出现；按其它轮次筛选时按字面匹配。
+     */
+    fun roundMatches(taskRound: String, wanted: String): Boolean = when (wanted) {
+        FOUNDATION_KIND -> isFoundationRound(taskRound)
+        else -> taskRound == wanted
     }
 
     fun parentProgress(summary: FoundationSummary, parent: String): Pair<Int, Int> {
@@ -145,7 +197,7 @@ object FoundationHorizon {
         return rows
     }
 
-    fun project(source: StudySnapshot, from: LocalDate, notBeforeMinute: Int = 0): FoundationProjection {
+    fun project(source: StudySnapshot, from: LocalDate, notBeforeMinute: Int = 0, policy: SchedulePolicy = SchedulePolicy.current): FoundationProjection {
         val nodes = source.nodes.sortedBy { it.order }
         val nodeById = nodes.associateBy { it.id }
         val blockers = mutableListOf<String>()
@@ -175,14 +227,24 @@ object FoundationHorizon {
                 for (batch in 1..batches) {
                     foundation += UnitSpec(
                         n.id, track, -1, "第${batch}批词（${vocabScope.unitLabel()}）", "页码待核实",
-                        explicitId = "${n.id}#vocab#$batch", stepIndex = 0, stepCount = 1
+                        explicitId = "${n.id}#vocab#$batch", stepIndex = 0, stepCount = 1,
+                        contentMinutes = VOCAB_BATCH_CONTENT_MINUTES, estimated = true
                     )
                 }
             } else {
-                labels.forEachIndexed { index, label ->
-                    val count = stepCount(n, index, label)
-                    for (step in 0 until count) {
-                        foundation += UnitSpec(n.id, track, index, label, pageNote(n, label, sections != null), stepIndex = step, stepCount = count)
+                // 2026-10-22（排程均衡）：单元粒度按**真实工作量**切分。
+                // 旧口径把"线代整章"当成一个小节、把高数按半讲细分，
+                // 估时因此失真，剩下的分钟数不是真的。新的切法只用教材里真实的
+                // 小节目录与练习条目，见 [TrackWorkload]。
+                val plan = workloadPlan(n, sections, policy)
+                plan.sections.forEachIndexed { index, steps ->
+                    val label = labels.getOrNull(index) ?: labels.first()
+                    steps.forEachIndexed { step, content ->
+                        foundation += UnitSpec(
+                            n.id, track, index, label, pageNote(n, label, sections != null),
+                            stepIndex = step, stepCount = steps.size, contentMinutes = content,
+                            estimated = plan.estimated
+                        )
                     }
                 }
             }
@@ -247,6 +309,13 @@ object FoundationHorizon {
             knownUnitIds += revived.id
         }
         val holds = mutableListOf<Hold>()
+        /**
+         * 每一支基础**排到了哪一天**。
+         *
+         * 二轮与巩固必须排在它之后的一天：同一天既学新内容又"复习"这一节，
+         * 等于把还没学完的东西当成学过了。
+         */
+        val foundationEnd = mutableMapOf<String, LocalDate>()
         baseTasks.filter { it.date >= from.toString() && it.status != "已延期" && !it.finished() }.sortedBy { it.date }.forEach { t ->
             val endMinute = source.assignments.find { it.taskId == t.id }?.endMinute ?: t.minutes
             val bound = unitIdOf(t)
@@ -293,6 +362,20 @@ object FoundationHorizon {
         var idle = 0
         fun leftOf(track: String) = foundation.filter { it.trackId == track && it.id !in ready }
         fun schedulableLeft() = known.any { leftOf(it).isNotEmpty() }
+
+        /**
+         * 2026-10-22：一支还剩多少**基础**分钟（真实工作量口径）。
+         *
+         * 只算还没排进计划的单元：已经排好的块在计划里占着位置，不该再分一次份额。
+         * 已完成的内容本来就不在 [ready] 之外——完成即扣除。
+         */
+        fun remainingMinutesOf(track: String): Int =
+            foundation.filter { it.trackId == track && it.id !in ready }.sumOf { it.blockMinutes }
+
+        /** 一组学习线剩下的基础分钟。 */
+        fun remainingMinutesOf(tracks: Collection<String>): Int =
+            foundation.filter { it.trackId in tracks && it.id !in ready }.sumOf { it.blockMinutes }
+
         fun live() = source.copy(tasks = scheduledTasks, assignments = scheduledAssignments)
         val roundLimit = LocalDate.parse(ROUND_ONE_END)
         val blocksRound = if ("english-vocabulary:scope" in scopeNotes.map { it.id }) setOf("english-vocabulary") else emptySet()
@@ -309,12 +392,57 @@ object FoundationHorizon {
         val capacityRows = mutableListOf<ScopeRow>()
         val infeasibleDays = mutableListOf<String>()
         val codeNodes = nodes.filter { trackId(it) in supportTracks }
-        // 临时编译修复（并行未完成改动）：codeIndex 尚未声明，这里用一个不撞名的游标顶上。
+        // 2026-10-22：最小代码练习按轮转取节点，不把某一个 C++ 知识点反复钉在同一天。
         var codeCursorTmp = 0
 
+        // 连续同类学习日的上限：两条主线都要保持出现频率，不把另一条整段忘掉。
+        val maxSameKindRun = 2
+        // 数学组与 408 组的剩余量之比超过这个数就多排数学日，少于它的倒数就多排 408 日。
+        val adaptiveRatioHigh = 1.25
+        val adaptiveRatioLow = 0.8
+        var lastKind: IntensiveSchedule.DayKind? = null
+        var lastKindDate: LocalDate? = null
+        var sameKindRun = 0
+
+        /**
+         * 当天是数学日还是 408 日。
+         *
+         * 2026-10-22（排程均衡）：已经定下来的日类型不换 ——
+         * 持久化过的、今天已经开始的，都保持原样；
+         * 还没定下来的**未来**日按**剩余工作量**选：数学组剩得多就多排数学日。
+         * 连续同类日最多 [maxSameKindRun] 天，不把另一条主线整段忘掉。
+         */
         fun kindOf(date: LocalDate): IntensiveSchedule.DayKind {
             dayKinds[date.toString()]?.let { code -> IntensiveSchedule.DayKind.of(code)?.let { return it } }
-            return IntensiveSchedule.dayKind(source, date)
+            if (!policy.adaptiveDayKinds) return IntensiveSchedule.dayKind(source, date)
+            val persisted = IntensiveSchedule.dayKindOverrides(source)
+            IntensiveSchedule.DayKind.of(persisted[date.toString()])?.let { return it }
+            if (date <= from) return IntensiveSchedule.dayKind(source, date)
+            val mathLeft = remainingMinutesOf(IntensiveSchedule.MATH_TRACKS)
+            val csLeft = remainingMinutesOf(IntensiveSchedule.CS_TRACKS)
+            // 一组已经没有基础内容了：这一天的日类型跟着还有内容的那组走。
+            // 否则会把一整天排给没有内容的支——那天就白过了，
+            // 而真正还有内容的那一支也没有安排。
+            val preferred = when {
+                mathLeft <= 0 && csLeft > 0 -> IntensiveSchedule.DayKind.CS
+                csLeft <= 0 && mathLeft > 0 -> IntensiveSchedule.DayKind.MATH
+                mathLeft <= 0 || csLeft <= 0 -> IntensiveSchedule.dayKind(source, date)
+                else -> {
+                    val ratio = mathLeft.toDouble() / csLeft.toDouble()
+                    when {
+                        ratio > adaptiveRatioHigh -> IntensiveSchedule.DayKind.MATH
+                        ratio < adaptiveRatioLow -> IntensiveSchedule.DayKind.CS
+                        else -> IntensiveSchedule.dayKind(source, date)
+                    }
+                }
+            }
+            // 连续同类学习日不超过 [maxSameKindRun] 天：这条限制对**所有**选法都成立，
+            // 不能因为"某组没有内容了"就一串单科把另一条整段忘掉。
+            val run = if (lastKindDate == date.minusDays(1) && lastKind != null) sameKindRun else 0
+            if (run >= maxSameKindRun && preferred == lastKind) {
+                return if (preferred == IntensiveSchedule.DayKind.MATH) IntensiveSchedule.DayKind.CS else IntensiveSchedule.DayKind.MATH
+            }
+            return preferred
         }
 
         /**
@@ -364,21 +492,38 @@ object FoundationHorizon {
                 day = day.plusDays(1)
                 continue
             }
-            var allocation = IntensiveSchedule.allocate(left, kind)
+            // 2026-10-22（排程均衡）：份额按**各支剩下的真实工作量**分，
+            // 不再用固定的数学 3:2:2、408 2.5:2.5:2:2。
+            // 基础已经排完的支不进权重分配：它们今天做的是二轮/巩固，另留一块复习。
+            fun tracksFor(k: IntensiveSchedule.DayKind) = priority(source, day, k).filter { it in mainTracks }
+            fun allocateWith(minutes: Int, k: IntensiveSchedule.DayKind): IntensiveSchedule.Allocation {
+                val ts = tracksFor(k)
+                if (!policy.workloadWeights) return IntensiveSchedule.allocate(minutes, k)
+                val w = ts.associateWith { remainingMinutesOf(it) }
+                return IntensiveSchedule.allocate(minutes, k, ts.filter { (w[it] ?: 0) > 0 }, w)
+            }
+            var allocation = allocateWith(left, kind)
             // 相邻两天的学习日类型可以交换：当天放不下整组内容、次日容量更大时，
             // 把当天的类型让给次日。交换只发生在相邻两天之间，两条主线仍然逐日均衡。
-            if (allocation.missingTracks.isNotEmpty() && !day.plusDays(1).isAfter(roundLimit)) {
+            // 自适应日类型（按剩余量选主线）时不做这个交换：否则会把刚按工作量选好的主线打乱。
+            if (!policy.adaptiveDayKinds && allocation.missingTracks.isNotEmpty() && !day.plusDays(1).isAfter(roundLimit)) {
                 val nextTarget = IntensiveSchedule.targetMinutes(source, day.plusDays(1))
                 if (nextTarget > target) {
-                    val other = if (kind == IntensiveSchedule.DayKind.MATH) IntensiveSchedule.DayKind.CS else IntensiveSchedule.DayKind.MATH
+                    val other = if (kind == IntensiveSchedule.DayKind.CS) IntensiveSchedule.DayKind.MATH else IntensiveSchedule.DayKind.CS
                     dayKinds[day.toString()] = other.code
                     dayKinds[day.plusDays(1).toString()] = kind.code
                     dayNotes += "${day} 与 ${day.plusDays(1)} 交换学习日类型：当天可排容量 $target 分钟放不下 ${allocation.missingTracks.joinToString("、")}，次日 $nextTarget 分钟。"
                     kind = other
-                    allocation = IntensiveSchedule.allocate(left, kind)
+                    allocation = allocateWith(left, kind)
                 }
             }
             dayKinds[day.toString()] = kind.code
+            if (lastKindDate == day.minusDays(1) && lastKind == kind) sameKindRun++ else { lastKind = kind; sameKindRun = 1 }
+            lastKindDate = day
+            val dayTracks = tracksFor(kind)
+            val trackWeights = dayTracks.associateWith { remainingMinutesOf(it) }
+            val foundationTracks = dayTracks.filter { (trackWeights[it] ?: 0) > 0 }
+            val reviewTracks = dayTracks.filter { it !in foundationTracks && roundWorkLeft(it) }
 
             fun nodeBusy(nodeId: String, kindTag: String) =
                 scheduledTasks.any { it.date == day.toString() && it.nodeId == nodeId && it.kind == kindTag && it.status != "已延期" }
@@ -400,7 +545,12 @@ object FoundationHorizon {
             ): Boolean {
                 if (left < BlockPolicy.MIN_ANY) return false
                 // 同一天同一个知识点同一种任务只能有一条（数据库唯一索引就是 date+nodeId+kind）。
-                if (nodeBusy(node.id, kindTag)) {
+                // 2026-10-22：同一小节的**续块**（这一节的第 2 步、第 3 步）可以接在当天上一块后面，
+                // 前提是它已经排在后面（earliest 由上一块的结束时间决定），并且用另一种任务类型，
+                // 否则撞唯一索引。续块仍然是基础，不是二轮。
+                val continuation = kindTag == FOUNDATION_KIND && policy.sameDayContinuation && nodeBusy(node.id, FOUNDATION_KIND)
+                val kind = if (continuation) FOUNDATION_CONTINUE_KIND else kindTag
+                if (nodeBusy(node.id, kind)) {
                     nodeBusyBlocked = true
                     return false
                 }
@@ -412,11 +562,19 @@ object FoundationHorizon {
                 val minutes = min(targetMinutes, chosen.second).coerceAtMost(left)
                 if (minutes < BlockPolicy.MIN_ANY) return false
                 val task = if (kindTag == "二轮巩固" && keep != null) emitKeep(source, node, unit, day, minutes, keep)
-                else emit(source, node, unit, day, minutes, kindTag, foundation, if (kindTag == "基础") codeExerciseFor(unit.trackId) else "")
+                else emit(source, node, unit, day, minutes, kind, foundation, if (isFoundationRound(kind)) codeExerciseFor(unit.trackId) else "", continuation)
                 val assignment = TaskAssignment(task.id, task.id, day.toString(), chosen.first, chosen.first + minutes)
                 placed += task
                 slots += assignment
                 today += unit.id
+                if (isFoundationRound(kind)) {
+                    val prev = foundationEnd[unit.trackId]
+                    if (prev == null || prev.isBefore(day)) foundationEnd[unit.trackId] = day
+                }
+                // 排完这一步，它的后续步与下一个知识点立刻变成可排：
+                // 当天可以按先后接排后续的实质步骤，不必等第二天。
+                // 旧口径（前后对照）保持原来的"隔天再推进"。
+                if (policy.sameDayContinuation) ready += unit.id
                 scheduledTasks = scheduledTasks + task
                 scheduledAssignments = scheduledAssignments + assignment
                 left -= minutes
@@ -459,12 +617,20 @@ object FoundationHorizon {
                 val unit = nextReady(track, foundation, ready, today, nodeById, occupied)
                 if (unit != null) {
                     val node = nodeById[unit.nodeId] ?: return false
-                    if (nodeBusy(node.id, "基础")) return false
                     val earliest = earliestMinute(unit, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
-                    if (placeUnit(unit, node, "基础", want, earliest)) return true
+                    // 一块按这一单元**真实需要**的时长排：这一单元还没排完就接着排它的下一步，
+                    // 不把同一小段灌成几小时。旧口径（前后对照）保持原来的按份额排。
+                    val room = if (policy.splitTopicUnits) min(want, unit.blockMinutes) else want
+                    if (placeUnit(unit, node, FOUNDATION_KIND, room, earliest)) return true
                 }
                 // 基础没排完就不能跳到二轮：真正的知识前置仍然要遵守。
                 if (foundation.any { it.trackId == track && it.id !in ready }) return false
+                // 二轮必须排在基础完成之后的一天，不能和基础同一天。
+                val baseEnd = foundationEnd[track]
+                if (baseEnd != null && !day.isAfter(baseEnd)) {
+                    trackUnplaced[track] = "二轮要排在基础完成之后的一天（这一支的基础排到 $baseEnd）"
+                    return false
+                }
                 // 范围还没核实的学习线（词汇）不排二轮：范围没确认就不算基础结束。
                 if (track in blocksRound) return false
                 val round = roundUnitFor(track) ?: return false
@@ -544,20 +710,55 @@ object FoundationHorizon {
 
             // ---------- 2) 主线：数学日三支、408 日四支，每支至少一个可执行内容块 ----------
             // 当天要覆盖哪些学习线由"数学日 / 408 日"决定，不由学期进度决定。
-            val dayTracks = priority(source, day, kind)
             val tracks = dayTracks.filter { it in mainTracks }
             val missingToday = mutableListOf<String>()
-            for (track in tracks) {
+            // 2026-10-22：新口径下，一支一天能排的块数由**它自己的份额**决定，
+            // 不再被固定的 2 块 / 4 块卡住 —— 落后最远的支要能把当天的容量用掉。
+            // 旧口径（前后对照）保持原来的 2 块。
+            val maxBlocksPerTrack = if (policy.splitTopicUnits) MAX_BLOCKS_PER_TRACK_NEW else MAX_BLOCKS_PER_TRACK
+            // 份额小的先挑时段：容量紧的日子也不会漏掉一支。
+            val byShare = tracks.sortedBy { allocation.minutes[it] ?: 0 }
+            for (track in byShare) {
                 if (left < BlockPolicy.MIN_ANY) {
                     missingToday += track
                     trackUnplaced[track] = "当天可排容量用完"
                     continue
                 }
                 val share = allocation.minutes[track] ?: 0
-                val want = min(max(share, BlockPolicy.MIN_ANY), BlockPolicy.target(subjectOfTrack(track), "基础"))
+                if (track in reviewTracks) {
+                    // 基础已经排完：今天留一块必要的二轮/巩固复习，不占长线的基础时间。
+                    if (placeForTrack(track, min(REVIEW_BLOCK_MINUTES, left))) continue
+                    missingToday += track
+                    trackUnplaced[track] = reasonFor(track)
+                    continue
+                }
+                if (share <= 0) {
+                    missingToday += track
+                    trackUnplaced[track] = reasonFor(track)
+                    continue
+                }
+                val want = if (policy.splitTopicUnits) max(share, BlockPolicy.MIN_ANY)
+                else min(max(share, BlockPolicy.MIN_ANY), BlockPolicy.target(subjectOfTrack(track), "基础"))
                 if (placeForTrack(track, want)) continue
                 missingToday += track
                 trackUnplaced[track] = reasonFor(track)
+            }
+
+            // 重试一轮：刚才没排上的那一支，可能只是因为它的**前置**还没有被排进计划。
+            // 前置一旦排完，后面的支就能接上——不绕过前置，只是把顺序摆对。
+            // 旧口径（前后对照）没有这一轮，保持历史行为。
+            if (policy.sameDayContinuation) {
+                for (track in byShare.filter { it in missingToday }) {
+                    if (left < BlockPolicy.MIN_ANY) break
+                    val share = allocation.minutes[track] ?: 0
+                    val want = when {
+                        track in reviewTracks -> min(REVIEW_BLOCK_MINUTES, left)
+                        share > 0 -> max(share, BlockPolicy.MIN_ANY)
+                        else -> 0
+                    }
+                    if (want < BlockPolicy.MIN_ANY) continue
+                    if (placeForTrack(track, want)) missingToday -= track
+                }
             }
 
             // ---------- 3) 政治：开放后单独一块，不挤掉两条主线 ----------
@@ -566,20 +767,43 @@ object FoundationHorizon {
                 if (!placeForTrack("politics", want)) trackUnplaced["politics"] = reasonFor("politics")
             }
 
-            // ---------- 4) 余量：给这些分支的下一小节、对应练习与错题巩固 ----------
+            // ---------- 4) 余量：各支在自己份额内继续排块；用不完的分钟按剩余量再分 ----------
+            // 2026-10-22：份额是按剩余工作量算出来的**当天该占的分钟**，
+            // 落后最远的支要能把这份份额用完（多排几块实质内容），否则当天的容量会白扔。
             var extra = true
-            while (extra && left >= BlockPolicy.MIN_MAIN) {
+            while (extra && left >= BlockPolicy.MIN_ANY) {
                 extra = false
-                // 越久没碰的那一支先补：余量不平均分，按欠期给。
-                for (track in tracks.sortedByDescending { gapDays(it, day, placed, holds, foundation) }) {
-                    if (left < BlockPolicy.MIN_MAIN) break
-                    if ((perTrack[track] ?: 0) >= MAX_BLOCKS_PER_TRACK) continue
+                // 4a) 份额内继续排：这一支今天该占的分钟还没用完，就接着排下一块实质内容。
+                val byNeed = tracks.sortedByDescending { (allocation.minutes[it] ?: 0) - (usedTrack[it] ?: 0) }
+                for (track in byNeed) {
+                    if (left < BlockPolicy.MIN_ANY) break
                     val share = allocation.minutes[track] ?: 0
                     val used = usedTrack[track] ?: 0
                     if (used >= share) continue
-                    val want = min(share - used, BlockPolicy.target(subjectOfTrack(track), "基础"))
-                    if (want < BlockPolicy.MIN_MAIN) continue
-                    if (placeForTrack(track, want)) extra = true
+                    if ((perTrack[track] ?: 0) >= maxBlocksPerTrack) continue
+                    val room = share - used
+                    if (room < BlockPolicy.MIN_ANY) continue
+                    if (placeForTrack(track, room)) extra = true
+                }
+                if (extra) continue
+                // 4b) 某支用不完自己的份额（前置未达、块长限制）：多出来的分钟按**剩余工作量**
+                // 再分给还排得下的支，不白白空着。
+                val leftWeights = tracks.associateWith { remainingMinutesOf(it) }
+                val canTake = tracks.filter { (leftWeights[it] ?: 0) > 0 && (perTrack[it] ?: 0) < maxBlocksPerTrack }
+                if (canTake.isEmpty()) break
+                val second = IntensiveSchedule.allocate(
+                    left, kind, canTake,
+                    if (policy.workloadWeights) leftWeights else null,
+                    englishMinutes = 0
+                )
+                if (second.minutes.isEmpty()) break
+                val order = canTake.sortedBy { second.minutes[it] ?: 0 }
+                for (track in order) {
+                    if (left < BlockPolicy.MIN_ANY) break
+                    if ((perTrack[track] ?: 0) >= maxBlocksPerTrack) continue
+                    val share = second.minutes[track] ?: 0
+                    if (share < BlockPolicy.MIN_ANY) continue
+                    if (placeForTrack(track, share)) extra = true
                 }
             }
 
@@ -596,7 +820,7 @@ object FoundationHorizon {
                     missingToday.isNotEmpty() ->
                         "前置/内容约束：${missingToday.joinToString("、")} 今天没有可执行的小节（${missingToday.map { trackUnplaced[it] ?: "未知" }.joinToString("；")}）"
                     nodeBusyBlocked ->
-                        "块数约束：同一知识点一天只能排一条任务（当天目标 $target 分钟，实际排入 $placedMinutes 分钟），剩下的是同一节的下一步，要等下一个学习日"
+                        "块数约束：同一支一天最多排 $maxBlocksPerTrack 块（当天目标 $target 分钟，实际排入 $placedMinutes 分钟），剩下的实质内容要等下一个学习日"
                     else ->
                         "内容已排完：当天各学习线可排的内容都已落位，剩余 ${target - placedMinutes} 分钟没有对应的可执行单元"
                 }
@@ -624,7 +848,7 @@ object FoundationHorizon {
         if (gaps.isNotEmpty()) blockers += gaps.map { "${it.title}：${it.reason}" }
         val structural = blockers.none { it.startsWith("前置知识不存在") || it.startsWith("连续") || it.startsWith("排到") || it.startsWith("没有配置") || it.endsWith("没有基础范围") }
         val complete = unscheduled.isEmpty() && scopeNotes.isEmpty() && gaps.isEmpty() && end != null && structural
-        val endText = (end ?: placed.filter { sourceField(it.customSource, "轮次") == "基础" }.maxOfOrNull { it.date }?.let { LocalDate.parse(it) })?.toString().orEmpty()
+        val endText = (end ?: placed.filter { isFoundationRound(sourceField(it.customSource, "轮次")) }.maxOfOrNull { it.date }?.let { LocalDate.parse(it) })?.toString().orEmpty()
         val capacity = "第20周（${semesterEnd(source)}）之后的大学课表还没确认。这段时间按当前每周学习窗口估算容量，时段标为预计，每日目标分钟没有提高。可在课表与时间里修改。" +
             "每天按真实可排容量的 90% 安排：英语保底 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟，数学日排高数、线代、概率三支，408 日排数据结构、操作系统、计组、计网四支；C++ 融入 408 的材料与代码练习，不单独占主线块。"
         val kept = baseTasks.filter { it.date >= from.toString() && it.status != "已延期" }
@@ -633,7 +857,7 @@ object FoundationHorizon {
             if (units.isEmpty()) null else {
                 val (name, parent, _) = meta(id)
                 val real = units.count { it.id in done }
-                val endDates = placed.filter { sourceField(it.customSource, "学习线") == id && sourceField(it.customSource, "轮次") == "基础" }.map { it.date } +
+                val endDates = placed.filter { sourceField(it.customSource, "学习线") == id && isFoundationRound(sourceField(it.customSource, "轮次")) }.map { it.date } +
                     kept.mapNotNull { t -> source.identity(t).parentId.takeIf { pid -> units.any { it.id == pid } }?.let { t.date } }
                 val r2Dates = placed.filter { sourceField(it.customSource, "学习线") == id && it.kind == "二轮" }.map { it.date }
                 val pageGaps = units.map { it.pageNote }.filter { "待核实" in it }.distinct()
@@ -643,6 +867,25 @@ object FoundationHorizon {
                     real > 0 -> "进行中"
                     else -> "尚未开始"
                 }
+                // 2026-10-22：这一支还剩多少基础分钟（真实工作量口径）与这一周实际分到多少分钟。
+                // 已完成的内容要扣掉：已完成的小节（书签）**和**已经做完的任务都算完成，
+                // 不能因为书签没更新就把学过的内容又算成"还要学一遍"。
+                val plannedMinutes = placed.filter { sourceField(it.customSource, "学习线") == id && isFoundationRound(sourceField(it.customSource, "轮次")) }.sumOf { it.minutes }
+                val remainingMinutes = units.filter { it.id !in done && it.id !in consumed }.sumOf { it.blockMinutes }
+                // 这一支**自己**最后一周分到的分钟：按它自己最后一块基础块的位置算，
+                // 不用整份计划的最后一周（那会让先完成的支显示 0）。
+                val foundationDates = placed.filter {
+                    sourceField(it.customSource, "学习线") == id && isFoundationRound(sourceField(it.customSource, "轮次"))
+                }.map { it.date }
+                val weeklyMinutes = if (foundationDates.isEmpty()) 0 else {
+                    val weekStart = LocalDate.parse(foundationDates.max()).minusDays(6)
+                    placed.filter {
+                        sourceField(it.customSource, "学习线") == id &&
+                            isFoundationRound(sourceField(it.customSource, "轮次")) &&
+                            !LocalDate.parse(it.date).isBefore(weekStart)
+                    }.sumOf { it.minutes }
+                }
+                val estimated = units.any { it.estimated }
                 TrackSummary(
                     id, name, parent, real, units.size,
                     if (!blockedRound && real == units.size) 2 else 1,
@@ -651,11 +894,14 @@ object FoundationHorizon {
                     if (blockedRound) 0 else r2Dates.size,
                     status,
                     pageGaps,
-                    opensOn(source, id).toString()
+                    opensOn(source, id).toString(),
+                    remainingMinutes,
+                    weeklyMinutes,
+                    estimated
                 )
             }
         }.filter { it.total > 0 }
-        val shownEnd = end ?: placed.filter { sourceField(it.customSource, "轮次") == "基础" }.maxOfOrNull { it.date }?.let { LocalDate.parse(it) }
+        val shownEnd = end ?: placed.filter { isFoundationRound(sourceField(it.customSource, "轮次")) }.maxOfOrNull { it.date }?.let { LocalDate.parse(it) }
         val audit = foundation.map { unit ->
             val state = when {
                 unit.id in done -> "已完成"
@@ -730,10 +976,12 @@ object FoundationHorizon {
         minutes: Int,
         round: String,
         foundation: List<UnitSpec>,
-        codeExercise: String = ""
+        codeExercise: String = "",
+        continuation: Boolean = false
     ): LearningTask {
         val progress = source.progress(node.id)
-        val sameSection = round == "基础" && unit.sectionIndex == completedSections(source, node.id)
+        val isFoundation = isFoundationRound(round)
+        val sameSection = isFoundation && unit.sectionIndex == completedSections(source, node.id)
         val planned = progress.copy(
             sectionIndex = unit.sectionIndex.coerceAtLeast(0),
             locator = if (sameSection && progress.locatorSection == progress.sectionIndex) progress.locator else "",
@@ -741,27 +989,31 @@ object FoundationHorizon {
             sectionFinished = false
         )
         val material = StudyMaterials.assignment(node, minutes, max(1, unit.sectionIndex + 1), planned)
-        val deps = if (round == "基础") node.prerequisites.ifBlank { "无" } else foundation.filter { it.nodeId == node.id }.joinToString(",") { it.id }.ifBlank { "无" }
-        val split = round == "基础" && unit.stepCount > 1
+        val deps = if (isFoundation) node.prerequisites.ifBlank { "无" } else foundation.filter { it.nodeId == node.id }.joinToString(",") { it.id }.ifBlank { "无" }
+        val split = isFoundation && unit.stepCount > 1
+        // 书签上记着的下一道题：续块也要带上它，否则用户接着做时不知道从哪题开始。
+        val nextCue = planned.nextExercise.takeIf { it.isNotBlank() }?.let { "从第${it}题继续，" }.orEmpty()
         var practice = when {
-            round != "基础" -> "沿「${unit.sectionLabel}」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。"
+            !isFoundation -> "沿「${unit.sectionLabel}」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。"
+            continuation -> "接着上一块做完「${unit.sectionLabel}」剩下的部分：${nextCue}把这一节没做完的例题与配套习题做完，核对后记一个错因。"
             split && unit.stepIndex == 0 -> "这一步只核对讲解里的定义，不做本节习题。习题留到下一步。"
             else -> material.practice
         }
         var read = when {
-            round != "基础" -> "回看「${unit.sectionLabel}」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。"
+            !isFoundation -> "回看「${unit.sectionLabel}」的适用条件和易混点。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。"
+            continuation -> "接着上一块继续读「${unit.sectionLabel}」剩下的部分，不重读已经读过的段落。"
             split && unit.stepIndex == 0 -> "只读「${unit.sectionLabel}」的讲解或例题。这一步结束不等于本节结束。"
             split -> "不重复上一小步已经读过的部分。沿书签继续「${unit.sectionLabel}」。"
             else -> material.read
         }
         // C++ 不再是独立主科：最小代码练习直接落在 408 的材料里，不另排整天的主线块。
-        if (round == "基础" && unit.trackId in csTracks && codeExercise.isNotBlank()) {
+        if (isFoundation && unit.trackId in csTracks && codeExercise.isNotBlank()) {
             read = "$read\n$codeExercise"
             practice = "$practice\n跑一次上面的最小代码练习并写下一句结论；C++ 融入 408，不另开一条语言学习线。"
         }
-        val text = sourceText(material.book, if (round == "基础") material.step else 1, "${node.chapter} → ${unit.sectionLabel}", read, practice, round, unit, deps, node.objective)
-        val title = if (round == "基础") material.title else "二轮 · ${node.title}"
-        return LearningTask("h6:${unit.id}", node.id, day.toString(), title, minutes, round, difficulty = if (round == "基础") 1 else 2, customSource = text)
+        val text = sourceText(material.book, if (isFoundation) material.step else 1, "${node.chapter} → ${unit.sectionLabel}", read, practice, round, unit, deps, node.objective)
+        val title = if (isFoundation) material.title else "二轮 · ${node.title}"
+        return LearningTask("h6:${unit.id}", node.id, day.toString(), title, minutes, round, difficulty = if (isFoundation) 1 else 2, customSource = text)
     }
 
     /**
@@ -1095,20 +1347,31 @@ object FoundationHorizon {
      */
     fun stepsOf(node: SyllabusNode, sectionIndex: Int): Int {
         val listed = OwnedBooks.sections(node.id)
-        val label = listed?.getOrNull(sectionIndex) ?: node.title
-        return stepCount(node, sectionIndex, label)
+        val plan = workloadPlan(node, listed, SchedulePolicy.current)
+        val steps = plan.sections.getOrNull(sectionIndex) ?: plan.sections.firstOrNull().orEmpty()
+        return steps.size.coerceAtLeast(1)
     }
 
-    private fun stepCount(node: SyllabusNode, sectionIndex: Int, label: String): Int {
-        val listed = OwnedBooks.sections(node.id)
-        if (listed != null) {
-            val text = listed.getOrNull(sectionIndex) ?: label
-            if (("讲解" in text && "习题" in text) || node.id.startsWith("math-")) return 2
-            return 1
+    /**
+     * 一个知识点的步计划。
+     *
+     * 2026-10-22：新口径按教材真实的小节目录与练习条目估工作量
+     * （见 [TrackWorkload]）；旧口径（`SchedulePolicy.legacy`）保留原来的粒度，
+     * 只用于前后对照。
+     */
+    private fun workloadPlan(node: SyllabusNode, sections: List<String>?, policy: SchedulePolicy): TrackWorkload.Plan {
+        if (policy.splitTopicUnits) return TrackWorkload.planFor(node, sections)
+        val labels = sections ?: listOf(node.title)
+        val planned = labels.mapIndexed { index, label ->
+            val text = sections?.getOrNull(index) ?: label
+            if (sections != null) {
+                if (("讲解" in text && "习题" in text) || node.id.startsWith("math-")) listOf(45, 45)
+                else listOf(60)
+            } else {
+                listOf(60)
+            }
         }
-        val perSession = (BlockPolicy.target(node.subjectId, "基础") / 7).coerceAtLeast(4)
-        if (node.count <= perSession) return 1
-        return (node.count + perSession - 1) / perSession
+        return TrackWorkload.Plan(planned, "旧口径：按固定块长估计，不反映真实题量", true)
     }
 
     private fun closedTracks(source: StudySnapshot) = source.versions.mapNotNull { version ->
@@ -1176,6 +1439,19 @@ object FoundationHorizon {
         val stepIndex: Int = 0,
         val stepCount: Int = 1,
         /**
+         * 2026-10-22：这个单元的**内容**分钟（不含定制五题小测与订正）。
+         *
+         * 由 [TrackWorkload] 按教材真实的小节目录与练习条目估出来。
+         * 旧口径没有这个数：所有单元被当成等长的一块，于是"线代整章一小节"和
+         * "高数半讲一小节"被当成同样的工作量，分配比例也就失去依据。
+         */
+        val contentMinutes: Int = 0,
+        /**
+         * 这一步的估时是不是**保守默认**（教材没有可数的练习条目）。
+         * 标出来是为了让用户知道"这个数是估的"，不是假装精确。
+         */
+        val estimated: Boolean = false,
+        /**
          * 2.0.10：二轮巩固的**内容范围**单元。
          * 调度身份仍是 [id]（按学习线和周次排期），内容身份是这个：
          * `<节点>#<小节>#keep`。两者分开，周次才不会冒充内容范围。
@@ -1187,5 +1463,8 @@ object FoundationHorizon {
             stepIndex <= 0 -> "$nodeId#$sectionIndex"
             else -> "$nodeId#$sectionIndex#$stepIndex"
         }
+
+        /** 这一块的总分钟：内容 + 定制五题小测 + 订正。 */
+        val blockMinutes: Int get() = TrackWorkload.blockMinutes(contentMinutes)
     }
 }

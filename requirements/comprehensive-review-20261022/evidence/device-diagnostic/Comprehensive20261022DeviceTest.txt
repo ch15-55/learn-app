@@ -1,0 +1,307 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=
+
+cn.yanxu.study.Comprehensive20261022DeviceTest:
+
+INSTRUMENTATION_STATUS: test=todayAndTomorrowMeetEnglishAndAllAvailableBranches
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=todayAndTomorrowMeetEnglishAndAllAvailableBranches
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=packagedKnownAnswerKeysAgreeWithIndependentSolutions
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Independently verified packaged answer keys disagree: {math-016-c3=2, math-051-a3=1, cs-128-a3=0}
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Comprehensive20261022DeviceTest.packagedKnownAnswerKeysAgreeWithIndependentSolutions(Comprehensive20261022DeviceTest.kt:116)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in packagedKnownAnswerKeysAgreeWithIndependentSolutions(cn.yanxu.study.Comprehensive20261022DeviceTest):
+
+java.lang.AssertionError: Independently verified packaged answer keys disagree: {math-016-c3=2, math-051-a3=1, cs-128-a3=0}
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Comprehensive20261022DeviceTest.packagedKnownAnswerKeysAgreeWithIndependentSolutions(Comprehensive20261022DeviceTest.kt:116)
+
+
+
+INSTRUMENTATION_STATUS: test=packagedKnownAnswerKeysAgreeWithIndependentSolutions
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=exactlyThirtyMinutesOnCurrentDateProducesThirtyEnglishMinutes
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=exactlyThirtyMinutesOnCurrentDateProducesThirtyEnglishMinutes
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=confirmedLargeReplanCanReallyBeUndone
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Confirmed replan promises undo but cannot undo: 这次操作没有保存足够的撤回依据（或记录过大被截断），不能安全撤回
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Comprehensive20261022DeviceTest$confirmedLargeReplanCanReallyBeUndone$1.invokeSuspend(Comprehensive20261022DeviceTest.kt:137)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:106)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Comprehensive20261022DeviceTest.confirmedLargeReplanCanReallyBeUndone(Comprehensive20261022DeviceTest.kt:119)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in confirmedLargeReplanCanReallyBeUndone(cn.yanxu.study.Comprehensive20261022DeviceTest):
+
+java.lang.AssertionError: Confirmed replan promises undo but cannot undo: 这次操作没有保存足够的撤回依据（或记录过大被截断），不能安全撤回
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Comprehensive20261022DeviceTest$confirmedLargeReplanCanReallyBeUndone$1.invokeSuspend(Comprehensive20261022DeviceTest.kt:137)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:106)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Comprehensive20261022DeviceTest.confirmedLargeReplanCanReallyBeUndone(Comprehensive20261022DeviceTest.kt:119)
+
+
+
+INSTRUMENTATION_STATUS: test=confirmedLargeReplanCanReallyBeUndone
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=futureEnglishDoesNotPushTodaysIndependentMathAway
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=futureEnglishDoesNotPushTodaysIndependentMathAway
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=aNewSafetyCopyMarksItsMissingAttachment
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Comprehensive20261022DeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=6
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=aNewSafetyCopyMarksItsMissingAttachment
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 1.335
+
+There were 2 failures:
+
+1) packagedKnownAnswerKeysAgreeWithIndependentSolutions(cn.yanxu.study.Comprehensive20261022DeviceTest)
+
+java.lang.AssertionError: Independently verified packaged answer keys disagree: {math-016-c3=2, math-051-a3=1, cs-128-a3=0}
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Comprehensive20261022DeviceTest.packagedKnownAnswerKeysAgreeWithIndependentSolutions(Comprehensive20261022DeviceTest.kt:116)
+
+2) confirmedLargeReplanCanReallyBeUndone(cn.yanxu.study.Comprehensive20261022DeviceTest)
+
+java.lang.AssertionError: Confirmed replan promises undo but cannot undo: 这次操作没有保存足够的撤回依据（或记录过大被截断），不能安全撤回
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Comprehensive20261022DeviceTest$confirmedLargeReplanCanReallyBeUndone$1.invokeSuspend(Comprehensive20261022DeviceTest.kt:137)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:106)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Comprehensive20261022DeviceTest.confirmedLargeReplanCanReallyBeUndone(Comprehensive20261022DeviceTest.kt:119)
+
+
+
+FAILURES!!!
+
+Tests run: 6,  Failures: 2
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

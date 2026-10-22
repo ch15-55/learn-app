@@ -1,0 +1,60 @@
+{
+  "groups": {
+    "release": {
+      "files": 206,
+      "sha256": "1dd131663fdf0af3ccdb5856b401fffb638eb57afaac2077f7c4d47856bed43b"
+    },
+    "unit": {
+      "files": 89,
+      "sha256": "4bc2fc2b7d3b6fe42f2d3bdafffc567b543234974c807ed43bd848e21d700878"
+    },
+    "device": {
+      "files": 77,
+      "sha256": "c678a387c066c1b7e7e5cc274d6617e2ee513789c781776a4952d357a723a82f"
+    }
+  },
+  "git": {
+    "commit": "48f42511c3b1e15391c16136ec45f75f29015bcc",
+    "branch": "task/parallel-pdf-comfort",
+    "dirtyProductFiles": [
+      "M app/build.gradle.kts",
+      " M app/src/androidTest/java/cn/yanxu/study/AiActionDeviceTest.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/AiScopeDeviceTest.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/BookEntryDeviceTest.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/NavigationTest.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/ParallelAiBoundaryAuditDeviceTest.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/PhoneGuardDeviceTest.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/RealTimetableReplayTest.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/RestoreFailureUiDeviceTest.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/StudyFlowDeviceTest.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/TaskLargeFont206Test.kt",
+      " M app/src/androidTest/java/cn/yanxu/study/TaskQuizBindingFixture.kt",
+      " M app/src/main/assets/task_quizzes.json",
+      " M app/src/main/java/cn/yanxu/study/data/AiActionRepository.kt",
+      " M app/src/main/java/cn/yanxu/study/data/AiActions.kt",
+      " M app/src/main/java/cn/yanxu/study/data/AiScope.kt",
+      " M app/src/main/java/cn/yanxu/study/data/BackupManager.kt",
+      " M app/src/main/java/cn/yanxu/study/data/TaskPolicy.kt",
+      " M app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt",
+      " M app/src/main/java/cn/yanxu/study/engine/ExamWeek.kt",
+      " M app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt",
+      " M app/src/main/java/cn/yanxu/study/engine/GentlePlanner.kt",
+      " M app/src/main/java/cn/yanxu/study/engine/IntensiveSchedule.kt",
+      " M app/src/main/java/cn/yanxu/study/engine/LearningFeatures.kt",
+      " M app/src/main/java/cn/yanxu/study/ui/AiActionCard.kt",
+      " M app/src/main/java/cn/yanxu/study/ui/LearningExtras.kt",
+      " M app/src/main/java/cn/yanxu/study/ui/MeScreen.kt",
+      " M app/src/test/java/cn/yanxu/study/data/AiScopeTest.kt",
+      " M app/src/test/java/cn/yanxu/study/data/ParallelAiBoundaryAuditTest.kt",
+      " M app/src/test/java/cn/yanxu/study/engine/LearningFeaturesTest.kt",
+      " M app/src/test/java/cn/yanxu/study/engine/ScheduleExamFocusTest.kt",
+      "?? app/src/androidTest/java/cn/yanxu/study/Comprehensive20261022DeviceTest.kt",
+      "?? app/src/main/java/cn/yanxu/study/data/AiUndoBasis.kt",
+      "?? app/src/main/java/cn/yanxu/study/engine/TrackWorkload.kt",
+      "?? app/src/test/java/cn/yanxu/study/data/AiUndoBasisTest.kt",
+      "?? app/src/test/java/cn/yanxu/study/data/QuizDraftRefreshTest.kt"
+    ],
+    "dirtyProductCount": 36,
+    "source": "git-commit"
+  }
+}

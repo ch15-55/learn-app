@@ -46,7 +46,9 @@ data class AiAuth(
     val reason: String = "",
     val hasMaterials: Boolean = false,
     /** RAI01：局部保护。整轮只读时忽略；可写时按它限制具体对象与字段。 */
-    val scope: AiScope = AiScope()
+    val scope: AiScope = AiScope(),
+    /** 推导授权时的用户原话。空串表示调用方直接给出工具请求，不额外收窄目标。 */
+    val utterance: String = ""
 ) {
     companion object {
         val WRITE = AiAuth()
@@ -462,7 +464,7 @@ object AiAuthPolicy {
         val write = writeVerbs.containsMatchIn(negated)
         val readOnly = readOnlyPhrases.containsMatchIn(t)
         return if (readOnly && !write) AiAuth.readOnly("你要求只总结/分析，没有要求修改", hasMaterials)
-        else AiAuth(false, "", hasMaterials, analysis.scope)
+        else AiAuth(false, "", hasMaterials, analysis.scope, utterance = t)
     }
 }
 
