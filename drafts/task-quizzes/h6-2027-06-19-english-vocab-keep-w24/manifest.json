@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W24",
   "assessmentId": "assess-h6-2027-06-19-english-vocab-keep-w24-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为词汇学习线二轮巩固（周保持）的第27份同节点稿，档位循环回第2档「适用条件与前提」但素材全新：只测主语/宾语类别与固定搭配等前提条件如何决定 flat/present/leave/catch/fine/order 的义项，词表 J 与前 26 份稿无重合词。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二复核第 47 组第 2 片改稿）：五题考点、答案与选项顺序均不变，按阶段一审计意见做呈现与可解性微修——q1/q2 题干改写为「取哪一个义项」并点明判别逻辑；q2 四个选项释义拉齐（正确项不再最长，长度泄答比 1.36→1.14）；q3 选项改为等长无提示的四条释义、去掉正确项里的「（车船作主语）」提示（1.29→1.00）；q4 四个选项改为同一句式的义项描述并删去正确项的「（话语、名字）」提示（1.03→0.94）；q5 把第 5、6 条原句写进题干以解除对共享文本渲染的依赖，四个选项改写为等长的同一句式（长度泄答比 1.61→1.05，越过 1.6 阈值），并把「order 取命令义」的排除理由换成硬依据（take 不能作「下达」讲，下达命令用 give/issue an order）。五题解析统一改写为【正确】【错项】【考点】【复习定位】四段并按内容引用选项；manifest 难度由 1 改为实际判定（q1–q4 = 2，q5 = 3），逐题用时由 0.7 改为实际判定（1.0/1.2/1.0/1.2/1.6），totalEstimatedMinutes 同步为 6.0。词表 J 仍为自编语境句，已在题干与 materials.note 中如实标注「自编，非真题原文」。",
   "scope": {
     "fingerprint": "c45da578f630",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-06-19-english-vocab-keep-w24-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
     },
     {
       "id": "h6-2027-06-19-english-vocab-keep-w24-q3",
@@ -63,8 +63,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-06-19-english-vocab-keep-w24-q4",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
     },
     {
       "id": "h6-2027-06-19-english-vocab-keep-w24-q5",
@@ -85,19 +85,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 3,
+      "estimatedMinutes": 1.6
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 6.0,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；词表 J（flat/present/leave/catch/fine/order 六条语境句）为自编，非用户当日真题文章与个人词表",
+    "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；词表 J（flat/present/leave/catch/fine/order 六条语境句）为自编，非真题原文，也非用户当日真题文章与个人词表",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核前提条件：q1 核对轮胎主语＋go 系动词→flat「瘪的」，并逐一核对公寓/平坦/不冒泡三义所需主语条件在本句不成立；q2 核对 be present at 结构→「出席」，排除礼物、现在、动词三义；q3 核对火车主语＋in ten minutes→leave「发车」，排除辞职、留下、名词「假期」；q4 核对抽象宾语 the name→catch「听清」，排除抓、感染、接住；q5 逐项核对 fine 谓语位＋宾语 readers→动词「罚款」、take one's order 固定搭配→「所点的菜」，错误项分别被从句 return books late 与 our 所有格证伪。五题共用词表 J。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题（2个正确项），与答案数一致；正确项下标覆盖 0/1/2/3 四个位置；五题全部落在当日「二轮巩固 · 词汇」范围内",
+    "method": "第2版逐题独立复核（依据本轮磁盘现文重算，不沿用首版自述）：q1 核对轮胎主语＋go 系动词→flat「瘪的」，并逐一核对公寓/平坦/不冒泡三义所需主语条件在本句不成立；q2 核对 were 之后的表语位置＋be present at 结构→「出席」，排除礼物、现在、动词三义；q3 核对火车主语＋不及物＋in ten minutes→leave「发车」，排除辞职、留下、名词「假期」；q4 核对抽象宾语 the name of the street→catch「听清」，排除抓、感染、接住；q5 核对 fine 谓语位＋宾语 readers→动词「罚款」、take one's order 固定搭配→「所点的菜」，并把「命令」义的排除改为硬依据（take 不能作「下达」讲，下达命令用 give/issue an order）。五题共用词表 J，词表为自编语境句、非真题原文。",
+    "result": "第2版：5题答案与解析复核一致；四选项互异；单选4题、多选1题（2个正确项），与答案数一致；正确项下标覆盖 0/1/2/3 四个位置；五题全部落在当日「二轮巩固 · 词汇」范围内；长度泄答比（正确项平均长÷错项平均长）q1 0.98 / q2 1.14 / q3 1.00 / q4 0.94 / q5 1.05，均 ≤1.6（改前 q5 为 1.61，越线）；manifest 难度 q1–q4 = 2、q5 = 3，逐题用时之和 = totalEstimatedMinutes = 6.0",
     "unverifiedFacts": [
       "黄皮书具体页码与真题文章未核实，manifest 留空",
       "本周实际已学词目与已有错题以用户复习记录为准，本稿按巩固任务通用方法设计，不指定具体错题"

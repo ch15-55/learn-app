@@ -4,8 +4,8 @@
   "taskId": "h6:cs-095#0",
   "assessmentId": "assess-h6-2027-02-10-cs-095-s0-v1",
   "nodeId": "cs-095",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；当日只读「插入」小节，本稿只测直接插入排序的做法与逐趟状态、比较次数、折半插入的特点、插入类排序的稳定性与空间；冒泡、选择、快排、堆排、归并、基数留给同节点二轮稿。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二 phase2-rewrite-47 第 1 片）：五题全部实质重写——q1 由「一句话特征识别」改为首趟状态与两条不变量的判断，q2 改为不变量判断集合（去掉相邻趟次的机械搬运），q3 改为比较次数的判断集合（正序、逆序、折半三者对照），q4 补足口径与数据并把「比较/移动」两条通路分开，q5 改为互斥判断集合并修掉原解析中「插入类排序三个共同点是稳定」这一事实错误。逐题难度与用时按本轮实际判定重写，totalEstimatedMinutes 与逐题之和一致；测试范围不变，仍只测「插入」小节的直接插入、折半插入与希尔排序。",
   "scope": {
     "fingerprint": "4de0bbdaf2d8",
     "scopeVersion": "v1",
@@ -37,59 +37,70 @@
       "id": "h6-2027-02-10-cs-095-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务（cs-094 及同节点前序小步）尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-10-cs-095-s0-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "执行",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-02-10-cs-095-s0-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-02-10-cs-095-s0-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-02-10-cs-095-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G4"],
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 13.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（数据结构 → 排序算法 → 「插入」小节）与节点目标自编；待排序列为自设，未引用任何纸书原文，不冒充王道原题或真题",

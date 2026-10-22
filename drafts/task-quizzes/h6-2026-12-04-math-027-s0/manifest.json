@@ -4,8 +4,8 @@
   "taskId": "h6:math-027#0",
   "assessmentId": "assess-h6-2026-12-04-math-027-s0-v1",
   "nodeId": "math-027",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第9讲「反常积分」中「无穷区间」小节，题稿只测无穷区间的定义、p 积分敛散条件与收敛值计算，不测无界函数的反常积分（瑕积分）、比较判别法的极限形式与绝对收敛（同节后续内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二 phase2-rewrite-47 第 1 片）：q2、q3、q5 实质改写为需要分情形判断、分段对称与构造反例的版本，q1 微修（题干补出 p 为实数、解析改四段并按内容引用选项），q4 保留不动；逐题难度与用时按本轮实际判定重写，totalEstimatedMinutes 与逐题之和一致。测试范围不变，仍只测「无穷区间」小节的定义、p 积分敛散条件与收敛值计算。",
   "scope": {
     "fingerprint": "dfde24d78925",
     "scopeVersion": "v1",
@@ -56,20 +56,21 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-04-math-027-s0-q2",
       "type": "单选",
       "mode": "计算",
       "currentGoals": [
+        "G2",
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-12-04-math-027-s0-q3",
@@ -81,8 +82,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-12-04-math-027-s0-q4",
@@ -103,17 +104,17 @@
       "mode": "概念",
       "currentGoals": [
         "G1",
-        "G2",
-        "G3"
+        "G3",
+        "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 8.0,
+  "totalEstimatedMinutes": 12.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第9讲 → 「反常积分」→「无穷区间」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",

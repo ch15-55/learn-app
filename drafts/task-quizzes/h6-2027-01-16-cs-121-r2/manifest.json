@@ -4,8 +4,8 @@
   "taskId": "h6:cs-121#r2",
   "assessmentId": "assess-h6-2027-01-16-cs-121-r2-v1",
   "nodeId": "cs-121",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮任务回看「局域网与交换」全章，题稿按同节点第 3 份的角度档位定位为「典型错误辨析」，只测 MAC 与 IP 对比、冲突域与广播域隔离能力、交换机与路由器转发依据（针对节点 pitfalls「交换机按目的 IP 转发」误判）、VLAN 性质辨析与跨 VLAN 收发场景，不重复第 1、2 份的题干与场景。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二 phase2-rewrite-47 第 1 片 u1）：按阶段一审计结论对五题全部实质改写——q1 改为带具体 MAC（00-1A-2B-3C-4D-5E）与两次 IP（192.168.1.10→10.0.0.7）的四要素情境多选，q3 改为「A→交换机→路由器→B」一跳一段的多选，q4 改为端口 3 迁机与 VLAN 改划的情境单选，q5 保留原收发场景但把四个选项重写为同句式同长度、且正确项不再自带「三层中转」等答案关键词；q2 按审计意见做两处小修（四个选项长度拉平、解析补入「广播帧从端口 1 进入被复制到端口 2、3、4」的具体场景）。五题解析一律改为【正确】【错项】【考点】【复习定位】四段、按内容引用选项，不出现位置指代；长度泄答由 q1 的 1.21 降到 1.09，全卷 ≤1.09（阈值 1.6）。测试范围、coreGoals、assessmentId、taskId、nodeId 与 scope.fingerprint 一律不变。",
   "scope": {
     "fingerprint": "363e5f92bfab",
     "scopeVersion": "v1",
@@ -36,14 +36,14 @@
   "questions": [
     {
       "id": "h6-2027-01-16-cs-121-r2-q1",
-      "type": "单选",
-      "mode": "概念",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "fusionReason": "无已学证据；档案 mastery/attempts/sessions/错题均为空，本稿依赖的前序任务尚未确认完成，零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-01-16-cs-121-r2-q2",
@@ -52,31 +52,31 @@
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "fusionReason": "无已学证据；档案 mastery/attempts/sessions/错题均为空，本稿依赖的前序任务尚未确认完成，零融合。",
       "difficulty": 2,
       "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-16-cs-121-r2-q3",
-      "type": "单选",
-      "mode": "概念",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "fusionReason": "无已学证据；档案 mastery/attempts/sessions/错题均为空，本稿依赖的前序任务尚未确认完成，零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-01-16-cs-121-r2-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "fusionReason": "无已学证据；档案 mastery/attempts/sessions/错题均为空，本稿依赖的前序任务尚未确认完成，零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-16-cs-121-r2-q5",
@@ -85,20 +85,20 @@
       "currentGoals": ["G5", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "fusionReason": "无已学证据；档案 mastery/attempts/sessions/错题均为空，本稿依赖的前序任务尚未确认完成，零融合。",
       "difficulty": 2,
       "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource（二轮回看「局域网与交换」适用条件与易混点）与节点目标自编；与同节点已写稿 h6-2026-12-02-cs-121-s0、h6-2026-12-08-cs-121-s1 的题干与场景均不重复；q3 直接针对节点 pitfalls「交换机只依据目的 IP 地址执行普通二层转发」的误判设错；未引用任何纸书原文，不冒充王道原题或真题",
+    "basis": "依据任务当日 customSource（二轮回看「局域网与交换」适用条件与易混点）与节点目标自编；与同节点已写稿 h6-2026-12-02-cs-121-s0、h6-2026-12-08-cs-121-s1 的题干与场景均不重复；第 2 版把 q1、q3、q4、q5 换成四份新自编情境（网卡搬家后的 MAC/IP 双地址、跨两段的一跳一段转发、端口 3 迁机与 VLAN 改划、A→C 单播的 VLAN 边界），q3 仍直接针对节点 pitfalls「交换机只依据目的 IP 地址执行普通二层转发」的误判设错；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题辨析复核：q1 按四要素（层次/位数/分配/位置）核对 MAC 与 IP 的分工，确认对调、互换、同变三个干扰项的错因；q2 追踪广播帧在集线器（全端口扩散）、交换机（跨端口仍扩散）、路由器（不转发广播）处的传播差异，确认冲突域与广播域粒度不同；q3 核对「二层查 MAC、三层查 IP」并对照节点 pitfalls 误判；q4 核对 VLAN 三要点（切小广播域、跨域需三层、与位置无关），排除绑定物理位置、合并广播域、改写 MAC 三种误读；q5 在 A→C 单播场景中逐步推演 VLAN 边界：本 VLAN 端口集合不含 C 所在端口，帧不出边界，三个干扰项分别对应只挡广播、全局泛洪、虚构差错报文。",
-    "result": "5题答案与解析复核一致；四选项互异；均为单选，与答案数一致；五题全部落在「局域网与交换」二轮回看范围内，正确项下标覆盖 0/3/1/2/0",
+    "method": "第 2 版逐题复核：q1 拿题面给定的 MAC 00-1A-2B-3C-4D-5E 与两次 IP 192.168.1.10、10.0.0.7 逐要素核对（层次、位数 48 位／32 位、分配方式、是否随位置变化），确认「MAC 由管理员重新分配」与「MAC/IP 可互换」两条错因各自成立、且都能落到具体机制上；q2 按机制归位核对集线器／交换机／路由器三者的隔离能力，并在解析中补入「广播帧从端口 1 进入被复制到端口 2、3、4」这一具体场景；q3 逐跳推演 A→交换机→路由器→B，确认交换机只取目的 MAC 查交换表、路由器按目的 IP 的网络前缀选下一跳并重写目的 MAC 而目的 IP 不变、查表不中时泛洪且帧首部不变；q4 在端口 3 迁机与 VLAN 改划两种情形下分别判定广播域归属，确认「改划 VLAN 20 后 A 与 C 同域可直接互通、需三层中转的是 A 与 B、A 与 D」；q5 在 A→C 单播场景中逐项推演 VLAN 边界，确认单播帧与广播帧同样被 VLAN 挡住，且二层不回送「VLAN 不匹配」差错报文。",
+    "result": "5 题答案与解析复核一致；q1、q3 为多选（各 2 项、3 项），q2、q4、q5 为单选；四项选项互异、无同义重复；解析四段（正确／错项／考点／复习定位）齐全且一律按内容引用选项、无位置指代；长度泄答逐题为 1.09／1.06／1.04／1.03／0.99，均远低于 1.6 阈值，正确项均不是最长的选项；五题全部落在「局域网与交换」二轮回看范围内，正确项下标覆盖 0+1／3／0+1+2／0／0。",
     "unverifiedFacts": [
       "王道指南局域网与交换各小节在纸书中的准确段落划分未核实，manifest 留空",
       "「路由器默认不转发 IP 广播」为通用协议行为表述，具体以教材表述为准"

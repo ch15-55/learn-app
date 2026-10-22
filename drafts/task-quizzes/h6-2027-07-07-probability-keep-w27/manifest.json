@@ -4,8 +4,8 @@
   "taskId": "h6:probability#keep#2027-W27",
   "assessmentId": "assess-h6-2027-07-07-probability-keep-w27-v1",
   "nodeId": "math-057",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固·周更）。本稿走「典型错误辨析」角度档位，素材与 W20 不同：三事件容斥的补项、贝叶斯分母写错、互补条件下条件概率不能直接相加、互斥时条件概率为零、条件概率三个公式的结构混淆。不测独立性（属 math-058）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二 phase2-rewrite-47 第 1 片）：q1、q2、q4、q5 实质改写——q1 改为必须做净计数才能得到并集概率的数值题，q2 改为「诊断错误 + 修正 + 数值验证」并与线上资产的甲/次品情境对齐，q4 改为互斥/对立/条件三者的互斥判断集合，q5 撤下直接给出贝叶斯完整写法的选项以消除与 q2 的卷内泄题；q3 保留、题对象字节未动。逐题难度与用时按本轮实际判定重写，totalEstimatedMinutes 与逐题之和一致。",
   "scope": {
     "fingerprint": "6c5c9564564d",
     "scopeVersion": "v1",
@@ -38,59 +38,71 @@
       "id": "h6-2027-07-07-probability-keep-w27-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务在档案中均未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-07-07-probability-keep-w27-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-07-07-probability-keep-w27-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-07-probability-keep-w27-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-07-07-probability-keep-w27-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5", "G3"],
+      "currentGoals": [
+        "G5",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，同学习线前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 13.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的只读范围（本周回看概率论与数理统计已学范围）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",

@@ -4,15 +4,15 @@
   "taskId": "h6:cpp-080#0",
   "assessmentId": "assess-h6-2026-12-09-cpp-080-s0-v1",
   "nodeId": "cpp-080",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「渐进记号」的最小示例（双层循环计数），题稿只测循环执行次数（n=0/4/8）、由次数判 O(n²) 与翻倍倍数，不测栈的实现与空间权衡（留给二轮稿）。",
+  "revision": 2,
+  "revisionNote": "第 2 轮（阶段二实质改写）：五题全部重写，考点仍在当日「渐进记号」最小示例内，范围（taskId + customSource）与 scope.fingerprint 未动。原卷五题是同一段双重循环换 n（4/8/0）加两道把 16、64 直接写在题干里的判级题，难度为简单且答案已被材料给出。本轮改为：(1) q1 换成内层下界随外层变量移动的双层循环，学生须自己求和得 15（原「外层×内层」固定乘法不再适用）；(2) q2 用自己跑出的 64 与 256 算翻倍倍数并对照线性/平方/指数量级；(3) q3 用 T(n)=1+2+…+(n-1) 先求闭式再判阶，并把 n=0 的实测 0 设为「单次实测不足以判级」的陷阱；(4) q4 用甲（双重 n×n）与乙（单层 n）两段程序对比量级，卡住「层数决定量级」「语句里有加减号就平方」两条误解；(5) q5 用甲（无条件双重）与乙（i+j 为偶数才计数）对比同阶但常数因子差 1/2，卡住「多一次判断就降一个量级」「差一个数量级」两条误解。manifest 侧：revision 1→2，scope.taskDifficulty 1→2，五题 difficulty 由 1 改为实际判定（2/2/3/2/2），estimatedMinutes 由合计 3.0 分钟改为 10.5 分钟；coreGoals 的 G1、G2 措辞随考法从「记住验证值」精确化为「自己跑出验证值并写出次数表达式」，口径不变，仍在当日最小示例内。",
   "scope": {
     "fingerprint": "c7c17ea4d89c",
     "scopeVersion": "v1",
     "taskDate": "2026-12-09",
     "taskMinutes": 24,
     "taskKind": "基础",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,80 +27,81 @@
     "pageNote": "页码待核实，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "会数双重循环基本操作的执行次数（外层次数 × 内层次数）" },
-    { "id": "G2", "text": "知道 n 取 0、4、8 时的次数验证结果（0、16、64）" },
-    { "id": "G3", "text": "理解由执行次数得出 O(n²) 量级判断的方法" },
-    { "id": "G4", "text": "会用「n 翻倍次数变 4 倍」快速检验平方量级" }
+    { "id": "G1", "text": "会数双重循环基本操作的执行次数：内层次数固定时用外层次数 × 内层次数，内层次数随外层变量变化时逐轮求和" },
+    { "id": "G2", "text": "会自己跑出并验证若干规模（n=0、n=8、n=16）下的执行次数，用它检验写出的次数表达式" },
+    { "id": "G3", "text": "理解由执行次数得出 O(n²) 量级判断的方法：写出次数表达式并比较比值，而不是靠嵌套层数或语句长相" },
+    { "id": "G4", "text": "会用「n 翻倍次数变 4 倍」快速检验平方量级，并区分同阶但常数因子不同与差一个量级" }
   ],
   "questions": [
     {
       "id": "h6-2026-12-09-cpp-080-s0-q1",
       "type": "单选",
-      "mode": "计算",
+      "mode": "执行",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-09-cpp-080-s0-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": ["G2", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-09-cpp-080-s0-q3",
-      "type": "单选",
-      "mode": "执行",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": ["G1", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-09-cpp-080-s0-q4",
       "type": "单选",
       "mode": "推断",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-09-cpp-080-s0-q5",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": ["G3", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2026-12-09-cpp-080-s0-q5",
-      "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G4"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（「渐进记号」最小示例：双层循环 n=0/4/8 验证、由执行次数解释 O(n²)）自编；未引用纸书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 精确复算全部数值：n=4 时 4×4=Fraction(16,1)=16，n=8 时 8×8=Fraction(64,1)=64，n=0 时 0×0=Fraction(0,1)=0；倍数 64/16=Fraction(4,1)=4；n=6 验证 6×6=Fraction(36,1)=36。另用 g++ -std=c++17 实编译运行三段双层循环程序，实际输出 0、16、64，与复算一致。",
-    "result": "全部数值复算与实测一致：16、64、0、4 倍；四选项互异且各有明确错源（相加误读、内层少算、只数外层、旧值、翻倍误推、多乘系数、指数误推）；单选 5 题与答案数一致；五题全部落在当日「渐进记号最小示例」范围内",
+    "method": "本轮全部题目用 C++17 实编译实跑：g++ -std=c++17 -Wall -Wextra（MinGW g++ 8.1.0），编译退出码均为 0，无警告；运行退出码均为 0。实测输出：q1.cpp → 15；q2_n8.cpp → 64、q2_n16.cpp → 256；q3.cpp → n=8 T=28、n=0 T=0、n=32 T=496；q4.cpp → jia_count=25、yi_output=10；q4b.cpp（内层只执行一次的双层循环反例）→ 5；q5.cpp → jia=1024、yi=512，n=16 时 jia=256、yi=128。数值比值另用 Python 复算：28/64=0.4375、496/1024=0.484、496/32=15.5、496/(32×log₂32)=3.1、1024/512=2.0、256÷16=4、2¹⁶÷2⁸=256。",
+    "result": "五个程序段实测值与各题解析中的推导逐一相符：q1 求和 15（错项 25、5、10 的来源均可精确复算）；q2 的 64→256 即 4 倍，且 2 倍、8 倍、256 倍三个对照量级都算得出来；q3 的 T(n)=n(n-1)/2 与比值趋势与实测吻合，n=0 实测 0 且程序正常；q4 甲 25 次、乙 5 次，乙打印的 10 是累加值不是次数，反例 q4b 实测 5；q5 的 1024 与 512 及 n=16 时 256/128 的恒定比值 2 均实测确认。长度泄答（正确项平均长 ÷ 错项平均长）逐题为 1.02、0.99、0.86、1.20、1.16，均 ≤1.6；四选项互异；单选 2 题各 1 个答案、多选 3 题各 2-3 个答案；解析均含【正确】【错项】【考点】【复习定位】四段并按内容引用选项，无位置指代。",
     "unverifiedFacts": [
       "自选入门教材的具体版次与页码未核实，manifest 留空",
-      "O 记号的严格数学定义（上界、常数因子）在基础稿只作量级直觉使用，严格表述留给二轮"
+      "O 记号的严格数学定义（上界、常数因子）在基础稿只作量级直觉使用，严格表述留给二轮",
+      "estimatedMinutes 为无试测情况下的估计值，未做真人计时"
     ]
   },
   "prewritten": true,
