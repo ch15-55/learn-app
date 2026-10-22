@@ -867,7 +867,7 @@
      "estimatedMinutes": 3.0,
      "verification": "Python heapq 模拟：{2,3,4,9} 正确合并内部结点 5、9、18（WPL=32，叶深 2:3、3:3、4:2、9:1）；首轮强制合并 (2,4) 后内部结点 6、9、18（WPL=33，叶深 2:3、3:2、4:3、9:1）。",
      "beforeHash": "f3333751b1bcbe4700eceb4687bb7c5bedb1015e4e78d0e7cd3361701dce10c1",
-     "afterHash": "ccd15cc87de9b0d3aa5b21797f90a8c5b241ec424b4f7a9b9a7e7de7f70c45f5"
+     "afterHash": "76e58f269abfb090ecde91a7c8cbe3ba831c3d2c61e9aa859eb1f4dcfb4807c7"
     },
     {
      "id": "h6-2027-03-22-cs-088-r2-q3",
@@ -1359,7 +1359,7 @@
      "estimatedMinutes": 3.0,
      "verification": "按 IEEE 754-2019 §6.4 的就近舍入（平局取偶）语义逐步复算：ulp(1.0)=2⁻²³，2⁻²⁴ 为半个 ulp，候选 1.0（尾数末位 0）与 1+2⁻²³（尾数末位 1）取偶得 1.0；另用 Python struct.pack('>f', 1.0+2.0**-24) 交叉验证舍入结果为 1.0。tools/check_quiz_rework.py 对本节点无 FAIL。",
      "beforeHash": "4ed6699c85298310344aacafe9446cf0596c1460b33f1f8002bacfea102f8906",
-     "afterHash": "d11691d62b87fe960f98993fdc404f3966fa8784fe776ef702cbabebeb1841c5"
+     "afterHash": "fe50196590e6651aeebb147b2f48f0f7bbbf79e701f1f420c5ae51572d4717c4"
     }
    ]
   },

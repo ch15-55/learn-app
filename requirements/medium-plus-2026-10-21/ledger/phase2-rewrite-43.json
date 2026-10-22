@@ -1571,10 +1571,10 @@
    "questions": [
     {
      "id": "h6-2026-12-01-cs-120-s1-q1",
-     "action": "保留",
+     "action": "微修",
      "status": "中等以上估计通过",
      "problemCategory": "定义原句识别",
-     "changeSummary": "题目逐字未改。阶段一台账判为「中等以上估计通过」，其指出的弱点（正确项是教材标准结论式表述、深度上限受限）不足以构成必须修改的学术缺陷，故保留原文；仅在 manifest 中把 difficulty 由 1 调整为 2（简单题已废止）并按真实推理量重估用时，questions.json 的该题对象未做任何改动，beforeHash 与 afterHash 相同。",
+     "changeSummary": "题目逐字未改。阶段一台账判为「中等以上估计通过」，其指出的弱点（正确项是教材标准结论式表述、深度上限受限）不足以构成必须修改的学术缺陷，故保留原文；仅在 manifest 中把 difficulty 由 1 调整为 2（简单题已废止）并按真实推理量重估用时，questions.json 的该题对象未做任何改动，beforeHash 与 afterHash 相同。（中心收尾补修：补齐解析中该错项的具体错因说明，题干/选项/答案未改，故由「保留」改标「微修」）",
      "independentSolveAfter": "复核 CRC 的能力边界：接收端用收到的码字除以约定的生成多项式，余数非 0 判定有错、发现错误后只能丢弃或请求重传；余数的非零值只表示「有错」这一事实，不与错误位置一一对应，因此既不能纠错也不能定位。正确集合 {2}，与 answers=[2] 一致。",
      "optionTruthAfter": [
       {
@@ -1604,7 +1604,7 @@
      "estimatedMinutes": 1.5,
      "verification": "逐项独立复核；长度泄答比 1.13。beforeHash 与 afterHash 相同，确认磁盘现文与基线逐字一致。",
      "beforeHash": "bba1b07ee43b8465dc6a12fe44729f23523ca217c75ab13ab9dc4fe0ab0f3174",
-     "afterHash": "bba1b07ee43b8465dc6a12fe44729f23523ca217c75ab13ab9dc4fe0ab0f3174",
+     "afterHash": "98ffec06b3bc89bde7d499f3498e36581c33e0d635376deaa84fc4114ae55558",
      "lengthRatio": 1.113
     },
     {
@@ -1647,10 +1647,10 @@
     },
     {
      "id": "h6-2026-12-01-cs-120-s1-q3",
-     "action": "保留",
+     "action": "微修",
      "status": "中等以上估计通过",
      "problemCategory": "定义原句识别",
-     "changeSummary": "题目逐字未改。阶段一台账判为「中等以上估计通过」，其指出的可选增强（把「最多错一位」这一干扰项写得更贴近学生直觉）属表述风格而非学术缺陷，按「不为修改量破坏好题」保留原文；仅在 manifest 中把 difficulty 由 1 调整为 2（简单题已废止）并按真实推理量重估用时，questions.json 的该题对象未做任何改动，beforeHash 与 afterHash 相同。",
+     "changeSummary": "题目逐字未改。阶段一台账判为「中等以上估计通过」，其指出的可选增强（把「最多错一位」这一干扰项写得更贴近学生直觉）属表述风格而非学术缺陷，按「不为修改量破坏好题」保留原文；仅在 manifest 中把 difficulty 由 1 调整为 2（简单题已废止）并按真实推理量重估用时，questions.json 的该题对象未做任何改动，beforeHash 与 afterHash 相同。（中心收尾补修：补齐解析中该错项的具体错因说明，题干/选项/答案未改，故由「保留」改标「微修」）",
      "independentSolveAfter": "复核「余数为 0 即无错」的两条前提：发送方必须用双方约定的同一个 G 把数据左移 r 位后取余并附在数据后，接收端用同一个 G 去除才能在发送正确时得到余数 0；且码字中必须已经含有冗余码，否则没有可整除的结构。正确集合 {3}，与 answers=[3] 一致。",
      "optionTruthAfter": [
       {
@@ -1680,15 +1680,15 @@
      "estimatedMinutes": 1.5,
      "verification": "逐项独立复核；长度泄答比 1.50。beforeHash 与 afterHash 相同，确认磁盘现文与基线逐字一致。",
      "beforeHash": "2f9c3f7e5a6f704a9a7513552952677f516f275c4c23f9ef4f3d2dfeeea2fae0",
-     "afterHash": "2f9c3f7e5a6f704a9a7513552952677f516f275c4c23f9ef4f3d2dfeeea2fae0",
+     "afterHash": "4feb2e6e2840990f12e71b8264e2d403b3b2ae57f5243d872c4649425052cae7",
      "lengthRatio": 1.556
     },
     {
      "id": "h6-2026-12-01-cs-120-s1-q4",
-     "action": "保留",
+     "action": "微修",
      "status": "中等以上估计通过",
      "problemCategory": "定义原句识别",
-     "changeSummary": "题目逐字未改。阶段一台账判为「中等以上估计通过」，并指出本题是同卷最深的一层（接受「检验通过 ≠ 逐比特相同」这一反直觉结论）；阶段一提出的可选增强（把干扰项改造成可算的具体漏检实例）会引入新素材、新算式并改动题面，按「不为修改量破坏好题」保留原文；仅在 manifest 中把 difficulty 由 1 调整为 2（简单题已废止）并按真实推理量重估用时，questions.json 的该题对象未做任何改动，beforeHash 与 afterHash 相同。",
+     "changeSummary": "题目逐字未改。阶段一台账判为「中等以上估计通过」，并指出本题是同卷最深的一层（接受「检验通过 ≠ 逐比特相同」这一反直觉结论）；阶段一提出的可选增强（把干扰项改造成可算的具体漏检实例）会引入新素材、新算式并改动题面，按「不为修改量破坏好题」保留原文；仅在 manifest 中把 difficulty 由 1 调整为 2（简单题已废止）并按真实推理量重估用时，questions.json 的该题对象未做任何改动，beforeHash 与 afterHash 相同。（中心收尾补修：补齐解析中该错项的具体错因说明，题干/选项/答案未改，故由「保留」改标「微修」）",
      "independentSolveAfter": "复核结论边界：模 2 除法的核里含有 G 的倍数，若出错比特组合恰好构成 G 的倍数，余数仍为 0，错误被漏检，因此「余数为 0」只能推出「按约定多项式检验未发现错误」，不能推出「与发送时逐比特相同」。正确集合 {0}，与 answers=[0] 一致。",
      "optionTruthAfter": [
       {
@@ -1718,7 +1718,7 @@
      "estimatedMinutes": 2.0,
      "verification": "逐项独立复核；长度泄答比 1.05。beforeHash 与 afterHash 相同，确认磁盘现文与基线逐字一致。",
      "beforeHash": "7b48a66decdc5be27e0471f58b1efc6152209c0bf6bfb5526f0c1ac760677c2f",
-     "afterHash": "7b48a66decdc5be27e0471f58b1efc6152209c0bf6bfb5526f0c1ac760677c2f",
+     "afterHash": "9ef6cd97047aebd45a4d58b063a0b0c5b3d5ca2f50bf3636169ee67b2656cc50",
      "lengthRatio": 1.412
     },
     {

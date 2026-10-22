@@ -2346,7 +2346,7 @@
      "action": "重写",
      "status": "中等以上估计通过",
      "beforeHash": "72150584d1dac04d622cf404887ad5bbb9dff45788323d990358362affc861d3",
-     "afterHash": "99ab15666826c46e9537858412ad17b096e404cbe6d0ff72b3c44754b0049e80",
+     "afterHash": "e8c16438375df22aea7e80bb8e288b6801575235126f5a8275ad224bea7c59c6",
      "changeSummary": "由「四组都明显不覆盖分界点」改为四组「部分覆盖、各缺一处」的精细测试设计选项，并把被测程序换成满减函数 discount（两个分界点 100 与 200），使每一项都必须与分界点逐一对照才能分辨。",
      "verification": "g++ 真编译真运行，stdout 见 independentSolveAfter。",
      "problemCategory": "明显无关干扰项 / 选项设计过易",
