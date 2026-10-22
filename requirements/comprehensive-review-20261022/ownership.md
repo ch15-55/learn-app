@@ -6,6 +6,8 @@
 |---|---|---|
 | requirements/comprehensive-review-20261022/ | 本轮独立测评 | 报告、交接和精简证据 |
 | tools/comprehensive_review_20261022.py | 本轮独立测评 | 只读审计与结果复算，先正反样本自测 |
+| tools/review_release_evidence_20261022.py | 本轮独立测评 | 只读复算发行身份、原始测试计数和证据边界；不修改现有发行门禁 |
+| tools/test_review_release_evidence_20261022.py | 本轮独立测评 | 正反例验证本线证据检查器 |
 | app/src/androidTest/java/cn/yanxu/study/Comprehensive20261022DeviceTest.kt | 本轮独立测评 | 如有必要新增合成数据边界用例 |
 | build/comprehensive-20261022/ | 本轮独立测评 | 忽略的原始日志、构建输出和探针 |
 

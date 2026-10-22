@@ -26,6 +26,10 @@ next-fix-prompt.md同时要求定性纸书完成、恢复失败重选和PDF剩�
 
 ## Git核验
 
+### 本线独立可执行工作（2026-10-22）
+
+新增只读发行证据检查器tools/review_release_evidence_20261022.py及16例自测，全部通过。实际复算2.0.19归档88类/653例XML、9批/15次精选设备执行、11份补充日志；发现清单题库变更false与provenance true冲突，检查器正确exit1；另列补充失败日志和36条脏构建输入提醒，不算新增产品缺陷。详情及命令见release-evidence-review-2.0.19.md。产品源码/测试/版本/dist/题稿均未修改，未启动设备或读取Key；修复主门禁与三条UI链路仍归现有负责人。
+
 ### 后续提示词（2026-10-22）
 
 - prompt-balance-foundation-finish-dates.md：按剩余基础工作量均衡结束日期，独立审计分支cc35cfb已备份。
