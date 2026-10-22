@@ -24,4 +24,8 @@ next-fix-prompt.md同时要求定性纸书完成、恢复失败重选和PDF剩�
 
 证据摘要可用tools/comprehensive_review_20261022.py复算；完整命令见report.md。没有真实Key/模型调用，没有修改产品、题稿、版本、dist或权威矩阵；没有宣告全需求通过、正式发版或8.5。
 
-最终提交/推送身份在完成Git核验后回填；未完成前不声称远端备份成功。
+## Git核验
+
+完整报告、证据、审计工具与新增测试提交：5f330e3ef42a5ce0dd75ed4ad4e3eb1773a4f1e9。
+
+已推送origin/task/comprehensive-review-20261022，推送后git ls-remote核对与该提交一致。提交前独立索引检查154文件、874,224字节、problems=0；没有切换共享工作区分支，没有带入他人未提交内容。此后仅追加本交接核验记录，最终HEAD以审计分支Git记录为准；没有合入main，也没有发版。
