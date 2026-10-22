@@ -46,7 +46,12 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val busy=MutableStateFlow(false)
     val message=MutableStateFlow<String?>(null)
     /** 恢复预览只存在这里。读 ZIP 不占操作锁，避免和启动重排互相卡住。 */
-    val restorePreview=MutableStateFlow<RestorePreview?>(null)
+    private val restoreCleanup=CoroutineScope(SupervisorJob()+Dispatchers.IO)
+    /** 页面销毁时 viewModelScope 已经取消，暂存删除必须走这条还活着的清理。 */
+    private fun releasePreview(preview:RestorePreview){ restoreCleanup.launch { runCatching { backups.discard(preview) } } }
+    private val restoreCoordinator=RestoreCoordinator<RestorePreview>{ releasePreview(it) }
+    val restorePreview=restoreCoordinator.preview
+    val restorePhase=restoreCoordinator.phase
     val startupError=MutableStateFlow<String?>(null)
     val timerTask=StudyTimerService.task
     val timerSeconds=StudyTimerService.seconds
@@ -69,6 +74,14 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {while(isActive){delay(30000);today.value=LocalDate.now().toString();reconcileSchedule()}}
         val savedTimer=application.getSharedPreferences("study-timer",0)
         if(savedTimer.getString("task",null)!=null)runCatching{androidx.core.content.ContextCompat.startForegroundService(application,android.content.Intent(application,StudyTimerService::class.java))}
+        viewModelScope.launch {
+            StudyTimerService.switchError.collect { text ->
+                if(!text.isNullOrBlank()){
+                    message.value=text
+                    if(StudyTimerService.switchError.value==text) StudyTimerService.switchError.value=null
+                }
+            }
+        }
         openLibrary()
         refreshChats()
     }
@@ -135,49 +148,82 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             onDone(error)
         }
     }
-    /** 学习记录已经落盘之后再重排。重排失败不收回完成记录，只留下可重试标记。 */
+    /** 学习记录已经落盘之后再重排。重排或标记失败都不收回完成，也不把异常抛出这个协程。 */
     fun refreshScheduleAfterSave() {
         viewModelScope.launch {
-            actions.withLock {
-                val failed=withContext(Dispatchers.IO) {
-                    val planned=runCatching { repo.plan(LocalDate.now().plusDays(1), recalculate=true) }
-                    val error=planned.exceptionOrNull()
-                    if(error is CancellationException) throw error
-                    if(error!=null) {
-                        repo.putRecord("schedule-retry", LocalDate.now().plusDays(1).toString())
-                        true
-                    } else {
-                        state.value=repo.snapshot()
-                        false
+            try {
+                val outcome=actions.withLock {
+                    withContext(Dispatchers.IO) {
+                        settleScheduleAfterSave(
+                            plan={ repo.plan(LocalDate.now().plusDays(1), recalculate=true) },
+                            markRetry={ repo.putRecord("schedule-retry", LocalDate.now().plusDays(1).toString()) },
+                            refreshState={ state.value=repo.snapshot() },
+                            refreshWidget={ TodayWidgetProvider.refresh(getApplication()) },
+                        )
                     }
                 }
-                if(failed) message.value="完成成功，排程待重试"
-                TodayWidgetProvider.refresh(getApplication())
+                if(outcome is ScheduleFinish.Pending) message.value=SCHEDULE_PENDING_NOTICE
+            } catch(e: CancellationException) {
+                throw e
+            } catch(e: Exception) {
+                message.value=SCHEDULE_PENDING_NOTICE
+                launch { runCatching { recordFault(e, "排程收尾") } }
             }
         }
     }
     /** 只读 ZIP。不进操作锁，启动时的重排不会挡住「恢复备份？」 */
     fun previewBackup(uri: android.net.Uri) {
         viewModelScope.launch {
-            val parsed=withContext(Dispatchers.IO){ runCatching { backups.preview(uri) } }
-            parsed.onSuccess { next ->
-                val previous=restorePreview.value
-                restorePreview.value=next
-                if(previous!=null && previous.staging!=next.staging) {
-                    launch(Dispatchers.IO){ runCatching { backups.discard(previous) } }
-                }
-            }.onFailure { error ->
-                if(error is CancellationException) throw error
-                val exception=error as? Exception ?: IllegalStateException(error)
-                message.value=inputError(exception)
-                launch { recordFault(exception, "恢复预览") }
+            try {
+                restoreCoordinator.select { withContext(Dispatchers.IO){ backups.preview(uri) } }
+            } catch(e: CancellationException) {
+                throw e
+            } catch(e: Exception) {
+                message.value=inputError(e)
+                launch { runCatching { recordFault(e, "恢复预览") } }
             }
         }
     }
-    fun discardRestorePreview() {
-        val current=restorePreview.value ?: return
-        restorePreview.value=null
-        viewModelScope.launch(Dispatchers.IO){ runCatching { backups.discard(current) } }
+    fun dismissRestorePreview() {
+        viewModelScope.launch {
+            when(val decision=restoreCoordinator.cancel()){
+                is RestoreCoordinator.Cancel.Drop -> releasePreview(decision.preview)
+                is RestoreCoordinator.Cancel.Blocked -> message.value=decision.message
+                is RestoreCoordinator.Cancel.Closed -> Unit
+            }
+        }
+    }
+    /** 领取当前预览再恢复。恢复中再次调用不会启动第二次，也不会删掉正在用的暂存。 */
+    fun confirmRestore() {
+        viewModelScope.launch {
+            if(timerTask.value!=null && restoreCoordinator.phase.value==RestoreCoordinator.Phase.READY){
+                message.value="请先暂停学习计时再恢复；暂停后可以直接再点确认。"
+                return@launch
+            }
+            val outcome=restoreCoordinator.confirm { preview ->
+                actions.withLock {
+                    busy.value=true
+                    try {
+                        withContext(Dispatchers.IO){ backups.restore(preview); state.value=repo.snapshot() }
+                    } finally { busy.value=false }
+                }
+            }
+            when(outcome){
+                is RestoreCoordinator.Confirm.Done -> message.value="备份已恢复"
+                is RestoreCoordinator.Confirm.Failed -> {
+                    val reason=inputError(outcome.error).trim().trimEnd('。')
+                    message.value="恢复失败：$reason。请重新选择备份后再恢复。"
+                    launch { runCatching { recordFault(outcome.error, "恢复备份") } }
+                }
+                is RestoreCoordinator.Confirm.Ignored -> if(restoreCoordinator.phase.value==RestoreCoordinator.Phase.RESTORING){
+                    message.value="恢复还在进行，不能再次确认。"
+                }
+            }
+        }
+    }
+    override fun onCleared() {
+        restoreCoordinator.abandonUnclaimed()
+        super.onCleared()
     }
     private val draftEpoch=mutableMapOf<String,Int>()
     fun currentDraftEpoch(key:String)=draftEpoch[key] ?: 0

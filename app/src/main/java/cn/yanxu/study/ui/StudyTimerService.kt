@@ -16,7 +16,10 @@ import java.time.*
 import java.util.UUID
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import cn.yanxu.study.engine.TimerIntake
+import cn.yanxu.study.engine.TimerTaskCheck
 import cn.yanxu.study.engine.sessionSlices
+import cn.yanxu.study.engine.timerIntake
 
 class StudyTimerService:Service() {
     private val scope=CoroutineScope(SupervisorJob()+Dispatchers.IO)
@@ -34,42 +37,66 @@ class StudyTimerService:Service() {
         val open=PendingIntent.getActivity(this,3,Intent(this,MainActivity::class.java),PendingIntent.FLAG_IMMUTABLE)
         startForeground(3,NotificationCompat.Builder(this,"study-timer").setSmallIcon(R.drawable.ic_yanxu).setContentTitle("研序 · 学习计时中").setContentText("看纸书、锁屏或切换资料时继续计时").setContentIntent(open).setOngoing(true).addAction(0,"暂停",stop).build())
         scope.launch {control.withLock {
-            ticker?.cancelAndJoin()
-            flush(true)
-            if(intent?.action=="stop") {
-                prefs.edit().clear().commit();saveError.value=false;task.value=null;seconds.value=0;stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return@withLock
-            }
             val requested=intent?.getStringExtra("task")
             val existing=prefs.getString("task",null)
-            val id=requested ?: existing
-            if(id==null){stopSelf();return@withLock}
-            // 先确认任务还在，再把计时身份写进偏好。确认失败不能清掉另一次已经绑定的会话。
-            try {
-                repo.db.withTransaction {
-                    val current=repo.dao.tasks().find{it.id==id}
-                    require(current!=null && !current.finished() && current.status!="已延期"){"该任务已结束，请打开当前学习任务"}
-                    if(current.status=="未开始")repo.dao.putTasks(listOf(current.copy(status="学习中")))
+            val actionStop=intent?.action=="stop"
+            val requestedCheck=if(actionStop || requested==null) TimerTaskCheck.Unchecked else taskCheck(requested)
+            val existingCheck=when {
+                existing==null -> TimerTaskCheck.Ended
+                actionStop -> TimerTaskCheck.Unchecked
+                requested!=null && requested!=existing && requestedCheck==TimerTaskCheck.Runnable -> TimerTaskCheck.Unchecked
+                else -> taskCheck(existing)
+            }
+            // 先判定再停旧 ticker。无效的新任务不能取消仍有效的旧会话。
+            when(val intake=timerIntake(actionStop, requested, existing, requestedCheck, existingCheck)) {
+                is TimerIntake.Keep -> {
+                    task.value=intake.taskId
+                    if(intake.notice!=null){switchError.value=null;switchError.value=intake.notice}
+                    if(ticker?.isActive!=true) launchTicker()
                 }
-            } catch(e: Exception) {
-                if(e is kotlinx.coroutines.CancellationException) throw e
-                if(requested==null){prefs.edit().clear().commit();task.value=null;seconds.value=0}
-                stopSelf();return@withLock
-            }
-            if(requested!=null && requested!=existing) {
-                val nowElapsed=SystemClock.elapsedRealtime()
-                prefs.edit().putString("task",requested).putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putInt("boot",boot()).putLong("carried",0).putLong("savedSlice",0).commit()
-            }
-            task.value=id
-            ticker=scope.launch {
-                try { while(isActive){flush();delay(1000)} }
-                catch(e: Exception) {
-                    if(e is kotlinx.coroutines.CancellationException) throw e
-                    prefs.edit().clear().commit();task.value=null;seconds.value=0
+                is TimerIntake.Halt -> {
+                    ticker?.cancelAndJoin()
+                    if(intake.flushFirst) flush(true)
+                    prefs.edit().clear().commit();saveError.value=false;task.value=null;seconds.value=0;switchError.value=intake.notice
                     stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
+                }
+                is TimerIntake.Begin -> {
+                    ticker?.cancelAndJoin()
+                    flush(true)
+                    if(intake.freshSession) {
+                        val nowElapsed=SystemClock.elapsedRealtime()
+                        prefs.edit().putString("task",intake.taskId).putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putInt("boot",boot()).putLong("carried",0).putLong("savedSlice",0).commit()
+                    }
+                    task.value=intake.taskId
+                    switchError.value=null
+                    launchTicker()
                 }
             }
         }}
         return START_STICKY
+    }
+    private suspend fun taskCheck(id:String):TimerTaskCheck = try {
+        repo.db.withTransaction {
+            val current=repo.dao.tasks().find{it.id==id}
+            if(current==null || current.finished() || current.status=="已延期") TimerTaskCheck.Ended
+            else {
+                if(current.status=="未开始")repo.dao.putTasks(listOf(current.copy(status="学习中")))
+                TimerTaskCheck.Runnable
+            }
+        }
+    } catch(e: Exception) {
+        if(e is kotlinx.coroutines.CancellationException) throw e
+        TimerTaskCheck.Unchecked
+    }
+    private fun launchTicker() {
+        ticker=scope.launch {
+            try { while(isActive){flush();delay(1000)} }
+            catch(e: Exception) {
+                if(e is kotlinx.coroutines.CancellationException) throw e
+                prefs.edit().clear().commit();task.value=null;seconds.value=0
+                stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
+            }
+        }
     }
     private suspend fun flush(force:Boolean=false) {
         val id=prefs.getString("task",null) ?: return
@@ -117,5 +144,7 @@ class StudyTimerService:Service() {
         val seconds=MutableStateFlow(0L)
         /** 最近一次落盘失败；会话仍保留在本机，恢复后自动重试。 */
         val saveError=MutableStateFlow(false)
+        /** 切换失败时的说明。旧计时继续时不会把它写成已经暂停。 */
+        val switchError=MutableStateFlow<String?>(null)
     }
 }
