@@ -36,6 +36,8 @@ next-fix-prompt.md同时要求定性纸书完成、恢复失败重选和PDF剩�
 
 ### 后续提示词（2026-10-22）
 
+- prompt-conserve-workload-and-integrate-latest-daily.md：最新中心收口提示词。先修排程工时守恒/实际负荷；日常061fb22、565d992已交，不重复实现R1–R3，改补真实ZIP/服务/数据库/UI验收；范围稳定后接题、统一冻结同包。不修改App。
+
 - prompt-daily-use-risks-r1-r3.md：供原日常线继续处理7289dcc的恢复stage所有权、失败切换保留旧计时、异步重排异常三个边界，要求先可控反例后修复与同包验收。本次仅写实施提示词，不修改对方App源码。
 
 - prompt-balance-foundation-finish-dates.md：按剩余基础工作量均衡结束日期，独立审计分支cc35cfb已备份。
