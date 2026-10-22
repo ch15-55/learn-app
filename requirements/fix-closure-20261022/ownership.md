@@ -5,6 +5,10 @@
 | 路径 | 负责人 | 范围 |
 | --- | --- | --- |
 | requirements/fix-closure-20261022/** | fix-closure | 所有权、交接、KNOWN26 判断、发布说明 |
+| VERSIONING.md | fix-closure | 只把当前状态改成 2.0.19/62 |
+| dist/manifest.json | fix-closure | 门禁通过后的发行清单 |
+| dist/validation/2.0.19/** | fix-closure | 本包证据，不含 APK |
+| dist/*.sha256 | fix-closure | 正式包摘要 |
 | app/src/main/java/cn/yanxu/study/engine/LearningFeatures.kt | fix-closure | T05 完成线文案 |
 | app/src/main/java/cn/yanxu/study/ui/LearningExtras.kt | fix-closure | T05 卡片标题 |
 | app/src/main/java/cn/yanxu/study/data/TaskPolicy.kt | fix-closure | courseConflict 注入今天 |
