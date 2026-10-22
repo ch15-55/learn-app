@@ -4,8 +4,8 @@
   "taskId": "h6:cs-083#r2",
   "assessmentId": "assess-h6-2027-02-20-cs-083-r2-v1",
   "nodeId": "cs-083",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写的二轮稿；本份按「成立条件与前提」角度写，覆盖循环队列判空判满的前提与个数计算、栈与队列操作端的辨析，不重复基础稿的 LIFO 序列枚举（素材与数值全部换新）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）。五题中四题换题面：q1 由「背两条判空判满判据」改为「在不牺牲单元的四种改造中判断哪两种自洽」（多选，答案 [0,2]），q2 改用回绕数据 front=39、rear=12 并同时追问元素个数与队尾元素所在单元，q4 改为「MaxSize=10、front=6、rear=5」的状态判定加出队推演的多选（答案 [0,1]），q5 改为三条需求（次序、暂停不得越过、固定数组复用）逐条核对的选型题；q3 经阶段一复核为「学术通过」，逐字保留。coreGoals 的 G1 补上「不牺牲单元的替代改造是否自洽」，与 q1 的新考点对应；难度下限抬到 2，q1/q4/q5 由 2 提到 3。",
   "scope": {
     "fingerprint": "65361a6de499",
     "scopeVersion": "v1",
@@ -27,28 +27,44 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说清循环队列牺牲一个单元后判空与判满条件的差异及取模的作用" },
-    { "id": "G2", "text": "会用 (rear−front+MaxSize)%MaxSize 求队列元素个数并判断队满队空" },
-    { "id": "G3", "text": "辨析栈与队列的操作端位置与进出次序的对应关系" },
-    { "id": "G4", "text": "能按次序要求与固定空间复用的需求选择队列或循环队列" }
+    {
+      "id": "G1",
+      "text": "说清循环队列牺牲一个单元后判空与判满条件的差异及取模的作用，并能判断「不牺牲单元」的替代改造是否自洽"
+    },
+    {
+      "id": "G2",
+      "text": "会用 (rear−front+MaxSize)%MaxSize 求队列元素个数并判断队满队空"
+    },
+    {
+      "id": "G3",
+      "text": "辨析栈与队列的操作端位置与进出次序的对应关系"
+    },
+    {
+      "id": "G4",
+      "text": "能按次序要求与固定空间复用的需求选择队列或循环队列"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-20-cs-083-r2-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery/attempts/sessions/错题均为空；基础任务 h6:cs-083#0 在快照中未确认完成，二轮前提未成立，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-20-cs-083-r2-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
@@ -59,18 +75,10 @@
       "id": "h6-2027-02-20-cs-083-r2-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2", "G1"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
-    },
-    {
-      "id": "h6-2027-02-20-cs-083-r2-q4",
-      "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
@@ -78,15 +86,32 @@
       "estimatedMinutes": 1.0
     },
     {
-      "id": "h6-2027-02-20-cs-083-r2-q5",
-      "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G4", "G3"],
+      "id": "h6-2027-02-20-cs-083-r2-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同 q1，无已学证据可用。",
-      "difficulty": 2,
+      "difficulty": 3,
       "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-02-20-cs-083-r2-q5",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": [
+        "G4",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同 q1，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.0
     }
   ],
   "totalEstimatedMinutes": 6.5,
@@ -96,8 +121,8 @@
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算：q2 用 Python 算 (39−12+50)%50=27，并核对 26（rear 所指单元被误算）、23（50−27 剩余空间）、77（漏取模）三个错源；q3 算 (7+1)%25=8 与 front=8 相等判满、个数 (7−8+25)%25=24=MaxSize−1，确认状态与个数自洽；q1 复核「牺牲一个单元」下判空 front==rear、判满 (rear+1)%MaxSize==front 两式不可对调，且 rear−front 的取值范围达不到 MaxSize；q4 逐条判定，确认「栈也先进先出」与单端操作矛盾；q5 先由先后次序定 FIFO，再由固定数组复用定循环队列。",
-    "result": "5题答案与解析复核一致；q2 元素个数 27、q3 状态队满且 24 个元素均经脚本复算；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在本节点「适用条件和易混点」范围",
+    "method": "逐题独立复算：q1 对四种改造逐个推演指针与状态——size 计数法在 size==0/size==MaxSize 下判空判满各自唯一且不牺牲单元；标记位法利用「入队只动 rear、出队只动 front」使 front==rear 时两种状态不混淆；改 rear 指向队尾元素本身会使「只有一个元素」与「空」撞在 front==rear 上，判空失效；改 front 指向队头下一位置则 front==rear 同时对应空与一个元素，且队满仍需 (rear+1)%MaxSize==front，牺牲单元问题未解。q2 用 Python 算 (12−39+50)%50 = 23，并逐格点数 39..49 与 0..11 共 11+12 = 23；由「rear 指向队尾下一位置」反推队尾元素在 11 号单元；三个错源 |12−39| = 27、23+1 = 24、只数 0..11 得 12 均复算相符。q3 复算 (7+1)%25 = 8 = front 判满、个数 (7−8+25)%25 = 24，与 MaxSize−1 一致。q4 复算 (5+1)%10 = 6 = front 判满、个数 (5−6+10)%10 = 9，出队一次后 front = 7、个数 8。q5 逐条核对三条需求：次序要求排除栈、暂停不得越过排除栈与普通队列、固定数组复用排除链式队列与线性数组队列。",
+    "result": "五题答案与解析复核一致；q1 正确集合 {0,2}、q2 = 23 个且队尾在 11 号、q3 队满且 24 个、q4 正确集合 {0,1}、q5 = 循环队列，均经脚本或逐格推演复算；四选项互异；单选 3 题、多选 2 题，多选各 2 项，与 answers 个数一致",
     "unverifiedFacts": [
       "王道指南本小节的具体页码与配套练习题号未逐题核实，manifest 留空",
       "二轮是否真正进入（基础任务 cs-083#0 是否完成）待当日记录确认"

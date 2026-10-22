@@ -4,8 +4,8 @@
   "taskId": "h6:cs-100#1",
   "assessmentId": "assess-h6-2026-11-28-cs-100-s1-v1",
   "nodeId": "cs-100",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「SRAM/DRAM与地址译码」的2个讲解段，题稿只测存储元与刷新、地址复用、SRAM/DRAM 比较、地址线数目，不测局部性（前序小步）与容量扩展连线（后续小步）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：五题全部重写。原版 q1–q3 是定义原句识别与对照表查表，q4 是公式直接代入，q5 是「多选三真一假」且三条正确项复述 q1–q3 的答案，整卷低于中等且卷内泄题。新版按当日两段讲解重新设计：q1 多选（刷新根因 + 逐行刷新的结构原因），q2 多选（6K×8 的非 2 次幂容量 → 13 根地址线 + 8 根数据线），q3 单选（1M×4 行列地址各 10 位 → 复用后 10 根地址引脚、4 根数据引脚，并须判对代价），q4 多选（Cache/主存分工须由存储元结构推出速度、集成度、功耗、成本），q5 多选（8192 行 × 50 ns 的刷新开销占刷新周期 20.48% 及其对访存时间的影响）。考点范围不变，未引入局部性、容量扩展连线、刷新方式分类等未读内容；scope.fingerprint 不动，taskId/nodeId/unitId/assessmentId/题目 id 一律不动。",
   "scope": {
     "fingerprint": "6f4a96bb0521",
     "scopeVersion": "v1",
@@ -28,79 +28,80 @@
   },
   "coreGoals": [
     { "id": "G1", "text": "知道 SRAM 用触发器、DRAM 用电容，并据此解释是否需要刷新" },
-    { "id": "G2", "text": "理解 DRAM 行列地址分时复用的目的是减少引脚" },
+    { "id": "G2", "text": "理解 DRAM 行列地址分时复用的目的是减少引脚，并说清由此付出的时间代价" },
     { "id": "G3", "text": "能从速度、集成度、功耗、成本四方面比较 SRAM 与 DRAM" },
-    { "id": "G4", "text": "会由芯片容量 2K×8 算出地址线数目，并区分地址线与数据线" }
+    { "id": "G4", "text": "会由芯片容量算出地址线数目（含非 2 的整数次幂容量），并区分地址线与数据线" }
   ],
   "questions": [
     {
       "id": "h6-2026-11-28-cs-100-s1-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-28-cs-100-s1-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2026-11-28-cs-100-s1-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2026-11-28-cs-100-s1-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "计算",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-28-cs-100-s1-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G2", "G4"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-28-cs-100-s1-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": ["G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-28-cs-100-s1-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "mode": "计算",
+      "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第3章 存储系统 → 3.2 主存储器 → 「SRAM/DRAM与地址译码」2个讲解段）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核并用 Python 复算：q1 由电容漏电推出刷新需求，排除触发器、磁介质、重送地址三种误因；q2 核对行列分时复用与引脚数的关系，并说明它不以提速或降功耗为目的；q3 按存储元、速度、集成度、功耗四项逐一比对，确认 SRAM 快、集成度低、功耗大；q4 算 2K=2¹¹，得 11 根地址线，并核对 10 根（按 1K）、12 根（按 4K）、8 根（误取数据位宽）三个错源；q5 逐条核对三项正确、一项把 SRAM 与 DRAM 的集成度和成本说反。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项位置覆盖 0、2、3 三个下标；五题全部落在当日「SRAM/DRAM与地址译码」范围内",
+    "method": "逐题盲解后独立复算。q1：遮住答案先由「电容漏电」推出刷新根因，再由「同一行共享行地址」推出逐行刷新，并逐项复核两个错项（刷新行地址由片内刷新地址计数器产生而非 CPU 提供；SRAM 触发器不漏电故不刷新）。q2：用 Python 精确算 6K=6×1024=6144，2¹²=4096<6144≤8192=2¹³ 得地址线上界 13 根；×8 为位宽 → 8 根数据线；并按错误假设复算两个错项：12 根只能寻址 4096 个单元（少 2048 个），49152 位按位寻址需 ⌈log₂49152⌉=16 根。q3：1M=2²⁰，行 10 位+列 10 位=20 位，复用后同一组 10 根引脚先后送地址，单元位宽 4 位 → 数据引脚 4 根；代价侧逐条排除「提速/行列同时送达」「仍需 20 根引脚」「数据引脚 10 根」。q4：由 6 个晶体管/每位与 1 个晶体管+1 个电容每位推出面积、集成度、成本、速度、刷新需求，与两个错项的前提逐一对照。q5：Python 精确算 8192×50 ns=409,600 ns=0.4096 ms，2 ms=2,000,000 ns，占比 409,600/2,000,000=20.48%；并用「刷新周期固定时 CPU 可用比例 = 1−刷新总时间/刷新周期」复核第二正确项，用「电荷可保持时间」复核错误项。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 1 题、多选 4 题，答案项数与 options 真值集合逐一相符；正确项下标覆盖 {0,1,2,3} 四个位置；选项长度比逐题为 1.15、1.34、1.14、1.01、1.40，均不超 1.6 的长度泄答阈值；五题全部落在当日「SRAM/DRAM与地址译码」范围内",
     "unverifiedFacts": [
       "王道指南具体页码与课后习题题号未逐题核实，manifest 留空",
-      "「SRAM/DRAM与地址译码」2个讲解段在纸书中的准确起止以用户所购版本目录为准"
+      "「SRAM/DRAM与地址译码」2个讲解段在纸书中的准确起止以用户所购版本目录为准",
+      "刷新行地址由芯片内部刷新地址计数器产生这一条按教材通行表述使用，未逐字核对用户所购版本该段的原文"
     ]
   },
   "prewritten": true,

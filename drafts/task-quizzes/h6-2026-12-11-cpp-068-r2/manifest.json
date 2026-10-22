@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-068#r2",
   "assessmentId": "assess-h6-2026-12-11-cpp-068-r2-v1",
   "nodeId": "cpp-068",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本小步只回看「变量、类型与表达式」的适用条件和易混点，题稿只测整数浮点除法行为、隐式/显式类型转换、有符号与无符号溢出的行为类别，不测条件分支与循环（属后续节点）。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：五题全部重写。q1 原问 5/2 的值（与节点级 cpp-068-q1 同一命题、只换措辞，且属一步规则记忆），新版改为有符号/无符号比较中的常规算术转换（int 与 unsigned int 比较、long long 与 unsigned int 比较、int 自比较），答案 0 1 1 已实机核对；q2 由两个表达式扩为三个（a/b、a/(int)b、(int)(a/b)，数值改为 7 与 2.5），必须分清截断发生在除法前还是除法后，实测输出 2.8 3 2；q3 原为「有符号/无符号溢出行为类别」的定义复述且与本卷 q5 选项重叠，新版改为两行程序并排（unsigned char c += 1 与 int i += 1），要求考生同时用整型提升与溢出行为类别作判断，按行为类别作答，实测 0 与 -2147483648（后者为未定义行为，本机实测值不保证）；q4 原为 0 自减（与节点级 cpp-068-a2 的 4294967295 自增只差方向与数字，属只改数字换皮），新版改为 unsigned char 与 unsigned int 的自减对照，考查「窄整型提升后不环绕、整型按模 2³² 环绕」的区分，实测 254 4294967295；q5 由「复述本卷前四题」改为四个互不重复的具体表达式结论（auto 推导、char 整型提升、复合赋值类型、浮点转整型越界），实测 3.5 / 200 / 2.5。范围不变，scope.fingerprint 不动，taskId/nodeId/unitId/assessmentId/题目 id 一律不动。",
   "scope": {
     "fingerprint": "6f9e2ca728d9",
     "scopeVersion": "v1",
@@ -27,79 +27,108 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "分清整数除法与浮点除法：类型由操作数决定，5/2 得 2 而 5.0/2 得 2.5" },
-    { "id": "G2", "text": "掌握隐式与显式类型转换在混合运算中的发生时机与影响范围" },
-    { "id": "G3", "text": "分清溢出的行为类别：无符号按模 2ⁿ 环绕是确定行为，有符号溢出是未定义行为" },
-    { "id": "G4", "text": "能对「类型→运算规则→结果」链条做逐表达式推算与上机验证" }
+    {
+      "id": "G1",
+      "text": "分清整数除法与浮点除法：类型由操作数决定，5/2 得 2 而 5.0/2 得 2.5"
+    },
+    {
+      "id": "G2",
+      "text": "掌握隐式与显式类型转换在混合运算中的发生时机与影响范围"
+    },
+    {
+      "id": "G3",
+      "text": "分清溢出的行为类别：无符号按模 2ⁿ 环绕是确定行为，有符号溢出是未定义行为"
+    },
+    {
+      "id": "G4",
+      "text": "能对「类型→运算规则→结果」链条做逐表达式推算与上机验证"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-11-cpp-068-r2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "执行",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-11-cpp-068-r2-q2",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2", "G1"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-11-cpp-068-r2-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-11-cpp-068-r2-q4",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3", "G4"],
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-11-cpp-068-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 变量、类型与表达式 · 二轮回看适用条件和易混点）与节点目标自编；未冒充 cppreference 原文或教材原题",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案：q2 程序输出 3.5 3；q4 在 unsigned int 32 位平台输出 4294967295（模环绕为标准规定行为）。概念题逐项对照 C++ 标准行为复核：整数除法截断、无符号模 2ⁿ 环绕、有符号溢出未定义、double→int 截断赋值；三个干扰项各对应一种真实误判（方向记反、把强转当未发生、把有符号溢出当环绕）。",
-    "result": "5 题答案与解析复核一致；q2 实测输出 3.5 3、q4 实测输出 4294967295；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「变量、类型与表达式」二轮回看范围内",
+    "method": "代码题全部真编译运行定答案（g++ 8.1.0，命令 g++ -std=c++17 -Wall -Wextra -O0 <file>.cpp -o <file>.exe，源文件与可执行文件在 build/p2r24/cpp/）：q1 实测输出 0 1 1（编译器同时给出 -Wsign-compare 警告：comparison of integer expressions of different signedness: 'int' and 'unsigned int'，该警告正好印证本题考点）；q2 实测输出 2.8 3 2；q3 实测输出 0 -2147483648（第一行确定，第二行有符号溢出属未定义行为，本机实测值不构成标准保证，故题目按行为类别设问并把「0 与 -2147483648」设为错项）；q4 实测输出 254 4294967295；q5 的前三条合并实测输出 3.5 200 2.5，第四条另用含 std::numeric_limits<int>::max() 的程序确认 1e18 超出 int 范围（输出 out of int range），本机实测转换为 -2147483648，属未定义行为。逐题把每个表达式按「操作数类型 → 提升/转换 → 运算规则 → 结果类型 → 结果值」写一遍，并与三个干扰项的错误路径对照：q1 三个错项分别是「有符号与无符号直接比大小」「把 long long 也转成无符号」「两个比较都取反」；q2 三个错项分别是「b 是 double 也按整除」「(int)b 截断后仍带小数」「忽略 (int)(a/b) 的截断」；q3 三个错项分别是「窄类型停在 256」「把实测溢出值当确定结果」「两行都判错」；q4 三个错项分别是「窄类型在 0 处环绕」「两个方向搞反」「把自减当成置位」；q5 两个错项分别是「复合赋值按整除算」「浮点转整型越界仍可依赖」。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，答案项数与逐项判定相符；单选正确项下标覆盖 {0,1,2,3} 四个位置，多选为 [0,1]；选项长度比逐题为 1.00、1.24、0.60、1.36、1.07，均不超 1.6；五题全部落在当日「变量、类型与表达式」二轮回看范围内，且与节点级 cpp-068 卷的十个考点（5/2 取值、5/2 赋值、转换多选、7 与 2 的除法对比、unsigned int 自增到 0、平均分改法、a/b*2.0 与 % 与 bool、q + r/2.0、输入后 a/2 与 b/2、-7/2 与 -7%2）逐条比对，未复用同一表达式或同一组数值",
     "unverifiedFacts": [
       "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空",
+      "q1 依赖 int 为 32 位、unsigned int 为 32 位、long long 为 64 位的平台条件，题干已写明；该组合在 Windows（LLP64）与 64 位 Linux（LP64）上均成立",
       "q4 依赖常见平台 unsigned int 为 32 位，题干已写明该环境条件"
     ]
   },
