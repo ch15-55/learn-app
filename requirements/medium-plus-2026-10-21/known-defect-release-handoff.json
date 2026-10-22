@@ -1,0 +1,614 @@
+{
+ "note": "KNOWN26 是候选清单，不是缺陷现状。本表逐题比对「源稿现文 / HEAD 基线 / 正式资产」，结论以磁盘现文为准；候选仍在清单里不代表仍错，需按本表判定后再动资产。",
+ "assetFile": "app/src/main/assets/task_quizzes.json",
+ "assetNodeCount": 150,
+ "assetQuestionCount": 1500,
+ "coverage": {
+  "read": 26,
+  "expected": 26,
+  "missing": 0
+ },
+ "items": [
+  {
+   "questionId": "cs-128-a3",
+   "sourceFile": "drafts/quiz-rework/cs/cs-128.json",
+   "knownDefect": "答案键指错：answers=[1] 应为 [0]，与本稿解析【正确】段矛盾",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    0
+   ],
+   "sourceHash": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0",
+   "headHash": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    1
+   ],
+   "assetHash": "8cf10a531a2809f97c4d181cd28c5901946a47f6169e03fc937e2389a95d1925",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "answers"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "cs-128-a1",
+   "sourceFile": "drafts/quiz-rework/cs/cs-128.json",
+   "knownDefect": "错因与数值对不上：8 ms 的真实路径是「带宽当 1 Mb/s」",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    0
+   ],
+   "sourceHash": "0158c47e889263e2ef70f4d4a4327aac0534110d037c3c0d30373932a94e3ebf",
+   "headHash": "0158c47e889263e2ef70f4d4a4327aac0534110d037c3c0d30373932a94e3ebf",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    0
+   ],
+   "assetHash": "f1101e8c972ee20d0d8b9548bf65c846025b68f55afcbba472b8c7956e796747",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "cs-128-c3",
+   "sourceFile": "drafts/quiz-rework/cs/cs-128.json",
+   "knownDefect": "错因与数值对不上：「12 个 RTT」无自然可达路径",
+   "sourceDifficulty": 3,
+   "sourceAnswers": [
+    1
+   ],
+   "sourceHash": "963ebc65982efda488f17999c10026deeb73206b444106713df30403bfc988c6",
+   "headHash": "963ebc65982efda488f17999c10026deeb73206b444106713df30403bfc988c6",
+   "assetDifficulty": 3,
+   "assetAnswers": [
+    1
+   ],
+   "assetHash": "05cff3afdea24cceadb95002a2365e8cdcf8008f5e5b6807f9948a3ab762ade1",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation",
+    "options"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "cs-119-q1",
+   "sourceFile": "drafts/quiz-rework/cs/cs-119.json",
+   "knownDefect": "答案集存疑：与同节点知识点稿对同一命题判定冲突",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    1
+   ],
+   "sourceHash": "c90e22832db3b1a7334bd562409fcd61dd1193ece5cd5272e7eb631f1ce255e0",
+   "headHash": "c90e22832db3b1a7334bd562409fcd61dd1193ece5cd5272e7eb631f1ce255e0",
+   "assetDifficulty": 1,
+   "assetAnswers": [
+    1
+   ],
+   "assetHash": "26eafca17810eb6f180eb32d8c9a3155620087eb4e37ea9d152c1524f39117b0",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "difficulty",
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "cs-119-q2",
+   "sourceFile": "drafts/quiz-rework/cs/cs-119.json",
+   "knownDefect": "与同节点 a3 参数完全重复、答案相同",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    2
+   ],
+   "sourceHash": "2c6d82db0aa70a6b5fde6e2581f1f7a563f19ba36db469d1a65d0f7462a7f9c1",
+   "headHash": "2c6d82db0aa70a6b5fde6e2581f1f7a563f19ba36db469d1a65d0f7462a7f9c1",
+   "assetDifficulty": 1,
+   "assetAnswers": [
+    2
+   ],
+   "assetHash": "7a3a905ce38895d8001b7c7322ba46a9942587e42cae7211d64a98d5f1414c6e",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "difficulty",
+    "explanation",
+    "options"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "cs-094-q1",
+   "sourceFile": "drafts/quiz-rework/cs/cs-094.json",
+   "knownDefect": "接入阻塞：difficulty=1，check_quiz_rework 直接 FAIL",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    0
+   ],
+   "sourceHash": "45cf9ae0f7b0eb8c28fe845f66b9a006173eedcd775a05150f697bd74ddec0e9",
+   "headHash": "367cf04537077df5b7ed93dc182cf4553633a3f4beae11217d5a6d79faf0748e",
+   "assetDifficulty": 1,
+   "assetAnswers": [
+    0
+   ],
+   "assetHash": "2d9977a482eec410de6a866ef8ef66885c23eb0af4f8814e188610e3802f2c33",
+   "sourceEqualsHead": false,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "difficulty",
+    "explanation",
+    "mode",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿与资产不一致 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "math-051-a3",
+   "sourceFile": "drafts/quiz-rework/math/math-051.json",
+   "knownDefect": "答案键指错：answers=[3] 指向错误选项",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    1
+   ],
+   "sourceHash": "fe5f74f85e78bd00c32b17bbca1b54ffe037e989750523f9568c051939fd317c",
+   "headHash": "fe5f74f85e78bd00c32b17bbca1b54ffe037e989750523f9568c051939fd317c",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    3
+   ],
+   "assetHash": "54fb4a3692f001a98c7cffb48c045b4405720600fbf610cd8d20950eaf792915",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "answers",
+    "explanation"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "math-016-c3",
+   "sourceFile": "drafts/quiz-rework/math/math-016.json",
+   "knownDefect": "答案键指错：answers=[1] 应为 [2]（MVT 上界 2 可取到）；**源稿已由中心修正，待 H-0 重建后资产才同步**",
+   "sourceDifficulty": 3,
+   "sourceAnswers": [
+    2
+   ],
+   "sourceHash": "2578ac631734a65d235c6b5be15c4538192516ce3c2c34766b5a386af18f220e",
+   "headHash": "2578ac631734a65d235c6b5be15c4538192516ce3c2c34766b5a386af18f220e",
+   "assetDifficulty": 3,
+   "assetAnswers": [
+    1
+   ],
+   "assetHash": "10901e44d75297a911ddc25d0103239a5754b8dec9b00587d4dc52360d129b81",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "answers"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "math-014-q3",
+   "sourceFile": "drafts/quiz-rework/math/math-014.json",
+   "knownDefect": "背公式即可作答，难度低于中等",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    0,
+    3
+   ],
+   "sourceHash": "0eb1b51e4bdf89e5d8bed29d96aa3fac7e98144ea1492bc9d7073af01a0f0ee9",
+   "headHash": "0eb1b51e4bdf89e5d8bed29d96aa3fac7e98144ea1492bc9d7073af01a0f0ee9",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    0,
+    1,
+    2
+   ],
+   "assetHash": "2cfa8b637c4936232bd97476043ef64c0552d64d568f977afd617ddde1d8ce8a",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "answers",
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "math-039-a3",
+   "sourceFile": "drafts/quiz-rework/math/math-039.json",
+   "knownDefect": "解析错因陈述与数值不符",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    2
+   ],
+   "sourceHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f",
+   "headHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    2
+   ],
+   "assetHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+  },
+  {
+   "questionId": "math-039-c2",
+   "sourceFile": "drafts/quiz-rework/math/math-039.json",
+   "knownDefect": "解析错因陈述与数值不符",
+   "sourceDifficulty": 3,
+   "sourceAnswers": [
+    2
+   ],
+   "sourceHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
+   "headHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
+   "assetDifficulty": 3,
+   "assetAnswers": [
+    2
+   ],
+   "assetHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+  },
+  {
+   "questionId": "math-039-c3",
+   "sourceFile": "drafts/quiz-rework/math/math-039.json",
+   "knownDefect": "解析错因陈述与数值不符",
+   "sourceDifficulty": 3,
+   "sourceAnswers": [
+    3
+   ],
+   "sourceHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
+   "headHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
+   "assetDifficulty": 3,
+   "assetAnswers": [
+    3
+   ],
+   "assetHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+  },
+  {
+   "questionId": "math-064-q1",
+   "sourceFile": "drafts/quiz-rework/math/math-064.json",
+   "knownDefect": "答案由措辞直接暴露，难度低于中等",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    1
+   ],
+   "sourceHash": "52f5d23faed7e70285059d8a6cfef4adaf89cf92632bc3f266330842b00db8c7",
+   "headHash": "52f5d23faed7e70285059d8a6cfef4adaf89cf92632bc3f266330842b00db8c7",
+   "assetDifficulty": 1,
+   "assetAnswers": [
+    3
+   ],
+   "assetHash": "685efa1fe43569f8f127fd9b920bac4f5e6285aa342d8645fcbe27600dfc0f1d",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "answers",
+    "difficulty",
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "math-060-c2",
+   "sourceFile": "drafts/quiz-rework/math/math-060.json",
+   "knownDefect": "题面条件不足（缺 0<p<1）",
+   "sourceDifficulty": 3,
+   "sourceAnswers": [
+    1
+   ],
+   "sourceHash": "dfca55ad628d628cf44b0613dad1cdc59e72364cef1d966671f77f858ae45acf",
+   "headHash": "dfca55ad628d628cf44b0613dad1cdc59e72364cef1d966671f77f858ae45acf",
+   "assetDifficulty": 3,
+   "assetAnswers": [
+    1
+   ],
+   "assetHash": "2a26dafe6c6cde21e9a307628bd7b98fa3302f3982e8f8c7e2d9a8126d19e56f",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "math-052-q1",
+   "sourceFile": "drafts/quiz-rework/math/math-052.json",
+   "knownDefect": "存在第二个必然正确项，解析用反例否定无效",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    3
+   ],
+   "sourceHash": "cced695d4cb10c6c460e8c7852a3472ab6bb84f15b7bf23ceffae1c9dd96a162",
+   "headHash": "cced695d4cb10c6c460e8c7852a3472ab6bb84f15b7bf23ceffae1c9dd96a162",
+   "assetDifficulty": 1,
+   "assetAnswers": [
+    0
+   ],
+   "assetHash": "5c2aae2d864c206a2d0c388fc17410e8d49374b9f072c2528dc72453b5e3fb19",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "answers",
+    "difficulty",
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "math-030-q1",
+   "sourceFile": "drafts/quiz-rework/math/math-030.json",
+   "knownDefect": "接入阻塞：difficulty=1",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    1
+   ],
+   "sourceHash": "4cb9b7812b2c33c36df813419d703fef0b7123847ff9c9dad9ce17c195c27175",
+   "headHash": "4cb9b7812b2c33c36df813419d703fef0b7123847ff9c9dad9ce17c195c27175",
+   "assetDifficulty": 1,
+   "assetAnswers": [
+    1
+   ],
+   "assetHash": "96e59135986f11534f141c7972597d049c68c9cdbdaa61c628b46056a9bca1f7",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "difficulty",
+    "explanation",
+    "mode",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "math-030-q2",
+   "sourceFile": "drafts/quiz-rework/math/math-030.json",
+   "knownDefect": "接入阻塞：difficulty=1",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    0
+   ],
+   "sourceHash": "56716af29cfb790b5d667c8d6b9d16bbfd0057c8df022861e426fb1e0cff5f8e",
+   "headHash": "56716af29cfb790b5d667c8d6b9d16bbfd0057c8df022861e426fb1e0cff5f8e",
+   "assetDifficulty": 1,
+   "assetAnswers": [
+    0
+   ],
+   "assetHash": "079f7b83fce2a184cda8cb698236ce84bc1b61d9d8fa1b2301096b0c6783856e",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "difficulty",
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "cs-090-a1",
+   "sourceFile": "drafts/quiz-rework/cs/cs-090.json",
+   "knownDefect": "三个错因都算不出 14/16/17",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    2
+   ],
+   "sourceHash": "2387010e49a5377e04432d2f2111ade36f0ec25d11776eeee7af205b81740508",
+   "headHash": "2387010e49a5377e04432d2f2111ade36f0ec25d11776eeee7af205b81740508",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    2
+   ],
+   "assetHash": "1b7ca6d77cce79a040c9add6bbc6bb85e038ba7f8b40deed5013e735d161d1f8",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "cs-116-a2",
+   "sourceFile": "drafts/quiz-rework/cs/cs-116.json",
+   "knownDefect": "512 MB 的错误路径实际只能推出 32 MB",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    0
+   ],
+   "sourceHash": "87f001c1d59565e17b86ac4a75b842ab10fc5fb82f57e6414b471a280518101d",
+   "headHash": "87f001c1d59565e17b86ac4a75b842ab10fc5fb82f57e6414b471a280518101d",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    1
+   ],
+   "assetHash": "f05fe5a49524fcc92ae8e29dfbd5c763ee09f3c66480153d4d7947bb2dfec1e1",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "answers",
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  },
+  {
+   "questionId": "cs-103-c2",
+   "sourceFile": "drafts/quiz-rework/cs/cs-103.json",
+   "knownDefect": "干扰项错因与数值对不上",
+   "sourceDifficulty": 3,
+   "sourceAnswers": [
+    3
+   ],
+   "sourceHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74",
+   "headHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74",
+   "assetDifficulty": 3,
+   "assetAnswers": [
+    3
+   ],
+   "assetHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+  },
+  {
+   "questionId": "cs-113-q3",
+   "sourceFile": "drafts/quiz-rework/cs/cs-113.json",
+   "knownDefect": "第三个错项路径未点明，manifest 自检说明有误",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    0,
+    1,
+    2
+   ],
+   "sourceHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
+   "headHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    0,
+    1,
+    2
+   ],
+   "assetHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+  },
+  {
+   "questionId": "cpp-076-q1",
+   "sourceFile": "drafts/quiz-rework/cpp/cpp-076.json",
+   "knownDefect": "difficulty=1，check_quiz_rework FAIL",
+   "sourceDifficulty": 1,
+   "sourceAnswers": [
+    2
+   ],
+   "sourceHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
+   "headHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
+   "assetDifficulty": 1,
+   "assetAnswers": [
+    2
+   ],
+   "assetHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿难度仍为 1（接入阻塞）→ 该缺陷在源稿**仍然存在**，需实质改写；资产与源稿同样陈旧"
+  },
+  {
+   "questionId": "cpp-076-q2",
+   "sourceFile": "drafts/quiz-rework/cpp/cpp-076.json",
+   "knownDefect": "difficulty=1，check_quiz_rework FAIL",
+   "sourceDifficulty": 1,
+   "sourceAnswers": [
+    0
+   ],
+   "sourceHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+   "headHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+   "assetDifficulty": 1,
+   "assetAnswers": [
+    0
+   ],
+   "assetHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿难度仍为 1（接入阻塞）→ 该缺陷在源稿**仍然存在**，需实质改写；资产与源稿同样陈旧"
+  },
+  {
+   "questionId": "cpp-076-a1",
+   "sourceFile": "drafts/quiz-rework/cpp/cpp-076.json",
+   "knownDefect": "解析称「i 最大为 2」，实测 i 可达 3",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    1
+   ],
+   "sourceHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
+   "headHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    1
+   ],
+   "assetHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+  },
+  {
+   "questionId": "cpp-076-q3",
+   "sourceFile": "drafts/quiz-rework/cpp/cpp-076.json",
+   "knownDefect": "题面未标注 C++ 标准，标准上浮答案集会翻转",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    0,
+    1
+   ],
+   "sourceHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
+   "headHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    0,
+    1
+   ],
+   "assetHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+  },
+  {
+   "questionId": "math-053-a2",
+   "sourceFile": "drafts/quiz-rework/math/math-053.json",
+   "knownDefect": "长度泄答 2.00（正确项恰最长）",
+   "sourceDifficulty": 2,
+   "sourceAnswers": [
+    3
+   ],
+   "sourceHash": "4bfcca5dc7bd1a706cd905b0d91c08a322f54a73f13345750e9c403d641faf97",
+   "headHash": "4bfcca5dc7bd1a706cd905b0d91c08a322f54a73f13345750e9c403d641faf97",
+   "assetDifficulty": 2,
+   "assetAnswers": [
+    3
+   ],
+   "assetHash": "55d5c529de2cab3a3008591a03653fbe3daec6801ce00321ab2baeb3b8005743",
+   "sourceEqualsHead": true,
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation",
+    "options"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+  }
+ ]
+}

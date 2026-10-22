@@ -66,3 +66,118 @@
 - 直接子 Agent 并发上限 = **4**（实测）。
 - 子 Agent **不直接 push**；备份由本会话中心按 `GIT_WORKFLOW.md` 执行。
 - 子 Agent **不修改本表以外的路径**；如发现必须修改，先在本表追加再接手。
+
+## 五、续做会话（2026-10-21 22:5x 接管，root session = `mvs_0f9641685ea1486a8de9d9ee9d480407`）
+
+> 原题目线 root `mvs_ec7ff7d4c91a4e908113b4eacb20f7ff` 仍标 `started`，但状态带
+> `errorCode 42212 / 已达到 Token Plan 用量上限`，无法再派工；其**既有子 Agent 仍在落盘**
+> （最近写入时间 22:53）。本会话**不另开全局题目负责人**，只接手**无人认领**的批次，
+> 并在下面登记自己那一段所有权；别人的行不改、不 reset、不 clean、不顺手提交。
+
+### 本会话接手前用磁盘复算的基线（非自报）
+
+| 维度 | 复算方式 | 实测值 |
+|---|---|---|
+| 分母 | `batches/phase1-read-01..25.json` + `batches/phase2-rewrite-01..50.json` 去重 | 555 份 / 3,525 题 |
+| 阶段一覆盖 | 清单单元 ∩ （merged + `.part-*.json` 台账单元） | **548 / 555**（组 24 缺 4、组 25 缺 3） |
+| 阶段一已合并台账 | `ledger/phase1-read-*.json`（不含 `.part-`） | 23 / 25 组 |
+| 阶段二完成 | 每题台账行 `afterHash` == 磁盘现文 sha256，且 `保留` 题 `beforeHash==afterHash` | **235 / 555 单元、1,485 / 3,525 题** |
+| 阶段二剩余 | 清单 555 − 上行 | **320 单元 / 2,040 题** |
+
+复算脚本：`build/qstate/_state.py`（阶段一/二清单覆盖）、`build/qstate/_p2audit.py`（阶段二逐题哈希核对）。
+两个脚本**只读**，输出带覆盖计数；临时产物只放 `build/`。
+
+### 本会话的写入所有权（只此六行）
+
+| 路径 | 范围 | 状态 |
+|---|---|---|
+| `requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-23.part-1.json`、`…23.part-2.json` | 批次 23 第 1/2 片（5+6 份 / 70 题） | **已让出**（见 §六） |
+| `requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-28.part-1.json`、`…28.part-2.json` | 批次 28 第 1/2 片（5+6 份 / 70 题） | **已让出** |
+| `requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-29.part-1.json`、`…29.part-2.json` | 批次 29 第 1/2 片（5+6 份 / 70 题） | **已让出** |
+| `requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-30.part-1.json`、`…30.part-2.json` | 批次 30 第 1/2 片（5+6 份 / 70 题） | **已让出** |
+| `requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-24.part-1.json`、`…24.part-2.json` | 批次 24 第 1/2 片（5+6 份 / 70 题） | **已让出** |
+| `requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-25.part-1.json`、`…25.part-2.json` | 批次 25 第 1/2 片（5+6 份 / 70 题） | **已让出** |
+| `requirements/medium-plus-2026-10-21/ledger/phase2-rewrite-45.part-1.json` … `…50.part-2.json` | **批次 45–50 共 6 批 / 66 份 / 420 题**（每批 2 片） | 进行中（本会话当前唯一写入范围） |
+| `drafts/task-quizzes/`、`drafts/quiz-rework/` 中**批次 45 / 46 / 47 / 48 / 49 / 50 清单内的 66 份源稿** | 只改这 66 份 | 进行中 |
+| `requirements/medium-plus-2026-10-21/shards/phase2-rewrite-{45,46,47,48,49,50}.part-*.json` | 分片清单（与原线 18:40 生成的同名文件**逐字一致**，实测见 `build/qstate/_shard_identity.py`） | 已核对，无覆盖 |
+
+### 2026-10-22 06:3x 的中断与续做（重要）
+
+上一轮派出的 10 个子 Agent 在**本会话空闲期间被运行时取消**，导致：
+
+- 磁盘上留下 **25 份「改到一半」的源稿**（批次 23/25/28/29/30 内，共 131 题与 `HEAD` 不同），
+  但**分片台账一片都没落盘** → 这部分改动**当时不可核、不可合并、不可备份**。
+- 批次 28 的内容闸门当时报长度泄答超标（`h6-2026-11-13-math-012-s0-q1/q2`、`math-028-q2`）。
+
+处置（已执行）：
+
+1. 新增 `build/prompts/_addendum-midflight.md`（**临时文件，不入库**），把续做口径固定为：
+   - **基线 = `git show HEAD:<路径>`**（阶段二动手前的原始稿），不是「当前磁盘」；
+   - 已改过的题**不得记 `保留`**，按实际记 `微修`/`重写`，`beforeHash` 取 HEAD 版哈希；
+   - **台账每完成一份源稿就增量落盘**，再被中断也不丢账；
+   - 三件套必须补齐（`revision` 递增、逐题 `estimatedMinutes` 之和 == `totalEstimatedMinutes`、`review.md` 同步）。
+2. 12 个子 Agent 重派：批次 **23 / 24 / 25 / 28 / 29 / 30**，每批 2 片（5+6 份），互斥源稿。
+3. 阶段一已于 2026-10-21 23:1x–23:2x 由原写入者合并完组 24、25 → **阶段一 25/25 组全部完成**，
+   6 个批次的阶段一摘要现均齐全（`build/p2digests/phase2-rewrite-{23,24,25,28,29,30}.json` 各 11 份 / 70 题）。
+
+**待解锁**：批次 24 / 25 的分片（`…24.part-*.json`、`…25.part-*.json`）已切好，
+但阶段一组 24 / 25 的台账尚未合并，`extract_phase1_digest.py phase2-rewrite-24|25` 当前为
+「源稿 0 份 / 缺失 11」。**等阶段一组 24/25 由其原写入者合并落盘、摘要齐全后再派工**，
+不在摘要为空时开写（避免无依据改写）。
+
+### 本会话明确**不碰**的部分
+
+| 路径 | 归属 |
+|---|---|
+| `ledger/phase1-read-24*.json`、`ledger/phase1-read-25*.json` | 原 root 的在飞子 Agent（组 24 补审缺口、组 25 三片） |
+| `ledger/phase2-rewrite-{08,18,19,20,21,22,26,27}*.json` 及其源稿 | 同上（在飞批次） |
+| `ledger/phase2-rewrite-{23,24,25,28,29,30}*.json` 及其源稿 | **原题目线已重派并实际在写**；本会话已让出（§六） |
+| `app/**`、`app/src/main/assets/**`、`dist/**`、`requirements/release-2.0.18/**` | App 线 / 发行线 |
+| `requirements/medium-plus-2026-10-21/app-line-handoff.md` | App 线 |
+| `tools/package_validation.py`、`tools/verify_205_release.py`、`tools/release_input_hash.py` 等 | App 线（工作区已有未提交改动，非本会话） |
+
+### 本会话的 Git 归属
+
+- 分支：工作树当前所在分支（`task/app-fix-2.0.17-r217-and-assets`），**不新建、不切换分支**（避免打断 App 线）。
+- 本会话**只提交自己那几行路径**：`git add -- <明确路径>`，禁 `git add .`。
+- 推送按 `GIT_WORKFLOW.md` 执行，推送后用 `git ls-remote` 核对 SHA；失败照实写「尚未推送」。
+
+## 六、2026-10-22 07:1x 撞车处置（批次 23/24/25/28/29/30 **已让出**）
+
+### 事实
+
+- 07:15 复核子会话名册时发现：原题目线 root `mvs_ec7ff7d4c91a4e908113b4eacb20f7ff`
+  **已从 Token Plan 限制中恢复**，并在 **06:55–07:05 对同样这 6 个批次做了「重派」**：
+  `phase2-rewrite-23 第1/2片 重派`、`25 第1/2片 重派`、`28 第1/2片 重派`、
+  `29 第1/2片`、`30 第1/2片`、`24 第1片`。
+- 于是两条线**同时**改写同一批源稿、同时写同一批分片台账，违反 AGENT_EXECUTION §1（一条线一个分支、
+  两条线不得同时改动同一批源稿目录）与 §2（同一源稿只能一个写入者）。
+- 可量化后果（实测）：批次 **23 第2片 5 题**、**25 第2片 5 题** 台账 `afterHash` 与磁盘现文不一致
+  —— 两写者互相覆盖了对方的哈希。内容是否受损尚需内容闸门判定，不由本会话断言。
+
+### 本会话处置
+
+1. **立即停掉本会话对批次 23/24/25/28/29/30 的全部 12 个子 Agent**（`task_stop` 逐个停，已确认取消），
+   不再写这 6 个批次。
+2. 这 6 个批次的**源稿与台账所有权全部让给原题目线**；本会话不再触碰。
+3. 已用 `mavis session send` 向原题目线发出协调消息（队列项 `queue_dee47da1-…`，等待其当前回合结束），
+   说明：撞车事实、已停工、**阶段二基线应取 `git show HEAD:<路径>`**（否则本会话留下的半成品会被误记为「保留」）、
+   以及本会话打算接手**无人认领的批次 45–50**。
+4. 本会话接手范围改为**批次 45–50**（6 批 / 66 份 / 420 题）：磁盘上无台账、无源稿改动、
+   无任何子会话记录，属无人认领。已用 `tools/split_phase2_batch.py` 切 2 片/批，
+   并实测**重新切分与原线 18:40 生成的同名分片文件逐字一致**（`build/qstate/_shard_identity.py`），
+   因此没有覆盖别人的分片清单。
+
+### 留在磁盘上的、本会话造成的半成品（供原题目线处置）
+
+批次 23/25/28/29/30 内共 **25 份源稿**相对 `HEAD` 有差异（131 题），其中部分只改了一半。
+这些改动**不在本会话的提交范围**里（那 6 个批次已让出），请原题目线在合并台账时
+**按磁盘现文重算 `afterHash`**，并对半成品逐题复核质量后再定 `action`。
+
+### 本会话当前唯一写入范围（批次 45–50）
+
+| 路径 | 状态 |
+|---|---|
+| `ledger/phase2-rewrite-45.part-1.json` … `phase2-rewrite-50.part-2.json`（12 片） | 进行中 |
+| `drafts/` 中批次 45/46/47/48/49/50 清单内的 66 份源稿 | 进行中 |
+| `requirements/medium-plus-2026-10-21/ownership.md`、`handoff.md`、`master-list.md` | 本会话维护 |
