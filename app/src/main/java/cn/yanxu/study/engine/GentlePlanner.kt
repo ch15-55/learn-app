@@ -97,6 +97,18 @@ internal object IntensiveDayPlan {
     private class Track(val units: MutableList<Unit>) {
         fun peek(): Unit? = units.firstOrNull()
         fun drop() { if (units.isNotEmpty()) units.removeAt(0) }
+
+        /**
+         * 2026-10-22：这一支还剩多少**内容分钟**（真实工作量口径）。
+         *
+         * 用的是与全程计划同一套 [TrackWorkload] 估计：近程生成与全程计划
+         * 不能对"还剩多少"给出两套答案。
+         */
+        fun remainingMinutes(): Int = units.sumOf { unit ->
+            val plan = TrackWorkload.planFor(unit.node, OwnedBooks.sections(unit.node.id))
+            val steps = plan.sections.getOrNull(unit.section) ?: listOf(plan.contentMinutes)
+            steps.sumOf { TrackWorkload.blockMinutes(it) }
+        }
     }
 
     /**
@@ -246,7 +258,13 @@ internal object IntensiveDayPlan {
             // 只有当天确实还能排到内容的支参与分配：整条支一个知识点都没有时，
             // 它的份额会被白白浪费，把真正有内容的那一支挤掉。
             val availableTracks = IntensiveSchedule.tracksOf(kind).filter { it in tracksWithContent }
-            val allocation = IntensiveSchedule.allocate(target, kind, availableTracks)
+            // 2026-10-22：份额按各支**剩下的真实工作量**分，不再用固定 3:2:2 / 2.5:2.5:2:2。
+            // 基础小节都做完的支按"还要留一块复习"计权，它今天做二轮/巩固。
+            val weights = availableTracks.associateWith { branch ->
+                val left = branches[branch]?.remainingMinutes() ?: 0
+                if (left > 0) left else FoundationHorizon.REVIEW_BLOCK_MINUTES
+            }
+            val allocation = IntensiveSchedule.allocate(target, kind, availableTracks, weights)
             val englishDone = (existingByBranch["english-vocabulary"] ?: 0) + (existingByBranch["english-reading"] ?: 0)
             if (budget < IntensiveSchedule.ENGLISH_MIN_MINUTES && englishDone <= 0) {
                 infeasible += "$ds 容量不足：当天可排容量 $target 分钟，扣掉已排任务只剩 $budget 分钟，不足英语 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟"
@@ -478,7 +496,10 @@ internal object IntensiveDayPlan {
                     // 主线内容块的长度由这一支的份额决定（45–90 分钟），
                     // 不再按旧的 subjectId 目标长度截断（那会让 408 各支的份额排不满）。
                     val want = minOf(desired, BlockPolicy.MAX_BLOCK_MINUTES)
-                    val minutes = place(unit, kind, want, anchorOf(branch), branch, "基础", reserve, left, ANCHOR_ENGLISH)
+                    // 这一支今天的第一块允许短一点：一天里一支都没有，比一个短块更糟。
+                    // 同一支的第二块起必须是 ≥45 分钟的整块，不堆二十分钟的碎片。
+                    val minBlock = if (placedBlocks == 0) BlockPolicy.MIN_ANY else BlockPolicy.MIN_MAIN
+                    val minutes = place(unit, kind, want, anchorOf(branch), branch, "基础", reserve, left, ANCHOR_ENGLISH, minBlock)
                     if (minutes > 0) track!!.drop()
                     minutes
                 }
@@ -578,7 +599,8 @@ internal object IntensiveDayPlan {
             round: String,
             reserve: Int = 0,
             shareLeft: Int = 0,
-            before: Int = Int.MAX_VALUE
+            before: Int = Int.MAX_VALUE,
+            minBlock: Int = BlockPolicy.MIN_ANY
         ): Int {
             if (want < BlockPolicy.MIN_ANY) return 0
             val node = unit.node
@@ -597,6 +619,9 @@ internal object IntensiveDayPlan {
                     minutes = keep
                 }
             }
+            // 主线内容块低于 [minBlock] 就不排：20 多分钟的碎片块既做不完，
+            // 也不是"一个有意义的学习块"。这一天空着，并在内部记下真实原因。
+            if (minutes < minBlock) return 0
             val id = "r${Planner.RULE_VERSION}:$ds:${node.id}:$kind"
             if (id in ids) return 0
             val material = StudyMaterials.assignment(node, minutes, section + 1, plannedProgress(node, section))

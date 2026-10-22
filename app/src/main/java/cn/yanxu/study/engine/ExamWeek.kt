@@ -63,7 +63,8 @@ fun StudySnapshot.examPreview(mode: ExamWeekMode): List<ExamDayPreview> {
     var day = start
     while (!day.isAfter(end)) {
         val factor = examFactor(day)
-        val count = tasks.count { it.date == day.toString() && it.kind == "基础" && !it.finished() }
+        // 2026-10-22：基础有首块与续块两种任务类型，两类都算"未完成的新学任务"。
+        val count = tasks.count { it.date == day.toString() && FoundationHorizon.isFoundationRound(it.kind) && !it.finished() }
         days += ExamDayPreview(day.toString(), factor, count)
         day = day.plusDays(1)
     }

@@ -23,7 +23,8 @@ data class TaskGuide(val output:String,val practice:String,val reason:String,val
                 return TaskGuide("${f["今天只读"]}\n${f["今天只做"]}",f["今天只做"].orEmpty(),"按本学期高数、线代、概率、408 四科（数据结构、操作系统、计组、计网）和英语词汇阅读推进；按当天真实空档排成一个完整内容块，做完这一块就算完成。",labels.mapIndexed{i,t->GuideStep(t,sizes[i])})
             }
             val recall=task.kind in listOf("复习","回顾")
-            val learning=task.kind in listOf("理解","补基础","巩固","基础")
+            // 2026-10-22：基础有首块与续块两种任务类型，两者都是"学新内容"。
+            val learning=task.kind in listOf("理解","补基础","巩固","基础") || task.kind==FoundationHorizon.FOUNDATION_CONTINUE_KIND
             val correcting=task.kind=="订正"
             val count=minOf(node.count.coerceAtLeast(1),((task.minutes-6)/6).coerceAtLeast(1))
             val output:String

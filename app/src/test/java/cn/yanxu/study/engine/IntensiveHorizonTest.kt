@@ -210,7 +210,11 @@ class IntensiveHorizonTest {
         val p = pure(s)
         val a = p.tasks.first { it.nodeId == "a-1" && it.kind == "基础" }
         val b = p.tasks.first { it.nodeId == "b-1" && it.kind == "基础" }
-        assertTrue("前置没有排在后面", a.date < b.date)
+        // 前置必须先完成：要么在前一天，要么在同一天的前一块之后。
+        // 同一天按先后排多块是允许的，后块以完成前块为条件，不绕过前置。
+        val aEnd = p.assignments.first { it.taskId == a.id }.endMinute
+        val bStart = p.assignments.first { it.taskId == b.id }.startMinute
+        assertTrue("前置没有排在后面", a.date < b.date || (a.date == b.date && bStart >= aEnd))
         assertTrue(FoundationHorizon.sourceField(b.customSource, "依赖").contains("a-1"))
         assertFalse(Planner.prerequisitesMet(nodes.first { it.id == "b-1" }, s.mastery))
         assertTrue("投影写了掌握度", s.mastery.isEmpty())
@@ -242,12 +246,18 @@ class IntensiveHorizonTest {
         assertTrue("没有给出学习日类型", p.dayKinds.isNotEmpty())
         val first14 = (0 until 14).map { day.plusDays(it.toLong()).toString() }
         first14.forEach { assertTrue("$it 没有学习日类型", p.dayKinds.containsKey(it)) }
-        assertEquals(7, first14.count { p.dayKinds[it] == "math" })
-        assertEquals(7, first14.count { p.dayKinds[it] == "cs" })
-        (0 until 14).forEach { offset ->
-            val date = day.plusDays(offset.toLong())
-            assertEquals("学习日类型与锚点交替不一致", IntensiveSchedule.dayKind(s, date).code, p.dayKinds[date.toString()])
+        // 2026-10-22（排程均衡）：未来的日类型按**剩余工作量**选，
+        // 不再机械地 1:1 交替。但两条主线都必须保持出现频率，
+        // 不允许连排一长串单科把另一条整段忘掉。
+        assertTrue("前 14 天里没有数学日", first14.any { p.dayKinds[it] == "math" })
+        assertTrue("前 14 天里没有 408 日", first14.any { p.dayKinds[it] == "cs" })
+        assertTrue("数学日太少：${first14.count { p.dayKinds[it] == "math" }}", first14.count { p.dayKinds[it] == "math" } >= 4)
+        assertTrue("408 日太少：${first14.count { p.dayKinds[it] == "cs" }}", first14.count { p.dayKinds[it] == "cs" } >= 4)
+        first14.windowed(3).forEach { (a, b, c) ->
+            assertTrue("学习日类型连排 3 天：$a/$b/$c", !(p.dayKinds[a] == p.dayKinds[b] && p.dayKinds[b] == p.dayKinds[c]))
         }
+        // 已经开始的那一天仍按锚点走：已定的当天类型不换。
+        assertEquals("学习起点当天的类型应与锚点一致", IntensiveSchedule.dayKind(s, day).code, p.dayKinds[day.toString()])
         // 旧记录没有这个字段时按空 map 读，行为退回锚点交替。
         assertTrue(s.record<Map<String, String>>(IntensiveSchedule.DAY_KIND_RECORD).isNullOrEmpty())
     }

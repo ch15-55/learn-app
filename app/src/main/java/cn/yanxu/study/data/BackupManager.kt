@@ -56,8 +56,10 @@ fun planTaskIdError(id: String, taken: Boolean): String? = when {
     else -> null
 }
 
-private val planKinds = setOf("基础", "二轮", "二轮巩固", "巩固", "复习", "自定义")
-private val planRounds = setOf("基础", "二轮", "二轮巩固", "复习", "巩固")
+// 2026-10-22：基础有首块与续块两种任务类型（同一小节的后续步排在同一天时用续块），
+// 两者都是基础，导入时按字面轮次核对。
+private val planKinds = setOf("基础", "基础续", "二轮", "二轮巩固", "巩固", "复习", "自定义")
+private val planRounds = setOf("基础", "基础续", "二轮", "二轮巩固", "复习", "巩固")
 
 /** 版本 1 没有类型字段，仍按当时的自定义语义导入。版本 2 使用 kind，并要求它和材料轮次一致。不从正文猜测完成状态。 */
 fun planTaskKind(protocol: Int, kind: String?, source: String): String = when (protocol) {

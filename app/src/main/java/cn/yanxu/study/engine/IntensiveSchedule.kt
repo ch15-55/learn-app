@@ -32,6 +32,15 @@ object IntensiveSchedule {
     /** 任何内容块的最小时长。低于此值不构成"一个可执行内容块"。 */
     const val MIN_BLOCK = 15
 
+    /**
+     * 按剩余工作量分配时的**整块门槛**。
+     *
+     * 剩余量少的支也要保留一次有意义的学习：45 分钟是一个能做完并订正的最小学习块。
+     * 低于它的份额要么被抬高到 45（从占比大的支里按比例扣回来），
+     * 要么如实记成"排不下"，不生成二十分钟的象征性任务。
+     */
+    const val MIN_MEANINGFUL_BLOCK = 45
+
     /** 学习日类型（数学日 / 408 日）的持久化记录键。 */
     const val DAY_KIND_RECORD = "intensive-day-kind:v1"
 
@@ -217,36 +226,44 @@ object IntensiveSchedule {
     /**
      * 把当天目标分钟分给各学习线。
      *
-     * 英语先保底 [ENGLISH_MIN_MINUTES]；其余按配比分给当天的分支：
-     * - 数学日：高数 3 份、线代 2 份、概率 2 份；
-     * - 408 日：计组 2.5 份、计网 2.5 份、数据结构 2 份、操作系统 2 份。
+     * 英语先保底 [ENGLISH_MIN_MINUTES]；其余分给当天的分支。
      *
-     * 2026-10-21 (R217-04)：旧实现按顺序给支分配，但每次循环都从已扣减的 rest 取 share、
-     * 分母却仍用原始 sum，后面支的份额被递减的分子压低；最后把剩余 rest 全部塞给首支。
-     * 新算法用**单趟最大余数法**：
-     *   1. 同份 rest + sum 算每支的精确浮点份额；
-     *   2. 向下取整得到 floor 份额；
-     *   3. 把每个余数 (≤ tracks) 派给当前小数部分最大的支；小数相同时轮转派发，
-     *      避免同权重的支被稳定排序抢光余量。
-     * 同权重在无其它约束时只差 1 分钟。容量较小时按合法容量收敛，分不到一个完整内容块
-     * （< [MIN_BLOCK]）的分支放进 missingTracks，由调用方记内部原因，不伪造安排。
+     * 2026-10-22（排程均衡）：份额不再用固定比例，而是**按各支剩下的真实工作量分**。
+     * 旧口径是数学 3:2:2、408 2.5:2.5:2:2 —— 那套比例和"还剩多少没学"无关，
+     * 于是短的支天天拿同样多的分钟、长的支永远追不上。
+     * 新口径：
+     * - [weights] 给出各支**剩余基础分钟**（由 [TrackWorkload] 估出来），按剩余量比例分；
+     * - 有内容的支至少留一个完整块（[MIN_BLOCK]），份额从占比大的支里按比例扣回来；
+     * - 份额按 5 分钟取整，分钟总数守恒，不超当天目标；
+     * - 分不到一个完整块的支放进 missingTracks，由调用方记内部原因，不伪造安排。
+     *
+     * [weights] 为空时退回旧的固定比例口径（`SchedulePolicy.legacy`），
+     * 只用于**前后对照**，日常排程不再走这条路。
      *
      * [availableTracks]：当天**确实还有内容可排**的支。只有这些支参与分配：
      * 没有内容的支拿到的份额会被白白浪费，把真正有内容的那一支挤掉。
-     * 传 null 表示按学习日类型的全部支分配（旧的默认行为）。
+     * 传 null 表示按学习日类型的全部支分配。
      */
-    fun allocate(target: Int, kind: DayKind, availableTracks: List<String>? = null): Allocation {
+    fun allocate(
+        target: Int,
+        kind: DayKind,
+        availableTracks: List<String>? = null,
+        weights: Map<String, Int>? = null,
+        englishMinutes: Int? = null
+    ): Allocation {
         val tracks = tracksOf(kind)
         if (target <= 0) {
             return Allocation(emptyMap(), listOf("english") + tracks, "当天没有可排的专注容量")
         }
         val english = when {
+            englishMinutes != null -> englishMinutes.coerceAtMost(target)
             target >= 300 -> 60
             target >= 180 -> 45
             else -> ENGLISH_MIN_MINUTES
         }.coerceAtMost(target)
         val rest = target - english
-        val minutes = linkedMapOf<String, Int>("english" to english)
+        val minutes = linkedMapOf<String, Int>()
+        if (english > 0) minutes["english"] = english
         val missing = mutableListOf<String>()
         if (rest <= 0) {
             return Allocation(minutes, tracks, "只够安排英语，今天没有主线支的份额")
@@ -256,34 +273,101 @@ object IntensiveSchedule {
         if (eligible.isEmpty()) {
             return Allocation(minutes, emptyList(), "当天没有可排的主线内容")
         }
-        val allWeights = when (kind) {
+        val fixed = when (kind) {
             DayKind.MATH -> mapOf("math" to 3.0, "linear" to 2.0, "probability" to 2.0)
             DayKind.CS -> mapOf("co" to 2.5, "net" to 2.5, "ds" to 2.0, "os" to 2.0)
         }
-        val weights = eligible.associateWith { allWeights.getValue(it) }
-        val sum = weights.values.sum()
-        // 1) 各支精确浮点份额（共一份 rest + sum）。
-        val exact = eligible.associateWith { rest.toDouble() * weights.getValue(it) / sum }
-        // 2) 向下取整得到 floor 份额，剩余整数按小数部分从大到小循环派发。
-        val placed = exact.mapValues { it.value.toInt() }.toMutableMap()
+        // 给了剩余工作量就按剩余量分；没给（前后对照的旧口径）按固定比例。
+        val byWorkload = weights != null && weights.isNotEmpty()
+        val weightOf: (String) -> Double = { track ->
+            if (byWorkload) (weights?.get(track) ?: 0).toDouble() else fixed.getValue(track)
+        }
+        // 权重为 0 的支没有内容可排，不参与分配（也不记成"排不下"）。
+        val active = eligible.filter { weightOf(it) > 0 }
+        if (active.isEmpty()) {
+            return Allocation(minutes, emptyList(), "当天没有可排的主线内容")
+        }
+        val sum = active.sumOf { weightOf(it) }
+        // 1) 各支精确浮点份额（共一份 rest）。
+        val exact = active.associateWith { rest.toDouble() * weightOf(it) / sum }
+        // 2) 保底：有内容的支至少一个完整块；差额从占比大的支按比例扣回来。
+        //    只有"按剩余工作量分配"这一新口径才做保底；旧固定比例口径保持原样，
+        //    这样前后对照跑旧口径时拿到的就是当年那套引擎的数字。
+        val adjusted = exact.toMutableMap()
+        // 有内容的支至少留一个**有意义**的块（[MIN_MEANINGFUL_BLOCK]）：
+        // 剩余量少的支不能被按比例分到二十分钟的碎片块，那既做不完也不是一次学习。
+        // 差额从占比大的支里按比例扣回来，多出来的份额交给落后最远的支。
+        // 当天的容量确实不够每支一个 45 分钟整块时，退回 [MIN_BLOCK] 保底，
+        // 并如实记成"排不下"——不能为了凑齐分支就把内容悄悄丢掉。
+        // 只有"按剩余工作量分配"这一新口径才做保底；旧固定比例口径保持原样，
+        // 这样前后对照跑旧口径时拿到的就是当年那套引擎的数字。
+        val floors = if (byWorkload) listOf(MIN_MEANINGFUL_BLOCK, MIN_BLOCK) else listOf(MIN_BLOCK)
+        var floor = floors.first()
+        for (candidate in floors) {
+            floor = candidate
+            val needy = active.filter { adjusted.getValue(it) < candidate }
+            if (needy.isEmpty()) break
+            val deficit = needy.sumOf { candidate - adjusted.getValue(it) }
+            val donors = active.filter { adjusted.getValue(it) > candidate }
+            val pool = donors.sumOf { adjusted.getValue(it) - candidate }
+            if (pool >= deficit && pool > 0) {
+                donors.forEach { donor ->
+                    val give = (adjusted.getValue(donor) - candidate) * deficit / pool
+                    adjusted[donor] = adjusted.getValue(donor) - give
+                }
+                needy.forEach { adjusted[it] = candidate.toDouble() }
+                break
+            }
+        }
+        // 3) 向下取整到整分钟，剩下���分钟按小数部分从大到小派发（总量守恒，每支与
+        //    精确配额的偏差不超过 1 分钟）。这里**不用 5 分钟粒度**：5 分钟取整会让
+        //    同权重���支凭空差出 5 分钟，把"不偏向任何一支"这条不变量破坏掉。
+        //    "不生成几分钟的象征性任务"由每支至少 MIN_BLOCK 的保底与任务块长保证，
+        //    不靠把分配精度降到 5 分钟。
+        val placed = adjusted.mapValues { (it.value).toInt() }.toMutableMap()
         var leftover = rest - placed.values.sum()
-        // round-robin over the sorted key list so that ties between branches don't pile on the first.
-        val order = eligible.sortedWith(
-            compareByDescending<String> { exact.getValue(it) - placed.getValue(it).toDouble() }
-                .thenBy { eligible.indexOf(it) }
+        val order = active.sortedWith(
+            compareByDescending<String> { adjusted.getValue(it) - placed.getValue(it).toDouble() }
+                .thenBy { active.indexOf(it) }
         )
         var roundIdx = 0
-        while (leftover > 0) {
+        while (leftover > 0 && order.isNotEmpty()) {
             val t = order[roundIdx % order.size]
             placed[t] = placed.getValue(t) + 1
             leftover -= 1
             roundIdx += 1
         }
-        // 3) 记录没达到 MIN_BLOCK 的支为 missing；下面把缺的如实写进分配。
-        placed.forEach { (t, m) -> if (m < MIN_BLOCK) missing += t }
+        // 4) 记录没达到整块门槛的支为 missing；下面把缺的如实写进分配。
+        placed.forEach { (t, m) -> if (m < floor) missing += t }
         placed.forEach { (t, m) -> if (m > 0) minutes[t] = m }
         val note = if (missing.isEmpty()) ""
-        else "容量不足以给 ${missing.joinToString("、")} 各安排一个完整内容块（每支至少 ${MIN_BLOCK} 分钟）"
+        else "容量不足以给 ${missing.joinToString("、")} 各安排一个完整内容块（每支至少 $floor 分钟）"
         return Allocation(minutes, missing, note)
+    }
+}
+
+/**
+ * 排程策略。
+ *
+ * 默认是 2026-10-22 的新口径。旧口径保留下来**只为了前后对照**：
+ * 同一份输入、同一时钟、同一起点、同一剩余基础范围与个人窗口，
+ * 旧策略跑一遍、新策略跑一遍，差距才能被外部脚本复算。
+ */
+data class SchedulePolicy(
+    /** 按剩余基础分钟分配（false = 旧的数学 3:2:2、408 2.5:2.5:2:2 固定比例）。 */
+    val workloadWeights: Boolean = true,
+    /** 按真实工作量切分"整章当一个小节"的单元（false = 旧粒度）。 */
+    val splitTopicUnits: Boolean = true,
+    /** 同一小节的后续步可以排在同一天，后块以完成前块为条件（false = 一天一个知识点一块）。 */
+    val sameDayContinuation: Boolean = true,
+    /** 未来日类型按剩余工作量比例调整（false = 固定数学日/408 日逐日交替）。 */
+    val adaptiveDayKinds: Boolean = true
+) {
+    companion object {
+        /** 2026-10-22 之前的口径，仅供前后对照。 */
+        val legacy = SchedulePolicy(workloadWeights = false, splitTopicUnits = false, sameDayContinuation = false, adaptiveDayKinds = false)
+
+        /** 当前口径。 */
+        val current = SchedulePolicy()
     }
 }
