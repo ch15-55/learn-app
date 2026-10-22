@@ -342,5 +342,10 @@
 ### 8.6 本轮 Git 身份
 
 - 分支：`task/question-audit-2026-10-21`（本线不推 `main`；工作树当前仍在 App 线分支，两线路径零重叠）。
-- 本轮提交：见本节末行「本轮提交 SHA」。
+- 本轮提交（本线分支，已推送并用 `git ls-remote` 核对）：
+  - `8fb1da7` — 末轮全量收尾：math-064-a2 重写、cs-113-a3 重写、cs-113-q3 选项收紧、math-049 q1/q3 错因修正、
+    台账判定集合与 afterHash 同步、冻结索引重生成（50 组 / 555 份 / 3,525 题，missingSources 与 hashMismatch 为空）。
+  - `45b1199` — 补交未入库的台账与分片输入：批次 21/23 状态改标、批次 22 合并台账、
+    批次 47/49 的 pieces 分片台账、阶段一 17/18/24 的 gap 分片。
+  - 远端 `refs/heads/task/question-audit-2026-10-21` = `45b11991aba5a0b21abe80bd7eae05e4249629e1`。
 
