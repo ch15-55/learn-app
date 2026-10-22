@@ -1,0 +1,10 @@
+{
+  "suite": "cn.yanxu.study.Comprehensive20261022DeviceTest",
+  "variant": "release",
+  "apkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "installedBaseApkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "device": "yanxu-comprehensive-20261022 (emulator-5770, Android 13 API33)",
+  "runId": "adb -s emulator-5770 shell am instrument -w -e ownedAvd yanxu-comprehensive-20261022 -e class cn.yanxu.study.Comprehensive20261022DeviceTest#packagedKnownAnswerKeysAgreeWithIndependentSolutions,cn.yanxu.study.Comprehensive20261022DeviceTest#confirmedLargeReplanCanReallyBeUndone cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-audit-keys-undo.txt",
+  "note": "原先失败的两例：三道正式资产答案键，以及 63 项未来任务确认后真的撤回。"
+}

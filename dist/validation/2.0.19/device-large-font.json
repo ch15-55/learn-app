@@ -1,0 +1,10 @@
+{
+  "suite": "cn.yanxu.study.TaskLargeFont206Test",
+  "variant": "release",
+  "apkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "installedBaseApkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "device": "yanxu-comprehensive-20261022 (emulator-5770, Android 13 API33)",
+  "runId": "adb -s emulator-5770 shell am instrument -w -e ownedAvd yanxu-comprehensive-20261022 -e class cn.yanxu.study.TaskLargeFont206Test cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-large-font.txt",
+  "note": "MainActivity 打开真实任务页后，2 倍字号与横屏首屏的本步动作、小测和填结果可操作。"
+}

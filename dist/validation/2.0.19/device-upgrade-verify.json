@@ -1,0 +1,10 @@
+{
+  "suite": "cn.yanxu.study.Upgrade218VerifyTest",
+  "variant": "release",
+  "apkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "installedBaseApkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "device": "yanxu-comprehensive-20261022 (emulator-5770, Android 13 API33)",
+  "runId": "adb -s emulator-5770 shell am instrument -w -e ownedAvd yanxu-comprehensive-20261022 -e class cn.yanxu.study.Upgrade218VerifyTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-upgrade-verify.txt",
+  "note": "覆盖安装 2.0.19 并冷启动一次后，在同一份 yanxu.db 上读回。第一次读回通过；该用例会把口径显式写成避课，所以不能把随后的重跑当成默认口径失败。"
+}

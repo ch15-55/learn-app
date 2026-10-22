@@ -1,0 +1,1143 @@
+
+cn.yanxu.study.NavigationTest:
+Error in onboardingTimerNavigationAndTheme(cn.yanxu.study.NavigationTest):
+java.lang.AssertionError: Learning result was not shown:
+Printing with useUnmergedTree = 'false'
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+ |-Node #2 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+   IsContainer = 'true'
+    |-Node #351 at (l=43.0, t=147.0, r=148.0, b=252.0)px
+    | ContentDescription = '[杩斿洖]'
+    | Focused = 'false'
+    | Role = 'Button'
+    | Actions = [OnClick, RequestFocus]
+    | MergeDescendants = 'true'
+    |-Node #353 at (l=158.0, t=168.0, r=326.0, b=229.0)px
+    | Text = '[瀛︿範浠诲姟]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #354 at (l=0.0, t=262.0, r=1080.0, b=1267.0)px
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@728e1b7'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=6494.0, maxValue=6594.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #573 at (l=63.0, t=-169.0, r=315.0, b=-108.0)px
+    |  | Text = '[璁板綍缁冧範缁撴灉]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #748 at (l=63.0, t=-76.0, r=1017.0, b=76.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎷胯捣绗旂殑閭ｄ竴鍒伙紝浠婂ぉ宸茬粡鍜屼竴鐩寸瓑寰呬笉鍚屼簡銆? 榧撳姳 路 鐐逛竴涓嬫崲涓€鍙?路 杩樻湁99鍙ユ病鐪嬭繃]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #574 at (l=63.0, t=108.0, r=393.0, b=171.0)px
+    |  | Text = '[鍩虹棰樻纭巼 0%]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #575 at (l=37.0, t=208.0, r=1043.0, b=324.0)px
+    |  | Focused = 'false'
+    |  | ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=0.0, range=0.0..100.0, steps=19)'
+    |  | Actions = [RequestFocus, SetProgress]
+    |  | MergeDescendants = 'true'
+    |  |-Node #580 at (l=63.0, t=361.0, r=427.0, b=414.0)px
+    |  | Text = '[浣犳槸鍚﹁兘澶熺嫭绔嬪畬鎴愶紵]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #581 at (l=63.0, t=446.0, r=1017.0, b=1038.0)px
+    |  | [SelectableGroup]
+    |  |  |-Node #582 at (l=63.0, t=446.0, r=1017.0, b=582.0)px
+    |  |  | IsContainer = 'true'
+    |  |  |  |-Node #583 at (l=63.0, t=446.0, r=1017.0, b=582.0)px
+    |  |  |    Focused = 'false'
+    |  |  |    Role = 'RadioButton'
+    |  |  |    Selected = 'true'
+    |  |  |    Text = '[鍏ㄩ儴鐙珛瀹屾垚]'
+    |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |-Node #586 at (l=63.0, t=598.0, r=1017.0, b=734.0)px
+    |  |  | IsContainer = 'true'
+    |  |  |  |-Node #587 at (l=63.0, t=598.0, r=1017.0, b=734.0)px
+    |  |  |    Focused = 'false'
+    |  |  |    Role = 'RadioButton'
+    |  |  |    Selected = 'false'
+    |  |  |    Text = '[閮ㄥ垎鍊熷姪鎻愮ず]'
+    |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |-Node #590 at (l=63.0, t=750.0, r=1017.0, b=886.0)px
+    |  |  | IsContainer = 'true'
+    |  |  |  |-Node #591 at (l=63.0, t=750.0, r=1017.0, b=886.0)px
+    |  |  |    Focused = 'false'
+    |  |  |    Role = 'RadioButton'
+    |  |  |    Selected = 'false'
+    |  |  |    Text = '[鐪嬬瓟妗堟墠瀹屾垚]'
+    |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |-Node #594 at (l=63.0, t=902.0, r=1017.0, b=1038.0)px
+    |  |    IsContainer = 'true'
+    |  |     |-Node #595 at (l=63.0, t=902.0, r=1017.0, b=1038.0)px
+    |  |       Focused = 'false'
+    |  |       Role = 'RadioButton'
+    |  |       Selected = 'false'
+    |  |       Text = '[杩樻病鏈夊浼歖'
+    |  |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |       MergeDescendants = 'true'
+    |  |-Node #598 at (l=63.0, t=1070.0, r=851.0, b=1196.0)px
+    |  | HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+    |  | IsTraversalGroup = 'true'
+    |  | Actions = [ScrollBy, ScrollByOffset]
+    |  |  |-Node #599 at (l=63.0, t=1091.0, r=221.0, b=1175.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'true'
+    |  |  | Text = '[鍩虹]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #603 at (l=237.0, t=1091.0, r=431.0, b=1175.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[璁＄畻棰榏'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #607 at (l=447.0, t=1091.0, r=641.0, b=1175.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[绠楁硶棰榏'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #611 at (l=657.0, t=1091.0, r=851.0, b=1175.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Checkbox'
+    |  |    Selected = 'false'
+    |  |    Text = '[缁煎悎棰榏'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #616 at (l=63.0, t=1239.0, r=1017.0, b=1344.0)px
+    |  | ContentDescription = '[鏀惰捣琛ュ厖绾歌川瀛︿範璁板綍锛堝彲閫夛級]'
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[琛ュ厖绾歌川瀛︿範璁板綍锛堝彲閫夛級]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #687 at (l=63.0, t=1354.0, r=1017.0, b=1522.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = 'Paper practice checked'
+    |  | Focused = 'false'
+    |  | ImeAction = 'Default'
+    |  | InputText = 'Paper practice checked'
+    |  | IsEditable = 'true'
+    |  | Text = '[瀛︿範浜у嚭 / 鏃犵収鐗囪鏄嶿'
+    |  | TextSelectionRange = 'TextRange(22, 22)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #620 at (l=63.0, t=1575.0, r=1017.0, b=1743.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = ''
+    |  | Focused = 'false'
+    |  | ImeAction = 'Default'
+    |  | InputText = ''
+    |  | IsEditable = 'true'
+    |  | Text = '[閿欏洜 / 瀛︿範绗旇]'
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #630 at (l=63.0, t=1775.0, r=357.0, b=1817.0)px
+    |  | Text = '[绗旇宸查殢鏈瀛︿範鎻愪氦]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #631 at (l=63.0, t=1860.0, r=1017.0, b=1965.0)px
+    |  | Role = 'Button'
+    |  | Text = '[鎻愪氦鏈瀛︿範]'
+    |  | [Disabled]
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #744 at (l=63.0, t=2007.0, r=892.0, b=2070.0)px
+    |  | Text = '[涓嬫澶嶄範锛?026-10-23 路 鏍规嵁鏈琛ㄧ幇璋冩暣]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #634 at (l=63.0, t=2113.0, r=419.0, b=2218.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎵嬪姩璁板綍涓€閬撻敊棰榏'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #745 at (l=63.0, t=2271.0, r=455.0, b=2376.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎾ら攢鎴栨洿姝ｈ繖娆″畬鎴怾'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #655 at (l=63.0, t=358.0, r=399.0, b=419.0)px
+    |  | Text = '[鐣欎笅涓€浠藉涔犺瘉鎹甝'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #656 at (l=63.0, t=451.0, r=900.0, b=496.0)px
+    |  | Text = '[鏀寔澶氬紶鐓х墖銆傚浘鐗囦繚瀛樺湪璁惧鍐咃紝渚涘悗缁敊棰樹笌澶嶄範浣跨敤銆俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #657 at (l=63.0, t=528.0, r=1017.0, b=696.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = ''
+    |  | Focused = 'false'
+    |  | ImeAction = 'Done'
+    |  | InputText = ''
+    |  | IsEditable = 'true'
+    |  | Text = '[鍥剧墖璇存槑 / 浠ｇ爜璇存槑]'
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #668 at (l=95.0, t=760.0, r=158.0, b=823.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Checkbox'
+    |  | ToggleableState = 'Off'
+    |  | Actions = [OnClick, RequestFocus]
+    |  | MergeDescendants = 'true'
+    |  |-Node #669 at (l=189.0, t=760.0, r=494.0, b=823.0)px
+    |  | Text = '[杩欐鎻愪氦鏄姝'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #671 at (l=63.0, t=897.0, r=263.0, b=1002.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎷嶇収]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #674 at (l=284.0, t=897.0, r=629.0, b=1002.0)px
+    |    Focused = 'false'
+    |    Role = 'Button'
+    |    Text = '[閫夋嫨澶氬紶鍥剧墖]'
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |    MergeDescendants = 'true'
+    |-Node #355 at (l=0.0, t=1267.0, r=1080.0, b=1457.0)px
+    | IsContainer = 'true'
+    |  |-Node #357 at (l=42.0, t=1299.0, r=524.0, b=1425.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鏌ョ湅璁板綍]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #740 at (l=556.0, t=1299.0, r=1038.0, b=1425.0)px
+    |    Focused = 'false'
+    |    Role = 'Button'
+    |    Text = '[淇濆瓨绗旇]'
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |    MergeDescendants = 'true'
+    |-Node #739 at (l=0.0, t=110.0, r=1080.0, b=173.0)px
+      ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=0.0, range=0.0..0.0, steps=0)'
+      MergeDescendants = 'true'
+---
+Printing with useUnmergedTree = 'false'
+Node #697 at (l=0.0, t=0.0, r=840.0, b=1125.0)px
+ |-Node #698 at (l=0.0, t=0.0, r=840.0, b=1125.0)px
+   [IsDialog]
+    |-Node #699 at (l=0.0, t=0.0, r=840.0, b=1125.0)px
+      PaneTitle = 'Dialog'
+       |-Node #700 at (l=0.0, t=0.0, r=840.0, b=1125.0)px
+         IsContainer = 'true'
+          |-Node #703 at (l=63.0, t=63.0, r=560.0, b=154.0)px
+          | Text = '[璁颁綇瀹為檯鍋氬埌鍝噷]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node #705 at (l=63.0, t=196.0, r=777.0, b=873.0)px
+          | IsTraversalGroup = 'true'
+          | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+          | Actions = [ScrollBy, ScrollByOffset]
+          |  |-Node #706 at (l=63.0, t=196.0, r=777.0, b=379.0)px
+          |  | Text = '[鎸夊疄闄呭畬鎴愭儏鍐电‘璁わ紝涓嬫鐩存帴浠庤繖閲屾帴鐫€鍋氥€傝繖涓€姝ユ病鍋氱焊涔﹂灏卞～0锛涜繕涓嶇煡閬撲笅涓€棰樼紪鍙锋椂涓嶈缂栦竴涓€俔'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #707 at (l=63.0, t=379.0, r=777.0, b=474.0)px
+          |  | Text = '[瀹屾垚鍕鹃€夊彧閽堝褰撳墠绗?鑺傘€傚彧璇昏瑙ｆ椂涓嶈鍕炬暣鑺傚畬鎴愩€備繚瀛樺悗鑻ヨ繘鍏ヤ笅涓€鑺傦紝鍕鹃€変細鍙栨秷銆俔'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #708 at (l=63.0, t=474.0, r=777.0, b=642.0)px
+          |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+          |  | EditableText = '1'
+          |  | Focused = 'false'
+          |  | ImeAction = 'Done'
+          |  | InputText = '1'
+          |  | IsEditable = 'true'
+          |  | Text = '[鏈鏈€鍚庡畬鎴愮殑棰樺彿锛堟湭鍋氬～0锛塢'
+          |  | TextSelectionRange = 'TextRange(1, 1)'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #718 at (l=63.0, t=642.0, r=777.0, b=810.0)px
+          |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+          |  | EditableText = '1.2 p22'
+          |  | Focused = 'true'
+          |  | ImeAction = 'Done'
+          |  | InputText = '1.2 p22'
+          |  | IsEditable = 'true'
+          |  | Text = '[涓嬫鎺ョ潃璇荤殑绔犺妭 / 椤电爜 / 娈靛彞]'
+          |  | TextSelectionRange = 'TextRange(7, 7)'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, MagnifierPositionInRoot, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #728 at (l=63.0, t=810.0, r=777.0, b=873.0)px
+          |    Focused = 'false'
+          |    Role = 'Checkbox'
+          |    Text = '[鏈皬鑺傝瑙ｄ笌閰嶅缁冧範鍏ㄩ儴瀹屾垚]'
+          |    ToggleableState = 'Off'
+          |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |    MergeDescendants = 'true'
+          |-Node #733 at (l=345.0, t=947.0, r=556.0, b=1052.0)px
+          | Focused = 'false'
+          | Role = 'Button'
+          | Text = '[缁х画瀛︿範]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #736 at (l=577.0, t=947.0, r=777.0, b=1052.0)px
+            Role = 'Button'
+            Text = '[淇濆瓨涓€'
+            [Disabled]
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'
+	at cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme(NavigationTest.kt:85)
+	... 53 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme(NavigationTest.kt:80)
+	... 54 more
+
+cn.yanxu.study.TaskLargeFont206Test:
+Error in taskPageAtTwoTimesFontKeepsActionAndContentReachable(cn.yanxu.study.TaskLargeFont206Test):
+java.lang.RuntimeException: Intent in process cn.yanxu.study resolved to different process cn.yanxu.study.test: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=cn.yanxu.study.test/androidx.activity.ComponentActivity }
+	at android.app.Instrumentation.startActivitySync(Instrumentation.java:538)
+	at androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:422)
+	at androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:428)
+	at androidx.test.core.app.ActivityScenario.launchInternal(ActivityScenario.java:367)
+	at androidx.test.core.app.ActivityScenario.launch(ActivityScenario.java:203)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule.lambda$new$0(ActivityScenarioRule.java:77)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule$$ExternalSyntheticLambda2.get(D8$$SyntheticClass:0)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule.before(ActivityScenarioRule.java:112)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:50)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:565)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:370)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:439)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:369)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:413)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:368)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:426)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:367)
+	at androidx.compose.ui.test.EspressoLink.withStrategy(EspressoLink.android.kt:69)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:366)
+	at androidx.compose.ui.test.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:148)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:365)
+	at androidx.compose.ui.test.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:139)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:364)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:295)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2361)
+
+Error in landscapeTaskPageKeepsTaskAndActionOnFirstScreen(cn.yanxu.study.TaskLargeFont206Test):
+java.lang.RuntimeException: Intent in process cn.yanxu.study resolved to different process cn.yanxu.study.test: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=cn.yanxu.study.test/androidx.activity.ComponentActivity }
+	at android.app.Instrumentation.startActivitySync(Instrumentation.java:538)
+	at androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:422)
+	at androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:428)
+	at androidx.test.core.app.ActivityScenario.launchInternal(ActivityScenario.java:367)
+	at androidx.test.core.app.ActivityScenario.launch(ActivityScenario.java:203)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule.lambda$new$0(ActivityScenarioRule.java:77)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule$$ExternalSyntheticLambda2.get(D8$$SyntheticClass:0)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule.before(ActivityScenarioRule.java:112)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:50)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:565)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:370)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:439)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:369)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:413)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:368)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:426)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:367)
+	at androidx.compose.ui.test.EspressoLink.withStrategy(EspressoLink.android.kt:69)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:366)
+	at androidx.compose.ui.test.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:148)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:365)
+	at androidx.compose.ui.test.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:139)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:364)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:295)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2361)
+
+cn.yanxu.study.BookEntryDeviceTest:
+Error in savingTheBookmarkAgainDoesNotSkipTheNextSection(cn.yanxu.study.BookEntryDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.BookEntryDeviceTest.openBookEntry(BookEntryDeviceTest.kt:46)
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:80)
+
+Error in normalFinishDialogAdvancesBookSectionAndPlansNextOne(cn.yanxu.study.BookEntryDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.BookEntryDeviceTest.openBookEntry(BookEntryDeviceTest.kt:46)
+	at cn.yanxu.study.BookEntryDeviceTest.normalFinishDialogAdvancesBookSectionAndPlansNextOne(BookEntryDeviceTest.kt:53)
+
+cn.yanxu.study.StudyFlowDeviceTest:..
+cn.yanxu.study.RestoreFailureUiDeviceTest:.
+Error in restoreFailureClosesConfirmShowsReasonAndAllowsReselect(cn.yanxu.study.RestoreFailureUiDeviceTest):
+java.lang.AssertionError: 鐐瑰畨鍏ㄥ壇鏈?1792638940879 鍚庢病鏈夊嚭鐜般€屾仮澶嶅浠斤紵銆嶃€傛渶杩戝け璐ワ細瀵硅瘽妗嗕繚瀛?鏃犳硶璇诲啓鏂囦欢锛岃妫€鏌ユ枃浠舵槸鍚﹀瓨鍦ㄣ€佽闂潈闄愬拰璁惧鍓╀綑绌洪棿 @ 2026-10-22T03:15:42
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.openSafetyCopy(RestoreFailureUiDeviceTest.kt:106)
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.restoreFailureClosesConfirmShowsReasonAndAllowsReselect(RestoreFailureUiDeviceTest.kt:337)
+	... 55 trimmed
+Caused by: java.lang.AssertionError: 鐣岄潰涓婃壘涓嶅埌銆屾仮澶嶅浠斤紵銆嶏紱褰撳墠璇箟鏍戯細
+Printing with useUnmergedTree = 'false'
+Node #2204 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+ |-Node #2205 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+   IsContainer = 'true'
+    |-Node #2378 at (l=0.0, t=136.0, r=1080.0, b=2067.0)px
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@7c9cb39'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=4399.0, maxValue=4499.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #2539 at (l=63.0, t=-200.0, r=315.0, b=-139.0)px
+    |  | Text = '[璇嗗埆绾犻敊璇嶅吀]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2540 at (l=63.0, t=-107.0, r=1017.0, b=-12.0)px
+    |  | Text = '[浠庝綘鏄庣‘鐨勬牎姝ｅ舰鎴愪功鍚?鏈鍊欓€夛紱鍙浛鎹㈢‘瀹氱殑璇嶏紝涓嶈嚜鍔ㄦ敼鏁板瓧鎴栧叕寮忕鍙凤紝鍘熷璇嗗埆淇濈暀銆俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2541 at (l=63.0, t=20.0, r=993.0, b=65.0)px
+    |  | Text = '[杩樻病鏈夎瘝鏉°€傚鍏ヨ琛ㄦ垨鏍℃棰樺共鍚庯紝鍙互鎶婄‘璁よ繃鐨勫啓娉曞姞杩涙潵銆俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2543 at (l=63.0, t=97.0, r=529.0, b=265.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = ''
+    |  | Focused = 'false'
+    |  | ImeAction = 'Done'
+    |  | InputText = ''
+    |  | IsEditable = 'true'
+    |  | Text = '[鍘熻瘑鍒玗'
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2553 at (l=550.0, t=97.0, r=1017.0, b=265.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = ''
+    |  | Focused = 'false'
+    |  | ImeAction = 'Done'
+    |  | InputText = ''
+    |  | IsEditable = 'true'
+    |  | Text = '[姝ｇ‘鍐欐硶]'
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2563 at (l=63.0, t=308.0, r=274.0, b=413.0)px
+    |  | Role = 'Button'
+    |  | Text = '[鍔犲叆璇嶅吀]'
+    |  | [Disabled]
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2566 at (l=63.0, t=455.0, r=801.0, b=497.0)px
+    |  | Text = '[璇嶅吀鍙湪鏈満浣跨敤锛岄殢瀛︿範 ZIP 澶囦唤锛涗笉浼氫笂浼犲埌妯″瀷銆俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2568 at (l=63.0, t=560.0, r=357.0, b=621.0)px
+    |  | Text = '[鏁版嵁澶囦唤涓庢仮澶峕'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2569 at (l=63.0, t=653.0, r=1017.0, b=798.0)px
+    |  | Text = '[ZIP鍖呭惈瀹屾暣瀛︿範妗ｆ銆侀鍥俱€丳DF 鍘熶欢銆佸璇濇枃瀛椾笌浼氳瘽闄勪欢锛涘瘑閽ヤ笉杩涘叆 ZIP銆傛仮澶嶅墠鏍￠獙鐗堟湰銆佹枃浠惰矾寰勫拰SHA-256锛屽苟淇濈暀鎭㈠鍓嶅畨鍏ㄥ壇鏈€俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2570 at (l=63.0, t=841.0, r=482.0, b=946.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[瀵煎嚭瀹屾暣 ZIP 澶囦唤]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2573 at (l=63.0, t=999.0, r=517.0, b=1104.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[閫夋嫨澶囦唤骞堕瑙堟仮澶峕'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2576 at (l=63.0, t=1146.0, r=1017.0, b=1707.0)px
+    |  | IsContainer = 'true'
+    |  |  |-Node #2579 at (l=116.0, t=1199.0, r=368.0, b=1260.0)px
+    |  |  | Text = '[澶囦唤鍋ュ悍妫€鏌'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #2580 at (l=116.0, t=1286.0, r=643.0, b=1331.0)px
+    |  |  | Text = '[杩樻病鏈夎褰曞埌鎴愬姛鍐欏叆璁惧澶栫殑澶囦唤銆俔'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #2581 at (l=116.0, t=1357.0, r=964.0, b=1502.0)px
+    |  |  | Text = '[鍙妫€鏌ョ敤鎴烽€夊畾鐨?ZIP锛氭牳瀵?checksums.json銆乨ata.json 鍜岄檮浠舵竻鍗曪紝妫€鏌ュ悗绔嬪嵆閲婃斁涓存椂棰勮锛涗笉浼氭仮澶嶈鐩栧綋鍓嶆暟鎹€俔'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #2582 at (l=116.0, t=1539.0, r=642.0, b=1644.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Button'
+    |  |    Text = '[閫夋嫨澶囦唤鏂囦欢鍋氬彧璇绘鏌'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #2585 at (l=63.0, t=1739.0, r=1017.0, b=1887.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎭㈠鍓嶅畨鍏ㄥ壇鏈細2026-10-22T03:15:42 路 1792638942749]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2612 at (l=63.0, t=1919.0, r=1017.0, b=2067.0)px
+    |    Focused = 'false'
+    |    Role = 'Button'
+    |    Text = '[鎭㈠鍓嶅畨鍏ㄥ壇鏈細2026-10-22T03:15:40 路 1792638940879]'
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |    MergeDescendants = 'true'
+    |-Node #2278 at (l=0.0, t=2067.0, r=1080.0, b=2340.0)px
+      IsContainer = 'true'
+       |-Node #2279 at (l=0.0, t=2067.0, r=1080.0, b=2277.0)px
+         [SelectableGroup]
+          |-Node #2280 at (l=0.0, t=2067.0, r=255.0, b=2277.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[浠婃棩]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #2289 at (l=276.0, t=2067.0, r=530.0, b=2277.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[璁″垝]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #2298 at (l=551.0, t=2067.0, r=805.0, b=2277.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[澶嶇洏]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #2307 at (l=826.0, t=2067.0, r=1080.0, b=2277.0)px
+            Focused = 'false'
+            Role = 'Tab'
+            Selected = 'true'
+            Text = '[鎴戠殑]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:80)
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText$default(RestoreFailureUiDeviceTest.kt:71)
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.openSafetyCopy(RestoreFailureUiDeviceTest.kt:103)
+	... 57 more
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:73)
+	... 59 more
+
+
+Time: 243.222
+There were 6 failures:
+1) onboardingTimerNavigationAndTheme(cn.yanxu.study.NavigationTest)
+java.lang.AssertionError: Learning result was not shown:
+Printing with useUnmergedTree = 'false'
+Node #1 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+ |-Node #2 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+   IsContainer = 'true'
+    |-Node #351 at (l=43.0, t=147.0, r=148.0, b=252.0)px
+    | ContentDescription = '[杩斿洖]'
+    | Focused = 'false'
+    | Role = 'Button'
+    | Actions = [OnClick, RequestFocus]
+    | MergeDescendants = 'true'
+    |-Node #353 at (l=158.0, t=168.0, r=326.0, b=229.0)px
+    | Text = '[瀛︿範浠诲姟]'
+    | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |-Node #354 at (l=0.0, t=262.0, r=1080.0, b=1267.0)px
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@728e1b7'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=6494.0, maxValue=6594.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #573 at (l=63.0, t=-169.0, r=315.0, b=-108.0)px
+    |  | Text = '[璁板綍缁冧範缁撴灉]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #748 at (l=63.0, t=-76.0, r=1017.0, b=76.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎷胯捣绗旂殑閭ｄ竴鍒伙紝浠婂ぉ宸茬粡鍜屼竴鐩寸瓑寰呬笉鍚屼簡銆? 榧撳姳 路 鐐逛竴涓嬫崲涓€鍙?路 杩樻湁99鍙ユ病鐪嬭繃]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #574 at (l=63.0, t=108.0, r=393.0, b=171.0)px
+    |  | Text = '[鍩虹棰樻纭巼 0%]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #575 at (l=37.0, t=208.0, r=1043.0, b=324.0)px
+    |  | Focused = 'false'
+    |  | ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=0.0, range=0.0..100.0, steps=19)'
+    |  | Actions = [RequestFocus, SetProgress]
+    |  | MergeDescendants = 'true'
+    |  |-Node #580 at (l=63.0, t=361.0, r=427.0, b=414.0)px
+    |  | Text = '[浣犳槸鍚﹁兘澶熺嫭绔嬪畬鎴愶紵]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #581 at (l=63.0, t=446.0, r=1017.0, b=1038.0)px
+    |  | [SelectableGroup]
+    |  |  |-Node #582 at (l=63.0, t=446.0, r=1017.0, b=582.0)px
+    |  |  | IsContainer = 'true'
+    |  |  |  |-Node #583 at (l=63.0, t=446.0, r=1017.0, b=582.0)px
+    |  |  |    Focused = 'false'
+    |  |  |    Role = 'RadioButton'
+    |  |  |    Selected = 'true'
+    |  |  |    Text = '[鍏ㄩ儴鐙珛瀹屾垚]'
+    |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |-Node #586 at (l=63.0, t=598.0, r=1017.0, b=734.0)px
+    |  |  | IsContainer = 'true'
+    |  |  |  |-Node #587 at (l=63.0, t=598.0, r=1017.0, b=734.0)px
+    |  |  |    Focused = 'false'
+    |  |  |    Role = 'RadioButton'
+    |  |  |    Selected = 'false'
+    |  |  |    Text = '[閮ㄥ垎鍊熷姪鎻愮ず]'
+    |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |-Node #590 at (l=63.0, t=750.0, r=1017.0, b=886.0)px
+    |  |  | IsContainer = 'true'
+    |  |  |  |-Node #591 at (l=63.0, t=750.0, r=1017.0, b=886.0)px
+    |  |  |    Focused = 'false'
+    |  |  |    Role = 'RadioButton'
+    |  |  |    Selected = 'false'
+    |  |  |    Text = '[鐪嬬瓟妗堟墠瀹屾垚]'
+    |  |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |-Node #594 at (l=63.0, t=902.0, r=1017.0, b=1038.0)px
+    |  |    IsContainer = 'true'
+    |  |     |-Node #595 at (l=63.0, t=902.0, r=1017.0, b=1038.0)px
+    |  |       Focused = 'false'
+    |  |       Role = 'RadioButton'
+    |  |       Selected = 'false'
+    |  |       Text = '[杩樻病鏈夊浼歖'
+    |  |       Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |       MergeDescendants = 'true'
+    |  |-Node #598 at (l=63.0, t=1070.0, r=851.0, b=1196.0)px
+    |  | HorizontalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+    |  | IsTraversalGroup = 'true'
+    |  | Actions = [ScrollBy, ScrollByOffset]
+    |  |  |-Node #599 at (l=63.0, t=1091.0, r=221.0, b=1175.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'true'
+    |  |  | Text = '[鍩虹]'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #603 at (l=237.0, t=1091.0, r=431.0, b=1175.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[璁＄畻棰榏'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #607 at (l=447.0, t=1091.0, r=641.0, b=1175.0)px
+    |  |  | Focused = 'false'
+    |  |  | Role = 'Checkbox'
+    |  |  | Selected = 'false'
+    |  |  | Text = '[绠楁硶棰榏'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |  | MergeDescendants = 'true'
+    |  |  |-Node #611 at (l=657.0, t=1091.0, r=851.0, b=1175.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Checkbox'
+    |  |    Selected = 'false'
+    |  |    Text = '[缁煎悎棰榏'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #616 at (l=63.0, t=1239.0, r=1017.0, b=1344.0)px
+    |  | ContentDescription = '[鏀惰捣琛ュ厖绾歌川瀛︿範璁板綍锛堝彲閫夛級]'
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[琛ュ厖绾歌川瀛︿範璁板綍锛堝彲閫夛級]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #687 at (l=63.0, t=1354.0, r=1017.0, b=1522.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = 'Paper practice checked'
+    |  | Focused = 'false'
+    |  | ImeAction = 'Default'
+    |  | InputText = 'Paper practice checked'
+    |  | IsEditable = 'true'
+    |  | Text = '[瀛︿範浜у嚭 / 鏃犵収鐗囪鏄嶿'
+    |  | TextSelectionRange = 'TextRange(22, 22)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #620 at (l=63.0, t=1575.0, r=1017.0, b=1743.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = ''
+    |  | Focused = 'false'
+    |  | ImeAction = 'Default'
+    |  | InputText = ''
+    |  | IsEditable = 'true'
+    |  | Text = '[閿欏洜 / 瀛︿範绗旇]'
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #630 at (l=63.0, t=1775.0, r=357.0, b=1817.0)px
+    |  | Text = '[绗旇宸查殢鏈瀛︿範鎻愪氦]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #631 at (l=63.0, t=1860.0, r=1017.0, b=1965.0)px
+    |  | Role = 'Button'
+    |  | Text = '[鎻愪氦鏈瀛︿範]'
+    |  | [Disabled]
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #744 at (l=63.0, t=2007.0, r=892.0, b=2070.0)px
+    |  | Text = '[涓嬫澶嶄範锛?026-10-23 路 鏍规嵁鏈琛ㄧ幇璋冩暣]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #634 at (l=63.0, t=2113.0, r=419.0, b=2218.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎵嬪姩璁板綍涓€閬撻敊棰榏'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #745 at (l=63.0, t=2271.0, r=455.0, b=2376.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎾ら攢鎴栨洿姝ｈ繖娆″畬鎴怾'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #655 at (l=63.0, t=358.0, r=399.0, b=419.0)px
+    |  | Text = '[鐣欎笅涓€浠藉涔犺瘉鎹甝'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #656 at (l=63.0, t=451.0, r=900.0, b=496.0)px
+    |  | Text = '[鏀寔澶氬紶鐓х墖銆傚浘鐗囦繚瀛樺湪璁惧鍐咃紝渚涘悗缁敊棰樹笌澶嶄範浣跨敤銆俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #657 at (l=63.0, t=528.0, r=1017.0, b=696.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = ''
+    |  | Focused = 'false'
+    |  | ImeAction = 'Done'
+    |  | InputText = ''
+    |  | IsEditable = 'true'
+    |  | Text = '[鍥剧墖璇存槑 / 浠ｇ爜璇存槑]'
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #668 at (l=95.0, t=760.0, r=158.0, b=823.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Checkbox'
+    |  | ToggleableState = 'Off'
+    |  | Actions = [OnClick, RequestFocus]
+    |  | MergeDescendants = 'true'
+    |  |-Node #669 at (l=189.0, t=760.0, r=494.0, b=823.0)px
+    |  | Text = '[杩欐鎻愪氦鏄姝'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #671 at (l=63.0, t=897.0, r=263.0, b=1002.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎷嶇収]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #674 at (l=284.0, t=897.0, r=629.0, b=1002.0)px
+    |    Focused = 'false'
+    |    Role = 'Button'
+    |    Text = '[閫夋嫨澶氬紶鍥剧墖]'
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |    MergeDescendants = 'true'
+    |-Node #355 at (l=0.0, t=1267.0, r=1080.0, b=1457.0)px
+    | IsContainer = 'true'
+    |  |-Node #357 at (l=42.0, t=1299.0, r=524.0, b=1425.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鏌ョ湅璁板綍]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #740 at (l=556.0, t=1299.0, r=1038.0, b=1425.0)px
+    |    Focused = 'false'
+    |    Role = 'Button'
+    |    Text = '[淇濆瓨绗旇]'
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |    MergeDescendants = 'true'
+    |-Node #739 at (l=0.0, t=110.0, r=1080.0, b=173.0)px
+      ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=0.0, range=0.0..0.0, steps=0)'
+      MergeDescendants = 'true'
+---
+Printing with useUnmergedTree = 'false'
+Node #697 at (l=0.0, t=0.0, r=840.0, b=1125.0)px
+ |-Node #698 at (l=0.0, t=0.0, r=840.0, b=1125.0)px
+   [IsDialog]
+    |-Node #699 at (l=0.0, t=0.0, r=840.0, b=1125.0)px
+      PaneTitle = 'Dialog'
+       |-Node #700 at (l=0.0, t=0.0, r=840.0, b=1125.0)px
+         IsContainer = 'true'
+          |-Node #703 at (l=63.0, t=63.0, r=560.0, b=154.0)px
+          | Text = '[璁颁綇瀹為檯鍋氬埌鍝噷]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |-Node #705 at (l=63.0, t=196.0, r=777.0, b=873.0)px
+          | IsTraversalGroup = 'true'
+          | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=0.0, reverseScrolling=false)'
+          | Actions = [ScrollBy, ScrollByOffset]
+          |  |-Node #706 at (l=63.0, t=196.0, r=777.0, b=379.0)px
+          |  | Text = '[鎸夊疄闄呭畬鎴愭儏鍐电‘璁わ紝涓嬫鐩存帴浠庤繖閲屾帴鐫€鍋氥€傝繖涓€姝ユ病鍋氱焊涔﹂灏卞～0锛涜繕涓嶇煡閬撲笅涓€棰樼紪鍙锋椂涓嶈缂栦竴涓€俔'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #707 at (l=63.0, t=379.0, r=777.0, b=474.0)px
+          |  | Text = '[瀹屾垚鍕鹃€夊彧閽堝褰撳墠绗?鑺傘€傚彧璇昏瑙ｆ椂涓嶈鍕炬暣鑺傚畬鎴愩€備繚瀛樺悗鑻ヨ繘鍏ヤ笅涓€鑺傦紝鍕鹃€変細鍙栨秷銆俔'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+          |  |-Node #708 at (l=63.0, t=474.0, r=777.0, b=642.0)px
+          |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+          |  | EditableText = '1'
+          |  | Focused = 'false'
+          |  | ImeAction = 'Done'
+          |  | InputText = '1'
+          |  | IsEditable = 'true'
+          |  | Text = '[鏈鏈€鍚庡畬鎴愮殑棰樺彿锛堟湭鍋氬～0锛塢'
+          |  | TextSelectionRange = 'TextRange(1, 1)'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #718 at (l=63.0, t=642.0, r=777.0, b=810.0)px
+          |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+          |  | EditableText = '1.2 p22'
+          |  | Focused = 'true'
+          |  | ImeAction = 'Done'
+          |  | InputText = '1.2 p22'
+          |  | IsEditable = 'true'
+          |  | Text = '[涓嬫鎺ョ潃璇荤殑绔犺妭 / 椤电爜 / 娈靛彞]'
+          |  | TextSelectionRange = 'TextRange(7, 7)'
+          |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, MagnifierPositionInRoot, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+          |  | MergeDescendants = 'true'
+          |  |-Node #728 at (l=63.0, t=810.0, r=777.0, b=873.0)px
+          |    Focused = 'false'
+          |    Role = 'Checkbox'
+          |    Text = '[鏈皬鑺傝瑙ｄ笌閰嶅缁冧範鍏ㄩ儴瀹屾垚]'
+          |    ToggleableState = 'Off'
+          |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          |    MergeDescendants = 'true'
+          |-Node #733 at (l=345.0, t=947.0, r=556.0, b=1052.0)px
+          | Focused = 'false'
+          | Role = 'Button'
+          | Text = '[缁х画瀛︿範]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #736 at (l=577.0, t=947.0, r=777.0, b=1052.0)px
+            Role = 'Button'
+            Text = '[淇濆瓨涓€'
+            [Disabled]
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'
+	at cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme(NavigationTest.kt:85)
+	... 53 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme(NavigationTest.kt:80)
+	... 54 more
+2) taskPageAtTwoTimesFontKeepsActionAndContentReachable(cn.yanxu.study.TaskLargeFont206Test)
+java.lang.RuntimeException: Intent in process cn.yanxu.study resolved to different process cn.yanxu.study.test: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=cn.yanxu.study.test/androidx.activity.ComponentActivity }
+	at android.app.Instrumentation.startActivitySync(Instrumentation.java:538)
+	at androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:422)
+	at androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:428)
+	at androidx.test.core.app.ActivityScenario.launchInternal(ActivityScenario.java:367)
+	at androidx.test.core.app.ActivityScenario.launch(ActivityScenario.java:203)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule.lambda$new$0(ActivityScenarioRule.java:77)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule$$ExternalSyntheticLambda2.get(D8$$SyntheticClass:0)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule.before(ActivityScenarioRule.java:112)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:50)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:565)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:370)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:439)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:369)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:413)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:368)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:426)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:367)
+	at androidx.compose.ui.test.EspressoLink.withStrategy(EspressoLink.android.kt:69)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:366)
+	at androidx.compose.ui.test.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:148)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:365)
+	at androidx.compose.ui.test.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:139)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:364)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:295)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2361)
+3) landscapeTaskPageKeepsTaskAndActionOnFirstScreen(cn.yanxu.study.TaskLargeFont206Test)
+java.lang.RuntimeException: Intent in process cn.yanxu.study resolved to different process cn.yanxu.study.test: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=cn.yanxu.study.test/androidx.activity.ComponentActivity }
+	at android.app.Instrumentation.startActivitySync(Instrumentation.java:538)
+	at androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:422)
+	at androidx.test.core.app.InstrumentationActivityInvoker.startActivity(InstrumentationActivityInvoker.java:428)
+	at androidx.test.core.app.ActivityScenario.launchInternal(ActivityScenario.java:367)
+	at androidx.test.core.app.ActivityScenario.launch(ActivityScenario.java:203)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule.lambda$new$0(ActivityScenarioRule.java:77)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule$$ExternalSyntheticLambda2.get(D8$$SyntheticClass:0)
+	at androidx.test.ext.junit.rules.ActivityScenarioRule.before(ActivityScenarioRule.java:112)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:50)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1$evaluate$1.invoke(AndroidComposeTestRule.android.kt:295)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.withDisposableContent(ComposeUiTest.android.kt:565)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1$1.invoke(ComposeUiTest.android.kt:370)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withComposeIdlingResource(ComposeUiTest.android.kt:439)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withComposeIdlingResource(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1$1.invoke(ComposeUiTest.android.kt:369)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withWindowRecomposer(ComposeUiTest.android.kt:413)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withWindowRecomposer(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1$1.invoke(ComposeUiTest.android.kt:368)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.withTestCoroutines(ComposeUiTest.android.kt:426)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.access$withTestCoroutines(ComposeUiTest.android.kt:235)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1$1.invoke(ComposeUiTest.android.kt:367)
+	at androidx.compose.ui.test.EspressoLink.withStrategy(EspressoLink.android.kt:69)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1$1.invoke(ComposeUiTest.android.kt:366)
+	at androidx.compose.ui.test.IdlingResourceRegistry.withRegistry(IdlingResourceRegistry.jvm.kt:148)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$runTest$1.invoke(ComposeUiTest.android.kt:365)
+	at androidx.compose.ui.test.ComposeRootRegistry.withRegistry(ComposeRootRegistry.android.kt:139)
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment.runTest(ComposeUiTest.android.kt:364)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule$apply$1.evaluate(AndroidComposeTestRule.android.kt:295)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:67)
+	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:58)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:446)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2361)
+4) savingTheBookmarkAgainDoesNotSkipTheNextSection(cn.yanxu.study.BookEntryDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.BookEntryDeviceTest.openBookEntry(BookEntryDeviceTest.kt:46)
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:80)
+5) normalFinishDialogAdvancesBookSectionAndPlansNextOne(cn.yanxu.study.BookEntryDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.BookEntryDeviceTest.openBookEntry(BookEntryDeviceTest.kt:46)
+	at cn.yanxu.study.BookEntryDeviceTest.normalFinishDialogAdvancesBookSectionAndPlansNextOne(BookEntryDeviceTest.kt:53)
+6) restoreFailureClosesConfirmShowsReasonAndAllowsReselect(cn.yanxu.study.RestoreFailureUiDeviceTest)
+java.lang.AssertionError: 鐐瑰畨鍏ㄥ壇鏈?1792638940879 鍚庢病鏈夊嚭鐜般€屾仮澶嶅浠斤紵銆嶃€傛渶杩戝け璐ワ細瀵硅瘽妗嗕繚瀛?鏃犳硶璇诲啓鏂囦欢锛岃妫€鏌ユ枃浠舵槸鍚﹀瓨鍦ㄣ€佽闂潈闄愬拰璁惧鍓╀綑绌洪棿 @ 2026-10-22T03:15:42
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.openSafetyCopy(RestoreFailureUiDeviceTest.kt:106)
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.restoreFailureClosesConfirmShowsReasonAndAllowsReselect(RestoreFailureUiDeviceTest.kt:337)
+	... 55 trimmed
+Caused by: java.lang.AssertionError: 鐣岄潰涓婃壘涓嶅埌銆屾仮澶嶅浠斤紵銆嶏紱褰撳墠璇箟鏍戯細
+Printing with useUnmergedTree = 'false'
+Node #2204 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+ |-Node #2205 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+   IsContainer = 'true'
+    |-Node #2378 at (l=0.0, t=136.0, r=1080.0, b=2067.0)px
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@7c9cb39'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=4399.0, maxValue=4499.0, reverseScrolling=false)'
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+    |  |-Node #2539 at (l=63.0, t=-200.0, r=315.0, b=-139.0)px
+    |  | Text = '[璇嗗埆绾犻敊璇嶅吀]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2540 at (l=63.0, t=-107.0, r=1017.0, b=-12.0)px
+    |  | Text = '[浠庝綘鏄庣‘鐨勬牎姝ｅ舰鎴愪功鍚?鏈鍊欓€夛紱鍙浛鎹㈢‘瀹氱殑璇嶏紝涓嶈嚜鍔ㄦ敼鏁板瓧鎴栧叕寮忕鍙凤紝鍘熷璇嗗埆淇濈暀銆俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2541 at (l=63.0, t=20.0, r=993.0, b=65.0)px
+    |  | Text = '[杩樻病鏈夎瘝鏉°€傚鍏ヨ琛ㄦ垨鏍℃棰樺共鍚庯紝鍙互鎶婄‘璁よ繃鐨勫啓娉曞姞杩涙潵銆俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2543 at (l=63.0, t=97.0, r=529.0, b=265.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = ''
+    |  | Focused = 'false'
+    |  | ImeAction = 'Done'
+    |  | InputText = ''
+    |  | IsEditable = 'true'
+    |  | Text = '[鍘熻瘑鍒玗'
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2553 at (l=550.0, t=97.0, r=1017.0, b=265.0)px
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+    |  | EditableText = ''
+    |  | Focused = 'false'
+    |  | ImeAction = 'Done'
+    |  | InputText = ''
+    |  | IsEditable = 'true'
+    |  | Text = '[姝ｇ‘鍐欐硶]'
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2563 at (l=63.0, t=308.0, r=274.0, b=413.0)px
+    |  | Role = 'Button'
+    |  | Text = '[鍔犲叆璇嶅吀]'
+    |  | [Disabled]
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2566 at (l=63.0, t=455.0, r=801.0, b=497.0)px
+    |  | Text = '[璇嶅吀鍙湪鏈満浣跨敤锛岄殢瀛︿範 ZIP 澶囦唤锛涗笉浼氫笂浼犲埌妯″瀷銆俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2568 at (l=63.0, t=560.0, r=357.0, b=621.0)px
+    |  | Text = '[鏁版嵁澶囦唤涓庢仮澶峕'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2569 at (l=63.0, t=653.0, r=1017.0, b=798.0)px
+    |  | Text = '[ZIP鍖呭惈瀹屾暣瀛︿範妗ｆ銆侀鍥俱€丳DF 鍘熶欢銆佸璇濇枃瀛椾笌浼氳瘽闄勪欢锛涘瘑閽ヤ笉杩涘叆 ZIP銆傛仮澶嶅墠鏍￠獙鐗堟湰銆佹枃浠惰矾寰勫拰SHA-256锛屽苟淇濈暀鎭㈠鍓嶅畨鍏ㄥ壇鏈€俔'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |-Node #2570 at (l=63.0, t=841.0, r=482.0, b=946.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[瀵煎嚭瀹屾暣 ZIP 澶囦唤]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2573 at (l=63.0, t=999.0, r=517.0, b=1104.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[閫夋嫨澶囦唤骞堕瑙堟仮澶峕'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2576 at (l=63.0, t=1146.0, r=1017.0, b=1707.0)px
+    |  | IsContainer = 'true'
+    |  |  |-Node #2579 at (l=116.0, t=1199.0, r=368.0, b=1260.0)px
+    |  |  | Text = '[澶囦唤鍋ュ悍妫€鏌'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #2580 at (l=116.0, t=1286.0, r=643.0, b=1331.0)px
+    |  |  | Text = '[杩樻病鏈夎褰曞埌鎴愬姛鍐欏叆璁惧澶栫殑澶囦唤銆俔'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #2581 at (l=116.0, t=1357.0, r=964.0, b=1502.0)px
+    |  |  | Text = '[鍙妫€鏌ョ敤鎴烽€夊畾鐨?ZIP锛氭牳瀵?checksums.json銆乨ata.json 鍜岄檮浠舵竻鍗曪紝妫€鏌ュ悗绔嬪嵆閲婃斁涓存椂棰勮锛涗笉浼氭仮澶嶈鐩栧綋鍓嶆暟鎹€俔'
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+    |  |  |-Node #2582 at (l=116.0, t=1539.0, r=642.0, b=1644.0)px
+    |  |    Focused = 'false'
+    |  |    Role = 'Button'
+    |  |    Text = '[閫夋嫨澶囦唤鏂囦欢鍋氬彧璇绘鏌'
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  |    MergeDescendants = 'true'
+    |  |-Node #2585 at (l=63.0, t=1739.0, r=1017.0, b=1887.0)px
+    |  | Focused = 'false'
+    |  | Role = 'Button'
+    |  | Text = '[鎭㈠鍓嶅畨鍏ㄥ壇鏈細2026-10-22T03:15:42 路 1792638942749]'
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |  | MergeDescendants = 'true'
+    |  |-Node #2612 at (l=63.0, t=1919.0, r=1017.0, b=2067.0)px
+    |    Focused = 'false'
+    |    Role = 'Button'
+    |    Text = '[鎭㈠鍓嶅畨鍏ㄥ壇鏈細2026-10-22T03:15:40 路 1792638940879]'
+    |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    |    MergeDescendants = 'true'
+    |-Node #2278 at (l=0.0, t=2067.0, r=1080.0, b=2340.0)px
+      IsContainer = 'true'
+       |-Node #2279 at (l=0.0, t=2067.0, r=1080.0, b=2277.0)px
+         [SelectableGroup]
+          |-Node #2280 at (l=0.0, t=2067.0, r=255.0, b=2277.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[浠婃棩]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #2289 at (l=276.0, t=2067.0, r=530.0, b=2277.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[璁″垝]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #2298 at (l=551.0, t=2067.0, r=805.0, b=2277.0)px
+          | Focused = 'false'
+          | Role = 'Tab'
+          | Selected = 'false'
+          | Text = '[澶嶇洏]'
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+          | MergeDescendants = 'true'
+          |-Node #2307 at (l=826.0, t=2067.0, r=1080.0, b=2277.0)px
+            Focused = 'false'
+            Role = 'Tab'
+            Selected = 'true'
+            Text = '[鎴戠殑]'
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+            MergeDescendants = 'true'
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:80)
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText$default(RestoreFailureUiDeviceTest.kt:71)
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.openSafetyCopy(RestoreFailureUiDeviceTest.kt:103)
+	... 57 more
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:73)
+	... 59 more
+
+FAILURES!!!
+Tests run: 9,  Failures: 6
+
+
+
