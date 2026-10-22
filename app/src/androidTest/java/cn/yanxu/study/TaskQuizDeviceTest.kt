@@ -3,9 +3,11 @@ package cn.yanxu.study
 import android.os.Build
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import cn.yanxu.study.data.*
+import cn.yanxu.study.ui.StudyViewModel
 import java.time.LocalDate
 import kotlinx.coroutines.*
 import org.junit.*
@@ -25,13 +27,22 @@ class TaskQuizDeviceTest {
             app.repository.saveProfile(s.profile.copy(startDate=LocalDate.now().toString(),onboarded=true),s.goal)
             app.repository.dao.putAvailability((1..7).map{StudyAvailability("quiz-$it",it,0,1440)})
         }
-        ActivityScenario.launch(MainActivity::class.java).use {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             rule.waitUntil(30000){rule.onAllNodesWithText("把今天，学扎实。").fetchSemanticsNodes().isNotEmpty()}
-            val task=runBlocking(Dispatchers.IO){app.repository.snapshot().tasks.first{it.date==LocalDate.now().toString() && it.nodeId.startsWith("math")}}
+            // 首页「做5道题」打开的是当天最早的未完成任务，不是数据库里第一条数学任务。
+            val task=runBlocking(Dispatchers.IO){app.repository.snapshot().focusedTodayTask()}
             val heading=cn.yanxu.study.engine.StudyMaterials.focusHeading(task.customSource,task.title).first
             runBlocking(Dispatchers.IO){app.repository.bindSampleQuiz(task,"今天的数学知识点")}
-            rule.waitUntil(10000){runBlocking(Dispatchers.IO){app.repository.questions(app.repository.snapshot(),task).size==5}}
-            Thread.sleep(500);rule.waitForIdle()
+            scenario.onActivity { ViewModelProvider(it)[StudyViewModel::class.java].refresh() }
+            rule.waitUntil(15000){
+                var ready=false
+                scenario.onActivity { activity ->
+                    val bound=ViewModelProvider(activity)[StudyViewModel::class.java].state.value?.record<TaskQuizBinding>("task-quiz:${task.id}")
+                    ready=bound?.questions?.firstOrNull()?.id?.startsWith("bound:")==true
+                }
+                ready
+            }
+            rule.waitForIdle()
             fun openQuiz(direct:Boolean=false) {
                 if(direct) {
                     // 首页主任务卡用短标题；按实际入口“做5道题”定位，不依赖完整标题。
@@ -44,10 +55,10 @@ class TaskQuizDeviceTest {
             val questions=runBlocking(Dispatchers.IO){app.repository.questions(app.repository.snapshot(),task)}
             questions.forEachIndexed { index,q->
                 rule.onNodeWithText("正确答案："+q.answers.joinToString("、"){('A'+it).toString()}).assertDoesNotExist()
-                q.answers.forEach { answer->rule.onNodeWithText("${'A'+answer}. ${q.options[answer]}").performScrollTo().performClick() }
+                q.answers.forEach { answer-> tapListed("${'A'+answer}. ${q.options[answer]}") }
                 if(index<4)rule.onNodeWithText("下一题").performClick()
             }
-            rule.onNodeWithText("独立完成，未参考答案").performScrollTo().performClick()
+            tapListed("独立完成，未参考答案")
             rule.waitForIdle()
             rule.onNodeWithText("提交测验").assertIsEnabled().performClick()
             try {
@@ -82,6 +93,22 @@ class TaskQuizDeviceTest {
             // 同步修正（2.0.5）：F09 统一入口后进入任务页即自动计时，状态为“学习中”而非“未开始”。
             assertEquals("学习中",snapshot.tasks.first{it.id==task.id}.status)
         }
+    }
+
+    /** 选项在测验对话框的懒列表里。先等到真实文案出现或被滚出来，再点这一行。 */
+    private fun tapListed(label: String) {
+        val matcher = hasText(label, substring = true)
+        rule.waitUntil(15000) {
+            val lists = rule.onAllNodes(hasScrollToIndexAction())
+            val revealed = lists.fetchSemanticsNodes().indices.reversed().any { index ->
+                runCatching { lists[index].performScrollToNode(matcher) }.isSuccess
+            }
+            revealed || rule.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
+        }
+        rule.waitForIdle()
+        val clickable = rule.onAllNodes(matcher and hasClickAction())
+        if (clickable.fetchSemanticsNodes().isNotEmpty()) clickable.onFirst().performClick()
+        else rule.onNode(matcher).performClick()
     }
 }
 

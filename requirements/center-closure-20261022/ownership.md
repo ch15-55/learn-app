@@ -32,7 +32,11 @@
 | `app/src/test/java/cn/yanxu/study/engine/Deep1711RulesTest.kt` | **中心** | 指名订正按重建后的解析核对，旧错句仍须不出现 |
 | `app/src/androidTest/**/RestoreFailureUiDeviceTest.kt` | **中心** | 重选仍用真实触摸和原来的副本 ID；本轮只在产品挡住按钮时改定位 |
 | `tools/verify_schedule_balance.py` | **中心** | A4：补逐单元守恒闸门与自测 |
-| `app/src/androidTest/**/DailyUse*DeviceTest.kt` | **中心**（接管日常线未提交内容） | C：无设备，只保证编译与用例完整性 |
+| `app/src/androidTest/**/DailyUse*DeviceTest.kt` | **中心**（接管日常线未提交内容） | 旋转夹具补 `personal-timetable:v1`，避免启动导入课表后整库重排 |
+| `app/src/androidTest/java/cn/yanxu/study/NavigationTest.kt` | **中心** | 「建立我的学习计划」后放开主线程再等今日页。直接跑全程排程约 56 秒，上限 120 秒 |
+| `app/src/androidTest/java/cn/yanxu/study/TaskQuizDeviceTest.kt` | **中心** | 选项在懒列表里先滚到再点真实文案，不用语义动作绕过 |
+| `tools/package_validation.py` | **中心** | 真实模型范围不再写死「只改排程口径与 PDF」 |
+| `tools/test_package_validation.py` | **中心** | 正例要求声明没调用模型，反例拒绝旧功能清单 |
 | `tools/comprehensive_review_20261022.py`、`review_release_evidence_20261022.py`、`test_review_release_evidence_20261022.py`、`verify_205_release.py`、`verify_h6_cpp_outputs.py` | **其他线（测评/fix-closure），中心只做保全提交** | 原样保全，不修改、不据此下结论 |
 | `requirements/evidence/intensive-20261021/audit-table.{json,md}` | **其他线**，中心只做保全提交 | 原样保全 |
 | 仓库根 `handoff.md` | **其他线**，中心只做保全提交 | 原样保全 |

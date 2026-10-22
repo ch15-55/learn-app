@@ -272,6 +272,9 @@ def main() -> int:
     cases.append(("反例-缺少题库变动声明", bool(problems) and value is None, problems))
     problems, value = pv.question_assets_changed({"questionAssetsChanged": "false"})
     cases.append(("反例-题库变动声明不是布尔", bool(problems) and value is None, problems))
+    scope = pv.REAL_GENERATION_SCOPE
+    cases.append(("正例-真实模型范围只声明本门禁没调用", "没有生成请求" in scope and "没有调用真实模型" in scope, scope))
+    cases.append(("反例-真实模型范围不写死旧功能清单", "只改排程口径" not in scope and "PDF 舒适阅读" not in scope, scope))
 
     failed = [name for name, ok, _ in cases if not ok]
     for name, ok, problems in cases:

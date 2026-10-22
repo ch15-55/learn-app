@@ -1,10 +1,14 @@
 package cn.yanxu.study
 
+import android.os.SystemClock
 import androidx.compose.ui.test.*
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import cn.yanxu.study.engine.FoundationHorizon
+import cn.yanxu.study.ui.StudyViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
@@ -26,6 +30,7 @@ class NavigationTest {
         runBlocking(Dispatchers.IO){
             DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
             app.database.clearAllTables()
+            app.getSharedPreferences("study-timer", 0).edit().clear().commit()
             app.repository.initialize(includePersonalSchedule=false)
             app.repository.dao.putAvailability((1..7).map{cn.yanxu.study.data.StudyAvailability("nav-$it",it,0,1440)})
         }
@@ -47,7 +52,10 @@ class NavigationTest {
             rule.waitUntil(10000){rule.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty()}
         }
         rule.onNodeWithText("建立我的学习计划").performScrollTo().performClick()
-        rule.waitUntil(30000){rule.onAllNodesWithText("把今天，学扎实。").fetchSemanticsNodes().isNotEmpty()}
+        // 直接调用全程排程大约 56 秒。这里推进 Compose 时钟，让按钮里的协程真正开始，
+        // 再等界面出现今日。120 秒仍没有就失败，并带上界面状态和库里的入学、任务数。
+        val todayShown = waitForText("把今天，学扎实。", 120000)
+        if (!todayShown) throw AssertionError("建立计划后 120 秒内没有回到今日。${planState()}\n"+dumpRoots())
         // 首页焦点卡不是数据库里的第一条。按与首页相同的当前计划、未完成、最早开始时间取任务。
         val task=runBlocking(Dispatchers.IO){ApplicationProvider.getApplicationContext<YanXuApp>().repository.snapshot().focusedTodayTask()}
         val heading=cn.yanxu.study.engine.StudyMaterials.focusHeading(task.customSource,task.title).first
@@ -121,6 +129,31 @@ class NavigationTest {
         scrollTo("我的学习档案")
         rule.onNodeWithText("我的学习档案").assertExists()
     }
+    private fun waitForText(text: String, timeoutMs: Long): Boolean {
+        val started = SystemClock.elapsedRealtime()
+        while (SystemClock.elapsedRealtime() - started < timeoutMs) {
+            rule.mainClock.advanceTimeBy(500)
+            rule.waitForIdle()
+            if (runCatching { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }.getOrDefault(false)) return true
+            Thread.sleep(500)
+        }
+        return false
+    }
+
+    private fun planState(): String {
+        val ui = StringBuilder()
+        activity?.onActivity { host ->
+            val vm = ViewModelProvider(host)[StudyViewModel::class.java]
+            val snapshot = vm.state.value
+            ui.append("busy=${vm.busy.value} message=${vm.message.value} uiOnboarded=${snapshot?.profile?.onboarded} uiTasks=${snapshot?.tasks?.size}")
+        }
+        val db = runBlocking(Dispatchers.IO) {
+            val snapshot = ApplicationProvider.getApplicationContext<YanXuApp>().repository.snapshot()
+            "dbOnboarded=${snapshot.profile.onboarded} dbTasks=${snapshot.tasks.size} horizon=${snapshot.versions.any { it.id == FoundationHorizon.RECORD }}"
+        }
+        return "$ui $db"
+    }
+
     private fun scrollTo(text: String) {
         rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text))
     }

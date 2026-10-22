@@ -31,6 +31,8 @@ REQUIRED_PHASE_FIELDS = ("phase", "killCommand", "pidBefore", "pidAfter")
 REQUIRED_TRIAGE_FIELDS = ("failingCases", "rootCause", "variantControl")
 RESTART_MARKER = "processRestart"
 TRIAGE_ROLE = "variantControl"
+# 门禁自己没调用模型。不能在这里写成某一轮的产品清单，否则下一轮会把旧口径写进发行清单。
+REAL_GENERATION_SCOPE = "本门禁没有调用真实模型，也没有生成请求。产品改了什么以 provenance 为准。"
 
 
 def question_assets_changed(provenance: dict) -> tuple[list[str], bool | None]:
@@ -479,7 +481,7 @@ def main() -> int:
             "localDataTypes": ai_prev.get("localDataTypes", 15),
             "paidGenerationCalls": 0,
             "realGenerationVerified": False,
-            "realGenerationScope": "本轮只改排程口径与 PDF 舒适阅读，未调用真实模型，没有生成请求。",
+            "realGenerationScope": REAL_GENERATION_SCOPE,
             "model": None, "realGenerationRequests": 0, "realGenerationRequestBudget": 0,
             "usage": {"note": "本轮没有真实生成请求，账单未读取，实际费用未知，不写 0 元"},
             "realGenerationVerifiedAt": None,

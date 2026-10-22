@@ -32,7 +32,7 @@ import java.time.LocalDate
 
 /**
  * 恢复中的系统返回、另一次预览和旋转。暂存目录和恢复次数来自真实安全副本，不是协调器对象计数。
- * 当前工作区是混合检出上的 debug 安装，不是正式包。
+ * 夹具写成已完成课表迁移的已入学库，避免打开页面时导入内置课表并整库重排。
  */
 @RunWith(AndroidJUnit4::class)
 class DailyUseRestoreRotationDeviceTest {
@@ -128,7 +128,9 @@ class DailyUseRestoreRotationDeviceTest {
         safetyId = safety.single().name.removePrefix("before-restore-").removeSuffix(".zip")
         assertFalse(repo.dao.tasks().any { it.id == taskB })
         repo.putRecord(FoundationHorizon.RECORD, mapOf("device" to "rotation"))
-        // 没有这份记录时，页面打开会在 initialize 里按已入学重排全库，启动圈会占着数据库。
+        // 已入学且没有 personal-timetable:v1 时，打开页面会导入内置课表并 plan(recalculate=true)。
+        // 已经迁移过的用户本来就有这一行。补上后启动只做日常刷新，不再整库重排。
+        repo.putRecord(PERSONAL_TIMETABLE_VERSION, "测试库已完成课表迁移，打开页面不再整库重排")
         repo.putRecord(StudyProgram.ID, StudyProgram(startDate = day.toString()))
     }
 
