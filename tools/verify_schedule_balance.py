@@ -94,11 +94,106 @@ def check(current: Dict[str, Any], legacy: Dict[str, Any]) -> List[str]:
                 f"旧 {old[track].get('reviewMinutes')} → 新 {cur[track].get('reviewMinutes')}"
             )
 
-    # 7) 日均计划分钟不突破旧口径（90% 容量目标没被悄悄提高）。
-    if current.get("minutesPerDay", 0) > legacy.get("minutesPerDay", 0) + 5:
+    # 7) 2026-10-22 口径变更（B 项明确要求）：
+#    旧判据是「新日均不得超过旧算法日均 + 5」，那是拿旧方案的空置去压新方案，
+#    并且旧方案本身可能没用足时间。废除它，改成两条真实约束：
+#    a) 每天实际分钟不得超过当天**合法可排容量**（由逐日表核对，见 check_daily_utilisation）；
+#    b) 日均计划分钟不得超过同一份输入下按真实窗口推导出来的日均容量。
+    daily = current.get("daily") or []
+    if daily:
+        mean_capacity = sum(int(r.get("capacityMinutes", 0)) for r in daily) / len(daily)
+        if current.get("minutesPerDay", 0) > mean_capacity:
+            failures.append(
+                f"日均计划分钟 {current.get('minutesPerDay')} 超过真实窗口推导的日均容量 {mean_capacity:.0f}"
+            )
+    elif current.get("minutesPerDay", 0) > legacy.get("minutesPerDay", 0) + 5:
+        # 没有逐日表时不能假装查过容量，退回旧判据并明确标注这是降级判定。
         failures.append(
-            f"日均计划分钟超过旧口径：旧 {legacy.get('minutesPerDay')}，新 {current.get('minutesPerDay')}"
+            f"[降级判定] 交付数据缺 daily 表，无法按真实容量核对；"
+            f"暂用旧判据：旧 {legacy.get('minutesPerDay')}，新 {current.get('minutesPerDay')}"
         )
+
+    # 8) 2026-10-22 新增：逐单元工时守恒。旧脚本完全没查这一项，
+    #    所以「单元 id 都在、分钟却少 1750」这种数据当时能判通过。
+    failures.extend(check_unit_conservation(current))
+    # 9) 2026-10-22 新增：逐日容量利用表必须真实、闲置分钟对得上。
+    failures.extend(check_daily_utilisation(current))
+    return failures
+
+
+def check_unit_conservation(current: Dict[str, Any]) -> List[str]:
+    """逐单元工时守恒：已排入 + 明确待排 == 模型剩余分钟。
+
+    需要数据里带 ``unitLedger``（由 FoundationHorizon.project 直接产出）。
+    缺台账时**明确报缺**，不静默跳过——没有台账就等于没查这一项。
+    """
+    failures: List[str] = []
+    ledger = current.get("unitLedger")
+    if not isinstance(ledger, list) or not ledger:
+        return ["交付数据缺 unitLedger，逐单元工时守恒无法复算（不是通过）"]
+
+    seen = set()
+    for row in ledger:
+        unit = row.get("unitId", "")
+        if not unit:
+            failures.append("台账有缺 unitId 的行")
+            continue
+        if unit in seen:
+            failures.append(f"台账里 {unit} 重复出现，无法逐单元对账")
+        seen.add(unit)
+        block = int(row.get("blockMinutes", 0))
+        placed = int(row.get("placedMinutes", 0))
+        kept = int(row.get("keptMinutes", 0))
+        residual = int(row.get("residualMinutes", 0))
+        if row.get("realDone"):
+            continue
+        if placed + kept + residual != block:
+            failures.append(
+                f"单元 {unit} 分钟不守恒：排入 {placed} + 保留 {kept} + 待排 {residual} != 应有 {block}"
+            )
+        # 整步放置：排入的分钟要么是 0，要么正好是整步，不允许中间值（95 分钟只排 45 分钟）。
+        if placed not in (0, block):
+            failures.append(f"单元 {unit} 被裁短排入：{placed} / {block}")
+        if placed == 0 and block > 0 and residual != block:
+            failures.append(f"单元 {unit} 完全没排入，残片分钟应为 {block}，实际 {residual}")
+        if residual > 0 and not str(row.get("reason", "")).strip():
+            failures.append(f"单元 {unit} 有 {residual} 分钟内部待排却没有可核对原因")
+
+    # 七支合计：模型剩余分钟必须等于台账里这些支的整步之和。
+    per_track: Dict[str, int] = {}
+    for row in ledger:
+        if row.get("realDone"):
+            continue
+        per_track[row.get("track", "")] = per_track.get(row.get("track", ""), 0) + int(row.get("blockMinutes", 0))
+    for row in current.get("tracks", []):
+        track = row.get("id")
+        if track not in per_track:
+            continue
+        if per_track[track] != int(row.get("remainingMinutes", 0)):
+            failures.append(
+                f"{track} 台账整步合计 {per_track[track]} 与模型剩余分钟 {row.get('remainingMinutes')} 不一致"
+            )
+    return failures
+
+
+def check_daily_utilisation(current: Dict[str, Any]) -> List[str]:
+    """B 项：逐日容量利用必须有真实数字，且闲置分钟必须能对上容量。"""
+    failures: List[str] = []
+    daily = current.get("daily")
+    if not isinstance(daily, list) or not daily:
+        return ["交付数据缺 daily 表，逐日容量利用无法复算"]
+    for row in daily:
+        date = row.get("date", "?")
+        capacity = int(row.get("capacityMinutes", 0))
+        actual = int(row.get("actualMinutes", 0))
+        idle = int(row.get("idleMinutes", 0))
+        if actual > capacity:
+            failures.append(f"{date} 排了 {actual} 分钟，超过合法容量 {capacity}")
+        if idle != max(0, capacity - actual):
+            failures.append(f"{date} 闲置分钟对不上：标 {idle}，应为 {max(0, capacity - actual)}")
+    stages = current.get("stages")
+    if not isinstance(stages, list) or not stages:
+        failures.append("交付数据缺 stages，两阶段容量利用统计无法复算")
     return failures
 
 
@@ -137,7 +232,48 @@ def _sample_ok() -> Dict[str, Any]:
         "latestEnd": "2026-12-13",
         "spreadDays": 33,
         "tracks": tracks,
+        "unitLedger": _sample_ledger(tracks),
+        "daily": _sample_daily(),
+        "stages": [{"stage": "基础阶段"}, {"stage": "二轮阶段"}],
     }
+
+
+def _sample_ledger(tracks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """正例台账：每支 10 个单元，各 100 分钟，全部整块排入。"""
+    ledger = []
+    for row in tracks:
+        for i in range(10):
+            ledger.append(
+                {
+                    "unitId": f"{row['id']}-0#{i}",
+                    "track": row["id"],
+                    "blockMinutes": 100,
+                    "realDone": False,
+                    "placedMinutes": 100,
+                    "keptMinutes": 0,
+                    "residualMinutes": 0,
+                    "reason": "整块排入计划：100 分钟",
+                }
+            )
+    return ledger
+
+
+def _sample_daily() -> List[Dict[str, Any]]:
+    return [
+        {
+            "date": "2026-10-22",
+            "stage": "基础阶段",
+            "dayKind": "math",
+            "capacityMinutes": 620,
+            "targetMinutes": 558,
+            "actualMinutes": 540,
+            "idleMinutes": 80,
+            "shortfallMinutes": 18,
+            "tasks": 8,
+            "tracks": "english-reading,math",
+            "reason": "",
+        }
+    ]
 
 
 def _sample_legacy() -> Dict[str, Any]:
@@ -200,14 +336,57 @@ def self_test() -> int:
             "复习分钟却增加了",
         ),
         (
-            "日均分钟突破旧口径",
-            lambda d: d.update({"minutesPerDay": 400}),
-            "日均计划分钟超过旧口径",
+            "日均分钟超过真实窗口推导的日均容量",
+            lambda d: d.update({"minutesPerDay": 4000, "daily": [{**d["daily"][0], "capacityMinutes": 600}]}),
+            "超过真实窗口推导的日均容量",
         ),
         (
             "少了一条学习线",
             lambda d: d["tracks"].pop(3),
             "缺少学习线",
+        ),
+        # ---- 2026-10-22 新增：逐单元工时守恒的 5 组反例 ----
+        (
+            "步骤 95 分钟只拿到 45 分钟配额（整步被裁短却记成已覆盖）",
+            lambda d: d["unitLedger"][0].update(
+                {"blockMinutes": 95, "placedMinutes": 45, "residualMinutes": 0, "reason": "整块排入计划：45 分钟"}
+            ),
+            "被裁短排入",
+        ),
+        (
+            "空档裁短：放进 30 分钟、整步 78 分钟，残片还标 0",
+            lambda d: d["unitLedger"][3].update({"blockMinutes": 78, "placedMinutes": 30, "residualMinutes": 0}),
+            "被裁短排入",
+        ),
+        (
+            "多个残片：分钟凭空消失（排 40 + 待排 0 != 100）",
+            lambda d: d["unitLedger"][5].update({"placedMinutes": 40, "residualMinutes": 0}),
+            "分钟不守恒",
+        ),
+        (
+            "全单元 id 都在但分钟不足：排了 100 却标成整步 140 且无残片（1750 分钟那类）",
+            lambda d: d["unitLedger"][6].update({"blockMinutes": 140, "placedMinutes": 100, "residualMinutes": 0}),
+            "分钟不守恒",
+        ),
+        (
+            "内部待排没有任何可核对原因",
+            lambda d: d["unitLedger"][8].update({"placedMinutes": 0, "residualMinutes": 100, "reason": ""}),
+            "没有可核对原因",
+        ),
+        (
+            "缺 unitLedger（没查这一项就当通过）",
+            lambda d: d.pop("unitLedger"),
+            "缺 unitLedger",
+        ),
+        (
+            "逐日闲置分钟对不上容量",
+            lambda d: d["daily"][0].update({"idleMinutes": 7}),
+            "闲置分钟对不上",
+        ),
+        (
+            "某天排的分钟超过合法容量",
+            lambda d: d["daily"][0].update({"actualMinutes": 9999, "idleMinutes": 0}),
+            "超过合法容量",
         ),
     ]
     bad = 0

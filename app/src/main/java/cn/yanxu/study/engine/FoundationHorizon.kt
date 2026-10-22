@@ -46,6 +46,32 @@ data class FoundationSummary(
     val tracks: List<TrackSummary>
 )
 
+/**
+ * 2026-10-22：逐基础单元的**工时守恒**台账。
+ *
+ * 独立复核发现：同一份交付数据里，七支模型剩余 17327 分钟，实际只排入 15577 分钟，
+ * 少 1750 分钟，而 268 个单元却全部被记成「已安排」。根因是配额裁短与空档裁短之后，
+ * 整个 [UnitSpec.id] 仍然进了 `ready`，剩余分钟没有身份、没有被继续排。
+ *
+ * 这一行让「模型还剩多少」可以被外部脚本逐单元复算：
+ * 未被真实完成的单元恒满足 `placedMinutes + keptMinutes + residualMinutes == blockMinutes`。
+ * `residualMinutes` 是**明确内部待排**的分钟，不是完成、不是丢弃。
+ */
+data class UnitLedger(
+    val unitId: String,
+    val track: String,
+    val blockMinutes: Int,
+    /** 真实完成（纸书小节结束或已做完的任务）：不计入剩余工作量。 */
+    val realDone: Boolean,
+    /** 本轮真正排进计划的基础分钟。整步放置后它要么等于 blockMinutes，要么为 0。 */
+    val placedMinutes: Int,
+    /** 沿用计划里已有的未完成任务占住的分钟（保留，不重排）。 */
+    val keptMinutes: Int,
+    /** 明确内部待排的剩余分钟。 */
+    val residualMinutes: Int,
+    val reason: String
+)
+
 data class ScopeRow(
     val id: String,
     val trackId: String,
@@ -67,7 +93,12 @@ data class FoundationProjection(
      * 以后重开 App、19 点重排、重新生成时同一天不会突然变成另一类学习日。
      * 旧记录没有这个字段时按空 map 读，行为退回锚点逐日交替。
      */
-    val dayKinds: Map<String, String> = emptyMap()
+    val dayKinds: Map<String, String> = emptyMap(),
+    /**
+     * 2026-10-22：逐单元工时守恒台账。见 [UnitLedger]。
+     * 旧调用方没有这个字段时按空表读，不影响历史数据。
+     */
+    val unitLedger: List<UnitLedger> = emptyList()
 )
 
 /**
@@ -130,10 +161,11 @@ object FoundationHorizon {
      *
      * 真正的上限是**当天容量**（90% 的可排专注分钟），不是这个数；
      * 这里只留一个防呆的硬上限，避免某一支把一天全部吃掉。
-     * 4 块 × 一块 60–95 分钟 = 4–6 小时，是一个人一天能连续啃下来的强度；
-     * 块数再多就不是"高强度"而是把一天排成流水线了。
+     * 6 块 × 一块 45–80 分钟 = 4.5–8 小时，已经超过任何一天的合法容量，
+     * 所以容量一旦用完，这个上限就不会再起作用——它不再压住高强度。
+     * 整步放置之后每块都是完整内容，块数多不等于把内容切碎。
      */
-    private const val MAX_BLOCKS_PER_TRACK_NEW = 4
+    private const val MAX_BLOCKS_PER_TRACK_NEW = 6
     private val tracksBySubject = mapOf(
         "math" to listOf("math", "linear", "probability"),
         "cs" to listOf("co", "net", "ds", "os"),
@@ -541,7 +573,15 @@ object FoundationHorizon {
                 kindTag: String,
                 want: Int,
                 earliest: Int,
-                keep: KeepTarget? = null
+                keep: KeepTarget? = null,
+                /**
+                 * 2026-10-22：整步放置。
+                 *
+                 * true 时这一块必须是这**一个单元的完整内容**：份额不够、空档不够都返回 false，
+                 * 由调用方换下一个能完整排下的单元，绝不把 95 分钟的内容塞进 45 分钟，
+                 * 再把整步记成已覆盖——那正是 1750 分钟凭空消失的地方。
+                 */
+                whole: Boolean = false
             ): Boolean {
                 if (left < BlockPolicy.MIN_ANY) return false
                 // 同一天同一个知识点同一种任务只能有一条（数据库唯一索引就是 date+nodeId+kind）。
@@ -555,12 +595,18 @@ object FoundationHorizon {
                     return false
                 }
                 val subject = subjectOf(node.id, nodeById)
-                val targetMinutes = min(want, left)
+                val need = unit.blockMinutes
+                // 整步放置：目标就是这一步自己的工作量，不看当天份额还剩多少。
+                val targetMinutes = if (whole) need else min(want, left)
                 if (targetMinutes < BlockPolicy.MIN_ANY) return false
+                if (whole && targetMinutes < need) return false
                 val chosen = chooseSlot(live(), day, targetMinutes, anchorOf(subject), earliest) ?: return false
+                // 整步放置：空档必须装得下整步，否则这一步整体留到后面。
+                if (whole && chosen.second < need) return false
                 if (!BlockPolicy.fitsWholeBlock(targetMinutes, chosen.second, unit.stepCount > 1)) return false
-                val minutes = min(targetMinutes, chosen.second).coerceAtMost(left)
+                val minutes = (if (whole) need else min(targetMinutes, chosen.second)).coerceAtMost(left)
                 if (minutes < BlockPolicy.MIN_ANY) return false
+                if (whole && minutes < need) return false
                 val task = if (kindTag == "二轮巩固" && keep != null) emitKeep(source, node, unit, day, minutes, keep)
                 else emit(source, node, unit, day, minutes, kind, foundation, if (isFoundationRound(kind)) codeExerciseFor(unit.trackId) else "", continuation)
                 val assignment = TaskAssignment(task.id, task.id, day.toString(), chosen.first, chosen.first + minutes)
@@ -612,16 +658,43 @@ object FoundationHorizon {
                 return "这一支的内容已经排完，没有更多可排的单元"
             }
 
+            /**
+             * 2026-10-22：这一支里前置真的到了、当天还没占的单元，按真实先后排序。
+             *
+             * 只在这里做重分配：份额或空档放不下整步时换下一个能**完整**排下的单元，
+             * 而不是把第一步裁短充数。候选必须过 [readyUnit]，所以重分配不绕过前置。
+             */
+            fun wholeCandidates(track: String): List<UnitSpec> {
+                val list = foundation.filter {
+                    it.trackId == track && it.id !in ready && it.id !in today && it.id !in occupied &&
+                        readyUnit(it, foundation, ready, nodeById)
+                }
+                return list.sortedWith(
+                    compareBy({ nodeById[it.nodeId]?.order ?: 0 }, { it.sectionIndex }, { it.stepIndex })
+                )
+            }
+
             /** 给一条学习线排一个块：先排基础；基础排完了继续排它的二轮或二轮巩固。 */
             fun placeForTrack(track: String, want: Int): Boolean {
-                val unit = nextReady(track, foundation, ready, today, nodeById, occupied)
-                if (unit != null) {
-                    val node = nodeById[unit.nodeId] ?: return false
-                    val earliest = earliestMinute(unit, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
-                    // 一块按这一单元**真实需要**的时长排：这一单元还没排完就接着排它的下一步，
-                    // 不把同一小段灌成几小时。旧口径（前后对照）保持原来的按份额排。
-                    val room = if (policy.splitTopicUnits) min(want, unit.blockMinutes) else want
-                    if (placeUnit(unit, node, FOUNDATION_KIND, room, earliest)) return true
+                val head = nextReady(track, foundation, ready, today, nodeById, occupied)
+                if (policy.splitTopicUnits) {
+                    // 整步放置：一块就是这一个单元的完整内容。份额不足或空档不足就换同支的下一个单元，
+                    // 换不到就如实留待排——不裁短、不把整步记成已覆盖。
+                    val ordered = (listOfNotNull(head) + wholeCandidates(track)).distinctBy { it.id }
+                    // 先按真实先后试；都放不下时再试**最短**的几个能整块排下的单元，
+                    // 让零碎空档也能被完整内容用掉，而不是空着。候选都过 readyUnit，重分配不绕前置。
+                    val first = ordered.take(8)
+                    val shorter = ordered.filter { it !in first }.sortedBy { it.blockMinutes }.take(4)
+                    for (candidate in first + shorter) {
+                        val node = nodeById[candidate.nodeId] ?: continue
+                        val earliest = earliestMinute(candidate, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
+                        if (placeUnit(candidate, node, FOUNDATION_KIND, candidate.blockMinutes, earliest, whole = true)) return true
+                    }
+                } else if (head != null) {
+                    val node = nodeById[head.nodeId] ?: return false
+                    val earliest = earliestMinute(head, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
+                    // 旧口径（前后对照）保持原来的按份额排，这里不改历史行为。
+                    if (placeUnit(head, node, FOUNDATION_KIND, want, earliest)) return true
                 }
                 // 基础没排完就不能跳到二轮：真正的知识前置仍然要遵守。
                 if (foundation.any { it.trackId == track && it.id !in ready }) return false
@@ -677,11 +750,24 @@ object FoundationHorizon {
 
             /** 词汇：范围确认了就按词书批次推进，没确认就只排真实的选词与复习，不假装词表已经背完。 */
             fun placeVocab(node: SyllabusNode, minutes: Int): Boolean {
-                val unit = nextReady("english-vocabulary", foundation, ready, today, nodeById, occupied)
-                if (unit != null) {
-                    val target = nodeById[unit.nodeId] ?: return false
-                    val earliest = earliestMinute(unit, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
-                    if (placeUnit(unit, target, "基础", minutes, earliest)) return true
+                val head = nextReady("english-vocabulary", foundation, ready, today, nodeById, occupied)
+                if (head != null) {
+                    if (policy.splitTopicUnits) {
+                        // 整步放置：英语词汇同样不裁短。放不下整块就换同轨下一个能整块排下的单元，
+                        // 都放不下就退回真实的选词/复习块，保住每天英语 ≥ 30 分钟的底线。
+                        val ordered = (listOf(head) + wholeCandidates("english-vocabulary")).distinctBy { it.id }
+                        val first = ordered.take(6)
+                        val shorter = ordered.filter { it !in first }.sortedBy { it.blockMinutes }.take(4)
+                        for (candidate in first + shorter) {
+                            val target = nodeById[candidate.nodeId] ?: continue
+                            val earliest = earliestMinute(candidate, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
+                            if (placeUnit(candidate, target, "基础", candidate.blockMinutes, earliest, whole = true)) return true
+                        }
+                    } else {
+                        val target = nodeById[head.nodeId] ?: return false
+                        val earliest = earliestMinute(head, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
+                        if (placeUnit(head, target, "基础", minutes, earliest)) return true
+                    }
                 }
                 return placeVocabPractice(node, minutes)
             }
@@ -852,6 +938,26 @@ object FoundationHorizon {
         val capacity = "第20周（${semesterEnd(source)}）之后的大学课表还没确认。这段时间按当前每周学习窗口估算容量，时段标为预计，每日目标分钟没有提高。可在课表与时间里修改。" +
             "每天按真实可排容量的 90% 安排：英语保底 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟，数学日排高数、线代、概率三支，408 日排数据结构、操作系统、计组、计网四支；C++ 融入 408 的材料与代码练习，不单独占主线块。"
         val kept = baseTasks.filter { it.date >= from.toString() && it.status != "已延期" }
+        // 2026-10-22：逐单元工时守恒台账。未被真实完成的单元恒满足
+        // placedMinutes + keptMinutes + residualMinutes == blockMinutes。
+        // 整步放置保证 placedMinutes 要么是 blockMinutes，要么是 0，不再有中间值。
+        val placedByUnit = placed.groupBy { it.id.removePrefix("h6:") }.mapValues { (_, list) -> list.sumOf { it.minutes } }
+        val keptByUnit = kept.mapNotNull { t -> unitIdOf(t).takeIf { it.isNotBlank() }?.let { it to t.minutes } }.groupBy({ it.first }, { it.second })
+        val ledger = foundation.map { unit ->
+            val isRealDone = unit.id in done || unit.id in consumed
+            val placedMinutes = placedByUnit[unit.id] ?: 0
+            val keptMinutes = keptByUnit[unit.id]?.sum() ?: 0
+            val residual = if (isRealDone) 0 else max(0, unit.blockMinutes - placedMinutes - keptMinutes)
+            val reason = when {
+                isRealDone -> "真实完成（纸书小节结束或已做完的任务），不计入剩余工作量"
+                placedMinutes > 0 && residual == 0 -> "整块排入计划：${placedMinutes} 分钟"
+                keptMinutes > 0 && residual == 0 -> "沿用计划里已有的未完成任务，未重排"
+                keptMinutes > 0 -> "沿用已有任务占住 ${keptMinutes} 分钟，剩余 $residual 分钟明确内部待排"
+                else -> trackUnplaced[unit.trackId]?.let { "内部待排 $residual 分钟：$it" }
+                    ?: "内部待排 $residual 分钟：一轮目标 $ROUND_ONE_END 前没有找到能完整放下它的合法时段"
+            }
+            UnitLedger(unit.id, unit.trackId, unit.blockMinutes, isRealDone, placedMinutes, keptMinutes, residual, reason)
+        }
         val trackRows = known.mapNotNull { id ->
             val units = foundation.filter { it.trackId == id }
             if (units.isEmpty()) null else {
@@ -944,7 +1050,8 @@ object FoundationHorizon {
             placed, slots,
             FoundationSummary(endText, complete, blockers.distinct(), capacity, examNote(source, shownEnd, complete), "", 0, unfinished, trackRows),
             audit,
-            dayKinds.toMap()
+            dayKinds.toMap(),
+            ledger
         )
     }
 

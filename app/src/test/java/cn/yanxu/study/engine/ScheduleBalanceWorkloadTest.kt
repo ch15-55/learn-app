@@ -6,6 +6,7 @@ import com.google.gson.JsonParser
 import java.io.File
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
+import kotlin.math.max
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -178,8 +179,97 @@ class ScheduleBalanceWorkloadTest {
         p.audit.map { it.id }.filter { it.contains("#") && !it.contains("#r2") && !it.contains("#keep") }
             .distinct().sorted().forEach { units.add(it) }
         obj.add("foundationUnits", units)
+        // 2026-10-22：逐单元工时守恒台账。外部脚本据此复算
+        // placedMinutes + keptMinutes + residualMinutes == blockMinutes（未真实完成的单元）。
+        val ledger = com.google.gson.JsonArray()
+        p.unitLedger.forEach { u ->
+            val o = com.google.gson.JsonObject()
+            o.addProperty("unitId", u.unitId); o.addProperty("track", u.track)
+            o.addProperty("blockMinutes", u.blockMinutes); o.addProperty("realDone", u.realDone)
+            o.addProperty("placedMinutes", u.placedMinutes); o.addProperty("keptMinutes", u.keptMinutes)
+            o.addProperty("residualMinutes", u.residualMinutes); o.addProperty("reason", u.reason)
+            ledger.add(o)
+        }
+        obj.add("unitLedger", ledger)
+        // 2026-10-22：逐日真实容量利用。分基础未结束阶段与二轮阶段，上限由真实窗口推导，
+        // 不用旧算法日均 + 5 当判据。
+        obj.add("daily", dailyJson(s, p))
+        obj.add("stages", stagesJson(s, p))
         outDir.mkdirs()
         File(outDir, name).writeText(gson.toJson(obj), Charsets.UTF_8)
+    }
+
+    /**
+     * 逐日容量利用表：当天**合法可排容量**、90% 目标、实际任务分钟、闲置分钟与内部原因。
+     *
+     * 分母是 [IntensiveSchedule.grossCapacityMinutes]——由真实窗口、个人挡期、
+     * 休息日与间隔推导出来的合法容量，不是旧算法的日均。
+     */
+    private fun dailyJson(s: StudySnapshot, p: FoundationProjection): com.google.gson.JsonArray {
+        val lastFoundation = p.summary.tracks
+            .filter { it.id in mainTracks }
+            .map { it.projectedFoundationEnd }.filter { it.isNotBlank() }.maxOrNull().orEmpty()
+        val reasons = p.audit.filter { it.id.startsWith("capacity:") }.associate { it.nodeId to it.reason }
+        val arr = com.google.gson.JsonArray()
+        p.tasks.map { it.date }.distinct().sorted().forEach { date ->
+            val d = LocalDate.parse(date)
+            val tasks = p.tasks.filter { it.date == date }
+            val actual = tasks.sumOf { it.minutes }
+            val capacity = IntensiveSchedule.grossCapacityMinutes(s, d)
+            val target = IntensiveSchedule.targetMinutes(s, d)
+            val o = com.google.gson.JsonObject()
+            o.addProperty("date", date)
+            o.addProperty("stage", if (lastFoundation.isBlank() || date <= lastFoundation) "基础阶段" else "二轮阶段")
+            o.addProperty("dayKind", p.dayKinds[date].orEmpty())
+            o.addProperty("capacityMinutes", capacity)
+            o.addProperty("targetMinutes", target)
+            o.addProperty("actualMinutes", actual)
+            o.addProperty("idleMinutes", max(0, capacity - actual))
+            o.addProperty("shortfallMinutes", max(0, target - actual))
+            o.addProperty("tasks", tasks.size)
+            o.addProperty("tracks", tasks.mapNotNull { FoundationHorizon.sourceField(it.customSource, "学习线").ifBlank { null } }.distinct().sorted().joinToString(","))
+            o.addProperty("reason", reasons[date].orEmpty())
+            arr.add(o)
+        }
+        return arr
+    }
+
+    /** 两阶段各自的容量利用统计：天数、平均利用率、周分位、最满与最空的一天。 */
+    private fun stagesJson(s: StudySnapshot, p: FoundationProjection): com.google.gson.JsonArray {
+        val all = dailyJson(s, p).map { it.asJsonObject }
+        val out = com.google.gson.JsonArray()
+        listOf("基础阶段", "二轮阶段").forEach { stage ->
+            val rows = all.filter { it.get("stage").asString == stage }
+            if (rows.isEmpty()) {
+                val empty = com.google.gson.JsonObject()
+                empty.addProperty("stage", stage); empty.addProperty("days", 0)
+                empty.addProperty("note", "该阶段没有学习日")
+                out.add(empty)
+                return@forEach
+            }
+            val rates = rows.map { it.get("actualMinutes").asInt.toDouble() / max(1, it.get("capacityMinutes").asInt) }.sorted()
+            val fullest = rows.maxByOrNull { it.get("actualMinutes").asInt }!!
+            val emptiest = rows.minByOrNull { it.get("actualMinutes").asInt }!!
+            val o = com.google.gson.JsonObject()
+            o.addProperty("stage", stage)
+            o.addProperty("days", rows.size)
+            o.addProperty("capacityMinutes", rows.sumOf { it.get("capacityMinutes").asInt })
+            o.addProperty("targetMinutes", rows.sumOf { it.get("targetMinutes").asInt })
+            o.addProperty("actualMinutes", rows.sumOf { it.get("actualMinutes").asInt })
+            o.addProperty("idleMinutes", rows.sumOf { it.get("idleMinutes").asInt })
+            o.addProperty("meanUtilization", String.format("%.3f", rates.average()))
+            o.addProperty("p25Utilization", String.format("%.3f", rates[(rates.size * 0.25).toInt().coerceAtMost(rates.size - 1)]))
+            o.addProperty("p50Utilization", String.format("%.3f", rates[rates.size / 2]))
+            o.addProperty("p75Utilization", String.format("%.3f", rates[(rates.size * 0.75).toInt().coerceAtMost(rates.size - 1)]))
+            o.addProperty("fullestDate", fullest.get("date").asString)
+            o.addProperty("fullestActual", fullest.get("actualMinutes").asInt)
+            o.addProperty("fullestReason", fullest.get("reason").asString)
+            o.addProperty("emptiestDate", emptiest.get("date").asString)
+            o.addProperty("emptiestActual", emptiest.get("actualMinutes").asInt)
+            o.addProperty("emptiestReason", emptiest.get("reason").asString)
+            out.add(o)
+        }
+        return out
     }
 
     // ---------- 用例 ----------
@@ -432,6 +522,121 @@ class ScheduleBalanceWorkloadTest {
         val ordered = days.toSortedMap().toList()
         ordered.windowed(3).forEach { (a, b, c) ->
             assertTrue("$a/$b/$c 连排 3 天同类学习日", !(a.second == b.second && b.second == c.second))
+        }
+    }
+
+    // ---------- 2026-10-22 工时守恒：下面 5 组是新增闸门，反例必须真的失败 ----------
+
+    /**
+     * 正例：每个未被真实完成的基础单元都满足
+     * `placedMinutes + keptMinutes + residualMinutes == blockMinutes`。
+     * 七支合计也必须对得上：已排入 + 明确待排 == 模型剩余分钟。
+     */
+    @Test
+    fun everyUnitConservesItsOwnMinutes() {
+        val p = FoundationHorizon.project(baseline(), from, 0, SchedulePolicy.current)
+        assertTrue("台账为空，守恒无法复算", p.unitLedger.isNotEmpty())
+        p.unitLedger.filter { !it.realDone }.forEach { u ->
+            assertEquals(
+                "单元 ${u.unitId} 分钟不守恒：排入 ${u.placedMinutes} + 保留 ${u.keptMinutes} + 待排 ${u.residualMinutes}，应为 ${u.blockMinutes}",
+                u.blockMinutes,
+                u.placedMinutes + u.keptMinutes + u.residualMinutes
+            )
+        }
+        rows(p).forEach { row ->
+            val units = p.unitLedger.filter { it.track == row.id && !it.realDone }
+            val model = units.sumOf { it.blockMinutes }
+            val placed = units.sumOf { it.placedMinutes + it.keptMinutes }
+            val residual = units.sumOf { it.residualMinutes }
+            assertEquals("${row.id} 台账分钟与模型剩余分钟不一致：$model vs ${row.remainingMinutes}", row.remainingMinutes, model)
+            assertEquals("${row.id} 排入 + 待排 != 模型剩余：$placed + $residual vs $model", model, placed + residual)
+        }
+    }
+
+    /**
+     * 反例一：单元 id 全都有，但分钟不足——旧行为正是这样把整步记成已覆盖的。
+     * 现在排入的每一分钟都必须等于该单元整步，不允许出现中间值。
+     */
+    @Test
+    fun placedUnitIsNeverTruncatedBelowItsWholeContent() {
+        val p = FoundationHorizon.project(baseline(), from, 0, SchedulePolicy.current)
+        val truncated = p.unitLedger.filter { !it.realDone && it.placedMinutes in 1 until it.blockMinutes }
+        assertTrue("存在被裁短的基础单元：${truncated.map { "${it.unitId}:${it.placedMinutes}/${it.blockMinutes}" }.take(5)}", truncated.isEmpty())
+    }
+
+    /**
+     * 反例二：空档装不下整步时必须整步留待排，并把剩余分钟显式留在台账里，
+     * 不能排一个 45 分钟的残块就把 95 分钟的步骤记成已覆盖。
+     */
+    @Test
+    fun aUnitThatCannotFitWholeStaysUnplacedWithExplicitResidual() {
+        val p = FoundationHorizon.project(baseline(), from, 0, SchedulePolicy.current)
+        val auditState = p.audit.associate { it.id to it.state }
+        p.unitLedger.filter { it.placedMinutes == 0 && !it.realDone }.forEach { u ->
+            assertEquals("未排入的单元 ${u.unitId} 必须把整步分钟留在 residual 上", u.blockMinutes, u.residualMinutes)
+            assertNotEquals("未排入的单元 ${u.unitId} 不该记成已安排", "已安排", auditState[u.unitId])
+            assertTrue("未排入的单元 ${u.unitId} 必须给内部可核对的原因：${u.reason}", u.reason.isNotBlank())
+        }
+    }
+
+    /** 反例三：多个残片不能靠"每个都记成已安排"来凑数——按单元逐条对账，不许跨单元挪用。 */
+    @Test
+    fun noCrossUnitMinuteBorrowing() {
+        val p = FoundationHorizon.project(baseline(), from, 0, SchedulePolicy.current)
+        val byTask = p.tasks.associateBy { it.id.removePrefix("h6:") }
+        p.unitLedger.filter { it.placedMinutes > 0 }.forEach { u ->
+            val task = byTask[u.unitId]
+            assertNotNull("台账说排入了 ${u.unitId}，计划里却没有对应任务", task)
+            assertEquals("任务 ${u.unitId} 的分钟与台账不一致：${task!!.minutes} vs ${u.placedMinutes}", u.placedMinutes, task.minutes)
+        }
+    }
+
+    /**
+     * 反例四：已有真实部分完成时，已完成单元不计入剩余，也不该被当成待排残片；
+     * 没完成的单元按真实剩余分钟守恒，不能因为"同一天已经排过一块"就整段算完成。
+     */
+    @Test
+    fun realDoneUnitsAreNotCountedAsRemainingAndNotAsResidual() {
+        val s = baseline()
+        val node = curriculumNodes().first { it.id == "math-008" }
+        val unit = "math-008#0"
+        val doneTask = LearningTask(
+            "h6:$unit", node.id, from.minusDays(1).toString(), "已学", 45, "基础", status = "已完成",
+            customSource = "轮次：基础\n单元：$unit\n学习线：math"
+        )
+        val attempt = PracticeAttempt("att-c1", doneTask.id, node.id, from.minusDays(1).toString(), 80, 0, "知识点小测")
+        val identity = StudyPlanVersion("task-identity:${doneTask.id}", 0, 6, gson.toJson(TaskIdentity("horizon", unit, 0)))
+        val p = FoundationHorizon.project(
+            s.copy(tasks = s.tasks + doneTask, attempts = s.attempts + attempt, versions = s.versions + identity),
+            from, 0, SchedulePolicy.current
+        )
+        val row = p.unitLedger.first { it.unitId == unit }
+        assertTrue("真实完成的单元必须标成 realDone", row.realDone)
+        assertEquals("真实完成的单元不再有剩余分钟", 0, row.residualMinutes)
+        p.unitLedger.filter { !it.realDone }.forEach { u ->
+            assertEquals("未完成单元 ${u.unitId} 分钟不守恒", u.blockMinutes, u.placedMinutes + u.keptMinutes + u.residualMinutes)
+        }
+    }
+
+    /**
+     * 反例五：内部待排必须有真实原因，不许用重复空任务把分钟凑平，
+     * 也不许把未排完的支用截止日冒充结束日。
+     */
+    @Test
+    fun unplacedMinutesAreInternalOnlyWithRealReason() {
+        val p = FoundationHorizon.project(baseline(), from, 0, SchedulePolicy.current)
+        val residual = p.unitLedger.filter { !it.realDone }
+        residual.filter { it.residualMinutes > 0 }.forEach {
+            assertTrue("内部待排必须有原因：${it.unitId}", it.reason.contains("待排"))
+        }
+        val unplacedTracks = residual.filter { it.residualMinutes > 0 }.map { it.track }.distinct()
+        unplacedTracks.forEach { track ->
+            val row = p.summary.tracks.firstOrNull { it.id == track }
+            if (row != null && residual.any { it.track == track && it.residualMinutes > 0 }) {
+                val claimed = p.audit.count { it.trackId == track && it.state == "已安排" && it.id in residual.map { r -> r.unitId } }
+                val actual = residual.count { it.track == track && it.residualMinutes > 0 }
+                assertEquals("$track 有 $actual 个单元仍有内部待排分钟，不该同时被记成已安排", 0, claimed)
+            }
         }
     }
 }
