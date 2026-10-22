@@ -36,6 +36,8 @@ next-fix-prompt.md同时要求定性纸书完成、恢复失败重选和PDF剩�
 
 ### 后续提示词（2026-10-22）
 
+- prompt-final-integration-device-and-wrongbank.md：中心7c626ec与日常942e04d最新交付后的实施提示词。工时守恒不重做；收口安全副本重选真实触摸失败，补WrongBank/随机复习/真实持久化、纸质题边界，重建555稿/405卷资产，改用仓库内构建并发现实际SDK/设备，最终release同包验收。日常12+4通过仍是debug，旧重选1败及force-stop/正式包待验不抹掉；本线只写提示词，未实施App。
+
 用户最新明确追加“自动判对错→错题重做→答案和自动归纳”。已补入prompt-conserve-workload-and-integrate-latest-daily.md的E：本地标准答案判分、延后泄题、原成绩/重做历史分离、多维分类和已会归档、纸质题不确定性、断网兜底及实际设备闭环。本线仅写要求未实现App。题目线e2a03ca已收口；读取冻结索引独立复数50组/555份/3525题、150知识点稿+405任务卷（380 h6+25 r6），不重复学术审稿；App资产重建/逐题回比/新排程匹配仍待实施。
 
 - prompt-conserve-workload-and-integrate-latest-daily.md：最新中心收口提示词。先修排程工时守恒/实际负荷；日常061fb22、565d992已交，不重复实现R1–R3，改补真实ZIP/服务/数据库/UI验收；范围稳定后接题、统一冻结同包。不修改App。
