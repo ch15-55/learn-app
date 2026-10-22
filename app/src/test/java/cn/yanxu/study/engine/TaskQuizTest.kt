@@ -48,13 +48,16 @@ class TaskQuizTest {
         assertEquals(80,result.accuracy)
     }
     @Test fun arithmeticAndProgrammingGoldenAnswersRemainCorrect() {
-        val values=bank().questions("math-001").flatMap{q->q.answers.map{q.options[it]}}.toSet()
-        assertTrue("(1,4)" in values)
-        assertTrue("(a,b]" in values)
-        val cpp68=bank().questions("cpp-068").flatMap{q->q.answers.map{q.options[it]}}.toSet()
-        assertTrue("结果为 2，类型是 int" in cpp68)
-        assertTrue("2.0" in cpp68)
-        val cpp72=bank().questions("cpp-072").flatMap{q->q.answers.map{q.options[it]}}.toSet()
+        // 这些字符串来自已核验的 quiz-rework，不是旧合成题的「(1,4)」。查整卷，不看五题抽样。
+        val values=bank().nodes.getValue("math-001").flatMap{q->q.answers.map{q.options[it]}}.toSet()
+        assertTrue("0<a<4" in values)
+        assertTrue("单点集 {m}，其中 m=(a+b)/2" in values)
+        assertTrue("{x | −1≤x≤4}" in values)
+        assertTrue("A∩B=[2,3]" in values)
+        val cpp68=bank().nodes.getValue("cpp-068").flatMap{q->q.answers.map{q.options[it]}}.toSet()
+        assertTrue("n * 2.0 / m 的值是 6.5，类型是 double" in cpp68)
+        assertTrue("a / b * 2.0 的值为 2.0" in cpp68)
+        val cpp72=bank().nodes.getValue("cpp-072").flatMap{q->q.answers.map{q.options[it]}}.toSet()
         assertTrue("数组名在多数表达式中退化为首元素指针" in cpp72)
     }
 }
