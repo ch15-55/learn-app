@@ -14256,11 +14256,11 @@
      "nodeId": "math-064",
      "taskId": "",
      "sourcePath": "drafts/quiz-rework/math/math-064.json",
-     "sourceFileHash": "1be1bc56b7ecb07daa8f5e1736c4f4414833e13f578b0717c58231a2276ae6c8",
+     "sourceFileHash": "67e7981144f29a1999749169bce8c89a6ed9197216063579f713ca5bdaf65f78",
      "questionCount": 10,
      "actions": {
-      "重写": 2,
-      "保留": 8
+      "重写": 3,
+      "保留": 7
      },
      "questions": [
       {
@@ -14318,10 +14318,10 @@
        "answers": [
         2
        ],
-       "contentHash": "4e8681aea338f1a708e5b53cf9ce022e3b73476270ed67b2f00c515fdef96a4b",
-       "action": "保留",
-       "status": "接入阻塞",
-       "ledgerHash": "4e8681aea338f1a708e5b53cf9ce022e3b73476270ed67b2f00c515fdef96a4b",
+       "contentHash": "72e54955ddc416701d417ce087b1a508e585ee790a86c4cf0feac7fb1677ba6f",
+       "action": "重写",
+       "status": "学术通过",
+       "ledgerHash": "72e54955ddc416701d417ce087b1a508e585ee790a86c4cf0feac7fb1677ba6f",
        "hashMatchesLedger": true
       },
       {
@@ -21680,7 +21680,7 @@
        ],
        "contentHash": "122efeef43718eb1745598d4ca3d7ed7fa30321bd87f2325dfcbc541e53f6fd7",
        "action": "保留",
-       "status": "待重写",
+       "status": "中等以上估计通过",
        "ledgerHash": "122efeef43718eb1745598d4ca3d7ed7fa30321bd87f2325dfcbc541e53f6fd7",
        "hashMatchesLedger": true
       },
@@ -21692,7 +21692,7 @@
        ],
        "contentHash": "bb90e953bcf5e615efea39bfb0fb70d7e61c60ff7bd998b783f939446cbdc9dd",
        "action": "保留",
-       "status": "待重写",
+       "status": "中等以上估计通过",
        "ledgerHash": "bb90e953bcf5e615efea39bfb0fb70d7e61c60ff7bd998b783f939446cbdc9dd",
        "hashMatchesLedger": true
       },
@@ -21704,7 +21704,7 @@
        ],
        "contentHash": "4a8d4b92ff06f981514e42051ea99494f96ca87744a8cf3e0c8a3a1651f2428f",
        "action": "保留",
-       "status": "待重写",
+       "status": "中等以上估计通过",
        "ledgerHash": "4a8d4b92ff06f981514e42051ea99494f96ca87744a8cf3e0c8a3a1651f2428f",
        "hashMatchesLedger": true
       },
@@ -21716,7 +21716,7 @@
        ],
        "contentHash": "270922bf8001a825f7220eee076266477e1388a4209d7a5e7a54764129333179",
        "action": "保留",
-       "status": "待重写",
+       "status": "中等以上估计通过",
        "ledgerHash": "270922bf8001a825f7220eee076266477e1388a4209d7a5e7a54764129333179",
        "hashMatchesLedger": true
       },
@@ -21729,7 +21729,7 @@
        ],
        "contentHash": "56c541a81dc39d004c8c4d2337e788741c59742b21a8ee9246f580b9d5ed8766",
        "action": "保留",
-       "status": "待重写",
+       "status": "中等以上估计通过",
        "ledgerHash": "56c541a81dc39d004c8c4d2337e788741c59742b21a8ee9246f580b9d5ed8766",
        "hashMatchesLedger": true
       },
@@ -21741,7 +21741,7 @@
        ],
        "contentHash": "7db04f5464d21e3e956d21b42feca4a5f77977185462282e6c9e550abe4610b3",
        "action": "保留",
-       "status": "待重写",
+       "status": "中等以上估计通过",
        "ledgerHash": "7db04f5464d21e3e956d21b42feca4a5f77977185462282e6c9e550abe4610b3",
        "hashMatchesLedger": true
       },
@@ -21765,7 +21765,7 @@
        ],
        "contentHash": "78523eba075a26212a3ca11ac6196a99dc83f544eba8a90e58946b197e89d985",
        "action": "保留",
-       "status": "待重写",
+       "status": "中等以上估计通过",
        "ledgerHash": "78523eba075a26212a3ca11ac6196a99dc83f544eba8a90e58946b197e89d985",
        "hashMatchesLedger": true
       }
@@ -23752,7 +23752,7 @@
        ],
        "contentHash": "262ac90a244b2720e2f99feb58e147d8abe6f9d5227c18a100dca67a573b0bd9",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "262ac90a244b2720e2f99feb58e147d8abe6f9d5227c18a100dca67a573b0bd9",
        "hashMatchesLedger": true
       },
@@ -50534,7 +50534,7 @@
        ],
        "contentHash": "5efb49f65b0f08fd27cb97f9b82ba69e206b93345d78e102a0f62115c0501c0f",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "5efb49f65b0f08fd27cb97f9b82ba69e206b93345d78e102a0f62115c0501c0f",
        "hashMatchesLedger": true
       },
@@ -50546,7 +50546,7 @@
        ],
        "contentHash": "9cead00880bd373130f10aa1349415626d8a90a70fbba87d0759997294458606",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "9cead00880bd373130f10aa1349415626d8a90a70fbba87d0759997294458606",
        "hashMatchesLedger": true
       },
@@ -50558,7 +50558,7 @@
        ],
        "contentHash": "1d409021d2ed4c7b425cb0867273d223dbdd8a5976999ddbfda10b7782a77ea5",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "1d409021d2ed4c7b425cb0867273d223dbdd8a5976999ddbfda10b7782a77ea5",
        "hashMatchesLedger": true
       },
@@ -50583,7 +50583,7 @@
        ],
        "contentHash": "6732b44f5ddb2373e317528cff46b34e3c3ad1c2c696d0dc16bd917cceb4c2bb",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "6732b44f5ddb2373e317528cff46b34e3c3ad1c2c696d0dc16bd917cceb4c2bb",
        "hashMatchesLedger": true
       }
@@ -50596,7 +50596,7 @@
      "nodeId": "math-049",
      "taskId": "",
      "sourcePath": "drafts/quiz-rework/math/math-049.json",
-     "sourceFileHash": "aa627b100f48168bffcf2c6b334635b7aa528c51ca938ef0e9962c43c33f6b9b",
+     "sourceFileHash": "b74fe1ec3e5729e060a0adff208406a1a22d1382a21055144de2496529ddf4ac",
      "questionCount": 10,
      "actions": {
       "重写": 7,
@@ -50609,10 +50609,10 @@
        "answers": [
         1
        ],
-       "contentHash": "0660b175057fe2340aaa97267ff508c319c099ac38cb135fd3ae4d9cd18dd94b",
+       "contentHash": "534992458a37c567612bb6b093fa7cd4b7dd60e1fc504d0dce3f8bd800a8ce40",
        "action": "重写",
-       "status": "待重写",
-       "ledgerHash": "0660b175057fe2340aaa97267ff508c319c099ac38cb135fd3ae4d9cd18dd94b",
+       "status": "学术通过",
+       "ledgerHash": "534992458a37c567612bb6b093fa7cd4b7dd60e1fc504d0dce3f8bd800a8ce40",
        "hashMatchesLedger": true
       },
       {
@@ -50623,7 +50623,7 @@
        ],
        "contentHash": "cd9b9b8a692411a4f60e6a6980445cd3b707bf685dc00091388c88fc9aaf2ab6",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "cd9b9b8a692411a4f60e6a6980445cd3b707bf685dc00091388c88fc9aaf2ab6",
        "hashMatchesLedger": true
       },
@@ -50634,10 +50634,10 @@
         0,
         1
        ],
-       "contentHash": "00b53ed6f39569cfb95fdb4195b357eb7c4c04760f0e5cfa659525eae84f66d7",
+       "contentHash": "85df435a79ec4f3b9a9e503399d50ebbb54303075b4c83cc0969710248f2aefb",
        "action": "重写",
-       "status": "待重写",
-       "ledgerHash": "00b53ed6f39569cfb95fdb4195b357eb7c4c04760f0e5cfa659525eae84f66d7",
+       "status": "学术通过",
+       "ledgerHash": "85df435a79ec4f3b9a9e503399d50ebbb54303075b4c83cc0969710248f2aefb",
        "hashMatchesLedger": true
       },
       {
@@ -50648,7 +50648,7 @@
        ],
        "contentHash": "52ab48056f64df534ab4f485061d25c5fca3f455f8928b6e37ab560ac29972cd",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "52ab48056f64df534ab4f485061d25c5fca3f455f8928b6e37ab560ac29972cd",
        "hashMatchesLedger": true
       },
@@ -50660,7 +50660,7 @@
        ],
        "contentHash": "520a1d52f1d89a46d0d8cf696175067067df6fe35455dc9f6a28b22fa65b6664",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "520a1d52f1d89a46d0d8cf696175067067df6fe35455dc9f6a28b22fa65b6664",
        "hashMatchesLedger": true
       },
@@ -50685,7 +50685,7 @@
        ],
        "contentHash": "6228a56a9a0491c9f8fd3882df98ddc9cf7a51cbf5324d2b7afb5e13beadb123",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "6228a56a9a0491c9f8fd3882df98ddc9cf7a51cbf5324d2b7afb5e13beadb123",
        "hashMatchesLedger": true
       },
@@ -50721,7 +50721,7 @@
        ],
        "contentHash": "ae7048905410b46da35e5133043363f7a5814caecfec71cb13cd4ac252739630",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "ae7048905410b46da35e5133043363f7a5814caecfec71cb13cd4ac252739630",
        "hashMatchesLedger": true
       }
@@ -50750,7 +50750,7 @@
        ],
        "contentHash": "cc0b4108f369943e72f48e75d9de738398052c3021e12d4067c664d1943899da",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "cc0b4108f369943e72f48e75d9de738398052c3021e12d4067c664d1943899da",
        "hashMatchesLedger": true
       },
@@ -50786,7 +50786,7 @@
        ],
        "contentHash": "34dbdefcb09a605bb22c42014d92ed550ed664a8fb0ed80549e4e27b5cc2161b",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "34dbdefcb09a605bb22c42014d92ed550ed664a8fb0ed80549e4e27b5cc2161b",
        "hashMatchesLedger": true
       },
@@ -50799,7 +50799,7 @@
        ],
        "contentHash": "c62e96671b9dcc6d8218ed43132ae511ccc8fc6403ce0583ec9d657db8512769",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "c62e96671b9dcc6d8218ed43132ae511ccc8fc6403ce0583ec9d657db8512769",
        "hashMatchesLedger": true
       }
@@ -50826,7 +50826,7 @@
        ],
        "contentHash": "8d617f43312436d3ec78f9298537dabde789b6f6e8c74a74231a3ef9f14f76bb",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "8d617f43312436d3ec78f9298537dabde789b6f6e8c74a74231a3ef9f14f76bb",
        "hashMatchesLedger": true
       },
@@ -50838,7 +50838,7 @@
        ],
        "contentHash": "9427a1f0913f9274ac53cf95f0a83be33296ced166c3e5277918be2ceef25a29",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "9427a1f0913f9274ac53cf95f0a83be33296ced166c3e5277918be2ceef25a29",
        "hashMatchesLedger": true
       },
@@ -50850,7 +50850,7 @@
        ],
        "contentHash": "0d7f4a684b00a7ad37e9c4ad037975190b708d65b6d273c4bc2293e54c2854a3",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "0d7f4a684b00a7ad37e9c4ad037975190b708d65b6d273c4bc2293e54c2854a3",
        "hashMatchesLedger": true
       },
@@ -50862,7 +50862,7 @@
        ],
        "contentHash": "9347a4a03fe07fe41e52ab7648f59f295e2a0766bb3b7aa0c33ef2d7cd4f0a4f",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "9347a4a03fe07fe41e52ab7648f59f295e2a0766bb3b7aa0c33ef2d7cd4f0a4f",
        "hashMatchesLedger": true
       },
@@ -50875,7 +50875,7 @@
        ],
        "contentHash": "665e5d5af404b97ff676e9fd1b7d833b9486833cf608bd405b3c862cec0ea694",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "665e5d5af404b97ff676e9fd1b7d833b9486833cf608bd405b3c862cec0ea694",
        "hashMatchesLedger": true
       }
@@ -50903,7 +50903,7 @@
        ],
        "contentHash": "110b92bf2b01a6ad7cc2133ca319d18a6556e064ec214fd9cf51afd3df4ba974",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "110b92bf2b01a6ad7cc2133ca319d18a6556e064ec214fd9cf51afd3df4ba974",
        "hashMatchesLedger": true
       },
@@ -50915,7 +50915,7 @@
        ],
        "contentHash": "e24d8c2f4dac12862d0cb4e1922a4b4bd7e034eaf27f4faa007d5f5e62839a48",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "e24d8c2f4dac12862d0cb4e1922a4b4bd7e034eaf27f4faa007d5f5e62839a48",
        "hashMatchesLedger": true
       },
@@ -50927,7 +50927,7 @@
        ],
        "contentHash": "96d1e70534f53aa39d8fa1400e16e7c8f08e72ada4e0f521daac9fcbe1113d87",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "96d1e70534f53aa39d8fa1400e16e7c8f08e72ada4e0f521daac9fcbe1113d87",
        "hashMatchesLedger": true
       },
@@ -50939,7 +50939,7 @@
        ],
        "contentHash": "06869bdc27a2a2963fcd0249852beac34b52a6f034e1581fa6c32d3019f38537",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "06869bdc27a2a2963fcd0249852beac34b52a6f034e1581fa6c32d3019f38537",
        "hashMatchesLedger": true
       },
@@ -50965,7 +50965,7 @@
      "nodeId": "cs-113",
      "taskId": "",
      "sourcePath": "drafts/quiz-rework/cs/cs-113.json",
-     "sourceFileHash": "5aff7ad3bf19211cb3916c0de6adb04bc872f77ffe3c6d275cb58420b8859578",
+     "sourceFileHash": "fc9cb047832fcac8435e3bb685c082f6e9320fd25d776d2da428c697fd1a7597",
      "questionCount": 10,
      "actions": {
       "重写": 7,
@@ -50980,7 +50980,7 @@
        ],
        "contentHash": "4321a9d22082a8ec072130fdd4743fb98e20c5c92abe5aeef24bc33db39eb022",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "4321a9d22082a8ec072130fdd4743fb98e20c5c92abe5aeef24bc33db39eb022",
        "hashMatchesLedger": true
       },
@@ -50992,7 +50992,7 @@
        ],
        "contentHash": "9fc6d352d5c3a23791555ad5f68866e72786397767adb40dda9df1197ab93fcd",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "9fc6d352d5c3a23791555ad5f68866e72786397767adb40dda9df1197ab93fcd",
        "hashMatchesLedger": true
       },
@@ -51003,10 +51003,10 @@
         0,
         2
        ],
-       "contentHash": "bbb7e4f035f0d9152f53f0bf8c92c1c8c6603699071e90bf932e29635882c4b2",
+       "contentHash": "1484546a8b49cfdcf746026200b608b3804331422b96f7a21b85eb996684b437",
        "action": "重写",
-       "status": "待重写",
-       "ledgerHash": "bbb7e4f035f0d9152f53f0bf8c92c1c8c6603699071e90bf932e29635882c4b2",
+       "status": "学术通过",
+       "ledgerHash": "1484546a8b49cfdcf746026200b608b3804331422b96f7a21b85eb996684b437",
        "hashMatchesLedger": true
       },
       {
@@ -51017,7 +51017,7 @@
        ],
        "contentHash": "dcf4e7720e23dd76c4d368e6349ede6c474b5a2626c841e55147deeee2cbfbab",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "dcf4e7720e23dd76c4d368e6349ede6c474b5a2626c841e55147deeee2cbfbab",
        "hashMatchesLedger": true
       },
@@ -51037,12 +51037,12 @@
        "id": "cs-113-a3",
        "difficulty": 2,
        "answers": [
-        2
+        3
        ],
-       "contentHash": "706c88626b242c1aea7caa5a6ffe28dd1077d46614b2457247d0799d6e7c3277",
+       "contentHash": "6e46ebb074d81d8fae86138f0c7d6be60052db07fb62316b9f794f75cb3aca5f",
        "action": "重写",
-       "status": "待重写",
-       "ledgerHash": "706c88626b242c1aea7caa5a6ffe28dd1077d46614b2457247d0799d6e7c3277",
+       "status": "学术通过",
+       "ledgerHash": "6e46ebb074d81d8fae86138f0c7d6be60052db07fb62316b9f794f75cb3aca5f",
        "hashMatchesLedger": true
       },
       {
@@ -51054,7 +51054,7 @@
        ],
        "contentHash": "c675dfcd5368dfe468957dfca923b85ac23d6a59bf32096b275909032b83fb91",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "c675dfcd5368dfe468957dfca923b85ac23d6a59bf32096b275909032b83fb91",
        "hashMatchesLedger": true
       },
@@ -51078,7 +51078,7 @@
        ],
        "contentHash": "506f90c99d8fc412f120534ab0ff7ad810cba94de045c4c200254800a06580ed",
        "action": "重写",
-       "status": "待重写",
+       "status": "学术通过",
        "ledgerHash": "506f90c99d8fc412f120534ab0ff7ad810cba94de045c4c200254800a06580ed",
        "hashMatchesLedger": true
       },
@@ -52589,9 +52589,9 @@
   "sourceCount": 555,
   "questionCount": 3525,
   "actions": {
-   "重写": 2186,
+   "重写": 2187,
    "微修": 701,
-   "保留": 638
+   "保留": 637
   },
   "missingSources": [],
   "hashMismatch": []
