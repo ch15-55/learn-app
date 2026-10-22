@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-074#r2",
   "assessmentId": "assess-h6-2026-12-18-cpp-074-r2-v1",
   "nodeId": "cpp-074",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；按角度档位第 2 份只测适用条件与前提：解引用前提、指针传参改实参的前提、& 与 * 互逆条件、多指针同指；素材（数值与代码片段）与同节点 s0 稿全部不同。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：q1 更换代码骨架（原 int x=4; int* p=&x; int* q=p; *q=9; 与同节点兄弟卷 s0-q2 的骨架重合，且干扰项「13」的错因勉强成立），改为「p 改指 y 之后 *q 写到哪里」的追踪题，干扰项重建为「指针复制误当对象复制」「以为 *q 跟着 p 走」「把赋值读成累加」三条可复算路径；q3 由「解引用前提的原句复述」改为「局部对象生存期与解引用有效性」的情景题（单选），static 存储期改为一个错项，用来卡住「判错原因」——决定合法与否的是 x 的存储期而不是 g 是不是全局指针；q4 由「*(&x) 的值是一次代入」改为「复合表达式的类型与值推导」，两个错项分别卡「取地址 vs 取值」与「解引用只能作用于指针」；q2 与 q5 只修改解析文字（q2 补正 swapP(&a, b) 同样通不过编译的错因表述，q5 补一句互证），题干、选项、答案未改。同时更正首版 revisionNote 中「素材与同节点 s0 稿全部不同」这一与源稿不符的声明。scope.fingerprint 与 assessmentId 不变。",
   "scope": {
     "fingerprint": "d79163a86141",
     "scopeVersion": "v1",
@@ -27,76 +27,96 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "明确解引用的适用前提：p 须指向有效且存活的对象" },
-    { "id": "G2", "text": "掌握指针传参改到实参的前提：传地址、函数内经解引用写入" },
-    { "id": "G3", "text": "理解 & 与 * 互逆的成立条件及多指针同指同一对象的行为" }
+    {
+      "id": "G1",
+      "text": "明确解引用的适用前提：p 须指向有效且存活的对象"
+    },
+    {
+      "id": "G2",
+      "text": "掌握指针传参改到实参的前提：传地址、函数内经解引用写入"
+    },
+    {
+      "id": "G3",
+      "text": "理解 & 与 * 互逆的成立条件及多指针同指同一对象的行为"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-18-cpp-074-r2-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-18-cpp-074-r2-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-18-cpp-074-r2-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-18-cpp-074-r2-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-18-cpp-074-r2-q5",
       "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G2", "G1"],
+      "currentGoals": [
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（二轮回看「指针与地址」适用条件和易混点）与节点目标自编；q1 代码片段已用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案；q2 涉及的 swapP/swapV 两版均已实编译运行核对；未引用教材原文，不冒充原题",
     "materials": null
   },
   "independentReview": {
-    "method": "q1 代码用 g++ -std=c++17 -Wall -Wextra 实编译运行，实际输出 9；q2 的 swapV（值传递）实测输出实参不变（1 和 8），swapP（指针）实测输出 8 和 1，据此核对调用写法；q3、q4 按解引用前提与 &/* 互逆语义逐项复核；q5 逐项判定并与「改 p 不改 *p」机制互证",
-    "result": "q1 实测输出 9 与答案一致；swapP(&a,&b) 为唯一类型合法且能交换的调用；四选项互异，单选 4 题、多选 1 题与答案数一致；五题全部落在指针与地址的适用条件与易混点上",
+    "method": "逐题用 g++ -std=c++17 -Wall -Wextra 真编译验证：q1 编译运行 build/p2r36/part2/work/cpp074.cpp，实测输出 q1 x=9 y=7 *p=7，即 9 7 7；q2 三种错误调用形式分别单独编译，swapP(&a, b) 实测报 error: invalid conversion from 'int' to 'int*'，与另两项同样通不过编译；q3 用 static 存储期的合法版本实测输出 3，悬空指针那一支属未定义行为，只编译不运行、不断言其输出；q4 用 decltype 与 is_same 核对表达式类型，实测 &(*p) == p 为真、*(&p) == p 为真，且 decltype(&(*p)) 为 int*；另单独编译 **p，实测报 error: invalid type argument of unary '*' (have 'int')；q5 四种做法逐条实测（两种经 *p 写入的改到了 x，两种没有改到 x）。另核全库题干唯一性：本卷五条题干与 drafts/task-quizzes 下其它任务卷逐条比对，无完全相同题干。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 2 题、多选 3 题，与答案数一致；正确项平均长度 ÷ 错项平均长度分别约 0.94/1.08/1.44/1.24/1.16，均 ≤ 1.6；解析逐项按选项文字给出错因，无「选项 A」「第 N 项」式位置指代；q1 与兄弟卷 s0-q2 的代码骨架不再重合；q3 中涉及未定义行为的选项一律按行为类别表述（是否属于未定义行为），不断言具体输出值。",
     "unverifiedFacts": [
       "自选入门教材的具体章节页码未核实，manifest 留空",
       "cppreference 中文文档为在线文档，无固定页码"

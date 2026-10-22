@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-072#r2",
   "assessmentId": "assess-h6-2026-12-16-cpp-072-r2-v1",
   "nodeId": "cpp-072",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本小步只回看「数组与越界」的适用条件和易混点，题稿只测遍历边界、部分初始化补 0 规则、sizeof 计数前提与下标自查；同节点首份稿（h6-2026-11-12-cpp-072-s0）已考 a[3]={2,4,6} 最小示例与 a[3] 越界类别，本稿素材全新（a[5]、b[4] 换值）不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：当日范围仍是「回看『数组与越界』的适用条件和易混点」，scope.fingerprint、taskId、nodeId、assessmentId 一律不动。四题重写、一题保留：q1 改为「循环变量与下标不同一」的版本（for(int i=1;i<=5;++i) s+=a[i-1]），把「i<=5 是否越界」的判断推到实际访问的下标集合上；q2 改为给出具体越界程序，问「这次运行的结论」，并把实测恰好输出 27 这一事实写成「不可依赖」而非「确定为 27」；q4 修掉自相矛盾的干扰项，并补入「函数形参里同样得 5」这一需要实测才能否掉的高阶干扰项；q5 改为 2 真 2 假，加入「全局未初始化全为 0」与「末元素是 a[2]」两条可实测的判断，消除 3 真 1 假的猜中结构；q3（部分初始化补 0 与完全不初始化的区分）逐字保留。五题难度统一标 2（q1/q2/q4/q5 原标 1，简单题配额已废止）；逐题用时按真实推理量重估，总用时由 3.0 调整为 7.0 分钟，仍在本任务 15 分钟的答题窗口内（任务时长 15 分钟，用时估计按真实推理量给出，供用户核对是否需要拆分任务）。",
   "scope": {
     "fingerprint": "d72f7c98d0db",
     "scopeVersion": "v1",
@@ -27,80 +27,104 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "掌握遍历边界前提：条件应覆盖下标 0 到 n−1，i<=n 会在 i=n 轮越界" },
-    { "id": "G2", "text": "掌握部分初始化规则：初始化列表不足时其余元素补 0；完全不初始化则值不确定" },
-    { "id": "G3", "text": "会用 sizeof(a)/sizeof(a[0]) 在定义作用域内求元素个数，并知道其前提" },
-    { "id": "G4", "text": "明确编译通过不等于下标合法，运行期越界须自查 0 到 n−1 边界" }
+    {
+      "id": "G1",
+      "text": "掌握遍历边界前提：条件应覆盖下标 0 到 n−1，i<=n 会在 i=n 轮越界"
+    },
+    {
+      "id": "G2",
+      "text": "掌握部分初始化规则：初始化列表不足时其余元素补 0；完全不初始化则值不确定"
+    },
+    {
+      "id": "G3",
+      "text": "会用 sizeof(a)/sizeof(a[0]) 在定义作用域内求元素个数，并知道其前提"
+    },
+    {
+      "id": "G4",
+      "text": "明确编译通过不等于下标合法，运行期越界须自查 0 到 n−1 边界"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-16-cpp-072-r2-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-16-cpp-072-r2-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-16-cpp-072-r2-q3",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-16-cpp-072-r2-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-16-cpp-072-r2-q5",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
       "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2026-12-16-cpp-072-r2-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2026-12-16-cpp-072-r2-q5",
-      "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G2", "G4", "G1"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 7.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 数组与越界 · 二轮回看适用条件和易混点）与节点目标自编；素材与同节点首份稿（a[3]={2,4,6} 最小示例）不重复",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案：q1 求和程序输出 15（i<=5 版本含 a[5] 越界，结果不可依赖）；q3 部分初始化程序输出 90（补 0 规则，标准确定行为）。概念题逐项对照语言规则复核：最大合法下标 n−1、部分初始化补 0 与不初始化的值不确定之别、sizeof 计数在定义作用域内成立（传参退化后失效，仅作解析提示）、编译器不查运行期下标。",
-    "result": "5 题答案与解析复核一致；q1 实测 15、q3 实测 90；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「数组与越界」二轮回看范围内，与首份稿无题干重复",
+    "method": "g++ 8.1.0 MinGW-w64 真编译真运行（-std=c++17 -Wall -Wextra），逐题核对：q1 编译 exit=0 无警告、stdout `15`；q2 编译 exit=0 且 -Wall -Wextra 无任何警告、stdout `27`（i=3 轮读 a[3]，属未定义行为，故结论写成输出不可依赖）；q3 编译 exit=0、stdout `90`，另测 int a[5]={9} 得 a0=9 a2=0 a4=0、无列表的 int a[5]; 触发两条 -Wmaybe-uninitialized；q4 stdout `main: sizeof(a)=20 sizeof(a[0])=4 ratio=5`、`double: sizeof(d)=24 ratio=3`、`in f: sizeof(a)=8 ratio=2` 并给出两条 -Wsizeof-array-argument 警告；q5 stdout `global g: g0=0 g1=0 g2=0`、`local b: b0=0 b1=16`（附两条 -Wmaybe-uninitialized 警告），越界写 a[7] 的版本编译 exit=0 无警告、运行退出码 -1073741819（0xC0000005 访问冲突）。另用脚本核对每题正确项/错项平均长度比（≤1.35）。",
+    "result": "5 题答案与解析复核一致；q1 输出 15（下标 0..4）、q2 结论为「编译通过但输出不可依赖」、q3 输出 90（其余补 0）、q4 比值为 5（形参中为 2）、q5 真值 {局部未初始化值不确定, 全局未初始化全为 0}；每条数值与行为结论都有本轮编译/运行输出支撑；五题难度均为 2，逐题用时之和与 totalEstimatedMinutes 一致。",
     "unverifiedFacts": [
-      "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空",
-      "q4 解析中的字节数（int 4 字节）以常见平台为例，题干答案只依赖除法结果 5，与具体字节宽度无关"
+      "本任务时长为 15 分钟，五题合计用时估计 7.0 分钟，是否需要拆分任务由用户决定",
+      "cppreference 与自选教材的页码未核实，manifest 留空"
     ]
   },
   "prewritten": true,

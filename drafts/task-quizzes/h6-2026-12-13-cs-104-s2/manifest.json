@@ -4,8 +4,8 @@
   "taskId": "h6:cs-104#2",
   "assessmentId": "assess-h6-2026-12-13-cs-104-s2-v1",
   "nodeId": "cs-104",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 5.3 数据通路中「硬布线微程序」的本小节讲解与例题，题稿只测控存位置、硬布线特性、控存容量与四层包含关系，不测微指令编码方式与流水线时序。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：五题全部实质重写。q1 由「背控存位置」改为「在给定微地址/控存编址条件下同时判控存位置、两套地址空间与编址位数」；q2 由「背硬布线定义」改为「按指令系统是否固定与速度要求做控制器选型并判断改造后果」；q3 由「单元数×字长÷8 一次代入」改为「控存条数上限、微程序长度需求、字长压缩后容量三个口径的联合判断」，并修好原解析对 128 KB 干扰项的错误来源描述；q4 由「背四层包含」改为「由给定取指微操作序列自行推出四层关系」；q5 由「两控制器三句定义多选」改为「在不换处理器、不改指令编码前提下判断改动点落在哪一层」。仍只测控存位置、硬布线特性、控存容量与四层包含关系，不测微指令编码方式与流水线时序；scope.fingerprint 与 assessmentId 不变。末轮另作两处结构修正：q1、q3 由「3 真 1 假」改为「2 真 2 假」，把原来的唯一错项换成可复算的实质错误路径（q1 错在把按字节编址的 12 位套到按字编址上；q3 错在把位当字节、算出 73728 B），避免多选靠「三真一假」猜中。",
   "scope": {
     "fingerprint": "a0d41e9cfa41",
     "scopeVersion": "v1",
@@ -27,80 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "知道微指令存放在控制器内的控制存储器，按微地址访问" },
-    { "id": "G2", "text": "掌握硬布线控制器由组合逻辑直接产生控制信号，速度快、改动难" },
-    { "id": "G3", "text": "会算控存容量 = 单元数 × 微指令字长 ÷ 8，并正确换算单位" },
-    { "id": "G4", "text": "理清机器指令→微程序→微指令→微命令的四层包含关系" }
+    {
+      "id": "G1",
+      "text": "知道微指令存放在控制器内的控制存储器，按微地址访问"
+    },
+    {
+      "id": "G2",
+      "text": "掌握硬布线控制器由组合逻辑直接产生控制信号，速度快、改动难"
+    },
+    {
+      "id": "G3",
+      "text": "会算控存容量 = 单元数 × 微指令字长 ÷ 8，并正确换算单位"
+    },
+    {
+      "id": "G4",
+      "text": "理清机器指令→微程序→微指令→微命令的四层包含关系"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-13-cs-104-s2-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2026-12-13-cs-104-s2-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2026-12-13-cs-104-s2-q3",
-      "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
-      "id": "h6-2026-12-13-cs-104-s2-q4",
-      "type": "单选",
+      "id": "h6-2026-12-13-cs-104-s2-q2",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-13-cs-104-s2-q3",
+      "type": "多选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2026-12-13-cs-104-s2-q4",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-13-cs-104-s2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第5章 中央处理器 → 5.3 数据通路 → 「硬布线微程序」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python）：q3 1024*32=32768 位，32768/8=4096 B=4 KB，并复核干扰项 32 KB（按 32 字节/单元）、1 KB（按 8 位/单元）、128 KB（单元数按 4096 且不除 8）的来源；q1、q2、q4 按「控存位置—硬布线实现—四层包含」逐项核对；q5 逐项验证控存改写与组合逻辑改动的差别。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；q3 位、字节、KB 三级换算精确无余数（32768/8=4096=4×1024）；四道单选答案覆盖 0、1、2、3 四个位置；五题均在「硬布线微程序」小节范围",
+    "method": "逐题独立复算（Python，fractions 精确整数运算）：q3 复算 1024×36=73728 位、73728÷8=9216 B、2048×32=65536 位、65536÷8=8192 B、120×20+4=2404 条、2404>2048，并把唯一错项的数值来源当计算题做了一遍：压缩 4 位共省 2048×4=8192 位，折合 2048×4÷32=256 条等价空间，2048+256=2304，正是该错项上的数值；q1 复算 1024=2¹⁰（按字编址 10 位）、若按字节编址 1024×4=4096 B 需 12 位。q2、q4、q5 按控制信号来源（组合逻辑网络 vs 控存读出）、机器地址与微地址的差别、改动点所在层逐项判定。另核全库题干唯一性：本卷五条题干与 drafts/task-quizzes 下其它任务卷题干逐条比对，无完全相同题干。",
+    "result": "5 题答案与解析复核一致；四选项互异；5 题均为多选、每题 2~3 个正确项，与答案数一致；正确项平均长度 ÷ 错项平均长度分别约 1.20/0.95/0.66/0.92/0.97，均 ≤ 1.6；解析逐项按选项文字给出错因，无「选项 A」「第 N 项」式位置指代；q3 的 2048/9216/8192/2404/2304 全部可复算；五题均落在「硬布线微程序」小节范围内。",
     "unverifiedFacts": [
       "王道指南 5.3 节页码与课后习题题号未核实，manifest 留空",
-      "控存容量是否按「单元数×字长」或「微指令条数×字长」表述，以用户所购版本为准，数值口径一致"
+      "本卷五题的自编题干与选项未与纸书原题逐字比对，无法声明与纸书重复或不同"
     ]
   },
   "prewritten": true,

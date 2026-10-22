@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W6",
   "assessmentId": "assess-h6-2027-02-10-english-vocab-keep-w6-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位为「场景应用」（给具体情境选对词），自编词表 I（recommend/afford/remind/refuse/avoid/offer），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：五题全部实质重写。q1 由「选项自带中文释义」改为四个都成立的全句、靠词义方向辨析（remind sb to do 对 avoid doing / afford to do / refuse to do）；q2 由「题干引号给出中文义」改为情境+补全句，四项均为可用搭配，靠词义与宾语限制辨析；q3 由「选项带中文释义」改为四个都成立的全句，靠 offer/refuse 的方向与 afford/remind 的词义辨析；q4 改为四个都成立（其中一项专门卡 avoid doing 的搭配），同时考搭配与词义；q5 由「词义直查＋错项固定末位」改为回原句做成分判断（施事、宾语、修饰对象、形式对错），答案集合 {0,1}。词表 I 与 materials 未变，不引入已学范围外的新词；scope.fingerprint 与 assessmentId 不变。",
   "scope": {
     "fingerprint": "07fbe3ac2bd2",
     "scopeVersion": "v1",
@@ -27,79 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "按具体情境选用词义合适的动词" },
-    { "id": "G2", "text": "掌握 remind sb to do、can afford sth、refuse sth、avoid doing 等常见搭配" },
-    { "id": "G3", "text": "用词表原句核对场景判断的正误" }
+    {
+      "id": "G1",
+      "text": "按具体情境选用词义合适的动词"
+    },
+    {
+      "id": "G2",
+      "text": "掌握 remind sb to do、can afford sth、refuse sth、avoid doing 等常见搭配"
+    },
+    {
+      "id": "G3",
+      "text": "用词表原句核对场景判断的正误"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-10-english-vocab-keep-w6-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-10-english-vocab-keep-w6-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-10-english-vocab-keep-w6-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-10-english-vocab-keep-w6-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-10-english-vocab-keep-w6-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇二轮巩固：本周回看已学范围，复看薄弱点和已有错题）与节点目标自编词表 I 与五题；未引用任何真题原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 remind sb to do sth 搭配与「提醒」功能，refuse/afford/recommend 均不接「sb to do 表提醒」；q2 核对 can afford sth「负担得起」与「收入增加」前提，refuse/avoid 与句意相反、remind 不接 holiday；q3 核对 refuse sth「拒收」与「退票」行为一致，afford/offer/recommend 功能均不符；q4 核对 avoid doing「避免做某事」，三个干扰项或泄密或搭配不通；q5 逐项回原句核对 refuse/offer to do/remind sb to do/afford 四组判断，确认「免费度假」为错误项。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 0/2/3/0）、多选1题，与答案数一致；五题全部落在词汇二轮巩固的场景选词范围内",
+    "method": "逐题独立核对英语用法的成立性与词义：q1 四个句子在英语里都成立（remind sb to do / avoid doing / afford to do / refuse to do），逐一比对句意与「提醒我别忘浇花」的意图；q2 四个词填入同一空位后 can afford two more chairs for the flat 成立，其余三项或词义相反（refuse、avoid）或宾语类型不合（remind 的宾语不能是 chairs）；q3 四个句子都成立，逐句比对是否表达了「退票并明确不去」；q4 四个句子中只有 avoid doing 是既合搭配又合语义的，avoid to type 是专门设置的高频搭配错误；q5 回到词表 I 六句逐句标成分：第 6 句 offer to do 的施事是陌生人、第 4 句 refuse 的直接宾语是 extra ticket、第 1 句 good 修饰 book、第 5 句 avoid 后接 doing 才是标准。另核全库题干唯一性：本卷五条题干与 drafts/task-quizzes 下其它任务卷题干逐条比对，无完全相同题干。",
+    "result": "5 题答案与解析复核一致；四选项互异；4 道单选各 1 个正确项、1 道多选 2 个正确项，与答案数一致；正确项平均长度 ÷ 错项平均长度分别约 1.02/1.13/0.97/0.95/1.10，均 ≤ 1.6；选项与题干均不再出现中文释义，题干不再用引号给出目标词的中文义；解析逐项按选项文字给出错因，无「选项 A」「第 N 项」式位置指代；其中 q4 原解析「不符合 recommend 的用法」这一不准确表述已随题目重写删除。",
     "unverifiedFacts": [
-      "黄皮书词汇部分具体页码未核实，manifest 留空",
-      "用户个人词表实际收录词与本题自编词表 I 的重合度未知，题稿仅按节点已学范围自编"
+      "词表 I 为自编语境句，非用户当日真题文章与个人词表，materials 的 note 已如实标注",
+      "英语搭配的判断依据为标准现代英语用法与词表 I 原句；未查证任何具体考试真题的官方答案"
     ]
   },
   "prewritten": true,

@@ -4,8 +4,8 @@
   "taskId": "h6:english-138#r2",
   "assessmentId": "assess-h6-2027-01-31-english-138-r2-v1",
   "nodeId": "english-138",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为二轮回看，按「适用条件与易混点」档位只测先通读再选题、介词搭配辨析、总分/对照结构与固定词块，素材为全新自编完形短文 P6，与同节点基础任务短文 P5 不重复。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：短文 P6 原文一字未改，改的是四个空（第1、2、3、5 空）的选项与解析，使每一空的判别都必须依赖通读全篇。q1 由 begin/win/agree 三项（句法语义均不成立）改为 slow down / continue / begin（都能成句、须靠全文的「stop」「keep the habit alive」主线区分）与 quit；q2 由 comfort/congratulate 这类接不上介词的凑数项改为 match/cover/fill 四个都能接 with 的搭配，判别只剩义项方向；q3 由 strange/late/fake 改为 complicated/private/occasional，每个错项分别与文中某一句冲突（简单／面向全体／每次执行），并借此去掉原「第1句 sounds simple 泄漏 simple」的用词复现问题——正确项改为 practical，全文再无泄漏词；q5 由 forget（语法不成立）改为 leave/make/break 三个可带 alive 宾补但方向相反或搭配不合的动词。第4空（逻辑连接词）题面、选项、答案、解析逐字未改，保留。scope.fingerprint 与 assessmentId 不变。",
   "scope": {
     "fingerprint": "cb5d4d36fd6c",
     "scopeVersion": "v1",
@@ -27,80 +27,102 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "先通读再选题：依据转折（yet）与时间状语定词义方向" },
-    { "id": "G2", "text": "依据介词搭配（connect with、cover with）辨析动词" },
-    { "id": "G3", "text": "依据总分结构（冒号）与对照结构选衔接词" },
-    { "id": "G4", "text": "依据固定词块（keep…alive）核对句法结构" }
+    {
+      "id": "G1",
+      "text": "先通读再选题：依据转折（yet）与时间状语定词义方向"
+    },
+    {
+      "id": "G2",
+      "text": "依据介词搭配（connect with、cover with）辨析动词"
+    },
+    {
+      "id": "G3",
+      "text": "依据总分结构（冒号）与对照结构选衔接词"
+    },
+    {
+      "id": "G4",
+      "text": "依据固定词块（keep…alive）核对句法结构"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-31-english-138-r2-q1",
       "type": "单选",
-      "mode": "执行",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-31-english-138-r2-q2",
       "type": "单选",
-      "mode": "执行",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-31-english-138-r2-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2027-01-31-english-138-r2-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-31-english-138-r2-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-31-english-138-r2-q5",
       "type": "单选",
-      "mode": "执行",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（回看「完形填空」的适用条件和易混点）与节点目标（语篇连贯、词义搭配与逻辑）自编完形短文 P6 与题目；未引用任何真题原文，不冒充真题原题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 核对 yet 的转折方向要求空格与 simple 反向、与 after a week or two 相容，排除 begin/win/agree；q2 核对 connect…with 的「联系」义与破折号列举的参照物，排除 cover（物理覆盖）、comfort（直接接人）、congratulate（on 搭配）；q3 核对冒号后「每条记录以下一步收尾」与 simple 的总分概括关系，排除 strange/late/fake；q4 核对前后两句「写下一步者坚持 vs 只记情绪者停更」的对照关系选 By contrast，排除递进/举例/强调三项；q5 核对宾补 alive 要求 keep…alive 固定结构并与 far better 的正面评价一致，排除 lose/break/forget。每空均按句法、搭配、篇章逻辑三重检验独立通过。",
-    "result": "5题答案与解析复核一致；四选项互异；单选5题（正确项分布 1/0/3/2/0 共4个不同位置），与答案数一致；五题全部落在当日「完形填空」二轮回看范围内",
+    "method": "逐题回短文 P6 原文独立判定：q1 由 yet 的转折方向与 after a week or two 的时间状语定方向，再回原文第四句 tend to stop 与末句 keep the habit alive 确认 quit 而非 slow down；q2 先确认 match/cover/connect/fill 四项都能接 with，再逐项比义项方向，并用紧接的 Otherwise the pages become a diary of moods 印证 connect 的「挂钩」义；q3 由冒号的总分关系定位后，逐个错项回原文找冲突句：complicated 与首句 sounds simple 冲突、private 与 Teachers therefore suggest（面向全体）冲突、occasional 与 every entry 冲突；q4 复核前一句与本句的两类学生、两种结果的对照关系，确认只有 By contrast 成立；q5 由宾补 alive 与 far better than 的正面评价定「维持」方向，再用 keep…alive 固定词块落定，leave/make/break 各自给出方向或搭配错因。另核：短文 P6 原文与 materials 未作任何改动；全库题干唯一性已比对。",
+    "result": "5 题答案与解析复核一致；四选项互异；5 题均为单选、每题恰 1 个正确项；正确项平均长度 ÷ 错项平均长度分别约 1.05/0.95/0.98/1.00/1.06，均 ≤ 1.6；解析逐项按选项文字给出错因，无「选项 A」「第 N 项」式位置指代；q1、q2、q3、q5 四个空的干扰项在单句内均可成立，判别必须依赖全文；第4空逐字未改。",
     "unverifiedFacts": [
-      "黄皮书对应页码与题号未核实，manifest 留空",
-      "短文 P6 为自编，非用户当日所读纸书原文"
+      "短文 P6 为自编完形短文，非用户当日真题文章，materials 的 note 已如实标注",
+      "英语搭配与词义判断依据为标准现代英语用法与本篇原文，未查证任何具体考试真题的官方答案"
     ]
   },
   "prewritten": true,

@@ -4,8 +4,8 @@
   "taskId": "h6:cs-089#r2",
   "assessmentId": "assess-h6-2027-03-25-cs-089-r2-v1",
   "nodeId": "cs-089",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本轮回看「图的表示与遍历」的适用条件与易混点，题稿覆盖 BFS/DFS 的执行条件与序列依赖、表示法选择的空间前提、BFS 求无权最短路的条件，角度档位 2（成立条件与前提），图结构与顶点编号与基础稿 h6-2027-02-04-cs-089-s0 全部换新。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二实质改写）：当日只读范围与范围指纹不变（scope.fingerprint 不动），只改题目本身。q1 仅修解析：原文对「1,2,4,5,3,6」这一项的错因表述自相矛盾（先说 v5 是 v2 的邻接点又说它必须排在 v2 的所有邻接点之后），改为「v3 与 v5 同在 v2 出队时入队、队列先进先出使 v3 先出队」，并在正确推导中显形「v5 在 v4 出队时已在队中故不再入队」；题干、选项、答案逐字未动。q2、q3 原样保留（答案与解析经独立复算无误）。q4 由「稀疏图选哪种表示、空间量级多少」的单选改为多选，要求把空间量级与 BFS 的时间量级一并权衡，四个选项两真两假，干扰项分别对应「把矩阵的随机访问能力安到邻接表头上」与「用连通性冒充最短路」。q5 由三条标准结论的复述改为必须在这张 6 顶点图上各算一次的判断集合（最短路长度、DFS 访问次序、矩阵存储下序列唯一性），并把「DFS 走过的路径」与「BFS 的最短路」区分开。",
   "scope": {
     "fingerprint": "1c7d8ca42522",
     "scopeVersion": "v1",
@@ -42,7 +42,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照中 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本轮为预计二轮，基础轮尚未确认完成，按规范不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-25-cs-089-r2-q2",
@@ -53,7 +53,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-03-25-cs-089-r2-q3",
@@ -68,36 +68,36 @@
     },
     {
       "id": "h6-2027-03-25-cs-089-r2-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": ["G4", "G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-03-25-cs-089-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G3", "G4"],
+      "mode": "计算",
+      "currentGoals": ["G1", "G2", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，二轮前提未确认，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮回看范围（数据结构 → 图的表示与遍历，适用条件与易混点）自编；图为自拟 6 顶点 7 边无向图，未引用纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "写临时 Python 脚本（v13_t6.py）建图并真实执行：边集 (1,2)(1,4)(2,3)(2,5)(3,6)(4,5)(4,6)，邻接表按升序排列，用 deque 跑 BFS 得 [1,2,4,3,5,6]，用递归跑 DFS 得 [1,2,3,6,4,5]；再把每张邻接表逆序后重跑，得 BFS [1,4,2,6,5,3]、DFS [1,4,6,3,2,5]，证明两条序列都随存储次序改变；另用 BFS 求层数得 v6 距离 2（路径 1-4-6），而 DFS 首次到达 v6 的路径 1-2-3-6 有 3 条边，用于 q5 的反例。",
-    "result": "脚本输出与题稿一致：q1=[1,2,4,3,5,6]；q2=[1,2,3,6,4,5]；q3 两种序列都会变、顶点集合不变；q4 稀疏图选邻接表 O(V+E)；q5 正确项 A、B、C，错误项为「DFS 求出的路径边数最少」",
+    "method": "用临时 Python 脚本（build/p2r36/verify_math.py，临时产物只放 build/p2r36/）建图并真实执行：边集 (1,2)(1,4)(2,3)(2,5)(3,6)(4,5)(4,6)，升序邻接表下用 deque 跑 BFS 得 [1,2,4,3,5,6]、用递归跑 DFS 得 [1,2,3,6,4,5]；把每张邻接表逆序后重跑，得 BFS [1,4,2,6,5,3]、DFS [1,4,6,3,2,5]，证明两种序列都随存储次序改变而顶点集合不变；用 BFS 逐层求最短路得 v1→v5 距离 2、v1→v6 距离 2，并核出 DFS 从 v1 到 v5 实际走 1-2-3-6-4-5 共 4 条边；量级复算 V+E=3000、V²=10⁶。",
+    "result": "脚本输出与题稿一致：q1 BFS=[1,2,4,3,5,6]；q2 DFS=[1,2,3,6,4,5]；q3 两种序列都会变、顶点集合不变；q4 正确项为「邻接表空间 O(V+E) 且 BFS 为 O(V+E)」「邻接矩阵 BFS 为 O(V²)」，错误项为「邻接表能直接定位到行」「连通即可用 DFS 求最短路」；q5 正确项为最短路长度 2、DFS 中 v6 先于 v5、矩阵存储下 DFS 序列唯一，错误项为「DFS 走 v1-v2-v5」。",
     "unverifiedFacts": [
       "王道指南「BFS 与 DFS」小节的页码与例题题号未核实，manifest 留空",
       "该节点在纸书中的小节切分以用户所购版本目录为准"

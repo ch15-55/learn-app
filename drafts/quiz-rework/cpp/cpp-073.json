@@ -5,55 +5,55 @@
   "questions": [
     {
       "id": "cpp-073-q1",
-      "prompt": "执行 std::string s = \"abc\"; 后，s.size() 的值是？",
+      "prompt": "阅读代码（C++17）：\nstd::string s = \"level\";\nstd::cout << s.size() << \" \" << s[s.size() - 1] << \" \" << s[s.size() / 2];\n输出是？",
       "options": [
-        "2",
-        "3",
-        "4",
-        "97"
+        "4 l v",
+        "5 e v",
+        "5 l e",
+        "5 l v"
       ],
       "answers": [
-        1
+        3
       ],
-      "explanation": "【正确】std::string 的 size() 返回字符串中字符的个数，\"abc\" 含 a、b、c 三个字符，故为 3。用 g++ -std=c++17 编译运行，输出 3。\n【错项】「2」把长度当成了最大下标，最大下标确实是 2，但长度比它大 1；「4」把结尾的空字符也算进了长度，std::string 的长度不含结尾的空字符；「97」是首字符 'a' 的 ASCII 编码，size() 返回的是个数而不是字符编码。\n【考点】size() 的语义是元素个数，与最大合法下标相差 1。\n【复习定位】字符串基础·对空串、单字符、\"abc\" 各调用一次 size()，核对长度与最大下标的关系。",
-      "difficulty": 1,
-      "mode": "概念",
+      "explanation": "【正确】s = \"level\" 共 5 个字符，s.size() 返回元素个数 5；s[s.size() - 1] 即 s[4]，是最后一个字符 'l'；s[s.size() / 2] 中 5 / 2 是整数除法得 2，s[2] 是 'v'。三项依次输出 5 l v。用 g++ -std=c++17 -Wall -Wextra 编译运行实测输出为 5 l v。\n【错项】「4 l v」错在把长度与最大下标记混：以为 size() 返回的是最后一个下标 4，于是把长度写成 4，而下标仍按长度 5 去算；实际 size() 是元素个数 5，最大合法下标才是 4。「5 e v」错在把 s.size() - 1 算成 3，于是取到 s[3] = 'e'；正确下标是 5 - 1 = 4，对应 'l'。「5 l e」错在把 s.size() / 2 当成 5 / 2 向上取整得 3，取到 s[3] = 'e'；C++ 的整数除法在此向下取整，5 / 2 = 2，对应 s[2] = 'v'。\n【考点】size() 返回的是元素个数而不是最大下标，合法下标区间是 0 ~ size() - 1；size() / 2 走整数除法，向下取整。\n【复习定位】字符串基础·对 \"level\" 分别打印 s.size()、s[s.size() - 1]、s[s.size() / 2]，把三个下标对应的字符写成一列，核对「长度 5 / 最大下标 4 / 中间位置 2」三个数。",
+      "difficulty": 2,
+      "mode": "执行",
       "coversCurrent": true
     },
     {
       "id": "cpp-073-q2",
-      "prompt": "程序读入一行 hello world（两个单词之间一个空格）后，s 的内容是？\nstd::string s;\nstd::cin >> s;",
+      "prompt": "程序读入一行 12 alpha beta（12 与 alpha 之间一个空格，alpha 与 beta 之间一个空格，行末换行）后，a 的内容是？\nstd::string a, b;\nstd::cin >> a >> b;\nstd::getline(std::cin, a);",
       "options": [
-        "hello world，含空格",
-        "hello，遇到空格停止",
-        "world，跳过首个单词",
-        "空串，输入被丢弃"
+        "内容为 12，长度 2",
+        "内容为 alpha，长度 5",
+        "内容为空串，长度 0",
+        "内容为一个空格加 beta，长度 5"
       ],
       "answers": [
-        1
+        3
       ],
-      "explanation": "【正确】operator>> 对 std::string 的读取以空白字符（空格、制表符、换行）为分隔，读到空格就结束，因此 s 只得到 hello。用 std::istringstream 复现同一输入，输出为 hello，长度为 5。\n【错项】「hello world，含空格」把 >> 当成了整行读取，能保留空格的是 getline；「world，跳过首个单词」误解了读取起点，>> 从缓冲区当前位置开始读，不会跳过第一个单词；「空串，输入被丢弃」不成立，hello 已经成功读入。\n【考点】>> 按空白分词，getline 按换行取整行，两者的终止条件不同。\n【复习定位】字符串基础·用同一行输入分别测试 cin >> s 与 getline(cin, s)，对比得到的字符串长度。",
-      "difficulty": 1,
+      "explanation": "【正确】第一次 >> 从输入流当前位置开始读，遇到空格停下，a 得到 \"12\"；第二次 >> 接着读，跳过空格读走 \"alpha\" 放进 b；此时流中剩下的是空格加 beta，getline 从当前位置一直读到换行，把这一个前导空格也读进来，于是 a = \" beta\"，长度 5。用 g++ -std=c++17 -Wall -Wextra 编译运行、以 std::istringstream 复现同一输入，实测 a=[ beta]、长度 5。\n【错项】「内容为 12，长度 2」错在以为 getline 之后 a 仍是第一次读到的值：12 早已被第一个 >> 取走，getline 只能从流中当前位置往后读，不会回头重读。「内容为 alpha，长度 5」错在把第二次 >> 的结果当成了 a 的最终值：alpha 进的是 b，getline 执行时 a 被整体覆盖。「内容为空串，长度 0」错在把「读了一半」当成「读完了」：输入行里还剩下空格加 beta 没被读走，getline 不可能读到空串。\n【考点】格式化输入 >> 每次读走一个以空白分隔的词并停在空白之前不消费它，随后 getline 从当前位置读到换行，会把残留分隔符一起读进结果。\n【复习定位】字符串基础·同一行输入分别用两次 >> 与一次 >> 加一次 getline 各读一遍，打印三步之后 a、b 的实际内容与长度。",
+      "difficulty": 2,
       "mode": "执行",
       "coversCurrent": true
     },
     {
       "id": "cpp-073-q3",
-      "prompt": "关于 std::string 的长度、查找与输入，下列说法正确的有？",
+      "prompt": "已知 std::string s = \"banana\";。下列判断正确的有？",
       "options": [
-        "size() 返回字符个数，不是首字符编码",
-        "getline 能读入含空格的整行",
-        "find 找不到时返回 npos",
-        "length() 与 size() 返回值不同"
+        "s.find(\"na\") 返回 2，这是 \"na\" 在 \"banana\" 中首次出现的位置",
+        "s.find(\"z\") 返回 std::string::npos，不能直接当作下标去取字符",
+        "s.substr(2) 的结果是 \"nana\"，长度为 4",
+        "s.substr(3, 2) 的结果是 \"na\"，长度 2"
       ],
       "answers": [
         0,
         1,
         2
       ],
-      "explanation": "【正确】size() 统计的是元素个数，与字符的编码值无关；getline 一直读到换行符为止，空格会被保留在结果里；find 在未命中时返回 std::string::npos，这是一个表示「未找到」的特殊值，不能当作普通下标使用。\n【错项】「length() 与 size() 返回值不同」错在 length() 与 size() 是同义的成员函数，对同一字符串返回完全相同的值。\n【考点】长度接口的语义、整行读取的边界、查找失败的特殊返回值，是字符串处理的三个基本约定。\n【复习定位】字符串基础·对同一字符串分别调用 size() 与 length()，再对不存在的子串调用 find 并打印返回值。",
+      "explanation": "【正确】\"banana\" 的下标依次是 b(0) a(1) n(2) a(3) n(4) a(5)，所以 find(\"na\") 首次命中在下标 2；find(\"z\") 未命中时返回 std::string::npos，这个「未找到」标志不能当下标去取字符；substr(2) 省略长度参数时从下标 2 取到末尾，得到 \"nana\"，长度 4。用 g++ -std=c++17 -Wall -Wextra 编译运行实测 find_na=2、find_z_is_npos=1、substr(2)=[nana] 且长度 4。\n【错项】「s.substr(3, 2) 的结果是 \"na\"，长度 2」错在把起点与长度混算：substr(3, 2) 从下标 3 起取 2 个字符，是 s[3] 与 s[4]，即 'a' 与 'n'，结果应为 \"an\"；\"na\" 是 substr(2, 2) 的结果（从下标 2 取 n 与 a），两个起点差一，截出来的就差一。\n【考点】find 返回命中位置的下标、未命中返回 npos；substr 的第一个参数是起始下标，第二个参数是长度，省略长度时取到末尾。\n【复习定位】字符串基础·对 \"banana\" 打印 find(\"an\")、find(\"na\")、substr(2)、substr(2,2)、substr(3,2) 的结果，逐个标注下标与长度。",
       "difficulty": 2,
-      "mode": "概念",
+      "mode": "推断",
       "coversCurrent": true
     },
     {
@@ -76,17 +76,17 @@
     },
     {
       "id": "cpp-073-a2",
-      "prompt": "已知 std::string s = \"abcdef\";，若 s.substr(pos, 2) 的结果是 \"cd\"，则 pos 的值是？",
+      "prompt": "已知 std::string s = \"abcdef\";。下列判断正确的是？",
       "options": [
-        "4",
-        "3",
-        "1",
-        "2"
+        "s.substr(3, 2) 的结果是 \"cd\"",
+        "s.substr(7, 1) 的结果是空串",
+        "s.substr(3) 的结果是 \"def\"",
+        "s.substr(2, 10) 会抛出 std::out_of_range 异常"
       ],
       "answers": [
-        3
+        2
       ],
-      "explanation": "【正确】substr(pos, 2) 从下标 pos 开始取 2 个字符。\"abcdef\" 中 'c' 的下标是 2，从 2 开始取 2 个字符正是 \"cd\"。用 g++ -std=c++17 编译运行，s.substr(2, 2) 输出 cd。\n【错项】「4」从下标 4 取到的是 \"ef\"；「3」从下标 3 取到的是 \"de\"；「1」从下标 1 取到的是 \"bc\"，三者都不是 \"cd\"。\n【考点】substr 的第一个参数是起始下标而不是序号，第二个参数是长度而不是结束下标。\n【复习定位】字符串基础·对 \"abcdef\" 依次取 substr(0,3)、substr(3,3)、substr(2)，核对起点与长度的含义。",
+      "explanation": "【正确】substr(pos, count) 从下标 pos 起取 count 个字符，s.substr(3) 省略了长度参数，就从下标 3 一直取到末尾，\"abcdef\" 的下标 3、4、5 分别是 'd'、'e'、'f'，结果为 \"def\"。用 g++ -std=c++17 -Wall -Wextra 编译运行实测 substr(3)=[def]。\n【错项】「s.substr(3, 2) 的结果是 \"cd\"」错在把起点往前挪了一位：从下标 3 取 2 个字符是 'd' 与 'e'，即 \"de\"；\"cd\" 是从下标 2 取 2 个字符的结果。「s.substr(7, 1) 的结果是空串」错在把「越界」当成「刚好到末尾」：s 的长度是 6，合法起点是 0 ~ 6，起点 7 已经超过长度，按标准会抛出 std::out_of_range；只有起点正好等于长度 6 时 substr(6, 1) 才返回空串（实测 substr(6, 1) 得空串且不抛异常，substr(7, 1) 抛出 out_of_range）。「s.substr(2, 10) 会抛出 std::out_of_range 异常」错在把长度参数当成起点：起点 2 合法，长度 10 只是超出剩余长度 4，此时按剩余长度截取，结果是 \"cdef\" 且不抛异常（实测 substr(2, 10)=[cdef]）。\n【考点】substr 的起点越界才抛 out_of_range，长度参数超过剩余长度只按剩余长度截取；省略长度参数表示取到末尾。\n【复习定位】字符串基础·对 \"abcdef\" 打印 substr(2, 10)、substr(6, 1)、substr(7, 1) 的结果，并用 try/catch 观察哪一次抛出 out_of_range。",
       "difficulty": 2,
       "mode": "计算",
       "coversCurrent": true,
@@ -112,19 +112,19 @@
     },
     {
       "id": "cpp-073-a4",
-      "prompt": "程序如下，关于其结果的判断正确的有？\nstd::string s = \"abc\";\ns += \"de\";\nstd::cout << s.size() << \" \" << s[1];",
+      "prompt": "程序如下，关于其结果的判断正确的有？\nstd::string s = \"abc\";\ns += \"de\";\nstd::cout << s.size() << \" \" << s[1] << \" \" << (int)s[1];",
       "options": [
-        "输出 5 b，size 随追加增长",
-        "length() 与 size() 结果相同",
-        "find 找不到时返回 npos",
-        "s[1] 返回的是字符编码值"
+        "s[1] 直接输出时得到字符 'b'，强转成 int 后得到 98",
+        "追加之后 s[1] 变成 'd'，因为追加把原有字符整体右移",
+        "s.size() 等于 5，因为追加了两个字符",
+        "s[1] 的类型是 char，用作数值时会先整型提升为 int"
       ],
       "answers": [
         0,
-        1,
-        2
+        2,
+        3
       ],
-      "explanation": "【正确】+= 把 \"de\" 追加到末尾，长度由 3 变为 5；s[1] 是第二个字符 'b'。length() 与 size() 同义，返回值一致。find 在未命中时返回 npos，这是标准约定的失败标志。用 g++ -std=c++17 编译运行，输出 5 b。\n【错项】「s[1] 返回的是字符编码值」错在 operator[] 返回的是 char 类型的字符本身，参与算术运算时才会发生整型提升，直接输出得到的是字符 b 而不是 98。\n【考点】字符串可动态增长，下标访问返回字符引用，查找失败有专门返回值。\n【复习定位】字符串基础·把 s[1] 分别用 char 与 int 两种方式输出，对比 b 与 98 的差别。",
+      "explanation": "【正确】+= 把 \"de\" 追加到末尾，s 变成 \"abcde\"，长度由 3 变为 5；s[1] 取的是下标 1 处的字符 'b'，直接输出得到字符本身，强转成 int 后得到 'b' 的编码 98；operator[] 的返回类型是 char，当它参与算术运算时按整型提升规则先转成 int。用 g++ -std=c++17 -Wall -Wextra 编译运行实测输出 5 b 98，s[1] 强转 int 为 98。\n【错项】「追加之后 s[1] 变成 'd'，因为追加把原有字符整体右移」错在搞错了追加的方向：+= 是在字符串末尾追加，不改变已有字符的下标，追加后 s[1] 仍然是 'b'，'d' 被放到了下标 3。\n【考点】std::string 可动态增长，+= 只影响长度与末尾内容；operator[] 返回 char 引用，字符本身与它的编码值是两回事。\n【复习定位】字符串基础·把 s[1] 分别用 char 与 int 两种方式输出，对照字符 b 与编码 98，再在 += 前后各打印一次 s[1]。",
       "difficulty": 2,
       "mode": "执行",
       "coversCurrent": true,

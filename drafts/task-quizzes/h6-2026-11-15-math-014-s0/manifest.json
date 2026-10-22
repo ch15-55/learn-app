@@ -4,8 +4,8 @@
   "taskId": "h6:math-014#0",
   "assessmentId": "assess-h6-2026-11-15-math-014-s0-v1",
   "nodeId": "math-014",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第4讲「求导法则与高阶导数」中「复合」小节，题稿只测链式法则（内外层识别、多层连乘、定点取值、与乘积法则区分），不测隐函数、参数方程求导与高阶导数（同节点后续小步内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 轮（阶段二实质改写）：原 q1（链式法则定义式识别）、q2（(2x+1)⁵ 一次链式代入）、q5（法则陈述成员判断）三题重写为结构判别与定点复算题；q3 由符号链式改为 x=π/8 定点求值（并检查 ln 的定义域），q4 由 f′(1) 改为导函数表达式，四题错项全部改写为可复算的具体路径；五题的 manifest 难度标签统一为 2（简单档已废止），未引入隐函数、参数方程与高阶导数，当日只读范围与 scope.fingerprint 不变。",
   "scope": {
     "fingerprint": "458950d7e004",
     "scopeVersion": "v1",
@@ -27,40 +27,79 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "写出链式法则 y′=f′(u)·u′(x)，并指明内层、外层" },
-    { "id": "G2", "text": "计算幂、三角、对数、根式复合函数的导数" },
-    { "id": "G3", "text": "三层复合逐层相乘，不漏最内层因子" },
-    { "id": "G4", "text": "区分复合结构与乘积结构，避免把 (f·g)′ 写成 f′g′" },
-    { "id": "G5", "text": "先写出导函数再代入指定点，求得复合函数在该点的导数值" }
+    {
+      "id": "G1",
+      "text": "写出链式法则 y′=f′(u)·u′(x)，并指明内层、外层"
+    },
+    {
+      "id": "G2",
+      "text": "计算幂、三角、对数、根式复合函数的导数"
+    },
+    {
+      "id": "G3",
+      "text": "三层复合逐层相乘，不漏最内层因子"
+    },
+    {
+      "id": "G4",
+      "text": "区分复合结构与乘积结构，避免把 (f·g)′ 写成 f′g′"
+    },
+    {
+      "id": "G5",
+      "text": "先写出导函数再代入指定点，求得复合函数在该点的导数值"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-15-math-014-s0-q1",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G4",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-15-math-014-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2", "G1"],
+      "currentGoals": [
+        "G4",
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-11-15-math-014-s0-q3",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2026-11-15-math-014-s0-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -68,21 +107,12 @@
       "estimatedMinutes": 2.0
     },
     {
-      "id": "h6-2026-11-15-math-014-s0-q4",
-      "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G5"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
-    },
-    {
       "id": "h6-2026-11-15-math-014-s0-q5",
-      "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G4", "G3"],
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
@@ -90,15 +120,15 @@
       "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第4讲「求导法则与高阶导数」→「复合」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13 + fractions.Fraction，差商取 1/10⁷ 的精确分数；超越函数用十进浮点仅作交叉核对）：q2 对 (2x+1)⁵ 在 x=1 取差商得 810.000108，与解析值 10·3⁴=810 一致；q3 对 ln(cos 2x) 在 x=0.3 取差商得 −1.3682765，与 −2tan 0.6=−1.3682736 一致；q4 对 √(x²+3) 在 x=1 取差商得 0.50000019，与 1/2 一致；q1 按链式法则逐因子核对，q5 用 (2x+1)⁵ 与 x²·sin x 分别对照复合、乘积两种结构。",
-    "result": "5 题答案与解析复核一致：q1→[1]、q2→[3]、q3→[0]、q4→[2]、q5→[0,1]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在「复合」小节范围内。",
+    "method": "逐题独立复算（Python 3.14 + sympy 1.14 精确符号求导与代数化简，不用浮点抽样）：q2 对 y=x³(1+x²)² 求导得 x²(x²+1)(7x²+3)，在 x=1 处 20，并逐条复算三个错项 12/8/24；q3 对 y=ln(cos 2x) 求导得 −2tan(2x)，代入 π/8 得 −2，同时核对 cos(π/4)=√2/2>0 使 ln 有定义，并复算错项 −1（漏乘最内层 2）、−√2（丢取倒数）、2（丢负号）；q4 对 f=sqrt(x²+3) 求导得 x/sqrt(x²+3)，复算错项 1/(2√(x²+3))、2/√(x²+3)、2x；q5 对 y=(2x+1)²+1 求导得 8x+4，与 4(2x+1) 一致，并复算三个错项；q1 逐个写出四个表达式的求导过程，判定顶层是乘积还是纯链式。",
+    "result": "5 题答案与解析复核一致：q1→[0,2]、q2→[1]、q3→[1]、q4→[2]、q5→[1]；四选项互异；单选 4 题、多选 1 题，与答案项数一致；五题全部落在「复合」小节范围内；长度泄答比 1.00/1.00/1.00/1.14/1.13，全部低于 1.6 阈值。",
     "unverifiedFacts": [
       "张宇分册第4讲「复合」小节的页码与例题编号未核实，manifest 留空",
       "课后配套练习共需做 11 道，具体题号以用户所购版本为准，未预写题号"

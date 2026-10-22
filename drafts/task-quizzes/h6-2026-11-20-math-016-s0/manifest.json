@@ -4,8 +4,8 @@
   "taskId": "h6:math-016#0",
   "assessmentId": "assess-h6-2026-11-20-math-016-s0-v1",
   "nodeId": "math-016",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第6讲「罗尔与拉格朗日中值定理」中「定理条件与辅助函数构造」小节，题稿只测三条件、缺条件反例与 f′+λf、xf′+f 两类辅助函数构造，不测用定理证明具体不等式或讨论根的个数（后续内容）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：题面与选项全部重写，只保留任务范围不变（当日只读第6讲「罗尔与拉格朗日中值定理」中「定理条件与辅助函数构造」小节）。q1 由「罗尔三条件是什么」改为条件缺口辨析（缺闭区间连续，三个干扰项各配一个反例）；q2 由「四个函数中哪个不满足条件」改为 f(x)=x·|x−2| 的多选（连续性、可导性、拉格朗日结论各一项）；q3 保留题面，只把解析由数值试算改为符号推导；q4 由单选改为多选，把「辅助函数结构」与「罗尔端点条件」两步并置，并删去题干里替考生想到端点条件的提示句；q5 由三条定理原句的复述改为罗尔与拉格朗日条件差别的判断（两真两假）。不测用定理证明具体不等式或讨论根的个数。",
   "scope": {
     "fingerprint": "d284a3bebbd7",
     "scopeVersion": "v1",
@@ -37,24 +37,24 @@
     {
       "id": "h6-2026-11-20-math-016-s0-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-20-math-016-s0-q2",
-      "type": "单选",
-      "mode": "推断",
+      "type": "多选",
+      "mode": "计算",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-11-20-math-016-s0-q3",
@@ -65,18 +65,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-20-math-016-s0-q4",
-      "type": "单选",
-      "mode": "执行",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-11-20-math-016-s0-q5",
@@ -86,19 +86,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第6讲 → 「定理条件与辅助函数构造」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算：q2 逐条核对四个函数的闭区间连续性、开区间可导性与端点值（x² 端点 1=1、sin x 端点 0=0、x³−x 端点 0=0、|x| 在 0 左右差商 1 与 −1）；q3 对 F=fe^{2x} 求导得 e^{2x}(f′+2f)，并取 x=0.7、f=1.3、f′=−0.4 数值验证 F′=e^{2x}(f′+2f)=8.9214399；q4 对 F=xf 求导得 f+xf′，与待证式逐项对照；q1、q5 按定理原文核对条件与结论。",
-    "result": "5 题答案与解析复核一致：q1→[1]、q2→[3]、q3→[0]、q4→[2]、q5→[0,1,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在「定理条件与辅助函数构造」范围内。",
+    "method": "逐题独立复算（Python 精确计算 + sympy 符号求导）：q1 逐个核对三个反例——f=1+x 于 (0,2) 上 f′≡1（连续、有界、无零点）且 lim(x→2−)f=3≠f(2)=1；f=x³ 于 (0,2) 上 f′=3x²>0 无零点、二阶可导；f=x² 于 (0,2) 上 f′=2x∈(0,4) 有界且无零点、lim(x→2−)f=4≠f(2)=0；q2 对 f=x|x−2| 分段得 f′=2−2x (0<x<2)、f′=2x−2 (2<x<4)，f(0)=0、f(2)=0、f(4)=8，割线斜率 8/4=2，在 (0,2) 解 2−2ξ=2 得 ξ=0、在 (2,4) 解 2ξ−2=2 得 ξ=2，均不在开区间；x=2 处左导数 −2、右导数 2 不等，故不可导；q3 用 sympy 求导核对 (fe^{2x})′=e^{2x}(f′+2f)、(fe^{−2x})′=e^{−2x}(f′−2f)、(fe^{x²})′=e^{x²}(f′+2xf)、(f/x)′=(xf′−f)/x²；q4 核对 (xf)′=f+xf′ 与 F(1)=F(2)⟺f(1)=2f(2)，并用 f≡1 验证不补端点条件时结论可失效；q5 用 f(x)=x 于 [0,1] 验证 f(a)≠f(b) 时罗尔结论不成立。",
+    "result": "5 题答案与解析复核一致：q1→[2]、q2→[0,3]、q3→[0]、q4→[0,1]、q5→[2,3]；四选项互异；单选 2 题、多选 3 题，与答案项数一致；五题均落在「定理条件与辅助函数构造」范围内；正确项位置覆盖 0/1/2/3 四个位置。",
     "unverifiedFacts": [
       "张宇分册第6讲本小节的页码与例题编号未核实，manifest 留空",
       "配套练习需做 6 道，具体题号以用户所购版本为准，未预写题号"

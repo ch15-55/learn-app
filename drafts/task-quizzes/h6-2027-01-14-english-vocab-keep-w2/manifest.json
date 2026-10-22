@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W2",
   "assessmentId": "assess-h6-2027-01-14-english-vocab-keep-w2-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；二轮巩固周更稿，角度档位为「定义与要素」（目标词是什么），自编词表 E（obtain/occur/precise/extend/uncertain/vary），与同节点其它周稿的词表和题干零重复，不引入已学范围外的新词。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：当日范围仍是「本周回看这一学习线已经学过的范围」（词汇/词根），scope.fingerprint、taskId、nodeId、assessmentId 一律不动。首版是一词一句的自编词表，五题全是「给中文释义、选对词义」，且模板与兄弟周更稿（W3/W5/W6/W7/W8/W11/W12/W13）同型。本版把材料升级为一篇 165 词的自编短文（实验室装修期间加班审批的故事），五题全部重写：q1 考 obtain 与 acquire/procure/derive/encounter 的义项分辨；q2 用 uncertain 与 uniform 的 un- 对照考查「前缀线索 vs 整词义」（2 真 2 假）；q3 考 precise 与 accurate/strict/vague 的分辨；q4 考 extend a deadline 与 extend an invitation/extend a wall/extend to 的搭配分辨；q5 考 occur to sb 与 vary 的义项及参照系（2 真 2 假）。难度统一标 2（首版全标 1）；逐题用时按真实推理量重估，总用时由 3.5 调整为 8.5 分钟，仍在本任务 30 分钟预算内。",
   "scope": {
     "fingerprint": "ad606ad6e965",
     "scopeVersion": "v1",
@@ -27,79 +27,100 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "在语境句中主动回忆 obtain、precise、extend、vary、occur 的核心词义" },
-    { "id": "G2", "text": "识别前缀 un- 的否定含义，拆解 uncertain 并回句验证" },
-    { "id": "G3", "text": "回到原句核对多个词的语境义，区分整词义与前缀线索" }
+    {
+      "id": "G1",
+      "text": "在语境句中主动回忆 obtain、precise、extend、vary、occur 的核心词义"
+    },
+    {
+      "id": "G2",
+      "text": "识别前缀 un- 的否定含义，拆解 uncertain 并回句验证"
+    },
+    {
+      "id": "G3",
+      "text": "回到原句核对多个词的语境义，区分整词义与前缀线索"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-14-english-vocab-keep-w2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-14-english-vocab-keep-w2-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-14-english-vocab-keep-w2-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-14-english-vocab-keep-w2-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-14-english-vocab-keep-w2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。二轮巩固任务同样零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（词汇二轮巩固：本周回看已学范围，复看薄弱点和已有错题）与节点目标自编词表 E 与五题；未引用任何真题原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 复核 obtain permission 的动宾搭配与三个干扰项（交出/推迟/核对）均与原句矛盾；q2 按节点易错点提示核对 un- 为否定前缀（对照 re- 再次、pre- 之前、-able 能够），certain+un-→uncertain「不确定的」与原句 still uncertain 吻合；q3、q4 复核菜谱配料（precise 精确）与 by half an hour（extend 延长）语境义；q5 逐项回原句核对 occur「发生」、vary「有差异」、uncertain 拆解与 obtain「取得」非「交还」。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项下标 0/1/2/3 各一）、多选1题，与答案数一致；五题全部落在词汇二轮巩固范围内，未引入新词表外内容",
+    "method": "逐题回原文取证（材料为自编短文，165 词，note 已标注非真题原文）：q1 取「had to obtain written approval from the office」，据「申请批准、结果得到」判定 obtain 义项；q2 取「the final date is still uncertain」与「permissions remain uniform across laboratories… identical rules」，据此否掉「uniform 的 un- 表否定」；q3 取冒号后的「each request had to name the hour, the room and the person responsible… no approval was granted for open-ended sessions」；q4 取「extend the deadline for the renovation to March」的宾语；q5 取「never occurred to the new coordinator」与「Requests then varied widely — some asked for one extra hour, others for a whole weekend」。另用脚本核对每题正确项/错项平均长度比（≤1.07）与选项互异。",
+    "result": "5 题答案与解析复核一致；q1 obtain=通过申请或批准程序拿到，q2 真值 {un- 表否定, still 的持续性}，q3 precise=精确到具体项目，q4 extend=把某个期限推后，q5 真值 {occur to sb, vary=彼此差别很大}；每题的错项都对应一条文本内的具体误读路径（交易成分／推导／偶然／词形相似冒充构词功能／accurate／strict／vague／extend an invitation／extend a wall／extend to／时间参照系／已定未公布）；五题难度均为 2，逐题用时之和与 totalEstimatedMinutes 一致。",
     "unverifiedFacts": [
-      "黄皮书词汇部分具体页码未核实，manifest 留空",
-      "用户个人词表实际收录词与本题自编词表 E 的重合度未知，题稿仅按节点已学范围自编"
+      "本组材料为自编短文，非真题原文，note 已标注；不引黄皮书原文",
+      "纸书页码与课后习题题号未核实，manifest 留空"
     ]
   },
   "prewritten": true,

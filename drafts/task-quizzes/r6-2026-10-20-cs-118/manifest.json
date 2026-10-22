@@ -4,7 +4,7 @@
   "taskId": "r6:2026-10-20:cs-118:理解",
   "assessmentId": "assess-r6-2026-10-20-cs-118-v1",
   "nodeId": "cs-118",
-  "revision": 1,
+  "revision": 2,
   "scope": {
     "fingerprint": "b5b56519c9eb",
     "scopeVersion": "v1",
@@ -25,78 +25,108 @@
     "pageNote": "任务材料给出讲解页码范围 p1–8，但小节对应页码未逐一核实，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能按顺序说出 OSI 参考模型各层名称，并说明 TCP/IP 四层与五层模型的对应关系" },
-    { "id": "G2", "text": "能说明分层的目的与好处" },
-    { "id": "G3", "text": "能辨析实体、协议、接口、服务四个基本概念及其水平/垂直关系" },
-    { "id": "G4", "text": "能判断常见网络功能所属的层次" },
-    { "id": "G5", "text": "能描述数据在各层间逐层传递的过程与同层逻辑通信的含义" }
+    {
+      "id": "G1",
+      "text": "能按顺序说出 OSI 参考模型各层名称，并说明 TCP/IP 四层与五层模型的对应关系"
+    },
+    {
+      "id": "G2",
+      "text": "能说明分层的目的与好处"
+    },
+    {
+      "id": "G3",
+      "text": "能辨析实体、协议、接口、服务四个基本概念及其水平/垂直关系"
+    },
+    {
+      "id": "G4",
+      "text": "能判断常见网络功能所属的层次"
+    },
+    {
+      "id": "G5",
+      "text": "能描述数据在各层间逐层传递的过程与同层逻辑通信的含义"
+    }
   ],
   "questions": [
     {
       "id": "r6-2026-10-20-cs-118-q1",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "r6-2026-10-20-cs-118-q2",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
-    },
-    {
-      "id": "r6-2026-10-20-cs-118-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G5"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "r6-2026-10-20-cs-118-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "r6-2026-10-20-cs-118-q5",
       "type": "多选",
-      "mode": "概念综合",
-      "currentGoals": ["G2", "G3"],
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "r6-2026-10-20-cs-118-q2",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "r6-2026-10-20-cs-118-q3",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G5"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "r6-2026-10-20-cs-118-q4",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "r6-2026-10-20-cs-118-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学，故零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.0,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据节点 cs-118 的 objective/exercises/pitfalls 与任务当日 customSource 范围自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题对照批次可用事实库人工复核：第1题核对 OSI 七层自底向上顺序，并确认三个干扰项错位点（整体倒置、会话层与表示层互换、网络层置于数据链路层之下）；第2题核对 TCP/IP 四层与 OSI 对应关系四条；第3题核对五层模型自顶向下顺序与应用层数据下行的必经路径；第4题核对路由选择与分组转发归属网络层；第5题逐项判定正确项集合为 {0,1,2}，确认选项3「层数越多越好」为错",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；无未学概念（题目仅用当日范围内的层次顺序、对应关系、分层目的、协议/服务的水平垂直属性与功能归属）；总预计用时 6.0 分钟 ≤ 7.5 分钟上限",
+    "method": "逐题独立判定四项真伪并写出可达错因路径：q1 按「封装成帧并一跳交付／把比特送上介质」两条功能线索定位层次，再按协议约束对等实体、接口约束相邻层作辨析；q2 按 TCP 报文段→IP 数据报→以太网帧三段封装关系定位层次，再核 TCP/IP 四层与 OSI 的合并关系；q3 按封装与解封装必须逐层对称论证「不可跳层」；q4 按同网段与跨网段两种场景分别判断帧转发与路由选择的归属；q5 按拆层后协议仍是水平关系、层数增加带来封装开销两条推理判定。另核全库题干唯一性：本卷五条题干与 drafts/task-quizzes 下其它任务卷题干逐条比对，无完全相同题干。",
+    "result": "5 题答案与解析复核一致；四选项互异；5 题均为多选、每题 2~3 个正确项，与答案数一致；正确项平均长度 ÷ 错项平均长度分别约 1.30/1.17/1.05/1.15/0.85，均 ≤ 1.6；解析逐项按选项文字给出错因，无「选项 A」「第 N 项」式位置指代；五题均落在「分层」小节范围内，未引入时延计算、TCP 机制或 IP 编址等范围外内容。",
     "unverifiedFacts": [
       "王道教材「分层」小节对应页码未逐一核实，manifest 留空",
       "「分层」小节在纸书中的准确小节名以用户所购版本目录为准"
@@ -109,5 +139,6 @@
     "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
   },
   "prewritten": true,
-  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用"
+  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "revisionNote": "第2版（阶段二实质改写）：五题全部实质重写，均由「背层次表／背对应表」改为必须自己定位与推理的题。q1 由「OSI 七层自底向上顺序」改为「用功能线索反推层次并辨析协议与接口」；q2 由「TCP/IP 与 OSI 逐层对应」改为「用封装关系与设备线索定位层次」，原「漏掉下两层合一」等干扰项弃用；q3 由「五层模型下行路径顺序」改为「由封装单元序列推出层次并论证不可跳层」；q4 由「路由选择属于哪一层」改为「区分同网段一跳转发与跨网路由选择」的场景题；q5 由「分层好处与协议服务方向的多选」改为「拆出会话层这一具体改动带来的后果」。仍只测「分层」小节范围内的内容。scope.fingerprint 与 assessmentId 不变。"
 }

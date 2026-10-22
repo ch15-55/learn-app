@@ -4,8 +4,8 @@
   "taskId": "h6:english-136#r2",
   "assessmentId": "assess-h6-2027-01-29-english-136-r2-v1",
   "nodeId": "english-136",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为二轮回看，按「适用条件与易混点」档位只测同义替换的强度核对、推断边界（个案→全称）、证据方向信号（Still）与关键前提识别，素材为全新自编短文 P2，与同节点基础任务短文 P1 不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：当日范围仍是「回看『阅读细节与推断』的适用条件和易混点」，短文 P2（自编，172 词）不变，scope.fingerprint、taskId、nodeId、assessmentId 一律不动。五题全部重写以消除干扰项过火、卷内重复与兄弟卷题型框架雷同：q1 换掉两条「叠加式」干扰项，改成 nearly→almost 无 的强度错位与 only/最贵重的无据限定；q2 把「停止借阅」这类与原文正面冲突的干扰项换成「借阅量下降」的合理推断型干扰项；q3 由「选一句引文」改为「配对收益与代价并核对受益方与顺序」，并把 mode 由「执行」改为「推断」；q4 去掉逻辑荒谬项，改用「表层地点信息」与「相关但不成立」两条高阶干扰项；q5 改为 2 真 2 假，四个选项全部使用尚未被 q1—q4 覆盖的原文证据点，消除卷内重复与 3 真 1 假的猜中结构。难度统一标 2（q1/q3/q5 原标 1）；逐题用时按真实推理量重估，总用时由 3.5 调整为 8.0 分钟，仍在本任务 30 分钟预算内。",
   "scope": {
     "fingerprint": "ee642ff8b7b9",
     "scopeVersion": "v1",
@@ -27,80 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "识别同义替换并核对数量词与限定词的强度（nearly forty percent、other than）" },
-    { "id": "G2", "text": "从个案与一般信息中做不越界的推断（one branch ≠ 全称）" },
-    { "id": "G3", "text": "依据原文句子建立证据链（含 Still 等信息方向信号）" },
-    { "id": "G4", "text": "找出让方案成立的关键前提信息（at no charge）" }
+    {
+      "id": "G1",
+      "text": "识别同义替换并核对数量词与限定词的强度（nearly forty percent、other than）"
+    },
+    {
+      "id": "G2",
+      "text": "从个案与一般信息中做不越界的推断（one branch ≠ 全称）"
+    },
+    {
+      "id": "G3",
+      "text": "依据原文句子建立证据链（含 Still 等信息方向信号）"
+    },
+    {
+      "id": "G4",
+      "text": "找出让方案成立的关键前提信息（at no charge）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-29-english-136-r2-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-29-english-136-r2-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-29-english-136-r2-q3",
       "type": "单选",
-      "mode": "执行",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-29-english-136-r2-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-01-29-english-136-r2-q5",
       "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（回看「阅读细节与推断」的适用条件和易混点）与节点目标（证据链、同义替换与推断边界）自编短文 P2 与题目；未引用任何真题原文，不冒充真题原题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 拆解 other than 的「书以外」指向并核对 nearly forty percent 的数量强度，确认三个干扰项分别对应「几乎无人」「大多数＋昂贵」「不再收藏」三种误读；q2 核对由「设备损耗的普遍问题＋一家分支馆的个案」只能推出「缓解部分分支馆压力」，并逐项排除 all 式、停止借阅（与 keeps lending 矛盾）、从不读书（与四成数据矛盾）三个干扰项；q3 核对 Still 后的「成本清单」句为代价判断的直接证据，其余三处分别属需求数据、商店收益、调查范围；q4 核对 at no charge 为方案成立的关键前提，三个干扰项分别与「不收费」「负责维修」「无改建」矛盾；q5 逐项核对 rarely、largely、never 三处原文出处并排除「全部采用」的全称误读。全部答案均可由短文 P2 原文唯一推出。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项分布 1/0/3/2 共4个不同位置）、多选1题，与答案数一致；五题全部落在当日「阅读细节与推断」二轮回看范围内",
+    "method": "逐题回短文 P2 取证（自编材料，note 已标注非真题原文）：q1 取第 3 句 \"A survey of twelve branches last autumn found that nearly forty percent of visitors came for something other than books.\"，并对照首句 Rather than only lending books 与末句 The library keeps lending；q2 取第 5—7 句与 \"bring in residents who never held a library card before\"；q3 取 Still 前后各句并逐句标注受益方（图书馆／商店／调查规模／推广约束）；q4 取 \"which repairs donated equipment at no charge\" 与 \"many now lend tools, cameras, and even musical instruments\"；q5 取 \"The library keeps lending, and the store gains new customers.\" 与末句 most branches cannot fund repairs alone。另用脚本核对每题正确项/错项平均长度比（≤1.17）与选项互异。",
+    "result": "5 题答案与解析复核一致；q1 为「四成左右的来访者目的不只在于借书」，q2 为「与商店合作能缓解部分分支馆的维修压力」，q3 为 bring in residents…／instruments get damaged 这一组，q4 为「该店免费维修捐赠来的设备」，q5 真值 {合作对双方都有好处, 多数分支馆无法独自负担维修费用}；每题的错项都对应一条可指出的误读路径（nearly→almost 无、多加 only 与最贵重、调查样本读成覆盖面、错配受益方、把推广约束当代价、把免费读成付费、把相关不成立的限制当前提、比例与方向双重越界、个例读成全部）；五题难度均为 2，逐题用时之和与 totalEstimatedMinutes 一致。",
     "unverifiedFacts": [
-      "黄皮书对应页码与题号未核实，manifest 留空",
-      "短文 P2 为自编，非用户当日所读纸书原文"
+      "短文 P2 为自编材料，非真题原文，note 已标注；不引黄皮书原文",
+      "纸书页码与课后习题题号未核实，manifest 留空"
     ]
   },
   "prewritten": true,
