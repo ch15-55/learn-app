@@ -833,7 +833,7 @@
      "action": "重写",
      "status": "中等以上估计通过",
      "beforeHash": "730e62eae2ec52503015bf1e7f8bd7ba88bbca6d242115dbd30fcc429b68c90c",
-     "afterHash": "2315259036a78e004b69e10f78dacfa81864db489ceff91e4c9a10cff42f052d",
+     "afterHash": "90dd835cafecd489081d8f6595dfe837122d4cccd2cc0a23027081c3be58a6cb",
      "changeSummary": "原题与 q1 共用同一张图，q1 的五轮演算里已经出现 dist[v5]=21，q2 做完 q1 可直接读出答案，卷内信息冗余、q2 未增加新的思维要求。本版换用新的 5 顶点 8 弧图（v1→v2=4、v1→v3=1、v3→v2=2、v2→v4=1、v3→v4=5、v4→v3=1、v2→v5=6、v3→v5=9），其最短路要靠 v3→v2=2 把 v2 的 dist 从 4 压到 3、再经 v2→v5 才得到 9 而不是 10，四个选项 6/9/10/15 分别对应只取末段、正确值、漏掉 v2 中转、多绕 v4 与 v3 三条真实通路来源。",
      "verification": "Python 脚本复算：新弧集下确定次序 [1,3,2,4,5]，dist 为 v1=0、v2=3、v3=1、v4=4、v5=9；枚举简单通路长度 9、10、10、15，最小 9，与 dist[v5] 一致。",
      "problemCategory": "与同卷其它题内容重叠",
@@ -944,7 +944,7 @@
      "action": "重写",
      "status": "中等以上估计通过",
      "beforeHash": "a9ce62006b61c687abff7e85739f105001e8ac439ff4aae15ffef2abe530c457",
-     "afterHash": "0cd4f323b2d3ec4987f2615083fba597fa389cf87854c2f69913eb7ebc6b8190",
+     "afterHash": "ef2fa758d9e686eecd596e92abad0d7b0a1a0ebabb2173e5a7202f2defe3888d",
      "changeSummary": "原多选唯一的假项「一轮之中可以同时确定两个以上顶点」错误路径单薄，且原卷题面没有任何 dist 相同的平局情形，学生无从验证。本版把第四项换成平局处理的一真一假对照对：「必须先取编号较小的那个」（假）与「可以任选其一先确定，结果仍然正确」（真），并在解析中用一张 4 顶点 4 弧的平局图实跑两种处理，说明最终 dist 相同、只有确定次序不同。答案由 [0,1,2] 改为 [0,1,3]。",
      "verification": "Python 脚本复算：平局图 v1→v2=1、v1→v3=1、v2→v4=1、v3→v4=1，先取 v2 得次序 [(v1,0),(v2,1),(v3,1),(v4,2)]、先取 v3 得 [(v1,0),(v3,1),(v2,1),(v4,2)]，两次 dist 均为 v1=0、v2=1、v3=1、v4=2。",
      "problemCategory": "干扰项错因质量偏弱",
@@ -1746,7 +1746,7 @@
      "estimatedMinutes": 2.0,
      "verification": "python build/p2r39/verify_cs119.py：10*lg10(10000)=40.0 dB；长度泄答比 1.01。dB 取值 40 dB 与本卷 q2 的 10/20 dB 不重复。",
      "beforeHash": "095707b4208ec333af1f0edb2e5f7a7c37756052b6e29d7257111500cba1f3a1",
-     "afterHash": "0faf0fd77711f81be36505746c4f428699cf444c56c7b0941286250609744a30"
+     "afterHash": "dea5fc8edf8379d4b97f5cc43fc504c0310a25c2c307ee20153198fc0225df36"
     }
    ]
   },
