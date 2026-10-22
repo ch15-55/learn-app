@@ -8,7 +8,7 @@
 - 分支 `task/fix-closure-20261022`
 - 产品提交 `48f42511c3b1e15391c16136ec45f75f29015bcc`
 - 发行清单提交 `56be0b8d0c4b0179e33ca5e19d8a41fe32579bc0`
-- 已推送 `origin/task/fix-closure-20261022`，`git ls-remote` 为 `56be0b8d0c4b0179e33ca5e19d8a41fe32579bc0`
+- 交接提交在该清单之上。远端 `git ls-remote` 的分支尖端以推送后的 SHA 为准。
 - 没有合并 main，没有强推。
 
 ## 正式包
