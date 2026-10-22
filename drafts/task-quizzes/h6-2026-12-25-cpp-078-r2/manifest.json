@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-078#r2",
   "assessmentId": "assess-h6-2026-12-25-cpp-078-r2-v1",
   "nodeId": "cpp-078",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；按角度档位第 2 份只测适用条件与前提：基例可达性（n<0 破坏前提）、递推方向、终止两要素、递归适用问题特征；素材与同节点 s0 稿全部不同。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二全量审改至考研中等及以上）：首版五题中 q3、q4、q5 都是「递归终止两要素」「什么适合递归」「递归适用前提」的定义式识别，靠背判据即可作答；q5 的三个正确项还是 q1、q2 结论的复述，属同卷泄题。本版把五题全部改为「给代码或给具体对象作判断」：q1 改为对基例条件 n<1、步长 −2 的 f 同时追踪三条链（奇数链 7、5 与偶数链 4），输出三个值；q2 改为在给定栈帧大小 64 字节与栈上限 8 MB 的前提下，估算 sum(-1) 不可达基例时最多压多少层；q3 改为给四个递归函数（分别为基例可达、基例不可达、方向正确、方向背离）与各自输入，逐个判终止并给出参数序列与返回值；q4 改为给四个具体问题判是否适合直接写成递归，错项分别踩链表有环与 2ⁿ 子集枚举两个真实边界；q5 改为双分支递归的返回值与函数体执行次数（调用树计数），把返回值式子与执行次数式子分开。任务范围（customSource）、scope.fingerprint、taskId/nodeId/assessmentId 与题目 id 均不变。",
   "scope": {
     "fingerprint": "c7852a487b2a",
     "scopeVersion": "v1",
@@ -41,7 +41,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-25-cpp-078-r2-q2",
@@ -52,55 +52,55 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-25-cpp-078-r2-q3",
-      "type": "单选",
-      "mode": "概念",
+      "type": "多选",
+      "mode": "执行",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-25-cpp-078-r2-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-25-cpp-078-r2-q5",
-      "type": "多选",
-      "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource（二轮回看「递归与调用栈」适用条件和易混点，示例前提 n>=0）与节点目标自编；q1 代码（f(n-2) 隔层递推）已用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案（输出 16 6）；q2 按「行为走向」设问，不伪造具体输出或报错文本；未引用教材原文，不冒充原题",
+    "basis": "依据任务当日 customSource（二轮回看「递归与调用栈」适用条件和易混点，示例前提 n>=0）与节点目标自编；第 2 版五题全部以 C++17 代码或具体函数为对象：f（基例 n<1、步长 −2）、sum（基例 n==0、步长 −1）、f1/f2/f3/f4 四个判终止用的递归函数、gcd 的递推式、c(n)=c(n-1)+c(n-2) 双分支递归；q1、q3、q5 的答案已用 g++ -std=c++17 -Wall -Wextra 实编译运行核对，q2 的层数按题给 64 字节/帧与 8 MB 栈上限精确整除算出；未引用教材原文，不冒充原题",
     "materials": null
   },
   "independentReview": {
-    "method": "q1 代码用 g++ -std=c++17 -Wall -Wextra 实编译运行，实际输出 16 6，并人工复算 f(7)=7+5+3+1=16、f(4)=4+2=6，同时复算三个干扰项来源（10=误按 f(n-1) 展开、12=漏 3+1、4=漏中间层 2）；q2 按参数走向 −1→−2→…远离基例 0 判定调用链不终止，属行为走向判断，未伪造输出值；q3、q4、q5 逐项按终止两要素与适用条件判定",
-    "result": "q1 实测输出 16 6 与人工复算一致；q2 判定为「前提破坏、调用链不终止」而非具体返回值，符合「不伪造确定输出」规范；四选项互异，单选 4 题、多选 1 题与答案数一致；五题全部落在递归的适用条件与易混点上",
+    "method": "阶段二逐题独立复算（脚本 build/p2r44/p2p2/cpp078_check.cpp 与 trace.cpp，g++ 8.1.0，-std=c++17 -Wall -Wextra，编译无警告）：q1 实测 f(7)=16、f(4)=6、f(5)=9，输出 16 6 9；干扰项来源实算：f(5) 漏最内层 5+3=8、f(4) 按步长 1 展开 4+3+2+1=10、f(5) 按步长 1 展开 5+4+3+2+1=15。q2 精确整除：8×1024×1024 = 8388608 字节；÷64 = 131072 层，÷32 = 262144 层。q3 实测 f1(5)=15、f3(5)=120；f2、f4 用只打印前若干层的等价程序实跑，f2 自 5 起为 5 3 1 −1 −3 −5…（永不到 0）、f4 自 3 起为 3 4 5 6 7…（永不大于 0），据此确认二者不终止。q4 的 2ⁿ 规模实算 2^20 = 1048576、2^24 = 16777216。q5 实测：加计数器后的 c2(6) 返回 13、函数体执行 25 次；另用 T(n)=T(n-1)+T(n-2)+1、T(0)=T(1)=1 独立手算得 T(6)=25，与实测一致；对照 c(5)=8、斐波那契第 8 项 21。",
+    "result": "五题答案与解析逐题复核一致；四选项互异；q1/q2/q5 单选各 1 项，q3/q4 多选各 2 项，answers 均为 0 起始下标且分散在 1/2；长度泄答比 0.90/1.02/1.29/1.49/1.02，均不超过 1.6；含代码的题干均标注（C++17）；五题全部落在「递归与调用栈」适用条件与易混点范围内",
     "unverifiedFacts": [
       "自选入门教材的具体章节页码未核实，manifest 留空",
       "cppreference 中文文档为在线文档，无固定页码",
-      "q2「栈耗尽」在不同环境的具体表现不唯一，题干按行为走向设问，未伪造具体报错文本"
+      "q2「栈耗尽」在不同环境的具体表现不唯一（属未定义行为），题干只问行为类别与按所给帧大小的估算层数，未伪造具体报错文本"
     ]
   },
   "prewritten": true,

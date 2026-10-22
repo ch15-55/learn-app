@@ -4,15 +4,15 @@
   "taskId": "h6:english-vocabulary#keep#2027-W19",
   "assessmentId": "assess-h6-2027-05-11-english-vocab-keep-w19-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为词汇学习线二轮巩固（周保持）的第24份同节点稿，按角度档位分工取「过程推导」档：只测从句法位置、拼写差异与宾语条件逐步推导同族词（proof/prove、choice/choose、succeed/success）的词性与词义，词表 G 为全新素材，与前 23 份稿无重合词。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二全量审改至中等及以上）：首版五题都是「词表第 N 条中某词的词性/意思是」的一句识别，答案认得出词就能选，难度低于中等，且题面模板与同节点兄弟卷（w15 accept/except/advice/advise、w24 flat/present/leave/catch）逐句同构，只是换了词表字母与单词。本版保留词表 G 的六个词（proof / prove / choice / choose / success / succeed，全库仅本卷使用），把材料换成一篇自编短文（校园图书馆把英语课从挤的小会议室换到大礼堂），五题改为：q1、q2 在四个改写中判断哪一句在英语里成立（分别考 proof/prove 与 choice/choose 的词性与句法分工），q3 在短文三处 succeed 上按搭配条件与宾语类别判别义项，q4 依据短文的证据链作稳妥推断（区分「未下结论」与「否定」），q5 对一次具体复盘过程作诊断。任务范围（customSource）、scope.fingerprint、taskId/nodeId/assessmentId 与题目 id 均不变。",
   "scope": {
     "fingerprint": "3e7208fb34e1",
     "scopeVersion": "v1",
     "taskDate": "2027-05-11",
     "taskMinutes": 30,
     "taskKind": "二轮巩固",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -41,66 +41,67 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-11-english-vocab-keep-w19-q2",
-      "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G1"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
-    },
-    {
-      "id": "h6-2027-05-11-english-vocab-keep-w19-q3",
       "type": "单选",
       "mode": "推断",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
-      "id": "h6-2027-05-11-english-vocab-keep-w19-q4",
-      "type": "单选",
+      "id": "h6-2027-05-11-english-vocab-keep-w19-q3",
+      "type": "多选",
       "mode": "推断",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-05-11-english-vocab-keep-w19-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": ["G1", "G3"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-11-english-vocab-keep-w19-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3", "G4"],
+      "mode": "推断",
+      "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；词表 G（proof/prove/choice/choose/success/succeed 六条语境句）为自编，非用户当日真题文章与个人词表",
+    "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；第 2 版材料为一篇自编短文（校园图书馆把英语课换到大礼堂），词表 G 的 proof / prove / choice / choose / success / succeed 六词在文中自然出现，短文已标注为非真题原文；未引用黄皮书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核推导链：q1 核对 is 后表语位＋同位语从句→proof 名词；q2 核对复数主语呼应的原形谓语＋that 宾语从句→prove 动词；q3 核对 the wisest 修饰＋定语从句→choice 名词（choose 过去式为 chose，拼写排除）；q4 核对 will succeed＋指人宾语→「接替」义，并核对「成功」义须接 in doing 的不及物条件；q5 逐项复核「位置→拼写→宾语条件」三步法，错误项「随意互换」用 is＋动词原形、the wisest＋动词两类病句证伪。五题共用词表 G。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项下标覆盖 0/2/3 三个位置；五题全部落在当日「二轮巩固 · 词汇」范围内",
+    "method": "阶段二逐题独立复核（遮住答案与解析先判真伪，再回看解析）：q1 四个改写逐句判句法——are no proof that（名词表语位 + that 同位语从句）成立；are no prove that（be 动词后接动词原形）不成立；are no proof of that（介词后不能接 that 从句）不成立；are not proved that（被动语态不能带 that 宾语从句，且无主语）不成立。q2 四个改写逐句判：the library's choice was not easy … it had to choose the hall 成立；'s 所有格不能用动词 choose（改为 choice）；had to 之后只能接原形（不能用 chose）；名词 choice 不能作动词带宾语 the hall。q3 按短文三处 succeed 逐处判搭配：succeed in keeping（不及物 + in doing）成立；succeed for a season 中 for a season 是时间状语不是宾语，故「及物 + 宾语」一项不成立；succeed her（指人宾语，接替义）成立；succeed 与 success 词性不同不可互换一项不成立。q4 回到短文第二、三段核对作者立场：are no proof that … alone、Success … hard to separate、nothing yet proves that、accepts that risk 四处证据说明作者既未断定也未否定换大教室的作用，故「未断定也未否认」一项成立；「详略即因果」「语序即权重」「作者已否定此做法」三条推断分别越过了文本证据。q5 对复盘过程四个诊断逐项判定，并对照本轮 customSource「复看薄弱点和已有错题、没有新错题就不编造错题」确认「只测不会的词」是对的、「全部重测」是错的。",
+    "result": "五题答案与解析复核一致；四选项互异；单选 3 题（q1/q2/q4）、多选 2 题（q3/q5），answers 均为 0 起始下标；长度泄答比均在 1.6 以内；五题全部落在当日「二轮巩固 · 词汇」范围内；短文为自编并已在 materials.note 与题干中标明非真题原文",
     "unverifiedFacts": [
       "黄皮书具体页码与真题文章未核实，manifest 留空",
-      "本周实际已学词目与已有错题以用户复习记录为准，本稿按巩固任务通用方法设计，不指定具体错题"
+      "本周实际已学词目与已有错题以用户复习记录为准；本卷按巩固任务通用方法设计，不指定具体错题",
+      "本卷词表 G 的六个词是否全部属于该学习线已学词表，brief 未提供已学词表清单，按阶段一记录仍记为未核实"
     ]
   },
   "prewritten": true,

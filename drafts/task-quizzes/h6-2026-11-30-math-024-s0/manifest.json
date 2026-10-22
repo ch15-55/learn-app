@@ -4,8 +4,8 @@
   "taskId": "h6:math-024#0",
   "assessmentId": "assess-h6-2026-11-30-math-024-s0-v1",
   "nodeId": "math-024",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第9讲「分部积分与有理函数积分」中「分部公式」小节，题稿只测公式本身、符号来源、选 u 顺序与一次分部，不测部分分式分解、多次分部与递推公式（同节后续内容）。",
+  "revision": 2,
+  "revisionNote": "第2版：阶段二实质改写。q1 由「分部公式原句识别」改为「从 (uv)′ 推导并在 ∫x²eˣdx 上落实符号」；q2 换被积函数为 ∫x sin x dx，考点改为 v=−cos x 与第二次积分的两次负号（与节点稿、卷内其它题不换皮）；q3 改为「四个候选原函数中只有一个求导回验通过」，把求导回验从解析的补充步骤变成题目主体；q4 去掉「反、对、幂、三、指」口诀，改为按「u 求导后变简单 + dv 易积分」两条判据、要求写出各取法对应的第二次积分再比难易；q5 去掉越界的「连续两次分部」，改为 2 真 2 假的互斥判断集合（前提 / 收益 / 代价 / 符号固定性）。当日范围不变，仍只测第9讲「分部公式」小节，scope.fingerprint 不动，assessmentId、taskId、nodeId、题目 id 全部保持不变。",
   "scope": {
     "fingerprint": "7be2d1b92594",
     "scopeVersion": "v1",
@@ -36,27 +36,16 @@
     {
       "id": "h6-2026-11-30-math-024-s0-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-30-math-024-s0-q2",
-      "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
-    },
-    {
-      "id": "h6-2026-11-30-math-024-s0-q3",
       "type": "单选",
       "mode": "计算",
       "currentGoals": ["G4"],
@@ -64,7 +53,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-30-math-024-s0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": ["G1", "G2"],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-11-30-math-024-s0-q4",
@@ -74,30 +74,30 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-30-math-024-s0-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 4.0,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第9讲 → 「分部积分与有理函数积分」→「分部公式」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，中心差分 h=1e-6 对每个选项求数值导数，并与被积函数逐点比较）：q2 的 (x+1)e^x 导数为 (x+2)e^x、x e^x 导数为 (x+1)e^x、x²e^x/2 导数为 (x²/2+x)e^x，只有 x e^x−e^x 的导数在 x=0.7 与 1.6 处等于 1.409627 与 7.924852，与 x e^x 一致；q3 四个选项在 x=0.7 与 1.6 处的数值导数分别为 x cos x+2sin x、x cos x、x sin x、2cos x−x sin x，只有 x sin x+cos x 与 x cos x 一致；q1 从 (uv)′=u′v+uv′ 积分并移项核对公式；q4 对 u=ln x、dv=x²dx 的分部结果 x³ln x/3−x³/9 求导回验得 x²ln x；q5 逐条判定，错误项以「uv 项符号固定为正」反驳。",
-    "result": "5题答案与解析复核一致：q1→[3]、q2→[2]、q3→[1]、q4→[0]、q5→[0,1,2]；四选项互异且未出现等价写法；单选4题覆盖 0/1/2/3 四个位置，多选1题，与答案数一致；五题全部落在「分部公式」小节范围内。",
+    "method": "逐题遮住答案与解析独立求解并做符号级复算（Python 3.13，sympy 逐项求导回验）：q1 对四个候选式右侧分别求导，得 x²eˣ（正确）、x²eˣ+4xeˣ、−x²eˣ+2xeˣ+2eˣ、x²eˣ+2xeˣ−eˣ，与被积函数 x²eˣ 都不符；q2 对四个候选式求导，得 x sin x（正确）、−x sin x、x sin x−2cos x、2cos x−x sin x；q3 对四个候选式求导，得 (2x+1)ln(2x+1)（正确）、(2x+1)ln(2x+1)+(2x+1)、(2x+1)ln(2x+1)+(2x+1)/2、(2x+1)ln(2x+1)−(2x+1)/2；q4 逐条写出各取法的 u、dv、v、du 与第二次积分，比较难易；q5 逐条独立判定，用 sympy 复核 u=x²、dv=eˣdx 时 v du=2xeˣdx、u=eˣ、dv=x²dx 时 v du=x³eˣdx/3。复算脚本 build/p2r44/verify_math024.py。",
+    "result": "5题答案与解析复核一致：q1→[0]、q2→[0]、q3→[0]、q4→[0]、q5→[0,1]；每题四个选项互异且无代数等价写法；单选4题覆盖 0 位置、q5 多选 2 项，答案数与 options 判真伪一致；五题全部落在「分部公式」小节范围内（q1 的 ∫x²eˣdx 只写到第一次分部的展开式，不要求算完第二次积分；q3 的第二次积分 ∫(2x+1)/2 dx 用换元一次即得）。",
     "unverifiedFacts": [
       "张宇分册第9讲本小节的页码与例题编号未核实，manifest 留空",
       "「分部公式」在纸书中的段落划分以用户所购版本目录为准",
