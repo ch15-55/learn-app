@@ -73,6 +73,10 @@ object LiveSchedule {
                 track == "english-vocabulary" || track == "english-reading" -> return true
                 track == "preparation" || track == "unclassified-cs" -> return true
                 slotsByTask[t.id]?.manuallyMoved == true -> return true
+                // 手工放在这一天的任务，以及已经有作答或计时的任务，留在原日。
+                // 日类型只约束自动生成的任务，不能把用户正在做的这一项挪走。
+                s.identity(t).origin == "manual" -> return true
+                s.attempts.any { it.taskId == t.id } || s.sessions.any { it.taskId == t.id } -> return true
             }
             val targetKind = dayKindOf(day)
             return when (track) {
@@ -97,6 +101,9 @@ object LiveSchedule {
         }
 
         val placed = mutableListOf<Pair<LearningTask, TaskAssignment>>()
+        // 2026-10-22：基础续块（同一小节的后续步）必须排在它前一块之后。
+        // 记下每个知识点首块的结束分钟，续块只能排在它后面，不绕过前置。
+        val foundationEnd = mutableMapOf<String, Pair<String, Int>>()
         // R217-01：英语优先只用于**争取当前空档的优先权**，不再配合一个只前进的全局游标。
         // 每一项独立任务都从它自己的时间下界（今天或它原本的日期）开始找最早的合法时段：
         // 未来的英语不会把今天的数学顶走，已经移到未来的大块也不会挡住今天能塞下的独立小块。
@@ -128,7 +135,11 @@ object LiveSchedule {
                     .sumOf { it.minutes }
                 val collision = memory.tasks.any { it.date == date && it.nodeId == t.nodeId && it.kind == t.kind }
                 // 已过去的时间不能重新使用：今天的下界始终是"此刻之后"，不是上一次放置的游标。
-                val floor = if (day == today) notBefore else 0
+                var floor = if (day == today) notBefore else 0
+                // 基础续块只能排在这一知识点首块之后（同一天才需要压住顺序）。
+                if (t.kind == FoundationHorizon.FOUNDATION_CONTINUE_KIND) {
+                    foundationEnd[t.nodeId]?.let { (dayOf, end) -> if (dayOf == date) floor = maxOf(floor, end) }
+                }
                 val daySlots = memory.assignments.filter { it.date == date }
                 val assignedIds = daySlots.map { it.taskId }.toSet()
                 val dayMemory = memory.copy(tasks = memory.tasks.filter { it.id in assignedIds }, assignments = daySlots)
@@ -141,6 +152,9 @@ object LiveSchedule {
                         ?: TaskAssignment(t.id, t.id, date, slot.start, slot.start + t.minutes)
                     placed += task to assignment
                     memory = memory.copy(tasks = memory.tasks + task, assignments = memory.assignments + assignment)
+                    if (t.kind == FoundationHorizon.FOUNDATION_KIND) {
+                        foundationEnd[t.nodeId] = date to maxOf(foundationEnd[t.nodeId]?.second ?: 0, assignment.endMinute)
+                    }
                     found = true
                     break
                 }
