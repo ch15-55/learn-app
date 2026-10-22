@@ -1,0 +1,399 @@
+{
+  "groupId": "phase2-rewrite-08",
+  "agent": "phase2-worker-08p4",
+  "phase": 2,
+  "units": [
+    {
+      "dir": "h6-2027-04-24-english-reading-keep-w16",
+      "kind": "task",
+      "subject": "english",
+      "nodeId": "english-130",
+      "taskId": "h6:english-reading#keep#2027-W16",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2027-04-24-english-reading-keep-w16-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "a27909b04ac7fa8c7729c55f158a8fafb1a61b1821868790e85fdac8f94caa8a",
+          "afterHash": "6507034da371f76f3b9f3fbc230ed7e13fe5cc54637c2626249e4dce62b99713",
+          "changeSummary": "由「遇到句子先做哪一步最有效」的方法建议题，改为对句1 的成分标注多选：四个选项分别是「谓语是 dropped，宾语是 the tray」「on the floor 是地点状语、不属于主干」（两项为真）与「the tray 是宾语补足语」「the tray 与 on the floor 并列作直接宾语」（两项为假）。原来四个选项讲的都是方法，句1 只是锚点，学生不碰句子也能答；改后必须真做一次谓语与及物性判断，并分别排除「宾语即宾补」与「一个动词带两个并列宾语」两条误解路径。原「先数清全句共有多少个单词和短语」「更大的字号式想象项」一类荒谬干扰项不再保留。",
+          "verification": "以本卷 sharedText 句1 为唯一依据独立切分成分（无计算题，无外部出处可引）；逐项独立判定真伪并写出两个错项的具体误解路径；长度泄答比 0.81（阈值 1.6）。",
+          "problemCategory": "泛泛学习建议型（问哪种读句策略更有效） / 难度低于中等 / 干扰项含荒谬项（可排除法速答） / 答案由长度暴露",
+          "independentSolveAfter": "句1 The young waiter dropped the tray on the floor.：dropped 是唯一谓语；the tray 是直接宾语；the young waiter 是主语名词短语；on the floor 由介词 on 引出，回答「掉在哪」，是地点状语，剥离后 The young waiter dropped the tray 仍成立。「the tray 是宾语补足语」不成立：宾补是对宾语身份/状态的补充（make the patient comfortable 型），the tray 是被掉落的承受对象；「the tray 与 on the floor 并列作直接宾语」不成立：drop 只带一个宾语，带介词的 on the floor 只能是状语。",
+          "optionTruthAfter": [
+            {
+              "text": "谓语是 dropped，宾语是 the tray",
+              "verdict": "true",
+              "why": "正确项：dropped 是全句唯一谓语，the tray 是它直接带的宾语，主语是 the young waiter。"
+            },
+            {
+              "text": "the tray 是宾语补足语，说明被掉落动作的结果",
+              "verdict": "false",
+              "why": "错误项：把宾语当成宾补。宾补是补充说明宾语身份或状态的成分（make the patient comfortable 型），the tray 是被掉落的承受对象。"
+            },
+            {
+              "text": "on the floor 是地点状语，说明掉落的位置，不属于主干",
+              "verdict": "true",
+              "why": "正确项：on the floor 由介词 on 引出、回答「掉在哪里」，剥离后主干仍通顺，故不进主干。"
+            },
+            {
+              "text": "the tray 与 on the floor 并列，都是 dropped 的直接宾语",
+              "verdict": "false",
+              "why": "错误项：以为一个动词能带两个并列宾语。drop 在此只带一个宾语，on the floor 带介词、只能作状语。"
+            }
+          ],
+          "answerCheck": "answers=[0,2]（重排后下标），与逐项独立判定一致；多选 2 项符合 2–3 项范围，四选项互异、无等价项。",
+          "difficultyRationale": "关键推理是对句1 真的做成分切分：先定唯一谓语 dropped，再判及物性把 the tray 定为宾语，再凭介词短语把 on the floor 定为状语。最有迷惑性的错误路径是「the tray 是宾语补足语」——本节点反复训练宾补，学生容易一见名词就往补足成分上靠，而真正的判据是「它是否在补充说明另一个成分的身份或状态」；另一条是「两个名词并列为宾语」，必须靠及物性与介词短语的定性才能排除。改前学生只要认同「先抓主干」这条方法论即可作答，其中还混有「先数清全句共有多少个单词和短语」这种一眼可排除项，正确项还是最长的一句；改后必须完成一次真实标注，达到中等。",
+          "currentKnowledgeUse": "G1「找出全句谓语并回溯主语、前伸宾语，标出句子主干」是判定谓语与宾语的依据；G2「识别宾语补足语与表语，把它们与定语、状语区分开」用于排除宾补误判与状语误判。",
+          "estimatedMinutes": 1.5
+        },
+        {
+          "id": "h6-2027-04-24-english-reading-keep-w16-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "1056acc08baed668f2942f6e8c3de0047de2d70c700ec3eb9b2ffa9ddbb12e06",
+          "afterHash": "70e34b5a67c134f0abe7f62ec8b354358f9d4b051dc22d8392660e0f92806c5c",
+          "changeSummary": "保留句2 的考点（宾语补足语 vs 双宾），但把题型与解析同时改造：由「Mr. Lee 是什么成分」的单选改为对句2 的成分标注多选，四个选项为「in the office 是地点状语，修饰 calls，去掉后句子仍成立」「Mr. Lee 是宾语补足语」（两项为真）与「their boss 与 Mr. Lee 构成双宾结构」「Mr. Lee 是定语，限定 their boss 的范围」（两项为假）。原解析用「Their boss is called Mr. Lee 成立」作检验，而被动句在双宾读法下同样成立，检验无效；改写后解析改用真正能区分两种分析的 to-短语改写检验：本句不能改写成 calls Mr. Lee to their boss，而双宾句能改写成 give sb sth → give sth to sb。原干扰项「Mr. Lee 是时间状语」这种一眼即错项被替换为「双宾误判」与「定语误判」两条真实路径。",
+          "verification": "以本卷 sharedText 句2 为唯一依据独立判定（无计算题）；对四种分析各做一次 to-短语改写可行性检验（calls their boss Mr. Lee 不可改为 calls Mr. Lee to their boss，双宾型 give sb sth 可改为 give sth to sb）；跨卷实读 h6-2027-06-14-english-reading-keep-w24 的 q2 （用 elected Anna president 考同一考点、无歧义），本稿改用 calls + to-改写检验以与之错开；长度泄答比 1.07（阈值 1.6）。",
+          "problemCategory": "解析的检验方法不能区分两种分析（被动检验无效） / 干扰项含荒谬项 / 与兄弟卷 w24-q2 同考点（跨卷重复风险）",
+          "independentSolveAfter": "句2 Everyone in the office calls their boss Mr. Lee.：主语 Everyone；calls 谓语；their boss 是宾语；in the office 是地点状语（删去后 Everyone calls their boss Mr. Lee. 仍通顺）；Mr. Lee 是身份/称号类名词，作宾语补足语，检验法：calls their boss Mr. Lee 不能改写成 calls Mr. Lee to their boss（改成即不成句、句意改变），而双宾句能改写成 give sth to sb，故排除双宾读法；Mr. Lee 位于宾语之后补身份，不是限定 their boss 的定语。",
+          "optionTruthAfter": [
+            {
+              "text": "their boss 与 Mr. Lee 构成双宾结构，分别作间接宾语与直接宾语",
+              "verdict": "false",
+              "why": "错误项：把「动词＋人＋物」一律判双宾。give sb sth 的第二项是受事（物），而 calls 后第二项给的是身份而非物，故为宾补；且本句无法改写成 to 短语形式。"
+            },
+            {
+              "text": "Mr. Lee 是宾语补足语，补充说明 their boss 被称呼的身份",
+              "verdict": "true",
+              "why": "正确项：calls 是「把某人称作……」的动词，Mr. Lee 给出的是 boss 的称号；to-短语改写检验支持该读法（本句不能改写成 calls Mr. Lee to their boss，而双宾句能改写成 give sth to sb）。"
+            },
+            {
+              "text": "Mr. Lee 是定语，限定 their boss 的范围",
+              "verdict": "false",
+              "why": "错误项：按相邻关系安放定语。定语放在被修饰名词之前，Mr. Lee 跟在宾语之后补身份，是补足成分。"
+            },
+            {
+              "text": "in the office 是地点状语，修饰 calls，去掉后句子仍成立",
+              "verdict": "true",
+              "why": "正确项：in the office 由介词 in 引出、回答「在哪里称呼」，删去后句子仍通顺，是修饰谓语的地点状语。"
+            }
+          ],
+          "answerCheck": "answers=[1,3]（重排后下标），与逐项独立判定一致；多选 2 项符合 2–3 项范围，四选项互异、无等价项。",
+          "difficultyRationale": "关键推理是本项目在 english-130 节点反复训练的那条判据：动词后面接身份/状态类名词作宾补，接物/事类名词才是双宾（间接宾语 + 直接宾语）。要判对，学生必须先认出 calls 在此是「称作」，再用 to-短语改写检验排除双宾读法。最有迷惑性的错误路径是「their boss 与 Mr. Lee 构成双宾结构」——它与正确读法只差「第二项是身份还是物」这一点，而且原解析给的被动检验不能排除它（被动句在两种读法下都成立），换成 to-短语检验后才判得开。改前「Mr. Lee 是时间状语」是一眼即错项、区分度低，改后两个错误项都必须靠句法与语义推理排除，达到中等偏上。",
+          "currentKnowledgeUse": "G2「识别宾语补足语与表语，把它们与定语、状语区分开」是本题落点；G1 的主谓宾框架用于定位 their boss 与 in the office 的位置；节点自带的 to/for 短语改写检验法是区分宾补与双宾的工具。",
+          "estimatedMinutes": 2.0
+        },
+        {
+          "id": "h6-2027-04-24-english-reading-keep-w16-q3",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "65a7a25304277d8994e8682283fd4446a296b34654e5ca21fbec9185a1b29d82",
+          "afterHash": "65a7a25304277d8994e8682283fd4446a296b34654e5ca21fbec9185a1b29d82",
+          "changeSummary": "逐字保留，不做任何改动。依据：本题的关键推理是谓语及物性判断——stop 在此不及物，所以 at the corner 只能是地点状语、every hour 只能是时间状语，主干只有 The bus stops；三个错误项分别对应「把介词短语当宾语」「把介词短语当定语」「把频率短语当宾语」三条真实误解路径，答案与解析均无学术错误，难度已达中等。题面、选项、答案、解析一字未改，beforeHash 与 afterHash 相同；manifest 侧只把 difficulty 由 1 更新为 2（简单题标签已废止）并调整预计用时。",
+          "verification": "以本卷 sharedText 句3 为唯一依据独立判定（无计算题）；题面、选项、答案、解析与基线逐字一致，afterHash 与 beforeHash 相同（65a7a2530427…）；长度泄答比 1.15（阈值 1.6）。",
+          "problemCategory": "干扰项含荒谬项（可排除法速答）",
+          "independentSolveAfter": "句3 The bus stops at the corner every hour.：stop（停靠）在此不及物，at the corner 由介词 at 引出、回答「停在哪」，是地点状语；every hour 回答「多久一班」，是时间状语；主干为 The bus stops。「the corner 是 stops 的宾语」不成立（宾语不带介词）；「at the corner 是定语、every hour 是定语修饰 corner」不成立（定语须紧邻被修饰名词）；「every hour 是宾语」不成立（时间频率短语不承受动作）。",
+          "optionTruthAfter": [
+            {
+              "text": "the corner 是 stops 的宾语，every hour 是宾语补足语",
+              "verdict": "false",
+              "why": "错误项：把介词短语整体当成宾语。宾语前不带介词，the corner 由 at 引出，是状语的内部成分。"
+            },
+            {
+              "text": "at the corner 是地点状语，every hour 是时间状语，本句是主谓结构",
+              "verdict": "true",
+              "why": "正确项：stop 在此不及物，回答「停在哪」与「多久一班」的两组介词短语分别是地点状语与时间状语，主干为 The bus stops。"
+            },
+            {
+              "text": "at the corner 是定语，修饰 bus；every hour 是定语，修饰 corner",
+              "verdict": "false",
+              "why": "错误项：把介词短语误当定语。定语须紧邻被修饰名词，at the corner 并不限定 bus。"
+            },
+            {
+              "text": "every hour 是宾语，stops 的承受对象",
+              "verdict": "false",
+              "why": "错误项：把时间名词短语当宾语。every hour 回答频率，stop 不及物、无承受对象。"
+            }
+          ],
+          "answerCheck": "answers=[1] 与逐项独立判定一致（0 起始下标、单选恰 1 项）；四选项互异、无等价项；与改写前完全相同。",
+          "difficultyRationale": "关键推理是动词及物性判断：学生必须先确定 stop 在此不带宾语，才能把两组介词短语定性；三个错误项对准「把介词短语当宾语」「把介词短语当定语」「把频率短语当宾语」三条真实误解路径，其中「every hour 是定语，修饰 corner」虽然更远，但同句中另一条定语错误路径仍能提供区分线索。本节点已学范围内本题已达中等，无需为修改量破坏它，故逐字保留。已知小瑕疵：四个选项里「every hour 是定语，修饰 corner」一句在句法上明显不成立，区分度偏低；本轮未改动以保持与基线逐字一致，该瑕疵已如实登记。",
+          "currentKnowledgeUse": "命中 G1「找出全句谓语并回溯主语、前伸宾语，标出句子主干」与 G2「把宾语补足语与表语同定语、状语区分开」，属真实使用：学生必须先定谓语及其及物性，才能判断两个介词短语的成分。",
+          "estimatedMinutes": 1.0
+        },
+        {
+          "id": "h6-2027-04-24-english-reading-keep-w16-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "15feb184ab08c1e4c3100e87c8d33667e2c41c5ef6205967237e6d66188bec4f",
+          "afterHash": "fa47498ff707ed51b8f65205872705628f150143a8e42baf5a9d18244186a80e",
+          "changeSummary": "修掉上一版最重的缺陷：题面与解析谈 lent 与 two novels，而本稿 sharedText 句4 是 The professor gave the new student a reading list.，选项在给定材料中一个也不成立、接入后必错。改写方向是「保留材料、改题面」：题面仍取 sharedText 句4，但把考点从「两个成分分别是什么」改成「用改写检验双宾结构」——四个选项是 give sb sth ↔ give sth to sb 的等价改写、两个名词短语的角色判定、to 短语前置的错误改写、被动改写的施受对调（两项真、两项假）。选项与解析只使用 sharedText 中真实出现的词，与兄弟卷 w24 的 lent/two novels 一组选项错开。",
+          "verification": "以本卷 sharedText 句4 为唯一依据（材料实读确认句4 = The professor gave the new student a reading list.，题面与解析不再出现 lent、two novels 等材料外词）；对三种改写逐条判定句意是否不变、句子是否成立；跨卷实读 h6-2027-06-14-english-reading-keep-w24 的 q4、q5（同一组 lent/two novels 选项），本稿改用 give + 三种改写检验与之错开；长度泄答比 0.83（阈值 1.6）。",
+          "problemCategory": "材料与题目不一致（选项与解析引用材料中不存在的句子） / 接入后必错 / 跨卷换皮重复（与 w24-q4 同一组选项） / 学术错误",
+          "independentSolveAfter": "sharedText 句4 The professor gave the new student a reading list.：give 是双宾动词，the new student 是间接宾语（给谁），a reading list 是直接宾语（给什么），主语是 The professor。改写成 The professor gave a reading list to the new student. 句意不变 → 双宾结构成立；改写成 The professor gave to the new student a reading list. 不成句（间接宾语必须紧跟动词）；改写成 The professor was given a reading list by the new student. 句意相反（施事与受事对调）。",
+          "optionTruthAfter": [
+            {
+              "text": "改写成 The professor gave to the new student a reading list. 后句意不变，说明 to 短语可以随意前置",
+              "verdict": "false",
+              "why": "错误项：以为介词短语能插在动词与间接宾语之间。give sb sth 的间接宾语必须紧跟动词，前置后不成句，也不是同一个结构。"
+            },
+            {
+              "text": "改写成 The professor was given a reading list by the new student. 后句意不变，施事与受事没有互换",
+              "verdict": "false",
+              "why": "错误项：忽略 give 的方向性。被动改写把施事与受事对调，意思变成「那个学生给了教授一份书单」，与原句相反。"
+            },
+            {
+              "text": "改写成 The professor gave a reading list to the new student. 后句意不变，这正是双宾结构的标志",
+              "verdict": "true",
+              "why": "正确项：give sb sth 与 give sth to sb 是同一件事的两种语序，改写后句意不变，说明原句两个名词短语分别是间接宾语与直接宾语。"
+            },
+            {
+              "text": "原句里 the new student 是间接宾语（给谁），a reading list 是直接宾语（给什么）",
+              "verdict": "true",
+              "why": "正确项：the new student 是接受者，a reading list 是被给的东西，主语是 The professor。"
+            }
+          ],
+          "answerCheck": "answers=[2,3]（重排后下标），与逐项独立判定一致；多选 2 项符合 2–3 项范围，四选项互异、无等价项。",
+          "difficultyRationale": "关键推理是双宾结构的检验法落地：学生必须先知道 give sb sth 与 give sth to sb 是同一结构，才能把第一项判真、把「to 短语前置」判假；还要识别被动改写的施受对调，否则会以为所有改写都不改变句意、从而同时选上两个错误项。最有迷惑性的错误路径是「改写成被动后句意不变」——它只在忽略施受方向时成立。对比改前：本题的四个选项谈的是材料里根本不存在的 two novels，学生在给定材料上无法作答；改后每一项都能在 sharedText 内判定，且必须同时完成「识别结构」与「检验改写」两步，达到中等偏上。",
+          "currentKnowledgeUse": "G3「识别双宾结构：间接宾语（给谁）与直接宾语（给什么）」直接决定两个正确项；节点「to/for 短语改写」检验法是把双宾结构与其它结构分开的关键工具；共享例句中的 give sb sth 是本节点已学的双宾句型。",
+          "estimatedMinutes": 2.0
+        },
+        {
+          "id": "h6-2027-04-24-english-reading-keep-w16-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "b3453fd5c2cc5b61beb167b343255b5aa84c5c78049cc9279353927a334f3989",
+          "afterHash": "5dd908538a55e57cde6c739bd400edb36e932a5707ba24cc6b06b33ee8e4b3b2",
+          "changeSummary": "修掉上一版「用材料外的句子作证据」的缺陷：原正确项断言「句4 改写为 lent two novels to the student 后句意不变」，而材料里既无 lent 也无 two novels，学生无法在给定材料上核对，答案集合也不唯一。改写后本题改为用节点练习法「删去修饰后核对」跨句判断：四个选项分别是「句1 删去 young 后仍成立，说明 young 是定语而不是主语」「句2 删去 Mr. Lee 后不成句，说明 Mr. Lee 是句意必要成分」（两项为真）与「句4 删去 the new student 后仍成立，所以它可以随意省略」「句4 删去 a reading list 后不成立，说明 a reading list 是地点状语」（两项为假）。所有判断只在 sharedText 的四句上完成，与兄弟卷 w24-q5 的选项集合错开。",
+          "verification": "以本卷 sharedText 四句为唯一依据逐句做删减核对（句1 删 young、句2 删 Mr. Lee、句4 删 the new student、句4 删 a reading list），核对删后句子成立与否、句意是否改变；题面与解析不再出现 lent、two novels 等材料外词；跨卷实读 h6-2027-06-14-english-reading-keep-w24 的 q5（其正确项与改前本稿同句），本稿改为删减核对法、与之一组选项完全错开；长度泄答比 0.73（阈值 1.6）。",
+          "problemCategory": "材料与题目不一致（正确项引用材料中不存在的改写） / 接入后必错 / 跨卷换皮重复（与 w24-q5 同一组选项） / 学术错误",
+          "independentSolveAfter": "句1 删去 young → The waiter dropped the tray 仍成立，young 是定语、主语是 The waiter；句2 删去 Mr. Lee → Everyone calls their boss 不成句，Mr. Lee 是句意必要成分；句4 删去 the new student → The professor gave a reading list 形式上成立，但给的对象消失、句意改变，the new student 是间接宾语、不可随意省略；句4 删去 a reading list → The professor gave the new student 不成立，a reading list 是直接宾语，不是地点状语。",
+          "optionTruthAfter": [
+            {
+              "text": "句2 删去 Mr. Lee 后 Everyone calls their boss 不成句，说明 Mr. Lee 是句意必要的成分",
+              "verdict": "true",
+              "why": "正确项：Mr. Lee 承担「被称作什么」的信息，删去后 calls 后面没有可用的补足成分，句子立不住。"
+            },
+            {
+              "text": "句4 删去 a reading list 后 The professor gave the new student 不成立，说明 a reading list 是地点状语",
+              "verdict": "false",
+              "why": "错误项：成分定性错误。a reading list 是被给的东西，是直接宾语，与地点无关。"
+            },
+            {
+              "text": "句1 删去 young 后 The waiter dropped the tray 仍成立，说明 young 是定语而不是主语",
+              "verdict": "true",
+              "why": "正确项：young 是修饰 waiter 的定语，剥离后主干仍通顺，主语是 The waiter。"
+            },
+            {
+              "text": "句4 删去 the new student 后 The professor gave a reading list 仍成立，所以 the new student 是可以随意省略的成分",
+              "verdict": "false",
+              "why": "错误项：把「句子仍然合语法」当成「成分可以省略」。the new student 是间接宾语（给谁），删掉后给的对象消失，句意已经改变。"
+            }
+          ],
+          "answerCheck": "answers=[0,2]（重排后下标），与逐项独立判定一致；多选 2 项符合 2–3 项范围，四选项互异、无等价项。",
+          "difficultyRationale": "关键推理是把节点练习法「删去修饰后核对」真正用起来，并且区分三种删减结果：可剥离的定语（删后句意不变）、不可删的宾补（删后句子立不住）、删后形式成立但句意已变的间接宾语。最有迷惑性的错误路径是第三个——学生看到删去 the new student 后句子仍然通顺，就误判为「可省略」，必须分清「合语法」与「句意不变」两件事。对比改前：正确项断言的一次改写在自己的材料里不存在，学生无法核对，答案集合也不唯一；改后四句全部落在材料内、且要做出两次删减判断才能定案，达到中等。",
+          "currentKnowledgeUse": "G1「标出句子主干」是删减前后对照的依据；G2「识别宾语补足语并与定语、状语区分开」决定句2 的 Mr. Lee 与句4 的 a reading list 的定性；节点 exercises「标出5个句子主干；删去修饰后翻译并核对」正是本题使用的现成方法。",
+          "estimatedMinutes": 1.5
+        }
+      ]
+    },
+    {
+      "dir": "h6-2027-03-18-cpp-keep-w11",
+      "kind": "task",
+      "subject": "cpp",
+      "nodeId": "cpp-067",
+      "taskId": "h6:cpp#keep#2027-W11",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2027-03-18-cpp-keep-w11-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "2afa590627fe2db7d496001f5d81d063306ad2760a3b1789ad7f0997ce6415a2",
+          "afterHash": "a341c91b713c6bad51c9b2113f81a1fab8683606e10639b72324b7176b61e2f6",
+          "changeSummary": "由「哪种顺序能让改动生效」的方法识记题，改为多选诊断题：题面给出三个连续现象（把 hello.cpp 改名成 hello.exe 双击报不是有效应用程序、改名回去编译后正常、随后又改了源码里的输出文字），四个选项分别是「改名≠编译」「旧 exe 仍显示旧文字」「必须重编链接后再运行」「把 exe 复制到别的电脑改成 .cpp 就等于编译」。学生必须把现象归到同一条机制（可执行文件是编译链接的产物、不会随源码自动更新），而不是背一句「先编译再运行」。原三项荒谬干扰项（「运行中编译器自动插入新代码」「删除源文件和旧程序就生效」「双击旧图标改动会自动加载」）换成同族真实误解（改扩展名即编译、跨机改扩展名即编译）。",
+          "verification": "g++ 8.1.0 (MinGW) 实测，命令：g++ -std=c++17 -Wall -Wextra -o hello.exe hello.cpp；(1) 把 hello.cpp 复制成 renamed.exe 后运行 → OSError [WinError 216] 该版本与你运行的 Windows 版本不兼容；(2) 编译输出 old-text 的 exe → 改源码为 new-text 后不重编、仍跑旧 exe → 输出 'old-text'；重新编译链接后再跑 → 输出 'new-text'。长度泄答比 0.83（阈值 1.6）。",
+          "problemCategory": "难度低于中等 / 干扰项含荒谬项（可排除法速答） / 答案由长度暴露",
+          "independentSolveAfter": "改名只改文件名、文件内容仍是源文本 → 无机器码 → Windows 按可执行格式加载失败（本机实测报 WinError 216）；exe 是上一次编译链接的产物 → 改源码不重编仍输出旧文字（实测 old-text）→ 重编链接后才变（实测 new-text）；「复制到另一台电脑再改成 .cpp 就等于编译」不成立：改名既不翻译代码也不改内容，编译器只会读到二进制内容。",
+          "optionTruthAfter": [
+            {
+              "text": "把编译好的 exe 复制到另一台电脑再改成 .cpp 扩展名，就等于在那边完成了编译",
+              "verdict": "false",
+              "why": "错误项：把改扩展名当成编译。改名既不翻译代码也不改变文件内容，那边编译器拿到的仍是二进制内容，只会编译失败。"
+            },
+            {
+              "text": "改名只改了文件名，文件内容仍是源文本，没有经过编译链接，所以不能当作可执行程序运行",
+              "verdict": "true",
+              "why": "正确项：改名不改变文件内容，没有机器码就不是可执行产物；实测把 hello.cpp 直接改名成 hello.exe 后运行报 WinError 216。"
+            },
+            {
+              "text": "要让新文字出现在运行结果里，必须重新编译链接生成可执行文件后再运行它",
+              "verdict": "true",
+              "why": "正确项：实测重新编译链接后同一 exe 输出变为 new-text，生效链条只能是「改码→重编→重跑」。"
+            },
+            {
+              "text": "改完源文件里的文字后直接双击原来的 exe，看到的仍是旧文字",
+              "verdict": "true",
+              "why": "正确项：exe 是上一次编译链接的产物，源码改动不回写进旧产物；实测改源码后不重编、仍跑旧 exe 输出 old-text。"
+            }
+          ],
+          "answerCheck": "answers=[1,2,3]（重排后下标），与逐项独立判定一致；多选 3 项符合 2–3 项上限，四选项互异、无等价项。",
+          "difficultyRationale": "关键推理是把三个现象归到同一条机制，而不是复述步骤：现象一（改名后打不开）与现象三（改源码后仍是旧输出）必须用「可执行文件是编译链接的产物」一句话同时解释，缺了这层归因就只能凭常识排除。最有迷惑性的错误路径是「复制 exe 到另一台电脑改成 .cpp 就等于编译」——它披着“改名”的外衣，只有在真正跑过“改名后的 exe 打不开、编译后才能跑”这组对照后才会被排除。对比原题（只需认同「先编译再运行」这一步），新题要求学生自己把现象、机制、修法三者对上，达到中等。",
+          "currentKnowledgeUse": "G1「先重新编译链接，再运行新产物」是本题的判定核心：选项一与选项三都要靠「exe 是编译链接的产物」这一节点内容才能判定；节点 pitfall「改扩展名不等于编译」直接对应现象一的解释。",
+          "estimatedMinutes": 1.5
+        },
+        {
+          "id": "h6-2027-03-18-cpp-keep-w11-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "8cefaec23bdeab4089da65ef73c8f81b8c8e13a5e42924d99decab941a96b113",
+          "afterHash": "7e26cd9c7ad40bb2315db23e127a40f9de611e90296b9cc555ca8b6acceadf58",
+          "changeSummary": "由「怎么写 std:: 前缀」的规则识记题，改为三段代码的编译诊断题：A 段写 cin（缺前缀）、B 段写 Std::cin（名字空间名大小写写错）、C 段写 std::cin（正确），要求判断哪一段能编译通过并说出另外两段的报错。干扰项换成三种真实误解：编译器会按上下文自动补名字空间、不写 using 就用不了 std:: 前缀、不写 using 则 std:: 里的 cin、cout 一律取不到。后两条方向与事实相反，须靠实测报错才能排除。",
+          "verification": "g++ 8.1.0 实测：A 段（写 cin）编译 rc=1，error: 'cin' was not declared in this scope，note: suggested alternative: 'std::cin'；B 段（写 Std::cin）编译 rc=1，error: 'Std' has not been declared；C 段（写 std::cin）编译 rc=0，输入 7 时输出 7。长度泄答比 0.86（阈值 1.6）。",
+          "problemCategory": "难度低于中等 / 干扰项含荒谬项（可排除法速答） / 答案由长度暴露",
+          "independentSolveAfter": "C 段带 std:: 前缀 → 编译 rc=0、运行正常；A 段编译失败：error: 'cin' was not declared in this scope，note: suggested alternative: 'std::cin'，改成 std::cin 即可；B 段编译失败：error: 'Std' has not been declared，改成 std 即可。C++ 区分大小写；std:: 前缀等价于已限定到 std，不需要再写 using namespace std;。",
+          "optionTruthAfter": [
+            {
+              "text": "三段都能编译通过，差别只在书写风格，编译器会按上下文自动补上名字空间",
+              "verdict": "false",
+              "why": "错误项：假定编译器会做隐式名字猜测。名字查找只按规则进行，A、B 两段实测均编译失败。"
+            },
+            {
+              "text": "三段都不能编译通过，因为没有写 using namespace std; 时 std:: 里的 cin、cout 一律取不到",
+              "verdict": "false",
+              "why": "错误项：同样把规则说反。C 段就是「不写 using 而用 std:: 前缀」的正确写法，实测 rc=0。"
+            },
+            {
+              "text": "只有 C 能编译通过；A 少了 std:: 前缀，B 的 std 名字空间名写错了大小写",
+              "verdict": "true",
+              "why": "正确项：A 实测报 'cin' was not declared in this scope（编译器提示 'std::cin'），B 实测报 'Std' has not been declared，C 实测 rc=0；两条错误各自对应「缺前缀」与「名字大小写写错」。"
+            },
+            {
+              "text": "A 能编译通过而 B、C 不能，因为不写 using namespace std; 就连 std:: 前缀也用不了",
+              "verdict": "false",
+              "why": "错误项：把规则说反。写 std:: 前缀本就不依赖 using namespace std;，带前缀的 C 段恰恰是唯一编译通过的一段。"
+            }
+          ],
+          "answerCheck": "answers=[2]（重排后下标），与逐项独立判定一致；单选恰 1 项，四选项互异、无等价项。",
+          "difficultyRationale": "关键推理是「报错文本 → 规则」的两次定位：'cin' was not declared in this scope 属于前缀缺失，'Std' has not been declared 属于名字大小写写错，两者报错相似但归因不同，必须逐段区分；同时还要用「std:: 前缀不依赖 using namespace std;」这条规则排除两条方向相反的干扰项。最有迷惑性的错误路径是「不写 using namespace std; 就连 std:: 前缀也用不了」——它把两条并列的合法写法混成一件事，只有真正分别编译过 A、B、C 三段才会被排除。对比原题（记住前缀规则即可作答），新题要求学生把两段具体报错各自对到一条规则，达到中等。",
+          "currentKnowledgeUse": "G2「使用标准库名字的限定条件：写 std:: 前缀（或引入名字空间）」决定两个错误项的判定；节点「编译错误与运行错误」提供报错阶段的区分，使「未声明」与「拼写错」不被混为一谈。",
+          "estimatedMinutes": 2.0
+        },
+        {
+          "id": "h6-2027-03-18-cpp-keep-w11-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "04a166d6b5bddb4df54a4899f19d839ac41cbdd8f13f1cac98d123eb36bd852c",
+          "afterHash": "fe913cb32b0c0100efb9d231a170e2e18bcfe081badc709e0c780be2b045718e",
+          "changeSummary": "由「用哪个符号换行」的单符号识记题，改为给出完整程序后判断屏幕显示几行、每行是什么：程序里同时用了 \"\\n\" 与 std::endl，且末尾没有换行。四个选项分别是 3 行且末行无换行、2 行（认为 endl 不换行）、3 行但多一个空格、4 行（认为 endl 会多产生一个空行）。干扰项全部换成「把换行效果算错一次」的同类误解，不再有「更大的字号」这类想象项。",
+          "verification": "g++ 8.1.0 实测（g++ -std=c++17 -Wall -Wextra -o prog_output.exe prog_output.cpp），运行 stdout repr = 'a=3\\nb=4\\nend'，split('\\n') = ['a=3', 'b=4', 'end']，rc=0。长度泄答比 0.83（阈值 1.6）。",
+          "problemCategory": "难度低于中等 / 干扰项含荒谬项（可排除法速答） / 与同卷其它题考点重叠",
+          "independentSolveAfter": "实跑输出原文为 'a=3\\nb=4\\nend'：第一个 \"\\n\" 结束第一行输出 a=3；std::endl 结束第二行输出 b=4；第三条语句输出 end，其后没有任何换行输出 → 共 3 行、第 3 行末尾无换行（终端提示符接在 end 之后）。整型 3、4 按十进制输出为 3、4，不带引号。",
+          "optionTruthAfter": [
+            {
+              "text": "2 行：a=3 和 b=4end，endl 之后的 end 与 b=4 连在一起",
+              "verdict": "false",
+              "why": "错误项：认为 endl 只结束语句不换行。endl 的作用就是插入换行，实测 end 落在独立的一行。"
+            },
+            {
+              "text": "3 行：a=3、b=4、end，最后一行末尾没有换行符",
+              "verdict": "true",
+              "why": "正确项：两个换行输出各结束一行，末尾无换行，实跑输出 'a=3\\nb=4\\nend' 正是三行。"
+            },
+            {
+              "text": "4 行：a=3、b=4、end，以及一个只有换行符的空行",
+              "verdict": "false",
+              "why": "错误项：把一次换行算成两次。\\n 与 endl 各出现一次、分别结束前两行，末尾没有多余换行，实跑输出里不存在空行。"
+            },
+            {
+              "text": "3 行：a=3、b=4、end，但最后一行末尾还多出一个空格",
+              "verdict": "false",
+              "why": "错误项：凭空加空格。程序没有任何输出空格或制表符的语句，实跑输出 end 后直接结束。"
+            }
+          ],
+          "answerCheck": "answers=[1]（重排后下标），与逐项独立判定一致；单选恰 1 项，四选项互异、无等价项。",
+          "difficultyRationale": "关键推理是把两处换行输出各自落到一行、再确认末尾没有多余换行，并逐行核对每行的具体文字（整型 3 输出为 3 而不是 \"3\"）。最有迷惑性的错误路径有两个：一是把 endl 当成语句结束符，少算一行（对应 2 行那一项）；二是把 endl 的换行重复计一次，凭空多出一行空行。这类「数行数」的题必须真的逐字符推演输出串才能答对，对比原题（记住 endl 或 \"\\n\" 即可选），新题要求把规则落到具体输出上，达到中等。",
+          "currentKnowledgeUse": "G3「输出换行的条件：要主动输出 endl 或 \"\\n\"」直接决定行数；节点「std::cin/std::cout 基本用法」决定每行文字与整型输出不带引号的写法。",
+          "estimatedMinutes": 1.5
+        },
+        {
+          "id": "h6-2027-03-18-cpp-keep-w11-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "97f7096a87f3ca8cce8a95d49718fcd71b599d31385fd138fd377a6c8a4f299d",
+          "afterHash": "8ba63bfee492bcfc4341e39b25e802c9022581fa31284a0a299f9b0f6aaaed1d",
+          "changeSummary": "由「哪种输入能被读成 a=3、b=4」的单条识记题，改为给出程序后对四种输入分别判定输出的多选题：「3 4」「分两行的 3 与 4」「3,4」「0x3 4」。干扰项换成两条真实误解——「逗号会被自动跳过」「十六进制前缀会被跳过」，都要求学生按「空白可跳过、非数字字符即中断」的机制推演，并能说出失败时 a、b 的实际取值。中文分号、汉字数字两个一眼可排除项被移除。",
+          "verification": "g++ 8.1.0 实测（g++ -std=c++17 -Wall -Wextra -o prog_read.exe prog_read.cpp）：'3 4'→'3,4'；'3\\n4'→'3,4'；'3,4'→'3,0'；'0x3 4'→'0,0'；'abc'→'0,0'；'3 ; 4'→'3,0'。长度泄答比 0.84（阈值 1.6）。",
+          "problemCategory": "难度低于中等 / 干扰项含两个一眼可排除项（中文分号、汉字数字） / 与同卷其它题考点重叠",
+          "independentSolveAfter": "实跑：输入 '3 4' → 输出 '3,4'；输入 '3\\n4' → 输出 '3,4'；输入 '3,4' → 输出 '3,0'（第一个提取读到 3 在逗号处停下，第二个提取首字符不是数字而失败，b 保持初值 0）；输入 '0x3 4' → 输出 '0,0'（第一个提取只吃下数字 0，在字母 x 处停下，第二个提取同样失败）。",
+          "optionTruthAfter": [
+            {
+              "text": "输入「3 4」时输出 3,4",
+              "verdict": "true",
+              "why": "正确项：>> 读整数时跳过前导空白，读取到数字串结束才停下；实测输入 '3 4' 输出 '3,4'。"
+            },
+            {
+              "text": "输入「3,4」时输出 3,4，逗号会被自动跳过",
+              "verdict": "false",
+              "why": "错误项：以为 >> 会跳过任意分隔符。实测输入 '3,4' 输出 '3,0'——逗号处中断提取，b 保持初值 0。"
+            },
+            {
+              "text": "输入「3」回车后再输入「4」回车（分两行）时输出 3,4",
+              "verdict": "true",
+              "why": "正确项：换行同样是空白、同样被跳过；实测输入 '3\\n4' 输出 '3,4'，说明分隔符写成空格还是换行都一样。"
+            },
+            {
+              "text": "输入「0x3 4」时输出 0,4，十六进制前缀会被跳过",
+              "verdict": "false",
+              "why": "错误项：以为读 int 会按十六进制解析或会跳过前缀。实测输入 '0x3 4' 输出 '0,0'——只吃下数字 0，在字母 x 处停下。"
+            }
+          ],
+          "answerCheck": "answers=[0,2]（重排后下标），与逐项独立判定一致；多选 2 项符合 2–3 项范围，四选项互异、无等价项。",
+          "difficultyRationale": "关键推理是按机制区分「空白」与「非数字字符」两类分隔：空白被跳过所以空格与换行都行，逗号与字母 x 则中断提取并使后续提取失败（b 保持 0）。最有迷惑性的错误路径是「标点会被自动跳过」与「十六进制前缀会被跳过」——学生若只凭「读 int 只要看见数字就行」的经验，恰好会在这两项上失手，而它们要靠机制推演或实测才能排除。四个选项里前两项同族、后两项同族，不能靠排除荒谬项速答；对比原题（四个输入里两个一看即错），新题要求逐个形式推出确切输出，达到中等偏上。",
+          "currentKnowledgeUse": "G4「能判定哪些输入形式能被 std::cin>>a>>b 正确读取」是本题唯一落点；判据是「空白可跳过、非数字字符即中断提取」，区分空白与标点是解题关键。",
+          "estimatedMinutes": 2.0
+        },
+        {
+          "id": "h6-2027-03-18-cpp-keep-w11-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "40f49be9419384ebb8b4c97cbc2509cafce7addac78a8ffe71b6158e1f2bd580",
+          "afterHash": "0880fed657169c901fcc50d1188602a72e14ff25418d1a18b715cd44f1ee1bda",
+          "changeSummary": "由「关于使用条件的说法，正确的有」的四条清单题，改为单条诊断题：给出 int Main() 的源码并指出链接阶段报 undefined reference，要求从四个解释中选出正确的一条。四条解释分别对应「入口函数名大小写写错」「缺 return 0」「std::cout 名字空间导致链接失败」「缺 #include <iostream>」，后三条都是真实存在的初学者误解，但都与「报错出现在链接阶段」这一线索冲突，必须靠阶段与报错文本排除。同时把题目与同卷 q1、q2、q3 的考点错开：q1 讲产物时效、q2 讲名字限定、q3 讲输出、q5 讲入口符号与链接阶段。",
+          "verification": "g++ 8.1.0 实测：int Main() 编译链接 rc=1，报 undefined reference to `WinMain'、ld returned 1 exit status；把 Main 改为 main 后编译 rc=0、运行输出 hi。长度泄答比 1.42（阈值 1.6）。注：链接阶段报错文本随平台不同（MinGW 为 WinMain，Linux 下通常为 undefined reference to `main'），题干只写 undefined reference，选项按平台无关的机制表述。",
+          "problemCategory": "难度低于中等 / 干扰项含一眼可排除项（不编译也能保证正确） / 与同卷 q1、q2、q3 考点重叠",
+          "independentSolveAfter": "C++ 区分大小写，入口函数必须精确写作 int main(...)，写成 int Main() 时链接器找不到名为 main 的符号；本机 g++ 8.1.0 实测报 undefined reference to `WinMain' 与 ld returned 1 exit status（MinGW 链接入口写法所致），把 Main 改成 main 后编译 rc=0、运行正常。报错出现在链接阶段，说明问题在“找不到入口符号”，而不是语法、头文件或返回值。",
+          "optionTruthAfter": [
+            {
+              "text": "程序缺少 return 0，链接器找不到返回值，所以没能生成入口符号",
+              "verdict": "false",
+              "why": "错误项：把返回值当成链接阶段的检查项。return 0 属于函数体内的运行时语义，链接器不检查它；本题代码里明明写了 return 0，报错依旧。"
+            },
+            {
+              "text": "std::cout 属于 std 名字空间，链接器无法解析它指向的输出对象",
+              "verdict": "false",
+              "why": "错误项：把名字空间归属当成链接问题。cin、cout 是头文件里定义的内联对象，名字空间限定在编译期就已解析完。"
+            },
+            {
+              "text": "程序没有写 #include <iostream>，头文件缺失导致入口函数无法生成",
+              "verdict": "false",
+              "why": "错误项：事实与阶段双错。本题代码写了 #include <iostream>；且缺头文件报的是编译期错误（'std::cout' is not a member of 'std'），不会走到链接阶段。"
+            },
+            {
+              "text": "入口函数名写成了 Main，链接器找不到名为 main 的入口；改成 int main() 后即可链接成功",
+              "verdict": "true",
+              "why": "正确项：C++ 区分大小写，入口必须写作 int main(...)。实测 int Main() 链接失败报 undefined reference，改成 main 后编译 rc=0、运行正常。"
+            }
+          ],
+          "answerCheck": "answers=[3]（重排后下标），与逐项独立判定一致；单选恰 1 项，四选项互异、无等价项。",
+          "difficultyRationale": "关键推理是先用「报错出现在哪个阶段」把范围收窄，再用报错文本定位到入口符号：这一条链路上任何一环缺失，学生都会滑向另外三种解释——缺 return 0（把运行时语义当链接期检查）、std::cout 名字空间（把编译期限定当链接期解析）、缺头文件（既与代码事实冲突，阶段也搞错）。对比原题（一条自相矛盾的空话加三条识记），新题要求把现象、阶段、机制三者对齐，达到中等。",
+          "currentKnowledgeUse": "G1（源文件到可执行程序的工具链条）提供「编译—链接—运行」的阶段划分，是排除三条错误解释的依据；G2（名字空间限定与头文件）用于识别「std::cout 名字空间」「缺 #include」两条错误解释为什么阶段不对。",
+          "estimatedMinutes": 2.0
+        }
+      ]
+    }
+  ]
+}

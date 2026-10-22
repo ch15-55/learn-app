@@ -1,0 +1,1375 @@
+{
+  "groupId": "phase2-rewrite-39",
+  "agent": "phase2-worker-39p2",
+  "phase": 2,
+  "hashRule": "sha256(json.dumps(question, ensure_ascii=False, sort_keys=True, separators=(',', ':')))",
+  "piece": "part-2",
+  "summary": {
+    "units": 6,
+    "questions": 35,
+    "mergedInto": "phase2-rewrite-39.json（中心统一合并）"
+  },
+  "units": [
+    {
+      "dir": "h6-2026-12-18-cs-105-s0",
+      "kind": "task",
+      "subject": "cs",
+      "nodeId": "cs-105",
+      "taskId": "h6:cs-105#0",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-12-18-cs-105-s0-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "公式直接代入",
+          "changeSummary": "由「4 段流水线 10 条指令代入 k+(n−1)」改为甲、乙两条段数与节拍都不同的流水线吞吐率比较：考生必须对每条各取瓶颈段（最长段）再作商；干扰项分别对应「用段数比 6/4」「把吞吐率与节拍搞成正比」「认为吞吐率不可比」三条真实错误路径，堵住原来「代公式即可」的浅层解法。",
+          "independentSolveAfter": "甲：最长段 2ns，吞吐率 = 1/2ns = 5×10⁸ 条/秒；乙：最长段 1.5ns，吞吐率 = 1/1.5ns ≈ 6.67×10⁸ 条/秒；乙/甲 = (1/1.5)/(1/2) = 4/3 ≈ 1.33。错项复算：段数比 6/4 = 1.5；节拍比 1.5/2 = 0.75。Python fractions.Fraction 复算见 build/p2r39/verify_cs105.py。",
+          "optionTruthAfter": [
+            {
+              "text": "约 1.33 倍",
+              "verdict": "true",
+              "why": "取各自最长段求倒数再作商：(1/1.5ns)÷(1/2ns) = 4/3 ≈ 1.33，是唯一正确项。"
+            },
+            {
+              "text": "约 1.5 倍",
+              "verdict": "false",
+              "why": "把段数之比 6÷4 = 1.5 当成吞吐率之比；段数只说明分段多少，节拍（最长段耗时）才决定吞吐率。"
+            },
+            {
+              "text": "约 0.75 倍",
+              "verdict": "false",
+              "why": "把关系方向弄反：算出的是节拍比 1.5÷2 = 0.75，而吞吐率与最长段耗时成反比，乙的节拍更短、吞吐率应更高。"
+            },
+            {
+              "text": "两条流水线不可直接比较",
+              "verdict": "false",
+              "why": "吞吐率只由各自的最长段耗时决定，两条流水线的吞吐率可以直接相比；不需要先化成同一形式或同一批指令。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "关键推理是「先各自取瓶颈段、再作商」两步，且必须拒绝「段数越多吞吐率越高」这一最常见的直觉；段数比 1.5 与节拍比 0.75 两条干扰项都只有真的算过一遍才能排除，「不可比」则要靠「吞吐率由最长段决定」直接否掉。相对原题（一次公式代入、无需任何判断）有实质增加，且不需要长计算或超纲概念。",
+          "currentKnowledgeUse": "G2「稳定吞吐率 ≈ 1/最长级耗时」是本题唯一考点方向且是解题入口：两条流水线各取一次最长段、再作商都靠它；G1（总时间公式）在本题不必使用，属刻意避免公式套用。",
+          "estimatedMinutes": 1.5,
+          "verification": "python build/p2r39/verify_cs105.py：甲 1/2ns、乙 1/1.5ns，比值 Fraction(4/3)=1.3333；错项 Fraction(6/4)=1.5、Fraction(3/4)=0.75；长度泄答比 0.92。",
+          "beforeHash": "bdb937037145f143f77a8f45ef1a7cf03e1148b572c33bc43fd3f9d5fb3735e9",
+          "afterHash": "7848e5a832c88caa4256814977a7807080368c7789520dc70cf8c5ed31dc512d"
+        },
+        {
+          "id": "h6-2026-12-18-cs-105-s0-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "干扰项错因不可复算",
+          "changeSummary": "由「求 1000 条指令的吞吐率数值」改为同一程序上的四条互斥判断（多选三真一假）：装填后的节拍、总时间 2008ns、平均吞吐率 4.98×10⁸ 与稳定值 5×10⁸ 的差额来源，以及「再多一条指令只增加一个节拍」。原第 4 个干扰项「2 亿条/秒」在原解析中自陈「无法由题设经过任何合法推导得到」，本版换成可精确复算的 10ns。",
+          "independentSolveAfter": "总周期 = 5 + (1000 − 1) = 1004；总时间 = 1004 × 2ns = 2008ns；平均吞吐率 = 1000/2008ns = 4.9801×10⁸ 条/秒；稳定值 = 1/2ns = 5×10⁸ 条/秒；差额来自装填多占的 4 个周期（8ns）。再多一条指令：周期 1005、时间 2010ns，增量 2ns；干扰项 10ns = 5 段 × 2ns，是一条指令独占整条流水线的耗时。Python 复算见 build/p2r39/verify_cs105.py。",
+          "optionTruthAfter": [
+            {
+              "text": "流水线装满后，每 2ns 完成一条指令",
+              "verdict": "true",
+              "why": "各段等长 2ns，流水线装满后节拍即最长段耗时 2ns，每 2ns 吐出一条指令，稳定吞吐率 = 1/2ns = 5×10⁸ 条/秒。"
+            },
+            {
+              "text": "这 1000 条指令的总时间为 2008ns",
+              "verdict": "true",
+              "why": "总周期 = k + (n − 1) = 5 + 999 = 1004，每周期 2ns，1004 × 2ns = 2008ns。"
+            },
+            {
+              "text": "这 1000 条指令的平均吞吐率约 4.98×10⁸ 条/秒，比稳定值 5×10⁸ 略低",
+              "verdict": "true",
+              "why": "平均吞吐率 = 1000/2008ns = 4.9801×10⁸，略低于稳定值 5×10⁸，差额正是装填阶段多占的 4 个周期所致。"
+            },
+            {
+              "text": "若再多执行一条指令，总时间会增加 10ns",
+              "verdict": "false",
+              "why": "10ns = 5 段 × 2ns 是一条指令串行走完全部各段的耗时；流水线装满后每增加一条指令只多占一个节拍，总时间只增加 2ns（1005 个周期、2010ns）。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2]，与逐项独立判定一致；多选 3 项在 2–3 项区间内；四个选项互异。",
+          "difficultyRationale": "本题要求在同一个程序上把两条口径同时走通：用 k+(n−1) 算周期数与总时间，再用「总指令数/总时间」与「1/最长段」两个口径互校，并识别两者之差恰是装填开销；只有把三个正确项都算出来才能勾全，最容易漏掉的是「平均吞吐率低于稳定值」这一项——不做装填分析就判它为假。多选形态要求逐项独立成立，比原来「求一个数」有实质增加。",
+          "currentKnowledgeUse": "G1 决定 1004 个周期与 2008ns；G2 提供两个吞吐率口径并要求考生自己看出差额来自装填；两条知识缺一不可（只有 G1 只能得总时间，只有 G2 得不到 4.98×10⁸）。",
+          "estimatedMinutes": 2.0,
+          "verification": "python build/p2r39/verify_cs105.py：1004 周期、2008ns、1000/2008ns=4.9801e8、1/2ns=5e8、增量 2ns、干扰项 5×2ns=10ns；长度泄答比 1.35。",
+          "beforeHash": "87d0a3eca298f7f761dd8c610f5a15825bbd885cbc5f33beb9bd747e67dabb8c",
+          "afterHash": "b77cce854e0a5d2ce88de0fe2f0beef720a26fddcd254d24165f30d1facf3d2f"
+        },
+        {
+          "id": "h6-2026-12-18-cs-105-s0-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "公式直接代入",
+          "changeSummary": "由「50ns ÷ 20ns 一次除法」改为 5 段各 2ns、1000 条指令、无冒险条件下的加速比计算：须自己算出未流水时间 10000ns 与流水时间 2008ns，再相除，并辨出「恰好 5 倍」只是指令数趋于无穷时的上限。删去原「20 倍」（把时间当倍数）与「3 倍」（原文称四舍五入到 3，但 50/20 并不接近 3）两条无真实路径的干扰项，换成可复算的 9.96 与 2.49。",
+          "independentSolveAfter": "未流水时间 = 1000 × 5 段 × 2ns = 10000ns（与题设一致）；流水时间 = (5 + 1000 − 1) × 2ns = 2008ns；加速比 = 10000/2008 = 4.9801 ≈ 4.98。错项：10000 ÷ 1004 = 9.9602（把周期数当总时间）；10000 ÷ 4016 = 2.4900（每周期 2ns 乘了两次）；忽略装填时 10000/2000 = 5（上限而非实测）。Python 复算见 build/p2r39/verify_cs105.py。",
+          "optionTruthAfter": [
+            {
+              "text": "约 4.98 倍",
+              "verdict": "true",
+              "why": "加速比 = 未流水时间 / 流水时间 = 10000ns / 2008ns = 4.9801 ≈ 4.98，是唯一正确项。"
+            },
+            {
+              "text": "恰好 5 倍",
+              "verdict": "false",
+              "why": "5 是忽略装填开销时的上限（10000/2000），本题 1000 条指令时装填多占 4 个周期，实测值是 4.98 而非恰好 5。"
+            },
+            {
+              "text": "约 9.96 倍",
+              "verdict": "false",
+              "why": "单位混乱：把「1004 个时钟周期」直接当成总时间与 10000ns 相除，10000 ÷ 1004 = 9.96，漏掉每周期 2ns 这一层。"
+            },
+            {
+              "text": "约 2.49 倍",
+              "verdict": "false",
+              "why": "把每周期的 2ns 乘了两次，得到 1004 × 4ns = 4016ns 再相除，10000 ÷ 4016 = 2.49。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "关键推理是同时构造分子与分母：分子须用「指令数 × 段数 × 每段耗时」得到未流水时间，分母须用「k+(n−1) 个周期 × 每周期耗时」得到流水时间，两条时间都不能从题面直接读到。最有迷惑性的错误路径是「恰好 5 倍」——它数值上只差 0.02，必须真正把装填周期算出来才敢否掉，而不是凭印象取段数。相对原题的一次除法有实质增加。",
+          "currentKnowledgeUse": "G3 给出加速比定义式并要求两个时间都自行算出；G1 决定分母 2008ns；G2 的稳定吞吐率概念用于自查 5 这个上限值从哪来。",
+          "estimatedMinutes": 2.0,
+          "verification": "python build/p2r39/verify_cs105.py：10000/2008=4.9801、10000/1004=9.9602、10000/4016=2.4900、上限 10000/2000=5.0000；长度泄答比 1.09。",
+          "beforeHash": "43926f1f91e456ca6b3a3238e7ab5f9841a3c1457a7740f7780cfe258301aae7",
+          "afterHash": "93e50187ddf260737b9a8e1a3d31b7fab5d55d73f1ce10e0503e7f71fda989a1"
+        },
+        {
+          "id": "h6-2026-12-18-cs-105-s0-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "范围越界",
+          "changeSummary": "题干主轴保留（流水线主要提高吞吐率而非缩短单条延迟），但把题干问法由「关于流水线的吞吐率」对齐为「关于流水线的性能收益」以消除问法与答案的错位，并把干扰项「段数越多，吞吐率一定越高」换成同在当日「吞吐率」小节范围内的「流水线的吞吐率等于各段吞吐率之和」——原干扰项的排除依据（段间寄存器延迟与冒险开销）属后续小步。",
+          "independentSolveAfter": "逐项判：缩短单条指令时间不成立（分段只让各段工作重叠，单条仍要依次通过各段并经段间寄存器）；主要提高吞吐率、单条延迟不一定缩短成立；吞吐率与每级耗时无关不成立（受瓶颈段约束）；吞吐率等于各段吞吐率之和不成立（各段并行重叠而非可叠加，吞吐率取各段吞吐率的最小值即 1/最长段耗时）。",
+          "optionTruthAfter": [
+            {
+              "text": "流水线一定能缩短单条指令的执行时间",
+              "verdict": "false",
+              "why": "分段只是让各段工作重叠执行，一条指令仍要依次走完各段并经过段间寄存器，单条延迟不缩短、甚至可能略增，「一定」不成立。"
+            },
+            {
+              "text": "流水线主要提高吞吐率，单条指令延迟不一定缩短",
+              "verdict": "true",
+              "why": "流水线的收益是单位时间内完成更多指令；单条指令的延迟仍约为各段耗时之和，故不一定缩短。这是唯一正确项。"
+            },
+            {
+              "text": "吞吐率只由级数决定，与每级耗时无关",
+              "verdict": "false",
+              "why": "吞吐率受瓶颈段（最长一级）耗时约束，级数多而各段耗时不变时吞吐率并不变。"
+            },
+            {
+              "text": "流水线的吞吐率等于各段吞吐率之和",
+              "verdict": "false",
+              "why": "各段是并行重叠而非可叠加；吞吐率是各段吞吐率的最小值，等于 1/最长段耗时，不是和。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "三条排除依据彼此独立：「一定缩短单条延迟」要靠分段不改变单条路径这一机制，「与每级耗时无关」要靠瓶颈段约束，「等于各段吞吐率之和」要靠并行不可叠加这一性质；不能靠排除荒谬项蒙对。相对阶段一判定，难度判断不变（中等），但排除依据全部落在当日只读范围内。",
+          "currentKnowledgeUse": "G4 是本题落点，决定「一定能缩短单条指令的执行时间」为假；G2 的「1/最长段耗时」否掉「只由级数决定」与「各段吞吐率之和」两条干扰项。",
+          "estimatedMinutes": 1.0,
+          "verification": "逐条与 curriculum 中 cs-105 的 pitfalls 核对（流水线主要提高吞吐率、不保证缩短单条指令延迟）；长度泄答比 1.32；本条属阶段一指令中的「换掉超范围干扰项」而非新增考点，故按选项已改记为重写。",
+          "beforeHash": "7699a38c969d6c9e6394700a0c0128a8c8fa07826cc9a9f43f9cb289c95b019a",
+          "afterHash": "49618ec88ac987a56287a360152a4d18bb868e181c58d2a84cd7a4e172383501"
+        },
+        {
+          "id": "h6-2026-12-18-cs-105-s0-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "同卷重复",
+          "changeSummary": "由「三个正确项恰是前三题结论复述」的多选改为「吞吐率 vs 单条指令延迟」的四条互斥判断：正确项为「两者是不同指标」与「级数增加时单条延迟可能因段间寄存器而增加」，干扰项为「细分某段吞吐率一定提高」（须靠瓶颈段才成立）与「延迟可降到 1/k」（混淆吞吐率与延迟）。原选项「吞吐率随级数线性提高」与新干扰项「细分某段一定提高」考点重复，故一并换掉。",
+          "independentSolveAfter": "「两个指标不同」成立；「级数增加时单条指令延迟可能因段间寄存器而增加」成立；「把某段划分得更细后吞吐率一定提高」不成立——只有细分瓶颈段才提高节拍以外的瓶颈约束，细分非瓶颈段则最长段耗时不变、吞吐率不变；「流水线可以把单条指令的延迟降到原来的 1/k」不成立——单条延迟仍约为各段耗时之和。",
+          "optionTruthAfter": [
+            {
+              "text": "吞吐率与单条指令延迟是两个不同的指标",
+              "verdict": "true",
+              "why": "前者是单位时间完成的指令数，后者是一条指令从开始到完成的时间；流水线只保证前者改善，是唯一正确的第一条。"
+            },
+            {
+              "text": "把某一段划分得更细后，吞吐率一定提高",
+              "verdict": "false",
+              "why": "只有被细分的那一段恰好是瓶颈段（最长段）时节拍才缩短；细分非瓶颈段时最长段耗时不变，吞吐率完全不变，「一定」不成立。"
+            },
+            {
+              "text": "级数增加时，单条指令延迟可能因段间寄存器而增加",
+              "verdict": "true",
+              "why": "级数越多，一条指令要穿过的段间寄存器越多，单条延迟可能不降反升，是第二条正确项。"
+            },
+            {
+              "text": "流水线可以把单条指令的延迟降到原来的 1/k",
+              "verdict": "false",
+              "why": "分段不会让一条指令少走哪一段，单条延迟仍约为各段耗时之和（k 个周期）；能被摊薄的是单位时间内的完成量而非单条指令自身的耗时。"
+            }
+          ],
+          "answerCheck": "answers=[0,2]，与逐项独立判定一致；多选 2 项在 2–3 项区间内；四个选项互异。",
+          "difficultyRationale": "本题不再复述本卷前三题的公式结论，而是要求在四个互斥结论上逐条取舍：判「细分一定提高」为假必须先确认瓶颈段是谁，判「延迟可降到 1/k」为假必须分清吞吐率与延迟，判「级数增加可能加长延迟」为真则要接受分段与段间寄存器的代价。多选要求两条正确项都勾出，只记住一条会失分。原 q5 的同卷重复问题（三个正确项是 q1–q3 的结论）已解除。",
+          "currentKnowledgeUse": "G4 支撑「两个指标不同」「级数增加可能加长延迟」并否掉「延迟降到 1/k」；G2 的「吞吐率由瓶颈段决定」用于否掉「细分一定提高」。两条当前知识共同作用，不能靠背一句结论作答。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐条与节点 pitfalls 及「稳定吞吐率 = 1/最长段耗时」核对；长度泄答比 1.02；与本卷 q1–q3 的公式考点不重叠（复算/判断分离）。",
+          "beforeHash": "b90d8696951d9cf8d128e24070e3422095a7076f35c7f0736668cc1c6821da11",
+          "afterHash": "afa413a59353920b20f95fbb29f300468ad67856a590920a39e65dd74b0ea0e8"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-11-11-cs-119-s1",
+      "kind": "task",
+      "subject": "cs",
+      "nodeId": "cs-119",
+      "taskId": "h6:cs-119#1",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-11-11-cs-119-s1-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "答案集存疑",
+          "changeSummary": "解决阶段一发现的单选唯一性冲突：原题把「在有噪声的实际信道中，极限码元速率仍为 2W 波特」判为假，而本项目知识点稿 cs-119（a1/c2）与二轮卷 r2-q3 均按「双限制取小」把它视为成立，且原排除理由谈的是比特率上限、并非选项所问的码元速率。新版在题干中写明该口径，并把判别点换成「两个定理各自限制哪个量」：码元速率上限由 2W 决定、不因噪声而变，信息传输速率上限改由香农接管。",
+          "independentSolveAfter": "W = 3000 Hz：奈氏码元速率上限 2W = 6000 波特，与有无噪声无关；20 dB → S/N = 100，香农 C = 3000×log₂(1+100) = 3000×6.6582 = 19974.6 b/s ≈ 20 kb/s，是噪声引入的额外上限。错项复算：3000 波特 = W（系数 2 记成 1）；12000 波特 = 6000×2（把每码元比特数乘到码元速率上）。Python 见 build/p2r39/verify_cs119.py。",
+          "optionTruthAfter": [
+            {
+              "text": "码元速率上限仍由 2W 决定，信息传输速率上限要改用香农公式算",
+              "verdict": "true",
+              "why": "奈氏的 2W 波特由带宽 W 决定，W=3000 Hz 时恒为 6000 波特；噪声不改变带宽，只通过香农公式对信息速率再加一道上限（20 dB 时约 19975 b/s），是唯一正确项。"
+            },
+            {
+              "text": "码元速率上限降为 3000 波特，因为噪声使可用带宽减半",
+              "verdict": "false",
+              "why": "把奈氏系数 2 记成了 1；噪声不改变带宽 W，W=3 kHz 时码元速率上限始终是 2W=6000 波特。"
+            },
+            {
+              "text": "码元速率上限升为 12000 波特，因为还要乘上每码元携带的比特数",
+              "verdict": "false",
+              "why": "把每码元比特数 log₂V 这个比特率因子乘到了码元速率上；码元速率上限只看带宽，6000×2=12000 波特是把两个量混算。"
+            },
+            {
+              "text": "两个上限都不受噪声影响，噪声只影响误码率",
+              "verdict": "false",
+              "why": "忽略了香农定理这道额外闸门：20 dB 时信息传输速率上限只有 3000×log₂101 ≈ 19975 b/s，确实受噪声影响。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。口径已写进题干，单选唯一。",
+          "difficultyRationale": "本题的实质要求是把两个定理的「限制对象」分开：码元速率上限只由带宽决定、噪声不改变它，而信息传输速率上限在有噪声时改由香农接管。三个错项分别对应「系数记错」「把比特因子乘到码元速率上」「以为噪声不构成额外约束」三条真实路径，且 3000 与 12000 波特都能算出来；相对原题「复述定理原句」有实质增加。",
+          "currentKnowledgeUse": "G1 用于确定 2W 波特这一码元速率上限及其只与带宽有关；G2 用于说明信息速率上限在噪声下改由香农公式给出；两者必须分开才能唯一作答。",
+          "estimatedMinutes": 2.0,
+          "verification": "python build/p2r39/verify_cs119.py：2W=6000 波特；3000*log2(101)=19974.6 b/s；错因值 3000、12000 复算通过；长度泄答比 1.15。阶段一 q1 判「答案集存疑」的原因（与 cs-119 知识点稿 a1/c2、r2 卷 q3 的口径冲突）已按项目内三份材料的一致口径在题干中显式写明。",
+          "beforeHash": "d9d519ce2142061484e7f17e088e2b4e677f3eded97f15801b00c15813f46298",
+          "afterHash": "b919c4f3fccb3a99e11912a2232accd829b38e3756c81215a33498f2716d8565"
+        },
+        {
+          "id": "h6-2026-11-11-cs-119-s1-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "题面自泄答案",
+          "changeSummary": "撤走原题干中明写的香农公式（原文「关于香农定理（C = W log₂(1+S/N)），下列说法正确的是」，使四个选项可从题干直接读出），改为用 2 kHz/10 dB 的新参数做两次代入的多选：带宽翻倍使速率线性翻倍，而 S/N 提高 10 dB 因取对数只增约 1.92 倍；并把「换编码能否突破上限」「信噪比翻十倍容量翻十倍」设为两条真实误解。",
+          "independentSolveAfter": "10 dB → S/N = 10：C = 2000×log₂(1+10) = 2000×3.4594 = 6918.9 b/s ≈ 6.9 kb/s；带宽 4 kHz 时 C = 4000×3.4594 = 13837.7 b/s ≈ 13.8 kb/s；S/N 提到 20 dB（=100）时 C = 2000×log₂(101) = 2000×6.6582 = 13316.4 b/s ≈ 13.3 kb/s，倍数 13316.4/6918.9 = 1.9247。错项 69 kb/s 来自把 S/N 线性放大十倍（6.92×10 = 69.2）。",
+          "optionTruthAfter": [
+            {
+              "text": "该信道的极限信息传输速率约为 6.9 kb/s",
+              "verdict": "true",
+              "why": "10 dB → S/N = 10，C = 2000×log₂11 = 2000×3.4594 = 6918.9 b/s ≈ 6.9 kb/s，成立。"
+            },
+            {
+              "text": "把带宽扩大到 4 kHz 而信噪比不变，极限速率约为 13.8 kb/s",
+              "verdict": "true",
+              "why": "S/N 不变则对数因子不变，只有线性因子 W 翻倍：C = 4000×3.4594 = 13837.7 b/s ≈ 13.8 kb/s，成立。"
+            },
+            {
+              "text": "换成更高效的编码方式，极限速率可以超过这个上限",
+              "verdict": "false",
+              "why": "把香农上限当成某种编码下的实测值；它由 W 与 S/N 决定，任何编码只能逼近而不能超过。"
+            },
+            {
+              "text": "把信噪比提高到 20 dB，极限速率将提高到约 69 kb/s",
+              "verdict": "false",
+              "why": "把 S/N 提高十倍误当成容量提高十倍；公式里 S/N 取对数，20 dB 时真实值为 2000×log₂101 ≈ 13316 b/s ≈ 13.3 kb/s，只约为原来的 1.92 倍（6.92×10=69.2 正是该错误读法的产物）。"
+            }
+          ],
+          "answerCheck": "answers=[0,1]，与逐项独立判定一致；多选 2 项在 2–3 项区间内；四个选项互异。",
+          "difficultyRationale": "本题要求考生自己调出香农公式并做两次代入，再比较两次代入结果的倍数关系：带宽翻倍时速率恰好翻倍，S/N 翻十倍时速率只增约 1.92 倍，这个「对数因子不可线性放大」的差别正是本题的核心；没有把公式写在题干上，就不能一眼读出答案。相比原题的「照抄公式结构」有实质增加。",
+          "currentKnowledgeUse": "G2（变量清单：W 与 S/N 共同决定容量，且 S/N 以对数进入）是解题主体；G4（dB → S/N 换算）用于把 10 dB、20 dB 两次都换成倍数，没有 G4 就无法起算。",
+          "estimatedMinutes": 2.5,
+          "verification": "python build/p2r39/verify_cs119.py：C(2000,10dB)=6918.9、C(4000,10dB)=13837.7、C(2000,20dB)=13316.4，倍数 1.9247，错项 69.2 复算通过；长度泄答比 1.09。参数与知识点稿 cs-119-q2（3 kHz/30 dB）、二轮卷 r2-q2（4 kHz/20 dB）均不重合。",
+          "beforeHash": "a9bf561653c0d8ab4bf63932af2ac8ab4a11c69e5bd7f746f2e8b9f01fc5e749",
+          "afterHash": "70a462dee89ab8abeff4fa059aeb9cf8a8232890a7d191aec3559d67b85c3738"
+        },
+        {
+          "id": "h6-2026-11-11-cs-119-s1-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「取大/取小/相加/只看一个」的无数据口诀选择题，改为必须分别算出两个上限并判定瓶颈来源的单选：4 kHz、16 状态、20 dB，奈氏 32000 b/s 与香农 26632.8 b/s，取小得 26.6 kb/s；干扰项分别对应「只算奈氏就收工」「把两上限相加」「数值对而瓶颈张冠李戴」。",
+          "independentSolveAfter": "奈氏上限 = 2W log₂V = 2×4000×log₂16 = 2×4000×4 = 32000 b/s；香农上限 = 4000×log₂(1+100) = 4000×6.6582 = 26632.8 b/s；取小 = 26632.8 b/s ≈ 26.6 kb/s，瓶颈在香农（噪声）一侧；两上限相加错算 = 32000+26632.8 = 58632.8 b/s ≈ 58.6 kb/s。Python 见 build/p2r39/verify_cs119.py。",
+          "optionTruthAfter": [
+            {
+              "text": "约 26.6 kb/s，瓶颈来自香农定理（噪声限制）",
+              "verdict": "true",
+              "why": "香农上限 4000×log₂101 = 26632.8 b/s 小于奈氏上限 32000 b/s，取小得约 26.6 kb/s，瓶颈在噪声这一侧，是唯一正确项。"
+            },
+            {
+              "text": "约 32 kb/s，瓶颈来自奈奎斯特定理",
+              "verdict": "false",
+              "why": "只算了奈氏上限 32000 b/s 就收工，漏掉噪声这道闸门；32 kb/s 只是上限而非实际可达速率。"
+            },
+            {
+              "text": "约 58.6 kb/s，把两个上限相加",
+              "verdict": "false",
+              "why": "两个上限是两道闸门而不是可相加的资源，32000+26632.8 = 58632.8 b/s 正是这个错算的产物。"
+            },
+            {
+              "text": "约 26.6 kb/s，瓶颈来自奈奎斯特定理",
+              "verdict": "false",
+              "why": "数值对而瓶颈来源错：给出较小上限的是香农定理，把它记到奈氏名下即张冠李戴。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "本题要求真的把两个上限算出来并比较，还要求把较小的那个上界追溯到正确的定理：只看口诀「取小」只能答对数值，答不出瓶颈来自哪一个定理，而四个选项中有两个数值同为 26.6 kb/s，只靠数值无法唯一确定。相对原题的口诀选择题有实质增加。",
+          "currentKnowledgeUse": "G3（分别计算、取较小者）在本题被完整使用；G1 用于折算出奈氏上限 32000 b/s；G2 用于算出香农上限 26632.8 b/s，三者缺一不可。",
+          "estimatedMinutes": 2.0,
+          "verification": "python build/p2r39/verify_cs119.py：32000、26632.8、58632.8 全部复算通过；长度泄答比 1.28。口径「两个定理各给一道上限、实际取较小者」已写进题干，避免与二轮卷 r2-q3 的数值版重复。",
+          "beforeHash": "ae3810c6f9092c93a50d03248fa3d9392e4d6788103ce513dc63bfc6fb5d7cd7",
+          "afterHash": "aeafea6a3e5ce111e0d882c4e6ffe256c8d7226c72126fa25a99bcfa4b638d10"
+        },
+        {
+          "id": "h6-2026-11-11-cs-119-s1-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "与同节点知识点稿换皮重复",
+          "changeSummary": "由「3 kHz + 30 dB 求容量」改为「3 kHz 无噪 12 kb/s → 噪声功率升到与信号功率相等后如何变化」的多选，并加一步机制判断：码元速率上限不变、信息速率上限改由香农接管，且「改用更少码元状态数可恢复 12 kb/s」不成立（状态数减少只会使比特率更低）。原题参数与知识点稿 cs-119-q2 完全相同，已不再使用。",
+          "independentSolveAfter": "无噪时奈氏上限 = 2×3000×log₂4 = 12000 b/s = 12 kb/s（与题设一致）；码元速率上限 2W = 6000 波特，噪声不改变；S/N = 1 时香农 C = 3000×log₂(1+1) = 3000 b/s = 3 kb/s，小于 12000 b/s，故实际降到约 3 kb/s；改用 2 状态时比特率 = 6000×log₂2 = 6000 b/s = 6 kb/s，恢复 12 kb/s 反而需要维持 4 状态。",
+          "optionTruthAfter": [
+            {
+              "text": "码元速率上限仍为 6000 波特（只由带宽决定）",
+              "verdict": "true",
+              "why": "2W = 2×3000 = 6000 波特由带宽决定，噪声不改变带宽，故这一上限不变，是第一条正确项。"
+            },
+            {
+              "text": "极限信息传输速率降为约 3 kb/s（改由香农上限接管）",
+              "verdict": "true",
+              "why": "S/N = 1 时 C = 3000×log₂2 = 3000 b/s = 3 kb/s，小于无噪时的 12000 b/s，取小得 3 kb/s，是第二条正确项。"
+            },
+            {
+              "text": "极限信息传输速率仍为 12 kb/s，因为每码元携带的比特数没变",
+              "verdict": "false",
+              "why": "只盯着每码元比特数而无视噪声带来的新闸门：信息速率上限已被香农压到 3000 b/s，状态数取多少都突破不了。"
+            },
+            {
+              "text": "只要改用更少的码元状态数，就能把速率恢复到 12 kb/s",
+              "verdict": "false",
+              "why": "降状态数只会让比特率更低：2 状态时 6000×log₂2 = 6000 b/s = 6 kb/s；恢复 12 kb/s 恰恰需要维持 4 状态，而那又重新受制于 3 kb/s 的香农上限。"
+            }
+          ],
+          "answerCheck": "answers=[0,1]，与逐项独立判定一致；多选 2 项在 2–3 项区间内；四个选项互异。",
+          "difficultyRationale": "本题要求把「无噪条件」与「有噪条件」两套上限并置比较，并进一步判断「降状态数」这条看似可行的补救为何无效——必须先接受 3 kb/s 是香农给出的硬上限，再算出 2 状态时只有 6 kb/s 才能否掉最后一条，是三步推理而不是一次代入。相对原题的 dB 换算加代入有实质增加。",
+          "currentKnowledgeUse": "G1 用于无噪时的 2W log₂V = 12000 b/s 与 6000 波特上限；G2 用于 S/N = 1 时的 3000 b/s；G3 用于两套上限之间的取小关系。",
+          "estimatedMinutes": 2.0,
+          "verification": "python build/p2r39/verify_cs119.py：12000、6000、3000、6000（2 状态）全部复算通过；长度泄答比 0.74。参数与知识点稿 cs-119-q2、二轮卷 r2-q2 不重合。",
+          "beforeHash": "33f203316d2728c4ef6f2b0a2d77be979183bedd10a8509b71d94adc534dd04a",
+          "afterHash": "b387565996bb4eb36da617d5acfe7dc7c696ab70e5ba65f6d0859bb64ba372ce"
+        },
+        {
+          "id": "h6-2026-11-11-cs-119-s1-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "同卷重复",
+          "changeSummary": "保留三条正确结论的前提与推论，但把唯一假项由「只要不断提高码元速率，比特率就能无限制提高」（只靠记反定理方向即可排除）换成「即使码元速率超过 2W 波特，只要同时增加每个码元携带的比特数，比特率仍可继续提高」（必须分辨「码元速率上限」与「每码元比特数上限」两件事才能否掉），并把 dB 换算由 30 dB 改为 40 dB → S/N = 10000，避开本卷 q4 之外的重复点。",
+          "independentSolveAfter": "10 lg(10000) = 40.0 dB，换算口径成立；「波特率上限、靠状态数提比特率」成立（奈氏限 2W，波特率受限时只能靠 log₂V）；「S/N 受限时速率有上限」成立（W 与 S/N 固定时 C = W log₂(1+S/N) 为定值）；「超过 2W 波特后靠增加每码元比特数仍可提高比特率」不成立（码元速率一旦越过 2W，码元无法被正确识别，比特率无从谈起）。",
+          "optionTruthAfter": [
+            {
+              "text": "奈奎斯特定理给出的是波特率上限；在波特率受限时，要提高比特率需增加每个码元携带的比特数",
+              "verdict": "true",
+              "why": "奈氏限制的是码元速率 2W；在波特率被卡住时只能靠增大每码元的比特数 log₂V 来提高比特率，成立。"
+            },
+            {
+              "text": "香农定理表明：当信噪比无法继续提高时，信道的信息传输速率存在上限",
+              "verdict": "true",
+              "why": "W 与 S/N 固定时 C = W log₂(1+S/N) 是一个确定的上界，成立。"
+            },
+            {
+              "text": "即使码元速率超过 2W 波特，只要同时增加每个码元携带的比特数，比特率仍可继续提高",
+              "verdict": "false",
+              "why": "把「码元速率上限」与「每码元比特数的取值上限」混为一谈：后者由状态数决定（不超过 log₂V），而能否超过 2W 波特由带宽决定；码元速率越过 2W 后码元无法被正确识别，谈不上比特率继续提高。"
+            },
+            {
+              "text": "信噪比用分贝表示时，dB = 10 lg(S/N)，因此 40 dB 对应 S/N = 10000",
+              "verdict": "true",
+              "why": "10×lg(10000) = 10×4 = 40 dB，换算成立，是第三条正确项。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,3]，与逐项独立判定一致；多选 3 项在 2–3 项区间内；四个选项互异。",
+          "difficultyRationale": "四条判断压在三条不同的当前知识上：判断第一项需要同时掌握「奈氏限的是码元速率」与「比特率 = 波特率 × 每码元比特数」；否掉假项则要额外分辨两个上限的归属，这是需要推理而非背诵的一步；判断 dB 换算项要掌握 10 lg 与 20 lg 的口径。多选要求三项都勾出。相对原版假项「只要不断提高码元速率」可被一句话排除，本版的假项必须经过推理才能否掉。",
+          "currentKnowledgeUse": "G1 用于第一项与假项的错误路径；G2 用于第二项的「W 与 S/N 受限即有上界」；G4 用于第四项的 dB 换算口径，三条当前知识逐条起作用。",
+          "estimatedMinutes": 2.0,
+          "verification": "python build/p2r39/verify_cs119.py：10*lg10(10000)=40.0 dB；长度泄答比 1.01。dB 取值 40 dB 与本卷 q2 的 10/20 dB 不重复。",
+          "beforeHash": "095707b4208ec333af1f0edb2e5f7a7c37756052b6e29d7257111500cba1f3a1",
+          "afterHash": "dea5fc8edf8379d4b97f5cc43fc504c0310a25c2c307ee20153198fc0225df36"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2027-03-15-english-vocab-keep-w11",
+      "kind": "task",
+      "subject": "english",
+      "nodeId": "english-129",
+      "taskId": "h6:english-vocabulary#keep#2027-W11",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2027-03-15-english-vocab-keep-w11-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "构词法片段义识别",
+          "changeSummary": "由「unlock 里的 un- 表示什么」改为在语境中判定整词义：须由「输入正确口令后应用打开」这一因果确定 unlock 取「解除锁定」，并排除把 un- 的否定义搬到动词上的读法；干扰项改为 re- 与 pre- 的义项误认，原「否定前缀」一项补上具体误读说明。",
+          "independentSolveAfter": "证据句第1条 \"The app unlocks when you enter the right code.\"：口令正确后应用打开，说明应用原为锁上状态，需要的是把锁解除，故 unlock ＝ 解除锁定（un- 加动词表相反动作）；「不锁、保持未锁状态」与句中因果矛盾；re- 才是「再次」，pre- 才是「在……之前」。",
+          "optionTruthAfter": [
+            {
+              "text": "解除锁定、把锁上的状态反转（un- 加在动词前表相反动作）",
+              "verdict": "true",
+              "why": "lock 是动词，un- 加动词表相反动作；句中「输入正确口令后应用打开」要求把锁解除，是唯一正确项。"
+            },
+            {
+              "text": "不锁、保持未锁状态（un- 在此取否定义）",
+              "verdict": "false",
+              "why": "把 un- 在形容词前的否定义搬到动词上；句中「输入正确口令后」说明应用原本锁着，需要解除锁定而非维持未锁。"
+            },
+            {
+              "text": "再次锁定一遍（把 re- 的「再次」误读成 un-）",
+              "verdict": "false",
+              "why": "前缀认错：表示「再次」的是 re-，unlock 不是「再锁一次」。"
+            },
+            {
+              "text": "在解锁之前先锁定一次（把 pre- 的「在……之前」误读成 un-）",
+              "verdict": "false",
+              "why": "前缀认错：表示「在……之前」的是 pre-，与句中动作无关。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "本题要求把「构词片段义」落到语境中的整词义：必须先由句中因果确定应用原为锁上，才能排除否定义读法；三个错项分别对应否定义误用、re- 误认、pre- 误认三条具体路径。相对原题「说出 un- 在动词位表示什么」的复述式问法，有实质增加（语境推断成为必要步骤）。",
+          "currentKnowledgeUse": "G1 的「un- 加在动词前表相反动作／加在形容词前表否定」在本题提供两条必须二选一的用法，判定「解除锁定」而非「不锁」时真正用到；配合语境因果才成立。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐项回词表 L 第1条原句核对（答案以给定文本为唯一依据）；长度泄答比由 build/p2r39/check.py 复核 ≤1.6。素材为自编语境句，已在 materials.note 标注「自编，非用户当日真题文章与个人词表」。",
+          "beforeHash": "436d7f14d2347778b4b91ce7c39f3f99475ee90d0ed4a03a1f1dabdc07ceedf0",
+          "afterHash": "50f6b9d02c3c14874d32241e37b72fc04f78081e76ce4f199e2dd43f80b16dcb"
+        },
+        {
+          "id": "h6-2027-03-15-english-vocab-keep-w11-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "构词法片段义识别",
+          "changeSummary": "由「uneven 里的 un- 表示什么」改为在语境中判定整词义：须由「桌面不平所以杯子滑走」的因果确定 uneven 取「不平的」，并排除把 un- 的动词位用法套到形容词上；干扰项改为 pre- 与 mis- 的义项误认。",
+          "independentSolveAfter": "证据句第2条 \"The tabletop is uneven, so the cup slides.\"：因果要求桌面「不平」才使杯子滑走；even 在此是形容词，没有可反转的动作，故「把桌面上锁住的动作反转过来」不成立；pre- 是「在……之前」、mis- 是「错误地」，句中均无对应。",
+          "optionTruthAfter": [
+            {
+              "text": "不平的、不平坦的（un- 加在形容词前表否定）",
+              "verdict": "true",
+              "why": "even 在此为形容词「平坦的」，un- 加形容词表否定，uneven 即「不平的」；句中因果与之一致，是唯一正确项。"
+            },
+            {
+              "text": "把桌面上锁住的动作反转过来（把 un- 的动词位用法套到形容词上）",
+              "verdict": "false",
+              "why": "词性错配：even 在本句是状态形容词，不存在可被反转的动作；句意要求的是「不平」这一状态描述。"
+            },
+            {
+              "text": "在桌面变平之前（把 un- 当成 pre-）",
+              "verdict": "false",
+              "why": "前缀认错：「在……之前」是 pre- 的含义，句中也没有这个时间状语。"
+            },
+            {
+              "text": "错误地铺平桌面（把 un- 当成 mis-）",
+              "verdict": "false",
+              "why": "前缀认错：mis- 表示「错误地」，而且桌面是被测量的对象，不可能被「铺平」。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "本题要求按词性在 un- 的两支用法之间取舍，并靠句中因果确认「不平」这一状态义；最迷惑的路径正是「把动词位的 un- 套到形容词上」，因为同一个前缀在另一个词（unlock）上恰恰取相反动作义，若不做词性判断就会混淆。与第 1 题配对构成同一前缀两用法的对照，答案互不泄露。",
+          "currentKnowledgeUse": "G1 在本题提供「动词位／形容词位」两条并列用法，且必须靠 even 的词性判定选到否定那一支，是本题的必经步骤。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐项回词表 L 第2条原句核对；长度泄答比 ≤1.6（build/p2r39/check.py）。素材自编并已标注。",
+          "beforeHash": "f10e6182d0a9b2b6f9923d73d1a123a6fe0df0838d17784e67062c048f689af4",
+          "afterHash": "ff5622d505458386a0e2c237c94da7c449fe00d2033db10e4fa74eee6e3ed4e8"
+        },
+        {
+          "id": "h6-2027-03-15-english-vocab-keep-w11-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "构词法片段义识别",
+          "changeSummary": "由「reconnect 里的 re- 表示什么」改为判断 reconnect 所指动作的方向：四个选项分别是 re-（再一次接回）、un-（断开，方向相反）、mis-（接错）、pre-（事先连）四种前缀的动作描述，须逐个代回「掉线—再连回」的过程取舍；原题的「否定、错误、超过」三个浅层错认换成与句意直接对撞的动作方向描述。",
+          "independentSolveAfter": "证据句第4条 \"Click the button to reconnect the printer to the network.\"：打印机掉线后点按钮再接回网络，re- ＝ 再次；un- 加动词表相反动作（断开），方向与句意相反；mis- 表错误地（接错）；pre- 表在……之前（事先连）。",
+          "optionTruthAfter": [
+            {
+              "text": "打印机已经掉线，这个动作把它再接回网络，是同一动作的再一次",
+              "verdict": "true",
+              "why": "re- 表示「再次、重新」，与「掉线后再接回」的过程完全对应，是唯一正确项。"
+            },
+            {
+              "text": "打印机本来就连着，这个动作把它从网络上断开，方向与前一步相反",
+              "verdict": "false",
+              "why": "用的是 un- 加动词表相反动作那一支：unconnect 是「断开」，与句中「再接回网络」方向正相反。"
+            },
+            {
+              "text": "这个动作把打印机接错了网络，连接这件事本身出了差错",
+              "verdict": "false",
+              "why": "用的是 mis-「错误地」那一支：misconnect 是「连接错了」，句中没有任何出错的含义。"
+            },
+            {
+              "text": "这个动作是在打印机连上网络之前，先做一次预先的连接",
+              "verdict": "false",
+              "why": "用的是 pre-「在……之前」那一支：preconnect 是「预先连接」，与句中「掉线之后再连」的过程无关。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "本题不再要求说出前缀的抽象含义，而是要求把四种前缀的动作方向代回同一句真实语境：选「再接回」之前必须先能说明「断开」为何方向相反、「接错」与「事先连」为何不成立。这比原题的「四个前缀义罗列」多了一步动作层面的辨析，与同节点知识点稿的近义辨析（curb/check）形态一致。",
+          "currentKnowledgeUse": "G2（re-、pre-、mis-、dis- 的含义分工）在本题以动作方向的形式被完整使用；四个选项恰好压住四个前缀，缺一条就会选错。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐项回词表 L 第4条原句核对；长度泄答比 ≤1.6（build/p2r39/check.py）。素材自编并已标注。",
+          "beforeHash": "4334ee3903c13431d3b835cd179887448a2bd54ddb031be39762f997d69063ed",
+          "afterHash": "5253ccd3745ec4b752af0288f17d255cb0e08ded51f3413398e4eae9ee73e389"
+        },
+        {
+          "id": "h6-2027-03-15-english-vocab-keep-w11-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "词形透明度导致语境推断被短路",
+          "changeSummary": "由 misunderstand 的整词义题（词形透明，mis-＋understand 直接可拆，三个错项中有两个与证据句直接矛盾）改为多义词 dispute 的两义辨析：必须靠句中两分句的因果顺序（工会先在法庭上对决定提出异议，款项随后被撤销）定位义项；词表 L 第 2 版新增 dispute 一条。",
+          "independentSolveAfter": "证据句第7条 \"The union disputed the decision in court, and the payment was later reversed.\"：later reversed 说明是工会先争、后被推翻，被撤销的是 the payment 而非工会所争的决定；故前一句 dispute ＝ 对……提出异议。「撤销」义与后半句动作跨句搬用，「分发、分配」是由 dis- 半猜词义，「怀疑、猜想」是把 dispute 与 doubt/suspect 混同。",
+          "optionTruthAfter": [
+            {
+              "text": "对……提出异议、与……争辩",
+              "verdict": "true",
+              "why": "工会「在法庭上对这项决定提出异议」，随后款项才被撤销，因果顺序要求 dispute 取「提出异议」义，是唯一正确项。"
+            },
+            {
+              "text": "在法律上撤销、推翻（判决或决定）",
+              "verdict": "false",
+              "why": "与后半句的动作张冠李戴：被撤销的是 the payment，工会并没有撤销任何判决，dispute 的「撤销」义被跨句搬用。"
+            },
+            {
+              "text": "分发、分配（财物）",
+              "verdict": "false",
+              "why": "只盯着 dis- 的「分开」半边由前缀半猜词义；英语中 dispute 不表示分发财物。"
+            },
+            {
+              "text": "怀疑、猜想",
+              "verdict": "false",
+              "why": "把 dispute 与 doubt、suspect 混为一谈；句中工会采取的是在法庭上争执这一行动，不是心里的猜疑。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "本题的答案无法由词形直接读出：dispute 的构词前缀在本句并不指示其义项，必须用两个分句的时序与所指对象（提出异议在前、款项被撤销在后）定位义项，还要排除把「撤销」义跨句搬用、排除由 dis- 半猜词义。这正是同节点知识点稿 address 五义对比、r6-2026-10-24 卷 contract 两义对比所要求的推理强度，明显高于原题的拆词缀题。",
+          "currentKnowledgeUse": "G2 用于排除「dis- 等于分开、分配」的构词半猜；G3（语境中确定词义）是本题的主导，必须靠证据句的因果与指代整合才能定案。",
+          "estimatedMinutes": 2.0,
+          "verification": "逐项回词表 L 第7条原句核对（答案以给定文本为唯一依据）；长度泄答比 ≤1.6（build/p2r39/check.py）。第 7 条为自编句子，已在 materials.note 标注自编来源。",
+          "beforeHash": "1de7f077ee339568b3fd3588d9992992b3077066249f0316df25d6b64911d31a",
+          "afterHash": "b58372be4f8bb46b8a67ffdb713eecf70b917713ae10653591ddac7db21f7c74"
+        },
+        {
+          "id": "h6-2027-03-15-english-vocab-keep-w11-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "同卷重复",
+          "changeSummary": "保留多选形式但换掉与前四题结论复述、且与 keep-w47 卷 preview 同题的选项：改为三条互不相同的正确判断（pre- 与 re- 的时间轴对照、discourage 的 dis- 义与 from doing 搭配、misunderstand 的 mis- 义）与一条错误判断（把 pre- 与 re- 说成同义）；词表第 3 条由 preview 换成 prepay（自编第 2 版词表 L）。",
+          "independentSolveAfter": "第3条 \"The clinic asked patients to prepay for the first month of treatment.\" 中 pre- 指向「在治疗之前」；第4条 re- 指向「再次」，两者时间轴位置不同；第6条 \"The low score did not discourage her from practising.\" 中 dis- 为「使丧失（使泄气）」，搭配为 discourage sb. from doing sth.；第5条 mis- 为「错误地」＋understand，整词「误解」；唯一错误项把 pre- 与 re- 混为一谈。",
+          "optionTruthAfter": [
+            {
+              "text": "prepay 的 pre- 表示「预先、在……之前」，与 reconnect 的 re-「再次」在时间轴上指向的位置不同",
+              "verdict": "true",
+              "why": "第3条是治疗开始前先付钱（指向之前），第4条是掉线后再连（指向再次），两者不是同一位置，成立。"
+            },
+            {
+              "text": "词表第 6 条中 discourage 的 dis- 表示「使丧失（使泄气）」，句中的 from practising 说明它可直接带 from doing 结构",
+              "verdict": "true",
+              "why": "低分没有让她泄气、她仍在练习，dis- 为「使丧失」；搭配正是 discourage sb. from doing sth.，成立。"
+            },
+            {
+              "text": "misunderstood 的 mis- 表示「错误地」，整词意为「误解」",
+              "verdict": "true",
+              "why": "第5条中 mis- 是「错误地」＋understand「理解」，整词为「误解」，成立。"
+            },
+            {
+              "text": "prepay 的 pre- 与 reconnect 的 re- 含义相同，都表示「再做一次」",
+              "verdict": "false",
+              "why": "把 pre- 与 re- 混为一谈：pre- 指向「在……之前」，re- 指向「再次」，按错误读法 prepay 会变成重复付款；这是本题唯一错误项。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2]，与逐项独立判定一致；多选 3 项在 2–3 项区间内；四个选项互异。",
+          "difficultyRationale": "三条正确项分别压在三个不同的词与三个不同的知识点上（pre-/re- 的时间轴对照、dis- 的构词义与动词搭配、mis- 的构词义），互不替代，必须逐条回原句取证；错误项则针对把 pre- 与 re- 混同这一真实混淆。与原版「三个正确项复述 q1、q2、q4 结论」相比，本版每项都要求学生在新材料里定位证据。",
+          "currentKnowledgeUse": "G2 在本题承担 pre-/re- 的分工与 mis-、dis- 的含义；G3 用于把 discourage 的词义与搭配放回第6条语境；三条当前知识逐条起作用。",
+          "estimatedMinutes": 2.0,
+          "verification": "逐条回词表 L 第3、4、5、6条原句核对；长度泄答比 ≤1.6（build/p2r39/check.py）。preview 已从词表移除，与 keep-w47 卷的同题重复消除；词表第 2 版为自编，已在 materials.note 标注。",
+          "beforeHash": "85a87b174f1d9b9a41839d390a12dac195b83fb482b3392d5bbe31ca33d152ed",
+          "afterHash": "da92af98c5f1b32ee1333d2a838e123ff07eba0f666f00938794aa353addfdd1"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-12-10-english-140-s0",
+      "kind": "task",
+      "subject": "english",
+      "nodeId": "english-140",
+      "taskId": "h6:english-140#0",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-12-10-english-140-s0-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "答案由长度暴露",
+          "changeSummary": "首版 q1 因正确项内嵌整段英文引文，「正确项均长 ÷ 错项均长」达 1.74，超过 1.6 的长度泄答阈值。本版把四个选项改写为长度接近的语法描述（正确项由「含英文长引文」改为「what 引导的主语从句（委员会上周的决定那件事）」），答案下标由 1 调整为 0；题干、考点（找谓语定主语）与材料 S1–S3 不变，解析同步改写为四段格式并逐字引用新选项。",
+          "independentSolveAfter": "S1 = \"What the committee decided last week has changed how local schools spend their limited budgets.\"：唯一限定动词是 has changed；其前 What the committee decided last week 整体作主语（what 在从句内作 decided 的宾语）；其后 how local schools spend their limited budgets 是 has changed 的宾语从句。正确项 = what 引导的主语从句；the committee 是从句内施动者，last week 是从句内时间状语，how 从句是宾语从句。",
+          "optionTruthAfter": [
+            {
+              "text": "what 引导的主语从句（委员会上周的决定那件事）",
+              "verdict": "true",
+              "why": "has changed 之前是「委员会上周的决定」这一整件事，what 从句整体作主语，是唯一正确项。"
+            },
+            {
+              "text": "the committee，即委员会这个机构本身，而非那件事",
+              "verdict": "false",
+              "why": "the committee 只是主语从句内部 decided 的施动者；把它提为全句主语，has changed 就失去主语衔接，主语是那件事不是那个机构。"
+            },
+            {
+              "text": "last week，即从句内的时间状语，不是主语",
+              "verdict": "false",
+              "why": "last week 是从句内的时间状语，状语不作主语。"
+            },
+            {
+              "text": "how 引导的宾语从句，位于 has changed 之后",
+              "verdict": "false",
+              "why": "该从句在 changed 之后，是 has changed 的宾语从句而不是主语从句。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异；长度比 25/27.7 = 0.90。",
+          "difficultyRationale": "考点与首版相同且阶段一判为中等：必须先锁定唯一限定动词 has changed，再区分主语从句与宾语从句（靠位置而非词形），三个错项对应三种真实误读。本版的改动只针对长度泄答这一形式缺陷，不降低推理要求。",
+          "currentKnowledgeUse": "G1「翻译前先定结构：找谓语、确认主语（主语从句整体作主语）」是本题唯一考点，核心动作是先定谓语再定主语。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐句回材料 S1 独立判定；长度比复算 25/27.7=0.90（改前为 50/28.7=1.74，超阈值）；答案以给定自编文本为唯一依据。",
+          "beforeHash": "1be2cb0b410325238778174f7edb9588e8e02dbd5f55b129a5401015b1684b11",
+          "afterHash": "2929220f6685aff2901cff1e2a9748db5b5107154bf138d01778d44e308c2aff"
+        },
+        {
+          "id": "h6-2026-12-10-english-140-s0-q2",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "problemCategory": "其他",
+          "changeSummary": "题干、选项与答案一律未改；仅把解析改写为「正确推导 / 每个错项具体错因 / 当前知识作用 / 真实复习定位」四段，并把对错项的引用由改写式表述（「the tools themselves」「the way」「teachers」）改为逐字引用选项原文，避免 App 打乱选项后解析与选项对不上。",
+          "independentSolveAfter": "S2 = \"It is not the tools themselves that improve learning, but the way teachers use them.\"：剥掉 It is … that … 框架后，框内是 not the tools themselves … but the way teachers use them 的整组对比，考研常规口径下被强调的是这组对比本身；the way teachers use them 是含定语从句的完整名词短语，teachers 是该定语从句的主语，都不是被强调成分。",
+          "optionTruthAfter": [
+            {
+              "text": "工具本身（被否定的一半）",
+              "verdict": "false",
+              "why": "只取 not 之后的这一半会丢掉 but 之后的肯定部分，句子的对比信息随之丢失，译出来只剩「不是工具本身」。"
+            },
+            {
+              "text": "way 一个单词",
+              "verdict": "false",
+              "why": "the way teachers use them 是完整名词短语（the way 后带定语从句），被强调的是整个短语而不是 way 这一个词。"
+            },
+            {
+              "text": "teachers 一个单词",
+              "verdict": "false",
+              "why": "teachers 是 the way 后定语从句的主语，位置比被强调成分更深一层，不可能是被强调的对象。"
+            },
+            {
+              "text": "not…but 的整体对比",
+              "verdict": "true",
+              "why": "It is … that … 框住的正是 not A but B 这一整组对比：改善学习的不是工具本身，而是教师使用工具的方式，是唯一正确项。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异；与首版答案完全相同。",
+          "difficultyRationale": "内容未改，难度判断沿用阶段一结论：须先剥掉 It is…that 框架才能看清框内框住的是完整结构，三个错项分别对应「只框一半」「只框一个词」「把定语从句主语当被强调成分」三种真实误读，需要结构判据而非「哪个名词更重要」的语感。",
+          "currentKnowledgeUse": "G2「拆解强调结构 It is…that… 的 not…but 整体对比」是本题唯一考点：剥框这一步不可省略。",
+          "estimatedMinutes": 1.5,
+          "verification": "仅解析文字变更（题干、选项、answers 与首版逐字一致）；逐项回材料 S2 独立判定；长度比 13/11 = 1.18。",
+          "beforeHash": "3086b7d08eea206f30b60557e51fbd9246cc509eee4eb969fcd47b7c94e6560a",
+          "afterHash": "fdb38ed174cf360becaf79c9fb9634e32c2edda51daa57109d35eb27ad01e744"
+        },
+        {
+          "id": "h6-2026-12-10-english-140-s0-q3",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "problemCategory": "其他",
+          "changeSummary": "题干、选项与答案一律未改；仅把解析改写为四段格式并改为逐字引用四个选项原文（原解析用改写式表述引用），同时把「定语从句属肯定信息」这一判断依据写显。",
+          "independentSolveAfter": "S3 = \"Rarely does a single study settle a debate that involves so many families.\"：rarely 是频率否定副词，置于句首引起部分倒装（does 提到主语 a single study 之前），否定只落在主句动作 settle 上；that involves so many families 是修饰 debate 的定语从句，属肯定信息，不在否定范围内。",
+          "optionTruthAfter": [
+            {
+              "text": "单靠一项研究很难平息这场争论",
+              "verdict": "true",
+              "why": "rarely 表频率低，全句意为「很少有一项研究能平息这场争论」，是唯一正确项。"
+            },
+            {
+              "text": "没有任何研究曾经讨论过这场争论",
+              "verdict": "false",
+              "why": "把频率低升级为 never 式的全盘否定，且把 settle（平息）换成 discuss（讨论），对象与强度都错了。"
+            },
+            {
+              "text": "一项研究已经彻底解决了争论",
+              "verdict": "false",
+              "why": "方向相反：rarely 恰恰否定「能轻易平息」，原句说的是很少有研究能平息。"
+            },
+            {
+              "text": "争论从未牵涉这么多的家庭",
+              "verdict": "false",
+              "why": "that involves so many families 是修饰 debate 的定语从句，属肯定信息，不能随 rarely 一起被否定。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异；与首版答案完全相同。",
+          "difficultyRationale": "内容未改，难度判断沿用阶段一结论：答对须同时完成识别部分倒装、确定否定作用对象、区分定语从句的肯定信息三步；只记住「rarely＝很少」不足以排除方向反转与否定外扩两项。",
+          "currentKnowledgeUse": "G3「保留否定范围：rarely 开头的部分倒装与否定只及主句动作」是本题唯一考点。",
+          "estimatedMinutes": 1.5,
+          "verification": "仅解析文字变更（题干、选项、answers 与首版逐字一致）；逐项回材料 S3 独立判定；长度比 14/13.3 = 1.05。",
+          "beforeHash": "d9a4beb9eb7ee8a5ad497e257890940a121a22b1707ff834f51543d355443f8c",
+          "afterHash": "008ef69c5c51092c8e46f048ccb36fd0ce5137a1052c65d26bc19a3fdae3f1fa"
+        },
+        {
+          "id": "h6-2026-12-10-english-140-s0-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "正确项一眼可辨",
+          "changeSummary": "由「limited budgets 译成中文最恰当的是」的单选改为四条互斥判断的多选：须同时判断 budgets 的语境义（预算）、limited 的修饰方向（有限的，排除「无限的」与 cancel 的误读）、how 宾语从句的中文译法（方式状语），并识别把 spend 的方向读成「向上级申请拨款」这一真实误读。",
+          "independentSolveAfter": "S1 中 local schools spend their limited budgets：spend 的宾语是 budgets，指学校可支配并花出去的经费额度，译「预算」；limited 修饰额度有限程度，译「有限的」；how 引导的宾语从句译作「当地学校如何使用有限的预算」这一方式状语，不保留疑问语气。spend（花出去）与 apply for（申请拨款）方向相反。",
+          "optionTruthAfter": [
+            {
+              "text": "budgets 宜译作「预算」，因为它是 spend 的宾语，指学校可支配的经费额度",
+              "verdict": "true",
+              "why": "语境与词位都指向「可支配的经费额度」，成立。"
+            },
+            {
+              "text": "limited 修饰的是预算额度的有限程度，译作「有限的」；译成「无限的」方向相反，译成「已被取消的」则是把 cancel 的义混入",
+              "verdict": "true",
+              "why": "limited 表有限程度，方向相反与 cancel 误混两种读法都能被排除，成立。"
+            },
+            {
+              "text": "how 引导的宾语从句宜译作「当地学校如何使用有限的预算」这一方式状语，不保留 how 的疑问语气",
+              "verdict": "true",
+              "why": "中文用「如何」作方式状语表达，不保留疑问语气，成立。"
+            },
+            {
+              "text": "budgets 宜译作「拨款申请」，因为 local schools 是要向上级申请才有钱花",
+              "verdict": "false",
+              "why": "把 spend 的方向读反了：句中 spend 表示把钱花出去（支出），与 apply for（申请拨款）方向正相反，句中也没有「申请」这一动作。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2]，与逐项独立判定一致；多选 3 项在 2–3 项区间内；四个选项互异；长度比 52.3/46 = 1.14。",
+          "difficultyRationale": "首版是「读出一个熟词的中文义」，读完选项即可逐字比对确定答案；本版要求三条互相独立的判断同时成立：词义要看 spend 的宾语位置与学校语境、limited 要靠方向判断排除两种误读、从句译法要另作处理，多选还要求三条都勾出，漏一条即失分。",
+          "currentKnowledgeUse": "G4「语境义优先选词，排除字面直译」在本题决定 budgets 与 limited 的处理；G1 的结构分析用于判断 how 从句在中文里的位置与译法。",
+          "estimatedMinutes": 2.5,
+          "verification": "逐项回材料 S1 独立判定；长度比复算 1.14；答案以给定自编文本为唯一依据。",
+          "beforeHash": "8bd0631337faeb69299b81201017df349b01fcc15896eab4e0e41625fe50d568",
+          "afterHash": "dbd8bbf8560aa44c9e4b7b2591e96c62d8638915f6c1a56e124004c336946d03"
+        },
+        {
+          "id": "h6-2026-12-10-english-140-s0-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "同卷重复",
+          "changeSummary": "由「三个正确项分别是 q1、q2、q3 结论复述」的多选改为三条新的译法处理判断（them 的回译、Rarely 倒装的译法、last week 时间信息的保留）与一条错误判断（them 可省略），消除同卷内部复述，同时不再与二轮卷 r2-q2（not every 部分否定量）、r2-q5（否定不得删）重复。",
+          "independentSolveAfter": "S2 中 them 回指 the tools，中文无性数变化，应译作「工具」而非「他们」，且不宜省略（省去受事会造成中文指代不明）；S3 的 Rarely 引起部分倒装，译成中文可不还原语序但「很少」必须保留；S1 中 last week 是从句内时间状语，译作名词短语时须保留时间信息。",
+          "optionTruthAfter": [
+            {
+              "text": "S2 的 them 指代 the tools，中文译文中应回译为「工具」，不能译成「他们」，也不宜随意省略",
+              "verdict": "true",
+              "why": "them 回指 the tools，中文译作「工具」才准确，成立。"
+            },
+            {
+              "text": "S3 的 Rarely 引起的是部分倒装，译成中文不必保留倒装语序，但「很少」这一否定词义必须保留",
+              "verdict": "true",
+              "why": "倒装属英语语序安排，中文按常序即可；否定词义不能丢，成立。"
+            },
+            {
+              "text": "S1 中 last week 是从句内的时间状语，译作「委员会上周的决定」时应当把这一时间信息保留下来",
+              "verdict": "true",
+              "why": "时间状语属从句内容，译作名词短语时须一并译出，否则限定信息丢失，成立。"
+            },
+            {
+              "text": "S2 中的 them 在中文里可以省掉不译，因为中文多用「它们」显得累赘",
+              "verdict": "false",
+              "why": "把指代信息当作可省的冗余：省去受事后中文读者无法确定「改善学习」靠的是工具还是别的对象，属译文指代不明，是本题唯一错误项。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2]，与逐项独立判定一致；多选 3 项在 2–3 项区间内；四个选项互异；长度比 51/36 = 1.42。",
+          "difficultyRationale": "首版的新增判断只有「否定不得删」一条，其余三项都是同卷前三题的结论复述；本版把三条正确项换成三条互不相同的译法处理题（指代回译、语序与否定的分离、时间信息保留），每条都要回原句取证，且必须同时满足「them 要译出」与「them 不可省」两条相反方向的要求才能勾全。",
+          "currentKnowledgeUse": "G1 用于指代与时间状语的层级判断，G2 用于 S2 的结构与回译，G3 用于否定不可删的底线，G4 用于词义与指代的处理；四条当前知识逐条对应三个正确项。",
+          "estimatedMinutes": 2.5,
+          "verification": "逐条回材料 S1–S3 独立判定；长度比复算 1.42；答案以给定自编文本为唯一依据。",
+          "beforeHash": "3d16bc67c846c33e252a27deaab85a482991e89a1da0548fc0f287f331997fab",
+          "afterHash": "40a0b86b0bf5f8becac462e660220c6c764bab8baccbc8c788c36bb9cc0c602a"
+        }
+      ]
+    },
+    {
+      "dir": "drafts/quiz-rework/cpp/cpp-076.json",
+      "kind": "node",
+      "subject": "cpp",
+      "nodeId": "cpp-076",
+      "taskId": "",
+      "revisionBefore": 0,
+      "revisionAfter": 0,
+      "questions": [
+        {
+          "id": "cpp-076-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「struct 成员的默认访问权限是？」改为问可观察后果：给出 struct Student { int id; }; 与结构体外 s.id = 1; int v = s.id; 三行，要求判断这三行能否编译。三个错项换成三条真实误解（把 class 的默认权限安到 struct 上、protected 是任何默认权限、可见性由编译器决定），不再有「protected」「取决于编译器」这类无推理路径的凑数项。",
+          "independentSolveAfter": "struct 成员未写访问标号时默认 public，故 s.id = 1; 与 int v = s.id; 均可编译。实测：g++ -std=c++17 -Wall -Wextra 编译通过，s.id 读回 1。错项路径：private 是 class 的默认值；protected 从不是任何类类型的默认权限；默认访问权限由语言标准规定。",
+          "optionTruthAfter": [
+            {
+              "text": "这三行都能编译通过：struct 成员未写访问标号时默认 public，外部可直接读写 id",
+              "verdict": "true",
+              "why": "实测 g++ -std=c++17 -Wall -Wextra 编译通过并读回 id=1；struct 成员未写标号时默认 public，是唯一正确项。"
+            },
+            {
+              "text": "后两行编译报错：struct 成员未写标号时默认 private，外部不能访问成员",
+              "verdict": "false",
+              "why": "把 class 的默认权限安到 struct 上；private 是 class 的默认值，struct 的默认值是 public。"
+            },
+            {
+              "text": "后两行编译报错：struct 成员未写标号时默认 protected，外部只能通过派生类访问",
+              "verdict": "false",
+              "why": "protected 从来不是任何类类型的默认权限，必须显式写出，不能作为 struct 成员的缺省状态。"
+            },
+            {
+              "text": "能否编译取决于所用编译器的默认设置，与语言标准无关",
+              "verdict": "false",
+              "why": "默认访问权限由语言标准统一规定，与实现无关；换编译器不会改变结论。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "由背定义改为判可观察后果：考生必须把「默认 public」这条规则投射到一段具体代码能否通过编译上，三个错项各自对应一条真实误解（class/struct 混用、protected 的张冠李戴、把标准规定说成实现自由），不能靠排除荒谬项蒙对。相对阶段一判定的「定义原句识别」有实质提升，且与本节点 s0-q4、r2-q2、r2-q5 三处同考点题不同型。",
+          "currentKnowledgeUse": "节点 objective「成员、构造与访问」中的「成员」与访问可见性在本题成为解题入口：必须先知道 struct 的缺省可见性，才能判断外部读写是否合法。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ -std=c++17 -Wall -Wextra（g++ 8.1.0）编译 build/p2r39/verify_cpp076.cpp 通过，输出 q1 ok id=1；该文件同时覆盖本节点其余执行题片段。",
+          "beforeHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
+          "afterHash": "86d78f83e8c2dcf01ff646b500752bb29e9d87ddde0eb2467c7e95e5def80126"
+        },
+        {
+          "id": "cpp-076-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "与兄弟卷换皮重复",
+          "changeSummary": "弃用「Point p{1,2} 求和」这一与同节点知识点稿及任务卷 s0-q1 同一模板、只改数字的形态，改用新类型 Line { int start; int end; } 与 Line l{7, 3}，输出 l.start - l.end；落位顺序与减法方向同时成为可错的点，并补上 #include <iostream> 与（C++17）标注。",
+          "independentSolveAfter": "Line 是聚合类型，l{7, 3} 按声明顺序把 7 给 start、3 给 end，l.start - l.end = 7 - 3 = 4。实测 g++ -std=c++17 -Wall -Wextra 编译运行输出 q2 out=4。错项路径：-4 = 3 - 7（把顺序看反）；10 = 7 + 3（把减法当加法）；0 = 认为花括号初始化未生效。",
+          "optionTruthAfter": [
+            {
+              "text": "4",
+              "verdict": "true",
+              "why": "实测输出 4：l.start - l.end = 7 - 3，是唯一正确项。"
+            },
+            {
+              "text": "-4",
+              "verdict": "false",
+              "why": "把成员顺序看反，误算成 3 - 7；花括号里的值按声明顺序落位，start 声明在前就拿到 7。"
+            },
+            {
+              "text": "10",
+              "verdict": "false",
+              "why": "把减法当成加法，7 + 3 = 10。"
+            },
+            {
+              "text": "0",
+              "verdict": "false",
+              "why": "以为花括号初始化没有生效、两个成员仍是 0；聚合初始化正是按顺序逐个赋初值的方式。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "落位顺序与运算方向两条都必须做对，且「成员名 start/end 的先后」会诱导把顺序看反这一具体错误；相对原来「读出两个数再相加」的一步运算有实质增加，同时与兄弟卷换皮形态脱钩。",
+          "currentKnowledgeUse": "节点 objective 中的「成员」与聚合初始化落位规则共同作用：先按声明顺序确定 start、end 的取值，再做减法。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076.cpp，输出 q2 out=4。",
+          "beforeHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+          "afterHash": "8a8bf27d7df09d2ee30a684403d7d11f48ac40773e7595382d391863b2ae5dab"
+        },
+        {
+          "id": "cpp-076-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "题面未标注语言标准版本",
+          "changeSummary": "选项与答案未改，只在题干补注「本题按 C++17 口径判断」，并在解析中写明 C++20 会为聚合类型合成 operator==、因而第 3 项的真值随标准版本翻转。补这一句不是文字游戏：不标注标准会让使用较新工具链的考生把第 3 项判成真而选错答案集。",
+          "independentSolveAfter": "逐项复核：struct 默认 public、class 默认 private 为真；聚合初始化按成员声明顺序赋值为真；C++17 下两个结构体对象不能直接用 == 比较（实测编译失败）；struct 可以定义成员函数为真。正确集合 {0,1}。",
+          "optionTruthAfter": [
+            {
+              "text": "struct 默认 public，class 默认 private",
+              "verdict": "true",
+              "why": "默认访问权限只由关键字决定，成立。"
+            },
+            {
+              "text": "聚合初始化按成员声明顺序依次赋值",
+              "verdict": "true",
+              "why": "花括号初值按声明顺序对应成员，与换行缩进无关，成立。"
+            },
+            {
+              "text": "两个结构体对象可以直接用 == 比较",
+              "verdict": "false",
+              "why": "C++17 口径下为假：实测 g++ -std=c++17 编译报 no match for 'operator==' (operand types are 'P' and 'P')；C++20 才为聚合类型合成该运算符。"
+            },
+            {
+              "text": "结构体类型内部不能定义成员函数",
+              "verdict": "false",
+              "why": "与事实相反，struct 完全可以包含成员函数，它与 class 的差别不在能否有函数。"
+            }
+          ],
+          "answerCheck": "answers=[0,1]，与逐项独立判定一致；多选两项在 2–3 项区间内；四个选项互异。",
+          "difficultyRationale": "四条判断压在四条互不替代的知识上：判「两个结构体对象可以直接用 == 比较」为假需要知道 C++17 不为自定义类型合成 operator==，判「结构体类型内部不能定义成员函数」为假需要知道 struct 可含成员函数，判聚合初始化为真需要落位规则；多选要求逐项独立成立。补注口径本身不降低难度，只消除标准版本带来的歧义。",
+          "currentKnowledgeUse": "节点 objective「成员、构造与访问」中的「成员」与「构造」两半都被真实使用：第 2 项考聚合初始化这一构造方式，第 1、3、4 项考成员可见性与成员函数。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译 build/p2r39/eq_test.cpp 失败，报 error: no match for 'operator==' (operand types are 'P' and 'P')，证实第 3 项在 C++17 下为假；本机 g++ 8.1.0 不支持 -std=c++20，C++20 侧仅按标准文本记录，未本地实编译。",
+          "beforeHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
+          "afterHash": "eb217a3b628268948fc87bad91c2b0e17fd7b6b432642b4c61710ea0a5168f29"
+        },
+        {
+          "id": "cpp-076-a1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "解析错因表述不精确",
+          "changeSummary": "题面补齐 #include <iostream>、#include <string> 与 int main()，使片段可直接编译；并修正原解析中「i 最大为 2，s[2] 仍在数组范围内」这一不准确说法（实测三人成绩都小于 90 时 i 终值为 3），改为按短路求值说明「条件先判 i<3，i 到 3 时短路使 s[i].score 不再被求值，因此不会越界」。选项与答案未改。",
+          "independentSolveAfter": "i=0 时 s[0].score=80<90 成立，++i 后 i=1；i=1 时 s[1].score=92 不小于 90，循环停止，输出 s[1].name 即 Bob。实测输出 a1 out=Bob；边界实测（三人成绩全小于 90）输出 a1 all-low i ends at 3，说明 i 可到 3，但因短路不会取 s[3]，不越界。",
+          "optionTruthAfter": [
+            {
+              "text": "Ann",
+              "verdict": "false",
+              "why": "以为循环在第一个元素就停，忽略了 80<90 成立、++i 已执行。"
+            },
+            {
+              "text": "Bob",
+              "verdict": "true",
+              "why": "实测输出 Bob：i=1 处 s[1].score=92 不小于 90，循环在此停止，是唯一正确项。"
+            },
+            {
+              "text": "Cid",
+              "verdict": "false",
+              "why": "以为循环会走到第三个元素，忽略了 i=1 处条件已不成立。"
+            },
+            {
+              "text": "越界访问",
+              "verdict": "false",
+              "why": "没有看清短路次序：条件先判 i<3，i 到 3 时短路使 s[i].score 不再被求值，不会读出数组范围之外的数据。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "内容未变，阶段一判为中等：须逐轮推进循环状态并注意 && 的短路次序，判「越界访问」为假还需要自己想到边界守卫的作用。难点在排除越界这一项，而不是在算出 Bob。",
+          "currentKnowledgeUse": "节点 objective「成员、构造与访问」的「成员」被真实使用：答案依赖结构体数组的聚合初始化、元素成员的访问与读取。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076.cpp：输出 a1 out=Bob；边界用例输出 a1 all-low i ends at 3，据此更正了原解析的 i 上界说法。",
+          "beforeHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
+          "afterHash": "c0b5e7ce2b8d5df4e7271858f7a6e773a000ef88fd23a69ba965d8fa3f21605e"
+        },
+        {
+          "id": "cpp-076-a2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "题面缺 include 指令（自包含性不足）",
+          "changeSummary": "题面补 #include <iostream> 并标注（C++17），使其成为可独立编译的完整程序；选项、答案与解析结论未改。",
+          "independentSolveAfter": "默认成员初始化器 int n = 0 在对象构造时生效，c 的 n 初值 0；两次 inc() 各执行一次 ++n，n 变为 1、2。实测输出 a2 out=2。",
+          "optionTruthAfter": [
+            {
+              "text": "0",
+              "verdict": "false",
+              "why": "以为没有写构造函数就不会给成员初值；类内默认成员初始化器正是在对象构造时生效的。"
+            },
+            {
+              "text": "1",
+              "verdict": "false",
+              "why": "只算了一次调用，inc() 被调用了两次。"
+            },
+            {
+              "text": "3",
+              "verdict": "false",
+              "why": "把两次自增当成从 1 开始计数，初值是 0 而不是 1。"
+            },
+            {
+              "text": "2",
+              "verdict": "true",
+              "why": "实测输出 2：初值 0 加两次 ++n，是唯一正确项。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "内容未变，阶段一判为中等：须先判断默认成员初始化器在构造时是否生效，再确认成员函数改的是本对象成员（两次调用各加一），排除「没有构造函数就没有初值」需要一条独立知识。",
+          "currentKnowledgeUse": "节点 objective 中的「构造」（默认成员初始化器在构造时生效）与「成员」（成员函数通过隐式 this 修改本对象成员）两半都被真实使用。",
+          "estimatedMinutes": 1.0,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076.cpp，输出 a2 out=2。",
+          "beforeHash": "6061d77bf6b79d5ab7fe16206b26fbeab6725c7f3893c6332bf0d6e80cd60cfc",
+          "afterHash": "32d3ed689c59647ffb6f544d88abd0e19568c16712a48b3a04fe0d62be072ac1"
+        },
+        {
+          "id": "cpp-076-a3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "题面缺类型定义（自包含性不足）",
+          "changeSummary": "题面补上 struct Student { std::string name; int score; }; 与 #include <string>，并把该缺陷写成可观察事实（查 80 返回 0，查不存在的 100 同样返回 0），使读者不用自行编译也能看到问题；标注（C++17）。选项与答案未改。",
+          "independentSolveAfter": "合法下标集合为 0 到 n−1，返回 0 与「命中第 0 个」撞值，调用者无法区分；失败返回值必须落在合法下标集合之外，应为 −1。实测 find(80)=0、find(100)=0，缺陷属实。",
+          "optionTruthAfter": [
+            {
+              "text": "返回 0 表示查找成功，写法正确",
+              "verdict": "false",
+              "why": "忽略了 0 同时是第一个元素的下标，「命中」与「没找到」被合并成同一个返回值。"
+            },
+            {
+              "text": "应返回 target，便于调用者核对",
+              "verdict": "false",
+              "why": "把查找结果与被查找的值混为一谈；target 不是位置信息，调用者拿到它仍不知道命中哪一条。"
+            },
+            {
+              "text": "返回 0 与命中第 0 个学生无法区分，应返回 −1",
+              "verdict": "true",
+              "why": "实测 find(80)=0 与 find(100)=0 无法区分；−1 不在合法下标集合内，是能与命中情形区分开的哨兵值，是唯一正确项。"
+            },
+            {
+              "text": "应返回 s[0].score，表示参照成绩",
+              "verdict": "false",
+              "why": "返回的是成绩而不是下标，违背「返回下标」的函数约定，调用者依然拿不到位置。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "内容未变，阶段一判为中等：要求考生站在调用者一侧判断返回值契约，先接受合法下标集合是 0 到 n−1，再看出 0 落在集合内不能充当失败哨兵，最后推出必须取集合外的值；三个错项分别对应三种真实误解。",
+          "currentKnowledgeUse": "节点 objective 的「成员」与 exercises「实现按成绩查找」被真实使用：题目问的正是按成绩查找这一节点练习中失败分支的返回值该怎么写。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076.cpp，输出 a3 find(80)=0 find(100)=0，与解析所称完全一致。",
+          "beforeHash": "c25cf4a13bb8371dbe6f1479c871013c47373bbc230afe19f07c2d18d95b7ef3",
+          "afterHash": "e84a7231a189ce22564d20644ff9824c0021902a694c015c600bc9fced445b85"
+        },
+        {
+          "id": "cpp-076-a4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "题面缺 include 指令（自包含性不足）",
+          "changeSummary": "题面补 #include <iostream> 并标注（C++17），成为可独立编译的完整程序；选项、答案与解析结论未改。",
+          "independentSolveAfter": "对象构造时先按默认成员初始化器把 x 置 1、y 置 2，再执行构造函数体把 x 改为 10，y 保持 2，最终 x=10、y=2。实测输出 a4 out=10 2。",
+          "optionTruthAfter": [
+            {
+              "text": "p.x 的值为 10",
+              "verdict": "true",
+              "why": "构造函数体在默认成员初始化之后执行并把 x 覆盖为 10，实测输出 10 2，成立。"
+            },
+            {
+              "text": "p.y 的值为 2",
+              "verdict": "true",
+              "why": "构造函数体只改 x，y 保持默认初始化器给的 2，成立。"
+            },
+            {
+              "text": "默认成员初始化先于构造函数体执行",
+              "verdict": "true",
+              "why": "没有成员初始化列表时成员由默认成员初始化器初始化，之后才执行构造函数体，成立。"
+            },
+            {
+              "text": "p.x 的值为 1，构造函数未生效",
+              "verdict": "false",
+              "why": "构造函数体确实执行了并把 x 从 1 覆盖为 10，最终值不是 1；不知道两个阶段的先后就无法排除这一项。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2]，与逐项独立判定一致；多选三项在 2–3 项区间内；四个选项互异。",
+          "difficultyRationale": "内容未变，阶段一判为中等：考的是「默认成员初始化器 → 构造函数体」的先后而不是初始化结果的复述，若不知道两者次序就无法排除「p.x 的值为 1，构造函数未生效」这一项。",
+          "currentKnowledgeUse": "节点 objective 中的「构造」被真实使用且是唯一考点：构造过程中默认成员初始化器与构造函数体的先后。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076.cpp，输出 a4 out=10 2。",
+          "beforeHash": "32f06d7611c812379fd46202fe80e390e531b4ba682e49322b773fc69c3a844e",
+          "afterHash": "0af4ad779d83a33c29a63c37790b44b3f93fc3282672f6f327d74695105466bf"
+        },
+        {
+          "id": "cpp-076-c1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "题面缺 include 指令（自包含性不足）",
+          "changeSummary": "题面补 #include <iostream> 并标注（C++17）；选项、答案与解析结论未改。",
+          "independentSolveAfter": "构造 B 时先按声明顺序构造成员 a1、a2（输出两个 a），再执行 B 的构造函数体（输出 b）；离开 main 作用域时先执行 ~B（输出 ~b），再逆序销毁成员 a2、a1（输出两个 ~a）。实测输出 c1 out=aab~b~a~a。",
+          "optionTruthAfter": [
+            {
+              "text": "aab~b~a~a",
+              "verdict": "true",
+              "why": "实测输出 aab~b~a~a：成员按声明顺序构造、构造函数体随后、析构整体逆序，是唯一正确项。"
+            },
+            {
+              "text": "ab~b~a",
+              "verdict": "false",
+              "why": "漏掉了第二个成员 a2 的构造与析构，只按一个成员来数。"
+            },
+            {
+              "text": "aab~a~a~b",
+              "verdict": "false",
+              "why": "把析构函数体的执行放到了成员销毁之后，颠倒了「析构顺序与构造相反」这条规则。"
+            },
+            {
+              "text": "baa~b~a~a",
+              "verdict": "false",
+              "why": "把 B 的构造函数体排在了成员构造之前，颠倒了「成员先构造、构造函数体后执行」这条规则。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "内容未变，阶段一判为较难：须同时排出成员按声明顺序构造、构造函数体在成员之后、析构整体逆序三条次序关系，再拼成一条输出串并逐字符比对；两个错项分别是次序颠倒与漏数成员。",
+          "currentKnowledgeUse": "节点 objective 中的「构造」被真实使用且是唯一考点：构造与析构的次序正是本节点内容。",
+          "estimatedMinutes": 2.0,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076.cpp，输出 c1 out=aab~b~a~a。",
+          "beforeHash": "bc16dbf753efec1ce46a288ef049004a4b44868e0eb5573ebb8e1b6bb265e4a1",
+          "afterHash": "21ef6b8b0486ce6d99fd2d6c1cbf0886153927c33c2cc054b7810541f396718e"
+        },
+        {
+          "id": "cpp-076-c2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "题面缺 include 指令（自包含性不足）",
+          "changeSummary": "题面补 #include <iostream> 并标注（C++17）；选项、答案与解析结论未改。",
+          "independentSolveAfter": "Item a[3] 构造三个对象使 alive 变 3；进入内层块构造 b 使其变 4，第一次输出 4；离开内层块 b 析构使其变 3，第二次输出 3。实测输出 c2 first=4 second=3。",
+          "optionTruthAfter": [
+            {
+              "text": "3 3",
+              "verdict": "false",
+              "why": "漏掉了内层块中 b 的构造，第一次输出前 alive 已是 4。"
+            },
+            {
+              "text": "4 3",
+              "verdict": "true",
+              "why": "实测输出 4 3：第一次在内层块内为 4，离开内层块 b 析构后为 3，是唯一正确项。"
+            },
+            {
+              "text": "4 4",
+              "verdict": "false",
+              "why": "忽略了内层块结束时 b 被析构，第二次输出应当是 3。"
+            },
+            {
+              "text": "3 4",
+              "verdict": "false",
+              "why": "把两次输出的先后弄反了，第一次输出在内层块内、第二次在内层块外。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "内容未变，阶段一判为较难：须把「静态成员属于类而非单个对象」与「块作用域决定局部对象销毁时机」两条不同规则合起来，才能确定两次输出之间发生了什么，判错一项都要先想清 b 何时析构。",
+          "currentKnowledgeUse": "节点 objective 中的「构造」被真实使用：alive 的变化完全由构造与析构的时机决定，静态成员属于类这一条属本节点内容。",
+          "estimatedMinutes": 2.0,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076.cpp，输出 c2 first=4 second=3。",
+          "beforeHash": "cbc61bed5fc0d560a35b93502e0039a8b8d65b0e48be2c22a5f67c9f248cc5c2",
+          "afterHash": "3729233b6e8c9c33dfdcde6b0041a7a4ea32fe0d5688362022bbaaf9c1cf73f2"
+        },
+        {
+          "id": "cpp-076-c3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "题面缺 include 指令（自包含性不足）",
+          "changeSummary": "题面补 #include <iostream> 并标注（C++17）；选项、答案与解析结论未改。",
+          "independentSolveAfter": "S a(1) 调带参构造输出 c1；take(a) 按值传参先拷贝构造形参输出 k1，再执行函数体输出 f；take 返回时形参析构输出 d1；回到 main 输出 |；main 结束时 a 析构再输出 d1。实测输出 c3 out=c1k1fd1|d1。",
+          "optionTruthAfter": [
+            {
+              "text": "c1f|d1",
+              "verdict": "false",
+              "why": "漏掉了按值传参触发的拷贝构造 k1 与形参析构 d1。"
+            },
+            {
+              "text": "c1k1f|d1d1",
+              "verdict": "false",
+              "why": "把形参的析构推迟到了 a 之后，实际上形参生存期止于 take 返回。"
+            },
+            {
+              "text": "c1k1fd1d1|",
+              "verdict": "false",
+              "why": "把分隔符排在了两次析构之后，而 | 是在 take 返回之后、a 析构之前输出的。"
+            },
+            {
+              "text": "c1k1fd1|d1",
+              "verdict": "true",
+              "why": "实测输出 c1k1fd1|d1：构造、拷贝构造、函数体、形参析构、分隔符、对象析构六个事件次序正确，是唯一正确项。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "内容未变，阶段一判为较难：须排出构造、拷贝构造、函数体、形参析构、对象析构五个事件，并区分「形参在函数返回时析构」与「main 的局部对象在作用域结束时析构」两个时间点；两个错项分别是析构推迟与输出位置错位。",
+          "currentKnowledgeUse": "节点 objective 中的「构造」被真实使用且是唯一考点：拷贝构造与析构时机正是本节点内容。",
+          "estimatedMinutes": 2.0,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076.cpp（仅一条 unused parameter 警告，来自 take 的形参未使用），输出 c3 out=c1k1fd1|d1。",
+          "beforeHash": "4b3c6eacf336e91b686878b8b148149c54cf2de7f132d197608354713af85a84",
+          "afterHash": "9d139939037f6f7030bc1b79e4b841741fb987ac021deeb7c0117cfca3094207"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-11-26-cpp-076-s0",
+      "kind": "task",
+      "subject": "cpp",
+      "nodeId": "cpp-076",
+      "taskId": "h6:cpp-076#0",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-11-26-cpp-076-s0-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "与兄弟卷换皮重复",
+          "changeSummary": "弃用首版照抄当日教材最小示例（struct Point { int x; int y; }; Point p{2,3}; 预期输出 5）的题面，也避开与同节点知识点稿 cpp-076-q2 的同一模板，改用新类型 Pair { int first; int second; } 与 Pair p{6, 4} 求乘积；干扰项由「23（拼接）」「0」「编译错误」改为可精确复算的 10（把乘当加）、64（把两个数并排拼接）、0（以为初始化未生效）。",
+          "independentSolveAfter": "Pair 是聚合类型，p{6, 4} 按声明顺序把 6 给 first、4 给 second，p.first * p.second = 6 × 4 = 24。实测 g++ -std=c++17 -Wall -Wextra 编译运行输出 q1 out=24。错因复算：10 = 6 + 4；64 = 把 6 与 4 并排写成 64；0 = 认为初始化未生效。",
+          "optionTruthAfter": [
+            {
+              "text": "24",
+              "verdict": "true",
+              "why": "实测输出 q1 out=24：6 落在 first、4 落在 second，6 × 4 = 24，是唯一正确项。"
+            },
+            {
+              "text": "10",
+              "verdict": "false",
+              "why": "把乘法看成了加法：6 + 4 = 10。"
+            },
+            {
+              "text": "64",
+              "verdict": "false",
+              "why": "把两个 int 的乘积读成两个数字并排拼接（6 与 4 写成 64），而 << 之前的运算符是乘法，不是文本连接。"
+            },
+            {
+              "text": "0",
+              "verdict": "false",
+              "why": "以为花括号初始化没有生效、两个成员仍是 0；聚合初始化正是按顺序逐个赋初值的方式。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "相对首版「照抄材料里的示例、答案就在材料中」有实质增加：落位（6→first、4→second）与运算方向两步都必须做对，三个干扰项分别对应「乘当加」「并排拼接」「以为没初始化」三种真实误读；题型与教材示例、知识点稿 q2 均不重合。",
+          "currentKnowledgeUse": "G3（聚合初始化按声明顺序落位）是解题入口；G1（对象内含各成员变量）决定两个成员可分别参与运算。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ -std=c++17 -Wall -Wextra（g++ 8.1.0）编译 build/p2r39/verify_cpp076_s0.cpp 通过，运行输出 q1 out=24；命令与输出已记入 manifest.independentReview。",
+          "beforeHash": "871321e42698ababeac9fb51215f2bf41f19bd75f99a2b96a48374f7ea3e6992",
+          "afterHash": "054d841d5180be1b69e53038e263d3bf6963fdf79a9aea5427a78fd21cc5a04e"
+        },
+        {
+          "id": "h6-2026-11-26-cpp-076-s0-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "解析错因陈述与数值不符",
+          "changeSummary": "修正首版解析与数值对不上的缺陷（首版称 24 来自「以为 h 也跟着变了」，但该路径会得到 4×6 之外的 6×6=36，与 24 对不上，24 实际只能由 {w=4, h=6} 得到）；同时把程序升级为两次写入 r.w=6; r.h=r.w+1;，正确值 42，干扰项 30（漏第二句）、24（改错成员）、13（把 * 当 +）各有可复算路径。",
+          "independentSolveAfter": "r{4,5} 使 w=4、h=5；r.w=6 使 w=6；r.h=r.w+1 读到已改成 6 的 w，得 h=7；r.w*r.h = 6 × 7 = 42。实测输出 q2 out=42。错因复算：30 = 6 × 5（漏第二句赋值）；24 = 4 × 6（把 r.w=6 读成改 h，w 仍是初值 4）；13 = 6 + 7（把 * 当 +）。",
+          "optionTruthAfter": [
+            {
+              "text": "42",
+              "verdict": "true",
+              "why": "实测输出 q2 out=42：w=6、h=6+1=7，6 × 7 = 42，是唯一正确项。"
+            },
+            {
+              "text": "30",
+              "verdict": "false",
+              "why": "漏掉了第二句赋值 r.h=r.w+1，仍按 h=5 计算 6 × 5 = 30。"
+            },
+            {
+              "text": "24",
+              "verdict": "false",
+              "why": "把 r.w=6 读成了改 h，于是 w 仍是初值 4、h 变成 6，算出 4 × 6 = 24；被改的其实只有 w。"
+            },
+            {
+              "text": "13",
+              "verdict": "false",
+              "why": "把 * 当成了 +，6 + 7 = 13。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "相对首版「一次赋值加一次乘法」有实质增加：程序有两次写入，第二次还必须读到第一次改过的 w，读旧值（h=5）还是新值（h=7）直接决定输出是 30 还是 42，须按序跟踪两个成员状态；三个错项分别对应漏改、改错成员、运算错三条真实路径。",
+          "currentKnowledgeUse": "G2（对象用点号读写成员）须连用两次，且第二次读的是已改过的成员；G3 的落位规则决定初值 4 与 5 的归属。",
+          "estimatedMinutes": 2.0,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译 build/p2r39/verify_cpp076_s0.cpp 并运行，输出 q2 out=42；三个错因值 30、24、13 均已复算核对。",
+          "beforeHash": "ab7fde28973625a6046629b81d09bd884a0123ce24d4dddb4954606883a9f470",
+          "afterHash": "658a36a26e443090831464ec275d60431f0092d7c29765290f7ff25cf3c92f01"
+        },
+        {
+          "id": "h6-2026-11-26-cpp-076-s0-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "干扰项质量偏弱",
+          "changeSummary": "换掉无推理路径的干扰项「一个对象同一时刻只能读写其中某一个成员」，改为「修改 p.x 之后 p.y 也会随之改变，因为它们是同一份数据的两个名字」这一真实误解；示例值由 Point p{2,3} 改为 p{4,1}，并标注（C++17）。其余选项与答案未改。",
+          "independentSolveAfter": "struct 定义类型，Point p{4,1} 创建一个该类型的对象；x、y 是 p 内部各自独立的 int 成员，分别持有 4 与 1。实测：Point pt{4,1}; pt.x = 9; 之后输出 pt.x=9、pt.y=1，证明写 p.x 不会波及 p.y；另建 Point q{0,0} 也不会影响 p.x，说明成员不是全局共享。",
+          "optionTruthAfter": [
+            {
+              "text": "x、y 是所有 Point 共享的两个全局变量，p 只是名字标签",
+              "verdict": "false",
+              "why": "成员是对象自己的存储单元，每个 Point 对象各有一套 x、y；实测改 pt.x 不影响 pt.y。"
+            },
+            {
+              "text": "p 是指向 Point 的指针，必须写 p->x 才能访问成员",
+              "verdict": "false",
+              "why": "Point p{4,1} 声明的是对象不是指针，对象用点号访问成员，箭头是给对象指针用的。"
+            },
+            {
+              "text": "p 是一个 Point 对象，x、y 是它内部各自的两个 int 成员",
+              "verdict": "true",
+              "why": "类型—对象—成员三层关系正确，实测输出 pt.x=9 pt.y=1 与「各自独立」相符，是唯一正确项。"
+            },
+            {
+              "text": "修改 p.x 之后 p.y 也会随之改变，因为它们是同一份数据的两个名字",
+              "verdict": "false",
+              "why": "把两个独立成员当成同一份存储的两个别名；实测把 pt.x 改成 9 之后 pt.y 仍是 1。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "内容主轴未变（仍是类型—对象—成员三层定位），但排除依据全部落到可观察行为上：判「成员是共享全局变量」与「改 p.x 会带动 p.y」为假都要求考生知道每个对象各有一套成员并能自行验证；原来的凑数项被替换后，四个选项构成三种真实误解，不再有无从推理的项。",
+          "currentKnowledgeUse": "G1（对象内含按声明排列的各成员变量）是本题唯一考点：题目问的正是成员存储归属与访问写法。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076_s0.cpp，输出 q3 out=9 1，直接证实两个成员彼此独立。",
+          "beforeHash": "2a8d1b27c26817f5eecbd7c7af99c1e578d9813aec84c2b3af9c57d750881b96",
+          "afterHash": "cfedb57258aaea219ef0ce1c968b153f206967d119c1b04480c358958117b4d4"
+        },
+        {
+          "id": "h6-2026-11-26-cpp-076-s0-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "与兄弟卷同考点",
+          "changeSummary": "弃用「struct 成员未写标号时默认是什么权限」这一在本节点已出现四次（s0-q4、知识点稿 cpp-076-q1、r2-q2、r2-q5 第 1 项）的问法，改为类外整体初始化的可观察后果：struct Student { int id; int score; }; 后写 Student s = {5}; 能否编译。答案判定同时要求 G4（默认 public 才可在类外这样初始化）与 G3（初值个数可以少于成员个数）。只使用 struct，不引入 class 概念，保持当日「成员」最小示例的范围。",
+          "independentSolveAfter": "实测：struct Student { int id; int score; }; Student s = {5}; 编译通过（-Wextra 下只给 missing initializer for member 'Student::score' 警告），输出 s.id=5 s.score=0，说明初值按声明顺序给 id、未列出的 score 被值初始化为 0；对照写法 Student t = {5, 90} 输出 t.id=5 t.score=90。正确项是「能编译通过」。",
+          "optionTruthAfter": [
+            {
+              "text": "能编译通过：struct 成员未写标号时默认 public，这样的整体初始化可以直接写在类外",
+              "verdict": "true",
+              "why": "实测编译通过并输出 s.id=5 s.score=0；struct 成员默认 public 是唯一正确项。"
+            },
+            {
+              "text": "编译报错：整体初始化必须把全部成员都列出来，少列一个成员就不合法",
+              "verdict": "false",
+              "why": "把初值个数的要求记严了：花括号里的初值个数可以少于成员个数，未列出的成员按值初始化，本例只列 5 仍然合法。"
+            },
+            {
+              "text": "编译报错：struct 成员未写标号时默认 private，类外无法这样初始化成员",
+              "verdict": "false",
+              "why": "把 class 的默认权限安到 struct 上；private 是 class 的默认值，正因为 struct 默认公开，这行初始化写在类外才合法。"
+            },
+            {
+              "text": "能否编译取决于所用编译器的默认设置，与语言标准无关",
+              "verdict": "false",
+              "why": "默认访问权限由语言标准统一规定，与实现无关；换编译器不会改变结论。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与逐项独立判定一致；0 起始下标、单选恰一项；四个选项互异。",
+          "difficultyRationale": "本题要求把两条知识合成一个判断：先有「struct 默认 public」才可能把整体初始化写在类外，再有「初值个数可少于成员个数」才敢判它合法，两个错项分别对应「记严初值个数」与「把 class 权限安到 struct 上」，第四条则是实现自由的误解；相对首版的规则复述有实质增加，且不再与兄弟卷三道同形态题重复。",
+          "currentKnowledgeUse": "G4（struct 成员未写标号时默认 public）与 G3（聚合初始化按声明顺序赋初值、允许少于成员个数的初值）在本题共同决定答案，缺一条都会误判。",
+          "estimatedMinutes": 2.0,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译 build/p2r39/verify_cpp076_s0_q4.cpp 通过（仅 missing initializer 警告），运行输出 s.id=5 s.score=0 t.id=5 t.score=90。",
+          "beforeHash": "1dd815d15a0b289204f0c60cf71695f0a86920e754382ed93c32848a72691777",
+          "afterHash": "4f7f89699258b10581979b5189daf8d86fb5b473805a272350a74b3925137ae6"
+        },
+        {
+          "id": "h6-2026-11-26-cpp-076-s0-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "problemCategory": "范围越界",
+          "changeSummary": "题干、选项、答案与解析结论一律未改，仅在题干补注（C++17）口径（作业书要求 C++ 题干必须明确标注语言标准）。四个选项涉及的三条结论——struct 默认 public、聚合初始化按声明顺序落位、对象用点号访问——在 C++17 与 C++20 下均无差异，故未改内容。",
+          "independentSolveAfter": "r{4,5} 按声明顺序（w 在前、h 在后）把 4 给 w、5 给 h，实测 r.h=5 r.w=4；struct 成员默认 public，r.w = 6; 编译运行通过，实测改后 r.h=5 r.w=6（写 w 不影响 h）；r->w 的写法只适用于对象指针，r 是对象本身，r.w 合法。",
+          "optionTruthAfter": [
+            {
+              "text": "r.h 的值是 5，初始值按成员声明顺序逐一对应",
+              "verdict": "true",
+              "why": "实测 r.h=5 r.w=4：声明是 w 在前 h 在后，{4,5} 按顺序落位，成立。"
+            },
+            {
+              "text": "可以写 r.w = 6; 直接修改成员 w",
+              "verdict": "true",
+              "why": "struct 成员默认 public，点号即可读写；实测改后 r.w=6 r.h=5，成立。"
+            },
+            {
+              "text": "r{4,5} 会把 4 给 h、5 给 w",
+              "verdict": "false",
+              "why": "对应关系跟声明顺序走，声明是 w 在前 h 在后，正好与该说法相反；实测 r.w=4、r.h=5。"
+            },
+            {
+              "text": "访问成员必须写成 r->w，写 r.w 无法通过编译",
+              "verdict": "false",
+              "why": "箭头是给对象指针用的，对象本身用点号访问，r.w 完全合法；实测 r.w = 6 编译运行通过。"
+            }
+          ],
+          "answerCheck": "answers=[0,1]，与逐项独立判定一致；多选 2 项在 2–3 项区间内；四个选项互异。",
+          "difficultyRationale": "内容未改，阶段一判为中等：四个选项分别要求落位顺序、默认可见性与访问写法三条互相独立的知识，两个错项是学生真会犯的误解（颠倒落位、把箭头用到对象上），答对须在四条判断上逐条取舍。",
+          "currentKnowledgeUse": "G3（落位）、G2（点号访问）、G4（默认 public）三条当前知识在本题被同时且真实地使用，三条缺一不可。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ -std=c++17 -Wall -Wextra 编译并运行 build/p2r39/verify_cpp076_s0.cpp，输出 q5 r.h=5 r.w=4 与 q5 after r.w=6: r.h=5 r.w=6，与解析一致。",
+          "beforeHash": "8dd19fa1694d23cd3cfa94e732471c0bb3da14c958a400d45bed7024bcfa5e0d",
+          "afterHash": "2b354be79e6c6d439c1faeb8930ff2fa50b05aadbb362c35a5d3457d3ab84188"
+        }
+      ]
+    }
+  ]
+}
