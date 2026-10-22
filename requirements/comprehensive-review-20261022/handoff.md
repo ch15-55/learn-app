@@ -26,6 +26,11 @@ next-fix-prompt.md同时要求定性纸书完成、恢复失败重选和PDF剩�
 
 ## Git核验
 
+### 后续提示词（2026-10-22）
+
+- prompt-balance-foundation-finish-dates.md：按剩余基础工作量均衡结束日期，独立审计分支cc35cfb已备份。
+- prompt-close-daily-use-and-release-2.0.19.md：以实际2.0.19为起点，要求收尾保存/纸书/安全副本三链路定性与修复、接入排程均衡和已验收题目、冻结同包回归。本次仅写提示词，未执行其中App修复与测试，不升版、不改dist、不改其他线所有权。
+
 完整报告、证据、审计工具与新增测试提交：5f330e3ef42a5ce0dd75ed4ad4e3eb1773a4f1e9。
 
 已推送origin/task/comprehensive-review-20261022，推送后git ls-remote核对与该提交一致。提交前独立索引检查154文件、874,224字节、problems=0；没有切换共享工作区分支，没有带入他人未提交内容。此后仅追加本交接核验记录，最终HEAD以审计分支Git记录为准；没有合入main，也没有发版。
