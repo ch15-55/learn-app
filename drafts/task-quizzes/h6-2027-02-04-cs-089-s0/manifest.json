@@ -4,15 +4,15 @@
   "taskId": "h6:cs-089#0",
   "assessmentId": "assess-h6-2027-02-04-cs-089-s0-v1",
   "nodeId": "cs-089",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「邻接矩阵表」的本小节讲解与例题，题稿只测矩阵构造与 1 的个数、O(V²) 空间、行和出度列和入度、随机存取代价，不测 BFS/DFS 的遍历过程（属同一节点后续小步）。角度档位 1（定义与要素）。",
+  "revision": 3,
+  "revisionNote": "第2版（阶段二实质改写）：范围未变（当日只读「邻接矩阵表」本小节），scope.fingerprint 不动，只把题面难度提到中等及以上：q1 由「9 条边 → 18 个 1」的一次换算改为读 4 阶有向图矩阵的弧数与出入度（首版还有一个无一致口径的凑数选项 12 个，已删除）；q2 由「100×100=10000」的乘法改为含自环的无向图由「1 的个数 + 自环数」反推边数（2E−L=11 ⇒ E=6）；q3 由「有向图行列和读数」改为矩阵对称性的判据辨析（对称只保证邻接关系互相，不能推出连通/稠密/度数奇偶）；q4 由「判邻接 O(1)」的单点识别改为矩阵与邻接表在同一操作上的代价对照；q5 保留多选但换掉与首版重复的「1 的个数=边数两倍」项，改考矩阵能读出的信息与空间结论的边界。scope.taskDifficulty 由 1 改为 2，反映题目难度下限已提升；范围指纹与范围描述本身未改。 同批次收尾：q2 与 q3 只重排选项顺序（不改选项文字、不改正确答案内容），使本卷 4 道单选的答案下标由 0/0/0/3 变为 0/2/1/3，覆盖 4 个不同下标，消除单选答案集中于下标 0 的位置偏置；解析原本即按选项内容引用，重排后无需改写。",
   "scope": {
     "fingerprint": "d8763abfc4a2",
     "scopeVersion": "v1",
     "taskDate": "2027-02-04",
     "taskMinutes": 60,
     "taskKind": "基础",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,77 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说明邻接矩阵的构造：A[i][j] 表示 vi 到 vj 是否有边（弧）" },
-    { "id": "G2", "text": "由边数或顶点数计算矩阵中 1 的个数与矩阵占用的元素个数" },
-    { "id": "G3", "text": "用行和求有向图出度、列和求入度，并判断无向图的对称性" },
-    { "id": "G4", "text": "说明邻接矩阵的随机存取特性：判邻接为 O(1)，空间为 O(V²)" }
+    {
+      "id": "G1",
+      "text": "说明邻接矩阵的构造：A[i][j] 表示 vi 到 vj 是否有边（弧）"
+    },
+    {
+      "id": "G2",
+      "text": "由边数或顶点数计算矩阵中 1 的个数与矩阵占用的元素个数"
+    },
+    {
+      "id": "G3",
+      "text": "用行和求有向图出度、列和求入度，并判断无向图的对称性"
+    },
+    {
+      "id": "G4",
+      "text": "说明邻接矩阵的随机存取特性：判邻接为 O(1)，空间为 O(V²)"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-04-cs-089-s0-q1",
       "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G2"],
+      "mode": "执行",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本稿为预写稿，前序任务（cs-088 等）尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-04-cs-089-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2", "G4"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-04-cs-089-s0-q3",
       "type": "单选",
-      "mode": "执行",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-02-04-cs-089-s0-q4",
+      "type": "单选",
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
       "difficulty": 2,
       "estimatedMinutes": 1.5
-    },
-    {
-      "id": "h6-2027-02-04-cs-089-s0-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-02-04-cs-089-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": [
+        "G2",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（数据结构 → 图的表示与遍历 → 「邻接矩阵表」小节）与节点目标自编；未引用纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "写临时 Python 脚本（v13_t5.py）实际构造 4×4 有向图邻接矩阵（行依次为 0 1 1 0 / 0 0 0 1 / 1 0 0 0 / 0 0 1 0），逐行求和得 [2,1,1,1] 为出度、逐列求和得 [1,1,2,1] 为入度，确认 v3 出度 1、入度 2、全矩阵 1 的个数 5；另算 6 顶点 9 边无向图 1 的个数为 18、100 顶点矩阵元素数为 10000；再用一个 3 顶点无向图检验对称性并核验「1 的个数 = 2×边数」。",
-    "result": "脚本输出与题稿一致：q1=18；q2=10000（与边数无关）；q3 v3 出度 1、入度 2；q4 判邻接为 O(1)；q5 正确项 A、B、D，错误项为「第 i 列是出度」",
+    "method": "写临时 Python 脚本实际构造并逐项复算（build/p2r35/verify35p1_unit4.py）：q1 用 4 阶有向图矩阵 [[0,1,0,0],[0,0,1,1],[1,0,0,0],[0,0,1,0]] 求行和 [1,2,1,1]（出度，总和 5 即弧数）、列和 [1,1,2,1]（入度），核对 v2 出度 2、入度 1、v4 出度 0 入度 1；q2 用计数式 2(E−L)+L=2E−L 与 11 反解得 E=6（并逐一复算错项 (11−1)/2=5、11、11−1=10）；q3 用反例矩阵 [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]（对称、对角全 0、不连通）与 [[0,1,0],[1,0,1],[0,1,0]]（对称、稀疏、度数 1,2,1）复算三个错项；q4 按「矩阵下标即顶点编号 → 一次访问」与「链表顺序查找 → 最坏扫完 u 的邻接表」逐步写出代价；q5 逐条核对「行和=度数」「行和=出度、列和=入度」「阶数=顶点数」三条与空间结论的边界。",
+    "result": "5 题答案与解析复核一致：q1→[0]、q2→[2]、q3→[1]、q4→[3]、q5→[0,1,2]；四选项互异；单选 4 题、多选 1 题，与答案项数一致；4 道单选的正确项位置覆盖 0/2/1/3 四个下标。长度泄答比（正确项平均长÷错项平均长）逐题为 0.99 / 0.82 / 1.05 / 1.05 / 0.71，均 ≤1.6。五题均落在「邻接矩阵表」本小节范围（矩阵构造、计数、行列和与对称性、两种结构的操作代价），未涉及 BFS/DFS 遍历。",
     "unverifiedFacts": [
       "王道指南「邻接矩阵表」小节的页码与例题题号未核实，manifest 留空",
       "该小节在纸书中的段落切分以用户所购版本目录为准"

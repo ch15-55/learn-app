@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-074#0",
   "assessmentId": "assess-h6-2026-11-19-cpp-074-s0-v1",
   "nodeId": "cpp-074",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「地址」最小示例，题稿只测地址、解引用、空指针与示例追踪，不测指针运算（p+n、下标推进）与交换函数（留待后续小步）。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二实质改写（目标考试中等及以上）。q1 保持「&x 求的是什么」的问法，但把错误项「把 x 复制一份」改写为「把 x 的值复制一份放进新内存，并让指针指向新内存」，使「取地址不产生副本、指针仍指向 x」这一误解能被真正排除；q2 把示例扩到同时输出 x 与 *p，答案由单值 7 变为 7 7，须两次定位「x 与 *p 是同一个对象的两种写法」；q3 的表达式改为 *p = *p * 2 + 1，输出 13，须分「读 *p → 乘 2 → 加 1 → 写 *p」四步并分清中间结果 12 与结果 13；q4 由「空指针状态辨认」改为「针对空指针的操作中哪一个被禁止」，落到具体代码行为；q5 原为同卷泄题（四个选项全部复述 q1、q2 的结论），改为指针之间赋值的新情形（int* q = p; *q = 9;），考察「指针变量存的是地址值、两个指针变量彼此独立」这一新判断。五题解析统一改写为「正确推导 / 每个错项具体错因 / 当前知识作用 / 复习定位」四段并按内容逐字引用全部选项。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 全部不变；scope.taskDifficulty 仍为 1（那是任务计划本身的难度，不是本卷题目的难度），但本卷五题难度全部不低于中等。",
   "scope": {
     "fingerprint": "7e0920e7f481",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-19-cpp-074-s0-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-19-cpp-074-s0-q3",
@@ -63,41 +63,41 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-19-cpp-074-s0-q4",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-19-cpp-074-s0-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1", "G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 指针与地址 → 「地址」最小示例）与节点目标自编；q2、q3 代码片段已用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案；未引用教材原文，不冒充原题",
+    "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 指针与地址 → 「地址」最小示例）与节点目标自编；q2、q3、q5 的代码片段与 q4 的四条操作均已用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案（q2 输出 7 7、q3 输出 13、q5 输出 9 9，q4 中除解引用外的三条操作编译运行正常）；未引用教材原文，不冒充原题",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题全部用 g++ -std=c++17 -Wall -Wextra 实编译运行：q2 代码实际输出 7，q3 代码实际输出 8；概念题逐项对照 cppreference「地址/解引用/空指针」基础语义与节点 pitfalls（&x 取地址而非平方）复核；多选 q5 逐项判定并与编译结果互证",
-    "result": "q2 实测输出 7、q3 实测输出 8，与答案一致；q5 「执行 *p=7 后读 x 得 7」与 q2 实测互证；四选项互异，单选 4 题、多选 1 题与答案数一致；五题全部落在当日「地址」最小示例范围内",
+    "method": "代码题全部用 g++ -std=c++17 -Wall -Wextra 实编译运行：q2 的 std::cout<<x<<\" \"<<*p 输出 7 7；q3 的 *p = *p * 2 + 1 输出 13；q5 的 int* q = p; *q = 9; 输出 9 9；q4 对照编译运行确认 p = &x; 后解引用、与 nullptr 比较、把 p 复制给 q 三条都合法，只有 std::cout << *p; 属未定义行为。概念题 q1 逐项对照取地址语义与节点 pitfalls（&x 取地址而非平方）复核；多选 q5 逐项判定并与编译结果互证；五题解析按四段格式重写并逐字引用全部选项。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题与答案数一致；长度泄答比逐题 0.60 / 1.00 / 0.86 / 0.57 / 1.22，均不超过 1.6；解析逐字引用全部选项；五题难度均不低于中等（2/2/2/2/3）。",
     "unverifiedFacts": [
       "自选入门教材的具体章节页码未核实，manifest 留空",
       "cppreference 中文文档为在线文档，无固定页码"

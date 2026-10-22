@@ -4,8 +4,8 @@
   "taskId": "h6:cs-104#1",
   "assessmentId": "assess-h6-2026-12-12-cs-104-s1-v1",
   "nodeId": "cs-104",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 5.2 指令执行过程中「微操作」的本小节讲解与例题，题稿只测微操作定义、取指微操作含义、间址周期触发条件与执行序列的差异来源，不测硬布线与微程序实现。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二实质改写（目标考试中等及以上）。q1 由「微操作是什么的定义题」改为四级层级定位题（微操作／控制信号产生过程／整条指令／软件层），必须先建立「指令—机器周期—微操作」结构才能作答；q2 由「(MDR)→IR 这一步做什么」改为「给出一条写错的取指序列，判断错在哪一步」，必须重建数据通路而不是背口诀；q3 由「间址周期什么时候出现」改为「按直接寻址与一次间接寻址各写访存路径并定位多出来的那一次属于哪个阶段」，把「取地址≠取指令」落到可数步骤上；q4 由「执行序列为何不同（说原因）」改为「对 ADD/LOAD/JMP 三类指令逐条写执行阶段动作」，必须为三类指令各写一遍；q5 去掉与 q1、q3 重复的表述，改为「微命令与微操作一一对应」「间址周期的插入位置」「中断周期是否必然出现」三条并置的 2 真 2 假。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 全部不变，范围仍限「微操作」本小节。",
   "scope": {
     "fingerprint": "4b6e24703522",
     "scopeVersion": "v1",
@@ -36,13 +36,13 @@
     {
       "id": "h6-2026-12-12-cs-104-s1-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-12-cs-104-s1-q2",
@@ -52,19 +52,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-12-12-cs-104-s1-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-12-cs-104-s1-q4",
@@ -75,7 +75,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-12-cs-104-s1-q5",
@@ -86,21 +86,22 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第5章 中央处理器 → 5.2 指令执行过程 → 「微操作」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立核对：q1 按「不可再分 + 一个微命令驱动」两条判据确认定义，其余三项分别放大到程序段、指令周期、汇编语句；q2 对照取指四条微操作 (PC)→MAR、M(MAR)→MDR、(MDR)→IR、(PC)+1→PC，确认 (MDR)→IR 的源与目的；q3 按直接/间接寻址的访存次数差 1 次确认间址周期来源；q4 按操作码与寻址方式两条自变量核对执行序列差异；q5 逐项验证「取指固定、间址可选、执行随指令变」的格局。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；四道单选答案覆盖 0、1、2 三个位置；五题均在「微操作」小节范围",
+    "method": "逐题独立核对：q1 按「能否再分」把四个动作分别定位到微操作层、控制信号产生过程层、整条指令层、软件层；q2 逐条比对标准取指序列 (PC)→MAR、(MAR)→MDR、(MDR)→IR、(PC)+1→PC，确认题给序列只有 (PC)+1→IR 一处错，并逐个错项写出它为什么会被误判；q3 分别写出直接寻址与一次间接寻址的访存路径（2 次 / 3 次），确认多出的一次是取有效地址、属间址周期；q4 为 ADD、LOAD、JMP 三类指令各写一遍执行阶段动作，再逐项排除三个错项；q5 逐条判「微命令—微操作一一对应」「间址周期后必有执行周期」「中断周期非必有」三条。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，answers 与答案数一致；多选正确集合为 2 项；长度泄答比逐题为 0.78/1.11/1.00/1.45/1.03，均不超过 1.6；五题均在「微操作」小节范围内，未引入硬布线与微程序实现。",
     "unverifiedFacts": [
       "王道指南 5.2 节页码与课后习题题号未核实，manifest 留空",
-      "取指微操作按 4 条计；若教材采用单总线结构可能拆成 5 条，本题只考 (MDR)→IR 的含义，不依赖总条数"
+      "取指微操作按 4 条计；若教材采用单总线结构可能拆成 5 条，本卷只考 (MDR)→IR 的含义与序列中各步的源/目的，不依赖总条数",
+      "q3 的访存次数按「取指一次 + 读操作数一次」的基础模型计；带指令缓存的机器取指不再访主存，本题按题目给定的无 Cache 模型讨论"
     ]
   },
   "prewritten": true,

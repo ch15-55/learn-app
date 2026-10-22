@@ -27,17 +27,32 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "说明 Dijkstra 的贪心选择：每轮取 dist 最小的未确定顶点并入已确定集合" },
-    { "id": "G2", "text": "在给定有向带权图上执行 Dijkstra，写出确定次序与最短路长度" },
-    { "id": "G3", "text": "说明算法的前提条件：所有弧权非负" },
-    { "id": "G4", "text": "区分已确定与未确定顶点：前者 dist 不再变、后者可被多次改小" }
+    {
+      "id": "G1",
+      "text": "说明 Dijkstra 的贪心选择：每轮取 dist 最小的未确定顶点并入已确定集合"
+    },
+    {
+      "id": "G2",
+      "text": "在给定有向带权图上执行 Dijkstra，写出确定次序与最短路长度"
+    },
+    {
+      "id": "G3",
+      "text": "说明算法的前提条件：所有弧权非负"
+    },
+    {
+      "id": "G4",
+      "text": "区分已确定与未确定顶点：前者 dist 不再变、后者可被多次改小"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-06-cs-091-s0-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本稿为预写稿，前序任务（cs-090 等）尚未确认完成，不能当作已学。",
@@ -48,7 +63,9 @@
       "id": "h6-2027-02-06-cs-091-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
@@ -59,7 +76,9 @@
       "id": "h6-2027-02-06-cs-091-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
@@ -70,7 +89,10 @@
       "id": "h6-2027-02-06-cs-091-s0-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
@@ -81,7 +103,10 @@
       "id": "h6-2027-02-06-cs-091-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G4", "G1"],
+      "currentGoals": [
+        "G4",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",

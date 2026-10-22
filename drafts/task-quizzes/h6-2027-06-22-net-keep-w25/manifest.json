@@ -4,15 +4,15 @@
   "taskId": "h6:net#keep#2027-W25",
   "assessmentId": "assess-h6-2027-06-22-net-keep-w25-v1",
   "nodeId": "cs-118",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 12 份角度（第 2 档：适用条件与前提，素材全新）编写：考总时延求和式的忽略前提、帧逐段有效的边界条件、RTT 折算前提、服务与接口分离前提，题干与 W18 及其他既有稿不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二实质改写（目标考试中等及以上）。q1、q2 的题干、选项、答案不动，只把解析改写为「正确推导 / 每个错项具体错因 / 当前知识作用 / 复习定位」四段并按内容逐字引用四个选项（原解析有一项未逐字引用、错因表述偏笼统）。q3 由「RTT≈40 ms 的前提是？」改为「把实测 RTT 75 ms 拆成传播、发送、其余三类」，必须做 bit/Byte 与单位换算再逐项对账（60 / 0.8 / 14.2 ms 三个数由题给条件算出），错项的 15、45、75 ms 都能算出；不再与 q1 用同一「结论成立的前提是？」模板。q4 由「上层使用下层服务的前提」的定义原句题改为「套接字发送数据这一过程依赖的机制」，落到应用→运输→网络→数据链路→物理的真实调用链上。q5 统一题干口径（消除「附加前提」与「无需附加条件」的措辞不齐），并把重复 q2 的「帧沿端到端路径不变」换成「带宽时延积不变能否推出单向传播时延不变」，使其成为需要补「发送速率不变」前提才能成立的一档，避免同卷与 q2 重复。题目 id、assessmentId、taskId、nodeId、scope.fingerprint 全部不变。",
   "scope": {
     "fingerprint": "ddf1419b9f0a",
     "scopeVersion": "v1",
     "taskDate": "2027-06-22",
     "taskMinutes": 30,
     "taskKind": "二轮巩固",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-22-net-keep-w25-q2",
@@ -52,19 +52,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-22-net-keep-w25-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-06-22-net-keep-w25-q4",
@@ -74,32 +74,33 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-06-22-net-keep-w25-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": ["G1", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点各结论的适用条件与前提；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核前提表述：q1 复核求和式只含发送+传播两项、需忽略节点时延且路径直达的前提；q2 复核「帧逐段有效、分组端到端」的封装边界（路由器在第三层取分组再重建新帧）；q3 复算 RTT ≈ 2×20 ms = 40 ms 并标注忽略处理/排队、来回同链路的前提（Python：Fraction(2)*F(20)=40，精确）；q4 复核服务与接口分离的分层约定；q5 逐项判定，错误项「帧端到端不变」与帧逐段重建的事实矛盾、「直接成立」项无需前提的表述已核对。",
-    "result": "5题答案与解析复核一致：RTT 40 ms 折算精确通过；四选项互异；单选4题、多选1题，与答案数一致",
+    "method": "逐题独立复核：q1 复核求和式只含发送+传播两项，需路径单段直达且显式忽略处理与排队两个前提；q2 复核「帧逐段有效、分组端到端」的封装边界（路由器在第三层取分组再按下一段链路重建新帧）；q3 用 Python fractions.Fraction 精确复算（1000 B = 8000 bit，8000 ÷ 10 Mbit/s = 4/5 ms = 0.8 ms；往返传播 30+30 = 60 ms；75 − 60 − 0.8 = 71/5 = 14.2 ms；三个错项的 15 ms = 75−60、45 ms = 75−30、75 ms = 直接把 RTT 当传播）；q4 沿套接字调用链逐层核对「每层只用紧邻下一层经接口提供的服务」；q5 逐条判定四项所附前提，含用乘积关系判否「带宽时延积不变 ⇒ 单向传播时延不变」。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；长度泄答比逐题 0.96 / 1.54 / 1.21 / 1.16 / 0.97，均不超过 1.6；解析逐字引用全部选项。",
     "unverifiedFacts": [
-      "王道指南具体页码未核实，manifest 留空"
+      "王道指南具体页码未核实，manifest 留空",
+      "q3 的回程分组发送时延未给，剩余 14.2 ms 中含回程发送时延，故解析按「处理、排队与回程发送等时延」表述，未把它单独定值"
     ]
   },
   "prewritten": true,
