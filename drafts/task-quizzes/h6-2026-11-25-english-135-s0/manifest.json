@@ -4,8 +4,8 @@
   "taskId": "h6:english-135#0",
   "assessmentId": "assess-h6-2026-11-25-english-135-s0-v1",
   "nodeId": "english-135",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；「语境词汇与搭配」第 1 小步（基础），题稿用自编语境句词表（7 词，标注非真题原文、非个人词表）测多义语境义、固定搭配与近义辨析，重点核对节点易错点 raise awareness＝提高意识。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二「全量审改至考研中等及以上」修订）：五题全部实质重写。q1 由「raise funds 的一次词义检索」改为「spread 两句的结构对照」（不及物与及物），与同节点兄弟卷 h6-2027-01-28-english-135-r2 的词表 D 完全错开；q2 由「launch 的一次义项检索（干扰项含伪义项『解雇』『暂停』）」改为「launch 的义项由宾语领域锁定」，两个义项都是 launch 的真实义项，干扰项换成时态致因、主语致因、单义项三条真实误解；q3 原题把答案 pay attention to 直接印在题干里，现改为从四个候选句子中选出搭配正确的一句并说清依据；q4 由「aware of 的一次搭配检索（干扰项为伪搭配）」改为 aware 与 worried、gain 的语义方向与搭配对照；q5 由「raise awareness＝提高意识」的静态释义题（与 r2-q4 直接重复、且例句不在材料内）改为「为什么不能译成『抚养』、判定依据是什么」，并把例句补进词表第 8 条，与 q1 的 spread 主题也错开。词表由七句扩到九句（补入 launch a probe 与 spread the rumor 两句），编号记作 2026-11-25-135-L。",
   "scope": {
     "fingerprint": "e544049ce71f",
     "scopeVersion": "v1",
@@ -27,80 +27,102 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "多义词的语境义：凭宾语搭配锁定 raise、launch 等多义词在句中的义项" },
-    { "id": "G2", "text": "固定搭配：pay attention to、raise awareness of 等整体搭配，介词不误记" },
-    { "id": "G3", "text": "近义辨析：aware 与 worried 等近近义词的词义方向与介词差异" },
-    { "id": "G4", "text": "易错点核对：raise awareness＝提高意识，不是「养育」意识的误读" }
+    {
+      "id": "G1",
+      "text": "多义词的语境义：凭宾语搭配锁定 raise、launch 等多义词在句中的义项"
+    },
+    {
+      "id": "G2",
+      "text": "固定搭配：pay attention to、raise awareness of 等整体搭配，介词不误记"
+    },
+    {
+      "id": "G3",
+      "text": "近义辨析：aware 与 worried 等近近义词的词义方向与介词差异"
+    },
+    {
+      "id": "G4",
+      "text": "易错点核对：raise awareness＝提高意识，不是「养育」意识的误读"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-25-english-135-s0-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-25-english-135-s0-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-25-english-135-s0-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-25-english-135-s0-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-25-english-135-s0-q5",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2", "G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 4.5,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（语境词汇与搭配 · 小步1，目标「多义、搭配、近义辨析」）与节点目标自编；词表为自编语境句（7 词），标注「非真题原文、非个人词表」",
     "materials": "五题共用 sharedText h6-2026-11-25-english-135-s0-text-1（自编语境句词表，非真题原文）"
   },
   "independentReview": {
-    "method": "逐题独立核对词典事实：q1 复核 raise funds＝筹集资金，与 raise a child（抚养）、raise one's hand（举起）、raise prices（提高）三义项区分，干扰项各配反例宾语；q2 复核 launch a product＝推出产品，与 launch a rocket（发射）、fire/dismiss（解雇）、suspend（暂停）区分；q3 复核固定搭配 pay attention to 的介词为 to（on/for 为典型误记）；q4 复核 be aware of＝意识到，与 worried about、alert/watchful against 区分；q5 复核 raise awareness of＝提高对……的意识（节点易错点：不是「养育」意识），干扰项分别误配水位、抚养、资金三义项。词表 7 词均与本批次其他任务词表（english-129-r2 词表 A–C：predict/export 等）无重叠。",
-    "result": "5题答案与解析复核一致；四选项互异；全部单选；正确项位置为 1/2/1/3/3，覆盖 3 个不同下标；全部答案可由证据句与搭配规则唯一确定",
+    "method": "逐题独立判定（英语题答案以给定材料为据）：q1 \"The news spread quickly through the village.\" 中 spread 不及物、主语 the news 自己传开；\"They spread the rumor around the office.\" 中 spread 及物、the rumor 是宾语、around the office 是状语；两句都是一般现在时。q2 a new product 属商业领域取「推出」、a probe 属航天领域取「发射」，两句都带 will，差别在宾语领域不在时态。q3 pay attention to 是「特别注意」的固定搭配，to 为介词、the safety instructions 为宾语；attentions 复数、make attention to、pay attention on 三种写法都不成立。q4 aware 是「意识到的」、be aware of 接 the risk；worried about 是情绪义，gain experience 是不带介词的及物搭配，二者都不能与 aware 互换。q5 awareness 是抽象认知对象故取「提高（意识）」，若换 children/cattle 才取「抚养、饲养」；raise awareness of 中 awareness 才是动词的宾语，of 引出 awareness 的对象。",
+    "result": "5题答案与解析复核一致；四选项互异；五题均为单选，与答案数一致；每条错项的错因都对应一条可复现的真实误解路径（把及物当不及物、误按时态、以主语定词义、以为搭配可互换、名词误加复数、介词误记、混淆认知义与情绪义、错认句子成分），不靠伪义项与伪搭配排除",
     "unverifiedFacts": [
-      "黄皮书对应讲解页码未核实，manifest 留空",
-      "自编词表为教学材料，不代表用户个人词表与真题词表"
+      "自编语境句词表 2026-11-25-135-L，不冒充真题原文或用户个人词表；本节点英文教材页码未核实，manifest 留空"
     ]
   },
   "prewritten": true,

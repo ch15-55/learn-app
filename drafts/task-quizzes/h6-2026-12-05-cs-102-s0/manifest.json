@@ -4,8 +4,8 @@
   "taskId": "h6:cs-102#0",
   "assessmentId": "assess-h6-2026-12-05-cs-102-s0-v1",
   "nodeId": "cs-102",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读 3.6 虚拟存储器中「虚实地址」的本小节讲解与例题，题稿只测虚地址字段划分、页表容量与页号拼接，不测多级页表、段页式与替换算法。",
+  "revision": 3,
+  "revisionNote": "第 3 版（阶段二「全量审改至考研中等及以上」修订，本轮接手时磁盘上已是第 2 版）：q2 由「32 位地址、4 KB 页，求页内偏移位数」实质重写为「36 位地址、8 KB 页，求虚页号位数」，必须同时用到页大小与地址总位数两个量并分清偏移段与页号段，消除了「一步取对数」的浅层结构；q1、q5 仅把解析改写为【正确】【错项】【考点】【复习定位】四段式并按内容引用选项，题干、选项、答案逐字未改（微修）；q3、q4 逐字保留（前者干扰项错因已可精确复算，后者三个错项均可逐步复算）。manifest 中 q2、q4 的 difficulty 由 1 修正为 2（内容复核已达中等线，标签此前与内容不符），estimatedMinutes 按真实推理量重估，totalEstimatedMinutes 同步为 9.0。范围指纹、assessmentId、taskId、nodeId、题目 id 均未改动；多级页表、段页式与页面替换算法仍不测。",
   "scope": {
     "fingerprint": "bb8135822663",
     "scopeVersion": "v1",
@@ -27,78 +27,104 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "分清虚拟地址的「虚页号 + 页内偏移」两个字段及各自去向" },
-    { "id": "G2", "text": "由页大小求页内偏移位数，并由地址位数求虚页号位数" },
-    { "id": "G3", "text": "会算单级页表容量（项数×项宽），理解项数来自虚页号位数" },
-    { "id": "G4", "text": "掌握物理地址拼接：物理页号左移后接原页内偏移，偏移不变" },
-    { "id": "G5", "text": "理解 TLB 命中与页表项有效位为 0（缺页）在转换路径中的作用" }
+    {
+      "id": "G1",
+      "text": "分清虚拟地址的「虚页号 + 页内偏移」两个字段及各自去向"
+    },
+    {
+      "id": "G2",
+      "text": "由页大小求页内偏移位数，并由地址位数求虚页号位数"
+    },
+    {
+      "id": "G3",
+      "text": "会算单级页表容量（项数×项宽），理解项数来自虚页号位数"
+    },
+    {
+      "id": "G4",
+      "text": "掌握物理地址拼接：物理页号左移后接原页内偏移，偏移不变"
+    },
+    {
+      "id": "G5",
+      "text": "理解 TLB 命中与页表项有效位为 0（缺页）在转换路径中的作用"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-05-cs-102-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-05-cs-102-s0-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-05-cs-102-s0-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3", "G2"],
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-05-cs-102-s0-q4",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-05-cs-102-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G5"],
+      "currentGoals": [
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第3章 存储系统 → 3.6 虚拟存储器 → 「虚实地址」小节）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 整数与十六进制运算）：q2 4KB=2^12，偏移 12 位，虚页号 32-12=20 位，两者之和回到 32；q3 页表项数 2**20=1048576，乘 4B 得 2**22 B=4 MB，并核对 4MB=2^22 与页表项数×项宽一致；q4 取 0xA123 的低 12 位得偏移 0x123、右移 12 位得虚页号 0xA，物理地址 0x35<<12 | 0x123 = 0x35123，验证 0x35*0x1000+0x123=0x35123；q5 逐项核对 TLB 内容与有效位语义。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；q2 位数相加回到 32 位、q3 容量为 2 的整数幂、q4 拼接后低 12 位与虚地址偏移逐位相同；五题均在「虚实地址」小节范围",
+    "method": "逐题独立复算（Python 整数与十六进制运算）：q1 逐项核对三套地址划分（页式/段式/Cache）与因果次序；q2 由 8 KB=8192=2^13 得偏移 13 位，36-13=23 位，并复算三条错项路径 13/24/36 分别对应偏移位数、页大小记成 4 KB（36-12=24）、未扣偏移段；q3 页表项数 2**20=1048576，乘 4B 得 2**22 B=4 MB，并核对 2**17 项×4B=2**19 B=512 KB 与 2**21 项×4B=2**23 B=8 MB 两条错项路径；q4 取 0xA123 的低 12 位得偏移 0x123、右移 12 位得虚页号 0xA，物理地址 0x35<<12 | 0x123 = 0x35123，并复算 0xA*0x100000+0x123=0xA00123、0x35*0x10000|0xA123=0x35A123 两条错项路径；q5 逐项核对 TLB 内容与有效位语义。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；q2 偏移与页号位数之和回到 36 位、q3 容量为 2 的整数幂、q4 拼接后低 12 位与虚地址偏移逐位相同；五题均在「虚实地址」小节范围",
     "unverifiedFacts": [
       "王道指南 3.6 节页码与课后习题题号未核实，manifest 留空",
       "「虚实地址」小节是否在纸书中单列标题，以用户所购版本目录为准"

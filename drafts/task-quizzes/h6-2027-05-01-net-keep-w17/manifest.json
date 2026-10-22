@@ -4,8 +4,8 @@
   "taskId": "h6:net#keep#2027-W17",
   "assessmentId": "assess-h6-2027-05-01-net-keep-w17-v1",
   "nodeId": "cs-118",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 6 份角度（回到第 1 档：定义与要素，素材全新）编写：考带宽/传播速率/传播时延的定义与单位、四类时延发生位置、首部构成要素、带宽时延积构成要素，题干与素材不与既有稿重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二「全量审改至考研中等及以上」修订）：五题全部实质重写，考点与问法均与同节点其它卷解耦。q1 由「带宽的定义复述」改为「封装开销占链路带宽的比例」：须把运输层、网络层、数据链路层的首部与尾部全部计入帧长后作比值，错项 94.9%/98.2%/100% 分别对应漏尾部、只扣链路层开销、忽略全部开销三条可精确复算的路径。q2 由「四类时延发生位置」改为「报文长度与带宽时延积比较 → 发送时延与传播时延的大小关系」，须同时算出 4 ms 与 25 ms 并用带宽时延积 25000 B 作判据。q3 由「时延位置归类」改为「存储转发多跳下四类时延的分别累加」，发送与传播按 3 段链路、处理与排队按 2 个路由器累加，错项 20/21/30 ms 分别对应只计一处处理排队、只计一处排队、按 3 次计处理排队。q4 由「带宽时延积的构成要素」改为「用往返传播时延计算的口径纠错」，须由题给的 100 KB 反推错误路径并算出正确值 50 KB，三个错项各自给出可算出但对不上题给数值的错误诊断。q5 改为 2 真 2 假的多选，把带宽、传播速率、封装开销、带宽时延积四条要素并置。题干与素材不与同节点兄弟卷（w10/w13/w16/w18/w19/w22/w23/w24/w25）重复。",
   "scope": {
     "fingerprint": "32407faf4345",
     "scopeVersion": "v1",
@@ -27,77 +27,100 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "准确表述带宽的定义与单位，区分它与传播速率、传播时延" },
-    { "id": "G2", "text": "说出四类时延各自的发生位置与决定要素" },
-    { "id": "G3", "text": "说出封装首部的构成要素：由哪层生成、由谁读取" },
-    { "id": "G4", "text": "写出带宽时延积的两个构成要素并与其他量区分" }
+    {
+      "id": "G1",
+      "text": "准确表述带宽的定义与单位，区分它与传播速率、传播时延"
+    },
+    {
+      "id": "G2",
+      "text": "说出四类时延各自的发生位置与决定要素"
+    },
+    {
+      "id": "G3",
+      "text": "说出封装首部的构成要素：由哪层生成、由谁读取"
+    },
+    {
+      "id": "G4",
+      "text": "写出带宽时延积的两个构成要素并与其他量区分"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-05-01-net-keep-w17-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-01-net-keep-w17-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-01-net-keep-w17-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-05-01-net-keep-w17-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-01-net-keep-w17-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G2", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点性能指标与封装的定义与要素；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核概念定义：q1 复核带宽=最高发送速率（b/s）与传播速率（m/s）、字节（B）的区分，确认三个干扰项分别对应「速率混淆」「B与bit混淆」「量纲混乱」；q2 复核四类时延的发生位置（处理+排队在节点，发送在端，传播在链路）；q3 复核首部「本层生成、对等层读取」的要素关系；q4 复核带宽时延积=带宽×单向传播时延，确认「往返时延」「发送时延公式」「传播时延公式」三种错置；q5 逐项判定，错误项「尾部不属于控制信息」与链路层封装含尾部的事实矛盾。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；全部落在当日已学范围的定义与要素上",
+    "method": "逐题独立复算（Python fractions.Fraction / 整数精确计算，不用浮点抽样）：q1 帧长 1000+20+20+14+4=1058 B，1000/1058=94.5179%，漏尾部 1000/1054=94.8767%，只扣链路层 1000/1018=98.2318%，忽略开销 100%；q2 发送时延 4000×8÷8×10⁶=4 ms，传播时延 25 ms，带宽时延积 8 Mb/s×25 ms=200000 bit=25000 B；q3 3×2+3×3+2×1+2×4=25 ms，错项 6+9+1+4=20、6+9+2+4=21、6+9+3+12=30；q4 10 Mb/s×40 ms=400000 bit=50000 B=50 KB，用往返 80 ms 得 800000 bit=100000 B=100 KB，误按 10 MB/s 得 400000 B=400 KB，误把 40 ms 当 0.4 s 得 4×10⁶ bit=500000 B=500 KB；q5 10 Mb/s×25 ms=250000 bit、20 Mb/s×25 ms=500000 bit。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题（2项），与答案数一致；每个数值型错项的错因都算得出该选项上的精确值；与同节点兄弟卷逐条比对后确认无换皮重复（w13/w22 为纯帧长与带宽时延积代入，w18-q2 与 w25-q5 为前提条件问法，w16-q4 与 w23-q4 为管道装满问法，w24-q5 为要素归属多选，本卷五题的问法与答案集合均不同）",
     "unverifiedFacts": [
       "王道指南具体页码未核实，manifest 留空"
     ]

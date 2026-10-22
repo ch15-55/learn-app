@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-071#0",
   "assessmentId": "assess-h6-2026-11-06-cpp-071-s0-v1",
   "nodeId": "cpp-071",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划基础预写稿；本小步只看「返回值」的一个最小示例（twice 翻倍、预期 6 3），题稿只测返回值语义、值传递复制、返回值需显式接住与局部量生命周期，不测引用传递细节与函数拆分素数程序（属后续）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二「全量审改至考研中等及以上」修订）：q1、q2、q3 的题干、选项、答案逐字未改，仅把解析改写为【正确】【错项】【考点】【复习定位】四段式并补入本次实编译证据（微修）；q4 把荒谬干扰项「0，没用返回值时 a 被清零」换成真实误解路径「丢弃返回值属于未定义行为、a 的值不确定」，解析同步改写为四段式并补入对照实验 a=add3(a); 输出 7（重写）；q5 由「返回值/值传递/作用域的结论清单」改为「每条说法需要附加什么前提才成立」的配对多选，四个选项给出四组「说法—前提」，正确项为 static 局部变量与引用/指针形参两组，两个错项分别是「return 之后的语句写在循环体内就会执行」与「形参可以声明为 static」，与同卷 q2、q3 解耦（重写）。manifest 中 q1 的 difficulty 由 1 修正为 2（内容复核已达中等线），q5 判为 3，estimatedMinutes 按真实推理量重估。所有程序均以 g++ -std=c++17 -Wall -Wextra 实编译运行核对，命令与输出见 independentReview。",
   "scope": {
     "fingerprint": "ab694ed99bec",
     "scopeVersion": "v1",
@@ -27,50 +27,72 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "理解 return 的双重语义：结束函数执行并把值交回调用处" },
-    { "id": "G2", "text": "掌握值传递语义：形参是实参的副本，改形参不影响实参" },
-    { "id": "G3", "text": "理解返回值是调用表达式的结果，须被调用处显式接住才进入后续计算" },
-    { "id": "G4", "text": "分清形参与局部变量的生命周期：每次调用重新创建、返回即销毁" }
+    {
+      "id": "G1",
+      "text": "理解 return 的双重语义：结束函数执行并把值交回调用处"
+    },
+    {
+      "id": "G2",
+      "text": "掌握值传递语义：形参是实参的副本，改形参不影响实参"
+    },
+    {
+      "id": "G3",
+      "text": "理解返回值是调用表达式的结果，须被调用处显式接住才进入后续计算"
+    },
+    {
+      "id": "G4",
+      "text": "分清形参与局部变量的生命周期：每次调用重新创建、返回即销毁"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-06-cpp-071-s0-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2", "G1"],
+      "currentGoals": [
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-06-cpp-071-s0-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-06-cpp-071-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-06-cpp-071-s0-q4",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G3", "G2"],
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
@@ -81,26 +103,30 @@
       "id": "h6-2026-11-06-cpp-071-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G4", "G2"],
+      "currentGoals": [
+        "G1",
+        "G4",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 函数与参数 → 「返回值」最小示例：twice 翻倍，预期 6 3；twice(0) 验证）与节点目标自编；最小示例代码取自任务原文",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案：q1 最小示例输出 6 3（twice(a) 得 6、a 保持 3）；q4 丢弃返回值版本输出 4（a=add3(a) 改写后为 7）。概念题逐项对照语言语义复核：return 即返回、值传递复制、void 合法、形参随调用销毁、返回值不自动写回实参；三个干扰项各对应引用传递混淆、调用未生效、双倍翻倍等真实误判。",
-    "result": "5 题答案与解析复核一致；q1 实测 6 3、q4 实测 4（改写 a=add3(a) 后实测 7）；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「返回值最小示例」范围内",
+    "method": "本轮实编译运行（g++ 8.1.0，命令形式：g++ -std=c++17 -Wall -Wextra -o <name>.exe <name>.cpp，源文件与可执行文件均放在 build/p2r29/ 下，未在项目其它目录新建文件）：① cpp_twice.cpp（题面原例 int twice(int x){ return 2*x; } int main(){ int a=3; std::cout<<twice(a)<<' '<<a; }）编译无警告，输出 6 3；② cpp_add3.cpp（int add3(int x){ return x+3; } int main(){ int a=4; add3(a); std::cout<<a; }）编译无警告，输出 4；③ cpp_add3_assign.cpp（把调用改为 a=add3(a);）编译无警告，输出 7；④ cpp_q5.cpp（counter 两次调用输出 1 1、counterStatic 两次调用输出 1 2、bump(int x) 后 a 仍为 5、bumpRef(int& x) 后 a 变为 6、afterReturn() 中 return 之后的输出语句不执行，程序只输出 |end）编译无警告；⑤ cpp_staticparam.cpp（void f(int static x)）编译失败，报 error: storage class specifiers invalid in parameter declarations 与 error: storage class specified for parameter 'x'，证明形参不能声明为 static。",
+    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题（2项），与答案数一致；q1–q4 的输出均由实编译运行确认，q5 的四条前提判断分别由 ④ ⑤ 两次实验证实或否证；全部程序只用 C++17 基础特性，行为确定可移植",
     "unverifiedFacts": [
-      "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空",
-      "非 void 函数缺 return 在不同编译器下仅为警告或错误的具体行为未展开，题稿未涉及该情形"
+      "王道指南 C++ 相关页码未核实，manifest 留空",
+      "g++ 8.1.0 为本机 MinGW-w64 版本；同一段代码在 clang/MSVC 上输出相同（本题不依赖实现相关的细节）"
     ]
   },
   "prewritten": true,
