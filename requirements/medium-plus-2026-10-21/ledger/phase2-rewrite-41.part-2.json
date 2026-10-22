@@ -1,0 +1,1367 @@
+{
+  "groupId": "phase2-rewrite-41",
+  "agent": "phase2-worker-41p2-cont",
+  "units": [
+    {
+      "dir": "h6-2026-12-19-cs-106-s0",
+      "kind": "task",
+      "subject": "cs",
+      "nodeId": "cs-106",
+      "taskId": "h6:cs-106#0",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-12-19-cs-106-s0-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "8386aaabb12a7e116ff3ed9ac00d88b845446b2e8add447eff4025e540e1dae7",
+          "afterHash": "f635ec21eb0cb58175491ffbb6c8a0a1520a400fb4493370869ce6c793c3d214",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「给机制命名」改为「用场景定机制」：题干给出 CPU、磁盘控制器、网卡三个主设备同时申请总线的具体情境，四个选项统一写成「机制——职责」的同构句式（仲裁/复用/握手/带宽），考生必须分清四类总线概念的职责边界，不能靠「谁像裁决」猜。",
+          "independentSolveAfter": "三主设备同时申请总线 → 需要一个环节裁决本次由谁控制 → 总线仲裁；复用答的是同一组信号线分时共享，握手答的是收发时序协调，带宽答的是传输能力指标，三者与「谁先用」无关。正确集合 {0}，与 answers=[0] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "总线仲裁——在多个申请者之间裁决本次由谁控制总线",
+              "verdict": "true",
+              "why": "正确：裁决本次由谁取得总线控制权正是总线仲裁的职责。"
+            },
+            {
+              "text": "总线复用——同一组信号线分时传输地址与数据",
+              "verdict": "false",
+              "why": "错在答的是同一组信号线分时传输不同信息（线缆时分共享），与「谁取得控制权」无关。"
+            },
+            {
+              "text": "总线握手——收发双方用应答信号对齐传送时序",
+              "verdict": "false",
+              "why": "错在答的是通信双方对齐传送时序，发生在一次传送的收发两端，不是多个申请者之间的裁决。"
+            },
+            {
+              "text": "总线带宽——由总线宽度与工作频率决定的传输能力",
+              "verdict": "false",
+              "why": "错在答的是总线的传输能力指标，能力高低与裁决过程无关。"
+            }
+          ],
+          "answerCheck": "answers=[0] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.13（≤1.6）。",
+          "difficultyRationale": "关键推理是「把请求裁决、线缆共享、时序协调、能力指标四类职责分开」，最迷惑的错误路径是把「总线复用」当成某种分配机制、把「总线握手」当成裁决过程——两者都能自圆其说地解释「多个部件协商」，但一旦追问「谁取得总线控制权」就站不住；只背「仲裁＝分配使用权」这一句原话不足以分辨四个同构句式，必须能说出复用/握手/带宽各自解决什么问题。",
+          "currentKnowledgeUse": "G1（总线仲裁的定义与职责）在「判别哪个机制的职责是分配总线使用权」这一步起作用。",
+          "estimatedMinutes": 1.5,
+          "verification": "概念题无数值复算；逐项独立判定后重算选项长度比 1.13、答案集合 {0} 与 answers 一致；选项逐字与磁盘 options 文本核对一致（台账 optionTruthAfter.text）。"
+        },
+        {
+          "id": "h6-2026-12-19-cs-106-s0-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "42de1141a7d0316ec23787babc0bd8ea2ece401a07ad7609e787136323f15168",
+          "afterHash": "a089a0a12678d73e4093831ef7f42391c4def36fcecee01ed81b3f0d539a1ee7",
+          "problemCategory": "背诵式清单题",
+          "changeSummary": "由「列出集中式仲裁的三种方式」改为「看电路结构反推属于哪一种」：四个选项改成四段等长电路描述（共用请求线＋菊花链 / 计数器送设备地址 / 每设备一对专用线 / 各设备自行退让），必须真的掌握三种方式的连线差别才能反推归属。",
+          "independentSolveAfter": "每台主设备各引出一对专用请求线与允许线、仲裁器逐一应答 → 独立请求；共用请求线＋允许信号菊花链 → 链式查询；计数器依次送设备地址 → 计数器定时查询；无仲裁器、靠设备自行比较退让 → 分布式仲裁。正确集合 {2}，与 answers=[2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "各主设备共用一根请求线，允许信号沿菊花链逐级向下传递",
+              "verdict": "false",
+              "why": "错在描述的是链式查询：请求线由各设备共用，允许信号串行菊花链逐级下传。"
+            },
+            {
+              "text": "仲裁器用计数器依次送出设备地址，命中申请者即放行",
+              "verdict": "false",
+              "why": "错在描述的是计数器定时查询：放行对象由计数器送出的设备地址决定，设备之间没有专用线对。"
+            },
+            {
+              "text": "每台主设备各引出一对专用请求线与允许线，仲裁器逐一应答",
+              "verdict": "true",
+              "why": "正确：每设备一对专用请求线与允许线、仲裁器直接逐一应答，正是独立请求的连线特征。"
+            },
+            {
+              "text": "仲裁器不参与裁决，各设备广播优先级编码后自行退让",
+              "verdict": "false",
+              "why": "错在描述的是分布式仲裁：裁决权分散在各设备，题中四者都有仲裁器统一裁决。"
+            }
+          ],
+          "answerCheck": "answers=[2] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 0.92（≤1.6）。",
+          "difficultyRationale": "关键推理是「用连线结构反推方式名」，不能只背三个名字；最有迷惑性的错误路径是把菊花链描述误认成独立请求（两者都是「逐台放行」的样子），以及把「计数器送地址」误当成普通轮询而不认它是集中式三方式之一——这两条都必须先回忆三种方式各自的硬件形态才能排除。",
+          "currentKnowledgeUse": "G2（集中式仲裁三种方式）在「由电路结构反推归属」这一步起作用。",
+          "estimatedMinutes": 1.5,
+          "verification": "概念题无数值复算；四种电路描述逐条对照三种集中式方式与分布式仲裁的定义核验，答案集合 {2} 与 answers 一致；长度比 0.92。"
+        },
+        {
+          "id": "h6-2026-12-19-cs-106-s0-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "b6b6f5774e0683cc2d23c71692e3cde1e1b26b84389cbd716f623a69906abf53",
+          "afterHash": "c95f59ac8b53d3227a8a817b23a833a6ee3668beca322e83895faadb136d222d",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「复述链式查询的优先级规则与优缺点」改为「在具体链路上判定」：给出 D1～D4 的菊花链与 D2 接口故障，要求先推出优先级次序、再推出故障影响范围，四个选项是等长的「设备；后果」组合。",
+          "independentSolveAfter": "允许信号自仲裁器逐级下传 → 最先收到的是 D1（优先级最高）；D2 接口故障使允许信号断在 D2 → D3、D4 拿不到总线控制权，D1 在断点之前仍可放行。正确集合 {1}，与 answers=[1] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "D1；所有设备都无法获得总线控制权",
+              "verdict": "false",
+              "why": "错在把故障影响范围扩大到断点之前的设备：D1 直接接在仲裁器一侧，信号不经过 D2。"
+            },
+            {
+              "text": "D1；D2 之后的设备都无法获得总线控制权",
+              "verdict": "true",
+              "why": "正确：最先获得控制权的是 D1；D2 故障后允许信号传不到 D3、D4，二者都无法获得总线控制权。"
+            },
+            {
+              "text": "D4；D1 仍可获得总线控制权",
+              "verdict": "false",
+              "why": "错在把优先级方向读反：允许信号自仲裁器向外逐级传递，越远优先级越低。"
+            },
+            {
+              "text": "D1；D3、D4 仍可照常获得总线控制权",
+              "verdict": "false",
+              "why": "错在以为故障只影响故障点本身：菊花链串行，D2 传不过信号，D3、D4 都收不到允许信号。"
+            }
+          ],
+          "answerCheck": "answers=[1] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.10（≤1.6）。",
+          "difficultyRationale": "关键推理是两步：先由信号传递方向定优先级，再由串行链路定故障影响范围。三个错项里最迷惑的是「D1；所有设备都无法获得」——它看起来像是「菊花链一处坏、整条链瘫痪」的直觉推论，但只要把信号路径画出来，就会发现断点之前的 D1 不受影响；另一个陷阱是「D3、D4 仍可照常获得」，需要意识到菊花链的串行依赖。背「越近优先级越高、可靠性差」这两句结论无法判断故障影响范围。",
+          "currentKnowledgeUse": "G3（链式查询的优先级规则及优缺点）在「定优先级次序」与「定故障影响范围」两步起作用。",
+          "estimatedMinutes": 2.0,
+          "verification": "概念题无数值复算；独立在纸上画出 D1→D2→D3→D4 的菊花链并标出断点，结论与 answers 一致；长度比 1.10。"
+        },
+        {
+          "id": "h6-2026-12-19-cs-106-s0-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "517c2c938dd82dca2b1921d5f225be3d5d0dd59febb6049f3bbd50835e7b8484",
+          "afterHash": "9438df069dbe45721d693ba543fb0521d426b997ad640946248a5d80d0650787",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「记计数器的结论」改为「改计数起点看结果」：给定 D0～D3 与循环计数顺序，改起点后推出一轮放行顺序，并比较该方式相对链式查询多出的能力，四个选项为等长的「顺序；能力」组合。",
+          "independentSolveAfter": "计数循环 D0→D1→D2→D3，起点改为 D2 → 一轮顺序 D2→D3→D0→D1；一轮内先被点名者优先，故改起点即改优先级，而链式查询的优先级被物理位置固定。正确集合 {3}，与 answers=[3] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "D0→D1→D2→D3；只能改变放行时刻，不能改变优先级",
+              "verdict": "false",
+              "why": "错在放行顺序与优先级都随起点改变：起点一改先被点名的设备就换了，顺序不可能仍是 D0→D1→D2→D3。"
+            },
+            {
+              "text": "D2→D3→D0→D1；优先级固定不变，与计数起点无关",
+              "verdict": "false",
+              "why": "错在把链式查询的「优先级固定」套到计数器定时查询上：本方式优先级由计数顺序决定。"
+            },
+            {
+              "text": "D3→D0→D1→D2；每次都从最大编号的设备开始放行",
+              "verdict": "false",
+              "why": "错在起点由题目给定为 D2 而非最大编号 D3；计数是循环的，起点为 D2 时先命中的应是 D2。"
+            },
+            {
+              "text": "D2→D3→D0→D1；优先级可由计数起点重新安排",
+              "verdict": "true",
+              "why": "正确：起点 D2 ⇒ 顺序 D2→D3→D0→D1；一轮内先点名者优先，故优先级可由计数起点重新安排。"
+            }
+          ],
+          "answerCheck": "answers=[3] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 0.89（≤1.6）。",
+          "difficultyRationale": "关键推理是「把一轮计数循环写出来再改起点」，而不是回忆一句「优先级可编程」。最具迷惑的是两个半对项：顺序写对却断言「优先级固定不变」（这是链式查询的性质，被错配过来），以及顺序与能力都不成立却看似合理的 D3 起点项——它们分别要求考生分清两种方式、看清题给的起点。另外本题要求同时给出顺序与能力两项，答案不能只靠一半正确。",
+          "currentKnowledgeUse": "G4（计数器定时查询的优先级可编程特性）在「推出一轮放行顺序」与「比较相对链式查询的额外能力」两步起作用。",
+          "estimatedMinutes": 2.0,
+          "verification": "概念题无数值复算；在纸上列出 D0～D3 的循环计数并把起点移到 D2 逐步点名，所得顺序与 answers 一致；长度比 0.89。"
+        },
+        {
+          "id": "h6-2026-12-19-cs-106-s0-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "424777c65eefd2ee93c69ff54035f0d9d87fdc1c479b33f17c712be19e047237",
+          "afterHash": "cbcc1faa3904ae95c96fb55232784a6afe1d396431759468e0296604d2a9f3b8",
+          "problemCategory": "概念清单式多选",
+          "changeSummary": "换掉多选题内容：不再重排本卷 q1/q2 的结论，改为在三种集中式仲裁方式之间做「性质归属」比较——逐条分辨哪条性质只属于其中一种方式，错项是「把链式查询的性质推广到全部三种方式」这一真实错误概括。",
+          "independentSolveAfter": "链式查询优先级由位置固定（真）＋计数器定时查询优先级可改起点（真）＋独立请求优先级由仲裁器按程序安排（真）＋三种方式优先级都由位置固定（假，把链式查询一条推广）。正确集合 {0,1,2}，与 answers=[0,1,2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "链式查询的优先级由设备在菊花链上的位置固定决定",
+              "verdict": "true",
+              "why": "正确：链式查询中允许信号逐级传递，位置决定优先级且不可调整。"
+            },
+            {
+              "text": "计数器定时查询的优先级可以通过改变计数起点调整",
+              "verdict": "true",
+              "why": "正确：计数器定时查询中谁先被点名叫谁先放行，改起点即改优先级次序。"
+            },
+            {
+              "text": "独立请求方式的优先级可由仲裁器按程序灵活安排",
+              "verdict": "true",
+              "why": "正确：独立请求方式每设备各有专用请求线与允许线，仲裁器按程序中的优先表逐一应答。"
+            },
+            {
+              "text": "三种集中式仲裁方式的优先级都由设备所处位置固定决定",
+              "verdict": "false",
+              "why": "错误：只有链式查询的优先级被物理位置固定，计数器定时查询与独立请求的优先级都可在仲裁器一侧调整。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2] 与逐项独立判定一致；0 起始下标，多选 3 项，四选项互异，长度比 0.93（≤1.6）。",
+          "difficultyRationale": "关键推理是逐条判断「这条性质属于哪种方式」，错项是真实会犯的错误概括（把某一方式的性质推广到全体）。最迷惑的路径是看到「优先级」二字就认为三种方式一致——必须分别回忆三种方式的优先级来源（位置／计数顺序／仲裁器程序）才能排除推广项；与本卷前四题不同，本题不考定义复述，也不重复本卷的连线与故障结论。",
+          "currentKnowledgeUse": "G2 与 G4（三种集中式仲裁方式及其优先级特点）在「逐条分辨性质归属」这一步起作用。",
+          "estimatedMinutes": 1.5,
+          "verification": "多选题逐项独立判定，true 集合 {0,1,2} 与 answers 一致；四选项长度比 0.93；三个正确项分别对应三种方式的优先级来源，非同义重述。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2027-01-08-cs-119-r2",
+      "kind": "task",
+      "subject": "cs",
+      "nodeId": "cs-119",
+      "taskId": "h6:cs-119#r2",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2027-01-08-cs-119-r2-q1",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "2baf06a1fde7be3ee219d6836990d938087ae531df7216ff5a4168feca18a68d",
+          "afterHash": "d0430d0baaeae7c3ec1770e34ff419b285c8b8f75382aa84b31289629038e8d8",
+          "problemCategory": "与同节点其它周稿的数值撞车",
+          "changeSummary": "数值组换新（原 4 kHz/4 状态 → 18000 b/s 与兄弟卷 h6-2026-11-11-cs-119-s1-q4 的 3 kHz/4 状态同族、易被当成换皮重复）：改为 3 kHz/8 状态 → 18000 b/s，三个干扰项 6000（漏乘每码元比特数）、12000（log₂8 记成 2）、48000（漏对数用状态数相乘）全部按新数值重算，解析同步重写。",
+          "independentSolveAfter": "2W = 2×3000 = 6000 波特；每码元 log₂8 = 3 bit；极限比特率 6000×3 = 18000 b/s。干扰项：6000 = 2W（波特率当比特率）、12000 = 6000×2（log₂8 记成 log₂4）、48000 = 6000×8（漏对数）。",
+          "optionTruthAfter": [
+            {
+              "text": "6000 b/s",
+              "verdict": "false",
+              "why": "错在把极限波特率 6000 直接当成比特率，漏掉每码元 3 bit 的换算。"
+            },
+            {
+              "text": "12000 b/s",
+              "verdict": "false",
+              "why": "错在把每码元比特数记成 log₂4 = 2，复算 6000×2 = 12000。"
+            },
+            {
+              "text": "48000 b/s",
+              "verdict": "false",
+              "why": "错在漏掉对数，直接用状态数相乘，复算 6000×8 = 48000。"
+            },
+            {
+              "text": "18000 b/s",
+              "verdict": "true",
+              "why": "正确：2W = 6000 波特，6000×log₂8 = 6000×3 = 18000 b/s。"
+            }
+          ],
+          "answerCheck": "answers=[3] 与独立复算一致；0 起始下标，单选恰 1 项，四选项互异，长度比 0.93（≤1.6）。",
+          "difficultyRationale": "关键推理是四步链走全（带宽→2W→每码元比特数→比特率），每漏一步就落进一个可算出的错值；最迷惑的是 12000，它只错在 log₂8 与 log₂4 之间一步之差，若不静下心算对数就会选它。与同节点其它周卷相比，本题数值与判分点均不同，不是换皮。",
+          "currentKnowledgeUse": "G1（奈氏四步换算链）在「2W 定波特率」与「状态数定每码元比特数」两步起作用。",
+          "estimatedMinutes": 1.5,
+          "verification": "Python 复算（build/p2r41/calc_cs119.py）：2×3000=6000 波特，log₂8=3，6000×3=18000 b/s；干扰项 6000 / 12000 / 48000 由对应错误路径算出并与选项值逐一相符。"
+        },
+        {
+          "id": "h6-2027-01-08-cs-119-r2-q2",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "34753498f77ab1f87c5bd95216f1790ee3deb9b5b498b7c24ce2eb6616619764",
+          "afterHash": "075477ae094ee944fcd3379ae12839f1c94cb9bd71a1a207a9628e9de7f88ca4",
+          "problemCategory": "与同节点其它周稿的数值撞车",
+          "changeSummary": "数值组换新（原 4 kHz/20 dB 的 26.6 kb/s 与兄弟卷 h6-2026-11-11-cs-119-s1-q3 的答案值完全相同）：改为 3 kHz/25 dB → 约 24.9 kb/s；干扰项换成可精确复算的 20.0 kb/s（按 20 dB 代入）、12.7 kb/s（用 20·log₁₀ 公式换算 dB）、9.0 kb/s（把 1+S/N 当成 8），解析同步重写。",
+          "independentSolveAfter": "S/N = 10^(25/10) ≈ 316.228；C = 3000×log₂(317.228) = 3000×8.309 ≈ 24928 b/s ≈ 24.9 kb/s。干扰项：19975 b/s ≈ 20.0（按 20 dB）、12694 b/s ≈ 12.7（用 10^(25/20)）、9000 b/s（log₂8 = 3）。",
+          "optionTruthAfter": [
+            {
+              "text": "约 20.0 kb/s",
+              "verdict": "false",
+              "why": "错在 dB 档位取错，按 20 dB（S/N = 100）代入，复算 3000×log₂101 ≈ 19975 b/s ≈ 20.0 kb/s。"
+            },
+            {
+              "text": "约 24.9 kb/s",
+              "verdict": "true",
+              "why": "正确：S/N = 10^(25/10) ≈ 316.2，C = 3000×log₂317.2 ≈ 24928 b/s ≈ 24.9 kb/s。"
+            },
+            {
+              "text": "约 9.0 kb/s",
+              "verdict": "false",
+              "why": "错在把 1+S/N 当成 8，复算 3000×log₂8 = 9000 b/s。"
+            },
+            {
+              "text": "约 12.7 kb/s",
+              "verdict": "false",
+              "why": "错在用 20·log₁₀ 的公式换算 dB（该式用于幅度比），S/N = 10^(25/20) ≈ 17.78，复算 3000×log₂18.78 ≈ 12694 b/s ≈ 12.7 kb/s。"
+            }
+          ],
+          "answerCheck": "answers=[1] 与独立复算一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.02（≤1.6）。",
+          "difficultyRationale": "关键推理是 dB→S/N→C 的三步追踪，其中 dB 换算是最易整段做错的一步；三个错项分别对应「档位取错」「把 1+S/N 当成 8」「用错对数式」三种真实错误路径，且每个错值都能算出来，不是凑的近似数。",
+          "currentKnowledgeUse": "G2（香农公式 dB→S/N→C 三步追踪）在两步换算上起作用。",
+          "estimatedMinutes": 1.5,
+          "verification": "Python 复算（build/p2r41/calc_cs119.py）：10^(25/10)=316.2278，3000×log₂(317.2278)=24928.1 b/s≈24.9 kb/s；干扰项 19974.6≈20.0、12694.0≈12.7、9000 逐一相符。"
+        },
+        {
+          "id": "h6-2027-01-08-cs-119-r2-q3",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "37e661ac906178a3d580c6a4a853acffe0243b1c85e120fa053b605a3c48acc3",
+          "afterHash": "e02a7322920388fbd6e92ebecee3b35e455137eb341c81841c521baeb2a8d211",
+          "problemCategory": "与同节点其它周稿的数值撞车",
+          "changeSummary": "由「题干直接给出两个上限、只考取小」升级为「自己算出两个上限并指出瓶颈在哪一侧」：改为 3 kHz/8 状态/20 dB，奈氏上限 18 kb/s、香农上限约 20.0 kb/s，取小得 18 kb/s 且瓶颈在码元速率侧；干扰项 20 kb/s（只看香农）、38 kb/s（相加 18+20）、36 kb/s（奈氏上限翻倍 18×2）全部可算。",
+          "independentSolveAfter": "奈氏：2×3000 = 6000 波特，6000×log₂8 = 18000 b/s = 18 kb/s；香农：3000×log₂(1+100) = 3000×6.6582 ≈ 19975 b/s ≈ 20.0 kb/s；取小 = 18 kb/s，瓶颈在码元速率。干扰项 38 = 18+20，36 = 18×2。",
+          "optionTruthAfter": [
+            {
+              "text": "18 kb/s；瓶颈在奈奎斯特定理（码元速率）",
+              "verdict": "true",
+              "why": "正确：两个上限中较小者是 18 kb/s，瓶颈落在码元速率（奈氏）一侧。"
+            },
+            {
+              "text": "20 kb/s；瓶颈在香农定理（信噪比）",
+              "verdict": "false",
+              "why": "错在只按香农上限下结论，波特率超过 2W 后码元无法正确识别。"
+            },
+            {
+              "text": "38 kb/s；瓶颈在信噪比与码元速率共同限制",
+              "verdict": "false",
+              "why": "错在把两个上限相加，复算 18+20 = 38，两个约束是取小关系。"
+            },
+            {
+              "text": "36 kb/s；瓶颈在奈奎斯特定理（码元速率）",
+              "verdict": "false",
+              "why": "错在把奈氏上限翻倍，复算 18×2 = 36。"
+            }
+          ],
+          "answerCheck": "answers=[0] 与独立复算一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.03（≤1.6）。",
+          "difficultyRationale": "关键推理比首版多一步：要自己用奈氏与香农分别算出两个上限，再比较并判断瓶颈落在哪一侧；只做「取小」而不算两个数、或只记住「两定理取小」这句口诀都无法作答，因为选项要求给出具体速率与瓶颈归因。错项 38 与 36 都对应真实算术习惯且可复算。",
+          "currentKnowledgeUse": "G3（两定理联用取小）作用在「分别计算两个上限」与「判定瓶颈归因」两步上。",
+          "estimatedMinutes": 2.0,
+          "verification": "Python 复算（build/p2r41/calc_cs119.py）：奈氏 18000 b/s、香农 19974.6 b/s、min=18000、相加 37974.6≈38 kb/s、翻倍 36000，与选项值逐一相符。"
+        },
+        {
+          "id": "h6-2027-01-08-cs-119-r2-q4",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "e47eba61262b618f9707c0362e3a76f52530ac253e7f88e46fe3c52ba99c159f",
+          "afterHash": "e47eba61262b618f9707c0362e3a76f52530ac253e7f88e46fe3c52ba99c159f",
+          "problemCategory": "多步有依赖计算",
+          "changeSummary": "不改：首版题目已核为答案与解析一致、干扰项错因可复算、难度达中等，且与同节点其它三份卷无数值或题面重复（兄弟卷只考曼彻斯特波形特征与两种曼彻斯特的电平约定，未考 10 Mb/s 的波特率换算），故整题逐字保留。",
+          "independentSolveAfter": "曼彻斯特每码元携带 1/2 bit（效率 50%），故波特率 = 10 Mb/s ÷ 0.5 = 20 MBaud。干扰项 10 MBaud（按每码元 1 bit）、5 MBaud（换算方向反）、40 MBaud（按每码元 1/4 bit）逐一可算。",
+          "optionTruthAfter": [
+            {
+              "text": "10 MBaud",
+              "verdict": "false",
+              "why": "错在按每码元 1 bit 计算，忽略了曼彻斯特编码效率只有 50%，复算 10÷1 = 10。"
+            },
+            {
+              "text": "5 MBaud",
+              "verdict": "false",
+              "why": "错在把换算方向弄反，实际是波特率为比特率的两倍，复算 10÷2 = 5。"
+            },
+            {
+              "text": "20 MBaud",
+              "verdict": "true",
+              "why": "正确：每码元 1/2 bit，10 Mb/s ÷ 0.5 = 20 MBaud。"
+            },
+            {
+              "text": "40 MBaud",
+              "verdict": "false",
+              "why": "错在把编码效率多算了一次（每码元 1/4 bit），复算 10÷0.25 = 40。"
+            }
+          ],
+          "answerCheck": "answers=[2] 与独立复算一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.00（≤1.6）。",
+          "difficultyRationale": "关键推理是「编码方式决定每码元携带比特数」，须知道曼彻斯特效率 50% 才能把 10 Mb/s 换成 20 MBaud；最迷惑的 10 MBaud 与题给数据率数字相同，极易误选。难度已达标，故不改。",
+          "currentKnowledgeUse": "G4（由编码效率推出比特率与波特率的换算方向）作用在换算这一步。",
+          "estimatedMinutes": 1.0,
+          "verification": "Python 复算（build/p2r41/calc_cs119.py 末段）：10 Mb/s ÷ (1/2 bit/码元) = 20 MBaud；干扰项 10 / 5 / 40 逐一相符。题目对象逐字未改，beforeHash 与 afterHash 相同。"
+        },
+        {
+          "id": "h6-2027-01-08-cs-119-r2-q5",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "0294210bf0ce71b2a1d33a301f4a082a0ca7d8da927d2539bcc0e938a248d2b2",
+          "afterHash": "f6ff0dddb9d15ffa31fbc6a3ed1512b3beefb7d9716452d482d5abd7619edddb",
+          "problemCategory": "与同节点其它周稿的数值撞车",
+          "changeSummary": "数值组换新（原 4 kHz/4 状态→16 状态，其中 32000 b/s 与兄弟卷 h6-2026-11-11-cs-119-s1-q3 的奈氏上限 32 kb/s 相同）：改为 3 kHz/8 状态，错误项改为「改用 16 状态后极限码元速率变为 24000 波特」——与正确项 24000 b/s 同值不同单位，单位辨析点更隐蔽；解析同步重写。",
+          "independentSolveAfter": "2W = 6000 波特（只由带宽决定，改状态数不变）；8 状态时比特率 6000×log₂8 = 18000 b/s；16 状态时 6000×log₂16 = 24000 b/s，波特率仍为 6000。",
+          "optionTruthAfter": [
+            {
+              "text": "按奈奎斯特定理，极限码元速率为 6000 波特",
+              "verdict": "true",
+              "why": "正确：极限码元速率 = 2W = 2×3000 = 6000 波特。"
+            },
+            {
+              "text": "按奈奎斯特定理，此时极限比特率为 18000 b/s",
+              "verdict": "true",
+              "why": "正确：6000 × log₂(8) = 6000×3 = 18000 b/s。"
+            },
+            {
+              "text": "若改用 16 种码元状态，极限码元速率变为 24000 波特",
+              "verdict": "false",
+              "why": "错在混淆波特率与比特率：改状态数只改每码元比特数，极限波特率仍为 6000，24000 是比特率。"
+            },
+            {
+              "text": "若改用 16 种码元状态，极限比特率变为 24000 b/s",
+              "verdict": "true",
+              "why": "正确：6000 × log₂(16) = 6000×4 = 24000 b/s。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,3] 与独立复算一致；0 起始下标，多选 3 项，四选项互异，长度比 0.90（≤1.6）。",
+          "difficultyRationale": "关键推理是「带宽管波特率、状态数管每码元比特数」的分工，并要顶住同值不同单位的诱惑：24000 在同一卷里既是错误项里的波特率、又是正确项里的比特率，只有先算清 16 状态下波特率仍是 6000 才能排除它。",
+          "currentKnowledgeUse": "G5（带宽与状态数的分工）作用在「改状态数后哪些量变、哪些量不变」的判断上。",
+          "estimatedMinutes": 1.5,
+          "verification": "Python 复算（build/p2r41/calc_cs119.py 末段）：6000 波特、18000 b/s、24000 b/s（16 状态）逐一相符；与同节点 s0/s1/s2 三卷实读比对，本题数值与选项集均不同。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2027-04-02-english-vocab-keep-w13",
+      "kind": "task",
+      "subject": "english",
+      "nodeId": "english-129",
+      "taskId": "h6:english-vocabulary#keep#2027-W13",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2027-04-02-english-vocab-keep-w13-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "048000461e521433129cccabd15f04c0b550a0a83e4d0114f2305b6fae71e560",
+          "afterHash": "e185cdac2d76878021125c1dff8db3d68588770d327b5e9e7ac0e1a61ae82c5e",
+          "problemCategory": "答案由选项括注直接暴露",
+          "changeSummary": "由「中文情境→带中文括注的单词」改为「由词表原句判断搭配」：题干引出第1条原句，四个选项改为 congratulate 的四种搭配变体（on sth / to sb / for sth / sb that…），考查点从认词义升级为判搭配与介词，括注不再直接给答案。",
+          "independentSolveAfter": "原句 \"The whole class congratulated her on winning the contest.\" 中 congratulate 的对象是 her、道贺的事由由 on 引出，故搭配为 congratulate sb on sth；to sb / for sth 介词不符，that 从句形式与原句结构不符。正确集合 {0}，与 answers=[0] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "congratulate sb on sth，就某事向某人道贺",
+              "verdict": "true",
+              "why": "正确：on 引出被道贺的事由（winning the contest），对象为 her，与原句结构一致。"
+            },
+            {
+              "text": "congratulate to sb，向某人道贺",
+              "verdict": "false",
+              "why": "错在介词：原句用 on，congratulate 后不接 to sb 表示道贺。"
+            },
+            {
+              "text": "congratulate for sth，因某事而道贺",
+              "verdict": "false",
+              "why": "错在介词 for：原句中道贺的事由由 on 引出，不是 for。"
+            },
+            {
+              "text": "congratulate sb that…，用从句引出道贺事由",
+              "verdict": "false",
+              "why": "错在从句形式：原句用介词短语 on winning the contest，而不是 that 从句。"
+            }
+          ],
+          "answerCheck": "answers=[0] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.08（≤1.6）。",
+          "difficultyRationale": "关键推理是「由原句的介词结构判定搭配」，不能只认得 congratulate 的中文义；三个错项分别对应介词用错（to、for）与从句形式错，都是真实会发生的搭配混淆，必须回到句子的 on + 名词短语结构才能逐条排除。",
+          "currentKnowledgeUse": "G1/G2（congratulate 的语境义与 congratulate sb on sth 搭配）作用在「由原句结构判定搭配」这一步。",
+          "estimatedMinutes": 1.0,
+          "verification": "逐项回词表第1条原句核对搭配；答案集合 {0} 与 answers 一致；四选项互异且长度比 1.08；词表 sharedText 与五题共用材料未改动。"
+        },
+        {
+          "id": "h6-2027-04-02-english-vocab-keep-w13-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "467424dec2b10570dab56b7d28f76c29f6fe26ff06f173efd2be274fe9d1b945",
+          "afterHash": "777480e6128b953c75cc0c823c27f7735856f976a62d2c18efe024d51d594140",
+          "problemCategory": "答案由原句直查暴露",
+          "changeSummary": "由「情境→在四个词里挑一个」改为「由原句判断说话人与受话人的角色」：题干引出第2条原句并给出「朋友遇到难处」的交际情境，四个干扰项分别错在说话人/受话人位置对调、主动方弄反、把 hesitate 读成否定「打电话」。",
+          "independentSolveAfter": "原句 \"Don't hesitate to call me if you need help.\"：Don't hesitate to do = 别犹豫尽管去做；if you need help 是前提条件；打电话的主动方是对方，「我」是被求助者。正确项「需要帮忙就打电话，别客气」；其余三项分别错在角色对调、主动方弄反、否定范围扩大。正确集合 {2}，与 answers=[2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "我需要帮忙，请给我打电话",
+              "verdict": "false",
+              "why": "错在把说话人与听话人位置对调：需要帮助的是听话的一方，打电话的主动权也在对方。"
+            },
+            {
+              "text": "你要需要帮忙，就等我先打给你",
+              "verdict": "false",
+              "why": "错在把打电话的主动方弄反：原句是对方主动打给「我」，「我」是被求助的一方。"
+            },
+            {
+              "text": "需要帮忙就打电话，别客气",
+              "verdict": "true",
+              "why": "正确：Don't hesitate to do 是「别犹豫、尽管去做」，if you need help 是前提条件。"
+            },
+            {
+              "text": "需要帮忙的话，请别给我打电话",
+              "verdict": "false",
+              "why": "错在否定范围扩大：原句否定的只是「犹豫」，并不否定「打电话」这件事本身。"
+            }
+          ],
+          "answerCheck": "answers=[2] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 0.86（≤1.6）。",
+          "difficultyRationale": "关键推理是「由祈使句的受话角色与条件从句判断谁向谁做什么」，三个错项都是英汉互译中最常见的滑移（角色对调、主动方对调、否定范围扩大），单看中文释义无法排除，必须能读出 Don't hesitate to do 的结构。",
+          "currentKnowledgeUse": "G2（hesitate to do 搭配）作用在「读出说话人/受话人角色」这一步。",
+          "estimatedMinutes": 1.0,
+          "verification": "逐项回词表第2条原句核对；答案集合 {2} 与 answers 一致；长度比 0.86。"
+        },
+        {
+          "id": "h6-2027-04-02-english-vocab-keep-w13-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "40da14b5090bcd7beb04b7e311813204b828b0cfe29e2c94ee62523b6d571801",
+          "afterHash": "835283561bfc9054748190abaf39f72a779372c4784305ac67cc32e242feb2df",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「中文情境选动词」改为「由原句与并列分句推出语境义」：题干要求把 ignore 的语境义与 kept driving 合起来解读，干扰项分别错在把 ignore 当「没收到」、方向弄反、以及把介词宾语错位。",
+          "independentSolveAfter": "原句 \"He ignored the warning light and kept driving.\"：ignore = 不理会；kept driving 说明他看见了信号仍照旧开车。正确项「他看见了警示灯却选择不理会，继续照常行驶」；「没收到」错在句中信号被看见；「照指示驾驶」错在方向相反；「不在意的是开车」错在宾语错位。正确集合 {3}，与 answers=[3] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "他没有收到警示灯的信息，于是继续开车",
+              "verdict": "false",
+              "why": "错在把 ignore 读成「没收到」：原句里警示灯是被看见的，否则谈不上 ignore。"
+            },
+            {
+              "text": "他收到警示灯后照着它的指示继续驾驶",
+              "verdict": "false",
+              "why": "错在把 ignore 的方向弄反：ignore 恰恰是不理会这个信号。"
+            },
+            {
+              "text": "他不在意的是开车这件事，而不是警示灯",
+              "verdict": "false",
+              "why": "错在把介词宾语错位：ignored 后面紧跟的 the warning light 就是被不理会的那件事。"
+            },
+            {
+              "text": "他看见了警示灯却选择不理会，继续照常行驶",
+              "verdict": "true",
+              "why": "正确：ignore 是「不理会」，kept driving 说明他看见了信号仍照旧开车。"
+            }
+          ],
+          "answerCheck": "answers=[3] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.15（≤1.6）。",
+          "difficultyRationale": "关键推理是「由并列分句 kept driving 反推主句动词的语境义」——光知道 ignore 是「忽视」还不足以排除「没收到」和「照指示做」两项，必须看出后半句表达的是「明知有警示仍照旧」。第三个错项用介词宾语错位进一步考查搭配。",
+          "currentKnowledgeUse": "G1（ignore 的语境义）作用在「由分句关系推出语境义」这一步。",
+          "estimatedMinutes": 1.0,
+          "verification": "逐项回词表第3条原句核对；答案集合 {3} 与 answers 一致；长度比 1.15。"
+        },
+        {
+          "id": "h6-2027-04-02-english-vocab-keep-w13-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "14722a1cb92bbc7533905469519527dc45ff421b714f2f3b4f34af1a6c19793d",
+          "afterHash": "a15ef318f37f32e9fa1308a020552ee4980ff6a9c91d865d630746326f7ec68a",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「中文情境选 volunteer」改为「由第5、6条原句对比推出 volunteer 与 urge 的差别」：四个选项都在谈两个词的差别，干扰项分别错在两词对调、只看说话人一方、误把差别归到「有无许可」。",
+          "independentSolveAfter": "第5条 \"Students volunteer to clean the beach every Saturday.\" 主语是学生本人，volunteer = 自愿报名；第6条 \"The guide urged everyone to drink more water.\" 主语是导游，urge = 劝他人去做。正确项为「volunteer 强调行为出自自愿，urge 强调说话人劝他人去做」；其余三项分别错在把两词对调、混淆主客关系、误挂「许可」。正确集合 {1}，与 answers=[1] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "volunteer 与 urge 都强调说话人主动向对方提出建议",
+              "verdict": "false",
+              "why": "错在混淆主客关系：volunteer 的主语是做事的人自己，urge 的主语才是提建议的人。"
+            },
+            {
+              "text": "volunteer 强调行为出自自愿，urge 强调说话人劝他人去做",
+              "verdict": "true",
+              "why": "正确：volunteer 是行为出自自愿，urge 是说话人劝他人去做。"
+            },
+            {
+              "text": "volunteer 强调动作是被强加的，urge 强调行为出自自愿",
+              "verdict": "false",
+              "why": "错在把两个词的词义对调：volunteer 才是自愿，urge 才是劝说。"
+            },
+            {
+              "text": "volunteer 表示得到许可才做，urge 表示未经许可就劝",
+              "verdict": "false",
+              "why": "错在两词都与「有无许可」无关，volunteer 的重点是自愿而非获批。"
+            }
+          ],
+          "answerCheck": "answers=[1] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.07（≤1.6）。",
+          "difficultyRationale": "关键推理是「用两句原句的主语—动词关系作对比」，需要同时看清两句话里谁是施动者、谁被推动；最容易上当的是把 volunteer 与 urge 都当成「说话人提建议」的那一项，因为两词都常出现在建议类语境。四个选项都在同一维度（词义差别）上取值，没有荒谬项可凭常识排除。",
+          "currentKnowledgeUse": "G1/G2（volunteer to do、urge sb to do 的语境义差别）作用在「由两句主客关系推出差别」这一步。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐项回词表第5、6条原句核对；答案集合 {1} 与 answers 一致；长度比 1.07。"
+        },
+        {
+          "id": "h6-2027-04-02-english-vocab-keep-w13-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "c5eed851f037e2fd4f6c93ad662116e05961f7f0c0c00238f8d51dfa8c24aef5",
+          "afterHash": "1910bc53fd95b19f1b56b426c7d8fdae70ae773ef110e8fd31ba1705113c3d67",
+          "problemCategory": "概念清单式多选",
+          "changeSummary": "多选内容换掉：不再复述前四题结论，改为在原句的搭配结构与语气强度两条线上各判两条——正确项考 on 引出事由、hesitate 否定式的范围，错误项考 urge 的语气强度（力劝≠强迫）与 volunteer 的主动/被动方向。",
+          "independentSolveAfter": "第1条 on 引出被道贺的事由（真）；第2条 Don't hesitate to do 否定的是犹豫而非打电话（真）；第6条 urge 是力劝、不是强制（假）；第5条 volunteer 表主动报名、不是被安排（假）。正确集合 {0,1}，与 answers=[0,1] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "on 引出的是被道贺的事由，即 winning the contest",
+              "verdict": "true",
+              "why": "正确：词表第1条中 on 后面接的就是被道贺的事由 winning the contest。"
+            },
+            {
+              "text": "hesitate 的否定式在这里表示「别犹豫、尽管去做」",
+              "verdict": "true",
+              "why": "正确：词表第2条否定的是犹豫，并不否定打电话这件事。"
+            },
+            {
+              "text": "urged everyone to drink more water 表示说话人要求对方必须照做",
+              "verdict": "false",
+              "why": "错误：词表第6条中 urge 是「力劝、催促」，语义强度到不了 must 所表达的强制。"
+            },
+            {
+              "text": "volunteer to clean 表示学生们是被安排去清理的",
+              "verdict": "false",
+              "why": "错误：词表第5条中 volunteer 表示主动报名，与「被安排」相反。"
+            }
+          ],
+          "answerCheck": "answers=[0,1] 与逐项独立判定一致；0 起始下标，多选 2 项，四选项互异，长度比 1.01（≤1.6）。",
+          "difficultyRationale": "关键推理是「由原句结构判断搭配位置」与「由语境判断语气强度」两种操作并行，其中 urge 的「力劝」与「强迫」之差是本卷唯一必须辨强度而非辨词义的判断点；两个错误项都不是荒谬项，需回原句才能排除。多选不是前四题结论的重排。",
+          "currentKnowledgeUse": "G2/G3（常见搭配与原句词义强弱核对）作用在「由结构定搭配、由语境定语气」两步上。",
+          "estimatedMinutes": 1.5,
+          "verification": "四个选项逐项回词表原句核对；true 集合 {0,1} 与 answers 一致；长度比 1.01。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-12-16-english-141-s0",
+      "kind": "task",
+      "subject": "english",
+      "nodeId": "english-141",
+      "taskId": "h6:english-141#0",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-12-16-english-141-s0-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "6049c2c5f3b4c3f5816a67efc498529e2d34b9c65edd3ac640ac8941c03921c3",
+          "afterHash": "920ca8c896ab78f7be6523d32630036e335e5b5d469fd5370992543ed0527a9c",
+          "problemCategory": "答案由荒谬干扰项排除确定",
+          "changeSummary": "由「开头段的核心功能是什么」的概念复述改为「删掉首段目的句会发生什么」的反事实判断：四个干扰项不再是「用寒暄占满首段」这类一眼荒谬项，而是「理由能否替代请求」「称呼能否交代来意」「格式是否受影响」三种具体误解，必须读素材、分辨目的与理由两种功能才能作答。",
+          "independentSolveAfter": "删去首段目的句后，第二段只陈述「许多学生想晚自习」这一情况，读者须自行反推诉求，故首段点明目的的功能失效、但信件格式与署名未变。正确集合 {2}，与 answers=[2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "能：第二段「许多学生想晚自习」的理由本身已经把钱请求的内容说明白了",
+              "verdict": "false",
+              "why": "错在把理由当成请求：第二段陈述事实与动机，并没有写出「希望延长开放时间」这一诉求。"
+            },
+            {
+              "text": "能：称呼 Dear Mr. Carter 与结尾致谢语已经向来信人交代了来意",
+              "verdict": "false",
+              "why": "错在以为称呼与致谢承载内容：它们是格式与礼貌要素，不表达写信目的。"
+            },
+            {
+              "text": "不能：读者只能从第二段「学生想晚自习」的理由反推意图，首段点明目的的功能失效",
+              "verdict": "true",
+              "why": "正确：删掉首段后只剩理由与请求致谢，读者须反推意图，首段点明目的的功能失效。"
+            },
+            {
+              "text": "不能：删掉首句之后整封信就不再符合英语书信的格式与结构要求",
+              "verdict": "false",
+              "why": "错在把功能失效说成格式失效：称呼、正文、落款俱在，书信格式仍然成立。"
+            }
+          ],
+          "answerCheck": "answers=[2] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.24（≤1.6）。",
+          "difficultyRationale": "关键推理是「区分目的与理由两种段落功能」，并排除「格式／语体受牵连」这一连带误解。四个干扰项都有可辨的逻辑漏洞但不荒谬，不能靠常识排除；必须真的把首段目的句与第二段理由句对照着读，才能判定「理由不能替代请求、格式未受影响」。",
+          "currentKnowledgeUse": "G1（开头段点明目的、全文围绕目的）作用在「功能是否可被理由替代」这一步。",
+          "estimatedMinutes": 1.0,
+          "verification": "逐项回素材便函核对首段目的句与第二段理由句；答案集合 {2} 与 answers 一致；长度比 1.24；sharedText 与 sharedTextId 与首版一致，材料未改。"
+        },
+        {
+          "id": "h6-2026-12-16-english-141-s0-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "5ad0277d4c50590b811a8e9bd1667f903018d7a1e8e1527235c0a2bedeb08916",
+          "afterHash": "b86bd87f13b8b302e2442b3626794149a1bf483b8ca71099e57f45bfcfb771a4",
+          "problemCategory": "答案由措辞对比确定",
+          "changeSummary": "由「称呼与配套做法是什么」的概念题改为「把落款改掉会发生什么」的多选：须同时比对素材里的称呼与落款两处，判断语体、一致性、内容、署名四项哪些变、哪些不变；干扰项不再荒谬。",
+          "independentSolveAfter": "落款由 Yours sincerely 改为 See you：语体由正式转非正式、称呼与落款的正式程度不再一致；信中请求内容不变；写信人仍署名 Li Ming，身份清楚。正确集合 {0,1,3}，与 answers=[0,1,3] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "整封信的语体会从正式变为非正式",
+              "verdict": "true",
+              "why": "正确：Yours sincerely 是正式敬语，See you 是熟人间的随意口吻，落款一换语体随之改变。"
+            },
+            {
+              "text": "称呼 Dear Mr. Carter 与新落款在正式程度上不再一致",
+              "verdict": "true",
+              "why": "正确：头衔加姓氏的称呼是正式信号，与新落款并列后前后正式程度对不上。"
+            },
+            {
+              "text": "收信人会因此无法知道写信人是谁，落款处将不再出现任何名字",
+              "verdict": "false",
+              "why": "错误：落款后仍写着 Li Ming，写信人身份清楚，变化的只是落款的正式程度。"
+            },
+            {
+              "text": "信中所请求的内容（延长考试周开放时间）不会因此改变",
+              "verdict": "true",
+              "why": "正确：落款属收束部分，正文中请求延长开放时间的内容原样保留。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,3] 与逐项独立判定一致；0 起始下标，多选 3 项，四选项互异，长度比 1.30（≤1.6）。",
+          "difficultyRationale": "关键推理是「把一次改动的影响分项拆开」，在语体、一致性、内容、署名四个维度上逐项判断变与不变；最容易误判的是「署名随之失效」与「内容会被改动」两项，必须清楚落款只承担收束与礼貌功能而不承载正文内容。",
+          "currentKnowledgeUse": "G2（称呼与落款的正式程度一致）作用在「语体与一致性的跨段核对」这一步。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐项回素材便函的称呼与落款核对；true 集合 {0,1,3} 与 answers 一致；长度比 1.30。"
+        },
+        {
+          "id": "h6-2026-12-16-english-141-s0-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "3312832e040824ecf98b3c265f030a46a727708830e157db53398cd36edbf960",
+          "afterHash": "05820e1de75641f41dd1f8a1cf8d4d31df88863725bd6c5fc86bbb748b033a54",
+          "problemCategory": "与二轮卷同考点换皮",
+          "changeSummary": "由「I would appreciate it if… 的语体与功能」改为「同一目的的四种写法中哪一句最合适」：四个选项分别是命令式、口语式、通知式与正式委婉式，考生须同时看请求方向与语体层次；与二轮卷 r2-q2（问该句式的适用前提）判分点不同。",
+          "independentSolveAfter": "请求方向为「请延长考试周开放时间」、对象为图书馆负责人、场合为正式书面信：正式委婉式 I would appreciate it if you could consider extending… 语体与方向都吻合；命令式施压、口语式 Hey/any chance 与正式信不匹配、通知式方向相反。正确集合 {3}，与 answers=[3] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "Extend the opening hours during the exam week. Right now.",
+              "verdict": "false",
+              "why": "错在祈使命令口吻并以 Right now 施压，与请求关系不匹配。"
+            },
+            {
+              "text": "Hey, any chance you could open a bit longer during the exam week?",
+              "verdict": "false",
+              "why": "错在口语化：Hey 与 any chance 属朋友间的随意表达，写给不熟的人不合适。"
+            },
+            {
+              "text": "We regret to inform you that the library will not extend its opening hours during the exam week.",
+              "verdict": "false",
+              "why": "错在方向相反：这是通知对方「不延长」，不是提出请求。"
+            },
+            {
+              "text": "I would appreciate it if you could consider extending the opening hours during the exam week.",
+              "verdict": "true",
+              "why": "正确：正式委婉句式提出请求，语体与正式书信的场合一致。"
+            }
+          ],
+          "answerCheck": "answers=[3] 与逐项独立判定一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.18（≤1.6）。",
+          "difficultyRationale": "关键推理是「同时判断目的方向与语体层次」两个维度：只懂语体会在「通知式」上犹豫（它语体正式但方向相反），只懂方向会在「口语式」上犹豫（方向对但语体不符），必须两条一起用才能唯一确定。",
+          "currentKnowledgeUse": "G4（正式请求用委婉句式、语体与目的匹配）作用在「语体层次与请求方向的联合判断」这一步。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐项回素材便函的目的段与语体核对；答案集合 {3} 与 answers 一致；长度比 1.18。"
+        },
+        {
+          "id": "h6-2026-12-16-english-141-s0-q4",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "6e0562370ff17ca13b5c008161ac11a56599e1ebc50899611b3701b25658c52f",
+          "afterHash": "091b1064b9ea45bf31fa06f38f6ca4a7709cf891014a141c28691e20a1a3b280",
+          "problemCategory": "与本卷前四题重复",
+          "changeSummary": "由「第二句的段落功能是什么」的单选升级为「逐段给功能命名」的多选：覆盖三段（目的、理由、请求与致谢），三个正确项须逐段对号入座，错误项改为「只有首段必要、后两段可删」这一实质性误解（原选项为明显荒谬的反驳/私人日程）。",
+          "independentSolveAfter": "首段 I am writing to ask whether… = 目的段；第二句 Many students… = 理由；第三段 = 委婉请求 + 致谢；后两段都不可删。正确集合 {0,1,2}，与 answers=[0,1,2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "首段的 \"I am writing to ask whether…\" 属于目的段",
+              "verdict": "true",
+              "why": "正确：首句用 I am writing to ask… 直接点明要问的事，属目的段。"
+            },
+            {
+              "text": "第二句 \"Many students, myself included…\" 是为请求提供理由",
+              "verdict": "true",
+              "why": "正确：第二句陈述许多学生想在阅览室待晚，是支撑请求的事实与动机。"
+            },
+            {
+              "text": "第三段同时含委婉请求与致谢两个功能",
+              "verdict": "true",
+              "why": "正确：第三段前半是委婉请求，后半是致谢，同段承担两个功能。"
+            },
+            {
+              "text": "全信只有首段是必要内容，后两段都可以删掉而不影响成立",
+              "verdict": "false",
+              "why": "错误：理由段与请求致谢段都是必要成分，删掉后请求既缺支撑也无诉求。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2] 与逐项独立判定一致；0 起始下标，多选 3 项，四选项互异，长度比 1.26（≤1.6）。",
+          "difficultyRationale": "关键推理是「逐段对号入座并判断各段必要性」，三个正确项分别对应三段的不同功能，错误项则要求看清「必要成分」与「可有可无」的差别；不是把本卷前几题的结论重排一遍，而是把素材的三段结构整体映射到功能名上。",
+          "currentKnowledgeUse": "G1/G3（目的、段落功能）作用在「逐段功能命名与必要性判断」这一步。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐项回素材便函三段核对；true 集合 {0,1,2} 与 answers 一致；长度比 1.26。"
+        },
+        {
+          "id": "h6-2026-12-16-english-141-s0-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "7209647c7bf60715f4a05879f20d740165a3621eef735095314fc6f46cde8fef",
+          "afterHash": "e451eed65aec09000d14389fd9c81722096c6410f429d9f0a1022fa4603bed3b",
+          "problemCategory": "概念清单式多选",
+          "changeSummary": "换掉多选内容：不再复述本卷 q1/q2/q3 的结论，改为四条需要动笔才能判的写作做法——理由是否可核查、多请求如何处理、结尾替换是否仍合语体、以及「预设对方已知」这一不实铺垫；错误项不再是「可以编造截止日期」这类一眼荒谬项。",
+          "independentSolveAfter": "理由可核查 ✓、两请求应分主次 ✓、结尾可换 Looking forward to your reply 且语体一致 ✓、强调「你早就知道」属不实铺垫 ✗。正确集合 {0,1,2}，与 answers=[0,1,2] 一致。",
+          "optionTruthAfter": [
+            {
+              "text": "请求理由宜具体到可核查的事实或情况",
+              "verdict": "true",
+              "why": "正确：素材第二段陈述许多学生想在阅览室待晚，正是可核查的理由，理由越具体请求越站得住。"
+            },
+            {
+              "text": "若信中有两处请求，应先分出主次或合并成一处表述",
+              "verdict": "true",
+              "why": "正确：应用文篇幅短，两诉求并列而无轻重会让对方无从下手。"
+            },
+            {
+              "text": "结尾的 Thank you for your time 可换成 Looking forward to your reply，语体仍然一致",
+              "verdict": "true",
+              "why": "正确：两句都是正式书面收束表达，与称呼的正式程度一致，替换后语体不变。"
+            },
+            {
+              "text": "在信中强调「你早就知道这件事」就能让请求更有分量",
+              "verdict": "false",
+              "why": "错误：对方从未被告知过此事，预设其已知属不实铺垫，会削弱而不是加强请求的分量。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2] 与逐项独立判定一致；0 起始下标，多选 3 项，四选项互异，长度比 1.28（≤1.6）。",
+          "difficultyRationale": "关键推理是「站在写作与收信人立场上判断每条做法是否可用」，其中「Looking forward to your reply 能否替换 Thank you for your time」要求辨语体层次，「你早就知道」要求识别预设前提不成立；四项都不是查表可得，必须真的比对素材的语体与信息前提。",
+          "currentKnowledgeUse": "G1/G4（目的、语体与段落功能在写作层面的应用）作用在「判断做法是否服务于目的且与语体一致」这一步。",
+          "estimatedMinutes": 1.5,
+          "verification": "四项逐条回素材便函与写作规范核对；true 集合 {0,1,2} 与 answers 一致；长度比 1.28。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2026-11-27-cpp-077-s0",
+      "kind": "task",
+      "subject": "cpp",
+      "nodeId": "cpp-077",
+      "taskId": "h6:cpp-077#0",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-11-27-cpp-077-s0-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "0013f8fd9151ea148300dafb63290046514c9dcf6a3e6e27deece1998c9e2c3d",
+          "afterHash": "3541e7203a684906505e0b1f8dc04fbfb4338cecc51c33a02f0834f4e564535b",
+          "problemCategory": "答案由代码字面暴露",
+          "changeSummary": "由「make_unique<int>(5) 的输出是 5」改为「所有权移交给 q 之后 p 的状态与解引用后果」：四个干扰项覆盖「不能移动」「仍能解引用」「空指针解引用得 0」三种具体误解，须先理解移动语义才能判定行为类别。",
+          "independentSolveAfter": "auto q=std::move(p) 编译通过；移动后 p 为 nullptr（实测 p_null=1），*q 输出 5；解引用 *p 属解引用空指针，为未定义行为，实测该程序在第二句处以访问冲突（退出码 -1073741819）终止。",
+          "optionTruthAfter": [
+            {
+              "text": "编译不通过：unique_ptr 不允许被移动，只能留在原变量上使用",
+              "verdict": "false",
+              "why": "错在 unique_ptr 支持移动构造，程序可正常编译（实编译通过，无警告）。"
+            },
+            {
+              "text": "编译通过，先输出 5；随后解引用 *p 属未定义行为，因为 p 已被转移为空指针",
+              "verdict": "true",
+              "why": "正确：移动后 p 变为 nullptr，*q 输出 5，*p 是解引用空指针，属未定义行为。"
+            },
+            {
+              "text": "编译通过并输出 5 5：对象仍由 q 持有，p 也照样能解引用取值",
+              "verdict": "false",
+              "why": "错在忽略移动后 p 已被置空，p 不再拥有该对象，不能再解引用取值。"
+            },
+            {
+              "text": "编译通过并输出 5 0：解引用空指针会得到整数值 0，不会有别的后果",
+              "verdict": "false",
+              "why": "错在把解引用空指针当成取值运算，空指针解引用是未定义行为而非读出 0。"
+            }
+          ],
+          "answerCheck": "answers=[1] 与实编译运行结果一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.29（≤1.6）。",
+          "difficultyRationale": "关键推理是「所有权转移后原变量的状态」与「空指针解引用的行为类别」，两项都要先懂 unique_ptr 的独占与移动语义才能作答；最容易误选的是「输出 5 5」和「输出 5 0」——前者以为对象仍被两个指针共享，后者把未定义行为当成有确定取值。不背结论、只按字面读代码就会选错。",
+          "currentKnowledgeUse": "G1/G2（make_unique 与 unique_ptr 的独占管理、离开作用域自动释放）作用在「移动后 p 的状态」这一步。",
+          "estimatedMinutes": 2.0,
+          "verification": "g++ 8.1.0；命令 g++ -std=c++17 -Wall -Wextra build/p2r41/t1_move.cpp -o t1_move.exe 与 g++ -std=c++17 -Wall -Wextra build/p2r41/t1b_null_deref.cpp -o t1b_null_deref.exe，均编译通过（exit 0）；t1_move 运行输出 q=5 p_null=1；t1b_null_deref 在解引用 *p 处以访问冲突终止（退出码 -1073741819）。本机 g++ 未提供 -lasan，未能做 sanitizer 复核。"
+        },
+        {
+          "id": "h6-2026-11-27-cpp-077-s0-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "3d69c4bb8b211e5fed6ce36d587f47ae23b04a899eb270c2dc31ac488a0b9646",
+          "afterHash": "fbf11bbb91c85aec4baca1530955f1cf0a43ea647742a01319748af228283abb",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「释放时点的定义复述」改为「用析构函数把释放时点做成可观测量」：给 T 加析构打印，输出序列直接显示对象在哪个花括号处被销毁，四个选项是四段可能输出，答对必须真正推演作用域与析构的对应。",
+          "independentSolveAfter": "实编译运行输出为 in bye out：p 与 T 都在内层作用域，内层花括号结束时 p 析构并触发 T 的析构打印 bye，随后 main 打印 out。",
+          "optionTruthAfter": [
+            {
+              "text": "in bye out",
+              "verdict": "true",
+              "why": "正确：in（进入内层作用域）→ bye（内层作用域结束时 T 析构）→ out（main 继续执行）。"
+            },
+            {
+              "text": "in out bye",
+              "verdict": "false",
+              "why": "错在把释放推迟到 main 结束：内层作用域已在大括号处结束，p 在那里就析构。"
+            },
+            {
+              "text": "in out",
+              "verdict": "false",
+              "why": "错在以为 make_unique 创建的对象不会自动析构，与「离开作用域自动释放」相反。"
+            },
+            {
+              "text": "bye in out",
+              "verdict": "false",
+              "why": "错在把析构当成构造时发生，构造阶段没有任何输出。"
+            }
+          ],
+          "answerCheck": "answers=[0] 与实编译运行输出逐字一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.14（≤1.6）。",
+          "difficultyRationale": "关键推理是「把抽象的离开作用域自动释放落到可观察的打印顺序上」，必须自己排出一句输出发生在哪一步；三个错项分别对应把释放推后、以为不释放、混淆构造与析构，都不是靠背诵一句话能排除的。",
+          "currentKnowledgeUse": "G2/G3（离开作用域自动释放、局部自动对象随作用域销毁）作用在「析构发生在哪个花括号」这一步。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ 8.1.0；g++ -std=c++17 -Wall -Wextra build/p2r41/t2_dtor_scope.cpp -o t2_dtor_scope.exe 编译通过（exit 0），运行输出 in bye out，与答案逐字一致。"
+        },
+        {
+          "id": "h6-2026-11-27-cpp-077-s0-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "839e3b4f40c7565b639b225e7aab549898cf58b2f277abfe17c328d14ebf0eca",
+          "afterHash": "fa4eebbf4c38c1643212ddf4f8ba6e4daf54916dc002f55c1817c177dfe0c9d4",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「局部自动对象生存期的定义复述」改为「构造与析构的顺序追踪」：T 的构造函数与析构函数都带打印，四个选项是四串候选输出，答对必须按作用域嵌套推出完整时序，含 main 结束时的最后一次析构。",
+          "independentSolveAfter": "实编译运行输出为 ctor 1 ctor 2 dtor 2 dtor 1：main 建 T(1)，内层作用域建 T(2)，内层作用域结束析构 T(2)，main 结束析构 T(1)。",
+          "optionTruthAfter": [
+            {
+              "text": "ctor 1 dtor 1 ctor 2 dtor 2",
+              "verdict": "false",
+              "why": "错在把 p 的析构提前：p 属于 main 的作用域，析构发生在 main 结束时。"
+            },
+            {
+              "text": "ctor 1 ctor 2 dtor 2",
+              "verdict": "false",
+              "why": "错在漏掉 main 结束时 T(1) 的析构，程序结束前不会少这一次 dtor。"
+            },
+            {
+              "text": "ctor 1 ctor 2 dtor 2 dtor 1",
+              "verdict": "true",
+              "why": "正确：ctor 1 → ctor 2 → 内层作用域结束时 dtor 2 → main 结束时 dtor 1。"
+            },
+            {
+              "text": "ctor 1 ctor 2 dtor 1 dtor 2",
+              "verdict": "false",
+              "why": "错在把析构顺序颠倒：后创建的内层对象 q 先析构。"
+            }
+          ],
+          "answerCheck": "answers=[2] 与实编译运行输出逐字一致；0 起始下标，单选恰 1 项，四选项互异，长度比 1.16（≤1.6）。",
+          "difficultyRationale": "关键推理是「按作用域嵌套推出构造/析构的完整时序」，四个候选输出只在析构次序与是否漏项上不同，必须真的排出时序才能区分；只背「离开作用域自动释放」这一句仍可能把 main 末尾那次析构漏掉。",
+          "currentKnowledgeUse": "G2（离开作用域自动释放）与 G3（局部自动对象随作用域销毁）作用在「按嵌套作用域排时序」这一步。",
+          "estimatedMinutes": 2.0,
+          "verification": "g++ 8.1.0；g++ -std=c++17 -Wall -Wextra build/p2r41/t3_order.cpp -o t3_order.exe 编译通过（exit 0），运行输出 ctor 1 ctor 2 dtor 2 dtor 1，与答案逐字一致。"
+        },
+        {
+          "id": "h6-2026-11-27-cpp-077-s0-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "33e10edf1eba09971e403484af2c607d8daaf1049b826be496d15f20b32c5713",
+          "afterHash": "daff444be757b306b8db278d3ba38d03f51f11c3aafd41b32c0e84d665049c17",
+          "problemCategory": "干扰项无错因路径",
+          "changeSummary": "由「内存与生命周期概念清单多选」改为「四段代码归类到错误类别」：泄漏、释放后使用、返回局部地址、重复释放四类后果互斥，答对须分清「没释放」与「释放后乱用」；首版里无错因路径的干扰项一并清除。",
+          "independentSolveAfter": "片段 int* p=new int(5); p=new int(6); 为泄漏：程序运行结果确定（实测输出 *p=6，程序正常结束），只是第一个 int 无人释放；另三段分别为 use-after-free、返回局部地址后解引用、重复释放，均属未定义行为（其中 use-after-free 实测打印出垃圾值 16066736）。",
+          "optionTruthAfter": [
+            {
+              "text": "int* p=new int(5); delete p; 随后再写 std::cout<<*p;",
+              "verdict": "false",
+              "why": "错在这是释放后使用：对象已销毁，*p 无可依赖结果（实测为垃圾值 16066736），属未定义行为。"
+            },
+            {
+              "text": "int* f(){ int t=1; return &t; } 调用方解引用 f() 的返回值",
+              "verdict": "false",
+              "why": "错在 t 随函数返回而销毁，返回并解引用其地址是悬空访问，属未定义行为。"
+            },
+            {
+              "text": "int* p=new int(5); delete p; delete p;",
+              "verdict": "false",
+              "why": "错在对同一对象重复释放，属未定义行为而不是泄漏。"
+            },
+            {
+              "text": "int* p=new int(5); p=new int(6); 原指针被覆盖，程序结束时仍未 delete",
+              "verdict": "true",
+              "why": "正确：指针被覆盖后原对象无人释放，内存泄漏，但程序运行结果仍然确定。"
+            }
+          ],
+          "answerCheck": "answers=[3] 与逐段实编译复核一致；0 起始下标，单选恰 1 项，四选项互异，长度比 0.97（≤1.6）。",
+          "difficultyRationale": "关键推理是「把四个片段分别归到泄漏 / use-after-free / 悬空访问 / 重复释放四类后果」，其中泄漏与未定义行为的边界是真实易错处：很多同学把「内存没释放」一律当成 UB；必须记住泄漏时程序行为仍确定、只是资源没还，而释放后使用、重复释放、访问已销毁对象才是 UB。",
+          "currentKnowledgeUse": "G4（两条禁令：不返回局部变量地址、不重复 delete）作用在「把禁令与错误类别对上号」这一步；G3 作用在「局部对象离开作用域即销毁」这一判据上。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ 8.1.0；g++ -std=c++17 -Wall -Wextra build/p2r41/t4a_leak.cpp -o t4a_leak.exe 编译通过、运行输出 leak-case still defined, *p=6 且正常结束；g++ -std=c++17 -Wall -Wextra build/p2r41/t4b_uaf.cpp -o t4b_uaf.exe 编译通过、运行打印 16066736（释放后使用的结果不可依赖）。"
+        },
+        {
+          "id": "h6-2026-11-27-cpp-077-s0-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "c42c0206e6f8a159c36c551a280405dc29e32c69fb3443721ed6f46a2533122d",
+          "afterHash": "d0c0bc175b4f786f29a00d282b44ca3faf6287d767fd52f61547ee6b7357cb8b",
+          "problemCategory": "概念清单式多选",
+          "changeSummary": "多选内容换掉：不再复述首版「离开作用域释放／两条禁令」的结论，改为考 get() 与 release() 对所有权的影响、以及「析构释放 ≠ 立即归还操作系统」这一边界；错误项改为「移动后两个指针共同管理」的误解。",
+          "independentSolveAfter": "实测：get() 之后 p 仍非空且对象仍活（raw=5），释放责任仍在 p；release() 之后 p==nullptr 为真而地址仍可取值（rel=5），释放责任转移给调用者；unique_ptr 析构释放对象但只保证归还给分配器。正确集合 {0,1,2}。",
+          "optionTruthAfter": [
+            {
+              "text": "p.get() 取得所管对象的地址，但释放责任仍留在 p 身上",
+              "verdict": "true",
+              "why": "正确：get() 只借出地址，对象的释放责任仍在 p 身上。"
+            },
+            {
+              "text": "调用 p.release() 后，p 不再拥有该对象，释放责任转移到调用者",
+              "verdict": "true",
+              "why": "正确：release() 交出所有权并把 p 置空，此后释放责任转移给调用者。"
+            },
+            {
+              "text": "unique_ptr 析构时会释放所管对象，但内存是归还给分配器，不保证立即归还操作系统",
+              "verdict": "true",
+              "why": "正确：析构确实释放所管对象，但释放是交还给分配器，不保证立即归还操作系统。"
+            },
+            {
+              "text": "把一个 unique_ptr 移交给另一个 unique_ptr 之后，两个指针会共同管理同一个对象",
+              "verdict": "false",
+              "why": "错误：unique_ptr 独占所有权，移动后原指针被置空，不存在两个所有者共同管理同一对象。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2] 与实编译运行结果一致；0 起始下标，多选 3 项，四选项互异，长度比 0.93（≤1.6）。",
+          "difficultyRationale": "关键推理是「区分借用地址（get）与交出所有权（release）」并把「释放」的含义限定到「交还分配器」；错误项利用「两个指针共同管理」的误解，比首版「delete 后还能用」这类明显错误项更需要辨析所有权语义。",
+          "currentKnowledgeUse": "G1/G2（make_unique 与 unique_ptr 的独占管理、自动释放）作用在「get 与 release 对所有权的影响」这一步；G4 的两条禁令在错误项的辨析中被反用。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ 8.1.0；g++ -std=c++17 -Wall -Wextra build/p2r41/t5_get_release.cpp -o t5_get_release.exe 编译通过（exit 0），运行输出 raw=5 rel=5 null=1，与解析一致。"
+        }
+      ]
+    },
+    {
+      "dir": "drafts/quiz-rework/cpp/cpp-078.json",
+      "kind": "node",
+      "subject": "cpp",
+      "nodeId": "cpp-078",
+      "taskId": "",
+      "revisionBefore": 0,
+      "revisionAfter": 0,
+      "questions": [
+        {
+          "id": "cpp-078-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "e27961598d2642d135fedfe94eaeb3db6ff5014f0ab7f9b2ae50556256eacdd8",
+          "afterHash": "8ba877eafe3fbc623d9f2f343858a93d533bac287091c785ecdf8e4e8deb4ea0",
+          "problemCategory": "与任务卷同构换皮",
+          "changeSummary": "由「缺基例导致栈溢出」改为「补上基例后 f(4) 的返回值」：基例写成 return 2（不是 0、也不是 1），三个错项分别对应漏乘基例值、把基例读成 0、把基例值乘两遍，三个数值都能按明确的错误路径算出来；原题与任务卷 h6-2026-12-03-cpp-078-s0 的 q4（删去基例后会怎样）不再同构。",
+          "independentSolveAfter": "f(4) = 4×3×2×1×f(0) = 4×3×2×1×2 = 48；实测 g++ -std=c++17 -Wall -Wextra 编译运行输出 f(4)=48。错值：24 = 4×3×2×1（漏掉基例值）、0 = 4×3×2×1×0（基例读成 0）、96 = 4×3×2×1×2×2（基例值乘两遍）。",
+          "optionTruthAfter": [
+            {
+              "text": "48：4×3×2×1 再乘上基例那一层返回的 2",
+              "verdict": "true",
+              "why": "正确：4×3×2×1×f(0)，而 f(0) 返回 2，故 4×3×2×1×2 = 48（实编译输出 48）。"
+            },
+            {
+              "text": "24：只乘到 4×3×2×1，漏掉基例返回的 2",
+              "verdict": "false",
+              "why": "错在把基例那一层的返回值漏出乘积：4×3×2×1 = 24。"
+            },
+            {
+              "text": "0：以为基例 n==0 时返回 0，把乘积最后一步乘成 0",
+              "verdict": "false",
+              "why": "错在读错基例的值，基例写的是 return 2：4×3×2×1×0 = 0。"
+            },
+            {
+              "text": "96：把基例返回的 2 在乘积里乘了两遍",
+              "verdict": "false",
+              "why": "错在多乘了一次基例值：4×3×2×1×2×2 = 96。"
+            }
+          ],
+          "answerCheck": "answers=[0] 与实编译输出一致；单选恰 1 项、四选项互异、下标 0 起始；选项最长 28 字符、最短 22 字符（≤2.2 倍）。",
+          "difficultyRationale": "关键推理是「把递归展开式写完整并把基例值代入最后一步相乘」，只记得基例通常写 1 的人会顺手算成 24 或 96；三个错项都对应一条具体的算术错误路径，可复算。",
+          "currentKnowledgeUse": "递归展开与基例返回值的代入是本题的当前知识落点。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ 8.1.0；g++ -std=c++17 -Wall -Wextra build/p2r41/t6_factorial.cpp -o t6_factorial.exe 编译通过（exit 0），运行输出 f(4)=48。"
+        },
+        {
+          "id": "cpp-078-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "24b6456c67601c8995b3ad92df4dc13cd4bc357908845d5610cc6dc6bde2d884",
+          "afterHash": "1cea3b0b147b360b33f93c22ca656f962dda5aae1e4a9ebc13e104683206bdb0",
+          "problemCategory": "与任务卷同型换皮",
+          "changeSummary": "由「识别出递归不会终止」改为「四选一的设计题：哪种改法既能终止又能算出 1+2+…+n」：四个选项都是改法，必须同时考虑基例与递推方向两处，并检查算出的量对不对；与本卷 q1、任务卷 h6-2026-12-25-cpp-078-r2 的 q2/q5 都不再同型。",
+          "independentSolveAfter": "正确改法 f(n-1)+n 且基例 n==0 返回 0：实测 n=5 返回 15（1+2+3+4+5）。方向背离基例的两种改法：实参单调增大，模拟十万层仍未命中基例 0。去掉基例改乘法的改法：实测 n=5 返回 0，既不终止成求和也不是 15。",
+          "optionTruthAfter": [
+            {
+              "text": "递归调用改成 return f(n + 1) + n，基例保持 n==0 返回 0",
+              "verdict": "false",
+              "why": "错在方向背离基例：实参变成 n+1，离基例 0 越来越远，十万层仍未命中，递归不终止。"
+            },
+            {
+              "text": "去掉基例，改为 return n * f(n - 1)，调用前先判断 n > 0",
+              "verdict": "false",
+              "why": "错在两处：乘法不是求和（实测 n=5 得 0 而非 15），且 n 减到 0 后仍会继续递归成负数。"
+            },
+            {
+              "text": "递归调用改成 return f(n - 1) + n，基例 n==0 时返回 0",
+              "verdict": "true",
+              "why": "正确：基例给出空和 0，递归步把规模减一并加上本层 n，实测 n=5 得 15。"
+            },
+            {
+              "text": "基例改成 if (n == 0) return n;，递归调用仍写成 f(n + 1)",
+              "verdict": "false",
+              "why": "错在只改基例没改方向：实参仍越走越远，同样不终止。"
+            }
+          ],
+          "answerCheck": "answers=[2] 与实编译复核一致；单选恰 1 项、四选项互异、下标 0 起始；选项长度 30–33 字符（≤2.2 倍）。",
+          "difficultyRationale": "关键推理是「终止性」与「算得对不对」两条同时成立：只看终止会选中去掉基例改乘法的写法（它其实也终止，但算的不是和），只看结果会忽略方向背离基例那两种改法不终止。必须把基例、递推方向、递推量三处一起核对。",
+          "currentKnowledgeUse": "基例与「向基例推进」的递推设计是本题的当前知识落点。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ 8.1.0；g++ -std=c++17 -Wall -Wextra build/p2r41/t9_sum_variants.cpp -o t9_sum_variants.exe 编译通过（exit 0），运行输出 variant1(5)=15、variant4(5)=0、variant2/3 的实参自 5 起每层加一，十万层后仍未命中基例 0。"
+        },
+        {
+          "id": "cpp-078-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "69db24e4db703c0a7db2ece42d6ce92e398ce09daad6551029fd8f962b689d13",
+          "afterHash": "3eae909d8353745fce407dc7b595157d8c64a704b137aa1d1db4c4ac540fa68b",
+          "problemCategory": "概念清单式多选",
+          "changeSummary": "由「递归与调用栈的四条结论清单」改为「给定 t(4) 后逐条算出栈深、调用次数与返回值」的多选：三个正确项都必须真的推一遍（栈深含基例层 5、调用次数 5、返回值 15），错误项只错在「删基例会不会编译失败」这一处判断上；与本卷 a2（由栈帧数反推 k）判分点不同。",
+          "independentSolveAfter": "t(0)=0、t(1)=1、t(2)=3、t(3)=7、t(4)=15；调用链 t(4)→t(3)→t(2)→t(1)→t(0) 共 5 层，同时存在的栈帧最多 5 个，调用次数 5 次。实测（带调用计数与深度计数的同构程序）输出 t(4)=15 calls=5 maxFrames=5。",
+          "optionTruthAfter": [
+            {
+              "text": "调用 t(4) 期间同时存在的 t 栈帧最多为 5 个（含基例层）",
+              "verdict": "true",
+              "why": "正确：最深时 t(4)…t(0) 这 5 个栈帧同时存在，实测 maxFrames=5。"
+            },
+            {
+              "text": "计算 t(4) 一共发生 5 次 t 调用（基例也计一次）",
+              "verdict": "true",
+              "why": "正确：链上每个实参只调用一次且基例也计一次，实测 calls=5。"
+            },
+            {
+              "text": "t(4) 的返回值为 15（逐层算得 0→1→3→7→15）",
+              "verdict": "true",
+              "why": "正确：逐层 0→1→3→7→15，实测 t(4)=15。"
+            },
+            {
+              "text": "把函数体改成 return 2 * t(n - 1) + 1 并删去基例后，程序会编译失败",
+              "verdict": "false",
+              "why": "错误：删掉基例后代码仍合法，编译不会失败，只会在运行期耗尽调用栈。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2] 与实编译输出一致；多选 3 项、四选项互异、下标 0 起始；选项长度 25–36 字符（≤2.2 倍）。",
+          "difficultyRationale": "关键推理是「把栈深、调用总次数、返回值分开算，并且都把基例层计入」，三者数值相同（都是 5、5、15 中的不同量）容易混作一谈；错误项只错在编译期判断这一处，不难但必须自己区分编译期与运行期。",
+          "currentKnowledgeUse": "调用栈帧、调用次数与递归返回值三者的分别计算是本题的当前知识落点。",
+          "estimatedMinutes": 1.5,
+          "verification": "g++ 8.1.0；g++ -std=c++17 -Wall -Wextra build/p2r41/t7_t_count.cpp -o t7_t_count.exe 编译通过（exit 0），运行输出 t(4)=15、t(4)=15 calls=5 maxFrames=5。"
+        },
+        {
+          "id": "cpp-078-a1",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "6fe0b9cac30dacb0f5bdcb5280993c73e6eda56264aef53dfb7dc7fb62e68cee",
+          "afterHash": "6fe0b9cac30dacb0f5bdcb5280993c73e6eda56264aef53dfb7dc7fb62e68cee",
+          "problemCategory": "多步有依赖计算",
+          "changeSummary": "不改：本题要求同时算出斐波那契递归的返回值与调用总次数（5 与 15），两个干扰项各自对应一条可算的错误路径（把调用次数停在 f(4)、把返回值当 8），经实编译复核答案与解析一致，难度已达中等，且与本卷 a4（f(6) 的返回值、调用次数与栈深）判分点不同。",
+          "independentSolveAfter": "f(0)=0、f(1)=1，f(2)=1、f(3)=2、f(4)=3、f(5)=5；调用次数 C(0)=C(1)=1，C(2)=3、C(3)=5、C(4)=9、C(5)=15。实编译运行输出 5 15。",
+          "optionTruthAfter": [
+            {
+              "text": "5 9",
+              "verdict": "false",
+              "why": "错在把调用次数停在 f(4) 的 9 次。"
+            },
+            {
+              "text": "8 15",
+              "verdict": "false",
+              "why": "错在把 f(5) 当成 8，误用了从 1 开始的斐波那契数列。"
+            },
+            {
+              "text": "5 15",
+              "verdict": "true",
+              "why": "正确：f(5)=5，调用次数 15，实编译输出 5 15。"
+            },
+            {
+              "text": "8 9",
+              "verdict": "false",
+              "why": "错在返回值与调用次数两项都算错。"
+            }
+          ],
+          "answerCheck": "answers=[2] 与实编译输出一致；单选恰 1 项、四选项互异；题目对象逐字未改，beforeHash 与 afterHash 相同。",
+          "difficultyRationale": "关键推理是「返回值与调用总次数分别统计」，重复子问题使调用次数（15）远多于不同子问题数（6 个），难度已到位。",
+          "currentKnowledgeUse": "递归调用次数统计与返回值计算是本题的当前知识落点。",
+          "estimatedMinutes": 1.5,
+          "verification": "阶段一已用 g++ -std=c++17 -Wall -Wextra 实编译运行，输出 5 15 与答案一致；本轮逐项复核未发现错误，题目对象逐字未改。"
+        },
+        {
+          "id": "cpp-078-a2",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "41ef10c828d3d649674e153e52032c294422f1548e19d5a7aa8ff781fc631574",
+          "afterHash": "41ef10c828d3d649674e153e52032c294422f1548e19d5a7aa8ff781fc631574",
+          "problemCategory": "推断",
+          "changeSummary": "不改：本题要求由「同时存在的栈帧数」反推 k（k+1=7 得 k=6），三个错项分别对应漏掉基例层、把层数直接当 k 等可算路径，经实编译复核答案与解析一致，难度已达中等。",
+          "independentSolveAfter": "g(k) 的调用链 g(k)→…→g(0) 共 k+1 层，k+1=7 得 k=6；阶段一以带深度计数的同构程序实测 maxFrames=k+1（k=6 时为 7）。",
+          "optionTruthAfter": [
+            {
+              "text": "5",
+              "verdict": "false",
+              "why": "错在漏掉 g(0) 这一基例层，k=5 只能对应 6 个栈帧。"
+            },
+            {
+              "text": "7",
+              "verdict": "false",
+              "why": "错在把层数直接当成 k，k=7 对应 8 个栈帧。"
+            },
+            {
+              "text": "8",
+              "verdict": "false",
+              "why": "错在把层数直接当成 k，k=8 对应 9 个栈帧。"
+            },
+            {
+              "text": "6",
+              "verdict": "true",
+              "why": "正确：k+1=7 得 k=6。"
+            }
+          ],
+          "answerCheck": "answers=[3] 与复算一致；单选恰 1 项、四选项互异；题目对象逐字未改，beforeHash 与 afterHash 相同。",
+          "difficultyRationale": "关键推理是「由同时存在的栈帧数反推实参」，须把基例层算进去才能定出 k；难度已到位。",
+          "currentKnowledgeUse": "调用栈深与递归层数的对应关系是本题的当前知识落点。",
+          "estimatedMinutes": 1.5,
+          "verification": "阶段一以 g++ -std=c++17 -Wall -Wextra 实测 maxFrames=k+1；本轮逐项复核未发现错误，题目对象逐字未改。"
+        },
+        {
+          "id": "cpp-078-a3",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "3b41347baac6bb4ba08e8518b0930089f916f8123e95a1ddc2fbff026df323ac",
+          "afterHash": "3b41347baac6bb4ba08e8518b0930089f916f8123e95a1ddc2fbff026df323ac",
+          "problemCategory": "条件辨析",
+          "changeSummary": "不改：本题要求在递归二分里判断两处区间端点的填法，三个错项各自对应「区间不缩小」的具体机制（lo=hi=1 时 mid=lo 导致区间原地不动），经实编译复核答案与解析一致，难度已达中等。",
+          "independentSolveAfter": "a[mid] < target 时目标只可能在 mid 右侧，左端填 mid+1；a[mid] > target 时右端填 mid-1。阶段一以设深度上限的同构程序实测：mid+1/mid-1 正常返回，其余三种填法均触深度上限不终止。",
+          "optionTruthAfter": [
+            {
+              "text": "mid + 1 与 mid - 1",
+              "verdict": "true",
+              "why": "正确：两处都排除已判定不等的 mid，区间长度严格减小。"
+            },
+            {
+              "text": "mid 与 mid",
+              "verdict": "false",
+              "why": "错在区间可能原地不动：hi=lo+1 时 mid=lo，走 search(mid, hi) 就是 search(lo, hi)，无限重复。"
+            },
+            {
+              "text": "mid + 1 与 mid",
+              "verdict": "false",
+              "why": "错在向左分支保留了已判定不等的 mid，最坏情况下区间不缩小。"
+            },
+            {
+              "text": "mid 与 mid - 1",
+              "verdict": "false",
+              "why": "错在向右分支犯同样的错误，区间不严格缩小则递归不终止。"
+            }
+          ],
+          "answerCheck": "answers=[0] 与实测一致；单选恰 1 项、四选项互异；题目对象逐字未改，beforeHash 与 afterHash 相同。",
+          "difficultyRationale": "关键推理是「每层区间必须严格缩小」，并能用 lo=0、hi=1 的边界推出哪一种填法会原地不动；难度已到位。",
+          "currentKnowledgeUse": "递归终止条件与区间收缩是本题的当前知识落点。",
+          "estimatedMinutes": 1.5,
+          "verification": "阶段一以 g++ -std=c++17 -Wall -Wextra 实测四种填法的终止性；本轮逐项复核未发现错误，题目对象逐字未改。"
+        },
+        {
+          "id": "cpp-078-a4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "d973b991dbfece170a8de28ac3273d93aaeb69e901d42580e241d233e7e6ab9c",
+          "afterHash": "276fabe7d3c27083c6177c531c7a6745818884d3bc535e24a1d2671ea02c472b",
+          "problemCategory": "与本卷 a1 同构换数字",
+          "changeSummary": "由「f(4) 的值、调用次数与栈深」改为「f(6) 的值、调用次数与栈深」：与同卷 a1（f(5) 的值与调用次数）错开数值并把栈深纳入考查，错误项改为「栈深 25」，让调用次数 25 与栈深 6 在同一题内对照，逼出「调用次数 ≠ 栈深」这一区分。",
+          "independentSolveAfter": "f(0)=f(1)=1，f(2)=2、f(3)=3、f(4)=5、f(5)=8、f(6)=13；调用次数 C(0)=C(1)=1，C(2)=3、C(3)=5、C(4)=9、C(5)=17、C(6)=25；栈深走最长链 f(6)→f(5)→f(4)→f(3)→f(2)→f(1) 为 6 层。实测输出 f(6)=13 calls=25 maxFrames=6。",
+          "optionTruthAfter": [
+            {
+              "text": "f(6) 的值为 13",
+              "verdict": "true",
+              "why": "正确：f(6)=13，实编译输出一致。"
+            },
+            {
+              "text": "计算 f(6) 共发生 25 次 f 调用",
+              "verdict": "true",
+              "why": "正确：C(6)=1+C(5)+C(4)=1+17+9=25，实测 calls=25。"
+            },
+            {
+              "text": "f 是尾递归，编译器保证不增加栈深",
+              "verdict": "false",
+              "why": "错误：递归调用之后还要做加法，并非尾调用；且 C++ 标准不保证尾调用优化。"
+            },
+            {
+              "text": "f(6) 的调用栈最大深度为 25",
+              "verdict": "false",
+              "why": "错误：把调用总次数当成栈深，最长链只有 6 层，实测 maxFrames=6。"
+            }
+          ],
+          "answerCheck": "answers=[0,1] 与实编译输出一致；多选 2 项、四选项互异、下标 0 起始；选项长度 11–19 字符（≤2.2 倍）。",
+          "difficultyRationale": "关键推理是「返回值、调用总次数、栈深三个量分别算出并互相区分」；选项把 25 与 6 放在同一题里对照，若不区分「重复展开的次数」与「同时存在的层数」就会误判错误项。只背斐波那契数列无法作答。",
+          "currentKnowledgeUse": "调用栈深、调用总次数与返回值的分别计算是本题的当前知识落点。",
+          "estimatedMinutes": 2.0,
+          "verification": "g++ 8.1.0；g++ -std=c++17 -Wall -Wextra build/p2r41/t8_fib6.cpp -o t8_fib6.exe 编译通过（exit 0），运行输出 f(6)=13、f(6)=13 calls=25 maxFrames=6。"
+        },
+        {
+          "id": "cpp-078-c1",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "6b237ad2fc712eb8bbe3e3009bc2c5ea89d69c403aa65e3465e9aeea25fa2724",
+          "afterHash": "6b237ad2fc712eb8bbe3e3009bc2c5ea89d69c403aa65e3465e9aeea25fa2724",
+          "problemCategory": "执行追踪",
+          "changeSummary": "不改：本题要求区分递归的下行累加与回溯自减两个阶段，引用参数使两阶段落在同一个对象上；错项 10（漏回溯自减）、4（漏累加）、0（以为引用参数被重置）各自对应一条可算路径，经实编译复核答案与解析一致。",
+          "independentSolveAfter": "下行 acc 累加 4、3、2、1 得 10；回溯时每层再 acc-=1 共 4 次，10−4=6；实编译运行输出 6。",
+          "optionTruthAfter": [
+            {
+              "text": "10",
+              "verdict": "false",
+              "why": "错在只算了下行累加，漏掉回溯阶段的四次自减。"
+            },
+            {
+              "text": "6",
+              "verdict": "true",
+              "why": "正确：10−4=6，实编译输出 6。"
+            },
+            {
+              "text": "4",
+              "verdict": "false",
+              "why": "错在只看到四次自减，漏掉累加。"
+            },
+            {
+              "text": "0",
+              "verdict": "false",
+              "why": "错在以为 acc 在递归返回时被重置，引用参数始终绑定同一个 s。"
+            }
+          ],
+          "answerCheck": "answers=[1] 与实编译输出一致；单选恰 1 项、四选项互异；题目对象逐字未改，beforeHash 与 afterHash 相同。",
+          "difficultyRationale": "关键推理是「递归分下行与回溯两阶段，且引用参数让两阶段改的是同一个对象」，需要逐层追踪 acc 的取值；难度已到位。",
+          "currentKnowledgeUse": "递归的下行/回溯两阶段与引用参数语义是本题的当前知识落点。",
+          "estimatedMinutes": 2.0,
+          "verification": "阶段一已用 g++ -std=c++17 -Wall -Wextra 实编译运行，输出 6 与答案一致；本轮逐项复核未发现错误，题目对象逐字未改。"
+        },
+        {
+          "id": "cpp-078-c2",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "b204b1fb6a7e3cdc5eb044f4a28ff64028f6cc07aded98530663b9ee807353f8",
+          "afterHash": "b204b1fb6a7e3cdc5eb044f4a28ff64028f6cc07aded98530663b9ee807353f8",
+          "problemCategory": "执行追踪",
+          "changeSummary": "不改：本题要求辨析静态局部对象在递归各层之间是同一个对象，干扰项 20 来自「在递归调用之前就读 s」的读数时刻，18 与 12 来自停在中间层，经实编译复核答案与解析一致。",
+          "independentSolveAfter": "s 跨层共享：f(3) 得 s=3、f(2) 得 s=5、f(1) 得 s=6、f(0) 返回 6；回溯 f(1)=12、f(2)=18、f(3)=24；实编译运行输出 24。",
+          "optionTruthAfter": [
+            {
+              "text": "20",
+              "verdict": "false",
+              "why": "错在把每层的 s 在递归调用之前就读出来相加（得 20），误以为 s 取的是调用前的值。"
+            },
+            {
+              "text": "18",
+              "verdict": "false",
+              "why": "错在停在 f(2) 的返回值 18。"
+            },
+            {
+              "text": "24",
+              "verdict": "true",
+              "why": "正确：回溯时每层用本层返回值加当前的 s，得 24，实编译输出 24。"
+            },
+            {
+              "text": "12",
+              "verdict": "false",
+              "why": "错在停在 f(1) 的返回值 12。"
+            }
+          ],
+          "answerCheck": "answers=[2] 与实编译输出一致；单选恰 1 项、四选项互异；题目对象逐字未改，beforeHash 与 afterHash 相同。",
+          "difficultyRationale": "关键推理是「静态局部对象跨递归层共享、且读它的时刻决定结果」，需要逐层排出进入值、递归前值与返回贡献；难度已到位。",
+          "currentKnowledgeUse": "静态局部对象的生存期与递归各层共享同一对象是本题的当前知识落点。",
+          "estimatedMinutes": 2.0,
+          "verification": "阶段一已用 g++ -std=c++17 -Wall -Wextra 实编译运行，输出 24 与答案一致；本轮逐项复核未发现错误，题目对象逐字未改。"
+        },
+        {
+          "id": "cpp-078-c3",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "9c7baa0f688e64ef0eb48728f5f75bb1f1df72d9248d678b3788ddd11190933e",
+          "afterHash": "9c7baa0f688e64ef0eb48728f5f75bb1f1df72d9248d678b3788ddd11190933e",
+          "problemCategory": "执行追踪",
+          "changeSummary": "不改：本题是回溯法的枚举顺序追踪，四个候选输出互不相同且必须靠交换与递归的嵌套顺序才能排出，错误项分别对应末尾两项顺序写反、枚举次序不符与出现重复排列，经实编译复核答案与解析一致。",
+          "independentSolveAfter": "按位置 i 依次与 s[j]（j≥i）交换并在返回后换回：i=0 得以 a、b、c 开头三组，后两组内部顺序为 b→c 与 c→b，故输出 abc acb bac bca cba cab；实编译运行输出与之一致。",
+          "optionTruthAfter": [
+            {
+              "text": "abc acb bac bca cab cba",
+              "verdict": "false",
+              "why": "错在把最后两个排列的顺序写反，cab 应在 cba 之后。"
+            },
+            {
+              "text": "abc bac cba acb bca cab",
+              "verdict": "false",
+              "why": "错在枚举次序与交换回溯的实际顺序不符。"
+            },
+            {
+              "text": "abc acb abc bca cba cab",
+              "verdict": "false",
+              "why": "错在出现重复的 abc，漏掉了合法排列。"
+            },
+            {
+              "text": "abc acb bac bca cba cab",
+              "verdict": "true",
+              "why": "正确：完整输出为 abc acb bac bca cba cab，实编译输出一致。"
+            }
+          ],
+          "answerCheck": "answers=[3] 与实编译输出一致；单选恰 1 项、四选项互异；题目对象逐字未改，beforeHash 与 afterHash 相同。",
+          "difficultyRationale": "关键推理是「回溯的三段结构（做选择、递归、撤销选择）决定输出顺序」，必须按 i=0/1/2 分层排出全部排列，靠排列常识排除不了后两项的先后；难度已达较难。",
+          "currentKnowledgeUse": "回溯法与递归栈帧的对应关系是本题的当前知识落点。",
+          "estimatedMinutes": 2.0,
+          "verification": "阶段一已用 g++ -std=c++17 实编译运行，输出 abc acb bac bca cba cab 与答案一致；本轮逐项复核未发现错误，题目对象逐字未改。"
+        }
+      ]
+    }
+  ]
+}
