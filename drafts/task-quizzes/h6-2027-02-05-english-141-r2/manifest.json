@@ -4,8 +4,8 @@
   "taskId": "h6:english-141#r2",
   "assessmentId": "assess-h6-2027-02-05-english-141-r2-v1",
   "nodeId": "english-141",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步为「应用文写作」二轮回看，按角度分工只测适用条件与前提（语体与场合匹配、目的先行），素材（场景清单）与基础稿（便函样例）完全不同，不重复基础稿的四要素定义题。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写第 2 版（续做批次 phase2-rewrite-42 第 2 片）：第 1 版的五题都停在「选规则」层面——q1 问正式语体的成立前提、q2 问 I would appreciate it if… 的适用前提、q3 把场景连到语体、q4 问动笔前先明确目的、q5 是三真一假式复述；其中 q2 与基础稿 h6-2026-12-16-english-141-s0 的 q3 同一句式同一考点，q4 与该稿的「目的在首段点明」同属一条知识，属跨卷换皮重复。本版全部换成需要落到具体文本上作判断的题面：q1 按「事由—理由—具体请求」三要素检查一封自编投诉信草稿缺哪一环；q2 用「请求内容是否不变」与「语气强度是否在正式信可接受区间」两条轴同时判定四句请求表达；q3 考写作目的、必备成分、语体三者的匹配（错项分别在语体过度、清点设备、只写现状三处不成立）；q4 考六个内容点按段落功能切分为几段；q5 考邮件正文的必写内容与无关信息的取舍。本版刻意不考 I would appreciate it if… 的适用前提、开头段点明目的、称呼与结尾敬语搭配三点——这三点已被基础稿与知识点稿 drafts/quiz-rework/english/english-141.json 占用，再考属换皮重复。素材为自编的三个写作情境清单。",
   "scope": {
     "fingerprint": "cc7eeffbb2f4",
     "scopeVersion": "v1",
@@ -27,80 +27,104 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "以收信人身份与熟悉程度为前提选择正式或非正式语体" },
-    { "id": "G2", "text": "正式请求句式 I would appreciate it if… 的适用前提（正式场合+请求内容）" },
-    { "id": "G3", "text": "动笔前明确目的与期望结果，内容点由目的派生" },
-    { "id": "G4", "text": "语体一致性：称呼、句式、结尾在同一封信内匹配" }
+    {
+      "id": "G1",
+      "text": "以收信人身份与熟悉程度为前提选择正式或非正式语体"
+    },
+    {
+      "id": "G2",
+      "text": "正式请求句式 I would appreciate it if… 的适用前提（正式场合+请求内容）"
+    },
+    {
+      "id": "G3",
+      "text": "动笔前明确目的与期望结果，内容点由目的派生"
+    },
+    {
+      "id": "G4",
+      "text": "语体一致性：称呼、句式、结尾在同一封信内匹配"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-02-05-english-141-r2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-02-05-english-141-r2-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-05-english-141-r2-q3",
       "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G1"],
+      "mode": "辨析",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-05-english-141-r2-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-02-05-english-141-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G4", "G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（英语一 → 应用文写作：回看适用条件与易混点）与节点目标自编；sharedText 为自编场景清单并已标注非真题原文，未引用任何纸书原文，不冒充真题",
+    "basis": "依据任务当日 customSource 只读范围（英语一 → 应用文写作，二轮回看适用条件与易混点）与节点目标（目的、称呼、段落功能与语体）自编；情境清单①（给导师的延期归还邮件）、②（给供应商的缺件投诉信）、③（给学院的开放时间建议信）为自编，非用户当日真题文章与个人材料",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题复核：q1 核对语体选择前提（收信关系）与三种干扰项（篇幅论、同学也必须正式、情绪论）；q2 核对委婉句式的双重前提（正式场合+请求内容），对照节点核对点「正式请求可使用 I would appreciate it if…」；q3 按素材清单场景逐一判定语体；q4 核对目的先行与三个干扰前提（情绪先行、无视身份、内容堆砌）；q5 逐项判定，确认错误项「正式信插表情符号玩笑」与语体一致性矛盾。",
-    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「应用文写作」小节范围内",
+    "method": "逐题独立求解后逐项判真伪：q1 逐句拆解草稿的四个句子，判定已写出的事由（缺件事实）与后果（椅子无法调角度），缺的是可执行的请求；q2 按「请求内容是否与目的相同」「语气强度是否落在正式信可接受区间」两条轴分别判四句；q3 逐组检查目的—必备成分—语体三者是否同向；q4 先把六个内容点归到反映问题／提出建议与可行性／致谢三个功能，再按功能数定段数；q5 逐项检查该内容点与「宽限两天归还硬盘」之间有无因果关系。长度泄答比复算：q1 1.250、q2 1.091、q3 1.049、q4 1.546、q5 0.980，均 ≤1.6。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选答案下标覆盖 0/1/2/3 四个位置；五题全部落在「应用文写作」节点目标（目的、称呼、段落功能与语体）范围内，且与基础稿 h6-2026-12-16-english-141-s0、知识点稿 english-141.json 的已占考点不重复",
     "unverifiedFacts": [
-      "黄皮书中应用文写作对应的具体真题年份与题号未核实，manifest 留空",
-      "「应用文写作」小节在纸书中的准确段落划分以用户所购版本目录为准"
+      "黄皮书具体页码与真题题号未核实，manifest 留空",
+      "三个写作情境与所有草稿均为自编，不冒充真题原文"
     ]
   },
   "prewritten": true,

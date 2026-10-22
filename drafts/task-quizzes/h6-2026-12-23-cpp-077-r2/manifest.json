@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-077#r2",
   "assessmentId": "assess-h6-2026-12-23-cpp-077-r2-v1",
   "nodeId": "cpp-077",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；按角度档位第 2 份只测适用条件与前提：unique_ptr 独占不可拷贝、悬空访问产生条件、栈/堆选用依据、RAII 做法；素材与同节点 s0 稿全部不同。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写第 2 版（续做批次 phase2-rewrite-42 第 2 片）：第 1 版的 q3（何时需要放堆）、q4（哪种写法体现 RAII）是定义识别，q5 是「三真一假」式回顾多选，且 q2、q5 与基础稿 h6-2026-11-27-cpp-077-s0 在知识点层面重复（s0-q3 局部对象生存期、s0-q5 的三条命题几乎逐字相同），q4 与知识点稿 drafts/quiz-rework/cpp/cpp-077.json 的 a3 考同一考点且比 a3 更浅。本版五题全部换成需要读代码作条件推理的题面：q1 构造函数抛出异常后成员析构与对象析构的分别走向（输出 ABT--C，已实编译运行）；q2 临时对象绑定到局部 const 引用与绑定到引用形参两种情形的生存期差别（输出 ctor|ctordtor|dtor，已实编译运行）；q3 返回 vector 对象与返回局部数组地址的安全性差别；q4 析构函数中抛异常导致 std::terminate（已实编译运行，退出码 3）；q5 改为一真一真两假的四项判断，不再是三真一假。素材全部为自编代码，与 s0 及知识点稿的代码片段不重复。",
   "scope": {
     "fingerprint": "a67b2a63ecbe",
     "scopeVersion": "v1",
@@ -27,79 +27,100 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "明确 unique_ptr 独占所有权前提：拷贝不可行，转移才交权" },
-    { "id": "G2", "text": "识别悬空访问的产生条件：地址所指对象先于指针失效" },
-    { "id": "G3", "text": "掌握栈/堆选用依据与 RAII（交给局部对象、离开作用域自动清理）" }
+    {
+      "id": "G1",
+      "text": "明确 unique_ptr 独占所有权前提：拷贝不可行，转移才交权"
+    },
+    {
+      "id": "G2",
+      "text": "识别悬空访问的产生条件：地址所指对象先于指针失效"
+    },
+    {
+      "id": "G3",
+      "text": "掌握栈/堆选用依据与 RAII（交给局部对象、离开作用域自动清理）"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-23-cpp-077-r2-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-23-cpp-077-r2-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-23-cpp-077-r2-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-23-cpp-077-r2-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
       "difficulty": 2,
-      "estimatedMinutes": 0.5
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-23-cpp-077-r2-q5",
       "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 7.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource（二轮回看「内存与生命周期」适用条件和易混点）与节点目标自编；q1 的「auto q=p 拷贝 unique_ptr 编译失败」已用 g++ -std=c++17 实编译验证（报错 use of deleted function）；未引用教材原文，不冒充原题",
+    "basis": "依据任务当日 customSource（二轮回看「内存与生命周期」适用条件和易混点）与节点目标（栈堆、对象生存期、RAII）自编；q1、q2、q4 的输出与退出行为已用本机 g++ 8.1.0 -std=c++17 -Wall -Wextra 实编译运行验证；全部代码片段为自编，不引用教材原文，不冒充原题",
     "materials": null
   },
   "independentReview": {
-    "method": "q1 写 auto p=std::make_unique<int>(3); auto q=p; 用 g++ -std=c++17 实编译，确认报错（拷贝构造被删除），答案据此定为「无法通过编译」；q2 按对象生存期规则判为「悬空访问/未定义行为」类别，不伪造输出值；q3、q4、q5 逐项按栈堆选用与 RAII 前提判定",
-    "result": "q1 实编译确认拷贝失败，与答案一致；q2 判定为行为类别题（未定义行为），符合「不伪造确定输出」规范；四选项互异，单选 4 题、多选 1 题与答案数一致；五题全部落在内存与生命周期的适用条件与易混点上",
+    "method": "逐题独立求解并在需要时实编译：q1 编译并运行 build/p2r42/cpp/q1.cpp（g++ 8.1.0 -std=c++17 -Wall -Wextra，exit=0），实际输出 ABT--C；q2 编译并运行 build/p2r42/cpp/q2.cpp（exit=0），实际输出 ctor|ctordtor|dtor；q4 编译并运行 build/p2r42/cpp/q4.cpp（编译 exit=0 并给出 warning: throw will always call terminate()，运行先输出 x 再打印 terminate called after throwing an instance of 'int'，退出码 3）；q3 按「返回对象还是返回地址」逐步判定 make_vec 与 make_arr 的差别；q5 逐项按生存期/所有权/错误分类三类核验。长度泄答比复算：q1 1.125、q2 0.915、q3 1.155、q4 1.257、q5 0.927，均 ≤1.6。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 4 题、多选 1 题，与答案数一致；单选答案下标覆盖 0/1/2/3 四个位置；五题全部落在「内存与生命周期」节点目标（栈堆、对象生存期、RAII）内，与基础稿 h6-2026-11-27-cpp-077-s0、知识点稿 cpp-077.json 的代码片段与考点不重复",
     "unverifiedFacts": [
-      "自选入门教材的具体章节页码未核实，manifest 留空",
-      "cppreference 中文文档为在线文档，无固定页码"
+      "cppreference 中文文档与自选教材的对应页码未核实，manifest 留空",
+      "q3 未做运行时验证（返回局部数组地址后的行为属未定义行为，不宜给确定输出），只做语义判定"
     ]
   },
   "prewritten": true,
