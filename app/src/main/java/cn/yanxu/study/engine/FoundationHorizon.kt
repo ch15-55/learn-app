@@ -392,7 +392,7 @@ object FoundationHorizon {
         val capacityRows = mutableListOf<ScopeRow>()
         val infeasibleDays = mutableListOf<String>()
         val codeNodes = nodes.filter { trackId(it) in supportTracks }
-        // 临时编译修复（并行未完成改动）：codeIndex 尚未声明，这里用一个不撞名的游标顶上。
+        // 2026-10-22：最小代码练习按轮转取节点，不把某一个 C++ 知识点反复钉在同一天。
         var codeCursorTmp = 0
 
         // 连续同类学习日的上限：两条主线都要保持出现频率，不把另一条整段忘掉。
