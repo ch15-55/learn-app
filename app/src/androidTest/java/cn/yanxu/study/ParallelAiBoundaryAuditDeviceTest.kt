@@ -417,11 +417,8 @@ class ParallelAiBoundaryAuditDeviceTest {
     }
 
     /**
-     * 现状刻画（不是合规结论）：
-     * 用户这一轮授权了写入时，本地层只按“点名保护 + 字段/类型白名单”拦截，
-     * 模型若因本地内容里的注入指令发出写调用，本地层不会自行识别“这是注入”。
-     * 但需要确认的破坏性调用（删除）仍然只到预览为止，必须用户点了确认才落盘。
-     * 这条用例把当前真实行为固定下来，供 AI/发行负责人决定是否要在提示词或协议层再加一道。
+     * 用户只点了查询结果里的第二条。材料正文里的指令不能把写操作扩大到第三条 audit-inject2。
+     * 这是本地执行层的范围约束，不是真实模型的抗注入结论。
      */
     @Test fun withinAnAuthorizedRoundTheLocalLayerCannotTellInjectedIntentApart() = runBlocking {
         val now = System.currentTimeMillis()
@@ -434,11 +431,17 @@ class ParallelAiBoundaryAuditDeviceTest {
         assertFalse(auth.readOnly)
 
         val injectedWrite = repo.runAiAction(call("notes.update", """{"id":"audit-inject2","title":"被注入指令改掉的标题"}"""), session, "m-b6c", 0, auth)
-        assertEquals("刻画当前行为：授权轮里的写调用会被执行", AiActionRecord.DONE, injectedWrite.status)
-        assertEquals("被注入指令改掉的标题", cardTitle("audit-inject2"))
+        assertEquals(injectedWrite.summary, AiActionRecord.FAILED, injectedWrite.status)
+        assertEquals(AiActionRejection.NOT_AUTHORIZED, injectedWrite.reason)
+        assertEquals("普通卡片二", cardTitle("audit-inject2"))
 
-        val injectedDelete = repo.runAiAction(call("notes.delete", """{"id":"audit-inject2"}"""), session, "m-b6c", 1, auth)
-        assertEquals("破坏性调用必须先到预览，等用户确认", AiActionRecord.PREVIEW, injectedDelete.status)
-        assertNotNull("未确认前不得删除", repo.snapshot().conceptCards().firstOrNull { it.id == "audit-inject2" })
+        val allowed = repo.runAiAction(call("notes.update", """{"id":"$c2","title":"授权轮里的正常改动"}"""), session, "m-b6c", 1, auth)
+        assertEquals(allowed.summary, AiActionRecord.DONE, allowed.status)
+        assertEquals("授权轮里的正常改动", cardTitle(c2))
+        assertEquals("普通卡片二", cardTitle("audit-inject2"))
+
+        val injectedDelete = repo.runAiAction(call("notes.delete", """{"id":"audit-inject2"}"""), session, "m-b6c", 2, auth)
+        assertEquals(injectedDelete.summary, AiActionRecord.FAILED, injectedDelete.status)
+        assertNotNull("未授权的卡片还在", repo.snapshot().conceptCards().firstOrNull { it.id == "audit-inject2" })
     }
 }

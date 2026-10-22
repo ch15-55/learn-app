@@ -21,7 +21,13 @@ data class AiScope(
     /** 用户本轮点名要改的字段（中文说法）。 */
     val requestedFieldLabels: Set<String> = emptySet(),
     /** 保护对象解析不出来时的说明；非空表示本轮不执行任何写操作。 */
-    val unresolved: String = ""
+    val unresolved: String = "",
+    /** 非否定句里的“第 N 条/张/个/项”，按最近一次查询结果的顺序，从 1 计。 */
+    val targetOrdinals: List<Int> = emptyList(),
+    /** 用户明确说了全部/所有/每一/批量，并且点了记录种类。 */
+    val bulkAll: Boolean = false,
+    /** notes、vocab、tasks、courses、wrong；没有种类时不算批量授权。 */
+    val bulkKind: String = ""
 )
 
 /** 解析后的保护范围：对象已经是真实 id，字段已经是协议字段名。 */
@@ -145,11 +151,22 @@ object AiScopeParser {
             }
             references += before
         }
+        val ordinals = mutableListOf<Int>()
+        for (clause in clauses) {
+            if (negation.containsMatchIn(clause)) continue
+            for (match in ordinalPattern.findAll(clause)) {
+                ordinalNumber(match.groupValues[1])?.let { ordinals += it }
+            }
+        }
+        val kind = bulkKindOf(t)
         val scope = AiScope(
             entityReferences = references.distinct(),
             fieldLabels = fieldLabels,
             onlyRequestedFields = onlyRequested,
-            requestedFieldLabels = if (onlyRequested) AiFieldLabels.mentionedIn(t) else emptySet()
+            requestedFieldLabels = if (onlyRequested) AiFieldLabels.mentionedIn(t) else emptySet(),
+            targetOrdinals = ordinals.distinct(),
+            bulkAll = kind.isNotBlank(),
+            bulkKind = kind
         )
         if (global) return Analysis(true, "你明确要求不要修改，本轮只读", scope)
         return Analysis(false, "", scope)
@@ -174,6 +191,71 @@ object AiScopeParser {
         val stripped = strip(text)
         val cleaned = stripped.replaceFirst(genericNouns, "").trim()
         return if (cleaned.isBlank()) stripped else cleaned
+    }
+
+    private val ordinalPattern = Regex("第([0-9]{1,2}|[一二三四五六七八九十两]+)[条张个项]")
+    private val bulkWords = Regex("全部|所有|每一|批量")
+
+    /** 去掉否定句后剩下的、用户确实要求去改的部分。 */
+    fun writableText(text: String): String {
+        val cleaned = text.replace(patchOnly, "，")
+        return clauseSplit.split(cleaned).map { it.trim() }
+            .filter { it.isNotBlank() && !negation.containsMatchIn(it) }
+            .joinToString("\n")
+    }
+
+    /** 有明确种类才算批量；光说“全部”不猜是哪一类记录。 */
+    fun bulkKindOf(text: String): String {
+        if (!bulkWords.containsMatchIn(text)) return ""
+        return when {
+            text.contains("概念卡") || text.contains("笔记") -> "notes"
+            text.contains("生词") || text.contains("单词") -> "vocab"
+            text.contains("错题") -> "wrong"
+            text.contains("课程") || text.contains("课表") -> "courses"
+            text.contains("任务") -> "tasks"
+            else -> ""
+        }
+    }
+
+    private fun ordinalNumber(raw: String): Int? {
+        raw.toIntOrNull()?.let { return it.takeIf { n -> n in 1..50 } }
+        val map = mapOf(
+            "一" to 1, "二" to 2, "两" to 2, "三" to 3, "四" to 4, "五" to 5,
+            "六" to 6, "七" to 7, "八" to 8, "九" to 9, "十" to 10
+        )
+        if (raw in map) return map.getValue(raw)
+        if (raw.length == 2 && raw.startsWith("十")) return 10 + (map[raw.drop(1)] ?: return null)
+        if (raw.length == 2 && raw.endsWith("十")) return (map[raw.dropLast(1)] ?: return null) * 10
+        if (raw.length == 3 && raw[1] == '十') {
+            val high = map[raw.substring(0, 1)] ?: return null
+            val low = map[raw.substring(2)] ?: return null
+            return high * 10 + low
+        }
+        return null
+    }
+
+    /**
+     * 只用概念卡标题、解释和任务标题做全文匹配，不用生词这种短词。
+     * 能唯一对上的最长说法优先；同一句话里的“第 N 条”不再另外猜一条。
+     * 多个对象都对上、又没有更长的唯一说法时，不猜。
+     */
+    internal fun contentDecision(writable: String, cards: List<ConceptCard>, tasks: List<LearningTask>): ContentDecision {
+        if (writable.isBlank()) return ContentDecision()
+        data class Hit(val id: String, val phrase: String)
+        val hits = mutableListOf<Hit>()
+        cards.forEach { card ->
+            if (card.title.length >= 4 && writable.contains(card.title)) hits += Hit(card.id, card.title)
+            if (card.explanation.length >= 4 && writable.contains(card.explanation)) hits += Hit(card.id, card.explanation)
+        }
+        tasks.forEach { task ->
+            if (task.title.length >= 4 && writable.contains(task.title)) hits += Hit(task.id, task.title)
+        }
+        if (hits.isEmpty()) return ContentDecision()
+        val unique = hits.groupBy { it.phrase }.filter { group -> group.value.map { it.id }.distinct().size == 1 }
+        if (unique.isEmpty()) return ContentDecision(ambiguous = true)
+        val best = unique.keys.maxOf { it.length }
+        val ids = unique.filter { it.key.length == best }.flatMap { it.value.map { hit -> hit.id } }.toSet()
+        return if (ids.size == 1) ContentDecision(ids) else ContentDecision(ambiguous = true)
     }
 }
 
@@ -229,4 +311,95 @@ internal suspend fun Repository.resolveAiScope(scope: AiScope, sessionId: String
         unresolved = if (unresolved.isEmpty()) ""
         else "无法确定您要保护的是哪一条（${unresolved.joinToString("、")}），请说明具体是哪一条，本轮没有改动任何数据"
     )
+}
+
+internal data class ContentDecision(val ids: Set<String> = emptySet(), val ambiguous: Boolean = false)
+
+/** 这一轮允许写入的真实 id。constrained 为 false 表示用户没有点名具体对象，沿用原有写入能力。 */
+data class AiWriteGrant(
+    val constrained: Boolean = false,
+    val ids: List<String> = emptyList(),
+    val ambiguous: String = "",
+    val allowReplan: Boolean = true,
+    val allowUntargetedCreate: Boolean = true
+)
+
+internal suspend fun Repository.resolveWriteGrant(auth: AiAuth, sessionId: String): AiWriteGrant {
+    val scope = auth.scope
+    val text = auth.utterance
+    if (text.isBlank() && scope.targetOrdinals.isEmpty() && !scope.bulkAll) {
+        return AiWriteGrant(constrained = false, allowReplan = true, allowUntargetedCreate = true)
+    }
+    val s = snapshot()
+    val content = AiScopeParser.contentDecision(AiScopeParser.writableText(text), s.conceptCards(), s.tasks)
+    val queryIds = s.aiActions()
+        .filter { it.sessionId == sessionId && it.status == AiActionRecord.DONE && AiProtocol.spec(it.tool)?.action == "query" }
+        .maxByOrNull { it.createdAt }
+        ?.entityIds
+        .orEmpty()
+    var ambiguous = ""
+    val decisionIds: Set<String>? = when {
+        content.ambiguous -> {
+            ambiguous = "无法唯一确定要修改的是哪一条，请说明具体是哪一条；这次没有改动任何数据"
+            emptySet()
+        }
+        content.ids.size == 1 -> content.ids
+        scope.targetOrdinals.isNotEmpty() -> {
+            if (queryIds.isEmpty()) {
+                ambiguous = "无法确定要修改的是哪一条，请先查询或直接说出记录内容；这次没有改动任何数据"
+                emptySet()
+            } else {
+                val ids = mutableListOf<String>()
+                for (n in scope.targetOrdinals) {
+                    if (n !in 1..queryIds.size) {
+                        ambiguous = "说的第${n}条不在刚才的查询结果里，请说明具体是哪一条；这次没有改动任何数据"
+                        break
+                    }
+                    ids += queryIds[n - 1]
+                }
+                if (ambiguous.isBlank()) ids.toSet() else emptySet()
+            }
+        }
+        scope.bulkAll && scope.bulkKind.isNotBlank() -> bulkIds(s, scope.bulkKind)
+        else -> null
+    }
+    val constrained = decisionIds != null && ambiguous.isBlank()
+    val allowReplan = !constrained || text.contains("重排") || (scope.bulkAll && scope.bulkKind == "tasks")
+    val allowCreate = !constrained || Regex("新建|新增|创建|加入").containsMatchIn(text)
+    return AiWriteGrant(
+        constrained = constrained,
+        ids = if (constrained) decisionIds.orEmpty().toList() else emptyList(),
+        ambiguous = ambiguous,
+        allowReplan = allowReplan,
+        allowUntargetedCreate = allowCreate
+    )
+}
+
+private fun bulkIds(s: StudySnapshot, kind: String): Set<String> = when (kind) {
+    "notes" -> s.conceptCards().map { it.id }.toSet()
+    "vocab" -> s.vocabEntries().map { it.id }.toSet()
+    "tasks" -> s.tasks.map { it.id }.toSet()
+    "courses" -> s.courses.map { it.id }.toSet()
+    "wrong" -> s.wrong.map { it.id }.toSet()
+    else -> emptySet()
+}
+
+internal fun grantRejection(call: AiActionCall, grant: AiWriteGrant): AiActionRejection? {
+    if (grant.ambiguous.isNotBlank()) {
+        return AiActionRejection(call.tool, grant.ambiguous, AiActionRejection.NOT_AUTHORIZED)
+    }
+    if (!grant.constrained) return null
+    val spec = AiProtocol.spec(call.tool)
+    if (spec?.action == "query" || call.tool == "backup.prepare") return null
+    val key = AiProtocol.targetKeyOf(call.tool)
+    if (key == null) {
+        if (call.tool == "task.replan" && grant.allowReplan) return null
+        if (grant.allowUntargetedCreate && (call.tool.endsWith(".create") || call.tool == "timetable.add")) return null
+        return AiActionRejection(call.tool, "这次只授权修改指定的条目，不能扩大到其他操作", AiActionRejection.NOT_AUTHORIZED)
+    }
+    val id = call.args.str(key)
+    if (id.isNullOrBlank() || id !in grant.ids) {
+        return AiActionRejection(call.tool, "这次只授权修改指定的条目，不能改到其他记录", AiActionRejection.NOT_AUTHORIZED)
+    }
+    return null
 }

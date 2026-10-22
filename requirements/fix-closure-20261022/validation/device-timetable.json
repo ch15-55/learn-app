@@ -1,0 +1,10 @@
+{
+  "suite": "cn.yanxu.study.RealTimetableReplayTest",
+  "variant": "release",
+  "apkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "installedBaseApkSha256": "ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7",
+  "device": "yanxu-comprehensive-20261022 (emulator-5770, Android 13 API33)",
+  "runId": "adb -s emulator-5770 shell am instrument -w -e ownedAvd yanxu-comprehensive-20261022 -e class cn.yanxu.study.RealTimetableReplayTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "device-timetable.txt",
+  "note": "窗口收窄按本轮内容单元核对，3 例通过。"
+}

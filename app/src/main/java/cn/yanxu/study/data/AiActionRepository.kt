@@ -71,7 +71,8 @@ suspend fun Repository.runAiAction(
     if (call.tool in EXTERNAL_TOOLS) {
         return runExternal(call, requestId, sessionId, messageId, round, timer)
     }
-    return db.withTransaction {
+    return try {
+        db.withTransaction {
         // 先做一次写操作取得 SQLite 写锁，再检查同一请求；否则并发调用会在读阶段全部看到“没有记录”。
         dao.deleteVersion("ai-claim:$requestId")
         val existing = snapshot().aiActionByRequest(requestId)
@@ -90,29 +91,61 @@ suspend fun Repository.runAiAction(
                     status = AiActionRecord.FAILED, summary = preview.summary, detail = preview.detail
                 ))
             }
-            return@withTransaction saveAiRecord(draft.copy(
+            val previewSaved = saveAiRecord(draft.copy(
                 status = AiActionRecord.PREVIEW, summary = preview.summary, detail = preview.detail,
                 before = preview.before, entityIds = preview.entityIds,
                 previewFingerprint = fingerprintOf(call), undoable = false
             ))
+            rememberGrant(previewSaved.id, auth, sessionId)
+            return@withTransaction previewSaved
         }
         // A02：先写一条“执行中”记录，让并发的同请求在第二个事务里就能看到并直接返回；
         // 崩溃时留下可查询的执行中状态，不会被误当成成功或可重试的新请求。
-        writeAiRecord(draft.copy(status = AiActionRecord.RUNNING, summary = "正在执行"))
         val before = beforeOf(call, settings)
+        if (call.tool !in NON_UNDOABLE && !AiUndoBasis.fits(before, before)) {
+            return@withTransaction saveAiRecord(draft.copy(
+                status = AiActionRecord.FAILED,
+                summary = "没有执行：撤回依据太大，无法安全保存，这次没有改动任何数据",
+                detail = "确认前检查到完整撤回依据超过本机可保存上限，已停止。学习记录保持原样。",
+                undoable = false
+            ))
+        }
+        writeAiRecord(draft.copy(status = AiActionRecord.RUNNING, summary = "正在执行"))
         val outcome = try {
             dispatch(call, timer, settings)
         } catch (e: Exception) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             AiActionOutcome(false, "没有执行成功：${e.message ?: "未知原因"}", e.message.orEmpty())
         }
-        saveAiRecord(draft.copy(
-            status = if (outcome.ok) AiActionRecord.DONE else AiActionRecord.FAILED,
-            summary = outcome.summary, detail = outcome.detail, before = before,
-            after = if (outcome.ok) afterOf(call, outcome.entityIds) else "",
+        if (!outcome.ok) {
+            return@withTransaction saveAiRecord(draft.copy(
+                status = AiActionRecord.FAILED, summary = outcome.summary, detail = outcome.detail, undoable = false
+            ))
+        }
+        val after = afterOf(call, outcome.entityIds)
+        val wantsUndo = outcome.undoable && call.tool !in NON_UNDOABLE
+        if (wantsUndo && !AiUndoBasis.fits(before, after)) {
+            throw BasisTooLarge("撤回依据太大，无法安全保存，这次没有改动任何数据")
+        }
+        val detail = if (wantsUndo && basisDisplayTruncated(before, after))
+            outcome.detail + "\n展示内容会截断；完整撤回依据已另行保存，可以撤回。" else outcome.detail
+        val saved = saveAiRecord(draft.copy(
+            status = AiActionRecord.DONE,
+            summary = outcome.summary, detail = detail, before = before, after = after,
             entityIds = outcome.entityIds,
             confirmedAt = if (confirmed) System.currentTimeMillis() else 0,
-            undoable = outcome.ok && outcome.undoable && call.tool !in NON_UNDOABLE
+            undoable = wantsUndo
+        ))
+        if (wantsUndo) persistUndoBasis(saved.id, before, after)
+        rememberGrant(saved.id, auth, sessionId)
+        saved
+        }
+    } catch (e: BasisTooLarge) {
+        saveAiRecord(AiActionRecord(
+            id = UUID.randomUUID().toString(), requestId = requestId, tool = call.tool,
+            request = call.raw, status = AiActionRecord.FAILED,
+            summary = "没有执行：${e.message}", detail = e.message ?: "",
+            reason = "basis", sessionId = sessionId, messageId = messageId, round = round, undoable = false
         ))
     }
 }
@@ -123,21 +156,24 @@ suspend fun Repository.confirmAiAction(
     timer: AiTimerBridge? = null,
     settings: AiSettingsBridge? = null
 ): AiActionRecord {
-    // Serialize preview validation, write and readback for the newly expanded local-data boundary.
-    // A second tap sees the settled record; no writer can slip between fingerprint and dispatch.
-    val local = snapshot().aiAction(id)?.tool in setOf("data.update", "data.delete")
-    if (!local) return confirmAiActionChecked(id, timer, settings)
+    // 确认、领域写入和撤回依据放在同一个事务里。依据放不下就整笔回滚，再另写失败说明。
     return try {
         db.withTransaction { confirmAiActionChecked(id, timer, settings) }
     } catch (e: Exception) {
         if (e is kotlinx.coroutines.CancellationException) throw e
-        // Domain failure rolls back the entire edit first; only then persist its failure record.
-        db.withTransaction {
-            val record = snapshot().aiAction(id) ?: return@withTransaction failedRecord(id, "找不到操作记录")
-            if (record.status != AiActionRecord.PREVIEW) record else saveAiRecord(record.copy(
-                status = AiActionRecord.FAILED, summary = "没有执行成功：${e.message ?: "数据校验失败"}", undoable = false
-            ))
-        }
+        val tool = snapshot().aiAction(id)?.tool
+        if (e is BasisTooLarge || tool in setOf("data.update", "data.delete")) {
+            db.withTransaction {
+                val record = snapshot().aiAction(id) ?: return@withTransaction failedRecord(id, e.message ?: "找不到操作记录")
+                if (record.status != AiActionRecord.PREVIEW && record.status != AiActionRecord.STALE) record
+                else saveAiRecord(record.copy(
+                    status = AiActionRecord.FAILED,
+                    summary = "没有执行：${e.message ?: "数据校验失败"}",
+                    detail = e.message.orEmpty(),
+                    undoable = false
+                ))
+            }
+        } else throw e
     }
 }
 
@@ -149,6 +185,14 @@ private suspend fun Repository.confirmAiActionChecked(
     val record = snapshot().aiAction(id) ?: return failedRecord(id, "找不到这条待确认操作")
     if (record.status != AiActionRecord.PREVIEW) return record.copy(summary = "这条操作不需要再次确认")
     val call = callOf(record) ?: return failedRecord(id, "这条操作的原始请求已损坏，没有执行")
+    val grant = snapshot().record<AiWriteGrant>("ai-write-grant:${record.id}")
+    if (grant != null) {
+        val blocked = grantRejection(call, grant)
+        if (blocked != null) return saveAiRecord(record.copy(
+            status = AiActionRecord.FAILED, summary = "没有执行：${blocked.reason}", detail = blocked.reason,
+            reason = blocked.kind, undoable = false
+        ))
+    }
     val rejection = AiProtocol.validate(call)
     if (rejection != null) return saveAiRecord(record.copy(status = AiActionRecord.FAILED, summary = "没有执行：${rejection.reason}"))
     if (call.tool in EXTERNAL_TOOLS) return failedRecord(id, "这个操作不需要预览确认")
@@ -168,21 +212,42 @@ private suspend fun Repository.confirmAiActionChecked(
         ))
     }
     val before = beforeOf(call, settings)
+    if (call.tool !in NON_UNDOABLE && !AiUndoBasis.fits(before, before)) {
+        return saveAiRecord(record.copy(
+            status = AiActionRecord.FAILED,
+            summary = "没有执行：撤回依据太大，无法安全保存，这次没有改动任何数据",
+            detail = "确认前检查到完整撤回依据超过本机可保存上限，已停止。学习记录保持原样。",
+            undoable = false
+        ))
+    }
     val outcome = try {
-        db.withTransaction { dispatch(call, timer, settings) }
+        dispatch(call, timer, settings)
     } catch (e: Exception) {
         if (e is kotlinx.coroutines.CancellationException) throw e
         if (call.tool in setOf("data.update", "data.delete")) throw e
         AiActionOutcome(false, "没有执行成功：${e.message ?: "未知原因"}", e.message.orEmpty())
     }
-    return saveAiRecord(record.copy(
-        status = if (outcome.ok) AiActionRecord.DONE else AiActionRecord.FAILED,
-        summary = outcome.summary, detail = outcome.detail, before = before,
-        after = if (outcome.ok) afterOf(call, outcome.entityIds) else "",
+    if (!outcome.ok) {
+        return saveAiRecord(record.copy(
+            status = AiActionRecord.FAILED, summary = outcome.summary, detail = outcome.detail, undoable = false
+        ))
+    }
+    val after = afterOf(call, outcome.entityIds)
+    val wantsUndo = outcome.undoable && call.tool !in NON_UNDOABLE
+    if (wantsUndo && !AiUndoBasis.fits(before, after)) {
+        throw BasisTooLarge("撤回依据太大，无法安全保存，这次没有改动任何数据")
+    }
+    val detail = if (wantsUndo && basisDisplayTruncated(before, after))
+        outcome.detail + "\n展示内容会截断；完整撤回依据已另行保存，可以撤回。" else outcome.detail
+    val saved = saveAiRecord(record.copy(
+        status = AiActionRecord.DONE,
+        summary = outcome.summary, detail = detail, before = before, after = after,
         entityIds = outcome.entityIds.ifEmpty { record.entityIds },
         confirmedAt = System.currentTimeMillis(),
-        undoable = outcome.ok && outcome.undoable && call.tool !in NON_UNDOABLE
+        undoable = wantsUndo
     ))
+    if (wantsUndo) persistUndoBasis(saved.id, before, after)
+    return saved
 }
 
 suspend fun Repository.cancelAiAction(id: String): AiActionRecord {
@@ -213,7 +278,9 @@ private suspend fun Repository.authorize(call: AiActionCall, auth: AiAuth, sessi
         )
     }
     // RAI01：局部保护在执行边界生效，不依赖模型自觉遵守“不要动第一条”。
-    return scopeRejection(call, resolveAiScope(auth.scope, sessionId))
+    val protected = scopeRejection(call, resolveAiScope(auth.scope, sessionId))
+    if (protected != null) return protected
+    return grantRejection(call, resolveWriteGrant(auth, sessionId))
 }
 
 /**
@@ -464,6 +531,12 @@ private data class ReplanUndo(
     val from: String, val to: String,
     val scopedTasks: List<LearningTask>, val scopedAssignments: List<TaskAssignment>
 )
+private data class ReplanAfterDto(
+    val from: String? = null,
+    val to: String? = null,
+    val tasks: List<LearningTask>? = null,
+    val assignments: List<TaskAssignment>? = null
+)
 
 private suspend fun Repository.beforeOf(call: AiActionCall, settings: AiSettingsBridge?): String {
     val s = snapshot()
@@ -523,8 +596,8 @@ private suspend fun Repository.afterOf(call: AiActionCall, entityIds: List<Strin
         "task.replan" -> {
             val from = call.args.str("from").orEmpty()
             val to = call.args.str("to") ?: "9999-12-31"
-            s.tasks.filter { it.date in from..to }.sortedBy { it.id }
-                .joinToString("\n") { "${it.id}|${it.date}|${it.kind}|${it.minutes}|${it.status}" }
+            val tasks = s.tasks.filter { it.date in from..to }
+            g.toJson(ReplanAfterDto(from, to, tasks, s.assignments.filter { a -> tasks.any { it.id == a.taskId } }))
         }
         "tasks.create" -> s.tasks.firstOrNull { it.id == entityIds.firstOrNull() }?.let { g.toJson(it) }.orEmpty()
         "tasks.remove" -> "removed"
@@ -1239,10 +1312,18 @@ suspend fun Repository.undoAiAction(
     reason: String = "用户撤回",
     settings: AiSettingsBridge? = null
 ): String = db.withTransaction {
-    val rec = snapshot().aiAction(id) ?: error("找不到这条操作记录")
-    require(rec.undoneAt == 0L) { "这条操作已经撤回过" }
-    require(rec.status == AiActionRecord.DONE) { "只有已执行的操作可以撤回" }
-    require(rec.undoable && !rec.truncated) { "这次操作没有保存足够的撤回依据（或记录过大被截断），不能安全撤回" }
+    val stored = snapshot().aiAction(id) ?: error("找不到这条操作记录")
+    require(stored.undoneAt == 0L) { "这条操作已经撤回过" }
+    require(stored.status == AiActionRecord.DONE) { "只有已执行的操作可以撤回" }
+    val loaded = snapshot().loadUndoBasis(stored.id)
+    val rec = if (loaded != null) stored.copy(before = loaded.first, after = loaded.second) else stored
+    if (loaded == null) {
+        require(stored.undoable && !stored.truncated && stored.before.isNotBlank()) {
+            "这次操作没有保存足够的撤回依据（或记录过大被截断），不能安全撤回"
+        }
+    } else {
+        require(stored.undoable) { "这条操作没有标记为可撤回" }
+    }
     val g = Gson()
     val s = snapshot()
     fun unchanged(current: String): Boolean = rec.after.isBlank() || current == rec.after
@@ -1274,22 +1355,7 @@ suspend fun Repository.undoAiAction(
             appendOperation("ai-undo", before.task.id, reason)
             "已恢复被移除的任务「${before.task.title}」"
         }
-        "task.replan" -> {
-            val before = g.fromJson(rec.before, ReplanUndo::class.java)
-            val current = s.tasks.filter { it.date in before.from..before.to }
-            require(current.none { s.hasWork(it) }) { "重排后的任务已有学习记录，没有覆盖学习历史" }
-            current.forEach {
-                dao.deleteAssignment(it.id)
-                dao.deleteTask(it.id)
-            }
-            if (before.scopedTasks.isNotEmpty()) {
-                dao.putTasks(before.scopedTasks)
-                before.scopedAssignments.forEach { dao.deleteAssignment(it.taskId) }
-                dao.putAssignments(before.scopedAssignments)
-            }
-            appendOperation("ai-undo", "replan", reason)
-            "已恢复重排前的未完成任务（${before.scopedTasks.size} 项）；已完成记录与范围外排程未动"
-        }
+        "task.replan" -> undoReplan(s, g, rec.before, rec.after, reason)
         "tasknotes.update" -> {
             val taskBefore = g.fromJson(rec.before, LearningTask::class.java)
             val current = s.tasks.firstOrNull { it.id == taskBefore.id } ?: return@withTransaction "任务已经不在"
@@ -1408,11 +1474,113 @@ suspend fun Repository.undoAiAction(
     if (message.startsWith("计时是实时状态") || message.startsWith("撤回操作本身") ||
         message.startsWith("延期会生成") || message.startsWith("备份交接")
     ) return@withTransaction message
-    saveAiRecord(rec.copy(
+    saveAiRecord(stored.copy(
         status = AiActionRecord.REVERTED, undoneAt = System.currentTimeMillis(), reason = reason,
-        summary = rec.summary + "（已撤回）", undoable = false
+        summary = stored.summary + "（已撤回）", undoable = false
     ))
     message
+}
+
+private fun basisDisplayTruncated(before: String, after: String): Boolean =
+    before.toByteArray(Charsets.UTF_8).size > MAX_PART_BYTES || after.toByteArray(Charsets.UTF_8).size > MAX_PART_BYTES
+
+private suspend fun Repository.rememberGrant(recordId: String, auth: AiAuth, sessionId: String) {
+    putRecord("ai-write-grant:$recordId", resolveWriteGrant(auth, sessionId))
+}
+
+private suspend fun Repository.undoReplan(s: StudySnapshot, g: Gson, beforeJson: String, afterJson: String, reason: String): String {
+    val before = g.fromJson(beforeJson, ReplanUndo::class.java)
+    val after = if (afterJson.trim().startsWith("{")) {
+        runCatching { g.fromJson(afterJson, ReplanAfterDto::class.java) }.getOrNull()
+    } else null
+    if (after?.tasks != null) return undoReplanAgainstAfter(s, before, after, reason)
+    return undoReplanLegacy(s, before, afterJson, reason)
+}
+
+private suspend fun Repository.undoReplanAgainstAfter(s: StudySnapshot, before: ReplanUndo, after: ReplanAfterDto, reason: String): String {
+    val afterTasks = after.tasks.orEmpty()
+    val afterById = afterTasks.associateBy { it.id }
+    val afterAssignments = after.assignments.orEmpty().associateBy { it.taskId }
+    val conflicts = mutableListOf<String>()
+    val range = before.from..before.to
+    for (task in s.tasks.filter { it.date in range }) {
+        val expected = afterById[task.id]
+        if (expected == null) {
+            conflicts += "「${task.title}」是重排之后新出现在这个范围内的"
+            continue
+        }
+        if (s.hasWork(task)) conflicts += "「${task.title}」已有学习记录"
+        if (task.date != expected.date || task.minutes != expected.minutes || task.status != expected.status ||
+            task.kind != expected.kind || task.title != expected.title || task.note != expected.note) {
+            conflicts += "「${task.title}」在重排之后又改过"
+        }
+        val currentSlot = s.assignments.firstOrNull { it.taskId == task.id }
+        val expectedSlot = afterAssignments[task.id]
+        if ((currentSlot?.date ?: "") != (expectedSlot?.date ?: "") ||
+            currentSlot?.startMinute != expectedSlot?.startMinute || currentSlot?.endMinute != expectedSlot?.endMinute) {
+            conflicts += "「${task.title}」的时段在重排之后又改过"
+        }
+    }
+    for (expected in afterTasks) {
+        val current = s.tasks.firstOrNull { it.id == expected.id }
+        if (current == null) {
+            conflicts += "「${expected.title}」已经不在计划里"
+            continue
+        }
+        if (current.date !in range && (current.date != expected.date || current.title != expected.title || current.minutes != expected.minutes)) {
+            conflicts += "「${expected.title}」已被移出原来的重排范围"
+        }
+    }
+    require(conflicts.isEmpty()) {
+        "这些条目在重排之后又变过，没有用旧快照覆盖：" + conflicts.distinct().joinToString("；")
+    }
+    afterTasks.forEach {
+        dao.deleteAssignment(it.id)
+        dao.deleteTask(it.id)
+    }
+    if (before.scopedTasks.isNotEmpty()) {
+        dao.putTasks(before.scopedTasks)
+        before.scopedAssignments.forEach { dao.deleteAssignment(it.taskId) }
+        dao.putAssignments(before.scopedAssignments)
+    }
+    appendOperation("ai-undo", "replan", reason)
+    return "已恢复重排前的未完成任务（${before.scopedTasks.size} 项）；已完成记录、范围外排程和之后新增的条目未动"
+}
+
+private suspend fun Repository.undoReplanLegacy(s: StudySnapshot, before: ReplanUndo, afterText: String, reason: String): String {
+    val lines = afterText.lineSequence().filter { it.isNotBlank() }.associate { line ->
+        val parts = line.split("|")
+        parts[0] to parts
+    }
+    val current = s.tasks.filter { it.date in before.from..before.to }
+    val conflicts = mutableListOf<String>()
+    if (lines.isNotEmpty()) {
+        for (task in current) {
+            val parts = lines[task.id]
+            if (parts == null) conflicts += "「${task.title}」不在这次重排的结果里"
+            else if (parts.getOrNull(1) != task.date || parts.getOrNull(2) != task.kind ||
+                parts.getOrNull(3) != task.minutes.toString() || parts.getOrNull(4) != task.status) {
+                conflicts += "「${task.title}」在重排之后又改过"
+            }
+            if (s.hasWork(task)) conflicts += "「${task.title}」已有学习记录"
+        }
+    } else if (current.any { s.hasWork(it) }) {
+        conflicts += "重排后的任务已有学习记录"
+    }
+    require(conflicts.isEmpty()) {
+        "这些条目在重排之后又变过，没有用旧快照覆盖：" + conflicts.distinct().joinToString("；")
+    }
+    current.forEach {
+        dao.deleteAssignment(it.id)
+        dao.deleteTask(it.id)
+    }
+    if (before.scopedTasks.isNotEmpty()) {
+        dao.putTasks(before.scopedTasks)
+        before.scopedAssignments.forEach { dao.deleteAssignment(it.taskId) }
+        dao.putAssignments(before.scopedAssignments)
+    }
+    appendOperation("ai-undo", "replan", reason)
+    return "已恢复重排前的未完成任务（${before.scopedTasks.size} 项）；已完成记录与范围外排程未动"
 }
 
 /** A04：概念卡只回滚本次改过的字段；用户后来改别的字段仍可安全撤回。 */

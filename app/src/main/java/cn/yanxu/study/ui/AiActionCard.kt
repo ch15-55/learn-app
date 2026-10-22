@@ -83,8 +83,11 @@ fun AiActionCard(
                     }
                     AiActionRecord.DONE -> {
                         if (record.undoneAt == 0L) {
-                            if (record.undoable && !record.truncated) {
+                            val snapshot = s
+                            if (snapshot != null && snapshot.canUndoAiAction(record)) {
                                 TextButton({ vm.undoAiAction(actionId) { note = it } }) { Text("撤回") }
+                            } else if (record.undoable && record.truncated) {
+                                Text("撤回依据没有保存完整，不能撤回", style = MaterialTheme.typography.labelSmall)
                             } else {
                                 Text("这次操作不支持撤回", style = MaterialTheme.typography.labelSmall)
                             }

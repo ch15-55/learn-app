@@ -1,29 +1,14 @@
 package cn.yanxu.study
 
+import android.content.Intent
 import android.graphics.Bitmap
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalDensity
-import android.content.res.Configuration
 import androidx.compose.ui.test.*
-import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.unit.Density
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import cn.yanxu.study.data.*
-import cn.yanxu.study.ui.StudyViewModel
-import cn.yanxu.study.ui.TaskScreen
-import cn.yanxu.study.ui.yanxuColorScheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.*
@@ -34,14 +19,17 @@ import java.time.LocalDate
 
 /**
  * R02：2× 字号下真实任务页的布局。
- * 用 Product composable + 真实 fontScale 渲染，不缩小字号、不隐藏主操作。
+ *
+ * 宿主是应用自己的 MainActivity，从桌面卡片入口打开刚写入的任务。
+ * ui-test-manifest 的 ComponentActivity 在测试包进程里，release 上启动会跨进程失败，
+ * 任务页根本没画出来；MainActivity 自己的 setContent 也不能再被测试规则覆盖。
+ * 不缩小字号、不隐藏主操作。
  */
 @RunWith(AndroidJUnit4::class)
 class TaskLargeFont206Test {
-    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+    @get:Rule val rule = createEmptyComposeRule()
     private val app = ApplicationProvider.getApplicationContext<YanXuApp>()
     private lateinit var task: LearningTask
-    private lateinit var snapshot: StudySnapshot
 
     @Before fun setup() = runBlocking(Dispatchers.IO) {
         DeviceGuard.requireOwnedEmulator()
@@ -57,7 +45,16 @@ class TaskLargeFont206Test {
         repo.dao.putTasks(listOf(task))
         repo.bindScheduledQuizzes(listOf(task))
         assertEquals(5, taskQuiz(repo.snapshot(), task).questions.size)
-        snapshot = repo.snapshot()
+    }
+
+    @After fun restoreDevice() {
+        shell("settings put system font_scale 1.0")
+        shell("settings put system user_rotation 0")
+        shell("settings put system accelerometer_rotation 0")
+    }
+
+    private fun shell(cmd: String) {
+        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(cmd).close()
     }
 
     private fun capture(name: String) {
@@ -71,24 +68,18 @@ class TaskLargeFont206Test {
         File(dir, "layout206-$name.txt").writeText(rule.onRoot().printToString(Int.MAX_VALUE))
     }
 
+    private fun openTask() {
+        val intent = Intent(app, MainActivity::class.java).putExtra(MainActivity.EXTRA_WIDGET_TASK, task.id)
+        ActivityScenario.launch<MainActivity>(intent)
+        rule.waitUntil(30000) { rule.onAllNodesWithText("本步动作").fetchSemanticsNodes().isNotEmpty() }
+    }
+
     @Test fun taskPageAtTwoTimesFontKeepsActionAndContentReachable() {
-        val vm = StudyViewModel(app)
-        rule.setContent {
-            val base = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(base.density, 2f)) {
-                MaterialTheme(colorScheme = yanxuColorScheme(false)) {
-                    Surface(Modifier.fillMaxSize()) {
-                        Box(Modifier.fillMaxSize()) {
-                            TaskScreen(vm, snapshot, task.id, onOpenTask = {}, onAskAi = {}, back = {})
-                        }
-                    }
-                }
-            }
-        }
-        // 首屏先出现任务、本步动作和小测。
+        shell("settings put system font_scale 2.0")
+        android.os.SystemClock.sleep(800)
+        openTask()
         rule.onNodeWithText("本步动作").assertExists()
         rule.onNodeWithText("本步小测").assertExists()
-        // 主操作在 2× 字号下仍单行显示，高度足够触控。
         val fill = rule.onNodeWithText("填结果")
         fill.assertIsDisplayed()
         val h = fill.fetchSemanticsNode().boundsInRoot.height / rule.density.density
@@ -96,31 +87,19 @@ class TaskLargeFont206Test {
         capture("task-font20")
     }
 
-    /** 横屏（矮屏）走同一套紧凑规则：首屏先出现任务和本步动作，而不是大片留白。 */
+    /** 横屏走系统旋转，首屏先出现任务和本步动作。 */
     @Test fun landscapeTaskPageKeepsTaskAndActionOnFirstScreen() {
-        val vm = StudyViewModel(app)
-        rule.setContent {
-            val base = LocalConfiguration.current
-            val landscape = Configuration(base).apply {
-                screenWidthDp = 914
-                screenHeightDp = 411
-                orientation = Configuration.ORIENTATION_LANDSCAPE
-            }
-            CompositionLocalProvider(LocalConfiguration provides landscape) {
-                MaterialTheme(colorScheme = yanxuColorScheme(false)) {
-                    Surface(Modifier.fillMaxSize()) {
-                        androidx.compose.foundation.layout.Box(Modifier.width(914.dp).height(411.dp)) {
-                            TaskScreen(vm, snapshot, task.id, onOpenTask = {}, onAskAi = {}, back = {})
-                        }
-                    }
-                }
-            }
-        }
-        val limit = 411 * rule.density.density
+        shell("settings put system font_scale 1.0")
+        shell("settings put system accelerometer_rotation 0")
+        shell("settings put system user_rotation 1")
+        android.os.SystemClock.sleep(1200)
+        openTask()
+        val metrics = InstrumentationRegistry.getInstrumentation().targetContext.resources.displayMetrics
+        val limit = metrics.heightPixels.toFloat()
         val action = rule.onNodeWithText("本步动作").fetchSemanticsNode().boundsInRoot
-        assertTrue("横屏首屏应看到本步动作：$action / 411dp", action.top >= 0 && action.bottom <= limit)
+        assertTrue("横屏首屏应看到本步动作：$action / ${metrics.heightPixels}px", action.top >= 0 && action.bottom <= limit)
         val quiz = rule.onNodeWithText("本步小测").fetchSemanticsNode().boundsInRoot
-        assertTrue("横屏首屏应看到本步小测：$quiz / 411dp", quiz.top < limit)
+        assertTrue("横屏首屏应看到本步小测：$quiz / ${metrics.heightPixels}px", quiz.top < limit)
         rule.onNodeWithText("数列极限 · 理解").assertExists()
         capture("task-landscape")
     }

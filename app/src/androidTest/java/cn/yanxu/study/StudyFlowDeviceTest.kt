@@ -37,10 +37,10 @@ class StudyFlowDeviceTest {
         fun waitHomeHeader(){rule.waitUntil(30000){rule.onAllNodesWithText("现在只做这一件").fetchSemanticsNodes().isNotEmpty() || rule.onAllNodesWithText("正在计时的就是这一件").fetchSemanticsNodes().isNotEmpty()}}
         ActivityScenario.launch(MainActivity::class.java).use {
             waitHomeHeader()
-            task=runBlocking{app.repository.snapshot().tasks.first{it.date==LocalDate.now().toString()}}
+            task=runBlocking{app.repository.snapshot().focusedTodayTask()}
             runBlocking{app.repository.bindSampleQuiz(task,"今天的学习知识点")}
             rule.waitUntil(10000){runBlocking{app.repository.questions(app.repository.snapshot(),task).size==5}}
-            Thread.sleep(500);rule.waitForIdle()
+            rule.waitUntil(10000){rule.onAllNodesWithText("做5道题").fetchSemanticsNodes().isNotEmpty()}
             val questions=runBlocking{app.repository.questions(app.repository.snapshot(),task)}
             rule.onNodeWithText("做5道题").performScrollTo().performClick()
             val q=questions.first();val index=q.answers.first()
@@ -52,6 +52,7 @@ class StudyFlowDeviceTest {
         }
         ActivityScenario.launch(MainActivity::class.java).use {
             waitHomeHeader()
+            rule.waitUntil(10000){rule.onAllNodesWithText("做5道题").fetchSemanticsNodes().isNotEmpty()}
             rule.onNodeWithText("做5道题").performScrollTo().performClick()
             rule.onNodeWithText("${runBlocking{app.repository.snapshot().nodes.first{it.id==task.nodeId}.title}} · 2 / 5").assertExists()
             val saved=runBlocking{app.repository.snapshot().record<QuizDraft>("quiz-draft:${task.id}")!!}

@@ -30,7 +30,7 @@ fun DailyLineCard(s: StudySnapshot, date: String, masked: Boolean = false, onDon
     val line = s.dailyLine(date)
     SurfaceCard {
         Text(
-            if (line.emptyDay) "今天没有排任务" else if (line.reached) "今天到这里就够了" else "今天做到这里就够了",
+            line.titleText,
             style = MaterialTheme.typography.titleMedium
         )
         if (masked) {

@@ -222,7 +222,11 @@ import java.time.LocalDate
             OutlinedButton({context.launchExternalPicker{load.launch(arrayOf("application/zip","application/octet-stream"))}}){Text("选择备份并预览恢复")}
             BackupHealthSection(vm,s)
             val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.take(3) ?: emptyList()
-            safety.forEach{file->TextButton({vm.act{val p=vm.backups.preview(android.net.Uri.fromFile(file));withContext(Dispatchers.Main){restore=p}}}){Text("恢复前安全副本：${java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(16)}")}}
+            safety.forEach{file->
+                val stamp=java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(19)
+                val id=file.name.removePrefix("before-restore-").removeSuffix(".zip")
+                TextButton({vm.act{val p=vm.backups.preview(android.net.Uri.fromFile(file));withContext(Dispatchers.Main){restore=p}}}){Text("恢复前安全副本：$stamp · $id")}
+            }
             val held=java.io.File(vm.repo.context.filesDir,"exports").listFiles()?.filter{isHeldExport(it)}?.sortedByDescending{it.lastModified()}.orEmpty()
             if(held.isNotEmpty()){
                 Text("下面是还没写到设备外的备份。外部位置读不到或已有文件时，原文件不会被盖掉。",style=MaterialTheme.typography.bodySmall)

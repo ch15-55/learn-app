@@ -165,4 +165,76 @@ class AiActionDeviceTest {
         assertNotNull("后续编辑必须阻止旧快照覆盖", error)
         assertEquals("我自己又改了一次", repo.snapshot().conceptCards().single().title)
     }
+
+    @Test fun longChineseEditStaysUndoableAfterDisplayTruncation() = runBlocking {
+        seedCard()
+        val longText = "缓存".repeat(20_000)
+        val rec = repo.runAiAction(call("notes.update", """{"id":"card-1","explanation":"$longText"}"""), "s1", "m-long")
+        assertEquals(rec.summary, AiActionRecord.DONE, rec.status)
+        assertTrue(rec.undoable)
+        assertTrue("展示可以截断", rec.truncated || rec.detail.contains("完整撤回依据"))
+        assertTrue(repo.snapshot().undoBasisReady(rec.id))
+        assertEquals(longText, repo.snapshot().conceptCards().single().explanation)
+        val message = repo.undoAiAction(rec.id)
+        assertTrue(message.contains("恢复"))
+        assertEquals("旧解释", repo.snapshot().conceptCards().single().explanation)
+        assertEquals(AiActionRecord.REVERTED, repo.snapshot().aiAction(rec.id)?.status)
+    }
+
+    @Test fun oversizedUndoBasisRefusesBeforeAnyWrite() = runBlocking {
+        seedCard()
+        val old = AiUndoBasis.hardCapBytes
+        try {
+            AiUndoBasis.hardCapBytes = 32
+            val rec = repo.runAiAction(call("notes.update", """{"id":"card-1","title":"不该写上"}"""), "s1", "m-cap")
+            assertEquals(AiActionRecord.FAILED, rec.status)
+            assertTrue(rec.summary.contains("没有改动"))
+            assertEquals("Cache 旧标题", repo.snapshot().conceptCards().single().title)
+        } finally {
+            AiUndoBasis.hardCapBytes = old
+        }
+    }
+
+    @Test fun repeatedConfirmDoesNotRunTwice() = runBlocking {
+        seedCard()
+        val preview = repo.runAiAction(call("notes.delete", """{"id":"card-1"}"""), "s1", "m-confirm")
+        assertEquals(AiActionRecord.PREVIEW, preview.status)
+        val done = repo.confirmAiAction(preview.id)
+        assertEquals(AiActionRecord.DONE, done.status)
+        val again = repo.confirmAiAction(preview.id)
+        assertTrue(again.summary.contains("不需要再次确认"))
+        assertEquals(1, repo.snapshot().aiActions().count { it.id == preview.id })
+        assertNull(repo.snapshot().conceptCards().firstOrNull { it.id == "card-1" })
+    }
+
+    @Test fun undoStillWorksAfterTheDatabaseIsReopened() = runBlocking {
+        seedCard()
+        val rec = repo.runAiAction(call("notes.update", """{"id":"card-1","title":"重启前"}"""), "s1", "m-restart")
+        assertEquals(AiActionRecord.DONE, rec.status)
+        db.close()
+        val reopened = Room.databaseBuilder(context, StudyDatabase::class.java, "ai-action.db").build()
+        db = reopened
+        val again = Repository(context, reopened)
+        val message = again.undoAiAction(rec.id)
+        assertTrue(message.contains("恢复"))
+        assertEquals("Cache 旧标题", again.snapshot().conceptCards().single().title)
+    }
+
+    @Test fun replanUndoNamesALaterHandEditAndDoesNotRestoreOverIt() = runBlocking {
+        repo.plan(today, days = 3, recalculate = true)
+        val from = today.plusDays(1).toString()
+        val preview = repo.runAiAction(call("task.replan", """{"from":"$from","reason":"手改冲突"}"""), "s1", "m-replan-edit")
+        assertEquals(AiActionRecord.PREVIEW, preview.status)
+        val done = repo.confirmAiAction(preview.id)
+        assertEquals(done.summary, AiActionRecord.DONE, done.status)
+        assertTrue(done.undoable)
+        val target = repo.snapshot().tasks.first { it.date >= from }
+        val edited = "我后来手改的标题"
+        repo.dao.putTasks(listOf(target.copy(title = edited)))
+        val error = runCatching { repo.undoAiAction(done.id) }.exceptionOrNull()
+        assertNotNull(error)
+        assertTrue(error!!.message.orEmpty().contains(edited))
+        assertEquals(edited, repo.snapshot().tasks.first { it.id == target.id }.title)
+        assertEquals(AiActionRecord.DONE, repo.snapshot().aiAction(done.id)?.status)
+    }
 }

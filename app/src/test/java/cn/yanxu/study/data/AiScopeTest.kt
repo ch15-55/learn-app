@@ -19,6 +19,7 @@ class AiScopeTest {
         val auth = AiAuthPolicy.of(text)
         assertFalse("点名保护一条不能把整轮变成只读", auth.readOnly)
         assertEquals(listOf("第一条"), auth.scope.entityReferences)
+        assertEquals(listOf(2), auth.scope.targetOrdinals)
         assertTrue(auth.scope.fieldLabels.isEmpty())
         assertFalse(auth.scope.onlyRequestedFields)
     }
