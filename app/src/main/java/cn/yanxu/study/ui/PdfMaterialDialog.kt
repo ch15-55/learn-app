@@ -4,7 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -17,14 +17,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -33,6 +37,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import kotlin.math.roundToInt
 
 /**
  * 本机离线 PDF 阅读器。
@@ -142,6 +147,7 @@ private suspend fun renderPdfPage(file: File, requested: Int): RenderedPage = wi
  * @param initialState 打开时的视区（页码、缩放、偏移），由调用方按资料身份保存。
  * @param onStateChanged 视区变化时回报，供调用方保存（换资料、旋转后据此恢复）。
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun PdfMaterialDialog(
     file: File,
@@ -247,27 +253,28 @@ fun PdfMaterialDialog(
                             // 换页时清掉旧偏移：新页从看得见的位置开始。
                             commit(view.copy(page = target, offsetX = 0f, offsetY = 0f))
                         }
-                        // 翻页一行、缩放一行：竖屏与大字号下按钮不会被挤成竖排。
-                        Row(
-                            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        // 翻页与缩放放在一个可换行的行里：2 倍字号或窄屏时按钮换行，
+                        // 不会被横向滚动挤出可操作区，也不会把按钮压成零高。
+                        FlowRow(
+                            Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             TextButton(
                                 { goTo((rendered.page - 1).coerceAtLeast(1)) },
                                 enabled = rendered.page > 1,
-                                modifier = Modifier.widthIn(min = 72.dp)
+                                modifier = Modifier.widthIn(min = 64.dp)
                             ) { Text("上一页", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                             Text("${rendered.page} / $total", Modifier.padding(horizontal = 4.dp), maxLines = 1)
                             TextButton(
                                 { goTo((rendered.page + 1).coerceAtMost(total)) },
                                 enabled = rendered.page < total,
-                                modifier = Modifier.widthIn(min = 72.dp)
+                                modifier = Modifier.widthIn(min = 64.dp)
                             ) { Text("下一页", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                             OutlinedTextField(
                                 jumpInput,
                                 { jumpInput = it.filter { ch -> ch.isDigit() }.take(12); jumpError = null },
-                                Modifier.width(96.dp).testTag("pdf-page-input"),
+                                Modifier.width(88.dp).testTag("pdf-page-input"),
                                 label = { Text("页码") },
                                 singleLine = true,
                                 isError = jumpError != null,
@@ -285,14 +292,8 @@ fun PdfMaterialDialog(
                                         goTo(parsed.page)
                                     }
                                 },
-                                modifier = Modifier.widthIn(min = 72.dp)
+                                modifier = Modifier.widthIn(min = 64.dp)
                             ) { Text("跳转", maxLines = 1, softWrap = false) }
-                        }
-                        Row(
-                            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
                             TextButton(
                                 {
                                     val old = view.zoom
@@ -305,7 +306,7 @@ fun PdfMaterialDialog(
                                     }
                                     commit(view.copy(zoom = next, offsetX = cx, offsetY = cy))
                                 },
-                                modifier = Modifier.widthIn(min = 64.dp)
+                                modifier = Modifier.widthIn(min = 56.dp)
                             ) { Text("缩小", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                             Text("${(view.zoom * 100).toInt()}%", maxLines = 1, style = MaterialTheme.typography.labelMedium)
                             TextButton(
@@ -317,11 +318,11 @@ fun PdfMaterialDialog(
                                     val (cx, cy) = clampOffsets(next, tx, view.offsetY)
                                     commit(view.copy(zoom = next, offsetX = cx, offsetY = cy))
                                 },
-                                modifier = Modifier.widthIn(min = 64.dp)
+                                modifier = Modifier.widthIn(min = 56.dp)
                             ) { Text("放大", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                             TextButton(
                                 { commit(view.copy(zoom = PDF_MIN_ZOOM, offsetX = 0f, offsetY = 0f)) },
-                                modifier = Modifier.widthIn(min = 64.dp)
+                                modifier = Modifier.widthIn(min = 56.dp)
                             ) { Text("适宽", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         }
                         jumpError?.let {
@@ -332,34 +333,70 @@ fun PdfMaterialDialog(
                                 .fillMaxWidth()
                                 .clipToBounds()
                                 .onSizeChanged { viewport = it }
-                                .pointerInput(materialId) {
+                                .testTag("pdf-viewport")
+                                .pointerInput(materialId, rendered.bitmap, viewport) {
+                                    // 手势里重新算页面基准尺寸：旋转或重建后不能沿用旧的宽高，
+                                    // 否则缩放中心与边界会按上一套视区计算。
                                     detectTransformGestures { centroid, pan, zoomChange, _ ->
+                                        val baseW = viewport.width.toFloat().coerceAtLeast(1f)
+                                        val baseH = if (rendered.bitmap.width > 0) {
+                                            baseW * rendered.bitmap.height / rendered.bitmap.width
+                                        } else {
+                                            baseW
+                                        }
+                                        fun clampFor(zoom: Float, tx: Float, ty: Float): Pair<Float, Float> =
+                                            clampOffset(tx, baseW * zoom, viewport.width) to
+                                                clampOffset(ty, baseH * zoom, viewport.height)
                                         val old = view
                                         val next = clampZoom(old.zoom * zoomChange)
                                         val tx = zoomOffsetAround(old.offsetX, centroid.x, old.zoom, next, pan.x)
                                         val ty = zoomOffsetAround(old.offsetY, centroid.y, old.zoom, next, pan.y)
-                                        val (cx, cy) = clampOffsets(next, tx, ty)
+                                        val (cx, cy) = clampFor(next, tx, ty)
                                         commit(old.copy(zoom = next, offsetX = cx, offsetY = cy))
                                     }
                                 }
                         ) {
-                            Image(
-                                rendered.bitmap.asImageBitmap(),
-                                "原PDF第${rendered.page}页，缩放${(view.zoom * 100).toInt()}%，可双指缩放、单指拖动",
+                            // 只绘制视区里真正看得见的那一块，目标尺寸永远不超过视区。
+                            // 直接把整页放大到 4 倍（4064×5420）会超过 GPU 纹理上限，
+                            // 文字会整片消失、只剩网格线；裁剪后放大由采样完成，文字保持清晰。
+                            val pageImage = rendered.bitmap.asImageBitmap()
+                            androidx.compose.foundation.Canvas(
                                 Modifier
+                                    .fillMaxSize()
                                     .testTag("pdf-canvas")
-                                    .requiredSize(
-                                        with(density) { baseWidth.toDp() },
-                                        with(density) { baseHeight.toDp() }
-                                    )
-                                    .graphicsLayer {
-                                        scaleX = view.zoom
-                                        scaleY = view.zoom
-                                        translationX = view.offsetX
-                                        translationY = view.offsetY
-                                        transformOrigin = TransformOrigin(0f, 0f)
+                                    .semantics {
+                                        contentDescription = "原PDF第${rendered.page}页，" +
+                                            "缩放${(view.zoom * 100).toInt()}%，可双指缩放、单指拖动"
                                     }
-                            )
+                            ) {
+                                val contentW = baseWidth * view.zoom
+                                val contentH = baseHeight * view.zoom
+                                val left = (-view.offsetX).coerceIn(0f, (contentW - size.width).coerceAtLeast(0f))
+                                val top = (-view.offsetY).coerceIn(0f, (contentH - size.height).coerceAtLeast(0f))
+                                val visW = minOf(size.width, contentW - left)
+                                val visH = minOf(size.height, contentH - top)
+                                if (visW > 0f && visH > 0f) {
+                                    // 内容坐标已经是放大后的坐标，换算回源位图要按内容尺寸除。
+                                    val kx = rendered.bitmap.width / contentW
+                                    val ky = rendered.bitmap.height / contentH
+                                    val srcX = (left * kx).toInt().coerceIn(0, (rendered.bitmap.width - 1).coerceAtLeast(0))
+                                    val srcY = (top * ky).toInt().coerceIn(0, (rendered.bitmap.height - 1).coerceAtLeast(0))
+                                    drawImage(
+                                        image = pageImage,
+                                        srcOffset = IntOffset(srcX, srcY),
+                                        srcSize = IntSize(
+                                            (visW * kx).toInt().coerceIn(1, rendered.bitmap.width - srcX),
+                                            (visH * ky).toInt().coerceIn(1, rendered.bitmap.height - srcY)
+                                        ),
+                                        dstOffset = IntOffset(
+                                            (left + view.offsetX).roundToInt(),
+                                            (top + view.offsetY).roundToInt()
+                                        ),
+                                        dstSize = IntSize(visW.roundToInt(), visH.roundToInt()),
+                                        filterQuality = FilterQuality.Low
+                                    )
+                                }
+                            }
                         }
                         Text(
                             if (view.zoom > 1.01f) "双指缩放，单指拖动；点“适宽”回到整页宽度"
