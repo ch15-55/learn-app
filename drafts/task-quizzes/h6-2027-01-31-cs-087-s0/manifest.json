@@ -4,8 +4,8 @@
   "taskId": "h6:cs-087#0",
   "assessmentId": "assess-h6-2027-01-31-cs-087-s0-v1",
   "nodeId": "cs-087",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「线索」的本小节讲解与例题，题稿只测空指针域与线索化、tag 含义、中序线索树求后继、线索化不改变中序序列五点，不测树与森林的存储转换和森林遍历（属同一节点后续小步）。角度档位 1（定义与要素）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：q1 由「9 个结点的二叉树有几个空指针域」改为给出度分布（3 个度为 2、2 个度为 1）后问空域个数，必须按度数分类数一遍才能作答，且结论与树形无关这一层被显式化，difficulty 由 1 改为 2。q2 整题重写：首版是「rtag=1 时 rchild 指什么」的定义原句识别，本版改为在 ltag=1、rtag=0 的具体结点上逐项判断的多选，必须先读标志位再读指针，并把「求中序后继要按 rtag 分支」一并考查，题型由单选改为多选。q3、q4、q5 仅微修解析措辞（补出 rtag=1 的另一半分支、写实 E 的两个域与中序/后序线索化的差异）。本小步仍只读「线索」小节，不测树与森林的存储转换与森林遍历。",
   "scope": {
     "fingerprint": "ab95fb9f575c",
     "scopeVersion": "v1",
@@ -41,19 +41,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery 为空、attempts=0、无任何已完成任务或作答记录，不存在可援引的已学证据；本稿为预写稿，前序任务（cs-086 等）尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-31-cs-087-s0-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": ["G2", "G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-31-cs-087-s0-q3",
@@ -86,18 +86,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用；本稿前序任务均未确认完成。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（数据结构 → 线索二叉树、树与森林 → 「线索」小节）与节点目标自编；未引用纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "写临时 Python 脚本（v13_t1.py）实际建模：结点 A 为根、A 左 B 右 C、B 左 D 右 E、C 只右 F，跑中序遍历得 D,B,E,A,C,F；统计 6 个结点共 12 个指针域、孩子指针 5 条、空域 7 个，与 n+1=7 相符；再按「空 l 接前驱、空 r 接后继」做中序线索化，输出 E.rtag=1 且 E.rchild→A、F.rchild 为空；并沿 rchild 线索链从 D 出发走向后继，确认线索接续与中序序列一致。q2、q3 按 tag 语义逐项判定，q5 四条逐条对照线索化定义。",
-    "result": "脚本输出与题稿一致：q1 空域为 n+1（9 个结点即 18−8=10 个）；q2 rtag=1 指后继；q3 后继为右子树最左下结点；q4 E 的后继为 A；q5 正确项为「只改空域不动孩子指针」与「不改变中序序列」",
+    "method": "写临时 Python 脚本（build/p2r31/v31.py 与 build/p2r31/v31b.py）实际建模：结点 A 为根、A 左 B 右 C、B 左 D 右 E、C 只右 F，跑中序遍历得 D,B,E,A,C,F，后序遍历得 D,E,B,F,C,A；统计 6 个结点共 12 个指针域、孩子指针 5 条、空域 7 个，与 n+1=7 相符；再按「空 l 接前驱、空 r 接后继」做中序线索化，输出 E.rtag=1 且 E.rchild→A、E.lchild→B、F.rchild 为空；并沿 rchild 线索链从 D 出发走向后继，确认线索接续与中序序列一致。q1 按度数分类复算：9 个结点中度 2 有 3 个、度 1 有 2 个、度 0 有 4 个，空域 = 4×2+2×1+0 = 10，与 2n−(n−1)=n+1 一致。q2 按 tag 语义逐项判定（ltag=1 ⇒ 无左孩子且 lchild 指前驱；rtag=0 ⇒ 有右孩子且 rchild 指孩子）。q3、q5 按算法与定义逐条核对。",
+    "result": "脚本输出与题稿一致：q1 空域为 10 个（度数分类 4×2+2×1 与 2n−(n−1) 两条口径一致）；q2 正确项为「lchild 指中序前驱」与「rchild 指右孩子」；q3 后继为右子树最左下结点；q4 E 的后继为 A；q5 正确项为「只改空域不动孩子指针」与「不改变中序序列」",
     "unverifiedFacts": [
       "王道指南「线索」小节的页码与课后例题题号未核实，manifest 留空",
       "该小节在纸书中的段落切分以用户所购版本目录为准"

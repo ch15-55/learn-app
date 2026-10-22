@@ -4,8 +4,8 @@
   "taskId": "h6:net#keep#2027-W19",
   "assessmentId": "assess-h6-2027-05-10-net-keep-w19-v1",
   "nodeId": "cs-118",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮巩固预写稿；本任务复看网络学习线已学范围，题稿按本节点第 8 份角度（第 3 档：典型错误辨析，素材全新）编写：辨析逻辑通信与物理直连（正对节点 pitfalls）、分组与帧、排队与处理时延、b 与 B 四组易混概念，题干与既有稿不重复。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二实质改写）：按中等及以上口径重写全部 5 题。q1 由「断言对错的概念辨析」改为逻辑通信 vs 物理直连的辨析，并把两个荒谬选项（接受「必须物理直连」）替换为「逻辑即实际直接通信」「协议相同即有直连通路」两条真实误解路径，同时补上「端到端 ≠ 物理直连」的辨析；q2 由「分组与帧的名词辨析」改为带长度的分层剥壳计算（帧 1514 B → 分组 1496 B → 报文段 1476 B），三个错项各自对应一种可复算的剥壳错误，并在题干中把 20 B 明确为网络层首部（阶段二复核时修正：原表述「分组里含一个首部为 20 B 的运输层报文段」会被读成运输层首部，导致剥壳层序错乱）；q3 由「排队时延定义」改为带数值与链路的四类时延归属判断，并把干扰项改为三种可复算的发送时延错值（0.5 ms 漏乘 8、0.01 ms 套用传播公式、4 ms 正确）；q4 修正原卷 answers=[3] 与解析判定 [0] 矛盾的答案键缺陷，并把题目升级为十进制/二进制双计数下的 b 与 B 换算辨析，选项中 11.92 MiB/s 前的等号按四舍五入改为约等号；q5 由「复述前四题的归纳型多选」改为「四条笔记中找出混为一谈的那一条」，四个选项不重复前四题结论。考点仍限第1章网络体系结构与性能：逻辑通信、数据单元层次归属与长度关系、四类时延、b 与 B 换算。",
   "scope": {
     "fingerprint": "9cda5d74a8a4",
     "scopeVersion": "v1",
@@ -27,80 +27,106 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "辨析「同层逻辑通信」与「物理直连」的误判（节点 pitfalls）" },
-    { "id": "G2", "text": "辨析分组与帧的层次归属及长度关系" },
-    { "id": "G3", "text": "辨析排队时延与处理时延，排除传播/发送时延的误归" },
-    { "id": "G4", "text": "辨析 b 与 B 的 8 倍关系，排除虚标、进制、传播速率等错误解释" }
+    {
+      "id": "G1",
+      "text": "辨析「同层逻辑通信」与「物理直连」的误判（节点 pitfalls）"
+    },
+    {
+      "id": "G2",
+      "text": "辨析分组与帧的层次归属及长度关系"
+    },
+    {
+      "id": "G3",
+      "text": "辨析排队时延与处理时延，排除传播/发送时延的误归"
+    },
+    {
+      "id": "G4",
+      "text": "辨析 b 与 B 的 8 倍关系，排除虚标、进制、传播速率等错误解释"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-05-10-net-keep-w19-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-05-10-net-keep-w19-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-10-net-keep-w19-q3",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-10-net-keep-w19-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "计算",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-10-net-keep-w19-q5",
-      "type": "多选",
+      "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3", "G4"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（复看网络学习线已学范围）与节点目标自编，锚定本节点 pitfalls 与易混概念的辨析；未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核辨析逻辑：q1 复核「逻辑通信 vs 物理直连」的分层解释，正对节点 pitfalls「同层协议实体必须直接由一条物理线连接」的误判；q2 复核封装链「网络层加首部得分组、链路层再加首尾得帧」，帧 = 分组 + 链路层首尾；q3 复核排队时延定义（缓存中等待）与处理时延（查表校验）的分界；q4 复算 100 Mb/s ÷ 8 = 12.5 MB/s（Python：Fraction(100,8)=12.5 精确），并排除「进制差 8 倍」「虚标」「传播速率」三种错误解释；q5 逐项判定，错误项「100 Mb/s 就是 100 MB/s」与 1 B = 8 bit 矛盾。",
-    "result": "5题答案与解析复核一致：12.5 MB/s 换算精确通过；四选项互异；单选4题、多选1题，与答案数一致",
+    "method": "逐题独立复算（Python fractions.Fraction 精确有理数运算，不用浮点等值判断）：q2 复算 1514−14−4=1496、1496−20=1476，并反向核对 1476+20=1496、1496+14+4=1514；三个错项分别复算为 1514−14=1500（再减 20 得 1480）、1514−20=1494、1514−20−20=1474。q3 复算发送时延 1000×8÷2×10⁶=4 ms、传播时延 2000÷2×10⁸=10⁻⁵ s=0.01 ms，差 400 倍；并复算「漏乘 8」得 1000÷2×10⁶=0.5 ms、「套用传播公式」得 0.01 ms。q4 复算 100×10⁶÷8=12.5×10⁶ B/s，12.5×10⁶÷10⁶=12.5 MB/s，12.5×10⁶÷2²⁰=11.9209…MiB/s，比值 12.5÷11.9209≈1.0486（差约 4.9%），10⁶÷2²⁰≈0.9537。q1、q5 逐项按分层模型的逻辑通信与适用边界判定。",
+    "result": "5 题答案与解析复核一致：q1 answers=[2]、q2 answers=[0]、q3 answers=[0]、q4 answers=[0]、q5 answers=[3]；四选项互异；q2 剥壳两向核对闭合，q3 发送与传播时延相差 400 倍，q4 三个数字同源；原卷 q4 的答案键与解析矛盾已消除；q5 题干由「多选」改为单选（找出有问题的一句），manifest 题型已同步；五题均在第1章网络体系结构与性能范围内，未引入超纲内容。",
     "unverifiedFacts": [
-      "王道指南具体页码未核实，manifest 留空",
-      "「下载软件显示 12.5 MB/s」为自编教学情境，非实测数据"
+      "王道《2027年计算机网络考研复习指导》第1章具体页码与例题编号未核实，manifest 留空",
+      "题中 100 Mb/s、12.5 MB/s、11.92 MiB/s 为自编教学数值，非实测数据",
+      "q3 链路长 2 km、速率 2×10⁸ m/s 为自编情境"
     ]
   },
   "prewritten": true,

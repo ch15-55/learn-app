@@ -4,8 +4,8 @@
   "taskId": "h6:english-136#0",
   "assessmentId": "assess-h6-2026-11-26-english-136-s0-v1",
   "nodeId": "english-136",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只测「阅读细节与推断」的基础做法（证据定位、同义替换、推断边界、绝对词核对），素材为全新自编短文 P1，不测作者态度与篇章逻辑（english-137 节点内容）。",
+  "revision": 2,
+  "revisionNote": "第二版（阶段二实质改写）：按中等及以上口径重写全部 5 题，短文 P1 与 sharedText 保持不变（材料未改，改的是题面与考点分布）。q1 由「被试的具体表现」改为「参与者与研究时长的细节综合」：需把 120 college students、six weeks、Half…the other half、thirty minutes before bed 四个锚点合成一条完整表述，三个错项各改一个要素；q2 由「结论的直接依据是哪一句引文」改为「对结果的表述与原文一致」：选项全部改成转述而非引文，考点从找引文改为保住 on average 与 reported 两处限定；q3 保留强度对照的角度，但把三个错项的越界方式改为各自不同的类型（平均→人人、结果句→成因定论、引语归属与方向反转），不再与同卷其它题共用证据点；q4 由「mainly 与 mainly 的同源对比」改为「末段两处信息（凯勒的引语 + 后续试验安排）的合并判断」，考点是时态与情态的边界（is now planning、has not yet been confirmed）；q5 由「研究设计的逐项直查」改为证据整合多选：判断开头的怀疑与结果是否同向、分组条件与获益分布是否被混为一谈、全文是否给出过睡眠总时长这一数字，错误项改为「恰好少二十分钟、个体无差别」这一同时去掉 on average 与 about 的绝对化表述。五题证据点互不重复，仍只测「阅读细节与推断」小步1，不测作者态度与篇章逻辑。",
   "scope": {
     "fingerprint": "650dff1a8d1a",
     "scopeVersion": "v1",
@@ -27,80 +27,109 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "细节题回原文定位证据句并识别同义替换" },
-    { "id": "G2", "text": "依据原文句子建立证据链，区分证据句与相邻信息" },
-    { "id": "G3", "text": "推断不超出原文限定（mainly、though 等），拒绝绝对化结论" },
-    { "id": "G4", "text": "绝对限定词（only、all、always 类）须有原文支持" }
+    {
+      "id": "G1",
+      "text": "细节题回原文定位证据句并识别同义替换"
+    },
+    {
+      "id": "G2",
+      "text": "依据原文句子建立证据链，区分证据句与相邻信息"
+    },
+    {
+      "id": "G3",
+      "text": "推断不超出原文限定（mainly、though 等），拒绝绝对化结论"
+    },
+    {
+      "id": "G4",
+      "text": "绝对限定词（only、all、always 类）须有原文支持"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-26-english-136-s0-q1",
       "type": "单选",
-      "mode": "推断",
-      "currentGoals": ["G1"],
+      "mode": "细节",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-26-english-136-s0-q2",
       "type": "单选",
-      "mode": "执行",
-      "currentGoals": ["G2"],
+      "mode": "细节",
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-26-english-136-s0-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-26-english-136-s0-q4",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-11-26-english-136-s0-q5",
       "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G1", "G3"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读/只做范围（精读找主干、回原文画证据、逐项解释答案）与节点目标（证据链、同义替换与推断边界）自编短文 P1 与题目；未引用任何真题原文，不冒充真题原题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核：q1 将正确项与原文 \"fell asleep about twenty minutes faster… more focused in morning classes\" 逐词核对同义替换，确认三个干扰项分别对应「补数字」「放大 mainly 范围」「混淆试验对象」；q2 核对证据句与结论同句，三个干扰引文分别属范围限定、无关评论、后续计划；q3 核对由 mainly + little difference 两句推出「睡得少者受益更明显」，并确认 all 式、经费、无影响三个干扰项与原文直接冲突；q4 核对 mainly→「主要集中」的强度一致，其余三项均含「人人/唯一/毫无」类无据绝对词；q5 逐项核对 120 人、六周、对半分组、筹划阶段的原文出处，排除 all 式禁用手机项。全部答案均可由短文 P1 原文唯一推出。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题（正确项分布 1/0/1/2 共3个不同位置）、多选1题，与答案数一致；五题全部落在当日「阅读细节与推断」小步1范围内",
+    "method": "逐题独立复核（以短文 P1 为唯一依据，全部答案须能由原文唯一推出）：q1 把第二、三句的四个锚点 120 college students / six weeks / Half…the other half / thirty minutes before bed 逐个抄出并合成正确项，再确认三个错项各与某一锚点冲突（高中生与完全不接触电子设备／全部与半年／两组都停用手机失去对照）；q2 复核结果句的两处限定 on average 与 they reported，确认正确项同时保留二者，三个错项分别与「无据补仪器」「入睡快≠睡得久」「平均→每人都恰好」冲突；q3 复核 mainly + little difference 两句合并后的强度，确认三个错项的越界类型各不相同（范围扩大／由结果推成因并下定论／归属错误加方向反转）；q4 复核末段两句 is now planning 与 has not yet been confirmed 及引语 matters more 的方向，确认三个错项分别违反时态、情态与观点方向；q5 复核四个选项分别对应「开头怀疑与结果同向」「分组条件≠获益分布」「全文未给睡眠总时长数字」「恰好二十分钟无个体差别」，确认唯一错误项与原文 on average / about 两处限定冲突。",
+    "result": "5 题答案与解析复核一致：q1 answers=[0]、q2 answers=[1]、q3 answers=[2]、q4 answers=[3]、q5 answers=[0,1,2]；四选项互异；单选 4 题（正确项分布 0/1/2/3 共 4 个不同位置）、多选 1 题，与答案数一致；五题证据点互不重复，全部落在当日「阅读细节与推断」小步1范围内。",
     "unverifiedFacts": [
       "黄皮书对应页码与题号未核实，manifest 留空",
-      "短文 P1 为自编，非用户当日所读纸书原文"
+      "短文 P1 为自编，非用户当日所读纸书原文",
+      "q1–q5 的选项表述均为自编转述，非真题原文"
     ]
   },
   "prewritten": true,

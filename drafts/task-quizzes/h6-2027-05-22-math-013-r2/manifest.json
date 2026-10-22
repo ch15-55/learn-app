@@ -4,8 +4,8 @@
   "taskId": "h6:math-013#r2",
   "assessmentId": "assess-h6-2027-05-22-math-013-r2-v1",
   "nodeId": "math-013",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。本任务为「导数定义与几何意义」二轮回看，题稿测差商极限的成立前提、竖直切线与可导性、可导与连续的单向关系、分界点可导的两个前提；取材避开同节点 h6-2026-11-14-math-013-s0 已用的 1/x、f(1+2h)、x²/ax+b 三段素材。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：q2 由纯概念判断改为必须真的算一次差商（含 h→0⁻ 侧符号判断）；q3 整题重写为「a+x（x≤0）/ b·x³+a·x+1（x>0）在 0 处可导」，避开同节点兄弟卷 h6-2026-11-14-math-013-s0-q4 的「x²/ax+b 分界点求参数」换皮模板，并新增「b 是自由参数」这一条件组合判断；q5 整题重写为具体分段函数 f(x)=x²（x≤0）/−x（x>0）上的逐项计算多选，材料与 q1 的 |x| 反例错开，且不再复述 q1 的结论；q1、q4 仅微修解析措辞。首版 revisionNote 中「取材避开同节点兄弟卷已用的 x²/ax+b 三段素材」一句与首版 q3 的实际素材不符，本版已按实际素材重写该说明。",
   "scope": {
     "fingerprint": "4096b58eb0d0",
     "scopeVersion": "v1",
@@ -60,12 +60,12 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-22-math-013-r2-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": [
         "G2"
       ],
@@ -73,7 +73,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-22-math-013-r2-q3",
@@ -86,7 +86,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-05-22-math-013-r2-q4",
@@ -104,27 +104,27 @@
     {
       "id": "h6-2027-05-22-math-013-r2-q5",
       "type": "多选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": [
-        "G5",
-        "G3"
+        "G1",
+        "G5"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 2.0
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮回看范围（导数定义与几何意义 → 差商极限、几何意义、可导与连续关系）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13 + fractions.Fraction）：q2 复核 y=∛x 在 0 处的差商 h^(−2/3)，h→0± 均趋于 +∞，而 y=x³ 在 0 处差商 h²→0，分别对应竖直切线与水平切线；q3 左值 0²+1=1，右极限 b=1，左导数 2·0=0，右导数 a·cos 0=a，故 a=0、b=1；q4 取 φ(x)=|x−1|+2（连续不可导），f(1+h)/h 的差商在 h=1/10⁵ 时等于 200001/100000≈2.00001，与 φ(1)=2 一致；q1、q5 为概念判定，用 |x| 与「f(0)=1、x≠0 时 f(x)=0」两个反例逐项核对。",
-    "result": "5 题答案与解析复核一致：q1→[2]、q2→[0]、q3→[3]、q4→[1]、q5→[0,3]；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题均落在「导数定义与几何意义」二轮回看范围内。",
+    "method": "逐题独立复算（Python 3，build/p2r31/v31.py，Fraction 精确运算 + 手算解析式）：q2 复核 ∛h/h=1/|h|^(2/3)，h=±10⁻⁶ 时差商均为 +10000.000000000002（两侧同为正且趋 +∞），故 f′(0) 不存在而 f 连续；q3 复核连续方程 a=1 与左右导数方程 1=a，b=−3、0、7 时右差商精确等于 a=1，证明 b 不影响结论；q5 复核左差商 0、右差商 −1、对称差商 h=±10⁻³ 时精确为 −1001/2000、h=±10⁻⁹ 时为 −1000000001/2000000000，即两侧均趋 −1/2；q1、q4 为概念判定，用 |x| 与「f(0)=1、x≠0 时 f(x)=0」两个反例逐项核对。",
+    "result": "5 题答案与解析复核一致：q1→[2]、q2→[0]、q3→[0]、q4→[1]、q5→[0,2]；四选项互异；单选 4 题、多选 1 题，与答案项数一致；五题均落在「导数定义与几何意义」二轮回看范围内，未引入洛必达、微分等后续小节概念。",
     "unverifiedFacts": [
       "张宇分册本小节的具体页码与例题编号未核实，manifest 留空",
       "「导数定义与几何意义」在纸书中的段落划分以用户所购版本目录为准"

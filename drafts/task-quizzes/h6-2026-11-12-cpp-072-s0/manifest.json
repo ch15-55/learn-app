@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-072#0",
   "assessmentId": "assess-h6-2026-11-12-cpp-072-s0-v1",
   "nodeId": "cpp-072",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划基础预写稿；本小步只看「连续存储」的一个最小示例（int a[3]={2,4,6} 遍历输出、合法下标 0/1/2、a[3] 越界无确定结果），题稿只测连续存储、下标范围与越界行为类别，不测最大值/逆序算法（属本节点后续练习）。",
+  "revision": 2,
+  "revisionNote": "第 2 版：阶段二实质改写。q1 由「遍历输出 2 4 6」改为下标表达式求值题（(a[i]+a[i+1])*a[0]，干扰项分别对应漏乘、优先级弄反、括号位置搞错三条可算出的错误路径），与同节点兄弟卷 h6-2026-12-16-cpp-072-r2-q1 的遍历求和题错开；q2 由「长度为 3 的数组合法下标是哪些」的定义原句识别题改为下标算术后的越界判定题（a[i-1]、a[i]、a[i+1]、a[i+2]，须先算下标再对照合法范围 0..n−1），并去掉「由数组里存的数值大小决定」这类荒谬干扰项；q3 题面选项不变，只补解析：明确「越界后只能答行为类别」并把复合陷阱的后半段标出来；q4 由 b[0]+b[3] 单次求和改为四次下标访问的输出追踪题（下标顺序与输出顺序不一致），干扰项分别对应顺序输出、逆序存放、下标对应错位；q5 由「把 q1–q3 结论复述一遍」的多选改为四条需要独立判断的说法（下标与元素位置的对应、长度与下标个数、连续存放的准确含义、各元素互不影响），正确集合 {0,3}。当日范围与 customSource 未变，scope.fingerprint 保持 a142122879ee；assessmentId、taskId、nodeId、unitId、题目 id 全部不变。",
   "scope": {
     "fingerprint": "a142122879ee",
     "scopeVersion": "v1",
@@ -27,77 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "理解内置数组连续存储：元素按定义顺序排列，下标顺序即存储顺序" },
-    { "id": "G2", "text": "掌握下标边界：长度 n 的有效下标是 0 到 n−1" },
-    { "id": "G3", "text": "认识越界的行为类别：a[n] 属未定义行为，无确定结果，编译期通常不报错" },
-    { "id": "G4", "text": "能用下标表达式（首元素 a[0]、末元素 a[n−1]）做简单求值" }
+    {
+      "id": "G1",
+      "text": "理解内置数组连续存储：元素按定义顺序排列，下标顺序即存储顺序"
+    },
+    {
+      "id": "G2",
+      "text": "掌握下标边界：长度 n 的有效下标是 0 到 n−1"
+    },
+    {
+      "id": "G3",
+      "text": "认识越界的行为类别：a[n] 属未定义行为，无确定结果，编译期通常不报错"
+    },
+    {
+      "id": "G4",
+      "text": "能用下标表达式（首元素 a[0]、末元素 a[n−1]）做简单求值"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-11-12-cpp-072-s0-q1",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G1", "G4"],
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-12-cpp-072-s0-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G2"],
+      "mode": "推断",
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-12-cpp-072-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-11-12-cpp-072-s0-q4",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G4", "G2"],
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-11-12-cpp-072-s0-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G3"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 数组与越界 → 「连续存储」最小示例：a[3]={2,4,6}、合法下标 0/1/2、a[3] 越界无确定结果）与节点目标自编；最小示例代码取自任务原文",
     "materials": null
   },
   "independentReview": {
-    "method": "代码题用 g++ -std=c++17 -Wall -Wextra 实编译运行定答案：q1 最小示例输出 2 4 6（末尾含空格）；q4 b[0]+b[3]=5+20=25。概念题逐项对照语言规则复核：长度 n 有效下标 0..n−1（节点 pitfalls 核对点）、a[3] 越界为未定义行为故问行为类别而非输出值、编译器一般不做运行期下标检查、初始化列表按下标顺序填充。",
-    "result": "5 题答案与解析复核一致；q1 实测 2 4 6、q4 实测 25；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在当日「连续存储最小示例」范围内",
+    "method": "C++ 题用 g++ -std=c++17 -Wall -Wextra（g++ 8.1.0 MinGW-w64，本机不支持 C++20）实编译运行定答案：q1 程序 int a[3]={2,4,6}; int i=1; 输出 (a[i]+a[i+1])*a[0] 得 20，并另测漏乘得 10、优先级弄反得 16、括号搞错得 26；q2 与 q4 的下标取值用 int a[4]={2,4,6,8} 打印 a[0]..a[3] 核对（2、4、6、8），q4 程序 std::cout<<a[0]<<a[2]<<a[1]<<a[3] 实测输出 2510 形式的连写 2648；q3 的 a[3] 属未定义行为，按标准不得断言具体输出，只断言行为类别，未运行越界程序。概念题逐项对照语言规则复核：长度 n 合法下标 0..n−1、初始化列表按下标顺序填充、连续存放指相邻下标紧挨、越界属未定义行为、编译器一般不做运行期下标检查。",
+    "result": "5 题答案与解析复核一致；q1 实测 20、q4 实测 2648；四选项互异；单选 4 题、多选 1 题（q5 正确集合 {0,3}），与答案数一致；五题全部落在当日「连续存储最小示例」范围内；未与同节点兄弟卷 h6-2026-12-16-cpp-072-r2 重复题干或考点形态",
     "unverifiedFacts": [
       "用户自选 C++ 入门教材的具体章节划分与页码未核实，manifest 留空"
     ]
