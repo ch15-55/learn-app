@@ -1,0 +1,111 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.NavigationTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=1
+
+INSTRUMENTATION_STATUS: stream=
+
+cn.yanxu.study.NavigationTest:
+
+INSTRUMENTATION_STATUS: test=onboardingTimerNavigationAndTheme
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.NavigationTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=1
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+
+Can't retrieve node at index '0' of 'Text + InputText + EditableText contains '词汇摸底与词根' (ignoreCase: false)'
+
+There are no existing nodes for that selector.
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+
+	at cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme(NavigationTest.kt:55)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in onboardingTimerNavigationAndTheme(cn.yanxu.study.NavigationTest):
+
+java.lang.AssertionError: Action performScrollTo() failed.
+
+Can't retrieve node at index '0' of 'Text + InputText + EditableText contains '词汇摸底与词根' (ignoreCase: false)'
+
+There are no existing nodes for that selector.
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+
+	at cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme(NavigationTest.kt:55)
+
+
+
+INSTRUMENTATION_STATUS: test=onboardingTimerNavigationAndTheme
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 15.053
+
+There was 1 failure:
+
+1) onboardingTimerNavigationAndTheme(cn.yanxu.study.NavigationTest)
+
+java.lang.AssertionError: Action performScrollTo() failed.
+
+Can't retrieve node at index '0' of 'Text + InputText + EditableText contains '词汇摸底与词根' (ignoreCase: false)'
+
+There are no existing nodes for that selector.
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:175)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+
+	at cn.yanxu.study.NavigationTest.onboardingTimerNavigationAndTheme(NavigationTest.kt:55)
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

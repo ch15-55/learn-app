@@ -1,0 +1,87 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=1
+
+INSTRUMENTATION_STATUS: stream=
+
+cn.yanxu.study.ParallelPdfReadingComfortTest:
+
+INSTRUMENTATION_STATUS: test=p03_大字号与横屏下翻页与复位按钮仍可用
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=1
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 2 倍字号竖屏（1080x2141, fontScale=2.0, 匹配 1 个）下「跳转」 不能被压成零高：Rect.fromLTRB(0.0, 0.0, 0.0, 0.0)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.assertButtonsOnScreen(ParallelPdfReadingComfortTest.kt:936)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p03_大字号与横屏下翻页与复位按钮仍可用(ParallelPdfReadingComfortTest.kt:874)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in p03_大字号与横屏下翻页与复位按钮仍可用(cn.yanxu.study.ParallelPdfReadingComfortTest):
+
+java.lang.AssertionError: 2 倍字号竖屏（1080x2141, fontScale=2.0, 匹配 1 个）下「跳转」 不能被压成零高：Rect.fromLTRB(0.0, 0.0, 0.0, 0.0)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.assertButtonsOnScreen(ParallelPdfReadingComfortTest.kt:936)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p03_大字号与横屏下翻页与复位按钮仍可用(ParallelPdfReadingComfortTest.kt:874)
+
+
+
+INSTRUMENTATION_STATUS: test=p03_大字号与横屏下翻页与复位按钮仍可用
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 13.995
+
+There was 1 failure:
+
+1) p03_大字号与横屏下翻页与复位按钮仍可用(cn.yanxu.study.ParallelPdfReadingComfortTest)
+
+java.lang.AssertionError: 2 倍字号竖屏（1080x2141, fontScale=2.0, 匹配 1 个）下「跳转」 不能被压成零高：Rect.fromLTRB(0.0, 0.0, 0.0, 0.0)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.assertButtonsOnScreen(ParallelPdfReadingComfortTest.kt:936)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p03_大字号与横屏下翻页与复位按钮仍可用(ParallelPdfReadingComfortTest.kt:874)
+
+
+
+FAILURES!!!
+
+Tests run: 1,  Failures: 1
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

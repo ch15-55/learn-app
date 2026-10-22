@@ -1,0 +1,389 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+cn.yanxu.study.Independent217ScheduleAuditTest:
+
+INSTRUMENTATION_STATUS: test=equal408WeightsShouldNotGiveCoTripleTheNetworkTime
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=equal408WeightsShouldNotGiveCoTripleTheNetworkTime
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=reflowReservesAvailableEveningForEnglishBeforeMovingItAway
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=reflowReservesAvailableEveningForEnglishBeforeMovingItAway
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=reflowActuallyUsesCurrentMorningWindowRatherThanNextMorning
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=reflowActuallyUsesCurrentMorningWindowRatherThanNextMorning
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Daily English minimum
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest$freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots$1.invokeSuspend(Independent217ScheduleAuditTest.kt:82)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest.freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots(Independent217ScheduleAuditTest.kt:67)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots(cn.yanxu.study.Independent217ScheduleAuditTest):
+
+java.lang.AssertionError: Daily English minimum
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest$freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots$1.invokeSuspend(Independent217ScheduleAuditTest.kt:82)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest.freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots(Independent217ScheduleAuditTest.kt:67)
+
+
+
+INSTRUMENTATION_STATUS: test=freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=liveReflowDoesNotMixMathIntoPersisted408Day
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=liveReflowDoesNotMixMathIntoPersisted408Day
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=normalReplanPreservesCompletedEvidenceAndTimerIndependentData
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=normalReplanPreservesCompletedEvidenceAndTimerIndependentData
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Independent217ScheduleAuditTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 30 legal minutes must not be reduced below the English minimum: target=30, English=0
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest$exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish$1.invokeSuspend(Independent217ScheduleAuditTest.kt:104)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest.exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish(Independent217ScheduleAuditTest.kt:94)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish(cn.yanxu.study.Independent217ScheduleAuditTest):
+
+java.lang.AssertionError: 30 legal minutes must not be reduced below the English minimum: target=30, English=0
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest$exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish$1.invokeSuspend(Independent217ScheduleAuditTest.kt:104)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest.exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish(Independent217ScheduleAuditTest.kt:94)
+
+
+
+INSTRUMENTATION_STATUS: test=exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 0.498
+
+There were 2 failures:
+
+1) freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots(cn.yanxu.study.Independent217ScheduleAuditTest)
+
+java.lang.AssertionError: Daily English minimum
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest$freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots$1.invokeSuspend(Independent217ScheduleAuditTest.kt:82)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest.freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots(Independent217ScheduleAuditTest.kt:67)
+
+2) exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish(cn.yanxu.study.Independent217ScheduleAuditTest)
+
+java.lang.AssertionError: 30 legal minutes must not be reduced below the English minimum: target=30, English=0
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest$exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish$1.invokeSuspend(Independent217ScheduleAuditTest.kt:104)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+
+	at cn.yanxu.study.Independent217ScheduleAuditTest.exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish(Independent217ScheduleAuditTest.kt:94)
+
+
+
+FAILURES!!!
+
+Tests run: 7,  Failures: 2
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

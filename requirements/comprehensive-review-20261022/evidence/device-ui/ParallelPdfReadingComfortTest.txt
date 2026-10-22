@@ -1,0 +1,588 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+cn.yanxu.study.ParallelPdfReadingComfortTest:
+
+INSTRUMENTATION_STATUS: test=p01_拖动不能把页面拖出视区变成整屏空白
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:389)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.pinch(ParallelPdfReadingComfortTest.kt:564)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.pinch$default(ParallelPdfReadingComfortTest.kt:563)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p01_拖动不能把页面拖出视区变成整屏空白(ParallelPdfReadingComfortTest.kt:654)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in p01_拖动不能把页面拖出视区变成整屏空白(cn.yanxu.study.ParallelPdfReadingComfortTest):
+
+java.lang.AssertionError: Failed to inject touch input.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:389)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.pinch(ParallelPdfReadingComfortTest.kt:564)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.pinch$default(ParallelPdfReadingComfortTest.kt:563)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p01_拖动不能把页面拖出视区变成整屏空白(ParallelPdfReadingComfortTest.kt:654)
+
+
+
+INSTRUMENTATION_STATUS: test=p01_拖动不能把页面拖出视区变成整屏空白
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p03_大字号与横屏下翻页与复位按钮仍可用
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 2 倍字号竖屏（1080x2141, fontScale=2.0, 匹配 1 个）下「跳转」 不能被压成零高：Rect.fromLTRB(0.0, 0.0, 0.0, 0.0)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.assertButtonsOnScreen(ParallelPdfReadingComfortTest.kt:936)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p03_大字号与横屏下翻页与复位按钮仍可用(ParallelPdfReadingComfortTest.kt:874)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in p03_大字号与横屏下翻页与复位按钮仍可用(cn.yanxu.study.ParallelPdfReadingComfortTest):
+
+java.lang.AssertionError: 2 倍字号竖屏（1080x2141, fontScale=2.0, 匹配 1 个）下「跳转」 不能被压成零高：Rect.fromLTRB(0.0, 0.0, 0.0, 0.0)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.assertButtonsOnScreen(ParallelPdfReadingComfortTest.kt:936)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p03_大字号与横屏下翻页与复位按钮仍可用(ParallelPdfReadingComfortTest.kt:874)
+
+
+
+INSTRUMENTATION_STATUS: test=p03_大字号与横屏下翻页与复位按钮仍可用
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p04_快速连续翻页与切换资料不会留下错页
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to capture a node to bitmap.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:51)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.viewportBitmap(ParallelPdfReadingComfortTest.kt:488)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.canvasFingerprint(ParallelPdfReadingComfortTest.kt:503)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p04_快速连续翻页与切换资料不会留下错页(ParallelPdfReadingComfortTest.kt:1032)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in p04_快速连续翻页与切换资料不会留下错页(cn.yanxu.study.ParallelPdfReadingComfortTest):
+
+java.lang.AssertionError: Failed to capture a node to bitmap.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:51)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.viewportBitmap(ParallelPdfReadingComfortTest.kt:488)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.canvasFingerprint(ParallelPdfReadingComfortTest.kt:503)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p04_快速连续翻页与切换资料不会留下错页(ParallelPdfReadingComfortTest.kt:1032)
+
+
+
+INSTRUMENTATION_STATUS: test=p04_快速连续翻页与切换资料不会留下错页
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p01_真实双指缩放与单指拖动改变页面内容且适宽复位
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+s_glBindAttribLocation: bind attrib 0 name position
+
+s_glBindAttribLocation: bind attrib 1 name color
+
+s_glBindAttribLocation: bind attrib 2 name localCoord
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to capture a node to bitmap.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:51)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.viewportBitmap(ParallelPdfReadingComfortTest.kt:488)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.canvasFingerprint(ParallelPdfReadingComfortTest.kt:503)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p01_真实双指缩放与单指拖动改变页面内容且适宽复位(ParallelPdfReadingComfortTest.kt:606)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in p01_真实双指缩放与单指拖动改变页面内容且适宽复位(cn.yanxu.study.ParallelPdfReadingComfortTest):
+
+java.lang.AssertionError: Failed to capture a node to bitmap.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:51)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.viewportBitmap(ParallelPdfReadingComfortTest.kt:488)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.canvasFingerprint(ParallelPdfReadingComfortTest.kt:503)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p01_真实双指缩放与单指拖动改变页面内容且适宽复位(ParallelPdfReadingComfortTest.kt:606)
+
+
+
+INSTRUMENTATION_STATUS: test=p01_真实双指缩放与单指拖动改变页面内容且适宽复位
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p01_长页可以拖到底部不被裁掉页尾
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to capture a node to bitmap.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:51)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.viewportBitmap(ParallelPdfReadingComfortTest.kt:488)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.canvasFingerprint(ParallelPdfReadingComfortTest.kt:503)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p01_长页可以拖到底部不被裁掉页尾(ParallelPdfReadingComfortTest.kt:689)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in p01_长页可以拖到底部不被裁掉页尾(cn.yanxu.study.ParallelPdfReadingComfortTest):
+
+java.lang.AssertionError: Failed to capture a node to bitmap.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:51)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.viewportBitmap(ParallelPdfReadingComfortTest.kt:488)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.canvasFingerprint(ParallelPdfReadingComfortTest.kt:503)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p01_长页可以拖到底部不被裁掉页尾(ParallelPdfReadingComfortTest.kt:689)
+
+
+
+INSTRUMENTATION_STATUS: test=p01_长页可以拖到底部不被裁掉页尾
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p03_从任务打开PDF再返回仍在原任务且不改完成状态
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=p03_从任务打开PDF再返回仍在原任务且不改完成状态
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p02_关闭后重开同一资料恢复页码且重建不回首页
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=p02_关闭后重开同一资料恢复页码且重建不回首页
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p02_资料身份隔离_A的页码与缩放不被B继承且切回A恢复
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=8
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to capture a node to bitmap.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:51)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.viewportBitmap(ParallelPdfReadingComfortTest.kt:488)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.canvasFingerprint(ParallelPdfReadingComfortTest.kt:503)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p02_资料身份隔离_A的页码与缩放不被B继承且切回A恢复(ParallelPdfReadingComfortTest.kt:773)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in p02_资料身份隔离_A的页码与缩放不被B继承且切回A恢复(cn.yanxu.study.ParallelPdfReadingComfortTest):
+
+java.lang.AssertionError: Failed to capture a node to bitmap.
+
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'pdf-viewport')
+
+
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+
+	at androidx.compose.ui.test.AndroidImageHelpers_androidKt.captureToImage(AndroidImageHelpers.android.kt:51)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.viewportBitmap(ParallelPdfReadingComfortTest.kt:488)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.canvasFingerprint(ParallelPdfReadingComfortTest.kt:503)
+
+	at cn.yanxu.study.ParallelPdfReadingComfortTest.p02_资料身份隔离_A的页码与缩放不被B继承且切回A恢复(ParallelPdfReadingComfortTest.kt:773)
+
+
+
+INSTRUMENTATION_STATUS: test=p02_资料身份隔离_A的页码与缩放不被B继承且切回A恢复
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p03_搜索命中页预览打开真实命中页并高亮已识别文字
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=9
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=p03_搜索命中页预览打开真实命中页并高亮已识别文字
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p03_页码键盘出现时跳转与返回仍然可达
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=10
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=p03_页码键盘出现时跳转与返回仍然可达
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p04_损坏文件给出可理解错误并能返回
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=11
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=p04_损坏文件给出可理解错误并能返回
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.ParallelPdfReadingComfortTest
+
+INSTRUMENTATION_STATUS: current=12
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=13
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=p02_翻页边界与非法页码反馈且不破坏当前页
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+
+HOST_TIMEOUT

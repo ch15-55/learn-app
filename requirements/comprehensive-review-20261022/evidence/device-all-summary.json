@@ -1,0 +1,1492 @@
+{
+  "evidenceFilesRead": 44,
+  "uniqueCases": 160,
+  "latestOutcomes": {
+    "passed": 137,
+    "failed": 23,
+    "skipped": 0,
+    "incomplete": 0,
+    "unknown": 0
+  },
+  "cases": {
+    "cn.yanxu.study.Independent217ScheduleAuditTest#equal408WeightsShouldNotGiveCoTripleTheNetworkTime": [
+      {
+        "status": "passed",
+        "evidence": "device/Independent217ScheduleAuditTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Independent217ScheduleAuditTest#reflowReservesAvailableEveningForEnglishBeforeMovingItAway": [
+      {
+        "status": "passed",
+        "evidence": "device/Independent217ScheduleAuditTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Independent217ScheduleAuditTest#reflowActuallyUsesCurrentMorningWindowRatherThanNextMorning": [
+      {
+        "status": "passed",
+        "evidence": "device/Independent217ScheduleAuditTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Independent217ScheduleAuditTest#freshRepositoryPlanCoversRequiredTracksAndHasLegalSlots": [
+      {
+        "status": "failed",
+        "evidence": "device/Independent217ScheduleAuditTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Independent217ScheduleAuditTest#liveReflowDoesNotMixMathIntoPersisted408Day": [
+      {
+        "status": "passed",
+        "evidence": "device/Independent217ScheduleAuditTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Independent217ScheduleAuditTest#normalReplanPreservesCompletedEvidenceAndTimerIndependentData": [
+      {
+        "status": "passed",
+        "evidence": "device/Independent217ScheduleAuditTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Independent217ScheduleAuditTest#exactlyThirtyFreeMinutesStillAllowsThirtyMinutesOfEnglish": [
+      {
+        "status": "failed",
+        "evidence": "device/Independent217ScheduleAuditTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ExamFocusDeviceTest#repeatedLiveRefreshDoesNotShake": [
+      {
+        "status": "passed",
+        "evidence": "device/ExamFocusDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ExamFocusDeviceTest#personalBlockStillBlocksWhileSchoolCourseIsIgnored": [
+      {
+        "status": "passed",
+        "evidence": "device/ExamFocusDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ExamFocusDeviceTest#focusModeIsPersistedAndSurvivesRestart": [
+      {
+        "status": "passed",
+        "evidence": "device/ExamFocusDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.LiveScheduleDeviceTest#returningToTheForegroundUpdatesThePlanAndKeepsTheSameTaskId": [
+      {
+        "status": "passed",
+        "evidence": "device/LiveScheduleDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.LiveScheduleDeviceTest#normalFoundationRefreshMovesTheSameTaskAndPreservesPaperDraftAndEvidence": [
+      {
+        "status": "passed",
+        "evidence": "device/LiveScheduleDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.LiveScheduleDeviceTest#movingSameNodeTasksForwardDoesNotOverwriteTheNextDaysRoomRow": [
+      {
+        "status": "passed",
+        "evidence": "device/LiveScheduleDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.LiveScheduleDeviceTest#nineteenHundredMovesPastSlotsIntoLaterLegalWindowsAndStaysStable": [
+      {
+        "status": "failed",
+        "evidence": "device/LiveScheduleDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.LiveScheduleDeviceTest#noCapacityKeepsOriginalRecordsInternallyAndCanRecoverWithoutNewTaskIds": [
+      {
+        "status": "passed",
+        "evidence": "device/LiveScheduleDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.LiveScheduleDeviceTest#runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession": [
+      {
+        "status": "failed",
+        "evidence": "device/LiveScheduleDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.LiveScheduleDeviceTest#legacyDailyRefreshAlsoPreservesTheExistingTaskInsteadOfGeneratingAReplacement": [
+      {
+        "status": "passed",
+        "evidence": "device/LiveScheduleDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.WallClockReconciliationTest#unplacedContentStaysInternalAndIsNotShown": [
+      {
+        "status": "passed",
+        "evidence": "device/WallClockReconciliationTest.txt"
+      }
+    ],
+    "cn.yanxu.study.WallClockReconciliationTest#wallClockRoundsKeepEveryUnitAccountedFor": [
+      {
+        "status": "failed",
+        "evidence": "device/WallClockReconciliationTest.txt"
+      }
+    ],
+    "cn.yanxu.study.RealTimetableReplayTest#narrowWindowOnRealTimetable": [
+      {
+        "status": "failed",
+        "evidence": "device/RealTimetableReplayTest.txt"
+      }
+    ],
+    "cn.yanxu.study.RealTimetableReplayTest#deferLineageBeforeAfter": [
+      {
+        "status": "passed",
+        "evidence": "device/RealTimetableReplayTest.txt"
+      }
+    ],
+    "cn.yanxu.study.RealTimetableReplayTest#replayHistoricalRealConfiguration": [
+      {
+        "status": "passed",
+        "evidence": "device/RealTimetableReplayTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Deep177DeviceTest#undoIgnoresAnUnrelatedLaterDay": [
+      {
+        "status": "passed",
+        "evidence": "device/Deep177DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Deep177DeviceTest#incompleteSafetyKeepsWrongTextAndClearsMissingEvidence": [
+      {
+        "status": "passed",
+        "evidence": "device/Deep177DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Deep177DeviceTest#completedMinutesBlockASilentImport": [
+      {
+        "status": "passed",
+        "evidence": "device/Deep177DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Deep177DeviceTest#legacyInternalSafetyCanBePreviewedAndExternalIncompleteZipCannot": [
+      {
+        "status": "passed",
+        "evidence": "device/Deep177DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Deep177DeviceTest#oneTaskKeepsTheSameFiveQuestionsAcrossARetake": [
+      {
+        "status": "passed",
+        "evidence": "device/Deep177DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Deep177DeviceTest#legacyWrongMergeKeepsOneRowWhenTheSameQuestionIsMissedAgain": [
+      {
+        "status": "passed",
+        "evidence": "device/Deep177DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Deep177DeviceTest#shuffledOptionsKeepTheSelectedWords": [
+      {
+        "status": "passed",
+        "evidence": "device/Deep177DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Deep177DeviceTest#timetableReopenKeepsFivePeriodsAndNamesAHandEdit": [
+      {
+        "status": "passed",
+        "evidence": "device/Deep177DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.DefaultPlanQuizBindingTest#generatedDefaultPlanBindsRealPapersWithoutManualBinding": [
+      {
+        "status": "passed",
+        "evidence": "device/DefaultPlanQuizBindingTest.txt"
+      }
+    ],
+    "cn.yanxu.study.DefaultPlanQuizBindingTest#existingSubmissionSurvivesScopeChange": [
+      {
+        "status": "passed",
+        "evidence": "device/DefaultPlanQuizBindingTest.txt"
+      }
+    ],
+    "cn.yanxu.study.DefaultPlanQuizBindingTest#upgraded205PlanGetsBindingsAtStartupWithoutUserAction": [
+      {
+        "status": "passed",
+        "evidence": "device/DefaultPlanQuizBindingTest.txt"
+      }
+    ],
+    "cn.yanxu.study.DefaultPlanQuizBindingTest#advancedBookmarkRejectsTheStepZeroPaper": [
+      {
+        "status": "passed",
+        "evidence": "device/DefaultPlanQuizBindingTest.txt"
+      }
+    ],
+    "cn.yanxu.study.TaskQuizDeviceTest#fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment": [
+      {
+        "status": "passed",
+        "evidence": "device/TaskQuizDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.QuizIndependenceBoundsTest#illegalEnumValuesAreRejectedBeforeAnyWrite": [
+      {
+        "status": "passed",
+        "evidence": "device/QuizIndependenceBoundsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.QuizIndependenceBoundsTest#legalEnumValuesZeroAndThreeAreAccepted": [
+      {
+        "status": "passed",
+        "evidence": "device/QuizIndependenceBoundsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.BookEntryDeviceTest#savingTheBookmarkAgainDoesNotSkipTheNextSection": [
+      {
+        "status": "failed",
+        "evidence": "device/BookEntryDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.BookEntryDeviceTest#normalFinishDialogAdvancesBookSectionAndPlansNextOne": [
+      {
+        "status": "failed",
+        "evidence": "device/BookEntryDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiScopeDeviceTest#protectedFieldCannotBeWrittenButAllowedFieldCan": [
+      {
+        "status": "passed",
+        "evidence": "device/AiScopeDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiScopeDeviceTest#namedCardIsUpdatedAndProtectedCardStaysUntouched": [
+      {
+        "status": "passed",
+        "evidence": "device/AiScopeDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiScopeDeviceTest#unresolvedProtectionBlocksTheRoundWithoutGuessing": [
+      {
+        "status": "passed",
+        "evidence": "device/AiScopeDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiScopeDeviceTest#readOnlyRoundKeepsZeroWritesIncludingUndo": [
+      {
+        "status": "passed",
+        "evidence": "device/AiScopeDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiScopeDeviceTest#forgedUpdateOnTheProtectedCardIsRejected": [
+      {
+        "status": "passed",
+        "evidence": "device/AiScopeDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiScopeDeviceTest#keepingTheRestUnchangedOnlyAllowsTheNamedField": [
+      {
+        "status": "passed",
+        "evidence": "device/AiScopeDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionDeviceTest#replanWaitsForConfirmationThenUndoes": [
+      {
+        "status": "failed",
+        "evidence": "device/AiActionDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionDeviceTest#noteTitleChangeLandsAndUndoes": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionDeviceTest#cancellingPreviewChangesNothing": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionDeviceTest#sameRequestIdExecutesOnce": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionDeviceTest#wrongClassificationSyncsPoolAndUndoes": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionDeviceTest#invalidToolAndFieldWriteNothing": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionDeviceTest#laterManualEditBlocksStaleUndo": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionDeviceTest#analysisOnlyQueryDoesNotWriteBusinessData": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionNewToolsTest#backupPrepareIsAHandoffWithoutWritingData": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionNewToolsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionNewToolsTest#paperResultBasketAndRemindersLandAndUndo": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionNewToolsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionNewToolsTest#removeTaskRequiresConfirmationAndRestoresOnUndo": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionNewToolsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionNewToolsTest#createTaskLandsWithAssignmentAndUndoes": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionNewToolsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionNewToolsTest#taskNoteEditRespectsUnsavedDraft": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionNewToolsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionNewToolsTest#courseAddUpdateAndRemoveAreRealAndUndoable": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionNewToolsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionNewToolsTest#unknownCourseAndTaskAreRejectedWithoutWriting": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionNewToolsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiActionNewToolsTest#readOnlyAuthorizationBlocksWritesButAllowsQueries": [
+      {
+        "status": "passed",
+        "evidence": "device/AiActionNewToolsTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#filterRoundtripMatchesUiReaderAndDoesNotChangeMastery": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#personalSettingsAndGoalUseRealReadersAndUndo": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#queryShowsOnlyEditableFieldsAndCatalog": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#repeatedConfirmDoesNotDuplicateAndCancellationDoesNotWrite": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#profilePreviewConfirmationReadbackAndUndo": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#newReflectionCanBeUndoneWithoutTouchingOtherDays": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#domainFailureRollsBackAndPersistsAFailureInsteadOfStayingSaving": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#completeTocRoundtripDoesNotInventVerifiedPages": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#concurrentManualEditRequiresNewPreviewAndBlocksOldUndo": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#availabilityUsesDomainValidationAndNeverClaimsScheduleUndo": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#deleteAndUndoPreserveOtherVocabularyRows": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#wrongTextEditPreservesOriginalEvidenceAndDoesNotArchive": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiLocalDataDeviceTest#readOnlyAndInternalPayloadLeaveBusinessDataUnchanged": [
+      {
+        "status": "passed",
+        "evidence": "device/AiLocalDataDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#injectedInstructionInsideLocalContentCannotAuthorizeWrites": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#withinAnAuthorizedRoundTheLocalLayerCannotTellInjectedIntentApart": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#mixedBatchExecutesOnlyTheAuthorizedItemsAndReportsEachOne": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#undoAfterAManualChangeIsRefusedAndDoesNotOverwrite": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#batchWithConfirmRequiredToolsWritesNothingBeforeConfirmation": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#deleteThenUndoRestoresTheSameCardNotAnotherSameTitledOne": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#repeatedConfirmAndRepeatedRequestIdApplyOnlyOnce": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#protectedIdAndProtectedFieldAreRejectedAtTheExecutionBoundary": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#sameTitleChangeHitsOnlyTheAddressedCard": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#protocolRejectsPathSqlCommandAndSecretTargets": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#deleteThenUndoRestoresTheSameIdentityWithoutDuplicating": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#stalePreviewDoesNotOverwriteAManualChange": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#aSecondUndoOfTheSameRecordIsRefused": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#ambiguousProtectionWritesNothingAndAsksWhichOne": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#readOnlyRoundBlocksEveryWriteIncludingUndo": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelAiBoundaryAuditDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ChatSplitMigrationTest#legacyOversizedSessionIsSplitAndReadableAfterUpgrade": [
+      {
+        "status": "passed",
+        "evidence": "device/ChatSplitMigrationTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ChatSplitMigrationTest#interruptedMigrationRestartsInsteadOfTruncating": [
+      {
+        "status": "passed",
+        "evidence": "device/ChatSplitMigrationTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelBackupRecoveryDeviceTest#b05SafetyCopyCanBeRestoredBackToStateA": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelBackupRecoveryDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelBackupRecoveryDeviceTest#b03InvalidPackagesAreRejectedWithoutTouchingTheLibrary": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelBackupRecoveryDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelBackupRecoveryDeviceTest#b06CredentialsStayOutOfZipAndTempFilesAreReleased": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelBackupRecoveryDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelBackupRecoveryDeviceTest#b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete": [
+      {
+        "status": "failed",
+        "evidence": "device/ParallelBackupRecoveryDeviceTest.txt"
+      },
+      {
+        "status": "passed",
+        "evidence": "device-diagnostic/ParallelBackupRecoveryDeviceTest--b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelBackupRecoveryDeviceTest#b04FailedRestoreKeepsLibraryIntactAndSurvivesReopen": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelBackupRecoveryDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelBackupRecoveryDeviceTest#b01FullRoundTripKeepsDomainValuesAndRealAttachments": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelBackupRecoveryDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelBackupRecoveryDeviceTest#b02DiscardingPreviewLeavesLibraryUnchangedAndReleasesStaging": [
+      {
+        "status": "passed",
+        "evidence": "device/ParallelBackupRecoveryDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.PrintPdfDeviceTest#generatesPrintableSheetWithSeparateAnswerPage": [
+      {
+        "status": "passed",
+        "evidence": "device/PrintPdfDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.PaperExamDeviceTest#wholeExamFinishesWithoutMasteryAttempt": [
+      {
+        "status": "passed",
+        "evidence": "device/PaperExamDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Comprehensive20261022DeviceTest#todayAndTomorrowMeetEnglishAndAllAvailableBranches": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/Comprehensive20261022DeviceTest.txt"
+      },
+      {
+        "status": "passed",
+        "evidence": "device-diagnostic/Comprehensive20261022DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Comprehensive20261022DeviceTest#exactlyThirtyMinutesOnCurrentDateProducesThirtyEnglishMinutes": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/Comprehensive20261022DeviceTest.txt"
+      },
+      {
+        "status": "passed",
+        "evidence": "device-diagnostic/Comprehensive20261022DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Comprehensive20261022DeviceTest#futureEnglishDoesNotPushTodaysIndependentMathAway": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/Comprehensive20261022DeviceTest.txt"
+      },
+      {
+        "status": "passed",
+        "evidence": "device-diagnostic/Comprehensive20261022DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.NavigationTest#onboardingTimerNavigationAndTheme": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/NavigationTest.txt"
+      }
+    ],
+    "cn.yanxu.study.StudyFlowDeviceTest#quizDraftSurvivesLeavingTheTaskAndRecreatingTheActivity": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/StudyFlowDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.StudyFlowDeviceTest#paperTimerContinuesWhenTheActivityStops": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/StudyFlowDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W04_nodePickerCanSelectTheLastNodeBeyondForty": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W05_legacySavedFilterStillApplies": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W05_savedMultiDimensionFilterSurvivesRecreate": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W01_vocabEntryOnlyShownForEnglishAndOpensTheVocabBook": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W01_nonEnglishTaskHasNoVocabEntry": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W03_backupHandoffDoesNotClaimItAlreadyExported": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W04_nodePickerHandlesMultiSelectNoMatchAndCancel": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W02_pendingFocusIsConsumedExactlyOnce": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W01_stuckMaterialEntryReachesTheRealBookmarkArea": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W02_sameTitleDifferentIdOpensTheSecondRecord": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ClosureW01W05UiTest#W02_navigationOpensTheTargetWrongNotTheFirstOne": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ClosureW01W05UiTest.txt"
+      }
+    ],
+    "cn.yanxu.study.SimulatedModelChatClosureTest#C1_readOnlyIntentBlocksEveryWrite": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/SimulatedModelChatClosureTest.txt"
+      }
+    ],
+    "cn.yanxu.study.SimulatedModelChatClosureTest#B_deleteCancelThenConfirmThenUndo": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/SimulatedModelChatClosureTest.txt"
+      }
+    ],
+    "cn.yanxu.study.SimulatedModelChatClosureTest#C3_undoDoesNotOverwriteALaterManualEdit": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/SimulatedModelChatClosureTest.txt"
+      }
+    ],
+    "cn.yanxu.study.SimulatedModelChatClosureTest#theFirstMessageAfterOpeningTheAssistantIsNeverRejected": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/SimulatedModelChatClosureTest.txt"
+      }
+    ],
+    "cn.yanxu.study.SimulatedModelChatClosureTest#C2_stalePreviewIsNotAppliedOverALaterManualEdit": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/SimulatedModelChatClosureTest.txt"
+      }
+    ],
+    "cn.yanxu.study.SimulatedModelChatClosureTest#A_queryThenPreciseUpdateThenOpenEntityThenReadBackAndUndo": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/SimulatedModelChatClosureTest.txt"
+      }
+    ],
+    "cn.yanxu.study.SimulatedModelChatClosureTest#aSyntheticImageIsAssembledIntoTheRealRequestBody": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/SimulatedModelChatClosureTest.txt"
+      }
+    ],
+    "cn.yanxu.study.SimulatedModelChatClosureTest#A_genericDataToolNeedsPreviewThenConfirmThenUndo": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/SimulatedModelChatClosureTest.txt"
+      }
+    ],
+    "cn.yanxu.study.SimulatedModelChatClosureTest#thePromptSentToTheModelCarriesTheRealToolCatalog": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/SimulatedModelChatClosureTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiUiComfortDeviceTest#u01PreviewConfirmReadBackUndoAndCancelOnRealCards": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/AiUiComfortDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiUiComfortDeviceTest#u03KeyboardLongContentAndLargeFontKeepActionsReachable": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/AiUiComfortDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.AiUiComfortDeviceTest#u02ViewTargetOpensRealIdAndReturnKeepsSameSession": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/AiUiComfortDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.RestoreFailureUiDeviceTest#timerNotPausedKeepsPreviewValidAndDoesNotStartRestore": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/RestoreFailureUiDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.RestoreFailureUiDeviceTest#restoreFailureClosesConfirmShowsReasonAndAllowsReselect": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/RestoreFailureUiDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelBackupCancelUiDeviceTest#b02SystemCreateDocumentCancelLeavesLibraryUnchanged": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ParallelBackupCancelUiDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelBackupCancelUiDeviceTest#b02RestorePreviewCancelFromUiLeavesLibraryUnchanged": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ParallelBackupCancelUiDeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p01_拖动不能把页面拖出视区变成整屏空白": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p03_大字号与横屏下翻页与复位按钮仍可用": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      },
+      {
+        "status": "failed",
+        "evidence": "device-pdf-control/ParallelPdfReadingComfortTest--p03_大字号与横屏下翻页与复位按钮仍可用.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p04_快速连续翻页与切换资料不会留下错页": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p01_真实双指缩放与单指拖动改变页面内容且适宽复位": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p01_长页可以拖到底部不被裁掉页尾": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p03_从任务打开PDF再返回仍在原任务且不改完成状态": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p02_关闭后重开同一资料恢复页码且重建不回首页": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p02_资料身份隔离_A的页码与缩放不被B继承且切回A恢复": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p03_搜索命中页预览打开真实命中页并高亮已识别文字": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p03_页码键盘出现时跳转与返回仍然可达": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p04_损坏文件给出可理解错误并能返回": [
+      {
+        "status": "passed",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      },
+      {
+        "status": "passed",
+        "evidence": "device-pdf-control/ParallelPdfReadingComfortTest--p04_损坏文件给出可理解错误并能返回.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p02_翻页边界与非法页码反馈且不破坏当前页": [
+      {
+        "status": "incomplete",
+        "evidence": "device-ui/ParallelPdfReadingComfortTest.txt"
+      },
+      {
+        "status": "passed",
+        "evidence": "device-final/ParallelPdfReadingComfortTest--p02_翻页边界与非法页码反馈且不破坏当前页.txt"
+      }
+    ],
+    "cn.yanxu.study.TaskLargeFont206Test#taskPageAtTwoTimesFontKeepsActionAndContentReachable": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/TaskLargeFont206Test.txt"
+      }
+    ],
+    "cn.yanxu.study.TaskLargeFont206Test#landscapeTaskPageKeepsTaskAndActionOnFirstScreen": [
+      {
+        "status": "failed",
+        "evidence": "device-ui/TaskLargeFont206Test.txt"
+      }
+    ],
+    "cn.yanxu.study.Comprehensive20261022DeviceTest#packagedKnownAnswerKeysAgreeWithIndependentSolutions": [
+      {
+        "status": "failed",
+        "evidence": "device-diagnostic/Comprehensive20261022DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Comprehensive20261022DeviceTest#confirmedLargeReplanCanReallyBeUndone": [
+      {
+        "status": "failed",
+        "evidence": "device-diagnostic/Comprehensive20261022DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.Comprehensive20261022DeviceTest#aNewSafetyCopyMarksItsMissingAttachment": [
+      {
+        "status": "passed",
+        "evidence": "device-diagnostic/Comprehensive20261022DeviceTest.txt"
+      }
+    ],
+    "cn.yanxu.study.DefaultQuizCoverageScanTest#scanDefaultPlanAndReportRealCoverage": [
+      {
+        "status": "passed",
+        "evidence": "device-coverage-process/DefaultQuizCoverageScanTest.txt"
+      }
+    ],
+    "cn.yanxu.study.DefaultQuizCoverageScanTest#continuationDoesNotReceiveANewPaper": [
+      {
+        "status": "passed",
+        "evidence": "device-coverage-process/DefaultQuizCoverageScanTest.txt"
+      }
+    ],
+    "cn.yanxu.study.ExamFocusProcessRestartTest#phase1SeedAndSwitchToAvoidCourses": [
+      {
+        "status": "passed",
+        "evidence": "device-coverage-process/ExamFocusProcessRestartTest--phase1SeedAndSwitchToAvoidCourses.txt"
+      }
+    ],
+    "cn.yanxu.study.ExamFocusProcessRestartTest#phase2VerifyAfterRealProcessRestart": [
+      {
+        "status": "passed",
+        "evidence": "device-process-middle/ExamFocusProcessRestartTest--phase2VerifyAfterRealProcessRestart.txt"
+      }
+    ],
+    "cn.yanxu.study.ExamFocusProcessRestartTest#phase3SwitchBackAndVerifyAfterSecondRestart": [
+      {
+        "status": "passed",
+        "evidence": "device-process-middle/ExamFocusProcessRestartTest--phase3SwitchBackAndVerifyAfterSecondRestart.txt"
+      }
+    ],
+    "cn.yanxu.study.ExamFocusProcessRestartTest#phase4VerifyIgnoreModeAfterSecondRestart": [
+      {
+        "status": "passed",
+        "evidence": "device-process-final/ExamFocusProcessRestartTest--phase4VerifyIgnoreModeAfterSecondRestart.txt"
+      }
+    ],
+    "cn.yanxu.study.RebootTimerDeviceTest#seedRunningTimer": [
+      {
+        "status": "passed",
+        "evidence": "reboot-seed.txt"
+      }
+    ],
+    "cn.yanxu.study.RebootTimerDeviceTest#verifyAfterRealEmulatorReboot": [
+      {
+        "status": "passed",
+        "evidence": "reboot-verify.txt"
+      }
+    ],
+    "cn.yanxu.study.ParallelPdfReadingComfortTest#p04_反复打开关闭不泄漏文件描述符也不画已释放位图": [
+      {
+        "status": "failed",
+        "evidence": "device-final/ParallelPdfReadingComfortTest--p04_反复打开关闭不泄漏文件描述符也不画已释放位图.txt"
+      }
+    ],
+    "cn.yanxu.study.PhoneGuardDeviceTest#physicalTouchesInterceptAndThreeTimedExitRounds": [
+      {
+        "status": "failed",
+        "evidence": "device-final/PhoneGuardDeviceTest.txt"
+      },
+      {
+        "status": "passed",
+        "evidence": "device-guard-control/PhoneGuardDeviceTest.txt"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "path": "device/Independent217ScheduleAuditTest.txt",
+      "sha256": "f6c05d6d8f13f9c8a5b79cf8ba3c96fcb07106a0c5a93a3bc6364ed719fc32cd",
+      "cases": 7,
+      "passed": 5,
+      "failed": 2,
+      "skipped": 0,
+      "started": 7,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device/ExamFocusDeviceTest.txt",
+      "sha256": "9252f509dbaea3553e74ad0b77abe5f3639372588f1069016a5a9cecfe43d47f",
+      "cases": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "started": 3,
+      "okTests": 3,
+      "complete": true
+    },
+    {
+      "path": "device/LiveScheduleDeviceTest.txt",
+      "sha256": "cd7b92b139803040ea8cc8c297547c7d18fb22d1e44c22c281e39c033a936c15",
+      "cases": 7,
+      "passed": 5,
+      "failed": 2,
+      "skipped": 0,
+      "started": 7,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device/WallClockReconciliationTest.txt",
+      "sha256": "b4896125663b714483472599cc1066c655488d0718a68fea50d8eaf8eff8dc88",
+      "cases": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "started": 2,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device/RealTimetableReplayTest.txt",
+      "sha256": "8d3231293a52abcb368a54536185e5ec02013e1aaa58198412d58bbbf90583d6",
+      "cases": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0,
+      "started": 3,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device/Deep177DeviceTest.txt",
+      "sha256": "781592b09029fa55822a88a5d9f622c0e897e8afa356d32399e976292a3a85bd",
+      "cases": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "started": 8,
+      "okTests": 8,
+      "complete": true
+    },
+    {
+      "path": "device/DefaultPlanQuizBindingTest.txt",
+      "sha256": "95c3e95e68116281c27d1bc693410961ebcb9339fe0f27c2805e342d684b016b",
+      "cases": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "started": 4,
+      "okTests": 4,
+      "complete": true
+    },
+    {
+      "path": "device/TaskQuizDeviceTest.txt",
+      "sha256": "ff66881baefe56e31fd20f901ec23db1be5481e7ba093587ab20ddcb8fde7431",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device/QuizIndependenceBoundsTest.txt",
+      "sha256": "5e49934ba9f6ae932bd0957d73cde95f2872a3393d3af58827729e2dc17499b1",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "started": 2,
+      "okTests": 2,
+      "complete": true
+    },
+    {
+      "path": "device/BookEntryDeviceTest.txt",
+      "sha256": "71b388e5c8b907cb8ce4a82d5aa86521aeeca0da0146a07ebc3cfd5287ab8fac",
+      "cases": 2,
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "started": 2,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device/AiScopeDeviceTest.txt",
+      "sha256": "75dff461a706948860615243859c62f90d8bcb8291c0e2c5d0e1cff180591797",
+      "cases": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "started": 6,
+      "okTests": 6,
+      "complete": true
+    },
+    {
+      "path": "device/AiActionDeviceTest.txt",
+      "sha256": "93872d76c01899f19f0f705564e4b4e6b7b6bb1db3d02a642b73f9c283039bd7",
+      "cases": 8,
+      "passed": 7,
+      "failed": 1,
+      "skipped": 0,
+      "started": 8,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device/AiActionNewToolsTest.txt",
+      "sha256": "ec855b3432be283b7934e0e750c7dbff281860b0cdd2902f623daf1c30697672",
+      "cases": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "started": 8,
+      "okTests": 8,
+      "complete": true
+    },
+    {
+      "path": "device/AiLocalDataDeviceTest.txt",
+      "sha256": "0159bf98e5601a293e754015c4a580a30e04a5f8eaf3ca2aa34c4af9d0170b14",
+      "cases": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "started": 13,
+      "okTests": 13,
+      "complete": true
+    },
+    {
+      "path": "device/ParallelAiBoundaryAuditDeviceTest.txt",
+      "sha256": "9a1a323c9c9f630518116965aeaa97a4685c5cf2fb0a35fce4f5ed7b9861a243",
+      "cases": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "started": 15,
+      "okTests": 15,
+      "complete": true
+    },
+    {
+      "path": "device/ChatSplitMigrationTest.txt",
+      "sha256": "3db9f7984199f8513bd83f2ccf85263b107c1431e33efb8330c79fab5501e528",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "started": 2,
+      "okTests": 2,
+      "complete": true
+    },
+    {
+      "path": "device/ParallelBackupRecoveryDeviceTest.txt",
+      "sha256": "6656c20ec76355fca6980826901df631d8cbb391509c5319389c7f8a26176279",
+      "cases": 7,
+      "passed": 6,
+      "failed": 1,
+      "skipped": 0,
+      "started": 7,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device/PrintPdfDeviceTest.txt",
+      "sha256": "44b15ad506a54ce48a8f9d2a2d5fd17c7cfdc52430a6f19746249937cf5aa193",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device/PaperExamDeviceTest.txt",
+      "sha256": "840836a99df51e2c90bf67e60d5598a84fbf0b7f725bbae54de3364257f938ff",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device-ui/Comprehensive20261022DeviceTest.txt",
+      "sha256": "55dd2fee4d441cafa4287e3db65494cf4bc8b9f9758e9fde7acf10208b13d975",
+      "cases": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "started": 3,
+      "okTests": 3,
+      "complete": true
+    },
+    {
+      "path": "device-ui/NavigationTest.txt",
+      "sha256": "c4669a887a6900a23a2ce4baff9c8b33a287e74632bf5a4ee7355b36a487b18b",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "started": 1,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device-ui/StudyFlowDeviceTest.txt",
+      "sha256": "50464ac815e11e94fbf60e7ad0b9a411f336e1b04e294cac022b742c104c33aa",
+      "cases": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "started": 2,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device-ui/ClosureW01W05UiTest.txt",
+      "sha256": "a06dcf805c501c09b10eb3a4ec571ef6e08277fd185a9c98270cdde969401319",
+      "cases": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "started": 11,
+      "okTests": 11,
+      "complete": true
+    },
+    {
+      "path": "device-ui/SimulatedModelChatClosureTest.txt",
+      "sha256": "98f1e772f0caab492e9bba4757032017bdefb0dcdb8212d37dfdeed00aaa60fb",
+      "cases": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "started": 9,
+      "okTests": 9,
+      "complete": true
+    },
+    {
+      "path": "device-ui/AiUiComfortDeviceTest.txt",
+      "sha256": "d282dc7eb2c8aaa8ed1bceaecc51e24625f2afef30f5db5618fca00c63995677",
+      "cases": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "started": 3,
+      "okTests": 3,
+      "complete": true
+    },
+    {
+      "path": "device-ui/RestoreFailureUiDeviceTest.txt",
+      "sha256": "66366e0579b998792ecf2796b4260ac9d6d25df6bdde872decc3506d1c777621",
+      "cases": 2,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "started": 2,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device-ui/ParallelBackupCancelUiDeviceTest.txt",
+      "sha256": "f364c47c31d23a60e338dafd789beed01be0bdf6302ca095a184b8f9b8a7b157",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "started": 2,
+      "okTests": 2,
+      "complete": true
+    },
+    {
+      "path": "device-ui/ParallelPdfReadingComfortTest.txt",
+      "sha256": "fc79a6c6eee41d317ad26e637c10fb2cba29ece3533d434be8737e8540814948",
+      "cases": 12,
+      "passed": 5,
+      "failed": 6,
+      "skipped": 0,
+      "started": 12,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device-ui/TaskLargeFont206Test.txt",
+      "sha256": "ac56b4cf12801e23e080747648025821f7c91a60b6e03fd5bada44e32c52d13c",
+      "cases": 2,
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "started": 2,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device-diagnostic/Comprehensive20261022DeviceTest.txt",
+      "sha256": "6df1c4f226b28693891384a798b0c46e9d67b7fd8cfe0f6812e42075610ab3ac",
+      "cases": 6,
+      "passed": 4,
+      "failed": 2,
+      "skipped": 0,
+      "started": 6,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device-diagnostic/ParallelBackupRecoveryDeviceTest--b05IncompleteSafetyCopyIsMarkedAndNotFakedAsComplete.txt",
+      "sha256": "626b51f947318744a52698df080910b21d503f418fe7cdb8fefeacc9c5a77d20",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device-pdf-control/ParallelPdfReadingComfortTest--p03_大字号与横屏下翻页与复位按钮仍可用.txt",
+      "sha256": "0329f0ac1cdbe79a6a50789586b31600b23af0740860073b1b6e56c9e53f64ea",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "started": 1,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device-pdf-control/ParallelPdfReadingComfortTest--p04_损坏文件给出可理解错误并能返回.txt",
+      "sha256": "cd4ed666d19260d186b65b1d2ab45f36d11ba910e6951ed7b3b9d2cfe38b49d8",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device-coverage-process/DefaultQuizCoverageScanTest.txt",
+      "sha256": "c6ab9cf4ab03e4a47274d357239961e96eb26052c2ab485659be7e3587382a14",
+      "cases": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "started": 2,
+      "okTests": 2,
+      "complete": true
+    },
+    {
+      "path": "device-coverage-process/ExamFocusProcessRestartTest--phase1SeedAndSwitchToAvoidCourses.txt",
+      "sha256": "e1f6a6a5b0e729e0a11538560e4ed98f20d96e1804bb8f73689a5a8b7f144cc9",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device-process-middle/ExamFocusProcessRestartTest--phase2VerifyAfterRealProcessRestart.txt",
+      "sha256": "81bc87ca87bd5b15a8c64b34a2932327ba479ab0a13bb683960a96951e6e0176",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device-process-middle/ExamFocusProcessRestartTest--phase3SwitchBackAndVerifyAfterSecondRestart.txt",
+      "sha256": "173c91231606f6b6bd44edbcf064412f898b3a8929add48186914fa2ba845027",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device-process-final/ExamFocusProcessRestartTest--phase4VerifyIgnoreModeAfterSecondRestart.txt",
+      "sha256": "543369c3ac04637ed800158747d8b67a63805079b0169d44e30eb4c66da7fd77",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "reboot-seed.txt",
+      "sha256": "cac08496decefe8d27cf4b76c5172bfd1c858843624cd58eaf0e088114985c65",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "reboot-verify.txt",
+      "sha256": "2179b2e799cc7f86e97b41ec30a1df7a4e8c85579b29145af0017c26b2eebb35",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device-final/ParallelPdfReadingComfortTest--p02_翻页边界与非法页码反馈且不破坏当前页.txt",
+      "sha256": "a59d02cd2332d53e6c852da482987e899b2ba49f30ba66804d08ef3d5b355c28",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    },
+    {
+      "path": "device-final/ParallelPdfReadingComfortTest--p04_反复打开关闭不泄漏文件描述符也不画已释放位图.txt",
+      "sha256": "c01f8833146c4ab6a149856ae5797a2f12f44f8c4c1e41e9dede8d60e22f1ac2",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "started": 1,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device-final/PhoneGuardDeviceTest.txt",
+      "sha256": "12ebd990ff9c402f8bbec6d910f104228587ff6257a05781f831be8c1db46bd1",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "started": 1,
+      "okTests": null,
+      "complete": false
+    },
+    {
+      "path": "device-guard-control/PhoneGuardDeviceTest.txt",
+      "sha256": "9c2ac1b5917cca286e2171124a2512f9733ab60c2e203a91c17769efbc7034a8",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "started": 1,
+      "okTests": 1,
+      "complete": true
+    }
+  ],
+  "note": "Latest attempts are reported separately; all earlier failures remain visible and duplicates are not added to unique coverage."
+}

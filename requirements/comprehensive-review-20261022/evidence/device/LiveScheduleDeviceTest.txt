@@ -1,0 +1,377 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+cn.yanxu.study.LiveScheduleDeviceTest:
+
+INSTRUMENTATION_STATUS: test=returningToTheForegroundUpdatesThePlanAndKeepsTheSameTaskId
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=returningToTheForegroundUpdatesThePlanAndKeepsTheSameTaskId
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=normalFoundationRefreshMovesTheSameTaskAndPreservesPaperDraftAndEvidence
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=normalFoundationRefreshMovesTheSameTaskAndPreservesPaperDraftAndEvidence
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=movingSameNodeTasksForwardDoesNotOverwriteTheNextDaysRoomRow
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=3
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=movingSameNodeTasksForwardDoesNotOverwriteTheNextDaysRoomRow
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=nineteenHundredMovesPastSlotsIntoLaterLegalWindowsAndStaysStable
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=4
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 11:00 的任务没有排到 19 点之后：TaskAssignment(id=live-b, taskId=live-b, date=2026-10-21, startMinute=540, endMinute=570, manuallyMoved=false)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.LiveScheduleDeviceTest$nineteenHundredMovesPastSlotsIntoLaterLegalWindowsAndStaysStable$1.invokeSuspend(LiveScheduleDeviceTest.kt:140)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in nineteenHundredMovesPastSlotsIntoLaterLegalWindowsAndStaysStable(cn.yanxu.study.LiveScheduleDeviceTest):
+
+java.lang.AssertionError: 11:00 的任务没有排到 19 点之后：TaskAssignment(id=live-b, taskId=live-b, date=2026-10-21, startMinute=540, endMinute=570, manuallyMoved=false)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.LiveScheduleDeviceTest$nineteenHundredMovesPastSlotsIntoLaterLegalWindowsAndStaysStable$1.invokeSuspend(LiveScheduleDeviceTest.kt:140)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+INSTRUMENTATION_STATUS: test=nineteenHundredMovesPastSlotsIntoLaterLegalWindowsAndStaysStable
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=noCapacityKeepsOriginalRecordsInternallyAndCanRecoverWithoutNewTaskIds
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=5
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=noCapacityKeepsOriginalRecordsInternallyAndCanRecoverWithoutNewTaskIds
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=6
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 别的任务挤进了正在计时的保留块：TaskAssignment(id=live-other, taskId=live-other, date=2026-10-21, startMinute=540, endMinute=570, manuallyMoved=false) / TaskAssignment(id=live-run, taskId=live-run, date=2026-10-20, startMinute=630, endMinute=660, manuallyMoved=false)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.LiveScheduleDeviceTest$runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession$1.invokeSuspend(LiveScheduleDeviceTest.kt:183)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession(cn.yanxu.study.LiveScheduleDeviceTest):
+
+java.lang.AssertionError: 别的任务挤进了正在计时的保留块：TaskAssignment(id=live-other, taskId=live-other, date=2026-10-21, startMinute=540, endMinute=570, manuallyMoved=false) / TaskAssignment(id=live-run, taskId=live-run, date=2026-10-20, startMinute=630, endMinute=660, manuallyMoved=false)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.LiveScheduleDeviceTest$runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession$1.invokeSuspend(LiveScheduleDeviceTest.kt:183)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+INSTRUMENTATION_STATUS: test=runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=legacyDailyRefreshAlsoPreservesTheExistingTaskInsteadOfGeneratingAReplacement
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.LiveScheduleDeviceTest
+
+INSTRUMENTATION_STATUS: current=7
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=7
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=legacyDailyRefreshAlsoPreservesTheExistingTaskInsteadOfGeneratingAReplacement
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 7.975
+
+There were 2 failures:
+
+1) nineteenHundredMovesPastSlotsIntoLaterLegalWindowsAndStaysStable(cn.yanxu.study.LiveScheduleDeviceTest)
+
+java.lang.AssertionError: 11:00 的任务没有排到 19 点之后：TaskAssignment(id=live-b, taskId=live-b, date=2026-10-21, startMinute=540, endMinute=570, manuallyMoved=false)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.LiveScheduleDeviceTest$nineteenHundredMovesPastSlotsIntoLaterLegalWindowsAndStaysStable$1.invokeSuspend(LiveScheduleDeviceTest.kt:140)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+2) runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession(cn.yanxu.study.LiveScheduleDeviceTest)
+
+java.lang.AssertionError: 别的任务挤进了正在计时的保留块：TaskAssignment(id=live-other, taskId=live-other, date=2026-10-21, startMinute=540, endMinute=570, manuallyMoved=false) / TaskAssignment(id=live-run, taskId=live-run, date=2026-10-20, startMinute=630, endMinute=660, manuallyMoved=false)
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.assertTrue(Assert.java:42)
+
+	at cn.yanxu.study.LiveScheduleDeviceTest$runningTimerTaskIsNotMovedAndKeepsItsOnlyTimerSession$1.invokeSuspend(LiveScheduleDeviceTest.kt:183)
+
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+
+
+FAILURES!!!
+
+Tests run: 7,  Failures: 2
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

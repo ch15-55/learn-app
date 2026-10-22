@@ -1,0 +1,699 @@
+{
+  "xmlFilesRead": 86,
+  "suites": [
+    {
+      "name": "cn.yanxu.study.data.AiChatContextTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "a0f7c94cc64eb1b9adf5547422f7a7497fc01aa4a425d5bef8b2300cf0a90e12"
+    },
+    {
+      "name": "cn.yanxu.study.data.AiConnectionAndChatTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "15247dd5e109db5f0c59ccca8d3f31ef942f54e75cc149a2a75ecd83fe51729b"
+    },
+    {
+      "name": "cn.yanxu.study.data.AiLegacyLogParseTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "2a50523e799cac069dff8b5eb6775e32c44587c3ca57c2e4a60d828c7c26e490"
+    },
+    {
+      "name": "cn.yanxu.study.data.AiLocalDataTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "8ac2f0e843a7f79cea5f6c1a7d62c33bda74f5df01c0d928c1007d74a5aa2b7f"
+    },
+    {
+      "name": "cn.yanxu.study.data.AiProtocolTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "270ca229e73fe590b25370e3f7e228b7da59bbf043926d2914ab20c0e23da9bb"
+    },
+    {
+      "name": "cn.yanxu.study.data.AiScopeTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "5b82dae6b66ee3704b81bf4dc828390ce124493611b99985b79336587aff29b3"
+    },
+    {
+      "name": "cn.yanxu.study.data.AvailabilityTemplateTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "0d6d1e8946177718603877190b13f71c83cef6af4bd83ac13d37e715f89a4c25"
+    },
+    {
+      "name": "cn.yanxu.study.data.ChatCapacityTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "98012ea7bd354fc5cc8a67011592858e47a4f6dce9b2840fba8110bdd2322fa8"
+    },
+    {
+      "name": "cn.yanxu.study.data.DataRulesTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "7df65bd0fde97d4359ea5271df4382d8a712cb0329d2c3364c025f868c8f1018"
+    },
+    {
+      "name": "cn.yanxu.study.data.ParallelAiBoundaryAuditTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "ff4b343081e5bf0177c6e8b294da9f2046b345b0ec535d28d8582a2e0245683d"
+    },
+    {
+      "name": "cn.yanxu.study.data.SavedReviewFilterCompatTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "2fd28b6f67d4c2370c27bc16cfd8f7c06499feef4cc8f31cc4717533a86a26bb"
+    },
+    {
+      "name": "cn.yanxu.study.engine.AcademicCalendarTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "ef0841ed22f4840b310d9f391e5615b9904457b787a6c86baa00e2b5fd2f6680"
+    },
+    {
+      "name": "cn.yanxu.study.engine.Acceptance172RegressionTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "16cdd602a5484ae6217d2c6256f3680c4fd135473015a218d2131d3bc4a4cb9c"
+    },
+    {
+      "name": "cn.yanxu.study.engine.Acceptance202TimetableTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "786548f6bf9a98c88034c94a47cb3ada4aa5a132d34d65319367a442bda04bf8"
+    },
+    {
+      "name": "cn.yanxu.study.engine.Acceptance202WireTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "e327fe6b39146c90aad1cc9a8029ea7d8baff77bc0baa734201cb220541ceb79"
+    },
+    {
+      "name": "cn.yanxu.study.engine.AiOcrTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "98657ebc4d6e7f4458eb45e329d41816f9fb0cee1270b5fc07855beead821202"
+    },
+    {
+      "name": "cn.yanxu.study.engine.AiSplitTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "e46b88f959e3d6721c28ac4c6c4eca22a3b38dbcb0ac116faf13d15adf1be24f"
+    },
+    {
+      "name": "cn.yanxu.study.engine.AiWireTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "d116058d5d40d17a4b0bb425a595ba40b669ec0beb05eda124f1cac14ddedc00"
+    },
+    {
+      "name": "cn.yanxu.study.engine.AppliedQuizMediumPlusTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "b6fac4bfe93ed786d208b06f971ce23978a0dba524166f70081f776558cb0068"
+    },
+    {
+      "name": "cn.yanxu.study.engine.AppReliability1714Test",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "0bebddd4d7a2404283dbdd4f0ac0131aa55170c6d5c8713ad5dede046796ee03"
+    },
+    {
+      "name": "cn.yanxu.study.engine.AppReliability1715Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "551b05f6b4ce41738a1d2205fa061f293fb5cfdeea2834a89340366ff6de0d2e"
+    },
+    {
+      "name": "cn.yanxu.study.engine.AppReliability1716Test",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "1cfba0f359a3765d3614c8076963ad5288a07909d566d1cda3459d3ce42d7594"
+    },
+    {
+      "name": "cn.yanxu.study.engine.BlockedTimeTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "b3790c10f1c46ee4cf5d795899e2c659cf6b5d9a4de70c2ce7b718de56df6642"
+    },
+    {
+      "name": "cn.yanxu.study.engine.BlockProtectionTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "a1e9bc5fdd6cc86f3f1934232c4da26a49bc6469388d271f01220d230c746b67"
+    },
+    {
+      "name": "cn.yanxu.study.engine.BookTocTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "9353971e0f9ac6eea53c19a7435d23841543401e6bc05727570867236b47bc0c"
+    },
+    {
+      "name": "cn.yanxu.study.engine.CppTraceTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "b54ee59e2822d0ceb05bdec15afdf0d68f3dbf13b90ee8ddf81237f989d7e1d4"
+    },
+    {
+      "name": "cn.yanxu.study.engine.CropSplitTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "f1fd8dbaaf6615f90ed34475448dae8f46897427c42cc74009cc1e223f5d932a"
+    },
+    {
+      "name": "cn.yanxu.study.engine.DailyScheduleTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "3f5e5d5a465e71bfc052e56e0661ce62ab6b616978ad08c52f7b8fa512ed41aa"
+    },
+    {
+      "name": "cn.yanxu.study.engine.Deep1711RulesTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "bc87264f284ef08f03be5804d5b4c8bdbd4478179b04965c22868525e8bca52e"
+    },
+    {
+      "name": "cn.yanxu.study.engine.EngineHelpersTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "1eef16cee04eeb02f5c80558256ee9e7ea00a82f7dfb64466e3b06e827a1edb0"
+    },
+    {
+      "name": "cn.yanxu.study.engine.EnglishScopeRecordTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "b0e8e064dece9f003c16b4884257858350332f4c5274a3de2168bf6909ae86d3"
+    },
+    {
+      "name": "cn.yanxu.study.engine.Evidence1713RulesTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "8b9c1eba6c5e3bb7b1806d85feaa585b3c5a22191ba3b622f416fc5cba497151"
+    },
+    {
+      "name": "cn.yanxu.study.engine.ExamBasketTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "d5262dfb47709f7f63e8f41fc6a28ec038dbe3f8876b5cc97a41d958e205e2c8"
+    },
+    {
+      "name": "cn.yanxu.study.engine.ExamWeekTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "c713b372461ad9e6afe881ebbb477f7c9edf4ce9003485af0996a4230afdb014"
+    },
+    {
+      "name": "cn.yanxu.study.engine.ExplainTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "61294da873c4dda40151c1c5727e13ded8413b951614a77a9e3d46de79a85e4b"
+    },
+    {
+      "name": "cn.yanxu.study.engine.FollowUpTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "018c997e539cd08a97d3b1f6b7e52e9dc1f7ca699308f6727e335396569be694"
+    },
+    {
+      "name": "cn.yanxu.study.engine.FormulaReferenceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "ef5f8fd890100251476724c55f0f71754c777330292761162eadc48429e8739e"
+    },
+    {
+      "name": "cn.yanxu.study.engine.FoundationHorizonTest",
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "fe75c32ed8930584bc2d9a180b768bb40caa68ffa5778af65b028ade24e0b34f"
+    },
+    {
+      "name": "cn.yanxu.study.engine.GentlePlannerTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "9c6cf7e636c57996131487c5b2230d1bd280f106dafa54985e852810bef519cb"
+    },
+    {
+      "name": "cn.yanxu.study.engine.GuessMarkerTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "8892f597479d8ebc6e6303365ffbbe02d54bdcb7731afd3d3cb14d66efb4c659"
+    },
+    {
+      "name": "cn.yanxu.study.engine.HardwareVisualsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "89c09667f01be007cfdb6f26a8a7bc8e28b42a2cdf7dbd6a50bc73ee5141919d"
+    },
+    {
+      "name": "cn.yanxu.study.engine.InsightRulesTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "f973cbbb99bf2f63d6f3e18b1de152160c982ecd44e7d9d515a7d7c0ca585c37"
+    },
+    {
+      "name": "cn.yanxu.study.engine.IntensiveAuditTableTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "1138e6b632d490db37e68605b3761d9222e2b59b7ced75b3a2f38d614b16cdf8"
+    },
+    {
+      "name": "cn.yanxu.study.engine.IntensiveDayStructureTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "4da4b55fd7c0cac7dd3965c616ee4dbfce086ef7a5b89467fe4a74c35bfe6afe"
+    },
+    {
+      "name": "cn.yanxu.study.engine.IntensiveHorizonTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "8a81d322649ef284d5957ca5ad937b0a72e432b714a6d392fc8943f5e265ac0e"
+    },
+    {
+      "name": "cn.yanxu.study.engine.KeepScopeParsingTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "df0415d86853b1732bbb14455f9a79c64d304c58fd31968e4a00e9782523ba70"
+    },
+    {
+      "name": "cn.yanxu.study.engine.LearningFeaturesTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "a6a4e82e373e67ca28e139979879466794d868b303e8445fc116e412e21ee1e4"
+    },
+    {
+      "name": "cn.yanxu.study.engine.LiveScheduleTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "7bbf1e588fe2a4490be8ec8bd9da31cf7481c1423972e3ed0bc2169712754e6a"
+    },
+    {
+      "name": "cn.yanxu.study.engine.LongBlockRegressionTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "5d9aa16b2396186619c5932cac6e5a404f5e5ec05e79e14d94797e8e877b55e7"
+    },
+    {
+      "name": "cn.yanxu.study.engine.MasteryDisplayTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "85ab250c07ff3c1d81cab528f8187cd79d49de7897f18169336b6f00caf16edb"
+    },
+    {
+      "name": "cn.yanxu.study.engine.MaterialSearchTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "a05f19514614d0b8aef6d003eecea36b96bf63325aec554cbf314d66a02334e1"
+    },
+    {
+      "name": "cn.yanxu.study.engine.MathVisualsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "02e759c983733fac2b9ebc42e5ef076d50d02b426e871cc5459d6f75b1c5706a"
+    },
+    {
+      "name": "cn.yanxu.study.engine.PaperExamTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "2a5515ee90463051334339d828b17f64156a3e58cd9c256725dff1905bf679e4"
+    },
+    {
+      "name": "cn.yanxu.study.engine.PaperRevisitTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "d89aba806b90b83c2d4eed6c0b0c12cb8f3500a0f14aa1dd8fd7980d3e053f42"
+    },
+    {
+      "name": "cn.yanxu.study.engine.PlannerTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "b77f49ae80e9450fbc8568072f59497e2a5e06f315fa554c851b1c7de999d6a6"
+    },
+    {
+      "name": "cn.yanxu.study.engine.PrintSheetTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "6dc2d5bba1b6695f14d5a3bbdf25c2cc4588e1f301caccd2bcc9511c3e1dbd61"
+    },
+    {
+      "name": "cn.yanxu.study.engine.QuizBankMediumPlusTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "ec14748f2d019db165161434d9456b2018a3ff2623807e5dbee202e64c09914f"
+    },
+    {
+      "name": "cn.yanxu.study.engine.QuizCompositionScanTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "db30e4b0cc9d72ed1aacba1e57941486d0e467604dd82d091a2e034ca7ed7410"
+    },
+    {
+      "name": "cn.yanxu.study.engine.QuizDraftCompatTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "697f77286056c9a9f640c354106c5faae8ef8bed7a149ce89291fc1f33a9f3ce"
+    },
+    {
+      "name": "cn.yanxu.study.engine.QuizIdentityTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "2a615dc60dbdd015b0ee622ec0f294d2ba8e970d7c3d53562bddbc130cd908f3"
+    },
+    {
+      "name": "cn.yanxu.study.engine.QuizScopeStabilityTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "8ac138c9be8b960ccccfee37fb78df6b7da5c5ae105beb2343a33fd4db6eab23"
+    },
+    {
+      "name": "cn.yanxu.study.engine.ReadingEvidenceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "e6db993f8815e47ee1420bedddcb070d7d2062e645780f6655d1478c5a9e996c"
+    },
+    {
+      "name": "cn.yanxu.study.engine.Remediation176RulesTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "9f48737d8c2f353acc2ee884d90b50d4b11aac36a7726e64007b877937862148"
+    },
+    {
+      "name": "cn.yanxu.study.engine.Remediation177RulesTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "99c823d2979cb874576e73430d52dc9b5dfe0dbe8352fb4599d5853e056d95ee"
+    },
+    {
+      "name": "cn.yanxu.study.engine.Remediation203FeaturesTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "d22dd66f8119a43ef1948e2089337720dfa8eb5df75310ef40b2c26ad931c958"
+    },
+    {
+      "name": "cn.yanxu.study.engine.RemediationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "3b48b0edae79b8623c4ac971d21d880ebf4f4ca0e09d7e6e397c4679ed297d0c"
+    },
+    {
+      "name": "cn.yanxu.study.engine.ReminderPolicyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "79da74e1fabc009ef5ef5d526a9bfc91a5014414854475e36fbf46586612e2cd"
+    },
+    {
+      "name": "cn.yanxu.study.engine.ScheduleExamFocusTest",
+      "tests": 13,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "5a022631e88d330043892168fede494ae1006413f613910b72c4664602953a12"
+    },
+    {
+      "name": "cn.yanxu.study.engine.ScheduleIntegrityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "796f14157020e2d64f678b4fc7ab5ffbda3adf0593be2b9ef94cff2d4ff86e07"
+    },
+    {
+      "name": "cn.yanxu.study.engine.ScheduleR217JunitTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "2a25c1299d3e373fcc5d40652ef57156e8caf73d5dbac8839d08acaa15d58e59"
+    },
+    {
+      "name": "cn.yanxu.study.engine.SecondRemediationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "ca93710050b48168cfced615e1351633ff585a6c91ddcc085dbc46f3adc51213"
+    },
+    {
+      "name": "cn.yanxu.study.engine.SemesterSwitchTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "a223b0a340635dc4dbb87069bf4725467b7f77dc614a0922a2f76a31bf29b08e"
+    },
+    {
+      "name": "cn.yanxu.study.engine.SessionClockTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "c6549cd8325f0d8500a1e0f66a832bbd7c6c7906c0ea2a4f9e59ab4af2241bba"
+    },
+    {
+      "name": "cn.yanxu.study.engine.StartCalibrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "55172d756b2de203396c6f53b34effabac617584a1e14e40ab48cb4d65e9582b"
+    },
+    {
+      "name": "cn.yanxu.study.engine.StudySessionTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "bc56b97630cdefae85475eec812bcc1d39ce3442bddcd3e7ce77a9eeaff12396"
+    },
+    {
+      "name": "cn.yanxu.study.engine.TaskQuizTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "e9e9ce8103e8f8ce601fb079dca30426ace1e1268324594d41b113859bbe3d7f"
+    },
+    {
+      "name": "cn.yanxu.study.engine.TaskScopeQuizTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "b49019801580773f551c553e64da0a5ef5647ee857514a520757130bff66ab2d"
+    },
+    {
+      "name": "cn.yanxu.study.engine.TaskSwapTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "5a9ea031d3daaf69272b7fda46aeb24c8bce141b07ad8ea05bc2843c8a1a8676"
+    },
+    {
+      "name": "cn.yanxu.study.engine.TimetableImportTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "f434842a68228572e453f1b03c3d6f19412f86d53593709db01a2a18715ad764"
+    },
+    {
+      "name": "cn.yanxu.study.engine.Usage174UnitTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "7a61a5d2cc89829ff8f430f5e0b55a53286c59b2ded6fa45b874802ff1f01f0e"
+    },
+    {
+      "name": "cn.yanxu.study.engine.VocabBookTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "afc04e9855c6f758a2f27c3b67c4532f371e5fb74c8db88489f74bb49ff2c292"
+    },
+    {
+      "name": "cn.yanxu.study.engine.WidgetTodayTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "751d05cf28f92b98ff720c0d681365f6f5aeaac21b459f099dbc3312f38f5d80"
+    },
+    {
+      "name": "cn.yanxu.study.engine.WrongBankTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "7376511aa91c793c3713d55276ea0bcc3c6a8a35313701a0d56e14cbc22e8cb7"
+    },
+    {
+      "name": "cn.yanxu.study.guard.FocusPolicyTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "b2a57cad03d371efddcb63e672b63f95c63ca6281f0529fd1ce19051873956cd"
+    },
+    {
+      "name": "cn.yanxu.study.ui.AiActionCardEntityTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "4651c5aed1b406e9400d299829765189c58e4c3481069a4957af768477edb6ac"
+    },
+    {
+      "name": "cn.yanxu.study.ui.PdfReadingLogicTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "65e024d34a88cb9db36d20bba5abeb74734d7abc97ac3db33eabd1034e4ac2d0"
+    }
+  ],
+  "totals": {
+    "tests": 648,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  }
+}

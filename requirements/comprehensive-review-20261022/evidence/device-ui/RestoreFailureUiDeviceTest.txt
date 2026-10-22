@@ -1,0 +1,1429 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RestoreFailureUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stream=
+
+cn.yanxu.study.RestoreFailureUiDeviceTest:
+
+INSTRUMENTATION_STATUS: test=timerNotPausedKeepsPreviewValidAndDoesNotStartRestore
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RestoreFailureUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stream=.
+
+INSTRUMENTATION_STATUS: test=timerNotPausedKeepsPreviewValidAndDoesNotStartRestore
+
+INSTRUMENTATION_STATUS_CODE: 0
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RestoreFailureUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=restoreFailureClosesConfirmShowsReasonAndAllowsReselect
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.RestoreFailureUiDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 界面上找不到「恢复备份？」；当前语义树：
+
+Printing with useUnmergedTree = 'false'
+
+Node #452 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+
+ |-Node #453 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+
+   IsContainer = 'true'
+
+    |-Node #626 at (l=0.0, t=136.0, r=1080.0, b=2067.0)px
+
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@a8249ce'
+
+    | IsTraversalGroup = 'true'
+
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=4187.0, maxValue=4287.0, reverseScrolling=false)'
+
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+    |  |-Node #787 at (l=63.0, t=12.0, r=315.0, b=73.0)px
+
+    |  | Text = '[识别纠错词典]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #788 at (l=63.0, t=105.0, r=1017.0, b=200.0)px
+
+    |  | Text = '[从你明确的校正形成书名/术语候选；只替换确定的词，不自动改数字或公式符号，原始识别保留。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #789 at (l=63.0, t=232.0, r=993.0, b=277.0)px
+
+    |  | Text = '[还没有词条。导入课表或校正题干后，可以把确认过的写法加进来。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #791 at (l=63.0, t=309.0, r=529.0, b=477.0)px
+
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |  | EditableText = ''
+
+    |  | Focused = 'false'
+
+    |  | ImeAction = 'Done'
+
+    |  | InputText = ''
+
+    |  | IsEditable = 'true'
+
+    |  | Text = '[原识别]'
+
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #801 at (l=550.0, t=309.0, r=1017.0, b=477.0)px
+
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |  | EditableText = ''
+
+    |  | Focused = 'false'
+
+    |  | ImeAction = 'Done'
+
+    |  | InputText = ''
+
+    |  | IsEditable = 'true'
+
+    |  | Text = '[正确写法]'
+
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #811 at (l=63.0, t=520.0, r=274.0, b=625.0)px
+
+    |  | Role = 'Button'
+
+    |  | Text = '[加入词典]'
+
+    |  | [Disabled]
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #814 at (l=63.0, t=667.0, r=801.0, b=709.0)px
+
+    |  | Text = '[词典只在本机使用，随学习 ZIP 备份；不会上传到模型。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #816 at (l=63.0, t=772.0, r=357.0, b=833.0)px
+
+    |  | Text = '[数据备份与恢复]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #817 at (l=63.0, t=865.0, r=1017.0, b=1010.0)px
+
+    |  | Text = '[ZIP包含完整学习档案、题图、PDF 原件、对话文字与会话附件；密钥不进入 ZIP。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #818 at (l=63.0, t=1053.0, r=482.0, b=1158.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[导出完整 ZIP 备份]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #821 at (l=63.0, t=1211.0, r=517.0, b=1316.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[选择备份并预览恢复]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #824 at (l=63.0, t=1358.0, r=1017.0, b=1919.0)px
+
+    |  | IsContainer = 'true'
+
+    |  |  |-Node #827 at (l=116.0, t=1411.0, r=368.0, b=1472.0)px
+
+    |  |  | Text = '[备份健康检查]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #828 at (l=116.0, t=1498.0, r=643.0, b=1543.0)px
+
+    |  |  | Text = '[还没有记录到成功写入设备外的备份。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #829 at (l=116.0, t=1569.0, r=964.0, b=1714.0)px
+
+    |  |  | Text = '[只读检查用户选定的 ZIP：核对 checksums.json、data.json 和附件清单，检查后立即释放临时预览；不会恢复覆盖当前数据。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #830 at (l=116.0, t=1751.0, r=642.0, b=1856.0)px
+
+    |  |    Focused = 'false'
+
+    |  |    Role = 'Button'
+
+    |  |    Text = '[选择备份文件做只读检查]'
+
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |    MergeDescendants = 'true'
+
+    |  |-Node #833 at (l=63.0, t=1962.0, r=719.0, b=2067.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[恢复前安全副本：2026-10-22T00:59]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #916 at (l=63.0, t=2120.0, r=719.0, b=2225.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[恢复前安全副本：2026-10-22T00:59]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #854 at (l=0.0, t=136.0, r=954.0, b=1502.0)px
+
+    |    IsContainer = 'true'
+
+    |     |-Node #857 at (l=0.0, t=136.0, r=168.0, b=197.0)px
+
+    |     | Text = '[存储空间]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #858 at (l=0.0, t=136.0, r=848.0, b=231.0)px
+
+    |     | Text = '[分开显示原始附件、待导出备份、安全副本、数据库和可重建缓存。清理前先看影响。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #861 at (l=0.0, t=136.0, r=180.0, b=188.0)px
+
+    |     | Text = '[可重建缓存]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #862 at (l=0.0, t=136.0, r=696.0, b=220.0)px
+
+    |     | Text = '[缩略图、临时解码和预览暂存；清理后按需重建，不影响原图。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #864 at (l=0.0, t=136.0, r=109.0, b=178.0)px
+
+    |     | Text = '[1.0 MB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #865 at (l=0.0, t=136.0, r=152.0, b=241.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[清理]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #871 at (l=0.0, t=136.0, r=216.0, b=188.0)px
+
+    |     | Text = '[学习原始附件]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #872 at (l=0.0, t=136.0, r=675.0, b=178.0)px
+
+    |     | Text = '[照片与代码附件。不能当缓存清理，只能逐条删除。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #874 at (l=0.0, t=136.0, r=102.0, b=178.0)px
+
+    |     | Text = '[2.3 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #875 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #879 at (l=0.0, t=136.0, r=180.0, b=188.0)px
+
+    |     | Text = '[待导出备份]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #880 at (l=0.0, t=136.0, r=558.0, b=178.0)px
+
+    |     | Text = '[还没有写到设备外的备份副本，清理会丢。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #882 at (l=0.0, t=136.0, r=51.0, b=178.0)px
+
+    |     | Text = '[0 B]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #883 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #887 at (l=0.0, t=136.0, r=252.0, b=188.0)px
+
+    |     | Text = '[恢复前安全副本]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #888 at (l=0.0, t=136.0, r=646.0, b=178.0)px
+
+    |     | Text = '[恢复备份前自动留下的安全副本，保留最近几份。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #890 at (l=0.0, t=136.0, r=141.0, b=178.0)px
+
+    |     | Text = '[208.8 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #891 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #895 at (l=0.0, t=136.0, r=180.0, b=188.0)px
+
+    |     | Text = '[学习数据库]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #896 at (l=0.0, t=136.0, r=646.0, b=178.0)px
+
+    |     | Text = '[任务、作答、笔记和辅助记录，不能当缓存清理。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #898 at (l=0.0, t=136.0, r=141.0, b=178.0)px
+
+    |     | Text = '[832.0 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #899 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #903 at (l=0.0, t=136.0, r=216.0, b=188.0)px
+
+    |     | Text = '[其他应用文件]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #904 at (l=0.0, t=136.0, r=441.0, b=178.0)px
+
+    |     | Text = '[设置、导出暂存和其他应用文件。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #906 at (l=0.0, t=136.0, r=141.0, b=178.0)px
+
+    |     | Text = '[191.1 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #907 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #909 at (l=0.0, t=136.0, r=848.0, b=220.0)px
+
+    |       Text = '[这里只允许清理可重建缓存；不会清空 cache/files，不会删原图、有效备份、仍被任务引用的材料或数据库。]'
+
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |-Node #526 at (l=0.0, t=2067.0, r=1080.0, b=2340.0)px
+
+      IsContainer = 'true'
+
+       |-Node #527 at (l=0.0, t=2067.0, r=1080.0, b=2277.0)px
+
+         [SelectableGroup]
+
+          |-Node #528 at (l=0.0, t=2067.0, r=255.0, b=2277.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Tab'
+
+          | Selected = 'false'
+
+          | Text = '[今日]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #537 at (l=276.0, t=2067.0, r=530.0, b=2277.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Tab'
+
+          | Selected = 'false'
+
+          | Text = '[计划]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #546 at (l=551.0, t=2067.0, r=805.0, b=2277.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Tab'
+
+          | Selected = 'false'
+
+          | Text = '[复盘]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #555 at (l=826.0, t=2067.0, r=1080.0, b=2277.0)px
+
+            Focused = 'false'
+
+            Role = 'Tab'
+
+            Selected = 'true'
+
+            Text = '[我的]'
+
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+            MergeDescendants = 'true'
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:79)
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText$default(RestoreFailureUiDeviceTest.kt:70)
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.restoreFailureClosesConfirmShowsReasonAndAllowsReselect(RestoreFailureUiDeviceTest.kt:326)
+
+	... 55 trimmed
+
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:72)
+
+	... 58 more
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in restoreFailureClosesConfirmShowsReasonAndAllowsReselect(cn.yanxu.study.RestoreFailureUiDeviceTest):
+
+java.lang.AssertionError: 界面上找不到「恢复备份？」；当前语义树：
+
+Printing with useUnmergedTree = 'false'
+
+Node #452 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+
+ |-Node #453 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+
+   IsContainer = 'true'
+
+    |-Node #626 at (l=0.0, t=136.0, r=1080.0, b=2067.0)px
+
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@a8249ce'
+
+    | IsTraversalGroup = 'true'
+
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=4187.0, maxValue=4287.0, reverseScrolling=false)'
+
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+    |  |-Node #787 at (l=63.0, t=12.0, r=315.0, b=73.0)px
+
+    |  | Text = '[识别纠错词典]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #788 at (l=63.0, t=105.0, r=1017.0, b=200.0)px
+
+    |  | Text = '[从你明确的校正形成书名/术语候选；只替换确定的词，不自动改数字或公式符号，原始识别保留。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #789 at (l=63.0, t=232.0, r=993.0, b=277.0)px
+
+    |  | Text = '[还没有词条。导入课表或校正题干后，可以把确认过的写法加进来。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #791 at (l=63.0, t=309.0, r=529.0, b=477.0)px
+
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |  | EditableText = ''
+
+    |  | Focused = 'false'
+
+    |  | ImeAction = 'Done'
+
+    |  | InputText = ''
+
+    |  | IsEditable = 'true'
+
+    |  | Text = '[原识别]'
+
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #801 at (l=550.0, t=309.0, r=1017.0, b=477.0)px
+
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |  | EditableText = ''
+
+    |  | Focused = 'false'
+
+    |  | ImeAction = 'Done'
+
+    |  | InputText = ''
+
+    |  | IsEditable = 'true'
+
+    |  | Text = '[正确写法]'
+
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #811 at (l=63.0, t=520.0, r=274.0, b=625.0)px
+
+    |  | Role = 'Button'
+
+    |  | Text = '[加入词典]'
+
+    |  | [Disabled]
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #814 at (l=63.0, t=667.0, r=801.0, b=709.0)px
+
+    |  | Text = '[词典只在本机使用，随学习 ZIP 备份；不会上传到模型。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #816 at (l=63.0, t=772.0, r=357.0, b=833.0)px
+
+    |  | Text = '[数据备份与恢复]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #817 at (l=63.0, t=865.0, r=1017.0, b=1010.0)px
+
+    |  | Text = '[ZIP包含完整学习档案、题图、PDF 原件、对话文字与会话附件；密钥不进入 ZIP。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #818 at (l=63.0, t=1053.0, r=482.0, b=1158.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[导出完整 ZIP 备份]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #821 at (l=63.0, t=1211.0, r=517.0, b=1316.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[选择备份并预览恢复]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #824 at (l=63.0, t=1358.0, r=1017.0, b=1919.0)px
+
+    |  | IsContainer = 'true'
+
+    |  |  |-Node #827 at (l=116.0, t=1411.0, r=368.0, b=1472.0)px
+
+    |  |  | Text = '[备份健康检查]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #828 at (l=116.0, t=1498.0, r=643.0, b=1543.0)px
+
+    |  |  | Text = '[还没有记录到成功写入设备外的备份。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #829 at (l=116.0, t=1569.0, r=964.0, b=1714.0)px
+
+    |  |  | Text = '[只读检查用户选定的 ZIP：核对 checksums.json、data.json 和附件清单，检查后立即释放临时预览；不会恢复覆盖当前数据。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #830 at (l=116.0, t=1751.0, r=642.0, b=1856.0)px
+
+    |  |    Focused = 'false'
+
+    |  |    Role = 'Button'
+
+    |  |    Text = '[选择备份文件做只读检查]'
+
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |    MergeDescendants = 'true'
+
+    |  |-Node #833 at (l=63.0, t=1962.0, r=719.0, b=2067.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[恢复前安全副本：2026-10-22T00:59]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #916 at (l=63.0, t=2120.0, r=719.0, b=2225.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[恢复前安全副本：2026-10-22T00:59]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #854 at (l=0.0, t=136.0, r=954.0, b=1502.0)px
+
+    |    IsContainer = 'true'
+
+    |     |-Node #857 at (l=0.0, t=136.0, r=168.0, b=197.0)px
+
+    |     | Text = '[存储空间]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #858 at (l=0.0, t=136.0, r=848.0, b=231.0)px
+
+    |     | Text = '[分开显示原始附件、待导出备份、安全副本、数据库和可重建缓存。清理前先看影响。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #861 at (l=0.0, t=136.0, r=180.0, b=188.0)px
+
+    |     | Text = '[可重建缓存]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #862 at (l=0.0, t=136.0, r=696.0, b=220.0)px
+
+    |     | Text = '[缩略图、临时解码和预览暂存；清理后按需重建，不影响原图。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #864 at (l=0.0, t=136.0, r=109.0, b=178.0)px
+
+    |     | Text = '[1.0 MB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #865 at (l=0.0, t=136.0, r=152.0, b=241.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[清理]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #871 at (l=0.0, t=136.0, r=216.0, b=188.0)px
+
+    |     | Text = '[学习原始附件]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #872 at (l=0.0, t=136.0, r=675.0, b=178.0)px
+
+    |     | Text = '[照片与代码附件。不能当缓存清理，只能逐条删除。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #874 at (l=0.0, t=136.0, r=102.0, b=178.0)px
+
+    |     | Text = '[2.3 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #875 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #879 at (l=0.0, t=136.0, r=180.0, b=188.0)px
+
+    |     | Text = '[待导出备份]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #880 at (l=0.0, t=136.0, r=558.0, b=178.0)px
+
+    |     | Text = '[还没有写到设备外的备份副本，清理会丢。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #882 at (l=0.0, t=136.0, r=51.0, b=178.0)px
+
+    |     | Text = '[0 B]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #883 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #887 at (l=0.0, t=136.0, r=252.0, b=188.0)px
+
+    |     | Text = '[恢复前安全副本]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #888 at (l=0.0, t=136.0, r=646.0, b=178.0)px
+
+    |     | Text = '[恢复备份前自动留下的安全副本，保留最近几份。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #890 at (l=0.0, t=136.0, r=141.0, b=178.0)px
+
+    |     | Text = '[208.8 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #891 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #895 at (l=0.0, t=136.0, r=180.0, b=188.0)px
+
+    |     | Text = '[学习数据库]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #896 at (l=0.0, t=136.0, r=646.0, b=178.0)px
+
+    |     | Text = '[任务、作答、笔记和辅助记录，不能当缓存清理。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #898 at (l=0.0, t=136.0, r=141.0, b=178.0)px
+
+    |     | Text = '[832.0 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #899 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #903 at (l=0.0, t=136.0, r=216.0, b=188.0)px
+
+    |     | Text = '[其他应用文件]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #904 at (l=0.0, t=136.0, r=441.0, b=178.0)px
+
+    |     | Text = '[设置、导出暂存和其他应用文件。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #906 at (l=0.0, t=136.0, r=141.0, b=178.0)px
+
+    |     | Text = '[191.1 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #907 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #909 at (l=0.0, t=136.0, r=848.0, b=220.0)px
+
+    |       Text = '[这里只允许清理可重建缓存；不会清空 cache/files，不会删原图、有效备份、仍被任务引用的材料或数据库。]'
+
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |-Node #526 at (l=0.0, t=2067.0, r=1080.0, b=2340.0)px
+
+      IsContainer = 'true'
+
+       |-Node #527 at (l=0.0, t=2067.0, r=1080.0, b=2277.0)px
+
+         [SelectableGroup]
+
+          |-Node #528 at (l=0.0, t=2067.0, r=255.0, b=2277.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Tab'
+
+          | Selected = 'false'
+
+          | Text = '[今日]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #537 at (l=276.0, t=2067.0, r=530.0, b=2277.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Tab'
+
+          | Selected = 'false'
+
+          | Text = '[计划]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #546 at (l=551.0, t=2067.0, r=805.0, b=2277.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Tab'
+
+          | Selected = 'false'
+
+          | Text = '[复盘]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #555 at (l=826.0, t=2067.0, r=1080.0, b=2277.0)px
+
+            Focused = 'false'
+
+            Role = 'Tab'
+
+            Selected = 'true'
+
+            Text = '[我的]'
+
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+            MergeDescendants = 'true'
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:79)
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText$default(RestoreFailureUiDeviceTest.kt:70)
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.restoreFailureClosesConfirmShowsReasonAndAllowsReselect(RestoreFailureUiDeviceTest.kt:326)
+
+	... 55 trimmed
+
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:72)
+
+	... 58 more
+
+
+
+INSTRUMENTATION_STATUS: test=restoreFailureClosesConfirmShowsReasonAndAllowsReselect
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 38.227
+
+There was 1 failure:
+
+1) restoreFailureClosesConfirmShowsReasonAndAllowsReselect(cn.yanxu.study.RestoreFailureUiDeviceTest)
+
+java.lang.AssertionError: 界面上找不到「恢复备份？」；当前语义树：
+
+Printing with useUnmergedTree = 'false'
+
+Node #452 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+
+ |-Node #453 at (l=0.0, t=0.0, r=1080.0, b=2340.0)px
+
+   IsContainer = 'true'
+
+    |-Node #626 at (l=0.0, t=136.0, r=1080.0, b=2067.0)px
+
+    | CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@a8249ce'
+
+    | IsTraversalGroup = 'true'
+
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=4187.0, maxValue=4287.0, reverseScrolling=false)'
+
+    | Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+
+    |  |-Node #787 at (l=63.0, t=12.0, r=315.0, b=73.0)px
+
+    |  | Text = '[识别纠错词典]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #788 at (l=63.0, t=105.0, r=1017.0, b=200.0)px
+
+    |  | Text = '[从你明确的校正形成书名/术语候选；只替换确定的词，不自动改数字或公式符号，原始识别保留。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #789 at (l=63.0, t=232.0, r=993.0, b=277.0)px
+
+    |  | Text = '[还没有词条。导入课表或校正题干后，可以把确认过的写法加进来。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #791 at (l=63.0, t=309.0, r=529.0, b=477.0)px
+
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |  | EditableText = ''
+
+    |  | Focused = 'false'
+
+    |  | ImeAction = 'Done'
+
+    |  | InputText = ''
+
+    |  | IsEditable = 'true'
+
+    |  | Text = '[原识别]'
+
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #801 at (l=550.0, t=309.0, r=1017.0, b=477.0)px
+
+    |  | ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+
+    |  | EditableText = ''
+
+    |  | Focused = 'false'
+
+    |  | ImeAction = 'Done'
+
+    |  | InputText = ''
+
+    |  | IsEditable = 'true'
+
+    |  | Text = '[正确写法]'
+
+    |  | TextSelectionRange = 'TextRange(0, 0)'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #811 at (l=63.0, t=520.0, r=274.0, b=625.0)px
+
+    |  | Role = 'Button'
+
+    |  | Text = '[加入词典]'
+
+    |  | [Disabled]
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #814 at (l=63.0, t=667.0, r=801.0, b=709.0)px
+
+    |  | Text = '[词典只在本机使用，随学习 ZIP 备份；不会上传到模型。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #816 at (l=63.0, t=772.0, r=357.0, b=833.0)px
+
+    |  | Text = '[数据备份与恢复]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #817 at (l=63.0, t=865.0, r=1017.0, b=1010.0)px
+
+    |  | Text = '[ZIP包含完整学习档案、题图、PDF 原件、对话文字与会话附件；密钥不进入 ZIP。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |-Node #818 at (l=63.0, t=1053.0, r=482.0, b=1158.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[导出完整 ZIP 备份]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #821 at (l=63.0, t=1211.0, r=517.0, b=1316.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[选择备份并预览恢复]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #824 at (l=63.0, t=1358.0, r=1017.0, b=1919.0)px
+
+    |  | IsContainer = 'true'
+
+    |  |  |-Node #827 at (l=116.0, t=1411.0, r=368.0, b=1472.0)px
+
+    |  |  | Text = '[备份健康检查]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #828 at (l=116.0, t=1498.0, r=643.0, b=1543.0)px
+
+    |  |  | Text = '[还没有记录到成功写入设备外的备份。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #829 at (l=116.0, t=1569.0, r=964.0, b=1714.0)px
+
+    |  |  | Text = '[只读检查用户选定的 ZIP：核对 checksums.json、data.json 和附件清单，检查后立即释放临时预览；不会恢复覆盖当前数据。]'
+
+    |  |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |  |-Node #830 at (l=116.0, t=1751.0, r=642.0, b=1856.0)px
+
+    |  |    Focused = 'false'
+
+    |  |    Role = 'Button'
+
+    |  |    Text = '[选择备份文件做只读检查]'
+
+    |  |    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  |    MergeDescendants = 'true'
+
+    |  |-Node #833 at (l=63.0, t=1962.0, r=719.0, b=2067.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[恢复前安全副本：2026-10-22T00:59]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #916 at (l=63.0, t=2120.0, r=719.0, b=2225.0)px
+
+    |  | Focused = 'false'
+
+    |  | Role = 'Button'
+
+    |  | Text = '[恢复前安全副本：2026-10-22T00:59]'
+
+    |  | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |  | MergeDescendants = 'true'
+
+    |  |-Node #854 at (l=0.0, t=136.0, r=954.0, b=1502.0)px
+
+    |    IsContainer = 'true'
+
+    |     |-Node #857 at (l=0.0, t=136.0, r=168.0, b=197.0)px
+
+    |     | Text = '[存储空间]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #858 at (l=0.0, t=136.0, r=848.0, b=231.0)px
+
+    |     | Text = '[分开显示原始附件、待导出备份、安全副本、数据库和可重建缓存。清理前先看影响。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #861 at (l=0.0, t=136.0, r=180.0, b=188.0)px
+
+    |     | Text = '[可重建缓存]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #862 at (l=0.0, t=136.0, r=696.0, b=220.0)px
+
+    |     | Text = '[缩略图、临时解码和预览暂存；清理后按需重建，不影响原图。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #864 at (l=0.0, t=136.0, r=109.0, b=178.0)px
+
+    |     | Text = '[1.0 MB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #865 at (l=0.0, t=136.0, r=152.0, b=241.0)px
+
+    |     | Focused = 'false'
+
+    |     | Role = 'Button'
+
+    |     | Text = '[清理]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+    |     | MergeDescendants = 'true'
+
+    |     |-Node #871 at (l=0.0, t=136.0, r=216.0, b=188.0)px
+
+    |     | Text = '[学习原始附件]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #872 at (l=0.0, t=136.0, r=675.0, b=178.0)px
+
+    |     | Text = '[照片与代码附件。不能当缓存清理，只能逐条删除。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #874 at (l=0.0, t=136.0, r=102.0, b=178.0)px
+
+    |     | Text = '[2.3 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #875 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #879 at (l=0.0, t=136.0, r=180.0, b=188.0)px
+
+    |     | Text = '[待导出备份]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #880 at (l=0.0, t=136.0, r=558.0, b=178.0)px
+
+    |     | Text = '[还没有写到设备外的备份副本，清理会丢。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #882 at (l=0.0, t=136.0, r=51.0, b=178.0)px
+
+    |     | Text = '[0 B]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #883 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #887 at (l=0.0, t=136.0, r=252.0, b=188.0)px
+
+    |     | Text = '[恢复前安全副本]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #888 at (l=0.0, t=136.0, r=646.0, b=178.0)px
+
+    |     | Text = '[恢复备份前自动留下的安全副本，保留最近几份。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #890 at (l=0.0, t=136.0, r=141.0, b=178.0)px
+
+    |     | Text = '[208.8 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #891 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #895 at (l=0.0, t=136.0, r=180.0, b=188.0)px
+
+    |     | Text = '[学习数据库]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #896 at (l=0.0, t=136.0, r=646.0, b=178.0)px
+
+    |     | Text = '[任务、作答、笔记和辅助记录，不能当缓存清理。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #898 at (l=0.0, t=136.0, r=141.0, b=178.0)px
+
+    |     | Text = '[832.0 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #899 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #903 at (l=0.0, t=136.0, r=216.0, b=188.0)px
+
+    |     | Text = '[其他应用文件]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #904 at (l=0.0, t=136.0, r=441.0, b=178.0)px
+
+    |     | Text = '[设置、导出暂存和其他应用文件。]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #906 at (l=0.0, t=136.0, r=141.0, b=178.0)px
+
+    |     | Text = '[191.1 KB]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #907 at (l=0.0, t=136.0, r=60.0, b=178.0)px
+
+    |     | Text = '[保留]'
+
+    |     | Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |     |-Node #909 at (l=0.0, t=136.0, r=848.0, b=220.0)px
+
+    |       Text = '[这里只允许清理可重建缓存；不会清空 cache/files，不会删原图、有效备份、仍被任务引用的材料或数据库。]'
+
+    |       Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+
+    |-Node #526 at (l=0.0, t=2067.0, r=1080.0, b=2340.0)px
+
+      IsContainer = 'true'
+
+       |-Node #527 at (l=0.0, t=2067.0, r=1080.0, b=2277.0)px
+
+         [SelectableGroup]
+
+          |-Node #528 at (l=0.0, t=2067.0, r=255.0, b=2277.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Tab'
+
+          | Selected = 'false'
+
+          | Text = '[今日]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #537 at (l=276.0, t=2067.0, r=530.0, b=2277.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Tab'
+
+          | Selected = 'false'
+
+          | Text = '[计划]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #546 at (l=551.0, t=2067.0, r=805.0, b=2277.0)px
+
+          | Focused = 'false'
+
+          | Role = 'Tab'
+
+          | Selected = 'false'
+
+          | Text = '[复盘]'
+
+          | Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+          | MergeDescendants = 'true'
+
+          |-Node #555 at (l=826.0, t=2067.0, r=1080.0, b=2277.0)px
+
+            Focused = 'false'
+
+            Role = 'Tab'
+
+            Selected = 'true'
+
+            Text = '[我的]'
+
+            Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+
+            MergeDescendants = 'true'
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:79)
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText$default(RestoreFailureUiDeviceTest.kt:70)
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.restoreFailureClosesConfirmShowsReasonAndAllowsReselect(RestoreFailureUiDeviceTest.kt:326)
+
+	... 55 trimmed
+
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.RestoreFailureUiDeviceTest.waitText(RestoreFailureUiDeviceTest.kt:72)
+
+	... 58 more
+
+
+
+FAILURES!!!
+
+Tests run: 2,  Failures: 1
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

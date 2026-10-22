@@ -1,0 +1,147 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.BookEntryDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stream=
+
+cn.yanxu.study.BookEntryDeviceTest:
+
+INSTRUMENTATION_STATUS: test=savingTheBookmarkAgainDoesNotSkipTheNextSection
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.BookEntryDeviceTest
+
+INSTRUMENTATION_STATUS: current=1
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:70)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in savingTheBookmarkAgainDoesNotSkipTheNextSection(cn.yanxu.study.BookEntryDeviceTest):
+
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:70)
+
+
+
+INSTRUMENTATION_STATUS: test=savingTheBookmarkAgainDoesNotSkipTheNextSection
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.BookEntryDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stream=
+
+INSTRUMENTATION_STATUS: test=normalFinishDialogAdvancesBookSectionAndPlansNextOne
+
+INSTRUMENTATION_STATUS_CODE: 1
+
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.BookEntryDeviceTest
+
+INSTRUMENTATION_STATUS: current=2
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+
+INSTRUMENTATION_STATUS: numtests=2
+
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: 保存后游标与完成标记：BookProgress(nodeId=cs-118, book=, edition=, locator=, nextExercise=1, completedUnits=0, sectionFinished=false, vocabulary=, passage=, sectionIndex=0, locatorSection=0, sectionArchive=null) expected:<1> but was:<0>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.BookEntryDeviceTest.normalFinishDialogAdvancesBookSectionAndPlansNextOne(BookEntryDeviceTest.kt:55)
+
+
+
+INSTRUMENTATION_STATUS: stream=
+
+Error in normalFinishDialogAdvancesBookSectionAndPlansNextOne(cn.yanxu.study.BookEntryDeviceTest):
+
+java.lang.AssertionError: 保存后游标与完成标记：BookProgress(nodeId=cs-118, book=, edition=, locator=, nextExercise=1, completedUnits=0, sectionFinished=false, vocabulary=, passage=, sectionIndex=0, locatorSection=0, sectionArchive=null) expected:<1> but was:<0>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.BookEntryDeviceTest.normalFinishDialogAdvancesBookSectionAndPlansNextOne(BookEntryDeviceTest.kt:55)
+
+
+
+INSTRUMENTATION_STATUS: test=normalFinishDialogAdvancesBookSectionAndPlansNextOne
+
+INSTRUMENTATION_STATUS_CODE: -2
+
+INSTRUMENTATION_RESULT: stream=
+
+
+
+Time: 52.609
+
+There were 2 failures:
+
+1) savingTheBookmarkAgainDoesNotSkipTheNextSection(cn.yanxu.study.BookEntryDeviceTest)
+
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 30000 ms
+
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+
+	at cn.yanxu.study.BookEntryDeviceTest.savingTheBookmarkAgainDoesNotSkipTheNextSection(BookEntryDeviceTest.kt:70)
+
+2) normalFinishDialogAdvancesBookSectionAndPlansNextOne(cn.yanxu.study.BookEntryDeviceTest)
+
+java.lang.AssertionError: 保存后游标与完成标记：BookProgress(nodeId=cs-118, book=, edition=, locator=, nextExercise=1, completedUnits=0, sectionFinished=false, vocabulary=, passage=, sectionIndex=0, locatorSection=0, sectionArchive=null) expected:<1> but was:<0>
+
+	at org.junit.Assert.fail(Assert.java:89)
+
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+
+	at org.junit.Assert.assertEquals(Assert.java:120)
+
+	at cn.yanxu.study.BookEntryDeviceTest.normalFinishDialogAdvancesBookSectionAndPlansNextOne(BookEntryDeviceTest.kt:55)
+
+
+
+FAILURES!!!
+
+Tests run: 2,  Failures: 2
+
+
+
+
+
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,2126 @@
+{
+  "head": "b5b0554af4ab1616b19efb6f478cb7dde1fdf2a0",
+  "apk": {
+    "version": "2.0.18",
+    "code": 61,
+    "bytes": 19116156,
+    "sha256": "2e8baa4746589d3b393909892f953f2a922b76c0c75e84d83a4994507b35e667",
+    "sourceCommit": "80e03061d3641953ea8f93ebebe808dba545aaa2"
+  },
+  "manifestIssues": [
+    "previous-release-points-to-itself"
+  ],
+  "assets": {
+    "task_quizzes.json": {
+      "groupsExpected": 150,
+      "groupsRead": 150,
+      "questionsRead": 1500,
+      "bytes": 2043703,
+      "sha256": "5df502fd414f37c5c9c43218a68a3c5d21ddd072ae4878322fea166e867a910a",
+      "issues": [
+        {
+          "id": "math-001-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-001"
+        },
+        {
+          "id": "math-001-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-001"
+        },
+        {
+          "id": "math-002-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-002"
+        },
+        {
+          "id": "math-002-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-002"
+        },
+        {
+          "id": "math-003-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-003"
+        },
+        {
+          "id": "math-003-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-003"
+        },
+        {
+          "id": "math-004-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-004"
+        },
+        {
+          "id": "math-004-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-004"
+        },
+        {
+          "id": "math-005-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-005"
+        },
+        {
+          "id": "math-005-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-005"
+        },
+        {
+          "id": "math-006-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-006"
+        },
+        {
+          "id": "math-006-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-006"
+        },
+        {
+          "id": "math-007-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-007"
+        },
+        {
+          "id": "math-007-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-007"
+        },
+        {
+          "id": "math-008-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-008"
+        },
+        {
+          "id": "math-008-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-008"
+        },
+        {
+          "id": "math-009-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-009"
+        },
+        {
+          "id": "math-009-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-009"
+        },
+        {
+          "id": "math-010-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-010"
+        },
+        {
+          "id": "math-010-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-010"
+        },
+        {
+          "id": "math-011-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-011"
+        },
+        {
+          "id": "math-011-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-011"
+        },
+        {
+          "id": "math-012-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-012"
+        },
+        {
+          "id": "math-012-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-012"
+        },
+        {
+          "id": "math-013-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-013"
+        },
+        {
+          "id": "math-013-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-013"
+        },
+        {
+          "id": "math-014-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-014"
+        },
+        {
+          "id": "math-014-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-014"
+        },
+        {
+          "id": "math-015-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-015"
+        },
+        {
+          "id": "math-015-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-015"
+        },
+        {
+          "id": "math-016-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-016"
+        },
+        {
+          "id": "math-016-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-016"
+        },
+        {
+          "id": "math-017-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-017"
+        },
+        {
+          "id": "math-017-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-017"
+        },
+        {
+          "id": "math-018-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-018"
+        },
+        {
+          "id": "math-018-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-018"
+        },
+        {
+          "id": "math-019-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-019"
+        },
+        {
+          "id": "math-019-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-019"
+        },
+        {
+          "id": "math-020-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-020"
+        },
+        {
+          "id": "math-020-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-020"
+        },
+        {
+          "id": "math-021-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-021"
+        },
+        {
+          "id": "math-021-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-021"
+        },
+        {
+          "id": "math-022-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-022"
+        },
+        {
+          "id": "math-022-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-022"
+        },
+        {
+          "id": "math-023-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-023"
+        },
+        {
+          "id": "math-023-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-023"
+        },
+        {
+          "id": "math-024-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-024"
+        },
+        {
+          "id": "math-024-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-024"
+        },
+        {
+          "id": "math-025-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-025"
+        },
+        {
+          "id": "math-025-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-025"
+        },
+        {
+          "id": "math-026-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-026"
+        },
+        {
+          "id": "math-026-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-026"
+        },
+        {
+          "id": "math-027-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-027"
+        },
+        {
+          "id": "math-027-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-027"
+        },
+        {
+          "id": "math-028-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-028"
+        },
+        {
+          "id": "math-028-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-028"
+        },
+        {
+          "id": "math-029-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-029"
+        },
+        {
+          "id": "math-029-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-029"
+        },
+        {
+          "id": "math-030-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-030"
+        },
+        {
+          "id": "math-030-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-030"
+        },
+        {
+          "id": "math-031-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-031"
+        },
+        {
+          "id": "math-031-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-031"
+        },
+        {
+          "id": "math-032-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-032"
+        },
+        {
+          "id": "math-032-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-032"
+        },
+        {
+          "id": "math-033-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-033"
+        },
+        {
+          "id": "math-033-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-033"
+        },
+        {
+          "id": "math-034-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-034"
+        },
+        {
+          "id": "math-034-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-034"
+        },
+        {
+          "id": "math-035-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-035"
+        },
+        {
+          "id": "math-035-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-035"
+        },
+        {
+          "id": "math-036-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-036"
+        },
+        {
+          "id": "math-036-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-036"
+        },
+        {
+          "id": "math-037-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-037"
+        },
+        {
+          "id": "math-037-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-037"
+        },
+        {
+          "id": "math-038-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-038"
+        },
+        {
+          "id": "math-038-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-038"
+        },
+        {
+          "id": "math-039-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-039"
+        },
+        {
+          "id": "math-039-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-039"
+        },
+        {
+          "id": "math-040-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-040"
+        },
+        {
+          "id": "math-040-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-040"
+        },
+        {
+          "id": "math-041-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-041"
+        },
+        {
+          "id": "math-041-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-041"
+        },
+        {
+          "id": "math-042-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-042"
+        },
+        {
+          "id": "math-042-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-042"
+        },
+        {
+          "id": "math-043-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-043"
+        },
+        {
+          "id": "math-043-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-043"
+        },
+        {
+          "id": "math-044-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-044"
+        },
+        {
+          "id": "math-044-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-044"
+        },
+        {
+          "id": "math-045-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-045"
+        },
+        {
+          "id": "math-045-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-045"
+        },
+        {
+          "id": "math-046-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-046"
+        },
+        {
+          "id": "math-046-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-046"
+        },
+        {
+          "id": "math-047-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-047"
+        },
+        {
+          "id": "math-047-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-047"
+        },
+        {
+          "id": "math-048-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-048"
+        },
+        {
+          "id": "math-048-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-048"
+        },
+        {
+          "id": "math-049-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-049"
+        },
+        {
+          "id": "math-049-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-049"
+        },
+        {
+          "id": "math-050-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-050"
+        },
+        {
+          "id": "math-050-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-050"
+        },
+        {
+          "id": "math-051-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-051"
+        },
+        {
+          "id": "math-051-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-051"
+        },
+        {
+          "id": "math-052-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-052"
+        },
+        {
+          "id": "math-052-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-052"
+        },
+        {
+          "id": "math-053-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-053"
+        },
+        {
+          "id": "math-053-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-053"
+        },
+        {
+          "id": "math-054-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-054"
+        },
+        {
+          "id": "math-054-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-054"
+        },
+        {
+          "id": "math-055-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-055"
+        },
+        {
+          "id": "math-055-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-055"
+        },
+        {
+          "id": "math-056-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-056"
+        },
+        {
+          "id": "math-056-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-056"
+        },
+        {
+          "id": "math-057-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-057"
+        },
+        {
+          "id": "math-057-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-057"
+        },
+        {
+          "id": "math-058-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-058"
+        },
+        {
+          "id": "math-058-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-058"
+        },
+        {
+          "id": "math-059-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-059"
+        },
+        {
+          "id": "math-059-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-059"
+        },
+        {
+          "id": "math-060-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-060"
+        },
+        {
+          "id": "math-060-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-060"
+        },
+        {
+          "id": "math-061-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-061"
+        },
+        {
+          "id": "math-061-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-061"
+        },
+        {
+          "id": "math-062-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-062"
+        },
+        {
+          "id": "math-062-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-062"
+        },
+        {
+          "id": "math-063-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-063"
+        },
+        {
+          "id": "math-063-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-063"
+        },
+        {
+          "id": "math-064-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-064"
+        },
+        {
+          "id": "math-064-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-064"
+        },
+        {
+          "id": "math-065-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-065"
+        },
+        {
+          "id": "math-065-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-065"
+        },
+        {
+          "id": "math-066-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "math-066"
+        },
+        {
+          "id": "math-066-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "math-066"
+        },
+        {
+          "id": "cpp-067-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-067"
+        },
+        {
+          "id": "cpp-067-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-067"
+        },
+        {
+          "id": "cpp-068-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-068"
+        },
+        {
+          "id": "cpp-068-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-068"
+        },
+        {
+          "id": "cpp-069-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-069"
+        },
+        {
+          "id": "cpp-069-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-069"
+        },
+        {
+          "id": "cpp-070-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-070"
+        },
+        {
+          "id": "cpp-070-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-070"
+        },
+        {
+          "id": "cpp-071-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-071"
+        },
+        {
+          "id": "cpp-071-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-071"
+        },
+        {
+          "id": "cpp-072-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-072"
+        },
+        {
+          "id": "cpp-072-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-072"
+        },
+        {
+          "id": "cpp-073-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-073"
+        },
+        {
+          "id": "cpp-073-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-073"
+        },
+        {
+          "id": "cpp-074-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-074"
+        },
+        {
+          "id": "cpp-074-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-074"
+        },
+        {
+          "id": "cpp-075-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-075"
+        },
+        {
+          "id": "cpp-075-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-075"
+        },
+        {
+          "id": "cpp-076-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-076"
+        },
+        {
+          "id": "cpp-076-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-076"
+        },
+        {
+          "id": "cpp-077-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-077"
+        },
+        {
+          "id": "cpp-077-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-077"
+        },
+        {
+          "id": "cpp-078-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-078"
+        },
+        {
+          "id": "cpp-078-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-078"
+        },
+        {
+          "id": "cpp-079-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-079"
+        },
+        {
+          "id": "cpp-079-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-079"
+        },
+        {
+          "id": "cpp-080-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-080"
+        },
+        {
+          "id": "cpp-080-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cpp-080"
+        },
+        {
+          "id": "cs-081-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-081"
+        },
+        {
+          "id": "cs-081-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-081"
+        },
+        {
+          "id": "cs-082-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-082"
+        },
+        {
+          "id": "cs-082-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-082"
+        },
+        {
+          "id": "cs-083-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-083"
+        },
+        {
+          "id": "cs-083-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-083"
+        },
+        {
+          "id": "cs-084-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-084"
+        },
+        {
+          "id": "cs-084-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-084"
+        },
+        {
+          "id": "cs-085-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-085"
+        },
+        {
+          "id": "cs-085-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-085"
+        },
+        {
+          "id": "cs-086-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-086"
+        },
+        {
+          "id": "cs-086-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-086"
+        },
+        {
+          "id": "cs-087-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-087"
+        },
+        {
+          "id": "cs-087-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-087"
+        },
+        {
+          "id": "cs-088-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-088"
+        },
+        {
+          "id": "cs-088-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-088"
+        },
+        {
+          "id": "cs-089-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-089"
+        },
+        {
+          "id": "cs-089-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-089"
+        },
+        {
+          "id": "cs-090-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-090"
+        },
+        {
+          "id": "cs-090-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-090"
+        },
+        {
+          "id": "cs-091-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-091"
+        },
+        {
+          "id": "cs-091-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-091"
+        },
+        {
+          "id": "cs-092-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-092"
+        },
+        {
+          "id": "cs-092-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-092"
+        },
+        {
+          "id": "cs-093-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-093"
+        },
+        {
+          "id": "cs-093-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-093"
+        },
+        {
+          "id": "cs-094-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-094"
+        },
+        {
+          "id": "cs-094-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-094"
+        },
+        {
+          "id": "cs-095-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-095"
+        },
+        {
+          "id": "cs-095-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-095"
+        },
+        {
+          "id": "cs-096-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-096"
+        },
+        {
+          "id": "cs-096-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-096"
+        },
+        {
+          "id": "cs-097-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-097"
+        },
+        {
+          "id": "cs-097-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-097"
+        },
+        {
+          "id": "cs-098-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-098"
+        },
+        {
+          "id": "cs-098-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-098"
+        },
+        {
+          "id": "cs-099-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-099"
+        },
+        {
+          "id": "cs-099-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-099"
+        },
+        {
+          "id": "cs-100-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-100"
+        },
+        {
+          "id": "cs-100-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-100"
+        },
+        {
+          "id": "cs-101-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-101"
+        },
+        {
+          "id": "cs-101-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-101"
+        },
+        {
+          "id": "cs-102-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-102"
+        },
+        {
+          "id": "cs-102-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-102"
+        },
+        {
+          "id": "cs-103-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-103"
+        },
+        {
+          "id": "cs-103-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-103"
+        },
+        {
+          "id": "cs-104-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-104"
+        },
+        {
+          "id": "cs-104-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-104"
+        },
+        {
+          "id": "cs-105-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-105"
+        },
+        {
+          "id": "cs-105-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-105"
+        },
+        {
+          "id": "cs-106-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-106"
+        },
+        {
+          "id": "cs-106-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-106"
+        },
+        {
+          "id": "cs-107-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-107"
+        },
+        {
+          "id": "cs-107-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-107"
+        },
+        {
+          "id": "cs-108-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-108"
+        },
+        {
+          "id": "cs-108-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-108"
+        },
+        {
+          "id": "cs-109-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-109"
+        },
+        {
+          "id": "cs-109-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-109"
+        },
+        {
+          "id": "cs-110-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-110"
+        },
+        {
+          "id": "cs-110-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-110"
+        },
+        {
+          "id": "cs-111-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-111"
+        },
+        {
+          "id": "cs-111-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-111"
+        },
+        {
+          "id": "cs-112-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-112"
+        },
+        {
+          "id": "cs-112-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-112"
+        },
+        {
+          "id": "cs-113-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-113"
+        },
+        {
+          "id": "cs-113-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-113"
+        },
+        {
+          "id": "cs-114-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-114"
+        },
+        {
+          "id": "cs-114-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-114"
+        },
+        {
+          "id": "cs-115-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-115"
+        },
+        {
+          "id": "cs-115-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-115"
+        },
+        {
+          "id": "cs-116-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-116"
+        },
+        {
+          "id": "cs-116-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-116"
+        },
+        {
+          "id": "cs-117-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-117"
+        },
+        {
+          "id": "cs-117-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-117"
+        },
+        {
+          "id": "cs-118-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-118"
+        },
+        {
+          "id": "cs-118-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-118"
+        },
+        {
+          "id": "cs-119-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-119"
+        },
+        {
+          "id": "cs-119-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-119"
+        },
+        {
+          "id": "cs-120-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-120"
+        },
+        {
+          "id": "cs-120-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-120"
+        },
+        {
+          "id": "cs-121-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-121"
+        },
+        {
+          "id": "cs-121-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-121"
+        },
+        {
+          "id": "cs-122-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-122"
+        },
+        {
+          "id": "cs-122-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-122"
+        },
+        {
+          "id": "cs-123-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-123"
+        },
+        {
+          "id": "cs-123-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-123"
+        },
+        {
+          "id": "cs-124-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-124"
+        },
+        {
+          "id": "cs-124-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-124"
+        },
+        {
+          "id": "cs-125-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-125"
+        },
+        {
+          "id": "cs-125-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-125"
+        },
+        {
+          "id": "cs-126-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-126"
+        },
+        {
+          "id": "cs-126-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-126"
+        },
+        {
+          "id": "cs-127-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-127"
+        },
+        {
+          "id": "cs-127-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-127"
+        },
+        {
+          "id": "cs-128-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-128"
+        },
+        {
+          "id": "cs-128-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "cs-128"
+        },
+        {
+          "id": "english-129-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-129"
+        },
+        {
+          "id": "english-129-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-129"
+        },
+        {
+          "id": "english-130-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-130"
+        },
+        {
+          "id": "english-130-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-130"
+        },
+        {
+          "id": "english-131-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-131"
+        },
+        {
+          "id": "english-131-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-131"
+        },
+        {
+          "id": "english-132-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-132"
+        },
+        {
+          "id": "english-132-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-132"
+        },
+        {
+          "id": "english-133-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-133"
+        },
+        {
+          "id": "english-133-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-133"
+        },
+        {
+          "id": "english-134-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-134"
+        },
+        {
+          "id": "english-134-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-134"
+        },
+        {
+          "id": "english-135-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-135"
+        },
+        {
+          "id": "english-135-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-135"
+        },
+        {
+          "id": "english-136-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-136"
+        },
+        {
+          "id": "english-136-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-136"
+        },
+        {
+          "id": "english-137-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-137"
+        },
+        {
+          "id": "english-137-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-137"
+        },
+        {
+          "id": "english-138-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-138"
+        },
+        {
+          "id": "english-138-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-138"
+        },
+        {
+          "id": "english-139-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-139"
+        },
+        {
+          "id": "english-139-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-139"
+        },
+        {
+          "id": "english-140-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-140"
+        },
+        {
+          "id": "english-140-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-140"
+        },
+        {
+          "id": "english-141-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-141"
+        },
+        {
+          "id": "english-141-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-141"
+        },
+        {
+          "id": "english-142-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-142"
+        },
+        {
+          "id": "english-142-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-142"
+        },
+        {
+          "id": "english-143-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "english-143"
+        },
+        {
+          "id": "english-143-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "english-143"
+        },
+        {
+          "id": "politics-144-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-144"
+        },
+        {
+          "id": "politics-144-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-144"
+        },
+        {
+          "id": "politics-145-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-145"
+        },
+        {
+          "id": "politics-145-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-145"
+        },
+        {
+          "id": "politics-146-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-146"
+        },
+        {
+          "id": "politics-146-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-146"
+        },
+        {
+          "id": "politics-147-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-147"
+        },
+        {
+          "id": "politics-147-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-147"
+        },
+        {
+          "id": "politics-148-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-148"
+        },
+        {
+          "id": "politics-148-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-148"
+        },
+        {
+          "id": "politics-149-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-149"
+        },
+        {
+          "id": "politics-149-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-149"
+        },
+        {
+          "id": "politics-150-q1",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-150"
+        },
+        {
+          "id": "politics-150-q2",
+          "kind": "below-declared-medium-floor",
+          "group": "politics-150"
+        }
+      ],
+      "questionsWithoutDifficultyField": 0,
+      "workspaceAssetMatchesApk": true
+    },
+    "horizon_task_quizzes.json": {
+      "groupsExpected": 139,
+      "groupsRead": 139,
+      "questionsRead": 695,
+      "bytes": 993569,
+      "sha256": "3f58b548d8e5a4df121cfb122811ffe266bbe01817b9575d74b6b4bb30eba0ea",
+      "issues": [],
+      "questionsWithoutDifficultyField": 695,
+      "workspaceAssetMatchesApk": true
+    }
+  },
+  "sourceComparisons": [
+    {
+      "id": "cs-128-q1",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": false,
+      "apkAnswers": [
+        1
+      ],
+      "workspaceDraftAnswers": [
+        1
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "cs-128-q2",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": false,
+      "apkAnswers": [
+        3
+      ],
+      "workspaceDraftAnswers": [
+        2
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "cs-128-q3",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": true,
+      "apkAnswers": [
+        0,
+        1,
+        2
+      ],
+      "workspaceDraftAnswers": [
+        0,
+        1,
+        2
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "cs-128-a1",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": false,
+      "apkAnswers": [
+        0
+      ],
+      "workspaceDraftAnswers": [
+        0
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "cs-128-a2",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": false,
+      "apkAnswers": [
+        2
+      ],
+      "workspaceDraftAnswers": [
+        3
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "cs-128-a3",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": false,
+      "apkAnswers": [
+        1
+      ],
+      "workspaceDraftAnswers": [
+        0
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "cs-128-a4",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": true,
+      "apkAnswers": [
+        0,
+        1,
+        3
+      ],
+      "workspaceDraftAnswers": [
+        0,
+        1,
+        3
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "cs-128-c1",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": false,
+      "apkAnswers": [
+        3
+      ],
+      "workspaceDraftAnswers": [
+        3
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "cs-128-c2",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": true,
+      "apkAnswers": [
+        0
+      ],
+      "workspaceDraftAnswers": [
+        0
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "cs-128-c3",
+      "source": "drafts/quiz-rework/cs/cs-128.json",
+      "sameContent": false,
+      "apkAnswers": [
+        1
+      ],
+      "workspaceDraftAnswers": [
+        1
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-q1",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": false,
+      "apkAnswers": [
+        2
+      ],
+      "workspaceDraftAnswers": [
+        0
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-q2",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": false,
+      "apkAnswers": [
+        0
+      ],
+      "workspaceDraftAnswers": [
+        3
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-q3",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": false,
+      "apkAnswers": [
+        0,
+        1,
+        3
+      ],
+      "workspaceDraftAnswers": [
+        0,
+        1,
+        3
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-a1",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": true,
+      "apkAnswers": [
+        1
+      ],
+      "workspaceDraftAnswers": [
+        1
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-a2",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": false,
+      "apkAnswers": [
+        2
+      ],
+      "workspaceDraftAnswers": [
+        2
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-a3",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": false,
+      "apkAnswers": [
+        3
+      ],
+      "workspaceDraftAnswers": [
+        1
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-a4",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": true,
+      "apkAnswers": [
+        0,
+        1,
+        2
+      ],
+      "workspaceDraftAnswers": [
+        0,
+        1,
+        2
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-c1",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": false,
+      "apkAnswers": [
+        2
+      ],
+      "workspaceDraftAnswers": [
+        2
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-c2",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": false,
+      "apkAnswers": [
+        1
+      ],
+      "workspaceDraftAnswers": [
+        1
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-051-c3",
+      "source": "drafts/quiz-rework/math/math-051.json",
+      "sameContent": true,
+      "apkAnswers": [
+        0
+      ],
+      "workspaceDraftAnswers": [
+        0
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-q1",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        0
+      ],
+      "workspaceDraftAnswers": [
+        0
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-q2",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        3
+      ],
+      "workspaceDraftAnswers": [
+        2
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-q3",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        0,
+        2,
+        3
+      ],
+      "workspaceDraftAnswers": [
+        0,
+        2,
+        3
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-a1",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        0
+      ],
+      "workspaceDraftAnswers": [
+        0
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-a2",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        2
+      ],
+      "workspaceDraftAnswers": [
+        2
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-a3",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        1
+      ],
+      "workspaceDraftAnswers": [
+        1
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-a4",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        0,
+        1
+      ],
+      "workspaceDraftAnswers": [
+        0,
+        1
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-c1",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        2
+      ],
+      "workspaceDraftAnswers": [
+        2
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-c2",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        2
+      ],
+      "workspaceDraftAnswers": [
+        3
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    },
+    {
+      "id": "math-016-c3",
+      "source": "drafts/quiz-rework/math/math-016.json",
+      "sameContent": false,
+      "apkAnswers": [
+        1
+      ],
+      "workspaceDraftAnswers": [
+        2
+      ],
+      "note": "Active draft snapshot; a differing key alone does not establish academic correctness."
+    }
+  ],
+  "workspaceInputs": {
+    "files": 201,
+    "digests": {
+      "app/src/main/AndroidManifest.xml": "da32b1f9d6ef2388c8e5d264379eba4ddf928bfc3f0005c5cbf604803c8cff5e",
+      "app/src/main/assets/content-upgrade.json": "38329504141765ea81a500957b3a79f2f28a71c6b5d7ef2c7e814410b3e8a165",
+      "app/src/main/assets/curriculum.json": "0c296d5ecd62d55dc3ecfc2631213826918957e9178b55d849cfad17f0bba381",
+      "app/src/main/assets/encouragement.txt": "c6127cf246ded3620a0f869472656787a3f4f510361125d4e8388bd97f9fa316",
+      "app/src/main/assets/horizon_task_quizzes.json": "3f58b548d8e5a4df121cfb122811ffe266bbe01817b9575d74b6b4bb30eba0ea",
+      "app/src/main/assets/local_study_materials.json": "58902dd53f4d94fd151d9f498224972b567d49d2bfdf99da9c9c51ff2b693c97",
+      "app/src/main/assets/network-original.pdf": "ff3d9a579a21d038cf3ad9d8c76badcbdfe970ecef57e2e4b26116b556c2a7af",
+      "app/src/main/assets/personal_timetable.json": "d47fb2acfc0778a2f7b1c5cdeeb656ef61c644c9f60fcd100510cb3224e7d3fc",
+      "app/src/main/assets/roasts.txt": "95868f56d7321f47a2f5f4a3a581a332bc13f1891ff38cac413ccb04ff368ee0",
+      "app/src/main/assets/task_quizzes.json": "5df502fd414f37c5c9c43218a68a3c5d21ddd072ae4878322fea166e867a910a",
+      "app/src/main/java/cn/yanxu/study/data/AiActionRepository.kt": "f933d38495469462c7ce7d95958bb6480663ff9d885d3969d9dee17e029d48f0",
+      "app/src/main/java/cn/yanxu/study/data/AiActions.kt": "8594c1e06aa22bded2f79ea06e190e88a4c30c3314bf5a1e5dcceefb5d889c42",
+      "app/src/main/java/cn/yanxu/study/data/AiClient.kt": "be2bee4c237c8498ec580bd60e039fceffad5c8ff963945d22e2a599aa467d7c",
+      "app/src/main/java/cn/yanxu/study/data/AiLocalData.kt": "fde3674057b634c30a9b6802a4fe7b3aeba71c0e53c25a4902cd6629ed3891d7",
+      "app/src/main/java/cn/yanxu/study/data/AiScope.kt": "c5d27a6ec0fe14ff9343072458cb3874a13a0d613c16f7f8adef2d95c603dbec",
+      "app/src/main/java/cn/yanxu/study/data/AvailabilityTemplate.kt": "23e148b22e92fbb23bd4014c34e8536bc55db441044c5f8d51f31607d610ca56",
+      "app/src/main/java/cn/yanxu/study/data/BackupAttachments.kt": "aeaaf389eca705f1c50ec3eff23b6eb8a6ec6e6e614ab8df5f9325d83ab71048",
+      "app/src/main/java/cn/yanxu/study/data/BackupManager.kt": "fcae781addfc0fd596ad07d18a881423a1be489c3a54c03dfbe3db3891f9a189",
+      "app/src/main/java/cn/yanxu/study/data/BackupRules.kt": "29d43a4ae5a8b24cedcd9bbcf02b62cd6d18b1b8c4de78a72e6f63b537a87ba6",
+      "app/src/main/java/cn/yanxu/study/data/BlockedTimeRepository.kt": "2a2c1e3cb9b549b07934af332a5de92abf365faa26607722af22137d20a201f1",
+      "app/src/main/java/cn/yanxu/study/data/BookTocRepository.kt": "bd7e59067afca42b25a3535d9e288c3d03e9f6854cc832e64216511fee1ecea2",
+      "app/src/main/java/cn/yanxu/study/data/BoundedInput.kt": "36ad76d884872cd931af7cc890379943c34280f79c528dc3467a2152157d9c24",
+      "app/src/main/java/cn/yanxu/study/data/CaptureQueue.kt": "ef364627e7fd39690573885ce55f18dbfa96d5b93833837d2ecdb08483ee4558",
+      "app/src/main/java/cn/yanxu/study/data/ChatRecords.kt": "da044b9a8bf302fae5c408075b063e381efcb0e6987e30a197c97d4e13aa5f36",
+      "app/src/main/java/cn/yanxu/study/data/EnglishScope.kt": "f9771c981575f01edcec7dd847a9f2f117893dc9c00bb86a3f6bae061ed9cede",
+      "app/src/main/java/cn/yanxu/study/data/ExamBasketRepository.kt": "2d0df19644b4e84fbe7bbe4eb511cf2bb141092a24bf06fbf0ff1c388549a675",
+      "app/src/main/java/cn/yanxu/study/data/ExamWeekRepository.kt": "219e5e1398c81df34ef90edae408937b8230a43888410aba0102c57f8ce4feeb",
+      "app/src/main/java/cn/yanxu/study/data/ExplanationRepository.kt": "ef933c41b551f95aef604ad0359caedddb78bf92411ac6b6596750e86ac35b6c",
+      "app/src/main/java/cn/yanxu/study/data/FormulaRepository.kt": "ef7aec22e39c9a4d6cf9367ce049e21a447e849e82c2eb2640d92aa3a9c9f40d",
+      "app/src/main/java/cn/yanxu/study/data/LiveScheduleRepository.kt": "ed57aca10f2b399275dbee73cb2eb14511a3b467296d8fb2b03f77474bd48edb",
+      "app/src/main/java/cn/yanxu/study/data/Models.kt": "48b0f369a0e478c499cfb9b720b2140539f296a304dfc27afcb17cc565899f18",
+      "app/src/main/java/cn/yanxu/study/data/MotivationLibrary.kt": "e160f9b78bda66e1594a6966c207f70a40e6433524fda9b9dec46bdcab5ca2b3",
+      "app/src/main/java/cn/yanxu/study/data/OperationHistory.kt": "8c67999f72ec3dc0cedab6b644a8d55c2fe760a904fae48a8d4033af9286713d",
+      "app/src/main/java/cn/yanxu/study/data/PaperExamRepository.kt": "890768984c2dcc82388fc6daf6b28888e849b84004d393de56e310ebf53964b9",
+      "app/src/main/java/cn/yanxu/study/data/PaperRevisitRepository.kt": "f9419da83c7592be0aaba7b16ae7faf17295990c51909d85f98660018ddeb0d4",
+      "app/src/main/java/cn/yanxu/study/data/PdfMaterial.kt": "d4d7f283c46eae14131b8caf3a1321d996ef4855ca9bc5040a1ea0299d5577c7",
+      "app/src/main/java/cn/yanxu/study/data/PersonalRecords.kt": "cc7babc2db2d228e31f7f08e510585fe1c211fc020e92de1ec10ce736e6580bb",
+      "app/src/main/java/cn/yanxu/study/data/PersonalTimetable.kt": "f91e5dac9cd64be1d7eb528e251b2c36e82d19febc4dde98908ef92406fff00b",
+      "app/src/main/java/cn/yanxu/study/data/PhotoStats.kt": "2f230c66382465be33617a2be3a199f2c7605b4e0e14235b331757597e37b270",
+      "app/src/main/java/cn/yanxu/study/data/PreferenceBackup.kt": "4601b0d6049a7dfb6a5a628e1020a4836991bee096dce7bec8c46056c529e108",
+      "app/src/main/java/cn/yanxu/study/data/PrintPdf.kt": "d7e132a76f22ddcf672cd643a38ad1c5720f8bc1c07586eab41d9e8faa4d3223",
+      "app/src/main/java/cn/yanxu/study/data/QuizAssistance.kt": "a4038005c526653222d60b6c11962a39b651ce70cbcd5e36f23f9ef3d742eb30",
+      "app/src/main/java/cn/yanxu/study/data/ReadingEvidenceRepository.kt": "d4ce995979ba9365016717cd8e00d50b4c87ebe9d9967848f081776b90956fc3",
+      "app/src/main/java/cn/yanxu/study/data/ReplanBackup.kt": "cede2237a42ac825b1d467c7317bd3aa4d0985779f43802c82550293e63402c8",
+      "app/src/main/java/cn/yanxu/study/data/Repository.kt": "8bab07d7516e869767509e62bb756a1f5ceb8091bb001cf8a8eb328c3c015f4a",
+      "app/src/main/java/cn/yanxu/study/data/ScheduleActions.kt": "2d75a5e4faad10da7c9141135cb16ef246a0f2677112bc867173536f95539a4d",
+      "app/src/main/java/cn/yanxu/study/data/SemesterSwitchRepository.kt": "9c106538d849884e5f8a333ad9aa2d710abed84f374a1f03fd5f46e5442719f9",
+      "app/src/main/java/cn/yanxu/study/data/StartCalibrationRepository.kt": "39b3ca147d399c9f7422a7aec2afd12049811c059d69f6a0b592ea718e0ace25",
+      "app/src/main/java/cn/yanxu/study/data/StudyDatabase.kt": "0d942890ffac21b7c95d76add152c896100bf2175551e09031d2bfa2af18edae",
+      "app/src/main/java/cn/yanxu/study/data/StudyProgramSettings.kt": "35d0cb18247589e94ec83c53cdf2c32d38e8909c90343818347f23c6721a210e",
+      "app/src/main/java/cn/yanxu/study/data/TaskLimits.kt": "30879c6a454e85f4ed1216b412457fffe0b085eb00be1f6246145b3a7ed0b629",
+      "app/src/main/java/cn/yanxu/study/data/TaskMoveUndo.kt": "c61fd73d225975281cd9528075439e587136a928c722c90d802cf142d785076d",
+      "app/src/main/java/cn/yanxu/study/data/TaskPolicy.kt": "b3e351d54b468542b2847f31841be61a24332fb627001eeaa01f84ec3e766be8",
+      "app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt": "a496f0d75ee77bcedeaca35c7df5a542cdaf402898a373199af31d6f73342a87",
+      "app/src/main/java/cn/yanxu/study/data/TaskRollover.kt": "4403a34e49fe0292b481993d26c0b75c5df23777e998695fd87188c43a47ff63",
+      "app/src/main/java/cn/yanxu/study/data/TaskSwapRepository.kt": "f822c55f48c53d1704381ddb07a28bd8203ac1d009363f2b5a82f8214c9943d5",
+      "app/src/main/java/cn/yanxu/study/data/TextMaterial.kt": "d7b4d6d6c933c5d7e4f701a4a9b7246b11c9b2c268ffe4ec6050169134678353",
+      "app/src/main/java/cn/yanxu/study/data/TimetableImportRepository.kt": "4e9dee67989c00b8fd4409b6d4b28f19562fe5ea6fe149c666852465837e88ed",
+      "app/src/main/java/cn/yanxu/study/data/VocabRepository.kt": "6014bd2460c6b7b29af723b183e8cb42b1a5454ed7286758e7c9f665c1e9caea",
+      "app/src/main/java/cn/yanxu/study/data/WeeklyApply.kt": "d370165bf4cedd00b0a29557affc0ddb7526c7be7bb0c8f3c97a472830b0b614",
+      "app/src/main/java/cn/yanxu/study/data/WrongBankRecords.kt": "aea9cc7e0068706962f65ad7342da0500d78e1aa343f19701037a358c2df1a74",
+      "app/src/main/java/cn/yanxu/study/data/WrongBankRepository.kt": "df74d7616cd2e5875ead3c02f4218df0c97dddeb5cd4432666a10cde4530f9cb",
+      "app/src/main/java/cn/yanxu/study/engine/AcademicCalendar.kt": "ff1e758b88b7736f238cd1ac0acb193bce9044d2cef5b1f86547969ba459d229",
+      "app/src/main/java/cn/yanxu/study/engine/AiAnalysis.kt": "c7de5a24d427b405bf2a3db21bd3fc05f4bd88ccb3b13aab9c7d0d6065323b64",
+      "app/src/main/java/cn/yanxu/study/engine/AiOcr.kt": "fcdca34026ccb06873b9635382ae71caa34deaf1020d380b03ba43bbc05b9e6d",
+      "app/src/main/java/cn/yanxu/study/engine/AiSplit.kt": "b3483cd4bee7357e9ffa6cc54bee5a805b077e88a570042248a4ba45732d3e8e",
+      "app/src/main/java/cn/yanxu/study/engine/AiTimetable.kt": "2f670627fc487f52de2b68ba6c171c645507f678fb112af7a816f2977ab4220c",
+      "app/src/main/java/cn/yanxu/study/engine/AiToc.kt": "a2cbaee4cfaf26e20419ad3e7c90c484304069147204bb1eb1207e2f05381304",
+      "app/src/main/java/cn/yanxu/study/engine/AiWire.kt": "52bc4bfe7146cacc94a0494cd3de126eddaa6c28fe94f259f2dd7cd11529b7a5",
+      "app/src/main/java/cn/yanxu/study/engine/AppliedQuiz.kt": "4e59fbde5cb0aec633a7ab754c5e3dfe611b6b73d3247fff0c2cf0898f348a2e",
+      "app/src/main/java/cn/yanxu/study/engine/BlockedTime.kt": "148e9988f919ec1d2200e613f0bf18b563ed7b6956aa96c3dab084ccd474cb0d",
+      "app/src/main/java/cn/yanxu/study/engine/BlockPolicy.kt": "8ef39659e30a8e921883e57a86f8c5b4e132fd3e410402f8b3da5a9c67f72fea",
+      "app/src/main/java/cn/yanxu/study/engine/BookToc.kt": "12705ee561cfbe6054fefa52829bb01152d9de05dc096796983be64464873d80",
+      "app/src/main/java/cn/yanxu/study/engine/CppExamples.kt": "49ac81aa01e5efb5ffb02962837bf7e0ff074f7b0f5e9ab53d137b6f6d050dca",
+      "app/src/main/java/cn/yanxu/study/engine/CppTrace.kt": "4017038e1ada101f97532ae4d8399c5b814484dcb719d245cfa8fc1a596ced25",
+      "app/src/main/java/cn/yanxu/study/engine/DailyPlanner.kt": "9a08bbdb5255d11300e0a90659abcb8651c54c6cc70461cf34daf87958636ac2",
+      "app/src/main/java/cn/yanxu/study/engine/Encouragement.kt": "e903168bdf8b0633ec0d8c55532a918f7cef5076dcad1f07b7ef148c04cef2e9",
+      "app/src/main/java/cn/yanxu/study/engine/ExamBasket.kt": "dfcf0e8bb9011d6bc8b4afc8236da355505d29e9b73d7ec774da39bfe6d50b1d",
+      "app/src/main/java/cn/yanxu/study/engine/ExamFocus.kt": "23a1a2c3584b5211dc33e2107a1168d2a99622f55d9e237a853223cb19d74dc3",
+      "app/src/main/java/cn/yanxu/study/engine/ExamWeek.kt": "e9be9e0bff5fafac64d6b972de11cdc49dd61a3fd6713a037a7542a962f7709e",
+      "app/src/main/java/cn/yanxu/study/engine/Explain.kt": "f25acb93c8982cf574a2077563d9e88e2ca8883e3e9f6b721b71da60a5ec5fc0",
+      "app/src/main/java/cn/yanxu/study/engine/FollowUp.kt": "38618801aaf18fe14c860b8bed90afe9894689ba47b2db2cf86c014cff3b0349",
+      "app/src/main/java/cn/yanxu/study/engine/FormulaReference.kt": "76f6088e2ba952d4e2e6d73f3f2eb50cd33a412150ce8a004d56b450e06f9c7a",
+      "app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt": "302623e52ba5d4f624a36a3200e79824c717dfb639d7377b32742033039dc1e3",
+      "app/src/main/java/cn/yanxu/study/engine/GentlePlanner.kt": "37843cd7c5a9e0b6816d361e9a68a724627a529976f0aeb661400573272551f3",
+      "app/src/main/java/cn/yanxu/study/engine/HardwareVisuals.kt": "e5532c0becb3e06d760ff758ecbc2450f9d7fcc5a5582a1708fab38ce4013a44",
+      "app/src/main/java/cn/yanxu/study/engine/HorizonQuizzes.kt": "991aea8ae9d8bbdb2d085ca01e2a6e0aa6d688df62d39559381725957c7288f3",
+      "app/src/main/java/cn/yanxu/study/engine/IntensiveSchedule.kt": "7fd434842e222b20486d0fda1e80b4a3a3e275321bcb5467915570af29a4ed83",
+      "app/src/main/java/cn/yanxu/study/engine/LearningFeatures.kt": "cebb6d92913a274f2a8d80ac88e1725bb6210e604423d697d1f101dedfac8afa",
+      "app/src/main/java/cn/yanxu/study/engine/LiveSchedule.kt": "16ae5382aedd804e0cf551d721f357f526c2c9c65fa9100f7ec23d77941d38a5",
+      "app/src/main/java/cn/yanxu/study/engine/LocalStudyLibrary.kt": "20a49d235a9abd92f064244e2df3f8a3eb4380dae143dc303c14c6cb452103ff",
+      "app/src/main/java/cn/yanxu/study/engine/MaterialSearch.kt": "5df82e21ee4d57e7b4424baefd0b2fc372c550e01531e5b5f2298ceb8084d7e3",
+      "app/src/main/java/cn/yanxu/study/engine/MathVisuals.kt": "cfe8153682186da092e496d07c18b212d4c35b29561883475c71bb6635b2f90a",
+      "app/src/main/java/cn/yanxu/study/engine/OwnedBooks.kt": "39e0002fda1c61cfc7fc9a81e6438de4f882d8096690aff2a92d0b0edad905f5",
+      "app/src/main/java/cn/yanxu/study/engine/PaperExam.kt": "f4fa8d2a868238d13f5a57374d733c71a55414402fe719edff8fdfb271d4d610",
+      "app/src/main/java/cn/yanxu/study/engine/PaperRevisit.kt": "fdd87aed1a777632a35a7e75808dd93983baff762934a26681328ab03b821af8",
+      "app/src/main/java/cn/yanxu/study/engine/Planner.kt": "7f5b4a4477e0b59283cb45d64ff197255d45a6dfbf6ac41962630ac74846731a",
+      "app/src/main/java/cn/yanxu/study/engine/PrintSheet.kt": "497fe1c31d70af7caf62caa40205b84c181e323cc0d1c8b777ec8189659b34ae",
+      "app/src/main/java/cn/yanxu/study/engine/ReadingEvidence.kt": "9136f7568f111e926f354be23850786deeeb1b88c3b3a40601a48bf279f8cae7",
+      "app/src/main/java/cn/yanxu/study/engine/ReadingQuiz.kt": "31ee41be4e55914c3e103e9ee2bdf74543912f837d4f62c1c542ded2e14fbe58",
+      "app/src/main/java/cn/yanxu/study/engine/ReminderPolicy.kt": "876508e21d2f412c60301e4d29fec402b076a579016028e9168c81a534ffd57c",
+      "app/src/main/java/cn/yanxu/study/engine/ReportStats.kt": "e3b8d5518904bc42908b911deda89ff22d9bff4581b0ca3b9271dd50f7c439ad",
+      "app/src/main/java/cn/yanxu/study/engine/Resume.kt": "8e46ad5f04a45fd7a1244c945acb7ea8edb3253a2af0e7331a407efee105b3d4",
+      "app/src/main/java/cn/yanxu/study/engine/SemesterSwitch.kt": "111c418fd70cecfd5d3ea662eaefe2003187b7c0d75a3e1bbf0a0ce480667b84",
+      "app/src/main/java/cn/yanxu/study/engine/SessionClock.kt": "85cb67b308cc306168dfb057e47c690ec0bf2e64c33e190bdc0657504227f3b4",
+      "app/src/main/java/cn/yanxu/study/engine/StartCalibration.kt": "c6f8413f1a4aadf9ca1cf18db5cc1a7899fb2387e100ebd388ffa600eb8185d7",
+      "app/src/main/java/cn/yanxu/study/engine/StudyMaterials.kt": "02421e909628b43047243ac59017eef133faa9d3723e70ba2b47a4eea96af051",
+      "app/src/main/java/cn/yanxu/study/engine/StudyProgram.kt": "8108132cbe5c961e293bc5652f8fc30f10671931c53bd950b2851adc05ed5af5",
+      "app/src/main/java/cn/yanxu/study/engine/StudySession.kt": "23e4c61693405e31be025ce46d5dee765a34c8a190238d047246aea92537bab6",
+      "app/src/main/java/cn/yanxu/study/engine/TaskGuide.kt": "0a2d6cab7563198a43bd0220d74962ba5b9228df52e837ed36ce999c01b2aa55",
+      "app/src/main/java/cn/yanxu/study/engine/TaskQuiz.kt": "397ce55a35a12975662151be1de2a498bd8828572fab9bf52e2fae73f5040501",
+      "app/src/main/java/cn/yanxu/study/engine/TaskScopes.kt": "b4048c880ad13e499cde0f7324a689cf1d93e580d2d179ed2a3a5041a839f04a",
+      "app/src/main/java/cn/yanxu/study/engine/TaskSwap.kt": "5cf547f7cdfd2e4b0d003edfe2e8dfeec3d48954fbab11a72d7be7d01abc0a0a",
+      "app/src/main/java/cn/yanxu/study/engine/TimeCalibration.kt": "406dab8b489c5378b2661be871173320589756dfe40aef078b2df2cdb311fb5d",
+      "app/src/main/java/cn/yanxu/study/engine/TimetableImport.kt": "6c4c6f53f7ce142926eba503fdcc04fc9db2070269cf3f22a4ad3736cfc9bba7",
+      "app/src/main/java/cn/yanxu/study/engine/VocabBook.kt": "100f206d2a8b6e12efd4090f822e303bcac01d6be3f3b0239f2c58724cc48c21",
+      "app/src/main/java/cn/yanxu/study/engine/WidgetToday.kt": "be66591cedc7b633975b194baaaa18c4bbb12d47bfb66baec0e487dbad17775e",
+      "app/src/main/java/cn/yanxu/study/engine/WrongBank.kt": "a38bc35b0ff2d566e1c18098e635085e0fe440c54c519a911ac40366acddd284",
+      "app/src/main/java/cn/yanxu/study/guard/FocusAccessibilityService.kt": "de01bbea9467f6c2f0b77d68c8c2a189857f4d99dae5eaea76cd473f10f3acaf",
+      "app/src/main/java/cn/yanxu/study/guard/FocusGuardActivity.kt": "e2890e0615ef5ad84a95cb3e0f91964936bc5be1c95c51b185e01dbd9ca541f8",
+      "app/src/main/java/cn/yanxu/study/guard/FocusPolicy.kt": "ac657304a4bf3b0e955ec5475e14d8ac0815798fe625e2f27c95acf8eec04dfb",
+      "app/src/main/java/cn/yanxu/study/guard/PhoneGuard.kt": "eed0748a511f3a8d92fcd411d14aec9605de07bb84a29a4d06612cb5527a847b",
+      "app/src/main/java/cn/yanxu/study/MainActivity.kt": "534a415dcb51a707d7f78ff7236b3bfd06ee6d3b5fea13d05eb4a089fb68cc3a",
+      "app/src/main/java/cn/yanxu/study/ui/AcademicCalendarDialog.kt": "d4ef001b5662433ab0e17740dff78a7e3125fc404bbd115606644df085e6e98a",
+      "app/src/main/java/cn/yanxu/study/ui/AiActionCard.kt": "efb2b52fe6846be477b422cc66376c7ddf90bbce27a36d08638933bb677f9c07",
+      "app/src/main/java/cn/yanxu/study/ui/AiChatScreen.kt": "8fd67b5896484d52aa073e5ed5a319a19440b8bcc501fd18a2526c5eaa06fa6a",
+      "app/src/main/java/cn/yanxu/study/ui/AiSettingsScreen.kt": "02ea7f22276f224a9f3d70bf2aef762749c08a30f4a5f80a00e5e69b9372da10",
+      "app/src/main/java/cn/yanxu/study/ui/BlockTimeDialog.kt": "c5a5d700b489c0026a5158a3cb8d0d1221153ac2c492e00275aa05267c5ea3e5",
+      "app/src/main/java/cn/yanxu/study/ui/BookProgressPanel.kt": "06b16e8efb7e38b05b2dcc94d7f421fba4084feb7c654635481274dd348dab5a",
+      "app/src/main/java/cn/yanxu/study/ui/BookTocDialog.kt": "2412e58c922df9d9639252fd9f58ca911ee2f7092d39d7db7c09a004cf8a296d",
+      "app/src/main/java/cn/yanxu/study/ui/CaptureQueueDialog.kt": "82e745e47b141ede8098809bc789491f047bc31d55c60636771bf02ab79d297c",
+      "app/src/main/java/cn/yanxu/study/ui/Components.kt": "23fe2f622b449c2c3b7b2d7077950f551ecda28300845aff1e50d3cdd0bea932",
+      "app/src/main/java/cn/yanxu/study/ui/CppTracePanel.kt": "4f4170c571f880bff6f9c43d105446ca8d7ecb67c8bbb0252ffdcadaac4e34d2",
+      "app/src/main/java/cn/yanxu/study/ui/DataTools.kt": "a61e8ceb9f383f5e8716a983968943cadbd89c546f8c9b2875a2fab21ec8df0e",
+      "app/src/main/java/cn/yanxu/study/ui/EnglishScopePanel.kt": "574fc8f7a19650339138aa39210e9a0638f732c7caa497be4defa7a58443ec0b",
+      "app/src/main/java/cn/yanxu/study/ui/ExamWeekDialog.kt": "695f16f94a6ee525121de100353b3b7c0d51d7e8ad77b339c272f5eab6813222",
+      "app/src/main/java/cn/yanxu/study/ui/ExplainDialog.kt": "308da811368f22d6b645b13f22ee21ed23f86f8155ff23ea7999d9ac8bf48d62",
+      "app/src/main/java/cn/yanxu/study/ui/FinishTaskDialog.kt": "144758c1006c6b0165bf6087d73be8c8fc604f5ff0d0f70347f1669793f621d9",
+      "app/src/main/java/cn/yanxu/study/ui/FocusStatusBar.kt": "4aed57e8caee0e81ad64676932147320b8db8e7029d6b77477fd0af4d5b315a5",
+      "app/src/main/java/cn/yanxu/study/ui/FormulaPanel.kt": "40a290fb2caedac3caccd0b284793dac62bd207a4ea4669a4e587cc174e38e44",
+      "app/src/main/java/cn/yanxu/study/ui/HardwareVisualPanel.kt": "33ecf30ef2edb34cab92f3717f88e7004492c628e094f12aab7bd29c04a9e0e2",
+      "app/src/main/java/cn/yanxu/study/ui/InputErrors.kt": "219f186a8d186092978cc992b3ffdfa61f7039c6a9b5913e1aa546f567523f0a",
+      "app/src/main/java/cn/yanxu/study/ui/InsightCards.kt": "5fdee8b1dc567e37ce4f108329fb141d7d23018ce2b82b6c266b84935d910ab1",
+      "app/src/main/java/cn/yanxu/study/ui/LearningExtras.kt": "6f7049bab47987e56d8ff634b9a594539d9de3fc5c11abbd3cb4dbd4ff449cd3",
+      "app/src/main/java/cn/yanxu/study/ui/LocalMaterialPanel.kt": "1b4054e3be02d62e325678db980e322dd83d38e4b5fc837b579f2b87ed4db486",
+      "app/src/main/java/cn/yanxu/study/ui/MaterialSearchDialog.kt": "c0a868d8a3cb069448378ba3d88c50424a44b5073fdf8198d9e7ca3ef4e0e84e",
+      "app/src/main/java/cn/yanxu/study/ui/MathVisualPanel.kt": "49be4b0f63fbdfc591c53e66eef4d6b407d11908c021470474ece2805360b16c",
+      "app/src/main/java/cn/yanxu/study/ui/MeScreen.kt": "941abc8730109f3aaddf5cebbf170047bef7d7cd7856c273b3fdcf117f082679",
+      "app/src/main/java/cn/yanxu/study/ui/MotivationPanel.kt": "63e0c25240e4d3a3cd5c367b35748594c800ad749f27f166351180729448cb8b",
+      "app/src/main/java/cn/yanxu/study/ui/Onboarding.kt": "b9b99166fa4933ac1c64f129341e68a74cd256fd6def37ce3a2ac25e243da4fa",
+      "app/src/main/java/cn/yanxu/study/ui/OperationHistoryDialog.kt": "85c15d02409dc5a71bb62a51bb9cbe335bdf30d5e172d17241d60359b2861ceb",
+      "app/src/main/java/cn/yanxu/study/ui/PaperExam.kt": "8aa5c82ffe238bb812a3d63b49780e33cde66a5dee98d07024b665b9f43246fe",
+      "app/src/main/java/cn/yanxu/study/ui/PdfMaterialDialog.kt": "e4a9d99b60ade16946d8a6544b47c8addcb8f3633627355339320e60a5418dab",
+      "app/src/main/java/cn/yanxu/study/ui/PdfPageDialog.kt": "3567e6275e62b64c3def703e045180f3409587798b6efcbf3a63b61f691ee11d",
+      "app/src/main/java/cn/yanxu/study/ui/PdfReadingLogic.kt": "fd01e4db1844cb44a9761faf401c7ff1d64f2331b041bb19861febe443033693",
+      "app/src/main/java/cn/yanxu/study/ui/PersonalTimetableEditor.kt": "4da8b604cd3b305928c76f5d1fb4e6656c2d930ddcce190a9e431f63fc20a82f",
+      "app/src/main/java/cn/yanxu/study/ui/PlanScreen.kt": "9dc7749e81aacb758cabf5b49f1199b188e6689a1d50b92bab5c6f1fc942bd2c",
+      "app/src/main/java/cn/yanxu/study/ui/PrintSheetDialog.kt": "1d45fd8eae42b4224ca312a789d38f0538444da5f79a0ef583af33df999b0ff7",
+      "app/src/main/java/cn/yanxu/study/ui/QuizLabels.kt": "4f9e82a6c7b39dfec4f23b4e2c280308048e9c7049be5b8ae82955c12060d467",
+      "app/src/main/java/cn/yanxu/study/ui/ReminderWorker.kt": "155c3b6da1c66e2fab35fba84f6857eb80edbcc7d33bcdca3fd60de7ec0de8d4",
+      "app/src/main/java/cn/yanxu/study/ui/ReviewExtras.kt": "a5f787de52a1d82c5215ea00ee24758a76f485f0dddedb66503b83f220135b50",
+      "app/src/main/java/cn/yanxu/study/ui/ReviewScreen.kt": "28b74e1ee69fada6479c94a72d487cb14ca2e022483768ebf8067aebaaf6556f",
+      "app/src/main/java/cn/yanxu/study/ui/Root.kt": "bba7e156e405c5ccecb9263c8234650adfbd973edeb7e035314502b8c8007cea",
+      "app/src/main/java/cn/yanxu/study/ui/RouteIds.kt": "4cab283ebf5d93a1f354c11b4d76bbbedbaccf0810a88cf6288ab03779abb1ec",
+      "app/src/main/java/cn/yanxu/study/ui/ScheduleAwareReminderWorker.kt": "6ddabbc0a6a1c0e085cc9319fcbe8dc708b331b972b46e6679da79a0d9c772f9",
+      "app/src/main/java/cn/yanxu/study/ui/SemesterSwitchDialog.kt": "08ee800ebd91c83e74dc3271e0169c23724db469e1c280c761deeadfe6609915",
+      "app/src/main/java/cn/yanxu/study/ui/StartCalibrationDialog.kt": "4afd8e2c440d2f1f2fd31f5d244fab2543e1a9066580ca9b75989e32b090e96b",
+      "app/src/main/java/cn/yanxu/study/ui/StudyHubScreen.kt": "24bd59b37a06e760c7cf9559942ce2a934077934d828cfd182d864bd0bf8e4fe",
+      "app/src/main/java/cn/yanxu/study/ui/StudyProgramEditor.kt": "970b7d0415aa607ed1eb76ce00039d895a10acb19a9f165b33931ce98050135b",
+      "app/src/main/java/cn/yanxu/study/ui/StudyTimerService.kt": "f2a18210d593f750aeea12be2b319d8f09ab7ae41de9bcec9a0277736add600a",
+      "app/src/main/java/cn/yanxu/study/ui/StudyViewModel.kt": "a32e8a20d74b0e96780ae2b2966f56111dce516780d6cd74deddcb9050239df9",
+      "app/src/main/java/cn/yanxu/study/ui/TaskQuizPanel.kt": "89b544f2d42a16e4a81009ba3dda8d5abc0c2f2b1c7c8ea8fcc2881469647ebb",
+      "app/src/main/java/cn/yanxu/study/ui/TaskRolloverWorker.kt": "444c1007d5cc759d8a17e8ec7643ba0e313c7baebd1154c785f35510f72c3802",
+      "app/src/main/java/cn/yanxu/study/ui/TaskScreen.kt": "4dfc13e928d0d8e1b9b654362825d97787cdd8ce870bdc698790e3faa3896812",
+      "app/src/main/java/cn/yanxu/study/ui/TaskSwapDialog.kt": "e959efffcfbb56c4d2a1ecd96c3b414764b57d98a4fa6006c0f48bafa6032106",
+      "app/src/main/java/cn/yanxu/study/ui/TimetableImportScreen.kt": "3525b0dac3445762ae3bf5f8a67f2bb4c359162570c0ef1b0b70e3f89582b87f",
+      "app/src/main/java/cn/yanxu/study/ui/TodayScreen.kt": "e36ad7df60c8b9a929c7a0549ca2b591f9503b7cf1a1669aea8724c916bf52b7",
+      "app/src/main/java/cn/yanxu/study/ui/TodayWidgetProvider.kt": "c3dd5f1bce912c5f5862f3d0264f5a4f908ac1affccd7466c8c67db434e99371",
+      "app/src/main/java/cn/yanxu/study/ui/VocabBook.kt": "dec9f7777e2fd26a374c6c4882ec8db68ae732359c067c666c3e39042637683d",
+      "app/src/main/java/cn/yanxu/study/ui/WrongBankScreen.kt": "1089610d320eb85e5b8996f4d4fc9417cfb2653dfdf2b077387cae74d9db32a5",
+      "app/src/main/java/cn/yanxu/study/YanXuApp.kt": "e841a008bbede2336312e786a12ebd034cee746792b36f98eecb95b764b21fbd",
+      "app/src/main/res/drawable/ic_launcher_background.xml": "6d78b27519df4d427ece657c5713ad34b2360a7665213a5ffeaeb553f2033ffd",
+      "app/src/main/res/drawable/ic_launcher_foreground.xml": "ea36eb2a769535ed66b787d68cc979e027e1754147176ebbea90a0c3cd7253f1",
+      "app/src/main/res/drawable/ic_launcher_monochrome.xml": "0e639f7ca7b0c37f327fcdeb9dcbe9ea9860ce3d3db845712e765d97840ee492",
+      "app/src/main/res/drawable/ic_yanxu.xml": "5005c04f36a10807833b693198d9e7f47d0f17adcc422d8d8c5ff28bc2a6a6ab",
+      "app/src/main/res/drawable/widget_bg.xml": "a2b29fc570844f0330b462df3c082a97d49aff3654cbfc7ec2f2d482b0e855b3",
+      "app/src/main/res/layout/today_widget.xml": "34dea417252058c787561a719ac2089459893e57549444a8d4ab756183ad72e8",
+      "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": "7a58fcb0d2abb99ddd96ff22441fc6dd2ed0c548c2081bfef5d073f09a16d887",
+      "app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": "7a58fcb0d2abb99ddd96ff22441fc6dd2ed0c548c2081bfef5d073f09a16d887",
+      "app/src/main/res/mipmap-anydpi-v33/ic_launcher.xml": "ee02dcf97e172881c05ebd817f0a7daa0fbe149d8c3282ba2d05241d12d1ab0e",
+      "app/src/main/res/mipmap-anydpi-v33/ic_launcher_round.xml": "ee02dcf97e172881c05ebd817f0a7daa0fbe149d8c3282ba2d05241d12d1ab0e",
+      "app/src/main/res/values/strings.xml": "23e7692bb43cdf0f4e20b8b281886f202d4a6a77ebc2e64bbd13d09b1d31aa06",
+      "app/src/main/res/values/styles.xml": "946f6de1234371873144dec38b626940c6c36b1f4ac24dbf2c829102221ff1ab",
+      "app/src/main/res/xml/data_extraction_rules.xml": "8b55ff5489071bb19a4e89967b604a16c0e4d1e87a2df3c73c64417314a59f22",
+      "app/src/main/res/xml/file_paths.xml": "d36467b779c5df3dcec6ef44b77734e03fc0f02f04c3744afb849d765c1c2092",
+      "app/src/main/res/xml/focus_accessibility.xml": "0ff4484a380107a8396b6d0868cf5102f0459d37eae9ad9d92799f26fb1a6c35",
+      "app/src/main/res/xml/today_widget_info.xml": "33ea1718d6e2e6892044510624219898baad8c3ff4c8499191a6854db0daf278",
+      "build.gradle.kts": "fc25bfa2bcc83d30cdf0aa35fb6ae77d6ebf4ccea0046b34d794932941b7f21b",
+      "app/build.gradle.kts": "a0746580d9e6b37a937aed70ed735e3701ac083babb7f5a2fbd4f279fc6c9d5a",
+      "gradle.properties": "07289523db37c7a5cfa712027c5cbc011bfb7e13cfda4f0d114deeff204b5873",
+      "gradle/libs.versions.toml": "54d77d66c6ed5899e4b85a7f853630022237737ff725f5db6da2cdd64d0bb8a9"
+    }
+  }
+}
