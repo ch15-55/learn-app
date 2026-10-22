@@ -39,7 +39,8 @@ class Acceptance172RegressionTest {
         }
         val math014=combine("math-014",7)
         assertEquals(5,math014.size)
-        assertTrue("回退后应考本知识点内容",math014.any{it.prompt.contains("求导")})
+        assertTrue(math014.all{it.id.startsWith("math-014")})
+        assertTrue("回退后应考本知识点的导数",bank.nodes.getValue("math-014").any{it.prompt.contains("导数") || it.prompt.contains("切线")})
         assertFalse(math014.any{it.prompt.contains("以下哪种做法")})
         val cs101=combine("cs-101",1)
         assertEquals(5,cs101.size)

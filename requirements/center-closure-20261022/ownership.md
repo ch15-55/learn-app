@@ -25,6 +25,9 @@
 | `app/src/androidTest/java/cn/yanxu/study/QuizRetryClosureTest.kt` | **中心** | 错题闭环的库内读回。设备上的整段入口另跑 |
 | `app/src/androidTest/java/cn/yanxu/study/QuizRetryUiDeviceTest.kt` | **中心** | 五题入口、错题本筛选、重做前不泄答案；seed/read 用 force-stop 读回半截队列 |
 | `app/src/test/java/cn/yanxu/study/data/QuizEntryTest.kt` | **中心** | 已提交且无草稿时首页入口是查看结果；进行中草稿仍可作答 |
+| `app/src/test/java/cn/yanxu/study/engine/TaskScopeQuizTest.kt` | **中心** | 405 卷身份允许 h6 与 r6，不把 r6 改写成 h6 |
+| `app/src/test/java/cn/yanxu/study/engine/Acceptance172RegressionTest.kt` | **中心** | 导数题按已核验题干核对，不再要求旧词「求导」 |
+| `app/src/test/java/cn/yanxu/study/engine/Deep1711RulesTest.kt` | **中心** | 指名订正按重建后的解析核对，旧错句仍须不出现 |
 | `app/src/androidTest/**/RestoreFailureUiDeviceTest.kt` | **中心** | 重选仍用真实触摸和原来的副本 ID；本轮只在产品挡住按钮时改定位 |
 | `tools/verify_schedule_balance.py` | **中心** | A4：补逐单元守恒闸门与自测 |
 | `app/src/androidTest/**/DailyUse*DeviceTest.kt` | **中心**（接管日常线未提交内容） | C：无设备，只保证编译与用例完整性 |

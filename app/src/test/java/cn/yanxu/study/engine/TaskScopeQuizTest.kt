@@ -110,7 +110,9 @@ class TaskScopeQuizTest {
     }
 
     @Test fun everyCatalogPaperKeepsItsDeclaredIdentity() {
-        assertTrue(catalog.papers.all { it.taskId == "h6:${it.unitId}" })
+        assertTrue(catalog.papers.all {
+            it.taskId == "h6:${it.unitId}" || it.taskId == "r6:${it.unitId}"
+        })
         assertEquals(catalog.papers.size, catalog.papers.map { it.unitId }.distinct().size)
     }
 
