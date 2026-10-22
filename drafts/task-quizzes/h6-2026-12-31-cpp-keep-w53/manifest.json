@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2026-W53",
   "assessmentId": "assess-h6-2026-12-31-cpp-keep-w53-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为 cpp 学习线二轮巩固（周更），按角度分工只测典型错误辨析（编译/链接/运行/逻辑四类错误的区分），q2 代码片段已用 g++ -std=c++17 实测输出 3；素材与同节点其他稿不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二改稿）：五题全部实质改写——q1 由「编译错误与链接错误的典型区分」改为用两条真实报错文本（error: expected ',' or ';' before 'return' 与 undefined reference to `foo()'）定阶段；q2 由单条 7/2 改为甲乙丙三段整数除法程序（含负数除法）逐段判输出与错误类别；q3 由标签选择改为给现象（编译链接都成功、运行未异常终止、输出与需求不符）反推归因，每个选项自带一条必须被否掉的依据；q4 改为按 C++17 标准问行为类别，删去「除以 0 必然崩溃」的表述，改为「属未定义行为、表现依实现而定」并给出本机实测结果；q5 由「三真一假」改为四个现象到阶段与类别的互斥归位。难度与用时按本轮实际判定重写。",
   "scope": {
     "fingerprint": "4d67a54a2065",
     "scopeVersion": "v1",
@@ -27,50 +27,58 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "按工具职责区分编译错误（语法/类型）与链接错误（符号无定义）" },
-    { "id": "G2", "text": "识别逻辑错误：能编译能运行但输出与预期不符（含整数除法取整）" },
-    { "id": "G3", "text": "按「是否异常终止」区分运行错误与逻辑错误" },
-    { "id": "G4", "text": "明确编译器的能力边界：能查语言规则，不能查出逻辑错误" }
+    {
+      "id": "G1",
+      "text": "按工具职责区分编译错误（语法/类型）与链接错误（符号无定义）"
+    },
+    {
+      "id": "G2",
+      "text": "识别逻辑错误：能编译能运行但输出与预期不符（含整数除法取整）"
+    },
+    {
+      "id": "G3",
+      "text": "按「是否异常终止」区分运行错误与逻辑错误"
+    },
+    {
+      "id": "G4",
+      "text": "明确编译器的能力边界：能查语言规则，不能查出逻辑错误"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-31-cpp-keep-w53-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-31-cpp-keep-w53-q2",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-31-cpp-keep-w53-q3",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2", "G3"],
-      "fusedOldKnowledge": [],
-      "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
-    },
-    {
-      "id": "h6-2026-12-31-cpp-keep-w53-q4",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
@@ -78,29 +86,47 @@
       "estimatedMinutes": 1.0
     },
     {
-      "id": "h6-2026-12-31-cpp-keep-w53-q5",
-      "type": "多选",
+      "id": "h6-2026-12-31-cpp-keep-w53-q4",
+      "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1", "G2", "G4"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-31-cpp-keep-w53-q5",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G2",
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 8.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（cpp 学习线二轮巩固：回看已学范围、复看薄弱点）与节点目标自编；q2 片段已实测运行，未引用任何纸书原文，不冒充教材原题",
+    "basis": "依据任务当日 customSource 只读范围（cpp 学习线二轮巩固：回看已学范围、复看薄弱点）与节点目标自编；q1 的两条报错文本、q2 的三段程序、q4 的三段程序均用本机 g++ -std=c++17 -Wall -Wextra 实际编译运行取真实输出，未引用任何纸书原文，不冒充教材原题",
     "materials": null
   },
   "independentReview": {
-    "method": "q2 代码片段用 g++ -std=c++17 -Wall -Wextra 编译并运行，实际输出 3（int/int 向零取整，丢弃小数部分）；另用 Python 复核：Fraction(7,2)=3.5，int 除法 7//2=3（截断语义一致），确认正确项与三个干扰项数值错源（3.5 为浮点除法、4 为四舍五入误解、崩溃为除以 0 才发生）。其余各题按错误四分类（编译/链接/运行/逻辑）逐项复核。",
-    "result": "5 题答案与解析复核一致；q2 与实测输出一致（3）；四选项互异；单选 4 题、多选 1 题，与答案数一致；五题全部落在 cpp-067 已学范围（编译运行与错误类别）内",
+    "method": "q1 用 g++ -std=c++17 -Wall -Wextra 实编译取真实报错：漏分号时报 error: expected ',' or ';' before 'return'（退出码 1）；只有声明没有定义时报 undefined reference to `foo()' 与 collect2.exe: error: ld returned 1 exit status（退出码 1）。q2 把 7/2、−7/2、7%2 合成一个程序实跑，输出 3 −3 1、退出码 0，确认商向零取整（−7/2 = −3 而非向下取整的 −4）、余数 7%2 = 1。q4 三段分别实跑：甲（整数除零）无输出、退出码 −1073741676（0xC0000094）；乙（arr[5] 越界写）未观察到异常终止、打印 3、退出码 0；丙（if (x = 3) 赋值误写为比较）只有 warning: suggest parentheses around assignment used as truth value，输出 3、退出码 0。除零与越界写按 C++17 标准均属未定义行为，本机表现只是实现行为，未写成必然现象。",
+    "result": "5 题答案与解析复核一致；q1、q2、q4 的实测输出与解析逐项相符；四选项互异；单选 5 题与答案数一致；单选答案下标覆盖 0/1/2/3 四个位置；五题全部落在 cpp-067 已学范围（编译运行与错误类别）内。",
     "unverifiedFacts": [
       "cppreference 中文文档与入门教材的具体小节页码未核实，manifest 留空",
-      "不同平台对整数除法向零取整的规定一致（C++ 标准自 C++11 起明确商向零取整），输出 3 跨平台成立"
+      "不同平台对整数除法向零取整的规定一致（C++ 标准自 C++11 起明确商向零取整），输出 3 跨平台成立",
+      "整数除零与数组越界写在本机的具体表现（异常终止或否）依实现而定，题面只问行为类别、未把本机表现写成必然结果"
     ]
   },
   "prewritten": true,

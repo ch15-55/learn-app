@@ -4,8 +4,8 @@
   "taskId": "h6:english-vocabulary#keep#2027-W25",
   "assessmentId": "assess-h6-2027-06-25-english-vocab-keep-w25-v1",
   "nodeId": "english-129",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本任务为词汇学习线二轮巩固（周保持）的第28份同节点稿，档位循环回第3档「典型错误辨析」但素材全新：只测拼写相邻易混词对（quite/quiet、lose/loose）及及物性易混动词（rise/arise/raise），词表 K 与前 27 份稿无重合词。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二改稿）：五题全部由「给一句问词义」改为「给多语境证据作互斥判断」——q1 改为 quite/quiet 在两句中的词性与词义对照；q2 改为 quiet 在形容词、动词、名词三种句法位置上的跨词性判定；q3 改为 lose 三个义项（丢失／迷失方向／输掉比赛）的边界判定，并改为一真一误共两答的多选；q4 改为 loose 的表语位置与比较级 looser 的状态描述，并修掉原解析「-ose 前无 o 双写」的病句，改为「loose 比 lose 多一个 o」；q5 改为 rise／arise 不及物与 raise 及物的三分，并改为一真一误共两答的多选。materials.sharedText 扩为 11 条自编语境句，补上原卷缺失的 raise 与 quiet 的动词/名词用法证据，使每题都能在给定文本内唯一推出答案。难度与用时按本轮实际判定重写。",
   "scope": {
     "fingerprint": "d63d7c14f3e4",
     "scopeVersion": "v1",
@@ -27,77 +27,100 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能区分 quite（副词「相当」）与 quiet（形容词「安静的」）" },
-    { "id": "G2", "text": "能区分 lose（动词「丢失」）与 loose（形容词「松的」）" },
-    { "id": "G3", "text": "能凭及物性区分 rise（不及物「升高」）、arise（不及物「出现」）与 raise（及物「举起」）" },
-    { "id": "G4", "text": "能按二轮巩固要求复看薄弱点与已有错题，不编造错题、不升级三轮" }
+    {
+      "id": "G1",
+      "text": "能区分 quite（副词「相当」）与 quiet（形容词「安静的」）"
+    },
+    {
+      "id": "G2",
+      "text": "能区分 lose（动词「丢失」）与 loose（形容词「松的」）"
+    },
+    {
+      "id": "G3",
+      "text": "能凭及物性区分 rise（不及物「升高」）、arise（不及物「出现」）与 raise（及物「举起」）"
+    },
+    {
+      "id": "G4",
+      "text": "能按二轮巩固要求复看薄弱点与已有错题，不编造错题、不升级三轮"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-06-25-english-vocab-keep-w25-q1",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-25-english-vocab-keep-w25-q2",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-25-english-vocab-keep-w25-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-06-25-english-vocab-keep-w25-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
     },
     {
       "id": "h6-2027-06-25-english-vocab-keep-w25-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3", "G4"],
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 7.0,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；词表 K（quite/quiet/lose/loose/rise/arise 六条语境句）为自编，非用户当日真题文章与个人词表",
+    "basis": "依据任务当日 customSource 只读范围（词汇学习线二轮巩固：复看薄弱点和已有错题）与节点目标自编；词表 K 扩为 11 条自编语境句（quite/quiet×3/lose×3/loose/rise/arise/raise），为自编材料、非真题原文、非用户当日真题文章与个人词表",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复核易混词对：q1 核对 quite 修饰 long 的程度副词位置，并用「路长→带水」因果排除 quiet；q2 核对 be＋形容词表语结构排除副词/动词/名词；q3 核对 lose＋key＋后果句排除 loose 的形容词义与「输掉」「松开」；q4 核对 is 后表语位＋screw 主语排除 lose 动词义；q5 核对 rise/arise 均不及物、raise 及物的三分，错误项「都可带宾语」由 arise 不接宾语证伪。五题共用词表 K。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；正确项下标覆盖 0/1/2/3 四个位置；五题全部落在当日「二轮巩固 · 词汇」范围内",
+    "method": "逐题独立复核英语用法：q1 核对 quite long 的 quite 是否副词、be quiet 的 quiet 是否形容词表语；q2 核对 quiet the room 的动词用法与 in the quiet of the early morning 的名词用法是否成立；q3 核对 lose the key（实物）、lose his way（方向）、lose the match（竞技对象）三个义项的宾语限制；q4 核对 is loose 的表语位与 looser 的比较级用法，并核对「loose 比 lose 多一个 o」这一拼写说明；q5 核对 rise／arise 在句中不带宾语、raise her hand 带宾语 her hand。五个选项中的每个错因都回到具体句子验证过（代入后句子是否成立、位置是否允许该词性），未使用任何外部真题或词表成员身份作为判据。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 3 题、多选 2 题与答案数一致；单选答案下标覆盖 0/2/3 三个位置；五题全部落在当日「二轮巩固 · 词汇」范围内，且每题都能在给定的 11 条自编语境句内定位文本证据。",
     "unverifiedFacts": [
       "黄皮书具体页码与真题文章未核实，manifest 留空",
       "本周实际已学词目与已有错题以用户复习记录为准，本稿按巩固任务通用方法设计，不指定具体错题"

@@ -4,8 +4,8 @@
   "taskId": "h6:cs-122#0",
   "assessmentId": "assess-h6-2026-12-09-cs-122-s0-v1",
   "nodeId": "cs-122",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「子网」小节，题稿按同节点第 1 份的角度档位定位为「定义与要素」，只测 IPv4 地址构成（针对 pitfalls「IPv4 为 128 位」误判）、子网掩码定义、借位划分公式、全 0/全 1 地址含义与一次按位与求网络地址，不测 CIDR 聚合、分片与转发（后续小节）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二改稿）：五题全部实质改写至中等及以上——q1 由「IPv4 地址有多少位」改为由掩码二进制数出 1 的个数、算借位数与主机位数（32 位这一事实成为解题工具而非答案）；q2 由掩码定义复述改为一次真实按位与（66 AND 11000000 = 01000000 = 64）；q3 由公式复述改为同时满足「子网数 ≥ 14、每子网可用主机 ≥ 100」两个约束求最少借位；q4 由全 0/全 1 含义复述改为在 /26 的具体地址集合中判定两个特殊地址的身份；q5 按同节点知识点库换数据并升级为含广播地址与可用主机数的多步单选。四选项按内容重新排序，答案位置覆盖 0/1/2/3；难度与用时按本轮实际判定重写。",
   "scope": {
     "fingerprint": "632b0405098a",
     "scopeVersion": "v1",
@@ -27,78 +27,103 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "记住 IPv4 地址 32 位、由网络部分与主机部分构成（纠正 128 位误判）" },
-    { "id": "G2", "text": "掌握子网掩码定义：1 对应网络部分、0 对应主机部分，按位与求子网地址" },
-    { "id": "G3", "text": "运用借位公式：借 n 位得 2ⁿ 个子网，每子网可用主机 2^(m−n)−2" },
-    { "id": "G4", "text": "分清主机号全 0（网络地址）与全 1（广播地址）的含义及不可分配的原因" },
-    { "id": "G5", "text": "按「掩码定块大小、地址对齐块边界」求出具体 IP 所在子网的网络地址" }
+    {
+      "id": "G1",
+      "text": "记住 IPv4 地址 32 位、由网络部分与主机部分构成（纠正 128 位误判）"
+    },
+    {
+      "id": "G2",
+      "text": "掌握子网掩码定义：1 对应网络部分、0 对应主机部分，按位与求子网地址"
+    },
+    {
+      "id": "G3",
+      "text": "运用借位公式：借 n 位得 2ⁿ 个子网，每子网可用主机 2^(m−n)−2"
+    },
+    {
+      "id": "G4",
+      "text": "分清主机号全 0（网络地址）与全 1（广播地址）的含义及不可分配的原因"
+    },
+    {
+      "id": "G5",
+      "text": "按「掩码定块大小、地址对齐块边界」求出具体 IP 所在子网的网络地址"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-09-cs-122-s0-q1",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-09-cs-122-s0-q2",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-09-cs-122-s0-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-09-cs-122-s0-q4",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-09-cs-122-s0-q5",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G5"],
+      "currentGoals": [
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
+      "difficulty": 2,
       "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 9.5,
   "source": {
     "type": "自编",
-    "basis": "依据任务当日 customSource 只读范围（「4.2 IPv4」中「子网」小节讲解与例题）与节点目标自编；本稿为 cs-122 节点第 1 份稿；未引用任何纸书原文，不冒充王道原题或真题",
+    "basis": "依据任务当日 customSource 只读范围（「4.2 IPv4」中「子网」小节讲解与例题）与节点目标自编；本稿为 cs-122 节点第 1 份稿；第 2 版五题的数值与地址全部自编并用 Python ipaddress 复算，未引用任何纸书原文，不冒充王道原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "q1～q4 逐项概念复核（32 位构成、掩码 0/1 含义与按位与、借位指数公式、全 0/全 1 地址含义，各干扰项均有具体错因，q1 直接针对节点 pitfalls「IPv4 地址 128 位」误判设错）。q5 用 Python ipaddress 模块复算：ip_network('192.168.10.100/26') 得 network=192.168.10.64、broadcast=192.168.10.127、可用主机 62；干扰项来源复算：192.168.10.0=按 /24 计算、192.168.10.96=按 /27 计算、192.168.10.127=广播地址当网络地址。",
-    "result": "5题答案与解析复核一致；四选项互异；均为单选，与答案数一致；五题全部落在当日「子网」小节范围内，正确项下标覆盖 1/3/0/3/1",
+    "method": "五题全部用 Python ipaddress 复算：ip_network('172.16.0.0/27') 得 27 个 1、借 11 位、2¹¹=2048 个子网、主机位 5 位；ip_network('10.20.30.66/26') 得 network=10.20.30.64、broadcast=10.20.30.127，66 AND 11000000 = 01000000 = 64；ip_network('192.168.8.83/26') 得 192.168.8.64/127、可用主机 62，块大小 2⁶=64；ip_network('172.20.7.219/28') 得 172.20.7.208/223、可用主机 14。q3 的两个约束用整数枚举复算：n=3 时 2³=8<14 不行、n=4 时 2⁴=16≥14 且 2¹²−2=4090≥100 同时成立、n=7 时 2⁷=128 与 2⁹−2=510 虽满足但不是最少借位。每个数值型错项都把错因当计算题做了一遍，确认算出的数正好等于选项上的值。",
+    "result": "5 题答案与解析复核一致；四选项互异；均为单选，与答案数一致；单选答案下标覆盖 0/1/2/3 四个位置；五题全部落在当日「子网」小节范围内；各题长度泄答比值均在 1.6 以内。",
     "unverifiedFacts": [
       "王道指南「子网」小节在纸书中的准确段落划分与课后习题题号未逐题核实，manifest 留空",
       "q3 中「全 1、全 0 子网号是否可用」因版本而异，本稿避开该争议、只考借位后的数量关系"

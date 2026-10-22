@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-080#r2",
   "assessmentId": "assess-h6-2026-12-29-cpp-080-r2-v1",
   "nodeId": "cpp-080",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本稿按「角度档位2·适用条件与前提」分工，只测大 O 的化简前提与含义边界、线性扫描误判纠正、倍增循环计数与量级比较；素材与同节点基础稿（h6-2026-12-09-cpp-080-s0，双层 n×n 示例）不重复。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二改稿）：q1 由「给定 3n+5 求大 O」改为四条不同阶的表达式（3n+5、n²+2n+7、2^(n+1)、n log₂ n + 100）逐条化简并说清丢掉了什么；q2 由「单层扫描即 O(n)」改为三段循环（线性遍历、嵌套双层、规模减半）分别判级，脱离节点易错点核对句的原句复述；q4 保留原题并做两处加固：n 由 16 改为 17（答案由 4 变 5，使「4 次」与「5 次」两说更具迷惑性），并在题干补「（C++17）」固定标准版本、解析补 ⌊log₂(n−1)⌋+1 的通式；q3、q5 内容与难度均达标，按规范保留不动。难度与用时按本轮实际判定重写。",
   "scope": {
     "fingerprint": "2d4922a28dc9",
     "scopeVersion": "v1",
@@ -27,39 +27,57 @@
     "pageNote": "页码待核实，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "知道大 O 化简前提：忽略常数因子与低阶项（3n+5 记作 O(n)）" },
-    { "id": "G2", "text": "知道大 O 是 n 充分大时的增长上界，不是精确次数" },
-    { "id": "G3", "text": "会判线性扫描为 O(n)，纠正「总为 O(1)」误判" },
-    { "id": "G4", "text": "会数 i 倍增循环的次数（对数级）并用量级比较算法" }
+    {
+      "id": "G1",
+      "text": "知道大 O 化简前提：忽略常数因子与低阶项（3n+5 记作 O(n)）"
+    },
+    {
+      "id": "G2",
+      "text": "知道大 O 是 n 充分大时的增长上界，不是精确次数"
+    },
+    {
+      "id": "G3",
+      "text": "会判线性扫描为 O(n)，纠正「总为 O(1)」误判"
+    },
+    {
+      "id": "G4",
+      "text": "会数 i 倍增循环的次数（对数级）并用量级比较算法"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-12-29-cpp-080-r2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-29-cpp-080-r2-q2",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-29-cpp-080-r2-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
@@ -70,34 +88,39 @@
       "id": "h6-2026-12-29-cpp-080-r2-q4",
       "type": "单选",
       "mode": "执行",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-29-cpp-080-r2-q5",
       "type": "多选",
       "mode": "推断",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     }
   ],
-  "totalEstimatedMinutes": 5.0,
+  "totalEstimatedMinutes": 8.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（回看「复杂度与基础结构」的适用条件和易混点，配套强化或综合练习）与节点目标（渐进记号、时间空间权衡）自编；未引用纸书原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 复算数值类判断：3n+5 化简取舍、线性扫描 n 次、倍增序列 i=1,2,4,8 满足 i<16 共 Fraction(4,1)=4 次、16→64 与 8²/4²=Fraction(4,1) 对照；并用 g++ -std=c++17 -Wall -Wextra 实编译运行 q4 程序，实际输出 4。量级表述按通行教材语义逐条核对（上界、忽略常数、小规模不承诺）。",
-    "result": "q4 实测输出 4 与复算一致；5 题答案与解析一致；四选项互异；单选 4 题、多选 1 题与答案数一致；五题全部落在二轮「适用条件与易混点」范围内，与基础稿的双层 n×n 示例素材无重复",
+    "method": "q4 用 g++ -std=c++17 -Wall -Wextra 实际编译运行（n=17），输出 5、退出码 0，并复算取值序列 1、2、4、8、16 共 5 次满足 i<17、通式 ⌊log₂(n−1)⌋+1 在 n=15/16/17/18 时分别为 4/4/5/5。q1、q2 的阶按「取最高阶项、丢系数与低阶项」逐条独立判定：3n+5→O(n)、n²+2n+7→O(n²)、2^(n+1)=2·2ⁿ→O(2ⁿ)、n log₂ n+100→O(n log n)；三段循环的执行次数分别数得 n、n×n、约 log₂ n 轮。逐项复算三个错源：甲在 n=1000000 时为 3000005 而非常数项 5；负数整除向零取整得 −3 而非向下取整的 −4；乙的外层 n 次乘以内层 n 次即 n²。",
+    "result": "5 题答案与解析复核一致；q4 实测输出 5 与复算一致；四选项互异；单选 4 题、多选 1 题与答案数一致；单选答案下标覆盖 0/2/3 三个位置；五题全部落在二轮「适用条件与易混点」范围内，与基础稿的双层 n×n 示例素材无重复。",
     "unverifiedFacts": [
       "自选入门教材的具体版次与页码未核实，manifest 留空",
       "「排序加扫描找重复」的增长量级（排序 O(n log n)）在题中只作定性对照，未展开证明"
