@@ -4,8 +4,8 @@
   "taskId": "h6:politics-145#0",
   "assessmentId": "assess-h6-2027-07-02-politics-145-s0-v1",
   "nodeId": "politics-145",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「商品二因素」1 段，题稿只测二因素名称、价值本质、使用价值属性、二者统一关系与交换价值，不测价值规律、货币与资本等后续目标。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写（phase2-rewrite-50 第 2/2 片）：五题全部重写为「用二因素去判定具体材料」的应用题，不再以教材原句再认为题（旧题 q1 问二因素名称、q2 问价值定义、q3 问使用价值属性、q4 问统一体与承担者、q5 为三真一假多选）。q1 以自用粮食与市场棉花判定二因素是否齐备；q2 以同一商品的三重身份（交换价值、价格、价值）判三层关系；q3 以牛奶营养标注判自然属性与社会属性的分界；q4 以废品与合格品判「劳动投入」与「劳动被社会承认」的差别及承担者方向；q5 以 1 只羊换 2 把斧头判同质价值与交换比例的决定因素。五题答案键按内容重排，各不相同（[0,1]、[1,3]、[0,2]、[0,3]、[1,2]），难度下限由 1 提升到 2；范围仍严格限定在当日只读的「商品二因素」段，未引入价值规律、货币与资本等内容。",
   "scope": {
     "fingerprint": "64533a0a73d2",
     "scopeVersion": "v1",
@@ -35,47 +35,47 @@
   "questions": [
     {
       "id": "h6-2027-07-02-politics-145-s0-q1",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": ["G1", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-02-politics-145-s0-q2",
-      "type": "单选",
+      "type": "多选",
       "mode": "概念",
       "currentGoals": ["G2", "G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-07-02-politics-145-s0-q3",
-      "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G3"],
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": ["G3", "G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-02-politics-145-s0-q4",
-      "type": "单选",
-      "mode": "概念",
+      "type": "多选",
+      "mode": "推断",
       "currentGoals": ["G3", "G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-02-politics-145-s0-q5",
@@ -85,19 +85,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（政治经济学基础「商品二因素」1 段）与节点目标自编；未引用教材原文整段，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题按政治经济学通行教材表述复核：二因素名称、价值定义（无差别人类劳动的凝结）、使用价值的自然属性与承担者地位、价值—交换价值—价格三层关系；q4 选项文字按承担关系方向逐字核对，确认正确项为「使用价值承载价值」方向；q5 逐项判定，确认「交换价值与劳动无关」与价值定义矛盾。无数值计算，无需 Fraction 复算。",
-    "result": "5 题答案与通行教材表述一致；四选项互异；单选 4 题、多选 1 题与答案数一致；错误项均对应明确错因（货币形式混作因素、劳动二重性混入、自然/社会属性互换、承担关系说反、去重条件缺失）；五题全部落在当日「商品二因素」范围内",
+    "method": "逐题按政治经济学通行教材表述复核，全部落在当日「商品二因素」范围内，未引入价值规律、社会必要劳动时间决定价值量、货币与资本等后续内容。q1 复核自用粮食（有使用价值、无价值）与市场棉花（两因素齐备）的判定依据；q2 复核价值—交换价值—价格三层的方向（交换价值是比例、其基础是价值；价格是价值的货币表现，价格变动不改变价值）与两处错项（价值由自然属性决定、交换价值即价值）；q3 复核营养标注落在使用价值一侧、去掉标注不改变商品身份、使用价值的承担者地位不等于价值量随醒目程度变化；q4 复核废品「有用但劳动未被社会承认」与「劳动投入≠价值形成」，并修掉旧 q4 选项「价值是使用价值的物质承担者，二者关系被颠倒表述」这一自指措辞；q5 复核「1 只羊换 2 把斧头」中同质价值是交换前提、比例由价值量决定，两处错项（交换价值是自然属性、有使用价值就必有比例）均不成立。四选项按内容逐一判真伪，与磁盘 answers 一致。",
+    "result": "5 题答案与通行教材表述一致；四选项互异；五题均为多选 2 项，与答案数一致；五题答案键各不相同（[0,1]、[1,3]、[0,2]、[0,3]、[1,2]）；正确项平均长 ÷ 错项平均长分别为 1.12、1.24、1.09、1.03、1.11，均 ≤ 1.6；难度下限已由 1 提升到 2",
     "unverifiedFacts": [
       "用户所选教材的年份版次与页码未核实，manifest 留空",
       "「商品二因素」小节在纸书中的准确段落划分以用户所购版本为准"

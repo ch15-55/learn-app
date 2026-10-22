@@ -4,8 +4,8 @@
   "taskId": "h6:math-030#0",
   "assessmentId": "assess-h6-2026-12-07-math-030-s0-v1",
   "nodeId": "math-030",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读第15讲「可降阶与高阶线性方程」中「降阶」小节，题稿只测三型降阶与带初值的求解，不测二阶常系数齐次与非齐次方程、解的结构定理、欧拉方程（同节其余内容）。",
+  "revision": 2,
+  "revisionNote": "阶段二第 2 轮实质改写（phase2-rewrite-50 第 1 片）：五题全部重写，考点与范围不变。q1 由「说出解法」改为「写出 y″=x²+1 的通解并逐项核对」，两次积分各产生一个独立常数（错项覆盖漏乘 1/3、只积一次、只写一个常数）；q2 由「复述降阶方法」改为「对方程 y″=y′/(x+1) 自行判型、令 p=y′ 降阶、解一阶方程再积分还原 y」，四个选项全部可算出精确值（3/2、2、5/2、0）；q3 由「复述换元名」改为「对 y″=y³ 用 p·dp/dy 降阶并用初值定常数，给出 (y′)² 与 y 的关系式」，四个选项为 (y⁴+1)/2、y⁴/2、(y⁴−1)/2、y⁴，每一条错因都能复算出该选项上的精确式子；q4 由「写出解的表达式」改为「求 y(1) 的值」，错项分别对应漏代 y(0)=0、只积一次、第二次积分系数算错；q5 由「多选列三条结论句」改为互斥的判型判断集合（四个方程中哪些能一次换元降为一阶），正确集合为两个、错项为同时含 x 与 y 的两类方程，解析按内容引用选项。难度由 1/2/2/1/2 改为 2/2/3/2/2，estimatedMinutes 重估后逐题之和等于 totalEstimatedMinutes=11.0；assessmentId、taskId、nodeId、scope.fingerprint 与题目 id 均未改动。仍不测二阶常系数齐次与非齐次方程、解的结构定理、欧拉方程（同节其余内容）。",
   "scope": {
     "fingerprint": "03b72034285b",
     "scopeVersion": "v1",
@@ -36,35 +36,35 @@
     {
       "id": "h6-2026-12-07-math-030-s0-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。档案 mastery/attempts/sessions/错题均为空，故零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-12-07-math-030-s0-q2",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G2"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-12-07-math-030-s0-q3",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": ["G3"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2026-12-07-math-030-s0-q4",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2026-12-07-math-030-s0-q5",
@@ -86,18 +86,18 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；预写稿，前序任务未确认完成，零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 5.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（第15讲 → 「可降阶与高阶线性方程」→「降阶」小节）与节点目标自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题独立复算（Python 3.13，中心差分校验二阶导数并逐条代入初值）：q4 对 y=x³+x 用二阶中心差分 h=1e-4 在 x=0.3、2.0 处得 1.800000、12.000000，与解析 y″=6x 的 1.8、12 一致，并核对 y′(0)=1、y(0)=0；同时核对 y=x³+1 的 y′(0)=0、y=3x²+x 的 y″=6、y=x³+x+1 的 y(0)=1，三者至少一条不满足；q2 按 p=y′ 时 y″=p′ 的换元核对，并指出 p·dp/dy 仅适用于缺 x 的情形；q3 由链式法则 y″=(dp/dy)(dy/dx)=p·dp/dy 核对；q1、q5 按积分次数与常数个数逐条判定。",
-    "result": "5题答案与解析复核一致：q1→[2]、q2→[0]、q3→[1]、q4→[3]、q5→[0,1,2]；四选项互异；单选4题覆盖 0/1/2/3 四个位置，多选1题，与答案数一致；五题全部落在「降阶」小节范围内。",
+    "method": "逐题独立复算（Python 3.13，fractions.Fraction 精确有理数，不用浮点抽样）：q1 对 y″=x²+1 手算两次积分得 y=x⁴/12+x²/2+C₁x+C₂，再对四个候选表达式逐个求二阶导，得 x²+1、3x²+1、2x、x²+1，确认只有首个是通解（第四个虽满足方程但只含一个常数、不构成通解）；q2 令 p=y′ 得 p′=p/(x+1)，分离变量得 p=C(x+1)，用 y′(0)=1 定 C=1，再积一次得 y=x²/2+x，用 y(0)=0 定 C₂=0，复算 y(1)=3/2，并分别复算三条错因对应的 2、5/2、0；q3 令 p=p(y) 得 p·dp/dy=y³，积分得 p²=y⁴/2+2C，用 y(0)=1、y′(0)=1 定 2C=1/2，复算得 (y′)²=(y⁴+1)/2，并复算三条错因分别给出 y⁴/2、(y⁴−1)/2、y⁴；q4 两次积分并逐次代入两个初值得 y=x³+x，复算 y(1)=2 以及三条错因给出的 3、4、5/2；q5 按「右端缺 x 或缺 y」逐个判型，验证 y″=x·y′+1 与 y″=y·y′ 各能降为一阶方程，而 y″=x+y 与 y″=x·y+y′ 两条路线各留一个未知量。",
+    "result": "5 题答案与解析复核一致：q1→[0]、q2→[1]、q3→[2]、q4→[3]、q5→[0,1]；单选四题的答案下标覆盖 0/1/2/3 四个位置，多选一题两个正确项；四选项互异；五题全部落在「降阶」小节范围内，长度泄答比均在 1.6 以下。",
     "unverifiedFacts": [
       "张宇分册第15讲本小节的页码与例题编号未核实，manifest 留空",
       "「降阶」在纸书中的段落划分以用户所购版本目录为准",

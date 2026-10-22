@@ -4,7 +4,8 @@
   "taskId": "r6:2026-10-23:english-129:理解",
   "assessmentId": "assess-r6-2026-10-23-english-129-v1",
   "nodeId": "english-129",
-  "revision": 2,
+  "revision": 3,
+  "revisionNote": "阶段二实质改写（phase2-rewrite-50 第 2/2 片）：q1 由「同义替换」改为近义候选词与语境证据的比对（dependable 对 accurate/portable/current）；q2 逐字保留（阶段一判为中等以上估计通过，答案与三个错项的错因均成立，未改一字）；q3 由「单问 un- 的否定义」改为 un- 两个义项加 re-/mis- 对照的两真两假；q4 由「选方法名」改为对一批词表操作逐步判读的两真两假；q5 由「三真一假 + 学习建议」改为围绕「摘词要不要连同原句」同一维度的四项互斥判断，解析全部改为按内容引用选项。同步修正旧 review.md 中「unhappy 中的 un- 通常表示再次」这一与题面矛盾的表述。",
   "scope": {
     "fingerprint": "26a62f78d242",
     "scopeVersion": "v1",
@@ -57,9 +58,9 @@
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只测当日词表语境义（G1）。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.6
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只考当日词表语境义（G1）。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-23-english-129-q2",
@@ -70,53 +71,51 @@
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只测当日词表中的词性判断（G2）。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.55
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只考当日词表中的词性判断（G2）。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "r6-2026-10-23-english-129-q3",
-      "type": "单选",
+      "type": "多选",
       "mode": "词根",
       "currentGoals": [
         "G3"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只测当日词表中的 un- 词缀（G3）。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.55
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只考当日词表中的 un-/re-/mis- 词缀辨析（G3）。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-23-english-129-q4",
-      "type": "单选",
+      "type": "多选",
       "mode": "方法",
       "currentGoals": [
         "G4"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只测当日任务今天只做中的主动回忆步骤（G4）。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.6
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只考当日任务今天只做中的主动回忆步骤（G4）。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-23-english-129-q5",
-      "type": "多选",
-      "mode": "综合",
+      "type": "单选",
+      "mode": "语境积累",
       "currentGoals": [
-        "G1",
-        "G4",
         "G5"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题综合当日摘词积累、语境义与主动回忆（G1/G4/G5）。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.7
+      "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学。本题只考当日摘词时是否连同语境积累（G5）。",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.0,
+  "totalEstimatedMinutes": 9.0,
   "sharedMaterial": {
     "sharedTextId": "r6-2026-10-23-english-129-text-1",
     "sourceType": "自编词表",
@@ -134,20 +133,20 @@
     "materials": "见 sharedMaterial"
   },
   "independentReview": {
-    "method": "逐题回词表核对：每题在词表中标出依据句；确认题干关键词与词表句的对应；多选逐项独立判定；核对 un- 词缀含义与 records/content 词性判断；确认五题 materials.sharedText 完全一致且唯一",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题共用同一份词表且组关系明确；答案均可从词表原句及任务今天只读/只做原文得出",
+    "method": "逐题回词表核对：每题在词表中标出依据句；确认题干关键词与词表句的对应；多选逐项独立判定；q1 四个候选词逐个与冒号后的证据 “it has never failed during an important deadline” 比对（dependable 成立，accurate 讲的是精度、portable 讲的是便携、current 讲的是时间新旧，均与证据不符）；q2 保持原题不改（带宾语 the temperature 且与 writes 并列，判定动词第三人称单数）；q3 逐项判定 un- 的两个义项（否定、取消/去除）与 re-、mis- 的分工；q4 逐项判定提取型/输入型与「只补缺口」；q5 四项同处「摘词要不要连原句」这一维度，确认只有「连同原句一起抄」成立。确认五题 materials.sharedText 完全一致且唯一，q2 与改写前快照逐字一致。",
+    "result": "5 题答案与解析复核一致；四选项互异；单选 3 题、多选 2 题（各 2 项），与答案数一致；五题共用同一份词表且组关系明确；答案均可从词表原句及任务今天只读/只做原文得出；q2 未改动一字",
     "unverifiedFacts": [
       "当日真题文章原文未提供，本稿以自编词表替代，未冒充真题",
       "个人词表内容未提供，本稿未按真实个人词表命题"
     ]
   },
+  "prewritten": true,
+  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
   "binding": {
     "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
     "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
     "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用；若后续提供真题文章与个人词表，应据原文重命题并升 revision",
     "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
   },
-  "prewritten": true,
-  "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
-  "revisionNote": "本次仅压缩小测预计用时（15 分钟任务由 4.4 分钟压到 3.0 分钟，逐题等比例缩放），题目内容、选项与答案均未改动。"
+  "revisionNote": "阶段二实质改写（phase2-rewrite-50 第 2/2 片）：q1 由「同义替换」改为近义候选词与语境证据的比对（dependable 对 accurate/portable/current）；q2 逐字保留（阶段一判为中等以上估计通过，答案与三个错项的错因均成立，未改一字）；q3 由「单问 un- 的否定义」改为 un- 两个义项加 re-/mis- 对照的两真两假；q4 由「选方法名」改为对一批词表操作逐步判读的两真两假；q5 由「三真一假 + 学习建议」改为围绕「摘词要不要连同原句」同一维度的四项互斥判断，解析全部改为按内容引用选项。同步修正旧 review.md 中「unhappy 中的 un- 通常表示再次」这一与题面矛盾的表述。"
 }

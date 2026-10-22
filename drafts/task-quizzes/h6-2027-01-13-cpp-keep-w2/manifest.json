@@ -4,8 +4,8 @@
   "taskId": "h6:cpp#keep#2027-W2",
   "assessmentId": "assess-h6-2027-01-13-cpp-keep-w2-v1",
   "nodeId": "cpp-067",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮巩固）；本稿为同节点第 4 份，按角度档位考「数值/过程追踪」：追踪编译运行各阶段顺序、文件形态变化与程序取值流，不重复前几份稿的定义复述与场景问答角度。",
+  "revision": 2,
+  "revisionNote": "阶段二实质改写（phase2-rewrite-50 第 2/2 片）：五题全部重写，全部由 g++ -std=c++17 -Wall -Wextra 真编译真运行核对过输出。q1 由「流水线顺序复述」改为「有声明无定义时报 undefined reference，错误落在哪个阶段」，本机实测链接期报错原文；q2 由「读两个整数做一次乘法」改为三段取值追踪（加法、三目、前置/后置自增），实测输出 7 4 8；q3 由「读两个整数做一次减法」改为整数除法/取余/显式类型转换三字段追踪，实测输出 1 2 1.5，与 q2 不再同模板；q4 由「三段形态复述」改为按两条真实命令推断目录实况，实测记录了 -c 之后与完整编译之后的文件清单；q5 由「三真一假」改为产物可再生性与备份取舍的互斥判断。难度下限问题（原先五题 difficulty=1）一并改正为 2。",
   "scope": {
     "fingerprint": "f46e4d0bb5aa",
     "scopeVersion": "v1",
@@ -48,15 +48,15 @@
     {
       "id": "h6-2027-01-13-cpp-keep-w2-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "推断",
       "currentGoals": [
         "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-01-13-cpp-keep-w2-q2",
@@ -69,8 +69,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 3.0
     },
     {
       "id": "h6-2027-01-13-cpp-keep-w2-q3",
@@ -83,8 +83,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-13-cpp-keep-w2-q4",
@@ -96,33 +96,33 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-01-13-cpp-keep-w2-q5",
-      "type": "多选",
+      "type": "单选",
       "mode": "推断",
       "currentGoals": [
-        "G1",
-        "G4"
+        "G4",
+        "G1"
       ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 12.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource（本周回看本学习线已学范围、复看薄弱点和已有错题）与节点目标自编；未引用任何文档或教材原文，不冒充真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 g++ -std=c++17 -Wall -Wextra 编译并运行题中片段：加乘程序（输入「3 4」）实际输出 14；减法程序（输入两行 8、5）实际输出 3；前导空格输入「  3 4」同样得 14。另用 Python 复核 3+4=7、7×2=14、8-5=3。阶段顺序与文件形态按节点讲解逐项核对。",
-    "result": "q2 输出 14、q3 输出 3 与 g++ 实际运行一致；q1 阶段顺序、q4 产物形态、q5 逐项判定复核一致；四选项互异，单选 4 题、多选 1 题，与答案数一致；五题均落在节点已学范围",
+    "method": "全部代码均在本机 MinGW g++ 8.1.0 上以 g++ -std=c++17 -Wall -Wextra 真编译真运行，命令与输出记录如下。q1：只编译 main.cpp（helper 定义在 helper.cpp）→ 退出码 1，输出原文 undefined reference to `helper()' 与 collect2.exe: error: ld returned 1 exit status；两文件一起编译 → 退出码 0、输出 42；删掉声明另测一次 → error: 'helper' was not declared in this scope。q2：g++ -std=c++17 -Wall -Wextra 编译无 warning，运行输出 7 4 8。q3：同样编译无 warning，输入「6 4」输出 1 2 1.5。q4：在空目录里执行 -c（用 -o 指定输出以免落到仓库根）→ 目录出现 sum.cpp、sum.o（2115 字节）；再执行完整编译 → 出现可执行文件（56811 字节，Windows 下名为 sum.exe），输入 3 4 输出 7；sum.o 的头部字节为 64 86 09 00 … .text，非可读文本。另用 Python 3.14 精确整数运算复核 3+4=7、3>4 不成立取 b=4、a++ 取 3 而 ++b 为 5、6//4=1、6%4=2、6.0/4=1.5。",
+    "result": "5 题答案与实测输出一致；四选项互异；五题均为单选 1 项，与答案数一致；正确项平均长 ÷ 错项平均长分别为 1.15、0.94、1.10、1.34、1.43，均 ≤ 1.6；难度下限已由 1 提升到 2",
     "unverifiedFacts": [
       "cppreference 及所用入门教材的具体页码未核实，manifest 留空",
       "同节点其余日期题稿的具体题目内容以各稿文件为准"
