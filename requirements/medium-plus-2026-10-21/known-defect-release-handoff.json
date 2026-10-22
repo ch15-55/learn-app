@@ -21,15 +21,13 @@
    "headHash": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0",
    "assetDifficulty": 2,
    "assetAnswers": [
-    1
+    0
    ],
-   "assetHash": "8cf10a531a2809f97c4d181cd28c5901946a47f6169e03fc937e2389a95d1925",
+   "assetHash": "bdbb5af61ac07d9db575654ec6193ccbd16d360ddfdb8b75c24c54c758ae74a0",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": false,
-   "differingFields": [
-    "answers"
-   ],
-   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
   },
   {
    "questionId": "cs-128-a1",
@@ -135,14 +133,14 @@
    "sourceAnswers": [
     0
    ],
-   "sourceHash": "45cf9ae0f7b0eb8c28fe845f66b9a006173eedcd775a05150f697bd74ddec0e9",
+   "sourceHash": "367cf04537077df5b7ed93dc182cf4553633a3f4beae11217d5a6d79faf0748e",
    "headHash": "367cf04537077df5b7ed93dc182cf4553633a3f4beae11217d5a6d79faf0748e",
    "assetDifficulty": 1,
    "assetAnswers": [
     0
    ],
    "assetHash": "2d9977a482eec410de6a866ef8ef66885c23eb0af4f8814e188610e3802f2c33",
-   "sourceEqualsHead": false,
+   "sourceEqualsHead": true,
    "sourceEqualsAsset": false,
    "differingFields": [
     "difficulty",
@@ -151,7 +149,7 @@
     "options",
     "prompt"
    ],
-   "verdict": "源稿与资产不一致 → 需按源稿重建资产"
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "math-051-a3",
@@ -165,16 +163,13 @@
    "headHash": "fe5f74f85e78bd00c32b17bbca1b54ffe037e989750523f9568c051939fd317c",
    "assetDifficulty": 2,
    "assetAnswers": [
-    3
+    1
    ],
-   "assetHash": "54fb4a3692f001a98c7cffb48c045b4405720600fbf610cd8d20950eaf792915",
+   "assetHash": "fe5f74f85e78bd00c32b17bbca1b54ffe037e989750523f9568c051939fd317c",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": false,
-   "differingFields": [
-    "answers",
-    "explanation"
-   ],
-   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
   },
   {
    "questionId": "math-016-c3",
@@ -188,15 +183,13 @@
    "headHash": "2578ac631734a65d235c6b5be15c4538192516ce3c2c34766b5a386af18f220e",
    "assetDifficulty": 3,
    "assetAnswers": [
-    1
+    2
    ],
-   "assetHash": "10901e44d75297a911ddc25d0103239a5754b8dec9b00587d4dc52360d129b81",
+   "assetHash": "2578ac631734a65d235c6b5be15c4538192516ce3c2c34766b5a386af18f220e",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": false,
-   "differingFields": [
-    "answers"
-   ],
-   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
+   "sourceEqualsAsset": true,
+   "differingFields": [],
+   "verdict": "源稿与资产一致（该候选在两处均未复现）"
   },
   {
    "questionId": "math-014-q3",
@@ -234,17 +227,22 @@
    "sourceAnswers": [
     2
    ],
-   "sourceHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f",
-   "headHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f",
+   "sourceHash": "789d47ba88ec028a820bed61b7b94897c7de79e5df60b5571c35600aa1e3c99a",
+   "headHash": "789d47ba88ec028a820bed61b7b94897c7de79e5df60b5571c35600aa1e3c99a",
    "assetDifficulty": 2,
    "assetAnswers": [
     2
    ],
    "assetHash": "a4652db9f719c7f1ef814bf266a36f6627ad4ae030a7351cd79c42bae141e95f",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": true,
-   "differingFields": [],
-   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation",
+    "mode",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "math-039-c2",
@@ -254,17 +252,19 @@
    "sourceAnswers": [
     2
    ],
-   "sourceHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
-   "headHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
+   "sourceHash": "10804db60a529a74bc5b2f327279f0402a76a913b8e89dc8a75c2ad588b37791",
+   "headHash": "10804db60a529a74bc5b2f327279f0402a76a913b8e89dc8a75c2ad588b37791",
    "assetDifficulty": 3,
    "assetAnswers": [
     2
    ],
    "assetHash": "b5293a9d96d7ffb139b72fc7c13f5dbc074c3c20ef83987fe2888a9164040a35",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": true,
-   "differingFields": [],
-   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "math-039-c3",
@@ -274,17 +274,19 @@
    "sourceAnswers": [
     3
    ],
-   "sourceHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
-   "headHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
+   "sourceHash": "d965ac0812e58e79d730d8c4b62d66c01e40e719cf5a27c3933e3b837a48d10e",
+   "headHash": "d965ac0812e58e79d730d8c4b62d66c01e40e719cf5a27c3933e3b837a48d10e",
    "assetDifficulty": 3,
    "assetAnswers": [
     3
    ],
    "assetHash": "c1fb590b432fd70c055cc25435da0e8f99afb82b1560b1b38eda760ca8a4c6fa",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": true,
-   "differingFields": [],
-   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "math-064-q1",
@@ -469,17 +471,21 @@
    "sourceAnswers": [
     3
    ],
-   "sourceHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74",
-   "headHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74",
+   "sourceHash": "ed0b4cb9d4bf277c636fa2e0d37c4ddb0953cf68719ca841e295461f4fa56e26",
+   "headHash": "ed0b4cb9d4bf277c636fa2e0d37c4ddb0953cf68719ca841e295461f4fa56e26",
    "assetDifficulty": 3,
    "assetAnswers": [
     3
    ],
    "assetHash": "2b0e7211957038ae432a2115679713b19a7feead9e80ff6513549e5d39cb7b74",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": true,
-   "differingFields": [],
-   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "cs-113-q3",
@@ -488,11 +494,10 @@
    "sourceDifficulty": 2,
    "sourceAnswers": [
     0,
-    1,
     2
    ],
-   "sourceHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
-   "headHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
+   "sourceHash": "1484546a8b49cfdcf746026200b608b3804331422b96f7a21b85eb996684b437",
+   "headHash": "1484546a8b49cfdcf746026200b608b3804331422b96f7a21b85eb996684b437",
    "assetDifficulty": 2,
    "assetAnswers": [
     0,
@@ -501,49 +506,66 @@
    ],
    "assetHash": "3bbde5b0111689360c97b0f6ae8fc75d7a80874b037ebf7b869e105a3c7aa574",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": true,
-   "differingFields": [],
-   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "answers",
+    "explanation",
+    "mode",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "cpp-076-q1",
    "sourceFile": "drafts/quiz-rework/cpp/cpp-076.json",
    "knownDefect": "difficulty=1，check_quiz_rework FAIL",
-   "sourceDifficulty": 1,
+   "sourceDifficulty": 2,
    "sourceAnswers": [
-    2
+    0
    ],
-   "sourceHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
-   "headHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
+   "sourceHash": "86d78f83e8c2dcf01ff646b500752bb29e9d87ddde0eb2467c7e95e5def80126",
+   "headHash": "86d78f83e8c2dcf01ff646b500752bb29e9d87ddde0eb2467c7e95e5def80126",
    "assetDifficulty": 1,
    "assetAnswers": [
     2
    ],
    "assetHash": "a94036e1b617f70e65aa68b46cc44b9b18e9277c877951586582834110694fa2",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": true,
-   "differingFields": [],
-   "verdict": "源稿难度仍为 1（接入阻塞）→ 该缺陷在源稿**仍然存在**，需实质改写；资产与源稿同样陈旧"
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "answers",
+    "difficulty",
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "cpp-076-q2",
    "sourceFile": "drafts/quiz-rework/cpp/cpp-076.json",
    "knownDefect": "difficulty=1，check_quiz_rework FAIL",
-   "sourceDifficulty": 1,
+   "sourceDifficulty": 2,
    "sourceAnswers": [
     0
    ],
-   "sourceHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
-   "headHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
+   "sourceHash": "8a8bf27d7df09d2ee30a684403d7d11f48ac40773e7595382d391863b2ae5dab",
+   "headHash": "8a8bf27d7df09d2ee30a684403d7d11f48ac40773e7595382d391863b2ae5dab",
    "assetDifficulty": 1,
    "assetAnswers": [
     0
    ],
    "assetHash": "90cf76b7e57fa8139f04f5e4b3a28f40fc7e9184268f38dce8b2248bb65427bb",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": true,
-   "differingFields": [],
-   "verdict": "源稿难度仍为 1（接入阻塞）→ 该缺陷在源稿**仍然存在**，需实质改写；资产与源稿同样陈旧"
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "difficulty",
+    "explanation",
+    "options",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "cpp-076-a1",
@@ -553,17 +575,20 @@
    "sourceAnswers": [
     1
    ],
-   "sourceHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
-   "headHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
+   "sourceHash": "c0b5e7ce2b8d5df4e7271858f7a6e773a000ef88fd23a69ba965d8fa3f21605e",
+   "headHash": "c0b5e7ce2b8d5df4e7271858f7a6e773a000ef88fd23a69ba965d8fa3f21605e",
    "assetDifficulty": 2,
    "assetAnswers": [
     1
    ],
    "assetHash": "4d296b45d2204c327ef8a0d1b6e8cbe705b27b20efbef1a9386048d078f5dd04",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": true,
-   "differingFields": [],
-   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "cpp-076-q3",
@@ -574,8 +599,8 @@
     0,
     1
    ],
-   "sourceHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
-   "headHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
+   "sourceHash": "eb217a3b628268948fc87bad91c2b0e17fd7b6b432642b4c61710ea0a5168f29",
+   "headHash": "eb217a3b628268948fc87bad91c2b0e17fd7b6b432642b4c61710ea0a5168f29",
    "assetDifficulty": 2,
    "assetAnswers": [
     0,
@@ -583,9 +608,12 @@
    ],
    "assetHash": "98637290f7ee54789312df901923b91f56f395b289fe55714ddd2e963da14820",
    "sourceEqualsHead": true,
-   "sourceEqualsAsset": true,
-   "differingFields": [],
-   "verdict": "源稿与资产一致（该候选在两处均未复现）"
+   "sourceEqualsAsset": false,
+   "differingFields": [
+    "explanation",
+    "prompt"
+   ],
+   "verdict": "源稿已修好、资产仍是旧版 → 需按源稿重建资产"
   },
   {
    "questionId": "math-053-a2",
