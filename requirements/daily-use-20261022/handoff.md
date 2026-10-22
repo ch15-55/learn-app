@@ -1,8 +1,8 @@
 # 2026-10-22 日常使用收口交接
 
-代码提交 `061fb22e6cfbf5bbed759790bb3254c669cd3cab`，父提交 `d7e411b127f75d523d34796daa2723dee3861a97`。再往前是 `7289dccfcb4be5bed99049d9acd0340ca8d559a4`（D01–D03）和 `78030e9ab61269f3d9cd74e89f2dd06a6b58b3c3`（`task/fix-closure-20261022`，含 2.0.19 产品）。分支 `task/daily-use-20261022`。共享检出没有切换，仍是 `task/parallel-pdf-comfort` / `095a658727ce4d18db1e22f2f52ce844f776e9fd`。
+R1–R3 代码提交 `061fb22e6cfbf5bbed759790bb3254c669cd3cab`，父提交 `d7e411b127f75d523d34796daa2723dee3861a97`。交接提交 `565d9927ea315d4802b63fabee5f925dd342be7f`。再往前是 `7289dccfcb4be5bed99049d9acd0340ca8d559a4`（D01–D03）和 `78030e9ab61269f3d9cd74e89f2dd06a6b58b3c3`（`task/fix-closure-20261022`，含 2.0.19 产品）。分支 `task/daily-use-20261022`。C 轮的设备测试和本交接在同一次提交，父提交是 `565d992`。共享检出没有切换，仍是 `task/parallel-pdf-comfort`。R1 交接时读到的是 `095a658727ce4d18db1e22f2f52ce844f776e9fd`。C 轮写本文件时读到的是 `e2a03ca645b3f56fdd1df52d8f7cda7e4a32413c`（题目线文档）。
 
-本轮没有升版本，没有打新的正式包。正在安装或 `dist/YanXu.apk` 里的包仍是 2.0.19 / versionCode 62，SHA-256 `ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7`，来源 `48f42511c3b1e15391c16136ec45f75f29015bcc`。那个包不含 `7289dcc`，也不含 `061fb22`。无新正式包，设备待验。
+没有升版本，没有打新的正式包。正在安装或 `dist/YanXu.apk` 里的包仍是 2.0.19 / versionCode 62，SHA-256 `ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7`，来源 `48f42511c3b1e15391c16136ec45f75f29015bcc`。那个包不含 `7289dcc`，也不含 `061fb22`，也不含 C 轮测试。无新正式包。C 轮设备结果是混合工作区上的 debug，不是同包验收。
 
 ## D01–D03（上一轮，原始失败保留）
 
@@ -12,7 +12,7 @@
 | D02 | `BookEntryDeviceTest` 两例都在任务页和知识点标题出现后，等 `study-timer` 的 task 变成 `book-entry` 超时 | 产品，不是小节推进算法。夹具把计网任务放在开始日，开始日是数学日。实时顺延把没有日类型豁免的计网任务挪走 | 手工任务，以及已有作答或计时的任务，留在原日。计时服务先确认任务再写偏好 | 未改。仍要求真实按钮、任务身份、落盘游标和次日位置 | JVM：`manualOrStartedTaskStaysOnItsDayWhenDayKindDiffers` 在本轮混合工作区复跑仍通过。设备没有复跑 |
 | D03 | `RestoreFailureUiDeviceTest.restoreFailureClosesConfirmShowsReasonAndAllowsReselect` 点安全副本后 30 秒内没有「恢复备份？」 | 产品。预览走 `act()`，要等启动时的重排放开操作锁 | 预览和放弃预览不占操作锁。确认当时仍走 `actResult` | 未改。仍要求失败后确认框关闭、原因可见、可以再选 | 代码在 `7289dcc`。设备没有复跑 |
 
-这三条例没有删，没有 skip，没有把断言改成只看标题，也没有加超时。本轮没有跑它们。
+这三条例没有删，没有 skip，没有把断言改成只看标题，也没有加超时。R1 提交时没有跑它们。C 轮在混合工作区 debug 上复跑了原测试，断言没有改，结果见「C 轮设备边界」。
 
 D01 的完成仍先落盘，对话框仍先结束，重排仍在保存锁外面。本轮只把重排之后的异常收进 `settleScheduleAfterSave`。用户看到的失败句从「完成成功，排程待重试」改成「学习已保存、排程尚未更新」。这句不承诺稍后一定会补排。D02 的日类型例外没有再改。D03 的预览仍然不进操作锁；确认恢复改由协调器领取，不再用 `actResult` 包住 `restore`。
 
@@ -26,7 +26,7 @@ D01 的完成仍先落盘，对话框仍先结束，重排仍在保存锁外面�
 
 原始检查：上述 4 组，加上失败后可以再选、读取取消后回到空闲、就绪预览只交给调用方一次。`RestoreCoordinatorTest` 7 例，失败 0，错误 0，跳过 0。
 
-未跑：真 ZIP、安全副本、数据库回滚、附件是否还在、设备旋转、确认框。读取取消时删目录的动作在 `BackupManager.preview` 的 catch 里，本轮没有执行那个函数；测试只在 `load` 里模拟「取消则删掉未返回的暂存」。恢复失败后「原档案还在」沿用 `BackupManager.restore` 里已有的未提交回滚，本轮没有复跑。
+当时未跑：真 ZIP、安全副本、数据库回滚、附件是否还在、设备旋转、确认框。读取取消时删目录的动作在 `BackupManager.preview` 的 catch 里，这 7 例没有执行那个函数；测试只在 `load` 里模拟「取消则删掉未返回的暂存」。恢复失败后「原档案还在」沿用 `BackupManager.restore` 里已有的未提交回滚，这 7 例没有复跑。C 轮用真实 ZIP 补了设备，见「C 轮设备边界」。
 
 ## R2 无效切换必须留下旧计时
 
@@ -38,7 +38,7 @@ D01 的完成仍先落盘，对话框仍先结束，重排仍在保存锁外面�
 
 原始检查：`TimerSwitchTest` 5 例，失败 0，错误 0，跳过 0。读的是 `LearningSession` 行，不是 `prefs.task`，也不是页面秒数。
 
-未跑：真实 `StudyTimerService`、通知、Room 里的任务状态。测试把已完成/已删除/已延期直接传成 `Ended`，没有打开数据库。`startForeground` 仍在判定之前调用；停止时会 `stopForeground`。有没有闪过一条通知，JVM 看不到。跨午夜和重启恢复沿用原来的 `sessionSlices` / `timerResume`，这 5 例没有重跑 `SessionClockTest`。
+当时未跑：真实 `StudyTimerService`、通知、Room 里的任务状态。测试把已完成/已删除/已延期直接传成 `Ended`，没有打开数据库。`startForeground` 仍在判定之前调用；停止时会 `stopForeground`。有没有闪过一条通知，JVM 看不到。跨午夜和重启恢复沿用原来的 `sessionSlices` / `timerResume`，这 5 例没有重跑 `SessionClockTest`。C 轮补了真实服务，见「C 轮设备边界」。跨午夜和重启仍未跑。
 
 ## R3 异步重排必须能够失败
 
@@ -50,17 +50,17 @@ D01 的完成仍先落盘，对话框仍先结束，重排仍在保存锁外面�
 
 原始检查：`ScheduleFinishTest` 6 例，失败 0，错误 0，跳过 0。
 
-未跑：真实 `repo.plan`、对话框、数据库里的完成/成绩/书签。测试里的「恰好一次」是函数外面的计数器，不是表读回。
+当时未跑：真实 `repo.plan`、对话框、数据库里的完成/成绩/书签。测试里的「恰好一次」是函数外面的计数器，不是表读回。C 轮用真实确认入口读了表，见「C 轮设备边界」。注入的 plan 失败不是把整个 `repo.plan` 再跑一遍。
 
 ## 覆盖计数
 
 | 项 | 应覆盖 | 实跑 | 遗漏 |
 |---|---|---|---|
-| R1 四组交错 | 4 | 7 个测试，4 组都在 | 真 ZIP、回滚、设备旋转、确认框。模拟交错 7，设备 0，真实恢复 0 |
-| R2 三组加暂停 | 4 | 5 | 前台服务、通知、任务状态的数据库读取、重启和跨午夜。模拟账本 5，设备 0，真实服务 0 |
-| R3 三组，外加快照/小组件 | 5 | 6 | 真实 plan、对话框、完成/成绩/书签的表。模拟 6，设备 0 |
-| D01–D03 设备类 | 3 个类 | 0 | 三个类都没有跑。断言没有改 |
-| `ScheduleR217JunitTest` | 原有 12 例复跑 | 12，失败 0，错误 0，跳过 0 | 仍是混合工作区上的 debug 单测 |
+| R1 四组交错 | 4 | JVM 7。设备 ZIP 4，旋转 1 | JVM 是模拟对象。设备见 C 节，不是这 7 例的重复计数 |
+| R2 三组加暂停 | 4 | JVM 5。设备服务 3 | JVM 不打开数据库。设备见 C 节。重启和跨午夜没有跑 |
+| R3 三组，外加快照/小组件 | 5 | JVM 6。设备完成 4 | JVM 的「恰好一次」是函数外计数。设备读的是表。小组件失败是另一次调用 |
+| D01–D03 设备类 | 3 个类、5 例 | 4 通过，1 失败 | 断言没有改。失败是重选没点到预览，见 C 节 |
+| `ScheduleR217JunitTest` | 原有 12 例复跑 | 12，失败 0，错误 0，跳过 0 | 仍是混合工作区上的 debug 单测。C 轮没有再跑 |
 
 ## 同包证据
 
@@ -72,8 +72,9 @@ D01 的完成仍先落盘，对话框仍先结束，重排仍在保存锁外面�
 | `TimerSwitchTest` | 5 例，失败 0，错误 0，跳过 0 | 同上目录的 `TEST-cn.yanxu.study.engine.TimerSwitchTest.xml` |
 | `ScheduleFinishTest` | 6 例，失败 0，错误 0，跳过 0 | 同上目录的 `TEST-cn.yanxu.study.ui.ScheduleFinishTest.xml` |
 | `ScheduleR217JunitTest` | 12 例，失败 0，错误 0，跳过 0 | 同上目录的 `TEST-cn.yanxu.study.engine.ScheduleR217JunitTest.xml`。JDK Temurin 17 |
-| D01、D02、D03 设备用例 | 未复跑 | 没有新的 release 包 |
-| 真机、TalkBack、Android 16、真实学习速度 | 没有执行 | 待验 |
+| 四个新设备类 | 12 例通过，失败 0 | 混合工作区 debug。日志 `build/daily-use-20261022/instrument-c6.txt`。不是 2.0.19，也不是同包 |
+| D01、D02、D03 设备用例 | 5 例里 4 通过，1 失败 | 同上目录 `instrument-c-rerun.txt`。没有新的 release 包 |
+| 真机、TalkBack、Android 16、真实学习速度、force-stop | 没有执行 | 未验。Activity recreate 不能当成 force-stop |
 
 `git_backup_check.py` 对这次代码提交的暂存快照是 `problems=0`。它拿独立 index 和当前检出的 `095a658` 比较，所以文件数是 358，不是这次相对父提交的 10 个文件。相对 `d7e411b` 的路径就是上面新增的三个生产文件、三个测试、三处原文件和 `ownership.md`。
 
@@ -97,10 +98,48 @@ D01 的完成仍先落盘，对话框仍先结束，重排仍在保存锁外面�
 2. 填实际题号和书签，点一次「确认并完成」。应看到「学习已记录」。若排程失败，应看到「学习已保存、排程尚未更新」，这项仍在已完成里，再点一次不应多出一条完成。
 3. 我的 → 数据与备份，先选一个大备份再马上选一个小备份，确认框应是后选的那份。取消后原任务还在。恢复进行中按返回，应说明还不能取消，并且不会清掉正在用的暂存。
 
+## C 轮设备边界
+
+这一轮没有重写 `RestoreCoordinator`、`TimerSwitch`、`ScheduleFinish`。生产上只在 `StudyViewModel` 加了五个测试注入：`restoreBeforeRun`、`schedulePlanOverride`、`scheduleRetryOverride`、`scheduleStateOverride`、`scheduleWidgetOverride`。生产保持 null，确认仍调用 `backups.restore`，重排仍调用 `repo.plan`、重试标记、快照和小组件。`BackupManager`、`LiveSchedule`、`MeScreen`、`NavigationTest`、`BookEntryDeviceTest`、`RestoreFailureUiDeviceTest` 都没有改。
+
+设备是 `emulator-5770`，AVD `yanxu-comprehensive-20261022`。安装的是本槽 `build/daily-use-20261022` 的 debug 与 androidTest。编译的是共享工作区当时的脏树，里面还有排程线和题目线未提交的文件。这是接线检查，不是发行候选，也不能用来证明 2.0.19。没有卸载，没有清库。两次仪器运行之间才 force-stop。测试里的「重开」是 `ActivityScenario.recreate()`，读的是同一个进程里的 `app.repository`。这不是 force-stop，也不是新建 Repository。
+
+`instrument-c.txt` 到 `instrument-c5.txt` 是夹具和点击方式没配对时的失败日志，不能当成通过。通过的四个新类只认 `instrument-c6.txt`：Time 158.947，`OK (12 tests)`。旧三类只认 `instrument-c-rerun.txt`：Time 165.309，Tests run 5，Failures 1。
+
+| 类 | 方法数 | 结果 | 读到了什么 |
+|---|---|---|---|
+| `DailyUseRestoreZipDeviceTest` | 4 | 通过 | 真实 `BackupManager` 导出、预览、恢复。合成 ZIP、PDF、JPEG。A 先选、B 后选且 A 迟到，迟到的暂存被丢掉。取消后迟到结果不重开确认框。恢复中取消或另一次预览不删正在用的暂存。失败后原数据库和附件还在，可以再选 |
+| `DailyUseRestoreRotationDeviceTest` | 1 | 通过 | 真实返回键 `KEYCODE_BACK` 在恢复中得到「不能取消」，暂存还在。另一次预览出现过自己的暂存，结束后只剩被领取的那份。recreate 之后再点确认不会第二次恢复。放开门闩后恢复次数仍是 1，库里是状态 B，题图能解码 |
+| `DailyUseTimerServiceDeviceTest` | 3 | 通过 | 真实前台服务和任务表。无效 B（已完成、已删除、已延期）留下 A 的会话 ID，秒数跨过两次实际落盘还在涨。合法 B 只切一次。暂停后再进不把停掉的间隔加进任一行。通知 id 3。界面秒数和库相差不超过一个落盘周期 |
+| `DailyUseCompletionDeviceTest` | 4 | 通过 | 点确认后，成绩、完成、书签各一条。注入的 plan 失败和重试标记写入失败之后，学习记录仍在，没有未处理异常，recreate 能读回。快照失败、小组件失败不写成排程未更新。`CancellationException` 不写 `schedule-retry` |
+| `NavigationTest` | 1 | 通过 | 原断言。看到「学习已记录」，没有改成只看标题 |
+| `BookEntryDeviceTest` | 2 | 通过 | 原断言。任务身份、落盘游标、次日位置 |
+| `RestoreFailureUiDeviceTest.timerNotPausedKeepsPreviewValidAndDoesNotStartRestore` | 1 | 通过 | 原断言 |
+| `RestoreFailureUiDeviceTest.restoreFailureClosesConfirmShowsReasonAndAllowsReselect` | 1 | 失败 | 第 337 行重选最初那份安全副本时，30 秒内没有「恢复备份？」。见下面。没有改断言 |
+
+完成测试里，小组件失败不是同一次按钮。按钮那次注入的是快照失败；快照会先抛，到不了小组件。小组件失败是随后另一次 `refreshScheduleAfterSave`，plan 用空的成功 lambda。`SCHEDULE_PENDING_NOTICE` 只在 `ScheduleFinish.Pending` 或外层非取消异常时出现，不单独说明重试标记写没写上。`Pending(false)` 只表示这次没写下重试标记。
+
+计时和旋转夹具必须用不同的 `kind`。`LearningTask` 对 `(date, nodeId, kind)` 有唯一索引，同一种类会挤成一行，后面的 id 根本不在表里。缺行时服务走 `Ended`，和「已完成、已删除、已延期」是同一条留下旧会话的路径。计时测试在 setUp 里核对四行都在，避免这种假通过。
+
+### 旧恢复测试的重选失败
+
+同一次测试里，第一次点 `originalSafetyId` 已经打开「恢复备份？」，并走到故意注入的题图目录不可写、失败文案、确认框关闭、暂存释放、领域值和附件不变。这些断言在第 337 行之前都过去了。所以这不是 D03 那种「预览要等启动重排放开操作锁」。
+
+失败时的语义树：被点的按钮是 `恢复前安全副本：2026-10-22T08:02:09 · 1792656129733`，位置 y=1919–2067。列表视口底边和导航栏顶边都是 2067。列表还能再滚 100。30 秒后 `last-fault` 仍是「恢复备份 / 无法读写文件，请检查文件是否存在、访问权限和设备剩余空间 / 2026-10-22T08:02:11」。这个时间对得上较新的那份安全副本 `1792656131723`，对不上被点的那份。`previewBackup` 若失败，会把 source 写成「恢复预览」。source 没变，说明这次点击没有跑到 `preview`。
+
+失败文案由 `Root.kt` 的 `SnackbarHost` 画在底栏上方。测试在「恢复失败」一出现就继续点；`showSnackbar` 这时还没返回。Compose 1.8 的 `performClick` 是真实触摸。点在被条幅盖住的底行上，按钮 lambda 不会执行。失败确认返回之后协调器是 `IDLE`。这次没有证明协调器把第二次预览丢掉。没有点击瞬间的截图。没有改这条旧测试，也没有改 `MeScreen` 来挪按钮。
+
+### 仍属边界、没有在设备上再证明的点
+
+- `abandonUnclaimed` 用 `tryLock`。锁拿不到时，一份还停在就绪的暂存可能不被丢掉。
+- 恢复进行中新开的预览，即使在恢复结束之后才加载完，也会被丢掉，因为确认的 `finally` 已经把代次加一。
+- `startForeground` 仍在无效切换的判定之前。通知可能闪一下。JVM 和这次设备测试都没有把「闪一下」当成失败。
+- 真机、Android 16、TalkBack、真实学习速度、force-stop 后重开，都没有跑。
+
 ## 残留
 
-- 无新正式包，设备待验。D01–D03 和 R1–R3 都没有在含 `061fb22` 的 release 包上复跑。
-- R1 的暂存删除、R2 的前台服务和通知、R3 的真实排程与完成表，都还没有设备或数据库读回。
-- 排程均衡没有集成。题目没有新的已验收资产。
+- 无新正式包。上面的设备结果不能当成同包验收，也不能当成 2.0.19 的结果。
+- `restoreFailureClosesConfirmShowsReasonAndAllowsReselect` 的重选仍失败。原因是点击没有进预览，不是协调器把第二次预览丢掉。测试没有改。
+- 排程均衡没有集成。题目没有新的已验收资产。本会话不是中心，没有改这两条线的文件。
 - 没有 2.0.20 / versionCode 63。当前最大已用仍是 2.0.19 / 62。
 - 没有推 `main`。没有宣称全部环境通过，也没有宣称 8.5。

@@ -52,6 +52,15 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private val restoreCoordinator=RestoreCoordinator<RestorePreview>{ releasePreview(it) }
     val restorePreview=restoreCoordinator.preview
     val restorePhase=restoreCoordinator.phase
+    /**
+     * 仪器测试用来卡住恢复或让排程收尾失败。生产保持 null：
+     * 确认仍调用 backups.restore，重排仍调用 repo.plan、重试标记、快照和小组件。
+     */
+    @Volatile internal var restoreBeforeRun: (suspend () -> Unit)? = null
+    @Volatile internal var schedulePlanOverride: (suspend () -> Unit)? = null
+    @Volatile internal var scheduleRetryOverride: (suspend () -> Unit)? = null
+    @Volatile internal var scheduleStateOverride: (suspend () -> Unit)? = null
+    @Volatile internal var scheduleWidgetOverride: (() -> Unit)? = null
     val startupError=MutableStateFlow<String?>(null)
     val timerTask=StudyTimerService.task
     val timerSeconds=StudyTimerService.seconds
@@ -155,10 +164,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 val outcome=actions.withLock {
                     withContext(Dispatchers.IO) {
                         settleScheduleAfterSave(
-                            plan={ repo.plan(LocalDate.now().plusDays(1), recalculate=true) },
-                            markRetry={ repo.putRecord("schedule-retry", LocalDate.now().plusDays(1).toString()) },
-                            refreshState={ state.value=repo.snapshot() },
-                            refreshWidget={ TodayWidgetProvider.refresh(getApplication()) },
+                            plan={ schedulePlanOverride?.invoke() ?: repo.plan(LocalDate.now().plusDays(1), recalculate=true) },
+                            markRetry={ scheduleRetryOverride?.invoke() ?: repo.putRecord("schedule-retry", LocalDate.now().plusDays(1).toString()) },
+                            refreshState={ scheduleStateOverride?.invoke() ?: run { state.value=repo.snapshot() } },
+                            refreshWidget={ scheduleWidgetOverride?.invoke() ?: TodayWidgetProvider.refresh(getApplication()) },
                         )
                     }
                 }
@@ -204,7 +213,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 actions.withLock {
                     busy.value=true
                     try {
-                        withContext(Dispatchers.IO){ backups.restore(preview); state.value=repo.snapshot() }
+                        withContext(Dispatchers.IO){ restoreBeforeRun?.invoke(); backups.restore(preview); state.value=repo.snapshot() }
                     } finally { busy.value=false }
                 }
             }
