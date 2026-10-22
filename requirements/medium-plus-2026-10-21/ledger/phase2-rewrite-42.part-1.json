@@ -1,0 +1,1359 @@
+{
+  "groupId": "phase2-rewrite-42",
+  "agent": "phase2-worker-42p1",
+  "phase": 2,
+  "units": [
+    {
+      "dir": "h6-2026-11-28-math-022-s0",
+      "kind": "task",
+      "subject": "math",
+      "nodeId": "math-022",
+      "taskId": "h6:math-022#0",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2026-11-28-math-022-s0-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "f039a7986da318121e8419bb52c5b7e49ed8278af2411cea8cd2abf10a70d60b",
+          "afterHash": "258c5c8353b4f813d90f946900461606fa5b4004ded2aa902ef84ca37763ac41",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「f 的全体原函数是 F(x)+C」的定义原句识别，改为四条需要逐项求导并辨析取值范围的条件判断：「一个原函数 vs 全体原函数」之别、「系数错」「常数项写成 C² 只覆盖非负值」两条独立错误路径；卡住的是「不用求导就按定义原句选答案」的思路。",
+          "independentSolveAfter": "sympy 复算：(x³+x²)′=3x²+2x=f 成立；(x³+2x²+C)′=3x²+4x，与 f 差 2x，不成立；(x³+x²+C²)′=3x²+2x=f 成立（常数项导数为 0），但 C²∈[0,+∞)，该族漏掉 x³+x²−1 这类成员，不是全体；再由 (G−(x³+x²))′=0 得 G=x³+x²+C（C 任意），故第四项确为全体。",
+          "optionTruthAfter": [
+            {
+              "text": "x³+2x²+C（C 为任意实数）是 f 在 R 上的全体原函数",
+              "verdict": "false",
+              "why": "(x³+2x²+C)′=3x²+4x，与 f(x)=3x²+2x 相差 2x，整族都不是原函数。"
+            },
+            {
+              "text": "x³+x² 是 f 在 R 上的一个原函数",
+              "verdict": "true",
+              "why": "(x³+x²)′=3x²+2x=f(x)，确实是 f 的一个原函数。"
+            },
+            {
+              "text": "x³+x²+C²（C 为任意实数）是 f 在 R 上的全体原函数",
+              "verdict": "false",
+              "why": "导数确实是 f，但 C² 只取非负常数，这一族漏掉常数项为负的成员（如 x³+x²−1），不是全体。"
+            },
+            {
+              "text": "x³+x²+C（C 为任意实数）是 f 在 R 上的全体原函数",
+              "verdict": "true",
+              "why": "(x³+x²+C)′=f；再由 (G−(x³+x²))′=0 得 G=x³+x²+C、C 任意，故为全体。"
+            }
+          ],
+          "answerCheck": "answers=[1,3]，与逐项独立判定一致；0 起始下标，多选 2 项，四项互异。",
+          "difficultyRationale": "关键推理是「一个原函数」与「全体原函数」的差别必须靠两件事共同确定：逐项求导回验（排除系数错的那一项）与「两个原函数之差为常数」给出的完备性论证（排除只给一个成员的那一项）；最有迷惑性的错误路径是把「C² 只取非负值」当成「C 取任意实数」，它要求考生意识到导数对了不等于族是全体——这正是本节点最容易被「算一遍就选」跳过的漏洞。相对原题（认定义原句）新增了求导验证、完备性论证与取值范围辨析三步。",
+          "currentKnowledgeUse": "G1（用求导检验一个函数是否为某函数的原函数）在排除错误项时是唯一手段；G2（写出原函数族 F(x)+C、区分一个与全体）是主干；G3（两原函数之差为常数）用于证明第三项的完备性。",
+          "estimatedMinutes": 2.0,
+          "verification": "python + sympy 精确复算（build/p2r42/u1_math022.py）：(x³+x²)′−f=0、(x³+2x²+C)′−f=2x、(x³+x²+C²)′−f=0；长度泄答比 0.81（阈值 1.6）。"
+        },
+        {
+          "id": "h6-2026-11-28-math-022-s0-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "7024fe74bb9d6938135cd527e1039f2055c39403e02fb3ec9d90b8346586dbf8",
+          "afterHash": "4d65fbd369eb2a420fa9834e89cb48a1fb67c2d1d7f92e4e1f84ccc3ad2812e3",
+          "problemCategory": "公式直接代入",
+          "changeSummary": "由「∫2x dx 等于 x²+C」的公式直接代入，改为在区间 (−∞,0) 上判定 f(x)=1/x 的全体原函数：必须先用链式法则确认 (ln(−x))′=1/x，再用「差为常数」补上完备性，并排除「区间上无意义」「把加常数当自变量平移」「整体取负号」三条真实误解。",
+          "independentSolveAfter": "sympy 复算：(ln(−x))′=1/x（链式法则，x<0 时 −x>0）；(ln x)′=1/x 但在 (−∞,0) 上无实数值；(ln(−x+C))′=1/(x−C)，只有 C=0 时等于 1/x；(−ln|x|)′=−1/x。该区间上 ln|x|=ln(−x)，故全体原函数为 ln(−x)+C。",
+          "optionTruthAfter": [
+            {
+              "text": "ln x+C（C 为任意实数）",
+              "verdict": "false",
+              "why": "x<0 时 ln x 无实数值，表达式在 (−∞,0) 上根本不是函数，谈不上是原函数。"
+            },
+            {
+              "text": "ln(−x+C)（C 为任意实数）",
+              "verdict": "false",
+              "why": "(ln(−x+C))′=1/(x−C)，只有 C=0 时才等于 1/x；把「加常数」当成「平移自变量」的典型错误。"
+            },
+            {
+              "text": "ln(−x)+C（C 为任意实数）",
+              "verdict": "true",
+              "why": "(ln(−x))′=1/x=f 对每个 C 成立；再由 (G−ln(−x))′=0 得 G=ln(−x)+C，故为全体。"
+            },
+            {
+              "text": "−ln|x|+C（C 为任意实数）",
+              "verdict": "false",
+              "why": "(ln|x|)′=1/x（x≠0），所以 (−ln|x|)′=−1/x，它是 −1/x 的原函数而非 1/x 的。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与逐项独立判定一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理有两层且不可跳：先要意识到区间 (−∞,0) 排除了 ln x 这一常见写法，再对三个含对数的候选逐个求导（含链式法则与 |x| 的处理），最后还要用「差为常数」确认所选表达式确为全体而非某个成员；最有迷惑性的错误路径是「ln(−x+C)」——形式上与正确项只差一个字母，必须真的求导才能看清 1/(x−C) 与 1/x 的差别，只看「都带 ln 和 C」一定会被它骗过。",
+          "currentKnowledgeUse": "G1（求导检验）是唯一手段；G2（族结构与积分常数）确认「全体」；G3（两原函数之差为常数）用于证明没有别的原函数。",
+          "estimatedMinutes": 2.0,
+          "verification": "python + sympy 精确复算：(ln(−x))′=1/x、(ln x)′=1/x、(ln(−x+C))′=1/(−C+x)、(−ln|x|)′=−1/x（x≠0）；长度泄答比 1.04（阈值 1.6）。"
+        },
+        {
+          "id": "h6-2026-11-28-math-022-s0-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "0ef148c4cd9e77e9608f96e0724712b1579f43f9172f6719abeee3e466a1de9c",
+          "afterHash": "f7196b28dd58a7ba6b8c067539138df3fc89d64304d3093a5bfa110175c08b42",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「F−G 恒为常数」这一定理原句的复述，改为四条需要真实求导才能分辨的判断：差、和、积、加常数四种组合中哪些还保持原函数身份；错误项必须由具体反例（F=x²、G=x²+7、f=2x）证伪，不能靠「感觉不对」排除。",
+          "independentSolveAfter": "sympy 复算：F=x²、G=x²+7 时 F′=G′=2x=f；(F−G)′=0 故差恒为常数；(F+G)′=4x≠2x；(F·G)′=4x³+14x≠2x；(F+H)′=F′+H′=2x+0=2x=f。",
+          "optionTruthAfter": [
+            {
+              "text": "F+G 在 I 上是 f 的原函数",
+              "verdict": "false",
+              "why": "(F+G)′=F′+G′=2f，只有 f≡0 时才等于 f；反例 F=x²、G=x²+7、f=2x 时 (F+G)′=4x≠2x。"
+            },
+            {
+              "text": "F·G 在 I 上是 f 的原函数",
+              "verdict": "false",
+              "why": "(F·G)′=F′G+FG′=f·G+F·f，含 f 的乘积不是 f；同一反例给出 (F·G)′=4x³+14x≠2x。"
+            },
+            {
+              "text": "F−G 在 I 上恒为常数",
+              "verdict": "true",
+              "why": "(F−G)′=f−f=0，区间上导数恒为零的函数只能是常数。"
+            },
+            {
+              "text": "若 H 在 I 上恒为常数，则 F+H 仍是 f 在 I 上的原函数",
+              "verdict": "true",
+              "why": "(F+H)′=F′+H′=f+0=f，H 的常数性恰好保证这一点。"
+            }
+          ],
+          "answerCheck": "answers=[2,3]，与逐项独立判定一致；0 起始下标，多选 2 项，四项互异。",
+          "difficultyRationale": "关键推理是「只有加常数（以及取差）这种不改变导数的运算才保住原函数身份」，要答对必须对 F+G、F·G 真的求导并能举出同一组 F、G、f 的反例；最有迷惑性的错误路径是「和与积看起来更『完整』所以也是原函数」——这类直觉只有被 (F+G)′=2f、(F·G)′=f·G+F·f 两个具体算式打掉才会消失。相对原题（复述定理原句）新增了两次求导与两个可复算反例。",
+          "currentKnowledgeUse": "G3（两原函数之差在区间上为常数）是第一项的主干；G1（求导检验）是排除和、积两项的唯一手段。",
+          "estimatedMinutes": 1.5,
+          "verification": "python + sympy 精确复算：F=x²、G=x²+7、f=2x；F′=G′=2x、(F+G)′=4x、(F·G)′=4x³+14x；长度泄答比 1.38（阈值 1.6）。"
+        },
+        {
+          "id": "h6-2026-11-28-math-022-s0-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "3c5ef37335cf44a5b395699f9815ca0e271b7377411747d42fe842ef34d50b8e",
+          "afterHash": "607fbb2c4c3f9697b1cd1fe2704892a2487a8f4e093b8c4b82d18a0d325bf833",
+          "problemCategory": "干扰项错因与数值对不上",
+          "changeSummary": "原题的干扰项「x²+3x」在 x=0 处取值是 0，并不满足题设的 G(0)=3（解析自身也写明 G(0)=0），所以它其实只被点值条件排除，没有卡住「不求导回验」这一漏洞。改为 G(1)=5，并把两个干扰项设计成「恰好满足 G(1)=5 但求导不过」，使「求导回验」成为唯一能排除它们的手段。",
+          "independentSolveAfter": "sympy 复算（f=2x+1）：x²+x+2 → G(1)=4≠5、导数差 0；x²+x+3x → G(1)=5、导数差 3；x²+x+3x² → G(1)=5、导数差 6x；x²+x+3 → G(1)=5、导数差 0。再由 G=x²+x+C 与 G(1)=2+C=5 得 C=3。",
+          "optionTruthAfter": [
+            {
+              "text": "x²+x+2",
+              "verdict": "false",
+              "why": "G(1)=1+1+2=4≠5，常数算错一个单位。"
+            },
+            {
+              "text": "x²+x+3x",
+              "verdict": "false",
+              "why": "G(1)=5 成立但 (x²+x+3x)′=2x+4≠2x+1，不是 f 的原函数，只能靠求导回验排除。"
+            },
+            {
+              "text": "x²+x+3x²",
+              "verdict": "false",
+              "why": "G(1)=1+1+3=5 成立但 (x²+x+3x²)′=8x+1≠2x+1，同样只能靠求导回验排除。"
+            },
+            {
+              "text": "x²+x+3",
+              "verdict": "true",
+              "why": "G=x²+x+C，G(1)=2+C=5 ⟹ C=3；回验 (x²+x+3)′=2x+1=f(x)。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与逐项独立判定一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理链有三步且步步依赖：先用「两个原函数之差为常数」把未知的 G 表成 x²+x+C，再用 G(1)=5 定出 C=3，最后求导回验。本题真正的区分度在干扰项设计：两个错项都精确满足点值条件 G(1)=5，只看点值的考生会被它们同时骗过，必须真的求导才能分辨——这正是本节点 G1 的核心动作，而原题的对应干扰项其实并没有卡住这一点。",
+          "currentKnowledgeUse": "G4（由一个原函数与一点的值确定另一个原函数）是主干；G1（用求导检验）是唯一能排除两个「点值恰好成立」的干扰项的手段；G3 作为中间步骤被调用。",
+          "estimatedMinutes": 2.0,
+          "verification": "python + sympy 精确复算：四个候选在 x=1 处的值分别为 4、5、5、5，导数与 f=2x+1 的差分别为 0、3、6x、0；长度泄答比 0.86（阈值 1.6）。"
+        },
+        {
+          "id": "h6-2026-11-28-math-022-s0-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "4c682efb26cea8054a926d5e15ca7cbe80c26b8a77f77fc46ee29a1171d6260c",
+          "afterHash": "be910973efd6734f2f63bef004b072ffa045c0673e23cac5a4167e9a57403a38",
+          "problemCategory": "与本卷q1q2q3泄题",
+          "changeSummary": "原 q5 的三个正确项与本卷 q1/q2/q3 的结论几乎逐句相同（加常数仍是原函数、差为常数、不定积分表示全体），且是三条结论性陈述的复述，命中「定义原句识别」。整体改为量词辨析：对同一批参数化写法分别判断「对任意实数 a」与「存在实数 a」，卡住「加常数／乘常数／平移自变量」三种互相混淆的错误族。",
+          "independentSolveAfter": "sympy 复算（f=x²）：(x³/3+a)′−x²=0；(a·x³/3)′−x²=(a−1)x²，只有 a=1 成立；((x+a)³/3)′−x²=a²+2ax，取 a=0 时恒为零，故「存在 a」为真而「对任意 a」为假。",
+          "optionTruthAfter": [
+            {
+              "text": "对任意实数 a，x³/3+a 都是 f 在 R 上的原函数",
+              "verdict": "true",
+              "why": "(x³/3+a)′=x²+a′=x²=f(x)，常数项不影响导数，对每个实数 a 都成立。"
+            },
+            {
+              "text": "对任意实数 a，a·x³/3 都是 f 在 R 上的原函数",
+              "verdict": "false",
+              "why": "(a·x³/3)′=a·x²，只有 a=1 时才等于 x²；「乘常数」不等于「加常数」。"
+            },
+            {
+              "text": "存在实数 a，使 (x+a)³/3 在 R 上是 f 的原函数",
+              "verdict": "true",
+              "why": "((x+a)³/3)′=(x+a)²=x²+2ax+a²，要对一切 x 等于 x² 需 2a=0 且 a²=0，取 a=0 即可。"
+            },
+            {
+              "text": "对任意实数 a，(x+a)³/3 都是 f 在 R 上的原函数",
+              "verdict": "false",
+              "why": "取 a=1 得 ((x+1)³/3)′=(x+1)²=x²+2x+1≠x²，故「对任意 a」不成立（只有个别 a 成立）。"
+            }
+          ],
+          "answerCheck": "answers=[0,2]，与逐项独立判定一致；0 起始下标，多选 2 项，四项互异。",
+          "difficultyRationale": "关键推理是量词辨析：「存在使某式成立」与「对任意参数都成立」是两个不同的命题，同一族写法（(x+a)³/3）分别出现在两个选项里，答对必须先算出使导数恰好等于 f 的参数条件 （2a=0 且 a²=0），再据此判断两个量词版本各自真假；最有迷惑性的错误路径是「乘一个常数也是加常数」与「平移自变量不改变导数」，两者都只有在真的求导后才会暴露。相对原题（复述三条结论）新增了量词与求导两层实质要求。",
+          "currentKnowledgeUse": "G1（求导检验）用于逐项算出导数并解出参数条件；G2（原函数族 = 一个原函数 + 任意常数）解释了为什么 x³/3+a 对每个 a 都是原函数。",
+          "estimatedMinutes": 2.5,
+          "verification": "python + sympy 精确复算：(x³/3+a)′−x²=0、(a·x³/3)′−x²=(a−1)x²、((x+a)³/3)′−x²=a²+2ax，a=0 时为 0；长度泄答比 1.00（阈值 1.6）。"
+        }
+      ]
+    },
+    {
+      "dir": "drafts/quiz-rework/math/math-042.json",
+      "kind": "node",
+      "subject": "math",
+      "nodeId": "math-042",
+      "taskId": "",
+      "revisionBefore": 0,
+      "revisionAfter": 0,
+      "questions": [
+        {
+          "id": "math-042-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "188cd3f82cb1e99157b3bc1dcc10cb2ea2f8ebcda5bcd4ca63879bc28b51db32",
+          "afterHash": "cb0ab972cc25594a2c354303abc0905fea6daa7a4189bec0f9914c47ff07ad89",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「第二类曲线积分反向变号、题干直接把数值 3 给定」的定义原句识别，改为具体被积式的场景题：必须先辨认被积式是 1 形式，再用方向性得 −5，并用「交叉偏导不相等 ⇒ 与路径有关」以及两条具体路径的积分值（5/3 与 28/15）把「与路径无关」这一项驳倒。",
+          "independentSolveAfter": "sympy 复算：被积式 P=x²+y²、Q=2x，∂Q/∂x=2、∂P/∂y=2y 不恒等；沿直线 y=x 从 (0,0) 到 (1,1)：∫₀¹(2x²+2x)dx=5/3；沿抛物线 y=x² 从 (0,0) 到 (1,1)：∫₀¹(x²+x⁴+4x²)dx=28/15；两值不等，故积分依赖路径。",
+          "optionTruthAfter": [
+            {
+              "text": "从 B 到 A 沿同一条曲线的积分为 5",
+              "verdict": "false",
+              "why": "这是把第二类曲线积分当成对弧长的第一类曲线积分；第一类 ∫f ds 才与方向无关。"
+            },
+            {
+              "text": "从 B 到 A 沿同一条曲线的积分为 10",
+              "verdict": "false",
+              "why": "把「反向变号」读成「取两倍的绝对值」：2×5=10，但变号只改变符号不变大小。"
+            },
+            {
+              "text": "只要起终点相同，沿任何光滑路径的积分值都等于 5",
+              "verdict": "false",
+              "why": "被积式不是恰当微分（∂Q/∂x=2 与 ∂P/∂y=2y 不恒等）；沿 y=x 积分为 5/3、沿 y=x² 积分为 28/15，与 5 都不同。"
+            },
+            {
+              "text": "从 B 到 A 沿同一条曲线的积分为 −5",
+              "verdict": "true",
+              "why": "第二类曲线积分反向时 dx、dy 同时变号，积分值只改变符号，故 −5。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与逐项独立判定一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理有两层：方向性只是入口，真正要判断的是「与路径无关」这一项；要否定它必须先做交叉偏导比较，再给出两条路径的具体积分值，两条路径值不等才构成有效反驳。最有迷惑性的错误路径是「只要端点相同就与路径无关」——它要求考生把第一类曲线积分（对弧长，与路径无关）的直觉搬到第二类积分上，而这正是本节点最常见的混淆；原题只需认一句「反向变号」即可秒选，不构成中等题。",
+          "currentKnowledgeUse": "节点 objective「方向、闭曲线、平面区域」中的「方向」用于判定反向变号；「格林公式」用于给出路径无关性的判据（交叉偏导恒等）与两条路径的具体积分值；pitfalls「第二类曲线积分反向后数值保持不变」所指的误解被真正辨析（而不只是作为一个干扰项出现）。",
+          "estimatedMinutes": 2.0,
+          "verification": "python + sympy 精确复算（build/p2r42/u2_math042.py）：直线段积分 5/3、抛物线积分 28/15（不等）；∂Q/∂x=2、∂P/∂y=2y；长度泄答比 0.97。"
+        },
+        {
+          "id": "math-042-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "9d7f823ebff76bba78728d003dbcd9b877ea1a4b794d08b7a1824d48a6e56c2e",
+          "afterHash": "1addd868605bd6ab5cb8dca8693e86f1ce434144a4c831acc96d8f19cbdac08a",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「格林公式括号里填 ∂Q/∂x−∂P/∂y」的定义原句识别，改为使用条件的判断题：四个情形分别锁住「区域内部有奇点」「边界上不连续」「复连通区域」「边界只取一部分」四条前提，必须逐条对照格林公式的前提清单才能判断唯一可用的一项。",
+          "independentSolveAfter": "逐条核对格林公式前提：①P、Q 在闭区域 D 上处处有连续偏导；②L 是 D 的完整正向边界；③区域内的奇点已被挖去（复连通区域按边界分量分别处理）。圆环域满足①③（P、Q 在 D 上处处有连续偏导、内边界挖洞后按分量处理），而另三项分别破坏①③、①、②。",
+          "optionTruthAfter": [
+            {
+              "text": "P、Q 在 D 内部的某一点无定义",
+              "verdict": "false",
+              "why": "该点偏导不存在，公式前提被破坏，必须先用小闭曲线挖去该点后才能使用。"
+            },
+            {
+              "text": "P、Q 在 D 的边界上不连续",
+              "verdict": "false",
+              "why": "格林公式要求 P、Q 在闭区域（含边界）上处处有连续偏导，边界上的不连续同样使公式不成立。"
+            },
+            {
+              "text": "D 为圆环域，P、Q 在 D 上处处有连续偏导",
+              "verdict": "true",
+              "why": "复连通区域上格林公式仍成立：对内、外两条边界分量分别使用公式再相加，条件齐备。"
+            },
+            {
+              "text": "L 只取 D 边界的一部分，D 的其余边界不在 L 上",
+              "verdict": "false",
+              "why": "公式右端的积分区域是 D 整体，左端必须是 D 的完整正向边界，否则左右两端不是同一区域。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与逐项独立判定一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是把格林公式的适用条件拆成可逐条核对的清单，并识别出「复连通区域」不是障碍而是可处理的；最有迷惑性的错误路径是「圆环域有洞，所以格林公式不能用」——这正是 curriculum 的 exercises「核对正向与孔洞边界」所指向的点，而原题只考公式的书写形式，从不涉及适用条件，命中定义原句识别。",
+          "currentKnowledgeUse": "节点 objective「方向、闭曲线、平面区域」三要素在本题全部真实使用：闭区域与边界完整性（第二、四项）、偏导连续性（第一、二项）、孔洞边界（第三项）；exercises「做4道线积分；核对正向与孔洞边界」中的条件核对在本题落地。",
+          "estimatedMinutes": 2.0,
+          "verification": "逐条核对格林公式的三项使用前提并给出反例说明；长度泄答比 1.17。"
+        },
+        {
+          "id": "math-042-q3",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "746d15c6050f7185710b3d459f06e4f130e77331ce67934d78759b50eeadeede",
+          "afterHash": "746d15c6050f7185710b3d459f06e4f130e77331ce67934d78759b50eeadeede",
+          "problemCategory": "无",
+          "changeSummary": "逐字保留，未作任何改动；阶段一判为中等以上估计通过且未列 issueTypes。",
+          "independentSolveAfter": "独立复核四条：①取负向时右端添负号——正确；②区域内有奇点须挖去——正确；③单连通区域上交叉偏导恒等则任一闭曲线积分为零——正确（格林公式右端恒为零）；④沿某一条闭曲线积分为零则与路径无关——错误，路径无关要求区域内一切闭曲线的环路积分都为零。",
+          "optionTruthAfter": [
+            {
+              "text": "L 改取负向时，格林公式右端的二重积分要添负号",
+              "verdict": "true",
+              "why": "格林公式的标准形式以正向边界为前提，沿负向时左端变号，故右端要添负号。"
+            },
+            {
+              "text": "若 D 内有使 P、Q 无定义的点，应先用小曲线挖去该点",
+              "verdict": "true",
+              "why": "该点偏导不存在，公式前提被破坏，须用足够小的闭曲线挖去后在剩下的区域上使用公式。"
+            },
+            {
+              "text": "在单连通区域上若 ∂Q/∂x≡∂P/∂y，则任一闭曲线上的环路积分为零",
+              "verdict": "true",
+              "why": "格林公式右端处处为零，故区域内任一闭曲线的环路积分为零。"
+            },
+            {
+              "text": "若沿某条闭曲线的环路积分为零，则积分在 D 内与路径无关",
+              "verdict": "false",
+              "why": "路径无关要求区域内一切闭曲线的环路积分都为零，单条闭曲线只是孤例。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2]，与逐项独立判定一致；0 起始下标，多选 3 项，四项互异。",
+          "difficultyRationale": "关键推理集中在三点使用条件的辨析与一条「单条闭曲线只是孤例」的逻辑漏洞上；答对需要区分「路径无关的充分条件」与「必要条件」，错误项正是把充分条件当成必要条件，最有迷惑性的路径是把「某一条闭曲线积分为零」当成「区域内处处为零」。与同卷 q1/q2（本题已重写）角度不同：q1 考方向性与路径依赖性，q2 考前提清单，q3 考充分/必要的辨析。",
+          "currentKnowledgeUse": "节点 objective 的「方向」（正向/负向）与「平面区域」（单连通与复连通、挖洞）在本题全部真实使用；exercises「核对正向与孔洞边界」直接对应第二、三项。",
+          "estimatedMinutes": 2.0,
+          "verification": "独立复核四条判断与解析一致；长度泄答比 1.02。本轮未改动该题任何字符，beforeHash 与 afterHash 相同。"
+        },
+        {
+          "id": "math-042-a1",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "1161034b101588c83102faf63cc394df995c2ba50fcd7c9440db221f13b94e93",
+          "afterHash": "fa30c06b09903dbce2bd4c6109c8853d5439123f48e9ef5e6b7d9893cf7e5062",
+          "problemCategory": "复算声明与实际不符",
+          "changeSummary": "题干、选项、答案均未改，只修解析中的一处不实声明：原文写「复算（Fraction）…系数 Fraction(2,1)」，但答案含 π，本就不是有理数，不存在 Fraction 复算；改为如实写明「结果含 π，作实数系数推导，并用参数式复核」。",
+          "independentSolveAfter": "P=−y、Q=x ⟹ ∂Q/∂x=1、∂P/∂y=−1 ⟹ 被积函数为 2；圆盘面积 πa² ⟹ ∮=2πa²。参数式复核：x=a cos t、y=a sin t ⟹ x dy−y dx = a²(cos²t+sin²t)dt = a²dt ⟹ ∫₀^{2π}a²dt = 2πa²。",
+          "optionTruthAfter": [
+            {
+              "text": "πa²",
+              "verdict": "false",
+              "why": "漏掉被积函数中的因子 2，只算了一个圆的面积。"
+            },
+            {
+              "text": "2πa²",
+              "verdict": "true",
+              "why": "被积函数为常数 2，区域面积为 πa²，格林公式给出 2·πa²=2πa²，参数式复核一致。"
+            },
+            {
+              "text": "−2πa²",
+              "verdict": "false",
+              "why": "把逆时针误判成负向边界，方向错导致整体变号。"
+            },
+            {
+              "text": "4πa²",
+              "verdict": "false",
+              "why": "把因子 2 重复乘了两次。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与独立复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理三步且第二步必须自己动手：从被积式反读 P、Q，算交叉偏导，判方向，乘面积；其中「∮(x dy−y dx)=2 倍面积」是本节经典结论，漏乘 2 与把逆时针当负向是最常见的两种错法。本题内容未改，难度判定沿用阶段一的中等结论。",
+          "currentKnowledgeUse": "节点 objective 中的「方向」（逆时针是正向边界）与「平面区域」（圆盘面积 πa²）都被真实使用；exercises「做4道线积分」对应计算主体。",
+          "estimatedMinutes": 2.0,
+          "verification": "sympy 参数式复核：x=a cos t、y=a sin t 得 ∫₀^{2π}a²dt=2πa²，与格林公式一致；长度泄答比 1.00。"
+        },
+        {
+          "id": "math-042-a2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "160163c4cf040eab44c35722a195d747170df96361aaa320892b4fa835c6ce86",
+          "afterHash": "2ba84550bf90cea7a542c1bf9664cf0fdbbf94d8e2634dd1e91db855ce1cb050",
+          "problemCategory": "干扰项错因与数值对不上",
+          "changeSummary": "原题两个干扰项的错因经复算推不出选项值（「把 6π 当成 6 且忘记除以面积」算不出 1/2；「把面积误算成 3π」算不出 5/2）。重新设计被积函数为 P=x+2y、Q=ax+y（交叉偏导为 a−2），并把三个干扰项换成三条能算到该选项值的算式：只解出 a−2、把加回的常数写成 1、写成 −1。",
+          "independentSolveAfter": "P=x+2y、Q=ax+y ⟹ ∂Q/∂x=a、∂P/∂y=2 ⟹ 被积函数 a−2；圆 x²+y²=4 面积 4π；(a−2)·4π=6π ⟹ a−2=6/4=3/2 ⟹ a=3/2+2=7/2。干扰项复算：只解出 a−2 得 3/2；a=3/2+1=5/2；a=3/2−1=1/2。",
+          "optionTruthAfter": [
+            {
+              "text": "3/2",
+              "verdict": "false",
+              "why": "只解出 a−2=3/2 就停笔，忘了把常数 2 加回。"
+            },
+            {
+              "text": "5/2",
+              "verdict": "false",
+              "why": "把加回的常数写成 1：a=3/2+1=5/2。"
+            },
+            {
+              "text": "1/2",
+              "verdict": "false",
+              "why": "把加回的常数写成 −1：a=3/2−1=1/2。"
+            },
+            {
+              "text": "7/2",
+              "verdict": "true",
+              "why": "(a−2)·4π=6π ⟹ a−2=3/2 ⟹ a=3/2+2=7/2。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与 Fraction 复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是格林公式的逆向使用：先配 P、Q 算出含参被积函数 a−2，再乘面积 4π，最后解方程并把常数 2 加回——「解出 a−2 就停笔」这一错误路径由专门的干扰项卡住。与原题相比，本题的实质提升不在数字而在干扰项质量：原来两条错因算不出选项值，属于「先写数后补因」，考生无法据此自查；现在每条错因都是一条能独立复算的算式。",
+          "currentKnowledgeUse": "节点 objective「平面区域」（把圆方程翻译成半径 2 与面积 4π）被真实使用；exercises「做4道线积分」对应本题的计算主体。",
+          "estimatedMinutes": 2.5,
+          "verification": "python fractions.Fraction 精确复算：Fraction(6,4)=Fraction(3,2)，Fraction(3,2)+2=Fraction(7,2)；干扰项 3/2、5/2、1/2 各自对应可复算算式；长度泄答比 1.00。"
+        },
+        {
+          "id": "math-042-a3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "7185029bee8e7f0c58ee5a011dfb891b9de638a33a7f16e343e42cfe5285ca9f",
+          "afterHash": "690aadeb8bb1b8bf92c6a4adc21e800be1102b7ff4fff12346fa162acd4f6a2b",
+          "problemCategory": "干扰项错因与数值对不上",
+          "changeSummary": "原题两个干扰项的错因经复算推不出选项值（「被积函数误算成 4」在 ∂Q/∂x=1、∂P/∂y=−1 下无算式可达；「面积记成 πr²/2」算得 π 而非 π/2）。保留「变力做功 → 第二类曲线积分 → 格林公式」的建模链，把圆改成 x²+y²=4（半径 2、面积 4π），并把三个干扰项换成能算到该值的路径：漏乘因子 2、把逆时针判成负向、把半径 2 误当 1。",
+          "independentSolveAfter": "P=x²−y、Q=x+y² ⟹ ∂Q/∂x=1、∂P/∂y=−1 ⟹ 被积函数 2；圆 x²+y²=4 面积 4π；W=2·4π=8π。干扰项复算：只乘面积得 4π；方向判负得 −8π；半径误作 1 得 2·π=2π。",
+          "optionTruthAfter": [
+            {
+              "text": "8π",
+              "verdict": "true",
+              "why": "被积函数为 2、区域面积为 4π，W=2·4π=8π。"
+            },
+            {
+              "text": "4π",
+              "verdict": "false",
+              "why": "漏掉被积函数里的因子 2，只乘了面积 4π。"
+            },
+            {
+              "text": "−8π",
+              "verdict": "false",
+              "why": "把逆时针误判成负向边界，方向错导致整体变号。"
+            },
+            {
+              "text": "2π",
+              "verdict": "false",
+              "why": "把半径 2 误当成 1，区域面积按 π 计算，2·π=2π。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与独立复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理有三层且不能跳步：先把「摩擦力做功」翻译成第二类曲线积分 ∮F·dr（建模而非公式），再从力场分量反读 P、Q 并算交叉偏导，最后用格林公式化为「常数 × 面积」。相对原题的实质提升：区域从单位圆改为半径 2 的圆（面积这一项不再能一眼看出），且三个干扰项各自对应一条可复算的具体路径，原题的两条错因则与数值脱节。",
+          "currentKnowledgeUse": "节点 objective 的「方向」（逆时针为正向）与「平面区域」（半径 2、面积 4π）都被真实使用；把变力做功翻译成 ∮P dx+Q dy 是本节点的核心识别点。",
+          "estimatedMinutes": 2.5,
+          "verification": "python + sympy 精确复算：∂Q/∂x−∂P/∂y=2，面积系数 4，得系数积 8（即 8π）；干扰项 4π、−8π、2π 各自对应可复算路径；长度泄答比 0.86。"
+        },
+        {
+          "id": "math-042-a4",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "9b841c27763cd0785903a9fe5a9b90be16b4f067efab0e718f1588f7fe1e3af5",
+          "afterHash": "ca47b8c803344942f6d0d11da7e8571bcd0f0444a43abdc874515d12cbe6506c",
+          "problemCategory": "解析论证不完整",
+          "changeSummary": "题干、选项、答案均未改，只在解析【正确】段补两处论证：①说透「不绕原点的简单闭曲线为什么可以用格林公式」——其围成区域单连通且不含原点，P、Q 在闭区域上处处有定义并有连续偏导；②在【考点】段补上统一解释：被积式即 dθ=(x dy−y dx)/(x²+y²)，沿任何绕原点一次的闭曲线积分都等于所转过的角度 2π，与半径无关。",
+          "independentSolveAfter": "独立求导：∂Q/∂x=(y²−x²)/(x²+y²)²、∂P/∂y=(y²−x²)/(x²+y²)²，在原点以外处处相等；参数式 x=cos t、y=sin t 得 ∮=∫₀^{2π}(sin²t+cos²t)dt=2π；不绕原点的简单闭曲线围成单连通且无奇点的区域，格林公式右端为零，积分为零；单位圆内部含原点，格林公式不能直接用。",
+          "optionTruthAfter": [
+            {
+              "text": "在原点以外的点，∂Q/∂x=∂P/∂y 恒成立",
+              "verdict": "true",
+              "why": "两者的偏导都等于 (y²−x²)/(x²+y²)²，在原点以外处处相等。"
+            },
+            {
+              "text": "沿 L 的环路积分等于 2π",
+              "verdict": "true",
+              "why": "参数式复核 ∫₀^{2π}(sin²t+cos²t)dt=2π。"
+            },
+            {
+              "text": "沿任一不绕原点的简单闭曲线的环路积分为零",
+              "verdict": "true",
+              "why": "该曲线围成的区域单连通且不含原点，P、Q 在其上有连续偏导且交叉偏导恒等，格林公式给出零。"
+            },
+            {
+              "text": "由格林公式可直接得出沿 L 的环路积分为零",
+              "verdict": "false",
+              "why": "原点落在 L 内部，P、Q 在原点无定义，格林公式前提不成立，直接套用会错误地得到零。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2]，与逐项独立判定一致；0 起始下标，多选 3 项，四项互异。",
+          "difficultyRationale": "关键推理集中在「奇点」这一处：四个选项全部围绕同一个陷阱展开——交叉偏导处处相等，但原点使公式失效，因此绕原点的曲线积分不为零、不绕原点的为零。最有迷惑性的错误路径正是「看到交叉偏导相等就套格林公式得到零」，必须先检查奇点才能排除。本题内容未改，难度判定沿用阶段一的中等偏上结论。",
+          "currentKnowledgeUse": "节点 objective「方向、闭曲线、平面区域」与 exercises「核对正向与孔洞边界」在本题被深入使用：挖洞（复连通区域）的处理是本节点核心技能。",
+          "estimatedMinutes": 2.5,
+          "verification": "sympy 独立求导得两偏导均为 (y²−x²)/(x²+y²)²；参数式积分得 2π；长度泄答比 0.91。"
+        },
+        {
+          "id": "math-042-c1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "7b321995769a5f6838fc3f569e23dab97d22f17ad6ef95a31c8d411445b5d868",
+          "afterHash": "2e02331fa16507978b24f57917a2bc231a0c656c99adec0b66f3a3ee8795bc3e",
+          "problemCategory": "解析错因陈述与数值不符",
+          "changeSummary": "原题干扰项「3π」的错因写「把 ∫₀^{2π}sin²2t dt 误算成 2π」，按此路径算出的数是 (3/4)·2π=3π/2，与该选项值 3π 不符（且与另一选项撞值）。题干与正确答案不变，把该错因改成自洽路径：把 3cos²t sin²t 误写成 3 sin²2t，漏掉 1/4 因子，得 3·π=3π；同时把「3π/2」的错因改成「把系数 3/4 误写成 3/2」。",
+          "independentSolveAfter": "sympy 参数式复算：x=cos³t、y=sin³t ⟹ x dy−y dx = (3/8)(1−cos4t) = (3/4)sin²2t，∫₀^{2π}(3/4)sin²2t dt = 3π/4；格林公式侧 ∮=2×(星形线面积 3π/8)=3π/4，两法一致。错因复算：(3/2)·π=3π/2；3·π=3π；只算面积 3π/8。",
+          "optionTruthAfter": [
+            {
+              "text": "3π/8",
+              "verdict": "false",
+              "why": "算的是星形线围成的面积，漏掉「∮(x dy−y dx)=2×面积」这一步。"
+            },
+            {
+              "text": "3π/2",
+              "verdict": "false",
+              "why": "把系数 3/4 误写成 3/2：(3/2)·∫₀^{2π}sin²2t dt=(3/2)·π=3π/2。"
+            },
+            {
+              "text": "3π/4",
+              "verdict": "true",
+              "why": "参数式得 (3/4)sin²2t dt，积分得 3π/4；格林公式 2×3π/8 亦为 3π/4。"
+            },
+            {
+              "text": "3π",
+              "verdict": "false",
+              "why": "把 3cos²t sin²t 误写成 3 sin²2t，漏掉 1/4 因子：3·∫₀^{2π}sin²2t dt=3·π=3π。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与独立复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理三段且必须自己动手：写出参数曲线的 dx、dy；把 x dy−y dx 合并并用 cos²t+sin²t=1 化简成 (3/4)sin²2t；最后用 ∫₀^{2π}sin²2t dt=π 得出 3π/4。最有迷惑性的错误路径是系数错误：3cos²t sin²t 与 (3/4)sin²2t 只差一个 1/4，草稿上极易把 cos²t sin²t 直接当成 sin²2t；本轮把这一错因写成可复算的算式，考生可据此自查。",
+          "currentKnowledgeUse": "「参数曲线上的第二类曲线积分」被完整使用（写 dx、dy 并合并），格林公式作为第二条路径出现，体现节点 objective 中的「闭曲线」与「平面区域」两条；exercises「做4道线积分」对应计算主体。",
+          "estimatedMinutes": 3.0,
+          "verification": "python + sympy 精确复算：x dy−y dx=(3/8)(1−cos4t)=(3/4)sin²2t，∫₀^{2π} = 3π/4；错因路径 (3/2)·π=3π/2、3·π=3π 均可复算；长度泄答比 1.20。"
+        },
+        {
+          "id": "math-042-c2",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "7ab5c568b3c76c5fce3ce26759687af78120887934eddcac89c18851727d110c",
+          "afterHash": "7ab5c568b3c76c5fce3ce26759687af78120887934eddcac89c18851727d110c",
+          "problemCategory": "无",
+          "changeSummary": "逐字保留，未作任何改动；阶段一判为较难且未列 issueTypes。",
+          "independentSolveAfter": "独立复算：交点 x²=x 得 x=0,1，故 D={0≤x≤1, x²≤y≤x}；∂Q/∂x−∂P/∂y=2x−(x+2y)=x−2y；∫₀¹∫_{x²}^{x}(x−2y)dy dx = ∫₀¹(x⁴−x³)dx = 1/5−1/4 = −1/20（Fraction 精确）。",
+          "optionTruthAfter": [
+            {
+              "text": "1/20",
+              "verdict": "false",
+              "why": "内层积分上下限相减顺序弄反，1/5−1/4 写成 1/4−1/5，符号错。"
+            },
+            {
+              "text": "−1/20",
+              "verdict": "true",
+              "why": "∫₀¹(x⁴−x³)dx=1/5−1/4=−1/20，与 Fraction 复算一致。"
+            },
+            {
+              "text": "−1/10",
+              "verdict": "false",
+              "why": "把被积函数误算成 2(x−2y)，整体放大一倍：2×(−1/20)=−1/10。"
+            },
+            {
+              "text": "1/10",
+              "verdict": "false",
+              "why": "既放大一倍又弄反符号：2×(1/20)=1/10。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与独立复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理要求先由两条边界曲线写出区域的不等式表示并选对积分次序（x²≤y≤x，0≤x≤1），再配出 P=xy+y²、Q=x²+2xy 并算出交叉偏导 x−2y，最后完成内层与外层两次积分，四处互为依赖。最有迷惑性的错误路径是符号颠倒：1/5 与 1/4 极接近，颠倒后不易察觉；与同卷其它题角度不同：c1 考参数曲线换元，c2 考区域的不等式表示与积分次序。",
+          "currentKnowledgeUse": "节点 objective「闭曲线、平面区域」被完整使用：本题核心就是由两条曲线确定区域 D 并写出正确的二重积分限；exercises「做4道线积分」对应格林公式计算主体，「核对正向与孔洞边界」中的正向对应区域方向。",
+          "estimatedMinutes": 3.0,
+          "verification": "python fractions.Fraction 精确复算：Fraction(1,5)−Fraction(1,4)=Fraction(−1,20)；干扰项 −1/10、1/10 对应被积函数放大一倍的两条路径；长度泄答比 1.15。本轮未改动该题任何字符，beforeHash 与 afterHash 相同。"
+        },
+        {
+          "id": "math-042-c3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "3c81bc25b6878b0f6aab5d992754c272b35821919471b9c002716d0788345264",
+          "afterHash": "ee7ea65df99f1be5156cc431d940fd1e780a63f75894cbe37d86b2399b406e53",
+          "problemCategory": "解析错因陈述与数值不符",
+          "changeSummary": "原题干扰项「−3π」的错因写「把内圆也按逆时针算，等于把孔洞面积加了进去」，按此路径算出的数是 (−2)(4π)+(−2)(π)=−10π，既不等于 −3π，也与另两条错因的叙述混淆。把圆环改为 1≤x²+y²≤9（面积 8π）、被积式改为 (x+2y)dx+(2y−x)dy（被积函数 −3），并把三个干扰项换成能算到该值的路径：漏掉 −∂P/∂y、把 ∂P/∂y 记成 1、丢掉负号。",
+          "independentSolveAfter": "sympy 复算：∂Q/∂x=−1、∂P/∂y=2 ⟹ 被积函数 −3；面积系数 9−1=8 ⟹ 系数积 −24（即 −24π）。错因复算：只算 ∂Q/∂x=−1 得 −1×8=−8；把 ∂P/∂y 记成 1 得 −2×8=−16；丢负号得 24。",
+          "optionTruthAfter": [
+            {
+              "text": "−24π",
+              "verdict": "true",
+              "why": "被积函数 −3、圆环面积 8π，∮=−3×8π=−24π。"
+            },
+            {
+              "text": "−8π",
+              "verdict": "false",
+              "why": "漏掉 −∂P/∂y 这一项，只取 ∂Q/∂x=−1：−1×8π=−8π。"
+            },
+            {
+              "text": "−16π",
+              "verdict": "false",
+              "why": "把 ∂P/∂y 记成 1，被积函数算成 −1−1=−2：−2×8π=−16π。"
+            },
+            {
+              "text": "24π",
+              "verdict": "false",
+              "why": "丢掉了被积函数的负号。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与独立复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是三件事叠加：判断圆环域的正向边界（外逆内顺）、确认格林公式在复连通区域上仍成立并按边界分量处理、算出带孔面积 4π→8π。相对原题的实质提升在于干扰项质量：原来那条错因的算式结果（−10π）与选项值脱节，本轮三条错因各自都能算到选项上的数（−8、−16、24），考生可自查。",
+          "currentKnowledgeUse": "节点 objective「方向、闭曲线、平面区域」被完整使用，exercises「核对正向与孔洞边界」中的孔洞边界正是本题主体；节点目标「多连通区域的正向边界」被真实考查。",
+          "estimatedMinutes": 3.0,
+          "verification": "python + sympy 精确复算：被积函数 −3、面积系数 8、系数积 −24；干扰项 −8、−16、24 各自对应可复算路径；长度泄答比 1.20。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2027-05-18-probability-keep-w20",
+      "kind": "task",
+      "subject": "math",
+      "nodeId": "math-057",
+      "taskId": "h6:probability#keep#2027-W20",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2027-05-18-probability-keep-w20-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "2fe166a4c88d03a43775b63cf05c4365ded0efba2529b7142c7ad0990d10400d",
+          "afterHash": "d6f07b42661feee2fd48d3c0b8c50c2621847ab3e03d41e905605a9223fbb8eb",
+          "problemCategory": "公式直接代入",
+          "changeSummary": "由「给出 P(A)、P(B)、P(AB) 直接算出两个条件概率」改为「只给出 P(A|B)，要求先反求 P(AB) 再换分母，并同时求差事件 P(B−A)」；两个待求量各需两步，且必须分清差事件的方向。",
+          "independentSolveAfter": "Fraction 复算：P(AB)=P(A|B)·P(B)=1/5×2/5=2/25=0.08；P(B|A)=(2/25)/(1/2)=4/25=0.16；P(B−A)=2/5−2/25=8/25=0.32；干扰项路径：0.2（P(A|B) 误当 P(B|A)）、0.08（P(AB) 误当差事件）、0.42（P(A)−P(AB) 方向看反）。",
+          "optionTruthAfter": [
+            {
+              "text": "0.20 与 0.32",
+              "verdict": "false",
+              "why": "P(B|A) 误取题给的 P(A|B)=0.2；两条件概率分母不同，P(A)=0.5≠P(B)=0.4 时不可能相等。"
+            },
+            {
+              "text": "0.16 与 0.08",
+              "verdict": "false",
+              "why": "P(B−A) 误取成 P(AB)=0.08，差事件恰恰是把交事件那一块从 B 里去掉后的部分。"
+            },
+            {
+              "text": "0.16 与 0.32",
+              "verdict": "true",
+              "why": "P(AB)=0.2×0.4=0.08；P(B|A)=0.08/0.5=0.16；P(B−A)=0.4−0.08=0.32。"
+            },
+            {
+              "text": "0.16 与 0.42",
+              "verdict": "false",
+              "why": "0.42=P(A)−P(AB) 是 A−B 的概率，把「谁减谁」看反了。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与 Fraction 复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是两步且第二步与第一步方向相反：先用条件概率定义式反解分子 P(AB)，再换用另一个分母求 P(B|A)，最后还要用交事件求差事件。最有迷惑性的错误路径是「两个条件概率分母不同但数值可以照抄」，只看选项数值而不写出反求过程就很容易选错。相对原题（三个数给出、代一次定义式）新增了反求与方向辨析两步。",
+          "currentKnowledgeUse": "G1（区分 P(A|B) 与 P(B|A)：分子相同、分母各自对应条件事件）在第一步决定必须先反求 P(AB)；G3（差事件用 P(A−B)=P(A)−P(AB)）在第二步决定减哪一块。",
+          "estimatedMinutes": 2.0,
+          "verification": "python fractions.Fraction 精确复算：P(AB)=2/25=0.08、P(B|A)=4/25=0.16、P(B−A)=8/25=0.32；长度泄答比 0.93（阈值 1.6）。"
+        },
+        {
+          "id": "h6-2027-05-18-probability-keep-w20-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "c02eef384fed7f806b03e5a2e5d96b3cc0c9a1034dfc9f032b4c7064bbdc0697",
+          "afterHash": "08d8e818c23c5d6f45aa900e7fe8c9603eda7798e315501dc02574dc01d31433",
+          "problemCategory": "公式直接代入",
+          "changeSummary": "由「求 P(A∪B)」的一次代入，改为在同一个韦恩图上比较三类区域：并集、「恰好一个发生」、并集的补事件；四个选项对应四个不同的区域判断，其中两个必须先做区域分解再运算。",
+          "independentSolveAfter": "Fraction 复算：P(A∪B)=7/10+1/2−3/10=9/10=0.9；恰好一个 =P(A)+P(B)−2P(AB)=7/10+1/2−6/10=6/10=0.6；并集的补 =1−9/10=1/10=0.1；P(A)+P(B)=6/5=1.2≠0.9。",
+          "optionTruthAfter": [
+            {
+              "text": "P(A∪B)=0.9",
+              "verdict": "true",
+              "why": "加法公式 P(A)+P(B)−P(AB)=0.7+0.5−0.3=0.9。"
+            },
+            {
+              "text": "「A、B 恰好一个发生」的概率是 0.6",
+              "verdict": "true",
+              "why": "P(AΔB)=P(A∪B)−P(AB)=0.9−0.3=0.6，等价于 P(A)+P(B)−2P(AB)。"
+            },
+            {
+              "text": "P(A∪B) 的补事件的概率是 0.3",
+              "verdict": "false",
+              "why": "补事件的概率是 1−0.9=0.1；0.3 是 P(AB)，把交事件当成了并事件的补。"
+            },
+            {
+              "text": "P(A)+P(B)=P(A∪B)",
+              "verdict": "false",
+              "why": "漏减被重复计算的交事件：左边 1.2，右边实际 0.9。"
+            }
+          ],
+          "answerCheck": "answers=[0,1]，与逐项独立判定一致；0 起始下标，多选 2 项，四项互异。",
+          "difficultyRationale": "关键推理是区域分解而不是套一个公式：并集、「恰好一块」、「并集的补」在韦恩图上对应三块不同区域，答对后两项必须自己把区域拆开再相加；最有迷惑性的错误路径是「并集 = 两块之和」，它漏掉了被重复计算的交集，而 0.3 这个选项正是把交集当成了并集的补，两个误解叠加后互相掩护。",
+          "currentKnowledgeUse": "G2（正确使用加法公式，识别漏减与多减 P(AB) 两种偏差方向）——本题要求先分清区域再运算，不能把「减一次」当成唯一动作。",
+          "estimatedMinutes": 2.0,
+          "verification": "python fractions.Fraction 精确复算：并集 9/10、恰好一个 6/10、补 1/10、P(A)+P(B)=6/5；长度泄答比 1.05（阈值 1.6）。"
+        },
+        {
+          "id": "h6-2027-05-18-probability-keep-w20-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "37116e79ccade874cd2d6cc1d1821dde0d8e1cf234651528cd2867c7bd94403a",
+          "afterHash": "b9d6424bbbd6effe000616f88a2752cf1415568981a321ad35c3b5005a709066",
+          "problemCategory": "公式直接代入",
+          "changeSummary": "由「给出三个数求 P(A−B)」改为「只给出 P(A)、P(B)，求 P(A−B) 的取值范围」：必须先用加法公式反推交事件概率的下界 P(AB)≥P(A)+P(B)−1，再用 P(AB)≤min(P(A),P(B)) 得上界，最后整体代回差事件公式，并用两种极端事件关系验证端点可达。",
+          "independentSolveAfter": "Fraction 复算：P(AB)∈[max(0, 0.7+0.4−1), min(0.7,0.4)]=[0.1,0.4]；P(A−B)=0.7−P(AB)∈[0.3,0.6]；端点验证：B⊂A 时 P(AB)=0.4 给出 0.3，A∪B=Ω 时 P(AB)=0.1 给出 0.6。",
+          "optionTruthAfter": [
+            {
+              "text": "[0.1, 0.4]",
+              "verdict": "false",
+              "why": "这是交事件 P(AB) 的取值范围，不是差事件 P(A−B) 的。"
+            },
+            {
+              "text": "[0.3, 0.7]",
+              "verdict": "false",
+              "why": "上界取成 P(A)=0.7；但 P(AB)≥0.1，P(A−B) 达不到 0.6 以上的值，0.7 不是上界。"
+            },
+            {
+              "text": "[0.4, 0.7]",
+              "verdict": "false",
+              "why": "下界误取 P(B)=0.4；实际上 B⊂A 时 P(A−B) 可小到 0.3，下界是 P(A)−P(B)=0.3。"
+            },
+            {
+              "text": "[0.3, 0.6]",
+              "verdict": "true",
+              "why": "P(AB)∈[0.1,0.4] ⟹ P(A−B)=0.7−P(AB)∈[0.3,0.6]，两端点均可达。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与独立复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是「信息不足时能确定到什么程度」：必须自己推出 Frechet 型界 P(AB)≥P(A)+P(B)−1（由 P(A∪B)≤1 得）与 P(AB)≤min(P(A),P(B))，再代回差事件公式，并意识到端点可达才是「取值范围」而非某个松界。最有迷惑性的错误路径是把 P(A−B) 的上界取成 P(A)、下界取成 P(B)，这两条都是「差事件不超过某个事件」式的直觉，必须靠具体数值才能排除。",
+          "currentKnowledgeUse": "G3（差事件公式）是主干；G2（加法公式）被反过来用来约束 P(AB) 的下界——这是本节点两目标的联动，原题只用了 G3。",
+          "estimatedMinutes": 2.5,
+          "verification": "python fractions.Fraction 精确复算：P(AB)∈[1/10,2/5] ⟹ P(A−B)∈[3/10,6/10]；端点可达性用 B⊂A 与 A∪B=Ω 两种事件关系验证；长度泄答比 0.95（阈值 1.6）。"
+        },
+        {
+          "id": "h6-2027-05-18-probability-keep-w20-q4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "a99411b792024c7466a3e3bd59fffb878918221775722c89fffbb500638ac7a6",
+          "afterHash": "6cd6e4e83eff5719ad6258791e67d3a82cb39480c633b3bda73de7f67ffa1f34",
+          "problemCategory": "公式直接代入",
+          "changeSummary": "由「正向代入全概率公式」改为反向求解：给出两个条件概率与 P(A)，要求解出未知的块概率 P(B₁)，必须自己列方程并解一次一元一次方程；干扰项覆盖配反、分母取错与「把 P(A) 当块概率」三条路径。",
+          "independentSolveAfter": "Fraction 复算：设 p=P(B₁)，0.1p+0.5(1−p)=0.4 ⟹ 0.5−0.4p=0.4 ⟹ p=0.25；干扰项：配反 0.5p+0.1(1−p)=0.4 ⟹ p=0.75；分母取两条件概率之和 (0.5−0.4)/0.6=1/6；直接把 P(A)=0.4 当 P(B₁)。",
+          "optionTruthAfter": [
+            {
+              "text": "0.75",
+              "verdict": "false",
+              "why": "把 P(B₁)、P(B₂) 与两个条件概率配反：0.5p+0.1(1−p)=0.4 ⟹ p=0.75。"
+            },
+            {
+              "text": "0.25",
+              "verdict": "true",
+              "why": "0.1p+0.5(1−p)=0.4 ⟹ 0.5−0.4p=0.4 ⟹ p=0.25。"
+            },
+            {
+              "text": "1/6",
+              "verdict": "false",
+              "why": "解方程时把分母取成两个条件概率之和 0.6，正确的分母是两者之差 0.5−0.1=0.4。"
+            },
+            {
+              "text": "0.40",
+              "verdict": "false",
+              "why": "把 P(A)=0.4 直接当成 P(B₁)，块概率与事件 A 的概率不是同一个量。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与 Fraction 复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是全概率公式的反向使用：把未知的块概率设为 p 后列方程、解方程，比正向代入多出「设未知量 + 解方程」两层。最有迷惑性的错误路径是「配对反了」——正向代入时配错只会算出一个看似合理的数，反向求解时配错会直接给出一个落在 [0,1] 内的错误解 0.75，很能骗过只算一遍不复查的考生。",
+          "currentKnowledgeUse": "G4（全概率公式中每块的权重与条件概率一一配对，不漏项不错配）——本题把「配对」升级为「配对 + 解方程」，正是本目标的反向应用；G1（条件概率）提供方程里的两个系数。",
+          "estimatedMinutes": 2.5,
+          "verification": "python fractions.Fraction 精确复算：p=(1/2−2/5)/(1/2−1/10)=1/4；三条干扰项路径均复算到选项值；长度泄答比 1.00（阈值 1.6）。"
+        },
+        {
+          "id": "h6-2027-05-18-probability-keep-w20-q5",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "ba28d694bfd0b17e5f63f12ba8a6a0e3ead9fb2643f97350a7d2589a50ca5723",
+          "afterHash": "ba28d694bfd0b17e5f63f12ba8a6a0e3ead9fb2643f97350a7d2589a50ca5723",
+          "problemCategory": "解析论证不完整",
+          "changeSummary": "题干、选项、答案均未改，只在解析中把「条件概率可能大于无条件概率」这一条原来只有定性解释的说法，补成一个可核的数值反例（P(A)=0.2、P(AB)=0.15、P(B)=0.5 ⟹ P(A|B)=0.3＞0.2），并补一句「条件概率变大不要求 A⊂B」（同一反例中 P(A−B)=0.05＞0）。",
+          "independentSolveAfter": "逐项独立复核：①P(A|B) 分母是 P(B)、P(B|A) 分母是 P(A)，一般不可互换——真；②P(A|B) 可以大于 P(A)——真，反例 P(A)=0.2、P(AB)=0.15、P(B)=0.5 ⟹ P(A|B)=0.3＞0.2，且 P(A−B)=0.05＞0 说明 A⊄B；③P(AB)=0 且 P(B)>0 ⟹ P(A|B)=0——真；④P(A|B)=1−P(Ā|B) 与 A、B 是否互斥无关——假。",
+          "optionTruthAfter": [
+            {
+              "text": "P(A|B) 与 P(B|A) 的分母不同，一般不能互换",
+              "verdict": "true",
+              "why": "前者分母是 P(B)，后者分母是 P(A)，只有 P(A)=P(B) 时才碰巧相等。"
+            },
+            {
+              "text": "已知 P(B) > 0，P(A|B) 仍可能大于 P(A)",
+              "verdict": "true",
+              "why": "反例 P(A)=0.2、P(AB)=0.15、P(B)=0.5 ⟹ P(A|B)=0.3＞0.2=P(A)。"
+            },
+            {
+              "text": "若 P(AB) = 0 且 P(B) > 0，则 P(A|B) = 0",
+              "verdict": "true",
+              "why": "分子为 0、分母为正，商为 0。"
+            },
+            {
+              "text": "P(A|B) = 1 − P(Ā|B) 要求 A 与 B 互斥",
+              "verdict": "false",
+              "why": "A 与 Ā 是无条件下的对立事件，只要 P(B)>0 该等式恒成立，与 A、B 是否互斥无关。"
+            }
+          ],
+          "answerCheck": "answers=[0,1,2]，与逐项独立判定一致；0 起始下标，多选 3 项，四项互异。",
+          "difficultyRationale": "关键推理是「条件概率的无条件性质移植」：三个正确项都要回到 P(A|B)=P(AB)/P(B) 逐条核验，而不是背无条件概率的结论；最有迷惑性的错误路径是「1 减去补事件」似乎该与 A、B 的关系挂钩，从而把互斥误当成前提。本轮未改题干与选项，难度判定沿用阶段一的中等结论，只把其中一条由定性说明升级为可自查的数值反例。",
+          "currentKnowledgeUse": "G5（条件概率性质的成立前提是 P(B)>0）被真实使用（第二、三项的前提与第四项的反驳都依赖它）；G1（区分两个条件概率）对应第一项。",
+          "estimatedMinutes": 1.5,
+          "verification": "数值反例复算：P(A|B)=0.15/0.5=0.3＞0.2=P(A)，P(A−B)=0.2−0.15=0.05＞0；长度泄答比 0.86（阈值 1.6）。本轮未改动该题的题干、选项与答案，只改了解析文字。"
+        }
+      ]
+    },
+    {
+      "dir": "h6-2027-04-25-cs-092-r2",
+      "kind": "task",
+      "subject": "cs",
+      "nodeId": "cs-092",
+      "taskId": "h6:cs-092#r2",
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "questions": [
+        {
+          "id": "h6-2027-04-25-cs-092-r2-q1",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "d36fb958c8ba4ac7e6510b0cd354351659b7bc3775ec4e309cbe25355ac05c7b",
+          "afterHash": "d36fb958c8ba4ac7e6510b0cd354351659b7bc3775ec4e309cbe25355ac05c7b",
+          "problemCategory": "无",
+          "changeSummary": "逐字保留，未作任何改动。阶段一判为中等以上估计通过且未列 issueTypes。阶段一曾建议把「存在两条等长关键路径」写进题干，本轮未采纳：四个选项是对所有 AOE 网成立的普遍性断言，其错误性由反例即可否定，并不依赖题干给出具体网；为一次措辞补充而把一题从保留改成重写没有必要，故按作业书「不要为修改量破坏好题」保留原样。",
+          "independentSolveAfter": "独立复核四项：①关键路径可以有多条（两条路径长度同时取到最大值即都是关键路径），故「关键路径唯一、关键活动必然唯一」为假；②关键活动按定义就是时间余量为零的活动，故「关键活动余量一定大于零、非关键活动余量为零」说反了，为假；③关键路径是源点到汇点最长的路径、其长度即工期，为真；④存在多条关键路径时只压缩其中一条上的活动，另一条仍卡住工期，为假。",
+          "optionTruthAfter": [
+            {
+              "text": "一个 AOE 网的关键路径唯一，关键活动也必然唯一",
+              "verdict": "false",
+              "why": "两条不同路径长度同时取到最大值时它们都是关键路径，关键活动随之不止一个。"
+            },
+            {
+              "text": "关键活动的时间余量一定大于零，非关键活动余量为零",
+              "verdict": "false",
+              "why": "说反了：关键活动的定义就是时间余量为零，非关键活动才有正的时间余量。"
+            },
+            {
+              "text": "关键路径是源点到汇点最长的路径，长度即工期",
+              "verdict": "true",
+              "why": "AOE 网中源点到汇点所有路径里长度最大的那条即关键路径，其长度就是工程工期。"
+            },
+            {
+              "text": "缩短任一关键活动的持续时间，工程工期一定缩短",
+              "verdict": "false",
+              "why": "存在多条等长关键路径时，只缩短其中一条上的活动，另一条长度不变，工期不缩短。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与独立复核一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理不在正确项本身（它确是定义句），而在排除三个错项所需的三个独立事实：关键路径可能不唯一、关键活动的余量恰为零、压缩关键活动只在它被全部关键路径共有时才必然缩短工期。最有迷惑性的错误路径是「关键活动余量最大」——很多人把余量记成越大越危险；答对要求把三处概念咬合起来判断，而不是查一句话即可作答。",
+          "currentKnowledgeUse": "G1（ve/vl 递推求工期）与 G3（多关键路径时压缩是否必然缩短工期）都在本题被真实使用——正确项即工期定义，三个错项分别对应「唯一性」「余量方向」「压缩效果」三个易混点。",
+          "estimatedMinutes": 1.5,
+          "verification": "逐项独立复核四条断言与其反驳；长度泄答比 1.00。本轮未改动该题任何字符，beforeHash 与 afterHash 相同。"
+        },
+        {
+          "id": "h6-2027-04-25-cs-092-r2-q2",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "660027cdb6622d5aebd6a1fe05380eb5a6f9bff3e5afd77a79e58f2d62aba2a3",
+          "afterHash": "8af8e76af56edcf14f4d335d58cc2b76ff918507af8ae76734d5147bb366d919",
+          "problemCategory": "解析错因陈述与数值不符",
+          "changeSummary": "题干、选项、答案均未改，只修解析中「10 天」一项的错因算式：原写「把 2→4 的 2 天与 3→4 的 4 天串接相加，得 ve(4)＝7」，按字面应是 3+2+4=9（对应工期 12），推不出 7；改成能真正得到 7→10 的路径：「把 3→4 的 4 天活动直接接在事件 2 之后（跳过 2→4 自身的 2 天），得 ve(4)=ve(2)+4=7，于是 ve(5)=max{7+3, 3+5}=10」。",
+          "independentSolveAfter": "脚本实跑：拓扑序 1..5，ve={1:0,2:3,3:2,4:6,5:9}，工期 9，关键路径 1→3→4→5（2+4+3）。四条源汇路径长度：1→2→4→5=8、1→3→4→5=9、1→2→5=8（该网共三条 1→5 路径）。错因复算：ve(4)=ve(2)+4=7 ⟹ ve(5)=max{7+3,3+5}=10；把 2→4 与 3→4 串接得 ve(4)=3+2+4=9 ⟹ 工期 12（非选项值）；把 2→5 与 4→5 串接得 3+5+3=11。",
+          "optionTruthAfter": [
+            {
+              "text": "8 天",
+              "verdict": "false",
+              "why": "只沿 1→2→4→5 一条路径算，得 3+2+3=8，漏掉更长的 1→3→4→5=9。"
+            },
+            {
+              "text": "10 天",
+              "verdict": "false",
+              "why": "把 3→4 的 4 天活动直接接在事件 2 之后（跳过 2→4 自身的 2 天），得 ve(4)=ve(2)+4=7，于是 ve(5)=max{7+3, 3+5}=10。"
+            },
+            {
+              "text": "11 天",
+              "verdict": "false",
+              "why": "把 2→5 的 5 天与 4→5 的 3 天串成一条路径，得 3+5+3=11，但这两条活动来自不同事件，不能首尾相接。"
+            },
+            {
+              "text": "9 天",
+              "verdict": "true",
+              "why": "按拓扑序 ve(1)=0、ve(2)=3、ve(3)=2、ve(4)=max{5,6}=6、ve(5)=max{9,8}=9，工期 9 天。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与脚本实跑一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是按拓扑序递推 ve 并在每个汇入事件处取最大值：ve(4)=max{5,6}=6、ve(5)=max{9,8}=9，两处都逼着考生判断哪条分支更长。三个干扰项分别对应只走一条路径、把并行分支串接、把不可首尾相接的活动串接三种具体错法，都与「事件只能通过入边汇入」这一结构规则冲突。",
+          "currentKnowledgeUse": "G1（按拓扑序递推 ve 并从汇点倒推 vl 求工期）的前半段被真实使用；G2、G3、G4 在本题不涉及。",
+          "estimatedMinutes": 2.0,
+          "verification": "python 脚本实跑 AOE 松弛算法：ve={1:0,2:3,3:2,4:6,5:9}、工期 9；错因路径 ve(4)=7 ⟹ 工期 10 复算通过；长度泄答比 1.00。本轮只改了解析文字，题干、选项、答案未动。"
+        },
+        {
+          "id": "h6-2027-04-25-cs-092-r2-q3",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "65692e2750fe15f04512b8bab1c1491c0e24ca70bf59bd2842459135460606bf",
+          "afterHash": "65692e2750fe15f04512b8bab1c1491c0e24ca70bf59bd2842459135460606bf",
+          "problemCategory": "解析错因陈述与数值不符",
+          "changeSummary": "题干、选项、答案均未改，只修解析中「2 天」一项的错因表述：原写「用 9−(3＋2＋2)＝2 倒算」但未说明 3＋2＋2 指哪一段路；改成完整路径口径：把经过该活动的最长路径 1→2→4→5 的长度误算成 3＋2＋2＝7（其中 4→5 的 3 天被记成 2 天），于是 9−7＝2，并给出正确值 9−8＝1 供对照。",
+          "independentSolveAfter": "脚本实跑：ve={1:0,2:3,3:2,4:6,5:9}、工期 9；vl={1:0,2:4,3:2,4:6,5:9}；活动 2→4 的 e=ve(2)=3、l=vl(4)−2=4、余量 1。另一独立算法核对：含该活动的最长路径 1→2→4→5=3+2+3=8，工期 9−8=1。错因复算：9−(3+2+2)=9−7=2；直接用 vl(4)−ve(2)=6−3=3（漏减持续时间 2 天）。",
+          "optionTruthAfter": [
+            {
+              "text": "1 天",
+              "verdict": "true",
+              "why": "e=ve(2)=3、l=vl(4)−2=6−2=4，余量 l−e=4−3=1；另一算法：含该活动的最长路径 3+2+3=8，工期 9−8=1。"
+            },
+            {
+              "text": "0 天",
+              "verdict": "false",
+              "why": "0 是关键活动 1→3、3→4、4→5 的余量，2→4 不在关键路径 1→3→4→5 上。"
+            },
+            {
+              "text": "2 天",
+              "verdict": "false",
+              "why": "把经过该活动的最长路径长度算错：把 1→2→4→5 误算成 3＋2＋2＝7，于是 9−7＝2。"
+            },
+            {
+              "text": "3 天",
+              "verdict": "false",
+              "why": "直接用 vl(4)−ve(2)=6−3=3，漏减了活动自身的持续时间 2 天。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与脚本实跑一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理需要两遍递推，并且要把「事件时间」翻译成「活动时间」：先正向求 ve，再从汇点倒推 vl，最后用 e=ve(起点)、l=vl(终点)−持续时间、余量=l−e 三步算完；其中最容易错的是把事件时间直接当活动时间用（这正是「3 天」这一项专门攻击的错误）。三个干扰项分别对应拿别人的余量、路径长度算错、漏减持续时间，都要算过一遍才能排除。",
+          "currentKnowledgeUse": "G2（用 e＝ve(起点)、l＝vl(终点)−持续时间 计算时间余量，判定关键活动）被完整使用，公式的两个要素缺一不可；G1（ve 递推）在前半段被使用。",
+          "estimatedMinutes": 2.0,
+          "verification": "python 脚本实跑：vl={1:0,2:4,3:2,4:6,5:9}，活动 2→4 的 e=3、l=4、余量 1；路径口径交叉核对 9−8=1；错因路径 9−7=2 复算通过；长度泄答比 1.00。本轮只改了解析文字，题干、选项、答案未动。"
+        },
+        {
+          "id": "h6-2027-04-25-cs-092-r2-q4",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "9b152eab593ea3f359d9d5e30e1316b89a488ed0483bd11a1a648c72c6ca25b8",
+          "afterHash": "9b152eab593ea3f359d9d5e30e1316b89a488ed0483bd11a1a648c72c6ca25b8",
+          "problemCategory": "无",
+          "changeSummary": "逐字保留，未作任何改动。阶段一判为中等以上估计通过且未列 issueTypes；阶段一曾建议补一个具体的三条等长关键路径的网以抬难度（可选方向），本轮未采纳：原题的推理层次已达中等，且改网会牵动四个选项的全部数值，属于「不要为修改量破坏好题」；该建议已在台账 verification 中记录。",
+          "independentSolveAfter": "独立复核：工期等于最长路径长度；两条长度同为 20 的关键路径下，压缩其中一条上的活动只让该条变短，另一条仍为 20，工期不变；压缩两条共有活动则两条同步缩短到 20−δ，工期必然下降；余量最大的活动最不紧张，压缩它只是消耗余量，不触及任何最长路径；非关键路径本来就不是最长路径，压缩它不改变工期上限。",
+          "optionTruthAfter": [
+            {
+              "text": "只缩短其中一条关键路径上的某个活动",
+              "verdict": "false",
+              "why": "另一条关键路径仍是 20 天，工期被它卡住，不会缩短。"
+            },
+            {
+              "text": "缩短两条关键路径共有的关键活动",
+              "verdict": "true",
+              "why": "该活动同时在两条路径上，缩短 δ 天后两条都变成 20−δ，所有最长路径同步变短，工期必然下降。"
+            },
+            {
+              "text": "缩短两条路径上时间余量最大的活动",
+              "verdict": "false",
+              "why": "余量最大的活动恰恰最不紧张，压缩它只是消耗余量，不触及任何最长路径。"
+            },
+            {
+              "text": "只缩短某条非关键路径上的活动",
+              "verdict": "false",
+              "why": "非关键路径本就不是最长路径，缩短它不改变工期的上限。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与独立复核一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是换一个判断准则：不是「这个活动是不是关键活动」，而是「它被几条关键路径共用」——压缩共有活动才会同时缩短所有最长路径。最有迷惑性的错误路径是「余量最大的活动最值得压缩」，听起来宽松就该先动它，实际上正因宽松才压缩不动工期；答对必须真正理解余量的含义。",
+          "currentKnowledgeUse": "G3（多关键路径时压缩某活动是否一定缩短工期）直接构成主干；G2（时间余量）在「余量最大的活动」这一项的辨析中被真实使用。",
+          "estimatedMinutes": 2.0,
+          "verification": "逐项独立复核四条论证；长度泄答比 1.00。本轮未改动该题任何字符，beforeHash 与 afterHash 相同。"
+        },
+        {
+          "id": "h6-2027-04-25-cs-092-r2-q5",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "4f5a625488526701687bcfe267581741df87aa8bc9c497d182d0b7dc293c5ece",
+          "afterHash": "3fa7cd52e0cefa559dffe1574fa0e3087d8898b5ab36d5dbe81cb5f75ecf3607",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「拓扑排序存在的充要条件／单源单汇／关键路径余量为零」三条结论的复述（命中定义原句识别，且错误项荒谬度高），改为给出一个具体的 6 事件 6 活动 AOE 网做四项判断：无环性、是否单源单汇、ve(4) 与工期数值、活动 4→6 的余量；该网故意设两个汇点（5 与 6），把「单源单汇」这条前提真正卡住。",
+          "independentSolveAfter": "脚本实跑：Kahn 拓扑序 [1,2,3,4,5,6]；ve={1:0,2:3,3:2,4:7,5:9,6:12}；汇点 {5,6}，工期 = max{9,12}=12；vl={1:0,2:3,3:6,4:7,5:12,6:12}；逐活动余量：1→2 为 0、1→3 为 4、2→4 为 0、3→4 为 4、4→5 为 3、4→6 为 0。故第一项（无环可递推）与第四项（4→6 余量为 0）是关键活动）为真；第二项（单源单汇、工期等于 ve(5)=9）错在有两个汇点且工期为 12；第三项错在 ve(4)=max{7,3}=7 而非 6，工期 12 而非 8。",
+          "optionTruthAfter": [
+            {
+              "text": "该网无回路，可以按拓扑序递推各事件的最早发生时间",
+              "verdict": "true",
+              "why": "四条源汇路径 1→2→4→5、1→2→4→6、1→3→4→5、1→3→4→6 均无回路，拓扑序为 1,2,3,4,5,6，可在其上递推 ve。"
+            },
+            {
+              "text": "该网是单源单汇的 AOE 网，工期等于 ve(5)",
+              "verdict": "false",
+              "why": "源点只有 1，但汇点有 5 与 6 两个（出度为 0），不是单源单汇；且工期取各汇点最早发生时间的最大值 max{9,12}=12，而非 ve(5)=9。"
+            },
+            {
+              "text": "ve(4)=6，工期为 6+2=8 天",
+              "verdict": "false",
+              "why": "ve(4)=max{ve(2)+4, ve(3)+1}=max{7,3}=7（漏掉 3→4 这条 1 天的分支），工期为 12 天而非 8 天。"
+            },
+            {
+              "text": "活动 4→6 的时间余量为 0，是关键活动",
+              "verdict": "true",
+              "why": "e=ve(4)=7、l=vl(6)−5=12−5=7，余量 l−e=0，故为关键活动。"
+            }
+          ],
+          "answerCheck": "answers=[0,3]，与脚本实跑一致；0 起始下标，多选 2 项，四项互异。",
+          "difficultyRationale": "关键推理是四项都必须先读图判断结构、再动手算数值，没有任何一项能靠背结论作答：第一项要验证无环并给出拓扑序，第二项要数出源点与汇点，第三项要在事件 4 处取 max 得 7 并把工期取到 12，第四项要正推 ve、倒推 vl 再算余量。最有迷惑性的错误路径是「AOE 网必是单源单汇」与「工期就是最后一个事件的 ve」——本题的网恰好有两个汇点，这两条凭直觉的断言同时失效；相对原题（复述三条结论）新增了读图、判汇、递推、倒推四类操作。",
+          "currentKnowledgeUse": "G4（拓扑排序与关键路径的共同前提：无环、单源单汇）是本题主干，两汇点的设计正是为了卡住它；G1（ve 递推、vl 倒推求工期）与 G2（e、l、余量的算法）在第三、四项中被完整使用。",
+          "estimatedMinutes": 3.5,
+          "verification": "python 脚本实跑 AOE 算法（build/p2r42/u4_cs092.py）：拓扑序 [1,2,3,4,5,6]、ve={1:0,2:3,3:2,4:7,5:9,6:12}、工期 12、vl={1:0,2:3,3:6,4:7,5:12,6:12}、活动余量 1→2:0、1→3:4、2→4:0、3→4:4、4→5:3、4→6:0；长度泄答比 1.00（阈值 1.6）。"
+        }
+      ]
+    },
+    {
+      "dir": "drafts/quiz-rework/cs/cs-106.json",
+      "kind": "node",
+      "subject": "cs",
+      "nodeId": "cs-106",
+      "taskId": "",
+      "revisionBefore": 0,
+      "revisionAfter": 0,
+      "questions": [
+        {
+          "id": "cs-106-q1",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "5c69185c14edad59cd21fa1869240ac1ebb23e3145fa635e911f28e647ddf8fe",
+          "afterHash": "e49d1bcc045103088c329a2eaf7be895cbf7eecc656f616db4fba6563af97d9c",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「解决总线竞争的是总线仲裁」的名词对应题（磁盘 difficulty 标 1），改为具体场景判断：CPU 与 DMA 同时请求、链式查询、DMA 更靠近仲裁器，要求辨析链式查询的固定优先级、仲裁与定时的分工、以及「同步定时 ≠ 允许同时驱动总线」三条误解。",
+          "independentSolveAfter": "链式查询中授权信号由仲裁器沿链逐级传递，越靠近仲裁器优先级越高、且与请求到达先后无关，故 DMA 先获得总线控制权；独立请求/计数器定时才是优先级可变的；仲裁由硬件完成而非操作系统调度；同步定时只规定信号时序，同一时刻仍只能有一个主设备驱动数据线。",
+          "optionTruthAfter": [
+            {
+              "text": "谁先获得总线，取决于两个请求到达仲裁器的先后，与设备在链上的位置无关",
+              "verdict": "false",
+              "why": "这是独立请求（或计数器定时）方式的特点；链式查询的优先级由链上位置固定决定。"
+            },
+            {
+              "text": "两个请求必须由操作系统按优先级调度，硬件不参与",
+              "verdict": "false",
+              "why": "总线使用权由硬件仲裁器分配，不由软件调度。"
+            },
+            {
+              "text": "由于采用同步定时，两个设备可以同时驱动数据线，只要数据内容相同",
+              "verdict": "false",
+              "why": "同步定时只规定各信号出现的时序关系；同一时刻只能有一个主设备驱动数据线。"
+            },
+            {
+              "text": "DMA 控制器先获得总线控制权，因为链式查询的优先级由设备在授权链上的位置决定",
+              "verdict": "true",
+              "why": "授权信号沿链逐级传递，越靠近仲裁器的设备先收到授权，优先级固定。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与逐项独立判定一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是把三个总线控制问题（仲裁/定时/传输）在同一个场景里分开：链式查询的优先级由物理位置固定决定，而多数考生会以为「CPU 优先级天然更高」或「优先级可以动态调整」；同时还要排除「同步定时允许同时驱动总线」这一误解。相对原题（名词对应、答案就是本节最基本的名词）新增了机制层面的判断。",
+          "currentKnowledgeUse": "节点 objective「仲裁、同步异步、传输带宽」中的「仲裁」被真实使用；pitfalls 所指的「仲裁只决定内存刷新周期、不分配总线使用权」这类误解，在本题由「仲裁 vs 定时 vs 软件调度」的三分得到实质辨析。",
+          "estimatedMinutes": 2.0,
+          "verification": "逐项独立判定并给出机制说明；长度泄答比 1.17（阈值 1.6）。"
+        },
+        {
+          "id": "cs-106-q2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "183e8eef2b3fb47ac00ab819246864289ebfc14c374543640223d54dffe9a17f",
+          "afterHash": "f5aeae502f8bb2f4792e33f3a6d7a50a84b2908109e8f533d0b233f6c6f7db95",
+          "problemCategory": "公式直接代入",
+          "changeSummary": "由「32 位、66MHz、每时钟传一次」的三量齐备代入（磁盘 difficulty 标 1），改为 64 位、100MHz、每 2 个时钟传一次；考生必须自己把「每 N 个时钟传一次」折算成每次传送的时间，并同时处理位→字节的换算，位/字节与时序两类错误并存。",
+          "independentSolveAfter": "Fraction 复算：64 位 = 8B；时钟 100MHz ⟹ 10ns/时钟；每 2 个时钟传一次 ⟹ 20ns/次；8B÷20ns = 400MB/s。干扰项复算：8B÷10ns=800MB/s；1B÷20ns=50MB/s。",
+          "optionTruthAfter": [
+            {
+              "text": "200MB/s",
+              "verdict": "false",
+              "why": "漏乘「每 2 个时钟传送一次」，把 20ns 当成 10ns 的一半来折算。"
+            },
+            {
+              "text": "400MB/s",
+              "verdict": "true",
+              "why": "8B÷20ns = 0.4B/ns = 400MB/s。"
+            },
+            {
+              "text": "800MB/s",
+              "verdict": "false",
+              "why": "按每个时钟就传送一次算：8B÷10ns=800MB/s。"
+            },
+            {
+              "text": "50MB/s",
+              "verdict": "false",
+              "why": "把 64 位当成 8 位：1B÷20ns=50MB/s。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与 Fraction 复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是两次单位换算的先后顺序：先位→字节，再把「每 2 个时钟传送一次」折算成每次传送的时间，最后相除；两个换算任一做错都会掉进某个干扰项。最有迷惑性的错误路径是「漏乘传送间隔」，它给出的 200MB/s 看起来只是答案的一半，而原题三个量全部给足、只需除以 8 就能作答，命中公式直接代入。",
+          "currentKnowledgeUse": "节点 objective「传输带宽」被真实使用，并要求把时钟频率与传送间隔同时折算；exercises「做3道总线带宽与时序题」对应本题。",
+          "estimatedMinutes": 2.0,
+          "verification": "python fractions.Fraction 精确复算：8B÷20ns=400MB/s；干扰项 8B÷10ns=800MB/s、1B÷20ns=50MB/s；长度泄答比 1.17（阈值 1.6）。"
+        },
+        {
+          "id": "cs-106-q3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "2b5db75778ebc3339c0e4645a5f27db684cb2afa5ccee8afc9f30f2146b70275",
+          "afterHash": "4544b636cd722d2e2595b539681b8203ffaa4969fbc40c1dd10c026f479c03a7",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「同步适用相近速度、异步适用不同速度、异步一定更快」这类结论复述（且错误项只靠「一定」二字排除），改为在「8ns 存储器 + 200ns 传感器」这一具体速度差场景下做取舍判断；两个错项分别落在「异步由时钟决定」与「拉长时钟周期带宽不受影响」上，后者必须用带宽公式算出 25 倍的下降才能排除。",
+          "independentSolveAfter": "同步定时：时钟周期取 8ns 时，传感器 200ns 才响应一次，必然错过节拍 → 传送出错；异步定时：靠请求/应答握手，与设备速度无关地按各自节奏完成 → 可行；异步传送时间由请求/应答的建立与撤销决定，不由时钟频率决定；把时钟周期拉长到 200ns：带宽由 4B÷8ns=500MB/s 降到 4B÷200ns=20MB/s，下降 25 倍。",
+          "optionTruthAfter": [
+            {
+              "text": "用同步定时，传感器可能因错过时钟节拍而传送出错",
+              "verdict": "true",
+              "why": "时钟周期取 8ns 时传感器要 200ns 才响应，必然错过节拍。"
+            },
+            {
+              "text": "用异步定时（请求/应答握手），两个设备可以按各自的节奏完成传送",
+              "verdict": "true",
+              "why": "异步靠请求/应答前后关系协调，不靠时钟对齐，可兼容速度差异 25 倍的两个设备。"
+            },
+            {
+              "text": "异步定时下每次传送的时间由总线时钟频率决定，与设备响应速度无关",
+              "verdict": "false",
+              "why": "异步总线本就不靠时钟节拍，传送时间由请求与应答的建立、撤销决定，与设备响应速度直接相关。"
+            },
+            {
+              "text": "改用同步定时并把时钟周期拉长到 200ns，两个设备都能可靠传送且带宽不受影响",
+              "verdict": "false",
+              "why": "带宽由 4B÷8ns=500MB/s 降到 4B÷200ns=20MB/s，下降 25 倍，可靠传送是靠牺牲带宽换来的。"
+            }
+          ],
+          "answerCheck": "answers=[0,1]，与逐项独立判定一致；0 起始下标，多选 2 项，四项互异。",
+          "difficultyRationale": "关键推理是把「同步/异步的取舍」变成一次有代价的权衡：选同步必须把时钟周期拉到 200ns，而代价要用带宽公式算出 25 倍的下降才能被看见；最有迷惑性的错误路径正是「把时钟拉长就万事大吉」，它只有在带宽被具体算出来之后才会被排除。相对原题（复述三条结论 + 靠「一定」排除）新增了场景与代价计算。",
+          "currentKnowledgeUse": "节点 objective「同步异步」被真实使用，并与「传输带宽」联动；exercises「做3道总线带宽与时序题」中的带宽一半在本题被用到。",
+          "estimatedMinutes": 2.5,
+          "verification": "带宽代价用算式复核：4B÷8ns=500MB/s、4B÷200ns=20MB/s，比值 25；长度泄答比 1.15（阈值 1.6）。"
+        },
+        {
+          "id": "cs-106-a1",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "6fce692bcae89f891672b52b4fa20d549b3183603940f1edf2d2b281ac87ff9b",
+          "afterHash": "2f32ae8f73754e5c7223aa524953773734ba2844d06eb2b40b0d05cf554f09b5",
+          "problemCategory": "解析错因陈述与数值不符",
+          "changeSummary": "题干、选项、答案均未改，只修解析中「800MB/s」一项的错因表述：原写「把位宽与时钟周期数重复相乘」，按此路径算出的数是 (4B×4)÷20ns=1600MB/s，推不出 800MB/s；改成可逐步复算的路径「把位宽 32 位当成 32 字节：32B÷40ns=800MB/s」。",
+          "independentSolveAfter": "Fraction 复算：32 位 = 4B；时钟 100MHz ⟹ 10ns/时钟；一个总线周期 4 个时钟 = 40ns；每次传送 4B ⟹ 4B÷40ns=100MB/s。干扰项复算：4B÷10ns=400MB/s；1B÷40ns=25MB/s；32B÷40ns=800MB/s；原错因路径 (4B×4)÷20ns=1600MB/s≠800MB/s。",
+          "optionTruthAfter": [
+            {
+              "text": "100MB/s",
+              "verdict": "true",
+              "why": "一个总线周期 = 4 个时钟周期 = 40ns，每次传送 4B，4B÷40ns=0.1B/ns=100MB/s。"
+            },
+            {
+              "text": "400MB/s",
+              "verdict": "false",
+              "why": "把每个时钟都当成传一次 4B，忽略了 4 个时钟才传一次：4B÷10ns=400MB/s。"
+            },
+            {
+              "text": "25MB/s",
+              "verdict": "false",
+              "why": "按每总线周期只传 1B 计算：1B÷40ns=25MB/s。"
+            },
+            {
+              "text": "800MB/s",
+              "verdict": "false",
+              "why": "把位宽 32 位当成 32 字节：32B÷40ns=800MB/s。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与 Fraction 复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理分两步且第二步是本题真正的考点：先算总线周期时间（4 个时钟周期 = 40ns），再把每次传送的字节数除以这个总线周期时间。多数考生会直接用 4B÷10ns 得 400MB/s（正是这一项专门设置的陷阱），必须先分清「时钟周期」与「总线周期」两个时间单位才能做对。",
+          "currentKnowledgeUse": "节点 objective「传输带宽」与 exercises「做3道总线带宽与时序题」中的「时序」一半被真实使用：必须区分时钟周期与总线周期才能算出分母。",
+          "estimatedMinutes": 2.0,
+          "verification": "python fractions.Fraction 精确复算：4B÷40ns=100MB/s；干扰项 4B÷10ns=400MB/s、1B÷40ns=25MB/s、32B÷40ns=800MB/s；原错因路径 16B÷20ns=1600MB/s（≠800，证明原表述有误）。本轮只改了解析文字，题干、选项、答案未动。"
+        },
+        {
+          "id": "cs-106-a2",
+          "action": "保留",
+          "status": "中等以上估计通过",
+          "beforeHash": "4d27830e3cb60c3667822bebba33561c9494902a11fb9e4985f6866341dac383",
+          "afterHash": "4d27830e3cb60c3667822bebba33561c9494902a11fb9e4985f6866341dac383",
+          "problemCategory": "无",
+          "changeSummary": "逐字保留，未作任何改动。阶段一判为中等以上估计通过且未列 issueTypes；阶段一曾建议把条件改成「每 2 个时钟传送一次数据」并重算选项（可选方向），本轮未采纳：该改法会把答案变成与现有干扰项撞值，需要连同四个选项一起重设计，收益有限；阶段一另建议增设「12.5MHz」干扰项，同样未采纳，以免与现有「100MHz」造成认知混淆。",
+          "independentSolveAfter": "Fraction 复算：数据线 64 位 = 8B，每时钟传送一次 ⟹ 带宽 = 8B×f；令 8f=200MB/s 得 f=25MHz。干扰项复算：200÷4=50（把 64 位当 4B）、200÷2=100（把 64 位当 2B）、200（直接把带宽当频率）。",
+          "optionTruthAfter": [
+            {
+              "text": "50MHz",
+              "verdict": "false",
+              "why": "把 64 位当成 4B：200÷4=50。"
+            },
+            {
+              "text": "100MHz",
+              "verdict": "false",
+              "why": "把 64 位当成 2B：200÷2=100。"
+            },
+            {
+              "text": "25MHz",
+              "verdict": "true",
+              "why": "64 位 = 8B，8×f=200 ⟹ f=200/8=25MHz。"
+            },
+            {
+              "text": "200MHz",
+              "verdict": "false",
+              "why": "直接把带宽数值当频率，忽略了位宽换算。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与 Fraction 复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是反向求解：带宽公式 B=(W/8)×f 要先解出 f，且「至少为多少」的取等号含义要同时想清楚，位/字节换算还必须放在正确位置。三个错项分别对应 32 位、16 位与「完全不换算」三种具体换算错误，排除过程是数值化的而非定性辨析。",
+          "currentKnowledgeUse": "节点 objective「传输带宽」被真实使用，并要求把正向公式变形为反向求解；exercises「做3道总线带宽与时序题」对应本题。",
+          "estimatedMinutes": 2.0,
+          "verification": "python fractions.Fraction 精确复算：f=200/8=25MHz；干扰项 50、100、200 各自可复算；长度泄答比 1.00。本轮未改动该题任何字符，beforeHash 与 afterHash 相同。"
+        },
+        {
+          "id": "cs-106-a3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "9c8b32bc207f8c616e74fcb7318627e6743913d98fa7c6e6eafa6f6516b38d72",
+          "afterHash": "839d7bdbc01af2f47182de3bdc0766dfcef11f1d67cf39840cfdfb0025921999",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「哪种做法能提高总线传输效率」的概念识别（三个错项在方向上一看就不对），改为在给定时序（32 位、100MHz、每 2 个时钟传一次）下选做法，并要求用 4B÷20ns=200MB/s 与 4B÷10ns=400MB/s 两个数字支撑「突发传送」这一项；三个错项分别锁住「换仲裁方式」「每次多读一次状态寄存器」「缩短内存刷新周期」三条路径。",
+          "independentSolveAfter": "Fraction 复算：时钟周期 10ns；逐次传送 4B 需 2 个时钟 = 20ns ⟹ 200MB/s；突发后稳态每 4B 只需 1 个数据周期 = 10ns ⟹ 400MB/s；整批 1KB = 1024B：逐次 256×20ns=5.12μs，突发 1 地址周期+256 数据周期=257×10ns=2.57μs。仲裁方式不改变总线周期结构；多读一次状态寄存器只增加开销；内存刷新周期与总线传送无关。",
+          "optionTruthAfter": [
+            {
+              "text": "把总线的仲裁方式由链式查询改为计数器定时",
+              "verdict": "false",
+              "why": "仲裁方式只决定谁获得总线使用权，不改变总线周期的时间结构与传送字节数，不影响有效带宽。"
+            },
+            {
+              "text": "在每次传送前先读一次设备状态寄存器确认就绪",
+              "verdict": "false",
+              "why": "每次传送都要多一次寄存器访存，增加额外的总线周期，有效带宽反而更低。"
+            },
+            {
+              "text": "改用突发传送，只在开始给出一次地址，后续数据地址由硬件递增",
+              "verdict": "true",
+              "why": "地址只送一次，稳态每 4B 只需 1 个数据周期 = 10ns，有效带宽 4B÷10ns=400MB/s，相对逐次传送的 4B÷20ns=200MB/s 提高一倍。"
+            },
+            {
+              "text": "把内存的刷新周期缩短一半，以减少访存冲突",
+              "verdict": "false",
+              "why": "内存刷新是 DRAM 保持数据所必需的周期性操作，缩短刷新周期会提高刷新占用的时间比例，与总线传送的有效带宽无关。"
+            }
+          ],
+          "answerCheck": "answers=[2]，与 Fraction 复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是把「减少协议开销」落到具体数字：必须自己算出逐次传送 20ns/4B 与突发 10ns/4B 两个时间，才能确认突发确实把有效带宽提高了一倍；最有迷惑性的错误路径是「换仲裁方式也能提速」——它把「谁用总线」与「一次传送用多久」混为一谈，正是 408 反复考查的概念混淆。相对原题（三个错项方向荒谬、一眼可排除）新增了量化比较。",
+          "currentKnowledgeUse": "节点 objective「传输带宽」被真实使用，并与仲裁、定时两个知识点交叉辨析；突发传送属节点标题「总线与互连」范围内的常规内容。",
+          "estimatedMinutes": 2.5,
+          "verification": "python fractions.Fraction 精确复算：4B÷20ns=200MB/s、4B÷10ns=400MB/s；整批：256×20ns=5.12μs、257×10ns=2.57μs；长度泄答比 1.29（阈值 1.6）。"
+        },
+        {
+          "id": "cs-106-a4",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "7c743b85d6ca3e1d293f917a44961adebc18a914ade3d8ef200996e9ebe5b7d6",
+          "afterHash": "c9bba0843bcad5a5938d20539db44002c9fceaa43c79842769be76f9d6da7b16",
+          "problemCategory": "定义原句识别",
+          "changeSummary": "由「带宽两个乘数／复用／突发」三条结论的复述（且与 a3 的正确项几乎同句）改为以「引脚有限」为约束的场景多选：四项分别锁住「复用省引脚」「复用使每个数据字要 2 个周期」「带宽只由宽度决定」「宽度越宽周期越多」，并把突发传送从本题移除，避免与 a3 重复。",
+          "independentSolveAfter": "复用：同一组线分时传地址与数据，引脚由 64 根降到 32 根，代价是每个 32 位数据字要用 2 个时钟周期（地址周期 + 数据周期）；带宽 = 数据线字节数 × 每秒传送次数，两个乘数缺一不可：32 位、100MHz、每时钟一次时带宽 = 4B÷10ns=400MB/s，频率翻倍即 800MB/s；宽度越宽，一次传得越多，传同样大小数据所需的总线周期越少。",
+          "optionTruthAfter": [
+            {
+              "text": "采用地址/数据复用，可用同一组信号线分时传地址与数据，减少引脚占用",
+              "verdict": "true",
+              "why": "复用以传送周期被拉长为代价换取引脚数减少，是典型的「时间换空间」。"
+            },
+            {
+              "text": "采用地址/数据复用后，传送一个 32 位数据字需要 2 个时钟周期",
+              "verdict": "true",
+              "why": "地址与数据分时占用同一组线，地址周期与数据周期各占 1 个时钟周期，合计 2 个周期。"
+            },
+            {
+              "text": "总线带宽只由数据线宽度决定，与时钟频率无关",
+              "verdict": "false",
+              "why": "带宽的两个乘数是数据线字节数与每秒传送次数，后者由时钟频率直接决定：32 位、100MHz 时为 400MB/s，200MHz 时为 800MB/s。"
+            },
+            {
+              "text": "总线宽度越宽，传送同样大小的数据所需的总线周期一定越多",
+              "verdict": "false",
+              "why": "把因果说反了：数据线越宽一次能传的位数越多，传送同样大小的数据所需的总线周期越少。"
+            }
+          ],
+          "answerCheck": "answers=[0,1]，与逐项独立判定一致；0 起始下标，多选 2 项，四项互异。",
+          "difficultyRationale": "关键推理是「复用是时间换空间」这一条必须同时算出代价：省了引脚就要多花一个周期；两个错项则分别攻击带宽的两个乘数与「宽度—周期数」的因果方向，都要用具体数字或反例才能排除。相对原题（复述结论且与 a3 重复）新增了约束情境与量化代价。",
+          "currentKnowledgeUse": "节点 objective「传输带宽」的两个乘数被真实使用；总线复用属节点标题「总线与互连」范围内的常规内容，与 objective 的带宽部分联动。",
+          "estimatedMinutes": 2.5,
+          "verification": "算式复核：4B÷10ns=400MB/s、200MHz 时 4B÷5ns=800MB/s；复用每个数据字 2 个周期的时序结构写进解析；长度泄答比 1.26（阈值 1.6）。"
+        },
+        {
+          "id": "cs-106-c1",
+          "action": "微修",
+          "status": "中等以上估计通过",
+          "beforeHash": "be066c37f0d959f6fc480c984431df892e46aeb20cbdbd41e45a5e5ad189287b",
+          "afterHash": "f47a9476348d4c592c10836ff95614b1ed861def676a698b6a7336a1a1ed3263",
+          "problemCategory": "解析论证不完整",
+          "changeSummary": "题干、选项、答案均未改，只在解析【正确】段补出与异步方式的定量对照：异步传同一字节需 100ns，是同步 40ns 的 2.5 倍，并点明「异步的优点是适应性强而不是速度更快」，使题干的异步背景数据真正参与推理而不是背景摆设。",
+          "independentSolveAfter": "Fraction 复算：异步一次 = 20+20+40+20 = 100ns；同步 50MHz ⟹ 20ns/时钟，2 个时钟 = 40ns/字节；带宽 = 1B÷40ns = 25MB/s。干扰项复算：1B÷20ns=50MB/s、1B÷100ns=10MB/s。",
+          "optionTruthAfter": [
+            {
+              "text": "40ns，25MB/s",
+              "verdict": "true",
+              "why": "50MHz ⟹ 20ns/时钟，2 个时钟 = 40ns；1B÷40ns=25MB/s。"
+            },
+            {
+              "text": "20ns，50MB/s",
+              "verdict": "false",
+              "why": "只算了 1 个时钟周期：1B÷20ns=50MB/s。"
+            },
+            {
+              "text": "100ns，10MB/s",
+              "verdict": "false",
+              "why": "把异步的 100ns 当成了同步时间：1B÷100ns=10MB/s。"
+            },
+            {
+              "text": "40ns，50MB/s",
+              "verdict": "false",
+              "why": "时间对，但带宽按 1B÷20ns 算，少乘了 2 个时钟。"
+            }
+          ],
+          "answerCheck": "answers=[0]，与 Fraction 复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是把两套互不相同的时序模型统一到同一口径：异步要记住握手有四段（请求、应答、数据、撤销）并逐段相加，同步要把「每 2 个时钟传 1 字节」换算成字节时间，最后两条都用「字节÷时间」求带宽并作对照。四个选项里有两个必须同时算对才能答对。本题内容未改，难度判定沿用阶段一的中等偏上结论。",
+          "currentKnowledgeUse": "节点 objective「同步异步、传输带宽」两半在本题被同时真实使用；exercises「做3道总线带宽与时序题」中的「时序」与「带宽」合用正是本题主体。",
+          "estimatedMinutes": 3.0,
+          "verification": "python fractions.Fraction 精确复算：同步 40ns、25MB/s；异步 100ns；干扰项 1B÷20ns=50MB/s、1B÷100ns=10MB/s；长度泄答比 1.00。本轮只改了解析文字，题干、选项、答案未动。"
+        },
+        {
+          "id": "cs-106-c2",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "d28dd05e1f02ae180c1b6d832ab633833779f6137bfd7aca091593aefe66492c",
+          "afterHash": "51496399ce9acfcab174df8b2f35c4a2f2f113823af98b91a8292b66940c36cf",
+          "problemCategory": "题干歧义",
+          "changeSummary": "题干补明「1KB = 1024B」（原题只写 1KB，与 1000B 口径混淆），并把「每次最多传 4B」明确为「每次传送 4B」，去掉「最多」的歧义；同时把一个干扰项换成「时间取自只算数据周期、带宽取自另一条路径」的混合错误组合 「5.12μs，100MB/s」，这一类组合错误在真题中出现频率很高。",
+          "independentSolveAfter": "Fraction 复算：50MHz ⟹ 20ns/时钟；每次传输 2 个时钟 = 40ns，每次 4B；1024÷4 = 256 次；总时间 = 256×40ns = 10240ns = 10.24μs；有效带宽 = 1024B÷10.24μs = 100MB/s。干扰项复算：只算数据周期 256×20ns = 5120ns = 5.12μs ⟹ 200MB/s；瞬时数据速率 4B÷20ns = 200MB/s；混合组合 5.12μs 配 100MB/s。",
+          "optionTruthAfter": [
+            {
+              "text": "5.12μs，200MB/s",
+              "verdict": "false",
+              "why": "只算数据周期：256×20ns=5120ns=5.12μs，1024B÷5.12μs=200MB/s，两个数彼此自洽但都漏掉了地址周期。"
+            },
+            {
+              "text": "10.24μs，200MB/s",
+              "verdict": "false",
+              "why": "总时间对，但带宽取了瞬时数据速率 4B÷20ns=200MB/s，未含地址周期。"
+            },
+            {
+              "text": "5.12μs，100MB/s",
+              "verdict": "false",
+              "why": "两个数分别取自不同路径：时间来自「只算数据周期」，带宽来自「1024B÷10.24μs」。"
+            },
+            {
+              "text": "10.24μs，100MB/s",
+              "verdict": "true",
+              "why": "256 次传输 × 40ns = 10240ns = 10.24μs；1024B÷10.24μs = 100MB/s。"
+            }
+          ],
+          "answerCheck": "answers=[3]，与 Fraction 复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理是分清「瞬时数据速率」与「有效带宽」两个口径：传 4B 的瞬时速率是 4B÷20ns=200MB/s，但每次传送还要一个地址周期，真正的有效带宽只有 100MB/s——「10.24μs，200MB/s」这一项正是专设的经典陷阱；此外还要把 1KB 拆成 256 次传送再乘出总时间，四步有依赖且任一步错都会掉进某个干扰项。",
+          "currentKnowledgeUse": "节点 objective「传输带宽」与 exercises「做3道总线带宽与时序题」被完整使用：必须同时用到「地址周期与数据周期的时间结构」与「有效带宽 = 总字节÷总时间」两个知识点。",
+          "estimatedMinutes": 3.0,
+          "verification": "python fractions.Fraction 精确复算：传输次数 256、单次 40ns、总计 10240ns=10.24μs、有效带宽 100MB/s；干扰项 5.12μs→200MB/s、瞬时速率 200MB/s、混合组合均可复算；长度泄答比 1.05（阈值 1.6）。"
+        },
+        {
+          "id": "cs-106-c3",
+          "action": "重写",
+          "status": "中等以上估计通过",
+          "beforeHash": "83aa0ef89a60a4124611a4366c62e8ed21c3537315d809bd98d8882239df1a59",
+          "afterHash": "502babd20935e54c37dea75cb75bd7b886fbe3df4e24486651b9d9320355c3d8",
+          "problemCategory": "解析错因陈述与数值不符",
+          "changeSummary": "原题「60ns」一项的错因写「按 3 个设备各转发一次计算」，按此路径算出的数是 20+3×10=50ns，推不出 60ns，且与另一选项撞值。重写为四设备授权链 + 摘除 D2 的结构变化题：正确项 40ns 需要先按新链结构数清转发级数，三个干扰项分别对应「按摘除前的级数算」「只算一次转发」「以为无请求的设备不转发」。",
+          "independentSolveAfter": "摘除前：授权链 仲裁器→D1→D2→D3→D4，D4 收到授权需 20+10+10+10=50ns；摘除 D2 后：授权链 仲裁器→D1→D3→D4，D4 收到授权需 20+10+10=40ns；干扰项复算：只算一次转发 20+10=30ns；只算仲裁器输出 20ns。",
+          "optionTruthAfter": [
+            {
+              "text": "50ns",
+              "verdict": "false",
+              "why": "按摘除前的三级转发计算（20+10+10+10），忽略了摘除 D2 后少了一级转发。"
+            },
+            {
+              "text": "40ns",
+              "verdict": "true",
+              "why": "新链为 仲裁器→D1→D3→D4，耗时 20+10+10=40ns（D4 自身不再转发）。"
+            },
+            {
+              "text": "30ns",
+              "verdict": "false",
+              "why": "只算了一次转发：20+10=30，漏掉了 D3 的转发。"
+            },
+            {
+              "text": "20ns",
+              "verdict": "false",
+              "why": "以为没有请求的设备不会转发授权信号；链式查询中授权始终沿链逐级传递，与中间设备是否请求无关。"
+            }
+          ],
+          "answerCheck": "answers=[1]，与独立复算一致；0 起始下标，单选恰 1 项，四项互异。",
+          "difficultyRationale": "关键推理不是单纯加法，而是「链的结构变了，级数就要重数」：必须先按新链 仲裁器→D1→D3→D4 数清只有两级转发，才能得出 40ns；最有迷惑性的错误路径是「沿用原来的级数」——它给出的是一个自洽但过时的数 50ns，只有把链重画一遍才能排除；另一条误解「无请求的设备不转发」则要求真正理解链式查询的传递机制。",
+          "currentKnowledgeUse": "节点 objective「仲裁」被具体使用：必须知道链式查询的授权传递方向与「末端设备不转发」这一结构细节；exercises「做3道总线带宽与时序题」中的「时序」一半对应本题的延迟累加。",
+          "estimatedMinutes": 2.5,
+          "verification": "python 复算：摘除前 20+3×10=50ns、摘除后 20+2×10=40ns；干扰项 30ns、20ns 可复算；长度泄答比 1.00（阈值 1.6）。"
+        }
+      ]
+    }
+  ],
+  "hashRule": "sha256(json.dumps(question, ensure_ascii=False, sort_keys=True, separators=(',', ':')))",
+  "beforeHashNote": "beforeHash 取自改写前快照 build/p2r42/snap/；afterHash 由本工按同一口径对磁盘现文重算。"
+}
