@@ -29,8 +29,8 @@
   "coreGoals": [
     { "id": "G1", "text": "掌握 getline 的整行读取行为：空格保留、换行符为界且不进入字符串" },
     { "id": "G2", "text": "掌握 size() 的长度语义：返回字符个数，空串为 0（非首字符编码）" },
-    { "id": "G3", "text": "分清 getline 与 cin>> 的适用场景：整行（含空格）与单个词，并判断读完后输入流里剩下什么" },
-    { "id": "G4", "text": "理解字符串下标从 0 编号，末字符下标是 size()-1，size() 随内容变化" }
+    { "id": "G3", "text": "分清 getline 与 cin>> 的适用场景：整行（含空格）与单个词" },
+    { "id": "G4", "text": "理解字符串下标从 0 编号，size() 随内容变化" }
   ],
   "questions": [
     {
@@ -87,8 +87,7 @@
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
       "estimatedMinutes": 2.5
-    }
-  ],
+    }  ],
   "totalEstimatedMinutes": 11.5,
   "source": {
     "type": "自编",
