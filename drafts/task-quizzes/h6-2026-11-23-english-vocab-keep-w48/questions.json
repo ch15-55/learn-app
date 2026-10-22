@@ -5,100 +5,138 @@
   "questions": [
     {
       "id": "h6-2026-11-23-english-vocab-keep-w48-q1",
-      "prompt": "把词表 H 中的 portable 按词根词缀拆解，正确的过程是？",
+      "prompt": "（自编材料，非真题原文）根据上面短文，engineers 每天早晨检查车辆后发到 control room 的「the day's fault list」最可能指下列哪一类内容？",
       "options": [
-        "port（港口）＋ -able：只能指港口可用的",
-        "port（部分）＋ -able：可拆成几部分的",
-        "port（携带）＋ -able（能够…的）：便于携带的",
-        "port（门）＋ -able：像门一样可开合的"
+        "员工当天的考勤异常清单",
+        "乘客对夜班服务的投诉清单",
+        "当天需要检修的车辆故障清单",
+        "大雾天气下的能见度观测记录"
       ],
       "answers": [
         2
       ],
-      "explanation": "证据句（词表第1条）：\"She bought a portable charger for the long train ride.\" 长途火车上她买了一个便携充电器——拆解过程：port 词根意为「搬运、携带」（同根词 transport「运送」），-able 意为「能够…的」，port＋able → 能够被带着走 → 便于携带的，回句验证与 charger（充电器）搭配讲得通。「port（港口）」不对：port 表港口时是独立名词，构词处的词根义是携带，airport 才是港口义的复合词；「port（部分）」不对：表部分的是 portion 一系，与充电器 portable 无关；「port（门）」不对：表门的词根是 port 的另一来源（如 portal），整词义「可开合」与充电器句义不符。当前知识的作用点：拆词根→加词缀义→回句验证，三步走完才能锁定词义。复习定位：词汇摸底与词根 · 二轮巩固复看薄弱点（port「携带」词根与 transport、portable 同根互证）。",
+      "explanation": "【正确】「当天需要检修的车辆故障清单」成立。定位依据是同句的两个动作：engineers inspect the trams before the first departure（工程师在首班车前检查有轨电车）→ then transmit the day's fault list to the control room（把当天的故障清单发给控制室）。被检查的对象是车辆，被发出的清单自然也是车辆的问题，因此 fault 在这里指的是机器的故障。\n【错项】「员工当天的考勤异常清单」无依据：文中检查的是 trams（车辆），不是员工，记录的是设备问题而非人的出勤。「乘客对夜班服务的投诉清单」无依据：complaint 一词全文未出现，且发清单的是工程师而非客服。「大雾天气下的能见度观测记录」属张冠李戴：fog 确实在文中出现，但它出现在后面「night services are suspended」那一句里，与 fault list 不在同一语境，且能见度观测不由检查车辆的工程师发出。\n【考点】本题考的是语境义与证据整合：fault 一词本身多义（机器故障／人的过错／商品的缺点／法律责任），必须靠同句的 inspect the trams 把义项定下来；读词时先看它在句中的搭配对象，是本节点「回看已学词汇 + 复看薄弱点」的核心动作。\n【复习定位】词汇 · 二轮巩固（今天只读：本周回看这一学习线已经学过的范围；今天只做：复看薄弱点和已有错题）· 回到本段把 inspect、transmit 两个词各自的对象圈出来，据此判断 fault list 是谁的什么清单。",
       "materials": {
         "sharedTextId": "h6-2026-11-23-english-vocab-keep-w48-text-1",
-        "sharedText": "1. portable — She bought a portable charger for the long train ride.\n2. inspect — Engineers inspect the bridge twice a year for safety.\n3. transmit — The station transmits signals to the whole region.\n4. convert — The old factory was converted into small apartments.\n5. audience — The audience applauded warmly for several minutes.\n6. suspend — All flights were suspended because of the heavy fog.",
-        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
-      }
+        "sharedText": "The riverside depot used to store tram parts. Last spring the city converted it into a bicycle workshop, and a portable repair stand now sits outside. Every morning engineers inspect the trams before the first departure, then transmit the day's fault list to the control room. When heavy fog settles over the river, night services are suspended for a few hours and commuters wait in the hall. A public meeting about the conversion drew a large audience; most of them were neighbours who wanted to know what would replace the old trams.",
+        "note": "自编短文（词表 H·W48 语境段：portable / inspect / transmit / convert / audience / suspend），非真题原文、非用户个人词表；本组题目为自编"
+      },
+      "difficulty": 2,
+      "estimatedMinutes": 2.0,
+      "mode": "推断",
+      "type": "单选",
+      "currentGoals": [
+        "G2",
+        "G5"
+      ]
     },
     {
       "id": "h6-2026-11-23-english-vocab-keep-w48-q2",
-      "prompt": "把词表 H 中的 inspect 按词根词缀拆解，正确的过程是？",
+      "prompt": "（自编材料，非真题原文）根据上面短文中「When heavy fog settles over the river, night services are suspended for a few hours」这一句，可以推断出下列哪一项？",
       "options": [
-        "in-（向内）＋ spect（看）：向内细看，引申为检查",
-        "in-（否定）＋ spect（看）：看不见，引申为忽视",
-        "in-（再次）＋ spect（看）：反复看，引申为回忆",
-        "in-（在上）＋ spect（看）：俯视，引申为轻视"
-      ],
-      "answers": [
-        0
-      ],
-      "explanation": "证据句（词表第2条）：\"Engineers inspect the bridge twice a year for safety.\" 工程师每年两次检查桥梁安全——拆解过程：in- 在此表示「向内、进入」（不是否定），spect 词根意为「看」（同根词 respect、spectator），in＋spect → 往进去看 → 深入细看 → 检查，回句验证与 the bridge twice a year 呼应讲得通。「in-（否定）…忽视」不对：表否定的 invisible（看不见）属于本学习线词表 C 的词，inspect 的宾语是桥，不是看不见；「in-（再次）」不对：表再次的是 re-；「in-（在上）…俯视轻视」不对：表在上的是 survey/overlook 一系的 over-，inspect 的义是检查而非轻视。当前知识的作用点：in- 有「否定」与「向内」两种作用，靠词根义和回句验证区分。复习定位：词汇摸底与词根 · 二轮巩固复看薄弱点（spect「看」词根族：inspect/respect/spectator 各写一句）。",
-      "materials": {
-        "sharedTextId": "h6-2026-11-23-english-vocab-keep-w48-text-1",
-        "sharedText": "1. portable — She bought a portable charger for the long train ride.\n2. inspect — Engineers inspect the bridge twice a year for safety.\n3. transmit — The station transmits signals to the whole region.\n4. convert — The old factory was converted into small apartments.\n5. audience — The audience applauded warmly for several minutes.\n6. suspend — All flights were suspended because of the heavy fog.",
-        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
-      }
-    },
-    {
-      "id": "h6-2026-11-23-english-vocab-keep-w48-q3",
-      "prompt": "把词表 H 中的 transmit 按词根词缀拆解，正确的过程是？",
-      "options": [
-        "trans-（变化）＋ mit（变）：使事物变形",
-        "trans-（转让）＋ mit（给予）：转移所有权",
-        "trans-（透过）＋ mit（放）：光线透射",
-        "trans-（穿过）＋ mit（送）：送到对面，即传送"
-      ],
-      "answers": [
-        3
-      ],
-      "explanation": "证据句（词表第3条）：\"The station transmits signals to the whole region.\" 电台向整个地区传送信号——拆解过程：trans- 意为「横穿、越过、到对面」（同根词 transfer、transport），mit/miss 词根意为「送」（同根词 mission、submit），trans＋mit → 送过对面去 → 传送、播送，回句验证与 signals to the whole region 讲得通。「使事物变形」不对：变形是 transform 的词义，词根是 form（形状），不是 mit；「转移所有权」不对：那是 transfer 的特定语境义，词根是 fer（带）；「光线透射」不对：透射与句中电台传信号无关，mit 的义是送而非放。当前知识的作用点：trans- 的「过」＋mit 的「送」合成「传送」，并靠同根词互证。复习定位：词汇摸底与词根 · 二轮巩固复看薄弱点（trans- 词根族：transmit/transfer/transport 各配一句）。",
-      "materials": {
-        "sharedTextId": "h6-2026-11-23-english-vocab-keep-w48-text-1",
-        "sharedText": "1. portable — She bought a portable charger for the long train ride.\n2. inspect — Engineers inspect the bridge twice a year for safety.\n3. transmit — The station transmits signals to the whole region.\n4. convert — The old factory was converted into small apartments.\n5. audience — The audience applauded warmly for several minutes.\n6. suspend — All flights were suspended because of the heavy fog.",
-        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
-      }
-    },
-    {
-      "id": "h6-2026-11-23-english-vocab-keep-w48-q4",
-      "prompt": "把词表 H 中的 audience 按词根词缀拆解，正确的过程是？",
-      "options": [
-        "audi（说）＋ -ence：正在说话的人，即发言人",
-        "audi（听）＋ -ence（表人）：正在听的人，即听众",
-        "audi（看见）＋ -ence：在场观看的人，即观众",
-        "audi（声音）＋ -ence：录下声音的音频"
+        "轨道因大雾受损，需要长期维修",
+        "夜班车只是暂时停开几个小时，并非永久停运",
+        "夜班车从此被永久取消，不再恢复",
+        "市政府已决定改用自行车承担夜间运输"
       ],
       "answers": [
         1
       ],
-      "explanation": "证据句（词表第5条）：\"The audience applauded warmly for several minutes.\" 听众热烈鼓掌好几分钟——拆解过程：audi 词根意为「听」（同根词 audio），-ence 是名词后缀、可表人，audi＋ence → 听的人 → 听众，回句验证与 applauded（鼓掌）讲得通。「audi（说）」不对：表说的是 dict（如 dictate），说话的人也不会用鼓掌来回应自己；「audi（看见）」不对：表看的是 spect/vid，「观众」是 spectator、audience 偏「听」；「audi（声音）…一段录音」不对：audio 表声音的「录音」义要靠上下文，本句后缀 -ence 指人，录音无人可指。当前知识的作用点：先拆词根义再定后缀的指人用法，整词义回到鼓掌语境验证。复习定位：词汇摸底与词根 · 二轮巩固复看薄弱点（aud「听」词根族：audience/audio/auditorium 同根互证）。",
+      "explanation": "【正确】「夜班车只是暂时停开几个小时，并非永久停运」成立。句中 for a few hours 明确限定了停开的时长，是「暂时」的信号；大雾是天气现象，会散去，因此停运是临时措施而非永久决定。\n【错项】「轨道因大雾受损，需要长期维修」把天气现象推成物理损坏，文中没有任何损坏、维修的字眼，也没有长时间停运的描述，属于自行添加的信息。「夜班车从此被永久取消，不再恢复」与 for a few hours 直接矛盾：几小时后恢复的停运不等于永久取消。「市政府已决定改用自行车承担夜间运输」是把前一句的 bicycle workshop（自行车工坊）挪用到夜班运输上；文中的自行车工坊是旧车库改建的用途，与夜班车停运没有因果关系。\n【考点】本题考的是合理推断的边界：推断只能在文本给出的信息上走一步，for a few hours 是「暂时」的直接依据，而把 fog 说成损坏、把工坊说成运输替代方案都是越过文本自行补写。\n【复习定位】词汇 · 二轮巩固 · 回到这一句，用笔把 for a few hours 圈成「时间限定词」，并在旁边写出「因此是暂时而非永久」这一行推断依据，再检查另外三个选项各自添加了哪些原文没有的信息。",
       "materials": {
         "sharedTextId": "h6-2026-11-23-english-vocab-keep-w48-text-1",
-        "sharedText": "1. portable — She bought a portable charger for the long train ride.\n2. inspect — Engineers inspect the bridge twice a year for safety.\n3. transmit — The station transmits signals to the whole region.\n4. convert — The old factory was converted into small apartments.\n5. audience — The audience applauded warmly for several minutes.\n6. suspend — All flights were suspended because of the heavy fog.",
-        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
-      }
+        "sharedText": "The riverside depot used to store tram parts. Last spring the city converted it into a bicycle workshop, and a portable repair stand now sits outside. Every morning engineers inspect the trams before the first departure, then transmit the day's fault list to the control room. When heavy fog settles over the river, night services are suspended for a few hours and commuters wait in the hall. A public meeting about the conversion drew a large audience; most of them were neighbours who wanted to know what would replace the old trams.",
+        "note": "自编短文（词表 H·W48 语境段：portable / inspect / transmit / convert / audience / suspend），非真题原文、非用户个人词表；本组题目为自编"
+      },
+      "difficulty": 2,
+      "estimatedMinutes": 2.0,
+      "mode": "推断",
+      "type": "单选",
+      "currentGoals": [
+        "G5"
+      ]
+    },
+    {
+      "id": "h6-2026-11-23-english-vocab-keep-w48-q3",
+      "prompt": "（自编材料，非真题原文）在上面短文「night services are suspended for a few hours」一句中，suspended 的含义最接近下列哪一个？",
+      "options": [
+        "推迟到以后再做（postponed to a later date）",
+        "整体取消（cancelled altogether）",
+        "延后整整一天（delayed by one whole day）",
+        "暂时停止若干小时（stopped for a short time）"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】「暂时停止若干小时（stopped for a short time）」成立。suspended 在这里是「暂停、中止」，而 for a few hours 给出的是停多久，合起来就是「停止若干小时」；被暂停的是已经排定班次的夜间服务，停几小时后照常开行。\n【错项】「推迟到以后再做（postponed to a later date）」把「暂停」换成了「改期」：postponed 表示把已定的事推到更晚的时间且不排除原时间点，而 suspended 是「暂时中止、过后恢复」。「整体取消（cancelled altogether）」程度过重：cancelled 指永久取消，与 for a few hours 的短暂时限冲突。「延后整整一天（delayed by one whole day）」既错在方式（delay 是延迟而非暂停），也错在时长：原文只有几个小时，没有一天。\n【考点】本题考的是语境义与同义改写：读懂 suspended 需要同时看词义（暂停／中止）与它所带的时限状语（for a few hours）；换词复述时若把「暂时」写成「永久」，语义就变了，这正是本节点复看词汇时要练的敏感度。\n【复习定位】词汇 · 二轮巩固 · 在生词本上给 suspend 写一行英文释义，并补一句本段的语境用法「服务因雾暂停若干小时后恢复」，再把 postponed、cancelled、delay 三个近义词的差别各写一行对照。",
+      "materials": {
+        "sharedTextId": "h6-2026-11-23-english-vocab-keep-w48-text-1",
+        "sharedText": "The riverside depot used to store tram parts. Last spring the city converted it into a bicycle workshop, and a portable repair stand now sits outside. Every morning engineers inspect the trams before the first departure, then transmit the day's fault list to the control room. When heavy fog settles over the river, night services are suspended for a few hours and commuters wait in the hall. A public meeting about the conversion drew a large audience; most of them were neighbours who wanted to know what would replace the old trams.",
+        "note": "自编短文（词表 H·W48 语境段：portable / inspect / transmit / convert / audience / suspend），非真题原文、非用户个人词表；本组题目为自编"
+      },
+      "difficulty": 2,
+      "estimatedMinutes": 2.0,
+      "mode": "推断",
+      "type": "单选",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ]
+    },
+    {
+      "id": "h6-2026-11-23-english-vocab-keep-w48-q4",
+      "prompt": "（自编材料，非真题原文）根据上面短文最后一句「most of them were neighbours who wanted to know what would replace the old trams」，可以推断出下列哪一项？",
+      "options": [
+        "与会者大多对这次改造持反对态度",
+        "旧仓库已被拆除，原地建起了公寓",
+        "这次改造之后老电车可能被新方式取代",
+        "市政府计划取消该地区的公共交通"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】「这次改造之后老电车可能被新方式取代」成立。what would replace the old trams 直接指向「将来用什么来替代老电车」，而这次改造（conversion）就是把旧电车库改成自行车工坊，因此可以推断老电车将来可能由别的方式替代，这是文本明确提到的问题。\n【错项】「与会者大多对这次改造持反对态度」推得过远：想了解「将来用什么替代」说明的是关心与不确定，不等于反对；文中没有出现反对、担忧之类的表态词。「旧仓库已被拆除，原地建起了公寓」与原文不符：原文是 converted it into a bicycle workshop（改成了自行车工坊），既没说拆除，也没说建公寓。「市政府计划取消该地区的公共交通」无依据：文中提到的是夜间服务因雾暂停几小时，与取消公共交通是两回事。\n【考点】本题考的是证据整合与推断边界：推断题只能沿文本提供的线索走一步，并把「关心」「不确定」与「反对」区分开；这正是本节点要求「回看已学词汇与薄弱点」时要连带练到的阅读基本功。\n【复习定位】词汇 · 二轮巩固 · 回到最后一句，把 what would replace the old trams 抄到纸上并写出它与前面 conversion 的对应关系，再逐项检查另外三个选项分别多说了哪一层。",
+      "materials": {
+        "sharedTextId": "h6-2026-11-23-english-vocab-keep-w48-text-1",
+        "sharedText": "The riverside depot used to store tram parts. Last spring the city converted it into a bicycle workshop, and a portable repair stand now sits outside. Every morning engineers inspect the trams before the first departure, then transmit the day's fault list to the control room. When heavy fog settles over the river, night services are suspended for a few hours and commuters wait in the hall. A public meeting about the conversion drew a large audience; most of them were neighbours who wanted to know what would replace the old trams.",
+        "note": "自编短文（词表 H·W48 语境段：portable / inspect / transmit / convert / audience / suspend），非真题原文、非用户个人词表；本组题目为自编"
+      },
+      "difficulty": 3,
+      "estimatedMinutes": 2.0,
+      "mode": "推断",
+      "type": "单选",
+      "currentGoals": [
+        "G5"
+      ]
     },
     {
       "id": "h6-2026-11-23-english-vocab-keep-w48-q5",
-      "prompt": "关于「词根拆解后的验证」，下列做法正确的有？",
+      "prompt": "（自编材料，非真题原文）关于上面短文中几个关键词在句中的含义，下列说法正确的有：",
       "options": [
-        "先切出词根与词缀，再用词根义加词缀义拼出整词义",
-        "拼出的意思要放回语境句检验，讲得通才算拆对",
-        "同一词根出现在不同词里时含义基本一致，可用同根词互证",
-        "拆出的意思讲不通也坚持不查证，按原拆法作答"
+        "inspect the trams 中的 inspect 意为「检查」",
+        "converted it into a bicycle workshop 中的 converted 意为「把……兑换成（货币或数量）」",
+        "transmit the day's fault list 中的 transmit 意为「传送（信息）」",
+        "a portable repair stand 中的 portable 意为「固定的、不可搬动的」"
       ],
       "answers": [
         0,
-        1,
         2
       ],
-      "explanation": "「先切出词根与词缀，再用词根义加词缀义拼出整词义」对：portable 拆成 port＋able 再拼出「便于携带的」，是拆解的第一步。「拼出的意思要放回语境句检验，讲得通才算拆对」对：inspect 拆成「向内看→检查」放回桥梁句成立，拆错时句子立刻讲不通，这是最有效的自检。「同一词根出现在不同词里时含义基本一致，可用同根词互证」对：transmit 与 transfer 共有 trans-（过），audi 与 audio 共有「听」，互证能防止单词记错义。「拆出的意思讲不通也坚持不查证，按原拆法作答」不对：讲不通说明拆错了环节，坚持错误拆法正是二轮要纠正的固化错误。当前知识的作用点：把「拆—拼—验—互证」连成完整的构词分析流程。复习定位：词汇摸底与词根 · 今天只读（本周回看已学范围）与今天只做（复看薄弱点和已有错题）。",
+      "explanation": "【正确】「inspect the trams 中的 inspect 意为「检查」」成立：engineers inspect the trams before the first departure 是工程师在发车前对车辆做的检查动作，用的是「检查」义。「transmit the day's fault list 中的 transmit 意为「传送（信息）」」成立：transmit the day's fault list to the control room 是把一份清单传送给控制室，transmit 的常用义正是「传送、发送（信息）」。\n【错项】「converted it into a bicycle workshop 中的 converted 意为「把……兑换成（货币或数量）」」错在取了 convert 的另一个义项：convert 除「兑换」外还有「改造、改变用途」义，句中是把旧电车库 converted into（改造成）自行车工坊，与兑换货币或数量无关，语境也完全不支持兑换义。「a portable repair stand 中的 portable 意为「固定的、不可搬动的」」错在把词义说反：portable 的基本义是「便于携带的、可搬动的」，a portable repair stand 正是可以搬到现场用的可移动维修台；若它是固定的，就与 portable 这个词本身矛盾。\n【考点】本题把当日「二轮巩固」的三件事合在一处：同一词的多个义项要靠语境取舍（同根同缀不等于同义）、词义不能望文生义（portable 的反义说法最容易凭印象写成）、以及「拆解—拼合—回句验证」的旧功夫在多义词的语境义上仍然适用。\n【复习定位】词汇 · 二轮巩固 · 把本段六个目标词各写一行「常用义 + 本段义 + 干扰义」三栏表，convert 与 portable 两词必须写出本段义，否则说明只背了释义没回句验证。",
       "materials": {
         "sharedTextId": "h6-2026-11-23-english-vocab-keep-w48-text-1",
-        "sharedText": "1. portable — She bought a portable charger for the long train ride.\n2. inspect — Engineers inspect the bridge twice a year for safety.\n3. transmit — The station transmits signals to the whole region.\n4. convert — The old factory was converted into small apartments.\n5. audience — The audience applauded warmly for several minutes.\n6. suspend — All flights were suspended because of the heavy fog.",
-        "note": "自编语境句词表（二轮巩固复看用），非用户当日真题文章与个人词表；本组题目为自编"
-      }
+        "sharedText": "The riverside depot used to store tram parts. Last spring the city converted it into a bicycle workshop, and a portable repair stand now sits outside. Every morning engineers inspect the trams before the first departure, then transmit the day's fault list to the control room. When heavy fog settles over the river, night services are suspended for a few hours and commuters wait in the hall. A public meeting about the conversion drew a large audience; most of them were neighbours who wanted to know what would replace the old trams.",
+        "note": "自编短文（词表 H·W48 语境段：portable / inspect / transmit / convert / audience / suspend），非真题原文、非用户个人词表；本组题目为自编"
+      },
+      "difficulty": 3,
+      "estimatedMinutes": 2.5,
+      "mode": "概念",
+      "type": "多选",
+      "currentGoals": [
+        "G1",
+        "G3",
+        "G4"
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@
   "taskId": "r6:2026-10-19:english-134:理解",
   "assessmentId": "assess-r6-2026-10-19-english-134-v1",
   "nodeId": "english-134",
-  "revision": 1,
+  "revision": 2,
   "prewritten": true,
   "prewrittenNote": "该任务为未来日期的预写稿；当日实际范围如与计划材料不一致，须更新 scope.fingerprint 与 revision 后再用",
   "scope": {
@@ -13,7 +13,7 @@
     "taskDate": "2026-10-19",
     "taskMinutes": 30,
     "taskKind": "理解",
-    "taskDifficulty": 1,
+    "taskDifficulty": 2,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -28,70 +28,97 @@
     "pageNote": "未提供真题原文，按规范不编年份篇号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "能概括短文主旨" },
-    { "id": "G2", "text": "能按题干关键词回原文定位细节并取证" },
-    { "id": "G3", "text": "能结合上下文推测词义" },
-    { "id": "G4", "text": "能判断句子或段落的功能" },
-    { "id": "G5", "text": "能基于文本作出合理推断" }
+    {
+      "id": "G1",
+      "text": "能概括短文主旨，并把各段归到主线之下"
+    },
+    {
+      "id": "G2",
+      "text": "能按题干关键词回原文定位细节并取证，能分辨数据本身与数据支持的结论"
+    },
+    {
+      "id": "G3",
+      "text": "能结合上下文推测词义，包括还原引语的比喻义与立场义"
+    },
+    {
+      "id": "G4",
+      "text": "能判断句子或段落的功能，包括信号句与引语在段内的作用"
+    },
+    {
+      "id": "G5",
+      "text": "能基于文本作出合理推断，并能判断全文的段落推进关系"
+    }
   ],
   "questions": [
     {
       "id": "r6-2026-10-19-english-134-q1",
       "type": "单选",
       "mode": "主旨",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-19-english-134-q2",
       "type": "单选",
       "mode": "细节定位",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2",
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-19-english-134-q3",
       "type": "单选",
       "mode": "词义推测",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-19-english-134-q4",
       "type": "单选",
       "mode": "推断",
-      "currentGoals": ["G5"],
+      "currentGoals": [
+        "G4",
+        "G5"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.0
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "r6-2026-10-19-english-134-q5",
       "type": "多选",
       "mode": "段落功能",
-      "currentGoals": ["G4"],
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序同日节点任务尚未确认完成，不能当作已学",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.0,
+  "totalEstimatedMinutes": 10.5,
   "sharedMaterial": {
     "sharedTextId": "r6-2026-10-19-english-134-text-1",
     "sourceType": "自编短文",
@@ -109,11 +136,13 @@
     "materials": "见 sharedMaterial 与各题 materials.sharedText"
   },
   "independentReview": {
-    "method": "逐题回文核对：每题在短文 A 中标出依据句并核对英文引文与选项表述；q2 核对 forty-two / fallen by nearly a third / doubled 三处数据与各自对象的对应；q3 结合并列句 now host coding clubs 与全段主题 rearranging their buildings 验证 given way to 的语境义；q4 检查推断是否只推一步（一个分馆→全市为过度推断）；q5 逐项独立判定四个陈述",
-    "result": "5题答案与解析复核一致；四选项互异；单选1项、多选3项，与答案数一致；五题共用同一文本（sharedTextId r6-2026-10-19-english-134-text-1）且五处 materials.sharedText 逐字一致；答案均可从文本及一步合理推理得出",
+    "method": "逐题回文核对（英语题无算术计算）：q1 以第一段依据句 Once judged mainly by the size of their collections, they are increasingly valued as shared learning spaces 为主线，并核对第二、三段均可归入该主线；q2 逐项检查错项所需的数据在文中是否存在（藏书量、经费、受欢迎程度），确认「使用方式转变」是数据能支持的唯一结论；q3 以引语前一句的 access to knowledge 与后一句 bring it to life 为语境依据复述引语含义；q4 逐段写功能概括（趋势与数据 / 馆方重排空间 / 争议与立场）后再核对四个推进关系；q5 逐项回文核对，并确认「Not everyone welcomes the change」后面紧跟的就是反对者本人的声音。另核对五题 materials.sharedText 逐字一致、四选项互异、长度均衡、解析按内容引用选项且无位置指代。",
+    "result": "5 题答案与解析逐项复核一致；单选 4 题、多选 1 题（2 个正确项），answers 均为 0 起始下标；单选正确项覆盖 0、2、1、3 四个不同下标；四选项互异且长度均衡（正确项平均长 ÷ 错项平均长均 ≤ 1.6）；五题共用同一自编短文，materials.note 与 manifest.source.missingInputs 均标明非真题原文。",
     "unverifiedFacts": [
       "真题册年份、套次、篇号与书签位置未核实，manifest 留空",
-      "个人词表内容未提供，本稿未按词表命题"
+      "个人词表内容未提供，本稿未按词表命题",
+      "短文为自编，非黄皮书真题原文；待真题原文提供后应据原文重命题并升 revision",
+      "本稿为预写稿，未在真机上试测作答时长，estimatedMinutes 为按推理量给出的估计值"
     ]
   },
   "binding": {
@@ -121,5 +150,6 @@
     "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
     "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用；本稿为预写稿，若当日实际提供的真题原文与本稿自编短文不一致，须据真题原文重命题并升 revision",
     "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
-  }
+  },
+  "revisionNote": "第 2 版（阶段二实质改写）：自编短文（约 200 词三段）与五题共用文本保持不变，但首版五题难度全标 1、偏「定位即得」。本版把考点由「回原文抄细节」升级为需要一次判断或一次整合：q1 主旨题重写四个选项并配平长度（原正确项明显长于其余三项，构成长度泄答）；q2 由复述数据改为问「这组数据最能支持哪项结论」，要求分辨数据与结论；q3 由 given way to 的词义推测改为对馆长引语 “A book on a shelf teaches no one” 的含义还原；q4 由 Leeds 例子的单点推断改为全文三段「现象—应对—争议」的推进关系判断；q5 由三真一假复述改为四句互斥判断（2 真 2 假），其中错误项改为「信号句后不会再有反对的声音」这一必须读全段的判断。仍全部落在当日「理解」范围（主旨、细节定位与取证、语境词义、段落功能、合理推断），scope.fingerprint 与 assessmentId 不变，短文仍为自编并如实标注。"
 }

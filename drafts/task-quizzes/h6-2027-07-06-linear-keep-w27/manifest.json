@@ -4,8 +4,8 @@
   "taskId": "h6:linear#keep#2027-W27",
   "assessmentId": "assess-h6-2027-07-06-linear-keep-w27-v1",
   "nodeId": "math-049",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿。二轮巩固只回看「行列式」已学范围，本稿按角度档位第 5 档（场景应用）分工，围绕「拿到一个具体行列式该选哪条路径、如何避免分数、如何补偿」出题；不测定义要素（W20 稿）、展开前提（W21 稿）、易混辨析（W24 稿）、纯数值流程（W25 稿）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改至考研中等及以上）：q1 换矩阵并改为「四个展开对象中需要计算的三阶行列式个数最少的是」，必须逐行逐列数非零元（第 2 行 1 个，其余为 3/2/2）才能作答，不再是「一眼看出最稀疏行」；q2 换四阶矩阵并把展开对象改为第一行（四个元素全非零，符号因子 +−+− 交替），原题「按第二行展开」只剩一个正号位、且与 q1 泄题；q3 题面与选项不变，解析统一为四段式并把三条错因写成可复算的因子（1/2、1/4、整列乘 2 变值）；q4 换矩阵并撤掉题干里的倍加方案与展开对象，改由考生自己选主元、整数倍加化上三角后求值（答案 1），原题的「−8」错因复算不到该值已一并删除；q5 由「多选列三条结论」改为一次真实的补偿记账计算（四步变换后所得行列式的值 6），并与兄弟卷 w25-q5 的三条结论式复述去重。五题解析统一为【正确】/【错项】/【考点】/【复习定位】四段并按内容引用选项；difficulty 与 estimatedMinutes 按本轮实判重写，逐题之和 9.0 与 totalEstimatedMinutes 对齐。题 id、assessmentId、taskId、nodeId、scope.fingerprint 均未改动。",
   "scope": {
     "fingerprint": "be56ce22c900",
     "scopeVersion": "v1",
@@ -41,8 +41,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：档案 startDate=2026-10-18，mastery=0、attempts=0、sessions 与错题全空；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故无已学证据可援引。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-06-linear-keep-w27-q2",
@@ -52,8 +52,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-06-linear-keep-w27-q3",
@@ -64,7 +64,7 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 1.5
     },
     {
       "id": "h6-2027-07-06-linear-keep-w27-q4",
@@ -75,29 +75,29 @@
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-07-06-linear-keep-w27-q5",
-      "type": "多选",
-      "mode": "概念",
+      "type": "单选",
+      "mode": "推断",
       "currentGoals": ["G4"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "未融合：无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学。",
-      "difficulty": 1,
-      "estimatedMinutes": 0.5
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 3.5,
+  "totalEstimatedMinutes": 9.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 的二轮巩固范围（线性代数 · 行列式已学内容）与节点目标自编；未引用任何纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "用 Python + fractions.Fraction 独立复算：q2 按第二行单项展开 D = 5·M₂₂，M₂₂ 精确值 9，回代得 45；q4 先做两步整数倍加（R1−2R3 = (0,−3,−7)，R2−4R3 = (0,−5,−19)）再按第一列展开，得 57 − 35 = 22，并用直接展开复核为 22；q1 核对四阶第二行仅 1 个非零元、第一行 3 个、第四行 3 个；q3 核对以 1 为主元时两步倍加系数 −2、−4 均为整数，以 2 为主元时第三行需乘 −1/2；q5 逐项核对倍加保值、交换变号、整行乘 5 需除以 5、余子式不能替代代数余子式。",
-    "result": "q2 = 45、q4 = 22（Fraction 精确复算与直接展开双路径一致）；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；5 题均落在「行列式」计算路径与补偿记账的已学范围",
+    "method": "阶段二逐题用 Python + fractions.Fraction 精确复算（不浮点抽样）：q1 统计四行与四列的非零元个数为 行 [3,1,3,3]、列 [2,3,3,2]，确认第 2 行是唯一的单项展开对象，并核对三个错项分别需要 3、2、2 个三阶行列式；q2 复算四个三阶余子式 M₁₁=1、M₁₂=−2、M₁₃=−2、M₁₄=2 与对应代数余子式 A₁₁=1、A₁₂=2、A₁₃=−2、A₁₄=−2，四阶直接展开 det = −9（双路径一致），并复算三条错因路径：用余子式代入得 −1、只算首项得 1、(1,2) 位符号取反而非取余子式得 −17；q3 复算原三阶行列式 = 22、倍加后矩阵行列式 = 22（双路径一致），并复算以 2 为主元需因子 1/2、以 4 为主元需因子 1/4、整列乘 2 使值变 2 倍；q4 复算原三阶行列式 = 1（定义展开与化三角取主对角线之积双路径一致），并复算三条错因：只做两步消元取主对角线之积得 2、按第一行展开只算首项得 6、误补负号得 −1；q5 复算原行列式 D = −3，按四步变换实际算出 6，与逐倍记账一致。",
+    "result": "5 题答案与解析复核一致：q1=[0]（按第 2 行展开，1 个三阶行列式）、q2=[1]（−9）、q3=[3]（用第 3 行的 −2、−4 倍）、q4=[2]（1）、q5=[2]（6）；四选项互异；五题均为单选，答案下标 0/1/3/2/2；逐题用时 1.5+2.0+1.5+2.0+2.0 = 9.0 与 totalEstimatedMinutes 一致。",
     "unverifiedFacts": [
       "张宇线性代数分册中「选主元」是否作为独立方法讲解、对应页码未核实，manifest 留空",
       "纸书例题是否使用「零最多」这类提法，以用户所购版本为准"

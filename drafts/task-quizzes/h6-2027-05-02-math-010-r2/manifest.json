@@ -4,8 +4,8 @@
   "taskId": "h6:math-010#r2",
   "assessmentId": "assess-h6-2027-05-02-math-010-r2-v1",
   "nodeId": "math-010",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿（二轮）。本小步回看「极限运算法则与无穷小」的适用条件与易混点，题稿只测等价替换的两项前提、由等价条件反求参数、夹逼准则的两端条件与求和型极限、由阶的关系推低一阶极限；不重复基础轮的 1−cos x 判阶与 tan x−sin x 与 x³ 的比较（math-010#0 已测）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二审改至考研中等及以上）：q1 由「复述等价替换的两项前提」改为「四个互斥处理方案中哪个算得对」，正确方案须先提公因式再用 sin x~x，被改造为用 cos x→1、cos³x→1 整体相消的非法替换陷阱；q2 题面与选项不变，解析把三条错因各自写成完整算式（(a/2)/1=1⇒a=2；a/(1/2)=1⇒a=1/2；(a/2)/(−1/2)=1⇒a=−1）；q3 题面与答案不变，解析修正错误项「1/2」的错因（原写「把项数误当成 2n，相当于在两端各多除了 2」，两句自相矛盾、复算不到 1/2），改为「把项数误数成 n/2：(n/2)/√(n²+n/2) → 1/2」，并给错误项「0」补上可算反例；q4 由「lim f(x)/x²=3 求 lim f(x)/x」改为「求 lim [f(x)−x²]/x⁴」，须先用阶关系写出 f=3x²+o(x²) 再判 +∞；q5 由「多选列前提句」改为四个互斥判断（f+g、f−g 与 x³、f·g 与 x⁴ 各自的结论），答案由 [0,1] 改为 [0,2]。五题解析统一为【正确】/【错项】/【考点】/【复习定位】四段并按内容引用选项；difficulty 与 estimatedMinutes 按本轮实判重写，逐题之和 10.5 与 totalEstimatedMinutes 对齐。题 id、assessmentId、taskId、nodeId、scope.fingerprint 均未改动。",
   "scope": {
     "fingerprint": "b9b48cae236e",
     "scopeVersion": "v1",
@@ -36,13 +36,13 @@
     {
       "id": "h6-2027-05-02-math-010-r2-q1",
       "type": "单选",
-      "mode": "概念",
+      "mode": "计算",
       "currentGoals": ["G1"],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务（math-010#0）尚未确认完成，不能当作已学，故零融合。",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-02-math-010-r2-q2",
@@ -74,8 +74,8 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-05-02-math-010-r2-q5",
@@ -85,19 +85,19 @@
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学，故零融合。",
-      "difficulty": 3,
-      "estimatedMinutes": 2.0
+      "difficulty": 2,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 9.0,
+  "totalEstimatedMinutes": 10.5,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（极限运算法则与无穷小的适用条件与易混点）与节点目标（无穷小的比较、夹逼与等价替换）自编；未引用纸书原文，不冒充张宇原题或真题",
     "materials": null
   },
   "independentReview": {
-    "method": "逐题用 Python 独立复算：q2 对 √(1+ax²)−1 有理化得 ax²/(√(1+ax²)+1)→ax²/2，与 1−cos x~x²/2 相比得比值 a，令 a=1；并用 Fraction 逐个复算三个干扰项对应的系数（漏分母 1/2 得 a/2=1⇒a=2、漏分子 1/2 得 2a=1⇒a=1/2、符号反得 −a=1⇒a=−1）；q3 对 n=1e5 数值求和得 0.9999975，两端界 n/√(n²+n)=0.9999950 与 n/√(n²+1)=0.99999999，确认夹逼到 1，并核对项数为 n；q4 由 f(x)/x=x·(f(x)/x²) 得 0×3=0；q1、q5 逐项核对命题真假，包括 sin x/x²=1/x→∞ 说明两者不同阶。",
-    "result": "5 题答案与解析复核一致：q1=[0]、q2=[1]（a=1）、q3=[2]（1）、q4=[2]（0）、q5=[0,1]；四选项互异；单选 4 题答案位置覆盖 0/1/2 三个下标（q2 与 q3、q4 有重合），多选 1 题；逐题时长 1.5+2.0+2.0+1.5+2.0=9.0 与 totalQuizMinutes 一致。",
+    "method": "阶段二逐题用 Python 独立复算（fractions.Fraction 与数值双路径）：q1 算 (cos x−cos³x)/x² 在 x=1e-2、1e-3、1e-4 处分别为 0.999917、0.999999、1.000000，并逐条复算三个错因路径——cos x→1 与 cos³x→1 整体相消得 0、sin²x 记成 2x² 得 2、sin x 记成 x/2 得 1/4，三个数分别与选项上的值逐一相等；q2 用 Fraction 复算 (a/2)/(1/2)=a=1 ⇒ a=1，三条错因路径 (a/2)/1=1 ⇒ a=2、a/(1/2)=1 ⇒ a=1/2、(a/2)/(−1/2)=1 ⇒ a=−1 与选项字面值逐一相等，并用数值核对 a=1 时比值在 x=1e-4 处为 1.0000000000；q3 数值求和 n=100000 时 Sₙ=0.99999750、两端界 0.99999500 与 1.00000000，复算错因 (n/2)/√(n²+n/2) → 0.5、2n/√(n²+n) → 2，并补证 n 个 1/n 的和恒为 1 以否掉「逐项取极限得 0」；q4 由 f=3x²+o(x²) 推出 (f−x²)/x⁴ = (2+o(1))/x² → +∞，并复算三条错因路径（分母看成 x² 得 2、3 记成 −3 得 −∞、含 o(x²) 即无极限）；q5 逐条判断四个结论并构造反例 f=x²、g=x²−x³（(f−g)/x³=1≠0）与 f=x²、g=x²−x^{2.5}（→+∞）、f=g=x（f·g/x⁴→+∞）。",
+    "result": "5 题答案与解析复核一致：q1=[0]（1）、q2=[1]（a=1）、q3=[2]（1）、q4=[3]（+∞）、q5=[0,2]；四选项互异；单选 4 题、多选 1 题，与 answers 个数一致；本卷单选答案下标为 0/1/2/3 各一次，逐题用时 2.0+2.0+2.0+2.0+2.5=10.5 与 totalEstimatedMinutes 一致。",
     "unverifiedFacts": [
       "张宇分册「夹逼准则」在二轮强化部分的例题编号未核实，manifest 留空",
       "√(1+u)−1~u/2 是否已在基础轮作为等价式给出，以用户所购版本为准；q2 同时给出了有理化推导，不依赖背结论"

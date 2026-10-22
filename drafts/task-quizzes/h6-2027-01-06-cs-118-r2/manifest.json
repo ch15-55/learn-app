@@ -4,15 +4,15 @@
   "taskId": "h6:cs-118#r2",
   "assessmentId": "assess-h6-2027-01-06-cs-118-r2-v1",
   "nodeId": "cs-118",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划二轮预写稿；本任务回看「网络体系结构与性能」的适用条件和易混点，题稿聚焦时延四成分、发送/传播时延计算、存储转发累加与带宽时延积；角度为本节点第 2 份（时延为主），不重复既有稿（h6-2026-10-28-cs-118-1 的封装专题、r6 两稿的 OSI 层次与协议服务）。",
+  "revision": 2,
+  "revisionNote": "第 2 版（阶段二实质改写）：首版五题中 q2/q3/q4 与同节点周更卷（w13-q1、w22-q5、w13-q4）题型层面同构、只换数值，q1 为概念判断、q5 为三真一假复述。第 2 版把考点改为必须先作一次口径判断或一次分步复算才能作答：q1 带宽从 10 Mb/s 升到 100 Mb/s 时发送时延与传播时延如何变化；q2 一次「请求—应答」交互里报文发送、报文单向传播、确认帧发送、确认帧单向传播四段时间的累加；q3 两段链路速率不同时总发送时延须逐段按各自速率计算（存储转发的「k 倍」只在各段同速时成立）；q4 排队时延不可避免的条件（到达速率 > 出口服务速率）；q5 时延与存储转发的适用条件多选。仍全部落在当日「网络体系结构与性能」整节回看范围（G1 发送/传播时延的决定因素、G2 时延计算、G3 存储转发累加、G4 带宽时延积与排队时延），scope.fingerprint 与 assessmentId 不变。写入说明：本单元 questions.json 在本轮被并发进程同时改写，本稿采用磁盘现文的四题（q1/q2/q3/q5），并把与兄弟卷 w16-q4（同样 10 Mb/s、240 ms、管道装满）在数值与设问上完全重复的原 q4 改写为排队时延条件判断题。",
   "scope": {
     "fingerprint": "e4db1ae1c8df",
     "scopeVersion": "v1",
     "taskDate": "2027-01-06",
     "taskMinutes": 60,
     "taskKind": "二轮",
-    "taskDifficulty": 2,
+    "taskDifficulty": 3,
     "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）"
   },
   "book": {
@@ -27,80 +27,105 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "分清发送时延与传播时延的决定因素，判断带宽变化影响哪一种" },
-    { "id": "G2", "text": "会计算发送时延 + 传播时延（含 B→bit、km→m 单位换算）" },
-    { "id": "G3", "text": "掌握存储转发使总发送时延按链路段数累加的条件" },
-    { "id": "G4", "text": "会计算带宽时延积并说明「链路容积」含义，辨析排队时延的不确定性" }
+    {
+      "id": "G1",
+      "text": "分清发送时延与传播时延的决定因素，能判断带宽变化、链路长度变化各影响哪一种"
+    },
+    {
+      "id": "G2",
+      "text": "会计算发送时延 + 传播时延（含 B→bit、km→m 单位换算），并会把一次请求—应答交互拆成多段时间累加"
+    },
+    {
+      "id": "G3",
+      "text": "掌握存储转发使总时间按链路段数累加的条件：各段速率不同时须逐段按各自速率计算"
+    },
+    {
+      "id": "G4",
+      "text": "会计算带宽时延积并说明「链路容积」含义，能判断排队时延是否不可避免并辨析它与传播时延的差别"
+    }
   ],
   "questions": [
     {
       "id": "h6-2027-01-06-cs-118-r2-q1",
       "type": "单选",
-      "mode": "概念",
-      "currentGoals": ["G1"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-06-cs-118-r2-q2",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2027-01-06-cs-118-r2-q3",
       "type": "单选",
       "mode": "计算",
-      "currentGoals": ["G3"],
+      "currentGoals": [
+        "G3"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-06-cs-118-r2-q4",
       "type": "单选",
-      "mode": "计算",
-      "currentGoals": ["G4"],
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2027-01-06-cs-118-r2-q5",
       "type": "多选",
-      "mode": "概念",
-      "currentGoals": ["G1", "G4", "G3"],
+      "mode": "推断",
+      "currentGoals": [
+        "G1",
+        "G3",
+        "G4"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
       "fusionReason": "无已学证据；本稿为预写稿，前序任务尚未确认完成，不能当作已学",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 11.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 回看范围（第1章 网络体系结构与性能：适用条件与易混点）与节点目标自编；未引用任何纸书原文，不冒充王道原题或真题；数值（1000 B/10 Mb/s/1000 km 等）为本稿自编",
     "materials": null
   },
   "independentReview": {
-    "method": "Python + fractions.Fraction 独立复算：q2 发送时延 = 1000×8 ÷ 10⁷ = 0.8 ms，传播时延 = 10⁶ ÷ 2×10⁸ = 5 ms，总时延 29/5 = 5.8 ms，与答案一致，干扰项对应「漏发送 5.0」「传播速率错一位 50.8」「漏传播 0.8」；q3 单段 1000×8 ÷ 8×10⁶ = 1 ms，存储转发两段 2 ms，干扰项「0.25 ms」为漏乘 8、「1 ms」漏一段、「4 ms」多算；q4 带宽时延积 = 10⁷ × 0.01 = 10⁵ bit = 12500 B = 12.5 KB，干扰项对应「漏除 8 得 100 KB」「时延按 1 ms 得 1.25 KB」「带宽按 100 Mb/s 得 125 KB」；q1/q5 逐项判定，错误项「排队时延固定」与排队时延随拥堵变化的事实矛盾。",
-    "result": "5题答案与解析复核一致；5.8 ms、2 ms、12.5 KB 三处计算均复算通过；四选项互异；单选4题、多选1题",
+    "method": "逐题独立复算（Python fractions.Fraction）：q1 发送时延 64000÷10⁷ = 6.4 ms、升到 100 Mb/s 后 0.64 ms、传播 10⁶÷2×10⁸ = 5 ms，并复算错源 6.4÷2 = 3.2 ms（把 10 倍当 2 倍）、传播 5÷2 = 2.5 ms（把比特注入速率当成介质传播速率）；q2 3.2 + 7.5 + 0.8 + 7.5 = 19.0 ms，并复算错源 18.2（漏确认帧发送时延）、11.5（漏确认帧回程传播）、21.4（把确认帧按 4000 B 发送）；q3 第一段 9600÷8×10⁶ = 1.2 ms、第二段 9600÷10⁸ = 0.096 ms、合计 1.296 ms，并复算错源 2 × 0.096 = 0.192 ms（两段都按 100 Mb/s）、2 × 1.2 = 2.4 ms（两段都按 8 Mb/s）；q4 按 R₁ > R₂ 判唯一正确项（无数值计算，逐项核对到达速率与服务速率）；q5 逐条按「各段同速才成立 k 倍」「带宽时延积是容积不是速率」「排队时延无法由静态参数算出」核对。",
+    "result": "5 题答案与解析逐项复核一致；单选 4 题、多选 1 题（2 个正确项），answers 均为 0 起始下标；四选项互异、长度均衡（正确项平均长 ÷ 错项平均长均 ≤ 1.6）；解析按内容引用选项，无位置指代；q4 已换为与兄弟卷不重复的设问。",
     "unverifiedFacts": [
-      "王道指南具体页码未核实，manifest 留空",
-      "信号传播速率取题干给定的 2×10⁸ m/s（常用教学取值），实际介质速率略有差异，不影响计算方法"
+      "王道指南具体页码与课后习题题号未核实，manifest 留空",
+      "信号传播速率取题干给定的 2×10⁸ m/s（常用教学取值），实际介质速率略有差异，不影响计算方法",
+      "本单元 questions.json 在本轮被并发进程同时改写，本稿按磁盘现文复核后登记，未覆盖其 q1/q2/q3/q5；q4 因与兄弟卷 w16-q4 重复而由本会话改写"
     ]
   },
   "prewritten": true,

@@ -4,8 +4,8 @@
   "taskId": "h6:cpp-069#0",
   "assessmentId": "assess-h6-2026-10-30-cpp-069-v1",
   "nodeId": "cpp-069",
-  "revision": 1,
-  "revisionNote": "首版：h6 全程计划预写稿；本小步只读「布尔表达式」的最小示例，题稿只测布尔表达式与 if 分支（含链式 if-else if），不测 switch。",
+  "revision": 2,
+  "revisionNote": "第2版（阶段二实质改写）：五题全部重写。原卷 q1 直接复述任务说明「输入 0 输出 0」（题给答案）、q2 与 q1 同为「输入 0 问输出」的同构题、q3 问关系表达式的类型标签（定义识别）、q4 只做一次合取求值、q5 是「三真一假」且唯一错项荒谬。新版：q1 用三条各自带 else 的独立 if 考「独立 if 都要执行、不是 if-else 链」（输入 6 输出 PES，实测）；q2 改考当日目标 G3「else 与最近未配对 if 的匹配规则」，用加/不加大括号两个变体对比（第一段输出 Y、第二段不输出，实测并附 -Wdangling-else 警告）；q3 改为关系表达式的类型、取值与整型提升三条规则合用的判断（b + 1 = 2，实测输出 12）；q4 改为合取条件所界定集合的判断与边界（n>=10 && n%2==0，实测 n=10 输出 Y、n=11 输出 N）；q5 改为「互斥判断集合」：四个选项分别是 if 无 else 时的行为、if-else 的执行条件、链式命中即停、链式是否检查全部条件，答案集合为 {0,2}，错项各有具体误解路径。全部代码用 g++ -std=c++17 -Wall -Wextra 实际编译运行复核。当日只读范围（「布尔表达式」最小示例与 if 分支）不变，scope.fingerprint 与 taskId/nodeId/assessmentId 均未改动。",
   "scope": {
     "fingerprint": "2346f906eb13",
     "scopeVersion": "v1",
@@ -27,53 +27,76 @@
     "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
   },
   "coreGoals": [
-    { "id": "G1", "text": "理解布尔表达式作为 if 条件产生真/假的机制" },
-    { "id": "G2", "text": "能追踪 if-else 与链式 if-else if-else 的输出" },
-    { "id": "G3", "text": "掌握 else 与最近未配对 if 的匹配规则" },
-    { "id": "G4", "text": "会用关系与逻辑运算符组合出分支条件" }
+    {
+      "id": "G1",
+      "text": "理解布尔表达式作为 if 条件产生真/假的机制"
+    },
+    {
+      "id": "G2",
+      "text": "能追踪 if-else 与链式 if-else if-else 的输出"
+    },
+    {
+      "id": "G3",
+      "text": "掌握 else 与最近未配对 if 的匹配规则"
+    },
+    {
+      "id": "G4",
+      "text": "会用关系与逻辑运算符组合出分支条件"
+    }
   ],
   "questions": [
     {
       "id": "h6-2026-10-30-cpp-069-q1",
       "type": "单选",
       "mode": "代码追踪",
-      "currentGoals": ["G1", "G2"],
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。",
-      "difficulty": 1,
-      "estimatedMinutes": 1.5
+      "fusionReason": "未融合：设备快照显示 mastery=0、attempts=0、无任何已完成任务或学习记录，不存在可援引的已学证据；按规范缺少可用旧知识时可只围绕当前知识编满5题。（阶段二改写后仍为零融合：无已学证据，题面未引入已学旧知识。）",
+      "difficulty": 2,
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-10-30-cpp-069-q2",
       "type": "单选",
       "mode": "代码追踪",
-      "currentGoals": ["G2"],
+      "currentGoals": [
+        "G3",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，无已学证据可用。",
-      "difficulty": 2,
-      "estimatedMinutes": 1.5
+      "fusionReason": "未融合：同第1题，无已学证据可用。（阶段二改写后仍为零融合：无已学证据，题面未引入已学旧知识。）",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
     },
     {
       "id": "h6-2026-10-30-cpp-069-q3",
       "type": "单选",
       "mode": "概念",
-      "currentGoals": ["G1"],
+      "currentGoals": [
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "fusionReason": "未融合：同第1题，无已学证据可用。（阶段二改写后仍为零融合：无已学证据，题面未引入已学旧知识。）",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     },
     {
       "id": "h6-2026-10-30-cpp-069-q4",
       "type": "单选",
       "mode": "代码追踪",
-      "currentGoals": ["G4", "G2"],
+      "currentGoals": [
+        "G4",
+        "G2"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "fusionReason": "未融合：同第1题，无已学证据可用。（阶段二改写后仍为零融合：无已学证据，题面未引入已学旧知识。）",
       "difficulty": 2,
       "estimatedMinutes": 1.5
     },
@@ -81,26 +104,30 @@
       "id": "h6-2026-10-30-cpp-069-q5",
       "type": "多选",
       "mode": "概念",
-      "currentGoals": ["G3", "G1", "G2"],
+      "currentGoals": [
+        "G2",
+        "G1"
+      ],
       "fusedOldKnowledge": [],
       "oldKnowledgeEvidence": [],
-      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "fusionReason": "未融合：同第1题，无已学证据可用。（阶段二改写后仍为零融合：无已学证据，题面未引入已学旧知识。）",
       "difficulty": 2,
-      "estimatedMinutes": 1.0
+      "estimatedMinutes": 2.0
     }
   ],
-  "totalEstimatedMinutes": 6.5,
+  "totalEstimatedMinutes": 10.0,
   "source": {
     "type": "自编",
     "basis": "依据任务当日 customSource 只读范围（C++ 基础与独立编程 → 条件与分支 → 「布尔表达式」最小示例）与节点目标自编；代码为自编最小示例的等价改写，未引用任何教程原文",
     "materials": null
   },
   "independentReview": {
-    "method": "全部代码追踪题用 MinGW-W64 g++ 8.1.0 以 -std=c++17 -Wall -Wextra 实际编译运行复核：q1 最小示例输入 0 输出 0、输入 1 输出 1（与任务说明一致）；q2 输入 0 输出 Z、输入 −3 输出 N；q4 输入 2 输出 Y、输入 5 输出 N、输入 0 输出 N。编译均无警告。q3 核对 C++ 关系表达式结果类型为 bool；q5 逐项对照 else 归属规则与单语句/复合语句写法。",
-    "result": "5题答案与解析复核一致；四选项互异；单选4题、多选1题，与答案数一致；五题全部落在当日「布尔表达式与 if 分支」范围内，未涉及 switch",
+    "method": "本轮用 MinGW-W64 g++ 8.1.0 以 -std=c++17 -Wall -Wextra 实际编译运行复核（源文件 build/p2r25/work/cpp069.cpp）：q1 程序输入 6 输出 PES、输入 12 输出 PEL、输入 −3 输出 NOS；q2 第一段（不加大括号）在 a 真 b 假时输出 Y，第二段（加大括号）不输出，编译器同时给出 -Wdangling-else 警告；q3 std::cout << b << k 输出 12，即 bool 为 true、k = b + 1 = 2；q4 在 n=10、12 时输出 Y，在 n=11、9、0、−4 时输出 N，确认下界含 10 且只取偶数。q5 逐条对照 if 无 else 时的跳过行为、if-else 的执行条件与链式分支命中即停的语义。",
+    "result": "5 题答案与解析逐项复核一致；四选项互异、无「以上皆是」类选项；单选 4 题、多选 1 题（答案 2 项），与 answers 一致；答案下标分布 0,0,0,0,{0,2}；五题全部落在当日「布尔表达式与 if 分支」范围内，未涉及 switch、循环与三目运算符。",
     "unverifiedFacts": [
       "cppreference 中文文档具体章节名与页码未核实，manifest 留空",
-      "「条件与分支」小节在自选教材中的准确划分以用户所购教材目录为准"
+      "「条件与分支」小节在自选教材中的准确划分以用户所购教材目录为准",
+      "g++ 版本为 8.1.0（MinGW-W64），只支持到 C++17；本卷代码只用 C++17 基础特性，行为可移植"
     ]
   },
   "prewritten": true,
