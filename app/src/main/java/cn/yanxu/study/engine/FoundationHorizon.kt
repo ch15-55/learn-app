@@ -165,7 +165,7 @@ object FoundationHorizon {
      * 所以容量一旦用完，这个上限就不会再起作用——它不再压住高强度。
      * 整步放置之后每块都是完整内容，块数多不等于把内容切碎。
      */
-    private const val MAX_BLOCKS_PER_TRACK_NEW = 6
+    private const val MAX_BLOCKS_PER_TRACK_NEW = 4
     private val tracksBySubject = mapOf(
         "math" to listOf("math", "linear", "probability"),
         "cs" to listOf("co", "net", "ds", "os"),
@@ -680,12 +680,15 @@ object FoundationHorizon {
                 if (policy.splitTopicUnits) {
                     // 整步放置：一块就是这一个单元的完整内容。份额不足或空档不足就换同支的下一个单元，
                     // 换不到就如实留待排——不裁短、不把整步记成已覆盖。
-                    val ordered = (listOfNotNull(head) + wholeCandidates(track)).distinctBy { it.id }
-                    // 先按真实先后试；都放不下时再试**最短**的几个能整块排下的单元，
-                    // 让零碎空档也能被完整内容用掉，而不是空着。候选都过 readyUnit，重分配不绕前置。
-                    val first = ordered.take(8)
-                    val shorter = ordered.filter { it !in first }.sortedBy { it.blockMinutes }.take(4)
-                    for (candidate in first + shorter) {
+                    //
+                    // 重分配只在**同一个知识点**内进行：跳到后面章节再回头补前面的，
+                    // 会让「先学完第 9 章再学第 10 章」这条产品保证失效（实测 net 排出 9,10,9,10,10）。
+                    // 同一小节的后续步、同一知识点的下一节都算同一个知识点内，顺序仍然严格。
+                    val anchor = head ?: wholeCandidates(track).firstOrNull()
+                    val ordered = anchor?.let {
+                        listOf(it) + wholeCandidates(track).filter { c -> c.nodeId == it.nodeId && c.id != it.id }
+                    }.orEmpty()
+                    for (candidate in ordered) {
                         val node = nodeById[candidate.nodeId] ?: continue
                         val earliest = earliestMinute(candidate, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
                         if (placeUnit(candidate, node, FOUNDATION_KIND, candidate.blockMinutes, earliest, whole = true)) return true
@@ -755,10 +758,8 @@ object FoundationHorizon {
                     if (policy.splitTopicUnits) {
                         // 整步放置：英语词汇同样不裁短。放不下整块就换同轨下一个能整块排下的单元，
                         // 都放不下就退回真实的选词/复习块，保住每天英语 ≥ 30 分钟的底线。
-                        val ordered = (listOf(head) + wholeCandidates("english-vocabulary")).distinctBy { it.id }
-                        val first = ordered.take(6)
-                        val shorter = ordered.filter { it !in first }.sortedBy { it.blockMinutes }.take(4)
-                        for (candidate in first + shorter) {
+                        val ordered = head?.let{ listOf(it) + wholeCandidates("english-vocabulary").filter{ c->c.nodeId==it.nodeId && c.id!=it.id } }.orEmpty()
+                        for (candidate in ordered) {
                             val target = nodeById[candidate.nodeId] ?: continue
                             val earliest = earliestMinute(candidate, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
                             if (placeUnit(candidate, target, "基础", candidate.blockMinutes, earliest, whole = true)) return true
