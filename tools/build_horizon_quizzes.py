@@ -62,6 +62,40 @@ def accepted_applied(question_id: str, content_hash: str) -> bool:
     return False
 
 
+def classify_task_id(task_id: object) -> str | None:
+    """h6 是全程单元卷，r6 是旧日期卷。两者都要进资产。空前缀和其他前缀拒绝。"""
+    if not isinstance(task_id, str):
+        return None
+    for prefix in ("h6:", "r6:"):
+        if task_id.startswith(prefix) and task_id[len(prefix):].strip():
+            return prefix[:2]
+    return None
+
+
+def unit_id_for(task_id: str) -> str:
+    kind = classify_task_id(task_id)
+    if kind is None:
+        return ""
+    return task_id[len(kind) + 1:]
+
+
+def difficulty_of(question: dict, manifest_questions: object) -> int | None:
+    """题稿上的难度优先。没有时才用清单里同一题号的整数难度。不猜测、不改答案。"""
+    own = question.get("difficulty")
+    if isinstance(own, int) and not isinstance(own, bool):
+        return own
+    if not isinstance(manifest_questions, list):
+        return None
+    qid = question.get("id")
+    for item in manifest_questions:
+        if isinstance(item, dict) and item.get("id") == qid:
+            value = item.get("difficulty")
+            if isinstance(value, int) and not isinstance(value, bool):
+                return value
+            return None
+    return None
+
+
 def question_error(question: dict) -> str:
     if not isinstance(question, dict):
         return "题目不是对象"
@@ -119,12 +153,13 @@ def main() -> None:
             task_id = str(body.get("taskId") or "")
             node_id = str(body.get("nodeId") or "")
             assessment = str(body.get("assessmentId") or "")
-            unit_id = task_id.removeprefix("h6:")
+            kind_prefix = classify_task_id(task_id)
+            unit_id = unit_id_for(task_id)
             kind = str((manifest.get("scope") or {}).get("taskKind") or "")
             questions = body.get("questions")
             if manifest.get("taskId") != task_id or manifest.get("nodeId") != node_id:
                 reason = "清单与题稿的任务或知识点不一致"
-            elif not task_id.startswith("h6:") or not unit_id or not node_id:
+            elif kind_prefix is None or not unit_id or not node_id:
                 reason = "任务身份不能对应全程单元"
             elif not assessment:
                 reason = "缺卷身份"
@@ -205,7 +240,7 @@ def main() -> None:
             applied = accepted_applied(question["id"], content_hash) or bool(question.get("applied") or False)
             if applied:
                 applied_count += 1
-            converted.append({
+            converted_question = {
                 "id": question["id"],
                 "prompt": question["prompt"],
                 "options": question["options"],
@@ -213,7 +248,11 @@ def main() -> None:
                 "explanation": question["explanation"],
                 "applied": applied,
                 "coversCurrent": True,
-            })
+            }
+            difficulty = difficulty_of(question, manifest.get("questions"))
+            if difficulty is not None:
+                converted_question["difficulty"] = difficulty
+            converted.append(converted_question)
             question_hashes.append({"id": question["id"], "contentHash": content_hash, "applied": applied})
             seen_ids[question["id"]] = task_id
         seen_tasks[task_id] = revision

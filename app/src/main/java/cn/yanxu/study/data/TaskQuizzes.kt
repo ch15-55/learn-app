@@ -3,6 +3,8 @@ package cn.yanxu.study.data
 import androidx.room.withTransaction
 import cn.yanxu.study.engine.QuizResult
 import cn.yanxu.study.engine.QuizQuestion
+import cn.yanxu.study.engine.QuizRetryLoop
+import cn.yanxu.study.engine.QuizRetrySession
 import java.time.LocalDate
 import java.util.UUID
 
@@ -154,7 +156,15 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
     val due=LocalDate.now().plusDays(1).toString()
     // 应用题看题目上的显式标记；旧题库没有标记时才用历史上的题号。
     val mode=if(result.questions.any{it.isApplied()})"应用小测" else "知识点小测"
-    dao.putAttempts(listOf(PracticeAttempt("quiz:${UUID.randomUUID()}",taskId,task.nodeId,today,result.accuracy,recordedIndependence,mode,QuizResult.PREFIX+gson.toJson(result))))
+    // 同一次提交连点：题号、选项和独立程度都没变就返回已有成绩，不另写尝试、不另记错题。
+    val priorSame=dao.attempts().filter{it.taskId==taskId && it.mode in setOf("知识点小测","应用小测")}
+        .mapNotNull{row->quizResult(row)?.let{parsed->row to parsed}}
+        .firstOrNull{(_,parsed)->
+            parsed.questions.map{it.id}==questions.map{it.id} && parsed.selections==selections && parsed.independence==recordedIndependence
+        }
+    if(priorSame!=null)return@withTransaction priorSame.second
+    val attemptId="quiz:${UUID.randomUUID()}"
+    dao.putAttempts(listOf(PracticeAttempt(attemptId,taskId,task.nodeId,today,result.accuracy,recordedIndependence,mode,QuizResult.PREFIX+gson.toJson(result))))
     // 同一题追加到已有错题行，并记下这一次的选项顺序。旧编号也按题目身份找到，不再另长一行。
     result.questions.forEachIndexed { i,q->
         if(!q.correct(result.selections[i].toSet())) {
@@ -166,6 +176,26 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
             val merged=old?.copy(attempts=(old.attempts.orEmpty()+attempt),selected=result.selections[i])
                 ?:QuizWrongSnapshot(q,listOf(attempt),result.selections[i])
             dao.putWrong(listOf(WrongQuestion(id,taskId,task.nodeId,null,"小测错题",q.prompt.ifBlank{"小测错题"},WRONG_SNAPSHOT_PREFIX+gson.toJson(merged),due,false)))
+            if(snapshot.record<WrongMeta>("wrong-meta:$id")==null){
+                putRecord("wrong-meta:$id", WrongMeta(
+                    wrongId=id, taskId=taskId, nodeId=task.nodeId,
+                    originalRecognition=q.prompt, statement=q.prompt,
+                    baseDifficulty=(q.difficulty ?: 0).coerceIn(0,5),
+                    sourceType=mode, errorTypes=emptyList(),
+                    createdAt=result.submittedAt, updatedAt=result.submittedAt
+                ))
+            }
+            val guessed=result.guessFlags?.getOrNull(i)==true
+            recordWrongEvent(
+                id, correct=false,
+                usedHint=recordedIndependence>=1 || guessed,
+                sawAnswer=false, guessed=guessed,
+                independence=if(recordedIndependence<=1 && !guessed) 0 else 2,
+                source="objective",
+                attemptKey="quiz-first:$attemptId:$stable",
+                note=if(result.selections[i].isEmpty())"未答" else "首次作答",
+                at=result.submittedAt, date=today
+            )
         }
     }
     putRecord("quiz-draft:$taskId",QuizDraft())
@@ -173,6 +203,55 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
     // 会话身份随提交结束；重做同一份卷时重新登记，不继承上一轮的辅助标记。
     dao.deleteVersion("quiz-session:$taskId")
     result
+}
+
+/**
+ * 重做单独记一次作答，不改第一次成绩。
+ * 同轮重做即使做对也不算已会证据：事件独立程度按题库刻度留下，归档只认之后不同日期的独立复习。
+ * 连点时这一题已经有结果，就返回已保存的会话，不写第二次。
+ */
+suspend fun Repository.saveQuizRetry(
+    taskId:String,
+    questionId:String,
+    selection:List<Int>,
+    revealedBefore:Boolean,
+    at:Long=System.currentTimeMillis(),
+    date:String=LocalDate.now().toString()
+):QuizRetrySession = db.withTransaction {
+    val task=dao.tasks().firstOrNull{it.id==taskId} ?: error("任务已调整，请重新打开")
+    val s=snapshot()
+    val attempt=s.attempts.filter{it.taskId==taskId && it.mode in setOf("知识点小测","应用小测")}
+        .maxByOrNull{quizResult(it)?.submittedAt ?: 0L} ?: error("还没有第一次成绩")
+    val first=quizResult(attempt) ?: error("还没有第一次成绩")
+    val firstAccuracy=attempt.accuracy
+    val question=first.questions.firstOrNull{it.id==questionId} ?: error("这一题不在第一次的卷里")
+    val key="quiz-retry:$taskId"
+    val report=QuizRetryLoop.grade(taskId,attempt.id,first.questions,first.selections,"",first.independence,first.guessFlags)
+    val started=s.record<QuizRetrySession>(key)?.takeIf{it.firstAttemptId==attempt.id}
+        ?: QuizRetryLoop.startRetry(report) ?: error("这次没有需要重做的题")
+    val base=if(revealedBefore) QuizRetryLoop.revealEarly(started,questionId) else started
+    if(questionId in base.outcomes.map{it.questionId}) return@withTransaction base
+    val next=QuizRetryLoop.submitRetry(base,questionId,question,selection,at)
+    val outcome=next.outcomeOf(questionId) ?: return@withTransaction next
+    putRecord(key,next)
+    dao.putAttempts(listOf(PracticeAttempt(
+        "quiz-retry:${UUID.randomUUID()}", taskId, task.nodeId, date,
+        if(outcome.correct) 100 else 0, outcome.independence, "错题重做",
+        "yanxu-retry-v1:"+gson.toJson(mapOf("questionId" to questionId, "selection" to selection, "correct" to outcome.correct, "revealedBefore" to outcome.revealedBeforeRetry, "at" to at))
+    )))
+    val stable=question.stableKey()
+    val wrongId=wrongRowFor(s.wrong, task.nodeId, stable)?.id ?: "quiz-wrong:$stable"
+    recordWrongEvent(
+        wrongId, correct=outcome.correct,
+        usedHint=false, sawAnswer=outcome.revealedBeforeRetry, guessed=false,
+        independence=outcome.independence, source="objective",
+        attemptKey=QuizRetryLoop.attemptKey("retry", questionId, attempt.id+":"+at),
+        note=if(outcome.revealedBeforeRetry)"同轮重做·提前看过答案" else "同轮重做",
+        at=at, date=date
+    )
+    val firstRow=dao.attempts().first{it.id==attempt.id}
+    require(firstRow.accuracy==firstAccuracy){"重做不能改写第一次成绩"}
+    next
 }
 
 /** 保存原题、选项、答案与每次作答的快照，题库更新后仍能还原当时那道题。 */
@@ -425,11 +504,14 @@ fun quizMissText(reason:String,label:String=""):String = when(reason) {
     else -> if(label.isBlank()) "本节还没有对上的五题题稿" else "${label}还没有对上的五题题稿"
 }
 
-/** answer：可以作答；review：只能看历史；其余是真实缺卷原因。 */
+/** answer：可以作答；review：已提交且没有进行中的草稿，或卷已不在但仍有历史；其余是真实缺卷原因。 */
 fun StudySnapshot.quizEntry(task:LearningTask):String {
     val view=taskQuiz(this,task)
-    if(view.questions.size==5)return "answer"
     val history=attempts.any{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测") && it.comment.startsWith(QuizResult.PREFIX)}
+    val draftActive=record<QuizDraft>("quiz-draft:${task.id}")?.active==true
+    // 卷还在时，已提交且没有半成品草稿：首页应打开已保存的结果，而不是看起来要重做五题。
+    if(history && !draftActive)return "review"
+    if(view.questions.size==5)return "answer"
     if(history)return "review"
     val miss=record<QuizMiss>("quiz-miss:${task.id}")
     return miss?.reason ?: view.reason.ifBlank{QuizMiss.NO_PAPER}

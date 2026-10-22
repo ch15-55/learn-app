@@ -44,8 +44,8 @@ def run_generator(script: str) -> dict[str, str]:
         return dict(cap.writes)
 
 
-def collect() -> tuple[dict, dict]:
-    """返回 (task 资产载荷, horizon 资产载荷)。"""
+def collect() -> tuple[str, str, str | None]:
+    """返回 (task 资产载荷, horizon 资产载荷, 1.7.13 覆盖账本或 None)。"""
     fresh_task = run_generator("generate_quizzes.py")
     task_payload = next(
         (d for p, d in fresh_task.items() if p.endswith("app/src/main/assets/task_quizzes.json")),
@@ -61,14 +61,18 @@ def collect() -> tuple[dict, dict]:
     )
     if horizon_payload is None:
         raise SystemExit("FAIL: build_horizon_quizzes.py 未产出 horizon_task_quizzes.json")
-    return task_payload, horizon_payload
+    coverage_payload = next(
+        (d for p, d in fresh_horizon.items() if p.endswith("requirements/evidence/1.7.13-quiz-coverage.json")),
+        None,
+    )
+    return task_payload, horizon_payload, coverage_payload
 
 
 def main() -> int:
     write = "--write" in sys.argv
     confirmed = "--yes" in sys.argv
 
-    task_payload, horizon_payload = collect()
+    task_payload, horizon_payload, coverage_payload = collect()
     new_task = json.loads(task_payload)
     new_horizon = json.loads(horizon_payload)
 
@@ -86,9 +90,15 @@ def main() -> int:
     if n_task_q != 1500:
         print("FAIL: 知识点题目数不是 1500（实际 %d），中止。" % n_task_q)
         return 1
-    if n_h_q != 1900 or len(papers) != 380:
-        print("FAIL: 任务卷不是 380 卷 / 1900 题（实际 %d / %d），中止。"
-              % (len(papers), n_h_q))
+    h6 = [p for p in papers if str(p.get("taskId") or "").startswith("h6:")]
+    r6 = [p for p in papers if str(p.get("taskId") or "").startswith("r6:")]
+    n_h6_q = sum(len(p.get("questions") or []) for p in h6)
+    n_r6_q = sum(len(p.get("questions") or []) for p in r6)
+    print("  其中 h6 %d 卷 / %d 题，r6 %d 卷 / %d 题" % (len(h6), n_h6_q, len(r6), n_r6_q))
+    if len(papers) != 405 or n_h_q != 2025 or len(h6) != 380 or n_h6_q != 1900 or len(r6) != 25 or n_r6_q != 125:
+        print("FAIL: 任务卷必须是 405 卷 / 2025 题，且为 380 份 h6 + 25 份 r6"
+              "（实际卷 %d / 题 %d，h6 %d/%d，r6 %d/%d），中止。"
+              % (len(papers), n_h_q, len(h6), n_h6_q, len(r6), n_r6_q))
         return 1
 
     # --- 差异报告 ---
@@ -103,7 +113,8 @@ def main() -> int:
         print("  only-in-committed=%d only-in-regenerated=%d changed=%d"
               % (len(d["onlyInCommitted"]), len(d["onlyInRegenerated"]), len(d["changed"])))
 
-    report = ROOT / "requirements" / "medium-plus-2026-10-21" / "asset-rebuild-report.json"
+    report = ROOT / "build" / "center-final-20261022" / "asset-rebuild-report.json"
+    report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps({"task": t_diff, "horizon": h_diff},
                                  ensure_ascii=False, indent=2), encoding="utf-8")
     print()
@@ -122,11 +133,15 @@ def main() -> int:
 
     TASK_ASSET.write_text(task_payload, encoding="utf-8")
     HORIZON_ASSET.write_text(horizon_payload, encoding="utf-8")
+    coverage_path = ROOT / "requirements" / "evidence" / "1.7.13-quiz-coverage.json"
+    if coverage_payload is not None:
+        coverage_path.write_text(coverage_payload, encoding="utf-8")
     print()
     print("已写入：")
     print("  %s" % TASK_ASSET.relative_to(ROOT))
     print("  %s" % HORIZON_ASSET.relative_to(ROOT))
-    print("注意：账本 %s 由生成器自行处理，请用 git status 确认其状态。" % " / ".join(EXTRA_TARGETS))
+    if coverage_payload is not None:
+        print("  %s" % coverage_path.relative_to(ROOT))
     return 0
 
 

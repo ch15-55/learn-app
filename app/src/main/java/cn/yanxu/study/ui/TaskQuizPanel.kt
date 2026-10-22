@@ -47,12 +47,16 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
     val retrySession=s.record<QuizRetrySession>(retryKey)?.takeIf{ it.firstAttemptId==attempt?.id }
         ?: firstReport?.let{ QuizRetryLoop.startRetry(it) }
     var retryMode by rememberSaveable(task.id,attempt?.id){mutableStateOf(false)}
-    var earlyReveal by rememberSaveable(task.id,attempt?.id){mutableStateOf(false)}
+    var revealedNow by rememberSaveable(task.id,attempt?.id){mutableStateOf("")}
     val retryQuestionId=retrySession?.current
     val retryQuestion=retryQuestionId?.let{ id -> saved?.questions?.firstOrNull{ it.id==id } }
-    // 重做前不得公布答案；用户主动要求可以看，但这一题本次不计独立掌握。
+    fun shownRevealed(id:String):Boolean {
+        val local=revealedNow.split(',').filter{it.isNotBlank()}
+        return id in local || id in retrySession?.revealed.orEmpty()
+    }
+    // 重做前不得公布答案。提前看只打开这一题，并记成非独立；杀进程后以已保存的会话为准。
     fun mayReveal(id:String):Boolean =
-        retrySession==null || earlyReveal || QuizRetryLoop.canRevealAnswer(retrySession,id,userAsked=false)
+        retrySession==null || shownRevealed(id) || QuizRetryLoop.canRevealAnswer(retrySession,id,userAsked=false)
     fun persistSession(next:QuizRetrySession){
         vm.act("已记下这次重做"){ vm.repo.putRecord(retryKey,next) }
     }
@@ -167,7 +171,7 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
                 }
                 LinearProgressIndicator(progress={(page+1)/5f},modifier=Modifier.fillMaxWidth(),drawStopIndicator={})
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=scroll,contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
-                    if(reviewing && saved!=null)item {
+                    if(reviewing && saved!=null && !retryMode)item {
                         val thisCorrect=question.correct(selections[page].let{mask->(0..3).filter{mask and (1 shl it)!=0}.toSet()})
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
                             Text("${saved.correctCount}/5 · ${saved.accuracy}% · "+if(thisCorrect)"这题答对" else "这题答错",style=MaterialTheme.typography.titleSmall)
@@ -191,14 +195,17 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
                                     selected->MaterialTheme.colorScheme.secondaryContainer
                                     else->MaterialTheme.colorScheme.surfaceContainerLow
                                 }
+                                val editing=!reviewing || retryMode
                                 val change={
-                                    if(!reviewing){
-                                        touched=true
-                                        selectionSeal=shownSeal
+                                    if(editing){
+                                        if(!reviewing){
+                                            touched=true
+                                            selectionSeal=shownSeal
+                                        }
                                         selections=selections.toMutableList().also{it[page]=if(question.multiple)it[page] xor (1 shl i) else 1 shl i}
                                     }
                                 }
-                                val action=if(question.multiple)Modifier.toggleable(selected,enabled=!reviewing,role=Role.Checkbox,onValueChange={change()}) else Modifier.selectable(selected,enabled=!reviewing,role=Role.RadioButton,onClick=change)
+                                val action=if(question.multiple)Modifier.toggleable(selected,enabled=editing,role=Role.Checkbox,onValueChange={change()}) else Modifier.selectable(selected,enabled=editing,role=Role.RadioButton,onClick=change)
                                 Surface(color=color,shape=RoundedCornerShape(18.dp)) {
                                     Row(Modifier.fillMaxWidth().then(action).padding(16.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                                         if(question.multiple)Checkbox(selected,null) else RadioButton(selected,null)
@@ -230,8 +237,10 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
                         Text("先把这道题重做一遍，再看答案和解析。",style=MaterialTheme.typography.titleSmall)
                         Text("第一次的作答已经单独保存，这次重做不会改写它。允许稍后继续，也不强制做对才能离开。",style=MaterialTheme.typography.bodySmall)
                         Text("已经做对的其他题可以直接查看答案。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-                        if(!earlyReveal)TextButton({
-                            earlyReveal=true
+                        if(!shownRevealed(question.id))TextButton({
+                            val ids=revealedNow.split(',').filter{it.isNotBlank()}.toMutableSet()
+                            ids+=question.id
+                            revealedNow=ids.joinToString(",")
                             retrySession?.let{ persistSession(QuizRetryLoop.revealEarly(it,question.id)) }
                         }){Text("我就要先看答案（本次不计独立掌握）")}
                     } }
@@ -303,20 +312,28 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
                 Surface(color=MaterialTheme.colorScheme.surfaceContainerLow) {
                     Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                         if(retryMode){
+                            // 重做只占 selections[0]。离开时回到这一题的结果页，并恢复第一次的选项，答案才会出现在当前页。
+                            fun showRetriedQuestion(id:String?){
+                                val index=questions.indexOfFirst{it.id==id}
+                                if(index>=0)page=index
+                                historyMask?.let{selections=it}
+                                retryMode=false
+                            }
                             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                                OutlinedButton({retryMode=false},Modifier.weight(1f)){Text("先看结果")}
+                                OutlinedButton({showRetriedQuestion(retryQuestion?.id)},Modifier.weight(1f)){Text("先看结果")}
                                 Button({
                                     val q=retryQuestion ?: return@Button
-                                    val next=QuizRetryLoop.submitRetry(retrySession!!,q.id,q,(0..3).filter{ selections[page] and (1 shl it)!=0 })
-                                    persistSession(next)
-                                    retryMode=false
-                                },Modifier.weight(1f),enabled=selections[page]!=0){Text("提交重做")}
+                                    val picked=(0..3).filter{ selections[page] and (1 shl it)!=0 }
+                                    val revealed=shownRevealed(q.id)
+                                    vm.act("已记下这次重做"){ vm.repo.saveQuizRetry(task.id,q.id,picked,revealed) }
+                                    showRetriedQuestion(q.id)
+                                },Modifier.weight(1f),enabled=selections[page]!=0 && !busy){Text("提交重做")}
                             }
                             Text("重做只针对这次答错或未答的题，保持原题身份；提交后才显示答案与解析。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                         }else{
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                             if(page>0)OutlinedButton({page--},Modifier.weight(1f)){Text("上一题")}
-                            if(page<4)Button({page++},Modifier.weight(1f),enabled=reviewing || selections[page]!=0){Text("下一题")}
+                            if(page<4)Button({page++},Modifier.weight(1f)){Text("下一题")}
                             else if(reviewing && saved!=null)Button({dismissQuiz()},Modifier.weight(1f)){Text("完成查看")}
                             else Button({
                                 sealed=true
@@ -333,6 +350,9 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
                             page=0
                             selections=List(5){0}
                         },Modifier.fillMaxWidth()){Text("重做这次错题（${retrySession.pending.size} 题）")}
+                        if(reviewing && firstReport!=null && firstReport.wrongItems.isNotEmpty())Text(
+                            "答错和未答的题已进入错题本，可按这个知识点筛选后再复习。重做另记一条，不改第一次成绩。",
+                            style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                         if(reviewing && firstReport!=null)Text(
                             "本次 ${firstReport.correctCount}/${firstReport.size} 正确"+
                                 if(firstReport.unansweredItems.isNotEmpty())"，${firstReport.unansweredItems.size} 题未答" else ""+

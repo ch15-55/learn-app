@@ -221,6 +221,11 @@ import java.time.LocalDate
             OutlinedButton({context.launchExternalPicker{load.launch(arrayOf("application/zip","application/octet-stream"))}}){Text("选择备份并预览恢复")}
             BackupHealthSection(vm,s)
             val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.take(3) ?: emptyList()
+            val restoreNote by vm.restoreFailureNote.collectAsStateWithLifecycle()
+            if(!restoreNote.isNullOrBlank()){
+                Text(restoreNote!!,color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodyMedium)
+                Text("可以直接点下面一份安全副本重新预览。这条说明留在列表里，不挡按钮。",style=MaterialTheme.typography.bodySmall)
+            }
             safety.forEach{file->
                 val stamp=java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(19)
                 val id=file.name.removePrefix("before-restore-").removeSuffix(".zip")

@@ -56,7 +56,9 @@ suspend fun Repository.addWrongFromCapture(
     val duplicates = s.duplicateCandidates(task.nodeId, statement, imageIds.filter { role -> true })
     val id = UUID.randomUUID().toString()
     val originalImage = imageRoles.firstOrNull { it.role == ImageRoles.ORIGINAL }?.imageId
-    val types = errorTypes.map { it.trim() }.filter { it.isNotBlank() }.distinct()
+    val types = errorTypes.map { it.trim() }.filter { it.isNotBlank() }.distinct().toMutableList()
+    // 没有题干或没有参考答案时不能客观判分。标成待确认，不写练习成绩。
+    if ((statement.isBlank() || correction.isBlank()) && "待确认" !in types) types += "待确认"
     val node = s.nodes.find { it.id == task.nodeId }
     dao.putWrong(listOf(WrongQuestion(
         id = id, taskId = task.id, nodeId = task.nodeId, evidenceId = originalImage,

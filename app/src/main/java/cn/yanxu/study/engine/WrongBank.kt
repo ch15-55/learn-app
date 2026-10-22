@@ -211,7 +211,7 @@ fun evaluateWrong(
         run.map { it.date }.distinct().size
     }
     val active = rule.active
-    val enough = active && streak >= rule.consecutive && (!rule.distinctDays || trailingDays >= 2)
+    val enough = active && streak >= rule.consecutive && (!rule.distinctDays || trailingDays >= rule.consecutive)
     val paused = meta.pausedForDispute
     val eligible = enough && !paused
     val remaining = (rule.consecutive - streak).coerceAtLeast(0)

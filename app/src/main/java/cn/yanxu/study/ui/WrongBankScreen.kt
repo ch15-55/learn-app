@@ -729,6 +729,14 @@ private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: ()
                 }
                 Field("题型/方法（可留空）", method, { method = it })
                 OutlinedTextField(correction, { correction = it }, Modifier.fillMaxWidth(), label = { Text("参考答案或订正（可留空，稍后再补）") }, minLines = 2)
+                Text(
+                    if (statement.isBlank() || correction.isBlank())
+                        "题干或参考答案还不完整：保存图片、作答和复习状态，标为待确认，不记客观成绩。没有网络、也没配置 AI 一样能保存。"
+                    else
+                        "参考答案已写下。自由文本不自动判分，也不会把模型猜测写成客观成绩。保存后进同一错题本，可按知识点筛选和随机复习。",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
                 if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
                 duplicates.takeIf { it.isNotEmpty() }?.let { list ->
                     Text("疑似已有记录 ${list.size} 题（相似题不会自动合并）：", color = MaterialTheme.colorScheme.primary)

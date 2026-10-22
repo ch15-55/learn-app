@@ -45,6 +45,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
     val busy=MutableStateFlow(false)
     val message=MutableStateFlow<String?>(null)
+    /** 恢复失败写在备份列表里。不用底栏条幅，避免挡住「重新选择安全副本」。 */
+    val restoreFailureNote=MutableStateFlow<String?>(null)
     /** 恢复预览只存在这里。读 ZIP 不占操作锁，避免和启动重排互相卡住。 */
     private val restoreCleanup=CoroutineScope(SupervisorJob()+Dispatchers.IO)
     /** 页面销毁时 viewModelScope 已经取消，暂存删除必须走这条还活着的清理。 */
@@ -182,6 +184,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** 只读 ZIP。不进操作锁，启动时的重排不会挡住「恢复备份？」 */
     fun previewBackup(uri: android.net.Uri) {
+        restoreFailureNote.value=null
         viewModelScope.launch {
             try {
                 restoreCoordinator.select { withContext(Dispatchers.IO){ backups.preview(uri) } }
@@ -218,10 +221,13 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
             when(outcome){
-                is RestoreCoordinator.Confirm.Done -> message.value="备份已恢复"
+                is RestoreCoordinator.Confirm.Done -> {
+                    restoreFailureNote.value=null
+                    message.value="备份已恢复"
+                }
                 is RestoreCoordinator.Confirm.Failed -> {
                     val reason=inputError(outcome.error).trim().trimEnd('。')
-                    message.value="恢复失败：$reason。请重新选择备份后再恢复。"
+                    restoreFailureNote.value="恢复失败：$reason。请重新选择备份后再恢复。"
                     launch { runCatching { recordFault(outcome.error, "恢复备份") } }
                 }
                 is RestoreCoordinator.Confirm.Ignored -> if(restoreCoordinator.phase.value==RestoreCoordinator.Phase.RESTORING){

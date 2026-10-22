@@ -39,9 +39,13 @@ class TaskQuizTest {
         val restored=com.google.gson.Gson().fromJson(com.google.gson.Gson().toJson(result),QuizResult::class.java)
         restored.validate();assertEquals(result,restored)
     }
-    @Test(expected=IllegalArgumentException::class) fun incompleteQuizCannotBeSubmitted() {
+    @Test fun unansweredStaysUnansweredAndDoesNotScore() {
         val questions=bank().questions("math-001")
-        QuizResult(questions=questions,selections=listOf(emptyList<Int>())+questions.drop(1).map{it.answers},independence=0,submittedAt=1).validate()
+        val result=QuizResult(questions=questions,selections=listOf(emptyList<Int>())+questions.drop(1).map{it.answers},independence=0,submittedAt=1)
+        result.validate()
+        assertFalse(questions[0].correct(result.selections[0].toSet()))
+        assertEquals(4,result.correctCount)
+        assertEquals(80,result.accuracy)
     }
     @Test fun arithmeticAndProgrammingGoldenAnswersRemainCorrect() {
         val values=bank().questions("math-001").flatMap{q->q.answers.map{q.options[it]}}.toSet()

@@ -82,7 +82,12 @@ data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val sel
     fun validate() {
         require(version==1 && questions.size==5 && selections.size==5 && independence in 0..3 && submittedAt>=0 && questions.map{it.id}.distinct().size==5)
         require(guessFlags==null || guessFlags.size==5){"猜测标记必须对应5道题"}
-        questions.forEachIndexed { i,q->q.validate();require(selections[i].isNotEmpty() && selections[i].distinct().size==selections[i].size && selections[i].all{it in q.options.indices} && (q.multiple || selections[i].size==1)) }
+        questions.forEachIndexed { i,q->
+            q.validate()
+            val picked=selections[i]
+            if(picked.isEmpty())return@forEachIndexed
+            require(picked.distinct().size==picked.size && picked.all{it in q.options.indices} && (q.multiple || picked.size==1))
+        }
     }
     companion object { const val PREFIX="yanxu-quiz-v1:" }
 }

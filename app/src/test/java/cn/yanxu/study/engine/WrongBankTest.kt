@@ -111,6 +111,17 @@ class WrongBankTest {
         assertTrue(p.reason.contains("不同日期"))
     }
 
+    @Test fun `three corrects across two dates do not archive`() {
+        val rule = WrongRuleSettings(autoArchive = true, confirmedAt = 1, consecutive = 3, distinctDays = true)
+        val twoDays = listOf(event("e1", "2026-10-17"), event("e2", "2026-10-18"), event("e3", "2026-10-18", at = 18))
+        val p = evaluateWrong(wrong("w1"), meta("w1"), twoDays, rule)
+        assertEquals(3, p.consecutive)
+        assertEquals(2, p.distinctDays)
+        assertFalse(p.eligible)
+        val threeDays = listOf(event("e1", "2026-10-17"), event("e2", "2026-10-18"), event("e3", "2026-10-19", at = 19))
+        assertTrue(evaluateWrong(wrong("w1"), meta("w1"), threeDays, rule).eligible)
+    }
+
     @Test fun `self report counts only when the confirmed rule allows it`() {
         val events = listOf(event("e1", "2026-10-17", source = "self"), event("e2", "2026-10-18", source = "self"), event("e3", "2026-10-19", source = "self"))
         val strict = evaluateWrong(wrong("w1"), meta("w1"), events, WrongRuleSettings(autoArchive = true, confirmedAt = 1))

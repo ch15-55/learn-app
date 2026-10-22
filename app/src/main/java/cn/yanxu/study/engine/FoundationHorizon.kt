@@ -280,7 +280,15 @@ object FoundationHorizon {
                     }
                 }
             }
-            round2 += UnitSpec(n.id, track, -1, n.title, pageNote(n, n.title, false), round = "二轮")
+            // 二轮沿用这一知识点已经数出来的练习分钟，一块不超过一个学习时段。
+            // 基础还没结束时，放得下整步就排整步；放不下不裁成 30 分钟再记成已覆盖，改放巩固，单元留到后面。
+            // 不新造单元号。多出来的练习分钟不在这一块里冒充已经复习完。
+            val reviewSource = if (!policy.splitTopicUnits) 0 else foundation.filter { it.nodeId == n.id }.sumOf { it.contentMinutes }
+            round2 += UnitSpec(
+                n.id, track, -1, n.title, pageNote(n, n.title, false), round = "二轮",
+                contentMinutes = reviewSource.coerceAtMost(TrackWorkload.SESSION_CONTENT_MINUTES),
+                estimated = reviewSource > TrackWorkload.SESSION_CONTENT_MINUTES
+            )
         }
         // C++ 的去向：内部留一条说明，说明它去了哪里，不进前台缺口清单。
         val supportNotes = nodes.filter { trackId(it) in supportTracks }.map { n ->
@@ -408,6 +416,10 @@ object FoundationHorizon {
         fun remainingMinutesOf(tracks: Collection<String>): Int =
             foundation.filter { it.trackId in tracks && it.id !in ready }.sumOf { it.blockMinutes }
 
+        /** 基础还在时只按基础分钟加权。基础排完后按这一支还没排的二轮整步加权，不再把二轮当成 0。 */
+        fun roundRemainingMinutes(track: String): Int =
+            round2.filter { it.trackId == track && it.id !in ready && it.id !in occupied }.sumOf { it.blockMinutes }
+
         fun live() = source.copy(tasks = scheduledTasks, assignments = scheduledAssignments)
         val roundLimit = LocalDate.parse(ROUND_ONE_END)
         val blocksRound = if ("english-vocabulary:scope" in scopeNotes.map { it.id }) setOf("english-vocabulary") else emptySet()
@@ -450,6 +462,7 @@ object FoundationHorizon {
             val persisted = IntensiveSchedule.dayKindOverrides(source)
             IntensiveSchedule.DayKind.of(persisted[date.toString()])?.let { return it }
             if (date <= from) return IntensiveSchedule.dayKind(source, date)
+            // 日类型只看基础还剩多少。二轮分钟不参与，否则基础没结束的那一组会被另一组的二轮挤掉。
             val mathLeft = remainingMinutesOf(IntensiveSchedule.MATH_TRACKS)
             val csLeft = remainingMinutesOf(IntensiveSchedule.CS_TRACKS)
             // 一组已经没有基础内容了：这一天的日类型跟着还有内容的那组走。
@@ -633,8 +646,8 @@ object FoundationHorizon {
 
             fun nodeHeld(nodeId: String) = holds.any { hold -> foundation.any { it.id == hold.unitId && it.nodeId == nodeId } }
 
-            fun roundUnitFor(track: String): Pair<UnitSpec, KeepTarget?>? {
-                val pending = round2.firstOrNull {
+            fun roundUnitFor(track: String, skipRoundUnits: Boolean = false): Pair<UnitSpec, KeepTarget?>? {
+                val pending = if (skipRoundUnits) null else round2.firstOrNull {
                     it.trackId == track && it.id !in ready && it.id !in occupied && it.id !in today && !nodeHeld(it.nodeId)
                 }
                 if (pending != null) return pending to null
@@ -674,8 +687,12 @@ object FoundationHorizon {
                 )
             }
 
-            /** 给一条学习线排一个块：先排基础；基础排完了继续排它的二轮或二轮巩固。 */
-            fun placeForTrack(track: String, want: Int): Boolean {
+            /**
+             * 给一条学习线排一个块：先排基础；基础排完了继续排它的二轮或二轮巩固。
+             *
+             * [fullRound] 为真时，二轮必须整步放入。放不下就留下这一单元，不把 80 分钟写成 30 分钟再标记已覆盖。
+             */
+            fun placeForTrack(track: String, want: Int, fullRound: Boolean = false): Boolean {
                 val head = nextReady(track, foundation, ready, today, nodeById, occupied)
                 if (policy.splitTopicUnits) {
                     // 整步放置：一块就是这一个单元的完整内容。份额不足或空档不足就换同支的下一个单元，
@@ -709,12 +726,19 @@ object FoundationHorizon {
                 }
                 // 范围还没核实的学习线（词汇）不排二轮：范围没确认就不算基础结束。
                 if (track in blocksRound) return false
-                val round = roundUnitFor(track) ?: return false
+                val pendingRound = round2.firstOrNull {
+                    it.trackId == track && it.id !in ready && it.id !in occupied && it.id !in today && !nodeHeld(it.nodeId)
+                }
+                // 份额只有 30 分钟时不裁开更大的二轮单元；改放巩固，这一单元留到放得下的日子。
+                val skipRound = !fullRound && pendingRound != null && policy.splitTopicUnits && pendingRound.blockMinutes > want
+                val round = roundUnitFor(track, skipRoundUnits = skipRound) ?: return false
                 val (runit, keep) = round
                 val node = nodeById[runit.nodeId] ?: return false
                 val earliest = earliestMinute(runit, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
                 val kindTag = if (keep != null) "二轮巩固" else "二轮"
-                return placeUnit(runit, node, kindTag, want, earliest, keep)
+                val whole = fullRound && keep == null && policy.splitTopicUnits
+                val minutes = if (whole) runit.blockMinutes else want
+                return placeUnit(runit, node, kindTag, minutes, earliest, keep, whole = whole)
             }
 
             fun placeVocabPractice(node: SyllabusNode, minutes: Int): Boolean {
@@ -803,6 +827,14 @@ object FoundationHorizon {
             // 不再被固定的 2 块 / 4 块卡住 —— 落后最远的支要能把当天的容量用掉。
             // 旧口径（前后对照）保持原来的 2 块。
             val maxBlocksPerTrack = if (policy.splitTopicUnits) MAX_BLOCKS_PER_TRACK_NEW else MAX_BLOCKS_PER_TRACK
+            // 七支基础都已结束的日子：按还没排的二轮整步分当天剩余容量。
+            // 基础还没结束时，已完成的支仍只留一小块，不把二轮排到基础前面。
+            val pureReview = policy.splitTopicUnits && foundationTracks.isEmpty() && reviewTracks.isNotEmpty()
+            if (pureReview) {
+                val weights = reviewTracks.associateWith { roundRemainingMinutes(it) }
+                val active = reviewTracks.filter { (weights[it] ?: 0) > 0 }
+                if (active.isNotEmpty()) allocation = IntensiveSchedule.allocate(left, kind, active, weights, englishMinutes = 0)
+            }
             // 份额小的先挑时段：容量紧的日子也不会漏掉一支。
             val byShare = tracks.sortedBy { allocation.minutes[it] ?: 0 }
             for (track in byShare) {
@@ -812,8 +844,18 @@ object FoundationHorizon {
                     continue
                 }
                 val share = allocation.minutes[track] ?: 0
+                if (track in reviewTracks && !pureReview) {
+                    // 基础还没全部结束：能放下整步二轮就排整步，放不下再留 30 分钟巩固。
+                    // 不把更长的二轮裁短后记成已覆盖，也不把这一支的二轮排到还在基础的支前面占满全天。
+                    if (placeForTrack(track, left, fullRound = true)) continue
+                    if (placeForTrack(track, min(REVIEW_BLOCK_MINUTES, left))) continue
+                    missingToday += track
+                    trackUnplaced[track] = reasonFor(track)
+                    continue
+                }
                 if (track in reviewTracks) {
-                    // 基础已经排完：今天留一块必要的二轮/巩固复习，不占长线的基础时间。
+                    val want = max(share, BlockPolicy.MIN_ANY)
+                    if (placeForTrack(track, want, fullRound = true)) continue
                     if (placeForTrack(track, min(REVIEW_BLOCK_MINUTES, left))) continue
                     missingToday += track
                     trackUnplaced[track] = reasonFor(track)
@@ -839,12 +881,12 @@ object FoundationHorizon {
                     if (left < BlockPolicy.MIN_ANY) break
                     val share = allocation.minutes[track] ?: 0
                     val want = when {
-                        track in reviewTracks -> min(REVIEW_BLOCK_MINUTES, left)
+                        track in reviewTracks && !pureReview -> min(REVIEW_BLOCK_MINUTES, left)
                         share > 0 -> max(share, BlockPolicy.MIN_ANY)
                         else -> 0
                     }
                     if (want < BlockPolicy.MIN_ANY) continue
-                    if (placeForTrack(track, want)) missingToday -= track
+                    if (placeForTrack(track, want, fullRound = pureReview && track in reviewTracks)) missingToday -= track
                 }
             }
 
@@ -870,12 +912,15 @@ object FoundationHorizon {
                     if ((perTrack[track] ?: 0) >= maxBlocksPerTrack) continue
                     val room = share - used
                     if (room < BlockPolicy.MIN_ANY) continue
-                    if (placeForTrack(track, room)) extra = true
+                    if (placeForTrack(track, room, fullRound = pureReview && track in reviewTracks)) extra = true
                 }
                 if (extra) continue
                 // 4b) 某支用不完自己的份额（前置未达、块长限制）：多出来的分钟按**剩余工作量**
                 // 再分给还排得下的支，不白白空着。
-                val leftWeights = tracks.associateWith { remainingMinutesOf(it) }
+                val leftWeights = tracks.associateWith { track ->
+                    val base = remainingMinutesOf(track)
+                    if (base > 0) base else if (pureReview) roundRemainingMinutes(track) else 0
+                }
                 val canTake = tracks.filter { (leftWeights[it] ?: 0) > 0 && (perTrack[it] ?: 0) < maxBlocksPerTrack }
                 if (canTake.isEmpty()) break
                 val second = IntensiveSchedule.allocate(
@@ -890,7 +935,7 @@ object FoundationHorizon {
                     if ((perTrack[track] ?: 0) >= maxBlocksPerTrack) continue
                     val share = second.minutes[track] ?: 0
                     if (share < BlockPolicy.MIN_ANY) continue
-                    if (placeForTrack(track, share)) extra = true
+                    if (placeForTrack(track, share, fullRound = pureReview && track in reviewTracks)) extra = true
                 }
             }
 

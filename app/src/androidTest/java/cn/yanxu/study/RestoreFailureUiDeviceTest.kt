@@ -283,19 +283,18 @@ class RestoreFailureUiDeviceTest {
         val staleStaging = stagingDuringPreview.first { it !in beforeRestoreDirs }
 
         // 受控 I/O 失败：题图目录不可写，附件复制在中途失败（只在本轮模拟器上，不动真实目录）。
+        // 确认是异步的。目录必须保持不可写，直到失败说明出现；提前改回可写会让这次恢复直接成功。
         val evidenceDir = app.repository.evidenceDir
         evidenceDir.setWritable(false, false)
         try {
             assertTrue("第一次「确认」必须点得到", tapConfirm())
             // 连点第二次：不能再起一次恢复。
             secondClickLanded = runCatching { tapConfirm() }.getOrDefault(false)
+            waitText("重新选择备份", substring = true)
+            waitText("恢复失败", substring = true)
         } finally {
             evidenceDir.setWritable(true, false)
         }
-
-        // 失败提示必须出现，并且带「重新选择备份」的下一步。
-        waitText("重新选择备份", substring = true)
-        waitText("恢复失败", substring = true)
         assertTrue("恢复失败时不得显示「备份已恢复」", !textPresent("备份已恢复"))
         if (secondClickLanded) {
             assertTrue(
