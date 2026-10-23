@@ -18,10 +18,10 @@ android {
         minSdk = 26
         targetSdk = 36
         // 2026-10-23：周末拓展课补齐可读教学正文与配套五题卷，属接入 App 的用户可见变更，
-        // 按常规更新只递增第三位；versionCode 从已用最大值 64 继续递增到 65，不重置。
-        // 本次只改源码，未构建 APK、未发布——正式包仍是 2.0.21 / 64，发行清单不动。
-        versionCode = 65
-        versionName = "2.0.22"
+        // 按常规更新只递增第三位；versionCode 从已用最大值 65 继续递增到 66，不重置。
+        // 2026-10-23：首批 10 份考研基础缺卷（50 题）进入运行时资产，属接入 App 的用户可见变更。
+        versionCode = 66
+        versionName = "2.0.23"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
