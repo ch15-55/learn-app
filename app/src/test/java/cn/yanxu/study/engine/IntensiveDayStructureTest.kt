@@ -18,7 +18,7 @@ import org.junit.Test
  * - 无课程碰撞、无时段重叠、无越窗，块与块之间留休息。
  */
 class IntensiveDayStructureTest {
-    private val day = LocalDate.of(2026, 10, 17)
+    private val day = LocalDate.of(2026, 10, 19)
     private val assets = File(requireNotNull(System.getProperty("yanxu.assets")))
     private val gson = Gson()
 
@@ -60,18 +60,28 @@ class IntensiveDayStructureTest {
         plan.dayKinds.forEach { (date, code) ->
             val tasks = plan.tasks.filter { it.date == date }
             val branches = tasks.map { branch(it) }.toSet()
-            val expected = if (code == "math") {
-                listOf("math", "linear", "probability")
-            } else {
-                listOf("co", "net", "ds", "os")
+            // 2026-10-23：周末是拓展日，考研主线的"这一组分支都要排"不适用于它；
+            // 拓展日另有合同（WeekendCoursesTest）。这里只在工作日核对主线分支。
+            val expected = when (code) {
+                "math" -> listOf("math", "linear", "probability")
+                "cs" -> listOf("co", "net", "ds", "os")
+                else -> emptyList()
+            }
+            if (code == "extend") {
+                assertTrue("$date 是拓展日，却没有拓展课程块", tasks.any { it.kind == WeekendCourses.KIND })
             }
             expected.forEach { assertTrue("$date 的$code 日没有 $it 分支的内容块", it in branches) }
             val english = englishMinutes(tasks)
             assertTrue("$date 英语只有 $english 分钟", english >= IntensiveSchedule.ENGLISH_MIN_MINUTES)
         }
-        // 学习日类型逐日交替
-        val codes = plan.dayKinds.values.toList()
-        codes.zipWithNext().forEach { (a, b) -> assertNotEquals("学习日类型没有逐日交替：$a/$b", a, b) }
+        // 工作日内学习日类型逐日交替；周末固定是拓展日，不参与这条交替。
+        val weekdayKinds = plan.dayKinds.filterKeys { date ->
+            val day = LocalDate.parse(date)
+            day.dayOfWeek.value < 6
+        }.values.toList()
+        weekdayKinds.zipWithNext().forEach { (a, b) ->
+            if (a != "extend" && b != "extend") assertNotEquals("工作日学习日类型没有逐日交替：$a/$b", a, b)
+        }
         // 同一快照算两次结果一致
         val again = Planner.generate(s, day, 14)
         assertEquals(plan.dayKinds, again.dayKinds)

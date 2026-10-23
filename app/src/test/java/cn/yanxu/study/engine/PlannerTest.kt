@@ -19,7 +19,7 @@ import java.time.LocalDate
  * 也表达不出"408 日四支都排"，所以夹具要能表达新契约。
  */
 class PlannerTest {
-    private val day=LocalDate.of(2026,10,17)
+    private val day=LocalDate.of(2026,10,19)
     private fun node(id:String,subject:String="math",prereq:String="",order:Int=0)=SyllabusNode(id,subject,"chapter",id,"chapter",prereq,"concept","practice",5,"resource","pitfall",order)
     // 2026-10-21 第零节：本文件是**旧的课程避让回归**，显式钉在「避开上课时间」模式下继续验证。
     private fun sample()=StudySnapshot(profiles=listOf(UserProfile(startDate=day.toString(),onboarded=true)),goals=listOf(ExamGoal()),
@@ -42,18 +42,18 @@ class PlannerTest {
         assertEquals(listOf("math-1","math-2"),a.tasks.filter{it.date==day.toString() && it.nodeId.startsWith("math-")}.map{it.nodeId})
     }
     @Test fun avoidsCoursesAndSplitsIntoAvailableWindows() {
-        val s=sample().copy(courses=listOf(CourseSchedule("busy","实验",6,540,660)))
+        val s=sample().copy(courses=listOf(CourseSchedule("busy","实验",1,540,660)))
         val p=Planner.generate(s,day,1)
         assertTrue(p.assignments.all{it.startMinute>=660})
         // 课程与换课缓冲扣掉之后的容量才是分母，目标随之变小。
         assertTrue(p.tasks.sumOf{it.minutes}<=Planner.suggestedMinutes(s,day))
     }
     @Test fun noTasksOnRestDays() {
-        val s=sample().copy(availability=listOf(StudyAvailability("rest",6,0,1440,true)))
+        val s=sample().copy(availability=listOf(StudyAvailability("rest",1,0,1440,true)))
         assertTrue(Planner.generate(s,day,1).tasks.isEmpty())
     }
     @Test fun mergingAvailabilityDoesNotDoubleBook() {
-        val s=sample().copy(availability=listOf(StudyAvailability("a",6,540,660),StudyAvailability("b",6,600,720)))
+        val s=sample().copy(availability=listOf(StudyAvailability("a",1,540,660),StudyAvailability("b",1,600,720)))
         assertEquals(listOf(MinuteSlot(540,720)),Planner.freeSlots(s,day))
     }
     @Test fun oddEvenAndExactCourseDates() {

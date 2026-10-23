@@ -131,6 +131,8 @@ internal object IntensiveDayPlan {
         val unplaced = mutableListOf<String>()
         val infeasible = mutableListOf<String>()
         val dayKinds = linkedMapOf<String, String>()
+    // 2026-10-23：周末拓展课的推进游标，跨天共用，避免同一天/同一周重复排同一节。
+    val weekendPlanned = mutableSetOf<String>()
 
         val dates = (0 until days).map { from.plusDays(it.toLong()) }
             .filter { startGate == null || it.toString() >= startGate }
@@ -156,7 +158,7 @@ internal object IntensiveDayPlan {
         dates.forEachIndexed { index, date ->
             val kind = kinds[index]
             dayKinds[date.toString()] = kind.code
-            DayBuilder(s, nodes, date, kind, notBefore, asOf, branches, tracksWithContent, tasks, assignments, unplaced, infeasible).run()
+            DayBuilder(s, nodes, date, kind, notBefore, asOf, branches, tracksWithContent, tasks, assignments, unplaced, infeasible, weekendPlanned).run()
         }
 
         // 自定义节点还没归类时给用户一句说明。这不是缺口清单，不进 unplaced。
@@ -216,7 +218,9 @@ internal object IntensiveDayPlan {
         private val tasks: MutableList<LearningTask>,
         private val assignments: MutableList<TaskAssignment>,
         private val unplaced: MutableList<String>,
-        private val infeasible: MutableList<String>
+        private val infeasible: MutableList<String>,
+        /** 本轮已排的拓展单元；六门课共用，保证一周只推进一节。 */
+        private val weekendPlanned: MutableSet<String>
     ) {
         private val ds = date.toString()
         private val earliest = if (date == asOf) notBefore else 0
@@ -271,8 +275,67 @@ internal object IntensiveDayPlan {
             }
             // 顺序：英语先行 → 主线各支齐全 → 余量分给下一小节、练习与错题巩固。
             placeEnglish(allocation, existingByBranch)
+            // 2026-10-23：周末是拓展日。六门课按各自模板时段整步放置，
+            // 排完就收工——不排数学 / 408 主线，也不用主线回填剩下的空档。
+            if (kind == IntensiveSchedule.DayKind.EXTEND) {
+                WeekendCourses.coursesOn(date.dayOfWeek).forEach { placeWeekendCourse(it) }
+                return
+            }
             placeMainLines(allocation, existingByBranch, existingBlocksByBranch)
             allocation.missingTracks.forEach { missing -> recordMissing(missing, allocation) }
+        }
+
+        /** 本轮已经排过的拓展单元：跨天推进用，不重复排同一节。 */
+        private fun weekendProgress(courseId: String): Int =
+            WeekendCourses.completedSections(s, courseId) + weekendPlanned.count { it.startsWith("weekend-$courseId#") }
+
+        private fun weekendPrereqMet(ref: String): Boolean {
+            val unit = WeekendCourses.sectionUnit(ref.substringBefore('#'), ref.substringAfter('#').toIntOrNull() ?: 0)
+            val courseId = unit.substringAfter("weekend-").substringBefore('#')
+            val section = unit.substringAfter('#').substringBefore('#').toIntOrNull() ?: 0
+            val course = WeekendCourses.byId[courseId] ?: return false
+            if (course.prerequisite != null && weekendProgress(course.prerequisite) == 0) return false
+            return weekendProgress(courseId) > section
+        }
+
+        /** 一门周末拓展课：整步放进模板时段，放不下就按合法空档顺延，都不行就这一段不排。 */
+        private fun placeWeekendCourse(course: WeekendCourses.Course) {
+            val sectionIndex = weekendProgress(course.id)
+            if (sectionIndex >= course.sections.size) {
+                unplaced += "$ds ${course.name}：全部 ${course.sections.size} 节都已排进计划，等真实完成后再排下一轮"
+                return
+            }
+            val section = course.sections[sectionIndex]
+            val unmet = section.requires.filterNot { weekendPrereqMet(it) }
+            if (unmet.isNotEmpty()) {
+                unplaced += "$ds ${course.name}：前置未完成（${unmet.joinToString("、")}），本轮不排"
+                return
+            }
+            val inTemplate = chooseSlot(course.minutes, course.startMinute, 0, course.endMinute)
+            val anySlot = inTemplate ?: chooseSlot(course.minutes, course.startMinute, 0, Int.MAX_VALUE)
+            // 防御：无论 chooseSlot 的语义如何，都不与当天已排的任务重叠。
+            val taken = assignments.filter { it.date == ds }.map { it.startMinute to it.endMinute }
+            fun free(s0: Int, e0: Int) = taken.none { (s1, e1) -> s0 < e1 && s1 < e0 }
+            val chosen = anySlot?.takeIf { (st, _) -> free(st, st + course.minutes) }
+            if (chosen == null) {
+                unplaced += "$ds ${course.name}：当天没有 ${course.minutes} 分钟连续空档"
+                return
+            }
+            val unit = course.unitId(sectionIndex)
+            val id = "h6:$unit"
+            if (id in ids) return
+            val start = chosen.first
+            val predicted = WeekendCourses.predictedDependencies(s, section)
+            val task = LearningTask(
+                id, course.nodeId, ds, "${course.name} · ${section.label}", course.minutes,
+                WeekendCourses.KIND, difficulty = 2,
+                customSource = WeekendCourses.material(course, section, sectionIndex, unit, start, predicted, start.takeIf { inTemplate == null })
+            )
+            ids += id
+            tasks += task
+            assignments += TaskAssignment(id, id, ds, start, start + course.minutes)
+            slots = Planner.subtract(slots, MinuteSlot(start - Planner.BREAK_MINUTES, start + course.minutes + Planner.BREAK_MINUTES))
+            weekendPlanned += course.sectionUnitId(sectionIndex)
         }
 
         /**

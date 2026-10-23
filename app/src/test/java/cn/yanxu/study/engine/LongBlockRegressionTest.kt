@@ -11,7 +11,7 @@ import java.time.LocalDate
  * 覆盖长任务恢复、到期复习优先、完整时段、既有任务计数、纸书游标、长块工作量、掌握证据、重做快照。
  */
 class LongBlockRegressionTest {
-    private val day=LocalDate.of(2026,10,18)
+    private val day=LocalDate.of(2026,10,19)
     private val gson=Gson()
 
     private fun node(id:String,subject:String,order:Int=0,prerequisite:String="")=SyllabusNode(

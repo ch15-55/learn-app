@@ -11,7 +11,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class FoundationHorizonTest {
-    private val day = LocalDate.of(2026, 10, 18)
+    private val day = LocalDate.of(2026, 10, 19)
     private val gson = Gson()
 
     private fun node(id: String, subject: String, parent: String, title: String, order: Int, prereq: String = "") =

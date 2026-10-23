@@ -471,6 +471,40 @@ object FoundationHorizon {
             round2.filter { it.trackId == track && it.id !in ready && it.id !in occupied }.sumOf { it.blockMinutes }
 
         fun live() = source.copy(tasks = scheduledTasks, assignments = scheduledAssignments)
+
+        /**
+         * 2026-10-23：周末拓展线的推进游标。
+         *
+         * 每门课记"下一节该排第几节"：初值取**真实完成**的小节数（做完的任务 / 已掌握），
+         * 排进计划一次就前进一格。真实完成与"本轮已排"分开记，前置判断因此能区分
+         * "学过"（无标注）与"排在前面"（标成预测依赖），不把排过写成学过。
+         */
+        val weekendPlanned = mutableSetOf<String>()
+
+        /** 某门课当前进度：真实完成的小节数 + 本轮已排的小节数。 */
+        fun weekendProgress(courseId: String): Int =
+            WeekendCourses.completedSections(source, courseId) +
+                weekendPlanned.count { it.startsWith("weekend-$courseId#") }
+
+        /**
+         * 前置是否可依赖。
+         *
+         * 真完成 → 直接依赖；只是排在前面 → 依赖成立但材料里标成**预测依赖**，
+         * 和考研二轮/巩固的标注口径一致，不把"排过"写成"学过"。
+         */
+        fun weekendPrerequisiteMet(ref: String): Boolean {
+            val unit = WeekendCourses.sectionUnit(ref.substringBefore('#'), ref.substringAfter('#').toIntOrNull() ?: 0)
+            val courseId = unit.substringAfter("weekend-").substringBefore('#')
+            val section = unit.substringAfter("#").substringBefore('#').toIntOrNull() ?: 0
+            val course = WeekendCourses.byId[courseId] ?: return false
+            if (course.prerequisite != null && weekendProgress(course.prerequisite) == 0) return false
+            return weekendProgress(courseId) > section
+        }
+
+        /** 六门拓展课里是否还有内容没排完。 */
+        fun weekendPending(): Boolean = WeekendCourses.courses.any { course ->
+            weekendProgress(course.id) < course.sections.size
+        }
         val roundLimit = LocalDate.parse(ROUND_ONE_END)
         val blocksRound = if ("english-vocabulary:scope" in scopeNotes.map { it.id }) setOf("english-vocabulary") else emptySet()
         val vocabNode = nodeById.values.firstOrNull { trackId(it) == "english-vocabulary" }
@@ -512,6 +546,9 @@ object FoundationHorizon {
             val persisted = IntensiveSchedule.dayKindOverrides(source)
             IntensiveSchedule.DayKind.of(persisted[date.toString()])?.let { return it }
             if (date <= from) return IntensiveSchedule.dayKind(source, date)
+            // 2026-10-23：周六、周日是拓展日，优先于按剩余量选主线。
+            // 否则"哪组剩得多就多排哪天"会把周末也算成数学日或 408 日，六门新课就没有位置了。
+            if (WeekendCourses.isWeekend(date)) return IntensiveSchedule.DayKind.EXTEND
             // 日类型只看基础还剩多少。二轮分钟不参与，否则基础没结束的那一组会被另一组的二轮挤掉。
             val mathLeft = remainingMinutesOf(IntensiveSchedule.MATH_TRACKS)
             val csLeft = remainingMinutesOf(IntensiveSchedule.CS_TRACKS)
@@ -564,6 +601,8 @@ object FoundationHorizon {
         fun moreWork(): Boolean {
             if (schedulableLeft()) return true
             if (known.any { roundWorkLeft(it) }) return true
+            // 2026-10-23：周末拓展线还有内容没排完时，往期排程不能提前结束。
+            if (weekendPending()) return true
             if (vocabNode != null) return true
             return false
         }
@@ -859,7 +898,110 @@ object FoundationHorizon {
                 return placeVocabPractice(node, minutes)
             }
 
+            fun hhmm(minute: Int) = "%02d:%02d".format(minute / 60, minute % 60)
+
+            /**
+             * 这一课今天能用的一块**完整**空档。
+             *
+             * 先用模板时段；模板时段被个人挡期或午休切开、放不下整块时，
+             * 按用户规则「按合法空档顺延」退到当天其它合法空档（仍然整天不动、不顺延到工作日），
+             * 取离模板时段最近的一块。找不到就返回 null：不裁短、不空标题占位。
+             */
+            fun freeSlotInside(date: LocalDate, startMinute: Int, endMinute: Int, minutes: Int): Pair<Int, Int>? {
+                if (minutes < BlockPolicy.MIN_ANY) return null
+                val earliest = if (date == from) maxOf(startMinute, notBeforeMinute) else startMinute
+                val slots = Planner.freeSlots(live(), date)
+                val inWindow = slots
+                    .map { max(it.start, earliest) to min(it.end, endMinute) }
+                    .filter { (start, stop) -> stop - start >= minutes }
+                    .minByOrNull { it.first }
+                if (inWindow != null) return inWindow
+                return slots
+                    .map { max(it.start, earliest) to it.end }
+                    .filter { (start, stop) -> stop - start >= minutes }
+                    .minByOrNull { abs(it.first - startMinute) }
+            }
+
+            /** 周末拓展任务的材料：与 GentlePlanner 共用 [WeekendCourses.material]，两条路径同一口径。 */
+            fun emitWeekend(
+                course: WeekendCourses.Course,
+                section: WeekendCourses.Section,
+                sectionIndex: Int,
+                unit: String,
+                date: LocalDate,
+                startMinute: Int,
+                minutes: Int,
+                predicted: List<String>,
+                shiftedFromTemplate: Boolean
+            ): LearningTask {
+                val text = WeekendCourses.material(
+                    course, section, sectionIndex, unit, startMinute, predicted,
+                    if (shiftedFromTemplate) startMinute else null
+                )
+                return LearningTask(
+                    "h6:$unit", course.nodeId, date.toString(),
+                    "${course.name} · ${section.label}", minutes, WeekendCourses.KIND,
+                    difficulty = 2, customSource = text
+                )
+            }
+
+            /**
+             * 2026-10-23：把一门周末拓展课排进它自己的模板时段。
+             *
+             * 整步放置：一次只排**一节**，块长就是模板给这门课的专注时间（60 或 90 分钟，
+             * 已包含学习、练习、这一份五题小测与订正）。放不下就**这一段不排**，
+             * 不裁成几分钟、不空标题占位、不拉长凑利用率，顺延到下一个有容量的周末。
+             *
+             * 三条硬约束：
+             * 1. 时段被个人挡期或已有任务占住 → 不排，记内部原因；
+             * 2. 前置没真完成 → 不排，不用"预测依赖"伪造硬件/知识前置已完成；
+             * 3. 需要板卡或模型凭据的段落没有环境时 → 仍然排，但材料写明依赖与替代做法，
+             *    不把模拟说成真实实验（是否已配置由用户在应用里确认）。
+             */
+            fun placeWeekendCourse(course: WeekendCourses.Course): Boolean {
+                val sectionIndex = weekendProgress(course.id)
+                if (sectionIndex >= course.sections.size) {
+                    trackUnplaced[course.id] = "这一门的${course.sections.size}节都已排进计划，等待真实完成后再排下一轮"
+                    return false
+                }
+                val section = course.sections[sectionIndex]
+                val unmet = section.requires.filterNot { weekendPrerequisiteMet(it) }
+                if (unmet.isNotEmpty()) {
+                    trackUnplaced[course.id] = "前置未完成：${unmet.joinToString("、")}（本轮排在前面也只能算预测依赖，不当成已学）"
+                    return false
+                }
+                val window = freeSlotInside(day, course.startMinute, course.endMinute, course.minutes)
+                if (window == null) {
+                    trackUnplaced[course.id] = "${day} 的 ${hhmm(course.startMinute)}–${hhmm(course.endMinute)} 没有 ${course.minutes} 分钟连续空档" +
+                        (if (section.needsBoard) "；这一段还需要真实板卡与已配置工程" else "")
+                    return false
+                }
+                if (scheduledTasks.any { it.date == day.toString() && it.nodeId == course.nodeId && it.kind == WeekendCourses.KIND && it.status != "已延期" }) {
+                    trackUnplaced[course.id] = "这一天已经有同一门课的安排"
+                    return false
+                }
+                val unit = course.unitId(sectionIndex)
+                val predicted = section.requires.filterNot { WeekendCourses.prerequisiteMet(source, WeekendCourses.sectionUnit(it.substringBefore('#'), it.substringAfter('#').toIntOrNull() ?: 0)) }
+                // 模板时段放不下整块时按合法空档顺延，把这件事写进材料，用户才知道为什么不是模板时间。
+                val shifted = window.first < course.startMinute || window.first + course.minutes > course.endMinute
+                val task = emitWeekend(course, section, sectionIndex, unit, day, window.first, course.minutes, predicted, shifted)
+                val assignment = TaskAssignment(task.id, task.id, day.toString(), window.first, window.first + course.minutes)
+                placed += task
+                slots += assignment
+                today += unit
+                scheduledTasks = scheduledTasks + task
+                scheduledAssignments = scheduledAssignments + assignment
+                left -= course.minutes
+                weekendPlanned += course.sectionUnitId(sectionIndex)
+                perTrack[course.id] = (perTrack[course.id] ?: 0) + 1
+                usedTrack[course.id] = (usedTrack[course.id] ?: 0) + course.minutes
+                placedToday++
+                return true
+            }
+
             // ---------- 1) 英语先行：词汇与阅读都要有实质安排，实际学习分钟 ≥ 30 ----------
+            // 2026-10-23：英语锚在 19:00，先排也不会挡住周末上午的课程时段；
+            // 课程放在它后面排（见 2.5 之前的这一段），保证模板时段先被课程占住。
             val englishShare = allocation.minutes["english"] ?: 0
             if (englishShare >= BlockPolicy.MIN_ANY) {
                 // 预算够两块就词汇、阅读各一块；只够一块时先保阅读，并如实记下词汇没落位。
@@ -881,9 +1023,19 @@ object FoundationHorizon {
                 }
             }
 
+            // ---------- 1.5) 周末拓展日：六门课按模板时段整步放置 ----------
+            // 2026-10-23 用户要求："周内正常排考研，周末排这些课程。"
+            // 放在英语之后、主线之前：英语锚在 19:00 不会挡住上午的课程时段，
+            // 而课程一旦排完，周末剩下的空档也不会被考研主线回填（见第 4 段的开关）。
+            if (kind == IntensiveSchedule.DayKind.EXTEND) {
+                WeekendCourses.coursesOn(day.dayOfWeek).forEach { course -> placeWeekendCourse(course) }
+            }
+
             // ---------- 2) 主线：数学日三支、408 日四支，每支至少一个可执行内容块 ----------
             // 当天要覆盖哪些学习线由"数学日 / 408 日"决定，不由学期进度决定。
-            val tracks = dayTracks.filter { it in mainTracks }
+            // 周末拓展日没有主线学习线（tracksOf 返回的是六门课），这里自然为空，
+            // 周末的内容全部由下面的 placeWeekendCourses 负责，不用考研主线回填空档。
+            val tracks = dayTracks.filter { it in mainTracks && kind != IntensiveSchedule.DayKind.EXTEND }
             val missingToday = mutableListOf<String>()
             // 2026-10-22：新口径下，一支一天能排的块数由**它自己的份额**决定，
             // 不再被固定的 2 块 / 4 块卡住 —— 落后最远的支要能把当天的容量用掉。
@@ -954,8 +1106,13 @@ object FoundationHorizon {
                 }
             }
 
+            // ---------- 2.5) 周末之后的收尾：政治与余量都不参与 ----------
+            // 政治与余量两段各自带 kind != EXTEND 的开关，见下文；这里只留一个锚点，
+            // 方便读代码时看清周末这一天的顺序：英语 → 六门拓展课 → （没有主线）。
+
             // ---------- 3) 政治：开放后单独一块，不挤掉两条主线 ----------
-            if (!day.isBefore(opensOn(source, "politics")) && left >= BlockPolicy.MIN_ANY) {
+            // 周末拓展日不排政治：这两天已经排了拓展课程，政治顺延到工作日。
+            if (kind != IntensiveSchedule.DayKind.EXTEND && !day.isBefore(opensOn(source, "politics")) && left >= BlockPolicy.MIN_ANY) {
                 val want = min(BlockPolicy.target("politics", "基础"), left)
                 if (!placeForTrack("politics", want)) trackUnplaced["politics"] = reasonFor("politics")
             }
@@ -963,7 +1120,9 @@ object FoundationHorizon {
             // ---------- 4) 余量：各支在自己份额内继续排块；用不完的分钟按剩余量再分 ----------
             // 2026-10-22：份额是按剩余工作量算出来的**当天该占的分钟**，
             // 落后最远的支要能把这份份额用完（多排几块实质内容），否则当天的容量会白扔。
-            var extra = true
+            // 2026-10-23：周末拓展日不走这一段——周末的空档留给正常作息，
+            // 不因为旧容量口径把拓展内容拉长，也不把考研主线塞回周末。
+            var extra = kind != IntensiveSchedule.DayKind.EXTEND
             while (extra && left >= BlockPolicy.MIN_ANY) {
                 extra = false
                 // 4a) 份额内继续排：这一支今天该占的分钟还没用完，就接着排下一块实质内容。

@@ -15,7 +15,7 @@ import org.junit.Test
  * 放不下的内容有内部去向、一轮计划覆盖到 2027-03-31。
  */
 class IntensiveHorizonTest {
-    private val day = LocalDate.of(2026, 10, 18)
+    private val day = LocalDate.of(2026, 10, 19)
     private val gson = Gson()
 
     private fun node(id: String, subject: String, parent: String, title: String, order: Int, prereq: String = "") =
@@ -115,6 +115,13 @@ class IntensiveHorizonTest {
             val kind = p.dayKinds[date.toString()]
             assertNotNull("$date 没有确定学习日类型", kind)
             val tracks = rows.map { trackOf(it) }.toSet()
+            // 2026-10-23：周六、周日是拓展日，英语保底照旧，但"数学三支/408 四支齐全"
+            // 这条合同不适用于拓展日；拓展日的合同（六门课 6/6、块长、时段、不叠主线）
+            // 由 WeekendCoursesTest 单独核对，两边不互相顶替。
+            if (kind == "extend") {
+                assertTrue("$date 是拓展日，却没有排到拓展课程：$tracks", rows.any { it.kind == WeekendCourses.KIND })
+                return@forEach
+            }
             if (kind == "math") {
                 assertTrue("$date 是数学日，三支不齐：$tracks", tracks.containsAll(setOf("math", "linear", "probability")))
             } else {

@@ -55,12 +55,23 @@ object IntensiveSchedule {
 
     enum class DayKind(val code: String) {
         MATH("math"),
-        CS("cs");
+        CS("cs"),
+
+        /**
+         * 2026-10-23：周末拓展日。
+         *
+         * 周六、周日改排单片机 / STM32 / FreeRTOS / 数据库 / 编译原理 / AI Agent 六门课
+         * （见 [WeekendCourses]），替代这两天原自动的数学 / 408 主线配额。
+         * 它是**第三种日类型**，不是把六门课挂在数学或 408 下面伪造承载日。
+         * 旧备份里的日类型记录只有 "math" / "cs"，读出来仍然合法，不需要迁移。
+         */
+        EXTEND("extend");
 
         companion object {
             fun of(code: String?): DayKind? = when (code) {
                 "math" -> MATH
                 "cs" -> CS
+                "extend" -> EXTEND
                 else -> null
             }
         }
@@ -133,6 +144,9 @@ object IntensiveSchedule {
     fun tracksOf(kind: DayKind): List<String> = when (kind) {
         DayKind.MATH -> MATH_TRACKS
         DayKind.CS -> CS_TRACKS
+        // 周末拓展日的学习线在 WeekendCourses 里各自定义（每门课一个稳定身份），
+        // 这里返回课程 id 而不是考研主线，避免两套口径混在一起。
+        DayKind.EXTEND -> WeekendCourses.courses.map { it.id }
     }
 
     /** 交替锚点：学习起始日。锚点稳定，日类型就不会因为重开或重排而跳变。 */
@@ -158,6 +172,9 @@ object IntensiveSchedule {
      */
     fun dayKindWith(overrides: Map<String, String>, anchorDate: LocalDate, date: LocalDate): DayKind {
         DayKind.of(overrides[date.toString()])?.let { return it }
+        // 2026-10-23：周六、周日固定是拓展日，先于逐日交替判定。
+        // 显式覆盖仍然优先——已持久化的类型不因为这条规则被改写，历史计划保持稳定。
+        if (WeekendCourses.isWeekend(date)) return DayKind.EXTEND
         val offset = ChronoUnit.DAYS.between(anchorDate, date)
         return if (floor(offset.toDouble() / 2.0) * 2.0 == offset.toDouble()) DayKind.MATH else DayKind.CS
     }
@@ -276,6 +293,9 @@ object IntensiveSchedule {
         val fixed = when (kind) {
             DayKind.MATH -> mapOf("math" to 3.0, "linear" to 2.0, "probability" to 2.0)
             DayKind.CS -> mapOf("co" to 2.5, "net" to 2.5, "ds" to 2.0, "os" to 2.0)
+            // 2026-10-23：拓展日不走主线配额比例，六门课各自有固定模板时段
+            // （见 WeekendCourses），这里不给任何考研主线的固定权重。
+            DayKind.EXTEND -> emptyMap()
         }
         // 给了剩余工作量就按剩余量分；没给（前后对照的旧口径）按固定比例。
         val byWorkload = weights != null && weights.isNotEmpty()

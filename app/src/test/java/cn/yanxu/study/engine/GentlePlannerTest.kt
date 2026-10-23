@@ -18,7 +18,7 @@ import org.junit.Test
  * - 块数上限按**子学习线**计数，不按 subjectId。
  */
 class GentlePlannerTest {
-    private val day=LocalDate.of(2026,10,17)
+    private val day=LocalDate.of(2026,10,19)
     private val assets=File(requireNotNull(System.getProperty("yanxu.assets")))
     private val gson=Gson()
     // 2026-10-21 第零节：本文件是**旧的课程避让回归**，显式钉在「避开上课时间」模式下继续验证。

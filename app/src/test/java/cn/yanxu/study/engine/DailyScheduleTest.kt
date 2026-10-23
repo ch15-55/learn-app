@@ -20,7 +20,7 @@ import java.time.LocalDate
  * 与"408 日四支都排"，因此夹具必须能表达新契约。
  */
 class DailyScheduleTest {
-    private val day=LocalDate.of(2026,10,17)
+    private val day=LocalDate.of(2026,10,19)
     private fun node(id:String,subject:String)=SyllabusNode(id,subject,"","$subject 基础","基础","","目标","基础练习",5,"已有教材","边界条件",1)
     // 2026-10-21 第零节：排程默认口径改为「每天没有课」，本文件是**旧的课程避让回归**，
     // 因此显式钉在「避开上课时间」模式下继续验证，断言一律不改。
@@ -42,6 +42,16 @@ class DailyScheduleTest {
                 ts.filter{it.nodeId.startsWith("english-")}.sumOf{it.minutes}>=IntensiveSchedule.ENGLISH_MIN_MINUTES)
             // 2) 当天那一组分支每支至少一个 ≥15 分钟的整块。
             val kind=IntensiveSchedule.dayKind(s,date)
+            if(kind==IntensiveSchedule.DayKind.EXTEND){
+                // 2026-10-23：周末是拓展日。英语保底照旧，但"这一组分支"的合同换成
+                // "当天该上的几门拓展课都排上了"；考研主线的合同只在工作日适用。
+                val dayCourses=WeekendCourses.coursesOn(date.dayOfWeek).map{it.id}.toSet()
+                val placedTracks=ts.map{FoundationHorizon.sourceField(it.customSource,"学习线")}.toSet()
+                assertTrue("$d 拓展日没有排到拓展课程：$placedTracks",placedTracks.any{it in dayCourses})
+                assertTrue("$d 拓展日没有满足英语保底",ts.filter{it.nodeId.startsWith("english-")}.sumOf{it.minutes}>=IntensiveSchedule.ENGLISH_MIN_MINUTES)
+                assertTrue("$d 实排分钟超过当天目标",ts.sumOf{it.minutes}<=Planner.suggestedMinutes(s,date))
+                return@forEach
+            }
             val required=IntensiveSchedule.tracksOf(kind)
             val perTrack=ts.groupBy{t->IntensiveSchedule.trackOf(s.nodes.first{it.id==t.nodeId})}
             required.forEach{track->
@@ -91,7 +101,7 @@ class DailyScheduleTest {
         assertTrue(p.tasks.sumOf{it.minutes}<=Planner.suggestedMinutes(s,day))
     }
     @Test fun courseBuffersAndTaskBreaksAreRespected() {
-        val s=sample().copy(courses=listOf(CourseSchedule("class","课程",6,600,660)))
+        val s=sample().copy(courses=listOf(CourseSchedule("class","课程",1,600,660)))
         val p=Planner.generate(s,day,1)
         val target=Planner.suggestedMinutes(s,day)
         val actual=p.tasks.sumOf{it.minutes}
@@ -101,7 +111,7 @@ class DailyScheduleTest {
         p.assignments.sortedBy{it.startMinute}.zipWithNext().forEach{assertTrue(it.second.startMinute-it.first.endMinute>=5)}
     }
     @Test fun usesAnotherWindowWhenPreferredMorningIsOccupied() {
-        val s=sample().copy(courses=listOf(CourseSchedule("class","整上午课程",6,510,720)))
+        val s=sample().copy(courses=listOf(CourseSchedule("class","整上午课程",1,510,720)))
         val p=Planner.generate(s,day,1)
         assertTrue("上午被课程占满时只能用后面的窗口",p.assignments.all{it.startMinute>=735})
         assertTrue(p.tasks.sumOf{it.minutes}<=Planner.suggestedMinutes(s,day))
@@ -116,7 +126,7 @@ class DailyScheduleTest {
         assertTrue("408 日四支都要排",tomorrowTasks.map{trackOf(sample(),it.nodeId)}.toSet().containsAll(IntensiveSchedule.CS_TRACKS))
     }
     @Test fun shortBusyDayReducesLoadWithoutSkippingAllSubjectsNeedlessly() {
-        val s=sample().copy(availability=listOf(StudyAvailability("only",6,1140,1200)))
+        val s=sample().copy(availability=listOf(StudyAvailability("only",1,1140,1200)))
         val p=Planner.generate(s,day,1)
         assertTrue("当天目标按真实容量算",p.tasks.sumOf{it.minutes}<=Planner.suggestedMinutes(s,day))
         assertTrue("短窗口也要保住英语保底",englishMinutes(s,p)>=IntensiveSchedule.ENGLISH_MIN_MINUTES)
@@ -129,13 +139,15 @@ class DailyScheduleTest {
         p.tasks.groupBy{it.date}.forEach{(d,ts)->
             assertTrue("$d 实排分钟不能超过当天目标",ts.sumOf{it.minutes}<=Planner.suggestedMinutes(s,LocalDate.parse(d)))
         }
-        // 学习日类型逐日交替：锚点当天是数学日。
+        // 学习日类型：工作日逐日交替（锚点当天是数学日），周末固定是拓展日。
         val kinds=(0..6).map{IntensiveSchedule.dayKind(s,day.plusDays(it.toLong()))}
+        // 2026-10-23：起点 2026-10-19 是周一，周六周日因此落在第 6、7 天。
         assertEquals(listOf(IntensiveSchedule.DayKind.MATH,IntensiveSchedule.DayKind.CS,IntensiveSchedule.DayKind.MATH,
-            IntensiveSchedule.DayKind.CS,IntensiveSchedule.DayKind.MATH,IntensiveSchedule.DayKind.CS,IntensiveSchedule.DayKind.MATH),kinds)
+            IntensiveSchedule.DayKind.CS,IntensiveSchedule.DayKind.MATH,IntensiveSchedule.DayKind.EXTEND,
+            IntensiveSchedule.DayKind.EXTEND),kinds)
     }
     @Test fun shortEveningWindowDoesNotWasteTheRemainderOfTheDay() {
-        val s=sample().copy(availability=listOf(StudyAvailability("day",6,540,640),StudyAvailability("night",6,1140,1155)))
+        val s=sample().copy(availability=listOf(StudyAvailability("day",1,540,640),StudyAvailability("night",1,1140,1155)))
         val p=Planner.generate(s,day,1)
         assertTrue("实排分钟不能超过当天目标",p.tasks.sumOf{it.minutes}<=Planner.suggestedMinutes(s,day))
         // 英语保底 30 分钟必须排进去。
