@@ -16,6 +16,21 @@ import java.time.LocalDate
 
 @RunWith(AndroidJUnit4::class)
 class RepositoryIntegrationTest {
+    @Test fun weekendPlanPersistsTaskParentsAndRepeatedInitializationPreservesNodes()=runBlocking {
+        val saturday=LocalDate.of(2026,10,24)
+        val at=java.time.LocalDateTime.of(saturday,java.time.LocalTime.of(8,0))
+        repo.planFoundation(saturday,at)
+        val saved=repo.snapshot()
+        val weekend=saved.tasks.filter{it.nodeId.startsWith(cn.yanxu.study.engine.WeekendCourses.NODE_PREFIX)}
+        assertTrue(weekend.isNotEmpty())
+        assertTrue(weekend.all{task->saved.nodes.any{it.id==task.nodeId}})
+        val original=saved.nodes.first{it.id=="weekend-mcu"}.copy(objective="用户保留的学习目标")
+        repo.dao.putNodes(listOf(original))
+        repo.initialize(includePersonalSchedule=false)
+        assertEquals(original,repo.snapshot().nodes.first{it.id==original.id})
+        assertEquals(6,repo.snapshot().nodes.count{it.id.startsWith("weekend-")})
+    }
+
     private val context: Context=ApplicationProvider.getApplicationContext()
     private lateinit var db: StudyDatabase
     private lateinit var repo: Repository

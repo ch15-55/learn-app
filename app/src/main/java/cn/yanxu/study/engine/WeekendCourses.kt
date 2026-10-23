@@ -1,6 +1,7 @@
 package cn.yanxu.study.engine
 
 import cn.yanxu.study.data.StudySnapshot
+import cn.yanxu.study.data.SyllabusNode
 import cn.yanxu.study.data.finished
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -44,6 +45,7 @@ object WeekendCourses {
 
     /** 节点 id 前缀。考研主线按它把周末任务摘出去，不让两边口径互相污染。 */
     const val NODE_PREFIX = "weekend-"
+    const val SUBJECT_ID = "weekend"
 
     /** 任务类型。与考研主线分开，避免按题型误判轮次。 */
     const val KIND = "拓展"
@@ -420,6 +422,13 @@ object WeekendCourses {
     )
 
     val byId: Map<String, Course> = courses.associateBy { it.id }
+
+    /** Runtime parents for LearningTask's Room foreign key; exam assets stay unchanged. */
+    fun syllabusNodes(): List<SyllabusNode> = courses.mapIndexed { index, course ->
+        SyllabusNode(course.nodeId, SUBJECT_ID, "", course.name, PARENT, "",
+            course.sections.first().objective, course.sections.first().practice,
+            course.sections.size, course.material, "遵守本节真实前置与环境依赖", 10000 + index)
+    }
 
     /** 某个周末日要上的课（周六 3 门、周日 3 门）。 */
     fun coursesOn(dayOfWeek: DayOfWeek): List<Course> = courses.filter { it.dayOfWeek == dayOfWeek }

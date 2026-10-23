@@ -14,6 +14,10 @@
 | `build-second-repair.txt`、根`.parpdf-*.txt`、`build-out/` | 仓库收口线 | 用户授权移入仓库build，保留原始字节 |
 | `requirements/repository-closure-20261023/` | 仓库收口线 | 归属、验收状态、检查与交接 |
 | 周末课程引擎4文件、测试8文件及其`ownership.md` | 原周末实现线；收口线仅接管checkpoint | 已有工作备份，未交付 |
+| `app/src/main/java/cn/yanxu/study/data/Repository.kt`、`app/src/main/java/cn/yanxu/study/engine/WeekendCourses.kt` | 收口线（MiniMax完成后） | 注册周末任务外键依赖，保护既有记录 |
+| `app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt`、`app/src/main/java/cn/yanxu/study/engine/GentlePlanner.kt`、`app/src/main/java/cn/yanxu/study/engine/LiveSchedule.kt` | 收口线（MiniMax完成后） | 新节点不混入考研口径，顺延遵守周末 |
+| `app/src/test/java/cn/yanxu/study/engine/WeekendCoursesTest.kt`、`app/src/test/java/cn/yanxu/study/engine/LiveScheduleTest.kt`、`app/src/androidTest/java/cn/yanxu/study/RepositoryIntegrationTest.kt` | 收口线（MiniMax完成后） | 节点身份、顺延与真实持久化回归 |
+| `requirements/weekend-courses-20261023/handoff.md` | 收口线（MiniMax完成后） | 修正日期差与基础缺卷分类的可复算笔误 |
 
 归属证据：`requirements/weekend-courses-20261023/ownership.md`、工作区diff及两个同项目会话的只读状态。其他会话当前idle，无活动Gradle测试发现；本线不向其他会话发消息、不启动Agent。
 周末实现新增`WeekendCourses.kt`、`WeekendCoursesTest.kt`及其余3个引擎/7个测试修改；原所有权表遗漏的路径在本表明确登记，原表不覆盖重写。用户已明确要求核对归属后checkpoint，本轮仅作未交付快照，不把它当作发布。

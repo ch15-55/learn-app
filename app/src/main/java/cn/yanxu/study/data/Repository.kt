@@ -116,6 +116,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
             })
             putRecord("repair:content-v3",true)
         }
+        ensureWeekendCourseNodes()
         // 2026-10-21 高强度双主线：内置默认可用时段从每天 180 分钟扩到正常作息下的整段白天与晚上，
         // 让"有充足空档"的日子真的排得满；用户自己设定的窗口与休息日原样保留。
         // 迁移幂等，每次启动执行都安全。
@@ -166,7 +167,18 @@ class Repository(val context: Context, val db: StudyDatabase) {
         return builder.toString().ifEmpty { null }
     }
 
+    private suspend fun ensureWeekendCourseNodes() {
+        val existing = dao.nodes().map { it.id }.toSet()
+        val missing = WeekendCourses.syllabusNodes().filterNot { it.id in existing }
+        if (missing.isEmpty()) return
+        if (dao.subjects().none { it.id == WeekendCourses.SUBJECT_ID }) {
+            dao.putSubjects(listOf(Subject(WeekendCourses.SUBJECT_ID, WeekendCourses.PARENT, 0)))
+        }
+        dao.putNodes(missing)
+    }
+
     suspend fun plan(from: LocalDate, days: Int = 7, recalculate: Boolean = false, now: LocalDateTime = LocalDateTime.now()) = db.withTransaction {
+        ensureWeekendCourseNodes()
         // 已有全程方案时，日常刷新不再调用近程生成器另补一套基础任务，也不越过一轮截止日。
         if(snapshot().versions.any{it.id==FoundationHorizon.RECORD}){
             if(recalculate)planFoundation(from,now)
@@ -255,6 +267,7 @@ class Repository(val context: Context, val db: StudyDatabase) {
 
     /** 近程 plan() 仍最多 84 天。全程计划只从这里进入，失败时事务回滚，旧任务还在。 */
     suspend fun planFoundation(from: LocalDate, now: LocalDateTime = LocalDateTime.now()) = db.withTransaction {
+        ensureWeekendCourseNodes()
         val today=now.toLocalDate()
         val minute=if(from==today)((now.hour*60+now.minute+4)/5*5).coerceAtMost(1440) else 0
         val before=snapshot()

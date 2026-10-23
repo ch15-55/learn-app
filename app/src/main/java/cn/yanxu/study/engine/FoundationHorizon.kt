@@ -265,7 +265,7 @@ object FoundationHorizon {
         policy: SchedulePolicy = SchedulePolicy.current,
         probeOnly: Boolean = false
     ): FoundationProjection {
-        val nodes = source.nodes.sortedBy { it.order }
+        val nodes = source.nodes.filterNot { it.id.startsWith(WeekendCourses.NODE_PREFIX) }.sortedBy { it.order }
         val nodeById = nodes.associateBy { it.id }
         val blockers = mutableListOf<String>()
         nodes.forEach { n ->

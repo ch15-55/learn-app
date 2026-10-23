@@ -7,6 +7,18 @@ import org.junit.Test
 import java.time.LocalDateTime
 
 class LiveScheduleTest {
+    @Test fun missedWeekendCoursesWaitForTheirNextWeekendDayEvenWithoutNodeMetadata() {
+        listOf("mcu" to LocalDateTime.of(2026, 10, 24, 22, 30),
+            "database" to LocalDateTime.of(2026, 10, 25, 22, 30)).forEach { (id, clock) ->
+            val course = WeekendCourses.byId.getValue(id)
+            val pending = task("h6:${course.nodeId}#0#0", course.minutes, clock.toLocalDate().toString(), node = course.nodeId)
+            val state = snapshot(listOf(pending), listOf(slot(pending, 540)))
+            val result = requireNotNull(LiveSchedule.reflow(state, clock))
+            assertEquals(clock.toLocalDate().plusDays(7).toString(), result.tasks.single().date)
+            assertEquals(pending.customSource, result.tasks.single().customSource)
+        }
+    }
+
     private val now = LocalDateTime.of(2026, 10, 20, 19, 0)
     private val today = now.toLocalDate().toString()
     private fun task(id: String, minutes: Int = 30, date: String = today, status: String = "未开始", node: String = id) =

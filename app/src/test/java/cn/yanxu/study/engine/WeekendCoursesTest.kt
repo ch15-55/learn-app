@@ -26,6 +26,18 @@ import org.junit.Test
  * 6. 板卡 / 凭据类内容在材料里写明依赖，不假装做过硬件实验或真实模型调用。
  */
 class WeekendCoursesTest {
+    @Test fun runtimeNodesCoverTaskParentsWithoutBecomingExamGaps() {
+        val runtime = WeekendCourses.syllabusNodes()
+        assertEquals(6, runtime.size)
+        assertEquals(WeekendCourses.courses.map { it.nodeId }.toSet(), runtime.map { it.id }.toSet())
+        assertTrue(runtime.all { it.subjectId == WeekendCourses.SUBJECT_ID })
+        val original = snapshot(saturday)
+        val withNodes = original.copy(nodes = original.nodes + runtime)
+        val projection = project(saturday, withNodes)
+        assertTrue(projection.tasks.all { t -> withNodes.nodes.any { it.id == t.nodeId } })
+        assertEquals(project(saturday, original).summary, projection.summary)
+    }
+
     private val gson = Gson()
 
     /** 2026-10-24 是周六。用它当起点，周末模板才是真实日历里的周六周日。 */
@@ -95,9 +107,10 @@ class WeekendCoursesTest {
         }
         // 周末不应再出现数学 / 408 的基础块（英语保底不算主线，它是周末要保留的）
         val mainTracks = IntensiveSchedule.MATH_TRACKS + IntensiveSchedule.CS_TRACKS
+        val mainNodeIds = nodes().filter { IntensiveSchedule.trackOf(it) in mainTracks }.map { it.id }.toSet()
         weekendDates.forEach { dateText ->
             val sameDayMain = p.tasks.filter {
-                it.date == dateText && FoundationHorizon.isFoundationRound(it.kind) && it.nodeId in mainTracks
+                it.date == dateText && FoundationHorizon.isFoundationRound(it.kind) && it.nodeId in mainNodeIds
             }
             assertTrue("$dateText 仍有考研主线基础块 ${sameDayMain.map { it.id }}", sameDayMain.isEmpty())
         }

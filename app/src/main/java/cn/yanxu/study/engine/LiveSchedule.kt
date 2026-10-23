@@ -67,6 +67,9 @@ object LiveSchedule {
         fun dayKindOf(date: LocalDate): IntensiveSchedule.DayKind =
             IntensiveSchedule.dayKindWith(dayKindOverrides, anchorDate, date)
         fun compatibleTrackDay(t: LearningTask, day: LocalDate): Boolean {
+            WeekendCourses.courses.firstOrNull { it.nodeId == t.nodeId }?.let { course ->
+                return day.dayOfWeek == course.dayOfWeek
+            }
             val n = nodesById[t.nodeId] ?: return true
             val track = IntensiveSchedule.trackOf(n)
             when {

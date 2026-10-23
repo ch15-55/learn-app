@@ -138,7 +138,7 @@ internal object IntensiveDayPlan {
             .filter { startGate == null || it.toString() >= startGate }
         if (dates.isEmpty()) return GeneratedPlan(tasks, assignments, notes, unplaced, dayKinds, infeasible)
 
-        val nodes = s.nodes.associateBy { it.id }
+        val nodes = s.nodes.filterNot { it.id.startsWith(WeekendCourses.NODE_PREFIX) }.associateBy { it.id }
         // 每条子学习线的可排单元：按真实进度裁掉已经做完的小节，剩下的按顺序推进。
         val branches = LinkedHashMap<String, Track>()
         (IntensiveSchedule.MATH_TRACKS + IntensiveSchedule.CS_TRACKS + IntensiveSchedule.englishTracks()).forEach { branch ->
