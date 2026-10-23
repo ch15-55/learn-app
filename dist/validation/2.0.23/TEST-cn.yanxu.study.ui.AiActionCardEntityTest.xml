@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.ui.AiActionCardEntityTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-23T13:50:11" hostname="LEADER" time="0.001">
+  <properties/>
+  <testcase name="fallback matches by entity id when tool is blank" classname="cn.yanxu.study.ui.AiActionCardEntityTest" time="0.001"/>
+  <testcase name="prefs and undo go to Other" classname="cn.yanxu.study.ui.AiActionCardEntityTest" time="0.0"/>
+  <testcase name="task tools route to Task" classname="cn.yanxu.study.ui.AiActionCardEntityTest" time="0.0"/>
+  <testcase name="wrong bookmark timetable reminders backup route to their own entity" classname="cn.yanxu.study.ui.AiActionCardEntityTest" time="0.0"/>
+  <testcase name="local data ids never accidentally route to a task" classname="cn.yanxu.study.ui.AiActionCardEntityTest" time="0.0"/>
+  <testcase name="unknown tool still falls back to entity match" classname="cn.yanxu.study.ui.AiActionCardEntityTest" time="0.0"/>
+  <testcase name="notes and tasknotes are never conflated" classname="cn.yanxu.study.ui.AiActionCardEntityTest" time="0.0"/>
+  <testcase name="notes tools route to Note and never Task" classname="cn.yanxu.study.ui.AiActionCardEntityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

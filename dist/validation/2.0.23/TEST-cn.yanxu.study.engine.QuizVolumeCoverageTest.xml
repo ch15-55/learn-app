@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.QuizVolumeCoverageTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-23T13:50:03" hostname="LEADER" time="0.981">
+  <properties/>
+  <testcase name="assetPapersAreStructurallyComplete" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.023"/>
+  <testcase name="scopeInputsAreExportedForAuthorship" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.392"/>
+  <testcase name="scheduledUnitGapIsCountedAndWritten" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.289"/>
+  <testcase name="firstBatchTenUnitsBindThroughTheNormalMatchPath" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.277"/>
+  <system-out><![CDATA[[覆盖] 资产卷数=453，unitId 为空=0，非五题=0，重复 unitId=0
+[scope] 已排基础单元 293 条的投影输入 -> F:\学习app\app\build\foundation-quiz-10-20261023\scope-inputs.json
+[覆盖] 实际排程范围：排入计划的基础单元 293（已有卷 156、缺 137）；投影全部基础单元 306，缺 143；二轮单元 167（已有卷 81、缺 86）
+[覆盖] 缺口清单：F:\学习app\app\build\quiz-volume-coverage-20261023\gap.json
+[绑定] math-001#0 → h6:math-001#0（基础，5 题）
+[绑定] math-001#0#1 → h6:math-001#0#1（基础，5 题）
+[绑定] math-001#0#2 → h6:math-001#0#2（基础，5 题）
+[绑定] math-002#0 → h6:math-002#0（基础，5 题）
+[绑定] math-002#0#1 → h6:math-002#0#1（基础，5 题）
+[绑定] math-003#0#1 → h6:math-003#0#1（基础，5 题）
+[绑定] math-004#0#1 → h6:math-004#0#1（基础，5 题）
+[绑定] math-005#0#1 → h6:math-005#0#1（基础，5 题）
+[绑定] cs-097#0 → h6:cs-097#0（基础，5 题）
+[绑定] cs-118#0 → h6:cs-118#0（基础，5 题）
+[绑定] 虚构身份 math-999#0 被拒绝
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,33 +1,33 @@
 {
   "name": "YanXu",
-  "version": "2.0.22",
-  "versionCode": 65,
-  "builtAt": "2026-10-23T20:25:22+08:00",
+  "version": "2.0.23",
+  "versionCode": 66,
+  "builtAt": "2026-10-23T22:07:34+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 20562084,
-  "sha256": "6ac124ecc1a915a000ea356c97a72016ce33f2f4c9f9b9e2beeeb39ea2d04d28",
+  "bytes": 20578569,
+  "sha256": "ee30cacd563c1073c13d28890129e58c54820db64e7bcbd35ba575947d38bf62",
   "minSdk": 26,
   "targetSdk": 36,
-  "sourceCommit": "c01bd39c0332ba1a4d8450d136c40755c4fa2609",
+  "sourceCommit": "10b86ada43def795f48fa969e93496d9197473d4",
   "sourceInputs": {
     "release": {
       "files": 214,
-      "sha256": "7b95de14694fa93e5c7bcfa9e2b09f8556f9fb3b37632a59a0b334590e90a51a"
+      "sha256": "71f7757bc1b661b87ec4e0e97ab585d27a8c343803ccc00d965b597c3fdbc047"
     },
     "unit": {
       "files": 97,
-      "sha256": "0a27854c2687a93cd0b6e6d38176a94579ef7cf28503b1ca80ad98713a31b046"
+      "sha256": "bbd545a3cabc97731745e77f3af2b236635a3ea2edb96823bb0f92077383f14a"
     },
     "device": {
-      "files": 92,
-      "sha256": "4c92aea5af8429d045f3ef8930289939e42fe7e1dd8fedc8347e2515c8470122"
+      "files": 93,
+      "sha256": "2d125deaf93661ee7f257052f3c1771544851235c4be72d4846caffed0611c7f"
     }
   },
-  "previousReleaseSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4",
-  "previousRelease": "2.0.21 / versionCode 64",
+  "previousReleaseSha256": "6ac124ecc1a915a000ea356c97a72016ce33f2f4c9f9b9e2beeeb39ea2d04d28",
+  "previousRelease": "2.0.22 / versionCode 65",
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
@@ -38,32 +38,33 @@
     "note": "Same signing key as 2.0.17 and 2.0.16; certificate digest unchanged, so in-place upgrade keeps user data."
   },
   "tests": {
-    "unit": 728,
+    "unit": 730,
     "unitFailed": 0,
     "unitClasses": 96,
     "unitSkipped": 0,
-    "unitNote": "JVM 单元回归：96 个测试类 / 728 个用例 / 失败 0 / 错误 0 / 跳过 0。",
+    "unitNote": "JVM 单元回归：96 个测试类 / 730 个用例 / 失败 0 / 错误 0 / 跳过 0（按 JUnit XML 重算）。",
     "device": 50,
     "deviceFailed": 0,
     "deviceSuites": 19,
-    "deviceNote": "设备套件在 release 变体候选包上实跑：19 份全绿证据 / 50 个用例，逐份核对 APK SHA-256 与设备 base.apk 摘要。",
+    "deviceNote": "设备套件在 release 变体候选包上实跑：19 份全绿证据 / 50 个用例，逐份读原始输出里的 OK (N tests) 重算，并核对装机 base.apk 摘要与候选逐字一致。",
     "deviceScope": "BookEntryDevice=2; DailyUseCompletionDevice=4; DailyUseRestoreRotationDevice=1; DailyUseRestoreZipDevice=4; DailyUseTimerServiceDevice=3; e-ui-full=1; e-ui-read=1; e-ui-seed=1; ExamFocusDevice=3; Navigation=1; QuizRetryClosure=9; RestoreFailureUiDevice=2; TaskQuizDevice=1; upgrade-verify=1; WeekendCourseQuizClosureDevice=5; WeekendCoursesDevice=4; WeekendCoursesUiDevice=1; WeekendEnvironmentDevice=4; WeekendUpgradeDevice=2",
     "triagedFailures": [],
     "triagedFailuresNote": "本轮没有失败套件：19 份套件逐份实跑，失败数 0，没有需要登记的对照证据。",
     "realAiDevice": 0,
     "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
     "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
-    "evidence": "dist/validation/2.0.22/"
+    "evidence": "dist/validation/2.0.23/"
   },
   "lint": {
-    "lintDebug": "0 errors, 49 warnings, 2 hints"
+    "lintDebug": "0 errors, 49 warnings, 2 hints",
+    "note": "按 lint XML 的 severity 字段重算，不抄 Gradle 的 BUILD SUCCESSFUL。"
   },
   "ai": {
     "toolRegistry": 40,
     "localDataTypes": 15,
     "paidGenerationCalls": 0,
     "realGenerationVerified": false,
-    "realGenerationScope": "本轮只改周末拓展课的内容与题稿，未调用真实模型，也没有生成请求。",
+    "realGenerationScope": "本轮只改题库与清点/闸门工具，未调用真实模型，也没有生成请求。",
     "model": null,
     "realGenerationRequests": 0,
     "realGenerationRequestBudget": 0,
@@ -75,27 +76,28 @@
     "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
   },
   "packageValidation": true,
-  "packageValidationNote": "本轮按仓库既有流程核验：包身份（aapt2）、签名证书（apksigner）、SHA-256、JVM 单测（JUnit XML）、lint、设备套件原始输出、覆盖升级读回与装机 base.apk 摘要，全部齐备才更新 dist。",
+  "packageValidationNote": "本轮按仓库既有流程核验：包身份（aapt2）、签名证书（apksigner）、SHA-256、JVM 单测（JUnit XML 重算）、lint（XML 重算）、设备套件原始输出、覆盖升级读回与装机 base.apk 摘要，全部齐备才更新 dist。",
   "provenance": {
-    "round": "release-2.0.22-20261023",
-    "note": "本轮构建输入全部是已提交状态：sourceCommit 指向包含本轮内容修正与版本号的那次提交，构建前后各核一次提交与文件摘要（release_input_hash.py --verify-commit mismatchCount=0）。",
+    "round": "foundation-quiz-first10-20261023",
+    "note": "本轮构建输入全部是已提交状态：sourceCommit 指向包含本轮题库、工具与版本号的那次提交，构建前后各核一次提交与文件摘要（release_input_hash.py --verify-commit mismatchCount=0）。",
     "sourceDescriptionComplete": true,
-    "baseCommit": "c01bd39c0332ba1a4d8450d136c40755c4fa2609",
-    "baseCommitRole": "构建时的已提交产品源码状态：周末拓展课 37 单元 / 185 题的独立复核与修正 + 版本号 2.0.22 / versionCode 65。",
-    "builtAt": "2026-10-23T20:25:22+08:00",
+    "baseCommit": "10b86ada43def795f48fa969e93496d9197473d4",
+    "baseCommitRole": "构建时的已提交产品源码状态：首批 10 份考研基础缺卷（50 题）接入资产 + 版本号 2.0.23 / 66。",
+    "builtAt": "2026-10-23T22:07:34+08:00",
     "uncommittedAtBuildTime": null,
     "buildInputCheck": {
-      "buildRoot": "build/weekend-course-closure-20261023",
+      "buildRoot": "build/foundation-quiz-10-20261023",
       "note": "构建输出在仓库内的 build/ 目录（AGENT_EXECUTION.md：不外迁 buildRoot）；源码始终在 F:\\学习app，未复制项目、未建 worktree。"
     },
     "questionAssetsChanged": true,
     "realModel": "本轮没有调用真实模型，没有生成请求",
     "includes": [
-      "周末拓展课 37 个单元的独立复核：结构层 37/37 单元、185/185 题，结构问题 0；check 与 answers 不一致 0 处；解析与答案键矛盾 0 处；学科复算 60 项不一致 0",
-      "数据库 5 单元 25 题用 sqlite3 真实执行并断言每条题面语句的结果",
-      "修正 5 处答案键（freertos#4 q3、freertos#6 q2/q3、mcu#0 q1/q3、mcu#5 q1）、9 处 check 文本、2 处正文口径（volatile 重排、stm32#2 周期计数）、1 处单选唯一性",
-      "题库资产：443 卷 / 2215 题不变，仅 11 道周末题内容改动，考研 381 份 0 改动",
-      "重渲 37 份三件套、写回 WeekendCourses.kt、双向校验不一致项 0"
+      "首批 10 份考研基础缺卷共 50 题，按 2026-10-22 投影的排程日期取最早要学的 10 个单元：math-001#0、math-001#0#1、math-001#0#2、math-002#0、math-002#0#1、math-003#0#1、math-004#0#1、math-005#0#1、cs-097#0、cs-118#0",
+      "缺卷同口径复算：全部基础单元 306（缺 153→143）、当前已排基础单元 293（缺 147→137），已有卷 443 份范围合法性逐份核对 0 非法",
+      "题库资产 443 卷 / 2215 题 → 453 卷 / 2265 题；只新增 50 题，已有题改动 0",
+      "答案/审校一致性闸门（tools/check_quiz_review_consistency.py）：G1 答案键合法、G2 check 声明与 answers 一致、G3 审校内容指纹、G4 三件套一致、G5 资产一致、G6 全部已跟踪源稿答案键合法，存量 185 题与 453 份源稿 0 失败",
+      "新增 50 题的程序独立复算 50/50 一致；选项长度比、难度、答案分布质量闸门 0 问题",
+      "正常入口绑定核对：投影 → TaskScopes.of → catalog.match，10/10 单元逐个领到 5 题，虚构身份 math-999#0 被拒绝"
     ],
     "notRun": [
       "真机",
@@ -106,11 +108,13 @@
       "七天观察"
     ],
     "notClaimed": [
-      "37 个单元的学科正确性只覆盖本轮逐题复算与外部标准核对的部分，未核实的芯片型号、工具链、板卡、数据库产品、模型服务与内核版本仍按原文标为未核实",
-      "真实板卡实验与真实模型调用都没有做，材料里只写理论与桌面推演",
+      "50 题的学科正确性只覆盖本轮程序复算与按课程目录小节命中的部分；教材版次、页码、习题题号未核实，题面与解析一律不引用页码",
+      "自动闸门只判确定可检验的条件（声明与答案字面相等、指纹是否过期），不判学科正确性，也不替代逐题推导",
+      "英语两条基础线的缺卷（词表/篇目依赖用户提供的真实材料）本轮未出题",
+      "真实板卡实验与真实模型调用都没有做",
       "没有购买任何开发板、教材或服务"
     ],
-    "supplementaryReport": "requirements/release-2.0.22-20261023/handoff.md"
+    "supplementaryReport": "requirements/foundation-quiz-first10-20261023/handoff.md"
   },
   "installedBaseApkSha256Matches": true,
   "history": [
@@ -208,6 +212,18 @@
       "builtAt": "2026-10-23T16:26:34.387314+08:00",
       "sourceCommit": "6687b01485072acf09d1cfb8a1775c84cb7fb0a9",
       "sourceCommitRole": "上一版（2.0.21）的产物身份，保留历史语义。",
+      "notClaimed": [
+        "该历史条目不声称是本包的构建输入"
+      ]
+    },
+    {
+      "version": "2.0.22",
+      "versionCode": 65,
+      "sha256": "6ac124ecc1a915a000ea356c97a72016ce33f2f4c9f9b9e2beeeb39ea2d04d28",
+      "bytes": 20562084,
+      "builtAt": "2026-10-23T20:25:22+08:00",
+      "sourceCommit": "c01bd39c0332ba1a4d8450d136c40755c4fa2609",
+      "sourceCommitRole": "上一版（2.0.22）的产物身份，保留历史语义。",
       "notClaimed": [
         "该历史条目不声称是本包的构建输入"
       ]
