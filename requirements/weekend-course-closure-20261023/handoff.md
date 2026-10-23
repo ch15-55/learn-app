@@ -165,7 +165,8 @@ App 里的轮次字段仍写「拓展」，`kindNote` 已在 manifest 里写明�
 | SHA-256 | `b254ae7bd25e06ca9bc0cf886f3a1197f5834dafcb77716a55f5a78e0910d64b` |
 | 字节数 | 20,561,240 |
 | 装机 base.apk 摘要 | 与候选包逐字一致 |
-| 来源提交 | `585c126`（`task/weekend-course-closure`） |
+| 来源提交 | `585c126`（`task/weekend-course-closure`）；当前 HEAD `d344f91` 只多了本交接文档，**release 输入指纹与出包时逐字相同** |
+| release 输入指纹 | `c5ba8e22b764915c39937d5d5df6b83afa3df93951ab2100433f8e2a72fcf823`（214 个文件）；unit `25ccc27c2ef1404008390af440c64e3a3436a9069d0f44ec2bc055cb07cdcbe4`（97）；device `f2b9efe00c7014a4b451ba3bcdb68eb9904acebeae94bdba04457e259267b16d`（92） |
 | 构建 | JDK 17.0.20.101-hotspot；`gradlew :app:assembleRelease :app:assembleReleaseAndroidTest -Pyanxu.buildRoot=F:\学习app\build\weekend-course-closure-20261023 -PyanxuTestBuildType=release` |
 
 > **正式包身份没有切换**：`dist/manifest.json` 与 `dist/YanXu.apk` 仍是 2.0.21 / 64
