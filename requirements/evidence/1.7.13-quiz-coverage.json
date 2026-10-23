@@ -1,7 +1,7 @@
 {
-  "trackedManuscripts": 406,
-  "usablePapers": 406,
-  "questions": 2030,
+  "trackedManuscripts": 412,
+  "usablePapers": 412,
+  "questions": 2060,
   "excluded": {},
   "contentReview": "coversCurrent 只表示这道题写在当前任务卷里，不是学科验收。reviewStatus=pending 的卷可以绑定，但不能当成已审应用证据。applied=true 只来自题目自身字段，或 1.7.13-applied-review.json 里 status=accepted 且内容哈希一致的记录。",
   "appliedQuestions": 0,
@@ -17143,6 +17143,276 @@
         {
           "id": "h6-2027-07-07-probability-keep-w27-q5",
           "contentHash": "81b74880711fe97898776af4f6ec44065b06669574249d94063962a4e1b1cb9b",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-weekend-mcu-0",
+      "taskId": "h6:weekend-mcu#0#0",
+      "unitId": "weekend-mcu#0#0",
+      "nodeId": "weekend-mcu",
+      "assessmentId": "assess-h6-weekend-mcu-0-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "d7b2ee07c0a0",
+      "questionsHash": "db222ee3502feca8ed6440215da8b983a1abb5c0870db020e4862bfe11042b71",
+      "manifestHash": "9275bfd0d41d5e0489c29cb5fd5ac06b457f329c591295482727d8b12ba3ebc9",
+      "reviewHash": "e1f6588011526f16f57f395ec56ec904b8bcbc6c1aa6ae45ae8a22c66bea655f",
+      "questionHashes": [
+        {
+          "id": "h6-weekend-mcu-0-q1",
+          "contentHash": "8db1496059a9f747bb002fb829e7f695264d27b8ccba844a9cc10507502170ff",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-0-q2",
+          "contentHash": "f883f24e81fb95a5b4f7b9cf3ead92a483578944047492fd6051a8e38a5f203b",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-0-q3",
+          "contentHash": "5442a30a3c09b7315bab07579a1799863ec4206a0399166432ad64cbde9ec0f8",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-0-q4",
+          "contentHash": "d2dc80184452d6c28a619682dcbb1bd9af1a843f3f721292440813f986fe3178",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-0-q5",
+          "contentHash": "35f06827e514e25dde58979a392315d1761cf42684d2adc98b8861d2b9833602",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-weekend-mcu-1",
+      "taskId": "h6:weekend-mcu#1#0",
+      "unitId": "weekend-mcu#1#0",
+      "nodeId": "weekend-mcu",
+      "assessmentId": "assess-h6-weekend-mcu-1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "a58b180ba423",
+      "questionsHash": "c324078347537bc2d5ac5c76137ce5be09d450862c4501b860b57bb8da0c156a",
+      "manifestHash": "7aa73f85055de943a9fc9c0ddfad14605738fcbca4a7c9b040aba4683fb6d177",
+      "reviewHash": "39d3d7743527763e59b2b595d66a7ce8593c461936cc0949069c22e44e6a65ef",
+      "questionHashes": [
+        {
+          "id": "h6-weekend-mcu-1-q1",
+          "contentHash": "7107de476b16d7d32ce8086d453034e46fba6d270d9a7b95c50315db4f187d31",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-1-q2",
+          "contentHash": "b82207a7975a6c92db79c402bab1c0746e6cf5cdfa0624db0692e1302e4f4f01",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-1-q3",
+          "contentHash": "a9ce5a40f85215c5c8dd5c3a4c2f6d13cad1b738066b29fb565c1edfd680f341",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-1-q4",
+          "contentHash": "06c932b38533431e487714b3bc29b7c625c1275300d3e65493071c134f39b628",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-1-q5",
+          "contentHash": "0d5c6c8e19ffe7cd61e02232d61ad6bedd91d997546b5aaf1ce6ec7036100194",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-weekend-mcu-2",
+      "taskId": "h6:weekend-mcu#2#0",
+      "unitId": "weekend-mcu#2#0",
+      "nodeId": "weekend-mcu",
+      "assessmentId": "assess-h6-weekend-mcu-2-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "98ed325a58ae",
+      "questionsHash": "6d4de67e328b00ea0ba788b3028bd8f7030f8c9a4175d1fe2a0d9b3b4481802c",
+      "manifestHash": "5f80483f1412efcb4233275b8d442cd8e287c25f962c07890a308cc9ebb05bf2",
+      "reviewHash": "5d53c06fdfb6e947acce0e29e77829bbcff5a8d7ed1dbc49f341c386e78f395c",
+      "questionHashes": [
+        {
+          "id": "h6-weekend-mcu-2-q1",
+          "contentHash": "2b3f151f7759ca8e971447150d6d6490732cc1f45687c5af117d3aba9da406cf",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-2-q2",
+          "contentHash": "d76f9bd82af1ecd9466c97188b720c53ec1a19a328fde1b8a95ea9f5335b89e4",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-2-q3",
+          "contentHash": "7a271521fea17050e63b64eaead936854dab311bbf8dde8eb0e9868bed11150d",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-2-q4",
+          "contentHash": "54aef12263925793a7bae223667015f2c560959bbc8fcd6ff32846829be9feb4",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-2-q5",
+          "contentHash": "a99204b4465f108e17c7408839a10198d77408240cfa23bf9ead6ce61f751f1a",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-weekend-mcu-3",
+      "taskId": "h6:weekend-mcu#3#0",
+      "unitId": "weekend-mcu#3#0",
+      "nodeId": "weekend-mcu",
+      "assessmentId": "assess-h6-weekend-mcu-3-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "34894492b858",
+      "questionsHash": "04322c05cfd286793913ff586110c9defcedff663522aabe15cb7edcfb982e85",
+      "manifestHash": "4ede32b8950d1135cec9f0e916a398b55f92fd572dad8298bd485d4253636b5e",
+      "reviewHash": "abcffdffe373840a8b56571bf902388d083e10559e25fc3a1500612fca911517",
+      "questionHashes": [
+        {
+          "id": "h6-weekend-mcu-3-q1",
+          "contentHash": "38cff91335861573ee3f95c8186ed770af2d918ad5aa511cdffd20bd53b9d9d1",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-3-q2",
+          "contentHash": "548697bf31b60e51d8f31ae8fa2316faadd6ef1bd7312f56bf79e804227afbd7",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-3-q3",
+          "contentHash": "cab15474917690764b13e8844f1d1394e8f36b3ea34fc109e591ca1ef1bd3f69",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-3-q4",
+          "contentHash": "5f1992eaaf774d9cfef07e7bab60eee4b000f72a7a6f54fdda7276c1ab3fb9de",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-3-q5",
+          "contentHash": "6d33ff735c8ea70c769ebba670350b8920b7ce071c2c825237010584c511aee8",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-weekend-mcu-4",
+      "taskId": "h6:weekend-mcu#4#0",
+      "unitId": "weekend-mcu#4#0",
+      "nodeId": "weekend-mcu",
+      "assessmentId": "assess-h6-weekend-mcu-4-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "8017040fba5c",
+      "questionsHash": "34711a30f505f8e3e0cacebb03492781162ea76d3e610fd481e3bae4118c1410",
+      "manifestHash": "062a2927b49b0e924519874b760befbc42f02d1de79a322ad6ac1745e5ff9353",
+      "reviewHash": "465402eda831129747ef1ac523ab52d0461e4bd1032157df919dcfd47229cc7b",
+      "questionHashes": [
+        {
+          "id": "h6-weekend-mcu-4-q1",
+          "contentHash": "2324815f13e29d654446a0370188c6deaa8b2f88b5f78ae52635fe24b35c2760",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-4-q2",
+          "contentHash": "9e16064bd301e52b50548126c568452cbdaed8933310a2f5468dfad0d75cf09f",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-4-q3",
+          "contentHash": "ec5bed8f881ddfff5e729275fe642bf825a9449fda58c9a7891d9796e706783b",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-4-q4",
+          "contentHash": "a7e4202bdf782bfc1c89c439f25fcba53be5e32fb6ea4534d61f45e2e070d3ac",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-4-q5",
+          "contentHash": "488902141f30ea787f21b9e1dd4126f1e2c64cb8b175208d57e95f08f1e42d67",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-weekend-mcu-5",
+      "taskId": "h6:weekend-mcu#5#0",
+      "unitId": "weekend-mcu#5#0",
+      "nodeId": "weekend-mcu",
+      "assessmentId": "assess-h6-weekend-mcu-5-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "17f3e6d3934d",
+      "questionsHash": "da08e349275e359a2be7e44ca6cb72ee498d028d810b5add91b0f05953702e83",
+      "manifestHash": "32eed656b6a8bfe818f902b147856c29f31012225451847a5daa0fb1966d80d7",
+      "reviewHash": "3a91ebe9afbc469ab86063922468869a712ced627d47cd32bbd9faacb4bfb0db",
+      "questionHashes": [
+        {
+          "id": "h6-weekend-mcu-5-q1",
+          "contentHash": "375503cac1ba12f95459c196c883abd066d6cf55faff09512a60cc3b5574e369",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-5-q2",
+          "contentHash": "541aaa71f608f836d3d49daec98574eb78fff2e6ffcc949a51623eeb622582f3",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-5-q3",
+          "contentHash": "f881d0045390b037eecf3739882d9409cd0a5e47e7cf19b4f77fd9463b3a3043",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-5-q4",
+          "contentHash": "059128f7dcf76f6584eb62620ecc3f4bfa42337e6bc2b97e8b4c58da8f3210cb",
+          "applied": false
+        },
+        {
+          "id": "h6-weekend-mcu-5-q5",
+          "contentHash": "ec40e39f8d3fadec6ede449b82e4151d293602d2c6cd9c8ce37971ee933b76f4",
           "applied": false
         }
       ],
