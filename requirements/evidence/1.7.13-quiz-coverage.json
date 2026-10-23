@@ -1,7 +1,7 @@
 {
-  "trackedManuscripts": 405,
-  "usablePapers": 405,
-  "questions": 2025,
+  "trackedManuscripts": 406,
+  "usablePapers": 406,
+  "questions": 2030,
   "excluded": {},
   "contentReview": "coversCurrent 只表示这道题写在当前任务卷里，不是学科验收。reviewStatus=pending 的卷可以绑定，但不能当成已审应用证据。applied=true 只来自题目自身字段，或 1.7.13-applied-review.json 里 status=accepted 且内容哈希一致的记录。",
   "appliedQuestions": 0,
@@ -178,6 +178,51 @@
         {
           "id": "h6-2026-10-26-english-vocab-keep-w44-q5",
           "contentHash": "e4d0a396173fd83ce00558d9d6a281e3aae15cace56e169a438a5e439fd83ff7",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-10-27-cs-081-0-1",
+      "taskId": "h6:cs-081#0#1",
+      "unitId": "cs-081#0#1",
+      "nodeId": "cs-081",
+      "assessmentId": "assess-h6-2026-10-27-cs-081-0-1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "",
+      "questionsHash": "505b63b2c88b13c96dfe8a0ab941254d84497a048e19f012570a58a16bc04646",
+      "manifestHash": "6a11f6bd66173b5247b166df2f43d2564abbed3c2bd904e94ad1ec02c72ca2c9",
+      "reviewHash": "1a1787bc709325f9997ed4ab278f706f3b69a281f6513dfcd2641fb870b72bd5",
+      "questionHashes": [
+        {
+          "id": "h6-2026-10-27-cs-081-0-1-q1",
+          "contentHash": "c2a095c763a3c1c880f010d5a5155cdbe93221449a3da924f07d96f074f03fcb",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-27-cs-081-0-1-q2",
+          "contentHash": "b33b4db3f4b85cb256b6eec8287b0ae58ac157757cce8611220653c1e7e77909",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-27-cs-081-0-1-q3",
+          "contentHash": "107eb948e50619d213052f7cce7a8e764cb133badcfb2667572d2e8de1e0fbdb",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-27-cs-081-0-1-q4",
+          "contentHash": "ced99a17748f0f63624c3198e7d502d3dc89511c1d744c35ac6d2068227bb48a",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-27-cs-081-0-1-q5",
+          "contentHash": "09c11ecbb69d64d6e30a3d1fc030c7810518ec8a3d606d2dc31ed308f28cbd4b",
           "applied": false
         }
       ],

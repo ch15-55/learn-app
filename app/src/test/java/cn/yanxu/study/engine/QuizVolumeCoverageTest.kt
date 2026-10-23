@@ -35,8 +35,12 @@ class QuizVolumeCoverageTest {
     private val gson = Gson()
     private val from = LocalDate.of(2026, 10, 22)
 
-    /** 2026-10-23 基线（按当次实际投影复算）：投影全部基础单元缺 154 卷、二轮缺 86 卷。 */
-    private val knownMissingFoundation = 154
+    /**
+     * 缺口上限门（按 [app/src/test 的实际投影]复算后逐批下调）：
+     * 2026-10-23 基线 154 / 86；补写 h6:cs-081#0#1 后为 **153 / 86**。
+     * 补齐一批就下调一档；任何回退（卷被删、单元身份漂移）都会让本用例失败。
+     */
+    private val knownMissingFoundation = 153
     private val knownMissingRoundTwo = 86
 
     private val outDir = File("build/quiz-volume-coverage-20261023")
@@ -121,7 +125,13 @@ class QuizVolumeCoverageTest {
             val task = detailByUnit[unit]
             val track = task?.let { FoundationHorizon.sourceField(it.customSource, "学习线") }.orEmpty()
             val section = task?.let { FoundationHorizon.sourceField(it.customSource, "小节") }.orEmpty()
-            lines += """    { "unitId": "$unit", "track": "$track", "nodeId": "${unit.substringBefore('#')}", "section": "$section", "plannedThisRound": ${unit in planned} }""" +
+            // 出题卷要按真实任务的日期、分钟与难度定位范围，这些直接来自投影，不是估算。
+            val date = task?.date.orEmpty()
+            val minutes = task?.minutes ?: 0
+            val difficulty = task?.difficulty ?: 0
+            lines += """    { "unitId": "$unit", "track": "$track", "nodeId": "${unit.substringBefore('#')}", """ +
+                """"section": "$section", "plannedThisRound": ${unit in planned}, """ +
+                """"taskDate": "$date", "taskMinutes": $minutes, "taskDifficulty": $difficulty }""" +
                 if (index < missingAll.lastIndex) "," else ""
         }
         lines += """  ],"""

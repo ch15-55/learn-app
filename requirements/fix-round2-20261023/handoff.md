@@ -1,5 +1,42 @@
 # 2026-10-23 二轮巩固抢占修复 交接
 
+## 第四批：审计 P1 第二条（缺卷）——首批一份五题卷
+
+按清点用例给出的缺口，**先出一份**把管线打通并过完全部闸门，再按批推进。
+
+**本批产出**：`h6:cs-081#0#1`（数据结构·算法与复杂度·2026-10-27 / 72 分钟 / 基础），
+源稿 `drafts/task-quizzes/h6-2026-10-27-cs-081-0-1/{questions.json,manifest.json,review.md}`。
+5 题覆盖最好/最坏/平均、复杂度增长比较、辅助空间与原地性、Θ 与 O 的区别，难度 2/2/2/3/3（无简单题）。
+
+**两处必须显式改的门**（不是绕过）：
+
+- `tools/rebuild_assets.py` 的任务卷闸门由 405 卷 / 2,025 题（h6 380/1,900）改为
+  **406 卷 / 2,030 题（h6 381/1,905）**，并在代码里写明来源是本批新增的 cs-081#0#1；
+  r6 旧日期卷 25 卷 / 125 题不动。这个闸门的作用就是让"卷数变了"必须有人显式改并说明。
+- `QuizVolumeCoverageTest` 的缺口上限门由 154 下调到 **153**（见该用例提交）。
+
+**闸门实跑结果**（全部 exit 0）：
+
+| 闸门 | 结果 |
+|---|---|
+| `python tools/check_h6_difficulty_floor.py` | tasks=406、questions=2030、violations=0 |
+| `python tools/test_horizon_task_identity.py` | PASS：身份 4 正例 + 8 反例，难度 4 例 |
+| `python tools/rebuild_assets.py`（先 dry-run） | 差异报告：only-in-committed=0、only-in-regenerated=5、changed=0 —— 只多这 5 题，没有其他改动 |
+| `python tools/rebuild_assets.py --write --yes` | 写入 horizon_task_quizzes.json 与 1.7.13 覆盖账本 |
+| `python tools/verify_frozen_rebuild.py` | freeze=3525、generated=3530、missing=0、hash=0、fields=0、difficulty=0、dupes=0 |
+| `python tools/test_package_validation.py` | cases=36 passed=36 failed=0 |
+| `:app:testDebugUnitTest`（94 类选择口径） | XML 94 类 / 711 例，0 失败、0 error、0 skip |
+| `:app:lintDebug` | BUILD SUCCESSFUL，0 error / 49 warning / 2 hint |
+
+**诚实性边界**：
+
+- 这一份稿的学科正确性由本轮逐题复算保证，**没有第二人审题**；`scope.fingerprint` 留空并写明原因
+  （本稿从清点生成，未读取运行时任务的 customSource 全文，不能凭空编指纹）。
+- 政治单元（politics-144..149）**不自动出卷**：节点资源写的是"用户选定的当年合法教材；时政与政策必须按当年大纲更新"，
+  没有用户教材就只能编，属于本项目明令禁止的那类。没有教材前这 6 个单元保持缺卷并如实记账。
+- 英语单元（english-129..132、140）同理：词汇范围尚未确认，编出来的题会绑定到不存在的词表。
+- 其余缺口按清点报告逐批推进，**每批都要重新跑上面这张表**，不能只报"已补 N 份"。
+
 ## 第三批：审计 P3（按影响清 lint）+ 缺卷口径变成可复算用例
 
 **lint**：只改**不改变行为**的项，不做版本升级，也不碰计时落盘。

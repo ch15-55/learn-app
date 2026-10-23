@@ -95,10 +95,18 @@ def main() -> int:
     n_h6_q = sum(len(p.get("questions") or []) for p in h6)
     n_r6_q = sum(len(p.get("questions") or []) for p in r6)
     print("  其中 h6 %d 卷 / %d 题，r6 %d 卷 / %d 题" % (len(h6), n_h6_q, len(r6), n_r6_q))
-    if len(papers) != 405 or n_h_q != 2025 or len(h6) != 380 or n_h6_q != 1900 or len(r6) != 25 or n_r6_q != 125:
-        print("FAIL: 任务卷必须是 405 卷 / 2025 题，且为 380 份 h6 + 25 份 r6"
+    # 2026-10-23：按 QuizVolumeCoverageTest 清点出的实际排程缺口补写第一份新卷
+    # （h6:cs-081#0#1），故 h6 由 380 卷 / 1,900 题增至 381 卷 / 1,905 题，
+    # 总量 405 卷 / 2,025 题 → 406 卷 / 2,030 题；r6 旧日期卷不动。
+    # 这个闸门的作用就是让"卷数变了"必须有人显式改这里并说明来源，不能悄悄漂移。
+    EXPECTED = {"papers": 406, "questions": 2030, "h6": 381, "h6q": 1905, "r6": 25, "r6q": 125}
+    if (len(papers) != EXPECTED["papers"] or n_h_q != EXPECTED["questions"]
+            or len(h6) != EXPECTED["h6"] or n_h6_q != EXPECTED["h6q"]
+            or len(r6) != EXPECTED["r6"] or n_r6_q != EXPECTED["r6q"]):
+        print("FAIL: 任务卷必须是 %d 卷 / %d 题，且为 %d 份 h6 + %d 份 r6"
               "（实际卷 %d / 题 %d，h6 %d/%d，r6 %d/%d），中止。"
-              % (len(papers), n_h_q, len(h6), n_h6_q, len(r6), n_r6_q))
+              % (EXPECTED["papers"], EXPECTED["questions"], EXPECTED["h6"], EXPECTED["r6"],
+                 len(papers), n_h_q, len(h6), n_h6_q, len(r6), n_r6_q))
         return 1
 
     # --- 差异报告 ---
