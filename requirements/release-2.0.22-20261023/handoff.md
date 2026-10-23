@@ -277,7 +277,30 @@ SHA-256 `6ac124ecc1a915a000ea356c97a72016ce33f2f4c9f9b9e2beeeb39ea2d04d28`，20,
 
 ### 9.2 Git
 
-见 §10（交付时按实际推送结果填写）。
+分支 `task/weekend-course-closure`（中心合并线之外的普通任务分支，**没有**推 main）。
+
+| 提交 | 内容 |
+|---|---|
+| `339b492` | 独立复核后修正答案键与两处正文口径，重渲三件套并重建资产 |
+| `c01bd39` | 改正与现文对不上的审校元数据（9 处 `reviewResult` + 14 处 `revisionNote`），**这一版就是出包的来源提交** |
+| `6742f88` | release(2.0.22)：发行清单、VERSIONING/README、逐单元复核表、交接与欠账、收口工具、发行证据 |
+
+推送结果：`git push origin task/weekend-course-closure` → `f9ddb5e..6742f88`；
+`git rev-parse HEAD` = `git ls-remote origin refs/heads/task/weekend-course-closure` =
+**`6742f88e3f1a91d41e1104b6d1f9079db4a6a54f`**（两者一致）。
+
+提交前每批都跑了 `git diff --cached --check`、`python tools/check_repository_hygiene.py`
+（`filesRead 6 / filesExpected 6 / missing 0 / errors []`）与
+`python tools/git_backup_check.py`（`STAGED_CHECK files=132 bytes=250393 problems=0`）。
+
+> `git diff --cached --check` 的行尾空白告警**只**出现在 `dist/validation/2.0.22/` 的生成证据里
+> （instrumentation 原始输出、JUnit XML、`aapt2 dump badging` 输出），按原样保留不改动 ——
+> 与 2.0.21 已入库证据的既有形态一致；自己写的文档与脚本已逐个清干净。
+
+**没有动别人的东西**：工作区里 `requirements/ai-ui-comfort/`、`requirements/comprehensive-review-20261022/`、
+`requirements/project-audit-20261023/`、`requirements/prompt-review-release-2.0.22-20261023/`
+这些**其他线的未跟踪文件全程未改、未删、未提交**；没有 reset/clean/强推；没有建副本或 worktree；
+构建输出只在仓库内的 `build/weekend-course-closure-20261023/`。
 
 ---
 
