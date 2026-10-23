@@ -34,7 +34,32 @@ def load_units() -> dict:
 
 
 def kotlin_string(value: str) -> str:
-    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    """把任意文本安全地写成 Kotlin 字符串字面量。
+
+    必须转义的字符：反斜杠、双引号（结束字面量）、**美元符号**（Kotlin 字符串模板）、
+    以及换行/制表符（Kotlin 普通字符串字面量不能跨行）。
+    少转义任何一个，正文就会把 Kotlin 源码写坏——这是 2026-10-23 实际踩过的坑。
+    """
+    out = value.replace("\\", "\\\\").replace('"', '\\"')
+    out = out.replace("$", "\\$")
+    out = out.replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+    return '"' + out + '"'
+
+
+def kotlin_unescape(raw: str) -> str:
+    """把 Kotlin 字符串字面量的内容还原成原始文本（与 kotlin_string 互逆）。"""
+    mapping = {"n": "\n", "r": "\r", "t": "\t", '"': '"', "\\": "\\", "$": "$"}
+    out: list[str] = []
+    i = 0
+    while i < len(raw):
+        c = raw[i]
+        if c == "\\" and i + 1 < len(raw) and raw[i + 1] in mapping:
+            out.append(mapping[raw[i + 1]])
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
 
 
 def emit_section(unit: dict) -> str:
@@ -87,7 +112,7 @@ def parse_kotlin_sections(text: str) -> dict:
         sections = []
         for sm in re.finditer(r"Section\((.*?)\n(\s*)\)", sec_body, re.S):
             chunk = sm.group(1)
-            strs = re.findall(r'"((?:[^"\\]|\\.)*)"', chunk)
+            strs = [kotlin_unescape(s) for s in re.findall(r'"((?:[^"\\]|\\.)*)"', chunk)]
             fields = {
                 "label": strs[0] if strs else "",
                 "objective": strs[1] if len(strs) > 1 else "",
@@ -99,11 +124,11 @@ def parse_kotlin_sections(text: str) -> dict:
             fields["needsBoard"] = "needsBoard = true" in chunk
             fields["needsCredentials"] = "needsCredentials = true" in chunk
             m = re.search(r'content = "((?:[^"\\]|\\.)*)"', chunk)
-            fields["teaching"] = m.group(1) if m else ""
+            fields["teaching"] = kotlin_unescape(m.group(1)) if m else ""
             m = re.search(r'prepared = "((?:[^"\\]|\\.)*)"', chunk)
-            fields["prepared"] = m.group(1) if m else ""
+            fields["prepared"] = kotlin_unescape(m.group(1)) if m else ""
             m = re.search(r'preparedDone = "((?:[^"\\]|\\.)*)"', chunk)
-            fields["preparedDone"] = m.group(1) if m else ""
+            fields["preparedDone"] = kotlin_unescape(m.group(1)) if m else ""
             sections.append(fields)
         out[cid] = sections
     return out

@@ -106,26 +106,54 @@ class WeekendCourseQuizClosureDeviceTest {
 
     @Test fun unitWithoutPaperReportsMissingPaperInsteadOfBorrowingAnotherUnit() = runBlocking(Dispatchers.IO) {
         val snapshot = planWeekend()
-        // 动态挑一个**确实还没有卷**的周末单元：随着批次推进，这个单元会变，测试不写死。
-        val paperUnits = app.assets.open("horizon_task_quizzes.json").reader().use { it.readText() }
-            .let { text -> Regex("\"unitId\"\\s*:\\s*\"(weekend-[^\"]+)\"").findAll(text).map { it.groupValues[1] }.toSet() }
-        val unitId = snapshot.tasks
-            .filter { it.nodeId.startsWith(WeekendCourses.NODE_PREFIX) }
-            .map { task -> task.customSource.lineSequence().map { it.trim() }.first { it.startsWith("单元：") }.substringAfter("单元：") }
-            .firstOrNull { it !in paperUnits }
-        assertNotNull("应当至少有一个周末单元还没有卷（否则这个反例就没有意义了）", unitId)
-        val task = weekendTask(snapshot, unitId!!)
-        assertNotNull("周末排课里应当有单元 $unitId", task)
-        repo.bindScheduledQuizzes(listOf(task!!))
+        val task = weekendTask(snapshot, "weekend-mcu#0#0")!!
+        // 造一个目录里**一定没有卷**的单元身份。
+        // 37 个单元现在都有卷了（那正是本轮的目标），但"库里没有这一份时如实记缺卷、
+        // 不借别的单元的卷"这条规则必须**一直**可测，所以这里用目录里不存在的身份，
+        // 而不是"挑一个碰巧没卷的单元"——后者会随着题库补齐而失效。
+        val noPaper = task.copy(
+            id = "h6:weekend-mcu#99#0",
+            customSource = task.customSource
+                .replace("单元：weekend-mcu#0#0", "单元：weekend-mcu#99#0")
+                .replace("绑定：task-quiz:h6:weekend-mcu#0#0", "绑定：task-quiz:h6:weekend-mcu#99#0")
+        )
+        repo.bindScheduledQuizzes(listOf(noPaper))
         val after = repo.snapshot()
-        val binding = after.record<TaskQuizBinding>("task-quiz:${task.id}")
+        val binding = after.record<TaskQuizBinding>("task-quiz:${noPaper.id}")
         assertNull("没有卷的单元不应当被绑上卷", binding)
-        val miss = after.record<QuizMiss>("quiz-miss:${task.id}")
+        val miss = after.record<QuizMiss>("quiz-miss:${noPaper.id}")
         assertNotNull("缺卷要如实记原因", miss)
         assertEquals(QuizMiss.NO_PAPER, miss!!.reason)
         // 也不能拿到别的单元的卷。
-        val paper = repo.questions(after, task)
+        val paper = repo.questions(after, noPaper)
         assertTrue("缺卷单元不能出现五道题", paper.size < 5)
+    }
+
+    @Test fun everyWeekendUnitInThePlanHasItsOwnPaperNow() = runBlocking(Dispatchers.IO) {
+        val snapshot = planWeekend()
+        val weekendTasks = snapshot.tasks.filter { it.nodeId.startsWith(WeekendCourses.NODE_PREFIX) }
+        assertTrue("周末应当有任务", weekendTasks.isNotEmpty())
+        repo.bindScheduledQuizzes(weekendTasks)
+        val after = repo.snapshot()
+        val missing = mutableListOf<String>()
+        val bound = mutableListOf<String>()
+        for (task in weekendTasks) {
+            val unit = task.customSource.lineSequence()
+                .map { it.trim() }
+                .first { it.startsWith("单元：") }
+                .substringAfter("单元：")
+            val binding = after.record<TaskQuizBinding>("task-quiz:${task.id}")
+            if (binding == null) {
+                missing += unit
+            } else {
+                bound += unit
+                assertEquals("绑的必须是它自己那份卷", unit, binding.unitId)
+                assertEquals(5, binding.questions.size)
+            }
+        }
+        println("weekend units bound=${bound.size} missing=${missing.size} $missing")
+        assertTrue("本轮 37 个单元都有卷，排进计划的单元不该有缺卷的：$missing", missing.isEmpty())
+        assertTrue("至少要有单元真的绑上卷", bound.isNotEmpty())
     }
 
     @Test fun tamperedUnitIdentityCannotBorrowAnotherUnitsPaper() = runBlocking(Dispatchers.IO) {

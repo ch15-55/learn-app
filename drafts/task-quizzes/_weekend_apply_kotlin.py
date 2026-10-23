@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -61,13 +62,19 @@ def course_block(text: str, cid: str) -> tuple[int, int]:
 
 
 def sections_span(text: str, start: int, end: int) -> tuple[int, int]:
-    """在 Course(...) 文本范围内定位 sections = listOf( ... ) 的内容区间。"""
+    """在 Course(...) 文本范围内定位 sections = listOf( ... ) 的**整条语句**区间。
+
+    返回 (语句起始下标, 配对右括号+1)。语句起点是 "sections" 的位置，右括号是
+    `listOf(` 的配对括号；整条语句一起替换，收尾缩进由本工具自己按原缩进重写，
+    不会把原文件的缩进吃掉。
+    """
     body = text[start:end]
     tag = "sections = listOf("
     k = body.find(tag)
     if k < 0:
         raise SystemExit("找不到 sections = listOf(")
-    open_at = start + k + len(tag) - 1
+    stmt_at = start + k
+    open_at = stmt_at + len(tag) - 1
     depth = 0
     j = open_at
     while j < end:
@@ -76,14 +83,23 @@ def sections_span(text: str, start: int, end: int) -> tuple[int, int]:
         elif text[j] == ")":
             depth -= 1
             if depth == 0:
-                return open_at + 1, j
+                return stmt_at, j + 1
         j += 1
     raise SystemExit("sections 的括号没配平")
 
 
-def render_sections(units: list[dict]) -> str:
+def indent_of(text: str, at: int) -> str:
+    """取 at 所在行的前导空白。"""
+    line_start = text.rfind("\n", 0, at) + 1
+    line = text[line_start:at]
+    return line[:len(line) - len(line.lstrip())]
+
+
+def render_sections(units: list[dict], indent: str) -> str:
+    """生成整条 sections 语句：sections = listOf( ... )，收尾缩进与原文件一致。"""
     blocks = [EMIT.emit_section(u) for u in units]
-    return ",\n".join(blocks)
+    inner = ",\n".join(blocks)
+    return f"sections = listOf(\n{inner}\n{indent})"
 
 
 def apply_to_text(text: str, units_by_course: dict[str, list[dict]]) -> str:
@@ -93,10 +109,48 @@ def apply_to_text(text: str, units_by_course: dict[str, list[dict]]) -> str:
     for cid, units in units_by_course.items():
         c_start, c_end = course_block(out, cid)
         s_start, s_end = sections_span(out, c_start, c_end)
-        spans.append((s_start, s_end, render_sections(units)))
+        indent = indent_of(out, s_start)
+        spans.append((s_start, s_end, render_sections(units, indent)))
     for s_start, s_end, body in sorted(spans, key=lambda x: -x[0]):
-        out = out[:s_start] + "\n" + body + "\n" + out[s_end:]
+        out = out[:s_start] + body + out[s_end:]
     return out
+
+
+def check_layout(text: str) -> list[str]:
+    """**排版**检查：字段回读（parse）看不出缩进被吃掉，这里专门盯结构行。
+
+    曾经的真实故障：替换 sections 时把收尾 `)` 的缩进连同换行一起吃掉，
+    Kotlin 编译报 "Expecting member declaration"，而字段回读却是"一致"的。
+    """
+    problems = []
+    for cid in re.findall(r'id = "([a-z0-9]+)"', text):
+        try:
+            c_start, c_end = course_block(text, cid)
+            s_start, s_end = sections_span(text, c_start, c_end)
+        except SystemExit as exc:
+            problems.append(f"{cid}: {exc}")
+            continue
+        indent = indent_of(text, s_start)
+        head = text[s_start:s_start + len("sections = listOf(")]
+        if head != "sections = listOf(":
+            problems.append(f"{cid}: sections 语句头不对：{head!r}")
+        tail = text[s_end - len(indent) - 2:s_end]
+        if tail != f"\n{indent})":
+            problems.append(f"{cid}: sections 收尾缩进不对，实际 {tail!r}，应为 \\n + {len(indent)} 空格 + ')'")
+        first_nl = text.find("\n", s_start)
+        first_line = text[first_nl + 1:text.find("\n", first_nl + 1)]
+        if not first_line.startswith(indent + "    Section("):
+            problems.append(f"{cid}: 第一个 Section 的缩进不对：{first_line[:40]!r}")
+        # 块内除最后一行外，每一行的缩进都必须比 sections 语句更深——
+        # 收尾括号缩进被吃掉时就是这一条能抓到。
+        block = text[s_start:s_end].splitlines()
+        for line in block[1:-1]:
+            if not line.strip():
+                continue
+            lead = len(line) - len(line.lstrip())
+            if lead <= len(indent):
+                problems.append(f"{cid}: sections 块内有一行的缩进不深于语句本身：{line[:40]!r}")
+    return problems
 
 
 def verify(text: str, units_by_course: dict[str, list[dict]]) -> list[str]:
@@ -119,6 +173,7 @@ def verify(text: str, units_by_course: dict[str, list[dict]]) -> list[str]:
                 problems.append(f"{cid}#{u['section']}: needsBoard 不一致")
             if bool(u.get("needsCredentials")) != bool(g.get("needsCredentials")):
                 problems.append(f"{cid}#{u['section']}: needsCredentials 不一致")
+    problems += check_layout(text)
     return problems
 
 
@@ -133,7 +188,8 @@ def self_test() -> int:
     probe.write_text(original, encoding="utf-8")
     updated = apply_to_text(probe.read_text(encoding="utf-8"), units_by_course)
     probe.write_text(updated, encoding="utf-8")
-    errs = verify(probe.read_text(encoding="utf-8"), units_by_course)
+    good = probe.read_text(encoding="utf-8")
+    errs = verify(good, units_by_course)
     if errs:
         problems += 1
         print("BAD 正例：写入后回读不一致")
@@ -143,13 +199,12 @@ def self_test() -> int:
         print(f"OK  正例：{sum(len(v) for v in units_by_course.values())} 个单元写入后回读一致")
 
     # 反例：把副本里一节的正文改掉一个字，回读必须抓出来。
-    broken = probe.read_text(encoding="utf-8")
+    broken = good
     first_cid = sorted(units_by_course)[0]
     needle = units_by_course[first_cid][0].get("teaching", "")[:12]
     if needle:
         broken = broken.replace(needle, needle[:-1] + "X", 1)
-        probe.write_text(broken, encoding="utf-8")
-        errs = verify(probe.read_text(encoding="utf-8"), units_by_course)
+        errs = verify(broken, units_by_course)
         if errs:
             print(f"OK  反例：篡改一节正文后回读被抓出（{len(errs)} 项不一致）")
         else:
@@ -166,11 +221,39 @@ def self_test() -> int:
         "objective": "x", "practice": "x", "done": "x", "teaching": "t",
     }]
     try:
-        apply_to_text(probe.read_text(encoding="utf-8"), ghost)
+        apply_to_text(good, ghost)
         problems += 1
         print("BAD 反例二：内容源里多出未知课程时没有报错")
     except SystemExit as e:
         print(f"OK  反例二：未知课程被拒绝（{e}）")
+
+    # 反例三：把 sections 的收尾括号缩进吃掉（真实发生过的故障）。
+    # 字段回读此时**仍然一致**，只有排版检查能抓到——这正是要留这道反例的原因。
+    eaten = good.replace("\n            )\n", "\n)\n", 1)
+    errs = verify(eaten, units_by_course)
+    if errs:
+        print(f"OK  反例三：收尾括号缩进被吃掉后被抓出（{len(errs)} 项）")
+    else:
+        problems += 1
+        print("BAD 反例三：收尾括号缩进被吃掉却没有报错")
+
+    # 反例四：把 sections 语句头改坏，必须报错。
+    head_broken = good.replace("sections = listOf(", "sections=listOf(", 1)
+    errs = verify(head_broken, units_by_course)
+    if errs:
+        print(f"OK  反例四：sections 语句头被改坏后被抓出（{len(errs)} 项）")
+    else:
+        problems += 1
+        print("BAD 反例四：sections 语句头被改坏却没有报错")
+
+    # 反例五：把某个 Section 的收尾括号缩进吃掉，排版检查必须抓到。
+    broken_sect = good.replace("\n                )\n", "\n)\n", 1)
+    errs = verify(broken_sect, units_by_course)
+    if errs:
+        print(f"OK  反例五：Section 收尾缩进被吃掉后被抓出（{len(errs)} 项）")
+    else:
+        problems += 1
+        print("BAD 反例五：Section 收尾缩进被吃掉却没有报错")
 
     probe.unlink(missing_ok=True)
     print(f"自测未通过项: {problems}")
