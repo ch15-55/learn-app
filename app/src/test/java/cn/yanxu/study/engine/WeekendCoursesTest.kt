@@ -312,6 +312,24 @@ class WeekendCoursesTest {
 
     // ---------- 9) 缺正文不排：缺材料仅内部保留 ----------
 
+    @Test fun materialCarriesTheFullTeachingTextOfEveryScheduledUnit() {
+        val p = project(saturday)
+        val weekend = weekendTasks(p)
+        assertTrue("代表周应当有拓展任务", weekend.isNotEmpty())
+        weekend.forEach { task ->
+            val unit = FoundationHorizon.sourceField(task.customSource, "单元")
+            val parts = unit.removePrefix(WeekendCourses.NODE_PREFIX).split("#")
+            val course = WeekendCourses.byId[parts.getOrNull(0).orEmpty()]
+            val section = course?.sections?.getOrNull(parts.getOrNull(1)?.toIntOrNull() ?: -1)
+            assertNotNull("单元 $unit 应当能对回目录里的小节", section)
+            assertTrue(
+                "材料必须带完整教学正文，不能只有标题：$unit",
+                task.customSource.contains(section!!.content)
+            )
+            assertTrue("材料应写明今天只读的目标：$unit", task.customSource.contains(section.objective))
+        }
+    }
+
     @Test fun everyCatalogUnitHasReadableContent() {
         val missing = WeekendCourses.courses.flatMap { course ->
             course.sections.withIndex()
