@@ -39,6 +39,15 @@ class IntensiveAuditTableTest {
         "english-vocabulary", "english-reading", "cpp", "politics"
     )
 
+    /**
+     * 拓展课在审计表里的学习线键：取自周末课程节点自身的口径（与产品代码同一来源，
+     * 不写死字面量，避免课程结构变了这里还按旧名字判）。
+     */
+    private val extendTrack: String = run {
+        val node = WeekendCourses.syllabusNodes().first()
+        IntensiveSchedule.trackOf(node)
+    }
+
     // ------------------------------------------------------------------ 产物结构
 
     data class DayAudit(
@@ -257,7 +266,12 @@ class IntensiveAuditTableTest {
         return DayAudit(
             date = ds,
             weekday = "周" + listOf("一", "二", "三", "四", "五", "六", "日")[date.dayOfWeek.value - 1],
-            dayKind = if (kind == IntensiveSchedule.DayKind.MATH) "数学日" else "408日",
+            // 2026-10-23 起有第三种日类型：周末是拓展日，不能再显示成"408日"。
+            dayKind = when (kind) {
+                IntensiveSchedule.DayKind.MATH -> "数学日"
+                IntensiveSchedule.DayKind.CS -> "408日"
+                else -> "拓展日"
+            },
             dayKindCode = kind.code,
             courseCount = courses.size,
             courseMinutes = courseMinutes,
@@ -312,7 +326,13 @@ class IntensiveAuditTableTest {
         if (capacity < IntensiveSchedule.ENGLISH_MIN_MINUTES) {
             notes += "合法容量 $capacity 分钟 < 英语保底 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟，当天放不下英语，不伪造安排"
         }
-        val required = IntensiveSchedule.tracksOf(kind)
+        // 审计表里的学习线键：考研主线按子学习线列，拓展课按周末节点聚合为一条。
+        // 拓展日的必需分支不能套用数学日/408日的三支、四支口径。
+        val required = when (kind) {
+            IntensiveSchedule.DayKind.MATH -> IntensiveSchedule.MATH_TRACKS
+            IntensiveSchedule.DayKind.CS -> IntensiveSchedule.CS_TRACKS
+            else -> listOf(extendTrack)
+        }
         val missing = required.filter { (trackMinutes[it] ?: 0) < IntensiveSchedule.MIN_BLOCK }
         if (missing.isNotEmpty() && capacity >= IntensiveSchedule.ENGLISH_MIN_MINUTES) {
             notes += "当天缺分支：${missing.joinToString("、")}（每支至少 ${IntensiveSchedule.MIN_BLOCK} 分钟的完整内容块）"
@@ -539,10 +559,25 @@ class IntensiveAuditTableTest {
             assertTrue("${it.date} 英语只有 ${it.englishMinutes} 分钟，应 ≥ ${IntensiveSchedule.ENGLISH_MIN_MINUTES}", it.englishMinutes >= IntensiveSchedule.ENGLISH_MIN_MINUTES)
         }
         // 2) 数学日三支齐全，408 日四支齐全（按子学习线识别，不按 subjectId）。
+        //    2026-10-23 起周末是拓展日：那天不排考研主线，改判"拓展课在位、考研主线不在位"。
         rows.forEach { r ->
-            val required = if (r.dayKindCode == "math") IntensiveSchedule.MATH_TRACKS else IntensiveSchedule.CS_TRACKS
-            val missing = required.filter { (r.trackMinutes[it] ?: 0) < IntensiveSchedule.MIN_BLOCK }
-            assertTrue("${r.date} ${r.dayKind} 缺少分支 ${missing.joinToString("、")}", missing.isEmpty())
+            when (r.dayKindCode) {
+                "math" -> {
+                    val missing = IntensiveSchedule.MATH_TRACKS.filter { (r.trackMinutes[it] ?: 0) < IntensiveSchedule.MIN_BLOCK }
+                    assertTrue("${r.date} ${r.dayKind} 缺少分支 ${missing.joinToString("、")}", missing.isEmpty())
+                }
+                "cs" -> {
+                    val missing = IntensiveSchedule.CS_TRACKS.filter { (r.trackMinutes[it] ?: 0) < IntensiveSchedule.MIN_BLOCK }
+                    assertTrue("${r.date} ${r.dayKind} 缺少分支 ${missing.joinToString("、")}", missing.isEmpty())
+                }
+                else -> {
+                    val mainLeft = (IntensiveSchedule.MATH_TRACKS + IntensiveSchedule.CS_TRACKS)
+                        .filter { (r.trackMinutes[it] ?: 0) > 0 }
+                    assertTrue("${r.date} 是${r.dayKind}，不该再排考研主线分支：$mainLeft", mainLeft.isEmpty())
+                    val extendMinutes = r.trackMinutes[extendTrack] ?: 0
+                    assertTrue("${r.date} 是${r.dayKind}，却没有拓展课程块", extendMinutes > 0)
+                }
+            }
         }
         // 3) 旧 180 分钟封顶已退出：空课日必须明显多于 180 分钟。
         val empty = rows.filter { it.courseMinutes == 0 }
