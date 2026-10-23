@@ -8,7 +8,8 @@
 | 路径 | 唯一写入者 | 状态 |
 |---|---|---|
 | `app/src/main/java/cn/yanxu/study/engine/LiveSchedule.kt` | **中心**（本线接管排程线遗留） | 本轮接管并纳入 A 的修复范围 |
-| `app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt` | **中心**（本线接管排程线） | A：工时守恒 |
+| `app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt` | **中心**（本线接管排程线） | 二轮按小节排纸书练习，不再把整节压成一块 60 分钟 |
+| `app/src/main/java/cn/yanxu/study/engine/TrackWorkload.kt` | **中心**（本线接管排程线） | 小节练习分钟只数动笔和订正 |
 | `app/src/main/java/cn/yanxu/study/engine/TrackWorkload.kt` | **中心**（本线接管排程线） | 只在模型口径需要时改 |
 | `app/src/main/java/cn/yanxu/study/engine/IntensiveSchedule.kt` / `GentlePlanner.kt` / `ExamWeek.kt` / `engine/TaskGuide.kt` | **中心**（本线接管排程线） | 随 A 联动 |
 | `app/src/main/java/cn/yanxu/study/data/BackupManager.kt` | **中心**（本线接管排程线；日常线明确不改此文件） | 保留基础续导入与恢复安全边界 |
@@ -28,6 +29,7 @@
 | `app/src/androidTest/java/cn/yanxu/study/Upgrade220VerifyTest.kt` | **中心** | 覆盖升级到 2.0.20 后读回，不卸载、不清库 |
 | `app/src/test/java/cn/yanxu/study/data/QuizEntryTest.kt` | **中心** | 已提交且无草稿时首页入口是查看结果；进行中草稿仍可作答 |
 | `app/src/test/java/cn/yanxu/study/engine/TaskScopeQuizTest.kt` | **中心** | 405 卷身份允许 h6 与 r6，不把 r6 改写成 h6 |
+| `app/src/test/java/cn/yanxu/study/engine/FoundationHorizonTest.kt` | **中心** | 二轮按小节纸书练习排两块，第一块身份仍是节点#r2 |
 | `app/src/test/java/cn/yanxu/study/engine/Acceptance172RegressionTest.kt` | **中心** | 导数题按已核验题干核对，不再要求旧词「求导」 |
 | `app/src/test/java/cn/yanxu/study/engine/Deep1711RulesTest.kt` | **中心** | 指名订正按重建后的解析核对，旧错句仍须不出现 |
 | `app/src/androidTest/**/RestoreFailureUiDeviceTest.kt` | **中心** | 重选仍用真实触摸和原来的副本 ID；本轮只在产品挡住按钮时改定位 |

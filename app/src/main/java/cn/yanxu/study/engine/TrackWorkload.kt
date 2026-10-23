@@ -70,6 +70,20 @@ object TrackWorkload {
         itemPattern.findAll(text).mapNotNull { it.groupValues.getOrNull(1)?.toIntOrNull() }.sum()
 
     /**
+     * 一个小节的纸书练习分钟：动笔加订正，不含理解与例题。
+     *
+     * 题量按小节均分，余数进位到每节，不编造题号。数不出题量时用一轮保守估计，
+     * 并让调用方把这一步标成估计值。
+     */
+    fun sectionPracticeMinutes(node: SyllabusNode, sectionCount: Int): Int {
+        val items = exerciseItems(node.exercises)
+        if (items <= 0) return DEFAULT_PRACTICE_MINUTES
+        val sections = sectionCount.coerceAtLeast(1)
+        val perSection = ceil(items.toDouble() / sections).toInt()
+        return perSection * MINUTES_PER_ITEM
+    }
+
+    /**
      * 一个学习块的**总**分钟：内容 + 定制五题小测 + 订正。
      *
      * 块长由内容决定，不由当天剩多少时间决定：时间不够就少排一块，

@@ -1318,7 +1318,7 @@
     }
   ],
   "horizon": {
-    "taskCount": 1010,
+    "taskCount": 1043,
     "foundationEnd": "2027-02-06",
     "complete": false,
     "blockers": [],
@@ -1332,8 +1332,8 @@
         "id": "math",
         "total": 116,
         "realDone": 0,
-        "projectedFoundationEnd": "2027-01-11",
-        "round2Placed": 39,
+        "projectedFoundationEnd": "2027-01-16",
+        "round2Placed": 48,
         "status": "尚未开始"
       },
       {
@@ -1348,7 +1348,7 @@
         "id": "probability",
         "total": 20,
         "realDone": 0,
-        "projectedFoundationEnd": "2026-12-12",
+        "projectedFoundationEnd": "2026-12-14",
         "round2Placed": 10,
         "status": "尚未开始"
       },
@@ -1356,7 +1356,7 @@
         "id": "co",
         "total": 32,
         "realDone": 0,
-        "projectedFoundationEnd": "2026-12-31",
+        "projectedFoundationEnd": "2027-01-05",
         "round2Placed": 11,
         "status": "尚未开始"
       },
@@ -1364,7 +1364,7 @@
         "id": "net",
         "total": 42,
         "realDone": 0,
-        "projectedFoundationEnd": "2027-01-10",
+        "projectedFoundationEnd": "2027-01-17",
         "round2Placed": 11,
         "status": "尚未开始"
       },
@@ -1372,7 +1372,7 @@
         "id": "ds",
         "total": 26,
         "realDone": 0,
-        "projectedFoundationEnd": "2026-12-28",
+        "projectedFoundationEnd": "2026-12-30",
         "round2Placed": 16,
         "status": "尚未开始"
       },
@@ -1397,7 +1397,7 @@
         "total": 18,
         "realDone": 0,
         "projectedFoundationEnd": "2026-11-05",
-        "round2Placed": 14,
+        "round2Placed": 0,
         "status": "尚未开始"
       },
       {
@@ -1405,11 +1405,11 @@
         "total": 13,
         "realDone": 0,
         "projectedFoundationEnd": "2027-02-06",
-        "round2Placed": 7,
+        "round2Placed": 0,
         "status": "尚未开始"
       }
     ],
-    "totalMinutes": 41200,
+    "totalMinutes": 44509,
     "days": [
       {
         "date": "2026-10-19",
@@ -2754,12 +2754,11 @@
         "deductedMinutes": 450,
         "capacityMinutes": 210,
         "targetMinutes": 185,
-        "actualMinutes": 142,
+        "actualMinutes": 125,
         "englishMinutes": 45,
-        "utilization": 0.676,
-        "taskCount": 4,
+        "utilization": 0.595,
+        "taskCount": 3,
         "tracks": [
-          "co",
           "english-reading",
           "english-vocabulary",
           "os"
@@ -2767,11 +2766,10 @@
         "trackMinutes": {
           "english-reading": 22,
           "english-vocabulary": 23,
-          "os": 30,
-          "co": 67
+          "os": 80
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年计算机组成原理考·计算机组成原理",
-        "note": "当天缺分支：net、ds（每支至少 15 分钟的完整内容块）；未达 90%：实排 142 / 目标 185（差 43 分钟），仍有 48 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统",
+        "note": "当天缺分支：co、net、ds（每支至少 15 分钟的完整内容块）；未达 90%：实排 125 / 目标 185（差 60 分钟），仍有 70 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-11-30",
@@ -2820,9 +2818,9 @@
         "deductedMinutes": 125,
         "capacityMinutes": 535,
         "targetMinutes": 480,
-        "actualMinutes": 386,
+        "actualMinutes": 437,
         "englishMinutes": 60,
-        "utilization": 0.721,
+        "utilization": 0.817,
         "taskCount": 8,
         "tracks": [
           "co",
@@ -2835,13 +2833,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "os": 30,
+          "os": 80,
           "ds": 121,
-          "co": 66,
+          "co": 67,
           "net": 109
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 386 / 目标 480（差 94 分钟），仍有 115 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 437 / 目标 480（差 43 分钟），仍有 63 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-02",
@@ -2856,9 +2854,9 @@
         "deductedMinutes": 110,
         "capacityMinutes": 550,
         "targetMinutes": 495,
-        "actualMinutes": 325,
+        "actualMinutes": 375,
         "englishMinutes": 60,
-        "utilization": 0.591,
+        "utilization": 0.682,
         "taskCount": 7,
         "tracks": [
           "english-reading",
@@ -2870,12 +2868,12 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "linear": 30,
+          "linear": 80,
           "probability": 61,
           "math": 174
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 325 / 目标 495（差 170 分钟），仍有 185 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 375 / 目标 495（差 120 分钟），仍有 140 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-03",
@@ -2890,12 +2888,11 @@
         "deductedMinutes": 350,
         "capacityMinutes": 310,
         "targetMinutes": 275,
-        "actualMinutes": 251,
+        "actualMinutes": 240,
         "englishMinutes": 45,
-        "utilization": 0.81,
-        "taskCount": 6,
+        "utilization": 0.774,
+        "taskCount": 5,
         "tracks": [
-          "co",
           "ds",
           "english-reading",
           "english-vocabulary",
@@ -2904,12 +2901,11 @@
         "trackMinutes": {
           "english-reading": 22,
           "english-vocabulary": 23,
-          "os": 30,
-          "ds": 115,
-          "co": 61
+          "os": 80,
+          "ds": 115
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "当天缺分支：net（每支至少 15 分钟的完整内容块）；未达 90%：实排 251 / 目标 275（差 24 分钟），仍有 30 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "当天缺分支：co、net（每支至少 15 分钟的完整内容块）；未达 90%：实排 240 / 目标 275（差 35 分钟），仍有 45 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-04",
@@ -2924,9 +2920,9 @@
         "deductedMinutes": 110,
         "capacityMinutes": 550,
         "targetMinutes": 495,
-        "actualMinutes": 339,
+        "actualMinutes": 389,
         "englishMinutes": 60,
-        "utilization": 0.616,
+        "utilization": 0.707,
         "taskCount": 7,
         "tracks": [
           "english-reading",
@@ -2938,12 +2934,12 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "linear": 30,
+          "linear": 80,
           "probability": 60,
           "math": 189
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 339 / 目标 495（差 156 分钟），仍有 171 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 389 / 目标 495（差 106 分钟），仍有 126 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-05",
@@ -2958,10 +2954,10 @@
         "deductedMinutes": 110,
         "capacityMinutes": 550,
         "targetMinutes": 495,
-        "actualMinutes": 374,
+        "actualMinutes": 375,
         "englishMinutes": 60,
-        "utilization": 0.68,
-        "taskCount": 8,
+        "utilization": 0.682,
+        "taskCount": 7,
         "tracks": [
           "co",
           "ds",
@@ -2973,13 +2969,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "os": 30,
+          "os": 80,
           "ds": 54,
-          "co": 115,
+          "co": 66,
           "net": 115
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 374 / 目标 495（差 121 分钟），仍有 141 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 375 / 目标 495（差 120 分钟），仍有 140 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-06",
@@ -2994,9 +2990,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 439,
+        "actualMinutes": 489,
         "englishMinutes": 60,
-        "utilization": 0.665,
+        "utilization": 0.741,
         "taskCount": 8,
         "tracks": [
           "english-reading",
@@ -3008,12 +3004,12 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "linear": 30,
+          "linear": 80,
           "probability": 95,
           "math": 254
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 439 / 目标 590（差 151 分钟），仍有 176 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 489 / 目标 590（差 101 分钟），仍有 131 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-07",
@@ -3028,28 +3024,26 @@
         "deductedMinutes": 235,
         "capacityMinutes": 425,
         "targetMinutes": 380,
-        "actualMinutes": 304,
+        "actualMinutes": 296,
         "englishMinutes": 60,
-        "utilization": 0.715,
-        "taskCount": 6,
+        "utilization": 0.696,
+        "taskCount": 5,
         "tracks": [
           "co",
           "ds",
           "english-reading",
           "english-vocabulary",
-          "net",
           "os"
         ],
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "os": 30,
+          "os": 80,
           "ds": 95,
-          "co": 54,
-          "net": 65
+          "co": 61
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 304 / 目标 380（差 76 分钟），仍有 91 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "当天缺分支：net（每支至少 15 分钟的完整内容块）；未达 90%：实排 296 / 目标 380（差 84 分钟），仍有 104 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-08",
@@ -3064,10 +3058,10 @@
         "deductedMinutes": 125,
         "capacityMinutes": 535,
         "targetMinutes": 480,
-        "actualMinutes": 402,
+        "actualMinutes": 396,
         "englishMinutes": 60,
-        "utilization": 0.751,
-        "taskCount": 8,
+        "utilization": 0.74,
+        "taskCount": 7,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -3078,12 +3072,12 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "linear": 30,
+          "linear": 80,
           "probability": 79,
-          "math": 233
+          "math": 177
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 402 / 目标 480（差 78 分钟），仍有 93 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 396 / 目标 480（差 84 分钟），仍有 104 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-09",
@@ -3098,10 +3092,10 @@
         "deductedMinutes": 110,
         "capacityMinutes": 550,
         "targetMinutes": 495,
-        "actualMinutes": 315,
+        "actualMinutes": 425,
         "englishMinutes": 60,
-        "utilization": 0.573,
-        "taskCount": 7,
+        "utilization": 0.773,
+        "taskCount": 8,
         "tracks": [
           "co",
           "ds",
@@ -3113,13 +3107,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "os": 30,
+          "os": 80,
           "ds": 55,
-          "co": 55,
+          "co": 115,
           "net": 115
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 315 / 目标 495（差 180 分钟），仍有 200 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 425 / 目标 495（差 70 分钟），仍有 90 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-10",
@@ -3134,26 +3128,24 @@
         "deductedMinutes": 350,
         "capacityMinutes": 310,
         "targetMinutes": 275,
-        "actualMinutes": 209,
+        "actualMinutes": 203,
         "englishMinutes": 45,
-        "utilization": 0.674,
-        "taskCount": 5,
+        "utilization": 0.655,
+        "taskCount": 4,
         "tracks": [
           "english-reading",
           "english-vocabulary",
           "linear",
-          "math",
           "probability"
         ],
         "trackMinutes": {
           "english-reading": 22,
           "english-vocabulary": 23,
-          "linear": 30,
-          "probability": 78,
-          "math": 56
+          "linear": 80,
+          "probability": 78
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 209 / 目标 275（差 66 分钟），仍有 76 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "当天缺分支：math（每支至少 15 分钟的完整内容块）；未达 90%：实排 203 / 目标 275（差 72 分钟），仍有 87 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-11",
@@ -3168,10 +3160,10 @@
         "deductedMinutes": 110,
         "capacityMinutes": 550,
         "targetMinutes": 495,
-        "actualMinutes": 343,
+        "actualMinutes": 448,
         "englishMinutes": 60,
-        "utilization": 0.624,
-        "taskCount": 7,
+        "utilization": 0.815,
+        "taskCount": 8,
         "tracks": [
           "co",
           "ds",
@@ -3183,13 +3175,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "os": 30,
+          "os": 80,
           "ds": 54,
-          "co": 54,
+          "co": 109,
           "net": 145
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 343 / 目标 495（差 152 分钟），仍有 172 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 448 / 目标 495（差 47 分钟），仍有 62 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-12",
@@ -3204,10 +3196,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 344,
+        "actualMinutes": 446,
         "englishMinutes": 60,
-        "utilization": 0.521,
-        "taskCount": 7,
+        "utilization": 0.676,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -3218,12 +3210,12 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 121,
-          "math": 133
+          "linear": 80,
+          "probability": 61,
+          "math": 245
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 344 / 目标 590（差 246 分钟），仍有 276 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 446 / 目标 590（差 144 分钟），仍有 169 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-13",
@@ -3238,10 +3230,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 527,
+        "actualMinutes": 441,
         "englishMinutes": 60,
-        "utilization": 0.798,
-        "taskCount": 9,
+        "utilization": 0.668,
+        "taskCount": 8,
         "tracks": [
           "co",
           "ds",
@@ -3253,13 +3245,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "os": 30,
+          "os": 80,
           "ds": 132,
-          "co": 190,
+          "co": 54,
           "net": 115
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 527 / 目标 590（差 63 分钟），仍有 88 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 441 / 目标 590（差 149 分钟），仍有 184 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-14",
@@ -3274,10 +3266,10 @@
         "deductedMinutes": 235,
         "capacityMinutes": 425,
         "targetMinutes": 380,
-        "actualMinutes": 253,
+        "actualMinutes": 268,
         "englishMinutes": 60,
-        "utilization": 0.595,
-        "taskCount": 6,
+        "utilization": 0.631,
+        "taskCount": 5,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -3288,12 +3280,12 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 133
+          "linear": 80,
+          "probability": 60,
+          "math": 68
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 253 / 目标 380（差 127 分钟），仍有 137 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 268 / 目标 380（差 112 分钟），仍有 132 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-15",
@@ -3308,26 +3300,28 @@
         "deductedMinutes": 125,
         "capacityMinutes": 535,
         "targetMinutes": 480,
-        "actualMinutes": 329,
+        "actualMinutes": 404,
         "englishMinutes": 60,
-        "utilization": 0.615,
-        "taskCount": 8,
+        "utilization": 0.755,
+        "taskCount": 7,
         "tracks": [
+          "co",
+          "ds",
           "english-reading",
           "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
+          "net",
+          "os"
         ],
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 209
+          "os": 80,
+          "ds": 54,
+          "co": 95,
+          "net": 115
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 329 / 目标 480（差 151 分钟），仍有 166 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
+        "note": "未达 90%：实排 404 / 目标 480（差 76 分钟），仍有 100 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-16",
@@ -3342,28 +3336,26 @@
         "deductedMinutes": 110,
         "capacityMinutes": 550,
         "targetMinutes": 495,
-        "actualMinutes": 384,
+        "actualMinutes": 341,
         "englishMinutes": 60,
-        "utilization": 0.698,
-        "taskCount": 7,
+        "utilization": 0.62,
+        "taskCount": 6,
         "tracks": [
-          "co",
-          "ds",
           "english-reading",
           "english-vocabulary",
-          "net",
-          "os"
+          "linear",
+          "math",
+          "probability"
         ],
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "os": 30,
-          "ds": 54,
-          "co": 95,
-          "net": 145
+          "linear": 80,
+          "probability": 80,
+          "math": 121
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 384 / 目标 495（差 111 分钟），仍有 131 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 341 / 目标 495（差 154 分钟），仍有 179 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-17",
@@ -3378,10 +3370,10 @@
         "deductedMinutes": 350,
         "capacityMinutes": 310,
         "targetMinutes": 275,
-        "actualMinutes": 214,
+        "actualMinutes": 211,
         "englishMinutes": 45,
-        "utilization": 0.69,
-        "taskCount": 6,
+        "utilization": 0.681,
+        "taskCount": 5,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -3393,11 +3385,11 @@
           "english-reading": 22,
           "english-vocabulary": 23,
           "linear": 30,
-          "probability": 30,
-          "math": 109
+          "probability": 80,
+          "math": 56
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 214 / 目标 275（差 61 分钟），仍有 66 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 211 / 目标 275（差 64 分钟），仍有 74 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-18",
@@ -3412,26 +3404,28 @@
         "deductedMinutes": 110,
         "capacityMinutes": 550,
         "targetMinutes": 495,
-        "actualMinutes": 241,
+        "actualMinutes": 425,
         "englishMinutes": 60,
-        "utilization": 0.438,
+        "utilization": 0.773,
         "taskCount": 6,
         "tracks": [
+          "co",
+          "ds",
           "english-reading",
           "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
+          "net",
+          "os"
         ],
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 121
+          "os": 80,
+          "ds": 95,
+          "co": 95,
+          "net": 95
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 241 / 目标 495（差 254 分钟），仍有 274 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
+        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 425 / 目标 495（差 70 分钟），仍有 95 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-19",
@@ -3446,28 +3440,26 @@
         "deductedMinutes": 110,
         "capacityMinutes": 550,
         "targetMinutes": 495,
-        "actualMinutes": 470,
+        "actualMinutes": 332,
         "englishMinutes": 60,
-        "utilization": 0.855,
+        "utilization": 0.604,
         "taskCount": 7,
         "tracks": [
-          "co",
-          "ds",
           "english-reading",
           "english-vocabulary",
-          "net",
-          "os"
+          "linear",
+          "math",
+          "probability"
         ],
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "os": 30,
-          "ds": 95,
-          "co": 95,
-          "net": 190
+          "linear": 30,
+          "probability": 80,
+          "math": 162
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 470 / 目标 495（差 25 分钟），仍有 50 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 332 / 目标 495（差 163 分钟），仍有 178 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-20",
@@ -3482,9 +3474,9 @@
         "deductedMinutes": 450,
         "capacityMinutes": 210,
         "targetMinutes": 185,
-        "actualMinutes": 105,
+        "actualMinutes": 155,
         "englishMinutes": 45,
-        "utilization": 0.5,
+        "utilization": 0.738,
         "taskCount": 4,
         "tracks": [
           "english-reading",
@@ -3496,10 +3488,10 @@
           "english-reading": 22,
           "english-vocabulary": 23,
           "linear": 30,
-          "probability": 30
+          "probability": 80
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "当天缺分支：math（每支至少 15 分钟的完整内容块）；未达 90%：实排 105 / 目标 185（差 80 分钟），仍有 85 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "当天缺分支：math（每支至少 15 分钟的完整内容块）；未达 90%：实排 155 / 目标 185（差 30 分钟），仍有 35 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2026-12-21",
@@ -3514,9 +3506,385 @@
         "deductedMinutes": 235,
         "capacityMinutes": 425,
         "targetMinutes": 380,
+        "actualMinutes": 252,
+        "englishMinutes": 60,
+        "utilization": 0.593,
+        "taskCount": 5,
+        "tracks": [
+          "co",
+          "ds",
+          "english-reading",
+          "english-vocabulary",
+          "os"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "os": 30,
+          "ds": 67,
+          "co": 95
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
+        "note": "当天缺分支：net（每支至少 15 分钟的完整内容块）；未达 90%：实排 252 / 目标 380（差 128 分钟），仍有 148 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-22",
+        "weekday": "周二",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 1,
+        "courseMinutes": 95,
+        "windowMinutes": 660,
+        "bufferMinutes": 30,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 125,
+        "capacityMinutes": 535,
+        "targetMinutes": 480,
+        "actualMinutes": 335,
+        "englishMinutes": 60,
+        "utilization": 0.626,
+        "taskCount": 7,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 80,
+          "math": 165
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 335 / 目标 480（差 145 分钟），仍有 165 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-23",
+        "weekday": "周三",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 1,
+        "courseMinutes": 95,
+        "windowMinutes": 660,
+        "bufferMinutes": 30,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 110,
+        "capacityMinutes": 550,
+        "targetMinutes": 495,
+        "actualMinutes": 335,
+        "englishMinutes": 60,
+        "utilization": 0.609,
+        "taskCount": 7,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 80,
+          "math": 165
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 335 / 目标 495（差 160 分钟），仍有 175 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-24",
+        "weekday": "周四",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 3,
+        "courseMinutes": 285,
+        "windowMinutes": 660,
+        "bufferMinutes": 80,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 350,
+        "capacityMinutes": 310,
+        "targetMinutes": 275,
+        "actualMinutes": 141,
+        "englishMinutes": 45,
+        "utilization": 0.455,
+        "taskCount": 4,
+        "tracks": [
+          "ds",
+          "english-reading",
+          "english-vocabulary",
+          "os"
+        ],
+        "trackMinutes": {
+          "english-reading": 22,
+          "english-vocabulary": 23,
+          "os": 30,
+          "ds": 66
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
+        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 141 / 目标 275（差 134 分钟），仍有 149 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-25",
+        "weekday": "周五",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 1,
+        "courseMinutes": 95,
+        "windowMinutes": 660,
+        "bufferMinutes": 30,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 110,
+        "capacityMinutes": 550,
+        "targetMinutes": 495,
+        "actualMinutes": 344,
+        "englishMinutes": 60,
+        "utilization": 0.625,
+        "taskCount": 7,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 80,
+          "math": 174
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 344 / 目标 495（差 151 分钟），仍有 166 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-26",
+        "weekday": "周六",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 1,
+        "courseMinutes": 95,
+        "windowMinutes": 660,
+        "bufferMinutes": 30,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 110,
+        "capacityMinutes": 550,
+        "targetMinutes": 495,
+        "actualMinutes": 303,
+        "englishMinutes": 60,
+        "utilization": 0.551,
+        "taskCount": 6,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 80,
+          "math": 133
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 303 / 目标 495（差 192 分钟），仍有 212 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-27",
+        "weekday": "周日",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 531,
+        "englishMinutes": 60,
+        "utilization": 0.805,
+        "taskCount": 8,
+        "tracks": [
+          "co",
+          "ds",
+          "english-reading",
+          "english-vocabulary",
+          "net",
+          "os"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "os": 30,
+          "ds": 95,
+          "co": 156,
+          "net": 190
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
+        "note": "未达 90%：实排 531 / 目标 590（差 59 分钟），仍有 89 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-28",
+        "weekday": "周一",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 2,
+        "courseMinutes": 190,
+        "windowMinutes": 660,
+        "bufferMinutes": 60,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 235,
+        "capacityMinutes": 425,
+        "targetMinutes": 380,
+        "actualMinutes": 250,
+        "englishMinutes": 60,
+        "utilization": 0.588,
+        "taskCount": 5,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 80,
+          "math": 80
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 250 / 目标 380（差 130 分钟），仍有 145 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-29",
+        "weekday": "周二",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 1,
+        "courseMinutes": 95,
+        "windowMinutes": 660,
+        "bufferMinutes": 30,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 125,
+        "capacityMinutes": 535,
+        "targetMinutes": 480,
+        "actualMinutes": 291,
+        "englishMinutes": 60,
+        "utilization": 0.544,
+        "taskCount": 6,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 80,
+          "math": 121
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 291 / 目标 480（差 189 分钟），仍有 219 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-30",
+        "weekday": "周三",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 1,
+        "courseMinutes": 95,
+        "windowMinutes": 660,
+        "bufferMinutes": 30,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 110,
+        "capacityMinutes": 550,
+        "targetMinutes": 495,
+        "actualMinutes": 405,
+        "englishMinutes": 60,
+        "utilization": 0.736,
+        "taskCount": 7,
+        "tracks": [
+          "co",
+          "ds",
+          "english-reading",
+          "english-vocabulary",
+          "net",
+          "os"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "os": 30,
+          "ds": 95,
+          "co": 60,
+          "net": 160
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
+        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 405 / 目标 495（差 90 分钟），仍有 110 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2026-12-31",
+        "weekday": "周四",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 3,
+        "courseMinutes": 285,
+        "windowMinutes": 660,
+        "bufferMinutes": 80,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 350,
+        "capacityMinutes": 310,
+        "targetMinutes": 275,
+        "actualMinutes": 161,
+        "englishMinutes": 45,
+        "utilization": 0.519,
+        "taskCount": 5,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 22,
+          "english-vocabulary": 23,
+          "linear": 30,
+          "probability": 30,
+          "math": 56
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 161 / 目标 275（差 114 分钟），仍有 124 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-01",
+        "weekday": "周五",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
         "actualMinutes": 241,
         "englishMinutes": 60,
-        "utilization": 0.567,
+        "utilization": 0.365,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -3533,387 +3901,7 @@
           "math": 121
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 241 / 目标 380（差 139 分钟），仍有 149 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-22",
-        "weekday": "周二",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 1,
-        "courseMinutes": 95,
-        "windowMinutes": 660,
-        "bufferMinutes": 30,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 125,
-        "capacityMinutes": 535,
-        "targetMinutes": 480,
-        "actualMinutes": 438,
-        "englishMinutes": 60,
-        "utilization": 0.819,
-        "taskCount": 8,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "net",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "os": 30,
-          "ds": 67,
-          "co": 121,
-          "net": 160
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 438 / 目标 480（差 42 分钟），仍有 60 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-23",
-        "weekday": "周三",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 1,
-        "courseMinutes": 95,
-        "windowMinutes": 660,
-        "bufferMinutes": 30,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 110,
-        "capacityMinutes": 550,
-        "targetMinutes": 495,
-        "actualMinutes": 338,
-        "englishMinutes": 60,
-        "utilization": 0.615,
-        "taskCount": 8,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 218
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 338 / 目标 495（差 157 分钟），仍有 167 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-24",
-        "weekday": "周四",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 3,
-        "courseMinutes": 285,
-        "windowMinutes": 660,
-        "bufferMinutes": 80,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 350,
-        "capacityMinutes": 310,
-        "targetMinutes": 275,
-        "actualMinutes": 173,
-        "englishMinutes": 45,
-        "utilization": 0.558,
-        "taskCount": 5,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 22,
-          "english-vocabulary": 23,
-          "linear": 30,
-          "probability": 30,
-          "math": 68
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 173 / 目标 275（差 102 分钟），仍有 112 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-25",
-        "weekday": "周五",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 1,
-        "courseMinutes": 95,
-        "windowMinutes": 660,
-        "bufferMinutes": 30,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 110,
-        "capacityMinutes": 550,
-        "targetMinutes": 495,
-        "actualMinutes": 457,
-        "englishMinutes": 60,
-        "utilization": 0.831,
-        "taskCount": 8,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "net",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "os": 30,
-          "co": 61,
-          "ds": 161,
-          "net": 145
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年计算机组成原理考·计算机组成原理",
-        "note": "未达 90%：实排 457 / 目标 495（差 38 分钟），仍有 53 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-26",
-        "weekday": "周六",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 1,
-        "courseMinutes": 95,
-        "windowMinutes": 660,
-        "bufferMinutes": 30,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 110,
-        "capacityMinutes": 550,
-        "targetMinutes": 495,
-        "actualMinutes": 330,
-        "englishMinutes": 60,
-        "utilization": 0.6,
-        "taskCount": 7,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 210
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 330 / 目标 495（差 165 分钟），仍有 180 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-27",
-        "weekday": "周日",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 353,
-        "englishMinutes": 60,
-        "utilization": 0.535,
-        "taskCount": 8,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 233
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 353 / 目标 590（差 237 分钟），仍有 262 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-28",
-        "weekday": "周一",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 2,
-        "courseMinutes": 190,
-        "windowMinutes": 660,
-        "bufferMinutes": 60,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 235,
-        "capacityMinutes": 425,
-        "targetMinutes": 380,
-        "actualMinutes": 306,
-        "englishMinutes": 60,
-        "utilization": 0.72,
-        "taskCount": 6,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "net",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "os": 30,
-          "ds": 95,
-          "co": 60,
-          "net": 61
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
-        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 306 / 目标 380（差 74 分钟），仍有 89 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-29",
-        "weekday": "周二",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 1,
-        "courseMinutes": 95,
-        "windowMinutes": 660,
-        "bufferMinutes": 30,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 125,
-        "capacityMinutes": 535,
-        "targetMinutes": 480,
-        "actualMinutes": 297,
-        "englishMinutes": 60,
-        "utilization": 0.555,
-        "taskCount": 7,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 177
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 297 / 目标 480（差 183 分钟），仍有 203 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-30",
-        "weekday": "周三",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 1,
-        "courseMinutes": 95,
-        "windowMinutes": 660,
-        "bufferMinutes": 30,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 110,
-        "capacityMinutes": 550,
-        "targetMinutes": 495,
-        "actualMinutes": 297,
-        "englishMinutes": 60,
-        "utilization": 0.54,
-        "taskCount": 7,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 177
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 297 / 目标 495（差 198 分钟），仍有 213 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2026-12-31",
-        "weekday": "周四",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 3,
-        "courseMinutes": 285,
-        "windowMinutes": 660,
-        "bufferMinutes": 80,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 350,
-        "capacityMinutes": 310,
-        "targetMinutes": 275,
-        "actualMinutes": 200,
-        "englishMinutes": 45,
-        "utilization": 0.645,
-        "taskCount": 5,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 22,
-          "english-vocabulary": 23,
-          "ds": 30,
-          "os": 30,
-          "co": 95
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年数据结构考研复习·数据结构；王道《2027年操作系统考研复习·操作系统",
-        "note": "当天缺分支：net（每支至少 15 分钟的完整内容块）；未达 90%：实排 200 / 目标 275（差 75 分钟），仍有 85 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-01",
-        "weekday": "周五",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 362,
-        "englishMinutes": 60,
-        "utilization": 0.548,
-        "taskCount": 8,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 242
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 362 / 目标 590（差 228 分钟），仍有 253 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 241 / 目标 590（差 349 分钟），仍有 384 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-02",
@@ -3928,240 +3916,32 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 350,
+        "actualMinutes": 436,
         "englishMinutes": 60,
-        "utilization": 0.53,
+        "utilization": 0.661,
         "taskCount": 8,
         "tracks": [
+          "co",
+          "ds",
           "english-reading",
           "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
+          "net",
+          "os"
         ],
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 230
+          "ds": 80,
+          "os": 30,
+          "co": 121,
+          "net": 145
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 350 / 目标 590（差 240 分钟），仍有 265 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年数据结构考研复习·数据结构；王道《2027年操作系统考研复习·操作系统",
+        "note": "未达 90%：实排 436 / 目标 590（差 154 分钟），仍有 184 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-03",
         "weekday": "周日",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 325,
-        "englishMinutes": 60,
-        "utilization": 0.492,
-        "taskCount": 8,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "net",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "co": 30,
-          "ds": 30,
-          "os": 30,
-          "net": 175
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年数据结构考研复习·数据结构",
-        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 325 / 目标 590（差 265 分钟），仍有 295 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-04",
-        "weekday": "周一",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 374,
-        "englishMinutes": 60,
-        "utilization": 0.567,
-        "taskCount": 8,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 254
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 374 / 目标 590（差 216 分钟），仍有 241 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-05",
-        "weekday": "周二",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 321,
-        "englishMinutes": 60,
-        "utilization": 0.486,
-        "taskCount": 7,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 201
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 321 / 目标 590（差 269 分钟），仍有 299 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-06",
-        "weekday": "周三",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 265,
-        "englishMinutes": 60,
-        "utilization": 0.402,
-        "taskCount": 7,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "net",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "co": 30,
-          "ds": 30,
-          "os": 30,
-          "net": 115
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 265 / 目标 590（差 325 分钟），仍有 360 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-07",
-        "weekday": "周四",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 309,
-        "englishMinutes": 60,
-        "utilization": 0.468,
-        "taskCount": 7,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "linear": 30,
-          "probability": 30,
-          "math": 189
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 309 / 目标 590（差 281 分钟），仍有 311 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-08",
-        "weekday": "周五",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 265,
-        "englishMinutes": 60,
-        "utilization": 0.402,
-        "taskCount": 7,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "net",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "co": 30,
-          "ds": 30,
-          "os": 30,
-          "net": 115
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 265 / 目标 590（差 325 分钟），仍有 360 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-09",
-        "weekday": "周六",
         "dayKind": "数学日",
         "dayKindCode": "math",
         "courseCount": 0,
@@ -4194,6 +3974,214 @@
         "note": "未达 90%：实排 297 / 目标 590（差 293 分钟），仍有 323 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
+        "date": "2027-01-04",
+        "weekday": "周一",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 297,
+        "englishMinutes": 60,
+        "utilization": 0.45,
+        "taskCount": 7,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 30,
+          "math": 177
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 297 / 目标 590（差 293 分钟），仍有 323 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-05",
+        "weekday": "周二",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 386,
+        "englishMinutes": 60,
+        "utilization": 0.585,
+        "taskCount": 7,
+        "tracks": [
+          "co",
+          "ds",
+          "english-reading",
+          "english-vocabulary",
+          "net",
+          "os"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "ds": 80,
+          "os": 30,
+          "co": 95,
+          "net": 121
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年数据结构考研复习·数据结构；王道《2027年操作系统考研复习·操作系统",
+        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 386 / 目标 590（差 204 分钟），仍有 239 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-06",
+        "weekday": "周三",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 362,
+        "englishMinutes": 60,
+        "utilization": 0.548,
+        "taskCount": 8,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 30,
+          "math": 242
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 362 / 目标 590（差 228 分钟），仍有 253 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-07",
+        "weekday": "周四",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 350,
+        "englishMinutes": 60,
+        "utilization": 0.53,
+        "taskCount": 8,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 30,
+          "math": 230
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 350 / 目标 590（差 240 分钟），仍有 265 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-08",
+        "weekday": "周五",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 365,
+        "englishMinutes": 60,
+        "utilization": 0.553,
+        "taskCount": 7,
+        "tracks": [
+          "co",
+          "ds",
+          "english-reading",
+          "english-vocabulary",
+          "net",
+          "os"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "co": 80,
+          "ds": 80,
+          "os": 30,
+          "net": 115
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年数据结构考研复习·数据结构",
+        "note": "未达 90%：实排 365 / 目标 590（差 225 分钟），仍有 260 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-09",
+        "weekday": "周六",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 374,
+        "englishMinutes": 60,
+        "utilization": 0.567,
+        "taskCount": 8,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 30,
+          "math": 254
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 374 / 目标 590（差 216 分钟），仍有 241 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
         "date": "2027-01-10",
         "weekday": "周日",
         "dayKind": "408日",
@@ -4206,10 +4194,44 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 360,
+        "actualMinutes": 321,
         "englishMinutes": 60,
-        "utilization": 0.545,
-        "taskCount": 8,
+        "utilization": 0.486,
+        "taskCount": 7,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 30,
+          "math": 201
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 321 / 目标 590（差 269 分钟），仍有 299 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-11",
+        "weekday": "周一",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 365,
+        "englishMinutes": 60,
+        "utilization": 0.553,
+        "taskCount": 7,
         "tracks": [
           "co",
           "ds",
@@ -4221,19 +4243,159 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "ds": 30,
+          "co": 80,
+          "ds": 80,
           "os": 30,
-          "net": 210
+          "net": 115
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年数据结构考研复习·数据结构",
-        "note": "未达 90%：实排 360 / 目标 590（差 230 分钟），仍有 260 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 365 / 目标 590（差 225 分钟），仍有 260 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
-        "date": "2027-01-11",
-        "weekday": "周一",
+        "date": "2027-01-12",
+        "weekday": "周二",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 309,
+        "englishMinutes": 60,
+        "utilization": 0.468,
+        "taskCount": 7,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 30,
+          "math": 189
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 309 / 目标 590（差 281 分钟），仍有 311 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-13",
+        "weekday": "周三",
         "dayKind": "数学日",
         "dayKindCode": "math",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 297,
+        "englishMinutes": 60,
+        "utilization": 0.45,
+        "taskCount": 7,
+        "tracks": [
+          "english-reading",
+          "english-vocabulary",
+          "linear",
+          "math",
+          "probability"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "linear": 30,
+          "probability": 30,
+          "math": 177
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 297 / 目标 590（差 293 分钟），仍有 323 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-14",
+        "weekday": "周四",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 365,
+        "englishMinutes": 60,
+        "utilization": 0.553,
+        "taskCount": 7,
+        "tracks": [
+          "co",
+          "ds",
+          "english-reading",
+          "english-vocabulary",
+          "net",
+          "os"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "co": 80,
+          "ds": 80,
+          "os": 30,
+          "net": 115
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年数据结构考研复习·数据结构",
+        "note": "未达 90%：实排 365 / 目标 590（差 225 分钟），仍有 260 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-15",
+        "weekday": "周五",
+        "dayKind": "数学日",
+        "dayKindCode": "math",
+        "courseCount": 0,
+        "courseMinutes": 0,
+        "windowMinutes": 660,
+        "bufferMinutes": 0,
+        "lifeAndRestMinutes": 0,
+        "deductedMinutes": 0,
+        "capacityMinutes": 660,
+        "targetMinutes": 590,
+        "actualMinutes": 365,
+        "englishMinutes": 60,
+        "utilization": 0.553,
+        "taskCount": 7,
+        "tracks": [
+          "co",
+          "ds",
+          "english-reading",
+          "english-vocabulary",
+          "net",
+          "os"
+        ],
+        "trackMinutes": {
+          "english-reading": 30,
+          "english-vocabulary": 30,
+          "co": 80,
+          "ds": 80,
+          "os": 30,
+          "net": 115
+        },
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年数据结构考研复习·数据结构",
+        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 365 / 目标 590（差 225 分钟），仍有 260 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+      },
+      {
+        "date": "2027-01-16",
+        "weekday": "周六",
+        "dayKind": "408日",
+        "dayKindCode": "cs",
         "courseCount": 0,
         "courseMinutes": 0,
         "windowMinutes": 660,
@@ -4261,183 +4423,7 @@
           "math": 165
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
-        "note": "未达 90%：实排 285 / 目标 590（差 305 分钟），仍有 335 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-12",
-        "weekday": "周二",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 180,
-        "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "net",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 450 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-13",
-        "weekday": "周三",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 150,
-        "englishMinutes": 60,
-        "utilization": 0.227,
-        "taskCount": 5,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 480 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-14",
-        "weekday": "周四",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 180,
-        "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "net",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 450 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-15",
-        "weekday": "周五",
-        "dayKind": "数学日",
-        "dayKindCode": "math",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 150,
-        "englishMinutes": 60,
-        "utilization": 0.227,
-        "taskCount": 5,
-        "tracks": [
-          "english-reading",
-          "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 480 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
-      },
-      {
-        "date": "2027-01-16",
-        "weekday": "周六",
-        "dayKind": "408日",
-        "dayKindCode": "cs",
-        "courseCount": 0,
-        "courseMinutes": 0,
-        "windowMinutes": 660,
-        "bufferMinutes": 0,
-        "lifeAndRestMinutes": 0,
-        "deductedMinutes": 0,
-        "capacityMinutes": 660,
-        "targetMinutes": 590,
-        "actualMinutes": 180,
-        "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
-        "tracks": [
-          "co",
-          "ds",
-          "english-reading",
-          "english-vocabulary",
-          "net",
-          "os"
-        ],
-        "trackMinutes": {
-          "english-reading": 30,
-          "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30
-        },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 450 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "当天缺分支：co、net、ds、os（每支至少 15 分钟的完整内容块）；未达 90%：实排 285 / 目标 590（差 305 分钟），仍有 335 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-17",
@@ -4452,26 +4438,28 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 150,
+        "actualMinutes": 345,
         "englishMinutes": 60,
-        "utilization": 0.227,
-        "taskCount": 5,
+        "utilization": 0.523,
+        "taskCount": 6,
         "tracks": [
+          "co",
+          "ds",
           "english-reading",
           "english-vocabulary",
-          "linear",
-          "math",
-          "probability"
+          "net",
+          "os"
         ],
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30
+          "co": 80,
+          "ds": 80,
+          "os": 30,
+          "net": 95
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 480 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年数据结构考研复习·数据结构",
+        "note": "当天缺分支：math、linear、probability（每支至少 15 分钟的完整内容块）；未达 90%：实排 345 / 目标 590（差 245 分钟），仍有 285 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-18",
@@ -4486,10 +4474,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 475,
         "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
+        "utilization": 0.72,
+        "taskCount": 8,
         "tracks": [
           "co",
           "ds",
@@ -4501,13 +4489,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30
+          "os": 15,
+          "co": 80,
+          "ds": 160,
+          "net": 160
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 450 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年计算机组成原理考·计算机组成原理",
+        "note": "未达 90%：实排 475 / 目标 590（差 115 分钟），仍有 145 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-19",
@@ -4522,10 +4510,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 150,
+        "actualMinutes": 410,
         "englishMinutes": 60,
-        "utilization": 0.227,
-        "taskCount": 5,
+        "utilization": 0.621,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -4536,12 +4524,12 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30
+          "linear": 15,
+          "probability": 15,
+          "math": 320
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 480 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 410 / 目标 590（差 180 分钟），仍有 205 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-20",
@@ -4556,10 +4544,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 472,
         "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
+        "utilization": 0.715,
+        "taskCount": 8,
         "tracks": [
           "co",
           "ds",
@@ -4571,13 +4559,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30
+          "os": 15,
+          "co": 80,
+          "ds": 157,
+          "net": 160
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 450 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年计算机组成原理考·计算机组成原理",
+        "note": "未达 90%：实排 472 / 目标 590（差 118 分钟），仍有 148 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-21",
@@ -4592,10 +4580,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 150,
+        "actualMinutes": 410,
         "englishMinutes": 60,
-        "utilization": 0.227,
-        "taskCount": 5,
+        "utilization": 0.621,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -4606,12 +4594,12 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30
+          "linear": 15,
+          "probability": 15,
+          "math": 320
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 480 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 410 / 目标 590（差 180 分钟），仍有 205 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-22",
@@ -4626,10 +4614,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 475,
         "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
+        "utilization": 0.72,
+        "taskCount": 8,
         "tracks": [
           "co",
           "ds",
@@ -4641,13 +4629,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30
+          "os": 15,
+          "co": 80,
+          "ds": 160,
+          "net": 160
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 450 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年计算机组成原理考·计算机组成原理",
+        "note": "未达 90%：实排 475 / 目标 590（差 115 分钟），仍有 145 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-23",
@@ -4662,10 +4650,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 150,
+        "actualMinutes": 410,
         "englishMinutes": 60,
-        "utilization": 0.227,
-        "taskCount": 5,
+        "utilization": 0.621,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -4676,12 +4664,12 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30
+          "linear": 15,
+          "probability": 15,
+          "math": 320
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 480 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 410 / 目标 590（差 180 分钟），仍有 205 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-24",
@@ -4696,10 +4684,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 475,
         "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
+        "utilization": 0.72,
+        "taskCount": 8,
         "tracks": [
           "co",
           "ds",
@@ -4711,13 +4699,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30
+          "os": 15,
+          "ds": 80,
+          "co": 160,
+          "net": 160
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 450 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年数据结构考研复习·数据结构",
+        "note": "未达 90%：实排 475 / 目标 590（差 115 分钟），仍有 145 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-25",
@@ -4732,10 +4720,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 229,
+        "actualMinutes": 409,
         "englishMinutes": 60,
-        "utilization": 0.347,
-        "taskCount": 6,
+        "utilization": 0.62,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -4747,13 +4735,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 240,
           "politics": 79
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·数学预备知识；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 229 / 目标 590（差 361 分钟），仍有 396 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 409 / 目标 590（差 181 分钟），仍有 206 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-26",
@@ -4768,10 +4756,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 258,
+        "actualMinutes": 473,
         "englishMinutes": 60,
-        "utilization": 0.391,
-        "taskCount": 7,
+        "utilization": 0.717,
+        "taskCount": 8,
         "tracks": [
           "co",
           "ds",
@@ -4784,14 +4772,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "os": 15,
+          "co": 80,
+          "ds": 80,
+          "net": 160,
           "politics": 78
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 258 / 目标 590（差 332 分钟），仍有 367 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年操作系统考研复习·操作系统；王道《2027年计算机组成原理考·计算机组成原理",
+        "note": "未达 90%：实排 473 / 目标 590（差 117 分钟），仍有 147 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-27",
@@ -4806,10 +4794,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 229,
+        "actualMinutes": 409,
         "englishMinutes": 60,
-        "utilization": 0.347,
-        "taskCount": 6,
+        "utilization": 0.62,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -4821,13 +4809,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 240,
           "politics": 79
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 函数、极限与连；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 229 / 目标 590（差 361 分钟），仍有 396 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 409 / 目标 590（差 181 分钟），仍有 206 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-28",
@@ -4842,9 +4830,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 258,
+        "actualMinutes": 328,
         "englishMinutes": 60,
-        "utilization": 0.391,
+        "utilization": 0.497,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -4858,14 +4846,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "os": 15,
+          "net": 80,
+          "ds": 80,
           "politics": 78
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 258 / 目标 590（差 332 分钟），仍有 367 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年操作系统考研复习·操作系统",
+        "note": "未达 90%：实排 328 / 目标 590（差 262 分钟），仍有 297 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-29",
@@ -4880,10 +4868,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 229,
+        "actualMinutes": 409,
         "englishMinutes": 60,
-        "utilization": 0.347,
-        "taskCount": 6,
+        "utilization": 0.62,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -4895,13 +4883,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 240,
           "politics": 79
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 函数、极限与连；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 229 / 目标 590（差 361 分钟），仍有 396 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 409 / 目标 590（差 181 分钟），仍有 206 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-30",
@@ -4916,9 +4904,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 258,
+        "actualMinutes": 198,
         "englishMinutes": 60,
-        "utilization": 0.391,
+        "utilization": 0.3,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -4932,14 +4920,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 78
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 258 / 目标 590（差 332 分钟），仍有 367 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 198 / 目标 590（差 392 分钟），仍有 427 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-01-31",
@@ -4954,10 +4942,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 229,
+        "actualMinutes": 409,
         "englishMinutes": 60,
-        "utilization": 0.347,
-        "taskCount": 6,
+        "utilization": 0.62,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -4969,13 +4957,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 240,
           "politics": 79
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 函数、极限与连；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 229 / 目标 590（差 361 分钟），仍有 396 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 409 / 目标 590（差 181 分钟），仍有 206 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-01",
@@ -4990,9 +4978,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 258,
+        "actualMinutes": 198,
         "englishMinutes": 60,
-        "utilization": 0.391,
+        "utilization": 0.3,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5006,14 +4994,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 78
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 258 / 目标 590（差 332 分钟），仍有 367 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 198 / 目标 590（差 392 分钟），仍有 427 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-02",
@@ -5028,10 +5016,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 223,
+        "actualMinutes": 480,
         "englishMinutes": 60,
-        "utilization": 0.338,
-        "taskCount": 6,
+        "utilization": 0.727,
+        "taskCount": 9,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -5043,13 +5031,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 317,
           "politics": 73
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 函数、极限与连；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 223 / 目标 590（差 367 分钟），仍有 402 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 480 / 目标 590（差 110 分钟），仍有 135 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-03",
@@ -5064,9 +5052,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 252,
+        "actualMinutes": 192,
         "englishMinutes": 60,
-        "utilization": 0.382,
+        "utilization": 0.291,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5080,14 +5068,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 72
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 252 / 目标 590（差 338 分钟），仍有 373 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 192 / 目标 590（差 398 分钟），仍有 433 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-04",
@@ -5102,10 +5090,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 229,
+        "actualMinutes": 409,
         "englishMinutes": 60,
-        "utilization": 0.347,
-        "taskCount": 6,
+        "utilization": 0.62,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -5117,13 +5105,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 240,
           "politics": 79
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 函数、极限与连；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 229 / 目标 590（差 361 分钟），仍有 396 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 409 / 目标 590（差 181 分钟），仍有 206 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-05",
@@ -5138,9 +5126,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 258,
+        "actualMinutes": 198,
         "englishMinutes": 60,
-        "utilization": 0.391,
+        "utilization": 0.3,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5154,14 +5142,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 78
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 258 / 目标 590（差 332 分钟），仍有 367 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 198 / 目标 590（差 392 分钟），仍有 427 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-06",
@@ -5176,10 +5164,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 245,
+        "actualMinutes": 425,
         "englishMinutes": 60,
-        "utilization": 0.371,
-        "taskCount": 6,
+        "utilization": 0.644,
+        "taskCount": 8,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -5191,13 +5179,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 240,
           "politics": 95
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 245 / 目标 590（差 345 分钟），仍有 380 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 425 / 目标 590（差 165 分钟），仍有 190 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-07",
@@ -5212,9 +5200,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5228,14 +5216,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-08",
@@ -5250,10 +5238,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 440,
         "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
+        "utilization": 0.667,
+        "taskCount": 9,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -5265,13 +5253,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 320,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 440 / 目标 590（差 150 分钟），仍有 170 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-09",
@@ -5286,9 +5274,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5302,14 +5290,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-10",
@@ -5324,10 +5312,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 440,
         "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
+        "utilization": 0.667,
+        "taskCount": 9,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -5339,13 +5327,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 320,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 440 / 目标 590（差 150 分钟），仍有 170 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-11",
@@ -5360,9 +5348,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5376,14 +5364,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-12",
@@ -5398,10 +5386,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 440,
         "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
+        "utilization": 0.667,
+        "taskCount": 9,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -5413,13 +5401,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 320,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 440 / 目标 590（差 150 分钟），仍有 170 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-13",
@@ -5434,9 +5422,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5450,14 +5438,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-14",
@@ -5472,10 +5460,10 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 280,
         "englishMinutes": 60,
-        "utilization": 0.273,
-        "taskCount": 6,
+        "utilization": 0.424,
+        "taskCount": 7,
         "tracks": [
           "english-reading",
           "english-vocabulary",
@@ -5487,13 +5475,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "linear": 15,
+          "probability": 15,
+          "math": 160,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·线性代数分册》·线性代数；张宇《基础30讲·概率论与数理统·概率论与数理统计",
+        "note": "未达 90%：实排 280 / 目标 590（差 310 分钟），仍有 340 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-15",
@@ -5508,9 +5496,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5524,14 +5512,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-16",
@@ -5546,9 +5534,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -5561,13 +5549,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-17",
@@ -5582,9 +5570,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5598,14 +5586,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-18",
@@ -5620,9 +5608,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -5635,13 +5623,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-19",
@@ -5656,9 +5644,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5672,14 +5660,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-20",
@@ -5694,9 +5682,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -5709,13 +5697,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-21",
@@ -5730,9 +5718,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5746,14 +5734,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-22",
@@ -5768,9 +5756,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -5783,13 +5771,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数微分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-23",
@@ -5804,9 +5792,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5820,14 +5808,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-24",
@@ -5842,9 +5830,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -5857,13 +5845,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数积分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-25",
@@ -5878,9 +5866,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5894,14 +5882,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-26",
@@ -5916,9 +5904,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -5931,13 +5919,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数积分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-27",
@@ -5952,9 +5940,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -5968,14 +5956,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-02-28",
@@ -5990,9 +5978,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6005,13 +5993,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数积分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-01",
@@ -6026,9 +6014,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6042,14 +6030,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-02",
@@ -6064,9 +6052,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6079,13 +6067,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数积分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-03",
@@ -6100,9 +6088,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6116,14 +6104,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-04",
@@ -6138,9 +6126,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6153,13 +6141,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数积分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-05",
@@ -6174,9 +6162,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6190,14 +6178,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-06",
@@ -6212,9 +6200,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6227,13 +6215,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数积分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-07",
@@ -6248,9 +6236,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6264,14 +6252,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-08",
@@ -6286,9 +6274,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6301,13 +6289,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 一元函数积分学；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-09",
@@ -6322,9 +6310,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6338,14 +6326,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-10",
@@ -6360,9 +6348,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6375,13 +6363,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 微分方程；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-11",
@@ -6396,9 +6384,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6412,14 +6400,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-12",
@@ -6434,9 +6422,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6449,13 +6437,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 微分方程；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-13",
@@ -6470,9 +6458,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6486,14 +6474,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-14",
@@ -6508,9 +6496,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6523,13 +6511,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 微分方程；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-15",
@@ -6544,9 +6532,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6560,14 +6548,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-16",
@@ -6582,9 +6570,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6597,13 +6585,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 空间与多元微分；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-17",
@@ -6618,9 +6606,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6634,14 +6622,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-18",
@@ -6656,9 +6644,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6671,13 +6659,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 空间与多元微分；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-19",
@@ -6692,9 +6680,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6708,14 +6696,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-20",
@@ -6730,9 +6718,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6745,13 +6733,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 空间与多元微分；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-21",
@@ -6766,9 +6754,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6782,14 +6770,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-22",
@@ -6804,9 +6792,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6819,13 +6807,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 空间与多元微分；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-23",
@@ -6840,9 +6828,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6856,14 +6844,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-24",
@@ -6878,9 +6866,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6893,13 +6881,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 空间与多元微分；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-25",
@@ -6914,9 +6902,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -6930,14 +6918,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-26",
@@ -6952,9 +6940,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -6967,13 +6955,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 空间与多元微分；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-27",
@@ -6988,9 +6976,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -7004,14 +6992,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-28",
@@ -7026,9 +7014,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -7041,13 +7029,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 重积分与场积分；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-29",
@@ -7062,9 +7050,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -7078,14 +7066,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-30",
@@ -7100,9 +7088,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 180,
+        "actualMinutes": 135,
         "englishMinutes": 60,
-        "utilization": 0.273,
+        "utilization": 0.205,
         "taskCount": 6,
         "tracks": [
           "english-reading",
@@ -7115,13 +7103,13 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "math": 30,
-          "linear": 30,
-          "probability": 30,
+          "math": 15,
+          "linear": 15,
+          "probability": 15,
           "politics": 30
         },
-        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 重积分与场积分；张宇《基础30讲·线性代数分册》·线性代数",
-        "note": "未达 90%：实排 180 / 目标 590（差 410 分钟），仍有 445 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；张宇《基础30讲·高等数学分册》·高等数学 · 无穷级数；张宇《基础30讲·线性代数分册》·线性代数",
+        "note": "未达 90%：实排 135 / 目标 590（差 455 分钟），仍有 490 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       },
       {
         "date": "2027-03-31",
@@ -7136,9 +7124,9 @@
         "deductedMinutes": 0,
         "capacityMinutes": 660,
         "targetMinutes": 590,
-        "actualMinutes": 210,
+        "actualMinutes": 150,
         "englishMinutes": 60,
-        "utilization": 0.318,
+        "utilization": 0.227,
         "taskCount": 7,
         "tracks": [
           "co",
@@ -7152,14 +7140,14 @@
         "trackMinutes": {
           "english-reading": 30,
           "english-vocabulary": 30,
-          "co": 30,
-          "net": 30,
-          "ds": 30,
-          "os": 30,
+          "co": 15,
+          "net": 15,
+          "ds": 15,
+          "os": 15,
           "politics": 30
         },
         "materialSummary": "张剑黄皮书·英语一历年真题解析（·英语一；张剑黄皮书·英语一历年真题解析（·英语；王道《2027年计算机组成原理考·计算机组成原理；王道《2027年计算机网络考研复·计算机网络",
-        "note": "未达 90%：实排 210 / 目标 590（差 380 分钟），仍有 415 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
+        "note": "未达 90%：实排 150 / 目标 590（差 440 分钟），仍有 475 分钟的 ≥15 分钟空档未排 —— 属排程缺陷或块长约束待查"
       }
     ]
   },
