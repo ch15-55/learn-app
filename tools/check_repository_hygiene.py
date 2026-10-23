@@ -26,8 +26,6 @@ def check(root: Path, verify_apk: bool = False) -> dict:
     else:
         version, code = current[1], int(current[2])
         readme = texts.get("README.md", "")
-        if not re.search(rf"\*\*{re.escape(version)} / versionCode {code}\*\*", readme):
-            errors.append("README.md: current version differs")
         for name in ("AGENTS.md", "GIT_WORKFLOW.md"):
             if "VERSIONING.md" not in texts.get(name, ""):
                 errors.append(f"{name}: missing version authority link")
@@ -40,10 +38,15 @@ def check(root: Path, verify_apk: bool = False) -> dict:
             errors.append("source version differs from VERSIONING.md")
         try:
             manifest = json.loads(texts.get("dist/manifest.json", ""))
-            # A source version may be ahead of the last real release. README must
-            # then identify the actual release, never mutate manifest to pass.
-            if (manifest.get("version"), manifest.get("versionCode")) != (version, code):
-                errors.append("release and source differ: explicitly update documentation policy before release")
+            release_v, release_c = manifest.get("version"), manifest.get("versionCode")
+            if not re.search(rf"\*\*{re.escape(str(release_v))} / versionCode {release_c}\*\*", readme):
+                errors.append("README.md: actual release version differs")
+            # Allow an explicit source development version without inventing a
+            # new release or blocking its pre-build checkpoint.
+            if (release_v, release_c) != (version, code):
+                marker = f"未发布源码：{version} / versionCode {code}"
+                if marker not in readme:
+                    errors.append("README.md: missing distinct unpublished source version")
             if manifest.get("sha256") not in readme:
                 errors.append("README.md: release hash differs")
             if f'{manifest.get("bytes", 0):,}' not in readme:

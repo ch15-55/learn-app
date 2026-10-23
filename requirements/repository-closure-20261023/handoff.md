@@ -11,11 +11,11 @@
 | 已有未提交工作 | 核对周末课程所有权表后，13文件checkpoint `a8e04253d49de8b2867ee8831f5e156802c51f5b`，已推origin且SHA相同，标明未交付。此后MiniMax继续写入的新改动不在该快照内。 |
 | 规则上下文 | AGENTS、AGENT_EXECUTION、GIT_WORKFLOW、VERSIONING从551行减至169行（69.3%）；最近三版保留，2.0.17及以前详情移入`requirements/history/version-history-through-2.0.17.md`。硬性规则保留，已读未变不反复读。 |
 | 用户层面验证 | adb首次及后续检测设备0，未取得真实七天记录（0/7）；已给USB调试步骤，真实流程与数据记录方法见`user-validation.md`。未冒充已验收。 |
-| 防止复发 | 新增仓库卫生检查、私有七天计时/复盘覆盖检查及各8例自测；push/PR工作流自动执行。Gradle显式buildRoot必须在仓库根build内。 |
+| 防止复发 | 新增仓库卫生检查（9例）和私有七天计时/复盘覆盖检查（8例）；push/PR工作流自动执行。Gradle显式buildRoot必须在仓库根build内。开发期升版须明确列出未发布源码版本，保留真实正式包身份，不为检查改假manifest。 |
 
 ## 实际验证
 
-- `python tools/test_repository_hygiene.py`：正例与故意反例8/8执行、0失败。
+- `python tools/test_repository_hygiene.py`：正例与故意反例9/9执行、0失败。
 - `python tools/test_user_observation.py`：正例与故意反例8/8执行、0失败。合成夹具只验证工具，不算真实学习日。
 - `python tools/check_repository_hygiene.py --verify-apk`：读取6/6配置/文档，实际APK大小/哈希与发行清单一致；根临时入口检查无所列遗留。
 - `python tools/review_release_evidence_20261022.py --output build/repository-closure-20261023/release-evidence.json`：归档XML94/94、设备证据14/14（34/34执行记录），一致性错误0、警告0。这是旧正式包归档复核，不是本次设备实跑。

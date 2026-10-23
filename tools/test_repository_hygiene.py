@@ -47,6 +47,13 @@ class HygieneTest(unittest.TestCase):
         self.write("app/build.gradle.kts", 'versionName = "2.0.19"\nversionCode = 62')
         self.assertTrue(check(self.root)["errors"])
 
+    def test_explicit_unpublished_source_keeps_real_release(self):
+        self.write("VERSIONING.md", "## 当前状态：2.0.21 / versionCode 64")
+        self.write("app/build.gradle.kts", 'versionName = "2.0.21"\nversionCode = 64')
+        readme = self.root / "README.md"
+        readme.write_text(readme.read_text(encoding="utf-8") + "\n未发布源码：2.0.21 / versionCode 64", encoding="utf-8")
+        self.assertEqual([], check(self.root, True)["errors"])
+
     def test_temporary_artifacts_even_if_ignored(self):
         self.write(".parpdf-a.txt", "log")
         self.write("build-second-repair.txt", "log")
