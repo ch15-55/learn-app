@@ -106,10 +106,16 @@ class WeekendCourseQuizClosureDeviceTest {
 
     @Test fun unitWithoutPaperReportsMissingPaperInsteadOfBorrowingAnotherUnit() = runBlocking(Dispatchers.IO) {
         val snapshot = planWeekend()
-        // mcu 的第三个单元目前还没有卷（内容源只写了前两个）。
-        val unitId = "weekend-mcu#2#0"
-        val task = weekendTask(snapshot, unitId)
-        assertNotNull("周末排课里应当有 mcu 的第三个单元", task)
+        // 动态挑一个**确实还没有卷**的周末单元：随着批次推进，这个单元会变，测试不写死。
+        val paperUnits = app.assets.open("horizon_task_quizzes.json").reader().use { it.readText() }
+            .let { text -> Regex("\"unitId\"\\s*:\\s*\"(weekend-[^\"]+)\"").findAll(text).map { it.groupValues[1] }.toSet() }
+        val unitId = snapshot.tasks
+            .filter { it.nodeId.startsWith(WeekendCourses.NODE_PREFIX) }
+            .map { task -> task.customSource.lineSequence().map { it.trim() }.first { it.startsWith("单元：") }.substringAfter("单元：") }
+            .firstOrNull { it !in paperUnits }
+        assertNotNull("应当至少有一个周末单元还没有卷（否则这个反例就没有意义了）", unitId)
+        val task = weekendTask(snapshot, unitId!!)
+        assertNotNull("周末排课里应当有单元 $unitId", task)
         repo.bindScheduledQuizzes(listOf(task!!))
         val after = repo.snapshot()
         val binding = after.record<TaskQuizBinding>("task-quiz:${task.id}")
@@ -118,8 +124,8 @@ class WeekendCourseQuizClosureDeviceTest {
         assertNotNull("缺卷要如实记原因", miss)
         assertEquals(QuizMiss.NO_PAPER, miss!!.reason)
         // 也不能拿到别的单元的卷。
-        val questions = repo.questions(after, task)
-        assertTrue("缺卷单元不能出现五道题", questions.size < 5)
+        val paper = repo.questions(after, task)
+        assertTrue("缺卷单元不能出现五道题", paper.size < 5)
     }
 
     @Test fun tamperedUnitIdentityCannotBorrowAnotherUnitsPaper() = runBlocking(Dispatchers.IO) {
