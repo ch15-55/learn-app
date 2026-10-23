@@ -59,10 +59,11 @@ class LongBlockRegressionTest {
     }
 
     @Test fun longBlockPrefersSlotThatFits() {
-        val s=sample(180).copy(availability=listOf(StudyAvailability("short",7,540,560),StudyAvailability("long",7,840,1080)))
+        // 可用窗口必须落在生成的那一天（[day] 是周一）：窗口挂在别的星期几等于当天没有容量。
+        val s=sample(180).copy(availability=listOf(StudyAvailability("short",day.dayOfWeek.value,540,560),StudyAvailability("long",day.dayOfWeek.value,840,1080)))
         val p=Planner.generate(s,day,1)
         val math=p.tasks.firstOrNull{it.nodeId=="math-008"}
-        assertNotNull(math)
+        assertNotNull("当天有 840–1080 的整块空档，高数应当排得进去：${p.tasks.map{it.nodeId}}",math)
         assertTrue("下午能放下整块时不应切到 20 分钟",(math!!.minutes)>=60)
     }
 
@@ -84,7 +85,7 @@ class LongBlockRegressionTest {
         val existing=LearningTask("manual","math-008",day.toString(),"数学",15)
         // 当天只剩 60 分钟：放不下完整的一组内容块。
         val s=sample(25).copy(tasks=listOf(existing),reviews=listOf(ReviewSchedule("math-009",day.toString())),
-            availability=listOf(StudyAvailability("tiny",7,540,600)))
+            availability=listOf(StudyAvailability("tiny",day.dayOfWeek.value,540,600)))
         val p=Planner.generate(s,day,1)
         // 放不下的内容要有精确原因，但只进内部通道（unplaced / infeasible）。
         val reasons=p.unplaced+p.infeasible

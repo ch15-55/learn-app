@@ -17,8 +17,11 @@ android {
         applicationId = "cn.yanxu.study"
         minSdk = 26
         targetSdk = 36
-        versionCode = 63
-        versionName = "2.0.20"
+        // 2026-10-23：周末六门拓展课（EXTEND 日类型）是接入 App 的用户可见变更，按常规更新
+        // 只递增第三位；versionCode 从已用最大值 63 继续递增到 64，不重置。
+        // 本次只改源码，未构建 APK、未发布——正式包仍是 2.0.20 / 63，发行清单不动。
+        versionCode = 64
+        versionName = "2.0.21"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }

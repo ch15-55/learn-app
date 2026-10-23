@@ -34,6 +34,7 @@ import argparse
 import json
 import pathlib
 import sys
+from datetime import date
 from typing import Any, Dict, List
 
 TRACKS = ["math", "linear", "probability", "co", "net", "ds", "os"]
@@ -43,6 +44,18 @@ DEFAULT_DIR = pathlib.Path("app/build/schedule-balance-20261022")
 
 def _track_map(data: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
     return {row["id"]: row for row in data.get("tracks", [])}
+
+
+def _review_window(round2_start: str, deadline: str) -> int:
+    """「进入二轮日 → 一轮截止日」的天数；日期缺失或顺序不对时返回 0（退回按总数比较）。"""
+    if not round2_start or not deadline:
+        return 0
+    try:
+        start = date.fromisoformat(round2_start)
+        end = date.fromisoformat(deadline)
+    except ValueError:
+        return 0
+    return max(0, (end - start).days)
 
 
 def check(current: Dict[str, Any], legacy: Dict[str, Any]) -> List[str]:
@@ -81,18 +94,36 @@ def check(current: Dict[str, Any], legacy: Dict[str, Any]) -> List[str]:
                 f"{track} 的基础块没有变多：旧 {old[track].get('foundationTasks')} → 新 {cur[track].get('foundationTasks')}"
             )
 
-    # 6) 旧口径已完成的支，复习分钟不增加（余量优先给还没结束的基础）。
+    # 6) 旧口径已完成的支，复习投入的**强度**不增加（余量优先给还没结束的基础）。
+    # 2026-10-23 口径修订：周末让给六门拓展课后，新口径的支普遍**更早**完成基础，
+    # 二轮窗口随之变长，复习分钟**总数**变多并不等于余量被浪费在复习上
+    # （实测 net：基础早结束 43 天，复习 1440 → 1521 分钟，但二轮窗口 43 → 85 天，
+    #   日均复习强度 33.5 → 17.9 分钟，是下降）。
+    # 因此改为按"进入二轮到一轮截止"的窗口比较日均强度（整数交叉相乘，不用浮点）：
+    # 窗口更长而日均更高才是真问题。缺进入二轮日时退回按总数比较。
+    deadline = legacy.get("roundOneEnd", "")
     for track in TRACKS:
         if track not in cur or track not in old:
             continue
         old_end_day = old[track].get("end", "")
-        if not old_end_day or old_end_day >= legacy.get("roundOneEnd", ""):
+        if not old_end_day or old_end_day >= deadline:
             continue  # 旧口径里这一支本来就没排完，复习时间不算"让出"
-        if cur[track].get("reviewMinutes", 0) > old[track].get("reviewMinutes", 0):
-            failures.append(
-                f"{track} 已经完成基础，复习分钟却增加了："
-                f"旧 {old[track].get('reviewMinutes')} → 新 {cur[track].get('reviewMinutes')}"
+        old_window = _review_window(old[track].get("round2Start", ""), deadline)
+        new_window = _review_window(cur[track].get("round2Start", ""), deadline)
+        old_minutes = old[track].get("reviewMinutes", 0)
+        new_minutes = cur[track].get("reviewMinutes", 0)
+        worse = (
+            new_minutes * old_window > old_minutes * new_window
+            if old_window > 0 and new_window > 0
+            else new_minutes > old_minutes
+        )
+        if worse:
+            detail = (
+                f"旧 {old_minutes} 分钟 / {old_window} 天 → 新 {new_minutes} 分钟 / {new_window} 天"
+                if old_window > 0 and new_window > 0
+                else f"旧 {old_minutes} → 新 {new_minutes}"
             )
+            failures.append(f"{track} 已经完成基础，复习投入强度却增加了：{detail}")
 
     # 7) 2026-10-22 口径变更（B 项明确要求）：
 #    旧判据是「新日均不得超过旧算法日均 + 5」，那是拿旧方案的空置去压新方案，
@@ -309,6 +340,24 @@ def self_test() -> int:
         return 1
     print(f"[自测] 正例样本：0 失败（读了 {len(current['tracks'])} 条支 / 期望 {len(TRACKS)} 条）")
 
+    # 第二个正例（2026-10-23）：新口径的支**更早**完成基础，复习分钟总数随二轮窗口一起变多，
+    # 但日均复习强度下降——这不该被判成"余量浪费在复习上"。它证明第 6 条不是简单放宽。
+    longer = _sample_ok()
+    for row in longer["tracks"]:
+        if row["id"] == "linear":
+            row["end"] = "2026-11-02"
+            row["round2Start"] = "2026-11-03"
+            # 旧：300 分钟 / 134 天 ≈ 2.24 分钟每天；新：320 分钟 / 148 天 ≈ 2.16 分钟每天。
+            # 总数变多、日均变少——窗口更长，不该判成余量浪费在复习上。
+            row["reviewMinutes"] = 320
+    ok = check(longer, legacy)
+    if ok:
+        print("自测失败：二轮窗口变长、复习分钟总数变多但日均强度下降的正例应当零失败，实际报出：")
+        for line in ok:
+            print("   -", line)
+        return 1
+    print("[自测] 正例样本（二轮窗口变长、复习总数变多但日均强度下降）：0 失败")
+
     negatives = [
         (
             "新口径最后一门基础更晚",
@@ -331,9 +380,9 @@ def self_test() -> int:
             "基础块没有变多",
         ),
         (
-            "已完成的支复习分钟反而增加",
+            "已完成的支复习投入强度反而增加",
             lambda d: d["tracks"][1].update({"reviewMinutes": 999}),
-            "复习分钟却增加了",
+            "复习投入强度却增加了",
         ),
         (
             "日均分钟超过真实窗口推导的日均容量",

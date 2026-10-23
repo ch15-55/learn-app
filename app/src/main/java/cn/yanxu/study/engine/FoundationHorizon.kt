@@ -519,6 +519,9 @@ object FoundationHorizon {
         val trackUnplaced = mutableMapOf<String, String>()
         val capacityRows = mutableListOf<ScopeRow>()
         val infeasibleDays = mutableListOf<String>()
+        // 2026-10-23：周末拓展课当天没排上的原因。课程排不下时这里必须有可复算的原因，
+        // 否则"这一天为什么少一节"只能靠猜——前置未达、空档不够、板卡/凭据没到位都写清楚。
+        val weekendUnplacedToday = mutableListOf<Pair<String, String>>()
         val codeNodes = nodes.filter { trackId(it) in supportTracks }
         // 2026-10-22：最小代码练习按轮转取节点，不把某一个 C++ 知识点反复钉在同一天。
         var codeCursorTmp = 0
@@ -614,6 +617,7 @@ object FoundationHorizon {
             holds.filter { !it.date.isAfter(day) }.forEach { ready += it.unitId }
             val today = mutableSetOf<String>()
             val perTrack = mutableMapOf<String, Int>()
+            weekendUnplacedToday.clear()
             val usedTrack = mutableMapOf<String, Int>()
             var placedToday = 0
             var nodeBusyBlocked = false
@@ -905,21 +909,30 @@ object FoundationHorizon {
              *
              * 先用模板时段；模板时段被个人挡期或午休切开、放不下整块时，
              * 按用户规则「按合法空档顺延」退到当天其它合法空档（仍然整天不动、不顺延到工作日），
-             * 取离模板时段最近的一块。找不到就返回 null：不裁短、不空标题占位。
+             * 取最靠前的一段。找不到就返回 null：不裁短、不空标题占位。
+             *
+             * 候选来自当天的剩余空档：当天已经落地的块（英语、主线、上一门拓展课）先按
+             * Planner.BREAK_MINUTES 连休息一起扣掉，否则两门课会排到同一段时间上。
              */
             fun freeSlotInside(date: LocalDate, startMinute: Int, endMinute: Int, minutes: Int): Pair<Int, Int>? {
                 if (minutes < BlockPolicy.MIN_ANY) return null
                 val earliest = if (date == from) maxOf(startMinute, notBeforeMinute) else startMinute
-                val slots = Planner.freeSlots(live(), date)
-                val inWindow = slots
-                    .map { max(it.start, earliest) to min(it.end, endMinute) }
-                    .filter { (start, stop) -> stop - start >= minutes }
-                    .minByOrNull { it.first }
-                if (inWindow != null) return inWindow
-                return slots
-                    .map { max(it.start, earliest) to it.end }
-                    .filter { (start, stop) -> stop - start >= minutes }
-                    .minByOrNull { abs(it.first - startMinute) }
+                val open = slots.filter { it.date == date.toString() }
+                    .fold(Planner.freeSlots(live(), date)) { rest, used ->
+                        Planner.subtract(rest, MinuteSlot(used.startMinute - Planner.BREAK_MINUTES, used.endMinute + Planner.BREAK_MINUTES))
+                    }
+                // 模板时段：整块落在 [startMinute, endMinute] 里，落点贴模板起点。
+                val inTemplate = open.mapNotNull { slot ->
+                    val start = maxOf(slot.start, earliest)
+                    val stop = minOf(slot.end, endMinute)
+                    if (stop - start < minutes) null else (start to stop).let { (s, _) -> s to s + minutes }
+                }.minByOrNull { it.first }
+                if (inTemplate != null) return inTemplate
+                // 模板时段放不下整块：只往后顺延，不从模板时段往回抢。
+                return open.mapNotNull { slot ->
+                    val start = maxOf(slot.start, earliest)
+                    if (start + minutes > slot.end) null else start to start + minutes
+                }.minByOrNull { it.first }
             }
 
             /** 周末拓展任务的材料：与 GentlePlanner 共用 [WeekendCourses.material]，两条路径同一口径。 */
@@ -967,13 +980,17 @@ object FoundationHorizon {
                 val section = course.sections[sectionIndex]
                 val unmet = section.requires.filterNot { weekendPrerequisiteMet(it) }
                 if (unmet.isNotEmpty()) {
-                    trackUnplaced[course.id] = "前置未完成：${unmet.joinToString("、")}（本轮排在前面也只能算预测依赖，不当成已学）"
+                    val reason = "前置未完成：${unmet.joinToString("、")}（本轮排在前面也只能算预测依赖，不当成已学）"
+                    trackUnplaced[course.id] = reason
+                    weekendUnplacedToday += course.name to reason
                     return false
                 }
                 val window = freeSlotInside(day, course.startMinute, course.endMinute, course.minutes)
                 if (window == null) {
-                    trackUnplaced[course.id] = "${day} 的 ${hhmm(course.startMinute)}–${hhmm(course.endMinute)} 没有 ${course.minutes} 分钟连续空档" +
+                    val reason = "${day} 的 ${hhmm(course.startMinute)}–${hhmm(course.endMinute)} 没有 ${course.minutes} 分钟连续空档" +
                         (if (section.needsBoard) "；这一段还需要真实板卡与已配置工程" else "")
+                    trackUnplaced[course.id] = reason
+                    weekendUnplacedToday += course.name to reason
                     return false
                 }
                 if (scheduledTasks.any { it.date == day.toString() && it.nodeId == course.nodeId && it.kind == WeekendCourses.KIND && it.status != "已延期" }) {
@@ -982,10 +999,11 @@ object FoundationHorizon {
                 }
                 val unit = course.unitId(sectionIndex)
                 val predicted = section.requires.filterNot { WeekendCourses.prerequisiteMet(source, WeekendCourses.sectionUnit(it.substringBefore('#'), it.substringAfter('#').toIntOrNull() ?: 0)) }
-                // 模板时段放不下整块时按合法空档顺延，把这件事写进材料，用户才知道为什么不是模板时间。
-                val shifted = window.first < course.startMinute || window.first + course.minutes > course.endMinute
-                val task = emitWeekend(course, section, sectionIndex, unit, day, window.first, course.minutes, predicted, shifted)
-                val assignment = TaskAssignment(task.id, task.id, day.toString(), window.first, window.first + course.minutes)
+                // 落点不在模板时段里就是顺延过的：把这件事写进材料，用户才知道为什么不是模板时间。
+                val start = window.first
+                val shifted = start != course.startMinute
+                val task = emitWeekend(course, section, sectionIndex, unit, day, start, window.second - start, predicted, shifted)
+                val assignment = TaskAssignment(task.id, task.id, day.toString(), start, window.second)
                 placed += task
                 slots += assignment
                 today += unit
@@ -1180,6 +1198,10 @@ object FoundationHorizon {
                         "内容已排完：当天各学习线可排的内容都已落位，剩余 ${target - placedMinutes} 分钟没有对应的可执行单元"
                 }
                 capacityRows += ScopeRow("capacity:$day", "容量审计", "", day.toString(), "容量未达目标", reason)
+            }
+            // 2026-10-23：周末拓展课当天没排上的原因也进内部说明（课程已排完不算缺口）。
+            weekendUnplacedToday.forEachIndexed { index, (name, reason) ->
+                capacityRows += ScopeRow("weekend:$day#$index", "周末拓展", "", day.toString(), "本节未排入", "$name：$reason")
             }
 
             if (placedToday == 0 && waiting(source, day, foundation, ready, nodeById, occupied)) {

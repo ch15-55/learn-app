@@ -106,3 +106,27 @@ equirements/medium-plus-2026-10-21/ledger/phase2-rewrite-25.part-2.json。
 - 口径变更：新增任务类型 `基础续`（同一小节后续步排同一天，续块仍是基础，判定用 `FoundationHorizon.isFoundationRound`）；第 0 步保留原 id，新步用 `节点#小节#步`；二轮必须排在基础完成之后的一天；未来学习日类型按剩余工作量选。
 - 未做（不在本轮范围）：未生成新单元 id 的五题卷、未做正式包验收、未改 AI 授权/撤回、PDF、题库修订生成、发行清单。
 - 共享工作区仍在 `task/parallel-pdf-comfort` 且有他人未提交改动；本线用独立 Git 索引只提交自己的文件，没有切换分支、没有 reset/clean、没有提交他人内容。
+## 2026-10-23 周末六门拓展课（周内考研，周末排拓展）
+
+- 交付：分支 `task/weekend-courses-20261023`（从 `task/fix-round2-20261023` 切出，审计线停在 `b7e6fcb`）。
+  代码：`engine/WeekendCourses.kt`（新增）、`IntensiveSchedule.kt`、`FoundationHorizon.kt`、`GentlePlanner.kt`、`ui/PlanScreen.kt`；
+  测试：`WeekendCoursesTest.kt`（新增 8 例）+ 4 个既有测试类夹具；工具：`tools/verify_schedule_balance.py` 第 6 条判定；
+  文档：`requirements/weekend-courses-20261023/{ownership,handoff}.md`、`VERSIONING.md`。
+- 排期：周六 单片机 60 / STM32 90 / FreeRTOS 90，周日 数据库 90 / 编译原理 90 / AI Agent 90；
+  37 个小节全部排入计划，第一堂 2026-10-24、最后一堂 2026-12-19。
+- 自检（可复算，非自报）：JVM 95 个测试类 / 719 例 / 失败 0 / error 0 / skipped 0，按 `app/build/test-results/testDebugUnitTest/*.xml` 复算；
+  lint 0 error / 49 warning / 2 hint；`verify_schedule_balance.py --self-test` 2 正例 + 16 反例全过；
+  `--dir app/build/schedule-balance-20261022` 7 条判定全成立；`check_h6_difficulty_floor` 406 卷 / 2030 题 / 0 违规。
+- 考研主线预测（本轮重算，未沿用旧日期）：预计基础结束 **2027-01-01**，早于一轮截止 2027-03-31 共 35 天，七支内部未放入 0；
+  七支最早 11-27（线代）最晚 2027-01-01（高数），相差 35 天。逐日复算：拓展日 46 天、合法容量 33120 分钟里只给考研 6315 分钟
+  （英语保底），周末让出 26805 分钟；工作日利用率 0.469，基础阶段 0.564、二轮阶段 0.248（与审计记录的 24.5% 同量级，未虚增）。
+- 口径变更：① 新增第三种日类型 `EXTEND`（周六周日），旧的 `math`/`cs` 日类型记录仍合法、不迁移；
+  ② 六门课用独立身份空间 `weekend-<课程>`，不进 `curriculum.json` 的 150 节点闸门；
+  ③ 拓展课任务轮次写「拓展」（与任务类型一致），计划页轮次筛选同步加这一项；
+  ④ `verify_schedule_balance.py` 第 6 条由"复习分钟总数不增加"改为"二轮窗口内日均复习投入强度不增加"，
+  并新增第二个正例证明不是放宽（原反例仍被抓出）。
+- 未做（如实记账）：37 个拓展单元没有五题卷（缺卷如实显示，不借用别的课程卷）；基础卷仍缺 155 份、二轮卷仍缺 65 份；
+  STM32/FreeRTOS 需要真实板卡与工程、AI Agent 需要真实模型凭据（材料写明依赖，未做硬开关，本轮未购买任何东西、未调付费模型）；
+  本机 adb 设备 0，未做真机验收、未构建 APK、未发布、未改 `dist/manifest.json`；
+  未做"周末让出净影响"的单独对照投影（旧预测 1094 任务 / 2026-12-12 出自改动前的引擎，不是同一次口径）。
+- 版本：源码 2.0.21 / versionCode 64（接入 App 的用户可见变更，只递增第三位）；正式包仍是 2.0.20 / 63。

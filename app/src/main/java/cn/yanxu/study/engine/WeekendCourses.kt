@@ -42,6 +42,9 @@ object WeekendCourses {
     /** 六门拓展线的父类分组名，便于首页与统计与考研主线分开显示。 */
     const val PARENT = "周末拓展"
 
+    /** 节点 id 前缀。考研主线按它把周末任务摘出去，不让两边口径互相污染。 */
+    const val NODE_PREFIX = "weekend-"
+
     /** 任务类型。与考研主线分开，避免按题型误判轮次。 */
     const val KIND = "拓展"
 
@@ -77,7 +80,7 @@ object WeekendCourses {
         val material: String,
         val sections: List<Section>
     ) {
-        val nodeId: String get() = "weekend-$id"
+        val nodeId: String get() = "$NODE_PREFIX$id"
 
         /**
          * 一段内容的单元身份：`<节点>#<小节>#<步>`。
@@ -445,7 +448,7 @@ object WeekendCourses {
     fun prerequisiteMet(source: StudySnapshot, unit: String): Boolean {
         // 单元写法是 `<节点>#<小节>` 或 `<节点>#<小节>#<步>`，节点带 weekend- 前缀。
         val parts = unit.split('#')
-        val courseId = parts.getOrNull(0).orEmpty().removePrefix("weekend-")
+        val courseId = parts.getOrNull(0).orEmpty().removePrefix(NODE_PREFIX)
         val course = byId[courseId] ?: return false
         val sectionIndex = parts.getOrNull(1)?.toIntOrNull() ?: return false
         if (course.prerequisite != null && completedSections(source, course.prerequisite) == 0) return false
@@ -498,7 +501,10 @@ object WeekendCourses {
         appendLine("今天只做：${section.practice}")
         appendLine("完成判据：${section.done}")
         appendLine("收尾：完成对应5题小测；时间到了可以停，不追加整章任务。")
-        appendLine("轮次：基础")
+        // 2026-10-23：轮次写「拓展」，与任务类型 [KIND] 一致。
+        // 导出与筛选都按轮次字面匹配（FoundationHorizon.exportPlanTasks 断言轮次==kind），
+        // 写成「基础」会让周末任务混进考研基础轮次的计数与题卷口径里。
+        appendLine("轮次：$KIND")
         appendLine("单元：$unit")
         appendLine("学习线：${course.id}")
         appendLine("小节：${section.label}")
@@ -514,6 +520,9 @@ object WeekendCourses {
             appendLine("环境依赖：需要真实模型凭据（${course.material}）；没有就只做标注清楚的模拟练习，不说成真实模型调用")
         }
         appendLine("学习目标：${section.objective}")
+        // 题卷绑定按单元身份走，与考研主线同一个协议：绑定 id 写清楚，
+        // 有没有卷由题库如实回答（本轮六门课还没有五题卷，界面显示缺卷而不是假装有）。
+        appendLine("绑定：task-quiz:h6:$unit")
         if (shiftedTo != null) {
             appendLine(
                 "时段说明：模板时段 ${hhmm(course.startMinute)}–${hhmm(course.endMinute)} 里没有 ${course.minutes} 分钟连续空档，" +

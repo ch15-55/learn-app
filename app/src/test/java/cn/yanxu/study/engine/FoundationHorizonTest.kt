@@ -232,11 +232,34 @@ class FoundationHorizonTest {
     }
 
     @Test fun restDaysStayEmptyAndMoveTheEndLater() {
-        val nodes = (1..12).map { node("m-$it", "math", "custom:math", "单元$it", it) }
+        // 工作量必须大到"少一天"能看得出来：12 个单元在 08:00–22:00 的窗口里两天就排完了，
+        // 拿它测"休息日把结束日推后"等于什么都没测。这里给 60 个单元。
+        val nodes = (1..60).map { node("m-$it", "math", "custom:math", "单元$it", it) }
         val open = pure(snap(nodes, politics = "2099-01-01"))
-        val rested = pure(snap(nodes, politics = "2099-01-01", availability = windows(setOf(7))))
-        assertTrue(rested.tasks.none { LocalDate.parse(it.date).dayOfWeek.value == 7 })
-        assertTrue(LocalDate.parse(rested.summary.foundationEnd).isAfter(LocalDate.parse(open.summary.foundationEnd)))
+        assertTrue(
+            "夹具要真的跨过一周：基础结束 ${open.summary.foundationEnd} 应当晚于起点 13 天",
+            LocalDate.parse(open.summary.foundationEnd).isAfter(day.plusDays(13))
+        )
+        // 工作日休息：考研主线少一天，基础结束日必须推后。
+        val restedWeekday = pure(snap(nodes, politics = "2099-01-01", availability = windows(setOf(day.dayOfWeek.value))))
+        assertTrue(
+            "工作日设为休息日后，那天不该有任务：${restedWeekday.tasks.filter { it.date == day.toString() }.map { it.id }}",
+            restedWeekday.tasks.none { it.date == day.toString() }
+        )
+        assertTrue(
+            "工作日设为休息日后，基础结束日应当推后：不休息 ${open.summary.foundationEnd}，休息 ${restedWeekday.summary.foundationEnd}",
+            LocalDate.parse(restedWeekday.summary.foundationEnd).isAfter(LocalDate.parse(open.summary.foundationEnd))
+        )
+        // 周末休息：2026-10-23 起周末是拓展日，考研主线本来就不排在周末，
+        // 所以把周日设成休息日**不应该**改变考研基础结束日——它只影响当天的拓展课。
+        val firstSunday = day.plusDays(((7 - day.dayOfWeek.value) % 7).toLong())
+        val restedSunday = pure(snap(nodes, politics = "2099-01-01", availability = windows(setOf(7))))
+        assertTrue("夹具里要真的有周日：起点 $day 的下一个周日是 $firstSunday", firstSunday.isBefore(LocalDate.parse(open.summary.foundationEnd)))
+        assertTrue("周日设为休息日后，那天不该有任何任务", restedSunday.tasks.none { it.date == firstSunday.toString() })
+        assertEquals(
+            "周末本来就不排考研主线，休息周日不改变基础结束日",
+            open.summary.foundationEnd, restedSunday.summary.foundationEnd
+        )
     }
 
     @Test fun aFullCourseDoesNotBecomeStudyTime() {
@@ -437,7 +460,10 @@ class FoundationHorizonTest {
             assertTrue(p.assignments.first { it.taskId == task.id }.startMinute >= 625)
         }
         assertFalse(LocalDate.parse(p.summary.foundationEnd).isBefore(holdDay))
-        assertTrue(p.tasks.filter { it.kind != "基础" }.all { it.date >= holdDay.toString() })
+        // 2026-10-23：周末是拓展日，周末任务类型是「拓展」，不属于考研主线的二轮/巩固口径，
+        // 因此这条只管考研主线自己——周末六门课各有自己的前置与模板时段。
+        val mainline = p.tasks.filter { it.kind != "基础" && !it.nodeId.startsWith(WeekendCourses.NODE_PREFIX) }
+        assertTrue("主线的非基础轮次不该排在保留日之前：${mainline.map { "${it.date} ${it.kind} ${it.nodeId}" }.take(5)}", mainline.all { it.date >= holdDay.toString() })
     }
 
     @Test fun finishedStepKeepsANewStepAndTheSectionCursor() {

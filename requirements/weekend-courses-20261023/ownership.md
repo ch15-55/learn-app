@@ -1,6 +1,7 @@
 # 2026-10-23 周末拓展课程 所有权
 
-分支：`task/fix-round2-20261023`（与同日审计修复同一线串行推进，不另开分支）。
+分支：`task/weekend-courses-20261023`（2026-10-23 从 `task/fix-round2-20261023` 切出；
+审计修复线已停在 `b7e6fcb`，两条线不再同分支推进）。
 来源：用户 2026-10-23 的实施提示词「周内考研，周末六门拓展课程」。
 
 | 路径 | 负责线 | 状态 |
@@ -9,6 +10,10 @@
 | `app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt` | 本线 | `EXTEND` 日类型分支、周末整步放置、进度游标、余量与政治开关 |
 | `app/src/main/java/cn/yanxu/study/engine/IntensiveSchedule.kt` | 本线 | 新增 `DayKind.EXTEND`、周末判定、`tracksOf` 与固定权重分支 |
 | `app/src/test/java/cn/yanxu/study/engine/WeekendCoursesTest.kt` | 本线（新增） | 8 条验收用例 |
+| `app/src/main/java/cn/yanxu/study/ui/PlanScreen.kt` | 本线 | 轮次筛选补「拓展」，周末任务能按轮次筛出来 |
+| `app/src/test/java/cn/yanxu/study/engine/FoundationHorizonTest.kt` | 本线 | 夹具改周一、休息日按日类型分别判定、主线非基础轮次排除拓展任务 |
+| `app/src/test/java/cn/yanxu/study/engine/LongBlockRegressionTest.kt` | 本线 | 夹具窗口挂到生成当天（周一） |
+| `app/src/test/java/cn/yanxu/study/engine/ScheduleBalanceWorkloadTest.kt` | 本线 | 拓展日覆盖口径 + 逐周末台账落盘 |
 | `requirements/weekend-courses-20261023/handoff.md` | 本线 | 交接与验收数字 |
 | `build/fix-round2-20261023/`、`app/build/**` | 本线 | 临时产物，不提交 |
 

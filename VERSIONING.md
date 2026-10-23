@@ -1,8 +1,13 @@
 # 研序版本号与提示词规则
 
-## 当前状态：2.0.20 / versionCode 63
+## 当前状态：2.0.21 / versionCode 64
 
-2026-10-22：正式包 SHA-256 `295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc`，20366079 字节，来源提交 `60599544c9c97cca813e9e4cb2c3606f3e3b00f0`。release 输入指纹 `295e7a429ed2f4a5dbf4225d0947e70f68d023273a40bd2f708fc4dc87945a3b`（211 个文件），与打出这个 APK 的提交一致。上一版是 2.0.19 / 62，SHA-256 `ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7`。同一台 Android 13 模拟器上覆盖升级，没有卸载、没有清库。JVM 94 个测试类、709 例、失败 0。设备 14 套、34 例全绿。lint 0 error、55 warning。题库有变动。没有调用真实模型。真机、Android 16、TalkBack、实际学习速度、七天观察未验。不是全部环境通过，也不是 8.5。证据见 `requirements/center-closure-20261022/handoff.md`。
+2026-10-23：**未发布源码版本 2.0.21 / versionCode 64**（周末六门拓展课，接入 App 的用户可见变更：
+新增 `EXTEND` 日类型与周六周日课程、计划页轮次筛选多一个「拓展」）。本次只改源码，
+**没有构建 APK、没有发布**，因此正式包身份仍然是 **2.0.20 / versionCode 63**，`dist/manifest.json` 不动，
+后续未发布源码不继承正式包验收。验收与预测数字见 `requirements/weekend-courses-20261023/handoff.md`。
+
+2026-10-22 正式包（2.0.20 / versionCode 63）：SHA-256 `295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc`，20366079 字节，来源提交 `60599544c9c97cca813e9e4cb2c3606f3e3b00f0`。release 输入指纹 `295e7a429ed2f4a5dbf4225d0947e70f68d023273a40bd2f708fc4dc87945a3b`（211 个文件），与打出这个 APK 的提交一致。上一版是 2.0.19 / 62，SHA-256 `ab14147ab5cc17fedadc6380d9700b3dcee83d89c139d2d2322d2b4342e7f0b7`。同一台 Android 13 模拟器上覆盖升级，没有卸载、没有清库。JVM 94 个测试类、709 例、失败 0。设备 14 套、34 例全绿。lint 0 error、55 warning。题库有变动。没有调用真实模型。真机、Android 16、TalkBack、实际学习速度、七天观察未验。不是全部环境通过，也不是 8.5。证据见 `requirements/center-closure-20261022/handoff.md`。
 
 ## 2.0.19 原状态：2.0.19 / versionCode 62
 

@@ -290,17 +290,21 @@ object IntensiveSchedule {
         if (eligible.isEmpty()) {
             return Allocation(minutes, emptyList(), "当天没有可排的主线内容")
         }
+        // 2026-10-23：周末拓展日不分主线的分钟配额。六门拓展课各有自己的模板时段与块长，
+        // 由 WeekendCourses / placeWeekendCourse 整步放置；这里给空份额，
+        // 主线支也不会被当成"当天没排到"——周末本来就不排主线。
+        if (kind == DayKind.EXTEND) {
+            return Allocation(minutes, emptyList(), "周末拓展日：考研主线不分配额，六门拓展课按各自模板时段整步放置")
+        }
         val fixed = when (kind) {
             DayKind.MATH -> mapOf("math" to 3.0, "linear" to 2.0, "probability" to 2.0)
             DayKind.CS -> mapOf("co" to 2.5, "net" to 2.5, "ds" to 2.0, "os" to 2.0)
-            // 2026-10-23：拓展日不走主线配额比例，六门课各自有固定模板时段
-            // （见 WeekendCourses），这里不给任何考研主线的固定权重。
             DayKind.EXTEND -> emptyMap()
         }
         // 给了剩余工作量就按剩余量分；没给（前后对照的旧口径）按固定比例。
         val byWorkload = weights != null && weights.isNotEmpty()
         val weightOf: (String) -> Double = { track ->
-            if (byWorkload) (weights?.get(track) ?: 0).toDouble() else fixed.getValue(track)
+            if (byWorkload) (weights?.get(track) ?: 0).toDouble() else (fixed[track] ?: 0.0)
         }
         // 权重为 0 的支没有内容可排，不参与分配（也不记成"排不下"）。
         val active = eligible.filter { weightOf(it) > 0 }

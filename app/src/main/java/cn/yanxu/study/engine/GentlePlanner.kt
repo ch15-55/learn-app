@@ -311,31 +311,46 @@ internal object IntensiveDayPlan {
                 unplaced += "$ds ${course.name}：前置未完成（${unmet.joinToString("、")}），本轮不排"
                 return
             }
-            val inTemplate = chooseSlot(course.minutes, course.startMinute, 0, course.endMinute)
-            val anySlot = inTemplate ?: chooseSlot(course.minutes, course.startMinute, 0, Int.MAX_VALUE)
-            // 防御：无论 chooseSlot 的语义如何，都不与当天已排的任务重叠。
-            val taken = assignments.filter { it.date == ds }.map { it.startMinute to it.endMinute }
-            fun free(s0: Int, e0: Int) = taken.none { (s1, e1) -> s0 < e1 && s1 < e0 }
-            val chosen = anySlot?.takeIf { (st, _) -> free(st, st + course.minutes) }
-            if (chosen == null) {
-                unplaced += "$ds ${course.name}：当天没有 ${course.minutes} 分钟连续空档"
+            val start = slotForWholeBlock(course.minutes, course.startMinute) ?: run {
+                unplaced += "$ds ${course.name}：当天没有 ${course.minutes} 分钟连续空档" +
+                    if (section.needsBoard) "；这一段还需要真实板卡与已配置工程" else ""
                 return
             }
             val unit = course.unitId(sectionIndex)
             val id = "h6:$unit"
             if (id in ids) return
-            val start = chosen.first
             val predicted = WeekendCourses.predictedDependencies(s, section)
             val task = LearningTask(
                 id, course.nodeId, ds, "${course.name} · ${section.label}", course.minutes,
                 WeekendCourses.KIND, difficulty = 2,
-                customSource = WeekendCourses.material(course, section, sectionIndex, unit, start, predicted, start.takeIf { inTemplate == null })
+                customSource = WeekendCourses.material(course, section, sectionIndex, unit, start, predicted, start.takeIf { it > course.startMinute })
             )
             ids += id
             tasks += task
             assignments += TaskAssignment(id, id, ds, start, start + course.minutes)
             slots = Planner.subtract(slots, MinuteSlot(start - Planner.BREAK_MINUTES, start + course.minutes + Planner.BREAK_MINUTES))
             weekendPlanned += course.sectionUnitId(sectionIndex)
+        }
+
+        /**
+         * 挑一段放得下**整块**拓展课的合法空档。
+         *
+         * 三条用户规则在这里落地：
+         * 1. 模板时段优先：模板空档放得下就贴模板起点落；
+         * 2. 放不下（个人挡期切开、午休、已排块占了）就只**往后顺延**到当天别的合法空档，
+         *    不往回抢、不裁短、不顺延到工作日；
+         * 3. 块长是模板给这门课的整块专注时间：没有放得下整块的空档就返回 null，
+         *    由调用方如实记「这一段今天没排」，不裁成几分钟、不空标题占位。
+         *
+         * 候选只取自当天的剩余空档（[slots] 已经按块长与 Planner.BREAK_MINUTES 扣过已排块），
+         * 所以落点必然落在可用窗口内，也不会和当天已有的块重叠。
+         */
+        private fun slotForWholeBlock(minutes: Int, templateStart: Int): Int? {
+            val starts = slots.mapNotNull { slot ->
+                val start = maxOf(slot.start, templateStart)
+                start.takeIf { start + minutes <= slot.end }
+            }
+            return starts.minByOrNull { abs(it - templateStart) }
         }
 
         /**

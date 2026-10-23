@@ -26,6 +26,7 @@ import androidx.room.withTransaction
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.FoundationHorizon
 import cn.yanxu.study.engine.Planner
+import cn.yanxu.study.engine.WeekendCourses
 import cn.yanxu.study.engine.objectiveEvidence
 import java.time.LocalDate
 import java.time.temporal.IsoFields
@@ -237,7 +238,8 @@ import java.util.UUID
             Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
                 Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){months.forEach{m->FilterChip(month==m,{month=m},label={Text(if(m=="全部")m else m)})}}
                 Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){tracks.forEach{(id,name)->FilterChip(track==id,{track=id},label={Text(name)})}}
-                Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("全部","基础","二轮","二轮巩固").forEach{r->FilterChip(round==r,{round=r},label={Text(r)})}}
+                // 2026-10-23 起还有第三类轮次「拓展」：周末六门课的任务，不属于考研基础/二轮口径。
+                Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){listOf("全部","基础","二轮","二轮巩固",WeekendCourses.KIND).forEach{r->FilterChip(round==r,{round=r},label={Text(r)})}}
                 TextButton({month="全部";track="全部";round="全部";openWeek="auto"}){Text("清除筛选")}
             }
         }

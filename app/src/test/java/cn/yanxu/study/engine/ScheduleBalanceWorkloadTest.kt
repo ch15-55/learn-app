@@ -372,17 +372,69 @@ class ScheduleBalanceWorkloadTest {
     fun everyStudyDayKeepsTheWholeTrack() {
         val p = FoundationHorizon.project(baseline(), from, 0, SchedulePolicy.current)
         val missing = mutableListOf<String>()
+        val weekendLog = mutableListOf<String>()
+        // 2026-10-23：拓展日的"缺课"只在**该门课当天确实还有内容没排**时才算缺。
+        // 一门课的最后一节排完以后，后面的周末它本来就不该再出现——那是课程结束，不是漏排。
+        // placedSoFar 是**累计**数：每门课每个周末推进一节，走到最后一节就该收工。
+        val placedSoFar = mutableMapOf<String, Int>()
+        val missingBefore = mutableMapOf<String, Int>()
+        p.dayKinds.keys.sorted().forEach { date ->
+            WeekendCourses.courses.forEach { course -> missingBefore["$date#${course.id}"] = placedSoFar[course.id] ?: 0 }
+            p.tasks.filter { it.date == date && it.kind == WeekendCourses.KIND }.forEach { task ->
+                val course = WeekendCourses.byId[FoundationHorizon.sourceField(task.customSource, "学习线")] ?: return@forEach
+                placedSoFar[course.id] = (placedSoFar[course.id] ?: 0) + 1
+            }
+        }
         p.dayKinds.forEach { (date, code) ->
             val tracks = p.tasks.filter { it.date == date }.mapNotNull { FoundationHorizon.sourceField(it.customSource, "学习线").ifBlank { null } }
+            // 周末是拓展日（code=extend）：当天排的是六门拓展课，不是考研主线，
+            // 它的合同是"当天还有内容的几门课都排上了"，由 WeekendCoursesTest 覆盖时段与身份口径。
+            if (code == IntensiveSchedule.DayKind.EXTEND.code) {
+                val want = WeekendCourses.coursesOn(LocalDate.parse(date).dayOfWeek)
+                weekendLog += "$date 排到${tracks.filter { t -> want.any { it.id == t } }} 应上${want.map { it.id }}"
+                want.forEach { course ->
+                    val before = missingBefore["$date#${course.id}"] ?: 0
+                    val finished = before >= course.sections.size
+                    if (!finished && course.id !in tracks) missing += "$date extend 缺 ${course.id}（已排 $before/${course.sections.size} 节）"
+                }
+                return@forEach
+            }
             val want = if (code == "math") listOf("math", "linear", "probability") else listOf("co", "net", "ds", "os")
             want.forEach { t -> if (!tracks.contains(t)) missing += "$date $t" }
         }
-        println("缺覆盖：${missing.size} 天-支：${missing.take(20)}")
+        println("缺覆盖：${missing.size} 天-支（主线 ${missing.count { !it.contains(" extend ") }}，拓展 ${missing.count { it.contains(" extend ") }}）：${missing.take(20)}")
+        // 逐周末台账落盘：JVM 测试报告里的多行消息会被截断，这里留一份可复算的原文。
+        outDir.mkdirs()
+        val unplaced = p.audit.filter { it.id.startsWith("weekend:") }
+            .joinToString("\n") { "${it.nodeId} ${it.reason}" }
+        File(outDir, "weekend-coverage.txt").writeText(
+            "拓展日逐日覆盖（起点 $from）\n" + weekendLog.joinToString("\n") +
+                "\n\n周末未排入原因：\n$unplaced\n\n缺覆盖：$missing\n",
+            Charsets.UTF_8
+        )
         // 允许的例外只有一种：开学头几天，某一支的真实前置还没排到
         // （线代与概率的前置是"数列极限"，数学预备段排完才轮得到它们）。
         // 这不是漏排，是前置约束；排在这之前的支不能为了凑结构而跳过前置。
-        assertTrue("缺覆盖的日子太多：${missing.size} 处", missing.size <= 12)
-        missing.forEach {
+        val mainMissing = missing.filterNot { it.contains(" extend ") }
+        assertTrue("主线缺覆盖的日子太多：${mainMissing.size} 处 ${mainMissing.take(10)}", mainMissing.size <= 12)
+        // 2026-10-23：周六三门课之间有前置链（STM32 第 n 节要求单片机前 2n 节先排过），
+        // 因此某个周六合法地只上一门课。跳过本身不是缺陷，**跳过却没有原因**才是：
+        // 每一次"当天还有内容却没排上"，都必须有一条可复算的内部说明。
+        missing.filter { it.contains(" extend ") }.forEach { gap ->
+            val date = gap.substringBefore(' ')
+            val id = gap.substringAfter("缺 ").substringBefore("（")
+            val courseName = WeekendCourses.byId[id]?.name ?: id
+            val reasons = p.audit.filter { it.id.startsWith("weekend:$date#") }
+                .map { it.reason }
+                .filter { it.startsWith(courseName) }
+            assertTrue("$date 的 $courseName 还有内容却没排上，必须有可复算原因，实际：$reasons", reasons.isNotEmpty())
+        }
+        // 可复算：六门课的每一节都真的排进了计划，没有一节被容量悄悄吃掉。
+        WeekendCourses.courses.forEach { course ->
+            val placed = p.tasks.count { it.kind == WeekendCourses.KIND && it.nodeId == course.nodeId }
+            assertEquals("${course.name} 的小节应全部排进计划", course.sections.size, placed)
+        }
+        mainMissing.forEach {
             val date = LocalDate.parse(it.substringBefore(' '))
             assertTrue("前置未到的例外只应出现在开头：$it", !date.isAfter(from.plusDays(12)))
         }
