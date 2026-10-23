@@ -55,7 +55,7 @@ App 材料正文与题卷范围**逐字同源**：`_weekend_emit_kotlin.py --che
 | 内容源 ↔ Kotlin 双向校验 | `python drafts/task-quizzes/_weekend_emit_kotlin.py --check` | 37 单元 / 不一致项 **0** |
 | 资产卷数闸门自测 | `python tools/rebuild_assets.py --self-test` | 正例放行；反例 4 条逐条被拒（未被拒绝数 0） |
 | 资产重建 | `python tools/rebuild_assets.py --write --yes` | 443 卷 / 2215 题；与旧资产比 **只多 155 题**（31 份新卷 × 5 题），已有卷改动 **0** |
-| JVM 单测 | `gradlew :app:testDebugUnitTest` | **96 个测试类 / 727 例 / 失败 0 / 错误 0 / 跳过 0**（上一轮 725 例，本轮 +2） |
+| JVM 单测 | `gradlew :app:testDebugUnitTest` | **96 个测试类 / 728 例 / 失败 0 / 错误 0 / 跳过 0**（上一轮 725 例，本轮 +3） |
 | lint | `gradlew :app:lintDebug` | **0 error / 49 warning / 2 hint** |
 
 ### 3.1 资产构成
@@ -106,10 +106,72 @@ App 里的轮次字段仍写「拓展」，`kindNote` 已在 manifest 里写明�
 
 ---
 
-## 5. 设备验收（待填：见文末「设备验收结果」）
+## 5. 设备验收（Android 13 / API 33 / `emulator-5782`，AVD `yanxu-center-final-20261022`）
 
-设备：Android 13 模拟器 `emulator-5782`（AVD `yanxu-center-final-20261022`），
-release 变体候选包 + release 变体测试包，**覆盖安装**，没有卸载、没有清库。
+流程照抄 2.0.21 发布轮的既定做法（脚本 `build/weekend-course-closure-20261023/run-device-acceptance.ps1`）：
+
+1. 装**已发布的 2.0.21 正式包**（SHA-256 `649f7de9…`，`build/release-2.0.21-20261023/validation-2.0.21/installed-base.apk`）
+   与它的测试包，跑 `Upgrade220SeedTest` 播种夹具（任务、完成态、成绩 88、书签、草稿、五题绑定、照片、PDF）；
+2. 启动 2.0.21 让它自己写记录，`force-stop`；
+3. **`adb install -r`（不带 `-d`）覆盖升级**到本轮候选包；
+4. 核对：装机 `base.apk` 摘要 = `b254ae7b…`（与候选包逐字一致）、
+   `firstInstallTime` 前后**相同**（`2026-10-22 10:37:54`）——**没有 uninstall、没有 pm clear**；
+5. 启动候选包（迁移在 `initialize()` 里跑），装候选测试包；
+6. 跑升级读回 + 全部设备套件。
+
+**结果：19 套 / 50 例，失败 0。**
+
+| 套件 | 用例 | 套件 | 用例 |
+|---|---:|---|---:|
+| WeekendCourseQuizClosureDeviceTest（本轮新增断言） | 5 | DailyUseRestoreRotationDeviceTest | 1 |
+| WeekendEnvironmentDeviceTest（新增） | 4 | DailyUseTimerServiceDeviceTest | 3 |
+| WeekendCoursesDeviceTest | 4 | DailyUseRestoreZipDeviceTest | 4 |
+| WeekendCoursesUiDeviceTest | 1 | BookEntryDeviceTest | 2 |
+| WeekendUpgradeDeviceTest | 2 | NavigationTest | 1 |
+| Upgrade221VerifyTest（升级读回） | 1 | RestoreFailureUiDeviceTest | 2 |
+| QuizRetryClosureTest | 9 | TaskQuizDeviceTest | 1 |
+| QuizRetryUiDeviceTest（full / seed / read 三段） | 1+1+1 | ExamFocusDeviceTest | 3 |
+| DailyUseCompletionDeviceTest | 4 | | |
+
+### 5.1 覆盖升级读回
+
+- from 2.0.21 / 64，SHA `649f7de9…` → to 2.0.22 候选 / 65，SHA `b254ae7b…`
+- `installCommand`：`adb -s emulator-5782 install -r`（**没有 uninstall**）
+- `firstInstallTimeBefore == firstInstallTimeAfter == 2026-10-22 10:37:54`
+- `Upgrade221VerifyTest` 绿：升级前已完成任务与完成态、成绩 88、书签、草稿、五题绑定、
+  照片可解码、PDF 1 页全部读回；周末六门课父节点补齐且**没动**既有记录。
+
+> **一处需要说明的失败与定位**：把候选包装上设备后直接跑全部套件时，`Upgrade221VerifyTest` 报
+> "升级前的已完成任务必须还在"。这不是数据丢失——那条用例读的是**真实 App 库**里
+> `Upgrade220SeedTest` 播下的夹具，而本轮会话**没有**先跑播种（上一轮发布时播过，
+> 库后来被清掉了）。按发布轮的既定流程补上"装 2.0.21 → 播种 → 覆盖升级"这一段之后，
+> 同一条用例在同一个候选包上通过（见上）。**没有**为了让用例变绿而改断言。
+
+### 5.2 本轮新增的设备级断言
+
+- `WeekendCourseQuizClosureDeviceTest`（5 例）：绑自己卷 → 五题作答 100 分并读回 →
+  缺卷如实记 `NO_PAPER` 且借不到别的卷（用目录里注定没有卷的合成身份 `weekend-mcu#99#0`，
+  因为 37 个单元现在**都有卷**，"挑一个碰巧没卷的单元"会随题库补齐而失效）→
+  篡改单元身份拿不到别单元的卷 → **排进计划的每个周末单元都绑上自己的五题卷，一条不缺**。
+- `WeekendEnvironmentDeviceTest`（4 例）：什么都没确认 → 状态"未确认"、材料写明当前可做的部分、
+  判据只算准备与五题；用户确认就绪 → 材料换成"已确认就绪"、判据才包含真实实操；
+  状态存 `versions` 辅助表、重开库后不丢；**目录里每个单元都有正文**、排进来的每个单元都带教学正文。
+
+### 5.3 包身份（候选，未发布）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 2.0.22 / versionCode 65（**未发布源码**） |
+| SHA-256 | `b254ae7bd25e06ca9bc0cf886f3a1197f5834dafcb77716a55f5a78e0910d64b` |
+| 字节数 | 20,561,240 |
+| 装机 base.apk 摘要 | 与候选包逐字一致 |
+| 来源提交 | `585c126`（`task/weekend-course-closure`） |
+| 构建 | JDK 17.0.20.101-hotspot；`gradlew :app:assembleRelease :app:assembleReleaseAndroidTest -Pyanxu.buildRoot=F:\学习app\build\weekend-course-closure-20261023 -PyanxuTestBuildType=release` |
+
+> **正式包身份没有切换**：`dist/manifest.json` 与 `dist/YanXu.apk` 仍是 2.0.21 / 64
+> （SHA `649f7de9…`）。上表是**候选包**，不是正式包。
+> 另注：release 打包**不是逐字节可复现**的——同一份源码两次打包字节数差 4 字节，
+> 所以"设备验收过的包"必须以本表记录的 SHA 为准，不能拿另一次构建的 SHA 顶替。
 
 ---
 
