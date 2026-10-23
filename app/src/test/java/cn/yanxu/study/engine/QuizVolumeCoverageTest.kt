@@ -1,0 +1,154 @@
+package cn.yanxu.study.engine
+
+import cn.yanxu.study.data.AvailabilityTemplate
+import cn.yanxu.study.data.ExamGoal
+import cn.yanxu.study.data.StudySnapshot
+import cn.yanxu.study.data.SyllabusNode
+import cn.yanxu.study.data.UserProfile
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
+import java.io.File
+import java.time.LocalDate
+import org.junit.Assert.*
+import org.junit.Test
+
+/**
+ * 2026-10-23（审计 P1 第二条）：「每任务一份五题卷」缺口的**可复算**清点。
+ *
+ * 此前这个缺口只有一句「152/306 有卷」的自述：既不能被外部脚本复算，
+ * 也说不清缺的是「还没写稿」还是「稿写了没进资产」。本用例把口径固定下来：
+ *
+ * 1. 用**当前实际排程范围**（默认课程目录、默认窗口、起点 2026-10-22、截止一轮目标）投影，
+ *    取出真正排进计划的基础单元与二轮单元；
+ * 2. 与资产 `horizon_task_quizzes.json` 的 `papers[].unitId` 对齐，分成已覆盖 / 缺卷；
+ * 3. 逐条写出缺口（单元 id、学习线、知识点、小节）到 `build/quiz-volume-coverage-20261023/gap.json`，
+ *    并打印覆盖计数，供题库线按批取用。
+ *
+ * 这是**清点**，不是验收：它只能说明哪些单元还没有卷，
+ * 不能证明已有卷的学术正确性，也不能替代冻结重建回比。
+ *
+ * [knownMissingFoundation] / [knownMissingRoundTwo] 是**缺口上限门**：补齐一批就下调一档，
+ * 任何回退都会让本用例失败。它不是"已覆盖"的声明，改动时必须附上真实清点数字。
+ */
+class QuizVolumeCoverageTest {
+    private val gson = Gson()
+    private val from = LocalDate.of(2026, 10, 22)
+
+    /** 2026-10-23 基线（按当次实际投影复算）：投影全部基础单元缺 154 卷、二轮缺 86 卷。 */
+    private val knownMissingFoundation = 154
+    private val knownMissingRoundTwo = 86
+
+    private val outDir = File("build/quiz-volume-coverage-20261023")
+
+    private fun assetsDir(): File = File(requireNotNull(System.getProperty("yanxu.assets")))
+
+    private fun curriculumNodes(): List<SyllabusNode> {
+        val file = File(assetsDir(), "curriculum.json")
+        return JsonParser.parseString(file.readText()).asJsonObject.getAsJsonArray("nodes")
+            .map { gson.fromJson(it, SyllabusNode::class.java) }
+    }
+
+    /** 与 ScheduleBalanceWorkloadTest 同一份基线输入：同一起点、同一窗口、基础进度从头。 */
+    private fun baseline(): StudySnapshot = StudySnapshot(
+        profiles = listOf(
+            UserProfile(
+                startDate = from.toString(), dailyMinutes = 120, onboarded = true,
+                semesterStart = "2026-09-07", politicsStart = "2099-01-01"
+            )
+        ),
+        goals = listOf(ExamGoal(examDate = "2027-12-25", provisional = true)),
+        nodes = curriculumNodes(),
+        availability = AvailabilityTemplate.defaults()
+    )
+
+    private fun papers(): List<JsonObject> {
+        val asset = File(assetsDir(), "horizon_task_quizzes.json")
+        assertTrue("题卷资产不存在：$asset", asset.isFile)
+        return JsonParser.parseString(asset.readText()).asJsonObject.getAsJsonArray("papers")
+            .map { it.asJsonObject }
+    }
+
+    @Test fun assetPapersAreStructurallyComplete() {
+        val all = papers()
+        assertTrue("资产里一卷都没有：先核对资产是否被换掉，不要当成'全部已覆盖'", all.isNotEmpty())
+        val blank = all.filter { it.get("unitId")?.asString.orEmpty().isBlank() }
+        assertTrue("unitId 为空的卷：${blank.size} 条", blank.isEmpty())
+        val notFive = all.filter { it.getAsJsonArray("questions")?.size() != 5 }
+        assertTrue("不是五题的卷：${notFive.map { it.get("unitId")?.asString }}", notFive.isEmpty())
+        val ids = all.map { it.get("unitId").asString }
+        assertEquals("同一 unitId 出现多卷", ids.size, ids.distinct().size)
+        println("[覆盖] 资产卷数=${ids.size}，unitId 为空=0，非五题=0，重复 unitId=0")
+    }
+
+    @Test fun scheduledUnitGapIsCountedAndWritten() {
+        val projection = FoundationHorizon.project(baseline(), from)
+        val covered = papers().map { it.get("unitId").asString }.toSet()
+
+        // 两个口径都要报，不能只挑好看的那个：
+        // - planned：这一轮**真的排进计划**的基础任务单元；
+        // - all：投影的全部基础单元（含一轮目标前没能排进来的，如未开放的政治）。
+        // 审计与 verify_schedule_balance 用的是 all；只报 planned 会让数字凭空变小。
+        val foundationTasks = projection.tasks.filter { FoundationHorizon.isFoundationRound(it.kind) }
+        val planned = foundationTasks.map { FoundationHorizon.sourceField(it.customSource, "单元") }
+            .filter { it.isNotBlank() }.distinct().sorted()
+        val allUnits = projection.unitLedger.map { it.unitId }.distinct().sorted()
+        val roundTwo = projection.tasks.filter { it.kind == "二轮" }
+            .map { it.id.removePrefix("h6:") }.filter { it.isNotBlank() }.distinct().sorted()
+
+        assertTrue("基础单元一个都没排出来：先核对排程，再谈配卷", planned.isNotEmpty())
+        assertEquals("同一基础单元 id 在计划里出现多次", planned.size, planned.distinct().size)
+        assertTrue("排进计划的单元应当是全部基础单元的子集：planned=${planned.size}, all=${allUnits.size}", planned.size <= allUnits.size)
+        assertEquals("排进计划的单元都应当在台账里", emptyList<String>(), planned.filterNot { it in allUnits })
+
+        val missingPlanned = planned.filterNot { it in covered }
+        val missingAll = allUnits.filterNot { it in covered }
+        val missingRoundTwo = roundTwo.filterNot { it in covered }
+
+        val detailByUnit = foundationTasks.associateBy { FoundationHorizon.sourceField(it.customSource, "单元") }
+        val lines = mutableListOf<String>()
+        lines += """  "from": "$from","""
+        lines += """  "plannedFoundationUnits": ${planned.size},"""
+        lines += """  "allFoundationUnits": ${allUnits.size},"""
+        lines += """  "plannedFoundationCovered": ${planned.size - missingPlanned.size},"""
+        lines += """  "plannedFoundationMissing": ${missingPlanned.size},"""
+        lines += """  "allFoundationMissing": ${missingAll.size},"""
+        lines += """  "roundTwoUnits": ${roundTwo.size},"""
+        lines += """  "roundTwoCovered": ${roundTwo.size - missingRoundTwo.size},"""
+        lines += """  "roundTwoMissing": ${missingRoundTwo.size},"""
+        lines += """  "missingFoundation": ["""
+        missingAll.forEachIndexed { index, unit ->
+            val task = detailByUnit[unit]
+            val track = task?.let { FoundationHorizon.sourceField(it.customSource, "学习线") }.orEmpty()
+            val section = task?.let { FoundationHorizon.sourceField(it.customSource, "小节") }.orEmpty()
+            lines += """    { "unitId": "$unit", "track": "$track", "nodeId": "${unit.substringBefore('#')}", "section": "$section", "plannedThisRound": ${unit in planned} }""" +
+                if (index < missingAll.lastIndex) "," else ""
+        }
+        lines += """  ],"""
+        lines += """  "missingRoundTwo": ["""
+        missingRoundTwo.forEachIndexed { index, unit ->
+            lines += """    "$unit"""" + if (index < missingRoundTwo.lastIndex) "," else ""
+        }
+        lines += """  ]"""
+        outDir.mkdirs()
+        File(outDir, "gap.json").writeText("{\n" + lines.joinToString("\n") + "\n}\n", Charsets.UTF_8)
+
+        println(
+            "[覆盖] 实际排程范围：排入计划的基础单元 ${planned.size}（已有卷 ${planned.size - missingPlanned.size}、缺 ${missingPlanned.size}）；" +
+                "投影全部基础单元 ${allUnits.size}，缺 ${missingAll.size}；二轮单元 ${roundTwo.size}（已有卷 ${roundTwo.size - missingRoundTwo.size}、缺 ${missingRoundTwo.size}）"
+        )
+        println("[覆盖] 缺口清单：${File(outDir, "gap.json").absolutePath}")
+        assertEquals(
+            "已覆盖 + 缺卷必须正好等于全部基础单元数",
+            allUnits.size,
+            allUnits.count { it in covered } + missingAll.size
+        )
+        assertEquals(
+            "已覆盖 + 缺卷必须正好等于排进计划的基础单元数",
+            planned.size,
+            planned.count { it in covered } + missingPlanned.size
+        )
+        assertTrue("基础缺卷回退：${missingAll.size} > $knownMissingFoundation", missingAll.size <= knownMissingFoundation)
+        assertTrue("二轮缺卷回退：${missingRoundTwo.size} > $knownMissingRoundTwo", missingRoundTwo.size <= knownMissingRoundTwo)
+    }
+}

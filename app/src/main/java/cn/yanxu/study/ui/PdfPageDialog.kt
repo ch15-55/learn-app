@@ -19,6 +19,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
 import cn.yanxu.study.data.PdfMaterial
 import cn.yanxu.study.data.StudySnapshot
 import cn.yanxu.study.data.pdfMaterials
@@ -59,7 +60,7 @@ private suspend fun renderPreview(file: File, page: Int): Bitmap = withContext(D
                 val width = (source.width * scale).toInt().coerceAtLeast(1)
                 val height = (source.height * scale).toInt().coerceAtLeast(1)
                 // PdfRenderer 只接受 ARGB_8888；用 RGB_565 会抛 "Unsupported pixel format"。
-                Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
+                createBitmap(width, height).also {
                     it.eraseColor(AndroidColor.WHITE)
                     source.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
                 }

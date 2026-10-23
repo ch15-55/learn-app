@@ -1,7 +1,6 @@
 package cn.yanxu.study.ui
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -17,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.AiErrors
@@ -106,7 +106,7 @@ fun AiSettingsScreen(vm: StudyViewModel, s: StudySnapshot, onBack: () -> Unit, o
             }
             Button(onOpenChat, Modifier.fillMaxWidth()) { Text("进入 AI 助手") }
             TextButton({
-                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://platform.deepseek.com/api_keys"))) }
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, "https://platform.deepseek.com/api_keys".toUri())) }
                     .onFailure { vm.message.value = "没有可打开浏览器的应用；请手动访问 platform.deepseek.com" }
             }, Modifier.fillMaxWidth()) { Text("还没有密钥？前往 DeepSeek 创建") }
             SurfaceCard {

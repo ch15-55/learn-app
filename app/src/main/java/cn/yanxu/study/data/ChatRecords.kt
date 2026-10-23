@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.core.graphics.scale
 import androidx.room.withTransaction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -246,7 +247,7 @@ suspend fun Repository.prepareChatAttachment(uri: Uri, label: String = ""): Chat
         val maxSide = maxOf(bitmap.width, bitmap.height)
         val scaled = if (maxSide > 1600) {
             val ratio = 1600f / maxSide
-            Bitmap.createScaledBitmap(bitmap, (bitmap.width * ratio).toInt().coerceAtLeast(1), (bitmap.height * ratio).toInt().coerceAtLeast(1), true)
+            bitmap.scale((bitmap.width * ratio).toInt().coerceAtLeast(1), (bitmap.height * ratio).toInt().coerceAtLeast(1))
         } else bitmap
         try {
             val dir = File(context.filesDir, "chat-files").apply { mkdirs() }

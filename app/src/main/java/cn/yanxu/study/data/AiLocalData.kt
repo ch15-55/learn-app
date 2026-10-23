@@ -59,7 +59,7 @@ object AiLocalData {
             when (k) {
                 "text", "date" -> { require(p.isString && p.asString.length <= 4000) { "应为不超过4000字的文本" }; if (k == "date") LocalDate.parse(p.asString) }
                 "bool" -> require(p.isBoolean) { "应为布尔值" }
-                "int" -> { require(p.isNumber && Regex("-?[0-9]{1,9}").matches(p.asString)) { "应为整数" }; p.asInt }
+                "int" -> require(p.isNumber && Regex("-?[0-9]{1,9}").matches(p.asString)) { "应为整数" }
             }
         }
         when (kind) {

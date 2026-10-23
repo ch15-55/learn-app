@@ -1,6 +1,7 @@
 package cn.yanxu.study.data
 
 import android.graphics.Bitmap
+import androidx.core.graphics.scale
 import cn.yanxu.study.engine.PhotoQualityCheck
 import kotlin.math.max
 import kotlin.math.min
@@ -15,7 +16,7 @@ fun analyzePhoto(source: Bitmap): PhotoQuality {
     val scale = if (longest <= 320) 1f else 320f / longest
     val w = max(1, (source.width * scale).toInt())
     val h = max(1, (source.height * scale).toInt())
-    val small = if (w == source.width && h == source.height) source else Bitmap.createScaledBitmap(source, w, h, true)
+    val small = if (w == source.width && h == source.height) source else source.scale(w, h)
     val pixels = IntArray(w * h)
     small.getPixels(pixels, 0, w, 0, 0, w, h)
     if (small !== source) small.recycle()

@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.core.graphics.createBitmap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -123,7 +124,7 @@ private suspend fun renderPdfPage(file: File, requested: Int): RenderedPage = wi
                 val width = (source.width * scale).toInt().coerceAtLeast(1)
                 val height = (source.height * scale).toInt().coerceAtLeast(1)
                 // PdfRenderer 只接受 ARGB_8888；用 RGB_565 会直接抛 "Unsupported pixel format"。
-                val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                val bitmap = createBitmap(width, height)
                 bitmap.eraseColor(AndroidColor.WHITE)
                 source.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
                 RenderedPage(bitmap, pdf.pageCount, index + 1)

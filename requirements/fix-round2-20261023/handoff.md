@@ -1,5 +1,43 @@
 # 2026-10-23 二轮巩固抢占修复 交接
 
+## 第三批：审计 P3（按影响清 lint）+ 缺卷口径变成可复算用例
+
+**lint**：只改**不改变行为**的项，不做版本升级，也不碰计时落盘。
+
+| 处理 | 条数 | 说明 |
+|---|---:|---|
+| UseKtx（纯语法） | 9 → 0 | `Bitmap.createScaledBitmap`→`scale`、`Bitmap.createBitmap(w,h,Config)`→`createBitmap(w,h)`、`Color.parseColor`→`toColorInt`、`canvas.save/translate/restore`→`withTranslation`、`Uri.parse`→`toUri`。逐处核过语义等价 |
+| CheckResult | 1 → 0 | `AiLocalData` 里 `p.asInt` 结果无人使用；正则已限定 9 位，去掉这次多余取值，不改校验 |
+| HardcodedText | 4 → 0 | 桌面小组件 4 条占位文案移入 `strings.xml`。这 4 条在运行时都被 `setTextViewText` 覆盖，只是布局占位 |
+| ObsoleteSdkInt | 1 → 0 | `mipmap-anydpi-v26` → `mipmap-anydpi`（minSdk 26，v33 变体仍在） |
+| MonochromeLauncherIcon | 2 → 0 | 基础图标补 `<monochrome>`，复用仓库里**已有**的 `@drawable/ic_launcher_monochrome`（v33 变体本来就在用），没有新造资源 |
+| DataExtractionRules | 1 → 0 | 清单补 `android:fullBackupContent`，新增 `res/xml/backup_rules.xml` 全量排除，与既有 `data_extraction_rules.xml` 同一边界（学习数据只走应用内显式导出） |
+| UnusedAttribute | 1 → 0 | 无障碍服务配置加 `tools:targetApi="31"`，声明 `isAccessibilityTool` 的生效版本 |
+
+结果：**0 error / 68 warning / 2 hint → 0 error / 49 warning / 2 hint**。
+
+**刻意没改的**（附理由，不当成"已清理"）：
+
+- `ApplySharedPref` 14 条：`StudyTimerService` / `PhoneGuard` / `ScheduleAwareReminderWorker` 的 `commit()` 是刻意的——
+  计时状态要在进程被杀前落盘，恢复正确性依赖它。机械换成 `apply()` 会把后台写入变成异步丢数据。
+- 剩余 `UseKtx` 19 条：绝大多数就是上面这些 `SharedPreferences.edit`，同一原因。
+- `GradleDependency` 12 + `AndroidGradlePluginVersion` 2：升级依赖版本属于独立变更，需另行验证与用户确认，本轮不做。
+
+**缺卷口径变成可复算用例**：新增 `QuizVolumeCoverageTest`，用**当前实际排程范围**投影后与资产
+`horizon_task_quizzes.json` 对齐，逐条写出缺口到 `app/build/quiz-volume-coverage-20261023/gap.json`
+（构建目录，不进 Git），并把两个口径都打印出来，避免只挑好看的那个：
+
+- 投影全部基础单元 **306**，已有卷 152，**缺 154**（与审计一致，也是 `verify_schedule_balance.py` 的口径）；
+- 其中这一轮**真的排进计划**的 293 个，缺 148（差的 13 个是政治单元：本基线 `politicsStart=2099-01-01`，
+  一轮目标 2027-03-31 前根本没开放，按台账记"内部待排"）；
+- 二轮单元 **167**，已有卷 81，**缺 86**（与审计一致）。
+
+用例把 154 / 86 写成**缺口上限门**：补一批下调一档，回退即失败。它是清点，不是验收——
+不能证明已有卷的学科正确性，也不替代冻结重建回比。
+
+**这批的实际验证**：`:app:assembleDebug` BUILD SUCCESSFUL；`:app:testDebugUnitTest`（94 类选择口径）
+BUILD SUCCESSFUL，XML **94 类 / 711 例，0 失败、0 error、0 skip**；`:app:lintDebug` BUILD SUCCESSFUL，0 error / 49 warning / 2 hint。
+
 ## 第二批：审计 P2（构建目录 + 重复投影）
 
 用户 2026-10-23 指示「全做」，本线继续处理审计 P2 的两项，均为代码侧。

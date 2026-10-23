@@ -12,7 +12,7 @@
         android:id="@+id/widget_eyebrow"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="研序 · 今天"
+        android:text="@string/widget_eyebrow"
         android:textSize="11sp"
         android:textColor="#4F6B5D" />
 
@@ -23,7 +23,7 @@
         android:layout_marginTop="4dp"
         android:maxLines="1"
         android:ellipsize="end"
-        android:text="准备今天的学习"
+        android:text="@string/widget_title_placeholder"
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#20372B" />
@@ -35,7 +35,7 @@
         android:layout_marginTop="2dp"
         android:maxLines="2"
         android:ellipsize="end"
-        android:text="打开研序看看下一步"
+        android:text="@string/widget_detail_placeholder"
         android:textSize="12sp"
         android:textColor="#5E7568" />
 
@@ -44,7 +44,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="进入专注 →"
+        android:text="@string/widget_action_placeholder"
         android:textSize="12sp"
         android:textStyle="bold"
         android:textColor="#2F6B4F" />

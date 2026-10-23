@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    研序的备份内容为空：学习数据由应用内 BackupManager 显式导出/恢复（用户自己选择目标），
+    不允许系统把学习库、错题本与照片悄悄传到云端。allowBackup="false" 之外的第二道保险，
+    供 API 31+ 与 lint 核对。data_extraction_rules.xml 管的是同一条边界的新版本写法。
+-->
+<full-backup-content>
+    <exclude domain="root" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>

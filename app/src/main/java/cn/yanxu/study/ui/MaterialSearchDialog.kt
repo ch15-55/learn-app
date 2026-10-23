@@ -16,6 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
 import cn.yanxu.study.data.PdfMaterial
 import cn.yanxu.study.data.StudySnapshot
 import cn.yanxu.study.data.pdfMaterials
@@ -246,7 +247,7 @@ private fun renderPdfPage(file: File, page: Int): ByteArray? {
             renderer.openPage(page - 1).use { p ->
                 val width = 1000
                 val height = (width.toLong() * p.height / p.width).toInt().coerceIn(1, 5000)
-                val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                val bitmap = createBitmap(width, height)
                 try {
                     p.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
                     val out = ByteArrayOutputStream()

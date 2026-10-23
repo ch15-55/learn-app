@@ -10,6 +10,8 @@ import android.graphics.pdf.PdfDocument
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
+import androidx.core.graphics.toColorInt
+import androidx.core.graphics.withTranslation
 import cn.yanxu.study.engine.PrintQuestion
 import cn.yanxu.study.engine.printSheet
 import java.io.ByteArrayOutputStream
@@ -39,7 +41,7 @@ suspend fun Repository.buildWrongPrintPdf(
     var y = margin
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK }
     val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#9AA79F"); style = Paint.Style.STROKE; strokeWidth = 0.6f
+        color = "#9AA79F".toColorInt(); style = Paint.Style.STROKE; strokeWidth = 0.6f
         pathEffect = android.graphics.DashPathEffect(floatArrayOf(3f, 3f), 0f)
     }
     val imagePaint = Paint(Paint.FILTER_BITMAP_FLAG)
@@ -60,10 +62,7 @@ suspend fun Repository.buildWrongPrintPdf(
             .setLineSpacing(0f, 1.18f)
             .setIncludePad(false)
             .build()
-        canvas.save()
-        canvas.translate(margin, y)
-        layout.draw(canvas)
-        canvas.restore()
+        canvas.withTranslation(margin, y) { layout.draw(this) }
         y += layout.height + gapAfter
         return y
     }
