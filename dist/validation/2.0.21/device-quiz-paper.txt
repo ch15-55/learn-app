@@ -1,0 +1,24 @@
+
+cn.yanxu.study.TaskQuizDeviceTest:
+Error in fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(cn.yanxu.study.TaskQuizDeviceTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.TaskQuizDeviceTest.tapListed(TaskQuizDeviceTest.kt:103)
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(TaskQuizDeviceTest.kt:60)
+
+
+Time: 25.753
+There was 1 failure:
+1) fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(cn.yanxu.study.TaskQuizDeviceTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at cn.yanxu.study.TaskQuizDeviceTest.tapListed(TaskQuizDeviceTest.kt:103)
+	at cn.yanxu.study.TaskQuizDeviceTest.fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment(TaskQuizDeviceTest.kt:60)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+

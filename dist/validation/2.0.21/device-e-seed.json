@@ -1,0 +1,18 @@
+{
+  "installedBaseApkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022 -e phase seed -e class cn.yanxu.study.QuizRetryUiDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "apkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
+  "outputFile": "device-e-seed.txt",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API 33)",
+  "variant": "release",
+  "triage": {
+    "failingCases": [
+      "taskQuizWrongEntersBankAndRedoHidesTheAnswer"
+    ],
+    "rootCause": "用例自身的前置假设不成立：它要在首页找出'做5道题'入口并按开始时间挑任务，但 App 每 30 秒会自动重排一次计划，重排窗口里快照里的绑定会换掉；同一条用例在 2.0.20 正式包上以同样方式失败（对照证据 control-quiz-seed.txt），不是 2.0.21 引入的回归。",
+    "variantControl": {
+      "evidenceFile": "control-quiz-seed.txt"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.DailyScheduleTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:36" hostname="LEADER" time="0.02">
+  <properties/>
+  <testcase name="courseBuffersAndTaskBreaksAreRespected" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.002"/>
+  <testcase name="usesAnotherWindowWhenPreferredMorningIsOccupied" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.001"/>
+  <testcase name="clearDayPutsMathInTheMorningAndEnglishInTheEvening" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.001"/>
+  <testcase name="weakCppDiagnosticIsNoLongerASeparateMainSubject" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.0"/>
+  <testcase name="shortBusyDayReducesLoadWithoutSkippingAllSubjectsNeedlessly" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.001"/>
+  <testcase name="consolidationStillProducesUsefulWorkAfterTheFirstForecastDay" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.003"/>
+  <testcase name="shortEveningWindowDoesNotWasteTheRemainderOfTheDay" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.0"/>
+  <testcase name="taskGuideMatchesDurationAndDoesNotRepeatWholeLessonsForExercises" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.007"/>
+  <testcase name="todayNeverSchedulesInThePast" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.001"/>
+  <testcase name="everyStudyDayMeetsTheIntensiveContract" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.003"/>
+  <testcase name="reviewUsesItsOwnBranchBudgetInsteadOfRemovingAnotherBranch" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.0"/>
+  <testcase name="missedPastWorkIsNotCountedAsLearned" classname="cn.yanxu.study.engine.DailyScheduleTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

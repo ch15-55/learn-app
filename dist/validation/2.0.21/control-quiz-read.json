@@ -1,0 +1,11 @@
+{
+  "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
+  "variant": "release",
+  "apkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "installedBaseApkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API 33)",
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022 phase=read -e class cn.yanxu.study.QuizRetryUiDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "outputFile": "control-quiz-read.txt",
+  "role": "variantControl",
+  "controlNote": "对照实验：同一条用例在 2.0.20 正式包（sha 295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc）上跑，失败方式与候选包一致。"
+}

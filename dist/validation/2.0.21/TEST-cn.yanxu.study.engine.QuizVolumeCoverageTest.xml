@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.QuizVolumeCoverageTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:42" hostname="LEADER" time="0.541">
+  <properties/>
+  <testcase name="assetPapersAreStructurallyComplete" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.022"/>
+  <testcase name="scheduledUnitGapIsCountedAndWritten" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.519"/>
+  <system-out><![CDATA[[覆盖] 资产卷数=406，unitId 为空=0，非五题=0，重复 unitId=0
+[覆盖] 实际排程范围：排入计划的基础单元 293（已有卷 146、缺 147）；投影全部基础单元 306，缺 153；二轮单元 167（已有卷 81、缺 86）
+[覆盖] 缺口清单：F:\学习app\app\build\quiz-volume-coverage-20261023\gap.json
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,18 @@
+{
+  "suite": "cn.yanxu.study.TaskQuizDeviceTest",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API33)",
+  "apkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022  -e class cn.yanxu.study.TaskQuizDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "installedBaseApkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "variant": "release",
+  "outputFile": "device-quiz-paper.txt",
+  "triage": {
+    "failingCases": [
+      "fiveQuestionsGradeSaveRestoreAndCanFillTheTaskSelfAssessment"
+    ],
+    "rootCause": "用例要按选项文案在测验面板的懒列表里逐项定位，找不到就超时；同一条用例在 2.0.20 正式包上以同样方式失败（对照证据 control-quiz-paper.txt），不是 2.0.21 引入的回归。",
+    "variantControl": {
+      "evidenceFile": "control-quiz-paper.txt"
+    }
+  }
+}

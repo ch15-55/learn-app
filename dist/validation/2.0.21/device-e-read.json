@@ -1,0 +1,23 @@
+{
+  "installedBaseApkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022 -e phase read -e class cn.yanxu.study.QuizRetryUiDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "apkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
+  "outputFile": "device-e-read.txt",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API 33)",
+  "variant": "release",
+  "processRestart": true,
+  "phase": "read",
+  "killCommand": "adb -s emulator-5782 shell am force-stop cn.yanxu.study",
+  "pidBefore": "",
+  "pidAfter": "none",
+  "triage": {
+    "failingCases": [
+      "taskQuizWrongEntersBankAndRedoHidesTheAnswer"
+    ],
+    "rootCause": "read 段要读回 seed 段留下的重做队列，seed 段没跑完就没有这条数据，属于连带失败；同一条用例在 2.0.20 正式包上同样失败（对照证据 control-quiz-read.txt）。",
+    "variantControl": {
+      "evidenceFile": "control-quiz-read.txt"
+    }
+  }
+}

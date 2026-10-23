@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.WeekendCoursesTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:49" hostname="LEADER" time="2.588">
+  <properties/>
+  <testcase name="stm32AfterMcuIsLabelledAsPredictedDependencyAndNeverFaked" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.567"/>
+  <testcase name="boardAndCredentialSectionsDeclareTheirDependency" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.246"/>
+  <testcase name="saturdayAndSundayAreExtensionDaysAndWeekdaysAreNot" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.003"/>
+  <testcase name="sixCoursesKeepDistinctStableIdentities" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.196"/>
+  <testcase name="representativeWeekCoversSixCoursesWithExactTemplateMinutes" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.198"/>
+  <testcase name="weekendsCarryNoMainLineAndWeekdaysCarryNoExtension" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.208"/>
+  <testcase name="runtimeNodesCoverTaskParentsWithoutBecomingExamGaps" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.67"/>
+  <testcase name="weekendUnitsBindByOwnIdentityAndAreNotFaked" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.307"/>
+  <testcase name="weekendsKeepEnglishFloor" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.193"/>
+  <system-out><![CDATA[[顺延] 编译原理 模板 645-735 放不下，实际 780-870
+[顺延] AI Agent 模板 840-930 放不下，实际 875-965
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

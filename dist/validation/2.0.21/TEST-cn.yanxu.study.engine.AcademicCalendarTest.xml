@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.AcademicCalendarTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:36" hostname="LEADER" time="0.003">
+  <properties/>
+  <testcase name="regular course stops after semester end but exact date still applies" classname="cn.yanxu.study.engine.AcademicCalendarTest" time="0.001"/>
+  <testcase name="holiday minutes cap not all-day" classname="cn.yanxu.study.engine.AcademicCalendarTest" time="0.0"/>
+  <testcase name="holiday range and semester end are date based" classname="cn.yanxu.study.engine.AcademicCalendarTest" time="0.0"/>
+  <testcase name="calendar validation rejects reversed ranges and bad caps" classname="cn.yanxu.study.engine.AcademicCalendarTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

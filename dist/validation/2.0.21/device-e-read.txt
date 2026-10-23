@@ -1,0 +1,24 @@
+
+cn.yanxu.study.QuizRetryUiDeviceTest:
+Error in taskQuizWrongEntersBankAndRedoHidesTheAnswer(cn.yanxu.study.QuizRetryUiDeviceTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at cn.yanxu.study.QuizRetryUiDeviceTest.taskQuizWrongEntersBankAndRedoHidesTheAnswer(QuizRetryUiDeviceTest.kt:78)
+
+
+Time: 16.935
+There was 1 failure:
+1) taskQuizWrongEntersBankAndRedoHidesTheAnswer(cn.yanxu.study.QuizRetryUiDeviceTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at cn.yanxu.study.QuizRetryUiDeviceTest.taskQuizWrongEntersBankAndRedoHidesTheAnswer(QuizRetryUiDeviceTest.kt:78)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+

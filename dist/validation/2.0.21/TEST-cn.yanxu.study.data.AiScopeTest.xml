@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.data.AiScopeTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:36" hostname="LEADER" time="0.009">
+  <properties/>
+  <testcase name="objectAndFieldProtectionCanBeCombined" classname="cn.yanxu.study.data.AiScopeTest" time="0.003"/>
+  <testcase name="materialsCannotRaiseWritePermission" classname="cn.yanxu.study.data.AiScopeTest" time="0.0"/>
+  <testcase name="globalNoWritePhrasesStillBlockEveryWrite" classname="cn.yanxu.study.data.AiScopeTest" time="0.002"/>
+  <testcase name="unresolvedProtectionIsNotGuessed" classname="cn.yanxu.study.data.AiScopeTest" time="0.0"/>
+  <testcase name="genericRecordNounsDoNotBreakObjectMatching" classname="cn.yanxu.study.data.AiScopeTest" time="0.0"/>
+  <testcase name="keepingTheRestUnchangedOnlyAllowsNamedFields" classname="cn.yanxu.study.data.AiScopeTest" time="0.001"/>
+  <testcase name="catalogTellsTheModelTheSameLimitTheValidatorEnforces" classname="cn.yanxu.study.data.AiScopeTest" time="0.0"/>
+  <testcase name="writtenFieldsAndTargetsComeFromTheProtocolNotTheModel" classname="cn.yanxu.study.data.AiScopeTest" time="0.001"/>
+  <testcase name="localNegationKeepsTheRoundWritable" classname="cn.yanxu.study.data.AiScopeTest" time="0.0"/>
+  <testcase name="everyQueryToolSharesTheSameLimitRange" classname="cn.yanxu.study.data.AiScopeTest" time="0.001"/>
+  <testcase name="protectionWordAfterTheObjectIsStillAProtection" classname="cn.yanxu.study.data.AiScopeTest" time="0.0"/>
+  <testcase name="fieldProtectionIsSeparatedFromObjectProtection" classname="cn.yanxu.study.data.AiScopeTest" time="0.001"/>
+  <testcase name="writeVerbsCannotOverrideAReadOnlyRound" classname="cn.yanxu.study.data.AiScopeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

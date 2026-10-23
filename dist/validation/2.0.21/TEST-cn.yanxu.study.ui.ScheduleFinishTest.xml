@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.ui.ScheduleFinishTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:51" hostname="LEADER" time="0.019">
+  <properties/>
+  <testcase name="snapshotOrWidgetFailureDoesNotUndoThePlan" classname="cn.yanxu.study.ui.ScheduleFinishTest" time="0.005"/>
+  <testcase name="nonExceptionFailureIsNotReportedAsSavedSchedule" classname="cn.yanxu.study.ui.ScheduleFinishTest" time="0.003"/>
+  <testcase name="planAndMarkerFailureStayInsideTheBoundary" classname="cn.yanxu.study.ui.ScheduleFinishTest" time="0.002"/>
+  <testcase name="cancelDuringPlanDoesNotStoreARetryMarker" classname="cn.yanxu.study.ui.ScheduleFinishTest" time="0.002"/>
+  <testcase name="cancelAfterASuccessfulPlanPropagatesAndReentrySeesTheCompletion" classname="cn.yanxu.study.ui.ScheduleFinishTest" time="0.004"/>
+  <testcase name="planFailureStoresTheRetryMarkerAndALaterPlanRunsOnce" classname="cn.yanxu.study.ui.ScheduleFinishTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

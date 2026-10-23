@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.IntensiveAuditTableTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:34" hostname="LEADER" time="1.371">
+  <properties/>
+  <testcase name="auditTableIsGeneratedFromTheRealEngine" classname="cn.yanxu.study.engine.IntensiveAuditTableTest" time="1.33"/>
+  <testcase name="nearRangePlanMeetsTheIntensiveContract" classname="cn.yanxu.study.engine.IntensiveAuditTableTest" time="0.022"/>
+  <testcase name="oldConfigurationIsMeasuredNotInvented" classname="cn.yanxu.study.engine.IntensiveAuditTableTest" time="0.018"/>
+  <system-out><![CDATA[=== 逐日审计表 ===
+计划起点 2026-10-19 · 近程 14 天 · 全程到 2027-03-31
+2026-10-19 周一 数学日 课程285 容量325 目标290 实际213 英语45 65% [english-reading, english-vocabulary, linear, math, probability]
+2026-10-20 周二 408日 课程280 容量320 目标285 实际240 英语45 75% [co, ds, english-reading, english-vocabulary, net, os]
+2026-10-21 周三 数学日 课程185 容量445 目标400 实际317 英语60 71% [english-reading, english-vocabulary, linear, math, probability]
+2026-10-22 周四 408日 课程375 容量205 目标180 实际147 英语45 71% [co, ds, english-reading, english-vocabulary, net, os]
+2026-10-23 周五 数学日 课程375 容量220 目标195 实际150 英语45 68% [english-reading, english-vocabulary, linear, math, probability]
+2026-10-24 周六 拓展日 课程0 容量660 目标590 实际300 英语60 45% [english-reading, english-vocabulary, weekend]
+2026-10-25 周日 拓展日 课程0 容量660 目标590 实际330 英语60 50% [english-reading, english-vocabulary, weekend]
+2026-10-26 周一 408日 课程285 容量325 目标290 实际224 英语45 68% [co, ds, english-reading, english-vocabulary, net, os]
+2026-10-27 周二 数学日 课程0 容量660 目标590 实际590 英语60 89% [english-reading, english-vocabulary, linear, math, probability]
+2026-10-28 周三 408日 课程0 容量660 目标590 实际525 英语60 79% [co, ds, english-reading, english-vocabulary, net, os]
+2026-10-29 周四 数学日 课程375 容量205 目标180 实际150 英语45 73% [english-reading, english-vocabulary, linear, math, probability]
+2026-10-30 周五 408日 课程375 容量220 目标195 实际160 英语45 72% [co, ds, english-reading, english-vocabulary, net, os]
+2026-10-31 周六 拓展日 课程0 容量660 目标590 实际210 英语60 31% [english-reading, english-vocabulary, weekend]
+2026-11-01 周日 拓展日 课程540 容量210 目标185 实际135 英语45 64% [english-reading, english-vocabulary, weekend]
+最满课日 2026-11-01（课程 540 分钟）容量 210 实际 135
+空课日 2026-10-27 容量 660 实际 590
+全程任务 924 个，基础结束 2027-02-11，未放入 2
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
