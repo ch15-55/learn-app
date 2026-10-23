@@ -1,0 +1,11 @@
+{
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022  -e class cn.yanxu.study.BookEntryDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "apkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "suite": "cn.yanxu.study.BookEntryDeviceTest",
+  "role": "variantControl",
+  "variant": "release",
+  "installedBaseApkSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "outputFile": "control-book.txt",
+  "controlNote": "对照实验：同一条用例在 2.0.20 正式包（sha $oldSha）上跑，用于区分\"2.0.21 引入的回归\"与\"既有/环境性失败\"。",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API 33)"
+}

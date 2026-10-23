@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.yanxu.study.engine.AppliedQuizMediumPlusTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:36" hostname="LEADER" time="0.048">
+<testsuite name="cn.yanxu.study.engine.AppliedQuizMediumPlusTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-23T08:05:12" hostname="LEADER" time="0.056">
   <properties/>
-  <testcase name="everyParameterizedNodeProducesValidDistinctOptionsAcrossSeeds" classname="cn.yanxu.study.engine.AppliedQuizMediumPlusTest" time="0.024"/>
-  <testcase name="pipelineSpeedupUsesNonPipelinedCycleCount" classname="cn.yanxu.study.engine.AppliedQuizMediumPlusTest" time="0.004"/>
-  <testcase name="slowStartRoundsMatchesCeilLog2" classname="cn.yanxu.study.engine.AppliedQuizMediumPlusTest" time="0.02"/>
+  <testcase name="everyParameterizedNodeProducesValidDistinctOptionsAcrossSeeds" classname="cn.yanxu.study.engine.AppliedQuizMediumPlusTest" time="0.036"/>
+  <testcase name="pipelineSpeedupUsesNonPipelinedCycleCount" classname="cn.yanxu.study.engine.AppliedQuizMediumPlusTest" time="0.005"/>
+  <testcase name="slowStartRoundsMatchesCeilLog2" classname="cn.yanxu.study.engine.AppliedQuizMediumPlusTest" time="0.015"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

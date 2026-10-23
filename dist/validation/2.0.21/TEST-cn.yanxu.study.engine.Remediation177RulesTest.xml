@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.yanxu.study.engine.Remediation177RulesTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:42" hostname="LEADER" time="0.103">
+<testsuite name="cn.yanxu.study.engine.Remediation177RulesTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-23T08:05:19" hostname="LEADER" time="0.047">
   <properties/>
   <testcase name="resolvedAndUnresolvedWrongsStayUnresolved" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.001"/>
   <testcase name="sundaySpanDoesNotOverwriteTheFirstPeriod" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.001"/>
-  <testcase name="quizBindingFollowsMaterialNotTheClock" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.001"/>
+  <testcase name="quizBindingFollowsMaterialNotTheClock" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.0"/>
   <testcase name="explicitAppliedFlagBeatsIdFragments" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.0"/>
-  <testcase name="aHandEditedCourseIsNamedBeforeTheTemplateIsApplied" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.004"/>
-  <testcase name="endOfDayIsOnlyLegalAsAnEnd" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.093"/>
-  <testcase name="aRetakeIsNotAnotherFirstTest" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.002"/>
+  <testcase name="aHandEditedCourseIsNamedBeforeTheTemplateIsApplied" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.002"/>
+  <testcase name="endOfDayIsOnlyLegalAsAnEnd" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.041"/>
+  <testcase name="aRetakeIsNotAnotherFirstTest" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.001"/>
   <testcase name="completedMinutesStillCountTowardTheDayTotal" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.0"/>
   <testcase name="sameIndexWithDifferentOptionTextStaysTwoAttempts" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.001"/>
   <testcase name="anUnsubmittedExampleDraftLocksOnlyItsTask" classname="cn.yanxu.study.engine.Remediation177RulesTest" time="0.0"/>

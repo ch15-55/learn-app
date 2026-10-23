@@ -1,0 +1,9 @@
+{
+  "installedBaseApkSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4",
+  "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022  -e class cn.yanxu.study.WeekendUpgradeDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API 33)",
+  "outputFile": "device-weekend-upgrade.txt",
+  "suite": "cn.yanxu.study.WeekendUpgradeDeviceTest",
+  "variant": "release",
+  "apkSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4"
+}

@@ -1,9 +1,9 @@
 {
-  "installedBaseApkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "installedBaseApkSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4",
   "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022 -e phase full -e class cn.yanxu.study.QuizRetryUiDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
-  "apkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
-  "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
-  "outputFile": "device-e-ui.txt",
   "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API 33)",
-  "variant": "release"
+  "outputFile": "device-e-ui.txt",
+  "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
+  "variant": "release",
+  "apkSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4"
 }

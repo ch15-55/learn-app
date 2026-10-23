@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:42" hostname="LEADER" time="5.737">
+<testsuite name="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-10-23T08:05:19" hostname="LEADER" time="4.151">
   <properties/>
-  <testcase name="futureDayKindsFollowTheRemainingWorkload" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.315"/>
-  <testcase name="aUnitThatCannotFitWholeStaysUnplacedWithExplicitResidual" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.311"/>
-  <testcase name="unplacedMinutesAreInternalOnlyWithRealReason" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.29"/>
-  <testcase name="finishedWorkStaysAndRemainingShrinks" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.521"/>
-  <testcase name="placedUnitIsNeverTruncatedBelowItsWholeContent" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.282"/>
-  <testcase name="dailyCapacityIsRespected" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.255"/>
-  <testcase name="sameDayContinuationIsOrderedAndDoesNotCollide" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.313"/>
-  <testcase name="legacyAndNewOnTheSameInput" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.679"/>
-  <testcase name="roundTwoStartsAfterTheFoundationEnds" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.321"/>
-  <testcase name="realDoneUnitsAreNotCountedAsRemainingAndNotAsResidual" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.302"/>
-  <testcase name="workloadModelUsesRealExerciseCounts" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.009"/>
-  <testcase name="repeatProjectionIsStable" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.751"/>
-  <testcase name="everyUnitHasADestinationAndNoOverlap" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.328"/>
-  <testcase name="longLineGetsMoreWhileShortLinesKeepAMeaningfulBlock" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.336"/>
-  <testcase name="noCrossUnitMinuteBorrowing" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.218"/>
-  <testcase name="everyStudyDayKeepsTheWholeTrack" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.308"/>
-  <testcase name="everyUnitConservesItsOwnMinutes" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.197"/>
+  <testcase name="futureDayKindsFollowTheRemainingWorkload" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.264"/>
+  <testcase name="aUnitThatCannotFitWholeStaysUnplacedWithExplicitResidual" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.227"/>
+  <testcase name="unplacedMinutesAreInternalOnlyWithRealReason" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.223"/>
+  <testcase name="finishedWorkStaysAndRemainingShrinks" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.436"/>
+  <testcase name="placedUnitIsNeverTruncatedBelowItsWholeContent" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.228"/>
+  <testcase name="dailyCapacityIsRespected" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.214"/>
+  <testcase name="sameDayContinuationIsOrderedAndDoesNotCollide" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.214"/>
+  <testcase name="legacyAndNewOnTheSameInput" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.449"/>
+  <testcase name="roundTwoStartsAfterTheFoundationEnds" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.235"/>
+  <testcase name="realDoneUnitsAreNotCountedAsRemainingAndNotAsResidual" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.222"/>
+  <testcase name="workloadModelUsesRealExerciseCounts" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.005"/>
+  <testcase name="repeatProjectionIsStable" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.394"/>
+  <testcase name="everyUnitHasADestinationAndNoOverlap" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.203"/>
+  <testcase name="longLineGetsMoreWhileShortLinesKeepAMeaningfulBlock" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.204"/>
+  <testcase name="noCrossUnitMinuteBorrowing" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.194"/>
+  <testcase name="everyStudyDayKeepsTheWholeTrack" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.229"/>
+  <testcase name="everyUnitConservesItsOwnMinutes" classname="cn.yanxu.study.engine.ScheduleBalanceWorkloadTest" time="0.21"/>
   <system-out><![CDATA[== 旧口径（2026-10-22 之前） ==
 起点=2026-10-22  截止=2027-03-31  计划任务=779  基础任务=178  计划总分钟=40942  天数=161  日均=254
 预计基础结束=2027-03-31  完成=false  七支内部未放入=30

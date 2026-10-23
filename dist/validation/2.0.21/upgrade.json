@@ -1,17 +1,7 @@
 {
   "toVersion": "2.0.21 / versionCode 64",
-  "fromVersion": "2.0.20 / versionCode 63",
-  "toSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
-  "pidAfterForceStop": "",
-  "installCommand": "adb -s emulator-5782 install -r Y:\\app\\outputs\\apk\\release\\app-release.apk",
-  "fromSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc",
+  "installCommand": "adb -s emulator-5782 install -r (候选包路径)",
   "firstInstallTimeAfter": "2026-10-22 10:37:54",
-  "killCommand": "adb -s emulator-5782 shell am force-stop cn.yanxu.study",
-  "pidBefore": "",
-  "note": "先覆盖安装 2.0.20 正式包并用 2.0.20 自带的测试包播种，force-stop 后 adb install -r 升级到 2.0.21 候选包。没有 uninstall，两次版本之间没有 pm clear。",
-  "firstInstallTimeBefore": "2026-10-22 10:37:54",
-  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API33)",
-  "pidAfterStart": "9683",
   "dataChecks": [
     {
       "passed": true,
@@ -44,6 +34,17 @@
     {
       "passed": true,
       "name": "周末六门课父节点已补齐且未改动旧记录"
+    },
+    {
+      "passed": true,
+      "name": "升级前的旧日类型记录已把周末纠正成拓展日"
     }
-  ]
+  ],
+  "toSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API 33)",
+  "killCommand": "adb -s emulator-5782 shell am force-stop cn.yanxu.study",
+  "firstInstallTimeBefore": "2026-10-22 10:37:54",
+  "note": "先装 2.0.20 并让它自己写下旧的\"学习日类型\"记录（周末=math/cs），再 adb install -r 升级到 2.0.21；没有 uninstall，没有 pm clear。",
+  "fromVersion": "2.0.20 / versionCode 63",
+  "fromSha256": "295e84901964861a6561301892ab16873d192b6730df215ed0b4bf819eb9d5bc"
 }

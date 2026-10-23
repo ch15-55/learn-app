@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.yanxu.study.ui.PdfReadingLogicTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:51" hostname="LEADER" time="0.002">
+<testsuite name="cn.yanxu.study.ui.PdfReadingLogicTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-23T08:05:26" hostname="LEADER" time="0.001">
   <properties/>
   <testcase name="缩放被限制在适宽到四倍之间" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
-  <testcase name="空页码给出明确提示且不跳转" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.001"/>
+  <testcase name="空页码给出明确提示且不跳转" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
   <testcase name="零与负数页码被拒绝" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
   <testcase name="缩放叠加拖动时同时考虑平移量" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
   <testcase name="阅读位置可以原样编解码" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.001"/>

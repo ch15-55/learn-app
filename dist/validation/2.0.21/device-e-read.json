@@ -1,23 +1,16 @@
 {
-  "installedBaseApkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "installedBaseApkSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4",
   "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022 -e phase read -e class cn.yanxu.study.QuizRetryUiDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
-  "apkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
-  "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
-  "outputFile": "device-e-read.txt",
   "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API 33)",
+  "outputFile": "device-e-read.txt",
+  "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
   "variant": "release",
+  "apkSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4",
   "processRestart": true,
   "phase": "read",
   "killCommand": "adb -s emulator-5782 shell am force-stop cn.yanxu.study",
-  "pidBefore": "",
-  "pidAfter": "none",
-  "triage": {
-    "failingCases": [
-      "taskQuizWrongEntersBankAndRedoHidesTheAnswer"
-    ],
-    "rootCause": "read 段要读回 seed 段留下的重做队列，seed 段没跑完就没有这条数据，属于连带失败；同一条用例在 2.0.20 正式包上同样失败（对照证据 control-quiz-read.txt）。",
-    "variantControl": {
-      "evidenceFile": "control-quiz-read.txt"
-    }
-  }
+  "pidBefore": "16730",
+  "pidAfter": "16945",
+  "pidSource": "adb logcat -b events am_proc_start/am_kill",
+  "processNote": "seed 段进程 16730（08:14:44 启动、08:14:51 结束），宿主随后执行 force-stop；read 段以**新进程** 16945（08:14:58 启动）运行。PID 取自本次运行的 events 缓冲区，不是占位值。"
 }

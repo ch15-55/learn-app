@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.yanxu.study.engine.Acceptance172RegressionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:36" hostname="LEADER" time="0.118">
+<testsuite name="cn.yanxu.study.engine.Acceptance172RegressionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-23T08:05:12" hostname="LEADER" time="0.219">
   <properties/>
-  <testcase name="applicationEvidenceDoesNotBorrowBasicCounts" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.013"/>
-  <testcase name="unimplementedNodesFallBackToTheirOwnQuestionBank" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.039"/>
+  <testcase name="applicationEvidenceDoesNotBorrowBasicCounts" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.005"/>
+  <testcase name="unimplementedNodesFallBackToTheirOwnQuestionBank" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.049"/>
   <testcase name="continuityQuestionIsMathematicallyCorrect" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.0"/>
   <testcase name="failedMasteryKeepsItsFailedLabel" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.001"/>
   <testcase name="selfReportedAndObjectiveEvidenceAreDistinguished" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.0"/>
   <testcase name="wrongIdentityIsStableAndVariantAware" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.003"/>
   <testcase name="applicationSeventyIsUsableNotFailed" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.0"/>
-  <testcase name="fullBlockBeatsAnchorWhenEveningIsTooShort" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.001"/>
-  <testcase name="everyParameterizedQuestionIsSubmittableAcrossSeeds" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.057"/>
-  <testcase name="completingFirstSectionStillSchedulesTheNextSection" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.004"/>
+  <testcase name="fullBlockBeatsAnchorWhenEveningIsTooShort" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.046"/>
+  <testcase name="everyParameterizedQuestionIsSubmittableAcrossSeeds" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.082"/>
+  <testcase name="completingFirstSectionStillSchedulesTheNextSection" classname="cn.yanxu.study.engine.Acceptance172RegressionTest" time="0.033"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

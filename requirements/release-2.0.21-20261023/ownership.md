@@ -16,7 +16,9 @@
 | `app/src/androidTest/java/cn/yanxu/study/WeekendCoursesUiDeviceTest.kt` | 发版线 | 计划页「拓展」筛选的界面级验收 |
 | `app/src/androidTest/java/cn/yanxu/study/QuizRetryUiDeviceTest.kt`、`TaskQuizDeviceTest.kt`、`BookEntryDeviceTest.kt` | 发版线 | 让既有设备用例适应周末规则与 App 的 30 秒重排（不改产品行为） |
 | `app/src/androidTest/java/cn/yanxu/study/QuizHomeEntryProbeTest.kt` | 发版线 | 诊断探针：把当天每条任务的小测入口状态写到外部文件 |
-| `dist/validation/2.0.21/` | 发版线 | **候选包**（未发布）的设备证据、对照证据与分诊元数据 |
+| `app/src/androidTest/java/cn/yanxu/study/WeekendUpgradeDeviceTest.kt` | 发版线 | 日类型缺陷的设备级回归（迁移纠正 + 旧记录仍在时周末照样排拓展课） |
+| `app/src/main/java/cn/yanxu/study/engine/IntensiveSchedule.kt`、`FoundationHorizon.kt`、`GentlePlanner.kt`、`app/src/main/java/cn/yanxu/study/data/Repository.kt` | 发版线 | 日类型缺陷修复：周末优先于持久化覆盖 + 启动迁移纠正存量记录（用户 2026-10-23 拍板） |
+| `dist/validation/2.0.21/` | 发版线 | **正式包**（2.0.21 / 64）的设备证据、升级前后日类型对照与分诊元数据 |
 | `app/src/test/java/cn/yanxu/study/engine/IntensiveAuditTableTest.kt` | 发版线 | 审计断言改成 2.0.21 的周末口径（原断言仍按数学日/408日判分支，已过时） |
 | `requirements/evidence/intensive-20261021/audit-table.json`、`audit-table.md` | 发版线 | 该测试的**生成物**：随周末口径重生成（原内容是周末仍为数学日/408日的旧口径） |
 | `build/release-2.0.21-20261023/` | 发版线 | 构建与设备证据临时产物，不入 Git |

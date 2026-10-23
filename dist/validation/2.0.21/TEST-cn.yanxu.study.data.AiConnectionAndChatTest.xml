@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.yanxu.study.data.AiConnectionAndChatTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:35" hostname="LEADER" time="0.088">
+<testsuite name="cn.yanxu.study.data.AiConnectionAndChatTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-23T08:05:12" hostname="LEADER" time="0.046">
   <properties/>
-  <testcase name="noKeyNeverTouchesNetwork" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.079"/>
-  <testcase name="connectionTestUsesModelsEndpointWithoutGeneration" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.003"/>
-  <testcase name="httpAuthAndQuotaAreTypedFailures" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.001"/>
-  <testcase name="connectionFailuresKeepDistinctStates" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.002"/>
-  <testcase name="chatSendsRealMessageRolesAndMarksTruncation" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.003"/>
+  <testcase name="noKeyNeverTouchesNetwork" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.038"/>
+  <testcase name="connectionTestUsesModelsEndpointWithoutGeneration" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.002"/>
+  <testcase name="httpAuthAndQuotaAreTypedFailures" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.003"/>
+  <testcase name="connectionFailuresKeepDistinctStates" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.001"/>
+  <testcase name="chatSendsRealMessageRolesAndMarksTruncation" classname="cn.yanxu.study.data.AiConnectionAndChatTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

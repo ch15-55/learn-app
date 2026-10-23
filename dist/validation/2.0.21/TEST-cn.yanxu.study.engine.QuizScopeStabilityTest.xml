@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.yanxu.study.engine.QuizScopeStabilityTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:42" hostname="LEADER" time="0.004">
+<testsuite name="cn.yanxu.study.engine.QuizScopeStabilityTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-23T08:05:18" hostname="LEADER" time="0.004">
   <properties/>
   <testcase name="differentLearningContentHasDifferentIdentity" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.002"/>
   <testcase name="pageAndExerciseNumbersKeepBeingNormalized" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.0"/>
-  <testcase name="authoredStepStillMatchesWhenOnlyTheCountChanged" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.001"/>
+  <testcase name="authoredStepStillMatchesWhenOnlyTheCountChanged" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.0"/>
   <testcase name="legacyBindingWithoutIdentityFallsBackToFingerprint" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.0"/>
   <testcase name="fingerprintStillTracksWorkloadSoStaleDetectionKeepsWorking" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.0"/>
   <testcase name="differentUnitEditionOrRoundHasDifferentIdentity" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.001"/>
   <testcase name="differentObjectiveHasDifferentIdentity" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.0"/>
   <testcase name="workloadNumbersDoNotChangeScopeIdentity" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.0"/>
-  <testcase name="authoredStepStillRejectsDifferentContent" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.0"/>
+  <testcase name="authoredStepStillRejectsDifferentContent" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.001"/>
   <testcase name="bindingWithSameIdentityKeepsItsPaper" classname="cn.yanxu.study.engine.QuizScopeStabilityTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

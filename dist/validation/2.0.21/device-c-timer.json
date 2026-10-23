@@ -1,9 +1,9 @@
 {
-  "suite": "cn.yanxu.study.DailyUseTimerServiceDeviceTest",
-  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API33)",
-  "apkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "installedBaseApkSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4",
   "runId": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022  -e class cn.yanxu.study.DailyUseTimerServiceDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
-  "installedBaseApkSha256": "ec60fe9f9a9cc7aa0a7cb9166b923a1f48db72706c39b44d8045e43d490045d6",
+  "device": "yanxu-center-final-20261022 (emulator-5782, Android 13 API 33)",
+  "outputFile": "device-c-timer.txt",
+  "suite": "cn.yanxu.study.DailyUseTimerServiceDeviceTest",
   "variant": "release",
-  "outputFile": "device-c-timer.txt"
+  "apkSha256": "649f7de90c7e35abfc5de797bbefe68429e223c2d6d32cb33812b6a8df8c26e4"
 }

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.yanxu.study.ui.RestoreCoordinatorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:51" hostname="LEADER" time="0.093">
+<testsuite name="cn.yanxu.study.ui.RestoreCoordinatorTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-23T08:05:26" hostname="LEADER" time="0.043">
   <properties/>
-  <testcase name="failedRestoreReleasesTheClaimAndAllowsAnotherSelection" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.037"/>
-  <testcase name="cancellingTheReadDropsAnUnclaimedStageAndLeavesIdle" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.029"/>
-  <testcase name="secondConfirmDuringRestoreDoesNotStartAnotherRestore" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.007"/>
-  <testcase name="dismissOfAReadyPreviewHandsTheStageToTheCallerOnce" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.004"/>
-  <testcase name="restoreInProgressRejectsCancelAndDropsOnlyTheOtherPreview" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.006"/>
-  <testcase name="lateLargePreviewCannotReplaceTheNewerSmallOne" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.004"/>
-  <testcase name="cancelledPreviewArrivesLateAndDoesNotReopen" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.005"/>
+  <testcase name="failedRestoreReleasesTheClaimAndAllowsAnotherSelection" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.01"/>
+  <testcase name="cancellingTheReadDropsAnUnclaimedStageAndLeavesIdle" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.022"/>
+  <testcase name="secondConfirmDuringRestoreDoesNotStartAnotherRestore" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.003"/>
+  <testcase name="dismissOfAReadyPreviewHandsTheStageToTheCallerOnce" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.001"/>
+  <testcase name="restoreInProgressRejectsCancelAndDropsOnlyTheOtherPreview" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.003"/>
+  <testcase name="lateLargePreviewCannotReplaceTheNewerSmallOne" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.002"/>
+  <testcase name="cancelledPreviewArrivesLateAndDoesNotReopen" classname="cn.yanxu.study.ui.RestoreCoordinatorTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

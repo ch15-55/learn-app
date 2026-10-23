@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="cn.yanxu.study.guard.FocusPolicyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-23T05:29:51" hostname="LEADER" time="0.001">
+<testsuite name="cn.yanxu.study.guard.FocusPolicyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-23T08:05:26" hostname="LEADER" time="0.0">
   <properties/>
-  <testcase name="rebootUsesSavedExpiryWithOneHourCap" classname="cn.yanxu.study.guard.FocusPolicyTest" time="0.001"/>
+  <testcase name="rebootUsesSavedExpiryWithOneHourCap" classname="cn.yanxu.study.guard.FocusPolicyTest" time="0.0"/>
   <testcase name="hourUsesMonotonicClockAndExpires" classname="cn.yanxu.study.guard.FocusPolicyTest" time="0.0"/>
   <testcase name="exitRequiresThreeSeparateFullWaits" classname="cn.yanxu.study.guard.FocusPolicyTest" time="0.0"/>
   <testcase name="allowsMessagingAndNecessaryInterfacesOnly" classname="cn.yanxu.study.guard.FocusPolicyTest" time="0.0"/>
