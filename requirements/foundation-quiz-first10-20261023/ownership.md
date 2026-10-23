@@ -9,7 +9,7 @@
 |---|---|---|
 | `tools/rebuild_assets.py` | 本线（题库资产工具） | 修报告输出隔离，不改资产写入语义 |
 | `tools/check_quiz_review_consistency.py`（新增） | 本线 | 答案 / 审校说明一致性闸门 |
-| `tools/test_check_quiz_review_consistency.py`（新增） | 本线 | 上项的正反例测试 |
+| `tools/finalize_223_release.py`（新增） | 本线（发行收口） | 按本轮实测产物写 `dist/manifest.json`，与 `tools/finalize_222_release.py` 同一套口径 |
 | `app/src/test/java/cn/yanxu/study/engine/QuizVolumeCoverageTest.kt` | 本线（清点工具） | 只**新增**一个导出真实 scope 输入的用例，不改既有两个用例的判定 |
 | `app/src/test/java/cn/yanxu/study/engine/QuizVolumeCoverageTest.kt` 的 `knownMissingFoundation` | 本线 | 补一批卷后下调一档，写明来源 |
 | `drafts/task-quizzes/h6-2026-10-22-math-001-s0/` 等本轮新增的 10 个源稿目录 | 本线（题库资产） | 新建 |
@@ -30,6 +30,12 @@
   上一轮已逐题复核并交付，本轮**不做无差别重写**；只有新闸门在存量 185 题上抓到**新实错**时才局部改，
   且必须单独登记原因与差异。
 - `tools/` 下与本轮无关的既有工具：不改行为。
+
+## 实现说明
+
+- `tools/check_quiz_review_consistency.py` 的正反例自测放在同一个工具的 `--self-test` 子命令里
+  （受控夹具，随工具走），不另开 `tools/test_*.py`；原因是夹具要直接调用闸门内部的判定函数，
+  拆成独立文件就得把内部接口公开成产品 API，代价大于收益。
 
 ## 开工状态
 
