@@ -62,6 +62,12 @@ ds 9、os 4、english-vocabulary 7、english-reading 4、linear 10、probability
 （`weekend:2026-10-31#0`、`weekend:2026-11-14#0`）。这两个是拓展课父节点，不是考研基础单元。
 本轮**不**改那个工具的口径，只在交接里把差说清楚；两轮数字各自成立，不能相减说「少了 2」。
 
+### 2.3 顺手纠正的一处 README 陈述
+
+`README.md` 原来写「这六门课**还没有五题卷**，界面按缺卷显示」——这句在 **2.0.22 发布时就没跟着改**，
+与事实矛盾（周末六门拓展课自 2.0.22 起已有 37 个单元 / 185 题的五题卷，资产里实测 `weekend` 卷 **37** 份）。
+本轮把 README 一起改成当前真实状态。
+
 ---
 
 ## 3. 工具修复一：报告输出隔离（`tools/rebuild_assets.py`）
@@ -178,12 +184,18 @@ G6 的范围从周末内容源扩到**全部已跟踪源稿**，所以本轮新�
 
 ### 6.1 10 个单元是怎么选的（不凑科目、不跳前置）
 
-`build/foundation-quiz-10-20261023/select_candidates.py` 在**同一快照、同一范围**下筛：
+`build/foundation-quiz-10-20261023/select_candidates.py` 在**同一快照、同一范围**下筛。
 
-- 全部已排基础缺卷 **137** 条（补卷后口径）。
-- **排除 11 个**英语单元：依赖用户尚未提供的真实词表/篇目，材料不可核实 → 不编造、不出题。
-- **排除 61 个**「第 N 讲」类泛化小节：锁不到具体考点 → 不命题。
-- 可用 **75** 个；按 `taskDate` **严格最早**取前 10，**不**为凑科目而跳前置。
+**选题时**（补卷前，已排基础缺卷 147 条）：排除 **72** 条 → 可用 **75** 个 → 按 `taskDate` **严格最早**取前 10。
+**补卷后复跑**（已排基础缺卷 137 条）：排除同样是 **72** 条 → 可用 **65** 个；
+本轮取走的就是那 10 个最早的，剩下的最靠前是 `math-006#0#1`（2026-10-28）、`cs-097#0#1`（2026-10-29）。
+
+排除的 72 条按原因归类（脚本实际输出）：
+
+| 原因 | 条数 |
+|---|---|
+| 小节名泛化（「第 N 讲」），锁不到具体考点 | **61** |
+| 依赖用户尚未提供的真实词表/篇目（`english-vocabulary` / `english-reading`） | **11** |
 
 因此 linear / probability / ds / os 的最早可核实单元排在 2026-10-30 之后，**不在首批**。
 这是「按真实排程顺序补卷」的结果，不是遗漏。
@@ -402,15 +414,26 @@ device 组多出的那 1 个文件不是问题：**候选测试包在 `e6c1052` 
 | `10b86ad` | release(2.0.23): 升版 2.0.23 / versionCode 66（50 题进入运行时资产）—— **这一版就是出包的来源提交** |
 | `93a61c5` | test(题库): 补卷后 cs-118 夹具前提失效，改为直接断言不跨节借卷这条不变量 |
 | `e6c1052` | test(设备): 新增 2.0.22→2.0.23 覆盖升级读回用例，含本批 10 份卷在装机资产里的可用性核对 |
+| `1106024` | tools(发行): 新增 2.0.23 收口工具，按实测产物写 `dist/manifest.json` |
+| `6bb3583` | release(2.0.23): 发行清单与验证证据切到 2.0.23 / versionCode 66 |
+| `148e79f` | docs(2.0.23): VERSIONING/README 切到 2.0.23/66，补交接、欠账与 2.0.20 历史归档 |
+
+> `1106024` / `6bb3583` / `148e79f` 只动 `tools/`、`dist/`、`requirements/` 与根文档，
+> **release 输入指纹（214 个文件）未变**（`--verify-commit HEAD` → checked 214 / mismatchCount 0），
+> 出包来源提交仍是 `10b86ad`。
 
 推送结果与分支头 SHA 见 §10.3。
 
 ### 10.3 推送
 
-**分支头以 `git ls-remote origin refs/heads/task/foundation-quiz-first10` 为准**，
-推送后用 `git rev-parse HEAD` 与它**逐字比对**，一致才算 GitHub 备份完成。
+推送结果：`git push origin task/foundation-quiz-first10` → **`[new branch] task/foundation-quiz-first10 -> task/foundation-quiz-first10`** 成功；
+推送后 `git rev-parse HEAD` 与 `git ls-remote origin refs/heads/task/foundation-quiz-first10` **逐字一致**。
 
-<!-- PUSH_RESULT -->
+**分支头以 `git ls-remote origin refs/heads/task/foundation-quiz-first10` 为准**，
+每次推送后都用 `git rev-parse HEAD` 与它逐字比对，一致才算 GitHub 备份完成。
+
+本文件这一句是在最后一次提交里补进去的，所以它本身**不写死分支头的 SHA**（否则会自我指涉）；
+要看当前分支头，请直接跑上面那条 `git ls-remote`。
 
 提交前每批都跑了 `git diff --cached --check`、`python tools/check_repository_hygiene.py`
 与 `python tools/git_backup_check.py`。
