@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import struct
+import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
@@ -53,6 +55,8 @@ def hierarchy_findings(xml: str, width: int, height: int) -> dict:
             if x1 < 0 or y1 < 0 or x2 > width or y2 > height or x1 >= x2 or y1 >= y2:
                 outside.append(node.get("bounds"))
     return {"nodesRead": len(nodes), "clickablesRead": clickables,
+            "applicationClickablesRead": sum(n.get("package") == PACKAGE and n.get("clickable") == "true"
+                                             and n.get("enabled") != "false" for n in nodes),
             "unlabeledClickableBounds": unlabeled, "outsideClickableBounds": outside,
             "scope": "Hierarchy checks only; does not certify spoken output, focus order or all layout."}
 
@@ -78,8 +82,10 @@ class Device:
         qemu = self.text("shell", "getprop", "ro.kernel.qemu")
         validate_owner(self.serial, expected, actual, qemu)
 
-    def apk_sha(self) -> str:
-        output = self.text("shell", "pm", "path", PACKAGE)
+    def apk_sha(self, package: str = PACKAGE) -> str:
+        if package not in (PACKAGE, PACKAGE+".test"):
+            raise ValueError("unexpected package")
+        output = self.text("shell", "pm", "path", package)
         paths = [p.removeprefix("package:") for p in output.splitlines() if p.endswith("/base.apk")]
         if len(paths) != 1 or not re.fullmatch(r"/data/app/[A-Za-z0-9_./+=~-]+/base\.apk", paths[0]):
             raise ValueError("unexpected installed APK path")
@@ -105,7 +111,17 @@ def temporary_settings(device, changes, evidence):
             device.text("shell", "settings", *args)
         evidence["restored"] = [(scope, key, device.text("shell", "settings", "get", scope, key))
                                 for scope, key, _ in changes]
-        if evidence["restored"] != original:
+        # Android may recreate an absent font_scale key with the platform default.
+        normalized = []
+        for before, after in zip(original, evidence["restored"]):
+            if before == after:
+                continue
+            if before == ("system", "font_scale", "null") and after == ("system", "font_scale", "1.0"):
+                normalized.append("system.font_scale: absent -> platform default 1.0")
+            else:
+                raise RuntimeError("device settings did not restore")
+        evidence["normalizedRestores"] = normalized
+        if len(evidence["restored"]) != len(original):
             raise RuntimeError("device settings did not restore")
 
 
@@ -120,6 +136,7 @@ def main() -> int:
     parser.add_argument("--font-scale", type=float, choices=(1.0, 1.5, 2.0))
     parser.add_argument("--rotation", choices=("0", "1"))
     parser.add_argument("--show-ime-with-hardware-keyboard", choices=("0", "1"))
+    parser.add_argument("--capture", action="store_true", help="capture the launched app after suites, before restoring settings")
     args = parser.parse_args()
     if not args.output.resolve().is_relative_to((ROOT / "build").resolve()):
         parser.error("raw evidence must stay under repository build/")
@@ -128,6 +145,7 @@ def main() -> int:
     device = Device(args.adb, args.serial)
     device.owner(args.owned_avd)
     before = device.apk_sha()
+    test_before = device.apk_sha(PACKAGE+".test")
     if before != args.apk_sha.lower():
         parser.error("installed APK identity differs")
     args.output.mkdir(parents=True)
@@ -150,15 +168,39 @@ def main() -> int:
                 log = f"suite-{index+1:02d}.txt"
                 (args.output / log).write_text(output+"\n", encoding="utf-8")
                 rows.append({"suite": name, "log": log, **check_output(output, int(count))})
+            if args.capture:
+                device.text("shell", "am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity")
+                for attempt in range(10):
+                    device.text("shell", "uiautomator", "dump", "/sdcard/yanxu-owned-window.xml")
+                    xml = device.text("exec-out", "cat", "/sdcard/yanxu-owned-window.xml")
+                    png = device.run("exec-out", "screencap", "-p")
+                    if png[:8] != b"\x89PNG\r\n\x1a\n":
+                        raise RuntimeError("screenshot is not PNG")
+                    width, height = struct.unpack(">II", png[16:24])
+                    hierarchy = hierarchy_findings(xml, width, height)
+                    if hierarchy["applicationClickablesRead"]:
+                        break
+                    time.sleep(1)
+                else:
+                    raise RuntimeError("app hierarchy has no actionable controls; incomplete capture")
+                (args.output / "screen.png").write_bytes(png)
+                (args.output / "window.xml").write_text(xml, encoding="utf-8")
+                (args.output / "hierarchy.json").write_text(
+                    json.dumps(hierarchy, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     finally:
         (args.output / "settings.json").write_text(json.dumps(settings, indent=2)+"\n", encoding="utf-8")
     after = device.apk_sha()
+    test_after = device.apk_sha(PACKAGE+".test")
     result = {"createdAt": datetime.now(timezone.utc).isoformat(), "ownedAvd": args.owned_avd,
               "api": device.text("shell", "getprop", "ro.build.version.sdk"),
-              "apkBefore": before, "apkAfter": after, "suitesRead": len(rows),
+              "apkBefore": before, "apkAfter": after, "testApkBefore": test_before, "testApkAfter": test_after,
+              "suitesRead": len(rows),
               "suitesExpected": len(args.suite), "rows": rows,
-              "accepted": bool(rows) and before == after and all(r["accepted"] for r in rows),
+              "accepted": bool(rows) and before == after and test_before == test_after and all(r["accepted"] for r in rows),
               "scope": "Owned emulator only; not physical-device or actual student learning validation."}
+    result.update(testsRead=sum(r["tests"] or 0 for r in rows),
+                  testsExpected=sum(r["expectedTests"] for r in rows),
+                  suitesMissing=len(args.suite)-len(rows))
     (args.output / "summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print(json.dumps({"suitesRead": len(rows), "suitesExpected": len(args.suite),
                       "tests": sum(r["tests"] or 0 for r in rows), "accepted": result["accepted"]}))

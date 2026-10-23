@@ -66,6 +66,33 @@ class CompatibilityTest(unittest.TestCase):
         self.assertEqual([], result["unlabeledClickableBounds"])
         self.assertEqual(2, result["nodesRead"])
 
+    def test_android_default_font_normalization(self):
+        class DefaultDevice:
+            state = "null"
+
+            def text(self, shell, settings, action, scope, key, *value):
+                if action == "get":
+                    return self.state
+                self.state = "1.0" if action == "delete" else value[0]
+                return ""
+        evidence = {}
+        with temporary_settings(DefaultDevice(), [("system", "font_scale", "2.0")], evidence):
+            pass
+        self.assertEqual(1, len(evidence["normalizedRestores"]))
+
+    def test_wrong_restored_font_still_rejected(self):
+        class BrokenDevice:
+            reads = 0
+
+            def text(self, shell, settings, action, scope, key, *value):
+                if action != "get":
+                    return ""
+                self.reads += 1
+                return "null" if self.reads == 1 else "2.0"
+        with self.assertRaisesRegex(RuntimeError, "did not restore"):
+            with temporary_settings(BrokenDevice(), [("system", "font_scale", "2.0")], {}):
+                pass
+
     def test_unlabeled_and_outside_detected(self):
         xml = '<hierarchy><node clickable="true" bounds="[0,0][200,200]"/></hierarchy>'
         result = hierarchy_findings(xml, 100, 100)
@@ -75,6 +102,10 @@ class CompatibilityTest(unittest.TestCase):
     def test_negative_bounds_detected(self):
         result = hierarchy_findings('<hierarchy><node clickable="true" text="按钮" bounds="[-1,0][50,50]"/></hierarchy>', 100, 100)
         self.assertEqual(1, len(result["outsideClickableBounds"]))
+
+    def test_loading_or_foreign_window_is_not_app_coverage(self):
+        self.assertEqual(0, hierarchy_findings('<hierarchy><node package="android" clickable="true" text="Allow"/></hierarchy>', 100, 100)["applicationClickablesRead"])
+        self.assertEqual(1, hierarchy_findings('<hierarchy><node package="cn.yanxu.study" clickable="true" text="今日"/></hierarchy>', 100, 100)["applicationClickablesRead"])
 
 
 if __name__ == "__main__":

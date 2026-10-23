@@ -42,7 +42,7 @@ else lightColorScheme(
     background=Warm,surface=Warm,surfaceContainerLow=Color(0xFFFFFEFA),surfaceContainer=Color(0xFFF0F2EB),
     surfaceContainerHigh=Color(0xFFE8EDE4),surfaceContainerHighest=Color(0xFFE7ECE2),onBackground=Color(0xFF243B33),onSurface=Color(0xFF243B33),onSurfaceVariant=Color(0xFF63766B),
     outline=Color(0xFF7C8D82),outlineVariant=Color(0xFFDFE5DA))
-val subjectNames=mapOf("math" to "数学一","cs" to "408","cpp" to "C++","english" to "英语一","politics" to "政治")
+val subjectNames=mapOf("math" to "数学一","cs" to "408","cpp" to "C++","english" to "英语一","politics" to "政治",cn.yanxu.study.engine.WeekendCourses.SUBJECT_ID to cn.yanxu.study.engine.WeekendCourses.PARENT)
 fun clock(minute: Int)="%02d:%02d".format(minute/60,minute%60)
 fun parseClock(value: String, allowEndOfDay: Boolean=false): Int {
     val a=value.trim().split(':'); require(a.size==2){"时间请写成 HH:mm"}

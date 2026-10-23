@@ -51,10 +51,22 @@ class NavigationTest {
         rule.onNodeWithText("继续").performScrollTo().performSemanticsAction(SemanticsActions.OnClick){it()}
             rule.waitUntil(10000){rule.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty()}
         }
+        // 输入夹具后显式收起IME，避免不同模拟器的实体键盘设置遮住真实触摸位置。
+        activity?.onActivity { host ->
+            host.currentFocus?.clearFocus()
+            host.getSystemService(android.view.inputmethod.InputMethodManager::class.java)
+                .hideSoftInputFromWindow(host.window.decorView.windowToken, 0)
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 30) rule.waitUntil(5000) {
+            var hidden = false
+            activity?.onActivity { hidden = it.window.decorView.rootWindowInsets?.isVisible(android.view.WindowInsets.Type.ime()) != true }
+            hidden
+        }
         rule.onNodeWithText("建立我的学习计划").performScrollTo().performClick()
         // 直接调用全程排程大约 56 秒。这里推进 Compose 时钟，让按钮里的协程真正开始，
         // 再等界面出现今日。120 秒仍没有就失败，并带上界面状态和库里的入学、任务数。
-        val todayShown = waitForText("把今天，学扎实。", 120000)
+        // 两倍字号/横屏首页会隐藏宣传标题；AI入口在两种首页布局中都保留。
+        val todayShown = waitForText("AI 助手", 120000)
         if (!todayShown) throw AssertionError("建立计划后 120 秒内没有回到今日。${planState()}\n"+dumpRoots())
         // 首页焦点卡不是数据库里的第一条。按与首页相同的当前计划、未完成、最早开始时间取任务。
         val task=runBlocking(Dispatchers.IO){ApplicationProvider.getApplicationContext<YanXuApp>().repository.snapshot().focusedTodayTask()}
@@ -118,10 +130,12 @@ class NavigationTest {
         rule.onNode(hasSetTextAction() and hasText("代数")).assertExists()
         rule.onNodeWithText("复盘").performClick()
         rule.onNodeWithText("每日复盘").performScrollTo().performClick()
+        scrollTo("今天真正理解了什么？")
         rule.onNodeWithText("今天真正理解了什么？").performTextReplacement("一次独立练习")
         rule.onNodeWithText("学习报告").performScrollTo().performClick()
         rule.waitForIdle()
         rule.onNodeWithText("每日复盘").performScrollTo().performClick()
+        scrollTo("今天真正理解了什么？")
         rule.onNode(hasSetTextAction() and hasText("一次独立练习")).assertExists()
         rule.onNodeWithText("我的").performClick()
         scrollTo("深色")
