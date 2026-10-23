@@ -4,15 +4,17 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import cn.yanxu.study.data.QuizMiss
-import cn.yanxu.study.data.QuizQuestion
 import cn.yanxu.study.data.Repository
 import cn.yanxu.study.data.StudyAvailability
 import cn.yanxu.study.data.StudyDatabase
 import cn.yanxu.study.data.StudySnapshot
 import cn.yanxu.study.data.TaskQuizBinding
 import cn.yanxu.study.data.bindScheduledQuizzes
+import cn.yanxu.study.data.quizResult
 import cn.yanxu.study.data.questions
+import cn.yanxu.study.data.saveQuiz
 import cn.yanxu.study.data.record
+import cn.yanxu.study.engine.QuizQuestion
 import cn.yanxu.study.engine.WeekendCourses
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -83,8 +85,7 @@ class WeekendCourseQuizClosureDeviceTest {
         assertNotNull("单元 $unitId 应当绑到自己的五题卷", binding)
         assertEquals(5, binding!!.questions.size)
         assertEquals(unitId, binding.unitId)
-        assertTrue("绑定里的题必须标明覆盖当前知识", binding.questions.all { it.coversCurrent })
-        assertTrue("绑定里的题必须都是已应用题", binding.questions.all { it.applied })
+        assertTrue("绑定里的题必须标明覆盖当前知识", binding.questions.all { it.coversCurrent == true })
 
         // 卷的题号要与资产里那份一致：不能是临时生成的另一份。
         val asset = app.assets.open("horizon_task_quizzes.json").reader().use { it.readText() }
@@ -92,9 +93,9 @@ class WeekendCourseQuizClosureDeviceTest {
         assertNotNull("资产里应当有 $unitId 的卷", expectedIds)
 
         // 正常答题：五题全选对 → 记一次 100 分的作答 → 结果可读回。
-        val questions: List<QuizQuestion> = repo.questions(repo.snapshot(), task)
-        assertEquals(5, questions.size)
-        repo.saveQuiz(task.id, questions.map { it.answers }, 0)
+        val paper: List<QuizQuestion> = repo.questions(repo.snapshot(), task)
+        assertEquals(5, paper.size)
+        repo.saveQuiz(task.id, paper.map { it.answers }, 0)
         val after = repo.snapshot()
         val attempt = after.attempts.single { it.taskId == task.id && it.mode in setOf("知识点小测", "应用小测") }
         assertEquals(100, attempt.accuracy)

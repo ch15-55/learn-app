@@ -130,8 +130,13 @@ def render_unit(content: dict) -> tuple[dict, dict, str]:
             "scopeVersion": "v1",
             "taskDate": "",
             "taskMinutes": content["minutes"],
-            "taskKind": "拓展",
+            "taskKind": "基础",
             "taskDifficulty": 2,
+            "kindNote": (
+                "周末拓展单元在 App 里的轮次字段写的是「拓展」（计划页筛选按它分），"
+                "但内容范围解析（TaskScopes.roundOf）只认 基础 / 二轮 / 二轮巩固，"
+                "而目录匹配要求 paper.kind 与范围轮次一致；因此这里的卷按范围实际使用的「基础」登记。"
+            ),
             "fingerprintInput": (
                 "taskId + 换行 + 周末单元材料模板全文；周末单元的落位日期由用户进度决定，"
                 "材料里随状态变化的「预测依赖」与「时段说明」不参与指纹，因此同一份稿在任意落位日期都成立"
