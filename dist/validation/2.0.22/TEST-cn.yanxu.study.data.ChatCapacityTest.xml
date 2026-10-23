@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.data.ChatCapacityTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-23T12:15:09" hostname="LEADER" time="0.008">
+  <properties/>
+  <testcase name="oversizedMessageIsRejectedByTheByteRuleBeforeWriting" classname="cn.yanxu.study.data.ChatCapacityTest" time="0.004"/>
+  <testcase name="limitsAreConsistentAndDocumentedInOnePlace" classname="cn.yanxu.study.data.ChatCapacityTest" time="0.0"/>
+  <testcase name="messageCharBoundaryIsExact" classname="cn.yanxu.study.data.ChatCapacityTest" time="0.0"/>
+  <testcase name="draftLimitAlsoFitsTheRowLimit" classname="cn.yanxu.study.data.ChatCapacityTest" time="0.001"/>
+  <testcase name="chineseAndEnglishSamplesInsideTheCharLimitFitTheRowLimit" classname="cn.yanxu.study.data.ChatCapacityTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

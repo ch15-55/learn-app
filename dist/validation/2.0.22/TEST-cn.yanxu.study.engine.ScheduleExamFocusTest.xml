@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.ScheduleExamFocusTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-23T12:15:19" hostname="LEADER" time="0.006">
+  <properties/>
+  <testcase name="reminderFollowsTheSameMode" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.0"/>
+  <testcase name="manualSwapFollowsTheSameMode" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.003"/>
+  <testcase name="absentRecordMeansIgnoreCourses" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.0"/>
+  <testcase name="courseConflictFollowsTheSameMode" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.0"/>
+  <testcase name="personalBlockedPeriodStillBlocksInIgnoreMode" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.001"/>
+  <testcase name="explicitAvoidModeSurvivesRepeatedReads" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.0"/>
+  <testcase name="avoidModeKeepsCourseAndBufferBlocked" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.0"/>
+  <testcase name="courseRowsAreNeverRewrittenByTheMode" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.0"/>
+  <testcase name="repeatedReflowInIgnoreModeIsStable" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.001"/>
+  <testcase name="restDaysAndAvailabilityWindowsStillApplyInIgnoreMode" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.0"/>
+  <testcase name="avoidModeReflowDefersTheSameTaskOutOfTheCourseDay" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.0"/>
+  <testcase name="ignoreModeCapacityMatchesTheSameWindowWithoutAnyCourse" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.001"/>
+  <testcase name="reflowKeepsALegalTaskInsideTheCourseWindowWhenIgnoringCourses" classname="cn.yanxu.study.engine.ScheduleExamFocusTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

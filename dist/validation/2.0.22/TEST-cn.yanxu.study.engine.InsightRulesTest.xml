@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.InsightRulesTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-23T12:15:13" hostname="LEADER" time="0.015">
+  <properties/>
+  <testcase name="few samples do not produce a confident estimate" classname="cn.yanxu.study.engine.InsightRulesTest" time="0.006"/>
+  <testcase name="samples follow real sessions and keep planned minutes separate" classname="cn.yanxu.study.engine.InsightRulesTest" time="0.0"/>
+  <testcase name="calibration uses median and drops extreme outliers from estimate only" classname="cn.yanxu.study.engine.InsightRulesTest" time="0.0"/>
+  <testcase name="weekly suggestion narrows content instead of shrinking the daily budget" classname="cn.yanxu.study.engine.InsightRulesTest" time="0.004"/>
+  <testcase name="resume card prefers a running timer and never creates another task" classname="cn.yanxu.study.engine.InsightRulesTest" time="0.004"/>
+  <testcase name="resume card ignores other dates and finished tasks" classname="cn.yanxu.study.engine.InsightRulesTest" time="0.001"/>
+  <testcase name="calibration note is honest with no samples" classname="cn.yanxu.study.engine.InsightRulesTest" time="0.0"/>
+  <testcase name="weekly suggestion refuses trends without data" classname="cn.yanxu.study.engine.InsightRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.LiveScheduleTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-23T12:15:14" hostname="LEADER" time="0.022">
+  <properties/>
+  <testcase name="movesRespectUniqueDayNodeKindWithoutOverwritingAnotherTask" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.011"/>
+  <testcase name="carryingUnfinishedWorkDoesNotChangeTheNextDaysCapacityBasedTarget" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.002"/>
+  <testcase name="eveningOpeningMovesMorningTasksToNowWithBreaksAndKeepsContent" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.001"/>
+  <testcase name="outOfCapacityWorkIsHiddenInternallyAndCanBeScheduledWhenCapacityReturns" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.004"/>
+  <testcase name="quizDraftAndOtherLearningEvidenceAreNotPartOfTheReassignmentWrites" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.001"/>
+  <testcase name="restDayIsSkippedAndCurrentSecondIsNotScheduledInThePast" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.0"/>
+  <testcase name="missedWeekendCoursesWaitForTheirNextWeekendDayEvenWithoutNodeMetadata" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.001"/>
+  <testcase name="overflowMovesToNextDayBeforeItsOriginalTasksWithoutLosingTaskIds" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.0"/>
+  <testcase name="completedAndRunningTaskStayPutEvenWhenTheirOriginalSlotsHavePassed" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.0"/>
+  <testcase name="classAndItsBufferAreRespected" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.0"/>
+  <testcase name="workFinishedBeforeNowDoesNotConsumeTheRestOfTodaysBudget" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.001"/>
+  <testcase name="deadlineOverflowCannotOverwriteOriginalUniqueKeysOrLeakIntoCurrentPlan" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.0"/>
+  <testcase name="futureManualSlotIsReservedAndDoesNotMove" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.001"/>
+  <testcase name="validFutureSlotsDoNotTriggerAnUnnecessaryReplan" classname="cn.yanxu.study.engine.LiveScheduleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
