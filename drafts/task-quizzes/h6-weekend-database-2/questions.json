@@ -1,0 +1,85 @@
+{
+  "taskId": "h6:weekend-database#2#0",
+  "assessmentId": "assess-h6-weekend-database-2-v1",
+  "nodeId": "weekend-database",
+  "questions": [
+    {
+      "id": "h6-weekend-database-2-q1",
+      "prompt": "有一张宽表 report(sid, sname, city, cid, cname, teacher, score, grade)，主键声明为 (sid, cid)。关于候选键、主键与超键的关系，下列说法正确的是：",
+      "options": [
+        "候选键是能唯一确定一行的最小属性集合，主键是从候选键里选出来的那一个",
+        "主键必须只由一个属性组成，多个属性组成的组合不能当主键",
+        "主键可以包含空值，候选键才不允许包含空值",
+        "候选键一定比主键包含的属性更多，否则就轮不到它当主键"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】「候选键是能唯一确定一行的最小属性集合，主键是从候选键里选出来的那一个」这一项正确：候选键定义的是能唯一定位一行，主键是在这些候选键里挑出来的那一个，被声明为主键的属性不允许空值也不允许重复。【错项】「主键必须只由一个属性组成，多个属性组成的组合不能当主键」错在把复合主键排除在外：主键可以是多个属性组成的组合，只要这个组合能唯一确定一行，前面那张 report 表用的 (sid, cid) 就是复合主键。「主键可以包含空值，候选键才不允许包含空值」错在把两者的空值规则弄反了：能被选为主键的候选键本来就不允许空值，主键是在候选键里选的，自然也不允许空值。「候选键一定比主键包含的属性更多，否则就轮不到它当主键」错在凭属性个数判断关系：候选键与主键的区别只在于有没有被指定为那一个，不是属性多少，report 表里 (sid,cid) 与 (sname,cid) 都可以是候选键，主键只是选了前者。【考点】当前知识「候选键、主键与超键的层次」在本题要落在「最小」和「被指定」这两个要点上。【复习定位】键、约束与规范化 · 候选键与主键小节，把「能唯一定位一行」「属性最少」「被指定为那一个」三条分别对应到超键、候选键、主键。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-2-q2",
+      "prompt": "还是那张 report 表：sid、sname、city、cid、cname、teacher、score、grade，主键 (sid, cid)。已知 sname 与 city 只由 sid 决定，cname 与 teacher 只由 cid 决定，grade 由 score 决定。关于这张表达到的范式，下列说法正确的是：",
+      "options": [
+        "它满足 1NF，因为 score、grade 这些列的取值都不可再分",
+        "它满足 3NF，因为每一个非主属性都直接依赖整个主键",
+        "它不满足 2NF，因为 sname、city、cname、teacher 只依赖主键的一部分",
+        "它不满足 1NF，因为主键由 sid 和 cid 两个属性组成"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】「它不满足 2NF，因为 sname、city、cname、teacher 只依赖主键的一部分」这一项正确：主键是 (sid, cid)，而 sname、city 只跟 sid 走、cname、teacher 只跟 cid 走，这是对复合主键的部分依赖，2NF 要求非主属性完全依赖整个主键。【错项】「它满足 1NF，因为 score、grade 这些列的取值都不可再分」错在只说对了最低一档：不可再分确实是 1NF 的要求，但这张表的问题出在更高一档的 2NF，把 1NF 成立当成整体结论，掩盖了部分依赖。「它满足 3NF，因为每一个非主属性都直接依赖整个主键」错在没有逐一核对依赖：cname、teacher 只依赖 cid 这个主键的一部分，grade 又经由 score 传递依赖主键，两条要求都被违反。「它不满足 1NF，因为主键由 sid 和 cid 两个属性组成」错在把一列里塞多个值和主键有几列混为一谈：1NF 关心的是每个格子里的值是否还能再拆，跟主键由几个属性组成没有关系。【考点】当前知识「范式是逐级递进的」在本题要按 1NF 到 2NF 到 3NF 的顺序逐级检查，结论是最低一档成立而更高一档不成立。【复习定位】键、约束与规范化 · 范式的判定小节，先逐列确认取值不可再分，再逐列写出它依赖的是主键的哪一部分。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-2-q3",
+      "prompt": "report 表有 11 行选课记录，列是 sid、sname、city、cid、cname、teacher、score、grade，主键 (sid, cid)，grade 由 score 按「90 及以上记优、80 到 89 记良、70 到 79 记中、其余记及格」推出。要把 report 改造成 3NF，下列拆分方案既能去掉冗余又能无损还原原始数据的是：",
+      "options": [
+        "拆成 student(sid, sname, city, cname, teacher, score, grade) 与 report(sid, cid)，把课程信息放进学生表",
+        "拆成 report(sid, sname, city, cid, cname, teacher, score) 与 grade(sid, cid, grade) 两张表",
+        "保持表结构不变，只给 sname 与 cname 各加一个唯一索引",
+        "拆成 student(sid, sname, city)、course(cid, cname, teacher)、enroll(sid, cid, score)，grade 由 score 推出"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】「拆成 student(sid, sname, city)、course(cid, cname, teacher)、enroll(sid, cid, score)，grade 由 score 推出」这一项正确：拆开后 student 6 行、course 5 行、enroll 11 行，sname 与 city 完全由 sid 决定、cname 与 teacher 完全由 cid 决定、score 完全由 (sid, cid) 决定，每个非主属性都直接依赖主键；grade 是 score 的派生值，按规则随时算出即可，不必再存一份。【错项】「拆成 student(sid, sname, city, cname, teacher, score, grade) 与 report(sid, cid)，把课程信息放进学生表」错在把多值塞进一行：一个学生选了多门课，cname、teacher、score、grade 就得重复写，同一个学生的行会重复出现，student 的键会冲突，也没法表示郑一没有选课这种事实。「拆成 report(sid, sname, city, cid, cname, teacher, score) 与 grade(sid, cid, grade) 两张表」错在只解决了一半：grade 仍然由 score 决定，score→grade 的传递依赖还在，3NF 的要求没有满足；而且两张表都靠 (sid, cid) 关联，更新时要同时改两处，一致性更难保证。「保持表结构不变，只给 sname 与 cname 各加一个唯一索引」错在把约束和设计混为一谈：索引或唯一约束只是加了一层校验，冗余的存储还在表里，插入更新时照样要维护多份同样的数据。【考点】当前知识「按依赖关系拆表」在本题要按谁决定谁把属性归到各自的决定因素表里，并把派生属性从存储里拿掉。【复习定位】键、约束与规范化 · 拆表小节，把 report 的每一列挂到它的决定因素上，画出 sid 决定 sname、cid 决定 cname、(sid,cid) 决定 score、score 决定 grade 四条箭头，再按箭头分表。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-2-q4",
+      "prompt": "沿用 student(sid 主键, sname 非空, city 可空)、course(cid 主键, cname 非空, teacher) 与 enroll(sid, cid, score，主键 (sid,cid)，sid 外键指向 student) 三张表。关于键与约束，下列说法正确的有：",
+      "options": [
+        "enroll.sid 是外键，插入 enroll 行时这个 sid 必须已经出现在 student.sid 里",
+        "删除 student 中某一行时，如果 enroll 里还有它的记录，默认要么先处理掉这些记录、要么拒绝这次删除",
+        "给 student.sname 加上 UNIQUE 约束之后，sname 成为 student 的一个候选键，sid 仍然是主键",
+        "外键的取值允许指向 student 里不存在的 sid，只要这个值不是 NULL 就行"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "【正确】「enroll.sid 是外键，插入 enroll 行时这个 sid 必须已经出现在 student.sid 里」这一项正确：外键约束在插入和更新时都要检查参照完整性，被引用的 sid 必须在 student 里真实存在。「删除 student 中某一行时，如果 enroll 里还有它的记录，默认要么先处理掉这些记录、要么拒绝这次删除」这一项正确：这就是外键的参照动作，默认行为是不让父行凭空消失，从而不会出现指向不存在学生的孤儿记录。「给 student.sname 加上 UNIQUE 约束之后，sname 成为 student 的一个候选键，sid 仍然是主键」这一项正确：加 UNIQUE 之后 sname 能唯一确定一行，就是一个新的候选键；主键仍然是原来被指定的那一个，这正说明一个关系可以有多个候选键而只有一个主键。【错项】「外键的取值允许指向 student 里不存在的 sid，只要这个值不是 NULL 就行」错在搞反了外键的空值规则：外键可以整个留空表示暂不关联，一旦给了具体值，就必须能在被参照表的键里找到它。【考点】当前知识「外键的参照完整性与唯一约束的含义」在本题要分清三件事：外键管跨表存在性、UNIQUE 造出候选键、主键是被指定的那一个。【复习定位】键、约束与规范化 · 外键与唯一约束小节，把外键、唯一约束、主键三条规则分别对应到插入、插入或更新、插入或更新时的检查动作。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-2-q5",
+      "prompt": "规范化到 3NF 之后，查「课程名 + 选课人数」要连接 student、course、enroll 三张表；有人提议把课程名和选课人数冗余存进 student 表来少一次连接，这叫反范式。关于反范式，下列说法正确的有：",
+      "options": [
+        "反范式一定更好，应该把相关字段都冗余存进同一张表里",
+        "反范式用冗余存储换取读取性能，代价是插入和更新时要同步维护冗余列",
+        "只要加了冗余列，查询就一定更快，与数据量和更新频率无关",
+        "冗余列必须靠应用逻辑或数据库机制保证与源表一致，否则会出现自相矛盾的数据"
+      ],
+      "answers": [
+        1,
+        3
+      ],
+      "explanation": "【正确】「反范式用冗余存储换取读取性能，代价是插入和更新时要同步维护冗余列」这一项正确：冗余换来的读性能要用写的维护成本来付账，每新增一条选课记录或改一次成绩，都要记得把冗余的选课人数一起更新。「冗余列必须靠应用逻辑或数据库机制保证与源表一致，否则会出现自相矛盾的数据」这一项正确：源表说这门课有 3 人、冗余列还写着 2，查询出来的结果就互相打架，所以一致性是使用反范式的硬条件。【错项】「反范式一定更好，应该把相关字段都冗余存进同一张表里」错在把取舍说成了定论：什么时候值得冗余要看读写比例和查询需求，没有无条件更好的做法，冗余太多正是规范化和反范式要权衡的两头。「只要加了冗余列，查询就一定更快，与数据量和更新频率无关」错在忽略了收益和代价的来源：少一次连接在数据量大时才明显，而写放大是每次写入都要付的账，与查询快慢不是一回事。【考点】当前知识「反范式的取舍」在本题要落在冗余换读、写要同步这一条上，而不是把反范式当成更高级的设计。【复习定位】键、约束与规范化 · 反范式的取舍小节，把「冗余了什么」「换来了什么」「谁负责维护一致性」三点各写一句。",
+      "materials": null
+    }
+  ]
+}

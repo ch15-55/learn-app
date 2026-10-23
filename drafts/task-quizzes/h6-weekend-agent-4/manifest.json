@@ -1,0 +1,139 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:weekend-agent#4#0",
+  "assessmentId": "assess-h6-weekend-agent-4-v1",
+  "nodeId": "weekend-agent",
+  "revision": 1,
+  "revisionNote": "首版：按本小节教学正文的五段（链路四步、切分、召回与重排、top-k 与差异归因、例子与练习）编满五题；覆盖 G1–G4，正确项下标覆盖四个不同位置。",
+  "scope": {
+    "fingerprint": "911f84946b4a",
+    "scopeVersion": "v1",
+    "taskDate": "",
+    "taskMinutes": 90,
+    "taskKind": "基础",
+    "taskDifficulty": 2,
+    "kindNote": "周末拓展单元在 App 里的轮次字段写的是「拓展」（计划页筛选按它分），但内容范围解析（TaskScopes.roundOf）只认 基础 / 二轮 / 二轮巩固，而目录匹配要求 paper.kind 与范围轮次一致；因此这里的卷按范围实际使用的「基础」登记。",
+    "fingerprintInput": "taskId + 换行 + 周末单元材料模板全文；周末单元的落位日期由用户进度决定，材料里随状态变化的「预测依赖」与「时段说明」不参与指纹，因此同一份稿在任意落位日期都成立",
+    "dateNote": "周末拓展单元每周六/周日各推进一小节，具体落位日期随用户真实完成进度变化，本稿按单元身份（周末-<课程>#<小节>#0）编写，与落位日期无关"
+  },
+  "book": {
+    "title": "用户已有的大模型服务凭据与官方文档。没有凭据时只做明确标注的模拟练习。",
+    "volume": "AI Agent",
+    "editionNote": "周末拓展课自编讲义；不依赖任何纸书版次，纸书页码与题号一律留空",
+    "chapter": "周末拓展 → AI Agent",
+    "section": "「检索」小节",
+    "exercisesScope": "本小节配套练习：按教学正文里的例子与练习逐条完成，核对依据写在完成判据里",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "周末拓展课不使用纸书页码；本稿为自编讲义，未核实任何教材版次与页码，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "知道检索链路的四步：切分、召回、重排、取片段进上下文"
+    },
+    {
+      "id": "G2",
+      "text": "知道切分粒度与切分方式如何影响召回结果"
+    },
+    {
+      "id": "G3",
+      "text": "分清召回与重排是两件事，作用点不同，重排补不回召回漏掉的块"
+    },
+    {
+      "id": "G4",
+      "text": "能解释一次检索如何改变答案，把差异落到具体环节"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-weekend-agent-4-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-weekend-agent-4-q2",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-weekend-agent-4-q3",
+      "type": "单选",
+      "mode": "执行",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-weekend-agent-4-q4",
+      "type": "多选",
+      "mode": "推断",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-weekend-agent-4-q5",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 8.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据周末拓展课「AI Agent · 检索」单元的教学正文自编；资料片段、切分方式与打分数据均为自编虚构定义，不引用任何官方文档原文或示例。",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立推导后复核。q1：先写出召回与重排各自的输入输出，再判断四个说法。q2：按块太大、块太小、切分方式三个角度核对四个说法。q3：按题面给定的召回集合、重排分数与取用规则，判断哪一块进上下文，并核对每个干扰说法错在哪一步。q4：把差异归因分成切分、召回、重排三个可能来源，逐条核对四个说法。q5：按重排只调整候选池内部名次这一条判断四个说法。",
+    "result": "5 题答案与解析复核一致；单选 3 题、多选 2 题，答案项数与逐项判定相符；正确项下标覆盖 {0,1,2,3} 四个位置；逐题正确项平均长 ÷ 错项平均长均在 1.6 阈值内；五题全部落在本单元教学正文范围内。",
+    "unverifiedFacts": [
+      "任何真实检索服务的接口名、索引实现与排序算法未核实，题目只使用自编的分数与流程",
+      "用户手上资料库的实际内容与规模未核实，相关内容一律不写"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "周末拓展单元的预写稿：落位日期随进度变化，但单元身份与材料范围固定；当日实际范围如与本单元材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改落位日期且范围未变不另写题稿；单元材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "taskId": "h6:weekend-database#0#0",
+  "assessmentId": "assess-h6-weekend-database-0-v1",
+  "nodeId": "weekend-database",
+  "questions": [
+    {
+      "id": "h6-weekend-database-0-q1",
+      "prompt": "在关系模型里，表的一行叫元组，一列叫属性，整张表叫关系。下面关于关系的说法，哪一条是正确的？",
+      "options": [
+        "关系是元组的集合，改变元组的排列顺序并不改变这个关系本身",
+        "关系允许同时存在两个取值完全一样的元组，它们只是出现的位置不同",
+        "关系里的每一个属性都必须能单独唯一标出一行，否则这个关系就不合法",
+        "关系里的元组一旦插入就固定不动，属性值不允许再被修改"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】「关系是元组的集合，改变元组的排列顺序并不改变这个关系本身」这一项正确：关系被定义成元组的集合，集合与顺序无关，把行重新排一遍得到的还是同一个关系。【错项】「关系允许同时存在两个取值完全一样的元组，它们只是出现的位置不同」错在把关系当成了可以重复的列表：关系是集合，同一个关系里不能有两个完全相同的元组，两行取值一样只能属于两个不同的关系。「关系里的每一个属性都必须能单独唯一标出一行，否则这个关系就不合法」错在把唯一性的要求摊到了每个属性上：只有候选键上的属性才必须唯一，普通属性完全允许重复，比如同一个城市可以对应很多学生。「关系里的元组一旦插入就固定不动，属性值不允许再被修改」错在把关系模型当成了只追加的日志：关系的值来自当前行集合，改一个属性值就是用新元组替换旧元组，这正是 UPDATE 语句在做的事。【考点】当前知识「关系是元组的集合」在本题考的是集合语义带来的三条推论：无序、无重复、唯一性只落在键上。【复习定位】关系模型与基本 SQL · 关系的集合语义小节，把「无序」「无重复」「键唯一」三条各写一个反例推翻。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-0-q2",
+      "prompt": "表 student 的列是 sid INT 主键、sname VARCHAR(20) 非空、city VARCHAR(10) 可空，当前共 6 行：sid=1 林岚 北京；sid=2 陈宇 上海；sid=3 赵敏 北京；sid=4 周舟 深圳；sid=5 吴桐 NULL；sid=6 郑一 上海。现在依次执行三条语句：\n① UPDATE student SET city='上海' WHERE city='北京';\n② SELECT COUNT(*) FROM student WHERE city='上海';\n③ SELECT COUNT(*) FROM student WHERE city IS NULL;\n关于这三条语句的结果，下列说法正确的有：",
+      "options": [
+        "① 的受影响行数是 2，因为 city='北京' 的恰好是林岚和赵敏",
+        "② 的 COUNT(*) 取值是 4，包含陈宇、郑一以及刚改过的两行",
+        "② 的 COUNT(*) 取值是 3，因为 city 为 NULL 的那一行不算人数",
+        "③ 的 COUNT(*) 取值是 1，因为 city 为 NULL 的只有吴桐"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "【正确】「① 的受影响行数是 2，因为 city='北京' 的恰好是林岚和赵敏」这一项正确：表中 city 等于北京的就是 sid=1 和 sid=3 两行，改写只作用于这两行。「② 的 COUNT(*) 取值是 4，包含陈宇、郑一以及刚改过的两行」这一项正确：改完之后 city='上海' 的是陈宇、郑一、林岚、赵敏四行，吴桐原本 city 就是 NULL，从来不属于上海。「③ 的 COUNT(*) 取值是 1，因为 city 为 NULL 的只有吴桐」这一项正确：sid=5 这一行 city 是空值，WHERE city IS NULL 专门抓这种行，改写北京的两行把 city 从北京换成了上海，没有影响它。【错项】「② 的 COUNT(*) 取值是 3，因为 city 为 NULL 的那一行不算人数」错在算错了行数：吴桐原本的 city 就是 NULL，本来就不属于上海，上海实际是陈宇、郑一、林岚、赵敏四行，不是三行。【考点】当前知识「受影响行数与结果集行数是两个数」在本题要靠逐行点数得到：WHERE 的求值只有真才保留，NULL 参与比较得到未知，所以要用 IS NULL 才抓得到空值行。【复习定位】关系模型与基本 SQL · 行数与 NULL 小节，把六行 student 逐行代入 city='北京'、city='上海'、city IS NULL 三个条件，各数一遍留下几行。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-0-q3",
+      "prompt": "表 student 的定义是 CREATE TABLE student (sid INT PRIMARY KEY, sname VARCHAR(20) NOT NULL, city VARCHAR(10));，当前 6 个 sid 分别是 1 到 6，没有 sid=7 的学生。下列四条 INSERT 语句中，能成功插入并且只插入一行、内容为 sid=7、sname='孙悦'、city='杭州' 的是：",
+      "options": [
+        "INSERT INTO student (sname, city) VALUES ('孙悦', '杭州');",
+        "INSERT INTO student (sid, sname) VALUES (7, '孙悦', '杭州');",
+        "INSERT INTO student (sid, sname, city) VALUES (7, '孙悦', '杭州'), (7, '孙悦', '杭州');",
+        "INSERT INTO student VALUES (7, '孙悦', '杭州');"
+      ],
+      "answers": [
+        3
+      ],
+      "explanation": "【正确】「INSERT INTO student VALUES (7, '孙悦', '杭州');」这一项正确：不写列清单时按建表语句里的列顺序 sid、sname、city 依次对应三个值，sid 有值、sname 非空满足 NOT NULL、sid=7 也没和已有行冲突，所以这一句正好插入一行。【错项】「INSERT INTO student (sname, city) VALUES ('孙悦', '杭州');」错在漏掉了 sid：列清单只给了 sname 和 city，sid 会取空值，而 sid 是主键不允许为空，题面也没给默认值或自增，所以这句会被拒绝。「INSERT INTO student (sid, sname) VALUES (7, '孙悦', '杭州');」错在列数与值数对不上：列清单写了两列，值却给了三个，语句在检查主键之前就已经非法。「INSERT INTO student (sid, sname, city) VALUES (7, '孙悦', '杭州'), (7, '孙悦', '杭州');」错在同一次插入里出现了两行 sid=7：主键要求 sid 唯一，第二行与第一行冲突，整个语句被拒绝；而且它也插了两行，不符合只要一行的要求。【考点】当前知识「插入语句要同时满足列清单、主键唯一与非空约束」在本题要逐条对照这几条约束，不能凭看起来像不像判断。【复习定位】关系模型与基本 SQL · 插入语句小节，把四条语句逐条标出「列数对不对、必填列给了没有、键值冲不冲突」。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-0-q4",
+      "prompt": "下面是两张表的定义：\nCREATE TABLE student (sid INT PRIMARY KEY, sname VARCHAR(20) NOT NULL, city VARCHAR(10));\nCREATE TABLE enroll (sid INT, cid INT, score INT, PRIMARY KEY (sid, cid), FOREIGN KEY (sid) REFERENCES student(sid));\n关于这两张表里的键，下列说法正确的有：",
+      "options": [
+        "enroll 的主键是 (sid, cid)，所以同一个学生可以选同一门课好几次",
+        "enroll.sid 是外键，插入 enroll 行时这个 sid 必须已经出现在 student.sid 里",
+        "student.sid 声明成 PRIMARY KEY 之后，同一个 sid 在表里不能出现两次",
+        "只要外键列的值不是 NULL，就允许它指向 student 里不存在的 sid"
+      ],
+      "answers": [
+        1,
+        2
+      ],
+      "explanation": "【正确】「enroll.sid 是外键，插入 enroll 行时这个 sid 必须已经出现在 student.sid 里」这一项正确：外键约束要求被引用的值在参照表的键里真实存在，否则插入会被拒绝，这保证了参照完整性。「student.sid 声明成 PRIMARY KEY 之后，同一个 sid 在表里不能出现两次」这一项正确：主键的作用就是唯一标识一行，声明为主键后该列不允许重复，也不允许空值。【错项】「enroll 的主键是 (sid, cid)，所以同一个学生可以选同一门课好几次」错在自相矛盾：主键是 (sid, cid) 恰恰意味着这两列的组合不能重复，同一个学生对同一门课只能出现一行，要允许多次得另设一个自增列做主键。「只要外键列的值不是 NULL，就允许它指向 student 里不存在的 sid」错在误解了外键的空值规则：外键可以整个为 NULL 表示暂时不关联，但一旦给了非空值，就必须能在参照表里找到对应的键值。【考点】当前知识「主键与外键各管一件事」在本题落到两条互不替代的规则：主键管本表内不重复，外键管跨表引用真实存在。【复习定位】关系模型与基本 SQL · 主键与外键小节，把主键和外键分别对应到「表内唯一」和「跨表存在」两条规则，并各举一个违反后被拒绝的插入例子。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-0-q5",
+      "prompt": "沿用前面的 student（6 行）与 enroll（11 行）两张表。enroll 的内容是：sid=1 的 10、11、12 三条；sid=2 的 10、11 两条；sid=3 的 10、11 两条；sid=4 的 11、13 两条；sid=5 的 12、13 两条。现在执行：\n① DELETE FROM enroll WHERE sid=5;\n② SELECT COUNT(*) FROM student;\n③ SELECT COUNT(*) FROM enroll;\n这三条语句的结果是：",
+      "options": [
+        "① 影响 3 行，② 返回 6，③ 返回 8",
+        "① 影响 2 行，② 返回 4，③ 返回 8",
+        "① 影响 2 行，② 返回 6，③ 返回 9",
+        "① 影响 2 行，② 返回 6，③ 返回 10"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】「① 影响 2 行，② 返回 6，③ 返回 9」这一项正确：sid=5 在 enroll 里有 12 和 13 两条记录，删除只命中这两行；删的是子表 enroll，student 是父表，没有任何一条 student 行被删，所以 ② 仍是 6，enroll 从 11 行变成 9 行。【错项】「① 影响 3 行，② 返回 6，③ 返回 8」错在两处：sid=5 只有两条选课记录，不是三条；删掉两行后 enroll 剩 11-2=9 行，不是 8 行。「① 影响 2 行，② 返回 4，③ 返回 8」错在以为删子表记录会连带删掉父表的行：外键约束管的是被引用的行还在不在，并不会因为子记录被删就自动删掉学生，student 仍是 6 行，enroll 也仍是 9 行。「① 影响 2 行，② 返回 6，③ 返回 10」错在把删除前的行数当成了删除后的行数：③ 在 ① 之后执行，看到的是删完之后的 9 行，10 行是删之前的数量。【考点】当前知识「删除语句的影响范围与父子表关系」在本题要分清被删的是哪张表：删子表行不改变父表行数，删除之后的计数要按删除后的状态算。【复习定位】关系模型与基本 SQL · 删除与行数小节，先在 enroll 上标出 sid=5 的两行，再按删除后的状态分别数 student 和 enroll 各有几行。",
+      "materials": null
+    }
+  ]
+}

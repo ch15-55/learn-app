@@ -1,0 +1,84 @@
+{
+  "taskId": "h6:weekend-database#1#0",
+  "assessmentId": "assess-h6-weekend-database-1-v1",
+  "nodeId": "weekend-database",
+  "questions": [
+    {
+      "id": "h6-weekend-database-1-q1",
+      "prompt": "沿用三张自编表：student 6 行（sid=1 林岚、2 陈宇、3 赵敏、4 周舟、5 吴桐、6 郑一），course 5 行，enroll 11 行，其中 sid=1 有 3 条、sid=2 到 sid=5 各有 2 条、sid=6 一条也没有。执行：\nSELECT s.sname, e.cid, e.score FROM student s LEFT JOIN enroll e ON e.sid = s.sid;\n结果集的行数是：",
+      "options": [
+        "6 行，因为左表 student 有 6 行，连接不改变左表的行数",
+        "11 行，因为结果集就是 enroll 表里的全部选课记录",
+        "12 行，等于 11 条选课记录加上郑一那一行未匹配的补 NULL 行",
+        "17 行，等于 student 的 6 行加上 enroll 的 11 行"
+      ],
+      "answers": [
+        2
+      ],
+      "explanation": "【正确】「12 行，等于 11 条选课记录加上郑一那一行未匹配的补 NULL 行」这一项正确：左外连接以左表为准，11 条真实选课记录各占一行，sid=6 的郑一在 enroll 里没有对应记录，仍被保留成一行，右表两列补 NULL，所以是 11+1=12 行。【错项】「6 行，因为左表 student 有 6 行，连接不改变左表的行数」错在把左外连接当成了每个左表行只出一次：左表的一行如果在右表匹配到多行就会被复制成多行，林岚一个人就有 3 条选课记录，她一人就贡献 3 行。「11 行，因为结果集就是 enroll 表里的全部选课记录」错在漏掉了未匹配行的保留：11 行是内连接的结果，外连接还会额外保留郑一那一行。「17 行，等于 student 的 6 行加上 enroll 的 11 行」错在把两边的行数直接相加：连接不是把两张表首尾相接，而是按连接条件配对，配不上的左表行只出现一次、右表行也只出现一次，行数取决于匹配结果而不是两表行数之和。【考点】当前知识「左外连接保留左表未匹配行」在本题落到行数计算上：必须先算匹配上的行，再加上左表中没匹配到的行。【复习定位】连接、聚合与子查询 · 左外连接小节，按学生逐个列出他贡献了几行，最后单独记上郑一那一行。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-1-q2",
+      "prompt": "course 表 5 行（数据库基础 cid=10、操作系统 cid=11、数据结构 cid=12、编译原理 cid=13、线性代数 cid=14），enroll 表 11 行，其中 cid=10 有 3 条、cid=11 有 4 条、cid=12 有 2 条、cid=13 有 2 条、cid=14 一条也没有。执行：\nSELECT c.cname, COUNT(e.sid) FROM course c LEFT JOIN enroll e ON e.cid = c.cid GROUP BY c.cname;\n结果里「线性代数」这一组的 COUNT(e.sid) 取值是：",
+      "options": [
+        "0，因为没有学生选这门课，它在右表里一行都没匹配上",
+        "1，因为外连接给这门课补出了一行，这一行也被计数了",
+        "2，因为线性代数的学分被算成了两条选课记录",
+        "5，因为分组之后每一门课都先算成全部 11 条选课记录"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】「0，因为没有学生选这门课，它在右表里一行都没匹配上」这一项正确：cid=14 在 enroll 里没有任何记录，左外连接补出的那一行里 e.sid 是 NULL，而 COUNT(列) 只统计非 NULL 的值，所以这一组计数是 0。【错项】「1，因为外连接给这门课补出了一行，这一行也被计数了」错在把 COUNT(e.sid) 当成了 COUNT(*)：补出来的那一行确实存在，但它的 e.sid 是 NULL，COUNT(e.sid) 会跳过 NULL，只有 COUNT(*) 才会把它算成 1，这正是外连接聚合里最常见的计数坑。「2，因为线性代数的学分被算成了两条选课记录」错在凭空多出两条记录：enroll 表里根本没有 cid=14 的行，这门课和选课表之间没有任何匹配。「5，因为分组之后每一门课都先算成全部 11 条选课记录」错在把分组当成全表统计：分组是按 c.cname 把 5 门课分开，每组只数自己匹配到的行，高岚名下的 3 门课合计也只有 5 条选课记录。【考点】当前知识「聚合函数对 NULL 的处理」在本题要落到 COUNT(e.sid) 与 COUNT(*) 的差别上：外连接补出的空行会让 COUNT(*) 多算 1。【复习定位】连接、聚合与子查询 · 外连接与计数小节，对「线性代数」这一组分别算一次 COUNT(e.sid)、COUNT(*)，把两个数字并排写下。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-1-q3",
+      "prompt": "沿用 course 与 enroll 两张表。关于 WHERE、HAVING 与聚合函数的分工，下列说法正确的有：",
+      "options": [
+        "SELECT COUNT(*) FROM enroll WHERE score > 80 先过滤再计数，统计的是满足条件的 4 行",
+        "WHERE 在分组之前过滤行，HAVING 在分组之后过滤分组，两者的时机不同",
+        "SELECT c.cname, COUNT(*) FROM course c LEFT JOIN enroll e ON e.cid = c.cid GROUP BY c.cname 对线性代数给出的是 0",
+        "标准 SQL 要求 SELECT 列表里的非聚合列要么出现在 GROUP BY 里，要么被聚合函数包住"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "【正确】「SELECT COUNT(*) FROM enroll WHERE score > 80 先过滤再计数，统计的是满足条件的 4 行」这一项正确：WHERE 在聚合之前作用，只有 score 大于 80 的 4 行（88、91、92、83）进入计数。「WHERE 在分组之前过滤行，HAVING 在分组之后过滤分组，两者的时机不同」这一项正确：这是两者唯一也是最常被混的地方，WHERE 管行、HAVING 管组，所以 HAVING 里可以写 COUNT(*) > 2 这类对结果的判断。「标准 SQL 要求 SELECT 列表里的非聚合列要么出现在 GROUP BY 里，要么被聚合函数包住」这一项正确：分组之后同一组里的这一列取值必须唯一确定，所以非聚合列要进 GROUP BY 或者被聚合。【错项】「SELECT c.cname, COUNT(*) FROM course c LEFT JOIN enroll e ON e.cid = c.cid GROUP BY c.cname 对线性代数给出的是 0」错在计数函数用错了：COUNT(*) 会把外连接补出的那一行也算进去，所以这一组得到的是 1 而不是 0，要数非空的值得写 COUNT(e.sid)。【考点】当前知识「过滤与聚合的先后顺序」在本题要同时用到 WHERE 的位置、HAVING 的位置和 COUNT 对 NULL 的处理。【复习定位】连接、聚合与子查询 · 分组与过滤小节，画一条时间线标出「过滤行→分组→聚合→过滤组」四个环节，再把两个 COUNT 写法分别放回线上。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-1-q4",
+      "prompt": "下面两条 SQL 都能列出「至少选过一门课的学生」：\n① SELECT sname FROM student s WHERE EXISTS (SELECT 1 FROM enroll e WHERE e.sid = s.sid);\n② SELECT sname FROM student WHERE sid IN (SELECT sid FROM enroll);\n关于这两条语句的差别，下列说法正确的是：",
+      "options": [
+        "② 是相关子查询，因为 IN 后面跟着子查询就算相关",
+        "① 是相关子查询，因为子查询里引用了外层表的 s.sid",
+        "① 和 ② 都是相关子查询，都会随外层每一行重新求值",
+        "① 和 ② 都是非相关子查询，子查询结果与外层行无关"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】「① 是相关子查询，因为子查询里引用了外层表的 s.sid」这一项正确：① 的子查询用到了外层当前行的 s.sid，外层换成谁就换谁，所以对 student 的 6 行各判断一次，其中 5 行存在匹配、返回 5 行。【错项】「② 是相关子查询，因为 IN 后面跟着子查询就算相关」错在把写法形式当成了判据：相关与否看子查询里有没有引用外层列，② 的子查询只写 enroll 表自己的 sid，与外层行无关，它是非相关子查询。「① 和 ② 都是相关子查询，都会随外层每一行重新求值」错在把 ① 的性质安到了 ② 头上：② 的子查询结果可以先算成一张 sid 集合再拿来做匹配，不必随外层行重算。「① 和 ② 都是非相关子查询，子查询结果与外层行无关」错在忽略了 ① 里那句 e.sid = s.sid：s.sid 来自外层当前行，这正是相关的定义。【考点】当前知识「相关子查询与非相关子查询的判据」在本题只要看子查询体内有没有引用外层表的列，与两条语句结果相同这一点并不矛盾。【复习定位】连接、聚合与子查询 · 相关与非相关子查询小节，把两条语句里出现的外层列标出来，标到的就是相关子查询。",
+      "materials": null
+    },
+    {
+      "id": "h6-weekend-database-1-q5",
+      "prompt": "需求：列出每门课程的课程名和选课人数，没有学生选的课程也要列出，人数记 0。两种写法如下：\n① SELECT c.cname, COUNT(e.sid) AS n FROM course c LEFT JOIN enroll e ON e.cid = c.cid GROUP BY c.cname;\n② SELECT c.cname, (SELECT COUNT(*) FROM enroll e WHERE e.cid = c.cid) AS n FROM course c;\n两种写法对「线性代数」这一行给出的 n 分别是：",
+      "options": [
+        "① 得 0，② 得 0，两种写法在这个需求上给出同一个数",
+        "① 得 1，② 得 0，只有子查询写法能给出正确答案",
+        "① 得 0，② 得 1，只有连接写法能给出正确答案",
+        "① 得 1，② 得 1，两种写法都把补出来的那行算进了人数"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】「① 得 0，② 得 0，两种写法在这个需求上给出同一个数」这一项正确：① 的 COUNT(e.sid) 跳过外连接补出的 NULL 值，得 0；② 的子查询里 WHERE e.cid = c.cid 对 cid=14 没有匹配行，COUNT(*) 得 0。两种写法给的都是五门课的人数 3、4、2、2、0。【错项】「① 得 1，② 得 0，只有子查询写法能给出正确答案」错在把 COUNT(e.sid) 当成 COUNT(*)：补出的那一行 e.sid 是 NULL，COUNT(e.sid) 不计它，得 0 而不是 1；两种写法在这里都能给出正确答案，差别在代价而不在结果。「① 得 0，② 得 1，只有连接写法能给出正确答案」错在把子查询里的 COUNT(*) 算错了：子查询带了 WHERE e.cid = c.cid，只会数到 cid=14 的匹配行，而这样的行一条也没有，所以是 0。「① 得 1，② 得 1，两种写法都把补出来的那行算进了人数」错在两处都算错：连接写法里的 COUNT(e.sid) 排除 NULL 得 0，子查询写法里根本没有补行、也数不到任何行，同样得 0。【考点】当前知识「连接写法与子查询写法的结果一致性与代价差异」在本题要先确认两个写法给出同一个数，再谈代价：结果一致不代表实现相同，COUNT(e.sid) 与 COUNT(*) 的差别正是外连接计数里最容易踩的坑。【复习定位】连接、聚合与子查询 · 同一需求两种写法小节，把这条需求用两种写法各跑一遍，把五个数字并排写下来并标注每种写法做了多少次内层计算。",
+      "materials": null
+    }
+  ]
+}

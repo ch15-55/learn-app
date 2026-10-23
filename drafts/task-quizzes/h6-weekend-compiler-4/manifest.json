@@ -1,0 +1,135 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:weekend-compiler#4#0",
+  "assessmentId": "assess-h6-weekend-compiler-4-v1",
+  "nodeId": "weekend-compiler",
+  "revision": 1,
+  "revisionNote": "首版：按本小节教学正文的五段（三地址码四种形式与临时变量、基本块与首指令、流图、示例代码、练习与核对依据）编满五题；覆盖 G1–G3，答案位置分散在四个不同下标。",
+  "scope": {
+    "fingerprint": "76cf61eb4dff",
+    "scopeVersion": "v1",
+    "taskDate": "",
+    "taskMinutes": 90,
+    "taskKind": "基础",
+    "taskDifficulty": 2,
+    "kindNote": "周末拓展单元在 App 里的轮次字段写的是「拓展」（计划页筛选按它分），但内容范围解析（TaskScopes.roundOf）只认 基础 / 二轮 / 二轮巩固，而目录匹配要求 paper.kind 与范围轮次一致；因此这里的卷按范围实际使用的「基础」登记。",
+    "fingerprintInput": "taskId + 换行 + 周末单元材料模板全文；周末单元的落位日期由用户进度决定，材料里随状态变化的「预测依赖」与「时段说明」不参与指纹，因此同一份稿在任意落位日期都成立",
+    "dateNote": "周末拓展单元每周六/周日各推进一小节，具体落位日期随用户真实完成进度变化，本稿按单元身份（周末-<课程>#<小节>#0）编写，与落位日期无关"
+  },
+  "book": {
+    "title": "龙书或用户手头的教材；页码与课后题未经核实前不写。",
+    "volume": "编译原理",
+    "editionNote": "周末拓展课自编讲义；不依赖任何纸书版次，纸书页码与题号一律留空",
+    "chapter": "周末拓展 → 编译原理",
+    "section": "「中间表示」小节",
+    "exercisesScope": "本小节配套练习：按教学正文里的例子与练习逐条完成，核对依据写在完成判据里",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "周末拓展课不使用纸书页码；本稿为自编讲义，未核实任何教材版次与页码，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "会把语句翻译成三地址码，说得出四种基本形式与临时变量的作用"
+    },
+    {
+      "id": "G2",
+      "text": "掌握基本块的定义与首指令的三条判定规则，能数出基本块并指出入口"
+    },
+    {
+      "id": "G3",
+      "text": "能画出流图，并解释块之间的边与循环的对应关系"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-weekend-compiler-4-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-weekend-compiler-4-q2",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-weekend-compiler-4-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-weekend-compiler-4-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-weekend-compiler-4-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据周末拓展课「编译原理 · 中间表示」单元的教学正文自编；不引用任何教材原文、页码或真题，题面里的代码片段与翻译约定均为自编。",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立推导后复核。q1：按乘法优先把表达式拆成 c * d 与 b + 临时变量两步，再补一条拷贝语句，逐条核对每条语句只涉及三个位置。q2：按「三地址」的定义、四种基本形式、临时变量用途、与目标机无关四点逐项核对，确认任意多操作数一条不成立。q3：在代码上按三条规则标首指令（第一条、跳转目标、跳转后一条），数出四个首指令并写出四个基本块，再逐个排除漏标、多标与标错位置的选项。q4：按单入口单出口、流图节点与边、环对应循环三点核对，确认「块末必是跳转」把出口形式说死了。q5：按测试在顶部、循环体末尾跳回测试入口、循环外另设出口三条核对四段候选代码，只有第一段三项齐全。",
+    "result": "5 题答案与解析复核一致；单选 3 题、多选 2 题，答案项数与逐项判定相符；正确项下标覆盖 {0,1,2,3} 四个位置；逐题正确项平均长 ÷ 错项平均长均在 1.6 阈值内；五题全部落在本单元教学正文（三地址码、基本块、流图）范围内。",
+    "unverifiedFacts": [
+      "用户手上教材（龙书或其它）的版次、页码与课后题编号未核实，manifest 一律留空",
+      "题面里的翻译约定（拆分优先级、拷贝步骤、循环测试位置）是自编的课堂约定，不同教材的记法可能不同"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "周末拓展单元的预写稿：落位日期随进度变化，但单元身份与材料范围固定；当日实际范围如与本单元材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改落位日期且范围未变不另写题稿；单元材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}

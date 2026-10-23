@@ -1,0 +1,138 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:weekend-database#1#0",
+  "assessmentId": "assess-h6-weekend-database-1-v1",
+  "nodeId": "weekend-database",
+  "revision": 1,
+  "revisionNote": "首版：按本小节教学正文的五段（连接语义、分组与聚合、子查询两类、同一需求两种写法的例子与代价）编满五题；覆盖 G1–G4，答案位置分散在四个不同下标。",
+  "scope": {
+    "fingerprint": "6380e9e92cf9",
+    "scopeVersion": "v1",
+    "taskDate": "",
+    "taskMinutes": 90,
+    "taskKind": "基础",
+    "taskDifficulty": 2,
+    "kindNote": "周末拓展单元在 App 里的轮次字段写的是「拓展」（计划页筛选按它分），但内容范围解析（TaskScopes.roundOf）只认 基础 / 二轮 / 二轮巩固，而目录匹配要求 paper.kind 与范围轮次一致；因此这里的卷按范围实际使用的「基础」登记。",
+    "fingerprintInput": "taskId + 换行 + 周末单元材料模板全文；周末单元的落位日期由用户进度决定，材料里随状态变化的「预测依赖」与「时段说明」不参与指纹，因此同一份稿在任意落位日期都成立",
+    "dateNote": "周末拓展单元每周六/周日各推进一小节，具体落位日期随用户真实完成进度变化，本稿按单元身份（周末-<课程>#<小节>#0）编写，与落位日期无关"
+  },
+  "book": {
+    "title": "用户实际在用的数据库与其文档。版本与特性未经核实前不写。",
+    "volume": "数据库",
+    "editionNote": "周末拓展课自编讲义；不依赖任何纸书版次，纸书页码与题号一律留空",
+    "chapter": "周末拓展 → 数据库",
+    "section": "「连接、聚合与子查询」小节",
+    "exercisesScope": "本小节配套练习：按教学正文里的例子与练习逐条完成，核对依据写在完成判据里",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "周末拓展课不使用纸书页码；本稿为自编讲义，未核实任何教材版次与页码，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "分清内连接与外连接的语义，特别是左外连接保留左表未匹配行"
+    },
+    {
+      "id": "G2",
+      "text": "知道 GROUP BY 与 HAVING 的分工，以及聚合函数对 NULL 的处理"
+    },
+    {
+      "id": "G3",
+      "text": "会判断相关子查询与非相关子查询的写法差异"
+    },
+    {
+      "id": "G4",
+      "text": "能把同一个统计需求用连接与子查询各写一遍，比对结果并说明代价差异"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-weekend-database-1-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-weekend-database-1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-weekend-database-1-q3",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-weekend-database-1-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-weekend-database-1-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：周末拓展课是 2.0.21 新增的独立学习线，没有任何已学记录、掌握度或历史作答可援引；按规范缺少可用旧知识时只围绕当前知识编满 5 题，不把预测中的前置当作已学。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 8.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据周末拓展课「数据库 · 连接、聚合与子查询」单元的教学正文自编；student、course、enroll 三张表与全部样例数据均为自编虚构，不对应任何真实系统的真实数据，不引用任何教材原文或真题。",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立推导后复核，并用 Python 脚本按题面给出的 6 行 student、5 行 course、11 行 enroll 重算。q1：匹配上的选课记录 11 行，加上有选课记录的学生数乘以各自条数，再加没有选课记录的郑一 1 行，得 12 行；q2：对 cid=14 统计匹配行数为 0，外连接补出 1 行但 sid 为 NULL，故 COUNT(e.sid)=0、COUNT(*)=1；q3：逐条对照过滤与聚合的先后，并代入 score>80 命中 4 行；q4：按子查询体内是否引用外层列判定相关性，两条语句都返回 5 行；q5：分别算出连接写法与子查询写法在 cid=14 上的取值都是 0。脚本输出与题面给出的数字逐个一致。",
+    "result": "5 题答案与解析复核一致；单选 4 题、多选 1 题；正确项下标覆盖 {0,1,2,3} 四个位置；逐题正确项平均长 ÷ 错项平均长均在 1.6 阈值内；题面行数与 Python 复算结果逐项一致；五题全部落在本单元教学正文范围内，未越到索引与事务小节。",
+    "unverifiedFacts": [
+      "用户实际在用的数据库产品与版本未核实，题目只考通用语义，不涉及产品专有语法",
+      "题面里的表结构、样例数据与聚合结果均为自编，不是任何真实系统的真实数据"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "周末拓展单元的预写稿：落位日期随进度变化，但单元身份与材料范围固定；当日实际范围如与本单元材料不一致，须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原5题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改落位日期且范围未变不另写题稿；单元材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  }
+}
