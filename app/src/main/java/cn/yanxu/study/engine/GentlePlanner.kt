@@ -309,6 +309,12 @@ internal object IntensiveDayPlan {
                 return
             }
             val section = course.sections[sectionIndex]
+            // 缺可读正文的小节整节不排（"缺材料仅内部保留"）：正文还没写出来就排进计划，
+            // 用户点进去只有一句标题，没有可读的东西。理由只进内部审计，不进前台缺口清单。
+            if (!WeekendCourses.hasReadableContent(section)) {
+                unplaced += "$ds ${course.name}：这一节还没有可读正文与配套题卷，本轮不排"
+                return
+            }
             val unmet = section.requires.filterNot { weekendPrereqMet(it) }
             if (unmet.isNotEmpty()) {
                 unplaced += "$ds ${course.name}：前置未完成（${unmet.joinToString("、")}），本轮不排"

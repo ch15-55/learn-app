@@ -501,9 +501,16 @@ object FoundationHorizon {
             return weekendProgress(courseId) > section
         }
 
-        /** 六门拓展课里是否还有内容没排完。 */
+        /**
+         * 六门拓展课里是否还有**可排**的内容没排完。
+         *
+         * 只有正文齐备的小节才排得进去，所以判断"还有没有下文"时也只看这些小节：
+         * 否则剩下的全是没写正文的小节，会让全程投影一直以为还有课要排，白跑很多天。
+         */
         fun weekendPending(): Boolean = WeekendCourses.courses.any { course ->
-            weekendProgress(course.id) < course.sections.size
+            course.sections.withIndex().any { (index, section) ->
+                index >= weekendProgress(course.id) && WeekendCourses.hasReadableContent(section)
+            }
         }
         val roundLimit = LocalDate.parse(ROUND_ONE_END)
         val blocksRound = if ("english-vocabulary:scope" in scopeNotes.map { it.id }) setOf("english-vocabulary") else emptySet()
@@ -980,6 +987,12 @@ object FoundationHorizon {
                     return false
                 }
                 val section = course.sections[sectionIndex]
+                // 缺可读正文的小节整节不排（"缺材料仅内部保留"）：正文还没写出来就排进计划，
+                // 用户点进去只有一句标题，没有可读的东西。理由只进内部审计，不进前台缺口清单。
+                if (!WeekendCourses.hasReadableContent(section)) {
+                    trackUnplaced[course.id] = "这一节还没有可读正文与配套题卷，本轮不排"
+                    return false
+                }
                 val unmet = section.requires.filterNot { weekendPrerequisiteMet(it) }
                 if (unmet.isNotEmpty()) {
                     val reason = "前置未完成：${unmet.joinToString("、")}（本轮排在前面也只能算预测依赖，不当成已学）"

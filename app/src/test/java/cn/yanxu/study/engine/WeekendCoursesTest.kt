@@ -309,4 +309,30 @@ class WeekendCoursesTest {
             assertFalse("${task.id} 不该解析到别的课程的卷", otherCourse)
         }
     }
+
+    // ---------- 9) 缺正文不排：缺材料仅内部保留 ----------
+
+    @Test fun everyCatalogUnitHasReadableContent() {
+        val missing = WeekendCourses.courses.flatMap { course ->
+            course.sections.withIndex()
+                .filter { (_, section) -> !WeekendCourses.hasReadableContent(section) }
+                .map { (i, _) -> "${course.id}#$i" }
+        }
+        assertTrue("周末单元必须都有可读教学正文；缺正文的单元：$missing", missing.isEmpty())
+    }
+
+    @Test fun aSectionWithoutReadableContentCountsAsMissingMaterialButAnUnconfirmedBoardDoesNot() {
+        val blank = WeekendCourses.Section("空正文", "目标", "练习", "判据")
+        assertFalse("没有正文的单元不算有可读材料", WeekendCourses.hasReadableContent(blank))
+        assertTrue("写上正文才算有可读材料", WeekendCourses.hasReadableContent(blank.copy(content = "一段可读正文")))
+        // 板卡/凭据没确认时**仍然**有真实可学的正文与题卷，照排，只是完成判据收窄。
+        assertTrue(
+            "板卡未确认不等于缺材料",
+            WeekendCourses.hasReadableContent(blank.copy(content = "一段可读正文", needsBoard = true))
+        )
+        assertTrue(
+            "凭据未确认不等于缺材料",
+            WeekendCourses.hasReadableContent(blank.copy(content = "一段可读正文", needsCredentials = true))
+        )
+    }
 }
