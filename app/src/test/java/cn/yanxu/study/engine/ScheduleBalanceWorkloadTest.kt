@@ -175,10 +175,17 @@ class ScheduleBalanceWorkloadTest {
         }
         obj.add("tracks", arr)
         // 全部基础单元 id（含未排入的），供题库线核对哪些单元还没有五题卷。
+        // 2026-10-24：不再用「含 # 且不含 #r2/#keep」的字符串粗筛——那个粗筛把
+        // `weekend:<日期>#<序号>` 这类**周末拓展课排课说明行**（不是单元）算成了基础单元，
+        // 造成 308/155 与 306/153 两套口径。改用投影台账给出的权威基础单元集合，
+        // 并按 [FoundationUnitClassifier] 逐行分类、把排除项与原因一起报出来；
+        // 认不出来的行进 unknown，必须查清，不许静默丢掉。
+        val authoritativeFoundationIds = p.unitLedger.map { it.unitId }.toSet()
+        val classification = FoundationUnitClassifier.classify(p.audit, authoritativeFoundationIds)
         val units = com.google.gson.JsonArray()
-        p.audit.map { it.id }.filter { it.contains("#") && !it.contains("#r2") && !it.contains("#keep") }
-            .distinct().sorted().forEach { units.add(it) }
+        classification.foundationUnits.forEach { units.add(it) }
         obj.add("foundationUnits", units)
+        obj.add("foundationUnitClassification", classification.toJson())
         // 2026-10-22：逐单元工时守恒台账。外部脚本据此复算
         // placedMinutes + keptMinutes + residualMinutes == blockMinutes（未真实完成的单元）。
         val ledger = com.google.gson.JsonArray()
@@ -329,6 +336,42 @@ class ScheduleBalanceWorkloadTest {
         current.audit.filter { it.id.contains("#") }.forEach {
             assertNotEquals("未放入的内容不能记成已完成或已安排", "已完成", it.state)
         }
+    }
+
+    /**
+     * 2026-10-24：基础单元集合必须**等于**权威台账，且每一行都归得类。
+     *
+     * 旧口径用「含 `#` 且不含 `#r2/#keep`」粗筛，把周末拓展课的排课说明行
+     * `weekend:<日期>#<序号>` 当成了基础单元，308/155 与 306/153 两套口径就是这么来的。
+     * 这里用同一次投影核对：分类后的基础单元集合与台账**逐个相同**，
+     * 并且没有任何一行落在「无法判定」或「重复身份」里。
+     */
+    @Test
+    fun foundationUnitSetMatchesTheAuthoritativeLedger() {
+        val p = FoundationHorizon.project(baseline(), from, 0, SchedulePolicy.current)
+        val authoritative = p.unitLedger.map { it.unitId }.toSet()
+        val report = FoundationUnitClassifier.classify(p.audit, authoritative)
+
+        assertEquals("基础单元集合与权威台账不一致", authoritative, report.foundationUnits.toSet())
+        assertEquals("审计行数应当与读到的行数一致", p.audit.size, report.rowsRead)
+        assertEquals("没有任何一行应当落在「无法判定」", emptyList<String>(), report.unknown)
+        assertEquals("没有任何一行应当是重复身份", emptyList<String>(), report.duplicates)
+        // 基础单元 id 里不该出现周末排课说明行的形态（用 `:` 分隔日期）。
+        assertEquals(
+            "基础单元集合里混进了周末排课说明行",
+            emptyList<String>(),
+            report.foundationUnits.filter { it.contains(":") }
+        )
+        // 每一行都要有分类与原因，不允许出现「没有说法」的行。
+        report.rows.forEach { r ->
+            assertTrue("${r.unitId} 没有分类理由", r.reason.isNotBlank())
+        }
+        println(
+            "[分类] 审计行 ${report.rowsRead}，权威基础单元 ${report.foundationExpected}，" +
+                "基础首步 ${report.count(FoundationUnitCategory.FOUNDATION_FIRST)}、" +
+                "基础续步 ${report.count(FoundationUnitCategory.FOUNDATION_CONTINUE)}，" +
+                "排除 ${report.excludedCount()}，无法判定 ${report.unknown.size}，重复 ${report.duplicates.size}"
+        )
     }
 
     @Test

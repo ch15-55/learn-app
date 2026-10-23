@@ -141,6 +141,14 @@ class QuizVolumeCoverageTest {
         missingRoundTwo.forEachIndexed { index, unit ->
             lines += """    "$unit"""" + if (index < missingRoundTwo.lastIndex) "," else ""
         }
+        lines += """  ],"""
+        // 2026-10-24：把**全部**权威基础单元 id 一并落盘。
+        // 有了它，外部脚本就能把本工具的完整单元集合与 tools/verify_schedule_balance.py
+        // 读到的 foundationUnits 做**集合差**核对，而不是只比总数。
+        lines += """  "allFoundationUnitIds": ["""
+        allUnits.forEachIndexed { index, unit ->
+            lines += """    "$unit"""" + if (index < allUnits.lastIndex) "," else ""
+        }
         lines += """  ]"""
         outDir.mkdirs()
         File(outDir, "gap.json").writeText("{\n" + lines.joinToString("\n") + "\n}\n", Charsets.UTF_8)

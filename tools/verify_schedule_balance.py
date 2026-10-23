@@ -40,6 +40,7 @@ from typing import Any, Dict, List
 TRACKS = ["math", "linear", "probability", "co", "net", "ds", "os"]
 LONG_LINES = ["math", "net"]
 DEFAULT_DIR = pathlib.Path("app/build/schedule-balance-20261022")
+DEFAULT_GAP_DIR = pathlib.Path("app/build/quiz-volume-coverage-20261023")
 
 
 def _track_map(data: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
@@ -452,8 +453,99 @@ def self_test() -> int:
     if bad:
         print(f"自测失败：{bad} 个反例没有被抓出来")
         return 1
+
+    # ---- 2026-10-24 新增：两个工具的完整单元集合对账（正例 + 4 条反例） ----
+    sample_units = ["math-001#0", "math-001#0#1", "cs-097#0"]
+    good_current = {"foundationUnits": sample_units}
+    good_gap = {"allFoundationUnitIds": sample_units}
+    ok = reconcile_unit_sets(good_current, good_gap)
+    if ok:
+        print("自测失败：两个工具单元集合完全相同时应当零失败，实际报出：")
+        for line in ok:
+            print("   -", line)
+        return 1
+    print(f"[自测] 正例样本（两工具单元集合相同，{len(sample_units)} 个）：0 失败")
+
+    reconcile_negatives = [
+        (
+            "排程均衡工具多算了一个单元（周末排课说明行被当基础单元）",
+            {"foundationUnits": sample_units + ["weekend:2026-10-31#0"]},
+            good_gap,
+            "只在排程均衡工具里",
+        ),
+        (
+            "覆盖清点工具多了一个单元",
+            good_current,
+            {"allFoundationUnitIds": sample_units + ["math-999#0"]},
+            "只在覆盖清点工具里",
+        ),
+        (
+            "排程均衡工具没给 foundationUnits",
+            {},
+            good_gap,
+            "没有 foundationUnits",
+        ),
+        (
+            "覆盖清点工具没给 allFoundationUnitIds",
+            good_current,
+            {},
+            "没有 allFoundationUnitIds",
+        ),
+    ]
+    bad = 0
+    for name, cur, gap, expect in reconcile_negatives:
+        failures = reconcile_unit_sets(cur, gap)
+        hit = any(expect in f for f in failures)
+        print(f"[自测] 反例「{name}」：{'被抓出' if hit else '未被抓出（脚本失效）'}")
+        if not hit:
+            bad += 1
+            for line in failures:
+                print("      实际报出：", line)
+    if bad:
+        print(f"自测失败：{bad} 个对账反例没有被抓出来")
+        return 1
+
     print("[自测] 全部通过：判定对正例零误报，对反例逐条报错")
     return 0
+
+
+def reconcile_unit_sets(current: Dict[str, Any], gap: Dict[str, Any]) -> List[str]:
+    """两个工具的**完整基础单元集合**必须逐个相同。
+
+    - 本工具读 ``current.json`` 的 ``foundationUnits``（2026-10-24 起由
+      [FoundationUnitClassifier] 按权威台账分类产出，不再是字符串粗筛）；
+    - ``QuizVolumeCoverageTest`` 读投影台账，落盘在 ``gap.json`` 的 ``allFoundationUnitIds``。
+
+    只比总数不够：多算一个少算一个都会直接改变「缺多少份卷」，
+    所以这里比**集合**并把**差集**原样列出来。
+    """
+    failures: List[str] = []
+    mine = list(current.get("foundationUnits", []))
+    theirs = list(gap.get("allFoundationUnitIds", []))
+    if not mine:
+        failures.append("current.json 里没有 foundationUnits，无法核对单元集合")
+    if not theirs:
+        failures.append("gap.json 里没有 allFoundationUnitIds，无法核对单元集合")
+    if failures:
+        return failures
+    a, b = set(mine), set(theirs)
+    only_balance = sorted(a - b)
+    only_coverage = sorted(b - a)
+    print(
+        f"单元集合对账：排程均衡工具 {len(a)} 个 / 覆盖清点工具 {len(b)} 个；"
+        f"只在前者 {len(only_balance)} 个、只在后者 {len(only_coverage)} 个"
+    )
+    if only_balance:
+        failures.append(
+            "只在排程均衡工具里的基础单元："
+            + "、".join(only_balance[:20]) + ("…" if len(only_balance) > 20 else "")
+        )
+    if only_coverage:
+        failures.append(
+            "只在覆盖清点工具里的基础单元："
+            + "、".join(only_coverage[:20]) + ("…" if len(only_coverage) > 20 else "")
+        )
+    return failures
 
 
 def report_missing_papers(current: Dict[str, Any], legacy: Dict[str, Any]) -> None:
@@ -487,6 +579,7 @@ def report_missing_papers(current: Dict[str, Any], legacy: Dict[str, Any]) -> No
 def main() -> int:
     parser = argparse.ArgumentParser(description="排程均衡前后对照复核")
     parser.add_argument("--dir", default=str(DEFAULT_DIR), help="对照数据目录")
+    parser.add_argument("--gap-dir", default=str(DEFAULT_GAP_DIR), help="覆盖清点缺口清单目录（用于单元集合对账）")
     parser.add_argument("--self-test", action="store_true", help="只用正反样本自测，不读交付数据")
     args = parser.parse_args()
 
@@ -516,6 +609,15 @@ def main() -> int:
         f"未排入 {current.get('unplacedMain')}）"
     )
     report_missing_papers(current, legacy)
+    gap_path = pathlib.Path(args.gap_dir) / "gap.json"
+    if gap_path.exists():
+        gap = json.loads(gap_path.read_text(encoding="utf-8"))
+        failures += reconcile_unit_sets(current, gap)
+    else:
+        print(
+            f"单元集合对账：未核对（缺少 {gap_path}；"
+            "先跑 ./gradlew :app:testDebugUnitTest --tests cn.yanxu.study.engine.QuizVolumeCoverageTest）"
+        )
     if failures:
         print(f"复核不通过：{len(failures)} 条")
         for line in failures:
