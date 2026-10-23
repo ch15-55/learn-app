@@ -236,13 +236,13 @@
           "check": "答案 [0,1,3]；按先过滤行再分组再聚合的顺序逐条核对",
           "prompt": "沿用 course 与 enroll 两张表。关于 WHERE、HAVING 与聚合函数的分工，下列说法正确的有：",
           "options": [
-            "SELECT COUNT(*) FROM enroll WHERE score > 80 先过滤再计数，统计的是满足条件的 4 行",
+            "SELECT COUNT(*) FROM enroll WHERE score > 80 先过滤再计数，统计的是满足 score > 80 的那些行",
             "WHERE 在分组之前过滤行，HAVING 在分组之后过滤分组，两者的时机不同",
             "SELECT c.cname, COUNT(*) FROM course c LEFT JOIN enroll e ON e.cid = c.cid GROUP BY c.cname 对线性代数给出的是 0",
             "标准 SQL 要求 SELECT 列表里的非聚合列要么出现在 GROUP BY 里，要么被聚合函数包住"
           ],
           "answers": [0, 1, 3],
-          "explanation": "【正确】「SELECT COUNT(*) FROM enroll WHERE score > 80 先过滤再计数，统计的是满足条件的 4 行」这一项正确：WHERE 在聚合之前作用，只有 score 大于 80 的 4 行（88、91、92、83）进入计数。「WHERE 在分组之前过滤行，HAVING 在分组之后过滤分组，两者的时机不同」这一项正确：这是两者唯一也是最常被混的地方，WHERE 管行、HAVING 管组，所以 HAVING 里可以写 COUNT(*) > 2 这类对结果的判断。「标准 SQL 要求 SELECT 列表里的非聚合列要么出现在 GROUP BY 里，要么被聚合函数包住」这一项正确：分组之后同一组里的这一列取值必须唯一确定，所以非聚合列要进 GROUP BY 或者被聚合。【错项】「SELECT c.cname, COUNT(*) FROM course c LEFT JOIN enroll e ON e.cid = c.cid GROUP BY c.cname 对线性代数给出的是 0」错在计数函数用错了：COUNT(*) 会把外连接补出的那一行也算进去，所以这一组得到的是 1 而不是 0，要数非空的值得写 COUNT(e.sid)。【考点】当前知识「过滤与聚合的先后顺序」在本题要同时用到 WHERE 的位置、HAVING 的位置和 COUNT 对 NULL 的处理。【复习定位】连接、聚合与子查询 · 分组与过滤小节，画一条时间线标出「过滤行→分组→聚合→过滤组」四个环节，再把两个 COUNT 写法分别放回线上。",
+          "explanation": "【正确】「SELECT COUNT(*) FROM enroll WHERE score > 80 先过滤再计数，统计的是满足 score > 80 的那些行」这一项正确：WHERE 在聚合之前作用，只有满足 score > 80 的行进入计数，不是把 enroll 的 11 行全部数一遍。「WHERE 在分组之前过滤行，HAVING 在分组之后过滤分组，两者的时机不同」这一项正确：这是两者唯一也是最常被混的地方，WHERE 管行、HAVING 管组，所以 HAVING 里可以写 COUNT(*) > 2 这类对结果的判断。「标准 SQL 要求 SELECT 列表里的非聚合列要么出现在 GROUP BY 里，要么被聚合函数包住」这一项正确：分组之后同一组里的这一列取值必须唯一确定，所以非聚合列要进 GROUP BY 或者被聚合。【错项】「SELECT c.cname, COUNT(*) FROM course c LEFT JOIN enroll e ON e.cid = c.cid GROUP BY c.cname 对线性代数给出的是 0」错在计数函数用错了：COUNT(*) 会把外连接补出的那一行也算进去，所以这一组得到的是 1 而不是 0，要数非空的值得写 COUNT(e.sid)。【考点】当前知识「过滤与聚合的先后顺序」在本题要同时用到 WHERE 的位置、HAVING 的位置和 COUNT 对 NULL 的处理。【复习定位】连接、聚合与子查询 · 分组与过滤小节，画一条时间线标出「过滤行→分组→聚合→过滤组」四个环节，再把两个 COUNT 写法分别放回线上。",
           "materials": null
         },
         {
@@ -357,13 +357,13 @@
           "check": "答案 [2]；按 sname、city、cname、teacher 只依赖主键的一部分判定",
           "prompt": "还是那张 report 表：sid、sname、city、cid、cname、teacher、score、grade，主键 (sid, cid)。已知 sname 与 city 只由 sid 决定，cname 与 teacher 只由 cid 决定，grade 由 score 决定。关于这张表达到的范式，下列说法正确的是：",
           "options": [
-            "它满足 1NF，因为 score、grade 这些列的取值都不可再分",
+            "它满足 2NF，因为 score、grade 这些列的取值都不可再分",
             "它满足 3NF，因为每一个非主属性都直接依赖整个主键",
             "它不满足 2NF，因为 sname、city、cname、teacher 只依赖主键的一部分",
             "它不满足 1NF，因为主键由 sid 和 cid 两个属性组成"
           ],
           "answers": [2],
-          "explanation": "【正确】「它不满足 2NF，因为 sname、city、cname、teacher 只依赖主键的一部分」这一项正确：主键是 (sid, cid)，而 sname、city 只跟 sid 走、cname、teacher 只跟 cid 走，这是对复合主键的部分依赖，2NF 要求非主属性完全依赖整个主键。【错项】「它满足 1NF，因为 score、grade 这些列的取值都不可再分」错在只说对了最低一档：不可再分确实是 1NF 的要求，但这张表的问题出在更高一档的 2NF，把 1NF 成立当成整体结论，掩盖了部分依赖。「它满足 3NF，因为每一个非主属性都直接依赖整个主键」错在没有逐一核对依赖：cname、teacher 只依赖 cid 这个主键的一部分，grade 又经由 score 传递依赖主键，两条要求都被违反。「它不满足 1NF，因为主键由 sid 和 cid 两个属性组成」错在把一列里塞多个值和主键有几列混为一谈：1NF 关心的是每个格子里的值是否还能再拆，跟主键由几个属性组成没有关系。【考点】当前知识「范式是逐级递进的」在本题要按 1NF 到 2NF 到 3NF 的顺序逐级检查，结论是最低一档成立而更高一档不成立。【复习定位】键、约束与规范化 · 范式的判定小节，先逐列确认取值不可再分，再逐列写出它依赖的是主键的哪一部分。",
+          "explanation": "【正确】「它不满足 2NF，因为 sname、city、cname、teacher 只依赖主键的一部分」这一项正确：主键是 (sid, cid)，而 sname、city 只跟 sid 走、cname、teacher 只跟 cid 走，这是对复合主键的部分依赖，2NF 要求非主属性完全依赖整个主键。【错项】「它满足 2NF，因为 score、grade 这些列的取值都不可再分」错在把两档范式混成一档：取值不可再分是 1NF 的要求，而 2NF 要求每个非主属性都完全依赖整个复合主键；这张表的 sname、city 只依赖 sid、cname、teacher 只依赖 cid，恰恰是 2NF 不满足的地方。「它满足 3NF，因为每一个非主属性都直接依赖整个主键」错在没有逐一核对依赖：cname、teacher 只依赖 cid 这个主键的一部分，grade 又经由 score 传递依赖主键，两条要求都被违反。「它不满足 1NF，因为主键由 sid 和 cid 两个属性组成」错在把一列里塞多个值和主键有几列混为一谈：1NF 关心的是每个格子里的值是否还能再拆，跟主键由几个属性组成没有关系。【考点】当前知识「范式是逐级递进的」在本题要按 1NF 到 2NF 到 3NF 的顺序逐级检查，结论是最低一档成立而更高一档不成立。【复习定位】键、约束与规范化 · 范式的判定小节，先逐列确认取值不可再分，再逐列写出它依赖的是主键的哪一部分。",
           "materials": null
         },
         {
