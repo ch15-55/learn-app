@@ -67,30 +67,29 @@ class FoundationHorizonTest {
     }
 
     @Test fun workBeyond84DaysIsNotTruncated() {
-        // 400 个单元：新口径下一支一天最多 4 块，这批内容要排到 84 天以外，
-        // 全程投影必须把它排完，不能因为近程生成器的 84 天上限就截断。
+        // 400 个单元：近程生成器只看 84 天。全程必须把它们都排完，
+        // 不能在第 84 天截断。排得更密时结束日可以落在 84 天以内。
         val nodes = (1..400).map { node("m-$it", "math", "custom:math", "高数单元$it", it) }
         val s = snap(nodes, politics = "2099-01-01")
         val p = pure(s)
         assertTrue(p.summary.blockers.joinToString(), p.summary.complete)
-        val span = ChronoUnit.DAYS.between(day, LocalDate.parse(p.summary.foundationEnd)) + 1
-        assertTrue("跨度 $span", span > 84)
         val ids = (1..400).map { "m-$it#0" }.toSet()
-        val placed = p.tasks.filter { FoundationHorizon.isFoundationRound(it.kind) }
-            .map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet()
+        val foundationTasks = p.tasks.filter { FoundationHorizon.isFoundationRound(it.kind) }
+        val placed = foundationTasks.map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet()
         assertEquals(ids, placed)
+        assertEquals(p.summary.foundationEnd, foundationTasks.maxOf { it.date })
     }
 
     @Test fun coRound2RunsWhileNetStaysOnFoundation() {
         // 计网的内容比计组多得多：计组基础一结束就进二轮，计网还在基础阶段。
         val nodes = listOf(node("co-1", "cs", "custom:co", "计组概述", 1)) +
-            (1..6).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
+            (1..24).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
         val p = pure(snap(nodes, minutes = 120, politics = "2099-01-01"))
         val coBase = p.tasks.filter { it.nodeId == "co-1" && it.kind == "基础" }
         val coRound = p.tasks.filter { it.nodeId == "co-1" && it.kind == "二轮" }
         val net = p.tasks.filter { it.nodeId.startsWith("net-") && FoundationHorizon.isFoundationRound(it.kind) }
         assertEquals(1, coBase.size)
-        assertEquals(6, net.size)
+        assertEquals(24, net.size)
         assertTrue(coRound.isNotEmpty())
         assertTrue(coRound.all { it.date > coBase.single().date })
         assertTrue(net.maxOf { it.date } >= coRound.minOf { it.date })
@@ -100,6 +99,35 @@ class FoundationHorizonTest {
         }
         assertEquals(1, p.summary.tracks.first { it.id == "co" }.actualRound)
         assertTrue(FoundationHorizon.parentProgress(p.summary, "408").let { it.first < it.second })
+    }
+
+    @Test fun finishedRoundTwoConsolidationCannotSwallowTheDayOrStarveAnotherTrack() {
+        // 2026-10-23 审计：计组二轮排完之后，二轮巩固跟着"当天剩余容量"排，
+        // 10-22 与 10-23 各生成一条 755 分钟的巩固——单任务上限是 120 分钟，它超了六倍，
+        // 还把计网整天的基础挤没，24 节只排进 12 节。这条用例锁住两件事：
+        // 1) 每条任务都不越过单任务上限，巩固块另有自己的上限；
+        // 2) 计组进入巩固之后，计网的 24 节基础仍然全部排进计划，并且继续往后排。
+        val nodes = listOf(node("co-1", "cs", "custom:co", "计组概述", 1)) +
+            (1..24).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
+        val p = pure(snap(nodes, minutes = 120, politics = "2099-01-01"))
+        val keeps = p.tasks.filter { it.kind == "二轮巩固" }
+        assertTrue("这条夹具必须真的排到二轮巩固，否则没覆盖到抢占路径", keeps.isNotEmpty())
+        keeps.forEach {
+            assertTrue("巩固 ${it.id} 排了 ${it.minutes} 分钟，超过巩固块上限", it.minutes <= FoundationHorizon.MAX_KEEP_MINUTES)
+        }
+        p.tasks.forEach {
+            assertTrue("任务 ${it.id} 排了 ${it.minutes} 分钟，超过单任务上限", it.minutes <= TrackWorkload.MAX_UNIT_MINUTES)
+        }
+        val netIds = (1..24).map { "net-$it#0" }.toSet()
+        val netFoundation = p.tasks.filter { it.nodeId.startsWith("net-") && FoundationHorizon.isFoundationRound(it.kind) }
+        assertEquals(netIds, netFoundation.map { FoundationHorizon.sourceField(it.customSource, "单元") }.toSet())
+        // 巩固不能成为另一支基础学习的终点：计网基础要一直排到计组开始巩固之后。
+        val coRound = p.tasks.filter { it.nodeId == "co-1" && it.kind == "二轮" }
+        assertTrue(coRound.isNotEmpty())
+        assertTrue(
+            "计网基础结束于 ${netFoundation.maxOf { it.date }}，计组巩固从 ${keeps.minOf { it.date }} 就开始了",
+            netFoundation.maxOf { it.date } > keeps.minOf { it.date }
+        )
     }
 
     @Test fun calculusRound2DoesNotFinishMathParent() {
@@ -196,7 +224,7 @@ class FoundationHorizonTest {
     }
 
     @Test fun round2DoesNotStarveFoundationOrExceedBudget() {
-        val nodes = listOf(node("co-1", "cs", "custom:co", "计组", 1)) + (1..6).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
+        val nodes = listOf(node("co-1", "cs", "custom:co", "计组", 1)) + (1..24).map { node("net-$it", "cs", "custom:net", "计网$it", 10 + it) }
         val p = pure(snap(nodes, politics = "2099-01-01"))
         val coEnd = p.tasks.filter { it.nodeId == "co-1" && it.kind == "基础" }.maxOf { it.date }
         assertTrue(p.tasks.any { it.nodeId.startsWith("net-") && it.kind == "基础" && it.date > coEnd })
@@ -551,5 +579,18 @@ class FoundationHorizonTest {
         assertTrue(next.tasks.none { it.id in protectedIds })
         // 基础被占住之后，这条学习线要继续往后走（进入二轮巩固），不能停摆。
         assertTrue("保留之后这条学习线仍要继续推进", next.tasks.any { it.nodeId == "a-1" || it.nodeId == "a-2" })
+    }
+
+    @Test fun round2SchedulesSectionPaperWorkInsteadOfOneCappedHour() {
+        val paper = node("calc-paper", "math", "custom:math", "极限", 1).copy(exercises = "完成6道计算题")
+        val p = pure(snap(listOf(paper), minutes = 180, politics = "2099-01-01"))
+        val round = p.tasks.filter { it.nodeId == "calc-paper" && it.kind == "二轮" }.sortedBy { it.date }
+        assertEquals(listOf("h6:calc-paper#r2", "h6:calc-paper#r2#0#1"), round.map { it.id })
+        assertTrue(round.all { it.minutes == 36 + TrackWorkload.QUIZ_MINUTES + TrackWorkload.QUIZ_CORRECT_MINUTES })
+        assertTrue(round[0].date <= round[1].date)
+        assertTrue(round.all { it.customSource.contains("完成6道计算题") })
+        assertTrue(round.all { it.customSource.contains("预计进入二轮") })
+        assertTrue(round.all { it.customSource.contains("不预写会错的题号") })
+        assertEquals(6 * TrackWorkload.MINUTES_PER_ITEM, TrackWorkload.sectionPracticeMinutes(paper, 1))
     }
 }

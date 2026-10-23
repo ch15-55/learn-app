@@ -146,6 +146,22 @@ object FoundationHorizon {
     /** 基础已结束的支，今天留一块必要的二轮/巩固复习。 */
     const val REVIEW_BLOCK_MINUTES = 30
 
+    /**
+     * 2026-10-23：二轮巩固块自己的分钟上限。
+     *
+     * 巩固是把**已经排完**的二轮内容再过一遍：它没有可数的练习条目可以按内容估时，
+     * 也没有剩余工作量要完成，所以它的长度只能由它自己的性质决定，不能跟着 want 走。
+     *
+     * 原来的路径里，主线给已完成的支传进来的 `want` 就是**当天剩余的全部容量**
+     * （"放得下整步就排，放不下就巩固"），于是 2026-10-22 与 10-23 各生成一条
+     * 755 分钟的计组二轮巩固：一条假任务吃掉整天，还在学的计网基础整天拿不到容量，
+     * 24 节只排进 12 节。单任务上限是 [cn.yanxu.study.data.TaskLimits.MAX] 120 分钟，
+     * 巩固却能排到它的六倍以上——那不是复习，是把容量记成已完成。
+     *
+     * 巩固按一个复习块排：一节内容的回看 + 定制五题小测 + 订正，上限 60 分钟。
+     */
+    const val MAX_KEEP_MINUTES = 60
+
     /** 本阶段的主学习线：数学三支 + 408 四支。 */
     private val mainTracks = listOf("math", "linear", "probability", "co", "net", "ds", "os")
     /** 408 四支。C++ 的最小代码练习融入这四支的材料。 */
@@ -159,13 +175,13 @@ object FoundationHorizon {
     /**
      * 2026-10-22 新口径下同一支一天最多几块。
      *
-     * 真正的上限是**当天容量**（90% 的可排专注分钟），不是这个数；
-     * 这里只留一个防呆的硬上限，避免某一支把一天全部吃掉。
-     * 6 块 × 一块 45–80 分钟 = 4.5–8 小时，已经超过任何一天的合法容量，
-     * 所以容量一旦用完，这个上限就不会再起作用——它不再压住高强度。
-     * 整步放置之后每块都是完整内容，块数多不等于把内容切碎。
+     * 4 块会在当天还放得下整步时把后续小节留到明天：容量审计里出现过
+     * 「目标 645 分钟、实排 566 分钟，因为同一支已经排满 4 块」。
+     * 提到 6 块只是去掉这道人为上限。一支仍然不能吃完整天：
+     * 份额按剩余工作量分，放不下的整步（例如 95 分钟的内容对 45 分钟的空档）继续留待排。
+     * 同一知识点同一天同一种任务仍只有一条，章节顺序不因为多排一块而打乱。
      */
-    private const val MAX_BLOCKS_PER_TRACK_NEW = 4
+    private const val MAX_BLOCKS_PER_TRACK_NEW = 6
     private val tracksBySubject = mapOf(
         "math" to listOf("math", "linear", "probability"),
         "cs" to listOf("co", "net", "ds", "os"),
@@ -280,15 +296,30 @@ object FoundationHorizon {
                     }
                 }
             }
-            // 二轮沿用这一知识点已经数出来的练习分钟，一块不超过一个学习时段。
-            // 基础还没结束时，放得下整步就排整步；放不下不裁成 30 分钟再记成已覆盖，改放巩固，单元留到后面。
-            // 不新造单元号。多出来的练习分钟不在这一块里冒充已经复习完。
-            val reviewSource = if (!policy.splitTopicUnits) 0 else foundation.filter { it.nodeId == n.id }.sumOf { it.contentMinutes }
-            round2 += UnitSpec(
-                n.id, track, -1, n.title, pageNote(n, n.title, false), round = "二轮",
-                contentMinutes = reviewSource.coerceAtMost(TrackWorkload.SESSION_CONTENT_MINUTES),
-                estimated = reviewSource > TrackWorkload.SESSION_CONTENT_MINUTES
-            )
+            // 二轮是这一知识点各小节的纸书练习和订正，做完就结束。
+            // 分钟只取练习条目，不再把理解和例题重算一遍，也不把整节压成一块 60 分钟。
+            // 第一节的第一块仍用「节点#r2」，已有的二轮卷不用改身份。
+            // 旧口径不拆小节，仍只留一块空的二轮占位，避免对照实验改变历史任务数。
+            if (!policy.splitTopicUnits) {
+                round2 += UnitSpec(
+                    n.id, track, -1, n.title, pageNote(n, n.title, false), round = "二轮"
+                )
+            } else {
+                val sectionCount = labels.size.coerceAtLeast(1)
+                val practiceEach = TrackWorkload.sectionPracticeMinutes(n, sectionCount)
+                val estimatedPractice = TrackWorkload.exerciseItems(n.exercises) <= 0
+                labels.forEachIndexed { index, label ->
+                    val chunks = TrackWorkload.splitIntoSessions(practiceEach)
+                    chunks.forEachIndexed { step, content ->
+                        round2 += UnitSpec(
+                            n.id, track, index, label, pageNote(n, label, sections != null), round = "二轮",
+                            explicitId = if (index == 0 && step == 0) null else "${n.id}#r2#$index#$step",
+                            stepIndex = step, stepCount = chunks.size, contentMinutes = content,
+                            estimated = estimatedPractice
+                        )
+                    }
+                }
+            }
         }
         // C++ 的去向：内部留一条说明，说明它去了哪里，不进前台缺口清单。
         val supportNotes = nodes.filter { trackId(it) in supportTracks }.map { n ->
@@ -618,6 +649,9 @@ object FoundationHorizon {
                 if (whole && chosen.second < need) return false
                 if (!BlockPolicy.fitsWholeBlock(targetMinutes, chosen.second, unit.stepCount > 1)) return false
                 val minutes = (if (whole) need else min(targetMinutes, chosen.second)).coerceAtMost(left)
+                // 单任务上限：TaskLimits.MAX（120）是所有入口共用的不变量，编辑、平移、导入、恢复都按它校验，
+                // 排程自己生成的任务也不能越过它。整步单元的 blockMinutes 本来就封顶在 120，不会因此被裁短。
+                .coerceAtMost(TrackWorkload.MAX_UNIT_MINUTES)
                 if (minutes < BlockPolicy.MIN_ANY) return false
                 if (whole && minutes < need) return false
                 val task = if (kindTag == "二轮巩固" && keep != null) emitKeep(source, node, unit, day, minutes, keep)
@@ -737,7 +771,13 @@ object FoundationHorizon {
                 val earliest = earliestMinute(runit, day, from, notBeforeMinute, holds, slots, foundation, nodeById)
                 val kindTag = if (keep != null) "二轮巩固" else "二轮"
                 val whole = fullRound && keep == null && policy.splitTopicUnits
-                val minutes = if (whole) runit.blockMinutes else want
+                // 整步二轮按它自己的内容量排；巩固没有可估的内容，按 MAX_KEEP_MINUTES 封顶，
+                // 不跟着 want（= 当天剩余容量）扩张。二轮整步放不下时仍如实留待排。
+                val minutes = when {
+                    whole -> runit.blockMinutes
+                    keep != null -> min(want, MAX_KEEP_MINUTES)
+                    else -> want
+                }
                 return placeUnit(runit, node, kindTag, minutes, earliest, keep, whole = whole)
             }
 
@@ -847,6 +887,8 @@ object FoundationHorizon {
                 if (track in reviewTracks && !pureReview) {
                     // 基础还没全部结束：能放下整步二轮就排整步，放不下再留 30 分钟巩固。
                     // 不把更长的二轮裁短后记成已覆盖，也不把这一支的二轮排到还在基础的支前面占满全天。
+                    // `left` 只决定"整步二轮放不放得下"；二轮排完以后落到巩固时按 MAX_KEEP_MINUTES 封顶，
+                    // 不会再把当天剩余容量并成一条假任务——2026-10-23 审计实测那正是 755 分钟巩固的成因。
                     if (placeForTrack(track, left, fullRound = true)) continue
                     if (placeForTrack(track, min(REVIEW_BLOCK_MINUTES, left))) continue
                     missingToday += track
@@ -1147,7 +1189,10 @@ object FoundationHorizon {
         // 书签上记着的下一道题：续块也要带上它，否则用户接着做时不知道从哪题开始。
         val nextCue = planned.nextExercise.takeIf { it.isNotBlank() }?.let { "从第${it}题继续，" }.orEmpty()
         var practice = when {
-            !isFoundation -> "沿「${unit.sectionLabel}」做配套强化或综合练习。真实错题出现后只替换尚未开始的这一项，这里不预写会错的题号。"
+            !isFoundation -> {
+                val drills = node.exercises.trim().take(180).ifBlank { "这一节教材没有单独列出的练习条目" }
+                "做「${unit.sectionLabel}」的纸书练习并订正：$drills。这一遍做完就结束，不把同一题排进下一天再刷。真实错题出现后只替换尚未开始的错题回访，这里不预写会错的题号。这是预计进入二轮，只有该学习线基础真正完成后才算实际二轮。"
+            }
             continuation -> "接着上一块做完「${unit.sectionLabel}」剩下的部分：${nextCue}把这一节没做完的例题与配套习题做完，核对后记一个错因。"
             split && unit.stepIndex == 0 -> "这一步只核对讲解里的定义，不做本节习题。习题留到下一步。"
             else -> material.practice
@@ -1165,7 +1210,7 @@ object FoundationHorizon {
             practice = "$practice\n跑一次上面的最小代码练习并写下一句结论；C++ 融入 408，不另开一条语言学习线。"
         }
         val text = sourceText(material.book, if (isFoundation) material.step else 1, "${node.chapter} → ${unit.sectionLabel}", read, practice, round, unit, deps, node.objective)
-        val title = if (isFoundation) material.title else "二轮 · ${node.title}"
+        val title = if (isFoundation) material.title else "二轮 · ${unit.sectionLabel}"
         return LearningTask("h6:${unit.id}", node.id, day.toString(), title, minutes, round, difficulty = if (isFoundation) 1 else 2, customSource = text)
     }
 
