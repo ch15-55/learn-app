@@ -285,9 +285,13 @@ SHA-256 `6ac124ecc1a915a000ea356c97a72016ce33f2f4c9f9b9e2beeeb39ea2d04d28`，20,
 | `c01bd39` | 改正与现文对不上的审校元数据（9 处 `reviewResult` + 14 处 `revisionNote`），**这一版就是出包的来源提交** |
 | `6742f88` | release(2.0.22)：发行清单、VERSIONING/README、逐单元复核表、交接与欠账、收口工具、发行证据 |
 
-推送结果：`git push origin task/weekend-course-closure` → `f9ddb5e..6742f88`；
-`git rev-parse HEAD` = `git ls-remote origin refs/heads/task/weekend-course-closure` =
-**`6742f88e3f1a91d41e1104b6d1f9079db4a6a54f`**（两者一致）。
+推送结果：`git push origin task/weekend-course-closure` → `f9ddb5e..6742f88` 成功；
+随后本文件自身的补记再推一次（只动 `requirements/`，**release 输入指纹不变**，
+出包来源提交仍是 `c01bd39`）。
+
+**分支头以 `git ls-remote origin refs/heads/task/weekend-course-closure` 为准**，
+每次推送后都用 `git rev-parse HEAD` 与它逐字比对，一致才算 GitHub 备份完成。
+本文件这一句是在最后一次提交里补进去的，所以它本身不写死分支头的 SHA（否则会自我指涉）。
 
 提交前每批都跑了 `git diff --cached --check`、`python tools/check_repository_hygiene.py`
 （`filesRead 6 / filesExpected 6 / missing 0 / errors []`）与
