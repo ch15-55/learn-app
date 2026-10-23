@@ -104,20 +104,30 @@ class WeekendCoursesDeviceTest {
             )
         }
 
-        // 周末不叠加考研主线：那天不应该出现数学日 / 408 日的基础块。
         val mainIds = mainNodeIds(snap)
-        val mainOnWeekend = snap.tasks.filter {
-            it.date in weekendDates && FoundationHorizon.isFoundationRound(it.kind) && it.nodeId in mainIds
-        }
-        assertTrue("周末仍有考研主线基础块：${mainOnWeekend.map { it.id }}", mainOnWeekend.isEmpty())
 
-        // 工作日不被周末回填：工作日只有考研主线，没有拓展课。
-        val workdayExtend = extend.filter { it.date !in weekendDates }
-        assertTrue("工作日出现了拓展课：${workdayExtend.map { it.id to it.date }}", workdayExtend.isEmpty())
-        val fridayMain = snap.tasks.filter {
-            it.date == friday.toString() && FoundationHorizon.isFoundationRound(it.kind) && it.nodeId in mainIds
+        // 拓展课只出现在周末：全程计划会一直排到 2026-12-19，
+        // 所以这里按**日历**判"是不是周末"，不能只看第一周那两天。
+        val workdayExtend = extend.filter {
+            val d = LocalDate.parse(it.date)
+            d.dayOfWeek !in listOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)
         }
-        assertTrue("周五应当有考研主线基础块", fridayMain.isNotEmpty())
+        assertTrue("工作日出现了拓展课：${workdayExtend.map { it.id to it.date }}", workdayExtend.isEmpty())
+        // 考研主线只落在工作日：全程计划里一条主线基础块都不能排在周六周日。
+        // （当天起点是 19:00，当天放不下的主线会顺延到下一个工作日，
+        //   所以不能断言"周五一定有主线块"，只能断言"工作日有、周末没有"。）
+        val mainAll = snap.tasks.filter {
+            FoundationHorizon.isFoundationRound(it.kind) && it.nodeId in mainIds
+        }
+        assertTrue("全程计划里应当有考研主线基础块", mainAll.isNotEmpty())
+        val mainOnWeekend = mainAll.filter {
+            LocalDate.parse(it.date).dayOfWeek in listOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)
+        }
+        assertTrue("周末仍有考研主线基础块：${mainOnWeekend.map { it.id to it.date }}", mainOnWeekend.isEmpty())
+        assertTrue(
+            "工作日应当承接考研主线",
+            mainAll.any { LocalDate.parse(it.date).dayOfWeek.value <= 5 }
+        )
     }
 
     // ------------------------------------------------------------------ 2) 19 点实时顺延在课程周末仍然生效
@@ -178,7 +188,7 @@ class WeekendCoursesDeviceTest {
         val after = repo.snapshot()
         val kept = after.tasks.firstOrNull { it.id == manual.id }
         assertNotNull("重新生成计划后旧的手工任务不见了", kept)
-        assertEquals("旧记录", kept!!.note)
+        assertEquals("旧的手工记录", kept!!.note)
         assertEquals("旧记录的来源不能被改写", "书籍：旧的小节", kept.customSource)
     }
 

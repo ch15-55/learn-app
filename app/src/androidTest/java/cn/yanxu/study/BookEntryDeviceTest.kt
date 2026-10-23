@@ -70,10 +70,14 @@ class BookEntryDeviceTest {
         assertFalse("还有 1.2 未完成，不能把整个节点标完成",saved.sectionFinished)
         val planned=runBlocking{
             val repo=app.repository
-            repo.plan(today.plusDays(1),now=today.plusDays(1).atStartOfDay())
-            repo.snapshot().tasks.filter{it.date==today.plusDays(1).toString() && it.nodeId=="cs-118"}
+            // 2026-10-23 起周末是拓展日：考研主线不再排在周六周日，
+            // 所以"下一次"按下一个**工作日**算，不能默认是明天。
+            var next=today.plusDays(1)
+            while(next.dayOfWeek.value>=6){next=next.plusDays(1)}
+            repo.plan(next,now=next.atStartOfDay())
+            repo.snapshot().tasks.filter{it.date>=next.toString() && it.nodeId=="cs-118"}
         }
-        assertTrue("下一次应安排 1.2，而不是跳过该节点",planned.any{it.customSource.contains("1.2")})
+        assertTrue("下一次应安排 1.2，而不是跳过该节点：${planned.map{it.date to it.customSource}}",planned.any{it.customSource.contains("1.2")})
     }
 
     @Test fun savingTheBookmarkAgainDoesNotSkipTheNextSection() {

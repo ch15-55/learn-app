@@ -28,6 +28,20 @@ import org.junit.Test
 class QuizRetryUiDeviceTest {
     @get:Rule val rule = createEmptyComposeRule()
 
+    /**
+     * 首页任务多时，"做5道题"/"查看测验结果"可能落在首屏之下；
+     * 而且它们只有在 App 真的排好计划、配好五题之后才会渲染。
+     * 这里不是放宽断言：入口必须真实存在、能点开；只是不能假设它在首屏、也不能在计划生成前就去找。
+     */
+    private fun waitAndScrollTo(text: String, timeoutMs: Long = 30000) {
+        rule.waitUntil(timeoutMs) {
+            val lists = rule.onAllNodes(hasScrollToIndexAction())
+            lists.fetchSemanticsNodes().indices.reversed().any { i ->
+                runCatching { lists[i].performScrollToNode(hasText(text)) }.isSuccess
+            }
+        }
+    }
+
     @Test fun taskQuizWrongEntersBankAndRedoHidesTheAnswer() {
         assumeTrue(Build.HARDWARE in listOf("ranchu", "goldfish"))
         val phase = InstrumentationRegistry.getArguments().getString("phase")?.trim().orEmpty().ifBlank { "full" }
@@ -49,7 +63,8 @@ class QuizRetryUiDeviceTest {
         ActivityScenario.launch(MainActivity::class.java).use {
             rule.waitUntil(30000) { rule.onAllNodesWithText("把今天，学扎实。").fetchSemanticsNodes().isNotEmpty() }
             if (phase == "read") {
-                rule.onNodeWithText("查看测验结果").performScrollTo().performClick()
+                waitAndScrollTo("查看测验结果")
+                rule.onAllNodesWithText("查看测验结果").onFirst().performClick()
                 rule.waitUntil(15000) { rule.onAllNodesWithText("知识点小测", substring = true).fetchSemanticsNodes().isNotEmpty() }
                 val loaded = runBlocking(Dispatchers.IO) {
                     val snap = app.repository.snapshot()
@@ -84,14 +99,25 @@ class QuizRetryUiDeviceTest {
                 rule.onNodeWithText("重做这次错题（1 题）", substring = true).assertExists()
                 return@use
             }
+            // 先等首页真的出现「做5道题」入口：它只有在这条任务配好五题之后才渲染，
+            // 等到了才说明计划与配卷都完成，这时去挑任务才是稳的。
+            waitAndScrollTo("做5道题")
             val task = runBlocking(Dispatchers.IO) {
-                val snap = app.repository.snapshot()
                 val today = LocalDate.now().toString()
-                snap.tasks.filter { it.date == today && it.status != "已延期" }
-                    .sortedBy { item -> snap.assignments.find { it.taskId == item.id }?.startMinute ?: 1440 }
-                    .first { app.repository.questions(snap, it).size == 5 }
+                // App 每 30 秒会自动重排一次计划；重排的那一瞬间快照里的绑定会换掉，
+                // 这里容忍一次重排：取不到就等一会儿再取，而不是把重排当成失败。
+                var picked: LearningTask? = null
+                repeat(8) {
+                    val snap = app.repository.snapshot()
+                    picked = snap.tasks.filter { it.date == today && it.status != "已延期" }
+                        .sortedBy { item -> snap.assignments.find { it.taskId == item.id }?.startMinute ?: 1440 }
+                        .firstOrNull { app.repository.questions(snap, it).size == 5 }
+                    if (picked != null) return@repeat
+                    Thread.sleep(2000)
+                }
+                requireNotNull(picked) { "今天的任务里取不到配好五题的那一条（首页入口已出现）" }
             }
-            rule.onAllNodesWithText("做5道题").onFirst().performScrollTo().performClick()
+            rule.onAllNodesWithText("做5道题").onFirst().performClick()
             rule.waitUntil(15000) { rule.onAllNodesWithText("知识点小测", substring = true).fetchSemanticsNodes().isNotEmpty() }
             val questions = runBlocking(Dispatchers.IO) { app.repository.questions(app.repository.snapshot(), task) }
             val nodeTitle = runBlocking(Dispatchers.IO) {

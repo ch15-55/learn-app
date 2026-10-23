@@ -44,12 +44,14 @@ class TaskQuizDeviceTest {
             }
             rule.waitForIdle()
             fun openQuiz(direct:Boolean=false) {
-                if(direct) {
-                    // 首页主任务卡用短标题；按实际入口“做5道题”定位，不依赖完整标题。
-                    rule.onNodeWithText("做5道题").performScrollTo().performClick()
-                    return
+                // 首页任务多时，"做5道题"/"查看测验结果"可能落在首屏之下：
+                // 入口必须真实存在、能点开，只是不能假设它在首屏。
+                val label=if(direct)"做5道题" else "查看测验结果"
+                val lists=rule.onAllNodes(hasScrollToIndexAction())
+                for(i in lists.fetchSemanticsNodes().indices.reversed()){
+                    if(runCatching{lists[i].performScrollToNode(hasText(label))}.isSuccess)break
                 }
-                rule.onNodeWithText("查看测验结果").performScrollTo().performClick()
+                rule.onNodeWithText(label).performClick()
             }
             openQuiz(direct=true)
             val questions=runBlocking(Dispatchers.IO){app.repository.questions(app.repository.snapshot(),task)}

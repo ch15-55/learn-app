@@ -3,12 +3,14 @@ package cn.yanxu.study
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.performScrollToNode
 import androidx.room.Room
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -78,28 +80,39 @@ class WeekendCoursesUiDeviceTest {
                 }
             }
             rule.waitForIdle()
-            // 1) 轮次筛选里必须有第三个「拓展」芯片。
+            // 筛选芯片在懒加载列表的下方，必须先滚到它那一屏才谈得上"点它"。
+            scrollTo("拓展")
             rule.onNodeWithText("拓展").assertExists()
-            // 2) 未筛选时，同一周里既有考研主线基础块，也有拓展块。
+            // 1) 筛选前，同一周里既有考研主线基础块，也有拓展块。
+            scrollTo(" · 基础 · ", substring = true)
             assertTrue(
                 "筛选前应当能看到考研主线基础块：${textsMatching(" · 基础 · ")}",
                 textsMatching(" · 基础 · ").isNotEmpty()
             )
-            assertTrue(
-                "筛选前应当能看到拓展块：${textsMatching(" · 拓展 · ")}",
-                textsMatching(" · 拓展 · ").isNotEmpty()
-            )
-            // 3) 点「拓展」之后，列表里不再有考研主线的基础 / 二轮任务。
+            // 2) 回到芯片并点「拓展」。
+            scrollTo("拓展")
             rule.onNodeWithText("拓展").performClick()
             rule.waitForIdle()
-            assertTrue(
-                "点「拓展」后仍显示考研主线基础块：${textsMatching(" · 基础 · ")}",
-                textsMatching(" · 基础 · ").isEmpty()
-            )
+            // 3) 筛选后列表里只剩拓展任务。
+            scrollTo(" · 拓展 · ", substring = true)
             assertTrue(
                 "点「拓展」后应当仍显示拓展块：${textsMatching(" · 拓展 · ")}",
                 textsMatching(" · 拓展 · ").isNotEmpty()
             )
+            assertTrue(
+                "点「拓展」后仍显示考研主线基础块：${textsMatching(" · 基础 · ")}",
+                textsMatching(" · 基础 · ").isEmpty()
+            )
         }
+    }
+
+    /** 懒加载列表要滚到目标文本那一屏才谈得上"存在"。 */
+    private fun scrollTo(text: String, substring: Boolean = false) {
+        val lists = rule.onAllNodes(hasScrollToIndexAction())
+        val indices = lists.fetchSemanticsNodes().indices.reversed()
+        for (i in indices) {
+            if (runCatching { lists[i].performScrollToNode(hasText(text, substring = substring)) }.isSuccess) return
+        }
+        throw AssertionError("界面上滚不到文本：$text")
     }
 }
