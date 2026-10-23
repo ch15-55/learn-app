@@ -15,10 +15,13 @@ plugins {
 //
 // 需要在多线并发时各自输出到不同槽位，仍可显式传 -Pyanxu.buildRoot=<目录>；
 // 那是换构建输出目录，不是复制项目。
-if (System.getProperty("os.name").startsWith("Windows") && rootDir.path.any { it.code > 127 } &&
-    providers.gradleProperty("yanxu.buildRoot").isPresent) {
-    val output = providers.gradleProperty("yanxu.buildRoot").get()
-    subprojects { layout.buildDirectory.set(file("$output/$name")) }
+if (providers.gradleProperty("yanxu.buildRoot").isPresent) {
+    val output = file(providers.gradleProperty("yanxu.buildRoot").get()).canonicalFile
+    val allowed = rootDir.resolve("build").canonicalFile.toPath()
+    require(output.toPath().startsWith(allowed)) {
+        "yanxu.buildRoot must stay inside the repository build/ directory"
+    }
+    subprojects { layout.buildDirectory.set(output.resolve(name)) }
 }
 
 tasks.register<Exec>("distApk") {
