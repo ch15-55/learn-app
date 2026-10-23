@@ -64,17 +64,41 @@ class TaskScopeQuizTest {
     }
 
     @Test fun newSectionRejectsTheOldPaper() {
-        // cs-118 有两节：题稿只写了第2节，所以推进到第1节时不能拿第2节的卷。
-        val first = snapshot(BookProgress("cs-118", sectionIndex = 0))
-        val earlier = defaultTask("理解", nodeId = "cs-118")
-        assertEquals("cs-118#0", TaskScopes.of(first, earlier)!!.unitId)
-        assertNull(catalog.match(TaskScopes.of(first, earlier)!!, earlier))
+        // 2026-10-23：本用例原来拿 cs-118 当「第 2 节有卷、第 1 节没卷」的例子，
+        // 首批 10 份基础缺卷轮给 cs-118#0 补了卷；复查后**全库**已没有
+        // 「某节有卷、另一节没卷」的多节节点，原来的前提整体失效。
+        //
+        // 要测的规则本身没变，也不需要依赖「有没有缺口」这种会随补卷消失的前提：
+        // **范围变了就不能拿别的节的卷顶上**。这里直接断言身份——
+        // 书签在不同小节时，领到的必须是那一节自己的卷，assessmentId 也要跟着换。
+        val cs118First = snapshot(BookProgress("cs-118", sectionIndex = 0))
+        val a = defaultTask("理解", nodeId = "cs-118")
+        val scopeA = TaskScopes.of(cs118First, a)!!
+        assertEquals("cs-118#0", scopeA.unitId)
+        val paperA = catalog.match(scopeA, a)!!
+        assertEquals("第 1 节只能领 cs-118#0 的卷", "cs-118#0", paperA.unitId)
+        assertEquals(5, paperA.questions.size)
 
-        val second = snapshot(BookProgress("cs-118", sectionIndex = 1))
-        val later = defaultTask("理解", nodeId = "cs-118")
-        val scope = TaskScopes.of(second, later)!!
-        assertEquals("cs-118#1", scope.unitId)
-        assertEquals(5, catalog.match(scope, later)!!.questions.size)
+        val cs118Second = snapshot(BookProgress("cs-118", sectionIndex = 1))
+        val b = defaultTask("理解", nodeId = "cs-118")
+        val scopeB = TaskScopes.of(cs118Second, b)!!
+        assertEquals("cs-118#1", scopeB.unitId)
+        val paperB = catalog.match(scopeB, b)!!
+        assertEquals("第 2 节只能领 cs-118#1 的卷", "cs-118#1", paperB.unitId)
+        assertEquals(5, paperB.questions.size)
+        assertNotEquals(
+            "换节之后卷身份必须跟着换，不能把第 1 节的卷当第 2 节用",
+            paperA.assessmentId, paperB.assessmentId
+        )
+
+        // 小节维度之外，步长维度同样不能借：题稿只写到讲解步时，练习步没有卷。
+        val readingStep = snapshot(BookProgress("math-008", sectionIndex = 0))
+        assertNotNull("math-008#0 有卷", catalog.match(TaskScopes.of(readingStep, defaultTask("理解"))!!, defaultTask("理解")))
+        val practiceStep = defaultTask("练习")
+        assertNull(
+            "题稿只写到讲解步，不能把 #0 的卷贴到练习步",
+            catalog.match(TaskScopes.of(readingStep, practiceStep)!!, practiceStep)
+        )
     }
 
     @Test fun progressBeyondTheBookIsClampedNotGuessed() {
