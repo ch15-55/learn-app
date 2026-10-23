@@ -38,9 +38,11 @@ class QuizVolumeCoverageTest {
     /**
      * 缺口上限门（按 [app/src/test 的实际投影]复算后逐批下调）：
      * 2026-10-23 基线 154 / 86；补写 h6:cs-081#0#1 后为 **153 / 86**。
+     * 2026-10-23 首批 10 份基础缺卷轮补齐 10 个单元后为 **143 / 86**
+     * （新增 10 卷 × 5 题，单元见 tools/rebuild_assets.py EXAM_H6_PAPERS 的来源说明）。
      * 补齐一批就下调一档；任何回退（卷被删、单元身份漂移）都会让本用例失败。
      */
-    private val knownMissingFoundation = 153
+    private val knownMissingFoundation = 143
     private val knownMissingRoundTwo = 86
 
     private val outDir = File("build/quiz-volume-coverage-20261023")
@@ -160,5 +162,39 @@ class QuizVolumeCoverageTest {
         )
         assertTrue("基础缺卷回退：${missingAll.size} > $knownMissingFoundation", missingAll.size <= knownMissingFoundation)
         assertTrue("二轮缺卷回退：${missingRoundTwo.size} > $knownMissingRoundTwo", missingRoundTwo.size <= knownMissingRoundTwo)
+    }
+
+    /**
+     * 2026-10-23（首批 10 份基础缺卷轮）新增：**只导出**，不改上面两个用例的任何判定。
+     *
+     * 出题卷的 `scope.fingerprint` 按既有协议是
+     * `sha256(taskId + "\n" + 任务 customSource 全文)[:12]`（见既有 manifest 的 fingerprintInput）。
+     * customSource 只在排程投影里存在，仓库里拿不到，所以在投影现场把它连同
+     * 任务日期、分钟、难度、小节一并落到 build/，由 Python 侧复算指纹。
+     *
+     * 这个用例**不判定任何东西**，只保证「取到的输入是真的、条数对得上」。
+     */
+    @Test fun scopeInputsAreExportedForAuthorship() {
+        val projection = FoundationHorizon.project(baseline(), from)
+        val foundationTasks = projection.tasks.filter { FoundationHorizon.isFoundationRound(it.kind) }
+        val detailByUnit = foundationTasks.associateBy { FoundationHorizon.sourceField(it.customSource, "单元") }
+        assertEquals(
+            "同一基础单元 id 在计划里出现多次",
+            detailByUnit.size, detailByUnit.keys.size
+        )
+        val out = File("build/foundation-quiz-10-20261023")
+        out.mkdirs()
+        val rows = detailByUnit.entries.sortedBy { it.key }.joinToString(",\n") { (unit, task) ->
+            """    { "unitId": "$unit", "taskId": "${task.id}", "nodeId": "${task.nodeId}", """ +
+                """"date": "${task.date}", "minutes": ${task.minutes}, "difficulty": ${task.difficulty}, """ +
+                """"kind": "${task.kind}", "section": "${FoundationHorizon.sourceField(task.customSource, "小节")}", """ +
+                """"track": "${FoundationHorizon.sourceField(task.customSource, "学习线")}", """ +
+                """"customSource": ${gson.toJson(task.customSource)} }"""
+        }
+        File(out, "scope-inputs.json").writeText(
+            "{\n\"from\": \"$from\",\n\"units\": [\n$rows\n]\n}\n", Charsets.UTF_8
+        )
+        println("[scope] 已排基础单元 ${detailByUnit.size} 条的投影输入 -> ${File(out, "scope-inputs.json").absolutePath}")
+        assertTrue("导出为空", detailByUnit.isNotEmpty())
     }
 }

@@ -1,0 +1,140 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-001#0#1",
+  "assessmentId": "assess-h6:math-001#0#1-v1",
+  "nodeId": "math-001",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-23 首批 10 份基础缺卷轮）：按单元 math-001「实数、区间与绝对值」的真实投影范围（实数、区间与绝对值 · 第2/3步）出满五题，覆盖 G1–G4；答案逐题独立推导，并在 build/foundation-quiz-10-20261023/recompute_new_questions.py 里现场复算。",
+  "scope": {
+    "fingerprint": "903a4250f2f1",
+    "scopeVersion": "v1",
+    "taskDate": "2026-10-22",
+    "taskMinutes": 63,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次原文是「基础续」，但 TaskScopes.roundOf 只把「提高/真题/模考」判为二轮，其余（含本单元的「基础续」）一律归入基础，所以 taskKind 登记为「基础」。"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》配套《零基础通关讲义》",
+    "volume": "基础",
+    "editionNote": "以用户实际购入版本为准；本稿自编，未核实任何教材版次、章节划分与页码",
+    "chapter": "数学预备知识 → 实数、区间与绝对值",
+    "section": "实数、区间与绝对值",
+    "exercisesScope": "本任务只读/只做范围由排程材料写明；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "会解形如 |x−a| < r 与 |x−a| ≤ r 的绝对值不等式"
+    },
+    {
+      "id": "G2",
+      "text": "会把 |x| > a 拆成两个分支处理，不漏解也不增解"
+    },
+    {
+      "id": "G3",
+      "text": "理解 |x−a| < r 的解集是以 a 为中心、半径 r 的开区间"
+    },
+    {
+      "id": "G4",
+      "text": "知道方程 |x| = a 在 a>0、a=0、a<0 三种情形下的解数"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-10-22-math-001-0-1-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照里没有该单元的任何已完成任务、掌握度或作答记录，不存在可援引的已学证据；按规范本稿为零融合，只测本单元范围内的知识。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-10-22-math-001-0-1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-10-22-math-001-0-1-q3",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-10-22-math-001-0-1-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-10-22-math-001-0-1-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 6.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录里 math 的小节「实数、区间与绝对值」与目标「数轴、开闭区间和距离的含义」，以及本任务材料写明的只读/只做范围自编；不引用任何教材原文，不冒充原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立推导，全部落到具体数值上验算。q1 由 −3<x−2<3 两边加 2 得 −1<x<5，再逐个把 x=−1、x=5 代入原式验证端点确实不满足。q2 把 |x|>2 分成 x>2 与 x<−2 两支，在数轴上确认是两段。q3 由 −r<x−a<r 两边加 a 得 a−r<x<a+r，取 a=1、r=2 得 (−1,3)。q4 按 a>0、a=0、a<0 三种情形数解，重点辨析 x=0 与 x=−0 是同一个数。q5 取 a=2、r=3，算出两个解 5 与 −1，量得距离 6=2r，并由 |x−a|=r 与 <r 的区别排除区间项。",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/foundation-quiz-10-20261023/recompute_new_questions.py，已跑 50 题不一致 0）：单选 3 题、多选 2 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [0.9, 1.6, 1.08, 0.812, 0.933]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本步的材料范围内。",
+    "unverifiedFacts": [
+      "张宇《基础30讲·高等数学分册》配套《零基础通关讲义》的具体版次、章节划分与习题题号未核实，manifest 的 pageNumbers 留空；本卷题面只按课程目录写明的小节名与目标命题，不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；旧稿里登记的指纹是对**当时那次投影**算的，其 customSource 里的日期与时长此后已变（如 cs-097#1 由 26 分钟变为 55 分钟），因此本卷指纹与旧稿不可直接比较；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "无"
+}

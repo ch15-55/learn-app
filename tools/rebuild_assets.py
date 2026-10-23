@@ -64,8 +64,13 @@ EXTRA_TARGETS = ["requirements/evidence/1.7.12-quiz-coverage.json",
 #   * 周末卷：期望值由**内容源实际清点**得出（drafts/task-quizzes/_weekend_content/*.json
 #     里已写的单元数），资产里的周末卷必须与它逐份对上，每份正好 5 题。
 # 两边都必须对上：内容源多写一个单元而没渲染三件套，会在这里被挡住。
-EXAM_H6_PAPERS = 381
-EXAM_H6_QUESTIONS = 1905
+#
+# 考研卷 381 → 391、1,905 → 1,955（2026-10-23 首批 10 份基础缺卷轮）：
+# 新增 10 份五题卷（50 题），单元是按 2026-10-22 投影的排程日期取的最早 10 个缺卷单元：
+# math-001#0 / #0#1 / #0#2、math-002#0 / #0#1、math-003#0#1、math-004#0#1、math-005#0#1、
+# cs-097#0、cs-118#0。清单与逐卷身份见 requirements/foundation-quiz-first10-20261023/。
+EXAM_H6_PAPERS = 391
+EXAM_H6_QUESTIONS = 1955
 R6_PAPERS = 25
 R6_QUESTIONS = 125
 WEEKEND_CONTENT = ROOT / "drafts" / "task-quizzes" / "_weekend_content"

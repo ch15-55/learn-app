@@ -1,0 +1,139 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-004#0#1",
+  "assessmentId": "assess-h6:math-004#0#1-v1",
+  "nodeId": "math-004",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-23 首批 10 份基础缺卷轮）：按单元 math-004「指数与对数」的真实投影范围（指数与对数 · 第2/2步）出满五题，覆盖 G1–G4；答案逐题独立推导，并在 build/foundation-quiz-10-20261023/recompute_new_questions.py 里现场复算。",
+  "scope": {
+    "fingerprint": "a8fd58b26513",
+    "scopeVersion": "v1",
+    "taskDate": "2026-10-26",
+    "taskMinutes": 78,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次原文是「基础续」，但 TaskScopes.roundOf 只把「提高/真题/模考」判为二轮，其余（含本单元的「基础续」）一律归入基础，所以 taskKind 登记为「基础」。"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》配套《零基础通关讲义》",
+    "volume": "基础",
+    "editionNote": "以用户实际购入版本为准；本稿自编，未核实任何教材版次、章节划分与页码",
+    "chapter": "数学预备知识 → 指数与对数",
+    "section": "指数与对数",
+    "exercisesScope": "本任务只读/只做范围由排程材料写明；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "会由对数定义反推幂的指数，如 log₂8"
+    },
+    {
+      "id": "G2",
+      "text": "会用对数性质把两个对数合成一个"
+    },
+    {
+      "id": "G3",
+      "text": "会用换底公式把不同底的对数换算成同一个底"
+    },
+    {
+      "id": "G4",
+      "text": "知道指数函数与对数函数互为反函数，底数范围决定单调性"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-10-26-math-004-0-1-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照里没有该单元的任何已完成任务、掌握度或作答记录，不存在可援引的已学证据；按规范本稿为零融合，只测本单元范围内的知识。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-10-26-math-004-0-1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.0
+    },
+    {
+      "id": "h6-2026-10-26-math-004-0-1-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-10-26-math-004-0-1-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-10-26-math-004-0-1-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.5
+    }
+  ],
+  "totalEstimatedMinutes": 7.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录里 math 的小节「指数与对数」与目标「指数律、对数换底、单调性」，以及本任务材料写明的只读/只做范围自编；不引用任何教材原文，不冒充原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立推导。q1 用 2¹=2、2²=4、2³=8、2⁴=16 逐次试算定位指数为 3，并把四个选项对应到不同的方幂。q2 由 a⁰=1（a>0 且 a≠1）得 log_a1=0，并指出底数与所求指数无关。q3 用 log_aM+log_aN=log_a(MN) 合成得 log₂32，并反向验证 log₂8+log₂4=3+2=5=log₂32。q4 用换底公式 ln10/ln2≈2.3026/0.6931≈3.3219，并用 2³=8<10<16=2⁴ 给结果定界互相印证。q5 逐项核对定义域与单调性，并用「log₂x 与 2ˣ 互为反函数、而不是与 x²」排除反函数项。",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/foundation-quiz-10-20261023/recompute_new_questions.py，已跑 50 题不一致 0）：单选 4 题、多选 1 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [1.0, 0.6, 1.522, 1.071, 0.976]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本步的材料范围内。",
+    "unverifiedFacts": [
+      "张宇《基础30讲·高等数学分册》配套《零基础通关讲义》的具体版次、章节划分与习题题号未核实，manifest 的 pageNumbers 留空；本卷题面只按课程目录写明的小节名与目标命题，不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；旧稿里登记的指纹是对**当时那次投影**算的，其 customSource 里的日期与时长此后已变（如 cs-097#1 由 26 分钟变为 55 分钟），因此本卷指纹与旧稿不可直接比较；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "math-003"
+}
