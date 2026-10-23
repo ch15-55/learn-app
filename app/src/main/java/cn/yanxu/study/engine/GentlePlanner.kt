@@ -326,7 +326,11 @@ internal object IntensiveDayPlan {
             val task = LearningTask(
                 id, course.nodeId, ds, "${course.name} · ${section.label}", course.minutes,
                 WeekendCourses.KIND, difficulty = 2,
-                customSource = WeekendCourses.material(course, section, sectionIndex, unit, start, predicted, start.takeIf { it > course.startMinute })
+                customSource = WeekendCourses.material(
+                    course, section, sectionIndex, unit, start, predicted,
+                    start.takeIf { it > course.startMinute },
+                    WeekendEnvironment.read(s)
+                )
             )
             ids += id
             tasks += task

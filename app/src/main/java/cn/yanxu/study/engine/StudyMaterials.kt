@@ -73,7 +73,7 @@ object StudyMaterials {
         return MaterialAssignment(book,chapter,n.title,read,practice,step)
     }
     fun fields(text:String):Map<String,String> {
-        val headers=setOf("书籍","小步序号","章节","今天只读","今天只做","收尾","范围")
+        val headers=setOf("书籍","小步序号","章节","今天只读","教学正文","今天只做","收尾","范围")
         val values=linkedMapOf<String,String>();var current=""
         text.lineSequence().forEach{line->
             val key=line.substringBefore('：')

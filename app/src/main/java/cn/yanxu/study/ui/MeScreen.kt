@@ -27,6 +27,7 @@ import cn.yanxu.study.guard.endExternalPicker
 import cn.yanxu.study.guard.launchExternalPicker
 import cn.yanxu.study.engine.StudyProgram
 import cn.yanxu.study.engine.ExamFocusMode
+import cn.yanxu.study.engine.WeekendEnvironment
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -153,6 +154,34 @@ import java.time.LocalDate
         item { Section("手机管控","一小时专注；退出需三次确认，每次等待3秒。放行QQ、微信及必要系统界面。") {
             Button({context.startActivity(android.content.Intent(context,cn.yanxu.study.guard.FocusGuardActivity::class.java))}) { Text("打开手机管控") }
         } }
+        item {
+            val env = remember(s.versions) { WeekendEnvironment.read(s) }
+            var boardReady by remember(env) { mutableStateOf(env.boardReady) }
+            var credentialsReady by remember(env) { mutableStateOf(env.credentialsReady) }
+            var boardNote by remember(env) { mutableStateOf(env.boardNote) }
+            var credentialsNote by remember(env) { mutableStateOf(env.credentialsNote) }
+            var toolchain by remember(env) { mutableStateOf(env.toolchain) }
+            var model by remember(env) { mutableStateOf(env.model) }
+            Section("周末拓展课环境", "板卡、配套工程与模型凭据只有你确认后才算就绪；未确认时这些单元先做理论准备与明确标注的模拟练习，真实实操不会被记成已完成。") {
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                    Text("板卡与配套工程已确认可用",Modifier.weight(1f))
+                    Switch(boardReady,{boardReady=it})
+                }
+                Field("板卡/工程备注（型号、板卡、接线等）",boardNote,{boardNote=it})
+                Field("工具链版本（未核实可留空）",toolchain,{toolchain=it})
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                    Text("模型凭据已配置并确认可用",Modifier.weight(1f))
+                    Switch(credentialsReady,{credentialsReady=it})
+                }
+                Field("凭据备注（服务与模型）",credentialsNote,{credentialsNote=it})
+                Field("使用的模型（未核实可留空）",model,{model=it})
+                TextButton({vm.setWeekendEnvironment(WeekendEnvironment.State(
+                    boardReady=boardReady,boardNote=boardNote,
+                    credentialsReady=credentialsReady,credentialsNote=credentialsNote,
+                    toolchain=toolchain,model=model))}){Text("保存环境状态")}
+                Text("当前状态：板卡${if(env.boardReady)"已确认就绪" else "未确认"} · 凭据${if(env.credentialsReady)"已确认可用" else "未配置"}",style=MaterialTheme.typography.bodySmall)
+            }
+        }
         item { Section("显示与提醒") {
             Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) { listOf("system" to "跟随系统","light" to "浅色","dark" to "深色").forEach{(key,label)->FilterChip(theme==key,{vm.setTheme(key)},label={Text(label)})} }
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {

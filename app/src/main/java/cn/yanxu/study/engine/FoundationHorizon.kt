@@ -950,7 +950,8 @@ object FoundationHorizon {
             ): LearningTask {
                 val text = WeekendCourses.material(
                     course, section, sectionIndex, unit, startMinute, predicted,
-                    if (shiftedFromTemplate) startMinute else null
+                    if (shiftedFromTemplate) startMinute else null,
+                    WeekendEnvironment.read(source)
                 )
                 return LearningTask(
                     "h6:$unit", course.nodeId, date.toString(),

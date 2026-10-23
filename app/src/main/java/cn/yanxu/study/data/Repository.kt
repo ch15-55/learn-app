@@ -135,6 +135,19 @@ class Repository(val context: Context, val db: StudyDatabase) {
     }
 
     /**
+     * 周末拓展课的环境就绪状态（板卡/工程、模型凭据）。
+     *
+     * 存在既有的 `versions` 辅助表里，随备份导出；不新建表。
+     * 只有用户确认或已执行证据才能把它改成"就绪"——App 不替用户猜。
+     */
+    suspend fun setWeekendEnvironment(state: WeekendEnvironment.State) {
+        putRecord(WeekendEnvironment.RECORD, state.toMap())
+    }
+
+    suspend fun weekendEnvironment(): WeekendEnvironment.State =
+        WeekendEnvironment.State.fromMap(snapshot().record<Map<String, String>>(WeekendEnvironment.RECORD).orEmpty())
+
+    /**
      * 旧版本把整段会话写进一个版本行；行过大时连全库快照都读不出来。
      * 这里先用 SQL 分片流式读出内容，拆成每条消息一行：不清库、不卸载、不丢历史，重复执行幂等。
      *

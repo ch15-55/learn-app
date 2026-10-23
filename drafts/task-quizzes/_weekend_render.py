@@ -43,7 +43,11 @@ def safe_dir(course: str, section: int) -> str:
 
 
 def material_template(content: dict) -> str:
-    """周末单元材料模板：与 WeekendCourses.material 的稳定部分一致（不含随状态变化的行）。"""
+    """周末单元材料模板：与 WeekendCourses.material 的**稳定**部分一致。
+
+    不含随状态变化的行（预测依赖、当前可做、环境状态、时段说明）——那些随用户进度与环境变化，
+    参与指纹会让同一份稿在不同状态下算出不同指纹。
+    """
     lines = [
         f"书籍：{content['book']}",
         f"小步序号：{content['section'] + 1}",
@@ -62,8 +66,6 @@ def material_template(content: dict) -> str:
         f"学习目标：{content['objective']}",
         f"绑定：task-quiz:h6:{content['unitId']}",
     ]
-    if content.get("environmentNote"):
-        lines.append(f"环境依赖：{content['environmentNote']}")
     return "\n".join(lines)
 
 

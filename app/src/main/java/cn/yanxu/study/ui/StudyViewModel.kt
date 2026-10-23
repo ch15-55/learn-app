@@ -318,6 +318,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey("widgetPrivacy")]=enabled}
         TodayWidgetProvider.refresh(getApplication())
     }
+    /** 周末课环境就绪状态：只有用户确认或已执行证据才能改成"就绪"。 */
+    fun setWeekendEnvironment(state: WeekendEnvironment.State)=act("已记录周末课环境状态") {
+        repo.setWeekendEnvironment(state)
+    }
     fun setPrivacyMask(enabled:Boolean)=act("隐私遮挡已${if(enabled)"开启" else "关闭"}") {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey("privacyMask")]=enabled}
         TodayWidgetProvider.refresh(getApplication())

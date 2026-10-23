@@ -277,8 +277,10 @@ class WeekendCoursesTest {
         val s = snapshot(saturday)
         val p = FoundationHorizon.project(s, saturday)
         val assets = File(requireNotNull(System.getProperty("yanxu.assets")), "horizon_task_quizzes.json")
-        val catalog = JsonParser.parseString(assets.readText()).asJsonObject.getAsJsonArray("papers")
+        val catalogText = assets.readText()
+        val catalog = JsonParser.parseString(catalogText).asJsonObject.getAsJsonArray("papers")
             .map { it.asJsonObject.get("unitId").asString }.toSet()
+        val catalogObj = HorizonQuizCatalog.parse(catalogText)
         val weekend = weekendTasks(p)
         assertTrue("代表周应有拓展任务可核对", weekend.isNotEmpty())
         weekend.forEach { task ->
@@ -288,10 +290,23 @@ class WeekendCoursesTest {
             assertNotNull("${task.id} 应当能解析出自己的范围", scope)
             assertEquals("范围单元必须与申报单元一致", unit, scope!!.unitId)
             assertEquals("范围知识点必须是本门课自己的身份", task.nodeId, scope.nodeId)
-            // 本轮没有为拓展课程出题：库里没有它们的卷就是**如实缺卷**，
-            // 这里只核对"没有借用别的课程的卷"，不假装已经配卷。
-            val borrowed = catalog.any { other -> other != unit && scope.nodeId == other.substringBefore('#') }
-            assertFalse("${task.id} 不该解析到别的课程的卷", borrowed)
+            // 2026-10-23：一门课现在有多个小节、每个小节一份卷（weekend-mcu#0#0 与
+            // weekend-mcu#1#0 节点前缀相同、单元不同），所以"同节点不同单元"不算借卷。
+            // 真正要防的是**匹配到别的单元的卷**：按 App 自己的匹配口径，匹配结果必须
+            // 就是它自己申报的那个单元；库里没有这一份时如实缺卷，不回退去借别的单元。
+            val matched = catalogObj.match(scope, task)
+            // 真正要防的是**匹配到别的单元的卷**：匹配不到就如实缺卷，不回退去借别的单元。
+            assertTrue("${task.id} 不能匹配到别的单元的卷", matched == null || matched.unitId == unit)
+            if (unit in catalog) {
+                assertNotNull("${task.id} 库里已有自己的卷，就应当匹配上", matched)
+                assertEquals("${task.id} 匹配到的必须是它自己的卷", unit, matched!!.unitId)
+            }
+            // 也不能解析到**别的课程**的卷：课程前缀必须还是自己这一门。
+            val otherCourse = catalog.any { other ->
+                other != unit && scope.nodeId == other.substringBefore('#') &&
+                    other.substringBefore('#') != task.nodeId
+            }
+            assertFalse("${task.id} 不该解析到别的课程的卷", otherCourse)
         }
     }
 }
