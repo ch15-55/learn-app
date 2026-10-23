@@ -1,0 +1,84 @@
+{
+  "taskId": "h6:math-011#0#1",
+  "assessmentId": "assess-h6:math-011#0#1-v1",
+  "nodeId": "math-011",
+  "questions": [
+    {
+      "id": "h6-2026-11-03-math-011-0-1-q1",
+      "prompt": "极限 lim(x→0) (1 − cos 2x)/x² 等于：",
+      "options": [
+        "极限为 1",
+        "极限为 2",
+        "极限为 4",
+        "极限为 1/2"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】极限为 2。用半角公式 1 − cos 2x = 2sin²x，原式 = 2·sin²x/x² = 2·(sin x/x)² → 2×1 = 2。\n\n【错项】· 极限为 1：只用了 sin x/x → 1，漏掉了外面的系数 2。\n· 极限为 4：把 (sin x/x)² 错算成了 (sin x/x)⁴ 或多乘了一次 2。\n· 极限为 1/2：把 1 − cos 2x 与 x² 的阶弄反了，该式分子是二阶无穷小、分母也是二阶无穷小，比值是常数而不是无穷小。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-03-math-011-0-1-q2",
+      "prompt": "极限 lim(x→0) sin 3x / tan 2x 等于：",
+      "options": [
+        "极限为 3/2",
+        "极限为 2/3",
+        "极限为 1",
+        "极限为 6"
+      ],
+      "answers": [
+        0
+      ],
+      "explanation": "【正确】极限为 3/2。把原式拆开：\nsin 3x/tan 2x = (sin 3x/(3x)) × (3x/(2x)) × (2x/tan 2x) → 1 × (3/2) × (1/2) = 3/2。\n\n【错项】· 极限为 2/3：把系数比 (2/3) 当成了结果，是把 3x 与 2x 的关系写反了。\n· 极限为 1：只看到每个三角函数都能拆成标准形式，漏掉了角的倍数差异。\n· 极限为 6：把 3 与 2 直接相乘又乘了 2。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-03-math-011-0-1-q3",
+      "prompt": "极限 lim(x→0) (1 + 3x)^{2/x} 等于：",
+      "options": [
+        "极限为 e²",
+        "极限为 e⁶",
+        "极限为 e³",
+        "极限为 6"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】极限为 e⁶。设 L = lim(x→0) (1+3x)^{2/x}，取对数：\nln L = lim(x→0) [2·ln(1+3x)/x] = 2·lim(x→0) [ln(1+3x)/(3x)]·3 = 2×1×3 = 6，故 L = e⁶。\n\n【错项】· 极限为 e²：只把外面的系数 2 当成了指数，漏掉了底数里的 3。\n· 极限为 e³：只算了底数的 3，漏掉了外面的系数 2。\n· 极限为 6：把指数算对了却忘了最后要取 e 的幂，6 是 ln L 而不是 L。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-03-math-011-0-1-q4",
+      "prompt": "已知 lim(x→0) (1 + ax)^{1/x} = 3（a ≠ 0），则 a 等于：",
+      "options": [
+        "a = 3",
+        "a = ln 3",
+        "a = e³",
+        "a = 3/ln 3"
+      ],
+      "answers": [
+        1
+      ],
+      "explanation": "【正确】a = ln 3。对已知等式两边取对数：\nln 3 = lim(x→0) [ln(1+ax)/x] = a·lim(x→0) [ln(1+ax)/(ax)] = a×1 = a，故 a = ln 3。\n\n【错项】· a = 3：把原式右端的 3 直接当成了 a，忽略了中间的 e^a。\n· a = e³：把 a 与 e^a 的关系弄反了，是把「极限 = 3」当成「e^a = 3」后又取了对数。\n· a = 3/ln 3：把乘法当成了除法。",
+      "materials": null
+    },
+    {
+      "id": "h6-2026-11-03-math-011-0-1-q5",
+      "prompt": "关于两个重要极限及其变形，下列说法正确的有：",
+      "options": [
+        "求 lim(x→0) (sin x)/x 时可把 sin x 换成 x（因为 sin x ~ x），化为 1",
+        "因为 sin x ~ x，所以 sin²x − x² ~ x − x = 0，可以把两项分别替换之后再相减求极限",
+        "求 lim(x→0) (1 + 2x)^{1/x} 时可取对数化为 lim(x→0) ln(1+2x)/x = 2，原式为 e²",
+        "计算 lim(x→0) (tan x)/x 时可先用 tan x = sin x/cos x，化为 lim(x→0) (sin x/x)·(1/cos x) = 1"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "【正确】求 lim(x→0) (sin x)/x 时可把 sin x 换成 x（因为 sin x ~ x），化为 1；求 lim(x→0) (1 + 2x)^{1/x} 时可取对数化为 lim(x→0) ln(1+2x)/x = 2，原式为 e²；计算 lim(x→0) (tan x)/x 时可先用 tan x = sin x/cos x，化为 lim(x→0) (sin x/x)·(1/cos x) = 1。\n\n· 第一条：sin x ~ x 可整体替换，比值化为 1 ✔；\n· 第二条：指数型取对数后化成 lim ln(1+2x)/x = 2，原式为 e² ✔；\n· 第三条：tan x 拆成 sin x/cos x 后化为标准形式乘积，等于 1 ✔\n\n【错项】· 因为 sin x ~ x，所以 sin²x − x² ~ x − x = 0：等价替换不能直接在减法中逐项使用；事实上 sin²x − x² 是四阶无穷小（(sin²x − x²)/x⁴ → −1/3），它与 x − x = 0 的「阶」并不对应。",
+      "materials": null
+    }
+  ]
+}
