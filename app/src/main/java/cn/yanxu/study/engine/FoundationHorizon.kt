@@ -544,14 +544,15 @@ object FoundationHorizon {
          * 连续同类日最多 [maxSameKindRun] 天，不把另一条主线整段忘掉。
          */
         fun kindOf(date: LocalDate): IntensiveSchedule.DayKind {
+            // 2026-10-23（缺陷修复）：周六、周日固定是拓展日，**优先于任何已定下来的日类型**。
+            // 否则"哪组剩得多就多排哪天"会把周末算成数学日或 408 日，六门新课就没有位置；
+            // 旧版本写下的 math / cs 记录也不能再把周末钉成主线日。
+            if (WeekendCourses.isWeekend(date)) return IntensiveSchedule.DayKind.EXTEND
             dayKinds[date.toString()]?.let { code -> IntensiveSchedule.DayKind.of(code)?.let { return it } }
             if (!policy.adaptiveDayKinds) return IntensiveSchedule.dayKind(source, date)
             val persisted = IntensiveSchedule.dayKindOverrides(source)
             IntensiveSchedule.DayKind.of(persisted[date.toString()])?.let { return it }
             if (date <= from) return IntensiveSchedule.dayKind(source, date)
-            // 2026-10-23：周六、周日是拓展日，优先于按剩余量选主线。
-            // 否则"哪组剩得多就多排哪天"会把周末也算成数学日或 408 日，六门新课就没有位置了。
-            if (WeekendCourses.isWeekend(date)) return IntensiveSchedule.DayKind.EXTEND
             // 日类型只看基础还剩多少。二轮分钟不参与，否则基础没结束的那一组会被另一组的二轮挤掉。
             val mathLeft = remainingMinutesOf(IntensiveSchedule.MATH_TRACKS)
             val csLeft = remainingMinutesOf(IntensiveSchedule.CS_TRACKS)

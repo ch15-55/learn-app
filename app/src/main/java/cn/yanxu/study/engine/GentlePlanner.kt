@@ -184,6 +184,9 @@ internal object IntensiveDayPlan {
             val a = kinds[i]
             val b = kinds[i + 1]
             if (a == b) continue
+            // 2026-10-23（缺陷修复）：周末是拓展日，不参与相邻两天的日类型交换。
+            // 交换会把一条主线挪到周末，那天六门拓展课就没有位置了。
+            if (a == IntensiveSchedule.DayKind.EXTEND || b == IntensiveSchedule.DayKind.EXTEND) continue
             // 已经持久化过的学习日类型不换：重开 App、19 点重排后同一天不能变来变去。
             if (persisted.containsKey(dates[i].toString()) || persisted.containsKey(dates[i + 1].toString())) continue
             val capA = capacityOf(s, dates[i], notBefore, asOf)

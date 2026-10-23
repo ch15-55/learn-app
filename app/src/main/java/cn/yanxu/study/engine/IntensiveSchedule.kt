@@ -156,7 +156,11 @@ object IntensiveSchedule {
     /**
      * 某天的学习日类型。
      *
-     * 先看持久化记录（生成阶段按真实课表交换过相邻日类型时写入），
+     * 2026-10-23（缺陷修复）：**周六、周日固定是拓展日**，优先于持久化记录。
+     * 旧版本（2.0.20 及更早）把周末记成了 math / cs，升级上来后那份记录会把周末钉成主线日，
+     * 六门拓展课一条都排不上；现在周末优先，工作日仍按已持久化的类型走。
+     *
+     * 其余日期：先看持久化记录（生成阶段按真实课表交换过相邻日类型时写入），
      * 没有记录时按锚点逐日交替：锚点当天是数学日，之后数学日 / 408 日交替。
      */
     fun dayKind(s: StudySnapshot, date: LocalDate): DayKind {
@@ -171,10 +175,12 @@ object IntensiveSchedule {
      * @param anchorDate 交替锚点：锚点当天是数学日，之后数学日 / 408 日交替。
      */
     fun dayKindWith(overrides: Map<String, String>, anchorDate: LocalDate, date: LocalDate): DayKind {
-        DayKind.of(overrides[date.toString()])?.let { return it }
-        // 2026-10-23：周六、周日固定是拓展日，先于逐日交替判定。
-        // 显式覆盖仍然优先——已持久化的类型不因为这条规则被改写，历史计划保持稳定。
+        // 2026-10-23（缺陷修复）：周六、周日固定是拓展日，**优先于持久化覆盖**。
+        // 旧版本（2.0.20 及更早，还没有周末规则）把周末记成了 math / cs；
+        // 升级上来后那份记录会把周末钉死成主线日，六门拓展课一条都排不上。
+        // 现在周末优先，历史记录不再压住它；工作日仍然按已持久化的类型走。
         if (WeekendCourses.isWeekend(date)) return DayKind.EXTEND
+        DayKind.of(overrides[date.toString()])?.let { return it }
         val offset = ChronoUnit.DAYS.between(anchorDate, date)
         return if (floor(offset.toDouble() / 2.0) * 2.0 == offset.toDouble()) DayKind.MATH else DayKind.CS
     }

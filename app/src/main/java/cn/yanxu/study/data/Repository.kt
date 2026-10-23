@@ -117,6 +117,11 @@ class Repository(val context: Context, val db: StudyDatabase) {
             putRecord("repair:content-v3",true)
         }
         ensureWeekendCourseNodes()
+        // 2026-10-23（缺陷修复）：纠正旧版本写下的"学习日类型"记录。
+        // 2.0.20 及更早还没有周末规则，把周六周日记成了 math / cs；
+        // 升级上来后那份记录会把周末钉成主线日，六门拓展课一条都排不上。
+        // 这里把周末那两条改成拓展日；工作日的类型原样保留，迁移幂等。
+        repairWeekendDayKinds()
         // 2026-10-21 高强度双主线：内置默认可用时段从每天 180 分钟扩到正常作息下的整段白天与晚上，
         // 让"有充足空档"的日子真的排得满；用户自己设定的窗口与休息日原样保留。
         // 迁移幂等，每次启动执行都安全。
@@ -175,6 +180,26 @@ class Repository(val context: Context, val db: StudyDatabase) {
             dao.putSubjects(listOf(Subject(WeekendCourses.SUBJECT_ID, WeekendCourses.PARENT, 0)))
         }
         dao.putNodes(missing)
+    }
+
+    /**
+     * 2026-10-23（缺陷修复）：把旧版本写下的"学习日类型"记录里**周末那两条**纠正成拓展日。
+     *
+     * 2.0.20 及更早还没有周末规则，周六周日被记成 math / cs；升级上来后，
+     * `IntensiveSchedule.dayKindWith` / `FoundationHorizon.kindOf` 会优先读这份记录，
+     * 周末就被钉成主线日，六门拓展课一条都排不上。
+     * 这里把周末的条目改写成 `extend`（而不是删掉）：记录从此与真实日类型一致，
+     * 工作日的条目原样保留。幂等——已经是拓展日或没有这类记录时不写。
+     */
+    private suspend fun repairWeekendDayKinds() {
+        val saved = snapshot().record<Map<String, String>>(IntensiveSchedule.DAY_KIND_RECORD).orEmpty()
+        if (saved.isEmpty()) return
+        val extend = IntensiveSchedule.DayKind.EXTEND.code
+        val fixed = saved.mapValues { (dateText, code) ->
+            val date = runCatching { LocalDate.parse(dateText) }.getOrNull()
+            if (date != null && WeekendCourses.isWeekend(date) && code != extend) extend else code
+        }
+        if (fixed != saved) putRecord(IntensiveSchedule.DAY_KIND_RECORD, fixed)
     }
 
     suspend fun plan(from: LocalDate, days: Int = 7, recalculate: Boolean = false, now: LocalDateTime = LocalDateTime.now()) = db.withTransaction {

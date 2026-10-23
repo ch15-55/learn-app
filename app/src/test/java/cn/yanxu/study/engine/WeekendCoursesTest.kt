@@ -87,10 +87,49 @@ class WeekendCoursesTest {
                 assertTrue("$date 是工作日，应该是数学日或408日，实际 $kind", kind in setOf(IntensiveSchedule.DayKind.MATH, IntensiveSchedule.DayKind.CS))
             }
         }
-        // 旧的日类型记录（只有 math / cs）仍然合法，不需要迁移。
+        // 旧版本（2.0.20 及更早）写下的日类型记录（周末=cs）**不再压住周末规则**：
+        // 2026-10-23 缺陷修复——升级上来的用户如果留着那份记录，周末会被钉成主线日，
+        // 六门拓展课一条都排不上。现在周末优先。
         val legacy = mapOf(saturday.toString() to "cs")
-        assertEquals(IntensiveSchedule.DayKind.CS, IntensiveSchedule.dayKindWith(legacy, saturday, saturday))
+        assertEquals(IntensiveSchedule.DayKind.EXTEND, IntensiveSchedule.dayKindWith(legacy, saturday, saturday))
         assertEquals(IntensiveSchedule.DayKind.EXTEND, IntensiveSchedule.dayKindWith(legacy, saturday, saturday.plusDays(1)))
+        // 工作日仍然按已持久化的类型走：这条覆盖只对工作日有效，不能被这次修复顺手废掉。
+        val wednesday = saturday.plusDays(2)
+        assertEquals(
+            "工作日的已持久化类型仍然优先",
+            IntensiveSchedule.DayKind.CS,
+            IntensiveSchedule.dayKindWith(mapOf(wednesday.toString() to "cs"), saturday, wednesday)
+        )
+    }
+
+    /**
+     * 缺陷修复的回归：带着旧版本留下的"周末=math/cs"记录做全程投影，
+     * 周末仍然要排六门拓展课，且不能出现考研主线基础块。
+     */
+    @Test fun legacyWeekendDayKindRecordDoesNotSuppressExtensionCourses() {
+        val legacy = mapOf(
+            saturday.toString() to "cs",
+            saturday.plusDays(1).toString() to "math"
+        )
+        val original = snapshot(saturday)
+        val withLegacy = original.copy(
+            versions = original.versions + cn.yanxu.study.data.StudyPlanVersion(
+                IntensiveSchedule.DAY_KIND_RECORD, 0, Planner.RULE_VERSION,
+                gson.toJson(legacy)
+            )
+        )
+        val projection = project(saturday, withLegacy)
+        val weekend = weekendTasks(projection)
+        assertTrue("带着旧记录时周末也应当排到拓展课，实际 ${weekend.map { it.id }}", weekend.isNotEmpty())
+        val mainTracks = IntensiveSchedule.MATH_TRACKS + IntensiveSchedule.CS_TRACKS
+        val mainNodeIds = nodes().filter { IntensiveSchedule.trackOf(it) in mainTracks }.map { it.id }.toSet()
+        val weekendDates = weekend.map { it.date }.toSet()
+        weekendDates.forEach { dateText ->
+            val sameDayMain = projection.tasks.filter {
+                it.date == dateText && FoundationHorizon.isFoundationRound(it.kind) && it.nodeId in mainNodeIds
+            }
+            assertTrue("$dateText 仍有考研主线基础块 ${sameDayMain.map { it.id }}", sameDayMain.isEmpty())
+        }
     }
 
     // ---------- 2) 周末不叠加考研主线，也不被主线回填 ----------
