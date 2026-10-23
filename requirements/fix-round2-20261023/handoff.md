@@ -1,6 +1,38 @@
 # 2026-10-23 二轮巩固抢占修复 交接
 
-## 做了什么
+## 第二批：审计 P2（构建目录 + 重复投影）
+
+用户 2026-10-23 指示「全做」，本线继续处理审计 P2 的两项，均为代码侧。
+
+**构建目录**：`build.gradle.kts` 过去在「Windows + 中文根路径」时默认把整个 buildRoot
+挪到盘根 `yanxu-build/<路径哈希>`，与 AGENT_EXECUTION.md 8.2 冲突。现在默认留在仓库内
+`build/`；`-Pyanxu.buildRoot=<目录>` 仍然可用，供多线并发各自分槽（换输出目录，不是复制项目）。
+中文路径引起的 JDK 17 test-worker `@argfile` ANSI 解码问题，由 `app/build.gradle.kts`
+里既有的 ASCII 类路径清单 JAR（`asciiTransportJar`，Class-Path 用百分号编码的 file URI）解决，
+它只在 `%LOCALAPPDATA%\yanxu-unicode-classpath` 放一个清单 JAR，不搬运任何源码或产物目录。
+README 对应说明已同步改写。
+
+**重复投影**：`Repository.planFoundation` 在事务里投影两次——清理前快照的预检只用来判断
+「会不会一条任务都排不出来」，另一次是续学占用后的真正投影。预检那份在正常路径上整份被丢掉，
+却跑的是完整程投影。现在给 `FoundationHorizon.project` 增加 `probeOnly`：排进第一条任务就停。
+判定口径没变——空计划分支本来就没有"第一条"，`probeOnly` 在那种情况下会跑完整程，
+summary 与 audit 与全程逐字段一致；非空分支调用方本来就不读这份结果。
+用例 `probeProjectionAgreesWithFullProjection` 锁住这两条性质。
+**本项没有新的界面耗时测量**：改动前后的耗时都未在本轮实测，审计记录的 1.4 秒量级是它的依据，不是本轮结论。
+
+**这批的实际验证**（不传 `-Pyanxu.buildRoot`，即验证新默认）：
+
+| 检查 | 结果 |
+|---|---|
+| `:app:testDebugUnitTest`（93 类选择口径） | BUILD SUCCESSFUL；XML **93 类 / 709 例，0 失败、0 error、0 skip**（比上一批多的 1 例是 probeOnly 用例） |
+| `:app:lintDebug` | BUILD SUCCESSFUL；**0 error、68 warning、2 hint**（UseKtx 28、ApplySharedPref 14、GradleDependency 12、HardcodedText 4、AndroidGradlePluginVersion 2、MonochromeLauncherIcon 2、CheckResult 1、DataExtractionRules 1、ObsoleteSdkInt 1、UnusedAttribute 1） |
+| 构建输出位置 | 报告落在仓库内 `app/build/`（`app/build/test-results/testDebugUnitTest` 存在） |
+
+一次中间结果要如实记下：早先一轮 lint 报了 3 个 `SuspiciousIndentation` error，
+那一轮 Gradle 运行期间本线正在改 `FoundationHorizon.kt`，读到的是半改状态；
+重跑后为 0 error。这 3 条不是产品缺陷，也不是"修好了"，是并发编辑造成的假阳性。
+
+## 做了什么（第一批：审计 P1 排程）
 
 修 2026-10-23 审计的 P1「二轮巩固抢占剩余预算，阻断其他支的基础学习」，只动排程引擎与其测试。
 

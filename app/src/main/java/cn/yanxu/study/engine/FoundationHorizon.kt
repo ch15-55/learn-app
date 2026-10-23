@@ -245,7 +245,26 @@ object FoundationHorizon {
         return rows
     }
 
-    fun project(source: StudySnapshot, from: LocalDate, notBeforeMinute: Int = 0, policy: SchedulePolicy = SchedulePolicy.current): FoundationProjection {
+    /**
+     * @param probeOnly 2026-10-23：只用来判断「这次投影会不会一条任务都排不出来」。
+     *
+     * `Repository.planFoundation` 在事务里投影两次：一次是清理前快照的**预检**，
+     * 只有"空计划且未完成"才走早退分支；另一次是续学占用后的真正投影。
+     * 预检那份结果在正常路径上会被整份丢掉，可它当时跑的是完整程投影
+     * （真实目录约 1.4 秒），等于每次排程白付一次全程代价。
+     *
+     * 为 true 时，一旦排进第一条任务就停止：此刻"会不会空"已经有答案，
+     * 而调用方在非空时也不再读这份结果。**空计划分支必须跑完整程**，
+     * 因为那里的 summary 与 audit 会被写回记录。判定口径因此与全程完全一致，
+     * 由 `probeProjectionAgreesWithFullProjection` 锁住。
+     */
+    fun project(
+        source: StudySnapshot,
+        from: LocalDate,
+        notBeforeMinute: Int = 0,
+        policy: SchedulePolicy = SchedulePolicy.current,
+        probeOnly: Boolean = false
+    ): FoundationProjection {
         val nodes = source.nodes.sortedBy { it.order }
         val nodeById = nodes.associateBy { it.id }
         val blockers = mutableListOf<String>()
@@ -550,6 +569,9 @@ object FoundationHorizon {
         }
 
         while (!day.isAfter(lastAllowed) && !day.isAfter(roundLimit) && moreWork()) {
+            // 预检只需要"会不会空"这个答案：已经排进第一条任务就不可能再是空计划，
+            // 这时立刻停止，不把剩余全程白跑一遍。非空路径上调用方本来也不读这份结果。
+            if (probeOnly && placed.isNotEmpty()) break
             holds.filter { !it.date.isAfter(day) }.forEach { ready += it.unitId }
             val today = mutableSetOf<String>()
             val perTrack = mutableMapOf<String, Int>()

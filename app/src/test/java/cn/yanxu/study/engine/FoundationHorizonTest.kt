@@ -593,4 +593,27 @@ class FoundationHorizonTest {
         assertTrue(round.all { it.customSource.contains("不预写会错的题号") })
         assertEquals(6 * TrackWorkload.MINUTES_PER_ITEM, TrackWorkload.sectionPracticeMinutes(paper, 1))
     }
+
+    @Test fun probeProjectionAgreesWithFullProjection() {
+        // 2026-10-23：`Repository.planFoundation` 事务里投影两次，预检那份只用来判断
+        // 「会不会一条任务都排不出来」。probeOnly 提前收工省掉白跑的全程，
+        // 但判定口径必须和全程一模一样：非空时两边都非空，空计划时两边都空。
+        val busy = snap(listOf(node("m-1", "math", "custom:math", "高数单元", 1)), minutes = 120, politics = "2099-01-01")
+        val full = FoundationHorizon.project(busy, day)
+        val probe = FoundationHorizon.project(busy, day, probeOnly = true)
+        assertFalse(full.tasks.isEmpty())
+        assertFalse(probe.tasks.isEmpty())
+        assertTrue("预检只跑到第一条就该停：${probe.tasks.size} vs ${full.tasks.size}", probe.tasks.size < full.tasks.size)
+        assertTrue(probe.tasks.toSet().all { it in full.tasks.toSet() })
+
+        // 空计划分支要把 summary 与 audit 写回记录，所以它必须跑完整程且与全程逐字段一致。
+        val nothing = snap(emptyList(), minutes = 120, politics = "2099-01-01")
+        val emptyFull = FoundationHorizon.project(nothing, day)
+        val emptyProbe = FoundationHorizon.project(nothing, day, probeOnly = true)
+        assertTrue(emptyFull.tasks.isEmpty())
+        assertTrue(emptyProbe.tasks.isEmpty())
+        assertFalse(emptyFull.summary.complete)
+        assertEquals(emptyFull.summary, emptyProbe.summary)
+        assertEquals(emptyFull.audit, emptyProbe.audit)
+    }
 }

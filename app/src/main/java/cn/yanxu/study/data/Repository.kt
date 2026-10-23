@@ -260,7 +260,10 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val before=snapshot()
         val beforeTasks=before.tasks.filter{it.date>=from.toString()}
         val beforeAssignments=before.assignments.filter{it.date>=from.toString()}
-        val probe=FoundationHorizon.project(before,from,minute)
+        // 预检只用来回答"会不会一条任务都排不出来"。非空时这份结果整份丢掉，
+        // 所以用 probeOnly：排进第一条就停，不再白跑一遍全程投影（真实目录约 1.4 秒）。
+        // 空计划分支必须拿到完整 summary/audit，probeOnly 在那种情况下本来就会跑完全程。
+        val probe=FoundationHorizon.project(before,from,minute,probeOnly=true)
         val previous=before.record<FoundationSummary>(FoundationHorizon.RECORD)
         if(probe.tasks.isEmpty() && !probe.summary.complete){
             val drop=before.tasks.filter{FoundationHorizon.replaces(before,it,from)}

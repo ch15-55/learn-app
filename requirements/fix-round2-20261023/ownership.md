@@ -5,8 +5,11 @@
 
 | 路径 | 负责线 | 状态 |
 |---|---|---|
-| `app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt` | 本线（排程修复） | 已改：巩固块封顶 + 单任务上限 |
-| `app/src/test/java/cn/yanxu/study/engine/FoundationHorizonTest.kt` | 本线 | 已加 1 条用例；保留 24 的期望值，未降标 |
+| `app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt` | 本线（排程修复） | 已改：巩固块封顶 + 单任务上限 + `probeOnly` 预检 |
+| `app/src/test/java/cn/yanxu/study/engine/FoundationHorizonTest.kt` | 本线 | 已加 2 条用例；保留 24 的期望值，未降标 |
+| `app/src/main/java/cn/yanxu/study/data/Repository.kt` | 本线（只改预检调用点） | `planFoundation` 预检改用 `probeOnly` |
+| `build.gradle.kts` | 本线（构建路径口径） | 默认 buildRoot 收回仓库内；保留 `-Pyanxu.buildRoot` |
+| `README.md` | 本线 | 同步构建输出口径 |
 | `requirements/fix-round2-20261023/ownership.md` | 本线 | 本文件 |
 | `requirements/fix-round2-20261023/handoff.md` | 本线 | 交接 |
 | `build/fix-round2-20261023/` | 本线 | 临时产物，不提交 |

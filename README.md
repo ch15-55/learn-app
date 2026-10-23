@@ -83,7 +83,7 @@
 
 自用签名保存在工作区外的 `%USERPROFILE%/.codex/yanxu-signing/yanxu.keystore`，也可通过 `YANXU_KEYSTORE` 指定。缺少原签名时不能用新证书冒充可覆盖升级的正式包。签名文件、密钥和 `local.properties` 不提交。
 
-Windows 中文路径下，工程可能把生成文件放到当前盘的 `yanxu-build/<项目路径哈希>/app`，这是正常构建输出，源文件仍在项目内。**不要复制项目到其他本地目录，也不要另建 clone、镜像或 worktree 绕过路径问题。** 编译完成不等于正式交付；发布前须核对实际包版本、签名、哈希与设备证据，不能只改发行清单。现有 `distApk` / `tools/package_validation.py` 有额外完整验收门槛，不用于冒充本轮定向验证。
+Windows 中文路径下，构建输出默认留在仓库内的 `build/`（AGENT_EXECUTION.md 8.2：不外迁 buildRoot）。JDK 17 的 test-worker 读 `@argfile` 时的 ANSI 解码问题，由 `app/build.gradle.kts` 里 ASCII 路径上的类路径清单 JAR 就地解决，正式类与依赖仍在仓库内。多线并发需要各自分槽时可显式传 `-Pyanxu.buildRoot=<目录>`，那只是换构建输出目录，**不是复制项目**；也不要另建 clone、镜像或 worktree 绕过路径问题。编译完成不等于正式交付；发布前须核对实际包版本、签名、哈希与设备证据，不能只改发行清单。现有 `distApk` / `tools/package_validation.py` 有额外完整验收门槛，不用于冒充本轮定向验证。
 
 设备测试必须确认测试设备归属，按用例要求提供 `ownedAvd`，不对真实学习手机或其他进程的设备清库。debug 与 release 结果、Activity 重建与进程重启分别记录。
 
