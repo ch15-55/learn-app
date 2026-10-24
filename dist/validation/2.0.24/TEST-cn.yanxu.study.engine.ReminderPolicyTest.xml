@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.ReminderPolicyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-24T06:27:29" hostname="LEADER" time="0.003">
+  <properties/>
+  <testcase name="reminder moves to next day after preferred time" classname="cn.yanxu.study.engine.ReminderPolicyTest" time="0.001"/>
+  <testcase name="reminder avoids a real course and buffer" classname="cn.yanxu.study.engine.ReminderPolicyTest" time="0.0"/>
+  <testcase name="message only counts current plan tasks and due reviews" classname="cn.yanxu.study.engine.ReminderPolicyTest" time="0.001"/>
+  <testcase name="quiet hours push to morning" classname="cn.yanxu.study.engine.ReminderPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

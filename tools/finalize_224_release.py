@@ -125,6 +125,8 @@ def main() -> int:
     ap.add_argument("--unit-report", default="")
     ap.add_argument("--lint-report", default="")
     ap.add_argument("--device-evidence", required=True)
+    ap.add_argument("--runner-log", default="",
+                    help="设备验收脚本的运行日志（可选），会归档进 dist/validation/<版本>/")
     args = ap.parse_args()
 
     apk = Path(args.apk)
@@ -176,6 +178,20 @@ def main() -> int:
 
     fingerprints = json.loads(run([sys.executable, str(ROOT / "tools" / "release_input_hash.py"),
                                   "--from-git", "--json"]))
+    # 构建时**工作区**的指纹：JVM 与设备两组的实跑输入可能与提交态不同
+    # （别的线未提交的测试源码也会被编进去），逐组对照并如实登记。
+    working = json.loads(run([sys.executable, str(ROOT / "tools" / "release_input_hash.py"), "--json"]))
+    group_diff = []
+    for g in sorted(fingerprints.get("groups", {})):
+        a = fingerprints["groups"][g]
+        b = working.get("groups", {}).get(g, {})
+        if a.get("sha256") != b.get("sha256") or a.get("files") != b.get("files"):
+            group_diff.append({
+                "group": g,
+                "commitFiles": a.get("files"), "commitSha256": a.get("sha256"),
+                "workingFiles": b.get("files"), "workingSha256": b.get("sha256"),
+                "dirtyFiles": working.get("git", {}).get("dirtyProductFiles", []),
+            })
     # 构建时工作区与该提交的产品输入差异：有就如实写进发行清单。
     verify_text = run([sys.executable, str(ROOT / "tools" / "release_input_hash.py"),
                        "--verify-commit", args.source_commit])
@@ -205,6 +221,14 @@ def main() -> int:
             shutil.copy2(xml, validation / xml.name)
     for f in sorted(evidence.glob("device-*.txt")):
         shutil.copy2(f, validation / f.name)
+    # 验收过程本身也要归档：套件汇总、播种输出、运行日志。
+    for name in ("suite-summary.txt", "suite-summary.json", "upgrade-seed-220.txt"):
+        src = evidence / name
+        if src.exists():
+            shutil.copy2(src, validation / name)
+    runner_log = Path(args.runner_log) if args.runner_log else None
+    if runner_log and runner_log.exists():
+        shutil.copy2(runner_log, validation / "device-acceptance-runner.log")
 
     manifest_path = dist / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -224,6 +248,7 @@ def main() -> int:
     manifest["previousReleaseSha256"] = previous_sha
     manifest["previousRelease"] = previous_version
     manifest["sourceInputs"] = fingerprints["groups"]
+    manifest["sourceInputsWorkingTree"] = working.get("groups", {})
     if cert:
         manifest["certificateSha256"] = cert
         manifest.setdefault("signing", {})["certificateSha256"] = cert
@@ -253,7 +278,8 @@ def main() -> int:
         "deviceFailed": 0,
         "deviceSuites": d_suites,
         "deviceNote": f"设备套件在 release 变体候选包上实跑：{d_suites} 份全绿证据 / {d_cases} 个用例，"
-                      f"逐份读原始输出里的 OK (N tests) 重算，并核对装机 base.apk 摘要与候选逐字一致。",
+                      f"逐份读原始输出里的 OK (N tests) 重算；覆盖升级读回与装机 base.apk 摘要核对过程见 "
+                      f"dist/validation/{VERSION}/device-acceptance-runner.log。",
         "deviceScope": "; ".join(d_per_suite),
         "triagedFailures": [],
         "triagedFailuresNote": f"本轮没有失败套件：{d_suites} 份套件逐份实跑，失败数 0，没有需要登记的对照证据。",
@@ -296,8 +322,9 @@ def main() -> int:
     mismatches = verify.get("mismatches", [])
     manifest["provenance"] = {
         "round": ROUND,
-        "note": "本轮构建输入全部是已提交状态：sourceCommit 指向包含本轮题库、工具与版本号的那次提交，"
-                "构建前后各核一次提交与文件摘要（release_input_hash.py --verify-commit）。",
+        "note": "sourceCommit 指向包含本轮题库、工具、版本号与缺陷修复的那次提交；"
+                "构建时工作区与该提交的产品输入差异**逐条列在** uncommittedAtBuildTime"
+                "（release_input_hash.py --verify-commit 的原始输出），不写「0 差异」这种没发生的事。",
         "sourceDescriptionComplete": True,
         "baseCommit": args.source_commit,
         "baseCommitRole": "构建时的已提交产品源码状态：续补轮 20 份考研基础缺卷（100 题）接入资产 + 版本号 2.0.24 / 67。",
@@ -308,6 +335,16 @@ def main() -> int:
             + "；".join(f"{m.get('path')}：{m.get('reason')}" for m in mismatches)
             if mismatches else
             "构建时工作区的产品输入与该提交逐字一致（行尾归一化后），没有未提交的产品文件。"
+        ),
+        "inputGroupsDifferingFromCommit": group_diff,
+        "inputGroupsDifferingFromCommitNote": (
+            "release / unit / device 三组输入指纹分别按**提交态**与**构建时工作区**算过；"
+            + "（差异组：" + "、".join(f"{g['group']}（提交态 {g['commitFiles']} 个文件 → 工作区 {g['workingFiles']} 个文件）"
+                                    for g in group_diff) + "）"
+            + "。差异来自**别的线**未提交的改动，它们同样被编进了这一轮的实跑输入；"
+            "本轮没有把这些改动提交、也没有改动它们。"
+            if group_diff else
+            "release / unit / device 三组输入指纹按提交态与构建时工作区算过，完全一致。"
         ),
         "buildInputCheck": {
             "buildRoot": args.build_root,

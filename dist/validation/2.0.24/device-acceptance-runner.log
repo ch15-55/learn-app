@@ -1,0 +1,42 @@
+2026-10-24T16:23:34.6378016+08:00 candidate=4615871e3cff494d35bdfeb88d4ab6777f09aa909c2472b503f1e29f05b3b12d bytes=20603954 baseline2.0.23=ee30cacd563c1073c13d28890129e58c54820db64e7bcbd35ba575947d38bf62
+2026-10-24T16:23:36.6163533+08:00 install 2.0.23: Performing Streamed Install
+Success
+
+2026-10-24T16:23:37.9293416+08:00 install 2.0.23 test apk: Performing Streamed Install
+Success
+
+2026-10-24T16:23:38.2474358+08:00 pm clear before seed
+2026-10-24T16:23:39.3820432+08:00 seed ok=True
+2026-10-24T16:24:03.6784101+08:00 install candidate: Performing Streamed Install
+Success
+
+2026-10-24T16:24:04.5579857+08:00 candidate-installed-sha=4615871e3cff494d35bdfeb88d4ab6777f09aa909c2472b503f1e29f05b3b12d firstInstallBefore=2026-10-22 10:37:54 firstInstallAfter=2026-10-22 10:37:54
+2026-10-24T16:24:27.5295717+08:00 install candidate test apk: Performing Streamed Install
+Success
+
+2026-10-24T16:24:28.4694803+08:00 suite device-upgrade-verify.txt ok=True
+2026-10-24T16:24:28.4710482+08:00 upgrade verify ok=True
+2026-10-24T16:24:29.2311851+08:00 suite device-upgrade-verify-223.txt ok=True
+2026-10-24T16:24:29.2323595+08:00 upgrade verify 223 ok=True
+2026-10-24T16:26:12.7429445+08:00 suite device-Next20FoundationQuizClosureDevice.txt ok=True
+2026-10-24T16:29:15.9810178+08:00 suite device-Next20FoundationQuizUiDevice.txt ok=True
+2026-10-24T16:32:00.1588852+08:00 suite device-WeekendCourseQuizClosureDevice.txt ok=True
+2026-10-24T16:33:10.2489129+08:00 suite device-WeekendEnvironmentDevice.txt ok=True
+2026-10-24T16:35:24.5676304+08:00 suite device-WeekendCoursesDevice.txt ok=True
+2026-10-24T16:36:04.6183379+08:00 suite device-WeekendCoursesUiDevice.txt ok=True
+2026-10-24T16:36:41.4343660+08:00 suite device-WeekendUpgradeDevice.txt ok=True
+2026-10-24T16:37:07.2882390+08:00 suite device-DailyUseCompletionDevice.txt ok=True
+2026-10-24T16:37:13.3041758+08:00 suite device-DailyUseRestoreRotationDevice.txt ok=True
+2026-10-24T16:38:29.1814630+08:00 suite device-DailyUseTimerServiceDevice.txt ok=True
+2026-10-24T16:38:31.5248631+08:00 suite device-DailyUseRestoreZipDevice.txt ok=True
+2026-10-24T16:38:50.6251071+08:00 suite device-BookEntryDevice.txt ok=True
+2026-10-24T16:41:20.8871162+08:00 suite device-Navigation.txt ok=True
+2026-10-24T16:41:34.2604728+08:00 suite device-RestoreFailureUiDevice.txt ok=True
+2026-10-24T16:41:37.8997791+08:00 suite device-QuizRetryClosure.txt ok=True
+2026-10-24T16:41:51.0035472+08:00 suite device-TaskQuizDevice.txt ok=True
+2026-10-24T16:41:51.9449718+08:00 suite device-ExamFocusDevice.txt ok=True
+2026-10-24T16:42:08.5291428+08:00 suite device-e-ui-full.txt ok=True
+2026-10-24T16:42:20.9999193+08:00 suite device-e-ui-seed.txt ok=True
+2026-10-24T16:42:29.2634474+08:00 suite device-e-ui-read.txt ok=True
+2026-10-24T16:42:29.3136551+08:00 failed suites = 0
+2026-10-24T16:42:29.3147560+08:00 runner-finished

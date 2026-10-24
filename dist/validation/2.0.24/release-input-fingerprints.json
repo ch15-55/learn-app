@@ -1,0 +1,30 @@
+{
+  "groups": {
+    "release": {
+      "files": 214,
+      "sha256": "3fdb680d613563d41e3eda512e35f26fb5018e1f3cfecf1814b47f8ae3ca01bb"
+    },
+    "unit": {
+      "files": 99,
+      "sha256": "9d7953e586091dc6ac74087fee4b0fa1b01bb0f6453dad4a63fded26727799f2"
+    },
+    "device": {
+      "files": 96,
+      "sha256": "ce150133c02f9c77d71e73b617c68bc382604afd67b18137482c8a47612630e5"
+    }
+  },
+  "git": {
+    "commit": "HEAD",
+    "branch": "task/foundation-quiz-first10",
+    "dirtyProductFiles": [
+      "M app/src/androidTest/java/cn/yanxu/study/NavigationTest.kt",
+      " M app/src/main/java/cn/yanxu/study/ui/Components.kt",
+      " M app/src/main/java/cn/yanxu/study/ui/TaskScreen.kt",
+      " M app/src/main/java/cn/yanxu/study/ui/TodayScreen.kt",
+      "?? app/src/androidTest/java/cn/yanxu/study/UsabilityFlowDeviceTest.kt",
+      "?? app/src/test/java/cn/yanxu/study/SubjectNamesTest.kt"
+    ],
+    "dirtyProductCount": 6,
+    "source": "git-commit"
+  }
+}

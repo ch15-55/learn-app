@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.Deep1711RulesTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-24T06:27:15" hostname="LEADER" time="2.762">
+  <properties/>
+  <testcase name="legacyFingerprintUsesTheOldMaterialAndLocator" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.001"/>
+  <testcase name="unknownExerciseNumberIsBlankAndZeroIsNotAQuestion" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.001"/>
+  <testcase name="catalogMatchesUnitNodeAndKindAndRejectsAStranger" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.212"/>
+  <testcase name="namedQuestionCorrectionsAreInThePackagedCatalog" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.031"/>
+  <testcase name="lastSectionKeepsItsOwnLocator" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.0"/>
+  <testcase name="anotherBookOrGoalCannotReuseTheSameUnit" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.0"/>
+  <testcase name="finishedSectionArchivesItsPlaceAndDoesNotInventTheNextNumber" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.001"/>
+  <testcase name="bundledTimetableKeepsWeeklyVocabularyAndMatchesRealPapers" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="2.321"/>
+  <testcase name="recordedWordsAreReviewedAndNewWordsStayUnlearnedUntilRecorded" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.188"/>
+  <testcase name="vocabularyCorrectAnswerIsNotPinnedToOptionA" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.003"/>
+  <testcase name="pageTurnDoesNotChangeScopeButSectionVocabularyAndArticleDo" classname="cn.yanxu.study.engine.Deep1711RulesTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

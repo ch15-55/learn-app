@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.ui.PdfReadingLogicTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-24T06:27:46" hostname="LEADER" time="0.002">
+  <properties/>
+  <testcase name="缩放被限制在适宽到四倍之间" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="空页码给出明确提示且不跳转" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="零与负数页码被拒绝" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="缩放叠加拖动时同时考虑平移量" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="阅读位置可以原样编解码" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.001"/>
+  <testcase name="缩放围绕手势中心而不是跳到角落" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="页面比视区小时偏移固定为零" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="超长数字被拒绝" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="合法页码原样通过" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="坏的阅读位置记录被当作没有记录" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="超过总页数的请求被拒绝且不破坏当前页" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <testcase name="偏移不能拖出页面也不能拖进整屏空白" classname="cn.yanxu.study.ui.PdfReadingLogicTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
