@@ -201,6 +201,8 @@ def main() -> int:
     ap.add_argument("--device-evidence", required=True)
     ap.add_argument("--runner-log", default="",
                     help="设备验收脚本的运行日志（可选），会归档进 dist/validation/<版本>/")
+    ap.add_argument("--extra-evidence", action="append", default=[],
+                    help="额外归档目录，格式 <归档名>=<目录路径>；整个拷进 dist/validation/<版本>/")
     args = ap.parse_args()
 
     VERSION = args.version
@@ -349,6 +351,14 @@ def main() -> int:
     runner_log = Path(args.runner_log) if args.runner_log else None
     if runner_log and runner_log.exists():
         shutil.copy2(runner_log, validation / "device-acceptance-runner.log")
+    # 额外证据（例如升级三路径验收的逐次留档）：整个目录归档，不挑文件。
+    for spec in args.extra_evidence:
+        name, _, path = spec.partition("=")
+        src = Path(path)
+        if not name or not src.is_dir():
+            print(f"额外证据目录不存在或格式不对：{spec}", file=sys.stderr)
+            return 12
+        shutil.copytree(src, validation / name, dirs_exist_ok=True)
 
     manifest_path = dist / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

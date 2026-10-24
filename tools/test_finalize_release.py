@@ -15,6 +15,8 @@
   R8 清单里的关键数字可由原始证据独立复算（JUnit XML / 设备原始输出 / lint XML / APK 摘要）。
   R9 清单里的题库数字可由**候选包自己的 assets**复算；本批单元必须逐个在包里、各 5 题。
   R10 反例：候选包里没有的单元必须被拒（退出码非零，且不写发行清单）。
+  R11 额外证据目录（升级三路径逐次留档等）会被整体归档进 dist/validation/<版本>/；
+      目录不存在必须被拒（且不写发行清单）。
 
 用法：python tools/test_finalize_release.py
 临时产物只落 build/<批次>/ 下的临时目录。
@@ -59,7 +61,8 @@ def check(ok: bool, name: str, detail: str) -> None:
 
 
 def run_tool(dist: Path, evidence: Path, unit_report: Path, lint_report: Path,
-             runner_log: Path, source_commit: str, batch_units: list | None = None) -> subprocess.CompletedProcess:
+             runner_log: Path, source_commit: str, batch_units: list | None = None,
+             extra_evidence: list | None = None) -> subprocess.CompletedProcess:
     cmd = [
         sys.executable, str(TOOL),
         "--version", VERSION, "--version-code", str(VERSION_CODE),
@@ -74,6 +77,8 @@ def run_tool(dist: Path, evidence: Path, unit_report: Path, lint_report: Path,
         "--runner-log", str(runner_log),
         "--batch-units", ",".join(batch_units if batch_units is not None else BATCH_UNITS),
     ]
+    for spec in (extra_evidence or []):
+        cmd += ["--extra-evidence", spec]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", env=env)
 
@@ -266,6 +271,23 @@ def main() -> int:
         check(qa.get("batchUnitList") == BATCH_UNITS and qa.get("batchUnitsVerifiedInApk") is True,
               "R9 清单登记了本批单元清单并标注已回包核对",
               f"batchUnits={qa.get('batchUnits')}")
+
+        # R11 额外证据目录会被整体归档进 dist/validation/<版本>/；目录不存在必须被拒。
+        extra_dir = tmp / "extra-evidence"
+        extra_dir.mkdir()
+        (extra_dir / "path-B-run-1.txt").write_text("path B run 1 evidence\n", encoding="utf-8")
+        r6 = run_tool(dist, evidence, unit_report, lint_report, runner_log, head_commit,
+                      extra_evidence=["upgrade-paths=" + str(extra_dir)])
+        check(r6.returncode == 0, "R11 额外证据目录归档成功", f"rc={r6.returncode}")
+        archived = validation / "upgrade-paths" / "path-B-run-1.txt"
+        check(archived.is_file(), "R11 归档文件确实落在 validation 目录里", str(archived))
+        before = manifest_path.read_bytes()
+        r7 = run_tool(dist, evidence, unit_report, lint_report, runner_log, head_commit,
+                      extra_evidence=["upgrade-paths=" + str(tmp / "no-such-dir")])
+        after = manifest_path.read_bytes()
+        check(r7.returncode != 0, "R11 不存在的额外证据目录被拒", f"rc={r7.returncode}")
+        check(before == after, "R11 被拒时没有改动发行清单",
+              "清单未变" if before == after else "清单被改了！")
 
         passed = sum(1 for ok, _, _ in results if ok)
         for ok, name, detail in results:
