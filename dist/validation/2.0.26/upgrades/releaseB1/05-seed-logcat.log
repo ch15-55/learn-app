@@ -1,0 +1,3 @@
+--------- beginning of main
+10-25 01:53:38.475 24621 24641 I System.out: UPGRADE226_CAPTURE case=finalSC1 phase=failure-original-window tasks=77 attempts=5 sessions=1 versions=212 caseTasks=[upgrade226:finalSC1:done, upgrade226:finalSC1:draft, upgrade226:finalSC1:manual, upgrade226:finalSC1:quiz] caseBindings=[task-quiz:upgrade226:finalSC1:manual, task-quiz:upgrade226:finalSC1:draft, task-quiz:upgrade226:finalSC1:quiz] pid=24621
+10-25 01:55:01.447 24766 24786 I System.out: UPGRADE226_SEED case=releaseB1 priorTasks=77 protectedTasks=9 attempts=8 sessions=1 versions=224 files=4 clears=0 pid=24766

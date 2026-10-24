@@ -1,0 +1,8 @@
+--------- beginning of main
+10-25 01:58:38.098 20895 20895 I YanXuStartup: libraryReadyAtMs=5003098 libraryWorkMs=342 tasks=61
+10-25 01:58:38.635 20895 20895 I YanXuStartup: contentFrameAtMs=5003635
+10-25 01:58:38.635 20895 20895 I YanXuStartup: interactiveFrameAtMs=5003635
+10-25 01:58:38.884 20895 20929 I YanXuSchedule: result=APPLIED endAtMs=5003884 workMs=784 applyMs=38
+10-25 01:59:01.147 20995 21015 I System.out: UPGRADE226_CAPTURE case=releaseA2 phase=12-post-startup tasks=61 attempts=3 sessions=0 versions=153 caseTasks=[upgrade226:releaseA2:done, upgrade226:releaseA2:draft, upgrade226:releaseA2:manual, upgrade226:releaseA2:quiz] caseBindings=[task-quiz:upgrade226:releaseA2:manual, task-quiz:upgrade226:releaseA2:draft, task-quiz:upgrade226:releaseA2:quiz] pid=20995
+10-25 01:59:01.602 21055 21075 I System.out: UPGRADE226_CAPTURE case=releaseA2 phase=13-pre-readback tasks=61 attempts=3 sessions=0 versions=153 caseTasks=[upgrade226:releaseA2:done, upgrade226:releaseA2:draft, upgrade226:releaseA2:manual, upgrade226:releaseA2:quiz] caseBindings=[task-quiz:upgrade226:releaseA2:manual, task-quiz:upgrade226:releaseA2:draft, task-quiz:upgrade226:releaseA2:quiz] pid=21055
+10-25 01:59:01.938 21107 21127 I System.out: UPGRADE226_VERIFY case=releaseA2 protectedTasks=4/4 attempts=3/3 sessions=0/0 versions=15/15 files=2/2 negative=1/1

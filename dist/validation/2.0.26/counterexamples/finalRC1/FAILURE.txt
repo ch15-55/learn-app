@@ -1,0 +1,5 @@
+Exception: F:\学习app\build\startup-write-fix-20261024\run-upgrades-final.ps1:37
+Line |
+  37 |   if(!(IsPass $t)){throw "FAILED $case $name"}
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | FAILED finalRC1 02-prior-QuizRetryUi-full

@@ -1,0 +1,28 @@
+--------- beginning of main
+10-24 22:06:16.783  1059  1059 I System.out: Build.VERSION.CODENAME=REL
+10-24 22:10:07.855  6999  7022 I System.out: BUSY_PROFILE round=1 busyMs=134786 initMs=379 rolloverMs=72583 snap1Ms=93 planMs=61640 snap2Ms=91 tasks=957
+10-24 22:13:36.797  6999  7022 I System.out: BUSY_PROFILE round=2 busyMs=168806 initMs=890 rolloverMs=117606 snap1Ms=71 planMs=50119 snap2Ms=120 tasks=957
+10-24 22:16:59.022  6999  7020 I System.out: BUSY_PROFILE round=3 busyMs=164022 initMs=778 rolloverMs=110474 snap1Ms=74 planMs=52584 snap2Ms=112 tasks=957
+10-24 22:16:59.026  6999  7020 I System.out: BUSY_SUMMARY samples=3 minMs=134786 medianMs=164022 maxMs=168806
+10-24 22:16:59.027  6999  7020 I System.out: BUSY_PROFILE round=1 busyMs=134786 initMs=379 rolloverMs=72583 snap1Ms=93 planMs=61640 snap2Ms=91 tasks=957
+10-24 22:16:59.027  6999  7020 I System.out: BUSY_PROFILE round=2 busyMs=168806 initMs=890 rolloverMs=117606 snap1Ms=71 planMs=50119 snap2Ms=120 tasks=957
+10-24 22:16:59.027  6999  7020 I System.out: BUSY_PROFILE round=3 busyMs=164022 initMs=778 rolloverMs=110474 snap1Ms=74 planMs=52584 snap2Ms=112 tasks=957
+10-24 22:19:54.122  7954  7976 I System.out: FIXED_ARCHIVE sha256=bc185b822fc728dfd12c433b00e7793907ada07f73c58a882c8c25f266a1b22e bytes=7435401 tasks=967 rows=1952 textBytes=5191137 undoBytes=1562832
+10-24 22:22:33.909  7954  7976 I System.out: FIXED_STAGE round=1 initMs=901 rolloverMs=116116 planMs=42414 snapshotMs=75 fullReads=2435 idReads=0 versionWrites=2798
+10-24 22:25:30.659  7954  7976 I System.out: FIXED_STAGE round=2 initMs=919 rolloverMs=125346 planMs=50055 snapshotMs=117 fullReads=2435 idReads=0 versionWrites=2798
+10-24 22:28:28.115  7954  7976 I System.out: FIXED_STAGE round=3 initMs=1814 rolloverMs=129540 planMs=44730 snapshotMs=72 fullReads=2435 idReads=0 versionWrites=2798
+10-24 22:28:34.928  7954  7974 I System.out: RECORD_BATCH count=100 elapsedMs=6122 fullReads=100 idReads=0 versionWrites=200 initialTableTextBytes=5193637 fullReadRetainedTextLowerBound=519113700 targetReadTextBytes=0
+10-24 22:29:09.901  7954  7976 I System.out: RECORD_BATCH count=500 elapsedMs=33430 fullReads=500 idReads=0 versionWrites=1000 initialTableTextBytes=5203637 fullReadRetainedTextLowerBound=2595568500 targetReadTextBytes=0
+10-24 22:30:28.710  7954  7975 I System.out: RECORD_BATCH count=1000 elapsedMs=76448 fullReads=1000 idReads=0 versionWrites=2000 initialTableTextBytes=5216137 fullReadRetainedTextLowerBound=5191137000 targetReadTextBytes=0
+10-24 22:30:28.799  7954  7975 I System.out: RECORD_PLAN SEARCH TABLE StudyPlanVersion USING INDEX sqlite_autoindex_StudyPlanVersion_1 (id=?)
+10-24 22:30:34.660  8593  8648 I System.out: FIXED_ARCHIVE sha256=bc185b822fc728dfd12c433b00e7793907ada07f73c58a882c8c25f266a1b22e bytes=7435401 tasks=967 rows=1952 textBytes=5191137 undoBytes=1562832
+10-24 22:30:57.861  8593  8656 I System.out: FIXED_STAGE round=1 initMs=218 rolloverMs=20651 planMs=1664 snapshotMs=107 fullReads=27 idReads=2408 versionWrites=2798
+10-24 22:31:16.878  8593  8648 I System.out: FIXED_STAGE round=2 initMs=161 rolloverMs=16926 planMs=1571 snapshotMs=67 fullReads=27 idReads=2408 versionWrites=2798
+10-24 22:31:34.631  8593  8656 I System.out: FIXED_STAGE round=3 initMs=145 rolloverMs=15705 planMs=1486 snapshotMs=70 fullReads=27 idReads=2408 versionWrites=2798
+10-24 22:31:35.408  8593  8649 I System.out: RECORD_BATCH count=100 elapsedMs=219 fullReads=0 idReads=100 versionWrites=200 initialTableTextBytes=5193637 fullReadRetainedTextLowerBound=0 targetReadTextBytes=2500
+10-24 22:31:37.708  8593  8656 I System.out: RECORD_BATCH count=500 elapsedMs=991 fullReads=0 idReads=500 versionWrites=1000 initialTableTextBytes=5203637 fullReadRetainedTextLowerBound=0 targetReadTextBytes=12500
+10-24 22:31:41.760  8593  8656 I System.out: RECORD_BATCH count=1000 elapsedMs=1950 fullReads=0 idReads=1000 versionWrites=2000 initialTableTextBytes=5216137 fullReadRetainedTextLowerBound=0 targetReadTextBytes=25000
+10-24 22:31:41.852  8593  8656 I System.out: RECORD_PLAN SEARCH TABLE StudyPlanVersion USING INDEX sqlite_autoindex_StudyPlanVersion_1 (id=?)
+10-24 22:31:43.071  9121  9153 I System.out: RECORD_CONTRACT read=9 expected=9 missing=0 plan=SEARCH TABLE StudyPlanVersion USING INDEX sqlite_autoindex_StudyPlanVersion_1 (id=?)
+10-24 23:06:06.173 11676 11731 I System.out: RESPONSE_BASELINE draftBlockedAtLeastMs=3000 tasks=957
+10-24 23:06:08.462 11676 11736 I System.out: RESPONSE_BASELINE draftPersistedMs=5301

@@ -1,0 +1,83 @@
+--------- beginning of main
+10-25 01:57:20.300 26483 26483 I YanXuStartup: libraryReadyAtMs=13898300 libraryWorkMs=345 tasks=89
+10-25 01:57:20.803 26483 26483 I YanXuStartup: contentFrameAtMs=13898803
+10-25 01:57:20.803 26483 26483 I YanXuStartup: interactiveFrameAtMs=13898803
+10-25 01:57:21.266 26483 26513 I YanXuSchedule: result=APPLIED endAtMs=13899266 workMs=713 applyMs=44
+10-25 01:57:42.939 26574 26594 I System.out: UPGRADE226_CAPTURE case=releaseB3 phase=12-post-startup tasks=89 attempts=14 sessions=1 versions=251 caseTasks=[upgrade226:releaseB3:done, upgrade226:releaseB3:draft, upgrade226:releaseB3:manual, upgrade226:releaseB3:quiz] caseBindings=[task-quiz:upgrade226:releaseB3:manual, task-quiz:upgrade226:releaseB3:draft, task-quiz:upgrade226:releaseB3:quiz] pid=26574
+10-25 01:57:43.392 26633 26653 I System.out: UPGRADE226_CAPTURE case=releaseB3 phase=13-pre-readback tasks=89 attempts=14 sessions=1 versions=251 caseTasks=[upgrade226:releaseB3:done, upgrade226:releaseB3:draft, upgrade226:releaseB3:manual, upgrade226:releaseB3:quiz] caseBindings=[task-quiz:upgrade226:releaseB3:manual, task-quiz:upgrade226:releaseB3:draft, task-quiz:upgrade226:releaseB3:quiz] pid=26633
+10-25 01:57:43.724 26684 26704 I System.out: UPGRADE226_VERIFY case=releaseB3 protectedTasks=17/17 attempts=14/14 sessions=1/1 versions=129/129 files=8/8 negative=1/1
+10-25 01:57:46.935 26794 26794 I YanXuStartup: libraryReadyAtMs=13924935 libraryWorkMs=1028 tasks=74
+10-25 01:57:47.115 26794 26794 I YanXuStartup: contentFrameAtMs=13925115
+10-25 01:57:47.115 26794 26794 I YanXuStartup: interactiveFrameAtMs=13925115
+10-25 01:57:47.580 26794 26845 I YanXuSchedule: result=APPLIED endAtMs=13925580 workMs=643 applyMs=37
+10-25 01:57:57.617 26916 26916 I YanXuStartup: libraryReadyAtMs=13935617 libraryWorkMs=1030 tasks=74
+10-25 01:57:57.798 26916 26916 I YanXuStartup: contentFrameAtMs=13935798
+10-25 01:57:57.798 26916 26916 I YanXuStartup: interactiveFrameAtMs=13935798
+10-25 01:57:58.286 26916 26966 I YanXuSchedule: result=APPLIED endAtMs=13936286 workMs=667 applyMs=29
+10-25 01:58:05.473 27038 27038 I YanXuStartup: libraryReadyAtMs=13943473 libraryWorkMs=385 tasks=74
+10-25 01:58:05.809 27038 27038 I YanXuStartup: contentFrameAtMs=13943809
+10-25 01:58:05.809 27038 27038 I YanXuStartup: interactiveFrameAtMs=13943809
+10-25 01:58:06.377 27038 27087 I YanXuSchedule: result=APPLIED endAtMs=13944377 workMs=902 applyMs=30
+10-25 01:58:19.321 27138 27162 I System.out: [next20] 走通 20/20
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-006#0#1 → 2026-10-28 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-008#0#1 → 2026-10-28 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] cs-097#0#1 → 2026-10-29 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] cs-118#0#1 → 2026-10-29 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-009#0#1 → 2026-10-30 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-010#0#1 → 2026-10-30 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-057#0#1 → 2026-10-30 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] cs-119#0#1 → 2026-11-02 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-011#0#1 → 2026-11-03 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-049#0#1 → 2026-11-03 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] cs-083#0#1 → 2026-11-04 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-012#0#1 → 2026-11-05 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-050#0#1 → 2026-11-05 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-058#0#1 → 2026-11-05 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] cs-098#0#1 → 2026-11-06 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-013#0#1 → 2026-11-09 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] math-059#0#1 → 2026-11-09 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] cs-084#0#1 → 2026-11-10 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] cs-112#0#1 → 2026-11-10 · 5 题 · 80% · 错题已记
+10-25 01:58:19.321 27138 27162 I System.out: [next20] cs-120#0#1 → 2026-11-10 · 5 题 · 80% · 错题已记
+10-25 01:58:22.233 27202 27202 I YanXuStartup: libraryReadyAtMs=13960233 libraryWorkMs=1058 tasks=74
+10-25 01:58:22.426 27202 27202 I YanXuStartup: contentFrameAtMs=13960426
+10-25 01:58:22.426 27202 27202 I YanXuStartup: interactiveFrameAtMs=13960426
+10-25 01:58:22.925 27202 27230 I YanXuSchedule: result=STALE endAtMs=13960925 workMs=690 applyMs=201
+10-25 01:58:23.667 27202 27249 I YanXuSchedule: result=STALE endAtMs=13961667 workMs=709 applyMs=71
+10-25 01:58:24.411 27202 27231 I YanXuSchedule: result=STALE endAtMs=13962410 workMs=706 applyMs=23
+10-25 01:58:25.351 27202 27251 I YanXuSchedule: result=STALE endAtMs=13963351 workMs=859 applyMs=70
+10-25 01:58:25.919 27202 27230 I YanXuSchedule: result=STALE endAtMs=13963919 workMs=528 applyMs=14
+10-25 01:58:26.707 27202 27251 I YanXuSchedule: result=STALE endAtMs=13964707 workMs=750 applyMs=17
+10-25 01:58:27.517 27202 27251 I YanXuSchedule: result=STALE endAtMs=13965517 workMs=763 applyMs=12
+10-25 01:58:28.123 27202 27249 I YanXuSchedule: result=STALE endAtMs=13966123 workMs=562 applyMs=20
+10-25 01:58:28.704 27202 27249 I YanXuSchedule: result=STALE endAtMs=13966704 workMs=524 applyMs=10
+10-25 01:58:29.430 27202 27251 I YanXuSchedule: result=APPLIED endAtMs=13967430 workMs=711 applyMs=51
+10-25 01:58:34.168 27357 27357 I YanXuStartup: libraryReadyAtMs=13972168 libraryWorkMs=542 tasks=1
+10-25 01:58:34.470 27357 27357 I YanXuStartup: contentFrameAtMs=13972470
+10-25 01:58:34.470 27357 27357 I YanXuStartup: interactiveFrameAtMs=13972470
+10-25 01:58:35.283 27357 27407 I YanXuSchedule: result=APPLIED endAtMs=13973282 workMs=604 applyMs=76
+10-25 01:58:40.769 27357 27357 I YanXuStartup: libraryReadyAtMs=13978769 libraryWorkMs=97 tasks=1
+10-25 01:58:41.210 27357 27357 I YanXuStartup: contentFrameAtMs=13979210
+10-25 01:58:41.210 27357 27357 I YanXuStartup: interactiveFrameAtMs=13979210
+10-25 01:58:41.473 27357 27412 I YanXuSchedule: result=STALE endAtMs=13979473 workMs=701 applyMs=3
+10-25 01:58:41.989 27357 27412 I YanXuSchedule: result=APPLIED endAtMs=13979989 workMs=498 applyMs=50
+10-25 01:58:43.231 27357 27357 I YanXuStartup: contentFrameAtMs=13981231
+10-25 01:58:43.231 27357 27357 I YanXuStartup: interactiveFrameAtMs=13981231
+10-25 01:58:43.893 27357 27391 I YanXuSchedule: result=APPLIED endAtMs=13981893 workMs=678 applyMs=45
+10-25 01:58:44.168 27357 27357 I YanXuStartup: libraryReadyAtMs=13982167 libraryWorkMs=78 tasks=1
+10-25 01:58:44.545 27357 27357 I YanXuStartup: contentFrameAtMs=13982545
+10-25 01:58:44.545 27357 27357 I YanXuStartup: interactiveFrameAtMs=13982545
+10-25 01:58:44.762 27357 27412 I YanXuSchedule: result=STALE endAtMs=13982762 workMs=582 applyMs=5
+10-25 01:58:45.152 27357 27407 I YanXuSchedule: result=APPLIED endAtMs=13983152 workMs=375 applyMs=52
+10-25 01:58:46.402 27357 27357 I YanXuStartup: contentFrameAtMs=13984402
+10-25 01:58:46.402 27357 27357 I YanXuStartup: interactiveFrameAtMs=13984402
+10-25 01:58:47.046 27357 27390 I YanXuSchedule: result=STALE endAtMs=13985046 workMs=659 applyMs=22
+10-25 01:58:47.334 27357 27357 I YanXuStartup: libraryReadyAtMs=13985334 libraryWorkMs=77 tasks=1
+10-25 01:58:47.736 27357 27357 I YanXuStartup: contentFrameAtMs=13985736
+10-25 01:58:47.736 27357 27357 I YanXuStartup: interactiveFrameAtMs=13985736
+10-25 01:58:47.814 27357 27390 I YanXuSchedule: result=STALE endAtMs=13985814 workMs=478 applyMs=24
+10-25 01:58:48.148 27357 27409 I YanXuSchedule: result=APPLIED endAtMs=13986148 workMs=329 applyMs=36
+10-25 01:58:50.664 27357 27357 I YanXuStartup: contentFrameAtMs=13988664
+10-25 01:58:50.665 27357 27357 I YanXuStartup: interactiveFrameAtMs=13988665
+10-25 01:58:53.740 27614 27636 I System.out: UPGRADE226_SEED case=releaseC1 priorTasks=75 protectedTasks=5 attempts=5 sessions=1 versions=189 files=2 clears=0 pid=27614
+10-25 01:58:54.185 27676 27697 I System.out: UPGRADE226_CAPTURE case=releaseC1 phase=06-post-seed tasks=79 attempts=5 sessions=1 versions=189 caseTasks=[upgrade226:releaseC1:done, upgrade226:releaseC1:draft, upgrade226:releaseC1:manual, upgrade226:releaseC1:quiz] caseBindings=[task-quiz:upgrade226:releaseC1:draft, task-quiz:upgrade226:releaseC1:quiz] pid=27676

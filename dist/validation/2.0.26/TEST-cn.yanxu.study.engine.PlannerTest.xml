@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.PlannerTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-10-24T17:35:26" hostname="LEADER" time="0.168">
+  <properties/>
+  <testcase name="repeatsIncreaseAndFailureResetsInterval" classname="cn.yanxu.study.engine.PlannerTest" time="0.001"/>
+  <testcase name="mergingAvailabilityDoesNotDoubleBook" classname="cn.yanxu.study.engine.PlannerTest" time="0.0"/>
+  <testcase name="avoidsCoursesAndSplitsIntoAvailableWindows" classname="cn.yanxu.study.engine.PlannerTest" time="0.001"/>
+  <testcase name="independenceRequiredForMastery" classname="cn.yanxu.study.engine.PlannerTest" time="0.0"/>
+  <testcase name="aLongerAvailableWindowIsNotCappedAtTheOld180Minutes" classname="cn.yanxu.study.engine.PlannerTest" time="0.0"/>
+  <testcase name="phaseRequiresRealCoverage" classname="cn.yanxu.study.engine.PlannerTest" time="0.0"/>
+  <testcase name="graphRejectsMissingReferencesAndCycles" classname="cn.yanxu.study.engine.PlannerTest" time="0.0"/>
+  <testcase name="calendarBoundariesAndTimezoneIndependentDates" classname="cn.yanxu.study.engine.PlannerTest" time="0.002"/>
+  <testcase name="deterministicBudgetAndNoOverlap" classname="cn.yanxu.study.engine.PlannerTest" time="0.005"/>
+  <testcase name="diagnosticWeaknessDoesNotBecomeRealLearningEvidence" classname="cn.yanxu.study.engine.PlannerTest" time="0.001"/>
+  <testcase name="noAutomaticIncreaseWithoutConsentAndEvidence" classname="cn.yanxu.study.engine.PlannerTest" time="0.0"/>
+  <testcase name="noTasksOnRestDays" classname="cn.yanxu.study.engine.PlannerTest" time="0.0"/>
+  <testcase name="repeatedRecalculationDoesNotDuplicate" classname="cn.yanxu.study.engine.PlannerTest" time="0.002"/>
+  <testcase name="oddEvenAndExactCourseDates" classname="cn.yanxu.study.engine.PlannerTest" time="0.001"/>
+  <testcase name="weakReviewGetsBudgetBeforeNewLearning" classname="cn.yanxu.study.engine.PlannerTest" time="0.003"/>
+  <testcase name="rollingWeekContinuesAfterPreviouslyScheduledPrerequisites" classname="cn.yanxu.study.engine.PlannerTest" time="0.148"/>
+  <testcase name="cppIsNoLongerASeparateMainSubject" classname="cn.yanxu.study.engine.PlannerTest" time="0.001"/>
+  <testcase name="repeatedSameDayPracticeDoesNotIncreaseReviewStage" classname="cn.yanxu.study.engine.PlannerTest" time="0.0"/>
+  <testcase name="politicsIsNotScheduledByTheNearRangePlan" classname="cn.yanxu.study.engine.PlannerTest" time="0.001"/>
+  <testcase name="realCoverageUnlocksAdvancedTaskTemplates" classname="cn.yanxu.study.engine.PlannerTest" time="0.001"/>
+  <testcase name="existingAssignmentsAndTasksArePreserved" classname="cn.yanxu.study.engine.PlannerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -27,6 +27,7 @@ App 工具显示共享检出的其他聊天均 idle；原产品归属线已发�
 | requirements/evidence/1.7.13-quiz-coverage.json | 本中心线 | 既有生成器的当前题卷索引派生产物，非历史验收结论 |
 | app/src/test/java/cn/yanxu/study/engine/QuizVolumeCoverageTest.kt | 本中心线 | 全身份集合复算，基础门不变 |
 | app/build.gradle.kts、VERSIONING.md、README.md、dist/ | 本中心线 | 候选冻结后按实际验收更新；保留 2.0.25 |
+| requirements/history/version-history-2.0.23.md、requirements/history/version-history-2.0.22.md | 本中心线 | 按常驻规则原文归档较早正式版本，不修改历史结论 |
 
 本轮独占新 AVD `yanxu-startup-write-fix-20261024`，端口 5590，API33/x86_64、4 核、1536 MB、Asia/Shanghai。其他 AVD 不操作。
 2026-10-25：另建专用干净升级夹具AVD `yanxu-upgrade-a-20261025`，端口5592，同规格；仅A路径重置此专用夹具。

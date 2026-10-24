@@ -1,0 +1,21 @@
+test_consistent_positive_fixture (__main__.ReviewEvidenceTest.test_consistent_positive_fixture) ... ok
+test_duplicate_output_not_counted_twice (__main__.ReviewEvidenceTest.test_duplicate_output_not_counted_twice) ... ok
+test_failed_run_cannot_be_counted_as_green (__main__.ReviewEvidenceTest.test_failed_run_cannot_be_counted_as_green) ... ok
+test_incomplete_log_not_green (__main__.ReviewEvidenceTest.test_incomplete_log_not_green) ... ok
+test_instrumentation_error_and_summary_deduplicated (__main__.ReviewEvidenceTest.test_instrumentation_error_and_summary_deduplicated) ... ok
+test_nested_suites_not_double_counted (__main__.ReviewEvidenceTest.test_nested_suites_not_double_counted) ... ok
+test_ok_after_error_is_not_green (__main__.ReviewEvidenceTest.test_ok_after_error_is_not_green) ... ok
+test_output_escape_rejected (__main__.ReviewEvidenceTest.test_output_escape_rejected) ... ok
+test_previous_release_must_differ (__main__.ReviewEvidenceTest.test_previous_release_must_differ) ... ok
+test_provenance_conflict_detected (__main__.ReviewEvidenceTest.test_provenance_conflict_detected) ... ok
+test_signature_false_is_false (__main__.ReviewEvidenceTest.test_signature_false_is_false) ... ok
+test_supplemental_failure_not_added_to_release_denominator (__main__.ReviewEvidenceTest.test_supplemental_failure_not_added_to_release_denominator) ... ok
+test_unit_declared_count_does_not_hide_missing_case (__main__.ReviewEvidenceTest.test_unit_declared_count_does_not_hide_missing_case) ... ok
+test_unit_failure_nodes_are_checked (__main__.ReviewEvidenceTest.test_unit_failure_nodes_are_checked) ... ok
+test_wrong_apk_hash_rejected (__main__.ReviewEvidenceTest.test_wrong_apk_hash_rejected) ... ok
+test_wrong_device_identity_rejected (__main__.ReviewEvidenceTest.test_wrong_device_identity_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.208s
+
+OK

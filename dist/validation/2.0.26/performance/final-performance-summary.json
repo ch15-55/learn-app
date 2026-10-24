@@ -1,0 +1,166 @@
+{
+  "completeStartups": 3,
+  "expectedStartups": 3,
+  "censoredStartups": 0,
+  "coldArchiveBefore": {
+    "sha256": "bbeef973e15b3a20b57c185d1462d71f4d4b7e9d966730b5bbde3319a4baa9e8",
+    "bytes": "7637356",
+    "tasks": "969",
+    "rows": "1956",
+    "textBytes": "5380224"
+  },
+  "coldArchiveAfter": {
+    "sha256": "bbeef973e15b3a20b57c185d1462d71f4d4b7e9d966730b5bbde3319a4baa9e8",
+    "bytes": "7637356",
+    "tasks": "969",
+    "rows": "1956",
+    "textBytes": "5380224"
+  },
+  "coldArchiveIdentical": true,
+  "fixedArchive": {
+    "sha256": "bc185b822fc728dfd12c433b00e7793907ada07f73c58a882c8c25f266a1b22e",
+    "tasks": "967",
+    "rows": "1952"
+  },
+  "fixedFlows": [
+    {
+      "round": "1",
+      "libraryReadyWorkMs": "188",
+      "backgroundMs": "7044",
+      "mainFullReads": "6",
+      "mainIdReads": "15",
+      "unchangedPolls": "20",
+      "pollMaxMs": "172",
+      "projections": "1"
+    },
+    {
+      "round": "2",
+      "libraryReadyWorkMs": "151",
+      "backgroundMs": "6084",
+      "mainFullReads": "6",
+      "mainIdReads": "15",
+      "unchangedPolls": "20",
+      "pollMaxMs": "192",
+      "projections": "1"
+    },
+    {
+      "round": "3",
+      "libraryReadyWorkMs": "145",
+      "backgroundMs": "5698",
+      "mainFullReads": "6",
+      "mainIdReads": "15",
+      "unchangedPolls": "20",
+      "pollMaxMs": "190",
+      "projections": "1"
+    }
+  ],
+  "startups": [
+    {
+      "round": 1,
+      "platformTotalTimeMs": 563,
+      "libraryWorkMs": 685,
+      "contentFrameObservedMs": 1502,
+      "interactiveFrameObservedMs": 1502,
+      "backgroundFinishedMs": 2735,
+      "backgroundWorkMs": 1692,
+      "applyMs": 203
+    },
+    {
+      "round": 2,
+      "platformTotalTimeMs": 522,
+      "libraryWorkMs": 691,
+      "contentFrameObservedMs": 1488,
+      "interactiveFrameObservedMs": 1488,
+      "backgroundFinishedMs": 2857,
+      "backgroundWorkMs": 1831,
+      "applyMs": 115
+    },
+    {
+      "round": 3,
+      "platformTotalTimeMs": 577,
+      "libraryWorkMs": 726,
+      "contentFrameObservedMs": 1546,
+      "interactiveFrameObservedMs": 1546,
+      "backgroundFinishedMs": 2498,
+      "backgroundWorkMs": 1394,
+      "applyMs": 96
+    }
+  ],
+  "response": {
+    "noteMs": "87",
+    "draftMs": "94",
+    "quizDuplicateReadbackMs": "999",
+    "timerFirstSeconds": "5",
+    "timerFinalSeconds": "6",
+    "heartbeatAdvanceMs": "1054",
+    "tasks": "969"
+  },
+  "responseRepeat": {
+    "noteMs": "101",
+    "draftMs": "68",
+    "quizDuplicateReadbackMs": "894",
+    "timerFirstSeconds": "5",
+    "timerFinalSeconds": "6",
+    "heartbeatAdvanceMs": "1011",
+    "tasks": "969"
+  },
+  "forceStopReadback": {
+    "tasks": "2/2",
+    "sessions": "2/2",
+    "attempts": "1/1",
+    "notes": "1/1"
+  },
+  "foreground": {
+    "initialProjections": "1",
+    "afterPolls": "2",
+    "boundaryCrossed": "true",
+    "boundary": "2026-10-25T02:07",
+    "manualRequests": "16",
+    "realPolls": "2",
+    "foregrounds": "2",
+    "afterWindow": "3"
+  },
+  "otherStartupSamples": {
+    "initial": {
+      "complete": 3,
+      "before": {
+        "sha256": "b6dd307474af79c6627fcc76c6f7e7ed8c2e18c68894968c5c442ee443af928e",
+        "bytes": "7637041",
+        "tasks": "969",
+        "rows": "1955",
+        "textBytes": "5380086"
+      },
+      "after": {
+        "sha256": "cd81e1470bf413a0752f77ad81714b77bba025f2f7676f5b72e1f9ed7bf1c94c",
+        "bytes": "7637356",
+        "tasks": "969",
+        "rows": "1956",
+        "textBytes": "5380224"
+      },
+      "change": "one legitimate quiz-miss:response-b record, 138 bytes"
+    },
+    "afterWindowReplan": {
+      "complete": 3,
+      "before": {
+        "sha256": "808e1ede1a8b99c3799d0f1df5c5cee198263514dda46ca8db1a25256d20cd34",
+        "bytes": "7345558",
+        "tasks": "735",
+        "rows": "2286",
+        "textBytes": "5387893"
+      },
+      "after": {
+        "sha256": "808e1ede1a8b99c3799d0f1df5c5cee198263514dda46ca8db1a25256d20cd34",
+        "bytes": "7345558",
+        "tasks": "735",
+        "rows": "2286",
+        "textBytes": "5387893"
+      },
+      "scope": "not used for original-archive speed comparison"
+    }
+  },
+  "selftest": {
+    "positive": 1,
+    "negative": 1
+  },
+  "scope": "Owned API33 emulator; frame observations include adb overhead and are upper bounds, no UI polling. Fixed business clock in pipeline tests only. No p95 or physical-device extrapolation."
+}

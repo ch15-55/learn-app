@@ -1,0 +1,56 @@
+{
+  "fromVersion": "2.0.25 / versionCode 68",
+  "fromSha256": "b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255",
+  "toSha256": "8a3340d58d8c95d5132f2ec80519f2eed02cd7d71d2e3545734057532306f90a",
+  "installCommand": "adb -s <owned-emulator> install -r -d <frozen-candidate.apk>",
+  "device": "A=emulator-5592, B/C=emulator-5590",
+  "firstInstallTimeBefore": "2026-10-25 00:57:21",
+  "firstInstallTimeAfter": "2026-10-25 00:57:21",
+  "dataChecks": [
+    {
+      "name": "releaseA1: exact task/score/session/bookmark/draft/undo/JPEG/PDF and missing-score negative control",
+      "passed": true,
+      "evidence": "upgrades/releaseA1/14-readback.txt"
+    },
+    {
+      "name": "releaseA2: exact task/score/session/bookmark/draft/undo/JPEG/PDF and missing-score negative control",
+      "passed": true,
+      "evidence": "upgrades/releaseA2/14-readback.txt"
+    },
+    {
+      "name": "releaseA3: exact task/score/session/bookmark/draft/undo/JPEG/PDF and missing-score negative control",
+      "passed": true,
+      "evidence": "upgrades/releaseA3/14-readback.txt"
+    },
+    {
+      "name": "releaseB1: exact task/score/session/bookmark/draft/undo/JPEG/PDF and missing-score negative control",
+      "passed": true,
+      "evidence": "upgrades/releaseB1/14-readback.txt"
+    },
+    {
+      "name": "releaseB2: exact task/score/session/bookmark/draft/undo/JPEG/PDF and missing-score negative control",
+      "passed": true,
+      "evidence": "upgrades/releaseB2/14-readback.txt"
+    },
+    {
+      "name": "releaseB3: exact task/score/session/bookmark/draft/undo/JPEG/PDF and missing-score negative control",
+      "passed": true,
+      "evidence": "upgrades/releaseB3/14-readback.txt"
+    },
+    {
+      "name": "releaseC1: exact task/score/session/bookmark/draft/undo/JPEG/PDF and missing-score negative control",
+      "passed": true,
+      "evidence": "upgrades/releaseC1/14-readback.txt"
+    },
+    {
+      "name": "releaseC2: exact task/score/session/bookmark/draft/undo/JPEG/PDF and missing-score negative control",
+      "passed": true,
+      "evidence": "upgrades/releaseC2/14-readback.txt"
+    },
+    {
+      "name": "releaseC3: exact task/score/session/bookmark/draft/undo/JPEG/PDF and missing-score negative control",
+      "passed": true,
+      "evidence": "upgrades/releaseC3/14-readback.txt"
+    }
+  ]
+}

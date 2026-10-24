@@ -1,0 +1,37 @@
+[PASS] 正例-分套件设备证据
+[PASS] 正例-进程重启阶段
+[PASS] 正例-覆盖升级证据
+[PASS] 反例-原始输出缺失
+[PASS] 反例-候选包哈希不符
+[PASS] 反例-设备 base.apk 摘要不符
+[PASS] 反例-输出里有失败标记
+[PASS] 反例-输出里没有 OK(n tests)
+[PASS] 反例-杀进程前后 PID 相同
+[PASS] 反例-没有宿主机 force-stop
+[PASS] 反例-缺覆盖升级证据
+[PASS] 反例-升级后数据核对失败
+[PASS] 反例-升级用了 uninstall
+[PASS] 反例-安装时间变了不是覆盖升级
+[PASS] 正例-失败套件带对照证据被登记而非放行
+[PASS] 反例-登记失败但没有对照证据
+[PASS] 反例-登记的失败用例未被对照覆盖
+[PASS] 正例-对照失败更多也接受（夹具更不稳）
+[PASS] 反例-对照证据与候选包是同一个包
+[PASS] 正例-JVM 单测结果
+[PASS] 反例-单测有失败
+[PASS] 正例-lint 无 error
+[PASS] 反例-lint 有 error
+[PASS] 正例-v1 为 true 时标记为真
+[PASS] 反例-v1 行写 false 时不能记成已签名
+[PASS] 反例-缺 v1 行记为 false
+[PASS] 正例-不同包升级指向上一版
+[PASS] 正例-同包重复发行不自指且历史去重
+[PASS] 反例-清单已自指时修回真实上一版
+[PASS] 反例-没有上一版证据时不编造
+[PASS] 正例-题库变动声明为 true
+[PASS] 正例-题库变动声明为 false
+[PASS] 反例-缺少题库变动声明
+[PASS] 反例-题库变动声明不是布尔
+[PASS] 正例-真实模型范围只声明本门禁没调用
+[PASS] 反例-真实模型范围不写死旧功能清单
+cases=36 passed=36 failed=0

@@ -1,0 +1,7 @@
+--------- beginning of main
+10-25 02:03:28.541 30863 30863 I YanXuStartup: libraryReadyAtMs=14266541 libraryWorkMs=341 tasks=77
+10-25 02:03:29.003 30863 30863 I YanXuStartup: contentFrameAtMs=14267003
+10-25 02:03:29.003 30863 30863 I YanXuStartup: interactiveFrameAtMs=14267003
+10-25 02:03:29.472 30863 30898 I YanXuSchedule: result=APPLIED endAtMs=14267472 workMs=734 applyMs=42
+10-25 02:03:51.010 30954 30975 I System.out: UPGRADE226_CAPTURE case=releaseC3 phase=12-post-startup tasks=77 attempts=5 sessions=1 versions=212 caseTasks=[upgrade226:releaseC3:done, upgrade226:releaseC3:draft, upgrade226:releaseC3:manual, upgrade226:releaseC3:quiz] caseBindings=[task-quiz:upgrade226:releaseC3:manual, task-quiz:upgrade226:releaseC3:draft, task-quiz:upgrade226:releaseC3:quiz] pid=30954
+10-25 02:03:51.465 31014 31034 I System.out: UPGRADE226_CAPTURE case=releaseC3 phase=13-pre-readback tasks=77 attempts=5 sessions=1 versions=212 caseTasks=[upgrade226:releaseC3:done, upgrade226:releaseC3:draft, upgrade226:releaseC3:manual, upgrade226:releaseC3:quiz] caseBindings=[task-quiz:upgrade226:releaseC3:manual, task-quiz:upgrade226:releaseC3:draft, task-quiz:upgrade226:releaseC3:quiz] pid=31014

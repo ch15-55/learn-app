@@ -1,0 +1,269 @@
+{
+  "suitesRead": 52,
+  "suitesExpected": 52,
+  "missing": 0,
+  "tests": 98,
+  "failed": 0,
+  "items": [
+    {
+      "file": "device-Archive-after-startups.json",
+      "suite": "cn.yanxu.study.StartupWritePerformanceDeviceTest#installedArchiveFingerprint",
+      "tests": 1
+    },
+    {
+      "file": "device-Archive-before-startups.json",
+      "suite": "cn.yanxu.study.StartupWritePerformanceDeviceTest#installedArchiveFingerprint",
+      "tests": 1
+    },
+    {
+      "file": "device-Archive-large-after.json",
+      "suite": "cn.yanxu.study.StartupWritePerformanceDeviceTest#installedArchiveFingerprint",
+      "tests": 1
+    },
+    {
+      "file": "device-Archive-large-before.json",
+      "suite": "cn.yanxu.study.StartupWritePerformanceDeviceTest#installedArchiveFingerprint",
+      "tests": 1
+    },
+    {
+      "file": "device-Archive-stable-after.json",
+      "suite": "cn.yanxu.study.StartupWritePerformanceDeviceTest#installedArchiveFingerprint",
+      "tests": 1
+    },
+    {
+      "file": "device-Archive-stable-before.json",
+      "suite": "cn.yanxu.study.StartupWritePerformanceDeviceTest#installedArchiveFingerprint",
+      "tests": 1
+    },
+    {
+      "file": "device-BackgroundFlow-fixed-rounds3.json",
+      "suite": "cn.yanxu.study.StartupWritePerformanceDeviceTest#backgroundFlowUsesTheSameArchiveAndCoalescesUnchangedPolls",
+      "tests": 1
+    },
+    {
+      "file": "device-BackgroundWrite-live-kill-read.json",
+      "suite": "cn.yanxu.study.BackgroundWriteResponseDeviceTest#forceStopReadsTheSameSavedIdentities",
+      "tests": 1
+    },
+    {
+      "file": "device-BackgroundWriteResponse-r2-live-read.json",
+      "suite": "cn.yanxu.study.BackgroundWriteResponseDeviceTest#forceStopReadsTheSameSavedIdentities",
+      "tests": 1
+    },
+    {
+      "file": "device-BackgroundWriteResponse-r2.json",
+      "suite": "cn.yanxu.study.BackgroundWriteResponseDeviceTest#fullArchiveWritesAreReadBackDuringAnActualReplan",
+      "tests": 1
+    },
+    {
+      "file": "device-BackgroundWriteResponse-read.json",
+      "suite": "cn.yanxu.study.BackgroundWriteResponseDeviceTest#forceStopReadsTheSameSavedIdentities",
+      "tests": 1
+    },
+    {
+      "file": "device-BackgroundWriteResponse.json",
+      "suite": "cn.yanxu.study.BackgroundWriteResponseDeviceTest#fullArchiveWritesAreReadBackDuringAnActualReplan",
+      "tests": 1
+    },
+    {
+      "file": "device-BatchQuiz-exercise.json",
+      "suite": "cn.yanxu.study.BatchQuizClosureDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-BatchQuiz-live-kill-read.json",
+      "suite": "cn.yanxu.study.BatchQuizClosureDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-BatchQuiz-read.json",
+      "suite": "cn.yanxu.study.BatchQuizClosureDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-BookEntryDeviceTest.json",
+      "suite": "cn.yanxu.study.BookEntryDeviceTest",
+      "tests": 2
+    },
+    {
+      "file": "device-DailyUseCompletionDeviceTest.json",
+      "suite": "cn.yanxu.study.DailyUseCompletionDeviceTest",
+      "tests": 4
+    },
+    {
+      "file": "device-DailyUseRestoreRotationDeviceTest.json",
+      "suite": "cn.yanxu.study.DailyUseRestoreRotationDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-DailyUseRestoreZipDeviceTest.json",
+      "suite": "cn.yanxu.study.DailyUseRestoreZipDeviceTest",
+      "tests": 4
+    },
+    {
+      "file": "device-DailyUseTimerServiceDeviceTest.json",
+      "suite": "cn.yanxu.study.DailyUseTimerServiceDeviceTest",
+      "tests": 3
+    },
+    {
+      "file": "device-ExamFocusDeviceTest.json",
+      "suite": "cn.yanxu.study.ExamFocusDeviceTest",
+      "tests": 3
+    },
+    {
+      "file": "device-Foreground-real-polls.json",
+      "suite": "cn.yanxu.study.ForegroundScheduleDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-LegacySeed-candidate.json",
+      "suite": "cn.yanxu.study.Upgrade220SeedTest",
+      "tests": 1
+    },
+    {
+      "file": "device-LiveScheduleDeviceTest.json",
+      "suite": "cn.yanxu.study.LiveScheduleDeviceTest",
+      "tests": 7
+    },
+    {
+      "file": "device-NavigationTest.json",
+      "suite": "cn.yanxu.study.NavigationTest",
+      "tests": 1
+    },
+    {
+      "file": "device-Next20FoundationQuizClosureDeviceTest.json",
+      "suite": "cn.yanxu.study.Next20FoundationQuizClosureDeviceTest",
+      "tests": 3
+    },
+    {
+      "file": "device-Next20FoundationQuizUiDeviceTest.json",
+      "suite": "cn.yanxu.study.Next20FoundationQuizUiDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-QuizRetryClosureTest.json",
+      "suite": "cn.yanxu.study.QuizRetryClosureTest",
+      "tests": 9
+    },
+    {
+      "file": "device-QuizRetryUi-full.json",
+      "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-QuizRetryUi-read.json",
+      "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-QuizRetryUi-seed.json",
+      "suite": "cn.yanxu.study.QuizRetryUiDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-RecordLookupDeviceTest.json",
+      "suite": "cn.yanxu.study.RecordLookupDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-RestoreFailureUiDeviceTest.json",
+      "suite": "cn.yanxu.study.RestoreFailureUiDeviceTest",
+      "tests": 2
+    },
+    {
+      "file": "device-ScheduleRefreshDeviceTest.json",
+      "suite": "cn.yanxu.study.ScheduleRefreshDeviceTest",
+      "tests": 8
+    },
+    {
+      "file": "device-StartupProfile-rounds3.json",
+      "suite": "cn.yanxu.study.StartupBusyProfileDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-TaskQuizDeviceTest.json",
+      "suite": "cn.yanxu.study.TaskQuizDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-upgrade-releaseA1.json",
+      "suite": "Upgrade226ArchiveDeviceTest#verifyRetainedArchiveAfterUpgrade",
+      "tests": 1
+    },
+    {
+      "file": "device-upgrade-releaseA2.json",
+      "suite": "Upgrade226ArchiveDeviceTest#verifyRetainedArchiveAfterUpgrade",
+      "tests": 1
+    },
+    {
+      "file": "device-upgrade-releaseA3.json",
+      "suite": "Upgrade226ArchiveDeviceTest#verifyRetainedArchiveAfterUpgrade",
+      "tests": 1
+    },
+    {
+      "file": "device-upgrade-releaseB1.json",
+      "suite": "Upgrade226ArchiveDeviceTest#verifyRetainedArchiveAfterUpgrade",
+      "tests": 1
+    },
+    {
+      "file": "device-upgrade-releaseB2.json",
+      "suite": "Upgrade226ArchiveDeviceTest#verifyRetainedArchiveAfterUpgrade",
+      "tests": 1
+    },
+    {
+      "file": "device-upgrade-releaseB3.json",
+      "suite": "Upgrade226ArchiveDeviceTest#verifyRetainedArchiveAfterUpgrade",
+      "tests": 1
+    },
+    {
+      "file": "device-upgrade-releaseC1.json",
+      "suite": "Upgrade226ArchiveDeviceTest#verifyRetainedArchiveAfterUpgrade",
+      "tests": 1
+    },
+    {
+      "file": "device-upgrade-releaseC2.json",
+      "suite": "Upgrade226ArchiveDeviceTest#verifyRetainedArchiveAfterUpgrade",
+      "tests": 1
+    },
+    {
+      "file": "device-upgrade-releaseC3.json",
+      "suite": "Upgrade226ArchiveDeviceTest#verifyRetainedArchiveAfterUpgrade",
+      "tests": 1
+    },
+    {
+      "file": "device-Upgrade224-compatibility.json",
+      "suite": "cn.yanxu.study.Upgrade224VerifyTest",
+      "tests": 1
+    },
+    {
+      "file": "device-Upgrade225-compatibility.json",
+      "suite": "cn.yanxu.study.Upgrade225VerifyTest",
+      "tests": 1
+    },
+    {
+      "file": "device-WeekendCourseQuizClosureDeviceTest.json",
+      "suite": "cn.yanxu.study.WeekendCourseQuizClosureDeviceTest",
+      "tests": 5
+    },
+    {
+      "file": "device-WeekendCoursesDeviceTest.json",
+      "suite": "cn.yanxu.study.WeekendCoursesDeviceTest",
+      "tests": 4
+    },
+    {
+      "file": "device-WeekendCoursesUiDeviceTest.json",
+      "suite": "cn.yanxu.study.WeekendCoursesUiDeviceTest",
+      "tests": 1
+    },
+    {
+      "file": "device-WeekendEnvironmentDeviceTest.json",
+      "suite": "cn.yanxu.study.WeekendEnvironmentDeviceTest",
+      "tests": 4
+    },
+    {
+      "file": "device-WeekendUpgradeDeviceTest.json",
+      "suite": "cn.yanxu.study.WeekendUpgradeDeviceTest",
+      "tests": 2
+    }
+  ]
+}

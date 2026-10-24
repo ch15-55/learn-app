@@ -1,0 +1,83 @@
+--------- beginning of main
+10-25 02:01:18.355 29399 29399 I YanXuStartup: libraryReadyAtMs=14136355 libraryWorkMs=366 tasks=77
+10-25 02:01:18.870 29399 29399 I YanXuStartup: contentFrameAtMs=14136870
+10-25 02:01:18.870 29399 29399 I YanXuStartup: interactiveFrameAtMs=14136870
+10-25 02:01:19.565 29399 29425 I YanXuSchedule: result=APPLIED endAtMs=14137565 workMs=695 applyMs=47
+10-25 02:01:41.474 29500 29520 I System.out: UPGRADE226_CAPTURE case=releaseC2 phase=12-post-startup tasks=77 attempts=5 sessions=1 versions=212 caseTasks=[upgrade226:releaseC2:done, upgrade226:releaseC2:draft, upgrade226:releaseC2:manual, upgrade226:releaseC2:quiz] caseBindings=[task-quiz:upgrade226:releaseC2:manual, task-quiz:upgrade226:releaseC2:draft, task-quiz:upgrade226:releaseC2:quiz] pid=29500
+10-25 02:01:42.273 29560 29581 I System.out: UPGRADE226_CAPTURE case=releaseC2 phase=13-pre-readback tasks=77 attempts=5 sessions=1 versions=212 caseTasks=[upgrade226:releaseC2:done, upgrade226:releaseC2:draft, upgrade226:releaseC2:manual, upgrade226:releaseC2:quiz] caseBindings=[task-quiz:upgrade226:releaseC2:manual, task-quiz:upgrade226:releaseC2:draft, task-quiz:upgrade226:releaseC2:quiz] pid=29560
+10-25 02:01:42.929 29611 29632 I System.out: UPGRADE226_VERIFY case=releaseC2 protectedTasks=5/5 attempts=5/5 sessions=1/1 versions=85/85 files=2/2 negative=1/1
+10-25 02:01:46.856 29727 29727 I YanXuStartup: libraryReadyAtMs=14164856 libraryWorkMs=1075 tasks=74
+10-25 02:01:47.015 29727 29727 I YanXuStartup: contentFrameAtMs=14165015
+10-25 02:01:47.015 29727 29727 I YanXuStartup: interactiveFrameAtMs=14165015
+10-25 02:01:48.078 29727 29761 I YanXuSchedule: result=STALE endAtMs=14166077 workMs=988 applyMs=323
+10-25 02:01:49.456 29727 29761 I YanXuSchedule: result=STALE endAtMs=14167456 workMs=1321 applyMs=273
+10-25 02:01:50.479 29727 29761 I YanXuSchedule: result=STALE endAtMs=14168479 workMs=962 applyMs=37
+10-25 02:01:51.722 29727 29763 I YanXuSchedule: result=STALE endAtMs=14169722 workMs=1127 applyMs=16
+10-25 02:01:52.607 29727 29774 I YanXuSchedule: result=STALE endAtMs=14170607 workMs=817 applyMs=91
+10-25 02:01:53.228 29727 29761 I YanXuSchedule: result=APPLIED endAtMs=14171228 workMs=490 applyMs=77
+10-25 02:01:58.995 29850 29850 I YanXuStartup: libraryReadyAtMs=14176995 libraryWorkMs=1098 tasks=74
+10-25 02:01:59.211 29850 29850 I YanXuStartup: contentFrameAtMs=14177211
+10-25 02:01:59.211 29850 29850 I YanXuStartup: interactiveFrameAtMs=14177211
+10-25 02:01:59.481 29850 29905 I YanXuSchedule: result=APPLIED endAtMs=14177481 workMs=482 applyMs=24
+10-25 02:02:06.889 29957 29957 I YanXuStartup: libraryReadyAtMs=14184889 libraryWorkMs=384 tasks=74
+10-25 02:02:07.162 29957 29957 I YanXuStartup: contentFrameAtMs=14185162
+10-25 02:02:07.163 29957 29957 I YanXuStartup: interactiveFrameAtMs=14185163
+10-25 02:02:08.023 29957 30006 I YanXuSchedule: result=APPLIED endAtMs=14186023 workMs=732 applyMs=51
+10-25 02:02:20.868 30068 30088 I System.out: [next20] 走通 20/20
+10-25 02:02:20.869 30068 30088 I System.out: [next20] math-006#0#1 → 2026-10-28 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] math-008#0#1 → 2026-10-28 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] cs-097#0#1 → 2026-10-29 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] cs-118#0#1 → 2026-10-29 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] math-009#0#1 → 2026-10-30 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] math-010#0#1 → 2026-10-30 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] math-057#0#1 → 2026-10-30 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] cs-119#0#1 → 2026-11-02 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] math-011#0#1 → 2026-11-03 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] math-049#0#1 → 2026-11-03 · 5 题 · 80% · 错题已记
+10-25 02:02:20.869 30068 30088 I System.out: [next20] cs-083#0#1 → 2026-11-04 · 5 题 · 80% · 错题已记
+10-25 02:02:20.870 30068 30088 I System.out: [next20] math-012#0#1 → 2026-11-05 · 5 题 · 80% · 错题已记
+10-25 02:02:20.870 30068 30088 I System.out: [next20] math-050#0#1 → 2026-11-05 · 5 题 · 80% · 错题已记
+10-25 02:02:20.870 30068 30088 I System.out: [next20] math-058#0#1 → 2026-11-05 · 5 题 · 80% · 错题已记
+10-25 02:02:20.870 30068 30088 I System.out: [next20] cs-098#0#1 → 2026-11-06 · 5 题 · 80% · 错题已记
+10-25 02:02:20.870 30068 30088 I System.out: [next20] math-013#0#1 → 2026-11-09 · 5 题 · 80% · 错题已记
+10-25 02:02:20.870 30068 30088 I System.out: [next20] math-059#0#1 → 2026-11-09 · 5 题 · 80% · 错题已记
+10-25 02:02:20.870 30068 30088 I System.out: [next20] cs-084#0#1 → 2026-11-10 · 5 题 · 80% · 错题已记
+10-25 02:02:20.870 30068 30088 I System.out: [next20] cs-112#0#1 → 2026-11-10 · 5 题 · 80% · 错题已记
+10-25 02:02:20.870 30068 30088 I System.out: [next20] cs-120#0#1 → 2026-11-10 · 5 题 · 80% · 错题已记
+10-25 02:02:24.406 30124 30124 I YanXuStartup: libraryReadyAtMs=14202406 libraryWorkMs=1532 tasks=74
+10-25 02:02:24.734 30124 30124 I YanXuStartup: contentFrameAtMs=14202732
+10-25 02:02:24.734 30124 30124 I YanXuStartup: interactiveFrameAtMs=14202734
+10-25 02:02:25.207 30124 30154 I YanXuSchedule: result=STALE endAtMs=14203207 workMs=795 applyMs=11
+10-25 02:02:27.031 30124 30154 I YanXuSchedule: result=STALE endAtMs=14205031 workMs=1693 applyMs=213
+10-25 02:02:28.306 30124 30154 I YanXuSchedule: result=STALE endAtMs=14206306 workMs=1038 applyMs=53
+10-25 02:02:28.888 30124 30173 I YanXuSchedule: result=STALE endAtMs=14206888 workMs=518 applyMs=16
+10-25 02:02:29.765 30124 30176 I YanXuSchedule: result=STALE endAtMs=14207765 workMs=826 applyMs=59
+10-25 02:02:30.882 30124 30171 I YanXuSchedule: result=STALE endAtMs=14208882 workMs=1053 applyMs=39
+10-25 02:02:32.739 30124 30176 I YanXuSchedule: result=STALE endAtMs=14210739 workMs=1636 applyMs=26
+10-25 02:02:34.532 30124 30173 I YanXuSchedule: result=APPLIED endAtMs=14212532 workMs=1717 applyMs=69
+10-25 02:02:41.315 30295 30295 I YanXuStartup: libraryReadyAtMs=14219315 libraryWorkMs=445 tasks=1
+10-25 02:02:41.659 30295 30295 I YanXuStartup: contentFrameAtMs=14219659
+10-25 02:02:41.659 30295 30295 I YanXuStartup: interactiveFrameAtMs=14219659
+10-25 02:02:42.395 30295 30329 I YanXuSchedule: result=APPLIED endAtMs=14220395 workMs=558 applyMs=40
+10-25 02:02:48.695 30295 30295 I YanXuStartup: libraryReadyAtMs=14226695 libraryWorkMs=185 tasks=1
+10-25 02:02:49.285 30295 30295 I YanXuStartup: contentFrameAtMs=14227285
+10-25 02:02:49.286 30295 30295 I YanXuStartup: interactiveFrameAtMs=14227286
+10-25 02:02:49.762 30295 30346 I YanXuSchedule: result=STALE endAtMs=14227762 workMs=1058 applyMs=4
+10-25 02:02:50.971 30295 30347 I YanXuSchedule: result=APPLIED endAtMs=14228971 workMs=1185 applyMs=90
+10-25 02:02:52.181 30295 30295 I YanXuStartup: contentFrameAtMs=14230181
+10-25 02:02:52.181 30295 30295 I YanXuStartup: interactiveFrameAtMs=14230181
+10-25 02:02:53.096 30295 30295 I YanXuStartup: libraryReadyAtMs=14231095 libraryWorkMs=54 tasks=1
+10-25 02:02:53.540 30295 30295 I YanXuStartup: contentFrameAtMs=14231540
+10-25 02:02:53.540 30295 30295 I YanXuStartup: interactiveFrameAtMs=14231540
+10-25 02:02:53.642 30295 30328 I YanXuSchedule: result=STALE endAtMs=14231642 workMs=541 applyMs=37
+10-25 02:02:54.048 30295 30345 I YanXuSchedule: result=APPLIED endAtMs=14232048 workMs=397 applyMs=41
+10-25 02:02:55.233 30295 30295 I YanXuStartup: contentFrameAtMs=14233233
+10-25 02:02:55.233 30295 30295 I YanXuStartup: interactiveFrameAtMs=14233233
+10-25 02:02:55.840 30295 30345 I YanXuSchedule: result=STALE endAtMs=14233840 workMs=620 applyMs=18
+10-25 02:02:56.220 30295 30295 I YanXuStartup: libraryReadyAtMs=14234220 libraryWorkMs=50 tasks=1
+10-25 02:02:56.659 30295 30295 I YanXuStartup: contentFrameAtMs=14234659
+10-25 02:02:56.659 30295 30295 I YanXuStartup: interactiveFrameAtMs=14234659
+10-25 02:02:56.757 30295 30347 I YanXuSchedule: result=STALE endAtMs=14234757 workMs=535 applyMs=7
+10-25 02:02:57.250 30295 30328 I YanXuSchedule: result=APPLIED endAtMs=14235250 workMs=468 applyMs=51
+10-25 02:02:59.750 30295 30295 I YanXuStartup: contentFrameAtMs=14237750
+10-25 02:02:59.750 30295 30295 I YanXuStartup: interactiveFrameAtMs=14237750

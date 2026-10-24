@@ -1,0 +1,16 @@
+--------- beginning of main
+10-25 01:59:19.769 27934 27934 I YanXuStartup: libraryReadyAtMs=14017769 libraryWorkMs=364 tasks=77
+10-25 01:59:20.359 27934 27934 I YanXuStartup: contentFrameAtMs=14018359
+10-25 01:59:20.359 27934 27934 I YanXuStartup: interactiveFrameAtMs=14018359
+10-25 01:59:20.736 27934 27966 I YanXuSchedule: result=APPLIED endAtMs=14018736 workMs=965 applyMs=45
+10-25 01:59:42.277 28041 28061 I System.out: UPGRADE226_CAPTURE case=releaseC1 phase=12-post-startup tasks=77 attempts=5 sessions=1 versions=212 caseTasks=[upgrade226:releaseC1:done, upgrade226:releaseC1:draft, upgrade226:releaseC1:manual, upgrade226:releaseC1:quiz] caseBindings=[task-quiz:upgrade226:releaseC1:manual, task-quiz:upgrade226:releaseC1:draft, task-quiz:upgrade226:releaseC1:quiz] pid=28041
+10-25 01:59:42.721 28101 28121 I System.out: UPGRADE226_CAPTURE case=releaseC1 phase=13-pre-readback tasks=77 attempts=5 sessions=1 versions=212 caseTasks=[upgrade226:releaseC1:done, upgrade226:releaseC1:draft, upgrade226:releaseC1:manual, upgrade226:releaseC1:quiz] caseBindings=[task-quiz:upgrade226:releaseC1:manual, task-quiz:upgrade226:releaseC1:draft, task-quiz:upgrade226:releaseC1:quiz] pid=28101
+10-25 01:59:43.074 28152 28173 I System.out: UPGRADE226_VERIFY case=releaseC1 protectedTasks=5/5 attempts=5/5 sessions=1/1 versions=85/85 files=2/2 negative=1/1
+10-25 01:59:46.346 28273 28273 I YanXuStartup: libraryReadyAtMs=14044346 libraryWorkMs=994 tasks=74
+10-25 01:59:46.508 28273 28273 I YanXuStartup: contentFrameAtMs=14044508
+10-25 01:59:46.508 28273 28273 I YanXuStartup: interactiveFrameAtMs=14044508
+10-25 01:59:47.035 28273 28323 I YanXuSchedule: result=APPLIED endAtMs=14045035 workMs=686 applyMs=54
+10-25 01:59:58.108 28395 28395 I YanXuStartup: libraryReadyAtMs=14056108 libraryWorkMs=1048 tasks=74
+10-25 01:59:58.292 28395 28395 I YanXuStartup: contentFrameAtMs=14056292
+10-25 01:59:58.292 28395 28395 I YanXuStartup: interactiveFrameAtMs=14056292
+10-25 01:59:58.651 28395 28442 I YanXuSchedule: result=APPLIED endAtMs=14056651 workMs=537 applyMs=21

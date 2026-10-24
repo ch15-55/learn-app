@@ -1,0 +1,65 @@
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Upgrade226ArchiveDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+cn.yanxu.study.Upgrade226ArchiveDeviceTest:
+INSTRUMENTATION_STATUS: test=verifyRetainedArchiveAfterUpgrade
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=cn.yanxu.study.Upgrade226ArchiveDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.io.FileNotFoundException: open failed: ENOENT (No such file or directory)
+	at android.os.ParcelFileDescriptor.openInternal(ParcelFileDescriptor.java:342)
+	at android.os.ParcelFileDescriptor.open(ParcelFileDescriptor.java:229)
+	at cn.yanxu.study.Upgrade226ArchiveDeviceTest$verifyRetainedArchiveAfterUpgrade$1.invokeSuspend(Upgrade226ArchiveDeviceTest.kt:128)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+INSTRUMENTATION_STATUS: stream=
+Error in verifyRetainedArchiveAfterUpgrade(cn.yanxu.study.Upgrade226ArchiveDeviceTest):
+java.io.FileNotFoundException: open failed: ENOENT (No such file or directory)
+	at android.os.ParcelFileDescriptor.openInternal(ParcelFileDescriptor.java:342)
+	at android.os.ParcelFileDescriptor.open(ParcelFileDescriptor.java:229)
+	at cn.yanxu.study.Upgrade226ArchiveDeviceTest$verifyRetainedArchiveAfterUpgrade$1.invokeSuspend(Upgrade226ArchiveDeviceTest.kt:128)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+INSTRUMENTATION_STATUS: test=verifyRetainedArchiveAfterUpgrade
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.066
+There was 1 failure:
+1) verifyRetainedArchiveAfterUpgrade(cn.yanxu.study.Upgrade226ArchiveDeviceTest)
+java.io.FileNotFoundException: open failed: ENOENT (No such file or directory)
+	at android.os.ParcelFileDescriptor.openInternal(ParcelFileDescriptor.java:342)
+	at android.os.ParcelFileDescriptor.open(ParcelFileDescriptor.java:229)
+	at cn.yanxu.study.Upgrade226ArchiveDeviceTest$verifyRetainedArchiveAfterUpgrade$1.invokeSuspend(Upgrade226ArchiveDeviceTest.kt:128)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

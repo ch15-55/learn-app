@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 8.10.1">
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="    @Synchronized fun beginExternalPicker() { prefs.edit().putLong(&quot;pickerElapsed&quot;, SystemClock.elapsedRealtime()).commit() }"
+        errorLine2="                                                                                                                   ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt"
+            line="26"
+            column="116"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="    @Synchronized fun endExternalPicker() { prefs.edit().remove(&quot;pickerElapsed&quot;).commit() }"
+        errorLine2="                                                                                 ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt"
+            line="27"
+            column="82"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="    @Synchronized fun stop() { prefs.edit().clear().commit() }"
+        errorLine2="                                                    ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt"
+            line="38"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="                context.getSharedPreferences(&quot;schedule-reminder&quot;, Context.MODE_PRIVATE).edit().clear().commit()"
+        errorLine2="                                                                                                       ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\ScheduleAwareReminderWorker.kt"
+            line="79"
+            column="104"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="            prefs.edit().putString(&quot;nextAt&quot;, epochMinute).commit()"
+        errorLine2="                                                          ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\ScheduleAwareReminderWorker.kt"
+            line="92"
+            column="59"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="                    prefs.edit().clear().commit()"
+        errorLine2="                                         ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="71"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="                        prefs.edit().putString(&quot;task&quot;,intake.taskId).putString(&quot;session&quot;,UUID.randomUUID().toString()).putLong(&quot;wall&quot;,System.currentTimeMillis()).putLong(&quot;elapsed&quot;,nowElapsed).putLong(&quot;lastBeat&quot;,nowElapsed).putInt(&quot;boot&quot;,boot()).putLong(&quot;carried&quot;,0).putLong(&quot;savedSlice&quot;,0).commit()"
+        errorLine2="                                                                                                                                                                                                                                                                                                  ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="80"
+            column="291"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="                prefs.edit().clear().commit()"
+        errorLine2="                                     ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="107"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="            prefs.edit().clear().commit()"
+        errorLine2="                                 ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="120"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="            prefs.edit().putString(&quot;session&quot;,UUID.randomUUID().toString()).putLong(&quot;wall&quot;,System.currentTimeMillis()).putLong(&quot;elapsed&quot;,nowElapsed).putLong(&quot;lastBeat&quot;,nowElapsed).putLong(&quot;carried&quot;,carried).putLong(&quot;savedSlice&quot;,0).commit()"
+        errorLine2="                                                                                                                                                                                                                                      ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="126"
+            column="231"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="        if(!force &amp;&amp; duration%5!=0L &amp;&amp; task.value!=null){prefs.edit().putLong(&quot;lastBeat&quot;,nowElapsed).commit();return}"
+        errorLine2="                                                                                                     ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="133"
+            column="102"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="            prefs.edit().putLong(&quot;lastBeat&quot;,nowElapsed).putLong(&quot;saveFailedAt&quot;,System.currentTimeMillis()).commit()"
+        errorLine2="                                                                                                           ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="147"
+            column="108"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="        prefs.edit().putLong(&quot;lastBeat&quot;,nowElapsed).putLong(&quot;savedSlice&quot;,duration).remove(&quot;saveFailedAt&quot;).commit()"
+        errorLine2="                                                                                                          ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="151"
+            column="107"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="            prefs.edit().clear().commit()"
+        errorLine2="                                 ~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="153"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="ConfigurationScreenWidthHeight"
+        severity="Warning"
+        message="Using Configuration.screenHeightDp instead of LocalWindowInfo.current.containerSize"
+        category="Correctness"
+        priority="3"
+        summary="Using Configuration.screenWidthDp/screenHeightDp instead of LocalWindowInfo.current.containerSize"
+        explanation="Configuration.screenWidthDp and Configuration.screenHeightDp have different insets behaviour depending on target SDK version, and are rounded to the nearest Dp. This means that using these values in composition to size a layout can result in issues, as these values do not accurately represent the actual available window size. Instead it is recommended to use WindowInfo.containerSize which accurately represents the window size."
+        errorLine1="    val shortScreen=LocalConfiguration.current.screenHeightDp&lt;520"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\TaskScreen.kt"
+            line="141"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="ConfigurationScreenWidthHeight"
+        severity="Warning"
+        message="Using Configuration.screenHeightDp instead of LocalWindowInfo.current.containerSize"
+        category="Correctness"
+        priority="3"
+        summary="Using Configuration.screenWidthDp/screenHeightDp instead of LocalWindowInfo.current.containerSize"
+        explanation="Configuration.screenWidthDp and Configuration.screenHeightDp have different insets behaviour depending on target SDK version, and are rounded to the nearest Dp. This means that using these values in composition to size a layout can result in issues, as these values do not accurately represent the actual available window size. Instead it is recommended to use WindowInfo.containerSize which accurately represents the window size."
+        errorLine1="    val compact=conf.screenHeightDp&lt;520 || conf.fontScale>=1.25f"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\TodayScreen.kt"
+            line="76"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="AutoboxingStateCreation"
+        severity="Hint"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`"
+        category="Performance"
+        priority="3"
+        summary="`State&lt;T>` will autobox values assigned to this state. Use a specialized state type instead."
+        explanation="Calling `mutableStateOf&lt;T>()` when `T` is either backed by a primitive type on the JVM or is a value class results in a state implementation that requires all state values to be boxed. This usually causes an additional allocation for each state write, and adds some additional work to auto-unbox values when reading the value of the state. Instead, prefer to use a specialized primitive state implementation for `Int`, `Long`, `Float`, and `Double` when the state does not need to track null values and does not override the default `SnapshotMutationPolicy`. See `mutableIntStateOf()`, `mutableLongStateOf()`, `mutableFloatStateOf()`, and `mutableDoubleStateOf()` for more information."
+        errorLine1="    var returnAnchorIndex by rememberSaveable { mutableStateOf(-1) }"
+        errorLine2="                                                ~~~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\AiChatScreen.kt"
+            line="109"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="AutoboxingStateCreation"
+        severity="Hint"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`"
+        category="Performance"
+        priority="3"
+        summary="`State&lt;T>` will autobox values assigned to this state. Use a specialized state type instead."
+        explanation="Calling `mutableStateOf&lt;T>()` when `T` is either backed by a primitive type on the JVM or is a value class results in a state implementation that requires all state values to be boxed. This usually causes an additional allocation for each state write, and adds some additional work to auto-unbox values when reading the value of the state. Instead, prefer to use a specialized primitive state implementation for `Int`, `Long`, `Float`, and `Double` when the state does not need to track null values and does not override the default `SnapshotMutationPolicy`. See `mutableIntStateOf()`, `mutableLongStateOf()`, `mutableFloatStateOf()`, and `mutableDoubleStateOf()` for more information."
+        errorLine1="    var returnAnchorOffset by rememberSaveable { mutableStateOf(0) }"
+        errorLine2="                                                 ~~~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\AiChatScreen.kt"
+            line="110"
+            column="50"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="                if (prefs.edit().putString(&quot;credential-id&quot;, id).commit()) id else &quot;&quot;"
+        errorLine2="                    ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\data\AiClient.kt"
+            line="389"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="            prefs.edit().putString("
+        errorLine2="            ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\data\AiClient.kt"
+            line="412"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        check(prefs.edit().remove(&quot;payload&quot;).remove(&quot;credential-id&quot;).commit()) { &quot;无法移除密钥，请重试&quot; }"
+        errorLine2="              ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\data\AiClient.kt"
+            line="420"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        check(prefs.edit().putStringSet(voice.name,seen).putString(&quot;last-${voice.name}&quot;,text).commit()){&quot;文案记录保存失败，请重试&quot;}"
+        errorLine2="              ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\data\MotivationLibrary.kt"
+            line="22"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="    @Synchronized fun beginExternalPicker() { prefs.edit().putLong(&quot;pickerElapsed&quot;, SystemClock.elapsedRealtime()).commit() }"
+        errorLine2="                                              ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt"
+            line="26"
+            column="47"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="    @Synchronized fun endExternalPicker() { prefs.edit().remove(&quot;pickerElapsed&quot;).commit() }"
+        errorLine2="                                            ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt"
+            line="27"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        return prefs.edit().putLong(&quot;endWall&quot;,System.currentTimeMillis()+FocusPolicy.HOUR)"
+        errorLine2="               ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt"
+            line="32"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="    @Synchronized fun stop() { prefs.edit().clear().commit() }"
+        errorLine2="                               ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt"
+            line="38"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="    val editor=context.getSharedPreferences(&quot;motivation-history&quot;,0).edit().clear()"
+        errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\data\PreferenceBackup.kt"
+            line="46"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="                    prefs.edit().putBoolean(&quot;notification-asked&quot;,true).apply()"
+        errorLine2="                    ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\Root.kt"
+            line="78"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="                context.getSharedPreferences(&quot;schedule-reminder&quot;, Context.MODE_PRIVATE).edit().clear().commit()"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\ScheduleAwareReminderWorker.kt"
+            line="79"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="            prefs.edit().putString(&quot;nextAt&quot;, epochMinute).commit()"
+        errorLine2="            ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\ScheduleAwareReminderWorker.kt"
+            line="92"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="                        prefs.edit().putString(&quot;task&quot;,intake.taskId).putString(&quot;session&quot;,UUID.randomUUID().toString()).putLong(&quot;wall&quot;,System.currentTimeMillis()).putLong(&quot;elapsed&quot;,nowElapsed).putLong(&quot;lastBeat&quot;,nowElapsed).putInt(&quot;boot&quot;,boot()).putLong(&quot;carried&quot;,0).putLong(&quot;savedSlice&quot;,0).commit()"
+        errorLine2="                        ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="80"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="                prefs.edit().clear().commit()"
+        errorLine2="                ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="107"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="            prefs.edit().clear().commit()"
+        errorLine2="            ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="120"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="            prefs.edit().putString(&quot;session&quot;,UUID.randomUUID().toString()).putLong(&quot;wall&quot;,System.currentTimeMillis()).putLong(&quot;elapsed&quot;,nowElapsed).putLong(&quot;lastBeat&quot;,nowElapsed).putLong(&quot;carried&quot;,carried).putLong(&quot;savedSlice&quot;,0).commit()"
+        errorLine2="            ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="126"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="        if(!force &amp;&amp; duration%5!=0L &amp;&amp; task.value!=null){prefs.edit().putLong(&quot;lastBeat&quot;,nowElapsed).commit();return}"
+        errorLine2="                                                         ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="133"
+            column="58"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="            prefs.edit().putLong(&quot;lastBeat&quot;,nowElapsed).putLong(&quot;saveFailedAt&quot;,System.currentTimeMillis()).commit()"
+        errorLine2="            ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="147"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        severity="Warning"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        category="Productivity"
+        priority="6"
+        summary="Use KTX extension function"
+        explanation="The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+        errorLine1="            prefs.edit().clear().commit()"
+        errorLine2="            ~~~~~~~~~~~~">
+        <location
+            file="F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt"
+            line="153"
+            column="13"/>
+    </issue>
+
+</issues>

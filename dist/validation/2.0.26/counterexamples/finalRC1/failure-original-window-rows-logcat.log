@@ -1,0 +1,13 @@
+--------- beginning of main
+10-25 01:44:45.766 22336 22336 I YanXuStartup: libraryReadyAtMs=13143766 libraryWorkMs=1121 tasks=973
+10-25 01:44:46.489 22336 22336 I YanXuStartup: contentFrameAtMs=13144489
+10-25 01:44:46.489 22336 22336 I YanXuStartup: interactiveFrameAtMs=13144489
+10-25 01:44:47.589 22336 22373 I YanXuSchedule: result=APPLIED endAtMs=13145589 workMs=1444 applyMs=119
+10-25 01:45:07.666 22443 22463 I System.out: UPGRADE226_CAPTURE case=finalRB3 phase=12-post-startup tasks=973 attempts=13 sessions=2 versions=2332 caseTasks=[upgrade226:finalRB3:done, upgrade226:finalRB3:draft, upgrade226:finalRB3:manual, upgrade226:finalRB3:quiz] caseBindings=[task-quiz:upgrade226:finalRB3:manual, task-quiz:upgrade226:finalRB3:draft, task-quiz:upgrade226:finalRB3:quiz] pid=22443
+10-25 01:45:08.200 22503 22523 I System.out: UPGRADE226_CAPTURE case=finalRB3 phase=13-pre-readback tasks=973 attempts=13 sessions=2 versions=2332 caseTasks=[upgrade226:finalRB3:done, upgrade226:finalRB3:draft, upgrade226:finalRB3:manual, upgrade226:finalRB3:quiz] caseBindings=[task-quiz:upgrade226:finalRB3:manual, task-quiz:upgrade226:finalRB3:draft, task-quiz:upgrade226:finalRB3:quiz] pid=22503
+10-25 01:45:08.723 22554 22574 I System.out: UPGRADE226_VERIFY case=finalRB3 protectedTasks=18/18 attempts=13/13 sessions=2/2 versions=391/391 files=8/8 negative=1/1
+10-25 01:45:12.202 22674 22674 I YanXuStartup: libraryReadyAtMs=13170202 libraryWorkMs=1098 tasks=74
+10-25 01:45:12.373 22674 22674 I YanXuStartup: contentFrameAtMs=13170373
+10-25 01:45:12.373 22674 22674 I YanXuStartup: interactiveFrameAtMs=13170373
+10-25 01:45:13.045 22674 22709 I YanXuSchedule: result=APPLIED endAtMs=13171045 workMs=589 applyMs=39
+10-25 01:45:18.954 22805 22826 I System.out: UPGRADE226_CAPTURE case=finalRC1 phase=failure-original-window tasks=74 attempts=0 sessions=0 versions=169 caseTasks=[] caseBindings=[] pid=22805

@@ -1,0 +1,17 @@
+{
+  "suite": "cn.yanxu.study.BackgroundWriteResponseDeviceTest#forceStopReadsTheSameSavedIdentities",
+  "variant": "release",
+  "apkSha256": "8a3340d58d8c95d5132f2ec80519f2eed02cd7d71d2e3545734057532306f90a",
+  "installedBaseApkSha256": "8a3340d58d8c95d5132f2ec80519f2eed02cd7d71d2e3545734057532306f90a",
+  "testApkSha256": "7e9ffcccbcb49d8c9e6a1dc4633a3bc330fe6c7a97eb924042fbeb175bdd5e71",
+  "device": "emulator-5590/yanxu-startup-write-fix-20261024",
+  "runId": "BackgroundWriteResponse-r2-live-read",
+  "outputFile": "device-BackgroundWriteResponse-r2-live-read.txt",
+  "command": "adb -s emulator-5590 shell am instrument -w -r -e ownedAvd yanxu-startup-write-fix-20261024 -e batchUnits math-050#r2#0#1,math-057#r2#0#1,math-052#r2#0#1,math-058#r2#0#1,math-060#r2#0#1,math-062#r2#0#1,math-065#r2#0#1,cs-097#r2#1#0,math-001#r2#0#1,cs-083#r2#0#1,cs-098#r2#1#0,cs-118#r2#1#0,math-002#r2#0#1,cs-100#r2#1#0,cs-119#r2#1#0,math-004#r2#0#1,cs-100#r2#2#0,cs-119#r2#2#0,math-005#r2#0#1,cs-103#r2#1#0 -e class cn.yanxu.study.BackgroundWriteResponseDeviceTest#forceStopReadsTheSameSavedIdentities cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "tests": 1,
+  "processRestart": true,
+  "phase": "read",
+  "killCommand": "adb -s emulator-5590 shell am force-stop cn.yanxu.study",
+  "pidBefore": "1080",
+  "pidAfter": "1202"
+}

@@ -1,0 +1,549 @@
+{
+  "version": "2.0.26",
+  "versionCode": 69,
+  "apkSha256": "8a3340d58d8c95d5132f2ec80519f2eed02cd7d71d2e3545734057532306f90a",
+  "apkBytes": 20694358,
+  "coverage": {
+    "unitXmlRead": 99,
+    "unitXmlExpected": 99,
+    "deviceEvidenceRead": 52,
+    "deviceEvidenceExpected": 52,
+    "deviceExecutions": 98,
+    "deviceExecutionsExpected": 98,
+    "supplementalLogsChecked": 0
+  },
+  "unitActual": {
+    "classes": 99,
+    "tests": 750,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "deviceRuns": [
+    {
+      "evidence": "device-Archive-after-startups.json",
+      "output": "device-Archive-after-startups.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Archive-before-startups.json",
+      "output": "device-Archive-before-startups.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Archive-large-after.json",
+      "output": "device-Archive-large-after.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Archive-large-before.json",
+      "output": "device-Archive-large-before.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Archive-stable-after.json",
+      "output": "device-Archive-stable-after.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Archive-stable-before.json",
+      "output": "device-Archive-stable-before.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BackgroundFlow-fixed-rounds3.json",
+      "output": "device-BackgroundFlow-fixed-rounds3.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BackgroundWrite-live-kill-read.json",
+      "output": "device-BackgroundWrite-live-kill-read.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BackgroundWriteResponse-r2-live-read.json",
+      "output": "device-BackgroundWriteResponse-r2-live-read.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BackgroundWriteResponse-r2.json",
+      "output": "device-BackgroundWriteResponse-r2.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BackgroundWriteResponse-read.json",
+      "output": "device-BackgroundWriteResponse-read.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BackgroundWriteResponse.json",
+      "output": "device-BackgroundWriteResponse.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BatchQuiz-exercise.json",
+      "output": "device-BatchQuiz-exercise.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BatchQuiz-live-kill-read.json",
+      "output": "device-BatchQuiz-live-kill-read.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BatchQuiz-read.json",
+      "output": "device-BatchQuiz-read.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-BookEntryDeviceTest.json",
+      "output": "device-BookEntryDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 2,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-DailyUseCompletionDeviceTest.json",
+      "output": "device-DailyUseCompletionDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 4,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-DailyUseRestoreRotationDeviceTest.json",
+      "output": "device-DailyUseRestoreRotationDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-DailyUseRestoreZipDeviceTest.json",
+      "output": "device-DailyUseRestoreZipDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 4,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-DailyUseTimerServiceDeviceTest.json",
+      "output": "device-DailyUseTimerServiceDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 3,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-ExamFocusDeviceTest.json",
+      "output": "device-ExamFocusDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 3,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Foreground-real-polls.json",
+      "output": "device-Foreground-real-polls.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-LegacySeed-candidate.json",
+      "output": "device-LegacySeed-candidate.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-LiveScheduleDeviceTest.json",
+      "output": "device-LiveScheduleDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 7,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-NavigationTest.json",
+      "output": "device-NavigationTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Next20FoundationQuizClosureDeviceTest.json",
+      "output": "device-Next20FoundationQuizClosureDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 3,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Next20FoundationQuizUiDeviceTest.json",
+      "output": "device-Next20FoundationQuizUiDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-QuizRetryClosureTest.json",
+      "output": "device-QuizRetryClosureTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 9,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-QuizRetryUi-full.json",
+      "output": "device-QuizRetryUi-full.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-QuizRetryUi-read.json",
+      "output": "device-QuizRetryUi-read.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-QuizRetryUi-seed.json",
+      "output": "device-QuizRetryUi-seed.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-RecordLookupDeviceTest.json",
+      "output": "device-RecordLookupDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-RestoreFailureUiDeviceTest.json",
+      "output": "device-RestoreFailureUiDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 2,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-ScheduleRefreshDeviceTest.json",
+      "output": "device-ScheduleRefreshDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 8,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-StartupProfile-rounds3.json",
+      "output": "device-StartupProfile-rounds3.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-TaskQuizDeviceTest.json",
+      "output": "device-TaskQuizDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-upgrade-releaseA1.json",
+      "output": "device-upgrade-releaseA1.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-upgrade-releaseA2.json",
+      "output": "device-upgrade-releaseA2.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-upgrade-releaseA3.json",
+      "output": "device-upgrade-releaseA3.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-upgrade-releaseB1.json",
+      "output": "device-upgrade-releaseB1.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-upgrade-releaseB2.json",
+      "output": "device-upgrade-releaseB2.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-upgrade-releaseB3.json",
+      "output": "device-upgrade-releaseB3.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-upgrade-releaseC1.json",
+      "output": "device-upgrade-releaseC1.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-upgrade-releaseC2.json",
+      "output": "device-upgrade-releaseC2.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-upgrade-releaseC3.json",
+      "output": "device-upgrade-releaseC3.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Upgrade224-compatibility.json",
+      "output": "device-Upgrade224-compatibility.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-Upgrade225-compatibility.json",
+      "output": "device-Upgrade225-compatibility.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-WeekendCourseQuizClosureDeviceTest.json",
+      "output": "device-WeekendCourseQuizClosureDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 5,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-WeekendCoursesDeviceTest.json",
+      "output": "device-WeekendCoursesDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 4,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-WeekendCoursesUiDeviceTest.json",
+      "output": "device-WeekendCoursesUiDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 1,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-WeekendEnvironmentDeviceTest.json",
+      "output": "device-WeekendEnvironmentDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 4,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    },
+    {
+      "evidence": "device-WeekendUpgradeDeviceTest.json",
+      "output": "device-WeekendUpgradeDeviceTest.txt",
+      "identityBound": true,
+      "complete": true,
+      "tests": 2,
+      "failures": 0,
+      "failedMethods": [],
+      "contradiction": false
+    }
+  ],
+  "supplementalUnboundFailures": [],
+  "findings": [],
+  "errors": 0,
+  "warnings": 0,
+  "scope": "Read-only evidence consistency review; no new app execution, no academic validation, no overall quality score"
+}

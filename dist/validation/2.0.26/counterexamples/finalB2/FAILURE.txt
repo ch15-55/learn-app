@@ -1,0 +1,5 @@
+Exception: F:\学习app\build\startup-write-fix-20261024\run-upgrades-final.ps1:23
+Line |
+  23 |   if(!$t.StartsWith($want)){throw "identity $name"}
+     |                             ~~~~~~~~~~~~~~~~~~~~~~
+     | identity 04-baseline

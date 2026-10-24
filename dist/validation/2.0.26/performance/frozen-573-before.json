@@ -1,0 +1,22 @@
+{
+  "groups": {
+    "release": {
+      "files": 215,
+      "sha256": "a3839dc69d58b0feb6d977401ca710ae441330eab91c857186ce125c9edbaf02"
+    },
+    "unit": {
+      "files": 101,
+      "sha256": "f64b3316dd8025c5432b30d15d812a2ad3888b2071e20d92494642d4f1dc7922"
+    },
+    "device": {
+      "files": 106,
+      "sha256": "be816bf6286c418674b80283748597d27e9a35999d1cb49883ec12828184a5d4"
+    }
+  },
+  "git": {
+    "commit": "573e004b0df00b5943e2cebf2b7cd8851458f9dd",
+    "branch": "task/startup-write-fix-20261024",
+    "dirtyProductFiles": [],
+    "dirtyProductCount": 0
+  }
+}

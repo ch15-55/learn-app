@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.data.DataRulesTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-10-24T17:35:16" hostname="LEADER" time="0.07">
+  <properties/>
+  <testcase name="missingPriorAttemptIdsDefaultsToConservativeGuard" classname="cn.yanxu.study.data.DataRulesTest" time="0.009"/>
+  <testcase name="quizAttemptNeverCountsAsLaterCompletion" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="backupRejectsTasksOutsideDurationAndReferenceRules" classname="cn.yanxu.study.data.DataRulesTest" time="0.019"/>
+  <testcase name="hasAnyLearningLooksAtWholeProfile" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="readBoundedNeverReadsMoreThanTheLimit" classname="cn.yanxu.study.data.DataRulesTest" time="0.004"/>
+  <testcase name="quizAndNoteDraftsCountAsWork" classname="cn.yanxu.study.data.DataRulesTest" time="0.004"/>
+  <testcase name="validBackupPassesValidation" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="taskMinutesHaveASingleLegalRange" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="singleSectionBookCompletesOnFirstAdvance" classname="cn.yanxu.study.data.DataRulesTest" time="0.003"/>
+  <testcase name="finishedTaskSameDayDoesNotBlockLaterDateDoes" classname="cn.yanxu.study.data.DataRulesTest" time="0.001"/>
+  <testcase name="sameDayEarlierAttemptDoesNotBlockUndoLatest" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="backupRejectsUnsafeAttachmentFileNames" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="moveAndFinishRulesFollowStatusAndWork" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="backupRejectsBrokenProfileIdentityAndGraph" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="progressDefaultsToAFreshCursor" classname="cn.yanxu.study.data.DataRulesTest" time="0.001"/>
+  <testcase name="sectionCompletionAdvancesUntilTheLastSectionThenStays" classname="cn.yanxu.study.data.DataRulesTest" time="0.001"/>
+  <testcase name="onlyUntouchedFutureGeneratedTasksAreReplaceableOrReplannable" classname="cn.yanxu.study.data.DataRulesTest" time="0.009"/>
+  <testcase name="backupRejectsBrokenAssignments" classname="cn.yanxu.study.data.DataRulesTest" time="0.001"/>
+  <testcase name="anyLearningArtifactCountsAsWorkOnATask" classname="cn.yanxu.study.data.DataRulesTest" time="0.001"/>
+  <testcase name="continuationOriginIsDetected" classname="cn.yanxu.study.data.DataRulesTest" time="0.002"/>
+  <testcase name="sameDayLaterAttemptBlocksUndoEarlier" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="crossDayLaterAttemptBlocksEarlierDateDoesNot" classname="cn.yanxu.study.data.DataRulesTest" time="0.0"/>
+  <testcase name="completionUndoKeepsPriorAttemptIdsThroughJson" classname="cn.yanxu.study.data.DataRulesTest" time="0.009"/>
+  <testcase name="pendingWorkIgnoresZeroRemaindersAndDeadTasks" classname="cn.yanxu.study.data.DataRulesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

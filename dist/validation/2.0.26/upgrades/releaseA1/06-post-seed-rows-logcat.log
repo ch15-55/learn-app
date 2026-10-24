@@ -1,0 +1,13 @@
+--------- beginning of main
+10-25 01:56:17.061 19602 19623 I YanXuSchedule: result=APPLIED endAtMs=4862061 workMs=677 applyMs=62
+10-25 01:56:17.133 19602 19622 I System.out: STARTUP_PROFILE round=1 libraryWorkMs=116 initMs=75 snapshotMs=41 backgroundMs=677 finalSnapshotMs=42 tasks=967
+10-25 01:56:19.045 19602 19622 I YanXuSchedule: result=APPLIED endAtMs=4864045 workMs=679 applyMs=87
+10-25 01:56:19.111 19602 19622 I System.out: STARTUP_PROFILE round=2 libraryWorkMs=106 initMs=75 snapshotMs=31 backgroundMs=681 finalSnapshotMs=33 tasks=967
+10-25 01:56:20.884 19602 19624 I YanXuSchedule: result=APPLIED endAtMs=4865884 workMs=592 applyMs=67
+10-25 01:56:20.941 19602 19622 I System.out: STARTUP_PROFILE round=3 libraryWorkMs=109 initMs=77 snapshotMs=32 backgroundMs=592 finalSnapshotMs=28 tasks=967
+10-25 01:56:20.941 19602 19622 I System.out: READY_SUMMARY samples=3 minMs=106 medianMs=109 maxMs=116
+10-25 01:56:20.941 19602 19622 I System.out: STARTUP_PROFILE round=1 libraryWorkMs=116 initMs=75 snapshotMs=41 backgroundMs=677 finalSnapshotMs=42 tasks=967
+10-25 01:56:20.941 19602 19622 I System.out: STARTUP_PROFILE round=2 libraryWorkMs=106 initMs=75 snapshotMs=31 backgroundMs=681 finalSnapshotMs=33 tasks=967
+10-25 01:56:20.941 19602 19622 I System.out: STARTUP_PROFILE round=3 libraryWorkMs=109 initMs=77 snapshotMs=32 backgroundMs=592 finalSnapshotMs=28 tasks=967
+10-25 01:57:14.761 19815 19837 I System.out: UPGRADE226_SEED case=releaseA1 priorTasks=0 protectedTasks=4 attempts=3 sessions=0 versions=33 files=2 clears=0 pid=19815
+10-25 01:57:15.396 19879 19901 I System.out: UPGRADE226_CAPTURE case=releaseA1 phase=06-post-seed tasks=4 attempts=3 sessions=0 versions=33 caseTasks=[upgrade226:releaseA1:done, upgrade226:releaseA1:draft, upgrade226:releaseA1:manual, upgrade226:releaseA1:quiz] caseBindings=[task-quiz:upgrade226:releaseA1:draft, task-quiz:upgrade226:releaseA1:quiz] pid=19879

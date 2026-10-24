@@ -1,33 +1,33 @@
 {
   "name": "YanXu",
-  "version": "2.0.25",
-  "versionCode": 68,
-  "builtAt": "2026-10-24T21:41:28+08:00",
+  "version": "2.0.26",
+  "versionCode": 69,
+  "builtAt": "2026-10-25T02:14:21+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 20627589,
-  "sha256": "b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255",
+  "bytes": 20694358,
+  "sha256": "8a3340d58d8c95d5132f2ec80519f2eed02cd7d71d2e3545734057532306f90a",
   "minSdk": 26,
   "targetSdk": 36,
-  "sourceCommit": "609fcd435382369e9ceac6f60438a3480cb9caed",
+  "sourceCommit": "573e004b0df00b5943e2cebf2b7cd8851458f9dd",
   "sourceInputs": {
     "release": {
-      "files": 214,
-      "sha256": "6a5329bed70055c3f0961b85c158ad2f7a974ef2991e134aeec8d5bd03843d10"
+      "files": 215,
+      "sha256": "a3839dc69d58b0feb6d977401ca710ae441330eab91c857186ce125c9edbaf02"
     },
     "unit": {
-      "files": 100,
-      "sha256": "fa823d81207663caa3977ab654a3a98c4a40440408f80af39b024db27a953bbf"
+      "files": 101,
+      "sha256": "f64b3316dd8025c5432b30d15d812a2ad3888b2071e20d92494642d4f1dc7922"
     },
     "device": {
-      "files": 99,
-      "sha256": "def933f73593eba18f17eb2257189162b0b8896345c8158fdd3c1ca0170d8f1f"
+      "files": 106,
+      "sha256": "be816bf6286c418674b80283748597d27e9a35999d1cb49883ec12828184a5d4"
     }
   },
-  "previousReleaseSha256": "4615871e3cff494d35bdfeb88d4ab6777f09aa909c2472b503f1e29f05b3b12d",
-  "previousRelease": "2.0.24 / versionCode 67",
+  "previousReleaseSha256": "b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255",
+  "previousRelease": "2.0.25 / versionCode 68",
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
@@ -35,28 +35,28 @@
     "v2": true,
     "v3": true,
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-    "note": "Same signing key as 2.0.17 and 2.0.16; certificate digest unchanged, so in-place upgrade keeps user data."
+    "note": "本包apksigner原位实测；与保留的2.0.25证书逐字一致。"
   },
   "tests": {
-    "unit": 746,
+    "unit": 750,
     "unitFailed": 0,
-    "unitClasses": 98,
+    "unitClasses": 99,
     "unitSkipped": 0,
-    "unitNote": "JVM 单元回归：98 个测试类 / 746 个用例 / 失败 0 / 错误 0 / 跳过 0（按 JUnit XML 重算）。",
-    "device": 56,
+    "unitNote": "JVM 单元回归：99 个测试类 / 750 个用例 / 失败 0 / 错误 0 / 跳过 0（按 JUnit XML 重算）。",
+    "device": 98,
     "deviceFailed": 0,
-    "deviceSuites": 23,
-    "deviceNote": "设备套件在 release 变体候选包上实跑：23 份全绿证据 / 56 个用例，逐份读原始输出里的 OK (N tests) 重算；覆盖升级读回与装机 base.apk 摘要核对过程见 dist/validation/2.0.25/device-acceptance-runner.log。",
-    "deviceScope": "BookEntryDevice=2; DailyUseCompletionDevice=4; DailyUseRestoreRotationDevice=1; DailyUseRestoreZipDevice=4; DailyUseTimerServiceDevice=3; e-ui-full=1; e-ui-read=1; e-ui-seed=1; ExamFocusDevice=3; Navigation=1; Next20FoundationQuizClosureDevice=3; Next20FoundationQuizUiDevice=1; QuizRetryClosure=9; RestoreFailureUiDevice=2; StartupBusyProfile=1; TaskQuizDevice=1; upgrade-verify-224=1; upgrade-verify-225=1; WeekendCourseQuizClosureDevice=5; WeekendCoursesDevice=4; WeekendCoursesUiDevice=1; WeekendEnvironmentDevice=4; WeekendUpgradeDevice=2",
+    "deviceSuites": 52,
+    "deviceNote": "设备套件在 release 变体候选包上实跑：52 份全绿证据 / 98 个用例，逐份读原始输出里的 OK (N tests) 重算；覆盖升级读回与装机 base.apk 摘要核对过程见 dist/validation/2.0.26/device-acceptance-runner.log。",
+    "deviceScope": "Archive-after-startups=1; Archive-before-startups=1; Archive-large-after=1; Archive-large-before=1; Archive-stable-after=1; Archive-stable-before=1; BackgroundFlow-fixed-rounds3=1; BackgroundWrite-live-kill-read=1; BackgroundWriteResponse-r2-live-read=1; BackgroundWriteResponse-r2=1; BackgroundWriteResponse-read=1; BackgroundWriteResponse=1; BatchQuiz-exercise=1; BatchQuiz-live-kill-read=1; BatchQuiz-read=1; BookEntryDeviceTest=2; DailyUseCompletionDeviceTest=4; DailyUseRestoreRotationDeviceTest=1; DailyUseRestoreZipDeviceTest=4; DailyUseTimerServiceDeviceTest=3; ExamFocusDeviceTest=3; Foreground-real-polls=1; LegacySeed-candidate=1; LiveScheduleDeviceTest=7; NavigationTest=1; Next20FoundationQuizClosureDeviceTest=3; Next20FoundationQuizUiDeviceTest=1; QuizRetryClosureTest=9; QuizRetryUi-full=1; QuizRetryUi-read=1; QuizRetryUi-seed=1; RecordLookupDeviceTest=1; RestoreFailureUiDeviceTest=2; ScheduleRefreshDeviceTest=8; StartupProfile-rounds3=1; TaskQuizDeviceTest=1; upgrade-releaseA1=1; upgrade-releaseA2=1; upgrade-releaseA3=1; upgrade-releaseB1=1; upgrade-releaseB2=1; upgrade-releaseB3=1; upgrade-releaseC1=1; upgrade-releaseC2=1; upgrade-releaseC3=1; Upgrade224-compatibility=1; Upgrade225-compatibility=1; WeekendCourseQuizClosureDeviceTest=5; WeekendCoursesDeviceTest=4; WeekendCoursesUiDeviceTest=1; WeekendEnvironmentDeviceTest=4; WeekendUpgradeDeviceTest=2",
     "triagedFailures": [],
-    "triagedFailuresNote": "本轮没有失败套件：23 份套件逐份实跑，失败数 0，没有需要登记的对照证据。",
+    "triagedFailuresNote": "最终52份确认输出/98次执行失败0；早期测试定位、工具及包冻结过程的失败单独保留于counterexamples，不计为本包通过。",
     "realAiDevice": 0,
     "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
     "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
-    "evidence": "dist/validation/2.0.25/"
+    "evidence": "dist/validation/2.0.26/"
   },
   "lint": {
-    "lintDebug": "0 errors, 36 warnings, 2 hints",
+    "lintDebug": "0 errors, 35 warnings, 2 hints",
     "note": "按 lint XML 的 severity 字段重算，不抄 Gradle 的 BUILD SUCCESSFUL。"
   },
   "ai": {
@@ -64,7 +64,7 @@
     "localDataTypes": 15,
     "paidGenerationCalls": 0,
     "realGenerationVerified": false,
-    "realGenerationScope": "本轮只改题库与清点/闸门工具，未调用真实模型，也没有生成请求。",
+    "realGenerationScope": "本轮修复启动/写入阻塞并接入二轮20卷；未调用真实模型，没有生成请求。",
     "model": null,
     "realGenerationRequests": 0,
     "realGenerationRequestBudget": 0,
@@ -78,30 +78,33 @@
   "packageValidation": true,
   "packageValidationNote": "本轮按仓库既有流程核验：包身份（aapt2）、签名证书（apksigner）、SHA-256、JVM 单测（JUnit XML 重算）、lint（XML 重算）、设备套件原始输出、覆盖升级读回与装机 base.apk 摘要，全部齐备才更新 dist。",
   "provenance": {
-    "round": "foundation-next20b-20261024",
+    "round": "startup-write-fix-20261024",
     "note": "sourceCommit 指向包含本轮题库、工具、版本号与缺陷修复的那次提交；构建时工作区与该提交的产品输入差异**逐条列在** uncommittedAtBuildTime（release_input_hash.py --verify-commit 的原始输出），不写「0 差异」这种没发生的事。",
     "sourceDescriptionComplete": true,
-    "baseCommit": "609fcd435382369e9ceac6f60438a3480cb9caed",
-    "baseCommitRole": "构建时的已提交产品源码状态：本轮改动接入资产 + 版本号 2.0.25 / 68。",
-    "builtAt": "2026-10-24T21:41:28+08:00",
+    "baseCommit": "573e004b0df00b5943e2cebf2b7cd8851458f9dd",
+    "baseCommitRole": "构建时的已提交产品源码状态：本轮改动接入资产 + 版本号 2.0.26 / 69。",
+    "builtAt": "2026-10-25T02:14:21+08:00",
     "uncommittedAtBuildTime": null,
     "uncommittedAtBuildTimeNote": "构建时工作区的产品输入与该提交逐字一致（行尾归一化后），没有未提交的产品文件。",
     "inputGroupsDifferingFromCommit": [],
     "inputGroupsDifferingFromCommitNote": "release / unit / device 三组输入指纹按提交态与构建时工作区算过，完全一致。",
     "buildInputCheck": {
-      "buildRoot": "build/foundation-next20b-20261024",
+      "buildRoot": "build/startup-write-fix-20261024",
       "note": "构建输出在仓库内的 build/ 目录（AGENT_EXECUTION.md：不外迁 buildRoot）；源码始终在 F:\\学习app，未复制项目、未建 worktree。"
     },
     "questionAssetsChanged": true,
     "realModel": "本轮没有调用真实模型，没有生成请求",
     "includes": [
-      "本轮接入的 20 个单元（每单元一份 5 题卷，逐个在候选包资产里核对过）：cs-118#1#1、cs-097#1#1、math-010#0#2、cs-119#1#1、math-011#0#2、math-050#0#2、cs-098#1#1、math-012#0#2、math-014#0#1、math-051#0#1、math-052#0#1、math-060#0#1、cs-085#0#1、cs-100#0#1、cs-120#1#1、math-015#0#1、cs-113#0#1、cs-121#0#1、math-016#0#1、math-053#0#1；升级读回三路径各 3 次全绿；启动 busy 做成 5 轮实测并定位到阶段",
-      "候选包里的题库（从包内 assets 复算，不是手写）：493 卷 / 2465 题（h6 468 卷 / 2340 题，r6 25 卷 / 125 题）",
-      "缺卷同口径复算（来自 app\\build\\quiz-volume-coverage-20261024\\gap.json）：全部基础单元 306（已覆盖 203、还缺 103）；已排进计划的基础单元 293（已覆盖 196、还缺 97）；二轮单元 167（已覆盖 81、还缺 86）",
-      "本批题的程序独立复算（来自 build\\foundation-next20b-20261024\\recompute-report.json）：覆盖 20 个单元 / 100 题，不一致 0 题",
+      "本轮接入的 20 个单元（每单元一份 5 题卷，逐个在候选包资产里核对过）：math-050#r2#0#1、math-057#r2#0#1、math-052#r2#0#1、math-058#r2#0#1、math-060#r2#0#1、math-062#r2#0#1、math-065#r2#0#1、cs-097#r2#1#0、math-001#r2#0#1、cs-083#r2#0#1、cs-098#r2#1#0、cs-118#r2#1#0、math-002#r2#0#1、cs-100#r2#1#0、cs-119#r2#1#0、math-004#r2#0#1、cs-100#r2#2#0、cs-119#r2#2#0、math-005#r2#0#1、cs-103#r2#1#0；主键读取和后台排程恢复写入响应；接入二轮20卷100题；保留同档案性能对照、反例与A/B/C各3次升级读回",
+      "候选包里的题库（从包内 assets 复算，不是手写）：513 卷 / 2565 题（h6 488 卷 / 2440 题，r6 25 卷 / 125 题）",
+      "缺卷同口径复算（来自 app\\build\\quiz-volume-coverage-20261024\\gap.json）：全部基础单元 306（已覆盖 203、还缺 103）；已排进计划的基础单元 293（已覆盖 196、还缺 97）；二轮单元 167（已覆盖 101、还缺 66）",
+      "本批题的程序独立复算（来自 build\\round2-first20-20261024\\recompute-report.json）：覆盖 20 个单元 / 100 题，不一致 0 题",
       "答案/审校一致性闸门（tools/check_quiz_review_consistency.py）：G1 答案键合法、G2 check 声明与 answers 一致、G3 审校内容指纹、G4 三件套一致、G5 资产一致、G6 全部已跟踪源稿答案键合法",
       "正常入口绑定核对：投影 → TaskScopes.of → catalog.match，本批单元逐个领到自己的 5 题；虚构身份与错节身份都被拒",
-      "升级读回三路径验收：干净测试夹具 / 保留已有状态的原步骤升级 / 先跑原先相关套件再执行同一升级段，每条路径各连续 3 次；播种调用等待实际完成并报告成功，升级前后核对同一批确定身份的任务与相关学习记录"
+      "升级读回三路径验收：干净测试夹具 / 保留已有状态的原步骤升级 / 先跑原先相关套件再执行同一升级段，每条路径各连续 3 次；播种调用等待实际完成并报告成功，升级前后核对同一批确定身份的任务与相关学习记录",
+      "按主键幂等写台账，保留元数据与完整undo；快照内索引不改变纯引擎契约。",
+      "现有排程在内存快照计算，短事务校验并应用差异；新写入epoch使迟到结果回滚；真实边界内去重。",
+      "真实笔记/草稿/测验/计时写入、存活进程force-stop读回及A/B/C九次实际覆盖升级。"
     ],
     "notRun": [
       "真机",
@@ -118,7 +121,7 @@
       "真实板卡实验与真实模型调用都没有做",
       "没有购买任何开发板、教材或服务"
     ],
-    "supplementaryReport": "requirements/foundation-next20b-20261024/handoff.md"
+    "supplementaryReport": "requirements/startup-write-fix-20261024/handoff.md"
   },
   "installedBaseApkSha256Matches": true,
   "history": [
@@ -255,6 +258,18 @@
       "notClaimed": [
         "该历史条目不声称是本包的构建输入"
       ]
+    },
+    {
+      "version": "2.0.25",
+      "versionCode": 68,
+      "sha256": "b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255",
+      "bytes": 20627589,
+      "builtAt": "2026-10-24T21:41:28+08:00",
+      "sourceCommit": "609fcd435382369e9ceac6f60438a3480cb9caed",
+      "sourceCommitRole": "上一版（2.0.25）的产物身份，保留历史语义。",
+      "notClaimed": [
+        "该历史条目不声称是本包的构建输入"
+      ]
     }
   ],
   "questionAssetsChanged": true,
@@ -268,49 +283,49 @@
   ],
   "sourceInputsWorkingTree": {
     "release": {
-      "files": 214,
-      "sha256": "6a5329bed70055c3f0961b85c158ad2f7a974ef2991e134aeec8d5bd03843d10"
+      "files": 215,
+      "sha256": "a3839dc69d58b0feb6d977401ca710ae441330eab91c857186ce125c9edbaf02"
     },
     "unit": {
-      "files": 100,
-      "sha256": "fa823d81207663caa3977ab654a3a98c4a40440408f80af39b024db27a953bbf"
+      "files": 101,
+      "sha256": "f64b3316dd8025c5432b30d15d812a2ad3888b2071e20d92494642d4f1dc7922"
     },
     "device": {
-      "files": 99,
-      "sha256": "def933f73593eba18f17eb2257189162b0b8896345c8158fdd3c1ca0170d8f1f"
+      "files": 106,
+      "sha256": "be816bf6286c418674b80283748597d27e9a35999d1cb49883ec12828184a5d4"
     }
   },
   "questionAssets": {
     "source": "候选 APK 内的 assets/horizon_task_quizzes.json",
-    "papers": 493,
-    "questions": 2465,
-    "h6Papers": 468,
-    "h6Questions": 2340,
+    "papers": 513,
+    "questions": 2565,
+    "h6Papers": 488,
+    "h6Questions": 2440,
     "r6Papers": 25,
     "r6Questions": 125,
     "batchUnits": 20,
     "batchUnitsVerifiedInApk": true,
     "batchUnitList": [
-      "cs-118#1#1",
-      "cs-097#1#1",
-      "math-010#0#2",
-      "cs-119#1#1",
-      "math-011#0#2",
-      "math-050#0#2",
-      "cs-098#1#1",
-      "math-012#0#2",
-      "math-014#0#1",
-      "math-051#0#1",
-      "math-052#0#1",
-      "math-060#0#1",
-      "cs-085#0#1",
-      "cs-100#0#1",
-      "cs-120#1#1",
-      "math-015#0#1",
-      "cs-113#0#1",
-      "cs-121#0#1",
-      "math-016#0#1",
-      "math-053#0#1"
+      "math-050#r2#0#1",
+      "math-057#r2#0#1",
+      "math-052#r2#0#1",
+      "math-058#r2#0#1",
+      "math-060#r2#0#1",
+      "math-062#r2#0#1",
+      "math-065#r2#0#1",
+      "cs-097#r2#1#0",
+      "math-001#r2#0#1",
+      "cs-083#r2#0#1",
+      "cs-098#r2#1#0",
+      "cs-118#r2#1#0",
+      "math-002#r2#0#1",
+      "cs-100#r2#1#0",
+      "cs-119#r2#1#0",
+      "math-004#r2#0#1",
+      "cs-100#r2#2#0",
+      "cs-119#r2#2#0",
+      "math-005#r2#0#1",
+      "cs-103#r2#1#0"
     ],
     "coverage": {
       "allFoundationUnits": 306,
@@ -320,9 +335,35 @@
       "plannedFoundationCovered": 196,
       "plannedFoundationMissing": 97,
       "roundTwoUnits": 167,
-      "roundTwoCovered": 81,
-      "roundTwoMissing": 86,
+      "roundTwoCovered": 101,
+      "roundTwoMissing": 66,
       "source": "app\\build\\quiz-volume-coverage-20261024\\gap.json"
     }
-  }
+  },
+  "performanceEvidence": {
+    "summary": "dist/validation/2.0.26/performance/final-performance-summary.json",
+    "fixedArchiveSha256": "bc185b822fc728dfd12c433b00e7793907ada07f73c58a882c8c25f266a1b22e",
+    "beforeSamples": 3,
+    "afterSamples": 3,
+    "startupSameLargeArchiveSamples": 3,
+    "claimsP95": false,
+    "physicalDevice": false
+  },
+  "upgradeAcceptance": {
+    "paths": 3,
+    "repeatsEach": 3,
+    "passed": 9,
+    "expected": 9,
+    "missing": 0,
+    "evidence": "dist/validation/2.0.26/upgrades/summary.json",
+    "priorSporadicFailureRootCause": "unknown"
+  },
+  "retainedBaseline": {
+    "version": "2.0.25",
+    "versionCode": 68,
+    "apk": "YanXu-2.0.25.apk",
+    "sha256": "b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255",
+    "bytes": 20627589
+  },
+  "evidenceArchiveNote": "归档副本仅统一行尾、删除行尾空白及多余尾部空行；原始字节留build/startup-write-fix-20261024。对比命令产生文本，归档为frozen-573-compare.txt。"
 }
