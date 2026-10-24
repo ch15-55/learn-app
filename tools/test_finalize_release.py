@@ -35,23 +35,44 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools" / "finalize_release.py"
-APK = ROOT / "dist" / "YanXu.apk"          # 上一轮发布的 2.0.24 正式包（版本号与本测试一致）
-VERSION = "2.0.24"
-VERSION_CODE = 67
+APK = ROOT / "dist" / "YanXu.apk"          # 当前已发布的正式包（与 dist/manifest.json 同批）
+LIVE_MANIFEST = ROOT / "dist" / "manifest.json"
+# 下面这组是**自测自己的假上一版清单**（写进临时 dist 里喂给工具），不是线上上一版。
 PREV_VERSION = "2.0.23"
 PREV_CODE = 66
 PREV_SHA = "ee30cacd563c1073c13d28890129e58c54820db64e7bcbd35ba575947d38bf62"
 PREV_BYTES = 20578569
 PREV_COMMIT = "10b86ada43def795f48fa969e93496d9197473d4"
 OLD_SOURCE_COMMIT = "0b27094eda7de31be377bf3e8446ab42c05e0e23"  # 合并他线之前的提交
-# 自测用的 APK 是**已发布的 2.0.24 正式包**，所以本批单元必须用 2.0.24 那一批：
-# 收口工具会逐个回包里的 assets 核对，缺一份或不是五题就中止。
-BATCH_UNITS = [
-    "math-006#0#1", "math-008#0#1", "cs-097#0#1", "cs-118#0#1", "math-009#0#1",
-    "math-010#0#1", "math-057#0#1", "cs-119#0#1", "math-011#0#1", "math-049#0#1",
-    "cs-083#0#1", "math-012#0#1", "math-050#0#1", "math-058#0#1", "cs-098#0#1",
-    "math-013#0#1", "math-059#0#1", "cs-084#0#1", "cs-112#0#1", "cs-120#0#1",
-]
+
+
+def load_live_release() -> dict:
+    """从**当前已发布的正式包**读出本自测要用的版本号、本批单元与批次名。
+
+    不能写死某个版本：写死的话，每次正式发行把 dist/ 换成新包，这个自测就会
+    因为「包内版本与预期不一致」整体失效（自测自己会变成过期的东西）。
+    口径改为：dist/manifest.json 与 dist/YanXu.apk 永远是同一批，自测按它们
+    当前登记的身份走；断言语义不变（包内版本必须与登记一致，本批单元必须逐个在包里）。
+    """
+    if not LIVE_MANIFEST.is_file():
+        raise SystemExit(f"找不到 {LIVE_MANIFEST}，本自测无法运行")
+    live = json.loads(LIVE_MANIFEST.read_text(encoding="utf-8"))
+    units = list((live.get("questionAssets") or {}).get("batchUnitList") or [])
+    if not units:
+        raise SystemExit(f"{LIVE_MANIFEST} 里没有 questionAssets.batchUnitList，本自测无法运行")
+    return {
+        "version": str(live.get("version") or ""),
+        "versionCode": int(live.get("versionCode") or 0),
+        "batchUnits": units,
+        "round": str((live.get("provenance") or {}).get("round") or "foundation-next20b-20261024"),
+    }
+
+
+LIVE = load_live_release()
+VERSION = LIVE["version"]
+VERSION_CODE = LIVE["versionCode"]
+BATCH_UNITS = LIVE["batchUnits"]
+ROUND = LIVE["round"]
 
 results: list[tuple[bool, str, str]] = []
 
@@ -66,7 +87,7 @@ def run_tool(dist: Path, evidence: Path, unit_report: Path, lint_report: Path,
     cmd = [
         sys.executable, str(TOOL),
         "--version", VERSION, "--version-code", str(VERSION_CODE),
-        "--round", "foundation-next20b-20261024",
+        "--round", ROUND,
         "--dist-root", str(dist),
         "--apk", str(APK),
         "--build-root", str(dist),
@@ -134,11 +155,13 @@ def fingerprint_of(commit: str) -> dict:
 
 def main() -> int:
     if not APK.exists():
-        print(f"找不到上一轮正式包 {APK}，本自测无法运行", file=sys.stderr)
+        print(f"找不到当前正式包 {APK}，本自测无法运行", file=sys.stderr)
         return 2
 
-    tmp = Path(tempfile.mkdtemp(prefix="finalize-selftest-",
-                                 dir=str(ROOT / "build" / "foundation-next20b-20261024")))
+    # 临时产物只落仓库 build/ 内（AGENT_EXECUTION.md：不外迁 buildRoot）。
+    scratch = ROOT / "build" / "finalize-release-selftest"
+    scratch.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix="finalize-selftest-", dir=str(scratch)))
     try:
         dist = tmp / "dist"
         evidence, unit_report, lint_report, runner_log = build_evidence(tmp)
