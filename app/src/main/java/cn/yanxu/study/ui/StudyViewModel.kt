@@ -265,7 +265,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             actions.withLock {
                 if((draftEpoch[key] ?: 0)!=epoch)return@withLock
                 runCatching { val snap=withContext(Dispatchers.IO) {
-                    if(deleteIfEqual!=null && value==deleteIfEqual){ if(repo.dao.versions().any{it.id==key})repo.dao.deleteVersion(key) }
+                    if(deleteIfEqual!=null && value==deleteIfEqual){ if(repo.dao.versionById(key)!=null)repo.dao.deleteVersion(key) }
                     else repo.putRecord(key,value)
                     repo.snapshot()
                 }; publishState(snap) }.onFailure { error ->

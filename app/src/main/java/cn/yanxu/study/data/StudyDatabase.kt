@@ -25,6 +25,7 @@ interface StudyDao {
     @Query("SELECT * FROM DailyReflection") suspend fun reflections(): List<DailyReflection>
     @Query("SELECT * FROM MockExam") suspend fun exams(): List<MockExam>
     @Query("SELECT * FROM StudyPlanVersion ORDER BY createdAt DESC") suspend fun versions(): List<StudyPlanVersion>
+    @Query("SELECT * FROM StudyPlanVersion WHERE id = :id") suspend fun versionById(id: String): StudyPlanVersion?
 
     @Upsert suspend fun put(value: UserProfile)
     @Upsert suspend fun put(value: ExamGoal)

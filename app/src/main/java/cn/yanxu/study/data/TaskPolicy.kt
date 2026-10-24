@@ -3,6 +3,7 @@ package cn.yanxu.study.data
 import cn.yanxu.study.engine.Planner
 import cn.yanxu.study.engine.ExamFocusMode
 import cn.yanxu.study.engine.courseActiveOn
+import androidx.room.withTransaction
 import com.google.gson.Gson
 import java.time.LocalDate
 
@@ -60,9 +61,13 @@ fun replanDiffText(before:List<LearningTask>,after:List<LearningTask>):String {
 }
 
 inline fun <reified T> StudySnapshot.record(id:String):T? = versions.firstOrNull{it.id==id}?.let{runCatching{Gson().fromJson<T>(it.description,object:com.google.gson.reflect.TypeToken<T>(){}.type)}.getOrNull()}
-suspend fun Repository.putRecord(id:String,value:Any) {
+suspend fun Repository.putRecord(id:String,value:Any) = db.withTransaction {
     val text=gson.toJson(value)
-    if(dao.versions().none{it.id==id && it.description==text})dao.putVersions(listOf(StudyPlanVersion(id,System.currentTimeMillis(),Planner.RULE_VERSION,text)))
+    val previous=dao.versionById(id)
+    if(previous?.description!=text)dao.putVersions(listOf(
+        previous?.copy(createdAt=System.currentTimeMillis(),ruleVersion=Planner.RULE_VERSION,description=text)
+            ?: StudyPlanVersion(id,System.currentTimeMillis(),Planner.RULE_VERSION,text)
+    ))
 }
 fun StudySnapshot.identity(t:LearningTask):TaskIdentity = record<TaskIdentity>("task-identity:${t.id}") ?: TaskIdentity("manual")
 

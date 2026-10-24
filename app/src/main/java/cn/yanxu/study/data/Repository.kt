@@ -43,13 +43,13 @@ class Repository(val context: Context, val db: StudyDatabase) {
         } else {
             val defaults=curriculum.getAsJsonArray("nodes").map{gson.fromJson(it,SyllabusNode::class.java)}.associateBy{it.id}
             val legacy=listOf("高中数学复习资料：","高等数学教材：","线性代数教材：","概率论与数理统计教材：","数据结构教材：","计算机组成原理教材：","操作系统教材：","计算机网络教材：","合法词典、语法教材与自备英语一真题")
-            if(dao.versions().none{it.id=="repair:legacy-materials-v2"}) {
+            if(dao.versionById("repair:legacy-materials-v2")==null) {
                 dao.putNodes(dao.nodes().filter{n->defaults.containsKey(n.id) && legacy.any{n.resource.startsWith(it)}}.map{it.copy(resource=defaults.getValue(it.id).resource)})
             }
             dao.profiles().firstOrNull()?.takeIf{it.semesterStart=="2026-08-31"}?.let{dao.put(it.copy(semesterStart="2026-09-07"))}
         }
         putRecord("repair:legacy-materials-v2",true)
-        if(includePersonalSchedule && dao.versions().none{it.id==PERSONAL_TIMETABLE_VERSION}) {
+        if(includePersonalSchedule && dao.versionById(PERSONAL_TIMETABLE_VERSION)==null) {
             if(dao.courses().any{it.id.startsWith("personal:")}) {
                 dao.putVersions(listOf(StudyPlanVersion(PERSONAL_TIMETABLE_VERSION,System.currentTimeMillis(),Planner.RULE_VERSION,"已保留你提供的课表及后续校正")))
             } else {
@@ -59,37 +59,37 @@ class Repository(val context: Context, val db: StudyDatabase) {
                 if(!personalTimetableConflicts(snapshot(),personalCourses(pairs),semester))applyPersonalTimetable(pairs,semester)
             }
         }
-        if(includePersonalSchedule && dao.versions().none{it.id==StudyProgram.ID}) {
+        if(includePersonalSchedule && dao.versionById(StudyProgram.ID)==null) {
             val p=dao.profiles().first()
             // These two tracks are independent starting points, not inferred mastery.
             dao.putNodes(dao.nodes().filter{(it.id=="math-008" && it.prerequisites=="math-007") || (it.id=="english-134" && it.prerequisites=="english-133")}.map{it.copy(prerequisites="")})
             saveProgram(StudyProgram(startDate=maxOf(LocalDate.now(),LocalDate.parse(p.startDate)).toString()),replan=p.onboarded)
         }
-        if(dao.versions().none{it.id=="repair:program-block-1.7.1"}) {
+        if(dao.versionById("repair:program-block-1.7.1")==null) {
             // 只记录"已提示过整块学习"。2026-10-21 起首页那个"切换到 180 分钟"入口已经撤掉：
             // 现在没有起步时长也没有 180 分钟封顶，强度按当天真实可排容量决定，不再需要用户手动切换模式。
             putRecord("repair:program-block-1.7.1",true)
         }
-        if(dao.versions().none{it.id=="repair:wrong-merge-1.7.6"} || dao.versions().none{it.id=="repair:wrong-merge-1.7.7"}) {
+        if(dao.versionById("repair:wrong-merge-1.7.6")==null || dao.versionById("repair:wrong-merge-1.7.7")==null) {
             val rows=dao.wrong()
-            if(dao.versions().none{it.id=="backup:wrong-rows-before-1.7.7"})putRecord("backup:wrong-rows-before-1.7.7",rows)
+            if(dao.versionById("backup:wrong-rows-before-1.7.7")==null)putRecord("backup:wrong-rows-before-1.7.7",rows)
             val merged=mergeWrongRows(rows)
             if(merged.keep.isNotEmpty())dao.putWrong(merged.keep)
             merged.deleteIds.forEach{dao.deleteWrong(it)}
             putRecord("repair:wrong-merge-1.7.6",true)
             putRecord("repair:wrong-merge-1.7.7",true)
         }
-        if(dao.versions().none{it.id=="repair:identity-v2"}) {
+        if(dao.versionById("repair:identity-v2")==null) {
             dao.tasks().forEach{t->
-                if(dao.versions().none{it.id=="task-identity:${t.id}"})putRecord("task-identity:${t.id}",TaskIdentity(if(t.id.startsWith("r") && t.id.substringAfter(':').startsWith(t.date+":"+t.nodeId+":"))"generated" else "manual"))
+                if(dao.versionById("task-identity:${t.id}")==null)putRecord("task-identity:${t.id}",TaskIdentity(if(t.id.startsWith("r") && t.id.substringAfter(':').startsWith(t.date+":"+t.nodeId+":"))"generated" else "manual"))
             }
             putRecord("repair:identity-v2",true)
         }
-        if(dao.versions().none{it.id=="repair:independent-tracks-v2"}) {
+        if(dao.versionById("repair:independent-tracks-v2")==null) {
             dao.putNodes(dao.nodes().filter{(it.id=="math-049" && it.prerequisites=="math-048") || (it.id=="math-057" && it.prerequisites=="math-056") || (it.id=="cs-081" && it.prerequisites=="cpp-080")}.map{it.copy(prerequisites=if(it.id=="math-057")"math-022" else "")})
             putRecord("repair:independent-tracks-v2",true)
         }
-        if(dao.versions().none{it.id=="repair:independent-tracks-v3"}) {
+        if(dao.versionById("repair:independent-tracks-v3")==null) {
             // 2026-10-21 高强度双主线：线代、概率、数据结构、操作系统各自从本分支可学的第一节开始，
             // 不再被"必须先学完另一条线"挡住。真实前置仍然保留：
             // 行列式与随机事件需要极限与连续（math-008）；数据结构与操作系统的第一节没有更早的必需前置。
@@ -102,11 +102,11 @@ class Repository(val context: Context, val db: StudyDatabase) {
             }.map{ if(it.id=="math-049"||it.id=="math-057") it.copy(prerequisites="math-008") else it.copy(prerequisites="") })
             putRecord("repair:independent-tracks-v3",true)
         }
-        if(dao.versions().none{it.id=="repair:completion-v2"}) {
+        if(dao.versionById("repair:completion-v2")==null) {
             dao.putTasks(dao.tasks().filter{t->t.status=="需要巩固" && dao.attempts().any{it.taskId==t.id && it.mode !in setOf("知识点小测","应用小测")}}.map{it.copy(status="等待复习")})
             putRecord("repair:completion-v2",true)
         }
-        if(dao.versions().none{it.id=="repair:content-v3"}) {
+        if(dao.versionById("repair:content-v3")==null) {
             val defaults=curriculum.getAsJsonArray("nodes").map{gson.fromJson(it,SyllabusNode::class.java)}.associateBy{it.id}
             val upgrades=context.assets.open("content-upgrade.json").reader().use{JsonParser.parseReader(it).asJsonObject}
             dao.putNodes(dao.nodes().map{n->
