@@ -17,7 +17,16 @@
         --build-root <buildRoot> --source-commit <sha> \
         --unit-report <buildRoot>/app/test-results/testDebugUnitTest \
         --lint-report <buildRoot>/app/reports/lint-results-debug.xml \
-        --device-evidence <buildRoot>/validation-2.0.24
+        --device-evidence <buildRoot>/validation-2.0.25/device-suites \
+        --batch-units <本批单元，逗号分隔> \
+        --coverage-report <覆盖清点产物 gap.json> \
+        --recompute-report <独立复算报告 recompute-report.json>
+
+清单里的关键数字**全部从证据复算**，不抄上一轮的手写值：
+  * 题库卷数/题数 → 从**候选包自己的** assets/horizon_task_quizzes.json 读；
+  * 本批单元 → 逐个回包里的 assets 核对（缺一份或不是五题就中止，退出码 9）；
+  * 缺卷覆盖数字 → 从覆盖清点产物 gap.json 读；
+  * 独立复算题数/不一致数 → 从复算报告读（有不一致就中止，退出码 11）。
 
 任何一项与预期不符（包内版本、失败套件、非零失败数）就中止，不写 dist。
 """
@@ -30,6 +39,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -42,13 +52,9 @@ DEFAULT_VERSION_CODE = 67
 DEFAULT_ROUND = "foundation-next20-20261023"
 CST = timezone(timedelta(hours=8))
 
-# 本轮续补的 20 个基础缺卷单元（按 2026-10-22 投影的排程日期取的可核实单元）
-DEFAULT_BATCH_UNITS = [
-    "math-006#0#1", "math-008#0#1", "cs-097#0#1", "cs-118#0#1", "math-009#0#1",
-    "math-010#0#1", "math-057#0#1", "cs-119#0#1", "math-011#0#1", "math-049#0#1",
-    "cs-083#0#1", "math-012#0#1", "math-050#0#1", "math-058#0#1", "cs-098#0#1",
-    "math-013#0#1", "math-059#0#1", "cs-084#0#1", "cs-112#0#1", "cs-120#0#1",
-]
+# 本批接入的单元清单**不写死在这里**：正式收口必须用 --batch-units 显式传，
+# 否则上一轮的清单会被悄悄继承到下一轮（2.0.24 的清单曾经就这么被带进过）。
+# 收口时还会逐个回候选包里核对：缺一份或不是五题就中止。
 
 
 def sha256(path: Path) -> str:
@@ -119,14 +125,67 @@ def lint_counts(path: Path) -> tuple[int, int, int]:
     return counts.get("Error", 0) + counts.get("Fatal", 0), counts.get("Warning", 0), hints
 
 
+def asset_counts_from_apk(apk: Path) -> dict:
+    """从**候选包自己**的 assets 里读题库，统计卷数与题数。
+
+    清单里的题库数字必须能从这个包里复算出来，而不是抄上一轮的手写值。
+    """
+    with zipfile.ZipFile(apk) as zf:
+        names = [n for n in zf.namelist() if n.endswith("horizon_task_quizzes.json")]
+        if not names:
+            raise SystemExit("FAIL: 候选包里没有 horizon_task_quizzes.json")
+        payload = json.loads(zf.read(names[0]).decode("utf-8"))
+    papers = payload.get("papers") or []
+    h6 = [p for p in papers if str(p.get("taskId") or "").startswith("h6:")]
+    r6 = [p for p in papers if str(p.get("taskId") or "").startswith("r6:")]
+
+    def qcount(items: list) -> int:
+        return sum(len(p.get("questions") or []) for p in items)
+
+    unit_questions: dict[str, int] = {}
+    for paper in papers:
+        unit_questions[str(paper.get("unitId") or "")] = len(paper.get("questions") or [])
+    return {
+        "papers": len(papers),
+        "questions": qcount(papers),
+        "h6Papers": len(h6),
+        "h6Questions": qcount(h6),
+        "r6Papers": len(r6),
+        "r6Questions": qcount(r6),
+        "unitQuestions": unit_questions,
+        "assetFile": names[0],
+    }
+
+
+def coverage_counts(path: Path) -> dict:
+    """从覆盖清点产物（gap.json）读同口径覆盖数字。"""
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    all_units = int(data.get("allFoundationUnits") or 0)
+    all_missing = int(data.get("allFoundationMissing") or 0)
+    return {
+        "allFoundationUnits": all_units,
+        "allFoundationCovered": all_units - all_missing,
+        "allFoundationMissing": all_missing,
+        "plannedFoundationUnits": int(data.get("plannedFoundationUnits") or 0),
+        "plannedFoundationCovered": int(data.get("plannedFoundationCovered") or 0),
+        "plannedFoundationMissing": int(data.get("plannedFoundationMissing") or 0),
+        "roundTwoUnits": int(data.get("roundTwoUnits") or 0),
+        "roundTwoCovered": int(data.get("roundTwoCovered") or 0),
+        "roundTwoMissing": int(data.get("roundTwoMissing") or 0),
+        "source": str(path),
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default=DEFAULT_VERSION, help="要收口的版本号（默认沿用上一版）")
     ap.add_argument("--version-code", type=int, default=DEFAULT_VERSION_CODE, help="versionCode")
     ap.add_argument("--round", default=DEFAULT_ROUND, help="本轮批次名（requirements/<批次>/…）")
     ap.add_argument("--dist-root", default=str(ROOT / "dist"), help="发行清单与证据的输出根目录")
-    ap.add_argument("--batch-units", default=",".join(DEFAULT_BATCH_UNITS),
-                    help="本批接入的单元清单（逗号分隔）")
+    ap.add_argument("--batch-units", required=True,
+                    help="本批接入的单元清单（逗号分隔）；必填，不写死默认值")
     ap.add_argument("--round-note", default="",
                     help="本轮做了什么的一句话，写进 provenance.includes")
     ap.add_argument("--apk", required=True)
@@ -135,6 +194,10 @@ def main() -> int:
                     help="构建输入的那次提交；提交不存在时必须拒绝收口")
     ap.add_argument("--unit-report", default="")
     ap.add_argument("--lint-report", default="")
+    ap.add_argument("--coverage-report", default="",
+                    help="覆盖清点产物 gap.json；清单里的覆盖数字从它复算，不手写")
+    ap.add_argument("--recompute-report", default="",
+                    help="本批题的程序独立复算报告 recompute-report.json；清单里的复算数字从它复算")
     ap.add_argument("--device-evidence", required=True)
     ap.add_argument("--runner-log", default="",
                     help="设备验收脚本的运行日志（可选），会归档进 dist/validation/<版本>/")
@@ -201,6 +264,35 @@ def main() -> int:
     if d_suites == 0 or d_cases == 0:
         print("设备证据为空，停止收口", file=sys.stderr)
         return 7
+
+    # 题库数字从**候选包自己**的 assets 里复算；本批接入的单元必须逐个在包里、各 5 题。
+    assets = asset_counts_from_apk(apk)
+    unit_questions = assets.pop("unitQuestions")
+    missing_units = []
+    for unit in BATCH_UNITS:
+        count = unit_questions.get(unit)
+        if count is None:
+            missing_units.append(f"{unit}：候选包里没有这一份")
+        elif count != 5:
+            missing_units.append(f"{unit}：候选包里只有 {count} 题")
+    if missing_units:
+        print("本批单元在候选包里不可用，停止收口：" + "；".join(missing_units), file=sys.stderr)
+        return 9
+    coverage = coverage_counts(Path(args.coverage_report)) if args.coverage_report else {}
+    recompute = {}
+    if args.recompute_report:
+        rp = Path(args.recompute_report)
+        if not rp.exists():
+            print(f"复算报告不存在：{rp}", file=sys.stderr)
+            return 10
+        raw = json.loads(rp.read_text(encoding="utf-8"))
+        recompute = {"checked": int(raw.get("checked") or 0),
+                     "mismatch": int(raw.get("mismatch") or 0),
+                     "units": len(raw.get("perUnit") or {}),
+                     "source": str(rp)}
+        if recompute["mismatch"]:
+            print(f"复算有不一致题，停止收口：{recompute['mismatch']}", file=sys.stderr)
+            return 11
 
     # 提交态指纹绑定**构建输入的那次提交**，不绑 HEAD：收口脚本要在提交后再跑，
     # HEAD 会往前挪，但清单里的指纹必须始终指向这个包真正的构建输入。
@@ -342,6 +434,21 @@ def main() -> int:
         "lintDebug": f"{lint_errors} errors, {lint_warnings} warnings, {lint_hints} hints",
         "note": "按 lint XML 的 severity 字段重算，不抄 Gradle 的 BUILD SUCCESSFUL。",
     }
+    # 题库与覆盖数字：从**候选包自己的 assets**与覆盖清点产物复算，任何人都能重算核对。
+    manifest["questionAssets"] = {
+        "source": "候选 APK 内的 assets/horizon_task_quizzes.json",
+        "papers": assets["papers"],
+        "questions": assets["questions"],
+        "h6Papers": assets["h6Papers"],
+        "h6Questions": assets["h6Questions"],
+        "r6Papers": assets["r6Papers"],
+        "r6Questions": assets["r6Questions"],
+        "batchUnits": len(BATCH_UNITS),
+        "batchUnitsVerifiedInApk": True,
+        "batchUnitList": BATCH_UNITS,
+    }
+    if coverage:
+        manifest["questionAssets"]["coverage"] = coverage
     ai = manifest.get("ai") or {}
     ai.update({
         "paidGenerationCalls": 0,
@@ -404,22 +511,32 @@ def main() -> int:
         "questionAssetsChanged": True,
         "realModel": "本轮没有调用真实模型，没有生成请求",
         "includes": [
-            f"本轮接入的 {len(BATCH_UNITS)} 个单元（每单元一份 5 题卷）："
+            f"本轮接入的 {len(BATCH_UNITS)} 个单元（每单元一份 5 题卷，逐个在候选包资产里核对过）："
             + "、".join(BATCH_UNITS)
             + (f"；{args.round_note}" if args.round_note else ""),
-            "基础缺卷统计口径纠偏：权威单元集合改按投影台账 unitLedger 分类（剔除周末排课说明父节点等），"
-            "粗筛 308 → 权威 306；与 tools/verify_schedule_balance.py 按完整单元集合对账 306/306、差集 0/0",
-            "缺卷同口径复算：全部基础单元 306（已覆盖 183、还缺 123，复算前 143）、"
-            "当前已排基础单元 293（还缺 117，复算前 137）",
-            "题库资产 453 卷 / 2265 题 → 473 卷 / 2365 题；只新增 100 题，已有题改动 0",
+            f"候选包里的题库（从包内 assets 复算，不是手写）：{assets['papers']} 卷 / {assets['questions']} 题"
+            f"（h6 {assets['h6Papers']} 卷 / {assets['h6Questions']} 题，"
+            f"r6 {assets['r6Papers']} 卷 / {assets['r6Questions']} 题）",
+            (f"缺卷同口径复算（来自 {coverage.get('source')}）："
+             f"全部基础单元 {coverage['allFoundationUnits']}"
+             f"（已覆盖 {coverage['allFoundationCovered']}、还缺 {coverage['allFoundationMissing']}）；"
+             f"已排进计划的基础单元 {coverage['plannedFoundationUnits']}"
+             f"（已覆盖 {coverage['plannedFoundationCovered']}、还缺 {coverage['plannedFoundationMissing']}）；"
+             f"二轮单元 {coverage['roundTwoUnits']}"
+             f"（已覆盖 {coverage['roundTwoCovered']}、还缺 {coverage['roundTwoMissing']}）"
+             if coverage else "本轮没有提供覆盖清点产物，清单里不写缺卷数字"),
+            (f"本批题的程序独立复算（来自 {recompute.get('source')}）："
+             f"覆盖 {recompute.get('units')} 个单元 / {recompute.get('checked')} 题，"
+             f"不一致 {recompute.get('mismatch')} 题"
+             if recompute else "本轮没有提供复算报告，清单里不写复算数字"),
             "答案/审校一致性闸门（tools/check_quiz_review_consistency.py）："
             "G1 答案键合法、G2 check 声明与 answers 一致、G3 审校内容指纹、G4 三件套一致、"
             "G5 资产一致、G6 全部已跟踪源稿答案键合法",
-            "新增 100 题的程序独立复算 100/100 一致；选项长度比、难度、答案落点分布质量闸门 0 问题",
-            "正常入口绑定核对：投影 → TaskScopes.of → catalog.match，20/20 单元逐个领到 5 题，"
-            "虚构身份 math-998#0#1 被拒",
-            "设备级完整学习路径：20 个单元逐个走生成 → 持久化 → 打开任务与材料 → 取 5 题 → 提交 → "
-            "结果与错题 → 收尾重开读回；界面上用资产里那五题作答、提交、看解析、重开读回成绩",
+            "正常入口绑定核对：投影 → TaskScopes.of → catalog.match，本批单元逐个领到自己的 5 题；"
+            "虚构身份与错节身份都被拒",
+            "升级读回三路径验收：干净测试夹具 / 保留已有状态的原步骤升级 / 先跑原先相关套件再执行同一升级段，"
+            "每条路径各连续 3 次；播种调用等待实际完成并报告成功，"
+            "升级前后核对同一批确定身份的任务与相关学习记录",
         ],
         "notRun": [
             "真机",
@@ -430,8 +547,8 @@ def main() -> int:
             "七天观察",
         ],
         "notClaimed": [
-            "100 题的学科正确性只覆盖本轮程序复算与按课程目录小节命中的部分；"
-            "教材版次、页码、习题题号未核实，题面与解析一律不引用页码",
+            f"本批题（{recompute.get('checked', 0)} 题）的学科正确性只覆盖本轮程序复算"
+            "与按课程目录小节命中的部分；教材版次、页码、习题题号未核实，题面与解析一律不引用页码",
             "自动闸门只判确定可检验的条件（声明与答案字面相等、指纹是否过期），"
             "不判学科正确性，也不替代逐题推导",
             "英语两条基础线的缺卷（词表/篇目依赖用户提供的真实材料）本轮仍未出题",

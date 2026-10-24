@@ -13,6 +13,8 @@
 
 外加：
   R8 清单里的关键数字可由原始证据独立复算（JUnit XML / 设备原始输出 / lint XML / APK 摘要）。
+  R9 清单里的题库数字可由**候选包自己的 assets**复算；本批单元必须逐个在包里、各 5 题。
+  R10 反例：候选包里没有的单元必须被拒（退出码非零，且不写发行清单）。
 
 用法：python tools/test_finalize_release.py
 临时产物只落 build/<批次>/ 下的临时目录。
@@ -40,6 +42,14 @@ PREV_SHA = "ee30cacd563c1073c13d28890129e58c54820db64e7bcbd35ba575947d38bf62"
 PREV_BYTES = 20578569
 PREV_COMMIT = "10b86ada43def795f48fa969e93496d9197473d4"
 OLD_SOURCE_COMMIT = "0b27094eda7de31be377bf3e8446ab42c05e0e23"  # 合并他线之前的提交
+# 自测用的 APK 是**已发布的 2.0.24 正式包**，所以本批单元必须用 2.0.24 那一批：
+# 收口工具会逐个回包里的 assets 核对，缺一份或不是五题就中止。
+BATCH_UNITS = [
+    "math-006#0#1", "math-008#0#1", "cs-097#0#1", "cs-118#0#1", "math-009#0#1",
+    "math-010#0#1", "math-057#0#1", "cs-119#0#1", "math-011#0#1", "math-049#0#1",
+    "cs-083#0#1", "math-012#0#1", "math-050#0#1", "math-058#0#1", "cs-098#0#1",
+    "math-013#0#1", "math-059#0#1", "cs-084#0#1", "cs-112#0#1", "cs-120#0#1",
+]
 
 results: list[tuple[bool, str, str]] = []
 
@@ -49,7 +59,7 @@ def check(ok: bool, name: str, detail: str) -> None:
 
 
 def run_tool(dist: Path, evidence: Path, unit_report: Path, lint_report: Path,
-             runner_log: Path, source_commit: str) -> subprocess.CompletedProcess:
+             runner_log: Path, source_commit: str, batch_units: list | None = None) -> subprocess.CompletedProcess:
     cmd = [
         sys.executable, str(TOOL),
         "--version", VERSION, "--version-code", str(VERSION_CODE),
@@ -62,6 +72,7 @@ def run_tool(dist: Path, evidence: Path, unit_report: Path, lint_report: Path,
         "--lint-report", str(lint_report),
         "--device-evidence", str(evidence),
         "--runner-log", str(runner_log),
+        "--batch-units", ",".join(batch_units if batch_units is not None else BATCH_UNITS),
     ]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", env=env)
@@ -196,6 +207,15 @@ def main() -> int:
         check(before == after, "R7 被拒时没有改动发行清单",
               "清单未变" if before == after else "清单被改了！")
 
+        # R10 本批单元不在候选包里时必须被拒（反例：清单里塞一个包内没有的单元）
+        before = manifest_path.read_bytes()
+        r5 = run_tool(dist, evidence, unit_report, lint_report, runner_log, head_commit,
+                      batch_units=BATCH_UNITS + ["math-998#0"])
+        after = manifest_path.read_bytes()
+        check(r5.returncode != 0, "R10 候选包里没有的单元被拒", f"rc={r5.returncode}")
+        check(before == after, "R10 被拒时没有改动发行清单",
+              "清单未变" if before == after else "清单被改了！")
+
         # R8 关键数字独立复算
         validation = dist / "validation" / VERSION
         classes = tests = failures = errors = skipped = 0
@@ -227,6 +247,25 @@ def main() -> int:
         apk_sha = hashlib.sha256(APK.read_bytes()).hexdigest()
         check(j3["sha256"] == apk_sha and j3["bytes"] == APK.stat().st_size,
               "R8 包身份与实际 APK 一致", f"{apk_sha[:12]} / {APK.stat().st_size}B")
+
+        # R9 清单里的题库数字可由**候选包自己的 assets**复算；本批单元必须逐个在包里、各 5 题。
+        import zipfile
+        with zipfile.ZipFile(APK) as zf:
+            name = next(n for n in zf.namelist() if n.endswith("horizon_task_quizzes.json"))
+            payload = json.loads(zf.read(name).decode("utf-8"))
+        papers = payload.get("papers") or []
+        qa = j3.get("questionAssets") or {}
+        check(qa.get("papers") == len(papers)
+              and qa.get("questions") == sum(len(p.get("questions") or []) for p in papers),
+              "R9 清单题库数字可由候选包 assets 复算",
+              f"清单 {qa.get('papers')} 卷 / {qa.get('questions')} 题，"
+              f"包里 {len(papers)} 卷 / {sum(len(p.get('questions') or []) for p in papers)} 题")
+        by_unit = {str(p.get("unitId") or ""): len(p.get("questions") or []) for p in papers}
+        bad_units = [u for u in BATCH_UNITS if by_unit.get(u) != 5]
+        check(not bad_units, "R9 本批单元在候选包里逐个存在且各 5 题", f"不合格单元：{bad_units}")
+        check(qa.get("batchUnitList") == BATCH_UNITS and qa.get("batchUnitsVerifiedInApk") is True,
+              "R9 清单登记了本批单元清单并标注已回包核对",
+              f"batchUnits={qa.get('batchUnits')}")
 
         passed = sum(1 for ok, _, _ in results if ok)
         for ok, name, detail in results:
