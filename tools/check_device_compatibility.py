@@ -25,14 +25,65 @@ def validate_owner(serial: str, expected: str, actual: str, qemu: str) -> None:
         raise ValueError("emulator ownership mismatch")
 
 
-def check_output(output: str, expected: int) -> dict:
+def check_output(output: str, expected: int, suite: str | None = None) -> dict:
+    output = output.replace("\r\n", "\n").replace("\r", "\n")
     result = parse_instrumentation(output)
+    records, pending, finished, problems = [], set(), set(), []
+    offset = 0
+    for match in re.finditer(r"^INSTRUMENTATION_STATUS_CODE:\s*(-?\d+)\s*$", output, re.M):
+        block = output[offset:match.start()]
+        offset = match.end()
+        fields = dict(re.findall(r"^INSTRUMENTATION_STATUS: (class|test|numtests|current)=([^\r\n]+)$", block, re.M))
+        code = int(match[1])
+        identity = (fields.get("class"), fields.get("test"))
+        if not all(identity) or fields.get("numtests") != str(expected):
+            problems.append("missing identity or conflicting declared test count")
+        if suite:
+            cls, _, method = suite.partition("#")
+            if identity[0] != cls or (method and identity[1] != method):
+                problems.append("case identity differs from requested suite")
+        if code == 1:
+            if identity in pending or identity in finished:
+                problems.append("duplicate case start")
+            pending.add(identity)
+        elif code in (0, -1, -2, -3, -4):
+            if identity not in pending or identity in finished:
+                problems.append("case completion without a unique start")
+            pending.discard(identity)
+            finished.add(identity)
+            records.append(code)
+        else:
+            problems.append("unknown case status")
+    if pending:
+        problems.append("unfinished cases")
+    if re.findall(r"^INSTRUMENTATION_CODE:\s*(-?\d+)\s*$", output, re.M) != ["-1"]:
+        problems.append("missing or conflicting runner completion")
+    read = len(records)
+    failed = sum(code in (-1, -2) for code in records)
+    skipped = sum(code in (-3, -4) for code in records)
+    if read != expected or len(finished) != expected or failed != result["failures"]:
+        problems.append("case records differ from expected or summary counts")
+    result.update(casesRead=read, casesExpected=expected, casesMissing=max(0, expected-read),
+                  successfulCases=records.count(0), failedCases=failed, skippedCases=skipped,
+                  recordProblems=sorted(set(problems)))
     result["expectedTests"] = expected
     result["accepted"] = (result["complete"] and result["tests"] == expected
                           and result["failures"] == 0 and not result["contradiction"]
                           and "INSTRUMENTATION_FAILED" not in output
-                          and not re.search(r"INSTRUMENTATION_STATUS_CODE:\s*-(?:3|4)\b", output))
+                          and not skipped and not problems)
     return result
+
+
+def parse_suites(values: list[str]) -> list[tuple[str, int]]:
+    suites = []
+    for value in values:
+        match = re.fullmatch(r"(cn\.yanxu\.study\.[A-Za-z0-9_.$]+(?:#[A-Za-z0-9_$]+)?)=([1-9]\d*)", value)
+        if not match or any(name == match[1] for name, _ in suites):
+            raise ValueError("invalid or duplicate suite declaration")
+        suites.append((match[1], int(match[2])))
+    if not suites:
+        raise ValueError("at least one suite is required")
+    return suites
 
 
 def hierarchy_findings(xml: str, width: int, height: int) -> dict:
@@ -138,6 +189,12 @@ def main() -> int:
     parser.add_argument("--show-ime-with-hardware-keyboard", choices=("0", "1"))
     parser.add_argument("--capture", action="store_true", help="capture the launched app after suites, before restoring settings")
     args = parser.parse_args()
+    try:
+        suites = parse_suites(args.suite)
+    except ValueError as error:
+        parser.error(str(error))
+    if not re.fullmatch(r"[a-fA-F0-9]{64}", args.apk_sha):
+        parser.error("APK SHA-256 must have 64 hex digits")
     if not args.output.resolve().is_relative_to((ROOT / "build").resolve()):
         parser.error("raw evidence must stay under repository build/")
     if args.output.exists():
@@ -159,15 +216,22 @@ def main() -> int:
         changes.append(("secure", "show_ime_with_hard_keyboard", args.show_ime_with_hardware_keyboard))
     try:
         with temporary_settings(device, changes, settings):
-            for index, suite in enumerate(args.suite):
-                name, count = suite.rsplit("=", 1)
-                if not re.fullmatch(r"cn\.yanxu\.study\.[A-Za-z0-9_.$#]+", name) or int(count) < 1:
-                    parser.error("invalid suite declaration")
-                output = device.text("shell", "am", "instrument", "-w", "-r", "-e", "ownedAvd", args.owned_avd,
-                                     "-e", "class", name, f"{PACKAGE}.test/androidx.test.runner.AndroidJUnitRunner", timeout=300)
+            for index, (name, count) in enumerate(suites):
                 log = f"suite-{index+1:02d}.txt"
+                try:
+                    output = device.text("shell", "am", "instrument", "-w", "-r", "-e", "ownedAvd", args.owned_avd,
+                                         "-e", "class", name, f"{PACKAGE}.test/androidx.test.runner.AndroidJUnitRunner", timeout=300)
+                except subprocess.TimeoutExpired as error:
+                    payload = error.stdout or b""
+                    if isinstance(payload, str):
+                        payload = payload.encode("utf-8")
+                    (args.output / log).write_bytes(payload)
+                    partial = payload.decode("utf-8", errors="replace")
+                    rows.append({"suite": name, "log": log, **check_output(partial, count, name),
+                                 "timedOut": True, "accepted": False})
+                    raise
                 (args.output / log).write_text(output+"\n", encoding="utf-8")
-                rows.append({"suite": name, "log": log, **check_output(output, int(count))})
+                rows.append({"suite": name, "log": log, **check_output(output, count, name)})
             if args.capture:
                 device.text("shell", "am", "start", "-W", "-n", f"{PACKAGE}/.MainActivity")
                 for attempt in range(10):
@@ -189,6 +253,12 @@ def main() -> int:
                     json.dumps(hierarchy, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     finally:
         (args.output / "settings.json").write_text(json.dumps(settings, indent=2)+"\n", encoding="utf-8")
+        progress = {"suitesRead": len(rows), "suitesExpected": len(suites), "suitesMissing": len(suites)-len(rows),
+                    "casesRead": sum(row["casesRead"] for row in rows),
+                    "casesExpected": sum(count for _, count in suites), "rows": rows,
+                    "scope": "Progress only, including interruptions; not a final acceptance verdict."}
+        progress["casesMissing"] = max(0, progress["casesExpected"]-progress["casesRead"])
+        (args.output / "progress.json").write_text(json.dumps(progress, indent=2)+"\n", encoding="utf-8")
     after = device.apk_sha()
     test_after = device.apk_sha(PACKAGE+".test")
     result = {"createdAt": datetime.now(timezone.utc).isoformat(), "ownedAvd": args.owned_avd,
@@ -198,12 +268,16 @@ def main() -> int:
               "suitesExpected": len(args.suite), "rows": rows,
               "accepted": bool(rows) and before == after and test_before == test_after and all(r["accepted"] for r in rows),
               "scope": "Owned emulator only; not physical-device or actual student learning validation."}
-    result.update(testsRead=sum(r["tests"] or 0 for r in rows),
-                  testsExpected=sum(r["expectedTests"] for r in rows),
+    result.update(testsRead=sum(r["casesRead"] for r in rows),
+                  testsExpected=sum(count for _, count in suites),
                   suitesMissing=len(args.suite)-len(rows))
+    result["testsMissing"] = max(0, result["testsExpected"]-result["testsRead"])
     (args.output / "summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print(json.dumps({"suitesRead": len(rows), "suitesExpected": len(args.suite),
-                      "tests": sum(r["tests"] or 0 for r in rows), "accepted": result["accepted"]}))
+                      "suitesMissing": result["suitesMissing"], "testsRead": result["testsRead"],
+                      "tests": result["testsRead"],
+                      "testsExpected": result["testsExpected"], "testsMissing": result["testsMissing"],
+                      "accepted": result["accepted"]}))
     return 0 if result["accepted"] else 1
 
 
