@@ -325,7 +325,7 @@ import java.util.UUID
     if(academic)AcademicCalendarDialog(vm,s){academic=false}
     if(semesterSwitch)SemesterSwitchDialog(vm,s){semesterSwitch=false}
     screenshot?.let{c->EvidenceViewer(vm,EvidenceImage("course", "",c.attachment,0)){screenshot=null}}
-    deleting?.let{c->Confirm("删除这项安排？",c.name,{deleting=null},{vm.act("已删除并重排"){vm.repo.dao.deleteCourse(c.id);vm.repo.plan(LocalDate.now(),recalculate=true)};deleting=null})}
+    deleting?.let{c->Confirm("删除这项安排？",c.name,{deleting=null},{vm.act("安排已删除"){vm.repo.dao.deleteCourse(c.id);kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){vm.refreshScheduleAfterSave(LocalDate.now())}};deleting=null})}
 }
 
 @Composable fun CourseEditor(vm: StudyViewModel,c: CourseSchedule?,close: ()->Unit) {
@@ -354,8 +354,8 @@ import java.util.UUID
     }},confirmButton={TextButton({vm.act("安排已保存"){
         val a=parseClock(start);val b=parseClock(end);require(name.isNotBlank() && a<b && day.toInt() in 1..7 && first.toInt() in 1..104 && last.toInt()>=first.toInt())
         if(exact.isNotBlank())LocalDate.parse(exact)
-        vm.repo.saveCourse(CourseSchedule(c?.id ?: UUID.randomUUID().toString(),name,day.toInt(),a,b,first.toInt(),last.toInt(),parity,exact,category,attachment))
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close()}
+        vm.repo.saveCourse(CourseSchedule(c?.id ?: UUID.randomUUID().toString(),name,day.toInt(),a,b,first.toInt(),last.toInt(),parity,exact,category,attachment),replan=false)
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close();vm.refreshScheduleAfterSave(LocalDate.now())}
     }}){Text("保存")}},dismissButton={TextButton(close){Text("取消")}})
     if(preview && attachment.isNotBlank())EvidenceViewer(vm,EvidenceImage("course","",attachment,0)){preview=false}
 }
@@ -412,8 +412,8 @@ private data class DayWindows(val rest:Boolean,val ranges:List<Pair<String,Strin
                 StudyAvailability("window-$d-$i",d,start,end)
             }.also{require(it.isNotEmpty()){"请至少保留一段时间，或标成休息日"}}
         }
-        vm.repo.saveAvailabilityAll(values)
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close()}
+        vm.repo.saveAvailabilityAll(values,replan=false)
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close();vm.refreshScheduleAfterSave(LocalDate.now())}
     }}){Text("保存改过的星期")}},dismissButton={TextButton(close){Text("关闭")}})
 }
 

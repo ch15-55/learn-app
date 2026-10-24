@@ -55,6 +55,18 @@ import java.time.LocalDate
     ),shapes=Shapes(small=RoundedCornerShape(12.dp),medium=RoundedCornerShape(18.dp),large=RoundedCornerShape(24.dp))) {
         val s by vm.state.collectAsStateWithLifecycle()
         val busy by vm.busy.collectAsStateWithLifecycle()
+        val scheduleUpdating by vm.scheduleUpdating.collectAsStateWithLifecycle()
+        val scheduleError by vm.scheduleError.collectAsStateWithLifecycle()
+        val draftPersistence by vm.draftPersistence.collectAsStateWithLifecycle()
+        val firstContent=remember { java.util.concurrent.atomic.AtomicBoolean() }
+        val firstInteractive=remember { java.util.concurrent.atomic.AtomicBoolean() }
+        LaunchedEffect(s!=null,busy) {
+            if(s!=null) {
+                withFrameNanos { }
+                if(firstContent.compareAndSet(false,true))android.util.Log.i("YanXuStartup","contentFrameAtMs=${android.os.SystemClock.elapsedRealtime()}")
+                if(!busy && firstInteractive.compareAndSet(false,true))android.util.Log.i("YanXuStartup","interactiveFrameAtMs=${android.os.SystemClock.elapsedRealtime()}")
+            }
+        }
         val msg by vm.message.collectAsStateWithLifecycle()
         val roastEnabled by vm.roastNotifications.collectAsStateWithLifecycle()
         val notificationPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->if(!granted)vm.message.value="通知未开启，欠任务狠话会保留在首页"}
@@ -98,6 +110,13 @@ import java.time.LocalDate
         val timerSeconds by vm.timerSeconds.collectAsStateWithLifecycle()
         Scaffold(snackbarHost={SnackbarHost(snackbar)},bottomBar={
             Column {
+                val persistenceStatus=listOfNotNull(if(scheduleUpdating)"正在更新学习安排" else null,scheduleError,draftPersistence).joinToString(" · ")
+                if(persistenceStatus.isNotBlank())Surface(color=MaterialTheme.colorScheme.surfaceContainerLow) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=3.dp),verticalAlignment=Alignment.CenterVertically) {
+                        Text(persistenceStatus,Modifier.weight(1f),style=MaterialTheme.typography.labelSmall,maxLines=2)
+                        if(scheduleError!=null)TextButton({vm.reconcileSchedule()}){Text("重试")}
+                    }
+                }
                 // R07：离开任务页后仍能看到当前计时并暂停/返回，不重新加会遮住首页的大悬浮条。
                 val active=timerTaskId?.let{id->s?.tasks?.find{it.id==id}}
                 if(active!=null && route!="today" && !route.startsWith("task")) {

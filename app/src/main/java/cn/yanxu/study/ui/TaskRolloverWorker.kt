@@ -29,13 +29,17 @@ fun workerResult(error: Throwable, attempt: Int): androidx.work.ListenableWorker
 class TaskRolloverWorker(context:Context,params:WorkerParameters):CoroutineWorker(context,params) {
     override suspend fun doWork():Result {
         val repo=(applicationContext as YanXuApp).repository
-        return try {reconcile(applicationContext,repo);Result.success()}catch(e:Exception){workerResult(e,runAttemptCount)}
+        return try {
+            if(reconcile(applicationContext,repo)==cn.yanxu.study.data.ScheduleRefreshResult.STALE) {
+                if(runAttemptCount<3)Result.retry() else Result.failure()
+            } else Result.success()
+        }catch(e:Exception){workerResult(e,runAttemptCount)}
     }
     companion object {
         const val KEY="roast-rollover"
-        suspend fun reconcile(context:Context,repo:cn.yanxu.study.data.Repository) {
+        suspend fun reconcile(context:Context,repo:cn.yanxu.study.data.Repository,includePlan:Boolean=false):cn.yanxu.study.data.ScheduleRefreshResult {
             val prefs=context.settings.data.first();val move=prefs[booleanPreferencesKey(KEY)] ?: true
-            if(move || prefs[booleanPreferencesKey("roastNotifications")]!=false)repo.rollOverdue(reschedule=move){line,count->deliver(context,line,count)}
+            return repo.refreshSchedule(rollover=move || prefs[booleanPreferencesKey("roastNotifications")]!=false,includePlan=includePlan) {line,count->deliver(context,line,count)}
         }
         suspend fun enabled(context:Context)=context.settings.data.first()[booleanPreferencesKey(KEY)] ?: true
         suspend fun schedule(context:Context,enabled:Boolean) {

@@ -11,6 +11,7 @@ import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.*
 import java.util.UUID
 import kotlinx.coroutines.*
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -79,9 +80,19 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val rolloverMinute=application.settings.data.map{it[intPreferencesKey("rolloverMinute")] ?: 420}.stateIn(viewModelScope,SharingStarted.Eagerly,420)
     val roastRollover=application.settings.data.map{it[booleanPreferencesKey(TaskRolloverWorker.KEY)] ?: true}.stateIn(viewModelScope,SharingStarted.Eagerly,true)
     private val actions=Mutex()
+    private var libraryReady=false
+    private val libraryOpenedAt=android.os.SystemClock.elapsedRealtime()
+    private var stateRead=0L
+    val scheduleUpdating=MutableStateFlow(false)
+    val scheduleError=MutableStateFlow<String?>(null)
+    val draftPersistence=MutableStateFlow<String?>(null)
+    private val scheduleRequests=Channel<Unit>(Channel.CONFLATED)
+    private var pendingFullReplan=false
+    private var pendingFullFrom:LocalDate?=null
 
     init {
-        viewModelScope.launch {repo.db.invalidationTracker.createFlow("LearningTask","TaskAssignment","PracticeAttempt","LearningSession","StudyPlanVersion","CourseSchedule","StudyAvailability","MockExam","SyllabusNode","MasteryRecord","ReviewSchedule","WrongQuestion","EvidenceImage","UserProfile","ExamGoal","DailyReflection").debounce(200).collect{state.value=withContext(Dispatchers.IO){repo.snapshot()}}}
+        viewModelScope.launch {repo.db.invalidationTracker.createFlow("LearningTask","TaskAssignment","PracticeAttempt","LearningSession","StudyPlanVersion","CourseSchedule","StudyAvailability","MockExam","SyllabusNode","MasteryRecord","ReviewSchedule","WrongQuestion","EvidenceImage","UserProfile","ExamGoal","DailyReflection").debounce(200).collect{if(libraryReady)reloadState()}}
+        viewModelScope.launch { for(request in scheduleRequests)supervisorScope { launch {runScheduleRequest()}.join() } }
         viewModelScope.launch {while(isActive){delay(30000);today.value=LocalDate.now().toString();reconcileSchedule()}}
         val savedTimer=application.getSharedPreferences("study-timer",0)
         if(savedTimer.getString("task",null)!=null)runCatching{androidx.core.content.ContextCompat.startForegroundService(application,android.content.Intent(application,StudyTimerService::class.java))}
@@ -107,20 +118,19 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     // 2026-10-24：state 是界面直接观察的状态，赋值留在主线程，快照仍在 IO 线程算。
                     // 跨线程写会把重组也带到写线程上（设备 Compose 用例里直接抛
                     // CalledFromWrongThreadException，界面不再更新）。
-                    val snapshot=withContext(Dispatchers.IO) {
+                    withContext(Dispatchers.IO) {
                         repo.initialize()
                         val enabled=TaskRolloverWorker.enabled(app)
                         TaskRolloverWorker.schedule(app,enabled)
-                        TaskRolloverWorker.reconcile(app,repo)
                         val prefs=app.settings.data.first()
                         if(prefs[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)]==true){
                             ScheduleAwareReminderWorker.schedule(app,true,prefs[intPreferencesKey("reminderHour")] ?: 19)
                         }
-                        val s=repo.snapshot()
-                        if(s.profile.onboarded)repo.plan(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)))
-                        repo.snapshot()
                     }
-                    state.value=snapshot
+                    libraryReady=true
+                    reloadState()
+                    android.util.Log.i("YanXuStartup","libraryReadyAtMs=${android.os.SystemClock.elapsedRealtime()} libraryWorkMs=${android.os.SystemClock.elapsedRealtime()-libraryOpenedAt} tasks=${state.value?.tasks?.size}")
+                    scheduleRequests.trySend(Unit)
                 } catch(e: CancellationException) { throw e }
                 catch(e: Exception) { startupError.value=inputError(e); recordFault(e,"打开学习库") }
                 finally { busy.value=false }
@@ -130,6 +140,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
 
     /** C53：只留一条最近错误摘要。数据库本身失败时静默放弃，不吞掉调用方原本的异常反馈。 */
     private suspend fun recordFault(e: Exception, source: String) {
+        if(!libraryReady)return
         runCatching {
             withContext(Dispatchers.IO) {
                 repo.putRecord("last-fault", FaultEntry(inputError(e), source, java.time.LocalDateTime.now().toString().take(19)))
@@ -145,14 +156,18 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
      * 界面不再更新（表现为「提交测验后一直等不到复盘页」）。生产环境的重组由主线程
      * 的帧时钟接手，不一定崩，但跨线程写 Compose 状态本身就是错的。
      */
-    private suspend fun publishState(snapshot: StudySnapshot) = withContext(Dispatchers.Main.immediate) { state.value=snapshot }
+    private suspend fun reloadState() {
+        val ticket=withContext(Dispatchers.Main.immediate){++stateRead}
+        val snapshot=withContext(Dispatchers.IO){repo.snapshot()}
+        withContext(Dispatchers.Main.immediate){if(ticket==stateRead)state.value=snapshot}
+    }
 
     fun act(success: String?=null, block: suspend ()->Unit) {
         viewModelScope.launch {
           actions.withLock {
             busy.value=true
             // 2026-10-24：state 回到主线程再写（见 openLibrary 里的说明）。
-            try { val snap=withContext(Dispatchers.IO) { block(); repo.snapshot() }; state.value=snap; if(success!=null)message.value=success }
+            try { check(libraryReady){"学习库尚未打开，请重试"}; withContext(Dispatchers.IO) { block() }; reloadState(); if(success!=null)message.value=success }
             catch(e: Exception) { if(e is CancellationException)throw e;message.value=inputError(e);recordFault(e,"保存操作") }
             finally { busy.value=false; TodayWidgetProvider.refresh(getApplication()) }
           }
@@ -166,7 +181,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val error=actions.withLock {
                 busy.value=true
-                try { val snap=withContext(Dispatchers.IO){ block(); repo.snapshot() }; state.value=snap; null }
+                try { check(libraryReady){"学习库尚未打开，请重试"}; withContext(Dispatchers.IO){ block() }; reloadState(); null }
                 catch(e: CancellationException){ throw e }
                 catch(e: Exception){ recordFault(e,"对话框保存"); inputError(e) }
                 finally { busy.value=false }
@@ -175,27 +190,53 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     /** 学习记录已经落盘之后再重排。重排或标记失败都不收回完成，也不把异常抛出这个协程。 */
-    fun refreshScheduleAfterSave() {
-        viewModelScope.launch {
-            try {
-                val outcome=actions.withLock {
-                    withContext(Dispatchers.IO) {
-                        settleScheduleAfterSave(
-                            plan={ schedulePlanOverride?.invoke() ?: repo.plan(LocalDate.now().plusDays(1), recalculate=true) },
-                            markRetry={ scheduleRetryOverride?.invoke() ?: repo.putRecord("schedule-retry", LocalDate.now().plusDays(1).toString()) },
-                            refreshState={ scheduleStateOverride?.invoke() ?: run { publishState(withContext(Dispatchers.IO){repo.snapshot()}) } },
-                            refreshWidget={ scheduleWidgetOverride?.invoke() ?: TodayWidgetProvider.refresh(getApplication()) },
-                        )
-                    }
+    fun refreshScheduleAfterSave()=refreshScheduleAfterSave(LocalDate.now().plusDays(1))
+    fun refreshScheduleAfterSave(from:LocalDate) {
+        pendingFullReplan=true
+        pendingFullFrom=listOfNotNull(pendingFullFrom,from).minOrNull()
+        scheduleRequests.trySend(Unit)
+    }
+    private var scheduleNeedsFullReplan=false
+    private var failedFullFrom:LocalDate?=null
+    private suspend fun runScheduleRequest() {
+        if(!libraryReady)return
+        val retry=withContext(Dispatchers.IO){repo.dao.versionById("schedule-retry")?.let { runCatching { LocalDate.parse(repo.gson.fromJson(it.description,String::class.java)) }.getOrNull() }}
+        val full=pendingFullReplan || scheduleNeedsFullReplan || retry!=null
+        val from=listOfNotNull(pendingFullFrom,failedFullFrom,retry).minOrNull() ?: LocalDate.now().plusDays(1)
+        pendingFullReplan=false
+        pendingFullFrom=null
+        scheduleUpdating.value=true
+        scheduleError.value=null
+        var stale=false
+        try {
+            if(full) {
+                val outcome=withContext(Dispatchers.IO) {
+                    settleScheduleAfterSave(
+                        plan={ if(schedulePlanOverride!=null)schedulePlanOverride!!.invoke() else {
+                            stale=repo.refreshSchedule(rollover=false,from=from,recalculate=true)==ScheduleRefreshResult.STALE
+                        } },
+                        markRetry={ scheduleRetryOverride?.invoke() ?: repo.putRecord("schedule-retry",from.toString()) },
+                        refreshState={ scheduleStateOverride?.invoke() ?: reloadState() },
+                        refreshWidget={ scheduleWidgetOverride?.invoke() ?: TodayWidgetProvider.refresh(getApplication()) },
+                    )
                 }
-                if(outcome is ScheduleFinish.Pending) message.value=SCHEDULE_PENDING_NOTICE
-            } catch(e: CancellationException) {
-                throw e
-            } catch(e: Exception) {
-                message.value=SCHEDULE_PENDING_NOTICE
-                launch { runCatching { recordFault(e, "排程收尾") } }
+                scheduleNeedsFullReplan=outcome is ScheduleFinish.Pending
+                failedFullFrom=if(scheduleNeedsFullReplan)from else null
+                if(scheduleNeedsFullReplan){scheduleError.value=SCHEDULE_PENDING_NOTICE;message.value=SCHEDULE_PENDING_NOTICE}
+            } else {
+                val result=withContext(Dispatchers.IO){TaskRolloverWorker.reconcile(getApplication(),repo,includePlan=true)}
+                stale=result==ScheduleRefreshResult.STALE
+                reloadState()
+                TodayWidgetProvider.refresh(getApplication())
             }
-        }
+            if(stale){pendingFullReplan=pendingFullReplan || full;if(full)pendingFullFrom=listOfNotNull(pendingFullFrom,from).minOrNull();scheduleRequests.trySend(Unit)}
+        } catch(e:CancellationException){throw e}
+        catch(e:Exception){
+            scheduleNeedsFullReplan=scheduleNeedsFullReplan || full
+            if(full)failedFullFrom=from
+            scheduleError.value=if(full)SCHEDULE_PENDING_NOTICE else "学习安排尚未更新，可以重试"
+            recordFault(e,"后台更新学习安排")
+        } finally {scheduleUpdating.value=false}
     }
     /** 只读 ZIP。不进操作锁，启动时的重排不会挡住「恢复备份？」 */
     fun previewBackup(uri: android.net.Uri) {
@@ -231,8 +272,9 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 actions.withLock {
                     busy.value=true
                     try {
-                        val snap=withContext(Dispatchers.IO){ restoreBeforeRun?.invoke(); backups.restore(preview); repo.snapshot() }
-                        publishState(snap)
+                        withContext(Dispatchers.IO){ restoreBeforeRun?.invoke(); backups.restore(preview) }
+                        libraryReady=true
+                        reloadState()
                     } finally { busy.value=false }
                 }
             }
@@ -263,13 +305,14 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     fun flushText(key:String,epoch:Int,value:String,deleteIfEqual:String?=null) {
         viewModelScope.launch {
             actions.withLock {
-                if((draftEpoch[key] ?: 0)!=epoch)return@withLock
-                runCatching { val snap=withContext(Dispatchers.IO) {
+                if(!libraryReady || (draftEpoch[key] ?: 0)!=epoch)return@withLock
+                draftPersistence.value="正在保存草稿"
+                runCatching { withContext(Dispatchers.IO) {
                     if(deleteIfEqual!=null && value==deleteIfEqual){ if(repo.dao.versionById(key)!=null)repo.dao.deleteVersion(key) }
                     else repo.putRecord(key,value)
-                    repo.snapshot()
-                }; publishState(snap) }.onFailure { error ->
+                }; reloadState(); draftPersistence.value="草稿已保存" }.onFailure { error ->
                     error.rethrowIfCancelled()
+                    draftPersistence.value="草稿保存失败，请重试"
                     message.value="草稿保存失败，请检查存储空间"
                 }
             }
@@ -277,36 +320,24 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** epoch 不一致时放弃。提交前先抬高 epoch，迟到的保存不能把已封存的草稿写回来。空选择也是有效修改。 */
     fun saveQuizDraft(id:String,draft:QuizDraft,epoch:Int){viewModelScope.launch{actions.withLock{
-        if((draftEpoch["quiz-draft:$id"] ?: 0)!=epoch)return@withLock
-        runCatching{val snap=withContext(Dispatchers.IO){repo.db.withTransaction{
+        if(!libraryReady || (draftEpoch["quiz-draft:$id"] ?: 0)!=epoch)return@withLock
+        draftPersistence.value="正在保存草稿"
+        runCatching{withContext(Dispatchers.IO){repo.db.withTransaction{
             repo.putRecord("quiz-draft:$id",draft)
             if(!draft.active)repo.dao.deleteVersion("quiz-assistance:$id")
-        };repo.snapshot()};publishState(snap)}.onFailure{error->
+        }};reloadState();draftPersistence.value="草稿已保存"}.onFailure{error->
             error.rethrowIfCancelled()
+            draftPersistence.value="草稿保存失败，请重试"
             message.value="答题草稿保存失败，请检查存储空间"
         }
     }}}
     fun refresh()=act { }
     /** D05：打开作答即登记小测会话身份，与是否已选答案无关；辅助证据不再只依赖可能未落盘的草稿。 */
-    fun registerQuizSession(taskId:String){viewModelScope.launch{runCatching{withContext(Dispatchers.IO){repo.openQuizSession(taskId)}}}}
+    fun registerQuizSession(taskId:String){if(!libraryReady)return;viewModelScope.launch{runCatching{withContext(Dispatchers.IO){repo.openQuizSession(taskId)}}}}
     fun reconcileSchedule() {
         today.value=LocalDate.now().toString()
-        val snapshot=state.value ?: return
-        if(!snapshot.profile.onboarded)return
-        viewModelScope.launch {
-            if(!actions.tryLock())return@launch
-            try {
-                val snap=withContext(Dispatchers.IO) {
-                    TaskRolloverWorker.reconcile(getApplication(),repo)
-                    repo.plan(maxOf(LocalDate.now(),LocalDate.parse(snapshot.profile.startDate)))
-                    repo.snapshot()
-                }
-                publishState(snap)
-                TodayWidgetProvider.refresh(getApplication())
-            } catch(e:CancellationException) { throw e }
-            catch(e:Exception) { recordFault(e,"实时调整任务") }
-            finally { actions.unlock() }
-        }
+        if(!libraryReady || state.value?.profile?.onboarded!=true)return
+        scheduleRequests.trySend(Unit)
     }
     fun setTheme(value: String)=act { getApplication<Application>().settings.edit { it[stringPreferencesKey("theme")]=value } }
     fun setRoastRollover(enabled:Boolean)=act {
@@ -329,7 +360,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** 第零节：切换排程口径（默认忽略课程占用）。写完立刻按新口径重排未来未完成任务。 */
     fun setExamFocusMode(ignoreCourses:Boolean)=act {
-        message.value=withContext(Dispatchers.IO){repo.setExamFocusMode(ignoreCourses)}
+        val text=repo.setExamFocusMode(ignoreCourses,replan=false)
+        withContext(Dispatchers.Main.immediate){message.value=text;refreshScheduleAfterSave(LocalDate.now())}
     }
     fun setWidgetPrivacy(enabled:Boolean)=act("桌面卡片已${if(enabled)"遮挡标题" else "显示标题"}") {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey("widgetPrivacy")]=enabled}
@@ -344,6 +376,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         TodayWidgetProvider.refresh(getApplication())
     }
     fun startTimer(task:LearningTask) {
+        if(!libraryReady){message.value="学习库尚未打开，请重试";return}
         if(LocalDate.parse(task.date)>LocalDate.now() || task.finished() || task.status=="已延期"){message.value="请打开今天尚未完成的任务";return}
         // 重复进入同一任务不重开会话、不重置已学时长；服务端也用互斥锁串行化。
         if(timerTask.value==task.id)return
@@ -397,7 +430,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         val snap=repo.snapshot()
                         id to snap.record<PhotoQuality>("image-quality:$id")
                     }
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                     onSaved(result.first,result.second)
                 } catch(e: Exception) {
                     if(e is CancellationException)throw e
@@ -417,7 +450,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 try {
                     val ids=withContext(Dispatchers.IO){repo.addWrongGroups(task,groups,sourceBook=sourceBook,sharedMaterial=sharedMaterial)}
                     withContext(Dispatchers.IO){repo.clearCaptureQueueDraft()}
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                     onSaved(ids)
                 } catch(e: Exception) {
                     if(e is CancellationException)throw e
@@ -434,7 +467,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 try {
                     val ids=withContext(Dispatchers.IO){repo.addWrongQueueGroups(groups,sharedMaterial=sharedMaterial)}
                     withContext(Dispatchers.IO){repo.clearCaptureQueueDraft()}
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                     onSaved(ids)
                 } catch(e: Exception) {
                     if(e is CancellationException)throw e
@@ -465,7 +498,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try {
                 val material=withContext(Dispatchers.IO){repo.importPdf(uri,name)}
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 message.value="PDF 已导入本机；需要逐页 OCR 后才能搜索"
                 onDone(material)
             } catch(e: Exception) {
@@ -481,7 +514,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO){repo.saveTextMaterial(name,text,taskId,book,pdfId,page)}
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 message.value="文字资料已保存；只做本地文字查找，不做 OCR"
                 onDone()
             } catch(e: Exception) {
@@ -496,7 +529,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO){repo.savePdfPageText(pdfId,page,name,text)}
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 message.value="第 $page 页 OCR 已保存；同页重识别会替换旧版本"
                 onDone(null)
             } catch(e: Exception) {
@@ -525,7 +558,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                             sourceType=sourceType,sourceBook=sourceBook,sourceLocator=sourceLocator,correction=correction
                         )
                     }
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                     onSaved(result)
                 } catch(e: Exception) {
                     if(e is CancellationException)throw e
@@ -548,7 +581,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     val ids=withContext(Dispatchers.IO) {
                         repo.addWrongBatch(task,questions,roles,baseDifficulty,personalDifficulty,errorTypes,method,sourceType,sourceBook,correction,sharedMaterial)
                     }
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                     onSaved(ids)
                 } catch(e: Exception) {
                     if(e is CancellationException)throw e
@@ -569,7 +602,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     if(e is CancellationException)throw e
                     recordFault(e,"换科");inputError(e)
                 } finally { busy.value=false }
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 onDone(error)
             }
         }
@@ -586,7 +619,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     if(e is CancellationException)throw e
                     recordFault(e,"撤回换科");inputError(e)
                 } finally { busy.value=false }
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 onDone(error)
             }
         }
@@ -599,7 +632,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 busy.value=true
                 try {
                     val task=withContext(Dispatchers.IO){repo.createPaperExamTask(subject,source,year,minutes,groups)}
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                     enterTaskForStudy(task)
                     onTaskId(task.id)
                 } catch(e: Exception) {
@@ -625,7 +658,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     if(e is CancellationException)throw e
                     recordFault(e,"结束整卷");inputError(e)
                 } finally { busy.value=false }
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 onDone(error)
             }
         }
@@ -647,7 +680,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     if(e is CancellationException)throw e
                     recordFault(e,"结束整卷");inputError(e)
                 } finally { busy.value=false }
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 onDone(error)
             }
         }
@@ -681,7 +714,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         if(created>0)message.value="已把 $created 个题号转入同一错题本"
                         all
                     }
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                     onReady(ids)
                 } catch(e: Exception) {
                     if(e is CancellationException)throw e
@@ -700,7 +733,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 busy.value=true
                 try {
                     val decision=withContext(Dispatchers.IO){repo.recordWrongEvent(wrongId,correct,usedHint,sawAnswer,guessed,independence=if(source=="self")2 else 0,source=source,attemptKey=attemptKey)}
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                     if(decision.archive)message.value=decision.reason
                     onDone(decision)
                 } catch(e: Exception) {
@@ -771,7 +804,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     if(e is CancellationException)throw e
                     recordFault(e,"应用课表");inputError(e)
                 } finally { busy.value=false }
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 onDone(error)
             }
         }
@@ -787,7 +820,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     if(e is CancellationException)throw e
                     recordFault(e,"撤回课表");inputError(e)
                 } finally { busy.value=false }
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 onDone(error)
             }
         }
@@ -827,7 +860,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     )
                 }
                 withContext(Dispatchers.IO){repo.saveFollowUp(wrongId,record)}
-                state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                reloadState()
                 if(result is AiFollowUpResult.Failure){message.value=result.message;onDone(result.message)}else onDone(null)
             } catch(e: Exception) {
                 if(e is CancellationException)throw e
@@ -912,7 +945,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             } finally {
                 aiBusy.value=aiBusy.value-wrongId
                 aiJobs.remove(wrongId)
-                runCatching{state.value=withContext(Dispatchers.IO){repo.snapshot()}}
+                runCatching{reloadState()}
             }
         }
     }
@@ -1322,7 +1355,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         AiWireMessage("assistant",result.text)+
                         AiWireMessage("user",toolResultMessage(records))
                     round++
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                     result=withContext(Dispatchers.IO){aiService.chatConversation(wireLoop)}
                     if(result is AiChatResult.Success && AiProtocol.extract(result.text).isNotEmpty() && round>=AiProtocol.MAX_ROUNDS){
                         loopNote="\n\n（本轮已达到最多 ${AiProtocol.MAX_ROUNDS} 轮操作；后面还有操作没有执行，请分批继续。）"
@@ -1436,7 +1469,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch{
             val text=try{
                 withContext(Dispatchers.IO){repo.confirmAiAction(id,aiTimerBridge,aiSettingsBridge).summary}.also{
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                 }
             }catch(e:Exception){
                 if(e is CancellationException)throw e
@@ -1461,7 +1494,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch{
             val text=try{
                 withContext(Dispatchers.IO){repo.undoAiAction(id,"用户点了撤回",aiSettingsBridge)}.also{
-                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    reloadState()
                 }
             }catch(e:Exception){
                 if(e is CancellationException)throw e

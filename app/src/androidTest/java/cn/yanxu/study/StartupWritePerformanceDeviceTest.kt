@@ -95,6 +95,40 @@ class StartupWritePerformanceDeviceTest {
         } finally { db.close() }
     }
 
+    @Test fun installedArchiveFingerprint() = runBlocking(Dispatchers.IO) {
+        DeviceGuard.requireOwnedEmulator()
+        val repo=app.repository
+        val s=repo.snapshot()
+        val bytes=repo.gson.toJson(s).toByteArray()
+        val sha=MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it)}
+        println("INSTALLED_ARCHIVE sha256=$sha bytes=${bytes.size} tasks=${s.tasks.size} rows=${s.versions.size} textBytes=${s.versions.sumOf{(it.description+it.undoJson).toByteArray().size}}")
+    }
+
+    @Test fun backgroundFlowUsesTheSameArchiveAndCoalescesUnchangedPolls() = runBlocking(Dispatchers.IO) {
+        DeviceGuard.requireOwnedEmulator()
+        val db=database()
+        val repo=Repository(app,db)
+        try {
+            val bytes=fixture.readBytes()
+            val frozen=repo.gson.fromJson(String(bytes,Charsets.UTF_8),StudySnapshot::class.java)
+            println("FLOW_ARCHIVE sha256=${MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){ "%02x".format(it) }} tasks=${frozen.tasks.size} rows=${frozen.versions.size}")
+            val rounds=InstrumentationRegistry.getArguments().getString("rounds")?.toInt() ?: 3
+            repeat(rounds) { round ->
+                restore(repo,frozen)
+                val captures=AtomicInteger()
+                repo.scheduleRefresher.afterCapture={captures.incrementAndGet();Unit}
+                fullReads.set(0);idReads.set(0)
+                val init=timed {repo.initialize()}
+                val screen=timed {repo.snapshot()}
+                val work=timed {assertEquals(ScheduleRefreshResult.APPLIED,repo.refreshSchedule(now=now,clock={now}))}
+                val reads=fullReads.get();val singles=idReads.get()
+                val polls=(1..20).map { n -> timed {assertEquals(ScheduleRefreshResult.UNCHANGED,repo.refreshSchedule(now=now.plusSeconds(n.toLong()),clock={now.plusSeconds(n.toLong())}))} }
+                assertEquals(1,captures.get())
+                println("BACKGROUND_FLOW round=${round+1} libraryReadyWorkMs=${init+screen} backgroundMs=$work mainFullReads=$reads mainIdReads=$singles unchangedPolls=${polls.size} pollMaxMs=${polls.maxOrNull()} projections=${captures.get()}")
+            }
+        } finally {repo.scheduleRefresher.afterCapture=null;db.close()}
+    }
+
     private suspend fun timed(block: suspend () -> Unit): Long {
         val start=SystemClock.elapsedRealtime(); block(); return SystemClock.elapsedRealtime()-start
     }

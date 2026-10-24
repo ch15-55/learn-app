@@ -41,6 +41,8 @@ data class StudySnapshot(
     val reflections: List<DailyReflection> = emptyList(), val exams: List<MockExam> = emptyList(),
     val versions: List<StudyPlanVersion> = emptyList()
 ) {
+    /** Index belongs only to this captured snapshot; copy() receives a fresh index. Preserve first-match semantics. */
+    @delegate:Transient val versionIndex: Map<String,StudyPlanVersion> by lazy { versions.asReversed().associateBy { it.id } }
     val profile get() = profiles.firstOrNull() ?: UserProfile()
     val goal get() = goals.firstOrNull() ?: ExamGoal()
 }

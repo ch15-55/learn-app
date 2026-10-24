@@ -12,6 +12,12 @@ App 工具显示共享检出的其他聊天均 idle；原产品归属线已发�
 | app/src/main/java/cn/yanxu/study/data/TaskRollover.kt | 本中心线 | 顺延幂等 |
 | app/src/main/java/cn/yanxu/study/ui/StudyViewModel.kt | 本中心线 | 写入响应与请求合并 |
 | app/src/main/java/cn/yanxu/study/data/ScheduleRefresh.kt | 本中心线 | 同输入重排去重 |
+| app/src/main/java/cn/yanxu/study/data/Models.kt | 本中心线 | 快照内索引 |
+| app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt | 本中心线 | 缺卷状态无变化不重写时间戳 |
+| app/src/main/java/cn/yanxu/study/data/ScheduleActions.kt | 本中心线 | 窗口先保存后后台排程 |
+| app/src/main/java/cn/yanxu/study/ui/PlanScreen.kt | 本中心线 | 窗口保存入口 |
+| app/src/main/java/cn/yanxu/study/ui/TaskRolloverWorker.kt | 本中心线 | 后台排程入口 |
+| app/src/main/java/cn/yanxu/study/ui/Root.kt | 本中心线 | 后台更新状态 |
 | app/src/test/**、app/src/androidTest/** 的本轮新增/受影响测试 | 本中心线 | 验证实际数据库与反例 |
 | requirements/startup-write-fix-20261024/ | 本中心线 | 证据、交接 |
 | build/startup-write-fix-20261024/ | 本中心线 | 临时产物与日志，不入 Git |

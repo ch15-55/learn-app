@@ -34,7 +34,7 @@ private suspend fun Repository.placeExplicitReview(nodeId:String,date:LocalDate)
     putRecord("task-identity:$id",TaskIdentity("manual",nodeId,1))
 }
 
-suspend fun Repository.saveAvailabilityAll(byDay:Map<Int,List<StudyAvailability>>)=db.withTransaction {
+suspend fun Repository.saveAvailabilityAll(byDay:Map<Int,List<StudyAvailability>>,replan:Boolean=true)=db.withTransaction {
     require(byDay.isNotEmpty() && byDay.keys.all{it in 1..7}){"请选择要保存的星期"}
     byDay.forEach { (day,values)->
         require(values.isNotEmpty() && values.all{it.dayOfWeek==day && it.startMinute in 0..1439 && it.endMinute in 1..1440 && it.startMinute<it.endMinute}){"学习窗口格式不正确"}
@@ -50,7 +50,7 @@ suspend fun Repository.saveAvailabilityAll(byDay:Map<Int,List<StudyAvailability>
         s.availability.filter{it.dayOfWeek==day}.forEach{dao.deleteAvailability(it.id)}
         dao.putAvailability(values)
     }
-    plan(LocalDate.now(),recalculate=true)
+    if(replan)plan(LocalDate.now(),recalculate=true)
 }
 
 suspend fun Repository.saveAvailability(day:Int,values:List<StudyAvailability>)=db.withTransaction {

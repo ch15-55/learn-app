@@ -540,8 +540,11 @@ suspend fun Repository.bindTaskQuiz(taskId:String, questions:List<QuizQuestion>,
 }
 
 /** 记录真实缺卷原因；不作为“已配好”，也不覆盖已有合法旧卷。 */
-private suspend fun Repository.noteQuizMiss(task:LearningTask, reason:String, scope:cn.yanxu.study.engine.TaskScope?, detail:String="") {
-    putRecord("quiz-miss:${task.id}",QuizMiss(reason,scope?.unitId.orEmpty(),scope?.label.orEmpty(),detail))
+private suspend fun Repository.noteQuizMiss(snapshot:StudySnapshot, task:LearningTask, reason:String, scope:cn.yanxu.study.engine.TaskScope?, detail:String="") {
+    val previous=snapshot.record<QuizMiss>("quiz-miss:${task.id}")
+    val next=QuizMiss(reason,scope?.unitId.orEmpty(),scope?.label.orEmpty(),detail)
+    if(previous!=null && next.copy(at=previous.at)==previous)return
+    putRecord("quiz-miss:${task.id}",next)
 }
 
 /**
@@ -575,25 +578,25 @@ suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
         // 已有合法旧卷但单元已经变了：保留旧卷和它的作答历史，不静默换一份新卷冒充同一份。
         if(existing!=null && existing.questions.legalPaper() && scope!=null &&
             existing.unitId.isNotBlank() && existing.unitId!=scope.unitId){
-            noteQuizMiss(task,QuizMiss.BIND_FAILED,scope,"任务范围已变，旧卷保留")
+            noteQuizMiss(s,task,QuizMiss.BIND_FAILED,scope,"任务范围已变，旧卷保留")
             return@forEach
         }
         val vocab=if(isRecordedVocabularyTask(task))recordedVocabularyPaper(task,progress) else null
         // 以后的词汇批次和空词表保持明确状态，不用别的单元卷冒充。词根知识课不在这里。
-        if(holdsVocabularySlot(task) && vocab==null){noteQuizMiss(task,QuizMiss.VOCAB_WAITING,scope);return@forEach}
-        if(scope==null){noteQuizMiss(task,QuizMiss.NO_SCOPE,null);return@forEach}
+        if(holdsVocabularySlot(task) && vocab==null){noteQuizMiss(s,task,QuizMiss.VOCAB_WAITING,scope);return@forEach}
+        if(scope==null){noteQuizMiss(s,task,QuizMiss.NO_SCOPE,null);return@forEach}
         val node=s.nodes.firstOrNull{it.id==task.nodeId}
         val paper=if(vocab==null)catalog.match(scope,task)?.takeIf{quizMaterialMatches(task,node)} else null
-        if(vocab==null && paper==null){noteQuizMiss(task,QuizMiss.NO_PAPER,scope);return@forEach}
+        if(vocab==null && paper==null){noteQuizMiss(s,task,QuizMiss.NO_PAPER,scope);return@forEach}
         if(vocab==null && paper!=null && !mayRestampCatalog(existing,fingerprint,authoredStepMatches(task,paper))){
-            noteQuizMiss(task,QuizMiss.BIND_FAILED,scope,"范围变过，旧卷保留不换")
+            noteQuizMiss(s,task,QuizMiss.BIND_FAILED,scope,"范围变过，旧卷保留不换")
             return@forEach
         }
         val marked=vocab ?: paper?.questions?.map{it.copy(coversCurrent=it.coversCurrent==true,applied=it.applied)} ?: return@forEach
-        if(!marked.legalPaper()){noteQuizMiss(task,QuizMiss.INCOMPLETE,scope);return@forEach}
+        if(!marked.legalPaper()){noteQuizMiss(s,task,QuizMiss.INCOMPLETE,scope);return@forEach}
         val objective=if(vocab!=null)"只考查已经记录的词，不把未记录的词算成已学" else paper?.objective.orEmpty()
         val assessment=if(vocab!=null)"vocab:${task.id}" else paper?.assessmentId.orEmpty()
-        if(objective.isBlank() || assessment.isBlank()){noteQuizMiss(task,QuizMiss.BIND_FAILED,scope,"题卷身份为空");return@forEach}
+        if(objective.isBlank() || assessment.isBlank()){noteQuizMiss(s,task,QuizMiss.BIND_FAILED,scope,"题卷身份为空");return@forEach}
         val oldDraft=s.record<QuizDraft>("quiz-draft:${task.id}")
         if(oldDraft?.active==true){
             val refreshed=refreshedDraft(oldDraft,marked)

@@ -60,7 +60,7 @@ fun replanDiffText(before:List<LearningTask>,after:List<LearningTask>):String {
     return "改期 $moved 项，新增 $added 项，移出 $removed 项。" + if(lines.isEmpty())"" else "\n"+lines.joinToString("\n")
 }
 
-inline fun <reified T> StudySnapshot.record(id:String):T? = versions.firstOrNull{it.id==id}?.let{runCatching{Gson().fromJson<T>(it.description,object:com.google.gson.reflect.TypeToken<T>(){}.type)}.getOrNull()}
+inline fun <reified T> StudySnapshot.record(id:String):T? = versionIndex[id]?.let{runCatching{Gson().fromJson<T>(it.description,object:com.google.gson.reflect.TypeToken<T>(){}.type)}.getOrNull()}
 suspend fun Repository.putRecord(id:String,value:Any) = db.withTransaction {
     val text=gson.toJson(value)
     val previous=dao.versionById(id)

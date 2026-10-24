@@ -17,6 +17,11 @@ import java.time.temporal.ChronoUnit
 import java.util.UUID
 
 class Repository(val context: Context, val db: StudyDatabase) {
+    internal val scheduleRefresher by lazy { ScheduleRefresher(this) }
+    suspend fun refreshSchedule(now:LocalDateTime=LocalDateTime.now(), rollover:Boolean=true, includePlan:Boolean=true,
+                                from:LocalDate?=null, recalculate:Boolean=false,
+                                clock:()->LocalDateTime={LocalDateTime.now()}, notify:(String,Int)->Boolean={_,_->false}) =
+        scheduleRefresher.refresh(now,rollover,includePlan,from,recalculate,clock,notify)
     val dao = db.dao()
     val gson: Gson = GsonBuilder().setPrettyPrinting().create()
     val evidenceDir = File(context.filesDir, "evidence").apply { mkdirs() }
@@ -401,10 +406,10 @@ class Repository(val context: Context, val db: StudyDatabase) {
      * 切换后立即按新口径重排未来未完成任务：已完成任务、旧成绩、原题卷与历史记录不动，
      * 任务身份、内容身份与真实前置保持原样。
      */
-    suspend fun setExamFocusMode(ignoreCourses: Boolean) = db.withTransaction {
+    suspend fun setExamFocusMode(ignoreCourses: Boolean,replan:Boolean=true) = db.withTransaction {
         val s = snapshot()
         putRecord(ExamFocusMode.RECORD, ExamFocus(ignoreCourses))
-        if (s.profile.onboarded) replanForward(maxOf(LocalDate.now(), LocalDate.parse(s.profile.startDate)))
+        if (replan && s.profile.onboarded) replanForward(maxOf(LocalDate.now(), LocalDate.parse(s.profile.startDate)))
         ExamFocusMode.description(ignoreCourses)
     }
 
@@ -721,12 +726,12 @@ class Repository(val context: Context, val db: StudyDatabase) {
         dao.putNodes(listOf(node))
     }
 
-    suspend fun saveCourse(course: CourseSchedule) = db.withTransaction {
+    suspend fun saveCourse(course: CourseSchedule,replan:Boolean=true) = db.withTransaction {
         val s=snapshot()
         require(course.dayOfWeek in 1..7 && course.startMinute in 0..1439 && course.endMinute in 1..1440 && course.startMinute<course.endMinute){"请检查课程星期和上下课时间"}
         require(!s.courseConflict(course)){"与已有学习记录或手动安排的课前后15分钟缓冲冲突，请先调整任务"}
         dao.putCourses(listOf(course))
-        if(s.profile.onboarded)replanForward(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)))
+        if(replan && s.profile.onboarded)replanForward(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)))
     }
 
     suspend fun importCourseImage(uri: Uri): String = withContext(Dispatchers.IO) {

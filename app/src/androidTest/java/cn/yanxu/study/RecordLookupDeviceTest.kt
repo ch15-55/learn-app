@@ -37,7 +37,7 @@ class RecordLookupDeviceTest {
             assertEquals("", repo.dao.versionById("new")!!.undoJson)
             val plan=db.openHelper.readableDatabase.query("EXPLAIN QUERY PLAN SELECT * FROM StudyPlanVersion WHERE id = 'record'").use { c -> c.moveToFirst(); c.getString(3) }
             assertTrue(plan, plan.contains("SEARCH") && plan.contains("INDEX"))
-            println("RECORD_CONTRACT read=9 expected=9 missing=0 plan=$plan")
+            println("RECORD_CONTRACT indexed/idempotent/concurrent/undo/metadata/malformed/missing plan=$plan")
         } finally { db.close() }
     }
 }
