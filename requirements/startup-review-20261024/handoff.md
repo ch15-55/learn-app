@@ -65,17 +65,38 @@
 
 ## 6. 协作与备份状态
 
-- 分支：`task/startup-review-20261024`（见 §7 的推送结果）。
-- 本轮**没有**改动产品源码、资产、发行文件、版本号；只新增
-  `requirements/startup-review-20261024/{ownership.md,handoff.md,report.md}`。
-- 临时产物（原始采样、线程栈、测量脚本、构建槽位）全在 `build/startup-review-20261024/`
-  （被 `.gitignore` 的 `**/build/` 排除，不入库）。
+- 分支：`task/startup-review-20261024`
+- 提交：`6571e447bcff50d17895acdff0094d681aa9e416`（父提交 `45fbc32394db0ba0e8d0556202b6a8676c499ed7`）
+- 推送结果：`git push origin task/startup-review-20261024` → **新分支已建立**；
+  `git ls-remote origin refs/heads/task/startup-review-20261024` = `6571e447bcff50d17895acdff0094d681aa9e416`，**与本地一致**。
+- 本提交相对父提交只含 3 个文件（`git diff-tree` 实测）：
+  `requirements/startup-review-20261024/{ownership.md,handoff.md,report.md}`（新增）。
+- **基线选择**：本分支基于**正式版提交 `45fbc32`**（= 被测包 2.0.24 的来源提交），
+  与 2.0.25 候选线互不依赖；合并时只新增 `requirements/startup-review-20261024/` 目录。
+  报告引用的启动链行号在 `45fbc32` 与候选线尖端 `f8bc9ec` **逐字相同**（IDENTICAL ×9，见 §2）。
 - **共享检出未切分支**：开工时检出在 `task/foundation-next20b-20261024`（其他线在用，且有未提交改动）。
   按 `AGENT_EXECUTION.md`「不在别的线作业时切共享检出分支」，本轮的提交用**独立临时索引**
-  落在 `task/startup-review-20261024` 上，不动共享检出的 HEAD；工作区里其他线的改动全程未碰。
+  （`build/startup-review-20261024/tmp-index`）+ `git commit-tree` 落在本线分支上，
+  **不动共享检出的 HEAD、不 reset、不清理**；工作区里其他线的改动全程未碰。
+- **检查结果（如实）**：
+  - `python tools/git_backup_check.py` → `STAGED_CHECK files=3 bytes=35209 problems=0`（exit 0）。
+    为让它看到的是「本线暂存快照」而不是共享检出的 HEAD 差异，检查在
+    `GIT_DIR=build/startup-review-20261024/scratch-git`（HEAD 指向 `45fbc32`）+ 同一临时索引下运行。
+  - `python tools/check_repository_hygiene.py` → **exit 1**，
+    `errors: ["source version differs from VERSIONING.md"]`。
+    **归属核对**：共享检出的 `app/build.gradle.kts` 是 `versionCode = 68 / versionName = "2.0.25"`
+    （他线提交 `762db82` 的 2.0.25 候选升版），而 `VERSIONING.md` 仍写 `## 当前状态：2.0.24 / versionCode 67`
+    —— 这是**其他线的在制品状态**，与本轮三个文档无关（改 `VERSIONING.md` 属于发行线，不在本轮范围，故不动）。
+  - `git diff --cached --check`（相对基线）→ exit 0，无空白问题。
+- 本轮**没有**改动产品源码、资产、发行文件、版本号；只新增上述 3 个文档。
+- 临时产物（原始采样、线程栈、测量脚本、构建槽位、临时索引）全在 `build/startup-review-20261024/`
+  （被 `.gitignore` 的 `**/build/` 排除，不入库）。
+- 提示其他线：这三个文档文件在共享检出的工作区里仍显示为**未跟踪**（因为共享 HEAD 不含它们）。
+  内容与本分支上的一致，**请不要重复提交或清理**。
 
 ## 7. 交付状态（如实区分）
 
-- **工作区备份快照**：本线新增的三个文档已在 `requirements/startup-review-20261024/`。
-- **已测试交付**：本轮只有**测量与报告**，没有产品改动，因此**没有可交付的 App 变更**。
-- **已发布**：**无**。本轮不升版、不发包，`dist/`、`VERSIONING.md` 未动。
+- **工作区备份快照**：3 个文档已提交并推送到 `task/startup-review-20261024`（SHA `6571e44`）。
+- **已测试交付**：本轮只有**测量与报告**，没有产品改动，因此**没有可交付的 App 变更**；
+  报告里的所有数字都带采样文件、采样时间戳与包哈希，可按 §7 复算。
+- **已发布**：**无**。本轮不升版、不发包，`dist/`、`VERSIONING.md`、`app/build.gradle.kts` 未动。
