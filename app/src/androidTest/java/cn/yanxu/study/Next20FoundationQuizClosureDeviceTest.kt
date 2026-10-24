@@ -243,12 +243,14 @@ class Next20FoundationQuizClosureDeviceTest {
     @Test fun aUnitWithoutAPaperReportsMissingInsteadOfBorrowingAnotherUnitsPaper() = runBlocking(Dispatchers.IO) {
         val planned = plan()
         val real = planned.tasks.first { it.id == "h6:${batch.first()}" }
-        // 目录里一定不存在的单元身份：不能借别的单元的卷。
+        // 目录里一定不存在的步：知识点不变，范围照样解析得出来，
+        // 但没有这一份卷 —— 此时必须如实记「缺卷」，不能借同一个知识点的别的步的卷。
+        val missing = "math-006#0#99"
         val noPaper = real.copy(
-            id = "h6:math-998#0#1",
+            id = "h6:$missing",
             customSource = real.customSource
-                .replace("单元：${batch.first()}", "单元：math-998#0#1")
-                .replace("绑定：task-quiz:h6:${batch.first()}", "绑定：task-quiz:h6:math-998#0#1")
+                .replace("单元：${batch.first()}", "单元：$missing")
+                .replace("绑定：task-quiz:h6:${batch.first()}", "绑定：task-quiz:h6:$missing")
         )
         repo.bindScheduledQuizzes(listOf(noPaper))
         val after = repo.snapshot()
@@ -258,5 +260,12 @@ class Next20FoundationQuizClosureDeviceTest {
         assertNotNull("缺卷要如实记原因", miss)
         assertEquals(QuizMiss.NO_PAPER, miss!!.reason)
         assertTrue("缺卷单元不能出现五道题", repo.questions(after, noPaper).size < 5)
+        // 也不能拿到别的步的卷：真实那一份的题号一个都不许混进来。
+        val realQuestions = repo.questions(after, real)
+        assertTrue("真实那一步的卷仍然是五题", realQuestions.size == 5)
+        assertTrue(
+            "缺卷单元不能拿到别的步的卷",
+            repo.questions(after, noPaper).none { it.id in realQuestions.map { q -> q.id } }
+        )
     }
 }

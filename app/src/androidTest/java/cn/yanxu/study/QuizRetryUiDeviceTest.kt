@@ -32,14 +32,43 @@ class QuizRetryUiDeviceTest {
      * 首页任务多时，"做5道题"/"查看测验结果"可能落在首屏之下；
      * 而且它们只有在 App 真的排好计划、配好五题之后才会渲染。
      * 这里不是放宽断言：入口必须真实存在、能点开；只是不能假设它在首屏、也不能在计划生成前就去找。
+     *
+     * 2026-10-24：滚动助手同时兼容两种情况——目标已经在屏内（直接算数），
+     * 或者它落在懒列表没组合出来的折外（先滚出来再找）。找不到就如实超时，不当成通过。
      */
-    private fun waitAndScrollTo(text: String, timeoutMs: Long = 30000) {
+    private fun waitAndScrollTo(text: String, substring: Boolean = false, timeoutMs: Long = 30000) {
         rule.waitUntil(timeoutMs) {
+            val matcher = hasText(text, substring = substring)
             val lists = rule.onAllNodes(hasScrollToIndexAction())
-            lists.fetchSemanticsNodes().indices.reversed().any { i ->
-                runCatching { lists[i].performScrollToNode(hasText(text)) }.isSuccess
+            val scrolled = lists.fetchSemanticsNodes().indices.reversed().any { i ->
+                runCatching { lists[i].performScrollToNode(matcher) }.isSuccess
             }
+            scrolled || rule.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
         }
+    }
+
+    /**
+     * 2026-10-24：选项和「先把这道题重做一遍」都在测验对话框的懒列表里。
+     *
+     * 题面长短会决定这条提示落在折上还是折下：题面短时它在首屏，题面长（多选、长选项）时它在屏幕外，
+     * 懒列表没把它组合出来，语义树里就没有这个节点。断言本身不变（提交后必须出现这条提示、
+     * 此时看不到正确答案），只是找它之前先滚出来，和本用例已有的 waitAndScrollTo 助手一致。
+     */
+    private fun tapOption(text: String) {
+        waitAndScrollTo(text, timeoutMs = 15000)
+        rule.waitForIdle()
+        rule.onNodeWithText(text).performClick()
+        // 点完等重组落地：像「提交重做」这种随选择变可点的按钮，断言/点击前必须让语义树更新。
+        rule.waitForIdle()
+    }
+
+    /** 点一个可能已经可见、也可能需要滚一下的节点：没有可滚动父节点时直接点，不因此判失败。 */
+    private fun tapText(text: String, substring: Boolean = false) {
+        rule.waitUntil(15000) { rule.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().isNotEmpty() }
+        val node = rule.onNodeWithText(text, substring = substring)
+        runCatching { node.performScrollTo() }
+        node.performClick()
+        rule.waitForIdle()
     }
 
     @Test fun taskQuizWrongEntersBankAndRedoHidesTheAnswer() {
@@ -92,9 +121,12 @@ class QuizRetryUiDeviceTest {
                     assertTrue(rule.onAllNodesWithText(needle, substring = true).fetchSemanticsNodes().isNotEmpty())
                 }
                 showPrompt(submittedQ.prompt)
+                // 答案块在选项下方，可能落在折外：先滚出来再断言它存在。
+                waitAndScrollTo("正确答案：", substring = true)
                 rule.onNodeWithText("正确答案：", substring = true).assertExists()
                 showPrompt(pendingQ.prompt)
                 rule.onNodeWithText("正确答案：", substring = true).assertDoesNotExist()
+                waitAndScrollTo("先把这道题重做一遍，再看答案和解析。")
                 rule.onNodeWithText("先把这道题重做一遍，再看答案和解析。").assertExists()
                 rule.onNodeWithText("重做这次错题（1 题）", substring = true).assertExists()
                 return@use
@@ -134,7 +166,8 @@ class QuizRetryUiDeviceTest {
             }
             rule.onNodeWithText("独立完成，未参考答案").performScrollTo().performClick()
             rule.onNodeWithText("提交测验").assertIsEnabled().performClick()
-            rule.waitUntil(30000) { rule.onAllNodesWithText("先把这道题重做一遍", substring = true).fetchSemanticsNodes().isNotEmpty() }
+            // 复盘提示可能落在折下：先滚出来再断言，断言内容不变。
+            waitAndScrollTo("先把这道题重做一遍，再看答案和解析。")
             rule.onNodeWithText("正确答案：" + questions.last().answers.joinToString("、") { ('A' + it).toString() }).assertDoesNotExist()
             val first = runBlocking(Dispatchers.IO) {
                 app.repository.snapshot().attempts.single { it.taskId == task.id && it.mode in setOf("知识点小测", "应用小测") }
@@ -145,7 +178,7 @@ class QuizRetryUiDeviceTest {
                 val earlier = questions[questions.lastIndex - 1]
                 rule.onNodeWithText("正确答案：", substring = true).assertDoesNotExist()
                 earlier.answers.forEach { option ->
-                    rule.onNodeWithText("${'A' + option}. ${earlier.options[option]}", substring = true).performScrollTo().performClick()
+                    tapOption("${'A' + option}. ${earlier.options[option]}")
                 }
                 rule.onNodeWithText("提交重做").performClick()
                 rule.waitUntil(15000) { rule.onAllNodesWithText("已记下这次重做", substring = true).fetchSemanticsNodes().isNotEmpty() }
@@ -161,28 +194,35 @@ class QuizRetryUiDeviceTest {
             val wrong = questions.last()
             // 多选必须点齐全部正确项；只点第一项会被判成漏选，重做仍然不得分。
             wrong.answers.forEach { option ->
-                rule.onNodeWithText("${'A' + option}. ${wrong.options[option]}", substring = true).performScrollTo().performClick()
+                tapOption("${'A' + option}. ${wrong.options[option]}")
             }
             rule.onNodeWithText("提交重做").performClick()
             val answerText = "正确答案：" + wrong.answers.joinToString("、") { ('A' + it).toString() }
-            rule.waitUntil(15000) { rule.onAllNodesWithText(answerText).fetchSemanticsNodes().isNotEmpty() }
+            // 答案与解析在懒列表里，可能落在折下：先滚出来再断言。
+            waitAndScrollTo(answerText)
+            waitAndScrollTo("这次考点：", substring = true)
             rule.onNodeWithText("这次考点：", substring = true).assertExists()
+            waitAndScrollTo("可能：", substring = true)
             rule.onNodeWithText("可能：", substring = true).assertExists()
+            waitAndScrollTo("重做做对了。")
             rule.onNodeWithText("重做做对了。").assertExists()
             val read = runBlocking(Dispatchers.IO) { app.repository.snapshot() }
             assertEquals(80, read.attempts.single { it.id == first.id }.accuracy)
             assertEquals(1, read.attempts.count { it.mode == "错题重做" })
             assertTrue(read.wrongPool(WrongFilter(nodeIds = setOf(task.nodeId))).any { it.wrong.taskId == task.id })
             rule.onNodeWithContentDescription("关闭测验").performClick()
-            rule.onNodeWithText("复盘").performClick()
+            tapText("复盘")
             rule.waitUntil(10000) { rule.onAllNodesWithText("错题与复习").fetchSemanticsNodes().isNotEmpty() }
-            rule.onNodeWithText("错题与复习").performClick()
-            rule.onNodeWithText("打开错题本 · 拍照/筛选/随机").performScrollTo().performClick()
+            tapText("错题与复习")
+            tapText("打开错题本 · 拍照/筛选/随机")
             val stem = wrong.prompt.take(12)
             rule.waitUntil(10000) { rule.onAllNodesWithText(stem, substring = true).fetchSemanticsNodes().isNotEmpty() }
-            rule.onNodeWithText("多维筛选").performScrollTo().performClick()
-            rule.onNodeWithText("选择知识点（", substring = true).performScrollTo().performClick()
-            rule.onNodeWithContentDescription("选择知识点 $nodeTitle", substring = true).performScrollTo().performClick()
+            tapText("多维筛选")
+            tapText("选择知识点（", substring = true)
+            rule.onNodeWithContentDescription("选择知识点 $nodeTitle", substring = true).let {
+                runCatching { it.performScrollTo() }
+                it.performClick()
+            }
             rule.onNodeWithText("确定（1）").performClick()
             rule.waitForIdle()
             rule.onNodeWithText("筛选 · 已选").assertExists()

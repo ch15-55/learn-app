@@ -56,11 +56,32 @@ class TaskScopeQuizTest {
     }
 
     @Test fun practiceStepDoesNotBorrowTheReadingPaper() {
+        // 2026-10-24：续补轮给 math-008#0#1（练习步）补了它自己那份卷，
+        // 原来「练习步没有卷 → 拿不到 #0 的卷」的前提整体失效。
+        // 要测的规则本身没变：**范围变了就不能拿别的步/别的节的卷顶上**，
+        // 也不需要依赖「有没有缺口」这种会随补卷消失的前提。
+        // 现在直接断言身份：练习步只能领 math-008#0#1 自己的卷，卷身份与讲解步不同；
+        // 目录里真的没有卷的范围更不能借 #0 的。
         val s = snapshot(BookProgress("math-008", sectionIndex = 0))
         val task = defaultTask("练习")
         val scope = TaskScopes.of(s, task)!!
         assertEquals("math-008#0#1", scope.unitId)
-        assertNull("题稿只写到讲解步，不能把 #0 的卷贴到练习步", catalog.match(scope, task))
+        val paper = catalog.match(scope, task)
+        assertNotNull("练习步现在有自己的卷", paper)
+        assertEquals("练习步只能领 math-008#0#1 的卷", "math-008#0#1", paper!!.unitId)
+        assertEquals(5, paper.questions.size)
+        val reading = defaultTask("理解")
+        val readingPaper = catalog.match(TaskScopes.of(s, reading)!!, reading)!!
+        assertNotEquals(
+            "练习步不能拿讲解步（#0）的卷顶上",
+            readingPaper.assessmentId, paper.assessmentId
+        )
+        // 目录里没有卷的那一步：拿不到卷，更不能借讲解步的。
+        val missing = LearningTask("h6:math-008#0#9", "math-008", "2026-10-20", "没有卷的步", 30, "基础",
+            customSource = "单元：math-008#0#9")
+        val missingScope = TaskScopes.of(s, missing)
+        assertNotNull("声明了单元就能解析出范围", missingScope)
+        assertNull("目录里没有这一份，就不能拿到卷", catalog.match(missingScope!!, missing))
     }
 
     @Test fun newSectionRejectsTheOldPaper() {
@@ -91,13 +112,19 @@ class TaskScopeQuizTest {
             paperA.assessmentId, paperB.assessmentId
         )
 
-        // 小节维度之外，步长维度同样不能借：题稿只写到讲解步时，练习步没有卷。
+        // 小节维度之外，步长维度同样不能借：练习步现在有自己的卷，
+        // 拿到的必须是练习步那一份，不能是讲解步（#0）那份。
         val readingStep = snapshot(BookProgress("math-008", sectionIndex = 0))
         assertNotNull("math-008#0 有卷", catalog.match(TaskScopes.of(readingStep, defaultTask("理解"))!!, defaultTask("理解")))
         val practiceStep = defaultTask("练习")
-        assertNull(
-            "题稿只写到讲解步，不能把 #0 的卷贴到练习步",
-            catalog.match(TaskScopes.of(readingStep, practiceStep)!!, practiceStep)
+        val practiceScope = TaskScopes.of(readingStep, practiceStep)!!
+        val practicePaper = catalog.match(practiceScope, practiceStep)
+        assertNotNull("math-008#0#1 现在有自己的卷", practicePaper)
+        assertEquals("练习步只能领 math-008#0#1 的卷", "math-008#0#1", practicePaper!!.unitId)
+        assertNotEquals(
+            "不能把讲解步（#0）的卷贴到练习步",
+            catalog.match(TaskScopes.of(readingStep, defaultTask("理解"))!!, defaultTask("理解"))!!.assessmentId,
+            practicePaper.assessmentId
         )
     }
 
