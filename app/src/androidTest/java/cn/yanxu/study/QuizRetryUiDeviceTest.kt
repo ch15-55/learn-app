@@ -164,7 +164,8 @@ class QuizRetryUiDeviceTest {
                 }
                 if (index < 4) rule.onNodeWithText("下一题").performClick()
             }
-            rule.onNodeWithText("独立完成，未参考答案").performScrollTo().performClick()
+            waitAndScrollTo("独立完成，未参考答案")
+            rule.onNodeWithText("独立完成，未参考答案").performClick()
             rule.onNodeWithText("提交测验").assertIsEnabled().performClick()
             // 复盘提示可能落在折下：先滚出来再断言，断言内容不变。
             waitAndScrollTo("先把这道题重做一遍，再看答案和解析。")
@@ -203,7 +204,8 @@ class QuizRetryUiDeviceTest {
             waitAndScrollTo("这次考点：", substring = true)
             rule.onNodeWithText("这次考点：", substring = true).assertExists()
             waitAndScrollTo("可能：", substring = true)
-            rule.onNodeWithText("可能：", substring = true).assertExists()
+            // 同一题可同时列出多个可能错因；核对存在，不要求错因数量恰好为一。
+            rule.onAllNodesWithText("可能：", substring = true).onFirst().assertExists()
             waitAndScrollTo("重做做对了。")
             rule.onNodeWithText("重做做对了。").assertExists()
             val read = runBlocking(Dispatchers.IO) { app.repository.snapshot() }
