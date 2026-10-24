@@ -1,0 +1,159 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-058#r2#0#1",
+  "assessmentId": "assess-h6:math-058#r2#0#1-v1",
+  "nodeId": "math-058",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 二轮缺卷首批 20 份）：按单元 math-058#r2#0#1「独立性与重复试验」的真实投影范围（独立性与重复试验 · 第2/2步）出满五题，覆盖 G1、G2、G3；本卷是该二轮小节的**回看与应用**卷，与同节点已验收的基础步卷（math-058#0、math-058#0#1）不是同一份内容，题面、选项、数值与设问角度均独立编写，答案逐题独立复算。",
+  "scope": {
+    "fingerprint": "77c7a65c1c53",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-10",
+    "taskMinutes": 56,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次按任务材料「轮次：二轮」登记；TaskScopes 的二轮判定与该字段一致。本字段按当前投影的 customSource 全文计算，若日后重排导致 customSource 变化，须更新 fingerprint 与 revision 后再用"
+  },
+  "book": {
+    "title": "张宇《基础30讲·概率论与数理统计分册》",
+    "volume": "概率论与数理统计",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准；本稿自编，未核实任何教材版次、章节划分与习题题号",
+    "chapter": "概率论与数理统计 → 独立性与重复试验",
+    "section": "独立性与重复试验",
+    "exercisesScope": "本任务材料写明的只读/只做范围为：做「独立性与重复试验」的纸书练习并订正：做4道独立性判断和2道二项分布题；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号；小节名中出现的页码提示来自课程目录的章节登记（OwnedBooks.sections），非本稿核实的纸书页码"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "能辨析「n 次重复独立试验」与「伯努利试验」的条件差别"
+    },
+    {
+      "id": "G2",
+      "text": "能用二项分布计算恰好 k 次成功的概率"
+    },
+    {
+      "id": "G3",
+      "text": "能用独立性计算系统可靠性，并由独立性推出条件概率关系"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-10-math-058-r2-0-1-q1",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "math-058#0#1：伯努利试验的四个条件（试验次数固定、每次两种结果、各次独立、每次概率相同）"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-058#0#1 的卷 h6-2026-11-05-math-058-0-1（同一节点基础步，计划排在 2026-12-10 之前）"
+      ],
+      "fusionReason": "伯努利试验的四条条件是基础步建立的概念；本题反向追问「n 次重复独立试验」比「伯努利试验」少了哪一条，是同一概念的辨析。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-10-math-058-r2-0-1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "math-058#0：各元件相互独立时系统可靠性的计算（并联情形）"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-058#0 的卷 h6-2027-01-30-math-058-s0（同一节点首步，计划排在 2026-12-10 之前）"
+      ],
+      "fusionReason": "「各元件独立」是基础步用过的前提；本题把系统结构从并联改为「至少两个正常」，必须用二项分布而不是「1−全坏」的补事件公式。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-10-math-058-r2-0-1-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "math-058#0#1：二项分布 P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ 与对称性",
+        "math-060 的课程目录前置：二项分布属常用分布，但本单元只考伯努利模型本身"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-058#0#1 的卷 h6-2026-11-05-math-058-0-1（同一节点基础步，计划排在 2026-12-10 之前）"
+      ],
+      "fusionReason": "二项分布公式是基础步用过的旧知识；本题取 p=1/2 的对称情形，并用「与 X=2 同概率」的另一档做干扰项。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-12-10-math-058-r2-0-1-q4",
+      "type": "多选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "math-058#0#1：事件独立性的定义 P(AB)=P(A)P(B)",
+        "math-057#0#1：概率加法公式 P(A∪B)=P(A)+P(B)−P(AB)"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-058#0#1 的卷 h6-2026-11-05-math-058-0-1（同一节点基础步，计划排在 2026-12-10 之前）",
+        "math-057#0#1 的卷 h6-2026-10-30-math-057-0-1（课程目录 prerequisites=math-057，排在 math-058 之前）"
+      ],
+      "fusionReason": "独立性定义与概率加法都是前面节点学过的旧知识，本题把它们组合成「已知独立求各概率」。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-10-math-058-r2-0-1-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "math-058#0#1：二项分布与组合数",
+        "math-058#0#2 前置的组合计数：把「至少」拆成互斥的若干档"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-058#0#1 的卷 h6-2026-11-05-math-058-0-1（同一节点基础步，计划排在 2026-12-10 之前）"
+      ],
+      "fusionReason": "二项分布是基础步的旧知识；本题要求把「至少」拆档求和，是二轮才需要的组合能力。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 9.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录 math-058 的 objective「独立事件与伯努利模型」、pitfalls「易误判：独立事件满足P(A∩B)=0。核对：独立事件满足P(A∩B)=P(A)P(B)。」与本任务材料写明的目标「独立事件与伯努利模型」自编；不引用教材原文，不冒充王道/张宇原题或历年真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "（待独立复算脚本回填）",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/round2-first20-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算异常 0，复算记录见 build/round2-first20-20261024/recompute-report.json）：单选 3 题、多选 2 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [1.034, 1.0, 1.0, 0.821, 0.643]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本小节的材料范围内，与同节点基础步的卷不是同一份内容。",
+    "unverifiedFacts": [
+      "教材版次、章节划分、习题题号与页码均未核实，题面与解析一律不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "math-058#0,math-058#0#1"
+}

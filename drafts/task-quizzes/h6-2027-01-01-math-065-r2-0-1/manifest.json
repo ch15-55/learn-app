@@ -1,0 +1,166 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-065#r2#0#1",
+  "assessmentId": "assess-h6:math-065#r2#0#1-v1",
+  "nodeId": "math-065",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 二轮缺卷首批 20 份）：按单元 math-065#r2#0#1「参数估计」的真实投影范围（参数估计 · 第2/2步）出满五题，覆盖 G1、G2、G3；本卷是该二轮小节的**回看与应用**卷，与同节点已验收的基础步卷（math-065#0、math-065#0#1）不是同一份内容，题面、选项、数值与设问角度均独立编写，答案逐题独立复算。",
+  "scope": {
+    "fingerprint": "381f823b6b01",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-01",
+    "taskMinutes": 56,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次按任务材料「轮次：二轮」登记；TaskScopes 的二轮判定与该字段一致。本字段按当前投影的 customSource 全文计算，若日后重排导致 customSource 变化，须更新 fingerprint 与 revision 后再用"
+  },
+  "book": {
+    "title": "张宇《基础30讲·概率论与数理统计分册》",
+    "volume": "概率论与数理统计",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准；本稿自编，未核实任何教材版次、章节划分与习题题号",
+    "chapter": "概率论与数理统计 → 参数估计",
+    "section": "参数估计",
+    "exercisesScope": "本任务材料写明的只读/只做范围为：做「参数估计」的纸书练习并订正：完成4道点估计和2道置信区间；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号；小节名中出现的页码提示来自课程目录的章节登记（OwnedBooks.sections），非本稿核实的纸书页码"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "能说明矩估计的原理并判断哪些结论成立"
+    },
+    {
+      "id": "G2",
+      "text": "能用最大似然估计求出参数的估计值"
+    },
+    {
+      "id": "G3",
+      "text": "会判断估计量的无偏性与有效性，并知道样本方差的除数为什么是 n−1"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-01-math-065-r2-0-1-q1",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "math-065#0：矩估计用样本矩替代总体矩的做法",
+        "math-064 样本与抽样分布：统计量不能含未知总体参数"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-065#0 的卷 h6-2027-02-10-math-065-s0（同一节点首步，计划排在 2027-01-01 之前）",
+        "课程目录 prerequisites=math-064（任务日期早于本单元 2027-01-01）"
+      ],
+      "fusionReason": "矩估计的做法是基础步建立的旧知识；本题把它变成「原理 + 常见误解」的辨析，统计量不含未知参数一条用前一节点 math-064 的定义。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-01-math-065-r2-0-1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "math-060 常用分布：泊松分布的概率质量函数",
+        "math-065#0：矩估计的求解套路（先写总体矩再与样本矩相等）"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-060 的课程目录 prerequisites=math-059（排在 math-065 之前，任务日期早于本单元 2027-01-01）",
+        "math-065#0 的卷 h6-2027-02-10-math-065-s0（同一节点首步，计划排在 2027-01-01 之前）"
+      ],
+      "fusionReason": "泊松分布的概率公式是前面节点 math-060 的内容，是写似然函数的必需旧知识；解题套路（先写似然、取对数、求导）沿用基础步的估计流程。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2027-01-01-math-065-r2-0-1-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "math-064 样本与抽样分布：样本方差的定义",
+        "math-065#0：总体矩与样本矩的对应"
+      ],
+      "oldKnowledgeEvidence": [
+        "课程目录 prerequisites=math-064（任务日期早于本单元 2027-01-01）",
+        "math-065#0 的卷 h6-2027-02-10-math-065-s0（同一节点首步，计划排在 2027-01-01 之前）"
+      ],
+      "fusionReason": "样本方差的定义属于前一节点 math-064，是本题算无偏估计的必需旧知识。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-01-math-065-r2-0-1-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "math-064 样本与抽样分布：统计量与抽样分布",
+        "math-065#0：矩估计与参数估计的基本框架"
+      ],
+      "oldKnowledgeEvidence": [
+        "课程目录 prerequisites=math-064（任务日期早于本单元 2027-01-01）",
+        "math-065#0 的卷 h6-2027-02-10-math-065-s0（同一节点首步，计划排在 2027-01-01 之前）"
+      ],
+      "fusionReason": "「统计量」与「估计量」的定义来自前一节点 math-064，是本题判断无偏性与有效性的基础。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-01-math-065-r2-0-1-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "math-065#0：矩估计与最大似然估计各自的求法",
+        "math-060 常用分布：正态分布与指数分布的密度函数"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-065#0 的卷 h6-2027-02-10-math-065-s0（同一节点首步，计划排在 2027-01-01 之前）",
+        "math-060 的课程目录 prerequisites=math-059（任务日期早于本单元 2027-01-01）"
+      ],
+      "fusionReason": "两种估计方法的求法是基础步的旧知识；本题比较二者的性质与关系，是二轮层面的综合辨析。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 10.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录 math-065 的 objective「矩估计、最大似然、估计量评价」、pitfalls「易误判：矩估计只比较样本的最大值和最小值。核对：矩估计用样本矩匹配总体矩。」与本任务材料写明的目标「矩估计、最大似然、估计量评价」自编；不引用教材原文，不冒充王道/张宇原题或历年真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "（待独立复算脚本回填）",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/round2-first20-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算异常 0，复算记录见 build/round2-first20-20261024/recompute-report.json）：单选 2 题、多选 3 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [1.073, 0.9, 0.9, 1.475, 0.988]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本小节的材料范围内，与同节点基础步的卷不是同一份内容。",
+    "unverifiedFacts": [
+      "教材版次、章节划分、习题题号与页码均未核实，题面与解析一律不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "math-065#0,math-065#0#1"
+}

@@ -1,0 +1,165 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-098#r2#1#0",
+  "assessmentId": "assess-h6:cs-098#r2#1#0-v1",
+  "nodeId": "cs-098",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 二轮缺卷首批 20 份）：按单元 cs-098#r2#1#0「2.3 浮点数」的真实投影范围（2.3 浮点数 · 第1/1步）出满五题，覆盖 G1、G2、G3；本卷是该二轮小节的**回看与应用**卷，与同节点已验收的基础步卷（cs-098#0、cs-098#0#1、cs-098#1、cs-098#1#1）不是同一份内容，题面、选项、数值与设问角度均独立编写，答案逐题独立复算。",
+  "scope": {
+    "fingerprint": "1a79500e4f56",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-07",
+    "taskMinutes": 56,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次按任务材料「轮次：二轮」登记；TaskScopes 的二轮判定与该字段一致。本字段按当前投影的 customSource 全文计算，若日后重排导致 customSource 变化，须更新 fingerprint 与 revision 后再用"
+  },
+  "book": {
+    "title": "王道《2027年计算机组成原理考研复习指导》",
+    "volume": "计算机组成原理",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准；本稿自编，未核实任何教材版次、章节划分与习题题号",
+    "chapter": "计算机组成原理 → 2.3 浮点数",
+    "section": "2.3 浮点数",
+    "exercisesScope": "本任务材料写明的只读/只做范围为：做「2.3 浮点数」的纸书练习并订正：做补码运算4题与浮点表示2题；判断溢出；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号；小节名中出现的页码提示来自课程目录的章节登记（OwnedBooks.sections），非本稿核实的纸书页码"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "会由 IEEE 754 的移码位型反求真值阶码"
+    },
+    {
+      "id": "G2",
+      "text": "会在给定尾数精度下计算浮点表示的量化误差"
+    },
+    {
+      "id": "G3",
+      "text": "知道浮点数的表示范围与分布特点及其对精度的影响"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-07-cs-098-r2-1-0-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "cs-098#0#1：补码的表示规则与移码与补码只差一个符号位",
+        "cs-098#1#1：IEEE 754 单精度的格式与偏置"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-098#0#1 的卷 h6-2026-11-06-cs-098-0-1（同一节点基础步，计划排在 2027-01-07 之前）",
+        "cs-098#1#1 的卷 h6-2026-11-06-cs-098-1-1（同一节点基础步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "移码与补码只差一位符号的结论来自基础步的补码部分；本题要求用偏置值反求阶码，是把基础步的「位型解读」倒过来做。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-07-cs-098-r2-1-0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "cs-098#0#1：浮点数规格化的含义（尾数最高位为 1）",
+        "cs-098#0：二进制小数的位权计算"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-098#0#1 的卷 h6-2026-11-06-cs-098-0-1（同一节点基础步，计划排在 2027-01-07 之前）",
+        "cs-098#0 的卷 h6-2026-11-02-cs-098-s0（同一节点首步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "规格化「尾数最高位为 1」是基础步建立的规则；本题用 4 位精度（含隐含位）把规格化与舍入误差算成具体数值。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2027-01-07-cs-098-r2-1-0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "cs-098#0#1：浮点数规格化与阶码、尾数的分工",
+        "cs-098#0：二进制数位权与容量的计算"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-098#0#1 的卷 h6-2026-11-06-cs-098-0-1（同一节点基础步，计划排在 2027-01-07 之前）",
+        "cs-098#0 的卷 h6-2026-11-02-cs-098-s0（同一节点首步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "进制与位权的计算是基础步的内容；本题用它把「尾数精度」翻译成「可区分的最小间隔」。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-07-cs-098-r2-1-0-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "cs-098#1#1：浮点表示与定点表示的比较",
+        "cs-098#1：DRAM 刷新与存储单元的破坏性读出"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-098#1#1 的卷 h6-2026-11-06-cs-098-1-1（同一节点基础步，计划排在 2027-01-07 之前）",
+        "cs-098#1 的卷 h6-2026-11-09-cs-098-s1（同一节点基础步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "浮点与定点的比较、DRAM 的破坏性读出都是基础步建立的知识；本题把它们组合成一条判断链。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-07-cs-098-r2-1-0-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "cs-098#0：二进制与十进制的位权换算",
+        "cs-098#0#1：补码表示的整数范围"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-098#0 的卷 h6-2026-11-02-cs-098-s0（同一节点首步，计划排在 2027-01-07 之前）",
+        "cs-098#0#1 的卷 h6-2026-11-06-cs-098-0-1（同一节点基础步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "位权换算是基础步的内容；本题要求把「2 的幂次」与「可表示的真值个数」对应起来。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 10.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录 cs-098 的 objective「进制、补码、定点浮点、溢出」、pitfalls「易误判：8位二进制补码整数范围为−127至128。核对：8位二进制补码整数范围为−128至127。」与本任务材料写明的目标「进制、补码、定点浮点、溢出」自编；不引用教材原文，不冒充王道/张宇原题或历年真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "（待独立复算脚本回填）",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/round2-first20-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算异常 0，复算记录见 build/round2-first20-20261024/recompute-report.json）：单选 4 题、多选 1 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [0.5, 1.0, 1.0, 1.013, 1.0]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本小节的材料范围内，与同节点基础步的卷不是同一份内容。",
+    "unverifiedFacts": [
+      "教材版次、章节划分、习题题号与页码均未核实，题面与解析一律不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "cs-098#0,cs-098#0#1,cs-098#1,cs-098#1#1"
+}

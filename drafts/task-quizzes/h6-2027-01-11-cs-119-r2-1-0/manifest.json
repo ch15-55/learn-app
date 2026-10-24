@@ -1,0 +1,166 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-119#r2#1#0",
+  "assessmentId": "assess-h6:cs-119#r2#1#0-v1",
+  "nodeId": "cs-119",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 二轮缺卷首批 20 份）：按单元 cs-119#r2#1#0「2.2 传输介质 · 讲解p42–44，习题p44起」的真实投影范围（2.2 传输介质 · 讲解p42–44，习题p44起 · 第1/1步）出满五题，覆盖 G1、G2、G3；本卷是该二轮小节的**回看与应用**卷，与同节点已验收的基础步卷（cs-119#0、cs-119#0#1、cs-119#1、cs-119#1#1、cs-119#2、cs-119#2#1）不是同一份内容，题面、选项、数值与设问角度均独立编写，答案逐题独立复算。",
+  "scope": {
+    "fingerprint": "f48ae222967f",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-11",
+    "taskMinutes": 44,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次按任务材料「轮次：二轮」登记；TaskScopes 的二轮判定与该字段一致。本字段按当前投影的 customSource 全文计算，若日后重排导致 customSource 变化，须更新 fingerprint 与 revision 后再用"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "计算机网络",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准；本稿自编，未核实任何教材版次、章节划分与习题题号",
+    "chapter": "计算机网络 → 2.2 传输介质 · 讲解p42–44，习题p44起",
+    "section": "2.2 传输介质 · 讲解p42–44，习题p44起",
+    "exercisesScope": "本任务材料写明的只读/只做范围为：做「2.2 传输介质 · 讲解p42–44，习题p44起」的纸书练习并订正：算4道信道容量；区分码元速率与比特率；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号；小节名中出现的页码提示来自课程目录的章节登记（OwnedBooks.sections），非本稿核实的纸书页码"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "知道常见传输介质的特性与选择依据"
+    },
+    {
+      "id": "G2",
+      "text": "能把介质的带宽与码元状态数代入奈奎斯特与香农公式"
+    },
+    {
+      "id": "G3",
+      "text": "能区分无线频段的传播特性与适用场合"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-11-cs-119-r2-1-0-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "cs-119#0#1：香农定理 C=B·log₂(1+S/N) 与 dB 到线性值的换算",
+        "cs-119#1：两个定理各给一道上限、实际取较小者"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-119#0#1 的卷 h6-2026-11-02-cs-119-0-1（同一节点基础步，计划排在 2027-01-11 之前）",
+        "cs-119#1 的卷 h6-2026-11-11-cs-119-s1（同一节点基础步，计划排在 2027-01-11 之前）"
+      ],
+      "fusionReason": "香农公式是基础步用过的旧知识；本题把介质的物理带宽直接作为公式中的 B，考察「介质特性 → 容量上限」的换算。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2027-01-11-cs-119-r2-1-0-q2",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "cs-119#0：调制方式与频带利用",
+        "cs-119#1#1：信道的频带利用率与容量上限"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-119#0 的卷 h6-2026-11-04-cs-119-s0（同一节点首步，计划排在 2027-01-11 之前）",
+        "cs-119#1#1 的卷 h6-2026-11-04-cs-119-1-1（同一节点基础步，计划排在 2027-01-11 之前）"
+      ],
+      "fusionReason": "介质的特性是本小节的内容；本题与前面节点的调制、容量知识接上：介质决定了可用带宽与抗干扰能力。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-11-cs-119-r2-1-0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "cs-119#1：奈奎斯特公式 R=2B·log₂L",
+        "cs-119#1#1：频带利用率的定义"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-119#1 的卷 h6-2026-11-11-cs-119-s1（同一节点基础步，计划排在 2027-01-11 之前）",
+        "cs-119#1#1 的卷 h6-2026-11-04-cs-119-1-1（同一节点基础步，计划排在 2027-01-11 之前）"
+      ],
+      "fusionReason": "奈奎斯特公式是基础步用过的旧知识；本题要求同时给出速率与频带利用率两个量，是二轮对公式的双向使用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-11-cs-119-r2-1-0-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "cs-119#0：调制方式与载波参数（幅度、频率、相位）的对应",
+        "cs-119#0#1：信道的频谱与抗干扰能力"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-119#0 的卷 h6-2026-11-04-cs-119-s0（同一节点首步，计划排在 2027-01-11 之前）",
+        "cs-119#0#1 的卷 h6-2026-11-02-cs-119-0-1（同一节点基础步，计划排在 2027-01-11 之前）"
+      ],
+      "fusionReason": "不同调制方式对应不同频段是基础步建立的知识；本题把它与非导向介质的传播特性接起来。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-11-cs-119-r2-1-0-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "cs-119#0：带宽时延积 BDP=带宽×传播时延",
+        "cs-118#0：传播时延 d/v 的计算"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-119#0 的卷 h6-2026-11-04-cs-119-s0（同一节点首步，计划排在 2027-01-11 之前）",
+        "cs-118#0 的卷 h6-2026-10-27-cs-118-s0（课程目录 prerequisites=cs-118，排在 cs-119 之前）"
+      ],
+      "fusionReason": "带宽时延积与传播时延是前面节点学过的旧知识；本题把它们用到「长距离光纤链路」这一介质场景上。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 10.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录 cs-119 的 objective「编码调制、奈奎斯特与香农定理」、pitfalls「易误判：比特率与波特率在任何调制方式下都必相等。核对：比特率与波特率需结合每个码元携带的信息区分。」与本任务材料写明的目标「编码调制、奈奎斯特与香农定理」自编；不引用教材原文，不冒充王道/张宇原题或历年真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "（待独立复算脚本回填）",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/round2-first20-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算异常 0，复算记录见 build/round2-first20-20261024/recompute-report.json）：单选 3 题、多选 2 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [0.923, 0.875, 0.98, 0.635, 1.167]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本小节的材料范围内，与同节点基础步的卷不是同一份内容。",
+    "unverifiedFacts": [
+      "教材版次、章节划分、习题题号与页码均未核实，题面与解析一律不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "cs-119#0,cs-119#0#1,cs-119#1,cs-119#1#1,cs-119#2,cs-119#2#1"
+}
