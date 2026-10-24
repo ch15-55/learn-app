@@ -69,8 +69,15 @@ EXTRA_TARGETS = ["requirements/evidence/1.7.12-quiz-coverage.json",
 # 新增 10 份五题卷（50 题），单元是按 2026-10-22 投影的排程日期取的最早 10 个缺卷单元：
 # math-001#0 / #0#1 / #0#2、math-002#0 / #0#1、math-003#0#1、math-004#0#1、math-005#0#1、
 # cs-097#0、cs-118#0。清单与逐卷身份见 requirements/foundation-quiz-first10-20261023/。
-EXAM_H6_PAPERS = 391
-EXAM_H6_QUESTIONS = 1955
+# 考研卷 391 → 411、1,955 → 2,055（2026-10-23 续补 20 份基础缺卷轮）：
+# 新增 20 份五题卷（100 题），单元是按 2026-10-22 投影的排程日期取的最早 20 个缺卷单元
+# （每节点最多取一份、前置步已有卷、排除无真实词表/篇目的 english 单元）：
+# math-006#0#1、math-008#0#1、cs-097#0#1、cs-118#0#1、math-009#0#1、math-010#0#1、
+# math-057#0#1、cs-119#0#1、math-011#0#1、math-049#0#1、cs-083#0#1、math-012#0#1、
+# math-050#0#1、math-058#0#1、cs-098#0#1、math-013#0#1、math-059#0#1、cs-084#0#1、
+# cs-112#0#1、cs-120#0#1。清单与逐卷身份见 requirements/foundation-next20-20261023/。
+EXAM_H6_PAPERS = 411
+EXAM_H6_QUESTIONS = 2055
 R6_PAPERS = 25
 R6_QUESTIONS = 125
 WEEKEND_CONTENT = ROOT / "drafts" / "task-quizzes" / "_weekend_content"

@@ -1,7 +1,7 @@
 {
-  "trackedManuscripts": 453,
-  "usablePapers": 453,
-  "questions": 2265,
+  "trackedManuscripts": 473,
+  "usablePapers": 473,
+  "questions": 2365,
   "excluded": {},
   "contentReview": "coversCurrent 只表示这道题写在当前任务卷里，不是学科验收。reviewStatus=pending 的卷可以绑定，但不能当成已审应用证据。applied=true 只来自题目自身字段，或 1.7.13-applied-review.json 里 status=accepted 且内容哈希一致的记录。",
   "appliedQuestions": 0,
@@ -773,6 +773,186 @@
       "review": "这一轮改正 q1：物理层只传比特，不加首部"
     },
     {
+      "folder": "h6-2026-10-28-math-006-0-1",
+      "taskId": "h6:math-006#0#1",
+      "unitId": "math-006#0#1",
+      "nodeId": "math-006",
+      "assessmentId": "assess-h6:math-006#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "ba790178d4fd",
+      "questionsHash": "f8aaab33cf7bed2b847d85dadc1e3ff50a0aa7f2e560deea8049e99842c22662",
+      "manifestHash": "a88a0a34359bb2c3bf14684c18501cc0b5faf4f431192406809ad9c951099f88",
+      "reviewHash": "4ef49cffba9b7387589d78689547f68a92909a33835c326400e51fa246b025ae",
+      "questionHashes": [
+        {
+          "id": "h6-2026-10-28-math-006-0-1-q1",
+          "contentHash": "b2a04ce6f304b1d33005b8a7afda897015728d6b81063178cf654affab020cb0",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-28-math-006-0-1-q2",
+          "contentHash": "55479a7ffc734e65f1c159c92dbf5ed7a1fce36829f12fd5414ecc3d3c931396",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-28-math-006-0-1-q3",
+          "contentHash": "6ca2c33310d8c312a118cde77982999232206580fd9767cc9ffdc7319b1938e1",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-28-math-006-0-1-q4",
+          "contentHash": "9e95aa4e3b3d3a19d67af4b57a30027bdd93955c9a8df4d749c0157310fa164a",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-28-math-006-0-1-q5",
+          "contentHash": "b8028c872bef3c11f93c3c12b489258ee79db88bb63de2a954bbf60c60a0e5a8",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-10-28-math-008-0-1",
+      "taskId": "h6:math-008#0#1",
+      "unitId": "math-008#0#1",
+      "nodeId": "math-008",
+      "assessmentId": "assess-h6:math-008#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "03ff56f211f8",
+      "questionsHash": "18dc3005a07e1d3eb3fe50103db0a071a09a57810cadc8fd29970e2d34355098",
+      "manifestHash": "359dfed8688ec98f59b4b9bdb7293157179906b348fe20eb5e70678a5ec75778",
+      "reviewHash": "1e0e2b40e17d6716f6beb07681f3d26b02e5de635f061505aa1b62d166b563f7",
+      "questionHashes": [
+        {
+          "id": "h6-2026-10-28-math-008-0-1-q1",
+          "contentHash": "3e97e2fe824b4954eddad8f448e4b04b4f42c109a0958f35d4ff4ea0ad3858e4",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-28-math-008-0-1-q2",
+          "contentHash": "eb3322d286635670657f18348b116a91f12e76515c515d36571b56d87cca052c",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-28-math-008-0-1-q3",
+          "contentHash": "fff3adebe397511a4f380d83278486f1797611a11013dab6d2fb1aec60b83bb6",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-28-math-008-0-1-q4",
+          "contentHash": "435280c6af8bbe5ef0b71e09198929fa0c8cf937b8c57433e1822cbeb74edacc",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-28-math-008-0-1-q5",
+          "contentHash": "495638c50b0bd04b59ab7de52207d9386b7e471865c20cc29e375b7110f12ca4",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-10-29-cs-097-0-1",
+      "taskId": "h6:cs-097#0#1",
+      "unitId": "cs-097#0#1",
+      "nodeId": "cs-097",
+      "assessmentId": "assess-h6:cs-097#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "8d2c9c586d89",
+      "questionsHash": "2418afe8d3807ddf88cd065bff60f2371e64f1d5e036ab2e7b2766a9b1e325b5",
+      "manifestHash": "ec741f62c294ad557331a6000f5da177b8b46d1273405cab99da29666001e3df",
+      "reviewHash": "133a9cdc59bed49711030b72cc43ac77b6309e720c3d67b78c63413773995c20",
+      "questionHashes": [
+        {
+          "id": "h6-2026-10-29-cs-097-0-1-q1",
+          "contentHash": "5abc151312be2c5d8586c2d9d6a63756bdf1cb15d7a23d0b7337b6bb9bc9a06e",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-29-cs-097-0-1-q2",
+          "contentHash": "25f1cd99d0f65dab6c10bbd477bcd046e49bd24129c7818e6acbe853f0425e7d",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-29-cs-097-0-1-q3",
+          "contentHash": "0788877ce812acd1d0c29370fc89b4ac0695aa37aace010098cf57af2d17c63d",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-29-cs-097-0-1-q4",
+          "contentHash": "3e4deb1f31ecaf72f5ab2b80abbbdba94f4b9e5d17d0c302a8a084a7e9b8f865",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-29-cs-097-0-1-q5",
+          "contentHash": "5b2c314117fe7e051743ad9da1612dfebd2f5193ffa119387902e095800939b3",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-10-29-cs-118-0-1",
+      "taskId": "h6:cs-118#0#1",
+      "unitId": "cs-118#0#1",
+      "nodeId": "cs-118",
+      "assessmentId": "assess-h6:cs-118#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "270acd7def9a",
+      "questionsHash": "5a820955b654ad337b4ec5bbb43863149726c088ad1b59588a8596c059529c09",
+      "manifestHash": "ef208d7d1dc3fbf83fb9f28c0626bbe5b94996bb06ae38804ed740d3f144aca3",
+      "reviewHash": "45cf4e15dc892fef386f118ee31f403f56a379a89be268d19c647153fc34593c",
+      "questionHashes": [
+        {
+          "id": "h6-2026-10-29-cs-118-0-1-q1",
+          "contentHash": "ed980b693b2516a6268bc6e572886b818ca91cb1b287ce3c520e0b6717a9ac0b",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-29-cs-118-0-1-q2",
+          "contentHash": "dbb053c37648508eedc97a4a000797574429e031991a3933adfde1be259646c3",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-29-cs-118-0-1-q3",
+          "contentHash": "65e11ed506d0339cd7dc9d5cd1b6e7b82bde69d624f7f7e4cfe4fbb53986cce5",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-29-cs-118-0-1-q4",
+          "contentHash": "3c376984e314216d0d71a3deb27f903b2345bc00de50e868e386eaa96929152e",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-29-cs-118-0-1-q5",
+          "contentHash": "2f570161ee3a650fb8333c177141bd96f31ea6f697795180b8b19885c5c71cf1",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
       "folder": "h6-2026-10-29-english-130",
       "taskId": "h6:english-130#0",
       "unitId": "english-130#0",
@@ -853,6 +1033,141 @@
         {
           "id": "h6-2026-10-30-cpp-069-q5",
           "contentHash": "938d6635a9c62272767012cfe8a9639632e72b67d2958b6decce0701cb0b2d83",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-10-30-math-009-0-1",
+      "taskId": "h6:math-009#0#1",
+      "unitId": "math-009#0#1",
+      "nodeId": "math-009",
+      "assessmentId": "assess-h6:math-009#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "6dfff6a60c57",
+      "questionsHash": "1b7b8d4f01ebb140d4aa5d09710b80dec0d6a863cebd37966e3a3d88878370e1",
+      "manifestHash": "d0ac4dbf9dc6394384e6e1e613d40494605f1eed499329a18349ce52687e0ede",
+      "reviewHash": "d96d4e51cf038d8efdebd5dbaaaaa2f5b0ddf01d7105d21c5e2f11c52d93b1de",
+      "questionHashes": [
+        {
+          "id": "h6-2026-10-30-math-009-0-1-q1",
+          "contentHash": "612495788be6da0e0a58f6218a25581bb5e2743f3cfe16cee205ad8942da232e",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-009-0-1-q2",
+          "contentHash": "96fb006ca23e640d934403dd511af78ef74b0605434c2c0081fee992c930a012",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-009-0-1-q3",
+          "contentHash": "71440209d6d8a56a6fc2938e75302fcbb8acbf94167017ca77e290b90d9de666",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-009-0-1-q4",
+          "contentHash": "756eb21dc141011a6f5c7910e872e3440f87acdb0070f0cfa536edfbde803595",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-009-0-1-q5",
+          "contentHash": "e3c4e3285b75c7774c515461948f7802439e87bbdeff651eaa588e420c76e2e1",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-10-30-math-010-0-1",
+      "taskId": "h6:math-010#0#1",
+      "unitId": "math-010#0#1",
+      "nodeId": "math-010",
+      "assessmentId": "assess-h6:math-010#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "5e83885aee45",
+      "questionsHash": "1e6ed05ef0ecf1252b4c3d680d3581661f5321475f20e95da0478ea12d64643b",
+      "manifestHash": "dffbac3143cf7de5e87eb3216de74825b400cc4a9df7c3bd99fea2ea522b13a7",
+      "reviewHash": "29f4d2d67729b08c442fe1055e8d8a93745b3dd332e00869c78c0dad153abbb3",
+      "questionHashes": [
+        {
+          "id": "h6-2026-10-30-math-010-0-1-q1",
+          "contentHash": "e0806db3165c0685a13259567890117aa5e58062e9e86aa469929cc0f01c4e4d",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-010-0-1-q2",
+          "contentHash": "b11e57c4ec769c36666f2531d0608b27fc7fdc314e49cc96ee2599f199622ee9",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-010-0-1-q3",
+          "contentHash": "f6c57ab15ad58b2f88173f653ccde6cf960b818dc114a5a6070817eea0a71cd9",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-010-0-1-q4",
+          "contentHash": "de7c9c7a7a1759f3956d880aa414d027fbf6341d04fc30efdf4845942f17dc30",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-010-0-1-q5",
+          "contentHash": "9aa4ece729abaf89c91392875e9c5994a01b8a0f768a5da301d9f277108e4783",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-10-30-math-057-0-1",
+      "taskId": "h6:math-057#0#1",
+      "unitId": "math-057#0#1",
+      "nodeId": "math-057",
+      "assessmentId": "assess-h6:math-057#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "679b456dd52b",
+      "questionsHash": "8c25d39c38e6516cb17439bb7d4dfc9e4691ea8324c09b66b8dbf572369c5f0d",
+      "manifestHash": "cd14a7cd1f37504be8fc5b017d6d01099d603a40c839485db89e6afffc798aca",
+      "reviewHash": "6ceb899ddd09d34c38e247a3c0de1c66af3974d3d30d366fa4ef1a7c61381bee",
+      "questionHashes": [
+        {
+          "id": "h6-2026-10-30-math-057-0-1-q1",
+          "contentHash": "7b1ce6608419d414a79ef16812d9d51e33dc3f9b03235f572743ccc781b951fa",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-057-0-1-q2",
+          "contentHash": "ee5cc65a0964b8e3d48d79aef8a00a0adc0d5553039d769df82ee37518d2a6e0",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-057-0-1-q3",
+          "contentHash": "b251bc657bb693662b0f1855ac53ae0e8b7db36109324d8876333e566ebcb3d0",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-057-0-1-q4",
+          "contentHash": "4b03b52393a95c1d7e0d2e89d516f497389e0a85a097364815174afb444f4344",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-30-math-057-0-1-q5",
+          "contentHash": "0f48ef2378040350c5dc7d5a98584cb6e685e2ba1ad1fda62ff3cc4dcc3b52a7",
           "applied": false
         }
       ],
@@ -998,6 +1313,51 @@
       "review": "结构合格，未逐题做学科验收"
     },
     {
+      "folder": "h6-2026-11-02-cs-119-0-1",
+      "taskId": "h6:cs-119#0#1",
+      "unitId": "cs-119#0#1",
+      "nodeId": "cs-119",
+      "assessmentId": "assess-h6:cs-119#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "f4dd82a4ccad",
+      "questionsHash": "75879f4a283f96e9c5187135651373d77feef1365666ebfabe4ef6c732fd1a35",
+      "manifestHash": "8faab52b4c78417ede30f40be6703f65cca9f682a4a7ba7d62093eb2780dcf2a",
+      "reviewHash": "f973e6298877160a514989b8f8bd5964c1d409a5a1d1bd26f99520daaaafacf5",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-02-cs-119-0-1-q1",
+          "contentHash": "10d373b92b7fb2bb784125c6bae30e2676b8673b4a175222cd2df013e35c6fbc",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-02-cs-119-0-1-q2",
+          "contentHash": "392cf59805b0ce02ae451bb9d484a52ce062349a8932f864fe966b1cd6435274",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-02-cs-119-0-1-q3",
+          "contentHash": "37f96fc087128693f393915a00b077f7236bbd7614d6870a107f6b9245967cec",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-02-cs-119-0-1-q4",
+          "contentHash": "fc46c14e6c6da092158dc618a28948aafe79ee613a81c053286c1460cfb1121d",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-02-cs-119-0-1-q5",
+          "contentHash": "31baa0a6a59c3b3827f69549f1772606462d64cac50e21f27101f6b7f214b9ba",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
       "folder": "h6-2026-11-02-english-vocab-keep-w45",
       "taskId": "h6:english-vocabulary#keep#2026-W45",
       "unitId": "english-vocabulary#keep#2026-W45",
@@ -1078,6 +1438,141 @@
         {
           "id": "h6-2026-11-03-math-007-s0-q5",
           "contentHash": "442ea0c270786a86e047f1b68340b830440be99697c13aaaf251e82d3dc60420",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-03-math-011-0-1",
+      "taskId": "h6:math-011#0#1",
+      "unitId": "math-011#0#1",
+      "nodeId": "math-011",
+      "assessmentId": "assess-h6:math-011#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "4d9bf22005c4",
+      "questionsHash": "e2041bf8adc99512893307822aa0ec48f7d37dcb87d87a0b219f8653954e6b82",
+      "manifestHash": "7f1ace642375ddc0b9d8f1ef265a5223fc5da23b6c18a914e4e9f2961323fc81",
+      "reviewHash": "7e4fbb3bee02a60f1f0bcfbea512c3df93e9e5d585135d93ebbac591d3f118ba",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-03-math-011-0-1-q1",
+          "contentHash": "2eb824effd924fe75c468e37efb679932f6232864ba96647ba1c8efe70c845ce",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-03-math-011-0-1-q2",
+          "contentHash": "69e8a9b92cae39020eb1a181e0c7218005f11e500cb16c8e4a6d6bf3927eb7ad",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-03-math-011-0-1-q3",
+          "contentHash": "906702d5a72346f4da5c56fc6f1f3ac1e0d54457bc3dc576a12a5d1da3265f1e",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-03-math-011-0-1-q4",
+          "contentHash": "9a1a21bbdc10f9851eb7ab55aefcc5d61a3f38d743f0bafc21dd89532292be2f",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-03-math-011-0-1-q5",
+          "contentHash": "375658f340c6a364ea43e9c2db5c69a82e456aa3fce2dd4ed9ac85eab10db209",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-03-math-049-0-1",
+      "taskId": "h6:math-049#0#1",
+      "unitId": "math-049#0#1",
+      "nodeId": "math-049",
+      "assessmentId": "assess-h6:math-049#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "b0d09e750b6d",
+      "questionsHash": "80183863dbf5f54101321e6b34ed924072ddc34999b8067f0de3a940af5d71d0",
+      "manifestHash": "972895b7069799ca001718b34e17e12326eefec5f690448b49bba75ed0cdfcb1",
+      "reviewHash": "b10c54568623024e403e65801ce7b077fe17a97e99641ca317f14744f604a3a4",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-03-math-049-0-1-q1",
+          "contentHash": "b566d20712defc31d6a872131c74e72407e0386ae0db85144618f5e2c7c0f145",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-03-math-049-0-1-q2",
+          "contentHash": "6e0a3af365fea0cd93104fca864c48bfaca3f358078dc701f56ee00aefc7d767",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-03-math-049-0-1-q3",
+          "contentHash": "29170b9769ac24bf0d804351331fb12dbcacc76aaae878381650545b16f0f9e3",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-03-math-049-0-1-q4",
+          "contentHash": "f71d188c6b6856dff4d1c4e1859c923e334198429254dc45ffad61c7e1467232",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-03-math-049-0-1-q5",
+          "contentHash": "ce3f1aa95ad63b10ef845fdeb519719ae822b7e6abc6274087984e90c91a6b6d",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-04-cs-083-0-1",
+      "taskId": "h6:cs-083#0#1",
+      "unitId": "cs-083#0#1",
+      "nodeId": "cs-083",
+      "assessmentId": "assess-h6:cs-083#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "bb3d2f548336",
+      "questionsHash": "20b48c9eda5bf3a0157f910965534b7ee8cb67c4309a3875049b4d441f96370f",
+      "manifestHash": "14c42f616911a33253b60ec4670fc8994fedf6ede931305125e65104d9956078",
+      "reviewHash": "8cfc0cef3c3eba2c266071e8de6a4063b8ee6c41e22442401f2ca5fef81e9864",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-04-cs-083-0-1-q1",
+          "contentHash": "268655da66be1220b36994a980b64f684f2ed594165fa65baebbb8c0999d8778",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-04-cs-083-0-1-q2",
+          "contentHash": "6e302132c9a6d4aefb93346efbd95033d8a9fe5f2c7eedf370b2b4498851fa63",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-04-cs-083-0-1-q3",
+          "contentHash": "0bd9f3a573665ade5c9a17286151f5a9fb90ff297ffd8d89715d58ee1e59d7f2",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-04-cs-083-0-1-q4",
+          "contentHash": "4fba40e0c066f1f2489c81d8d115682299206485e8158c17cb39131676aa27d5",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-04-cs-083-0-1-q5",
+          "contentHash": "be73d7caccb30cc392e430e7c180cd0f8aac1f654ef3ab51e2917668a4366c5f",
           "applied": false
         }
       ],
@@ -1223,6 +1718,141 @@
       "review": "结构合格，未逐题做学科验收"
     },
     {
+      "folder": "h6-2026-11-05-math-012-0-1",
+      "taskId": "h6:math-012#0#1",
+      "unitId": "math-012#0#1",
+      "nodeId": "math-012",
+      "assessmentId": "assess-h6:math-012#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "3dbe0f7b081c",
+      "questionsHash": "b9a8c3ec7d8c9908b911d0e557aaeac42e0ccd80d255ec0908a6db8873a2ca18",
+      "manifestHash": "9cb9c7356cf4de53c5007c63feca4638f2039e3addfcc2608d70be05ab1fe2b8",
+      "reviewHash": "7bb7c9d37b0d59befe3120da2ec927e3a2cec9357b0eb9944ab4c4fc1b881369",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-05-math-012-0-1-q1",
+          "contentHash": "682066d62da312ff86749a85a6685eaf9085dea226a370ae0fc3c5f343fd740e",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-012-0-1-q2",
+          "contentHash": "9f1c88a4e2dba859a79dc797c5aef9a4caea7dac07a6f0e95e6e5b1cc6ffa427",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-012-0-1-q3",
+          "contentHash": "3e6ffb1bc4f6c5ea9a13556778ee8a6457c47e4f699568849d050011f98b2e83",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-012-0-1-q4",
+          "contentHash": "b111ac8062fb3bb2192abc2514560213c1f0e2318ea73520b1dae9d18c559be4",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-012-0-1-q5",
+          "contentHash": "8ef44fe6b530cf1795cbb1fcb53db240ee52cfce5d0ae8e446e83921083e775d",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-05-math-050-0-1",
+      "taskId": "h6:math-050#0#1",
+      "unitId": "math-050#0#1",
+      "nodeId": "math-050",
+      "assessmentId": "assess-h6:math-050#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "87c6ab34e2b8",
+      "questionsHash": "3f624b1a7c4573b9078abf2b707cd9ba5265324a29e836e420186151e00a55df",
+      "manifestHash": "20be9210b9b194fcb1874e52b84750443155d52b29bb2420ccdbcda99d8f24f0",
+      "reviewHash": "dbe499a62d7f16cf0d4df30beca9c1f997f573fd281a50fc1e3ad852dd5fe50d",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-05-math-050-0-1-q1",
+          "contentHash": "cc83681473ed123bc5ba45371df99a61c068810c6477cb4d5929d12a066dc173",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-050-0-1-q2",
+          "contentHash": "7c51428e8171eab2389248c909ad523ae012fa13f6a6f9d3879e74234b4b6329",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-050-0-1-q3",
+          "contentHash": "fa10bb38e8ce63f2e6f76755bd6a1fb703764a7225239cd720ddafbede165ba6",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-050-0-1-q4",
+          "contentHash": "d40c7f605e02aff11e7f4b1cfffce304513223fd557be6489205c71c3f8b75dd",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-050-0-1-q5",
+          "contentHash": "eadd10517e79380c04f014f5f302df795588cc700e55b664a11e3f6c7e5b764e",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-05-math-058-0-1",
+      "taskId": "h6:math-058#0#1",
+      "unitId": "math-058#0#1",
+      "nodeId": "math-058",
+      "assessmentId": "assess-h6:math-058#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "49ec61ccdb60",
+      "questionsHash": "9b8ff14e030d523083875ba7c17c57ddd1c40d05007002b1a6993a787d76c592",
+      "manifestHash": "a09e90360a9677e2325fe40eb173a42107bc374e79e260c846bc593d81b8ba7e",
+      "reviewHash": "5e2455c4e844a2f71f6a2dbeba9ce1998632f4de7c333e245ca2ee0a32fc48a6",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-05-math-058-0-1-q1",
+          "contentHash": "680b182af4db5aee80c758cbe103b41a6aa6b7589cc92cbb397da5ead1c1a3f6",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-058-0-1-q2",
+          "contentHash": "1b5a97b4aa3cd45f17d7a3be73271750dc596d5c88631710ab532dfb545f4d65",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-058-0-1-q3",
+          "contentHash": "2c7f5dbb20a1d3141eee8235f45bb9edaf383f3b96e024d3616c5f70a8630d66",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-058-0-1-q4",
+          "contentHash": "56c30d86ed23e0c957c82b31465a4a9c3206657feb1bdc195d61f313ea1d0d34",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-05-math-058-0-1-q5",
+          "contentHash": "d7f832c46453c6821a5e41d881d705a5a0ec8d11139342323c7efcf19d44858a",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
       "folder": "h6-2026-11-06-cpp-071-s0",
       "taskId": "h6:cpp-071#0",
       "unitId": "cpp-071#0",
@@ -1258,6 +1888,51 @@
         {
           "id": "h6-2026-11-06-cpp-071-s0-q5",
           "contentHash": "a61fa85517978da4168229c49b29a574cd9320c5ea778ae6a6163215ff76857c",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-06-cs-098-0-1",
+      "taskId": "h6:cs-098#0#1",
+      "unitId": "cs-098#0#1",
+      "nodeId": "cs-098",
+      "assessmentId": "assess-h6:cs-098#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "ad9a707680ab",
+      "questionsHash": "973d42d50632f581906e568886f216f5fa90c73d96758e6bfa26040724c64d58",
+      "manifestHash": "617e5b63201ac8f723e242873e530a64c93b148593785edc5f8e1545814481f5",
+      "reviewHash": "ff522fa4ac4ee1186c214f9f24f6d2629f6b0507deaf9ff6757430af31906b61",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-06-cs-098-0-1-q1",
+          "contentHash": "955bf34f0b19fcc8dc6b01ede0a5b539402df1ea67ae047fbdac2d35b5c1b8a9",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-06-cs-098-0-1-q2",
+          "contentHash": "3c45b8346703a6008ba562335054a8dcf16b8cd27af5dceaa492ab7d09dc7e53",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-06-cs-098-0-1-q3",
+          "contentHash": "1c115aa3028646f1d140d8178b0e6c98026060bae030065771b2b029fab18591",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-06-cs-098-0-1-q4",
+          "contentHash": "fd94f1e32c9c697ff5263ca35610f3acc969e556e9b6b460d9f4dd2c36f74cca",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-06-cs-098-0-1-q5",
+          "contentHash": "684682ddbac88d8dc48d6b2650bc62f496844794cfc49d135f788eca9bfe6185",
           "applied": false
         }
       ],
@@ -1483,6 +2158,231 @@
         {
           "id": "h6-2026-11-09-english-vocab-keep-w46-q5",
           "contentHash": "7cfaf6758eb404cebd997a48ee1b632bc1f29ea65eda9835253d262e42990cbd",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-09-math-013-0-1",
+      "taskId": "h6:math-013#0#1",
+      "unitId": "math-013#0#1",
+      "nodeId": "math-013",
+      "assessmentId": "assess-h6:math-013#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "32bb6c738f1a",
+      "questionsHash": "4d13385833a5911ce9a37f4f0e585060541b2c1fca74fd9969148a7f2ef6adb9",
+      "manifestHash": "800715fbbfa2b0c578e8855a2e9404854a1241c0018c67236d401a254cf63f54",
+      "reviewHash": "8e111e89b735a8b0e74f36fc6ddb589152e1816d1833f835dc6c6eb372356c98",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-09-math-013-0-1-q1",
+          "contentHash": "7087404621f37e8872658ddb17f17d3a13a9159c7c4e36d86db04b5ccda2c4ba",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-09-math-013-0-1-q2",
+          "contentHash": "aa8ab191b01affba3c2dac9edf993ee58a75f292c723434b278347247eb546e4",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-09-math-013-0-1-q3",
+          "contentHash": "a64070667d8894a3e026517a3184c90f201581bdd3588c49847ad3aaa678c6f1",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-09-math-013-0-1-q4",
+          "contentHash": "b20694048ca8939b4d95bd740b9c38f36c15ba7c105d16dc4a85d8992b044c13",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-09-math-013-0-1-q5",
+          "contentHash": "51b5ac7d50d5f570288d3a3a85bdb7a8e1a3fc6b34b203c7a4ba317df78519d3",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-09-math-059-0-1",
+      "taskId": "h6:math-059#0#1",
+      "unitId": "math-059#0#1",
+      "nodeId": "math-059",
+      "assessmentId": "assess-h6:math-059#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "99cedc6abdc5",
+      "questionsHash": "18adfe2996f6dbe21b8c93db5f562b81cb4e692bddab771e62f77d2cf48302ef",
+      "manifestHash": "7aaee985d89d951102397179512bb263fe4a15ca9ac3ea8549c487878b7513bd",
+      "reviewHash": "4b96cb87db50219a38df8c089c1dd106bd4382cbc116c27eb10ad875f330b167",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-09-math-059-0-1-q1",
+          "contentHash": "5a8a0c4d7e5648f7a32de5d1f53108b3f80bf3e98a9f1bcfdc3e0041e7db41d2",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-09-math-059-0-1-q2",
+          "contentHash": "c282db53b844953660a8df950967b4581721f8ddcab8d0e6332b430152456359",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-09-math-059-0-1-q3",
+          "contentHash": "c9001759da178eb3a90160a6c3354b6e878cd9d2531dadb1f86d17bd2ad1791a",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-09-math-059-0-1-q4",
+          "contentHash": "de4242a05c3f49bb4a7c97333037b05403a8395b81669a7c3f618e5333621b0c",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-09-math-059-0-1-q5",
+          "contentHash": "1bf7f1867b4793d1766c33ad0b9e25b12509005031a2023a287f020d0209eb2c",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-10-cs-084-0-1",
+      "taskId": "h6:cs-084#0#1",
+      "unitId": "cs-084#0#1",
+      "nodeId": "cs-084",
+      "assessmentId": "assess-h6:cs-084#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "d91de2e1a072",
+      "questionsHash": "dd77786ac381b4f63247d70c39dad43d3018546147a004a055226f9dfd270527",
+      "manifestHash": "9aa2c960fffc98968b031356a8f54bd19704fa38aa9bc898564581756f51c333",
+      "reviewHash": "4b46dbb37970757dc7f513e1b753976572f8f79bc8efc0faec571e987da90d08",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-10-cs-084-0-1-q1",
+          "contentHash": "54338ac0d74156e40cc52fffa315b789e48dde5e2af79a13fe7dfd56b8d7d6d9",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-084-0-1-q2",
+          "contentHash": "2bf48cfbd873ab1e73171857b243a85baa9ac842545b167fcb9cdb8998ed7539",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-084-0-1-q3",
+          "contentHash": "e16b7ffbbb99cae06c422a15b84e16da6d848b011ba2bf0c99a9e13e371aafa5",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-084-0-1-q4",
+          "contentHash": "6de97cc71c79a679bd5b4b30774771c69ed44ce5f3347e445ce2910d65e9adfc",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-084-0-1-q5",
+          "contentHash": "5bb9bd50e8965075c2fdb1d694fd2f6fe32da365cd3f31f1670ccb133ae620f6",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-10-cs-112-0-1",
+      "taskId": "h6:cs-112#0#1",
+      "unitId": "cs-112#0#1",
+      "nodeId": "cs-112",
+      "assessmentId": "assess-h6:cs-112#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "01966f40208f",
+      "questionsHash": "b8cc214d0ca3552ce240a96444022f3860108b2c8e08a908d8cde35232b9d585",
+      "manifestHash": "83ecb2012fe6ac27863b4eaf7b8796fe4aa733aad913cf2bd2d3f7f1cf451c19",
+      "reviewHash": "514f078ba8cd524c65ac319494d85dac1e4f284077b0d3876573efb85e4bba5c",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-10-cs-112-0-1-q1",
+          "contentHash": "60bfa05e96d0c9a2fcf6e9e2ca099795d41dfd872e93150859f94e9fbace1e32",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-112-0-1-q2",
+          "contentHash": "a2cdd59eeea38f5e47b2aaa7285ff293faff1c5e36f0f2dcc3cf36e7d80d06fe",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-112-0-1-q3",
+          "contentHash": "fb3a3c22f689cb8480d6a1eb9e80e2026beb377dfa3b891edfd32a1b6ca4c179",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-112-0-1-q4",
+          "contentHash": "bf7d55ca1d5a05a76c1687dc384cc2b943c8adfeb9698dfed760e2a28345d35e",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-112-0-1-q5",
+          "contentHash": "28950838acce00af3b4227593c25202010887f15d1a3eabb9dc5c8c203cb1358",
+          "applied": false
+        }
+      ],
+      "appliedCount": 0,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
+      "folder": "h6-2026-11-10-cs-120-0-1",
+      "taskId": "h6:cs-120#0#1",
+      "unitId": "cs-120#0#1",
+      "nodeId": "cs-120",
+      "assessmentId": "assess-h6:cs-120#0#1-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "d1a97342275f",
+      "questionsHash": "e4fe5eda0eff96d033078865ca631e50cc7516332e6eeb448586c0de26eb9bdb",
+      "manifestHash": "107d24ab0ad4c93dadb93caf6998b4bfe173ce15926d33f7637874bf07b9466d",
+      "reviewHash": "f2a8cc15d70127dbda0c737531f5b4f533c7d54c3e206618d35fbc55c72e32c8",
+      "questionHashes": [
+        {
+          "id": "h6-2026-11-10-cs-120-0-1-q1",
+          "contentHash": "a10cb195356ccb43c4f8505813f41a35a9c1ed14f3fadc44e8f1d906a9f21028",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-120-0-1-q2",
+          "contentHash": "35afbd4deedfbf236b099e1698d8ded57d3510720f04b883fb53007cf79cc33f",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-120-0-1-q3",
+          "contentHash": "3ce46eb7e91624eab366da3cf74c2c2720ed77847c874f63a2428032ada03ef8",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-120-0-1-q4",
+          "contentHash": "5c95dcd3cb666a516f7f0b03f250399b0ce2e20c5bd7680a4ee4ee1040744107",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-11-10-cs-120-0-1-q5",
+          "contentHash": "b56c0e66a689f3f8e7fbe8012be372a98d155c943c18f9e2f08663c50b3eb4e8",
           "applied": false
         }
       ],

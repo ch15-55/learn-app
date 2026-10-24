@@ -20,8 +20,10 @@ android {
         // 2026-10-23：周末拓展课补齐可读教学正文与配套五题卷，属接入 App 的用户可见变更，
         // 按常规更新只递增第三位；versionCode 从已用最大值 65 继续递增到 66，不重置。
         // 2026-10-23：首批 10 份考研基础缺卷（50 题）进入运行时资产，属接入 App 的用户可见变更。
-        versionCode = 66
-        versionName = "2.0.23"
+        // 2026-10-24：续补轮 20 份考研基础缺卷（100 题）进入运行时资产，属接入 App 的用户可见变更；
+        // 常规更新只递增第三位，versionCode 从 66 连续递增到 67，不重置。本批只升这一次。
+        versionCode = 67
+        versionName = "2.0.24"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }

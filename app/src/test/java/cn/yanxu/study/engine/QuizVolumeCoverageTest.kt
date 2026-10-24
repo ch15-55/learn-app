@@ -40,9 +40,11 @@ class QuizVolumeCoverageTest {
      * 2026-10-23 基线 154 / 86；补写 h6:cs-081#0#1 后为 **153 / 86**。
      * 2026-10-23 首批 10 份基础缺卷轮补齐 10 个单元后为 **143 / 86**
      * （新增 10 卷 × 5 题，单元见 tools/rebuild_assets.py EXAM_H6_PAPERS 的来源说明）。
+     * 2026-10-23 续补轮再补齐 20 个基础缺卷单元后为 **123 / 86**
+     * （再新增 20 卷 × 5 题，单元清单同上 EXAM_H6_PAPERS 来源说明）。
      * 补齐一批就下调一档；任何回退（卷被删、单元身份漂移）都会让本用例失败。
      */
-    private val knownMissingFoundation = 143
+    private val knownMissingFoundation = 123
     private val knownMissingRoundTwo = 86
 
     private val outDir = File("build/quiz-volume-coverage-20261023")
@@ -281,5 +283,95 @@ class QuizVolumeCoverageTest {
             assertNull("虚构身份 math-999#0 不该匹配到任何卷", catalog.match(fakeScope, byUnit["math-001#0"]!!))
         }
         println("[绑定] 虚构身份 math-999#0 被拒绝")
+    }
+
+    /**
+     * 2026-10-23 续补轮新增：再下一批 20 份基础缺卷**逐一核对能真正绑上**。
+     *
+     * 与首批 10 个单元同一套真实三步：投影出这个单元的任务 → `TaskScopes.of` 解析范围 →
+     * `HorizonQuizCatalog.match` 匹配，并且必须拿到那 5 道题、每题都覆盖当前内容。
+     * 任何一个单元匹配不到都要报出单元 id 与原因，不能只报一个总数。
+     */
+    @Test fun nextBatchTwentyUnitsBindThroughTheNormalMatchPath() {
+        val batch = listOf(
+            "math-006#0#1", "math-008#0#1", "cs-097#0#1", "cs-118#0#1", "math-009#0#1",
+            "math-010#0#1", "math-057#0#1", "cs-119#0#1", "math-011#0#1", "math-049#0#1",
+            "cs-083#0#1", "math-012#0#1", "math-050#0#1", "math-058#0#1", "cs-098#0#1",
+            "math-013#0#1", "math-059#0#1", "cs-084#0#1", "cs-112#0#1", "cs-120#0#1"
+        )
+        val projection = FoundationHorizon.project(baseline(), from)
+        val snapshot = baseline()
+        val catalog = HorizonQuizCatalog.parse(
+            File(assetsDir(), "horizon_task_quizzes.json").readText()
+        )
+        val byUnit = projection.tasks
+            .filter { FoundationHorizon.isFoundationRound(it.kind) }
+            .associateBy { FoundationHorizon.sourceField(it.customSource, "单元") }
+
+        assertEquals("这一批应当正好 20 个单元", 20, batch.size)
+        assertEquals("这一批的单元 id 不能重复", 20, batch.distinct().size)
+        val unbound = mutableListOf<String>()
+        val bound = mutableListOf<String>()
+        batch.forEach { unit ->
+            val task = byUnit[unit]
+            if (task == null) {
+                unbound += "$unit：这一轮根本没排进计划"
+                return@forEach
+            }
+            val scope = TaskScopes.of(snapshot, task)
+            if (scope == null) {
+                unbound += "$unit：范围解析失败（no_scope）"
+                return@forEach
+            }
+            if (scope.unitId != unit) {
+                unbound += "$unit：解析出的单元是 ${scope.unitId}，与申报不一致"
+                return@forEach
+            }
+            val paper = catalog.match(scope, task)
+            if (paper == null) {
+                unbound += "$unit：资产里没有匹配的卷（round=${scope.round}）"
+                return@forEach
+            }
+            if (paper.questions.size != 5) {
+                unbound += "$unit：匹配到的卷只有 ${paper.questions.size} 题"
+                return@forEach
+            }
+            if (paper.questions.any { it.coversCurrent != true }) {
+                unbound += "$unit：匹配到的卷里有不覆盖当前内容的题"
+                return@forEach
+            }
+            if (paper.questions.map { it.id }.distinct().size != 5) {
+                unbound += "$unit：匹配到的卷里题号重复"
+                return@forEach
+            }
+            bound += "$unit → ${paper.taskId}（${paper.kind}，${paper.questions.size} 题）"
+        }
+        bound.forEach { println("[绑定] $it") }
+        assertEquals("以下单元没能通过正常入口绑上：", emptyList<String>(), unbound)
+        assertEquals("绑定成功的单元数不对", 20, bound.size)
+
+        // 这 20 份卷在资产里各出现一次、每份正好 5 题
+        val newPapers = catalog.papers.filter { paper -> batch.any { paper.unitId == it } }
+        assertEquals("资产里这批卷的份数不对", 20, newPapers.size)
+        newPapers.forEach { paper ->
+            assertEquals("${paper.unitId} 的题数不对", 5, paper.questions.size)
+            assertEquals("${paper.unitId} 的 taskId 必须是 h6:<unitId>",
+                "h6:${paper.unitId}", paper.taskId)
+        }
+
+        // 反例身份：明确不存在的单元不许被当成合法卷
+        val sampleTask = byUnit["math-006#0#1"]!!
+        val fakeScope = TaskScopes.of(
+            snapshot,
+            sampleTask.copy(
+                id = "h6:math-998#0",
+                nodeId = "math-998",
+                customSource = sampleTask.customSource.replace("单元：math-006#0#1", "单元：math-998#0")
+            )
+        )
+        if (fakeScope != null) {
+            assertNull("虚构身份 math-998#0 不该匹配到任何卷", catalog.match(fakeScope, sampleTask))
+        }
+        println("[绑定] 虚构身份 math-998#0 被拒绝")
     }
 }
