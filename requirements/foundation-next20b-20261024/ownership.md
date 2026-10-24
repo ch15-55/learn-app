@@ -11,7 +11,7 @@
 | `tools/release_input_hash.py` | 本轮 | 指纹两侧行尾归一化 + 错误提交拒绝 |
 | `tools/test_release_input_hash.py` | 本轮 | 上面这个工具的正反自测 |
 | `tools/finalize_224_release.py` → `tools/finalize_release.py` | 本轮 | 发行收口工具参数化 + 幂等回归 |
-| `tools/test_finalize_release.py` | 本轮 | 发行收口工具的 7 条回归检查 |
+| `tools/test_finalize_release.py` | 本轮 | 发行收口工具的回归检查（R1–R11，共 31 项；2026-10-24 改为按当前正式包自适配，不再写死上一版身份） |
 | `app/src/main/assets/task_quizzes.json`、`app/src/main/assets/horizon_task_quizzes.json` | 本轮 | 只增不改地接入本轮新卷 |
 | `app/src/test/**` 中与本轮题量/绑定直接相关的用例 | 本轮 | 题量常量与 20 单元绑定核对 |
 | `app/src/androidTest/**` 中本轮新增的升级/绑定用例 | 本轮 | 升级读回三路径验收 |
@@ -35,6 +35,8 @@
 | `tools/check_device_compatibility.py`、`tools/test_device_compatibility.py` | 设备兼容核验线 | 同上 | 见第三节 |
 | `requirements/device-compatibility-20261023/`、`requirements/device-evidence-hardening-20261024/`、`requirements/usability-20261024/` | 设备兼容核验线 / 证据加固线 | 同上 | 见第三节 |
 | `requirements/ai-ui-comfort/`、`requirements/comprehensive-review-20261022/`、`requirements/project-audit-20261023/`、`requirements/prompt-*/` | 其他线 | 各自目录 | **未跟踪、不动、不提交**；不是产品输入，不影响 APK |
+| `requirements/round2-first20-20261024/`、`drafts/task-quizzes/h6-*-r2-*`（20 份） | 二轮题稿线（`task/round2-first20-20261024`） | `requirements/round2-first20-20261024/ownership.md` | **未跟踪、不动、不提交**；该线只交独立题稿，明确不碰 `app/**`、资产、`dist/`、`VERSIONING.md`、`README.md` |
+| `requirements/startup-review-20261024/`、`requirements/device-evidence-hardening-20261024/` | 启动复核线 / 证据加固线 | 各自目录 | **未跟踪、不动、不提交** |
 | `F:/学习app-closure-integ2`、`F:/学习app-material-source` 两个 worktree | 其他线 | `git worktree list` | 不动、不删、不改 |
 
 ## 三、对「他线未提交改动」的核实结论（2026-10-24 实查）
