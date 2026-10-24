@@ -176,8 +176,10 @@ def main() -> int:
         print("设备证据为空，停止收口", file=sys.stderr)
         return 7
 
+    # 提交态指纹绑定**构建输入的那次提交**，不绑 HEAD：收口脚本要在提交后再跑，
+    # HEAD 会往前挪，但清单里的指纹必须始终指向这个包真正的构建输入。
     fingerprints = json.loads(run([sys.executable, str(ROOT / "tools" / "release_input_hash.py"),
-                                  "--from-git", "--json"]))
+                                  "--from-git", "--commit", args.source_commit, "--json"]))
     # 构建时**工作区**的指纹：JVM 与设备两组的实跑输入可能与提交态不同
     # （别的线未提交的测试源码也会被编进去），逐组对照并如实登记。
     working = json.loads(run([sys.executable, str(ROOT / "tools" / "release_input_hash.py"), "--json"]))
@@ -232,12 +234,28 @@ def main() -> int:
 
     manifest_path = dist / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # 同一份 APK 重复收口时保留**首次登记**的 builtAt：清单里的时间戳对应这个包的构建，
+    # 不是脚本最后一次运行的时刻；否则重跑一次就改一个数字，发行记录不可复算。
+    if manifest.get("version") == VERSION and manifest.get("sha256") == digest and manifest.get("builtAt"):
+        built_at = manifest["builtAt"]
     # 覆写前先取上一版的真实值；历史条目只写实际读到的东西，不写硬编码。
     previous_sha = manifest.get("sha256", "")
     previous_bytes = manifest.get("bytes", 0)
     previous_built_at = manifest.get("builtAt", "")
     previous_source_commit = manifest.get("sourceCommit", "")
     previous_version = f"{manifest.get('version')} / versionCode {manifest.get('versionCode')}"
+    # 重复跑本脚本时清单里已经是本版：这时「上一版」必须沿用清单里已记的那一版，
+    # 不能把本版自己写成上一版。上一版的身份从 history 里那一版条目取回。
+    self_reference = previous_version.split(" /")[0] == VERSION
+    if self_reference:
+        prev_name = manifest.get("previousRelease", "").split(" /")[0]
+        entry = next((h for h in manifest.get("history", []) if h.get("version") == prev_name), None)
+        if entry:
+            previous_version = f"{entry.get('version')} / versionCode {entry.get('versionCode')}"
+            previous_sha = entry.get("sha256", previous_sha)
+            previous_bytes = entry.get("bytes", previous_bytes)
+            previous_built_at = entry.get("builtAt", previous_built_at)
+            previous_source_commit = entry.get("sourceCommit", previous_source_commit)
 
     manifest["version"] = VERSION
     manifest["versionCode"] = VERSION_CODE
@@ -256,7 +274,11 @@ def main() -> int:
     history = manifest.setdefault("history", [])
     prev_ver = previous_version.split(" /")[0]
     prev_code = int(previous_version.split("versionCode ")[1])
-    if not any(h.get("version") == prev_ver for h in history):
+    # 重复跑本脚本时清单里已经是本版了；这时**不能**把本版当成「上一版」写进历史。
+    if prev_ver == VERSION:
+        prev_ver = ""
+        prev_code = 0
+    if prev_ver and not any(h.get("version") == prev_ver for h in history):
         history.append({
             "version": prev_ver,
             "versionCode": prev_code,
@@ -267,6 +289,8 @@ def main() -> int:
             "sourceCommitRole": f"上一版（{prev_ver}）的产物身份，保留历史语义。",
             "notClaimed": ["该历史条目不声称是本包的构建输入"],
         })
+    # 历史里如果混进了本版（重复运行的残留），去掉：历史只放**上一版及更早**。
+    manifest["history"] = [h for h in history if h.get("version") != VERSION]
 
     manifest["tests"] = {
         "unit": tests,
