@@ -19,6 +19,7 @@ enum class ScheduleRefreshResult { UNCHANGED, APPLIED, STALE }
 
 /** Existing planner runs against an isolated in-memory snapshot. Only its checked diff reaches disk. */
 internal class ScheduleRefresher(private val repo: Repository) {
+    private class StaleApply:RuntimeException()
     private val gate=Mutex()
     private data class Policy(val move:Boolean, val boundary:Int, val notifications:Boolean)
     private data class Request(val rollover:Boolean, val plan:Boolean, val from:LocalDate, val recalculate:Boolean, val policy:Policy)
@@ -28,6 +29,7 @@ internal class ScheduleRefresher(private val repo: Repository) {
     /** Deterministic cancellation/stale-result tests; production has no hook. */
     @Volatile internal var beforeApply:(suspend () -> Unit)?=null
     @Volatile internal var afterCapture:(suspend () -> Unit)?=null
+    @Volatile internal var beforeCommit:(suspend () -> Unit)?=null
 
     private suspend fun policy():Policy {
         val p=repo.context.settings.data.first()
@@ -48,7 +50,9 @@ internal class ScheduleRefresher(private val repo: Repository) {
     suspend fun refresh(now:LocalDateTime, rollover:Boolean, includePlan:Boolean, from:LocalDate?, recalculate:Boolean,
                         clock:()->LocalDateTime, notify:(String,Int)->Boolean):ScheduleRefreshResult = gate.withLock {
         val started=android.os.SystemClock.elapsedRealtime()
-        val before=repo.snapshot()
+        val source=repo.writeActions.withLock {repo.scheduleWriteEpoch.get() to repo.snapshot()}
+        val epoch=source.first
+        val before=source.second
         if(!before.profile.onboarded)return@withLock ScheduleRefreshResult.UNCHANGED
         val capturedPolicy=policy()
         val request=Request(rollover,includePlan,from ?: maxOf(now.toLocalDate(),LocalDate.parse(before.profile.startDate)),recalculate,capturedPolicy)
@@ -56,17 +60,17 @@ internal class ScheduleRefresher(private val repo: Repository) {
         val captured=input(before,active)
         val prior=cached
         if(prior!=null && prior.request==request && prior.input==captured && now>=prior.at && now<prior.until) {
-            val settled=repo.db.withTransaction {
+            val settled=repo.writeActions.withLock {repo.db.withTransaction {
                 if(input(repo.snapshot(),running())!=captured || policy()!=capturedPolicy)return@withTransaction null
                 deliverPending(now,notify)
                 repo.snapshot()
-            } ?: return@withLock ScheduleRefreshResult.STALE
+            }} ?: return@withLock ScheduleRefreshResult.STALE
             cached=prior.copy(input=input(settled,active))
             android.util.Log.i("YanXuSchedule","result=UNCHANGED endAtMs=${android.os.SystemClock.elapsedRealtime()} workMs=${android.os.SystemClock.elapsedRealtime()-started}")
             return@withLock ScheduleRefreshResult.UNCHANGED
         }
         val validUntil=nextScheduleBoundary(before,now,capturedPolicy.boundary)
-        if(clock()>=validUntil)return@withLock ScheduleRefreshResult.STALE
+        if(clock()>=validUntil || repo.scheduleWriteEpoch.get()!=epoch)return@withLock ScheduleRefreshResult.STALE
         afterCapture?.invoke()
         val after=withContext(Dispatchers.Default) {
             val stage=Room.inMemoryDatabaseBuilder(repo.context,StudyDatabase::class.java).build()
@@ -81,15 +85,17 @@ internal class ScheduleRefresher(private val repo: Repository) {
         }
         beforeApply?.invoke()
         val applying=android.os.SystemClock.elapsedRealtime()
-        val committed=repo.db.withTransaction {
+        val committed=try {repo.writeActions.withLock {repo.db.withTransaction {
             val current=repo.snapshot()
             val at=clock()
-            if(input(current,running())!=captured || policy()!=capturedPolicy || at<now || at>=validUntil)
+            if(repo.scheduleWriteEpoch.get()!=epoch || input(current,running())!=captured || policy()!=capturedPolicy || at<now || at>=validUntil)
                 return@withTransaction null
             applyDiff(before,after,active)
+            beforeCommit?.invoke()
+            if(repo.scheduleWriteEpoch.get()!=epoch)throw StaleApply()
             deliverPending(now,notify)
-            repo.snapshot()
-        }
+            repo.snapshot().also {if(repo.scheduleWriteEpoch.get()!=epoch)throw StaleApply()}
+        }}}catch(_:StaleApply){null}
         val finished=android.os.SystemClock.elapsedRealtime()
         android.util.Log.i("YanXuSchedule","result=${if(committed==null)"STALE" else "APPLIED"} endAtMs=$finished workMs=${finished-started} applyMs=${finished-applying}")
         if(committed==null)return@withLock ScheduleRefreshResult.STALE

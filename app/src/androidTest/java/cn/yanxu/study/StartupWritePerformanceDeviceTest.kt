@@ -3,11 +3,15 @@ package cn.yanxu.study
 import android.os.SystemClock
 import androidx.room.Room
 import androidx.room.withTransaction
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.edit
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.StudyProgram
+import cn.yanxu.study.ui.settings
 import java.io.File
 import java.security.MessageDigest
 import java.time.LocalDate
@@ -106,6 +110,11 @@ class StartupWritePerformanceDeviceTest {
 
     @Test fun backgroundFlowUsesTheSameArchiveAndCoalescesUnchangedPolls() = runBlocking(Dispatchers.IO) {
         DeviceGuard.requireOwnedEmulator()
+        app.settings.edit { p ->
+            p[booleanPreferencesKey("roast-rollover")]=true
+            p[booleanPreferencesKey("roastNotifications")]=true
+            p[intPreferencesKey("rolloverMinute")]=420
+        }
         val db=database()
         val repo=Repository(app,db)
         try {

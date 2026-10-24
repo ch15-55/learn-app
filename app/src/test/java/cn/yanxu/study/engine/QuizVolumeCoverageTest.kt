@@ -47,7 +47,7 @@ class QuizVolumeCoverageTest {
      * 补齐一批就下调一档；任何回退（卷被删、单元身份漂移）都会让本用例失败。
      */
     private val knownMissingFoundation = 103
-    private val knownMissingRoundTwo = 86
+    private val knownMissingRoundTwo = 66
 
     private val outDir = File("build/quiz-volume-coverage-20261024")
 
@@ -152,6 +152,11 @@ class QuizVolumeCoverageTest {
         lines += """  "allFoundationUnitIds": ["""
         allUnits.forEachIndexed { index, unit ->
             lines += """    "$unit"""" + if (index < allUnits.lastIndex) "," else ""
+        }
+        lines += """  ],"""
+        lines += """  "allRoundTwoUnitIds": ["""
+        roundTwo.forEachIndexed { index, unit ->
+            lines += """    "$unit"""" + if(index<roundTwo.lastIndex)"," else ""
         }
         lines += """  ]"""
         outDir.mkdirs()

@@ -79,6 +79,20 @@ class ScheduleRefreshDeviceTest {
         assertTrue(repo.dao.assignments().single().startMinute>=1215)
     }
 
+    @Test fun aPendingUserWriteRollsBackAnAlreadyAppliedDiff()=runBlocking(Dispatchers.IO) {
+        val original=repo.snapshot()
+        repo.scheduleRefresher.beforeCommit={
+            assertTrue(repo.dao.assignments().single().startMinute>=1140)
+            repo.noteScheduleWriteStarted()
+        }
+        assertEquals(ScheduleRefreshResult.STALE,refresh())
+        assertEquals(original,repo.snapshot())
+        repo.scheduleRefresher.beforeCommit=null
+        repo.dao.putTasks(listOf(task.copy(note="后续用户修改")))
+        assertEquals(ScheduleRefreshResult.APPLIED,refresh())
+        assertEquals("后续用户修改",repo.dao.tasks().single().note)
+    }
+
     @Test fun cancellationNeverMarksTheInputAsSuccessful()=runBlocking(Dispatchers.IO) {
         val original=repo.snapshot()
         repo.scheduleRefresher.beforeApply={throw CancellationException("intentional")}

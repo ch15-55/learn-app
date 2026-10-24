@@ -17,6 +17,9 @@ import java.time.temporal.ChronoUnit
 import java.util.UUID
 
 class Repository(val context: Context, val db: StudyDatabase) {
+    internal val writeActions=kotlinx.coroutines.sync.Mutex()
+    internal val scheduleWriteEpoch=java.util.concurrent.atomic.AtomicLong()
+    internal fun noteScheduleWriteStarted(){scheduleWriteEpoch.incrementAndGet()}
     internal val scheduleRefresher by lazy { ScheduleRefresher(this) }
     suspend fun refreshSchedule(now:LocalDateTime=LocalDateTime.now(), rollover:Boolean=true, includePlan:Boolean=true,
                                 from:LocalDate?=null, recalculate:Boolean=false,

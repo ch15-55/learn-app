@@ -79,7 +79,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val privacyMask=application.settings.data.map{it[booleanPreferencesKey("privacyMask")] ?: false}.stateIn(viewModelScope,SharingStarted.Eagerly,false)
     val rolloverMinute=application.settings.data.map{it[intPreferencesKey("rolloverMinute")] ?: 420}.stateIn(viewModelScope,SharingStarted.Eagerly,420)
     val roastRollover=application.settings.data.map{it[booleanPreferencesKey(TaskRolloverWorker.KEY)] ?: true}.stateIn(viewModelScope,SharingStarted.Eagerly,true)
-    private val actions=Mutex()
+    private val actions=repo.writeActions
     private var libraryReady=false
     private val libraryOpenedAt=android.os.SystemClock.elapsedRealtime()
     private var stateRead=0L
@@ -163,6 +163,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun act(success: String?=null, block: suspend ()->Unit) {
+        repo.noteScheduleWriteStarted()
         viewModelScope.launch {
           actions.withLock {
             busy.value=true
@@ -178,6 +179,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
      * 回调在操作锁释放之后执行，调用方可以再发起下一次保存，不会自己等自己。
      */
     fun actResult(block: suspend ()->Unit, onDone: (String?)->Unit) {
+        repo.noteScheduleWriteStarted()
         viewModelScope.launch {
             val error=actions.withLock {
                 busy.value=true
@@ -230,7 +232,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 TodayWidgetProvider.refresh(getApplication())
             }
             if(stale){pendingFullReplan=pendingFullReplan || full;if(full)pendingFullFrom=listOfNotNull(pendingFullFrom,from).minOrNull();scheduleRequests.trySend(Unit)}
-        } catch(e:CancellationException){throw e}
+        } catch(e:CancellationException){
+            if(full){scheduleNeedsFullReplan=true;failedFullFrom=from}
+            throw e
+        }
         catch(e:Exception){
             scheduleNeedsFullReplan=scheduleNeedsFullReplan || full
             if(full)failedFullFrom=from
@@ -263,6 +268,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** 领取当前预览再恢复。恢复中再次调用不会启动第二次，也不会删掉正在用的暂存。 */
     fun confirmRestore() {
+        repo.noteScheduleWriteStarted()
         viewModelScope.launch {
             if(timerTask.value!=null && restoreCoordinator.phase.value==RestoreCoordinator.Phase.READY){
                 message.value="请先暂停学习计时再恢复；暂停后可以直接再点确认。"
@@ -303,6 +309,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     fun bumpDraftEpoch(key:String):Int { val next=(draftEpoch[key] ?: 0)+1; draftEpoch[key]=next; return next }
     /** 空字符串也是用户修改。epoch 不一致时放弃，避免提交后的延迟保存把草稿写回来。 */
     fun flushText(key:String,epoch:Int,value:String,deleteIfEqual:String?=null) {
+        repo.noteScheduleWriteStarted()
         viewModelScope.launch {
             actions.withLock {
                 if(!libraryReady || (draftEpoch[key] ?: 0)!=epoch)return@withLock
@@ -319,7 +326,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     /** epoch 不一致时放弃。提交前先抬高 epoch，迟到的保存不能把已封存的草稿写回来。空选择也是有效修改。 */
-    fun saveQuizDraft(id:String,draft:QuizDraft,epoch:Int){viewModelScope.launch{actions.withLock{
+    fun saveQuizDraft(id:String,draft:QuizDraft,epoch:Int){repo.noteScheduleWriteStarted();viewModelScope.launch{actions.withLock{
         if(!libraryReady || (draftEpoch["quiz-draft:$id"] ?: 0)!=epoch)return@withLock
         draftPersistence.value="正在保存草稿"
         runCatching{withContext(Dispatchers.IO){repo.db.withTransaction{
@@ -333,7 +340,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }}}
     fun refresh()=act { }
     /** D05：打开作答即登记小测会话身份，与是否已选答案无关；辅助证据不再只依赖可能未落盘的草稿。 */
-    fun registerQuizSession(taskId:String){if(!libraryReady)return;viewModelScope.launch{runCatching{withContext(Dispatchers.IO){repo.openQuizSession(taskId)}}}}
+    fun registerQuizSession(taskId:String){if(!libraryReady)return;repo.noteScheduleWriteStarted();viewModelScope.launch{actions.withLock{runCatching{withContext(Dispatchers.IO){repo.openQuizSession(taskId)}}}}}
     fun reconcileSchedule() {
         today.value=LocalDate.now().toString()
         if(!libraryReady || state.value?.profile?.onboarded!=true)return
@@ -380,6 +387,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         if(LocalDate.parse(task.date)>LocalDate.now() || task.finished() || task.status=="已延期"){message.value="请打开今天尚未完成的任务";return}
         // 重复进入同一任务不重开会话、不重置已学时长；服务端也用互斥锁串行化。
         if(timerTask.value==task.id)return
+        repo.noteScheduleWriteStarted()
         val previous=timerTask.value
         if(previous!=null){
             val name=state.value?.tasks?.find{it.id==previous}?.title ?: "上一项"
@@ -408,6 +416,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun pauseTimer(){
+        repo.noteScheduleWriteStarted()
         val previous=timerTask.value
         val name=state.value?.tasks?.find{it.id==previous}?.title
         val guard=(getApplication() as YanXuApp).phoneGuard

@@ -89,8 +89,10 @@ EXTRA_TARGETS = ["requirements/evidence/1.7.12-quiz-coverage.json",
 # 计数来源：411 = 2026-10-23 那轮收盘时的考研卷数（391 + 20），本轮 411 + 20 = 431；
 # 题数同理，2,055 = 1,955 + 100，本轮 2,055 + 100 = 2,155。
 # 周末卷的期望值仍由内容源实际清点得出（不写死），阈值未放宽。
-EXAM_H6_PAPERS = 431
-EXAM_H6_QUESTIONS = 2155
+# 二轮首批20卷来自6a609bda，见requirements/round2-first20-20261024/unit-list.md。
+# 已提交493卷基线中考研卷431份；新增20份不同单元/100题，基础覆盖门不变。
+EXAM_H6_PAPERS = 451
+EXAM_H6_QUESTIONS = 2255
 R6_PAPERS = 25
 R6_QUESTIONS = 125
 WEEKEND_CONTENT = ROOT / "drafts" / "task-quizzes" / "_weekend_content"
