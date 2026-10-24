@@ -66,9 +66,11 @@
 ## 6. 协作与备份状态
 
 - 分支：`task/startup-review-20261024`
-- 提交：`6571e447bcff50d17895acdff0094d681aa9e416`（父提交 `45fbc32394db0ba0e8d0556202b6a8676c499ed7`）
-- 推送结果：`git push origin task/startup-review-20261024` → **新分支已建立**；
-  `git ls-remote origin refs/heads/task/startup-review-20261024` = `6571e447bcff50d17895acdff0094d681aa9e416`，**与本地一致**。
+- 分支尖端：**以 `git ls-remote origin refs/heads/task/startup-review-20261024` 为准**（本交接自身会再动一次，
+  所以这里不写死会自我指涉的 SHA；首个「核验报告」提交固定为 `6571e447bcff50d17895acdff0094d681aa9e416`，
+  父提交 `45fbc32394db0ba0e8d0556202b6a8676c499ed7`）。
+- 推送结果：`git push origin task/startup-review-20261024` → **新分支已建立**，两次推送均为快进
+  （`6571e44..3f90584`），**未强推**；推送后 `git ls-remote` 的 SHA 与本地一致。
 - 本提交相对父提交只含 3 个文件（`git diff-tree` 实测）：
   `requirements/startup-review-20261024/{ownership.md,handoff.md,report.md}`（新增）。
 - **基线选择**：本分支基于**正式版提交 `45fbc32`**（= 被测包 2.0.24 的来源提交），
