@@ -104,7 +104,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 startupError.value=null
                 try {
                     val app=getApplication<YanXuApp>()
-                    withContext(Dispatchers.IO) {
+                    // 2026-10-24：state 是界面直接观察的状态，赋值留在主线程，快照仍在 IO 线程算。
+                    // 跨线程写会把重组也带到写线程上（设备 Compose 用例里直接抛
+                    // CalledFromWrongThreadException，界面不再更新）。
+                    val snapshot=withContext(Dispatchers.IO) {
                         repo.initialize()
                         val enabled=TaskRolloverWorker.enabled(app)
                         TaskRolloverWorker.schedule(app,enabled)
@@ -115,8 +118,9 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         }
                         val s=repo.snapshot()
                         if(s.profile.onboarded)repo.plan(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)))
-                        state.value=repo.snapshot()
+                        repo.snapshot()
                     }
+                    state.value=snapshot
                 } catch(e: CancellationException) { throw e }
                 catch(e: Exception) { startupError.value=inputError(e); recordFault(e,"打开学习库") }
                 finally { busy.value=false }
@@ -133,11 +137,22 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * 2026-10-24：界面直接观察的状态统一在主线程写。
+     *
+     * 快照仍在 IO 线程算，只有赋值回到主线程。跨线程写会把「等下一帧」的那次重组
+     * 一起带到写线程上：设备 Compose 用例里直接抛 CalledFromWrongThreadException，
+     * 界面不再更新（表现为「提交测验后一直等不到复盘页」）。生产环境的重组由主线程
+     * 的帧时钟接手，不一定崩，但跨线程写 Compose 状态本身就是错的。
+     */
+    private suspend fun publishState(snapshot: StudySnapshot) = withContext(Dispatchers.Main.immediate) { state.value=snapshot }
+
     fun act(success: String?=null, block: suspend ()->Unit) {
         viewModelScope.launch {
           actions.withLock {
             busy.value=true
-            try { withContext(Dispatchers.IO) { block(); state.value=repo.snapshot() }; if(success!=null)message.value=success }
+            // 2026-10-24：state 回到主线程再写（见 openLibrary 里的说明）。
+            try { val snap=withContext(Dispatchers.IO) { block(); repo.snapshot() }; state.value=snap; if(success!=null)message.value=success }
             catch(e: Exception) { if(e is CancellationException)throw e;message.value=inputError(e);recordFault(e,"保存操作") }
             finally { busy.value=false; TodayWidgetProvider.refresh(getApplication()) }
           }
@@ -151,7 +166,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val error=actions.withLock {
                 busy.value=true
-                try { withContext(Dispatchers.IO){ block(); state.value=repo.snapshot() }; null }
+                try { val snap=withContext(Dispatchers.IO){ block(); repo.snapshot() }; state.value=snap; null }
                 catch(e: CancellationException){ throw e }
                 catch(e: Exception){ recordFault(e,"对话框保存"); inputError(e) }
                 finally { busy.value=false }
@@ -168,7 +183,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         settleScheduleAfterSave(
                             plan={ schedulePlanOverride?.invoke() ?: repo.plan(LocalDate.now().plusDays(1), recalculate=true) },
                             markRetry={ scheduleRetryOverride?.invoke() ?: repo.putRecord("schedule-retry", LocalDate.now().plusDays(1).toString()) },
-                            refreshState={ scheduleStateOverride?.invoke() ?: run { state.value=repo.snapshot() } },
+                            refreshState={ scheduleStateOverride?.invoke() ?: run { publishState(withContext(Dispatchers.IO){repo.snapshot()}) } },
                             refreshWidget={ scheduleWidgetOverride?.invoke() ?: TodayWidgetProvider.refresh(getApplication()) },
                         )
                     }
@@ -216,7 +231,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 actions.withLock {
                     busy.value=true
                     try {
-                        withContext(Dispatchers.IO){ restoreBeforeRun?.invoke(); backups.restore(preview); state.value=repo.snapshot() }
+                        val snap=withContext(Dispatchers.IO){ restoreBeforeRun?.invoke(); backups.restore(preview); repo.snapshot() }
+                        publishState(snap)
                     } finally { busy.value=false }
                 }
             }
@@ -248,11 +264,11 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             actions.withLock {
                 if((draftEpoch[key] ?: 0)!=epoch)return@withLock
-                runCatching { withContext(Dispatchers.IO) {
+                runCatching { val snap=withContext(Dispatchers.IO) {
                     if(deleteIfEqual!=null && value==deleteIfEqual){ if(repo.dao.versions().any{it.id==key})repo.dao.deleteVersion(key) }
                     else repo.putRecord(key,value)
-                    state.value=repo.snapshot()
-                } }.onFailure { error ->
+                    repo.snapshot()
+                }; publishState(snap) }.onFailure { error ->
                     error.rethrowIfCancelled()
                     message.value="草稿保存失败，请检查存储空间"
                 }
@@ -262,10 +278,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     /** epoch 不一致时放弃。提交前先抬高 epoch，迟到的保存不能把已封存的草稿写回来。空选择也是有效修改。 */
     fun saveQuizDraft(id:String,draft:QuizDraft,epoch:Int){viewModelScope.launch{actions.withLock{
         if((draftEpoch["quiz-draft:$id"] ?: 0)!=epoch)return@withLock
-        runCatching{withContext(Dispatchers.IO){repo.db.withTransaction{
+        runCatching{val snap=withContext(Dispatchers.IO){repo.db.withTransaction{
             repo.putRecord("quiz-draft:$id",draft)
             if(!draft.active)repo.dao.deleteVersion("quiz-assistance:$id")
-        };state.value=repo.snapshot()}}.onFailure{error->
+        };repo.snapshot()};publishState(snap)}.onFailure{error->
             error.rethrowIfCancelled()
             message.value="答题草稿保存失败，请检查存储空间"
         }
@@ -280,11 +296,12 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             if(!actions.tryLock())return@launch
             try {
-                withContext(Dispatchers.IO) {
+                val snap=withContext(Dispatchers.IO) {
                     TaskRolloverWorker.reconcile(getApplication(),repo)
                     repo.plan(maxOf(LocalDate.now(),LocalDate.parse(snapshot.profile.startDate)))
-                    state.value=repo.snapshot()
+                    repo.snapshot()
                 }
+                publishState(snap)
                 TodayWidgetProvider.refresh(getApplication())
             } catch(e:CancellationException) { throw e }
             catch(e:Exception) { recordFault(e,"实时调整任务") }

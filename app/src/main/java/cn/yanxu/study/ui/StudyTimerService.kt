@@ -29,6 +29,17 @@ class StudyTimerService:Service() {
     private val prefs by lazy{getSharedPreferences("study-timer",0)}
     private val repo get()=(application as YanXuApp).repository
     private fun boot()=Settings.Global.getInt(contentResolver,Settings.Global.BOOT_COUNT,-1)
+
+    /**
+     * 2026-10-24：Compose 观察到的状态一律回主线程写。
+     *
+     * 之前秒数、当前任务、落盘失败标记都是在这个 IO 协程里直接写的。写线程上的快照通知
+     * 会把「等下一帧」的那次重组也一起带过去，设备 Compose 用例里直接抛
+     * CalledFromWrongThreadException：界面不再更新，表现为「提交测验后一直等不到复盘页」。
+     * 生产环境的重组由主线程的帧时钟接手，不一定崩；但跨线程写 Compose 状态本身就是错的，
+     * 这里统一回主线程再写。写入顺序不变（withContext 是挂起等待，不是投递后就不管）。
+     */
+    private suspend fun publishMain(write: () -> Unit) = withContext(Dispatchers.Main.immediate) { write() }
     override fun onBind(intent:Intent?):IBinder?=null
     override fun onStartCommand(intent:Intent?,flags:Int,startId:Int):Int {
         val manager=getSystemService(NotificationManager::class.java)
@@ -50,14 +61,15 @@ class StudyTimerService:Service() {
             // 先判定再停旧 ticker。无效的新任务不能取消仍有效的旧会话。
             when(val intake=timerIntake(actionStop, requested, existing, requestedCheck, existingCheck)) {
                 is TimerIntake.Keep -> {
-                    task.value=intake.taskId
-                    if(intake.notice!=null){switchError.value=null;switchError.value=intake.notice}
+                    publishMain { task.value=intake.taskId }
+                    if(intake.notice!=null)publishMain { switchError.value=null;switchError.value=intake.notice }
                     if(ticker?.isActive!=true) launchTicker()
                 }
                 is TimerIntake.Halt -> {
                     ticker?.cancelAndJoin()
                     if(intake.flushFirst) flush(true)
-                    prefs.edit().clear().commit();saveError.value=false;task.value=null;seconds.value=0;switchError.value=intake.notice
+                    prefs.edit().clear().commit()
+                    publishMain { saveError.value=false;task.value=null;seconds.value=0;switchError.value=intake.notice }
                     stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
                 }
                 is TimerIntake.Begin -> {
@@ -67,8 +79,7 @@ class StudyTimerService:Service() {
                         val nowElapsed=SystemClock.elapsedRealtime()
                         prefs.edit().putString("task",intake.taskId).putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putInt("boot",boot()).putLong("carried",0).putLong("savedSlice",0).commit()
                     }
-                    task.value=intake.taskId
-                    switchError.value=null
+                    publishMain { task.value=intake.taskId;switchError.value=null }
                     launchTicker()
                 }
             }
@@ -93,7 +104,8 @@ class StudyTimerService:Service() {
             try { while(isActive){flush();delay(1000)} }
             catch(e: Exception) {
                 if(e is kotlinx.coroutines.CancellationException) throw e
-                prefs.edit().clear().commit();task.value=null;seconds.value=0
+                prefs.edit().clear().commit()
+                publishMain { task.value=null;seconds.value=0 }
                 stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
             }
         }
@@ -105,18 +117,19 @@ class StudyTimerService:Service() {
         val decision=cn.yanxu.study.engine.timerResume(prefs.getInt("boot",-2),boot(),anchor,prefs.getLong("lastBeat",0),nowElapsed,recovering=recovering)
         recovering=false
         if(decision=="discard-reboot"){
-            prefs.edit().clear().commit();saveError.value=false;task.value=null;seconds.value=0
+            prefs.edit().clear().commit()
+            publishMain { saveError.value=false;task.value=null;seconds.value=0 }
             stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return
         }
         if(decision=="discard-gap"){
             val carried=prefs.getLong("carried",0)+prefs.getLong("savedSlice",0)
             prefs.edit().putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putLong("carried",carried).putLong("savedSlice",0).commit()
-            seconds.value=carried
+            publishMain { seconds.value=carried }
             return
         }
         val duration=((nowElapsed-anchor)/1000).coerceIn(0,86400)
         val carried=prefs.getLong("carried",0)
-        seconds.value=(carried+duration).coerceAtMost(86400)
+        publishMain { seconds.value=(carried+duration).coerceAtMost(86400) }
         if(!force && duration%5!=0L && task.value!=null){prefs.edit().putLong("lastBeat",nowElapsed).commit();return}
         val session=prefs.getString("session",null) ?: return
         val start=Instant.ofEpochMilli(prefs.getLong("wall",System.currentTimeMillis()))
@@ -130,13 +143,17 @@ class StudyTimerService:Service() {
         } catch(e: Exception) {
             if(e is kotlinx.coroutines.CancellationException) throw e
             // 保存失败不清空会话：保留本机会话记录，下一次 tick 继续重试，避免静默丢失已学时长。
-            saveError.value=true
+            publishMain { saveError.value=true }
             prefs.edit().putLong("lastBeat",nowElapsed).putLong("saveFailedAt",System.currentTimeMillis()).commit()
             return
         }
-        saveError.value=false
+        publishMain { saveError.value=false }
         prefs.edit().putLong("lastBeat",nowElapsed).putLong("savedSlice",duration).remove("saveFailedAt").commit()
-        if(duration==86400L || ended){prefs.edit().clear().commit();task.value=null;seconds.value=0;stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()}
+        if(duration==86400L || ended){
+            prefs.edit().clear().commit()
+            publishMain { task.value=null;seconds.value=0 }
+            stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
+        }
     }
     override fun onDestroy(){scope.cancel();super.onDestroy()}
     companion object {
