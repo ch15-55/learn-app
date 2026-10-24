@@ -57,6 +57,16 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def _sha256_normalized(path: Path) -> str:
+    """工作区文件的指纹：先做行尾归一化（CRLF→LF）。
+
+    工作区可能是 CRLF、Git blob 永远是 LF（或二进制文件里本来就含 CRLF）。
+    两侧必须按同一形态算，否则**内容完全一致**的提交态与工作区也会算出两个不同的哈希，
+    「实际输入是否等于已提交输入」这件事就没法判断了。
+    """
+    return hashlib.sha256(_norm(path.read_bytes())).hexdigest()
+
+
 def fingerprint(groups: dict[str, list[str]]) -> dict:
     out = {}
     for name, entries in groups.items():
@@ -70,7 +80,7 @@ def fingerprint(groups: dict[str, list[str]]) -> dict:
                 rel = f.relative_to(ROOT).as_posix()
             except ValueError:
                 continue
-            uniq[rel] = _sha256(f)
+            uniq[rel] = _sha256_normalized(f)
         digest = hashlib.sha256()
         for rel in sorted(uniq):
             digest.update(rel.encode("utf-8"))
@@ -101,7 +111,8 @@ def git_blob_fingerprint(groups: dict[str, list[str]], commit: str = "HEAD") -> 
                 blob = subprocess.run(["git", "cat-file", "blob", sha], cwd=ROOT, capture_output=True)
                 if blob.returncode != 0:
                     continue
-                files[path] = hashlib.sha256(blob.stdout).hexdigest()
+                # 与工作区侧同一形态：行尾归一化后再算，两侧才可比
+                files[path] = hashlib.sha256(_norm(blob.stdout)).hexdigest()
         digest = hashlib.sha256()
         for rel in sorted(files):
             digest.update(rel.encode("utf-8"))
@@ -141,6 +152,13 @@ def verify_against_commit(commit: str, entries: list[str]) -> dict:
             if _norm(local.read_bytes()) != _norm(blob.stdout):
                 mismatches.append({"path": path, "reason": "内容与该提交不同"})
     return {"commit": commit, "checked": checked, "mismatchCount": len(mismatches), "mismatches": mismatches}
+
+
+def _commit_exists(commit: str) -> bool:
+    """提交必须真的能解析；解析不了就拒绝，不给空指纹。"""
+    p = subprocess.run(["git", "rev-parse", "--verify", f"{commit}^{{commit}}"],
+                       cwd=ROOT, capture_output=True, text=True)
+    return p.returncode == 0 and p.stdout.strip() != ""
 
 
 def git_state() -> dict:
@@ -195,7 +213,15 @@ def main() -> int:
         "device": DEVICE_DIRS,
     }
     if args.from_git:
+        if not _commit_exists(args.commit):
+            print(f"\u63d0\u4ea4\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u89e3\u6790\uff1a{args.commit}", file=sys.stderr)
+            return 3
         groups = git_blob_fingerprint(group_map, args.commit)
+        empty = [name for name, g in groups.items() if g["files"] == 0]
+        if empty:
+            # \u7a7a\u6307\u7eb9\u7b49\u4e8e\u300c\u4ec0\u4e48\u90fd\u6ca1\u8bfb\u5230\u300d\uff0c\u4e0d\u80fd\u5f53\u6210\u300c\u8f93\u5165\u4e00\u81f4\u300d\u7528
+            print(f"\u63d0\u4ea4 {args.commit} \u4e0b\u8fd9\u4e9b\u7ec4\u7684\u8f93\u5165\u4e3a\u7a7a\uff1a{empty}\uff0c\u62d2\u7edd\u7ed9\u51fa\u7a7a\u6307\u7eb9", file=sys.stderr)
+            return 4
     else:
         groups = fingerprint(group_map)
     payload = {"groups": groups, "git": git_state()}
