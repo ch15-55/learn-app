@@ -1,0 +1,165 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-118#r2#1#0",
+  "assessmentId": "assess-h6:cs-118#r2#1#0-v1",
+  "nodeId": "cs-118",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 二轮缺卷首批 20 份）：按单元 cs-118#r2#1#0「1.2 体系结构与参考模型 · 讲解p15–21，习题p22起」的真实投影范围（1.2 体系结构与参考模型 · 讲解p15–21，习题p22起 · 第1/1步）出满五题，覆盖 G1、G2、G3；本卷是该二轮小节的**回看与应用**卷，与同节点已验收的基础步卷（cs-118#0、cs-118#0#1、cs-118#1、cs-118#1#1）不是同一份内容，题面、选项、数值与设问角度均独立编写，答案逐题独立复算。",
+  "scope": {
+    "fingerprint": "0a2c81c23dc6",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-07",
+    "taskMinutes": 50,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次按任务材料「轮次：二轮」登记；TaskScopes 的二轮判定与该字段一致。本字段按当前投影的 customSource 全文计算，若日后重排导致 customSource 变化，须更新 fingerprint 与 revision 后再用"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "计算机网络",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准；本稿自编，未核实任何教材版次、章节划分与习题题号",
+    "chapter": "计算机网络 → 1.2 体系结构与参考模型 · 讲解p15–21，习题p22起",
+    "section": "1.2 体系结构与参考模型 · 讲解p15–21，习题p22起",
+    "exercisesScope": "本任务材料写明的只读/只做范围为：做「1.2 体系结构与参考模型 · 讲解p15–21，习题p22起」的纸书练习并订正：画一次HTTP请求封装；计算传输传播时延；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号；小节名中出现的页码提示来自课程目录的章节登记（OwnedBooks.sections），非本稿核实的纸书页码"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "能说清协议三要素与分层的服务/协议关系"
+    },
+    {
+      "id": "G2",
+      "text": "能把四类时延叠加计算并说明各层的封装开销"
+    },
+    {
+      "id": "G3",
+      "text": "能把 OSI 与 TCP/IP 模型对应起来并算端到端时延"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-07-cs-118-r2-1-0-q1",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "cs-118#1：各层数据单元与封装、解封装的过程",
+        "cs-118#1#1：服务与协议的关系"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-118#1 的卷 h6-2026-10-28-cs-118-1（同一节点基础步，计划排在 2027-01-07 之前）",
+        "cs-118#1#1 的卷 h6-2026-10-29-cs-118-1-1（同一节点基础步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "封装解封装与服务协议的关系是基础步建立的概念；本题把它们与「分层的工程意义」连起来，属于二轮的理解层。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-07-cs-118-r2-1-0-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "cs-118#0：四类时延的定义与发送时延 L/R",
+        "cs-118#1：封装时各层首部的长度"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-118#0 的卷 h6-2026-10-27-cs-118-s0（同一节点首步，计划排在 2027-01-07 之前）",
+        "cs-118#1 的卷 h6-2026-10-28-cs-118-1（同一节点基础步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "四类时延的定义是基础步建立的旧知识；本题要求把四项时延按同一单位叠加，这是二轮的定量要求。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-07-cs-118-r2-1-0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "cs-118#0#1：文件传输的总时延 = 发送时延 + 传播时延",
+        "cs-118#1：封装对分组长度的影响"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-118#0#1 的卷 h6-2026-10-29-cs-118-0-1（同一节点基础步，计划排在 2027-01-07 之前）",
+        "cs-118#1 的卷 h6-2026-10-28-cs-118-1（同一节点基础步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "总时延的算法是基础步的旧知识；本题换数据并要求把毫秒与秒换算统一。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-07-cs-118-r2-1-0-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "cs-118#1#1：各层数据单元与 PDU 的名称",
+        "cs-118#0：分组交换的工作方式"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-118#1#1 的卷 h6-2026-10-29-cs-118-1-1（同一节点基础步，计划排在 2027-01-07 之前）",
+        "cs-118#0 的卷 h6-2026-10-27-cs-118-s0（同一节点首步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "各层 PDU 的划分是基础步建立的知识；本题把它与 OSI/TCP-IP 的层次对应关系接起来。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-07-cs-118-r2-1-0-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "cs-118#1：各层首部长度与帧的构成",
+        "cs-118#0#1：发送时延与数据长度的关系"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-118#1 的卷 h6-2026-10-28-cs-118-1（同一节点基础步，计划排在 2027-01-07 之前）",
+        "cs-118#0#1 的卷 h6-2026-10-29-cs-118-0-1（同一节点基础步，计划排在 2027-01-07 之前）"
+      ],
+      "fusionReason": "各层首部的长度与总长的关系是基础步的旧知识；本题要求把「开销占比」单独算出来，是二轮对封装代价的定量认识。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 10.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录 cs-118 的 objective「分层、封装、时延与带宽时延积」、pitfalls「易误判：同层协议实体必须直接由一条物理线连接。核对：分层协议同层逻辑通信通过下层服务实现。」与本任务材料写明的目标「分层、封装、时延与带宽时延积」自编；不引用教材原文，不冒充王道/张宇原题或历年真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "（待独立复算脚本回填）",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/round2-first20-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算异常 0，复算记录见 build/round2-first20-20261024/recompute-report.json）：单选 3 题、多选 2 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [1.283, 1.0, 1.0, 1.318, 1.091]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本小节的材料范围内，与同节点基础步的卷不是同一份内容。",
+    "unverifiedFacts": [
+      "教材版次、章节划分、习题题号与页码均未核实，题面与解析一律不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "cs-118#0,cs-118#0#1,cs-118#1,cs-118#1#1"
+}

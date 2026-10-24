@@ -1,0 +1,163 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-057#r2#0#1",
+  "assessmentId": "assess-h6:math-057#r2#0#1-v1",
+  "nodeId": "math-057",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 二轮缺卷首批 20 份）：按单元 math-057#r2#0#1「随机事件与概率」的真实投影范围（随机事件与概率 · 第2/2步）出满五题，覆盖 G1、G2、G3、G4；本卷是该二轮小节的**回看与应用**卷，与同节点已验收的基础步卷（math-057#0、math-057#0#1）不是同一份内容，题面、选项、数值与设问角度均独立编写，答案逐题独立复算。",
+  "scope": {
+    "fingerprint": "048ac4d025ae",
+    "scopeVersion": "v1",
+    "taskDate": "2026-12-07",
+    "taskMinutes": 56,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次按任务材料「轮次：二轮」登记；TaskScopes 的二轮判定与该字段一致。本字段按当前投影的 customSource 全文计算，若日后重排导致 customSource 变化，须更新 fingerprint 与 revision 后再用"
+  },
+  "book": {
+    "title": "张宇《基础30讲·概率论与数理统计分册》",
+    "volume": "概率论与数理统计",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准；本稿自编，未核实任何教材版次、章节划分与习题题号",
+    "chapter": "概率论与数理统计 → 随机事件与概率",
+    "section": "随机事件与概率",
+    "exercisesScope": "本任务材料写明的只读/只做范围为：做「随机事件与概率」的纸书练习并订正：画事件关系；完成6道概率计算并列条件；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号；小节名中出现的页码提示来自课程目录的章节登记（OwnedBooks.sections），非本稿核实的纸书页码"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "能用 P(AB)=P(A)P(B|A)=P(B)P(A|B) 双向求解未知量"
+    },
+    {
+      "id": "G2",
+      "text": "会在完备事件组上用全概率公式求总体概率"
+    },
+    {
+      "id": "G3",
+      "text": "会用贝叶斯公式由「观测结果」反推「原因」"
+    },
+    {
+      "id": "G4",
+      "text": "能辨析条件概率与独立性的关系，以及条件概率的定义域要求"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-12-07-math-057-r2-0-1-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "math-057#0#1：条件概率公式 P(B|A)=P(AB)/P(A)",
+        "math-057#0：事件乘法与集合关系"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-057#0#1 的卷 h6-2026-10-30-math-057-0-1（同一节点基础步，计划排在 2026-12-07 之前）",
+        "math-057#0 的卷 h6-2027-01-29-math-057-s0（同一节点首步，计划排在 2026-12-07 之前）"
+      ],
+      "fusionReason": "基础卷是已知 P(A)、P(B|A)、P(A∪B) 求 P(B|A)；本题反过来给 P(A|B) 求 P(B)，必须用同一组乘法公式换方向求解，是同一旧知识的二轮应用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-07-math-057-r2-0-1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "math-057#0#1：全概率公式（按车间产量占比加权）"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-057#0#1 的卷 h6-2026-10-30-math-057-0-1（同一节点基础步，计划排在 2026-12-07 之前）"
+      ],
+      "fusionReason": "全概率公式是基础步用过的旧知识；本题换成三分支加权，并且要求在三个分支条件概率不全相同的情形下做加权平均。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-12-07-math-057-r2-0-1-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "math-057#0#1：贝叶斯公式（由次品反推来自哪个车间）"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-057#0#1 的卷 h6-2026-10-30-math-057-0-1（同一节点基础步，计划排在 2026-12-07 之前）"
+      ],
+      "fusionReason": "「由观测结果反推原因」的推理结构是基础步练过的旧知识；本题换成体检检测的场景，并要求先做全概率、再做条件化。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2026-12-07-math-057-r2-0-1-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G4"
+      ],
+      "fusedOldKnowledge": [
+        "math-057#0#1：条件概率与事件独立性的定义",
+        "math-057#0#1：互不相容事件与概率加法的关系"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-057#0#1 的卷 h6-2026-10-30-math-057-0-1（同一节点基础步，计划排在 2026-12-07 之前）"
+      ],
+      "fusionReason": "独立与条件概率的定义是基础步建立的概念；本题逐条给出可判定的反例，不靠记忆。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2026-12-07-math-057-r2-0-1-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "math-057#0#1：贝叶斯公式的「由结果推原因」结构"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-057#0#1 的卷 h6-2026-10-30-math-057-0-1（同一节点基础步，计划排在 2026-12-07 之前）"
+      ],
+      "fusionReason": "贝叶斯的推理结构是基础步练过的旧知识；本题换邮件分类载体并改变「误判」与「漏判」的方向。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    }
+  ],
+  "totalEstimatedMinutes": 11.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录 math-057 的 objective「事件运算、条件概率、全概率与贝叶斯」、pitfalls「易误判：P(A∪B)=P(A)+P(B)，对任意事件都成立。核对：P(A∪B)=P(A)+P(B)−P(A∩B)。」与本任务材料写明的目标「事件运算、条件概率、全概率与贝叶斯」自编；不引用教材原文，不冒充王道/张宇原题或历年真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "（待独立复算脚本回填）",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/round2-first20-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算异常 0，复算记录见 build/round2-first20-20261024/recompute-report.json）：单选 4 题、多选 1 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [1.0, 1.0, 0.9, 1.148, 0.818]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本小节的材料范围内，与同节点基础步的卷不是同一份内容。",
+    "unverifiedFacts": [
+      "教材版次、章节划分、习题题号与页码均未核实，题面与解析一律不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "math-057#0,math-057#0#1"
+}

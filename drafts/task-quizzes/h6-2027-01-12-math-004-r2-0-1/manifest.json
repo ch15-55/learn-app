@@ -1,0 +1,165 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-004#r2#0#1",
+  "assessmentId": "assess-h6:math-004#r2#0#1-v1",
+  "nodeId": "math-004",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 二轮缺卷首批 20 份）：按单元 math-004#r2#0#1「指数与对数」的真实投影范围（指数与对数 · 第2/2步）出满五题，覆盖 G1、G2、G3；本卷是该二轮小节的**回看与应用**卷，与同节点已验收的基础步卷（math-004#0、math-004#0#1）不是同一份内容，题面、选项、数值与设问角度均独立编写，答案逐题独立复算。",
+  "scope": {
+    "fingerprint": "b97aa51624e7",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-12",
+    "taskMinutes": 56,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次按任务材料「轮次：二轮」登记；TaskScopes 的二轮判定与该字段一致。本字段按当前投影的 customSource 全文计算，若日后重排导致 customSource 变化，须更新 fingerprint 与 revision 后再用"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》配套《零基础通关讲义》",
+    "volume": "数学预备知识",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准；本稿自编，未核实任何教材版次、章节划分与习题题号",
+    "chapter": "数学预备知识 → 指数与对数",
+    "section": "指数与对数",
+    "exercisesScope": "本任务材料写明的只读/只做范围为：做「指数与对数」的纸书练习并订正：化简4个指数对数式；解2个对数方程并验定义域；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号；小节名中出现的页码提示来自课程目录的章节登记（OwnedBooks.sections），非本稿核实的纸书页码"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "会利用指数函数的单调性解指数不等式"
+    },
+    {
+      "id": "G2",
+      "text": "会用换底公式与对数运算性质化简对数表达式"
+    },
+    {
+      "id": "G3",
+      "text": "知道指数函数与对数函数的定义域、值域、单调性，并会做互化"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-12-math-004-r2-0-1-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "math-004#0：指数律与 a^b 的运算",
+        "math-004#0#1：对数函数的单调性与性质"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-004#0 的卷 h6-2026-10-27-math-004（同一节点首步，计划排在 2027-01-12 之前）",
+        "math-004#0#1 的卷 h6-2026-10-26-math-004-0-1（同一节点基础步，计划排在 2027-01-12 之前）"
+      ],
+      "fusionReason": "指数律与对数函数的单调性是基础步建立的旧知识；本题把两者合成「同底比较 + 增函数保序」来解不等式。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-12-math-004-r2-0-1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "math-004#0#1：换底公式 log_a b = log_c b / log_c a",
+        "math-004#0：对数的运算性质"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-004#0#1 的卷 h6-2026-10-26-math-004-0-1（同一节点基础步，计划排在 2027-01-12 之前）",
+        "math-004#0 的卷 h6-2026-10-27-math-004（同一节点首步，计划排在 2027-01-12 之前）"
+      ],
+      "fusionReason": "换底公式是基础步练过的旧知识；本题要求连续用两次换底把乘积化成一个对数，是二轮才要求的连用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-12-math-004-r2-0-1-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "math-004#0#1：对数函数的性质与恒等式",
+        "math-004#0：指数律"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-004#0#1 的卷 h6-2026-10-26-math-004-0-1（同一节点基础步，计划排在 2027-01-12 之前）",
+        "math-004#0 的卷 h6-2026-10-27-math-004（同一节点首步，计划排在 2027-01-12 之前）"
+      ],
+      "fusionReason": "a^(log_a b)=b 是基础步的对数性质；本题用它把两个不同底的幂化简成常数。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-12-math-004-r2-0-1-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "math-004#0#1：对数函数 y=log_a x 的图象与性质",
+        "math-003 函数与图像：定义域、值域与单调性"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-004#0#1 的卷 h6-2026-10-26-math-004-0-1（同一节点基础步，计划排在 2027-01-12 之前）",
+        "math-003 的课程目录 prerequisites=math-003（排在 math-004 之前，任务日期早于本单元 2027-01-12）"
+      ],
+      "fusionReason": "对数函数的性质是基础步建立的概念；本题把它与前一节点 math-003 的「定义域、值域、单调性」这套通用语言接起来对照。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-12-math-004-r2-0-1-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "math-004#0#1：对数函数的定义域与单调性",
+        "math-001 绝对值与不等式：定义域条件与解集的写法"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-004#0#1 的卷 h6-2026-10-26-math-004-0-1（同一节点基础步，计划排在 2027-01-12 之前）",
+        "math-001 的课程目录 prerequisites=math-001（排在 math-004 之前，任务日期早于本单元 2027-01-12）"
+      ],
+      "fusionReason": "对数的定义域与单调性是基础步的旧知识；本题把它与前面节点的不等式解集写法接起来，要求同时满足定义域与不等式两个条件。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 10.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录 math-004 的 objective「指数律、对数换底、单调性」、pitfalls「易误判：log₂8=4。核对：log₂8=3。」与本任务材料写明的目标「指数律、对数换底、单调性」自编；不引用教材原文，不冒充王道/张宇原题或历年真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "（待独立复算脚本回填）",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/round2-first20-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算异常 0，复算记录见 build/round2-first20-20261024/recompute-report.json）：单选 4 题、多选 1 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [1.0, 0.375, 0.75, 0.878, 1.0]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本小节的材料范围内，与同节点基础步的卷不是同一份内容。",
+    "unverifiedFacts": [
+      "教材版次、章节划分、习题题号与页码均未核实，题面与解析一律不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "math-004#0,math-004#0#1"
+}

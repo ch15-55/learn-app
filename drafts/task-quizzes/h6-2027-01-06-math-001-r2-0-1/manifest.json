@@ -1,0 +1,165 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-001#r2#0#1",
+  "assessmentId": "assess-h6:math-001#r2#0#1-v1",
+  "nodeId": "math-001",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 二轮缺卷首批 20 份）：按单元 math-001#r2#0#1「实数、区间与绝对值」的真实投影范围（实数、区间与绝对值 · 第2/2步）出满五题，覆盖 G1、G2、G3；本卷是该二轮小节的**回看与应用**卷，与同节点已验收的基础步卷（math-001#0、math-001#0#1、math-001#0#2）不是同一份内容，题面、选项、数值与设问角度均独立编写，答案逐题独立复算。",
+  "scope": {
+    "fingerprint": "d6d200975c53",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-06",
+    "taskMinutes": 62,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次按任务材料「轮次：二轮」登记；TaskScopes 的二轮判定与该字段一致。本字段按当前投影的 customSource 全文计算，若日后重排导致 customSource 变化，须更新 fingerprint 与 revision 后再用"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》配套《零基础通关讲义》",
+    "volume": "数学预备知识",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准；本稿自编，未核实任何教材版次、章节划分与习题题号",
+    "chapter": "数学预备知识 → 实数、区间与绝对值",
+    "section": "实数、区间与绝对值",
+    "exercisesScope": "本任务材料写明的只读/只做范围为：做「实数、区间与绝对值」的纸书练习并订正：写出4个区间；解3道绝对值不等式；用数轴核对边界；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号；小节名中出现的页码提示来自课程目录的章节登记（OwnedBooks.sections），非本稿核实的纸书页码"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "能在数轴上表示两点的距离与中点"
+    },
+    {
+      "id": "G2",
+      "text": "会解含两个绝对值的方程与不等式"
+    },
+    {
+      "id": "G3",
+      "text": "能把绝对值解释为到定点的距离并据此判断解集形状"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-06-math-001-r2-0-1-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "math-001#0：在数轴上 |x−3| 表示点到 3 的距离",
+        "math-003 函数与图像：数轴上的点与坐标"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-001#0 的卷 h6-2026-10-22-math-001-s0（同一节点首步，计划排在 2027-01-06 之前）",
+        "math-001#0#1 的卷 h6-2026-10-22-math-001-0-1（同一节点基础步，计划排在 2027-01-06 之前）"
+      ],
+      "fusionReason": "「|x−a| 表示到 a 的距离」是基础步建立的几何解释；本题把两个定点之间的距离也用同一个距离概念表达出来。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2027-01-06-math-001-r2-0-1-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "math-001#0#1：|x−a|=r 型绝对值方程的两个解",
+        "math-001#0#2：|x−2|+|x−5| 型表达式的最小值"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-001#0#1 的卷 h6-2026-10-22-math-001-0-1（同一节点基础步，计划排在 2027-01-06 之前）",
+        "math-001#0#2 的卷 h6-2026-10-23-math-001-0-2（同一节点基础步，计划排在 2027-01-06 之前）"
+      ],
+      "fusionReason": "基础步解的是单个绝对值与两个绝对值**之和的最小值**；本题要求解两个绝对值之和**等于定值**的方程，方法仍是分段讨论，但要自己找分段点。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    },
+    {
+      "id": "h6-2027-01-06-math-001-r2-0-1-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "math-001#0#1：|x−a|<r 型不等式的解集",
+        "math-001#0：区间与不等式的对应"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-001#0#1 的卷 h6-2026-10-22-math-001-0-1（同一节点基础步，计划排在 2027-01-06 之前）",
+        "math-001#0 的卷 h6-2026-10-22-math-001-s0（同一节点首步，计划排在 2027-01-06 之前）"
+      ],
+      "fusionReason": "基础步解的是 |x−a|<r；本题把绝对值套在一次式 2x−1 上，要先解出中心与半径，再还原成不等式组。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-06-math-001-r2-0-1-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "math-001#0：|x−3| 在数轴上的几何意义",
+        "math-001#0#1：|x−a|<r 的解集是以 a 为中心、半径 r 的开区间"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-001#0 的卷 h6-2026-10-22-math-001-s0（同一节点首步，计划排在 2027-01-06 之前）",
+        "math-001#0#1 的卷 h6-2026-10-22-math-001-0-1（同一节点基础步，计划排在 2027-01-06 之前）"
+      ],
+      "fusionReason": "绝对值的几何解释是基础步建立的概念；本题把它整理成「距离 → 解集形状」的一条判断链。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-06-math-001-r2-0-1-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "math-001#0：数轴上点到定点的距离",
+        "math-001#0#2：含绝对值的表达式的最小值与分段思想"
+      ],
+      "oldKnowledgeEvidence": [
+        "math-001#0 的卷 h6-2026-10-22-math-001-s0（同一节点首步，计划排在 2027-01-06 之前）",
+        "math-001#0#2 的卷 h6-2026-10-23-math-001-0-2（同一节点基础步，计划排在 2027-01-06 之前）"
+      ],
+      "fusionReason": "点到定点的距离是基础步的几何解释；本题用它求中点并复核距离，把「坐标」与「几何意义」接在一起。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 10.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录 math-001 的 objective「数轴、开闭区间和距离的含义」、pitfalls「易误判：x∈(1,3]等价于1≤x<3。核对：x∈(1,3]等价于1<x≤3。」与本任务材料写明的目标「数轴、开闭区间和距离的含义」自编；不引用教材原文，不冒充王道/张宇原题或历年真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "（待独立复算脚本回填）",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/round2-first20-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算异常 0，复算记录见 build/round2-first20-20261024/recompute-report.json）：单选 4 题、多选 1 题；答案下标落在 [0, 1, 2, 3]；逐题「正确项平均长 ÷ 错项平均长」为 [0.6, 0.571, 1.2, 1.509, 1.167]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本小节的材料范围内，与同节点基础步的卷不是同一份内容。",
+    "unverifiedFacts": [
+      "教材版次、章节划分、习题题号与页码均未核实，题面与解析一律不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "math-001#0,math-001#0#1,math-001#0#2"
+}

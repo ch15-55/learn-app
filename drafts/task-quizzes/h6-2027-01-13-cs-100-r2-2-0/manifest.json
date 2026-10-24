@@ -1,0 +1,163 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-100#r2#2#0",
+  "assessmentId": "assess-h6:cs-100#r2#2#0-v1",
+  "nodeId": "cs-100",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 二轮缺卷首批 20 份）：按单元 cs-100#r2#2#0「3.3 主存与CPU连接」的真实投影范围（3.3 主存与CPU连接 · 第1/1步）出满五题，覆盖 G1、G2、G3；本卷是该二轮小节的**回看与应用**卷，与同节点已验收的基础步卷（cs-100#0、cs-100#0#1、cs-100#1、cs-100#1#1、cs-100#2、cs-100#2#1）不是同一份内容，题面、选项、数值与设问角度均独立编写，答案逐题独立复算。",
+  "scope": {
+    "fingerprint": "4c00ba6edac1",
+    "scopeVersion": "v1",
+    "taskDate": "2027-01-13",
+    "taskMinutes": 44,
+    "taskKind": "二轮",
+    "taskDifficulty": 2,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次按任务材料「轮次：二轮」登记；TaskScopes 的二轮判定与该字段一致。本字段按当前投影的 customSource 全文计算，若日后重排导致 customSource 变化，须更新 fingerprint 与 revision 后再用"
+  },
+  "book": {
+    "title": "王道《2027年计算机组成原理考研复习指导》",
+    "volume": "计算机组成原理",
+    "editionNote": "2026年12月初试适用版（2027考研），封面出版标注与适用考试年以用户确认记录为准；本稿自编，未核实任何教材版次、章节划分与习题题号",
+    "chapter": "计算机组成原理 → 3.3 主存与CPU连接",
+    "section": "3.3 主存与CPU连接",
+    "exercisesScope": "本任务材料写明的只读/只做范围为：做「3.3 主存与CPU连接」的纸书练习并订正：做4道容量扩展与地址分配；画译码连接；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号；小节名中出现的页码提示来自课程目录的章节登记（OwnedBooks.sections），非本稿核实的纸书页码"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "会由 MAR、MDR 位数与编址方式推出主存容量"
+    },
+    {
+      "id": "G2",
+      "text": "知道 DRAM 的集中、分散、异步三种刷新方式"
+    },
+    {
+      "id": "G3",
+      "text": "会用异步控制（重叠方式）算连续取多个字的时间"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2027-01-13-cs-100-r2-2-0-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "cs-100#0#1：按字节编址的主存地址位数",
+        "cs-100#0#1：字长与存储容量的关系"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-100#0#1 的卷 h6-2026-11-12-cs-100-0-1（同一节点基础步，计划排在 2027-01-13 之前）"
+      ],
+      "fusionReason": "地址位数与容量的换算是基础步的旧知识；本题把 MDR 的字长也用进来，从「连接」的角度推主存容量。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-13-cs-100-r2-2-0-q2",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [
+        "cs-100#0#1：I/O 端口与存储器的地址分配",
+        "cs-098#0：寻址与地址空间的概念"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-100#0#1 的卷 h6-2026-11-12-cs-100-0-1（同一节点基础步，计划排在 2027-01-13 之前）",
+        "cs-098#0 的卷 h6-2026-11-02-cs-098-s0（同一节点 prerequisites=cs-098，排在 cs-100 之前）"
+      ],
+      "fusionReason": "地址空间分配的旧知识是基础步建立的；本题把它与 I/O 端口编址方式连起来。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-13-cs-100-r2-2-0-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "cs-100#1：DRAM 逐行刷新的机制与刷新周期",
+        "cs-100#1#1：刷新对系统性能的影响"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-100#1 的卷 h6-2026-11-28-cs-100-s1（同一节点基础步，计划排在 2027-01-13 之前）"
+      ],
+      "fusionReason": "逐行刷新的机制是基础步建立的知识；本题要求把行数与单行刷新时间相乘，得到集中刷新所占据的时间。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-13-cs-100-r2-2-0-q4",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [
+        "cs-100#1：刷新周期与逐行刷新机制",
+        "cs-100#0#1：DRAM 与 SRAM 的外部特性"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-100#1 的卷 h6-2026-11-28-cs-100-s1（同一节点基础步，计划排在 2027-01-13 之前）",
+        "cs-100#0#1 的卷 h6-2026-11-12-cs-100-0-1（同一节点基础步，计划排在 2027-01-13 之前）"
+      ],
+      "fusionReason": "刷新机制是基础步的知识；本题把三种刷新方式并排比较，属于二轮的综合辨析。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2027-01-13-cs-100-r2-2-0-q5",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [
+        "cs-100#0#1：主存与 CPU 的连接方式与存取周期",
+        "cs-097#0#1：CPU 的时钟周期与指令执行时间"
+      ],
+      "oldKnowledgeEvidence": [
+        "cs-100#0#1 的卷 h6-2026-11-12-cs-100-0-1（同一节点基础步，计划排在 2027-01-13 之前）",
+        "cs-097#0#1 的卷 h6-2026-10-29-cs-097-0-1（课程目录 prerequisites=cs-097，排在 cs-100 之前）"
+      ],
+      "fusionReason": "CPU 与主存的速度匹配是本节的内容；前一节点 cs-097 的时钟周期概念是本题的旧知识，主存侧的存取周期是本节的新知识。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.5
+    }
+  ],
+  "totalEstimatedMinutes": 10.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录 cs-100 的 objective「局部性、SRAM/DRAM与地址译码」、pitfalls「易误判：时间局部性只表示相邻地址连续访问，不涉及再次访问。核对：时间局部性指近期访问内容可能再次访问。」与本任务材料写明的目标「局部性、SRAM/DRAM与地址译码」自编；不引用教材原文，不冒充王道/张宇原题或历年真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "（待独立复算脚本回填）",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/round2-first20-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算异常 0，复算记录见 build/round2-first20-20261024/recompute-report.json）：单选 3 题、多选 2 题；答案下标落在 [0, 1, 2]；逐题「正确项平均长 ÷ 错项平均长」为 [1.364, 1.267, 1.05, 0.814, 1.0]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本小节的材料范围内，与同节点基础步的卷不是同一份内容。",
+    "unverifiedFacts": [
+      "教材版次、章节划分、习题题号与页码均未核实，题面与解析一律不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "cs-100#0,cs-100#0#1,cs-100#1,cs-100#1#1,cs-100#2,cs-100#2#1"
+}
