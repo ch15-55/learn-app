@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.FoundationHorizonTest" tests="33" skipped="0" failures="0" errors="0" timestamp="2026-10-24T12:04:01" hostname="LEADER" time="3.284">
+  <properties/>
+  <testcase name="hashInTaskIdRoundTripsThroughTheRoute" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.004"/>
+  <testcase name="round2DoesNotStarveFoundationOrExceedBudget" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.09"/>
+  <testcase name="finishedRoundTwoConsolidationCannotSwallowTheDayOrStarveAnotherTrack" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.125"/>
+  <testcase name="calculusRound2DoesNotFinishMathParent" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.047"/>
+  <testcase name="round2SchedulesSectionPaperWorkInsteadOfOneCappedHour" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.031"/>
+  <testcase name="finishedTaskWithoutBookmarkDoesNotCompleteTheNode" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.037"/>
+  <testcase name="exportAndFilterKeepRoundScopeAndDependencies" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.066"/>
+  <testcase name="laterTimetableIsLabeledAsEstimate" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.073"/>
+  <testcase name="missingScopeDoesNotClaimComplete" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.025"/>
+  <testcase name="planIdErrorsDistinguishIllegalDuplicateAndAcceptHash" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.0"/>
+  <testcase name="politicsStartsLateAndStaysInScope" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.041"/>
+  <testcase name="futureDependentIsPlannedButRealPrerequisiteStaysUnmet" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.064"/>
+  <testcase name="finishedStepKeepsANewStepAndTheSectionCursor" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.141"/>
+  <testcase name="vocabularySampleDoesNotFinishTheTrack" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.052"/>
+  <testcase name="tracksCutOverIndependentlyAndTIsTheLatest" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.052"/>
+  <testcase name="restDaysStayEmptyAndMoveTheEndLater" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.324"/>
+  <testcase name="finishedReadingDoesNotLeaveAMonthGap" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.08"/>
+  <testcase name="aFullCourseDoesNotBecomeStudyTime" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.082"/>
+  <testcase name="planExportDropsHiddenForecastsAndKeepsFinishedRows" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.002"/>
+  <testcase name="shortExamShowsDelayWithoutCuttingScope" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.045"/>
+  <testcase name="futureHoldDoesNotUnlockSuccessorEarly" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.043"/>
+  <testcase name="probeProjectionAgreesWithFullProjection" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.026"/>
+  <testcase name="earlyFinishMovesThatLineToRound2WithoutDeletingOthers" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.037"/>
+  <testcase name="protectedWorkStaysAndOnlyUnstartedUnitsMove" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.03"/>
+  <testcase name="workBeyond84DaysIsNotTruncated" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.622"/>
+  <testcase name="repeatProjectionKeepsIdentity" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.057"/>
+  <testcase name="tomorrowReplanKeepsTodaysOtherTaskAndContinuesTheFinishedOne" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.103"/>
+  <testcase name="manualDateMoveKeepsUnitAndSource" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.058"/>
+  <testcase name="contentChangeUpdatesScopeButKeepsUnitId" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.071"/>
+  <testcase name="enabledPoliticsWithoutNodesIsNotComplete" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.108"/>
+  <testcase name="coRound2RunsWhileNetStaysOnFoundation" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.052"/>
+  <testcase name="earlyTracksEachGetAFirstRoundWhileLaterFoundationContinues" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.042"/>
+  <testcase name="nearTermGeneratorStillCapsAt84AndFullCatalogIsCovered" classname="cn.yanxu.study.engine.FoundationHorizonTest" time="0.651"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,59 @@
+2026-10-24T20:00:24.8721063+08:00 baseline2.0.24=4615871e3cff494d35bdfeb88d4ab6777f09aa909c2472b503f1e29f05b3b12d candidate=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 bytes=20627589
+2026-10-24T20:00:29.8968306+08:00 path-A run-1 pm clear (干净测试夹具)
+2026-10-24T20:00:31.9851308+08:00 path-A run-1 seed ok=True
+2026-10-24T20:00:56.9020662+08:00 path-A run-1 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:01:22.1815124+08:00 path-A run-1 verify225 ok=True verify224 ok=True
+2026-10-24T20:01:22.2338584+08:00 runs=1 failed=0
+2026-10-24T20:01:38.7023357+08:00 baseline2.0.24=4615871e3cff494d35bdfeb88d4ab6777f09aa909c2472b503f1e29f05b3b12d candidate=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 bytes=20627589
+2026-10-24T20:01:42.3406174+08:00 path-A run-1 pm clear (干净测试夹具)
+2026-10-24T20:01:43.4260534+08:00 path-A run-1 seed ok=True
+2026-10-24T20:02:08.6667483+08:00 path-A run-1 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:02:33.3407598+08:00 path-A run-1 verify225 ok=True verify224 ok=True
+2026-10-24T20:02:37.0209297+08:00 path-A run-2 pm clear (干净测试夹具)
+2026-10-24T20:02:37.7884405+08:00 path-A run-2 seed ok=True
+2026-10-24T20:03:02.9180808+08:00 path-A run-2 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:03:27.6723448+08:00 path-A run-2 verify225 ok=True verify224 ok=True
+2026-10-24T20:03:31.2464510+08:00 path-A run-3 pm clear (干净测试夹具)
+2026-10-24T20:03:32.3192706+08:00 path-A run-3 seed ok=True
+2026-10-24T20:03:58.3501505+08:00 path-A run-3 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:04:23.1666440+08:00 path-A run-3 verify225 ok=True verify224 ok=True
+2026-10-24T20:04:27.6966815+08:00 path-B run-1 seed ok=True
+2026-10-24T20:04:55.3534955+08:00 path-B run-1 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:05:23.0785052+08:00 path-B run-1 verify225 ok=True verify224 ok=True
+2026-10-24T20:05:31.5881855+08:00 path-B run-2 seed ok=True
+2026-10-24T20:05:59.0282341+08:00 path-B run-2 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:06:26.0742928+08:00 path-B run-2 verify225 ok=True verify224 ok=True
+2026-10-24T20:06:33.3252517+08:00 path-B run-3 seed ok=True
+2026-10-24T20:06:59.8733794+08:00 path-B run-3 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:07:25.0522851+08:00 path-B run-3 verify225 ok=True verify224 ok=True
+2026-10-24T20:07:49.8309050+08:00 path-C run-1 suite cn.yanxu.study.QuizRetryUiDeviceTest phase='full' ok=True
+2026-10-24T20:08:08.1506875+08:00 path-C run-1 suite cn.yanxu.study.QuizRetryUiDeviceTest phase='seed' ok=True
+2026-10-24T20:08:17.3161989+08:00 path-C run-1 suite cn.yanxu.study.QuizRetryUiDeviceTest phase='read' ok=True
+2026-10-24T20:10:26.1586636+08:00 path-C run-1 suite cn.yanxu.study.Next20FoundationQuizClosureDeviceTest phase='' ok=True
+2026-10-24T20:10:48.5315998+08:00 path-C run-1 suite cn.yanxu.study.TaskQuizDeviceTest phase='' ok=True
+2026-10-24T20:11:36.5169316+08:00 path-C run-1 suite cn.yanxu.study.WeekendUpgradeDeviceTest phase='' ok=True
+2026-10-24T20:12:12.1824797+08:00 path-C run-1 suite cn.yanxu.study.DailyUseCompletionDeviceTest phase='' ok=True
+2026-10-24T20:12:18.3478019+08:00 path-C run-1 seed ok=True
+2026-10-24T20:12:43.2642310+08:00 path-C run-1 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:13:07.7819114+08:00 path-C run-1 verify225 ok=True verify224 ok=True
+2026-10-24T20:13:25.0879592+08:00 path-C run-2 suite cn.yanxu.study.QuizRetryUiDeviceTest phase='full' ok=True
+2026-10-24T20:13:41.2890041+08:00 path-C run-2 suite cn.yanxu.study.QuizRetryUiDeviceTest phase='seed' ok=True
+2026-10-24T20:13:50.8291398+08:00 path-C run-2 suite cn.yanxu.study.QuizRetryUiDeviceTest phase='read' ok=True
+2026-10-24T20:15:46.5598433+08:00 path-C run-2 suite cn.yanxu.study.Next20FoundationQuizClosureDeviceTest phase='' ok=True
+2026-10-24T20:15:59.4825268+08:00 path-C run-2 suite cn.yanxu.study.TaskQuizDeviceTest phase='' ok=True
+2026-10-24T20:16:29.8604483+08:00 path-C run-2 suite cn.yanxu.study.WeekendUpgradeDeviceTest phase='' ok=True
+2026-10-24T20:16:53.2458669+08:00 path-C run-2 suite cn.yanxu.study.DailyUseCompletionDeviceTest phase='' ok=True
+2026-10-24T20:16:58.8136749+08:00 path-C run-2 seed ok=True
+2026-10-24T20:17:23.2672438+08:00 path-C run-2 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:17:47.0929198+08:00 path-C run-2 verify225 ok=True verify224 ok=True
+2026-10-24T20:18:00.9689463+08:00 path-C run-3 suite cn.yanxu.study.QuizRetryUiDeviceTest phase='full' ok=True
+2026-10-24T20:18:11.4111024+08:00 path-C run-3 suite cn.yanxu.study.QuizRetryUiDeviceTest phase='seed' ok=True
+2026-10-24T20:18:17.2483216+08:00 path-C run-3 suite cn.yanxu.study.QuizRetryUiDeviceTest phase='read' ok=True
+2026-10-24T20:19:35.1271945+08:00 path-C run-3 suite cn.yanxu.study.Next20FoundationQuizClosureDeviceTest phase='' ok=True
+2026-10-24T20:19:45.8319126+08:00 path-C run-3 suite cn.yanxu.study.TaskQuizDeviceTest phase='' ok=True
+2026-10-24T20:20:08.3643369+08:00 path-C run-3 suite cn.yanxu.study.WeekendUpgradeDeviceTest phase='' ok=True
+2026-10-24T20:20:27.3146575+08:00 path-C run-3 suite cn.yanxu.study.DailyUseCompletionDeviceTest phase='' ok=True
+2026-10-24T20:20:31.5296576+08:00 path-C run-3 seed ok=True
+2026-10-24T20:20:55.3437499+08:00 path-C run-3 installed-sha=b3a2ca13ae8ddf5eebcc743173d86e7fbf2e6c6624bc804198db199ddedd5255 ok=True firstInstall 2026-10-22 10:37:54 -> 2026-10-22 10:37:54
+2026-10-24T20:21:18.8195913+08:00 path-C run-3 verify225 ok=True verify224 ok=True
+2026-10-24T20:21:18.8439140+08:00 runs=9 failed=0
