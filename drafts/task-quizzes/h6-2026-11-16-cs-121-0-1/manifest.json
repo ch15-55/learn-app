@@ -1,0 +1,137 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:cs-121#0#1",
+  "assessmentId": "assess-h6:cs-121#0#1-v1",
+  "nodeId": "cs-121",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 续补 20 份基础缺卷轮，第二轮）：按单元 cs-121「3.6 局域网 · 讲解p87–99，习题p100起」的真实投影范围（3.6 局域网 · 讲解p87–99，习题p100起 · 第2/2步）出满五题，覆盖 G1–G3；本步比同节点第 1 步更深，不与第 1 步换皮；答案逐题独立推导，并在 build/foundation-next20b-20261024/recompute_batch20.py 里现场复算。",
+  "scope": {
+    "fingerprint": "760497e86d32",
+    "scopeVersion": "v1",
+    "taskDate": "2026-11-16",
+    "taskMinutes": 50,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次原文是「基础续」，但 TaskScopes.roundOf 只把「提高/真题/模考」判为二轮，其余（含本单元的「基础续」）一律归入基础，所以 taskKind 登记为「基础」。"
+  },
+  "book": {
+    "title": "王道《2027年计算机网络考研复习指导》",
+    "volume": "基础",
+    "editionNote": "以用户实际购入版本为准；本稿自编，未核实任何教材版次、章节划分与页码",
+    "chapter": "计算机网络 → 3.6 局域网 · 讲解p87–99，习题p100起",
+    "section": "3.6 局域网 · 讲解p87–99，习题p100起",
+    "exercisesScope": "本任务只读/只做范围由排程材料写明；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "能说清交换机的自学习过程与地址表项的建立"
+    },
+    {
+      "id": "G2",
+      "text": "知道交换机对已知单播、未知单播与广播的不同处理"
+    },
+    {
+      "id": "G3",
+      "text": "知道 VLAN 标签的代价与广播域的作用"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-11-16-cs-121-0-1-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照里没有该单元的任何已完成任务、掌握度或作答记录，不存在可援引的已学证据；按规范本稿为零融合，只测本单元范围内的知识。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-16-cs-121-0-1-q2",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-16-cs-121-0-1-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-16-cs-121-0-1-q4",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.5
+    },
+    {
+      "id": "h6-2026-11-16-cs-121-0-1-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G2",
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 8.5,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录里 net 的小节「3.6 局域网 · 讲解p87–99，习题p100起」与目标「以太网、MAC、交换表与VLAN」，以及本任务材料写明的只读/只做范围自编；不引用任何教材原文，不冒充原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立推导，交换机行为用小模型实跑。q1 按「只从源 MAC 学习」逐帧建表，A→B 学到 A、B→A 学到 B，共 2 条表项。q2 目的 MAC 不在表里时模型给出「除入端口外泛洪」。q3 由 802.1Q 标签 = TPID 2 B + TCI 2 B = 4 B，64 B 帧变 68 B。q4 广播地址 48 位全 1，六个字节全 FF。q5 逐条判定：每端口独立冲突域、隔离冲突域但不隔离广播域、VLAN 划分广播域三条成立；第四条用集线器只做比特复制（不查 MAC 表）证否。",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/foundation-next20b-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算记录见 build/foundation-next20b-20261024/recompute-report.json）：单选 4 题、多选 1 题；答案下标落在 [0, 1, 2]；逐题「正确项平均长 ÷ 错项平均长」为 [1.0, 1.067, 1.0, 0.375, 0.782]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本步的材料范围内，且比同节点第 1 步更深，不与第 1 步换皮。",
+    "unverifiedFacts": [
+      "单元小节名里的「讲解p…／习题p…起」来自课程目录里的计划文字，**具体页码未核实**，本卷题面与解析一律不引用页码",
+      "王道《2027年计算机网络考研复习指导》 的具体版次、章节划分与习题题号未核实，manifest 的 pageNumbers 留空；本卷题面只按课程目录写明的小节名与目标命题，不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；旧稿里登记的指纹是对**当时那次投影**算的，其 customSource 里的日期与时长此后已变，因此本卷指纹与旧稿不可直接比较；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "cs-120"
+}

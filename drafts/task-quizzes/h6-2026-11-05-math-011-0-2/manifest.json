@@ -1,0 +1,136 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:math-011#0#2",
+  "assessmentId": "assess-h6:math-011#0#2-v1",
+  "nodeId": "math-011",
+  "revision": 1,
+  "revisionNote": "首版（2026-10-24 续补 20 份基础缺卷轮，第二轮）：按单元 math-011「第1讲」的真实投影范围（第1讲 · 第3/3步）出满五题，覆盖 G1–G3；本步比同节点第 1 步更深，不与第 1 步换皮；答案逐题独立推导，并在 build/foundation-next20b-20261024/recompute_batch20.py 里现场复算。",
+  "scope": {
+    "fingerprint": "f9b8d34882c1",
+    "scopeVersion": "v1",
+    "taskDate": "2026-11-05",
+    "taskMinutes": 56,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文（当日只读/只做范围）",
+    "fingerprintNote": "轮次原文是「基础」，但 TaskScopes.roundOf 只把「提高/真题/模考」判为二轮，其余（含本单元的「基础」）一律归入基础，所以 taskKind 登记为「基础」。"
+  },
+  "book": {
+    "title": "张宇《基础30讲·高等数学分册》",
+    "volume": "基础",
+    "editionNote": "以用户实际购入版本为准；本稿自编，未核实任何教材版次、章节划分与页码",
+    "chapter": "高等数学 · 函数、极限与连续 → 第1讲",
+    "section": "第1讲",
+    "exercisesScope": "本任务只读/只做范围由排程材料写明；习题题号未核实，不指定",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "未核实具体页码，按规范留空，不编页码/题号"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "能把三角型极限变形到标准形式再算"
+    },
+    {
+      "id": "G2",
+      "text": "能把指数型（1 型 ∞ 型）极限变形到标准形式再算"
+    },
+    {
+      "id": "G3",
+      "text": "会处理含参与幂指型的极限，并知道标准形式的适用条件"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-11-05-math-011-0-2-q1",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：设备快照里没有该单元的任何已完成任务、掌握度或作答记录，不存在可援引的已学证据；按规范本稿为零融合，只测本单元范围内的知识。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-05-math-011-0-2-q2",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-05-math-011-0-2-q3",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-05-math-011-0-2-q4",
+      "type": "单选",
+      "mode": "计算",
+      "currentGoals": [
+        "G3"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    },
+    {
+      "id": "h6-2026-11-05-math-011-0-2-q5",
+      "type": "多选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "未融合：同第1题，无已学证据可用。",
+      "difficulty": 3,
+      "estimatedMinutes": 2.0
+    }
+  ],
+  "totalEstimatedMinutes": 10.0,
+  "source": {
+    "type": "自编",
+    "basis": "依据课程目录里 math 的小节「第1讲」与目标「三角型极限与指数型极限的标准形式」，以及本任务材料写明的只读/只做范围自编；不引用任何教材原文，不冒充原题或真题",
+    "materials": null
+  },
+  "independentReview": {
+    "method": "逐题独立推导，数值题用 Decimal 级精度在多点上数值校验。q1 由和差化积 cos x − cos 2x = 2 sin(3x/2) sin(x/2) 得商 → 3/2；核对 1/2 是漏掉 cos 2x 的二阶项、1 与 2 是系数取错。q2 取对数把 (1 + 2x)^{1/(3x)} 化为 exp(ln(1+2x)/(3x))，极限 e^{2/3}；核对 e³ 是把分母 3x 当成 x、e² 是漏掉指数里的 1/3、e^{1/3} 是底数系数算错。q3 取对数得 lim a·ln(1+x)/x = a，于是原式 = e^a，与 e² 比较得 a = 2；并说明 e² 是把待求系数与结果混同、2e 与 e^{2e} ≠ e²。q4 取对数 ln(sin x/x)/x²，由 sin x/x = 1 − x²/6 + o(x²) 得 −1/6，故极限 e^{−1/6}；核对 e^{1/6} 符号错、e^{−1/2} 系数错一倍、1 是误以为底数趋于 1 结果总为 1。q5 逐条判定：sin x < x < tan x 的夹逼给出三角型标准形式、ln(1+x)/x → 1 取指数给出指数型标准形式、lim u(x)·v(x) 存在时幂指型可化为 e^lim，三条成立；第四条用 |sin x/x| ≤ 1/x → 0 证否。",
+    "result": "五题答案与解析逐题独立推导后复核一致（复算脚本 build/foundation-next20b-20261024/recompute_batch20.py；本单元 5 题独立复算不一致 0，复算记录见 build/foundation-next20b-20261024/recompute-report.json）：单选 4 题、多选 1 题；答案下标落在 [0, 1, 2]；逐题「正确项平均长 ÷ 错项平均长」为 [1.0, 1.235, 0.6, 1.5, 1.006]，均不超过 1.6 的闸门；四选项互异、难度均为 2 或 3（中等及以上）；五题全部落在本单元本步的材料范围内，且比同节点第 1 步更深，不与第 1 步换皮。",
+    "unverifiedFacts": [
+      "张宇《基础30讲·高等数学分册》 的具体版次、章节划分与习题题号未核实，manifest 的 pageNumbers 留空；本卷题面只按课程目录写明的小节名与目标命题，不引用页码或原题",
+      "本卷为自编题稿，不冒充教材原题或历年真题",
+      "范围指纹按 sha256(taskId + 换行 + 投影 customSource 全文) 取前 12 位计算；旧稿里登记的指纹是对**当时那次投影**算的，其 customSource 里的日期与时长此后已变，因此本卷指纹与旧稿不可直接比较；该字段只作来源证据，运行时的绑卷按单元身份匹配，不读这个值"
+    ]
+  },
+  "prewritten": true,
+  "prewrittenNote": "本单元落位日期由计划决定，范围以投影的 customSource 为准；当日实际材料与本范围不一致时须更新 scope.fingerprint 与 revision 后再用",
+  "binding": {
+    "retakeRule": "同一任务重做为新 attempt，仍用本 assessment 原 5 题，不算新首测",
+    "optionShuffleRule": "若接入方打乱选项，须保存本次选项快照与选择身份，answers 下标按快照换算",
+    "revisionRule": "仅改计划时间/日期且范围未变不另写题稿；任务材料、小节、目标改变时更新 scope.fingerprint 与 revision，不静默复用",
+    "historyRule": "纠正事实错误时保留修订关系，不篡改历史作答中的旧题快照"
+  },
+  "depends": "math-010"
+}

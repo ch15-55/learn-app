@@ -76,8 +76,21 @@ EXTRA_TARGETS = ["requirements/evidence/1.7.12-quiz-coverage.json",
 # math-057#0#1、cs-119#0#1、math-011#0#1、math-049#0#1、cs-083#0#1、math-012#0#1、
 # math-050#0#1、math-058#0#1、cs-098#0#1、math-013#0#1、math-059#0#1、cs-084#0#1、
 # cs-112#0#1、cs-120#0#1。清单与逐卷身份见 requirements/foundation-next20-20261023/。
-EXAM_H6_PAPERS = 411
-EXAM_H6_QUESTIONS = 2055
+#
+# 考研卷 411 → 431、2,055 → 2,155（2026-10-24 续补 20 份基础缺卷轮，批次 foundation-next20b-20261024）：
+# 新增 20 份五题卷（100 题），单元同样取自 2026-10-22 固定投影快照下**按实际任务日期最早**
+# 的 20 个可核实且尚无卷的基础单元（每节点最多取一份、前置步已有卷、不跨节借卷、
+# 排除无真实词表/篇目的 english 单元）：
+# cs-118#1#1、cs-097#1#1、math-010#0#2、cs-119#1#1、math-011#0#2、math-050#0#2、
+# cs-098#1#1、math-012#0#2、math-014#0#1、math-051#0#1、math-052#0#1、math-060#0#1、
+# cs-085#0#1、cs-100#0#1、cs-120#1#1、math-015#0#1、cs-113#0#1、cs-121#0#1、
+# math-016#0#1、math-053#0#1。清单与逐卷身份见 requirements/foundation-next20b-20261024/。
+#
+# 计数来源：411 = 2026-10-23 那轮收盘时的考研卷数（391 + 20），本轮 411 + 20 = 431；
+# 题数同理，2,055 = 1,955 + 100，本轮 2,055 + 100 = 2,155。
+# 周末卷的期望值仍由内容源实际清点得出（不写死），阈值未放宽。
+EXAM_H6_PAPERS = 431
+EXAM_H6_QUESTIONS = 2155
 R6_PAPERS = 25
 R6_QUESTIONS = 125
 WEEKEND_CONTENT = ROOT / "drafts" / "task-quizzes" / "_weekend_content"
