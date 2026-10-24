@@ -66,12 +66,21 @@
 
 ## 四、本轮自己留下的欠账
 
+- **设备验收链路在播种前加了一步 `pm clear`**（`build/foundation-next20-20261023/run-device-acceptance-224.ps1`）。
+  原因：第一次完整验收里两条「升级读回」用例偶发读不到播种夹具（详见 `handoff.md` §8.5），
+  逐步拉库证明**产品没有删这些数据**，是上一轮套件留下的进程/WAL 状态造成的读不到。
+  影响范围要说清楚：**清库发生在播种之前**；播种与覆盖升级之间**仍然没有卸载、没有清库**，
+  所以「覆盖升级不丢数据」这条结论的语义没有变。
 - `tools/finalize_224_release.py` 只收口 `dist/`，**没有**替你更新 `VERSIONING.md` 与 `README.md`；
   那两处的正式包段是本轮人工按实际产物填的。
-- 临时诊断探针（`Next20QuizSubmitDiagnosisTest.kt`、`QuizSubmitDiagProbeTest.kt`）已删掉，
-  **没有**留在主干上；它们的输出留在 `build/foundation-next20-20261023/validation-2.0.24/` 里。
+- 临时诊断探针（`Next20QuizSubmitDiagnosisTest.kt`、`QuizSubmitDiagProbeTest.kt`、
+  `UpgradeWipeDiagnosisTest.kt`）已删掉，**没有**留在主干上；
+  它们的输出留在 `build/foundation-next20-20261023/validation-2.0.24/` 与 `repro/` 里。
 - 设备验收期间为定位「提交测验不可点」而打的诊断（界面语义树、草稿、busy）留在
   `build/foundation-next20-20261023/validation-2.0.24/`，在 gitignored 的 `build/` 内，**不影响交付**。
+- **升级读回那次偶发失败没有复现**：按同样步骤连续重跑 3 次都通过。
+  这条「读不到」的成因**仍然没有定论**，只排除了「产品删数据」和「固定步骤必现」这两种。
+  下轮接着做升级链路时，建议先在播种后加一次主库落盘核对再升级。
 
 ---
 
