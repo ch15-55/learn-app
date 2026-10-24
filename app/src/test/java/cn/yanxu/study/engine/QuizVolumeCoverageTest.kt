@@ -42,12 +42,14 @@ class QuizVolumeCoverageTest {
      * （新增 10 卷 × 5 题，单元见 tools/rebuild_assets.py EXAM_H6_PAPERS 的来源说明）。
      * 2026-10-23 续补轮再补齐 20 个基础缺卷单元后为 **123 / 86**
      * （再新增 20 卷 × 5 题，单元清单同上 EXAM_H6_PAPERS 来源说明）。
+     * 2026-10-24 续补轮（批次 foundation-next20b-20261024）再补齐 20 个基础缺卷单元后为 **103 / 86**
+     * （再新增 20 卷 × 5 题，单元清单见 tools/rebuild_assets.py EXAM_H6_PAPERS 的来源说明）。
      * 补齐一批就下调一档；任何回退（卷被删、单元身份漂移）都会让本用例失败。
      */
-    private val knownMissingFoundation = 123
+    private val knownMissingFoundation = 103
     private val knownMissingRoundTwo = 86
 
-    private val outDir = File("build/quiz-volume-coverage-20261023")
+    private val outDir = File("build/quiz-volume-coverage-20261024")
 
     private fun assetsDir(): File = File(requireNotNull(System.getProperty("yanxu.assets")))
 
@@ -192,7 +194,7 @@ class QuizVolumeCoverageTest {
             "同一基础单元 id 在计划里出现多次",
             detailByUnit.size, detailByUnit.keys.size
         )
-        val out = File("build/foundation-quiz-10-20261023")
+        val out = File("build/foundation-next20b-20261024")
         out.mkdirs()
         val rows = detailByUnit.entries.sortedBy { it.key }.joinToString(",\n") { (unit, task) ->
             """    { "unitId": "$unit", "taskId": "${task.id}", "nodeId": "${task.nodeId}", """ +
@@ -373,5 +375,103 @@ class QuizVolumeCoverageTest {
             assertNull("虚构身份 math-998#0 不该匹配到任何卷", catalog.match(fakeScope, sampleTask))
         }
         println("[绑定] 虚构身份 math-998#0 被拒绝")
+    }
+
+    /**
+     * 2026-10-24 续补轮（批次 foundation-next20b-20261024）新增：本轮 20 份基础缺卷
+     * **逐一核对能真正绑上**，并核对**虚构身份**与**错节身份**都被拒。
+     *
+     * 与前两批同一套真实三步：投影出这个单元的任务 → `TaskScopes.of` 解析范围 →
+     * `HorizonQuizCatalog.match` 匹配，并且必须拿到那 5 道题、每题都覆盖当前内容。
+     * 任何一个单元匹配不到都要报出单元 id 与原因，不能只报一个总数。
+     */
+    @Test fun foundationNext20bBatchBindThroughTheNormalMatchPath() {
+        val batch = listOf(
+            "cs-118#1#1", "cs-097#1#1", "math-010#0#2", "cs-119#1#1", "math-011#0#2",
+            "math-050#0#2", "cs-098#1#1", "math-012#0#2", "math-014#0#1", "math-051#0#1",
+            "math-052#0#1", "math-060#0#1", "cs-085#0#1", "cs-100#0#1", "cs-120#1#1",
+            "math-015#0#1", "cs-113#0#1", "cs-121#0#1", "math-016#0#1", "math-053#0#1"
+        )
+        val projection = FoundationHorizon.project(baseline(), from)
+        val snapshot = baseline()
+        val catalog = HorizonQuizCatalog.parse(
+            File(assetsDir(), "horizon_task_quizzes.json").readText()
+        )
+        val byUnit = projection.tasks
+            .filter { FoundationHorizon.isFoundationRound(it.kind) }
+            .associateBy { FoundationHorizon.sourceField(it.customSource, "单元") }
+
+        assertEquals("这一批应当正好 20 个单元", 20, batch.size)
+        assertEquals("这一批的单元 id 不能重复", 20, batch.distinct().size)
+        val unbound = mutableListOf<String>()
+        val bound = mutableListOf<String>()
+        batch.forEach { unit ->
+            val task = byUnit[unit]
+            if (task == null) {
+                unbound += "$unit：这一轮根本没排进计划"
+                return@forEach
+            }
+            val scope = TaskScopes.of(snapshot, task)
+            if (scope == null) {
+                unbound += "$unit：范围解析失败（no_scope）"
+                return@forEach
+            }
+            if (scope.unitId != unit) {
+                unbound += "$unit：解析出的单元是 ${scope.unitId}，与申报不一致"
+                return@forEach
+            }
+            val paper = catalog.match(scope, task)
+            if (paper == null) {
+                unbound += "$unit：资产里没有匹配的卷（round=${scope.round}）"
+                return@forEach
+            }
+            if (paper.questions.size != 5) {
+                unbound += "$unit：匹配到的卷只有 ${paper.questions.size} 题"
+                return@forEach
+            }
+            if (paper.questions.any { it.coversCurrent != true }) {
+                unbound += "$unit：匹配到的卷里有不覆盖当前内容的题"
+                return@forEach
+            }
+            if (paper.questions.map { it.id }.distinct().size != 5) {
+                unbound += "$unit：匹配到的卷里题号重复"
+                return@forEach
+            }
+            if (paper.taskId != "h6:$unit") {
+                unbound += "$unit：匹配到的卷 taskId 是 ${paper.taskId}"
+                return@forEach
+            }
+            bound += "$unit → ${paper.taskId}（${paper.kind}，${paper.questions.size} 题）"
+        }
+        bound.forEach { println("[绑定] $it") }
+        assertEquals("以下单元没能通过正常入口绑上：", emptyList<String>(), unbound)
+        assertEquals("绑定成功的单元数不对", 20, bound.size)
+
+        // 这 20 份卷在资产里各出现一次、每份正好 5 题
+        val newPapers = catalog.papers.filter { paper -> batch.any { paper.unitId == it } }
+        assertEquals("资产里这批卷的份数不对", 20, newPapers.size)
+        newPapers.forEach { paper ->
+            assertEquals("${paper.unitId} 的题数不对", 5, paper.questions.size)
+            assertEquals("${paper.unitId} 的 taskId 必须是 h6:<unitId>",
+                "h6:${paper.unitId}", paper.taskId)
+        }
+
+        // 反例身份：虚构节点（math-998#0）与错节（math-006#0#99）都必须被拒。
+        // 范围解析层拒掉、或匹配层拒掉，都算「被拒」；两层都没拒住才算失败。
+        fun rejected(fakeUnit: String, templateUnit: String): String {
+            val template = byUnit[templateUnit]
+                ?: throw AssertionError("$fakeUnit：模板单元 $templateUnit 这一轮没排进计划，反例造不出来")
+            val fakeTask = template.copy(
+                id = "h6:$fakeUnit",
+                nodeId = fakeUnit.substringBefore('#'),
+                customSource = template.customSource.replace("单元：$templateUnit", "单元：$fakeUnit")
+            )
+            val fakeScope = TaskScopes.of(snapshot, fakeTask)
+                ?: return "$fakeUnit：在范围解析层就被拒绝（no_scope）"
+            assertNull("虚构/错节身份 $fakeUnit 不该匹配到任何卷", catalog.match(fakeScope, fakeTask))
+            return "$fakeUnit：在卷匹配层被拒绝"
+        }
+        println("[绑定] 虚构身份 ${rejected("math-998#0", "math-010#0#2")}")
+        println("[绑定] 错节身份 ${rejected("math-006#0#99", "math-006#0#1")}")
     }
 }
