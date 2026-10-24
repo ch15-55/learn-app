@@ -301,7 +301,6 @@ import androidx.activity.result.contract.ActivityResultContracts
                 if(allocation.isNotEmpty())Text(allocation,style=MaterialTheme.typography.bodySmall)
                 Text("未来安排会根据真实掌握情况重算，前置知识未达标时先补基础。休息和上课不计入备考时长。",style=MaterialTheme.typography.bodySmall)
             }
-            if(planned<target)Text(if(s.availability.any{it.dayOfWeek==date.dayOfWeek.value && it.rest})"这一天设为休息日，不补塞任务。" else "少排 ${target-planned} 分钟：剩余连续时段或可接续内容不足。可调整学习窗口后重排。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             if(planned>target)Text("保留的学习记录或手动任务超过目标，请按精力调整；不会自动加量。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             OutlinedButton({

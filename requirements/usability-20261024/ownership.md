@@ -11,6 +11,6 @@
 | requirements/usability-20261024/ | 本线 | 核查结果、交接与待验项 |
 | build/usability-20261024/ | 本线 | 构建槽、日志、截图与临时证据，不提交 |
 
-两产品文件无现有diff，旧登记为已收口中心/日常线；本轮用户要求继续找交互问题，接手上述局部。其他线正在收口2.0.24，StudyTimerService/StudyViewModel/题稿/资产/发行文件均不改、不代提；不使用emulator-5782。上轮Components/Navigation等本线补丁已备份，当前不改。无新相关已有修改需checkpoint。正式版身份以VERSIONING为准，源码补丁待统一集成，不自行发版。
+开工TodayScreen/TaskScreen无现有diff，旧登记为已收口中心/日常线；本轮用户要求继续找交互问题，接手上述局部。其他线正在收口2.0.24，StudyTimerService/StudyViewModel/题稿/资产/发行文件均不改、不代提；不使用emulator-5782。Components既有subjectNames及Navigation等本线补丁已备份，当前只新增上表范围。无新相关已有修改需checkpoint。正式版身份以VERSIONING为准，源码补丁待统一集成，不自行发版。
 
 2026-10-24截图复核补记：TodayScreen额外移除“少排N分钟”前台缺口提示，遵守AGENTS不展示排不下缺口的要求；不改变排程或内部统计。Components仅新增TaskCard文案去重；subjectNames仍保留上轮已备份原值。

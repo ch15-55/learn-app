@@ -106,7 +106,7 @@ fun parseClock(value: String, allowEndOfDay: Boolean=false): Int {
                 Icon(Icons.AutoMirrored.Outlined.ArrowForward,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.primary)
             }
             val phase=when{done->"已完成";t.status=="未开始" && t.steps==0->"未开始";t.steps!=0->"专注中";else->"待收尾"}
-            Text("$phase · ${assignment?.let{clock(it.startMinute)+"–"+clock(it.endMinute)} ?: "待安排"} · ${t.status}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(listOf(phase,assignment?.let{clock(it.startMinute)+"–"+clock(it.endMinute)} ?: "待安排",t.status).distinct().joinToString(" · "),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             if(s.isCarried(t))Text(if(assignment==null)"顺延待安排 · 不额外加量" else "上次未完成 · 优先续学",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
             if(t.customSource.startsWith("书籍：")) {
                 val material=StudyMaterials.fields(t.customSource)
