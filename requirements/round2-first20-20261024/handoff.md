@@ -162,7 +162,7 @@
 | 难度下限（仓库现有） | `python tools/check_h6_difficulty_floor.py` | tasks=513 questions=2565 **violations=0** |
 | 答案键/解析一致（仓库现有） | `python tools/check_answer_key_alignment.py --paths=<本批20份>` | 扫描 **100** 道，错误 **0**、提示 **0** |
 | 错项具体错因（仓库现有） | `python tools/check_option_explanations.py` | 全量 663 单元 / 10,752 错项，失败 11 道；**本批命中 0**（11 道全是存量他人稿，本轮未动） |
-| 答案/审校一致性（仓库现有） | `python tools/check_quiz_review_consistency.py` | 失败合计 **0**（G6 跟踪的已跟踪源稿数待本批入库后复跑） |
+| 答案/审校一致性（仓库现有） | `python tools/check_quiz_review_consistency.py` | 失败合计 **0**（G6 显示「已跟踪源稿 493 份」是因为本轮用**独立索引**提交，共享索引里还没有这 20 个目录；中心合并后复跑应为 513 份） |
 
 本批质量闸门覆盖：四选项互异且非空、答案下标合法且无重复、难度全部 ≥2（中等及以上）、
 单选 1 项 / 多选 ≥2 项、**选项长度比（正确项平均长 ÷ 错项平均长）全部 ≤1.6**、
@@ -253,3 +253,36 @@
    `cs-127#r2#1#0`、`cs-127#r2#2#0`、`cs-127#r2#3#0`）；
    再往后（第 22 名起）大量是「第 N 讲」泛化小节与旧格式 `math-0XX#r2`，
    **材料不可核实**，要出题得先补材料或另立口径。
+
+---
+
+## 10. 分支、提交与推送
+
+| 项 | 值 |
+|---|---|
+| 分支 | `task/round2-first20-20261024` |
+| 基点 | `2405fea8b923003215416a5d6d0ca65947820b5b`（= `origin/task/foundation-next20b-20261024`） |
+| 提交 1（20 份三件套，60 个文件） | `4b5bcab1a1d8056c1b314bbe9b6da1d5eefb258e` |
+| 提交 2（需求、清单、交接，3 个文件） | `0c97b14a607beae1648475dfbb91594b854e6f20` |
+| 远端 | `refs/heads/task/round2-first20-20261024` = `0c97b14a607beae1648475dfbb91594b854e6f20`（**本地与远端 SHA 一致**） |
+| 相对基点新增 | 63 个文件（60 题稿 + 3 需求文档），**没有**碰 `app/`、`VERSIONING.md`、`README.md`、`dist/`、`requirements/evidence/` |
+| 推送 | 成功（`git push origin task/round2-first20-20261024`），未推 main |
+
+### 10.1 交付前的最后一轮核对（`build/round2-first20-20261024/final_verify.py` 实跑）
+
+| 项 | 结果 |
+|---|---|
+| 磁盘现文 vs 远端分支提交树 | 比对 **63** 个文件（CRLF→LF 归一化后），**不一致 0** |
+| 共享索引暂存文件数 | **0**（本轮用的是独立索引，没动共享索引） |
+| 独立复算 | 已复算 **100** 题，不一致 **0**，复算异常 **0** |
+| 本批质量闸门 | 受检 20 份 / 100 题，问题 **0** |
+| `check_h6_difficulty_floor` | tasks=513 questions=2565 **violations=0** |
+| `check_quiz_review_consistency` | 失败合计 **0** |
+| `check_answer_key_alignment`（本批 100 题） | 错误 **0**、提示 **0** |
+| `check_option_explanations`（全量 663 单元） | 失败 10 道，**本批命中 0**（10 道全是存量他人稿，本轮未动） |
+| `check_repository_hygiene`（共享工作区） | 唯一错误是 `source version differs from VERSIONING.md`：**另一条线**把 `app/build.gradle.kts` 升到 2.0.25/code 68 而 `VERSIONING.md` 还没成对更新。**本分支提交树上的同一判定为 0 错误**（`verify_hygiene_scope.py` 实跑），且本轮分支相对基点对 `app/`、`VERSIONING.md`、`README.md`、`dist/` 的改动数都是 **0**。按「不改发行线文件凑通过」的纪律，本轮**没有**去动这两个文件。 |
+| `git_backup_check.py` | 对本轮的临时索引实跑：`files=69 bytes=579122 problems=0`（两次提交前都跑过） |
+
+> 「63 个文件」与「69 files」两个数字口径不同：前者是**相对基点新增**的文件数，
+> 后者是临时索引里**与共享 HEAD 有差异**的文件数（含另一条线那 6 个文件）。
+> 两次提交的实际内容由提交脚本的「只含请求路径」核对把关：分别为 **60** 与 **3** 个文件。
