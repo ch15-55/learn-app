@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
@@ -156,7 +157,7 @@ import kotlinx.coroutines.launch
                 val teaching=material["教学正文"].orEmpty()
                 Text("本步动作",style=MaterialTheme.typography.titleMedium)
                 if(read.isNotBlank())Text(read)
-                if(teaching.isNotBlank())Text(teaching,style=MaterialTheme.typography.bodyMedium)
+                if(teaching.isNotBlank())SelectionContainer { Text(teaching,style=MaterialTheme.typography.bodyMedium) }
                 if(practice.isNotBlank())Text(practice)
                 if(read.isBlank() && practice.isBlank())Text(guide.output,style=MaterialTheme.typography.bodyMedium,maxLines=if(shortScreen)3 else 8)
                 if(task.minutes<15)Text("这是旧计划或手动安排的小任务；可先调整为至少15分钟，再完成材料与五题小测。",style=MaterialTheme.typography.bodySmall)
@@ -292,7 +293,9 @@ import kotlinx.coroutines.launch
                 Row { TextButton({wrongImageId=img.id;showWrong=true}){Text("加入错题本")};TextButton({deletingId=img.id}){Text("删除附件")} }
             }
         }
-        item { Section("记录练习结果") {
+        item { MainlinePanel(vm,s,task,onOpenTask) }
+        // 快捷入口滚向最后一项：收尾表单必须放在最后，从标题与独立程度开始填写。
+        item(key="task-result") { Section("记录练习结果") {
             if(task.status in listOf("已完成","等待复习"))MotivationPanel(vm)
             val quiz=s.attempts.filter{it.taskId==id && it.mode in setOf("知识点小测","应用小测")}.maxByOrNull{vm.repo.quizResult(it)?.submittedAt ?: 0}
             LaunchedEffect(quiz?.id){quiz?.let{accuracy=it.accuracy.toFloat();independent=it.independence}}
@@ -332,7 +335,6 @@ import kotlinx.coroutines.launch
             if(!task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("已保留记录，按额度续学"){vm.repo.defer(task)}}){Text(if(LocalDate.parse(task.date)>LocalDate.now())"顺延至${LocalDate.parse(task.date).plusDays(1)}" else "延期至明天")}
             if(task.status=="未开始" && !s.hasWork(task))TextButton({deleteTask=true}){Text("删除未开始的任务")}
         } }
-        item { MainlinePanel(vm,s,task,onOpenTask) }
       }
       Surface(color=MaterialTheme.colorScheme.surfaceContainerLow,shadowElevation=2.dp) {
           Row(Modifier.fillMaxWidth().padding(16.dp,12.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)) {

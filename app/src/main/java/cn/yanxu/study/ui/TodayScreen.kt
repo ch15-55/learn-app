@@ -7,6 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.*
@@ -32,6 +33,7 @@ import cn.yanxu.study.engine.ExamFocusMode
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import kotlinx.coroutines.launch
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 
@@ -43,6 +45,8 @@ import androidx.activity.result.contract.ActivityResultContracts
     var lastToday by rememberSaveable{mutableStateOf(today)}
     LaunchedEffect(today){if(dateText==lastToday)dateText=today;lastToday=today}
     var filter by rememberSaveable { mutableIntStateOf(0) }
+    val listState=rememberLazyListState()
+    val scope=rememberCoroutineScope()
     var timetablePreview by rememberSaveable { mutableStateOf(false) }
     var programEdit by remember { mutableStateOf(false) }
     var replanPreview by remember { mutableStateOf<String?>(null) }
@@ -64,12 +68,13 @@ import androidx.activity.result.contract.ActivityResultContracts
     val runningToday=if(date==LocalDate.now())active.firstOrNull{it.id==timerTask && !it.finished()} else null
     val nextTask=runningToday ?: active.firstOrNull{!it.finished()}
     val resume=s.resumeCard(dateText,timerTask)
-    val visibleTasks=tasks.filter{it.id!=nextTask?.id}.filter{when(filter){1->it.status !in listOf("已完成","等待复习","已延期");2->it.status in listOf("已完成","等待复习");else->true}}
+    // 全部视图用焦点卡去重；筛选清单仍应包含当前任务，不能把唯一待办筛成空态。
+    val visibleTasks=tasks.filter{filter!=0 || it.id!=nextTask?.id}.filter{when(filter){1->it.status !in listOf("已完成","等待复习","已延期");2->it.status in listOf("已完成","等待复习");else->true}}
     val days=ChronoUnit.DAYS.between(LocalDate.now(),LocalDate.parse(s.goal.examDate))
     val conf=androidx.compose.ui.platform.LocalConfiguration.current
     // 大字号或横屏时压缩头部，保证第一个任务仍在首屏可见。
     val compact=conf.screenHeightDp<520 || conf.fontScale>=1.25f
-    LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(if(compact)16.dp else 24.dp),verticalArrangement=Arrangement.spacedBy(if(compact)12.dp else 18.dp)) {
+    LazyColumn(Modifier.fillMaxSize(),state=listState,contentPadding=PaddingValues(if(compact)16.dp else 24.dp),verticalArrangement=Arrangement.spacedBy(if(compact)12.dp else 18.dp)) {
         item {
             if(compact){
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
@@ -230,14 +235,21 @@ import androidx.activity.result.contract.ActivityResultContracts
         if(timerTask!=null && timerTask!=nextTask?.id)item {
             Button({open(timerTask!!)},Modifier.fillMaxWidth()){Text("返回正在学习的任务")}
         }
-        item {
+        item(key="task-filter") {
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
                 Text("学习清单",style=MaterialTheme.typography.titleLarge)
                 Text("${active.size} 项安排",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                 listOf("全部","未完成","已完成").forEachIndexed { i,label->
-                    FilterChip(filter==i,{filter=i},label={Text(label)},leadingIcon=if(i==2)({Icon(Icons.Outlined.CheckCircle,null,Modifier.size(16.dp))}) else null)
+                    FilterChip(filter==i,{
+                        if(filter!=i){
+                            val anchor=listState.layoutInfo.visibleItemsInfo.firstOrNull{it.key=="task-filter"}?.index
+                            filter=i
+                            // 切换后先露出结果，不把新增任务留在屏幕下方让用户再找。
+                            if(anchor!=null)scope.launch{listState.animateScrollToItem(anchor)}
+                        }
+                    },label={Text(label)},leadingIcon=if(i==2)({Icon(Icons.Outlined.CheckCircle,null,Modifier.size(16.dp))}) else null)
                 }
             }
         }
@@ -266,7 +278,7 @@ import androidx.activity.result.contract.ActivityResultContracts
             if(nextTask!=null && filter==0)TextButton({open(nextTask!!.id)}){Text("回到当前任务")}
             if(filter!=0)TextButton({filter=0}){Text("查看全部任务")}
         } }
-        visibleTasks.filterNot{it.id==nextTask?.id}.groupBy{task->s.assignments.find{it.taskId==task.id}?.startMinute?.let{when{it<720->"上午";it<1080->"下午";else->"晚上"}} ?: "待安排"}.forEach{(part,group)->
+        visibleTasks.groupBy{task->s.assignments.find{it.taskId==task.id}?.startMinute?.let{when{it<720->"上午";it<1080->"下午";else->"晚上"}} ?: "待安排"}.forEach{(part,group)->
             item { Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                 Text(part,style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.primary)
                 HorizontalDivider(Modifier.weight(1f),color=MaterialTheme.colorScheme.outlineVariant)
@@ -289,7 +301,6 @@ import androidx.activity.result.contract.ActivityResultContracts
                 if(allocation.isNotEmpty())Text(allocation,style=MaterialTheme.typography.bodySmall)
                 Text("未来安排会根据真实掌握情况重算，前置知识未达标时先补基础。休息和上课不计入备考时长。",style=MaterialTheme.typography.bodySmall)
             }
-            if(planned<target)Text(if(s.availability.any{it.dayOfWeek==date.dayOfWeek.value && it.rest})"这一天设为休息日，不补塞任务。" else "少排 ${target-planned} 分钟：剩余连续时段或可接续内容不足。可调整学习窗口后重排。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             if(planned>target)Text("保留的学习记录或手动任务超过目标，请按精力调整；不会自动加量。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             OutlinedButton({
