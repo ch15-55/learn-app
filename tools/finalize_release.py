@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""收口 2.0.24：把本轮**真实产物**与**实测结果**写进 dist/manifest.json。
+"""发行收口：把本轮**真实产物**与**实测结果**写进 dist/manifest.json。
 
 与 2.0.23 那份（tools/finalize_223_release.py）同一套口径，数字全部从实际产物与实际输出取：
 - APK 的 SHA-256 / 字节数 / 包内版本 / 签名证书摘要（aapt2 + apksigner）
@@ -12,7 +12,8 @@
   **有差异就如实写进发行清单**，不写「0 差异」这种没发生的事
 
 用法（在构建、设备验收之后）：
-    python tools/finalize_224_release.py --apk <app-release.apk> \
+    python tools/finalize_release.py --version <版本> --version-code <code> --round <批次> \
+        --apk <app-release.apk> \
         --build-root <buildRoot> --source-commit <sha> \
         --unit-report <buildRoot>/app/test-results/testDebugUnitTest \
         --lint-report <buildRoot>/app/reports/lint-results-debug.xml \
@@ -35,13 +36,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SDK = Path(r"F:\android-toolchain\sdk")
-VERSION = "2.0.24"
-VERSION_CODE = 67
-ROUND = "foundation-next20-20261023"
+# 默认值沿用 2.0.24 那次收口；实际发行用命令行参数指定。
+DEFAULT_VERSION = "2.0.24"
+DEFAULT_VERSION_CODE = 67
+DEFAULT_ROUND = "foundation-next20-20261023"
 CST = timezone(timedelta(hours=8))
 
 # 本轮续补的 20 个基础缺卷单元（按 2026-10-22 投影的排程日期取的可核实单元）
-BATCH_UNITS = [
+DEFAULT_BATCH_UNITS = [
     "math-006#0#1", "math-008#0#1", "cs-097#0#1", "cs-118#0#1", "math-009#0#1",
     "math-010#0#1", "math-057#0#1", "cs-119#0#1", "math-011#0#1", "math-049#0#1",
     "cs-083#0#1", "math-012#0#1", "math-050#0#1", "math-058#0#1", "cs-098#0#1",
@@ -119,15 +121,39 @@ def lint_counts(path: Path) -> tuple[int, int, int]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--version", default=DEFAULT_VERSION, help="要收口的版本号（默认沿用上一版）")
+    ap.add_argument("--version-code", type=int, default=DEFAULT_VERSION_CODE, help="versionCode")
+    ap.add_argument("--round", default=DEFAULT_ROUND, help="本轮批次名（requirements/<批次>/…）")
+    ap.add_argument("--dist-root", default=str(ROOT / "dist"), help="发行清单与证据的输出根目录")
+    ap.add_argument("--batch-units", default=",".join(DEFAULT_BATCH_UNITS),
+                    help="本批接入的单元清单（逗号分隔）")
+    ap.add_argument("--round-note", default="",
+                    help="本轮做了什么的一句话，写进 provenance.includes")
     ap.add_argument("--apk", required=True)
     ap.add_argument("--build-root", required=True)
-    ap.add_argument("--source-commit", required=True)
+    ap.add_argument("--source-commit", required=True,
+                    help="构建输入的那次提交；提交不存在时必须拒绝收口")
     ap.add_argument("--unit-report", default="")
     ap.add_argument("--lint-report", default="")
     ap.add_argument("--device-evidence", required=True)
     ap.add_argument("--runner-log", default="",
                     help="设备验收脚本的运行日志（可选），会归档进 dist/validation/<版本>/")
     args = ap.parse_args()
+
+    VERSION = args.version
+    VERSION_CODE = args.version_code
+    ROUND = args.round
+    BATCH_UNITS = [u.strip() for u in args.batch_units.split(",") if u.strip()]
+    DIST_ROOT = Path(args.dist_root)
+    if not DIST_ROOT.is_absolute():
+        DIST_ROOT = ROOT / DIST_ROOT
+
+    # 来源提交必须真的存在：错提交会算出空指纹，却照样产出一份看起来齐全的清单。
+    chk = subprocess.run(["git", "rev-parse", "--verify", f"{args.source_commit}^{{commit}}"],
+                         cwd=ROOT, capture_output=True, text=True)
+    if chk.returncode != 0 or not chk.stdout.strip():
+        print(f"来源提交不存在或不可解析：{args.source_commit}", file=sys.stderr)
+        return 8
 
     apk = Path(args.apk)
     if not apk.exists():
@@ -203,7 +229,7 @@ def main() -> int:
         verify = {"commit": args.source_commit, "checked": 0, "mismatchCount": -1,
                   "mismatches": [{"path": "(无法解析 --verify-commit 输出)", "reason": verify_text[:200]}]}
 
-    dist = ROOT / "dist"
+    dist = DIST_ROOT
     dist.mkdir(exist_ok=True)
     for name in ("YanXu.apk", "YanXu-debug.apk"):
         shutil.copy2(apk, dist / name)
@@ -351,7 +377,7 @@ def main() -> int:
                 "（release_input_hash.py --verify-commit 的原始输出），不写「0 差异」这种没发生的事。",
         "sourceDescriptionComplete": True,
         "baseCommit": args.source_commit,
-        "baseCommitRole": "构建时的已提交产品源码状态：续补轮 20 份考研基础缺卷（100 题）接入资产 + 版本号 2.0.24 / 67。",
+        "baseCommitRole": f"构建时的已提交产品源码状态：本轮改动接入资产 + 版本号 {VERSION} / {VERSION_CODE}。",
         "builtAt": built_at,
         "uncommittedAtBuildTime": mismatches if mismatches else None,
         "uncommittedAtBuildTimeNote": (
@@ -378,8 +404,9 @@ def main() -> int:
         "questionAssetsChanged": True,
         "realModel": "本轮没有调用真实模型，没有生成请求",
         "includes": [
-            "续补轮 20 份考研基础缺卷共 100 题，按 2026-10-22 投影的排程日期取最靠前的 20 个可核实单元："
-            + "、".join(BATCH_UNITS),
+            f"本轮接入的 {len(BATCH_UNITS)} 个单元（每单元一份 5 题卷）："
+            + "、".join(BATCH_UNITS)
+            + (f"；{args.round_note}" if args.round_note else ""),
             "基础缺卷统计口径纠偏：权威单元集合改按投影台账 unitLedger 分类（剔除周末排课说明父节点等），"
             "粗筛 308 → 权威 306；与 tools/verify_schedule_balance.py 按完整单元集合对账 306/306、差集 0/0",
             "缺卷同口径复算：全部基础单元 306（已覆盖 183、还缺 123，复算前 143）、"
