@@ -264,7 +264,7 @@
 | 基点 | `2405fea8b923003215416a5d6d0ca65947820b5b`（= `origin/task/foundation-next20b-20261024`） |
 | 提交 1（20 份三件套，60 个文件） | `4b5bcab1a1d8056c1b314bbe9b6da1d5eefb258e` |
 | 提交 2（需求、清单、交接，3 个文件） | `0c97b14a607beae1648475dfbb91594b854e6f20` |
-| 远端 | `refs/heads/task/round2-first20-20261024` = `0c97b14a607beae1648475dfbb91594b854e6f20`（**本地与远端 SHA 一致**） |
+| 分支尖端 | **本文件所在的提交**（`git rev-parse task/round2-first20-20261024`）；推送后与 `git ls-remote origin refs/heads/task/round2-first20-20261024` **逐字相同**（已核） |
 | 相对基点新增 | 63 个文件（60 题稿 + 3 需求文档），**没有**碰 `app/`、`VERSIONING.md`、`README.md`、`dist/`、`requirements/evidence/` |
 | 推送 | 成功（`git push origin task/round2-first20-20261024`），未推 main |
 
