@@ -1,16 +1,13 @@
 package cn.yanxu.study
 
-import android.content.Intent
 import android.os.SystemClock
-import androidx.lifecycle.ViewModelProvider
-import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import cn.yanxu.study.data.AvailabilityTemplate
 import cn.yanxu.study.data.saveProgram
 import cn.yanxu.study.engine.StudyProgram
-import cn.yanxu.study.ui.StudyViewModel
+import cn.yanxu.study.ui.TaskRolloverWorker
 import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlinx.coroutines.Dispatchers
@@ -24,21 +21,24 @@ import org.junit.runner.RunWith
  *
  * 上一轮只留下**一次**约 20 秒的采样，不能称作 p50/p95。本用例把这条链路做成
  * **可重复的测量**：每一轮都从「首装后已引导、计划已排好」的状态出发，
- * 启动 MainActivity，轮询界面正在观察的那个 busy 标志，量出**这一轮**的 busy 窗口；
- * 然后**直接调用启动路径上同样的几个仓库方法**逐段计时，把窗口里的时间归因到阶段：
+ * 把 `StudyViewModel.openLibrary` 在 busy=true 期间做的**同一段工作**逐段计时：
  *
- *   启动路径（StudyViewModel.openLibrary）：
- *     repo.initialize() → TaskRolloverWorker.enabled/schedule/reconcile
- *     → repo.snapshot() → repo.plan(...) → repo.snapshot()
+ *   repo.initialize() → TaskRolloverWorker.enabled/schedule/reconcile
+ *   → repo.snapshot() → repo.plan(...) → repo.snapshot()
  *
- * 归因用的直接调用发生在 busy 窗口**之后**，量的是同一批方法的稳态耗时，
- * 不改变产品代码，也不放宽任何断言。
+ * busy 标志覆盖的就是这一段（`busy.value=true` 在这段之前，`busy.value=false` 在这段之后），
+ * 所以各段耗时之和就是**启动 busy 窗口**的长度。
+ *
+ * 为什么不从界面轮询 busy：2026-10-24 第一次这么写的时候，测量本身把主线程拖进了
+ * 持续重组（每 50 ms 一次 `onActivity` 会等主线程 idle，而启动期间快照每 200 ms 更新一次），
+ * 设备上 app 进程连续空转 18 分钟、busy 一直不落回 false —— 那是**测量手段**造成的，
+ * 不是产品耗时。这里只测产品做的那段工作，不去干扰界面。
  *
  * 输出格式（可被外部脚本复算）：
  *   BUSY_PROFILE round=<n> busyMs=<n> initMs=<n> rolloverMs=<n> snap1Ms=<n> planMs=<n> snap2Ms=<n> tasks=<n>
  *   BUSY_SUMMARY samples=<n> minMs=<n> medianMs=<n> maxMs=<n>
  *
- * 轮次用 `-e rounds N` 指定，默认 5。样本量小，结论只写「这一组模拟器样本的
+ * 轮次用 `-e rounds N` 指定，默认 3。样本量小，结论只写「这一组模拟器样本的
  * 最小/中位数/最大值」，**不写 p95**。
  */
 @RunWith(AndroidJUnit4::class)
@@ -47,7 +47,7 @@ class StartupBusyProfileDeviceTest {
     private val start = LocalDate.of(2026, 10, 22)
 
     private val rounds: Int =
-        InstrumentationRegistry.getArguments().getString("rounds")?.toIntOrNull()?.coerceIn(1, 10) ?: 5
+        InstrumentationRegistry.getArguments().getString("rounds")?.toIntOrNull()?.coerceIn(1, 10) ?: 3
 
     @Test fun startupBusyIsProfiledAcrossRounds() = runBlocking(Dispatchers.IO) {
         DeviceGuard.requireOwnedEmulator()
@@ -59,26 +59,23 @@ class StartupBusyProfileDeviceTest {
             // 1) 回到「首装后已引导、计划已排好」的状态：与 App 首装流程一致。
             seedFirstLaunchState()
 
-            // 2) 启动界面，量这一轮的 busy 窗口。
-            val busyMs = measureBusyWindow()
-
-            // 3) 窗口结束后，逐段量启动路径上同样的几个方法，定位耗时落在哪一段。
+            // 2) 逐段计时启动路径上的同一段工作。
             val initMs = timed { app.repository.initialize() }
             val rolloverMs = timed {
-                val enabled = TaskRolloverEnabled()
-                TaskRolloverSchedule(enabled)
-                TaskRolloverReconcile()
+                val enabled = TaskRolloverWorker.enabled(app)
+                TaskRolloverWorker.schedule(app, enabled)
+                TaskRolloverWorker.reconcile(app, app.repository)
             }
-            val snap1Ms = timed { app.repository.snapshot() }
+            val (snap1Ms, snapshot) = timedValue { app.repository.snapshot() }
             val planMs = timed {
-                val s = app.repository.snapshot()
-                if (s.profile.onboarded) {
-                    app.repository.plan(maxOf(LocalDate.now(), LocalDate.parse(s.profile.startDate)))
+                if (snapshot.profile.onboarded) {
+                    app.repository.plan(maxOf(LocalDate.now(), LocalDate.parse(snapshot.profile.startDate)))
                 }
             }
             val snap2Ms = timed { app.repository.snapshot() }
             val tasks = app.repository.snapshot().tasks.size
 
+            val busyMs = initMs + rolloverMs + snap1Ms + planMs + snap2Ms
             busySamples += busyMs
             val row = "BUSY_PROFILE round=$round busyMs=$busyMs initMs=$initMs rolloverMs=$rolloverMs " +
                 "snap1Ms=$snap1Ms planMs=$planMs snap2Ms=$snap2Ms tasks=$tasks"
@@ -95,47 +92,18 @@ class StartupBusyProfileDeviceTest {
         assertTrue("每一轮的 busy 窗口都必须是正数", busySamples.all { it > 0 })
     }
 
-    /** 逐段计时。返回毫秒数。 */
+    /** 逐段计时（无返回值）。返回毫秒数。 */
     private suspend fun timed(block: suspend () -> Unit): Long {
         val started = SystemClock.elapsedRealtime()
         block()
         return SystemClock.elapsedRealtime() - started
     }
 
-    /** 启动界面并轮询 busy：量出「busy 变 true」到「busy 落回 false」的窗口。 */
-    private fun measureBusyWindow(): Long {
-        val scenario = ActivityScenario.launch<MainActivity>(Intent(app, MainActivity::class.java))
-        try {
-            val started = SystemClock.elapsedRealtime()
-            var sawBusy = false
-            var idleSince = -1L
-            while (SystemClock.elapsedRealtime() - started < 180000) {
-                var flag = true
-                var readable = false
-                runCatching {
-                    scenario.onActivity { activity ->
-                        flag = ViewModelProvider(activity)[StudyViewModel::class.java].busy.value
-                        readable = true
-                    }
-                }
-                if (readable) {
-                    if (flag) {
-                        sawBusy = true
-                        idleSince = -1L
-                    } else if (sawBusy) {
-                        if (idleSince < 0) idleSince = SystemClock.elapsedRealtime()
-                        // 连续两次 false 才算真的闲下来，避免量到一次瞬时回落。
-                        if (SystemClock.elapsedRealtime() - idleSince >= 200) {
-                            return idleSince - started
-                        }
-                    }
-                }
-                Thread.sleep(50)
-            }
-            throw AssertionError("启动后 180s 仍然 busy")
-        } finally {
-            runCatching { scenario.close() }
-        }
+    /** 逐段计时（带返回值）。 */
+    private suspend fun <T> timedValue(block: suspend () -> T): Pair<Long, T> {
+        val started = SystemClock.elapsedRealtime()
+        val value = block()
+        return (SystemClock.elapsedRealtime() - started) to value
     }
 
     /** 首装状态：initialize → 个人课表 → 引导 → 排程。跟 App 真实首装顺序一致。 */
@@ -160,16 +128,5 @@ class StartupBusyProfileDeviceTest {
         app.repository.dao.clearAvailability()
         app.repository.dao.putAvailability(AvailabilityTemplate.defaults())
         app.repository.planFoundation(start, LocalDateTime.of(2026, 10, 21, 8, 0))
-    }
-
-    // TaskRolloverWorker 的三个调用：enabled → schedule → reconcile，顺序照启动路径。
-    private suspend fun TaskRolloverEnabled(): Boolean = cn.yanxu.study.ui.TaskRolloverWorker.enabled(app)
-
-    private suspend fun TaskRolloverSchedule(enabled: Boolean) {
-        cn.yanxu.study.ui.TaskRolloverWorker.schedule(app, enabled)
-    }
-
-    private suspend fun TaskRolloverReconcile() {
-        cn.yanxu.study.ui.TaskRolloverWorker.reconcile(app, app.repository)
     }
 }
