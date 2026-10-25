@@ -19,6 +19,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.geometry.Offset
@@ -132,21 +133,21 @@ import kotlinx.coroutines.launch
           IconButton(back){Icon(Icons.AutoMirrored.Outlined.ArrowBack,"返回")}
           Text(if(page=="photos")"照片与代码附件" else "学习任务",Modifier.padding(top=12.dp),style=MaterialTheme.typography.titleMedium)
       }
-      LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=list,contentPadding=PaddingValues(if(shortScreen)12.dp else 24.dp),verticalArrangement=Arrangement.spacedBy(if(shortScreen)10.dp else 18.dp)) {
+      LazyColumn(Modifier.weight(1f).fillMaxWidth(),state=list,contentPadding=PaddingValues(if(shortScreen)12.dp else 16.dp),verticalArrangement=Arrangement.spacedBy(if(shortScreen)8.dp else 12.dp)) {
         if(page=="learn") {
         // R03：首屏先给任务、本步动作和真实书册，再给紧凑的计时与管控状态。
         item(key="task-head"){
             val material=StudyMaterials.fields(task.customSource)
-            SurfaceCard {
+            SurfaceCard(contentPadding=14.dp) {
                 Text("${subjectNames[node.subjectId]} / ${node.chapter}",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                Text(task.title,style=if(shortScreen)MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,maxLines=2)
+                Text(task.title,style=MaterialTheme.typography.titleLarge)
                 Text(if(privacy)"${task.date} · 时长与状态已隐藏" else "${task.date} · ${task.minutes} 分钟 · ${task.status}",style=MaterialTheme.typography.bodyMedium)
                 val read=material["今天只读"].orEmpty()
                 val practice=material["今天只做"].orEmpty()
                 Text("本步动作",style=MaterialTheme.typography.titleMedium)
                 if(read.isNotBlank())Text(read)
                 if(practice.isNotBlank())Text(practice)
-                if(read.isBlank() && practice.isBlank())Text(guide.output,style=MaterialTheme.typography.bodyMedium,maxLines=if(shortScreen)3 else 8)
+                if(read.isBlank() && practice.isBlank())Text(guide.output,style=MaterialTheme.typography.bodyMedium)
                 val continuation=s.record<String>("continuation-note:$id")
                 if(task.minutes<15 || continuation!=null || !eligible){
                     Text(listOfNotNull(if(task.minutes<15)"时长少于15分钟" else null,if(continuation!=null)"有续学记录" else null,if(!eligible)"前置知识尚未达标" else null).joinToString(" · "),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.error)
@@ -158,6 +159,17 @@ import kotlinx.coroutines.launch
                 }
                 s.identity(task).parentId.takeIf{it.isNotBlank()}?.let{parent->TextButton({parentView=parent}){Text("查看上次学习记录")}}
             }
+        }
+        item { FocusStatusBar(vm,s,task,seconds,timer) }
+        item(key="task-quiz") {
+                // 小测仍直接组合；从首页“做5道题”进入时保留原始 initialOpen 契约。
+                Text("本步小测",style=MaterialTheme.typography.titleMedium)
+                Spacer(Modifier.height(8.dp))
+                TaskQuizPanel(vm,s,task,initialOpen=initialQuiz,onLeave={if(initialQuiz)back()},onQuizActive={quizActive=it},compactMissing=true){score,level->accuracy=score.toFloat();independent=level;scope.launch{list.animateScrollToItem((list.layoutInfo.totalItemsCount-1).coerceAtLeast(0))}}
+                val latest=s.attempts.filter{it.taskId==id && it.mode in setOf("知识点小测","应用小测")}.maxByOrNull{vm.repo.quizResult(it)?.submittedAt ?: 0}
+                if(latest!=null && !task.finished() && task.status!="已延期")Button({
+                    finishWaiver="已完成配套小测";finishAccuracy=latest.accuracy;finishIndependence=latest.independence;finishMode="基础";finishOpen=true
+                },enabled=eligible,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text("完成这一小步 · 小测${latest.accuracy}%",maxLines=1)}
         }
         item(key="task-material") {
                 // R04：有本地资料给独立全宽入口；没有时明确说明，不把纯文字伪装成可点。
@@ -172,17 +184,6 @@ import kotlinx.coroutines.launch
                     if(book.isNotBlank())Text("这本书没有随 App 内置副本；按纸书实际页码学习，书签在这里记录。",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                 } }
         }
-        item(key="task-quiz") {
-                // 小测仍直接组合；从首页“做5道题”进入时保留原始 initialOpen 契约。
-                Text("本步小测",style=MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(8.dp))
-                TaskQuizPanel(vm,s,task,initialOpen=initialQuiz,onLeave={if(initialQuiz)back()},onQuizActive={quizActive=it},compactMissing=true){score,level->accuracy=score.toFloat();independent=level;scope.launch{list.animateScrollToItem((list.layoutInfo.totalItemsCount-1).coerceAtLeast(0))}}
-                val latest=s.attempts.filter{it.taskId==id && it.mode in setOf("知识点小测","应用小测")}.maxByOrNull{vm.repo.quizResult(it)?.submittedAt ?: 0}
-                if(latest!=null && !task.finished() && task.status!="已延期")Button({
-                    finishWaiver="已完成配套小测";finishAccuracy=latest.accuracy;finishIndependence=latest.independence;finishMode="基础";finishOpen=true
-                },enabled=eligible,modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){Text("完成这一小步 · 小测${latest.accuracy}%",maxLines=1)}
-        }
-        item { FocusStatusBar(vm,s,task,seconds,timer) }
         if(task.kind=="整卷")item { PaperExamPanel(vm,s,task,seconds,timer) }
         item { BreakReminderBar(vm,s,task,seconds,timer==id) }
         s.mainline()?.takeIf{it.taskId!=task.id}?.let{mainline->item{
@@ -195,7 +196,7 @@ import kotlinx.coroutines.launch
         item { MistakeReminderCard(s,task,onOpenTask) }
         if(!task.finished() && !quizActive)item(key="task-motivation") { MotivationPanel(vm,runCatching{Voice.valueOf(s.motivationPreferences().start)}.getOrDefault(Voice.ENCOURAGEMENT),canSwitch=true) }
         item { SurfaceCard {
-            Text("学习辅助",style=MaterialTheme.typography.titleMedium)
+            DetailDisclosure("学习辅助 · 书签、AI 与工具") {
             EntryRow("task/"+RouteIds.encode(id)+"/bookmarks",title="书签与接着读的位置",onOpen=LocalEntryNavigation.current?.open ?: {})
             if(node.subjectId=="english")VocabCaptureCard(vm,s,task,node)
             TextButton(onClick={onAskAi(task.id)}){Text("问 AI · 带当前任务材料")}
@@ -213,6 +214,7 @@ import kotlinx.coroutines.launch
                 Text("对应知识：${node.objective}",style=MaterialTheme.typography.bodyMedium)
                 Text(guide.reason,style=MaterialTheme.typography.bodyMedium)
                 Text("前置：${prerequisites.joinToString("、"){it.title}.ifBlank{"无需额外前置知识"}}",style=MaterialTheme.typography.bodySmall)
+            }
             }
         } }
         item { Section("按步骤学扎实") {
@@ -326,7 +328,7 @@ import kotlinx.coroutines.launch
       }
         if(page=="learn") {
       Surface(color=MaterialTheme.colorScheme.surfaceContainerLow,shadowElevation=2.dp) {
-          Row(Modifier.fillMaxWidth().padding(16.dp,12.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+          Row(Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=if(shortScreen)4.dp else 8.dp),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
               val future=LocalDate.parse(task.date)>LocalDate.now()
               val finishedTask=task.finished() || task.status=="已延期"
               Button({
@@ -334,11 +336,11 @@ import kotlinx.coroutines.launch
                   else if(future)edit=true
                   else if(timer==id)vm.pauseTimer()
                   else vm.enterTaskForStudy(task)
-              },Modifier.weight(1f).heightIn(min=48.dp),enabled=eligible || finishedTask) {
-                  Text(if(task.finished())"查看记录" else if(task.status=="已延期")"顺延记录" else if(future)"调整安排" else if(timer==id)"暂停专注" else "开始专注",maxLines=1)
+              },Modifier.weight(1f).heightIn(min=48.dp).testTag("task-primary"),enabled=eligible || finishedTask) {
+                  Text(if(task.finished())"查看记录" else if(task.status=="已延期")"顺延记录" else if(future)"调整安排" else if(timer==id)"暂停计时" else "开始学习")
               }
-              if(task.finished())OutlinedButton({openPage("task/"+RouteIds.encode(id)+"/notes")},Modifier.weight(1f).heightIn(min=48.dp)){Text("保存笔记",maxLines=1)}
-              else OutlinedButton({scope.launch{list.animateScrollToItem((list.layoutInfo.totalItemsCount-1).coerceAtLeast(0))}},Modifier.weight(1f).heightIn(min=48.dp)){Text("填结果",maxLines=1)}
+              if(task.finished())OutlinedButton({openPage("task/"+RouteIds.encode(id)+"/notes")},Modifier.weight(1f).heightIn(min=48.dp)){Text("保存笔记")}
+              else OutlinedButton({scope.launch{list.animateScrollToItem((list.layoutInfo.totalItemsCount-1).coerceAtLeast(0))}},Modifier.weight(1f).heightIn(min=48.dp)){Text("填结果")}
           }
       }
         }

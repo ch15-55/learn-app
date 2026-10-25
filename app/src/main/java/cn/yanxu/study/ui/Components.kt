@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.TaskGuide
@@ -70,9 +71,9 @@ fun parseClock(value: String, allowEndOfDay: Boolean=false): Int {
         content()
     }
 }
-@Composable fun SurfaceCard(modifier: Modifier=Modifier,content: @Composable ColumnScope.()->Unit) {
+@Composable fun SurfaceCard(modifier: Modifier=Modifier,contentPadding: Dp=20.dp,content: @Composable ColumnScope.()->Unit) {
     Card(modifier.fillMaxWidth(),shape=RoundedCornerShape(24.dp),border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant.copy(alpha=.55f)),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow)) {
-        Column(Modifier.padding(20.dp),verticalArrangement=Arrangement.spacedBy(10.dp),content=content)
+        Column(Modifier.padding(contentPadding),verticalArrangement=Arrangement.spacedBy(10.dp),content=content)
     }
 }
 @Composable fun Choice(label: String,choices: List<String>,selected: Int,onSelect: (Int)->Unit) {

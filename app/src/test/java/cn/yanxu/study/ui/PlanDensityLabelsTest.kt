@@ -29,4 +29,12 @@ class PlanDensityLabelsTest {
         assertTrue(planTaskStatusLabels(task,assignment,QuizMiss.VOCAB_WAITING,false,day,0).contains("词汇材料待补充"))
         assertEquals(listOf("未开始"),planTaskStatusLabels(task,assignment,"answer",false,day,0))
     }
+    @Test fun currentSlotAndShortTaskAreDisplayOnly(){
+        assertFalse(planTaskStatusLabels(task,assignment,null,false,day,539).contains("当前时段"))
+        assertTrue(planTaskStatusLabels(task,assignment,null,false,day,540).contains("当前时段"))
+        assertFalse(planTaskStatusLabels(task,assignment,null,false,day,565).contains("当前时段"))
+        assertTrue(planTaskStatusLabels(task.copy(minutes=10),assignment,null,false,day,540).contains("时长少于15分钟"))
+        for(status in listOf("已完成","等待复习","已延期"))assertFalse(planTaskStatusLabels(task.copy(status=status),assignment,null,false,day,540).contains("当前时段"))
+        assertEquals("未开始",task.status)
+    }
 }

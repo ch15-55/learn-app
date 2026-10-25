@@ -39,17 +39,19 @@ import java.util.UUID
 
 @Composable fun PlanScreen(vm:StudyViewModel,s:StudySnapshot,onOpen:(String)->Unit,openQuiz:((String)->Unit)?=null,open:(String)->Unit) {
     Column(Modifier.fillMaxSize()) {
-        EntryHeader({Text("计划")})
-        EntryRow("plan/manage",summary="学习窗口、课表、知识树与重排",onOpen=onOpen)
+        Row(Modifier.fillMaxWidth().padding(horizontal=16.dp),verticalAlignment=Alignment.CenterVertically) {
+            Text("计划",Modifier.weight(1f),style=MaterialTheme.typography.titleLarge)
+            TextButton({onOpen("plan/manage")},Modifier.heightIn(min=48.dp).testTag("entry:plan/manage")){Text("计划管理")}
+        }
                 val today=LocalDate.now();val until=today.plusDays(14).toString()
                 val upcoming=s.tasks.filter{it.date>=today.toString() && it.date<until && s.shownInCurrentPlan(it)}.groupBy{it.date}.toSortedMap()
-                LazyColumn(contentPadding=PaddingValues(horizontal=20.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
-                    item { DetailDisclosure("如何调整学习安排") { Text("这里只显示近14天。更远的每天任务在全程计划里。后续任务为预排，前置未达标时先巩固。点击可编辑；长按上下拖动，每移动48dp调整15分钟，冲突时保留原安排。",style=MaterialTheme.typography.bodySmall) } }
+                LazyColumn(contentPadding=PaddingValues(horizontal=16.dp,vertical=4.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
                     if(upcoming.isEmpty())item { SurfaceCard { Text("近 14 天还没有可显示的安排",style=MaterialTheme.typography.titleMedium);Text("确认课表与学习窗口后，更新全程基础计划。",style=MaterialTheme.typography.bodyMedium) } }
                     upcoming.forEach { (date,tasks)->
-                        item(key="date:$date"){Text(date,Modifier.padding(top=8.dp),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)}
+                        item(key="date:$date"){Text(date,Modifier.padding(top=4.dp),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)}
                         items(tasks.sortedBy{t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440},key={it.id}){DraggableTask(vm,s,it,openQuiz,open)}
                     }
+                    item { DetailDisclosure("如何调整学习安排") { Text("这里只显示近14天。更远的每天任务在全程计划里。后续任务为预排，前置未达标时先巩固。点击可编辑；长按上下拖动，每移动48dp调整15分钟，冲突时保留原安排。",style=MaterialTheme.typography.bodySmall) } }
                 }
     }
 }
@@ -84,7 +86,7 @@ import java.util.UUID
     val now=java.time.LocalTime.now()
     val quizState=if(task.nodeId.startsWith("custom-"))null else s.quizEntry(task)
     Card(onClick={open(task.id)},modifier=modifier.fillMaxWidth().testTag("plan-task:${task.id}"),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow)) {
-        Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
             FlowRow(horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                 Text(assignment?.let{clock(it.startMinute)+"–"+clock(it.endMinute)} ?: "待安排",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
                 Text(subjectNames[s.nodes.find{it.id==task.nodeId}?.subjectId] ?: "学习",style=MaterialTheme.typography.labelMedium)
@@ -107,6 +109,10 @@ import java.util.UUID
 internal fun planTaskStatusLabels(task:LearningTask,assignment:TaskAssignment?,quizState:String?,carried:Boolean,today:LocalDate,minute:Int):List<String> = buildList {
     add(task.status)
     if(task.finished() && task.status!="已完成")add("已完成")
+    if(!task.finished() && task.status!="已延期") {
+        if(task.minutes<15)add("时长少于15分钟")
+        if(assignment?.date==today.toString() && minute>=assignment.startMinute && minute<assignment.endMinute)add("当前时段")
+    }
     if(!task.finished() && task.status!="已延期" && assignment!=null && (assignment.date<today.toString() || assignment.date==today.toString() && assignment.endMinute<minute))add("已过计划时间")
     if(carried)add(if(assignment==null)"顺延待安排" else "上次未完成")
     when(quizState){

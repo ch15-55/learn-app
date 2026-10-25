@@ -76,30 +76,21 @@ import androidx.activity.result.contract.ActivityResultContracts
     val conf=androidx.compose.ui.platform.LocalConfiguration.current
     // 大字号或横屏时压缩头部，保证第一个任务仍在首屏可见。
     val compact=conf.screenHeightDp<520 || conf.fontScale>=1.25f
-    LazyColumn(Modifier.fillMaxSize(),state=listState,contentPadding=PaddingValues(if(compact)16.dp else 24.dp),verticalArrangement=Arrangement.spacedBy(if(compact)12.dp else 18.dp)) {
+    LazyColumn(Modifier.fillMaxSize(),state=listState,contentPadding=PaddingValues(horizontal=16.dp,vertical=if(compact)8.dp else 12.dp),verticalArrangement=Arrangement.spacedBy(if(compact)8.dp else 10.dp)) {
         if(page=="today/continuations" && queued.isEmpty() && resume==null)item{Text("没有需要继续的学习记录。")}
         if(page=="today") {
         item {
-            if(compact){
-                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-                    Text("研序 · ${date.format(DateTimeFormatter.ofPattern("M月d日 E",java.util.Locale.CHINA))}",Modifier.weight(1f),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
-                    TextButton(onOpenAi){Text("AI 助手")}
-                }
-            } else {
-                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-                    Text("研序 / YANXU",Modifier.weight(1f),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
-                    TextButton(onOpenAi){Text("AI 助手")}
-                }
-                Spacer(Modifier.height(12.dp))
-                Text("把今天，学扎实。",style=MaterialTheme.typography.headlineMedium)
-                Text("${date.format(DateTimeFormatter.ofPattern("M月d日 E",java.util.Locale.CHINA))} · ${Planner.phase(s,LocalDate.now())} · 距${if(s.goal.provisional)"预计" else ""}初试 ${maxOf(0,days)} 天",Modifier.padding(top=8.dp),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+                Text("研序 · ${date.format(DateTimeFormatter.ofPattern("M月d日 E",java.util.Locale.CHINA))}",Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,color=MaterialTheme.colorScheme.primary)
+                TextButton(onOpenAi){Text("AI 助手")}
             }
+            if(!compact)Text("${Planner.phase(s,LocalDate.now())} · 距${if(s.goal.provisional)"预计" else ""}初试 ${maxOf(0,days)} 天",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         }
         nextTask?.let{next->item{
             val running=timerTask==next.id
             val drafted=s.record<QuizDraft>("quiz-draft:${next.id}")?.selections?.any{it!=0}==true || s.versions.any{it.id=="task-note-draft:${next.id}"}
-            val label=if(running)"暂停计时" else if(drafted)"继续刚才" else "开始专注"
-            FocusHero(next,s,compact=compact,timing=running,primary=label,            onStart={
+            val label=if(running)"暂停计时" else if(drafted)"继续学习" else "开始学习"
+            FocusHero(next,s,timing=running,primary=label,            onStart={
                 when {
                     running -> vm.pauseTimer()
                     drafted -> open(next.id)
@@ -245,13 +236,12 @@ import androidx.activity.result.contract.ActivityResultContracts
         if(timerTask!=null && timerTask!=nextTask?.id)item {
             Button({open(timerTask!!)},Modifier.fillMaxWidth()){Text("返回正在学习的任务")}
         }
-        item { EntryRow("today/more",summary="进度、续学、课表与资料",onOpen={onOpen(it+"?date="+dateText)}) }
-        item { Text(if(privacy)"今日进度已隐藏" else "已完成 $completed / ${active.size} 项 · $actual 分钟",style=MaterialTheme.typography.bodySmall) }
         item(key="task-filter") {
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
-                Text("学习清单",style=MaterialTheme.typography.titleLarge)
-                Text("${active.size} 项安排",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("学习清单",style=MaterialTheme.typography.titleMedium)
+                TextButton({onOpen("today/more?date="+dateText)},Modifier.testTag("entry:today/more")){Text("今日更多") }
             }
+            Text(if(privacy)"今日进度已隐藏" else "已完成 $completed / ${active.size} 项 · $actual 分钟",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
             Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                 listOf("全部","未完成","已完成").forEachIndexed { i,label->
                     FilterChip(filter==i,{
@@ -343,39 +333,26 @@ import androidx.activity.result.contract.ActivityResultContracts
 }
 
 @Composable
-private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,timing:Boolean,primary:String,onStart:()->Unit,onOpen:()->Unit,onQuiz:(()->Unit)?) {
+private fun FocusHero(t:LearningTask,s:StudySnapshot,timing:Boolean,primary:String,onStart:()->Unit,onOpen:()->Unit,onQuiz:(()->Unit)?) {
     val node=s.nodes.find{it.id==t.nodeId}
     val a=s.assignments.find{it.taskId==t.id}
     val book=cn.yanxu.study.engine.StudyMaterials.fields(t.customSource)
-    val heading=cn.yanxu.study.engine.StudyMaterials.focusHeading(t.customSource,t.title)
-    val short=heading.first
-    val bookShort=heading.second
-    val locator=book["章节"]?.takeIf{it.isNotBlank()} ?: ""
-    val range=book["范围"]?.takeIf{it.isNotBlank() && !it.startsWith("依赖")} ?: ""
     val quizEntry=s.quizEntry(t)
     val quizLabel=QuizLabels.action(quizEntry)
-    Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-    if(!compact)Text(if(timing)"正在计时的就是这一件" else "现在只做这一件",style=MaterialTheme.typography.titleMedium)
+    Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
     Card(onOpen,shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)) {
-        Column(Modifier.fillMaxWidth().padding(if(compact)12.dp else 20.dp),verticalArrangement=Arrangement.spacedBy(if(compact)6.dp else 10.dp)) {
-            if(compact){
-                Text(short,Modifier.testTag("focus-task-title"),style=MaterialTheme.typography.titleMedium,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {
-                    Button(onStart,Modifier.weight(1f).heightIn(min=48.dp).testTag("focus-task-primary")){Text(primary,maxLines=1)}
-                    if(onQuiz!=null && quizLabel!=null)OutlinedButton(onQuiz,Modifier.weight(1f).heightIn(min=48.dp)){Text(quizLabel,maxLines=1)}
-                }
-            }
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
-                Text(a?.let{"${clock(it.startMinute)}–${clock(it.endMinute)}"} ?: "待安排",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+        Column(Modifier.fillMaxWidth().padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+            FlowRow(horizontalArrangement=Arrangement.spacedBy(10.dp),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                Text(if(timing)"正在计时" else "当前任务",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
+                Text(a?.let{"${clock(it.startMinute)}–${clock(it.endMinute)}"} ?: "待安排",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.onPrimaryContainer)
                 Text("${subjectNames[node?.subjectId] ?: "学习"} · ${t.minutes}分钟",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
             }
-            if(!compact)Text(short,Modifier.testTag("focus-task-title"),style=MaterialTheme.typography.titleLarge,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-            if(bookShort.isNotBlank())Text(bookShort,style=MaterialTheme.typography.bodySmall,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
-            if(locator.isNotBlank() && !compact)Text(locator,style=MaterialTheme.typography.bodySmall,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
-            if(range.isNotBlank() && !compact)Text(range,style=MaterialTheme.typography.bodySmall,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
-            if(!compact)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically) {
-                Button(onStart,Modifier.weight(1f).testTag("focus-task-primary")){Text(primary,maxLines=1)}
-                if(onQuiz!=null && quizLabel!=null)OutlinedButton(onQuiz,Modifier.weight(1f)){Text(quizLabel)}
+            Text(t.title,Modifier.testTag("focus-task-title"),style=MaterialTheme.typography.titleMedium,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            val action=book["今天只做"].orEmpty().ifBlank{node?.let{cn.yanxu.study.engine.TaskGuide.forTask(t,it).output}.orEmpty()}
+            if(action.isNotBlank())Text("本步：$action",style=MaterialTheme.typography.bodySmall,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer)
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {
+                Button(onStart,Modifier.weight(1f).heightIn(min=48.dp).testTag("focus-task-primary")){Text(primary)}
+                if(onQuiz!=null && quizLabel!=null)OutlinedButton(onQuiz,Modifier.weight(1f).heightIn(min=48.dp)){Text(quizLabel)}
             }
             if(onQuiz!=null && quizLabel==null)Text(QuizLabels.short(quizEntry),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
             DetailDisclosure("完整书名、版本与材料") {

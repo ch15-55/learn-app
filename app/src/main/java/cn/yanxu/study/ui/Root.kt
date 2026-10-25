@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -122,13 +121,14 @@ import java.time.LocalDate
             else nav.popBackStack()
         }
         fun closePage(owner:String):()->Unit={if(nav.currentBackStackEntry?.id==owner)backPage()}
-        // R02：导航栏高度随系统字号增长，2× 字号下标签不再被裁掉；正文区域由 Scaffold 的 inset 让开。
-        val fontScale=LocalDensity.current.fontScale.coerceIn(1f,2f)
+        // 字号由 Text 自行响应；容器不再按字号重复放大。
         val timerTaskId by vm.timerTask.collectAsStateWithLifecycle()
         val timerSeconds by vm.timerSeconds.collectAsStateWithLifecycle()
         CompositionLocalProvider(LocalEntryNavigation provides EntryNavigation(route,openPage,backPage,reply,{entry?.savedStateHandle?.set<String?>("entry-reply",null)},{key,value->nav.previousBackStackEntry?.savedStateHandle?.set("entry-reply",entryArgs(EntryReply(key,value)));backPage()})) {
-        Scaffold(snackbarHost={SnackbarHost(snackbar)},bottomBar={
+        Scaffold(snackbarHost={},bottomBar={
             Column {
+                // 为提示条保留布局空间，避免覆盖任务页底部主操作。
+                SnackbarHost(snackbar,Modifier.testTag("status-snackbar"))
                 val persistenceStatus=listOfNotNull(if(scheduleUpdating)"正在更新学习安排" else null,scheduleError,draftPersistence).joinToString(" · ")
                 if(persistenceStatus.isNotBlank())Surface(color=MaterialTheme.colorScheme.surfaceContainerLow) {
                     Row(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=3.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -148,7 +148,7 @@ import java.time.LocalDate
                     }
                 }
                 AnimatedVisibility(s?.profile?.onboarded==true && route in EntryRoutes.top,enter=fadeIn(tween(180))+expandVertically(tween(240)),exit=fadeOut(tween(120))+shrinkVertically(tween(240))) {
-                NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp,modifier=Modifier.heightIn(min=(80*fontScale).dp).testTag("bottom-navigation")) {
+                NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp,modifier=Modifier.heightIn(min=80.dp).testTag("bottom-navigation")) {
                     listOf(Triple("today","今日",Icons.Outlined.WbSunny),Triple("plan","计划",Icons.Outlined.CalendarMonth),Triple("review","复盘",Icons.Outlined.Insights),Triple("me","我的",Icons.Outlined.PersonOutline)).forEach { (r,label,icon)->
                         NavigationBarItem(selected=route==r,onClick={if(route!=r)nav.navigate(r){popUpTo("today"){saveState=true};launchSingleTop=true;restoreState=true}},icon={Icon(icon,null)},label={Text(label,maxLines=1)},colors=NavigationBarItemDefaults.colors(indicatorColor=MaterialTheme.colorScheme.primaryContainer,selectedIconColor=MaterialTheme.colorScheme.primary))
                     }
@@ -184,7 +184,7 @@ import java.time.LocalDate
                         EntryPage(EntryRoutes.spec(target).title,backPage){TodayScreen(vm,snapshot,page=target,selectedDate=owner.arguments?.getString("date"),onOpen=openPage){openPage(RouteIds.task(it))}}
                     }}
                     composable("plan"){PlanScreen(vm,snapshot,onOpen=openPage,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
-                    composable("plan/manage"){EntryPage("计划管理",backPage){EntryMenu("plan/manage",onOpen=openPage)}}
+                    composable("plan/manage"){EntryPage("计划管理",backPage){EntryMenu("plan/manage",summaries=mapOf("me/program" to "备考与拓展的学习规则","plan/knowledge" to "知识点、前置关系与掌握情况","plan/curriculum" to "按日期概览各科任务与用时","plan/horizon" to "查看全程每天的预排任务"),onOpen=openPage)}}
                     composable("plan/knowledge"){EntryPage("知识树",backPage){KnowledgeTree(vm,snapshot){openPage(RouteIds.task(it))}}}
                     composable("plan/curriculum"){EntryPage("学习路线",backPage){CurriculumScreen(vm)}}
                     composable("plan/timetable"){EntryPage("课表与时间",backPage){CourseScreen(vm,snapshot)}}
