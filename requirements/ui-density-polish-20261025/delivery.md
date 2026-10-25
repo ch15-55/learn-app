@@ -1,6 +1,7 @@
-# 2.0.28 三页信息密度收尾候选交付
+# 2.0.28 三页信息密度收尾交付
 
-本轮只做今日、计划、任务详情三页的信息密度收尾。候选 2.0.28 / versionCode 71，未发布；正式 2.0.26 与 dist、发行清单保持原样，UI 分支未合 main。
+本轮做今日、计划、任务详情三页的信息密度收尾，外加桌面卡片入口导航崩溃修复。
+**2026-10-25 状态：已按用户明确授权（无真机）发布为 2.0.28 正式包** —— `dist/YanXu.apk` 与 `dist/YanXu-debug.apk` 已更新为本包，发行清单已改为 2.0.28，已合入 main；**未创建 GitHub Release 或 Tag**。
 
 ## 包与源码
 
@@ -9,7 +10,7 @@
 - 本地包：`build/ui-density-polish-20261025/app/outputs/apk/release/app-release.apk`，20,759,890 字节。
 - SHA-256：`fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb`（装机 base.apk 实测同一摘要）。
 - 改前对照包：2.0.27 基线 APK，SHA-256 `00069dc946466f8c59edf96705572130bfbd1fb99f54509339eb59b2f0767dcd`，20,759,890 字节，来源提交 `521e9a3`，装在改前采集用的 API33 模拟器上。
-- 正式 2.0.26 `dist/YanXu.apk` 仍为 20,694,358 字节、SHA-256 `8a3340d58d8c95d5132f2ec80519f2eed02cd7d71d2e3545734057532306f90a`，未改动。
+- 正式包落地：`dist/YanXu.apk` 与同字节兼容别名 `dist/YanXu-debug.apk` 均为 20,759,890 字节、SHA-256 `fedec4b1…`；上一正式包 2.0.26（20,694,358 字节、`8a3340d5…`）已写进发行清单的 `previousRelease` 与 `history`，其基线包 `dist/YanXu-2.0.25.apk` 保留未动。
 
 ## 改动
 
@@ -78,23 +79,29 @@ python build/ui-density-polish-20261025/verify_delivery.py --sheets after
 
 ## 未验项
 
-真机、Android 16、TalkBack、真实模型调用、七天观察均未执行；本轮只在模拟器上验证，模拟器秒数不外推真机，不报 p50/p95。语音、真实笔纸学习、跨设备同步与线上后台任务未覆盖。
+**真机、Android 16、TalkBack、真实模型调用、七天观察、同档案性能测量、覆盖升级 A/B/C 三路径均未执行**；本包全部设备证据都来自 API33 模拟器，模拟器秒数不外推真机，不报 p50/p95。语音、真实笔纸学习、跨设备同步与线上后台任务未覆盖。
+**真机未验是用户知悉并明确接受的发布风险**（见 [release-acceptance.md](release-acceptance.md) §0），不写成已验证。
 
-## 2026-10-25 发布前验收轮补记（未发布，未改产品代码）
+## 2026-10-25 发布前验收与发行补记（已发布，未改产品代码）
 
-本轮只做文档口径修正与全量 JVM 回归；真机部分因本机无真实设备而**整体停止**（见 [device-acceptance.md](device-acceptance.md)）。
+**用户决定**：没有真机，不再等待真机验收，直接把候选更新为正式 APK，并授权合 main、推 main；不建 GitHub Release 或 Tag。
 
-- 候选包未重建：20,759,890 字节、SHA-256 `fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb`，开工与构建后两次按磁盘复核一致。
+- 候选包未重建：20,759,890 字节、SHA-256 `fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb`，开工、构建后与发行收口后三次按磁盘复核一致。
 - 全量 JVM（`:app:cleanTestDebugUnitTest :app:testDebugUnitTest`，JDK 17，offline）：`BUILD SUCCESSFUL in 3m 47s`；
   按本轮 JUnit XML 独立复算为 **101 个测试类 / 757 例，失败 0、错误 0、跳过 0**，XML 内部不一致 0，
   编译产物中 101 个含 `@Test` 的类全部有对应 XML、遗漏 0。上文"JVM 选定套件 4/4 个 XML、22/22 用例"是交付轮的窄范围记录，保留不改；**本轮全量总数以 757 为准**，不沿用上一轮 754 例。
 - lint：产品代码未改、未重建，沿用同包报告并按磁盘现文重新复算，仍为错误 0、警告 36、提示 2。
+- 冻结核验：aapt2 实测 `cn.yanxu.study` / 2.0.28 / 71 / minSdk26 / targetSdk36 / 无 debuggable；apksigner 实测 v2、v3 有效，证书 SHA-256 `aeed2376…` 与正式 2.0.26 逐字一致，未生成或替换密钥。
+- 覆盖升级（API33 模拟器 emulator-5590，**不是真机**）：正式 2.0.26 → 本包，`adb install -r` 不卸载/不清库；firstInstallTime 前后均为 `2026-10-25 10:23:13`；装机 base.apk 摘要与本包逐字一致；6 类可识别数据逐项一致并含 1 个故意反例；冷启动/今日/计划/详情/返回/重进全部可达；桌面卡片冷启动无 `Navigation graph has not been set`、无 FATAL EXCEPTION；计数 13/13、遗漏 0。
+- 发行门禁 `tools/package_validation.py --check-only`：**ok=true、problems=0**。
+- 发行文件：`dist/YanXu.apk`、`dist/YanXu-debug.apk` 与两个 `.sha256` 侧车更新为本包；`dist/manifest.json` 改为 version 2.0.28 / versionCode 71、`previousRelease` 2.0.26 / 69（`8a3340d5…`）、`sourceCommit` `3236d0c…`、`evidence` 指向 `dist/validation/2.0.28/`；2.0.25 基线包保留未动。
 - 口径修正：本文件与 handoff.md 中改前对照包的表述已明确为"真实 2.0.27 基线包"，改前改后采集均在 API33 模拟器完成，**不构成真机验证**。
 
 结论与未验清单见 [release-acceptance.md](release-acceptance.md)。
 
 ## Git
 
-- 分支 `task/ui-density-polish-20261025`，产品提交 `3236d0c`，交付文档提交见本目录 handoff.md 记录。
+- 分支 `task/ui-density-polish-20261025`，产品提交 `3236d0c`，发行相关提交见本目录 handoff.md 记录。
 - 远端 origin `https://github.com/ch15-55/learn-app.git`；推送后核对本地 HEAD 与远端 SHA 一致才算 GitHub 备份完成。
-- Git 快照只是备份；本包仍是未发布候选，正式 2.0.26 未动，dist 与发行清单未被覆盖。
+- 本轮经用户授权把该分支合入 `main` 并推送 main；**未创建 GitHub Release 或 Tag**。
+- 状态区分：**已作为本地正式 APK 交付**（dist 与发行清单已更新）；**Git 备份 = 见上述提交与推送结果**；**已发布 = 仅指合入 main，未做 Release/Tag**。

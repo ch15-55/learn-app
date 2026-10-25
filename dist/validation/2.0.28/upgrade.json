@@ -1,0 +1,85 @@
+{
+  "fromVersion": "2.0.26 / versionCode 69",
+  "fromSha256": "8a3340d58d8c95d5132f2ec80519f2eed02cd7d71d2e3545734057532306f90a",
+  "toSha256": "fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb",
+  "installCommand": "adb -s emulator-5590 install -r fedec4b17a29…（候选 2.0.28 冻结包）",
+  "device": "emulator-5590/yanxu-startup-write-fix-20261024（Android 13 / API 33 **模拟器**，不是真机）",
+  "firstInstallTimeBefore": "2026-10-25 10:23:13",
+  "firstInstallTimeAfter": "2026-10-25 10:23:13",
+  "dataChecks": [
+    {
+      "name": "覆盖安装不卸载、不清库、不清应用数据（adb install -r）",
+      "passed": true,
+      "evidence": "upgrade/install-candidate.log"
+    },
+    {
+      "name": "firstInstallTime 升级前后相同",
+      "passed": true,
+      "evidence": "upgrade/release-upgrade-summary.json"
+    },
+    {
+      "name": "装机 base.apk SHA-256 与候选包逐字一致",
+      "passed": true,
+      "evidence": "upgrade/release-upgrade-summary.json"
+    },
+    {
+      "name": "在正式 2.0.26 上播种可识别状态（不清库）1/1",
+      "passed": true,
+      "evidence": "upgrade-seed-on-26.txt"
+    },
+    {
+      "name": "升级后可识别任务保留且标题/笔记/日期一致 1/1",
+      "passed": true,
+      "evidence": "device-Release228-upgrade-verify.txt"
+    },
+    {
+      "name": "升级后笔记草稿保留且内容一致 1/1",
+      "passed": true,
+      "evidence": "device-Release228-upgrade-verify.txt"
+    },
+    {
+      "name": "升级后书签保留且内容一致 1/1",
+      "passed": true,
+      "evidence": "device-Release228-upgrade-verify.txt"
+    },
+    {
+      "name": "升级后小测绑定保留且内容一致 1/1",
+      "passed": true,
+      "evidence": "device-Release228-upgrade-verify.txt"
+    },
+    {
+      "name": "升级后试卷草稿保留且内容一致 1/1",
+      "passed": true,
+      "evidence": "device-Release228-upgrade-verify.txt"
+    },
+    {
+      "name": "升级后小测成绩保留且分值一致 1/1",
+      "passed": true,
+      "evidence": "device-Release228-upgrade-verify.txt"
+    },
+    {
+      "name": "故意反例：缺少笔记草稿时校验必须拒绝 1/1",
+      "passed": true,
+      "evidence": "device-Release228-upgrade-verify.txt"
+    },
+    {
+      "name": "升级后冷启动/今日/计划/任务详情/返回/重进全部可达",
+      "passed": true,
+      "evidence": "upgrade/release-upgrade-summary.json"
+    },
+    {
+      "name": "桌面卡片冷启动入口无 Navigation graph has not been set、无 FATAL EXCEPTION",
+      "passed": true,
+      "evidence": "upgrade/widget-logcat.txt"
+    }
+  ],
+  "counts": {
+    "read": 13,
+    "expected": 13,
+    "missing": 0
+  },
+  "notClaimed": [
+    "本轮覆盖升级**只在 API33 模拟器**上验证，没有真机证据。",
+    "本轮只做了一条覆盖升级路径，没有做 2.0.26 那样的 A/B/C 三路径各 3 次。"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "groups": {
+    "release": {
+      "files": 220,
+      "sha256": "bfba4e4574a55de2ec918d74f3a1118a658eb2d1d75429cfbd4b2761f70b4558"
+    },
+    "unit": {
+      "files": 103,
+      "sha256": "e7901a8204150c3f52ea04645463d43315f825a5b9b9311c30f3a225f56c528f"
+    },
+    "device": {
+      "files": 110,
+      "sha256": "d8d54500b0f3aa639c0c07f5cf8a6349bff31c5e180179f539230bbea4598310"
+    }
+  },
+  "git": {
+    "commit": "3236d0caf2af7a4260b9e79546c79c71d5412034",
+    "branch": "task/ui-density-polish-20261025",
+    "dirtyProductFiles": [
+      "?? app/src/androidTest/java/cn/yanxu/study/Release228UpgradeDeviceTest.kt"
+    ],
+    "dirtyProductCount": 1,
+    "source": "git-commit"
+  }
+}

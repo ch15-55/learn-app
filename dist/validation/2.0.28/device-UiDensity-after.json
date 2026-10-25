@@ -1,0 +1,11 @@
+{
+  "suite": "cn.yanxu.study.UiDensityDeviceTest",
+  "variant": "release",
+  "apkSha256": "fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb",
+  "installedBaseApkSha256": "fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb",
+  "device": "emulator-5590/yanxu-startup-write-fix-20261024",
+  "runId": "UiDensity-after",
+  "outputFile": "device-UiDensity-after.txt",
+  "command": "adb -s emulator-5590 shell am instrument -w -e densityPhase after -e ownedAvd yanxu-startup-write-fix-20261024 -e class cn.yanxu.study.UiDensityDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "tests": 3
+}

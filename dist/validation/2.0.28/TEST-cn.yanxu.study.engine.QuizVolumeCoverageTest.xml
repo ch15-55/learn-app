@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.QuizVolumeCoverageTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-25T09:53:55" hostname="LEADER" time="2.661">
+  <properties/>
+  <testcase name="foundationNext20bBatchBindThroughTheNormalMatchPath" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.685"/>
+  <testcase name="assetPapersAreStructurallyComplete" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.034"/>
+  <testcase name="nextBatchTwentyUnitsBindThroughTheNormalMatchPath" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.466"/>
+  <testcase name="scopeInputsAreExportedForAuthorship" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.451"/>
+  <testcase name="scheduledUnitGapIsCountedAndWritten" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.568"/>
+  <testcase name="firstBatchTenUnitsBindThroughTheNormalMatchPath" classname="cn.yanxu.study.engine.QuizVolumeCoverageTest" time="0.457"/>
+  <system-out><![CDATA[[绑定] cs-118#1#1 → h6:cs-118#1#1（基础，5 题）
+[绑定] cs-097#1#1 → h6:cs-097#1#1（基础，5 题）
+[绑定] math-010#0#2 → h6:math-010#0#2（基础，5 题）
+[绑定] cs-119#1#1 → h6:cs-119#1#1（基础，5 题）
+[绑定] math-011#0#2 → h6:math-011#0#2（基础，5 题）
+[绑定] math-050#0#2 → h6:math-050#0#2（基础，5 题）
+[绑定] cs-098#1#1 → h6:cs-098#1#1（基础，5 题）
+[绑定] math-012#0#2 → h6:math-012#0#2（基础，5 题）
+[绑定] math-014#0#1 → h6:math-014#0#1（基础，5 题）
+[绑定] math-051#0#1 → h6:math-051#0#1（基础，5 题）
+[绑定] math-052#0#1 → h6:math-052#0#1（基础，5 题）
+[绑定] math-060#0#1 → h6:math-060#0#1（基础，5 题）
+[绑定] cs-085#0#1 → h6:cs-085#0#1（基础，5 题）
+[绑定] cs-100#0#1 → h6:cs-100#0#1（基础，5 题）
+[绑定] cs-120#1#1 → h6:cs-120#1#1（基础，5 题）
+[绑定] math-015#0#1 → h6:math-015#0#1（基础，5 题）
+[绑定] cs-113#0#1 → h6:cs-113#0#1（基础，5 题）
+[绑定] cs-121#0#1 → h6:cs-121#0#1（基础，5 题）
+[绑定] math-016#0#1 → h6:math-016#0#1（基础，5 题）
+[绑定] math-053#0#1 → h6:math-053#0#1（基础，5 题）
+[绑定] 虚构身份 math-998#0：在卷匹配层被拒绝
+[绑定] 错节身份 math-006#0#99：在卷匹配层被拒绝
+[覆盖] 资产卷数=513，unitId 为空=0，非五题=0，重复 unitId=0
+[绑定] math-006#0#1 → h6:math-006#0#1（基础，5 题）
+[绑定] math-008#0#1 → h6:math-008#0#1（基础，5 题）
+[绑定] cs-097#0#1 → h6:cs-097#0#1（基础，5 题）
+[绑定] cs-118#0#1 → h6:cs-118#0#1（基础，5 题）
+[绑定] math-009#0#1 → h6:math-009#0#1（基础，5 题）
+[绑定] math-010#0#1 → h6:math-010#0#1（基础，5 题）
+[绑定] math-057#0#1 → h6:math-057#0#1（基础，5 题）
+[绑定] cs-119#0#1 → h6:cs-119#0#1（基础，5 题）
+[绑定] math-011#0#1 → h6:math-011#0#1（基础，5 题）
+[绑定] math-049#0#1 → h6:math-049#0#1（基础，5 题）
+[绑定] cs-083#0#1 → h6:cs-083#0#1（基础，5 题）
+[绑定] math-012#0#1 → h6:math-012#0#1（基础，5 题）
+[绑定] math-050#0#1 → h6:math-050#0#1（基础，5 题）
+[绑定] math-058#0#1 → h6:math-058#0#1（基础，5 题）
+[绑定] cs-098#0#1 → h6:cs-098#0#1（基础，5 题）
+[绑定] math-013#0#1 → h6:math-013#0#1（基础，5 题）
+[绑定] math-059#0#1 → h6:math-059#0#1（基础，5 题）
+[绑定] cs-084#0#1 → h6:cs-084#0#1（基础，5 题）
+[绑定] cs-112#0#1 → h6:cs-112#0#1（基础，5 题）
+[绑定] cs-120#0#1 → h6:cs-120#0#1（基础，5 题）
+[绑定] 虚构身份 math-998#0 被拒绝
+[scope] 已排基础单元 293 条的投影输入 -> F:\学习app\app\build\foundation-next20b-20261024\scope-inputs.json
+[覆盖] 实际排程范围：排入计划的基础单元 293（已有卷 196、缺 97）；投影全部基础单元 306，缺 103；二轮单元 167（已有卷 101、缺 66）
+[覆盖] 缺口清单：F:\学习app\app\build\quiz-volume-coverage-20261024\gap.json
+[绑定] math-001#0 → h6:math-001#0（基础，5 题）
+[绑定] math-001#0#1 → h6:math-001#0#1（基础，5 题）
+[绑定] math-001#0#2 → h6:math-001#0#2（基础，5 题）
+[绑定] math-002#0 → h6:math-002#0（基础，5 题）
+[绑定] math-002#0#1 → h6:math-002#0#1（基础，5 题）
+[绑定] math-003#0#1 → h6:math-003#0#1（基础，5 题）
+[绑定] math-004#0#1 → h6:math-004#0#1（基础，5 题）
+[绑定] math-005#0#1 → h6:math-005#0#1（基础，5 题）
+[绑定] cs-097#0 → h6:cs-097#0（基础，5 题）
+[绑定] cs-118#0 → h6:cs-118#0（基础，5 题）
+[绑定] 虚构身份 math-999#0 被拒绝
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

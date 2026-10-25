@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.TaskScopeQuizTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-25T09:54:07" hostname="LEADER" time="0.373">
+  <properties/>
+  <testcase name="practiceStepDoesNotBorrowTheReadingPaper" classname="cn.yanxu.study.engine.TaskScopeQuizTest" time="0.043"/>
+  <testcase name="newSectionRejectsTheOldPaper" classname="cn.yanxu.study.engine.TaskScopeQuizTest" time="0.043"/>
+  <testcase name="defaultReadingTaskResolvesTheSectionAndGetsTheAuthoredPaper" classname="cn.yanxu.study.engine.TaskScopeQuizTest" time="0.041"/>
+  <testcase name="declaredUnitForAnotherNodeIsRejected" classname="cn.yanxu.study.engine.TaskScopeQuizTest" time="0.042"/>
+  <testcase name="roundTwoTaskUsesTheRoundTwoPaper" classname="cn.yanxu.study.engine.TaskScopeQuizTest" time="0.041"/>
+  <testcase name="progressBeyondTheBookIsClampedNotGuessed" classname="cn.yanxu.study.engine.TaskScopeQuizTest" time="0.042"/>
+  <testcase name="declaredUnitStillWins" classname="cn.yanxu.study.engine.TaskScopeQuizTest" time="0.04"/>
+  <testcase name="missingScopeExplainsItselfInsteadOfSayingPreparing" classname="cn.yanxu.study.engine.TaskScopeQuizTest" time="0.041"/>
+  <testcase name="everyCatalogPaperKeepsItsDeclaredIdentity" classname="cn.yanxu.study.engine.TaskScopeQuizTest" time="0.04"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

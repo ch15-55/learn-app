@@ -1,10 +1,13 @@
 # 研序版本号与提示词规则
 
-## 当前状态：2.0.28 / versionCode 71
+## 当前状态：2.0.28 / versionCode 71（正式包）
 
-2026-10-25：三页UI信息密度收尾的已测试未发布候选，task/ui-density-polish-20261025；本批仅升一次。正式版仍为2.0.26，不覆盖dist与发行清单。
-候选APK来源3236d0caf2af7a4260b9e79546c79c71d5412034，20,759,890字节，SHA-256 `fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb`。
-本轮同包：JVM全量回归101个测试类/757例，失败0、错误0、跳过0（按2026-10-25发布前验收轮本轮JUnit XML复算；101个XML全部内部一致，编译产物中101个含@Test的类全部有对应XML，遗漏0）；交付轮选定4套件22例；lint0错误、36警告、2提示（基线35加1条仓库级Gradle包装器提示，本批改动文件新增0）；设备用例改前1/1、改后3/3；自然进程恢复4/4，旧PID24568→新PID24874；截图改前36/36、改后36/36，同一合成夹具、同一时钟瞬间采集。正式2.0.26与dist未覆盖。真机、Android16、TalkBack和真实模型未验：2026-10-25发布前验收轮未找到真机（adb仅3台模拟器），真机安装与冒烟按规程停止、未执行。完整边界见[候选交付记录](requirements/ui-density-polish-20261025/delivery.md)与[真机验收记录](requirements/ui-density-polish-20261025/device-acceptance.md)。
+2026-10-25：**正式包 2.0.28 / versionCode 71**。三页（今日/计划/任务详情）信息密度收尾，外加桌面卡片入口导航崩溃修复；本批只升这一次版本号。**按用户明确授权，在没有真机的条件下发布**；真机未验作为已知风险登记在发行清单与验收记录里，不写成已验证。
+候选APK来源3236d0caf2af7a4260b9e79546c79c71d5412034，20,759,890字节，SHA-256 `fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb`；`dist/YanXu.apk` 与同字节兼容别名 `dist/YanXu-debug.apk` 已更新为本包，2.0.25基线包保留。
+包身份（aapt2 实测）：package cn.yanxu.study、versionName 2.0.28、versionCode 71、minSdk 26、targetSdk 36、无 debuggable。签名（apksigner 实测）：v2、v3 有效，证书 SHA-256 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`，与正式 2.0.26 逐字一致，未生成或替换签名密钥。
+本轮同包：JVM全量回归101个测试类/757例，失败0、错误0、跳过0（按本轮JUnit XML复算；101个XML全部内部一致，编译产物中101个含@Test的类全部有对应XML，遗漏0）；lint0错误、36警告、2提示（基线35加1条仓库级Gradle包装器提示，本批改动文件新增0）；**候选包上的**设备用例2份/4例（改后采集+计划进入详情+导出3/3，覆盖升级读回1/1）；自然进程恢复4/4，旧PID24568→新PID24874；截图改前36/36、改后36/36，同一合成夹具、同一时钟瞬间采集。
+覆盖升级（API33模拟器 emulator-5590，**不是真机**）：正式2.0.26→本包，adb install -r 不卸载、不清库、不清应用数据；firstInstallTime前后不变（2026-10-25 10:23:13），装机base.apk摘要与本包逐字一致；任务/笔记草稿/书签/小测绑定/试卷草稿/小测成绩6类逐项一致，含1个"缺一项必须被拒绝"的反例；计数13/13，遗漏0。桌面卡片冷启动入口无 Navigation graph has not been set、无 FATAL EXCEPTION。发行门禁 `tools/package_validation.py --check-only` ok=true、problems=0。
+未验：真机、Android16、TalkBack、真实模型调用、七天观察、同档案性能测量、覆盖升级A/B/C三路径。完整边界见[候选交付记录](requirements/ui-density-polish-20261025/delivery.md)、[真机验收记录](requirements/ui-density-polish-20261025/device-acceptance.md)与[发行前验收结论](requirements/ui-density-polish-20261025/release-acceptance.md)。
 
 ## 2.0.27 已测试未发布候选
 
@@ -14,12 +17,13 @@
 候选APK来源521e9a3516e28f941f3b93d7d180fd60c142f923，20,759,890字节，SHA-256 `00069dc946466f8c59edf96705572130bfbd1fb99f54509339eb59b2f0767dcd`。
 本轮同包：JVM100/100 XML、754/754用例，失败/错误/跳过0；lint0错误、35警告、2提示；选定设备用例13/13、自然进程恢复4/4；入口67/67，截图改前72/72、改后90/90。真机、Android16、TalkBack和真实模型未验，完整边界见[候选交付记录](requirements/ui-entry-navigation-20261025/delivery.md)。
 
-## 2.0.26 正式包
+## 2.0.26 上一正式包（已被 2.0.28 取代）
 
-2026-10-25：**正式包 2.0.26 / versionCode 69**。已测试本地交付；2026-10-25源码已合main至2b76d63，原包来源不变。
+2026-10-25：**2.0.26 / versionCode 69**，本批之前的正式包，已被 2.0.28 取代；源码当时已合main至2b76d63，原包来源不变。
 APK SHA-256 `8a3340d58d8c95d5132f2ec80519f2eed02cd7d71d2e3545734057532306f90a`，20,694,358字节，来源提交 `573e004b0df00b5943e2cebf2b7cd8851458f9dd`；
 release输入215文件，指纹`a3839dc69d58b0feb6d977401ca710ae441330eab91c857186ce125c9edbaf02`。构建前/后/提交态一致，差异0；APK内Git元数据也指向此提交。
 2.0.25保留为可安装基线`dist/YanXu-2.0.25.apk`，摘要及历史来源不变。
+以下为本版历史记录，**不代表 2.0.28 的验收结果**：
 
 - **消除逐记录整表读取**：主键查询、相同JSON不写回；保留createdAt/undoJson契约与schema=1。
   大撤回记录完整保留，快照内索引不把纯引擎查找改成数据库读取。

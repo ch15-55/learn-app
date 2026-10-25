@@ -32,3 +32,23 @@
 本轮不改产品代码（除发现真机缺陷才最小修复并重建复验）；不合 main、不发布、不覆盖 dist 与正式 2.0.26；不建副本/clone/worktree，不外迁 buildRoot；不派子Agent。
 
 真机部分结论：`adb devices -l` 仅返回 emulator-5590 / 5592 / 5782（均 `sdk_gphone64_x86_64`），Windows PnP 亦无 ADB 接口的真机（仅蓝牙耳机与通用 USB Composite，VID_18D1/04E8/2717 等厂商 VID 均无）。按验收规程「没有真机时明确停止真机部分，不得用模拟器替代并声称完成」，本轮真机安装、备份、冒烟全部未执行。
+
+## 2026-10-25 发行轮（同一 task 分支，续上）
+
+**用户明确授权**：没有真机，不再等待真机验收，直接把候选更新为正式 APK，并授权合 main、推 main；不建 GitHub Release 或 Tag；真机未验作为用户接受的已知风险记录。授权范围内才做的事：**发行文档与 dist 更新、合 main、推 main**；未扩展到其他功能开发。
+
+开工核对：仍在 `F:\学习app`，分支 `task/ui-density-polish-20261025`，HEAD `bcb2c0d1f39ef895491a44cbeb7738163ac92aff`（= 上一轮推送后的远端 SHA），暂存区空、无已跟踪改动；他线未跟踪文档/图片原样保留，未提交未清理。
+
+| 路径 | 写入者 | 范围 |
+|---|---|---|
+| app/src/androidTest/.../Release228UpgradeDeviceTest.kt | 本线 | 新增：覆盖升级专用的可识别状态播种/读回用例（任务、笔记草稿、书签、小测绑定、试卷草稿、小测成绩）+ 1 个故意反例；**只加测试，不改产品代码** |
+| dist/YanXu.apk、dist/YanXu-debug.apk（+ 两个 .sha256 侧车） | 本线 | 更新为 2.0.28 候选包；APK 本体不入 Git（.gitignore 已排除 *.apk） |
+| dist/manifest.json | 本线 | 2.0.28 发行清单，数字全部由 tools/finalize_release.py 按磁盘现文重算，再由本线脚本做轮次口径修正 |
+| dist/validation/2.0.28/ | 本线 | 精简公开证据：101 份 JUnit XML、设备套件 JSON/TXT、upgrade.json、装机核验凭据、包身份与签名文本、输入指纹 |
+| VERSIONING.md、README.md | 本线 | 当前正式版改为 2.0.28 / versionCode 71；2.0.26 改为上一正式包；未把 2.0.26 的性能/升级/设备证据当成本包结果 |
+| requirements/ui-density-polish-20261025/{release-acceptance,handoff,delivery,device-acceptance,ownership}.md | 本线 | 记录授权决定、实跑数、未验项与状态区分 |
+| build/ui-density-polish-20261025/（recount_full_jvm.py、verify-release-upgrade.ps1、finalize_manifest_228.py、make_release_evidence.py、frozen/、原始日志） | 本线 | 临时工具与原始证据，不入Git |
+
+本轮不改产品代码（只新增 androidTest），候选 APK 未重建、摘要未变；不合 main 之外的分支、不建 Release/Tag；不建副本/clone/worktree，不外迁 buildRoot；不派子Agent。
+
+覆盖升级设备：本线独占的 API33 模拟器 emulator-5590（AVD `yanxu-startup-write-fix-20261024`），发射前确认 AVD 名。**基线包用 `build/ui-density-polish-20261025/frozen/baseline-2.0.26.apk`（`8a3340d5…`），不能用 `dist/YanXu.apk`**——收口后后者已是候选包，会退化成同版本重装；脚本里有硬闸门与反例挡住。

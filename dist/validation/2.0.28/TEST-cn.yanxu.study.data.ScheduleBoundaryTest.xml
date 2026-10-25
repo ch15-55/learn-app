@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.data.ScheduleBoundaryTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-25T09:53:45" hostname="LEADER" time="0.015">
+  <properties/>
+  <testcase name="rolloverBoundaryIsNotCachedAcrossTheMorningCutoff" classname="cn.yanxu.study.data.ScheduleBoundaryTest" time="0.002"/>
+  <testcase name="originalSlotTriggersAfterItsMinuteRatherThanSkippingTheWholeDay" classname="cn.yanxu.study.data.ScheduleBoundaryTest" time="0.0"/>
+  <testcase name="snapshotIndexDoesNotLeakBetweenCopiesAndKeepsFirstMatch" classname="cn.yanxu.study.data.ScheduleBoundaryTest" time="0.013"/>
+  <testcase name="windowsAndDayBoundaryRemainRealInputs" classname="cn.yanxu.study.data.ScheduleBoundaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

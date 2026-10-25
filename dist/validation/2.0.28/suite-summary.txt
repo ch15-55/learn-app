@@ -1,0 +1,22 @@
+2.0.28 候选设备证据汇总（全部为 API33 模拟器，**不是真机**）
+
+设备：emulator-5590（AVD yanxu-startup-write-fix-20261024，Android 13 / API 33）
+包：2.0.28 / versionCode 71，SHA-256 fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb
+
+1) device-ui-density-after.txt —— 采集三页 + 计划进入详情再返回 + 导出（同一候选包）
+   OK (3 tests)
+
+2) device-upgrade-seed-on-26.txt —— 在正式 2.0.26 上播种可识别状态（不清库）
+   OK (1 test)
+
+3) device-upgrade-verify-on-28.txt —— 覆盖安装候选包后读回并逐项比对（带 1 个反例）
+   OK (1 test)
+
+覆盖升级路径：正式 2.0.26 → 候选 2.0.28，adb install -r，不卸载、不清库、不清应用数据。
+firstInstallTime 前后均为 2026-10-25（未变）；装机 base.apk SHA-256 与候选包逐字一致。
+保留项：任务、笔记草稿、书签、小测绑定、试卷草稿、小测成绩（6 类逐项一致）。
+桌面卡片冷启动：logcat 无 Navigation graph has not been set，无 FATAL EXCEPTION。
+UI 只读冒烟：冷启动 → 今日 → 计划 → 任务详情 → 返回 → 重进，全部可达。
+计数：read=11 expected=11 missing=0。
+
+未验：真机、Android 16、TalkBack、真实模型调用、七天观察、同档案性能测量、覆盖升级 A/B/C 三路径。

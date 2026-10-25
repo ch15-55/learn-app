@@ -1,0 +1,21 @@
+{
+  "caseId": "r228rel",
+  "device": "emulator emulator-5590 (yanxu-startup-write-fix-20261024, API33)",
+  "deviceKind": "API33 emulator (NOT a physical device)",
+  "baselineVersion": "2.0.26/69",
+  "candidateVersion": "2.0.28/71",
+  "firstInstallTime": "2026-10-25",
+  "firstInstallTimeUnchanged": true,
+  "installedBaseApk": "fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb",
+  "candidateSha256": "fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb",
+  "installedMatchesCandidate": true,
+  "uiSteps": "cold start / today / plan / task detail / back / re-enter",
+  "widgetColdStart": "no Navigation graph has not been set, no FATAL EXCEPTION",
+  "seedOnBaseline": "1/1",
+  "verifyOnCandidate": "1/1",
+  "uninstalled": false,
+  "clearedData": false,
+  "read": 11,
+  "expected": 11,
+  "missing": 0
+}

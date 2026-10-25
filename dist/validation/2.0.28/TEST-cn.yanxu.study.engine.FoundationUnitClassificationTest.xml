@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.FoundationUnitClassificationTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-25T09:53:51" hostname="LEADER" time="0.015">
+  <properties/>
+  <testcase name="authoritativeUnitMissingFromAuditIsReported" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.011"/>
+  <testcase name="foundationFirstStepIsFoundation" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.001"/>
+  <testcase name="oldCoarseFilterWouldHaveMiscountedTheWeekendParent" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.0"/>
+  <testcase name="foundationContinuationStepIsStillFoundation" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.001"/>
+  <testcase name="reportCarriesReadExpectedExcludedCounts" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.0"/>
+  <testcase name="weekendParentNoteRowIsNotAUnit" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.0"/>
+  <testcase name="duplicateIdentityIsReported" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.001"/>
+  <testcase name="otherPlanningNotesAreExcluded" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.0"/>
+  <testcase name="unknownShapeIsNotSilentlyDropped" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.0"/>
+  <testcase name="weekendContentUnitIsExtensionNotFoundation" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.0"/>
+  <testcase name="roundTwoAndKeepAreExcludedWithReason" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.0"/>
+  <testcase name="authoritativeUnitWithUnparsableStepIsReported" classname="cn.yanxu.study.engine.FoundationUnitClassificationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
