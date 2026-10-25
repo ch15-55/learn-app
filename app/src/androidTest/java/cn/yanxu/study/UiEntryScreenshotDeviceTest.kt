@@ -49,7 +49,10 @@ class UiEntryScreenshotDeviceTest {
             if(rule.onAllNodesWithContentDescription("返回").fetchSemanticsNodes().isNotEmpty()){
                 shell("input keyevent KEYCODE_BACK");rule.waitForIdle();return@repeat
             }
-            if(rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()){tap(text);return}
+            val navigation=rule.onAllNodes(hasText(text) and hasClickAction())
+            if(navigation.fetchSemanticsNodes().isNotEmpty()){
+                navigation.onLast().assertIsDisplayed().performClick();rule.waitForIdle();return
+            }
             shell("input keyevent KEYCODE_BACK");rule.waitForIdle()
         }
         error("top destination missing: $text")
@@ -111,7 +114,10 @@ class UiEntryScreenshotDeviceTest {
                 ActivityScenario.launch<MainActivity>(intent).use { scenario ->
                     scenario.onActivity {it.requestedOrientation=if(landscape)ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
                     rule.waitUntil(60000){rule.onAllNodesWithText("我的").fetchSemanticsNodes().isNotEmpty()}
-                    top("今日");shot("$key-today");count++
+                    top("今日")
+                    rule.onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(0)
+                    rule.onAllNodesWithText("研序",substring=true).onFirst().assertIsDisplayed()
+                    shot("$key-today");count++
                     top("计划");shot("$key-plan");count++
                     top("复盘");shot("$key-review");count++
                     top("我的");shot("$key-me");count++
