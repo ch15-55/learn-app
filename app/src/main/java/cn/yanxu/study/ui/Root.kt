@@ -5,6 +5,7 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.BackHandler
 import androidx.core.app.NotificationManagerCompat
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
@@ -104,10 +105,21 @@ import java.time.LocalDate
         }
         val entry by nav.currentBackStackEntryAsState()
         val route=entry?.destination?.route ?: "today"
+        val openPage:(String)->Unit={target->
+            if(target=="me/guard")view.context.startActivity(android.content.Intent(view.context,cn.yanxu.study.guard.FocusGuardActivity::class.java))
+            else nav.navigate(target){launchSingleTop=true;restoreState=EntryRoutes.restorable(target)}
+        }
+        val backPage:()->Unit={
+            val current=entry
+            if(current!=null && EntryRoutes.restorable(route))nav.popBackStack(current.destination.id,true,true)
+            else nav.popBackStack()
+        }
+        BackHandler(enabled=EntryRoutes.restorable(route)){backPage()}
         // R02：导航栏高度随系统字号增长，2× 字号下标签不再被裁掉；正文区域由 Scaffold 的 inset 让开。
         val fontScale=LocalDensity.current.fontScale.coerceIn(1f,2f)
         val timerTaskId by vm.timerTask.collectAsStateWithLifecycle()
         val timerSeconds by vm.timerSeconds.collectAsStateWithLifecycle()
+        CompositionLocalProvider(LocalEntryNavigation provides EntryNavigation(route,openPage,backPage)) {
         Scaffold(snackbarHost={SnackbarHost(snackbar)},bottomBar={
             Column {
                 val persistenceStatus=listOfNotNull(if(scheduleUpdating)"正在更新学习安排" else null,scheduleError,draftPersistence).joinToString(" · ")
@@ -128,7 +140,7 @@ import java.time.LocalDate
                         }
                     }
                 }
-                AnimatedVisibility(s?.profile?.onboarded==true && !route.startsWith("task") && !route.startsWith("quiz") && !route.startsWith("ai"),enter=fadeIn(tween(180))+expandVertically(tween(240)),exit=fadeOut(tween(120))+shrinkVertically(tween(240))) {
+                AnimatedVisibility(s?.profile?.onboarded==true && route in EntryRoutes.top,enter=fadeIn(tween(180))+expandVertically(tween(240)),exit=fadeOut(tween(120))+shrinkVertically(tween(240))) {
                 NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp,modifier=Modifier.heightIn(min=(80*fontScale).dp)) {
                     listOf(Triple("today","今日",Icons.Outlined.WbSunny),Triple("plan","计划",Icons.Outlined.CalendarMonth),Triple("review","复盘",Icons.Outlined.Insights),Triple("me","我的",Icons.Outlined.PersonOutline)).forEach { (r,label,icon)->
                         NavigationBarItem(selected=route==r,onClick={if(route!=r)nav.navigate(r){popUpTo("today"){saveState=true};launchSingleTop=true;restoreState=true}},icon={Icon(icon,null)},label={Text(label,maxLines=1)},colors=NavigationBarItemDefaults.colors(indicatorColor=MaterialTheme.colorScheme.primaryContainer,selectedIconColor=MaterialTheme.colorScheme.primary))
@@ -153,14 +165,22 @@ import java.time.LocalDate
                 },exitTransition={fadeOut(tween(160))},
                     popEnterTransition={fadeIn(tween(240))+slideInHorizontally(tween(280)){-it/14}},
                     popExitTransition={fadeOut(tween(160))}) {
-                    composable("today"){TodayScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))},onOpenHub={tab->nav.navigate("hub/$tab")},onOpenReview={nav.navigate("review"){launchSingleTop=true}},onOpenAi={nav.navigate("ai")}){nav.navigate(RouteIds.task(it))}}
+                    composable("today"){TodayScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))},onOpenHub={tab->openPage(EntryRoutes.hub(tab))},onOpenReview={nav.navigate("review"){launchSingleTop=true}},onOpenAi={nav.navigate("ai")}){nav.navigate(RouteIds.task(it))}}
                     composable("plan"){PlanScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
-                    composable("review"){ReviewScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")},onAskAi={id->nav.navigate("ai/wrong/${RouteIds.encode(id)}")}){nav.navigate(RouteIds.task(it))}}
-                    composable("me"){MeScreen(vm,snapshot,onOpenHub={tab->nav.navigate("hub/$tab")},onOpenAi={nav.navigate("ai")},onOpenAiSettings={nav.navigate("ai-settings")})}
-                    composable("hub/{tab}"){ back-> StudyHubScreen(vm,snapshot,back.arguments?.getString("tab")?.toIntOrNull() ?: 0,openTask={nav.navigate(RouteIds.task(it))},onAskAi={type,id,page->nav.navigate("ai/$type/${RouteIds.encode(id)}?page=$page")}){nav.popBackStack()} }
-                    composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")},onOpenHub={tab->nav.navigate("hub/$tab")}){nav.popBackStack()} }
-                    composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")},onOpenHub={tab->nav.navigate("hub/$tab")}){nav.popBackStack()} }
-                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")},onOpenTask={nav.navigate(RouteIds.task(it))},onOpenNote={id->vm.setFocus("note",id);nav.navigate("hub/1"){launchSingleTop=true}},onOpenWrong={id->vm.setFocus("wrong",id);nav.navigate("review"){launchSingleTop=true}},onOpenBookmark={id->vm.setFocus("bookmark",id);nav.navigate("hub/2"){launchSingleTop=true}},onOpenTimetable={nav.navigate("plan"){launchSingleTop=true}},onOpenReminder={nav.navigate("me"){launchSingleTop=true}},onOpenBackup={nav.navigate("me"){launchSingleTop=true}}) }
+                    composable("review"){ReviewScreen(vm,snapshot,onOpenHub={tab->openPage(EntryRoutes.hub(tab))},onAskAi={id->nav.navigate("ai/wrong/${RouteIds.encode(id)}")}){nav.navigate(RouteIds.task(it))}}
+                    composable("me"){MeScreen(vm,snapshot,onOpenHub={tab->openPage(EntryRoutes.hub(tab))},onOpenAi={nav.navigate("ai")},onOpenAiSettings={nav.navigate("ai-settings")})}
+                    composable("hub"){EntryPage("学习工具",backPage){EntryMenu("hub",onOpen=openPage)}}
+                    (0..5).forEach { tab->
+                        val target=EntryRoutes.hub(tab)
+                        composable(target){StudyHubScreen(vm,snapshot,tab,openTask={openPage(RouteIds.task(it))},onAskAi={type,id,page->openPage("ai/$type/${RouteIds.encode(id)}?page=$page")},back=backPage)}
+                    }
+                    composable("hub/{tab}"){ back->
+                        val target=EntryRoutes.hub(back.arguments?.getString("tab")?.toIntOrNull() ?: 0)
+                        LaunchedEffect(target){nav.navigate(target){popUpTo(back.destination.id){inclusive=true};launchSingleTop=true;restoreState=true}}
+                    }
+                    composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")},onOpenHub={tab->openPage(EntryRoutes.hub(tab))}){nav.popBackStack()} }
+                    composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")},onOpenHub={tab->openPage(EntryRoutes.hub(tab))}){nav.popBackStack()} }
+                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")},onOpenTask={nav.navigate(RouteIds.task(it))},onOpenNote={id->vm.setFocus("note",id);openPage("hub/cards")},onOpenWrong={id->vm.setFocus("wrong",id);nav.navigate("review"){launchSingleTop=true}},onOpenBookmark={id->vm.setFocus("bookmark",id);openPage("hub/books")},onOpenTimetable={nav.navigate("plan"){launchSingleTop=true}},onOpenReminder={nav.navigate("me"){launchSingleTop=true}},onOpenBackup={nav.navigate("me"){launchSingleTop=true}}) }
                     composable("ai-settings"){ AiSettingsScreen(vm,snapshot,onBack={nav.popBackStack()},onOpenChat={nav.navigate("ai"){launchSingleTop=true}}) }
                     composable("ai/{type}/{id}?page={page}"){ back->
                         AiChatScreen(
@@ -171,9 +191,9 @@ import java.time.LocalDate
                             onBack={nav.popBackStack()},
                             onOpenSettings={nav.navigate("ai-settings")},
                             onOpenTask={nav.navigate(RouteIds.task(it))},
-                            onOpenNote={id->vm.setFocus("note",id);nav.navigate("hub/1"){launchSingleTop=true}},
+                            onOpenNote={id->vm.setFocus("note",id);openPage("hub/cards")},
                             onOpenWrong={id->vm.setFocus("wrong",id);nav.navigate("review"){launchSingleTop=true}},
-                            onOpenBookmark={id->vm.setFocus("bookmark",id);nav.navigate("hub/2"){launchSingleTop=true}},
+                            onOpenBookmark={id->vm.setFocus("bookmark",id);openPage("hub/books")},
                             onOpenTimetable={nav.navigate("plan"){launchSingleTop=true}},
                             onOpenReminder={nav.navigate("me"){launchSingleTop=true}},
                             onOpenBackup={nav.navigate("me"){launchSingleTop=true}}
@@ -184,6 +204,7 @@ import java.time.LocalDate
                 // 页面精简：撤掉底部悬浮“计时进行中”条。它与快捷入口重叠、并与任务页/FocusHero/通知栏的暂停按钮重复；
                 // 计时状态在任务页状态条与首页焦点卡上如实展示，全局暂停走计时通知的操作按钮。
             }
+        }
         }
     }
 }

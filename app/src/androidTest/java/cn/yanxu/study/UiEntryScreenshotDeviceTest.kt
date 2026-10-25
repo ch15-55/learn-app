@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.room.withTransaction
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
-import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
 import cn.yanxu.study.data.*
 import cn.yanxu.study.ui.StudyViewModel
@@ -45,8 +44,11 @@ class UiEntryScreenshotDeviceTest {
     }
     private fun top(text:String) {
         repeat(6){
+            if(rule.onAllNodesWithContentDescription("返回").fetchSemanticsNodes().isNotEmpty()){
+                shell("input keyevent KEYCODE_BACK");rule.waitForIdle();return@repeat
+            }
             if(rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()){tap(text);return}
-            Espresso.pressBack();rule.waitForIdle()
+            shell("input keyevent KEYCODE_BACK");rule.waitForIdle()
         }
         error("top destination missing: $text")
     }
@@ -74,7 +76,7 @@ class UiEntryScreenshotDeviceTest {
                 repo.dao.putSessions(listOf(LearningSession("ui-entry-session",task.id,day,120,7)))
                 repo.dao.putAttempts(listOf(PracticeAttempt("ui-entry-attempt",task.id,task.nodeId,day,80,0)))
                 repo.dao.putWrong(listOf(WrongQuestion("ui-entry-wrong",task.id,task.nodeId,null,"概念理解","合成错因：混淆条件","核对定义与条件后重新作答",day)))
-                repo.dao.put(DailyReflection(day,"合成理解记录","合成困难记录","明天核对条件"))
+                repo.dao.putReflections(listOf(DailyReflection(day,"合成理解记录","合成困难记录","明天核对条件")))
             }
             file.writeText(repo.gson.toJson(repo.snapshot()))
         }
@@ -85,6 +87,7 @@ class UiEntryScreenshotDeviceTest {
     @Test fun captureEveryRequestedPageAndDisplayMode() {
         DeviceGuard.requireOwnedEmulator()
         shell("pm grant ${app.packageName} android.permission.POST_NOTIFICATIONS")
+        shell("settings put secure show_ime_with_hard_keyboard 1")
         var count=0
         try {
             val modes=buildList {
@@ -106,8 +109,10 @@ class UiEntryScreenshotDeviceTest {
                     tap("学习工具");shot("$key-hub");count++
                     top("我的");tap(if(before)"编辑目标与规划规则" else "目标与学习规则");shot("$key-settings");count++
                     if(records && !large && !landscape){
-                        rule.onNodeWithText("目标院校").performClick();shot("$key-keyboard");count++
-                        Espresso.closeSoftKeyboard()
+                        rule.onNodeWithText("目标院校").performClick()
+                        rule.waitUntil(5000){var shown=false;scenario.onActivity {shown=it.window.decorView.rootWindowInsets?.isVisible(android.view.WindowInsets.Type.ime())==true};shown}
+                        shot("$key-keyboard");count++
+                        scenario.onActivity {it.window.insetsController?.hide(android.view.WindowInsets.Type.ime())}
                     }
                     top("复盘");tap("错题与复习")
                     if(records){tap(if(before)"原题/作答/订正" else "错题本");if(!before)tap("原题/作答/订正")}
