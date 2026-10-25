@@ -93,19 +93,22 @@ import java.time.LocalDate
             lifecycle.lifecycle.addObserver(observer); onDispose{lifecycle.lifecycle.removeObserver(observer)}
         }
         val nav=rememberNavController()
+        val entry by nav.currentBackStackEntryAsState()
         var widgetConsumed by rememberSaveable{androidx.compose.runtime.mutableStateOf(false)}
-        LaunchedEffect(initialTaskId,s?.profile?.onboarded,s?.tasks?.size){
+        LaunchedEffect(initialTaskId,s?.profile?.onboarded,s?.tasks?.size,entry?.destination?.route){
             if(widgetConsumed || initialTaskId.isNullOrBlank())return@LaunchedEffect
             val snap=s ?: return@LaunchedEffect
             if(!snap.profile.onboarded)return@LaunchedEffect
             val task=snap.tasks.find{it.id==initialTaskId} ?: return@LaunchedEffect
+            // 导航图还没建立就跳转，NavController 会抛「Navigation graph has not been set」直接崩掉。
+            // entry 为 null 说明 NavHost 还没设置图；把它放进 key，图就绪后这个副作用会自己再跑一次。
+            if(entry==null)return@LaunchedEffect
             widgetConsumed=true
             // C29：桌面卡片点击是主动学习入口。重复点击同一任务不会重开会话。
             // F09：与标题、继续、开始专注共用同一入口策略，今天可执行任务进入即计时并联动管控。
             if(task.date==LocalDate.now().toString() && !task.finished() && task.status!="已延期")vm.enterTaskForStudy(task)
             nav.navigate(RouteIds.task(task.id)){launchSingleTop=true}
         }
-        val entry by nav.currentBackStackEntryAsState()
         val route=entry?.destination?.route ?: "today"
         val rawReply by (entry?.savedStateHandle?.getStateFlow<String?>("entry-reply",null) ?: remember{kotlinx.coroutines.flow.MutableStateFlow<String?>(null)}).collectAsStateWithLifecycle()
         val reply=readEntryArgs(rawReply,EntryReply::class.java)

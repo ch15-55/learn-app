@@ -76,15 +76,35 @@ class UiDensityDeviceTest {
         val frozen=repo.gson.fromJson(file.readText(),StudySnapshot::class.java)
         app.database.clearAllTables();app.database.withTransaction{copySnapshot(frozen,repo.dao)}
     }
-    private fun waitPage(route:String){rule.waitUntil(60000){rule.onAllNodesWithTag("destination:$route").fetchSemanticsNodes().isNotEmpty()};rule.waitForIdle()}
-    private fun top(label:String,route:String){rule.onNode(hasText(label) and hasAnyAncestor(hasTestTag("bottom-navigation"))).performClick();waitPage(route)}
+    private fun waitPage(route:String){
+        // 顶层页面要等底部导航出现：那说明快照已加载、NavHost 已建立；只看 destination 标签会在加载态就放行。
+        val topRoute=route in setOf("today","plan","review","me")
+        rule.waitUntil(60000){
+            rule.onAllNodesWithTag("destination:$route").fetchSemanticsNodes().isNotEmpty() &&
+            (!topRoute || rule.onAllNodesWithTag("bottom-navigation").fetchSemanticsNodes().isNotEmpty())
+        }
+        rule.waitForIdle()
+    }
+    private fun top(label:String,route:String){
+        val m=hasText(label) and hasAnyAncestor(hasTestTag("bottom-navigation"))
+        rule.waitUntil(60000){rule.onAllNodes(m).fetchSemanticsNodes().isNotEmpty()}
+        rule.onNode(m).performClick();waitPage(route)
+    }
     private fun find(text:String){
         rule.waitUntil(15000){rule.onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().indices.reversed().any{i->runCatching{rule.onAllNodes(hasScrollToIndexAction())[i].performScrollToNode(hasText(text,substring=true))}.isSuccess} || rule.onAllNodesWithText(text,substring=true).fetchSemanticsNodes().isNotEmpty()}
     }
-    private fun click(text:String){find(text);val n=rule.onNode(hasText(text) and hasClickAction() and !hasSetTextAction());runCatching{n.performScrollTo()};n.assertIsDisplayed().performClick();rule.waitForIdle()}
+    private fun click(text:String){
+        find(text)
+        val m=hasText(text) and hasClickAction() and !hasSetTextAction()
+        rule.waitUntil(15000){rule.onAllNodes(m).fetchSemanticsNodes().isNotEmpty()}
+        val n=rule.onNode(m);runCatching{n.performScrollTo()};n.assertIsDisplayed().performClick();rule.waitForIdle()
+    }
     private fun entry(route:String){val m=hasTestTag("entry:$route");rule.onAllNodes(hasScrollToIndexAction()).onLast().performScrollToNode(m);rule.onNodeWithTag("entry:$route").performClick();waitPage(route)}
     private fun launch(task:String?=null,land:Boolean=false):ActivityScenario<MainActivity>{
-        val intent=Intent(app,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        // 桌面卡片入口必须显式置空：Activity 上如果留着旧的 widgetTask intent，重建时会带着它去跳转。
+        val intent=Intent(app,MainActivity::class.java)
+            .putExtra(MainActivity.EXTRA_WIDGET_TASK,"")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         return ActivityScenario.launch<MainActivity>(intent).also{scenario->
             scenario.onActivity{it.requestedOrientation=if(land)ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
             waitPage("today")
@@ -101,6 +121,8 @@ class UiDensityDeviceTest {
     }
     @Test fun captureThreePagesWithNormalAndExceptionalStates(){
         DeviceGuard.requireOwnedEmulator();var count=0
+        // 同一相位要能重复采集：先清掉上一轮截图，否则文件名冲突会让采集假失败。
+        File(app.cacheDir,"density-screenshots/$phase").deleteRecursively()
         try{
             for(mode in listOf(listOf(false,false,false),listOf(true,false,false),listOf(false,true,false),listOf(true,true,false),listOf(false,true,true),listOf(true,true,true))){
                 val(dark,large,land)=mode;val key="${if(dark)"dark" else "light"}-${if(large)"large" else "normal"}-${if(land)"land" else "port"}"
