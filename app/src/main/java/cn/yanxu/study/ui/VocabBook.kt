@@ -47,15 +47,15 @@ fun VocabCaptureCard(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, n
 @Composable
 fun VocabBookDialog(vm: StudyViewModel, s: StudySnapshot, close: () -> Unit) {
     val entries = s.vocabEntries()
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    PagePortal("review/vocabulary",close) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth().padding(16.dp)) {
+                    EntryBackButton(close)
                     Column(Modifier.weight(1f)) {
-                        Text("语境生词本", style = MaterialTheme.typography.headlineSmall)
+                        Text("语境生词本", style = MaterialTheme.typography.titleLarge)
                         Text("先看原句，再展开词义；只收录你实际读到的句子。", style = MaterialTheme.typography.bodySmall)
                     }
-                    TextButton(close) { Text("关闭") }
                 }
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (entries.isEmpty()) {

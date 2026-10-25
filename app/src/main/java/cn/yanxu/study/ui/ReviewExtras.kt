@@ -122,9 +122,10 @@ private fun SaveFilterDialog(
 
 @Composable
 fun WrongComparePicker(s: StudySnapshot, close: () -> Unit, onPick: (List<String>) -> Unit) {
-    val chosen = remember { mutableStateListOf<String>() }
+    PagePortal("wrong/compare-select",close) {
+    var chosen by rememberSaveable { mutableStateOf(listOf<String>()) }
     val rows = s.wrong.filter { it.nodeId.isNotBlank() }.sortedBy { it.dueDate }
-    AlertDialog(
+    EntryForm(
         close,
         title = { Text("选 2–3 道易混错题") },
         text = {
@@ -133,7 +134,7 @@ fun WrongComparePicker(s: StudySnapshot, close: () -> Unit, onPick: (List<String
                 rows.forEach { w ->
                     Row(
                         Modifier.fillMaxWidth().toggleable(w.id in chosen, role = Role.Checkbox, onValueChange = { checked ->
-                            if (checked && chosen.size < 3) chosen.add(w.id) else if (!checked) chosen.remove(w.id)
+                            if (checked && chosen.size < 3) chosen = chosen + w.id else if (!checked) chosen = chosen - w.id
                         }).padding(vertical = 3.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -153,12 +154,14 @@ fun WrongComparePicker(s: StudySnapshot, close: () -> Unit, onPick: (List<String
         },
         dismissButton = { TextButton(close) { Text("取消") } }
     )
+    }
 }
 
 @Composable
 fun WrongCompareDialog(s: StudySnapshot, ids: List<String>, close: () -> Unit, openTask: (String) -> Unit) {
+    PagePortal("wrong/compare/"+RouteIds.encode(ids.joinToString(",")),close) {
     val items = s.wrongCompare(ids)
-    AlertDialog(
+    EntryForm(
         close,
         title = { Text("易混错题对照") },
         text = {
@@ -200,16 +203,18 @@ fun WrongCompareDialog(s: StudySnapshot, ids: List<String>, close: () -> Unit, o
         },
         confirmButton = { TextButton(close) { Text("关闭") } }
     )
+    }
 }
 
 /** C49：单题的原题、我的作答、订正对照；订正默认收起。 */
 @Composable
 fun WrongDetailDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, close: () -> Unit, openTask: (String) -> Unit) {
+    PagePortal("wrong/detail/"+RouteIds.encode(wrong.id),close) {
     val snap = parseWrongSnapshot(wrong.solution)
     var reveal by rememberSaveable(wrong.id) { mutableStateOf(false) }
     var showQuestionCard by remember { mutableStateOf(false) }
     val material = s.materialForWrong(wrong)
-    AlertDialog(
+    EntryForm(
         close,
         title = { Text("原题 / 我的作答 / 订正") },
         text = {
@@ -246,6 +251,7 @@ fun WrongDetailDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion
         dismissButton = { TextButton(close) { Text("先不展开") } }
     )
     if (showQuestionCard) QuestionCardDialog(vm, s, wrong) { showQuestionCard = false }
+    }
 }
 
 // ---------------------------------------------------------------------------

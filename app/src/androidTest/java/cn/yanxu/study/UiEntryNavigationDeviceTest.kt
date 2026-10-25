@@ -72,6 +72,7 @@ class UiEntryNavigationDeviceTest {
         waitPage(route)
     }
     private fun top(label:String,route:String) {
+        rule.waitUntil(60000){rule.onAllNodesWithTag("bottom-navigation").fetchSemanticsNodes().isNotEmpty()}
         rule.onNode(hasText(label) and hasAnyAncestor(hasTestTag("bottom-navigation"))).performClick()
         waitPage(route)
     }
@@ -148,6 +149,36 @@ class UiEntryNavigationDeviceTest {
             rule.onNode(hasSetTextAction() and hasText("界面验收")).assertExists()
         }
         println("UI_STATE_READBACK profileDraft=1/1 storedGoalUnchanged=1/1 searchBack=1/1 searchRotation=1/1")
+    }
+    @Test fun reviewEntriesAndWrongRecordKeepTheirRealBehavior() {
+        ActivityScenario.launch(MainActivity::class.java).use {scenario->
+            waitPage("today");top("复盘","review")
+            val roots=listOf("review/report" to "数字只统计这一时间段", "review/practice" to "错题本", "review/daily" to "用两分钟", "review/exams" to "记录测试成绩")
+            val practice=listOf("wrong/bank" to "拍题/选图收进来", "wrong/random" to "抽一题开始", "review/queue" to "复习", "review/vocabulary" to "先看原句", "review/paper" to "按真实书册", "wrong/compare-select" to "选 2–3 道易混错题")
+            val visited=mutableSetOf<String>()
+            roots.forEach{(target,label)->entry(target);waitPage(target);marker(label);rule.onNodeWithTag("bottom-navigation").assertDoesNotExist();backTo("review");visited+=target}
+            entry("review/practice");waitPage("review/practice")
+            practice.forEach{(target,label)->entry(target);waitPage(target);marker(label);rule.onNodeWithTag("bottom-navigation").assertDoesNotExist();backTo("review/practice");visited+=target}
+            assertEquals(10,visited.size)
+            entry("wrong/bank");waitPage("wrong/bank")
+            marker("合成错因：混淆条件")
+            rule.onNodeWithTag("wrong-row:ui-entry-wrong").performClick();waitPage("wrong/bank-detail/{id}")
+            entry("wrong/detail/ui-entry-wrong");waitPage("wrong/detail/{id}")
+            marker("没有结构化题面")
+            rule.onNodeWithText("订正：",substring=true).assertDoesNotExist()
+            rule.onNodeWithText("展开订正与答案").performClick();marker("订正：")
+            scenario.recreate();waitPage("wrong/detail/{id}");marker("订正：")
+            backTo("wrong/bank-detail/{id}");backTo("wrong/bank");backTo("review/practice")
+            entry("wrong/random");waitPage("wrong/random")
+            rule.onNodeWithText("抽一题开始").performClick();waitPage("wrong/review/{ids}")
+            scenario.recreate();waitPage("wrong/review/{ids}")
+            marker("旧答案、订正和 AI 分析默认不展开")
+            rule.onNodeWithText("答对了").performClick()
+            marker("这一轮结束")
+            val saved=runBlocking(Dispatchers.IO){app.repository.snapshot()}
+            assertEquals(1,saved.wrongEvents("ui-entry-wrong").size)
+            println("UI_REVIEW_COVERAGE read=10 expected=10 missing=0 recordRevealRotation=1/1 roundRecordedExactlyOnce=1/1")
+        }
     }
     @Test fun aLateEditorSaveCannotCloseThePageOpenedAfterLeavingIt() {
         ActivityScenario.launch(MainActivity::class.java).use {scenario->

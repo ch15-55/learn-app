@@ -24,24 +24,80 @@ import cn.yanxu.study.engine.isSelfReport
 import cn.yanxu.study.engine.toggleAnswer
 import cn.yanxu.study.engine.filterWrongQuestions
 import cn.yanxu.study.engine.allPaperBatches
+import cn.yanxu.study.engine.wrongPool
+import cn.yanxu.study.engine.pickWrong
 import cn.yanxu.study.engine.paperWrongs
 import cn.yanxu.study.engine.revisitNumbers
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 
-@Composable fun ReviewScreen(vm: StudyViewModel,s: StudySnapshot,onOpenHub:(Int)->Unit={},onAskAi:(String)->Unit={},onOpenAiSettings:()->Unit={},open: (String)->Unit) {
-    var tab by rememberSaveable{mutableIntStateOf(0)}
-    Column(Modifier.fillMaxSize()) {
-        val started=s.sessions.any{it.seconds>0} || s.attempts.isNotEmpty() || s.reflections.isNotEmpty() || s.exams.isNotEmpty() || s.wrong.isNotEmpty() || s.images.isNotEmpty()
-        PageHeader(if(started)"看见真正的进步。" else "第一条记录，从这里开始。",if(started)"把时间、练习与理解，慢慢积累成进步。" else "还没有学习记录。完成今天这一小步后，再来看看留下了什么。","学习回顾 / REVIEW")
-        ScrollableTabRow(tab,edgePadding=16.dp,containerColor=MaterialTheme.colorScheme.background,divider={}){listOf("学习报告","错题与复习","每日复盘","考试记录").forEachIndexed{i,t->Tab(tab==i,{tab=i},text={Text(t)})}}
-        PageContent(tab,Modifier.weight(1f).fillMaxWidth()) { page-> when(page) {
-            0 -> Statistics(vm,s)
-            1 -> WrongAndReview(vm,s,open,onOpenHub,onAskAi,onOpenAiSettings)
-            2 -> ReflectionScreen(vm,s)
-            3 -> ExamsScreen(vm,s,open)
-        } }
+@Composable fun ReviewScreen(vm:StudyViewModel,s:StudySnapshot,onOpen:(String)->Unit) {
+    val privacy by vm.privacyMask.collectAsState()
+    val focus by vm.pendingFocus.collectAsState()
+    LaunchedEffect(focus) {
+        focus?.takeIf{it.kind=="wrong"}?.let { vm.consumeFocus();onOpen("wrong/bank-detail/"+RouteIds.encode(it.id)) }
+    }
+    val today=LocalDate.now()
+    val summaries=if(privacy)listOf("review/report","review/practice","review/daily","review/exams").associateWith{"隐私遮挡已开启"} else mapOf(
+        "review/report" to ("最近7天 "+s.sessions.filter{it.date>=today.minusDays(6).toString() && it.date<=today.toString()}.sumOf{it.seconds}/60+" 分钟"),
+        "review/practice" to ("待复习 "+s.wrong.count{!it.resolved && it.dueDate<=today.toString()}+" 题"),
+        "review/daily" to if(s.reflections.any{it.date==today.toString()})"今天已保存" else "今天尚未复盘",
+        "review/exams" to (s.exams.maxByOrNull{it.date}?.let{it.date+" · "+it.subject} ?: "还没有考试记录")
+    )
+    Column(Modifier.fillMaxSize()){EntryHeader({Text("复盘")});EntryMenu("review",summaries,onOpen)}
+}
+
+@Composable fun PracticeHome(s:StudySnapshot,onOpen:(String)->Unit) {
+    EntryMenu("review/practice",mapOf("wrong/bank" to ("未解决 "+s.wrong.count{!it.resolved}+" 题"),"review/queue" to (s.reviews.size.toString()+" 个知识点")),onOpen)
+}
+
+@Composable fun KnowledgeReviewQueue(vm:StudyViewModel,s:StudySnapshot,open:(String)->Unit) {
+    LazyColumn(contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
+        if(s.reviews.isEmpty())item{Text("完成学习任务后，这里会出现复习安排。")}
+        items(s.reviews.sortedBy{it.dueDate},key={it.nodeId}){r->SurfaceCard {
+            Text(s.nodes.find{it.id==r.nodeId}?.title ?: r.nodeId)
+            Text("下次复习 "+r.dueDate)
+            TextButton({vm.act("今日复习已安排"){vm.repo.scheduleReview(r.nodeId)}}){Text("安排到今日可用时段")}
+            s.tasks.firstOrNull{it.nodeId==r.nodeId && it.kind=="复习" && it.date==LocalDate.now().toString()}?.let{t->TextButton({open(t.id)}){Text("打开复习任务")}}
+        }}
+    }
+}
+
+@Composable fun PaperReviewPage(vm:StudyViewModel,s:StudySnapshot,onOpen:(String)->Unit) {
+    val batches=s.allPaperBatches()
+    LazyColumn(contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
+        item{Text("按真实书册、章节与题号回访；先自己答，再看旧订正。",style=MaterialTheme.typography.bodySmall)}
+        if(batches.isEmpty())item{Text("还没有纸书练习记录。完成纸书任务后再来回访。")}
+        items(batches,key={it.id}){batch->SurfaceCard {
+            val linked=s.paperWrongs(batch)
+            Text((batch.book.ifBlank{"纸书练习"}+" · "+batch.section).trim(),style=MaterialTheme.typography.titleMedium)
+            Text(batch.date+" · "+batch.entries.size+"题 · 需回访 "+batch.revisitNumbers().size+"题",style=MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                TextButton({vm.paperRevisit(batch){}}){Text(if(linked.isEmpty())"转入错题本" else "补齐题号")}
+                TextButton({vm.paperRevisit(batch){ids->if(ids.isNotEmpty())onOpen("wrong/review/"+RouteIds.encode(ids.joinToString(",")))}},enabled=batch.revisitNumbers().isNotEmpty()){Text("回访这组题")}
+            }
+        }}
+    }
+}
+
+@Composable fun RandomWrongPage(vm:StudyViewModel,s:StudySnapshot,onOpen:(String)->Unit) {
+    val filter=cn.yanxu.study.engine.WrongFilter()
+    val eligible=s.wrongPool(filter)
+    LazyColumn(contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
+        item {
+            Text("随机复习",style=MaterialTheme.typography.titleMedium)
+            Text("从当前未会题中抽一题；空结果不跨范围补题，作答前不展开旧答案。",style=MaterialTheme.typography.bodySmall)
+            Button({
+                val pick=s.pickWrong(filter,1)
+                if(pick.items.isEmpty())vm.message.value="当前没有可抽的题目"
+                else onOpen("wrong/review/"+RouteIds.encode(pick.items.joinToString(","){it.wrong.id}))
+            },enabled=eligible.isNotEmpty()){Text("抽一题开始")}
+        }
+        if(eligible.isEmpty())item{Text("当前没有可复习的错题。")}
+        s.wrong.filter{!it.resolved && it.dueDate<=LocalDate.now().toString()}.minByOrNull{it.dueDate}?.let { first->
+            item{EntryRow("wrong/repractice/"+RouteIds.encode(first.id),title="记录最早到期一题的练习",onOpen=onOpen)}
+        }
     }
 }
 
@@ -147,139 +203,13 @@ import java.util.UUID
     }
 }
 
-@Composable fun WrongAndReview(vm: StudyViewModel,s: StudySnapshot,open: (String)->Unit,onOpenHub:(Int)->Unit={},onAskAi:(String)->Unit={},onOpenAiSettings:()->Unit={}) {
-    val pendingFocus by vm.pendingFocus.collectAsState()
-    // 只读取焦点，不在这里消费：错题本是按钮打开的对话框，
-    // 组合期就消费掉会让「打开错题本」时拿不到目标记录。
-    val pendingWrongId: String? = pendingFocus?.takeIf { it.kind == "wrong" }?.id
-    var redo by remember{mutableStateOf<WrongQuestion?>(null)}
-    var wrongFilter by rememberSaveable{mutableIntStateOf(2)}
-    var wrongSubject by rememberSaveable{mutableStateOf("all")}
-    var wrongError by rememberSaveable{mutableStateOf("all")}
-    // W05：保存筛选与节点维度、个人难度共用同一份筛选条件。
-    var wrongNodeIds by rememberSaveable{mutableStateOf(listOf<String>())}
-    var wrongDifficulty by rememberSaveable{mutableStateOf(listOf<Int>())}
-    var comparePicker by remember{mutableStateOf(false)}
-    var compareIds by remember{mutableStateOf<List<String>>(emptyList())}
-    var compareShow by remember{mutableStateOf(false)}
-    var detailWrong by remember{mutableStateOf<WrongQuestion?>(null)}
-    var materialWrong by remember{mutableStateOf<WrongQuestion?>(null)}
-    var cardWrong by remember{mutableStateOf<WrongQuestion?>(null)}
-    var evidenceNode by remember{mutableStateOf<SyllabusNode?>(null)}
-    var bankOpen by rememberSaveable{mutableStateOf(false)}
-    var vocabOpen by rememberSaveable{mutableStateOf(false)}
-    var paperReviewIds by remember{mutableStateOf<List<String>>(emptyList())}
-    val paperBatches=s.allPaperBatches()
-    val todayText=LocalDate.now().toString()
-    val status=when(wrongFilter){1->"unresolved";3->"new";2->"due";else->"all"}
-    val visibleWrong=s.filterWrongQuestions(wrongSubject,status,wrongError,todayText)
-        // W05：保存筛选里的节点 / 难度维度在主筛选基础上再缩范围。
-        .filter { w -> wrongNodeIds.isEmpty() || w.nodeId in wrongNodeIds }
-        .filter { w -> wrongDifficulty.isEmpty() || s.wrongMeta(w.id)?.personalDifficulty in wrongDifficulty }
-    val notedToday=s.wrong.count{wrongNotedOn(it,todayText,s.record<String>("wrong-noted:${it.id}"))}
-    LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
-        item {
-            Text(if(notedToday==0)"今天还没有新错题。到期未解决的仍在下面。" else "今天新记 $notedToday 题。还没到复习日的也会列在这里。",style=MaterialTheme.typography.bodySmall)
-            Text("默认同时显示到期未解决和今天新记的错题。重做前不展开答案。一次重做一道，不把多道错题合成预测分。",style=MaterialTheme.typography.bodySmall)
-            val firstDue=s.wrong.filter{!it.resolved && it.dueDate<=LocalDate.now().toString()}.minByOrNull{it.dueDate}
-            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                if(firstDue!=null)TextButton({redo=firstDue}){Text("重做最早到期的一题")}
-                TextButton({bankOpen=true}){Text("打开错题本 · 拍照/筛选/随机")}
-                TextButton({vocabOpen=true}){Text("语境生词本")}
-                TextButton({onOpenHub(0)}){Text("搜索全部记录")}
-                TextButton({comparePicker=true},enabled=s.wrong.size>=2){Text("对照易混错题")}
-            }
-        }
-        item { Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-            listOf("全部","未解决","到期","今天新增").forEachIndexed{i,label->FilterChip(wrongFilter==i,{wrongFilter=i},label={Text(label)})}
-            FilterChip(wrongSubject=="all",{wrongSubject="all"},label={Text("全部科目")})
-            subjectNames.forEach{(id,name)->FilterChip(wrongSubject==id,{wrongSubject=id},label={Text(name)})}
-        } }
-        item { Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-            val types=s.wrong.map{it.errorType}.distinct().sorted()
-            FilterChip(wrongError=="all",{wrongError="all"},label={Text("全部错因")})
-            types.forEach{type->FilterChip(wrongError==type,{wrongError=type},label={Text(type)})}
-        } }
-        item { SavedFiltersBar(vm,s,status,wrongSubject,wrongError,
-            subjectIds = listOfNotNull(wrongSubject.takeIf{it!="all"}),
-            errorTypes = listOfNotNull(wrongError.takeIf{it!="all"}),
-            nodeIds = wrongNodeIds,
-            personalDifficulty = wrongDifficulty
-        ){filter->
-            wrongFilter=when(filter.status){"unresolved"->1;"new"->3;"due"->2;else->0}
-            wrongSubject=filter.normalized().subjectIds.firstOrNull() ?: "all"
-            wrongError=filter.normalized().errorTypes.firstOrNull() ?: "all"
-            wrongNodeIds=filter.normalized().nodeIds
-            wrongDifficulty=filter.normalized().personalDifficulty
-        } }
-        if(visibleWrong.isEmpty()) item { SurfaceCard {
-            Text("这组筛选下没有错题",style=MaterialTheme.typography.titleMedium)
-            Text("没有为了凑结果跨出当前筛选补题。可以切回「全部」或清除错因筛选。",style=MaterialTheme.typography.bodySmall)
-            TextButton({wrongFilter=0;wrongSubject="all";wrongError="all"}){Text("清除筛选")}
-        } }
-        items(visibleWrong,key={it.id}) { w->SurfaceCard {
-            val snap=parseWrongSnapshot(w.solution)
-            val node=s.nodes.find{it.id==w.nodeId}
-            Text(node?.title ?: "知识点",style=MaterialTheme.typography.titleMedium)
-            Text("${w.errorType} · ${if(w.resolved)"已独立重做" else "${w.dueDate}待重做"}")
-            if(snap==null){
-                Text("错因：${w.reason}")
-                DetailDisclosure("对完后再看原来的思路"){Text(w.solution.ifBlank{"待补充"})}
-            }else{
-                Text("原题：${snap.question.prompt}",maxLines=3,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                snap.allAttempts.forEach{attempt->
-                    val opts=attempt.options
-                    Text(if(opts==null)"${attempt.date}：这次选择的下标还在，但当时的选项文字没有保存，不能可靠还原。"
-                        else "${attempt.date}：选择了 ${attempt.selected.map{opts.getOrNull(it) ?: "（超出当时选项）"}.joinToString("、")}",style=MaterialTheme.typography.bodySmall)
-                }
-                Text("保存重做结果后才显示答案与解析。",style=MaterialTheme.typography.bodySmall)
-            }
-            w.evidenceId?.let{id->s.images.find{it.id==id}?.let{EvidenceThumbnail(vm,it){open(w.taskId)}}}
-            Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-                TextButton({open(w.taskId)}){Text("查看原始记录")}
-                if(!w.resolved)TextButton({redo=w}){Text("记录重新练习")}
-                TextButton({detailWrong=w}){Text("原题/作答/订正")}
-                TextButton({materialWrong=w}){Text("回到基础材料")}
-                TextButton({cardWrong=w}){Text("提问卡片")}
-                if(node!=null)TextButton({evidenceNode=node}){Text("掌握依据")}
-            }
-        } }
-        if(paperBatches.isNotEmpty())item { Text("纸书回访（按真实书册/章节/题号）",style=MaterialTheme.typography.titleMedium) }
-        items(paperBatches.take(6),key={it.id}){batch->
-            val linked=s.paperWrongs(batch)
-            SurfaceCard {
-                Text("${batch.book.ifBlank{"纸书练习"}} · ${batch.section}".trim(),style=MaterialTheme.typography.titleMedium)
-                Text("${batch.date} · ${batch.entries.size} 题 · 需回访 ${batch.revisitNumbers().size} 题 · 已转错题本 ${linked.size} 题",style=MaterialTheme.typography.bodySmall)
-                Text("先自己答，再展开旧订正；纸书自评与客观判分分开记录，不要求抄整题。",style=MaterialTheme.typography.labelSmall)
-                Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-                    TextButton({vm.paperRevisit(batch){}}){Text(if(linked.isEmpty())"转入错题本" else "补齐题号")}
-                    TextButton({vm.paperRevisit(batch){ids->paperReviewIds=ids}},enabled=batch.revisitNumbers().isNotEmpty()){Text("回访这组题")}
-                }
-            }
-        }
-        item { Text("知识点复习队列",style=MaterialTheme.typography.titleMedium) }
-        items(s.reviews.sortedBy{it.dueDate},key={it.nodeId}){r->SurfaceCard {
-            Text(s.nodes.find{it.id==r.nodeId}?.title ?: r.nodeId);Text("下次复习 ${r.dueDate}")
-            TextButton({vm.act("今日复习已安排"){vm.repo.scheduleReview(r.nodeId)}}){Text("安排到今日可用时段")}
-            s.tasks.firstOrNull{it.nodeId==r.nodeId && it.kind=="复习" && it.date==LocalDate.now().toString()}?.let{t->TextButton({open(t.id)}){Text("打开复习任务")}}
-        }}
-        if(s.reviews.isEmpty() && s.wrong.isEmpty())item{Text("完成学习任务后，这里会出现复习安排。")}
-    }
-    if(comparePicker)WrongComparePicker(s,{comparePicker=false}){ids->compareIds=ids;compareShow=true;comparePicker=false}
-    if(bankOpen)WrongBankScreen(vm,s,open,{bankOpen=false},onOpenAiSettings=onOpenAiSettings,onAskAi=onAskAi,pendingDetailId=pendingWrongId)
-    if(vocabOpen)VocabBookDialog(vm,s){vocabOpen=false}
-    if(paperReviewIds.isNotEmpty())ReviewRoundDialog(vm,s,paperReviewIds){paperReviewIds=emptyList()}
-    if(compareShow && compareIds.size in 2..3)WrongCompareDialog(s,compareIds,{compareShow=false},open)
-    detailWrong?.let{w->WrongDetailDialog(vm,s,w,{detailWrong=null},open)}
-    materialWrong?.let{w->MaterialLinkDialog(s,w,{materialWrong=null},open)}
-    cardWrong?.let{w->QuestionCardDialog(vm,s,w){cardWrong=null}}
-    evidenceNode?.let{n->MasteryEvidenceDialog(s,n,{evidenceNode=null},open)}
-    redo?.let { w->
+@Composable fun WrongRepracticePage(vm:StudyViewModel,s:StudySnapshot,w:WrongQuestion,close:()->Unit) {
+    PagePortal("wrong/repractice/"+RouteIds.encode(w.id),close) {
         val snap=parseWrongSnapshot(w.solution)
-        var a by remember{mutableFloatStateOf(80f)};var independence by remember{mutableIntStateOf(-1)}
-        var picked by remember{mutableStateOf(setOf<Int>())}
+        var a by rememberSaveable{mutableFloatStateOf(80f)};var independence by rememberSaveable{mutableIntStateOf(-1)}
+        var picked by rememberSaveable{mutableStateOf(setOf<Int>())}
         val multiple=(snap?.question?.answers?.size ?: 0)>1
-        AlertDialog({redo=null},title={Text("重新练习结果")},text={Column(Modifier.verticalScroll(rememberScrollState())) {
+        EntryForm({close()},title={Text("重新练习结果")},text={Column(Modifier.verticalScroll(rememberScrollState())) {
             if(snap!=null){
                 Text(snap.question.prompt)
                 snap.question.options.forEachIndexed{i,o->
@@ -310,8 +240,8 @@ import java.util.UUID
             vm.repo.dao.putWrong(listOf(w.copy(resolved=accuracy>=80 && independence==0,dueDate=result.review.dueDate)))
             vm.repo.dao.putMastery(listOf(result.mastery));vm.repo.dao.putReviews(listOf(result.review))
             vm.repo.dao.putAttempts(listOf(PracticeAttempt(UUID.randomUUID().toString(),w.taskId,w.nodeId,today.toString(),accuracy,independence,redoMode)))
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){redo=null}
-        }},enabled=independence>=0 && (snap==null || picked.isNotEmpty())){Text("保存")}},dismissButton={TextButton({redo=null}){Text("取消")}})
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close()}
+        }},enabled=independence>=0 && (snap==null || picked.isNotEmpty())){Text("保存")}},dismissButton={TextButton({close()}){Text("取消")}})
     }
 }
 
@@ -355,13 +285,14 @@ private fun decodeReflectionDrafts(text:String):MutableMap<String,ReflectionDraf
     if(historyEdit!=null)ReflectionHistoryEditor(vm,s,historyEdit!!){historyEdit=null}
 }
 
-@Composable private fun ReflectionHistoryEditor(vm:StudyViewModel,s:StudySnapshot,day:String,close:()->Unit) {
+@Composable fun ReflectionHistoryEditor(vm:StudyViewModel,s:StudySnapshot,day:String,close:()->Unit) {
+    PagePortal("review/reflection/"+RouteIds.encode(day),close) {
     val existing=s.reflections.find{it.date==day}
     var understanding by rememberSaveable(day){mutableStateOf(existing?.understanding ?: "")}
     var difficulty by rememberSaveable(day){mutableStateOf(existing?.difficulty ?: "")}
     var adjustment by rememberSaveable(day){mutableStateOf(existing?.adjustment ?: "")}
     var energy by rememberSaveable(day){mutableFloatStateOf((existing?.energy ?: 3).toFloat())}
-    AlertDialog(close,title={Text("编辑 $day")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
+    EntryForm(close,title={Text("编辑 $day")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
         Text(day,style=MaterialTheme.typography.titleMedium)
         Field("今天真正理解了什么？",understanding,{understanding=it},single=false)
         Field("哪些题仍不会 / 时间花在了哪里？",difficulty,{difficulty=it},single=false)
@@ -371,6 +302,7 @@ private fun decodeReflectionDrafts(text:String):MutableMap<String,ReflectionDraf
         vm.repo.dao.putReflections(listOf(DailyReflection(day,understanding,difficulty,adjustment,energy.toInt())))
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close()}
     }}){Text("保存")}},dismissButton={TextButton(close){Text("取消")}})
+    }
 }
 
 @Composable fun ExamsScreen(vm: StudyViewModel,s: StudySnapshot,openTask:(String)->Unit={}) {
@@ -406,12 +338,13 @@ private fun decodeReflectionDrafts(text:String):MutableMap<String,ReflectionDraf
 }
 
 @Composable fun ExamEditor(vm: StudyViewModel,existing:MockExam?=null,examId:String,close: ()->Unit) {
+    PagePortal("review/exam/"+RouteIds.encode(examId),close) {
     val subjects=listOf("数学一","408","英语一","政治");val types=listOf("章节测试","专题测试","半套限时","限时模考","真实考试","普通练习")
     var subject by rememberSaveable(examId){mutableIntStateOf(subjects.indexOf(existing?.subject).coerceAtLeast(0))};var type by rememberSaveable(examId){mutableIntStateOf(types.indexOf(existing?.category).coerceAtLeast(0))}
     var source by rememberSaveable(examId){mutableStateOf(existing?.source ?: "")};var year by rememberSaveable(examId){mutableStateOf((existing?.year ?: LocalDate.now().year).toString())};var score by rememberSaveable(examId){mutableStateOf(existing?.score?.toString() ?: "")};var max by rememberSaveable(examId){mutableStateOf((existing?.maximum ?: defaultExamMax(subjects[subject],types[type])).toString())};var maxTouched by rememberSaveable(examId){mutableStateOf(existing!=null)};var minutes by rememberSaveable(examId){mutableStateOf((existing?.minutes ?: 60).toString())}
     var date by rememberSaveable(examId){mutableStateOf(existing?.date ?: LocalDate.now().toString())}
     var timed by rememberSaveable(examId){mutableStateOf(existing?.timed ?: true)};var independent by rememberSaveable(examId){mutableStateOf(existing?.independent ?: true)};var reason by rememberSaveable(examId){mutableStateOf(existing?.lostReason ?: "")}
-    AlertDialog(close,title={Text("测试记录")},text={Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+    EntryForm(close,title={Text("测试记录")},text={Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
         Choice("科目",subjects,subject,{subject=it;if(!maxTouched)max=defaultExamMax(subjects[it],types[type]).toString()});Choice("类型",types,type,{type=it;if(!maxTouched)max=defaultExamMax(subjects[subject],types[it]).toString()})
         Field("实际考试日期 YYYY-MM-DD",date,{date=it})
         Field("试卷来源",source,{source=it});Field("试卷年份",year,{year=it},numeric=true);Field("得分",score,{score=it},decimal=true);Field("满分",max,{maxTouched=true;max=it},numeric=true);Field("实际用时（分钟）",minutes,{minutes=it},numeric=true)
@@ -424,4 +357,5 @@ private fun decodeReflectionDrafts(text:String):MutableMap<String,ReflectionDraf
         vm.repo.dao.putExams(listOf(MockExam(examId,date,subjects[subject],source,year.toInt(),value,max.toInt(),minutes.toInt(),types[type],independent,timed,reason)))
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close()}
     }}){Text("保存")}},dismissButton={TextButton(close){Text("取消")}})
+    }
 }

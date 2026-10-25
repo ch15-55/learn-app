@@ -88,6 +88,10 @@ private fun entryIcon(route:String):ImageVector=when {
     }
 }
 
+@Composable internal fun EntryBackButton(back:()->Unit) {
+    IconButton(back){Icon(Icons.AutoMirrored.Outlined.ArrowBack,"返回")}
+}
+
 @Composable internal fun EntryPage(title:String,onBack:()->Unit,content:@Composable ()->Unit) {
     Column(Modifier.fillMaxSize().imePadding()) {EntryHeader({Text(title,maxLines=2,overflow=TextOverflow.Ellipsis)},onBack);Box(Modifier.weight(1f).fillMaxWidth()){content()}}
 }

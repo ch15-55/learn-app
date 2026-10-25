@@ -80,7 +80,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     // W05：保存当前筛选（规则而非题目集合）。
     var saveFilterOpen by rememberSaveable { mutableStateOf(false) }
     val rule = s.wrongRule()
-    val status = when (statusTab) { 1 -> "archived"; 2 -> "disputed"; 3 -> "all"; else -> "unresolved" }
+    val status = when (statusTab) { 1 -> "archived"; 2 -> "disputed"; 3 -> "all"; 4 -> "due"; 5 -> "new"; else -> "unresolved" }
     // 引擎本来就支持 nodeIds（N6：考前篮子可按节点挑），本轮把同一维度补进主筛选面板。
     // 保存筛选 / 随机复习 / 考前篮子 / 打印都共用同一个 filter，空结果不跨范围补题。
     val filter = WrongFilter(
@@ -88,22 +88,23 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
         errorTypes = errorFilter.toSet(), personalDifficulty = difficultyFilter.toSet(),
         status = status
     )
-    val pool = s.wrongPool(filter, includeArchived = statusTab == 1 || statusTab == 3)
+    val timedIds=if(statusTab in 4..5)s.filterWrongQuestions("all",status,"all",LocalDate.now().toString()).map{it.id}.toSet() else null
+    val pool = s.wrongPool(if(timedIds!=null)filter.copy(status="all") else filter, includeArchived = statusTab in listOf(1,3,4,5)).filter{timedIds==null || it.wrong.id in timedIds}
     val allItems = s.wrong.map { s.wrongItem(it) }
     val openCount = allItems.count { it.meta.dueForReview }
     val archivedCount = allItems.count { it.meta.archived || it.wrong.resolved }
     val disputedCount = allItems.count { it.meta.pausedForDispute }
 
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    PagePortal("wrong/bank",close) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    EntryBackButton(close)
                     Column(Modifier.weight(1f)) {
-                        Text("错题本", style = MaterialTheme.typography.headlineSmall)
+                        Text("错题本", style = MaterialTheme.typography.titleLarge)
                         Text("未会 $openCount · 已会 $archivedCount · 争议 $disputedCount", style = MaterialTheme.typography.bodySmall)
                     }
                     TextButton({ ruleOpen = true }) { Text(if (rule.active) "归档规则已启用" else "归档规则未启用") }
-                    TextButton(close) { Text("关闭") }
                 }
                 LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     item {
@@ -130,7 +131,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                     }
                     item {
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            listOf("未会", "已会", "争议", "全部").forEachIndexed { i, label ->
+                            listOf("未会", "已会", "争议", "全部", "到期", "今天新增").forEachIndexed { i, label ->
                                 FilterChip(statusTab == i, { statusTab = i }, label = { Text(label) })
                             }
                             FilterChip(filterExpanded, { filterExpanded = !filterExpanded }, label = { Text(if (filter.active) "筛选 · 已选" else "多维筛选") }, modifier = Modifier.testTag("wrong-bank-filter-toggle"))
@@ -203,7 +204,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
                                             nodeFilter = norm.nodeIds
                                             errorFilter = norm.errorTypes
                                             difficultyFilter = norm.personalDifficulty
-                                            statusTab = when (norm.status) { "archived" -> 1; "disputed" -> 2; "all" -> 3; else -> 0 }
+                                            statusTab = when (norm.status) { "archived" -> 1; "disputed" -> 2; "all" -> 3; "due" -> 4; "new" -> 5; else -> 0 }
                                             filterExpanded = true
                                         },
                                         label = { Text(saved.name) },
@@ -563,7 +564,7 @@ private fun WrongBankRow(
 ) {
     val node = item.node
     val meta = item.meta
-    SurfaceCard(Modifier.clickable(onClick = onClick)) {
+    SurfaceCard(Modifier.testTag("wrong-row:"+item.wrong.id).clickable(onClick = onClick)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(node?.title ?: "未归类", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             Text(if (meta.archived || item.wrong.resolved) "已会" else if (meta.pausedForDispute) "争议暂停" else "未会", style = MaterialTheme.typography.labelLarge)
@@ -905,7 +906,7 @@ private fun SplitCaptureDialog(
 private fun <T> List<T>.replaceAt(index: Int, value: T): List<T> = toMutableList().also { it[index] = value }
 
 @Composable
-private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, openTask: (String) -> Unit, close: () -> Unit, onOpenAiSettings: ()->Unit = {}, onAskAi: (String)->Unit = {}) {
+fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, openTask: (String) -> Unit, close: () -> Unit, onOpenAiSettings: ()->Unit = {}, onAskAi: (String)->Unit = {}) {
     val meta = s.wrongMeta(wrong.id) ?: s.synthesizedWrongMeta(wrong)
     val events = s.wrongEvents(wrong.id)
     val progress = evaluateWrong(wrong, meta, events, s.wrongRule())
@@ -932,17 +933,18 @@ private fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQu
     var userWork by rememberSaveable { mutableStateOf("") }
     val images = s.images.filter { it.id in meta.tags.map { t -> t.imageId } }
 
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    PagePortal("wrong/bank-detail/"+RouteIds.encode(wrong.id),close) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    EntryBackButton(close)
                     Column(Modifier.weight(1f)) {
-                        Text(s.nodes.find { it.id == wrong.nodeId }?.title ?: "错题", style = MaterialTheme.typography.headlineSmall)
+                        Text(s.nodes.find { it.id == wrong.nodeId }?.title ?: "错题", style = MaterialTheme.typography.titleLarge)
                         Text("${meta.sourceBook.ifBlank { "来源未记" }} · ${meta.sourceType.ifBlank { "未分类" }}", style = MaterialTheme.typography.bodySmall)
                     }
-                    TextButton(close) { Text("关闭") }
                 }
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    EntryRow("wrong/detail/"+RouteIds.encode(wrong.id),title="原题 / 我的作答 / 订正",onOpen=LocalEntryNavigation.current?.open ?: {})
                     Text(meta.statement.ifBlank { wrong.reason }.ifBlank { "（只有原图）" }, style = MaterialTheme.typography.titleMedium)
                     if (meta.originalRecognition.isNotBlank() && meta.originalRecognition != meta.statement) {
                         DetailDisclosure("最初识别/输入（保留原样）") { Text(meta.originalRecognition) }
@@ -1303,7 +1305,8 @@ private fun WrongRuleDialog(vm: StudyViewModel, rule: WrongRuleSettings, close: 
 
 @Composable
 fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, onClose: () -> Unit) {
-    val sessionKey = remember { UUID.randomUUID().toString().take(8) }
+    PagePortal("wrong/review/"+RouteIds.encode(ids.joinToString(",")),onClose) {
+    val sessionKey = rememberSaveable { UUID.randomUUID().toString().take(8) }
     var index by rememberSaveable { mutableIntStateOf(0) }
     var usedHint by rememberSaveable { mutableStateOf(false) }
     var guessed by rememberSaveable { mutableStateOf(false) }
@@ -1314,7 +1317,7 @@ fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, o
     val meta = wrong?.let { s.wrongMeta(it.id) ?: s.synthesizedWrongMeta(it) }
     val finished = index >= ids.size
 
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text(if (finished) "这一轮结束" else "随机复习 ${index + 1} / ${ids.size}") },
         text = {
@@ -1372,4 +1375,5 @@ fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, o
         },
         dismissButton = { TextButton(onClose) { Text("结束本轮") } }
     )
+    }
 }

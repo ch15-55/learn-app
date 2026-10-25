@@ -1,6 +1,6 @@
 # 入口迁移清单
 
-目录读取66/66；本批实际点击/返回38/38（我的25、工具首页6、本地工具7），其余28项尚未迁移验证。
+目录读取66/66；实际点击/返回48/48，剩余18项目录入口待迁移验证。动态实体页另计。
 
 | 原入口/实现 | 目标独立页面 | 路由 | 实测 |
 |---|---|---|---|
@@ -42,16 +42,16 @@
 | StudyToolsTab#3 | 高数直观图 | `tools/math` | 设备点击/返回通过 |
 | StudyToolsTab#4 | C++ 追踪 | `tools/cpp` | 设备点击/返回通过 |
 | StudyToolsTab#5 | 计组计网过程图 | `tools/hardware` | 设备点击/返回通过 |
-| ReviewScreen#0 | 学习报告 | `review/report` | 待迁移/待验 |
-| ReviewScreen#1 | 错题与复习 | `review/practice` | 待迁移/待验 |
-| ReviewScreen#2 | 每日复盘 | `review/daily` | 待迁移/待验 |
-| ReviewScreen#3 | 考试记录 | `review/exams` | 待迁移/待验 |
-| WrongBankScreen | 错题本 | `wrong/bank` | 待迁移/待验 |
-| WrongBankScreen:reviewOpen | 随机复习 | `wrong/random` | 待迁移/待验 |
-| WrongAndReview:reviews | 知识点复习队列 | `review/queue` | 待迁移/待验 |
-| VocabBookDialog | 语境生词本 | `review/vocabulary` | 待迁移/待验 |
-| WrongAndReview:paperBatches | 纸书回访 | `review/paper` | 待迁移/待验 |
-| WrongComparePicker | 易混错题对照 | `wrong/compare-select` | 待迁移/待验 |
+| ReviewScreen#0 | 学习报告 | `review/report` | 设备点击/返回通过 |
+| ReviewScreen#1 | 错题与复习 | `review/practice` | 设备点击/返回通过 |
+| ReviewScreen#2 | 每日复盘 | `review/daily` | 设备点击/返回通过 |
+| ReviewScreen#3 | 考试记录 | `review/exams` | 设备点击/返回通过 |
+| WrongBankScreen | 错题本 | `wrong/bank` | 设备点击/返回通过 |
+| WrongBankScreen:reviewOpen | 随机复习 | `wrong/random` | 设备点击/返回通过 |
+| WrongAndReview:reviews | 知识点复习队列 | `review/queue` | 设备点击/返回通过 |
+| VocabBookDialog | 语境生词本 | `review/vocabulary` | 设备点击/返回通过 |
+| WrongAndReview:paperBatches | 纸书回访 | `review/paper` | 设备点击/返回通过 |
+| WrongComparePicker | 易混错题对照 | `wrong/compare-select` | 设备点击/返回通过 |
 | PlanScreen:管理操作 | 计划管理 | `plan/manage` | 待迁移/待验 |
 | PlanScreen#1 | 知识树 | `plan/knowledge` | 待迁移/待验 |
 | PlanScreen#2 | 学习路线 | `plan/curriculum` | 待迁移/待验 |
