@@ -1,8 +1,10 @@
 # 研序版本号与提示词规则
 
-## 当前状态：2.0.29 / versionCode 72（未发布候选）
+## 当前状态：2.0.29 / versionCode 72（已测试未发布候选）
 
-2026-10-25：从正式 2.0.28/code71 开始，三页布局、底栏大字号与提示条避让优化；源码候选 2.0.29/code72，本批仅升一次。正式包仍为下述 2.0.28，dist 与发行清单不覆盖。验收及未验范围以 requirements/ui-adaptive-polish-20261025/handoff.md 为准，不继承历史通过。仅推 task/ui-adaptive-polish-20261025，不合 main、不发布。
+2026-10-25：从正式 2.0.28/code71 开始，完成三页布局、近义入口说明、底栏大字号、系统导航区与提示条避让优化；源码候选 2.0.29/code72，本批仅升一次。正式包仍为下述 2.0.28，dist 与发行清单不覆盖。
+本批实测：选定 JVM 5/5 个 XML、27/27 例，失败/错误/跳过 0；lint 0 错误、36 警告、2 提示；API33 模拟器改后设备用例 5/5；改前改后截图各 64/64，64 对同名同尺寸，2/2 合成夹具一致。真机、Android 16、TalkBack、真实 AI 与七天观察未验；27 例不是全量 757 例。
+候选 APK：`build/ui-adaptive-polish-20261025/YanXu-2.0.29-candidate.apk`，20,759,894 字节，SHA-256 `0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4`。完整边界见[候选交付记录](requirements/ui-adaptive-polish-20261025/delivery.md)。仅推 task/ui-adaptive-polish-20261025，不合 main、不发布。
 
 ## 当前正式包：2.0.28 / versionCode 71
 

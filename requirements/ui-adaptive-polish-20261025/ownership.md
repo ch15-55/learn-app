@@ -2,7 +2,7 @@
 
 基线 main 294c7f9（正式 2.0.28/code71），origin=https://github.com/ch15-55/learn-app.git。目录 F:\学习app；暂存与已跟踪改动均空，无相关已有工作，不制造空 checkpoint。其他会话 idle/notLoaded，无并行作业；不派 Agent。已有未跟踪图片/文档归他线，原样保留。
 
-分支 task/ui-adaptive-polish-20261025；候选版本拟 2.0.29/code72（构建前再核最大占用）。不合 main、不发布、不覆盖 dist。
+分支 task/ui-adaptive-polish-20261025；候选版本 2.0.29/code72。最终状态为已测试未发布候选；不合 main、不发布、不覆盖 dist。
 
 |路径|负责线|状态/范围|
 |---|---|---|
