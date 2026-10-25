@@ -1,6 +1,6 @@
 # 入口迁移清单
 
-目录读取66/66；实际点击/返回48/48，剩余18项目录入口待迁移验证。动态实体页另计。
+目录读取66/66；三批静态入口实际点击/返回66/66。动态实体页、任务分区和更深层表单单独继续验证，不等于整项任务完成。
 
 | 原入口/实现 | 目标独立页面 | 路由 | 实测 |
 |---|---|---|---|
@@ -52,23 +52,23 @@
 | VocabBookDialog | 语境生词本 | `review/vocabulary` | 设备点击/返回通过 |
 | WrongAndReview:paperBatches | 纸书回访 | `review/paper` | 设备点击/返回通过 |
 | WrongComparePicker | 易混错题对照 | `wrong/compare-select` | 设备点击/返回通过 |
-| PlanScreen:管理操作 | 计划管理 | `plan/manage` | 待迁移/待验 |
-| PlanScreen#1 | 知识树 | `plan/knowledge` | 待迁移/待验 |
-| PlanScreen#2 | 学习路线 | `plan/curriculum` | 待迁移/待验 |
-| PlanScreen#3 | 课表与时间 | `plan/timetable` | 待迁移/待验 |
-| PlanScreen#4 | 全程计划 | `plan/horizon` | 待迁移/待验 |
-| AvailabilityEditor | 学习窗口与休息日 | `plan/windows` | 待迁移/待验 |
-| TimetableImportScreen | 课表导入与校正 | `plan/import` | 待迁移/待验 |
-| PlanScreen:排程说明 | 排程口径 | `plan/rules` | 待迁移/待验 |
-| PlanScreen:horizonPreview | 重排预览与撤回 | `plan/replan` | 待迁移/待验 |
-| BlockTimeDialog | 临时挡期 | `plan/block` | 待迁移/待验 |
-| ExamWeekDialog | 考试与实习周 | `plan/exam-week` | 待迁移/待验 |
-| AcademicCalendarDialog | 学期与假期 | `plan/academic` | 待迁移/待验 |
-| SemesterSwitchDialog | 新学期切换 | `plan/semester` | 待迁移/待验 |
-| TodayScreen:次要面板 | 今日更多 | `today/more` | 待迁移/待验 |
-| DailyLineCard | 今日记录与日结 | `today/progress` | 待迁移/待验 |
-| TodayScreen:planned/target | 今日容量与安排 | `today/capacity` | 待迁移/待验 |
-| TodayScreen:pendingWork | 续学队列 | `today/continuations` | 待迁移/待验 |
-| TodayScreen:RolloverRecord | 顺延与待处理 | `today/rollover` | 待迁移/待验 |
+| PlanScreen:管理操作 | 计划管理 | `plan/manage` | 设备点击/返回通过 |
+| PlanScreen#1 | 知识树 | `plan/knowledge` | 设备点击/返回通过 |
+| PlanScreen#2 | 学习路线 | `plan/curriculum` | 设备点击/返回通过 |
+| PlanScreen#3 | 课表与时间 | `plan/timetable` | 设备点击/返回通过 |
+| PlanScreen#4 | 全程计划 | `plan/horizon` | 设备点击/返回通过 |
+| AvailabilityEditor | 学习窗口与休息日 | `plan/windows` | 设备点击/返回通过 |
+| TimetableImportScreen | 课表导入与校正 | `plan/import` | 设备点击/返回通过 |
+| PlanScreen:排程说明 | 排程口径 | `plan/rules` | 设备点击/返回通过 |
+| PlanScreen:horizonPreview | 重排预览与撤回 | `plan/replan` | 设备点击/返回通过 |
+| BlockTimeDialog | 临时挡期 | `plan/block` | 设备点击/返回通过 |
+| ExamWeekDialog | 考试与实习周 | `plan/exam-week` | 设备点击/返回通过 |
+| AcademicCalendarDialog | 学期与假期 | `plan/academic` | 设备点击/返回通过 |
+| SemesterSwitchDialog | 新学期切换 | `plan/semester` | 设备点击/返回通过 |
+| TodayScreen:次要面板 | 今日更多 | `today/more` | 设备点击/返回通过 |
+| DailyLineCard | 今日记录与日结 | `today/progress` | 设备点击/返回通过 |
+| TodayScreen:planned/target | 今日容量与安排 | `today/capacity` | 设备点击/返回通过 |
+| TodayScreen:pendingWork | 续学队列 | `today/continuations` | 设备点击/返回通过 |
+| TodayScreen:RolloverRecord | 顺延与待处理 | `today/rollover` | 设备点击/返回通过 |
 
 动态任务/小测/实体详情、拍题、重做、课表编辑等进入第五批清单；原业务操作保留，不以静态路由表冒充核验。

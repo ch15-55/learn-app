@@ -180,6 +180,46 @@ class UiEntryNavigationDeviceTest {
             println("UI_REVIEW_COVERAGE read=10 expected=10 missing=0 recordRevealRotation=1/1 roundRecordedExactlyOnce=1/1")
         }
     }
+    @Test fun todayAndPlanKeepTasksDirectWhileManagementDraftsSurviveRotation() {
+        ActivityScenario.launch(MainActivity::class.java).use{scenario->
+            waitPage("today");top("计划","plan")
+            lateinit var vm:StudyViewModel
+            scenario.onActivity{vm=ViewModelProvider(it)[StudyViewModel::class.java]}
+            rule.waitUntil(60000){!vm.busy.value && !vm.scheduleUpdating.value}
+            val before=runBlocking(Dispatchers.IO){app.repository.snapshot()}
+            entry("plan/manage");waitPage("plan/manage")
+            val management=listOf("me/capacity","plan/windows","plan/timetable","plan/import","plan/block","plan/exam-week","plan/academic","plan/semester","me/program","plan/knowledge","plan/curriculum","plan/horizon","plan/replan","plan/rules")
+            val verified=mutableSetOf("plan/manage")
+            management.forEach{target->
+                entry(target);waitPage(target);rule.onNodeWithContentDescription("返回").assertExists();rule.onNodeWithTag("bottom-navigation").assertDoesNotExist()
+                if(target=="plan/import") {
+                    rule.onNodeWithText("粘贴课表文字或 ICS 内容").performTextReplacement("高等数学 周一 08:00-09:40 1-16周")
+                    rule.onNodeWithText("本地解析").performScrollTo().performClick();marker("识别结果")
+                    scenario.recreate();waitPage(target);marker("识别结果")
+                    rule.onNode(hasSetTextAction() and hasText("高等数学 周一 08:00-09:40 1-16周")).assertExists()
+                }
+                if(target=="plan/windows") {
+                    val fields=rule.onAllNodes(hasSetTextAction() and hasText("开始"))
+                    fields[0].performTextReplacement("08:17")
+                    scenario.recreate();waitPage(target)
+                    rule.onNode(hasSetTextAction() and hasText("08:17")).assertExists()
+                }
+                backTo("plan/manage");if(target.startsWith("plan/"))verified+=target
+            }
+            entry("plan/timetable");entry("plan/personal");waitPage("plan/personal");scenario.recreate();waitPage("plan/personal");backTo("plan/timetable");backTo("plan/manage");backTo("plan")
+            top("今日","today")
+            rule.onNodeWithContentDescription("后一天").performScrollTo().performClick()
+            entry("today/more");waitPage("today/more?date={date}");verified+="today/more"
+            listOf("today/progress","today/capacity","today/continuations","today/rollover").forEach{target->
+                entry(target);waitPage(target+"?date={date}");rule.onNodeWithContentDescription("返回").assertExists();backTo("today/more?date={date}");verified+=target
+            }
+            backTo("today");marker("回到今天")
+            assertEquals(18,verified.size)
+            val after=runBlocking(Dispatchers.IO){app.repository.snapshot()}
+            assertEquals(before.courses,after.courses);assertEquals(before.availability,after.availability)
+            println("UI_TODAY_PLAN_COVERAGE read=18 expected=18 missing=0 personalTimetable=1/1 windowsDraftRotation=1/1 parsedTimetableRotation=1/1 storedSchedulesUnchanged=1/1 selectedDate=1/1")
+        }
+    }
     @Test fun aLateEditorSaveCannotCloseThePageOpenedAfterLeavingIt() {
         ActivityScenario.launch(MainActivity::class.java).use {scenario->
             waitPage("today");rule.waitUntil(60000){rule.onAllNodesWithTag("bottom-navigation").fetchSemanticsNodes().isNotEmpty()}

@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -39,20 +40,33 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
     }
     var semester by rememberSaveable { mutableStateOf(s.profile.semesterStart) }
     var text by rememberSaveable { mutableStateOf("") }
-    var courses by remember { mutableStateOf<List<ParsedCourse>>(emptyList()) }
-    var warnings by remember { mutableStateOf<List<String>>(emptyList()) }
-    var missing by remember { mutableStateOf<List<String>>(emptyList()) }
-    var unsupported by remember { mutableStateOf<List<String>>(emptyList()) }
-    var format by remember { mutableStateOf("") }
-    var sourceNote by remember { mutableStateOf("") }
-    var editIndex by remember { mutableStateOf<Int?>(null) }
-    var confirmApply by remember { mutableStateOf(false) }
-    var aiScope by remember { mutableStateOf(false) }
+    val courseSaver=Saver<List<ParsedCourse>,String>(save={vm.repo.gson.toJson(it)},restore={vm.repo.gson.fromJson(it,Array<ParsedCourse>::class.java).toList()})
+    var courses by rememberSaveable(stateSaver=courseSaver) { mutableStateOf<List<ParsedCourse>>(emptyList()) }
+    var warnings by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var missing by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var unsupported by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var format by rememberSaveable { mutableStateOf("") }
+    var sourceNote by rememberSaveable { mutableStateOf("") }
+    var editIndex by rememberSaveable { mutableStateOf<Int?>(null) }
+    var confirmApply by rememberSaveable { mutableStateOf(false) }
+    var aiScope by rememberSaveable { mutableStateOf(false) }
     var pendingImage by remember { mutableStateOf<AiWireImage?>(null) }
-    var imageName by remember { mutableStateOf("") }
-    var canUndo by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf("") }
+    var selectedImageUri by rememberSaveable { mutableStateOf<String?>(null) }
+    var imageName by rememberSaveable { mutableStateOf("") }
+    var canUndo by rememberSaveable { mutableStateOf(false) }
+    var error by rememberSaveable { mutableStateOf("") }
     val aiBusy by vm.aiTimetableBusy.collectAsState()
+    LaunchedEffect(selectedImageUri) {
+        selectedImageUri?.let{raw->
+            runCatching {
+                val uri=Uri.parse(raw)
+                val mime=context.contentResolver.getType(uri) ?: "image/jpeg"
+                val bytes=context.contentResolver.openInputStream(uri)!!.use{it.readBytes()}
+                require(bytes.size<=AiWire.MAX_IMAGE_BYTES){"图片超过发送上限"}
+                pendingImage=AiWireImage(mime,bytes)
+            }.onFailure{error="请重新选择课表图片";selectedImageUri=null;pendingImage=null}
+        }
+    }
     val semesterDate = runCatching { LocalDate.parse(semester) }.getOrNull()
     val preview = remember(courses, semester, s.courses) {
         semesterDate?.let { s.previewTimetable(courses, it, periods) }
@@ -101,21 +115,22 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
                 val bytes = context.contentResolver.openInputStream(uri)!!.use { it.readBytes() }
                 require(bytes.size <= AiWire.MAX_IMAGE_BYTES) { "图片超过发送上限" }
                 pendingImage = AiWireImage(mime, bytes)
+                selectedImageUri=uri.toString()
                 imageName = uri.lastPathSegment ?: "课表截图"
                 sourceNote = "已选一张课表截图；只有你点“发送识别”才会联网"
             }.onFailure { error = it.message ?: "无法读取图片" }
         }
     }
 
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    PagePortal("plan/import",close) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            Column(Modifier.fillMaxSize()) {
                 Row(Modifier.fillMaxWidth().padding(16.dp)) {
+                    EntryBackButton(close)
                     Column(Modifier.weight(1f)) {
                         Text("导入课表", style = MaterialTheme.typography.headlineSmall)
                         Text("先识别、再校正、最后确认；确认前不会改现有计划。", style = MaterialTheme.typography.bodySmall)
                     }
-                    TextButton(close) { Text("关闭") }
                 }
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Field("学期第1周周一 YYYY-MM-DD", semester, { semester = it })

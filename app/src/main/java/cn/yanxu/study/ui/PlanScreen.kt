@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -32,14 +33,10 @@ import java.time.LocalDate
 import java.time.temporal.IsoFields
 import java.util.UUID
 
-@Composable fun PlanScreen(vm: StudyViewModel,s: StudySnapshot,openQuiz:((String)->Unit)?=null,open: (String)->Unit) {
-    var tab by rememberSaveable{mutableIntStateOf(0)}
-    var horizonPreview by remember{mutableStateOf<String?>(null)}
+@Composable fun PlanScreen(vm:StudyViewModel,s:StudySnapshot,onOpen:(String)->Unit,openQuiz:((String)->Unit)?=null,open:(String)->Unit) {
     Column(Modifier.fillMaxSize()) {
-        PageHeader("为长期的进步，留出顺序。","${Planner.phase(s,LocalDate.now())} · 真实掌握决定下一步","学习规划 / PLAN")
-        ScrollableTabRow(tab,edgePadding=16.dp,containerColor=MaterialTheme.colorScheme.background,divider={}) { listOf("周安排","知识树","学习路线","课表与时间","全程").forEachIndexed { i,t->Tab(tab==i,{tab=i},text={Text(t)})} }
-        PageContent(tab,Modifier.weight(1f).fillMaxWidth()) { page-> when(page) {
-            0 -> {
+        EntryHeader({Text("计划")})
+        EntryRow("plan/manage",summary="学习窗口、课表、知识树与重排",onOpen=onOpen)
                 val today=LocalDate.now();val until=today.plusDays(14).toString()
                 val upcoming=s.tasks.filter{it.date>=today.toString() && it.date<until && s.shownInCurrentPlan(it)}.groupBy{it.date}.toSortedMap()
                 LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -49,29 +46,18 @@ import java.util.UUID
                         item{Text(date,style=MaterialTheme.typography.titleMedium)}
                         items(tasks.sortedBy{t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440},key={it.id}){DraggableTask(vm,s,it,openQuiz,open)}
                     }
-                    item { TextButton({tab=4}){Text("更远的安排在全程计划")} }
-                    item { Button({
-                        val from=maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate))
-                        var text=""
-                        vm.actResult({text=vm.repo.previewShift(from)}){err-> if(err==null)horizonPreview=text else vm.message.value=err}
-                    }){Text("查看重排差异")} }
-                    if(s.record<ReplanBackup>("replan-undo")!=null)item { TextButton({
-                        vm.act("已撤回上一次重排"){vm.repo.undoReplan()}
-                    }){Text("撤回上次重排")} }
                 }
-            }
-            1 -> KnowledgeTree(vm,s,open)
-            2 -> CurriculumScreen(vm)
-            3 -> CourseScreen(vm,s)
-            4 -> HorizonScreen(vm,s,open)
-        } }
     }
-    horizonPreview?.let{text->
-        val from=maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate))
-        AlertDialog({horizonPreview=null},title={Text("重排前的差异")},text={Text(text)},confirmButton={TextButton({
-            horizonPreview=null
-            vm.act("全程基础计划已更新"){vm.repo.planFoundation(from)}
-        }){Text("确认重排")}},dismissButton={TextButton({horizonPreview=null}){Text("先不改")}})
+}
+
+@Composable fun PlanReplanScreen(vm:StudyViewModel,s:StudySnapshot) {
+    var preview by rememberSaveable{mutableStateOf<String?>(null)}
+    val from=maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate))
+    LazyColumn(contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
+        item{Text("先检查差异，再确认重排；已有学习记录会保留。")}
+        item{Button({var text="";vm.actResult({text=vm.repo.previewShift(from)}){error->if(error==null)preview=text else vm.message.value=error}}){Text("查看重排差异")}}
+        preview?.let{text->item{Text(text)};item{Button({preview=null;vm.act("全程基础计划已更新"){vm.repo.planFoundation(from)}}){Text("确认重排")}}}
+        if(s.record<ReplanBackup>("replan-undo")!=null)item{TextButton({vm.act("已撤回上一次重排"){vm.repo.undoReplan()}}){Text("撤回上次重排")}}
     }
 }
 
@@ -287,14 +273,8 @@ import java.util.UUID
     var semesterSwitch by remember{mutableStateOf(false)}
     LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         item { Text("课程、实验和作业先占用时间，备考任务只使用剩余窗口。推导/整篇阅读优先完整时段，不被碎片切半；短任务仍可使用零碎时间。支持单双周、周次范围和单日安排。",style=MaterialTheme.typography.bodySmall) }
-        item { Button({add=true}){Text("添加课程 / 临时安排")};OutlinedButton({availability=true}){Text("编辑学习窗口 / 休息日")};OutlinedButton({importing=true}){Text("导入课表（ICS / 文本 / AI）")};OutlinedButton({blocking=true}){Text("临时有事挡期")};OutlinedButton({examWeek=true}){Text("考试/实习周模式")};OutlinedButton({academic=true}){Text("学期/假期安排")};OutlinedButton({semesterSwitch=true}){Text("新学期切换")} }
-        item { SurfaceCard {
-            val preset=remember{vm.repo.personalTimetable()}
-            val applied=appliedPeriodTimes(s.courses,preset,s.record<List<PeriodTime>>(PERSONAL_PERIOD_RECORD))
-            Text(if(s.courses.any{it.id.startsWith("personal:")})"你提供的西电课表 · 已载入" else "你提供的西电课表 · 尚未应用",style=MaterialTheme.typography.titleMedium)
-            Text("第1周从${s.profile.semesterStart}开始。"+(applied?.mapIndexed{i,p->"第${i*2+1}–${i*2+2}节 ${clock(p.start)}–${clock(p.end)}"}?.joinToString("，") ?: "打开后会显示内置模板，确认前不会覆盖已校正的课表。"))
-            TextButton({personal=true}){Text("查看 / 应用我的课表")}
-        } }
+        item { EntryRow("plan/course/new",title="添加课程 / 临时安排",onOpen=LocalEntryNavigation.current?.open ?: {}) }
+        item { EntryRow("plan/personal",title="查看 / 应用我的课表",onOpen=LocalEntryNavigation.current?.open ?: {}) }
         val courseGroups=s.courses.groupBy{it.name to it.dayOfWeek}.entries.sortedWith(compareBy({it.key.second},{it.key.first})).toList()
         items(courseGroups,key={it.key.first+"|"+it.key.second}){entry->
             val rows=entry.value.sortedBy{it.firstWeek}
@@ -311,10 +291,7 @@ import java.util.UUID
             }
         }
         if(s.courses.isEmpty())item{Text("尚未添加课程。请先确认大学课程与作业占用时间。")}
-        item { Section("当前学习窗口","学习窗口 = 你当天真正能用来学习的时间。课程、换课缓冲和你的挡期会先扣掉，剩下容量的约 90% 排进当天任务；没有课的白天同样算可用时间。标成休息日的那天不安排学习。") { (1..7).forEach { day->
-            val a=s.availability.filter{it.dayOfWeek==day}
-            Text("周$day  ${if(a.any{it.rest})"休息日" else a.joinToString(" / "){clock(it.startMinute)+"–"+clock(it.endMinute)}}")
-        } } }
+        item { EntryRow("plan/windows",onOpen=LocalEntryNavigation.current?.open ?: {}) }
     }
     if(add || editor!=null)CourseEditor(vm,editor,{add=false;editor=null})
     if(availability)AvailabilityEditor(vm,s){availability=false}
@@ -329,19 +306,20 @@ import java.util.UUID
 }
 
 @Composable fun CourseEditor(vm: StudyViewModel,c: CourseSchedule?,close: ()->Unit) {
-    var name by remember{mutableStateOf(c?.name ?: "")};var day by remember{mutableStateOf((c?.dayOfWeek ?: 1).toString())}
-    var start by remember{mutableStateOf(clock(c?.startMinute ?: 480))};var end by remember{mutableStateOf(clock(c?.endMinute ?: 600))}
-    var first by remember{mutableStateOf((c?.firstWeek ?: 1).toString())};var last by remember{mutableStateOf((c?.lastWeek ?: 20).toString())}
-    var parity by remember{mutableIntStateOf(c?.parity ?: 0)};var exact by remember{mutableStateOf(c?.exactDate ?: "")}
-    var category by remember{mutableStateOf(c?.category ?: "大学课程")}
-    var attachment by remember{mutableStateOf(c?.attachment ?: "")}
-    var preview by remember{mutableStateOf(false)}
+    PagePortal("plan/course/"+RouteIds.encode(c?.id ?: "new"),close) {
+    var name by rememberSaveable{mutableStateOf(c?.name ?: "")};var day by rememberSaveable{mutableStateOf((c?.dayOfWeek ?: 1).toString())}
+    var start by rememberSaveable{mutableStateOf(clock(c?.startMinute ?: 480))};var end by rememberSaveable{mutableStateOf(clock(c?.endMinute ?: 600))}
+    var first by rememberSaveable{mutableStateOf((c?.firstWeek ?: 1).toString())};var last by rememberSaveable{mutableStateOf((c?.lastWeek ?: 20).toString())}
+    var parity by rememberSaveable{mutableIntStateOf(c?.parity ?: 0)};var exact by rememberSaveable{mutableStateOf(c?.exactDate ?: "")}
+    var category by rememberSaveable{mutableStateOf(c?.category ?: "大学课程")}
+    var attachment by rememberSaveable{mutableStateOf(c?.attachment ?: "")}
+    var preview by rememberSaveable{mutableStateOf(false)}
     val context=LocalContext.current
     val picker=rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()){uri->
         context.endExternalPicker();if(uri!=null)vm.act{
         val file=vm.repo.importCourseImage(uri);kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){attachment=file;preview=true}
     }}
-    AlertDialog(close,title={Text(if(c==null)"添加时间安排" else "编辑时间安排")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
+    EntryForm(close,title={Text(if(c==null)"添加时间安排" else "编辑时间安排")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
         Field("课程 / 安排名称",name,{name=it});Field("类型：课程、实验、作业、考试周等",category,{category=it})
         Field("星期（1–7）",day,{day=it},numeric=true);Field("开始 HH:mm",start,{start=it});Field("结束 HH:mm",end,{end=it})
         Field("开始周次",first,{first=it},numeric=true);Field("结束周次",last,{last=it},numeric=true)
@@ -358,24 +336,27 @@ import java.util.UUID
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close();vm.refreshScheduleAfterSave(LocalDate.now())}
     }}){Text("保存")}},dismissButton={TextButton(close){Text("取消")}})
     if(preview && attachment.isNotBlank())EvidenceViewer(vm,EvidenceImage("course","",attachment,0)){preview=false}
+    }
 }
 
 private data class DayWindows(val rest:Boolean,val ranges:List<Pair<String,String>>)
 @Composable fun AvailabilityEditor(vm: StudyViewModel,s: StudySnapshot,close: ()->Unit) {
+    PagePortal("plan/windows",close) {
     fun load(day:Int):DayWindows {
         val rows=s.availability.filter{it.dayOfWeek==day}
         if(rows.any{it.rest})return DayWindows(true,emptyList())
         return DayWindows(false,rows.filterNot{it.rest}.map{clock(it.startMinute) to clock(it.endMinute)})
     }
-    var day by remember{mutableIntStateOf(1)}
-    var drafts by remember{mutableStateOf((1..7).associateWith{load(it)})}
+    var day by rememberSaveable{mutableIntStateOf(1)}
+    val draftsSaver=Saver<Map<Int,DayWindows>,String>(save={vm.repo.gson.toJson(it)},restore={vm.repo.gson.fromJson(it,object:com.google.gson.reflect.TypeToken<Map<Int,DayWindows>>(){}.type)})
+    var drafts by rememberSaveable(stateSaver=draftsSaver){mutableStateOf((1..7).associateWith{load(it)})}
     val current=drafts.getValue(day)
     fun update(next:DayWindows){drafts=drafts+mapOf(day to next)}
-    AlertDialog(close,title={Text("学习窗口与休息日")},text={Column(Modifier.heightIn(max=480.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
+    EntryForm(close,title={Text("学习窗口与休息日")},text={Column(Modifier.heightIn(max=480.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
         Row(Modifier.horizontalScroll(rememberScrollState())){(1..7).forEach{d->FilterChip(day==d,{day=d},label={Text("周$d")})}}
         Text("这里写的是你当天可以学习的整段时间；课程、换课缓冲和你的挡期会在排程时另外扣掉。标成休息日的那天不安排学习。",style=MaterialTheme.typography.bodySmall)
         Text("切换星期会留下这一天还没保存的修改。一次保存会写入所有改过的星期。",style=MaterialTheme.typography.bodySmall)
-        var hinted by remember{mutableStateOf(setOf<Int>())}
+        var hinted by rememberSaveable{mutableStateOf(setOf<Int>())}
         Row(Modifier.fillMaxWidth().toggleable(value=current.rest,role=androidx.compose.ui.semantics.Role.Checkbox,onValueChange={checked->
             if(!checked && current.ranges.isEmpty()){update(current.copy(rest=false,ranges=listOf("19:00" to "21:00")));hinted=hinted+day}
             else update(current.copy(rest=checked))
@@ -415,5 +396,6 @@ private data class DayWindows(val rest:Boolean,val ranges:List<Pair<String,Strin
         vm.repo.saveAvailabilityAll(values,replan=false)
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close();vm.refreshScheduleAfterSave(LocalDate.now())}
     }}){Text("保存改过的星期")}},dismissButton={TextButton(close){Text("关闭")}})
+    }
 }
 

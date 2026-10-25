@@ -19,15 +19,16 @@ import java.time.temporal.TemporalAdjusters
 /** C42：新学期切换向导。只改学期起点与旧课程；预览后确认，可撤回。 */
 @Composable
 fun SemesterSwitchDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit) {
+    PagePortal("plan/semester",onClose) {
     val old = s.profile.semesterStart
     var newStart by rememberSaveable { mutableStateOf(LocalDate.parse(old).plusWeeks(20).with(TemporalAdjusters.nextOrSame(java.time.DayOfWeek.MONDAY)).toString()) }
     var stopOld by rememberSaveable { mutableStateOf(true) }
     var note by rememberSaveable { mutableStateOf("") }
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     val validation = validateSemesterSwitch(old, newStart)
     val preview = runCatching { semesterSwitchPreview(s.courses, old, newStart) }.getOrNull()
     val backup = s.record<SemesterSwitchBackup>("semester-switch-backup")
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("切换到新学期") },
         text = {
@@ -62,4 +63,5 @@ fun SemesterSwitchDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Un
         },
         dismissButton = { TextButton(onClose) { Text("取消") } }
     )
+    }
 }

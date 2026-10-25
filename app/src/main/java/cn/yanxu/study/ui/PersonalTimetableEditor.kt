@@ -4,6 +4,9 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cn.yanxu.study.data.*
@@ -11,20 +14,22 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable fun PersonalTimetableEditor(vm: StudyViewModel,close: ()->Unit) {
+    PagePortal("plan/personal",close) {
     val preset=remember{vm.repo.personalTimetable()}
     val snapshot by vm.state.collectAsState()
     val courses=snapshot?.courses.orEmpty()
     val stored=snapshot?.record<List<PeriodTime>>(PERSONAL_PERIOD_RECORD)
     val applied=remember(courses,preset,stored){appliedPeriodTimes(courses,preset,stored)}
     val appliedSemester=snapshot?.profile?.semesterStart?.takeIf{applied!=null}
-    var semester by remember{mutableStateOf(appliedSemester ?: preset["semesterStart"].asString)}
+    var semester by rememberSaveable{mutableStateOf(appliedSemester ?: preset["semesterStart"].asString)}
     val templateStarts=preset.getAsJsonArray("periodPairs").map{clock(it.asJsonArray[0].asInt)}
     val templateEnds=preset.getAsJsonArray("periodPairs").map{clock(it.asJsonArray[1].asInt)}
-    val starts=remember{mutableStateListOf<String>().apply{addAll(applied?.map{clock(it.start)} ?: templateStarts)}}
-    val ends=remember{mutableStateListOf<String>().apply{addAll(applied?.map{clock(it.end)} ?: templateEnds)}}
-    var pending by remember{mutableStateOf<List<String>?>(null)}
+    val timesSaver=listSaver<SnapshotStateList<String>,String>(save={it.toList()},restore={it.toMutableStateList()})
+    val starts=rememberSaveable(saver=timesSaver){mutableStateListOf<String>().apply{addAll(applied?.map{clock(it.start)} ?: templateStarts)}}
+    val ends=rememberSaveable(saver=timesSaver){mutableStateListOf<String>().apply{addAll(applied?.map{clock(it.end)} ?: templateEnds)}}
+    var pending by rememberSaveable{mutableStateOf<List<String>?>(null)}
     fun proposed()=(0..4).map{PeriodTime(parseClock(starts[it]),parseClock(ends[it]))}
-    AlertDialog(close,title={Text("确认你的课程安排")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)){
+    EntryForm(close,title={Text("确认你的课程安排")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)){
         Text(if(applied!=null)"已加载当前应用的学期与课时。恢复初始模板只改这张表，确认后才会写入。" else "还没有已应用的个人课表，下面是内置模板。",style=MaterialTheme.typography.bodySmall)
         Field("第1周周一 YYYY-MM-DD",semester,{semester=it})
         TextButton({
@@ -57,4 +62,5 @@ import kotlinx.coroutines.withContext
             withContext(Dispatchers.Main){pending=null;close()}
         }
     })}
+    }
 }

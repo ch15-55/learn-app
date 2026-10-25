@@ -166,8 +166,36 @@ import java.time.LocalDate
                 },exitTransition={fadeOut(tween(160))},
                     popEnterTransition={fadeIn(tween(240))+slideInHorizontally(tween(280)){-it/14}},
                     popExitTransition={fadeOut(tween(160))}) {
-                    composable("today"){TodayScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))},onOpenHub={tab->openPage(EntryRoutes.hub(tab))},onOpenReview={nav.navigate("review"){launchSingleTop=true}},onOpenAi={nav.navigate("ai")}){nav.navigate(RouteIds.task(it))}}
-                    composable("plan"){PlanScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
+                    composable("today"){TodayScreen(vm,snapshot,onOpen=openPage,openQuiz={nav.navigate(RouteIds.quiz(it))},onOpenHub={tab->openPage(EntryRoutes.hub(tab))},onOpenReview={nav.navigate("review"){launchSingleTop=true}},onOpenAi={nav.navigate("ai")}){nav.navigate(RouteIds.task(it))}}
+                    composable("today/more?date={date}"){owner->
+                        val date=owner.arguments?.getString("date") ?: LocalDate.now().toString()
+                        EntryPage("更多今日信息",backPage){EntryMenu("today/more",onOpen={openPage(if(it.startsWith("today/"))it+"?date="+date else it)})}
+                    }
+                    listOf("progress","capacity","continuations","rollover").forEach{part->composable("today/$part?date={date}"){owner->
+                        val target="today/$part"
+                        EntryPage(EntryRoutes.spec(target).title,backPage){TodayScreen(vm,snapshot,page=target,selectedDate=owner.arguments?.getString("date"),onOpen=openPage){openPage(RouteIds.task(it))}}
+                    }}
+                    composable("plan"){PlanScreen(vm,snapshot,onOpen=openPage,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
+                    composable("plan/manage"){EntryPage("计划管理",backPage){EntryMenu("plan/manage",onOpen=openPage)}}
+                    composable("plan/knowledge"){EntryPage("知识树",backPage){KnowledgeTree(vm,snapshot){openPage(RouteIds.task(it))}}}
+                    composable("plan/curriculum"){EntryPage("学习路线",backPage){CurriculumScreen(vm)}}
+                    composable("plan/timetable"){EntryPage("课表与时间",backPage){CourseScreen(vm,snapshot)}}
+                    composable("plan/horizon"){EntryPage("全程计划",backPage){HorizonScreen(vm,snapshot){openPage(RouteIds.task(it))}}}
+                    composable("plan/replan"){EntryPage("重排预览与撤回",backPage){PlanReplanScreen(vm,snapshot)}}
+                    composable("plan/rules"){EntryPage("排程口径",backPage){Column(Modifier.padding(20.dp)){Text("课程、缓冲和挡期先占用时间，备考使用剩余窗口。未来安排会根据真实掌握情况调整。点击任务编辑，长按上下拖动可每次调整15分钟；冲突时保留原安排。");EntryRow("me/capacity",onOpen=openPage)}}}
+                    listOf("windows","import","block","exam-week","academic","semester","personal").forEach{part->composable("plan/$part"){owner->EntryScope("plan/$part"){
+                        val close=closePage(owner.id)
+                        when(part){
+                            "windows"->AvailabilityEditor(vm,snapshot,close)
+                            "import"->TimetableImportScreen(vm,snapshot,close)
+                            "block"->BlockTimeDialog(vm,snapshot,close)
+                            "exam-week"->ExamWeekDialog(vm,snapshot,close)
+                            "academic"->AcademicCalendarDialog(vm,snapshot,close)
+                            "semester"->SemesterSwitchDialog(vm,snapshot,close)
+                            else->PersonalTimetableEditor(vm,close)
+                        }
+                    }}}
+                    composable("plan/course/{id}"){owner->val id=RouteIds.decode(owner.arguments?.getString("id"));EntryScope("plan/course/"+RouteIds.encode(id)){CourseEditor(vm,snapshot.courses.find{it.id==id},closePage(owner.id))}}
                     composable("review"){ReviewScreen(vm,snapshot,openPage)}
                     composable("review/report"){EntryPage("学习报告",backPage){Statistics(vm,snapshot)}}
                     composable("review/practice"){EntryPage("错题与复习",backPage){PracticeHome(snapshot,openPage)}}
@@ -222,7 +250,7 @@ import java.time.LocalDate
                     }
                     composable("task/{id}",enterTransition={fadeIn(tween(240))+slideInHorizontally(tween(300)){it/5}},popExitTransition={fadeOut(tween(180))+slideOutHorizontally(tween(260)){it/5}}){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")},onOpenHub={tab->openPage(EntryRoutes.hub(tab))}){nav.popBackStack()} }
                     composable("quiz/{id}"){ back-> TaskScreen(vm,snapshot,RouteIds.decode(back.arguments?.getString("id")),initialQuiz=true,onOpenTask={nav.navigate(RouteIds.task(it))},onAskAi={id->nav.navigate("ai/task/${RouteIds.encode(id)}")},onOpenHub={tab->openPage(EntryRoutes.hub(tab))}){nav.popBackStack()} }
-                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")},onOpenTask={nav.navigate(RouteIds.task(it))},onOpenNote={id->vm.setFocus("note",id);openPage("hub/cards")},onOpenWrong={id->openPage("wrong/bank-detail/"+RouteIds.encode(id))},onOpenBookmark={id->vm.setFocus("bookmark",id);openPage("hub/books")},onOpenTimetable={nav.navigate("plan"){launchSingleTop=true}},onOpenReminder={openPage("me/notifications")},onOpenBackup={openPage("me/backup-restore")}) }
+                    composable("ai"){ AiChatScreen(vm,onBack={nav.popBackStack()},onOpenSettings={nav.navigate("ai-settings")},onOpenTask={nav.navigate(RouteIds.task(it))},onOpenNote={id->vm.setFocus("note",id);openPage("hub/cards")},onOpenWrong={id->openPage("wrong/bank-detail/"+RouteIds.encode(id))},onOpenBookmark={id->vm.setFocus("bookmark",id);openPage("hub/books")},onOpenTimetable={openPage("plan/timetable")},onOpenReminder={openPage("me/notifications")},onOpenBackup={openPage("me/backup-restore")}) }
                     composable("ai-settings"){ AiSettingsScreen(vm,snapshot,onBack={nav.popBackStack()},onOpenChat={nav.navigate("ai"){launchSingleTop=true}}) }
                     composable("ai/{type}/{id}?page={page}"){ back->
                         AiChatScreen(
@@ -236,7 +264,7 @@ import java.time.LocalDate
                             onOpenNote={id->vm.setFocus("note",id);openPage("hub/cards")},
                             onOpenWrong={id->openPage("wrong/bank-detail/"+RouteIds.encode(id))},
                             onOpenBookmark={id->vm.setFocus("bookmark",id);openPage("hub/books")},
-                            onOpenTimetable={nav.navigate("plan"){launchSingleTop=true}},
+                            onOpenTimetable={openPage("plan/timetable")},
                             onOpenReminder={openPage("me/notifications")},
                             onOpenBackup={openPage("me/backup-restore")}
                         )

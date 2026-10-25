@@ -17,17 +17,18 @@ import java.time.LocalDate
 /** C56：临时有事挡期。先预览受影响任务，再写入一次性占用并重排；不记学习失败。 */
 @Composable
 fun BlockTimeDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit) {
+    PagePortal("plan/block",onClose) {
     var date by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
     var start by rememberSaveable { mutableStateOf("14:00") }
     var end by rememberSaveable { mutableStateOf("17:00") }
     var note by rememberSaveable { mutableStateOf("") }
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     val startMinute = runCatching { parseClock(start) }.getOrNull()
     val endMinute = runCatching { parseClock(end) }.getOrNull()
     val validation = if (startMinute != null && endMinute != null) validateBlockedPeriod(date, startMinute, endMinute) else "请填写 HH:mm 时间"
     val affected = if (validation == null && startMinute != null && endMinute != null) s.blockAffected(date, startMinute, endMinute) else emptyList()
     val existing = s.blockedPeriods()
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("临时有事挡期") },
         text = {
@@ -68,4 +69,5 @@ fun BlockTimeDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit) {
         },
         dismissButton = { TextButton(onClose) { Text("取消") } }
     )
+    }
 }

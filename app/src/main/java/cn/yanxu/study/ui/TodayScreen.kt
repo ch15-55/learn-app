@@ -37,9 +37,9 @@ import kotlinx.coroutines.launch
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 
-@Composable fun TodayScreen(vm: StudyViewModel,s: StudySnapshot,openQuiz:((String)->Unit)?=null,onOpenHub:(Int)->Unit={},onOpenReview:()->Unit={},onOpenAi:()->Unit={},open: (String)->Unit) {
+@Composable fun TodayScreen(vm: StudyViewModel,s: StudySnapshot,page:String="today",selectedDate:String?=null,onOpen:(String)->Unit={},openQuiz:((String)->Unit)?=null,onOpenHub:(Int)->Unit={},onOpenReview:()->Unit={},onOpenAi:()->Unit={},open: (String)->Unit) {
     val context=LocalContext.current
-    var dateText by rememberSaveable { mutableStateOf(maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)).toString()) }
+    var dateText by rememberSaveable { mutableStateOf(selectedDate ?: maxOf(LocalDate.now(),LocalDate.parse(s.profile.startDate)).toString()) }
     var dayDone by rememberSaveable { mutableStateOf(false) }
     val today by vm.today.collectAsState()
     var lastToday by rememberSaveable{mutableStateOf(today)}
@@ -75,6 +75,8 @@ import androidx.activity.result.contract.ActivityResultContracts
     // 大字号或横屏时压缩头部，保证第一个任务仍在首屏可见。
     val compact=conf.screenHeightDp<520 || conf.fontScale>=1.25f
     LazyColumn(Modifier.fillMaxSize(),state=listState,contentPadding=PaddingValues(if(compact)16.dp else 24.dp),verticalArrangement=Arrangement.spacedBy(if(compact)12.dp else 18.dp)) {
+        if(page=="today/continuations" && queued.isEmpty() && resume==null)item{Text("没有需要继续的学习记录。")}
+        if(page=="today") {
         item {
             if(compact){
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
@@ -103,6 +105,8 @@ import androidx.activity.result.contract.ActivityResultContracts
                 }
             },onOpen={open(next.id)},onQuiz=if(next.nodeId.startsWith("custom-"))null else openQuiz?.let{action->{action(next.id)}})
         }}
+        }
+        if(page=="today/continuations") {
         resume?.takeIf{it.taskId!=nextTask?.id}?.let{r->item{SurfaceCard{
             Text("继续上次 · ${r.title}",style=MaterialTheme.typography.titleMedium)
             Text("${r.reason} · ${r.detail}",style=MaterialTheme.typography.bodySmall)
@@ -110,28 +114,32 @@ import androidx.activity.result.contract.ActivityResultContracts
             Text("重进不会重复计时，也不会生成第二个任务或推进完成游标。",style=MaterialTheme.typography.labelSmall)
             TextButton({open(r.taskId)}){Text("回到这里")}
         }}}
-        item { DailyLineCard(s,dateText,masked=privacy){dayDone=true} }
-        item { HomeShortcutBar(vm,s,onOpenHub,onOpenReview,open) }
-        if(dateText==LocalDate.now().toString())item { TodayBooksCard(s,dateText,open) }
+        }
+        if(page=="today") {
         if(nextTask==null && active.isNotEmpty() && active.all{it.finished()})item{SurfaceCard{
             Text(if(date==LocalDate.now())"今天已完成" else "这一天的任务已完成",style=MaterialTheme.typography.titleMedium)
             val tomorrow=s.tasks.filter{it.date==date.plusDays(1).toString() && it.status!="已延期" && s.shownInCurrentPlan(it)}.minByOrNull{t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440}
             Text(tomorrow?.let{"明天接着：${it.title}"} ?: "明天还没有排上的任务。书签会在下一次安排时继续。")
         }}
+        }
+        if(page=="today/continuations") {
         run {
             val resume=active.firstOrNull{t->t.id!=nextTask?.id && !t.finished() && (s.record<QuizDraft>("quiz-draft:${t.id}")?.selections?.any{it!=0}==true || s.versions.any{it.id=="task-note-draft:${t.id}"})}
             if(resume!=null)item{TextButton({open(resume.id)}){Text("继续刚才 · ${resume.title}")}}
         }
+        }
+        if(page=="today/capacity") {
         item{MotivationPanel(vm,initial=if((context as? android.app.Activity)?.intent?.getBooleanExtra("show-roast",false)==true)Voice.ROAST else Voice.ENCOURAGEMENT,canSwitch=true,masked=privacy)}
         item{TextButton({programEdit=true}){Text("每日容量口径 · 今日目标${target}分钟")}}
+        }
         val lastBackup=s.record<Long>("last-external-backup") ?: 0L
-        if(s.hasAnyLearning() && System.currentTimeMillis()-lastBackup>7L*86400000)item{SurfaceCard{
-            Text(if(lastBackup==0L)"学习记录值得留一份备份" else "距上次备份已超过7天",style=MaterialTheme.typography.titleMedium)
-            Text("完整ZIP包含照片、笔记、测验与书签。保存到设备外或云盘，换手机也能恢复。",style=MaterialTheme.typography.bodySmall)
-            TextButton({context.launchExternalPicker{export.launch("YanXu-backup-${LocalDate.now()}.zip")}}){Text("现在导出完整备份")}
-        }}
+        if(page=="today" && s.hasAnyLearning() && System.currentTimeMillis()-lastBackup>7L*86400000)item {
+            EntryRow("me/backup-export",summary=if(lastBackup==0L)"还没有设备外备份" else "距上次备份已超过7天",onOpen=onOpen)
+        }
+        if(page=="today/progress") {
+        item { DailyLineCard(s,dateText,masked=privacy){dayDone=true} }
         item {
-            DetailDisclosure("今日进度 · $completed / ${active.size}项 · $actual 分钟") {
+            Column {
             Card(shape=RoundedCornerShape(28.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)) {
                 Column(Modifier.fillMaxWidth().padding(22.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
                     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)) {
@@ -156,15 +164,11 @@ import androidx.activity.result.contract.ActivityResultContracts
             }
             }
         }
-        item {
-            FilledTonalButton({context.startActivity(android.content.Intent(context,cn.yanxu.study.guard.FocusGuardActivity::class.java))},Modifier.fillMaxWidth(),contentPadding=PaddingValues(14.dp)) {
-                Icon(Icons.Outlined.Timelapse,null,Modifier.size(20.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("手机管控 · 专注一小时")
-            }
         }
         // 旧的"整块学习说明 + 切换到 180 分钟"入口已经撤掉：现在没有起步时长，也没有 180 分钟封顶，
         // 强度由当天真实可排容量决定，不需要用户手动切换模式。
+        if(page=="today/rollover") {
+        if(RolloverRecord.all(s).none{it.date==dateText} && s.record<RolloverRecord>("task-notice:$dateText")==null)item{Text("这一天没有顺延记录。")}
         s.record<RolloverRecord>("task-notice:$dateText")?.let{notice->item{SurfaceCard{
             Text("还有${notice.moved.size}项任务没完成",style=MaterialTheme.typography.titleMedium)
             Text("自动顺延已关闭，原任务留在原日期，可继续学习或手动调整。")
@@ -183,6 +187,8 @@ import androidx.activity.result.contract.ActivityResultContracts
             Text("计划里的待办提示",style=MaterialTheme.typography.titleMedium)
             lines.forEach{Text(it,style=MaterialTheme.typography.bodySmall)}
         }}}
+        }
+        if(page=="today/continuations") {
         if(queued.isNotEmpty() && dateText==LocalDate.now().toString())item{SurfaceCard{
             val limit=s.record<Int>("recovery-limit:$dateText")
             Text("积压 ${queued.size} 项 · ${queued.sumOf{it.remainingMinutes}} 分钟",style=MaterialTheme.typography.titleMedium)
@@ -201,6 +207,8 @@ import androidx.activity.result.contract.ActivityResultContracts
                 TextButton({open(work.taskId)}){Text("${parent?.title ?: "原任务"} · 剩余${work.remainingMinutes}分钟 · ${work.dueDate}起待安排")}
             }}
         }}
+        }
+        if(page=="today") {
         item {
             Surface(shape=RoundedCornerShape(18.dp),color=MaterialTheme.colorScheme.surfaceContainerLow) {
                 Row(Modifier.fillMaxWidth().padding(4.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -216,6 +224,8 @@ import androidx.activity.result.contract.ActivityResultContracts
             }
             if(date!=LocalDate.now())TextButton({dateText=LocalDate.now().toString()}){Text("回到今天")}
         }
+        }
+        if(page=="today/capacity") {
         if(s.courses.isNotEmpty())item { SurfaceCard { DetailDisclosure("今日课表 · ${classes.size} 项课程") {
             val week=Math.floorDiv(ChronoUnit.DAYS.between(LocalDate.parse(s.profile.semesterStart),date),7)+1
             Text("你的课表 · "+if(week>0)"第 $week 周" else "学期尚未开始",style=MaterialTheme.typography.titleMedium)
@@ -232,9 +242,13 @@ import androidx.activity.result.contract.ActivityResultContracts
             Text("载入前需核对它与现有手动任务的时间冲突，已有学习记录会保留。",style=MaterialTheme.typography.bodySmall)
             TextButton({timetablePreview=true}){Text("查看已提供的课表")}
         } }
+        }
+        if(page=="today") {
         if(timerTask!=null && timerTask!=nextTask?.id)item {
             Button({open(timerTask!!)},Modifier.fillMaxWidth()){Text("返回正在学习的任务")}
         }
+        item { EntryRow("today/more",summary="进度、续学、课表与资料",onOpen={onOpen(it+"?date="+dateText)}) }
+        item { Text(if(privacy)"今日进度已隐藏" else "已完成 $completed / ${active.size} 项 · $actual 分钟",style=MaterialTheme.typography.bodySmall) }
         item(key="task-filter") {
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
                 Text("学习清单",style=MaterialTheme.typography.titleLarge)
@@ -294,8 +308,10 @@ import androidx.activity.result.contract.ActivityResultContracts
                 }
             }
         }
+        }
+        if(page=="today/capacity") {
         item {
-            DetailDisclosure("时间分配与安排说明") {
+            Column {
                 Text("优先白天学数学、下午做编程、晚上学英语；有课时换到可用窗口。任务间休息至少5分钟，上课前后各留15分钟。",style=MaterialTheme.typography.bodySmall)
                 val allocation=active.groupBy{t->s.nodes.find{it.id==t.nodeId}?.subjectId}.entries.joinToString(" · "){(id,ts)->"${subjectNames[id] ?: "其他"} ${ts.sumOf{it.minutes}}分"}
                 if(allocation.isNotEmpty())Text(allocation,style=MaterialTheme.typography.bodySmall)
@@ -308,6 +324,7 @@ import androidx.activity.result.contract.ActivityResultContracts
                 var text=""
                 vm.actResult({text=vm.repo.previewShift(from)}){err-> if(err==null)replanPreview=text else vm.message.value=err}
             },Modifier.fillMaxWidth()){Text("先看重排差异")}
+        }
         }
     }
     if(dayDone)DayDoneDialog(vm,s,dateText){dayDone=false}

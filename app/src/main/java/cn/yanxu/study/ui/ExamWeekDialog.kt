@@ -19,16 +19,17 @@ import java.time.LocalDate
 /** C04：考试/实习周模式。先预览每天新学比例，再开启；结束后 3 天渐进恢复。 */
 @Composable
 fun ExamWeekDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit) {
+    PagePortal("plan/exam-week",onClose) {
     val existing = s.examWeekMode()
     var start by rememberSaveable { mutableStateOf(existing?.startDate ?: LocalDate.now().toString()) }
     var end by rememberSaveable { mutableStateOf(existing?.endDate ?: LocalDate.now().plusDays(7).toString()) }
     var note by rememberSaveable { mutableStateOf(existing?.note ?: "") }
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     val validation = validateExamWeek(start, end)
     val preview = if (validation == null) runCatching {
         s.examPreview(ExamWeekMode(start, end, note))
     }.getOrElse { emptyList() } else emptyList()
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("考试 / 实习周模式") },
         text = {
@@ -62,4 +63,5 @@ fun ExamWeekDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit) {
         },
         dismissButton = { TextButton(onClose) { Text("取消") } }
     )
+    }
 }

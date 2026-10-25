@@ -15,13 +15,14 @@ import java.time.LocalDate
 /** C42：学期结束与假期作息。只补必要日期/上限；旧课程结束后不占假期，不重置进度。 */
 @Composable
 fun AcademicCalendarDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit) {
+    PagePortal("plan/academic",onClose) {
     val existing = s.academicCalendar()
     var end by rememberSaveable { mutableStateOf(existing?.semesterEnd ?: "") }
     var holidayStart by rememberSaveable { mutableStateOf(existing?.holidayStart ?: "") }
     var holidayEnd by rememberSaveable { mutableStateOf(existing?.holidayEnd ?: "") }
     var minutes by rememberSaveable { mutableStateOf((existing?.holidayMinutes ?: 120).toString()) }
     var note by rememberSaveable { mutableStateOf(existing?.note ?: "") }
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     val parsed = AcademicCalendar(end.trim(), holidayStart.trim(), holidayEnd.trim(), minutes.toIntOrNull() ?: 0, note)
     val validation = validateAcademicCalendar(s.profile.semesterStart, parsed)
     val regularCourses = s.courses.count { it.exactDate.isBlank() }
@@ -32,7 +33,7 @@ fun AcademicCalendarDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> 
             day to holidayAdjustedMinutes(base, true, minutes.toIntOrNull() ?: 120)
         }
     } else emptyList()
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("学期结束与假期作息") },
         text = {
@@ -67,4 +68,5 @@ fun AcademicCalendarDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> 
         },
         dismissButton = { TextButton(onClose) { Text("取消") } }
     )
+    }
 }
