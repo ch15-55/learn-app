@@ -126,7 +126,10 @@ class UiEntryScreenshotDeviceTest {
                     top("复盘");shot("$key-review");count++
                     top("我的");shot("$key-me");count++
                     tap("学习工具");shot("$key-hub");count++
-                    top("我的");tap(if(before)"编辑目标与规划规则" else "目标与学习规则");shot("$key-settings");count++
+                    top("我的");tap(if(before)"编辑目标与规划规则" else "目标与学习规则")
+                    rule.waitUntil(15000){rule.onAllNodes(hasText("目标院校") and hasSetTextAction()).fetchSemanticsNodes().isNotEmpty()}
+                    rule.onNode(hasText("目标院校") and hasSetTextAction()).assertIsDisplayed()
+                    shot("$key-settings");count++
                     if(records && !large && !landscape){
                         rule.onNodeWithText("目标院校").performClick()
                         rule.waitUntil(5000){var shown=false;scenario.onActivity {shown=it.window.decorView.rootWindowInsets?.isVisible(android.view.WindowInsets.Type.ime())==true};shown}
