@@ -8,7 +8,7 @@
 - 产品提交：`3236d0caf2af7a4260b9e79546c79c71d5412034`（本轮修复后；上一提交 `2e358f8` 是三页改动的候选快照）。
 - 本地包：`build/ui-density-polish-20261025/app/outputs/apk/release/app-release.apk`，20,759,890 字节。
 - SHA-256：`fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb`（装机 base.apk 实测同一摘要）。
-- 改前对照包：2.0.27 基线 APK，SHA-256 `00069dc946466f8c59edf96705572130bfbd1fb99f54509339eb59b2f0767dcd`，20,759,890 字节，来源提交 `521e9a3`，装在改前采集用的设备上。
+- 改前对照包：2.0.27 基线 APK，SHA-256 `00069dc946466f8c59edf96705572130bfbd1fb99f54509339eb59b2f0767dcd`，20,759,890 字节，来源提交 `521e9a3`，装在改前采集用的 API33 模拟器上。
 - 正式 2.0.26 `dist/YanXu.apk` 仍为 20,694,358 字节、SHA-256 `8a3340d58d8c95d5132f2ec80519f2eed02cd7d71d2e3545734057532306f90a`，未改动。
 
 ## 改动
@@ -79,6 +79,19 @@ python build/ui-density-polish-20261025/verify_delivery.py --sheets after
 ## 未验项
 
 真机、Android 16、TalkBack、真实模型调用、七天观察均未执行；本轮只在模拟器上验证，模拟器秒数不外推真机，不报 p50/p95。语音、真实笔纸学习、跨设备同步与线上后台任务未覆盖。
+
+## 2026-10-25 发布前验收轮补记（未发布，未改产品代码）
+
+本轮只做文档口径修正与全量 JVM 回归；真机部分因本机无真实设备而**整体停止**（见 [device-acceptance.md](device-acceptance.md)）。
+
+- 候选包未重建：20,759,890 字节、SHA-256 `fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb`，开工与构建后两次按磁盘复核一致。
+- 全量 JVM（`:app:cleanTestDebugUnitTest :app:testDebugUnitTest`，JDK 17，offline）：`BUILD SUCCESSFUL in 3m 47s`；
+  按本轮 JUnit XML 独立复算为 **101 个测试类 / 757 例，失败 0、错误 0、跳过 0**，XML 内部不一致 0，
+  编译产物中 101 个含 `@Test` 的类全部有对应 XML、遗漏 0。上文"JVM 选定套件 4/4 个 XML、22/22 用例"是交付轮的窄范围记录，保留不改；**本轮全量总数以 757 为准**，不沿用上一轮 754 例。
+- lint：产品代码未改、未重建，沿用同包报告并按磁盘现文重新复算，仍为错误 0、警告 36、提示 2。
+- 口径修正：本文件与 handoff.md 中改前对照包的表述已明确为"真实 2.0.27 基线包"，改前改后采集均在 API33 模拟器完成，**不构成真机验证**。
+
+结论与未验清单见 [release-acceptance.md](release-acceptance.md)。
 
 ## Git
 
