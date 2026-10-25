@@ -60,6 +60,10 @@ class UiEntryScreenshotDeviceTest {
     private fun shot(name:String) {
         rule.waitForIdle()
         InstrumentationRegistry.getInstrumentation().uiAutomation.waitForIdle(300,5000)
+        // Compose semantics can precede the surface frame returned by UiAutomation.
+        // Allow the real renderer to present the settled page before capturing pixels.
+        android.os.SystemClock.sleep(1000)
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
         val file=File(app.cacheDir,"ui-entry-screenshots/$phase/$name.png")
         require(!file.exists()){ "retain existing screenshot $name" }
         file.parentFile!!.mkdirs()
