@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import cn.yanxu.study.guard.endExternalPicker
 import cn.yanxu.study.guard.launchExternalPicker
 import androidx.compose.ui.unit.dp
@@ -358,12 +359,13 @@ private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,timing:Bool
     val quizEntry=s.quizEntry(t)
     val quizLabel=QuizLabels.action(quizEntry)
     Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-    Text(if(timing)"正在计时的就是这一件" else "现在只做这一件",style=MaterialTheme.typography.titleMedium)
+    if(!compact)Text(if(timing)"正在计时的就是这一件" else "现在只做这一件",style=MaterialTheme.typography.titleMedium)
     Card(onOpen,shape=RoundedCornerShape(22.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)) {
         Column(Modifier.fillMaxWidth().padding(if(compact)12.dp else 20.dp),verticalArrangement=Arrangement.spacedBy(if(compact)6.dp else 10.dp)) {
             if(compact){
+                Text(short,Modifier.testTag("focus-task-title"),style=MaterialTheme.typography.titleMedium,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically) {
-                    Button(onStart,Modifier.weight(1f).heightIn(min=48.dp)){Text(primary,maxLines=1)}
+                    Button(onStart,Modifier.weight(1f).heightIn(min=48.dp).testTag("focus-task-primary")){Text(primary,maxLines=1)}
                     if(onQuiz!=null && quizLabel!=null)OutlinedButton(onQuiz,Modifier.weight(1f).heightIn(min=48.dp)){Text(quizLabel,maxLines=1)}
                 }
             }
@@ -371,12 +373,12 @@ private fun FocusHero(t:LearningTask,s:StudySnapshot,compact:Boolean,timing:Bool
                 Text(a?.let{"${clock(it.startMinute)}–${clock(it.endMinute)}"} ?: "待安排",style=MaterialTheme.typography.titleSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
                 Text("${subjectNames[node?.subjectId] ?: "学习"} · ${t.minutes}分钟",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onPrimaryContainer)
             }
-            Text(short,style=if(compact)MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            if(!compact)Text(short,Modifier.testTag("focus-task-title"),style=MaterialTheme.typography.titleLarge,maxLines=2,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             if(bookShort.isNotBlank())Text(bookShort,style=MaterialTheme.typography.bodySmall,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
             if(locator.isNotBlank() && !compact)Text(locator,style=MaterialTheme.typography.bodySmall,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
             if(range.isNotBlank() && !compact)Text(range,style=MaterialTheme.typography.bodySmall,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis,color=MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha=.85f))
             if(!compact)Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.CenterVertically) {
-                Button(onStart,Modifier.weight(1f)){Text(primary,maxLines=1)}
+                Button(onStart,Modifier.weight(1f).testTag("focus-task-primary")){Text(primary,maxLines=1)}
                 if(onQuiz!=null && quizLabel!=null)OutlinedButton(onQuiz,Modifier.weight(1f)){Text(quizLabel)}
             }
             if(onQuiz!=null && quizLabel==null)Text(QuizLabels.short(quizEntry),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)

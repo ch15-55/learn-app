@@ -117,6 +117,10 @@ class UiEntryScreenshotDeviceTest {
                     top("今日")
                     rule.onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(0)
                     rule.onAllNodesWithText("研序",substring=true).onFirst().assertIsDisplayed()
+                    if(!before){
+                        rule.onNodeWithTag("focus-task-title").assertIsDisplayed()
+                        rule.onNodeWithTag("focus-task-primary").assertIsDisplayed()
+                    }
                     shot("$key-today");count++
                     top("计划");shot("$key-plan");count++
                     top("复盘");shot("$key-review");count++
