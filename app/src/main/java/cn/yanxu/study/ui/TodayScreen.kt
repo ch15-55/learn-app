@@ -134,10 +134,6 @@ import androidx.activity.result.contract.ActivityResultContracts
         item{MotivationPanel(vm,initial=if((context as? android.app.Activity)?.intent?.getBooleanExtra("show-roast",false)==true)Voice.ROAST else Voice.ENCOURAGEMENT,canSwitch=true,masked=privacy)}
         item{TextButton({programEdit=true}){Text("每日容量口径 · 今日目标${target}分钟")}}
         }
-        val lastBackup=s.record<Long>("last-external-backup") ?: 0L
-        if(page=="today" && s.hasAnyLearning() && System.currentTimeMillis()-lastBackup>7L*86400000)item {
-            EntryRow("me/backup-export",summary=if(lastBackup==0L)"还没有设备外备份" else "距上次备份已超过7天",onOpen=onOpen)
-        }
         if(page=="today/progress") {
         item { DailyLineCard(s,dateText,masked=privacy){dayDone=true} }
         item {

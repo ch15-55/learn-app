@@ -11,6 +11,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.Saver
@@ -20,6 +22,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
 import cn.yanxu.study.guard.endExternalPicker
 import cn.yanxu.study.guard.launchExternalPicker
 import androidx.compose.ui.unit.dp
@@ -39,11 +43,11 @@ import java.util.UUID
         EntryRow("plan/manage",summary="学习窗口、课表、知识树与重排",onOpen=onOpen)
                 val today=LocalDate.now();val until=today.plusDays(14).toString()
                 val upcoming=s.tasks.filter{it.date>=today.toString() && it.date<until && s.shownInCurrentPlan(it)}.groupBy{it.date}.toSortedMap()
-                LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                LazyColumn(contentPadding=PaddingValues(horizontal=20.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
                     item { DetailDisclosure("如何调整学习安排") { Text("这里只显示近14天。更远的每天任务在全程计划里。后续任务为预排，前置未达标时先巩固。点击可编辑；长按上下拖动，每移动48dp调整15分钟，冲突时保留原安排。",style=MaterialTheme.typography.bodySmall) } }
                     if(upcoming.isEmpty())item { SurfaceCard { Text("近 14 天还没有可显示的安排",style=MaterialTheme.typography.titleMedium);Text("确认课表与学习窗口后，更新全程基础计划。",style=MaterialTheme.typography.bodyMedium) } }
                     upcoming.forEach { (date,tasks)->
-                        item{Text(date,style=MaterialTheme.typography.titleMedium)}
+                        item(key="date:$date"){Text(date,Modifier.padding(top=8.dp),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)}
                         items(tasks.sortedBy{t->s.assignments.find{it.taskId==t.id}?.startMinute ?: 1440},key={it.id}){DraggableTask(vm,s,it,openQuiz,open)}
                     }
                 }
@@ -77,9 +81,41 @@ import java.util.UUID
             }
         }){change,amount->change.consume();drag+=amount.y}
     }
-    TaskCard(task,s,modifier,onQuiz=if(task.nodeId.startsWith("custom-"))null else quiz?.let{action->{action(task.id)}}){open(task.id)}
+    val now=java.time.LocalTime.now()
+    val quizState=if(task.nodeId.startsWith("custom-"))null else s.quizEntry(task)
+    Card(onClick={open(task.id)},modifier=modifier.fillMaxWidth().testTag("plan-task:${task.id}"),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(Modifier.padding(14.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+            FlowRow(horizontalArrangement=Arrangement.spacedBy(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                Text(assignment?.let{clock(it.startMinute)+"–"+clock(it.endMinute)} ?: "待安排",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+                Text(subjectNames[s.nodes.find{it.id==task.nodeId}?.subjectId] ?: "学习",style=MaterialTheme.typography.labelMedium)
+                Text("${task.minutes} 分钟",style=MaterialTheme.typography.labelMedium)
+            }
+            Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text(task.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,maxLines=2,overflow=TextOverflow.Ellipsis)
+                Icon(Icons.AutoMirrored.Outlined.ArrowForward,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.primary)
+            }
+            Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text(planTaskStatusLabels(task,assignment,quizState,s.isCarried(task),LocalDate.now(),now.hour*60+now.minute).joinToString(" · "),Modifier.weight(1f),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                QuizLabels.action(quizState.orEmpty())?.takeIf{quiz!=null}?.let{label->TextButton({quiz?.invoke(task.id)}){Text(label)}}
+            }
+        }
+    }
     dragError?.let{reason->AlertDialog({dragError=null},title={Text("这次拖动没有改期")},text={Text("$reason\n原安排还在。可以打开这项，用表单改日期或开始时间。")},confirmButton={TextButton({dragError=null;open(task.id)}){Text("打开这项去调整")}},dismissButton={TextButton({dragError=null}){Text("保留原安排")}})}
 }
+
+/** Display labels only; filtering, scheduling, drag and task identities remain at their existing call sites. */
+internal fun planTaskStatusLabels(task:LearningTask,assignment:TaskAssignment?,quizState:String?,carried:Boolean,today:LocalDate,minute:Int):List<String> = buildList {
+    add(task.status)
+    if(task.finished() && task.status!="已完成")add("已完成")
+    if(!task.finished() && task.status!="已延期" && assignment!=null && (assignment.date<today.toString() || assignment.date==today.toString() && assignment.endMinute<minute))add("已过计划时间")
+    if(carried)add(if(assignment==null)"顺延待安排" else "上次未完成")
+    when(quizState){
+        QuizMiss.NO_SCOPE->add("材料待定位")
+        QuizMiss.VOCAB_WAITING->add("词汇材料待补充")
+        null,"answer","review"->Unit
+        else->add(QuizLabels.short(quizState))
+    }
+}.distinct()
 
 @Composable fun KnowledgeTree(vm: StudyViewModel,s: StudySnapshot,open:(String)->Unit={}) {
     var subject by rememberSaveable{mutableStateOf("math")};var search by rememberSaveable{mutableStateOf("")}

@@ -4,7 +4,7 @@
 
 ## 当前版本
 
-未发布源码：2.0.27 / versionCode 70，已测试候选；入口导航迁移和本轮同包验收完成，见[候选交付记录](requirements/ui-entry-navigation-20261025/delivery.md)。以下仍是2.0.26正式包身份。
+未发布源码：2.0.28 / versionCode 71，今日、计划与任务详情的信息密度收尾中，尚未交付。上一批[2.0.27候选交付记录](requirements/ui-entry-navigation-20261025/delivery.md)保留。以下仍是2.0.26正式包身份。
 
 **2.0.26 / versionCode 69**，2026-10-25已测试本地交付；源码已合main至2b76d63，原包来源不变。
 先修复启动与写入阻塞，再接入二轮20卷100题。正式身份以[VERSIONING.md](VERSIONING.md)和[发行清单](dist/manifest.json)为准。
