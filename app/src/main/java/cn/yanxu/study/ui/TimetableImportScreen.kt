@@ -1,6 +1,7 @@
 package cn.yanxu.study.ui
 
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -60,7 +61,7 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
     LaunchedEffect(selectedImageUri) {
         selectedImageUri?.let{raw->
             runCatching {
-                val uri=Uri.parse(raw)
+                val uri=raw.toUri()
                 val mime=context.contentResolver.getType(uri) ?: "image/jpeg"
                 val bytes=context.contentResolver.openInputStream(uri)!!.use{it.readBytes()}
                 require(bytes.size<=AiWire.MAX_IMAGE_BYTES){"图片超过发送上限"}
