@@ -118,7 +118,7 @@ class UiEntryScreenshotDeviceTest {
                     rule.onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(0)
                     rule.onAllNodesWithText("研序",substring=true).onFirst().assertIsDisplayed()
                     if(!before){
-                        rule.onNodeWithTag("focus-task-title").assertIsDisplayed()
+                        rule.onNodeWithTag("focus-task-title",useUnmergedTree=true).assertIsDisplayed()
                         rule.onNodeWithTag("focus-task-primary").assertIsDisplayed()
                     }
                     shot("$key-today");count++
