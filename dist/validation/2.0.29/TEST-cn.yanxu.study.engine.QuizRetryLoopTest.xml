@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.QuizRetryLoopTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-10-25T13:23:35" hostname="LEADER" time="0.035">
+  <properties/>
+  <testcase name="earlyAnswerRequestMarksNonIndependent" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.02"/>
+  <testcase name="consecutiveIndependentCorrectOnDistinctDaysArchives" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.006"/>
+  <testcase name="leavingAndReenteringWritesOnlyOneAttempt" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.001"/>
+  <testcase name="singleSelectWithTwoChoicesIsWrong" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="multiSelectMissingOrExtraIsWrong" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="sameRoundRetryDoesNotCountAsMastery" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="peekingAtAnswerNeverCountsTowardMastery" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="retryStillWrongIsKeptForReviewButNotLooping" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="summarySeparatesFactsFromInferences" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.006"/>
+  <testcase name="singleAndMultipleAndUnansweredAreGraded" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.001"/>
+  <testcase name="wrongQuestionsBecomeRetryQueueKeepingOriginalIdentity" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="unansweredIsNotDiagnosedAsNotUnderstanding" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="answerAppearsOnlyAfterRetrySubmitted" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="photoWithoutReliableAnswerIsNeverGraded" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="allCorrectFirstTryDoesNotManufactureWrongItems" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.0"/>
+  <testcase name="wrongAgainReactivatesAndBlocksArchiving" classname="cn.yanxu.study.engine.QuizRetryLoopTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

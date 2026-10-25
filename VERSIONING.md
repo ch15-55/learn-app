@@ -1,12 +1,15 @@
 # 研序版本号与提示词规则
 
-## 当前状态：2.0.29 / versionCode 72（已测试未发布候选）
+## 当前状态：2.0.29 / versionCode 72（正式包）
 
-2026-10-25：从正式 2.0.28/code71 开始，完成三页布局、近义入口说明、底栏大字号、系统导航区与提示条避让优化；源码候选 2.0.29/code72，本批仅升一次。正式包仍为下述 2.0.28，dist 与发行清单不覆盖。
-本批实测：选定 JVM 5/5 个 XML、27/27 例，失败/错误/跳过 0；lint 0 错误、36 警告、2 提示；API33 模拟器改后设备用例 5/5；改前改后截图各 64/64，64 对同名同尺寸，2/2 合成夹具一致。真机、Android 16、TalkBack、真实 AI 与七天观察未验；27 例不是全量 757 例。
-候选 APK：`build/ui-adaptive-polish-20261025/YanXu-2.0.29-candidate.apk`，20,759,894 字节，SHA-256 `0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4`。完整边界见[候选交付记录](requirements/ui-adaptive-polish-20261025/delivery.md)。仅推 task/ui-adaptive-polish-20261025，不合 main、不发布。
+2026-10-25：**正式包 2.0.29 / versionCode 72**。完成今日、计划、任务详情三页适配，近义入口说明，底栏大字号、提示条与系统导航区避让；本批只升一次版本号。**按用户明确授权，在没有真机的条件下发布**，真机未验作为已知风险登记，不写成已验证。
+APK 来源 `a7ce95f37694dc2747f4901aab1141309bcfb6a6`，20,759,894 字节，SHA-256 `0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4`；`dist/YanXu.apk` 与同字节兼容别名 `dist/YanXu-debug.apk` 已更新为本包，2.0.25 基线包保留。
+包身份：package `cn.yanxu.study`、2.0.29/72、minSdk26、targetSdk36、无 debuggable；apksigner 实测 v2/v3 有效，证书 SHA-256 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`，未更换签名密钥。
+发行轮全量 JVM：**101/101 个测试类、758/758 例**，失败/错误/跳过 0，编译测试类遗漏 0；lint 0 错误、36 警告、2 提示。候选包设备证据 **6 份/6 例**；改前改后截图各 64/64，64 对同名同尺寸，2/2 合成夹具一致。
+覆盖升级（API33 模拟器 emulator-5782，**不是真机**）：正式 2.0.28 → 本包，`adb install -r` 不卸载、不清库；firstInstallTime 不变，装机 base.apk 摘要与本包一致；任务、笔记草稿、书签、小测绑定、试卷草稿、小测成绩 6 类逐项一致，含 1 个故意反例；计数 **13/13、遗漏 0**。发行门禁 `tools/package_validation.py --check-only`：ok=true、problems=0。
+未验：真机、Android 16、TalkBack、真实模型、七天观察、同档案性能测量、覆盖升级 A/B/C 三路径。完整边界见[交付记录](requirements/ui-adaptive-polish-20261025/delivery.md)、[真机验收记录](requirements/ui-adaptive-polish-20261025/device-acceptance.md)与[发行前验收结论](requirements/ui-adaptive-polish-20261025/release-acceptance.md)。
 
-## 当前正式包：2.0.28 / versionCode 71
+## 2.0.28 上一正式包（已被 2.0.29 取代）
 
 2026-10-25：**正式包 2.0.28 / versionCode 71**。三页（今日/计划/任务详情）信息密度收尾，外加桌面卡片入口导航崩溃修复；本批只升这一次版本号。**按用户明确授权，在没有真机的条件下发布**；真机未验作为已知风险登记在发行清单与验收记录里，不写成已验证。
 候选APK来源3236d0caf2af7a4260b9e79546c79c71d5412034，20,759,890字节，SHA-256 `fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb`；`dist/YanXu.apk` 与同字节兼容别名 `dist/YanXu-debug.apk` 已更新为本包，2.0.25基线包保留。

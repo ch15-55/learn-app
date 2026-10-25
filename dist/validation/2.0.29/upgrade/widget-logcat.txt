@@ -1,0 +1,218 @@
+--------- beginning of system
+10-25 09:52:45.016   517  1573 I ActivityManager: Force stopping cn.yanxu.study appid=10180 user=0: from pid 6920
+10-25 09:52:45.017   517  1573 I ActivityManager: Killing 6848:cn.yanxu.study/u0a180 (adj 0): stop cn.yanxu.study due to from pid 6920
+10-25 09:52:45.017   517  1573 W ActivityTaskManager: Force removing ActivityRecord{481f376 u0 cn.yanxu.study/.MainActivity} t997 f}}: app died, no saved state
+--------- beginning of main
+10-25 09:52:45.030   517   562 I libprocessgroup: Successfully killed process cgroup uid 10180 pid 6848 in 8ms
+10-25 09:52:45.032   517  1573 W InputManager-JNI: Input channel object '1e064d6 cn.yanxu.study/cn.yanxu.study.MainActivity (client)' was disposed without first being removed with the input manager!
+10-25 09:52:45.049   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19acb0
+10-25 09:52:45.050   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19acb0
+10-25 09:52:45.059   517   552 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+10-25 09:52:45.071   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19e250
+--------- beginning of kernel
+10-25 09:52:45.045     0     0 I binder  : undelivered transaction 8971835, process died.
+10-25 09:52:45.071   394   394 E BpTransactionCompletedListener: Failed to transact (-32)
+10-25 09:52:45.074   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19b9d0
+10-25 09:52:45.075   517  1573 I ActivityManager: Killing 20060:com.google.android.deskclock/u0a137 (adj 985): empty #17
+10-25 09:52:45.084   309   309 I Zygote  : Process 6848 exited due to signal 9 (Killed)
+10-25 09:52:45.092   517   562 I libprocessgroup: Successfully killed process cgroup uid 10137 pid 20060 in 0ms
+10-25 09:52:45.105   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19c4b0
+10-25 09:52:45.105   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19b610
+10-25 09:52:45.122   715   970 D EGL_emulation: app_time_stats: avg=206.51ms min=11.64ms max=1922.42ms count=10
+10-25 09:52:45.095     0     0 I binder  : undelivered transaction 8796226, process died.
+10-25 09:52:45.101     0     0 I binder  : undelivered transaction 8836286, process died.
+10-25 09:52:45.116     0     0 I binder  : undelivered transaction 8836575, process died.
+10-25 09:52:45.124   309   309 I Zygote  : Process 20060 exited due to signal 9 (Killed)
+10-25 09:52:45.132  1081  1081 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+10-25 09:52:45.135   869   869 D CarrierSvcBindHelper: onHandleForceStop: [cn.yanxu.study]
+10-25 09:52:45.136   869   869 D CarrierSvcBindHelper: No carrier app for: 0
+10-25 09:52:45.145  1081  1081 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+10-25 09:52:45.146  1081  1081 D MainContentCaptureSession: Flushing 32 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+10-25 09:52:45.151   517   552 W ActivityManager: setHasOverlayUi called on unknown pid: 6848
+10-25 09:52:45.152   517   855 V ActivityManager: Got obituary of 6848:cn.yanxu.study
+10-25 09:52:45.131     0     0 I binder  : undelivered transaction 8858733, process died.
+10-25 09:52:45.155   517  1577 W AppSearchIcing: icing-search-engine.cc:217: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+10-25 09:52:45.156  1490  1794 I AiAiEcho: Predicting[0]:
+10-25 09:52:45.157  1490  1794 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+10-25 09:52:45.158  1081  1761 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=Q0{delegate=L0{logId=1377, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=y1.J@46f06fa
+10-25 09:52:45.163  1490  1794 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+10-25 09:52:45.164  1490  1794 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+10-25 09:52:45.142     0     0 I binder  : undelivered transaction 8860453, process died.
+10-25 09:52:45.166  1490  1794 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0
+10-25 09:52:45.154     0     0 I binder  : undelivered transaction 8891721, process died.
+10-25 09:52:45.161     0     0 I binder  : undelivered transaction 8892698, process died.
+10-25 09:52:45.169   715   715 D SsMediaDataProvider: Forwarding Smartspace updates []
+10-25 09:52:45.167     0     0 I binder  : undelivered transaction 8912542, process died.
+10-25 09:52:45.251   517  2006 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=cn.yanxu.study/.MainActivity (has extras)} from uid 0
+10-25 09:52:45.251   517  2006 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10180; state: DISABLED
+10-25 09:52:45.251   517  2006 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10180; state: DISABLED
+10-25 09:52:45.251   517  2006 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10180; state: DISABLED
+10-25 09:52:45.251   517  2006 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10180; state: DISABLED
+10-25 09:52:45.251   517  2006 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10180; state: DISABLED
+10-25 09:52:45.251   517  2006 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10180; state: DISABLED
+10-25 09:52:45.252   517  2006 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10180; state: DISABLED
+10-25 09:52:45.252   517  2006 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10180; state: DISABLED
+10-25 09:52:45.252   517  2006 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10180; state: DISABLED
+10-25 09:52:45.252   517  2006 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10180; state: DISABLED
+10-25 09:52:45.252   517  2006 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10180; state: DISABLED
+10-25 09:52:45.252   517  2006 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10180; state: DISABLED
+10-25 09:52:45.252   517  2006 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10180; state: DISABLED
+10-25 09:52:45.252   517  2006 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10180; state: ENABLED
+10-25 09:52:45.252   517  2006 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10180; state: DISABLED
+10-25 09:52:45.261  1729  1729 W A       : Can't get WAA status for Mavatar!
+10-25 09:52:45.261  1729  1729 W A       : java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.apps.tiktok.dataservice.z.b(PG:1)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.apps.tiktok.dataservice.at.a(PG:1)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.apps.tiktok.tracing.ec.a(PG:2)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.aj.a(PG:2)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.ac.apply(PG:1)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.h.e(PG:2)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.j.run(PG:9)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.d.i(PG:1)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.d.l(PG:12)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.d.n(PG:2)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.i.f(PG:1)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.common.util.concurrent.j.run(PG:12)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.android.libraries.i.ae.run(PG:1)
+10-25 09:52:45.261  1729  1729 W A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+10-25 09:52:45.261  1729  1729 W A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.android.libraries.i.k.run(PG:2)
+10-25 09:52:45.261  1729  1729 W A       : 	at com.google.android.libraries.i.p.run(PG:4)
+10-25 09:52:45.261  1729  1729 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+10-25 09:52:45.269   517  2006 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10180; state: DISABLED
+10-25 09:52:45.279   517  2006 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10180; state: DISABLED
+10-25 09:52:45.280   517  2006 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10180; state: DISABLED
+10-25 09:52:45.280   517  2006 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10180; state: DISABLED
+10-25 09:52:45.281   517  2006 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10180; state: ENABLED
+10-25 09:52:45.282   517  2006 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10180; state: ENABLED
+10-25 09:52:45.315  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+10-25 09:52:45.316   715   943 D SplashScreenView: Build android.window.SplashScreenView{4ca1773 V.E...... ......ID 0,0-0,0}
+10-25 09:52:45.316   715   943 D SplashScreenView: Icon: view: android.widget.ImageView{3233630 V.ED..... ......I. 0,0-0,0 #10204dd android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@9a0e2a9 size: 420
+10-25 09:52:45.316   715   943 D SplashScreenView: Branding: view: android.view.View{646302e G.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+10-25 09:52:45.318  1081  1081 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_ROOT
+10-25 09:52:45.318  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+10-25 09:52:45.319  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=-1 fieldName=null extras=null}, false)
+10-25 09:52:45.319  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-25 09:52:45.320  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-25 09:52:45.326   517   552 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10180; state: DISABLED
+10-25 09:52:45.327   517   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10180; state: ENABLED
+10-25 09:52:45.335   309   309 D Zygote  : Forked child process 6930
+10-25 09:52:45.336   517   561 I ActivityManager: Start proc 6930:cn.yanxu.study/u0a180 for next-top-activity {cn.yanxu.study/cn.yanxu.study.MainActivity}
+10-25 09:52:45.348  1081  1081 D MainContentCaptureSession: Flushing 1 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=FULL
+10-25 09:52:45.355  6930  6930 I cn.yanxu.study: Using CollectorTypeCC GC.
+10-25 09:52:45.356  6930  6930 W cn.yanxu.study: Unexpected CPU variant for x86: x86_64.
+10-25 09:52:45.356  6930  6930 W cn.yanxu.study: Known variants: atom, sandybridge, silvermont, kabylake, default
+10-25 09:52:45.372  8384  8391 I adbd    : jdwp connection from 6930
+10-25 09:52:45.402   715   970 W Parcel  : Expecting binder but got null!
+10-25 09:52:45.409   517  2006 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10180; state: DISABLED
+10-25 09:52:45.410   517  2006 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10180; state: DISABLED
+10-25 09:52:45.429   517  2006 D CoreBackPreview: Window{954d8f6 u0 Splash Screen cn.yanxu.study}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9d90f64, mPriority=0}
+10-25 09:52:45.429   715   970 D EGL_emulation: app_time_stats: avg=321.11ms min=1.77ms max=1915.76ms count=6
+10-25 09:52:45.490   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e199b10
+10-25 09:52:45.508  6930  6930 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10180; state: ENABLED
+10-25 09:52:45.517  6930  6930 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~Iz5WFPpzrk7fMj3B8_y5RA==/cn.yanxu.study-rNwafbshArAHaos1sQPyvQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Iz5WFPpzrk7fMj3B8_y5RA==/cn.yanxu.study-rNwafbshArAHaos1sQPyvQ==/lib/x86_64:/data/app/~~Iz5WFPpzrk7fMj3B8_y5RA==/cn.yanxu.study-rNwafbshArAHaos1sQPyvQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/cn.yanxu.study
+10-25 09:52:45.526  6930  6930 V GraphicsEnvironment: ANGLE Developer option for 'cn.yanxu.study' set to: 'default'
+10-25 09:52:45.529  6930  6930 V GraphicsEnvironment: ANGLE GameManagerService for cn.yanxu.study: false
+10-25 09:52:45.530  6930  6930 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+10-25 09:52:45.532  6930  6930 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+10-25 09:52:45.534  6930  6930 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+10-25 09:52:45.541  6930  6930 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+10-25 09:52:45.558  6930  6930 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+10-25 09:52:45.558  6930  6930 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+10-25 09:52:45.560  6930  6949 D WM-ForceStopRunnable: The default process name was not specified.
+10-25 09:52:45.560  6930  6949 D WM-ForceStopRunnable: Performing cleanup operations.
+10-25 09:52:45.601  6930  6949 D WM-SystemJobScheduler: Reconciling jobs
+10-25 09:52:45.630  6930  6949 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10180; state: ENABLED
+10-25 09:52:45.636  6930  6949 D WM-ForceStopRunnable: Application was force-stopped, rescheduling.
+10-25 09:52:45.656  6930  6952 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+10-25 09:52:45.670  6930  6952 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+10-25 09:52:45.679  6930  6952 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+10-25 09:52:45.691  6930  6930 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10180; state: DISABLED
+10-25 09:52:45.692  6930  6949 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10180; state: ENABLED
+10-25 09:52:45.693  6930  6949 D WM-SystemJobScheduler: Scheduling work ID b5a2d682-23ff-47ee-bacc-21a49a172473Job ID 1
+10-25 09:52:45.696   517   861 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10180; state: ENABLED
+10-25 09:52:45.721  6930  6950 W Parcel  : Expecting binder but got null!
+10-25 09:52:45.724   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e196930
+10-25 09:52:45.732   517   861 D CoreBackPreview: Window{97f89fb u0 cn.yanxu.study/cn.yanxu.study.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@902ac71, mPriority=0}
+10-25 09:52:45.735  6930  6955 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+10-25 09:52:45.890   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e199c90
+10-25 09:52:45.890   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e18df30
+10-25 09:52:45.898  1081  1081 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARING
+10-25 09:52:45.899  1081  1081 D MainContentCaptureSession: Flushing 2 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=VIEW_TREE_APPEARED
+10-25 09:52:45.909   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19c6f0
+10-25 09:52:45.909   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19c6f0
+10-25 09:52:45.939   394   404 W TransactionTracing: Could not find layer id -1
+10-25 09:52:45.957   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19ce70
+10-25 09:52:45.957   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e1985b0
+10-25 09:52:45.979  6930  6950 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-25 09:52:45.984  6930  6950 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+10-25 09:52:45.987  6930  6950 D EGL_emulation: eglCreateContext: 0x7f977a892ed0: maj 3 min 0 rcv 3
+10-25 09:52:45.992  6930  6950 D EGL_emulation: eglMakeCurrent: 0x7f977a892ed0: ver 3 0 (tinfo 0x7f9992fef080) (first time)
+10-25 09:52:46.015   148   148 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+10-25 09:52:46.015  6930  6950 I Gralloc4: mapper 4.x is not supported
+10-25 09:52:46.024   148   148 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+10-25 09:52:46.024   147   147 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+10-25 09:52:46.024  6930  6950 W Gralloc4: allocator 4.x is not supported
+10-25 09:52:46.041  6930  6950 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+10-25 09:52:46.044  6930  6949 D WM-Processor: Processor cancelling b5a2d682-23ff-47ee-bacc-21a49a172473
+10-25 09:52:46.045  6930  6949 D WM-Processor: WorkerWrapper could not be found for b5a2d682-23ff-47ee-bacc-21a49a172473
+10-25 09:52:46.050  6930  6949 D WM-GreedyScheduler: Cancelling work ID b5a2d682-23ff-47ee-bacc-21a49a172473
+10-25 09:52:46.095  6930  6949 D WM-SystemJobScheduler: Scheduling work ID 85567578-96f7-47bd-bc2a-2f01b4efc925Job ID 2
+10-25 09:52:46.331  6930  6930 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+10-25 09:52:46.332  6930  6947 I OpenGLRenderer: Davey! duration=737ms; Flags=1, FrameTimelineVsyncId=18272582, IntendedVsync=118776170849867, Vsync=118776304183195, InputEventId=0, HandleInputStart=118776318795607, AnimationStart=118776318796038, PerformTraversalsStart=118776318860346, DrawStart=118776632257219, FrameDeadline=118776187516533, FrameInterval=118776318792602, FrameStartTime=16666666, SyncQueued=118776636919353, SyncStart=118776639874004, IssueDrawCommandsStart=118776639982826, SwapBuffers=118776799643551, FrameCompleted=118776910925058, DequeueBufferDuration=3416, QueueBufferDuration=152679, GpuCompleted=118776910925058, SwapBuffersCompleted=118776905292936, DisplayPresentTime=0, CommandSubmissionCompleted=118776799643551,
+10-25 09:52:46.338   517   549 I ActivityTaskManager: Displayed cn.yanxu.study/.MainActivity: +1s84ms
+10-25 09:52:46.368  1141  2756 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+10-25 09:52:46.368  1141  2756 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+10-25 09:52:46.373  1141  2756 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+10-25 09:52:46.378  1141  1161 I FontLog : Pulling font file for id = 272, cache size = 7 [CONTEXT service_id=132 ]
+10-25 09:52:46.384   517  2006 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10180; state: ENABLED
+10-25 09:52:46.399  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+10-25 09:52:46.401  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+10-25 09:52:46.401  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=cn.yanxu.study fieldId=-1 fieldName=null extras=null}, false)
+10-25 09:52:46.401  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+10-25 09:52:46.406  1141  1161 I FontLog : Pulling font file for id = 272, cache size = 7 [CONTEXT service_id=132 ]
+10-25 09:52:46.407  1441  1441 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+10-25 09:52:46.423   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19c870
+10-25 09:52:46.429  6930  6930 I YanXuStartup: libraryReadyAtMs=118777013 libraryWorkMs=633 tasks=59
+10-25 09:52:46.447   715   970 D EGL_emulation: app_time_stats: avg=10.87ms min=1.37ms max=51.93ms count=46
+10-25 09:52:46.492   394   404 W TransactionTracing: Could not find layer id -1
+10-25 09:52:46.553   517   517 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+10-25 09:52:46.561  1490  1866 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+10-25 09:52:46.698   715   970 D EGL_emulation: app_time_stats: avg=85.65ms min=4.33ms max=582.11ms count=18
+10-25 09:52:46.761   517   861 D CoreBackPreview: Window{954d8f6 u0 Splash Screen cn.yanxu.study EXITING}: Setting back callback null
+10-25 09:52:46.762   517  1836 W InputManager-JNI: Input channel object '954d8f6 Splash Screen cn.yanxu.study (client)' was disposed without first being removed with the input manager!
+10-25 09:52:46.775   715   979 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+10-25 09:52:46.784  1081  1761 D OneSearchSuggestProvider: Shut down the binder channel
+10-25 09:52:46.794   715   979 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+10-25 09:52:46.808   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e198c70
+10-25 09:52:46.922   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e1986d0
+10-25 09:52:46.922   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e196390
+10-25 09:52:46.922   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19e250
+10-25 09:52:46.922   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e19e250
+10-25 09:52:46.922   394   404 W TransactionTracing: Could not find layer handle 0x78cc3e196390
+10-25 09:52:47.173   394   404 W TransactionTracing: Could not find layer id -1
+10-25 09:52:47.393  6930  6930 I YanXuStartup: contentFrameAtMs=118777976
+10-25 09:52:47.394  6930  6930 I YanXuStartup: interactiveFrameAtMs=118777978
+10-25 09:52:47.400  6930  6947 I OpenGLRenderer: Davey! duration=969ms; Flags=0, FrameTimelineVsyncId=18273209, IntendedVsync=118777004188716, Vsync=118777004188716, InputEventId=0, HandleInputStart=118777018534074, AnimationStart=118777018534703, PerformTraversalsStart=118777136952241, DrawStart=118777451415685, FrameDeadline=118777070849830, FrameInterval=118777018531905, FrameStartTime=16666666, SyncQueued=118777468623890, SyncStart=118777468674780, IssueDrawCommandsStart=118777468966628, SwapBuffers=118777906170914, FrameCompleted=118777973818610, DequeueBufferDuration=5297, QueueBufferDuration=4316937, GpuCompleted=118777973479637, SwapBuffersCompleted=118777973818610, DisplayPresentTime=72904454231819792, CommandSubmissionCompleted=118777906170914,
+10-25 09:52:47.403  6930  6950 D EGL_emulation: app_time_stats: avg=216.04ms min=13.57ms max=941.69ms count=5
+10-25 09:52:47.491   715   970 D EGL_emulation: app_time_stats: avg=12.68ms min=1.35ms max=68.39ms count=50
+10-25 09:52:47.615  1659 26333 D TrafficStats: tagSocket(176) with statsTag=0x30003000, statsUid=-1
+10-25 09:52:47.786  1659 27893 D TrafficStats: tagSocket(175) with statsTag=0x30003000, statsUid=-1
+10-25 09:52:48.104  6930  6939 I cn.yanxu.study: Background concurrent copying GC freed 496127(32MB) AllocSpace objects, 272(12MB) LOS objects, 37% free, 39MB/63MB, paused 2.883ms,607us total 250.824ms
+10-25 09:52:48.302  6930  6965 I YanXuSchedule: result=APPLIED endAtMs=118778882 workMs=907 applyMs=53
+10-25 09:52:48.427  1659 14581 D TrafficStats: tagSocket(174) with statsTag=0x30003000, statsUid=-1
+10-25 09:52:48.443  6930  6950 D EGL_emulation: app_time_stats: avg=519.79ms min=71.50ms max=968.07ms count=2
+10-25 09:52:48.753   517  1925 D WifiNl80211Manager: Scan result ready event
+10-25 09:52:48.753   517  1925 D WifiNative: Scan result ready event
+10-25 09:52:49.084  1659  7758 D TrafficStats: tagSocket(81) with statsTag=0x30003000, statsUid=-1
+10-25 09:52:49.791  6930  6950 D EGL_emulation: app_time_stats: avg=667.26ms min=10.12ms max=1324.41ms count=2
+10-25 09:52:50.667  1659  4852 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@170d777
+10-25 09:52:51.169  6930  6982 D ProfileInstaller: Skipping profile installation for cn.yanxu.study
+10-25 09:52:52.466   787  1033 D BtGatt.ScanManager: uid 10119 isForeground true scanMode -1
+10-25 09:52:54.407  1141  3935 D TrafficStats: tagSocket(96) with statsTag=0x401, statsUid=10119
+10-25 09:52:54.408  1141  3935 D TrafficStats: tagSocket(127) with statsTag=0x401, statsUid=10119
+10-25 09:52:54.408  1141  3935 D TrafficStats: tagSocket(129) with statsTag=0x401, statsUid=10119
+10-25 09:52:54.408  1141  3935 D TrafficStats: tagSocket(133) with statsTag=0x401, statsUid=10119
+10-25 09:52:54.882  6930  6950 D EGL_emulation: app_time_stats: avg=5091.39ms min=5091.39ms max=5091.39ms count=1
+10-25 09:52:57.360     0     0 I logd    : logdr: UID=0 GID=0 PID=6983 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

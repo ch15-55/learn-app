@@ -1,26 +1,24 @@
 # 研序 · YanXu
 
-未发布源码：2.0.29 / versionCode 72（已测试的界面适配候选；正式包仍为 2.0.28，未覆盖 dist）。本批选定 JVM 27/27、改后设备用例 5/5、改前改后截图各 64/64；详见[候选交付记录](requirements/ui-adaptive-polish-20261025/delivery.md)，不继承为全量或真机验收。
-
 面向大学生考研备考的原生 Android 学习管理应用。按课表安排学习，把纸书章节、任务、专注计时、小测、错题和复盘串起来。中文界面，本地优先，无需账号；主动使用 AI 时联网访问 DeepSeek。
 
 ## 当前版本
 
-**2.0.28 / versionCode 71**，2026-10-25已按用户明确授权在**无真机**条件下发布为正式包：三页（今日/计划/任务详情）信息密度收尾，外加桌面卡片入口导航崩溃修复。真机未验是已登记的已知风险，不是已验证项。
-上一批[2.0.27候选交付记录](requirements/ui-entry-navigation-20261025/delivery.md)与[2.0.26历史记录](VERSIONING.md)保留。正式身份以[VERSIONING.md](VERSIONING.md)和[发行清单](dist/manifest.json)为准。
+**2.0.29 / versionCode 72**，2026-10-25 已按用户明确授权在**无真机**条件下发布为正式包：今日、计划、任务详情三页适配优化，近义入口说明，以及底栏、提示条和系统导航区避让。真机未验是已登记的已知风险，不是已验证项。
+上一正式包 2.0.28 与更早历史保留在[版本记录](VERSIONING.md)。正式身份以[VERSIONING.md](VERSIONING.md)和[发行清单](dist/manifest.json)为准。
 
 | 项目 | 当前交付 |
 |---|---|
-| 安装包 | [dist/YanXu.apk](dist/YanXu.apk)，Release，20,759,890字节 |
-| 来源 | `3236d0caf2af7a4260b9e79546c79c71d5412034`；release输入220文件，提交态与工作区差异0 |
+| 安装包 | [dist/YanXu.apk](dist/YanXu.apk)，Release，20,759,894字节 |
+| 来源 | `a7ce95f37694dc2747f4901aab1141309bcfb6a6`；release输入220文件，提交态与产品工作区差异0 |
 | 基线 | 保留[2.0.25安装包](dist/YanXu-2.0.25.apk)，原SHA与历史来源不变 |
 | 最低系统 | API26；targetSdk36 |
-| 证据 | [发行前验收结论](requirements/ui-density-polish-20261025/release-acceptance.md)、[真机验收记录](requirements/ui-density-polish-20261025/device-acceptance.md)、[原始验收](dist/validation/2.0.28/) |
+| 证据 | [发行前验收结论](requirements/ui-adaptive-polish-20261025/release-acceptance.md)、[真机验收记录](requirements/ui-adaptive-polish-20261025/device-acceptance.md)、[原始验收](dist/validation/2.0.29/) |
 
 安装包SHA-256：
 
 ```text
-fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb
+0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4
 ```
 
 APK未上传Git；上述链接用于本地交付。`dist/YanXu-debug.apk`为同字节Release兼容别名。
@@ -58,21 +56,22 @@ APK未上传Git；上述链接用于本地交付。`dist/YanXu-debug.apk`为同�
 
 ## 正式包验证与用户验收
 
-| 检查 | 2.0.28实际结果 |
+| 检查 | 2.0.29实际结果 |
 |---|---|
-| JVM / lint | 101类/757例，失败/错误/跳过0；lint0错误/36警告/2提示 |
-| 包身份 | aapt2实测package cn.yanxu.study、2.0.28/71、minSdk26、targetSdk36、无debuggable |
-| 签名 | apksigner实测v2/v3有效；证书SHA-256 `aeed2376…`，与正式2.0.26逐字一致，未更换密钥 |
-| 设备用例 | API33模拟器emulator-5590：候选包上2份/4例（改后采集+计划进入详情再返回+导出3/3，覆盖升级读回1/1） |
-| 覆盖升级 | 正式2.0.26→本包，adb install -r不卸载/不清库；firstInstallTime不变、装机base.apk摘要与本包一致；任务/笔记草稿/书签/小测绑定/试卷草稿/小测成绩6类逐项一致，含1个故意反例；计数13/13、遗漏0 |
+| JVM / lint | 全量101类/758例，失败/错误/跳过0，编译测试类遗漏0；lint0错误/36警告/2提示 |
+| 包身份 | aapt2实测package cn.yanxu.study、2.0.29/72、minSdk26、targetSdk36、无debuggable |
+| 签名 | apksigner实测v2/v3有效；证书SHA-256 `aeed2376…`，与旧正式包逐字一致，未更换密钥 |
+| 设备用例 | API33模拟器emulator-5782：候选包上6份/6例（UI采集、导航恢复、计划状态、导出、真实IME、升级读回各1例） |
+| 覆盖升级 | 正式2.0.28→本包，adb install -r不卸载/不清库；firstInstallTime不变、装机base.apk摘要与本包一致；任务/笔记草稿/书签/小测绑定/试卷草稿/小测成绩6类逐项一致，含1个故意反例；计数13/13、遗漏0 |
+| 截图 | 改前改后各64/64，64对同名同尺寸，2/2合成夹具一致；前后联系表逐张复核 |
 | 桌面卡片冷启动 | 升级后冷启动入口无 Navigation graph has not been set、无 FATAL EXCEPTION |
-| 题库 | 513卷/2565题（从本包assets复算；**本轮未改题库**，与2.0.26相同是资产未变） |
+| 题库 | 本轮未改题库资产，不把旧版题库计数写成本轮新增 |
 | 发行门禁 | tools/package_validation.py --check-only：ok=true、problems=0 |
 | 未验 | 真机、Android16、TalkBack、真实模型、七天观察、同档案性能测量、覆盖升级A/B/C三路径 |
 
-2.0.26的同档案性能、实际启动、重排中写入、同输入去重、二轮20卷与覆盖集合等实测记录属于**该版本**，保留在[2.0.26历史记录](VERSIONING.md)与`dist/validation/2.0.26/`，**不代表2.0.28**。
-早期测试定位、工具及包冻结过程的失败见交接与原始counterexamples，未记为通过。
-真机、Android16、TalkBack、真实模型及七天观察未验；不外推模拟器耗时、不报p95，不宣称旧偶发升级问题已根治。
+旧版的同档案性能、启动耗时与多路径升级记录属于各自历史版本，不代表2.0.29。
+早期测试定位、采集及发行工具失败均保留原始日志，修复后重跑，未记为通过。
+真机、Android16、TalkBack、真实模型及七天观察未验；不外推模拟器结果，不报性能分位。
 
 ## 本地构建
 

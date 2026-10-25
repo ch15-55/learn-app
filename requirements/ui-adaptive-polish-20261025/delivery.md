@@ -1,6 +1,6 @@
-# 2.0.29 界面适配优化候选交付
+# 2.0.29 界面适配优化交付
 
-**2026-10-25 状态：清单内实现与模拟器验收已完成，已测试候选，未发布。** 分支 `task/ui-adaptive-polish-20261025`；正式版仍为 2.0.28/code71，未合 main、未覆盖 `dist/YanXu.apk`、未创建 GitHub Release 或 Tag。
+**2026-10-25 状态：已按用户明确授权发布为正式 APK 并合入 main。** `dist/YanXu.apk`、兼容别名与发行清单已更新为 2.0.29/code72；未创建 GitHub Release 或 Tag。真机未验是用户知悉并接受的已知风险，不写成已验证。
 
 ## 1. 完成范围
 
@@ -82,6 +82,19 @@
 
 ## 7. 未验范围与交付边界
 
-**真机、Android 16、TalkBack、真实 AI、七天观察均未验。** 本轮未跑全量 JVM、未做发行门禁或正式发布验收；模拟器结果不外推真机，不报性能分位或实际学习效果。
+**真机、Android 16、TalkBack、真实 AI、七天观察、同档案性能测量、覆盖升级 A/B/C 三路径均未验。** 模拟器结果不外推真机，不报性能分位或实际学习效果。
 
-Git 只推送 `task/ui-adaptive-polish-20261025`，不推 main。原始截图、日志、工具和冻结 APK 位于 `build/ui-adaptive-polish-20261025/`，按仓库规则不上传；他线未跟踪文件保持原样。
+原始截图、日志、工具和冻结 APK 位于 `build/ui-adaptive-polish-20261025/`，按仓库规则不上传；他线未跟踪文件保持原样。
+
+## 8. 发行补记（2026-10-25）
+
+用户明确回复“更新”，授权将本候选更新为正式 APK 并合入 main。候选包未重建，`dist/YanXu.apk` 与 `dist/YanXu-debug.apk` 已更新为同一包：20,759,894 字节，SHA-256 `0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4`。
+
+发行轮补做并通过：
+
+- 全量 JVM：101/101 个测试类、758/758 例，失败/错误/跳过 0，编译测试类遗漏 0；lint 0 错误、36 警告、2 提示。
+- 候选设备证据 6 份/6 例；原始日志与装机摘要逐份一致。
+- 正式 2.0.28 → 2.0.29 覆盖升级：不卸载、不清库，firstInstallTime 不变，6 类学习数据逐项一致，含 1 个故意反例；计数 13/13、遗漏 0。
+- 包身份、签名、zipalign 与发行门禁：ok=true、problems=0。
+
+发行脚本工具失败及修复保留在 build 日志；最终以新案例 `r229rel3` 完整重跑。详见 [release-acceptance.md](release-acceptance.md) 与 [device-acceptance.md](device-acceptance.md)。正式身份以 `VERSIONING.md` 和 `dist/manifest.json` 为准；未创建 GitHub Release 或 Tag。

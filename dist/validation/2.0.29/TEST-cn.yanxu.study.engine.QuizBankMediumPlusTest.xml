@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.QuizBankMediumPlusTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-25T13:23:35" hostname="LEADER" time="0.008">
+  <properties/>
+  <testcase name="mixedMediumHardWithOverlappingCandidatesReturnsFiveDistinct" classname="cn.yanxu.study.engine.QuizBankMediumPlusTest" time="0.003"/>
+  <testcase name="appliedEvidenceSurvivesSampling" classname="cn.yanxu.study.engine.QuizBankMediumPlusTest" time="0.001"/>
+  <testcase name="seedZeroReturnsFiveDistinctQuestions" classname="cn.yanxu.study.engine.QuizBankMediumPlusTest" time="0.001"/>
+  <testcase name="currentKnowledgeCoverageSurvivesSampling" classname="cn.yanxu.study.engine.QuizBankMediumPlusTest" time="0.001"/>
+  <testcase name="fallbackPathNeverReturnsDuplicateIds" classname="cn.yanxu.study.engine.QuizBankMediumPlusTest" time="0.001"/>
+  <testcase name="allMediumStillReturnsFiveDistinctQuestions" classname="cn.yanxu.study.engine.QuizBankMediumPlusTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

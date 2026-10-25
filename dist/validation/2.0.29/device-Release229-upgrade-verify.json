@@ -1,0 +1,11 @@
+{
+  "suite": "cn.yanxu.study.Release228UpgradeDeviceTest#verifyIdentifiableReleaseState",
+  "variant": "release",
+  "apkSha256": "0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4",
+  "installedBaseApkSha256": "0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4",
+  "device": "emulator-5782/yanxu-center-final-20261022 (API33 emulator, not a physical device)",
+  "runId": "Release229-upgrade-verify",
+  "outputFile": "device-Release229-upgrade-verify.txt",
+  "command": "adb -s emulator-5782 shell am instrument -w -e ownedAvd yanxu-center-final-20261022 -e class cn.yanxu.study.Release228UpgradeDeviceTest#verifyIdentifiableReleaseState cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "tests": 1
+}
