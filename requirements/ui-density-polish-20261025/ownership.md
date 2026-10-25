@@ -8,9 +8,10 @@
 | app/src/main/java/cn/yanxu/study/ui/TodayScreen.kt | 本线 | 移出核心区的导出入口，复用现有次级入口 |
 | app/src/main/java/cn/yanxu/study/ui/TaskScreen.kt | 本线 | 核心动作直达，正文/异常说明折叠 |
 | app/src/main/java/cn/yanxu/study/ui/TaskQuizPanel.kt | 本线 | 仅缺卷说明的紧凑呈现，保持匹配/判分/完成契约 |
-| app/src/androidTest/及app/src/test/相关密度测试 | 本线 | 夹具、真实UI路径、截图、导出、恢复验收 |
+| app/src/main/java/cn/yanxu/study/ui/Root.kt | 本线 | 本轮新增：桌面卡片入口在导航图建立前不再跳转（原会抛 Navigation graph has not been set 崩溃）；不改路由表与导航架构 |
+| app/src/androidTest/及app/src/test/相关密度测试 | 本线 | 夹具、真实UI路径、截图、导出、恢复验收；本轮新增：页面等待等真实内容、启动 intent 置空桌面卡片入口、同一相位可重复采集 |
 | app/build.gradle.kts、VERSIONING.md、README.md | 本线 | 单次2.0.28/code71候选身份，非发布 |
 | requirements/ui-density-polish-20261025/ | 本线 | 归属、交付与交接 |
 | build/ui-density-polish-20261025/ | 本线 | 全部临时工具/原始证据/构建，不入Git |
 
-原目录作业，不建副本或worktree；不动其他页面、导航架构、引擎、数据库、题库、AI或ZIP格式。不派子Agent。设备仅本线已归属5590/5592，清合成夹具前验证AVD名。
+原目录作业，不建副本或worktree；不动其他页面、导航架构、引擎、数据库、题库、AI或ZIP格式。不派子Agent。设备仅本线已归属5590/5592（AVD `yanxu-startup-write-fix-20261024`），清合成夹具前验证AVD名。本轮临时借用上一条线构建目录里的 2.0.27 基线 APK（`build/ui-entry-navigation-20261025/.../app-release.apk`，SHA-256 `00069dc9…`）作为改前对照包，只读取不修改。
