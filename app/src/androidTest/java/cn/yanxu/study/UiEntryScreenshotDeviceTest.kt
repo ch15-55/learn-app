@@ -138,7 +138,14 @@ class UiEntryScreenshotDeviceTest {
                     }
                     top("复盘");tap("错题与复习")
                     if(records){
-                        if(before)tap("原题/作答/订正")
+                        if(before){
+                            // The old nested scrollers can leave this button below the landscape viewport.
+                            // Open its real accessibility action so the baseline captures the detail itself.
+                            val detail=hasText("原题/作答/订正") and hasClickAction()
+                            rule.onAllNodes(hasScrollToIndexAction()).onLast().performScrollToNode(detail)
+                            rule.onNode(detail).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick){assertTrue(it())}
+                            rule.waitForIdle()
+                        }
                         else {
                             tap("错题本")
                             rule.onAllNodes(hasScrollToIndexAction()).onLast().performScrollToNode(hasTestTag("wrong-row:ui-entry-wrong"))
