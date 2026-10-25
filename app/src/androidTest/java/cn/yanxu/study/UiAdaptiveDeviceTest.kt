@@ -296,9 +296,13 @@ class UiAdaptiveDeviceTest {
                     rule.onNode(hasSetTextAction()).performClick()
                     scenario.onActivity { activity->
                         val view=activity.window.decorView.findFocus()
-                        if(view!=null)(activity.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).showSoftInput(view,android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
+                        if(view!=null)(activity.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).showSoftInput(view,android.view.inputmethod.InputMethodManager.SHOW_FORCED)
                     }
-                    rule.waitUntil(15000){shell("dumpsys input_method").contains("mInputShown=true")}
+                    rule.waitUntil(15000){
+                        var height=0f
+                        scenario.onActivity{activity->height=(androidx.core.view.ViewCompat.getRootWindowInsets(activity.window.decorView)?.getInsets(androidx.core.view.WindowInsetsCompat.Type.ime())?.bottom ?: 0)/activity.resources.displayMetrics.density}
+                        height>=160f && shell("dumpsys input_method").contains("mInputShown=true")
+                    }
                     val name="extra-${if(dark)"dark-large" else "light-normal"}-keyboard"
                     val file=File(app.cacheDir,"adaptive-screenshots/$phase/$name.png");if(file.exists())require(file.delete())
                     shot(name)
