@@ -71,17 +71,18 @@ fun DailyLineCard(s: StudySnapshot, date: String, masked: Boolean = false, onDon
 
 @Composable
 fun DayDoneDialog(vm: StudyViewModel, s: StudySnapshot, date: String, close: () -> Unit) {
+    PagePortal("today/day-done/"+date,close) {
     val summary = s.dayDoneSummary(date)
     val voice = runCatching { Voice.valueOf(s.motivationPreferences().finish) }.getOrDefault(Voice.ENCOURAGEMENT)
     var line by remember(voice) { mutableStateOf<MotivationLine?>(null) }
-    var changing by remember { mutableStateOf(false) }
+    var changing by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(voice) {
         runCatching { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vm.repo.motivation.current(voice) } }
             .onSuccess { line = it }
             .onFailure { vm.message.value = "收尾文案暂时无法读取，其他记录不受影响" }
     }
-    AlertDialog(
+    EntryForm(
         close,
         title = { Text("今天可以到这里") },
         text = {
@@ -120,6 +121,7 @@ fun DayDoneDialog(vm: StudyViewModel, s: StudySnapshot, date: String, close: () 
         confirmButton = { TextButton({ close() }) { Text("今天到这里") } },
         dismissButton = { TextButton({ close() }) { Text("关闭") } }
     )
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -315,6 +317,7 @@ fun StuckDialog(
     onOpenVocab: (() -> Unit)? = null,
     onOpenHub: (() -> Unit)? = null
 ) {
+    PagePortal("task/"+RouteIds.encode(task.id)+"/help",close) {
     val kinds = listOf("概念不清", "题不会", "材料找不到", "精力不足")
     var kind by rememberSaveable(task.id) { mutableStateOf<String?>(null) }
     val prefs = s.motivationPreferences()
@@ -331,7 +334,7 @@ fun StuckDialog(
     }.getOrDefault(false) &&
         vm.repo.localStudyLibrary.forNode(node.id).isNotEmpty()
     val isEnglish = node?.subjectId == "english"
-    AlertDialog(
+    EntryForm(
         close,
         title = { Text("卡住了？先分清是哪一种") },
         text = {
@@ -395,6 +398,7 @@ fun StuckDialog(
         },
         dismissButton = { TextButton(close) { Text("关闭") } }
     )
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -652,12 +656,13 @@ fun MainlinePanel(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, open
 
 @Composable
 fun QuestionCardDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, close: () -> Unit) {
+    PagePortal("wrong/question-card/"+RouteIds.encode(wrong.id),close) {
     var text by remember(wrong.id) { mutableStateOf(s.questionCardText(wrong)) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val image = wrong.evidenceId?.let { id -> s.images.find { it.id == id } }
-    var copied by remember { mutableStateOf(false) }
-    var shareError by remember { mutableStateOf("") }
-    AlertDialog(
+    var copied by rememberSaveable { mutableStateOf(false) }
+    var shareError by rememberSaveable { mutableStateOf("") }
+    EntryForm(
         close,
         title = { Text("提问卡片 · 先预览再决定") },
         text = {
@@ -701,4 +706,5 @@ fun QuestionCardDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestio
         },
         dismissButton = { TextButton(close) { Text("关闭") } }
     )
+    }
 }

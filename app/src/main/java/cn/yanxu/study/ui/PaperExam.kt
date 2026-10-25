@@ -18,15 +18,16 @@ import java.time.LocalDate
 /** C37：开始一份纸质整卷；真实预算、同一计时会话，不建备用小测。 */
 @Composable
 fun PaperExamStartDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit, onStarted: (String) -> Unit) {
+    PagePortal("review/paper-start",onClose) {
     val subjects = s.subjects.map { it.name }.ifEmpty { listOf("数学一", "408", "英语一", "政治") }
     var subject by rememberSaveable { mutableIntStateOf(0) }
     var source by rememberSaveable { mutableStateOf("") }
     var year by rememberSaveable { mutableStateOf(LocalDate.now().year.toString()) }
     var minutes by rememberSaveable { mutableStateOf("180") }
     var count by rememberSaveable { mutableIntStateOf(3) }
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     val groupsPreview = runCatching { defaultPaperGroups(minutes.toInt(), count) }.getOrElse { emptyList() }
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("开始整卷限时复盘") },
         text = {
@@ -58,6 +59,7 @@ fun PaperExamStartDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Un
         },
         dismissButton = { TextButton(onClose) { Text("取消") } }
     )
+    }
 }
 
 /** 整卷进行中的面板：题组耗时/得分、主观自评、结束保存。 */

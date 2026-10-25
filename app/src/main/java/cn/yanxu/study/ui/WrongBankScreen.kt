@@ -79,6 +79,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
     var nodePickerOpen by rememberSaveable { mutableStateOf(false) }
     // W05：保存当前筛选（规则而非题目集合）。
     var saveFilterOpen by rememberSaveable { mutableStateOf(false) }
+    EntryResult("wrong-node-filter"){value->nodeFilter=readEntryArgs(value,Array<String>::class.java)?.toList().orEmpty();filterExpanded=true}
     val rule = s.wrongRule()
     val status = when (statusTab) { 1 -> "archived"; 2 -> "disputed"; 3 -> "all"; 4 -> "due"; 5 -> "new"; else -> "unresolved" }
     // 引擎本来就支持 nodeIds（N6：考前篮子可按节点挑），本轮把同一维度补进主筛选面板。
@@ -269,7 +270,7 @@ fun WrongBankScreen(vm: StudyViewModel, s: StudySnapshot, openTask: (String) -> 
 }
 
 @Composable
-private fun ExamBasketDialog(
+fun ExamBasketDialog(
     vm: StudyViewModel,
     s: StudySnapshot,
     onClose: () -> Unit,
@@ -278,13 +279,15 @@ private fun ExamBasketDialog(
     // 子节点、错因、个人难度仍允许用户在对话框内调整，但调整必须显式标出范围变更。
     currentFilter: WrongFilter? = null
 ) {
-    var nodeSel by remember { mutableStateOf(currentFilter?.nodeIds?.toList().orEmpty()) }
-    var errorSel by remember { mutableStateOf(currentFilter?.errorTypes?.toList().orEmpty()) }
+    PagePortal("wrong/basket?args="+entryArgs(currentFilter ?: WrongFilter()),onClose) {
+    var nodeSel by rememberSaveable { mutableStateOf(currentFilter?.nodeIds?.toList().orEmpty()) }
+    var errorSel by rememberSaveable { mutableStateOf(currentFilter?.errorTypes?.toList().orEmpty()) }
+    EntryResult("basket-node-filter"){value->nodeSel=readEntryArgs(value,Array<String>::class.java)?.toList().orEmpty()}
     // W04：篮子里也用同一个可搜索的知识点选择器，不再静默截断。
-    var nodePickerOpen by remember { mutableStateOf(false) }
+    var nodePickerOpen by rememberSaveable { mutableStateOf(false) }
     var minutes by rememberSaveable { mutableIntStateOf(15) }
     var includeArchived by rememberSaveable { mutableStateOf(false) }
-    var selected by remember { mutableStateOf(setOf<String>()) }
+    var selected by rememberSaveable { mutableStateOf(setOf<String>()) }
     val plan = remember(nodeSel, errorSel, minutes, includeArchived) {
         s.buildBasket(nodeSel.toSet(), errorSel.toSet(), minutes, includeArchived)
     }
@@ -292,7 +295,7 @@ private fun ExamBasketDialog(
         selected = plan.items.map { it.wrong.id }.toSet()
     }
     val baskets = s.examBaskets()
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("考前复习篮子") },
         text = {
@@ -394,7 +397,8 @@ private fun ExamBasketDialog(
     )
     // W04：知识点选择器与错题本主面板共用同一个，可搜索、可滚动，不截断。
     if (nodePickerOpen) {
-        NodePickerDialog(s, nodeSel, onConfirm = { picked -> nodeSel = picked; nodePickerOpen = false }, onClose = { nodePickerOpen = false })
+        NodePickerDialog(s, nodeSel, onConfirm = { picked -> nodeSel = picked; nodePickerOpen = false }, onClose = { nodePickerOpen = false },replyKey="basket-node-filter")
+    }
     }
 }
 
@@ -404,7 +408,7 @@ private fun ExamBasketDialog(
  * 兼容旧格式：SavedReviewFilter 的旧字段只有 subject/errorType，normalized() 会归一化。
  */
 @Composable
-private fun SaveWrongFilterDialog(
+fun SaveWrongFilterDialog(
     vm: StudyViewModel,
     s: StudySnapshot,
     subjectIds: List<String>,
@@ -414,6 +418,7 @@ private fun SaveWrongFilterDialog(
     status: String,
     onClose: () -> Unit
 ) {
+    PagePortal("wrong/save-filter?args="+entryArgs(WrongFilter(subjectIds=subjectIds.toSet(),nodeIds=nodeIds.toSet(),status=status,errorTypes=errorTypes.toSet(),personalDifficulty=personalDifficulty.toSet())),onClose) {
     val summary = buildString {
         append("科目 ${subjectIds.size} 项")
         append(" · 节点 ${nodeIds.size} 项")
@@ -424,7 +429,7 @@ private fun SaveWrongFilterDialog(
     var name by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf("") }
     var saving by remember { mutableStateOf(false) }
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("保存这组筛选") },
         text = {
@@ -458,6 +463,7 @@ private fun SaveWrongFilterDialog(
         },
         dismissButton = { TextButton(onClose) { Text("取消") } }
     )
+    }
 }
 
 /**
@@ -466,12 +472,14 @@ private fun SaveWrongFilterDialog(
  * 学科分组显示完整节点标题，避免长标题被 .take(8) 截短后看不出区别。
  */
 @Composable
-private fun NodePickerDialog(
+fun NodePickerDialog(
     s: StudySnapshot,
     initial: List<String>,
     onConfirm: (List<String>) -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    replyKey:String="wrong-node-filter"
 ) {
+    PagePortal("wrong/nodes?args="+entryArgs(NodePickerArgs(initial,replyKey)),onClose) {
     var query by rememberSaveable { mutableStateOf("") }
     var selected by rememberSaveable { mutableStateOf(initial) }
     val nodesWithWrong = remember(s.nodes, s.wrong) {
@@ -485,7 +493,7 @@ private fun NodePickerDialog(
                 s.subjects.firstOrNull { sub -> sub.id == it.subjectId }?.name?.contains(query, ignoreCase = true) == true
         }
     }
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("选择知识点（${nodesWithWrong.size} 项可选 · 已选 ${selected.size}）") },
         text = {
@@ -550,6 +558,8 @@ private fun NodePickerDialog(
     )
 }
 
+}
+
 private fun List<String>.toggle(value: String) = if (value in this) this - value else this + value
 private fun List<Int>.toggle(value: Int) = if (value in this) this - value else this + value
 
@@ -611,7 +621,8 @@ internal fun RoleThumb(vm: StudyViewModel, s: StudySnapshot, imageId: String, la
 }
 
 @Composable
-private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit, onSaved: (String) -> Unit) {
+fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit, onSaved: (String) -> Unit) {
+    PagePortal("wrong/capture",onClose) {
     val context = LocalContext.current
     val candidates = remember(s.tasks) {
         s.tasks.filter { !it.finished() && it.status != "已延期" }
@@ -625,14 +636,14 @@ private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: ()
     var baseDifficulty by rememberSaveable { mutableIntStateOf(0) }
     var personalDifficulty by rememberSaveable { mutableIntStateOf(0) }
     var errorTypes by rememberSaveable { mutableStateOf(listOf<String>()) }
-    var roles by remember { mutableStateOf(listOf<ImageRole>()) }
-    var pendingRole by remember { mutableStateOf(ImageRoles.ORIGINAL) }
-    var photoUri by remember { mutableStateOf<String?>(null) }
+    var roles by rememberSaveable(stateSaver=entryListSaver(Array<ImageRole>::class.java)) { mutableStateOf(listOf<ImageRole>()) }
+    var pendingRole by rememberSaveable { mutableStateOf(ImageRoles.ORIGINAL) }
+    var photoUri by rememberSaveable { mutableStateOf<String?>(null) }
     var lastQuality by remember { mutableStateOf<PhotoQuality?>(null) }
     var savedId by remember { mutableStateOf<String?>(null) }
     var splitOpen by rememberSaveable { mutableStateOf(false) }
     var duplicates by remember { mutableStateOf<List<WrongQuestion>>(emptyList()) }
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         context.endExternalPicker()
@@ -671,7 +682,7 @@ private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: ()
         }
     }
 
-    AlertDialog(
+    EntryForm(
         onDismissRequest = { if (savedId == null) onClose() },
         title = { Text("收一道错题") },
         text = {
@@ -784,27 +795,29 @@ private fun WrongCaptureDialog(vm: StudyViewModel, s: StudySnapshot, onClose: ()
             if (ids.isNotEmpty()) onSaved(ids.first())
         }
     }
+    }
 }
 
 @Composable
-private fun SplitCaptureDialog(
+fun SplitCaptureDialog(
     vm: StudyViewModel, s: StudySnapshot, task: LearningTask, roles: List<ImageRole>,
     baseDifficulty: Int, personalDifficulty: Int, errorTypes: List<String>, method: String, correction: String,
     onClose: () -> Unit, onSaved: (List<String>) -> Unit
 ) {
+    PagePortal("wrong/split?args="+entryArgs(SplitEntryArgs(task.id,roles,baseDifficulty,personalDifficulty,errorTypes,method,correction)),onClose) {
     var count by rememberSaveable { mutableIntStateOf(2) }
-    var statements by remember { mutableStateOf(List(6) { "" }) }
-    var cropOn by remember { mutableStateOf(List(6) { false }) }
-    var rects by remember { mutableStateOf(List(6) { CropRect(0.05f, 0.05f, 0.95f, 0.95f) }) }
+    var statements by rememberSaveable { mutableStateOf(List(6) { "" }) }
+    var cropOn by rememberSaveable { mutableStateOf(List(6) { false }) }
+    var rects by rememberSaveable(stateSaver=entryListSaver(Array<CropRect>::class.java)) { mutableStateOf(List(6) { CropRect(0.05f, 0.05f, 0.95f, 0.95f) }) }
     var sharedMaterial by rememberSaveable { mutableStateOf("") }
-    var selected by remember(roles) { mutableStateOf(List(6) { roles.map { it.imageId }.toSet() }) }
-    var error by remember { mutableStateOf("") }
+    var selected by rememberSaveable(roles) { mutableStateOf(List(6) { roles.map { it.imageId }.toSet() }) }
+    var error by rememberSaveable { mutableStateOf("") }
     var aiBusy by remember { mutableStateOf(false) }
-    var aiNote by remember { mutableStateOf("") }
+    var aiNote by rememberSaveable { mutableStateOf("") }
     val scope = rememberCoroutineScope()
     val imageId = roles.firstOrNull { it.role == ImageRoles.ORIGINAL }?.imageId
     val book = s.nodes.find { it.id == task.nodeId }?.resource.orEmpty().substringBefore('：')
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("一页多题 · 拆分收录") },
         text = {
@@ -901,6 +914,7 @@ private fun SplitCaptureDialog(
         },
         dismissButton = { TextButton(onClose) { Text("取消") } }
     )
+    }
 }
 
 private fun <T> List<T>.replaceAt(index: Int, value: T): List<T> = toMutableList().also { it[index] = value }
@@ -945,6 +959,10 @@ fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, 
                 }
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     EntryRow("wrong/detail/"+RouteIds.encode(wrong.id),title="原题 / 我的作答 / 订正",onOpen=LocalEntryNavigation.current?.open ?: {})
+                    EntryRow("wrong/material/"+RouteIds.encode(wrong.id),title="回到基础材料",onOpen=LocalEntryNavigation.current?.open ?: {})
+                    EntryRow("wrong/question-card/"+RouteIds.encode(wrong.id),title="整理成提问卡片",onOpen=LocalEntryNavigation.current?.open ?: {})
+                    EntryRow("node/evidence/"+RouteIds.encode(wrong.nodeId),title="掌握度依据",onOpen=LocalEntryNavigation.current?.open ?: {})
+                    EntryRow("wrong/repractice/"+RouteIds.encode(wrong.id),title="记录重新练习结果",onOpen=LocalEntryNavigation.current?.open ?: {})
                     Text(meta.statement.ifBlank { wrong.reason }.ifBlank { "（只有原图）" }, style = MaterialTheme.typography.titleMedium)
                     if (meta.originalRecognition.isNotBlank() && meta.originalRecognition != meta.statement) {
                         DetailDisclosure("最初识别/输入（保留原样）") { Text(meta.originalRecognition) }
@@ -1222,12 +1240,13 @@ private fun KeyDialog(vm: StudyViewModel, close: () -> Unit) {
 }
 
 @Composable
-private fun DisputeDialog(vm: StudyViewModel, wrong: WrongQuestion, meta: WrongMeta, close: () -> Unit) {
+fun DisputeDialog(vm: StudyViewModel, wrong: WrongQuestion, meta: WrongMeta, close: () -> Unit) {
+    PagePortal("wrong/dispute/"+RouteIds.encode(wrong.id),close) {
     var target by rememberSaveable { mutableStateOf("题干") }
     var reason by rememberSaveable { mutableStateOf("") }
     var resolution by rememberSaveable { mutableStateOf("") }
     val open = meta.pausedForDispute
-    AlertDialog(
+    EntryForm(
         onDismissRequest = close,
         title = { Text(if (open) "核实争议" else "标记题目争议") },
         text = {
@@ -1252,16 +1271,18 @@ private fun DisputeDialog(vm: StudyViewModel, wrong: WrongQuestion, meta: WrongM
         },
         dismissButton = { TextButton(close) { Text("取消") } }
     )
+    }
 }
 
 @Composable
-private fun WrongRuleDialog(vm: StudyViewModel, rule: WrongRuleSettings, close: () -> Unit) {
+fun WrongRuleDialog(vm: StudyViewModel, rule: WrongRuleSettings, close: () -> Unit) {
+    PagePortal("wrong/rules",close) {
     var enabled by rememberSaveable { mutableStateOf(rule.autoArchive) }
     var consecutive by rememberSaveable { mutableIntStateOf(rule.consecutive) }
     var distinctDays by rememberSaveable { mutableStateOf(rule.distinctDays) }
     var allowSelf by rememberSaveable { mutableStateOf(rule.allowSelfReport) }
     var resetOnHint by rememberSaveable { mutableStateOf(rule.resetOnHint) }
-    AlertDialog(
+    EntryForm(
         onDismissRequest = close,
         title = { Text("错题自动归档规则") },
         text = {
@@ -1301,6 +1322,7 @@ private fun WrongRuleDialog(vm: StudyViewModel, rule: WrongRuleSettings, close: 
         },
         dismissButton = { TextButton(close) { Text("取消") } }
     )
+    }
 }
 
 @Composable

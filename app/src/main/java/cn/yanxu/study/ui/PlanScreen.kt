@@ -102,10 +102,16 @@ import java.util.UUID
             }
         }
     }
-    selected?.let { n->
+    selected?.let { n->KnowledgeNodePage(vm,s,n,{selected=null},open)}
+    if(editing!=null || adding)SyllabusEditor(vm,s,editing,subject){editing=null;adding=false}
+}
+
+@Composable fun KnowledgeNodePage(vm:StudyViewModel,s:StudySnapshot,n:SyllabusNode,close:()->Unit,open:(String)->Unit) {
+    PagePortal("plan/node/"+RouteIds.encode(n.id),close) {
+        var editing by remember{mutableStateOf(false)}
         val m=s.mastery.find{it.nodeId==n.id}
-        var level by remember(n.id){mutableIntStateOf(m?.state ?: 0)};var basis by remember(n.id){mutableStateOf("")}
-        AlertDialog({selected=null},title={Text(n.title)},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)){
+        var level by rememberSaveable(n.id){mutableIntStateOf(m?.state ?: 0)};var basis by rememberSaveable(n.id){mutableStateOf("")}
+        EntryForm({close()},title={Text(n.title)},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(10.dp)){
             Text(n.objective);Text(n.exercises);Text("前置：${n.prerequisites.split(',').mapNotNull{p->s.nodes.find{it.id==p}?.title}.joinToString("、").ifBlank{"无"}}")
             cn.yanxu.study.engine.OwnedBooks.location(n.id,1)?.let{Text("已核对教材目录：${cn.yanxu.study.engine.OwnedBooks.book(n.id)} · $it",style=MaterialTheme.typography.bodySmall)}
             Text("教材目录核对与官方考试大纲核验分别记录；未来年度大纲尚未核实，不标为已核实。",style=MaterialTheme.typography.bodySmall)
@@ -124,13 +130,13 @@ import java.util.UUID
                 }
                 Text("单题已会不等于整个知识点掌握；这里只列真实记录。",style=MaterialTheme.typography.labelSmall)
             }
-            TextButton({editing=n;selected=null}){Text("编辑知识内容 / 前置关系")}
+            TextButton({editing=true}){Text("编辑知识内容 / 前置关系")}
             Choice("手动纠正掌握度",Planner.masteryLabels,level,{level=it});Field("纠正依据",basis,{basis=it},single=false)
-            var reviewError by remember(n.id){mutableStateOf("")}
+            var reviewError by rememberSaveable(n.id){mutableStateOf("")}
             OutlinedButton({
                 reviewError=""
                 vm.actResult({vm.repo.scheduleReview(n.id,LocalDate.now().plusDays(1))}){err->
-                    if(err==null){vm.message.value="已加入复习安排";selected=null}
+                    if(err==null){vm.message.value="已加入复习安排";close()}
                     else reviewError=err
                 }
             }){Text("加入明日复习")}
@@ -139,21 +145,22 @@ import java.util.UUID
             require(basis.isNotBlank()){ "请填写纠正依据" }
             vm.repo.dao.putMastery(listOf((m ?: MasteryRecord(n.id)).copy(state=level,basis="手动确认：$basis")))
             vm.repo.planFoundation(LocalDate.now().plusDays(1))
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){selected=null}
-        }}){Text("保存纠正")}},dismissButton={TextButton({selected=null}){Text("关闭")}})
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close()}
+        }}){Text("保存纠正")}},dismissButton={TextButton({close()}){Text("关闭")}})
+        if(editing)SyllabusEditor(vm,s,n,n.subjectId){editing=false}
     }
-    if(editing!=null || adding)SyllabusEditor(vm,s,editing,subject){editing=null;adding=false}
 }
 
 @Composable fun SyllabusEditor(vm: StudyViewModel,s: StudySnapshot,node: SyllabusNode?,subject: String,close: ()->Unit) {
-    var title by remember{mutableStateOf(node?.title ?: "")};var chapter by remember{mutableStateOf(node?.chapter ?: "自定义章节")}
-    var objective by remember{mutableStateOf(node?.objective ?: "")};var exercises by remember{mutableStateOf(node?.exercises ?: "")}
-    var resource by remember{mutableStateOf(node?.resource ?: "")};var prerequisites by remember{mutableStateOf(node?.prerequisites ?: "")}
-    var year by remember{mutableStateOf((node?.syllabusYear ?: 2026).toString())}
+    PagePortal("plan/node-edit?args="+entryArgs(listOf(node?.id.orEmpty(),subject)),close) {
+    var title by rememberSaveable{mutableStateOf(node?.title ?: "")};var chapter by rememberSaveable{mutableStateOf(node?.chapter ?: "自定义章节")}
+    var objective by rememberSaveable{mutableStateOf(node?.objective ?: "")};var exercises by rememberSaveable{mutableStateOf(node?.exercises ?: "")}
+    var resource by rememberSaveable{mutableStateOf(node?.resource ?: "")};var prerequisites by rememberSaveable{mutableStateOf(node?.prerequisites ?: "")}
+    var year by rememberSaveable{mutableStateOf((node?.syllabusYear ?: 2026).toString())}
     val csTracks=listOf("计组" to "co","计网" to "net","操作系统" to "os","数据结构" to "ds","只记录，暂不排进本学期" to "unclassified")
     val customNode=node==null || node.id.startsWith("custom-")
-    var track by remember{mutableIntStateOf(csTracks.indexOfFirst{node?.parentId=="custom:${it.second}"}.let{if(it>=0)it else csTracks.lastIndex})}
-    AlertDialog(close,title={Text("编辑知识点")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
+    var track by rememberSaveable{mutableIntStateOf(csTracks.indexOfFirst{node?.parentId=="custom:${it.second}"}.let{if(it>=0)it else csTracks.lastIndex})}
+    EntryForm(close,title={Text("编辑知识点")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
         Text("知识点 ID：${node?.id ?: "保存时生成"}",style=MaterialTheme.typography.bodySmall)
         Field("名称",title,{title=it});Field("章节",chapter,{chapter=it});Field("学习目标",objective,{objective=it},single=false)
         Field("练习类型与数量",exercises,{exercises=it},single=false);Field("合法材料来源 / 教材章节",resource,{resource=it})
@@ -172,6 +179,7 @@ import java.util.UUID
             ?: SyllabusNode("custom-${UUID.randomUUID()}",subject,parent,title,chapter,prerequisites,objective,exercises,5,resource,"注意前置条件与独立完成",(s.nodes.maxOfOrNull{it.order} ?: 0)+1,syllabusYear=year.toInt())
         vm.repo.saveNode(updated);kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close()}
     }}){Text("保存")}},dismissButton={TextButton(close){Text("取消")}})
+    }
 }
 
 @Composable fun HorizonScreen(vm: StudyViewModel, s: StudySnapshot, open: (String)->Unit) {

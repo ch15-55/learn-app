@@ -26,6 +26,7 @@ import java.util.UUID
 /** C46：连续拍题队列。逐张本地保存，结束后手动分组归档；退出保留草稿，不自动 AI 上传。 */
 @Composable
 fun CaptureQueueDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit, onSaved: (List<String>) -> Unit) {
+    PagePortal("wrong/capture-queue",onClose) {
     val context = LocalContext.current
     val candidates = remember(s.tasks) {
         s.tasks.filter { !it.finished() && it.status != "已延期" }
@@ -36,7 +37,7 @@ fun CaptureQueueDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit
     val task = candidates.find { it.id == taskId }
     val photos = remember { mutableStateListOf<QueuedPhoto>().apply { draft?.photos?.forEach { add(if (it.taskId.isBlank()) it.copy(taskId = draft.taskId) else it) } } }
     var note by rememberSaveable { mutableStateOf(draft?.note.orEmpty()) }
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     var photoUri by remember { mutableStateOf<String?>(null) }
 
     fun nextGroup() = (photos.maxOfOrNull { it.group } ?: 0) + 1
@@ -70,7 +71,7 @@ fun CaptureQueueDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit
         context.launchExternalPicker { camera.launch(uri) }
     }
 
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("连续拍题") },
         text = {
@@ -143,4 +144,5 @@ fun CaptureQueueDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit
         },
         dismissButton = { TextButton(onClose) { Text("先退出（保留草稿）") } }
     )
+    }
 }

@@ -37,6 +37,7 @@ import java.time.LocalDate
     val reminder by vm.reminders.collectAsStateWithLifecycle()
     val hour by vm.reminderHour.collectAsStateWithLifecycle()
     val env=remember(s.versions){WeekendEnvironment.read(s)}
+    val restoreNote by vm.restoreFailureNote.collectAsStateWithLifecycle()
     val summaries=mapOf(
         "me/profile" to s.goal.school,
         "me/weekend" to "板卡"+(if(env.boardReady)"已确认" else "未确认")+" · 凭据"+(if(env.credentialsReady)"已确认" else "未确认"),
@@ -47,6 +48,7 @@ import java.time.LocalDate
     )
     Column(Modifier.fillMaxSize()) {
         EntryHeader({Text("我的")})
+        if(restoreNote!=null)EntryRow("me/backup-restore",summary="上次恢复未完成，点此处理",onOpen=onOpen)
         EntryMenu("me",summaries,onOpen)
     }
 }

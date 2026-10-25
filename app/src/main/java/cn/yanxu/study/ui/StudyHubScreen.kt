@@ -173,8 +173,9 @@ private fun ConceptCardsTab(vm: StudyViewModel, s: StudySnapshot) {
 }
 
 @Composable
-private fun ConceptCardDetail(card: ConceptCard, close: () -> Unit) {
-    AlertDialog(
+fun ConceptCardDetail(card: ConceptCard, close: () -> Unit) {
+    PagePortal("hub/card/"+RouteIds.encode(card.id),close) {
+    EntryForm(
         close,
         title = { Text(card.title) },
         text = {
@@ -187,11 +188,14 @@ private fun ConceptCardDetail(card: ConceptCard, close: () -> Unit) {
         },
         confirmButton = { TextButton(close) { Text("关闭") } }
     )
+    }
 }
 
 @Composable
-private fun ConceptCardEditor(vm: StudyViewModel, s: StudySnapshot, existing: ConceptCard?, close: () -> Unit) {
+fun ConceptCardEditor(vm: StudyViewModel, s: StudySnapshot, existing: ConceptCard?, close: () -> Unit) {
+    PagePortal("hub/card-edit/"+RouteIds.encode(existing?.id ?: "new"),close) {
     val key = existing?.id ?: "new"
+    val draftId=rememberSaveable(key){java.util.UUID.randomUUID().toString()}
     var title by rememberSaveable(key) { mutableStateOf(existing?.title.orEmpty()) }
     var explanation by rememberSaveable(key) { mutableStateOf(existing?.explanation.orEmpty()) }
     var example by rememberSaveable(key) { mutableStateOf(existing?.example.orEmpty()) }
@@ -203,7 +207,7 @@ private fun ConceptCardEditor(vm: StudyViewModel, s: StudySnapshot, existing: Co
     val matches = if (nodeQuery.isBlank()) emptyList() else s.nodes.filter {
         it.title.contains(nodeQuery, ignoreCase = true) || it.chapter.contains(nodeQuery, ignoreCase = true)
     }.take(6)
-    AlertDialog(
+    EntryForm(
         close,
         title = { Text(if (existing == null) "新建概念卡" else "编辑概念卡") },
         text = {
@@ -228,7 +232,7 @@ private fun ConceptCardEditor(vm: StudyViewModel, s: StudySnapshot, existing: Co
                 saving = true; error = ""
                 val now = System.currentTimeMillis()
                 val card = ConceptCard(
-                    id = existing?.id ?: java.util.UUID.randomUUID().toString(),
+                    id = existing?.id ?: draftId,
                     title = title.trim(),
                     explanation = explanation.trim(),
                     example = example.trim(),
@@ -245,6 +249,7 @@ private fun ConceptCardEditor(vm: StudyViewModel, s: StudySnapshot, existing: Co
         },
         dismissButton = { TextButton(close) { Text("取消") } }
     )
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -350,8 +355,12 @@ private fun MilestonesTab(s: StudySnapshot, openTask: (String) -> Unit) {
             }
         }
     }
-    detail?.let { row ->
-        AlertDialog({ detail = null }, title = { Text(row.title) }, text = {
+    detail?.let { row ->MilestoneDetail(row,{detail=null},openTask)}
+}
+
+@Composable fun MilestoneDetail(row:MilestoneNode,close:()->Unit,openTask:(String)->Unit) {
+    PagePortal("hub/milestone/"+RouteIds.encode(row.nodeId),close) {
+        EntryForm(close, title = { Text(row.title) }, text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("读过：${if (row.read) row.readEvidence else "尚无记录"}")
                 Text("练过：${row.practiceEvidence}")
@@ -365,7 +374,7 @@ private fun MilestonesTab(s: StudySnapshot, openTask: (String) -> Unit) {
                     }
                 }
             }
-        }, confirmButton = { TextButton({ detail = null }) { Text("关闭") } })
+        }, confirmButton = { TextButton(close) { Text("关闭") } })
     }
 }
 
@@ -457,10 +466,10 @@ private fun BaseConverterPanel(onUsed: () -> Unit) {
     var error by rememberSaveable { mutableStateOf("") }
     SurfaceCard {
         Field("要换算的数", value, { value = it })
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(2, 8, 10, 16).forEach { base -> FilterChip(from == base, { from = base }, label = { Text("从 $base 进制") }) }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(2, 8, 10, 16).forEach { base -> FilterChip(to == base, { to = base }, label = { Text("到 $base 进制") }) }
         }
         Button({

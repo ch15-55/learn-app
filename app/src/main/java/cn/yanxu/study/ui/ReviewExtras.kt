@@ -260,8 +260,9 @@ fun WrongDetailDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion
 
 @Composable
 fun MaterialLinkDialog(s: StudySnapshot, wrong: WrongQuestion, close: () -> Unit, openTask: (String) -> Unit) {
+    PagePortal("wrong/material/"+RouteIds.encode(wrong.id),close) {
     val link = s.materialForWrong(wrong)
-    AlertDialog(
+    EntryForm(
         close,
         title = { Text("回到这道错题的基础材料") },
         text = {
@@ -277,6 +278,7 @@ fun MaterialLinkDialog(s: StudySnapshot, wrong: WrongQuestion, close: () -> Unit
         confirmButton = { TextButton({ openTask(link.taskId); close() }) { Text("打开原记录") } },
         dismissButton = { TextButton(close) { Text("关闭") } }
     )
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -285,9 +287,10 @@ fun MaterialLinkDialog(s: StudySnapshot, wrong: WrongQuestion, close: () -> Unit
 
 @Composable
 fun MasteryEvidenceDialog(s: StudySnapshot, node: SyllabusNode, close: () -> Unit, openTask: (String) -> Unit) {
+    PagePortal("node/evidence/"+RouteIds.encode(node.id),close) {
     val mastery = s.mastery.find { it.nodeId == node.id }
     val evidence = s.objectiveEvidence(node.id)
-    AlertDialog(
+    EntryForm(
         close,
         title = { Text("掌握度依据 · ${node.title}") },
         text = {
@@ -317,4 +320,5 @@ fun MasteryEvidenceDialog(s: StudySnapshot, node: SyllabusNode, close: () -> Uni
         },
         confirmButton = { TextButton(close) { Text("关闭") } }
     )
+    }
 }

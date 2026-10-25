@@ -16,6 +16,7 @@ import java.time.LocalDate
 /** C15：把当前任务和另一科目未开始的任务交换日期/时段；先校验再确认，可撤回。 */
 @Composable
 fun SwapTaskDialog(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, onClose: () -> Unit) {
+    PagePortal("task/"+RouteIds.encode(task.id)+"/swap",onClose) {
     val today = LocalDate.now().toString()
     val candidates = remember(s.tasks, s.assignments, task.id) {
         s.tasks.filter {
@@ -27,7 +28,7 @@ fun SwapTaskDialog(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, onC
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var note by rememberSaveable { mutableStateOf("") }
     val canUndo = s.versions.any { it.id == "swap-last" }
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("换个科目学") },
         text = {
@@ -58,4 +59,5 @@ fun SwapTaskDialog(vm: StudyViewModel, s: StudySnapshot, task: LearningTask, onC
         },
         dismissButton = { TextButton(onClose) { Text("取消") } }
     )
+    }
 }

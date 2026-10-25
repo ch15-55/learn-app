@@ -22,13 +22,14 @@ import kotlinx.coroutines.withContext
 /** C22：错题打印复习版。题目页留答题空间，答案解析另页；导出前可预览范围。 */
 @Composable
 fun PrintSheetDialog(vm: StudyViewModel, s: StudySnapshot, initialIds: List<String>, onClose: () -> Unit) {
+    PagePortal("wrong/print?args="+entryArgs(initialIds),onClose) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var selected by remember { mutableStateOf(initialIds.distinct().take(8).toSet()) }
     var includeImages by rememberSaveable { mutableStateOf(true) }
     var answerLines by rememberSaveable { mutableIntStateOf(6) }
     var busy by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     val candidates = remember(s.wrong) {
         s.wrong.filter { !it.resolved }.map { s.wrongItem(it) }.sortedByDescending { it.meta.createdAt }.take(30)
     }
@@ -51,7 +52,7 @@ fun PrintSheetDialog(vm: StudyViewModel, s: StudySnapshot, initialIds: List<Stri
             } finally { busy = false }
         }
     }
-    AlertDialog(
+    EntryForm(
         onDismissRequest = { if (!busy) onClose() },
         title = { Text("打印错题复习版") },
         text = {
@@ -88,4 +89,5 @@ fun PrintSheetDialog(vm: StudyViewModel, s: StudySnapshot, initialIds: List<Stri
         },
         dismissButton = { TextButton({ if (!busy) onClose() }) { Text("取消") } }
     )
+    }
 }

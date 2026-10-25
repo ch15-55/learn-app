@@ -10,6 +10,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -106,6 +107,8 @@ import java.time.LocalDate
         }
         val entry by nav.currentBackStackEntryAsState()
         val route=entry?.destination?.route ?: "today"
+        val rawReply by (entry?.savedStateHandle?.getStateFlow<String?>("entry-reply",null) ?: remember{kotlinx.coroutines.flow.MutableStateFlow<String?>(null)}).collectAsStateWithLifecycle()
+        val reply=readEntryArgs(rawReply,EntryReply::class.java)
         val openPage:(String)->Unit={target->
             if(target=="me/guard")view.context.startActivity(android.content.Intent(view.context,cn.yanxu.study.guard.FocusGuardActivity::class.java))
             else nav.navigate(target){launchSingleTop=true;restoreState=EntryRoutes.restorable(target)}
@@ -120,7 +123,7 @@ import java.time.LocalDate
         val fontScale=LocalDensity.current.fontScale.coerceIn(1f,2f)
         val timerTaskId by vm.timerTask.collectAsStateWithLifecycle()
         val timerSeconds by vm.timerSeconds.collectAsStateWithLifecycle()
-        CompositionLocalProvider(LocalEntryNavigation provides EntryNavigation(route,openPage,backPage)) {
+        CompositionLocalProvider(LocalEntryNavigation provides EntryNavigation(route,openPage,backPage,reply,{entry?.savedStateHandle?.set<String?>("entry-reply",null)},{key,value->nav.previousBackStackEntry?.savedStateHandle?.set("entry-reply",entryArgs(EntryReply(key,value)));backPage()})) {
         Scaffold(snackbarHost={SnackbarHost(snackbar)},bottomBar={
             Column {
                 val persistenceStatus=listOfNotNull(if(scheduleUpdating)"正在更新学习安排" else null,scheduleError,draftPersistence).joinToString(" · ")
@@ -161,11 +164,13 @@ import java.time.LocalDate
                 else if(snapshot==null)CircularProgressIndicator(Modifier.align(Alignment.Center))
                 else if(!snapshot.profile.onboarded)Onboarding(vm,snapshot)
                 else NavHost(nav,"today",enterTransition={
-                    val direction=if(listOf("today","plan","review","me").indexOf(targetState.destination.route)>=listOf("today","plan","review","me").indexOf(initialState.destination.route))1 else -1
+                    val roots=listOf("today","plan","review","me")
+                    val direction=if(targetState.destination.route !in roots || initialState.destination.route !in roots || roots.indexOf(targetState.destination.route)>=roots.indexOf(initialState.destination.route))1 else -1
                     fadeIn(tween(240))+slideInHorizontally(tween(280)){it*direction/14}
                 },exitTransition={fadeOut(tween(160))},
                     popEnterTransition={fadeIn(tween(240))+slideInHorizontally(tween(280)){-it/14}},
                     popExitTransition={fadeOut(tween(160))}) {
+                    entryLeafPages(vm,snapshot,openPage,backPage,::closePage)
                     composable("today"){TodayScreen(vm,snapshot,onOpen=openPage,openQuiz={nav.navigate(RouteIds.quiz(it))},onOpenHub={tab->openPage(EntryRoutes.hub(tab))},onOpenReview={nav.navigate("review"){launchSingleTop=true}},onOpenAi={nav.navigate("ai")}){nav.navigate(RouteIds.task(it))}}
                     composable("today/more?date={date}"){owner->
                         val date=owner.arguments?.getString("date") ?: LocalDate.now().toString()
@@ -237,6 +242,13 @@ import java.time.LocalDate
                         composable(page.route){EntryPage(page.title,backPage){MeDetailScreen(vm,snapshot,page.route,openPage)}}
                     }
                     composable("hub"){EntryPage("学习工具",backPage){EntryMenu("hub",onOpen=openPage)}}
+                    composable("task/{id}/notes"){owner->TaskNotesPage(vm,snapshot,RouteIds.decode(owner.arguments?.getString("id")),closePage(owner.id))}
+                    composable("task/{id}/photos"){owner->TaskScreen(vm,snapshot,RouteIds.decode(owner.arguments?.getString("id")),page="photos",back=closePage(owner.id))}
+                    composable("task/{id}/bookmarks"){owner->
+                        val id=RouteIds.decode(owner.arguments?.getString("id"))
+                        val node=snapshot.tasks.find{it.id==id}?.let{task->snapshot.nodes.find{it.id==task.nodeId}}
+                        EntryPage("书签与接着读的位置",closePage(owner.id)){if(node!=null)Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(20.dp)){BookProgressPanel(vm,snapshot,node,initiallyExpanded=true)} else Text("任务已移除。")}
+                    }
                     (0..5).forEach { tab->
                         val target=EntryRoutes.hub(tab)
                         composable(target){StudyHubScreen(vm,snapshot,tab,openTask={openPage(RouteIds.task(it))},onAskAi={type,id,page->openPage("ai/$type/${RouteIds.encode(id)}?page=$page")},back=backPage)}

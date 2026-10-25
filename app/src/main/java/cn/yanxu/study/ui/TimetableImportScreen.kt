@@ -42,6 +42,7 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
     var text by rememberSaveable { mutableStateOf("") }
     val courseSaver=Saver<List<ParsedCourse>,String>(save={vm.repo.gson.toJson(it)},restore={vm.repo.gson.fromJson(it,Array<ParsedCourse>::class.java).toList()})
     var courses by rememberSaveable(stateSaver=courseSaver) { mutableStateOf<List<ParsedCourse>>(emptyList()) }
+    EntryResult("course-fix"){value->readEntryArgs(value,CourseFixArgs::class.java)?.let{fixed->if(fixed.index in courses.indices)courses=courses.toMutableList().also{it[fixed.index]=fixed.course}}}
     var warnings by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var missing by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var unsupported by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
@@ -195,7 +196,7 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
     }
     editIndex?.let { index ->
         courses.getOrNull(index)?.let { course ->
-            CourseFixDialog(course, onDismiss = { editIndex = null }) { fixed ->
+            CourseFixDialog(course, onDismiss = { editIndex = null },entryIndex=index) { fixed ->
                 courses = courses.toMutableList().also { it[index] = fixed }
                 editIndex = null
             }
@@ -251,7 +252,8 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
 
 private fun Modifier.clickableRow(block: () -> Unit): Modifier = this.clickable(onClick = block)
 @Composable
-private fun CourseFixDialog(course: ParsedCourse, onDismiss: () -> Unit, onSave: (ParsedCourse) -> Unit) {
+fun CourseFixDialog(course: ParsedCourse, onDismiss: () -> Unit,entryIndex:Int=-1, onSave: (ParsedCourse) -> Unit) {
+    PagePortal("plan/course-fix?args="+entryArgs(CourseFixArgs(entryIndex,course)),onDismiss) {
     var name by rememberSaveable { mutableStateOf(course.name) }
     var day by rememberSaveable { mutableStateOf(course.dayOfWeek.toString()) }
     var start by rememberSaveable { mutableStateOf(clock(course.startMinute)) }
@@ -261,7 +263,7 @@ private fun CourseFixDialog(course: ParsedCourse, onDismiss: () -> Unit, onSave:
     var parity by rememberSaveable { mutableIntStateOf(course.parity) }
     var location by rememberSaveable { mutableStateOf(course.location) }
     var error by rememberSaveable { mutableStateOf("") }
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onDismiss,
         title = { Text("校正这一条") },
         text = {
@@ -297,4 +299,5 @@ private fun CourseFixDialog(course: ParsedCourse, onDismiss: () -> Unit, onSave:
         },
         dismissButton = { TextButton(onDismiss) { Text("取消") } }
     )
+    }
 }

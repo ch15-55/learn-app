@@ -124,7 +124,15 @@ class UiEntryScreenshotDeviceTest {
                         scenario.onActivity {it.window.insetsController?.hide(android.view.WindowInsets.Type.ime())}
                     }
                     top("复盘");tap("错题与复习")
-                    if(records){tap(if(before)"原题/作答/订正" else "错题本");if(!before)tap("原题/作答/订正")}
+                    if(records){
+                        if(before)tap("原题/作答/订正")
+                        else {
+                            tap("错题本")
+                            rule.onAllNodes(hasScrollToIndexAction()).onLast().performScrollToNode(hasTestTag("wrong-row:ui-entry-wrong"))
+                            rule.onNodeWithTag("wrong-row:ui-entry-wrong").performClick()
+                            tap("原题 / 我的作答 / 订正")
+                        }
+                    }
                     else if(!before)tap("错题本")
                     shot("$key-${if(records)"wrong-detail" else "wrong-empty"}");count++
                 }
@@ -132,5 +140,35 @@ class UiEntryScreenshotDeviceTest {
             assertEquals(72,count)
             println("UI_SCREENSHOT_COVERAGE read=$count expected=72 missing=0 phase=$phase")
         } finally {shell("settings put system font_scale 1.0")}
+    }
+    @Test fun captureAdditionalTaskLayouts() {
+        DeviceGuard.requireOwnedEmulator();require(!before){"additional pages belong to the candidate"}
+        shell("settings put secure show_ime_with_hard_keyboard 1")
+        var count=0
+        try {
+            listOf(listOf(false,false,false),listOf(true,false,false),listOf(true,true,false),listOf(true,true,true)).forEach{(dark,large,landscape)->
+                seed(true)
+                runBlocking{app.settings.edit{it[stringPreferencesKey("theme")]=if(dark)"dark" else "light";it[booleanPreferencesKey("privacyMask")]=false;it[booleanPreferencesKey("roastNotifications")]=false}}
+                shell("settings put system font_scale ${if(large)"1.6" else "1.0"}")
+                val key="extra-${if(dark)"dark" else "light"}-${if(large)"large" else "normal"}-${if(landscape)"land" else "port"}"
+                val intent=android.content.Intent(app,MainActivity::class.java).putExtra(MainActivity.EXTRA_WIDGET_TASK,"ui-entry-task").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                ActivityScenario.launch<MainActivity>(intent).use{scenario->
+                    scenario.onActivity{it.requestedOrientation=if(landscape)ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
+                    fun page(route:String){rule.waitUntil(60000){rule.onAllNodesWithTag("destination:$route").fetchSemanticsNodes().isNotEmpty()};rule.waitForIdle()}
+                    fun entry(part:String){val tag="entry:task/ui-entry-task/$part";rule.onAllNodes(hasScrollToIndexAction()).onLast().performScrollToNode(hasTestTag(tag));rule.onNodeWithTag(tag).performClick();page("task/{id}/$part")}
+                    fun back(){rule.onNodeWithContentDescription("返回").performClick();page("task/{id}")}
+                    page("task/{id}");shot("$key-task");count++
+                    entry("notes");shot("$key-notes");count++
+                    if(!large && !landscape){
+                        rule.onNodeWithText("错因 / 学习笔记").performClick()
+                        rule.waitUntil(5000){var visible=false;scenario.onActivity{visible=it.window.decorView.rootWindowInsets?.isVisible(android.view.WindowInsets.Type.ime())==true};visible}
+                        shot("$key-note-keyboard");count++
+                    }
+                    back();entry("photos");shot("$key-photos");count++
+                    back();entry("bookmarks");shot("$key-bookmarks");count++
+                }
+            }
+            assertEquals(18,count);println("UI_EXTRA_SCREENSHOT_COVERAGE read=$count expected=18 missing=0 phase=$phase")
+        } finally{shell("settings put system font_scale 1.0")}
     }
 }

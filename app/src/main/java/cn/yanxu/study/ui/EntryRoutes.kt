@@ -93,6 +93,6 @@ object EntryRoutes {
         "review" to listOf(EntryGroup("",listOf("review/report","review/practice","review/daily","review/exams"))),
         "review/practice" to listOf(EntryGroup("",listOf("wrong/bank","wrong/random","review/queue","review/vocabulary","review/paper","wrong/compare-select"))),
         "plan/manage" to listOf(EntryGroup("安排",listOf("me/capacity","plan/windows","plan/timetable","plan/import","plan/block","plan/exam-week","plan/academic","plan/semester")),EntryGroup("计划",listOf("me/program","plan/knowledge","plan/curriculum","plan/horizon","plan/replan","plan/rules"))),
-        "today/more" to listOf(EntryGroup("",listOf("today/progress","today/capacity","today/continuations","today/rollover","hub/today-books","me/backup-export","plan/manage")))
+        "today/more" to listOf(EntryGroup("",listOf("today/progress","today/capacity","today/continuations","today/rollover","hub/today-books","hub","me/guard","me/backup-export","plan/manage")))
     )
 }

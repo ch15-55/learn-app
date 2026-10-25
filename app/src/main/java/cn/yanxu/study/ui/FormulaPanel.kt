@@ -57,10 +57,12 @@ private fun FormulaCard(entry: FormulaEntry, open: Boolean, toggle: () -> Unit) 
 
 @Composable
 fun FormulaDialog(vm: StudyViewModel, taskId: String, onClose: () -> Unit) {
-    AlertDialog(
+    PagePortal("task/"+RouteIds.encode(taskId)+"/formulas",onClose) {
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("公式速查（辅助）") },
         text = { Box(Modifier.heightIn(max = 520.dp)) { FormulaPanel(vm, taskId) } },
         confirmButton = { TextButton(onClose) { Text("关闭") } }
     )
+    }
 }

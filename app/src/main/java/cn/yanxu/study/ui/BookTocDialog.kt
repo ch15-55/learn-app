@@ -11,6 +11,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -26,15 +28,25 @@ import java.io.File
 /** C34：拍封面/目录页 → AI 提取或粘贴解析 → 逐行校正 → 页码核实后保存。 */
 @Composable
 fun BookTocDialog(vm: StudyViewModel, s: StudySnapshot, initialBook: String = "", initialEdition: String = "", onClose: () -> Unit) {
+    PagePortal("hub/book-toc?args="+entryArgs(listOf(initialBook,initialEdition)),onClose) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var book by rememberSaveable { mutableStateOf(initialBook) }
     var edition by rememberSaveable { mutableStateOf(initialEdition) }
     var paste by rememberSaveable { mutableStateOf("") }
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
-    val entries = remember { mutableStateListOf<TocEntry>() }
+    val entriesSaver=listSaver<SnapshotStateList<TocEntry>,String>(save={it.map(::entryArgs)},restore={it.mapNotNull{raw->readEntryArgs(raw,TocEntry::class.java)}.toMutableStateList()})
+    val entries = rememberSaveable(saver=entriesSaver) { mutableStateListOf<TocEntry>() }
     val photos = remember { mutableStateListOf<Pair<String, ByteArray>>() }
+    var photoNames by rememberSaveable { mutableStateOf(listOf<String>()) }
+    LaunchedEffect(photoNames) {
+        val loaded=withContext(Dispatchers.IO){photoNames.mapNotNull{name->
+            val dir=File(context.filesDir,"toc").canonicalFile;val file=File(dir,name).canonicalFile
+            if(file.parentFile==dir && file.isFile)name to file.readBytes() else null
+        }}
+        photos.clear();photos.addAll(loaded)
+    }
     val existing = s.bookToc(book, edition)
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
@@ -44,11 +56,11 @@ fun BookTocDialog(vm: StudyViewModel, s: StudySnapshot, initialBook: String = ""
                     ?: error("无法读取图片")
                 val name = "toc-${System.currentTimeMillis()}.jpg"
                 withContext(Dispatchers.IO) { File(context.filesDir, "toc").apply { mkdirs() }.resolve(name).writeBytes(bytes) }
-                photos += name to bytes
+                photoNames=photoNames+name
             }.onFailure { error = it.message ?: "图片读取失败" }
         }
     }
-    AlertDialog(
+    EntryForm(
         onDismissRequest = { if (!busy) onClose() },
         title = { Text("教材目录索引") },
         text = {
@@ -58,7 +70,7 @@ fun BookTocDialog(vm: StudyViewModel, s: StudySnapshot, initialBook: String = ""
                 Field("版本 / 年份 / 册次", edition, { edition = it })
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton({ picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) { Text("拍照/选目录页") }
-                    if (existing != null && entries.isEmpty()) TextButton({ entries += existing.entries; photos.clear() }) { Text("载入已存目录") }
+                    if (existing != null && entries.isEmpty()) TextButton({ entries += existing.entries; photoNames=emptyList();photos.clear() }) { Text("载入已存目录") }
                 }
                 photos.takeLast(3).forEach { (_, bytes) ->
                     val bitmap = runCatching { BitmapFactory.decodeByteArray(bytes, 0, bytes.size) }.getOrNull()
@@ -121,4 +133,5 @@ fun BookTocDialog(vm: StudyViewModel, s: StudySnapshot, initialBook: String = ""
         },
         dismissButton = { TextButton({ if (!busy) onClose() }) { Text("取消") } }
     )
+    }
 }

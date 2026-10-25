@@ -22,7 +22,7 @@ import java.time.LocalDate
     var error by rememberSaveable{mutableStateOf("")}
     var saving by remember(task.id){mutableStateOf(false)}
     val future=runCatching{LocalDate.parse(task.date)>LocalDate.now()}.getOrDefault(false)
-    AlertDialog(onDismissRequest={if(!saving)close()},title={Text(if(paper)"记住实际做到哪里" else "保存这一小步")},text={Column(Modifier.verticalScroll(rememberScrollState())){
+    EntryForm(onDismissRequest={if(!saving)close()},title={Text(if(paper)"记住实际做到哪里" else "保存这一小步")},text={Column(Modifier.verticalScroll(rememberScrollState())){
         if(future)Text("这项排在未来日期。现在提交会被拒绝，请先调整到实际学习日期。",color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)
         if(paper){
             Text("按实际完成情况确认，下次直接从这里接着做。这一步没做纸书题就填0；还不知道下一题编号时不要编一个。")

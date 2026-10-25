@@ -29,6 +29,10 @@ class NavigationTest {
             .executeShellCommand("pm grant ${app.packageName} android.permission.POST_NOTIFICATIONS").close()
         runBlocking(Dispatchers.IO){
             DeviceGuard.requireOwnedEmulator()  // A07：清库前必须先确认设备归属
+            if(cn.yanxu.study.ui.StudyTimerService.task.value!=null || app.getSharedPreferences("study-timer",0).getString("task",null)!=null) {
+                app.startService(android.content.Intent(app,cn.yanxu.study.ui.StudyTimerService::class.java).setAction("stop"))
+                kotlinx.coroutines.withTimeout(10000){while(cn.yanxu.study.ui.StudyTimerService.task.value!=null || app.getSharedPreferences("study-timer",0).getString("task",null)!=null)kotlinx.coroutines.delay(50)}
+            }
             app.database.clearAllTables()
             app.getSharedPreferences("study-timer", 0).edit().clear().commit()
             app.repository.initialize(includePersonalSchedule=false)
@@ -116,32 +120,35 @@ class NavigationTest {
         rule.onNodeWithText(task.title).assertDoesNotExist()
         rule.onNodeWithText("全部").performClick()
         rule.onNodeWithText("计划",useUnmergedTree=false).performClick()
-        rule.onNodeWithText("知识树").performClick()
+        openEntry("plan/manage");openEntry("plan/knowledge")
         rule.onNodeWithText("搜索知识点").assertExists()
         rule.onNodeWithText("搜索知识点").performTextReplacement("代数")
-        rule.onNodeWithText("周安排").performClick()
-        rule.waitForIdle()
-        rule.onNodeWithText("知识树").performClick()
+        goBack();goBack()
+        openEntry("plan/manage");openEntry("plan/knowledge")
         rule.onNode(hasSetTextAction() and hasText("代数")).assertExists()
-        rule.onNodeWithText("复盘").performClick()
+        goBack();goBack()
+        rule.onNodeWithText("复盘").performClick();openEntry("review/report")
         scrollTo("每日有效学习时间")
         rule.onNodeWithText("每日有效学习时间").assertExists()
-        rule.onNodeWithText("计划").performClick()
+        goBack();rule.onNodeWithText("计划").performClick()
+        openEntry("plan/manage");openEntry("plan/knowledge")
         rule.onNode(hasSetTextAction() and hasText("代数")).assertExists()
-        rule.onNodeWithText("复盘").performClick()
-        rule.onNodeWithText("每日复盘").performScrollTo().performClick()
+        goBack();goBack();rule.onNodeWithText("复盘").performClick()
+        openEntry("review/daily")
         scrollTo("今天真正理解了什么？")
         rule.onNodeWithText("今天真正理解了什么？").performTextReplacement("一次独立练习")
-        rule.onNodeWithText("学习报告").performScrollTo().performClick()
-        rule.waitForIdle()
-        rule.onNodeWithText("每日复盘").performScrollTo().performClick()
+        goBack();openEntry("review/report");goBack();openEntry("review/daily")
         scrollTo("今天真正理解了什么？")
         rule.onNode(hasSetTextAction() and hasText("一次独立练习")).assertExists()
-        rule.onNodeWithText("我的").performClick()
-        scrollTo("深色")
-        rule.onNodeWithText("深色").performClick()
-        scrollTo("我的学习档案")
-        rule.onNodeWithText("我的学习档案").assertExists()
+        goBack();rule.onNodeWithText("我的").performClick();openEntry("me/theme")
+        scrollTo("深色");rule.onNodeWithText("深色").performClick()
+        goBack();rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("entry:me/profile"));rule.onNodeWithTag("entry:me/profile").assertExists()
+    }
+    private fun goBack(){rule.onNodeWithContentDescription("返回").performClick();rule.waitForIdle()}
+    private fun openEntry(route:String) {
+        val target=hasTestTag("entry:$route")
+        rule.waitUntil(15000){rule.onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().indices.reversed().any{i->runCatching{rule.onAllNodes(hasScrollToIndexAction())[i].performScrollToNode(target)}.isSuccess} || rule.onAllNodes(target).fetchSemanticsNodes().isNotEmpty()}
+        rule.onNodeWithTag("entry:$route").performClick();rule.waitForIdle()
     }
     private fun waitForText(text: String, timeoutMs: Long): Boolean {
         val started = SystemClock.elapsedRealtime()

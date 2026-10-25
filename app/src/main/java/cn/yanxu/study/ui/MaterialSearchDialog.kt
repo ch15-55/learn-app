@@ -39,19 +39,20 @@ fun MaterialSearchDialog(
     openTask: (String) -> Unit,
     onAskAi: (String, String, Int) -> Unit = { _, _, _ -> }
 ) {
+    PagePortal("hub/material-search",onClose) {
     var query by rememberSaveable { mutableStateOf("") }
     var importOpen by rememberSaveable { mutableStateOf(false) }
     var name by rememberSaveable { mutableStateOf("") }
     var text by rememberSaveable { mutableStateOf("") }
     var ocrConsent by rememberSaveable { mutableStateOf(false) }
-    var ocrNote by remember { mutableStateOf("") }
+    var ocrNote by rememberSaveable { mutableStateOf("") }
     var ocrBusy by remember { mutableStateOf(false) }
     var pdfId by rememberSaveable { mutableStateOf<String?>(null) }
     var pdfPage by rememberSaveable { mutableIntStateOf(1) }
     var viewHit by remember { mutableStateOf<cn.yanxu.study.engine.MaterialHit?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var lastOcrRequest by remember { mutableStateOf("") }
+    var lastOcrRequest by rememberSaveable { mutableStateOf("") }
     val selected = s.pdfMaterials().find { it.id == pdfId }
 
     val ocrPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -138,7 +139,7 @@ fun MaterialSearchDialog(
         }
     }
 
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("资料内查找") },
         text = {
@@ -236,6 +237,7 @@ fun MaterialSearchDialog(
         confirmButton = { TextButton(onClose) { Text("关闭") } }
     )
     viewHit?.let { hit -> PdfPageDialog(s, hit, context, query) { viewHit = null } }
+    }
 }
 
 /** 页图渲染放到 IO；限制宽度与像素，压缩后立即回收 bitmap。 */

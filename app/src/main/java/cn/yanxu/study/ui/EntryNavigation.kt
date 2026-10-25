@@ -20,8 +20,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
-internal data class EntryNavigation(val currentRoute:String,val open:(String)->Unit,val back:()->Unit)
+internal data class EntryNavigation(val currentRoute:String,val open:(String)->Unit,val back:()->Unit,val reply:EntryReply?=null,val consumeReply:()->Unit={},val finish:(String,String)->Unit={_,_->})
 internal val LocalEntryNavigation=staticCompositionLocalOf<EntryNavigation?>{null}
+
+@Composable internal fun EntryResult(key:String,onResult:(String)->Unit) {
+    val host=LocalEntryNavigation.current
+    val result=host?.reply
+    LaunchedEffect(result){if(result?.key==key){host.consumeReply();onResult(result.value)}}
+}
 
 @Composable internal fun EntryScope(route:String,content:@Composable ()->Unit) {
     val host=LocalEntryNavigation.current
@@ -97,6 +103,7 @@ private fun entryIcon(route:String):ImageVector=when {
 }
 
 /** AlertDialog-shaped slots let existing editors keep validation and save callbacks unchanged. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun EntryForm(
     onDismissRequest:()->Unit,
     confirmButton:@Composable ()->Unit,
@@ -109,6 +116,6 @@ private fun entryIcon(route:String):ImageVector=when {
         EntryHeader(title ?: {},onDismissRequest)
         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal=20.dp,vertical=12.dp)){text?.invoke()}
         HorizontalDivider()
-        Row(Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp),horizontalArrangement=Arrangement.spacedBy(12.dp,Alignment.End),verticalAlignment=Alignment.CenterVertically){dismissButton?.invoke();confirmButton()}
+        FlowRow(Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp),horizontalArrangement=Arrangement.spacedBy(12.dp,Alignment.End)){dismissButton?.invoke();confirmButton()}
     }
 }

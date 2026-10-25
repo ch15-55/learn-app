@@ -3,6 +3,7 @@ package cn.yanxu.study.ui
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -332,10 +333,15 @@ import androidx.activity.result.contract.ActivityResultContracts
     if(timetablePreview)PersonalTimetableEditor(vm){timetablePreview=false}
     replanPreview?.let{text->
         val from=maxOf(date,LocalDate.now(),LocalDate.parse(s.profile.startDate))
-        AlertDialog({replanPreview=null},title={Text("重排前的差异")},text={Text(text)},confirmButton={TextButton({
-            replanPreview=null
-            vm.act("已保留学习记录，重新安排未开始任务"){vm.repo.plan(from,recalculate=true)}
-        }){Text("确认重排")}},dismissButton={TextButton({replanPreview=null}){Text("先不改")}})
+        TodayReplanPreview(vm,from,text){replanPreview=null}
+    }
+}
+
+@Composable fun TodayReplanPreview(vm:StudyViewModel,from:LocalDate,text:String,close:()->Unit) {
+    PagePortal("today/replan?date="+from+"&args="+entryArgs(text),close) {
+        EntryForm(close,title={Text("重排前的差异")},text={Text(text,Modifier.verticalScroll(rememberScrollState()))},confirmButton={TextButton({
+            close();vm.act("已保留学习记录，重新安排未开始任务"){vm.repo.plan(from,recalculate=true)}
+        }){Text("确认重排")}},dismissButton={TextButton(close){Text("先不改")}})
     }
 }
 
