@@ -323,11 +323,16 @@ class UiEntryNavigationDeviceTest {
             waitPage("today");top("我的","me");entry("ai");waitPage("ai")
             rule.onNodeWithContentDescription("历史会话").performClick();click(title)
             val sessions=runBlocking(Dispatchers.IO){app.repository.snapshot().chatSessions().size}
-            val links=listOf("查看概念卡" to "hub/card-edit/{id}","查看错题" to "wrong/bank-detail/{id}","查看书签" to "hub/book-toc?args={args}","查看课表" to "plan/timetable","查看提醒设置" to "me/notifications","打开数据与备份" to "me/backup-restore")
+            val links=listOf("查看概念卡" to "hub/card-edit/{id}","查看错题" to "wrong/bank-detail/{id}","查看书签" to "hub/book-toc?args={args}","查看课表" to "plan/timetable","查看提醒设置" to "me/notifications","打开数据与备份" to "me/data")
             links.forEach{(label,target)->
                 click(label);waitPage(target);rule.onNodeWithTag("bottom-navigation").assertDoesNotExist()
                 if(label=="查看概念卡")rule.onNode(hasSetTextAction() and hasText("导航解释")).assertExists()
                 if(label=="查看错题")rule.onNodeWithTag("entry:wrong/detail/ui-entry-wrong").assertExists()
+                if(label=="查看提醒设置")rule.onNodeWithTag("entry:me/rollover").assertExists()
+                if(label=="打开数据与备份") {
+                    rule.onNodeWithTag("entry:me/backup-export").assertExists()
+                    rule.onNodeWithTag("entry:me/backup-restore").assertExists()
+                }
                 backTo("ai");marker(title)
                 assertEquals("AI未发送草稿",runBlocking(Dispatchers.IO){app.repository.snapshot().chatSession(sessionId)?.draft})
             }

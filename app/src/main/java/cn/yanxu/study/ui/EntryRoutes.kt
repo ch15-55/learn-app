@@ -7,6 +7,7 @@ data class EntryGroup(val title:String,val routes:List<String>)
 object EntryRoutes {
     val top=setOf("today","plan","review","me")
     val specs=listOf(
+        EntrySpec("me/data","数据与备份","AI通用数据与备份入口"),
         EntrySpec("me/profile","目标与学习规则","ProfileEditor"),
         EntrySpec("me/capacity","容量与排程设置","StudyProgramEditor"),
         EntrySpec("me/program","学习主线","MeScreen:双主线说明"),
@@ -81,6 +82,7 @@ object EntryRoutes {
     fun hubIndex(route:String)=hubs.indexOf(route)
     fun restorable(route:String)=route in setOf("hub/search","hub/cards","hub/books","hub/milestones","hub/today-books","plan/knowledge","plan/horizon","plan/curriculum","review/report","wrong/bank")
     val menus=mapOf(
+        "me/data" to listOf(EntryGroup("",listOf("me/backup-export","me/backup-restore","me/safety","me/backup-health","me/progress-export","me/plan-import","me/storage"))),
         "me" to listOf(
             EntryGroup("学习与规划",listOf("me/profile","me/capacity","me/program","me/weekend")),
             EntryGroup("工具与助手",listOf("hub","ai","ai-settings","me/guard","me/operations")),

@@ -155,6 +155,7 @@ import java.time.LocalDate
                 Text("当前状态：板卡${if(env.boardReady)"已确认就绪" else "未确认"} · 凭据${if(env.credentialsReady)"已确认可用" else "未配置"}",style=MaterialTheme.typography.bodySmall)
             }
         }
+        if(page=="me/notifications")item{EntryRow("me/rollover",summary="日结提醒与未完成任务",onOpen=onOpen)}
         if(page in setOf("me/theme","me/notifications","me/widget","me/privacy")) item { Section(EntryRoutes.spec(page).title) {
             if(page=="me/theme") {
             Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) { listOf("system" to "跟随系统","light" to "浅色","dark" to "深色").forEach{(key,label)->FilterChip(theme==key,{vm.setTheme(key)},label={Text(label)})} }
