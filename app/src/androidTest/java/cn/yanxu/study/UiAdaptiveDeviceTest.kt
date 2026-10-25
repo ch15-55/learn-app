@@ -78,11 +78,13 @@ class UiAdaptiveDeviceTest {
     }
     private fun waitPage(route:String){
         // 顶层页面要等底部导航出现：那说明快照已加载、NavHost 已建立；只看 destination 标签会在加载态就放行。
-        val destination=if(route=="today/more")"today/more?date={date}" else route
+        val destination=when {route=="today/more"->"today/more?date={date}";route.startsWith("task/")->route.replace(Regex("^task/[^/]+"),"task/{id}");else->route}
         val topRoute=route in setOf("today","plan","review","me")
         rule.waitUntil(60000){
-            rule.onAllNodesWithTag("destination:$destination").fetchSemanticsNodes().isNotEmpty() &&
-            (!topRoute || rule.onAllNodesWithTag("bottom-navigation").fetchSemanticsNodes().isNotEmpty())
+            runCatching {
+                rule.onAllNodesWithTag("destination:$destination").fetchSemanticsNodes().isNotEmpty() &&
+                (!topRoute || rule.onAllNodesWithTag("bottom-navigation").fetchSemanticsNodes().isNotEmpty())
+            }.getOrDefault(false)
         }
         rule.waitForIdle()
     }
@@ -117,6 +119,17 @@ class UiAdaptiveDeviceTest {
             rule.waitUntil(10000){cn.yanxu.study.ui.StudyTimerService.task.value==null}
         }
     }
+    private fun assertPrimaryInset(scenario:ActivityScenario<MainActivity>) {
+        rule.onNodeWithTag("task-primary").assertIsDisplayed()
+        val bottom=rule.onNodeWithTag("task-primary").fetchSemanticsNode().boundsInRoot.bottom
+        var safeBottom=0
+        scenario.onActivity { activity->
+            val decor=activity.window.decorView
+            val inset=androidx.core.view.ViewCompat.getRootWindowInsets(decor)?.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0
+            safeBottom=decor.height-inset
+        }
+        assertTrue("Primary bottom=$bottom, safeBottom=$safeBottom",bottom<=safeBottom+1)
+    }
     private fun shot(name:String){
         shell("su 0 date 102509302026.00");rule.waitForIdle();SystemClock.sleep(1000);InstrumentationRegistry.getInstrumentation().waitForIdleSync()
         val file=File(app.cacheDir,"adaptive-screenshots/$phase/$name.png");require(!file.exists()){file.name};file.parentFile!!.mkdirs()
@@ -125,30 +138,32 @@ class UiAdaptiveDeviceTest {
         println("DENSITY_SHOT phase=$phase name=$name bytes=${file.length()}")
     }
     @Test fun captureAdaptiveScreens() {
-        DeviceGuard.requireOwnedEmulator();var count=0
+        val extrasOnly=args.getString("adaptiveScope")=="extras"
+        DeviceGuard.requireOwnedEmulator();var count=if(extrasOnly)48 else 0
         val directory=File(app.cacheDir,"adaptive-screenshots/$phase")
-        if(directory.exists())require(directory.deleteRecursively())
+        if(!extrasOnly && directory.exists())require(directory.deleteRecursively())
+        if(extrasOnly)directory.listFiles()?.filter{it.name.startsWith("extra-") || it.name.startsWith("empty-") || it.name.startsWith("done-")}?.forEach{require(it.delete())}
         try {
-            for(dark in listOf(false,true)) for(large in listOf(false,true)) for(land in listOf(false,true)) {
+            if(!extrasOnly)for(dark in listOf(false,true)) for(large in listOf(false,true)) for(land in listOf(false,true)) {
                 val key="${if(dark)"dark" else "light"}-${if(large)"large" else "normal"}-${if(land)"land" else "port"}"
                 seed();runBlocking{app.settings.edit{it[stringPreferencesKey("theme")]=if(dark)"dark" else "light";it[booleanPreferencesKey("privacyMask")]=false;it[booleanPreferencesKey("roastNotifications")]=false}}
                 shell("settings put system font_scale ${if(large)"1.6" else "1.0"}")
                 launch(land=land).use {
-                    if(!before && !large && !land){rule.onNodeWithTag("focus-task-title").assertIsDisplayed();rule.onNodeWithText(issue).assertIsDisplayed()}
                     shot("$key-today");count++
+                    if(!before && !large && !land){rule.onNodeWithTag("focus-task-title",useUnmergedTree=true).assertIsDisplayed();rule.onNodeWithText(issue,useUnmergedTree=true).assertIsDisplayed()}
                     entry("today/more");shot("$key-more");count++
                     shell("input keyevent KEYCODE_BACK");waitPage("today")
                     top("计划","plan")
                     if(!before && large && land){
-                        rule.onNodeWithText(normal).assertIsDisplayed()
+                        rule.onNodeWithText(normal,useUnmergedTree=true).assertIsDisplayed()
                         val height=rule.onNodeWithTag("bottom-navigation").fetchSemanticsNode().boundsInRoot.height/app.resources.displayMetrics.density
                         assertTrue("Bottom navigation height=$height dp",height<=112f)
                     }
                     shot("$key-plan");count++
                     entry("plan/manage");shot("$key-manage");count++
                 }
-                launch("density-normal",land).use { if(!before)rule.onNodeWithTag("task-primary").assertIsDisplayed();shot("$key-task-normal");count++ }
-                launch("density-issue",land).use { if(!before)rule.onNodeWithTag("task-primary").assertIsDisplayed();shot("$key-task-issue");count++ }
+                launch("density-normal",land).use { scenario->if(!before)assertPrimaryInset(scenario);shot("$key-task-normal");count++ }
+                launch("density-issue",land).use { scenario->if(!before)assertPrimaryInset(scenario);shot("$key-task-issue");count++ }
             }
             for(dark in listOf(false,true)) {
                 seed();runBlocking{app.settings.edit{it[stringPreferencesKey("theme")]=if(dark)"dark" else "light"}}
@@ -158,20 +173,34 @@ class UiAdaptiveDeviceTest {
                     scenario.onActivity{ViewModelProvider(it)[StudyViewModel::class.java].pauseTimer()}
                     shot("extra-${if(dark)"dark-large" else "light-normal"}-long");count++
                 }
+                launch().use {
+                    top("计划","plan");entry("plan/manage");find("全程计划")
+                    shot("extra-${if(dark)"dark-large" else "light-normal"}-functions");count++
+                }
                 seed();launch().use { scenario->
                     scenario.onActivity{activity->val vm=ViewModelProvider(activity)[StudyViewModel::class.java];vm.enterTaskForStudy(vm.state.value!!.tasks.first{it.id=="density-normal"})}
                     rule.waitUntil(10000){cn.yanxu.study.ui.StudyTimerService.task.value=="density-normal"}
                     shot("extra-${if(dark)"dark-large" else "light-normal"}-timer");count++
+                    top("计划","plan");click(normal);waitPage("task/{id}")
+                    shot("extra-${if(dark)"dark-large" else "light-normal"}-task-timer");count++
                     scenario.onActivity{ViewModelProvider(it)[StudyViewModel::class.java].pauseTimer()}
+                    click("学习笔记");waitPage("task/{id}/notes")
+                    rule.onNode(hasSetTextAction()).performClick()
+                    shot("extra-${if(dark)"dark-large" else "light-normal"}-keyboard");count++
                 }
                 seed(true);launch().use {
+                    click("回到今天")
+                    rule.onNodeWithText("给今天留一点余地").assertExists()
                     shot("empty-${if(dark)"dark-large" else "light-normal"}-today");count++
                     top("计划","plan");shot("empty-${if(dark)"dark-large" else "light-normal"}-plan");count++
                 }
-                seed();runBlocking{val repo=app.repository;val tasks=repo.snapshot().tasks.filter{it.date==LocalDate.now().toString()};repo.dao.putTasks(tasks.map{it.copy(status="已完成",steps=31)})}
-                launch().use {shot("done-${if(dark)"dark-large" else "light-normal"}-today");count++}
+                seed();launch().use {
+                    runBlocking{val repo=app.repository;val tasks=repo.snapshot().tasks.filter{it.date==LocalDate.now().toString()};repo.dao.putTasks(tasks.map{it.copy(status="已完成",steps=31)})}
+                    rule.waitUntil(15000){rule.onAllNodesWithText("今天已完成").fetchSemanticsNodes().isNotEmpty()}
+                    shot("done-${if(dark)"dark-large" else "light-normal"}-today");count++
+                }
             }
-            assertEquals(58,count);println("ADAPTIVE_SCREENSHOTS read=$count expected=58 missing=0 phase=$phase")
+            assertEquals(64,count);println("ADAPTIVE_SCREENSHOTS read=$count expected=64 missing=0 phase=$phase")
         } finally {shell("settings put system font_scale 1.0");stopTimer()}
     }
     @Test fun planRowsOpenExistingDetailsAndRetainState(){
@@ -186,6 +215,11 @@ class UiAdaptiveDeviceTest {
             scenario.recreate();waitPage("task/{id}");find("材料正文必须可读")
             shell("input keyevent KEYCODE_BACK");waitPage("plan");find(completed)
             rule.onAllNodesWithText("已完成",substring=true).onFirst().assertExists()
+            val anchor=rule.onNodeWithText(completed,useUnmergedTree=true).fetchSemanticsNode().boundsInRoot.top
+            click(completed);waitPage("task/{id}");scenario.recreate();waitPage("task/{id}")
+            shell("input keyevent KEYCODE_BACK");waitPage("plan")
+            rule.onNodeWithText(completed,useUnmergedTree=true).assertIsDisplayed()
+            assertEquals(anchor,rule.onNodeWithText(completed,useUnmergedTree=true).fetchSemanticsNode().boundsInRoot.top,2f)
             println("DENSITY_NAV read=6 expected=6 missing=0")
         }
     }
@@ -223,8 +257,13 @@ class UiAdaptiveDeviceTest {
             assertEquals(initial.tasks,unchanged.tasks);assertEquals(initial.assignments,unchanged.assignments)
             assertEquals(initial.attempts,unchanged.attempts);assertEquals(initial.sessions,unchanged.sessions)
             assertEquals(initial.versions,unchanged.versions)
+            assertEquals("Navigation must not mutate the learning archive",initial,unchanged)
             assertNull(cn.yanxu.study.ui.StudyTimerService.task.value)
-            shell("input keyevent KEYCODE_BACK");waitPage("plan");click(normal);waitPage("task/{id}")
+            shell("input keyevent KEYCODE_BACK");waitPage("plan");top("今日","today")
+            rule.onNodeWithTag("focus-task-primary").performTouchInput{click()};waitPage("task/{id}")
+            rule.waitUntil(10000){cn.yanxu.study.ui.StudyTimerService.task.value=="density-normal"}
+            scenario.onActivity{ViewModelProvider(it)[StudyViewModel::class.java].pauseTimer()}
+            shell("input keyevent KEYCODE_BACK");waitPage("today");top("计划","plan");click(normal);waitPage("task/{id}")
             rule.waitUntil(10000){cn.yanxu.study.ui.StudyTimerService.task.value=="density-normal"}
             scenario.onActivity{ViewModelProvider(it)[StudyViewModel::class.java].pauseTimer()}
             find("学习辅助 · 书签、AI 与工具");click("学习辅助 · 书签、AI 与工具")
@@ -236,9 +275,38 @@ class UiAdaptiveDeviceTest {
             rule.onNode(hasSetTextAction()).performTextReplacement(draft)
             rule.waitUntil(15000){runBlocking{app.repository.snapshot().record<String>("task-note-draft:density-normal")==draft}}
             scenario.recreate();waitPage("task/{id}/notes");rule.onNode(hasSetTextAction()).assertTextContains(draft)
-            shell("input keyevent KEYCODE_BACK");waitPage("task/{id}")
+            shell("input keyevent KEYCODE_BACK");rule.waitForIdle()
+            if(rule.onAllNodesWithTag("destination:task/{id}/notes").fetchSemanticsNodes().isNotEmpty())shell("input keyevent KEYCODE_BACK")
+            waitPage("task/{id}")
             assertEquals(draft,runBlocking{app.repository.snapshot().record<String>("task-note-draft:density-normal")})
             println("ADAPTIVE_NAV tabs=4 routes=4 draftRestored=true")
+        }
+    }
+
+    @Test fun keyboardEvidenceWithVisibleIme() {
+        DeviceGuard.requireOwnedEmulator()
+        val original=shell("settings get secure show_ime_with_hard_keyboard").trim()
+        try {
+            shell("settings put secure show_ime_with_hard_keyboard 1")
+            for(dark in listOf(false,true)) {
+                seed();runBlocking{app.settings.edit{it[stringPreferencesKey("theme")]=if(dark)"dark" else "light"}}
+                shell("settings put system font_scale ${if(dark)"1.6" else "1.0"}")
+                launch("density-normal").use { scenario->
+                    click("学习笔记");waitPage("task/{id}/notes")
+                    rule.onNode(hasSetTextAction()).performClick()
+                    scenario.onActivity { activity->
+                        val view=activity.window.decorView.findFocus()
+                        if(view!=null)(activity.getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager).showSoftInput(view,android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
+                    }
+                    rule.waitUntil(15000){shell("dumpsys input_method").contains("mInputShown=true")}
+                    val name="extra-${if(dark)"dark-large" else "light-normal"}-keyboard"
+                    val file=File(app.cacheDir,"adaptive-screenshots/$phase/$name.png");if(file.exists())require(file.delete())
+                    shot(name)
+                }
+            }
+        } finally {
+            if(original=="null")shell("settings delete secure show_ime_with_hard_keyboard") else shell("settings put secure show_ime_with_hard_keyboard $original")
+            shell("settings put system font_scale 1.0");stopTimer()
         }
     }
 

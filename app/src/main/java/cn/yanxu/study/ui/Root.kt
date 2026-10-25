@@ -126,7 +126,7 @@ import java.time.LocalDate
         val timerSeconds by vm.timerSeconds.collectAsStateWithLifecycle()
         CompositionLocalProvider(LocalEntryNavigation provides EntryNavigation(route,openPage,backPage,reply,{entry?.savedStateHandle?.set<String?>("entry-reply",null)},{key,value->nav.previousBackStackEntry?.savedStateHandle?.set("entry-reply",entryArgs(EntryReply(key,value)));backPage()})) {
         Scaffold(snackbarHost={},bottomBar={
-            Column {
+            Column(if(s?.profile?.onboarded==true && route in EntryRoutes.top)Modifier else Modifier.navigationBarsPadding()) {
                 // 为提示条保留布局空间，避免覆盖任务页底部主操作。
                 SnackbarHost(snackbar,Modifier.testTag("status-snackbar"))
                 val persistenceStatus=listOfNotNull(if(scheduleUpdating)"正在更新学习安排" else null,scheduleError,draftPersistence).joinToString(" · ")
