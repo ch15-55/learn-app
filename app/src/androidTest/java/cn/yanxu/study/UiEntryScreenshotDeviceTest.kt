@@ -147,6 +147,10 @@ class UiEntryScreenshotDeviceTest {
                         }
                     }
                     else if(!before)tap("错题本")
+                    if(records){
+                        rule.waitUntil(15000){rule.onAllNodesWithText("原题 / 我的作答 / 订正").fetchSemanticsNodes().any{!it.config.contains(androidx.compose.ui.semantics.SemanticsActions.OnClick)}}
+                        rule.onAllNodesWithText("原题 / 我的作答 / 订正").onFirst().assertIsDisplayed()
+                    }
                     shot("$key-${if(records)"wrong-detail" else "wrong-empty"}");count++
                 }
             }
