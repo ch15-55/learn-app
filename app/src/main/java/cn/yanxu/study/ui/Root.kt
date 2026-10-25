@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -110,11 +111,11 @@ import java.time.LocalDate
             else nav.navigate(target){launchSingleTop=true;restoreState=EntryRoutes.restorable(target)}
         }
         val backPage:()->Unit={
-            val current=entry
-            if(current!=null && EntryRoutes.restorable(route))nav.popBackStack(current.destination.id,true,true)
+            val current=nav.currentBackStackEntry
+            if(current!=null && EntryRoutes.restorable(current.destination.route.orEmpty()))nav.popBackStack(current.destination.id,true,true)
             else nav.popBackStack()
         }
-        BackHandler(enabled=EntryRoutes.restorable(route)){backPage()}
+        fun closePage(owner:String):()->Unit={if(nav.currentBackStackEntry?.id==owner)backPage()}
         // R02：导航栏高度随系统字号增长，2× 字号下标签不再被裁掉；正文区域由 Scaffold 的 inset 让开。
         val fontScale=LocalDensity.current.fontScale.coerceIn(1f,2f)
         val timerTaskId by vm.timerTask.collectAsStateWithLifecycle()
@@ -141,7 +142,7 @@ import java.time.LocalDate
                     }
                 }
                 AnimatedVisibility(s?.profile?.onboarded==true && route in EntryRoutes.top,enter=fadeIn(tween(180))+expandVertically(tween(240)),exit=fadeOut(tween(120))+shrinkVertically(tween(240))) {
-                NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp,modifier=Modifier.heightIn(min=(80*fontScale).dp)) {
+                NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp,modifier=Modifier.heightIn(min=(80*fontScale).dp).testTag("bottom-navigation")) {
                     listOf(Triple("today","今日",Icons.Outlined.WbSunny),Triple("plan","计划",Icons.Outlined.CalendarMonth),Triple("review","复盘",Icons.Outlined.Insights),Triple("me","我的",Icons.Outlined.PersonOutline)).forEach { (r,label,icon)->
                         NavigationBarItem(selected=route==r,onClick={if(route!=r)nav.navigate(r){popUpTo("today"){saveState=true};launchSingleTop=true;restoreState=true}},icon={Icon(icon,null)},label={Text(label,maxLines=1)},colors=NavigationBarItemDefaults.colors(indicatorColor=MaterialTheme.colorScheme.primaryContainer,selectedIconColor=MaterialTheme.colorScheme.primary))
                     }
@@ -149,7 +150,7 @@ import java.time.LocalDate
                 }
             }
         }) { padding ->
-            Box(Modifier.fillMaxSize().padding(padding)) {
+            Box(Modifier.fillMaxSize().padding(padding).testTag("destination:$route")) {
                 val snapshot=s
                 val startupError by vm.startupError.collectAsStateWithLifecycle()
                 if(snapshot==null && startupError!=null)Column(Modifier.align(Alignment.Center).padding(24.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp)){
@@ -168,11 +169,20 @@ import java.time.LocalDate
                     composable("today"){TodayScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))},onOpenHub={tab->openPage(EntryRoutes.hub(tab))},onOpenReview={nav.navigate("review"){launchSingleTop=true}},onOpenAi={nav.navigate("ai")}){nav.navigate(RouteIds.task(it))}}
                     composable("plan"){PlanScreen(vm,snapshot,openQuiz={nav.navigate(RouteIds.quiz(it))}){nav.navigate(RouteIds.task(it))}}
                     composable("review"){ReviewScreen(vm,snapshot,onOpenHub={tab->openPage(EntryRoutes.hub(tab))},onAskAi={id->nav.navigate("ai/wrong/${RouteIds.encode(id)}")}){nav.navigate(RouteIds.task(it))}}
-                    composable("me"){MeScreen(vm,snapshot,onOpenHub={tab->openPage(EntryRoutes.hub(tab))},onOpenAi={nav.navigate("ai")},onOpenAiSettings={nav.navigate("ai-settings")})}
+                    composable("me"){MeScreen(vm,snapshot,onOpen=openPage)}
+                    composable("me/profile"){owner->EntryScope("me/profile"){ProfileEditor(vm,snapshot,closePage(owner.id))}}
+                    composable("me/capacity"){owner->EntryScope("me/capacity"){StudyProgramEditor(vm,snapshot,closePage(owner.id))}}
+                    composable("me/operations"){owner->EntryScope("me/operations"){OperationHistoryDialog(vm,snapshot,closePage(owner.id))}}
+                    EntryRoutes.specs.filter{it.route.startsWith("me/") && it.route !in setOf("me/profile","me/capacity","me/operations","me/guard")}.forEach { page->
+                        composable(page.route){EntryPage(page.title,backPage){MeDetailScreen(vm,snapshot,page.route,openPage)}}
+                    }
                     composable("hub"){EntryPage("学习工具",backPage){EntryMenu("hub",onOpen=openPage)}}
                     (0..5).forEach { tab->
                         val target=EntryRoutes.hub(tab)
                         composable(target){StudyHubScreen(vm,snapshot,tab,openTask={openPage(RouteIds.task(it))},onAskAi={type,id,page->openPage("ai/$type/${RouteIds.encode(id)}?page=$page")},back=backPage)}
+                    }
+                    listOf("tools/calculator","tools/base","tools/units","tools/math","tools/cpp","tools/hardware","tools/formulas").forEachIndexed { tool,target->
+                        composable(target){StudyToolScreen(vm,tool,backPage)}
                     }
                     composable("hub/{tab}"){ back->
                         val target=EntryRoutes.hub(back.arguments?.getString("tab")?.toIntOrNull() ?: 0)
@@ -200,6 +210,8 @@ import java.time.LocalDate
                         )
                     }
                 }
+                // Register after NavHost so system back uses the same saved-state policy as the toolbar.
+                BackHandler(enabled=EntryRoutes.restorable(route)){backPage()}
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
                 // 页面精简：撤掉底部悬浮“计时进行中”条。它与快捷入口重叠、并与任务页/FocusHero/通知栏的暂停按钮重复；
                 // 计时状态在任务页状态条与首页焦点卡上如实展示，全局暂停走计时通知的操作按钮。

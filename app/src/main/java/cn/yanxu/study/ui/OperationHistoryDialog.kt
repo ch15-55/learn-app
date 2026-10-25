@@ -5,6 +5,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cn.yanxu.study.data.*
@@ -15,11 +16,12 @@ import java.time.format.DateTimeFormatter
 /** C06：最近操作记录与安全撤回。没有撤回快照的操作明确说明，不假装能恢复。 */
 @Composable
 fun OperationHistoryDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> Unit) {
+    PagePortal("me/operations",onClose) {
     val operations = s.operations().take(60)
-    var error by remember { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf("") }
     val formatter = remember { DateTimeFormatter.ofPattern("MM-dd HH:mm") }
     fun time(at: Long) = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()).format(formatter)
-    AlertDialog(
+    EntryForm(
         onDismissRequest = onClose,
         title = { Text("最近操作") },
         text = {
@@ -47,4 +49,5 @@ fun OperationHistoryDialog(vm: StudyViewModel, s: StudySnapshot, onClose: () -> 
         },
         confirmButton = { TextButton(onClose) { Text("关闭") } }
     )
+    }
 }

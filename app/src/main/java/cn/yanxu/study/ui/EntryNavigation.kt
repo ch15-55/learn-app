@@ -3,11 +3,16 @@ package cn.yanxu.study.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -53,12 +58,23 @@ private fun entryIcon(route:String):ImageVector=when {
 }
 
 @Composable internal fun EntryMenu(route:String,summaries:Map<String,String> = emptyMap(),onOpen:(String)->Unit) {
-    LazyColumn(Modifier.fillMaxSize().testTag("menu:$route"),contentPadding=PaddingValues(horizontal=20.dp,vertical=16.dp)) {
+    val state=rememberLazyListState()
+    var savedIndex by rememberSaveable{mutableIntStateOf(-1)}
+    var savedOffset by rememberSaveable{mutableIntStateOf(0)}
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    LaunchedEffect(lifecycleState) {
+        if(lifecycleState==Lifecycle.State.RESUMED && savedIndex>=0) {
+            state.scrollToItem(savedIndex,savedOffset)
+            savedIndex=-1
+        }
+    }
+    val open:(String)->Unit={target->savedIndex=state.firstVisibleItemIndex;savedOffset=state.firstVisibleItemScrollOffset;onOpen(target)}
+    LazyColumn(Modifier.fillMaxSize().testTag("menu:$route"),state=state,contentPadding=PaddingValues(horizontal=20.dp,vertical=16.dp)) {
         EntryRoutes.menus.getValue(route).forEachIndexed { i,g ->
             if(g.title.isNotBlank())item(key="group:$i"){
                 Text(g.title,Modifier.padding(top=if(i==0)0.dp else 24.dp,bottom=8.dp),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
             }
-            g.routes.forEach { target ->item(key=target){EntryRow(target,summaries[target].orEmpty(),onOpen=onOpen);HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.4f))} }
+            g.routes.forEach { target ->item(key=target){EntryRow(target,summaries[target].orEmpty(),onOpen=open);HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.4f))} }
         }
     }
 }
@@ -73,7 +89,7 @@ private fun entryIcon(route:String):ImageVector=when {
 }
 
 @Composable internal fun EntryPage(title:String,onBack:()->Unit,content:@Composable ()->Unit) {
-    Column(Modifier.fillMaxSize()) {EntryHeader({Text(title,maxLines=2,overflow=TextOverflow.Ellipsis)},onBack);Box(Modifier.weight(1f).fillMaxWidth()){content()}}
+    Column(Modifier.fillMaxSize().imePadding()) {EntryHeader({Text(title,maxLines=2,overflow=TextOverflow.Ellipsis)},onBack);Box(Modifier.weight(1f).fillMaxWidth()){content()}}
 }
 
 /** AlertDialog-shaped slots let existing editors keep validation and save callbacks unchanged. */

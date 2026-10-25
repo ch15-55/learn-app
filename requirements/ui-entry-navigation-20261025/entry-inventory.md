@@ -1,47 +1,47 @@
 # 入口迁移清单
 
-当前为改造前盘点与目标路由清单；目录读取66/66，不等于入口已验收。逐项点击与行为验证后再回填结果。
+目录读取66/66；本批实际点击/返回38/38（我的25、工具首页6、本地工具7），其余28项尚未迁移验证。
 
 | 原入口/实现 | 目标独立页面 | 路由 | 实测 |
 |---|---|---|---|
-| ProfileEditor | 目标与学习规则 | `me/profile` | 待迁移/待验 |
-| StudyProgramEditor | 容量与排程设置 | `me/capacity` | 待迁移/待验 |
-| MeScreen:双主线说明 | 学习主线 | `me/program` | 待迁移/待验 |
-| MeScreen:WeekendEnvironment | 周末课环境 | `me/weekend` | 待迁移/待验 |
-| MeScreen/TodayScreen:工具快捷区 | 学习工具 | `hub` | 待迁移/待验 |
-| AiChatScreen | AI 助手 | `ai` | 待迁移/待验 |
-| AiSettingsScreen | AI 与 DeepSeek 设置 | `ai-settings` | 待迁移/待验 |
-| FocusGuardActivity | 手机管控 | `me/guard` | 待迁移/待验 |
-| OperationHistoryDialog | 最近操作与记录 | `me/operations` | 待迁移/待验 |
-| MeScreen:theme | 主题 | `me/theme` | 待迁移/待验 |
-| MeScreen:reminders | 通知与提醒时间 | `me/notifications` | 待迁移/待验 |
-| MeScreen:privacyMask | 隐私遮挡 | `me/privacy` | 待迁移/待验 |
-| MeScreen:widgetPrivacy | 桌面卡片 | `me/widget` | 待迁移/待验 |
-| MeScreen:roastRollover | 顺延与日结 | `me/rollover` | 待迁移/待验 |
-| MotivationAndBreakSettings | 鼓励与狠话设置 | `me/motivation` | 待迁移/待验 |
-| MeScreen:export | 导出完整 ZIP | `me/backup-export` | 待迁移/待验 |
-| MeScreen:load | 恢复备份 | `me/backup-restore` | 待迁移/待验 |
-| MeScreen:safety/held | 安全副本 | `me/safety` | 待迁移/待验 |
-| BackupHealthSection | 备份状态 | `me/backup-health` | 待迁移/待验 |
-| MeScreen:progress | 导出学习进度 | `me/progress-export` | 待迁移/待验 |
-| MeScreen:importPlan/undo | 导入计划与撤回 | `me/plan-import` | 待迁移/待验 |
-| StorageSection | 存储与附件 | `me/storage` | 待迁移/待验 |
-| MeScreen:corrections | 识别纠错词典 | `me/corrections` | 待迁移/待验 |
-| FaultReportSection | 问题与诊断 | `me/faults` | 待迁移/待验 |
-| MeScreen:about | 关于研序与数据 | `me/about` | 待迁移/待验 |
-| StudyHubScreen#0 | 搜索 | `hub/search` | 待迁移/待验 |
-| StudyHubScreen#1 | 概念卡 | `hub/cards` | 待迁移/待验 |
-| StudyHubScreen#2 | 书架 | `hub/books` | 待迁移/待验 |
-| StudyHubScreen#3 | 里程碑 | `hub/milestones` | 待迁移/待验 |
-| StudyHubScreen#4 | 今日用书 | `hub/today-books` | 待迁移/待验 |
-| StudyHubScreen#5 | 本地学习工具 | `hub/tools` | 待迁移/待验 |
-| StudyToolsTab:formulaOpen | 公式速查 | `tools/formulas` | 待迁移/待验 |
-| StudyToolsTab#0 | 计算器 | `tools/calculator` | 待迁移/待验 |
-| StudyToolsTab#1 | 进制换算 | `tools/base` | 待迁移/待验 |
-| StudyToolsTab#2 | 单位换算 | `tools/units` | 待迁移/待验 |
-| StudyToolsTab#3 | 高数直观图 | `tools/math` | 待迁移/待验 |
-| StudyToolsTab#4 | C++ 追踪 | `tools/cpp` | 待迁移/待验 |
-| StudyToolsTab#5 | 计组计网过程图 | `tools/hardware` | 待迁移/待验 |
+| ProfileEditor | 目标与学习规则 | `me/profile` | 设备点击/返回通过 |
+| StudyProgramEditor | 容量与排程设置 | `me/capacity` | 设备点击/返回通过 |
+| MeScreen:双主线说明 | 学习主线 | `me/program` | 设备点击/返回通过 |
+| MeScreen:WeekendEnvironment | 周末课环境 | `me/weekend` | 设备点击/返回通过 |
+| MeScreen/TodayScreen:工具快捷区 | 学习工具 | `hub` | 设备点击/返回通过 |
+| AiChatScreen | AI 助手 | `ai` | 设备点击/返回通过 |
+| AiSettingsScreen | AI 与 DeepSeek 设置 | `ai-settings` | 设备点击/返回通过 |
+| FocusGuardActivity | 手机管控 | `me/guard` | 设备点击/返回通过 |
+| OperationHistoryDialog | 最近操作与记录 | `me/operations` | 设备点击/返回通过 |
+| MeScreen:theme | 主题 | `me/theme` | 设备点击/返回通过 |
+| MeScreen:reminders | 通知与提醒时间 | `me/notifications` | 设备点击/返回通过 |
+| MeScreen:privacyMask | 隐私遮挡 | `me/privacy` | 设备点击/返回通过 |
+| MeScreen:widgetPrivacy | 桌面卡片 | `me/widget` | 设备点击/返回通过 |
+| MeScreen:roastRollover | 顺延与日结 | `me/rollover` | 设备点击/返回通过 |
+| MotivationAndBreakSettings | 鼓励与狠话设置 | `me/motivation` | 设备点击/返回通过 |
+| MeScreen:export | 导出完整 ZIP | `me/backup-export` | 设备点击/返回通过 |
+| MeScreen:load | 恢复备份 | `me/backup-restore` | 设备点击/返回通过 |
+| MeScreen:safety/held | 安全副本 | `me/safety` | 设备点击/返回通过 |
+| BackupHealthSection | 备份状态 | `me/backup-health` | 设备点击/返回通过 |
+| MeScreen:progress | 导出学习进度 | `me/progress-export` | 设备点击/返回通过 |
+| MeScreen:importPlan/undo | 导入计划与撤回 | `me/plan-import` | 设备点击/返回通过 |
+| StorageSection | 存储与附件 | `me/storage` | 设备点击/返回通过 |
+| MeScreen:corrections | 识别纠错词典 | `me/corrections` | 设备点击/返回通过 |
+| FaultReportSection | 问题与诊断 | `me/faults` | 设备点击/返回通过 |
+| MeScreen:about | 关于研序与数据 | `me/about` | 设备点击/返回通过 |
+| StudyHubScreen#0 | 搜索 | `hub/search` | 设备点击/返回通过 |
+| StudyHubScreen#1 | 概念卡 | `hub/cards` | 设备点击/返回通过 |
+| StudyHubScreen#2 | 书架 | `hub/books` | 设备点击/返回通过 |
+| StudyHubScreen#3 | 里程碑 | `hub/milestones` | 设备点击/返回通过 |
+| StudyHubScreen#4 | 今日用书 | `hub/today-books` | 设备点击/返回通过 |
+| StudyHubScreen#5 | 本地学习工具 | `hub/tools` | 设备点击/返回通过 |
+| StudyToolsTab:formulaOpen | 公式速查 | `tools/formulas` | 设备点击/返回通过 |
+| StudyToolsTab#0 | 计算器 | `tools/calculator` | 设备点击/返回通过 |
+| StudyToolsTab#1 | 进制换算 | `tools/base` | 设备点击/返回通过 |
+| StudyToolsTab#2 | 单位换算 | `tools/units` | 设备点击/返回通过 |
+| StudyToolsTab#3 | 高数直观图 | `tools/math` | 设备点击/返回通过 |
+| StudyToolsTab#4 | C++ 追踪 | `tools/cpp` | 设备点击/返回通过 |
+| StudyToolsTab#5 | 计组计网过程图 | `tools/hardware` | 设备点击/返回通过 |
 | ReviewScreen#0 | 学习报告 | `review/report` | 待迁移/待验 |
 | ReviewScreen#1 | 错题与复习 | `review/practice` | 待迁移/待验 |
 | ReviewScreen#2 | 每日复盘 | `review/daily` | 待迁移/待验 |

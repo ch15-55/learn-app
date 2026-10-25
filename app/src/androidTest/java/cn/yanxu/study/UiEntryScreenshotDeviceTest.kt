@@ -19,6 +19,8 @@ import java.io.File
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -34,7 +36,7 @@ class UiEntryScreenshotDeviceTest {
         android.os.ParcelFileDescriptor.AutoCloseInputStream(it).use { s -> s.readBytes() }
     }
     private fun tap(text:String,substring:Boolean=false) {
-        val m=hasText(text,substring=substring)
+        val m=hasText(text,substring=substring) and hasClickAction()
         rule.waitUntil(15000){
             rule.onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().indices.reversed().any { i ->
                 runCatching {rule.onAllNodes(hasScrollToIndexAction())[i].performScrollToNode(m)}.isSuccess
@@ -54,6 +56,7 @@ class UiEntryScreenshotDeviceTest {
     }
     private fun shot(name:String) {
         rule.waitForIdle()
+        InstrumentationRegistry.getInstrumentation().uiAutomation.waitForIdle(300,5000)
         val file=File(app.cacheDir,"ui-entry-screenshots/$phase/$name.png")
         require(!file.exists()){ "retain existing screenshot $name" }
         file.parentFile!!.mkdirs()
@@ -64,6 +67,11 @@ class UiEntryScreenshotDeviceTest {
     }
     private fun seed(records:Boolean)=runBlocking(Dispatchers.IO) {
         val repo=app.repository
+        val timer=app.getSharedPreferences("study-timer",0)
+        if(timer.getString("task",null)!=null || cn.yanxu.study.ui.StudyTimerService.task.value!=null) {
+            app.startService(android.content.Intent(app,cn.yanxu.study.ui.StudyTimerService::class.java).setAction("stop"))
+            withTimeout(10000){while(timer.getString("task",null)!=null || cn.yanxu.study.ui.StudyTimerService.task.value!=null)delay(50)}
+        }
         val file=File(app.filesDir,"ui-entry-fixture-${if(records)"full" else "empty"}.json")
         if(before && !file.exists()) {
             app.database.clearAllTables();repo.initialize(includePersonalSchedule=false)
@@ -99,7 +107,8 @@ class UiEntryScreenshotDeviceTest {
                 runBlocking {app.settings.edit {it[stringPreferencesKey("theme")]=if(dark)"dark" else "light";it[booleanPreferencesKey("roastNotifications")]=false}}
                 shell("settings put system font_scale ${if(large)"1.6" else "1.0"}")
                 val key="${if(records)"full" else "empty"}-${if(dark)"dark" else "light"}-${if(large)"large" else "normal"}-${if(landscape)"land" else "port"}"
-                ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                val intent=android.content.Intent(app,MainActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                ActivityScenario.launch<MainActivity>(intent).use { scenario ->
                     scenario.onActivity {it.requestedOrientation=if(landscape)ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
                     rule.waitUntil(60000){rule.onAllNodesWithText("我的").fetchSemanticsNodes().isNotEmpty()}
                     top("今日");shot("$key-today");count++

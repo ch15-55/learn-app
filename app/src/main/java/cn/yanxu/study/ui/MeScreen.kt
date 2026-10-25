@@ -32,10 +32,27 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
-@Composable fun MeScreen(vm: StudyViewModel,s: StudySnapshot,onOpenHub:(Int)->Unit={},onOpenAi:()->Unit={},onOpenAiSettings:()->Unit={}) {
+@Composable fun MeScreen(vm:StudyViewModel,s:StudySnapshot,onOpen:(String)->Unit) {
+    val theme by vm.theme.collectAsStateWithLifecycle()
+    val reminder by vm.reminders.collectAsStateWithLifecycle()
+    val hour by vm.reminderHour.collectAsStateWithLifecycle()
+    val env=remember(s.versions){WeekendEnvironment.read(s)}
+    val summaries=mapOf(
+        "me/profile" to s.goal.school,
+        "me/weekend" to "板卡"+(if(env.boardReady)"已确认" else "未确认")+" · 凭据"+(if(env.credentialsReady)"已确认" else "未确认"),
+        "me/theme" to when(theme){"light"->"浅色";"dark"->"深色";else->"跟随系统"},
+        "me/notifications" to if(reminder)"已开启 · "+hour+"时" else "未开启",
+        "ai-settings" to if(vm.hasAiKey())"已在本机配置" else "未配置",
+        "me/operations" to (s.operations().size.toString()+"条本地记录")
+    )
+    Column(Modifier.fillMaxSize()) {
+        EntryHeader({Text("我的")})
+        EntryMenu("me",summaries,onOpen)
+    }
+}
+
+@Composable fun MeDetailScreen(vm: StudyViewModel,s: StudySnapshot,page:String,onOpen:(String)->Unit) {
     val context=LocalContext.current
-    var edit by remember{mutableStateOf(false)}
-    var operationsOpen by remember{mutableStateOf(false)}
     var programEdit by remember{mutableStateOf(false)}
     val program=remember(s.versions){StudyProgram.from(s)}
     val restore by vm.restorePreview.collectAsStateWithLifecycle()
@@ -53,8 +70,8 @@ import java.time.LocalDate
     val hour by vm.reminderHour.collectAsState()
     val roastNotify by vm.roastNotifications.collectAsState()
     val rolloverMinute by vm.rolloverMinute.collectAsState()
-    var boundary by remember(rolloverMinute){mutableStateOf(clock(rolloverMinute))}
-    var hourText by remember(hour){mutableStateOf(hour.toString())}
+    var boundary by rememberSaveable(rolloverMinute){mutableStateOf(clock(rolloverMinute))}
+    var hourText by rememberSaveable(hour){mutableStateOf(hour.toString())}
     var correctionOld by rememberSaveable{mutableStateOf("")}
     var correctionNew by rememberSaveable{mutableStateOf("")}
     val export=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")){uri->
@@ -101,67 +118,21 @@ import java.time.LocalDate
         if(granted)vm.setReminders(true,hour) else vm.message.value="未授予通知权限。若系统不再询问，请打开系统通知设置"
     }
     val roastPermission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->vm.message.value=if(granted)"欠任务通知已就绪" else "狠话会保留在首页，任务仍会自动顺延"}
-    LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(24.dp)) {
-        item { Text("个人空间 / ME",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary);Spacer(Modifier.height(12.dp));Text("我的学习档案",style=MaterialTheme.typography.headlineMedium);Text("本地保存 · 无需登录 · 离线可用",Modifier.padding(top=8.dp),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant) }
-        item { SurfaceCard {
-            Text(s.goal.school,style=MaterialTheme.typography.titleLarge);Text(s.goal.major)
-            Text("${s.goal.subjects} · 目标 ${s.goal.math+s.goal.cs+s.goal.english+s.goal.politics} 分")
-            Text("${s.goal.examDate}${if(s.goal.provisional)"（预计日期，待官方公布）" else ""}")
-            val todayTarget=program?.takeIf{it.enabled}?.minutes(s,LocalDate.now()) ?: -1
-            Text(if(todayTarget>0)"双主线 · 今日目标 $todayTarget 分钟（当天可排容量的 90%）" else if(todayTarget==0)"双主线 · 今日没有可排容量，不安排学习" else "每天 ${s.profile.dailyMinutes} 分钟 · ${s.profile.startDate} 开始")
-            // 第零节：默认按「每天没有课」全力考研；这里保留一个简洁的恢复入口，切完不会被下次启动改回来。
-            val ignoreCourses=ExamFocusMode.ignoresCourses(s)
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
-                Text(if(ignoreCourses)"按没有课安排（全力考研）" else "避开上课时间",Modifier.weight(1f))
-                Switch(ignoreCourses,{vm.setExamFocusMode(it)})
-            }
-            Text(ExamFocusMode.description(ignoreCourses),style=MaterialTheme.typography.bodySmall)
-            TextButton({edit=true}){Text("编辑目标与规划规则")}
-        } }
-        item { SurfaceCard {
-            Text("AI 与 DeepSeek",style=MaterialTheme.typography.titleMedium)
-            Text(if(vm.hasAiKey())"密钥已保存在本机加密存储" else "尚未配置密钥；可以先进入设置，不需要先创建错题",style=MaterialTheme.typography.bodySmall)
-            val connection=s.aiConnection()
-            val generation=s.aiGeneration()
-            Text("认证：${if(connection?.ok==true) "测试通过" else "未验证"} · 生成：${if(generation?.ok==true) "已真实验证" else "未验证"}",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-                Button(onOpenAiSettings){Text("配置密钥")}
-                OutlinedButton(onOpenAi){Text("打开 AI 助手")}
-            }
-            Text("对话、错题分析、OCR、分题、目录和课表共用这一套密钥；实际模型 ${cn.yanxu.study.engine.AiWire.DEFAULT_MODEL}。",style=MaterialTheme.typography.labelSmall)
-        } }
-        item { SurfaceCard {
+    LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
+        if(page=="me/program") item { SurfaceCard {
             Text("按你手头的书，双主线推进",style=MaterialTheme.typography.titleMedium)
             Text("张宇高数·线代·概率三册 · 王道 408 四科（计组、计网、数据结构、操作系统）· 黄皮书词汇与阅读")
             Text(if(program?.enabled==true)"每天英语实际学习至少 30 分钟；另一条主线在数学日（高数、线代、概率）与 408 日（数据结构、操作系统、计组、计网）之间逐日交替，当天该分支都排上。每天时长按当天真实可排容量自动算：课程、挡期与正常作息先扣掉，剩余容量的约 90% 排进去，没有起步和封顶。上课与休息优先。" else "双主线排程已暂停，使用常规安排。",style=MaterialTheme.typography.bodySmall)
             TextButton({programEdit=true}){Text("调整容量口径与排程起始日")}
         } }
-        item { SurfaceCard {
-            Text("学习工具与个人档案",style=MaterialTheme.typography.titleMedium)
-            Text("搜索、概念卡、书架、里程碑、今日用书、计算与换算。入口集中在这里和首页快捷区，不把长内容堆进首屏。",style=MaterialTheme.typography.bodySmall)
-            Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-                TextButton({onOpenHub(0)}){Text("搜索")}
-                TextButton({onOpenHub(1)}){Text("概念卡")}
-                TextButton({onOpenHub(2)}){Text("书架")}
-                TextButton({onOpenHub(3)}){Text("里程碑")}
-            }
-            Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
-                TextButton({onOpenHub(4)}){Text("今日用书")}
-                TextButton({onOpenHub(5)}){Text("学习工具")}
-                TextButton({operationsOpen=true}){Text("最近操作")}
-            }
-        } }
-        item { Section("手机管控","一小时专注；退出需三次确认，每次等待3秒。放行QQ、微信及必要系统界面。") {
-            Button({context.startActivity(android.content.Intent(context,cn.yanxu.study.guard.FocusGuardActivity::class.java))}) { Text("打开手机管控") }
-        } }
-        item {
+        if(page=="me/weekend") item {
             val env = remember(s.versions) { WeekendEnvironment.read(s) }
-            var boardReady by remember(env) { mutableStateOf(env.boardReady) }
-            var credentialsReady by remember(env) { mutableStateOf(env.credentialsReady) }
-            var boardNote by remember(env) { mutableStateOf(env.boardNote) }
-            var credentialsNote by remember(env) { mutableStateOf(env.credentialsNote) }
-            var toolchain by remember(env) { mutableStateOf(env.toolchain) }
-            var model by remember(env) { mutableStateOf(env.model) }
+            var boardReady by rememberSaveable(env) { mutableStateOf(env.boardReady) }
+            var credentialsReady by rememberSaveable(env) { mutableStateOf(env.credentialsReady) }
+            var boardNote by rememberSaveable(env) { mutableStateOf(env.boardNote) }
+            var credentialsNote by rememberSaveable(env) { mutableStateOf(env.credentialsNote) }
+            var toolchain by rememberSaveable(env) { mutableStateOf(env.toolchain) }
+            var model by rememberSaveable(env) { mutableStateOf(env.model) }
             Section("周末拓展课环境", "板卡、配套工程与模型凭据只有你确认后才算就绪；未确认时这些单元先做理论准备与明确标注的模拟练习，真实实操不会被记成已完成。") {
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
                     Text("板卡与配套工程已确认可用",Modifier.weight(1f))
@@ -182,8 +153,11 @@ import java.time.LocalDate
                 Text("当前状态：板卡${if(env.boardReady)"已确认就绪" else "未确认"} · 凭据${if(env.credentialsReady)"已确认可用" else "未配置"}",style=MaterialTheme.typography.bodySmall)
             }
         }
-        item { Section("显示与提醒") {
+        if(page in setOf("me/theme","me/notifications","me/widget","me/privacy")) item { Section(EntryRoutes.spec(page).title) {
+            if(page=="me/theme") {
             Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) { listOf("system" to "跟随系统","light" to "浅色","dark" to "深色").forEach{(key,label)->FilterChip(theme==key,{vm.setTheme(key)},label={Text(label)})} }
+            }
+            if(page=="me/notifications") {
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
                 Text("每日学习 / 到期复习提醒",Modifier.weight(1f).padding(top=12.dp))
                 Switch(reminders,{enabled->if(enabled && Build.VERSION.SDK_INT>=33)permission.launch(Manifest.permission.POST_NOTIFICATIONS) else vm.setReminders(enabled,hour)})
@@ -195,16 +169,6 @@ import java.time.LocalDate
                 Switch(scheduleReminders,{vm.setScheduleReminders(it)})
             }
             Text("只在当前计划里的任务/复习到期时提醒；避开课程前后15分钟和22:30–07:00。系统后台限制可能让实际送达更晚，不承诺准时。",style=MaterialTheme.typography.bodySmall)
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
-                Text("桌面今日卡片：遮挡任务标题与材料",Modifier.weight(1f).padding(top=12.dp))
-                Switch(widgetPrivacy,{vm.setWidgetPrivacy(it)})
-            }
-            Text("桌面卡片只显示当前计划里的任务；点击进入同一任务和唯一计时。遮挡后只显示“学习安排”。",style=MaterialTheme.typography.bodySmall)
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
-                Text("隐私遮挡：隐藏成绩、状态与个性话术",Modifier.weight(1f).padding(top=12.dp))
-                Switch(privacyMask,{vm.setPrivacyMask(it)})
-            }
-            Text("开启后首页完成线、学习报告数字、任务状态和鼓励/狠话会隐藏；任务、材料、错题和计时入口仍可用。这是应用内文字遮挡，不是只阻止截屏。",style=MaterialTheme.typography.bodySmall)
             Text(if(hourText.toIntOrNull()==hour)"当前生效的是 ${hour} 时。改数字后要点保存才会换时间。" else "输入的 ${hourText} 时还未保存，现在仍是 ${hour} 时。",style=MaterialTheme.typography.bodySmall)
             val notificationsOn=if(Build.VERSION.SDK_INT>=33)ContextCompat.checkSelfPermission(context,Manifest.permission.POST_NOTIFICATIONS)==android.content.pm.PackageManager.PERMISSION_GRANTED else androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
             val activity=context as? Activity
@@ -213,8 +177,23 @@ import java.time.LocalDate
                 Text(if(permanent)"通知权限已被永久拒绝，系统不会再弹出请求。" else "通知未开启时，提醒只留在页面里。",style=MaterialTheme.typography.bodySmall)
                 TextButton({context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,context.packageName))}){Text("打开系统通知设置")}
             }
+            }
+            if(page=="me/widget") {
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text("桌面今日卡片：遮挡任务标题与材料",Modifier.weight(1f).padding(top=12.dp))
+                Switch(widgetPrivacy,{vm.setWidgetPrivacy(it)})
+            }
+            Text("桌面卡片只显示当前计划里的任务；点击进入同一任务和唯一计时。遮挡后只显示“学习安排”。",style=MaterialTheme.typography.bodySmall)
+            }
+            if(page=="me/privacy") {
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+                Text("隐私遮挡：隐藏成绩、状态与个性话术",Modifier.weight(1f).padding(top=12.dp))
+                Switch(privacyMask,{vm.setPrivacyMask(it)})
+            }
+            Text("开启后首页完成线、学习报告数字、任务状态和鼓励/狠话会隐藏；任务、材料、错题和计时入口仍可用。这是应用内文字遮挡，不是只阻止截屏。",style=MaterialTheme.typography.bodySmall)
+            }
         } }
-        item { Section("狠话督学与文案") {
+        if(page=="me/rollover") item { Section("顺延与日结") {
             Text("${vm.repo.motivation.size(Voice.ENCOURAGEMENT)}句鼓励 · ${vm.repo.motivation.size(Voice.ROAST)}句狠话，点文案换下一句；看过的句子本机记住，全部看完后停止切换。")
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
                 Text("未完成任务：自动顺延",Modifier.weight(1f).padding(top=12.dp))
@@ -226,7 +205,7 @@ import java.time.LocalDate
             Text("默认07:00静默结算，已设置的时间会保留。系统后台可能延后，打开App会补处理。通知与自动顺延分别控制，旧任务按当日额度分批续学。",style=MaterialTheme.typography.bodySmall)
             TextButton({if(Build.VERSION.SDK_INT>=33)roastPermission.launch(Manifest.permission.POST_NOTIFICATIONS) else context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,context.packageName))}){Text("开启欠任务通知权限")}
         } }
-        item { Section("识别纠错词典","从你明确的校正形成书名/术语候选；只替换确定的词，不自动改数字或公式符号，原始识别保留。") {
+        if(page=="me/corrections") item { Section("识别纠错词典","从你明确的校正形成书名/术语候选；只替换确定的词，不自动改数字或公式符号，原始识别保留。") {
             val entries=s.corrections()
             if(entries.isEmpty())Text("还没有词条。导入课表或校正题干后，可以把确认过的写法加进来。",style=MaterialTheme.typography.bodySmall)
             entries.take(20).forEach{e->
@@ -245,22 +224,32 @@ import java.time.LocalDate
             },enabled=correctionOld.trim().length>=2 && correctionNew.isNotBlank()){Text("加入词典")}
             Text("词典只在本机使用，随学习 ZIP 备份；不会上传到模型。",style=MaterialTheme.typography.labelSmall)
         } }
-        item { Section("数据备份与恢复","ZIP包含完整学习档案、题图、PDF 原件、对话文字与会话附件；密钥不进入 ZIP。恢复前校验版本、文件路径和SHA-256，并保留恢复前安全副本。") {
+        if(page in setOf("me/backup-export","me/backup-restore","me/safety","me/backup-health")) item {
+            Section(EntryRoutes.spec(page).title,"完整ZIP保留学习记录和附件，密钥不进入备份；恢复前校验并保存安全副本。") {
+                if(page=="me/backup-export") {
             Button({context.launchExternalPicker{export.launch("YanXu-backup-${LocalDate.now()}.zip")}}){Text("导出完整 ZIP 备份")}
+                }
+                if(page=="me/backup-restore") {
             OutlinedButton({context.launchExternalPicker{load.launch(arrayOf("application/zip","application/octet-stream"))}}){Text("选择备份并预览恢复")}
-            BackupHealthSection(vm,s)
-            val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.take(3) ?: emptyList()
             val restoreNote by vm.restoreFailureNote.collectAsStateWithLifecycle()
             if(!restoreNote.isNullOrBlank()){
                 Text(restoreNote!!,color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodyMedium)
                 Text("可以直接点下面一份安全副本重新预览。这条说明留在列表里，不挡按钮。",style=MaterialTheme.typography.bodySmall)
             }
+                    EntryRow("me/safety","恢复前副本与待取出的备份",onOpen=onOpen)
+                }
+                if(page=="me/backup-health") {
+            BackupHealthSection(vm,s)
+                }
+                if(page=="me/safety") {
+            val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.take(3) ?: emptyList()
             safety.forEach{file->
                 val stamp=java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(19)
                 val id=file.name.removePrefix("before-restore-").removeSuffix(".zip")
                 TextButton({vm.previewBackup(android.net.Uri.fromFile(file))}){Text("恢复前安全副本：$stamp · $id")}
             }
             val held=java.io.File(vm.repo.context.filesDir,"exports").listFiles()?.filter{isHeldExport(it)}?.sortedByDescending{it.lastModified()}.orEmpty()
+            if(safety.isEmpty() && held.isEmpty())Text("还没有安全副本或待取出的备份。",style=MaterialTheme.typography.bodySmall)
             if(held.isNotEmpty()){
                 Text("下面是还没写到设备外的备份。外部位置读不到或已有文件时，原文件不会被盖掉。",style=MaterialTheme.typography.bodySmall)
                 held.forEach{file->
@@ -277,26 +266,27 @@ import java.time.LocalDate
                     }
                 }
             }
+                }
+            }
+        }
+        if(page=="me/storage") item { StorageSection(vm) }
+        if(page=="me/faults") item { FaultReportSection(vm,s) }
+        if(page=="me/motivation") item { MotivationAndBreakSettings(vm,s) }
+        if(page in setOf("me/progress-export","me/plan-import")) item { Section("与 Codex 协作","导出学习进度，请Codex根据JSON Schema生成新计划，确认差异后导入。这条导出/导入链路不需要 AI 密钥，也不会上传原文。") {
+            if(page=="me/progress-export") OutlinedButton({context.launchExternalPicker{progress.launch("YanXu-progress-${LocalDate.now()}.json")}}){Text("导出学习进度 JSON")}
+            if(page=="me/plan-import") OutlinedButton({context.launchExternalPicker{importPlan.launch(arrayOf("application/json","text/plain","application/octet-stream"))}}){Text("导入新计划并预览")}
+            if(page=="me/plan-import") TextButton({undo=true},enabled=s.versions.any{it.undoJson.isNotBlank()}){Text("撤销最近导入的计划")}
+            if(page=="me/plan-import") s.versions.filter{it.undoJson.isNotBlank() || it.id==PERSONAL_TIMETABLE_VERSION}.take(3).forEach{Text(it.description,style=MaterialTheme.typography.bodySmall)}
         } }
-        item { StorageSection(vm) }
-        item { FaultReportSection(vm,s) }
-        item { MotivationAndBreakSettings(vm,s) }
-        item { Section("与 Codex 协作","导出学习进度，请Codex根据JSON Schema生成新计划，确认差异后导入。这条导出/导入链路不需要 AI 密钥，也不会上传原文。") {
-            OutlinedButton({context.launchExternalPicker{progress.launch("YanXu-progress-${LocalDate.now()}.json")}}){Text("导出学习进度 JSON")}
-            OutlinedButton({context.launchExternalPicker{importPlan.launch(arrayOf("application/json","text/plain","application/octet-stream"))}}){Text("导入新计划并预览")}
-            TextButton({undo=true},enabled=s.versions.any{it.undoJson.isNotBlank()}){Text("撤销最近导入的计划")}
-            s.versions.filter{it.undoJson.isNotBlank() || it.id==PERSONAL_TIMETABLE_VERSION}.take(3).forEach{Text(it.description,style=MaterialTheme.typography.bodySmall)}
-        } }
-        item {
+        if(page=="me/about") item {
             // longVersionCode 需要 API 28；用 androidx 兼容方法，API 26/27 上不再静默取空。
             val appVersion=runCatching{context.packageManager.getPackageInfo(context.packageName,0).let{"${it.versionName}（${PackageInfoCompat.getLongVersionCode(it)}）"}}.getOrDefault("")
-            SurfaceCard { DetailDisclosure("研序 $appVersion · 关于你的数据") {
+            SurfaceCard { Text("研序 $appVersion",style=MaterialTheme.typography.titleMedium)
             Text("学习照片、笔记和对话默认保存在设备内；密钥只在 Android Keystore 加密存储。应用不要求账号，也没有广告。只有你主动使用对应 AI 功能时，选中的文字、图片或页码内容才通过 HTTPS 发往 DeepSeek 官方服务；不是所有资料自动上传，也不是完全不上传。卸载将移除本地数据，请定期导出备份。")
             Text("图片通过系统相机、照片选择器获取。自评与正确率用于安排复习，不提供自动批改或录取预测。",style=MaterialTheme.typography.bodySmall)
             Text("教材版本是手头的2026年12月考试适用书，封面年份不是考试年份。知识结构参考年份写在各知识点上。考试日期是目标里的${s.goal.examDate}${if(s.goal.provisional)"，目前仍是预计日期" else ""}。",style=MaterialTheme.typography.bodySmall)
-        } } }
+        } }
     }
-    if(edit)ProfileEditor(vm,s){edit=false}
     if(programEdit)StudyProgramEditor(vm,s){programEdit=false}
     restore?.let{r->Confirm("恢复备份？","备份含 ${r.bundle.data.tasks.size} 项任务、${r.bundle.data.images.size} 份附件、${r.bundle.data.attempts.size} 次练习。当前数据将被替换；恢复前自动保存本地安全副本。${if(r.safetyNote.isBlank())"" else "\n\n"+r.safetyNote}",
         {vm.dismissRestorePreview()},
@@ -321,17 +311,23 @@ import java.time.LocalDate
         vm.act("已按原计划恢复，这一天超过当前额度"){vm.backups.undoPlan(true)}
         undoBudget=null
     })}
-    if(operationsOpen)OperationHistoryDialog(vm,s){operationsOpen=false}
 }
 
 @Composable fun ProfileEditor(vm: StudyViewModel,s: StudySnapshot,close: ()->Unit) {
-    var school by remember{mutableStateOf(s.goal.school)};var major by remember{mutableStateOf(s.goal.major)};var date by remember{mutableStateOf(s.goal.examDate)}
-    var provisional by remember{mutableStateOf(s.goal.provisional)};var minutes by remember{mutableStateOf(s.profile.dailyMinutes.toString())}
-    var growth by remember{mutableStateOf(s.profile.willingToIncrease)};var start by remember{mutableStateOf(s.profile.startDate)};var semester by remember{mutableStateOf(s.profile.semesterStart)}
-    var politicsStart by remember{mutableStateOf(s.profile.politicsStart)};var intervals by remember{mutableStateOf(s.profile.reviewIntervals)}
-    var math by remember{mutableStateOf(s.goal.math.toString())};var cs by remember{mutableStateOf(s.goal.cs.toString())};var english by remember{mutableStateOf(s.goal.english.toString())};var politics by remember{mutableStateOf(s.goal.politics.toString())}
-    var subjects by remember{mutableStateOf(s.goal.subjects)};var alternatives by remember{mutableStateOf(s.goal.alternatives)}
-    AlertDialog(close,title={Text("目标与学习规则")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+    PagePortal("me/profile",close) {
+    var school by rememberSaveable{mutableStateOf(s.goal.school)};var major by rememberSaveable{mutableStateOf(s.goal.major)};var date by rememberSaveable{mutableStateOf(s.goal.examDate)}
+    var provisional by rememberSaveable{mutableStateOf(s.goal.provisional)};var minutes by rememberSaveable{mutableStateOf(s.profile.dailyMinutes.toString())}
+    var growth by rememberSaveable{mutableStateOf(s.profile.willingToIncrease)};var start by rememberSaveable{mutableStateOf(s.profile.startDate)};var semester by rememberSaveable{mutableStateOf(s.profile.semesterStart)}
+    var politicsStart by rememberSaveable{mutableStateOf(s.profile.politicsStart)};var intervals by rememberSaveable{mutableStateOf(s.profile.reviewIntervals)}
+    var math by rememberSaveable{mutableStateOf(s.goal.math.toString())};var cs by rememberSaveable{mutableStateOf(s.goal.cs.toString())};var english by rememberSaveable{mutableStateOf(s.goal.english.toString())};var politics by rememberSaveable{mutableStateOf(s.goal.politics.toString())}
+    var subjects by rememberSaveable{mutableStateOf(s.goal.subjects)};var alternatives by rememberSaveable{mutableStateOf(s.goal.alternatives)}
+    EntryForm(close,title={Text("目标与学习规则")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        val ignoreCourses=ExamFocusMode.ignoresCourses(s)
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+            Text("按没有课安排（全力考研）",Modifier.weight(1f))
+            Switch(ignoreCourses,{vm.setExamFocusMode(it)})
+        }
+        Text(ExamFocusMode.description(ignoreCourses),style=MaterialTheme.typography.bodySmall)
         Field("目标院校",school,{school=it});Field("专业方向",major,{major=it});Field("备选院校",alternatives,{alternatives=it},single=false)
         Field("考试科目代码",subjects,{subjects=it});Text("内置课程按11408组织，改变科目后请同步调整学习材料。",style=MaterialTheme.typography.bodySmall)
         Field("初试 YYYY-MM-DD",date,{date=it});Row{Checkbox(provisional,{provisional=it});Text("预计日期，尚待官方公布",Modifier.padding(top=12.dp))}
@@ -347,6 +343,7 @@ import java.time.LocalDate
         vm.repo.planFoundation(maxOf(LocalDate.now(),LocalDate.parse(start)))
         withContext(Dispatchers.Main){close()}
     }}){Text("保存并重排")}},dismissButton={TextButton(close){Text("取消")}})
+    }
 }
 private fun resolveHeldFile(context:Context,name:String?):java.io.File? {
     if(name.isNullOrBlank())return null

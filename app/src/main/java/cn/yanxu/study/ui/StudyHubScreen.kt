@@ -30,29 +30,16 @@ fun StudyHubScreen(
     onAskAi: (String, String, Int) -> Unit = { _, _, _ -> },
     back: () -> Unit
 ) {
-    var tab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 5)) }
-    Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(back) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "返回") }
-            Column(Modifier.weight(1f)) {
-                Text("学习工具", style = MaterialTheme.typography.titleLarge)
-                Text("搜索、卡片、书架、里程碑、用书与本地工具", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        ScrollableTabRow(tab, edgePadding = 12.dp, containerColor = MaterialTheme.colorScheme.background, divider = {}) {
-            listOf("搜索", "概念卡", "书架", "里程碑", "今日用书", "工具").forEachIndexed { i, title ->
-                Tab(tab == i, { tab = i }, text = { Text(title) })
-            }
-        }
-        PageContent(tab, Modifier.weight(1f).fillMaxWidth()) { page ->
-            when (page) {
-                0 -> SearchTab(vm, s, openTask, onAskAi)
-                1 -> ConceptCardsTab(vm, s)
-                2 -> BookshelfTab(vm, s, openTask)
-                3 -> MilestonesTab(s, openTask)
-                4 -> TodayBooksTab(s, openTask)
-                else -> StudyToolsTab(vm)
-            }
+    val tab=initialTab.coerceIn(0,5)
+    val host=LocalEntryNavigation.current
+    EntryPage(EntryRoutes.spec(EntryRoutes.hub(tab)).title,back) {
+        when(tab) {
+            0 -> SearchTab(vm,s,openTask,onAskAi)
+            1 -> ConceptCardsTab(vm,s)
+            2 -> BookshelfTab(vm,s,openTask)
+            3 -> MilestonesTab(s,openTask)
+            4 -> TodayBooksTab(s,openTask)
+            else -> EntryMenu("hub/tools",onOpen={host?.open?.invoke(it)})
         }
     }
 }
@@ -414,40 +401,24 @@ private fun TodayBooksTab(s: StudySnapshot, openTask: (String) -> Unit) {
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun StudyToolsTab(vm: StudyViewModel) {
-    var tool by rememberSaveable { mutableIntStateOf(0) }
-    var formulaOpen by rememberSaveable { mutableStateOf(false) }
-    fun used(source: String) { vm.act { vm.repo.recordActiveQuizAssistance(source) } }
-    // 这两页打开即呈现推导/追踪结果；计算器和过程图在实际生成成功后记录。
-    LaunchedEffect(tool) { if (tool == 3 || tool == 4) used(if (tool == 3) "高数直观图" else "C++ 追踪") }
-    LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item {
-            Text("本地学习工具", style = MaterialTheme.typography.titleMedium)
-            Text("工具在本机运行。小测续答期间使用会记为辅助作答，客观得分不变。", style = MaterialTheme.typography.bodySmall)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("四则计算", "进制换算", "单位换算", "高数图", "C++追踪", "计组计网图").forEachIndexed { i, label ->
-                    FilterChip(tool == i, { tool = i }, label = { Text(label) })
-                }
-            }
-            OutlinedButton({ used("公式速查"); formulaOpen = true }) { Text("打开公式速查") }
-        }
-        item {
-            when (tool) {
-                0 -> CalculatorPanel { used("计算器") }
-                1 -> BaseConverterPanel { used("进制换算") }
-                2 -> UnitConverterPanel { used("单位换算") }
-                3 -> MathVisualPanel()
-                4 -> CppTracePanel()
-                else -> HardwareVisualPanel { used("计组计网过程图") }
-            }
+fun StudyToolScreen(vm:StudyViewModel,tool:Int,back:()->Unit) {
+    val routes=listOf("tools/calculator","tools/base","tools/units","tools/math","tools/cpp","tools/hardware","tools/formulas")
+    fun used(source:String){vm.act{vm.repo.recordActiveQuizAssistance(source)}}
+    LaunchedEffect(tool){if(tool in listOf(3,4,6))used(when(tool){3->"高数直观图";4->"C++ 追踪";else->"公式速查"})}
+    EntryPage(EntryRoutes.spec(routes[tool]).title,back) {
+        if(tool==6)FormulaPanel()
+        else LazyColumn(contentPadding=PaddingValues(20.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
+            item{Text("本机运行；小测续答期间使用会记为辅助作答，客观得分不变。",style=MaterialTheme.typography.bodySmall)}
+            item{when(tool){
+                0->CalculatorPanel{used("计算器")}
+                1->BaseConverterPanel{used("进制换算")}
+                2->UnitConverterPanel{used("单位换算")}
+                3->MathVisualPanel()
+                4->CppTracePanel()
+                else->HardwareVisualPanel{used("计组计网过程图")}
+            }}
         }
     }
-    if (formulaOpen) AlertDialog(
-        onDismissRequest = { formulaOpen = false },
-        title = { Text("公式定理条件速查") },
-        text = { Box(Modifier.heightIn(max = 520.dp)) { FormulaPanel() } },
-        confirmButton = { TextButton({ formulaOpen = false }) { Text("关闭") } }
-    )
 }
 
 @Composable

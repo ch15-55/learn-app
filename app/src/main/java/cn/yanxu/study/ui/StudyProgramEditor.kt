@@ -4,6 +4,7 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import cn.yanxu.study.data.*
@@ -28,14 +29,15 @@ import java.time.LocalDate
  * 保存时原样带回，不清零也不填成非法值，validate() 不会因此失败，界面也不再显示"每天加 2 分钟"。
  */
 @Composable fun StudyProgramEditor(vm:StudyViewModel,s:StudySnapshot,close:()->Unit) {
+    PagePortal("me/capacity",close) {
     // 没有排程记录时用一份干净的默认值：兼容字段不写 25/2/180，避免把旧的"起步/加量/封顶"数字又种回去。
     val previous=remember{StudyProgram.from(s) ?: StudyProgram(startDate=LocalDate.now().toString(),initialMinutes=0,dailyStep=0,ceilingMinutes=0)}
-    var enabled by remember{mutableStateOf(previous.enabled)}
-    var startDate by remember{mutableStateOf(previous.startDate)}
+    var enabled by rememberSaveable{mutableStateOf(previous.enabled)}
+    var startDate by rememberSaveable{mutableStateOf(previous.startDate)}
     val perDay=(1..7).map{ AvailabilityTemplate.mergedMinutes(s.availability,it) }
     val restDays=s.availability.filter{it.rest}.map{it.dayOfWeek}.distinct().size
     val weekMinutes=perDay.sum()
-    AlertDialog(close,title={Text("每日容量口径与排程起始日")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
+    EntryForm(close,title={Text("每日容量口径与排程起始日")},text={Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
         Row { Checkbox(enabled,{enabled=it});Text("启用双主线排程",Modifier.padding(top=12.dp)) }
         Text("每天英语实际学习至少 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟：词汇和阅读都要有实质安排，不只是提醒或打卡。")
         Text("另一条主线逐日交替：数学日 = 高数、线代、概率三支都学；408 日 = 数据结构、操作系统、计组、计网四支都学。当天该分支都会排上。")
@@ -53,4 +55,5 @@ import java.time.LocalDate
             withContext(Dispatchers.Main){close()}
         }
     }){Text("保存并重排")}},dismissButton={TextButton(close){Text("取消")}})
+    }
 }
