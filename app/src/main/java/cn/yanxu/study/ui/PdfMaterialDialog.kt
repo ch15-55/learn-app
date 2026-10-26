@@ -207,7 +207,7 @@ fun PdfMaterialDialog(
         close()
     }
 
-    Dialog(close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(if (render is RenderState.Ready) closeWithState else close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(
                 Modifier.fillMaxSize()
@@ -216,7 +216,7 @@ fun PdfMaterialDialog(
                     .padding(12.dp)
             ) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     TextButton(if (render is RenderState.Ready) closeWithState else close) { Text("返回讲解") }
                 }
                 when (val current = render) {
@@ -249,6 +249,12 @@ fun PdfMaterialDialog(
                         fun commit(next: PdfViewerState) {
                             view = next
                             onStateChanged(next)
+                        }
+                        LaunchedEffect(rendered.bitmap, viewport, view.zoom) {
+                            if (viewport.width <= 0 || viewport.height <= 0) return@LaunchedEffect
+                            val (cx, cy) = clampOffsets(view.zoom, view.offsetX, view.offsetY)
+                            val next = view.copy(offsetX = cx, offsetY = cy)
+                            if (next != view) commit(next)
                         }
                         fun goTo(target: Int) {
                             // 换页时清掉旧偏移：新页从看得见的位置开始。
@@ -372,8 +378,8 @@ fun PdfMaterialDialog(
                             ) {
                                 val contentW = baseWidth * view.zoom
                                 val contentH = baseHeight * view.zoom
-                                val left = (-view.offsetX).coerceIn(0f, (contentW - size.width).coerceAtLeast(0f))
-                                val top = (-view.offsetY).coerceIn(0f, (contentH - size.height).coerceAtLeast(0f))
+                                val left = -clampOffset(view.offsetX, contentW, size.width.roundToInt())
+                                val top = -clampOffset(view.offsetY, contentH, size.height.roundToInt())
                                 val visW = minOf(size.width, contentW - left)
                                 val visH = minOf(size.height, contentH - top)
                                 if (visW > 0f && visH > 0f) {
@@ -389,10 +395,7 @@ fun PdfMaterialDialog(
                                             (visW * kx).toInt().coerceIn(1, rendered.bitmap.width - srcX),
                                             (visH * ky).toInt().coerceIn(1, rendered.bitmap.height - srcY)
                                         ),
-                                        dstOffset = IntOffset(
-                                            (left + view.offsetX).roundToInt(),
-                                            (top + view.offsetY).roundToInt()
-                                        ),
+                                        dstOffset = IntOffset.Zero,
                                         dstSize = IntSize(visW.roundToInt(), visH.roundToInt()),
                                         filterQuality = FilterQuality.Low
                                     )

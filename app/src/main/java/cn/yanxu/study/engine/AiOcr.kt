@@ -19,7 +19,7 @@ object AiOcrPrompt {
         if (start < 0 || end <= start) return AiOcrResult.Failure("识别结果不是 JSON，未保存")
         val obj = runCatching { JsonParser.parseString(content.substring(start, end + 1)).asJsonObject }.getOrNull()
             ?: return AiOcrResult.Failure("识别结果无法解析，未保存")
-        val text = obj.get("text")?.takeIf { !it.isJsonNull }?.asString.orEmpty().trim()
+        val text = obj.get("text")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString.orEmpty().trim()
         if (text.isBlank()) return AiOcrResult.Failure("没有识别到可读文字；不把空白结果当成功")
         return AiOcrResult.Success(text.take(100_000), content)
     }
