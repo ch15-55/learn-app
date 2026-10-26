@@ -104,6 +104,7 @@ class Evidence1713RulesTest {
     }
 
     @Test fun legacyWordListIsNotTheRootLesson() {
+        val day = LocalDate.now()
         val legacy = LearningTask("old-vocab", "english-129", day.toString(), "旧词表", 30, customSource = "书籍：黄皮书\n单元：english-129#0\n目标：本次实际选择的词汇")
         val root = LearningTask("h6:english-129#0", "english-129", day.toString(), "词根", 30, "基础", customSource = "学习线：english-vocabulary\n小节：词汇摸底与词根\n目标：主动回忆、词性和语境义\n单元：english-129#0")
         val review = LearningTask("h6:english-129#practice#1", "english-129", day.toString(), "复习", 20, "复习", customSource = "学习线：english-vocabulary\n单元：english-129#practice#1")
@@ -114,6 +115,7 @@ class Evidence1713RulesTest {
         assertTrue(isRootVocabularyLesson(root))
         assertFalse(holdsVocabularySlot(root))
         assertTrue(holdsVocabularySlot(review))
+        assertTrue(isRecordedVocabularyTask(review))
         assertFalse(isRecordedVocabularyTask(future))
         assertTrue(holdsVocabularySlot(future))
     }

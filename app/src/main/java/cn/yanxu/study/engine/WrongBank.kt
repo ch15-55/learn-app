@@ -2,6 +2,7 @@ package cn.yanxu.study.engine
 
 import cn.yanxu.study.data.*
 import java.security.MessageDigest
+import java.util.Locale
 
 /**
  * F01 错题本的纯规则层。所有“是否算有效答对、是否自动归档、随机池里能否出现”
@@ -14,11 +15,16 @@ data class CropRect(val left: Float, val top: Float, val right: Float, val botto
         require(left in 0f..1f && top in 0f..1f && right in 0f..1f && bottom in 0f..1f) { "裁剪边界必须在 0–1" }
         require(right > left && bottom > top) { "裁剪边界不能为空" }
     }
-    fun serialize(): String = listOf(left, top, right, bottom).joinToString(",") { "%.3f".format(it) }
+    fun serialize(): String {
+        val values = listOf(left, top, right, bottom)
+        val rounded = values.joinToString(",") { "%.3f".format(Locale.US, it) }
+        return if (parse(rounded) != null) rounded else values.joinToString(",")
+    }
     companion object {
         fun parse(raw: String): CropRect? {
-            val parts = raw.split(',').mapNotNull { it.trim().toFloatOrNull() }
-            if (parts.size != 4) return null
+            val fields = raw.split(',')
+            if (fields.size != 4) return null
+            val parts = fields.map { it.trim().toFloatOrNull() ?: return null }
             return runCatching { CropRect(parts[0], parts[1], parts[2], parts[3]) }.getOrNull()
         }
     }

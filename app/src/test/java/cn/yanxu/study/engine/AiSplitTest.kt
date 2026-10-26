@@ -4,6 +4,32 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AiSplitTest {
+    @Test fun `bounds smaller than float precision leave no crop instead of throwing`() {
+        val result = AiSplitPrompt.parse("""{"questions":[{"statement":"甲","left":0.5,"top":0.1,"right":0.5000000001,"bottom":0.9},{"statement":"乙"}]}""") as AiSplitResult.Success
+        assertTrue(result.questions.all { it.crop.isBlank() })
+    }
+
+    @Test fun `wrong questions container types return failure without throwing`() {
+        listOf("null", "{}", "true", "42", "\"questions\"").forEach { value ->
+            assertTrue(value, AiSplitPrompt.parse("""{"questions":$value}""") is AiSplitResult.Failure)
+        }
+    }
+
+    @Test fun `wrong statement types are skipped without inventing a question`() {
+        listOf("{}", "[]", "[\"fake\"]", "true", "42").forEach { value ->
+            val result = AiSplitPrompt.parse("""{"questions":[{"statement":$value},{"statement":"甲"},{"statement":"乙"}]}""")
+            assertTrue(value, result is AiSplitResult.Success)
+            assertEquals(value, listOf("甲", "乙"), (result as AiSplitResult.Success).questions.map { it.statement })
+        }
+    }
+
+    @Test fun `one invalid coordinate never becomes a guessed crop boundary`() {
+        listOf("\"left\":-1", "\"left\":null", "\"left\":\"NaN\"").forEach { left ->
+            val result = AiSplitPrompt.parse("""{"questions":[{"statement":"甲",$left,"top":0.1,"right":0.9,"bottom":0.9},{"statement":"乙"}]}""") as AiSplitResult.Success
+            assertTrue(left, result.questions.all { it.crop.isBlank() })
+        }
+    }
+
     @Test fun `parse two questions with normalized crop and page`() {
         val result = AiSplitPrompt.parse("""{"questions":[
             {"statement":"第一题","page":1,"left":0.1,"top":0.2,"right":0.9,"bottom":0.4},

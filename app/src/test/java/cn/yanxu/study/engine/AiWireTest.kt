@@ -58,6 +58,20 @@ class AiWireTest {
         assertEquals(1.0, a.confidence, 0.0)
     }
 
+    @Test fun `analysis confidence rejects non finite model values`() {
+        listOf("NaN", "\"NaN\"", "Infinity", "-Infinity", "1e1000", "-1e1000").forEach { value ->
+            val result = AiAnalysisParser.parse("""{"issue":"a","basis":"b","confidence":$value}""") as AiParse.Ok
+            assertEquals(value, 0.0, result.analysis.confidence, 0.0)
+        }
+    }
+
+    @Test fun `analysis confidence preserves finite values and clamps finite bounds`() {
+        listOf("0.75" to 0.75, "2" to 1.0, "-1" to 0.0).forEach { (value, expected) ->
+            val result = AiAnalysisParser.parse("""{"issue":"a","basis":"b","confidence":$value}""") as AiParse.Ok
+            assertEquals(value, expected, result.analysis.confidence, 0.0)
+        }
+    }
+
     @Test fun `analysis parser strips json code fence`() {
         val parsed = AiAnalysisParser.parse("```json\n{\"issue\":\"a\",\"basis\":\"b\"}\n```")
         assertTrue(parsed is AiParse.Ok)

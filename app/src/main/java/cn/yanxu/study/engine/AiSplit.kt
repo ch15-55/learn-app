@@ -31,18 +31,20 @@ object AiSplitPrompt {
         if (start < 0 || end <= start) return AiSplitResult.Failure("识别结果不是 JSON，未写入拆分")
         val root = runCatching { JsonParser.parseString(content.substring(start, end + 1)).asJsonObject }.getOrNull()
             ?: return AiSplitResult.Failure("识别结果无法解析，未写入拆分")
-        val array = root.getAsJsonArray("questions") ?: return AiSplitResult.Failure("识别结果缺少 questions")
+        val array = root.get("questions")?.takeIf { it.isJsonArray }?.asJsonArray
+            ?: return AiSplitResult.Failure("识别结果缺少 questions 数组")
         val questions = array.mapNotNull { el ->
             val obj = runCatching { el.asJsonObject }.getOrNull() ?: return@mapNotNull null
-            val statement = obj.get("statement")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+            val statement = obj.get("statement")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString?.trim().orEmpty()
             if (statement.isBlank()) return@mapNotNull null
-            fun coord(key: String): Double? = obj.get(key)?.takeIf { !it.isJsonNull }
-                ?.let { runCatching { it.asDouble }.getOrNull() }?.takeIf { it in 0.0..1.0 }
-            val left = coord("left") ?: 0.0
-            val top = coord("top") ?: 0.0
-            val right = coord("right") ?: 0.0
-            val bottom = coord("bottom") ?: 0.0
-            val crop = if (right > left && bottom > top) CropRect(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat()).serialize() else ""
+            fun coord(key: String): Float? = obj.get(key)?.takeIf { !it.isJsonNull }
+                ?.let { runCatching { it.asDouble }.getOrNull() }?.takeIf { it in 0.0..1.0 }?.toFloat()
+            val left = coord("left")
+            val top = coord("top")
+            val right = coord("right")
+            val bottom = coord("bottom")
+            val crop = if (left != null && top != null && right != null && bottom != null && right > left && bottom > top)
+                CropRect(left, top, right, bottom).serialize() else ""
             val page = obj.get("page")?.takeIf { !it.isJsonNull }?.let { runCatching { it.asInt }.getOrNull() }
                 ?.takeIf { it in 1..20 } ?: 1
             AiSplitQuestion(statement.take(1200), crop, page)

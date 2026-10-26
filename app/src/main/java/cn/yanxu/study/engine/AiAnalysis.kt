@@ -57,7 +57,7 @@ object AiAnalysisParser {
             suggestedPersonalDifficulty = o.int("personal_difficulty").coerceIn(0, 5),
             suggestedMethod = o.text("method").take(40),
             suggestedKnowledgeIds = o.strings("knowledge_ids").take(3).map { it.take(80) },
-            confidence = o.text("confidence").toDoubleOrNull()?.coerceIn(0.0, 1.0) ?: 0.0
+            confidence = o.text("confidence").toDoubleOrNull()?.takeIf { it.isFinite() }?.coerceIn(0.0, 1.0) ?: 0.0
         ))
     }
 
