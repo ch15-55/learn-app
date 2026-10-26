@@ -83,4 +83,3 @@ Android 13 模拟器（`emulator-5782`，AVD `yanxu-center-final-20261022`）**2
 （`firstInstallTime` 升级前后都是 `2026-10-22 10:37:54`），装机 `base.apk` 摘要与本包逐字一致。
 没有调用真实模型。真机、Android 16、TalkBack、实际学习速度、七天观察未验。
 逐项证据见 `requirements/foundation-next20-20261023/handoff.md`，未做与欠账见同目录 `debt.md`。
-

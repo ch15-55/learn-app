@@ -7,4 +7,3 @@
 2.0.26已按用户同意快进合入main（2b76d63），本轮从该origin/main新建task/ui-entry-navigation-20261025。
 候选APK来源521e9a3516e28f941f3b93d7d180fd60c142f923，20,759,890字节，SHA-256 `00069dc946466f8c59edf96705572130bfbd1fb99f54509339eb59b2f0767dcd`。
 本轮同包：JVM100/100 XML、754/754用例，失败/错误/跳过0；lint0错误、35警告、2提示；选定设备用例13/13、自然进程恢复4/4；入口67/67，截图改前72/72、改后90/90。真机、Android16、TalkBack和真实模型未验，完整边界见[候选交付记录](requirements/ui-entry-navigation-20261025/delivery.md)。
-

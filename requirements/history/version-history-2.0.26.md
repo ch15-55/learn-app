@@ -35,4 +35,3 @@ release输入215文件，指纹`a3839dc69d58b0feb6d977401ca710ae441330eab91c8571
 早期工具/测试定位失败与包冻结协调失误均保留，未计入最终包通过；详见
 [本轮交接](requirements/startup-write-fix-20261024/handoff.md)。旧偶发升级失败根因仍未定，不能宣称根治。
 真机、Android16、TalkBack、真实模型、七天观察未验；模拟器秒数不外推真机，不报p95或评分。
-
