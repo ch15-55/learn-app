@@ -1,15 +1,18 @@
 # 本轮归属
 
-分支 `task/inspect-fix-20261026`，基线 `f50a2e8`，origin `https://github.com/ch15-55/learn-app.git`，目录 `F:\学习app`。未发现活动构建，无相关已有源码改动，不制造空 checkpoint。
+沿用本根会话分支 `task/inspect-fix-20261026`，基线 `9eae298`；目录 `F:\学习app`，origin `https://github.com/ch15-55/learn-app.git`。
+已核对 status、暂存区和最近提交。`9eae298`（PDF 阅读位置有限数修复）由并行进程在 11:41 落地并推送，内容与已登记的 `requirements/pdf-state-fix-20261026/` 范围逐字一致，本线沿用该结果，不重复提交、不改写。
 
-开工已存在的两个 audit-table 修改及未跟踪文档、截图归属未明，全部保留，不纳入本轮提交。不使用副本或 worktree，不派 Agent。
+本轮为检查与取证，不改 App 实现、不改测试断言、不改题稿、不改版本与发行清单。
 
 | 路径 | 负责线 | 状态/范围 |
 | --- | --- | --- |
-| requirements/inspect-fix-20261026/ | 本线 | 归属、检查及交接 |
-| build/inspect-fix-20261026/ | 本线 | 临时日志与证据，不上传 |
-| app/src/main/java/cn/yanxu/study/MainActivity.kt | 本线 | 桌面卡片请求消费后清除，允许后续同任务请求 |
-| app/src/main/java/cn/yanxu/study/ui/Root.kt | 本线 | 请求消费与导航防重，保留导航图就绪检查 |
-| app/src/androidTest/java/cn/yanxu/study/WidgetNavigationDeviceTest.kt | 本线 | 卡片连续点击、切换任务与重建回归，独立合成夹具 |
+| app/src/main/java/cn/yanxu/study/ui/PdfReadingLogic.kt | 前序并行线 | 已随 9eae298 交付并推送，本线不改 |
+| app/src/test/java/cn/yanxu/study/ui/PdfReadingLogicTest.kt | 前序并行线 | 同上 |
+| requirements/pdf-state-fix-20261026/ | 前序并行线 | 同上 |
+| requirements/inspect-fix-20261026/report.md | 本线 | 本轮检查报告与证据口径 |
+| build/inspect-fix-20261026/ | 本线 | 全量回归日志、lint 报告、行为探针，不上传 |
 
-其他路径如需修复，先在本表登记。正式 APK、版本身份与发行清单保持当前状态；本轮不发布。
+已有两个 audit-table 修改（经 `git diff --ignore-all-space` 核实仅换行符差异，无内容变更）与未跟踪文档、截图归属未明，保留且不提交、不删除、不 reset。无并行 Agent 派工，无副本/worktree，临时产物只放 `build/inspect-fix-20261026/`。
+
+本批未构建 APK、未发布、未推 main，未改正式 APK、签名、版本身份与发行清单。
