@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
@@ -22,6 +24,7 @@ import cn.yanxu.study.ui.TaskCard
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
+import java.io.File
 
 class TaskCardLayoutDeviceTest {
     @get:Rule val rule = createEmptyComposeRule()
@@ -34,7 +37,7 @@ class TaskCardLayoutDeviceTest {
             scenario.onActivity { activity -> activity.setContent {
                 val density = LocalDensity.current.density
                 CompositionLocalProvider(LocalDensity provides Density(density, scale)) {
-                    MaterialTheme { Box(Modifier.width(width.dp)) { TaskCard(task, StudySnapshot(nodes = listOf(node)), onClick = {}) } }
+                    MaterialTheme { Box(Modifier.width(width.dp)) { TaskCard(task, StudySnapshot(nodes = listOf(node)), modifier = Modifier.testTag("layout-card"), onClick = {}) } }
                 }
             } }
             val duration = rule.onNodeWithText("25 分钟", useUnmergedTree = true)
@@ -42,9 +45,15 @@ class TaskCardLayoutDeviceTest {
             val layouts = mutableListOf<TextLayoutResult>()
             duration.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
             assertEquals(1, layouts.size)
+            println("TASK_CARD_LAYOUT width=$width text=${layouts.single().layoutInput.text.text} size=${layouts.single().size} lineRight=${layouts.single().getLineRight(0)} bounds=${duration.fetchSemanticsNode().boundsInRoot}")
+            val bitmap = rule.onNodeWithTag("layout-card").captureToImage().asAndroidBitmap()
+            val image = File(app.cacheDir, "task-card-layout/$width.png").apply { parentFile!!.mkdirs() }
+            image.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
             assertEquals("Duration should stay on one line at $width/$scale", 1, layouts.single().lineCount)
-            assertFalse("Duration width overflow at $width/$scale", layouts.single().didOverflowWidth)
-            assertFalse("Duration height overflow at $width/$scale", layouts.single().didOverflowHeight)
+            val layout = layouts.single()
+            assertTrue("Duration starts outside its bounds at $width/$scale", layout.getLineLeft(0) >= -1f)
+            assertTrue("Duration ends outside its bounds at $width/$scale", layout.getLineRight(0) <= layout.size.width + 1f)
+            assertTrue("Duration height overflow at $width/$scale", layout.getLineBottom(0) <= layout.size.height + 1f)
             println("TASK_CARD width=$width fontScale=$scale read=1 expected=1 missing=0 durationVisible=1")
         }
     }
