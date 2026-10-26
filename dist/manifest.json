@@ -1,33 +1,33 @@
 {
   "name": "YanXu",
-  "version": "2.0.29",
-  "versionCode": 72,
-  "builtAt": "2026-10-25T21:37:23.634403+08:00",
+  "version": "2.0.30",
+  "versionCode": 73,
+  "builtAt": "2026-10-26T17:51:09.253726+08:00",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
   "buildType": "release",
   "debuggable": false,
   "bytes": 20759894,
-  "sha256": "0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4",
+  "sha256": "e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d",
   "minSdk": 26,
   "targetSdk": 36,
-  "sourceCommit": "a7ce95f37694dc2747f4901aab1141309bcfb6a6",
+  "sourceCommit": "74978fecd09848373808d67968377e3014240f90",
   "sourceInputs": {
     "release": {
       "files": 220,
-      "sha256": "f4eff0a2e02e60a7d6182e683c4333a732463da1f75ca3b035571600a89c5b09"
+      "sha256": "476fead309308febde3dde6e97c2f011344a6d2a297ac96c288f51a0353bf310"
     },
     "unit": {
       "files": 103,
-      "sha256": "1a512c8d2ef46f60a7f5f48ad20bd3b221663c165b9b9bdce6f34af3598e0041"
+      "sha256": "973b4ba651da5614d63aeae59d9be05759e7c29728fbf3aa402129e8a6a56357"
     },
     "device": {
-      "files": 112,
-      "sha256": "6697c4b2c9628c4b578f698d45f3d612a3665b1e35d86deb9edb0b51f61e033d"
+      "files": 115,
+      "sha256": "477d818f8db0ca73dd9f5707da79af5de7a51b2c465fad154d60aecc5f742fb5"
     }
   },
-  "previousReleaseSha256": "fedec4b17a29ccb75d71924bd5819a9105d0a23bba3ec6c31e6e6706f7f5fbdb",
-  "previousRelease": "2.0.28 / versionCode 71",
+  "previousReleaseSha256": "0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4",
+  "previousRelease": "2.0.29 / versionCode 72",
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
@@ -38,33 +38,32 @@
     "note": "Same signing key as 2.0.17 and 2.0.16; certificate digest unchanged, so in-place upgrade keeps user data."
   },
   "tests": {
-    "unit": 758,
+    "unit": 771,
     "unitFailed": 0,
     "unitClasses": 101,
     "unitSkipped": 0,
-    "unitNote": "JVM 全量回归：101 个测试类 / 758 例，失败 0、错误 0、跳过 0；按本轮 JUnit XML 独立复算，101/101 个编译测试类均有 XML，遗漏 0。",
-    "device": 6,
+    "unitNote": "本轮全量 JVM：101/101 类、771/771 例，失败/错误/跳过 0；编译测试类与 XML 类名逐项核对，遗漏 0。",
+    "device": 7,
     "deviceFailed": 0,
-    "deviceSuites": 6,
-    "deviceNote": "候选包 2.0.29 上 6 份设备证据 / 6 例：UI 采集、导航与草稿恢复、计划状态、导出、真实 IME 各 1 例，覆盖升级读回 1 例。正式 2.0.28 上的播种不计入本包设备用例。设备为 API33 模拟器，不是真机。",
-    "deviceScope": "cn.yanxu.study.Release228UpgradeDeviceTest#verifyIdentifiableReleaseState=1; cn.yanxu.study.UiAdaptiveDeviceTest#captureAdaptiveScreens=1; cn.yanxu.study.UiAdaptiveDeviceTest#exportEntryAndArchiveKeepLearningData=1; cn.yanxu.study.UiAdaptiveDeviceTest#keyboardEvidenceWithVisibleIme=1; cn.yanxu.study.UiAdaptiveDeviceTest#navigationMenusAndDraftsSurviveRecreation=1; cn.yanxu.study.UiAdaptiveDeviceTest#planRowsOpenExistingDetailsAndRetainState=1",
+    "deviceSuites": 4,
+    "deviceNote": "API33 合成模拟器上同一 release APK 的 4 份套件、7 个用例；任务卡 2、PDF 组件 3、桌面卡片 1、覆盖升级读回 1。旧包播种及失败诊断不计入本包通过。",
+    "deviceScope": "cn.yanxu.study.PdfReaderBoundaryDeviceTest=3; cn.yanxu.study.TaskCardLayoutDeviceTest=2; cn.yanxu.study.Release228UpgradeDeviceTest#verifyIdentifiableReleaseState=1; cn.yanxu.study.WidgetNavigationDeviceTest=1",
     "triagedFailures": [],
     "triagedFailuresNote": "登记的失败套件**没有**被当成通过：它在清单里单列，失败用例与对照证据都写明；对照证据证明该失败与本候选包无关。",
     "realAiDevice": 0,
     "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
     "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
-    "evidence": "dist/validation/2.0.29/"
+    "evidence": "dist/validation/2.0.30/"
   },
   "lint": {
-    "lintDebug": "0 errors, 36 warnings, 2 hints",
-    "note": "按 lint XML 的 severity 复算；错误 0、警告 36、提示 2。"
+    "lintDebug": "0 errors, 49 warnings, 2 hints"
   },
   "ai": {
     "toolRegistry": 40,
     "localDataTypes": 15,
     "paidGenerationCalls": 0,
     "realGenerationVerified": false,
-    "realGenerationScope": "本轮只改界面展示与适配，未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
+    "realGenerationScope": "本门禁没有调用真实模型，也没有生成请求。产品改了什么以 provenance 为准。",
     "model": null,
     "realGenerationRequests": 0,
     "realGenerationRequestBudget": 0,
@@ -78,53 +77,51 @@
   "packageValidation": true,
   "packageValidationNote": "本轮用改造后的 package_validation.py 门禁：包身份 + 装机核验凭据 + JVM 单测 + lint + 分套件设备证据 + 覆盖升级证据，全部齐备才更新 dist。",
   "provenance": {
-    "round": "ui-adaptive-polish-20261025",
+    "round": "ui-release-20261026",
     "questionAssetsChanged": false,
-    "note": "2.0.29 仅调整界面展示与适配；产品 release 输入与构建提交 a7ce95f3 逐字一致，checked 220、mismatchCount 0。后续提交只改 androidTest 与交付文档，不进入 release 产品包。",
-    "baseCommit": "a7ce95f37694dc2747f4901aab1141309bcfb6a6",
-    "baseCommitRole": "候选 APK 的已提交产品源码状态：三页布局、近义入口说明、底栏与提示条/系统导航区避让，版本 2.0.29/code72；题库未改。",
-    "uncommittedAtBuildTime": null,
-    "uncommittedAtBuildTimeNote": "构建时产品输入与 a7ce95f3 一致，没有未提交产品文件。",
+    "note": "产品输入与构建来源 74978fe 逐字一致；设备测试后续仅修正文字定位与测量，采用 ce0ff8f 提交。组件验证不冒充完整入口覆盖。",
+    "buildSourceCommit": "74978fecd09848373808d67968377e3014240f90",
+    "deviceSourceCommit": "ce0ff8f2be255a8df9c55aedc50ca3887c7d4c5d",
+    "testApkSha256": "b3d4102c9773f7f0020dd46208c35116eb25a6e4ff071119990441b157c9c086",
     "inputGroupsDifferingFromCommit": [
       {
         "group": "device",
-        "commitFiles": 112,
-        "commitSha256": "6697c4b2c9628c4b578f698d45f3d612a3665b1e35d86deb9edb0b51f61e033d",
-        "workingFiles": 112,
-        "workingSha256": "217301c5d27a2c56d9995160b986e62fa252548b36a23713e70a3fc9c3b54d2b",
+        "commitFiles": 115,
+        "commitSha256": "477d818f8db0ca73dd9f5707da79af5de7a51b2c465fad154d60aecc5f742fb5",
+        "workingFiles": 115,
+        "workingSha256": "9f51a9d12d8d863301ca0dec3aedb6a0e9ab9740c9186bbb55407f8ec218fe5a",
         "dirtyFiles": [
-          "app/src/androidTest/java/cn/yanxu/study/UiAdaptiveDeviceTest.kt（仅 IME 等待修正）"
+          "app/src/androidTest/java/cn/yanxu/study/TaskCardLayoutDeviceTest.kt（设备测试语义定位、实际文字边界及截图；不进入产品 APK）"
         ]
       }
     ],
-    "inputGroupsDifferingFromCommitNote": "release 与 unit 输入和构建提交一致；device 仅有后续 IME 验收等待修正，不进入 release 产品包。release_input_hash.py --verify-commit a7ce95f3：checked 220、mismatchCount 0。",
-    "buildInputCheck": {
-      "buildRoot": "app/build",
-      "note": "直接在 F:\\学习app 构建，未复制项目、未建 worktree、未外迁 buildRoot。"
-    },
     "includes": [
-      "今日页压缩页头并显示完整任务名、本步动作和后续学习清单。",
-      "计划页压缩页头与任务行；横屏和 1.6 倍字号下任务内容可见。",
-      "任务详情长标题可滚动阅读，计时前移，材料与辅助说明折叠。",
-      "计划管理近义入口补充用途说明；底栏、Snackbar 与系统导航区避让改进。",
-      "题库资产未改；未调用真实模型。"
+      "大字号窄任务卡时长保持可见且单行",
+      "PDF 视区恢复、系统返回保存和长标题返回按钮",
+      "桌面卡片重复点击及切换任务入口",
+      "PDF 无效阅读状态与 AI/OCR/裁剪框异常输入边界修复"
     ],
     "notRun": [
-      "真机（用户已知情并接受该风险）",
-      "Android 16",
+      "真机",
+      "Android16",
       "TalkBack",
       "真实模型",
-      "同档案性能测量",
-      "覆盖升级三路径 A/B/C 各 3 次",
-      "七天观察"
+      "七天观察",
+      "性能测量",
+      "覆盖升级 A/B/C 各3次"
     ],
-    "notClaimed": [
-      "API33 模拟器结果不写成真机验证。",
-      "只做一条 2.0.28 到 2.0.29 的覆盖升级路径。",
-      "未做性能测量，不沿用旧版性能数字。",
-      "未创建 GitHub Release 或 Tag。"
-    ],
-    "supplementaryReport": "requirements/ui-adaptive-polish-20261025/release-acceptance.md"
+    "buildInputCheck": {
+      "buildRoot": "app/build",
+      "releaseFiles": 220,
+      "mismatchCount": 0,
+      "note": "原目录构建，无副本/worktree，无仓库外 APK 核验副本。"
+    },
+    "deviceAcceptance": {
+      "suites": 4,
+      "cases": 7,
+      "upgradePath": "2.0.29 to 2.0.30; install -r; case r230-20261026-b",
+      "upgradeChecks": 9
+    }
   },
   "installedBaseApkSha256Matches": true,
   "history": [
@@ -297,55 +294,28 @@
       "notClaimed": [
         "该历史条目不声称是本包的构建输入"
       ]
+    },
+    {
+      "version": "2.0.29",
+      "versionCode": 72,
+      "sha256": "0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4",
+      "bytes": 20759894,
+      "builtAt": "2026-10-25T21:37:23.634403+08:00",
+      "sourceCommit": "a7ce95f37694dc2747f4901aab1141309bcfb6a6",
+      "sourceCommitRole": "上一版的产物身份，保留历史语义。",
+      "notClaimed": [
+        "该历史条目不声称是本包的构建输入"
+      ]
     }
   ],
   "questionAssetsChanged": false,
   "notRunThisVersion": [
     "physical device",
-    "TalkBack",
     "Android 16 runtime",
+    "TalkBack",
+    "real AI generation",
     "seven-day observation",
-    "real DeepSeek generation this version",
-    "performance p50/p95"
-  ],
-  "performanceEvidence": {
-    "measuredThisVersion": false,
-    "note": "2.0.29 未做同档案性能测量，不引用旧版秒数或性能分位。"
-  },
-  "upgradeAcceptance": {
-    "measuredThisVersion": true,
-    "device": "API33 模拟器 emulator-5782（AVD yanxu-center-final-20261022）",
-    "deviceKind": "模拟器，不是真机",
-    "path": "正式 2.0.28 → 候选 2.0.29，adb install -r，不卸载、不清库、不清应用数据",
-    "seedOnBaseline": "1/1",
-    "verifyOnCandidate": "1/1",
-    "retainedItems": "任务、笔记草稿、书签、小测绑定、试卷草稿、小测成绩（6 类逐项一致）",
-    "negativeControl": "1/1（缺少笔记草稿必须被拒绝）",
-    "firstInstallTimeUnchanged": true,
-    "installedBaseApkSha256": "0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4",
-    "installedMatchesCandidate": true,
-    "read": 13,
-    "expected": 13,
-    "missing": 0,
-    "evidence": "dist/validation/2.0.29/upgrade.json",
-    "notClaimed": [
-      "没有真机证据。",
-      "未做 A/B/C 三路径各 3 次。"
-    ]
-  },
-  "userAcceptedRisk": {
-    "date": "2026-10-25",
-    "decision": "用户明确授权把 2.0.29 候选更新为正式 APK 并合入 main。",
-    "acceptedRisk": "真机未验——未在真实 Android 设备上完成安装、覆盖升级与主流程冒烟。",
-    "scope": "真机安装、数据安全、观感与性能未验证；模拟器结果不得写成真机验证。",
-    "authorisedBy": "用户（本次会话明确授权）"
-  },
-  "evidenceArchiveNote": "设备日志归档时仅把 UTF-16/UTF-8 统一为 UTF-8；原始字节保留在 build/ui-adaptive-polish-20261025/。权威复算读取原始 XML 与日志。",
-  "releaseStatus": {
-    "version": "2.0.29",
-    "versionCode": 72,
-    "state": "已作为本地正式 APK 交付；已合入 main；未创建 GitHub Release 或 Tag。",
-    "realDeviceVerified": false,
-    "emulatorCoverUpgradeVerified": true
-  }
+    "performance measurement",
+    "upgrade A/B/C each three times"
+  ]
 }

@@ -1,0 +1,11 @@
+{
+  "suite": "cn.yanxu.study.TaskCardLayoutDeviceTest",
+  "variant": "release",
+  "apkSha256": "e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d",
+  "installedBaseApkSha256": "e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d",
+  "device": "emulator-5784/yanxu-upgrade-a-20261025 (API33 emulator)",
+  "runId": "r230-task-card-b",
+  "outputFile": "device-task-card-b.txt",
+  "command": "adb -s emulator-5784 shell am instrument -w -r -e ownedAvd yanxu-upgrade-a-20261025 -e releaseCase r230-20261026-b -e class cn.yanxu.study.TaskCardLayoutDeviceTest cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner",
+  "tests": 2
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.WeekendCoursesTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-26T04:50:59" hostname="LEADER" time="5.531">
+  <properties/>
+  <testcase name="stm32AfterMcuIsLabelledAsPredictedDependencyAndNeverFaked" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="1.095"/>
+  <testcase name="legacyWeekendDayKindRecordDoesNotSuppressExtensionCourses" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.526"/>
+  <testcase name="materialCarriesTheFullTeachingTextOfEveryScheduledUnit" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.439"/>
+  <testcase name="boardAndCredentialSectionsDeclareTheirDependency" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.402"/>
+  <testcase name="everyCatalogUnitHasReadableContent" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.0"/>
+  <testcase name="saturdayAndSundayAreExtensionDaysAndWeekdaysAreNot" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.005"/>
+  <testcase name="sixCoursesKeepDistinctStableIdentities" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.441"/>
+  <testcase name="representativeWeekCoversSixCoursesWithExactTemplateMinutes" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.452"/>
+  <testcase name="weekendsCarryNoMainLineAndWeekdaysCarryNoExtension" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.451"/>
+  <testcase name="aSectionWithoutReadableContentCountsAsMissingMaterialButAnUnconfirmedBoardDoesNot" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.0"/>
+  <testcase name="runtimeNodesCoverTaskParentsWithoutBecomingExamGaps" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.791"/>
+  <testcase name="weekendUnitsBindByOwnIdentityAndAreNotFaked" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.45"/>
+  <testcase name="weekendsKeepEnglishFloor" classname="cn.yanxu.study.engine.WeekendCoursesTest" time="0.478"/>
+  <system-out><![CDATA[[顺延] 编译原理 模板 645-735 放不下，实际 780-870
+[顺延] AI Agent 模板 840-930 放不下，实际 875-965
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

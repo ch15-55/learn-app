@@ -4,26 +4,25 @@
 
 ## 当前版本
 
-未发布源码：2.0.30 / versionCode 73；正式安装包暂为下列 2.0.29，候选完成本轮验收后更新。
-
-**2.0.29 / versionCode 72**，2026-10-25 已按用户明确授权在**无真机**条件下发布为正式包：今日、计划、任务详情三页适配优化，近义入口说明，以及底栏、提示条和系统导航区避让。真机未验是已登记的已知风险，不是已验证项。
-上一正式包 2.0.28 与更早历史保留在[版本记录](VERSIONING.md)。正式身份以[VERSIONING.md](VERSIONING.md)和[发行清单](dist/manifest.json)为准。
+**2.0.30 / versionCode 73**，2026-10-26 本地正式包：大字号窄任务卡时长保持可见；包含 PDF 视区、返回保存、长标题按钮、桌面卡片连续点击和异常输入修复。本轮验证设备为 API33 合成模拟器，真机未验。
+上一正式包 2.0.29，版本身份以[VERSIONING.md](VERSIONING.md)与[发行清单](dist/manifest.json)为准。
 
 | 项目 | 当前交付 |
 |---|---|
-| 安装包 | [dist/YanXu.apk](dist/YanXu.apk)，Release，20,759,894字节 |
-| 来源 | `a7ce95f37694dc2747f4901aab1141309bcfb6a6`；release输入220文件，提交态与产品工作区差异0 |
-| 基线 | 保留[2.0.25安装包](dist/YanXu-2.0.25.apk)，原SHA与历史来源不变 |
+| 安装包 | [dist/YanXu.apk](dist/YanXu.apk)，Release，20,759,894 字节 |
+| 来源 | `74978fecd09848373808d67968377e3014240f90`；release 输入 220/220 文件一致；设备测试定位补修见 provenance |
+| 基线 | 保留[2.0.25安装包](dist/YanXu-2.0.25.apk)，原 SHA 与历史来源不变 |
 | 最低系统 | API26；targetSdk36 |
-| 证据 | [发行前验收结论](requirements/ui-adaptive-polish-20261025/release-acceptance.md)、[真机验收记录](requirements/ui-adaptive-polish-20261025/device-acceptance.md)、[原始验收](dist/validation/2.0.29/) |
+| 验证 | JVM 101/101 类、771/771 例；模拟器 4/4 套件、7/7 例；覆盖升级 9/9 项 |
+| 证据 | [本轮交接](requirements/ui-release-20261026/handoff.md)、[发行证据](dist/validation/2.0.30/) |
 
-安装包SHA-256：
+安装包 SHA-256：
 
 ```text
-0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4
+e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d
 ```
 
-APK未上传Git；上述链接用于本地交付。`dist/YanXu-debug.apk`为同字节Release兼容别名。
+APK 未上传 Git，上述安装包链接用于本地交付。`dist/YanXu-debug.apk` 为同字节 Release 兼容别名。
 
 ## 主要功能
 

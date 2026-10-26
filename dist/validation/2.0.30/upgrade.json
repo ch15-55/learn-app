@@ -1,0 +1,54 @@
+{
+  "fromVersion": "2.0.29 / versionCode 72",
+  "fromSha256": "0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4",
+  "toSha256": "e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d",
+  "installCommand": "adb -s emulator-5784 install -r app/build/outputs/apk/release/app-release.apk",
+  "device": "emulator-5784/yanxu-upgrade-a-20261025 (API33 emulator)",
+  "firstInstallTimeBefore": "2026-10-24 16:57:21",
+  "firstInstallTimeAfter": "2026-10-24 16:57:21",
+  "dataChecks": [
+    {
+      "name": "task",
+      "passed": true,
+      "evidence": "upgrade-readback.txt"
+    },
+    {
+      "name": "noteDraft",
+      "passed": true,
+      "evidence": "upgrade-readback.txt"
+    },
+    {
+      "name": "bookmark",
+      "passed": true,
+      "evidence": "upgrade-readback.txt"
+    },
+    {
+      "name": "quizBinding",
+      "passed": true,
+      "evidence": "upgrade-readback.txt"
+    },
+    {
+      "name": "quizDraft",
+      "passed": true,
+      "evidence": "upgrade-readback.txt"
+    },
+    {
+      "name": "attempt",
+      "passed": true,
+      "evidence": "upgrade-readback.txt"
+    },
+    {
+      "name": "negative",
+      "passed": true,
+      "evidence": "upgrade-readback.txt"
+    },
+    {
+      "name": "same firstInstallTime after install -r",
+      "passed": true
+    },
+    {
+      "name": "installed APK digest matches candidate",
+      "passed": true
+    }
+  ]
+}

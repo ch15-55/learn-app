@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "problems": [],
+  "apk": "app\\build\\outputs\\apk\\release\\app-release.apk",
+  "sha256": "e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d",
+  "bytes": 20759894,
+  "package": "cn.yanxu.study",
+  "versionCode": 73,
+  "version": "2.0.30",
+  "variant": "release",
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+  "unit": {
+    "classes": 101,
+    "tests": 771,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "path": "app\\build\\intermediates\\lint_intermediate_text_report\\debug\\lintReportDebug\\lint-results-debug.txt",
+    "errors": 0,
+    "warnings": 49
+  },
+  "device": {
+    "suites": [
+      {
+        "suite": "cn.yanxu.study.PdfReaderBoundaryDeviceTest",
+        "phase": null,
+        "variant": "release",
+        "device": "emulator-5784/yanxu-upgrade-a-20261025 (API33 emulator)",
+        "tests": 3,
+        "file": "device-pdf-reader-b.json"
+      },
+      {
+        "suite": "cn.yanxu.study.TaskCardLayoutDeviceTest",
+        "phase": null,
+        "variant": "release",
+        "device": "emulator-5784/yanxu-upgrade-a-20261025 (API33 emulator)",
+        "tests": 2,
+        "file": "device-task-card-b.json"
+      },
+      {
+        "suite": "cn.yanxu.study.Release228UpgradeDeviceTest#verifyIdentifiableReleaseState",
+        "phase": null,
+        "variant": "release",
+        "device": "emulator-5784/yanxu-upgrade-a-20261025 (API33 emulator)",
+        "tests": 1,
+        "file": "device-upgrade-b.json"
+      },
+      {
+        "suite": "cn.yanxu.study.WidgetNavigationDeviceTest",
+        "phase": null,
+        "variant": "release",
+        "device": "emulator-5784/yanxu-upgrade-a-20261025 (API33 emulator)",
+        "tests": 1,
+        "file": "device-widget-b.json"
+      }
+    ],
+    "deviceTests": 7,
+    "deviceSuites": 4
+  },
+  "upgrade": {
+    "fromVersion": "2.0.29 / versionCode 72",
+    "fromSha256": "0460e7bf58018a7002b09d134b5c1410a05bdff5ca92498dc6d21d25691f4bf4",
+    "toSha256": "e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d"
+  },
+  "sourceCommit": "74978fecd09848373808d67968377e3014240f90",
+  "sourceInputs": {
+    "release": {
+      "files": 220,
+      "sha256": "476fead309308febde3dde6e97c2f011344a6d2a297ac96c288f51a0353bf310"
+    },
+    "unit": {
+      "files": 103,
+      "sha256": "973b4ba651da5614d63aeae59d9be05759e7c29728fbf3aa402129e8a6a56357"
+    },
+    "device": {
+      "files": 115,
+      "sha256": "477d818f8db0ca73dd9f5707da79af5de7a51b2c465fad154d60aecc5f742fb5"
+    }
+  }
+}
