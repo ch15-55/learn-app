@@ -82,6 +82,7 @@ internal fun decodeViewerState(raw: String?): PdfViewerState? {
     val zoom = parts[1].toFloatOrNull() ?: return null
     val offsetX = parts[2].toFloatOrNull() ?: return null
     val offsetY = parts[3].toFloatOrNull() ?: return null
+    if (!zoom.isFinite() || !offsetX.isFinite() || !offsetY.isFinite()) return null
     return PdfViewerState(page, clampZoom(zoom), offsetX, offsetY)
 }
 

@@ -104,4 +104,24 @@ class PdfReadingLogicTest {
         assertNull(decodeViewerState("a|b|c|d"))
         assertNull(decodeViewerState("0|1|0|0"))
     }
+
+    @Test
+    fun 非有限数与溢出数不能恢复为阅读位置() {
+        val invalidValues = listOf("NaN", "Infinity", "-Infinity", "1e1000", "-1e1000")
+        val accepted = (1..3).flatMap { field ->
+            invalidValues.mapNotNull { value ->
+                val parts = mutableListOf("2", "1.5", "-12", "-340")
+                parts[field] = value
+                val raw = parts.joinToString("|")
+                raw.takeIf { decodeViewerState(it) != null }
+            }
+        }
+        assertEquals("15 种无效记录都必须拒绝", emptyList<String>(), accepted)
+    }
+
+    @Test
+    fun 有限缩放越界仍规范化且保留页码和偏移() {
+        assertEquals(PdfViewerState(2, PDF_MIN_ZOOM, -12f, -340f), decodeViewerState("2|0.5|-12|-340"))
+        assertEquals(PdfViewerState(2, PDF_MAX_ZOOM, -12f, -340f), decodeViewerState("2|9|-12|-340"))
+    }
 }
