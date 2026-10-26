@@ -97,10 +97,10 @@ fun parseClock(value: String, allowEndOfDay: Boolean=false): Int {
     Card(onClick,modifier.fillMaxWidth(),shape=RoundedCornerShape(22.dp),border=BorderStroke(1.dp,MaterialTheme.colorScheme.outlineVariant.copy(alpha=.65f)),colors=CardDefaults.cardColors(containerColor=if(done)MaterialTheme.colorScheme.primaryContainer.copy(alpha=.45f) else MaterialTheme.colorScheme.surfaceContainerLow)) {
         Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {
-                Surface(color=MaterialTheme.colorScheme.secondaryContainer,shape=RoundedCornerShape(8.dp)) {
-                    Text("${subjectNames[node?.subjectId] ?: "学习"} · ${t.kind}",Modifier.padding(horizontal=9.dp,vertical=5.dp),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSecondaryContainer)
+                Surface(modifier=Modifier.weight(1f,fill=false),color=MaterialTheme.colorScheme.secondaryContainer,shape=RoundedCornerShape(8.dp)) {
+                    Text("${subjectNames[node?.subjectId] ?: "学习"} · ${t.kind}",Modifier.padding(horizontal=9.dp,vertical=5.dp),style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSecondaryContainer,maxLines=2,overflow=TextOverflow.Ellipsis)
                 }
-                Text("${t.minutes} 分钟",style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
+                Text("${t.minutes} 分钟",Modifier.padding(start=8.dp),style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary,maxLines=1,softWrap=false)
             }
             Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                 Text(t.title,Modifier.weight(1f),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,maxLines=2,overflow=TextOverflow.Ellipsis)

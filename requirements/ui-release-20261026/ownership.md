@@ -7,6 +7,7 @@
 | app/src/main/java/cn/yanxu/study/ui/Components.kt | 本线 | 大字号窄屏任务卡标题与时长布局 |
 | app/src/androidTest/java/cn/yanxu/study/TaskCardLayoutDeviceTest.kt | 本线 | 时长可见性与文本布局、截图 |
 | app/build.gradle.kts、VERSIONING.md、README.md | 本线 | 单次递增候选版本与发行身份 |
+| tools/package_validation.py、tools/test_package_validation.py | 本线 | 原目录相对路径调用 SDK，取消仓库外 APK 临时副本；路径正反自测 |
 | requirements/history/version-history-2.0.25.md、version-history-2.0.26.md、version-history-2.0.27.md | 本线 | 依 VERSIONING 常驻规则归档旧版本详情 |
 | requirements/ui-release-20261026/ | 本线 | 归属、验收、交接与来源 |
 | build/ui-release-20261026/ | 本线 | 工具、原始日志与截图，正常模块输出另在 app/build/ |

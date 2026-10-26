@@ -276,6 +276,14 @@ def main() -> int:
     cases.append(("正例-真实模型范围只声明本门禁没调用", "没有生成请求" in scope and "没有调用真实模型" in scope, scope))
     cases.append(("反例-真实模型范围不写死旧功能清单", "只改排程口径" not in scope and "PDF 舒适阅读" not in scope, scope))
 
+    cases.append(("正例-SDK 使用仓库内相对路径", pv.sdk_apk_path(ROOT / "app/build/candidate.apk") == Path("app/build/candidate.apk"), []))
+    rejected_outside = False
+    try:
+        pv.sdk_apk_path(ROOT.parent / "outside.apk")
+    except ValueError:
+        rejected_outside = True
+    cases.append(("反例-SDK 拒绝仓库外 APK 路径", rejected_outside, []))
+
     failed = [name for name, ok, _ in cases if not ok]
     for name, ok, problems in cases:
         print(f"[{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f" -> {problems}"))

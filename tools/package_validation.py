@@ -95,8 +95,13 @@ def _triage_ok(meta: dict, data: dict, evidence_dir: Path, problems: list[str]) 
 
 
 def run_tool(*cmd):
-    p = subprocess.run([str(c) for c in cmd], capture_output=True, env=ENV, check=True)
+    p = subprocess.run([str(c) for c in cmd], capture_output=True, env=ENV, cwd=ROOT, check=True)
     return (p.stdout + p.stderr).decode("utf-8", errors="replace")
+
+
+def sdk_apk_path(apk: Path) -> Path:
+    """Use an in-repository relative path so native SDK tools need no external copy."""
+    return apk.resolve().relative_to(ROOT.resolve())
 
 
 def sha256_file(path: Path) -> str:
@@ -327,14 +332,8 @@ def main() -> int:
         print(json.dumps({"ok": False, "problems": [f"候选包不存在：{apk}"]}, ensure_ascii=False))
         return 2
     apk_sha = sha256_file(apk)
-    # build-tools 的 aapt/apksigner/zipalign 读不了非 ASCII 路径，
-    # 复制一份到系统临时目录再核身份；内容一致，摘要不变。
-    import shutil as _shutil, tempfile
-    tmp_dir = Path(tempfile.mkdtemp(prefix="yanxu-release-verify-"))
-    tool_apk = tmp_dir / "candidate.apk"
-    _shutil.copy2(apk, tool_apk)
-    if sha256_file(tool_apk) != apk_sha:
-        problems.append("复制到临时目录后摘要变了，拒绝继续")
+    # 原目录中的 ASCII 相对路径可供 native SDK 工具读取，不复制 APK 到仓库外。
+    tool_apk = sdk_apk_path(apk)
 
     # 1) 包身份
     badging = run_tool(SDK / "aapt.exe", "dump", "badging", tool_apk)
