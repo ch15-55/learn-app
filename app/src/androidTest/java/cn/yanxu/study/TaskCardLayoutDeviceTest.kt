@@ -37,7 +37,7 @@ class TaskCardLayoutDeviceTest {
                     MaterialTheme { Box(Modifier.width(width.dp)) { TaskCard(task, StudySnapshot(nodes = listOf(node)), onClick = {}) } }
                 }
             } }
-            val duration = rule.onNodeWithText("25 分钟")
+            val duration = rule.onNodeWithText("25 分钟", useUnmergedTree = true)
             duration.assertIsDisplayed()
             val layouts = mutableListOf<TextLayoutResult>()
             duration.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
