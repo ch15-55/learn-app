@@ -35,7 +35,7 @@ import androidx.navigation.compose.*
 import cn.yanxu.study.data.finished
 import java.time.LocalDate
 
-@Composable fun YanXuRoot(vm: StudyViewModel, initialTaskId: String? = null) {
+@Composable fun YanXuRoot(vm: StudyViewModel, initialTaskId: String? = null, onWidgetTaskConsumed: () -> Unit = {}) {
     val theme by vm.theme.collectAsStateWithLifecycle()
     val dark=theme=="dark" || (theme=="system" && isSystemInDarkTheme())
     val view=LocalView.current
@@ -93,7 +93,7 @@ import java.time.LocalDate
         }
         val nav=rememberNavController()
         val entry by nav.currentBackStackEntryAsState()
-        var widgetConsumed by rememberSaveable{androidx.compose.runtime.mutableStateOf(false)}
+        var widgetConsumed by rememberSaveable(initialTaskId){androidx.compose.runtime.mutableStateOf(false)}
         LaunchedEffect(initialTaskId,s?.profile?.onboarded,s?.tasks?.size,entry?.destination?.route){
             if(widgetConsumed || initialTaskId.isNullOrBlank())return@LaunchedEffect
             val snap=s ?: return@LaunchedEffect
@@ -107,6 +107,7 @@ import java.time.LocalDate
             // F09：与标题、继续、开始专注共用同一入口策略，今天可执行任务进入即计时并联动管控。
             if(task.date==LocalDate.now().toString() && !task.finished() && task.status!="已延期")vm.enterTaskForStudy(task)
             nav.navigate(RouteIds.task(task.id)){launchSingleTop=true}
+            onWidgetTaskConsumed()
         }
         val route=entry?.destination?.route ?: "today"
         val rawReply by (entry?.savedStateHandle?.getStateFlow<String?>("entry-reply",null) ?: remember{kotlinx.coroutines.flow.MutableStateFlow<String?>(null)}).collectAsStateWithLifecycle()

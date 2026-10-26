@@ -10,6 +10,6 @@
 | build/inspect-fix-20261026/ | 本线 | 临时日志与证据，不上传 |
 | app/src/main/java/cn/yanxu/study/MainActivity.kt | 本线 | 桌面卡片请求消费后清除，允许后续同任务请求 |
 | app/src/main/java/cn/yanxu/study/ui/Root.kt | 本线 | 请求消费与导航防重，保留导航图就绪检查 |
-| app/src/androidTest/java/cn/yanxu/study/UiEntryNavigationDeviceTest.kt | 本线 | 卡片连续点击、切换任务与重建回归 |
+| app/src/androidTest/java/cn/yanxu/study/WidgetNavigationDeviceTest.kt | 本线 | 卡片连续点击、切换任务与重建回归，独立合成夹具 |
 
 其他路径如需修复，先在本表登记。正式 APK、版本身份与发行清单保持当前状态；本轮不发布。

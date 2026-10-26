@@ -16,7 +16,10 @@ class MainActivity: ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         widgetTask.value = intent?.getStringExtra(EXTRA_WIDGET_TASK)
-        setContent { YanXuRoot(viewModel(), initialTaskId = widgetTask.value) }
+        setContent { YanXuRoot(viewModel(), initialTaskId = widgetTask.value, onWidgetTaskConsumed = {
+            widgetTask.value = null
+            intent?.removeExtra(EXTRA_WIDGET_TASK)
+        }) }
     }
 
     override fun onNewIntent(intent: Intent) {
