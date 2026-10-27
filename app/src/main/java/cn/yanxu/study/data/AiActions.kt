@@ -452,19 +452,91 @@ fun JsonObject.stringList(key: String): List<String>? = get(key)?.takeIf { it.is
  * 两种判断都不能被句子里出现的“修改”关键词顶掉。
  */
 object AiAuthPolicy {
-    /**
-     * 写动作动词。必须覆盖常见口语写法（“帮我改标题”“把成绩记录一下”“时间调一下”“换一个”），
-     * 否则合法请求会被误判成只读；同时排除明显不是写操作的说法（改天、空调、换算）。
-     */
+    /** 避免把“错题记录”“修改记录”“空调”“换算”等名词当成写入指令。 */
     private val writeVerbs = Regex(
-        "修改|更改|改成|改为|改一下|改动|改(?!天|日)|移动|挪|延期|删除|删掉|移除|新建|新增|创建|添加|加入|录入|写入|保存|记录|更正|标记|归档|放回|重排|安排|恢复|导入|调整|调(?!空|侃|剂|调|换)|换(?!算)|撤回|撤销|启动|开始计时|暂停|开启|关闭|更新"
+        "修改|更改|改(?:成|为|一下|动|掉|这|那|第|标题|名字|名称|释义|内容|时间|成绩|记录|课表|课程|任务|计划|笔记|错题)|移动|挪|延期|推迟|删除|删掉|移除|新建|新增|创建|添加|加入|录入|写入|保存|记录(?:一下|下来|为|到|成绩|用时|结果|进度|本次|这次)|更正|标记|归档|放回|重排|安排|恢复|导入|调整|调(?:一下|到|成|为|高|低|后|前)|换(?:成|到|为|一个|掉|这|那|第)|撤回|撤销|启动|开始计时|暂停|开启|关闭|更新"
     )
 
     /** 带了图片或材料时，用户必须点名要动的对象，才可能写入。 */
-    private val materialWriteTarget = Regex("记录|数据|笔记|概念卡|生词|单词|错题|错题本|错题记录|课表|课程|任务|计划|提醒|计时|成绩|标题|释义|撤回|撤销")
+    private val materialWriteTarget = Regex("记录|数据|笔记|概念卡|生词|单词|错题|错题本|错题记录|课表|课程|任务|计划|提醒|计时|成绩|分数|书签|标题|释义|撤回|撤销")
 
     /** 纯询问（“怎么改”“要不要删”）不是执行要求。 */
     private val adviceOnly = Regex("如何|怎么|怎样|是否|能否|可不可以|需不需要|要不要|建议|后果")
+    private val readClause = Regex("^(?:(?:请|麻烦|帮我|请帮我|先|给我|帮忙)\\s*)*(?:识别|提取|检查|解释|理解|分析|总结|查看|看看|看一下|阅读|读出|朗读|复述|翻译|描述)")
+    private val materialDescription = Regex("^(?:图片|图中|图里|材料|课表截图|截图|这张图|这份材料)")
+    private val clauseBreak = Regex("[，,。；;！？!?\\n]|并且|然后|同时|并")
+
+    private fun requestedClauses(text: String, hasMaterials: Boolean): List<String> =
+        clauseBreak.split(AiScopeParser.writableText(text)).map { it.trim() }.filter { clause ->
+            clause.isNotBlank() && !readClause.containsMatchIn(clause) &&
+                !(hasMaterials && materialDescription.containsMatchIn(clause))
+        }
+
+    /** 材料轮的写权限必须由同一条用户原话同时点名领域与动作；不明或跨领域操作拒绝。 */
+    fun permitsMaterialWrite(call: AiActionCall, auth: AiAuth): Boolean {
+        if (!auth.hasMaterials) return true
+        val spec = AiProtocol.spec(call.tool) ?: return false
+        if (spec.action == "query") return true
+        if (auth.readOnly || auth.utterance.isBlank() || adviceOnly.containsMatchIn(auth.utterance)) return false
+        val create = Regex("新建|新增|创建|添加|加入|导入|录入|写入|保存")
+        val update = Regex("修改|更改|改(?:成|为|一下|动|掉|这|那|第|标题|名字|名称|释义|内容|时间|成绩|记录|课表|课程|任务|计划|笔记|错题)|更新|更正|调整|调(?:一下|到|成|为|高|低|后|前)|换(?:成|到|为|一个|掉|这|那|第)")
+        val delete = Regex("删除|删掉|移除")
+        val undo = Regex("撤回|撤销")
+        val domains = mapOf(
+            "timetable" to Regex("课表|课程|挡期"),
+            "notes" to Regex("概念卡|(?<!任务)笔记"),
+            "tasknotes" to Regex("任务笔记"),
+            "tasks" to Regex("任务(?!笔记)|(?<!课)计划"),
+            "wrong" to Regex("错题"),
+            "vocab" to Regex("生词|单词"),
+            "bookmark" to Regex("书签"),
+            "score" to Regex("成绩|分数"),
+            "timer" to Regex("计时"),
+            "reminders" to Regex("提醒")
+        )
+        val (domain, verb) = when (call.tool) {
+            "timetable.add" -> "timetable" to create
+            "timetable.update" -> "timetable" to update
+            "timetable.remove" -> "timetable" to delete
+            "notes.create" -> "notes" to create
+            "notes.update" -> "notes" to update
+            "notes.delete" -> "notes" to delete
+            "tasknotes.update" -> "tasknotes" to update
+            "tasks.create" -> "tasks" to create
+            "tasks.update" -> "tasks" to update
+            "tasks.remove" -> "tasks" to delete
+            "task.move" -> "tasks" to Regex("移动|挪|改到|调到|换到")
+            "task.defer" -> "tasks" to Regex("延期|推迟")
+            "task.replan" -> "tasks" to Regex("重排|重新安排")
+            "wrong.update" -> "wrong" to update
+            "wrong.restore" -> "wrong" to Regex("恢复|放回")
+            "wrong.archive" -> "wrong" to Regex("归档")
+            "bookmark.update" -> "bookmark" to (Regex(update.pattern + "|移动|挪"))
+            "score.correct" -> "score" to update
+            "time.correct" -> "timer" to update
+            "timer.start" -> "timer" to Regex("开始|启动")
+            "timer.pause" -> "timer" to Regex("暂停|停止")
+            "reminders.update" -> "reminders" to (Regex(update.pattern + "|开启|关闭"))
+            "undo.last" -> "undo" to undo
+            "data.update", "data.delete" -> {
+                val typeDomain = when (call.args.str("type")) {
+                    "vocab" -> "vocab"
+                    "wrongcontent" -> "wrong"
+                    else -> return false
+                }
+                val action = if (call.tool == "data.delete") delete
+                    else if (call.args.bool("create") == true) create else update
+                typeDomain to action
+            }
+            else -> return false
+        }
+        return requestedClauses(auth.utterance, true).any { clause ->
+            if (!verb.containsMatchIn(clause)) return@any false
+            if (domain == "undo") return@any true
+            val mentionedDomains = domains.filterValues { it.containsMatchIn(clause) }.keys
+            mentionedDomains == setOf(domain)
+        }
+    }
 
     fun of(text: String, hasMaterials: Boolean = false): AiAuth {
         val t = text.trim()
@@ -473,8 +545,12 @@ object AiAuthPolicy {
         if (analysis.readOnly) return AiAuth.readOnly(analysis.reason, hasMaterials)
         // 授权只依据用户原话的肯定操作，材料内容和询问修改建议都不能授予写入权。
         val requested = AiScopeParser.writableText(t)
-        val write = writeVerbs.containsMatchIn(requested) && !adviceOnly.containsMatchIn(requested) &&
-            (!hasMaterials || materialWriteTarget.containsMatchIn(requested))
+        // 材料只读子句中的“修改记录”“删除课程”等是待识别内容，不能当成操作要求。
+        // 后续独立子句如“并添加到课表”仍可表达用户的明确写入意图。
+        val writeClauses = requestedClauses(t, hasMaterials)
+        val write = !adviceOnly.containsMatchIn(requested) && writeClauses.any { clause ->
+            writeVerbs.containsMatchIn(clause) && (!hasMaterials || materialWriteTarget.containsMatchIn(clause))
+        }
         return if (!write) AiAuth(true, "没有明确要求修改学习数据", hasMaterials, analysis.scope, utterance = t)
         else AiAuth(false, "", hasMaterials, analysis.scope, utterance = t)
     }

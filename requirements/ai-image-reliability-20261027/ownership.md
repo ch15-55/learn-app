@@ -21,3 +21,7 @@
 `requirements/prompt-*2026102[3-7]/`、`requirements/startup-review-20261024/`、
 `requirements/comprehensive-review-20261022/prompt-*` 等未跟踪目录。
 - app/src/main/java/cn/yanxu/study/ui/AiActionCard.kt、app/src/androidTest/java/cn/yanxu/study/AiUiComfortDeviceTest.kt：主线，接手者已有界面适配与测试；续审中
+- 续作授权线：AiActions.kt、AiScopeTest.kt、ParallelAiBoundaryAuditDeviceTest.kt，修复材料名词误授写入并加反例
+- 续作界面线：AiChatScreen.kt、AiUiComfortDeviceTest.kt，修复浮层抢点击及窄屏可用性
+- app/src/androidTest/java/cn/yanxu/study/AiImageConsentDeviceTest.kt：图片确认测试线，合成图片与假传输
+- app/src/main/java/cn/yanxu/study/data/AiActionRepository.kt：授权线，带材料时校验工具领域和动作与用户原话一致

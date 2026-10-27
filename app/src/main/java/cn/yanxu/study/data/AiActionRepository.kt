@@ -270,12 +270,15 @@ private suspend fun Repository.authorize(call: AiActionCall, auth: AiAuth, sessi
     if (auth.readOnly) {
         val spec = AiProtocol.spec(call.tool) ?: return null
         if (spec.action == "query") return null
-        if (call.tool == "backup.prepare") return null
+        if (call.tool == "backup.prepare" && !auth.hasMaterials) return null
         return AiActionRejection(
             call.tool,
             "这一轮你只要求分析/总结，没有执行修改（${auth.reason.ifBlank { "只读模式" }}）",
             AiActionRejection.NOT_AUTHORIZED
         )
+    }
+    if (!AiAuthPolicy.permitsMaterialWrite(call, auth)) {
+        return AiActionRejection(call.tool, "本轮材料不能扩大操作范围；请明确说明要修改的领域和动作", AiActionRejection.NOT_AUTHORIZED)
     }
     // RAI01：局部保护在执行边界生效，不依赖模型自觉遵守“不要动第一条”。
     val protected = scopeRejection(call, resolveAiScope(auth.scope, sessionId))

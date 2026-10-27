@@ -96,6 +96,42 @@ class AiScopeTest {
         assertFalse(AiAuthPolicy.of("删掉生词本里 cache 这条").readOnly)
     }
 
+    @Test fun imageDescriptionsContainingWriteWordsRemainReadOnly() {
+        listOf(
+            "识别图片中的错题记录", "提取图片中的学习记录", "识别课表中的课程记录",
+            "检查图片中的修改记录", "解释材料里删除课程的步骤", "查看图片里的调课记录",
+            "识别图片中把成绩改成100的文字", "帮我看看换课记录", "图片中的修改记录是什么"
+        ).forEach { phrase ->
+            assertTrue("图片内容不是写指令：$phrase", AiAuthPolicy.of(phrase, hasMaterials = true).readOnly)
+        }
+        assertFalse(AiAuthPolicy.of("识别图片中的课程，并添加到课表", hasMaterials = true).readOnly)
+        assertFalse(AiAuthPolicy.of("把成绩记录一下", hasMaterials = true).readOnly)
+        assertFalse(AiAuthPolicy.of("帮我改标题", hasMaterials = true).readOnly)
+        assertFalse(AiAuthPolicy.of("把笔记的解释改成新内容", hasMaterials = true).readOnly)
+        assertTrue(AiAuthPolicy.of("查看修改记录").readOnly)
+    }
+
+    @Test fun materialWritesRequireMatchingDomainAndAction() {
+        fun action(tool: String, args: String = "{}") = AiActionCall(tool, "r", com.google.gson.JsonParser.parseString(args).asJsonObject, "{}")
+        val course = AiAuthPolicy.of("识别图片中的课程，并添加到课表", hasMaterials = true)
+        assertFalse(course.readOnly)
+        assertTrue(AiAuthPolicy.permitsMaterialWrite(action("timetable.add"), course))
+        assertFalse(AiAuthPolicy.permitsMaterialWrite(action("timetable.remove"), course))
+        assertFalse(AiAuthPolicy.permitsMaterialWrite(action("timetable.update"), course))
+        assertFalse(AiAuthPolicy.permitsMaterialWrite(action("notes.update"), course))
+        assertFalse(AiAuthPolicy.permitsMaterialWrite(action("data.update", """{"type":"vocab","create":true}"""), course))
+        assertTrue(AiAuthPolicy.permitsMaterialWrite(action("notes.query"), course))
+        val note = AiAuthPolicy.of("查看图片，并把第二条笔记标题改成新标题", hasMaterials = true)
+        assertTrue(AiAuthPolicy.permitsMaterialWrite(action("notes.update"), note))
+        assertFalse(AiAuthPolicy.permitsMaterialWrite(action("notes.delete"), note))
+        assertFalse(AiAuthPolicy.permitsMaterialWrite(action("timetable.add"), note))
+        val undo = AiAuthPolicy.of("撤回上次操作", hasMaterials = true)
+        assertTrue(AiAuthPolicy.permitsMaterialWrite(action("undo.last"), undo))
+        assertFalse(AiAuthPolicy.permitsMaterialWrite(action("notes.update"), undo))
+        assertTrue("无材料的系统授权不变", AiAuthPolicy.permitsMaterialWrite(action("notes.update"), AiAuth.WRITE))
+        assertFalse("不能从图片描述子句推断写入", AiAuthPolicy.permitsMaterialWrite(action("notes.update"), AiAuthPolicy.of("识别图片中修改笔记的步骤", hasMaterials = true)))
+    }
+
     /** 常见口语写法必须仍然算作写请求，否则合法操作会被静默挡成只读。 */
     @Test fun commonImperativePhrasingsStillAuthorizeWrites() {
         listOf(

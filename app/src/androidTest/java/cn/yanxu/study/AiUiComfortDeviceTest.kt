@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
@@ -439,10 +440,22 @@ class AiUiComfortDeviceTest {
 
     private fun scrollListsBy(pixels: Float): Boolean {
         val lists = rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)
-        for (i in lists.fetchSemanticsNodes().indices.reversed()) {
-            var consumed = false
-            runCatching { lists[i].performSemanticsAction(SemanticsActions.ScrollBy) { action -> consumed = action(0f, pixels) } }
-            if (consumed) { rule.waitForIdle(); return true }
+        val nodes = lists.fetchSemanticsNodes()
+        for (i in nodes.indices.reversed()) {
+            val node = nodes[i]
+            val before = node.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange)?.value?.invoke() ?: continue
+            val accepted = runCatching {
+                var result = false
+                lists[i].performSemanticsAction(SemanticsActions.ScrollBy) { action -> result = action(0f, pixels) }
+                result
+            }.getOrDefault(false)
+            if (!accepted) continue
+            rule.waitForIdle()
+            val afterNode = rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)
+                .fetchSemanticsNodes().firstOrNull { it.id == node.id }
+            val after = afterNode?.config?.getOrNull(SemanticsProperties.VerticalScrollAxisRange)?.value?.invoke()
+            // ScrollBy 返回 true 只是接受了动作；只有轴值变化才表示真正移动。
+            if (after != null && after != before) return true
         }
         rule.waitForIdle()
         return false
@@ -465,12 +478,12 @@ class AiUiComfortDeviceTest {
             node = laidOut()
             var guard = 0
             while (node == null && guard++ < 15) {
-                scrollListsBy(400f)
+                if (!scrollListsBy(400f)) break
                 node = laidOut()
             }
             guard = 0
             while (node == null && guard++ < 15) {
-                scrollListsBy(-400f)
+                if (!scrollListsBy(-400f)) break
                 node = laidOut()
             }
         }
@@ -515,112 +528,66 @@ class AiUiComfortDeviceTest {
 
     // ------------------------------------------------------------------ 结果卡定位
 
-    /**
-     * 结果卡在语义树里是**按文档顺序**排列的，节点 id 单调递增。
-     *
-     * 一条助手回复里可能同时挂 3 张卡（合计比一屏还高），而且语义节点的
-     * boundsInRoot 会被列表视口裁剪：视口外的节点坐标会被压成 0，
-     * 所以**不能**用屏幕 y 坐标区分「谁是谁的按钮」。
-     *
-     * 这里的做法：用「这张卡的摘要节点 id」在语义树里划出它的节点区间
-     * [本卡表头 id, 下一张卡表头 id)，区间内的按钮就是这张卡自己的按钮。
-     * 区间与滚动位置无关，屏外也一样准。
-     */
-    /**
-     * 这张卡在语义树里的节点区间。
-     *
-     * 注意：语义树**只包含还在视口里的节点**（完全被列表裁掉的节点会从树里消失），
-     * 所以摘要一旦滚出视口就查不到；这里把最近一次算出的区间缓存下来，
-     * 滚动的过程中继续用它定位这张卡自己的按钮。
-     */
-    private val rangeCache = mutableMapOf<String, Pair<Int, Int>>()
-
-    private fun cardNodeRangeOrNull(summary: String): Pair<Int, Int>? {
-        rule.waitForIdle()
-        val matched = rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes()
-        val sum = matched
-            .filter { node -> nodeTexts(node).any { it == summary } }
-            .minByOrNull { it.id } ?: return null
-        val headers = rule.onAllNodesWithText("助手操作", useUnmergedTree = true).fetchSemanticsNodes()
-        val own = headers.filter { it.id < sum.id }.maxByOrNull { it.id }
-        val next = headers.filter { it.id > (own?.id ?: -1) }.minByOrNull { it.id }
-        return (own?.id ?: 0) to (next?.id ?: Int.MAX_VALUE)
+    /** 用真实操作 ID 标记卡片，避免重组时语义节点 ID 顺序发生变化。 */
+    private fun cardTag(summary: String): String = "ai-action:" + when (summary) {
+        SUM_UPDATE_PREVIEW, SUM_UPDATE_DONE -> actUpdate
+        SUM_DELETE_NOTE_PREVIEW, SUM_CANCELLED -> actDeleteNote
+        SUM_DELETE_VOCAB_PREVIEW, SUM_DELETE_VOCAB_DONE -> actDeleteVocab
+        SUM_NOTE_DONE -> actNote
+        SUM_TASK_DONE -> actTask
+        else -> error("未知操作卡摘要：$summary")
     }
 
-    private fun cardNodeRange(summary: String): Pair<Int, Int> {
-        val r = cardNodeRangeOrNull(summary)
-        if (r != null) { rangeCache[summary] = r; return r }
-        return rangeCache[summary] ?: throw AssertionError("找不到结果卡摘要：$summary")
-    }
-
-    /** 这张卡上显示的全部文字（表头 + 状态 + 摘要 + 差异 + 按钮）。 */
-    private fun cardText(summary: String): String {
-        val (lo, hi) = cardNodeRange(summary)
-        return rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
-            .fetchSemanticsNodes()
-            .filter { it.id in lo until hi }
-            .mapNotNull { node -> nodeTexts(node).takeIf { list -> list.isNotEmpty() }?.joinToString(" ") }
+    private fun cardText(summary: String): String =
+        rule.onAllNodes(
+            SemanticsMatcher.keyIsDefined(SemanticsProperties.Text) and hasAnyAncestor(hasTestTag(cardTag(summary))),
+            useUnmergedTree = true
+        ).fetchSemanticsNodes().mapNotNull { nodeTexts(it).takeIf { texts -> texts.isNotEmpty() }?.joinToString(" ") }
             .joinToString(" | ")
+
+    /** 合成会话的六条消息是稳定夹具；先跳到目标操作所属的消息，再在该消息里找按钮。 */
+    private fun scrollToCardMessage(summary: String): Boolean {
+        val index = when (summary) {
+            SUM_UPDATE_PREVIEW, SUM_UPDATE_DONE, SUM_DELETE_NOTE_PREVIEW, SUM_CANCELLED,
+            SUM_DELETE_VOCAB_PREVIEW, SUM_DELETE_VOCAB_DONE -> 1
+            SUM_NOTE_DONE, SUM_TASK_DONE -> 3
+            else -> return false
+        }
+        val node = rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)
+            .fetchSemanticsNodes().lastOrNull { it.boundsInRoot.height > 0f } ?: return false
+        return runCatching {
+            interactionFor(node).performScrollToIndex(index)
+            rule.waitForIdle()
+            true
+        }.getOrDefault(false)
     }
 
-    /**
-     * 把这张卡上的某个控件滚进列表可视区，返回它自己的节点。
-     *
-     * 滚动交给 Compose 自带的 performScrollTo：它按节点在布局里的位置算滚动量，
-     * 不会像固定像素步长那样一步跨过目标——低密度小屏上（例如 320x640 @160dpi）
-     * 一步 250px 就是 250dp，盲滚会永远滚不到目标。
-     */
-    private fun ensureCardNodeVisible(summary: String, text: String): SemanticsNode {
-        ensureCardComposed(summary)
-        cardNodeRangeOrNull(summary)?.let { rangeCache[summary] = it }
-        var target: SemanticsNode? = null
-        repeat(12) {
-            rule.waitForIdle()
-            cardNodeRangeOrNull(summary)?.let { rangeCache[summary] = it }
-            val range = rangeCache[summary] ?: (0 to Int.MAX_VALUE)
-            val node = cardButtonNode(text, range)
+    /** 按卡片祖先定位控件；裁剪时沿列表双向小步滚动，直到真实进入视口。 */
+    private fun ensureCardNodeVisible(summary: String, text: String, substring: Boolean = false): SemanticsNode {
+        val tag = cardTag(summary)
+        fun current(): SemanticsNode? = rule.onAllNodes(
+            hasText(text, substring = substring) and hasAnyAncestor(hasTestTag(tag)),
+            useUnmergedTree = true
+        ).fetchSemanticsNodes().firstOrNull { node ->
+            val b = node.boundsInRoot
             val vp = listViewport()
-            if (node != null) {
-                target = node
-                val b = node.boundsInRoot
-                if (vp != null && b.height > 0f && b.top >= vp.top - 2f && b.bottom <= vp.bottom + 2f) return node
-                runCatching { interactionFor(node).performScrollTo() }
-                rule.waitForIdle()
-                val after = cardButtonNode(text, range)
-                val vp2 = listViewport()
-                if (after != null && vp2 != null) {
-                    val b2 = after.boundsInRoot
-                    if (b2.height > 0f && b2.top >= vp2.top - 2f && b2.bottom <= vp2.bottom + 2f) return after
-                }
-            } else {
-                // 目标连同这张卡一起被滚出了合成范围：先把这张卡拉回视口。
-                ensureCardComposed(summary)
+            vp != null && b.width > 0f && b.height > 0f && b.top >= vp.top - 2f && b.bottom <= vp.bottom + 2f
+        }
+        rule.waitForIdle()
+        current()?.let { return it }
+        val jumped = scrollToCardMessage(summary)
+        current()?.let { return it }
+        val deadline = android.os.SystemClock.elapsedRealtime() + 30_000L
+        for (direction in if (jumped) listOf(1f, -1f) else listOf(-1f, 1f)) {
+            for (step in 0 until 80) {
+                if (android.os.SystemClock.elapsedRealtime() >= deadline) break
+                if (!scrollListsBy(direction * scrollStepPx())) break
+                current()?.let { return it }
             }
         }
         shot("card-node-not-visible")
-        throw AssertionError("这张卡（$summary）里的「$text」没有滚进可视区；" + describeCards(text) +
-            "；目标节点=${target?.boundsInRoot}@${target?.id}；视口=${listViewport()}；" +
-            "列表节点=${rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true).fetchSemanticsNodes().map { "${it.boundsInRoot}@${it.id}" }}；" +
-            "可见id=${visibleIdRange()}；该卡现有文字=${runCatching { cardText(summary) }.getOrElse { "(取不到)" }}")
-    }
-
-    /** 这张卡节点区间里、指定文字的那个控件节点。 */
-    private fun cardButtonNode(text: String, range: Pair<Int, Int>): SemanticsNode? =
-        rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes()
-            .filter { it.id in range.first until range.second }
-            .minByOrNull { it.id }
-
-    /** 当前可见节点的 id 区间（空表示视口里没有任何可见节点）。 */
-    private fun visibleIdRange(): String {
-        val list = rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)
-            .fetchSemanticsNodes().lastOrNull { it.boundsInRoot.height > 0f } ?: return "没有可见列表"
-        val visible = mutableListOf<Int>()
-        fun walk(node: SemanticsNode) {
-            if (node.boundsInRoot.height > 0f) visible += node.id
-            node.children.forEach { walk(it) }
-        }
-        walk(list)
-        return if (visible.isEmpty()) "空" else "${visible.min()}..${visible.max()}(${visible.size})"
+        throw AssertionError("这张卡（$summary / $tag）里的「$text」没有滚进可视区；" + describeCards(text) +
+            "；跳到消息=$jumped；视口=${listViewport()}；该卡现有文字=${runCatching { cardText(summary) }.getOrElse { "(取不到)" }}")
     }
 
     /** 滚动步长：取视口高度的一部分，保证不会一步跨过目标节点。 */
@@ -635,30 +602,23 @@ class AiUiComfortDeviceTest {
         return ensureCardNodeVisible(summary, button)
     }
 
-    /** 让这张卡所在的回复被渲染出来（不一定可见，只要在语义树里）。 */
+    /** 确认具体操作卡存在，必要时沿列表双向搜索。 */
     private fun ensureCardComposed(summary: String) {
+        val tag = cardTag(summary)
+        fun found() = rule.onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         rule.waitForIdle()
-        if (rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) return
-        val lists = rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)
-        for (i in lists.fetchSemanticsNodes().indices.reversed()) {
-            if (runCatching { lists[i].performScrollToNode(hasText(summary)) }.isSuccess) break
+        if (found()) return
+        val jumped = scrollToCardMessage(summary)
+        if (found()) return
+        val deadline = android.os.SystemClock.elapsedRealtime() + 30_000L
+        for (direction in if (jumped) listOf(1f, -1f) else listOf(-1f, 1f)) {
+            for (step in 0 until 80) {
+                if (android.os.SystemClock.elapsedRealtime() >= deadline) break
+                if (!scrollListsBy(direction * scrollStepPx())) break
+                if (found()) return
+            }
         }
-        rule.waitForIdle()
-        if (rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) return
-        // 逐步扫：步长取视口的一部分，避免一步跨过目标（低密度小屏上固定像素步长会跳掉整块内容）。
-        // 会话默认停在最下面，所以先往上扫，扫到顶再往下扫。
-        var guard = 0
-        while (rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isEmpty() && guard++ < 40) {
-            if (!scrollListsBy(-scrollStepPx())) break
-        }
-        guard = 0
-        while (rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isEmpty() && guard++ < 40) {
-            if (!scrollListsBy(scrollStepPx())) break
-        }
-        assertTrue(
-            "这条会话里找不到结果卡：$summary",
-            rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-        )
+        assertTrue("这条会话里找不到结果卡：$summary / $tag；跳到消息=$jumped；视口=${listViewport()}", found())
     }
 
     /** 失败时的现场信息：卡片表头位置 + 两棵树里同名节点的位置。 */
@@ -679,14 +639,8 @@ class AiUiComfortDeviceTest {
         interactionFor(disclosure).performClick()
         rule.waitForIdle()
         val marker = "操作编号 ${actionId.take(8)}"
-        if (!screenHasText(marker, substring = true)) {
-            shot("expand-mismatch")
-            fail(
-                "卡片上显示的操作编号不是本轮这条记录（应为 $marker）；" +
-                    "展开前节点=${disclosure.boundsInRoot}@${disclosure.id}；" +
-                    "屏幕文本=${screenText().take(1200)}"
-            )
-        }
+        val markerNode = ensureCardNodeVisible(summary, marker, substring = true)
+        assertTrue("卡片上显示的操作编号不是本轮这条记录（应为 $marker）", nodeTexts(markerNode).any { it.contains(marker) })
     }
 
     // ------------------------------------------------------------------ 领域读回
@@ -851,6 +805,11 @@ class AiUiComfortDeviceTest {
 
         // --- 「查看概念卡」：打开真实目标ID（同名卡不能靠标题区分）。
         val view = cardButton(SUM_NOTE_DONE, "查看概念卡")
+        val beforeViewport = requireNotNull(listViewport()) { "打开前无法取得聊天列表视口" }
+        val beforeButton = view.boundsInRoot
+        assertTrue("打开前目标按钮必须在聊天视口内：$beforeButton / $beforeViewport",
+            beforeButton.width > 0f && beforeButton.height > 0f &&
+                beforeButton.top >= beforeViewport.top - 2f && beforeButton.bottom <= beforeViewport.bottom + 2f)
         interactionFor(view).performClick()
         rule.waitForIdle()
         waitText("编辑概念卡")
@@ -882,36 +841,51 @@ class AiUiComfortDeviceTest {
             "返回后消息内容必须还在（实际：${backSession?.messages?.map { it.text.take(12) }}）",
             backSession?.messages?.any { it.text.contains("第 3 条：这些内容都请确认一遍") } == true
         )
-        // 返回位置：用户应当能一眼找回刚才那张卡——不强制滚到底，但也不能把位置甩到无关位置。
-        ensureCardComposed(SUM_NOTE_DONE)
-        val restored = rule.onAllNodesWithText(SUM_NOTE_DONE, useUnmergedTree = true).fetchSemanticsNodes()
-            .any { it.boundsInRoot.height > 0f }
-        assertTrue("返回后刚才那张结果卡应当仍然在会话里", restored)
-        val inViewport = rule.onAllNodesWithText(SUM_NOTE_DONE, useUnmergedTree = true).fetchSemanticsNodes()
-            .any { it.boundsInRoot.height > 0f && reachable(it.boundsInRoot) }
-        assertTrue(
-            "返回后刚才那张结果卡应当直接回到视口里（位置不能被甩到别处）\n${dumpScreen()}",
-            inViewport
-        )
-        ensureCardNodeVisible(SUM_NOTE_DONE, "查看概念卡")
-        assertTrue(
-            "返回后刚才那张结果卡应当能滚回来看见",
-            rule.onAllNodesWithText(SUM_NOTE_DONE, useUnmergedTree = true).fetchSemanticsNodes()
-                .any { it.boundsInRoot.height > 0f && reachable(it.boundsInRoot) }
-        )
+        // 任何主动滚动前，检查同一操作 ID 的原按钮及聊天视口；预合成的零 bounds 不算可见。
+        rule.waitForIdle()
+        val afterViewport = requireNotNull(listViewport()) { "返回后无法取得聊天列表视口" }
+        val returnedNodes = rule.onAllNodes(
+            hasText("查看概念卡") and hasAnyAncestor(hasTestTag(cardTag(SUM_NOTE_DONE))),
+            useUnmergedTree = true
+        ).fetchSemanticsNodes()
+        val restoredButton = returnedNodes.firstOrNull { node ->
+            val b = node.boundsInRoot
+            b.width > 0f && b.height > 0f && b.top >= afterViewport.top - 2f && b.bottom <= afterViewport.bottom + 2f
+        }
+        assertNotNull("返回后原按钮必须直接在聊天视口内；打开前=$beforeButton / $beforeViewport；返回后=${returnedNodes.map { it.boundsInRoot }} / $afterViewport\n${dumpScreen()}", restoredButton)
+        val beforeRelativeTop = beforeButton.top - beforeViewport.top
+        val afterRelativeTop = restoredButton!!.boundsInRoot.top - afterViewport.top
+        val tolerance = 24f * InstrumentationRegistry.getInstrumentation().targetContext.resources.displayMetrics.density
+        assertTrue("返回后位置偏移过大：打开前=$beforeRelativeTop，返回后=$afterRelativeTop，容差=$tolerance",
+            kotlin.math.abs(beforeRelativeTop - afterRelativeTop) <= tolerance)
         shot("u02-02-returned")
 
-        // 返回位置：刚才那张卡还要能找回来（不强制每次滚到底，但不能跳到无关位置）。
-        ensureCardComposed(SUM_NOTE_DONE)
-        val stillThere = rule.onAllNodesWithText(SUM_NOTE_DONE, useUnmergedTree = true).fetchSemanticsNodes()
-            .any { it.boundsInRoot.height > 0f }
-        assertTrue("返回后刚才那张结果卡应当仍然在会话里", stillThere)
-        ensureCardNodeVisible(SUM_NOTE_DONE, "查看概念卡")
-        assertTrue(
-            "返回后刚才那张结果卡应当能滚回来看见",
-            rule.onAllNodesWithText(SUM_NOTE_DONE, useUnmergedTree = true).fetchSemanticsNodes()
-                .any { it.boundsInRoot.height > 0f && reachable(it.boundsInRoot) }
-        )
+        // 独立验证滚走后仍能找到同一个操作卡，不把预合成节点当作可见。
+        fun targetInViewport(): Boolean {
+            val viewport = requireNotNull(listViewport())
+            return rule.onAllNodes(
+                hasText("查看概念卡") and hasAnyAncestor(hasTestTag(cardTag(SUM_NOTE_DONE))),
+                useUnmergedTree = true
+            ).fetchSemanticsNodes().any { node ->
+                val b = node.boundsInRoot
+                b.width > 0f && b.height > 0f && b.bottom > viewport.top && b.top < viewport.bottom
+            }
+        }
+        var moved = false
+        for (direction in listOf(1f, -1f)) {
+            for (step in 0 until 120) {
+                if (!scrollListsBy(direction * scrollStepPx())) break
+                moved = true
+                if (!targetInViewport()) break
+            }
+            if (moved && !targetInViewport()) break
+        }
+        assertTrue("必须先滚离原位置，才能验证滚回", moved)
+        assertFalse("有界双向滚动后目标按钮应离开视口；视口=${listViewport()}", targetInViewport())
+        val foundAgain = ensureCardNodeVisible(SUM_NOTE_DONE, "查看概念卡")
+        val foundViewport = requireNotNull(listViewport())
+        assertTrue("滚回后原按钮必须进入聊天视口：${foundAgain.boundsInRoot} / $foundViewport",
+            foundAgain.boundsInRoot.top >= foundViewport.top - 2f && foundAgain.boundsInRoot.bottom <= foundViewport.bottom + 2f)
 
         // --- 任务笔记卡片：必须走任务详情，不与概念卡串路由。
         val openTask = cardButton(SUM_TASK_DONE, "打开任务")

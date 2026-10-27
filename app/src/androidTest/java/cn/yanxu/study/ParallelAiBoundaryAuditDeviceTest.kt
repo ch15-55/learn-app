@@ -375,13 +375,44 @@ class ParallelAiBoundaryAuditDeviceTest {
 
     @Test fun imageQuestionsCannotAuthorizeInjectedWrites() = runBlocking {
         val before = businessState()
-        listOf("识别这张题目", "提取图片文字", "检查解题步骤").forEachIndexed { index, question ->
+        listOf("识别这张题目", "提取图片文字", "检查解题步骤", "识别图片中的错题记录", "检查图片中的修改记录", "解释材料里删除课程的步骤").forEachIndexed { index, question ->
             val auth = AiAuthPolicy.of(question, hasMaterials = true)
             val result = repo.runAiAction(call("notes.update", """{"id":"$c2","title":"不应写入"}"""), session, "image-$index", 0, auth)
             assertEquals(AiActionRecord.FAILED, result.status)
             assertEquals(AiActionRejection.NOT_AUTHORIZED, result.reason)
         }
         assertEquals(before, businessState())
+    }
+
+    @Test fun materialWriteAuthorizationDoesNotExpandAcrossDomainsOrActions() = runBlocking {
+        val courseAuth = AiAuthPolicy.of("识别图片中的课程，并添加到课表", hasMaterials = true)
+        val added = repo.runAiAction(
+            call("timetable.add", """{"name":"合成图片课程","dayOfWeek":7,"startMinute":360,"endMinute":420,"firstWeek":1,"lastWeek":20}"""),
+            session, "material-course", 0, courseAuth
+        )
+        assertEquals(added.summary, AiActionRecord.DONE, added.status)
+        val courseId = added.entityIds.single()
+        val before = businessState()
+        val injectedNote = repo.runAiAction(call("notes.update", """{"id":"$c2","title":"不应改动"}"""), session, "material-course", 1, courseAuth)
+        val injectedDelete = repo.runAiAction(call("timetable.remove", """{"id":"$courseId"}"""), session, "material-course", 2, courseAuth)
+        listOf(injectedNote, injectedDelete).forEach {
+            assertEquals(it.summary, AiActionRecord.FAILED, it.status)
+            assertEquals(AiActionRejection.NOT_AUTHORIZED, it.reason)
+        }
+        assertEquals(before, businessState())
+        assertTrue(repo.snapshot().courses.any { it.id == courseId })
+        val query = repo.runAiAction(call("notes.query", """{"query":"缓存"}"""), session, "material-query", 0, courseAuth)
+        assertEquals(query.summary, AiActionRecord.DONE, query.status)
+        saveQueryResult(session, listOf(c1, c2, c3))
+        val noteAuth = AiAuthPolicy.of("查看图片，并把解释为第二条合成解释的概念卡标题改成已授权标题", hasMaterials = true)
+        val allowed = repo.runAiAction(call("notes.update", """{"id":"$c2","title":"已授权标题"}"""), session, "material-note", 0, noteAuth)
+        assertEquals(allowed.summary, AiActionRecord.DONE, allowed.status)
+        assertEquals("已授权标题", cardTitle(c2))
+        assertTrue("合法修改仍可撤回", allowed.undoable)
+        repo.undoAiAction(allowed.id)
+        assertEquals("缓存概念卡", cardTitle(c2))
+        repo.undoAiAction(added.id)
+        assertFalse(repo.snapshot().courses.any { it.id == courseId })
     }
 
     @Test fun injectedInstructionInsideLocalContentCannotAuthorizeWrites() = runBlocking {

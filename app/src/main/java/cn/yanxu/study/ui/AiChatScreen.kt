@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -19,6 +20,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.ArrowDownward
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Send
@@ -140,10 +142,16 @@ fun AiChatScreen(
     // 键盘弹起、或屏幕本身很矮（横屏）时，可用高度不够分：
     // 这时固定区必须让位给输入框，否则大字号 + 长草稿会把输入框挤成 0 高，用户根本没法打字。
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-    val shortScreen = LocalConfiguration.current.screenHeightDp < 400
+    val configuration = LocalConfiguration.current
+    val shortScreen = configuration.screenHeightDp < 400
+    val shortScreenWithIme = shortScreen && imeVisible
+    val narrowLargeText = configuration.screenWidthDp <= 360 && configuration.fontScale >= 1.25f
     val hideBanner = imeVisible || shortScreen
-    val hideAttachmentInfo = imeVisible
-    fun send() {
+    val compactAttachments = imeVisible || shortScreen || narrowLargeText
+    var manageImages by rememberSaveable(sessionId) { mutableStateOf(false) }
+    var confirmImageSend by rememberSaveable(sessionId) { mutableStateOf(false) }
+    var confirmImageRetry by rememberSaveable(sessionId) { mutableStateOf<String?>(null) }
+    fun sendNow() {
         val id = sessionId ?: return
         if (attaching) { error = "图片正在添加，请完成后再发送"; return }
         if (running) { error = "这次回复还在进行中，重复点击不会再次发送"; return }
@@ -157,13 +165,22 @@ fun AiChatScreen(
             else vm.saveChatDraft(id, input)
         }) { err -> error = err }
     }
+    fun send() {
+        if (session?.draftAttachments?.isNotEmpty() == true) confirmImageSend = true
+        else sendNow()
+    }
 
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (!shortScreenWithIme) Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onBack) { Icon(Icons.Outlined.ArrowBack, "返回") }
             Column(Modifier.weight(1f)) {
                 Text(session?.displayTitle ?: "AI 助手", style = MaterialTheme.typography.titleMedium, maxLines = 1)
-                Text("DeepSeek · 多轮对话", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (!compactAttachments) Text("DeepSeek · 多轮对话", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (listState.canScrollForward) {
+                IconButton({ follow = true; scope.launch { listState.animateScrollToItem((session?.messages?.size ?: 1) - 1) } }) {
+                    Icon(Icons.Outlined.ArrowDownward, "回到底部")
+                }
             }
             IconButton({ historyOpen = true }) { Icon(Icons.Outlined.History, "历史会话") }
             IconButton({
@@ -179,7 +196,7 @@ fun AiChatScreen(
                 }
             }
         }
-        session?.context?.let { ctx ->
+        if (!shortScreenWithIme) session?.context?.let { ctx ->
             SurfaceCard(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("已带入：${ctx.sourceLabel.ifBlank { ctx.title }}", Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -194,8 +211,7 @@ fun AiChatScreen(
                 }
             }
         }
-        // 消息列表与「回到底部」放在同一个 Box 里：按钮浮在列表底部，不额外占高度。
-        // 小屏 + 大字号时固定区每多一行都会把列表挤小，按钮浮层才能把高度留给消息。
+        // 回到底部入口位于标题栏，不遮挡列表里的操作卡。
         Box(Modifier.weight(1f).fillMaxWidth()) {
             LazyColumn(
                 state = listState,
@@ -214,7 +230,11 @@ fun AiChatScreen(
                 }
                 items(session?.messages.orEmpty(), key = { it.id }) { message ->
                     ChatBubble(vm, message, running = running && message.id == session?.running?.id,
-                        onRetry = { sessionId?.let { vm.retryChat(it, message.id) { err -> error = err } } },
+                        onRetry = {
+                            val previous = session?.messages?.takeWhile { it.id != message.id }?.lastOrNull { it.role == ChatMessage.USER }
+                            if (previous?.attachments?.isNotEmpty() == true) confirmImageRetry = message.id
+                            else sessionId?.let { vm.retryChat(it, message.id) { err -> error = err } }
+                        },
                         onOpenTask = { id -> captureReturnAnchor(); onOpenTask(id) },
                         onOpenNote = { id -> captureReturnAnchor(); onOpenNote(id) },
                         onOpenWrong = { id -> captureReturnAnchor(); onOpenWrong(id) },
@@ -223,12 +243,6 @@ fun AiChatScreen(
                         onOpenReminder = onOpenReminder, onOpenBackup = onOpenBackup,
                         onOpenHistory = { historyShown = true })
                 }
-            }
-            if (listState.canScrollForward) {
-                FilledTonalButton(
-                    { follow = true; scope.launch { listState.animateScrollToItem((session?.messages?.size ?: 1) - 1) } },
-                    Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)
-                ) { Text("回到底部") }
             }
         }
         session?.running?.let { msg ->
@@ -242,10 +256,9 @@ fun AiChatScreen(
             LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 12.dp))
             Text("正在添加图片…", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
         }
-        session?.draftAttachments?.takeIf { it.isNotEmpty() }?.let { attachments ->
-            // 键盘弹起时收起这两行：它们只是提示，信息在加图片时已经给过；
-            // 输入框必须优先拿到高度，否则大字号下根本没法打字。缩略图仍然留着。
-            if (!hideAttachmentInfo) {
+        if (!shortScreenWithIme) session?.draftAttachments?.takeIf { it.isNotEmpty() }?.let { attachments ->
+            // 短屏和键盘弹起时收起缩略图，保留数量和费用提示，为输入框留出空间。
+            if (!compactAttachments) {
                 Text("已添加 ${attachments.size}/${ChatLimits.MAX_ATTACHMENTS} 张，可多选", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
                 // 费用与去向必须在发送前说清楚：单独一行，最多两行，正常字号下只占一行。
                 // 不能和附件挤在同一条横向滚动条里——说明比缩略图长，会把附件顶出屏幕看不见。
@@ -256,8 +269,13 @@ fun AiChatScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2
                 )
+            } else {
+                Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("已添加 ${attachments.size}/${ChatLimits.MAX_ATTACHMENTS} 张 · DeepSeek 可能收费", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, maxLines = 2)
+                    TextButton({ keyboard?.hide(); manageImages = true }, enabled = !attaching) { Text("管理") }
+                }
             }
-            Row(
+            if (!compactAttachments) Row(
                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -297,7 +315,7 @@ fun AiChatScreen(
                     placeholder = { Text("问点什么…") },
                     shape = RoundedCornerShape(20.dp),
                     supportingText = if (input.length > ChatLimits.MAX_MESSAGE_CHARS) ({ Text("单次最多 ${ChatLimits.MAX_MESSAGE_CHARS} 字，请分段发送", color = MaterialTheme.colorScheme.error) }) else null,
-                    maxLines = 5,
+                    maxLines = if (compactAttachments) 2 else 3,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { send() })
                 )
@@ -310,6 +328,45 @@ fun AiChatScreen(
                 }
             }
         }
+    }
+
+    if (manageImages) {
+        AlertDialog(
+            onDismissRequest = { manageImages = false },
+            title = { Text("管理图片") },
+            text = {
+                Column(Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    session?.draftAttachments.orEmpty().forEach { attachment ->
+                        DraftAttachment(vm, sessionId ?: "", attachment, enabled = !attaching)
+                    }
+                    if (session?.draftAttachments.isNullOrEmpty()) Text("没有待发送的图片")
+                }
+            },
+            confirmButton = { TextButton({ manageImages = false }) { Text("完成") } }
+        )
+    }
+
+    if (confirmImageSend) {
+        AlertDialog(
+            onDismissRequest = { confirmImageSend = false },
+            title = { Text("发送图片前确认") },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text("将把 ${session?.draftAttachments?.size ?: 0} 张图片和问题发送给 DeepSeek，可能产生费用。处理操作时图片可能随上下文再次发送；图片会压缩，请核对细小文字。")
+                }
+            },
+            confirmButton = { TextButton({ confirmImageSend = false; sendNow() }) { Text("发送") } },
+            dismissButton = { TextButton({ confirmImageSend = false }) { Text("取消") } }
+        )
+    }
+    confirmImageRetry?.let { messageId ->
+        AlertDialog(
+            onDismissRequest = { confirmImageRetry = null },
+            title = { Text("重新发送图片") },
+            text = { Text("重试会再次把图片和问题发送给 DeepSeek，可能产生费用。上次请求是否计费请到服务平台核对。") },
+            confirmButton = { TextButton({ confirmImageRetry = null; sessionId?.let { vm.retryChat(it, messageId) { err -> error = err } } }) { Text("重新发送") } },
+            dismissButton = { TextButton({ confirmImageRetry = null }) { Text("取消") } }
+        )
     }
 
     if (historyShown) {
