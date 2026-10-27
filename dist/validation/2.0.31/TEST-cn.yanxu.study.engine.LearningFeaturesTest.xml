@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.LearningFeaturesTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-10-27T09:28:00" hostname="LEADER" time="0.136">
+  <properties/>
+  <testcase name="baseAndUnitConversionAreLocalAndValidated" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.011"/>
+  <testcase name="quick15RecommendsOnlyAnExistingTaskAndSmallStep" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.018"/>
+  <testcase name="todayBooksDedupeByBookAndSkipDeferred" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.001"/>
+  <testcase name="calculatorHandlesPrecedenceDecimalsNegativesAndErrors" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.002"/>
+  <testcase name="materialLinkReportsMissingInsteadOfInventingPages" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.002"/>
+  <testcase name="savedFilterUsesCombinationAndExcludesResolved" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.003"/>
+  <testcase name="milestoneDoesNotTreatSelfReportAsObjectiveVerification" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.004"/>
+  <testcase name="shelfKeepsReadPracticeWrongAndVerifiedSeparate" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.005"/>
+  <testcase name="dayDoneSummaryShowsRealDoneAndNextStartWithoutAddingTasks" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.003"/>
+  <testcase name="quick15RefusesDuringClassAndWhenNoPrerequisiteEvidence" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.001"/>
+  <testcase name="difficultyAdviceNeverClaimsToChangeObjectiveScore" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.0"/>
+  <testcase name="searchFindsRealRecordTypesAndDoesNotExposeHiddenPlanContent" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.005"/>
+  <testcase name="questionCardContainsNoPrivateNoteOrAnswerExplanation" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.002"/>
+  <testcase name="faultReportExcludesPrivateRecords" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.003"/>
+  <testcase name="dailyLineExcludesDeferredHiddenAndSupersededAndKeepsExtraStudySeparate" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.001"/>
+  <testcase name="storageAuditOnlyClearsCache" classname="cn.yanxu.study.engine.LearningFeaturesTest" time="0.075"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

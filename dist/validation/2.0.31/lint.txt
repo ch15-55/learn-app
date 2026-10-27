@@ -1,0 +1,221 @@
+F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt:26: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+    @Synchronized fun beginExternalPicker() { prefs.edit().putLong("pickerElapsed", SystemClock.elapsedRealtime()).commit() }
+                                                                                                                   ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt:27: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+    @Synchronized fun endExternalPicker() { prefs.edit().remove("pickerElapsed").commit() }
+                                                                                 ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt:38: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+    @Synchronized fun stop() { prefs.edit().clear().commit() }
+                                                    ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\ScheduleAwareReminderWorker.kt:79: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                context.getSharedPreferences("schedule-reminder", Context.MODE_PRIVATE).edit().clear().commit()
+                                                                                                       ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\ScheduleAwareReminderWorker.kt:92: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            prefs.edit().putString("nextAt", epochMinute).commit()
+                                                          ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:71: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                    prefs.edit().clear().commit()
+                                         ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:80: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                        prefs.edit().putString("task",intake.taskId).putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putInt("boot",boot()).putLong("carried",0).putLong("savedSlice",0).commit()
+                                                                                                                                                                                                                                                                                                  ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:107: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+                prefs.edit().clear().commit()
+                                     ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:120: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            prefs.edit().clear().commit()
+                                 ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:126: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            prefs.edit().putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putLong("carried",carried).putLong("savedSlice",0).commit()
+                                                                                                                                                                                                                                      ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:133: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        if(!force && duration%5!=0L && task.value!=null){prefs.edit().putLong("lastBeat",nowElapsed).commit();return}
+                                                                                                     ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:147: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            prefs.edit().putLong("lastBeat",nowElapsed).putLong("saveFailedAt",System.currentTimeMillis()).commit()
+                                                                                                           ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:151: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        prefs.edit().putLong("lastBeat",nowElapsed).putLong("savedSlice",duration).remove("saveFailedAt").commit()
+                                                                                                          ~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:153: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            prefs.edit().clear().commit()
+                                 ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+F:\学习app\gradle\wrapper\gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.11.1 is available: 8.14.6 [AndroidGradlePluginVersion]
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.11.1-bin.zip
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\AiChatScreen.kt:146: Warning: Using Configuration.screenHeightDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+    val shortScreen = configuration.screenHeightDp < 400
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\AiChatScreen.kt:148: Warning: Using Configuration.screenWidthDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+    val narrowLargeText = configuration.screenWidthDp <= 360 && configuration.fontScale >= 1.25f
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\TaskScreen.kt:130: Warning: Using Configuration.screenHeightDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+    val shortScreen=LocalConfiguration.current.screenHeightDp<520
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\TodayScreen.kt:78: Warning: Using Configuration.screenHeightDp instead of LocalWindowInfo.current.containerSize [ConfigurationScreenWidthHeight from androidx.compose.ui]
+    val compact=conf.screenHeightDp<520 || conf.fontScale>=1.25f
+                ~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ConfigurationScreenWidthHeight":
+   Configuration.screenWidthDp and Configuration.screenHeightDp have different
+   insets behaviour depending on target SDK version, and are rounded to the
+   nearest Dp. This means that using these values in composition to size a
+   layout can result in issues, as these values do not accurately represent
+   the actual available window size. Instead it is recommended to use
+   WindowInfo.containerSize which accurately represents the window size.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.ui
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\AiChatScreen.kt:113: Hint: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+    var returnAnchorIndex by rememberSaveable { mutableStateOf(-1) }
+                                                ~~~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\AiChatScreen.kt:114: Hint: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+    var returnAnchorOffset by rememberSaveable { mutableStateOf(0) }
+                                                 ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AutoboxingStateCreation":
+   Calling mutableStateOf<T>() when T is either backed by a primitive type on
+   the JVM or is a value class results in a state implementation that requires
+   all state values to be boxed. This usually causes an additional allocation
+   for each state write, and adds some additional work to auto-unbox values
+   when reading the value of the state. Instead, prefer to use a specialized
+   primitive state implementation for Int, Long, Float, and Double when the
+   state does not need to track null values and does not override the default
+   SnapshotMutationPolicy. See mutableIntStateOf(), mutableLongStateOf(),
+   mutableFloatStateOf(), and mutableDoubleStateOf() for more information.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.runtime
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+F:\学习app\app\src\main\java\cn\yanxu\study\data\AiClient.kt:389: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                if (prefs.edit().putString("credential-id", id).commit()) id else ""
+                    ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\data\AiClient.kt:412: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().putString(
+            ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\data\AiClient.kt:420: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        check(prefs.edit().remove("payload").remove("credential-id").commit()) { "无法移除密钥，请重试" }
+              ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\data\MotivationLibrary.kt:22: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        check(prefs.edit().putStringSet(voice.name,seen).putString("last-${voice.name}",text).commit()){"文案记录保存失败，请重试"}
+              ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt:26: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    @Synchronized fun beginExternalPicker() { prefs.edit().putLong("pickerElapsed", SystemClock.elapsedRealtime()).commit() }
+                                              ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt:27: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    @Synchronized fun endExternalPicker() { prefs.edit().remove("pickerElapsed").commit() }
+                                            ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt:32: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        return prefs.edit().putLong("endWall",System.currentTimeMillis()+FocusPolicy.HOUR)
+               ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\guard\PhoneGuard.kt:38: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    @Synchronized fun stop() { prefs.edit().clear().commit() }
+                               ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\data\PreferenceBackup.kt:46: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    val editor=context.getSharedPreferences("motivation-history",0).edit().clear()
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\Root.kt:80: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                    prefs.edit().putBoolean("notification-asked",true).apply()
+                    ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\ScheduleAwareReminderWorker.kt:79: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                context.getSharedPreferences("schedule-reminder", Context.MODE_PRIVATE).edit().clear().commit()
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\ScheduleAwareReminderWorker.kt:92: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().putString("nextAt", epochMinute).commit()
+            ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:80: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                        prefs.edit().putString("task",intake.taskId).putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putInt("boot",boot()).putLong("carried",0).putLong("savedSlice",0).commit()
+                        ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:107: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                prefs.edit().clear().commit()
+                ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:120: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().clear().commit()
+            ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:126: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putLong("carried",carried).putLong("savedSlice",0).commit()
+            ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:133: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        if(!force && duration%5!=0L && task.value!=null){prefs.edit().putLong("lastBeat",nowElapsed).commit();return}
+                                                         ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:147: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().putLong("lastBeat",nowElapsed).putLong("saveFailedAt",System.currentTimeMillis()).commit()
+            ~~~~~~~~~~~~
+F:\学习app\app\src\main\java\cn\yanxu\study\ui\StudyTimerService.kt:153: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().clear().commit()
+            ~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+0 errors, 38 warnings, 2 hints

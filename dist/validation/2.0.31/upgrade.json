@@ -1,0 +1,41 @@
+{
+  "fromVersion": "2.0.30 / 73",
+  "fromSha256": "e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d",
+  "toSha256": "bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3",
+  "installCommand": "adb -s emulator-5554 install -r app/build/outputs/apk/release/app-release.apk",
+  "device": "API33 emulator yanxu-ai-release-20261027",
+  "firstInstallTimeBefore": "2026-10-27 09:40:00",
+  "firstInstallTimeAfter": "2026-10-27 09:40:00",
+  "dataChecks": [
+    {
+      "name": "task",
+      "passed": true
+    },
+    {
+      "name": "note draft",
+      "passed": true
+    },
+    {
+      "name": "bookmark",
+      "passed": true
+    },
+    {
+      "name": "quiz binding",
+      "passed": true
+    },
+    {
+      "name": "quiz draft",
+      "passed": true
+    },
+    {
+      "name": "quiz result",
+      "passed": true
+    },
+    {
+      "name": "missing draft rejection",
+      "passed": true
+    }
+  ],
+  "seedOutput": "upgrade-seed.txt",
+  "verifyOutput": "device-upgrade.txt"
+}

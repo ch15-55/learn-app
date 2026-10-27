@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.data.AiImageFlowTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-10-27T09:27:54" hostname="LEADER" time="0.029">
+  <properties/>
+  <testcase name="wrongAnalysisNetworkFailureDoesNotReturnCandidate" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.004"/>
+  <testcase name="timetableTruncationDoesNotReturnCandidate" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.004"/>
+  <testcase name="ocrNetworkFailureDoesNotReturnSuccess" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.002"/>
+  <testcase name="ocrTruncationDoesNotReturnSuccess" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="wrongAnalysisTruncationDoesNotReturnCandidate" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="missingKeyFailsWithoutSendingAnything" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="truncatedChatAnswerIsMarkedIncompleteNotSuccess" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="timetableNetworkFailureDoesNotReturnCandidate" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="tooManyImagesAreRejectedBeforeAnyRequest" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="wrongAnalysisSuccessSendsImageAndReturnsCandidate" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.003"/>
+  <testcase name="networkFailureKeepsLocalTextAndDoesNotClaimSuccess" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="ocrSuccessSendsImageAndReturnsTextForReview" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="imageInAssistantMessageIsRejectedBeforeAnyRequest" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="insufficientBalanceSurfacesQuotaAndKeepsText" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="timetableSuccessSendsImageAndReturnsCandidate" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.003"/>
+  <testcase name="chatSendsTextThenImagesAsDataUrlsOnTheUserMessage" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="invalidKeyServerErrorSurfacesAuthAndKeepsText" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <testcase name="chatWithoutImagesKeepsPlainStringContent" classname="cn.yanxu.study.data.AiImageFlowTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

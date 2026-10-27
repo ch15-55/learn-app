@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.ScheduleR217JunitTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-27T09:28:07" hostname="LEADER" time="0.004">
+  <properties/>
+  <testcase name="capacityBelowEnglishMinimumReturnsZeroTarget" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.0"/>
+  <testcase name="equal408WeightsStayCloseAcrossRounding" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.001"/>
+  <testcase name="reflowKeepsLegalEveningWindowAvailableForEnglish" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.0"/>
+  <testcase name="dependentTaskDoesNotJumpAnUnplacedPrerequisite" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.001"/>
+  <testcase name="allocationRoundsLexicographicallyAndNeverGoesNegative" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.001"/>
+  <testcase name="targetMinutesNeverDropsBelowEnglishHardMinimumInsideTheLegalRange" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.0"/>
+  <testcase name="unplaceableFirstTaskDoesNotBlockLaterIndependentSmallTask" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.0"/>
+  <testcase name="thirtyMinuteCapacityKeepsFullEnglishMinimum" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.0"/>
+  <testcase name="manualOrStartedTaskStaysOnItsDayWhenDayKindDiffers" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.001"/>
+  <testcase name="autoMathDoesNotCrossIntoPersisted408Day" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.0"/>
+  <testcase name="futureEnglishDoesNotPushTodaysIndependentMathIntoTomorrow" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.0"/>
+  <testcase name="userPinnedExceptionKeepsExplicitDayEvenIfDayKindDiffers" classname="cn.yanxu.study.engine.ScheduleR217JunitTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

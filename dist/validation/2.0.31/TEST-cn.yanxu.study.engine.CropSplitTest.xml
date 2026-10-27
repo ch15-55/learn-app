@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.CropSplitTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-27T09:27:54" hostname="LEADER" time="0.002">
+  <properties/>
+  <testcase name="crop round trip is independent of the default locale" classname="cn.yanxu.study.engine.CropSplitTest" time="0.001"/>
+  <testcase name="valid crop round trips and keeps bounds" classname="cn.yanxu.study.engine.CropSplitTest" time="0.0"/>
+  <testcase name="narrow valid crop survives serialization without rounding to an empty box" classname="cn.yanxu.study.engine.CropSplitTest" time="0.001"/>
+  <testcase name="invalid or empty crop is rejected instead of silently applied" classname="cn.yanxu.study.engine.CropSplitTest" time="0.0"/>
+  <testcase name="crop parser rejects extra invalid fields rather than shifting coordinates" classname="cn.yanxu.study.engine.CropSplitTest" time="0.0"/>
+  <testcase name="crop stays inside normalized image" classname="cn.yanxu.study.engine.CropSplitTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

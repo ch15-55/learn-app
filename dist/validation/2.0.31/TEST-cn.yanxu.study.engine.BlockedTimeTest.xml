@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.BlockedTimeTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-27T09:27:54" hostname="LEADER" time="0.006">
+  <properties/>
+  <testcase name="affected tasks overlap the blocked range and exclude finished" classname="cn.yanxu.study.engine.BlockedTimeTest" time="0.003"/>
+  <testcase name="blocked periods are read back from one-off courses" classname="cn.yanxu.study.engine.BlockedTimeTest" time="0.003"/>
+  <testcase name="block validation rejects past too long and empty ranges" classname="cn.yanxu.study.engine.BlockedTimeTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.yanxu.study.engine.AiOcrTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-27T09:27:54" hostname="LEADER" time="0.001">
+  <properties/>
+  <testcase name="prompt forbids guessing" classname="cn.yanxu.study.engine.AiOcrTest" time="0.0"/>
+  <testcase name="parse visible text and keep line breaks" classname="cn.yanxu.study.engine.AiOcrTest" time="0.0"/>
+  <testcase name="empty or invalid text is failure not success" classname="cn.yanxu.study.engine.AiOcrTest" time="0.0"/>
+  <testcase name="wrong text types return failure instead of throwing or inventing text" classname="cn.yanxu.study.engine.AiOcrTest" time="0.0"/>
+  <testcase name="code fenced long text stays a string and is bounded" classname="cn.yanxu.study.engine.AiOcrTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
