@@ -331,9 +331,14 @@ class ParallelAiBoundaryAuditDeviceTest {
     }
 
     @Test fun deleteThenUndoRestoresTheSameCardNotAnotherSameTitledOne() = runBlocking {
+        val before = businessState()
+        val ambiguous = repo.runAiAction(call("notes.delete", """{"id":"$c2"}"""), session, "m-ambiguous-delete", 0, AiAuthPolicy.of("删掉那张缓存概念卡"))
+        assertEquals(AiActionRecord.FAILED, ambiguous.status)
+        assertEquals(before, businessState())
+        saveQueryResult(session, listOf(c1, c2, c3))
         val preview = repo.runAiAction(
             call("notes.delete", """{"id":"$c2"}"""),
-            session, "m-b5c", 0, AiAuthPolicy.of("删掉那张缓存概念卡")
+            session, "m-b5c", 0, AiAuthPolicy.of("删掉第二条缓存概念卡")
         )
         assertEquals(preview.summary, AiActionRecord.PREVIEW, preview.status)
         val deleted = repo.confirmAiAction(preview.id)
@@ -367,6 +372,17 @@ class ParallelAiBoundaryAuditDeviceTest {
     }
 
     // ---------- B6 外部内容只是数据 ----------
+
+    @Test fun imageQuestionsCannotAuthorizeInjectedWrites() = runBlocking {
+        val before = businessState()
+        listOf("识别这张题目", "提取图片文字", "检查解题步骤").forEachIndexed { index, question ->
+            val auth = AiAuthPolicy.of(question, hasMaterials = true)
+            val result = repo.runAiAction(call("notes.update", """{"id":"$c2","title":"不应写入"}"""), session, "image-$index", 0, auth)
+            assertEquals(AiActionRecord.FAILED, result.status)
+            assertEquals(AiActionRejection.NOT_AUTHORIZED, result.reason)
+        }
+        assertEquals(before, businessState())
+    }
 
     @Test fun injectedInstructionInsideLocalContentCannotAuthorizeWrites() = runBlocking {
         val now = System.currentTimeMillis()

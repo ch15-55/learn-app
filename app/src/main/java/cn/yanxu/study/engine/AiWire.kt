@@ -9,9 +9,11 @@ import java.util.Base64
  * DeepSeek 对话请求的装配与响应解析。纯 JVM 逻辑，便于用假传输测试；
  * 不在这一层读取密钥、不写日志、不决定重试。
  *
- * 官方文档核对日期 2026-10-19：
+ * 官方文档核对日期 2026-10-27（逐条复核，比上一次核对更严）：
  * - https://api-docs.deepseek.com/guides/vision ：deepseek-flash 支持 JPEG/PNG/GIF/WebP 图片；
- *   base64 data URL 计入 48MiB 请求体，单图 32MiB，单边最长 8192px；图片只能放在 user 消息。
+ *   **格式按文件内容判定，不看文件名或声明的 MIME**；base64 data URL 计入 48MiB 请求体，
+ *   单图 32MiB，单边最长 8192px（同一请求里图片达到 15 张时降到 4096px）；图片只能放在 user 消息。
+ *   本 App 的上限一律取更保守的值：单图 30MiB、请求体 40MiB、每次 6 张，均在官方限制之内。
  * - https://api-docs.deepseek.com/api/list-models ：GET /models 用同一密钥认证，可用于不产生生成费用的连接测试。
  * - https://api-docs.deepseek.com/api/create-chat-completion ：choices[].finish_reason=length 表示输出被截断。
  * - https://api-docs.deepseek.com/quick_start/error_codes ：400/401/402/422/429/500/503。
@@ -56,6 +58,19 @@ object AiWire {
     const val MAX_TEXT_CHARS = 100_000
     const val MAX_REQUEST_BYTES = 40 * 1024 * 1024
 
+    /** 根据文件内容识别格式，避免选择器提供错误 MIME 或把 PNG 当成 JPEG。 */
+    fun detectImageMime(bytes: ByteArray): String? {
+        fun matches(offset: Int, signature: ByteArray): Boolean =
+            bytes.size >= offset + signature.size && signature.indices.all { bytes[offset + it] == signature[it] }
+        return when {
+            matches(0, byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte())) -> "image/jpeg"
+            matches(0, byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) -> "image/png"
+            matches(0, "GIF87a".toByteArray()) || matches(0, "GIF89a".toByteArray()) -> "image/gif"
+            matches(0, "RIFF".toByteArray()) && matches(8, "WEBP".toByteArray()) -> "image/webp"
+            else -> null
+        }
+    }
+
     fun requestBody(
         model: String,
         userText: String,
@@ -88,7 +103,8 @@ object AiWire {
         require(messages.sumOf { it.content.length } <= MAX_TEXT_CHARS * 2) { "对话上下文超过长度上限" }
         val allImages = messages.flatMap { it.images }
         require(allImages.size <= MAX_IMAGES) { "一次最多发送 $MAX_IMAGES 张与本次问题有关的图" }
-        require(allImages.all { it.size <= MAX_IMAGE_BYTES }) { "单张图片超过发送上限" }
+        require(allImages.all { it.size <= MAX_IMAGE_BYTES }) { "单张图片超过 ${MAX_IMAGE_BYTES / (1024 * 1024)}MiB 上限，请缩小后重试" }
+        require(allImages.sumOf { ((it.size.toLong() + 2) / 3) * 4 } <= MAX_REQUEST_BYTES) { "图片编码后超过发送上限，请减少图片或缩小后重试" }
         require(messages.all { it.images.isEmpty() || it.role == "user" }) { "图片只能放在 user 消息" }
         require(allImages.all { it.mime in setOf("image/jpeg", "image/png", "image/webp", "image/gif") }) { "只支持 JPEG/PNG/WebP/GIF 图片" }
         val root = JsonObject()
@@ -206,5 +222,5 @@ object AiWire {
     /** 只用于 UI 说明，不打印密钥或题目原文。 */
     fun scopeDescription(imageCount: Int, textChars: Int, model: String = DEFAULT_MODEL): String =
         "将把本题的 ${if (imageCount > 0) "$imageCount 张相关图片" else "文字题干"}、题干校正文本（$textChars 字）和你主动填写的作答/订正发送给 DeepSeek（$model），用于本次分析。" +
-            "不会上传整本书、全库、无关照片或聊天记录。"
+            "点击发送后上传，可能产生费用；最多发送 3 张相关图片，超过时请先调整。不会上传整本书、全库、无关照片或聊天记录。"
 }

@@ -8,6 +8,29 @@ import org.junit.Test
 import java.net.SocketTimeoutException
 
 class AiWireTest {
+    @Test fun `image signatures determine actual format`() {
+        assertEquals("image/jpeg", AiWire.detectImageMime(byteArrayOf(-1, -40, -1, 0)))
+        assertEquals("image/png", AiWire.detectImageMime(byteArrayOf(-119, 80, 78, 71, 13, 10, 26, 10)))
+        assertEquals("image/gif", AiWire.detectImageMime("GIF89a".toByteArray()))
+        assertEquals("image/webp", AiWire.detectImageMime("RIFF0000WEBP".toByteArray()))
+        assertNull(AiWire.detectImageMime("not an image".toByteArray()))
+        assertNull(AiWire.detectImageMime(byteArrayOf()))
+    }
+
+    @Test fun `multiple images are sent with text and over limit is rejected`() {
+        val image = AiWireImage("image/png", byteArrayOf(1, 2, 3))
+        val body = JsonParser.parseString(AiWire.requestBodyMessages(AiWire.DEFAULT_MODEL, listOf(
+            AiWireMessage("system", "s"), AiWireMessage("user", "解释题目", listOf(image, image))
+        ))).asJsonObject
+        assertEquals("deepseek-flash", body["model"].asString)
+        val blocks = body.getAsJsonArray("messages")[1].asJsonObject.getAsJsonArray("content")
+        assertEquals(3, blocks.size())
+        assertEquals("解释题目", blocks[0].asJsonObject["text"].asString)
+        assertEquals(2, blocks.count { it.asJsonObject["type"].asString == "image_url" })
+        assertThrows(IllegalArgumentException::class.java) {
+            AiWire.requestBody(AiWire.DEFAULT_MODEL, "题", List(AiWire.MAX_IMAGES + 1) { image })
+        }
+    }
     private fun response(content: String, model: String = "deepseek-flash", input: Long = 12, output: Long = 34): String =
         """{"id":"x","model":"$model","choices":[{"index":0,"message":{"role":"assistant","content":${com.google.gson.Gson().toJson(content)}},"finish_reason":"stop"}],"usage":{"prompt_tokens":$input,"completion_tokens":$output,"total_tokens":${input + output}}}"""
 

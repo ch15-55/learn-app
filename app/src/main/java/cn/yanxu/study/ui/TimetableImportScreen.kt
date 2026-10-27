@@ -21,6 +21,10 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import cn.yanxu.study.data.*
 import cn.yanxu.study.engine.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 import java.time.LocalDate
 
 /**
@@ -31,6 +35,7 @@ import java.time.LocalDate
 @Composable
 fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val preset = remember { vm.repo.personalTimetable() }
     val periods = remember(s.courses) {
         appliedPeriodTimes(s.courses, preset, s.record<List<PeriodTime>>(PERSONAL_PERIOD_RECORD))
@@ -59,14 +64,10 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
     var error by rememberSaveable { mutableStateOf("") }
     val aiBusy by vm.aiTimetableBusy.collectAsState()
     LaunchedEffect(selectedImageUri) {
-        selectedImageUri?.let{raw->
-            runCatching {
-                val uri=raw.toUri()
-                val mime=context.contentResolver.getType(uri) ?: "image/jpeg"
-                val bytes=context.contentResolver.openInputStream(uri)!!.use{it.readBytes()}
-                require(bytes.size<=AiWire.MAX_IMAGE_BYTES){"图片超过发送上限"}
-                pendingImage=AiWireImage(mime,bytes)
-            }.onFailure{error="请重新选择课表图片";selectedImageUri=null;pendingImage=null}
+        if (pendingImage == null) selectedImageUri?.let { raw ->
+            runCatching { readTimetableImage(context, raw.toUri()) }
+                .onSuccess { pendingImage = it }
+                .onFailure { error = "无法恢复所选图片，请重新选择；已有课表候选未改变" }
         }
     }
     val semesterDate = runCatching { LocalDate.parse(semester) }.getOrNull()
@@ -78,13 +79,16 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
     LaunchedEffect(Unit) { canUndo = runCatching { vm.repo.hasTimetableUndo() }.getOrDefault(false) }
 
     fun applyParsed(parsed: TimetableParse) {
+        if (parsed.courses.isEmpty()) {
+            error = (parsed.missing.firstOrNull() ?: "没有解析出课程") + "；已有候选未改变"
+            return
+        }
         courses = parsed.courses
         warnings = parsed.warnings
         missing = parsed.missing
         unsupported = parsed.unsupported
         format = parsed.format
-        if (parsed.courses.isEmpty()) error = parsed.missing.firstOrNull() ?: "没有解析出课程"
-        else error = ""
+        error = ""
     }
 
     val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -112,15 +116,15 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
     }
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
-            runCatching {
-                val mime = context.contentResolver.getType(uri)?.takeIf { it in setOf("image/jpeg", "image/png", "image/webp", "image/gif") } ?: "image/jpeg"
-                val bytes = context.contentResolver.openInputStream(uri)!!.use { it.readBytes() }
-                require(bytes.size <= AiWire.MAX_IMAGE_BYTES) { "图片超过发送上限" }
-                pendingImage = AiWireImage(mime, bytes)
-                selectedImageUri=uri.toString()
-                imageName = uri.lastPathSegment ?: "课表截图"
-                sourceNote = "已选一张课表截图；只有你点“发送识别”才会联网"
-            }.onFailure { error = it.message ?: "无法读取图片" }
+            scope.launch {
+                runCatching { readTimetableImage(context, uri) }.onSuccess { image ->
+                    pendingImage = image
+                    selectedImageUri = uri.toString()
+                    imageName = uri.lastPathSegment ?: "课表截图"
+                    error = ""
+                    sourceNote = "已选一张课表截图；只有你点“发送识别”才会联网"
+                }.onFailure { error = (it.message ?: "无法读取图片") + "；原有图片和候选未改变" }
+            }
         }
     }
 
@@ -212,7 +216,7 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("服务：DeepSeek · https://api.deepseek.com · ${AiWire.DEFAULT_MODEL}", style = MaterialTheme.typography.bodySmall)
                     Text("将发送：${if (text.isNotBlank()) "粘贴的课表文字（${text.length} 字）" else ""}${if (text.isNotBlank() && imageCount > 0) "和" else ""}${if (imageCount > 0) "1 张你选的课表截图" else ""}。")
-                    Text("不上传整本书、全库、无关照片或聊天记录。图片会以 base64 发送，单张不超过 32MiB。", style = MaterialTheme.typography.bodySmall)
+                    Text("图片和文字会发送给 DeepSeek，可能产生费用；图片单张不超过 30MiB。", style = MaterialTheme.typography.bodySmall)
                     Text("AI 只提取候选课程，应用前仍要经过本地冲突和周次校验。超时或结果未知时不会自动重发。", style = MaterialTheme.typography.bodySmall)
                 }
             },
@@ -222,7 +226,10 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
                     val fixed = applyCorrections(text, s.corrections())
                     vm.aiExtractTimetable(fixed.text, pendingImage, semester, periods) { result ->
                         when (result) {
-                            is AiTimetableResult.Success -> { applyParsed(result.parse); sourceNote = "AI 提取完成，请逐条校正" + if (fixed.applied.isEmpty()) "" else " · 词典替换 ${fixed.applied.size} 处" }
+                            is AiTimetableResult.Success -> {
+                                applyParsed(result.parse)
+                                if (result.parse.courses.isNotEmpty()) sourceNote = "AI 提取完成，请逐条校正" + if (fixed.applied.isEmpty()) "" else " · 词典替换 ${fixed.applied.size} 处"
+                            }
                             is AiTimetableResult.Failure -> error = result.message
                         }
                     }
@@ -249,6 +256,28 @@ fun TimetableImportScreen(vm: StudyViewModel, s: StudySnapshot, close: () -> Uni
             dismissButton = { TextButton({ confirmApply = false }) { Text("再看看") } }
         )
     }
+}
+
+private suspend fun readTimetableImage(context: android.content.Context, uri: Uri): AiWireImage = withContext(Dispatchers.IO) {
+    val bytes = requireNotNull(context.contentResolver.openInputStream(uri)) { "无法读取图片，请重新选择" }.use { input ->
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(16 * 1024)
+        var total = 0
+        while (true) {
+            val n = input.read(buffer)
+            if (n < 0) break
+            total += n
+            require(total <= AiWire.MAX_IMAGE_BYTES) { "图片超过发送上限，请缩小后重试" }
+            out.write(buffer, 0, n)
+        }
+        out.toByteArray()
+    }
+    val mime = requireNotNull(AiWire.detectImageMime(bytes)) { "图片格式不支持，请选择 JPEG、PNG、WebP 或 GIF" }
+    val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    require(bounds.outWidth > 0 && bounds.outHeight > 0) { "图片无法解码，请重新选择" }
+    require(maxOf(bounds.outWidth, bounds.outHeight) <= 8192) { "图片边长超过 8192 像素，请缩小后重试" }
+    AiWireImage(mime, bytes)
 }
 
 private fun Modifier.clickableRow(block: () -> Unit): Modifier = this.clickable(onClick = block)

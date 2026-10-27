@@ -102,6 +102,40 @@ class AiChatLoopDeviceTest {
         assertEquals("Cache 直接映射", runBlocking { repo.snapshot().conceptCards().single().title })
     }
 
+    @Test fun networkFailureAfterWriteKeepsActionAndUndo() {
+        val calls = AtomicInteger()
+        val transport = object : AiTransport {
+            override suspend fun post(url: String, headers: Map<String, String>, body: ByteArray, timeoutMs: Int): AiHttpResponse {
+                if (calls.incrementAndGet() > 1) throw java.net.UnknownHostException("synthetic offline")
+                val content = block("""{"tool":"notes.update","requestId":"u-failure","args":{"id":"card-l","title":"Cache 映射（已更正）"}}""")
+                val escaped = content.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")
+                return AiHttpResponse(200, """{"choices":[{"message":{"content":"$escaped"},"finish_reason":"stop"}],"model":"synthetic"}""")
+            }
+        }
+        lateinit var vm: StudyViewModel
+        main { vm = StudyViewModel(app) }
+        waitFor(what = "ViewModel 状态") { vm.state.value != null }
+        val delegate = StudyViewModel::class.java.getDeclaredField("aiService\$delegate").apply { isAccessible = true }
+        delegate.set(vm, lazy { DeepSeekService(transport, { "loop-test-key" }) })
+        val session = runBlocking { repo.newChatSession() }
+        main { vm.chatSessions.value = listOf(session) }
+        main { vm.sendChat(session.id, "把笔记 Cache 直接映射 的标题改成 Cache 映射（已更正）") }
+        waitFor(what = "续答失败") {
+            runBlocking { repo.snapshot().chatSession(session.id)?.messages?.lastOrNull()?.status } == ChatMessage.FAILED
+        }
+        assertEquals(2, calls.get())
+        val snapshot = runBlocking { repo.snapshot() }
+        val message = snapshot.chatSession(session.id)!!.messages.last()
+        val record = snapshot.aiAction(message.actionIds.single())!!
+        assertEquals("notes.update", record.tool)
+        assertEquals(AiActionRecord.DONE, record.status)
+        assertTrue("续答失败后已执行的修改仍可撤回", record.undoable)
+        assertEquals("Cache 映射（已更正）", snapshot.conceptCards().single().title)
+        val undo = runBlocking { repo.undoAiAction(record.id, "测试撤回") }
+        assertTrue(undo.contains("恢复"))
+        assertEquals("Cache 直接映射", runBlocking { repo.snapshot().conceptCards().single().title })
+    }
+
     @Test fun readOnlyRequestNeverExecutesWriteTools() {
         val requests = ConcurrentLinkedQueue<String>()
         val transport = object : AiTransport {

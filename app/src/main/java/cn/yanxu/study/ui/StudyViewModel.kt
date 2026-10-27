@@ -490,10 +490,17 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private var aiOcrJob:Job?=null
     fun ocrPage(bytes:ByteArray,onDone:(AiOcrResult)->Unit) {
         if(aiOcrBusy.value){message.value="上一次识别还在进行中";return}
+        aiOcrBusy.value=true
         aiOcrJob=viewModelScope.launch {
-            aiOcrBusy.value=true
             try {
-                val result=withContext(Dispatchers.IO){aiService.ocrPage(AiWireImage("image/jpeg",bytes))}
+                val result=withContext(Dispatchers.IO){
+                    val mime=AiWire.detectImageMime(bytes) ?: return@withContext AiOcrResult.Failure("图片格式不支持，请选择 JPEG、PNG、GIF 或 WebP；原图仍保留")
+                    val bounds=android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds=true }
+                    android.graphics.BitmapFactory.decodeByteArray(bytes,0,bytes.size,bounds)
+                    if(bounds.outWidth<=0 || bounds.outHeight<=0) return@withContext AiOcrResult.Failure("图片无法解码，请重新选择；原图仍保留")
+                    if(maxOf(bounds.outWidth,bounds.outHeight)>8192) return@withContext AiOcrResult.Failure("图片边长超过 8192 像素，请缩小后重试；原图仍保留")
+                    aiService.ocrPage(AiWireImage(mime,bytes))
+                }
                 onDone(result)
             } catch(e: Exception) {
                 if(e is CancellationException)throw e
@@ -758,8 +765,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     val aiTimetableBusy=MutableStateFlow(false)
     fun aiExtractTimetable(text:String,image:AiWireImage?,semesterStart:String,periods:List<PeriodTime>?,onDone:(AiTimetableResult)->Unit) {
         if(aiTimetableBusy.value){message.value="上一次课表识别还在进行中";return}
+        aiTimetableBusy.value=true
         viewModelScope.launch {
-            aiTimetableBusy.value=true
             try {
                 val result=withContext(Dispatchers.IO){
                     aiService.extractTimetable(AiTimetableInput(text,listOfNotNull(image),semesterStart,periods))
@@ -896,7 +903,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         includeImages:Boolean=true
     ) {
         if(aiBusy.value.contains(wrongId)){message.value="这次分析还在进行中，不会重复发送";return}
-        aiJobs[wrongId]?.cancel()
+        // 在协程启动前占位，避免首次读库挂起时快速双击创建第二个请求。
+        aiBusy.value=aiBusy.value+wrongId
         aiJobs[wrongId]=viewModelScope.launch {
             val begin=runCatching {
                 withContext(Dispatchers.IO){
@@ -912,11 +920,23 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     repo.saveAiState(state)
                     Triple(state,meta,s)
                 }
-            }.getOrElse{e->message.value=inputError(e);return@launch}
+            }.getOrElse{e->
+                aiBusy.value=aiBusy.value-wrongId
+                aiJobs.remove(wrongId)
+                if(e is CancellationException)throw e
+                message.value=inputError(e);return@launch
+            }
             val (request,meta,snap)=begin
-            aiBusy.value=aiBusy.value+wrongId
             try {
-                val images=if(includeImages)withContext(Dispatchers.IO){repo.aiImagesForWrong(meta)}else emptyList()
+                val images=try {
+                    if(includeImages)withContext(Dispatchers.IO){repo.aiImagesForWrong(meta)}else emptyList()
+                } catch(e: Exception) {
+                    if(e is CancellationException)throw e
+                    // 图片读不了就不发请求：原图和原记录都不动，但要让用户知道为什么没发出去。
+                    message.value=inputError(e)
+                    withContext(Dispatchers.IO){repo.saveAiState(AiRequestMachine.failure(request,AiErrors.BAD_REQUEST,inputError(e),System.currentTimeMillis()))}
+                    return@launch
+                }
                 val node=snap.nodes.find{it.id==meta.nodeId}
                 val subject=snap.subjects.find{it.id==node?.subjectId}?.name ?: node?.subjectId.orEmpty()
                 val input=AiWrongInput(
@@ -1076,17 +1096,19 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
 
     fun refreshChats(){
         viewModelScope.launch{
-            val list=withContext(Dispatchers.IO){repo.snapshot().chatSessions()}
+            val snap=withContext(Dispatchers.IO){repo.snapshot()}
+            val list=snap.chatSessions()
             // 进程重建后，上次停在“等待中”的消息不会永远卡住发送；标记为可重试，不冒充服务端已取消。
             val repaired=list.map{session->
                 if(chatBusy.value.contains(session.id) || session.running==null)session
                 else session.copy(
                     messages=session.messages.map{
                         if(it.role==ChatMessage.ASSISTANT && it.status==ChatMessage.RUNNING)
-                            it.copy(status=ChatMessage.FAILED,errorKind=AiErrors.UNKNOWN,error="应用重启或会话已离开，未收到这次回复；原问题仍在，可手动重试。")
+                            it.copy(status=ChatMessage.FAILED,errorKind=AiErrors.UNKNOWN,error="应用重启或会话已离开，未收到这次回复；服务端可能已执行并计费。请检查操作记录后再决定是否重试。",
+                                actionIds=(it.actionIds+snap.aiActions().filter { action -> action.sessionId==session.id && action.messageId==it.id }.map { action -> action.id }).distinct())
                         else it
                     },
-                    lastError="应用重启或会话已离开，未收到这次回复；原问题仍在，可手动重试。"
+                    lastError="应用重启或会话已离开，未收到这次回复；服务端可能已执行并计费。请检查操作记录后再决定是否重试。"
                 )
             }
             repaired.filterIndexed{i,s->s!=list[i]}.forEach{s->
@@ -1266,6 +1288,11 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         val session=chatSessions.value.find{it.id==sessionId} ?: return
         val index=session.messages.indexOfFirst{it.id==assistantId}
         if(index<=0)return
+        val previous=session.messages[index]
+        if(previous.actionIds.isNotEmpty() || previous.actionId.isNotBlank()){
+            onError("这次回复已有操作记录，请先查看操作卡；如需继续请发送新问题，避免重复执行")
+            return
+        }
         val previousUser=session.messages.take(index).lastOrNull{it.role==ChatMessage.USER} ?: run{onError("找不到原问题，不能重试");return}
         val updated=session.copy(
             messages=session.messages.map{ if(it.id==assistantId)it.copy(text="",status=ChatMessage.RUNNING,error="",errorKind="",retryOf=previousUser.id) else it },
@@ -1315,10 +1342,15 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     images.mapNotNull{a->
                         val file=java.io.File(java.io.File(repo.context.filesDir,"chat-files"),a.fileName)
                         if(!file.isFile || file.length()>ChatLimits.MAX_ATTACHMENT_BYTES)null
-                        else AiWireImage(a.mime.ifBlank{"image/jpeg"},file.readBytes())
+                        else{
+                            val bytes=file.readBytes()
+                            // 官方协议按文件内容判定格式，不看声明的 MIME；这里同样以内容为准。
+                            val mime=AiWire.detectImageMime(bytes)
+                            if(mime==null)null else AiWireImage(mime,bytes)
+                        }
                     }
                 }
-                if(loaded.size!=images.size)error("会话图片已不在本机，未发送请求；原文字仍保留")
+                if(loaded.size!=images.size)error("会话图片已不在本机或格式无法识别，未发送请求；原文字仍保留")
                 val outgoing=if(loaded.isEmpty())wire else wire.toMutableList().also{list->
                     val index=list.indexOfLast{it.role=="user"}
                     if(index>=0)list[index]=list[index].copy(images=loaded)
@@ -1343,6 +1375,13 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         }
                     }
                     actionIds+=records.map{it.id}
+                    // 先落盘操作卡，再发续答；进程中断或续答失败时仍能查看和撤回。
+                    chatMutex.withLock { withContext(Dispatchers.IO) {
+                        val current=repo.snapshot().chatSession(sessionId)
+                        if(current!=null) repo.saveChatSession(current.copy(messages=current.messages.map {
+                            if(it.id==assistantId) it.copy(actionId=actionIds.last(),actionIds=actionIds.distinct()) else it
+                        }))
+                    } }
                     // 没有进展就停下：全部失败或全部在等确认时，再问模型也不会改变本地状态。
                     if(records.all{it.status==AiActionRecord.FAILED || it.status==AiActionRecord.PREVIEW}){
                         // 授权拒绝、等待确认、写入失败或状态不确定都不重试；只有“参数不合法且没有任何写入”才纠正一次。
@@ -1424,19 +1463,19 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 lastError=updatedMessage.error
             )
             // A01：一条回复涉及的所有操作都要挂在这条消息上，不只展示最后一个。
-            if(actionIds.isNotEmpty()&&result is AiChatResult.Success){
+            if(actionIds.isNotEmpty()){
                 updated=updated.copy(messages=updated.messages.map{
                     if(it.id==assistantId)it.copy(actionId=actionIds.last(),actionIds=actionIds.distinct()) else it
                 })
             }
             withContext(Dispatchers.IO){
                 repo.saveChatSession(updated)
-                if(result is AiChatResult.Success)repo.recordActiveQuizAssistance("AI 对话")
+                if(result is AiChatResult.Success && !result.truncated)repo.recordActiveQuizAssistance("AI 对话")
             }
             if(result is AiChatResult.Success)aiCredentialMutex.withLock{
                 if(isCurrentAiCredential(credentialId))withContext(Dispatchers.IO){
                     repo.putRecord("ai-last-generation",AiGenerationRecord(
-                        ok=true,model=result.model,kind=if(result.truncated)AiErrors.TRUNCATED else "",credentialId=credentialId
+                        ok=!result.truncated,model=result.model,kind=if(result.truncated)AiErrors.TRUNCATED else "",credentialId=credentialId
                     ))
                 }
             }

@@ -137,8 +137,8 @@ private fun stamp(at: Long): String =
         .toLocalDateTime().toString().replace('T', ' ').take(16)
 
 private fun statusMessage(kind: String, message: String): String = when (kind) {
-    AiErrors.AUTH -> "未配置或密钥无效：$message"
-    AiErrors.QUOTA -> "余额不足或额度用尽：$message"
+    AiErrors.AUTH -> "密钥问题：$message"
+    AiErrors.QUOTA -> "额度问题：$message"
     AiErrors.NETWORK -> "无网络或连接中断：$message"
     AiErrors.TIMEOUT -> "连接超时：$message"
     AiErrors.RATE -> "请求受限或服务繁忙：$message"

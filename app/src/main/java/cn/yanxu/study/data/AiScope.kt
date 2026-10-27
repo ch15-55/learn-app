@@ -339,7 +339,7 @@ internal suspend fun Repository.resolveWriteGrant(auth: AiAuth, sessionId: Strin
         .orEmpty()
     var ambiguous = ""
     val decisionIds: Set<String>? = when {
-        content.ambiguous -> {
+        content.ambiguous && scope.targetOrdinals.isEmpty() -> {
             ambiguous = "无法唯一确定要修改的是哪一条，请说明具体是哪一条；这次没有改动任何数据"
             emptySet()
         }

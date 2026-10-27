@@ -75,23 +75,61 @@ class AiScopeTest {
 
     @Test fun genericRecordNounsDoNotBreakObjectMatching() {
         val auth = AiAuthPolicy.of("第一条记录不要动")
-        assertFalse("“记录”不是写指令，不能当成整轮只读", auth.readOnly)
+        assertTrue("仅保护对象并未授权写入", auth.readOnly)
         assertEquals(listOf("第一条"), auth.scope.entityReferences)
     }
 
     @Test fun protectionWordAfterTheObjectIsStillAProtection() {
         val auth = AiAuthPolicy.of("第一条不要动，标题照旧")
-        assertFalse(auth.readOnly)
+        assertTrue(auth.readOnly)
         assertEquals(listOf("第一条"), auth.scope.entityReferences)
     }
 
     @Test fun materialsCannotRaiseWritePermission() {
         assertTrue(AiAuthPolicy.of("只分析", hasMaterials = true).readOnly)
         assertTrue(AiAuthPolicy.of("", hasMaterials = true).readOnly)
+        listOf("识别这张题目", "提取图片文字", "检查解题步骤", "解释图片里的课表", "识别图片中的课程开始时间", "如何修改这条记录").forEach {
+            assertTrue("普通图片问题不能授权写入：$it", AiAuthPolicy.of(it, hasMaterials = true).readOnly)
+        }
+        assertFalse(AiAuthPolicy.of("把图片里的课程添加到课表", hasMaterials = true).readOnly)
+        assertFalse(AiAuthPolicy.of("撤回上次操作", hasMaterials = true).readOnly)
+        assertFalse(AiAuthPolicy.of("删掉生词本里 cache 这条").readOnly)
     }
 
-    @Test fun catalogTellsTheModelTheSameLimitTheValidatorEnforces() {
-        val catalog = AiProtocol.promptCatalog()
+    /** 常见口语写法必须仍然算作写请求，否则合法操作会被静默挡成只读。 */
+    @Test fun commonImperativePhrasingsStillAuthorizeWrites() {
+        listOf(
+            "帮我改标题",
+            "把这条记录改一下",
+            "把成绩记录一下",
+            "把时间调一下",
+            "把这条换一个",
+            "改第二张标题",
+            "把释义改成新释义",
+            "删掉生词本里 cache 这条"
+        ).forEach { phrase ->
+            assertFalse("常见写法必须仍然算作写请求：$phrase", AiAuthPolicy.of(phrase).readOnly)
+        }
+    }
+
+    /** 明显不是写操作的说法不能因为含同音字就获得写权限。 */
+    @Test fun lookalikeWordsAreNotWriteCommands() {
+        listOf(
+            "改天再聊这道题",
+            "空调坏了，帮我看看这道题",
+            "把 3/4 换算成小数"
+        ).forEach { phrase ->
+            assertTrue("这些不是写指令：$phrase", AiAuthPolicy.of(phrase).readOnly)
+        }
+    }
+
+    /** 带材料时点名要动的对象才能写；纯分析请求一律只读。 */
+    @Test fun materialWritesNeedANamedTarget() {
+        assertTrue("带材料但没点名对象时不能写", AiAuthPolicy.of("删掉", hasMaterials = true).readOnly)
+        assertFalse("点名错题对象应可写", AiAuthPolicy.of("把这道错题删掉", hasMaterials = true).readOnly)
+    }
+
+    @Test fun catalogTellsTheModelTheSameLimitTheValidatorEnforces() {        val catalog = AiProtocol.promptCatalog()
         assertTrue("工具目录必须写明查询条数上限", catalog.contains("${AiProtocol.QUERY_LIMIT.first}–${AiProtocol.QUERY_LIMIT.last}"))
         assertTrue("工具目录必须写明缺省条数", catalog.contains("默认 ${AiProtocol.defaultLimitOf("data.query")} 条"))
         assertTrue(catalog.contains("默认 ${AiProtocol.defaultLimitOf("notes.query")} 条"))

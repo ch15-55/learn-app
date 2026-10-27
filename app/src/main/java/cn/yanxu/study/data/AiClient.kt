@@ -143,7 +143,7 @@ class DeepSeekService(
         } catch (e: UnknownHostException) {
             return Raw.Fail(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK), retryable = true)
         } catch (e: java.io.IOException) {
-            return Raw.Fail(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK), retryable = true)
+            return Raw.Fail(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK) + " 连接中断时服务端可能已执行并计费，请检查后再手动重试。", retryable = true, maybeCharged = true)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -257,7 +257,7 @@ class DeepSeekService(
         } catch (e: UnknownHostException) {
             return AiChatResult.Failure(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK), retryable = true)
         } catch (e: java.io.IOException) {
-            return AiChatResult.Failure(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK), retryable = true)
+            return AiChatResult.Failure(AiErrors.NETWORK, AiErrors.message(AiErrors.NETWORK), retryable = true, maybeCharged = true)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -437,12 +437,16 @@ class AiKeyStore(context: Context) {
 
 /** 读取本题已保存的角色图用于主动发起的分析；只读原题/订正，不发送答案图。 */
 suspend fun Repository.aiImagesForWrong(meta: WrongMeta, max: Int = 3): List<AiWireImage> {
-    val ids = meta.roles(ImageRoles.ORIGINAL) + meta.roles(ImageRoles.CORRECTION)
-    return ids.distinct().take(max).mapNotNull { imageId ->
-        val image = runCatching { snapshotImages() }.getOrNull()?.find { it.id == imageId } ?: return@mapNotNull null
+    val ids = (meta.roles(ImageRoles.ORIGINAL) + meta.roles(ImageRoles.CORRECTION)).distinct()
+    require(ids.size <= max) { "本题相关图片超过 $max 张，请先调整图片后重试；原记录未改动" }
+    val savedImages = snapshotImages()
+    return ids.map { imageId ->
+        val image = savedImages.find { it.id == imageId } ?: error("本题图片记录缺失，请检查原图后重试；原记录未改动")
         val file = File(evidenceDir, image.fileName)
-        if (!file.isFile || file.length() > AiWire.MAX_IMAGE_BYTES) return@mapNotNull null
-        AiWireImage(image.mime, file.readBytes())
+        require(file.isFile && file.length() in 1..AiWire.MAX_IMAGE_BYTES.toLong()) { "本题图片缺失或过大，请检查原图后重试；原记录未改动" }
+        val bytes = file.readBytes()
+        val mime = AiWire.detectImageMime(bytes) ?: error("本题图片格式不支持，请使用 JPEG、PNG、GIF 或 WebP；原记录未改动")
+        AiWireImage(mime, bytes)
     }
 }
 

@@ -452,18 +452,30 @@ fun JsonObject.stringList(key: String): List<String>? = get(key)?.takeIf { it.is
  * 两种判断都不能被句子里出现的“修改”关键词顶掉。
  */
 object AiAuthPolicy {
-    private val writeVerbs = Regex("改|修改|移动|挪|延期|删除|新建|创建|加入|记录|更正|标记|放回|重排|安排|恢复|导入|调|换")
-    private val readOnlyPhrases = Regex("只(总结|分析|解释|看|读|讲讲|做分析)|仅(总结|分析|解释)|帮我看看|总结一下|分析一下|解释一下|讲讲|看一下|只看")
+    /**
+     * 写动作动词。必须覆盖常见口语写法（“帮我改标题”“把成绩记录一下”“时间调一下”“换一个”），
+     * 否则合法请求会被误判成只读；同时排除明显不是写操作的说法（改天、空调、换算）。
+     */
+    private val writeVerbs = Regex(
+        "修改|更改|改成|改为|改一下|改动|改(?!天|日)|移动|挪|延期|删除|删掉|移除|新建|新增|创建|添加|加入|录入|写入|保存|记录|更正|标记|归档|放回|重排|安排|恢复|导入|调整|调(?!空|侃|剂|调|换)|换(?!算)|撤回|撤销|启动|开始计时|暂停|开启|关闭|更新"
+    )
+
+    /** 带了图片或材料时，用户必须点名要动的对象，才可能写入。 */
+    private val materialWriteTarget = Regex("记录|数据|笔记|概念卡|生词|单词|错题|错题本|错题记录|课表|课程|任务|计划|提醒|计时|成绩|标题|释义|撤回|撤销")
+
+    /** 纯询问（“怎么改”“要不要删”）不是执行要求。 */
+    private val adviceOnly = Regex("如何|怎么|怎样|是否|能否|可不可以|需不需要|要不要|建议|后果")
 
     fun of(text: String, hasMaterials: Boolean = false): AiAuth {
         val t = text.trim()
         if (t.isBlank()) return AiAuth.readOnly("这条消息只有材料，没有明确的操作要求", hasMaterials)
         val analysis = AiScopeParser.analyze(t)
         if (analysis.readOnly) return AiAuth.readOnly(analysis.reason, hasMaterials)
-        val negated = t.replace(Regex("不要(修改|改|改动|动|执行|删除)|别(改|改动|动)|不用改"), "")
-        val write = writeVerbs.containsMatchIn(negated)
-        val readOnly = readOnlyPhrases.containsMatchIn(t)
-        return if (readOnly && !write) AiAuth.readOnly("你要求只总结/分析，没有要求修改", hasMaterials)
+        // 授权只依据用户原话的肯定操作，材料内容和询问修改建议都不能授予写入权。
+        val requested = AiScopeParser.writableText(t)
+        val write = writeVerbs.containsMatchIn(requested) && !adviceOnly.containsMatchIn(requested) &&
+            (!hasMaterials || materialWriteTarget.containsMatchIn(requested))
+        return if (!write) AiAuth(true, "没有明确要求修改学习数据", hasMaterials, analysis.scope, utterance = t)
         else AiAuth(false, "", hasMaterials, analysis.scope, utterance = t)
     }
 }

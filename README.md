@@ -5,6 +5,8 @@
 ## 当前版本
 
 **2.0.30 / versionCode 73**，2026-10-26 本地正式包：大字号窄任务卡时长保持可见；包含 PDF 视区、返回保存、长标题按钮、桌面卡片连续点击和异常输入修复。本轮验证设备为 API33 合成模拟器，真机未验。
+
+未发布源码：2.0.31 / versionCode 74，AI 图片与操作可靠性修改，测试及限制见[本轮交接](requirements/ai-image-reliability-20261027/handoff.md)。
 上一正式包 2.0.29，版本身份以[VERSIONING.md](VERSIONING.md)与[发行清单](dist/manifest.json)为准。
 
 | 项目 | 当前交付 |

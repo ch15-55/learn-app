@@ -437,14 +437,15 @@ class AiUiComfortDeviceTest {
     private fun interactionFor(node: SemanticsNode): SemanticsNodeInteraction =
         rule.onNode(SemanticsMatcher("node#${node.id}") { it.id == node.id }, useUnmergedTree = true)
 
-    private fun scrollListsBy(pixels: Float) {
+    private fun scrollListsBy(pixels: Float): Boolean {
         val lists = rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)
         for (i in lists.fetchSemanticsNodes().indices.reversed()) {
             var consumed = false
             runCatching { lists[i].performSemanticsAction(SemanticsActions.ScrollBy) { action -> consumed = action(0f, pixels) } }
-            if (consumed) { rule.waitForIdle(); return }
+            if (consumed) { rule.waitForIdle(); return true }
         }
         rule.waitForIdle()
+        return false
     }
     /** 把文本节点滚进可视区（懒加载先滚出来，已在树里但屏外的按差值滚）。 */
     private fun scrollIntoView(text: String, substring: Boolean = false) {
@@ -565,32 +566,67 @@ class AiUiComfortDeviceTest {
     /**
      * 把这张卡上的某个控件滚进列表可视区，返回它自己的节点。
      *
-     * 控件在卡片里位于摘要下方，所以先往下滚；还找不到再往上滚。
-     * 每一步都尽量重新算一次这张卡的节点区间（滚出视口后摘要节点会消失，
-     * 这时用上一次算出的区间）。
+     * 滚动交给 Compose 自带的 performScrollTo：它按节点在布局里的位置算滚动量，
+     * 不会像固定像素步长那样一步跨过目标——低密度小屏上（例如 320x640 @160dpi）
+     * 一步 250px 就是 250dp，盲滚会永远滚不到目标。
      */
     private fun ensureCardNodeVisible(summary: String, text: String): SemanticsNode {
         ensureCardComposed(summary)
         cardNodeRangeOrNull(summary)?.let { rangeCache[summary] = it }
-        val steps = listOf(1 to 10, -1 to 22, 1 to 10)
-        for ((direction, count) in steps) {
-            repeat(count) {
+        var target: SemanticsNode? = null
+        repeat(12) {
+            rule.waitForIdle()
+            cardNodeRangeOrNull(summary)?.let { rangeCache[summary] = it }
+            val range = rangeCache[summary] ?: (0 to Int.MAX_VALUE)
+            val node = cardButtonNode(text, range)
+            val vp = listViewport()
+            if (node != null) {
+                target = node
+                val b = node.boundsInRoot
+                if (vp != null && b.height > 0f && b.top >= vp.top - 2f && b.bottom <= vp.bottom + 2f) return node
+                runCatching { interactionFor(node).performScrollTo() }
                 rule.waitForIdle()
-                cardNodeRangeOrNull(summary)?.let { rangeCache[summary] = it }
-                val range = rangeCache[summary] ?: (0 to Int.MAX_VALUE)
-                val node = rule.onAllNodesWithText(text).fetchSemanticsNodes()
-                    .filter { it.id in range.first until range.second }
-                    .minByOrNull { it.id }
-                val vp = listViewport()
-                if (node != null && vp != null) {
-                    val b = node.boundsInRoot
-                    if (b.height > 0f && b.top >= vp.top - 2f && b.bottom <= vp.bottom + 2f) return node
+                val after = cardButtonNode(text, range)
+                val vp2 = listViewport()
+                if (after != null && vp2 != null) {
+                    val b2 = after.boundsInRoot
+                    if (b2.height > 0f && b2.top >= vp2.top - 2f && b2.bottom <= vp2.bottom + 2f) return after
                 }
-                scrollListsBy(if (direction > 0) 250f else -250f)
+            } else {
+                // 目标连同这张卡一起被滚出了合成范围：先把这张卡拉回视口。
+                ensureCardComposed(summary)
             }
         }
+        shot("card-node-not-visible")
         throw AssertionError("这张卡（$summary）里的「$text」没有滚进可视区；" + describeCards(text) +
-            "；该卡现有文字=${runCatching { cardText(summary) }.getOrElse { "(取不到)" }}")
+            "；目标节点=${target?.boundsInRoot}@${target?.id}；视口=${listViewport()}；" +
+            "列表节点=${rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true).fetchSemanticsNodes().map { "${it.boundsInRoot}@${it.id}" }}；" +
+            "可见id=${visibleIdRange()}；该卡现有文字=${runCatching { cardText(summary) }.getOrElse { "(取不到)" }}")
+    }
+
+    /** 这张卡节点区间里、指定文字的那个控件节点。 */
+    private fun cardButtonNode(text: String, range: Pair<Int, Int>): SemanticsNode? =
+        rule.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes()
+            .filter { it.id in range.first until range.second }
+            .minByOrNull { it.id }
+
+    /** 当前可见节点的 id 区间（空表示视口里没有任何可见节点）。 */
+    private fun visibleIdRange(): String {
+        val list = rule.onAllNodes(hasScrollToIndexAction(), useUnmergedTree = true)
+            .fetchSemanticsNodes().lastOrNull { it.boundsInRoot.height > 0f } ?: return "没有可见列表"
+        val visible = mutableListOf<Int>()
+        fun walk(node: SemanticsNode) {
+            if (node.boundsInRoot.height > 0f) visible += node.id
+            node.children.forEach { walk(it) }
+        }
+        walk(list)
+        return if (visible.isEmpty()) "空" else "${visible.min()}..${visible.max()}(${visible.size})"
+    }
+
+    /** 滚动步长：取视口高度的一部分，保证不会一步跨过目标节点。 */
+    private fun scrollStepPx(): Float {
+        val h = listViewport()?.height ?: 0f
+        return if (h > 0f) (h * 0.35f).coerceAtLeast(16f) else 120f
     }
 
     /** 取**这张卡自己的**按钮节点（合并树里按钮自带文字与点击动作）。 */
@@ -609,13 +645,15 @@ class AiUiComfortDeviceTest {
         }
         rule.waitForIdle()
         if (rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) return
+        // 逐步扫：步长取视口的一部分，避免一步跨过目标（低密度小屏上固定像素步长会跳掉整块内容）。
+        // 会话默认停在最下面，所以先往上扫，扫到顶再往下扫。
         var guard = 0
-        while (rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isEmpty() && guard++ < 15) {
-            scrollListsBy(400f)
+        while (rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isEmpty() && guard++ < 40) {
+            if (!scrollListsBy(-scrollStepPx())) break
         }
         guard = 0
-        while (rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isEmpty() && guard++ < 15) {
-            scrollListsBy(-400f)
+        while (rule.onAllNodesWithText(summary, useUnmergedTree = true).fetchSemanticsNodes().isEmpty() && guard++ < 40) {
+            if (!scrollListsBy(scrollStepPx())) break
         }
         assertTrue(
             "这条会话里找不到结果卡：$summary",
@@ -641,7 +679,14 @@ class AiUiComfortDeviceTest {
         interactionFor(disclosure).performClick()
         rule.waitForIdle()
         val marker = "操作编号 ${actionId.take(8)}"
-        assertTrue("卡片上显示的操作编号不是本轮这条记录（应为 $marker）", screenHasText(marker, substring = true))
+        if (!screenHasText(marker, substring = true)) {
+            shot("expand-mismatch")
+            fail(
+                "卡片上显示的操作编号不是本轮这条记录（应为 $marker）；" +
+                    "展开前节点=${disclosure.boundsInRoot}@${disclosure.id}；" +
+                    "屏幕文本=${screenText().take(1200)}"
+            )
+        }
     }
 
     // ------------------------------------------------------------------ 领域读回

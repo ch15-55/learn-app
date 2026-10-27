@@ -29,7 +29,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
@@ -135,6 +137,12 @@ fun AiChatScreen(
     }
     val keyboard = LocalSoftwareKeyboardController.current
     val scope = rememberCoroutineScope()
+    // 键盘弹起、或屏幕本身很矮（横屏）时，可用高度不够分：
+    // 这时固定区必须让位给输入框，否则大字号 + 长草稿会把输入框挤成 0 高，用户根本没法打字。
+    val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val shortScreen = LocalConfiguration.current.screenHeightDp < 400
+    val hideBanner = imeVisible || shortScreen
+    val hideAttachmentInfo = imeVisible
     fun send() {
         val id = sessionId ?: return
         if (attaching) { error = "图片正在添加，请完成后再发送"; return }
@@ -162,10 +170,11 @@ fun AiChatScreen(
                 vm.newChat(null, onReady = { sessionId = it; draftLoaded = false }, onError = { error = it })
             }) { Icon(Icons.Outlined.Add, "新对话") }
         }
-        if (!vm.hasAiKey()) {
+        if (!vm.hasAiKey() && !hideBanner) {
             Surface(color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                 Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("配置密钥后即可提问", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                    // 短文案：窄屏大字号下这句太长会折成两行，白白吃掉输入区的高度。
+                    Text("请先配置密钥", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                     TextButton(onOpenSettings) { Text("去设置") }
                 }
             }
@@ -185,38 +194,40 @@ fun AiChatScreen(
                 }
             }
         }
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            if (session == null || session.messages.isEmpty()) {
-                item {
-                    SurfaceCard {
-                        Text("今天想弄懂什么？", style = MaterialTheme.typography.titleLarge)
-                        Text("直接提问，或添加题目图片。", style = MaterialTheme.typography.bodyMedium)
-                        Text("回答仅供学习参考，不会改动你的学习记录。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // 消息列表与「回到底部」放在同一个 Box 里：按钮浮在列表底部，不额外占高度。
+        // 小屏 + 大字号时固定区每多一行都会把列表挤小，按钮浮层才能把高度留给消息。
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (session == null || session.messages.isEmpty()) {
+                    item {
+                        SurfaceCard {
+                            Text("今天想弄懂什么？", style = MaterialTheme.typography.titleLarge)
+                            Text("直接提问，或添加题目图片。图片会压缩，细小文字请核对。", style = MaterialTheme.typography.bodyMedium)
+                            Text("回答仅供学习参考；涉及记录的操作以你的要求和确认范围为准。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
+                items(session?.messages.orEmpty(), key = { it.id }) { message ->
+                    ChatBubble(vm, message, running = running && message.id == session?.running?.id,
+                        onRetry = { sessionId?.let { vm.retryChat(it, message.id) { err -> error = err } } },
+                        onOpenTask = { id -> captureReturnAnchor(); onOpenTask(id) },
+                        onOpenNote = { id -> captureReturnAnchor(); onOpenNote(id) },
+                        onOpenWrong = { id -> captureReturnAnchor(); onOpenWrong(id) },
+                        onOpenBookmark = { id -> captureReturnAnchor(); onOpenBookmark(id) },
+                        onOpenTimetable = onOpenTimetable,
+                        onOpenReminder = onOpenReminder, onOpenBackup = onOpenBackup,
+                        onOpenHistory = { historyShown = true })
+                }
             }
-            items(session?.messages.orEmpty(), key = { it.id }) { message ->
-                ChatBubble(vm, message, running = running && message.id == session?.running?.id,
-                    onRetry = { sessionId?.let { vm.retryChat(it, message.id) { err -> error = err } } },
-                    onOpenTask = { id -> captureReturnAnchor(); onOpenTask(id) },
-                    onOpenNote = { id -> captureReturnAnchor(); onOpenNote(id) },
-                    onOpenWrong = { id -> captureReturnAnchor(); onOpenWrong(id) },
-                    onOpenBookmark = { id -> captureReturnAnchor(); onOpenBookmark(id) },
-                    onOpenTimetable = onOpenTimetable,
-                    onOpenReminder = onOpenReminder, onOpenBackup = onOpenBackup,
-                    onOpenHistory = { historyShown = true })
-            }
-        }
-        Box(Modifier.fillMaxWidth()) {
             if (listState.canScrollForward) {
                 FilledTonalButton(
                     { follow = true; scope.launch { listState.animateScrollToItem((session?.messages?.size ?: 1) - 1) } },
-                    Modifier.align(Alignment.TopCenter)
+                    Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)
                 ) { Text("回到底部") }
             }
         }
@@ -232,8 +243,25 @@ fun AiChatScreen(
             Text("正在添加图片…", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
         }
         session?.draftAttachments?.takeIf { it.isNotEmpty() }?.let { attachments ->
-            Text("已添加 ${attachments.size}/${ChatLimits.MAX_ATTACHMENTS} 张，可多选", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // 键盘弹起时收起这两行：它们只是提示，信息在加图片时已经给过；
+            // 输入框必须优先拿到高度，否则大字号下根本没法打字。缩略图仍然留着。
+            if (!hideAttachmentInfo) {
+                Text("已添加 ${attachments.size}/${ChatLimits.MAX_ATTACHMENTS} 张，可多选", Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
+                // 费用与去向必须在发送前说清楚：单独一行，最多两行，正常字号下只占一行。
+                // 不能和附件挤在同一条横向滚动条里——说明比缩略图长，会把附件顶出屏幕看不见。
+                Text(
+                    "图片会发给 DeepSeek，可能产生费用",
+                    Modifier.padding(horizontal = 12.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2
+                )
+            }
+            Row(
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 attachments.forEach { attachment -> DraftAttachment(vm, sessionId ?: "", attachment, enabled = !attaching) }
             }
         }
@@ -354,15 +382,18 @@ private fun ChatBubble(
                     ChatMessage.RUNNING -> Text("等待回复…", style = MaterialTheme.typography.labelSmall)
                     ChatMessage.TRUNCATED -> {
                         Text("已截断 · 这不是完整回答", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-                        TextButton(onRetry) { Text("重试这次回答") }
+                        if (message.actionIds.isEmpty() && message.actionId.isBlank()) TextButton(onRetry) { Text("重试这次回答") }
+                        else Text("请先查看操作卡；需要继续时发送新问题。", style = MaterialTheme.typography.labelSmall)
                     }
                     ChatMessage.FAILED -> {
                         Text(message.error.ifBlank { AiErrors.message(message.errorKind) }, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-                        TextButton(onRetry) { Text("重试（不重复提问）") }
+                        if (message.actionIds.isEmpty() && message.actionId.isBlank()) TextButton(onRetry) { Text("重试（不重复提问）") }
+                        else Text("请先查看操作卡；需要继续时发送新问题。", style = MaterialTheme.typography.labelSmall)
                     }
                     ChatMessage.CANCELLED -> {
                         Text("已停止生成；服务端是否已执行/计费无法由客户端确认。", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        TextButton(onRetry) { Text("重新生成") }
+                        if (message.actionIds.isEmpty() && message.actionId.isBlank()) TextButton(onRetry) { Text("重新生成") }
+                        else Text("请先查看操作卡；需要继续时发送新问题。", style = MaterialTheme.typography.labelSmall)
                     }
                     ChatMessage.DONE -> {
                         if (!isUser && message.model.isNotBlank()) Text(message.model, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

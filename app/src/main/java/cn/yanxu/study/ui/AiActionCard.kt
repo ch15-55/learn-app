@@ -21,6 +21,7 @@ internal enum class CardEntityType { Task, Note, Wrong, Bookmark, Timetable, Rem
  * 预览类操作必须在这里确认；确认前没有任何业务数据被改动。
  */
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun AiActionCard(
     vm: StudyViewModel,
     actionId: String,
@@ -72,9 +73,12 @@ fun AiActionCard(
                     Text("操作编号 ${record.id.take(8)} · 来源：聊天助手 · 状态独立保存在本机", style = MaterialTheme.typography.labelSmall)
                 }
             }
-            Row(
+            // 按钮必须能换行：窄屏 + 大字号下「撤回 / 查看概念卡 / 操作记录」一行放不下，
+            // 不换行的话最后一个按钮会被挤出屏幕右边，用户永远点不到。
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(0.dp)
             ) {
                 when (record.status) {
                     AiActionRecord.PREVIEW, AiActionRecord.STALE -> {
