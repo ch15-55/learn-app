@@ -1,10 +1,19 @@
 # 研序版本号与提示词规则
 
-## 当前状态：2.0.31 / versionCode 74（未发布源码候选）
+## 当前状态：2.0.31 / versionCode 74（正式包）
 
-2026-10-27：AI 图片与操作可靠性修改；源码身份与正式包分开，尚未发布，不能继承下方正式包的测试或签名结论。具体测试和限制见 [本轮交接](requirements/ai-image-reliability-20261027/handoff.md)。
+2026-10-27：AI 图片与操作可靠性轮（图片发送/理解、OCR、课表提取、错题图分析、AI 授权与撤回边界）完成后推出本地正式包。同批只升这一次版本号。
 
-## 2.0.30 / versionCode 73（当前正式包）
+APK 来源 `c5f58a4c22a42a18dd47de403c54de8a4568b9f7`，20,776,274 字节，SHA-256 `bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3`。`dist/YanXu.apk` 与同字节兼容别名 `dist/YanXu-debug.apk` 已更新；2.0.25 基线包保留。
+包名 `cn.yanxu.study`、minSdk26、targetSdk36、非 debuggable；v2/v3 签名有效，证书 SHA-256 `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9`，沿用旧签名。
+
+本轮 JVM **102/102 类、796/796 例**，失败/错误/跳过 0（按本轮 JUnit XML 复算：102 份、796 例）；lint **0 错误、38 警告、2 提示**。同一 release APK 上 API33 合成模拟器设备套件 **2/2 份、35/35 例**（图片与授权 34、覆盖升级读回 1）。原产品输入 220/220 文件与来源提交一致。
+
+覆盖升级：API33 合成模拟器 `yanxu-ai-release-20261027`，正式 2.0.30 → 本包；升级段不卸载、不清库，firstInstallTime 前后均为 `2026-10-27 09:40:00`。任务、笔记草稿、书签、小测绑定、试卷草稿、小测成绩 6 类加缺草稿反例逐项读回，**7/7 项检查**，装机摘要一致。发行门禁 `tools/package_validation.py --check-only` ok=true、problems=0。
+
+真机、Android16、TalkBack、**真实模型调用**、七天观察、性能 p50/p95 及覆盖升级 A/B/C 各3次未验；模拟器结果不写成真机通过。未创建 GitHub Release 或 Tag。完整边界和失败过程见[发行交接](requirements/ai-apk-release-20261027/handoff.md)与[AI 图片轮交接](requirements/ai-image-reliability-20261027/handoff.md)。
+
+## 2.0.30 / versionCode 73（上一正式包）
 
 2026-10-26：按用户本轮“推出下一轮 APK”指令更新本地正式包。修复大字号窄任务卡时长被挤掉；汇总 PDF 视区/返回保存/长标题按钮、桌面卡片连续点击及异常输入修复。同批只升这一次版本。
 

@@ -4,24 +4,22 @@
 
 ## 当前版本
 
-**2.0.30 / versionCode 73**，2026-10-26 本地正式包：大字号窄任务卡时长保持可见；包含 PDF 视区、返回保存、长标题按钮、桌面卡片连续点击和异常输入修复。本轮验证设备为 API33 合成模拟器，真机未验。
-
-未发布源码：2.0.31 / versionCode 74，AI 图片与操作可靠性修改，测试及限制见[本轮交接](requirements/ai-image-reliability-20261027/handoff.md)。
-上一正式包 2.0.29，版本身份以[VERSIONING.md](VERSIONING.md)与[发行清单](dist/manifest.json)为准。
+**2.0.31 / versionCode 74**，2026-10-27 本地正式包：AI 助手图片发送与理解、OCR 与课表图片提取、错题图分析的可靠性修复，AI 修改学习数据的授权与撤回边界收紧。图片发送前明示会发给 DeepSeek 并可能计费。本轮验证设备为 API33 合成模拟器，真机与真实模型调用未验。
+上一正式包 2.0.30，版本身份以[VERSIONING.md](VERSIONING.md)与[发行清单](dist/manifest.json)为准。
 
 | 项目 | 当前交付 |
 |---|---|
-| 安装包 | [dist/YanXu.apk](dist/YanXu.apk)，Release，20,759,894 字节 |
-| 来源 | `74978fecd09848373808d67968377e3014240f90`；release 输入 220/220 文件一致；设备测试定位补修见 provenance |
+| 安装包 | [dist/YanXu.apk](dist/YanXu.apk)，Release，20,776,274 字节 |
+| 来源 | `c5f58a4c22a42a18dd47de403c54de8a4568b9f7`；release 输入 220/220 文件一致 |
 | 基线 | 保留[2.0.25安装包](dist/YanXu-2.0.25.apk)，原 SHA 与历史来源不变 |
 | 最低系统 | API26；targetSdk36 |
-| 验证 | JVM 101/101 类、771/771 例；模拟器 4/4 套件、7/7 例；覆盖升级 9/9 项 |
-| 证据 | [本轮交接](requirements/ui-release-20261026/handoff.md)、[发行证据](dist/validation/2.0.30/) |
+| 验证 | JVM 102/102 类、796/796 例；模拟器 2/2 套件、35/35 例；覆盖升级 7/7 项 |
+| 证据 | [发行交接](requirements/ai-apk-release-20261027/handoff.md)、[发行证据](dist/validation/2.0.31/)、[AI 图片轮交接](requirements/ai-image-reliability-20261027/handoff.md) |
 
 安装包 SHA-256：
 
 ```text
-e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d
+bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3
 ```
 
 APK 未上传 Git，上述安装包链接用于本地交付。`dist/YanXu-debug.apk` 为同字节 Release 兼容别名。
