@@ -13,11 +13,20 @@ object BackupPaths {
 
     fun isSafeEntry(name: String): Boolean =
         name == "data.json" || name == "checksums.json" || name == "preferences.json" ||
-            name == "safety-incomplete.json" ||
+            name == "safety-incomplete.json" || name == SAFETY_INTERNAL_ENTRY ||
             Regex("evidence/[A-Za-z0-9_.-]{1,120}").matches(name) ||
             Regex("pdf-materials/[A-Za-z0-9_.-]{1,120}").matches(name) ||
             Regex("chat-files/[A-Za-z0-9_.-]{1,120}").matches(name)
 }
+
+/**
+ * 内部安全副本自带的应用标记条目。外部 ZIP 即使改名放进同一目录也不带它，
+ * 因此内部容量例外不凭文件名判定（协议 §1.3）。
+ */
+const val SAFETY_INTERNAL_ENTRY = "safety-internal.json"
+
+/** 安全副本未完成产物后缀：带它就不是可恢复副本，不出现在恢复入口列表。 */
+const val SAFETY_PART_SUFFIX = ".part"
 
 /** 备份不能沿用界面读取辅助记录时的空值回退，否则坏描述会隐去附件引用。 */
 internal fun parsePdfBackupRecords(description: String): List<PdfMaterial> = try {

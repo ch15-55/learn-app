@@ -30,7 +30,9 @@ class BackupLimitsTest {
         assertThrows(IllegalArgumentException::class.java){BackupLimits.checkTotal(legalCurrent)}
         BackupLimits.checkTotal(legalCurrent,privateSafety=true)
         assertEquals(512L*1024*1024,BackupLimits.MAX_TOTAL_BYTES)
-        assertEquals(BackupLimits.MAX_ATTACHMENTS*BackupLimits.MAX_ATTACHMENT_BYTES+4*BackupLimits.MAX_METADATA_BYTES,BackupLimits.MAX_SAFETY_TOTAL_BYTES)
+        // 内部上限必须能由公开常量复算，且等于导入侧可达的合法档案规模加元数据余量。
+        assertEquals(PdfLimits.MAX_MATERIALS*BackupLimits.MAX_ATTACHMENT_BYTES+4*BackupLimits.MAX_METADATA_BYTES,BackupLimits.MAX_SAFETY_TOTAL_BYTES)
+        assertEquals(100L*200*1024*1024+4L*32*1024*1024,BackupLimits.MAX_SAFETY_TOTAL_BYTES)
     }
 
     @Test fun privateSafetyStillHasFiniteTotalAndUnchangedIndividualLimits() {
@@ -39,6 +41,17 @@ class BackupLimitsTest {
         assertThrows(IllegalArgumentException::class.java){BackupLimits.checkTotal(-1,privateSafety=true)}
         assertThrows(IllegalArgumentException::class.java){BackupLimits.checkEntry("pdf-materials/a.pdf",BackupLimits.MAX_ATTACHMENT_BYTES+1)}
         assertThrows(IllegalArgumentException::class.java){BackupLimits.checkEntry("data.json",BackupLimits.MAX_METADATA_BYTES+1)}
+    }
+
+    @Test fun spaceShortageIsRejectedBeforeAnyReplacementAndSaysWhichSideIsShort() {
+        BackupLimits.checkFreeSpace(100L,100L)
+        BackupLimits.checkFreeSpace(100L,101L)
+        val error=assertThrows(IllegalArgumentException::class.java){BackupLimits.checkFreeSpace(200L,100L)}
+        val message=error.message.orEmpty()
+        assertTrue("Message must state space is short: $message",message.contains("空间不足"))
+        assertTrue("Message must state the required side: $message",message.contains("需要"))
+        assertTrue("Message must state the available side: $message",message.contains("可用"))
+        assertTrue("Message must state the original data is untouched: $message",message.contains("原档案没有改动"))
     }
 
     @Test fun streamingDigestHasPositiveNegativeAndCancellationControls() {

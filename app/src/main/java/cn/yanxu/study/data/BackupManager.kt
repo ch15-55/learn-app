@@ -127,7 +127,7 @@ class BackupManager(private val repo: Repository) {
     }
 
     /** 安全副本与外部备份共用流式写入、单项和数量校验；私有安全档总量另按现有单项上界约束，绝不把大附件读进一个 ByteArray。 */
-    private suspend fun writeArchive(file: File, s: StudySnapshot, files: List<Pair<String,File>>, missing: List<String> = emptyList(), privateSafety: Boolean = false) {
+    private suspend fun writeArchive(file: File, s: StudySnapshot, files: List<Pair<String,File>>, missing: List<String> = emptyList(), privateSafety: Boolean = false, sequence: Long = 0L) {
         val active=currentCoroutineContext()
         val bundle=BackupBundle(exportedAt=System.currentTimeMillis(),data=s)
         val hashes=JsonObject()
@@ -137,7 +137,8 @@ class BackupManager(private val repo: Repository) {
         files.forEach{(name,source)->require(backupEntryAllowed(name)){"无效附件路径：$name"};BackupLimits.checkEntry(name,source.length())}
         BackupLimits.checkEntry("data.json",data.size.toLong())
         BackupLimits.checkEntry("preferences.json",preferences.size.toLong())
-        BackupLimits.checkTotal(data.size.toLong()+preferences.size+files.sumOf{it.second.length()},privateSafety)
+        val totalBytes=data.size.toLong()+preferences.size+files.sumOf{it.second.length()}
+        BackupLimits.checkTotal(totalBytes,privateSafety)
         require(files.size+3+(if(missing.isEmpty())0 else 1)<=BackupLimits.MAX_ENTRIES){"备份文件数量超限"}
         file.outputStream().use { stream -> ZipOutputStream(stream).use { zip ->
             var written=0L
@@ -155,6 +156,8 @@ class BackupManager(private val repo: Repository) {
             }
             put("data.json",data)
             put("preferences.json",preferences)
+            // 内部安全副本写入自己的标记条目：内部容量例外按内容判定，不凭文件名（协议 §1.3）。
+            if(privateSafety)put(SAFETY_INTERNAL_ENTRY,safetyInternalMarker(totalBytes,sequence).toByteArray(Charsets.UTF_8))
             files.forEach{(name,source)->putFile(name,source)}
             if(missing.isNotEmpty())put("safety-incomplete.json",JsonObject().apply{
                 addProperty("format","yanxu-safety-incomplete");addProperty("complete",false)
@@ -165,6 +168,15 @@ class BackupManager(private val repo: Repository) {
             active.ensureActive();zip.putNextEntry(ZipEntry("checksums.json"));zip.write(manifest);zip.closeEntry()
         } }
     }
+
+    /** 应用自己写的内部标记：格式标记、本轮唯一 ID、单调序号与声明的未压缩总量。外部包无法凭改名伪造。 */
+    private fun safetyInternalMarker(totalBytes: Long, sequence: Long): String = JsonObject().apply{
+        addProperty("format","yanxu-safety-internal")
+        addProperty("version",1)
+        addProperty("id",UUID.randomUUID().toString())
+        addProperty("sequence",sequence)
+        addProperty("totalBytes",totalBytes)
+    }.toString()
 
     private fun destinationBytes(uri: Uri): Long = backupDestinationBytes {
         repo.context.contentResolver.openInputStream(uri)
@@ -253,9 +265,39 @@ class BackupManager(private val repo: Repository) {
         return parent.canonicalPath==repo.context.filesDir.canonicalPath && file.name.startsWith("before-restore-") && file.name.endsWith(".zip")
     }
 
-    suspend fun preview(uri: Uri): RestorePreview {
+    /**
+     * 内部安全副本的容量例外按**包内应用自己写的标记**判定，不凭文件名（协议 §1.3）。
+     * 外部 ZIP 即使改名放进同一目录、即使伪造同名，都拿不到内部上限。
+     */
+    private fun validInternalMarker(stage: File): Boolean {
+        val marker=File(stage,SAFETY_INTERNAL_ENTRY)
+        if(!marker.isFile)return false
+        return runCatching {
+            val obj=JsonParser.parseString(marker.readText()).asJsonObject
+            obj.get("format")?.asString=="yanxu-safety-internal" && obj.get("version")?.asInt==1 && !obj.get("id")?.asString.isNullOrBlank()
+        }.getOrDefault(false)
+    }
+
+    /**
+     * 只读中央目录判断包内有没有应用自己写的内部标记，不解压任何内容。
+     * 判定在解压之前完成，因此解压期的总量上限一开始就是对的。
+     */
+    private fun hasInternalMarker(file: File): Boolean = runCatching {
+        java.util.zip.ZipFile(file).use { zip ->
+            val entry=zip.getEntry(SAFETY_INTERNAL_ENTRY) ?: return@use false
+            val text=zip.getInputStream(entry).use { input -> input.readBytes().toString(Charsets.UTF_8) }
+            val obj=JsonParser.parseString(text).asJsonObject
+            obj.get("format")?.asString=="yanxu-safety-internal" && obj.get("version")?.asInt==1 && !obj.get("id")?.asString.isNullOrBlank()
+        }
+    }.getOrDefault(false)
+
+    suspend fun preview(uri: Uri, privateTrust: Boolean = false): RestorePreview {
         val active=currentCoroutineContext()
-        val trustedLegacy=internalBeforeRestore(uri)
+        // 位置信任：只有应用私有目录里的 before-restore 压缩包才是"内部来源"。
+        // 容量例外还要再叠加包内标记，不能只凭文件名（协议 §1.3）。
+        val inPrivateDir=privateTrust||internalBeforeRestore(uri)
+        val sourceFile=if(uri.scheme=="file")uri.path?.let{File(it)} else null
+        val internalMarked=inPrivateDir && sourceFile?.let{hasInternalMarker(it)}==true
         val stage=File(repo.context.cacheDir,"restore-${UUID.randomUUID()}").apply { mkdirs() }
         try {
             val seen=mutableSetOf<String>(); var total=0L;var attachments=0
@@ -264,7 +306,7 @@ class BackupManager(private val repo: Repository) {
                     val entry=zip.nextEntry ?: break
                     active.ensureActive()
                     require(!entry.isDirectory && seen.add(entry.name) && seen.size<=BackupLimits.MAX_ENTRIES) { "备份包含重复条目或过多文件" }
-                    if(entry.name=="incomplete.json")require(trustedLegacy){"备份包含不安全路径"}
+                    if(entry.name=="incomplete.json")require(inPrivateDir){"备份包含不安全路径"}
                     else require(backupEntryAllowed(entry.name)) { "备份包含不安全路径" }
                     if(entry.name.startsWith("evidence/") || entry.name.startsWith(BackupPaths.PDF_PREFIX) || entry.name.startsWith(BackupPaths.CHAT_PREFIX)) {
                         attachments++
@@ -276,7 +318,7 @@ class BackupManager(private val repo: Repository) {
                     dest.outputStream().use { out ->
                         val buffer=ByteArray(16384); var entryBytes=0L
                         while(true) { active.ensureActive();val n=zip.read(buffer); if(n<0)break; total+=n; entryBytes+=n
-                            BackupLimits.checkTotal(total,privateSafety=trustedLegacy);BackupLimits.checkEntry(entry.name,entryBytes);out.write(buffer,0,n) }
+                            BackupLimits.checkTotal(total,privateSafety=internalMarked);BackupLimits.checkEntry(entry.name,entryBytes);out.write(buffer,0,n) }
                     }
                     zip.closeEntry()
                 }
@@ -286,10 +328,10 @@ class BackupManager(private val repo: Repository) {
                 val sums=JsonParser.parseString(checksumFile.readText()).asJsonObject
                 require(sums.keySet()==seen.minus("checksums.json")) { "备份校验清单不完整" }
                 sums.entrySet().forEach { (name,hash) -> require(BackupLimits.sha256(File(stage,name)){active.ensureActive()}==hash.asString) { "备份损坏：$name" } }
-            } else require(trustedLegacy){"备份校验清单不完整"}
+            } else require(inPrivateDir){"备份校验清单不完整"}
             val bundle=repo.gson.fromJson(File(stage,"data.json").readText(),BackupBundle::class.java)
             require(bundle.format=="yanxu-backup" && bundle.version==1) { "不兼容的备份版本" }
-            if(trustedLegacy)BackupRules.validateSafety(bundle.data) else validate(bundle.data)
+            if(inPrivateDir)BackupRules.validateSafety(bundle.data) else validate(bundle.data)
             File(stage,"preferences.json").takeIf{it.exists()}?.let{repo.validatePreferences(it.readText())}
             val markerFile=File(stage,"safety-incomplete.json")
             val legacyMarker=File(stage,"incomplete.json")
@@ -299,7 +341,7 @@ class BackupManager(private val repo: Repository) {
                     require(marker.get("format")?.asString=="yanxu-safety-incomplete"){"缺损副本标记无法读取"}
                     marker.getAsJsonArray("missing")?.map{it.asString}.orEmpty()
                 }
-                trustedLegacy && legacyMarker.isFile -> {
+                inPrivateDir && legacyMarker.isFile -> {
                     val marker=JsonParser.parseString(legacyMarker.readText()).asJsonObject
                     marker.getAsJsonArray("missing")?.map{it.asString}.orEmpty()
                 }
@@ -333,8 +375,14 @@ class BackupManager(private val repo: Repository) {
 
     internal fun validate(s: StudySnapshot) = BackupRules.validate(s)
 
-    /** 完整安全副本与外部备份同一格式，可被恢复入口直接读取。缺损副本单独标记，并写明缺哪些附件。 */
-    private suspend fun exportSafety(file: File) {
+    /**
+     * 完整安全副本与外部备份同一格式，可被恢复入口直接读取。缺损副本单独标记，并写明缺哪些附件。
+     *
+     * 未完成产物先写 `.part`，写完并自检通过后才改名成正式 `.zip`（协议 §3.2）：
+     * 半截 ZIP 不会被当成可恢复副本出现在恢复入口里。
+     * 写之前先按实际附件长度预检可用空间，空间不足在替换当前档案之前明确失败（协议 §2）。
+     */
+    private suspend fun exportSafety(file: File, sequence: Long) {
         val s=repo.snapshot()
         val evidenceNames=(s.images.map{it.fileName}+s.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
             .map{name->"evidence/$name" to File(repo.evidenceDir,name)}
@@ -343,10 +391,21 @@ class BackupManager(private val repo: Repository) {
         val names=evidenceNames+pdfNames+chatNames
         val readable=names.mapNotNull{(archive,source)->source.takeIf{it.isFile && source.name==File(archive).name}?.let{archive to it}}
         val missing=names.map{it.first}.filter{archive->readable.none{it.first==archive}}
+        val part=File(file.parentFile,file.name+SAFETY_PART_SUFFIX)
         try {
-            writeArchive(file,s,readable,missing,privateSafety=true)
-            discard(preview(Uri.fromFile(file)))
-        } catch(e:Exception) {file.delete();throw e}
+            val attachmentBytes=readable.sumOf{it.second.length()}
+            val available=file.parentFile?.usableSpace?:0L
+            BackupLimits.checkFreeSpace(attachmentBytes+4*BackupLimits.MAX_METADATA_BYTES,available)
+            writeArchive(part,s,readable,missing,privateSafety=true,sequence=sequence)
+            // 自检读的是还没改名的 .part，用私有信任读回；改名前它已经带上内部标记。
+            discard(preview(Uri.fromFile(part),privateTrust=true))
+            require(part.renameTo(file)){"恢复前安全副本改名失败：${file.name}"}
+        } catch(e:Exception) {part.delete();throw e}
+    }
+
+    /** 只清理本应用自己命名的未完成安全副本残留；不做全目录清理。 */
+    private fun cleanSafetyPartials() {
+        repo.context.filesDir.listFiles()?.filter{it.isFile && it.name.startsWith("before-restore-") && it.name.endsWith(".zip$SAFETY_PART_SUFFIX")}?.forEach{it.delete()}
     }
 
     /** 恢复偏好后同步真实后台调度：提醒开关/小时与顺延任务都必须按最终偏好重建。 */
@@ -365,12 +424,16 @@ class BackupManager(private val repo: Repository) {
         var oldPreferences:String?=null
         var committed=false
         var operationSafety:File?=null
+        var rollbackFailed=false
         try {
+            // 上一次被中断留下的未完成产物不是可恢复副本，先清掉再开始（协议 §3.2）。
+            cleanSafetyPartials()
             oldPreferences=repo.exportPreferences()
             // Keep a local safety backup before replacing any existing records.
-            val safety=File(repo.context.filesDir,"before-restore-${System.currentTimeMillis()}-${UUID.randomUUID()}.zip")
+            val sequence=SafetySequence(repo.context).next()
+            val safety=File(repo.context.filesDir,BackupSafetyPolicy.fileName(sequence,System.currentTimeMillis(),UUID.randomUUID().toString()))
             operationSafety=safety
-            exportSafety(safety)
+            exportSafety(safety,sequence)
             val omitted=preview.omittedAttachments.toSet()
             val raw=preview.bundle.data
             val evidence=(raw.images.map{it.fileName}+raw.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
@@ -436,22 +499,40 @@ class BackupManager(private val repo: Repository) {
             pdfDir.listFiles()?.filter{it.isFile && it.extension=="pdf" && it.name !in referencedPdf}?.forEach{it.delete()}
             val referencedChat=s.chatAttachmentNames().toSet()
             chatDir.listFiles()?.filter{it.isFile && it.name !in referencedChat}?.forEach{it.delete()}
-            backupRetentionRemovals(repo.context.filesDir.listFiles().orEmpty().filter{it.name.startsWith("before-restore-") && it.extension=="zip"},safety).forEach{it.delete()}
+            // 已提交：保留本轮副本，更早的按约定收敛（协议 §3.4）。
+            convergeSafetyCopies(safety)
             discard(preview)
         } catch(e: Exception) {
             if(!committed)try {
                 withContext(NonCancellable){created.forEach{it.delete()};oldPreferences?.let{repo.restorePreferences(it);resyncSchedules()}}
-            } catch(rollback:Exception) {e.addSuppressed(rollback)}
-            if(!committed)try {
+            } catch(rollback:Exception) { rollbackFailed=true; e.addSuppressed(rollback) }
+            if(!committed&&!rollbackFailed)try {
                 withContext(NonCancellable){operationSafety?.let{file->
                     if(file.exists())check(file.delete()){"本次恢复未提交，安全副本清理失败：${file.name}"}
                 }}
             } catch(cleanup:Exception) {e.addSuppressed(cleanup)}
+            // 回滚失败时本轮安全副本是唯一的恢复依据，必须保留，并说明它在哪里（协议 §3.4）。
+            if(rollbackFailed)runCatching { convergeSafetyCopies(operationSafety) }
             // 恢复失败也要释放预览暂存：里面是全部附件的解压副本。
             // 应用的缓存清理只删可重建缓存、明确保留 restore-*，不释放就会一直堆在应用缓存里。
             runCatching { discard(preview) }
+            if(rollbackFailed)throw IllegalStateException(
+                "恢复失败且回滚未完成：恢复前安全副本 ${operationSafety?.name} 已保留在应用私有目录，可用它恢复原档案。原错误：${e.message}",e)
             throw e
         }
+    }
+
+    /**
+     * 有效安全副本按约定数量收敛：本轮副本永远保留，其余按序号降序补到上限。
+     * 序号取自副本自己的名字，不看文件时间，因此时钟回拨或文件时间异常不会挤掉本轮有效副本。
+     * 只处理应用私有目录里本应用命名的安全副本，不做全目录清理（协议 §3.4、§3.5）。
+     */
+    private fun convergeSafetyCopies(current: File?) {
+        val copies=repo.context.filesDir.listFiles().orEmpty()
+            .filter{it.isFile && it.name.startsWith("before-restore-") && it.name.endsWith(".zip")}
+            .map{file->BackupSafetyPolicy.Copy(file,BackupSafetyPolicy.sequenceOf(file.name)?:0L)}
+        val kept=BackupSafetyPolicy.selectRetained(copies,current)
+        copies.filterNot{candidate->kept.any{it.file==candidate.file}}.forEach{it.file.delete()}
     }
 
     suspend fun exportProgress(uri: Uri) {
