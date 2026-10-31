@@ -128,4 +128,20 @@ class MaterialSearchTest {
         assertNull("文字资料没有 nodeId，不能猜节点", hit.nodeId)
         assertEquals(7, hit.page)
     }
+
+    @Test fun explicitPdfPageMetadataWinsOverBodyPageMarkers() {
+        val examples = listOf(
+            Triple("[p2]\n关键词", 7, 7),
+            Triple("第2页\n关键词", 7, 7),
+            Triple("[p90]\n旧文字\n第 2 页\n关键词", 0, 2)
+        )
+        examples.forEachIndexed { index, (text, savedPage, expectedPage) ->
+            val hit = withText(TextMaterial(
+                "ocr-body-$index", "合成单页文字", text,
+                taskId = "task-ocr", pdfId = "pdf-source", page = savedPage
+            )).searchMaterials("关键词").hits.single()
+            assertEquals("pdf-source", hit.pdfId)
+            assertEquals("OCR source page case $index", expectedPage, hit.page)
+        }
+    }
 }
