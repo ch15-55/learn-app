@@ -1,8 +1,47 @@
 {
-  "status": "logic_fixed_integration_and_device_pending",
-  "baselineProductionCommit": "ccb0f77ae8eed21e4ace4ec10dfa85e6beb2d215",
-  "baselineApkSha256": "ade684f607dd5a0147b994596a982d508337fc3d2d17bdc92d64ae00632fe4c4",
-  "baselineTestApkSha256": "f70a519447d6633da4f6ea49b67ac61ab0dc227b8e12290988a8e6309a1b3e96",
+  "status": "tested_snapshot_not_published_worktree_drift_excluded",
+  "snapshotMode": true,
+  "workingTreeDrift": [
+    {
+      "path": "app/src/main/java/cn/yanxu/study/data/BackupAttachments.kt",
+      "testedRawSha256": "582ef67d75bc8cd6f900e06ec20f7de5342c800990b888e94b03cee60bfb4c0d",
+      "workingTreeRawSha256": "f4f27e4dcb5bbebb1ad677460fa2d6e1fbe1216fd581257c2f03c5f6a8304c40",
+      "includedInDelivery": false
+    },
+    {
+      "path": "app/src/main/java/cn/yanxu/study/data/BackupLimits.kt",
+      "testedRawSha256": "2a74f1bbb9b23f4dbaa39e7970c8999f12da4810f3604e0cd7a877e3b20f9524",
+      "workingTreeRawSha256": "6e5b82e24d32403f4cc9db8f5b087e978657b1173e5aa1efce91ab2f74d95eff",
+      "includedInDelivery": false
+    },
+    {
+      "path": "app/src/main/java/cn/yanxu/study/data/BackupManager.kt",
+      "testedRawSha256": "516fd5279e2645ddf7c2c7019e950945d70a0a0820ee09ee7403cf29a6017795",
+      "workingTreeRawSha256": "e1f0732e52d9e1a6a22b091d13c070e8de11d01c34d16b9be0d63190027a7c65",
+      "includedInDelivery": false
+    }
+  ],
+  "workingTreeLiteralInputMatches": 216,
+  "workingTreeInputExpected": 219,
+  "branch": "task/reliability-20261031",
+  "productSourceCommit": "2e60567c5b4990ec8d3c6c80f6aff5bf38d266a3",
+  "deviceTestSourceCommit": "2e60567c5b4990ec8d3c6c80f6aff5bf38d266a3",
+  "versionName": "2.0.32",
+  "versionCode": 75,
+  "apkSha256": "e6be746b4ad2bfbae73ebbd2c257f9dd9d10581d0b2c41712dbd97c436c2389e",
+  "apkBytes": 20794039,
+  "testApkSha256": "46f1b93b792295dc7ca116e46a19d2622362323aa71f33f247769e1ac37d0548",
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+  "sourceInputs": {
+    "read": 219,
+    "expected": 219,
+    "omitted": 0
+  },
+  "assets": {
+    "read": 9,
+    "expected": 9,
+    "omitted": 0
+  },
   "beforeJvm": {
     "read": 39,
     "expected": 39,
@@ -13,62 +52,40 @@
     "classesRead": 7,
     "classesExpected": 7
   },
-  "beforeJvmFailures": [
-    {
-      "class": "cn.yanxu.study.data.BackupAttachmentsTest",
-      "test": "corruptPdfRecordsFailBeforeAnyReferenceRewrite",
-      "type": "java.lang.AssertionError",
-      "message": "java.lang.AssertionError: Must not keep invalid raw metadata: {broken: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown"
-    },
-    {
-      "class": "cn.yanxu.study.data.BackupSafetyRulesTest",
-      "test": "malformedPdfDescriptionCannotDisappearDuringBackupValidation",
-      "type": "java.lang.AssertionError",
-      "message": "java.lang.AssertionError: Corrupt PDF metadata must be rejected: {broken: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown"
-    },
-    {
-      "class": "cn.yanxu.study.engine.MaterialSearchTest",
-      "test": "pageResetsAndAbsentOrInvalidMarkersStayHonest",
-      "type": "java.lang.AssertionError",
-      "message": "java.lang.AssertionError: page boundary case 3 expected:<7> but was:<0>"
-    },
-    {
-      "class": "cn.yanxu.study.engine.MaterialSearchTest",
-      "test": "unicodeCaseMappingKeepsOriginalTextCoordinates",
-      "type": "java.lang.StringIndexOutOfBoundsException",
-      "message": "java.lang.StringIndexOutOfBoundsException: begin 160, end 108, length 108"
-    },
-    {
-      "class": "cn.yanxu.study.engine.MaterialSearchTest",
-      "test": "mixedMarkersChooseNearestPrecedingPosition",
-      "type": "java.lang.AssertionError",
-      "message": "java.lang.AssertionError: mixed marker case 0 expected:<2> but was:<90>"
-    },
-    {
-      "class": "cn.yanxu.study.engine.MaterialSearchTest",
-      "test": "explicitPdfPageMetadataPreservesSourceIdentityWithoutMarker",
-      "type": "java.lang.AssertionError",
-      "message": "java.lang.AssertionError: expected:<7> but was:<null>"
-    },
-    {
-      "class": "cn.yanxu.study.engine.ReminderPolicyTest",
-      "test": "fullFourteenDayWindowReturnsARecheckWithoutReminderMessage",
-      "type": "java.lang.AssertionError",
-      "message": "java.lang.AssertionError: 必须明确14天内未找到空档：避开了上课与静默时段，顺延到 07:00。系统后台限制可能让实际送达更晚。"
-    },
-    {
-      "class": "cn.yanxu.study.engine.ReminderPolicyTest",
-      "test": "reminderFollowsAllBufferedCoursesWithinOneDay",
-      "type": "java.lang.AssertionError",
-      "message": "java.lang.AssertionError: expected:<2026-10-19T11:45> but was:<2026-10-19T11:30>"
-    },
-    {
-      "class": "cn.yanxu.study.engine.ReminderPolicyTest",
-      "test": "ignoringSchoolCoursesStillAvoidsPersonalBlocks",
-      "type": "java.lang.AssertionError",
-      "message": "java.lang.AssertionError: expected:<2026-10-19T20:15> but was:<2026-10-19T19:00>"
-    }
-  ],
+  "supplementalCBefore": {
+    "read": 12,
+    "expected": 12,
+    "omitted": 0,
+    "passed": 11,
+    "failed": 1,
+    "skipped": 0,
+    "classesRead": 1,
+    "classesExpected": 1
+  },
+  "afterTargetedJvm": {
+    "read": 42,
+    "expected": 42,
+    "omitted": 0,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "classesRead": 7,
+    "classesExpected": 7
+  },
+  "fullJvm": {
+    "read": 819,
+    "expected": 819,
+    "omitted": 0,
+    "passed": 819,
+    "failed": 0,
+    "skipped": 0,
+    "classesRead": 107,
+    "classesExpected": 107
+  },
+  "lint": {
+    "Warning": 50,
+    "Hint": 2
+  },
   "beforeApi33": {
     "read": 4,
     "expected": 4,
@@ -77,33 +94,396 @@
     "failed": 4,
     "skipped": 0
   },
-  "beforeApi33Failures": [
-    {
-      "test": "transactionFailureRollsBackRecordsPreferencesAndNewFiles",
-      "stackFirstLine": "java.lang.AssertionError: D2 failed restore must reclaim only this operation's safety expected:<[before-restore-prior-48c25ec2-6cf1-4168-adb4-b0768dd95400.zip]> but was:<[before-restore-prior-48c25ec2-6cf1-4168-adb4-b0768dd95400.zip, before-restore-1793428609715.zip]>"
+  "afterApi33": {
+    "groups": {
+      "large": {
+        "read": 7,
+        "expected": 7,
+        "omitted": 0,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup": {
+        "read": 7,
+        "expected": 7,
+        "omitted": 0,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup-ui": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup-large": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup-land": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "pdf": {
+        "read": 3,
+        "expected": 3,
+        "omitted": 0,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "upgrade": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "restart": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
     },
-    {
-      "test": "malformedPdfMetadataWithValidChecksumsCannotChangeTheDatabase",
-      "stackFirstLine": "java.lang.AssertionError: D3 valid checksum cannot authorize corrupt PDF metadata: {broken"
-    },
-    {
-      "test": "cancellationDuringImportExportPreviewAndRestoreCleansOnlyStaging",
-      "stackFirstLine": "java.lang.AssertionError: D2 cancel after completed safety must reclaim its archive expected:<[]> but was:<[before-restore-1793428619762.zip]>"
-    },
-    {
-      "test": "restoreSmallArchiveFromOver512MiBStateKeepsCompletePrivateSafety",
-      "stackFirstLine": "java.lang.IllegalArgumentException: 备份解压总量超过 512MiB 上限"
-    }
-  ],
-  "notInherited": "Old 2.0.32 candidate f8e2d60... validation is historical; this baseline was rebuilt and verified by its actual installed digest.",
-  "intermediateTargetedJvm": {
-    "read": 41,
-    "expected": 41,
+    "read": 27,
+    "expected": 27,
     "omitted": 0,
-    "passed": 41,
+    "passed": 27,
     "failed": 0,
-    "skipped": 0,
-    "classesRead": 7,
-    "classesExpected": 7
-  }
+    "skipped": 0
+  },
+  "afterApi36": {
+    "groups": {
+      "large": {
+        "read": 7,
+        "expected": 7,
+        "omitted": 0,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup": {
+        "read": 7,
+        "expected": 7,
+        "omitted": 0,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup-ui": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "pdf": {
+        "read": 3,
+        "expected": 3,
+        "omitted": 0,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "read": 19,
+    "expected": 19,
+    "omitted": 0,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0
+  },
+  "backupProofs": {
+    "33": {
+      "d1": {
+        "currentPdfBytes": 566231046,
+        "readHashRecords": 9,
+        "expectedHashRecords": 9,
+        "omitted": 0,
+        "sourceSafetyAndRecoveredIdentical": true,
+        "hashes": {
+          "75c8631f-a70b-45a8-ab70-db038528f2a8": [
+            188743681,
+            "52a328ddf974beb5fa0072c51ad3c6800a4d2c10556e7ebeb0a9594e3a40947b"
+          ],
+          "44ee9340-05ea-4195-b1fe-a977aff1dd8f": [
+            188743682,
+            "78f7efa3a30cc4b7ba8ef9ce16811af725da86623e16f8303888946131d5cdac"
+          ],
+          "facef7b2-2f89-4bcd-856a-a7db117be07b": [
+            188743683,
+            "b0d85c32174017782fadeee32549d6be013e522d1da4b68a42b1930d2a27860f"
+          ]
+        },
+        "copiedExternalSafetyRejected": true
+      },
+      "d2": {
+        "failedRestores": 3,
+        "priorArchivePreserved": true,
+        "lateCancelReclaimedSafety": true,
+        "allCancelPhases": 4
+      },
+      "d3": {
+        "read": 4,
+        "expected": 4,
+        "omitted": 0,
+        "validChecksumMalformedRecordsRejected": [
+          "{broken",
+          "null",
+          "{}",
+          "[null]"
+        ]
+      },
+      "pdfCapacityRoundTrips": [
+        {
+          "bytes": 33554431,
+          "sha256": "42454c8a6f0e1460163de72addc25ac6016be23c29dcc71d642e61bae5058b03",
+          "pages": 1,
+          "materialId": "ce072769-f4e1-429a-882d-70e3e3eec4a2",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        },
+        {
+          "bytes": 33554432,
+          "sha256": "8ccb2738d1b01eb0abe733dd8fb568c141621d8f1fbc103768466bec12e83855",
+          "pages": 1,
+          "materialId": "380448bf-9ac2-46f3-8768-310353f528e5",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        },
+        {
+          "bytes": 33554433,
+          "sha256": "4428dcf123338534ef72adb0dab13d5b03a00ec66355ec7378127a04f995bce4",
+          "pages": 1,
+          "materialId": "c8976dec-7a51-4035-acac-4ed47aaeb73b",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        },
+        {
+          "bytes": 209715199,
+          "sha256": "df6f1ab673282bb16c9b8ad76fe4fe4657b6747931dcadec4eeca3e490dfd068",
+          "pages": 1,
+          "materialId": "ecaee892-3f40-4349-b49a-e574a9004c3b",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        },
+        {
+          "bytes": 209715200,
+          "sha256": "a124c545d8bbb0a606a449c9fbab4b2e6ab6bf7c5ed67440238b6a3771ec2cc4",
+          "pages": 1,
+          "materialId": "4df5eba1-6756-4623-8424-6b7f5077b9b4",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        }
+      ],
+      "fixtureControls": {
+        "read": 14,
+        "expected": 14,
+        "omitted": 0,
+        "positive": 7,
+        "negativeRejected": 7
+      }
+    },
+    "36": {
+      "d1": {
+        "currentPdfBytes": 566231046,
+        "readHashRecords": 9,
+        "expectedHashRecords": 9,
+        "omitted": 0,
+        "sourceSafetyAndRecoveredIdentical": true,
+        "hashes": {
+          "637ebb76-a159-48fd-aa83-d11f881bb064": [
+            188743681,
+            "52a328ddf974beb5fa0072c51ad3c6800a4d2c10556e7ebeb0a9594e3a40947b"
+          ],
+          "baf85f54-33b1-4525-97ce-97c6ee4b8d4f": [
+            188743682,
+            "78f7efa3a30cc4b7ba8ef9ce16811af725da86623e16f8303888946131d5cdac"
+          ],
+          "836e9f22-2dc7-4808-b91e-d10f686ab7e4": [
+            188743683,
+            "b0d85c32174017782fadeee32549d6be013e522d1da4b68a42b1930d2a27860f"
+          ]
+        },
+        "copiedExternalSafetyRejected": true
+      },
+      "d2": {
+        "failedRestores": 3,
+        "priorArchivePreserved": true,
+        "lateCancelReclaimedSafety": true,
+        "allCancelPhases": 4
+      },
+      "d3": {
+        "read": 4,
+        "expected": 4,
+        "omitted": 0,
+        "validChecksumMalformedRecordsRejected": [
+          "{broken",
+          "null",
+          "{}",
+          "[null]"
+        ]
+      },
+      "pdfCapacityRoundTrips": [
+        {
+          "bytes": 33554431,
+          "sha256": "42454c8a6f0e1460163de72addc25ac6016be23c29dcc71d642e61bae5058b03",
+          "pages": 1,
+          "materialId": "eb4038cb-4848-470e-aa08-0e44b6182396",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        },
+        {
+          "bytes": 33554432,
+          "sha256": "8ccb2738d1b01eb0abe733dd8fb568c141621d8f1fbc103768466bec12e83855",
+          "pages": 1,
+          "materialId": "d2788e86-f7f3-4e15-9600-e1fb5aac31e5",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        },
+        {
+          "bytes": 33554433,
+          "sha256": "4428dcf123338534ef72adb0dab13d5b03a00ec66355ec7378127a04f995bce4",
+          "pages": 1,
+          "materialId": "9aef378b-e268-4c2b-9e43-157c470edc71",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        },
+        {
+          "bytes": 209715199,
+          "sha256": "df6f1ab673282bb16c9b8ad76fe4fe4657b6747931dcadec4eeca3e490dfd068",
+          "pages": 1,
+          "materialId": "b41d5f0a-982a-439e-bee7-fd6cd64f3762",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        },
+        {
+          "bytes": 209715200,
+          "sha256": "a124c545d8bbb0a606a449c9fbab4b2e6ab6bf7c5ed67440238b6a3771ec2cc4",
+          "pages": 1,
+          "materialId": "fe2563b8-e1a1-4cf6-9a28-474c1da4e813",
+          "read": 9,
+          "expected": 9,
+          "omitted": 0,
+          "roundTrip": true
+        }
+      ],
+      "fixtureControls": {
+        "read": 14,
+        "expected": 14,
+        "omitted": 0,
+        "positive": 7,
+        "negativeRejected": 7
+      }
+    }
+  },
+  "screenshots": {
+    "33": {
+      "read": 6,
+      "expected": 6,
+      "omitted": 0,
+      "requiredAppScreens": [
+        "rel-backup-export-f1.0-o1.png",
+        "rel-backup-export-f1.6-o1.png",
+        "rel-backup-export-f1.6-o2.png",
+        "rel-restore-preview-f1.0-o1.png",
+        "rel-restore-preview-f1.6-o1.png",
+        "rel-restore-preview-f1.6-o2.png"
+      ],
+      "allScreens": [
+        "rel-backup-export-f1.0-o1.png",
+        "rel-backup-export-f1.6-o1.png",
+        "rel-backup-export-f1.6-o2.png",
+        "rel-restore-preview-f1.0-o1.png",
+        "rel-restore-preview-f1.6-o1.png",
+        "rel-restore-preview-f1.6-o2.png",
+        "rel-system-create-document-f1.0-o1.png",
+        "rel-system-create-document-f1.6-o1.png",
+        "rel-system-create-document-f1.6-o2.png"
+      ]
+    },
+    "36": {
+      "read": 2,
+      "expected": 2,
+      "omitted": 0,
+      "requiredAppScreens": [
+        "rel-backup-export-f1.0-o1.png",
+        "rel-restore-preview-f1.0-o1.png"
+      ],
+      "allScreens": [
+        "rel-backup-export-f1.0-o1.png",
+        "rel-restore-preview-f1.0-o1.png",
+        "rel-system-create-document-f1.0-o1.png"
+      ]
+    }
+  },
+  "upgrade": {
+    "from": "2.0.31/74",
+    "to": "2.0.32/75",
+    "firstInstallTime": "2026-10-31 07:04:35",
+    "installRWithoutClear": true,
+    "identityRead": 7,
+    "identityExpected": 7,
+    "attachmentRead": 4,
+    "attachmentExpected": 4,
+    "processPids": [
+      "7114",
+      "7187"
+    ],
+    "forceStopAbsenceConfirmed": true
+  },
+  "externalTotalBytes": 536870912,
+  "privateSafetyTotalFormula": "19999 * 200MiB + 4 * 32MiB; finite derived bound, not a measured 4TB capability",
+  "formalApkUnchanged": true,
+  "oldCandidateResultsNotInherited": true,
+  "unverified": [
+    "physical device",
+    "real AI/OCR",
+    "timer foreground service/background/process recovery",
+    "actual notification delivery/permission/OEM policy",
+    "search UI click-to-PDF-page navigation",
+    "real user archives",
+    "injected ENOSPC/rollback-preference failure",
+    "remote CI result"
+  ],
+  "outOfScopeStaticFindings": [
+    "StudyTimerService flush write failure may be followed by identity replacement; not reproduced or modified",
+    "ScheduleAwareReminderWorker may compute the following day when invoked at its due time; not reproduced or modified"
+  ],
+  "rawEvidence": "build/parallel-core-20261031/; app/build/test-results/testDebugUnitTest/; app/build/reports/"
 }

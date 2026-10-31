@@ -1,11 +1,11 @@
 # C：资料搜索与页码定位回执
 
-状态：阶段 3 主控改后定向已通过 C 线 11/11；阶段 4 依主控确认的真实 PDF 页码契约，只增 1 个优先级回归方法，生产暂不改，源码写入暂停，等待主控先跑 12 例改前。本子 AI 没有运行 Gradle、Git、打包、模拟器或真实 OCR/AI。
+状态：最终 C 线 JVM 已由主控实跑 12/12 全过，失败/错误/跳过/遗漏 0；本子 AI 已只读复核原始 XML。主控另回传七类定向 42/42 和全量 819/819（107 类）通过。当前仅更新本回执，生产/测试源码保持冻结；未进行真实 OCR 或搜索 UI 真实跳转验证。
 
 ## 所有权与实际文件
 
 - 生产文件（阶段 1/2 只读，阶段 3 最小修复）：`app/src/main/java/cn/yanxu/study/engine/MaterialSearch.kt`。
-- 测试文件（仅新增 fixture helper 和 4 个回归方法，旧 7 个方法/断言保留）：`app/src/test/java/cn/yanxu/study/engine/MaterialSearchTest.kt`。
+- 测试文件（阶段 2 新增 helper 与 4 方法，阶段 4 再加 1 方法，旧 7 个方法/断言保留）：`app/src/test/java/cn/yanxu/study/engine/MaterialSearchTest.kt`。
 - 唯一回执：`requirements/parallel-core-20261031/receipts/C-search.md`。公共 ownership/handoff 未修改，未写共享 build。
 - 阶段 2 授权：主控要求先写混合标记、回退/无/0 页、Unicode 截取、可靠 OCR 页码的测试，改前实跑和生产修复分别再由主控安排。
 
@@ -58,7 +58,7 @@
 - 未执行 Gradle、模拟器、打包、安装、真实服务、UI 定位/权限/进程恢复；纯逻辑即使通过也不代表阅读器打开、OCR 或设备流程通过。
 - 不影响主控 D1/D2/D3 的备份文件、容量契约、数据库或数据恢复。未发现需要越界修改才能解决上述搜索候选的情况；必要调用文件只读。
 
-## 主控应执行
+## 阶段 2 时的主控定向建议（历史记录）
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest --tests cn.yanxu.study.engine.MaterialSearchTest --console=plain
@@ -102,3 +102,45 @@
 当前生产还是阶段 3 的 marker 优先规则。预计本类 12 个 JUnit 方法中，既有 11 过、新增 1 红；新增方法第一行红后，后两行改前预计未执行，不能宣称三行都已跑。此为预计，等待主控实际结果。
 
 本阶段只写自有测试文件和回执，生产文件修改 0，范围外修改 0。新增方法静态核查 1/1，三行输入核查 3/3，遗漏 0；实际执行由主控安排，本子 AI 未运行。全部源码写入暂停；主控先跑本类 12 例并保存原始 XML，确认新增 1 例红后才放行优先级一行修复。
+
+
+## 阶段 5：优先级改前实证与最小修复
+
+主控回传新增边界已实跑 12/12：11 通过、1 失败、跳过/遗漏 0；原始 XML 和测试源码引用 c85c96f 已由主控复算并推送核 SHA。本子 AI 未使用 Git；只读复核归档 `build/parallel-core-20261031/supplemental-c-before-xml/TEST-cn.yanxu.study.engine.MaterialSearchTest.xml` 的 12 个 testcase，唯一失败为 `explicitPdfPageMetadataWinsOverBodyPageMarkers`，第一行 expected 7、actual 2。新增方法在第一行失败后剩余两行没有执行；它们须在改后绿色结果下才算完整覆盖。
+
+首次尝试读取标准 app/build JUnit 路径时因该文件已归档而 FileNotFoundError，未执行任何源文件写入；复查确认标准路径不存在，再按本轮路径定位上面的 supplemental-c-before-xml 并实际解析 12 例后继续，没有把缺失 XML 当通过。
+
+生产仅改 `MaterialSearch.kt` 的一个 page 表达式，优先级为：
+
+1. pdfId 非空且 page>0 时，使用已保存的实际 PDF 单页位置。
+2. 否则使用命中之前最近的正页码文字标记，语法和范围沿用阶段 3。
+3. 没有合法标记时才使用其它已有正 page 来源字段；仍无依据则 null。
+
+不改变原文坐标查找、来源 ID、去重、limit、文案或任何旧测试断言，不 OCR、不上传，不改范围外文件。本阶段已复核 XML 12/12、遗漏 0；修改位置 1/1，生产仅一处优先级表达式。全部源码写入暂停，等待主控统一最终编译/测试。**改后尚未执行**，不得把写完或改前 11/1 当作新增边界已通过。
+
+
+## 最终实际结果（仅文档收口，源码冻结）
+
+本子 AI 只读复核 `build/parallel-core-20261031/final-targeted-xml/TEST-cn.yanxu.study.engine.MaterialSearchTest.xml`：实际 testcase **12 / XML 声明 12 / 遗漏 0**，唯一方法名 12/12，失败 0、错误 0、跳过 0。旧 7 方法及本轮新增 5 方法均有原始绿色结果。`explicitPdfPageMetadataWinsOverBodyPageMarkers` 方法通过，测试中两种正文页标记及 page=0 控制的三行 forEach 已完整到末尾；这是 1 个 JUnit 方法内的 3 个输入，不冒称 3 个独立 JUnit 例。
+
+主控整体回传：最终七类定向 **42/42**、全量 **819/819（107 类）**，失败/跳过/遗漏均 0。该整体数由主控汇总；本子 AI 只独立复核 C 线 12 例，不把其它线或全量的回传数冒称自己全部重读/执行。
+
+实际父执行命令如下（定向命令由主控确认沿用 before，且 `commands.json` 的 beforeJvm/afterTargetedJvm 原文一致、7 个 --tests；未由本子 AI 另跑）：
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest --tests cn.yanxu.study.engine.TimerSwitchTest --tests cn.yanxu.study.engine.SessionClockTest --tests cn.yanxu.study.engine.ReminderPolicyTest --tests cn.yanxu.study.engine.MaterialSearchTest --tests cn.yanxu.study.data.BackupLimitsTest --tests cn.yanxu.study.data.BackupSafetyRulesTest --tests cn.yanxu.study.data.BackupAttachmentsTest --console=plain
+```
+
+定向 stdout/stderr：`build/parallel-core-20261031/final-targeted-jvm.log`；实际原始 XML 为 final-targeted-xml/ 下对应文件。
+
+主控全量/构建命令（主控回传原文）：
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:assembleReleaseAndroidTest -PyanxuTestBuildType=release --console=plain
+```
+
+日志：`build/parallel-core-20261031/final-build.log`。JVM、lint、release 打包与设备流程分别看主控最终交接，不能凭 C 线 JVM 绿色把其它证据合并。
+
+最终改动保持：原文坐标的大小写不敏感搜索；按原文位置选最近正页码 marker；可靠 pdfId+正 page 来源优先；缺少可靠来源和 marker 时未知。source/task/pdf/node 身份、去重、limit 和图片不可搜文案未变；没有网络/OCR/上传调用。
+
+未验：真实 OCR 识别、真实 PDF 阅读器页面跳转、搜索页面点击/导航、设备级 UI 或进程恢复、真机。主控正在新候选 API33 做备份验证，该工作与 C 线 JVM 证据独立；本回执不借它声称搜索 UI 已通过。C 线没有在飞构建/设备作业，没有后续源码写入；后续动作由主控按实际授权统一处理。

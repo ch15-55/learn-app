@@ -4,9 +4,9 @@
 
 ## 当前版本
 
-未发布源码：2.0.32 / versionCode 75（本轮补修中，未交付）
+未发布源码：2.0.32 / versionCode 75（已测快照候选，未发布；工作树另有保留的未验证改动）
 
-本轮 D1/D2/D3 及计时/提醒/搜索核查入口：[交接](requirements/parallel-core-20261031/handoff.md)。不继承旧包证据；正式包仍为下方2.0.31。
+本轮交付仅限已测源码 `2e60567c5b4990ec8d3c6c80f6aff5bf38d266a3`：[交接](requirements/parallel-core-20261031/handoff.md)、[验收数据](requirements/parallel-core-20261031/validation.json)、本地[候选 APK](app/build/outputs/apk/release/app-release.apk)。候选 20,794,039 字节，SHA-256 `e6be746b4ad2bfbae73ebbd2c257f9dd9d10581d0b2c41712dbd97c436c2389e`；JVM 819/819（107/107 类），同一 Release 包 API33 27/27、API36 19/19，失败/跳过/遗漏 0，lint 0 错误/50 警告/2 提示。D1/D2/D3 备份补修及提醒、搜索边界已测；计时生产逻辑未改。用户决定保留未归属写入并排除交付，当前工作树不能视为该已测快照；未继续构建。正式包仍为下方 2.0.31，旧候选的 AI、小测、性能结果保持历史身份。
 
 上一候选验收（补修前的历史结果，构建路径会重建）：2.0.32 / versionCode 75，本地 [候选 APK](app/build/outputs/apk/release/app-release.apk)。本轮入口：[交接](requirements/reliability-20261031/handoff.md)、[验收数据](requirements/reliability-20261031/validation.json)。JVM 804/804，API33 70/70、API36 28/28，失败/跳过/遗漏 0；仅合成档案与专用模拟器。七天固定 42 个任务中 36 份有效五题卷、6 项缺范围保留缺卷；性能未证明稳定端到端提速，详见原始系列。正式包身份仍如下，历史数字不代表本轮重跑。
 

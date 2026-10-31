@@ -1,4 +1,4 @@
-# A：计时切换回执（主控改前相关12例通过，生产不改，源码暂停）
+# A：计时切换回执（主控改前/最终相关12例均通过，生产不改，源码冻结）
 
 所有权：仅 `app/src/main/java/cn/yanxu/study/engine/TimerSwitch.kt`、`app/src/test/java/cn/yanxu/study/engine/TimerSwitchTest.kt` 与本回执；遵守本轮 ownership。阶段1只新增本回执，没有改生产/测试源码、运行 Git/Gradle、操作模拟器或派生子 AI。
 
@@ -86,3 +86,32 @@
 这些是 JVM 纯逻辑证据，跨日是固定时间输入的账本测试；没有启动前台服务或真实跨午夜等待。服务数据库失败、后台保活、通知、Activity/进程恢复均未由 A 线执行；上文 StudyTimerService 的静态线索保留为未实跑观察项，不修改服务、不声称已修复。
 
 当前源码与回执写入已暂停，等待主控收口；本次只更新本回执，没有运行 Gradle/Git/设备或派生任务。
+
+## 最终结果（仅父会话执行构建与测试）
+
+主控报告最终定向 **42/42**、全量 JVM **819/819（107类）** 均通过。A 子 AI 没有重跑任务，只读取本线两份最终 XML 与两份构建日志的结尾：
+
+- `build/parallel-core-20261031/final-targeted-xml/TEST-cn.yanxu.study.engine.TimerSwitchTest.xml`
+- `build/parallel-core-20261031/final-targeted-xml/TEST-cn.yanxu.study.engine.SessionClockTest.xml`
+- `build/parallel-core-20261031/final-targeted-jvm.log`（BUILD SUCCESSFUL）
+- `build/parallel-core-20261031/final-build.log`（BUILD SUCCESSFUL）
+
+| 本线纯逻辑检查 | 改前已读/期望/遗漏 | 最终已读/期望/遗漏 | 最终通过/失败/错误/跳过 |
+|---|---|---|---|
+| TimerSwitchTest | 6/6/0 | 6/6/0 | 6/0/0/0 |
+| SessionClockTest | 6/6/0 | 6/6/0 | 6/0/0/0 |
+| A 相关合计 | 12/12/0 | 12/12/0 | 12/0/0/0 |
+
+A 子 AI 对两份最终 XML 实际枚举 testcase，并检查 failure/error/skipped 子节点；新增跨日重复 flush 例仍包含在 TimerSwitchTest 六例内。最终选定证据读取4/期望4/遗漏0；其中日志只读结尾，不声称 A 子 AI 独立复核了全量107份 XML。42/42 和819/819为父会话的全局复算结论，以主控交接与统一结果为准。
+
+父会话实际最终定向命令（与改前同七类，未把 A 两类拆出另跑）：
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest --tests cn.yanxu.study.engine.TimerSwitchTest --tests cn.yanxu.study.engine.SessionClockTest --tests cn.yanxu.study.engine.ReminderPolicyTest --tests cn.yanxu.study.engine.MaterialSearchTest --tests cn.yanxu.study.data.BackupLimitsTest --tests cn.yanxu.study.data.BackupSafetyRulesTest --tests cn.yanxu.study.data.BackupAttachmentsTest --console=plain *> build/parallel-core-20261031/final-targeted-jvm.log
+```
+
+父会话给出的全量任务参数为 `:app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:assembleReleaseAndroidTest -PyanxuTestBuildType=release --console=plain`，原始输出为 `final-build.log`；A 子 AI 未执行这些命令，也未启动/操作模拟器或使用 Git。
+
+本线最终修改仍只有一条必要的跨日账本组合测试和本回执。TimerSwitch.kt 生产代码保持不改，旧五例及断言保留；没有为了制造缺陷增加容错或改业务预期。上述证据只证明固定输入下的 JVM 决策/账本结果，**不是前台服务、后台保活、通知、进程恢复或真实跨日设备证据**。StudyTimerService 的写失败切换线索仍不由这12例覆盖，不据此声称已实跑或修复服务。
+
+全部生产源码已冻结，主控正在采集自己的 API33 新包证据。A 线仅完成本回执更新后暂停，不将父会话在飞设备工作写成已经通过；最终交付由父会话统一汇报。

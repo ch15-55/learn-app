@@ -1,4 +1,4 @@
-# B 提醒规则回执（阶段3最小修复已写，改后未执行）
+# B 提醒规则回执（最终：定向8/8原XML已核，系统送达未验）
 
 所有者：/root/reminder。仅可写 ReminderPolicy.kt、ReminderPolicyTest.kt 和本回执；阶段1仅写回执；阶段2经主控授权仅修改 ReminderPolicyTest.kt，生产 ReminderPolicy.kt 未改，没有运行 Gradle/Git、没有启动或操作设备、没有写共享 build、没有派生子 AI。公共 ownership/handoff 未动。
 
@@ -87,3 +87,29 @@ ScheduleAwareReminderWorker.kt:37-40 在实际执行时重新调用严格未来�
 当下只是实现完成，改后执行0，8例是否通过待主控统一测试；静态预计8通过/0失败，不当成验证。源码写入已暂停，不运行构建/Git/模拟器；Worker/系统权限/后台策略均未改未验。
 
 主控应运行：`./gradlew.bat :app:testDebugUnitTest --tests cn.yanxu.study.engine.ReminderPolicyTest --tests cn.yanxu.study.engine.ScheduleExamFocusTest --console=plain`。第一类核对8/8/0及3个反例变绿，第二类保留旧/新课程口径对照。阶段3修改文件1/允许生产文件1/越界0；回执是唯一额外文档。
+
+## 最终验证（主控执行，本线原始XML独立核对）
+
+本线未运行 Gradle/Git/设备，生产与测试文件保持暂停。主控完成最终定向和全量构建后，本线只读核对两份原始 XML：
+
+- `build/parallel-core-20261031/final-targeted-xml/TEST-cn.yanxu.study.engine.ReminderPolicyTest.xml`：8个唯一 testcase，XML声明8；8通过、失败0、错误0、跳过0，已读8/期望8/遗漏0。
+- `app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ReminderPolicyTest.xml`：同8个测试身份、8通过、失败/错误/跳过0，已读8/期望8/遗漏0。上述独立读取范围仅 B 的两个XML，不把它写成独立复算全库819例。
+- 新增4个测试均在实际 testcase 清单：15段同日课程链、默认模式个人挡期、课程缓冲进入静默跨日、14日无空档复查且空文案。原4个用例及断言保留。主控回传改前5过3失败，改后本线已核8过0失败，失败→通过恰为三个真实边界。
+
+主控执行的最终七类定向命令（来自本轮 commands.json，与主控回传一致；本线未执行）：
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest --tests cn.yanxu.study.engine.TimerSwitchTest --tests cn.yanxu.study.engine.SessionClockTest --tests cn.yanxu.study.engine.ReminderPolicyTest --tests cn.yanxu.study.engine.MaterialSearchTest --tests cn.yanxu.study.data.BackupLimitsTest --tests cn.yanxu.study.data.BackupSafetyRulesTest --tests cn.yanxu.study.data.BackupAttachmentsTest --console=plain
+```
+
+原始主控日志：`build/parallel-core-20261031/final-targeted-jvm.log`；主控汇总42/42、0失败/跳过/遗漏。该全局42计数由主控负责，本线独立核对的是自身8例。
+
+主控全量命令：
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:assembleReleaseAndroidTest -PyanxuTestBuildType=release --console=plain
+```
+
+`build/parallel-core-20261031/final-build.log` 末尾已读到 BUILD SUCCESSFUL；主控汇总107类、819/819、0失败/跳过/遗漏。构建成功与该全局用例汇总分开记录；不把结果扩大成系统通知/权限/厂商后台已验。
+
+最终修改路径限定 ReminderPolicy.kt、ReminderPolicyTest.kt、本回执3/允许3/越界0；只读核心2文件及阶段1登记的7个辅助节选与ownership共10/期望10/遗漏0。源码写入继续暂停。Worker的静态续排风险保留为越界未修线索；默认小时、静默规则、统计谓词、Worker/通知权限没有改动。纯逻辑JVM通过不代表前台/后台调度、系统通知送达、权限拒绝或厂商后台策略验证。主控正执行的新包API33备份采证不属于本线的提醒设备证据，不能挪用。
