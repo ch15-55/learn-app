@@ -17,6 +17,8 @@ import java.time.temporal.ChronoUnit
 import java.util.UUID
 
 class Repository(val context: Context, val db: StudyDatabase) {
+    /** 本地仪器测量探针；生产为 null，不记录学习内容。时长含事务排队与全部表读取。 */
+    @Volatile internal var snapshotReadObserver: ((Long) -> Unit)? = null
     internal val writeActions=kotlinx.coroutines.sync.Mutex()
     internal val scheduleWriteEpoch=java.util.concurrent.atomic.AtomicLong()
     internal fun noteScheduleWriteStarted(){scheduleWriteEpoch.incrementAndGet()}
@@ -138,8 +140,14 @@ class Repository(val context: Context, val db: StudyDatabase) {
         }
     }
 
-    suspend fun snapshot(): StudySnapshot = db.withTransaction {
-        StudySnapshot(dao.profiles(),dao.goals(),dao.subjects(),dao.nodes(),dao.tasks(),dao.assignments(),dao.sessions(),dao.images(),dao.attempts(),dao.wrong(),dao.reviews(),dao.mastery(),dao.courses(),dao.availability(),dao.reflections(),dao.exams(),dao.versions())
+    suspend fun snapshot(): StudySnapshot {
+        val observer=snapshotReadObserver
+        val start=if(observer!=null)System.nanoTime() else 0L
+        val result=db.withTransaction {
+            StudySnapshot(dao.profiles(),dao.goals(),dao.subjects(),dao.nodes(),dao.tasks(),dao.assignments(),dao.sessions(),dao.images(),dao.attempts(),dao.wrong(),dao.reviews(),dao.mastery(),dao.courses(),dao.availability(),dao.reflections(),dao.exams(),dao.versions())
+        }
+        observer?.invoke(System.nanoTime()-start)
+        return result
     }
 
     /**

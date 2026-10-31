@@ -6,6 +6,11 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.room.withTransaction
 import cn.yanxu.study.ui.settings
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import cn.yanxu.study.engine.*
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -74,7 +79,6 @@ fun planTaskKind(protocol: Int, kind: String?, source: String): String = when (p
 }
 
 class BackupManager(private val repo: Repository) {
-    private val maxBytes=512L*1024*1024
     private fun fingerprint(s:StudySnapshot)=digest(repo.gson.toJson(s).toByteArray())
     private fun digest(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
@@ -105,28 +109,39 @@ class BackupManager(private val repo: Repository) {
                 .also{require(it.isFile){"会话附件丢失：$name"}}
         }
         val all = evidence + pdf + chat
-        all.forEach { (_, file) -> require(file.length()<=200L*1024*1024){"单个附件超过200MB，请压缩后备份：${file.name}"} }
+        all.forEach { (name, file) -> BackupLimits.checkEntry(name,file.length()) }
         return all
     }
 
     /** 先在临时文件里写完并留给 preview 校验。这里不打开目标地址。 */
     private suspend fun writeExportZip(file: File) {
         val s=repo.snapshot()
+        writeArchive(file,s,attachmentFiles(s))
+    }
+
+    /** 安全副本与外部备份走同一流式写入和容量校验，绝不把大附件读进一个 ByteArray。 */
+    private suspend fun writeArchive(file: File, s: StudySnapshot, files: List<Pair<String,File>>, missing: List<String> = emptyList()) {
+        val active=currentCoroutineContext()
         val bundle=BackupBundle(exportedAt=System.currentTimeMillis(),data=s)
         val hashes=JsonObject()
-        val files=attachmentFiles(s)
         val data=repo.gson.toJson(bundle).toByteArray(Charsets.UTF_8)
         val preferences=repo.exportPreferences().toByteArray(Charsets.UTF_8)
-        require(data.size<=32L*1024*1024 && preferences.size<=32L*1024*1024 && data.size+preferences.size+files.sumOf{it.second.length()}+2L*1024*1024<=maxBytes && files.size<=19999){"备份超过恢复容量限制，请先清理附件"}
+        require(files.size<=BackupLimits.MAX_ATTACHMENTS && files.map{it.first}.distinct().size==files.size){"备份附件重复或数量超限"}
+        files.forEach{(name,source)->require(backupEntryAllowed(name)){"无效附件路径：$name"};BackupLimits.checkEntry(name,source.length())}
+        BackupLimits.checkEntry("data.json",data.size.toLong())
+        BackupLimits.checkEntry("preferences.json",preferences.size.toLong())
+        BackupLimits.checkTotal(data.size.toLong()+preferences.size+files.sumOf{it.second.length()})
+        require(files.size+3+(if(missing.isEmpty())0 else 1)<=BackupLimits.MAX_ENTRIES){"备份文件数量超限"}
         file.outputStream().use { stream -> ZipOutputStream(stream).use { zip ->
             var written=0L
-            fun put(name: String, bytes: ByteArray) { written+=bytes.size;require(bytes.size<=32L*1024*1024 && written<=maxBytes){"备份超过恢复容量限制"};hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
+            fun put(name: String, bytes: ByteArray) { active.ensureActive();written+=bytes.size;BackupLimits.checkEntry(name,bytes.size.toLong());BackupLimits.checkTotal(written);hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
             fun putFile(name: String, source: File) {
                 val md=MessageDigest.getInstance("SHA-256")
+                var entryBytes=0L
                 zip.putNextEntry(ZipEntry(name))
                 source.inputStream().use { input ->
                     val buffer=ByteArray(64*1024)
-                    while(true){ val n=input.read(buffer); if(n<0)break; written+=n; require(written<=maxBytes){"备份超过恢复容量限制"}; md.update(buffer,0,n); zip.write(buffer,0,n) }
+                    while(true){ active.ensureActive();val n=input.read(buffer); if(n<0)break; written+=n;entryBytes+=n;BackupLimits.checkEntry(name,entryBytes);BackupLimits.checkTotal(written);md.update(buffer,0,n);zip.write(buffer,0,n) }
                 }
                 zip.closeEntry()
                 hashes.addProperty(name,md.digest().joinToString(""){"%02x".format(it)})
@@ -134,7 +149,13 @@ class BackupManager(private val repo: Repository) {
             put("data.json",data)
             put("preferences.json",preferences)
             files.forEach{(name,source)->putFile(name,source)}
-            val manifest=hashes.toString().toByteArray();require(written+manifest.size<=maxBytes && manifest.size<=32L*1024*1024){"备份超过恢复容量限制"};zip.putNextEntry(ZipEntry("checksums.json")); zip.write(manifest); zip.closeEntry()
+            if(missing.isNotEmpty())put("safety-incomplete.json",JsonObject().apply{
+                addProperty("format","yanxu-safety-incomplete");addProperty("complete",false)
+                add("missing",com.google.gson.JsonArray().apply{missing.forEach{add(it)}})
+            }.toString().toByteArray(Charsets.UTF_8))
+            val manifest=hashes.toString().toByteArray(Charsets.UTF_8)
+            BackupLimits.checkEntry("checksums.json",manifest.size.toLong());BackupLimits.checkTotal(written+manifest.size)
+            active.ensureActive();zip.putNextEntry(ZipEntry("checksums.json"));zip.write(manifest);zip.closeEntry()
         } }
     }
 
@@ -144,31 +165,43 @@ class BackupManager(private val repo: Repository) {
 
     private fun heldDirectory()=File(repo.context.filesDir,"exports").apply{mkdirs()}
 
-    private fun holdVerified(verified:File):File {
+    private suspend fun copyFile(source:File, destination:File) {
+        val active=currentCoroutineContext()
+        source.inputStream().use { input -> destination.outputStream().use { out ->
+            val buffer=ByteArray(64*1024)
+            while(true){active.ensureActive();val n=input.read(buffer);if(n<0)break;out.write(buffer,0,n)}
+        } }
+    }
+
+    private suspend fun holdVerified(verified:File):File {
         val ext=verified.extension.ifBlank{"zip"}
         val kind=if(ext=="json")"progress" else "backup"
         val copy=File(heldDirectory(),"yanxu-$kind-${System.currentTimeMillis()}.$ext")
-        verified.copyTo(copy, overwrite=false)
+        try {copyFile(verified,copy)} catch(e:Exception){copy.delete();throw e}
         heldDirectory().listFiles()?.filter{isHeldExport(it)}?.sortedByDescending{it.lastModified()}?.drop(3)?.forEach{it.delete()}
         return copy
     }
 
     /** 校验已经通过。文件地址原子替换；不能原子替换或目标已有内容时另存，不截断旧文件。 */
-    private fun publishVerified(uri: Uri, verified: File) {
+    private suspend fun publishVerified(uri: Uri, verified: File) {
         if(uri.scheme=="file") {
             val dest=File(uri.path ?: error("备份位置无效"))
             dest.parentFile?.mkdirs()
-            val partial=File(dest.parentFile, dest.name+".partial")
-            verified.copyTo(partial, overwrite=true)
+            val partial=File(dest.parentFile, dest.name+".${UUID.randomUUID()}.partial")
             try {
+                copyFile(verified,partial)
+                currentCoroutineContext().ensureActive()
+              try {
                 java.nio.file.Files.move(partial.toPath(), dest.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
-            } catch(_: Exception) {
+            } catch(e: Exception) {
+                if(e is CancellationException)throw e
                 val versioned=File(dest.parentFile, "${dest.nameWithoutExtension}-${System.currentTimeMillis()}.${dest.extension.ifBlank{"zip"}}")
                 val kept=runCatching{partial.copyTo(versioned, overwrite=false)}.getOrNull()?.isFile==true
                 partial.delete()
                 if(!kept)throw IllegalStateException("这个位置不能原子替换，新备份也没有写成独立文件。原来的文件没有被截断。")
                 throw IllegalStateException("这个位置不能原子替换。新备份已写成 ${versioned.name}，原来的文件没有被截断。")
-            }
+              }
+            } finally {partial.delete()}
             return
         }
         val held=holdVerified(verified)
@@ -213,24 +246,30 @@ class BackupManager(private val repo: Repository) {
         return parent.canonicalPath==repo.context.filesDir.canonicalPath && file.name.startsWith("before-restore-") && file.name.endsWith(".zip")
     }
 
-    fun preview(uri: Uri): RestorePreview {
+    suspend fun preview(uri: Uri): RestorePreview {
+        val active=currentCoroutineContext()
         val trustedLegacy=internalBeforeRestore(uri)
         val stage=File(repo.context.cacheDir,"restore-${UUID.randomUUID()}").apply { mkdirs() }
         try {
-            val seen=mutableSetOf<String>(); var total=0L
+            val seen=mutableSetOf<String>(); var total=0L;var attachments=0
             repo.context.contentResolver.openInputStream(uri)!!.use { input -> ZipInputStream(input).use { zip ->
                 while(true) {
                     val entry=zip.nextEntry ?: break
-                    require(!entry.isDirectory && seen.add(entry.name) && seen.size<=20002) { "备份包含重复条目或过多文件" }
+                    active.ensureActive()
+                    require(!entry.isDirectory && seen.add(entry.name) && seen.size<=BackupLimits.MAX_ENTRIES) { "备份包含重复条目或过多文件" }
                     if(entry.name=="incomplete.json")require(trustedLegacy){"备份包含不安全路径"}
                     else require(backupEntryAllowed(entry.name)) { "备份包含不安全路径" }
+                    if(entry.name.startsWith("evidence/") || entry.name.startsWith(BackupPaths.PDF_PREFIX) || entry.name.startsWith(BackupPaths.CHAT_PREFIX)) {
+                        attachments++
+                        require(attachments<=BackupLimits.MAX_ATTACHMENTS){"备份附件数量超限"}
+                    }
                     val dest=File(stage,entry.name)
                     require(dest.canonicalPath.startsWith(stage.canonicalPath+File.separator))
                     dest.parentFile!!.mkdirs()
                     dest.outputStream().use { out ->
                         val buffer=ByteArray(16384); var entryBytes=0L
-                        while(true) { val n=zip.read(buffer); if(n<0)break; total+=n; entryBytes+=n
-                            require(total<=maxBytes && entryBytes<=32L*1024*1024) { "备份体积超出限制" }; out.write(buffer,0,n) }
+                        while(true) { active.ensureActive();val n=zip.read(buffer); if(n<0)break; total+=n; entryBytes+=n
+                            BackupLimits.checkTotal(total);BackupLimits.checkEntry(entry.name,entryBytes);out.write(buffer,0,n) }
                     }
                     zip.closeEntry()
                 }
@@ -239,7 +278,7 @@ class BackupManager(private val repo: Repository) {
             if(checksumFile.isFile){
                 val sums=JsonParser.parseString(checksumFile.readText()).asJsonObject
                 require(sums.keySet()==seen.minus("checksums.json")) { "备份校验清单不完整" }
-                sums.entrySet().forEach { (name,hash) -> require(digest(File(stage,name).readBytes())==hash.asString) { "备份损坏：$name" } }
+                sums.entrySet().forEach { (name,hash) -> require(BackupLimits.sha256(File(stage,name)){active.ensureActive()}==hash.asString) { "备份损坏：$name" } }
             } else require(trustedLegacy){"备份校验清单不完整"}
             val bundle=repo.gson.fromJson(File(stage,"data.json").readText(),BackupBundle::class.java)
             require(bundle.format=="yanxu-backup" && bundle.version==1) { "不兼容的备份版本" }
@@ -282,7 +321,7 @@ class BackupManager(private val repo: Repository) {
                 }
             }
             return RestorePreview(stage,bundle,note,omitted)
-        } catch(e: Exception) { stage.deleteRecursively(); throw IllegalArgumentException("无法恢复：${e.message}",e) }
+        } catch(e: Exception) { stage.deleteRecursively();if(e is CancellationException)throw e;throw IllegalArgumentException("无法恢复：${e.message}",e) }
     }
 
     internal fun validate(s: StudySnapshot) = BackupRules.validate(s)
@@ -290,9 +329,6 @@ class BackupManager(private val repo: Repository) {
     /** 完整安全副本与外部备份同一格式，可被恢复入口直接读取。缺损副本单独标记，并写明缺哪些附件。 */
     private suspend fun exportSafety(file: File) {
         val s=repo.snapshot()
-        val bundle=BackupBundle(exportedAt=System.currentTimeMillis(),data=s)
-        val data=repo.gson.toJson(bundle).toByteArray(Charsets.UTF_8)
-        val preferences=repo.exportPreferences().toByteArray(Charsets.UTF_8)
         val evidenceNames=(s.images.map{it.fileName}+s.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
             .map{name->"evidence/$name" to File(repo.evidenceDir,name)}
         val pdfNames=s.pdfMaterials().map{m->BackupPaths.pdf(m.fileName) to File(File(repo.context.filesDir,"pdf-materials"),m.fileName)}
@@ -300,23 +336,10 @@ class BackupManager(private val repo: Repository) {
         val names=evidenceNames+pdfNames+chatNames
         val readable=names.mapNotNull{(archive,source)->source.takeIf{it.isFile && source.name==File(archive).name}?.let{archive to it}}
         val missing=names.map{it.first}.filter{archive->readable.none{it.first==archive}}
-        file.outputStream().use { out-> ZipOutputStream(out).use { zip->
-            val hashes=com.google.gson.JsonObject()
-            fun put(name:String,bytes:ByteArray){ hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name));zip.write(bytes);zip.closeEntry() }
-            put("data.json",data)
-            put("preferences.json",preferences)
-            readable.forEach{(archive,source)->put(archive,source.readBytes())}
-            if(missing.isNotEmpty()){
-                val marker=com.google.gson.JsonObject().apply{
-                    addProperty("format","yanxu-safety-incomplete")
-                    addProperty("complete",false)
-                    add("missing",com.google.gson.JsonArray().apply{missing.forEach{add(it)}})
-                }.toString().toByteArray()
-                put("safety-incomplete.json",marker)
-            }
-            val manifest=hashes.toString().toByteArray()
-            zip.putNextEntry(ZipEntry("checksums.json"));zip.write(manifest);zip.closeEntry()
-        } }
+        try {
+            writeArchive(file,s,readable,missing)
+            discard(preview(Uri.fromFile(file)))
+        } catch(e:Exception) {file.delete();throw e}
     }
 
     /** 恢复偏好后同步真实后台调度：提醒开关/小时与顺延任务都必须按最终偏好重建。 */
@@ -354,19 +377,19 @@ class BackupManager(private val repo: Repository) {
             evidence.forEach { old ->
                 val new="${UUID.randomUUID()}.${old.substringAfterLast('.',"jpg")}"
                 renamed["evidence/$old"]=new
-                File(repo.evidenceDir,new).also{created+=it;File(preview.staging,"evidence/$old").copyTo(it)}
+                File(repo.evidenceDir,new).also{created+=it;copyFile(File(preview.staging,"evidence/$old"),it)}
             }
             val pdfDir=File(repo.context.filesDir,"pdf-materials").apply{mkdirs()}
             pdfs.forEach { old ->
                 val new="${UUID.randomUUID()}.pdf"
                 renamed[BackupPaths.pdf(old)]=new
-                File(pdfDir,new).also{created+=it;File(preview.staging,BackupPaths.pdf(old)).copyTo(it)}
+                File(pdfDir,new).also{created+=it;copyFile(File(preview.staging,BackupPaths.pdf(old)),it)}
             }
             val chatDir=File(repo.context.filesDir,"chat-files").apply{mkdirs()}
             chats.forEach { old ->
                 val new="${UUID.randomUUID()}.${old.substringAfterLast('.',"jpg")}"
                 renamed[BackupPaths.chat(old)]=new
-                File(chatDir,new).also{created+=it;File(preview.staging,BackupPaths.chat(old)).copyTo(it)}
+                File(chatDir,new).also{created+=it;copyFile(File(preview.staging,BackupPaths.chat(old)),it)}
             }
             val s=raw.let { source->
                 val images=source.images.filter{img->"evidence/${img.fileName}" !in omitted}
@@ -384,7 +407,9 @@ class BackupManager(private val repo: Repository) {
                 )
             }
             File(preview.staging,"preferences.json").takeIf{it.exists()}?.let{repo.restorePreferences(it.readText())}
-            repo.db.withTransaction {
+            currentCoroutineContext().ensureActive()
+            withContext(NonCancellable) {
+              repo.db.withTransaction {
                 val d=repo.dao
                 d.clearVersions(); d.clearTasks(); d.clearNodes(); d.clearSubjects(); d.clearCourses(); d.clearAvailability(); d.clearReflections(); d.clearExams(); d.clearProfiles(); d.clearGoals()
                 d.put(s.profile); d.put(s.goal); d.putSubjects(s.subjects); d.putNodes(s.nodes); d.putTasks(s.tasks); d.putAssignments(s.assignments)
@@ -392,7 +417,8 @@ class BackupManager(private val repo: Repository) {
                 d.putCourses(s.courses); d.putAvailability(s.availability); d.putReflections(s.reflections); d.putExams(s.exams); d.putVersions(s.versions)
                 repo.initialize(includePersonalSchedule=false)
             }
-            committed=true
+              committed=true
+            }
             resyncSchedules()
             val referenced=(s.images.map{it.fileName}+s.courses.map{it.attachment}).toSet()
             repo.evidenceDir.listFiles()?.filter{it.isFile && it.name !in referenced}?.forEach{it.delete()}
@@ -403,7 +429,7 @@ class BackupManager(private val repo: Repository) {
             repo.context.filesDir.listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.drop(3)?.forEach{it.delete()}
             discard(preview)
         } catch(e: Exception) {
-            if(!committed){created.forEach{it.delete()};repo.restorePreferences(oldPreferences);resyncSchedules()}
+            if(!committed)withContext(NonCancellable){created.forEach{it.delete()};repo.restorePreferences(oldPreferences);resyncSchedules()}
             // 恢复失败也要释放预览暂存：里面是全部附件的解压副本。
             // 应用的缓存清理只删可重建缓存、明确保留 restore-*，不释放就会一直堆在应用缓存里。
             runCatching { discard(preview) }

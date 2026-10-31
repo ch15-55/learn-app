@@ -6,6 +6,8 @@ import android.os.ParcelFileDescriptor
 import androidx.room.withTransaction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -21,7 +23,7 @@ data class PdfMaterial(
 )
 
 object PdfLimits {
-    const val MAX_PDF_BYTES = 200L * 1024 * 1024
+    const val MAX_PDF_BYTES = BackupLimits.MAX_ATTACHMENT_BYTES
     const val MAX_PAGES = 3000
     const val MAX_MATERIALS = 100
 }
@@ -46,10 +48,11 @@ suspend fun Repository.importPdf(uri: Uri, name: String): PdfMaterial = withCont
                 val buffer = ByteArray(64 * 1024)
                 var total = 0L
                 while (true) {
+                    currentCoroutineContext().ensureActive()
                     val read = stream.read(buffer)
                     if (read < 0) break
                     total += read
-                    require(total <= PdfLimits.MAX_PDF_BYTES) { "PDF 超过 200MB 上限，未导入" }
+                    require(total <= PdfLimits.MAX_PDF_BYTES) { "PDF 超过 200MiB 上限，未导入" }
                     out.write(buffer, 0, read)
                 }
             }
@@ -61,6 +64,7 @@ suspend fun Repository.importPdf(uri: Uri, name: String): PdfMaterial = withCont
             PdfRenderer(fd).use { renderer -> renderer.pageCount }
         }
         require(pages in 1..PdfLimits.MAX_PAGES) { "PDF 页数不合法或文件损坏" }
+        currentCoroutineContext().ensureActive()
         try {
             Files.move(part.toPath(), finalFile.toPath(), StandardCopyOption.ATOMIC_MOVE)
         } catch (_: Exception) {
