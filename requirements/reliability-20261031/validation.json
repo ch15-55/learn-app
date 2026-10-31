@@ -1,0 +1,1059 @@
+{
+  "status": "tested_candidate_not_published",
+  "sourceCommit": "459a4b96d19e9f3975633b4e5ebd501dfa7bf890",
+  "apk": {
+    "read": 219,
+    "expected": 219,
+    "omitted": 0,
+    "assetsRead": 9,
+    "assetsExpected": 9,
+    "assetsOmitted": 0,
+    "apkSha256": "f8e2d60f26615fcc2b51f72a6f59605ea38d72c53ef71a1fb82a81876858db55",
+    "bytes": 20794046,
+    "versionName": "2.0.32",
+    "versionCode": 75,
+    "package": "cn.yanxu.study",
+    "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+    "minSdk": 26,
+    "targetSdk": 36,
+    "debuggable": false
+  },
+  "deviceTestApkSha256": "80adc1374d9b98756e27c5d9eecd841a5f5ecfec455577fda8d07612f9a4b4fa",
+  "deviceTestSourceCommit": "459a4b96d19e9f3975633b4e5ebd501dfa7bf890",
+  "jvm": {
+    "tests": 804,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "read": 106,
+    "expected": 106,
+    "omitted": 0
+  },
+  "lint": {
+    "Warning": 50,
+    "Hint": 2
+  },
+  "api33": {
+    "groups": {
+      "large": {
+        "read": 5,
+        "expected": 5,
+        "omitted": 0,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup": {
+        "read": 7,
+        "expected": 7,
+        "omitted": 0,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "perf": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "race": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "quiz": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "picker": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ai": {
+        "read": 34,
+        "expected": 34,
+        "omitted": 0,
+        "passed": 34,
+        "failed": 0,
+        "skipped": 0
+      },
+      "chat": {
+        "read": 3,
+        "expected": 3,
+        "omitted": 0,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "pdf": {
+        "read": 3,
+        "expected": 3,
+        "omitted": 0,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "quiz-ui": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup-normal": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup-large": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup-land": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ai-ui": {
+        "read": 3,
+        "expected": 3,
+        "omitted": 0,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "upgrade": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "restart": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "read": 70,
+    "expected": 70,
+    "omitted": 0,
+    "passed": 70,
+    "failed": 0,
+    "skipped": 0
+  },
+  "api36": {
+    "groups": {
+      "large": {
+        "read": 5,
+        "expected": 5,
+        "omitted": 0,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "race": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "quiz": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ai-image": {
+        "read": 10,
+        "expected": 10,
+        "omitted": 0,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ai-consent": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "picker": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "pdf": {
+        "read": 3,
+        "expected": 3,
+        "omitted": 0,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "backup-ui": {
+        "read": 2,
+        "expected": 2,
+        "omitted": 0,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "quiz-ui": {
+        "read": 1,
+        "expected": 1,
+        "omitted": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "ai-ui": {
+        "read": 3,
+        "expected": 3,
+        "omitted": 0,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "read": 28,
+    "expected": 28,
+    "omitted": 0,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0
+  },
+  "backupLimits": {
+    "metadataBytes": 33554432,
+    "attachmentBytes": 209715200,
+    "totalBytes": 536870912,
+    "attachments": 19999,
+    "zipEntries": 20002
+  },
+  "pdfRoundTrips": {
+    "33": [
+      {
+        "bytes": 33554431,
+        "sha256": "42454c8a6f0e1460163de72addc25ac6016be23c29dcc71d642e61bae5058b03",
+        "pages": 1,
+        "materialId": "04c5e08e-a2b5-4859-a228-af244bb1c3da",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      },
+      {
+        "bytes": 33554432,
+        "sha256": "8ccb2738d1b01eb0abe733dd8fb568c141621d8f1fbc103768466bec12e83855",
+        "pages": 1,
+        "materialId": "774bf641-3081-493e-9ac1-df4981bf6534",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      },
+      {
+        "bytes": 33554433,
+        "sha256": "4428dcf123338534ef72adb0dab13d5b03a00ec66355ec7378127a04f995bce4",
+        "pages": 1,
+        "materialId": "14338199-4160-4bbe-85f2-8e65004fb9f2",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      },
+      {
+        "bytes": 209715199,
+        "sha256": "df6f1ab673282bb16c9b8ad76fe4fe4657b6747931dcadec4eeca3e490dfd068",
+        "pages": 1,
+        "materialId": "bb84172a-c83f-4266-8409-8781b9afbb8a",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      },
+      {
+        "bytes": 209715200,
+        "sha256": "a124c545d8bbb0a606a449c9fbab4b2e6ab6bf7c5ed67440238b6a3771ec2cc4",
+        "pages": 1,
+        "materialId": "d817c6bf-a896-4a9d-ae11-5838023d45ed",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      }
+    ],
+    "36": [
+      {
+        "bytes": 33554431,
+        "sha256": "42454c8a6f0e1460163de72addc25ac6016be23c29dcc71d642e61bae5058b03",
+        "pages": 1,
+        "materialId": "7309ebfb-1797-4ec5-a8be-3febcbb561be",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      },
+      {
+        "bytes": 33554432,
+        "sha256": "8ccb2738d1b01eb0abe733dd8fb568c141621d8f1fbc103768466bec12e83855",
+        "pages": 1,
+        "materialId": "8609caf9-a1b2-45b6-8a37-c7ce7d8aed96",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      },
+      {
+        "bytes": 33554433,
+        "sha256": "4428dcf123338534ef72adb0dab13d5b03a00ec66355ec7378127a04f995bce4",
+        "pages": 1,
+        "materialId": "9adb113c-932d-4367-a884-0c498d738ff0",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      },
+      {
+        "bytes": 209715199,
+        "sha256": "df6f1ab673282bb16c9b8ad76fe4fe4657b6747931dcadec4eeca3e490dfd068",
+        "pages": 1,
+        "materialId": "eeea0a1e-72ae-421d-8bc0-17155e922375",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      },
+      {
+        "bytes": 209715200,
+        "sha256": "a124c545d8bbb0a606a449c9fbab4b2e6ab6bf7c5ed67440238b6a3771ec2cc4",
+        "pages": 1,
+        "materialId": "afe5e387-142b-427c-9ce2-9a455cb66ea7",
+        "read": 9,
+        "expected": 9,
+        "omitted": 0,
+        "roundTrip": true
+      }
+    ]
+  },
+  "quizScope": {
+    "33": {
+      "read": 42,
+      "expected": 42,
+      "omitted": 0,
+      "valid": 36,
+      "missing": 6,
+      "missingTasks": [
+        {
+          "taskId": "h6:english-129#0#1",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#2",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#3",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#4",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#5",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#6",
+          "reason": "no_paper"
+        }
+      ]
+    },
+    "36": {
+      "read": 42,
+      "expected": 42,
+      "omitted": 0,
+      "valid": 36,
+      "missing": 6,
+      "missingTasks": [
+        {
+          "taskId": "h6:english-129#0#1",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#2",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#3",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#4",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#5",
+          "reason": "no_paper"
+        },
+        {
+          "taskId": "h6:english-129#0#6",
+          "reason": "no_paper"
+        }
+      ]
+    }
+  },
+  "quizIncrement": {
+    "read": 15,
+    "expected": 15,
+    "omitted": 0,
+    "incrementalIssues": 0,
+    "addedPapers": 1,
+    "addedQuestions": 5,
+    "revisedPapers": 2,
+    "revisedQuestions": 2,
+    "frozenTasks": 42,
+    "catalogMatched": 36,
+    "fullInventoryAuditExit": 1,
+    "legacyDuplicatePairs": [
+      {
+        "questionIds": [
+          "h6-2026-11-03-math-010-0-2-q5",
+          "h6-2026-10-30-math-010-0-1-q5"
+        ],
+        "unchangedSince": "47e9797",
+        "insideFrozenWeek": false
+      },
+      {
+        "questionIds": [
+          "h6-2026-12-10-math-052-r2-0-1-q4",
+          "h6-2026-11-11-math-052-0-1-q5"
+        ],
+        "unchangedSince": "47e9797",
+        "insideFrozenWeek": false
+      }
+    ],
+    "semanticReview": "新增5题与修订2题人工核对；三卷15题结构及资产一致性复算；无第三方学科审定"
+  },
+  "performance": {
+    "before-20": {
+      "archiveSha256": "301fb433cd4e7a23138b059b1616959405296e4164f2ecc1ca1ea1b244224ec3",
+      "read": 10,
+      "expected": 10,
+      "omitted": 0,
+      "saveToStateMs": [
+        32.092,
+        25.4248,
+        31.9619,
+        31.3883,
+        57.1156,
+        45.562,
+        15.0644,
+        25.8387,
+        30.0305,
+        20.4173
+      ],
+      "snapshotMs": [
+        18.6134,
+        21.3899,
+        20.8949,
+        64.5946,
+        26.4749,
+        9.8714,
+        12.7461,
+        30.5427,
+        21.4846,
+        10.2324
+      ],
+      "snapshotReads": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "saveMedianMs": 30.709400000000002,
+      "snapshotMedianMs": 21.142400000000002
+    },
+    "final-20": {
+      "archiveSha256": "301fb433cd4e7a23138b059b1616959405296e4164f2ecc1ca1ea1b244224ec3",
+      "read": 10,
+      "expected": 10,
+      "omitted": 0,
+      "saveToStateMs": [
+        35.696167,
+        35.648234,
+        35.87912,
+        36.602449,
+        37.266633,
+        33.530589,
+        34.411875,
+        34.315802,
+        35.941105,
+        34.691775
+      ],
+      "snapshotMs": [
+        7.095668,
+        6.979884,
+        7.977913,
+        8.163516,
+        5.201923,
+        6.595491,
+        5.559681,
+        6.553341,
+        5.397612,
+        4.898591
+      ],
+      "snapshotReads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "saveMedianMs": 35.6722005,
+      "snapshotMedianMs": 6.574415999999999
+    },
+    "before-3000": {
+      "archiveSha256": "d29f4fd5c8ebd57deefa32442d577a6d7711bc43fa049dde85807eb78bd1a29b",
+      "read": 10,
+      "expected": 10,
+      "omitted": 0,
+      "saveToStateMs": [
+        292.3134,
+        321.1714,
+        292.4843,
+        397.7016,
+        408.4876,
+        324.0294,
+        226.1577,
+        307.9117,
+        305.7833,
+        190.9747
+      ],
+      "snapshotMs": [
+        610.6619,
+        324.5344,
+        275.1759,
+        438.7687,
+        321.8576,
+        249.4874,
+        344.0616,
+        482.8606,
+        226.957,
+        592.1604
+      ],
+      "snapshotReads": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "saveMedianMs": 306.84749999999997,
+      "snapshotMedianMs": 334.298
+    },
+    "final-3000": {
+      "archiveSha256": "d29f4fd5c8ebd57deefa32442d577a6d7711bc43fa049dde85807eb78bd1a29b",
+      "read": 10,
+      "expected": 10,
+      "omitted": 0,
+      "saveToStateMs": [
+        117.964337,
+        106.803244,
+        92.796422,
+        97.354786,
+        96.641119,
+        92.418044,
+        105.796256,
+        118.852249,
+        120.031076,
+        106.207844
+      ],
+      "snapshotMs": [
+        89.478786,
+        72.486153,
+        75.812772,
+        62.896252,
+        73.835272,
+        87.117889,
+        87.153279,
+        109.43214,
+        75.751848,
+        95.249235
+      ],
+      "snapshotReads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "saveMedianMs": 106.00205,
+      "snapshotMedianMs": 81.4653305
+    }
+  },
+  "intermediateV5Performance": {
+    "final-20": {
+      "archiveSha256": "301fb433cd4e7a23138b059b1616959405296e4164f2ecc1ca1ea1b244224ec3",
+      "read": 10,
+      "expected": 10,
+      "omitted": 0,
+      "saveToStateMs": [
+        38.7967,
+        40.944,
+        40.1087,
+        37.9502,
+        37.743,
+        40.3989,
+        43.2205,
+        45.221,
+        39.0117,
+        41.5348
+      ],
+      "snapshotMs": [
+        10.514,
+        8.0459,
+        9.4206,
+        11.1545,
+        9.9479,
+        10.1185,
+        12.5983,
+        8.5121,
+        9.3505,
+        8.3845
+      ],
+      "snapshotReads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "saveMedianMs": 40.2538,
+      "snapshotMedianMs": 9.68425
+    },
+    "final-3000": {
+      "archiveSha256": "d29f4fd5c8ebd57deefa32442d577a6d7711bc43fa049dde85807eb78bd1a29b",
+      "read": 10,
+      "expected": 10,
+      "omitted": 0,
+      "saveToStateMs": [
+        539.9252,
+        649.0865,
+        616.9293,
+        382.4238,
+        429.9596,
+        268.2434,
+        532.7573,
+        620.9075,
+        833.9728,
+        1036.7233
+      ],
+      "snapshotMs": [
+        585.359,
+        522.895,
+        488.5279,
+        456.3123,
+        206.9625,
+        335.8206,
+        724.978,
+        832.0915,
+        808.3586,
+        898.585
+      ],
+      "snapshotReads": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "saveMedianMs": 578.42725,
+      "snapshotMedianMs": 554.127
+    }
+  },
+  "imeBoundaries": {
+    "33": {
+      "read": 12,
+      "expected": 12,
+      "omitted": 0,
+      "layouts": [
+        {
+          "layout": "正常字号竖屏",
+          "imeTop": 568,
+          "screenHeight": 900,
+          "controls": [
+            [
+              56.0,
+              480.0,
+              424.0,
+              536.0
+            ],
+            [
+              424.0,
+              488.0,
+              472.0,
+              536.0
+            ],
+            [
+              8.0,
+              488.0,
+              56.0,
+              536.0
+            ]
+          ]
+        },
+        {
+          "layout": "1.3 倍竖屏",
+          "imeTop": 568,
+          "screenHeight": 900,
+          "controls": [
+            [
+              56.0,
+              473.0,
+              424.0,
+              536.0
+            ],
+            [
+              424.0,
+              488.0,
+              472.0,
+              536.0
+            ],
+            [
+              8.0,
+              488.0,
+              56.0,
+              536.0
+            ]
+          ]
+        },
+        {
+          "layout": "2 倍竖屏",
+          "imeTop": 568,
+          "screenHeight": 900,
+          "controls": [
+            [
+              56.0,
+              420.0,
+              424.0,
+              536.0
+            ],
+            [
+              424.0,
+              488.0,
+              472.0,
+              536.0
+            ],
+            [
+              8.0,
+              488.0,
+              56.0,
+              536.0
+            ]
+          ]
+        },
+        {
+          "layout": "约 400dp 横屏",
+          "imeTop": 219,
+          "screenHeight": 480,
+          "controls": [
+            [
+              108.0,
+              131.0,
+              844.0,
+              187.0
+            ],
+            [
+              844.0,
+              139.0,
+              892.0,
+              187.0
+            ],
+            [
+              60.0,
+              139.0,
+              108.0,
+              187.0
+            ]
+          ]
+        }
+      ]
+    },
+    "36": {
+      "read": 12,
+      "expected": 12,
+      "omitted": 0,
+      "layouts": [
+        {
+          "layout": "正常字号竖屏",
+          "imeTop": 568,
+          "screenHeight": 900,
+          "controls": [
+            [
+              56.0,
+              480.0,
+              424.0,
+              536.0
+            ],
+            [
+              424.0,
+              488.0,
+              472.0,
+              536.0
+            ],
+            [
+              8.0,
+              488.0,
+              56.0,
+              536.0
+            ]
+          ]
+        },
+        {
+          "layout": "1.3 倍竖屏",
+          "imeTop": 568,
+          "screenHeight": 900,
+          "controls": [
+            [
+              56.0,
+              473.0,
+              424.0,
+              536.0
+            ],
+            [
+              424.0,
+              488.0,
+              472.0,
+              536.0
+            ],
+            [
+              8.0,
+              488.0,
+              56.0,
+              536.0
+            ]
+          ]
+        },
+        {
+          "layout": "2 倍竖屏",
+          "imeTop": 568,
+          "screenHeight": 900,
+          "controls": [
+            [
+              56.0,
+              420.0,
+              424.0,
+              536.0
+            ],
+            [
+              424.0,
+              488.0,
+              472.0,
+              536.0
+            ],
+            [
+              8.0,
+              488.0,
+              56.0,
+              536.0
+            ]
+          ]
+        },
+        {
+          "layout": "约 400dp 横屏",
+          "imeTop": 219,
+          "screenHeight": 480,
+          "controls": [
+            [
+              108.0,
+              131.0,
+              844.0,
+              187.0
+            ],
+            [
+              844.0,
+              139.0,
+              892.0,
+              187.0
+            ],
+            [
+              60.0,
+              139.0,
+              108.0,
+              187.0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "screenshots": {
+    "33": {
+      "read": 23,
+      "expected": 23,
+      "omitted": 0,
+      "files": [
+        "rel-backup-export-f1.0-o1.png",
+        "rel-backup-export-f1.6-o1.png",
+        "rel-backup-export-f1.6-o2.png",
+        "rel-restore-preview-f1.0-o1.png",
+        "rel-restore-preview-f1.6-o1.png",
+        "rel-restore-preview-f1.6-o2.png",
+        "rel-system-create-document-f1.0-o1.png",
+        "rel-system-create-document-f1.6-o1.png",
+        "uic-u01-01-preview.png",
+        "uic-u01-02-confirmed.png",
+        "uic-u01-03-undone.png",
+        "uic-u01-04-cancelled.png",
+        "uic-u02-01-concept-card.png",
+        "uic-u02-02-returned.png",
+        "uic-u02-02-task.png",
+        "uic-u03-landscape-400dp-draft.png",
+        "uic-u03-landscape-400dp-ime.png",
+        "uic-u03-normal-portrait-draft.png",
+        "uic-u03-normal-portrait-ime.png",
+        "uic-u03-scale13-portrait-draft.png",
+        "uic-u03-scale13-portrait-ime.png",
+        "uic-u03-scale2-portrait-draft.png",
+        "uic-u03-scale2-portrait-ime.png"
+      ],
+      "manualReview": "contact sheets and full-size changed IME/restore screens"
+    },
+    "36": {
+      "read": 18,
+      "expected": 18,
+      "omitted": 0,
+      "files": [
+        "rel-backup-export-f1.0-o1.png",
+        "rel-restore-preview-f1.0-o1.png",
+        "rel-system-create-document-f1.0-o1.png",
+        "uic-u01-01-preview.png",
+        "uic-u01-02-confirmed.png",
+        "uic-u01-03-undone.png",
+        "uic-u01-04-cancelled.png",
+        "uic-u02-01-concept-card.png",
+        "uic-u02-02-returned.png",
+        "uic-u02-02-task.png",
+        "uic-u03-landscape-400dp-draft.png",
+        "uic-u03-landscape-400dp-ime.png",
+        "uic-u03-normal-portrait-draft.png",
+        "uic-u03-normal-portrait-ime.png",
+        "uic-u03-scale13-portrait-draft.png",
+        "uic-u03-scale13-portrait-ime.png",
+        "uic-u03-scale2-portrait-draft.png",
+        "uic-u03-scale2-portrait-ime.png"
+      ],
+      "manualReview": "contact sheets and full-size changed IME/restore screens"
+    }
+  },
+  "upgrade": {
+    "from": "2.0.31/74",
+    "to": "2.0.32/75",
+    "firstInstallTime": "2026-10-31 05:11:58",
+    "installMode": "adb install -r; no uninstall or clear during upgrade",
+    "identityChecks": 7,
+    "attachmentChecks": 4,
+    "processPids": [
+      "6811",
+      "6880"
+    ],
+    "killedProcessConfirmed": true
+  },
+  "rejectedV5": {
+    "apkSha256": "26713fdb2c055dc21676bc79ad42a892dbaff985292b3a98610e01e7f2af2e61",
+    "status": "rejected_after_visual_QA",
+    "proof": "ime-probe36.log; v5-final36-ui/uic-u03-landscape-400dp-ime.png",
+    "strongerAssertionFailed": 1
+  },
+  "formalApkUnchanged": true,
+  "talkBackServiceSmoke": {
+    "read": 2,
+    "expected": 2,
+    "omitted": 0,
+    "bound": true,
+    "restoredUnbound": true,
+    "scope": "API33 service lifecycle only; full spoken interaction unverified"
+  },
+  "remoteCi": "not_observed",
+  "knownFailure": "full content audit: 2 preexisting duplicate-stem pairs outside frozen 42 tasks",
+  "unverified": [
+    "physical device",
+    "OEM background policies",
+    "real AI service/accuracy",
+    "real user archive coverage",
+    "long-term observation",
+    "full TalkBack interaction"
+  ],
+  "rawEvidence": "build/reliability-20261031/; final33-*.log, final36-*.log, final33/, final36/, app/build/test-results/testDebugUnitTest/, app/build/reports/"
+}
