@@ -69,7 +69,8 @@ fun StudySnapshot.searchMaterials(query: String, limit: Int = 30): MaterialSearc
     textMaterials().forEach { material ->
         val index = material.text.indexOf(q, ignoreCase = true)
         if (index >= 0) {
-            val page = pageAt(material.text, index) ?: material.page.takeIf { it > 0 }
+            val page = material.page.takeIf { material.pdfId.isNotBlank() && it > 0 }
+                ?: pageAt(material.text, index) ?: material.page.takeIf { it > 0 }
             add("text:${material.id}", "文字资料", material.name, material.text, material.taskId.ifBlank { null }, null, page, material.pdfId.ifBlank { null })
         }
     }

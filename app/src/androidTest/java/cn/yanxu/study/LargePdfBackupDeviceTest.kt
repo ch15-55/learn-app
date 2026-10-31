@@ -137,7 +137,10 @@ class LargePdfBackupDeviceTest {
             assertEquals(1,render(source))
             val material=repo.importPdf(Uri.fromFile(source),"D1 synthetic $i")
             created+=File(app.filesDir,"pdf-materials/${material.fileName}")
-            expected[material.fileName]=BackupLimits.sha256(source);source.delete()
+            val sourceHash=BackupLimits.sha256(source)
+            expected[material.fileName]=sourceHash
+            println("D1_SOURCE id=${material.id} bytes=${source.length()} sha256=$sourceHash pages=1")
+            source.delete()
         }
         repo.putRecord("task-note-draft:large-pdf-task","D1 current draft before replacing")
         val current=repo.snapshot();val before=identity()
@@ -164,7 +167,9 @@ class LargePdfBackupDeviceTest {
             assertEquals(current.versions,internal.bundle.data.versions)
             for(material in current.pdfMaterials()) {
                 val staged=File(internal.staging,BackupPaths.pdf(material.fileName))
-                assertEquals(expected.getValue(material.fileName),BackupLimits.sha256(staged));assertEquals(1,render(staged))
+                val stagedHash=BackupLimits.sha256(staged)
+                assertEquals(expected.getValue(material.fileName),stagedHash);assertEquals(1,render(staged))
+                println("D1_SAFETY_SHA id=${material.id} bytes=${staged.length()} sha256=$stagedHash pages=1")
             }
             backups.restore(internal)
             val recovered=repo.snapshot()
@@ -175,7 +180,9 @@ class LargePdfBackupDeviceTest {
                 val original=current.pdfMaterials().single{it.id==material.id}
                 assertEquals(original.copy(fileName=material.fileName),material)
                 val file=File(app.filesDir,"pdf-materials/${material.fileName}");created+=file
-                assertEquals(expected.getValue(original.fileName),BackupLimits.sha256(file));assertEquals(1,render(file))
+                val recoveredHash=BackupLimits.sha256(file)
+                assertEquals(expected.getValue(original.fileName),recoveredHash);assertEquals(1,render(file))
+                println("D1_RESTORED_SHA id=${material.id} bytes=${file.length()} sha256=$recoveredHash pages=1")
             }
         } finally {backups.discard(internal)}
         assertNoStages()
