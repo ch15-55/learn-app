@@ -12,6 +12,7 @@
 - `ParallelBackupRecoveryDeviceTest.kt`：本线，将安全副本定位从文件时间改为本次新增身份，拒绝时钟回拨时误选旧副本。
 - `ParallelBackupCancelUiDeviceTest.kt`：本线，同步当前独立备份/安全副本页面入口；系统选择器与返回采用有界实际等待，保留取消后全部身份/暂存断言。
 - `AiUiComfortDeviceTest.kt`：本线，明确请求横竖屏并等待真实字号/方向配置，防止仅写旋转设置却把竖屏截图误称横屏。
+- `app/src/main/java/cn/yanxu/study/ui/AiChatScreen.kt`：本线，API36 实际截图发现横屏 IME 遮挡后，按真实可用高度局部压缩固定区；测试读取原生 IME 边界并检查完整触摸区。
 - `drafts/task-quizzes/h6-2026-10-31-english-129-s0/`：本线，公开可靠知识来源的词根概念首步五题，非教材原题、不捏造页码。
 - `drafts/task-quizzes/h6-2026-10-22-math-001-s0/{manifest.json,questions.json,review.md}`：本线，修正当前范围已发现的 q2 端点选项错误，保留其他题与历史成绩。
 - `tools/rebuild_assets.py`、`requirements/evidence/1.7.13-quiz-coverage.json`：本线，来源新增一卷/五题后的精确数量闸门及生成账本；不动既有 intensive-20261021 他人审计表。

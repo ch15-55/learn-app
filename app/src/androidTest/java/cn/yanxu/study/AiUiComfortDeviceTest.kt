@@ -13,6 +13,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -149,14 +151,19 @@ class AiUiComfortDeviceTest {
 
     private fun screenHeightPx(): Int = rule.activity.window.decorView.height
 
-    /** 键盘上沿（屏幕坐标）；键盘没弹出时返回窗口高度。 */
+    /** 等原生窗口确实收到 IME insets；不能用 InputMethodManager 的请求状态代替已展示。 */
     private fun imeTopPx(): Int {
-        val dump = shell("dumpsys window displays")
-        val line = dump.lineSequence()
-            .firstOrNull { it.contains("ITYPE_IME") && it.contains("visible=true") }
-            ?: return screenHeightPx()
-        val m = Regex("frame=\\[\\d+,(\\d+)\\]").find(line) ?: return screenHeightPx()
-        return m.groupValues[1].toIntOrNull() ?: screenHeightPx()
+        var top: Int? = null
+        rule.activityRule.scenario.onActivity { activity ->
+            val view = activity.window.decorView
+            val insets = ViewCompat.getRootWindowInsets(view)
+            val bottom = insets?.getInsets(WindowInsetsCompat.Type.ime())?.bottom ?: 0
+            if (insets?.isVisible(WindowInsetsCompat.Type.ime()) == true && bottom > 0) {
+                val location = IntArray(2); view.getLocationOnScreen(location)
+                top = location[1] + view.height - bottom
+            }
+        }
+        return requireNotNull(top) { "窗口尚未收到可见键盘的实际边界" }
     }
 
     private fun snapshot() = runBlocking(Dispatchers.IO) { repo.snapshot() }
@@ -962,6 +969,7 @@ class AiUiComfortDeviceTest {
             val imeUp = showIme()
             assertTrue("[$label] 键盘没有弹出，无法核对键盘遮挡", imeUp)
             val imeTop = imeTopPx()
+            println("AI_UI_IME label=$label top=$imeTop screenHeight=${screenHeightPx()}")
             val inputWithIme = rule.onAllNodes(hasSetTextAction(), useUnmergedTree = true).fetchSemanticsNodes()
             assertTrue("[$label] 键盘弹起后输入框仍在", inputWithIme.isNotEmpty())
             assertTrue(
@@ -978,6 +986,12 @@ class AiUiComfortDeviceTest {
                 "[$label] 键盘弹起后附件入口必须可见：${attachWithIme.firstOrNull()?.boundsInRoot}（键盘上沿 $imeTop）",
                 attachWithIme.isNotEmpty() && fullyReachable(attachWithIme.first().boundsInRoot, imeTop)
             )
+            assertTrue("[$label] 键盘弹起后输入框不得被挤成细线", inputWithIme.first().boundsInRoot.height >= minTouch - 2f)
+            listOf("发送" to sendWithIme.first(), ATTACH_LABEL to attachWithIme.first()).forEach { (name, node) ->
+                val bounds = node.boundsInRoot
+                assertTrue("[$label] 键盘弹起后 $name 必须保留完整触摸区：$bounds", bounds.width >= minTouch - 2f && bounds.height >= minTouch - 2f)
+            }
+            println("AI_UI_IME_BOUNDS label=$label input=${inputWithIme.first().boundsInRoot} send=${sendWithIme.first().boundsInRoot} attach=${attachWithIme.first().boundsInRoot}")
             shot("u03-${layoutSlug(label)}-ime")
 
             // 输入中文草稿 → 立刻返回 → 再进入原会话：草稿与附件不丢，不误发送。
@@ -1013,7 +1027,10 @@ class AiUiComfortDeviceTest {
         rule.waitForIdle()
         val deadline = System.currentTimeMillis() + 8000
         while (System.currentTimeMillis() < deadline) {
-            if (shell("dumpsys input_method | grep mInputShown").contains("mInputShown=true")) return true
+            if (runCatching { imeTopPx() in 1 until screenHeightPx() }.getOrDefault(false)) {
+                rule.waitForIdle()
+                return true
+            }
             Thread.sleep(250)
         }
         return false

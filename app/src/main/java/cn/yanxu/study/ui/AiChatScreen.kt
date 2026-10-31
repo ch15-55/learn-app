@@ -143,11 +143,7 @@ fun AiChatScreen(
     // 这时固定区必须让位给输入框，否则大字号 + 长草稿会把输入框挤成 0 高，用户根本没法打字。
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     val configuration = LocalConfiguration.current
-    val shortScreen = configuration.screenHeightDp < 400
-    val shortScreenWithIme = shortScreen && imeVisible
     val narrowLargeText = configuration.screenWidthDp <= 360 && configuration.fontScale >= 1.25f
-    val hideBanner = imeVisible || shortScreen
-    val compactAttachments = imeVisible || shortScreen || narrowLargeText
     var manageImages by rememberSaveable(sessionId) { mutableStateOf(false) }
     var confirmImageSend by rememberSaveable(sessionId) { mutableStateOf(false) }
     var confirmImageRetry by rememberSaveable(sessionId) { mutableStateOf<String?>(null) }
@@ -170,7 +166,13 @@ fun AiChatScreen(
         else sendNow()
     }
 
-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+        // 用避让系统区域后的实际高度；整窗配置高度不能表示横屏键盘上方还剩多少空间。
+        val shortScreen = maxHeight < 400.dp
+        val shortScreenWithIme = maxHeight < 240.dp || (shortScreen && imeVisible)
+        val hideBanner = imeVisible || shortScreen
+        val compactAttachments = imeVisible || shortScreen || narrowLargeText
+        Column(Modifier.fillMaxSize()) {
         if (!shortScreenWithIme) Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onBack) { Icon(Icons.Outlined.ArrowBack, "返回") }
             Column(Modifier.weight(1f)) {
@@ -328,6 +330,8 @@ fun AiChatScreen(
                 }
             }
         }
+    }
+
     }
 
     if (manageImages) {
