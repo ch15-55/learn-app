@@ -105,7 +105,7 @@ class BackupManager(private val repo: Repository) {
             require(File(name).name==name){"无效附件路径"}
             "evidence/$name" to File(repo.evidenceDir,name).also{require(it.isFile){"附件丢失：$name"}}
         }
-        val pdf = s.pdfMaterials().map { material ->
+        val pdf = s.pdfBackupMaterials().map { material ->
             require(File(material.fileName).name==material.fileName){"无效 PDF 路径"}
             BackupPaths.pdf(material.fileName) to File(File(repo.context.filesDir,"pdf-materials"),material.fileName)
                 .also{require(it.isFile){"PDF 原件丢失：${material.name}"}}
@@ -126,8 +126,8 @@ class BackupManager(private val repo: Repository) {
         writeArchive(file,s,attachmentFiles(s))
     }
 
-    /** 安全副本与外部备份走同一流式写入和容量校验，绝不把大附件读进一个 ByteArray。 */
-    private suspend fun writeArchive(file: File, s: StudySnapshot, files: List<Pair<String,File>>, missing: List<String> = emptyList()) {
+    /** 安全副本与外部备份共用流式写入、单项和数量校验；私有安全档总量另按现有单项上界约束，绝不把大附件读进一个 ByteArray。 */
+    private suspend fun writeArchive(file: File, s: StudySnapshot, files: List<Pair<String,File>>, missing: List<String> = emptyList(), privateSafety: Boolean = false) {
         val active=currentCoroutineContext()
         val bundle=BackupBundle(exportedAt=System.currentTimeMillis(),data=s)
         val hashes=JsonObject()
@@ -137,18 +137,18 @@ class BackupManager(private val repo: Repository) {
         files.forEach{(name,source)->require(backupEntryAllowed(name)){"无效附件路径：$name"};BackupLimits.checkEntry(name,source.length())}
         BackupLimits.checkEntry("data.json",data.size.toLong())
         BackupLimits.checkEntry("preferences.json",preferences.size.toLong())
-        BackupLimits.checkTotal(data.size.toLong()+preferences.size+files.sumOf{it.second.length()})
+        BackupLimits.checkTotal(data.size.toLong()+preferences.size+files.sumOf{it.second.length()},privateSafety)
         require(files.size+3+(if(missing.isEmpty())0 else 1)<=BackupLimits.MAX_ENTRIES){"备份文件数量超限"}
         file.outputStream().use { stream -> ZipOutputStream(stream).use { zip ->
             var written=0L
-            fun put(name: String, bytes: ByteArray) { active.ensureActive();written+=bytes.size;BackupLimits.checkEntry(name,bytes.size.toLong());BackupLimits.checkTotal(written);hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
+            fun put(name: String, bytes: ByteArray) { active.ensureActive();written+=bytes.size;BackupLimits.checkEntry(name,bytes.size.toLong());BackupLimits.checkTotal(written,privateSafety);hashes.addProperty(name,digest(bytes)); zip.putNextEntry(ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
             fun putFile(name: String, source: File) {
                 val md=MessageDigest.getInstance("SHA-256")
                 var entryBytes=0L
                 zip.putNextEntry(ZipEntry(name))
                 source.inputStream().use { input ->
                     val buffer=ByteArray(64*1024)
-                    while(true){ active.ensureActive();val n=input.read(buffer); if(n<0)break; written+=n;entryBytes+=n;BackupLimits.checkEntry(name,entryBytes);BackupLimits.checkTotal(written);md.update(buffer,0,n);zip.write(buffer,0,n) }
+                    while(true){ active.ensureActive();val n=input.read(buffer); if(n<0)break; written+=n;entryBytes+=n;BackupLimits.checkEntry(name,entryBytes);BackupLimits.checkTotal(written,privateSafety);md.update(buffer,0,n);zip.write(buffer,0,n) }
                 }
                 zip.closeEntry()
                 hashes.addProperty(name,md.digest().joinToString(""){"%02x".format(it)})
@@ -161,7 +161,7 @@ class BackupManager(private val repo: Repository) {
                 add("missing",com.google.gson.JsonArray().apply{missing.forEach{add(it)}})
             }.toString().toByteArray(Charsets.UTF_8))
             val manifest=hashes.toString().toByteArray(Charsets.UTF_8)
-            BackupLimits.checkEntry("checksums.json",manifest.size.toLong());BackupLimits.checkTotal(written+manifest.size)
+            BackupLimits.checkEntry("checksums.json",manifest.size.toLong());BackupLimits.checkTotal(written+manifest.size,privateSafety)
             active.ensureActive();zip.putNextEntry(ZipEntry("checksums.json"));zip.write(manifest);zip.closeEntry()
         } }
     }
@@ -276,7 +276,7 @@ class BackupManager(private val repo: Repository) {
                     dest.outputStream().use { out ->
                         val buffer=ByteArray(16384); var entryBytes=0L
                         while(true) { active.ensureActive();val n=zip.read(buffer); if(n<0)break; total+=n; entryBytes+=n
-                            BackupLimits.checkTotal(total);BackupLimits.checkEntry(entry.name,entryBytes);out.write(buffer,0,n) }
+                            BackupLimits.checkTotal(total,privateSafety=trustedLegacy);BackupLimits.checkEntry(entry.name,entryBytes);out.write(buffer,0,n) }
                     }
                     zip.closeEntry()
                 }
@@ -338,13 +338,13 @@ class BackupManager(private val repo: Repository) {
         val s=repo.snapshot()
         val evidenceNames=(s.images.map{it.fileName}+s.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
             .map{name->"evidence/$name" to File(repo.evidenceDir,name)}
-        val pdfNames=s.pdfMaterials().map{m->BackupPaths.pdf(m.fileName) to File(File(repo.context.filesDir,"pdf-materials"),m.fileName)}
+        val pdfNames=s.pdfBackupMaterials().map{m->BackupPaths.pdf(m.fileName) to File(File(repo.context.filesDir,"pdf-materials"),m.fileName)}
         val chatNames=s.chatAttachmentNames().map{name->BackupPaths.chat(name) to File(File(repo.context.filesDir,"chat-files"),name)}
         val names=evidenceNames+pdfNames+chatNames
         val readable=names.mapNotNull{(archive,source)->source.takeIf{it.isFile && source.name==File(archive).name}?.let{archive to it}}
         val missing=names.map{it.first}.filter{archive->readable.none{it.first==archive}}
         try {
-            writeArchive(file,s,readable,missing)
+            writeArchive(file,s,readable,missing,privateSafety=true)
             discard(preview(Uri.fromFile(file)))
         } catch(e:Exception) {file.delete();throw e}
     }
@@ -364,16 +364,18 @@ class BackupManager(private val repo: Repository) {
         val created=mutableListOf<File>()
         var oldPreferences:String?=null
         var committed=false
+        var operationSafety:File?=null
         try {
             oldPreferences=repo.exportPreferences()
             // Keep a local safety backup before replacing any existing records.
-            val safety=File(repo.context.filesDir,"before-restore-${System.currentTimeMillis()}.zip")
+            val safety=File(repo.context.filesDir,"before-restore-${System.currentTimeMillis()}-${UUID.randomUUID()}.zip")
+            operationSafety=safety
             exportSafety(safety)
             val omitted=preview.omittedAttachments.toSet()
             val raw=preview.bundle.data
             val evidence=(raw.images.map{it.fileName}+raw.courses.map{it.attachment}.filter{it.isNotBlank()}).distinct()
                 .filter{"evidence/$it" !in omitted}
-            val pdfs=raw.pdfMaterials().map{
+            val pdfs=raw.pdfBackupMaterials().map{
                 require(File(it.fileName).name==it.fileName && it.fileName.isNotBlank()){"无效 PDF 文件名"}
                 it.fileName
             }.filter{BackupPaths.pdf(it) !in omitted}
@@ -430,7 +432,7 @@ class BackupManager(private val repo: Repository) {
             resyncSchedules()
             val referenced=(s.images.map{it.fileName}+s.courses.map{it.attachment}).toSet()
             repo.evidenceDir.listFiles()?.filter{it.isFile && it.name !in referenced}?.forEach{it.delete()}
-            val referencedPdf=s.pdfMaterials().map{it.fileName}.toSet()
+            val referencedPdf=s.pdfBackupMaterials().map{it.fileName}.toSet()
             pdfDir.listFiles()?.filter{it.isFile && it.extension=="pdf" && it.name !in referencedPdf}?.forEach{it.delete()}
             val referencedChat=s.chatAttachmentNames().toSet()
             chatDir.listFiles()?.filter{it.isFile && it.name !in referencedChat}?.forEach{it.delete()}
@@ -440,6 +442,11 @@ class BackupManager(private val repo: Repository) {
             if(!committed)try {
                 withContext(NonCancellable){created.forEach{it.delete()};oldPreferences?.let{repo.restorePreferences(it);resyncSchedules()}}
             } catch(rollback:Exception) {e.addSuppressed(rollback)}
+            if(!committed)try {
+                withContext(NonCancellable){operationSafety?.let{file->
+                    if(file.exists())check(file.delete()){"本次恢复未提交，安全副本清理失败：${file.name}"}
+                }}
+            } catch(cleanup:Exception) {e.addSuppressed(cleanup)}
             // 恢复失败也要释放预览暂存：里面是全部附件的解压副本。
             // 应用的缓存清理只删可重建缓存、明确保留 restore-*，不释放就会一直堆在应用缓存里。
             runCatching { discard(preview) }

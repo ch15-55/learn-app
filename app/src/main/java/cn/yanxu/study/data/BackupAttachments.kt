@@ -19,7 +19,19 @@ object BackupPaths {
             Regex("chat-files/[A-Za-z0-9_.-]{1,120}").matches(name)
 }
 
-fun StudySnapshot.pdfBackupNames(): List<String> = pdfMaterials().map {
+/** 备份不能沿用界面读取辅助记录时的空值回退，否则坏描述会隐去附件引用。 */
+internal fun parsePdfBackupRecords(description: String): List<PdfMaterial> = try {
+    val parsed:List<PdfMaterial?>?=Gson().fromJson(description,object:com.google.gson.reflect.TypeToken<List<PdfMaterial?>>(){}.type)
+    requireNotNull(parsed).map{requireNotNull(it)}
+} catch(e:Exception) {throw IllegalArgumentException("PDF 资料记录损坏，无法解析",e)}
+
+internal fun StudySnapshot.pdfBackupMaterials():List<PdfMaterial> {
+    val records=versions.filter{it.id=="pdf-materials"}
+    require(records.size<=1){"PDF 资料记录重复"}
+    return records.singleOrNull()?.let{parsePdfBackupRecords(it.description)} ?: emptyList()
+}
+
+fun StudySnapshot.pdfBackupNames(): List<String> = pdfBackupMaterials().map {
     require(File(it.fileName).name == it.fileName && it.fileName.isNotBlank()) { "无效 PDF 文件名" }
     BackupPaths.pdf(it.fileName)
 }
@@ -40,9 +52,7 @@ fun rewritePdfRecords(
 ): List<StudyPlanVersion> = versions.mapNotNull { version ->
     if (version.id != "pdf-materials") return@mapNotNull version
     val gson = Gson()
-    val old = runCatching {
-        gson.fromJson<List<PdfMaterial>>(version.description, object : com.google.gson.reflect.TypeToken<List<PdfMaterial>>() {}.type)
-    }.getOrNull() ?: return@mapNotNull version
+    val old = parsePdfBackupRecords(version.description)
     val kept = old.mapNotNull { material ->
         val key = BackupPaths.pdf(material.fileName)
         if (key in omitted) return@mapNotNull null

@@ -26,12 +26,11 @@ data class MaterialSearchResult(
 fun StudySnapshot.searchMaterials(query: String, limit: Int = 30): MaterialSearchResult {
     val q = query.trim()
     if (q.isBlank()) return MaterialSearchResult(emptyList(), images.size, "输入关键词后再查找。")
-    val lower = q.lowercase()
     val hits = mutableListOf<MaterialHit>()
 
     fun add(sourceId: String, kind: String, label: String, text: String, taskId: String? = null, nodeId: String? = null, page: Int? = null, pdfId: String? = null) {
         if (text.isBlank()) return
-        val index = text.lowercase().indexOf(lower)
+        val index = text.indexOf(q, ignoreCase = true)
         if (index < 0) return
         val start = (index - 40).coerceAtLeast(0)
         val end = (index + q.length + 40).coerceAtMost(text.length)
@@ -46,7 +45,9 @@ fun StudySnapshot.searchMaterials(query: String, limit: Int = 30): MaterialSearc
             Regex("""第\s*(\d{1,4})\s*页"""),
             Regex("""---+\s*(\d{1,4})\s*---+""")
         )
-        return patterns.mapNotNull { p -> p.findAll(before).lastOrNull()?.groupValues?.getOrNull(1)?.toIntOrNull() }.maxOrNull()
+        return patterns.mapNotNull { p ->
+            p.findAll(before).lastOrNull { it.groupValues[1].toInt() > 0 }
+        }.maxByOrNull { it.range.first }?.groupValues?.get(1)?.toIntOrNull()
     }
 
     tasks.forEach { task ->
@@ -66,8 +67,11 @@ fun StudySnapshot.searchMaterials(query: String, limit: Int = 30): MaterialSearc
         add("concept:${c.id}", "概念卡", c.title, listOf(c.explanation, c.example, c.confusion).joinToString("\n"), null, c.nodeId)
     }
     textMaterials().forEach { material ->
-        val index = material.text.lowercase().indexOf(lower)
-        if (index >= 0) add("text:${material.id}", "文字资料", material.name, material.text, material.taskId.ifBlank { null }, null, pageAt(material.text, index), material.pdfId.ifBlank { null })
+        val index = material.text.indexOf(q, ignoreCase = true)
+        if (index >= 0) {
+            val page = pageAt(material.text, index) ?: material.page.takeIf { it > 0 }
+            add("text:${material.id}", "文字资料", material.name, material.text, material.taskId.ifBlank { null }, null, page, material.pdfId.ifBlank { null })
+        }
     }
     val distinct = hits.distinctBy { it.sourceId }.take(limit.coerceIn(1, 100))
     val scanned = images.size

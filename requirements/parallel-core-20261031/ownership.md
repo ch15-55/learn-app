@@ -4,14 +4,14 @@
 
 | 精确路径 | 所有者 | 当前状态 |
 |---|---|---|
-| app/src/main/java/cn/yanxu/study/engine/TimerSwitch.kt | A-timer 子 AI | 阶段1只读，先交契约/用例；主控改前测试后才准修复 |
-| app/src/test/java/cn/yanxu/study/engine/TimerSwitchTest.kt | A-timer 子 AI | 阶段1只读，主控安排后写必要测试 |
+| app/src/main/java/cn/yanxu/study/engine/TimerSwitch.kt | A-timer 子 AI | 改前已实跑；A不改生产，B/C准做必要最小修复 |
+| app/src/test/java/cn/yanxu/study/engine/TimerSwitchTest.kt | A-timer 子 AI | 改前已实跑；保持原断言，修后由主控统一检查 |
 | requirements/parallel-core-20261031/receipts/A-timer.md | A-timer 子 AI | 独立回执 |
-| app/src/main/java/cn/yanxu/study/engine/ReminderPolicy.kt | B-reminder 子 AI | 阶段1只读，先交契约/用例；主控改前测试后才准修复 |
-| app/src/test/java/cn/yanxu/study/engine/ReminderPolicyTest.kt | B-reminder 子 AI | 阶段1只读，主控安排后写必要测试 |
+| app/src/main/java/cn/yanxu/study/engine/ReminderPolicy.kt | B-reminder 子 AI | 改前已实跑；A不改生产，B/C准做必要最小修复 |
+| app/src/test/java/cn/yanxu/study/engine/ReminderPolicyTest.kt | B-reminder 子 AI | 改前已实跑；保持原断言，修后由主控统一检查 |
 | requirements/parallel-core-20261031/receipts/B-reminder.md | B-reminder 子 AI | 独立回执 |
-| app/src/main/java/cn/yanxu/study/engine/MaterialSearch.kt | C-search 子 AI | 阶段1只读，先交契约/用例；主控改前测试后才准修复 |
-| app/src/test/java/cn/yanxu/study/engine/MaterialSearchTest.kt | C-search 子 AI | 阶段1只读，主控安排后写必要测试 |
+| app/src/main/java/cn/yanxu/study/engine/MaterialSearch.kt | C-search 子 AI | 改前已实跑；A不改生产，B/C准做必要最小修复 |
+| app/src/test/java/cn/yanxu/study/engine/MaterialSearchTest.kt | C-search 子 AI | 改前已实跑；保持原断言，修后由主控统一检查 |
 | requirements/parallel-core-20261031/receipts/C-search.md | C-search 子 AI | 独立回执 |
 | app/src/main/java/cn/yanxu/study/data/BackupLimits.kt | 主控 D1/D2/D3 | 核对当前安全副本容量契约 |
 | app/src/main/java/cn/yanxu/study/data/BackupManager.kt | 主控 D1/D2/D3 | 核对安全副本失败生命周期及恢复事务 |

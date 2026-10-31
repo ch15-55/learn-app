@@ -25,6 +25,22 @@ class BackupLimitsTest {
         assertThrows(IllegalArgumentException::class.java){BackupLimits.checkTotal(-1)}
     }
 
+    @Test fun privateSafetyAllowsCurrentLargeStateWithoutChangingTheExternalContract() {
+        val legalCurrent=3L*180*1024*1024+6
+        assertThrows(IllegalArgumentException::class.java){BackupLimits.checkTotal(legalCurrent)}
+        BackupLimits.checkTotal(legalCurrent,privateSafety=true)
+        assertEquals(512L*1024*1024,BackupLimits.MAX_TOTAL_BYTES)
+        assertEquals(BackupLimits.MAX_ATTACHMENTS*BackupLimits.MAX_ATTACHMENT_BYTES+4*BackupLimits.MAX_METADATA_BYTES,BackupLimits.MAX_SAFETY_TOTAL_BYTES)
+    }
+
+    @Test fun privateSafetyStillHasFiniteTotalAndUnchangedIndividualLimits() {
+        BackupLimits.checkTotal(BackupLimits.MAX_SAFETY_TOTAL_BYTES,privateSafety=true)
+        assertThrows(IllegalArgumentException::class.java){BackupLimits.checkTotal(BackupLimits.MAX_SAFETY_TOTAL_BYTES+1,privateSafety=true)}
+        assertThrows(IllegalArgumentException::class.java){BackupLimits.checkTotal(-1,privateSafety=true)}
+        assertThrows(IllegalArgumentException::class.java){BackupLimits.checkEntry("pdf-materials/a.pdf",BackupLimits.MAX_ATTACHMENT_BYTES+1)}
+        assertThrows(IllegalArgumentException::class.java){BackupLimits.checkEntry("data.json",BackupLimits.MAX_METADATA_BYTES+1)}
+    }
+
     @Test fun streamingDigestHasPositiveNegativeAndCancellationControls() {
         val dir=File("build/reliability-20261031/unit").apply{mkdirs()}
         val file=File(dir,"digest.bin")

@@ -1,5 +1,5 @@
 {
-  "status": "before_fix_checkpoint_not_delivered",
+  "status": "logic_fixed_integration_and_device_pending",
   "baselineProductionCommit": "ccb0f77ae8eed21e4ace4ec10dfa85e6beb2d215",
   "baselineApkSha256": "ade684f607dd5a0147b994596a982d508337fc3d2d17bdc92d64ae00632fe4c4",
   "baselineTestApkSha256": "f70a519447d6633da4f6ea49b67ac61ab0dc227b8e12290988a8e6309a1b3e96",
@@ -95,5 +95,15 @@
       "stackFirstLine": "java.lang.IllegalArgumentException: 备份解压总量超过 512MiB 上限"
     }
   ],
-  "notInherited": "Old 2.0.32 candidate f8e2d60... validation is historical; this baseline was rebuilt and verified by its actual installed digest."
+  "notInherited": "Old 2.0.32 candidate f8e2d60... validation is historical; this baseline was rebuilt and verified by its actual installed digest.",
+  "intermediateTargetedJvm": {
+    "read": 41,
+    "expected": 41,
+    "omitted": 0,
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0,
+    "classesRead": 7,
+    "classesExpected": 7
+  }
 }

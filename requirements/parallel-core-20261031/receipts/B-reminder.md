@@ -1,4 +1,4 @@
-# B 提醒规则回执（阶段2仅补测试，未执行）
+# B 提醒规则回执（阶段3最小修复已写，改后未执行）
 
 所有者：/root/reminder。仅可写 ReminderPolicy.kt、ReminderPolicyTest.kt 和本回执；阶段1仅写回执；阶段2经主控授权仅修改 ReminderPolicyTest.kt，生产 ReminderPolicy.kt 未改，没有运行 Gradle/Git、没有启动或操作设备、没有写共享 build、没有派生子 AI。公共 ownership/handoff 未动。
 
@@ -72,3 +72,18 @@ ScheduleAwareReminderWorker.kt:37-40 在实际执行时重新调用严格未来�
 新增 `courseBufferEnteringQuietHoursMovesToNextMorning`（晚课缓冲22:35进入静默→次日07:00，旧码预计绿）及 `fullFourteenDayWindowReturnsARecheckWithoutReminderMessage`（七个星期日程07:00–22:30、已有到期review，旧码预计红）。耗尽用例只用现有 at/reason/message 接口，不引用新字段，不强行规定未获授权的复查具体分钟。
 
 本线阶段2累计新增4个测试，文件共8例；旧码静态预计5绿3红，实际仍未运行。写入4/期望4/遗漏0，生产源码未改；两个源码/测试文件现在停止写入，等待主控统一改前结果。
+
+## 阶段3：主控改前结果与必要修复
+
+主控回传：ReminderPolicyTest 改前实跑已读8/期望8/遗漏0，5通过/3失败/0跳过，恰为15段课程链、默认个人挡期、14日耗尽三个新增反例。主控 checkpoint 0299708 已推并核 SHA。本子 AI 没有独立运行 Gradle，不把主控回传冒充自己的实跑；原始日志/外部复算由主控归档。
+
+仅修改 ReminderPolicy.kt，测试8例及旧/新断言均未动：
+
+- 占用先用 ExamFocusMode.occupies 筛选，学校课程仍可忽略，个人挡期继续生效。
+- 从初次首选/静默调整后的候选日期起，最多14个日期；每日生效占用按开始时间排序、单向推进，15段同日链不再被14次上限截断。默认小时钳制、22:30–07:00和前后15分钟保留。
+- ReminderPlan 增加 available=true 默认派生字段（不入数据库）；耗尽返回 available=false，at为严格未来的复查时间，reason明确14天未找到，message为空。任务及真实到期复习统计原谓词未变，hasContent仍反映计数，不用伪造零计数掩盖不可用。
+- 普通未顺延/静默/课程分支原措辞保留；个人挡期确实推进时理由注明个人挡期，耗尽不声称冲突候选已避开。
+
+当下只是实现完成，改后执行0，8例是否通过待主控统一测试；静态预计8通过/0失败，不当成验证。源码写入已暂停，不运行构建/Git/模拟器；Worker/系统权限/后台策略均未改未验。
+
+主控应运行：`./gradlew.bat :app:testDebugUnitTest --tests cn.yanxu.study.engine.ReminderPolicyTest --tests cn.yanxu.study.engine.ScheduleExamFocusTest --console=plain`。第一类核对8/8/0及3个反例变绿，第二类保留旧/新课程口径对照。阶段3修改文件1/允许生产文件1/越界0；回执是唯一额外文档。

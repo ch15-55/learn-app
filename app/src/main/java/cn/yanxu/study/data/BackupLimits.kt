@@ -10,6 +10,8 @@ object BackupLimits {
     const val MAX_TOTAL_BYTES = 512L * 1024 * 1024
     const val MAX_ATTACHMENTS = 19999
     const val MAX_ENTRIES = 20002
+    // 仅应用私有安全档：不让外部512MiB合同阻断回滚快照，仍由现有数量/单项限制给出有限上界。
+    const val MAX_SAFETY_TOTAL_BYTES = MAX_ATTACHMENTS * MAX_ATTACHMENT_BYTES + 4 * MAX_METADATA_BYTES
 
     fun entryBytes(name: String): Long = if (
         name.startsWith("evidence/") || name.startsWith(BackupPaths.PDF_PREFIX) || name.startsWith(BackupPaths.CHAT_PREFIX)
@@ -21,8 +23,11 @@ object BackupLimits {
         }
     }
 
-    fun checkTotal(bytes: Long) {
-        require(bytes in 0..MAX_TOTAL_BYTES) { "备份解压总量超过 512MiB 上限" }
+    fun checkTotal(bytes: Long, privateSafety: Boolean = false) {
+        val limit=if(privateSafety)MAX_SAFETY_TOTAL_BYTES else MAX_TOTAL_BYTES
+        require(bytes in 0..limit) {
+            if(privateSafety)"恢复前安全副本总量超过附件数量与单项容量可表示的上限" else "备份解压总量超过 512MiB 上限"
+        }
     }
 
     fun sha256(file: File, checkActive: () -> Unit = {}): String {

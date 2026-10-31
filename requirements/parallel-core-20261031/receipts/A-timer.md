@@ -1,4 +1,4 @@
-# A：计时切换回执（阶段2测试已写，源码暂停，待主控改前检查）
+# A：计时切换回执（主控改前相关12例通过，生产不改，源码暂停）
 
 所有权：仅 `app/src/main/java/cn/yanxu/study/engine/TimerSwitch.kt`、`app/src/test/java/cn/yanxu/study/engine/TimerSwitchTest.kt` 与本回执；遵守本轮 ownership。阶段1只新增本回执，没有改生产/测试源码、运行 Git/Gradle、操作模拟器或派生子 AI。
 
@@ -41,7 +41,7 @@
 - 源码 SHA-256：TimerSwitch `63f72d2890cbcb1f6f290b29eea08d5c13544b4892545f959e7f89a6b40d680e`；TimerSwitchTest `205970be54d23a0151729ee335b1fb3e3ca2659d9a26fc7b65ffe1205b5ac42e`。
 - 影响：当前只新增回执，对 D1/D2/D3 备份补修无代码影响；未触及服务/VM/DB/备份/UI。
 
-## 主控命令与下一步
+## 阶段1建议命令与下一步（历史建议，未作为独立调用执行）
 
 主控先安排是否新增上述一例，冻结各线源码后统一运行：
 
@@ -60,3 +60,29 @@
 - **A 线源码写入已暂停**，等待主控统一运行改前检查；本子 AI 未运行 Gradle/Git/模拟器。
 
 阶段2 TimerSwitchTest SHA-256：`725a6cd1924ce9fe1a6388b386b40c156c48de3aaf494b6c7dec1558ba475902`。
+
+## 阶段3：主控改前执行结果（本子 AI 只读复核）
+
+主控已执行统一 JVM 改前检查，原始日志：`build/parallel-core-20261031/before-jvm.log`，XML 快照：`build/parallel-core-20261031/before-jvm-xml/`。本子 AI 另行读取该两份 XML 并核对 testcase 实际数量及 failure/error/skipped 子节点，不以 summary 标签代替结果。
+
+| 实际类 | 已读 / 期望 / 遗漏 | 通过 / 失败 / 错误 / 跳过 |
+|---|---|---|
+| cn.yanxu.study.engine.TimerSwitchTest | 6 / 6 / 0 | 6 / 0 / 0 / 0 |
+| cn.yanxu.study.engine.SessionClockTest | 6 / 6 / 0 | 6 / 0 / 0 / 0 |
+| A 相关合计 | 12 / 12 / 0 | 12 / 0 / 0 / 0 |
+
+新增 `repeatedFlushAcrossMidnightReplacesBothDayRows` 确实列入 TimerSwitchTest 的六个 testcase 且无失败；改前即通过，与阶段1预期一致。旧五例保留，**无需修改 TimerSwitch.kt**。
+
+注意：原始统一 before-jvm.log 整批为39例、9失败、exit1 / Gradle BUILD FAILED；A相关12例通过不能写成整批命令通过，其他线失败由主控分别处理。下列是主控提供的实际完整改前调用，前述只含两类的命令仅为阶段1建议，**没有单独执行过**：
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest --tests cn.yanxu.study.engine.TimerSwitchTest --tests cn.yanxu.study.engine.SessionClockTest --tests cn.yanxu.study.engine.ReminderPolicyTest --tests cn.yanxu.study.engine.MaterialSearchTest --tests cn.yanxu.study.data.BackupLimitsTest --tests cn.yanxu.study.data.BackupSafetyRulesTest --tests cn.yanxu.study.data.BackupAttachmentsTest --console=plain *> build/parallel-core-20261031/before-jvm.log
+```
+
+主控另维护 `build/parallel-core-20261031/commands.json` 与公共交接，本子 AI 不改这些公共文件。
+
+已核实证据文件（2份XML+1份日志）已读3/期望3/遗漏0。checkpoint 0299708 已推并核远 SHA 是主控报告；本子 AI 未运行 Git，不另声称独立核远。
+
+这些是 JVM 纯逻辑证据，跨日是固定时间输入的账本测试；没有启动前台服务或真实跨午夜等待。服务数据库失败、后台保活、通知、Activity/进程恢复均未由 A 线执行；上文 StudyTimerService 的静态线索保留为未实跑观察项，不修改服务、不声称已修复。
+
+当前源码与回执写入已暂停，等待主控收口；本次只更新本回执，没有运行 Gradle/Git/设备或派生任务。

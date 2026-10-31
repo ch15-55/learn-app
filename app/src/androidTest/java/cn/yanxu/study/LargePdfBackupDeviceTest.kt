@@ -154,6 +154,10 @@ class LargePdfBackupDeviceTest {
         assertEquals(target.tasks,repo.snapshot().tasks);assertEquals(target.attempts,repo.snapshot().attempts)
         assertTrue(repo.snapshot().pdfMaterials().isEmpty())
         val safety=app.filesDir.listFiles().orEmpty().single{it.name.startsWith("before-restore-") && it.name !in safeties}
+        // Check the copied external archive before a later successful undo may legitimately prune old safety files.
+        val copied=File(dir,"external-safety.zip");safety.copyTo(copied)
+        val externalFailure=runCatching{backups.preview(Uri.fromFile(copied))}.exceptionOrNull()
+        assertTrue(externalFailure?.message.orEmpty().contains("512MiB"));assertNoStages()
         val internal=backups.preview(Uri.fromFile(safety))
         try {
             assertEquals(current.pdfMaterials(),internal.bundle.data.pdfMaterials())
@@ -162,12 +166,20 @@ class LargePdfBackupDeviceTest {
                 val staged=File(internal.staging,BackupPaths.pdf(material.fileName))
                 assertEquals(expected.getValue(material.fileName),BackupLimits.sha256(staged));assertEquals(1,render(staged))
             }
+            backups.restore(internal)
+            val recovered=repo.snapshot()
+            assertEquals(current.tasks,recovered.tasks);assertEquals(current.attempts,recovered.attempts)
+            assertEquals(current.versions.filterNot{it.id=="pdf-materials"},recovered.versions.filterNot{it.id=="pdf-materials"})
+            assertEquals(3,recovered.pdfMaterials().size)
+            for(material in recovered.pdfMaterials()) {
+                val original=current.pdfMaterials().single{it.id==material.id}
+                assertEquals(original.copy(fileName=material.fileName),material)
+                val file=File(app.filesDir,"pdf-materials/${material.fileName}");created+=file
+                assertEquals(expected.getValue(original.fileName),BackupLimits.sha256(file));assertEquals(1,render(file))
+            }
         } finally {backups.discard(internal)}
-        // The private exception must not follow an archive copied to an external location.
-        val copied=File(dir,"external-safety.zip");safety.copyTo(copied)
-        val externalFailure=runCatching{backups.preview(Uri.fromFile(copied))}.exceptionOrNull()
-        assertTrue(externalFailure?.message.orEmpty().contains("512MiB"));assertNoStages()
-        println("D1_AFTER currentPdfBytes=$total restoredTarget=1/1 fullSafetyPdfHashes=3/3 renderedPages=3/3 externalCopiedSafetyRejected=1/1")
+        assertNoStages()
+        println("D1_AFTER currentPdfBytes=$total restoredTarget=1/1 fullSafetyPdfHashes=3/3 renderedPages=3/3 safetyRestoredPdfHashes=3/3 safetyRestoredLearningIdentity=1/1 externalCopiedSafetyRejected=1/1")
     }
 
     @Test fun malformedPdfMetadataWithValidChecksumsCannotChangeTheDatabase()=runBlocking(Dispatchers.IO) {

@@ -14,10 +14,12 @@ data class ReminderPlan(
     val reason: String,
     val tasks: Int,
     val due: Int,
-    val shifted: Boolean
+    val shifted: Boolean,
+    val available: Boolean = true
 ) {
     val hasContent get() = tasks > 0 || due > 0
     fun message(): String = when {
+        !available -> ""
         tasks > 0 && due > 0 -> "今天有 $tasks 项学习安排、$due 个知识点待复习，按自己的节奏开始。"
         tasks > 0 -> "今天有 $tasks 项学习安排，按自己的节奏开始。"
         due > 0 -> "有 $due 个知识点到期复习，花几分钟回看就够。"
@@ -45,19 +47,30 @@ fun StudySnapshot.planReminder(
         candidate = LocalDateTime.of(day, LocalTime.of(quietEndMinute / 60, quietEndMinute % 60))
         shifted = true
     }
-    // 课程前后 15 分钟与提醒窗口冲突时，顺延到这门课结束后；最多看 14 天。
-    // 第零节：按「每天没有课」的口径，提醒不再被课程顶开；静默时段和真实任务占用照旧。
-    repeat(if (ExamFocusMode.ignoresCourses(this)) 0 else 14) {
-        val date = candidate.toLocalDate()
-        val minute = candidate.hour * 60 + candidate.minute
-        val courses = courses.filter { courseActiveOn(it, date) }
-        val blocker = courses.firstOrNull { minute >= it.startMinute - 15 && minute < it.endMinute + 15 }
-        if (blocker == null) return@repeat
-        shifted = true
-        val after = blocker.endMinute + 15
-        candidate = if (quiet(after) || after >= 24 * 60) {
-            LocalDateTime.of(date.plusDays(1), LocalTime.of(quietEndMinute / 60, quietEndMinute % 60))
-        } else LocalDateTime.of(date, LocalTime.of(after / 60, after % 60))
+    // 课程前后 15 分钟与提醒窗口冲突时，顺延到这门课结束后；最多查 14 个日期。
+    // 学校课程可忽略，个人挡期在两种模式下都继续占用。
+    val occupied = courses.filter { ExamFocusMode.occupies(this, it) }
+    val firstDate = candidate.toLocalDate()
+    var available = false
+    var personalShift = false
+    for (offset in 0 until 14) {
+        val date = firstDate.plusDays(offset.toLong())
+        var minute = if (offset == 0) candidate.hour * 60 + candidate.minute else quietEndMinute
+        for (course in occupied.filter { courseActiveOn(it, date) }.sortedBy { it.startMinute }) {
+            if (minute >= course.startMinute - 15 && minute < course.endMinute + 15) {
+                minute = course.endMinute + 15
+                shifted = true
+                personalShift = personalShift || ExamFocusMode.isPersonalBlock(course)
+                if (quiet(minute) || minute >= 24 * 60) break
+            }
+        }
+        if (!quiet(minute) && minute < 24 * 60) {
+            candidate = LocalDateTime.of(date, LocalTime.of(minute / 60, minute % 60))
+            available = true
+            break
+        }
+        // 搜索耗尽时这只是下一次复查时间，不能把它当作已避开占用的提醒。
+        candidate = LocalDateTime.of(date.plusDays(1), LocalTime.of(quietEndMinute / 60, quietEndMinute % 60))
     }
     val targetDate = candidate.toLocalDate()
     val dayText = targetDate.toString()
@@ -66,9 +79,12 @@ fun StudySnapshot.planReminder(
     }
     val due = reviews.count { it.dueDate <= dayText }
     val reason = when {
+        !available -> "未来14天未找到可用提醒时间，暂不发送提醒，将于 ${candidate.toLocalDate()} ${candidate.toLocalTime()} 再检查。"
+        personalShift && ExamFocusMode.ignoresCourses(this) -> "避开了个人挡期与静默时段，顺延到 ${candidate.toLocalTime()}。系统后台限制可能让实际送达更晚。"
+        personalShift -> "避开了上课、个人挡期与静默时段，顺延到 ${candidate.toLocalTime()}。系统后台限制可能让实际送达更晚。"
         shifted && ExamFocusMode.ignoresCourses(this) -> "避开了静默时段，顺延到 ${candidate.toLocalTime()}。系统后台限制可能让实际送达更晚。"
         shifted -> "避开了上课与静默时段，顺延到 ${candidate.toLocalTime()}。系统后台限制可能让实际送达更晚。"
         else -> "按你设置的时间提醒；系统后台限制可能让实际送达更晚。"
     }
-    return ReminderPlan(candidate, reason, tasks, due, shifted)
+    return ReminderPlan(candidate, reason, tasks, due, shifted, available)
 }
