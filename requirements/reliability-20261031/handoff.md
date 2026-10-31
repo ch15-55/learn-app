@@ -1,4 +1,103 @@
+# 2026-10-31 D1/D2/D3 补修批次交接（候选未发布）
+
+分支 `task/reliability-20261031`；本批基线 `83b636e`（本分支已提交、**当时未推送**，远端仍为 `7492b1d`）。
+串行、无子 AI、无项目副本或 worktree。开工工作区只有他线未归属修改
+（`requirements/evidence/intensive-20261021/audit-table.*` 与既有未跟踪文件），未暂存、未清理、未提交。
+本批只处理 D1/D2/D3、旧内部副本摘要表述、新候选证据；不扩题库/UI/排程/性能，剩余六份来源不足小测继续缺卷。
+
+## 交付身份
+
+- **已测试交付**：候选 `app/build/outputs/apk/release/app-release.apk`，**20,794,051 字节**，
+  SHA-256 `5b2f49e78887c9ba1676606048615fde9f61682c9486e6a2ccc755b71113f3be`。
+- 设备测试 APK `app/build/outputs/apk/androidTest/release/app-release-androidTest.apk`，1,975,389 字节，
+  SHA-256 `65129ea9400d567173c82e1f3c5a3a739dc7249ff3115cecae05caf31f2c42b3`。
+- 包名 `cn.yanxu.study`，2.0.32/75，min26/target36，非 debuggable；**原证书 SHA-256
+  `aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9` 未换**（与上一批同证）。
+- 两台模拟器装机摘要由 runner 现场核对：装机包摘要必须等于本轮构建产物的摘要，否则直接拒绝继续。
+- **Git 备份快照**：本批分批提交与推送结果见本文件末尾「Git 交付」。
+- **已发布**：无。没有合并 main、没有 Tag/Release，`dist/YanXu.apk` 仍是正式 2.0.31/74
+  （SHA-256 `bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3`），未覆盖。
+
+## D1/D2/D3 结论
+
+**D1（>512MiB 合法档案被恢复前置安全副本阻断）**
+外部 ZIP 与内部安全副本分两套上限。内部例外按**包内应用自写标记 `safety-internal.json`** 判定
+（私有目录 + 文件名 + 标记三项同时成立），外部 ZIP 仅改名 `before-restore-*` 仍按 512MiB 拒绝。
+内部硬上限 `100 × 200MiB + 4 × 32MiB`（由 `PdfLimits.MAX_MATERIALS`、`MAX_ATTACHMENT_BYTES`、
+`MAX_METADATA_BYTES` 复算），单项/条目/路径/引用不放宽；写副本前按附件实际长度预检可用空间，
+不足时在替换当前档案之前明确失败并保留原数据。内部副本可再次预览与恢复（走同一标记判定）。
+
+**D2（失败/取消后的安全副本留存）**
+语义在本批**改写**：失败或取消时**保留本轮已校验完整的副本**（它是恢复前原档案的完整快照），
+只回收本轮新附件与预览暂存；未完成 `.part` 立即删除；副本数量**当场**收敛到上限 3，不依赖下一次成功恢复。
+收敛只针对本应用当前命名（带序号）的副本，**升级前旧格式副本不由应用删除**。
+数据库/偏好回滚失败时该副本是唯一恢复依据，保留并在错误信息里指明文件名。
+文件名含单调序号 + UUID，留存按序号挑选，文件时间异常不影响取舍。
+
+**D3（坏 PDF 元数据静默当空记录）**
+`parsePdfBackupRecords` 在备份边界严格解析：没有 PDF 记录、合法空数组合法；非法 JSON、`null`、非数组、
+数组含 null、条目字段非法一律在预览/恢复提交前明确拒绝，保留原库与附件，失败原因指向 PDF 元数据而非摘要错误。
+通用 `record()` 的容错语义未改。
+
+**旧内部副本摘要表述**：存在 `checksums.json` 的副本逐项验证 SHA-256；**没有校验清单的旧副本只按容量、结构与引用校验，
+不声称完成过摘要验证**（ARCHITECTURE.md 与协议 §5 同口径）。
+
+## 实测口径与结果
+
+| 检查 | 已读 / 期望 / 遗漏 | 通过 / 失败 / 跳过 |
+|---|---|---|
+| JVM 定向 5 类（BackupLimits/BackupSafetyPolicy/BackupSafetyRules/BackupAttachments/BackupRetention） | 21/21/0 | 21/0/0 |
+| API33 release 设备矩阵 7 类 | 34/34/0 | 34/0/0 |
+| API36 release 设备矩阵 7 类 | 34/34/0 | 34/0/0 |
+
+`lintDebug`：**0 错误**、53 警告、2 提示。警告未清零；本线文件上的 3 条是
+`BackupSafetyPolicy.kt:61` 的 `commit()`/`UseKtx`（安全副本序号必须**同步**落盘，`apply()` 会在进程被杀时丢掉
+最后一次自增）与 `BackupManager.kt:397` 的 `UsableSpace`（建议改用 `StorageManager.getAllocatableBytes`，
+本轮仍用 `usableSpace` 判定可用空间）。均为建议项，不影响门禁；为保持**已测 APK 与源码身份一一对应**，
+本轮不再改动已验证的源码。
+
+设备矩阵类与用例数：`BackupBoundaryDeviceTest` 8、`LargePdfBackupDeviceTest` 7、`RestoreFailureUiDeviceTest` 2、
+`RemediationDeviceTest#fullBackupRestoresPreferencesAndSeenQuotesAndBoundsSafetyCopies` 1、
+`ParallelBackupRecoveryDeviceTest` 7、`Deep177DeviceTest` 8、`DailyUseRestoreRotationDeviceTest` 1。
+
+关键实测点（均为合成数据，专用 AVD `yanxu-parallel-core-20261031-api33/api36`，私有 ADB 5039）：
+
+- **D1**：3 份约 180MiB 合成 PDF（PdfRenderer 实开、逐份 SHA-256 与页数核对）使当前档案超过 512MiB；
+  外部完整导出仍被 512MiB 拒绝且原目标保留；恢复小备份成功后，**再从内部安全副本恢复回大档案**，
+  3 份 PDF 的 SHA-256/页数/资料 ID 与学习身份逐项读回一致；把该安全副本复制到外部位置仍被 512MiB 拒绝。
+- **D1 反例**：外部 ZIP 改名 `before-restore-s999-…zip` 放进私有目录（3 条各 175MiB、总量 525MiB），
+  拒绝原因明确是 512MiB 而不是单项上限，也不是内部上限。
+- **D2**：连续 6 次故意事务失败 → 有效副本保留且数量收敛到 3，保留下来的副本仍可预览读回；
+  取消发生在安全副本写完之后 → 副本保留且数量收敛；**偏好回滚失败**（shared_prefs 目录不可写）
+  → 错误信息指明副本文件名、副本保留、原库不变、副本仍可恢复；**文件时间异常**（把最早一份改成未来时间）
+  → 本轮副本仍保留、旧副本不因文件时间被留下；旧格式副本在任何路径都不被删除。
+- **D2 UI 契约**：`RestoreFailureUiDeviceTest` 2/2 —— 失败后确认框关闭、给出原因与下一步、
+  原数据/附件/偏好不变、预览暂存释放，**失败尝试自己的副本也留在「恢复前安全副本」列表里（两份）**，
+  重新选择后可以完成恢复。
+- **D3**：校验和正确但 `pdf-materials` 描述损坏的四种（`{broken`、`null`、`{}`、`[null]`）全部拒绝，
+  失败原因指向 PDF 元数据，原库与附件不变；合法空数组与无记录两种正例被接受。
+
+## 失败、未验与接手第一步
+
+- 本批先按旧语义跑设备用例时暴露两处真实冲突：`RestoreFailureUiDeviceTest`（基线既有契约，期望失败后保留副本）
+  与并发线 2e60567 的「失败即删本轮副本」相反；本批按 D2 要求以**保留副本**为准，并同步了
+  `LargePdfBackupDeviceTest` 的两处断言与协议、ARCHITECTURE 的表述。
+- 两个 UI 用例（`RestoreFailureUiDeviceTest`、`DailyUseRestoreRotationDeviceTest`）此前因
+  `06255fa` 的「我的」页面迁移而指向已不存在的入口文案「数据备份与恢复」而**先于本批就已失败**；
+  本批只把入口改到当前的 `me/safety` 子页面，未改断言内容。
+- 私有 ADB 5039 在本轮两次中途掉线；runner 已加「重启后重试一次」，两次掉线都发生在用例之间，未影响用例结论。
+- 未验：真机、真实模型/OCR、真实用户档案、厂商后台策略、真实磁盘 ENOSPC（空间预检只做了逻辑与用例层，
+  未注入真实磁盘写满）、通知投递与权限、远端 CI 运行结果（本轮未观测到远端 Actions 运行）。
+- 设备上的旧格式副本保留在应用私有目录但「我的」入口只列最近 3 份当前命名副本：属已知限制，不是删除风险。
+- 接手第一步：读本文件与 `requirements/parallel-core-20261031/backup-protocol.md`；
+  复算 `python -X utf8 build/parallel-core-20261031/recount_tests.py app/build/test-results/testDebugUnitTest BackupLimitsTest BackupSafetyPolicyTest BackupSafetyRulesTest BackupAttachmentsTest BackupRetentionTest`；
+  设备矩阵用 `powershell -ExecutionPolicy Bypass -File build/parallel-core-20261031/run_round2_matrix.ps1 -Api 33`（会现场核对装机摘要）。
+
+---
+
 # 2026-10-31 修复轮交接（已测试候选，未发布）
+
+> 以下为**上一批**（非本批）的记录，仅供追溯。
 
 分支 `task/reliability-20261031`；产品与设备驱动来源 `459a4b96d19e9f3975633b4e5ebd501dfa7bf890`；开工基线 `4487046`。串行、无子 Agent、无项目副本或 worktree。开工暂存为空，无相关已有修改，不制造空 checkpoint。既有及未归属修改/未跟踪项未暂存、未清理；本线按明确路径提交。
 

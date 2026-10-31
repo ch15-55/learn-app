@@ -21,4 +21,21 @@
 - `ARCHITECTURE.md`、`README.md`、`VERSIONING.md`、`requirements/reliability-20261031/`：本线，候选状态与证据交接。
 - `build/reliability-20261031/`、正常模块 build：本线，临时工具/日志/合成夹具/APK；不上传。
 
+## 2026-10-31 D1/D2/D3 补修批次（同一分支续作）
+
+参考检查点 `ccb0f77`，实际基线为已提交的 `83b636e`（本分支本地已提交、未推送）。本批次只处理 D1/D2/D3、
+旧内部副本摘要校验文档与新候选证据；不扩题库、UI、排程、性能，剩余六份来源不足小测继续缺卷。
+
+- `app/src/main/java/cn/yanxu/study/data/BackupManager.kt`：本线，D1 内部容量例外与空间预检、D2 失败/取消保留有效副本并立即收敛。
+- `app/src/main/java/cn/yanxu/study/data/BackupSafetyPolicy.kt`：本线，本应用当前命名副本的识别与收敛范围（旧格式副本不由应用删除）。
+- `app/src/main/java/cn/yanxu/study/data/BackupLimits.kt`、`BackupAttachments.kt`：本线，容量常量、`.part` 标记与 D3 严格解析。
+- `app/src/main/java/cn/yanxu/study/ui/MeScreen.kt`：本线，恢复入口按副本序号排序展示，不再按文件时间猜最新一份。
+- `app/src/androidTest/java/cn/yanxu/study/BackupBoundaryDeviceTest.kt`：本线（新建），D1/D2/D3 边界反例。
+- `app/src/androidTest/java/cn/yanxu/study/LargePdfBackupDeviceTest.kt`：本线，D2 失败/取消断言改为"保留有效副本 + 当场收敛"。
+- `app/src/test/java/cn/yanxu/study/data/BackupSafetyPolicyTest.kt`：本线，收敛范围纯逻辑反例。
+- `requirements/parallel-core-20261031/backup-protocol.md`、`ARCHITECTURE.md`：本线，先冻结协议再改实现，D2 留存语义与实现一致。
+- `build/parallel-core-20261031/run_round2_matrix.ps1`：本线，设备矩阵脚本（空间预检 + 受影响回归类），临时工具不上传。
+
+保护开工既有的 `requirements/evidence/intensive-20261021/audit-table.*` 修改和全部既有未跟踪文件，不暂存、不清理、不提交。
+
 保护开工既有的 `requirements/evidence/intensive-20261021/audit-table.*` 修改和全部既有未跟踪文件，不暂存、不清理、不提交。旧 `dist/` 正式包不覆盖。本轮无真实档案、真实模型、费用及 API Key 读取授权；仅合成数据、假传输、自有 AVD。正式包仍按 VERSIONING 原记录，本轮仅交付候选。
