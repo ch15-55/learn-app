@@ -23,7 +23,7 @@ class RecentWeekQuizCoverageTest {
         val rows=tasks.map{task->
             val scope=TaskScopes.of(state,task)
             val paper=scope?.let{catalog.match(it,task)}
-            mapOf("taskId" to task.id,"date" to task.date,"nodeId" to task.nodeId,"kind" to task.kind,"title" to task.title,"customSource" to task.customSource,"unitId" to scope?.unitId,"scope" to scope,"paper" to paper,"valid" to (paper?.questions?.size==5),"reason" to (if(scope==null)"no_scope" else if(paper==null)"no_paper_or_unconfirmed_source" else "matched"))
+            mapOf("taskId" to task.id,"date" to task.date,"nodeId" to task.nodeId,"kind" to task.kind,"title" to task.title,"minutes" to task.minutes,"difficulty" to task.difficulty,"customSource" to task.customSource,"unitId" to scope?.unitId,"scope" to scope,"paper" to paper,"valid" to (paper?.questions?.size==5),"reason" to (if(scope==null)"no_scope" else if(paper==null)"no_paper_or_unconfirmed_source" else "matched"))
         }
         assertTrue(tasks.isNotEmpty())
         assertEquals(tasks.size,tasks.map{it.id}.distinct().size)

@@ -59,6 +59,8 @@ android {
 // 正式类和依赖仍留在仓库 build/。交给 worker 的 -cp 只放一个 ASCII 路径上的清单 JAR，
 // 清单 Class-Path 用百分号编码的 file URI，和已跑通的 648 例直接 JUnit 同一原理。
 tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    // JVM 内容检查直接读取资产；题稿更新也必须让测试失效，不能复用旧结果。
+    inputs.dir(file("src/main/assets")).withPathSensitivity(org.gradle.api.tasks.PathSensitivity.RELATIVE)
     doFirst {
         val entries = classpath.files.toList()
         val repoJar = layout.buildDirectory.file("unicode-classpath/${name}.jar").get().asFile

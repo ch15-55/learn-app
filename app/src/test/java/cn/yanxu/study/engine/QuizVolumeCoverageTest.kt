@@ -46,7 +46,8 @@ class QuizVolumeCoverageTest {
      * （再新增 20 卷 × 5 题，单元清单见 tools/rebuild_assets.py EXAM_H6_PAPERS 的来源说明）。
      * 补齐一批就下调一档；任何回退（卷被删、单元身份漂移）都会让本用例失败。
      */
-    private val knownMissingFoundation = 103
+    // 2026-10-31：公开可靠构词来源补 english-129#0 首步一卷，实算 103→102。
+    private val knownMissingFoundation = 102
     private val knownMissingRoundTwo = 66
 
     private val outDir = File("build/quiz-volume-coverage-20261024")

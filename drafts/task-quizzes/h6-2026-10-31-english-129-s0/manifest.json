@@ -1,0 +1,140 @@
+{
+  "format": "yanxu-task-quiz-draft",
+  "version": 1,
+  "taskId": "h6:english-129#0",
+  "assessmentId": "assess-h6:english-129#0-v1",
+  "nodeId": "english-129",
+  "revision": 1,
+  "revisionNote": "本轮实际七天范围中首步只读定义；依据已核实公开构词资料补一份五题。其余六步具体练习范围仍缺，不借此卷充数。",
+  "scope": {
+    "fingerprint": "df63a1300710",
+    "scopeVersion": "v1",
+    "taskDate": "2026-10-31",
+    "taskMinutes": 78,
+    "taskKind": "基础",
+    "taskDifficulty": 1,
+    "fingerprintInput": "taskId + 换行 + 任务 customSource 全文"
+  },
+  "book": {
+    "title": "张剑黄皮书·英语一历年真题解析",
+    "editionNote": "任务声明版本不是本卷已核实教材来源；仅用公开可靠构词知识，不冒充教材原题。",
+    "chapter": "词汇摸底与词根",
+    "section": "词根、前缀、后缀的定义与基本辨析",
+    "verified": false,
+    "pageNumbers": null,
+    "pageNote": "教材原文、页码与题号未核实"
+  },
+  "coreGoals": [
+    {
+      "id": "G1",
+      "text": "识别基本词/词根与附加成分"
+    },
+    {
+      "id": "G2",
+      "text": "根据前缀判断基本意义变化"
+    },
+    {
+      "id": "G3",
+      "text": "按词中位置区分后缀与前缀"
+    },
+    {
+      "id": "G4",
+      "text": "结合句子和后缀判断词性"
+    }
+  ],
+  "questions": [
+    {
+      "id": "h6-2026-10-31-english-129-s0-q1",
+      "type": "单选",
+      "mode": "概念",
+      "currentGoals": [
+        "G1"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无真实已学档案，未融合旧知识；例词释义在题干给出，不冒充已背词表。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
+    },
+    {
+      "id": "h6-2026-10-31-english-129-s0-q2",
+      "type": "单选",
+      "mode": "应用",
+      "currentGoals": [
+        "G1",
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无真实已学档案，未融合旧知识；例词释义在题干给出，不冒充已背词表。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
+    },
+    {
+      "id": "h6-2026-10-31-english-129-s0-q3",
+      "type": "单选",
+      "mode": "应用",
+      "currentGoals": [
+        "G2"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无真实已学档案，未融合旧知识；例词释义在题干给出，不冒充已背词表。",
+      "difficulty": 2,
+      "estimatedMinutes": 1.2
+    },
+    {
+      "id": "h6-2026-10-31-english-129-s0-q4",
+      "type": "单选",
+      "mode": "应用",
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无真实已学档案，未融合旧知识；例词释义在题干给出，不冒充已背词表。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.2
+    },
+    {
+      "id": "h6-2026-10-31-english-129-s0-q5",
+      "type": "单选",
+      "mode": "应用",
+      "currentGoals": [
+        "G3",
+        "G4"
+      ],
+      "fusedOldKnowledge": [],
+      "oldKnowledgeEvidence": [],
+      "fusionReason": "无真实已学档案，未融合旧知识；例词释义在题干给出，不冒充已背词表。",
+      "difficulty": 3,
+      "estimatedMinutes": 1.2
+    }
+  ],
+  "totalEstimatedMinutes": 6.0,
+  "source": {
+    "type": "公开知识来源上的自编题",
+    "basis": "British Council 三个已读取页面，访问日期 2026-10-31。只测首步概念，不引用教材页码/真题；例句自编，释义随题给出。",
+    "materials": [
+      "https://africa.teachingenglish.org.uk/classroom/grammar/suffixes",
+      "https://learnenglishteens.britishcouncil.org/exams/reading-exams/vocabulary-text",
+      "https://learnenglishteens.britishcouncil.org/exams/grammar-vocabulary-exams/does-it-have-prefix-or-suffix"
+    ]
+  },
+  "independentReview": {
+    "method": "本根会话逐题对照公开来源与题内词缀位置、语境核对；不是第三方学科审核。来源逐题映射在 review.md，结构与选项长度使用既有检查器复算。",
+    "result": "五题来源与语义已逐项人工核对；机器结构门禁须另行实跑，不能只据本标签判通过。",
+    "unverifiedFacts": [
+      "黄皮书具体讲解和页码",
+      "其余六步练习/词表范围",
+      "真实用户已学词表"
+    ]
+  },
+  "prewritten": false,
+  "binding": {
+    "retakeRule": "每任务一份五题，重做只记新 attempt",
+    "historyRule": "历史答卷和成绩不静默重判"
+  },
+  "depends": "无"
+}

@@ -157,7 +157,10 @@ class LargePdfBackupDeviceTest {
             val error=runCatching{backups.preview(Uri.fromFile(file))}.exceptionOrNull()
             assertNotNull(case,error);assertEquals(case,expected,identity());assertNoStages()
             val keyword=when(case){"digest"->"备份损坏";"missing"->"备份缺少附件";"path"->"不安全路径";"metadata-limit"->"32MiB";"attachment-limit"->"200MiB";"total-limit"->"512MiB";else->"无法恢复"}
-            assertTrue("$case must fail for $keyword, actual=${error?.message}",error?.message.orEmpty().contains(keyword))
+            val platformPathRejection=case=="path" && generateSequence(error){it.cause}.any{
+                it is java.util.zip.ZipException && it.message=="Invalid zip entry path: ../outside"
+            }
+            assertTrue("$case must fail for $keyword, actual=${error?.message}",error?.message.orEmpty().contains(keyword) || platformPathRejection)
             println("BACKUP_REJECT case=$case reason=${error!!.message} unchanged=1/1")
             if(case=="missing")repo.putRecord("pdf-materials",emptyList<PdfMaterial>())
             file.delete()

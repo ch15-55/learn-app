@@ -27,7 +27,9 @@ class RecentWeekQuizDeviceTest {
             val before=repo.snapshot()
             val tasks=before.tasks.filter{it.date>=from.toString() && it.date<=from.plusDays(6).toString()}.sortedBy{it.id}
             val input=File(app.getExternalFilesDir(null),"reliability-20261031/quiz-scope.json")
-            val frozen=com.google.gson.JsonParser.parseString(input.readText()).asJsonObject.getAsJsonArray("tasks").map{it.asJsonObject.get("taskId").asString}.toSet()
+            val projected=com.google.gson.JsonParser.parseString(input.readText()).asJsonObject.getAsJsonArray("tasks").map{it.asJsonObject}
+            val frozen=projected.map{it.get("taskId").asString}.toSet()
+            val expectedBound=projected.filter{it.get("valid").asBoolean}.map{it.get("taskId").asString}.toSet()
             assertEquals("JVM/Room task set; do not silently change the denominator",frozen,tasks.map{it.id}.toSet())
             val rows=tasks.map{task->
                 val scope=TaskScopes.of(before,task)
@@ -40,9 +42,10 @@ class RecentWeekQuizDeviceTest {
                     val attempt=repo.snapshot().attempts.last{it.taskId==task.id}
                     assertNotNull(repo.quizResult(attempt));assertEquals(100,attempt.accuracy)
                 }
-                mapOf("taskId" to task.id,"unitId" to scope?.unitId,"date" to task.date,"valid" to valid,"reason" to if(valid)"bound_five" else before.record<QuizMiss>("quiz-miss:${task.id}")?.reason.orEmpty(),"sourceUnconfirmed" to (!valid && task.nodeId=="english-129"))
+                mapOf("taskId" to task.id,"unitId" to scope?.unitId,"date" to task.date,"minutes" to task.minutes,"valid" to valid,"questionIds" to view.questions.map{it.id},"reason" to if(valid)"bound_five" else before.record<QuizMiss>("quiz-miss:${task.id}")?.reason.orEmpty(),"sourceUnconfirmed" to (!valid && task.nodeId=="english-129"))
             }
             val scores=repo.snapshot().attempts
+            assertEquals("Host catalog and installed APK effective bindings must agree",expectedBound,rows.filter{it["valid"]==true}.map{it["taskId"] as String}.toSet())
             repo.bindScheduledQuizzes(tasks)
             assertEquals("Rebinding must not rewrite historical grades",scores,repo.snapshot().attempts)
             assertEquals(tasks.size,rows.count{it["valid"]==true}+rows.count{it["valid"]==false})

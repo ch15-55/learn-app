@@ -1,10 +1,10 @@
 {
-  "trackedManuscripts": 513,
-  "usablePapers": 513,
-  "questions": 2565,
+  "trackedManuscripts": 514,
+  "usablePapers": 514,
+  "questions": 2570,
   "excluded": {},
   "contentReview": "coversCurrent 只表示这道题写在当前任务卷里，不是学科验收。reviewStatus=pending 的卷可以绑定，但不能当成已审应用证据。applied=true 只来自题目自身字段，或 1.7.13-applied-review.json 里 status=accepted 且内容哈希一致的记录。",
-  "appliedQuestions": 0,
+  "appliedQuestions": 4,
   "ledger": "1.7.12 的覆盖账本仍在 requirements/evidence/1.7.12-quiz-coverage.json，本文件不覆盖它。",
   "rows": [
     {
@@ -57,13 +57,13 @@
       "taskId": "h6:math-001#0",
       "unitId": "math-001#0",
       "nodeId": "math-001",
-      "assessmentId": "assess-h6:math-001#0-v1",
+      "assessmentId": "assess-h6:math-001#0-v2",
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "ce70d4d1e6bf",
-      "questionsHash": "f004be4c747ce844cb58690e61f2061f36ab3f37131b03350b2cc47e9df6515d",
-      "manifestHash": "eef06c05815bf4a817af3a0628c3b357fe72df624da43fee6b3dbe1cd8ac3000",
-      "reviewHash": "ba6e18c115495b984ae6c1abdd53a49a47c3a10a1a2d8a2102b38316e9b18052",
+      "questionsHash": "9881dce1f1de34197f9db0f86f975ade16b8681fcdcf8b5f6618942f48be03d3",
+      "manifestHash": "2168c2a827001de9cd7efb5d7697896a08d8163a1bbf95f211746d50eb52922a",
+      "reviewHash": "ee3c473db6e9ab6dddcb52248e553cab2280c559ba1f9de701efad52f3fd603f",
       "questionHashes": [
         {
           "id": "h6-2026-10-22-math-001-s0-q1",
@@ -72,7 +72,7 @@
         },
         {
           "id": "h6-2026-10-22-math-001-s0-q2",
-          "contentHash": "615eef2618e1d229baa98838378355a75af5a13b6425c91745c1d7493bec8163",
+          "contentHash": "13532233666d4dd072c0b211e1839af06304b6b762b0f213dd057710750037d0",
           "applied": false
         },
         {
@@ -288,7 +288,7 @@
       "sourceFingerprint": "a23de916ea6e",
       "questionsHash": "5d2cd34b54496bfb48b7e7c10b9f084f74f157a206d7b0b0ee66aab7f0ccbc29",
       "manifestHash": "58e5d1b583603707ceb21499daca5e3c971d642246e783d77dfa356dafd414f1",
-      "reviewHash": "89067c63a2a7595e1cfaa99ef6e5dbc81de2c893731a43ed98e9dbdccc6b0502",
+      "reviewHash": "36a510385f7aa7228b1367db134b1a814c0eed0f29e2c78ebc1967fb86e0f02c",
       "questionHashes": [
         {
           "id": "h6-2026-10-25-english-129-r2-q1",
@@ -423,7 +423,7 @@
       "sourceFingerprint": "74c02d307721",
       "questionsHash": "e39b884526ce886b45a2184b3ac27e6914fdd09714d1c2b180bc993d4c6c409b",
       "manifestHash": "72e20c84ad012b1e5dd1cbe01933e49336e4977d6651c42284e8482bb488412f",
-      "reviewHash": "cb0df99fa5a713d746a8a6c40b5761bcf628a97c3f35b780a4821083f376f2e0",
+      "reviewHash": "9ce2160328d657259efa39e39d27b853e66dd6408d66c198cc7a1ab32772d173",
       "questionHashes": [
         {
           "id": "h6-2026-10-26-english-vocab-keep-w44-q1",
@@ -556,9 +556,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "",
-      "questionsHash": "505b63b2c88b13c96dfe8a0ab941254d84497a048e19f012570a58a16bc04646",
+      "questionsHash": "5166c2b8d7739da9394075c3fcccf70d2061ac38da91e33e974feaee0b41176f",
       "manifestHash": "6a11f6bd66173b5247b166df2f43d2564abbed3c2bd904e94ad1ec02c72ca2c9",
-      "reviewHash": "1a1787bc709325f9997ed4ab278f706f3b69a281f6513dfcd2641fb870b72bd5",
+      "reviewHash": "f5fc3fa2e146724b20cda30f00858a8b5c1836aeec3bad4086cb9ef4bd9a53cc",
       "questionHashes": [
         {
           "id": "h6-2026-10-27-cs-081-0-1-q1",
@@ -597,13 +597,13 @@
       "taskId": "h6:cs-097#0",
       "unitId": "cs-097#0",
       "nodeId": "cs-097",
-      "assessmentId": "assess-h6:cs-097#0-v1",
+      "assessmentId": "assess-h6:cs-097#0-v2",
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "6b327a313f6a",
-      "questionsHash": "3ac0e62260e1b17c28a51173103f0ddbbfa819af88ac0ec0e6f8a508b248bc50",
-      "manifestHash": "8d2e874587c31a846afe01411a1a5dc279241f9129217e317687822e708c7eae",
-      "reviewHash": "68a2cad781cc8c72ea7e0abbf2ba656bd6723129095b504391835f2198241f4f",
+      "questionsHash": "cd8d32ea2595cd54db1e739b51f925a96b418ec49107bd1d0f1f32687534d2e9",
+      "manifestHash": "e38174e927f78dfc023ac904ac14f0a065a3d90677e93342c6eaf9f445da72fd",
+      "reviewHash": "229ab153d56d605b3c851a22958afc9b732a03283d4100e6d32387495c226550",
       "questionHashes": [
         {
           "id": "h6-2026-10-27-cs-097-s0-q1",
@@ -622,7 +622,7 @@
         },
         {
           "id": "h6-2026-10-27-cs-097-s0-q4",
-          "contentHash": "ffac249362c4a657cc0da8a96e7acf94273c65f31a602a89a2759eaa2cb847ed",
+          "contentHash": "bf987b364b01b086c23ce390fa77a47eeadb920bc24df4cf6defd82e1a4d4a63",
           "applied": false
         },
         {
@@ -736,9 +736,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "53e262ff37c7",
-      "questionsHash": "53a53e343dedbdefa36f39654b244b85e51fec272ead27156c23c0454a419fc7",
-      "manifestHash": "04e4cc69dc390588427340b101c56e9dd707959952493fefe182e98668a1a517",
-      "reviewHash": "39e2eee95088e3a7ee933d79c998aaca53adeaae0500b3b2c5d49e67cd2bfe7d",
+      "questionsHash": "8ae0379849904986437045821c30985e3b7c4325f0727bfdc0552201da56c24b",
+      "manifestHash": "f49691daefad06c98b1df1b336682a9a51042884d29e3cf56573033925580867",
+      "reviewHash": "c3ca5bfef8f78d749d810d563d219c85b1a68bed4cffe7c762e9a1d6c647025c",
       "questionHashes": [
         {
           "id": "h6-2026-10-28-cs-118-1-q1",
@@ -1053,7 +1053,7 @@
       "sourceFingerprint": "2346f906eb13",
       "questionsHash": "d6e2c541485b0dcb96aa15e13ea029bb67c373cc344eea334489968429dd9bbb",
       "manifestHash": "c555fc2a5e6cbb3839f6352791cd2508bca5c65960431086ab4a2efcd0976de4",
-      "reviewHash": "6cfa10b2a5e4b02a18fcd2e8140ce52e40b356ebe8f88be254b45834d3d1ca72",
+      "reviewHash": "08d925d1053aae2f4b9d0d5c8fd5e83d798e00ac3f089411fba4ccb5738a5410",
       "questionHashes": [
         {
           "id": "h6-2026-10-30-cpp-069-q1",
@@ -1223,6 +1223,51 @@
       "review": "结构合格，未逐题做学科验收"
     },
     {
+      "folder": "h6-2026-10-31-english-129-s0",
+      "taskId": "h6:english-129#0",
+      "unitId": "english-129#0",
+      "nodeId": "english-129",
+      "assessmentId": "assess-h6:english-129#0-v1",
+      "kind": "基础",
+      "scopeVersion": "v1",
+      "sourceFingerprint": "df63a1300710",
+      "questionsHash": "a2c454a952af103466442bea631bdc6c4d294e743148ee9a6ad9eabab277ce1d",
+      "manifestHash": "31989973ba3bf591cfaa240035dc5b831e131124e4c1a75ab8dde5715165ea52",
+      "reviewHash": "9db1270bf8137f5577482ad8c623d1d1d2b3fd21a901b2dc5eaeb6713526afbb",
+      "questionHashes": [
+        {
+          "id": "h6-2026-10-31-english-129-s0-q1",
+          "contentHash": "43ffe06b27cb135cc71d2604c666b8c69d46620fb5fcabc67ca37c3d3376503f",
+          "applied": false
+        },
+        {
+          "id": "h6-2026-10-31-english-129-s0-q2",
+          "contentHash": "fb4425fd7deb39f4fce58490da87f7083e249bbf4c5657ecb228900866884625",
+          "applied": true
+        },
+        {
+          "id": "h6-2026-10-31-english-129-s0-q3",
+          "contentHash": "f1637952fd710f5e28cf06f01feadd08a6347d20895241d8d1e21cfea18737a9",
+          "applied": true
+        },
+        {
+          "id": "h6-2026-10-31-english-129-s0-q4",
+          "contentHash": "1d49abd47db00a62073c9a0cb9248f4ac858c5938fdf028765db4732415c2720",
+          "applied": true
+        },
+        {
+          "id": "h6-2026-10-31-english-129-s0-q5",
+          "contentHash": "3863cdd125d383559e9ceefd2678e529a9126bb6281335463472767834e7d494",
+          "applied": true
+        }
+      ],
+      "appliedCount": 4,
+      "reviewStatus": "pending",
+      "usable": true,
+      "reason": "",
+      "review": "结构合格，未逐题做学科验收"
+    },
+    {
       "folder": "h6-2026-10-31-math-005",
       "taskId": "h6:math-005#0",
       "unitId": "math-005#0",
@@ -1276,9 +1321,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "3585452362f0",
-      "questionsHash": "6a2a28f2adb5bdeede6258c0ca11c038e81629c3f23415e4f22713217327c2eb",
-      "manifestHash": "c483cf07e7d71196daff3c69e7dffda24679e77dd4bf3456c7ce7a7b2c0b461b",
-      "reviewHash": "a280dfbf91121a1c261939ed7b4f7c0bc6def87e614f4afd7a432c69e2153fa1",
+      "questionsHash": "b3a4e105cfa947a656f0f0b791bde3663c91c245ff4d232df0e9e64979acbb8d",
+      "manifestHash": "ed42663e65e81b88fc32b15af900ec1ffed8e3199d6d97174d2439e9798516ff",
+      "reviewHash": "137136405cdabb8c8c5defd517797caf303db38c6dcb8d3179678af7d95de6f3",
       "questionHashes": [
         {
           "id": "h6-2026-11-01-math-006-s0-q1",
@@ -1368,7 +1413,7 @@
       "sourceFingerprint": "82933b4963d0",
       "questionsHash": "72f66a893ba1565d167cf5a2da3d111b555d7bdcfc9fc30e811d41ffcf0bc08f",
       "manifestHash": "8ecc5d407c2bc4b1d97e53afbe15ccbd7b777caf6843962813c7c9ad198c7a5f",
-      "reviewHash": "0eaa874cc6a2ac648c0846548f0167ab2c080e8d779c6a93ed47e4ae5e5db3a3",
+      "reviewHash": "f89a5d86e8a5056fd0c6610cf2c67d5f6c6e2d4f0aafb8d7e7c45a9259634b81",
       "questionHashes": [
         {
           "id": "h6-2026-11-02-cs-098-s0-q1",
@@ -1458,7 +1503,7 @@
       "sourceFingerprint": "adae81ba3993",
       "questionsHash": "14ab8ffdcd384a1cca6fb53f1542f7d7c4813915f5f14c443cb445c36e73daa8",
       "manifestHash": "46b16d75a632750cdc734917e1749dfeb110f355989c95622fc5af4fdfeda9bf",
-      "reviewHash": "b6ca2254a77a8b5023cf961002441241395c770e28a538182e8feddf5150148e",
+      "reviewHash": "9c30611614d7c0260123a88335f6efdd75ec03439fdfbb559946fc1bdb91dfd9",
       "questionHashes": [
         {
           "id": "h6-2026-11-02-english-vocab-keep-w45-q1",
@@ -1501,9 +1546,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "05b259cab72f",
-      "questionsHash": "e8a2da373f6179b956d814e367c29d3ccd84811154e39d88dd222edc9d22b22d",
-      "manifestHash": "ef413413fbef6b0a533107dd86b9e5c06393fd9cdf54d88a89c2efd57f57f4fc",
-      "reviewHash": "37af7bddef8166b7719b7aa8aaf7902f8b16ce6f66ade84948c77a60225f8a1f",
+      "questionsHash": "393ac23f6ad8f4bd5b2dadb1915fd8fbf757dcfea0bbe51fdd6b058dbc22cc2a",
+      "manifestHash": "ad869995f30b62f1a32b0bbbe8ee061078c92f03eff11d45099304a1733d96d7",
+      "reviewHash": "6c2bcff1aeffe7c922d4fc720a75f9c1dda265050603bbba553a05decafec50d",
       "questionHashes": [
         {
           "id": "h6-2026-11-03-math-007-s0-q1",
@@ -1773,7 +1818,7 @@
       "sourceFingerprint": "2968f5f81e42",
       "questionsHash": "ae8dd7768943b1a244745ccb634ce0c0af23239d67976240d56c15d676e53e63",
       "manifestHash": "026d860f91949d2d07a78a87bd39e54c7f3dd38f94c63d62d1da90dc36d1e048",
-      "reviewHash": "a25be19f7336054e2967efced5807b25eed19cb36eb800de25f5fe74420bb217",
+      "reviewHash": "d70fb814eb93c2f1c8fff59883134cd82ff76ad4661fdec9a06f72c3f254c707",
       "questionHashes": [
         {
           "id": "h6-2026-11-04-cs-119-s0-q1",
@@ -1816,9 +1861,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "16479ec92df0",
-      "questionsHash": "856d41723e4fda829337a4b9c0cd6deb7d14892870840e7d6742ef1b28a160a4",
-      "manifestHash": "7495653cecaac5395e666e58148e97c288c50557e6f71dac3a1f104a84eb9db0",
-      "reviewHash": "04f5b00e202d117f6410ef13ce247748917c0f33e6f48a371564e971e4f52844",
+      "questionsHash": "54b77a7c35d25d215f8a1e46f09adbdf5e294b5dc9220b8333fec3d2649836bd",
+      "manifestHash": "d33a4c9145287af9f223734d74122db11c9f74ade0716aaa05c4fefb948188be",
+      "reviewHash": "349264d6ae9d0d51ed3123ee79577cdd2daa5df95cc15edeb7566b48d3cefef9",
       "questionHashes": [
         {
           "id": "h6-2026-11-05-cpp-070-s0-q1",
@@ -1861,9 +1906,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "89365a87d07a",
-      "questionsHash": "a1793b176fb731476becb0e62d6872530e90253272e52149fe167d54195451e9",
+      "questionsHash": "9423029445f8f63faf0821183c783cc15782a4f5c7298efacef8ae0019d6b537",
       "manifestHash": "81bcae7a741008daf44a6a23fb75fd78b9d5b4ffc023cd7e5be395eeae66a8f6",
-      "reviewHash": "56d3eb5e37bb6ede02ab6f485b3bb7344af437c4289198a732bf4218833a7562",
+      "reviewHash": "13ebdc0fa0e83edb16395b233394951593ce536fa31707f2fd30a502cddb2886",
       "questionHashes": [
         {
           "id": "h6-2026-11-05-english-131-s0-q1",
@@ -2131,9 +2176,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "ab694ed99bec",
-      "questionsHash": "f84951daf49784bb013c7f84b75784d2b297b82f79155653636c8e8c4ca73f44",
-      "manifestHash": "b8570fd461224b4f907a4b521fadf0a7b2ab93716d4a74f0c33da0db5fc3cea7",
-      "reviewHash": "706e28019c8038fac4d6d0e039cb87bd3608358a726734f062c89c1914a045ba",
+      "questionsHash": "3d8324453d869feae353d87c386b6a8b58af42c74b8d2951d04f4aa754686fcb",
+      "manifestHash": "756fafd1badaa3c5b9f2ae6b4796c4389738f21043957350c06ffb3228713fb8",
+      "reviewHash": "ddc8d42b5f353e265e51cfdeb7f38c2b58568d720ee4b52d6aa25bed2d9490f1",
       "questionHashes": [
         {
           "id": "h6-2026-11-06-cpp-071-s0-q1",
@@ -2266,9 +2311,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "6c62d0713ef6",
-      "questionsHash": "5e882bff507653de71d25410006999c5cbea57a4d9bf67b6d44616f10198812c",
-      "manifestHash": "5838e8e1a762d684ed623c794b4c01435990444c55f584563a9284a414a747bb",
-      "reviewHash": "fd904f247998d8948d173532e1cd82a976ddde14cda6bc067267a01e9c4231cc",
+      "questionsHash": "fca02868df294331292879407a7b226762aaa8faf67ee7a29052bf07ed1c5ee1",
+      "manifestHash": "376dcd8b1957b2e15ea872b382c37f979cd70b25a33015a2a2093a49a7dffcae",
+      "reviewHash": "17261db2b0970898a03824a40ed054331bc148eea4c2b7739175ed91e3edbca7",
       "questionHashes": [
         {
           "id": "h6-2026-11-06-math-008-s0-q1",
@@ -2312,8 +2357,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "528fc4b97dea",
       "questionsHash": "7828957a31b1313f398febaeb99e7bd31ebefef9bee26de0251b6cbe728cea3d",
-      "manifestHash": "ec4383c357e3204b7c30c2db5d1057b881bfb205e5a9c47301ea16fa4a00f662",
-      "reviewHash": "c638fefc6a2e1baa1f753d2ee963a970637221e1fdf57102a15803b5d2672cfe",
+      "manifestHash": "ab1601f532322f3f28fa17412fb77460b6d856ebedc70270e355a3f262c6a4c1",
+      "reviewHash": "e092b62b12ac3a1f03f57539c04981ef64d8bb262749419ed63c68f0ccf23183",
       "questionHashes": [
         {
           "id": "h6-2026-11-07-math-009-s0-q1",
@@ -2356,9 +2401,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "d3349fc7ea1e",
-      "questionsHash": "110603f8447e93202a8620901057aa85942459b0b2790426e20f8afa145c9dd1",
-      "manifestHash": "45e3bfaa5ee843516eda371049c67a9c558c31b637a39751e7201d76a1a01c39",
-      "reviewHash": "595f135f22d4bf2ee88f83f448d077b061d9d587fa8af79b1173afb5c1d8ac80",
+      "questionsHash": "befa63f534db4a3b4a9c2484cc6813ba6f655b7d0251d2a2e829afc00307c23a",
+      "manifestHash": "a5be22450cb0228b9a36488c3f835c3ccf0c8e96cfd9a9cfbab96beb26252f1c",
+      "reviewHash": "522e426d1a10f9c8049d384cedcddf597657ddad633b9e55b64699521c7997e6",
       "questionHashes": [
         {
           "id": "h6-2026-11-08-math-010-s0-q1",
@@ -2401,9 +2446,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "d8680ca5df1a",
-      "questionsHash": "dda8a592de75384a33f95749a25f93e79c61dcf31e1a8df010117e13c4ac54b5",
-      "manifestHash": "ba4c8158b41ceed04eb2417175431aaa66e9b8fc2182b312b86250ad03f133d7",
-      "reviewHash": "b52a5fa0d036787b9409aca38482f90cfd2a0553a8cd926b38985ff0a457e594",
+      "questionsHash": "393887e087c472ebe7c498d013a829d2568f64b16aa1f31148b436a7ee8a162c",
+      "manifestHash": "9bc26b80ee7544a0ae5e9874beb3cf79dfa6bd071da1e36b1db60bd9ccf096ab",
+      "reviewHash": "9aba11a9b9311d896418b38b97a1b3503d6a7b10e97ef26b7fe023a6375c2f55",
       "questionHashes": [
         {
           "id": "h6-2026-11-09-cs-098-s1-q1",
@@ -2446,9 +2491,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "3b78c8064cd6",
-      "questionsHash": "880ec7f75ed005d23fffaeb361bb1739fa4b143f88695ad7581ac2ceee1e3e0d",
+      "questionsHash": "10fcb32dd6cb25526944201367145ca6cc7bd415d5b3a0b8c58c9cb1693bd9cc",
       "manifestHash": "af777a8c3a32eb92ebae768aa997aa2b5441716d79e0b3d08d44c1d2f3bb0a6d",
-      "reviewHash": "2fcc06a6b369b286a1163eae7d65c76e64f70a4403035b3f5b0a3acf53137838",
+      "reviewHash": "211aa996f2062c6d9ccde233ae7d62cfd2db34c339e029c4bc31c39cad934247",
       "questionHashes": [
         {
           "id": "h6-2026-11-09-english-vocab-keep-w46-q1",
@@ -2763,7 +2808,7 @@
       "sourceFingerprint": "65a0ecd653db",
       "questionsHash": "bab04774abd30b79501f6775e7b89f4096d93a6776d9694b6f7f3da3fdf8c6a4",
       "manifestHash": "db16a92505a4bae6d935b2bbcaf835c703e45bd6d8a964cd68a736e84f442207",
-      "reviewHash": "3a85b1fb4bc1c414a4bf23a72423667bd889f30150885ca4eb86be53902331b6",
+      "reviewHash": "9cc7e9171ce131175c802933866b78497d65e3abc089e7305c12236fde579c3e",
       "questionHashes": [
         {
           "id": "h6-2026-11-10-math-011-s0-q1",
@@ -2806,9 +2851,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "cea788c43aee",
-      "questionsHash": "2a67d8cb537a04ede05c023c274fc0fde2810cdb6118a72d88ab69dae41b7862",
+      "questionsHash": "a22dfcd5b42f3e069c37c067565ec404509939f60ff2be65363f05e67b494c47",
       "manifestHash": "03450d3d6a1b00817d29565a7ccd081487210ee8ef0ffeb57f9580ced30ca58e",
-      "reviewHash": "344973e4764be91b27870abec73c52415947b1c43b67e8cd56cc369c639f0e7f",
+      "reviewHash": "048d0bffdf01d42ab6f8b5222cfefdda020ce5e82e0c9c3e1e27e5083488505f",
       "questionHashes": [
         {
           "id": "h6-2026-11-11-cs-119-s1-q1",
@@ -3031,9 +3076,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "a142122879ee",
-      "questionsHash": "383bbd7e1b8efeddae633f092b5740ac206d039aa0d487c029218c627fc26aba",
-      "manifestHash": "9fea7de14d5b1020a744670fb14b7e2c242c48cf045e3a45bf6fd24ace38260e",
-      "reviewHash": "8d6c224546e7bf0286d5a56af170c17ebc71e815ed32a47573ec6aeacb1bd280",
+      "questionsHash": "08fabb571ea6843de45cb2314bfc840bfd2deec656d3e6b2c79f0cbc889fdc33",
+      "manifestHash": "08c9b1d9c56f0a0b9bcd103e929bc81f45e5f6cb98bd9a3ba15aca69fc943649",
+      "reviewHash": "8dc2b317846ad101a09ae71cf425290424692f56eeb7d1fd759c43512c17366f",
       "questionHashes": [
         {
           "id": "h6-2026-11-12-cpp-072-s0-q1",
@@ -3213,7 +3258,7 @@
       "sourceFingerprint": "e3be0c5fdc8d",
       "questionsHash": "87751d85dd2da57920368006308ae1743b80d6846a6d00cb530f8c91fbda3010",
       "manifestHash": "b0d3835b1c745c54758af0be25ba0326a45323290c0e01373aa8cdb3a6e7fe9b",
-      "reviewHash": "7a5cad36792c2a9b40207b54725392ab15d9e1558ec4c3fe400cb1d6bea55957",
+      "reviewHash": "67357cdccd40441c3998a854a4d0c4edfbede8c70fda171cee4651e13cd83e5e",
       "questionHashes": [
         {
           "id": "h6-2026-11-12-english-132-s0-q1",
@@ -3256,9 +3301,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "e7f643a4b780",
-      "questionsHash": "6731c8cf78584eb29f6db3f8954dbb8be383e9f6ac4c204cdc2ee82164c8d186",
-      "manifestHash": "40ecb145d92413d9112cdde106bfb615c77b8b2067c5d92f3a2d0287acd900dd",
-      "reviewHash": "baeb188f10023f6e9ec645ea877cf6f71495603c0eaa313c18b59766bab04e5d",
+      "questionsHash": "3aaba0f29af296bf5e6f55766f1f85d18753b5c1ad5da281ddbf57cec9c3bbb8",
+      "manifestHash": "3acd3f11195be4efe9707acaf68000924fe4ed8d7b0b24a6034709770edafe1f",
+      "reviewHash": "4bd34e7b3c95d6321ced544fe5b22f84c8eafeb475bf0f60a3cbff77d4c6d749",
       "questionHashes": [
         {
           "id": "h6-2026-11-13-cpp-073-s0-q1",
@@ -3303,7 +3348,7 @@
       "sourceFingerprint": "f14976d7f706",
       "questionsHash": "5b2c116c8d31f457e1c46a2c6ff83b310b81bf0ba48ed7ff70d938a7a33f33c2",
       "manifestHash": "84a5bd4c79dc73de4539cb9eaa55dc5fa8cad4156832047141e188a8d09784d0",
-      "reviewHash": "af045ca61f4a1fd0eac24e204e529a4bc0ca5254c32441de5e29b67bce794719",
+      "reviewHash": "c84e7c2b0a90ceaa901b751b00bd6dfaa0dc6f11640a35f400ee2a43b0017656",
       "questionHashes": [
         {
           "id": "h6-2026-11-13-math-012-s0-q1",
@@ -3481,9 +3526,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "72b574bdf976",
-      "questionsHash": "395129d9b2ea62e127aeb735b3e8cd087f9b3f9f8a5471093dadd980307f7145",
+      "questionsHash": "919e1892497900dab588371e2a6c0d3e5930505556bc75391781095cb1a9b1d4",
       "manifestHash": "bffaf1db1af5d5d5c47060e4c2e1263a53478e1b8feee5df74ab941e17652bfb",
-      "reviewHash": "43b9dcd7fd85e325de026f2256567bbf5e520880ad445ca19526892dd39aa0e6",
+      "reviewHash": "902da6eec8465eb1a68d766209476e640b00d18021c389f14bf55193a9123347",
       "questionHashes": [
         {
           "id": "h6-2026-11-16-cs-099-s0-q1",
@@ -3618,7 +3663,7 @@
       "sourceFingerprint": "7ddce8c83000",
       "questionsHash": "9e46d6b469e43953ab64906b67dfc35418ebbd2a897fe764b5d0953049be042d",
       "manifestHash": "6640b284c042e447aae1485883f251f82e71e25610424c82f52ece483a222bbd",
-      "reviewHash": "eefc939a46361c1ee01bde408435ab98b3f6fa6eca8aae7bfd50f281139f778a",
+      "reviewHash": "cf1759cd26dc2c747e1a3b06176cba1d5c0d4955aed31b90df2b0212f14a94a3",
       "questionHashes": [
         {
           "id": "h6-2026-11-16-english-vocab-keep-w47-q1",
@@ -3661,9 +3706,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "88c0fb43a370",
-      "questionsHash": "3c48c43c42981c19a6d8b8d9e19b7f7e232215a64fe55ecf8d3917dc7355f5be",
+      "questionsHash": "edd73ed2846071e47bd5d2e6469f2447e16f251e335c4706804e9d7c68287d79",
       "manifestHash": "231f5a16e43ff03d5eea4e5f29f00e1fcd3c2371042d109797e4c3f4f8a223f0",
-      "reviewHash": "230f2ff9b3c2bbdbaf7945b53db80e5173c63f2dc5d06551791c17a0c88a7bad",
+      "reviewHash": "3d131715d2284d7af600ea7592dd878f82f7c498d6915ce0995ef1cdc6c092d4",
       "questionHashes": [
         {
           "id": "h6-2026-11-17-math-015-s0-q1",
@@ -3797,8 +3842,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "1650e0671d22",
       "questionsHash": "40d106eec0661e43f035dc1c7192fd1166447b2695f8a0f1d03369499f06c141",
-      "manifestHash": "d06a119acc124db7f62b2f7301e153cf5da05b26cec20a4c373e014e9a89ef15",
-      "reviewHash": "ca804014e6dcac821470d326106f97431f8ba33390ce471ba543f78b2dd6afcc",
+      "manifestHash": "0033dbda683401b9aeb7403672ccc83cc9111cb35feeed18376f7bab08bf33b1",
+      "reviewHash": "359000e4bf53fe791071d0d9fdee08a19aa771d18bb1c9798fa4cfdf87b70339",
       "questionHashes": [
         {
           "id": "h6-2026-11-18-cs-119-s2-q1",
@@ -3843,7 +3888,7 @@
       "sourceFingerprint": "7c2511ece5c5",
       "questionsHash": "8738fb5505802055c6cd35242b5e09b0b74edb867b9a71ca78b73788b144bce0",
       "manifestHash": "1ef3f1f14ce362c20b7b85edc95a8b3ca3e1bb8af42e8b43e199f725d5713398",
-      "reviewHash": "907c626b0993bddb0621f7f0441b0622fdf2b5839146fef66a0eec2b4a815a18",
+      "reviewHash": "a2902d22a1a859b572ac4de835c0d46f0842a2963c49c3483728a9d3e3df85bb",
       "questionHashes": [
         {
           "id": "h6-2026-11-18-english-133-s0-q1",
@@ -3886,9 +3931,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "7e0920e7f481",
-      "questionsHash": "3b208128742882dfcb584f4bfffa80a1c55203497ef96e5d9f3a1f2590d9ae62",
-      "manifestHash": "e5e23030991abef1bdb904aa604f905bddd513678342dd41eb0ca9337af688d9",
-      "reviewHash": "a1093d83c3f6cedae3099b9380e13bc862caab4bff8b98c3e1aa4eb00f98ab7f",
+      "questionsHash": "98bd418dd1bc1f018cf446cf1a5dc6cd12ac82cafc8c32361c23afbbd2f3c43d",
+      "manifestHash": "816c5f8500e25aa22740ffe4bf62980217c18cd6c3ff6dc4d4ddfaa2a5c05fba",
+      "reviewHash": "1f8697beaf5b4edd40a1844d2b1fa726a2242e283ccc51dad245b5f4bcd19d2a",
       "questionHashes": [
         {
           "id": "h6-2026-11-19-cpp-074-s0-q1",
@@ -3933,7 +3978,7 @@
       "sourceFingerprint": "7c835bf17a39",
       "questionsHash": "b72b9bc5ea1b6be6f1b085133524a80bbdd673f75a3e990eee17b3a4730d23d2",
       "manifestHash": "4f04893648522eb874a53dee2ad725b241cb0b42298e829b975615532abe838c",
-      "reviewHash": "4107fb0c9fb069f3ed40e9fd019843bc0260be0767523a2a8b4154c7b02a7455",
+      "reviewHash": "9796a779e788c64d60314feaf8115b889f2589976f3979900312de77d3e6b90e",
       "questionHashes": [
         {
           "id": "h6-2026-11-19-english-134-s0-q1",
@@ -3976,9 +4021,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "c67052297d8d",
-      "questionsHash": "b3b2d8512754713baa5b332290e4aa18d3b05e10e3da835ae256894de9dea69a",
-      "manifestHash": "cab9de2a6f822a0b2b6adf5a302f8471a90e2eecee05ac905bf5b5600b47f905",
-      "reviewHash": "bfcd972d64af645fe7d79d7f04c334351ee8ef620e16e6d4fb84b8b53375c8e3",
+      "questionsHash": "189952adb6e5cff1f460c6c25fe15abe48db622cee42b3552a93dc5eb766d781",
+      "manifestHash": "5e1bb6f7179a53cdb69c3db84c0959bb8c687343b39f724d4bb2823eef215b99",
+      "reviewHash": "73d27face6a9c1c7a15c82b33fb189f65768e98ca575e28e81bf45a63b3ba46c",
       "questionHashes": [
         {
           "id": "h6-2026-11-20-cpp-075-s0-q1",
@@ -4021,9 +4066,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "d284a3bebbd7",
-      "questionsHash": "06f67f6c5aad9691642bd01f4875f242e401fdb9656940c17659664bad03407d",
-      "manifestHash": "47f5940e4aadfb8a2040e8bffbdbd8b75d19c4063ad7bb6cedfbd13617953e3f",
-      "reviewHash": "61b64187a30c3e509361e0aca9bc71599c78dfe77e78af6b92703db8fc3cd46b",
+      "questionsHash": "5eab5e4bf80883cd5e65980d72c414f4a13f2dfbfe52880463d6f5c61d91209f",
+      "manifestHash": "46aead140e30029d0372fff9551d47c3946202a454b1f359f0b2ba9960976dd6",
+      "reviewHash": "cbe85649d625235a455dac3fa576608fb9ba1234555cb7f395fb1f6a5dcc690e",
       "questionHashes": [
         {
           "id": "h6-2026-11-20-math-016-s0-q1",
@@ -4066,9 +4111,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "6aa2b9a10e88",
-      "questionsHash": "43f7fbe7ea8720a749543e7df837cd4bebb7e1d11392b5174dc869d4b8dd4618",
-      "manifestHash": "4229a45e5e902c74a1c06561214c3d2c4c036c8a4cb17e0bf588b6f4673863b6",
-      "reviewHash": "3c459439f8ee138fe84d6fc139a17875f1b1ac048894c727a51349b5e4c85588",
+      "questionsHash": "e8c4a1714b8188b63e4a97c48cb2d64b680670953fbd22cf3e8d67e803211a98",
+      "manifestHash": "b291c37f119671790b1f9866bdfbb85111f0f05a6cb998ad7f7f34ad3d9ec948",
+      "reviewHash": "93df8fcce7fcf7f9009ba35846aef56ee525956189b4d46da5ca01f4ddf58c3b",
       "questionHashes": [
         {
           "id": "h6-2026-11-21-math-017-s0-q1",
@@ -4111,9 +4156,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "91d913a78294",
-      "questionsHash": "ddaafe6239f27abebc039d34f916b235b99ccf4eb80c2c77d8bc1d5ab6fac0a2",
-      "manifestHash": "2876996a8dbab2c05ff8b365873aa41a23ccd1726f38978bad772921d1278168",
-      "reviewHash": "6c44b0b52d036d695a0c45499c4047a945e3745b6433512f4aa21c9e38b1b023",
+      "questionsHash": "ecaf3f53796c2936bad3e9ee2d4c86f2bc94c553b9522f1c6d1885dcd0faca9d",
+      "manifestHash": "7b538dc110f32020f540cc697b94b83687a4037a8cca0d52c48f5c8eb82293c1",
+      "reviewHash": "b5b992d16740ab360cbfc556fa6fea69af025ffcc4217ee550b65808dc050681",
       "questionHashes": [
         {
           "id": "h6-2026-11-22-math-018-s0-q1",
@@ -4158,7 +4203,7 @@
       "sourceFingerprint": "a993c3fed3c3",
       "questionsHash": "28591f7f9e16eacae964426eadb7543bc6fcec31d45bed5c5ff7cda2dbd49071",
       "manifestHash": "ba0cf17e62e3192bb9be78360f80ba13fb4a4bdcfd361ab8a99a566a9c54c820",
-      "reviewHash": "405fb102741314dcac8c24f708b053d0f2987161d3855de6629a17f5bfb8c75b",
+      "reviewHash": "55ce93ecdba332010c0c9d67dd3ba359234894162d49fdfb9ed0955bbff40e3d",
       "questionHashes": [
         {
           "id": "h6-2026-11-23-cs-100-s0-q1",
@@ -4246,9 +4291,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "e683333e243e",
-      "questionsHash": "8c96db5f037575f7b46389ae13f8cbe68bd38453a3d54eab1b8e6e121ac5bc80",
-      "manifestHash": "15bb96cb61b7928abc399aeb114d1e5c023b2bdb3a0d23e4eaebbca7d351690a",
-      "reviewHash": "fa48af6b3266e26ecfa2bf05ae0de72a5345041c7cffe0938fc3c0533548ff46",
+      "questionsHash": "aed57a6fa59505cdfb6a92785ba2a8aa35111ce79362768f081d5e9d2bad94a0",
+      "manifestHash": "14af8809da1ca5b69bf70b6a9db4e0a16be3cf0670aa59ba62896e43bbcce608",
+      "reviewHash": "077f718eb039432d820e495648cae4e7a998fbf0cc8a4280cd0c1372018fbbb1",
       "questionHashes": [
         {
           "id": "h6-2026-11-23-math-019-s0-q1",
@@ -4291,9 +4336,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "e91f41589e08",
-      "questionsHash": "2dcf8cf1cb9ce23c9cba78f11a06888e0bb69e4a0ab274a6ea7a89a172ef3214",
-      "manifestHash": "0d95bb716e62e5bbd6c8ab12e48e56c4e664cf423d3cd522b9fe698e2c131950",
-      "reviewHash": "23900bf647566b27ed45335030ae50b79ee738741ca328201da9c1c057f74b65",
+      "questionsHash": "bd68777520c458ad7bfc9fcfccad8a942d95a2de3a5067c7f6f86f95d3255e21",
+      "manifestHash": "0206fec13689278de6b94b1045f7a4e611f62297067ea000d08ab9c59b57a6a3",
+      "reviewHash": "ef1fa6b5d5cdd9e09dbc4a1dd245d0316bebe6a05a5ec60a51c84c353d33af9c",
       "questionHashes": [
         {
           "id": "h6-2026-11-24-math-020-s0-q1",
@@ -4336,9 +4381,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "4c1c63f74daa",
-      "questionsHash": "383a44f22415be80f7fb8e6c17766869f81029eeab8b68cd5025da3eb97b02f6",
+      "questionsHash": "485de2f07d9aa1c9c60a2cfb89cb0c7982c044fcbb64a9109aeacfc6ee510a10",
       "manifestHash": "bc54311122e2ae1c6f631db6a3753efdae158f5f97b1bc2bcdbd5a9f0f68c6a1",
-      "reviewHash": "12d2f40d2848019f02bc3c89eecdc699adef3c65ed450882b5f4e41d171d61f2",
+      "reviewHash": "ea4568838e5a3f85c60ab16cf706a46f364441f68f28dfeb90b124336fa594d2",
       "questionHashes": [
         {
           "id": "h6-2026-11-25-cs-120-s0-q1",
@@ -4381,9 +4426,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "e544049ce71f",
-      "questionsHash": "2b955bba90afda80445b6b7f7c5673a8931d6cfb0f548e4fbd6a5bde6b44873f",
-      "manifestHash": "f51f3c84d187f5cf7479a6258bc5534f9085716ceec8f64085ff198fa9180ed0",
-      "reviewHash": "cdf5a3d6eb32b3fb8df39a8358f514c3a8263869edfb44efe8d787fc86d41ece",
+      "questionsHash": "2dbe176143682fcd36023359d10290ca9aed52c05e24cabe61778f18b0d2a6df",
+      "manifestHash": "a397aa35fd811229e920567f897dc8ed6c64ffc7eef61244672f8671620d18ee",
+      "reviewHash": "4828a3f86424b6de603525a212d8c639430017f72a48b4dd8cc45e724fdf8081",
       "questionHashes": [
         {
           "id": "h6-2026-11-25-english-135-s0-q1",
@@ -4426,9 +4471,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "07be114e7920",
-      "questionsHash": "9e3ce84ba395c0bb2189f1bc1ed9d003eafc4a6aa026771d00fd518ea43c5f4f",
+      "questionsHash": "21c59c06393ba7bd395e2b2656dbbf062d00954fcac376846da3bcd5e3fe291f",
       "manifestHash": "bc829b54df2f6bcfd928559ad2375aa158a5f08d320096bc974ab5a145fb9363",
-      "reviewHash": "c6fd3bc27b5a790b98f893e9e42078f40b935596f6d55b30c857d1770ad0c719",
+      "reviewHash": "1174c5927426fb5188247759a9011d549d5c61e6500c7543c1438347eec1a5ef",
       "questionHashes": [
         {
           "id": "h6-2026-11-26-cpp-076-s0-q1",
@@ -4563,7 +4608,7 @@
       "sourceFingerprint": "190f4d00c798",
       "questionsHash": "fdf29494755be03212e6a23a7db47378bfe1c25020306bd3ac71ee70a51520f7",
       "manifestHash": "12b078c33ef08f6fd3d8f653d78e135b5a116d7505b6b723f466579135c3a1c8",
-      "reviewHash": "d3c3aa224414af240c96838a2d4649c953dd826c9a5b4973e690f146c51bb1e1",
+      "reviewHash": "36b38a584d93dc203290bbabb201796ceeca9a7dcb4264841688cdd7393e843f",
       "questionHashes": [
         {
           "id": "h6-2026-11-27-math-021-s0-q1",
@@ -4607,8 +4652,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "6f4a96bb0521",
       "questionsHash": "e2ee9b3a68032b36c6cc6f2e475e20d83e56a04bd09c2810033c2402de67fee1",
-      "manifestHash": "407ba8bbdd309125d34f4cb1c8bab015f2e5a3b248bfa31614763c59c7644d04",
-      "reviewHash": "7419714acf8b70fb6313ec6dbfae11d052fa78b27895705add8c8e4cbd78e9e7",
+      "manifestHash": "50e85d542dfb0c3f1f040811a5d9a3ed3806aa9b10f5798a82f4c4d46f6beb3a",
+      "reviewHash": "6075738e7211a019d0aa1c4c7ab77361cda0984bd1a82cda1c1f4464e4127851",
       "questionHashes": [
         {
           "id": "h6-2026-11-28-cs-100-s1-q1",
@@ -4651,9 +4696,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "efce7d1aebab",
-      "questionsHash": "45dc4140f692f99f43376b846bb8576f419927a846b2a00a5ef29b6616f6f190",
-      "manifestHash": "b21cf205cd9e315cc488301e79e0d98e1c837ab1fb0a2c69cc453c20a1ca493e",
-      "reviewHash": "429f3e734c1abd9a0bfb755153f456c9fdba0cf70f9d18fed7128bd06db1dc1f",
+      "questionsHash": "6eac28d02be433d5800f516911d2bad6c7474dbcd88c29038a3ab758b12f6995",
+      "manifestHash": "8690f26eecc7c8d325b9021c7cf5b4279cc79e5a7d83c2dc0f9a25cc88d1bc15",
+      "reviewHash": "4092071bafba5a5a13e73fc9359bad4c474f92dead52b838c9be3b9f4e323ee8",
       "questionHashes": [
         {
           "id": "h6-2026-11-28-math-022-s0-q1",
@@ -4743,7 +4788,7 @@
       "sourceFingerprint": "ce628ed55bf1",
       "questionsHash": "e22e12b86bdfd30a9db95490f2cd2cc2624a80550fa918797cd0b7fde1f144c4",
       "manifestHash": "cf33072454828ddb0cf0e597f4cc29b1918fcaacb9bdc24e84a8431946df0f0a",
-      "reviewHash": "3e7ab4578e8ab3aa4ce7765f530d326a87f784adf5a248a87138dc6d362f6646",
+      "reviewHash": "ca5f38a159a28c09fa1318f70f5adc1194a0e54ae3714c69d726c0eaca7280a8",
       "questionHashes": [
         {
           "id": "h6-2026-11-29-math-023-s0-q1",
@@ -4786,9 +4831,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "7803515f4e45",
-      "questionsHash": "334e719c8e62a316a825e734ddd68b2d4b9d993ebe10778a0f856af1c5203ede",
-      "manifestHash": "737c6657a7a95c69c8fa72be47e731f60a3dc734b2a01eb65a3a3f5f151d3df8",
-      "reviewHash": "c0fb8829b5226cb9bb5c92a11f165848bcfc1ff2a546c7d6716897125d51b011",
+      "questionsHash": "2c348465e3185f64359fe955b4c84b88d79fffe427be85f452d51856f67c2db4",
+      "manifestHash": "b533c37750bf2410d4a5f3308cb7a7b3263c72a13830abd2a58484885be51d61",
+      "reviewHash": "966602d32a6f984b1b637c73e7fe06606483c865c88c6812220e50f244bd8555",
       "questionHashes": [
         {
           "id": "h6-2026-11-30-cs-101-s0-q1",
@@ -4831,9 +4876,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "5da23bf58d7a",
-      "questionsHash": "9bfe89c8bdc1f7a1cf4f0595909daceca260dc0311c5fc1426bec106c583f28a",
+      "questionsHash": "c515def616b6b282c378dc50e247ce9bc5325fe6c5e6bf14a1e377ad2104b3f3",
       "manifestHash": "9402cb0ea1fb0d1438ba82cb49656eca9300581374174950c61427494787d530",
-      "reviewHash": "55b22203a5a31cd16376f71bb38de893ca5909b04cd4b2d77280a36a51dad902",
+      "reviewHash": "8d7280e658b5c36f493e10d4d4b6c2b239d0c7c15a39f7cc17adb16a198db66e",
       "questionHashes": [
         {
           "id": "h6-2026-11-30-english-vocab-keep-w49-q1",
@@ -4876,9 +4921,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "7be2d1b92594",
-      "questionsHash": "310024df39fe7f3f6f8362c368920cb430aff61b39d5597c909d5be7d83f7932",
-      "manifestHash": "51ad3d535de080925f40c0b79c7d60752bce90eb72b6bb6db8d6c3dcda5e45f3",
-      "reviewHash": "c62cac19f599c8f2ed25b7c84370f4d5239af4316357c969d2da31397eb202ad",
+      "questionsHash": "acfd28c1828f1c159e051fc8f4aa7b05e95bf9f361f8823d82001070f0e123f5",
+      "manifestHash": "baff8510fbec47d6b1b0fa51865c11031344f37e202abc5ebf871404a291dd72",
+      "reviewHash": "6fba45c0b138f9175fd1b593867a692e4101a94906b9acc2f5d65c593b7ad86d",
       "questionHashes": [
         {
           "id": "h6-2026-11-30-math-024-s0-q1",
@@ -4966,9 +5011,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "ead537796a90",
-      "questionsHash": "365afd716ec72e17c4524f62b62975b34763ddaf4dbbf66248b487e1c8800acf",
+      "questionsHash": "d091a62132fe37c3a20c3075e03d25ec04208adbd830c7a7e64b590a3c4a5ed3",
       "manifestHash": "b70203306f6f772e72e259a5538cad868ebc443bd38ec71b147c3883f0f25d4b",
-      "reviewHash": "308cf8c5323fd99248fbc7cdae0aae1b01e06c9fb30edd0f6e1eeae917fd2e93",
+      "reviewHash": "96e4c6b3ce787087b5c7a0321503b7a4bd17f22a46767e60d35fe67ab2442a73",
       "questionHashes": [
         {
           "id": "h6-2026-12-01-math-025-s0-q1",
@@ -5011,9 +5056,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "c67f6d4e2ecd",
-      "questionsHash": "e46af7ea8e951ad046e683e8b3795d85a8d6e3e153c4c64e0cd05054126f48d0",
+      "questionsHash": "359d8a6c33c6c6c3fd59ede83adaa1dc99c4c17a015d9deeef2080ed5777e767",
       "manifestHash": "cb21096cb8e89e9e8f02b42963e0c31d11cd61d331cf2ab44ab0e342a45c97b1",
-      "reviewHash": "cf92f4302b1d63b62816065b6b304e63d9949b1b97acff849f3eb7cb25586a41",
+      "reviewHash": "02623936f6d3282bdfc73ed020d582f972e2721da44abede0353b8ff60be79a5",
       "questionHashes": [
         {
           "id": "h6-2026-12-02-cs-121-s0-q1",
@@ -5056,9 +5101,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "16802c53d9a2",
-      "questionsHash": "d1f708adca09c6f65c619b5b4bf383b94e54b0766f56afc408bef4c35e58d18a",
-      "manifestHash": "64d96a9a3176003ad498feb8f007c0e2e662f6d4f484e1c92a4ba2d85ebca6c1",
-      "reviewHash": "70e8e00b245ee70ffcc39d206928ed46c71724921de842530de322c711671c72",
+      "questionsHash": "c4a586a3d1be8d17dbc5ade177f422fea96fd10c9ef7e60502f8a3861625d983",
+      "manifestHash": "a0dfd6666b6f640b0683b6bf98c9bfdc4db70e7400c8ed54244bab4885977d83",
+      "reviewHash": "6821f2dd1fad26374e72a1de0b40196f316b6bea3a8515b09bce89a93c820c3e",
       "questionHashes": [
         {
           "id": "h6-2026-12-02-english-137-s0-q1",
@@ -5146,9 +5191,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "26bd4dd0765e",
-      "questionsHash": "3ebd1460c38f199f5808ae2d116b7f4a77b48f2c37b201c512a4434f4d67b4c2",
-      "manifestHash": "4085540309ccf85500f21122ed9f0cbf5a4049d05941ed5d5a8a4d987ec377e1",
-      "reviewHash": "fe09c6e2458c721186ec41cb52b4abb94df9e7bf82c8304e734ba12cd4c378ab",
+      "questionsHash": "a10d237f69e5ee67f17279ae5741ec2f9ff2a55d69fd75446728cde80388fb57",
+      "manifestHash": "8bfef7d453fe650cf8c905705457084e621c982d32c8850453aa549bf9fb79bb",
+      "reviewHash": "5f7e266448287769ebd16606fb17c9b9c02317a6a3c7a0a84a4da3928da885cd",
       "questionHashes": [
         {
           "id": "h6-2026-12-03-english-138-s0-q1",
@@ -5191,9 +5236,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "9706ab1b6ab0",
-      "questionsHash": "370505892eb9f04c272f4c32380b4c586477b0cc6d6f2fa558b5e70639943ac5",
-      "manifestHash": "10e7eca516969db156988c882a49cc3560c8a18fc33a3861acd5a820576ca5a7",
-      "reviewHash": "d9814ce075d2e1ae36a8a068874d8dbcbfb972005a5d0ae48137f6e985027682",
+      "questionsHash": "7a4c8055bb5b054b05d9fd4871162fcd5ae0e330bdf0e3fbc98f99398879335b",
+      "manifestHash": "99927909d399915284c68100c7105c7bce798f092184dfcb42f56f3a410fc482",
+      "reviewHash": "2ae4361e7607e9a1c9eeb5f06f93a464bef4bf1331b61c124bdc7b38d83390d5",
       "questionHashes": [
         {
           "id": "h6-2026-12-03-math-026-s0-q1",
@@ -5236,9 +5281,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "6ad8f1aea3cc",
-      "questionsHash": "b53f47ffe1f81acd7d7bd4eb613680a9f6c8d36a75edfaa6ba29295c690f0295",
+      "questionsHash": "70d6f21c593b9404cd0482c21c04f9eb319389cf8c5550045388e969def6803f",
       "manifestHash": "e4c44ca361930072b49ca9f6232c8550cba3ff93f4fd4d8431481a500eaaae16",
-      "reviewHash": "6b7dbd72a5830a4369ed50d9b35431f732587777e1ea1bcaab5e79c692bea852",
+      "reviewHash": "4b2484731adceddef9b66d48febbb35462b17f7d98abd9bc5935e94975ed3e44",
       "questionHashes": [
         {
           "id": "h6-2026-12-04-cpp-079-s0-q1",
@@ -5371,9 +5416,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "bb8135822663",
-      "questionsHash": "6f5253a75648addabc50ad0c87c141006c9a1d04d5b390905862c9bdae174330",
-      "manifestHash": "bd90a39f2bbf6ed790040cfb1d336f7f930a71cdc3bfb4ea0faa35c9240efe65",
-      "reviewHash": "6668fe784d0bc073bf449e2d2242c522bbe18c44f1f62aac445c2d4462e7b263",
+      "questionsHash": "0bdec2fb60f4fc4ddf0880a031be0f046f6cd05a433fcd41c7197f966f5d4e4e",
+      "manifestHash": "7e8a56d1ab3a38a77eb979a389722b925aeb0f629477354d95d6656d102b0190",
+      "reviewHash": "e55518caca60de256a1778ff747cb947e72eb25d1f04fdcf7dc2b3ba685046d5",
       "questionHashes": [
         {
           "id": "h6-2026-12-05-cs-102-s0-q1",
@@ -5416,9 +5461,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "dd72f6c22084",
-      "questionsHash": "f72fb27693f1d8cadd6a9853d65746a1827102cf8d09a4cc14d4a2270b08c382",
+      "questionsHash": "bae4d6070ca0427740ce9ea6c4aa12be1a2b1f38998479e57985dbd0dd0e8b5b",
       "manifestHash": "d5d4637dd009a44091e51aca1ec2276bf2da7d89a7d30c28f6301efc01354492",
-      "reviewHash": "07995e0a46a33e92ac27d70c108f86b7c21dde14d7e53cf812eeda2e9ddc9044",
+      "reviewHash": "c3294a2529940cb7e026ded56814dd5867a81df026789c573e80298fd8341dd0",
       "questionHashes": [
         {
           "id": "h6-2026-12-05-math-028-s0-q1",
@@ -5461,9 +5506,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "9654abb2c92d",
-      "questionsHash": "aa5d3d90de4ef6fe52b074e612f6e393c99064bc3e25e77ba812d1fe52d4f2a6",
+      "questionsHash": "31b503f9cdae936eff693f0b73ba2c8da403e8c7d7de167ff1eafcb052fe0128",
       "manifestHash": "09331ed2ebb212fdadb06f452ce58d70c2590ce297d78d883e0601672ebcafda",
-      "reviewHash": "0c033e705426af586ed7f62f20908fa23c7b6f565e0e87faf7d23b238581d1e7",
+      "reviewHash": "89d5380a2af257ef5ea5539e09b12ed1386aedebb27810733dcddaad546bf73a",
       "questionHashes": [
         {
           "id": "h6-2026-12-06-cs-103-s0-q1",
@@ -5507,7 +5552,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "525dc182d807",
       "questionsHash": "2c5bf3c1027014523a76a9ab17fcfc195c7377967b7df2c2d009b55a5533d8a3",
-      "manifestHash": "f8d014573966636914d5dba79dfce2cd6661e80d88f797a302f71ef38ef87219",
+      "manifestHash": "621a2ed3bab2469f927aee36131fa083e7949dab967509b5bb439439ff413cb8",
       "reviewHash": "c31d7bf9cc20ca817157840b2c34242029224d7df449c8c37bf171f351a06544",
       "questionHashes": [
         {
@@ -5553,7 +5598,7 @@
       "sourceFingerprint": "0a04254b6053",
       "questionsHash": "5b08de90d2692b8be790b12ecf446a20d685faeb0b9dd01cf4991cc7e79057fd",
       "manifestHash": "289aa6199d01f426d435922979bd80f2352c9d92f0e4fadb22f3322bcb93b21c",
-      "reviewHash": "63bf5a1dca1f5c64b2825a929d7ebca21e6298ea7b40726ae2acf093d02704a3",
+      "reviewHash": "ac5615c756b82ff1335702a5713e7eaaf637f075e280ae78ffee5741afbcd755",
       "questionHashes": [
         {
           "id": "h6-2026-12-07-cs-103-s1-q1",
@@ -5596,9 +5641,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "46e1c766761a",
-      "questionsHash": "c5350f91e04c66a152dfbf7098a8281bba9c12c9b6e5e2f6f071f6a4e15a02f3",
+      "questionsHash": "01380b4de9ec8c8e11181b1f41258ac51ab37c91437a52ffc49a2d7989e52cf7",
       "manifestHash": "7d984c9f4692c0d9780472674fea3c59f3645aba06c225e4d3ed0725b9108224",
-      "reviewHash": "472c9f863aa6d881c1d22dbe9a44a4515e07adbc3490de897060019bd45958c7",
+      "reviewHash": "949a0edcd8b3aa2605db2ba37305148c5619ac362c5fd6d3066293814034a111",
       "questionHashes": [
         {
           "id": "h6-2026-12-07-english-vocab-keep-w50-q1",
@@ -5641,9 +5686,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "03b72034285b",
-      "questionsHash": "24fc045922fe02a17976809214904293e1a4a411949c5fc1ff8f2a1e5fb39419",
-      "manifestHash": "0bbeb4052f4aa48861175e0a97fc43008476d195898b658df2adfb1a645d5449",
-      "reviewHash": "966c129318830f45cb75be2b0b17804388d9d4aee2ba0f27836869804a8410a6",
+      "questionsHash": "836e4d7eaf95463809946400a5623a2fc493bc5524b54e92873cd825372b728e",
+      "manifestHash": "97c05bd397d34048cdfb4a74972d16de9f1dac460e8d5c833220e336ed335561",
+      "reviewHash": "965a6910b9f0087dcfcfce6e2e217c83b870d213186204a8287e35e264a53947",
       "questionHashes": [
         {
           "id": "h6-2026-12-07-math-030-s0-q1",
@@ -5731,9 +5776,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "c58a41949bad",
-      "questionsHash": "692e8252cd662c6239a313b22cd3a09a1856a79e986707a002b8c81a4c16ac30",
-      "manifestHash": "69158c6181ff5871fce5b66027b7569b7b18fa38b5abb89682a62ecc14f868fb",
-      "reviewHash": "5c20158fa526d4140d4e589940768ea38a8eb67339b93307801c58bef284f938",
+      "questionsHash": "6883d89eea3555e901956bee37c23f11c56d30f5ab448b9ece14549831fe9362",
+      "manifestHash": "4cc497661e0ee25b560fafa9d5afbec73805bc5f064d0fa494f39a244d459639",
+      "reviewHash": "3e10f342196be5d2e2984774d94ffa2670ffc8f8857af9d5267a4c592ba8948a",
       "questionHashes": [
         {
           "id": "h6-2026-12-08-cs-121-s1-q1",
@@ -5821,9 +5866,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "c7c17ea4d89c",
-      "questionsHash": "5a5f79b9c15b341b22d71fdaaf2a7c471793319a49bcff44335484e1bcb7d391",
-      "manifestHash": "b4e9fb52fdc32899bf73ebf5e98d7d0401414b850c443224a363a4a8cd595129",
-      "reviewHash": "ab0e1d5eb2aabb8acdedaf1a3f79f623797917a5d273fc5821e621590538b75a",
+      "questionsHash": "1d971173de58f1018e562cfb7b1c1ce0766ca2fe898d965a8b2158601a07f6c8",
+      "manifestHash": "95db49496355ec11fe2aaa218cb4a3ec104f0aabc0604ff6f4ce0c0022f3c5b9",
+      "reviewHash": "e7f5c253a6e488125d281c400991b1b614cbb745005a624dae199faef7fad5ca",
       "questionHashes": [
         {
           "id": "h6-2026-12-09-cpp-080-s0-q1",
@@ -5866,9 +5911,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "632b0405098a",
-      "questionsHash": "eacc36f7364140915304a96930c938e3c62dfdd95bb99d1b845f45e0b960166c",
-      "manifestHash": "62009603a736ecda4fe182dda4bd0a4f14e1429bd188e0832b035ae59f3470d1",
-      "reviewHash": "e9ecf516147b6c33bfb88a324758eabddbf736362dae0f01c618d4af13d2c7a8",
+      "questionsHash": "1786d24e3092b520990f963c0fc8880898a28509ae0a2501b980ea2af630ce7d",
+      "manifestHash": "451d5ba2b3b96726107be54f6e02492191e3c4d40883a385d0bb9d5d6421c953",
+      "reviewHash": "8bd2133cb94b0065951a6b364101d6aa5ab451fe7cb3a21c92e02aac67f2e274",
       "questionHashes": [
         {
           "id": "h6-2026-12-09-cs-122-s0-q1",
@@ -5912,8 +5957,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "000217596013",
       "questionsHash": "1d4d53d077d5ab01f1b24ef52ddb848a0c4a45b92936c550b9dabcb4bb6b65e7",
-      "manifestHash": "93830e81f656c4329a0b9abdca1d8ffbe6476a02fa663f82ba84541ffaf079ea",
-      "reviewHash": "c2c829ca2dc1c5abb343a1c7c8014136a95a6535583391d118ce8507b58a929d",
+      "manifestHash": "fbebc0d924f27249e1f48b94328d3ab73c0c31ca041b13173911523b531548b4",
+      "reviewHash": "7f9643d3c000801da2698cf19e0c0a7d2f0fec3b5d825fc6d61f8c8e8e9305d7",
       "questionHashes": [
         {
           "id": "h6-2026-12-09-english-139-s0-q1",
@@ -5956,9 +6001,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "f9eadebf9a6f",
-      "questionsHash": "d9df10f3e12d19b0bd504f044a6692811bf1acde9342c20b0d17041567fcc8a8",
-      "manifestHash": "b1b246e20594063645d17f4eca502cde17bb86e8e37bd9a490c20d221db4c059",
-      "reviewHash": "8aa466ecdb843f768f2c1b6b479e9dba2d539c74b873e4566c4824ca9ef562fd",
+      "questionsHash": "16f57c81f207c901fbc1ecd27007231f5d5ee917e7ba290e15a226dcea39ec3f",
+      "manifestHash": "73806714c174fcca2f7bd20724e020308dcb1410c0720a126813b5b0bd1c4cc0",
+      "reviewHash": "874bca0d0b5e6c6e9a662bea02407e061d51a1b6ae6556f9cb4bd97c27e33a24",
       "questionHashes": [
         {
           "id": "h6-2026-12-10-cpp-067-r2-q1",
@@ -6003,7 +6048,7 @@
       "sourceFingerprint": "1a39d9a82e5b",
       "questionsHash": "a6339e11d8be28adb00bdf2a667dd437c87fda0c8dcc07d3753dd741d0b59b1b",
       "manifestHash": "89f857e1c6c3fe39493693f338c25ae4f499edbfbeb8b225460b5035a25648c3",
-      "reviewHash": "cbda086a39849e3a0c07f6e5dd56d8d36373da3ee2e31255ffd1700f33ac472d",
+      "reviewHash": "9bb7bef0eb261b44b6a1dac37f3b050be48e653f86d51f76cc1d1d4dd9810cd6",
       "questionHashes": [
         {
           "id": "h6-2026-12-10-english-140-s0-q1",
@@ -6183,7 +6228,7 @@
       "sourceFingerprint": "6f9e2ca728d9",
       "questionsHash": "e76009b86fb23af9a62b3e8fe16baee1333c9fba61c147a073a10357aecd23ce",
       "manifestHash": "92db3dfe4546280839636db0d2d49f959266ca0030c10c974b885688201f5fb1",
-      "reviewHash": "be7c8f6c184c2d28272f5ce017abc141cf76848f182b92a41b649c4ed7154413",
+      "reviewHash": "b395c9369854de2d20c1adb2a44bfd5d3eb3843ae4ba667355cd98ebb86398a1",
       "questionHashes": [
         {
           "id": "h6-2026-12-11-cpp-068-r2-q1",
@@ -6227,8 +6272,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "023250be1104",
       "questionsHash": "6300795f54a04d4a53944892be90d57c9139d498bc59ae0e7d0138b2341ef484",
-      "manifestHash": "ad17a2d511877b6e2df5a3a6a1056583d93d04c858fe4f8113c9bc9dc19f781e",
-      "reviewHash": "d22b0772846566284a10236f7e7b069dc9d52359ef372b287ce0a1b4fd0f827e",
+      "manifestHash": "06ef5fe72c5474b453bf87b20d2952c5484b6fd3b9736c3cc2b0d12a8bf79aa8",
+      "reviewHash": "12cf3358c4f33b2dd4b227bce9e858db3e496f08d02938907d48bb71b42308ff",
       "questionHashes": [
         {
           "id": "h6-2026-12-11-cs-104-s0-q1",
@@ -6316,9 +6361,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "43b82efaffc8",
-      "questionsHash": "eeba43540d14a8689c2527d5a8f7b9d5905bd9d1dcf21d5ffbfc02589c447a74",
-      "manifestHash": "40cd5f5bef5760a40e95784da193f93974dba857cce9184c8d001ba0d6365c07",
-      "reviewHash": "8dcd84d2f1f6043acfe060daab13052eb9072887b8499a45a2aa27c0d6ba830a",
+      "questionsHash": "8cb0ceb9338413bcf9461fef713c1161ece1da3c942e8fab065eafb24c6332ec",
+      "manifestHash": "0778b51a0985da70efb1d6824de364da2655759b0689d5d79c336d4b10161940",
+      "reviewHash": "7decbb60af503d5d7c117836d8ac0239615b8174b34987d29d6b72a85501b8c7",
       "questionHashes": [
         {
           "id": "h6-2026-12-12-cpp-069-r2-q1",
@@ -6361,9 +6406,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "4b6e24703522",
-      "questionsHash": "f18c7d0191e54bbfef3d8b4bd58ec2e58d231958617776360ad561e7d61107e1",
-      "manifestHash": "a2e597501e8e19cc9bc5a952cf9a6d3c27f952ee167e46add2eccff2d989e464",
-      "reviewHash": "71bde7a2435d9ec312f98df6728b010a09b61b87fb6c074d0521b4db5780e94c",
+      "questionsHash": "09883cafcb256c1f7968353466554ddece0c975cecf95796accae64967398d9e",
+      "manifestHash": "e90b6a386b0f590ec2e80e72cafd2e37972d42cbb28b3e05e40c5eb133c0ac4a",
+      "reviewHash": "9f48909d812842c4b37df30789e043e48085fbf3e0b0536b864c07a949dcc832",
       "questionHashes": [
         {
           "id": "h6-2026-12-12-cs-104-s1-q1",
@@ -6453,7 +6498,7 @@
       "sourceFingerprint": "39d8b5fabcf0",
       "questionsHash": "42c025ac82a097278bc652da5c7d77bdc49ef14d32695e3a3a7ba7972452c32e",
       "manifestHash": "e48219416c1d92b394d6469dc22bbf9780ba67b21f2da6a2c2261ccddfb29b30",
-      "reviewHash": "88152c4a598fee8fb1b251a241d26eb14394d68219af62a62e784258ae9fcf71",
+      "reviewHash": "151321cbd88fe14adeff8d83d4ee11131a3f59943221ee410bf7eae40ed636cb",
       "questionHashes": [
         {
           "id": "h6-2026-12-13-cpp-070-r2-q1",
@@ -6498,7 +6543,7 @@
       "sourceFingerprint": "a0d41e9cfa41",
       "questionsHash": "85aed8090dc25eeaead4926042d966dc5f1b96183e5452f3544659b4d9cf2718",
       "manifestHash": "a6a1f0679816f9fca426c87d0d23c7cda7d7e710c45d63302f7809e0f966a799",
-      "reviewHash": "4fdd1ea6b4c3bdd7ae39e2b99fc1ec83db1bbedfeef9f86f6c98d59fe7637c44",
+      "reviewHash": "1b47451835d0106cc8fa07ec917cf667d3fa5a32265d676ab3f82daa040ebc7a",
       "questionHashes": [
         {
           "id": "h6-2026-12-13-cs-104-s2-q1",
@@ -6586,9 +6631,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "c5e6806480f9",
-      "questionsHash": "212a78455263198660e3ef7d1aefebd8abb6dc65863f90abfae3e08210ff5453",
-      "manifestHash": "a4b32de0c73f25518a48491bb1ab69d51ff6a813aecad772fbdeef489688298c",
-      "reviewHash": "449a8eb0702ec245fdc781afa383e7ee0166c1e62b5964b228a4ab321d08b718",
+      "questionsHash": "ea129bdffe0f575ee25b5962dd27c29342b3c98a5e0b1c38daab8bdf4ac7fd70",
+      "manifestHash": "f2a33afe1a42edba642f9892cc1493660d8d309e76fb8ba58b10c45bbd9f2484",
+      "reviewHash": "43f475410e06c27e12f31724723a2e95c7703cc542867acf24cf2ca6ac99a833",
       "questionHashes": [
         {
           "id": "h6-2026-12-14-cs-104-s3-q1",
@@ -6633,7 +6678,7 @@
       "sourceFingerprint": "bf4d31beb753",
       "questionsHash": "754146ebe2b0fc7c48684d2170fa432b0c2d99f0361c5f64cb3e1cc94b68598b",
       "manifestHash": "e6c6f3d7285dac9ac985e1767c4880fd92fa68c8719de0b8a2c9f5fd06fb37fb",
-      "reviewHash": "d75b18a7ba0f0d349c1068006989feac991733d098bf02d071a977ee97b12c7f",
+      "reviewHash": "37c9fa4324bd045fde8d002d51ce946703e7ac1241f36aa5267112fe183c4769",
       "questionHashes": [
         {
           "id": "h6-2026-12-14-english-vocab-keep-w51-q1",
@@ -6723,7 +6768,7 @@
       "sourceFingerprint": "2497d93a0e78",
       "questionsHash": "b305ec105fb1bf11fde13562da2a4077a3bbbc3536511941b52eb7cb34cf1328",
       "manifestHash": "24e8a404b977ca2e1e06b369d8763070d20bdd9962212205dac44824c92041c1",
-      "reviewHash": "e29e63e94c13ce675cb27317171c04e7b016fcebd5adbe8d592ca3f5a20bddaf",
+      "reviewHash": "6db6129efbca7222bab8d8013aa7af54883efe8af84694d0bf1d8944708b203b",
       "questionHashes": [
         {
           "id": "h6-2026-12-15-cpp-071-r2-q1",
@@ -6767,8 +6812,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "14bdf9b66aec",
       "questionsHash": "021b3777aededb1b526f5eaba0e581d953a431a1e5cdc8434a2cdb844cf64a0e",
-      "manifestHash": "fb4fc5ebcb8648893b7b7aadb725f3b69fab7e2e0d126038c0a490b2692cdebf",
-      "reviewHash": "a45da6c067d755444936b6589804b9a25c15cf9db7a9e8000e30cec76105d298",
+      "manifestHash": "07dc1c14094119675c537fb00aacb56252cfced8aa7068df7fb0b65c0ee946f5",
+      "reviewHash": "b859ddacb7d708b21361cbf39de84ee1c9bb0ed9120fd46d57b967413be33935",
       "questionHashes": [
         {
           "id": "h6-2026-12-15-cs-123-s0-q1",
@@ -6858,7 +6903,7 @@
       "sourceFingerprint": "d72f7c98d0db",
       "questionsHash": "99f664a07e1f86f0209e8c4f0ca1e8b8b1388686448a773790fce89e658df291",
       "manifestHash": "ddae68f72439024a25f8005f3ec542d069e3a3920d9a92f35fbad7469b7ae99e",
-      "reviewHash": "bcdeaa8c974692a077c427f06c5e1a0de7907b25891f005675d6d506d23cb891",
+      "reviewHash": "dbc5415b0689a8eb8bb27adc66701a56bd7426433f33160ee95bf965444521bb",
       "questionHashes": [
         {
           "id": "h6-2026-12-16-cpp-072-r2-q1",
@@ -7037,8 +7082,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "c184be33fa66",
       "questionsHash": "ec068de130c0145b483b68caf07d2234e0671ff476808a87fc77be6fc245d425",
-      "manifestHash": "f613e1645a281ea4baffce9164852789faca4a2bc8de7a3e107c1aefade8cfb6",
-      "reviewHash": "a7e69e3eb52bc8b8fd38640fb0187a5c569265832cb261a479a44bfd63f2a009",
+      "manifestHash": "1a92827f7c3ec4c4202adbf817aa4d2991b12020ac30d0509da3c8d45fbbf3f5",
+      "reviewHash": "30f915bed2b1f2542603b868323abed1bf621a3987db8434d68f44f2148d5441",
       "questionHashes": [
         {
           "id": "h6-2026-12-17-cpp-073-r2-q1",
@@ -7126,9 +7171,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "8c7108a3fc1e",
-      "questionsHash": "37a08cad9a5b0b97eb9fe84a38d32bfbc37095fd7ed5719f053f46da57726769",
-      "manifestHash": "4e1af110c13d2f5d475ffa7bea980b51d634bb017255109a0fbd56774021ac8e",
-      "reviewHash": "208ccd022f92c57d4dae4db1963a850eaa52316bec7d33c729ca411a026524ac",
+      "questionsHash": "a128a720ef0fd1c6d2a66abe6b61ab54aaf7985fa0d0cf9a7a0692ed3d1ae7c4",
+      "manifestHash": "8e899bc4ff5f2b5c5af15cc1944d6adc2b9f64f143c2332ad6ea4d5ddee8b3ef",
+      "reviewHash": "94ccbcdf46f7c7fa2ca745b19a54b8cb27b12f93917720882e0fd02662642eb4",
       "questionHashes": [
         {
           "id": "h6-2026-12-17-math-039-s0-q1",
@@ -7218,7 +7263,7 @@
       "sourceFingerprint": "d79163a86141",
       "questionsHash": "d5a0e8855fa1c42e9937ed348382150e160b25dc02034e6958c4a692ad25cb5d",
       "manifestHash": "8e9e8a49b03250c58f126b85a25bda71fe35fbe6045f5594c2816a0e64d7576c",
-      "reviewHash": "70e0c00d332e1808c484537ea373de1f74776aafbc4c32f89739bf5713de86c9",
+      "reviewHash": "9309f657d08f8c73b50cbef295ad8e6c6942da4d79818df3be364ce3fd863296",
       "questionHashes": [
         {
           "id": "h6-2026-12-18-cpp-074-r2-q1",
@@ -7261,9 +7306,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "1e74cb549db1",
-      "questionsHash": "a8f301fe441a6e7d56294b3d32bbf118f8ad61adea67d1302039510123f27b2e",
-      "manifestHash": "788b0867accafecd0336a098cfa9be8456ebe7df825281456d4f290a77bbdf21",
-      "reviewHash": "ea5f6441e4d1ff6fdb164a89177c27839db73c9ff19bb1d4120aede83c0f64b1",
+      "questionsHash": "ac905a006118dae8b67cc4fbfc158740df46957a812f688830737ac8e1432c38",
+      "manifestHash": "ffce88f3ecaeecfbf2932b7b65434e52be9dc72fa1cde35498f4b0d1ebfdf7de",
+      "reviewHash": "ab836e1b3c68d1d7a361bdd2dbe78fcbc5b7ab44969ea4886985accef2a2c506",
       "questionHashes": [
         {
           "id": "h6-2026-12-18-cs-105-s0-q1",
@@ -7353,7 +7398,7 @@
       "sourceFingerprint": "b57625dea502",
       "questionsHash": "ccb27a7f93f6e925c19edd1380c4dd5eb1e64b4031fed021b5a365630bf666ae",
       "manifestHash": "128c4ebf70e079147fa3a5f868fc7faee43d76ab6239056d837003469314c6bf",
-      "reviewHash": "00f623ac861cf12046393d4ba8fe38f033a3211508f503d6b4ae8d0fe123934d",
+      "reviewHash": "5be5397d24e6a33da569e34f7433dc6d3d67a7475ec9480ce268710f8ab157bc",
       "questionHashes": [
         {
           "id": "h6-2026-12-19-cpp-075-r2-q1",
@@ -7441,9 +7486,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "69f9295fbe62",
-      "questionsHash": "04c83c2ebad5e203d065c9adaa49b85ee04cc5b59c35ddbf2a704b6a8ba6c794",
-      "manifestHash": "2f6e73907c2fd39de072e9e74b49bfadd533caa6cc2651c6739ba05e480ed788",
-      "reviewHash": "4b634dfd903b5f94ef217d987d8a9a58599cec19f4cb6674586adb28b49fbcae",
+      "questionsHash": "739594cf4a1eecc3daad4b3c1fcd35f9ed56166521779ddc22f023ebdfc0100c",
+      "manifestHash": "541bdd26ce48f939f477e6633d4bee044e0173f20279e91f8bd905783c5eec9b",
+      "reviewHash": "b0d02dbc5e2e43357ff423e0064fe6bdfe2b12fc8abda90f32ae71be2f795c2c",
       "questionHashes": [
         {
           "id": "h6-2026-12-19-math-041-s0-q1",
@@ -7531,9 +7576,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "0c854642abde",
-      "questionsHash": "0a158b81a8932d6d0a302e07982a6fb2e302e1766e57c8a4918da93b940aea82",
-      "manifestHash": "f5f6ce5e6fc1eb98221697b2b6219f21bd30793d210dcbc2a559bad6b44413b4",
-      "reviewHash": "a6cd3415a82349de7c6ae5b5ae5638b5eb932a02164de0bf4d9053e2ed1fbeaf",
+      "questionsHash": "a3e1e9bfefeeffe52273dfb82324a384a5806e96c5d764673907bd4d7c9d5502",
+      "manifestHash": "cb62897e569ea00bdb038c8ae4f1ee247d6adef8a1dcafe3bde0d39190a45898",
+      "reviewHash": "e83d81d808773fb92f03ce9ed868b10228bf5d22ee46876c624b9e5f1c997c24",
       "questionHashes": [
         {
           "id": "h6-2026-12-20-math-042-s0-q1",
@@ -7576,9 +7621,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "98b34189c8a6",
-      "questionsHash": "f1912ee669491f3ff8ed54b229dbf31f684715a06b2397c4ad456e5c3ba402bc",
-      "manifestHash": "d705c88dd92b5b44530d0551ab7acbd46c50f7f96971b60cf825ec9b751937c5",
-      "reviewHash": "1278e52320036f735103087d317c5eaefe77305b15edc2cf05914e2872d4edb3",
+      "questionsHash": "4f57fecdc835518ea6cd99f3abf42fb5b5639959392090e1276faa3dbb1cd38e",
+      "manifestHash": "60c3893396fe0c490f4832c5346548553ea9bd03785fd8e9a353bd54a8b7a165",
+      "reviewHash": "9deecb950d378de415bccbc5dbcc87bfe798ead8147e3f98648d1e68b65acd8e",
       "questionHashes": [
         {
           "id": "h6-2026-12-21-cpp-076-r2-q1",
@@ -7621,7 +7666,7 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "9586ff852d4d",
-      "questionsHash": "08886fbe26999c4d474c3888d3b70861cb11a592bac6be2746a8c09ddb2b3c42",
+      "questionsHash": "487fd28a24dc9bc4917b58a4a8362337ff363b7913b4aa3ba969b8f8b45efa24",
       "manifestHash": "7bd652c778c7917b4e3babc6fd23f5aa9c530c149e87f5e163de0981db0381a8",
       "reviewHash": "7540de27214ee8147ca39c6a4a895fa1900f408b56e458d5029443022144ab0a",
       "questionHashes": [
@@ -7666,9 +7711,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "ad600a0c4734",
-      "questionsHash": "6525517beed8ee542f76974de30002991cd4b0d69dce8db6b3966ab15e0a903b",
-      "manifestHash": "16af74f4b62b3017d65f54c3e044f59777510619a229934ebbc0d78b7df395d8",
-      "reviewHash": "3636f745a6ed8c6317862dbd5ed535422f3328b767c5af8b2fd4af4de5724d10",
+      "questionsHash": "19aa5898ec189d9fef79d7447b88a5e8ec4f7b2432d9c97c87e0fc141473a4d2",
+      "manifestHash": "1e8bb14f81344bcfcdae2ff1ae529b49ef8bb6826254b410395e9fec52f00d8a",
+      "reviewHash": "94519cac7cd75fbc1655e109a8ef4025563d92a477ecda5c7e6c45b4133b4aed",
       "questionHashes": [
         {
           "id": "h6-2026-12-21-math-043-s0-q1",
@@ -7711,7 +7756,7 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "202cd268786a",
-      "questionsHash": "711e02ac85de5ed55ed6e57d3bdc28d21e16216ee0cfcf4ef70fceaeb22c9582",
+      "questionsHash": "63de114ad9e64412f3848a8a48d83d4751204b54597b650844e8558ccb64b5c3",
       "manifestHash": "a0be95075a8e8a2d4327d077aac61bd3a4d1bf014f68d7cbbfe498495dcc11c4",
       "reviewHash": "d9e5cbb29d756126e803a65e8f7173aadd028589b6af88330dfb3f4ae66066c8",
       "questionHashes": [
@@ -7756,9 +7801,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "528ed2ec715a",
-      "questionsHash": "503a6673b37c77bc7827c8fafc880f9aa283b4141b93734a0638f570ee66a73e",
-      "manifestHash": "c943a17f24c0c41d6729eceb7b7630029424ada7ac62c285e4852334a3708ec3",
-      "reviewHash": "8149bd7e7454f00e2d8ea8ba43e4d8fd7b12da5486e4c2f4f0999908ad8b66a9",
+      "questionsHash": "7753900bf93c96e356dc035e07fb13e46a3bddfcc2244c6c420745009545704b",
+      "manifestHash": "9811b8832918670645f37ab0c78e88387a1e4d315fc462b490d3401fe5c5b43c",
+      "reviewHash": "ea94b9b0fbd7d953a2f5e0b89fb9f8f073e0020c6d15dfb5ef4387a093877e88",
       "questionHashes": [
         {
           "id": "h6-2026-12-22-english-vocab-keep-w52-q1",
@@ -7801,9 +7846,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "c6aa3afe876c",
-      "questionsHash": "83ba8dfd7683aec4fed89fec9b45f7b74dccb720007503d3f081d6885aea59b5",
-      "manifestHash": "3b46a158544ccead11123b6d2ee67ffd383a80b471a2167a595aa99f2c730c6a",
-      "reviewHash": "523015b0ab0f6be90f43986787b5d61e5e5833c2aae4ce7037f7433364452e29",
+      "questionsHash": "2dbdc2cc9504956cb342438a60dace28d6f81e21e70b4db2ff16d6131af7fab1",
+      "manifestHash": "1ea39abd11a4b91bbb4de7e52614ce1d0656972d5822e70f339cbbec73ad7619",
+      "reviewHash": "5f0ebee5762593c94a1e689fe130ef84e3ca9f044b266c75f92877cd0bd3c437",
       "questionHashes": [
         {
           "id": "h6-2026-12-22-math-044-s0-q1",
@@ -7848,7 +7893,7 @@
       "sourceFingerprint": "a67b2a63ecbe",
       "questionsHash": "5738f7d9f71acb2e01f1f1ce7d7658d61f171e6296814eaa298bb18683391b61",
       "manifestHash": "ed10f6487480ee329417d04d64e5ac1affdc021f6d3a5295bdf9df74cc339bed",
-      "reviewHash": "37cafe0b110a46299037a5e072f955a71a4b37e2a9e53cfd93e27ae1bd14928f",
+      "reviewHash": "3fd320a88151a0937d14c195779cb0701df2adf03b5629c98a93fe6d038c25cc",
       "questionHashes": [
         {
           "id": "h6-2026-12-23-cpp-077-r2-q1",
@@ -7891,7 +7936,7 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "35f635a6d5c0",
-      "questionsHash": "3de31458d839983751d4bdd7eb41f409b478b1739bccd155a0e4c3f04cf79a3a",
+      "questionsHash": "486cf9edff51150bf2a8efb711af2d53a0c6d17d7288a818dad5511115ba59bf",
       "manifestHash": "f270a7e3be3872bb3bf17485cd91029448e1c7fa6f7c013d32d09b44a5099dc6",
       "reviewHash": "b4ece5d91389b04b982c47595187340a906ee9b75be63f6f6fab91f7a69476e8",
       "questionHashes": [
@@ -7936,9 +7981,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "6caa3077a3e7",
-      "questionsHash": "acfbe5fb0e88d031c97be0516d7d71e06a1f9460c8c77eb553fccdc66acb0bee",
+      "questionsHash": "c1ca4d24b6621a39ed4b75fea06cb24ef073b11099a2d977e3028b586e48268b",
       "manifestHash": "b7db9ec012b456d91195c24e088151e10b97ecb9564046ad5e3a5c5f1b145e95",
-      "reviewHash": "3518b9f650a07b99e9da5dba554d339ed294a3ca55ba7ddaff268b2abcd54930",
+      "reviewHash": "d2a8b3d27890372e7bdc81f05337e67d0e9f7358b05ef6655fb1905894a31266",
       "questionHashes": [
         {
           "id": "h6-2026-12-23-english-143-s0-q1",
@@ -7981,9 +8026,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "fc3a6da2f2f4",
-      "questionsHash": "f9226dff978badbde74b6a726f104214e5637bc148d7c3b78000a062da9e688a",
-      "manifestHash": "df05832fdba348eb4844361ffc8331dc85d5403269822ca89b801ab3ccb32066",
-      "reviewHash": "deae764a0e9b37c4eb414c9732cb1ff164d3296fe8482a385a16e80dbedfd0cc",
+      "questionsHash": "b23840e063996b41f4e9489af4ae460acaa833d4aeddf58d1dbe8a460e434f04",
+      "manifestHash": "503a1cfefc8766663cab12920c9e78d51ab43dbd0da19a1820517a047aaa32a9",
+      "reviewHash": "2280b8923020402a0617f2c61b4dbdbbe55f12d2de4f5b32c82d35c753af661d",
       "questionHashes": [
         {
           "id": "h6-2026-12-23-math-045-s0-q1",
@@ -8116,7 +8161,7 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "1834a0615872",
-      "questionsHash": "b287895d385f77a5158bcc5c6d5e6380d08fa4cde6ec9c4f6453e44f80bb2101",
+      "questionsHash": "761f32b9a7d73ee9ea3f9ca4bafb721e776ce25193202cdbc585ce731f894850",
       "manifestHash": "d31e4b810a892a0af6a6ef8aa5939741ffd245532c84683fc0f81db8fc3fd094",
       "reviewHash": "8f1b825fdd81d9e0d825964278bb194e7e6bda2b877a85438a2f4ee64572d707",
       "questionHashes": [
@@ -8297,8 +8342,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "26d0ca9d0720",
       "questionsHash": "d89799f57918ed56868c7ea4e4029713aa76f705bea171e76664f2fa90649f1c",
-      "manifestHash": "fff28380680da169e7b23125ed1579e3c92f407357816c1534310afaa4500922",
-      "reviewHash": "003ec031448886497403cc498e064aa426cdc41503758b2dc6eab6a17c921f5f",
+      "manifestHash": "6921d60cff2db21a5b26025b28eed89cecbee86e1a290b6b8096dc54e24d1240",
+      "reviewHash": "195ffa4aa5378a958f2b52d6fcfcf294d9bc5430b2d2fe297ee4578c1c905e13",
       "questionHashes": [
         {
           "id": "h6-2026-12-25-math-047-s0-q1",
@@ -8341,9 +8386,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "00a6debe4494",
-      "questionsHash": "d1fd204624640fe5bface6be53f94a8349d06a1a3c7dc014210751e7262ff1a2",
-      "manifestHash": "d1c3780d980a2b6faebf5cc4bddb796211a9843c4e50323ae9890d1a47952a25",
-      "reviewHash": "b26e02ed2790425828ccc2b54a4b647458f6b44d49cc787a8df97bae6dfc312a",
+      "questionsHash": "4b853ac0bf4a7f79cd18bcb9284aa735f775f8c80d62b41c462adb293c0d43dd",
+      "manifestHash": "e3329c552378e8936f4b035a33db57961212c0c7a82236132645ed4440fbd973",
+      "reviewHash": "4ea455139c37e2fab92e5613af87e541ee53afd86976361019b3042aa7ba7368",
       "questionHashes": [
         {
           "id": "h6-2026-12-26-cs-125-s1-q1",
@@ -8386,9 +8431,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "7e41a68f4f1b",
-      "questionsHash": "5c608e986e0f91074c9510e7b33c412d3d4b919fd36d60655cff2a2adf153cc8",
-      "manifestHash": "91fe6f2c0fd430fb112f045ae41710f10acc0258687f55d0820d0fff5be344cc",
-      "reviewHash": "c07ace69ce625330c9f5358ce4d002bd89f16b0fc62fd56c6f60c3a3ca25d85e",
+      "questionsHash": "e2f9367b5b3f2ca51cd700cee4b92396c0a9b9f1ac0a55d689b1395fa390b8fa",
+      "manifestHash": "514245767f40a412f976856fce0fb64fcbebb8d75675d5beddceba413308d6b6",
+      "reviewHash": "c6db3306e99ee158fb436f458832ddd624df270de9398fdddc86c286d320988f",
       "questionHashes": [
         {
           "id": "h6-2026-12-26-english-131-r2-q1",
@@ -8432,7 +8477,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "b7ab4324f29b",
       "questionsHash": "56a5818f2ec4b0c198aaeed48937da79944f1c111b8d96f2b3c9fcf5e519f33d",
-      "manifestHash": "a25863a77ac7136f60a9401e3ce1b227c1817aaf7ac06b12c75d248e8ba89a1f",
+      "manifestHash": "a5e5defd1b81ccd472ed474387cd6833e71fc6b49517690d1803540b728d2bb6",
       "reviewHash": "ca4609bdd5b03b1f1e93e4905893dcb54f39aa763e9dbe7bdfac20e6a5114daa",
       "questionHashes": [
         {
@@ -8476,9 +8521,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "854abf2e9636",
-      "questionsHash": "64c6455a96007c5c9989d99e545468fb9f5078b9aa5589c0d6832cccd4706535",
-      "manifestHash": "c034cfea0543efc06a5926ae3267054e80100a83b04f2014183a7f03d5be394a",
-      "reviewHash": "72acd4e5d6ea1a5c276a12489fa269e363993a04bdd0f85ede074b78a2e3f7c0",
+      "questionsHash": "2d1dae96c57fe24a5b050c1470c0e6b3031b231ada9cf852ed5c03b9a27f8a8b",
+      "manifestHash": "ca1deb34298895f6824df72f71141822e6f24107cc87fefcee1e27f0c5b46fdb",
+      "reviewHash": "ea8fc6e712f561ca9f2a947c1faa0ea5aa9b20990445c520b0c51065f26333b6",
       "questionHashes": [
         {
           "id": "h6-2026-12-27-cpp-079-r2-q1",
@@ -8521,9 +8566,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "f4d03344f02f",
-      "questionsHash": "f5683405ec472cd56a0ed05c4f881989ef2a08aca5f494ad06b71ed2cc02a5bb",
-      "manifestHash": "2084e6121386ddf4fce25dfc028edb76d8163fb5004f59880752accc4dafcd6c",
-      "reviewHash": "dc79bdf86d21bdbe944377228124bfdb8e101c5df0748fc10e6e434e5b35b0b8",
+      "questionsHash": "27b7ed457d6d11de1aecf6df4eb700251e5e5f9896f7fbd85dd8da7aaf465dd7",
+      "manifestHash": "bcbd198fac3585701fedd45a6d04e2407bedad3300b77855cbf588917227b08b",
+      "reviewHash": "9073a604056a298dd0a8c36a0742869928fcb1ac8d16bd1d6e720718bc2f8a21",
       "questionHashes": [
         {
           "id": "h6-2026-12-27-cs-126-s0-q1",
@@ -8611,9 +8656,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "066b58943f93",
-      "questionsHash": "849882ed7117e67a92dfa2e5d4c7ee89cb0871db6acde70112a26ecfbc6e79bd",
-      "manifestHash": "27df937204ea605a00ea5d2c1795f133a31a769e1876033b1115a34078c1a35a",
-      "reviewHash": "eafca60aaf3f1317dbab020fea1a217a572bea8c12aca6179c743eccc606eac7",
+      "questionsHash": "186b7f8d9dbb27a2e9632ca5f80736dbbfe1de24c4784b24cd217a368e26a566",
+      "manifestHash": "24812b762c035001000119a64aabaf87b274ca89d20e418f18c0020b43667abe",
+      "reviewHash": "340b63bef6f25260c566aba1d061b9dd8d12ca2f0932444152adf8f04869cf16",
       "questionHashes": [
         {
           "id": "h6-2026-12-28-cs-127-s0-q1",
@@ -8656,9 +8701,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "2d4922a28dc9",
-      "questionsHash": "aa13067ad5807863dc47653e264b22cd8253bd982ddc79d2642f0f25c8345f78",
-      "manifestHash": "8c2538d837d40ad215dd36d71a87ec5830da8f06a56e1db7deecf95ef443ca6a",
-      "reviewHash": "e3903cab2634be5d3da34bad15ea5ddd7fa9f9802a1dce9758487a416f15ae93",
+      "questionsHash": "8ad562938507f8c3b26b020826f9320eed6706443342575dcf3e48aa48a2b6c0",
+      "manifestHash": "34bd063d292026d794954db7f57483052ed5e0d9e5acf5169c8fce7cc7cd34e5",
+      "reviewHash": "c50990d2cc61a0d19513e5498d98d349b422118f8f994db2ad0fbd8e2fe483a6",
       "questionHashes": [
         {
           "id": "h6-2026-12-29-cpp-080-r2-q1",
@@ -8701,9 +8746,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "843d6ef174fd",
-      "questionsHash": "b20cda04e1a229d22d59f0fdbe094c4da4d13e6383346338bf7bf436fc941575",
-      "manifestHash": "a91727e2b80d41eecca44bb1e5fdce2297710f401de56224e16cceaad8dd847b",
-      "reviewHash": "790aa641d5c615a69d7f29b62bffee30111fc13166095100438c0331d776ff7d",
+      "questionsHash": "f5feb790602582669e449c55816317d6f34884ec22cc7760d167da1a684959da",
+      "manifestHash": "9a5f5cbd2c81238a166fffe546307571baf6e9161a5d5bd271fad2b0cbc56561",
+      "reviewHash": "2d06da82b6cecae1d8bcc337c3b463c53eec75d768dbdd63559d71192a375d36",
       "questionHashes": [
         {
           "id": "h6-2026-12-29-cs-127-s1-q1",
@@ -8746,9 +8791,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "1689efebefb5",
-      "questionsHash": "6280a8957eb1434e58635aed35f13e18f884ea5b03cadd5f44dbc85fc3fee01d",
-      "manifestHash": "c8932a608766e3fd9ad1e843fd8d4c4f20db11df258c1895f8150c6de8fb7b6d",
-      "reviewHash": "8ad08fe62e15a9648ac2c28bf12a8d4aa6fde322b1cc3a5787eb744ea5d53a40",
+      "questionsHash": "adaf9bad07feff2f5f9e1a71059132eaa380dfef3fceaad517978813c9ba93a6",
+      "manifestHash": "4d11bcaf7f6890ad9b1c6f7269da263037f6d6970d1650e069d69043f0e2c6c9",
+      "reviewHash": "c5200fdd74f011c682da5d51fcf477fd26793f3ad9e34d8593861f86b8eab0d0",
       "questionHashes": [
         {
           "id": "h6-2026-12-30-cs-127-s2-q1",
@@ -8793,7 +8838,7 @@
       "sourceFingerprint": "871121c5c63c",
       "questionsHash": "1345b3ba743957f3741475b41df5c6e9991826c8d8e98aeb3ed82f1c474ef535",
       "manifestHash": "3f89a6964c243574df76e101e30514bab5af84939b2bfdd80ed89997cb74fc47",
-      "reviewHash": "34ca7611885f43547e9f706a75590c39bbae7ad6dc99be0e0e3b64f9d3fbf481",
+      "reviewHash": "e05939ec9ebfe67bb7aea4ef42305b1f4f6ebcee4e119254ae4e4f572f4c90cb",
       "questionHashes": [
         {
           "id": "h6-2026-12-30-english-vocab-keep-w53-q1",
@@ -8836,9 +8881,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "4d67a54a2065",
-      "questionsHash": "be87036e64ef42f0e706d299e9bdd0a240c2f458fd303cbf8093e9968ffa14b6",
-      "manifestHash": "58049b6ebda57f8a3cc2afeeacf74a09848b3045c88bf871459ccb12f31ad247",
-      "reviewHash": "fe6b1299ebf2b2c6975440bdf9b6aec10779c6cefc36839468464702494391b5",
+      "questionsHash": "d4ace1a176515ddcce7caf7f3c240f975f2498d091739720565abca6fcf4948d",
+      "manifestHash": "9f5276a727f6a04a1d902e11d9aa5046517e41467b1b5643cbf29918f5925c39",
+      "reviewHash": "51adab3a959035585742235f5ed018a9c9b0bbdb6ece600bdb132b954f753351",
       "questionHashes": [
         {
           "id": "h6-2026-12-31-cpp-keep-w53-q1",
@@ -8881,9 +8926,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "6bf8164e6105",
-      "questionsHash": "88f85f2ed3532a189c492c93b9b3a5bc157bb70d45414b505249af148afd0e5f",
+      "questionsHash": "5b22774dd17bbc8c0fbdc5882a95d19a44c1721c3af1bdda929f6fc73cf6cd1d",
       "manifestHash": "ca4a34830b14687af57230e7870ff0550a611232e0c8ed6243b0472536882c15",
-      "reviewHash": "c2738a0cb018e9dbb76e812c37832cdd5176d910271445bee0641c7b60bb3985",
+      "reviewHash": "3058c21960f993731d81d247ebb361f81b456f86a7bd8b465a4bd5c44bc409b2",
       "questionHashes": [
         {
           "id": "h6-2026-12-31-cs-127-s3-q1",
@@ -8928,7 +8973,7 @@
       "sourceFingerprint": "e91b6927cb84",
       "questionsHash": "ca6b6190a5603f7cbe2d3330d91637fa49a5fc70682e66120fa40924f4558fea",
       "manifestHash": "c76a1a034dd8987dcd05a99e2aeb14182c6348db8637b3c263d7475760851091",
-      "reviewHash": "74b4ade73c9aaa047a040b5cf6d00c4eaa7090dec2244b71027c7b393048fcdd",
+      "reviewHash": "1af9b30d1e9dd3d921a6a7a701c5d7b1693f53449fba99b6c7142c60c53a7250",
       "questionHashes": [
         {
           "id": "h6-2027-01-01-cs-128-s0-q1",
@@ -9108,7 +9153,7 @@
       "sourceFingerprint": "7506b0353e7d",
       "questionsHash": "32855739fc8a5067530f83e8bc0fd2426984f9de7cd7c8d6ab97c376ffb10abd",
       "manifestHash": "c044398ad494ee947730b0eb07181be2393f458c3a5e8570d368612bc0bdc6c9",
-      "reviewHash": "5cbd0b124970db8c1e09a3d5b4037288417f04bd25fcf84c081538154d277306",
+      "reviewHash": "1c8caff29fded1bf069a2cb0eb41c353d7540ed0787461bdf7cd51a302a616c9",
       "questionHashes": [
         {
           "id": "h6-2027-01-03-cs-098-r2-q1",
@@ -9241,9 +9286,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "5b7335670374",
-      "questionsHash": "0f6a9c7802a4a4785fe7451c28520151ae6c27347736bb6da8ddf100d3b37df5",
+      "questionsHash": "aa4711f3b2c8bf22339ab8ee74f346524e7d708f670b730f0163b670d3dcb359",
       "manifestHash": "b65f575d00a26b371126a72986afc567559f09b1d4b1130f8b36f5328d60875e",
-      "reviewHash": "25b75d87d73ee0d31f272fd61d02bb6a5ba813eac4a5d75390c96426c2751fc6",
+      "reviewHash": "55e82f5cf67e35acd7df2293913c9e84d2662699aa642ef009459b0e011d3471",
       "questionHashes": [
         {
           "id": "h6-2027-01-05-cs-099-r2-q1",
@@ -9376,9 +9421,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "506ecc1f22cb",
-      "questionsHash": "2f1b33aac087968b27811255cfafc3740350c2288ba9d4e00c29b2795ae105fc",
-      "manifestHash": "22200ed3b3d60aece15d91be7fff263009e59c0fd2fd3a6e0088de45e5f1bd0c",
-      "reviewHash": "de8be32ed4ed02f15485888a9526fe3d306d6049871c9ce3ab27e092e585b810",
+      "questionsHash": "d5f70bb887b2162b15d697432dd810ea4fb712f2b82389a2c735f1d7a17c5b72",
+      "manifestHash": "0a039ffef75e3b5c8edfd8044c6ac7d360c42a591f9d43f8e599b41b0fdc918a",
+      "reviewHash": "7c0c1212fcace7126b81a8e49b47dd2cc8380072bf98052f3ae717611efd5003",
       "questionHashes": [
         {
           "id": "h6-2027-01-07-cpp-keep-w1-q1",
@@ -9781,9 +9826,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "afd6a64e1d44",
-      "questionsHash": "2d398c1f9adef2d5d3a1266bcfa6be02d6a0cf415abf30f3c8e68ab716d18be0",
-      "manifestHash": "b5c7293370f33812b34e094618a869f99c285d517110fc9e85ddac94326d857d",
-      "reviewHash": "a6b013b9e8116d0a52b80c06ac75041cea726a1a8025ca1d87037941be76bb7b",
+      "questionsHash": "833dcf6f7d2cee3c22530bed640cc9d24daeac97e06818006fdc753b03ed24ba",
+      "manifestHash": "45b543988c892f052e7f9545006620813fcec02315a98fafad6668a8a347ac2e",
+      "reviewHash": "1d725052e076bcbe9dabcb8420f05b53ec8df7ec622b2f2d8c7177f76fd7c6af",
       "questionHashes": [
         {
           "id": "h6-2027-01-11-cs-100-r2-q1",
@@ -9962,8 +10007,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "f46e4d0bb5aa",
       "questionsHash": "36fda18fe7ac09129f888884fe2344fd20e3d897537f5abed164f98fd85312c5",
-      "manifestHash": "dadf9a3c8fa01768174444240bb6495087cf04b1eb59ad617815537f6f49116e",
-      "reviewHash": "f0f2582db0400167718a1f12e0b1183ee192a425d8b3b2f5e30f28969abb2110",
+      "manifestHash": "0b46ceb71496dfa4dfcb410b5659fb4599e68844873487bb3fa472e650408137",
+      "reviewHash": "51f3f62a868358318353abc70321dbf80eec57033862c07ec59fd7c19b30a83d",
       "questionHashes": [
         {
           "id": "h6-2027-01-13-cpp-keep-w2-q1",
@@ -10098,7 +10143,7 @@
       "sourceFingerprint": "ad606ad6e965",
       "questionsHash": "cfc3d151997fa52aa04dc0fb84747ef631a8b5e4299d514b546f1fadb9f43cca",
       "manifestHash": "0b9e42ea4787bd4321ec2a1b0e772ee1ea0d9fa10fc98078b2c7ed9fed501563",
-      "reviewHash": "6af9c884e7aadc2150a18441392abe46b852f0537389f16f4c297c30ba3dca63",
+      "reviewHash": "c517950d9a59fa7b90c17527f62b146f3aa5f6964ab7c2d765375f0e03bfd16b",
       "questionHashes": [
         {
           "id": "h6-2027-01-14-english-vocab-keep-w2-q1",
@@ -10186,9 +10231,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "8bce1522514c",
-      "questionsHash": "1fd036028073136e2e016a89436ce76723ca91c17abc686dae97c89a9d3db89c",
-      "manifestHash": "826178e8fbaf835a4fab5f531b9ac3570f8b6c30a8ea38142d72528a86336e23",
-      "reviewHash": "984171d0ead44529b924629f67e3b458846a192277a3d26d4ed8a9abbaf03f56",
+      "questionsHash": "e22ca4a1c7013c582a17fc463929d64c8191eed779163f7aae7cf992170d8c44",
+      "manifestHash": "bd2f573870b373a7ca55455969261a0e377f98da795d4da62d0c498aaaf994b7",
+      "reviewHash": "1fb0cad7c8123364c311fffba03b70efcbdac6c8987e15c22f3c73ec3b0ecb95",
       "questionHashes": [
         {
           "id": "h6-2027-01-15-cs-101-r2-q1",
@@ -10276,9 +10321,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "363e5f92bfab",
-      "questionsHash": "ef66531c416d38483535eeb9987b55f4a9db2bd4c45b5b06d75312f4f129edd2",
-      "manifestHash": "072ab1bfdb045e33221766a6d6829369426e8eb75d50fb3633a43eab28918704",
-      "reviewHash": "8774d676c2ddde0f52697b3283252814c23190fe41a723bec66389b1b806d9ca",
+      "questionsHash": "7ad0812d615cccda963351fe19110f4557a3fcc6fd412d2aaed4f641bec914b0",
+      "manifestHash": "452ae82029b0c384c5040bce2768747825ea5a362e427d14b592b3b396eca5cc",
+      "reviewHash": "e4bd1b153091c0696e015ada446f1f258370f55aee602cfcb96f4c98958307dc",
       "questionHashes": [
         {
           "id": "h6-2027-01-16-cs-121-r2-q1",
@@ -10321,9 +10366,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "e75432194499",
-      "questionsHash": "ae7a5ae206194def6963b21b164d141b79215a6d499572e4057fc41affdd4145",
-      "manifestHash": "6c3bf67b68ab4ae0cd288552158d06775e012383562e5a5442b60adf42de5699",
-      "reviewHash": "b401f42d8fafb4af942285a93aa8f0d953b97e8e6459f32cfc09ee941fa88fd9",
+      "questionsHash": "fe98c56b60a4c9cc49a6e92b818276fbd0293b19848b29dd12f1257a48f56331",
+      "manifestHash": "f45bde71a6060a62cd3491dea7781b85547f8ae253f259055fede350650e07cc",
+      "reviewHash": "e5c8525f8d5964d33460300cd7abb7c9918db83d283c8e92d3c1f20c24b6bbb7",
       "questionHashes": [
         {
           "id": "h6-2027-01-17-english-132-r2-q1",
@@ -10366,9 +10411,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "6cb0643a894e",
-      "questionsHash": "1c39df03c5a254ef511a1a4334e71ea2625008163dc9df89fe0b99ecc0306f4f",
-      "manifestHash": "d1a9161361d0b27871356ee5b5c35885199bccc16ecd444552f8fce568f38594",
-      "reviewHash": "68d7efe64357b2aa4a7c837cb00bb84553d279ed71cdc57090275d1ed2c41034",
+      "questionsHash": "c692a756db43af7d4f6cf99203b20498bf8675ef353c00cd6a86439fd7df33bc",
+      "manifestHash": "924d7ddb543e247437d1fbf4c9cb46680de20abc527629754e5bf10609b52195",
+      "reviewHash": "b338469239c27aa3c62a5dba1f2ec82685568fba4c8eac0a37cb5f2564eeaa10",
       "questionHashes": [
         {
           "id": "h6-2027-01-18-cs-122-r2-q1",
@@ -10458,7 +10503,7 @@
       "sourceFingerprint": "1b5db64f49d7",
       "questionsHash": "4587e60cd96a7ceee097bd8bd3e490a1efc733003f75fd87fa9540fcc277aafe",
       "manifestHash": "bd68f4d21fc9649be824f7fda017a914ff0a12b8118db029fe94b09c99e87099",
-      "reviewHash": "ce3f6fd60d85b97b6388a4312b7ec0f21158e3200f297875fa5880a3e91d7b39",
+      "reviewHash": "0cb83396568290c21485b9c9ecc092bee03216e4494c1b66ac915bb122489e1e",
       "questionHashes": [
         {
           "id": "h6-2027-01-20-english-133-r2-q1",
@@ -10547,8 +10592,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "f1390d1dd6de",
       "questionsHash": "856d32f9c501ffb7858ba41cbb8436273faf0297cc022d0d8c42b710d6474526",
-      "manifestHash": "111322c8b263a2462c158a36be6461d90d9b54ac89cdbec94c723dcb7e1648fb",
-      "reviewHash": "83d36dd3a2a071baeabeb0c47269dd94fcfba7bd3d86f5917c109636ed8ef950",
+      "manifestHash": "5be3fe2f3c5f4b768beb85aa981879ee363e2b25f7f12f786a86adf23d9a0a42",
+      "reviewHash": "af30f3b5aedd860c19f2864a36a64e5c90fa389c3b8553aeae40f9b29d2930f7",
       "questionHashes": [
         {
           "id": "h6-2027-01-22-cs-102-r2-q1",
@@ -10591,7 +10636,7 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "0a147bbcab7b",
-      "questionsHash": "3a308b76c69fbd1ace2313d2ee0dcdbb96a2d917d57626e1421665bfd8d068b1",
+      "questionsHash": "8b63977531f0e4b920924d57eee6c147017e151e917c47ccebd818461cba27c0",
       "manifestHash": "9c6495073119977cfd801307e1192f73c50f2558c358b23fa1d6ac5bd9b4a1c5",
       "reviewHash": "2ebe792784c3746d21efa23f9b79f084ef634bf7b2e8475621aeb5f367bf8a36",
       "questionHashes": [
@@ -10636,9 +10681,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "e45be239c9f0",
-      "questionsHash": "c69fc618ecec54e5c4a46e719b590e3a24fdb8570c24d1f2feae4f12857da196",
-      "manifestHash": "61e8d35430545ea47625d075c756612c4a8f8af3053425a61e0c58807237e18b",
-      "reviewHash": "8b37a7d014bad1550efd9c6bf1cb5a58dd0d2c92dd7318fd8fa4d62485017931",
+      "questionsHash": "71b2a8296bb81904dcfc753bda2ef2ace153af0a19a94bed8a13cb7bb21af3ec",
+      "manifestHash": "174475a2d7f3853a3054ec9dd68a78f2725a01c303a82d750046877f6093fe89",
+      "reviewHash": "25b8afc8cb58b5a988e29388367560a4c1ee90beb59cc808015b13cdffd114c9",
       "questionHashes": [
         {
           "id": "h6-2027-01-24-english-vocab-keep-w3-q1",
@@ -10772,8 +10817,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "5622af64cf5d",
       "questionsHash": "35beac14a610eb970bfd4d94d8fc6108e1a7e71b31e026e5cfba3d70806975da",
-      "manifestHash": "cd7d81010e09da03d99144c28652c87327e9471252f7e2358de57abbbc8e9d42",
-      "reviewHash": "381ce857cbbde0476debdb48223c1d0e957d0dfe3e8767011ff9b04a45e61c8d",
+      "manifestHash": "8cd848b1ce57e4b41c9a53469722596b23ecb236037d2259c3bdc5eb7a655d69",
+      "reviewHash": "b3cea83f0bbd28fdea1a46e4a59430fc29e91c4e0c6e4c2f86a8e45dd9cfd45a",
       "questionHashes": [
         {
           "id": "h6-2027-01-25-math-049-s0-q1",
@@ -10816,9 +10861,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "bb8e0e6a9c00",
-      "questionsHash": "0e59894c650135d9e14496cd02cce619aa179f71fff072547922d1efdd4a66cc",
-      "manifestHash": "ffd4c767a2e28281c2c25c65616943c091620abb2b3c7ab9b77ab86f81f0a374",
-      "reviewHash": "0a8a4d3432c289857dd0c1cc10d0c177e1e8f2574896facc73ffe00037d2c9b0",
+      "questionsHash": "b9fee0ca03281fc300b2470840b3b32c3d910b22adf73936cae085b9b3fb495f",
+      "manifestHash": "f606cb39d6a90a259ef2891b4bf46cec46cc416296fc2b152807c35e89accf5d",
+      "reviewHash": "75efec2bdb82b45cd306e247ba7f003e30ec9e7a563f2cb1e8381ac3ef1368ff",
       "questionHashes": [
         {
           "id": "h6-2027-01-26-cs-082-s0-q1",
@@ -10862,8 +10907,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "02112abd1bb4",
       "questionsHash": "06acf303f208f92f3f062d236ef317a63bc4833e40f59b25f73b615ec5457942",
-      "manifestHash": "75418c61e73dd5f3ce52e11d7f49d042198f481782b58532f0a29c358cba37bd",
-      "reviewHash": "1eeb15b5b16de880136436cb09d816b5742cf4422e46bfbe6fbb69fabae70e2e",
+      "manifestHash": "dbb8c82309f7e017c49888ff0ce278d18e2e4e835e40428fc29bc059010e8cb1",
+      "reviewHash": "d8aa7c269b616bf78eaffa958f4e7e951de273b93e27babe04ce19f0326c3f71",
       "questionHashes": [
         {
           "id": "h6-2027-01-26-english-vocab-keep-w4-q1",
@@ -10908,7 +10953,7 @@
       "sourceFingerprint": "7154e47f6ba7",
       "questionsHash": "4f7027b73dc5fe9ba0dbc0d6f34068a4067c78c2fa752ed8fbf9ccd102eb5e6d",
       "manifestHash": "b132f2adff7f8e089970099458fc7d840032fcd874e89e1a16de6d112c74f24d",
-      "reviewHash": "adc3b70d81129e556e04d592be30373d9919106efba3187a902aed4732f1aae8",
+      "reviewHash": "5b058a66099a59d4877dbe52628d9973cceee5dec4f4752b4c57d828c962b6dc",
       "questionHashes": [
         {
           "id": "h6-2027-01-26-math-050-s0-q1",
@@ -10951,9 +10996,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "22fb8eb8dee6",
-      "questionsHash": "84fce6bae598e494ff2dfd30d05b98a3014aac0691083fbdd635e28c0321d5cb",
-      "manifestHash": "9617b69de04cb8f8945d3cb8d4abfc7ec18a3e312cf335770ef30f24202fc972",
-      "reviewHash": "e7fe52060a7d6faf7b3f43ff9b3b3357f9ce4f29eb47d29dadc7717df571911c",
+      "questionsHash": "a4b9d54aaf181ab046feb1246bc3e8138aea56bc9451ef7e8ea67a84dca664dd",
+      "manifestHash": "4ed82c010c3eaba1bfe4437794a97886a46e89d757276f56d9ca98ef49ad65a7",
+      "reviewHash": "c9c7ee91e381d6313e63daca9116112fa7a671dda65cde0159ce6e38df96b7ee",
       "questionHashes": [
         {
           "id": "h6-2027-01-27-cs-083-s0-q1",
@@ -11086,9 +11131,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "7d227cc47369",
-      "questionsHash": "ab52b04ce85ca576b2069ae2b836210766a8987bae0d656387bfc055e9040336",
-      "manifestHash": "cabca151c4b56b1d87dab6124e512afc4cb11ddde976aec93f28c55e68491186",
-      "reviewHash": "95f82c6ff2599b28c554a8acb6265a8abd29da81b8ebd39525b95ad7020791b8",
+      "questionsHash": "367f04e7627949d2f6704731cc740da8caa082d0795da286316536841392b2a5",
+      "manifestHash": "3446b60859406ed8bee34f0cbba73b416ae87d8f7cc3f1a9c81cff8fe69a1102",
+      "reviewHash": "8c637ce9995148d24da98300c475bb3ffc1f4e6b386674c570ffae30a226a6c8",
       "questionHashes": [
         {
           "id": "h6-2027-01-28-cs-084-s0-q1",
@@ -11131,9 +11176,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "d39ae372b8c9",
-      "questionsHash": "3bf2b88deb6304a02168a4da3b250e5d3a4b139734be44663ca409489d63cd62",
+      "questionsHash": "b3525f69cccfc9a1f530633141aeeee4963132317eadd5a707ff9d24ea78214e",
       "manifestHash": "7e7b0c5f2adcfc883b3622d45b442cab95bce9c047315cce81e2e3397e3e0b97",
-      "reviewHash": "92493bad7186bab1649153f987690fe312bbfbaa58f364c8ee363402e515f990",
+      "reviewHash": "d984dfd2f0afe59d6ffd9188ad12d24400cde317309efc6284403c2ba4f53714",
       "questionHashes": [
         {
           "id": "h6-2027-01-28-english-135-r2-q1",
@@ -11221,9 +11266,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "161111318665",
-      "questionsHash": "f1f696cfee7a5084278c3bfea33dbbdc4420b3128b25e59d0f445b60d48cfe5c",
-      "manifestHash": "7dbfed749fdc0b34de4fb3de4c76f3599a1653b405717ec92d05906271203cff",
-      "reviewHash": "d996f183da610872542a3de7bfcee7a1107e9af0992fba84ac8061512e910ce4",
+      "questionsHash": "68cca2701f4c1106ca81bcbbd826534fbe0495f30a40dd68c04250257e991fbe",
+      "manifestHash": "c1386bfe208a81b97b1e70d73ef1a701d845b80473a12bac1fc163524da26d8a",
+      "reviewHash": "e545a1dd8e408a0d8c078d97f3df71f61a60eade2b7ff8c986957bca757808e3",
       "questionHashes": [
         {
           "id": "h6-2027-01-29-cs-085-s0-q1",
@@ -11268,7 +11313,7 @@
       "sourceFingerprint": "ee642ff8b7b9",
       "questionsHash": "b069750b57351912fee14170413d2cb1049a200234ad4de0742655cf3fcba0fe",
       "manifestHash": "50cf47ada0d3e02894a0a52e4bff5a4cd23c2e1073330f301c9b4c78db0409d0",
-      "reviewHash": "0dad3de32a9862c7d408533da872ed2d4ae31884d9bf4e7a9e9a8c486febcc5c",
+      "reviewHash": "2816eb6a4386cc51aa35a0c0074c13e69c1b103f38340471603e1e3ec82eb093",
       "questionHashes": [
         {
           "id": "h6-2027-01-29-english-136-r2-q1",
@@ -11311,9 +11356,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "6d45b617354d",
-      "questionsHash": "0d16b41ecd8da17e57a6de3b57fd84e86e2ec7e7cd8cf887e83cf504c53d1a5e",
-      "manifestHash": "5c20af6b1b3d90e19084a434864e180a759252387d64218620dd492936ce04c3",
-      "reviewHash": "5da81e1ce12d1d63467f16c86c50fa72d3f0a1eb4c3aaf1fa871a4c3f0d45171",
+      "questionsHash": "189c5a7cf0c89a6b190641d0864b1e6c8418b866bac6cd8ff5a43b3c0b0d2e61",
+      "manifestHash": "8eec48989f8dfba9c2c86879b7ee6db4d3e2e55605df491c56a4cb37329fe084",
+      "reviewHash": "85f3a96e1bb5a18725b48ae9b85a22550377499ddb3af4fab6417627e68a2850",
       "questionHashes": [
         {
           "id": "h6-2027-01-29-math-057-s0-q1",
@@ -11402,8 +11447,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "0d1e0a3b4134",
       "questionsHash": "6e3ef458077cbaa42b6c7e4ced4b30a1b8414be5f8774b8ef6dbae0bb8fcff5e",
-      "manifestHash": "c2292ca0ea1172399685f09ab8e67ce5a90f0bd93627c5b274a0de8a8b052469",
-      "reviewHash": "5c2e5476d9ab4e4e393dd4cdc34f4c396481972d1d623683d5725e0694074a3b",
+      "manifestHash": "450b27f75ab8db1be7ccefe9111024521920dcbfa7964eec0c1cdf9d399f101e",
+      "reviewHash": "d60c3c86de8cb41134c3d451361c0b1ae3ae2c71db765bf823497e3d23543395",
       "questionHashes": [
         {
           "id": "h6-2027-01-30-english-137-r2-q1",
@@ -11446,9 +11491,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "7f96365f8df3",
-      "questionsHash": "7e1203a99d76be2b90df3d8e3c9e542f05a9c89a177bf5eb6d7dac4577337fa9",
-      "manifestHash": "574525ffc0cfb297648ec7d7231f54fd2ad15dd8858f7921a9f743fd3bc18c17",
-      "reviewHash": "cdb0f0d18095b41630820c7462c40771123ca82286f7d126cbf91d4ef3a2167a",
+      "questionsHash": "99aed2d84229657c63ec9a2410d7cc7e6cd01507addcf0fc2d348f47b697a20a",
+      "manifestHash": "59efa78217fadd305e59822a50e04471bc780a3400a3a16d18a511ee93c702cf",
+      "reviewHash": "b4d6035254ec4324309b6a281366b3b39a65296be87354ef466d69ab04ee2030",
       "questionHashes": [
         {
           "id": "h6-2027-01-30-math-058-s0-q1",
@@ -11491,7 +11536,7 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "ab95fb9f575c",
-      "questionsHash": "221767ccf0f357420954f8df944297effc541a4d3d4e76b3f0b614451573bd9d",
+      "questionsHash": "eba71486a1d0ead04e6f1dff7a021a9b93af127021ee1b8d07f19587c6fd6587",
       "manifestHash": "7590f6a2a246155e6d83e8b37f0656331acf92653fd18746542736193cb38555",
       "reviewHash": "f410141bb50f353a5d4eb6f90628ac11e5e535b3849f106a8e5d63c0434a0f56",
       "questionHashes": [
@@ -11536,9 +11581,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "cb5d4d36fd6c",
-      "questionsHash": "ea10bd0b78002f224e22d00603c6240af68c3baa8ec92f2c947769053c42b781",
+      "questionsHash": "283b213982b2b83d0930371a0975cdb64df46e059031a0928b0bf47d6055e743",
       "manifestHash": "b4c3e05143f762a84112c61a5f7380fb0b77ffe5097b34f27056dc6c6a7b3f94",
-      "reviewHash": "adcc2ffae92a71c89fc34a453cb4cb61eabd5ce9d83510892beb8d2957622a05",
+      "reviewHash": "2ff4fa0a07e6b83ea83c30c6c2ec898ce5969f96773230da9b613bb037f14039",
       "questionHashes": [
         {
           "id": "h6-2027-01-31-english-138-r2-q1",
@@ -11582,8 +11627,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "6050351a6f27",
       "questionsHash": "51411eb7953642e149b1a2beff78694fa1d23a6e365ff724ccf617f40389578d",
-      "manifestHash": "27d5b8a161534af2985843de6a280376553d972dccf5c4ba4647461c6003c318",
-      "reviewHash": "9bb688cfd03c5c336553ff7960d8fcfae58b0bbe6d3a6a33555695f5b72626ce",
+      "manifestHash": "2c0d794053125568808d5e67cc162f61198826c87691b21175db67851c1d60bb",
+      "reviewHash": "77db6860beda0a8465b219f56e516a35efd01783cb95a5aa3868f960f8565f35",
       "questionHashes": [
         {
           "id": "h6-2027-01-31-math-059-s0-q1",
@@ -11626,9 +11671,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "2badb0442e0b",
-      "questionsHash": "0a0d523feebdcaa1e4c7ae4e841c154bd4552d76740ff8c07ea1d7e9763689d4",
-      "manifestHash": "5a7fd92c679ac9ee1add147eb23eaf725100c2528a79d2b019d4ff19edfeb3aa",
-      "reviewHash": "d463f6ad689f668af97ae1b66ab3bfa932b73f0a11a014a2628dbdeb588044d6",
+      "questionsHash": "2e235fe89106fb81a3fd8202727bf9cd8fac4b2df25176139e16c9ee77952ad4",
+      "manifestHash": "02009ba7176952ce0809c6a3d1895575ed01f48efab571dcbe27901db839963d",
+      "reviewHash": "d440a92fb53a1a35545731edb4552ed84f25c491ad04df7a271e3a260f0d3143",
       "questionHashes": [
         {
           "id": "h6-2027-02-01-cs-108-s0-q1",
@@ -11671,9 +11716,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "dc67b852d90d",
-      "questionsHash": "9745034273a682f658ca3d33a47cabcf1e0f7717ea3134d4757b4ec1bd8f0b7d",
-      "manifestHash": "9dc1c7999499b54d235cb9d9b8d28b24a82e92ffb41d31fd8483ff274a503181",
-      "reviewHash": "05299144c418336e9a07eabc0231daa6f54a4f95865ea6ae96967a69afba84c4",
+      "questionsHash": "e6ffb00a272f721a001bbb22e177bde87757d64585116f144a74499e54ac724b",
+      "manifestHash": "a24daa2934a9575c72cf550e3190f04580e51429a215846c48a15a9d7be7a534",
+      "reviewHash": "78cc4cbf57aba7ce4d10f9e670a1b091663d22b3db420985acb65d2d65076c6d",
       "questionHashes": [
         {
           "id": "h6-2027-02-01-english-vocab-keep-w5-q1",
@@ -11716,7 +11761,7 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "5ba3f0ff95c3",
-      "questionsHash": "4b346068c73428aa1deb5c36a55fe6c40f47bfd271178ee1acb794de2511a955",
+      "questionsHash": "df3627f74ff2fdf5d990aea037eb3831868a5c620cf56e90e97a985928189e6b",
       "manifestHash": "dde75db61048b5705f55a1d4627d5563af6b97d4b2b9d1c2973802f6ec7011d0",
       "reviewHash": "2d0ddbe1a659889edb40a2fc76ea55eb9b710ba3d4c86636e99232dcbbaae329",
       "questionHashes": [
@@ -11808,7 +11853,7 @@
       "sourceFingerprint": "fa3600ea884f",
       "questionsHash": "ac041c5fff321eba7b1c914a008594ea5fb4783b331f19248628bfb9002a4fde",
       "manifestHash": "19bd3c2a2ee34d008ef82bb924dd6bf0dfee0e48199f648354114e8e1ce923bd",
-      "reviewHash": "8eec89b1bf758586444e051251ae837eb80b4354c9c953af2ed7a8f9794c1dcf",
+      "reviewHash": "f7c348f82943dbb799ce67e56a8adcd4518427bd9c2687db686d63b5c2747159",
       "questionHashes": [
         {
           "id": "h6-2027-02-02-english-139-r2-q1",
@@ -11941,9 +11986,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "9e84e4f3bfd7",
-      "questionsHash": "c2e98c9898edca32996f8c25aeabb5c7e6444353118d2552d72a432cb76ba2aa",
+      "questionsHash": "9069efbb009865fa58917ecd854599c61eda03815a99a8312e9c91185b220d8e",
       "manifestHash": "879244252c2b06aa4809e96c7e195280147bccd766190d140bf63c04602b8282",
-      "reviewHash": "42b43b8b3730a54d7ce33030c5b5e8e2455f3720ac8d47976ea00f213bbdea1c",
+      "reviewHash": "eae16b8a3d91dacc2c4b6225b89a258fe65336167a3f45f1cf2766c640e50d1a",
       "questionHashes": [
         {
           "id": "h6-2027-02-03-cs-088-s0-q1",
@@ -11986,9 +12031,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "e8cd0cfde531",
-      "questionsHash": "0e59bb7c734bc981685267e9db1af6f38bf73e287775d89d24e0523a6b793424",
+      "questionsHash": "cb3ef7381ab1f6ea5cc9782301674710d95c8ce177660b0d419f8313aee43605",
       "manifestHash": "cfe1648614cfdb282d33c38589899f1532b30e3a27b1b788bab35b8ae16c49f6",
-      "reviewHash": "e743aa897dd68ab5c17f8495375e5fb43a005a90da45577d3c78dad624d90cfc",
+      "reviewHash": "949366058da2ef10d6461d3fd1ac1d85a7d905f0af3f0b6e4af8b42092b250c6",
       "questionHashes": [
         {
           "id": "h6-2027-02-03-math-054-s0-q1",
@@ -12076,9 +12121,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "a943e22ea5a2",
-      "questionsHash": "6f27e3740c2231da42e3a1289afe038d1110fef0bb668cb50c25744d9193e5a5",
-      "manifestHash": "50b20c510f1c8d66c5b33769a1d154fc90b5fcc146e4c06463281942e26d9220",
-      "reviewHash": "63a4ee00b963c16613a5bb9217153dbff80ce90242f4e80192e9258ad66998bd",
+      "questionsHash": "245ce9550efd1a229761af45b0992239c784285df0cdb2f17fa9aa9dcc76c801",
+      "manifestHash": "bb26b2b9fbf10185449410014f7d4283dd98f49c76202d5eac854e89bf1e9b88",
+      "reviewHash": "8f2d06a10b238420765b2e5e38945f6e406fe2673df833ce3c4e0681b99d6d9e",
       "questionHashes": [
         {
           "id": "h6-2027-02-04-english-140-r2-q1",
@@ -12122,8 +12167,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "b4bad1ae925f",
       "questionsHash": "3f1d5182b50d58fd4688143396d9e9cc97f4ae9654544ac90a6e42763bc93a6f",
-      "manifestHash": "67ced1bfa629c328e22c65e532a5b91b8c4c475ad1e23f086f601a1ea871503f",
-      "reviewHash": "7de2e76dc0be660201ef624e97e12dd094ccd13f85e1a1e01c1aeb8b8c446bc2",
+      "manifestHash": "4b9038338ded43182097255d541a88d3f6804d9f7dc707877a60e4a6b87b07ac",
+      "reviewHash": "20c56e7ebcd88059a9655bca216bb4a1b759aefab17614363df81704564c2d57",
       "questionHashes": [
         {
           "id": "h6-2027-02-04-math-055-s0-q1",
@@ -12166,9 +12211,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "5c7c174bcafe",
-      "questionsHash": "ea40720eb7a6b7679dc825449b331569a6ed9649a60b0149ac842e773e31efb3",
-      "manifestHash": "2dd04bc6c1b6fde960392632f74b4604c15948befbbf0293c981815eddf1704e",
-      "reviewHash": "64026b22e9e58e9b731f167b631683a8917b7a983cacbaab00c57b96600e6680",
+      "questionsHash": "ae899ad06425ae074e956739ba5970e36ee70b0425342e535bdbe21c37d22457",
+      "manifestHash": "1b186971f0ccdd400c78f3a2cca7bb602ff598858b6cebc20f60c1b0d2f07f9e",
+      "reviewHash": "fa706e16dcc3074e4bc1f2d9d6c4b445c15e99f95c5edee8d96d04841e63e38e",
       "questionHashes": [
         {
           "id": "h6-2027-02-05-cs-090-s0-q1",
@@ -12213,7 +12258,7 @@
       "sourceFingerprint": "cc7eeffbb2f4",
       "questionsHash": "ad7eb772b2de5dc3dfa5e65ac2cf79f95911eaad7c7b50a9844bdbd449ef0896",
       "manifestHash": "164ca460c0d263d1f1bd47f5d336bb2ec9263cc22d876d54489422571bbee845",
-      "reviewHash": "fd17f036af32ff82e092e7c6174926f79b0e4de87723ef2505bd786cac234de0",
+      "reviewHash": "9436aaf5e7425194de4f9a0c6881ea0ac0c9e37e8a016e18847663e664319a33",
       "questionHashes": [
         {
           "id": "h6-2027-02-05-english-141-r2-q1",
@@ -12256,9 +12301,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "5f7bf19fe5f9",
-      "questionsHash": "184b761f49a45fd52350f5cd86293ca077d1161b0be5245ad9baddf42148df72",
-      "manifestHash": "31a8e8d8100acc5eb51799508bff09030a6b2013941e700f64a66ae29d258bbd",
-      "reviewHash": "604d063203e7e495cb0db630d5e2fc04ff76ef13e678b6db2893d08138fcf664",
+      "questionsHash": "90874b2c96ad972b061d51d3aac33c45dd782f96dea5d7aa2d371b7b344ea74d",
+      "manifestHash": "8e0f82a5012c981dc1e1b8c0d7ae33ebe756cb8f276ee5c5763cf88e040b6663",
+      "reviewHash": "1ebfd6e31eed7fd6dda7018162766d1b1c06a33f773f04a07718ef6d0badb47f",
       "questionHashes": [
         {
           "id": "h6-2027-02-05-math-056-s0-q1",
@@ -12301,9 +12346,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "c133d2ec2cda",
-      "questionsHash": "3465caf3b63617e0642fb5276f70c45c76b2b3e6fbe33fbb40479fc85dbf2c18",
-      "manifestHash": "d5d1694db35f8e0256560545a2a9c4be130be87ff5121146b2ac8c431789a107",
-      "reviewHash": "abe96e44aaa5c362fdf14a09a8b85a50c925415505c015dc232dc691335f292f",
+      "questionsHash": "2d07090e67e77880f05c1ba87ba4764dd6cf4c747e4ff8a4f3664246fec04b87",
+      "manifestHash": "1020e26a06e53153674c3d69b081ef6aa118ba845bfb719797500ad85d4794db",
+      "reviewHash": "b3d0af44ab3dd2a0bea97e0364da658b4c445177f27e9d68b5094fa5db96525c",
       "questionHashes": [
         {
           "id": "h6-2027-02-06-cs-091-s0-q1",
@@ -12438,7 +12483,7 @@
       "sourceFingerprint": "10ce740890d3",
       "questionsHash": "50af1eabebf6b74a50b25f5d84be62ab38353ef134b080cb02531cfe26a07c0c",
       "manifestHash": "b2a0857fd4c9cb33ca8098b4296c69be94465329217fbda53b086ce0d6443c80",
-      "reviewHash": "e3cc730689689aed44ced1fbc5b3089a8237e0471747134d2b2e8183701292f8",
+      "reviewHash": "d36b6642a526441155c67e8c722a53eba00b9a2900f78f4feb4d61ba5d7b8aef",
       "questionHashes": [
         {
           "id": "h6-2027-02-07-cs-092-s0-q1",
@@ -12481,9 +12526,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "8a63db7b0a95",
-      "questionsHash": "2d02deb86e8b5318ec4717b9f52a2110f5326bcc206f6263184f3a1d0b700fff",
-      "manifestHash": "5c3875e4608e487b4d2f07604cc0bc30a3c56cd9f478b08ce5c6fff443860729",
-      "reviewHash": "82c20c4b67894cede68e92ceb054ed0189414240a6f1c05d7c98a542423ee60f",
+      "questionsHash": "354020021907173767ee5762af0cedc738beb390772b37caf44fbd6e699682d7",
+      "manifestHash": "42037c0545533a086ca2c4de27ddf1034f23795abf1b70bb070a3adfe688ae12",
+      "reviewHash": "329528b7bdd73835a90ba58980be439233b60022b39c144dff0c73816661c640",
       "questionHashes": [
         {
           "id": "h6-2027-02-07-english-143-r2-q1",
@@ -12573,7 +12618,7 @@
       "sourceFingerprint": "1876d2be1934",
       "questionsHash": "bc7893c7bfceaae4c662338074dec8600304d5eec7a574aaebd95e257af3d862",
       "manifestHash": "bf5786155f3e9fe63d54cbf47968d33a7e65936b663ef69f61fbeb372858636f",
-      "reviewHash": "c74207d7162d6ee4b02bcd0a3ed689f0893885c611b99b6b23f77c20093b1c5a",
+      "reviewHash": "7e6e454a096a62e5545e20205b9ffe0183320d8410b5f7e8da228b4da1af0603",
       "questionHashes": [
         {
           "id": "h6-2027-02-08-cs-093-s0-q1",
@@ -12616,7 +12661,7 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "3b81f875c25f",
-      "questionsHash": "90af06ba58053580c45b377e881437ca85944fba7767dbcc5fb516ad89116b42",
+      "questionsHash": "0310c5bb54743bfcc2e60414d3bbe7db0f9611b848fd9a5b13927969033e291f",
       "manifestHash": "925a91aea4eb74cb395216b0a93174f8a06c2e9f0eb0431cfa6097d2696dc250",
       "reviewHash": "9be18e63f05c09bd7c0b5ee416e6bd73f235897adb00209500a7d3e46637575e",
       "questionHashes": [
@@ -12751,9 +12796,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "3feb58168cda",
-      "questionsHash": "26a6e7a2ce5571373e854e12f238955827a1d5058214b7518908af7edd562c7e",
-      "manifestHash": "c317de9fc0ba736ed8a961a257f5e37bbfd4e6104ae46fcd97f7d0d2e32ce9b4",
-      "reviewHash": "e3794931ca2776dbfa7da63401e77dea24d0e993f3078236e8549530abb5a34c",
+      "questionsHash": "57dc907e3b14d40eba8bf64438ee5cac500a1a9aeb93ba132a7912392ada6a58",
+      "manifestHash": "28e98e33b44fb74a078939ac932ae4f27610405f53088c32b82521eaf0bee449",
+      "reviewHash": "40f46c3858d7a6709dc5099a8082e3dc86848100ac70641275d1dd69e9808564",
       "questionHashes": [
         {
           "id": "h6-2027-02-09-cs-094-s0-q1",
@@ -12797,7 +12842,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "d544c6efcefb",
       "questionsHash": "e7f99ffc88c80dc874474383a8ebc400939d5df7116b4011d23c6de991ef0ae9",
-      "manifestHash": "58a929e90d4c04475d5e912843c2003fb6028b6226155209dabd8cc9ea476966",
+      "manifestHash": "ca444e396aad127b453dc393ee36d361d849f6eac15e169725656e8dbe82d726",
       "reviewHash": "6b9f209c6dfa2d4046e6eaec59c5d00446811044f19bc4eae2ccc8b319addad6",
       "questionHashes": [
         {
@@ -12841,9 +12886,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "4de0bbdaf2d8",
-      "questionsHash": "d980a47045bc2f552ae18ab9c8cda373c920ddbd094ec83c675e9e74964cb7b4",
+      "questionsHash": "8ee0e54d721dd06ee778681119c05362ed3d8bc5e1e2793c745a2dfa00decc4b",
       "manifestHash": "d5ac737afd5a7ac838de67c84547971477372e82288062cc00fa10ba682ab723",
-      "reviewHash": "0273d7a7568056b9e9aa7c0783a7415f167b94d03c3d17b816197f65e7c4cdd6",
+      "reviewHash": "1ab489d59590c83145b6bba31a82472f5542f4506c86d967bb8148a1f68c4343",
       "questionHashes": [
         {
           "id": "h6-2027-02-10-cs-095-s0-q1",
@@ -12888,7 +12933,7 @@
       "sourceFingerprint": "07fbe3ac2bd2",
       "questionsHash": "236248487ddb0b83692a398e5fc784774177d770d20a99005911e0db085c9443",
       "manifestHash": "cf50e3fafb7f7bedeff57f6ef8333e63a086dd0c161adb0e42322a5f083f3f2a",
-      "reviewHash": "acb966801c0719757421711104eadfacfe207903f40c34448375258cd95105fe",
+      "reviewHash": "9126cbfdf5e2cc51117de13630eec3ca0e30ef3de5bc8d35edb0f3dd25f0edac",
       "questionHashes": [
         {
           "id": "h6-2027-02-10-english-vocab-keep-w6-q1",
@@ -12931,9 +12976,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "a6ed49fd4784",
-      "questionsHash": "2b6f8eebd5c4ad95a507807c8302285ac1c238326df5881e649c7516533df8cd",
-      "manifestHash": "448e4451028ff6d18679756077d9f6eed0693c7c94e9b30816b4c1819c183a04",
-      "reviewHash": "8a44d147b42d0c8efed3dc38c3817667f04607ffe5e887391fec7ce3bc2088ba",
+      "questionsHash": "375e60e3f99942938fae58708e9d1ba96858b750c52c8fa6ae5115c98510f610",
+      "manifestHash": "99680198929fb47a4428f8e91a09b620590a913aecfceba74456098d16b7cc5b",
+      "reviewHash": "5f86997011cee89034248081b145bd076175b2ac3337cac0b021add64957b1d9",
       "questionHashes": [
         {
           "id": "h6-2027-02-10-math-065-s0-q1",
@@ -13021,9 +13066,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "b656a324a1eb",
-      "questionsHash": "85bdc9e334a418dd445221aaf9536847eaf3427a6411ac1a1c0bc3df3daeffaa",
-      "manifestHash": "d03faa1c4455b115c73b094c962497e2182aaa37af5f3993b0ad1cff31510750",
-      "reviewHash": "bfad5d86f9282fb3e86c6f2b6fe250c5ba74e281d01fadae8d43caefdf9b957c",
+      "questionsHash": "fe625e0500ad359ec3b46dfad1e594e43cc947b242a5dd193328af6904bbfa8d",
+      "manifestHash": "c5ce3dc6c6295e498f7155617f737724d152bf921324eea0d277031464269db7",
+      "reviewHash": "12755f17a431b919bdb07d8a6cee20853795b521dc73d8ead139870da8104553",
       "questionHashes": [
         {
           "id": "h6-2027-02-11-math-066-s0-q1",
@@ -13066,9 +13111,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "aabbed73796b",
-      "questionsHash": "d3845a27954cdc71c43fb42636d89ef571e0624858adabbb84171e7964188033",
-      "manifestHash": "edae18cbdc2339eabccbefececacbe4120a95b3b720273990f01204bf3729795",
-      "reviewHash": "f17ba24a57f397091e7e7ee3ef0aeed85bff0f01a285013d3900c7a9562ddc9d",
+      "questionsHash": "119e82c4408c34365f3326f7dc8a4ee599a37f37df6993d32f6a2c148f273ad3",
+      "manifestHash": "e2dcf905c795f531aee99e13e35be5caad4a382805a345992a4288143e86fca7",
+      "reviewHash": "931ddd1b8ceba393a06bdd586a9d9225022a3f85f3c3ef85dbb96a5b92526d3a",
       "questionHashes": [
         {
           "id": "h6-2027-02-12-cs-096-s0-q1",
@@ -13112,8 +13157,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "917ede8ef35f",
       "questionsHash": "dd7f9ceb5f6db7b7a87e8e3d10c41aaa4d2ae3c01c2b3583cbc2c60512590a96",
-      "manifestHash": "b12779ebe8a0aa6a8fdd173338d94fe3f105c8c915dc07bd3f5c55f156518720",
-      "reviewHash": "5ee3fc6cecdda639722886586164cc41f8243480cc2493466e4cf3d47a827d9e",
+      "manifestHash": "76926f7efa6e4ba6e23dd7c4f0f0bba321c210b1d6340f6648ea6d02b8210332",
+      "reviewHash": "8cb24aff66f8c159aa281b25070d890175ba15590dce89026ad8368b8d77a01d",
       "questionHashes": [
         {
           "id": "h6-2027-02-12-cs-111-s0-q1",
@@ -13203,7 +13248,7 @@
       "sourceFingerprint": "772a7c5de2c7",
       "questionsHash": "0c8e57fd85802eeb7543c93e0386fc12040577de70b72e4cc003b56ae1dad99d",
       "manifestHash": "ce8f9e4d4e5846b40f3d50c1ed7663635b73d6cb2db899d1127fd9e098b13e21",
-      "reviewHash": "6914a49425640f2f7606fb214fc77c864dc2a60c5fa96842c0276281766832fd",
+      "reviewHash": "7729598a80c18c5a6b7f94c2fcf4f7d57a6a7bb802d84a8bdf5d578635b7111e",
       "questionHashes": [
         {
           "id": "h6-2027-02-13-cs-112-s0-q1",
@@ -13291,9 +13336,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "be5899a55187",
-      "questionsHash": "92b6f8969741392d52a94f7a6cf596f0c47ec6a0fcdca46ae48a83da52a0411b",
-      "manifestHash": "ad4580639ba19ed2b82dd6275f688ead133b9bd6fc55c0a6acdd03c9aaf16669",
-      "reviewHash": "c8746be8de99d3be8750021818c1b3b03dc99e5aab638ada22361762f7fa77f0",
+      "questionsHash": "628daaf86798c7582f8bb570fa3dc754591d022304f0f65b0b9473471c80c9b9",
+      "manifestHash": "acbcc80d03fe6928e2677442907cc4709edaab3e3b710afd5becc659aee22b51",
+      "reviewHash": "64e6dbcf073312c34023d89dad38ff11028354651edbf24926d58c476ed87143",
       "questionHashes": [
         {
           "id": "h6-2027-02-14-cs-081-r2-q1",
@@ -13336,9 +13381,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "c0290a0f32da",
-      "questionsHash": "c2dfe01df838d6b00e9f2023999b8d96abfc844f7d6029431934bcafef14eef0",
-      "manifestHash": "5495fa4222b10171006bc5895d4adb580e6eec6d557d97cb4bdff564cc800988",
-      "reviewHash": "9a9368506b046e75a242846848f8201e7da90c309db6fd844e5563a27471a091",
+      "questionsHash": "22738d04c7248430699c04d07924dde17beedb452e5a306cbc7d26dce592f994",
+      "manifestHash": "a948399576fe0970992d31d5d993428ef426fd11601518ce80ca22b03e7075a3",
+      "reviewHash": "30a0e16f79f44e20f4a8190c4ac2672b07bee1db6a6422b49731d76fedec1119",
       "questionHashes": [
         {
           "id": "h6-2027-02-14-cs-113-s0-q1",
@@ -13381,9 +13426,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "2317eb5f9b13",
-      "questionsHash": "01a46152390f0abcc0e0e87ca4b245ae72a4afda516714a603d83a0854b53099",
-      "manifestHash": "718c9f53aef78c5dbaee368a88c32d06159ca76c82e4251b2c90999b7ceb3ba3",
-      "reviewHash": "bf5103029f6183de14ad92eab30dd463fa01ef49c48f76196077e9e4d5ac2038",
+      "questionsHash": "2df06b5f4ccd19fc9e704ce9aa11e3aecca615a5895210be65f63595b9a50812",
+      "manifestHash": "140c3b3aff0db12c2c8aaea94ab22d808502d04545189bef5840802235c242c2",
+      "reviewHash": "153c99d4599a0d6ca4d8a501ef191601b56572abda761b956d56863763489888",
       "questionHashes": [
         {
           "id": "h6-2027-02-15-cs-103-r2-q1",
@@ -13426,9 +13471,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "a509bf5c7702",
-      "questionsHash": "caf1fe8d955cedfa0973142dfb8ead50fea09b3c34927bda082dd93d7a0b5220",
+      "questionsHash": "b8a0c9b6f01ffacf19c6e3673df30132c659bbdd4bf5f81019a9dabcc87c01a2",
       "manifestHash": "2ab5d09f22981664ecd4354d25d3140243e1fe3124c601965f15a2d29fb1c7bb",
-      "reviewHash": "ca6361fc4d91df4e020d0aa9cae884d24fedf83063e1d6255925ed2c5d91545b",
+      "reviewHash": "746ed1e94361579d59d985cb62b2b34b6cddd4ef4caa7e2802d1730d1df891b8",
       "questionHashes": [
         {
           "id": "h6-2027-02-15-cs-114-s0-q1",
@@ -13473,7 +13518,7 @@
       "sourceFingerprint": "bd155819e82b",
       "questionsHash": "e1018fea7748b7eda1aa710c7d8058b393f757ea57adb7f91e6d860aa054294c",
       "manifestHash": "3bd8caf08d92db307f61109d66b40068d3be23c9682950f3d5c148b4b17ae285",
-      "reviewHash": "59440cd50c28a71676c7d2fcc902cf0f2f9c658fb8a11ff1e010fb62d0d632dc",
+      "reviewHash": "2f53f275f95a2489abb32c8415e424e6158a34c14ad91264d69a90e46b3f8e51",
       "questionHashes": [
         {
           "id": "h6-2027-02-16-cs-115-s0-q1",
@@ -13561,9 +13606,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "4b41705476b5",
-      "questionsHash": "22a33566b3d836fca6a1c45dff7444da6f0dfc6793a0d9e5870d9bf91ae12930",
+      "questionsHash": "456a9676f7e6362f73067fb8ac258c897634f90f0ff32a67db7070cbd9a70ed3",
       "manifestHash": "e5fd0973574d043b34e8d4b37c6739a58f7661ab3727109d725f223dc0fcc821",
-      "reviewHash": "a0970350aab478eb4d0b10b9dd2f496259fb950abb4fc010853e6b74cf403e09",
+      "reviewHash": "68fb678f60fef7ea197eac9def646ae149c246d26dce9cadf457a1be9916083e",
       "questionHashes": [
         {
           "id": "h6-2027-02-17-cs-082-r2-q1",
@@ -13608,7 +13653,7 @@
       "sourceFingerprint": "d5a9a6b71f7e",
       "questionsHash": "f4143279fba6010a12e5c99a27fbc19269714ece91e53f7a124a4158538a1484",
       "manifestHash": "aae3b47ad5d7ec04b605088609ddf17819439f88612c188942fae6906f3d341b",
-      "reviewHash": "191bad24a845c3aacf81f76996e06b76866dc6762094adbebcddfd0ecf455c59",
+      "reviewHash": "f1b820aa978dce75e68e84f5809ead92302ff8fea171a79a8e5943540abab187",
       "questionHashes": [
         {
           "id": "h6-2027-02-17-cs-116-s0-q1",
@@ -13698,7 +13743,7 @@
       "sourceFingerprint": "ab36e1bd1ece",
       "questionsHash": "76e5b9bca8e4bd184fb1e6f6cd485ea2dcb43a10f38c7c483e19486ed274b268",
       "manifestHash": "54ba35fa7d1101acd83512fd3dc469f686756d43f59128bd5e26974a1c24b739",
-      "reviewHash": "cfa26d4795af1ba8f2b864bfc5b7ac14eb7fdd776abca514d46040a2140392e8",
+      "reviewHash": "3eaa7d631b7c946e3499e416f3968e22d29edcb1803c1f5688a2c09bff01a319",
       "questionHashes": [
         {
           "id": "h6-2027-02-18-cs-117-s0-q1",
@@ -13741,9 +13786,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "0a9376584b8f",
-      "questionsHash": "c4b45109ae128ea343694e85dcc64bd0fe4dc0401699f64fd223f1c5fa0f7fd7",
+      "questionsHash": "b901ff0ca55d4cee1066f67e7176019b1cdbc02a5c932e8b19ebe46526a7d25c",
       "manifestHash": "8686334c5993eedb0d6be01c47d1601aa37ee74f5b3f8ed03026dd30c67f4f99",
-      "reviewHash": "a09b3c3310ec7c4479387089c4bf9c91cf675183008a687555bd8e4575140887",
+      "reviewHash": "86331ce434f98e4d4c9be6297edc1d13365a63cdc484cae002dc5d0a2fafbcd4",
       "questionHashes": [
         {
           "id": "h6-2027-02-19-english-vocab-keep-w7-q1",
@@ -13786,9 +13831,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "65361a6de499",
-      "questionsHash": "14cd52322362d50e7cbe8e3c47955886713e999a9ed906a44beb736c2ce7a9b1",
-      "manifestHash": "1a002bae9fb3d41bad575e2b60371ab6d0e5a331f26d6631f58f4bedecdae997",
-      "reviewHash": "06b957e90b2b19b0e066fc646a690964a10057ae5d53735967a344f12e860b61",
+      "questionsHash": "61a035826325dcd144c0a0e744d067084495096c212e34042301305a9aa38ad3",
+      "manifestHash": "ff12fd98b6a4dea61cdb05ac9ca3a402794aff48ee2e0d37d4eee570a10fd18e",
+      "reviewHash": "df6e5686ea864a759ff0b7e28045e97dcc8ba039da3a151486d23c8d78ab4562",
       "questionHashes": [
         {
           "id": "h6-2027-02-20-cs-083-r2-q1",
@@ -13831,9 +13876,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "f7e191fce0bd",
-      "questionsHash": "5eed28a7d26b115be9485983a701364986739837d3afe0540510030ef1ae481a",
-      "manifestHash": "e7c8a02697a3e746ab259f2bddf056eb950b5dc930936ba99c0d6c8d38742ad1",
-      "reviewHash": "624c0d0c7f243ef22042f964fb55ac8608562a54a320effa03ea8405c5c3fae9",
+      "questionsHash": "ad2ec8f5d7b67bbf59c9409d08c218769aae805c6e79448eafc4fbce4c1e1ac0",
+      "manifestHash": "43917db7ea049af2e3fc2577ced99043fef6c11b16ab672cda405965ca82f955",
+      "reviewHash": "7bc3d7582fecca91ef7052c21603a2c4afef4fc6e1d459ee97b3a8bb1053dbcc",
       "questionHashes": [
         {
           "id": "h6-2027-02-21-cs-108-r2-q1",
@@ -13923,7 +13968,7 @@
       "sourceFingerprint": "224b734fe1d2",
       "questionsHash": "435c19b813ac8c138ddc9598a9e3e2bd75b19bf5b4bba41984c687705880b1eb",
       "manifestHash": "077ab42922ef0954e94b3109ca5dad968a242486b39f1dc297dc4cc958935e3b",
-      "reviewHash": "4c0104dcfbea48b79ecf1550061b7b611192d91ea924288ccc815025dc0fac50",
+      "reviewHash": "5ffdafac690008504d266d751eb54067d9723f2ea7b320d09125f932b94c83bb",
       "questionHashes": [
         {
           "id": "h6-2027-02-23-math-057-r2-q1",
@@ -13968,7 +14013,7 @@
       "sourceFingerprint": "ab9d38345280",
       "questionsHash": "252c060ef3660b32f15872ff8724b22b9bbc4da21667881bd83ca8e780142601",
       "manifestHash": "fb3d705e8c8c827f88030e327698cb602bd14e226d029b10f77459f3693d1124",
-      "reviewHash": "0a2a146320d97107e59bdbaba9b59b10c288aafbb5e7a623eeb7e57e886720c4",
+      "reviewHash": "aa43e9a669f74db532ed63db93f43d75da6ba76ce626aa7028486fb9160a9c41",
       "questionHashes": [
         {
           "id": "h6-2027-02-24-cs-104-r2-q1",
@@ -14013,7 +14058,7 @@
       "sourceFingerprint": "ef462294d7b8",
       "questionsHash": "b74c7bcd2deb6407612e7b80b16a79284fea7b5283f9ad83b6b82235ea36a43f",
       "manifestHash": "5e36aaadf78db77ee53f002420e410c1320448026fd822cd92fba9541518eee5",
-      "reviewHash": "c5cf8c8d91eeaa025410685da8ab5429408668f6a5b148e33c806a90d50aa0f8",
+      "reviewHash": "654d03ad7b20936ea9733ba3fa8f68e13d934ff44fafe78ab3acbf1614bc78ca",
       "questionHashes": [
         {
           "id": "h6-2027-02-25-cs-126-r2-q1",
@@ -14058,7 +14103,7 @@
       "sourceFingerprint": "0d9513478014",
       "questionsHash": "83bc5d169ac6dc28be6ae61adfc2fb662041c4be1ae83bf497548887b498650b",
       "manifestHash": "8f429768fb65017b8524cdf1a6942bad5d1501b1830174ba62b813d809d29fea",
-      "reviewHash": "3c6c7d582049112bd92cd6e245f1a3c3976286349e801b3df20e56314cc072b0",
+      "reviewHash": "c889e982ae379efc3495e9eb49ffeae61951f350307fc692284f25281bb5879b",
       "questionHashes": [
         {
           "id": "h6-2027-02-26-cs-084-r2-q1",
@@ -14101,7 +14146,7 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "91b337b179f3",
-      "questionsHash": "386d02339d5fc52c7c4a32dd046311d6c09fe5a45146d15c2c6d45fe9399d5f8",
+      "questionsHash": "7e6c8ffe47c7cfbbc50df6f893a982d51c2efc56ad776783dcb430e582cdbf14",
       "manifestHash": "68bfbae03c0fb4e870a05b27aba859682826a00a4a7b669b98239ff293f02815",
       "reviewHash": "bb7d47df92e1eb57ac9b3373a0f58ae3fcdaa9498fb79da18df5a6f2a0eee61e",
       "questionHashes": [
@@ -14148,7 +14193,7 @@
       "sourceFingerprint": "e984d2b384b0",
       "questionsHash": "3eb5c8faa41b7b0e64a467bf37ce469463ed5d55e23a2bfc29bd6a2368dddf39",
       "manifestHash": "a9fe16c96629b5dda05d38a220182505cfab17e2d09730af99ae07ba485b7c90",
-      "reviewHash": "9ddafe8a7ae9e357e29b87889e1f4865f1c57e806426502cfab1ad76fbc292d6",
+      "reviewHash": "5c2083898fa6b457b5d764ff6dbb93b3e082e7765fd13b4905f122a01e0f9212",
       "questionHashes": [
         {
           "id": "h6-2027-02-28-english-vocab-keep-w8-q1",
@@ -14191,9 +14236,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "bca8f6da356a",
-      "questionsHash": "a10c3a93949108cab188d87aebb582fc86c6c0c9e3fc620aed0bd889e5b73241",
-      "manifestHash": "ae8c210fc683c7dbde1582c9bb519592027db0a0b6ca7775f8382608fa502960",
-      "reviewHash": "61fd46ce132a9bee60a9afb171f30bca70b2fc351ed5811bba6f70a691250a84",
+      "questionsHash": "f108d6a46e28cef2d4227e5c8e04312fca7f34fb4ae4fee45d9da5cec9d9de57",
+      "manifestHash": "fdd62ef60656f8882901fc574f5f985a5075b376de8e6118b9699d713b675587",
+      "reviewHash": "89157a952f1cf1e12a4b6c86e336eee9335cbf0e2b326e2d7fb640ae0bc4667d",
       "questionHashes": [
         {
           "id": "h6-2027-03-01-cs-127-r2-q1",
@@ -14281,9 +14326,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "1193d0d52099",
-      "questionsHash": "9ba9deae7b86d63489fd155e6454359124f5b7b5bcaee20c8da01dde07a94da5",
-      "manifestHash": "f8991a76ea2f5641edef67b797a2a5ba00ffaefacff7b20e435c28df9fcc91d0",
-      "reviewHash": "524516ca482cf7b6a11a1d347c0473663b8e1e0f17fb9eecf669ff483f5e59e1",
+      "questionsHash": "9a065567c6b51eb30f41440371637b4bf0491cb48beb6311ce9eb8798f73c035",
+      "manifestHash": "b01bb0209e9bdf57217aa7144fc65118a91dc02f1e53a4fe4b63813403ba1d97",
+      "reviewHash": "065f458f2e292c42318669f354ccc307fb48e46dd2126102a455f52da83379ea",
       "questionHashes": [
         {
           "id": "h6-2027-03-03-cs-110-r2-q1",
@@ -14371,9 +14416,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "8a8594e63d92",
-      "questionsHash": "70a1b846ddc60d9a055ca0c890bd3d85426f3a231296cb7c23b14c04526ac0d3",
-      "manifestHash": "4628ffd4615f3d42d56c71d99abbe80f0288613398cd0f7d482e548d548996d5",
-      "reviewHash": "baf9023f86b430d8c42ba756a954b4d3577e685facfd02b9b99c082d51bd0aae",
+      "questionsHash": "464d0f64caa8aa1c882049b407c42d4ed7bda10c8274b02f56492aea141ed824",
+      "manifestHash": "1bd9a24c55164722ea9b80045a3b83d8dee38967a21784609579ba1495a195fd",
+      "reviewHash": "014f85004380b7ab33b024ffddeab1f1df75abf7f6470f762d18bb7bdf032e90",
       "questionHashes": [
         {
           "id": "h6-2027-03-05-cs-105-r2-q1",
@@ -14416,9 +14461,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "39d68cd0cb73",
-      "questionsHash": "4eb26a59121011f0c580d2bfe7c20d5e169a272b98950e503eeb0c60b9c144b0",
-      "manifestHash": "aaa0b6b6b2218f741153d4ef215c1c85784a236648412925d9c452b932ff9fce",
-      "reviewHash": "9194abca1694dcb62453ccbbb128afd976fafef90641252116e5b6ad625a096d",
+      "questionsHash": "bb005e81bd746a744f7015568307b54889882c8592224af662fae231bd9dd612",
+      "manifestHash": "0072c617f4927d1f8fe052966b7d28e2347c1590f4182c791439514da8b0141c",
+      "reviewHash": "2dcce408b2c8094974ff7f0fe27b27224bfe69fead8119934a97a57e30fa67bb",
       "questionHashes": [
         {
           "id": "h6-2027-03-06-cs-128-r2-q1",
@@ -14508,7 +14553,7 @@
       "sourceFingerprint": "d0e953819812",
       "questionsHash": "0d1fd4fc4a0fd9794f069fd147b273ea2d52958098427d216b15c74702ff0427",
       "manifestHash": "920fdcc61d6cd964b1840d6516c78b7d918e09e9e2639c0f67f6b32ad094c43d",
-      "reviewHash": "f16577ea692d60e3329e684aa14b6ee95d10cf4cfa6e577bcc2734b12fe605f0",
+      "reviewHash": "78a34dfdf67cdf993ff37fea6fead572dc12ed269c606f45e8dd85129f291d07",
       "questionHashes": [
         {
           "id": "h6-2027-03-08-math-049-r2-q1",
@@ -14551,9 +14596,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "43ef4484a550",
-      "questionsHash": "a9ac38cdd5755a7cb2eb1e3854af34335380f307273ada26c815a34493c42c28",
-      "manifestHash": "e36e2b49ae8c568a19d2c065134eb8c95027ab2fc8fad9edb9c476012a48105f",
-      "reviewHash": "28294a8a8dba83594e93b5f2bdd632f191f5203ce5648a5c88e49ed3def20bff",
+      "questionsHash": "2df8ee9bd7ee3d3c471cc2ee8fce23a2ff9d3ce5ab1830ac43b2b8040643ccd8",
+      "manifestHash": "c9329191b9cd52ab63ab51933d05f4a43e97c307d12cb481ceaa77d3d6997439",
+      "reviewHash": "8dddb2cf9be11502992c14c35a778b7dbda35fb7276326b16c03dca91d493e92",
       "questionHashes": [
         {
           "id": "h6-2027-03-09-math-058-r2-q1",
@@ -14596,9 +14641,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "0c84f1a3552a",
-      "questionsHash": "5072512a3c336315966874340769981c8a051588aceca61bf486221e1e33eef2",
+      "questionsHash": "c370340eb0d66640c20c4e1ce35de3712c6b5eb39d7eafbc5180931adc81ebdc",
       "manifestHash": "4b6374a565b4a5018585da407854a52c9572a3bb972cb9359d99854db3dbe8c9",
-      "reviewHash": "c69b6b661a884f3a36710a09b47a81cfac8ef7e349c7bafbdc6908c3e4b0a0cb",
+      "reviewHash": "a92fb0e60f01499736cc81b137988632ac390d4973c66000fc31106052dfa095",
       "questionHashes": [
         {
           "id": "h6-2027-03-10-cs-106-r2-q1",
@@ -14641,9 +14686,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "16be28d70942",
-      "questionsHash": "6386e36a8872f2aa1622758f1c311a364a5c384e498de0c7e511906b77bd9491",
-      "manifestHash": "5e1ca0ad45bff8b6005659481ecdf2cb8291dd2d4d08ccf432178e9539f281d6",
-      "reviewHash": "f795a18f104e344bb0d3ccee52639c76fc5dac02e68717bc3b2ed664018537a1",
+      "questionsHash": "4028a876803b85ced6cac3193fbb5023926994f2361c9dc8de6647dad0f106e5",
+      "manifestHash": "dfe184afb56e682722b8e6914549ddc6b340f911227444ef3b546717df00841b",
+      "reviewHash": "416185ac1ade4cd9fcf467bb77a659e50818803c301e63d703842003a16bfd36",
       "questionHashes": [
         {
           "id": "h6-2027-03-11-net-keep-w10-q1",
@@ -14686,9 +14731,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "43ca5c080039",
-      "questionsHash": "d68668f3e6b0091ae4cf355ef0b607921f0242c5b9e12062e63fd523042c43ed",
-      "manifestHash": "3397e29d47ee077a52197695b321eb8c53eb8f7398d353db912159133f9ea5c6",
-      "reviewHash": "041efb14153e9b0750de9194781843de13a4e9cbe73df7c59b8fcf8374c6bc4e",
+      "questionsHash": "b21f067c2a6909a550d68926688c872e6dc9bf593c566889dfcf8344bb5aa2ad",
+      "manifestHash": "c4f81594a9d067306139bff6604da9f8a048a2ac8d1dcf6caf7d0e3acc31ba88",
+      "reviewHash": "c14d9bc3a8f75eeb3413727e6495a28a58455d9ec551e87a645cadd6c5a2d159",
       "questionHashes": [
         {
           "id": "h6-2027-03-12-math-050-r2-q1",
@@ -14776,9 +14821,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "ff1ab10d5d76",
-      "questionsHash": "754bf7a0e0e2b768aebfb5172420061ee91ea300b6982ebde9da7aae408ae8d2",
+      "questionsHash": "1736d5bcb8d3e1b704bffec90aceaf91b151c18189329394f551b5525d5f3e5d",
       "manifestHash": "358dedf58835e5c555344335e8b597ce0fbb02ba2a230dc09b1c44cd97783262",
-      "reviewHash": "0a374c28ce24f0b2d02b6012c17ffb9b65b833f6341c27cce31ec8facf3d7666",
+      "reviewHash": "ada0a8135ff63fbdcd3c6bd62aad1d350e8affe3d41796b0a38c68c91242e91d",
       "questionHashes": [
         {
           "id": "h6-2027-03-14-cs-107-r2-q1",
@@ -14821,9 +14866,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "0a5836cdbe17",
-      "questionsHash": "817231f09f49ca96b948b2dc08d85a54bc056511340869c874ee292b1f22730c",
+      "questionsHash": "bbfb31cf8672c4b326087a6ce800ae71085c1117e473ebd69665a44ca58098cf",
       "manifestHash": "c479a173de534d94783c8008fd7caf2ffb0697e90f885913778e4a0055943c94",
-      "reviewHash": "647d8f6bffdbb9e382eed477f45fb1e51af9482b723cc20d1b0417747da5b86f",
+      "reviewHash": "9a610ac39fbec96a54a6f670bf976f74a4996f95f51d5c49560df7a2df8fac88",
       "questionHashes": [
         {
           "id": "h6-2027-03-15-english-vocab-keep-w11-q1",
@@ -14911,9 +14956,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "a2e6c90ee158",
-      "questionsHash": "0f8b89e33d2eda990543cb53c9e7a12f0685470fd2c8be7801ab820f2bf077d5",
-      "manifestHash": "54f7c7693f90679d9949164a3b7495c924a83ea48f1646fde2c707e68581ffdc",
-      "reviewHash": "47a2ddfae67fa8c995d0024c0ae5dbd50191c3dc4a7e7981c11f55647a9938e4",
+      "questionsHash": "12e90dd9d10a559974db2de80eebcad48710fcfd8708819362ebb228d1fbb24c",
+      "manifestHash": "734117e81ef3e8a96fdd45906a5f8cf0fc042cde860bd321e839d3c02d136d8e",
+      "reviewHash": "0dd84093ef57efd448f320eb44306e6701e293adada75946c25f5bab7c14cd86",
       "questionHashes": [
         {
           "id": "h6-2027-03-17-cs-111-r2-q1",
@@ -14956,9 +15001,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "a91635ddd1d2",
-      "questionsHash": "9971d320467802c5ea55103c6143296b9e67f91ddd12a5681dc3781eb30d4cbb",
-      "manifestHash": "63549ebdfcc42f1f712c2b40f0159f7ce3c6d7abcb6d6be4e8b6580214677cdc",
-      "reviewHash": "99a8909dd089e3e87257ad1fc16a233ee24b81c1bda6fad0f9329d3e72f6f0e5",
+      "questionsHash": "3ae763a9727242f40442f12dd86a34970723fe8a47ae760bbd4a7d2658ecb9a5",
+      "manifestHash": "0ee05609bc68110ee5eddcd9f37c0a489b52a168b834d4c20c84884cf68c2043",
+      "reviewHash": "8f6104c998b8bb27dc634bb391ddda173058a3806c3b00bab92938e048ba4e21",
       "questionHashes": [
         {
           "id": "h6-2027-03-18-cpp-keep-w11-q1",
@@ -15001,9 +15046,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "30e0c2ad62c7",
-      "questionsHash": "846df1c07fc2d37d86b9036f1f8b8d1f3a23b71692c864b89c9a9210bce55f9d",
-      "manifestHash": "994fd9de4f261f0b1a77edef27f610083626dbdb16164668d2310aa53898df42",
-      "reviewHash": "3069acb269e31448401ef4a22bc087bc7ddb20c8f05de542f6ec252cd3a7a613",
+      "questionsHash": "f3ef577b85f6e5079a816b1277a0d8d57aef96bc759367a3ae35735f8fc78721",
+      "manifestHash": "f35843c983c86f32d350826794c5ba16af2d85e5b10239200d940fea8cea5edd",
+      "reviewHash": "593a74209361986a1db1438a87d5ea42846519477b2fea843d1bca0c37011c73",
       "questionHashes": [
         {
           "id": "h6-2027-03-19-math-007-r2-q1",
@@ -15136,9 +15181,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "c4bd08b6a259",
-      "questionsHash": "e43724dbb1a77c74259ef0d90399c53e947c24b5df943ef4df73738f4d30bce0",
+      "questionsHash": "8f7c7282d153f020af409ffe3aa92575f25b4467e8a02c0bf7e9ebc774a541e4",
       "manifestHash": "b4095b393011edc0a75a86e4cc64071700bf7c6d4496f6552fe8ce306dd07f07",
-      "reviewHash": "da93c961960a87f33150c8cdecef580565517d3a1a6a7004d4e07b5322012208",
+      "reviewHash": "9b0ad75c614eb45267775a4ea32977525d1ca6b0606ae3dd1335417b2a4e3839",
       "questionHashes": [
         {
           "id": "h6-2027-03-22-cs-088-r2-q1",
@@ -15181,9 +15226,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "4a693efe7a26",
-      "questionsHash": "f69de94899671291c31560c8fa60e2896a01f5c5ba5359098df4c43fdd020abe",
-      "manifestHash": "c22c37cf2404cff532b7ad14edbbcb3a918369720eb43e4ae2c6b6ec09c56348",
-      "reviewHash": "6167bc2c0530a9dae471b014333e8021324acfeb5197c4a4e76686ce54165109",
+      "questionsHash": "9a36996d5c22009c5915b7a9c91a1013bac0433d8f2314c6090ae5b597b21e88",
+      "manifestHash": "a53b315934e757f6c947fb6bf2e3dbb7198988276e815eda36879529fadc2f99",
+      "reviewHash": "6b098a0008629fb3df44dceafad85a55b6225332604bb16e4333bcee1dfd1f10",
       "questionHashes": [
         {
           "id": "h6-2027-03-23-cs-112-r2-q1",
@@ -15226,8 +15271,8 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "7fd89b112bf6",
-      "questionsHash": "f504de4e8b15de59be1b473fcc7626fd10eb647f2eaac950a81cb4d5a166b757",
-      "manifestHash": "733fb9c8834c3278a9ddfaee503aaa6b663753c7cefe4a8853e530c31a03bdf5",
+      "questionsHash": "ba99691a38ee2ae600c1d258060564f23a0a0c17f6008967c9273ebeee32f3c4",
+      "manifestHash": "9157c71f4c92013afe83b915287b7f0c026e718b27625b3eb56f02e7ee8f0ec4",
       "reviewHash": "c9490094c505dc572751e0291a0b08a51730db86ea1dc887eb653e58d4923ba3",
       "questionHashes": [
         {
@@ -15272,8 +15317,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "1c7d8ca42522",
       "questionsHash": "a5c5adb1d7e46abebfd7011f7fd6aabcb266e0fe4bdcc171c67d50af9d9d592c",
-      "manifestHash": "5d6de9fd740d723a6ed8a4c6e254e914ae3f1100175542d3fa4733e86cf2c235",
-      "reviewHash": "6a7f8c908ea7fb2896d1ccd4fecd5d81d53f737b43ad657035d009cd8f329449",
+      "manifestHash": "e292590d09be611746b5452ca5cadb9eefefd4fb83e9d7ce731475843e30a8b9",
+      "reviewHash": "fb88b5507e7f85ba10e97cb1d6991676e8e362864d2d5c7d650edf679d62be5f",
       "questionHashes": [
         {
           "id": "h6-2027-03-25-cs-089-r2-q1",
@@ -15316,9 +15361,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "b6bfd188de71",
-      "questionsHash": "d8a6d8c707038f8261a9e09f8d9f9777ccfda6d515b5297eb88177b44daf4ae4",
-      "manifestHash": "511f64519629d094dc859f20bb948bbee1cbacc3e9ea2e1591e84c8a5d07d7d1",
-      "reviewHash": "8b7cc35154f575e0d91ac4e4bed6c1ed88ce441f665a96aa436adda22db437d8",
+      "questionsHash": "edeed04e088de7b3d4c6e547b864aba99e837a0403ac9bc815a8b7ac90036037",
+      "manifestHash": "55fabcf71f90625111202db06c6c688665d0d001656fce492cb6f49061a229e2",
+      "reviewHash": "990ec4ab1753e0f2f6ce849e4bb86e5ec26e582e3f4517cda2ca98fdf5426eb4",
       "questionHashes": [
         {
           "id": "h6-2027-03-26-cs-113-r2-q1",
@@ -15361,9 +15406,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "8355dc6d1ab9",
-      "questionsHash": "3f6ca1d7a9c85d29f371b6294c7b080573ac363a379c7c427c7156de83564c6a",
-      "manifestHash": "a8947bcf1acc0ce5758609eace21694f618c267dda5e09f33617d37fa0cea5ab",
-      "reviewHash": "3a5b751b02fe81ed5045b8a7590633514abfcbeb2fe07f9144af83efc67fa32c",
+      "questionsHash": "dc9d3b8b59f95353e3a796f0191fc2c2e01f92cd22b47c200e31698c6ac3d1e5",
+      "manifestHash": "5301ee81930fd7198ff72d121b7602efa8758a5313d7d6b393062ced6b4f34c1",
+      "reviewHash": "fe38a737d9fde7f5168a70b19083edd820aad27ccc6b294a632d11755492f698",
       "questionHashes": [
         {
           "id": "h6-2027-03-27-english-vocab-keep-w12-q1",
@@ -15406,9 +15451,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "5fbe908bdce9",
-      "questionsHash": "fbd9d47939962678305cb63b2f1ff65984c0e3da73110e00fbe2cee29a9751a7",
-      "manifestHash": "63078b7a20340d717cb4bd4dac4e78c31f24c23c3b475623de3660422729ee45",
-      "reviewHash": "41cc315ee6cf7014e5f017ca2008f83c9a07d52b7a0046502e658bfe17ecdd13",
+      "questionsHash": "b466112f99ff04df5fd0c9a995915e3254d58f65585068a574610f8b230a588e",
+      "manifestHash": "3a11538243eeb128e30b77ec02ffb1e6b90765086d09c0aeba249472daf0f7ee",
+      "reviewHash": "780635e0635dc60ae1bf82f9cebbda8f71fca7abc6905762af742cf6bd6f4b8e",
       "questionHashes": [
         {
           "id": "h6-2027-03-28-math-052-r2-q1",
@@ -15586,9 +15631,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "01da0f6ba74a",
-      "questionsHash": "3ecb41865b61d94ded6ba21a4f12dc4c9d2757f72f6bbdc42420e989d71b1cd5",
-      "manifestHash": "3f8711ccc01fe6c0460418dfb778442258e33884f044d15cbfa40d038ec687f8",
-      "reviewHash": "aee168cb005788f003ebe2493af3472111ef8dfb112ca945126423ab02894fa5",
+      "questionsHash": "26c38dfdcb9fe72797e5f3ec89268f5a572bf8e21a329f633b766a0f38e1e4d6",
+      "manifestHash": "4a1724ae3d3e8f41fb0a44c1bbd05a1d00bf42b0cc8117f7bd715a374dd7b970",
+      "reviewHash": "7761cdd8dea53c3c104c6fa5dbc1a018ff484d22c9020c4c359f9a132b46d453",
       "questionHashes": [
         {
           "id": "h6-2027-04-01-net-keep-w13-q1",
@@ -15721,9 +15766,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "9c7d09fa36af",
-      "questionsHash": "596138099c500b4abeaea078f54a3b189aed912e99b6ae183e0dfc554b957691",
+      "questionsHash": "708366e76c93928330df5db06359b8cc5c7bd3342543ce61c476f1028b31b282",
       "manifestHash": "96f4d1097883d74d03176e7cb35dd3a41e4e61c7910db056277773874434c8a5",
-      "reviewHash": "7aa37ba1bec7df24c889a4cc117c56e1ebb1153cd5908192c8505f8b6ecda71e",
+      "reviewHash": "4a1e68e889a4a78b44609a3b570bb535aeaf90abae73cc5b9835c946907f09e9",
       "questionHashes": [
         {
           "id": "h6-2027-04-04-math-008-r2-q1",
@@ -15813,7 +15858,7 @@
       "sourceFingerprint": "365297283a4b",
       "questionsHash": "9fbca09b6bfc69cd3fcd48752055310a252f679ac93b81c320cbc7ae9de998ba",
       "manifestHash": "adc9d1e692fa9ff0f305a8c5a05347ed1ce8837b4df7b3b7e4f1f7cad5624b47",
-      "reviewHash": "28c78d2c4d66819f978dab5b4be46464d476c262d3afcc10eed48c9994ebd3a0",
+      "reviewHash": "efb26b8a7fe1b0ed9f55cb1175e70d7e49d5387e8c94e3366b8f30c678cf3e0a",
       "questionHashes": [
         {
           "id": "h6-2027-04-06-english-vocab-keep-w14-q1",
@@ -15901,9 +15946,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "d07071f1d63f",
-      "questionsHash": "2e0a037cb128be8f6e7382f33b13dcce0d2f54184ee6e490b749450f1a94777a",
-      "manifestHash": "812a8dbf251c5f53d7f4f7e6960a908c3df86b93e720f13f171f267342af3033",
-      "reviewHash": "12cd49c8c369b792db2b32c1449c45441e26e0d1bad605f9c0f7353a6290608f",
+      "questionsHash": "92197f702e8bc1054016bd0ad5ff512b4dd10ac64aa9634ab6c04b2a92b68cc5",
+      "manifestHash": "557d240c7043dfad1de2e851fe6227c0f1cb97328820a77a473ed9dd54da3c1c",
+      "reviewHash": "42d14cd5375879bfa733fa9a0b3670e1dc40d7b24b340b14d23216330ab7c560",
       "questionHashes": [
         {
           "id": "h6-2027-04-08-cs-090-r2-q1",
@@ -15946,9 +15991,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "8ada1b479423",
-      "questionsHash": "f41d30cb1780cc7f01804fb1b81c0ff56a117de212e9baaf44ee1276801477e9",
-      "manifestHash": "859bb5879ea060409f2a42da3cc920b845648109cb916182e982f22e41cd94ec",
-      "reviewHash": "0946e2b29c397453bddf8fb93534c0fe333b7218fb467987364520143dd32548",
+      "questionsHash": "62b3e163087d33a915eb16b3e4480ba3eb384e1445e344672aa98c17cb623f61",
+      "manifestHash": "5896067f6f8ce6d4eeec151828b10f801ad226fc674c45ba96061fce3dc32f66",
+      "reviewHash": "8647f46430a7339d65a69b5c864d5b2943590002ae20055596361df1c31c38ae",
       "questionHashes": [
         {
           "id": "h6-2027-04-09-cs-114-r2-q1",
@@ -16036,9 +16081,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "dccf1ec649e9",
-      "questionsHash": "36a2d44935ea7a894d38fdd8c3dfe8374ec39b16a607c41e83bc0b41babe1aab",
-      "manifestHash": "b885a13200af5eaaa68d466e1eac4a3fca498ec4f9199c0eeb022474d2fe7184",
-      "reviewHash": "e630d625a26503ccb674517aeabb9630d244d006c50fde0b92d6293090001178",
+      "questionsHash": "924c6278165602f222ad117ac0f8c4575e0302881408d7b40991e6e4ba8782e1",
+      "manifestHash": "3316dca03671cf7ca7152b20a5d6a060173a26f43953e4cf7501d0b18e6bae40",
+      "reviewHash": "5a6da428e754ef1195a60d4f146b52b8fa670f0560854c527e21cc817319fb6a",
       "questionHashes": [
         {
           "id": "h6-2027-04-11-math-053-r2-q1",
@@ -16081,9 +16126,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "90fce5ff3a85",
-      "questionsHash": "e1178df0697ed41f34f604483d8669424f6ef31886b377c1273b005014c3cf5a",
-      "manifestHash": "5f776667d67b396e57b82cec8e34be8f69f8a586a69c3b5f3d9f6f4d8aad1fdb",
-      "reviewHash": "34a89fa76292a077dacde49d0907d6d6dc3aed2a40281469c04e1fa4c2cea491",
+      "questionsHash": "8a7d8efd06818576e0925907226bf706db2bedb041e433d343c57b7b94ebdd52",
+      "manifestHash": "8269cc5ee0267588f6a8268c1e906dd8dda6b76f32569cf102d528ea2e80282e",
+      "reviewHash": "f4111d54ff2ecfa62ef1faacc6708cf65fe9e32faf416dffc0bc1b192d27c701",
       "questionHashes": [
         {
           "id": "h6-2027-04-12-cs-115-r2-q1",
@@ -16261,9 +16306,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "f2d5653488a5",
-      "questionsHash": "ee50c92172e5f6ef0b911419e07067ef9f4c912dd40748dfdb5ad2aa551ad015",
+      "questionsHash": "6f38397ca35292b9605dc0e6b52972435e4c6a689e9587b36f0523f6d7d662a6",
       "manifestHash": "c2d3565e339a7d5a8f92920ab93c96f1d2a87657892583f7e4488bba3dc948d7",
-      "reviewHash": "613fae65a52d8ae5886872897aa934cfa6e371e8e649a85fde6b47fb6b333f28",
+      "reviewHash": "6e3017140cc6a3879b97109b4a0ddec31d906a9a257c1facddf88686964c8ae3",
       "questionHashes": [
         {
           "id": "h6-2027-04-16-cs-116-r2-q1",
@@ -16351,9 +16396,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "b0be252f0940",
-      "questionsHash": "d2bddf0b63059d068b2a2bfffc5b182886298257cad51fd7fbdd85e5d4a22d97",
-      "manifestHash": "5f6fe02cba7b265ae50357aeb52a1a8692dcd08bdb32724961b39c1cc9ffda7b",
-      "reviewHash": "a0eefdfc80938e4cb83ae5390854201951625246db1260bdc12d9ea234d72a12",
+      "questionsHash": "63a511a4823b1163efda569b8fe3539b3f7bee1ca35806354b14797946486421",
+      "manifestHash": "db6fafe9ca46153dd49c88b2a2bc719b2753a1d44b84099bb1b41f572a0d978b",
+      "reviewHash": "898164a9e7423ecd43829bf2d1daf7af1d8b03636a6cb926595ee9bfc3d43945",
       "questionHashes": [
         {
           "id": "h6-2027-04-18-math-063-r2-q1",
@@ -16441,9 +16486,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "81fe7a1045fe",
-      "questionsHash": "5e3c93d02b158823350045aceb100c8d2612c65bc6278269f82f12802aa4ef81",
-      "manifestHash": "904c96a92e6f5fe3712036cb525fbee7955cb591a8668f62feadbf59ab4300e8",
-      "reviewHash": "8ca49cd2bd6ed875e2936ba4de365ec410cb92d98ef6e7eac6b39236f926ac36",
+      "questionsHash": "07c8b64b7eca74093f486216b298911c134cbdf399c74c348262f0493c0311fe",
+      "manifestHash": "3864f05c7da830ac2af245c41f0d8fe68e46210ba97b8b6adb4c091e620171bf",
+      "reviewHash": "829537c1b2258b0ffbdc9cffa8bc4a898d1a5fd5b98c3620d26e0ecf09680047",
       "questionHashes": [
         {
           "id": "h6-2027-04-20-cs-091-r2-q1",
@@ -16488,7 +16533,7 @@
       "sourceFingerprint": "e7ace0aed9a6",
       "questionsHash": "aed3c2a66cabe743e735789e921fa4cb18f0c2f33fbe45637fc1ef48aef89b02",
       "manifestHash": "0b0c5d62af6111341658908923fa580fc2d0973d7b56c1173b71684a94da1c3e",
-      "reviewHash": "b40db520e5ae591a78244523d3155640ee908252bc756934577797b6ceaf83d8",
+      "reviewHash": "ad1e547c8b52546869ecff51970e23c4d0999f6620c6579e3736271d119d56ee",
       "questionHashes": [
         {
           "id": "h6-2027-04-21-cs-117-r2-q1",
@@ -16533,7 +16578,7 @@
       "sourceFingerprint": "aac2cbf254b4",
       "questionsHash": "70d3205280df3ed9173bbb9de7193f640d429e61ae81aeb997b54fa485d8d5a3",
       "manifestHash": "7b6a780e30b16ceb25b6ad646a4a1a0e01e5d09ff15553067ed72068fab752f5",
-      "reviewHash": "a3431bedc027dd7349457fe925b05412983e7225ca5e4e679e4d559efd3efde1",
+      "reviewHash": "cc31707295237eaaa783e8a9fbd382de05d35a8df29981da6addc68eef34e0cb",
       "questionHashes": [
         {
           "id": "h6-2027-04-22-cpp-keep-w16-q1",
@@ -16576,9 +16621,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "4b62d645947b",
-      "questionsHash": "62d06979e4198b1185ced8d7570db44bde69ca1230f4859f3aee7568b6436f45",
-      "manifestHash": "41428c5ef584e5f00259e818c07c647340749fa22a82034b720a831fa8fe7915",
-      "reviewHash": "854eda39b739759e947ba6989668e546b6eda13552388a42b2fc13ece12a2181",
+      "questionsHash": "a34060e5a515f89f583289089d56d0aad0d2357b785083a2ac89e5a59d83cdf4",
+      "manifestHash": "7de04c9ce3bfa689dc8739f111113b020911c11e27d625937c64ecf9ca3ff7cd",
+      "reviewHash": "9d4c04525ffe199afbb6129ed989cbd45746f17465be656bd2f59e5574e7c12c",
       "questionHashes": [
         {
           "id": "h6-2027-04-23-net-keep-w16-q1",
@@ -16621,9 +16666,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "8afd158f4757",
-      "questionsHash": "7f9b7fe6b056fec5efb420c43f99abcf5903f34eee8b1dac5d69dfb69024c768",
-      "manifestHash": "9f93c26ffbc5a8e8b69a428676310331492f1a62fa53319fbd3d12cc1b8fabd2",
-      "reviewHash": "e7239f534482e2e86d76fd023edd13072a0533320279bad2278eaee647b6951d",
+      "questionsHash": "dc6191daf5182df22c6070534e641e914a0e84f160e210ba01601059a32465e8",
+      "manifestHash": "5ae5df8c58f71c62302770533af6bf1c7962f715e3ea290e00403159b43762dd",
+      "reviewHash": "cf09fff9b23cb652a8d85caccb4510792f96b18a3bf2cff52e74b911c3ac24e9",
       "questionHashes": [
         {
           "id": "h6-2027-04-24-english-reading-keep-w16-q1",
@@ -16666,9 +16711,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "882b59a182cf",
-      "questionsHash": "63fc505b39564a4d89c6e2168e402286eb170e5edff86cbee37ad95f130b9592",
-      "manifestHash": "85a037ae061ea3ae022be11fc3f7f06c322c0054a96c89e781dfc8b3b474d609",
-      "reviewHash": "64fe0eaa3ade638e08dd349cc8eee0a19ab7ac0f3462ac7a10b5e7ebd401cde5",
+      "questionsHash": "69a7190c0b770dbf0c1560f4d8988886ae8368b2fb713e98b258c061e0b06013",
+      "manifestHash": "a5e249f475bc8797d5d08dd659ab23fae62bdcc0efd255941b9487f6b1bbe44f",
+      "reviewHash": "d9d2c132cfb00f50338f141f8019f8b154ff7f5ced523ff59e7a43cc1dfc98d1",
       "questionHashes": [
         {
           "id": "h6-2027-04-25-cs-092-r2-q1",
@@ -16711,9 +16756,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "6837930bdc0a",
-      "questionsHash": "e768da03127beaced6547fbcc0888e1eca162b1437ee807ae819f4c26f06f66c",
-      "manifestHash": "ab8205f642408f9ce12bfc2af3fba999f25ae430fd2fc851725574aad31100f3",
-      "reviewHash": "c3247edaf8a8d5ae54d4bcf8fc287ef50a941a7b7e3288e11622d9eccc786962",
+      "questionsHash": "b73b1faf5b07a11b3e9384bdea56b8f440ef82f7aa921a33d1ed437291f90075",
+      "manifestHash": "418acc0587808e3d33278e74d65bc8b9240a1b12f470ff1b1f2dd8962d75d6d2",
+      "reviewHash": "a1aeed843d7c000d34af2f85ed5b04bf1c623c0ed265feb11d2f788195468ab8",
       "questionHashes": [
         {
           "id": "h6-2027-04-26-math-009-r2-q1",
@@ -16758,7 +16803,7 @@
       "sourceFingerprint": "973bff69b6a2",
       "questionsHash": "0e2c7bf058f808f80bce20969ed4e291422bfb7a4dba9a899222ded32354fabb",
       "manifestHash": "07cc12ccfcdcd8d7bd93b7abff918f0fc290730f7477f74e87b70ae2e5cc5822",
-      "reviewHash": "077026bfcf17d0d45ea6d819772f6531e3abfba0ddab369af2067476957c730b",
+      "reviewHash": "ad3c10efacc3a89a7bd6bdc7a6bd2b4834b7e1f29c704bed8873d3539f2ea971",
       "questionHashes": [
         {
           "id": "h6-2027-04-27-math-054-r2-q1",
@@ -16802,8 +16847,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "85f207d12df7",
       "questionsHash": "bbafed0a654bc2165d6e1c97ee0ab65376d1ba6954e8bcbe6708791a6f56a689",
-      "manifestHash": "2e49214330e3ef18685ddc00065a03761f233c6f2725fe1621ad2b6f19d4b1e0",
-      "reviewHash": "eda51ea3c6a7ec776adc679edba2bb9ebe5c0706ef4c276b52a2df42bf310e5f",
+      "manifestHash": "a94bfd8cc0ab6cc78358c7ec517025e4eb049298b5ff28c65cf84720d9664f58",
+      "reviewHash": "289fe680ec49378e485cd7a93aeb3116f6912f9a245a26769f7b666cedafcbb1",
       "questionHashes": [
         {
           "id": "h6-2027-04-28-math-064-r2-q1",
@@ -16891,9 +16936,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "199f3dd58dbb",
-      "questionsHash": "0402277ac3b8334fe6acff7e03b1d56699d1cd5d5537f615ae3298e3844d6ceb",
-      "manifestHash": "ad33183487ce631e0d8240a7fc68688ca168da9a51f9c33813e5d9b06d6472d5",
-      "reviewHash": "cd1576c6cb9abe48c69f569fe3ed2b651865663d42bb8cb55ef7f8641033c2d2",
+      "questionsHash": "3e81f15ec2d409f43cf5df45711bb4c7a00779ba87507379decffaf4143c6bf0",
+      "manifestHash": "81f8f37d833543d86061192a4f96866842bcf67b4099b36aebdc92607d7bfdc4",
+      "reviewHash": "3fb74dafa4faed3ce7e037a8d8185601a726a6dcc947db3925dd5d86d9d50b36",
       "questionHashes": [
         {
           "id": "h6-2027-04-30-os-keep-w17-q1",
@@ -16936,9 +16981,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "32407faf4345",
-      "questionsHash": "a2a60520103008f47de77f1d76e30483d3d24c39f37a94a86142898d281d9766",
-      "manifestHash": "56bd4631f0f4795a979680db580b38629fa3e0fa05bcda5fd2967ccf0ee78c70",
-      "reviewHash": "b60a4d14cc181ea510dd2449a2b94b3f834c87f6f2a6d6ae811704a71394f1c0",
+      "questionsHash": "6c7a91ec9544c3ae5ac44468e5749a1d45bab3713f3dab84b95563982048996e",
+      "manifestHash": "da0eb1a936638d09bb455810c17e3915f13bc0ba5f1c0c5ce299f6c130e2b94d",
+      "reviewHash": "6a0cf851d4e6d89d640ae59a3f700f4c352102e8202e594c837dc92aba138d48",
       "questionHashes": [
         {
           "id": "h6-2027-05-01-net-keep-w17-q1",
@@ -16981,9 +17026,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "b9b48cae236e",
-      "questionsHash": "e7428a825ffaed87934b7176d462d16a89d4be0935156abd8cfefe7752ec22c5",
-      "manifestHash": "787ddc43c3138022a8b24d4078ce59b6198ef79d91a17bee72da11c8d765a105",
-      "reviewHash": "e0518863c1a6dfcaa8edc2fb642a04a04e94bbea4f58b8d7f4cba7ab54841d83",
+      "questionsHash": "b78d613442916c3e4b4598e1f4a1b007b38bb8bb0e218082647ac7b4d84a6ceb",
+      "manifestHash": "950aaeeff290fe64a43f83f1ee1e53c55a86480562bc7e7d97a5a37ff1659ab3",
+      "reviewHash": "307af41d20a77c3c3858c9ce861147fcc38fb6a5d546b78d6acc486454ddd20a",
       "questionHashes": [
         {
           "id": "h6-2027-05-02-math-010-r2-q1",
@@ -17071,9 +17116,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "016eb2e8a9be",
-      "questionsHash": "4cde6d0f7541835630f322d8d570e77018536275811c6461e544fbad6f5b2716",
-      "manifestHash": "3de3926d9d5760f89d86a5276aa31286ca07592acce3ebae4b220b717e448394",
-      "reviewHash": "14322ac5799c36fd047e9505ceb7473a8832afeaf097aae5360e9368cada3a47",
+      "questionsHash": "5a169f3b0daa68f0f7fe57cf8ea270e310c4febcfcf7b318e05e737fe5405727",
+      "manifestHash": "57f015316f18d00838f9dc67d1dd27c79dafc6c03efcb8e9a27db148cea2f47d",
+      "reviewHash": "63ba15bfe7f669d218e4af93f118fdb2db852c97f6e0f49bb875de36b8a750b3",
       "questionHashes": [
         {
           "id": "h6-2027-05-04-math-011-r2-q1",
@@ -17116,9 +17161,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "a05210405e6c",
-      "questionsHash": "b0e05bb9db515a52c2341ef5dd5fa9f7b99675d19accd94b65753614df2265cb",
-      "manifestHash": "526242d29db40a11fd5c18ad9c42ce3d1188cdd1d7788123a85e75bae3a03df4",
-      "reviewHash": "0d03ce8f15153bbd782610147059316200ba2bc758ddaafa4441f0522faa791a",
+      "questionsHash": "78e98bc7ec93c1c15b8e0a77dfd932cc4d370c01162ef413bc693d7f43488290",
+      "manifestHash": "f8f486fa071334c367dece8f977f1edd3dff85506420dffd3837e41c241b1c3e",
+      "reviewHash": "ca142e4e0d726c47a77f5874d2122f202138cd1ccbc81ceb6046366d56deb2f5",
       "questionHashes": [
         {
           "id": "h6-2027-05-05-math-055-r2-q1",
@@ -17162,8 +17207,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "7ce69e70abb7",
       "questionsHash": "ead1570ef4ee9cb38465b6acf71c40bcbc34ba488bd95b56235b01d1e2c01b38",
-      "manifestHash": "7a526c6bb94e4723c714f26d391c0f900141e3156e6f819b9d8424e74ab83f90",
-      "reviewHash": "1794834a57bbc53cfae3a78cdd8b18dbd87981a1c444867b866b29420a112996",
+      "manifestHash": "9977e671c27b4e659e6bee20d40987d305df576f22bfcb0b8b282d6d78c2f49c",
+      "reviewHash": "1208ee32363a31735b20288c30ac9c02ecacd80ea2c4d494457021d75fde8112",
       "questionHashes": [
         {
           "id": "h6-2027-05-06-math-065-r2-q1",
@@ -17251,9 +17296,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "957dbd0099e6",
-      "questionsHash": "bdd72924c684b4d173e21132b3bc7cd7b36f3ba0bb64ae0a6c052228a74ba0fa",
-      "manifestHash": "f791e424550e05ef39d3bd3d3fe4d748d4a8a228e5997515eaa07027d1c08a86",
-      "reviewHash": "9f9b1982ab9a578fa1399e03a7857e18a42607e348714c20dbbbc9ea2eba6fcf",
+      "questionsHash": "c2afb8e8cafa850545ba6fa95e690d87e2cf96c33858f89f325621e4096a7ebd",
+      "manifestHash": "61024c3dc94bda00374f4b92785e99748a92551c7e37dcf1a37805e043ed6069",
+      "reviewHash": "2f6c5197286dde93fd7b1cbc49eb377ccd18064825cb572b39dd414bf74a93a9",
       "questionHashes": [
         {
           "id": "h6-2027-05-08-math-066-r2-q1",
@@ -17297,8 +17342,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "d439c6d46f15",
       "questionsHash": "a0f928448c49af079d81fcfc907a034ad3f0e8d752e943bc34fe52057a08f6e8",
-      "manifestHash": "8918400d8e080c949abf84cf141c2b421ed64e8c216fa7ba910975ebf664c9dc",
-      "reviewHash": "ed74f76a8e4e700dd3162664c50b97d5bb31a00353d8181aabe576fcef810e6e",
+      "manifestHash": "0d8e4a99af04b3a796422ed582f1ff7c3e7d1460785b812d91eba5ebef218c62",
+      "reviewHash": "1434532707781554233b4b990c6042d2f5376f1dc9d40e1c88be120836cd4f17",
       "questionHashes": [
         {
           "id": "h6-2027-05-09-net-keep-w18-q1",
@@ -17476,9 +17521,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "3c2092608ce0",
-      "questionsHash": "b7f79e6d4875a399cbccb34d128337357993e3ba7c245c80c478e9dd563a645b",
+      "questionsHash": "92d16c6f70de4deb083e7620cac4ecf8414c90f71f219127b592214376a12a57",
       "manifestHash": "5d1e83d192db8ebfbebea5d10b2f0bb5a2b1dfe4658154a68e0226afd418d6e2",
-      "reviewHash": "d2bbf070c755be4239767c845aa50a3d40371f883c1ae70b502eb9fc451cc757",
+      "reviewHash": "e585aa5c8d874e2a86b9511624f235458ae3a26e927bba650a08079ef4e2da44",
       "questionHashes": [
         {
           "id": "h6-2027-05-13-cs-093-r2-q1",
@@ -17521,9 +17566,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "62d1232a22d1",
-      "questionsHash": "503ee590ed53e576ff8f31193090693c78a6ad232c6401a5b6b1ba4613aca871",
-      "manifestHash": "6543f534dbedffeb21550bc3962e5b5a4a5bfd2502e73157dd5b89a9bbc41893",
-      "reviewHash": "f19256a88c0e0ab2d9647b00e3fd8c99402b8c325f7606a71f012ef89750a918",
+      "questionsHash": "d31e076eaa58f10eb44b00846cbb36604ddb66d4ae0b6f2eb9709428cf97257e",
+      "manifestHash": "ee3dcbd00cbec2f1ecceef3702d580fd6fd83fe9c8efd4cb5b6885e4b969f88e",
+      "reviewHash": "6a2981ca7f28364e32758ff77bf0e8348c16673f024c77c4274b133185b6a743",
       "questionHashes": [
         {
           "id": "h6-2027-05-14-os-keep-w19-q1",
@@ -17566,8 +17611,8 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "16bb98ff2aec",
-      "questionsHash": "96890be85a43d620671790cb459c27891ea160a3177fa9f25d8318f1d50bd1b9",
-      "manifestHash": "a09a8e24110cf1adb064d51375e68db518ac400b2466b336a136eed18676d280",
+      "questionsHash": "3f23b597bc03f749f253cb988fab71c17fbdbed762e8fa2845d84041b2d94603",
+      "manifestHash": "56b586eb51bbcc24d905944c5b0f2ae562ed53b7a204fd68306189b8db673775",
       "reviewHash": "dcf67de2c9e4e6a1aee4a47c9b3756c599ca4d97c3bfd3a87d6579edca2309cb",
       "questionHashes": [
         {
@@ -17611,7 +17656,7 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "5d9b1b232b5c",
-      "questionsHash": "c926206586b5efbd01bacd98c3a6e1f865afadb2ae80f34fee17a4bc0f2302fe",
+      "questionsHash": "74536e9b1a7305ed7859ce6f73f8e7fe11f19fa04b924aaf5b6b6b814c87d438",
       "manifestHash": "ed8e8dc539ebebed7f8dabde8574c07af8e392da1e15264f7637d1c731425cc2",
       "reviewHash": "1035a53504a16ed066df648b589aa5dd492064fefe223fa458a1daca58db2656",
       "questionHashes": [
@@ -17656,9 +17701,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "4e3b17da615f",
-      "questionsHash": "a5523e2a760eb0b6230571ee979565f8bfedf397a8313fbc93c82d28864f3267",
-      "manifestHash": "eec4677825332e8921fb568c155e538003a97d0855d3514d5ac3ea0892d92f30",
-      "reviewHash": "bc139fbf5395d171ada6ef9a666cbfb3336f12ee45407dbee0ac9da4ce006e44",
+      "questionsHash": "9696857294b0574d3b7477a8284b1ff8c4cdf83caaf1a9215090e233c9b5ca45",
+      "manifestHash": "3e1654ab87a3c9f0a82e0c38ea9207195de9808b1f2a5c4ff6a007e4d8985a5e",
+      "reviewHash": "d9386cc35429ce4a6a64eb6c6fedd32b928f806bcbb177b962b03336cdb2d8b0",
       "questionHashes": [
         {
           "id": "h6-2027-05-17-math-056-r2-q1",
@@ -17701,9 +17746,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "44adb6245a1e",
-      "questionsHash": "c565049c0936cbd8c76d93b66b71ad279a2445df6e0dfd4fd71740e8b67cae85",
-      "manifestHash": "dccd716dc74415912d7c1ace5a96b03a09a1760e2553b60c84d883b80f597c70",
-      "reviewHash": "58c0e69dbdd8c4cb43c94e0cee711dc889c548f69e91b5460576d03bfd6a6cf1",
+      "questionsHash": "962a01d8dad1177541e0c9feb2a86bbf78aa2e98cbea2b4e37cdc86d21241bf7",
+      "manifestHash": "e1662c0e7817c58c4c9fcae4532cc411bfb383612b71fede9bd22ecc181b9fb6",
+      "reviewHash": "2da687eaaa92de67f22c3c97a129d574a1328bd14ba9cc69bb7e0f115ed8f328",
       "questionHashes": [
         {
           "id": "h6-2027-05-18-probability-keep-w20-q1",
@@ -17791,9 +17836,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "c65e404cf2e8",
-      "questionsHash": "83d441f40542d026a064a410577e9bf820aa695f1bddfe0240419fa027fa179a",
+      "questionsHash": "e07fc435dad31b83c96659caedbeb4c3eddafc6ed9952d7b286bafadb1686d82",
       "manifestHash": "ca9ac1e9229d9d3c3a34c0b427ceaa528f12e1f6ea38672d719bb529afd7d075",
-      "reviewHash": "74912b31e3368cd736fb556361f997d4dbdd1940c89a92951c9a0e6069481707",
+      "reviewHash": "6f4dd7809806db321cfc3032cf5005a077bdc144f8ec1bc4acfad4fabc3c6814",
       "questionHashes": [
         {
           "id": "h6-2027-05-20-english-vocab-keep-w20-q1",
@@ -17836,9 +17881,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "5c39759de7ee",
-      "questionsHash": "c27db20160c985bf741180377bf6db5387bb64912e3e837a97fa6fb93c6e3a1e",
-      "manifestHash": "f32e76ddc9c38f82c928aaac201e5b920c16bc9416cb9943ad85170777dfb98a",
-      "reviewHash": "4c101d32f04237196d4c87e60ba03bd5a4da1265d42bacdfcf8a74c48103c877",
+      "questionsHash": "8286cce9d522e1a549e6476e2cb704718d6311970809851d70e678311d007278",
+      "manifestHash": "26daf48437daa67029def1fb36a47839018b701fff91d6d44440f305d7858394",
+      "reviewHash": "b5e4e2abad5fb1212f677656eb55ba1c45702b780e978868d2b5675b0415d69b",
       "questionHashes": [
         {
           "id": "h6-2027-05-21-os-keep-w20-q1",
@@ -17881,9 +17926,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "4096b58eb0d0",
-      "questionsHash": "69c14f4172c5bd8719245d0a959ece06772b9364d8ae675652da30423dd413a2",
-      "manifestHash": "1f7f6bd017e1eb5363a8c4a45a0887c650d04e60f23084bd504af09de55a7038",
-      "reviewHash": "4a6be6690b32ac7810931d1ea8a64c36cf0add112be0654187fd5744308ce9b2",
+      "questionsHash": "cb0394e20cdaca900d0abf255aafe2044f7202754f2f288ea31e4c230459c625",
+      "manifestHash": "3ac1b5db2343cbf385a0b8bbb36345bbbcee6bcd7d6e67516964f43077cb79a0",
+      "reviewHash": "6e49b8fc2112eea628ef93b6d30c99a722f51aae73cfd172093566ba34e8770d",
       "questionHashes": [
         {
           "id": "h6-2027-05-22-math-013-r2-q1",
@@ -17927,8 +17972,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "e91724f9dac7",
       "questionsHash": "a1a5f87402cfcb61f871450417827074d1e220cfa2fd516fc41071f3968e6a48",
-      "manifestHash": "48c89adf160af2a09d9c3e930e442a2d3f7d2b7ee557823912f0d1bca6380ffc",
-      "reviewHash": "6c134578e8a46d3c6fab38b2ca6995b7f9e9471426a82adff0bc9db4165f49fc",
+      "manifestHash": "0a376e414a16b5f03f3570c44f65a3a589bd7dd6a2fb23aed4ef26566eae38bf",
+      "reviewHash": "90543be850d6cff62457e23dba5c788f94fac16c9ab99589079d3e2971e6d4f9",
       "questionHashes": [
         {
           "id": "h6-2027-05-23-linear-keep-w20-q1",
@@ -17971,9 +18016,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "34c061159d8e",
-      "questionsHash": "68f73038a97b19272c7288410d8ff50783a8d4b9126cecd72a647d5a4c57b430",
-      "manifestHash": "f3896da034c9712fc1cfa84a28d10a9f847f316865488a96e80199286e34ea0f",
-      "reviewHash": "8798069d325fca77eff5e4683ae924ad098bb71dc4a3d3fbd7ba87a339b5328b",
+      "questionsHash": "c59e2c00ab2913fe268be68b46b09093f7b9a1df3a5369c06d34ac55074c0a7e",
+      "manifestHash": "ba179fbbae007c0284be69af48a05fbe1b264d7cceefb07bb717e71d9e2bafc2",
+      "reviewHash": "1c286f309c462e430408e45d9765607383266e230f958dcb2ec14add667226d3",
       "questionHashes": [
         {
           "id": "h6-2027-05-24-english-vocab-keep-w21-q1",
@@ -18017,7 +18062,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "c50a87e5d910",
       "questionsHash": "188a8037a70d28f39d1fc67f3e28f37a82e3c98358f58e0ca4c6c68247056b8f",
-      "manifestHash": "a6ffb24318aa4153774b7aa425f561a6ab5ea6e06dcdb8d387a05adc4d2bf917",
+      "manifestHash": "2d03376faabc087f34f1afbf3dd39a4ddf70b45534f0fa9b0ce18a6b7c5aebe3",
       "reviewHash": "5e92971f14add10dfbbf8b68d4bc328100c90dd1b2a8b87f27acc8ff27d6b267",
       "questionHashes": [
         {
@@ -18061,9 +18106,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "d8631e0669ef",
-      "questionsHash": "0f5540373072d7b7ed63f8fcc3cc8a563dd539c2329286f8e1e9a7f73bf22b8d",
-      "manifestHash": "5bc61d1486cd1ea78eeb88b5334a837a11cc32476009f5afd719f67841417847",
-      "reviewHash": "9fa489cca011e6d78f0b03c9cdf0b0e84c3a57485376c3ba4d8100013bc0dd54",
+      "questionsHash": "9e502a144e62a5df69762ea1e68a0263ac878ff6322c53197abbf93bed31222e",
+      "manifestHash": "907b173b71f520c63e63ca6a5681a0b75cb9bcb630fe102afddab00aef19af76",
+      "reviewHash": "609b1e4439c1fab61b160e72f142174dbbaffc4541c6f02eb3bb2fa352e3defa",
       "questionHashes": [
         {
           "id": "h6-2027-05-26-cs-094-r2-q1",
@@ -18106,9 +18151,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "a41ef8a86ea0",
-      "questionsHash": "32a2da23cd1905481e5a35327380c503e313cf7fd2f7b66a74cf18eb54bfb42d",
+      "questionsHash": "b54b0ab649e44319e4417cd0868fcd042df201dfeb89169f2c67b0d776c895c2",
       "manifestHash": "0ceafe38dcc40de20182e519178dc8e3090ead2d3dfb9ddcb4599164ef5c1052",
-      "reviewHash": "f984c86e6e0d8c4a055d0648f54a63ffd8ab279b60cf4f99631a44a263aac6c4",
+      "reviewHash": "b51bb0e09e2fa3ac8e7e798ea4acb4bc7815065ea4b25e968e05c7c155c6d916",
       "questionHashes": [
         {
           "id": "h6-2027-05-27-os-keep-w21-q1",
@@ -18151,9 +18196,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "00146224e6fa",
-      "questionsHash": "4bd78613f067ab1e0b05c58de9a5f7e8db26540eceebc280c21da144a0efdc2c",
-      "manifestHash": "7e67161ba7656314958623f83753ad6f9b6eac5f3f8a8df3662e422a136a4c8c",
-      "reviewHash": "c1e2b0ec30a6fd69d7d7f29244c07e91376cc4a1c8055733ea163c020f72f740",
+      "questionsHash": "b55ba35bf616f2b627028e45ecd4f248feae201f9da085f615269fa03d21341d",
+      "manifestHash": "48b7f08c5064cbff9a003c3ea054a2f582a8d2a68fb22a7d3078baa22b5ada59",
+      "reviewHash": "f17491b1c543c857dda934383b23e912da52d6b73c9010fcc8656a55a460120e",
       "questionHashes": [
         {
           "id": "h6-2027-05-28-cpp-keep-w21-q1",
@@ -18197,8 +18242,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "ace8860bf434",
       "questionsHash": "323d9ce6f0249441e8a8b816c40ecb0c21bdf8018f62308cc035c25a9f9f6de0",
-      "manifestHash": "c41d430e740beeeba64bbb22961f13880a4ec088159d07222581a15735f110bb",
-      "reviewHash": "fb1c4fd3ee8077a468149388b134fc83a68d70a563e2a8dd32ea1b05673035ef",
+      "manifestHash": "1689784cdb7f0bc607369a474b4b98a7fe7d6e691e034744ee0aa99c931c93fa",
+      "reviewHash": "ca53a8f6d834987260a0bb34654ecb11304c7012f94c76e2e5f5396a39d58c01",
       "questionHashes": [
         {
           "id": "h6-2027-05-29-linear-keep-w21-q1",
@@ -18286,9 +18331,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "d6ae93062c57",
-      "questionsHash": "2e5e8a77e03c2ef60da59e288c86dce87a43c0a4560bad1fac6d4c30a947833f",
-      "manifestHash": "4d24c49293ac1b45b748dca835b210ec5e52adbf92ae36c544281fae66f7cf9c",
-      "reviewHash": "419bee7748f421f9990aba8ae0daaa04a81db38e8853655a64e03f061ec7583f",
+      "questionsHash": "a25eaeef23d8debbc0e180ec68486fab69836e6ce55b5fd609632a3030faa381",
+      "manifestHash": "cf01be4ad6920eb34e7681138ceed6f3c76411a6ebb8f729927f16730c6f2546",
+      "reviewHash": "19ab91324d22b5da5c5729e6444b25331cb8c14822adf8666fe9c30937097036",
       "questionHashes": [
         {
           "id": "h6-2027-05-31-cs-095-r2-q1",
@@ -18378,7 +18423,7 @@
       "sourceFingerprint": "6ae7fa9ca0b7",
       "questionsHash": "437b09b80eadc7ffd39163a963f24c25aafff4c582b78ad3c07da8e3b4aaa81c",
       "manifestHash": "74610559b6a204dd9d44a887eb35b1e3c65152f01800bf488c3abec6f75ab312",
-      "reviewHash": "6c7cac2af7dc768b72ea5c32cc6cffe3b0534ef2ef697a9c7e98167b09e4ebf0",
+      "reviewHash": "38be64e0ac0271e07e6e190f99f8da256fabfabb401e8e1d5775a5bf03d20251",
       "questionHashes": [
         {
           "id": "h6-2027-06-02-probability-keep-w22-q1",
@@ -18421,9 +18466,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "7cb043bb122e",
-      "questionsHash": "09b6cb129fdc9d88bbbdb100cf53e952a1609a05d36aaa94b2fe12b4b335ac58",
+      "questionsHash": "348408adaf423f52b4ae9f695f2d22c068a379eda601e4e2aa3ae62969686303",
       "manifestHash": "919b5c9525bdc23479abe59a803cfbf0f11ecbe2bbc911cf1375b061342d598a",
-      "reviewHash": "e7ea1c434920c5e376fba37d30119ddb34c5dc61abacc966198105e3e0d514af",
+      "reviewHash": "7f4e94bd08bb6e93040c7c41ead071609b6530e7249ec359400731a8ea905b98",
       "questionHashes": [
         {
           "id": "h6-2027-06-03-cs-096-r2-q1",
@@ -18468,7 +18513,7 @@
       "sourceFingerprint": "675b7fb6d76e",
       "questionsHash": "be9e12624580feb8a346bd312c949c9d08be2e5b91c3033f633d3036afc662a2",
       "manifestHash": "ccdf6add53b131947f851038302f3c55fad40e475ba4ea7cb85f0a676cefe488",
-      "reviewHash": "afa9600fb4b5821181c7863ca9182730966f2657cb05cc7e97813c99b8db3b09",
+      "reviewHash": "e0026bffb072bda79bc3fe429af2b70d63e7902853bce048399c077d797d792d",
       "questionHashes": [
         {
           "id": "h6-2027-06-04-cpp-keep-w22-q1",
@@ -18558,7 +18603,7 @@
       "sourceFingerprint": "dd363ecac7c0",
       "questionsHash": "657ece02d58441db6978c63916c2c662e7e577302fde521280f97f05b51f6687",
       "manifestHash": "bcdb9700f47aaa3dcfcba399f211efaddfa9ab83b6b7bd2973defbc61ad5e198",
-      "reviewHash": "21498793b2f7b0ffd1262358fee5a96d068a5743e6e4257bad80ca1e28d1e916",
+      "reviewHash": "d2f800373097a6a28a9004bfa123032035dfe6855b2e43954ab5aa8a25b3bbd6",
       "questionHashes": [
         {
           "id": "h6-2027-06-06-net-keep-w22-q1",
@@ -18601,9 +18646,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "d2dd62f5a4e8",
-      "questionsHash": "fe416d06a22e58bf7db106780127a9e6f7ef79fa69dc4bc02b1e9b4e00510818",
-      "manifestHash": "097176fb21c5cb868f399caacc9df1341d065e1f007fa7f92417cc499e800381",
-      "reviewHash": "d43433272c1ecf2d8ca4928f0a7ced80c5e3dfe2fcc10e4a61aea103089d6bd8",
+      "questionsHash": "8b0987860ddd0a7fb3745a68f529e7a9caa4b8305c01adaa9ca4de30ed15fbb2",
+      "manifestHash": "c5a0f78eb292c04bd1cdc49a7be93a9b070efe4a6612809523c6da6901182b80",
+      "reviewHash": "d45c2a8c530f7299aa0cd13b6526bd9ed389cfdf0d07a63fae52001612f10bcb",
       "questionHashes": [
         {
           "id": "h6-2027-06-07-probability-keep-w23-q1",
@@ -18648,7 +18693,7 @@
       "sourceFingerprint": "9dffc0423556",
       "questionsHash": "16c13fb7934510b1ece8249c9dfbea282a8170e03f68992f3eb1056b53fcd34c",
       "manifestHash": "9ca7223fb36767daf2fdca6e943c4f246eb896324aa82644b57a18bb9bbb7106",
-      "reviewHash": "e39f5ef3bd6bef621cd0f23f6a8d6dff5c80b2dbbbd91a344352bc38b9e1bbc6",
+      "reviewHash": "264e8e7dfb081d8e1cbc900ab6de7fe90c6acff0673954c5108f100bc09e2ea9",
       "questionHashes": [
         {
           "id": "h6-2027-06-08-english-reading-keep-w23-q1",
@@ -18736,7 +18781,7 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "3fb2769245a7",
-      "questionsHash": "180b146de91ce53a1fac8c69e494da899fdddb39a587a30b9deb5b4ae9f6ee28",
+      "questionsHash": "de2b599377dc4fed00ba22db871f91d1891ec2bb5e9655fa37185a27da698d01",
       "manifestHash": "2dd07165162bc5acf47637633a4faf16e8358fedaf9a3124b0ae5c1104dca544",
       "reviewHash": "037c4a807d38e5f720e823fbedf78c3f7d4ad592c009714e98fb7e482e3854ff",
       "questionHashes": [
@@ -18781,9 +18826,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "2b0c32e48511",
-      "questionsHash": "332b2390983a49dc19566456d86f2d500dda6773ac0a61d886cdb4e960cae157",
-      "manifestHash": "de5cfe7910eb8d2391c540b2cea9dbace6cd2572ee06862ccda77759cadb3c0c",
-      "reviewHash": "3c89600846a4b81f78a54a4b2c3b135b55817bcefab5777ae7e61c24eeb5e50a",
+      "questionsHash": "c12fe240142e3b3b84c71eeef16b11194860c1097ebf838c51a68ae1a4d480be",
+      "manifestHash": "d7bb44e09711cf69fe1068579bdacc0498d0057fc6941c0b47a50f7a25ed9007",
+      "reviewHash": "bc99ebd7a61b8b0b910c8d4575d228a567fbc661220d010a1c281c6394e50599",
       "questionHashes": [
         {
           "id": "h6-2027-06-11-net-keep-w23-q1",
@@ -18827,7 +18872,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "4b59b90e1fbe",
       "questionsHash": "b82adc9dbb3594e087041f322cc0be3f158e46a175ef1b6d4415ca728f56068a",
-      "manifestHash": "87b0ba5efae1ae4eb87e2745c2ca0d4d2cc62de5400522c1329263f87a4c534f",
+      "manifestHash": "5de9c9ebf5a21cba9727f503f2ad21117e754ffdcf5fedd8594508070d377721",
       "reviewHash": "239301310e7d0207cf805eb91d51e204cf894348856bfc7dae297ab61764043f",
       "questionHashes": [
         {
@@ -18873,7 +18918,7 @@
       "sourceFingerprint": "c8adb441cb4c",
       "questionsHash": "01f569aa22c1a7383a954976819695abb559c8a11f5bea15c9b414010c7b187c",
       "manifestHash": "905f4b00623abb8a7af04472d1bea6f65ba7d7c7e4a29c44d944f88be5d456b9",
-      "reviewHash": "34cb56da43744b7cc2863a3cf7e0d333cb8c949aa3aad8a4fd4a8985f870ccfb",
+      "reviewHash": "bf358b803c460f2dbfb647f96c9bea45fdb9c052799dbd78cfdf507b36e42323",
       "questionHashes": [
         {
           "id": "h6-2027-06-13-cpp-keep-w23-q1",
@@ -18918,7 +18963,7 @@
       "sourceFingerprint": "3aea75ad7703",
       "questionsHash": "55e8aeda45d1cd1b4492ceb76e0268c9d199a229664b30b86342d3f8789c161a",
       "manifestHash": "6ed495dca189202d4ab3e41daa186ff0008813d3dd3c6c105dc670b243a2a73d",
-      "reviewHash": "5a510718711debee7d9e690b2a887f320e685f14633c63705e36820dc3e5eea9",
+      "reviewHash": "b733f827c2d945aad517385104b9619f61b73778134ec90d36bf9f94aa094de6",
       "questionHashes": [
         {
           "id": "h6-2027-06-14-english-reading-keep-w24-q1",
@@ -19006,9 +19051,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "1acc8ef14bce",
-      "questionsHash": "c6de1d547c062d36570e4b797ff81c4ece4ba249dcea54970a599ad3322dbeaf",
-      "manifestHash": "044fe806978f00927e9ae4cf068b890b35a31432b8f23b91d05e6ae93208aee6",
-      "reviewHash": "306ca3cf66c9b14b2725a4fc10d7bd5c4de330c39d62c1df1c4e19dcf332a7cb",
+      "questionsHash": "49c3d0417213ef5bbed44b8f84bab68c5830f539d672e085d349570c54468b5b",
+      "manifestHash": "afc57bcebd31605c4b3dbefd80d5a429aa548ffb96c46536394531c56ae50ddb",
+      "reviewHash": "96234273c44fed8f6f7f432702d162822929bd9b385d4fb028a90908b96525f0",
       "questionHashes": [
         {
           "id": "h6-2027-06-16-linear-keep-w24-q1",
@@ -19051,9 +19096,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "69703f32e1b8",
-      "questionsHash": "3708ba187b19ba94ab4945b583ada8771e18b2f857ac377de7786451b0d033b2",
-      "manifestHash": "3fde4d5ac44567e920edc25c421aeabee8db93fbcebc3bef48e2516cf9b6f485",
-      "reviewHash": "c48fe5e5ba0ab7d7747ce8d83643bab725288e31d9f00b97fb4d48c8c4a18b31",
+      "questionsHash": "87a01a0df91ea425f5c42fd6f95a22f0b74cd47cfba077c61740216e449c809c",
+      "manifestHash": "1c8d3f7ee8a5625e8530e5638a222dd082103360dcec6bd9ca8bf071ecfc3176",
+      "reviewHash": "d06ceebbf0589f3fdcec7b537b3f63c4a359c9f7bfb908ff690b3432172b9514",
       "questionHashes": [
         {
           "id": "h6-2027-06-17-ds-keep-w24-q1",
@@ -19097,8 +19142,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "d18ce90aead9",
       "questionsHash": "d12de1b036657e3868660f386ff6fd2efa94a8cd63b83baf32a0cd1b59f5e5e9",
-      "manifestHash": "1b7c362a2733f7bb5e834ff4d0f4fc84d20114f37ac157558a159f71c1dae635",
-      "reviewHash": "63f7e426f1ea6cf26b5331504667bca3af6839efb3f26ba6b246207a65af50ae",
+      "manifestHash": "68816f03ad2ebf0fe07e49b79c283c6959f9d894984874f8b4484ea694851eed",
+      "reviewHash": "ebced195db4f552d2185afafc4613c04ccb97cbf4ce1a219a1aff263d049c626",
       "questionHashes": [
         {
           "id": "h6-2027-06-18-net-keep-w24-q1",
@@ -19141,9 +19186,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "c45da578f630",
-      "questionsHash": "59d7df42056c96cff483bc88295f9738ac728d89d31528abaab847973f8d542b",
-      "manifestHash": "29b06e021ca14f0f9d0164fed4624f668f666decaf636db147a3319d4e0cea7b",
-      "reviewHash": "77b79deeeb9d7c087426a1172f5a9670aee3b6740dc51c63b6442eeb2b83492d",
+      "questionsHash": "7151006fa39fd05a5d01ffcd5d8b2d5ff73555282f0c3cdbb16486fc06e169cc",
+      "manifestHash": "afb649020555bd73859b57ff688da6c26de28aa4d7724c6f6b7ae517dbe89195",
+      "reviewHash": "174281d962986448bfd0438dd437159f8339d5283bab8013eb0f555d51dd599e",
       "questionHashes": [
         {
           "id": "h6-2027-06-19-english-vocab-keep-w24-q1",
@@ -19186,9 +19231,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "3917f995d2ce",
-      "questionsHash": "8b2de945031711cf915c86c66a3f5346320dc0098cd557c6b8edf8fc0f949168",
-      "manifestHash": "fd310ffff33626b0825a0b63e7a39774f11882a471da760775332aae124f8ac6",
-      "reviewHash": "2362912ec3e20298170f0b396b9b5bdb06a74f4feb52808648caec81bba1e043",
+      "questionsHash": "a0084c237206785a9b4d84304e32812384880065af06989974d1eb60245dee31",
+      "manifestHash": "787584833c89d4600ecba25edc1f1ae43cb628b595f3c6a62e022e1a3c018965",
+      "reviewHash": "630f6efd86d976736e512f2bad75f597b5a45ade192568fa1a140ead949ced09",
       "questionHashes": [
         {
           "id": "h6-2027-06-20-probability-keep-w24-q1",
@@ -19231,7 +19276,7 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "4f9875d9b920",
-      "questionsHash": "d4c5bd5de6b8408f42f1dc3da29a24409b45d2c223a7c1c6eb3b9c11524073bd",
+      "questionsHash": "dc0d5aceef1a8b952ef0fd28e5e9bb8a32c2e02f6e7921e8568cbb21525cfe06",
       "manifestHash": "49b5bea3bd244a584b8491c8f9bebf468a02354c823cd96a679f0c8e077558c5",
       "reviewHash": "82071aeb4d8dd1effb931396e3e860f1fbdd063a97afb3dbb7f6ad7702a7a9e7",
       "questionHashes": [
@@ -19276,9 +19321,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "ddf1419b9f0a",
-      "questionsHash": "9fe8124318627df83aed16c2a2161d728433b5f9c5bd00f5cd54f076e0dea98c",
-      "manifestHash": "6cb440fe50a7020afb02acdc69b6c8564ef156c12df869d91921f67b697ab92c",
-      "reviewHash": "375e3e0ed8dd1dd31e103bd5988a4399898a27f0fd1456ea6cd1c331a0a41982",
+      "questionsHash": "4246e7b38342da481779932997276342164521e76aa1699aa26a30eb1ae3266d",
+      "manifestHash": "70b7397c0dff57ebe3c70517c0b349fc1603549d42ee70c373869195a8b327a2",
+      "reviewHash": "08a0f78ef10ad5a2c18f2f4b2771393c4fd3a9722d47f2618117b1c2d7bc7c8f",
       "questionHashes": [
         {
           "id": "h6-2027-06-22-net-keep-w25-q1",
@@ -19321,9 +19366,9 @@
       "kind": "二轮",
       "scopeVersion": "v1",
       "sourceFingerprint": "2a37d32d631b",
-      "questionsHash": "03a1db352b846691e99275858544f4979efc7b9a0e1536d3082664b173066837",
-      "manifestHash": "4e44a1bb7689247b0857b85a5b6e56c565fa8b78fb2604f323656700fdf44045",
-      "reviewHash": "ade84abe54776bb0153da087223faf187dba8a5a8eeb1400a9dc9df6ca1769a2",
+      "questionsHash": "ac23c25bff3e3fea89444521c1885376d928bf473c99862e792c111ca0d35f3c",
+      "manifestHash": "8eeb90a35b84777525b648554c0642b1ea2f894ba6dd1317e7f88e91665f07f2",
+      "reviewHash": "63a56211259ca10039e0e0e144efd56afec707baf1c54ccc2c1f252492ef26a3",
       "questionHashes": [
         {
           "id": "h6-2027-06-23-math-014-r2-q1",
@@ -19366,9 +19411,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "f6ce4d75c8d6",
-      "questionsHash": "dc06a35447e4beff5764060dddd7716640f5685248d98298c1084a6a6241c68a",
-      "manifestHash": "16117035e613b49a51e8ba8737fa39c1f2cae955893adebe384e7bac15dbcacd",
-      "reviewHash": "52f03848d46876308a32a5a9a64d5479a0ec3a41d2d2aff65d222bfbc90b80ff",
+      "questionsHash": "648e75fa76643ef4a97230e126ca40a2fe72ac6a2c4f252766535d20b7a09f38",
+      "manifestHash": "da061c3d7816c3ff8137d2987ce080c81baf4e10e987c3356d4d937a92959d46",
+      "reviewHash": "2f66c11f387da35da6bda7cd090bbfb6f6eb43bee8fc603bd0bc5bb672d58508",
       "questionHashes": [
         {
           "id": "h6-2027-06-24-linear-keep-w25-q1",
@@ -19411,9 +19456,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "d63d7c14f3e4",
-      "questionsHash": "dbad4ee622ae6b7726bdf287fc2d845bfe9f0a76a4881176e3b6f16bf400dc5b",
-      "manifestHash": "2a401eb3341145f70f5e358a6fc4269d64ae1391b8ed896450cc189751b5bf7c",
-      "reviewHash": "71c26f8dd3bc1a8d296e68d3c965c01ced9ae020ab571c209bf0d4eaa128bbbd",
+      "questionsHash": "8c3a70dfb6eb98a7eae51313b912bb1c8f8ff31089268f5e44368d1afa87a2a7",
+      "manifestHash": "11dd16d5443551c89cc643ba88aad3247580b411cda2b174d56e70b14808fad4",
+      "reviewHash": "a6084368a9ba5b9da7356fc32f836d1f5d9b17559a79f9973e796e3c55c23a62",
       "questionHashes": [
         {
           "id": "h6-2027-06-25-english-vocab-keep-w25-q1",
@@ -19548,7 +19593,7 @@
       "sourceFingerprint": "6b306b56add9",
       "questionsHash": "c64e8d01b19521f44f5ae47a6b9de13f25a3ed8e906dce6b32c601e5e1368335",
       "manifestHash": "3d1b54081b2e184461e640a587bfc54bec37ba0d92e17d0bcf3c09c0584ab25e",
-      "reviewHash": "55e9bc1b403aba9a08e841c3bad8b5396930aec39adad6936768f636a102bd1a",
+      "reviewHash": "b619837aef4204383e8ad252d1650ecc0fe0e07eab29c216f10b13bf8016c85a",
       "questionHashes": [
         {
           "id": "h6-2027-06-28-co-keep-w26-q1",
@@ -19591,9 +19636,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "1ec9a7bbc396",
-      "questionsHash": "891b98e243282535b9ceabada8ace95bc4a5613c7d429bfa244b741b71dcfa49",
-      "manifestHash": "e2e9c3dec39be149d06eee3d04198017540bbb744baf14629f06587414d3087e",
-      "reviewHash": "74215ace9416f0d5a62ac1d2a942582f3df8b8ab665f78d12fdfc9e2f090d69a",
+      "questionsHash": "6fe483506b0419f4a58b1164bf6725b2c96dbcd56d0dbd44df5a1f76a1427fee",
+      "manifestHash": "f46779899b743c1543dd932cb2e9080c41e58f0b67c4030056ee5377cc726730",
+      "reviewHash": "ea79aa268f2b7c16d79e7eefbd63ae6b9128c08bd5c2dd4e8e7e4ee6cc56df0b",
       "questionHashes": [
         {
           "id": "h6-2027-06-29-probability-keep-w26-q1",
@@ -19636,9 +19681,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "a9fd5fd4bd81",
-      "questionsHash": "9e3287ce0378063d610e5f8b84d43555b91530e82b77b5563cad5ad053e52b29",
-      "manifestHash": "392e124e47670af105622b7f4eb881dc4453a4829be83dd9e1573e38fd5b179b",
-      "reviewHash": "184b59b1f443045dabd31df60b688f7f66acd8415351d268d43f6115f6e2e59e",
+      "questionsHash": "594a1336a09db0f0c5c3981c18beb003a6b09ffe8b38c5b58c146db5006576a9",
+      "manifestHash": "beadb616194aed45c62e46f17fb9c98f7351700f8d47b42f696bc437fe1d0510",
+      "reviewHash": "58a80a3c72a4717290137868620413cfdbec38d26b91582dc99b273ba356b4b2",
       "questionHashes": [
         {
           "id": "h6-2027-06-30-english-reading-keep-w26-q1",
@@ -19726,9 +19771,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "68421f7f131f",
-      "questionsHash": "9be8574c3b8c3c30445c1b9650bc4425eccc08ea550e18275e9271d0a4c7ac5c",
-      "manifestHash": "2d16a3ef9db4368213e8fa4a818c25c02cfd31b80949caacd3f26528a6a0680a",
-      "reviewHash": "381076de3d19440cd93685944c80c86d81ba8dfcb689a468d7c9c6864cda77b9",
+      "questionsHash": "923962c1021cf35943203bcc6308b183bc471d0c04a4cc75018b402da13850cd",
+      "manifestHash": "645ab5a5579cb177a4fd5e60300f6b3f8204d80694b8aa472bbd23ce5c48e086",
+      "reviewHash": "8301da3e68f79c6f568cebdc35f436fbf2eaa6139cfdac8b2638c8b6193c0b40",
       "questionHashes": [
         {
           "id": "h6-2027-07-01-politics-144-s0-q1",
@@ -19771,8 +19816,8 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "d73e5487bc66",
-      "questionsHash": "1d277bdbf36671f9b7602d9d190e38d766d1f43c2571fb2bf1d0e61e2ce237ab",
-      "manifestHash": "d1372444926d1680698722edf1bb33e59d2c5ed7e4cf9b354715d0557a9f3382",
+      "questionsHash": "af5103ec8511a08ee7c64ae0689bfa69f647923396a1f7aa4ab71889974144f1",
+      "manifestHash": "119053b62051ad12677d3b9fc33b2b57aa97e2dfc7c3219dc4fde48f6ce7d7e6",
       "reviewHash": "ca35d8a74ab61ed9a51e465dafa929c935f48d0bdd53b753f0785660b1d82739",
       "questionHashes": [
         {
@@ -19816,9 +19861,9 @@
       "kind": "基础",
       "scopeVersion": "v1",
       "sourceFingerprint": "64533a0a73d2",
-      "questionsHash": "823a7a9e10ed4fc20529ecfbe1c222b508f3751fe053a994ed7a3d63c9fb3b79",
-      "manifestHash": "733765cf1f0a40ec427439385c9654212554740da84467883df68a3f1bddc4eb",
-      "reviewHash": "4dd91f3bab76404aafd514980b9e5b1fd04a19a5e7a0cbfb227b04ca7cd668ae",
+      "questionsHash": "92dfe1c87c2088001ea4eea29021f7a021198c6533a22f2a0b160953f253fcd8",
+      "manifestHash": "18e5debbedc230105c3fe196601d125b851a3972a0376806aed0e53f1b0f6778",
+      "reviewHash": "d752dd9703102d208a528b40b201d824888fd4a7963f0d4a1137cb5689477252",
       "questionHashes": [
         {
           "id": "h6-2027-07-02-politics-145-s0-q1",
@@ -19863,7 +19908,7 @@
       "sourceFingerprint": "9d2e93aaddb5",
       "questionsHash": "dd482b037348f112671890342eda045bf4c3b379104c6285189cc15f78755294",
       "manifestHash": "317aeae784521ed3bd4a890a596001123eb7d65f099f8f45846f1ee37f1c91f5",
-      "reviewHash": "eae95a7245e417b77f8bc0c1938ba9db0d6c705ba6bcd03d9f4e99ea0ba3e25a",
+      "reviewHash": "105999d21753982b27877c8d39bd273531051f26d47ccb6bb669afb0766b726d",
       "questionHashes": [
         {
           "id": "h6-2027-07-03-ds-keep-w26-q1",
@@ -20043,7 +20088,7 @@
       "sourceFingerprint": "80cf6a56259c",
       "questionsHash": "c7b5a86c06c749f9e56eb0b71a46637ab748f2687a5f976c1a534076b0e18f22",
       "manifestHash": "8aca32cc127e5f83b4d5c1d9f37abf379511e18b1079d25969398cffa3c87f3d",
-      "reviewHash": "73c7c9830d928d78da3a3cc453a1a0a5a96bcf86c1d7117f4a043b4a94eb7b63",
+      "reviewHash": "742277d7bf50d0e149b2bdfbe1f1688cf7e12ae600308404d71c78835ac5bd07",
       "questionHashes": [
         {
           "id": "h6-2027-07-05-math-015-r2-q1",
@@ -20131,9 +20176,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "be56ce22c900",
-      "questionsHash": "77b950df71c64e67179f500ec921f72b811907b42cb4aff8e93fb4d0af321baa",
-      "manifestHash": "ade15fe82a369d111d4aa734918ab671bc67594fb01f7e096d88727b05a732e3",
-      "reviewHash": "bbdddd29b619a04c06d60da975cf7f12ada98cde285bbd5f2a2f18e567ce6447",
+      "questionsHash": "9dad46387bebd9f99510e11759dbb2a33900edece793faeee3e66cd182b1f442",
+      "manifestHash": "1e71553037d7498057ffcd400f55325ae264d4d25dcb831e8d49a69623a3be8c",
+      "reviewHash": "e14852df9405a4da1be43705d0bd6ebffd42b3c7bda66a802fabc5833b648cca",
       "questionHashes": [
         {
           "id": "h6-2027-07-06-linear-keep-w27-q1",
@@ -20266,9 +20311,9 @@
       "kind": "二轮巩固",
       "scopeVersion": "v1",
       "sourceFingerprint": "6c5c9564564d",
-      "questionsHash": "7a158d675a8d69e071b26c77cedd64e5c339d7002d9875bcc4d46a83b9c32305",
-      "manifestHash": "d36798cfdd8573106c6b12ab00d35eec73be80f1fd9a10595336252e34a7e674",
-      "reviewHash": "767f18f759d0176466b64c42b1ec54d779696d7bbae286447ca0d3aa8a0c25cf",
+      "questionsHash": "4c820e321aafd9dba05ff4d1e1ed1378a7ccf782fcc76615d72fae1292ce9502",
+      "manifestHash": "035b073b561f0912fdd6c832fb56e80579059f9b13ead76a354d817587889aa1",
+      "reviewHash": "6ac78363872b2e2a8cf82b891ef1179458ceb93af0f8cb0e01893bd5ca3274ff",
       "questionHashes": [
         {
           "id": "h6-2027-07-07-probability-keep-w27-q1",
@@ -22021,9 +22066,9 @@
       "kind": "理解",
       "scopeVersion": "v1",
       "sourceFingerprint": "20ee36860a6c",
-      "questionsHash": "ad078f9c8190afb0a27142e5076640c0797829f441ced57a938ddb2b427cbad5",
+      "questionsHash": "8c4a6861147e18aa02537399f31f1b6c46cb8b0f54ce56729cff08fd6e916666",
       "manifestHash": "422c539c8f69cf56f07da5e801998fce3ddf12595e2bedf9d6422a0cc0589a05",
-      "reviewHash": "bbaf16710b1e23fe91d5be1b9a50417d3d53d0f5945a22b2a81fe087488a93c4",
+      "reviewHash": "d975f860f93d4a1c75c64abc47b6286c443b0d6e193ea2181c7cc7fe52fd6455",
       "questionHashes": [
         {
           "id": "r6-2026-10-18-english-134-q1",
@@ -22066,9 +22111,9 @@
       "kind": "理解",
       "scopeVersion": "v1",
       "sourceFingerprint": "f697a82911d1",
-      "questionsHash": "24e1fbcab7acef1c616d21d50e62cc851ca451b5d77a689e68feb0dc3086dcba",
-      "manifestHash": "d333d879377d82393371275dc48a7f86c65b6a643c2ca5a77ab1c0efb8e4346f",
-      "reviewHash": "ee4364b8fd5e1dc648ff7cfa90b2981d29a84468fd76425620a88e2d1d286cc7",
+      "questionsHash": "fa3a0295589043217cc857fcf41b97d170ffe1ed1aba1341865d8072a9778638",
+      "manifestHash": "55688815f67f091de26ac6a958d0f5bca9932dbfe2897a527cd19ceb605d24e0",
+      "reviewHash": "617c2c2afbc671534c6d0fe51f0896889a1f39f0954bcbcc60ad4e0f2aea2b46",
       "questionHashes": [
         {
           "id": "r6-2026-10-18-math-008-q1",
@@ -22112,7 +22157,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "3c3bb7832b1e",
       "questionsHash": "8892ab9728a80158cf993bd8c195a5d26cbafee102d53562aadaff2b5fa7d1a5",
-      "manifestHash": "5fad1762d1469ad3901f55874bf5b940157f2136f6f21650aaabebe7d5dc2d7b",
+      "manifestHash": "d8c127f3a24318ded208fc0ad3a7a3f4d3ae4b12070e34e2010216eaa53c4a91",
       "reviewHash": "5271aa89739cb742ff81a1e68f9e444620a4696f94624f2a4c2006e0bd1b2c54",
       "questionHashes": [
         {
@@ -22248,7 +22293,7 @@
       "sourceFingerprint": "99f032cfad93",
       "questionsHash": "ca3e41937a98d915ad51174cbe92508dbf881cb17b4a207e02d8c9ac39ced9fc",
       "manifestHash": "9270f96bf869b0bb165e242bfe424166cbaf42ccb9a81db7502cac2a5eecc95e",
-      "reviewHash": "d9ce9f8828fdc17c21b13fcebdfeaa00718fbe1a16ea2429821383e485fedf54",
+      "reviewHash": "15b59319b8861effd5fbdf46082feea90541b13907a4c3c474baaf5cdc5eed0a",
       "questionHashes": [
         {
           "id": "r6-2026-10-20-cpp-067-q1",
@@ -22291,9 +22336,9 @@
       "kind": "理解",
       "scopeVersion": "v1",
       "sourceFingerprint": "b5b56519c9eb",
-      "questionsHash": "a9e79e783b13aeef2ac87c986583868e809e2dd8f338d11f00e2fa135817762a",
+      "questionsHash": "ed6c986a4963b54ce61aebc1d7822d397e0bc3f7335c497fdcde05fc76fff14e",
       "manifestHash": "fedb39cc48c859c06d6886d26b6143521c9b7ce111322389a7004f434061f966",
-      "reviewHash": "00930f4ec865e662a46477d878f9bfb027d45fb79f8c8e05c9e7606ae66332ae",
+      "reviewHash": "e9e61a99e01f4b0c7ed13286d780ab85f31c793beb337a7e9df375e0ef00fe0f",
       "questionHashes": [
         {
           "id": "r6-2026-10-20-cs-118-q1",
@@ -22336,9 +22381,9 @@
       "kind": "理解",
       "scopeVersion": "v1",
       "sourceFingerprint": "ea8204538b40",
-      "questionsHash": "41a5875d21899b5b8d776683d434aa7455c700be598daa592be59d4c3e0217a9",
+      "questionsHash": "2e536610b8cba0781efa864124a2dc95bf683e5472531634626dd22f7adb0695",
       "manifestHash": "ea79aa4b36a6e24cbad7eae286bc4b20514b70b9a9302a774fa0606f8ee9f918",
-      "reviewHash": "9bb988f8221ad8a07b96507895f3974875b6a55aac18d85de7232596e0efeee4",
+      "reviewHash": "ed848803901837711b1bae0c952a209ae839be565afc1ce247fcd58ac9713da0",
       "questionHashes": [
         {
           "id": "r6-2026-10-20-english-134-q1",
@@ -22382,7 +22427,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "4c28f1ed60cc",
       "questionsHash": "82ce111b4335b09775c4643201e82740b95fde493fb8c42942cd90f7168d95a0",
-      "manifestHash": "c85dde9c2a704c81a5d70dd69dd2980162b93cca60d249c3409d3dde47037309",
+      "manifestHash": "2ab030da4373eee05e1d0d890f925fb49ca864da24d352f79786d9a90b4ae3a8",
       "reviewHash": "12508f45e99a844fee877ee25903d47ff169df69e30dfa716f25c522a03a4115",
       "questionHashes": [
         {
@@ -22426,9 +22471,9 @@
       "kind": "理解",
       "scopeVersion": "v1",
       "sourceFingerprint": "2026c2ce69c4",
-      "questionsHash": "ef3c296b6ef7dfcdc85f87356bcb5b3cc61f0a4dc8d1a34f08f9d87a8cc9e567",
+      "questionsHash": "52d8282ade4e686c4b4664897d62ebd886f5fe951bd13ac9cc2877feaaa34973",
       "manifestHash": "cba8b8046daacf1b646e819c6750fc33cfc754f57e6f10588f15c4c478fdc46b",
-      "reviewHash": "e11c0b1c50ee0d453049b4d02741d1fe24352e0d89038101e2f02d21a385da4f",
+      "reviewHash": "79dc9cbc864c4c27a79a3791b3c7ecaa3418f8550a5dbd15120558605991ac40",
       "questionHashes": [
         {
           "id": "r6-2026-10-21-cpp-067-q1",
@@ -22471,9 +22516,9 @@
       "kind": "理解",
       "scopeVersion": "v1",
       "sourceFingerprint": "27ea10128841",
-      "questionsHash": "a9d8c227d7f6d6d40a9049c7b0ae9a62378a7e25354f5064f1667d9fd921d62a",
+      "questionsHash": "1fdeb60a53643e42748ed4e9f1a3cac4395be151d10e2d08643f20b19948338b",
       "manifestHash": "0490297ec24e3778cf6b5c849aab2a8a8ec6e919f055a12aed087552669efac7",
-      "reviewHash": "45c2be34e98fe65adcde1c6b4a5d37dcac84123eb1072f9ba7deac3b644b2214",
+      "reviewHash": "537950ea467b7d1d57406516022b6af9519063335b6414a9612996e36ab3410d",
       "questionHashes": [
         {
           "id": "r6-2026-10-21-cs-118-q1",
@@ -22516,9 +22561,9 @@
       "kind": "理解",
       "scopeVersion": "v1",
       "sourceFingerprint": "b7dc18ac9b05",
-      "questionsHash": "92c6e86015245d75a3a62a2fa8bd24b45e7ce38446fb7cb4bb15835470f1edc9",
+      "questionsHash": "3e57eb7d207f40f8d950bf1b7c6e27e399de320a52b74e6151a50f4bdbae2c89",
       "manifestHash": "df0f69c5949c02464f258ac7cc2be569ae4eee31eae5b147c0cd487069c8e900",
-      "reviewHash": "d730efc29e666ea0afd28f3b3cb4c8c5547c7f1fdd4470b17dbc279a5f31bbd6",
+      "reviewHash": "40997f7858405c5ad8a1ea48381bf7919e2d2b1493422784475007211c7c79c1",
       "questionHashes": [
         {
           "id": "r6-2026-10-21-english-134-q1",
@@ -22562,7 +22607,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "5f23b4be7e24",
       "questionsHash": "a691205628d0d3853a071acf1c233b62029c92f433e365f1c8517f9502e8a29f",
-      "manifestHash": "23e365ed68356bbde05eeec59813d9d8596a2d36a5e64f292685ebc88f3ae39c",
+      "manifestHash": "23e6f5a523c32765f13da4d44c30b5ee6dc455c9433016f5f90e4eaf75f6541a",
       "reviewHash": "ede294590047381b0e2bbb254ae6aa573bdbe00e62e4625d00853828a3944d3d",
       "questionHashes": [
         {
@@ -22606,9 +22651,9 @@
       "kind": "理解",
       "scopeVersion": "v1",
       "sourceFingerprint": "b766bbf97480",
-      "questionsHash": "1f68e440674d113a492bec9ce2301af090b4d8f62889f396dcfda56b661c365b",
+      "questionsHash": "eee0a909e9458f4cf651b95593b20c847fdacf7927a8b9d4ecc307520a8b8c87",
       "manifestHash": "c1b7493765e742735034bb95813c1d0479a67dd1d816798b9994eddd751e6312",
-      "reviewHash": "b8f98a36c46602ec2fb76090e79a181b5f5276a7b5ccc901d9a1e7b4f3f6a173",
+      "reviewHash": "84049c6a555cdcfa7e402a029d86c1cd19678988d792efa02862b879e3558bb5",
       "questionHashes": [
         {
           "id": "r6-2026-10-22-cpp-067-q1",
@@ -22652,7 +22697,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "fde43d02118c",
       "questionsHash": "db48ba7b655a2c5214197a23a3da6886e76d4ed889a10c7e22c938fc19ee3c6c",
-      "manifestHash": "77ef53de11a0a7934693fc788039efa8fe182ae9e899373661bbc06f1c9fa0c5",
+      "manifestHash": "4cf2b045dcc39be7495ca624f2809ea0198d69f4a95ca3798250c45cdf9058af",
       "reviewHash": "1780f12ec619a44cddf4f04c9a125cdf7787bffb2590d9c28d206d21216ebccc",
       "questionHashes": [
         {
@@ -22698,7 +22743,7 @@
       "sourceFingerprint": "0d27f0cc4a51",
       "questionsHash": "9c69a0ad8993cdee9fc1c350d466a005a28502886dfef93ecaadbdd629604fe3",
       "manifestHash": "63ee3a95727aa82d5d89659499096c653b1ea0848ec60bc11510f7e5843d9052",
-      "reviewHash": "e9df46969badd3e3e116d43ddb38ac98cf47725f1f1da3d6ce56a3581ddd5517",
+      "reviewHash": "ea6fa47eeebf6527be6a6c3264c57bd3cdf5aa8f5d2061d4d50f769534114def",
       "questionHashes": [
         {
           "id": "r6-2026-10-22-english-134-q1",
@@ -22831,9 +22876,9 @@
       "kind": "理解",
       "scopeVersion": "v1",
       "sourceFingerprint": "a7510224ff03",
-      "questionsHash": "32702bff2cc91aa51d79b5bf52c31ae4a610da4a669a5750e3b0727904910326",
+      "questionsHash": "4cd0176a4bb47089b38cdd364d521cc4e3e396244beaf405bd924e25d7d586fa",
       "manifestHash": "44e74d513ecf029f6fec01e36f041d0e79b8c4d562ea1250be5755fd49ebacb9",
-      "reviewHash": "f6594876402ae3d1634cc2ff5c89f79c14027838f016b9b3dcd6a0b8e3f709ac",
+      "reviewHash": "e38a7a6c0ecb3582a9015748cf23204d85400c8c58733034457fab33c6b50def",
       "questionHashes": [
         {
           "id": "r6-2026-10-23-cs-097-q1",
@@ -22877,8 +22922,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "26a62f78d242",
       "questionsHash": "498cf4273d719d48c078b074c67d8292d3b5d6759b67598683e36d5f419c164b",
-      "manifestHash": "13c25053ae9ac7d0e0ecd9699fc3769435f6285d2fb2fa4edb4fef8f2d96ecb0",
-      "reviewHash": "5ef5f658119927e4893b6c3988e8812ce4839990718d1ea60ffeb80ed8a14210",
+      "manifestHash": "aecbbbe44a50004cfbda2bd4c9149730dc4962d5b854b3a0bef425575398596e",
+      "reviewHash": "80ef1b69d64dd4df3ec0a19a3fb075aea40f82d2a40986869f168dd7998babe7",
       "questionHashes": [
         {
           "id": "r6-2026-10-23-english-129-q1",
@@ -22923,7 +22968,7 @@
       "sourceFingerprint": "e4e405961ed6",
       "questionsHash": "bea611f3901e73e3f81360f1560d63592ab10b120c15ed573282eec03328be01",
       "manifestHash": "f2ba6ba15eaf645edac0450779dea02c29ef674374100cd4250a115460bb2055",
-      "reviewHash": "7e3e048fd950f442a8ee7999ec152f7f0e91ccfaf470db5423822cf7e6c508cd",
+      "reviewHash": "60221671ceead9337c33ef0b862e67e1eddc97c22faa297cbdda66685e7611cc",
       "questionHashes": [
         {
           "id": "r6-2026-10-23-math-008-q1",
@@ -22967,8 +23012,8 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "30fd0ab929ae",
       "questionsHash": "ce08d7352df931e6bfc65c3ff36a04bf4a4c53a161c2889b7e45712d63713806",
-      "manifestHash": "d4fde0ab63e2b8e7d146caa8db7543bdc2873188a103802ff2503ef11dc33938",
-      "reviewHash": "088911f98d6770a7709f503d5f60e63b4106d66bcf1828cfbe8d5a44356d1d7b",
+      "manifestHash": "23fd4ccacc359357dcd72c5f04b37cd745cd648c29847d9bdeb6c6b34392ce6c",
+      "reviewHash": "d62160c6ab9a0393f5705c1364e87a6c165747fbbba8f782dd573d1bc4568714",
       "questionHashes": [
         {
           "id": "r6-2026-10-24-cs-097-q1",
@@ -23057,7 +23102,7 @@
       "scopeVersion": "v1",
       "sourceFingerprint": "c67f4825fcac",
       "questionsHash": "739c8a111375f2d211104c8f1cd7fb588bfc21a5c224a822b13f75fea90dad94",
-      "manifestHash": "210711587b54cb0195087ed55010ffb9f6a17879f4965a368509d60bcbb9f34f",
+      "manifestHash": "f8c903c13fd6f1226b48992dc0b1f871cbe7c17649dcc3ca0608429846070126",
       "reviewHash": "a5c911071c96b1eb945ca01cf59ec94a91ed25ed42c84683cd0b1bce46501ae8",
       "questionHashes": [
         {

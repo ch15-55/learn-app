@@ -2,6 +2,8 @@ package cn.yanxu.study
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.ui.geometry.Rect
@@ -1021,7 +1023,13 @@ class AiUiComfortDeviceTest {
         shell("settings put system font_scale $scale")
         shell("settings put system accelerometer_rotation 0")
         shell("settings put system user_rotation $rotation")
+        rule.activityRule.scenario.onActivity{it.requestedOrientation=if(rotation==1)ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
         rule.activityRule.scenario.recreate()
+        rule.waitUntil(15000){
+            val config=app.resources.configuration
+            kotlin.math.abs(config.fontScale-scale)<0.01f && config.orientation==if(rotation==1)Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT
+        }
+        println("AI_UI_LAYOUT requestedScale=$scale actualScale=${app.resources.configuration.fontScale} orientation=${app.resources.configuration.orientation}")
         rule.waitForIdle()
         Thread.sleep(900)
         rule.waitForIdle()

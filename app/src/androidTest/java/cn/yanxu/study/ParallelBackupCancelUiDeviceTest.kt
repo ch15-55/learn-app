@@ -2,7 +2,10 @@ package cn.yanxu.study
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.graphics.BitmapFactory
+import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -16,7 +19,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.*
-import org.junit.Assume
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -99,8 +101,32 @@ class ParallelBackupCancelUiDeviceTest {
         throw AssertionError("界面里滚不到「$text」")
     }
 
+    private fun openEntry(route:String) {
+        val matcher=hasTestTag("entry:$route")
+        val lists=rule.onAllNodes(hasScrollToIndexAction())
+        if(rule.onAllNodes(matcher).fetchSemanticsNodes().isEmpty())lists.onLast().performScrollToNode(matcher)
+        rule.onNode(matcher).performScrollTo().performClick()
+        rule.waitUntil(15000){rule.onAllNodesWithTag("destination:$route").fetchSemanticsNodes().isNotEmpty()}
+    }
+
+    private fun capture(label:String) {
+        rule.waitForIdle()
+        val config=app.resources.configuration
+        val shot=InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+        assertNotNull("必须取得实际页面截图",shot)
+        val file=File(app.getExternalFilesDir(null),"rel-$label-f${config.fontScale}-o${config.orientation}.png")
+        file.outputStream().use{assertTrue(shot.compress(Bitmap.CompressFormat.PNG,100,it))}
+        shot.recycle()
+    }
+
     @Before fun setUp() = runBlocking(Dispatchers.IO) {
         DeviceGuard.requireOwnedEmulator()
+        InstrumentationRegistry.getArguments().getString("layoutOrientation")?.let{layout->
+            require(layout in setOf("portrait","landscape"))
+            val landscape=layout=="landscape"
+            rule.activityRule.scenario.onActivity{it.requestedOrientation=if(landscape)ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT}
+            rule.waitUntil(15000){app.resources.configuration.orientation==if(landscape)Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT}
+        }
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
         automation.serviceInfo = automation.serviceInfo.also {
             it.flags = it.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
@@ -168,26 +194,20 @@ class ParallelBackupCancelUiDeviceTest {
         reloadUi()
         waitText("今日")
         tap("我的")
-        scrollTo("数据备份与恢复")
+        openEntry("me/backup-export")
         scrollTo("导出完整 ZIP 备份")
+        capture("backup-export")
         tap("导出完整 ZIP 备份")
 
         // 系统创建文档选择器必须真的在前台。
-        val opened = (0 until 60).any {
+        rule.waitUntil(15000) {
             val pkg = foregroundPackage()
             pkg.isNotBlank() && pkg != app.packageName && pkg.contains("documentsui")
         }
-        if (!opened) {
-            val pkg = foregroundPackage()
-            Assume.assumeTrue(
-                "系统创建文档选择器没有弹起（当前前台=$pkg），本项无法在设备上证明：未跑",
-                false
-            )
-        }
+        capture("system-create-document")
         // 用户按返回取消。
         shell("input keyevent 4")
-        val back = (0 until 60).any { foregroundPackage() == app.packageName }
-        assertTrue("取消后必须回到 App 自身", back)
+        rule.waitUntil(10000){foregroundPackage()==app.packageName}
         rule.waitForIdle()
 
         // 取消后：领域值、附件文件、偏好与外部备份时间都必须与取消前一致。
@@ -224,10 +244,12 @@ class ParallelBackupCancelUiDeviceTest {
         reloadUi()
         waitText("今日")
         tap("我的")
+        openEntry("me/safety")
         scrollTo("恢复前安全副本：", substring = true)
         tap("恢复前安全副本：", substring = true)
         // 真的弹出恢复确认框。
         waitText("恢复备份？")
+        capture("restore-preview")
         // 点「取消」丢弃预览。
         rule.onAllNodesWithText("取消").onLast().performClick()
         rule.waitForIdle()

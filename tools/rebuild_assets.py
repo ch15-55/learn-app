@@ -91,8 +91,10 @@ EXTRA_TARGETS = ["requirements/evidence/1.7.12-quiz-coverage.json",
 # 周末卷的期望值仍由内容源实际清点得出（不写死），阈值未放宽。
 # 二轮首批20卷来自6a609bda，见requirements/round2-first20-20261024/unit-list.md。
 # 已提交493卷基线中考研卷431份；新增20份不同单元/100题，基础覆盖门不变。
-EXAM_H6_PAPERS = 451
-EXAM_H6_QUESTIONS = 2255
+# 2026-10-31：首步 english-129#0 增加一份公开构词知识五题；其他六步仍缺卷。
+# math-001#0 仅修订 q2，不增加卷数或题数。
+EXAM_H6_PAPERS = 452
+EXAM_H6_QUESTIONS = 2260
 R6_PAPERS = 25
 R6_QUESTIONS = 125
 WEEKEND_CONTENT = ROOT / "drafts" / "task-quizzes" / "_weekend_content"
