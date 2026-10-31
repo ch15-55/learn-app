@@ -93,6 +93,25 @@
   复算 `python -X utf8 build/parallel-core-20261031/recount_tests.py app/build/test-results/testDebugUnitTest BackupLimitsTest BackupSafetyPolicyTest BackupSafetyRulesTest BackupAttachmentsTest BackupRetentionTest`；
   设备矩阵用 `powershell -ExecutionPolicy Bypass -File build/parallel-core-20261031/run_round2_matrix.ps1 -Api 33`（会现场核对装机摘要）。
 
+## Git 交付
+
+- 分支 `task/reliability-20261031`，远端 `origin`（`https://github.com/ch15-55/learn-app.git`），主分支 `main` 未合并。
+- 分批提交（前一批已提交的 `83b636e` 为本批基线）：
+  - `520e2df` `backup: D2 失败与取消保留有效安全副本并当场收敛（API33/API36 已验）`
+    —— `BackupManager.kt`、`BackupSafetyPolicy.kt`、`MeScreen.kt`、`backup-protocol.md`、`ARCHITECTURE.md`
+  - `541ac49` `backup: 补 D1/D2/D3 边界、偏好回滚失败与文件时间异常反例用例`
+    —— 4 个 androidTest + 1 个 JVM 测试
+  - `3dea949` `docs: 记录 D1/D2/D3 补修批次交接与证据口径（候选未发布）`
+    —— `ownership.md`、`handoff.md`
+- 推送后核对：`git rev-parse HEAD` 与 `git ls-remote origin refs/heads/task/reliability-20261031` 一致；
+  最终远端 SHA 见 `build/parallel-core-20261031/git-final-identity.json` 与最终回复。
+- 提交前门禁：`git diff --check`（0）、`python tools/check_repository_hygiene.py`
+  （filesRead 6 / filesExpected 6 / missing 0）、`python tools/git_backup_check.py`（problems 0）、
+  `git diff --cached --check` 与 `git diff --cached --name-only` 逐批核对。
+- 证据复算器 `build/parallel-core-20261031/verify_round3_evidence.py`（只读磁盘现文）：
+  正例通过 + 故意反例（把期望摘要改错）被拒，自测 `read=3 expected=3 omitted=0 positive=1 negativeRejected=1`；
+  复算结果：JVM 21/21、设备 68/68、28 项检查通过、HEAD 与已测源码一致。
+
 ---
 
 # 2026-10-31 修复轮交接（已测试候选，未发布）
