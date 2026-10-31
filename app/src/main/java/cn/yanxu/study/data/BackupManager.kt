@@ -42,6 +42,9 @@ fun isHeldExport(file:File)=file.isFile && file.name.startsWith("yanxu-") && (fi
 fun backupRetentionRemovals(files:List<File>,current:File):List<File> =
     files.filter{it!=current}.sortedByDescending{it.lastModified()}.drop(2)
 
+internal fun heldExportFileName(kind:String,extension:String,stamp:Long=System.currentTimeMillis(),nonce:String=UUID.randomUUID().toString()) =
+    "yanxu-$kind-$stamp-$nonce.$extension"
+
 /** 只读一字节确认是否为空；未知大小或不可读绝不能当作空文件。 */
 fun backupDestinationBytes(open:()->java.io.InputStream?):Long = try {
     open()?.use { if(it.read()<0)0L else 1L } ?: -1L
@@ -180,7 +183,7 @@ class BackupManager(private val repo: Repository) {
     private suspend fun holdVerified(verified:File):File {
         val ext=verified.extension.ifBlank{"zip"}
         val kind=if(ext=="json")"progress" else "backup"
-        val copy=File(heldDirectory(),"yanxu-$kind-${System.currentTimeMillis()}.$ext")
+        val copy=File(heldDirectory(),heldExportFileName(kind,ext))
         try {copyFile(verified,copy)} catch(e:Exception){copy.delete();throw e}
         backupRetentionRemovals(heldDirectory().listFiles().orEmpty().filter{isHeldExport(it)},copy).forEach{it.delete()}
         return copy
