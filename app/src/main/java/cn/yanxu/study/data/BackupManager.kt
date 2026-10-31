@@ -38,6 +38,10 @@ fun backupWriteFailedMessage(heldName:String)="新文件没有写完。应用内
 
 fun isHeldExport(file:File)=file.isFile && file.name.startsWith("yanxu-") && (file.name.endsWith(".zip") || file.name.endsWith(".json"))
 
+/** 时钟回拨或旧文件时间在未来时，刚校验完成的本次副本也必须保留。 */
+fun backupRetentionRemovals(files:List<File>,current:File):List<File> =
+    files.filter{it!=current}.sortedByDescending{it.lastModified()}.drop(2)
+
 /** 只读一字节确认是否为空；未知大小或不可读绝不能当作空文件。 */
 fun backupDestinationBytes(open:()->java.io.InputStream?):Long = try {
     open()?.use { if(it.read()<0)0L else 1L } ?: -1L
@@ -178,7 +182,7 @@ class BackupManager(private val repo: Repository) {
         val kind=if(ext=="json")"progress" else "backup"
         val copy=File(heldDirectory(),"yanxu-$kind-${System.currentTimeMillis()}.$ext")
         try {copyFile(verified,copy)} catch(e:Exception){copy.delete();throw e}
-        heldDirectory().listFiles()?.filter{isHeldExport(it)}?.sortedByDescending{it.lastModified()}?.drop(3)?.forEach{it.delete()}
+        backupRetentionRemovals(heldDirectory().listFiles().orEmpty().filter{isHeldExport(it)},copy).forEach{it.delete()}
         return copy
     }
 
@@ -282,7 +286,7 @@ class BackupManager(private val repo: Repository) {
             } else require(trustedLegacy){"备份校验清单不完整"}
             val bundle=repo.gson.fromJson(File(stage,"data.json").readText(),BackupBundle::class.java)
             require(bundle.format=="yanxu-backup" && bundle.version==1) { "不兼容的备份版本" }
-            validate(bundle.data)
+            if(trustedLegacy)BackupRules.validateSafety(bundle.data) else validate(bundle.data)
             File(stage,"preferences.json").takeIf{it.exists()}?.let{repo.validatePreferences(it.readText())}
             val markerFile=File(stage,"safety-incomplete.json")
             val legacyMarker=File(stage,"incomplete.json")
@@ -355,9 +359,10 @@ class BackupManager(private val repo: Repository) {
         // 预览暂存已被丢弃或失效时直接说清楚，不要等到复制附件时才报一串路径错误。
         require(preview.staging.isDirectory) { "这次恢复预览已经失效，请重新选择备份文件再恢复" }
         val created=mutableListOf<File>()
-        val oldPreferences=repo.exportPreferences()
+        var oldPreferences:String?=null
         var committed=false
         try {
+            oldPreferences=repo.exportPreferences()
             // Keep a local safety backup before replacing any existing records.
             val safety=File(repo.context.filesDir,"before-restore-${System.currentTimeMillis()}.zip")
             exportSafety(safety)
@@ -426,10 +431,12 @@ class BackupManager(private val repo: Repository) {
             pdfDir.listFiles()?.filter{it.isFile && it.extension=="pdf" && it.name !in referencedPdf}?.forEach{it.delete()}
             val referencedChat=s.chatAttachmentNames().toSet()
             chatDir.listFiles()?.filter{it.isFile && it.name !in referencedChat}?.forEach{it.delete()}
-            repo.context.filesDir.listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.drop(3)?.forEach{it.delete()}
+            backupRetentionRemovals(repo.context.filesDir.listFiles().orEmpty().filter{it.name.startsWith("before-restore-") && it.extension=="zip"},safety).forEach{it.delete()}
             discard(preview)
         } catch(e: Exception) {
-            if(!committed)withContext(NonCancellable){created.forEach{it.delete()};repo.restorePreferences(oldPreferences);resyncSchedules()}
+            if(!committed)try {
+                withContext(NonCancellable){created.forEach{it.delete()};oldPreferences?.let{repo.restorePreferences(it);resyncSchedules()}}
+            } catch(rollback:Exception) {e.addSuppressed(rollback)}
             // 恢复失败也要释放预览暂存：里面是全部附件的解压副本。
             // 应用的缓存清理只删可重建缓存、明确保留 restore-*，不释放就会一直堆在应用缓存里。
             runCatching { discard(preview) }

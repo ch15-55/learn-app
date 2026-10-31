@@ -495,6 +495,7 @@ class ParallelBackupRecoveryDeviceTest {
         assertNotEquals("状态 B 必须与状态 A 不同", stateA, stateB)
 
         // 用状态 A 的包恢复 → 会自动生成状态 B 的安全副本。
+        val safetyBefore=context.filesDir.listFiles().orEmpty().map{it.name}.toSet()
         val previewA = backups.preview(Uri.fromFile(zipA))
         backups.restore(previewA)
         val afterRestore = domainValues(repo)
@@ -502,8 +503,8 @@ class ParallelBackupRecoveryDeviceTest {
 
         // 找到这次真实自动生成的安全副本（就在应用 files 目录里，名字以 before-restore- 开头）。
         val safety = context.filesDir.listFiles()
-            ?.filter { it.isFile && it.name.startsWith("before-restore-") && it.name.endsWith(".zip") }
-            ?.sortedByDescending { it.lastModified() }?.firstOrNull()
+            ?.filter { it.isFile && it.name.startsWith("before-restore-") && it.name.endsWith(".zip") && it.name !in safetyBefore }
+            ?.singleOrNull()
         assertNotNull("恢复前安全副本必须真实生成", safety)
 
         // 走正常校验/预览/恢复路径回到 B。
@@ -542,12 +543,13 @@ class ParallelBackupRecoveryDeviceTest {
         // 注意顺序：导出遇到缺附件会直接失败，所以这条记录必须在导出之后加入。
         repo.dao.putImages(listOf(EvidenceImage("par-b-ghost-img", PAR_B_TAG + "-task", "par-b-ghost.jpg", System.currentTimeMillis(), "原件已丢失的附件")))
         // 一次恢复会生成"恢复前安全副本"，此时库里带着那条缺文件的记录。
+        val safetyBefore=context.filesDir.listFiles().orEmpty().map{it.name}.toSet()
         val preview = backups.preview(Uri.fromFile(zip))
         backups.restore(preview)
 
         val safety = context.filesDir.listFiles()
-            ?.filter { it.isFile && it.name.startsWith("before-restore-") && it.name.endsWith(".zip") }
-            ?.sortedByDescending { it.lastModified() }?.firstOrNull()
+            ?.filter { it.isFile && it.name.startsWith("before-restore-") && it.name.endsWith(".zip") && it.name !in safetyBefore }
+            ?.singleOrNull()
         assertNotNull("必须生成安全副本", safety)
         val names = ZipFile(safety).use { z -> z.entries().asSequence().map { it.name }.toList() }
         assertTrue("缺损安全副本必须带 safety-incomplete.json 标记", names.contains("safety-incomplete.json"))

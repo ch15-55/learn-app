@@ -14,9 +14,39 @@ import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
 import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** 同 AVD/时钟/构建类型/操作；三个预热、十个正式样本。总读时长包含 Room 事务等待。 */
 class SnapshotRefreshPerformanceDeviceTest {
+    @Test fun writeCommittedDuringReadIsNotLostAndSaveCallbackWaitsForState()=runBlocking(Dispatchers.IO) {
+        DeviceGuard.requireOwnedEmulator()
+        val app=ApplicationProvider.getApplicationContext<YanXuApp>()
+        val repo=app.repository
+        app.database.clearAllTables();repo.initialize(false)
+        repo.dao.put(repo.snapshot().profile.copy(onboarded=true))
+        val store=ViewModelStore()
+        val vm=withContext(Dispatchers.Main){StudyViewModel(app).also{store.put("race",it)}}
+        val captured=CountDownLatch(1);val release=CountDownLatch(1)
+        try {
+            withTimeout(60_000){while(vm.state.value==null || vm.busy.value || vm.scheduleUpdating.value)delay(25)}
+            delay(500)
+            val first=AtomicBoolean(true)
+            repo.snapshotReadObserver={if(first.compareAndSet(true,false)){captured.countDown();check(release.await(15,TimeUnit.SECONDS))}}
+            val done=CompletableDeferred<String?>()
+            withContext(Dispatchers.Main){vm.actResult({repo.putRecord("race-save",1)}){done.complete(it)}}
+            assertTrue(captured.await(15,TimeUnit.SECONDS));assertFalse(done.isCompleted)
+            repo.putRecord("race-save",2) // 快照已经读完、尚未发布时，模拟后台提交。
+            repo.snapshotReadObserver=null;release.countDown()
+            assertNull(withTimeout(15_000){done.await()})
+            withTimeout(15_000){while(vm.state.value?.record<Int>("race-save")!=2)delay(25)}
+            val second=CompletableDeferred<String?>()
+            withContext(Dispatchers.Main){vm.actResult({repo.putRecord("race-save",3)}){second.complete(it)}}
+            assertNull(withTimeout(15_000){second.await()});assertEquals(3,vm.state.value!!.record<Int>("race-save"))
+        } finally {repo.snapshotReadObserver=null;release.countDown();withContext(Dispatchers.Main){store.clear()}}
+    }
+
     @Test fun fixedSmallAndLongArchives() = runBlocking(Dispatchers.IO) {
         DeviceGuard.requireOwnedEmulator()
         val app=ApplicationProvider.getApplicationContext<YanXuApp>()

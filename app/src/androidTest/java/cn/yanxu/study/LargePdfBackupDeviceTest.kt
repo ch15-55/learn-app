@@ -45,6 +45,12 @@ class LargePdfBackupDeviceTest {
         repo.putRecord("quiz-draft:large-pdf-task",QuizDraft(listOf(0,0,0,0,0),0,0,true,binding.questions))
         repo.saveQuiz("large-pdf-task",binding.questions.map{it.answers},0)
         dir=File(app.cacheDir,"large-pdf-${UUID.randomUUID()}").apply{mkdirs()}
+        val control=File(dir,"fixture-control.pdf")
+        pdf(control,1024);assertEquals(1,render(control))
+        control.writeText("%PDF-1.4\nsynthetic corrupt negative control")
+        assertTrue("Fixture reader must reject the corrupt control",runCatching{render(control)}.isFailure)
+        control.delete()
+        println("PDF_FIXTURE_SELFTEST positive=1/1 negativeRejected=1/1 omitted=0")
         originalSafety=app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")}.toSet()
         originalStages=app.cacheDir.list().orEmpty().filter{it.startsWith("restore-") || it.startsWith("export-")}.toSet()
     }
@@ -165,6 +171,24 @@ class LargePdfBackupDeviceTest {
         assertNotNull(runCatching{backups.restore(invalid)}.exceptionOrNull())
         assertEquals(before,identity());assertEquals(prefs,repo.exportPreferences());assertNoStages()
         println("BACKUP_ROLLBACK records=1/1 preferences=1/1 staging=0")
+    }
+
+    @Test fun firstRestorePreservesPristineSafetyWithoutTrustingExternalEmptyArchives()=runBlocking(Dispatchers.IO) {
+        val archive=File(dir,"first-restore.zip");backups.export(Uri.fromFile(archive),false)
+        val targetDb=Room.inMemoryDatabaseBuilder(app,StudyDatabase::class.java).build()
+        val targetRepo=Repository(app,targetDb);val target=BackupManager(targetRepo)
+        try {
+            target.restore(target.preview(Uri.fromFile(archive)))
+            assertEquals(repo.snapshot().tasks,targetRepo.snapshot().tasks)
+            val safety=app.filesDir.listFiles()!!.filter{it.name.startsWith("before-restore-") && it.name !in originalSafety}.maxBy{it.lastModified()}
+            val internal=target.preview(Uri.fromFile(safety))
+            assertEquals(StudySnapshot(),internal.bundle.data)
+            val external=File(dir,"external-empty.zip");safety.copyTo(external)
+            assertNotNull("External empty archives must still be rejected",runCatching{target.preview(Uri.fromFile(external))}.exceptionOrNull())
+            target.restore(internal)
+            assertTrue(targetRepo.snapshot().tasks.isEmpty());assertFalse(targetRepo.snapshot().profile.onboarded)
+            println("FIRST_RESTORE emptyTarget=1/1 privateSafety=1/1 externalEmptyRejected=1/1 safetyRestored=1/1")
+        } finally {targetDb.close()}
     }
 
     @Test fun cancellationDuringImportExportPreviewAndRestoreCleansOnlyStaging()=runBlocking(Dispatchers.IO) {

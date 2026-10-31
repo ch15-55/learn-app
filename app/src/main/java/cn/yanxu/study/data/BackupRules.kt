@@ -10,9 +10,15 @@ import java.time.LocalDate
  * 而不是靠反射去够私有方法。规则本身不依赖 Android Context。
  */
 object BackupRules {
+    /** 仅应用私有 before-restore 使用：尚未建库/尚未完成引导也是必须保留的真实状态。 */
+    fun validateSafety(s: StudySnapshot) {
+        if(s==StudySnapshot())return
+        validate(s.copy(profiles=s.profiles.map{it.copy(onboarded=true)}))
+    }
+
     fun validate(s: StudySnapshot) {
         Planner.validateGraph(s.nodes)
-        require(s.profiles.size == 1 && s.goals.size == 1 && s.profile.onboarded)
+        require(s.profiles.size == 1 && s.goals.size == 1 && s.profile.onboarded){"备份缺少已建立的学习档案"}
         LocalDate.parse(s.profile.startDate); LocalDate.parse(s.profile.semesterStart); LocalDate.parse(s.goal.examDate)
         require(s.profile.dailyMinutes in 20..600)
         fun <T> unique(items: List<T>, key: (T) -> String) { require(items.map(key).distinct().size == items.size) { "备份ID重复" } }

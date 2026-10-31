@@ -82,7 +82,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private val actions=repo.writeActions
     private var libraryReady=false
     private val libraryOpenedAt=android.os.SystemClock.elapsedRealtime()
-    private var stateRead=0L
+    private val stateRefreshRequests=Channel<Unit>(Channel.CONFLATED)
+    private val stateRefreshWaiters=mutableListOf<CompletableDeferred<Unit>>()
     val scheduleUpdating=MutableStateFlow(false)
     val scheduleError=MutableStateFlow<String?>(null)
     val draftPersistence=MutableStateFlow<String?>(null)
@@ -91,7 +92,27 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private var pendingFullFrom:LocalDate?=null
 
     init {
-        viewModelScope.launch {repo.db.invalidationTracker.createFlow("LearningTask","TaskAssignment","PracticeAttempt","LearningSession","StudyPlanVersion","CourseSchedule","StudyAvailability","MockExam","SyllabusNode","MasteryRecord","ReviewSchedule","WrongQuestion","EvidenceImage","UserProfile","ExamGoal","DailyReflection").debounce(200).collect{if(libraryReady)reloadState()}}
+        // 主动保存与 Room 通知在同一 25ms 窗口合并。读取中到达的新请求留到下一轮，
+        // 不用时间戳猜“已经读过”，也不丢弃后续提交；保存回调等待包含本次请求的快照。
+        viewModelScope.launch {
+            for(request in stateRefreshRequests) {
+                delay(25)
+                while(stateRefreshRequests.tryReceive().isSuccess) { }
+                val waiting=stateRefreshWaiters.toList()
+                stateRefreshWaiters.clear()
+                try {
+                    state.value=withContext(Dispatchers.IO){repo.snapshot()}
+                    waiting.forEach{it.complete(Unit)}
+                } catch(e:CancellationException) {
+                    waiting.forEach{it.cancel(e)}
+                    throw e
+                } catch(e:Exception) {
+                    waiting.forEach{it.completeExceptionally(e)}
+                    message.value=inputError(e)
+                }
+            }
+        }
+        viewModelScope.launch {repo.db.invalidationTracker.createFlow("LearningTask","TaskAssignment","PracticeAttempt","LearningSession","StudyPlanVersion","CourseSchedule","StudyAvailability","MockExam","SyllabusNode","MasteryRecord","ReviewSchedule","WrongQuestion","EvidenceImage","UserProfile","ExamGoal","DailyReflection").collect{if(libraryReady)stateRefreshRequests.trySend(Unit)}}
         viewModelScope.launch { for(request in scheduleRequests)supervisorScope { launch {runScheduleRequest()}.join() } }
         viewModelScope.launch {while(isActive){delay(30000);today.value=LocalDate.now().toString();reconcileSchedule()}}
         val savedTimer=application.getSharedPreferences("study-timer",0)
@@ -157,9 +178,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
      * 的帧时钟接手，不一定崩，但跨线程写 Compose 状态本身就是错的。
      */
     private suspend fun reloadState() {
-        val ticket=withContext(Dispatchers.Main.immediate){++stateRead}
-        val snapshot=withContext(Dispatchers.IO){repo.snapshot()}
-        withContext(Dispatchers.Main.immediate){if(ticket==stateRead)state.value=snapshot}
+        val ready=withContext(Dispatchers.Main.immediate){
+            CompletableDeferred<Unit>().also{stateRefreshWaiters+=it;stateRefreshRequests.trySend(Unit)}
+        }
+        ready.await()
     }
 
     fun act(success: String?=null, block: suspend ()->Unit) {

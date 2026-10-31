@@ -8,6 +8,8 @@
 - `app/src/main/java/cn/yanxu/study/ui/StudyViewModel.kt`、`data/Repository.kt`：本线，测量后最小刷新优化。
 - `app/src/main/java/cn/yanxu/study/engine/` 小测绑定/覆盖逻辑、`app/src/main/assets/` 本轮缺卷资产：本线，按冻结七天合成档案核对后精确限定。
 - `app/src/test/`、`app/src/androidTest/` 本轮相关测试：本线，容量/小测/性能/升级/AI/适配验证。
+- 新增 `BackupSafetyRulesTest.kt`、`AiPhotoPickerDeviceTest.kt`、`ReliabilityUpgradeDeviceTest.kt`：本线，空目标安全副本、真实系统选图与附件升级身份。
+- `ParallelBackupRecoveryDeviceTest.kt`：本线，将安全副本定位从文件时间改为本次新增身份，拒绝时钟回拨时误选旧副本。
 - `.github/workflows/repository-hygiene.yml`、`app/build.gradle.kts`：本线，CI 与一次候选升版。
 - `ARCHITECTURE.md`、`README.md`、`VERSIONING.md`、`requirements/reliability-20261031/`：本线，候选状态与证据交接。
 - `build/reliability-20261031/`、正常模块 build：本线，临时工具/日志/合成夹具/APK；不上传。
