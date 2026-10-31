@@ -128,6 +128,68 @@ class LargePdfBackupDeviceTest {
         Unit
     }
 
+    @Test fun restoreSmallArchiveFromOver512MiBStateKeepsCompletePrivateSafety()=runBlocking(Dispatchers.IO) {
+        val archive=File(dir,"small-target.zip");backups.export(Uri.fromFile(archive),false)
+        val target=repo.snapshot()
+        val expected=mutableMapOf<String,String>()
+        repeat(3) { i ->
+            val source=File(dir,"large-current.pdf");pdf(source,180L*1024*1024+i+1)
+            assertEquals(1,render(source))
+            val material=repo.importPdf(Uri.fromFile(source),"D1 synthetic $i")
+            created+=File(app.filesDir,"pdf-materials/${material.fileName}")
+            expected[material.fileName]=BackupLimits.sha256(source);source.delete()
+        }
+        repo.putRecord("task-note-draft:large-pdf-task","D1 current draft before replacing")
+        val current=repo.snapshot();val before=identity()
+        val total=current.pdfMaterials().sumOf{File(app.filesDir,"pdf-materials/${it.fileName}").length()}
+        assertTrue(total>BackupLimits.MAX_TOTAL_BYTES)
+        val external=File(dir,"over-limit.zip").apply{writeText("preserve external destination")}
+        val rejected=runCatching{backups.export(Uri.fromFile(external),false)}.exceptionOrNull()
+        assertTrue(rejected?.message.orEmpty().contains("512MiB"));assertEquals(before,identity())
+        assertEquals("preserve external destination",external.readText())
+        val safeties=app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")}.toSet()
+        val preview=backups.preview(Uri.fromFile(archive));assertEquals(before,identity())
+        println("D1_BEFORE currentPdfBytes=$total expectedPdfFiles=3 external512LimitRejected=1/1")
+        backups.restore(preview)
+        assertEquals(target.tasks,repo.snapshot().tasks);assertEquals(target.attempts,repo.snapshot().attempts)
+        assertTrue(repo.snapshot().pdfMaterials().isEmpty())
+        val safety=app.filesDir.listFiles().orEmpty().single{it.name.startsWith("before-restore-") && it.name !in safeties}
+        val internal=backups.preview(Uri.fromFile(safety))
+        try {
+            assertEquals(current.pdfMaterials(),internal.bundle.data.pdfMaterials())
+            assertEquals(current.versions,internal.bundle.data.versions)
+            for(material in current.pdfMaterials()) {
+                val staged=File(internal.staging,BackupPaths.pdf(material.fileName))
+                assertEquals(expected.getValue(material.fileName),BackupLimits.sha256(staged));assertEquals(1,render(staged))
+            }
+        } finally {backups.discard(internal)}
+        // The private exception must not follow an archive copied to an external location.
+        val copied=File(dir,"external-safety.zip");safety.copyTo(copied)
+        val externalFailure=runCatching{backups.preview(Uri.fromFile(copied))}.exceptionOrNull()
+        assertTrue(externalFailure?.message.orEmpty().contains("512MiB"));assertNoStages()
+        println("D1_AFTER currentPdfBytes=$total restoredTarget=1/1 fullSafetyPdfHashes=3/3 renderedPages=3/3 externalCopiedSafetyRejected=1/1")
+    }
+
+    @Test fun malformedPdfMetadataWithValidChecksumsCannotChangeTheDatabase()=runBlocking(Dispatchers.IO) {
+        for(raw in listOf("{broken","null","{}","[null]")) {
+            val archive=File(dir,"malformed-pdf.zip")
+            val snapshot=repo.snapshot().copy(versions=repo.snapshot().versions.filterNot{it.id=="pdf-materials"}+StudyPlanVersion("pdf-materials",1,1,raw))
+            val data=repo.gson.toJson(BackupBundle(exportedAt=1,data=snapshot)).toByteArray()
+            val hashes=JsonObject().apply{addProperty("data.json",digest(data))}
+            ZipOutputStream(archive.outputStream()).use{zip->
+                zip.putNextEntry(ZipEntry("data.json"));zip.write(data);zip.closeEntry()
+                zip.putNextEntry(ZipEntry("checksums.json"));zip.write(hashes.toString().toByteArray());zip.closeEntry()
+            }
+            val before=identity()
+            val result=runCatching{backups.preview(Uri.fromFile(archive))}
+            result.getOrNull()?.let{backups.discard(it)}
+            assertNotNull("D3 valid checksum cannot authorize corrupt PDF metadata: $raw",result.exceptionOrNull())
+            assertTrue(result.exceptionOrNull()?.message.orEmpty().contains("PDF"))
+            assertEquals(before,identity());assertNoStages()
+            println("D3_REJECT raw=$raw checksumValid=1/1 unchanged=1/1 staging=0")
+        }
+    }
+
     private suspend fun zip(file:File,entries:List<Pair<String,Long>>,includeValidData:Boolean=false,badDigest:Boolean=false) {
         val hashes=JsonObject()
         ZipOutputStream(file.outputStream()).use{out->
@@ -169,11 +231,18 @@ class LargePdfBackupDeviceTest {
 
     @Test fun transactionFailureRollsBackRecordsPreferencesAndNewFiles()=runBlocking(Dispatchers.IO) {
         val out=File(dir,"transaction.zip");backups.export(Uri.fromFile(out),false)
-        val preview=backups.preview(Uri.fromFile(out));val before=identity();val prefs=repo.exportPreferences()
-        val invalid=preview.copy(bundle=preview.bundle.copy(data=preview.bundle.data.copy(tasks=preview.bundle.data.tasks.map{it.copy(nodeId="no-such-node")})))
-        assertNotNull(runCatching{backups.restore(invalid)}.exceptionOrNull())
-        assertEquals(before,identity());assertEquals(prefs,repo.exportPreferences());assertNoStages()
-        println("BACKUP_ROLLBACK records=1/1 preferences=1/1 staging=0")
+        val prior=File(app.filesDir,"before-restore-prior-${UUID.randomUUID()}.zip");out.copyTo(prior);created+=prior
+        val priorHash=BackupLimits.sha256(prior)
+        val safeties=app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")}.toSet()
+        repeat(3) { attempt ->
+            val preview=backups.preview(Uri.fromFile(out));val before=identity();val prefs=repo.exportPreferences()
+            val invalid=preview.copy(bundle=preview.bundle.copy(data=preview.bundle.data.copy(tasks=preview.bundle.data.tasks.map{it.copy(nodeId="no-such-node")})))
+            assertNotNull(runCatching{backups.restore(invalid)}.exceptionOrNull())
+            assertEquals(before,identity());assertEquals(prefs,repo.exportPreferences());assertNoStages()
+            assertEquals("D2 failed restore must reclaim only this operation's safety",safeties,app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")}.toSet())
+            assertEquals(priorHash,BackupLimits.sha256(prior))
+            println("BACKUP_ROLLBACK attempt=$attempt records=1/1 preferences=1/1 staging=0 safetyReclaimed=1/1 priorPreserved=1/1")
+        }
     }
 
     @Test fun firstRestorePreservesPristineSafetyWithoutTrustingExternalEmptyArchives()=runBlocking(Dispatchers.IO) {
@@ -214,10 +283,15 @@ class LargePdfBackupDeviceTest {
         cancelWhen("preview",{app.cacheDir.listFiles().orEmpty().any{it.name.startsWith("restore-") && it.name !in originalStages && File(it,BackupPaths.pdf(material.fileName)).length()>65536}}){backups.preview(Uri.fromFile(out))}
         val preview=backups.preview(Uri.fromFile(out));val stageName=preview.staging.name
         val before=identity()
+        val safetyBefore=app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")}.toSet()
+        val pdfBefore=File(app.filesDir,"pdf-materials").list().orEmpty().toSet()
         val job=launch(Dispatchers.IO){backups.restore(preview)}
-        withTimeout(30_000){while(app.filesDir.listFiles().orEmpty().none{it.name.startsWith("before-restore-") && it.name !in originalSafety} && job.isActive)delay(2)}
+        // Wait for the new PDF copy: safety export and its self-check have already completed.
+        withTimeout(30_000){while(File(app.filesDir,"pdf-materials").listFiles().orEmpty().none{it.name !in pdfBefore && it.length()>65536} && job.isActive)delay(2)}
         assertTrue(job.isActive);job.cancelAndJoin()
         assertEquals(before,identity());assertFalse(preview.staging.exists());assertNoStages()
+        assertEquals("D2 cancel after completed safety must reclaim its archive",safetyBefore,app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")}.toSet())
+        assertEquals(pdfBefore,File(app.filesDir,"pdf-materials").list().orEmpty().toSet())
         println("BACKUP_CANCEL phase=restore unchanged=1/1 staging=$stageName removed=true")
     }
 }

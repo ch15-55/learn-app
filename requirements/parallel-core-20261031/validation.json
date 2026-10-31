@@ -1,0 +1,99 @@
+{
+  "status": "before_fix_checkpoint_not_delivered",
+  "baselineProductionCommit": "ccb0f77ae8eed21e4ace4ec10dfa85e6beb2d215",
+  "baselineApkSha256": "ade684f607dd5a0147b994596a982d508337fc3d2d17bdc92d64ae00632fe4c4",
+  "baselineTestApkSha256": "f70a519447d6633da4f6ea49b67ac61ab0dc227b8e12290988a8e6309a1b3e96",
+  "beforeJvm": {
+    "read": 39,
+    "expected": 39,
+    "omitted": 0,
+    "passed": 30,
+    "failed": 9,
+    "skipped": 0,
+    "classesRead": 7,
+    "classesExpected": 7
+  },
+  "beforeJvmFailures": [
+    {
+      "class": "cn.yanxu.study.data.BackupAttachmentsTest",
+      "test": "corruptPdfRecordsFailBeforeAnyReferenceRewrite",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: Must not keep invalid raw metadata: {broken: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown"
+    },
+    {
+      "class": "cn.yanxu.study.data.BackupSafetyRulesTest",
+      "test": "malformedPdfDescriptionCannotDisappearDuringBackupValidation",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: Corrupt PDF metadata must be rejected: {broken: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown"
+    },
+    {
+      "class": "cn.yanxu.study.engine.MaterialSearchTest",
+      "test": "pageResetsAndAbsentOrInvalidMarkersStayHonest",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: page boundary case 3 expected:<7> but was:<0>"
+    },
+    {
+      "class": "cn.yanxu.study.engine.MaterialSearchTest",
+      "test": "unicodeCaseMappingKeepsOriginalTextCoordinates",
+      "type": "java.lang.StringIndexOutOfBoundsException",
+      "message": "java.lang.StringIndexOutOfBoundsException: begin 160, end 108, length 108"
+    },
+    {
+      "class": "cn.yanxu.study.engine.MaterialSearchTest",
+      "test": "mixedMarkersChooseNearestPrecedingPosition",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: mixed marker case 0 expected:<2> but was:<90>"
+    },
+    {
+      "class": "cn.yanxu.study.engine.MaterialSearchTest",
+      "test": "explicitPdfPageMetadataPreservesSourceIdentityWithoutMarker",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: expected:<7> but was:<null>"
+    },
+    {
+      "class": "cn.yanxu.study.engine.ReminderPolicyTest",
+      "test": "fullFourteenDayWindowReturnsARecheckWithoutReminderMessage",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: 必须明确14天内未找到空档：避开了上课与静默时段，顺延到 07:00。系统后台限制可能让实际送达更晚。"
+    },
+    {
+      "class": "cn.yanxu.study.engine.ReminderPolicyTest",
+      "test": "reminderFollowsAllBufferedCoursesWithinOneDay",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: expected:<2026-10-19T11:45> but was:<2026-10-19T11:30>"
+    },
+    {
+      "class": "cn.yanxu.study.engine.ReminderPolicyTest",
+      "test": "ignoringSchoolCoursesStillAvoidsPersonalBlocks",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: expected:<2026-10-19T20:15> but was:<2026-10-19T19:00>"
+    }
+  ],
+  "beforeApi33": {
+    "read": 4,
+    "expected": 4,
+    "omitted": 0,
+    "passed": 0,
+    "failed": 4,
+    "skipped": 0
+  },
+  "beforeApi33Failures": [
+    {
+      "test": "transactionFailureRollsBackRecordsPreferencesAndNewFiles",
+      "stackFirstLine": "java.lang.AssertionError: D2 failed restore must reclaim only this operation's safety expected:<[before-restore-prior-48c25ec2-6cf1-4168-adb4-b0768dd95400.zip]> but was:<[before-restore-prior-48c25ec2-6cf1-4168-adb4-b0768dd95400.zip, before-restore-1793428609715.zip]>"
+    },
+    {
+      "test": "malformedPdfMetadataWithValidChecksumsCannotChangeTheDatabase",
+      "stackFirstLine": "java.lang.AssertionError: D3 valid checksum cannot authorize corrupt PDF metadata: {broken"
+    },
+    {
+      "test": "cancellationDuringImportExportPreviewAndRestoreCleansOnlyStaging",
+      "stackFirstLine": "java.lang.AssertionError: D2 cancel after completed safety must reclaim its archive expected:<[]> but was:<[before-restore-1793428619762.zip]>"
+    },
+    {
+      "test": "restoreSmallArchiveFromOver512MiBStateKeepsCompletePrivateSafety",
+      "stackFirstLine": "java.lang.IllegalArgumentException: 备份解压总量超过 512MiB 上限"
+    }
+  ],
+  "notInherited": "Old 2.0.32 candidate f8e2d60... validation is historical; this baseline was rebuilt and verified by its actual installed digest."
+}

@@ -4,7 +4,11 @@
 
 ## 当前版本
 
-未发布源码：2.0.32 / versionCode 75（已构建并测试候选 APK），本地 [候选 APK](app/build/outputs/apk/release/app-release.apk)。本轮入口：[交接](requirements/reliability-20261031/handoff.md)、[验收数据](requirements/reliability-20261031/validation.json)。JVM 804/804，API33 70/70、API36 28/28，失败/跳过/遗漏 0；仅合成档案与专用模拟器。七天固定 42 个任务中 36 份有效五题卷、6 项缺范围保留缺卷；性能未证明稳定端到端提速，详见原始系列。正式包身份仍如下，历史数字不代表本轮重跑。
+未发布源码：2.0.32 / versionCode 75（本轮补修中，未交付）
+
+本轮 D1/D2/D3 及计时/提醒/搜索核查入口：[交接](requirements/parallel-core-20261031/handoff.md)。不继承旧包证据；正式包仍为下方2.0.31。
+
+上一候选验收（补修前的历史结果，构建路径会重建）：2.0.32 / versionCode 75，本地 [候选 APK](app/build/outputs/apk/release/app-release.apk)。本轮入口：[交接](requirements/reliability-20261031/handoff.md)、[验收数据](requirements/reliability-20261031/validation.json)。JVM 804/804，API33 70/70、API36 28/28，失败/跳过/遗漏 0；仅合成档案与专用模拟器。七天固定 42 个任务中 36 份有效五题卷、6 项缺范围保留缺卷；性能未证明稳定端到端提速，详见原始系列。正式包身份仍如下，历史数字不代表本轮重跑。
 
 **2.0.31 / versionCode 74**，2026-10-27 本地正式包：AI 助手图片发送与理解、OCR 与课表图片提取、错题图分析的可靠性修复，AI 修改学习数据的授权与撤回边界收紧。图片发送前明示会发给 DeepSeek 并可能计费。该正式版本当时使用 API33 合成模拟器，真机与真实模型调用未验。
 上一正式包 2.0.30，版本身份以[VERSIONING.md](VERSIONING.md)与[发行清单](dist/manifest.json)为准。

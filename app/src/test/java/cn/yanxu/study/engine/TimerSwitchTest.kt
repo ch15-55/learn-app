@@ -132,4 +132,26 @@ class TimerSwitchTest {
         assertEquals("sess-a2", book.sessionId)
         assertEquals(1, book.switches)
     }
+
+    @Test fun repeatedFlushAcrossMidnightReplacesBothDayRows() {
+        val crossing = Instant.parse("2026-10-22T15:50:00Z")
+        var book = running("A", "sess-a")
+        book = timerBookFlush(book, 600, crossing, zone, 1)
+        assertEquals(listOf("sess-a:2026-10-22"), book.rows.map { it.id })
+        assertEquals(600L, book.rows.single().seconds)
+        book = timerBookFlush(book, 1200, crossing, zone, 2)
+        val expectedIds = listOf("sess-a:2026-10-22", "sess-a:2026-10-23")
+        assertEquals(expectedIds, book.rows.map { it.id })
+        assertEquals(listOf(600L, 600L), book.rows.map { it.seconds })
+        book = timerBookFlush(book, 1200, crossing, zone, 3)
+        assertEquals(expectedIds, book.rows.map { it.id })
+        assertEquals(listOf(600L, 600L), book.rows.map { it.seconds })
+        assertEquals(1200L, book.rows.sumOf { it.seconds })
+        assertTrue(book.rows.all { it.taskId == "A" && it.recordedAt == 3L })
+        assertEquals("A", book.taskId)
+        assertEquals("sess-a", book.sessionId)
+        assertEquals(1200L, book.elapsedSeconds)
+        assertEquals(0, book.switches)
+        assertTrue(book.running)
+    }
 }

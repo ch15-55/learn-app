@@ -9,6 +9,15 @@ class BackupSafetyRulesTest {
         assertThrows(IllegalArgumentException::class.java){BackupRules.validate(StudySnapshot())}
     }
 
+    @Test fun malformedPdfDescriptionCannotDisappearDuringBackupValidation() {
+        val base=StudySnapshot(profiles=listOf(UserProfile(onboarded=true)),goals=listOf(ExamGoal()))
+        for(raw in listOf("{broken", "null", "{}", "[null]")) {
+            val snapshot=base.copy(versions=listOf(StudyPlanVersion("pdf-materials",1,1,raw)))
+            assertThrows("Corrupt PDF metadata must be rejected: $raw",IllegalArgumentException::class.java){BackupRules.validate(snapshot)}
+            assertThrows("Internal safety is not permission to discard corrupt references",IllegalArgumentException::class.java){BackupRules.validateSafety(snapshot)}
+        }
+    }
+
     @Test fun unonboardedSafetyPreservesIdentityWithoutRelaxingReferences() {
         val s=StudySnapshot(profiles=listOf(UserProfile(onboarded=false)),goals=listOf(ExamGoal()))
         BackupRules.validateSafety(s)

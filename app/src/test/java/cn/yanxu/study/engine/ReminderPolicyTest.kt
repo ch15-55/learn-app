@@ -55,4 +55,56 @@ class ReminderPolicyTest {
         assertTrue(plan.message().contains("1 个知识点"))
         assertFalse(plan.message().contains("计划外"))
     }
+
+    @Test fun reminderFollowsAllBufferedCoursesWithinOneDay() {
+        val now = LocalDateTime.parse("2026-10-19T07:00")
+        val chained = (0 until 15).map { index ->
+            CourseSchedule("chain-$index", "连续课程 $index", 1,
+                465 + index * 15, 480 + index * 15, 1, 16)
+        }
+        val plan = snapshot(courses = chained).planReminder(now, 8)
+        assertEquals(LocalDateTime.parse("2026-10-19T11:45"), plan.at)
+        assertTrue(plan.at.isAfter(now))
+        assertTrue(plan.shifted)
+        val minute = plan.at.hour * 60 + plan.at.minute
+        assertTrue("必须避开全部15门课程及其缓冲", chained.none {
+            minute >= it.startMinute - 15 && minute < it.endMinute + 15
+        })
+    }
+
+    @Test fun ignoringSchoolCoursesStillAvoidsPersonalBlocks() {
+        val school = CourseSchedule("school", "学校课程", 1, 19 * 60, 22 * 60,
+            exactDate = "2026-10-19")
+        val personal = CourseSchedule("block:personal", "个人挡期", 1, 19 * 60, 20 * 60,
+            exactDate = "2026-10-19", category = "临时挡期")
+        // 不保存模式记录，核对真实默认口径：学校课程不挡，个人挡期仍挡。
+        val state = snapshot(courses = listOf(school, personal)).copy(versions = emptyList())
+        assertTrue(ExamFocusMode.ignoresCourses(state))
+        val plan = state.planReminder(LocalDateTime.parse("2026-10-19T18:00"), 19)
+        assertEquals(LocalDateTime.parse("2026-10-19T20:15"), plan.at)
+        assertTrue(plan.shifted)
+        assertEquals(listOf(school, personal), state.courses)
+    }
+
+    @Test fun courseBufferEnteringQuietHoursMovesToNextMorning() {
+        val now = LocalDateTime.parse("2026-10-19T21:00")
+        val course = CourseSchedule("late", "晚间课程", 1, 21 * 60 + 45, 22 * 60 + 20, 1, 16)
+        val plan = snapshot(courses = listOf(course)).planReminder(now, 22)
+        assertEquals(LocalDateTime.parse("2026-10-20T07:00"), plan.at)
+        assertTrue(plan.at.isAfter(now))
+        assertTrue(plan.shifted)
+    }
+
+    @Test fun fullFourteenDayWindowReturnsARecheckWithoutReminderMessage() {
+        val now = LocalDateTime.parse("2026-10-19T06:00")
+        val daily = (1..7).map { day ->
+            CourseSchedule("full-$day", "全天课程 $day", day, 7 * 60, 22 * 60 + 30, 1, 16)
+        }
+        val plan = snapshot(courses = daily, reviews = listOf(ReviewSchedule("n1", "2026-10-18")))
+            .planReminder(now, 7)
+        assertTrue("无空档时仍必须给出严格未来的复查时间", plan.at.isAfter(now))
+        assertTrue("必须明确14天内未找到空档：${plan.reason}",
+            plan.reason.contains("14") && plan.reason.contains("未找到"))
+        assertEquals("无空档不能把已到期复习误作可发送提醒", "", plan.message())
+    }
 }

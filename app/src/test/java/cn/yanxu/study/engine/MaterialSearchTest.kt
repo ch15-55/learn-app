@@ -9,6 +9,9 @@ class MaterialSearchTest {
     private val gson = Gson()
     private fun rec(id: String, value: Any) = StudyPlanVersion(id, 1, 1, gson.toJson(value))
     private val node = SyllabusNode("n1", "math", "", "极限", "", "", "", "", 0, "", "", 1)
+    private fun withText(material: TextMaterial) = StudySnapshot(
+        versions = listOf(rec("text-materials", listOf(material)))
+    )
 
     @Test fun `search finds task note and material with task id`() {
         val s = StudySnapshot(
@@ -76,5 +79,53 @@ class MaterialSearchTest {
         val hit = s.searchMaterials("极限").hits.single()
         assertEquals("pdf1", hit.pdfId)
         assertEquals(3, hit.page)
+    }
+
+    @Test fun mixedMarkersChooseNearestPrecedingPosition() {
+        val examples = listOf(
+            "[p90]\n旧文字\n第 2 页\n目标" to 2,
+            "第90页\n旧文字\n---2---\n目标" to 2,
+            "---90---\n旧文字\n[p2]\n目标" to 2
+        )
+        examples.forEachIndexed { index, (text, expectedPage) ->
+            val hit = withText(TextMaterial("mixed-$index", "合成资料", text))
+                .searchMaterials("目标").hits.single()
+            assertEquals("mixed marker case $index", expectedPage, hit.page)
+        }
+    }
+
+    @Test fun pageResetsAndAbsentOrInvalidMarkersStayHonest() {
+        val examples: List<Pair<String, Int?>> = listOf(
+            "[p9]\n旧文字\n[p2]\n目标" to 2,
+            "没有页码的目标" to null,
+            "目标\n[p7]" to null,
+            "[p7]\n旧文字\n[p0]\n目标" to 7,
+            "第 0 页\n目标" to null,
+            "---0---\n目标" to null
+        )
+        examples.forEachIndexed { index, (text, expectedPage) ->
+            val hit = withText(TextMaterial("page-$index", "合成资料", text))
+                .searchMaterials("目标").hits.single()
+            assertEquals("page boundary case $index", expectedPage, hit.page)
+        }
+    }
+
+    @Test fun unicodeCaseMappingKeepsOriginalTextCoordinates() {
+        val hit = withText(TextMaterial("unicode", "合成资料", "İ".repeat(100) + "关键词\n[p7]"))
+            .searchMaterials("关键词").hits.single()
+        assertEquals("…" + "İ".repeat(40) + "关键词 [p7]", hit.snippet)
+        assertNull("命中之后的标记不能用于定位", hit.page)
+    }
+
+    @Test fun explicitPdfPageMetadataPreservesSourceIdentityWithoutMarker() {
+        val hit = withText(TextMaterial(
+            "ocr-page", "合成单页文字", "这里只有关键词，没有内嵌页码标记。",
+            taskId = "task-ocr", pdfId = "pdf-source", page = 7
+        )).searchMaterials("关键词").hits.single()
+        assertEquals("text:ocr-page", hit.sourceId)
+        assertEquals("task-ocr", hit.taskId)
+        assertEquals("pdf-source", hit.pdfId)
+        assertNull("文字资料没有 nodeId，不能猜节点", hit.nodeId)
+        assertEquals(7, hit.page)
     }
 }
