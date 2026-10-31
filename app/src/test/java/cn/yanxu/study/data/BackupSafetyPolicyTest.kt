@@ -59,4 +59,16 @@ class BackupSafetyPolicyTest {
         assertEquals(1,BackupSafetyPolicy.selectRetained(copies,copies.first().file).size)
         assertEquals(0,BackupSafetyPolicy.selectRetained(emptyList(),null).size)
     }
+
+    @Test fun ownedCopiesExcludeLegacyAndUnfinishedProducts() {
+        // 收敛只针对本应用当前命名（带序号）的副本：旧格式副本与未完成产物都不参与。
+        val files=listOf(
+            File("/tmp/before-restore-s3-1750000000000-11111111-2222-3333-4444-555555555555.zip"),
+            File("/tmp/before-restore-s4-1750000000000-99999999-8888-7777-6666-555555555555.zip"),
+            File("/tmp/before-restore-1750000000000.zip"),
+            File("/tmp/before-restore-s5-1750000000000-33333333-3333-3333-3333-333333333333.zip.part")
+        )
+        val owned=BackupSafetyPolicy.ownedCopies(files)
+        assertEquals(listOf(3L,4L),owned.map{it.sequence})
+    }
 }

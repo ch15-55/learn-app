@@ -24,8 +24,8 @@ import java.util.zip.ZipOutputStream
  *
  * 覆盖：
  * - D1：内部安全副本带应用自己的标记才能拿到内部上限；外部 ZIP 即使改名也仍按 512MiB 拒绝。
- * - D2：未完成产物用 .part 区分；连续失败/取消后有效副本数量收敛到约定上限；
- *   回滚失败时本轮副本被保留并指明位置。
+ * - D2：未完成产物用 .part 区分；连续失败/取消后**有效副本保留**且数量当场收敛到约定上限；
+ *   回滚失败时本轮副本被保留并在错误信息中指明位置。
  * - D3：校验和正确但 PDF 描述损坏的备份必须被拒绝，且原库与附件不变。
  */
 class BackupBoundaryDeviceTest {
@@ -108,6 +108,8 @@ class BackupBoundaryDeviceTest {
 
     private fun safeties() = app.filesDir.listFiles().orEmpty().filter { it.isFile && it.name.startsWith("before-restore-") && it.name.endsWith(".zip") }
     private fun partials() = app.filesDir.listFiles().orEmpty().filter { it.isFile && it.name.endsWith(".part") }
+    /** 本应用当前命名（带序号）的副本；旧格式副本不参与收敛。 */
+    private fun ownedCopies() = safeties().filter { BackupSafetyPolicy.sequenceOf(it.name) != null }
 
     @Test fun safetyCopyCarriesTheApplicationMarkerAndUniqueMonotonicName() = runBlocking(Dispatchers.IO) {
         val archive = File(dir, "target.zip"); backups.export(Uri.fromFile(archive), false)
@@ -132,18 +134,23 @@ class BackupBoundaryDeviceTest {
 
     @Test fun renamedExternalArchiveKeepsTheExternalLimitEvenInsideThePrivateDirectory() = runBlocking(Dispatchers.IO) {
         // 外部 ZIP 总量超过 512MiB，改名成 before-restore-* 放进应用私有目录：仍必须被明确拒绝。
+        // 每条附件都低于 200MiB 单项上限，超的是总量，所以拒绝原因必须是 512MiB 而不是单项上限。
         val over = File(dir, "over-limit.zip")
-        val payload = 3L * 200 * 1024 * 1024
+        val entryBytes = 175L * 1024 * 1024
         ZipOutputStream(over.outputStream()).use { zip ->
-            zip.putNextEntry(ZipEntry("evidence/a.jpg")); pad(zip, payload); zip.closeEntry()
+            zip.setLevel(java.util.zip.Deflater.NO_COMPRESSION)
+            repeat(3) { i ->
+                zip.putNextEntry(ZipEntry("evidence/a$i.jpg")); pad(zip, entryBytes); zip.closeEntry()
+            }
         }
-        assertTrue(over.length() > BackupLimits.MAX_TOTAL_BYTES)
+        assertTrue("Fixture must exceed the external total limit: ${over.length()}", over.length() > BackupLimits.MAX_TOTAL_BYTES)
         val renamed = File(app.filesDir, "before-restore-s999-${System.currentTimeMillis()}-${UUID.randomUUID()}.zip")
         over.copyTo(renamed, overwrite = true)
         try {
             val error = runCatching { backups.preview(Uri.fromFile(renamed)) }.exceptionOrNull()
             assertNotNull("Renamed external archive must be rejected", error)
             assertTrue("Reason must be the external limit: ${error?.message}", error?.message.orEmpty().contains("512MiB"))
+            assertTrue("Reason must not be the internal exception: ${error?.message}", !error?.message.orEmpty().contains("内部上限"))
             println("D1_RENAME_REJECT reason=${error?.message} unchanged=1/1")
         } finally { renamed.delete() }
     }
@@ -151,21 +158,26 @@ class BackupBoundaryDeviceTest {
     @Test fun repeatedFailuresConvergeSafetyCopiesToTheDocumentedLimit() = runBlocking(Dispatchers.IO) {
         val archive = File(dir, "target.zip"); backups.export(Uri.fromFile(archive), false)
         val safetiesBefore = safeties().map { it.name }.toSet()
+        // 升级前旧格式副本（无序号）不参与收敛，也绝不被应用删除：它们可能是唯一的恢复依据。
+        val legacyBefore = safeties().count { BackupSafetyPolicy.sequenceOf(it.name) == null }
         repeat(6) { attempt ->
             val preview = backups.preview(Uri.fromFile(archive))
             val invalid = preview.copy(bundle = preview.bundle.copy(data = preview.bundle.data.copy(
                 tasks = preview.bundle.data.tasks.map { it.copy(nodeId = "no-such-node") })))
             assertNotNull(runCatching { backups.restore(invalid) }.exceptionOrNull())
-            assertTrue("Safety copies must converge, attempt=$attempt", safeties().size <= BackupSafetyPolicy.MAX_COPIES)
+            // 失败后本轮已校验完整的副本必须保留，数量当场收敛到约定上限（协议 §3.4）。
+            assertTrue("Safety copies must converge, attempt=$attempt, got ${ownedCopies().map { it.name }}",
+                ownedCopies().size <= BackupSafetyPolicy.MAX_COPIES)
         }
-        val kept = safeties()
-        assertTrue("Valid copies must be kept, got ${kept.map { it.name }}", kept.isNotEmpty())
+        val kept = ownedCopies()
+        assertEquals("Safety copies must converge to the documented limit", BackupSafetyPolicy.MAX_COPIES, kept.size)
+        assertEquals("Legacy copies must never be deleted by the app", legacyBefore, safeties().count { BackupSafetyPolicy.sequenceOf(it.name) == null })
         // 保留下来的副本必须真的可恢复。
         val readable = kept.first { it.name !in safetiesBefore }
         val internal = backups.preview(Uri.fromFile(readable))
         try {
             assertEquals(repo.snapshot().tasks, internal.bundle.data.tasks)
-            println("D2_CONVERGE kept=${kept.size} limit=${BackupSafetyPolicy.MAX_COPIES} retainedRestorable=1/1")
+            println("D2_CONVERGE kept=${kept.size} limit=${BackupSafetyPolicy.MAX_COPIES} legacyPreserved=$legacyBefore retainedRestorable=1/1")
         } finally { backups.discard(internal) }
         assertNoStages()
         assertEquals("No unfinished product may survive", 0, partials().size)
@@ -182,8 +194,62 @@ class BackupBoundaryDeviceTest {
         println("D2_PARTIAL notOffered=1/1 reclaimed=1/1")
     }
 
-    @Test fun corruptPdfMetadataWithValidChecksumsIsRejectedWithoutTouchingTheDatabase() = runBlocking(Dispatchers.IO) {
-        for (raw in listOf("{broken", "null", "{}", "[null]")) {
+    /**
+     * D2：偏好回滚失败时，本轮安全副本是唯一的恢复依据，必须保留，并在错误信息里指明它。
+     * 故障注入：让 shared_prefs 目录不可写，使偏好写入（含回滚时的偏好恢复）真实失败。
+     */
+    @Test fun preferenceRollbackFailureKeepsTheSafetyCopyAndNamesIt() = runBlocking(Dispatchers.IO) {
+        val archive = File(dir, "target.zip"); backups.export(Uri.fromFile(archive), false)
+        val preview = backups.preview(Uri.fromFile(archive))
+        val invalid = preview.copy(bundle = preview.bundle.copy(data = preview.bundle.data.copy(
+            tasks = preview.bundle.data.tasks.map { it.copy(nodeId = "no-such-node") })))
+        val before = repo.snapshot()
+        val originalPreferences = repo.exportPreferences()
+        val prefsDir = File(app.applicationInfo.dataDir, "shared_prefs")
+        val error = try {
+            prefsDir.setWritable(false, false)
+            runCatching { backups.restore(invalid) }.exceptionOrNull()
+        } finally {
+            prefsDir.setWritable(true, false)
+        }
+        assertNotNull("Restore must fail when the preference rollback cannot run", error)
+        val message = error?.message.orEmpty()
+        assertTrue("Error must state the rollback did not complete: $message", message.contains("回滚未完成"))
+        val kept = safeties()
+        assertTrue("The safety copy must be kept as the only recovery basis", kept.isNotEmpty())
+        assertTrue("Error must name the retained copy: $message", kept.any { message.contains(it.name) })
+        assertEquals("The database must be untouched", before.tasks, repo.snapshot().tasks)
+        // 保留下来的副本必须真的可恢复。
+        val readable = kept.maxByOrNull { BackupSafetyPolicy.sequenceOf(it.name) ?: 0L }!!
+        val internal = backups.preview(Uri.fromFile(readable))
+        try {
+            assertEquals(before.tasks, internal.bundle.data.tasks)
+        } finally { backups.discard(internal) }
+        // 把偏好写回原样，避免污染后续用例。
+        repo.restorePreferences(originalPreferences)
+        println("D2_PREF_ROLLBACK copy=${readable.name} named=1/1 kept=1/1 restorable=1/1 unchanged=1/1")
+    }
+
+    /**
+     * D2：文件时间异常（时钟回拨/未来时间）不得影响留存挑选：按序号留，不按文件时间留。
+     */
+    @Test fun futureFileTimeDoesNotPushOutTheCurrentCopy() = runBlocking(Dispatchers.IO) {
+        val archive = File(dir, "target.zip"); backups.export(Uri.fromFile(archive), false)
+        repeat(3) { backups.restore(backups.preview(Uri.fromFile(archive))) }
+        val owned = ownedCopies()
+        assertEquals("Three restores must keep three copies", BackupSafetyPolicy.MAX_COPIES, owned.size)
+        val oldest = owned.minByOrNull { BackupSafetyPolicy.sequenceOf(it.name) ?: Long.MAX_VALUE }!!
+        assertTrue("The oldest copy must accept a future file time", oldest.setLastModified(System.currentTimeMillis() + 86_400_000L))
+        val before = owned.map { it.name }.toSet()
+        backups.restore(backups.preview(Uri.fromFile(archive)))
+        val after = ownedCopies()
+        assertTrue("Copies must stay within the limit, got ${after.size}", after.size <= BackupSafetyPolicy.MAX_COPIES)
+        assertNotNull("The copy of this round must be kept", after.firstOrNull { it.name !in before })
+        assertTrue("A future file time must not keep an older copy", oldest.name !in after.map { it.name })
+        println("D2_CLOCK kept=${after.size} currentKept=1/1 futureTimeIgnored=1/1")
+    }
+
+    @Test fun corruptPdfMetadataWithValidChecksumsIsRejectedWithoutTouchingTheDatabase() = runBlocking(Dispatchers.IO) {        for (raw in listOf("{broken", "null", "{}", "[null]")) {
             val archive = File(dir, "malformed.zip")
             val snapshot = repo.snapshot().copy(
                 versions = repo.snapshot().versions.filterNot { it.id == "pdf-materials" } + StudyPlanVersion("pdf-materials", 1, 1, raw))

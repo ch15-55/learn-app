@@ -147,7 +147,9 @@ class DailyUseRestoreRotationDeviceTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         waitText("今日")
         tap("我的")
-        scrollTo("数据备份与恢复")
+        // 恢复前安全副本列表现在在独立页面 me/safety（旧单页入口已在页面迁移时拆掉）。
+        scrollTo("安全副本")
+        tap("安全副本")
         scrollTo(safetyId, substring = true)
         tap(safetyId, substring = true)
         waitText("恢复备份？")

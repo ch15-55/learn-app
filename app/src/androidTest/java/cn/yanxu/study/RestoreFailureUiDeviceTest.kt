@@ -110,6 +110,35 @@ class RestoreFailureUiDeviceTest {
         }
     }
 
+    /**
+     * 「我的」→「安全副本」：恢复前安全副本列表现在在独立页面 me/safety，
+     * 旧的单页「数据备份与恢复」入口已在页面迁移时拆掉。
+     */
+    private fun openSafetyList() {
+        backToTop()
+        tap("我的")
+        scrollTo("安全副本")
+        tap("安全副本")
+    }
+
+    /** 子页面没有底部导航：按页头的返回箭头退回有底部导航的顶层页面。 */
+    private fun backToTop() {
+        repeat(4) {
+            if (rule.onAllNodesWithText("我的").fetchSemanticsNodes().isNotEmpty()) return
+            val back = rule.onAllNodesWithContentDescription("返回")
+            if (back.fetchSemanticsNodes().isEmpty()) return
+            back.onFirst().performClick()
+            rule.waitForIdle()
+        }
+    }
+
+    /** 「我的」→「恢复备份」：恢复失败的说明显示在这一页。 */
+    private fun openRestoreNotePage() {
+        backToTop()
+        scrollTo("恢复备份")
+        tap("恢复备份")
+    }
+
     /** 把 LazyColumn 滚到目标文本。列表项没被合成前 onAllNodesWithText 找不到它，所以必须先滚。 */
     private fun scrollTo(text: String, substring: Boolean = false) {
         rule.waitForIdle()
@@ -275,8 +304,7 @@ class RestoreFailureUiDeviceTest {
 
         reloadUi()
         waitText("今日")
-        tap("我的")
-        scrollTo("数据备份与恢复")
+        openSafetyList()
         openSafetyCopy(originalSafetyId)
         val stagingDuringPreview = cacheRestoreDirs()
         assertEquals("预览后应恰好多出一份恢复暂存", beforeRestoreDirs.size + 1, stagingDuringPreview.size)
@@ -290,6 +318,7 @@ class RestoreFailureUiDeviceTest {
             assertTrue("第一次「确认」必须点得到", tapConfirm())
             // 连点第二次：不能再起一次恢复。
             secondClickLanded = runCatching { tapConfirm() }.getOrDefault(false)
+            openRestoreNotePage()
             waitText("重新选择备份", substring = true)
             waitText("恢复失败", substring = true)
         } finally {
@@ -329,7 +358,7 @@ class RestoreFailureUiDeviceTest {
         assertEquals("PDF 应仍能打开", 1, pdfPageCount(pdf))
 
         // 重新选择同一份合法备份（界面里的「恢复前安全副本」列表）→ 生成新预览 → 完成恢复。
-        scrollTo("恢复前安全副本：", substring = true)
+        openSafetyList()
         val entries = rule.onAllNodes(hasText("恢复前安全副本：", substring = true) and hasClickAction()).fetchSemanticsNodes()
         assertEquals("失败尝试自己也会留下一份安全副本，列表里应有两份", 2, entries.size)
         // 重新选回本轮最初那份（内容是状态 B）。文件名里的时间戳唯一，不按 mtime 猜最后一条。
@@ -371,8 +400,7 @@ class RestoreFailureUiDeviceTest {
 
         reloadUi()
         waitText("今日")
-        tap("我的")
-        scrollTo("数据备份与恢复")
+        openSafetyList()
         openSafetyCopy(originalSafetyId)
         val stagingDuringPreview = cacheRestoreDirs()
         assertEquals("预览后应恰好多出一份恢复暂存", beforeRestoreDirs.size + 1, stagingDuringPreview.size)

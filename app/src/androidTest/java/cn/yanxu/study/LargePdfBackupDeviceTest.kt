@@ -252,15 +252,20 @@ class LargePdfBackupDeviceTest {
         val out=File(dir,"transaction.zip");backups.export(Uri.fromFile(out),false)
         val prior=File(app.filesDir,"before-restore-prior-${UUID.randomUUID()}.zip");out.copyTo(prior);created+=prior
         val priorHash=BackupLimits.sha256(prior)
-        val safeties=app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")}.toSet()
         repeat(3) { attempt ->
             val preview=backups.preview(Uri.fromFile(out));val before=identity();val prefs=repo.exportPreferences()
             val invalid=preview.copy(bundle=preview.bundle.copy(data=preview.bundle.data.copy(tasks=preview.bundle.data.tasks.map{it.copy(nodeId="no-such-node")})))
             assertNotNull(runCatching{backups.restore(invalid)}.exceptionOrNull())
             assertEquals(before,identity());assertEquals(prefs,repo.exportPreferences());assertNoStages()
-            assertEquals("D2 failed restore must reclaim only this operation's safety",safeties,app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")}.toSet())
+            // D2：提交前失败仍保留本轮已校验完整的副本（它是原档案的完整快照），
+            // 并且数量当场收敛到约定上限，不依赖下一次成功恢复（协议 §3.4）。
+            val now=app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")&&it.endsWith(".zip")}
+            val owned=now.filter{BackupSafetyPolicy.sequenceOf(it)!=null}
+            assertTrue("D2 failed restore must keep this operation's safety, attempt=$attempt",owned.isNotEmpty())
+            assertTrue("D2 safety copies must converge, attempt=$attempt, got ${owned.size}",owned.size<=BackupSafetyPolicy.MAX_COPIES)
+            assertTrue("D2 legacy copy must never be deleted",prior.name in now)
             assertEquals(priorHash,BackupLimits.sha256(prior))
-            println("BACKUP_ROLLBACK attempt=$attempt records=1/1 preferences=1/1 staging=0 safetyReclaimed=1/1 priorPreserved=1/1")
+            println("BACKUP_ROLLBACK attempt=$attempt records=1/1 preferences=1/1 staging=0 safetyKept=${owned.size} limit=${BackupSafetyPolicy.MAX_COPIES} priorPreserved=1/1")
         }
     }
 
@@ -309,8 +314,13 @@ class LargePdfBackupDeviceTest {
         withTimeout(30_000){while(File(app.filesDir,"pdf-materials").listFiles().orEmpty().none{it.name !in pdfBefore && it.length()>65536} && job.isActive)delay(2)}
         assertTrue(job.isActive);job.cancelAndJoin()
         assertEquals(before,identity());assertFalse(preview.staging.exists());assertNoStages()
-        assertEquals("D2 cancel after completed safety must reclaim its archive",safetyBefore,app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")}.toSet())
+        // D2：取消发生在安全副本写完之后 → 已校验完整的副本必须保留，且数量当场收敛（协议 §3.4）。
+        val nowSafety=app.filesDir.list().orEmpty().filter{it.startsWith("before-restore-")&&it.endsWith(".zip")}
+        val owned=nowSafety.filter{BackupSafetyPolicy.sequenceOf(it)!=null}
+        assertTrue("D2 cancel after completed safety must keep that copy",owned.isNotEmpty())
+        assertTrue("D2 cancel must keep the copy written by this attempt",owned.any{it !in safetyBefore})
+        assertTrue("D2 cancel must converge safety copies, got ${owned.size}",owned.size<=BackupSafetyPolicy.MAX_COPIES)
         assertEquals(pdfBefore,File(app.filesDir,"pdf-materials").list().orEmpty().toSet())
-        println("BACKUP_CANCEL phase=restore unchanged=1/1 staging=$stageName removed=true")
+        println("BACKUP_CANCEL phase=restore unchanged=1/1 staging=$stageName removed=true safetyKept=${owned.size}")
     }
 }
