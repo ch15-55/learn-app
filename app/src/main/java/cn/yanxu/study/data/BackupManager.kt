@@ -506,16 +506,13 @@ class BackupManager(private val repo: Repository) {
             if(!committed)try {
                 withContext(NonCancellable){created.forEach{it.delete()};oldPreferences?.let{repo.restorePreferences(it);resyncSchedules()}}
             } catch(rollback:Exception) { rollbackFailed=true; e.addSuppressed(rollback) }
-            if(!committed&&!rollbackFailed)try {
-                withContext(NonCancellable){operationSafety?.let{file->
-                    if(file.exists())check(file.delete()){"本次恢复未提交，安全副本清理失败：${file.name}"}
-                }}
-            } catch(cleanup:Exception) {e.addSuppressed(cleanup)}
-            // 回滚失败时本轮安全副本是唯一的恢复依据，必须保留，并说明它在哪里（协议 §3.4）。
-            if(rollbackFailed)runCatching { convergeSafetyCopies(operationSafety) }
+            // 本轮已校验完整的安全副本是"恢复前原档案"的完整快照：失败或取消都要保留，
+            // 它的数量当场收敛到约定上限，不依赖下一次成功恢复（协议 §3.4）。
+            runCatching { convergeSafetyCopies(operationSafety) }.onFailure { cleanup -> e.addSuppressed(cleanup) }
             // 恢复失败也要释放预览暂存：里面是全部附件的解压副本。
             // 应用的缓存清理只删可重建缓存、明确保留 restore-*，不释放就会一直堆在应用缓存里。
             runCatching { discard(preview) }
+            // 回滚失败时本轮安全副本是唯一的恢复依据，必须保留，并说明它在哪里（协议 §3.4）。
             if(rollbackFailed)throw IllegalStateException(
                 "恢复失败且回滚未完成：恢复前安全副本 ${operationSafety?.name} 已保留在应用私有目录，可用它恢复原档案。原错误：${e.message}",e)
             throw e
@@ -525,14 +522,13 @@ class BackupManager(private val repo: Repository) {
     /**
      * 有效安全副本按约定数量收敛：本轮副本永远保留，其余按序号降序补到上限。
      * 序号取自副本自己的名字，不看文件时间，因此时钟回拨或文件时间异常不会挤掉本轮有效副本。
-     * 只处理应用私有目录里本应用命名的安全副本，不做全目录清理（协议 §3.4、§3.5）。
+     * 只处理应用私有目录里**本应用当前命名**（带序号）的副本：升级前旧格式副本是可能唯一的恢复依据，
+     * 不由本应用自动删除。不做全目录清理（协议 §3.4、§3.5）。
      */
     private fun convergeSafetyCopies(current: File?) {
-        val copies=repo.context.filesDir.listFiles().orEmpty()
-            .filter{it.isFile && it.name.startsWith("before-restore-") && it.name.endsWith(".zip")}
-            .map{file->BackupSafetyPolicy.Copy(file,BackupSafetyPolicy.sequenceOf(file.name)?:0L)}
-        val kept=BackupSafetyPolicy.selectRetained(copies,current)
-        copies.filterNot{candidate->kept.any{it.file==candidate.file}}.forEach{it.file.delete()}
+        val owned=BackupSafetyPolicy.ownedCopies(repo.context.filesDir.listFiles().orEmpty().toList())
+        val kept=BackupSafetyPolicy.selectRetained(owned,current)
+        owned.filterNot{candidate->kept.any{it.file==candidate.file}}.forEach{it.file.delete()}
     }
 
     suspend fun exportProgress(uri: Uri) {

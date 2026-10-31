@@ -25,6 +25,16 @@ object BackupSafetyPolicy {
     data class Copy(val file: File, val sequence: Long)
 
     /**
+     * 只有本应用**当前命名规则**写出的副本参与数量收敛。
+     *
+     * 升级前旧格式的 before-restore-*.zip 没有序号，往往是升级前数据的唯一恢复依据，
+     * 自动删除不可逆，因此不纳入收敛范围，也绝不被本应用删除（协议 §3.4）。
+     */
+    fun ownedCopies(files: List<File>): List<Copy> = files.mapNotNull { file ->
+        sequenceOf(file.name)?.let { Copy(file, it) }
+    }
+
+    /**
      * 选出应保留的副本：本轮副本永远保留，其余按序号降序补到上限。
      * 序号来自副本自己的名字，不看文件时间，因此时钟回拨不会把本轮有效副本挤掉。
      */

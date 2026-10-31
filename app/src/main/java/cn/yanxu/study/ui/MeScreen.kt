@@ -245,7 +245,10 @@ import java.time.LocalDate
             BackupHealthSection(vm,s)
                 }
                 if(page=="me/safety") {
-            val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}?.sortedByDescending{it.lastModified()}?.take(3) ?: emptyList()
+            // 留存顺序按副本名字里的单调序号，而不是文件时间：时钟回拨不会把最新一份排到最后。
+            val safety=java.io.File(vm.repo.context.filesDir.path).listFiles()?.filter{it.name.startsWith("before-restore-") && it.extension=="zip"}
+                ?.sortedWith(compareByDescending<java.io.File>{cn.yanxu.study.data.BackupSafetyPolicy.sequenceOf(it.name)?:Long.MIN_VALUE}.thenByDescending{it.lastModified()})
+                ?.take(3) ?: emptyList()
             safety.forEach{file->
                 val stamp=java.time.Instant.ofEpochMilli(file.lastModified()).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().toString().take(19)
                 val id=file.name.removePrefix("before-restore-").removeSuffix(".zip")
