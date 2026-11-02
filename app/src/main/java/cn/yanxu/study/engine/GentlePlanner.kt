@@ -271,13 +271,39 @@ internal object IntensiveDayPlan {
                 val left = branches[branch]?.remainingMinutes() ?: 0
                 if (left > 0) left else FoundationHorizon.REVIEW_BLOCK_MINUTES
             }
+            // 2026-11-02（A18 续修）：**混合支**按支内实际任务性质分离额度。
+            //
+            // 以前只把"整支内容都学完了"的支列为受保护：支里还有新学、同时有到期复习或错题时，
+            // 整支打折 —— 支里的复习被一起压缩，后面的复习又只能消费缩减后的份额。
+            // 现在按支内任务性质分离：这一支里"到期复习/错题"要占的那一份不打折，
+            // 剩下的新学部分才按系数缩减。
+            //
+            // 判据只有一条：这条支今天**真的**有到期复习或未订正错题
+            // （[dueReview] 与排程时用的是同一份判据，不另写一份字符串比较）。
+            val reviewReserve = availableTracks.associateWith { branch ->
+                if (dueReview(branch) != null) FoundationHorizon.REVIEW_BLOCK_MINUTES else 0
+            }
             val allocation = IntensiveSchedule.allocate(target, kind, availableTracks, weights)
                 // 2026-11-02（A18）：考试周只减新学。基础小节都做完、今天只做复习/巩固的支
                 // 份额不打折；其余新学份额按系数缩减。合同："复习、错题和已保留任务不动"。
                 .withExamFactor(
                     s.examFactor(date),
-                    availableTracks.filter { (branches[it]?.remainingMinutes() ?: 0) <= 0 }.toSet()
+                    // 2026-11-02（A18 续修）：受保护支的判据是"**没有待排的新内容单元**"，
+                    // 不是"剩余分钟为 0"。
+                    // 剩余分钟是**估算**（教材范围没确认时可能是 0），但单元还在的时候，
+                    // 这一支仍然是新学支，必须参与减量；按旧判据会把它误当成"内容已学完"，
+                    // 结果考试周不减它的量，减量整块落空。
+                    // 2026-11-02（A18 续修）：受保护支的判据是"**没有待排的新内容单元**"，
+                    // 不再绕道"剩余分钟 ≤ 0"。两者在当前估算口径下等价（估算最小为 1），
+                    // 但直接看单元更贴近意图，也不依赖工作量估算。
+                    availableTracks.filter { branches[it]?.peek() == null }.toSet(),
+                    reviewReserve
                 )
+            // 2026-11-02（A18 续修）：考试周期间每一支的份额**不得超过它减量后的份额**。
+            // 正常日没有上限（保持既有行为）；考试周把上限钉死在减量后的份额上，
+            // 追加、补位与"内容已排完的支剩下的份额平摊"都绕不过它。
+            val shareCeiling: Map<String, Int>? =
+                if (s.examFactor(date) < 1.0) allocation.minutes else null
             val englishDone = (existingByBranch["english-vocabulary"] ?: 0) + (existingByBranch["english-reading"] ?: 0)
             if (budget < IntensiveSchedule.ENGLISH_MIN_MINUTES && englishDone <= 0) {
                 infeasible += "$ds 容量不足：当天可排容量 $target 分钟，扣掉已排任务只剩 $budget 分钟，不足英语 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟"
@@ -290,7 +316,7 @@ internal object IntensiveDayPlan {
                 WeekendCourses.coursesOn(date.dayOfWeek).forEach { placeWeekendCourse(it) }
                 return
             }
-            placeMainLines(allocation, existingByBranch, existingBlocksByBranch)
+            placeMainLines(allocation, existingByBranch, existingBlocksByBranch, shareCeiling)
             allocation.missingTracks.forEach { missing -> recordMissing(missing, allocation) }
         }
 
@@ -417,30 +443,48 @@ internal object IntensiveDayPlan {
          * 分配结果里权重大的支可能独占大半份额，而它受块数与块长限制，多出来的分钟谁也用不掉，
          * 当天就填不满；封顶后超出的部分按比例平摊给还装得下的支（总量不变）。
          */
-        private fun branchBudgets(allocation: IntensiveSchedule.Allocation, existingByBranch: Map<String, Int>): Map<String, Int> {
+        private fun branchBudgets(
+            allocation: IntensiveSchedule.Allocation,
+            existingByBranch: Map<String, Int>,
+            ceiling: Map<String, Int>?
+        ): Map<String, Int> {
             val tracks = IntensiveSchedule.tracksOf(kind)
             val out = tracks.associateWith { maxOf(0, (allocation.minutes[it] ?: 0) - (existingByBranch[it] ?: 0)) }
                 .toMutableMap()
             val over = tracks.sumOf { maxOf(0, (existingByBranch[it] ?: 0) - (allocation.minutes[it] ?: 0)) }
-            if (over > 0) redistribute(out, over, tracks)
+            if (over > 0) redistribute(out, over, tracks, ceiling = ceiling)
             val cap = BlockPolicy.MAX_SHARE_BLOCKS * BlockPolicy.MAX_BLOCK_MINUTES
             val excess = out.values.filter { it > cap }.sumOf { it - cap }
             out.keys.filter { out.getValue(it) > cap }.forEach { out[it] = cap }
-            if (excess > 0) redistribute(out, excess, tracks, cap)
+            if (excess > 0) redistribute(out, excess, tracks, cap, ceiling)
             return out
         }
 
-        /** 把 minutes 均分给还装得下的支（总量不变，各支份额仍按原分配比例相差不多）。 */
-        private fun redistribute(out: MutableMap<String, Int>, minutes: Int, tracks: List<String>, cap: Int = Int.MAX_VALUE) {
+        /**
+         * 把 minutes 均分给还装得下的支（总量不变，各支份额仍按原分配比例相差不多）。
+         *
+         * [ceiling] 是**每一支的份额上限**。考试周期间它等于该支**减量后**的份额：
+         * 没有它的时候，"已排超过分配"与"内容已排完的支剩下的份额"会平摊给别的支，
+         * 把减量减掉的新学额度又填回去 —— 那正是"只减新学"这条合同被破坏的地方。
+         */
+        private fun redistribute(
+            out: MutableMap<String, Int>,
+            minutes: Int,
+            tracks: List<String>,
+            cap: Int = Int.MAX_VALUE,
+            ceiling: Map<String, Int>? = null
+        ) {
             var left = minutes
             var guard = 0
             while (left > 0 && guard++ < 24) {
-                val receivers = tracks.filter { (out[it] ?: 0) < cap }
+                fun roomOf(branch: String): Int =
+                    minOf(cap, ceiling?.get(branch) ?: Int.MAX_VALUE) - (out[branch] ?: 0)
+                val receivers = tracks.filter { roomOf(it) > 0 }
                 if (receivers.isEmpty()) return
                 val each = maxOf(1, left / receivers.size)
                 var moved = 0
                 receivers.forEach { branch ->
-                    val give = minOf(each, cap - (out[branch] ?: 0), left - moved)
+                    val give = minOf(each, roomOf(branch), left - moved)
                     if (give > 0) {
                         out[branch] = (out[branch] ?: 0) + give
                         moved += give
@@ -463,10 +507,11 @@ internal object IntensiveDayPlan {
         private fun placeMainLines(
             allocation: IntensiveSchedule.Allocation,
             existingByBranch: Map<String, Int>,
-            existingBlocksByBranch: Map<String, Int>
+            existingBlocksByBranch: Map<String, Int>,
+            ceiling: Map<String, Int>?
         ) {
             val tracks = IntensiveSchedule.tracksOf(kind)
-            val shares = branchBudgets(allocation, existingByBranch).toMutableMap()
+            val shares = branchBudgets(allocation, existingByBranch, ceiling).toMutableMap()
             val shareCap = BlockPolicy.MAX_SHARE_BLOCKS * BlockPolicy.MAX_BLOCK_MINUTES
             val used = mutableMapOf<String, Int>()
             // 当天已经排过的块算进块数：同一支一天的块数上限是包含已排块的。
@@ -483,20 +528,26 @@ internal object IntensiveDayPlan {
 
             // 内容已排完的支（当天只剩二轮巩固）剩下的份额没人用：
             // 平摊给还有内容、当天还放得下的支，再走一轮——那截空档不该白留。
+            //
+            // 2026-11-02（A18 续修）：考试周期间这条平摊**不能越过该支减量后的份额上限**。
+            // "内容已排完的支"是复习/巩固族，它的份额没有被打折；
+            // 把这份没打折的份额平摊给新学支，等于把复习的额度变成新学的额度，减量被填回去。
             val doneBranches = tracks.filter { it in contentDone }
             val spare = doneBranches.sumOf { maxOf(0, (shares[it] ?: 0) - (used[it] ?: 0)) }
             if (spare > 0) {
                 val receivers = tracks.filter {
-                    it !in contentDone && (shares[it] ?: 0) - (used[it] ?: 0) >= BlockPolicy.MIN_ANY
+                    it !in contentDone && (shares[it] ?: 0) - (used[it] ?: 0) >= BlockPolicy.MIN_ANY &&
+                        (ceiling?.get(it) ?: Int.MAX_VALUE) > (shares[it] ?: 0)
                 }.sortedBy { (shares[it] ?: 0) - (used[it] ?: 0) }
                 if (receivers.isNotEmpty()) {
                     var left = spare
                     receivers.forEach { branch ->
-                        // 补多少：这一支还剩的份额与封顶还剩下的空间，取小的。
-                        val room = minOf(
+                        // 补多少：这一支还剩的份额、封顶还剩下的空间、减量后的份额上限，取小的。
+                        val room = maxOf(0, minOf(
                             shareCap - (shares[branch] ?: 0),
-                            (shares[branch] ?: 0) - (used[branch] ?: 0)
-                        )
+                            (shares[branch] ?: 0) - (used[branch] ?: 0),
+                            (ceiling?.get(branch) ?: Int.MAX_VALUE) - (shares[branch] ?: 0)
+                        ))
                         val give = minOf(left, room)
                         if (give > 0) {
                             shares[branch] = (shares[branch] ?: 0) + give

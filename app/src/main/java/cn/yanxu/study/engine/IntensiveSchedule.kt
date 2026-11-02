@@ -93,12 +93,27 @@ object IntensiveSchedule {
          *
          * 合同是"期间调低新学目标，复习、错题和已保留任务不动"——
          * 之前把系数乘在当天**总目标**上，复习块被一并压缩，减量减错了地方。
+         *
+         * 2026-11-02（A18 续修）：[protectedMinutes] 是**支内**按任务性质分离出来的额度。
+         *
+         * 混合支（这一支还有新学、同时有到期复习或错题）以前是**整支打折**，
+         * 支里的复习被一起压缩；现在把"到期复习/错题要占的那一份"从可缩减的部分里
+         * 拿出来（[protectedMinutes]），只有剩下的新学部分按系数缩减。
          */
-        fun withExamFactor(factor: Double, protectedTracks: Set<String>): Allocation {
+        fun withExamFactor(
+            factor: Double,
+            protectedTracks: Set<String> = emptySet(),
+            protectedMinutes: Map<String, Int> = emptyMap()
+        ): Allocation {
             if (factor >= 1.0) return this
             val scaled = minutes.mapValues { (track, value) ->
                 if (track in protectedTracks) value
-                else examAdjustedMinutes(value, factor, if (track == "english") ENGLISH_MIN_MINUTES else 0)
+                else {
+                    val keep = (protectedMinutes[track] ?: 0).coerceIn(0, value)
+                    val reducible = value - keep
+                    val floor = if (track == "english") ENGLISH_MIN_MINUTES else 0
+                    (examAdjustedMinutes(reducible, factor, floor) + keep).coerceAtMost(value)
+                }
             }
             return copy(minutes = scaled)
         }

@@ -109,6 +109,21 @@ object LiveSchedule {
             return track == "english-vocabulary" || track == "english-reading"
         }
 
+        /**
+         * 2026-11-02（A18 续修）：这条任务在考试周里算哪一边。
+         *
+         * 分类只有这一份（[ExamLoadPolicy]），覆盖：复习/回顾/二轮/二轮巩固/巩固这些复习族，
+         * 挂着未订正错题的任务，已有作答或计时的"已有任务"，用户手工建的任务，
+         * 以及用户手动安排的保留时段。只有真正的新学进减量预算。
+         */
+        fun loadOf(t: LearningTask): ExamLoad = examLoadOf(
+            kind = t.kind,
+            hasLearningRecord = s.attempts.any { it.taskId == t.id } || s.sessions.any { it.taskId == t.id },
+            hasOpenWrong = s.wrong.any { it.taskId == t.id && !it.resolved },
+            manualOrigin = s.identity(t).origin == "manual",
+            reservedSlot = slotsByTask[t.id]?.manuallyMoved == true
+        )
+
         // 2026-10-21（R217-01/02）：一个任务放不下，只挡住**真正依赖它的下游**，
         // 不再让"排不下"本身变成全局停止。依赖按知识点前置关系判断，不按处理顺序猜。
         val prereqOf = s.nodes.associate { it.id to it.prerequisites.split(',').map { p -> p.trim() }.filter { p -> p.isNotBlank() } }
@@ -149,8 +164,12 @@ object LiveSchedule {
                 val endedBefore = if (day == today)
                     memory.assignments.filter { it.date == date && it.endMinute <= notBefore }.map { it.taskId }.toSet()
                 else emptySet()
-                val used = memory.tasks.filter { it.date == date && it.status != "已延期" && it.id !in endedBefore }
-                    .sumOf { it.minutes }
+                // 2026-11-02（A18 续修）：当天已排的分钟按**任务性质**分开记账。
+                // 复习/错题/已有记录/保留时段用不减量的预算，新学用减量后的预算，两边各花各的：
+                // 复习块不再消费新学被减掉的那份额度，新学也不会反过来挤掉复习。
+                val settled = memory.tasks.filter { it.date == date && it.status != "已延期" && it.id !in endedBefore }
+                val usedNew = settled.filter { loadOf(it) == ExamLoad.REDUCIBLE }.sumOf { it.minutes }
+                val usedProtected = settled.filter { loadOf(it) == ExamLoad.PROTECTED }.sumOf { it.minutes }
                 val collision = memory.tasks.any { it.date == date && it.nodeId == t.nodeId && it.kind == t.kind }
                 // 已过去的时间不能重新使用：今天的下界始终是"此刻之后"，不是上一次放置的游标。
                 var floor = if (day == today) notBefore else 0
@@ -163,7 +182,11 @@ object LiveSchedule {
                 val dayMemory = memory.copy(tasks = memory.tasks.filter { it.id in assignedIds }, assignments = daySlots)
                 // 2026-11-02（A18）：复习/错题类任务用不减量的预算 ——
                 // 考试周只减新学，复习块不能因为减量被挤到别的日子。
-                val dayBudget = if (t.kind == "复习") fullBudget(day) else budget(day)
+                // 续修：判据改成统一的任务分类（[loadOf]），不再只认 kind == "复习"，
+                // 二轮、二轮巩固、错题、已有记录与用户手动安排的保留时段同样不减量。
+                val load = loadOf(t)
+                val dayBudget = if (load == ExamLoad.PROTECTED) fullBudget(day) else budget(day)
+                val used = if (load == ExamLoad.PROTECTED) usedProtected else usedNew
                 val slot = if (collision || t.minutes > dayBudget - used) null else
                     Planner.freeSlots(dayMemory, day).map { MinuteSlot(maxOf(it.start, floor), it.end) }
                         .firstOrNull { it.duration >= t.minutes }

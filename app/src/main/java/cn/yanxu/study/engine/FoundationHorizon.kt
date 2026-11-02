@@ -676,6 +676,18 @@ object FoundationHorizon {
             // 2026-11-02（A18）：考试周只减新学 —— 复习/巩固支的份额不打折，
             // 新学份额按系数缩减。合同："期间调低新学目标，复习、错题和已保留任务不动"。
             allocation = allocation.withExamFactor(source.examFactor(day), reviewTracks.toSet())
+            // 2026-11-02（A18 续修）：当天**新学总额度**。
+            //
+            // 以前只有"第一次分配"用了考试周系数，追加、补位、兜底与余量二次分配都还在用
+            // 全部剩余分钟 —— 减掉的新学被自己填了回去。现在每一份新学分钟都要从这一份额度里扣：
+            // 额度用完就是用完，任何路径都不能绕过它。
+            //
+            // 正常日的额度等于当天剩余容量，任何路径都碰不到它（保持既有行为）；
+            // 考试周按系数缩减。
+            //
+            // 英语不计入这一份：每天英语 ≥30 分钟是产品底线（[IntensiveSchedule.ENGLISH_MIN_MINUTES]），
+            // 英语的份额在 [IntensiveSchedule.allocate] 里已经钉住保底，不能被减量再压一次。
+            var newLearningAllowance = examAdjustedMinutes(left, source.examFactor(day))
 
             fun nodeBusy(nodeId: String, kindTag: String) =
                 scheduledTasks.any { it.date == day.toString() && it.nodeId == nodeId && it.kind == kindTag && it.status != "已延期" }
@@ -730,6 +742,11 @@ object FoundationHorizon {
                 .coerceAtMost(TrackWorkload.MAX_UNIT_MINUTES)
                 if (minutes < BlockPolicy.MIN_ANY) return false
                 if (whole && minutes < need) return false
+                // 2026-11-02（A18 续修）：新学分钟从**当天的新学总额度**里出。
+                // 复习/巩固/错题与已保留任务不受这条约束（合同："复习、错题和已保留任务不动"）。
+                // 英语不计入（见上面新学总额度的说明）。
+                val newLearningTask = ExamLoadPolicy.isNewLearningKind(kind) && unit.trackId !in englishTracks
+                if (newLearningTask && minutes > newLearningAllowance) return false
                 val task = if (kindTag == "二轮巩固" && keep != null) emitKeep(source, node, unit, day, minutes, keep)
                 else emit(source, node, unit, day, minutes, kind, foundation, if (isFoundationRound(kind)) codeExerciseFor(unit.trackId) else "", continuation)
                 val assignment = TaskAssignment(task.id, task.id, day.toString(), chosen.first, chosen.first + minutes)
@@ -747,6 +764,7 @@ object FoundationHorizon {
                 scheduledTasks = scheduledTasks + task
                 scheduledAssignments = scheduledAssignments + assignment
                 left -= minutes
+                if (newLearningTask) newLearningAllowance -= minutes
                 perTrack[unit.trackId] = (perTrack[unit.trackId] ?: 0) + 1
                 usedTrack[unit.trackId] = (usedTrack[unit.trackId] ?: 0) + minutes
                 if (kindTag == "二轮巩固") keepSeq[unit.trackId] = (keepSeq[unit.trackId] ?: 0) + 1
@@ -1182,8 +1200,15 @@ object FoundationHorizon {
                 }
                 val canTake = tracks.filter { (leftWeights[it] ?: 0) > 0 && (perTrack[it] ?: 0) < maxBlocksPerTrack }
                 if (canTake.isEmpty()) break
+                // 2026-11-02（A18 续修）：二次分配只能用**当天分配里还没用完的份额**，
+                // 不能拿全部剩余容量重新分一遍 —— 考试周减掉的新学额度会在这里被自己填回去。
+                // 正常日这份"未用完的份额"就等于剩余容量（分配总量 = 当天目标），
+                // 所以既有行为不变；考试周它小于剩余容量，减量守得住。
+                val englishLeft = maxOf(0, (allocation.minutes["english"] ?: 0) -
+                    (usedTrack["english-vocabulary"] ?: 0) - (usedTrack["english-reading"] ?: 0))
+                val unusedShare = tracks.sumOf { maxOf(0, (allocation.minutes[it] ?: 0) - (usedTrack[it] ?: 0)) } + englishLeft
                 val second = IntensiveSchedule.allocate(
-                    left, kind, canTake,
+                    min(left, unusedShare), kind, canTake,
                     if (policy.workloadWeights) leftWeights else null,
                     englishMinutes = 0
                 )
