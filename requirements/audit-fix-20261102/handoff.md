@@ -99,8 +99,10 @@
 | 项 | 值 |
 |---|---|
 | 分支 | `task/audit-fix-20261102` |
-| 本轮提交 | `91f1f55` 实现改动 → `0cd8aa5` 回归用例 → `8fec4ff` 题稿修订 → 文档收口提交 |
-| 远端 | 见文末"推送结果"（推送后用 `git ls-remote origin refs/heads/task/audit-fix-20261102` 核对） |
+| 本轮提交 | `91f1f55` 实现改动 → `0cd8aa5` 回归用例 → `8fec4ff` 题稿修订 → `85a9e28` 文档收口 |
+| 收口 HEAD | `85a9e28f58040eb5859e46e61952620d649e4da0` |
+| 远端 SHA | `git ls-remote origin refs/heads/task/audit-fix-20261102` → `85a9e28f58040eb5859e46e61952620d649e4da0`（与本地一致） |
+| 推送结果 | `953ff1a..85a9e28  task/audit-fix-20261102 -> task/audit-fix-20261102`（推送成功） |
 | 仓库检查 | `tools/check_repository_hygiene.py` errors 0 / missing 0；`tools/git_backup_check.py` problems 0 |
 | 构建环境 | JDK Temurin 17.0.20.101-hotspot、Gradle 8.11.1（wrapper）、Windows 11 |
 | 设备环境 | 私有 ADB 端口 5039；API33 `yanxu-parallel-core-20261031-api33`、API36 `yanxu-parallel-core-20261031-api36` |
