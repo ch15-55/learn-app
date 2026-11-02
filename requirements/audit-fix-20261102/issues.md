@@ -15,12 +15,16 @@
 | 第一轮收口全量 JVM | `app/build/test-results/testDebugUnitTest/`（第一轮跑完时） | 110 类 / 871 例 / 通过 871 / 失败 0 / 跳过 0 / 遗漏 0 |
 | **第二轮收口全量 JVM** | `app/build/test-results/testDebugUnitTest/` | 111 类 / 897 例 / 通过 897 / 失败 0 / 错误 0 / 跳过 0 / 遗漏 0 |
 | **第三轮收口全量 JVM** | `app/build/test-results/testDebugUnitTest/` | **113 类 / 920 例 / 通过 920 / 失败 0 / 错误 0 / 跳过 0 / 遗漏 0** |
+| **第四轮收口全量 JVM** | `app/build/test-results/testDebugUnitTest/` | **114 类 / 924 例 / 通过 924 / 失败 0 / 错误 0 / 跳过 0 / 遗漏 0** |
 | 第二轮新增规则回归 | `app/src/test/.../AuditFix20261102Round2Test.kt` | 26 例（纯函数与规则层） |
 | **第三轮新增规则回归** | `app/src/test/.../AuditFix20261102Round3Test.kt` | **16 例**（A18 真实调用链，含 6 例改前必须失败的反例） |
 | **第三轮新增容量契约** | `app/src/test/.../A39CapacityContractTest.kt` | **7 例**（资料序列化字节与备份上限的算术自洽） |
+| **第四轮新增规则回归** | `app/src/test/.../AuditFix20261102Round4Test.kt` | **4 例**（A17 交接轮次判据、旧登记不得早退、槽位交替、去重判据不变） |
 | 第二轮新增设备回归 | `app/src/androidTest/.../AuditFix20261102Round2DeviceTest.kt` | 8 例（Room / WorkManager / 真实 PDF 渲染 / 聊天内存态） |
 | **第三轮新增设备回归** | `app/src/androidTest/.../AuditFix20261102Round3ExamWeekDeviceTest.kt`、`A39MaterialCapacityDeviceTest.kt` | **3 + 4 例**（真实 Room 排程读回 / 资料迁移与往返） |
+| **第四轮新增设备回归** | `app/src/androidTest/.../AuditFix20261102Round4ReminderQueueDeviceTest.kt` | **1 例**（并发重建后队列只有一份、worker 正常结束、登记与轮次一致） |
 | **第三轮覆盖升级证据链** | `build/audit-fix-20261102/device-streams/upgrade-*.txt` | 旧包播种 → 覆盖安装候选 → 逐项读回，两台模拟器各 2/2 通过 |
+| **第四轮 A17 根因与改前/改后证据** | `build/audit-fix-20261102/round4/` | 改前：API36 队列丢失 + API33 worker 被自取消；改后：两台 22/22、API36 8 轮并发环 0 失败、覆盖升级两台 11/11 |
 | 题库内容审计 | `python -X utf8 tools/audit_h6_quizzes.py` | 514 份 / 2570 题；重复题干 0 处、长度泄答 0 处、退出码 0 |
 | 阶段二台账复校 | `python -X utf8 tools/check_phase2_ledger.py phase2-rewrite-16` | 源稿 11 份 / 台账 11 份 / 题目 70 道，afterHash 与磁盘现文相符 |
 
@@ -156,15 +160,50 @@ python -X utf8 build/parallel-core-20261031/recount_tests.py app/build/test-resu
 - 修改：`engine/ReminderPolicy.kt` 增加 `dueGraceMinutes`（默认 30 分钟）与 `strictlyFuture`；`ui/ScheduleAwareReminderWorker.kt` 两处"排下一次"改为 `strictlyFuture = true`。
 - 回归：`AuditFix20261102Test.control_reminderJustBeforeDueStaysToday` / `regression_workerAtDueMustNotRescheduleTomorrow`。
 
-### A17 [P1] 课表提醒队列重建与去重状态可能脱节 —— 部分修复（第三轮复核：Android 16 上未闭环）
-- 复核：启动 `schedule` 用 REPLACE 取消原未来任务；即时 worker 算出相同 nextAt 时 `scheduleAt` 因字符串相等直接 return，新未来任务没被创建；改提醒小时只重建普通提醒；恢复备份的 `resyncSchedules` 未重建课表提醒。
+### A17 [P1] 课表提醒队列重建与去重状态可能脱节 —— 已修复（第四轮闭环：Android 16 上转绿）
+- 复核（第三轮留下的问题）：启动 `schedule` 用 REPLACE 取消原未来任务；即时 worker 算出相同 nextAt 时 `scheduleAt` 因字符串相等直接 return，新未来任务没被创建；改提醒小时只重建普通提醒；恢复备份的 `resyncSchedules` 未重建课表提醒。
 - 第二轮修改：
   - **去重键改成"已排且仍有效"**：`engine/ReminderPolicy.kt` 新增 `scheduleReminderAlreadyScheduled(registeredAt, registeredToken, currentToken, at)`——时刻相同**且**登记属于当前这一轮排队才早退。`ui/ScheduleAwareReminderWorker.kt` 的偏好里新增 `queueToken`/`nextToken`：`schedule()` 换轮次时清掉登记，`scheduleAt()` 先判据再排队、排队成功后才写登记。
   - **改小时也重建课表队列**：`ui/StudyViewModel.kt` 新增 `rebuildReminderQueues()`，提醒小时或开关变化后按最终偏好重建**两个**队列；AI 桥接的顺序也改成先落小时再落课表开关。
   - **恢复备份也重建**：`data/BackupManager.kt` 的 `resyncSchedules` 增 `ScheduleAwareReminderWorker.schedule(...)`。
   - **启动路径**：`ui/StudyViewModel.kt` 的 `openLibrary` 无论开关都走一次 `schedule`，关闭时把上一轮排队与登记一起清掉。
-- 回归：设备层 `AuditFix20261102Round2DeviceTest.scheduleReminderQueueSurvivesRebuildAndDedup`（重建后恰好 1 个待执行任务、同一时刻重复排程不产生第二份、关闭后队列清空）；JVM 层 `AuditFix20261102Round2Test.regression_reminderDedupNeedsSameQueueToken`。
-- **第三轮复核（未闭环）**：同一条设备用例在 **API36（Android 16）模拟器上稳定失败** —— "重建后只能有一个待执行的课表提醒任务" expected 1 but was 0；**清空应用数据后仍复现**，API33 上通过。机制疑似 worker 内部 `enqueueUniqueWork(REPLACE)` 取消自身那一支（worker 跑完后把下一次排上时，REPLACE 把正在跑的这条一起取消）。**本轮只定位与如实记录，未改 `ScheduleAwareReminderWorker`**（不在本轮尾项范围内）。因此 A17 在 Android 16 上**不能算已修复**。
+- **第四轮复核：真因不是"REPLACE 取消自己"这一个，而是两件事叠在一起**（原始证据在 `build/audit-fix-20261102/round4/`）：
+  1. **worker 与它排下的"下一次提醒"共用同一个 unique work 身份**，而 WorkManager 的官方语义是
+     `ExistingWorkPolicy.REPLACE` 会**取消并删除**同名未完成的工作（正在执行的 worker 自己也不例外）。
+     设备 logcat 实证：改前 worker 每次交接都被自己的 enqueue 取消
+     （`CancelWorkRunnable.forNameInline` ← `EnqueueRunnable.enqueueWorkWithPrerequisites`），
+     worker 永远报不出 SUCCESS —— "交接"这一步把自己杀了。
+  2. **去重登记会活过它所描述的那份任务**：改前 worker 在交接时读的是**当时的**排队轮次，
+     而 `enqueueUniqueWork` 是异步的，**重建（启动/改小时/开关/AI 设置/恢复备份）与交接会交错**：
+     重建先换轮次并取消旧任务，旧 worker 随后读到新轮次、给那份**已经被取消掉**的任务写下"已排"登记；
+     下一轮看到这个登记就早退，**当天的课表提醒再也不会排上** —— 队列里 0 个待执行任务。
+- 第四轮修改（`ui/ScheduleAwareReminderWorker.kt`、`engine/ReminderPolicy.kt`）：
+  - **两个槽位交替**：`schedule-aware-reminder` 与 `schedule-aware-reminder-next`。
+    worker 永远把"下一次提醒"挂到**另一个**槽位（`otherReminderSlot`），REPLACE 只作用在空闲的那个槽位上，
+    取消不到正在执行的 worker 自己；任何时刻只有一个槽位挂着待执行的提醒，槽位交替推进。
+  - **排队轮次在入队时写进 inputData**：worker 交接前用 `reminderHandoffAllowed(workerRound, currentRound)` 核对，
+    这一轮被重建作废就**直接退出**（由重建排的那一份负责排下一次），旧 worker 不再写登记、也不会多排一份未来提醒。
+  - **登记写的是 worker 自己那一轮的轮次**：旧轮次的登记永远不可能让新一轮早退。
+  - **队列的读改写串行化**（`queueLock`）：重建与交接不会交错出"刚取消又被写回登记"。
+  - **重建要清掉另一个槽位**：改前只 REPLACE 一个身份，另一个身份里的待执行提醒会留下 → 会产生两份未来提醒；现在两个槽位一起清。
+  - **提醒小时不再靠猜**：`schedule(context, enabled, hour)` 的 `hour` 以前是**死参数**（worker 自己从 DataStore 读），
+    现在写进 inputData，worker 用入队时那一轮的小时；DataStore 仍作为没有 inputData 时的兜底（覆盖升级路径）。
+  - 队列里所有工作统一打 tag `yanxu-schedule-reminder`，便于整体读回真实队列状态。
+- 回归：
+  - 规则层 `app/src/test/.../AuditFix20261102Round4Test.kt`（4 例）：交接轮次判据、旧 worker 不得写"已排"登记、槽位交替、原有去重判据不变。
+  - 设备层 `AuditFix20261102Round2DeviceTest.scheduleReminderQueueSurvivesRebuildAndDedup`（原用例加严）：
+    除"重建后只能有一个待执行任务"外，新增 **"跑过的 worker 必须正常结束（SUCCEEDED），不能被自己的交接取消掉"**
+    与 **"去重登记的轮次必须等于当前排队轮次"** 两条断言。用例只引用改前就存在的公开符号，
+    所以**同一份测试包**既能跑改后的候选，也能装到改前的包上取"改前失败"证据。
+  - 设备层 `AuditFix20261102Round4ReminderQueueDeviceTest.reminderQueueSurvivesConcurrentRebuild`（1 例）：连续 5 次重建（并发重建）后队列里仍只有一份待执行提醒、worker 正常结束、登记与当前轮次一致；关闭后不残留、也不留"已排"的假登记。
+- 改前/改后（同一份测试包、同一台设备）：
+  - **改前 + API36**：`重建后只能有一个待执行的课表提醒任务 expected:<1> but was:<0>`（`round4/before-fix-api36-a17.txt`）。
+  - **改前 + API33**：队列条数断言通过，但 **"跑过的 worker 必须正常结束"失败**（`round4/before-fix-api33-a17.txt`）——
+    即 API33 上丢的是"worker 被自己取消"，不是队列条数；这条正是原来被当成"已通过"的部分。
+  - **改后**：API33 / API36 各 6 个测试类 / 22 例全过；API36 上"连续 8 轮不清数据连跑"复现环 **0 失败**（改前同环 8 轮里失败 3 轮）。
+- 边界：**A17 在 Android 16 模拟器上闭环**。仍未验：真机与 OEM 的后台策略/权限弹窗、跨天真实到点投递、
+  厂商省电策略下的实际送达时间、长期多日的提醒连续性（见 V01/V08）。
+
 
 ### A18 [P1] 考试/实习周减量模式未接入活动排程 —— 部分修复（第三轮补齐三处真实调用链）
 - 第一轮改法把系数乘在**当天总目标**上，复核已指出偏差："合同写的是期间调低**新学**目标，复习、错题和已保留任务不动；本轮在当天总量层打折，未在份额层把复习与新学分开，复习块可能被一并压缩。"
@@ -362,6 +401,9 @@ python -X utf8 build/parallel-core-20261031/recount_tests.py app/build/test-resu
 | 混合支的到期复习在考试周**整条消失** | **App 缺陷**（已修） | 见 A18：`protectedTracks` 判据与混合支整支打折。 |
 | 受保护支判据绕道"剩余分钟 ≤ 0" | **口径澄清**（不是缺陷） | 改成直接看"没有待排的新内容单元"。两者在当前估算口径下等价（估算最小为 1），改后不依赖工作量估算、更贴近意图。设备上"考试周与正常日排出同样计划"的真因是**数据库残留的考试周记录**（夹具问题，见上一行），不是这条判据。 |
 | 资料总量与备份上限不自洽（合法档案备份不出去） | **App 缺陷**（已修） | 见 A39：实测 500 份 × 20 万字最坏 ≈ 572MiB，超过 32MiB 的 `data.json` 上限。 |
+| 课表提醒 worker 在交接时被自己的 enqueue 取消（`CancelWorkRunnable.forNameInline` ← `EnqueueRunnable`） | **App 缺陷**（已修） | 见 A17：worker 与"下一次提醒"共用同一个 unique work 身份，而 `ExistingWorkPolicy.REPLACE` 的官方语义是取消并删除同名未完成的工作（含正在执行的自己）。改前 worker 永远报不出 SUCCESS。 |
+| 去重登记"已排"指向一份**已经被重建取消掉**的任务，下一轮据此早退 → 队列空、当天提醒静默丢失 | **App 缺陷**（已修） | 见 A17：`enqueueUniqueWork` 异步，重建与交接交错；worker 交接时读的是"当时的"轮次。改后轮次在入队时写进 inputData，交接前核对。 |
+| A17 在 API33 上"通过"、API36 上失败，看起来像平台差异 | **不是平台差异，是断言覆盖不足** | 同一份测试包装到改前的包上：API33 队列条数断言通过但"worker 必须正常结束"失败，API36 连队列条数都失败 —— 两个 API 各有一半问题，之前只看到其中一半。 |
 
 ---
 
