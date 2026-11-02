@@ -168,11 +168,6 @@ fun StudySnapshot.quick15(now: LocalDateTime, date: String = now.toLocalDate().t
     val windowEnd = windows.filter { nowMinute >= it.startMinute && nowMinute < it.endMinute }.minOf { it.endMinute }
     val usedMinutes = tasks.filter { it.date == date && it.status != "已延期" && shownInCurrentPlan(it) }.sumOf { it.minutes }
     val budgetLeft = (Planner.suggestedMinutes(this, day) - usedMinutes).coerceAtLeast(0)
-    val available = minOf(windowEnd, nextStart ?: windowEnd, nowMinute + budgetLeft) - nowMinute
-    if (available < 5) {
-        val why = if (budgetLeft < 5) "今日预算只剩 $budgetLeft 分钟" else "离下一项安排只剩 $available 分钟"
-        return QuickStep(null, "", 0, "$why，不足一个完整小步，不硬塞。")
-    }
     val candidates = active.mapNotNull { task ->
         val node = nodes.find { it.id == task.nodeId } ?: return@mapNotNull null
         if (!Planner.prerequisitesMet(node, mastery)) return@mapNotNull null
@@ -182,6 +177,13 @@ fun StudySnapshot.quick15(now: LocalDateTime, date: String = now.toLocalDate().t
     val chosen = candidates.firstOrNull()
         ?: return QuickStep(null, "", 0, "今天没有可推进的已排任务；不临时生成新任务，也不虚构可完成性。")
     val (task, node) = chosen
+    // 2026-11-02（A26）：推进一项**已经排进计划**的任务不是新增计划，
+    // 不能再把它自己的分钟当作预算扣一次；预算只用来限制计划外的新增时间。
+    val available = minOf(windowEnd, nextStart ?: windowEnd, nowMinute + budgetLeft + task.minutes) - nowMinute
+    if (available < 5) {
+        val why = if (budgetLeft < 5) "今日预算只剩 $budgetLeft 分钟" else "离下一项安排只剩 $available 分钟"
+        return QuickStep(null, "", 0, "$why，不足一个完整小步，不硬塞。")
+    }
     val guide = TaskGuide.forTask(task, node)
     val nextStep = guide.steps.withIndex().firstOrNull { (i, _) -> task.steps and (1 shl i) == 0 }
     val rawText = nextStep?.value?.text ?: "收尾：做本任务固定五题小测中的前几题，核对一个错因"

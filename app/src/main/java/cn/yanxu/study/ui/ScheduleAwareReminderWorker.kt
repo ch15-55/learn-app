@@ -43,7 +43,7 @@ class ScheduleAwareReminderWorker(context: Context, params: WorkerParameters) : 
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
-            scheduleAt(applicationContext, s.planReminder(plan.at.plusMinutes(1), hour).at)
+            scheduleAt(applicationContext, s.planReminder(plan.at.plusMinutes(1), hour, strictlyFuture = true).at)
             return Result.success()
         }
         val text = plan.message()
@@ -64,7 +64,7 @@ class ScheduleAwareReminderWorker(context: Context, params: WorkerParameters) : 
                     .setContentIntent(intent).setAutoCancel(true).build()
             )
         }
-        scheduleAt(applicationContext, s.planReminder(plan.at.plusMinutes(1), hour).at)
+        scheduleAt(applicationContext, s.planReminder(plan.at.plusMinutes(1), hour, strictlyFuture = true).at)
         return Result.success()
     }
 

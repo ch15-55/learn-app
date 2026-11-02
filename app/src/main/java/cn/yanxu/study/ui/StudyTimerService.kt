@@ -67,14 +67,28 @@ class StudyTimerService:Service() {
                 }
                 is TimerIntake.Halt -> {
                     ticker?.cancelAndJoin()
-                    if(intake.flushFirst) flush(true)
-                    prefs.edit().clear().commit()
-                    publishMain { saveError.value=false;task.value=null;seconds.value=0;switchError.value=intake.notice }
+                    // 2026-11-02（A15）：落盘失败时不能清空会话。
+                    // 未保存的时长要留下恢复依据（会话、锚点、saveFailedAt），
+                    // 下一次启动或 tick 才能重试；否则这段时间就静默丢了。
+                    val saved=if(intake.flushFirst)flush(true) else true
+                    if(saved) {
+                        prefs.edit().clear().commit()
+                        publishMain { saveError.value=false;task.value=null;seconds.value=0;switchError.value=intake.notice }
+                    } else {
+                        publishMain { saveError.value=true;switchError.value="本次学习时长还没保存成功，会话已保留，恢复后会继续重试" }
+                    }
                     stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
                 }
                 is TimerIntake.Begin -> {
                     ticker?.cancelAndJoin()
-                    flush(true)
+                    // 2026-11-02（A15）：上一段没保存成功时不能直接换新会话，
+                    // 否则未落盘的时长失去恢复依据。保留旧会话并提示。
+                    val saved=flush(true)
+                    if(!saved){
+                        publishMain { saveError.value=true;switchError.value="上一段学习时长还没保存成功，仍保留原会话；请稍后再试" }
+                        stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
+                        return@withLock
+                    }
                     if(intake.freshSession) {
                         val nowElapsed=SystemClock.elapsedRealtime()
                         prefs.edit().putString("task",intake.taskId).putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putInt("boot",boot()).putLong("carried",0).putLong("savedSlice",0).commit()
@@ -110,8 +124,9 @@ class StudyTimerService:Service() {
             }
         }
     }
-    private suspend fun flush(force:Boolean=false) {
-        val id=prefs.getString("task",null) ?: return
+    /** 2026-11-02（A15）：返回本次落盘是否成功。false 表示有时长还没写进库，会话必须保留。 */
+    private suspend fun flush(force:Boolean=false):Boolean {
+        val id=prefs.getString("task",null) ?: return true
         val anchor=prefs.getLong("elapsed",0)
         val nowElapsed=SystemClock.elapsedRealtime()
         val decision=cn.yanxu.study.engine.timerResume(prefs.getInt("boot",-2),boot(),anchor,prefs.getLong("lastBeat",0),nowElapsed,recovering=recovering)
@@ -119,19 +134,19 @@ class StudyTimerService:Service() {
         if(decision=="discard-reboot"){
             prefs.edit().clear().commit()
             publishMain { saveError.value=false;task.value=null;seconds.value=0 }
-            stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return
+            stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();return true
         }
         if(decision=="discard-gap"){
             val carried=prefs.getLong("carried",0)+prefs.getLong("savedSlice",0)
             prefs.edit().putString("session",UUID.randomUUID().toString()).putLong("wall",System.currentTimeMillis()).putLong("elapsed",nowElapsed).putLong("lastBeat",nowElapsed).putLong("carried",carried).putLong("savedSlice",0).commit()
             publishMain { seconds.value=carried }
-            return
+            return true
         }
         val duration=((nowElapsed-anchor)/1000).coerceIn(0,86400)
         val carried=prefs.getLong("carried",0)
         publishMain { seconds.value=(carried+duration).coerceAtMost(86400) }
-        if(!force && duration%5!=0L && task.value!=null){prefs.edit().putLong("lastBeat",nowElapsed).commit();return}
-        val session=prefs.getString("session",null) ?: return
+        if(!force && duration%5!=0L && task.value!=null){prefs.edit().putLong("lastBeat",nowElapsed).commit();return true}
+        val session=prefs.getString("session",null) ?: return true
         val start=Instant.ofEpochMilli(prefs.getLong("wall",System.currentTimeMillis()))
         val entries=sessionSlices(session,id,start,duration,ZoneId.systemDefault(),System.currentTimeMillis())
         val ended=try {
@@ -145,7 +160,7 @@ class StudyTimerService:Service() {
             // 保存失败不清空会话：保留本机会话记录，下一次 tick 继续重试，避免静默丢失已学时长。
             publishMain { saveError.value=true }
             prefs.edit().putLong("lastBeat",nowElapsed).putLong("saveFailedAt",System.currentTimeMillis()).commit()
-            return
+            return false
         }
         publishMain { saveError.value=false }
         prefs.edit().putLong("lastBeat",nowElapsed).putLong("savedSlice",duration).remove("saveFailedAt").commit()
@@ -154,6 +169,7 @@ class StudyTimerService:Service() {
             publishMain { task.value=null;seconds.value=0 }
             stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
         }
+        return true
     }
     override fun onDestroy(){scope.cancel();super.onDestroy()}
     companion object {

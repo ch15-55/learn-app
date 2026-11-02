@@ -335,7 +335,7 @@ import kotlinx.coroutines.launch
                   if(finishedTask)scope.launch{list.animateScrollToItem((list.layoutInfo.totalItemsCount-1).coerceAtLeast(0))}
                   else if(future)edit=true
                   else if(timer==id)vm.pauseTimer()
-                  else vm.enterTaskForStudy(task)
+                  else vm.enterTaskForStudy(task,true)
               },Modifier.weight(1f).heightIn(min=48.dp).testTag("task-primary"),enabled=eligible || finishedTask) {
                   Text(if(task.finished())"查看记录" else if(task.status=="已延期")"顺延记录" else if(future)"调整安排" else if(timer==id)"暂停计时" else "开始学习")
               }

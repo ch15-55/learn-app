@@ -243,7 +243,13 @@ object IntensiveSchedule {
         val capacity = grossCapacityMinutes(s, date, notBeforeMinute)
         if (capacity < ENGLISH_MIN_MINUTES) return 0
         val soft = ((capacity * TARGET_UTILIZATION).toInt() / 5) * 5
-        return maxOf(ENGLISH_MIN_MINUTES, soft).coerceAtMost(capacity)
+        val base = maxOf(ENGLISH_MIN_MINUTES, soft).coerceAtMost(capacity)
+        // 2026-11-02（A18/A20）：考试周减量与假期每日上限必须接入**实际排程**，
+        // 不能只停在预览和实时顺延里。已经排过和已完成的分钟不会被删除
+        // （两个生成器都用 target-已用 计算剩余），只会让当天能新排的内容变少。
+        val exam = examAdjustedMinutes(base, s.examFactor(date))
+        val holiday = holidayAdjustedMinutes(exam, s.inHoliday(date), s.academicCalendar()?.holidayMinutes ?: 0)
+        return holiday.coerceAtMost(capacity)
     }
 
     /**

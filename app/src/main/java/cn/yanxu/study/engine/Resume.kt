@@ -65,9 +65,16 @@ fun StudySnapshot.resumeCard(date: String, timerTaskId: String?): ResumeCard? {
     return null
 }
 
+/** 每个任务固定五步（见 TaskGuide）。steps 是**位图**，不是完成数量。 */
+private const val GUIDE_STEP_COUNT = 5
+
 private fun taskNextStep(t: LearningTask): String = when {
     t.status == "学习中" -> "接着上次的步骤，先看材料位置"
     t.steps == 0 -> "从第一步开始，先看材料"
-    t.steps >= 5 -> "收尾并记录这次结果"
-    else -> "下一步：第 ${t.steps + 1} 步"
+    else -> {
+        // 2026-11-02（A25）：按位图找第一个没完成的步骤。
+        // 只完成第 1、3 步（0b00101）不能说"收尾"，也不能跳到第 5 步。
+        val next = (0 until GUIDE_STEP_COUNT).firstOrNull { t.steps and (1 shl it) == 0 }
+        if (next == null) "收尾并记录这次结果" else "下一步：第 ${next + 1} 步"
+    }
 }

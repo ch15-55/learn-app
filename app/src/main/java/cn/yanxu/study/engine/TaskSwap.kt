@@ -43,6 +43,19 @@ fun StudySnapshot.checkSwap(a: LearningTask, b: LearningTask, today: LocalDate =
     val newBEnd = newBStart + b.minutes
     if (newAEnd > 1440 || newBEnd > 1440) return SwapCheck(false, "交换后有一项会超过当天 24:00")
 
+    // 2026-11-02（A21）：交换后的整段必须落在当天真实可学习时段内。
+    // 只避开其它任务和课程还不够；越出可用窗口的长任务会把学习排到不能学的时间。
+    fun outsideAvailability(date: String, start: Int, end: Int): String? {
+        val day = LocalDate.parse(date)
+        val windows = availability.filter { it.dayOfWeek == day.dayOfWeek.value && !it.rest }
+        if (windows.isEmpty()) return null
+        if (windows.none { start >= it.startMinute && end <= it.endMinute })
+            return "交换后会落到当天可学习时段之外"
+        return null
+    }
+    outsideAvailability(b.date, newAStart, newAEnd)?.let { return SwapCheck(false, it) }
+    outsideAvailability(a.date, newBStart, newBEnd)?.let { return SwapCheck(false, it) }
+
     fun blocked(date: String, start: Int, end: Int, selfId: String): String? {
         val day = LocalDate.parse(date)
         // 第零节：手工重排与默认生成、实时顺延共用同一排程口径，课程不再在忽略模式下挡回时段。

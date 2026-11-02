@@ -31,15 +31,19 @@ fun StudySnapshot.planReminder(
     now: LocalDateTime,
     preferredHour: Int,
     quietStartMinute: Int = 22 * 60 + 30,
-    quietEndMinute: Int = 7 * 60
+    quietEndMinute: Int = 7 * 60,
+    /** 2026-11-02（A16）：到点后多久之内仍算"今天这一次的提醒"。后台调度会晚几秒到几十分钟，不能因此跳到明天。 */
+    dueGraceMinutes: Int = 30,
+    /** 只排严格在下一次之后的提醒；worker 排下一次时用，避免原地打转。 */
+    strictlyFuture: Boolean = false
 ): ReminderPlan {
     val today = now.toLocalDate()
-    var day = today
-    var candidate = LocalDateTime.of(day, LocalTime.of(preferredHour.coerceIn(0, 23), 0))
-    if (!candidate.isAfter(now)) {
-        day = day.plusDays(1)
-        candidate = LocalDateTime.of(day, LocalTime.of(preferredHour.coerceIn(0, 23), 0))
-    }
+    val hour = preferredHour.coerceIn(0, 23)
+    val todayCandidate = LocalDateTime.of(today, LocalTime.of(hour, 0))
+    val withinGrace = !todayCandidate.isAfter(now) && !todayCandidate.isBefore(now.minusMinutes(dueGraceMinutes.toLong()))
+    val keepToday = if (strictlyFuture) todayCandidate.isAfter(now) else (todayCandidate.isAfter(now) || withinGrace)
+    var day = if (keepToday) today else today.plusDays(1)
+    var candidate = LocalDateTime.of(day, LocalTime.of(hour, 0))
     var shifted = false
     fun quiet(minute: Int) = minute >= quietStartMinute || minute < quietEndMinute
     if (quiet(candidate.hour * 60 + candidate.minute)) {

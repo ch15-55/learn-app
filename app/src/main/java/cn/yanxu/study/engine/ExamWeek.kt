@@ -35,8 +35,15 @@ fun StudySnapshot.examWeekMode(): ExamWeekMode? =
     record<ExamWeekMode>("exam-week-mode")?.takeIf { it.active }
 
 /** 1.0 = 正常；期间 0.35；结束后第 1/2/3 天 0.6/0.8/1.0。 */
-fun StudySnapshot.examFactor(date: LocalDate): Double {
-    val mode = examWeekMode() ?: return 1.0
+fun StudySnapshot.examFactor(date: LocalDate): Double = examFactorOf(examWeekMode(), date)
+
+/**
+ * 2026-11-02（A19）：按**指定模式**计算系数。
+ * 预览正在确认的模式时必须用它，不能读快照里已保存的旧模式；
+ * 否则首次开启或修改考试周时，预览显示的是旧系数。
+ */
+fun examFactorOf(mode: ExamWeekMode?, date: LocalDate): Double {
+    if (mode == null || !mode.active) return 1.0
     val start = mode.start()
     val end = mode.end()
     return when {
@@ -62,7 +69,8 @@ fun StudySnapshot.examPreview(mode: ExamWeekMode): List<ExamDayPreview> {
     val days = mutableListOf<ExamDayPreview>()
     var day = start
     while (!day.isAfter(end)) {
-        val factor = examFactor(day)
+        // 2026-11-02（A19）：用正在预览的 mode 算系数，不读快照里已保存的旧模式。
+        val factor = examFactorOf(mode, day)
         // 2026-10-22：基础有首块与续块两种任务类型，两类都算"未完成的新学任务"。
         val count = tasks.count { it.date == day.toString() && FoundationHorizon.isFoundationRound(it.kind) && !it.finished() }
         days += ExamDayPreview(day.toString(), factor, count)

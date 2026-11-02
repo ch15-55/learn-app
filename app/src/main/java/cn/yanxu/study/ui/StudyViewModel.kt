@@ -127,6 +127,32 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
         openLibrary()
         refreshChats()
+        recoverAbandonedWrongAi()
+    }
+
+    /**
+     * 2026-11-02（A27）：进程被杀后，错题 AI 的状态可能永久停在"进行中"。
+     * 启动时把这类陈旧状态回收成"结果未知"，用户确认后才能重新发起；
+     * 聊天侧已有同样机制（refreshChats），错题侧此前缺失。
+     */
+    private fun recoverAbandonedWrongAi() {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val abandoned = withContext(Dispatchers.IO) {
+                val snap = repo.snapshot()
+                snap.versions.filter { it.id.startsWith("wrong-ai:") }
+                    .mapNotNull { version ->
+                        val state = snap.record<AiRequestState>(version.id) ?: return@mapNotNull null
+                        val recovered = AiRequestMachine.recoverAbandoned(state, now) ?: return@mapNotNull null
+                        version.id to recovered
+                    }
+            }
+            if (abandoned.isEmpty()) return@launch
+            withContext(Dispatchers.IO) {
+                abandoned.forEach { (id, state) -> runCatching { repo.saveAiState(state) } }
+            }
+            runCatching { reloadState() }
+        }
     }
 
     fun openLibrary() {
@@ -404,9 +430,15 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey("privacyMask")]=enabled}
         TodayWidgetProvider.refresh(getApplication())
     }
-    fun startTimer(task:LearningTask) {
+    fun startTimer(task:LearningTask,explicit:Boolean=false) {
         if(!libraryReady){message.value="学习库尚未打开，请重试";return}
-        if(LocalDate.parse(task.date)>LocalDate.now() || task.finished() || task.status=="已延期"){message.value="请打开今天尚未完成的任务";return}
+        // 2026-11-02（A24）：未来任务不能开始；历史任务只有用户明确点"开始学习"时才允许，
+        // 打开页面这类自动进入不替用户开始计时。
+        val day=runCatching{LocalDate.parse(task.date)}.getOrNull()
+        val today=LocalDate.now()
+        val future=day==null || day.isAfter(today)
+        val historical=day!=null && day.isBefore(today)
+        if(future || (!explicit&&historical) || task.finished() || task.status=="已延期"){message.value="请打开今天尚未完成的任务";return}
         // 重复进入同一任务不重开会话、不重置已学时长；服务端也用互斥锁串行化。
         if(timerTask.value==task.id)return
         repo.noteScheduleWriteStarted()
@@ -424,10 +456,14 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
      * 都自动开始或接续计时；已授权无障碍时按约定联动一小时手机管控，未授权保持真实状态，
      * 由任务页状态条提供真实提示与系统设置入口。历史、未来、已完成或已延期任务不计时、不管控。
      */
-    fun enterTaskForStudy(task:LearningTask) {
-        if(LocalDate.parse(task.date)>LocalDate.now() || task.finished() || task.status=="已延期")return
+    fun enterTaskForStudy(task:LearningTask,explicit:Boolean=false) {
+        // 2026-11-02（A24）：历史任务默认只查看，不自动计时、不开启管控。
+        // 用户明确点"开始学习"（explicit=true）时仍可主动开始。
+        val day=runCatching{LocalDate.parse(task.date)}.getOrNull()
+        if(day==null||day!=LocalDate.now()){ if(!explicit)return }
+        if(task.finished() || task.status=="已延期")return
         val resuming=timerTask.value==task.id
-        startTimer(task)
+        startTimer(task,explicit)
         linkStudyGuard(resuming)
     }
 
@@ -772,7 +808,9 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 try {
                     val decision=withContext(Dispatchers.IO){repo.recordWrongEvent(wrongId,correct,usedHint,sawAnswer,guessed,independence=if(source=="self")2 else 0,source=source,attemptKey=attemptKey)}
                     reloadState()
-                    if(decision.archive)message.value=decision.reason
+                    // 2026-11-02（A04）：反馈要闭合——不只归档时才有回执。
+                    // 未计入、未达规则、已重复记录都要让用户看到这一次的结论。
+                    if(decision.reason.isNotBlank())message.value=decision.reason
                     onDone(decision)
                 } catch(e: Exception) {
                     if(e is CancellationException)throw e
@@ -988,7 +1026,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
             } catch(e: CancellationException) {
-                withContext(Dispatchers.IO){runCatching{repo.saveAiState(request.copy(status=AiRequestState.CANCELLED,errorMessage=AiErrors.message(AiErrors.CANCELLED),finishedAt=System.currentTimeMillis()))}}
+                // 2026-11-02（A27）：父协程已取消，普通 withContext 会在进入块之前就抛取消，
+                // 落盘根本不会执行 → 状态永远停在"进行中"，这道题再也发不起分析。
+                // 必须用 NonCancellable 完成这一次落盘。
+                withContext(NonCancellable+Dispatchers.IO){runCatching{repo.saveAiState(AiRequestMachine.cancel(request,System.currentTimeMillis()))}}
                 throw e
             } catch(e: Exception) {
                 withContext(Dispatchers.IO){runCatching{repo.saveAiState(AiRequestMachine.failure(request,AiErrors.UNKNOWN,inputError(e),System.currentTimeMillis()))}}
@@ -996,7 +1037,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             } finally {
                 aiBusy.value=aiBusy.value-wrongId
                 aiJobs.remove(wrongId)
-                runCatching{reloadState()}
+                runCatching{withContext(NonCancellable){reloadState()}}
             }
         }
     }
@@ -1004,9 +1045,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     fun cancelAi(wrongId:String){aiJobs[wrongId]?.cancel();message.value="已取消这次分析；本地原稿仍在"}
 
     /** R05：AI 建议与用户确认分开；这里只在用户点“保存更正/采用建议”时写实际分类。 */
-    fun confirmWrongClassification(wrongId:String,nodeId:String?,errorTypes:List<String>,base:Int,personal:Int,method:String,statement:String?=null,onDone:()->Unit={}) {
+    fun confirmWrongClassification(wrongId:String,nodeId:String?,errorTypes:List<String>,base:Int,personal:Int,method:String,statement:String?=null,answer:String?=null,onDone:()->Unit={}) {
         act("分类已确认；筛选和复习会使用这次保存的分类") {
-            repo.confirmWrongClassification(wrongId,nodeId,errorTypes,base,personal,method,statement)
+            // 2026-11-02（A08）：参考答案/订正也要一起保存，不能只传题干与分类。
+            repo.confirmWrongClassification(wrongId,nodeId,errorTypes,base,personal,method,statement,answer)
             withContext(Dispatchers.Main){onDone()}
         }
     }
@@ -1384,6 +1426,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 var wireLoop=outgoing
                 var result=withContext(Dispatchers.IO){aiService.chatConversation(wireLoop)}
                 var round=0
+                // 2026-11-02（A34）：一次提问可能走多轮（模型→工具→模型）。
+                // 每一轮实际发出的请求都要计入用量，不能只留最后一轮。
+                val usageRounds=mutableListOf<AiChatResult>()
+                usageRounds+=result
                 val actionIds=mutableListOf<String>()
                 var loopNote=""
                 // RAI02：纯参数校验失败时，至多让模型按合法参数重做一次；不重复已成功的写入。
@@ -1427,12 +1473,14 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     round++
                     reloadState()
                     result=withContext(Dispatchers.IO){aiService.chatConversation(wireLoop)}
+                    usageRounds+=result
                     if(result is AiChatResult.Success && AiProtocol.extract(result.text).isNotEmpty() && round>=AiProtocol.MAX_ROUNDS){
                         loopNote="\n\n（本轮已达到最多 ${AiProtocol.MAX_ROUNDS} 轮操作；后面还有操作没有执行，请分批继续。）"
                     }
                 }
+                val (totalIn,totalOut)=totalUsage(usageRounds)
                 val finalResult=when(result){
-                    is AiChatResult.Success -> if(loopNote.isBlank())result else result.copy(text=result.text+loopNote)
+                    is AiChatResult.Success -> (if(loopNote.isBlank())result else result.copy(text=result.text+loopNote)).copy(inputTokens=totalIn,outputTokens=totalOut)
                     else -> result
                 }
                 applyChatResult(sessionId,assistantId,finalResult,truncatedContext,credentialId,actionIds)
@@ -1510,7 +1558,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         override fun currentTaskId():String?=timerTask.value
         override suspend fun start(taskId:String):String{
             val task=state.value?.tasks?.firstOrNull{it.id==taskId} ?: error("任务已调整，请重新打开")
-            withContext(Dispatchers.Main){enterTaskForStudy(task)}
+            withContext(Dispatchers.Main){enterTaskForStudy(task,true)}
             return "已开始计时：${task.title}"
         }
         override suspend fun pause():String{
