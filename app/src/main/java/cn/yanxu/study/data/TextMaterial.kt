@@ -35,20 +35,32 @@ suspend fun Repository.saveTextMaterial(
     id: String = UUID.randomUUID().toString()
 ): String = db.withTransaction {
     require(name.isNotBlank() && text.isNotBlank()) { "资料名称和文字不能为空" }
+    // 2026-11-02（A38）：正文不再静默截断。
+    // 旧实现 take(MAX_TEXT_CHARS) 会悄悄丢掉后半段，界面却按"保存成功"清空输入，
+    // 用户以为整份资料都在，之后再也搜不到那一段。
+    require(text.length <= TextMaterialLimits.MAX_TEXT_CHARS) {
+        "文字资料超过 ${TextMaterialLimits.MAX_TEXT_CHARS} 字上限；请分段落保存或删减后再保存，不会静默丢掉后半段"
+    }
     val existing = snapshot().textMaterials()
     require(existing.size < TextMaterialLimits.MAX_MATERIALS || existing.any { it.id == id }) {
         "文字/OCR 资料已达 ${TextMaterialLimits.MAX_MATERIALS} 份上限，请先删除不再需要的资料，不会自动淘汰旧资料"
     }
+    // 2026-11-02（A39）：把旧的聚合行一次性拆成每份一行，之后不再有大行。
+    val legacy = snapshot().record<List<TextMaterial>>(LEGACY_TEXT_MATERIALS).orEmpty()
+    if (legacy.isNotEmpty()) {
+        legacy.forEach { item -> putRecord("$TEXT_MATERIAL_PREFIX${item.id}", item) }
+        dao.deleteVersion(LEGACY_TEXT_MATERIALS)
+    }
     val clean = TextMaterial(
         id = id,
         name = name.trim().take(80),
-        text = text.take(TextMaterialLimits.MAX_TEXT_CHARS),
+        text = text,
         taskId = taskId,
         book = book.trim().take(80),
         pdfId = pdfId,
         page = page.coerceAtLeast(0)
     )
-    putRecord("text-materials", existing.filter { it.id != id } + clean)
+    putRecord("text-material:$id", clean)
     appendOperation("text-material", id, "导入文字资料 ${name.take(40)}")
     id
 }
@@ -68,9 +80,32 @@ suspend fun Repository.savePdfPageText(pdfId: String, page: Int, name: String, t
 }
 
 suspend fun Repository.deleteTextMaterial(id: String) = db.withTransaction {
-    putRecord("text-materials", snapshot().textMaterials().filter { it.id != id })
+    // 2026-11-02（A39）：资料已按份分行存放，删除要同时清掉这一行。
+    dao.deleteVersion("text-material:$id")
+    val legacy = snapshot().record<List<TextMaterial>>(LEGACY_TEXT_MATERIALS).orEmpty()
+    if (legacy.any { it.id == id }) {
+        val remaining = legacy.filterNot { it.id == id }
+        if (remaining.isEmpty()) dao.deleteVersion(LEGACY_TEXT_MATERIALS) else putRecord(LEGACY_TEXT_MATERIALS, remaining)
+    }
     appendOperation("text-material-delete", id, "删除文字资料；不影响任务和错题")
     Unit
 }
 
-fun StudySnapshot.textMaterials(): List<TextMaterial> = record<List<TextMaterial>>("text-materials").orEmpty()
+/**
+ * 2026-11-02（A39）：文字/OCR 资料改为**每份一行**（text-material:<id>）。
+ * 最多 500 份 × 每份 20 万字全塞在一个 JSON 行里，会触及单行读取与内存上限，
+ * snapshot 又是全表读取，影响面可能扩到整个 App。
+ * 旧的聚合行（text-materials）仍可读，首次写入时自动拆行。
+ */
+fun StudySnapshot.textMaterials(): List<TextMaterial> {
+    val legacy = record<List<TextMaterial>>(LEGACY_TEXT_MATERIALS).orEmpty()
+    val perItem = versions.filter { it.id.startsWith(TEXT_MATERIAL_PREFIX) }
+        .mapNotNull { record<TextMaterial>(it.id) }
+    return (legacy + perItem).distinctBy { it.id }.sortedBy { it.createdAt }
+}
+
+/** 旧的单行聚合记录 id（兼容读取）。 */
+const val LEGACY_TEXT_MATERIALS = "text-materials"
+
+/** 每份资料一行的记录前缀。 */
+const val TEXT_MATERIAL_PREFIX = "text-material:"

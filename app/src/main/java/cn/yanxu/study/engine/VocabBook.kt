@@ -28,3 +28,14 @@ fun validateVocab(word: String, sentence: String, meaning: String): String? = wh
 
 fun StudySnapshot.vocabEntries(): List<VocabEntry> =
     record<List<VocabEntry>>("vocab-book").orEmpty().sortedByDescending { it.createdAt }
+
+/** 生词本容量上限。 */
+const val VOCAB_BOOK_LIMIT = 1000
+
+/**
+ * 2026-11-02（A13）：新增一条生词后应保留的集合。
+ * 旧实现把新词追加到"最新在前"列表的**末尾**再取最后 1000 条，
+ * 被截掉的反而是**已有的最新词**；这里按时间倒序保留最新的 1000 条。
+ */
+fun List<VocabEntry>.withAdded(entry: VocabEntry, limit: Int = VOCAB_BOOK_LIMIT): List<VocabEntry> =
+    (this + entry).sortedByDescending { it.createdAt }.take(limit)

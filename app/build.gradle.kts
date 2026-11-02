@@ -25,8 +25,12 @@ android {
         // 2026-10-24：再续补 20 份考研基础缺卷（100 题）进入运行时资产，属接入 App 的用户可见变更；
         // 常规更新只递增第三位，versionCode 从 67 连续递增到 68，不重置。本批只升这一次。
         // 中心性能候选；2.0.25/code68 正式包保留，不继承其验收。
-        versionCode = 75
-        versionName = "2.0.32"
+        // 2026-11-02：审计修复轮（学习证据口径、备份规则校验、AI 撤回与竞态、排程提醒与计时恢复、
+        // 生词与资料容量、打印展开等）属接入 App 的用户可见变更；
+        // 常规更新只递增第三位，versionCode 从 75 连续递增到 76，不重置。本批只升这一次。
+        // 本轮只做 JVM 回归，未构建候选 APK、未跑 lint、未做设备回归，验收边界见 requirements/audit-fix-20261102/handoff.md。
+        versionCode = 76
+        versionName = "2.0.33"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }

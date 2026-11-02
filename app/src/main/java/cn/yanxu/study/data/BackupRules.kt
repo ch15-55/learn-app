@@ -37,6 +37,15 @@ object BackupRules {
         s.mastery.forEach { require(it.nodeId in nodes && it.state in 0..5 && it.accuracy in 0..100) }
         s.courses.forEach { require(it.startMinute >= 0 && it.endMinute <= 1440 && it.startMinute < it.endMinute && it.parity in 0..2 && (it.attachment.isEmpty() || (Regex("[A-Za-z0-9_.-]{1,100}").matches(it.attachment) && !it.attachment.contains("..")))) }
         s.availability.forEach { require(it.dayOfWeek in 1..7 && it.startMinute >= 0 && it.endMinute <= 1440 && it.startMinute < it.endMinute) }
+        // 2026-11-02（A32）：聊天行必须能完整解析。
+        // 解析不了的会话行或消息行在重组时会被整行跳过，附件也跟着漏掉；
+        // 这种备份必须被拒绝，不能"看起来成功"却丢掉附件或消息。
+        s.versions.filter { it.id.startsWith("chat-session:") }.forEach {
+            require(s.record<ChatSession>(it.id) != null) { "备份里的聊天会话记录已损坏：${it.id}" }
+        }
+        s.versions.filter { it.id.startsWith("chat-msg:") }.forEach {
+            require(s.record<ChatMessageRow>(it.id)?.message != null) { "备份里的聊天消息记录已损坏：${it.id}" }
+        }
         val pdfs=s.pdfBackupMaterials()
         require(pdfs.size<=PdfLimits.MAX_MATERIALS){"PDF 资料数量超限"}
         unique(pdfs){it.id};unique(pdfs){it.fileName}

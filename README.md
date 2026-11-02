@@ -4,11 +4,11 @@
 
 ## 当前版本
 
-未发布源码：2.0.32 / versionCode 75（已测快照候选，未发布；工作树另有保留的未验证改动）
+未发布源码：2.0.33 / versionCode 76（审计修复轮；仅 JVM 回归，未构建候选包，未跑设备回归，未发布）
 
-本轮交付仅限已测源码 `2e60567c5b4990ec8d3c6c80f6aff5bf38d266a3`：[交接](requirements/parallel-core-20261031/handoff.md)、[验收数据](requirements/parallel-core-20261031/validation.json)、本地[候选 APK](app/build/outputs/apk/release/app-release.apk)。候选 20,794,039 字节，SHA-256 `e6be746b4ad2bfbae73ebbd2c257f9dd9d10581d0b2c41712dbd97c436c2389e`；JVM 819/819（107/107 类），同一 Release 包 API33 27/27、API36 19/19，失败/跳过/遗漏 0，lint 0 错误/50 警告/2 提示。D1/D2/D3 备份补修及提醒、搜索边界已测；计时生产逻辑未改。用户决定保留未归属写入并排除交付，当前工作树不能视为该已测快照；未继续构建。正式包仍为下方 2.0.31，旧候选的 AI、小测、性能结果保持历史身份。
+本轮依据 `build/audit-20261102/审计问题清单.txt` 逐项复核后闭环 42 组实现问题中的 26 组（含 11 个审计反例全部转绿），其余据实保留为未修复并写明理由：[逐项闭环](requirements/audit-fix-20261102/issues.md)、[交接](requirements/audit-fix-20261102/handoff.md)。JVM 全量 110 类 / 871 例，失败 0、跳过 0、遗漏 0。未运行 lint、未构建 APK、未做设备与真机/真实 AI 验收，因此本轮**没有候选包身份**。正式包仍为下方 2.0.31。
 
-上一候选验收（补修前的历史结果，构建路径会重建）：2.0.32 / versionCode 75，本地 [候选 APK](app/build/outputs/apk/release/app-release.apk)。本轮入口：[交接](requirements/reliability-20261031/handoff.md)、[验收数据](requirements/reliability-20261031/validation.json)。JVM 804/804，API33 70/70、API36 28/28，失败/跳过/遗漏 0；仅合成档案与专用模拟器。七天固定 42 个任务中 36 份有效五题卷、6 项缺范围保留缺卷；性能未证明稳定端到端提速，详见原始系列。正式包身份仍如下，历史数字不代表本轮重跑。
+上一候选验收（历史结果，构建路径会重建）：2.0.32 / versionCode 75。JVM 819/819（107/107 类），同一 Release 包 API33 27/27、API36 19/19，失败/跳过/遗漏 0，lint 0 错误/50 警告/2 提示；交接见 [requirements/parallel-core-20261031/handoff.md](requirements/parallel-core-20261031/handoff.md)。正式包身份仍如下，历史数字不代表本轮重跑。
 
 **2.0.31 / versionCode 74**，2026-10-27 本地正式包：AI 助手图片发送与理解、OCR 与课表图片提取、错题图分析的可靠性修复，AI 修改学习数据的授权与撤回边界收紧。图片发送前明示会发给 DeepSeek 并可能计费。该正式版本当时使用 API33 合成模拟器，真机与真实模型调用未验。
 上一正式包 2.0.30，版本身份以[VERSIONING.md](VERSIONING.md)与[发行清单](dist/manifest.json)为准。
