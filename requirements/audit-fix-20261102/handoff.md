@@ -145,8 +145,9 @@
 | 项 | 值 |
 |---|---|
 | 分支 | `task/audit-fix-20261102` |
-| 本轮提交 | 生产代码 → 测试 → 文档口径 → 交接（见提交记录；以 `git log -1` 为准） |
-| 远端 SHA | `git ls-remote origin refs/heads/task/audit-fix-20261102` 与本地 HEAD 一致（推送后复核） |
+| 本轮提交 | `02763bb` 生产代码（A17 两槽位 + 轮次交接）→ `80051ac` 测试（4 例规则回归 + 加严设备用例 + 并发重建设备用例）→ `bd2bc48` 文档口径（issues / handoff / ownership / VERSIONING） |
+| 收口 HEAD | 本轮最后一个提交；交接文件在该提交里更新一次，故以 `git log -1` 为准 |
+| 远端 SHA | `git ls-remote origin refs/heads/task/audit-fix-20261102` 与本地 HEAD 一致（推送后核对） |
 | 仓库检查 | `tools/check_repository_hygiene.py` errors 0 / missing 0；`tools/git_backup_check.py` problems 0（分批暂存实际字节） |
 | 构建环境 | JDK Temurin 17.0.20.101-hotspot（显式覆盖 JAVA_HOME）、Gradle 8.11.1（wrapper）、Windows 11 |
 | 设备环境 | 私有 ADB 端口 5039；API33 `yanxu-parallel-core-20261031-api33`（127.0.0.1:5795）、API36 `yanxu-parallel-core-20261031-api36`（127.0.0.1:5797）；本轮两台均为 `adb root`，设备时钟曾临时拨到 07:58 做对照实验，**已还原** |
