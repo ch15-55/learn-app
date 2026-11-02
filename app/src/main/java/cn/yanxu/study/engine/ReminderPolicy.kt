@@ -114,3 +114,44 @@ fun scheduleReminderAlreadyScheduled(
         registeredToken != null &&
         registeredAt == at.toString().take(16) &&
         registeredToken == currentToken
+
+// ---------------------------------------------------------------------------
+// 2026-11-02（第四轮 A17）：课表提醒队列用**两个槽位**交替承载"下一次提醒"。
+//
+// 改前 worker 与它排下的"下一次提醒"共用同一个 unique work 身份（schedule-aware-reminder），
+// 而 WorkManager 的官方语义是：`ExistingWorkPolicy.REPLACE` 会**取消并删除**同名未完成的工作，
+// 连正在执行的 worker 自己也不例外（设备日志里能看到 worker 被自己的 enqueue 取消掉）。
+// 于是"交接"这一步会把 worker 自己杀掉。
+//
+// 改后：worker 永远把下一次提醒挂到**另一个槽位**：
+// - 槽位 A 的 worker 交接时挂到槽位 B；槽位 B 的 worker 交接时挂回槽位 A。
+// - 任何时刻只有一个槽位挂着待执行的下一次提醒，槽位交替、重建时两个槽位一起清掉。
+// - REPLACE 只会作用在空闲的那个槽位上，取消不到正在执行的 worker 自己。
+// ---------------------------------------------------------------------------
+
+/** 课表提醒队列的槽位标识。 */
+const val REMINDER_SLOT_A = "a"
+const val REMINDER_SLOT_B = "b"
+
+/**
+ * 2026-11-02（第四轮 A17）：下一次提醒要挂到**另一个**槽位。
+ * 挂回自己的槽位就等于用 REPLACE 取消正在执行的自己。
+ */
+fun otherReminderSlot(slot: String): String = if (slot == REMINDER_SLOT_A) REMINDER_SLOT_B else REMINDER_SLOT_A
+
+/**
+ * 2026-11-02（第四轮 A17）：worker 只有**仍属于当前这一轮排队**时才允许交接。
+ *
+ * 重建（启动 / 改小时 / 开关 / AI 设置 / 恢复备份）会换一轮排队并取消已经排好的下一次提醒。
+ * `enqueueUniqueWork` 是异步的，重建与交接会交错：改前 worker 在交接时读的是**当时的**轮次，
+ * 于是它会给一份"已经被重建取消掉"的任务写下"已排"登记；下一轮看到这个登记就早退，
+ * **当天的课表提醒再也不会排上**（设备实测：队列里 0 个待执行任务）。
+ *
+ * 现在轮次在**入队时**写进 inputData，worker 交接前先核对：
+ * 轮次已经变了说明这一轮被重建作废，worker 直接退出，由重建排的那一份负责排下一次。
+ *
+ * @param workerRound worker 入队时所属的排队轮次；null 表示没有有效轮次（允许交接）
+ * @param currentRound 当前排队轮次
+ */
+fun reminderHandoffAllowed(workerRound: Int?, currentRound: Int): Boolean =
+    workerRound == null || workerRound == currentRound
