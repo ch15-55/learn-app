@@ -32,15 +32,20 @@ fun ExplainDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, me
                 Button({
                     if (text.isBlank()) { error = "先写一两句再请 AI"; return@Button }
                     busy = true; error = ""
-                    vm.explainWrong(meta.statement.ifBlank { wrong.reason }, text) { result ->
+                    // 2026-11-02（A36）：请求发出后解释文本仍可编辑。
+                    // 这里固定**发起时**的题干与解释，回调不再读当前编辑框，
+                    // 旧反馈不会被绑到后来改写的解释上。
+                    val statementAtRequest = meta.statement.ifBlank { wrong.reason }
+                    val textAtRequest = text
+                    vm.explainWrong(statementAtRequest, textAtRequest) { result ->
                         when (result) {
                             is AiExplainResult.Success -> {
                                 feedback = result.feedback
-                                vm.saveExplanation(wrong.id, text, result.content, true)
+                                vm.saveExplanation(wrong.id, textAtRequest, result.content, true)
                             }
                             is AiExplainResult.Failure -> {
                                 error = result.message
-                                vm.saveExplanation(wrong.id, text, "", false)
+                                vm.saveExplanation(wrong.id, textAtRequest, "", false)
                             }
                         }
                         busy = false

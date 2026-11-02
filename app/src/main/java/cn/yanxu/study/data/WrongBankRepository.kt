@@ -322,7 +322,9 @@ suspend fun Repository.confirmWrongClassification(
     baseDifficulty: Int,
     personalDifficulty: Int,
     method: String,
-    statement: String? = null
+    statement: String? = null,
+    /** 2026-11-02（A08）：参考答案/订正文案。旧调用点不传时保持原值。 */
+    answer: String? = null
 ) = db.withTransaction {
     val s = snapshot()
     val wrong = s.wrong.firstOrNull { it.id == wrongId } ?: error("这道错题已不在记录里")
@@ -331,16 +333,35 @@ suspend fun Repository.confirmWrongClassification(
         require(s.nodes.any { it.id == nodeId }) { "建议的知识点不在当前知识树里" }
         dao.putWrong(listOf(wrong.copy(nodeId = nodeId)))
     }
+    // 2026-11-02（A36）：改题干必须让旧 AI 分析失效。
+    // 与 updateWrongMeta 同一口径：题干变了就递增 aiRevision 并清掉旧的分析结果，
+    // 界面不能继续展示针对旧题干的结论；历史记录仍保留。
+    val nextStatement = statement ?: meta.statement
+    val statementChanged = nextStatement != meta.statement
+    // 2026-11-02（A08）：参考答案/订正必须真的落库。
+    // 旧实现回调只传题干与分类，answerEdit 没进 VM 也没进仓库，重开就丢。
+    val nextAnswer = answer?.trim()?.takeIf { it.isNotBlank() }
     putRecord("wrong-meta:$wrongId", meta.copy(
         nodeId = nodeId ?: meta.nodeId,
-        statement = statement ?: meta.statement,
+        statement = nextStatement,
         errorTypes = errorTypes.filter { it in WrongTags.errorTypes }.take(4),
         baseDifficulty = baseDifficulty.coerceIn(0, 5),
         personalDifficulty = personalDifficulty.coerceIn(0, 5),
         method = method.take(40),
+        aiRevision = if (statementChanged) meta.aiRevision + 1 else meta.aiRevision,
+        aiIssue = if (statementChanged) "" else meta.aiIssue,
+        aiBasis = if (statementChanged) "" else meta.aiBasis,
+        aiHint = if (statementChanged) "" else meta.aiHint,
+        aiSteps = if (statementChanged) "" else meta.aiSteps,
+        aiAnswer = nextAnswer ?: meta.aiAnswer,
+        aiNeeds = if (statementChanged) emptyList() else meta.aiNeeds,
         aiSuggestionState = if (nodeId != null || errorTypes.isNotEmpty() || baseDifficulty > 0 || method.isNotBlank()) "confirmed" else meta.aiSuggestionState,
         updatedAt = System.currentTimeMillis()
     ))
+    // 参考答案落到错题正文，重新打开详情时看得到这次更正。
+    if (nextAnswer != null) {
+        dao.putWrong(listOf(wrong.copy(nodeId = nodeId ?: wrong.nodeId, solution = nextAnswer)))
+    }
     appendWrongAudit(wrongId, "classification", "用户确认 AI/手动分类")
 }
 

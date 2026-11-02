@@ -2,6 +2,7 @@ package cn.yanxu.study.engine
 
 import cn.yanxu.study.data.*
 import java.security.MessageDigest
+import java.time.LocalDate
 import java.util.Locale
 
 /**
@@ -118,15 +119,20 @@ fun StudySnapshot.synthesizedWrongMeta(wrong: WrongQuestion): WrongMeta {
     )
 }
 
-fun StudySnapshot.wrongPool(filter: WrongFilter = WrongFilter(), includeArchived: Boolean = false): List<WrongPoolItem> =
+fun StudySnapshot.wrongPool(filter: WrongFilter = WrongFilter(), includeArchived: Boolean = false, today: String = LocalDate.now().toString()): List<WrongPoolItem> =
     wrong.map { wrongItem(it) }
         .filter { item ->
             val archived = item.wrong.resolved || item.meta.archived
             val paused = item.meta.pausedForDispute
+            // 2026-11-02（A09）："到期/今天新增"必须进池规则本身，不能只在列表侧额外过滤。
+            // 否则随机抽题会抽到当前筛选范围外的题。
+            val noted = wrongNotedOn(item.wrong, today, record<String>("wrong-noted:${item.wrong.id}"))
             val statusOk = when (filter.status) {
                 "archived" -> archived
                 "disputed" -> paused
                 "all" -> true
+                "due" -> !archived && !paused && (item.wrong.dueDate <= today || noted)
+                "new" -> !archived && !paused && noted
                 else -> !archived && !paused
             }
             statusOk && filter.matches(item) &&

@@ -20,6 +20,7 @@ import cn.yanxu.study.engine.defaultExamMax
 import cn.yanxu.study.engine.inclusiveDays
 import cn.yanxu.study.engine.isRedoAttempt
 import cn.yanxu.study.engine.firstObjectiveIds
+import cn.yanxu.study.engine.reportBuckets
 import cn.yanxu.study.engine.isSelfReport
 import cn.yanxu.study.engine.toggleAnswer
 import cn.yanxu.study.engine.filterWrongQuestions
@@ -135,12 +136,15 @@ import java.util.UUID
     val superseded=tasks.filter{it.status=="已延期" && s.tasks.any{c->s.identity(c).parentId==it.id}}
     val effective=tasks-superseded
     val finished=effective.filter{it.status in listOf("已完成","等待复习")}
-    val firstIds=s.attempts.firstObjectiveIds()
-    val basicFirst=attempts.filter{it.id in firstIds && it.mode=="知识点小测"}
-    val appliedFirst=attempts.filter{it.id in firstIds && it.mode=="应用小测"}
-    val retakes=attempts.filter{(it.mode=="知识点小测" || it.mode=="应用小测") && it.id !in firstIds}
-    val selfReport=attempts.filter{it.isSelfReport()}
-    val redo=attempts.filter{it.isRedoAttempt()}
+    // 2026-11-02（A06/A07）：报告分桶与建议统一用同一套口径。
+    // 完成副本（采用客观成绩写下的那条）不算复测；建议只看独立首测。
+    val buckets=attempts.reportBuckets()
+    val basicFirst=buckets.basicFirst
+    val appliedFirst=buckets.appliedFirst
+    val retakes=buckets.retakes
+    val selfReport=buckets.selfReport
+    val redo=buckets.redo
+    val independentFirst=buckets.independentFirst
     fun summary(rows:List<PracticeAttempt>)=if(rows.isEmpty())"暂无样本" else "${rows.map{it.accuracy}.average().toInt()}%（${rows.size}次）"
     fun accuracy(subject: String): String { val a=(basicFirst+appliedFirst).filter{x->s.nodes.any{it.id==x.nodeId && it.subjectId==subject}};return summary(a) }
     LazyColumn(contentPadding=PaddingValues(24.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
@@ -154,10 +158,10 @@ import java.util.UUID
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) { Metric("有效学习","${sessions.sumOf{it.seconds}/60} 分钟");Metric("完成内容","${finished.size} / ${effective.size}") }
                 Text("基础首测 ${summary(basicFirst)} · 应用首测 ${summary(appliedFirst)} · 复测 ${summary(retakes)} · 错题重做 ${summary(redo)} · 自评 ${summary(selfReport)}")
                 Text("数字只统计这一时间段里已经保存的记录。当前掌握和待复习是现在的状态，不混进上面的百分比。",style=MaterialTheme.typography.bodySmall)
-                Text("独立首测 ${(basicFirst+appliedFirst).count{it.independence==0}} 次 · 当前基础掌握 ${s.mastery.count{it.state in 2..4}} / ${s.nodes.size} 个知识点")
+                Text("独立首测 ${independentFirst.size} 次 · 当前基础掌握 ${s.mastery.count{it.state in 2..4}} / ${s.nodes.size} 个知识点")
                 val covered=s.nodes.count{n->val p=s.progress(n.id);p.sectionIndex>0 || p.completedUnits>0 || p.locator.isNotBlank()}
                 Text("已有书签或完成记录的知识点 $covered / ${s.nodes.size}。这是覆盖记录，不是预测分。",style=MaterialTheme.typography.bodySmall)
-                val independentDays=(basicFirst+appliedFirst).filter{it.independence==0}.groupBy{it.date}.toSortedMap()
+                val independentDays=independentFirst.groupBy{it.date}.toSortedMap()
                 if(independentDays.size>=2){
                     val dates=independentDays.keys.toList()
                     val earlier=independentDays.getValue(dates[dates.size-2]).map{it.accuracy}.average().toInt()
@@ -196,7 +200,14 @@ import java.util.UUID
                 val splitParents=superseded.size
                 Text("计划 ${tasks.sumOf{it.minutes}} 分钟，实际 $actualMinutes 分钟；差异 ${actualMinutes-tasks.sumOf{it.minutes}} 分钟。")
                 Text("本区间续学 $continuations 项；已顺延并有后续的原任务 $splitParents 项，只在原日期保留，不重复算进完成率。部分完成的剩余时间在首页待分配队列。",style=MaterialTheme.typography.bodySmall)
-                Text(when{attempts.isEmpty()->"先完成一次独立练习并记录正确率，再判断掌握情况。";attempts.map{it.accuracy}.average()<80->"保持当前时长，减少新知识，优先重做错题与解释基础概念。";finished.size<tasks.size*.8->"先检查课程负担和任务难度，维持当前时长，不追赶积压任务。";else->"完成情况稳定；按自愿原则考虑小幅增加时长，继续保留复习与休息。"})
+                Text(when{
+                    attempts.isEmpty()->"先完成一次独立练习并记录正确率，再判断掌握情况。"
+                    // 2026-11-02（A07）：建议只看独立首测，不再平均重做、自评和完成副本。
+                    independentFirst.isEmpty()->"先完成一次独立练习并记录正确率，再判断掌握情况。"
+                    independentFirst.map{it.accuracy}.average()<80->"保持当前时长，减少新知识，优先重做错题与解释基础概念。"
+                    finished.size<tasks.size*.8->"先检查课程负担和任务难度，维持当前时长，不追赶积压任务。"
+                    else->"完成情况稳定；按自愿原则考虑小幅增加时长，继续保留复习与休息。"
+                })
                 Text("报告仅依据已保存记录；不推断录取概率。",style=MaterialTheme.typography.bodySmall)
             } }
         }
@@ -237,9 +248,21 @@ import java.util.UUID
                 else -> "基础重做"
             }
             val today=LocalDate.now();val result=Planner.review(s.mastery.find{it.nodeId==w.nodeId},w.nodeId,today,accuracy,independence,s.profile.reviewIntervals.split(',').map{it.trim().toInt()},redoMode,s.attempts)
-            vm.repo.dao.putWrong(listOf(w.copy(resolved=accuracy>=80 && independence==0,dueDate=result.review.dueDate)))
+            val attemptId=UUID.randomUUID().toString()
+            // 2026-11-02（A03）：错题重做走**统一的归档规则**。
+            // 本页不再直接写 resolved=true；是否移出复习池由用户确认的连续次数与不同日期条件决定。
+            vm.repo.dao.putWrong(listOf(w.copy(dueDate=result.review.dueDate)))
+            val decision=vm.repo.recordWrongEvent(
+                w.id, correct=accuracy>=80,
+                usedHint=independence>=1, sawAnswer=independence>=2, guessed=false,
+                independence=independence,
+                source=if(snap!=null)"objective" else "self",
+                attemptKey="repractice:${w.id}:${today}:$attemptId",
+                note="重新练习：$redoMode", date=today.toString()
+            )
             vm.repo.dao.putMastery(listOf(result.mastery));vm.repo.dao.putReviews(listOf(result.review))
-            vm.repo.dao.putAttempts(listOf(PracticeAttempt(UUID.randomUUID().toString(),w.taskId,w.nodeId,today.toString(),accuracy,independence,redoMode)))
+            vm.repo.dao.putAttempts(listOf(PracticeAttempt(attemptId,w.taskId,w.nodeId,today.toString(),accuracy,independence,redoMode)))
+            vm.message.value=decision.reason
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main){close()}
         }},enabled=independence>=0 && (snap==null || picked.isNotEmpty())){Text("保存")}},dismissButton={TextButton({close()}){Text("取消")}})
     }

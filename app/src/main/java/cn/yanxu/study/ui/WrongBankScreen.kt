@@ -288,8 +288,10 @@ fun ExamBasketDialog(
     var minutes by rememberSaveable { mutableIntStateOf(15) }
     var includeArchived by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf(setOf<String>()) }
-    val plan = remember(nodeSel, errorSel, minutes, includeArchived) {
-        s.buildBasket(nodeSel.toSet(), errorSel.toSet(), minutes, includeArchived)
+    val plan = remember(nodeSel, errorSel, minutes, includeArchived, currentFilter) {
+        // 2026-11-02（A10）：把界面上宣称沿用的其余维度（科目、个人难度、状态）真正传给篮子。
+        val inherited = currentFilter?.copy(nodeIds = emptySet(), errorTypes = emptySet()) ?: WrongFilter()
+        s.buildBasket(nodeSel.toSet(), errorSel.toSet(), minutes, includeArchived, inherited)
     }
     LaunchedEffect(plan.items.map { it.wrong.id }) {
         selected = plan.items.map { it.wrong.id }.toSet()
@@ -1036,7 +1038,8 @@ fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, 
                         Field("题型/方法", method, { method = it })
                         OutlinedTextField(answerEdit, { answerEdit = it }, Modifier.fillMaxWidth(), label = { Text("参考答案/订正") }, minLines = 2)
                         TextButton({
-                            vm.confirmWrongClassification(wrong.id, nodeChoice, errorTypes, baseDifficulty, personalDifficulty, method, statementEdit) {
+                            // 2026-11-02（A08）：参考答案/订正也要传给保存回调，否则改了不会落库。
+                            vm.confirmWrongClassification(wrong.id, nodeChoice, errorTypes, baseDifficulty, personalDifficulty, method, statementEdit, answerEdit) {
                                 editTags = false
                             }
                         }) { Text("保存更正") }
@@ -1071,10 +1074,13 @@ fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, 
                             }
                         }
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            TextButton({ vm.reviewWrong(wrong.id, true) }) { Text("这次独立答对") }
-                            TextButton({ vm.reviewWrong(wrong.id, false) }) { Text("这次答错") }
-                            TextButton({ vm.reviewWrong(wrong.id, true, usedHint = true) }) { Text("用了提示后答对") }
-                            TextButton({ vm.reviewWrong(wrong.id, true, guessed = true) }) { Text("蒙对") }
+                            // 2026-11-02（A04）：这四个按钮只记用户自述，不收选项，
+                            // 因此按**自评**记录，并且同一天同一题只记一次，不能靠连点刷连续次数。
+                            val manualKey = "manual:${wrong.id}:${LocalDate.now()}"
+                            TextButton({ vm.reviewWrong(wrong.id, true, source = "self", attemptKey = "$manualKey:right") }) { Text("这次独立答对（自评）") }
+                            TextButton({ vm.reviewWrong(wrong.id, false, source = "self", attemptKey = "$manualKey:wrong") }) { Text("这次答错") }
+                            TextButton({ vm.reviewWrong(wrong.id, true, usedHint = true, source = "self", attemptKey = "$manualKey:hint") }) { Text("用了提示后答对") }
+                            TextButton({ vm.reviewWrong(wrong.id, true, guessed = true, source = "self", attemptKey = "$manualKey:guess") }) { Text("蒙对") }
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             TextButton({
@@ -1360,22 +1366,24 @@ fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, o
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (meta.paperBatchId.isBlank() && meta.sourceType != "纸书自评") {
+                            // 2026-11-02（A04）：这一轮不收选项，判定只来自用户自述，
+                            // 因此按**自评**记录；不能冒充客观判分去累计自动归档。
                             Button({
-                                vm.reviewWrong(wrong.id, true, usedHint, false, guessed, attemptKey = "round:$sessionKey:$index") {
-                                    recorded = recorded + wrong.id; index++; usedHint = false; guessed = false; revealAnswer = false
+                                vm.reviewWrong(wrong.id, true, usedHint, false, guessed, source = "self", attemptKey = "round:$sessionKey:$index") {
+                                    recorded = recorded + wrong.id; usedHint = false; guessed = false
                                 }
-                            }) { Text("答对了") }
+                            }) { Text("这次做出来了（自评）") }
                             Button({
-                                vm.reviewWrong(wrong.id, false, usedHint, false, guessed, attemptKey = "round:$sessionKey:$index") {
-                                    recorded = recorded + wrong.id; index++; usedHint = false; guessed = false; revealAnswer = false
+                                vm.reviewWrong(wrong.id, false, usedHint, false, guessed, source = "self", attemptKey = "round:$sessionKey:$index") {
+                                    recorded = recorded + wrong.id; usedHint = false; guessed = false
                                 }
-                            }) { Text("答错了") }
+                            }) { Text("这次没做出来（自评）") }
                         } else {
                             Text("这道题来自纸书自评：只记自评，不冒充客观判分。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         }
                     }
-                    TextButton({ vm.reviewWrong(wrong.id, true, true, true, false, source = "self", attemptKey = "paper:$sessionKey:$index") { } }) { Text("纸书自评：这题做出来了（不算客观答对）") }
-                    TextButton({ vm.reviewWrong(wrong.id, false, false, false, false, source = "self", attemptKey = "paper:$sessionKey:$index:no") { } }) { Text("纸书自评：这次还没做出来") }
+                    TextButton({ vm.reviewWrong(wrong.id, true, true, true, false, source = "self", attemptKey = "paper:$sessionKey:$index") { recorded = recorded + wrong.id } }) { Text("纸书自评：这题做出来了（不算客观答对）") }
+                    TextButton({ vm.reviewWrong(wrong.id, false, false, false, false, source = "self", attemptKey = "paper:$sessionKey:$index:no") { recorded = recorded + wrong.id } }) { Text("纸书自评：这次还没做出来") }
                     if (recorded.contains(wrong.id)) {
                         DetailDisclosure("记录之后再看旧订正/AI 分析") {
                             if (meta.aiIssue.isNotBlank()) {
@@ -1393,7 +1401,11 @@ fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, o
         },
         confirmButton = {
             if (finished) TextButton(onClose) { Text("完成") }
-            else TextButton({ if (index + 1 < ids.size) { index++; revealAnswer = false } else index = ids.size }) { Text("跳过这题") }
+            // 2026-11-02（A04）：记录之后这一题进入订正区，由用户自己决定何时下一题；
+            // 没记录时才是"跳过这题"。
+            else TextButton({ if (index + 1 < ids.size) { index++; revealAnswer = false } else index = ids.size }) {
+                Text(if (wrong != null && recorded.contains(wrong.id)) "下一题" else "跳过这题")
+            }
         },
         dismissButton = { TextButton(onClose) { Text("结束本轮") } }
     )

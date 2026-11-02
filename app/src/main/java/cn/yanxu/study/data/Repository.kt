@@ -456,10 +456,14 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val reviewAccuracy=adopted?.accuracy ?: accuracy
         val reviewIndependence=adopted?.independence ?: independence
         val recordedMode=if(adopted!=null)"应用小测" else mode
-        val attemptId=UUID.randomUUID().toString()
+        // 2026-11-02（A02）：混合卷的应用证据按**应用题子集**算，不能用整卷总分代替。
+        val reviewApplicationAccuracy=adopted?.appliedAccuracy ?: reviewAccuracy
+        // 2026-11-02（A06）：完成副本用独立前缀标记，它不是另一次作答，
+        // 报告与统计里不能被当成一次复测或一次客观应用记录。
+        val attemptId="complete:${UUID.randomUUID()}"
         val storedNote=if(adopted==null)note else listOf(note,"采用客观成绩：${adopted.attemptId}").filter{it.isNotBlank()}.joinToString("\n")
         val completionAttempt=PracticeAttempt(attemptId,task.id,task.nodeId,date.toString(),reviewAccuracy,reviewIndependence,recordedMode,storedNote)
-        val result=Planner.review(s.mastery.find { it.nodeId==task.nodeId },task.nodeId,date,reviewAccuracy,reviewIndependence,s.profile.reviewIntervals.split(',').map{it.trim().toInt()},recordedMode,s.attempts+completionAttempt)
+        val result=Planner.review(s.mastery.find { it.nodeId==task.nodeId },task.nodeId,date,reviewAccuracy,reviewIndependence,s.profile.reviewIntervals.split(',').map{it.trim().toInt()},recordedMode,s.attempts+completionAttempt,reviewApplicationAccuracy)
         val saved=s.progress(task.nodeId)
         val priorAttemptIds=s.attempts.filter{it.nodeId==task.nodeId}.map{it.id}.toList()
         if(bookUpdate!=null){
@@ -504,12 +508,30 @@ class Repository(val context: Context, val db: StudyDatabase) {
         require(!completionUndoBlocked(saved.nodeId,saved.taskId,saved.attemptId,saved.completedOn,snap.attempts,finished,saved.priorAttemptIds.toSet())){"这项之后已有新的学习记录，没有改动这次完成。"}
         val attempt=snap.attempts.firstOrNull{it.id==saved.attemptId} ?: error("这次完成记录已经不在")
         val intervals=snap.profile.reviewIntervals.split(',').map{it.trim().toInt()}
-        val expected=Planner.review(saved.previousMastery,saved.nodeId,LocalDate.parse(attempt.date),attempt.accuracy,attempt.independence,intervals,attempt.mode,snap.attempts)
-        require(snap.mastery.find{it.nodeId==saved.nodeId}==expected.mastery && snap.reviews.find{it.nodeId==saved.nodeId}==expected.review){"掌握或复习安排在这次完成之后又变过，没有改动。"}
+        // 2026-11-02（A02）：完成副本采用客观成绩时，应用证据同样按那次小测的应用题子集算。
+        val applicationAccuracy=attempt.adoptedAttemptId()
+            ?.let{ id -> snap.attempts.firstOrNull{it.id==id} }
+            ?.let{ Planner.applicationAccuracyOf(it) }
+            ?: attempt.accuracy
+        val expected=Planner.review(saved.previousMastery,saved.nodeId,LocalDate.parse(attempt.date),attempt.accuracy,attempt.independence,intervals,attempt.mode,snap.attempts,applicationAccuracy)
+        require(masteryCompatible(snap.mastery.find{it.nodeId==saved.nodeId},expected.mastery) && snap.reviews.find{it.nodeId==saved.nodeId}==expected.review){"掌握或复习安排在这次完成之后又变过，没有改动。"}
         val progress=if(snap.versions.any{it.id=="book-progress:${saved.nodeId}"})snap.progress(saved.nodeId) else null
         require(progress==saved.writtenProgress){"书签在这次完成之后又变过，没有改动。"}
         if(saved.touchedCursor)require(snap.record<BookProgress>("book-cursor:english")==saved.writtenCursor){"英语书签在这次完成之后又变过，没有改动。"}
         if(saved.touchedVocabulary)require(snap.record<List<String>>("vocabulary-history")==saved.writtenVocabulary){"词表记录在这次完成之后又变过，没有改动。"}
+    }
+
+    /**
+     * 2026-11-02（A01）：2.0.32 之前，60–79% 的基础练习记作"基础掌握"（state 2）；
+     * 新规则按界面承诺把这些记作"需要重新巩固"（state 5）。
+     * 撤销/更正这类**历史完成**时按旧值兼容，不当成记录被改过；
+     * 除 state 以外的每个字段仍必须逐字一致。
+     */
+    private fun masteryCompatible(stored:MasteryRecord?,expected:MasteryRecord):Boolean {
+        if(stored==expected)return true
+        if(stored==null)return false
+        val legacyPair=(stored.state==2&&expected.state==5)||(stored.state==5&&expected.state==2)
+        return legacyPair && stored.copy(state=expected.state)==expected
     }
 
     /** 收回这次完成对掌握、复习、书签和统计的影响。小测原卷、照片和更早的记录保留。 */
@@ -549,11 +571,13 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val reviewAccuracy=adopted?.accuracy ?: accuracy
         val reviewIndependence=adopted?.independence ?: independence
         val recordedMode=if(adopted!=null)"应用小测" else mode
+        // 2026-11-02（A02）：更正时同样按应用题子集算应用证据。
+        val reviewApplicationAccuracy=adopted?.appliedAccuracy ?: reviewAccuracy
         val previous=snap.attempts.first{it.id==saved.attemptId}
         val updated=previous.copy(accuracy=reviewAccuracy,independence=reviewIndependence,mode=recordedMode,comment=listOf(reason,if(adopted==null)"" else "采用客观成绩：${adopted.attemptId}").filter{it.isNotBlank()}.joinToString("\n"))
         val attempts=snap.attempts.map{if(it.id==saved.attemptId)updated else it}
         val intervals=snap.profile.reviewIntervals.split(',').map{it.trim().toInt()}
-        val result=Planner.review(saved.previousMastery,saved.nodeId,LocalDate.parse(previous.date),reviewAccuracy,reviewIndependence,intervals,recordedMode,attempts)
+        val result=Planner.review(saved.previousMastery,saved.nodeId,LocalDate.parse(previous.date),reviewAccuracy,reviewIndependence,intervals,recordedMode,attempts,reviewApplicationAccuracy)
         dao.putAttempts(listOf(updated))
         dao.putMastery(listOf(result.mastery)); dao.putReviews(listOf(result.review))
         appendCompletionAudit(taskId,saved.attemptId,"更正",reason)

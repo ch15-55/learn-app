@@ -110,13 +110,17 @@ fun StudySnapshot.weeklySuggestion(today: LocalDate = LocalDate.now()): WeeklySu
     val activeDays = sessions.map { it.date }.distinct().size
     val effMin = sessions.sumOf { it.seconds } / 60
     val planned = tasks.sumOf { it.minutes }
-    val accuracy = attempts.filter { it.mode !in setOf("知识点小测", "应用小测") || it.id.startsWith("quiz:") }
-        .map { it.accuracy }
     val hardDays = difficulties.count { it.level in setOf("吃力", "很难", "卡住") }
     val enough = tasks.size >= 3 && (activeDays >= 2 || attempts.size >= 3)
     val basis = mutableListOf<String>()
     basis += "本周已排 ${tasks.size} 项，完成 $completed 项；有效学习 $effMin 分钟，计划 $planned 分钟。"
-    if (attempts.isNotEmpty()) basis += "练习 ${attempts.size} 次，平均 ${attempts.map { it.accuracy }.average().toInt()} 分。"
+    // 2026-11-02（A07）：建议只按**独立首测**计算。
+    // 原来的过滤条件恒真，等于把重做、自评和完成副本一起平均；
+    // 看答案后的高分重做会掩盖独立首测的低分，也会改变"优先补基础"的结论。
+    val firstIds = this.attempts.firstObjectiveIds()
+    val accuracy = attempts.filter { it.id in firstIds && it.independence == 0 && !it.isCompletionCopy() }
+        .map { it.accuracy }
+    basis += "练习 ${attempts.size} 次，其中独立首测 ${accuracy.size} 次，平均 ${if (accuracy.isEmpty()) 0 else accuracy.average().toInt()} 分。"
     if (difficulties.isNotEmpty()) basis += "困难自评 ${difficulties.size} 次，其中 $hardDays 次标为吃力/卡住。"
     if (!enough) basis += "有效样本不足（至少需要 3 项安排和 2 天记录），本周不提出趋势性调整。"
     val completionRate = if (tasks.isEmpty()) 0.0 else completed.toDouble() / tasks.size
@@ -125,31 +129,34 @@ fun StudySnapshot.weeklySuggestion(today: LocalDate = LocalDate.now()): WeeklySu
     val suggested: Int
     // 每天的安排由当天真实可排空档决定（课表、挡期、正常作息先扣掉），没有"每天加/减几分钟"这回事。
     // 这里只给内容结构上的建议：哪些分支该收窄、哪些该补，不改每日预算数字。
+    // 2026-11-02（A37）：可选动作只有**一个真实动作**——按当天真实空档重排未开始的任务。
+    // 之前写的"上调 10 分钟""优先排错题"并没有对应实现，确认后却只调用普通重排；
+    // 现在文案、预览和确认动作一致，不再承诺做不到的事。
     when {
         !enough -> { headline = "先积累几天记录，再看是否调整"; action = ""; suggested = profile.dailyMinutes }
         completionRate < 0.6 -> {
             headline = "完成率偏低，先收窄当天内容"
-            action = "按当天真实空档重排：内容多就压缩当天块长，完成后再补"
+            action = "按当天真实空档重排未开始的任务；已完成记录、成绩、小测和真实计时不动"
             suggested = profile.dailyMinutes
         }
         accuracy.isNotEmpty() && accuracy.average() < 65 -> {
             headline = "先补错题和基础，不急着加新内容"
-            action = "本周优先排错题复习与基础章节，新内容往后放"
+            action = "按当天真实空档重排未开始的任务；本次不改任务时长，也不保证错题或基础一定排在前面"
             suggested = profile.dailyMinutes
         }
         effMin > planned * 1.25 && planned > 0 -> {
             headline = "实际耗时高于估计，先校准预计时长"
-            action = "保留当天的容量安排，把同类任务估计上调 10 分钟"
+            action = "按当天真实空档重排未开始的任务；本次不修改任务时长，耗时差异只作提示"
             suggested = profile.dailyMinutes
         }
         hardDays >= 2 -> {
             headline = "这周偏吃力，先稳住节奏"
-            action = "按当天真实空档重排，休息不压缩"
+            action = "按当天真实空档重排，休息不压缩；本次不改任务时长"
             suggested = profile.dailyMinutes
         }
         else -> {
             headline = "先保持当前节奏，不额外加码"
-            action = "维持按当天真实空档的安排"
+            action = "按当天真实空档重排未开始的任务；不加量，也不改已完成记录"
             suggested = profile.dailyMinutes
         }
     }

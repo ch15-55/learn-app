@@ -157,7 +157,9 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
     // 应用题看题目上的显式标记；旧题库没有标记时才用历史上的题号。
     val mode=if(result.questions.any{it.isApplied()})"应用小测" else "知识点小测"
     // 同一次提交连点：题号、选项和独立程度都没变就返回已有成绩，不另写尝试、不另记错题。
-    val priorSame=dao.attempts().filter{it.taskId==taskId && it.mode in setOf("知识点小测","应用小测")}
+    // 2026-11-02（A05）：去重只限**同一天**，跨日重做同一份卷必须独立保存，
+    // 不能被"查全部历史"吞掉，也不能跳过清草稿与清会话。
+    val priorSame=dao.attempts().filter{it.taskId==taskId && it.date==today && it.mode in setOf("知识点小测","应用小测")}
         .mapNotNull{row->quizResult(row)?.let{parsed->row to parsed}}
         .firstOrNull{(_,parsed)->
             parsed.questions.map{it.id}==questions.map{it.id} && parsed.selections==selections && parsed.independence==recordedIndependence
@@ -430,7 +432,11 @@ fun quizPaperSeal(assessmentId:String, questions:List<QuizQuestion>):String {
     return digest.take(8).joinToString(""){"%02x".format(it)}
 }
 
-data class AdoptedQuiz(val attemptId:String, val accuracy:Int, val independence:Int)
+/**
+ * 2026-11-02（A02）：采用客观成绩时同时带上**应用题子集**正确率。
+ * 混合卷里应用题的表现才是应用证据；整卷总分不能代替它。
+ */
+data class AdoptedQuiz(val attemptId:String, val accuracy:Int, val independence:Int, val appliedAccuracy:Int?=null)
 
 /** 只有当前卷上的那一次应用结果，且本次填写的分数就是它的库内分数，才采用客观证据。手填的另一分数仍是自评。 */
 fun adoptObjectiveEvidence(formMode:String, formAccuracy:Int, formIndependence:Int, bindingCurrent:Boolean, bindingQuestions:List<QuizQuestion>, results:List<Pair<String,QuizResult>>):AdoptedQuiz? {
@@ -438,7 +444,7 @@ fun adoptObjectiveEvidence(formMode:String, formAccuracy:Int, formIndependence:I
     val latest=results.filter{(_,result)->sameOrderedPaper(result.questions,bindingQuestions)}.maxByOrNull{it.second.submittedAt} ?: return null
     if(!latest.second.questions.any{it.isApplied()})return null
     if(latest.second.accuracy!=formAccuracy || latest.second.independence!=formIndependence)return null
-    return AdoptedQuiz(latest.first,latest.second.accuracy,latest.second.independence)
+    return AdoptedQuiz(latest.first,latest.second.accuracy,latest.second.independence,latest.second.appliedAccuracy())
 }
 
 /** 范围指纹变了，不能把没有声明匹配步骤的原卷再盖一次。声明了步骤并且对得上时才允许换绑。 */

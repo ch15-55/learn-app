@@ -28,13 +28,25 @@ data class BasketPlan(
 fun StudySnapshot.examBaskets(): List<ExamBasket> =
     record<List<ExamBasket>>("exam-baskets").orEmpty().sortedByDescending { it.createdAt }
 
+/**
+ * 2026-11-02（A10）：篮子必须继承错题本当前宣称的完整范围。
+ * 旧实现只接节点和错因，科目、个人难度和状态全部丢失，
+ * 篮子可能包含当前列表范围外的题。
+ * [extra] 带的是当前筛选里其余维度；节点和错因仍以对话框里可调整的选择为准。
+ */
 fun StudySnapshot.buildBasket(
     nodeIds: Set<String>,
     errorTypes: Set<String>,
     minutes: Int,
-    includeArchived: Boolean = false
+    includeArchived: Boolean = false,
+    extra: WrongFilter = WrongFilter()
 ): BasketPlan {
-    val filter = WrongFilter(nodeIds = nodeIds, errorTypes = errorTypes, status = "unresolved")
+    val inheritedStatus = if (extra.status in setOf("due", "new", "all")) extra.status else "unresolved"
+    val filter = extra.copy(
+        nodeIds = nodeIds,
+        errorTypes = errorTypes,
+        status = inheritedStatus
+    )
     val open = wrongPool(filter, includeArchived = false)
     val archived = if (includeArchived) wrongPool(filter.copy(status = "archived"), includeArchived = true) else emptyList()
     val pool = (open + archived).distinctBy { it.wrong.id }

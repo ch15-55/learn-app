@@ -79,6 +79,15 @@ data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val sel
     val correctCount get()=questions.indices.count{questions[it].correct(selections[it].toSet())}
     val accuracy get()=correctCount*100/questions.size
     val guessCount get()=guessFlags.orEmpty().count{it}
+    /**
+     * 2026-11-02（A02）：混合卷的应用证据按**应用题子集**算。
+     * 整卷没有应用题时返回 null；调用方据此回退到整卷正确率，不假装存在应用证据。
+     */
+    fun appliedAccuracy():Int? {
+        val applied=questions.indices.filter{questions[it].isApplied()}
+        if(applied.isEmpty())return null
+        return applied.count{questions[it].correct(selections[it].toSet())}*100/applied.size
+    }
     fun validate() {
         require(version==1 && questions.size==5 && selections.size==5 && independence in 0..3 && submittedAt>=0 && questions.map{it.id}.distinct().size==5)
         require(guessFlags==null || guessFlags.size==5){"猜测标记必须对应5道题"}
@@ -100,3 +109,11 @@ fun effectiveQuizIndependence(independence:Int, guessFlags:List<Boolean>?):Int {
     if(guessFlags?.any{it}!=true)return independence
     return maxOf(independence,1)
 }
+
+/**
+ * 2026-11-02（A02）：从作答备注还原这次小测的结果。
+ * 只有真实小测提交才带这个前缀；完成副本、自评和重做都返回 null，
+ * 因此不能被当成一次客观小测成绩。
+ */
+fun parseQuizResult(comment:String):QuizResult? = comment.takeIf{it.startsWith(QuizResult.PREFIX)}
+    ?.let{runCatching{Gson().fromJson(it.removePrefix(QuizResult.PREFIX),QuizResult::class.java)}.getOrNull()}

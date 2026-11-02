@@ -47,8 +47,19 @@ object Planner {
 
     /** 客观应用测验次数（含应用小测与按原题重做）。 */
     fun objectiveReviewCount(s: StudySnapshot, nodeId: String): Int =
-        s.attempts.filter { it.nodeId == nodeId && it.mode in objectiveApplicationModes && it.independence == 0 && it.accuracy >= 80 }
+        s.attempts.filter { it.nodeId == nodeId && it.mode in objectiveApplicationModes && !it.isCompletionCopy() && it.independence == 0 && applicationAccuracyOf(it) >= 80 }
             .map { it.date }.distinct().size
+
+    /**
+     * 2026-11-02（A02）：一次作答能提供的**应用证据**正确率。
+     * 混合卷必须按应用题子集算：四道基础题全对、唯一应用题错，整卷 80% 也不构成应用证据。
+     * 旧记录没有可解析的卷快照时回退到整卷正确率，保持既有数据语义不变。
+     */
+    fun applicationAccuracyOf(attempt: PracticeAttempt): Int {
+        if (attempt.mode !in objectiveApplicationModes) return attempt.accuracy
+        val applied = parseQuizResult(attempt.comment)?.appliedAccuracy() ?: return attempt.accuracy
+        return applied
+    }
 
     /**
      * 展示用状态：只对 3/4 的能力声明做证据降级；
@@ -152,24 +163,27 @@ object Planner {
     }
 
     fun review(old: MasteryRecord?, nodeId: String, date: LocalDate, accuracy: Int, independence: Int, intervals: List<Int>, mode: String,
-               attempts: List<PracticeAttempt> = emptyList()): ReviewResult {
+               attempts: List<PracticeAttempt> = emptyList(),
+               /** 2026-11-02（A02）：本次作答的应用题子集正确率；混合卷不能用整卷总分代替。 */
+               applicationAccuracy: Int = accuracy): ReviewResult {
         require(accuracy in 0..100 && independence in 0..3)
+        require(applicationAccuracy in 0..100)
         require(intervals.isNotEmpty() && intervals.all { it in 1..365 })
         val objective = mode in objectiveApplicationModes
         val selfApplied = mode in applicationModes
         val application = objective || selfApplied
         val independent = independence == 0
         val success = accuracy >= 80 && independent
-        val appSuccess = application && independent && accuracy >= 60
-        val appMastered = application && independent && accuracy >= 80
+        val appSuccess = application && independent && applicationAccuracy >= 60
+        val appMastered = application && independent && applicationAccuracy >= 80
         val repetitions = if (success) {
             if(old?.lastDate==date.toString()) maxOf(1,old.successfulReviews) else (old?.successfulReviews ?: 0)+1
         } else 0
         // 应用证据从实际作答记录统计：只有独立、≥80 的不同日期才计数，不挪用基础达标次数。
-        val distinctApplicationDates=(attempts.filter{ it.nodeId==nodeId && (it.mode in applicationModes || it.mode in objectiveApplicationModes) && it.independence==0 && it.accuracy>=80 }.map{it.date}
+        val distinctApplicationDates=(attempts.filter{ it.nodeId==nodeId && (it.mode in applicationModes || it.mode in objectiveApplicationModes) && !it.isCompletionCopy() && it.independence==0 && applicationAccuracyOf(it)>=80 }.map{it.date}
             +(if(appMastered) listOf(date.toString()) else emptyList())).distinct()
         val applicationReviews=distinctApplicationDates.size
-        val objectiveReviews=(attempts.filter{ it.nodeId==nodeId && it.mode in objectiveApplicationModes && it.independence==0 && it.accuracy>=80 }.map{it.date}
+        val objectiveReviews=(attempts.filter{ it.nodeId==nodeId && it.mode in objectiveApplicationModes && !it.isCompletionCopy() && it.independence==0 && applicationAccuracyOf(it)>=80 }.map{it.date}
             +(if(objective && appMastered) listOf(date.toString()) else emptyList())).distinct().size
         val keepOldApplication = !application && old != null && old.state in 3..4 && hasApplicationEvidence(old)
         val state = when {
@@ -177,7 +191,9 @@ object Planner {
             appSuccess && accuracy >= 80 && applicationReviews >= 2 -> 4
             appSuccess -> 3
             keepOldApplication -> old!!.state
-            else -> 2
+            // 2026-11-02（A01）：基础掌握与任务页"基础题独立正确率至少80%"统一口径；
+            // 80% 以下不记基础掌握，按界面承诺进入巩固（state 5）。
+            else -> if (accuracy >= 80) 2 else 5
         }
         val stage = if (success) (repetitions - 1).coerceIn(0,intervals.lastIndex) else 0
         val evidence = when {
