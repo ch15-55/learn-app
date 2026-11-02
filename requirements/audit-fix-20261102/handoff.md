@@ -110,9 +110,12 @@
 | 项 | 值 |
 |---|---|
 | 分支 | `task/audit-fix-20261102` |
-| 本轮提交 | 见"接手第一步"下方"提交与推送"记录 |
-| 仓库检查 | `tools/check_repository_hygiene.py` errors 0 / missing 0；`tools/git_backup_check.py` problems 0 |
-| 构建环境 | JDK Temurin 17.0.20.101-hotspot（`C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot`）、Gradle 8.11.1（wrapper）、Windows 11 |
+| 本轮提交 | `5dc5ef0` 生产代码（A18 三处 + A39 容量契约）→ `efa63f4` 测试（16 + 7 例与升级版本断言）→ `5b496ac` 文档口径 → `（收尾）` 本交接的提交记录 |
+| 收口 HEAD | `5b496ac9c44d59fc0e3f3ce5371ae2e9ff5792b0` |
+| 远端 SHA | `git ls-remote origin refs/heads/task/audit-fix-20261102` → 与本地一致 ✓ |
+| 推送结果 | `cbde652..5b496ac  task/audit-fix-20261102 -> task/audit-fix-20261102`（推送成功） |
+| 仓库检查 | `tools/check_repository_hygiene.py` errors 0 / missing 0；`tools/git_backup_check.py` problems 0（分批暂存实际字节） |
+| 构建环境 | JDK Temurin 17.0.20.101-hotspot、Gradle 8.11.1（wrapper）、Windows 11 |
 | 设备环境 | 私有 ADB 端口 5039；API33 `yanxu-parallel-core-20261031-api33`、API36 `yanxu-parallel-core-20261031-api36` |
 
 Git 备份不等于已测试交付，更不等于已发布；学习数据的设备外备份仍需用户主动导出。
