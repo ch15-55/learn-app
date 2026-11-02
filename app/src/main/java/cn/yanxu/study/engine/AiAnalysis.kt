@@ -171,8 +171,13 @@ object AiErrors {
 
 /** 请求状态机：进行中去重、旧响应丢弃、未知结果不盲目重发。 */
 object AiRequestMachine {
+    /** 2026-11-02（A27）：进行中超过这么久还没有结果，按"上次中断"处理，允许重新发起。 */
+    const val STALE_RUNNING_MS = 10 * 60 * 1000L
+
     fun begin(previous: AiRequestState?, wrongId: String, requestId: String, fingerprint: String, revision: Int, now: Long): AiRequestState? {
-        if (previous?.status == AiRequestState.RUNNING) return null
+        // 2026-11-02（A27）：刚发起的 RUNNING 仍然去重；
+        // 但进程被杀后残留的陈旧 RUNNING 不能永久卡住这道题。
+        if (previous?.status == AiRequestState.RUNNING && now - previous.startedAt <= STALE_RUNNING_MS) return null
         // 上次结果未知时，必须先由用户确认，不能自动再次发起收费调用。
         if (previous?.status == AiRequestState.UNKNOWN) return null
         return AiRequestState(
@@ -180,6 +185,28 @@ object AiRequestMachine {
             fingerprint = fingerprint, status = AiRequestState.RUNNING, startedAt = now
         )
     }
+
+    /** 2026-11-02（A27）：取消后的终态。取消路径本身不能再抛异常，否则状态永远停在进行中。 */
+    fun cancel(state: AiRequestState, now: Long) = state.copy(
+        status = AiRequestState.CANCELLED,
+        errorKind = AiErrors.CANCELLED,
+        errorMessage = AiErrors.message(AiErrors.CANCELLED),
+        finishedAt = now
+    )
+
+    /**
+     * 2026-11-02（A27）：进程重启或请求中断后回收陈旧的 RUNNING。
+     * 结果未知，不能当成功，也不能当可自动重发；交给用户确认后再决定。
+     */
+    fun recoverAbandoned(state: AiRequestState?, now: Long): AiRequestState? =
+        if (state?.status == AiRequestState.RUNNING)
+            state.copy(
+                status = AiRequestState.UNKNOWN,
+                errorKind = AiErrors.UNKNOWN,
+                errorMessage = "应用重启或请求已中断，未收到这次分析结果；服务端可能已执行并计费。请确认状态后再决定是否重发。",
+                finishedAt = now
+            )
+        else null
 
     fun finishRunning(state: AiRequestState, fingerprint: String, revision: Int): Boolean =
         state.status == AiRequestState.RUNNING && state.fingerprint == fingerprint && state.revision == revision

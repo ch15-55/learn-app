@@ -306,6 +306,24 @@ data class AiActionOutcome(
  * 一次操作的持久化记录。每次操作单独一行（A05），索引用只含短字段的列表。
  * 状态独立于聊天回复；待确认、执行中、成功、失败、取消、已撤回都可重开后查询。
  */
+/**
+ * 2026-11-02（A29）：同一条操作上「确认」与「取消」只能有一个终态。
+ * 已经执行完（DONE）的操作不能被旧取消状态改写；
+ * 这里只做判定，写入必须在事务里做，保证判定与写入同源。
+ */
+object AiActionTerminal {
+    /** 只有还在等待确认的操作可以取消。 */
+    fun cancellable(record: AiActionRecord): Boolean =
+        record.status == AiActionRecord.PREVIEW || record.status == AiActionRecord.STALE
+
+    /**
+     * 可以取消时返回取消后的记录；已经执行或已撤销时返回 null，表示不写。
+     * 返回 null 就是"后到的取消不能覆盖先到的执行"。
+     */
+    fun cancelIfPending(record: AiActionRecord): AiActionRecord? =
+        if (cancellable(record)) record.copy(status = AiActionRecord.CANCELLED, summary = "已取消，没有改动任何数据") else null
+}
+
 data class AiActionRecord(
     val id: String,
     val requestId: String,

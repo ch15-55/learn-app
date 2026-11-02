@@ -339,6 +339,15 @@ sealed class AiChatResult {
     ) : AiChatResult()
 }
 
+/**
+ * 2026-11-02（A34）：多轮对话的**总用量**。
+ * 一次提问可能走多轮（模型→工具→模型），每一轮实际发出的请求都要计入；
+ * 失败轮没有 token，不计；被截断的轮次请求已经发出，仍要计入。
+ */
+fun totalUsage(rounds: List<AiChatResult>): Pair<Long, Long> =
+    rounds.filterIsInstance<AiChatResult.Success>()
+        .fold(0L to 0L) { acc, r -> (acc.first + r.inputTokens) to (acc.second + r.outputTokens) }
+
 sealed class AiConnectionResult {
     object NotConfigured : AiConnectionResult()
     data class Success(val models: List<String>, val selectedModelAvailable: Boolean) : AiConnectionResult()

@@ -250,10 +250,17 @@ private suspend fun Repository.confirmAiActionChecked(
     return saved
 }
 
-suspend fun Repository.cancelAiAction(id: String): AiActionRecord {
-    val record = snapshot().aiAction(id) ?: return failedRecord(id, "找不到这条待确认操作")
-    if (record.status != AiActionRecord.PREVIEW && record.status != AiActionRecord.STALE) return record
-    return saveAiRecord(record.copy(status = AiActionRecord.CANCELLED, summary = "已取消，没有改动任何数据"))
+/**
+ * 2026-11-02（A29）：取消必须在**同一个事务**里读改写。
+ * 旧写法在事务外读 PREVIEW、在事务外写 CANCELLED：确认事务若在中间提交 DONE，
+ * 取消会用旧快照把 DONE 覆盖成"已取消"，数据已改却显示没有修改，撤回入口也一起消失。
+ * Room 单写事务串行 ⇒ 取消与确认互斥，先到者生效。
+ */
+suspend fun Repository.cancelAiAction(id: String): AiActionRecord = db.withTransaction {
+    val record = snapshot().aiAction(id) ?: return@withTransaction failedRecord(id, "找不到这条待确认操作")
+    // 已经执行完（DONE）或已撤销的操作不能被改写成已取消：原样返回。
+    val cancelled = AiActionTerminal.cancelIfPending(record) ?: return@withTransaction record
+    saveAiRecord(cancelled)
 }
 
 /** 模型给的短 ID 只在“会话+消息+序号”内有效，不会和别的会话撞车。 */
@@ -668,7 +675,7 @@ private suspend fun Repository.dispatch(call: AiActionCall, timer: AiTimerBridge
         "prefs.update" -> updatePrefs(args)
         "reminders.update" -> updateReminders(args, settings)
         "backup.prepare" -> prepareBackup(args)
-        "undo.last" -> undoLast(args)
+        "undo.last" -> undoLast(args, settings)
         else -> AiActionOutcome(false, "没有执行：未知操作")
     }
 }
@@ -1242,12 +1249,17 @@ private suspend fun Repository.prepareBackup(args: JsonObject): AiActionOutcome 
         "$whenText。到「我的 → 数据与备份」继续；选择位置后才写入，取消则原库不变。")
 }
 
-private suspend fun Repository.undoLast(args: JsonObject): AiActionOutcome {
+/**
+ * 2026-11-02（A33）：聊天里的撤回也必须走真实设置桥接。
+ * 旧实现不传 settings：reminders.update 只改了辅助镜像，真实 DataStore 与 Worker 没动，
+ * 却把原操作标成已撤回。撤回提醒必须真的把提醒改回去。
+ */
+private suspend fun Repository.undoLast(args: JsonObject, settings: AiSettingsBridge? = null): AiActionOutcome {
     val s = snapshot()
     val target = args.str("id")?.let { s.aiAction(it) }
         ?: s.aiActions().firstOrNull { it.status == AiActionRecord.DONE && it.undoneAt == 0L && it.undoable }
         ?: return AiActionOutcome(false, "没有可撤回的助手操作")
-    val message = undoAiAction(target.id, "用户通过聊天撤回")
+    val message = undoAiAction(target.id, "用户通过聊天撤回", settings)
     return AiActionOutcome(true, message, "撤回结果已写进操作记录。", target.entityIds)
 }
 
@@ -1329,7 +1341,7 @@ suspend fun Repository.undoAiAction(
     }
     val g = Gson()
     val s = snapshot()
-    fun unchanged(current: String): Boolean = rec.after.isBlank() || current == rec.after
+    fun unchanged(current: String): Boolean = undoUnchanged(rec.after, current)
     val message: String = when (rec.tool) {
         "data.update", "data.delete" -> undoAiLocal(rec)
         "task.move", "tasks.update" -> {
@@ -1396,12 +1408,16 @@ suspend fun Repository.undoAiAction(
         }
         "review.basket" -> {
             val before = g.fromJson(rec.before, BasketUndo::class.java)
+            // 2026-11-02（A30）：用户之后手工改过篮子时，不能用旧快照整份覆盖。
+            require(unchanged(g.toJson(BasketUndo(s.examBaskets())))) { "复习篮子之后又改过，没有覆盖新内容" }
             putRecord("exam-baskets", before.baskets)
             appendOperation("ai-undo", "basket", reason)
             "已恢复修改前的复习篮子"
         }
         "paperresult.record" -> {
             val before = g.fromJson(rec.before, PaperUndo::class.java)
+            // 2026-11-02（A30）：同上，纸书自评结果之后又改过时不覆盖。
+            require(unchanged(g.toJson(PaperUndo(before.taskId, s.paperBatches(before.taskId))))) { "纸书自评结果之后又改过，没有覆盖新记录" }
             putRecord("paper-results:${before.taskId}", before.batches)
             appendOperation("ai-undo", before.taskId, reason)
             "已恢复修改前的纸书自评结果"
@@ -1433,6 +1449,13 @@ suspend fun Repository.undoAiAction(
         }
         "reminders.update" -> {
             val before = g.fromJson(rec.before, ReminderUndo::class.java)
+            // 2026-11-02（A30）：提醒设置之后又改过时，不用旧快照整份覆盖。
+            // 这里的"当前值"与 beforeOf/afterOf 同口径：读镜像记录 ai-reminder-*。
+            require(unchanged(g.toJson(ReminderUndo(
+                s.record<Int>("ai-reminder-hour") ?: 19,
+                s.record<Boolean>("ai-reminder-enabled") ?: false,
+                s.record<Boolean>("ai-reminder-schedule") ?: false,
+                s.record<Boolean>("ai-reminder-rollover") ?: false)))) { "提醒设置之后又改过，没有覆盖新设置" }
             putRecord("ai-reminder-hour", before.hour)
             putRecord("ai-reminder-enabled", before.reminders)
             putRecord("ai-reminder-schedule", before.schedule)

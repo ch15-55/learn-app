@@ -123,8 +123,11 @@ fun AiSettingsScreen(vm: StudyViewModel, s: StudySnapshot, onBack: () -> Unit, o
                     Text("保存密钥、连接测试、生成成功分别记录。更换密钥后需要重新验证。", style = MaterialTheme.typography.bodySmall)
                 }
                 DetailDisclosure("数据与隐私") {
-                    Text("仅在你主动使用 AI 时，选中的文字和图片才发送至 DeepSeek。历史对话仅发送必要前文，图片只随本次消息发送。", style = MaterialTheme.typography.bodySmall)
-                    Text("密钥只在本机加密保存，不进入 ZIP、日志和故障报告。完整 ZIP 包含对话文字、PDF 和附件。", style = MaterialTheme.typography.bodySmall)
+                    // 2026-11-02（A35）：文案必须覆盖真实行为。
+                    // 模型发出查询工具后，本地查询结果会**自动**进入下一次请求并上传，
+                    // 用户并没有"选中"过这些内容，不能只说"选中的文字和图片才发送"。
+                    Text("仅在你主动使用 AI 时发送。你选中的文字和图片会发给 DeepSeek；当模型调用本机查询工具（任务、课表、错题、笔记、书签、计时、偏好等）时，该次查询结果的摘要也会随下一次请求发给 DeepSeek。历史对话仅发送必要前文，图片只随本次消息发送。", style = MaterialTheme.typography.bodySmall)
+                    Text("查询只读取本机学习数据，范围以工具清单为准；不会读取密钥、签名或系统配置。密钥只在本机加密保存，不进入 ZIP、日志和故障报告。完整 ZIP 包含对话文字、PDF 和附件。", style = MaterialTheme.typography.bodySmall)
                 }
             }
             Spacer(Modifier.height(16.dp))

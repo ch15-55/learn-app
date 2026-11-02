@@ -3,6 +3,13 @@ package cn.yanxu.study.data
 import com.google.gson.Gson
 import java.security.MessageDigest
 
+/**
+ * 2026-11-02（A30）：撤回依据的"当前值未变"判据。
+ * after 为空表示没有可比对的快照，放行（保持既有语义）；
+ * 否则当前值必须与 after 逐字相同才允许用旧快照回滚。
+ */
+fun undoUnchanged(after: String, current: String): Boolean = after.isBlank() || after == current
+
 /** 确认前发现撤回依据放不下时抛出。调用方必须回滚本事务里的领域写入，再另存一条失败说明。 */
 internal class BasisTooLarge(message: String) : IllegalStateException(message)
 
