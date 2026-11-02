@@ -253,7 +253,9 @@ class AuditFix20261102RulesTest {
     @Test fun `A30 当前值与执行后一致才允许撤回`() {
         assertTrue(undoUnchanged("{\"a\":1}", "{\"a\":1}"))
         assertFalse(undoUnchanged("{\"a\":1}", "{\"a\":2}"))
-        assertTrue("没有可比对的快照时保持原有放行语义", undoUnchanged("", "{\"a\":2}"))
+        // 2026-11-02 复核：缺 after 的旧记录改为保守策略 ——
+        // 没有可比对的快照就无从判断"之后有没有被改过"，放行会覆盖后来的手工修改。
+        assertFalse("没有可比对的快照时必须拒绝撤回", undoUnchanged("", "{\"a\":2}"))
     }
 
     // ---------------------------------------------------------------- A34 多轮用量累计
