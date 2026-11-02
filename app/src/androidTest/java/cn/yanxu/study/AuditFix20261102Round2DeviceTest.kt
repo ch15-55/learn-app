@@ -55,9 +55,19 @@ class AuditFix20261102Round2DeviceTest {
     // ================= A17 课表提醒队列 =================
 
     /**
-     * A17：队列重建与去重。
-     * 改前：启动用 REPLACE 取消未来任务，去重登记还在，worker 算出同一时刻就早退 ——
-     * 未来任务被取消却没有重建，当天课表提醒静默丢失。
+     * A17：课表提醒队列的重建与去重（2026-11-02 第四轮修订）。
+     *
+     * 改前：worker 与它排下的"下一次提醒"共用同一个 unique work 身份，
+     * 而 WorkManager 的官方语义是 `ExistingWorkPolicy.REPLACE` 会取消并删除同名未完成的工作
+     * （正在执行的 worker 自己也不例外）；真正让用户丢提醒的是去重登记与真实队列脱节 ——
+     * `enqueueUniqueWork` 是异步的，重建与交接交错时，旧 worker 会给一份"已经被重建取消掉"的
+     * 任务写下"已排"登记，下一轮据此早退，**当天的课表提醒再也不会排上**
+     * （API36 上实测：重建后队列里 0 个待执行任务）。
+     *
+     * 改后：两个槽位交替、轮次在入队时写进 inputData、交接前核对轮次。
+     *
+     * 用例只引用改前就存在的公开符号（KEY / NAME），第二个槽位与 tag 用字面量，
+     * 这样**同一份测试包**既能跑改后的候选，也能装到改前的包上取"改前失败"证据。
      */
     @Test fun scheduleReminderQueueSurvivesRebuildAndDedup() = runBlocking(Dispatchers.IO) {
         val app = ApplicationProvider.getApplicationContext<YanXuApp>()
@@ -73,35 +83,55 @@ class AuditFix20261102Round2DeviceTest {
             it[intPreferencesKey("reminderHour")] = hour
         }
         val wm = WorkManager.getInstance(app)
-        fun enqueued(): Int = wm.getWorkInfosForUniqueWork(ScheduleAwareReminderWorker.NAME).get()
-            .count { it.state == WorkInfo.State.ENQUEUED }
-        fun states(): String = wm.getWorkInfosForUniqueWork(ScheduleAwareReminderWorker.NAME).get()
-            .joinToString { "${it.state}:${it.tags}" }
+        // 改前只有一个身份，改后是两个槽位；两边的队列都要一起看。
+        val slots = listOf("schedule-aware-reminder", "schedule-aware-reminder-next")
+        fun infos(): List<WorkInfo> = slots.flatMap { name ->
+            runCatching { wm.getWorkInfosForUniqueWork(name).get() }.getOrDefault(emptyList())
+        }
+        fun pending(): Int = infos().count { it.state == WorkInfo.State.ENQUEUED }
+        fun states(): String = infos().joinToString { "${it.state}:${it.id.toString().take(8)}" }
+        fun queueToken(): Int =
+            app.getSharedPreferences("schedule-reminder", android.content.Context.MODE_PRIVATE).getInt("queueToken", -1)
+        fun nextToken(): Int? {
+            val p = app.getSharedPreferences("schedule-reminder", android.content.Context.MODE_PRIVATE)
+            return if (p.contains("nextToken")) p.getInt("nextToken", -1) else null
+        }
         assertTrue("档案必须已引导，否则 worker 直接返回", repo.snapshot().profile.onboarded)
 
         // 1. 第一次重建：必须真的排上未来的一次。
         ScheduleAwareReminderWorker.schedule(app, true, hour)
-        waitFor("课表提醒队列里要有排好的任务") { enqueued() >= 1 }
-        println("REMINDER_AFTER_FIRST states=${states()}")
+        waitFor("课表提醒队列里要有排好的任务") { pending() >= 1 }
+        println("REMINDER_AFTER_FIRST states=${states()} queueToken=${queueToken()} nextToken=${nextToken()}")
 
         // 2. 再次重建（模拟启动 / 改小时）：不能出现"取消后没重建"，也不能排成两份。
         ScheduleAwareReminderWorker.schedule(app, true, hour)
-        waitFor("重建后必须仍然有排好的任务") { enqueued() == 1 }
+        waitFor("重建后必须仍然有排好的任务") { pending() == 1 }
         Thread.sleep(1500)
-        println("REMINDER_AFTER_REBUILD states=${states()}")
-        assertEquals("重建后只能有一个待执行的课表提醒任务", 1, enqueued())
+        println("REMINDER_AFTER_REBUILD states=${states()} queueToken=${queueToken()} nextToken=${nextToken()}")
+        assertEquals("重建后只能有一个待执行的课表提醒任务", 1, pending())
+
+        // 2b. 改前这里必失败：worker 交接时被自己的 REPLACE 取消（记录被删掉或报 cancelled），
+        // 永远跑不出一次正常结束的 worker。
+        assertTrue(
+            "跑过的课表提醒 worker 必须正常结束，不能被自己的交接取消掉：${states()}",
+            infos().any { it.state == WorkInfo.State.SUCCEEDED }
+        )
+
+        // 2c. 去重登记必须属于当前这一轮排队：旧轮次的登记不能让新一轮早退。
+        waitFor("重建后必须留下属于当前轮次的登记") { nextToken() != null && nextToken() == queueToken() }
+        assertEquals("去重登记的轮次必须等于当前排队轮次", queueToken(), nextToken())
 
         // 3. 同一时刻重复排程：去重键有效，不产生第二份。
         val at = LocalDateTime.now().plusHours(1).withMinute(0).withSecond(0).withNano(0)
         ScheduleAwareReminderWorker.scheduleAt(app, at)
-        waitFor("排到指定时刻") { enqueued() == 1 }
+        waitFor("排到指定时刻") { pending() == 1 }
         ScheduleAwareReminderWorker.scheduleAt(app, at)
         Thread.sleep(1500)
-        assertEquals("同一时刻重复排程不应产生第二个任务", 1, enqueued())
+        assertEquals("同一时刻重复排程不应产生第二个任务", 1, pending())
 
         // 4. 关掉提醒：队列必须被清掉，不能留着继续投递。
         ScheduleAwareReminderWorker.schedule(app, false, hour)
-        waitFor("关闭后队列必须清空") { enqueued() == 0 }
+        waitFor("关闭后队列必须清空") { pending() == 0 }
     }
 
     // ================= A22 换科撤回 =================
