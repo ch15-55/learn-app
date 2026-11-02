@@ -3,7 +3,8 @@
 审计输入：`build/audit-20261102/审计问题清单.txt`（42 组实现问题 A01–A42，8 组验证/体验缺口 V01–V08）。
 审计基线：`1a70851cbca9b3bcf0de6d8150116257fc7bbbb5`；本轮分支 `task/audit-fix-20261102`。
 
-本文件分两段：**第一轮**（2026-11-02 上午，基线 `953ff1a`）与**第二轮**（同日续修与补验）。
+本文件分两段：**第一轮**（2026-11-02 上午，基线 `953ff1a`）、**第二轮**（同日续修与补验）与
+**第三轮**（同日尾项修复与证据收口：真实调用链修复、容量契约、设备证据与覆盖升级证据链）。
 每条都写清改前现象、改了什么、证据在哪、以及哪些仍属未验。
 
 ## 证据口径
@@ -12,9 +13,14 @@
 |---|---|---|
 | 第一轮改前基线全量 JVM | `build/audit-fix-20261102/before-full-xml/` | 108 类 / 828 例 / 通过 828 / 失败 0 / 跳过 0 / 遗漏 0 |
 | 第一轮收口全量 JVM | `app/build/test-results/testDebugUnitTest/`（第一轮跑完时） | 110 类 / 871 例 / 通过 871 / 失败 0 / 跳过 0 / 遗漏 0 |
-| **第二轮收口全量 JVM** | `app/build/test-results/testDebugUnitTest/` | **111 类 / 897 例 / 通过 897 / 失败 0 / 错误 0 / 跳过 0 / 遗漏 0** |
+| **第二轮收口全量 JVM** | `app/build/test-results/testDebugUnitTest/` | 111 类 / 897 例 / 通过 897 / 失败 0 / 错误 0 / 跳过 0 / 遗漏 0 |
+| **第三轮收口全量 JVM** | `app/build/test-results/testDebugUnitTest/` | **113 类 / 920 例 / 通过 920 / 失败 0 / 错误 0 / 跳过 0 / 遗漏 0** |
 | 第二轮新增规则回归 | `app/src/test/.../AuditFix20261102Round2Test.kt` | 26 例（纯函数与规则层） |
+| **第三轮新增规则回归** | `app/src/test/.../AuditFix20261102Round3Test.kt` | **16 例**（A18 真实调用链，含 6 例改前必须失败的反例） |
+| **第三轮新增容量契约** | `app/src/test/.../A39CapacityContractTest.kt` | **7 例**（资料序列化字节与备份上限的算术自洽） |
 | 第二轮新增设备回归 | `app/src/androidTest/.../AuditFix20261102Round2DeviceTest.kt` | 8 例（Room / WorkManager / 真实 PDF 渲染 / 聊天内存态） |
+| **第三轮新增设备回归** | `app/src/androidTest/.../AuditFix20261102Round3ExamWeekDeviceTest.kt`、`A39MaterialCapacityDeviceTest.kt` | **3 + 4 例**（真实 Room 排程读回 / 资料迁移与往返） |
+| **第三轮覆盖升级证据链** | `build/audit-fix-20261102/device-streams/upgrade-*.txt` | 旧包播种 → 覆盖安装候选 → 逐项读回，两台模拟器各 2/2 通过 |
 | 题库内容审计 | `python -X utf8 tools/audit_h6_quizzes.py` | 514 份 / 2570 题；重复题干 0 处、长度泄答 0 处、退出码 0 |
 | 阶段二台账复校 | `python -X utf8 tools/check_phase2_ledger.py phase2-rewrite-16` | 源稿 11 份 / 台账 11 份 / 题目 70 道，afterHash 与磁盘现文相符 |
 
@@ -150,7 +156,7 @@ python -X utf8 build/parallel-core-20261031/recount_tests.py app/build/test-resu
 - 修改：`engine/ReminderPolicy.kt` 增加 `dueGraceMinutes`（默认 30 分钟）与 `strictlyFuture`；`ui/ScheduleAwareReminderWorker.kt` 两处"排下一次"改为 `strictlyFuture = true`。
 - 回归：`AuditFix20261102Test.control_reminderJustBeforeDueStaysToday` / `regression_workerAtDueMustNotRescheduleTomorrow`。
 
-### A17 [P1] 课表提醒队列重建与去重状态可能脱节 —— 已修复（第二轮）
+### A17 [P1] 课表提醒队列重建与去重状态可能脱节 —— 部分修复（第三轮复核：Android 16 上未闭环）
 - 复核：启动 `schedule` 用 REPLACE 取消原未来任务；即时 worker 算出相同 nextAt 时 `scheduleAt` 因字符串相等直接 return，新未来任务没被创建；改提醒小时只重建普通提醒；恢复备份的 `resyncSchedules` 未重建课表提醒。
 - 第二轮修改：
   - **去重键改成"已排且仍有效"**：`engine/ReminderPolicy.kt` 新增 `scheduleReminderAlreadyScheduled(registeredAt, registeredToken, currentToken, at)`——时刻相同**且**登记属于当前这一轮排队才早退。`ui/ScheduleAwareReminderWorker.kt` 的偏好里新增 `queueToken`/`nextToken`：`schedule()` 换轮次时清掉登记，`scheduleAt()` 先判据再排队、排队成功后才写登记。
@@ -158,8 +164,9 @@ python -X utf8 build/parallel-core-20261031/recount_tests.py app/build/test-resu
   - **恢复备份也重建**：`data/BackupManager.kt` 的 `resyncSchedules` 增 `ScheduleAwareReminderWorker.schedule(...)`。
   - **启动路径**：`ui/StudyViewModel.kt` 的 `openLibrary` 无论开关都走一次 `schedule`，关闭时把上一轮排队与登记一起清掉。
 - 回归：设备层 `AuditFix20261102Round2DeviceTest.scheduleReminderQueueSurvivesRebuildAndDedup`（重建后恰好 1 个待执行任务、同一时刻重复排程不产生第二份、关闭后队列清空）；JVM 层 `AuditFix20261102Round2Test.regression_reminderDedupNeedsSameQueueToken`。
+- **第三轮复核（未闭环）**：同一条设备用例在 **API36（Android 16）模拟器上稳定失败** —— "重建后只能有一个待执行的课表提醒任务" expected 1 but was 0；**清空应用数据后仍复现**，API33 上通过。机制疑似 worker 内部 `enqueueUniqueWork(REPLACE)` 取消自身那一支（worker 跑完后把下一次排上时，REPLACE 把正在跑的这条一起取消）。**本轮只定位与如实记录，未改 `ScheduleAwareReminderWorker`**（不在本轮尾项范围内）。因此 A17 在 Android 16 上**不能算已修复**。
 
-### A18 [P1] 考试/实习周减量模式未接入活动排程 —— 已修复（第二轮纠正口径偏差）
+### A18 [P1] 考试/实习周减量模式未接入活动排程 —— 部分修复（第三轮补齐三处真实调用链）
 - 第一轮改法把系数乘在**当天总目标**上，复核已指出偏差："合同写的是期间调低**新学**目标，复习、错题和已保留任务不动；本轮在当天总量层打折，未在份额层把复习与新学分开，复习块可能被一并压缩。"
 - 第二轮修改（改到份额层）：
   - `engine/IntensiveSchedule.kt` 的 `targetMinutes` **不再**乘考试周系数（假期每日上限仍是当天硬上限）。
@@ -167,8 +174,26 @@ python -X utf8 build/parallel-core-20261031/recount_tests.py app/build/test-resu
   - `engine/FoundationHorizon.kt`（全程）在 `reviewTracks` 已知后套用该份额口径；`engine/GentlePlanner.kt`（近程）把"基础小节都做完、今天只做复习/巩固"的支列为受保护。
   - `engine/LiveSchedule.kt`（实时顺延）：预算按考试周缩减，但**复习/错题类任务用不减量的预算**，不让它们因为减量被挤到别的日子。
   - 逐步恢复沿用 `engine/ExamWeek.kt` 的 0.35 → 0.6 → 0.8 → 1.0；顺带把 `examAdjustedMinutes` 的截断改成四舍五入（0.35 在二进制里是 0.34999999999999997…，180×0.35 直接 toInt() 会少一分钟）。
-- 回归：`AuditFix20261102Round2Test.regression_examWeekOnlyReducesNewLearningShares` / `control_examWeekRecoveryRestoresNewLearningGradually` / `control_examWeekDoesNotShrinkTheDayTargetItself`（含近程生成路径）；第一轮的 `regression_examWeekMustReduceGeneratedNewLearning` 仍绿。
-- 边界：设备层未实跑三种日型的真实排程结果。
+- **第三轮复核：三处仍然是静态断接**（这一轮用真实调用链反例钉死，不是靠读代码）：
+  1. **全程生成（FoundationHorizon）**：第一次分配用了系数，但"余量二次分配"重新拿**全部剩余分钟**分一遍 —— 减掉的新学被自己填回去。
+  2. **近程生成（GentlePlanner）**：只保护"基础剩余量为 0"的整条支；**混合支**（支里还有新学、同时有到期复习/错题）整支打折，支里的复习被一起压缩。实测：线性代数支的到期复习在考试周**整条消失**（0 条）。
+  3. **实时顺延（LiveSchedule）**：只有 `kind == "复习"` 用不减量的预算，"二轮巩固"等实际复习类任务仍进减量预算；已排分钟也未按任务性质分开记账。
+- 第三轮修改：
+  - **新增 `engine/ExamLoadPolicy.kt`（唯一分类口径）**：先判**任务性质**（复习/回顾/二轮/二轮巩固/巩固/错题 = 复习族；基础/基础续/理解/例题/练习/补基础 = 新学族），再判**这条任务是不是已经在做或被保留**（已有作答/计时、挂着未订正错题、用户手工建的、用户手动安排的保留时段）。分不出来的类型按"不动"处理。
+  - **全程生成**：新增**当天新学总额度**（正常日等于当天剩余容量，任何路径都碰不到它；考试周按系数缩减），每一份新学分钟都要从这一份额度里扣 —— 追加、补位、兜底都绕不过它；余量二次分配只用**当天分配里还没用完的份额**，不再拿全部剩余容量重分一遍。英语不计入这一份（每天 ≥30 分钟是产品底线，英语保底已在份额层钉住）。
+  - **近程生成**：`Allocation.withExamFactor` 增加**支内保留额度** —— 混合支里"到期复习/错题要占的那一份"不打折，其余新学部分才缩减；考试周期间每一支的份额上限钉死在它减量后的份额上，"内容已排完的支剩下的份额"不再平摊给新学支。
+  - **实时顺延**：按统一分类取不减量预算；当天已排分钟按**新学/复习分开记账**，复习块不再消费新学被减掉的那份额度。
+- 回归（`app/src/test/java/cn/yanxu/study/engine/AuditFix20261102Round3Test.kt`，16 例）：覆盖**近程生成 / 全程生成 / 实时顺延**三条路径 × **数学日 / 408 日 / 周末拓展日**三种日型 × 纯新学、纯复习、混合新学与复习、二轮巩固、已有学习记录与手动时段、余量回填、恢复期、假期上限叠加等场景；断言任务身份（id）、类型（kind）、分钟数与时段（assignment 起止）。
+- **反向自测（改前必须失败）**：把三处修复临时退回后，15 例里 **6 例失败**，都是真实生产路径反例：
+  - `regression_nearTermMixedBranchKeepsItsDueReviewWhileNewLearningIsReduced`："考试周到期复习不能被打没（改前这里是 0 条）" expected 1 but was 0；
+  - `regression_horizonNewLearningStaysUnderTheExamWeekAllowance`："2026-10-20 新学 220 分钟不得超过额度 151"；
+  - `regression_horizonSecondDistributionDoesNotRefillTheReducedNewLearning`："考试周区间的新学总量必须少于正常日：3824 vs 3756"；
+  - `regression_liveReflowKeepsConsolidationOnAReducedDay`："二轮巩固不减量，必须留在当天" expected 2026-10-19 but was 2026-10-21；
+  - `regression_liveReflowKeepsTaskWithOpenWrongQuestionOnAReducedDay`（同上）；
+  - `regression_liveReflowKeepsTaskWithLearningRecordAndManualSlot`："已有计时记录的任务不减量" expected 2026-10-19 but was 2026-10-20。
+- 设备层（`app/src/androidTest/java/cn/yanxu/study/AuditFix20261102Round3ExamWeekDeviceTest.kt`，3 例）：在**候选 Release 包**上走真实数据库 —— 生成 → 落库 → 从 Room 读回 → 逐项核对身份/类型/分钟/时段，并核对减量后的新学额度与实时顺延的复习保护。
+  - 结果：API33 **3/3 通过**、API36 **3/3 通过**；整轮设备回归 API33 **21/21**、API36 **20/21**（失败的那条是 A17，见上）。
+- 边界：**仍是部分修复**。本轮闭环的是"排程引擎的份额口径"这一层；真机上的减量体感、连续多日的考试周实际排程、以及减量对用户负担的影响仍未验（V01、V08）。
 
 ### A19 [P2] 考试周预览读取旧配置 —— 已修复（第一轮）
 - 修改：`engine/ExamWeek.kt` 抽出 `examFactorOf(mode, date)`，`examPreview` 改用正在预览的 mode。
@@ -270,13 +295,24 @@ python -X utf8 build/parallel-core-20261031/recount_tests.py app/build/test-resu
 ### A38 [P2] 长文字资料保存会静默截断 —— 已修复（第一轮）
 - 修改：`data/TextMaterial.kt` 超限时**明确拒绝**并提示，不静默丢掉后半段。
 
-### A39 [P1] 全部文字/OCR 资料挤在一个 JSON 数据库行 —— 已修复（第二轮补迁移时机）
+### A39 [P1] 全部文字/OCR 资料挤在一个 JSON 数据库行 —— 部分修复（第三轮补容量契约）
 - 第一轮改法改成每份一行，但**复核发现迁移时机仍有同类遗漏**：迁移只在"首次写入"时触发，而那次迁移本身**先要读那一行**；旧行大到 CursorWindow 装不下时，读取先炸（历史上同表同因见 `requirements/acceptance-2.0.4-deep.md`），迁移永远执行不到。另外新旧行同 id 时读的是旧聚合行，迁移还会用旧内容覆盖新分行。
 - 第二轮修改：
   - `data/Repository.kt` 增 `migrateOversizedTextMaterials()`：**启动期**在 `initialize()` 里、任何受限整行读取之前执行。顺序与聊天行一致：先用 SQL 取长度（只读长度不读内容），只对"大到整行读不动"的行动手；内容用分片读出；写入顺序是"先写每份一行、最后才删旧聚合行"，任何一步中断都只留下"新行已写、旧整段仍在"的可重试状态；重复执行幂等。
   - `data/TextMaterial.kt` 的 `textMaterials()` 合并改为**分行优先**（同 id 时分行是后来写的）；写入时的拆行迁移不再用旧聚合内容覆盖已写好的新行。
   - `TextMaterialLimits.LEGACY_ROW_CHARS = 300_000` 作为触发阈值。
-- 边界：单份资料一行仍可达 600–800KB（超聊天行 512KB 护栏），本轮未加资料行的写前字节上限；备份 `data.json` 的 32MiB 上限不因分行而放宽。
+- **第三轮复核：迁移机制本身没问题，缺的是"允许保存多少资料"的容量契约**，而且现状与备份上限不自洽：
+  - 资料正文全部进备份的 `data.json`，而 `data.json` 的单项上限是 `BackupLimits.MAX_METADATA_BYTES` = 32MiB；
+  - 改前的额度是"500 份 × 每份 20 万字"，**实测**最坏可达 500 × 1.2MB ≈ 572MiB，**远超 32MiB 的 data.json 上限与 512MiB 的备份总量上限** —— 合法档案存得进去、备份不出去；
+  - 实测 20 份 × 20 万汉字的资料片段已是 11MiB，500 份 ≈ 286MiB；一次性构造 500 份会直接 `OutOfMemoryError`（导出时的内存边界）。
+- 第三轮修改（**明确的容量方案**，不是放宽上限）：
+  - `TextMaterialLimits.MAX_RECORD_BYTES = 1.25MiB`（1,310,720 字节）：单份资料的序列化字节上限。取值来自**实测**而不是照搬聊天的 512KB 护栏（资料的正文上限是 20 万字，聊天是 1.2 万字，量级不同）：20 万字的最坏样本是 1,200,105 字节（控制字符与 `<>&='` 被转义成 6 字节的 `\u00XX`），上限取在它之上、且远小于 CursorWindow 的 2MiB —— 单行一定读得动。
+  - `TextMaterialLimits.MAX_TOTAL_BYTES = 16MiB`：全部资料的序列化字节总量上限。取 `data.json` 上限的一半，另一半留给任务、聊天、错题、课表等其它元数据 —— **允许保存的资料总量与备份上限因此自洽**：合法档案的 `data.json` 一定放得进备份。
+  - `StudySnapshot.textMaterialBytes()`：量的是 `versions` 里那一行的**真实存储字节**（旧聚合行一并计入），不是按字符数估。
+  - 保存路径按上面两条明确拒绝，**不截断正文、不丢附件、不动已有资料**；用户可见的份数上限（500）与字符上限（20 万字）**不变**。
+  - 字符上限内的**任何**合法样本都保证放得下单份字节上限（与 `ChatCapacityTest` 的口径一致，不靠挑样本规避）。
+- 回归：`app/src/test/java/cn/yanxu/study/data/A39CapacityContractTest.kt`（7 例，钉住实测字节数、样本保证、与备份上限的算术关系）；房间级证据 `app/src/androidTest/java/cn/yanxu/study/A39MaterialCapacityDeviceTest.kt`（4 例：超大旧聚合行的启动期迁移逐字节一致、中断重试且同行优先、导出/预览/恢复往返、总额度在真实保存路径上生效）。
+- 边界：**仍是部分修复**。本轮补的是"资料总量与备份上限自洽"这一层；资料搜索与 OCR 的**分位耗时与内存**仍未测（V06），大量资料下的启动迁移耗时也未测。
 
 ### A40 [P1] PDF 删除的文件操作不随数据库事务回滚 —— 已修复（第二轮）
 - 复核：`data/PdfMaterial.kt` 的 `deletePdfMaterial` 整体在一个 `db.withTransaction` 内，顺序是"改记录 → 删物理文件 → 写操作日志"；`File.delete()` 不可回滚，`runCatching` 还吞掉了删除失败；`appendOperation` 写失败或协程被取消都会让事务回滚，记录恢复而文件已删。
@@ -304,14 +340,28 @@ python -X utf8 build/parallel-core-20261031/recount_tests.py app/build/test-resu
 
 | 编号 | 状态 | 处理 |
 |---|---|---|
-| V01 真机与长期使用 | 未验 | 本轮无真机、无厂商后台策略、无连续多日计时/提醒、无低电量/重启/权限撤销端到端验收。模拟器与 JVM 结果不扩大为上述结论。 |
+| V01 真机与长期使用 | 未验 | 本轮无真机、无厂商后台策略、无连续多日计时/提醒、无低电量/重启/权限撤销端到端验收。**Android 16 模拟器（API36，AVD `yanxu-parallel-core-20261031-api36`）已跑本轮所列用例**，所以未验的是**真机与 OEM 行为**（厂商后台杀进程、系统级权限弹窗、厂商 ROM 的省电策略、多设备同步），不是"Android 16 未验"。模拟器与 JVM 结果不扩大为上述结论。 |
 | V02 真实 AI/OCR | 未验 | 未用真实教材、手写公式、课表测识别准确率、取消后服务端状态与费用；未发生真实模型调用与费用。A31 的授权边界用**假模型 + 真实执行层**验证，不能当成真实模型行为结论。 |
 | V03 真实任务覆盖 | 未验 | 沿用审计结论：历史固定七天合成样本 36/42 份有效小测、6 项缺卷；不代表当前用户档案覆盖率。 |
 | V04 学科内容 | 部分 | A14 的解析错误与 2 对重复题干已修并复跑内容审计（0 重复）；**全库学科审定、教材版本与定位核实仍未做**。 |
 | V05 无障碍 | 未验 | 完整 TalkBack 朗读、焦点顺序、读题作答与恢复流程未实测。 |
-| V06 大档案性能 | 未验 | A39 的迁移时机已修（启动期、分片读、幂等），但**分位耗时与内存未测量**；备份 `data.json` 32MiB 上限未放宽。 |
+| V06 大档案性能 | 未验 | A39 本轮补的是**容量契约**（实测字节数、单份/总量上限、与备份 32MiB 上限的算术自洽），不是性能：**分位耗时与内存仍未测**，只测出"一次性构造 500 份最大资料会 OutOfMemoryError"这一条边界。资料搜索、OCR 命中耗时、启动迁移耗时都未测。 |
 | V07 设备外保护 | 不适用（产品改进） | 已有校验、安全副本与手动 ZIP；设备外新副本依赖用户主动导出，ZIP 为普通未加密包。可选加密与便捷设备外备份是产品改进，不是"没有备份"。**本轮未实施**。 |
-| V08 使用与学习收益 | 未验 | 复习优先级、纯随机模式、真实使用负担与跨日迁移表现仍需真实使用观察。 |
+| V08 使用与学习收益 | 未验 | 复习优先级、纯随机模式、真实使用负担与跨日迁移表现仍需真实使用观察。A18 减量在真机上对**用户负担**的影响也未观察。 |
+
+## 工具问题与 App 缺陷的区分（第三轮）
+
+本轮有几处"看起来像 App 有问题、其实是验收工具的问题"，必须分开记，否则会把工具缺陷算到产品头上（或反过来）。
+
+| 现象 | 归属 | 证据与处理 |
+|---|---|---|
+| 打印 PDF 的"裁切"误判：`PdfRenderer` 渲染到 ARGB 位图上，**未绘制处是透明不是白色**，用"亮度 < 600"判"有墨"会把整页空白算成有墨 | **验收工具问题**（不是 App 缺陷） | 判据改成先看 `alpha > 32` 再看亮度（`AuditFix20261102Round2DeviceTest` 的 A42 用例已按此写）。App 的分页与绘制逻辑本身没有被改。 |
+| 设备日志落进 NTFS 命名数据流（文件名带 `:`） | **验收工具问题** | `run_device_tests.py` 原来把 `127.0.0.1:5795` 直接拼进文件名 → `device-127.0.0.1:5795-X.txt` 变成 `device-127.0.0.1` 的命名流。已统一清洗成 `127.0.0.1_5795`；既有 12 条命名流已按字节数与 SHA-256 核对无损提取到 `build/audit-fix-20261102/device-streams/`，**原件保留**。 |
+| Gradle 增量构建在本机会漏改动：`compileReleaseKotlin` 已重编，`dexBuilderRelease`/`assembleReleaseAndroidTest` 却仍报 `UP-TO-DATE`，产出**不含最新改动的 APK** | **构建工具问题**（不是 App 缺陷） | 本轮实测两次。处理：交付前**必须核对 APK 的 SHA-256 与构建时间**；必要时用 `--rerun-tasks` 强制重建。本轮候选包 `6cf9aad6…` 就是这样强制重建出来的。 |
+| 设备夹具里残留的"考试周"记录让"正常日"也按减量排 | **验收夹具问题** | 数据库是共用的，上一轮留下的 `exam-week-mode` 记录让两次生成都是减量后的计划，看起来像"减量没生效"。设备用例改为：生成正常日之前先删该记录。 |
+| 混合支的到期复习在考试周**整条消失** | **App 缺陷**（已修） | 见 A18：`protectedTracks` 判据与混合支整支打折。 |
+| 受保护支判据绕道"剩余分钟 ≤ 0" | **口径澄清**（不是缺陷） | 改成直接看"没有待排的新内容单元"。两者在当前估算口径下等价（估算最小为 1），改后不依赖工作量估算、更贴近意图。设备上"考试周与正常日排出同样计划"的真因是**数据库残留的考试周记录**（夹具问题，见上一行），不是这条判据。 |
+| 资料总量与备份上限不自洽（合法档案备份不出去） | **App 缺陷**（已修） | 见 A39：实测 500 份 × 20 万字最坏 ≈ 572MiB，超过 32MiB 的 `data.json` 上限。 |
 
 ---
 
