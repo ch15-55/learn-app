@@ -89,6 +89,10 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
     var touched by rememberSaveable(task.id){mutableStateOf(false)}
     var sealed by rememberSaveable(task.id){mutableStateOf(false)}
     var selectionSeal by rememberSaveable(task.id){mutableStateOf("")}
+    // 2026-11-02（A05 复核）：这一次作答会话的身份。
+    // 去重按会话判定：同一次会话里连点提交算重复；「重新独立作答」会开一个新会话，
+    // 于是同日重做、跨日重做都是新的作答，不会被"同一天同卷同答案"吞掉。
+    var sessionId by rememberSaveable(task.id){mutableStateOf(draft.sessionId.ifBlank{java.util.UUID.randomUUID().toString()})}
     val busy by vm.busy.collectAsState()
     LaunchedEffect(shownSeal,reviewing){
         if(reviewing || shownSeal.isEmpty())return@LaunchedEffect
@@ -106,7 +110,7 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
         }
     }
     fun guessList()=(0..4).map{guessMask and (1 shl it)!=0}
-    fun currentDraft()=QuizDraft(selections,independence,page,true,bank,guessFlags=guessList())
+    fun currentDraft()=QuizDraft(selections,independence,page,true,bank,guessFlags=guessList(),sessionId=sessionId)
     LaunchedEffect(selections,independence,page,reviewing,touched,sealed,bank.size,guessMask){
         if(!sealed && touched && !reviewing && bank.size==5){
             val epoch=vm.bumpDraftEpoch("quiz-draft:${task.id}")
@@ -307,8 +311,11 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
                         Text("每次作答单独保存。重做不换题，也不算一次新的首测。",style=MaterialTheme.typography.bodySmall)
                         if(bank.size==5)TextButton({
                             reviewing=false;touched=false;sealed=true;selections=List(5){0};independence=-1;page=0;selectionSeal="";guessMask=0
+                            // 2026-11-02（A05 复核）：重做开**新的作答会话**，
+                            // 于是即使答案与独立程度和上一次完全相同，这一次也是新的作答，要独立保存。
+                            sessionId=java.util.UUID.randomUUID().toString()
                             val epoch=vm.bumpDraftEpoch("quiz-draft:${task.id}")
-                            vm.saveQuizDraft(task.id,QuizDraft(active=false),epoch)
+                            vm.saveQuizDraft(task.id,QuizDraft(active=false,sessionId=sessionId),epoch)
                             sealed=false
                         }){Text("重新独立作答")}
                     } }
@@ -349,7 +356,7 @@ import cn.yanxu.study.engine.ReadingEvidenceCorrection
                                 vm.bumpDraftEpoch("quiz-draft:${task.id}")
                                 vm.act("测验已保存，先看懂错因，再继续前进"){
                                     if(selectionSeal.isNotEmpty() && selectionSeal!=shownSeal)error("这份小测已经换成另一版，旧的选择不能记到新卷上")
-                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence,bank.map{it.id},quizScopeFingerprint(task,s.progress(task.nodeId)),binding?.assessmentId,shownSeal,guessList())
+                                    vm.repo.saveQuiz(task.id,selections.map{mask->(0..3).filter{mask and (1 shl it)!=0}},independence,bank.map{it.id},quizScopeFingerprint(task,s.progress(task.nodeId)),binding?.assessmentId,shownSeal,guessList(),sessionId)
                                 }
                             },Modifier.weight(1f),enabled=!busy && bank.size==5 && independence>=0){Text("提交测验")}
                         }

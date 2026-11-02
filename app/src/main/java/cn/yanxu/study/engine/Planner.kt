@@ -46,9 +46,13 @@ object Planner {
         m != null && (m.calculation > 0 || m.algorithm > 0 || m.comprehensive > 0)
 
     /** 客观应用测验次数（含应用小测与按原题重做）。 */
-    fun objectiveReviewCount(s: StudySnapshot, nodeId: String): Int =
-        s.attempts.filter { it.nodeId == nodeId && it.mode in objectiveApplicationModes && !it.isCompletionCopy() && it.independence == 0 && applicationAccuracyOf(it) >= 80 }
+    fun objectiveReviewCount(s: StudySnapshot, nodeId: String): Int {
+        // 2026-11-02（A06 复核）：完成副本用兼容识别（含升级前的裸 UUID 副本），
+        // 否则旧副本会虚高客观复测数与掌握等级。
+        val copies = s.attempts.completionCopyIds()
+        return s.attempts.filter { it.nodeId == nodeId && it.mode in objectiveApplicationModes && it.id !in copies && it.independence == 0 && applicationAccuracyOf(it) >= 80 }
             .map { it.date }.distinct().size
+    }
 
     /**
      * 2026-11-02（A02）：一次作答能提供的**应用证据**正确率。
@@ -180,10 +184,12 @@ object Planner {
             if(old?.lastDate==date.toString()) maxOf(1,old.successfulReviews) else (old?.successfulReviews ?: 0)+1
         } else 0
         // 应用证据从实际作答记录统计：只有独立、≥80 的不同日期才计数，不挪用基础达标次数。
-        val distinctApplicationDates=(attempts.filter{ it.nodeId==nodeId && (it.mode in applicationModes || it.mode in objectiveApplicationModes) && !it.isCompletionCopy() && it.independence==0 && applicationAccuracyOf(it)>=80 }.map{it.date}
+        // 2026-11-02（A06 复核）：完成副本按兼容识别排除（含升级前的裸 UUID 副本）。
+        val completionCopies = attempts.completionCopyIds()
+        val distinctApplicationDates=(attempts.filter{ it.nodeId==nodeId && (it.mode in applicationModes || it.mode in objectiveApplicationModes) && it.id !in completionCopies && it.independence==0 && applicationAccuracyOf(it)>=80 }.map{it.date}
             +(if(appMastered) listOf(date.toString()) else emptyList())).distinct()
         val applicationReviews=distinctApplicationDates.size
-        val objectiveReviews=(attempts.filter{ it.nodeId==nodeId && it.mode in objectiveApplicationModes && !it.isCompletionCopy() && it.independence==0 && applicationAccuracyOf(it)>=80 }.map{it.date}
+        val objectiveReviews=(attempts.filter{ it.nodeId==nodeId && it.mode in objectiveApplicationModes && it.id !in completionCopies && it.independence==0 && applicationAccuracyOf(it)>=80 }.map{it.date}
             +(if(objective && appMastered) listOf(date.toString()) else emptyList())).distinct().size
         val keepOldApplication = !application && old != null && old.state in 3..4 && hasApplicationEvidence(old)
         val state = when {

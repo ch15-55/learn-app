@@ -945,7 +945,9 @@ fun WrongBankDetail(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, 
     var personalDifficulty by rememberSaveable { mutableIntStateOf(meta.personalDifficulty) }
     var method by rememberSaveable { mutableStateOf(meta.method) }
     var nodeChoice by rememberSaveable { mutableStateOf(meta.nodeId) }
-    var answerEdit by rememberSaveable { mutableStateOf(meta.aiAnswer.ifBlank { wrong.solution }) }
+    // 2026-11-02（A08 复核）：编辑框里是**用户自己写的订正**。
+    // 小测错题的 solution 是题面快照（内部 JSON），不能灌进编辑框；用户订正独立存在 meta.userAnswer。
+    var answerEdit by rememberSaveable { mutableStateOf(meta.userAnswer.ifBlank { if (parseWrongSnapshot(wrong.solution) == null) wrong.solution else meta.aiAnswer }) }
     var userWork by rememberSaveable { mutableStateOf("") }
     val images = s.images.filter { it.id in meta.tags.map { t -> t.imageId } }
 
@@ -1390,7 +1392,7 @@ fun ReviewRoundDialog(vm: StudyViewModel, s: StudySnapshot, ids: List<String>, o
                                 Text("AI 问题：${meta.aiIssue}")
                                 Text("依据：${meta.aiBasis}", style = MaterialTheme.typography.bodySmall)
                             }
-                            if (meta.aiAnswer.isNotBlank()) Text(meta.aiAnswer) else if (wrong.solution.isNotBlank()) Text(wrong.solution)
+                            if (meta.aiAnswer.isNotBlank()) Text(meta.aiAnswer) else if (meta.userAnswer.isNotBlank()) Text(meta.userAnswer) else if (wrong.solution.isNotBlank()) Text(wrong.solution)
                         }
                     } else Text("先记录这次结果，再看旧订正和 AI 分析；不提前泄答案。", style = MaterialTheme.typography.labelSmall)
                     if (s.wrongRule().active) Text("当前规则：${s.wrongRule().summary}", style = MaterialTheme.typography.labelSmall)

@@ -287,6 +287,16 @@ private suspend fun Repository.authorize(call: AiActionCall, auth: AiAuth, sessi
     if (!AiAuthPolicy.permitsMaterialWrite(call, auth)) {
         return AiActionRejection(call.tool, "本轮材料不能扩大操作范围；请明确说明要修改的领域和动作", AiActionRejection.NOT_AUTHORIZED)
     }
+    // 2026-11-02（A31）：领域关卡。用户点名了领域时，模型不能顺带改别的领域。
+    // 之前普通文字轮（没有材料）完全没有这道关卡：用户只要求改生词释义时，
+    // 合法格式的 reminders.update 能真的写进提醒设置。
+    if (!AiAuthPolicy.permitsDomainWrite(call, auth)) {
+        return AiActionRejection(
+            call.tool,
+            AiAuthPolicy.domainWriteRejection(call, auth),
+            AiActionRejection.NOT_AUTHORIZED
+        )
+    }
     // RAI01：局部保护在执行边界生效，不依赖模型自觉遵守“不要动第一条”。
     val protected = scopeRejection(call, resolveAiScope(auth.scope, sessionId))
     if (protected != null) return protected
@@ -1449,13 +1459,16 @@ suspend fun Repository.undoAiAction(
         }
         "reminders.update" -> {
             val before = g.fromJson(rec.before, ReminderUndo::class.java)
-            // 2026-11-02（A30）：提醒设置之后又改过时，不用旧快照整份覆盖。
-            // 这里的"当前值"与 beforeOf/afterOf 同口径：读镜像记录 ai-reminder-*。
-            require(unchanged(g.toJson(ReminderUndo(
-                s.record<Int>("ai-reminder-hour") ?: 19,
-                s.record<Boolean>("ai-reminder-enabled") ?: false,
-                s.record<Boolean>("ai-reminder-schedule") ?: false,
-                s.record<Boolean>("ai-reminder-rollover") ?: false)))) { "提醒设置之后又改过，没有覆盖新设置" }
+            // 2026-11-02（A30 复核）："当前值"必须取**真实设置**。
+            // 之前只读 ai-reminder-* 镜像，而镜像只有 AI 路径会写 ——
+            // 用户手动改设置不会更新镜像，于是"AI 改 → 用户手改 → 撤回"会把用户的手改覆盖掉。
+            val current = ReminderUndo(
+                settings?.reminderHour() ?: s.record<Int>("ai-reminder-hour") ?: 19,
+                settings?.remindersEnabled() ?: s.record<Boolean>("ai-reminder-enabled") ?: false,
+                settings?.scheduleReminders() ?: s.record<Boolean>("ai-reminder-schedule") ?: false,
+                settings?.rolloverNotify() ?: s.record<Boolean>("ai-reminder-rollover") ?: false
+            )
+            require(unchanged(g.toJson(current))) { "提醒设置之后又改过，没有覆盖新设置" }
             putRecord("ai-reminder-hour", before.hour)
             putRecord("ai-reminder-enabled", before.reminders)
             putRecord("ai-reminder-schedule", before.schedule)
@@ -1472,6 +1485,10 @@ suspend fun Repository.undoAiAction(
         "timetable.add" -> {
             val courseId = rec.entityIds.firstOrNull().orEmpty()
             if (s.courses.none { it.id == courseId }) return@withTransaction "这节课程已经不在，没有重复删除"
+            // 2026-11-02（A30 复核）：AI 加课之后用户又改过这节课时，
+            // 撤回不能把用户的修改连同课程一起删掉。
+            val currentCourse = s.courses.firstOrNull { it.id == courseId }?.let { g.toJson(it) }.orEmpty()
+            require(unchanged(currentCourse)) { "这节课之后又改过，没有覆盖后来的修改" }
             dao.deleteCourse(courseId)
             appendOperation("ai-undo", courseId, reason)
             "已撤回新增课程"

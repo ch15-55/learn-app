@@ -104,5 +104,84 @@ data class SwapUndo(
     val bDate: String,
     val bStart: Int,
     val bEnd: Int,
+    /**
+     * 2026-11-02（A22）：交换**之后**的快照。撤回前要逐项比对当前状态，
+     * 确认还停在交换刚做完时的样子；否则不能拿旧快照覆盖后来的手动修改。
+     * 空串 = 旧版本记录，没有这份对照。
+     */
+    val afterADate: String = "",
+    val afterAStart: Int = -1,
+    val afterAEnd: Int = -1,
+    val afterBDate: String = "",
+    val afterBStart: Int = -1,
+    val afterBEnd: Int = -1,
     val at: Long = System.currentTimeMillis()
-)
+) {
+    /** 旧记录没有交换后的对照快照，不能做安全比对。 */
+    val hasAfterSnapshot: Boolean
+        get() = afterADate.isNotBlank() && afterBDate.isNotBlank() && afterAStart >= 0 && afterBStart >= 0
+}
+
+data class SwapUndoCheck(val ok: Boolean, val reason: String)
+
+/**
+ * 2026-11-02（A22）：某个时段当前是否可用。
+ * 课程（含个人挡期）、当天其它任务、可学习窗口都要重新检查 —— 撤回是"再排一次"，
+ * 不能只看交换刚做完那一刻。
+ */
+fun StudySnapshot.slotConflictReason(date: String, start: Int, end: Int, selfIds: Set<String>): String? {
+    val day = runCatching { LocalDate.parse(date) }.getOrNull() ?: return "日期无效"
+    courses.filter { courseActiveOn(it, day) }.filter { ExamFocusMode.occupies(this, it) }.forEach { c ->
+        if (start < c.endMinute + Planner.COURSE_BUFFER && end > c.startMinute - Planner.COURSE_BUFFER) {
+            return "与课程「${c.name}」冲突"
+        }
+    }
+    assignments.filter { it.date == date && it.taskId !in selfIds }.forEach { other ->
+        if (start < other.endMinute && end > other.startMinute) return "与当天其他任务时段重叠"
+    }
+    val windows = availability.filter { it.dayOfWeek == day.dayOfWeek.value && !it.rest }
+    if (windows.isNotEmpty() && windows.none { start >= it.startMinute && end <= it.endMinute }) {
+        return "会落到当天可学习时段之外"
+    }
+    return null
+}
+
+/**
+ * 2026-11-02（A22）：撤回换科前的复核。
+ *
+ * 1. 当前状态必须还等于交换刚做完时的快照 —— 后来手动改过的日期或时段一律保留，不被旧撤回覆盖；
+ * 2. 恢复旧时段要重新检查课程、个人挡期、可用窗口和当天其它任务，不能制造重叠；
+ * 3. 旧记录没有交换后快照时保守处理：拒绝撤回并说明，不盲写旧快照。
+ */
+fun StudySnapshot.checkSwapUndo(undo: SwapUndo, today: LocalDate = LocalDate.now()): SwapUndoCheck {
+    if (!undo.hasAfterSnapshot) {
+        return SwapUndoCheck(false, "这次换科是旧版本留下的，没有交换后的对照快照，不能安全撤回；请手动调整日期或时段。")
+    }
+    val a = tasks.find { it.id == undo.aId }
+    val b = tasks.find { it.id == undo.bId }
+    if (a == null || b == null) return SwapUndoCheck(false, "原任务已不在记录里，不能撤回")
+    if (a.status != "未开始" || b.status != "未开始") {
+        return SwapUndoCheck(false, "交换后已经开始学习，保留真实记录，不能整段撤回")
+    }
+    val assignA = assignments.find { it.taskId == undo.aId }
+    val assignB = assignments.find { it.taskId == undo.bId }
+    if (assignA == null || assignB == null) return SwapUndoCheck(false, "找不到当前的时段安排，不能撤回")
+    if (a.date != undo.afterADate || assignA.date != undo.afterADate ||
+        assignA.startMinute != undo.afterAStart || assignA.endMinute != undo.afterAEnd
+    ) {
+        return SwapUndoCheck(false, "「${a.title}」在交换之后又被改过，这次撤回会覆盖后来的修改；保留现在的安排，不撤回。")
+    }
+    if (b.date != undo.afterBDate || assignB.date != undo.afterBDate ||
+        assignB.startMinute != undo.afterBStart || assignB.endMinute != undo.afterBEnd
+    ) {
+        return SwapUndoCheck(false, "「${b.title}」在交换之后又被改过，这次撤回会覆盖后来的修改；保留现在的安排，不撤回。")
+    }
+    val selfIds = setOf(undo.aId, undo.bId)
+    slotConflictReason(undo.aDate, undo.aStart, undo.aEnd, selfIds)?.let {
+        return SwapUndoCheck(false, "回到原来的时段会$it；这次撤回不执行。")
+    }
+    slotConflictReason(undo.bDate, undo.bStart, undo.bEnd, selfIds)?.let {
+        return SwapUndoCheck(false, "回到原来的时段会$it；这次撤回不执行。")
+    }
+    return SwapUndoCheck(true, "可以撤回")
+}

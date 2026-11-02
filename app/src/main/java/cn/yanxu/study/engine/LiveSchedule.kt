@@ -54,6 +54,21 @@ object LiveSchedule {
             val from = if (day == today) notBefore else 0
             val base = if (program == null) Planner.suggestedMinutes(s, day, from)
             else IntensiveSchedule.targetMinutes(s, day, from)
+            val holiday = holidayAdjustedMinutes(base, s.inHoliday(day), s.academicCalendar()?.holidayMinutes ?: 0)
+            // 2026-11-02（A18）：实时顺延也要按考试周减量。
+            // 顺延搬的是**新学**任务；复习/错题类任务不占减量后的额度（见下面的按类型取预算）。
+            return examAdjustedMinutes(holiday, s.examFactor(day))
+        }
+
+        /**
+         * 2026-11-02（A18）：不减量的预算。
+         * 复习/错题类任务用这一份：合同是"复习、错题和已保留任务不动"，
+         * 只有新学让路 —— 减量不能把复习块挤到别的日子去。
+         */
+        fun fullBudget(day: LocalDate): Int {
+            val from = if (day == today) notBefore else 0
+            val base = if (program == null) Planner.suggestedMinutes(s, day, from)
+            else IntensiveSchedule.targetMinutes(s, day, from)
             return holidayAdjustedMinutes(base, s.inHoliday(day), s.academicCalendar()?.holidayMinutes ?: 0)
         }
 
@@ -146,7 +161,10 @@ object LiveSchedule {
                 val daySlots = memory.assignments.filter { it.date == date }
                 val assignedIds = daySlots.map { it.taskId }.toSet()
                 val dayMemory = memory.copy(tasks = memory.tasks.filter { it.id in assignedIds }, assignments = daySlots)
-                val slot = if (collision || t.minutes > budget(day) - used) null else
+                // 2026-11-02（A18）：复习/错题类任务用不减量的预算 ——
+                // 考试周只减新学，复习块不能因为减量被挤到别的日子。
+                val dayBudget = if (t.kind == "复习") fullBudget(day) else budget(day)
+                val slot = if (collision || t.minutes > dayBudget - used) null else
                     Planner.freeSlots(dayMemory, day).map { MinuteSlot(maxOf(it.start, floor), it.end) }
                         .firstOrNull { it.duration >= t.minutes }
                 if (slot != null) {

@@ -92,3 +92,25 @@ fun StudySnapshot.planReminder(
     }
     return ReminderPlan(candidate, reason, tasks, due, shifted, available)
 }
+
+/**
+ * 2026-11-02（A17）：课表提醒的去重判据。
+ *
+ * 只有"登记的时刻相同 **且** 登记属于当前这一轮排队"才早退。
+ * 之前只比时刻字符串：启动时 REPLACE 取消了已经排好的未来任务，登记却还在；
+ * worker 算出同一个时刻就早退，于是未来任务被取消却没有重建 —— 当天的课表提醒静默丢失。
+ *
+ * @param registeredAt 上一次登记的时刻（分钟精度），null 表示这一轮还没登记过
+ * @param registeredToken 登记时所属的排队轮次，null 表示没有有效登记
+ * @param currentToken 当前排队轮次；队列被替换或取消时必须换一轮
+ */
+fun scheduleReminderAlreadyScheduled(
+    registeredAt: String?,
+    registeredToken: Int?,
+    currentToken: Int,
+    at: LocalDateTime
+): Boolean =
+    registeredAt != null &&
+        registeredToken != null &&
+        registeredAt == at.toString().take(16) &&
+        registeredToken == currentToken

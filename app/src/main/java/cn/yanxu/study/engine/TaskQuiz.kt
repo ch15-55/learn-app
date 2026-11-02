@@ -75,7 +75,12 @@ data class QuizBank(val format:String,val version:Int,val nodes:Map<String,List<
         fun parse(json:String)=Gson().fromJson(json,QuizBank::class.java).also{it.validate()}
     }
 }
-data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val selections:List<List<Int>>,val independence:Int,val submittedAt:Long,val guessFlags:List<Boolean>?=null) {
+/**
+ * 2026-11-02（A05 复核）：[sessionId] 是"这一次作答会话"的身份。
+ * 去重按会话身份判定：同一次会话连点提交算重复，同会话之外的重做（同日或跨日）都是新的作答。
+ * 旧记录没有这个字段，按空串处理。
+ */
+data class QuizResult(val version:Int=1,val questions:List<QuizQuestion>,val selections:List<List<Int>>,val independence:Int,val submittedAt:Long,val guessFlags:List<Boolean>?=null,val sessionId:String="") {
     val correctCount get()=questions.indices.count{questions[it].correct(selections[it].toSet())}
     val accuracy get()=correctCount*100/questions.size
     val guessCount get()=guessFlags.orEmpty().count{it}

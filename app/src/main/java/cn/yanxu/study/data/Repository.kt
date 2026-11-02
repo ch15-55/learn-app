@@ -40,6 +40,10 @@ class Repository(val context: Context, val db: StudyDatabase) {
         migrateOversizedChatSessions()
         // A05：2.0.6 的单行操作日志拆成逐条记录；放在启动事务里，重复执行安全。
         migrateAiActionLog()
+        // 2026-11-02（A39 复核）：旧聚合行必须在**受限整行读取之前**拆开。
+        // 之前只在"首次写入资料"时迁移，而那次迁移本身先要读那一行 ——
+        // 行大到读不动时（CursorWindow 装不下），读取先炸，迁移永远执行不到。
+        migrateOversizedTextMaterials()
         if (dao.subjects().isEmpty()) {
             dao.putSubjects(listOf(Subject("math", "数学一",135),Subject("cs","408",130),Subject("cpp","C++",0),Subject("english","英语一",75),Subject("politics","政治",70)))
             dao.putNodes(curriculum.getAsJsonArray("nodes").map { gson.fromJson(it,SyllabusNode::class.java) })
@@ -199,6 +203,30 @@ class Repository(val context: Context, val db: StudyDatabase) {
             start += slice.length
         }
         return builder.toString().ifEmpty { null }
+    }
+
+    /**
+     * 2026-11-02（A39 复核）：旧的文字资料聚合行在**启动期**拆成每份一行。
+     *
+     * 顺序与聊天行一致：先用 SQL 取长度（不读内容），只对"大到整行读不动"的行动手；
+     * 内容用分片读出，写入顺序是"先写每份一行、最后才删旧聚合行"，
+     * 所以任何一步中断都只会留下"新行已写、旧整段仍在"的可重试状态，
+     * 不会出现"旧行已删、内容只写了一半"的静默截断。重复执行幂等。
+     */
+    private suspend fun migrateOversizedTextMaterials() {
+        val row = dao.versionSizes(LEGACY_TEXT_MATERIALS).firstOrNull() ?: return
+        if (row.len <= TextMaterialLimits.LEGACY_ROW_CHARS) return
+        val text = readVersionText(row.id) ?: return
+        val items = runCatching { Gson().fromJson(text, Array<TextMaterial>::class.java)?.toList() }.getOrNull() ?: return
+        if (items.isEmpty()) return
+        val now = System.currentTimeMillis()
+        items.forEach { item ->
+            // 已经有分行的不覆盖：分行是后来写的，比旧聚合行新。
+            if (dao.versionById("$TEXT_MATERIAL_PREFIX${item.id}") != null) return@forEach
+            dao.putVersions(listOf(StudyPlanVersion("$TEXT_MATERIAL_PREFIX${item.id}", now, Planner.RULE_VERSION, gson.toJson(item))))
+        }
+        // 最后一步才删旧聚合行。
+        dao.deleteVersion(LEGACY_TEXT_MATERIALS)
     }
 
     private suspend fun ensureWeekendCourseNodes() {
@@ -444,6 +472,13 @@ class Repository(val context: Context, val db: StudyDatabase) {
         val current=s.tasks.first { it.id==task.id }
         require(!current.finished()) { "这项任务已经提交，请通过复习任务记录下一次练习。" }
         require(current.status!="已延期"){"这项任务已经顺延，请返回今日清单打开对应续学任务"}
+        // 2026-11-02（A11）：整卷只能走专用结束流程。普通完成不会结束整卷会话，
+        // 也不会写考试记录，还会让第一份整卷会话一直 active —— 用户能再开第二份。
+        // 这里在仓库层拦住，界面上的任何普通完成入口都绕不过。
+        val paperSession=s.record<cn.yanxu.study.engine.PaperExamSession>("paper-exam:${task.id}")
+        require(current.kind!="整卷" && paperSession?.status!="active") {
+            "这份整卷请用「结束整卷并保存」提交；普通完成会绕过整卷的计分、独立程度、限时状态和实际用时。"
+        }
         require(Planner.prerequisitesMet(node,s.mastery)) { "请先完成前置知识或在知识树中确认已掌握。" }
         val locatedNow=bookUpdate?.locator?.isNotBlank()==true || s.progress(task.nodeId).locator.isNotBlank()
         require(s.images.any { it.taskId==task.id } || s.attempts.any{it.taskId==task.id && it.mode in setOf("知识点小测","应用小测")} || locatedNow || waiver.isNotBlank()) { "请提交学习证据，或说明没有照片的原因。" }

@@ -62,6 +62,12 @@ data class WrongMeta(
     val aiHint: String = "",
     val aiSteps: String = "",
     val aiAnswer: String = "",
+    /**
+     * 2026-11-02（A08 复核）：**用户自己写的订正**，与 AI 的答案、与题面快照三者分开保存。
+     * 小测错题的 `WrongQuestion.solution` 存的是 yanxu-wrong-v1 快照（题干、选项、正确答案、
+     * 解析、历次作答），直接覆盖会把它销毁 —— 打印不再展开选项、重做退化成自评。
+     */
+    val userAnswer: String = "",
     val aiUnclear: List<String> = emptyList(),
     /** R05：AI 的多维分类建议全部保留，和用户确认后的实际标签分开存放。 */
     val aiSuggestedErrorTypes: List<String> = emptyList(),

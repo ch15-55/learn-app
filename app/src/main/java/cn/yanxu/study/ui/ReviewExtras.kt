@@ -241,7 +241,10 @@ fun WrongDetailDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion
                     if (snap != null) {
                         Text("答案：${snap.question.answers.map { snap.question.options.getOrNull(it) ?: "?" }.joinToString("、")}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                         Text(snap.question.explanation, style = MaterialTheme.typography.bodySmall)
-                    } else Text("订正：${wrong.solution}", style = MaterialTheme.typography.bodySmall)
+                        // 2026-11-02（A08 复核）：用户自己写的订正独立保存，快照题也要显示它。
+                        val userAnswer = s.wrongMeta(wrong.id)?.userAnswer.orEmpty()
+                        if (userAnswer.isNotBlank()) Text("我的订正：$userAnswer", style = MaterialTheme.typography.bodySmall)
+                    } else Text("订正：${s.wrongCorrectionText(wrong)}", style = MaterialTheme.typography.bodySmall)
                 }
                 TextButton({ showQuestionCard = true }) { Text("整理成提问卡片") }
                 TextButton({ openTask(wrong.taskId) }) { Text("打开原记录") }

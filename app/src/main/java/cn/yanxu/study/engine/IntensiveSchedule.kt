@@ -84,6 +84,24 @@ object IntensiveSchedule {
         val note: String
     ) {
         val total: Int get() = minutes.values.sum()
+
+        /**
+         * 2026-11-02（A18）：考试周**只减新学**。
+         *
+         * [protectedTracks] 是复习/巩固/错题这类支，它们的分钟**不打折**；
+         * 其余（新学）按 [factor] 缩减，英语保底不低于 [ENGLISH_MIN_MINUTES]。
+         *
+         * 合同是"期间调低新学目标，复习、错题和已保留任务不动"——
+         * 之前把系数乘在当天**总目标**上，复习块被一并压缩，减量减错了地方。
+         */
+        fun withExamFactor(factor: Double, protectedTracks: Set<String>): Allocation {
+            if (factor >= 1.0) return this
+            val scaled = minutes.mapValues { (track, value) ->
+                if (track in protectedTracks) value
+                else examAdjustedMinutes(value, factor, if (track == "english") ENGLISH_MIN_MINUTES else 0)
+            }
+            return copy(minutes = scaled)
+        }
     }
 
     /**
@@ -244,11 +262,12 @@ object IntensiveSchedule {
         if (capacity < ENGLISH_MIN_MINUTES) return 0
         val soft = ((capacity * TARGET_UTILIZATION).toInt() / 5) * 5
         val base = maxOf(ENGLISH_MIN_MINUTES, soft).coerceAtMost(capacity)
-        // 2026-11-02（A18/A20）：考试周减量与假期每日上限必须接入**实际排程**，
-        // 不能只停在预览和实时顺延里。已经排过和已完成的分钟不会被删除
-        // （两个生成器都用 target-已用 计算剩余），只会让当天能新排的内容变少。
-        val exam = examAdjustedMinutes(base, s.examFactor(date))
-        val holiday = holidayAdjustedMinutes(exam, s.inHoliday(date), s.academicCalendar()?.holidayMinutes ?: 0)
+        // 2026-11-02（A18）：考试周系数**不再**乘在当天总目标上。
+        // 合同是"期间调低**新学**目标，复习、错题和已保留任务不动"；
+        // 乘在总量上会把复习块一起压缩。减量改在**份额层**做
+        // （见 [Allocation.withExamFactor]），近程、全程与实时顺延共用这一口径。
+        // 假期每日上限仍然是当天的硬上限。
+        val holiday = holidayAdjustedMinutes(base, s.inHoliday(date), s.academicCalendar()?.holidayMinutes ?: 0)
         return holiday.coerceAtMost(capacity)
     }
 

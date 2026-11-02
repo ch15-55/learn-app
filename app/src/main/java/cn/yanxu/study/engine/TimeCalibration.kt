@@ -118,7 +118,8 @@ fun StudySnapshot.weeklySuggestion(today: LocalDate = LocalDate.now()): WeeklySu
     // 原来的过滤条件恒真，等于把重做、自评和完成副本一起平均；
     // 看答案后的高分重做会掩盖独立首测的低分，也会改变"优先补基础"的结论。
     val firstIds = this.attempts.firstObjectiveIds()
-    val accuracy = attempts.filter { it.id in firstIds && it.independence == 0 && !it.isCompletionCopy() }
+    val completionCopies = this.attempts.completionCopyIds()
+    val accuracy = attempts.filter { it.id in firstIds && it.independence == 0 && it.id !in completionCopies }
         .map { it.accuracy }
     basis += "练习 ${attempts.size} 次，其中独立首测 ${accuracy.size} 次，平均 ${if (accuracy.isEmpty()) 0 else accuracy.average().toInt()} 分。"
     if (difficulties.isNotEmpty()) basis += "困难自评 ${difficulties.size} 次，其中 $hardDays 次标为吃力/卡住。"

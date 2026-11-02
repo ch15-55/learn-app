@@ -272,6 +272,12 @@ internal object IntensiveDayPlan {
                 if (left > 0) left else FoundationHorizon.REVIEW_BLOCK_MINUTES
             }
             val allocation = IntensiveSchedule.allocate(target, kind, availableTracks, weights)
+                // 2026-11-02（A18）：考试周只减新学。基础小节都做完、今天只做复习/巩固的支
+                // 份额不打折；其余新学份额按系数缩减。合同："复习、错题和已保留任务不动"。
+                .withExamFactor(
+                    s.examFactor(date),
+                    availableTracks.filter { (branches[it]?.remainingMinutes() ?: 0) <= 0 }.toSet()
+                )
             val englishDone = (existingByBranch["english-vocabulary"] ?: 0) + (existingByBranch["english-reading"] ?: 0)
             if (budget < IntensiveSchedule.ENGLISH_MIN_MINUTES && englishDone <= 0) {
                 infeasible += "$ds 容量不足：当天可排容量 $target 分钟，扣掉已排任务只剩 $budget 分钟，不足英语 ${IntensiveSchedule.ENGLISH_MIN_MINUTES} 分钟"

@@ -19,12 +19,19 @@ sealed class AiExplainResult {
     data class Failure(val message: String) : AiExplainResult()
 }
 
+/**
+ * 2026-11-02（A36 复核）：讲题反馈要记清它是针对**哪一版**题干与解释的。
+ * [statementFingerprint] 与错题 AI 分析用同一套口径（题干 + 原图/订正图 + 修订号），
+ * [revision] 是当时的 aiRevision。旧记录没有这两个字段，按"旧版本"处理，不当成当前版本。
+ */
 data class ExplanationRecord(
     val wrongId: String,
     val explanation: String,
     val feedback: String = "",
     val ok: Boolean = true,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val statementFingerprint: String = "",
+    val revision: Int = 0
 )
 
 object ExplainPrompt {

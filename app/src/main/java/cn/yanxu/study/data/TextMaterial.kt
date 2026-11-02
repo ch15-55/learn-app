@@ -19,6 +19,12 @@ data class TextMaterial(
 object TextMaterialLimits {
     const val MAX_MATERIALS = 500
     const val MAX_TEXT_CHARS = 200_000
+    /**
+     * 2026-11-02（A39 复核）：旧聚合行超过这个字符数时，启动期就要先拆分。
+     * 它的意义是"这行大到整行读不动"：SQLite 的 CursorWindow 装不下时，
+     * 连 `snapshot()` 的全表读取都会抛异常，迁移根本走不到。
+     */
+    const val LEGACY_ROW_CHARS = 300_000
 }
 
 /**
@@ -46,9 +52,13 @@ suspend fun Repository.saveTextMaterial(
         "文字/OCR 资料已达 ${TextMaterialLimits.MAX_MATERIALS} 份上限，请先删除不再需要的资料，不会自动淘汰旧资料"
     }
     // 2026-11-02（A39）：把旧的聚合行一次性拆成每份一行，之后不再有大行。
+    // 2026-11-02（A39 复核）：迁移用**分行的内容**，不拿旧聚合行覆盖已经写好的新行。
     val legacy = snapshot().record<List<TextMaterial>>(LEGACY_TEXT_MATERIALS).orEmpty()
     if (legacy.isNotEmpty()) {
-        legacy.forEach { item -> putRecord("$TEXT_MATERIAL_PREFIX${item.id}", item) }
+        legacy.forEach { item ->
+            if (snapshot().record<TextMaterial>("$TEXT_MATERIAL_PREFIX${item.id}") != null) return@forEach
+            putRecord("$TEXT_MATERIAL_PREFIX${item.id}", item)
+        }
         dao.deleteVersion(LEGACY_TEXT_MATERIALS)
     }
     val clean = TextMaterial(
@@ -95,13 +105,17 @@ suspend fun Repository.deleteTextMaterial(id: String) = db.withTransaction {
  * 2026-11-02（A39）：文字/OCR 资料改为**每份一行**（text-material:<id>）。
  * 最多 500 份 × 每份 20 万字全塞在一个 JSON 行里，会触及单行读取与内存上限，
  * snapshot 又是全表读取，影响面可能扩到整个 App。
- * 旧的聚合行（text-materials）仍可读，首次写入时自动拆行。
+ * 旧的聚合行（text-materials）仍可读；超大旧行在**启动期**先拆分（见 Repository.migrateOversizedTextMaterials），
+ * 首次写入时也会拆一次。
+ *
+ * 2026-11-02（A39 复核）：合并时**分行优先**。
+ * 旧聚合行与分行同 id 时，分行是后来写的，不能被旧内容盖掉。
  */
 fun StudySnapshot.textMaterials(): List<TextMaterial> {
     val legacy = record<List<TextMaterial>>(LEGACY_TEXT_MATERIALS).orEmpty()
     val perItem = versions.filter { it.id.startsWith(TEXT_MATERIAL_PREFIX) }
         .mapNotNull { record<TextMaterial>(it.id) }
-    return (legacy + perItem).distinctBy { it.id }.sortedBy { it.createdAt }
+    return (perItem + legacy).distinctBy { it.id }.sortedBy { it.createdAt }
 }
 
 /** 旧的单行聚合记录 id（兼容读取）。 */

@@ -57,7 +57,9 @@ fun examFactorOf(mode: ExamWeekMode?, date: LocalDate): Double {
 
 fun examAdjustedMinutes(target: Int, factor: Double, min: Int = 15): Int {
     if (factor >= 1.0) return target
-    return (target * factor).toInt().coerceAtLeast(min).coerceAtMost(target)
+    // 2026-11-02（A18）：用四舍五入而不是截断。0.35 在二进制里是 0.34999999999999997…，
+    // 180×0.35 直接 toInt() 会得到 62 而不是 63 —— 减量被浮点误差多扣了一分钟。
+    return Math.round(target * factor).toInt().coerceAtLeast(min).coerceAtMost(target)
 }
 
 data class ExamDayPreview(val date: String, val factor: Double, val newTasks: Int)

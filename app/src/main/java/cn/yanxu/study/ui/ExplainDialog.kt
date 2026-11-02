@@ -12,6 +12,7 @@ import cn.yanxu.study.data.*
 import cn.yanxu.study.data.explanations
 import cn.yanxu.study.engine.AiExplainResult
 import cn.yanxu.study.engine.ExplainFeedback
+import cn.yanxu.study.engine.statementFingerprint
 
 /** C25：用户主动讲题；AI 只指出遗漏/跳跃，不写客观正确或掌握。 */
 @Composable
@@ -37,15 +38,22 @@ fun ExplainDialog(vm: StudyViewModel, s: StudySnapshot, wrong: WrongQuestion, me
                     // 旧反馈不会被绑到后来改写的解释上。
                     val statementAtRequest = meta.statement.ifBlank { wrong.reason }
                     val textAtRequest = text
+                    // 2026-11-02（A36 复核）：请求发出时记下题面指纹。反馈落库前要比对，
+                    // 题干改过、对象被换掉或删掉时，迟到的反馈不能写进库。
+                    val fingerprintAtRequest = statementFingerprint(
+                        statementAtRequest,
+                        meta.roles(ImageRoles.ORIGINAL) + meta.roles(ImageRoles.CORRECTION),
+                        meta.aiRevision
+                    )
                     vm.explainWrong(statementAtRequest, textAtRequest) { result ->
                         when (result) {
                             is AiExplainResult.Success -> {
                                 feedback = result.feedback
-                                vm.saveExplanation(wrong.id, textAtRequest, result.content, true)
+                                vm.saveExplanation(wrong.id, textAtRequest, result.content, true, fingerprintAtRequest)
                             }
                             is AiExplainResult.Failure -> {
                                 error = result.message
-                                vm.saveExplanation(wrong.id, textAtRequest, "", false)
+                                vm.saveExplanation(wrong.id, textAtRequest, "", false, fingerprintAtRequest)
                             }
                         }
                         busy = false

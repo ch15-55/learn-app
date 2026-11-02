@@ -673,6 +673,9 @@ object FoundationHorizon {
             val trackWeights = dayTracks.associateWith { remainingMinutesOf(it) }
             val foundationTracks = dayTracks.filter { (trackWeights[it] ?: 0) > 0 }
             val reviewTracks = dayTracks.filter { it !in foundationTracks && roundWorkLeft(it) }
+            // 2026-11-02（A18）：考试周只减新学 —— 复习/巩固支的份额不打折，
+            // 新学份额按系数缩减。合同："期间调低新学目标，复习、错题和已保留任务不动"。
+            allocation = allocation.withExamFactor(source.examFactor(day), reviewTracks.toSet())
 
             fun nodeBusy(nodeId: String, kindTag: String) =
                 scheduledTasks.any { it.date == day.toString() && it.nodeId == nodeId && it.kind == kindTag && it.status != "已延期" }

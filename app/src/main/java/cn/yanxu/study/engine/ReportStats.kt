@@ -27,16 +27,35 @@ fun PracticeAttempt.adoptedAttemptId():String? = comment.split("\n")
     .firstOrNull{it.trim().startsWith(ADOPTED_ATTEMPT_MARKER)}
     ?.trim()?.removePrefix(ADOPTED_ATTEMPT_MARKER)?.trim()?.takeIf{it.isNotBlank()}
 
+/**
+ * 2026-11-02（A06 复核）：完成副本的**兼容识别**。
+ *
+ * 2.0.32 之前写下的完成副本 id 是裸 UUID，没有 `complete:` 前缀 ——
+ * 只看前缀识别不到那些旧副本：它们仍会被算成一次复测，并虚高客观复测数与掌握等级。
+ *
+ * 兼容判据用**可信的采用成绩标记**：副本备注里有"采用客观成绩：<attemptId>"，
+ * 且被引用的那次确实是真实小测（它的备注是 QuizResult 快照）。
+ * 真实作答的备注是快照或空，不会带这个标记，因此不会被误伤。
+ */
+fun List<PracticeAttempt>.completionCopyIds(): Set<String> {
+    val realQuizIds = filter { it.comment.startsWith(QuizResult.PREFIX) }.map { it.id }.toSet()
+    return filter { attempt ->
+        attempt.isCompletionCopy() || attempt.adoptedAttemptId()?.let { it in realQuizIds } == true
+    }.map { it.id }.toSet()
+}
+
 fun PracticeAttempt.objectiveSubmittedAt():Long {
     if(!comment.startsWith(cn.yanxu.study.engine.QuizResult.PREFIX))return 0L
     return runCatching{com.google.gson.JsonParser.parseString(comment.removePrefix(cn.yanxu.study.engine.QuizResult.PREFIX)).asJsonObject.get("submittedAt")?.asLong ?: 0L}.getOrDefault(0L)
 }
 
 /** 每个任务按提交时间、日期、编号只取第一次客观小测。窗口外的更早记录也算，避免把复测再标成首测。 */
-fun List<PracticeAttempt>.firstObjectiveIds():Set<String> =
-    filter{it.isFirstObjective() && !it.isCompletionCopy()}.groupBy{it.taskId}.mapNotNull { (_,rows)->
+fun List<PracticeAttempt>.firstObjectiveIds():Set<String> {
+    val copies = completionCopyIds()
+    return filter{it.isFirstObjective() && it.id !in copies}.groupBy{it.taskId}.mapNotNull { (_,rows)->
         rows.minWithOrNull(compareBy<PracticeAttempt>({it.objectiveSubmittedAt().let{stamp->if(stamp>0)stamp else Long.MAX_VALUE}},{it.date},{it.id}))?.id
     }.toSet()
+}
 
 /**
  * 2026-11-02（A06/A07）：报告分桶口径。
@@ -56,11 +75,12 @@ data class ReportBuckets(
 
 fun List<PracticeAttempt>.reportBuckets():ReportBuckets {
     val firstIds=firstObjectiveIds()
+    val copies=completionCopyIds()
     val real=listOf("知识点小测","应用小测")
     return ReportBuckets(
         basicFirst=filter{it.id in firstIds && it.mode=="知识点小测"},
         appliedFirst=filter{it.id in firstIds && it.mode=="应用小测"},
-        retakes=filter{it.mode in real && it.id !in firstIds && !it.isCompletionCopy()},
+        retakes=filter{it.mode in real && it.id !in firstIds && it.id !in copies},
         selfReport=filter{it.isSelfReport()},
         redo=filter{it.isRedoAttempt()}
     )

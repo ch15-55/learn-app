@@ -252,6 +252,21 @@ fun statementFingerprint(statement: String, imageIds: List<String>, revision: In
     return sha256(raw)
 }
 
+/**
+ * 2026-11-02（A08 复核）：错题的"订正正文"。
+ *
+ * 用户自己写的订正独立存在 `WrongMeta.userAnswer`；
+ * 小测错题的 `WrongQuestion.solution` 是题面快照（题干、选项、正确答案、解析、历次作答），
+ * 不能当订正用，也不能被覆盖。这里给出统一的取法：
+ * 有用户订正就用它；没有订正且不是快照题才回落到正文；快照题没有订正就返回空串。
+ */
+fun StudySnapshot.wrongCorrectionText(wrong: WrongQuestion, meta: WrongMeta? = null): String {
+    val user = (meta ?: wrongMeta(wrong.id))?.userAnswer?.trim().orEmpty()
+    if (user.isNotBlank()) return user
+    if (parseWrongSnapshot(wrong.solution) != null) return ""
+    return wrong.solution
+}
+
 fun sha256(text: String): String =
     MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
 

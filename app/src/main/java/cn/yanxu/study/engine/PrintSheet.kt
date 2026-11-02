@@ -19,6 +19,46 @@ data class PrintSheet(
     val answerSpaceLines: Int
 )
 
+/**
+ * 2026-11-02（A42）：一段文本在某一页上要画的行区间与占用高度。
+ * [firstLine]/[lastLine] 是行号（含端点），[consumed] 是这些行真实占掉的高度。
+ */
+data class TextPagePlan(val firstLine: Int, val lastLine: Int, val consumed: Float)
+
+/**
+ * 2026-11-02（A42）：按**真实行高**把一段文本切成若干页。
+ *
+ * [lineTops]/[lineBottoms] 是逐行的上/下边界，与 StaticLayout.getLineTop/getLineBottom 同口径。
+ * 第一页用 [firstCapacity]，后续页用 [nextCapacity]（通常是一整页的可用高度）。
+ *
+ * 不会丢行：当前页连一行都放不下时，这一行整体落到下一页；
+ * 单行高于整页时也照样画，不做静默截断 —— 旧实现按固定估值换页，
+ * 长题干和长解析会被整段画到页外裁掉。
+ */
+fun planTextPages(
+    lineTops: List<Float>,
+    lineBottoms: List<Float>,
+    firstCapacity: Float,
+    nextCapacity: Float = firstCapacity,
+    startLine: Int = 0
+): List<TextPagePlan> {
+    if (startLine >= lineTops.size || lineTops.size != lineBottoms.size) return emptyList()
+    val pages = mutableListOf<TextPagePlan>()
+    var line = startLine
+    var capacity = firstCapacity
+    while (line < lineTops.size) {
+        val top = lineTops[line]
+        var fit = line
+        while (fit < lineTops.size && lineBottoms[fit] - top <= capacity) fit++
+        if (fit == line) fit = line + 1
+        val last = fit - 1
+        pages += TextPagePlan(line, last, lineBottoms[last] - top)
+        line = fit
+        capacity = nextCapacity
+    }
+    return pages
+}
+
 fun StudySnapshot.printSheet(
     wrongIds: List<String>,
     includeImages: Boolean = true,
@@ -55,8 +95,13 @@ fun StudySnapshot.printSheet(
     }
     val answers = if (!includeAnswers) emptyList() else selected.map { wrong ->
         // 2026-11-02（A41）：小测错题打印"正确答案 + 解析"，不输出 yanxu-wrong-v1 内部快照。
+        // 2026-11-02（A08 复核）：用户自己写的订正独立保存，打印时优先用用户的订正，
+        // 没有订正才回落到快照的"正确答案 + 解析"。
         val snap = parseWrongSnapshot(wrong.solution)
-        if (snap != null) {
+        val userAnswer = wrongCorrectionText(wrong, wrongMeta(wrong.id) ?: synthesizedWrongMeta(wrong))
+        if (userAnswer.isNotBlank()) {
+            userAnswer
+        } else if (snap != null) {
             val q = snap.question
             val correct = q.answers.mapNotNull { q.options.getOrNull(it) }.joinToString("、")
             buildString {

@@ -125,7 +125,7 @@ fun wrongRowFor(rows: List<WrongQuestion>, nodeId: String, stable: String): Wron
 
 fun Repository.questions(s:StudySnapshot,task:LearningTask):List<QuizQuestion> = taskQuiz(s,task).questions
 
-suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,independence:Int,questionIds:List<String>?=null,fingerprint:String?=null,assessmentId:String?=null,paperSeal:String?=null,guessFlags:List<Boolean>?=null):QuizResult = db.withTransaction {
+suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,independence:Int,questionIds:List<String>?=null,fingerprint:String?=null,assessmentId:String?=null,paperSeal:String?=null,guessFlags:List<Boolean>?=null,sessionId:String=""):QuizResult = db.withTransaction {
     val task=dao.tasks().firstOrNull{it.id==taskId} ?: error("任务已调整，请重新打开")
     val snapshot=snapshot()
     val draft=snapshot.record<QuizDraft>("quiz-draft:$taskId")
@@ -150,20 +150,27 @@ suspend fun Repository.saveQuiz(taskId:String,selections:List<List<Int>>,indepen
     require(independence in 0..3){"请先选择这次是怎样完成的（独立程度）"}
     val assisted=snapshot.record<QuizAssistance>("quiz-assistance:$taskId")?.paperSeal==quizPaperSeal(binding.assessmentId,questions)
     val recordedIndependence=cn.yanxu.study.engine.effectiveQuizIndependence(if(assisted)maxOf(independence,1) else independence,guessFlags)
-    val result=QuizResult(questions=questions,selections=selections,independence=recordedIndependence,submittedAt=System.currentTimeMillis(),guessFlags=guessFlags)
+    val result=QuizResult(questions=questions,selections=selections,independence=recordedIndependence,submittedAt=System.currentTimeMillis(),guessFlags=guessFlags,sessionId=sessionId)
     result.validate()
     val today=LocalDate.now().toString()
     val due=LocalDate.now().plusDays(1).toString()
     // 应用题看题目上的显式标记；旧题库没有标记时才用历史上的题号。
     val mode=if(result.questions.any{it.isApplied()})"应用小测" else "知识点小测"
-    // 同一次提交连点：题号、选项和独立程度都没变就返回已有成绩，不另写尝试、不另记错题。
-    // 2026-11-02（A05）：去重只限**同一天**，跨日重做同一份卷必须独立保存，
-    // 不能被"查全部历史"吞掉，也不能跳过清草稿与清会话。
-    val priorSame=dao.attempts().filter{it.taskId==taskId && it.date==today && it.mode in setOf("知识点小测","应用小测")}
-        .mapNotNull{row->quizResult(row)?.let{parsed->row to parsed}}
-        .firstOrNull{(_,parsed)->
-            parsed.questions.map{it.id}==questions.map{it.id} && parsed.selections==selections && parsed.independence==recordedIndependence
-        }
+    // 2026-11-02（A05 复核）：去重按**一次作答会话的身份**判定，不再按"同一天同卷同答案"。
+    // - 带会话身份：同一次会话里连点提交 → 返回已有成绩，不另写尝试、不另记错题；
+    //   同会话之外的重做（同日重做、跨日重做）都是新的作答，必须独立保存并清草稿/清会话。
+    // - 没有会话身份的旧记录：退回旧口径（同一天 + 同内容），保持兼容。
+    val priorSame=if(sessionId.isNotBlank()){
+        dao.attempts().filter{it.taskId==taskId && it.mode in setOf("知识点小测","应用小测")}
+            .mapNotNull{row->quizResult(row)?.let{parsed->row to parsed}}
+            .firstOrNull{(_,parsed)->parsed.sessionId==sessionId}
+    }else{
+        dao.attempts().filter{it.taskId==taskId && it.date==today && it.mode in setOf("知识点小测","应用小测")}
+            .mapNotNull{row->quizResult(row)?.let{parsed->row to parsed}}
+            .firstOrNull{(_,parsed)->
+                parsed.questions.map{it.id}==questions.map{it.id} && parsed.selections==selections && parsed.independence==recordedIndependence
+            }
+    }
     if(priorSame!=null)return@withTransaction priorSame.second
     val attemptId="quiz:${UUID.randomUUID()}"
     dao.putAttempts(listOf(PracticeAttempt(attemptId,taskId,task.nodeId,today,result.accuracy,recordedIndependence,mode,QuizResult.PREFIX+gson.toJson(result))))

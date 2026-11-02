@@ -15,6 +15,7 @@ import cn.yanxu.study.MainActivity
 import cn.yanxu.study.R
 import cn.yanxu.study.YanXuApp
 import cn.yanxu.study.engine.planReminder
+import cn.yanxu.study.engine.scheduleReminderAlreadyScheduled
 import kotlinx.coroutines.flow.first
 import java.time.Duration
 import java.time.LocalDateTime
@@ -72,28 +73,54 @@ class ScheduleAwareReminderWorker(context: Context, params: WorkerParameters) : 
         const val KEY = "scheduleAwareReminders"
         const val NAME = "schedule-aware-reminder"
 
+        /**
+         * 2026-11-02（A17）：去重登记与排队轮次都存在这个偏好里。
+         * "下一时刻"只是登记，**不代表队列里真的还排着**；轮次一变，登记就作废。
+         */
+        private const val PREFS = "schedule-reminder"
+        private const val NEXT_AT = "nextAt"
+        private const val NEXT_TOKEN = "nextToken"
+        private const val QUEUE_TOKEN = "queueToken"
+
         fun schedule(context: Context, enabled: Boolean, hour: Int) {
             val wm = WorkManager.getInstance(context)
             if (!enabled) {
                 wm.cancelUniqueWork(NAME)
-                context.getSharedPreferences("schedule-reminder", Context.MODE_PRIVATE).edit().clear().commit()
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().commit()
                 return
             }
-            // 先立即跑一次：由 worker 读取真实课表后再决定下一次时间；KEEP 避免重复重置。
+            // 先立即跑一次：由 worker 读取真实课表后再决定下一次时间。
+            // 这里用 REPLACE —— 原来排好的未来任务会被取消，所以必须同时换一轮排队轮次、
+            // 清掉去重登记；否则 worker 算出同一个时刻会因为"字符串相等"早退，
+            // 未来任务被取消却没有重建，当天的课表提醒就静默丢了。
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val token = prefs.getInt(QUEUE_TOKEN, 0) + 1
+            prefs.edit()
+                .putInt(QUEUE_TOKEN, token)
+                .remove(NEXT_AT)
+                .remove(NEXT_TOKEN)
+                .commit()
             val request = OneTimeWorkRequestBuilder<ScheduleAwareReminderWorker>().build()
             wm.enqueueUniqueWork(NAME, ExistingWorkPolicy.REPLACE, request)
         }
 
         fun scheduleAt(context: Context, at: LocalDateTime) {
-            val millis = Duration.between(LocalDateTime.now(), at).toMillis().coerceAtLeast(1000)
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val token = prefs.getInt(QUEUE_TOKEN, 0)
             val epochMinute = at.toString().take(16)
-            val prefs = context.getSharedPreferences("schedule-reminder", Context.MODE_PRIVATE)
-            if (prefs.getString("nextAt", "") == epochMinute) return
-            prefs.edit().putString("nextAt", epochMinute).commit()
+            // 只有"时刻相同且那一轮排队仍然有效"才早退。
+            if (scheduleReminderAlreadyScheduled(prefs.getString(NEXT_AT, null), storedToken(prefs), token, at)) return
+            val millis = Duration.between(LocalDateTime.now(), at).toMillis().coerceAtLeast(1000)
             val request = OneTimeWorkRequestBuilder<ScheduleAwareReminderWorker>()
                 .setInitialDelay(millis, TimeUnit.MILLISECONDS)
                 .build()
             WorkManager.getInstance(context).enqueueUniqueWork(NAME, ExistingWorkPolicy.REPLACE, request)
+            // 登记写在排队之后：排队没成功就不能留下"已排"的假象。
+            prefs.edit().putString(NEXT_AT, epochMinute).putInt(NEXT_TOKEN, token).commit()
         }
+
+        /** 读取登记轮次；没有有效登记时返回 null，让去重判据拒绝早退。 */
+        private fun storedToken(prefs: android.content.SharedPreferences): Int? =
+            if (prefs.contains(NEXT_TOKEN)) prefs.getInt(NEXT_TOKEN, -1) else null
     }
 }

@@ -414,6 +414,10 @@ class BackupManager(private val repo: Repository) {
         val enabled=prefs[booleanPreferencesKey("reminders")] ?: false
         val hour=prefs[intPreferencesKey("reminderHour")] ?: 19
         cn.yanxu.study.ui.ReminderWorker.schedule(repo.context,enabled,hour)
+        // 2026-11-02（A17）：恢复后课表提醒队列也必须按最终偏好重建。
+        // 恢复前的队列已经被清掉，不重建就等于当天没有课表提醒。
+        val scheduleEnabled=prefs[booleanPreferencesKey(cn.yanxu.study.ui.ScheduleAwareReminderWorker.KEY)] ?: false
+        cn.yanxu.study.ui.ScheduleAwareReminderWorker.schedule(repo.context,scheduleEnabled,hour)
         cn.yanxu.study.ui.TaskRolloverWorker.schedule(repo.context,cn.yanxu.study.ui.TaskRolloverWorker.enabled(repo.context))
     }
 

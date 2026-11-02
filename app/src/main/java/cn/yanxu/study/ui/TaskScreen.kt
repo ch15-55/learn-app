@@ -290,7 +290,14 @@ import kotlinx.coroutines.launch
         item { EntryRow("task/"+RouteIds.encode(id)+"/photos",summary=images.size.toString()+"份附件",title="照片与代码附件",onOpen=LocalEntryNavigation.current?.open ?: {}) }
         item { MainlinePanel(vm,s,task,onOpenTask) }
         // 快捷入口滚向最后一项：收尾表单必须放在最后，从标题与独立程度开始填写。
-        item(key="task-result") { Section("记录练习结果") {
+        item(key="task-result") { Section(if(task.kind=="整卷")"整卷记录" else "记录练习结果") {
+            if(task.kind=="整卷"){
+            // 2026-11-02（A11）：整卷只有一个结束入口。普通完成只改任务状态，
+            // 不结束整卷会话、不写考试记录，还会让第一份整卷一直 active —— 能再开第二份。
+            // 所以界面上也不提供普通提交入口，仓库层同样拦住。
+            Text("这份整卷用上面的「结束整卷并保存」提交：每组得分与满分、独立程度、是否严格限时、实际用时都记在那一次。",style=MaterialTheme.typography.bodySmall)
+            Text("整卷不提供普通完成入口，避免留下没有考试记录的完成状态。",style=MaterialTheme.typography.labelSmall)
+            } else {
             if(task.status in listOf("已完成","等待复习"))MotivationPanel(vm)
             val quiz=s.attempts.filter{it.taskId==id && it.mode in setOf("知识点小测","应用小测")}.maxByOrNull{vm.repo.quizResult(it)?.submittedAt ?: 0}
             LaunchedEffect(quiz?.id){quiz?.let{accuracy=it.accuracy.toFloat();independent=it.independence}}
@@ -323,6 +330,7 @@ import kotlinx.coroutines.launch
             if(s.canMove(task))OutlinedButton({edit=true}){Text("编辑内容 / 调整日期与时间")}
             if(!task.finished() && task.status!="已延期")TextButton({vm.pauseTimer();vm.act("已保留记录，按额度续学"){vm.repo.defer(task)}}){Text(if(LocalDate.parse(task.date)>LocalDate.now())"顺延至${LocalDate.parse(task.date).plusDays(1)}" else "延期至明天")}
             if(task.status=="未开始" && !s.hasWork(task))TextButton({deleteTask=true}){Text("删除未开始的任务")}
+            }
         } }
         }
       }

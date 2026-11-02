@@ -91,6 +91,22 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private var pendingFullReplan=false
     private var pendingFullFrom:LocalDate?=null
 
+    /**
+     * 2026-11-02（A28）：聊天代次与删除墓碑。
+     *
+     * 声明必须**在 init 块之前**：init 里就会调 refreshChats()，而它要读聊天代次；
+     * Kotlin 按声明顺序初始化字段，晚声明就是 null。
+     *
+     * 恢复备份会整库替换，删除会话会移除整份记录 —— 这两种情况下"在飞"的迟到结果
+     * 都不能再写回去。异步动作开始时记下当时的代次，写回前再比一次；代次变了就丢弃。
+     */
+    private val chatEpoch=java.util.concurrent.atomic.AtomicLong(0L)
+    private val chatDeleted: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    /** 每个会话是在哪一代创建的：用来区分"并发新建的合法会话"和"恢复前遗留的旧会话"。 */
+    private val chatSessionEpoch: MutableMap<String, Long> = java.util.concurrent.ConcurrentHashMap()
+
+    private fun chatEpochNow():Long=chatEpoch.get()
+
     init {
         // 主动保存与 Room 通知在同一 25ms 窗口合并。读取中到达的新请求留到下一轮，
         // 不用时间戳猜“已经读过”，也不丢弃后续提交；保存回调等待包含本次请求的快照。
@@ -169,10 +185,18 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                         repo.initialize()
                         val enabled=TaskRolloverWorker.enabled(app)
                         TaskRolloverWorker.schedule(app,enabled)
+                        // 2026-11-02（A40）：重试上次没删完的 PDF 原件。
+                        // 进程在"事务已提交、文件还没删"之间被杀时，文件成了没有索引的孤立文件；
+                        // 这里只删数据库里已经不再引用的那些。
+                        runCatching{repo.retryPendingPdfDeletes()}
                         val prefs=app.settings.data.first()
-                        if(prefs[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)]==true){
-                            ScheduleAwareReminderWorker.schedule(app,true,prefs[intPreferencesKey("reminderHour")] ?: 19)
-                        }
+                        // 2026-11-02（A17）：启动时课表提醒队列按当前偏好重建。
+                        // 关闭时也要走一次，把上一轮留下的排队和去重登记一起清掉。
+                        ScheduleAwareReminderWorker.schedule(
+                            app,
+                            prefs[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)]==true,
+                            prefs[intPreferencesKey("reminderHour")] ?: 19
+                        )
                     }
                     libraryReady=true
                     reloadState()
@@ -335,6 +359,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             when(outcome){
                 is RestoreCoordinator.Confirm.Done -> {
                     restoreFailureNote.value=null
+                    // 2026-11-02（A28）：恢复换了整库。聊天缓存、草稿和在飞请求全部作废 ——
+                    // 否则恢复前的会话会重新出现在列表里，草稿保存还会把它们写回磁盘，
+                    // 恢复时被清掉的附件也会变成悬空引用。
+                    resetChatCacheAfterRestore()
                     message.value="备份已恢复"
                 }
                 is RestoreCoordinator.Confirm.Failed -> {
@@ -404,14 +432,26 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey("roastNotifications")]=notify;it[intPreferencesKey("rolloverMinute")]=minute}
         TaskRolloverWorker.schedule(getApplication(),TaskRolloverWorker.enabled(getApplication()))
     }
+    /**
+     * 2026-11-02（A17）：提醒小时或开关变化后，**两个队列都要按最终偏好重建**。
+     * 之前只重建普通提醒：改完小时后课表提醒仍按旧小时排；
+     * 恢复备份时也只有普通提醒被重建，课表提醒直接不排。
+     */
+    private suspend fun rebuildReminderQueues() {
+        val app = getApplication<Application>()
+        val prefs = app.settings.data.first()
+        val hour = prefs[intPreferencesKey("reminderHour")] ?: 19
+        ReminderWorker.schedule(app, prefs[booleanPreferencesKey("reminders")] ?: false, hour)
+        ScheduleAwareReminderWorker.schedule(app, prefs[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)] ?: false, hour)
+    }
     fun setReminders(enabled: Boolean,hour: Int)=act {
         require(hour in 0..23)
         getApplication<Application>().settings.edit { it[booleanPreferencesKey("reminders")]=enabled; it[intPreferencesKey("reminderHour")]=hour }
-        ReminderWorker.schedule(getApplication(),enabled,hour)
+        rebuildReminderQueues()
     }
     fun setScheduleReminders(enabled:Boolean)=act {
         getApplication<Application>().settings.edit{it[booleanPreferencesKey(ScheduleAwareReminderWorker.KEY)]=enabled}
-        ScheduleAwareReminderWorker.schedule(getApplication(),enabled,reminderHour.value)
+        rebuildReminderQueues()
     }
     /** 第零节：切换排程口径（默认忽略课程占用）。写完立刻按新口径重排未来未完成任务。 */
     fun setExamFocusMode(ignoreCourses:Boolean)=act {
@@ -582,7 +622,11 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun deletePdfMaterial(id:String)=act("PDF 副本已删除；已 OCR 的文字仍保留"){repo.deletePdfMaterial(id)}
+    /** 2026-11-02（A40）：删除的提示由仓库层给出 —— 文件暂时删不掉时会说明会重试。 */
+    fun deletePdfMaterial(id:String)=act{
+        val text=withContext(Dispatchers.IO){repo.deletePdfMaterial(id)}
+        message.value=text
+    }
 
     fun saveTextMaterial(name:String,text:String,taskId:String,book:String,pdfId:String="",page:Int=0,onDone:()->Unit) {
         viewModelScope.launch {
@@ -719,13 +763,15 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     fun updatePaperExamGroup(taskId:String,index:Int,score:Int?=null,maximum:Int?=null,elapsedSeconds:Long?=null,selfScored:Boolean?=null) {
         act { repo.updatePaperExamGroup(taskId,index,score,maximum,elapsedSeconds,selfScored) }
     }
-    fun finishPaperExam(taskId:String,reason:String,onDone:(String?)->Unit) {
+    fun finishPaperExam(taskId:String,reason:String,independence:Int,strictTimed:Boolean,onDone:(String?)->Unit) {
         viewModelScope.launch {
             actions.withLock {
                 busy.value=true
                 val error=try {
+                    // 2026-11-02（A12）：暂停是异步的，落盘前先把"还没写进库的那一段计时"读出来。
+                    val live=livePaperSeconds(taskId)
                     pauseTimer()
-                    withContext(Dispatchers.IO){repo.finishPaperExam(taskId,reason)}
+                    withContext(Dispatchers.IO){repo.finishPaperExam(taskId,emptyMap(),emptyMap(),reason,independence,strictTimed,live)}
                     message.value="整卷记录已保存；没有生成预测分或备用小测"
                     null
                 } catch(e: Exception) {
@@ -738,16 +784,18 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun saveAndFinishPaperExam(taskId:String,scores:Map<Int,Int>,reason:String,onDone:(String?)->Unit) {
+    /** 当前计时是否正跑在这份整卷上；是就把还没落盘的秒数读出来。 */
+    private fun livePaperSeconds(taskId:String):Long =
+        if(StudyTimerService.task.value==taskId) StudyTimerService.seconds.value else 0L
+
+    fun saveAndFinishPaperExam(taskId:String,scores:Map<Int,Int>,maxima:Map<Int,Int>,reason:String,independence:Int,strictTimed:Boolean,onDone:(String?)->Unit) {
         viewModelScope.launch {
             actions.withLock {
                 busy.value=true
                 val error=try {
-                    withContext(Dispatchers.IO){
-                        scores.forEach { (index, score) -> repo.updatePaperExamGroup(taskId, index, score = score) }
-                    }
+                    val live=livePaperSeconds(taskId)
                     pauseTimer()
-                    withContext(Dispatchers.IO){repo.finishPaperExam(taskId,reason)}
+                    withContext(Dispatchers.IO){repo.finishPaperExam(taskId,scores,maxima,reason,independence,strictTimed,live)}
                     message.value="整卷记录已保存；没有生成预测分或备用小测"
                     null
                 } catch(e: Exception) {
@@ -773,8 +821,9 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun saveExplanation(wrongId:String,explanation:String,feedback:String,ok:Boolean) {
-        act("讲题记录已保存；不记客观正确或掌握") { repo.saveExplanation(wrongId,explanation,feedback,ok) }
+    /** 2026-11-02（A36 复核）：[fingerprint] 是发起请求时的题干指纹，迟到反馈会被拒绝。 */
+    fun saveExplanation(wrongId:String,explanation:String,feedback:String,ok:Boolean,fingerprint:String="") {
+        act("讲题记录已保存；不记客观正确或掌握") { repo.saveExplanation(wrongId,explanation,feedback,ok,fingerprint) }
     }
 
     fun paperRevisit(batch:PaperResultBatch,onReady:(List<String>)->Unit) {
@@ -921,7 +970,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                 val fp=statementFingerprint(meta.statement,meta.roles(ImageRoles.ORIGINAL)+meta.roles(ImageRoles.CORRECTION),meta.aiRevision)
                 val result=withContext(Dispatchers.IO){
                     aiService.askFollowUp(AiFollowUpInput(
-                        statement=meta.statement.ifBlank{wrong.reason}, correction=wrong.solution,
+                        statement=meta.statement.ifBlank{wrong.reason}, correction=s.wrongCorrectionText(wrong,meta),
                         aiIssue=meta.aiIssue, aiBasis=meta.aiBasis, kind=kind, question=question
                     ))
                 }
@@ -1079,6 +1128,24 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
      */
     private val chatListMutex=Mutex()
 
+    /**
+     * 2026-11-02（A28）：恢复成功后把聊天内存状态整块作废。
+     * 代次 +1 让所有在飞结果与草稿落盘自动失效；内存列表清空，恢复后的库是唯一真源；
+     * 删除墓碑一并清掉 —— 恢复后的库就是删除的最终状态。
+     *
+     * 可见性放宽到 internal：设备层用例要能直接触发它，核对恢复后的内存状态。
+     */
+    internal suspend fun resetChatCacheAfterRestore(){
+        chatEpoch.incrementAndGet()
+        chatJobs.keys.toList().forEach{ chatJobs.remove(it)?.cancel() }
+        chatDraftJobs.keys.toList().forEach{ chatDraftJobs.remove(it)?.cancel() }
+        chatBusy.value=emptySet()
+        chatDeleted.clear()
+        chatSessionEpoch.clear()
+        chatListMutex.withLock{ chatSessions.value=emptyList() }
+        refreshChats()
+    }
+
     fun hasAiKey()=aiKeys.hasKey()
     fun isCurrentAiCredential(id:String)=id.isNotBlank() && id==aiKeys.credentialId() && hasAiKey()
 
@@ -1160,7 +1227,12 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
 
     fun refreshChats(){
         viewModelScope.launch{
+            // 2026-11-02（A28）：这一轮读到的必须是"当前这一代"的库。
+            val epoch=chatEpochNow()
             val snap=withContext(Dispatchers.IO){repo.snapshot()}
+            // 读取期间发生过恢复：这一轮拿到的是恢复前的旧快照，直接丢弃。
+            // 拿它合并会把恢复前的会话重新放进列表，还会把旧内容写回磁盘。
+            if(chatEpochNow()!=epoch)return@launch
             val list=snap.chatSessions()
             // 进程重建后，上次停在“等待中”的消息不会永远卡住发送；标记为可重试，不冒充服务端已取消。
             val repaired=list.map{session->
@@ -1175,14 +1247,21 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     lastError="应用重启或会话已离开，未收到这次回复；服务端可能已执行并计费。请检查操作记录后再决定是否重试。"
                 )
             }
-            repaired.filterIndexed{i,s->s!=list[i]}.forEach{s->
+            // 2026-11-02（A28）：已删除的会话不再被"修复"写回磁盘。
+            repaired.filterIndexed{i,s->s!=list[i] && s.id !in chatDeleted}.forEach{s->
                 runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(s)}}}
             }
             chatListMutex.withLock{
+                // 2026-11-02（A28）：已删除的会话有墓碑，迟到的刷新不能把它带回来。
+                val live=repaired.filter{it.id !in chatDeleted}
                 // 这次读取可能早于并发新建的会话提交：整体覆盖会把刚建的会话整个抹掉。
-                // 保留当前列表里这次没读到的会话；已经被删掉的会话不在当前列表里，不会被复活。
-                val keep=chatSessions.value.filter{session->repaired.none{it.id==session.id}}
-                chatSessions.value=(repaired+keep).sortedByDescending{it.updatedAt}
+                // 只保留"这一代之内新建"的会话；恢复前遗留、库里已经没有的旧会话必须丢掉。
+                val keep=chatSessions.value.filter{session->
+                    live.none{it.id==session.id} &&
+                        session.id !in chatDeleted &&
+                        (chatSessionEpoch[session.id] ?: 0L) >= epoch
+                }
+                chatSessions.value=(live+keep).sortedByDescending{it.updatedAt}
             }
         }
     }
@@ -1192,6 +1271,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
             try{
                 val session=withContext(Dispatchers.IO){repo.newChatSession(context)}
                 chatListMutex.withLock{
+                    // 2026-11-02（A28）：记下这是哪一代新建的，刷新时才能把它和恢复前的旧会话分开。
+                    chatSessionEpoch[session.id]=chatEpochNow()
                     chatSessions.value=listOf(session)+chatSessions.value.filter{it.id!=session.id}
                     onReady(session.id)
                 }
@@ -1205,6 +1286,11 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteChat(sessionId:String){
         chatJobs.remove(sessionId)?.cancel()
         chatDraftJobs.remove(sessionId)?.cancel()
+        // 2026-11-02（A28）：删除留下墓碑。迟到的刷新结果、迟到的草稿落盘、
+        // 迟到的 AI 回复都不能再把这个会话写回来。
+        chatDeleted.add(sessionId)
+        chatSessionEpoch.remove(sessionId)
+        chatEpoch.incrementAndGet()
         viewModelScope.launch{
             runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.deleteChatSession(sessionId)}}}
             chatListMutex.withLock{chatSessions.value=chatSessions.value.filterNot{it.id==sessionId}}
@@ -1220,13 +1306,19 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun saveChatDraft(sessionId:String,text:String){
+        // 2026-11-02（A28）：已删除的会话不再接收草稿，也不该被写回磁盘。
+        if(sessionId in chatDeleted)return
         val current=chatSessions.value.find{it.id==sessionId} ?: return
         if(text.length>ChatLimits.MAX_DRAFT_CHARS){message.value="草稿最多 ${ChatLimits.MAX_DRAFT_CHARS} 字，请分段输入";return}
         val updated=current.copy(draft=text)
         updateLocalChat(updated)
         chatDraftJobs[sessionId]?.cancel()
+        // 2026-11-02（A28）：草稿落盘记下当前代次。期间发生过恢复或删除，这一笔就作废，
+        // 不能把恢复前的草稿写回恢复后的会话。
+        val epoch=chatEpochNow()
         chatDraftJobs[sessionId]=viewModelScope.launch{
             delay(400)
+            if(chatEpochNow()!=epoch || sessionId in chatDeleted)return@launch
             val latest=chatSessions.value.find{it.id==sessionId} ?: return@launch
             runCatching{chatMutex.withLock{withContext(Dispatchers.IO){repo.saveChatSession(latest)}}}
         }
@@ -1391,6 +1483,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     private fun startChatRequest(session:ChatSession,assistantId:String,images:List<ChatAttachment>,requestUserId:String){
         val sessionId=session.id
         val credentialId=aiKeys.credentialId()
+        // 2026-11-02（A28）：请求开始时记下当前代次。期间发生恢复或删除，这次回复就不再写回。
+        val epoch=chatEpochNow()
         chatJobs[sessionId]?.cancel()
         val job=viewModelScope.launch{
             chatBusy.value=chatBusy.value+sessionId
@@ -1483,12 +1577,12 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     is AiChatResult.Success -> (if(loopNote.isBlank())result else result.copy(text=result.text+loopNote)).copy(inputTokens=totalIn,outputTokens=totalOut)
                     else -> result
                 }
-                applyChatResult(sessionId,assistantId,finalResult,truncatedContext,credentialId,actionIds)
+                applyChatResult(sessionId,assistantId,finalResult,truncatedContext,credentialId,actionIds,epoch)
             }catch(e:CancellationException){
-                markChatCancelled(sessionId,assistantId)
+                markChatCancelled(sessionId,assistantId,epoch)
             }catch(e:Exception){
                 if(e is CancellationException)throw e
-                applyChatResult(sessionId,assistantId,AiChatResult.Failure(AiErrors.UNKNOWN,inputError(e)),false)
+                applyChatResult(sessionId,assistantId,AiChatResult.Failure(AiErrors.UNKNOWN,inputError(e)),false,epoch=epoch)
                 recordFault(e,"AI分析")
             }finally{
                 chatBusy.value=chatBusy.value-sessionId
@@ -1498,8 +1592,15 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         chatJobs[sessionId]=job
     }
 
-    private suspend fun applyChatResult(sessionId:String,assistantId:String,result:AiChatResult,contextTrimmed:Boolean,credentialId:String="",actionIds:List<String> = emptyList()){
+    /**
+     * 2026-11-02（A28）：把一次回复落盘。
+     *
+     * [epoch] 是请求发起时的聊天代次：期间发生过恢复或删除，这次结果已经没有意义，
+     * 写回去就会让恢复前的内容重现、或把已删除的会话复活。代次对不上就直接丢弃。
+     */
+    private suspend fun applyChatResult(sessionId:String,assistantId:String,result:AiChatResult,contextTrimmed:Boolean,credentialId:String="",actionIds:List<String> = emptyList(),epoch:Long = chatEpochNow()){
         chatMutex.withLock{
+            if(chatEpochNow()!=epoch || sessionId in chatDeleted)return@withLock
             val latest=withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)} ?: return@withLock
             val message=latest.messages.find{it.id==assistantId} ?: return@withLock
             if(message.status!=ChatMessage.RUNNING)return@withLock
@@ -1575,8 +1676,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         override fun rolloverNotify():Boolean=roastRollover.value
         override suspend fun update(hour:Int?,reminders:Boolean?,schedule:Boolean?,rollover:Boolean?):String{
             if(rollover!=null)setRoastRollover(rollover)
-            if(schedule!=null)setScheduleReminders(schedule)
+            // 2026-11-02（A17）：先落小时再落课表开关。两个入口都会按最终偏好重建两个队列，
+            // 顺序颠倒会让课表提醒按旧小时排一次。
             if(reminders!=null||hour!=null)setReminders(reminders ?: this@StudyViewModel.reminders.value, hour ?: reminderHour.value)
+            if(schedule!=null)setScheduleReminders(schedule)
             delay(250)
             return "已更新提醒：每日提醒${if(this@StudyViewModel.reminders.value) "开" else "关"} ${reminderHour.value} 点 · 课表提醒${if(scheduleReminders.value) "开" else "关"} · 日结狠话${if(roastRollover.value) "开" else "关"}"
         }
@@ -1622,7 +1725,10 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private suspend fun markChatCancelled(sessionId:String,assistantId:String){
+    private suspend fun markChatCancelled(sessionId:String,assistantId:String,epoch:Long = chatEpochNow()){
+        // 2026-11-02（A28）：恢复或删除之后，这次取消标记同样不能写回旧会话。
+        if(sessionId in chatDeleted)return
+        if(chatEpochNow()!=epoch)return
         runCatching{chatMutex.withLock{
             val latest=withContext(Dispatchers.IO){repo.snapshot().chatSession(sessionId)} ?: return@withLock
             val memory=chatSessions.value.find{it.id==sessionId}
@@ -1642,6 +1748,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun updateLocalChat(session:ChatSession){
+        // 2026-11-02（A28）：已删除的会话不再回到列表里，迟到的更新不能把它复活。
+        if(session.id in chatDeleted)return
         chatSessions.value=(listOf(session)+chatSessions.value.filterNot{it.id==session.id}).sortedByDescending{it.updatedAt}
     }
 
@@ -1673,7 +1781,7 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
                     excerpt=buildString{
                         if(node!=null)appendLine("知识点：${node.title}")
                         appendLine("题目：${meta.statement.ifBlank{wrong.reason}.take(2500)}")
-                        if(wrong.solution.isNotBlank())appendLine("订正：${wrong.solution.take(1200)}")
+                        if(s.wrongCorrectionText(wrong,meta).isNotBlank())appendLine("订正：${s.wrongCorrectionText(wrong,meta).take(1200)}")
                         if(meta.aiIssue.isNotBlank())appendLine("已有分析：${meta.aiIssue.take(800)}")
                     },sourceLabel="错题 · ${node?.title ?: "未分类"}")
             }

@@ -137,7 +137,10 @@ suspend fun Repository.updateWrongMeta(wrongId: String, transform: (WrongMeta) -
     dao.putWrong(listOf(wrong.copy(
         errorType = stored.errorTypes.joinToString(",").ifBlank { wrong.errorType },
         reason = stored.statement.ifBlank { wrong.reason },
-        solution = stored.aiAnswer.ifBlank { wrong.solution },
+        // 2026-11-02（A08 复核）：不再用 AI 的答案覆盖错题正文。
+        // 小测错题的 solution 是题面快照，覆盖它会销毁题干、选项、正确答案与历次作答；
+        // 普通错题的正文本来就是用户自己的订正，也不能被 AI 的答案顶掉。
+        solution = wrong.solution,
         resolved = stored.archived
     )))
     appendWrongAudit(wrongId, "edit", "更新标签/题干/角色")
@@ -338,9 +341,12 @@ suspend fun Repository.confirmWrongClassification(
     // 界面不能继续展示针对旧题干的结论；历史记录仍保留。
     val nextStatement = statement ?: meta.statement
     val statementChanged = nextStatement != meta.statement
-    // 2026-11-02（A08）：参考答案/订正必须真的落库。
-    // 旧实现回调只传题干与分类，answerEdit 没进 VM 也没进仓库，重开就丢。
-    val nextAnswer = answer?.trim()?.takeIf { it.isNotBlank() }
+    // 2026-11-02（A08 复核）：用户订正**独立保存**，不覆盖原题快照。
+    // 小测错题的 solution 存的是 yanxu-wrong-v1 快照（题干、选项、正确答案、解析、历次作答），
+    // 直接覆盖会把它销毁：打印不再展开选项、重做退化成自评、归档口径一起退化。
+    // 空串表示"清空订正"，必须真的清掉，不能被 takeIf{isNotBlank()} 吃掉。
+    val nextAnswer = answer?.trim()
+    val hasQuizSnapshot = parseWrongSnapshot(wrong.solution) != null
     putRecord("wrong-meta:$wrongId", meta.copy(
         nodeId = nodeId ?: meta.nodeId,
         statement = nextStatement,
@@ -353,13 +359,16 @@ suspend fun Repository.confirmWrongClassification(
         aiBasis = if (statementChanged) "" else meta.aiBasis,
         aiHint = if (statementChanged) "" else meta.aiHint,
         aiSteps = if (statementChanged) "" else meta.aiSteps,
-        aiAnswer = nextAnswer ?: meta.aiAnswer,
+        // AI 的答案与用户的订正分开存；改题干后 AI 答案也不再对应当前题干。
+        aiAnswer = if (statementChanged) "" else meta.aiAnswer,
+        userAnswer = nextAnswer ?: meta.userAnswer,
         aiNeeds = if (statementChanged) emptyList() else meta.aiNeeds,
         aiSuggestionState = if (nodeId != null || errorTypes.isNotEmpty() || baseDifficulty > 0 || method.isNotBlank()) "confirmed" else meta.aiSuggestionState,
         updatedAt = System.currentTimeMillis()
     ))
-    // 参考答案落到错题正文，重新打开详情时看得到这次更正。
-    if (nextAnswer != null) {
+    // 订正正文：只有**没有题面快照**的错题才写回 solution（那里 solution 本来就是订正）；
+    // 快照错题的原样保留，订正单独存在 meta.userAnswer。
+    if (nextAnswer != null && !hasQuizSnapshot) {
         dao.putWrong(listOf(wrong.copy(nodeId = nodeId ?: wrong.nodeId, solution = nextAnswer)))
     }
     appendWrongAudit(wrongId, "classification", "用户确认 AI/手动分类")

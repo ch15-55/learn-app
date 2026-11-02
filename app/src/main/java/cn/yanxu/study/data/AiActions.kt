@@ -462,6 +462,73 @@ fun JsonObject.stringList(key: String): List<String>? = get(key)?.takeIf { it.is
 
 
 /**
+ * 2026-11-02（A31）：领域词表与工具归属。
+ *
+ * 用户原话点名了哪些领域、某个写工具属于哪个领域，都用这一份定义。
+ * 之前领域判定只写在材料轮的 [AiAuthPolicy.permitsMaterialWrite] 里，
+ * 而且没有材料时第一行就放行 —— 普通文字轮的跨领域写入没人拦：
+ * 用户只要求改生词释义，模型发出合法的 reminders.update 也能真的写进设置。
+ */
+object AiDomains {
+    /** 领域关键词。命中即表示用户点名了这个领域。 */
+    val keywords: Map<String, Regex> = linkedMapOf(
+        "timetable" to Regex("课表|课程|挡期"),
+        "notes" to Regex("概念卡|(?<!任务)笔记"),
+        "tasknotes" to Regex("任务笔记"),
+        "tasks" to Regex("任务(?!笔记)|(?<!课)计划"),
+        "wrong" to Regex("错题"),
+        "vocab" to Regex("生词|单词"),
+        "bookmark" to Regex("书签"),
+        "score" to Regex("成绩|分数"),
+        "timer" to Regex("计时"),
+        "reminders" to Regex("提醒")
+    )
+
+    /**
+     * 写工具属于哪个领域。
+     * null = 这个工具不写学习数据领域（撤回、备份准备等），不受领域关卡限制。
+     */
+    fun writeDomainOf(call: AiActionCall): String? = when (call.tool) {
+        "timetable.add", "timetable.update", "timetable.remove" -> "timetable"
+        "notes.create", "notes.update", "notes.delete" -> "notes"
+        "tasknotes.update" -> "tasknotes"
+        "tasks.create", "tasks.update", "tasks.remove", "task.move", "task.defer", "task.replan" -> "tasks"
+        "wrong.update", "wrong.restore", "wrong.archive", "review.basket" -> "wrong"
+        "bookmark.update" -> "bookmark"
+        "score.correct", "paperresult.record" -> "score"
+        "time.correct", "timer.start", "timer.pause" -> "timer"
+        "reminders.update" -> "reminders"
+        "data.update", "data.delete" -> when (call.args.str("type")) {
+            "vocab" -> "vocab"
+            "wrongcontent" -> "wrong"
+            else -> null
+        }
+        else -> null
+    }
+
+    /** 用户原话点名了哪些领域。没点名就是空集 —— 那时不额外收紧，只走原有规则。 */
+    fun requestedDomains(utterance: String): Set<String> {
+        if (utterance.isBlank()) return emptySet()
+        return keywords.filterValues { it.containsMatchIn(utterance) }.keys
+    }
+
+    /** 给用户看的领域名。 */
+    fun label(domain: String): String = when (domain) {
+        "timetable" -> "课表与挡期"
+        "notes" -> "笔记与概念卡"
+        "tasknotes" -> "任务笔记"
+        "tasks" -> "任务与计划"
+        "wrong" -> "错题与复习"
+        "vocab" -> "生词与单词"
+        "bookmark" -> "书签与资料"
+        "score" -> "成绩与纸书"
+        "timer" -> "计时与专注"
+        "reminders" -> "提醒设置"
+        else -> domain
+    }
+}
+
+/**
  * A06：从用户原话推导本轮授权。模型和材料都不能扩大这个范围。
  *
  * RAI01：整轮只读与局部保护分开判断。
@@ -500,60 +567,72 @@ object AiAuthPolicy {
         val update = Regex("修改|更改|改(?:成|为|一下|动|掉|这|那|第|标题|名字|名称|释义|内容|时间|成绩|记录|课表|课程|任务|计划|笔记|错题)|更新|更正|调整|调(?:一下|到|成|为|高|低|后|前)|换(?:成|到|为|一个|掉|这|那|第)")
         val delete = Regex("删除|删掉|移除")
         val undo = Regex("撤回|撤销")
-        val domains = mapOf(
-            "timetable" to Regex("课表|课程|挡期"),
-            "notes" to Regex("概念卡|(?<!任务)笔记"),
-            "tasknotes" to Regex("任务笔记"),
-            "tasks" to Regex("任务(?!笔记)|(?<!课)计划"),
-            "wrong" to Regex("错题"),
-            "vocab" to Regex("生词|单词"),
-            "bookmark" to Regex("书签"),
-            "score" to Regex("成绩|分数"),
-            "timer" to Regex("计时"),
-            "reminders" to Regex("提醒")
-        )
-        val (domain, verb) = when (call.tool) {
-            "timetable.add" -> "timetable" to create
-            "timetable.update" -> "timetable" to update
-            "timetable.remove" -> "timetable" to delete
-            "notes.create" -> "notes" to create
-            "notes.update" -> "notes" to update
-            "notes.delete" -> "notes" to delete
-            "tasknotes.update" -> "tasknotes" to update
-            "tasks.create" -> "tasks" to create
-            "tasks.update" -> "tasks" to update
-            "tasks.remove" -> "tasks" to delete
-            "task.move" -> "tasks" to Regex("移动|挪|改到|调到|换到")
-            "task.defer" -> "tasks" to Regex("延期|推迟")
-            "task.replan" -> "tasks" to Regex("重排|重新安排")
-            "wrong.update" -> "wrong" to update
-            "wrong.restore" -> "wrong" to Regex("恢复|放回")
-            "wrong.archive" -> "wrong" to Regex("归档")
-            "bookmark.update" -> "bookmark" to (Regex(update.pattern + "|移动|挪"))
-            "score.correct" -> "score" to update
-            "time.correct" -> "timer" to update
-            "timer.start" -> "timer" to Regex("开始|启动")
-            "timer.pause" -> "timer" to Regex("暂停|停止")
-            "reminders.update" -> "reminders" to (Regex(update.pattern + "|开启|关闭"))
-            "undo.last" -> "undo" to undo
-            "data.update", "data.delete" -> {
-                val typeDomain = when (call.args.str("type")) {
-                    "vocab" -> "vocab"
-                    "wrongcontent" -> "wrong"
-                    else -> return false
-                }
-                val action = if (call.tool == "data.delete") delete
-                    else if (call.args.bool("create") == true) create else update
-                typeDomain to action
+        // 材料轮比领域关卡更严：同一条子句必须同时点名领域与动作。
+        val verb = when (call.tool) {
+            "timetable.add" -> create
+            "timetable.update" -> update
+            "timetable.remove" -> delete
+            "notes.create" -> create
+            "notes.update" -> update
+            "notes.delete" -> delete
+            "tasknotes.update" -> update
+            "tasks.create" -> create
+            "tasks.update" -> update
+            "tasks.remove" -> delete
+            "task.move" -> Regex("移动|挪|改到|调到|换到")
+            "task.defer" -> Regex("延期|推迟")
+            "task.replan" -> Regex("重排|重新安排")
+            "wrong.update" -> update
+            "wrong.restore" -> Regex("恢复|放回")
+            "wrong.archive" -> Regex("归档")
+            "bookmark.update" -> Regex(update.pattern + "|移动|挪")
+            "score.correct" -> update
+            "time.correct" -> update
+            "timer.start" -> Regex("开始|启动")
+            "timer.pause" -> Regex("暂停|停止")
+            "reminders.update" -> Regex(update.pattern + "|开启|关闭")
+            "undo.last" -> undo
+            "data.update", "data.delete" -> when (call.args.str("type")) {
+                "vocab", "wrongcontent" ->
+                    if (call.tool == "data.delete") delete else if (call.args.bool("create") == true) create else update
+                else -> return false
             }
             else -> return false
         }
+        val domain = if (call.tool == "undo.last") "undo" else (AiDomains.writeDomainOf(call) ?: return false)
         return requestedClauses(auth.utterance, true).any { clause ->
             if (!verb.containsMatchIn(clause)) return@any false
             if (domain == "undo") return@any true
-            val mentionedDomains = domains.filterValues { it.containsMatchIn(clause) }.keys
+            val mentionedDomains = AiDomains.keywords.filterValues { it.containsMatchIn(clause) }.keys
             mentionedDomains == setOf(domain)
         }
+    }
+
+    /**
+     * 2026-11-02（A31）：执行层的**领域关卡**。
+     *
+     * 用户在原话里点名了领域时，只能改这些领域；模型不能顺带改别的领域。
+     * 例如"只改生词释义"这一轮，reminders.update（改真实提醒设置）必须被拒绝。
+     *
+     * 用户没有点名任何领域时不额外收紧 —— 只读判定、对象限制、确认与撤回规则照旧。
+     */
+    fun permitsDomainWrite(call: AiActionCall, auth: AiAuth): Boolean {
+        val spec = AiProtocol.spec(call.tool) ?: return false
+        if (spec.action == "query") return true
+        if (auth.readOnly) return false
+        if (call.tool == "backup.prepare") return true
+        val domain = AiDomains.writeDomainOf(call) ?: return true
+        val requested = AiDomains.requestedDomains(auth.utterance)
+        if (requested.isEmpty()) return true
+        return domain in requested
+    }
+
+    /** 领域关卡的拒绝说明：说清用户点名了什么、模型想改什么。 */
+    fun domainWriteRejection(call: AiActionCall, auth: AiAuth): String {
+        val domain = AiDomains.writeDomainOf(call) ?: return "这一轮没有授权这个操作"
+        val requested = AiDomains.requestedDomains(auth.utterance)
+        return "这一轮用户点名的是${requested.joinToString("、") { AiDomains.label(it) }}，" +
+            "不能顺带改${AiDomains.label(domain)}；请只执行用户明确要求的部分。"
     }
 
     fun of(text: String, hasMaterials: Boolean = false): AiAuth {
