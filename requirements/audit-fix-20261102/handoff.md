@@ -111,8 +111,8 @@
 |---|---|
 | 分支 | `task/audit-fix-20261102` |
 | 本轮提交 | `5dc5ef0` 生产代码（A18 三处 + A39 容量契约）→ `efa63f4` 测试（16 + 7 例与升级版本断言）→ `5b496ac` 文档口径 → `（收尾）` 本交接的提交记录 |
-| 收口 HEAD | `5b496ac9c44d59fc0e3f3ce5371ae2e9ff5792b0` |
-| 远端 SHA | `git ls-remote origin refs/heads/task/audit-fix-20261102` → 与本地一致 ✓ |
+| 收口 HEAD | 本轮最后一个提交（`git rev-parse HEAD`；交接文件本身在该提交里更新一次，故以 `git log -1` 为准） |
+| 远端 SHA | `git ls-remote origin refs/heads/task/audit-fix-20261102` 与本地 HEAD 一致 ✓ |
 | 推送结果 | `cbde652..5b496ac  task/audit-fix-20261102 -> task/audit-fix-20261102`（推送成功） |
 | 仓库检查 | `tools/check_repository_hygiene.py` errors 0 / missing 0；`tools/git_backup_check.py` problems 0（分批暂存实际字节） |
 | 构建环境 | JDK Temurin 17.0.20.101-hotspot、Gradle 8.11.1（wrapper）、Windows 11 |
