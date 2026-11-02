@@ -70,5 +70,19 @@ python -X utf8 build/parallel-core-20261031/recount_tests.py build/audit-fix-202
 
 ## 七、Git 备份
 
-本轮提交只推任务分支，未推 main、未创建 Tag/Release、未改 `dist/`。具体分支、SHA 与推送结果见本轮提交记录；
+本轮提交只推任务分支，未推 main、未创建 Tag/Release、未改 `dist/`。
+
+| 项 | 值 |
+|---|---|
+| 分支 | `task/audit-fix-20261102`（origin 同名分支已建立跟踪） |
+| 基线 | `1a70851cbca9b3bcf0de6d8150116257fc7bbbb5` |
+| 收口 HEAD | `cf097c2257f651198d7847ba4ff29c537f54bdb9` |
+| 远端 SHA | `git ls-remote origin refs/heads/task/audit-fix-20261102` → `cf097c2257f651198d7847ba4ff29c537f54bdb9`（与本地一致） |
+| 提交批次 | 4 批：学习证据口径 / 排程计时提醒 / AI / 资料容量+回归+版本文档 |
+| 仓库检查 | `python tools/check_repository_hygiene.py` → errors 0、missing 0；`python tools/git_backup_check.py` → problems 0 |
+| 构建环境 | JDK Temurin 17.0.20.1、Gradle 8.11.1（wrapper） |
+
+机器可读副本：`build/audit-fix-20261102/git-final-identity.json`（临时证据，不入 Git）。
+
 Git 备份不等于已测试交付，更不等于已发布；学习数据的设备外备份仍需用户主动导出。
+
