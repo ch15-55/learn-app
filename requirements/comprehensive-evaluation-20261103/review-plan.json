@@ -1,0 +1,639 @@
+{
+  "kind": "报告证据复核清单；非原测评事前计划",
+  "date": "2026-11-03",
+  "order": [
+    "身份/归属",
+    "并行磁盘证据盘点",
+    "主代理外部复算",
+    "按证据归类",
+    "报告完整性与Git检查"
+  ],
+  "checks": [
+    {
+      "id": "I01",
+      "dimension": "对象",
+      "journey": "目录/分支/差异归属",
+      "method": "Git原始快照",
+      "expected": "HEAD、origin、暂存和差异可定位",
+      "scope": "证据复核"
+    },
+    {
+      "id": "I02",
+      "dimension": "对象",
+      "journey": "三份APK静态身份",
+      "method": "文件摘要+aapt+apksigner",
+      "expected": "包名/版本/签名/debuggable明确",
+      "scope": "证据复核"
+    },
+    {
+      "id": "I03",
+      "dimension": "对象",
+      "journey": "验收交接候选是否仍为当前包",
+      "method": "比较字节与摘要",
+      "expected": "交接候选与现包一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "I04",
+      "dimension": "对象",
+      "journey": "当前实际装机身份/权限/网络",
+      "method": "设备原始快照",
+      "expected": "装机摘要与设备条件绑定",
+      "scope": "证据复核"
+    },
+    {
+      "id": "I05",
+      "dimension": "对象",
+      "journey": "当前源码与APK及测试逐轮绑定",
+      "method": "输入哈希/构建链",
+      "expected": "相同源码差异/包摘要/结果",
+      "scope": "证据复核"
+    },
+    {
+      "id": "I06",
+      "dimension": "对象",
+      "journey": "冻结历史候选的磁盘身份",
+      "method": "实读摘要",
+      "expected": "历史包仍是3a037bca",
+      "scope": "历史round4"
+    },
+    {
+      "id": "L01",
+      "dimension": "学习机制",
+      "journey": "基础/应用/自评证据分流",
+      "method": "源码+既有JUnit",
+      "expected": "不把自评和混合卷总分冒充应用掌握",
+      "scope": "既有JVM/源码"
+    },
+    {
+      "id": "L02",
+      "dimension": "学习机制",
+      "journey": "报告复测去重/完成副本",
+      "method": "源码+既有JUnit",
+      "expected": "按作答身份区分复测与完成副本",
+      "scope": "既有JVM/源码"
+    },
+    {
+      "id": "L03",
+      "dimension": "学习机制",
+      "journey": "每任务5题的七天冻结计划",
+      "method": "42任务逐ID联接当前资产",
+      "expected": "42项均有对应5题",
+      "scope": "历史合成档案+现文"
+    },
+    {
+      "id": "L04",
+      "dimension": "学习机制",
+      "journey": "长期提分与迁移收益",
+      "method": "长期用户研究",
+      "expected": "真实目标用户长期对照/保留测验",
+      "scope": "证据复核"
+    },
+    {
+      "id": "L05",
+      "dimension": "学习机制",
+      "journey": "先修/已学旧知识语义",
+      "method": "逐题与学习轨迹交叉审阅",
+      "expected": "旧知识真实已学且与本任务相关",
+      "scope": "证据复核"
+    },
+    {
+      "id": "L06",
+      "dimension": "学习机制",
+      "journey": "一轮目标日期",
+      "method": "源码对照规则",
+      "expected": "一轮目标2027-03-31",
+      "scope": "证据复核"
+    },
+    {
+      "id": "C01",
+      "dimension": "题库",
+      "journey": "题库母体与审定状态",
+      "method": "读取JSON逐卷逐题计数",
+      "expected": "母体可重算且不混审题数量",
+      "scope": "证据复核"
+    },
+    {
+      "id": "C02",
+      "dimension": "题库",
+      "journey": "全库自动结构审计",
+      "method": "历史工具输出核验",
+      "expected": "存在原始全量输出可证明各结构规则",
+      "scope": "证据复核"
+    },
+    {
+      "id": "C03",
+      "dimension": "题库",
+      "journey": "分科/章节/题型/难度抽样审题",
+      "method": "独立教材/推导复核",
+      "expected": "事前分层及逐题判定表",
+      "scope": "证据复核"
+    },
+    {
+      "id": "C04",
+      "dimension": "题库",
+      "journey": "全量历史投影缺卷",
+      "method": "读取冻结gap原始行",
+      "expected": "历史基础/二轮有卷完整",
+      "scope": "历史合成投影"
+    },
+    {
+      "id": "C05",
+      "dimension": "题库",
+      "journey": "教材来源与题目授权/答案可靠性",
+      "method": "教材逐题定位",
+      "expected": "每题可定位与独立审定",
+      "scope": "证据复核"
+    },
+    {
+      "id": "S01",
+      "dimension": "排程",
+      "journey": "全程生成多日排程",
+      "method": "既有instrument+现测试源码",
+      "expected": "三路径合成用例完成",
+      "scope": "验收历史/包未绑定"
+    },
+    {
+      "id": "S02",
+      "dimension": "排程",
+      "journey": "近程刷新多日与幂等",
+      "method": "既有instrument",
+      "expected": "日期升序/连续二次刷新断言通过",
+      "scope": "验收历史/包未绑定"
+    },
+    {
+      "id": "S03",
+      "dimension": "排程",
+      "journey": "实时顺延最终合成用例",
+      "method": "既有instrument",
+      "expected": "受保护与减量最终断言通过",
+      "scope": "验收历史/包未绑定"
+    },
+    {
+      "id": "S04",
+      "dimension": "排程",
+      "journey": "当天手动保留时段受挤",
+      "method": "原始失败+源码差异",
+      "expected": "19:00保留时段日期不被自动改动",
+      "scope": "验收历史失败"
+    },
+    {
+      "id": "S05",
+      "dimension": "排程",
+      "journey": "已有记录受保护任务排程优先",
+      "method": "原始失败+源码差异",
+      "expected": "可减量新学不挤走既有记录任务",
+      "scope": "验收历史失败"
+    },
+    {
+      "id": "S06",
+      "dimension": "排程",
+      "journey": "真实连续多日/考试周负担",
+      "method": "用户连续使用",
+      "expected": "实际负担及恢复可接受",
+      "scope": "证据复核"
+    },
+    {
+      "id": "S07",
+      "dimension": "排程",
+      "journey": "排不下只内部保留",
+      "method": "组合UI+通知+数据读回",
+      "expected": "不展示欠账/缺口且不误记完成",
+      "scope": "证据复核"
+    },
+    {
+      "id": "S08",
+      "dimension": "排程",
+      "journey": "换科/课程冲突/撤回/计划身份",
+      "method": "完整组合旅程",
+      "expected": "操作后状态与进度一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "J01",
+      "dimension": "核心旅程",
+      "journey": "首次进入→建档→计划→首项学习",
+      "method": "同档案真实UI+保存读回",
+      "expected": "完整串联且终态一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "J02",
+      "dimension": "核心旅程",
+      "journey": "学习→计时→小测→反馈→订正→复测→报告",
+      "method": "同档案真实UI+保存读回",
+      "expected": "完整串联且终态一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "J04",
+      "dimension": "核心旅程",
+      "journey": "整卷中断→恢复→交卷→成绩读回",
+      "method": "同档案真实UI+保存读回",
+      "expected": "完整串联且终态一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "J05",
+      "dimension": "核心旅程",
+      "journey": "退出/返回/切页/连点/断网/进程终止",
+      "method": "同档案真实UI+保存读回",
+      "expected": "完整串联且终态一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "J06",
+      "dimension": "核心旅程",
+      "journey": "资料导入→搜索→阅读→关联→打印",
+      "method": "同档案真实UI+保存读回",
+      "expected": "完整串联且终态一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "J07",
+      "dimension": "核心旅程",
+      "journey": "AI建议→授权→执行→撤回",
+      "method": "同档案真实UI+保存读回",
+      "expected": "完整串联且终态一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "J03",
+      "dimension": "核心旅程",
+      "journey": "整卷仓库提交与幂等",
+      "method": "历史PaperExam instrument",
+      "expected": "相关4例/API通过",
+      "scope": "历史round4"
+    },
+    {
+      "id": "J08",
+      "dimension": "核心旅程",
+      "journey": "正式74→历史候选76覆盖升级",
+      "method": "外部步骤+seed/readback",
+      "expected": "版本与firstInstallTime及读回",
+      "scope": "历史3a037bca"
+    },
+    {
+      "id": "N01",
+      "dimension": "计时通知",
+      "journey": "历史提醒队列与并发环",
+      "method": "instrument原始终态",
+      "expected": "排队回归与八轮保留",
+      "scope": "历史round4"
+    },
+    {
+      "id": "N02",
+      "dimension": "计时通知",
+      "journey": "A17验收轮三次失败与缺参数",
+      "method": "原始instrument日志",
+      "expected": "场景参数/包身份/终态齐全",
+      "scope": "证据复核"
+    },
+    {
+      "id": "N03",
+      "dimension": "计时通知",
+      "journey": "通知栏单时点可见",
+      "method": "SystemUI XML",
+      "expected": "该时点存在研序通知文本",
+      "scope": "验收历史时点"
+    },
+    {
+      "id": "N04",
+      "dimension": "计时通知",
+      "journey": "自然准时与普通进程死亡恢复",
+      "method": "设备时钟/状态连续原始记录",
+      "expected": "区分排队/执行/发布/观察",
+      "scope": "证据复核"
+    },
+    {
+      "id": "N05",
+      "dimension": "计时通知",
+      "journey": "权限变更/低电量/重启/时区",
+      "method": "设备时钟/状态连续原始记录",
+      "expected": "区分排队/执行/发布/观察",
+      "scope": "证据复核"
+    },
+    {
+      "id": "N06",
+      "dimension": "计时通知",
+      "journey": "跨日多轮自然提醒",
+      "method": "设备时钟/状态连续原始记录",
+      "expected": "区分排队/执行/发布/观察",
+      "scope": "证据复核"
+    },
+    {
+      "id": "N07",
+      "dimension": "计时通知",
+      "journey": "计时前后台/保存失败/恢复完整UI",
+      "method": "设备时钟/状态连续原始记录",
+      "expected": "区分排队/执行/发布/观察",
+      "scope": "证据复核"
+    },
+    {
+      "id": "R01",
+      "dimension": "记录报告",
+      "journey": "错题快照/订正独立与复测规则",
+      "method": "源码+既有规则XML",
+      "expected": "独立存订正且正确去重",
+      "scope": "既有JVM/源码"
+    },
+    {
+      "id": "R02",
+      "dimension": "记录报告",
+      "journey": "报告具体下一步与数字理解",
+      "method": "学习者完整任务观察",
+      "expected": "知道为什么学/怎么学/何谓掌握",
+      "scope": "证据复核"
+    },
+    {
+      "id": "A01",
+      "dimension": "AI/OCR",
+      "journey": "既有AI测试的假模型边界",
+      "method": "测试注入源码检查",
+      "expected": "明确测试来源与可证明层次",
+      "scope": "测试来源检查"
+    },
+    {
+      "id": "A02",
+      "dimension": "AI/OCR",
+      "journey": "真实模型建议与教学质量",
+      "method": "真实服务质量评测",
+      "expected": "有预算/授权及逐项判定",
+      "scope": "证据复核"
+    },
+    {
+      "id": "A03",
+      "dimension": "AI/OCR",
+      "journey": "真实OCR印刷/公式/表格/手写/低质",
+      "method": "固定图片集准确率",
+      "expected": "分层母体与字词公式判定",
+      "scope": "证据复核"
+    },
+    {
+      "id": "A04",
+      "dimension": "AI/OCR",
+      "journey": "不可信输出/跨域/撤回冲突组合",
+      "method": "假模型真实执行层组合",
+      "expected": "不能越授权、重复执行与冲突可解释",
+      "scope": "证据复核"
+    },
+    {
+      "id": "A05",
+      "dimension": "AI/OCR",
+      "journey": "超时/重试/取消/删聊天/在飞恢复",
+      "method": "客户端与服务端分层记录",
+      "expected": "UI承诺与服务端计费一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "M01",
+      "dimension": "资料",
+      "journey": "小中近上限容量参数",
+      "method": "JSON参数+生产测试源码",
+      "expected": "每份/总量/字符同时合法",
+      "scope": "验收合成参数"
+    },
+    {
+      "id": "M02",
+      "dimension": "资料",
+      "journey": "容量拒绝与保存夹具",
+      "method": "既有seed instrument",
+      "expected": "合法档案与拒绝用例终态通过",
+      "scope": "验收历史/包未绑定"
+    },
+    {
+      "id": "M03",
+      "dimension": "资料",
+      "journey": "损坏/重复/中文文件名/文件删除重试",
+      "method": "完整导入恢复组合",
+      "expected": "拒绝失败不损伤原数据",
+      "scope": "证据复核"
+    },
+    {
+      "id": "M04",
+      "dimension": "资料",
+      "journey": "历史PDF设备渲染/打印路径",
+      "method": "PrintPdf instrument",
+      "expected": "历史1例/API有终态",
+      "scope": "历史round4"
+    },
+    {
+      "id": "M05",
+      "dimension": "资料",
+      "journey": "PDF全部页/长标题/公式/真实裁切",
+      "method": "逐页渲染与打印检视",
+      "expected": "各页无遗漏/遮挡/裁切",
+      "scope": "证据复核"
+    },
+    {
+      "id": "B01",
+      "dimension": "数据恢复",
+      "journey": "历史近上限备份组合系列30失败",
+      "method": "原始失败断言",
+      "expected": "30次正式样本无失败",
+      "scope": "验收历史失败"
+    },
+    {
+      "id": "B02",
+      "dimension": "数据恢复",
+      "journey": "现存API33/36备份系列",
+      "method": "逐行重算JSON",
+      "expected": "每组30正式成功且结果留存",
+      "scope": "现存验收原始系列"
+    },
+    {
+      "id": "B03",
+      "dimension": "数据恢复",
+      "journey": "每次恢复全部数据/附件身份",
+      "method": "摘要与逐对象读回",
+      "expected": "所有身份和字节一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "B04",
+      "dimension": "数据恢复",
+      "journey": "坏包/缺项/中断/版本兼容组合",
+      "method": "数据契约+动态读回",
+      "expected": "错误不破坏原数据，重试一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "U01",
+      "dimension": "交互无障碍",
+      "journey": "实际声明的功能入口库存",
+      "method": "读取导航声明",
+      "expected": "4主导航/入口可定位",
+      "scope": "证据复核"
+    },
+    {
+      "id": "U02",
+      "dimension": "交互无障碍",
+      "journey": "首次可发现性/空态/错误保存提示",
+      "method": "学习者观察",
+      "expected": "状态可懂且能完成任务",
+      "scope": "证据复核"
+    },
+    {
+      "id": "U03",
+      "dimension": "交互无障碍",
+      "journey": "小屏/大字/横竖屏/键盘/深色",
+      "method": "当前APK完整界面流程",
+      "expected": "无可观察阻断",
+      "scope": "证据复核"
+    },
+    {
+      "id": "U04",
+      "dimension": "交互无障碍",
+      "journey": "TalkBack完整作答与恢复",
+      "method": "朗读/焦点/操作轨迹",
+      "expected": "完整旅程独立完成",
+      "scope": "证据复核"
+    },
+    {
+      "id": "P01",
+      "dimension": "性能",
+      "journey": "三档冷启动系列",
+      "method": "各33行最近秩",
+      "expected": "每档30正式计数完整",
+      "scope": "现存验收系列"
+    },
+    {
+      "id": "P02",
+      "dimension": "性能",
+      "journey": "三档仓库搜索系列",
+      "method": "各33行最近秩",
+      "expected": "每档30正式且命中数正确",
+      "scope": "现存验收系列"
+    },
+    {
+      "id": "P03",
+      "dimension": "性能",
+      "journey": "真实UI搜索测试",
+      "method": "原始错误日志",
+      "expected": "UI测量正常启动",
+      "scope": "证据复核"
+    },
+    {
+      "id": "P04",
+      "dimension": "性能",
+      "journey": "保存至ViewModel状态",
+      "method": "逐行复算",
+      "expected": "30正式状态可见",
+      "scope": "现存验收系列"
+    },
+    {
+      "id": "P05",
+      "dimension": "性能",
+      "journey": "API33近上限备份总流程",
+      "method": "逐行复算",
+      "expected": "30正式样本成功",
+      "scope": "现存验收系列"
+    },
+    {
+      "id": "P06",
+      "dimension": "性能",
+      "journey": "API36近上限备份总流程",
+      "method": "逐行复算",
+      "expected": "30正式样本成功",
+      "scope": "现存验收系列"
+    },
+    {
+      "id": "P07",
+      "dimension": "性能",
+      "journey": "页面切换/长聊天/PDF/排程UI耗时",
+      "method": "30次正式样本",
+      "expected": "各场景独立起止/失败/分位",
+      "scope": "证据复核"
+    },
+    {
+      "id": "P08",
+      "dimension": "性能",
+      "journey": "备份内存采样口径",
+      "method": "逐样本最大值",
+      "expected": "Java/Native/PSS分开",
+      "scope": "现存验收系列"
+    },
+    {
+      "id": "P09",
+      "dimension": "性能",
+      "journey": "所有历史失败逐样本保全",
+      "method": "失败日志与现JSON对照",
+      "expected": "失败耗时/异常/预热完整可重算",
+      "scope": "证据复核"
+    },
+    {
+      "id": "Q01",
+      "dimension": "隐私工程",
+      "journey": "manifest保护声明",
+      "method": "源码静态检查",
+      "expected": "备份/Provider边界明确",
+      "scope": "源码事实"
+    },
+    {
+      "id": "Q02",
+      "dimension": "隐私工程",
+      "journey": "日志/网络/密钥/删除/取消承诺",
+      "method": "合成数据动态取证",
+      "expected": "实际上传/删除边界与承诺一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "Q03",
+      "dimension": "隐私工程",
+      "journey": "访问私人档案/攻击外部服务",
+      "method": "范围判断",
+      "expected": "遵守本机合成数据授权",
+      "scope": "证据复核"
+    },
+    {
+      "id": "E01",
+      "dimension": "隐私工程",
+      "journey": "现存JVM与编译类差集",
+      "method": "XML逐case+class ID集合",
+      "expected": "读取数等于期望且失败不漏",
+      "scope": "磁盘既有结果"
+    },
+    {
+      "id": "E02",
+      "dimension": "隐私工程",
+      "journey": "现存lint",
+      "method": "XML逐issue",
+      "expected": "计数完整",
+      "scope": "磁盘既有结果"
+    },
+    {
+      "id": "E03",
+      "dimension": "隐私工程",
+      "journey": "历史22/API设备证据",
+      "method": "12文件逐终态复算",
+      "expected": "每API22例结果完整",
+      "scope": "历史round4"
+    },
+    {
+      "id": "E04",
+      "dimension": "隐私工程",
+      "journey": "交接性能数字匹配",
+      "method": "原始JSON最近秩",
+      "expected": "交接与现存原始一致",
+      "scope": "证据复核"
+    },
+    {
+      "id": "E05",
+      "dimension": "隐私工程",
+      "journey": "升级附件逐字节承诺的断言强度",
+      "method": "测试源码审阅",
+      "expected": "比较字节或独立摘要",
+      "scope": "证据复核"
+    },
+    {
+      "id": "E06",
+      "dimension": "隐私工程",
+      "journey": "完整测评已完成/事前计划标签",
+      "method": "检查本轮开工现场",
+      "expected": "原始测评计划和完整结果存在",
+      "scope": "证据复核"
+    }
+  ],
+  "dataset": "仅本地既有合成档案、源码和原始结果；不创建新的产品测试样本",
+  "original_product_plan_available": false
+}

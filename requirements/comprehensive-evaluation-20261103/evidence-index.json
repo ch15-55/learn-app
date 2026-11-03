@@ -1,0 +1,1842 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-03",
+  "root": "F:/学习app",
+  "policy": "仅上传索引/摘要/脱敏结论；原始证据留本地。present不等于产品通过；定位结合coverage/findings读取。",
+  "files": [
+    {
+      "id": "E001",
+      "path": "app/src/main/assets/horizon_task_quizzes.json",
+      "bytes": 5215149,
+      "sha256": "84ed6df2cf6f14230be1e5da05c9abec7c5652030db3215a379f5b9bc9901371",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E002",
+      "path": "app/src/main/assets/task_quizzes.json",
+      "bytes": 2669315,
+      "sha256": "a5f1f5b5be7b15200ebb8312f23a9cb457518e53eaf21e48c469b2e0247623ec",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E003",
+      "path": "build/reliability-20261031/quiz-scope.json",
+      "bytes": 392132,
+      "sha256": "44ce419a003a4a4d85a4c82a795549a4b8b2490eea7fc76318cc2d788a7912d6",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E004",
+      "path": "app/build/quiz-volume-coverage-20261024/gap.json",
+      "bytes": 30802,
+      "sha256": "60150b3f851fba77f9e8d279ec346dd3de7b7334fdd17b056afde0b06437f6d6",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E005",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AuditFix20261102Test.xml",
+      "bytes": 3022,
+      "sha256": "57afeeb53715b1be644adf96e3de2df2369b3949c7a0d44051b591ca0edf8cfb",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E006",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AuditFix20261102RulesTest.xml",
+      "bytes": 3595,
+      "sha256": "e5c6e83c48a080dc05bdee5aab980ef0b09c0fe496c57295ba9c9a6e45592d4c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E007",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AuditFix20261102Round2Test.xml",
+      "bytes": 4052,
+      "sha256": "2198d95c65cf164833649df2625e001f90a6dac7d993d4d5adbaafcc170bda40",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E008",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.TaskScopeQuizTest.xml",
+      "bytes": 1461,
+      "sha256": "88794b94d0388d1f84578216f6dfe93f2b0471658e4b12e5d5b67bd6037d1e4a",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E009",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.QuizIdentityTest.xml",
+      "bytes": 1480,
+      "sha256": "90730ddc634d84b808e4095e3a5045de1667c4611d3d1c58d3ee1cc38c687975",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E010",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.QuizCompositionScanTest.xml",
+      "bytes": 607,
+      "sha256": "03218e857d9686103f564c9a9a0dc8540c1bfe8b4e2dad768c2976ac05e68677",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E011",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.QuizVolumeCoverageTest.xml",
+      "bytes": 4873,
+      "sha256": "9c84a0ab5ef10044f300d72089af55e10b7e5bb9b08eb96bd64caa2125f2ce2e",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E012",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.RecentWeekQuizCoverageTest.xml",
+      "bytes": 591,
+      "sha256": "7d6baa7da8999781785b66e77d10ee4b3b3cc81b106bfd58d1b89ce181cc429c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E013",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.QuizScopeStabilityTest.xml",
+      "bytes": 1684,
+      "sha256": "a52102ae8c6a82c7b598033124171a189396911f248cd741333e95a68bef91c5",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E014",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.QuizRetryLoopTest.xml",
+      "bytes": 2347,
+      "sha256": "b54a61b343a83f645cfbdcc226a2a2a6ed6d41e2a81e1ff01484df69c3f3a4fc",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E015",
+      "path": "app/src/main/java/cn/yanxu/study/engine/Planner.kt",
+      "bytes": 14147,
+      "sha256": "09961c26cceeb870c0fbdbdd41dcc8e372d98f8002b5a36849f8a744ed881488",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E016",
+      "path": "app/src/main/java/cn/yanxu/study/engine/ReportStats.kt",
+      "bytes": 5067,
+      "sha256": "99a2db275c6ada8e988e5a8abe1ee6ee90b4ac37a465921750e2ae9f7f6044d4",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E017",
+      "path": "app/src/main/java/cn/yanxu/study/engine/TaskQuiz.kt",
+      "bytes": 7812,
+      "sha256": "78bf678fbcfad80019626dcab3d1a7dafa836f1fc1b480b0b525c951571a2fd8",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E018",
+      "path": "app/src/main/java/cn/yanxu/study/engine/HorizonQuizzes.kt",
+      "bytes": 3121,
+      "sha256": "991aea8ae9d8bbdb2d085ca01e2a6e0aa6d688df62d39559381725957c7288f3",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E019",
+      "path": "app/src/main/java/cn/yanxu/study/engine/FoundationHorizon.kt",
+      "bytes": 118966,
+      "sha256": "2fa34206147abb6efda58bdcd475cb3508e7f69f9ff0525fcf67521e789e37d3",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E020",
+      "path": "app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt",
+      "bytes": 46126,
+      "sha256": "4c9b2877bba1765854d2c1b6567cd624a6e80614ca475bff19be9b579ff7b99c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E021",
+      "path": "app/src/main/java/cn/yanxu/study/ui/TaskQuizPanel.kt",
+      "bytes": 31797,
+      "sha256": "7c2fc37fc01bd542f852e3bf8741a3f7c6594595792acb8ee8cf6d7d8e358a38",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E022",
+      "path": "app/src/test/java/cn/yanxu/study/engine/RecentWeekQuizCoverageTest.kt",
+      "bytes": 2572,
+      "sha256": "478a745e2c1f948df3fec4042d1d8866091aebe57352bbee2494f545b1e8b26f",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E023",
+      "path": "app/src/test/java/cn/yanxu/study/engine/QuizVolumeCoverageTest.kt",
+      "bytes": 26761,
+      "sha256": "329457d47669cbb26236853db36b8b19a9995e96e7e558e2880163de5087e423",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E024",
+      "path": "tools/audit_h6_quizzes.py",
+      "bytes": 5838,
+      "sha256": "4c0969b0f0e2230fd00c4cd2c85a258e2a82c92650117ffc45c76e1a56f89516",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E025",
+      "path": "build/acceptance-20261102/v06-cold-start-small.json",
+      "bytes": 26350,
+      "sha256": "623b1b20bd378345f03d635cb903efa8ec8c76c2a39632b9da38d2c3bffc5a0b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E026",
+      "path": "build/acceptance-20261102/v06-cold-start-medium.json",
+      "bytes": 26039,
+      "sha256": "74cb5ca69a5a6b056e7e7b1d98a1e4131e74c21281a7bdcc7b73586576ca2f9a",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E027",
+      "path": "build/acceptance-20261102/v06-cold-start-nearLimit.json",
+      "bytes": 25982,
+      "sha256": "fa9aa9b3df68e0decc315bcd6a79ee4621db71e98f6cec84748aa4f82776a08d",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E028",
+      "path": "build/acceptance-20261102/v06-search-small.json",
+      "bytes": 5608,
+      "sha256": "29f78c6954f37a4c302c5b1004a792dd0f77c3f90bb8a0eecd499d7f7f4e491c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E029",
+      "path": "build/acceptance-20261102/v06-search-medium.json",
+      "bytes": 5679,
+      "sha256": "5cd1609979851c623c67e078ec5554e00f1dca224cded63c54a124f560510054",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E030",
+      "path": "build/acceptance-20261102/v06-search-nearLimit.json",
+      "bytes": 5816,
+      "sha256": "f7c02cf1c8dfc09cece79df4c243747b29edceff5a0cbae4e83f8304fbc13f8f",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E031",
+      "path": "build/acceptance-20261102/v06-save-refresh-nearLimit.json",
+      "bytes": 4633,
+      "sha256": "d1e1d18f42909c75ab5c8a1a8ebab30d74bcdf2f30f295b2de7a4f5a80a04fe9",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E032",
+      "path": "build/acceptance-20261102/v06-backup-restore-nearLimit.json",
+      "bytes": 10667,
+      "sha256": "8152b3e7b3bbee1d9eeb2159732b9a2c24d443f7f8e7c0f9fa5004d66455e92a",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E033",
+      "path": "build/acceptance-20261102/v06-backup-restore-nearLimit-api36.json",
+      "bytes": 10868,
+      "sha256": "6e5e2a677a32ef871335f69cfecbb3ce34be7c2a08e40e10c7743295fd225256",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E034",
+      "path": "build/acceptance-20261102/fixture-small.json",
+      "bytes": 563,
+      "sha256": "bd958f893fd44689e8d25e70f2f03025e80a47826388ab3fd816a1200e85b624",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E035",
+      "path": "build/acceptance-20261102/fixture-medium.json",
+      "bytes": 575,
+      "sha256": "37447ae4362c31589d96bb32bb1bc97e8e5ed8b0df4c0ae4ecbcfd304e40d9f6",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E036",
+      "path": "build/acceptance-20261102/fixture-nearLimit.json",
+      "bytes": 591,
+      "sha256": "41886f1058f1bc0393a3e49d1e93f303805d88bd7f2158872ae90624e3da0543",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E037",
+      "path": "build/acceptance-20261102/fixture-nearLimit-api36.json",
+      "bytes": 591,
+      "sha256": "df54f7745f5ed24b98f43d7d7dbe072c5d5db07c0bb47a7daef2ea164ae38a4d",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E038",
+      "path": "build/acceptance-20261102/a18-api33-final1.txt",
+      "bytes": 5684,
+      "sha256": "41de70d0d0e0fea66799455e49d46c649838e95061ce22d5624130ea56dda110",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E039",
+      "path": "build/acceptance-20261102/a18-api33-final2-logcat.txt",
+      "bytes": 9768,
+      "sha256": "9ec75f68e1a8ab2e1a500e4d4e1671468ef0adba25d39fdb7ba51f9c011187f1",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E040",
+      "path": "build/acceptance-20261102/a18-api33-final2.txt",
+      "bytes": 2234,
+      "sha256": "47e171a19607ec40f9647a694d276e36c3d5d0a6a78bcd02c3cfe31368dff11e",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E041",
+      "path": "build/acceptance-20261102/a18-api33-final3.txt",
+      "bytes": 2234,
+      "sha256": "da946e0697c361de1228579255ab61474ece0d5d25efa9e2d193dfed4074ccaa",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E042",
+      "path": "build/acceptance-20261102/a18-api33-final4.txt",
+      "bytes": 2234,
+      "sha256": "e51476f5ff45a0bdffb184d8e4e73cb0e544d00435b5ea0ac6a3c4d3bb46104d",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E043",
+      "path": "build/acceptance-20261102/a18-api33-trial.txt",
+      "bytes": 359796,
+      "sha256": "6fb5cbd0c3ce0e447232fbfb83871cf37be86c83c900b9d0366fca5a67c608fd",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E044",
+      "path": "build/acceptance-20261102/a18-api33-trial2.txt",
+      "bytes": 13188,
+      "sha256": "e46e725a39cb06b68562b168622dba0b106e5781c1adaae17abdfa642424c1df",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E045",
+      "path": "build/acceptance-20261102/a18-api36-final.txt",
+      "bytes": 2234,
+      "sha256": "da248fe071665ce302dcb09a36e1f6265df1700daa80fb485daf07ba7fcaf85b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E046",
+      "path": "build/acceptance-20261102/a18-full-debug2.txt",
+      "bytes": 12439,
+      "sha256": "20b7951b890eacf5165793f19014600b8a7c2dcb0546d6487a421913a6940c56",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E047",
+      "path": "build/acceptance-20261102/a18-fullHorizonMultiDayKeepsExamAllowanceAndProtectedWork-debug.txt",
+      "bytes": 12067,
+      "sha256": "51e37948cc9a8340aa4a3466c3487452ee77810353576879c128abbd53e8b1bf",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E048",
+      "path": "build/acceptance-20261102/a18-liveReflowProtectsReviewWrongWorkAndReservedSlots-debug.txt",
+      "bytes": 4312,
+      "sha256": "0e24bc8e32c47aae5e89268a98d82cf2e6f6f69c9d6e22dbd34f4c600646983c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E049",
+      "path": "build/acceptance-20261102/v06-backup-near-api36.txt",
+      "bytes": 802,
+      "sha256": "6a860cc1935aa597d4b3185fb5f0e6976a3780d9254da5a933ef99459c026adc",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E050",
+      "path": "build/acceptance-20261102/v06-backup-near-final.txt",
+      "bytes": 383,
+      "sha256": "1a1d2f09ea9cea8d0aae5c0e0a731053b38161cac78de2f52e95914599207d1b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E051",
+      "path": "build/acceptance-20261102/v06-backup-near.txt",
+      "bytes": 4268,
+      "sha256": "10944c19a966d1091bd5437f851c92ac8d9be92e214bc7761de1316274785b0c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E052",
+      "path": "build/acceptance-20261102/v06-backup-near2.txt",
+      "bytes": 801,
+      "sha256": "d48710aa18411882705c52caa9ecdd33b5c22bae86c1e7a0346f84a0a7164fd1",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E053",
+      "path": "build/acceptance-20261102/v06-save-near.txt",
+      "bytes": 798,
+      "sha256": "d5113f100ff81ab424bf78e57df9b35a721aa05a65fc37875dcc54489ca7c5a6",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E054",
+      "path": "build/acceptance-20261102/v06-search-medium.txt",
+      "bytes": 786,
+      "sha256": "9364cfe5af8bbdc6e36d52d208aba160c7d59ade93c6976d32a7380414d9d4fd",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E055",
+      "path": "build/acceptance-20261102/v06-search-near-final.txt",
+      "bytes": 787,
+      "sha256": "bc1648e784bbf5a1c525470b21c8ea3a5663b9374e8079052fef4bf1161055f8",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E056",
+      "path": "build/acceptance-20261102/v06-search-near.txt",
+      "bytes": 787,
+      "sha256": "7720f0b9a94d501d658e8d5394980846a685e923e547ceee66a2e563144b563e",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E057",
+      "path": "build/acceptance-20261102/v06-search-small.txt",
+      "bytes": 786,
+      "sha256": "9a96857e981c11d6e004215a6020b8bf50bd624b87d3ebebbf299e3f1b37a4cd",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E058",
+      "path": "build/acceptance-20261102/v06-seed-medium.txt",
+      "bytes": 769,
+      "sha256": "85b49a70a21ea901ae2e41fee7d12b03bfc225f4c3dcc47180fcb10152462840",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E059",
+      "path": "build/acceptance-20261102/v06-seed-near-api36.txt",
+      "bytes": 775,
+      "sha256": "b4eeb279126e94846d19cf3da709f77556258af381f8480c3d84dbacba940bf8",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E060",
+      "path": "build/acceptance-20261102/v06-seed-near-final.txt",
+      "bytes": 774,
+      "sha256": "95b005a2d689984fdec20f3437aa70a5e51003547df66b01212f017f48131ab8",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E061",
+      "path": "build/acceptance-20261102/v06-seed-near.txt",
+      "bytes": 4678,
+      "sha256": "c2502db7b0110560b3ec09cf1dc87fdf5aa733705ac4ca6b320527f24287bca0",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E062",
+      "path": "build/acceptance-20261102/v06-seed-near2.txt",
+      "bytes": 775,
+      "sha256": "c0bde8fe053261c3b416c893bf1f36b998ea2bfd5cb2b2d47b102617a2e2f0a5",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E063",
+      "path": "build/acceptance-20261102/v06-seed-small.txt",
+      "bytes": 766,
+      "sha256": "31df79aee975f9a00cd284117ef4b189800d706269a9ac7b58c64c12efea0cc3",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E064",
+      "path": "build/acceptance-20261102/v06-ui-search-near.txt",
+      "bytes": 17184,
+      "sha256": "d7d2d25596024ed15cb68034266a1508b54d152397e4f7f54f7b5451112453e3",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E065",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.A39CapacityContractTest.xml",
+      "bytes": 1295,
+      "sha256": "975bfe25d5f8c8f507a2df2e343d8c63062eca22143fc9de00c24b80f3b3661e",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E066",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.AiChatContextTest.xml",
+      "bytes": 1108,
+      "sha256": "07bd8018b625a0aa3e86ced691448289367075bb7b478a4e0911eea6a1e754bf",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E067",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.AiConnectionAndChatTest.xml",
+      "bytes": 970,
+      "sha256": "e3222fc2aaff53386de52a4bd7d3bf1e94fb5380b855707649ee237a3a14ecfe",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E068",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.AiImageFlowTest.xml",
+      "bytes": 2611,
+      "sha256": "ffcac45624235282bc0e5d361f00d429f2fc027a6dd214466b640947833e056c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E069",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.AiLegacyLogParseTest.xml",
+      "bytes": 438,
+      "sha256": "e94324b2b46a8be87543f4d3cb86bf062c2901b51bf1495a7614ff2ac945a1c4",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E070",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.AiLocalDataTest.xml",
+      "bytes": 1878,
+      "sha256": "3331870d62ef5374475b586f7cc1a4bad4dad82f453b2b792a78b18435cba985",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E071",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.AiProtocolTest.xml",
+      "bytes": 1938,
+      "sha256": "15c3cbc31805511874d49faf49ca01f3c377f8ff758c0c4c251d63999678054b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E072",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.AiScopeTest.xml",
+      "bytes": 2472,
+      "sha256": "03f8cb79b9997117f6026113940b8045258b32c98178c5219701ffd93deeb939",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E073",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.AiUndoBasisTest.xml",
+      "bytes": 536,
+      "sha256": "bc662c7a97cbd6a0428ebd792546cc93e0fbceaefddcb4f15120a025072c658c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E074",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.AvailabilityTemplateTest.xml",
+      "bytes": 1512,
+      "sha256": "8c479f1af77a6ccdc44c5a1c89e1710ffee9ed21e558b2b7363056c790a60fb3",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E075",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.BackupAttachmentsTest.xml",
+      "bytes": 615,
+      "sha256": "fdd40a2a83d67488feae6795cd3836ffb2d0903ef011e68075c0f53518ba3b14",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E076",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.BackupLimitsTest.xml",
+      "bytes": 1171,
+      "sha256": "da8d07ea397255fa4bca363c1ec1cb8a61f84a095703a6558650a9177da11c01",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E077",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.BackupRetentionTest.xml",
+      "bytes": 603,
+      "sha256": "e7004d3438f639f9a51ea5d826171b98e1dd52e9e4b9656f0a2aa185e214af8b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E078",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.BackupSafetyPolicyTest.xml",
+      "bytes": 1413,
+      "sha256": "b1733b7a2874d4558e76309a55fee7e58473dac2ec70288b5f6408008539d979",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E079",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.BackupSafetyRulesTest.xml",
+      "bytes": 761,
+      "sha256": "f7ccd5ffb46a7f300e99e660f7cb90f71b6d10d8f3528dbc445b6b01092131e4",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E080",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.ChatCapacityTest.xml",
+      "bytes": 945,
+      "sha256": "f33e3fc8737620c0d304ac4c15d5b05e560ee38ec40b6de1cf1bfa21c2d1c410",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E081",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.DataRulesTest.xml",
+      "bytes": 3200,
+      "sha256": "a7170a4c30c27827c80467d91dbaefc39999d6f5419d52740d9d355e377efddb",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E082",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.ParallelAiBoundaryAuditTest.xml",
+      "bytes": 1966,
+      "sha256": "a83cecba8b63bbb6f238a1968da879b1fac0badb7af97882345f772ab25b969e",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E083",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.QuizDraftRefreshTest.xml",
+      "bytes": 677,
+      "sha256": "0fa5fdcbcb3807d98091f9d40223c6ab0d0155dfaf337c9a87f20dc0411da167",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E084",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.QuizEntryTest.xml",
+      "bytes": 671,
+      "sha256": "e7caa63449ea653d57de9cb0c545d40fe633547534fba791ce8645d13cbd275c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E085",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.SavedReviewFilterCompatTest.xml",
+      "bytes": 1352,
+      "sha256": "941998bad9072c7f29085840b901b789ce3708d9079ae4e37b42f1166f3f094d",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E086",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.data.ScheduleBoundaryTest.xml",
+      "bytes": 878,
+      "sha256": "4840330df542390520a457cb2d150e5439390a51cdb826a57a18276b77afce9b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E087",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AcademicCalendarTest.xml",
+      "bytes": 883,
+      "sha256": "fe0a5bc4b52486fe94beb82199e33a3540195b667585411823428c98b94cc2f8",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E088",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.Acceptance172RegressionTest.xml",
+      "bytes": 1733,
+      "sha256": "3003adc4a375afa1b943847e8b266bd40c8e3a4ebdcf845add44374d8947664c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E089",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.Acceptance202TimetableTest.xml",
+      "bytes": 1033,
+      "sha256": "6bc02397fc918e974b49f8981d018e664b2aa3327c0f5300f1acaba5d3f6cf91",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E090",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.Acceptance202WireTest.xml",
+      "bytes": 874,
+      "sha256": "67efb11d629fdc9caa1678eb1f06a8b76b9751e4af1ac2099f3e6c6951216b17",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E091",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AiOcrTest.xml",
+      "bytes": 932,
+      "sha256": "ef082676ac277103c206c3900f5bf075d261389c3034d20373b4f1569083878b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E092",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AiSplitTest.xml",
+      "bytes": 1292,
+      "sha256": "d327a1f1850e2e38cac1e649ae6c28cf1dcc904770219677a315815c7e2fa29b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E093",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AiWireTest.xml",
+      "bytes": 2451,
+      "sha256": "c2e6003664f64e0ec6426d9e9710b2510fda9820605e3dc6f434628ed71cc449",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E094",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AppliedQuizMediumPlusTest.xml",
+      "bytes": 749,
+      "sha256": "2d4d21c030177f741f59e18170d39dc65ca8db3f426e1517f6553920e3ebf078",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E095",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AppReliability1714Test.xml",
+      "bytes": 1183,
+      "sha256": "4c2513bf740b2ff54599bb3952497bbecc130ea708b364cab399c2d9dfc305a1",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E096",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AppReliability1715Test.xml",
+      "bytes": 483,
+      "sha256": "7d7cc3a37d8b372000ab5de349b79b99500b792dc7048f2be526bf8eab4cab98",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E097",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AppReliability1716Test.xml",
+      "bytes": 465,
+      "sha256": "937ff3262fab0bc03de9ec46b1bb19c97f065a890e70c5cd8919d3c5477e6885",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E098",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AuditFix20261102Round3Test.xml",
+      "bytes": 3016,
+      "sha256": "8e04ec043d3423125e1bd641c90949138dbf8cf6bb842226ef6a33312deb8262",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E099",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.AuditFix20261102Round4Test.xml",
+      "bytes": 884,
+      "sha256": "5d1a4384ab3e442ece45d0ec834416c20e046a07b06eecd619361ebd3d94d1de",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E100",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.BlockedTimeTest.xml",
+      "bytes": 742,
+      "sha256": "4999640bde70a5a87b69f76e01710debfe9be1ceba7f29981944167438d39c5d",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E101",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.BlockProtectionTest.xml",
+      "bytes": 730,
+      "sha256": "7b70d4f3531845ddde705fe372be24e0cbb0c676f1188b6c0f861b67ee1c2598",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E102",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.BookTocTest.xml",
+      "bytes": 838,
+      "sha256": "581564e065cb580518340a6503f6ef06eedee594c6fc1deec27bb4796b43f5bb",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E103",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.CppTraceTest.xml",
+      "bytes": 1169,
+      "sha256": "ed7413a01c3d8ed0cd9f1dee55294dfdf8a6be6cc7bb62f1e9672b5528a3e969",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E104",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.CropSplitTest.xml",
+      "bytes": 1146,
+      "sha256": "079ebbd6a202173a4d2a698a8e1bd78b618d8b47db9e89f2099e6c8dc6081590",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E105",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.DailyScheduleTest.xml",
+      "bytes": 1947,
+      "sha256": "72b51df299e39025de6cce6031988a65ca94714134c226a9ce0bae0207a31e57",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E106",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.Deep1711RulesTest.xml",
+      "bytes": 1823,
+      "sha256": "33a39ee08ee4565cf831ef87972ade66157c02ff47b642302e2b3a6ffa8321a6",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E107",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.EngineHelpersTest.xml",
+      "bytes": 1138,
+      "sha256": "d5a5cb00b32006747ca6e2a0409d854f4cdeb545c4d64e023e7c9fc957336872",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E108",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.EnglishScopeRecordTest.xml",
+      "bytes": 1544,
+      "sha256": "da6673d65ac12acfb93fcf97d6c8593f96312a3fdc5ec19fccce8fc2080f55df",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E109",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.Evidence1713RulesTest.xml",
+      "bytes": 2806,
+      "sha256": "3e53d9228c84783f9a2977f156b80febb74b4c19bfee0c880717a322a53836bb",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E110",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ExamBasketTest.xml",
+      "bytes": 835,
+      "sha256": "4e38f37ea8c1776b74ec3a0e99c29a5cb328f870b43d226d239fdc8a252c2198",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E111",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ExamWeekTest.xml",
+      "bytes": 951,
+      "sha256": "76001a94be32bf6fcf4bd5f5c7446b62ed565643dcaeb88fce2ba946e3a6102a",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E112",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ExplainTest.xml",
+      "bytes": 689,
+      "sha256": "facf170f3fd54fdd87ee704379683fdd95f77744c65be380f281ddb0fd47a182",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E113",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.FollowUpTest.xml",
+      "bytes": 1095,
+      "sha256": "940f21d24dd47ecce41afdbbb50be174e80becc1852831ceb41a89cf02a845f5",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E114",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.FormulaReferenceTest.xml",
+      "bytes": 967,
+      "sha256": "1a24f040e3d3bade3c63d0197fc1d6ef398d0cb9ecc51ca383b0a9b6462f6563",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E115",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.FoundationHorizonTest.xml",
+      "bytes": 4757,
+      "sha256": "d0dfe00a916ce4fdaef762e002fa9c9415d098191d790643a3bdd44c2c5e97ce",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E116",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.FoundationUnitClassificationTest.xml",
+      "bytes": 2003,
+      "sha256": "caa49982e6d45d30e0d09537dc1debb20939e0cf9f53ea065cbccfae4e1f3c07",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E117",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.GentlePlannerTest.xml",
+      "bytes": 1587,
+      "sha256": "cbf9eb1a6ebf4c0832373e634b9180bf519fccb8ee22c84d7ddaf660a0babf61",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E118",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.GuessMarkerTest.xml",
+      "bytes": 820,
+      "sha256": "731968e1ba84afa65de076dc1cc14657c73a86b002c706876db7b0f83979343b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E119",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.HardwareVisualsTest.xml",
+      "bytes": 1119,
+      "sha256": "05448f473ed1f31c369b692a8151bdbe3784f2ae257b32d2d9b50c1138ca4ac0",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E120",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.InsightRulesTest.xml",
+      "bytes": 1459,
+      "sha256": "48b34ea275b88b06f762840090a21348e9b57fbea4a3662800d34e04525b97a0",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E121",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.IntensiveAuditTableTest.xml",
+      "bytes": 2898,
+      "sha256": "5bcbb4d8167f1c26ec95924dadae077e2182c32898744966ecca56772c7084fc",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E122",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.IntensiveDayStructureTest.xml",
+      "bytes": 1590,
+      "sha256": "27fa1286a33dd1b9239ddb630a7f9701ff3e40b88f712e719b37ccf0cd5585a3",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E123",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.IntensiveHorizonTest.xml",
+      "bytes": 1404,
+      "sha256": "adf45fe1e68b174547c819869117af13ca1bfc269b7aaebf260c6e4ba6df2cbf",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E124",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.KeepScopeParsingTest.xml",
+      "bytes": 1222,
+      "sha256": "9eba820cdeab4a5109b09d345c4c3d5a42e998d8c84bb710ac7840a99d31d387",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E125",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.LearningFeaturesTest.xml",
+      "bytes": 2553,
+      "sha256": "d196d669c4d52ccbec4fb6cc439ee010ecafae3f2eaea7db6d9ef2896986d57b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E126",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.LiveScheduleTest.xml",
+      "bytes": 2344,
+      "sha256": "673915062351c389a87eb28800a1a36cdddeb05d682ccd93dfd497ec3426f65c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E127",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.LongBlockRegressionTest.xml",
+      "bytes": 1873,
+      "sha256": "b0ca0dd5552988bcba3cafff8d333c0aad4e5feb4c0af2a471e7d3525c8668b4",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E128",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.MasteryDisplayTest.xml",
+      "bytes": 1303,
+      "sha256": "b872ba0578be04877d24fa10d6605835d896f28182a15ec922aafeabb4dfb933",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E129",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.MaterialSearchTest.xml",
+      "bytes": 1931,
+      "sha256": "f2dc35140eff622e323b0f9a9707d463d557e4f9d358bc29ac016f950ee56e61",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E130",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.MathVisualsTest.xml",
+      "bytes": 1051,
+      "sha256": "1011f7b43cb9ce7f7bf08a5bdd38e5498c7269c84eb850359b2b81c557bc9a48",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E131",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.PaperExamTest.xml",
+      "bytes": 977,
+      "sha256": "627544110c79eeafbd5bcc4bbbbd802b6a6465befbd18392cfdd765f64dfa500",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E132",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.PaperRevisitTest.xml",
+      "bytes": 838,
+      "sha256": "471236482d21cd84c45a682a9749cedece93fa745a02b631fc6f1e9421852cc8",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E133",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.PlannerTest.xml",
+      "bytes": 2826,
+      "sha256": "de08e600af99394f4391ce2443df05ceff58b6d94e1c1b084450105f980b95df",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E134",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.PrintSheetTest.xml",
+      "bytes": 832,
+      "sha256": "4f3c3a2eefadeb521e68930eed58cf9be586d1309bcc2c5ddf7de69efd1983ef",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E135",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.QuizBankMediumPlusTest.xml",
+      "bytes": 1127,
+      "sha256": "291f28e624a9b9f984887084668f449412260c0feee62ad7283ecba1904f1809",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E136",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.QuizDraftCompatTest.xml",
+      "bytes": 819,
+      "sha256": "c00379a5f6a8a0a79a0f74b84ea58c899c003ff46a0f479f3fbc5b3e65e130c0",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E137",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ReadingEvidenceTest.xml",
+      "bytes": 748,
+      "sha256": "6945a66d2666d56f11e4f3de8aa07cf802a7a009c1cfa751fa7dcad7a80f841f",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E138",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.Remediation176RulesTest.xml",
+      "bytes": 1736,
+      "sha256": "f7c57f7fd589689b6d5abbb9c1ad105371c89ac66e95fabcfe536fceb5176540",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E139",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.Remediation177RulesTest.xml",
+      "bytes": 1649,
+      "sha256": "46eff61f26d755e7eb94900e93e6db05df8e07db4b87c7ae47b57652e2fe52b6",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E140",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.Remediation203FeaturesTest.xml",
+      "bytes": 1482,
+      "sha256": "03962a88f230d8eca72fd652d8cf9e0766f0b809f813fc41697f2207f7820264",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E141",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.RemediationTest.xml",
+      "bytes": 1095,
+      "sha256": "2ab2902b39f086d440025437d63f898d95b886ff298d8b9b5701c00a19dd2842",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E142",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ReminderPolicyTest.xml",
+      "bytes": 1392,
+      "sha256": "03cdd761f4ebfe566ee1ad9299a12a6608efbd10e059e22a74859f7dcf9897ba",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E143",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ScheduleBalanceWorkloadTest.xml",
+      "bytes": 9210,
+      "sha256": "11c9d16dadc30503c058c3fea556926e31b51210680713e0b460ef7255f39ae1",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E144",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ScheduleExamFocusTest.xml",
+      "bytes": 2029,
+      "sha256": "848d168fcbbcff13279f1fc1620c5a27258b2885b376c79c1d0adbf7744aa505",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E145",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ScheduleIntegrityTest.xml",
+      "bytes": 855,
+      "sha256": "6eab37fef1f6e011bf51f2a680a5546813e9baf9a18d0b7ef73d4e84045ff5cb",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E146",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.ScheduleR217JunitTest.xml",
+      "bytes": 2013,
+      "sha256": "f457f7e427ae3be0cde84405147b38b96405108d1311dfb8098c6c3d4e5301c3",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E147",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.SecondRemediationTest.xml",
+      "bytes": 1636,
+      "sha256": "a294ca8564261a6b12aee5e55809f0481e6619335cd583cb201672fbacd4e15f",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E148",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.SemesterSwitchTest.xml",
+      "bytes": 695,
+      "sha256": "d53956d6cac8e5e6b5d7e30b0632ca45eb6a871714e2c70744ccc60c0de57a4c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E149",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.SessionClockTest.xml",
+      "bytes": 1054,
+      "sha256": "11d148b172d23c8b6f25f64845507715450e1642b9cd0e644fd589a7b9d9ef1c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E150",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.StartCalibrationTest.xml",
+      "bytes": 898,
+      "sha256": "a4137ab1e4c43703ad7f54b71609cd7b3d8229e20571cefe492137ae719d56eb",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E151",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.StudySessionTest.xml",
+      "bytes": 1147,
+      "sha256": "9e7a0469dd41b1414f7c12485df0faafbcea0bcb2f1b22f5397e9f39fe863942",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E152",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.TaskQuizTest.xml",
+      "bytes": 1000,
+      "sha256": "a77dd5a920a06dabe2a03f1083993d605214e92af55f611da632668e34d87eab",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E153",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.TaskSwapTest.xml",
+      "bytes": 787,
+      "sha256": "a3b8284596158b8a6ad79f265c4aeb743b76a2367141e6d7028164b22a0b3b55",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E154",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.TimerSwitchTest.xml",
+      "bytes": 1105,
+      "sha256": "b5103696c0de703596766347627dc2749f29f93f19a75e8f145c805d6b42dd51",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E155",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.TimetableImportTest.xml",
+      "bytes": 1539,
+      "sha256": "6bdd3eaa3b470cb7b8a3ab0967932555bdfe49da0593bcce2c1bf08770d23756",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E156",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.Usage174UnitTest.xml",
+      "bytes": 928,
+      "sha256": "56009a74dd7e2b2fca4450f10408ad9a088738512090d4c46145de3dded42d22",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E157",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.VocabBookTest.xml",
+      "bytes": 715,
+      "sha256": "147abb3aa5283ccaa755b8da9de14258c8c9693ece548a2e552aa8fcdca810d5",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E158",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.WeekendCoursesTest.xml",
+      "bytes": 2249,
+      "sha256": "8798d15b8adf3b0a4cd9861e7a85dc04a3e0d762ab440cd91e56dbf30c913812",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E159",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.WidgetTodayTest.xml",
+      "bytes": 947,
+      "sha256": "592799926d602847b77190987e1d57f32a185892993b7c86b351b609d3b4b396",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E160",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.WrongBankTest.xml",
+      "bytes": 2728,
+      "sha256": "06081d27b32251c93d1b4dd814a1dd89c9c3cf2931f91a03d0f71d53cd66b22b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E161",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.guard.FocusPolicyTest.xml",
+      "bytes": 910,
+      "sha256": "72403b276d0d1c48e1a67b16b51568affdf26f66ef40deffaa693a80d5884247",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E162",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.SubjectNamesTest.xml",
+      "bytes": 432,
+      "sha256": "3a673a656ce1f111ebebfbce0f9678f673bfe4e286236983ac517a294afeeaa2",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E163",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.ui.AiActionCardEntityTest.xml",
+      "bytes": 1359,
+      "sha256": "9087bf44e9df1b5d7d29fbe3083a6a1b9bc6a1af5c5609af4e8ff1e7e96fb087",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E164",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.ui.EntryRoutesTest.xml",
+      "bytes": 845,
+      "sha256": "d96734c36b74081dccb7b8a76f664237bb38a0db7a1e81a2f61fea2c7522c3bc",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E165",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.ui.PdfReadingLogicTest.xml",
+      "bytes": 2063,
+      "sha256": "fa9a9bcef59fb344f12c0f8c2002aaddfb8a2815d8b867d4f2d23e05262ac46c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E166",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.ui.PlanDensityLabelsTest.xml",
+      "bytes": 847,
+      "sha256": "1f911af33a58093f885c0cfc74478cc8a6c4fc33a9e364fa87a53070b4417497",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E167",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.ui.RestoreCoordinatorTest.xml",
+      "bytes": 1295,
+      "sha256": "02def6ad4cf72b35a6b109f92ca9ccc366d576003b4e3a2334981c819bdfa562",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E168",
+      "path": "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.ui.ScheduleFinishTest.xml",
+      "bytes": 1113,
+      "sha256": "326183a2ab818fe48716a2ab1366eb73d5e0fc6da553fcf3fa644b23318c29aa",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E169",
+      "path": "app/build/reports/lint-results-debug.xml",
+      "bytes": 43348,
+      "sha256": "04dde3dc06ae7bc08d2ba701470c0179607098adebd7bba8aa12bb579100e540",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E170",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5795-A39MaterialCapacityDeviceTest.txt",
+      "bytes": 96,
+      "sha256": "f03e43280e1bf03b0985974adeb0378cb689f5affb36bd00d79ca63ce8ff6a1c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E171",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5795-AuditFix20261102Round2DeviceTest.txt",
+      "bytes": 104,
+      "sha256": "5a60a73473a110c86aedfbe8934375ec4445cea8324974012d06a2d04d0deb1b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E172",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5795-AuditFix20261102Round3ExamWeekDeviceTest.txt",
+      "bytes": 106,
+      "sha256": "89fcf7dea8372cc0658beb660a913bd495cee465aac1223d9a7374ba10383f8a",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E173",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5795-AuditFix20261102Round4ReminderQueueDeviceTest.txt",
+      "bytes": 108,
+      "sha256": "6c0feece28eac4fa7dd9f6dbf2ebeb49a47fe23cd7a5b3fe18cb725f56d069dc",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E174",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5795-PaperExamDeviceTest.txt",
+      "bytes": 86,
+      "sha256": "116370081efc5739cb407a9104970c3299792838b1dc68b15e2276a3cc2dbf82",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E175",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5795-PrintPdfDeviceTest.txt",
+      "bytes": 81,
+      "sha256": "013e1d62f7685503a93bac01d809d67dbebe0a4d71ca8738ef44313b5fbb848a",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E176",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5797-A39MaterialCapacityDeviceTest.txt",
+      "bytes": 96,
+      "sha256": "da9ebdef21886b78d45074cebba32f4bfb84b9a355b55146e1c30a2c0d75abee",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E177",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5797-AuditFix20261102Round2DeviceTest.txt",
+      "bytes": 104,
+      "sha256": "bac94ec1adc7fdd975583fc8433362f49bc528e9277a9f945121820e7c8fb707",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E178",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5797-AuditFix20261102Round3ExamWeekDeviceTest.txt",
+      "bytes": 106,
+      "sha256": "46aa5d2c90bc918be5e4ceec68a5b4d8fe32ffa8bb7bb9b083dc80c9d26e8e0c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E179",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5797-AuditFix20261102Round4ReminderQueueDeviceTest.txt",
+      "bytes": 108,
+      "sha256": "b9b179bb2ce633d7b8733aee8d37fc94a5d1a1b6e45b4759fb34bc45eda4d4c4",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E180",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5797-PaperExamDeviceTest.txt",
+      "bytes": 86,
+      "sha256": "56b5f55919aa5c77a360d0f2428689902730c87ac26191f1ae48868604573254",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E181",
+      "path": "build/audit-fix-20261102/round4/device-127.0.0.1_5797-PrintPdfDeviceTest.txt",
+      "bytes": 80,
+      "sha256": "1ad85e5867b5edfd8f6f4514843283d594b68b38eb17a92dc8a7d32ae36a1b5a",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E182",
+      "path": "build/audit-fix-20261102/round4/after-fix-api36-loop1.txt",
+      "bytes": 104,
+      "sha256": "728b44e3bccce56970509b9c303eb110c401dd7939ac8bbc92f7ee1dcb9dde83",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E183",
+      "path": "build/audit-fix-20261102/round4/after-fix-api36-loop2.txt",
+      "bytes": 104,
+      "sha256": "724502aa394ac8e70e970d6623e648da0d494bfbbd5ee74104491e7a83091146",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E184",
+      "path": "build/audit-fix-20261102/round4/after-fix-api36-loop3.txt",
+      "bytes": 104,
+      "sha256": "26c6ab6eb47a8405f0e134d216bcce51591817694e2d098905c264a20cd5b29c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E185",
+      "path": "build/audit-fix-20261102/round4/after-fix-api36-loop4.txt",
+      "bytes": 104,
+      "sha256": "17ce4c287d603a6916855cfbda8d6b2846e57cf9cea6ffd359fa8db968463b6f",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E186",
+      "path": "build/audit-fix-20261102/round4/after-fix-api36-loop5.txt",
+      "bytes": 104,
+      "sha256": "9e94ada973e612b3a83edf9c69cad2a93df13f8de17e3c8fc1056545420518b7",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E187",
+      "path": "build/audit-fix-20261102/round4/after-fix-api36-loop6.txt",
+      "bytes": 103,
+      "sha256": "c5325ce578e098dbd20a0427745ccf6c96fc94108a3a30f543d12b3fcf4f8ffe",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E188",
+      "path": "build/audit-fix-20261102/round4/after-fix-api36-loop7.txt",
+      "bytes": 104,
+      "sha256": "e5216d4cf259f9e94c0eb972ecd199106eb7b4509bf05b808f4acfdaec6a68a0",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E189",
+      "path": "build/audit-fix-20261102/round4/after-fix-api36-loop8.txt",
+      "bytes": 104,
+      "sha256": "76fa975b39e9941268f481701880f8dc014d3239e92e8ac00f39524b3caec488",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E190",
+      "path": "build/audit-fix-20261102/round4/device-streams/upgrade-127.0.0.1_5795-report.txt",
+      "bytes": 1264,
+      "sha256": "c2faf92e631804d488ec3f2acdce0ccf975b4eda68faa9a6ab47b1e1ea09f084",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E191",
+      "path": "build/audit-fix-20261102/round4/device-streams/upgrade-127.0.0.1_5795-seed.txt",
+      "bytes": 100,
+      "sha256": "ba74b4c2c40e69fc865254f0b3ebb37bddb98f529930b898a7324306194b614a",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E192",
+      "path": "build/audit-fix-20261102/round4/device-streams/upgrade-127.0.0.1_5795-readback.txt",
+      "bytes": 104,
+      "sha256": "da42120f5136624c7b6f336ecf0d4c00bdc3f01ab4491c52fdf95ef4588a5b4d",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E193",
+      "path": "build/audit-fix-20261102/round4/device-streams/upgrade-127.0.0.1_5797-report.txt",
+      "bytes": 1264,
+      "sha256": "4c6d2851f5c409b884e5a6bc0e3a88926d14c41bc855f2273367546aaed2745e",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E194",
+      "path": "build/audit-fix-20261102/round4/device-streams/upgrade-127.0.0.1_5797-seed.txt",
+      "bytes": 100,
+      "sha256": "c1bbe765bb64f45dc9715d71b121b11511ce283f851f0a19956fbc1931b980f4",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E195",
+      "path": "build/audit-fix-20261102/round4/device-streams/upgrade-127.0.0.1_5797-readback.txt",
+      "bytes": 104,
+      "sha256": "da42120f5136624c7b6f336ecf0d4c00bdc3f01ab4491c52fdf95ef4588a5b4d",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E196",
+      "path": "build/acceptance-20261102/a17-duplicate-api33.txt",
+      "bytes": 789,
+      "sha256": "2da07c4ea151c156f362f3dd7e1bf0465676fdb8a82b4ba09fedd9fb226610d3",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E197",
+      "path": "build/acceptance-20261102/a17-prepare-api33-15.txt",
+      "bytes": 764,
+      "sha256": "2e780c66a7d70b7af7a2de9e66358afcca6074fbd986e227d58d1a84482f8592",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E198",
+      "path": "build/acceptance-20261102/a17-prepare-api33-1525.txt",
+      "bytes": 765,
+      "sha256": "f6c206ab29ec3af9d0de8ca48c821ea6490e79e757cc123fb236557e75033283",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E199",
+      "path": "build/acceptance-20261102/a17-prepare-api33-16.txt",
+      "bytes": 765,
+      "sha256": "12ca6208084d7bc5713d9e0e62d047c801ba6803d2217b558b9d823e87e12578",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E200",
+      "path": "build/acceptance-20261102/a17-prepare-api33.txt",
+      "bytes": 10639,
+      "sha256": "0f1517f0c6b5448ad779cd80527962d2828851f077aacf29c97d2fb272daa051",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E201",
+      "path": "build/acceptance-20261102/a17-prepare-api36-16.txt",
+      "bytes": 765,
+      "sha256": "00ca26fb82ad78d5af7d6e3abc81e97b313814a05b0b70a5282c6f43a71a198f",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E202",
+      "path": "build/acceptance-20261102/a17-readback-api33-1501.txt",
+      "bytes": 767,
+      "sha256": "57bf9ff4e8b91ed1543ddc5f56bfaed76dc6b702c00a3326316c1b14435f2494",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E203",
+      "path": "build/acceptance-20261102/a17-readback-api33-postclick.txt",
+      "bytes": 4383,
+      "sha256": "6a2e0fd5f7cafc33d71e67f83673de55b7e15746703b673ba4e0cb853e762938",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E204",
+      "path": "build/acceptance-20261102/a17-readback-api33-postclick2.txt",
+      "bytes": 767,
+      "sha256": "18cf030937eb9b4f23bc28b6ca630249a880f9881c337e5d7f2ec42032eceec9",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E205",
+      "path": "build/acceptance-20261102/a17-readback-api36-1501.txt",
+      "bytes": 7456,
+      "sha256": "aa844657a759e9455a0a255221eb8b91a43dbfa434edcd7322b0785e69bed675",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E206",
+      "path": "build/acceptance-20261102/a17-readback-api36-1508.txt",
+      "bytes": 767,
+      "sha256": "7bddf8e70ff77ee926252c5fae8ff4f41abdf983c10178832e6acf7c4442a454",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E207",
+      "path": "build/acceptance-20261102/a17-notification-ui-api33.xml",
+      "bytes": 35601,
+      "sha256": "b2fa5cde2233c1768ad1671a47bbb02c5c7ab7d38eea5987acf56d2193f6b846",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E208",
+      "path": "app/src/main/java/cn/yanxu/study/ui/EntryRoutes.kt",
+      "bytes": 7771,
+      "sha256": "2b226cfb8eb7d36444236dc94d87b9c80d63ce7f2019a6755089d954d6c0d72b",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E209",
+      "path": "build/comprehensive-evaluation-20261103/root/identity-final.json",
+      "bytes": 39669,
+      "sha256": "b0d594d7fda657962349a07534729ea9d1bba23df477211e732897a92407b116",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E210",
+      "path": "build/comprehensive-evaluation-20261103/root/identity.json",
+      "bytes": 25507,
+      "sha256": "0c2e376013e82dd6f5dc5baf84fce59801ccfaca28794963f476381eb799b927",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": true
+    },
+    {
+      "id": "E211",
+      "path": "requirements/acceptance-20261102/handoff.md",
+      "bytes": 10497,
+      "sha256": "23c63985da0e8a9cd0165ec0a2c2b856de2758bb898bd1483898c798e5f55b1c",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E212",
+      "path": "requirements/audit-fix-20261102/issues.md",
+      "bytes": 57698,
+      "sha256": "1c54c892d34dab627e8e8bb84fde4e6c4b9cc6c012647da2bd4b6dcc5400a143",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E213",
+      "path": "requirements/audit-fix-20261102/handoff.md",
+      "bytes": 14077,
+      "sha256": "36753612d46b9246b6b34a780099d1f8bc9e12e7fd5eef2f59ebab9227369fc4",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E214",
+      "path": "app/src/main/AndroidManifest.xml",
+      "bytes": 3142,
+      "sha256": "fbbed32a08069f26ac3d89c6418b99ba0f5f70b8ed206fea733f3a25a8b025de",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E215",
+      "path": "app/src/androidTest/java/cn/yanxu/study/AuditFix20261102UpgradeDeviceTest.kt",
+      "bytes": 12723,
+      "sha256": "1cde09a644f0a95454e2d722789822e749277e01c21af5dd8654fa02c5fa9986",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E216",
+      "path": "app/src/main/java/cn/yanxu/study/data/BackupManager.kt",
+      "bytes": 48683,
+      "sha256": "6478af014fa34e0457a21ceb2de27fac7d101865bf9912676cd85be962124204",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E217",
+      "path": "app/src/main/java/cn/yanxu/study/engine/LiveSchedule.kt",
+      "bytes": 16063,
+      "sha256": "026ed2359bdb612661108b27d2b727888133c3ebb073dd7cc8c4e0c3b7957f18",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E218",
+      "path": "app/src/main/java/cn/yanxu/study/ui/ScheduleAwareReminderWorker.kt",
+      "bytes": 14415,
+      "sha256": "7cf931cdbc035a4c377b4551210549e9c660b444a68c654a8cb4a957fa4961a7",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E219",
+      "path": "app/src/main/java/cn/yanxu/study/engine/AppliedQuiz.kt",
+      "bytes": 14526,
+      "sha256": "4e59fbde5cb0aec633a7ab754c5e3dfe611b6b73d3247fff0c2cf0898f348a2e",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E220",
+      "path": "app/build/outputs/apk/release/app-release.apk",
+      "bytes": 20843528,
+      "sha256": "b00ca9cc90b2b2a1b4b7f1366175be9b455579361ada273fff5de13672dfbb2c",
+      "locator": "SHA-256/大小在本轮实读；aapt/apksigner原始输出见身份JSON",
+      "local_only": true
+    },
+    {
+      "id": "E221",
+      "path": "build/audit-fix-20261102/round4/app-release-candidate.apk",
+      "bytes": 20843519,
+      "sha256": "3a037bca461a419fe416ab13a141d539735cd1ed12c390a9d0d2496862ffd9a0",
+      "locator": "SHA-256/大小在本轮实读；aapt/apksigner原始输出见身份JSON",
+      "local_only": true
+    },
+    {
+      "id": "E222",
+      "path": "dist/YanXu.apk",
+      "bytes": 20776274,
+      "sha256": "bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3",
+      "locator": "SHA-256/大小在本轮实读；aapt/apksigner原始输出见身份JSON",
+      "local_only": true
+    },
+    {
+      "id": "E223",
+      "path": "app/src/androidTest/java/cn/yanxu/study/AiImageReliabilityDeviceTest.kt",
+      "bytes": 16040,
+      "sha256": "add02c5095ae5b9c05847655de4490bba7e61d5b3ff98be243d65886ce76cb46",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E224",
+      "path": "app/src/androidTest/java/cn/yanxu/study/Acceptance20261102V06PerformanceDeviceTest.kt",
+      "bytes": 15360,
+      "sha256": "752d5c8ea6a88f2c1f88e61e1efbfe0fa0d9c38f14ed0bb21be3de4dcc683d7f",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    },
+    {
+      "id": "E225",
+      "path": "app/src/main/java/cn/yanxu/study/ui/Root.kt",
+      "bytes": 26852,
+      "sha256": "32c214004bb4e41f36adc003ea35b78cf8e972b51c0d05046b353546331231e3",
+      "locator": "文件全文；仅支持报告所述范围",
+      "local_only": false
+    }
+  ],
+  "external_sources": [
+    {
+      "id": "EXT01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+      "title": "Roediger & Karpicke (2006), Test-enhanced learning",
+      "retrieved": "2026-11-03",
+      "locator": "Abstract；DOI 10.1111/j.1467-9280.2006.01693.x",
+      "used_for": "提取练习可帮助实验材料延迟保持的机制依据，不证明研序提分"
+    },
+    {
+      "id": "EXT02",
+      "url": "https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work",
+      "title": "Android Developers — Managing work",
+      "retrieved": "2026-11-03",
+      "locator": "Unique work / Conflict resolution / Observing work",
+      "used_for": "REPLACE取消既有同名工作、WorkInfo状态与用户观察需分层"
+    },
+    {
+      "id": "EXT03",
+      "url": "https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work",
+      "title": "Android Developers — Define work requests",
+      "retrieved": "2026-11-03",
+      "locator": "WorkRequest delay / scheduling constraints",
+      "used_for": "调度/最小延迟不等于用户观察到准时投递"
+    }
+  ],
+  "missing_evidence": [
+    "原全面测评事前计划/连续UI轨迹",
+    "验收各轮APK/测试APK/源码差异完整绑定",
+    "旧近上限恢复失败逐样本JSON与异常栈",
+    "本轮装机/权限/网络/系统时钟快照",
+    "分层学科审定表/教材页码",
+    "完整TalkBack/真实服务/长期用户数据"
+  ]
+}

@@ -1,0 +1,1302 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-03",
+  "scope": "报告整理、静态证据复核；不重跑App测试",
+  "identity": {
+    "head": "fc62a8510400fcc8c7b7b50c3f1a3879160c4286",
+    "shared_checkout_branch": "task/audit-fix-20261102",
+    "backup_branch": "task/comprehensive-evaluation-20261103",
+    "source_apk_binding": "未验证",
+    "installed_apk_current": "未验证",
+    "apks": [
+      {
+        "path": "app/build/outputs/apk/release/app-release.apk",
+        "bytes": 20843528,
+        "sha256": "b00ca9cc90b2b2a1b4b7f1366175be9b455579361ada273fff5de13672dfbb2c"
+      },
+      {
+        "path": "build/audit-fix-20261102/round4/app-release-candidate.apk",
+        "bytes": 20843519,
+        "sha256": "3a037bca461a419fe416ab13a141d539735cd1ed12c390a9d0d2496862ffd9a0"
+      },
+      {
+        "path": "dist/YanXu.apk",
+        "bytes": 20776274,
+        "sha256": "bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3"
+      }
+    ]
+  },
+  "coverage": {
+    "planned": 78,
+    "read": 78,
+    "states": {
+      "通过": 31,
+      "失败": 10,
+      "执行错误": 2,
+      "跳过": 2,
+      "未执行": 32,
+      "不适用": 1
+    },
+    "omitted": [],
+    "unexpected": []
+  },
+  "defect_count_scope": "3项：1项当前静态目录/冻结合成档案缺口（生产动态绑定未实跑）；2项历史排程验收缺陷，当前APK是否仍存在未定；另CE-H01为待归因组合验收异常，不计App缺陷",
+  "defects": [
+    {
+      "id": "CE-D01",
+      "title": "V03：冻结七天任务中的6个单元在当前定制小测资产仍缺卷",
+      "severity": "P1",
+      "severity_reason": "影响该场景学习证据或数据/排程可靠性；不等同于所有用户无法使用",
+      "journey": "任务学习→客观测验→反馈",
+      "affected_scope": "当前源码资产；2026-10-31..11-06历史合成42任务，不绑定本轮装机包",
+      "preconditions": "冻结新档案无已有合法绑定；本轮只核静态目录差集，未执行生产动态配卷；已有绑定和合法动态词汇卷不在本结论内",
+      "minimal_steps": [
+        "读取42任务unitId",
+        "与当前horizon_task_quizzes.papers逐ID联接",
+        "读取RecentWeek XML和taskQuiz缺卷分支"
+      ],
+      "expected": "每项当前学习任务有一份范围相符的5题小测",
+      "actual": "42任务静态目录匹配36、缺6；english-129#0#1..#6静态卷未提供。只有在无已有合法绑定且不满足合法动态配卷时，才构成对应客观小测缺口",
+      "reproduction": "本轮静态联接1/1；历史XML同样42/36/6；设备复现0",
+      "evidence": "E003;E001;E012;E020;E021",
+      "source": "TaskQuizzes.kt:479；TaskQuizPanel.kt:120；RecentWeekQuizCoverageTest.kt:28",
+      "confirmed_cause": "当前资产不存在六个unitId；缺绑定分支不回退到通用卷",
+      "unconfirmed_inference": "不能由此推断已错教、全部用户缺卷率或当前用户实际任务",
+      "minimal_fix": "由后续归属线核生产配卷；根据真实范围和合法已学词表提供范围相符的5题，可用合法动态机制或题稿；不要求机械补静态文件，不通用题凑数",
+      "acceptance": "同42任务经生产绑定逐项得到合法且范围相符5题；无已有绑定/有旧绑定/合法动态词汇分别覆盖；missing>0检查失败；相关旧知识真实已学，教材定位独立审定；保留缺卷/错绑负例",
+      "status": "现文确认；本轮未修复",
+      "historical_ids": [
+        "V03"
+      ]
+    },
+    {
+      "id": "CE-D03",
+      "title": "A18新边界：实时顺延搬走当天手动保留时段",
+      "severity": "P1",
+      "severity_reason": "影响该场景学习证据或数据/排程可靠性；不等同于所有用户无法使用",
+      "journey": "考试周减量→实时顺延",
+      "affected_scope": "acceptance历史API33；包/测试差异逐轮绑定缺失",
+      "preconditions": "2026-10-19手动保留19:00–20:30，保护任务竞争空档",
+      "minimal_steps": [
+        "用既有A18夹具建立当天保留时段",
+        "调用生产refreshLiveSchedule",
+        "Room读回live-reserved日期与时段"
+      ],
+      "expected": "手动保留时段不被自动顺延且其他任务避开",
+      "actual": "期望2026-10-19，实际2026-10-20",
+      "reproduction": "两份原始失败文本同现象；不能认定两次独立完整场景",
+      "evidence": "E044;E048;E217",
+      "source": "LiveSchedule.kt:28",
+      "confirmed_cause": "HEAD过滤仅保护未来日期的manuallyMoved；现未提交差异排除所有日期",
+      "unconfirmed_inference": "失败与该路径一致，未冻结旧二进制，不声称唯一运行时根因",
+      "minimal_fix": "保持手动保留任务不参与自动顺延，其他任务避开固定时段",
+      "acceptance": "全程/近程/实时同档案；当天/未来保留时段日期分钟不变；无重叠；已有记录关联不变；冻结包后两API断言",
+      "status": "历史已证失败；他线未提交修复，当前包未独立复现",
+      "historical_ids": [
+        "A18"
+      ]
+    },
+    {
+      "id": "CE-D04",
+      "title": "A18新边界：可减量新学抢占空档，已有记录任务被顺延",
+      "severity": "P1",
+      "severity_reason": "影响该场景学习证据或数据/排程可靠性；不等同于所有用户无法使用",
+      "journey": "考试周新学减量→保护已学进度",
+      "affected_scope": "acceptance历史API33；非本轮当前包重现",
+      "preconditions": "已有作答/计时的live-work与更早的新学竞争",
+      "minimal_steps": [
+        "用既有A18保护任务竞争夹具",
+        "调用实时顺延入口",
+        "读取live-work日期、已有作答计时关联及新学分配"
+      ],
+      "expected": "受保护任务先保留，新学仅使用剩余容量",
+      "actual": "live-work期望10-19实际10-20",
+      "reproduction": "1份原始失败日志，包含该断言1次",
+      "evidence": "E038;E217",
+      "source": "LiveSchedule.kt:150",
+      "confirmed_cause": "HEAD排序没有ExamLoad.PROTECTED优先；现未提交差异新增优先级",
+      "unconfirmed_inference": "与排序争位一致；不是D03的manuallyMoved过滤根因，不把最终绿灯当当前包已修",
+      "minimal_fix": "受保护任务优先占合法空档；新学仅用剩余配额",
+      "acceptance": "复习/错题/已有作答计时优先；新学≤考试周额度；数据身份及完整时段不变；重复刷新幂等；两API冻结候选验证",
+      "status": "历史已证失败；他线未提交修复，当前包未独立复现",
+      "historical_ids": [
+        "A18"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "R01",
+      "title": "每次恢复只检查局部marker，不能排除同长附件或其他记录静默损坏",
+      "basis": "V06性能用例每次恢复核一个marker；历史升级附件比较length",
+      "evidence": "E215;E224",
+      "missing_to_confirm": "全对象/全材料/附件字节摘要逐次等值；同长篡改负例",
+      "impact": "恢复成功主张目前仅对局部断言成立，尚未发现实际静默损坏"
+    },
+    {
+      "id": "R02",
+      "title": "近上限恢复Java采样已用堆接近201MB，低内存环境风险未消除",
+      "basis": "现存33行最大Java=201311560B；PSS=251589KB",
+      "evidence": "E032",
+      "missing_to_confirm": "真机内存等级、长期/后台重复恢复与异常归因；不能由采样高值认定OOM",
+      "impact": "合法大档案资源余量与稳定性仍不明确"
+    },
+    {
+      "id": "R03",
+      "title": "历史备份组合系列30失败尚未归因",
+      "basis": "CE-H01：原instrument可核30失败，旧逐次异常缺失",
+      "evidence": "E051",
+      "missing_to_confirm": "从已有原始证据定位失败阶段/异常及App或夹具根因；若证据丢失明确不可恢复，后续验证另立身份",
+      "impact": "合法档案组合流程存在未闭环的失败信号，不能确认是恢复实现缺陷"
+    }
+  ],
+  "unverified": [
+    {
+      "id": "U01",
+      "title": "当前候选身份链",
+      "missing": "源码输入差异清单、构建日志、测试APK/生产APK/装机SHA及设备权限网络快照",
+      "affected_conclusions": "当前源码、候选包与既有测试不能合并结论"
+    },
+    {
+      "id": "U02",
+      "title": "完整UI与学习者可理解性",
+      "missing": "同档案连续UI轨迹+保存终态读回+首次使用观察",
+      "affected_conclusions": "首次建档、学习闭环、整卷恢复、AI撤回、组合状态是否可用未定"
+    },
+    {
+      "id": "U03",
+      "title": "内容与已学先修语义审定",
+      "missing": "预登记分层抽样、逐题教材/独立推导、实际已学轨迹",
+      "affected_conclusions": "结构存在不能证明答案/解析正确与旧知识合法"
+    },
+    {
+      "id": "U04",
+      "title": "真机/OEM/系统生命周期与自然通知",
+      "missing": "归属设备、普通进程死亡/重启/权限/低电量/时区、自然跨日原始观察",
+      "affected_conclusions": "不能声称真机提醒可靠或准时，force-stop不得代替普通进程死亡"
+    },
+    {
+      "id": "U05",
+      "title": "适配与完整TalkBack",
+      "missing": "当前候选小屏大字横竖屏键盘深色及TalkBack完整作答恢复",
+      "affected_conclusions": "可访问性与适配障碍尚未判定"
+    },
+    {
+      "id": "U06",
+      "title": "真实AI/OCR与服务端取消计费",
+      "missing": "已有明确预算授权、合成图片与判定表、服务端取消/计费记录",
+      "affected_conclusions": "假模型执行层不能证明模型教学质量、OCR准确率或停止收费"
+    },
+    {
+      "id": "U07",
+      "title": "真实负担/长期学习收益",
+      "missing": "目标用户连续使用、延迟复测/迁移与长期研究设计",
+      "affected_conclusions": "不能证明长期提分；模拟多日不是自然连续使用"
+    },
+    {
+      "id": "U08",
+      "title": "当前包全面恢复与核心UI性能",
+      "missing": "坏包/中断/版本兼容组合、每次全数据身份读回、核心耗时≥30正式UI样本",
+      "affected_conclusions": "不能声称全恢复可靠、首帧即可交互或整体快速"
+    },
+    {
+      "id": "U09",
+      "title": "隐私与数据控制实际承诺",
+      "missing": "合成数据网络/日志/导出删除/撤回取消动态核验",
+      "affected_conclusions": "manifest保护声明不代表无泄露或全部删除已验证"
+    },
+    {
+      "id": "U10",
+      "title": "资料/PDF/打印全部页和组合边界",
+      "missing": "合法大资料、损坏重复中文输入、引用/删除重试、逐页渲染/真实打印边缘",
+      "affected_conclusions": "不能从一个渲染用例推断所有页/公式/长标题无裁切"
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "P01",
+      "title": "建立合法大资料等待预算与准确进度反馈",
+      "target_users": "合法中/大资料用户",
+      "benefit": "减少长等待与重复点击",
+      "cost": "先固定档案/测量分层，再定向优化；工时不确定",
+      "acceptance": "仓库、状态、首帧、可交互分别命名；每场景≥30正式样本，全失败保留，数据正确性不降低",
+      "evidence": "E030;E031"
+    },
+    {
+      "id": "P02",
+      "title": "围绕已学证据提供可执行下一步",
+      "target_users": "首次使用及缺卷任务学习者",
+      "benefit": "区分已完成、已测会、待验证；降低下一步判断成本",
+      "cost": "需先用目标用户完整任务观察定位；工时不确定",
+      "acceptance": "用户能说清今天学什么、为什么、完成标准及缺卷替代路径；不将自评写成客观掌握"
+    },
+    {
+      "id": "P03",
+      "title": "评估用户可控的设备外加密备份",
+      "target_users": "长期积累笔记/错题的用户",
+      "benefit": "降低单设备损坏后的数据损失",
+      "cost": "密钥恢复、存储选择、隐私与维护成本较高；工时不确定",
+      "acceptance": "明确开启/导出/恢复/删除与密钥边界，在独立设备恢复同一合成数据身份；不默默上传",
+      "historical_ids": [
+        "V07"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "id": "T01",
+      "title": "本轮全面测评原始执行和事前登记不存在",
+      "impact": "本报告是已有证据的独立复核，不能称刚完成全面实测；新清单不是追溯伪造事前计划",
+      "evidence": "E209",
+      "counted_as_app_defect": false
+    },
+    {
+      "id": "T02",
+      "title": "交接APK身份与当前文件不符且A17/Git仍有占位符",
+      "impact": "不继承交接候选数字；当前包签名身份可核，但来源/结果链未闭合",
+      "evidence": "E209;E211",
+      "counted_as_app_defect": false
+    },
+    {
+      "id": "T03",
+      "title": "旧备份失败逐样本JSON不在，同名文件为成功系列",
+      "impact": "只确认30失败断言；精确OOM/逐次耗时/预热/全尝试总数不可复算",
+      "evidence": "E051;E032",
+      "counted_as_app_defect": false
+    },
+    {
+      "id": "T04",
+      "title": "交接nearLimit搜索分位与磁盘JSON不符",
+      "impact": "以2393/4013替代不可复核的646/800，不据此重测挑优值",
+      "evidence": "E030;E211",
+      "counted_as_app_defect": false
+    },
+    {
+      "id": "T05",
+      "title": "UI搜索启动器跨进程错误",
+      "impact": "该次检查执行错误，仓库搜索通过不能替代UI搜索",
+      "evidence": "E064",
+      "counted_as_app_defect": false
+    },
+    {
+      "id": "T06",
+      "title": "A17三失败/缺参数/测试源码变化",
+      "impact": "11例8通过3失败全保留；自然时间/权限/worker完整链不能确认",
+      "evidence": "E200;E203;E205",
+      "counted_as_app_defect": false
+    },
+    {
+      "id": "T07",
+      "title": "早期夹具与断言变化、冷启动负载变化",
+      "impact": "A18其他早期失败不直接定App根因；small任务12→56，档间不作纯资料规模因果比较",
+      "evidence": "E043;E044;E025",
+      "counted_as_app_defect": false
+    },
+    {
+      "id": "T08",
+      "title": "升级附件逐字节断言实际只比较长度",
+      "impact": "只能承认文件存在/长度；不称内容身份完整",
+      "evidence": "E215",
+      "counted_as_app_defect": false
+    },
+    {
+      "id": "T09",
+      "title": "首次aapt绝对中文路径读取失败，保留错误后相对路径成功",
+      "impact": "3次工具读取失败，改用同目录相对路径后3次成功；未复制APK、未重测App",
+      "evidence": "E210;E209",
+      "counted_as_app_defect": false
+    },
+    {
+      "id": "T10",
+      "title": "缺卷检查测试通过不代表缺卷为零",
+      "impact": "RecentWeek用例只断言非空/任务ID唯一；同次system-out missing=6",
+      "evidence": "E012;E022",
+      "counted_as_app_defect": false
+    }
+  ],
+  "history": [
+    {
+      "id": "A01",
+      "title": "[P1] 基础掌握门槛与界面不一致 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A02",
+      "title": "[P1] 混合卷总分被当作应用能力证据 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A03",
+      "title": "[P1] 一个重做入口绕过统一错题归档规则 —— 已修复（数据层已闭环，UI 已接线；设备待验）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A04",
+      "title": "[P1] 手动\"答对了\"被记成客观证据、复习反馈不闭合 —— 已修复（规则层）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A05",
+      "title": "[P2] 跨日相同复测被防连点逻辑吞掉 —— 已修复（第二轮改去重口径）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A06",
+      "title": "[P2] 完成任务副本被报告算成一次复测 —— 已修复（第二轮补升级前兼容）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A07",
+      "title": "[P2] 建议计算混合首测、重做、自评与完成副本 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A08",
+      "title": "[P1] \"参考答案/订正\"编辑后保存没有保存该字段 —— 已修复（第二轮改为独立保存）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A09",
+      "title": "[P2] 到期/今日新增筛选没有约束随机抽题 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A10",
+      "title": "[P2] 考前篮子没有继承界面宣称的完整筛选 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A11",
+      "title": "[P1] 整卷能绕过专用结束流程走普通任务完成 —— 已修复（第二轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A12",
+      "title": "[P2] 整卷分值与完成方式记录不能充分反映实际 —— 已修复（第二轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A13",
+      "title": "[P1] 生词满 1000 条后新增会静默删除已有最新词 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A14",
+      "title": "[P2] 题库仍有解析错误和重复题干 —— 已修复（第二轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A15",
+      "title": "[P1] 保存失败后暂停/换任务仍清空或覆盖恢复锚点 —— 已修复（第一轮，设备待验）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A16",
+      "title": "[P1] 课表提醒到点重算后跳到明天 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A17",
+      "title": "[P1] 课表提醒队列重建与去重状态可能脱节 —— 已修复（第四轮闭环：Android 16 上转绿）",
+      "status": "本轮复核通过（历史队列局部）；发现新证据限制",
+      "note": "round4队列与8轮原始结果通过；acceptance 8过3败、自然投递链不足，非当前包通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A18",
+      "title": "[P1] 考试/实习周减量模式未接入活动排程 —— 部分修复（第三轮补齐三处真实调用链）",
+      "status": "发现新边界",
+      "note": "CE-D03/04；历史两API最终3/3通过；模拟日期不等于真实多日，修复未提交不接管",
+      "evidence": "E212"
+    },
+    {
+      "id": "A19",
+      "title": "[P2] 考试周预览读取旧配置 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A20",
+      "title": "[P1] 假期上限没有限制新生成的未来计划 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A21",
+      "title": "[P2] 交换任务可越出可学习窗口 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A22",
+      "title": "[P2] 撤回换科没有检查后续移动与新冲突 —— 已修复（第二轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A23",
+      "title": "[P2] 新学期仍受旧学期结束日期限制 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A24",
+      "title": "[P2] 查看历史未完成任务仍可能自动计时并开启管控 —— 已修复（第一轮，设备待验）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A25",
+      "title": "[P2] 续学卡把步骤位图当作完成数量 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A26",
+      "title": "[P2] \"只有15分钟\"重复扣除已有任务预算 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A27",
+      "title": "[P1] 错题 AI 取消/进程结束后 RUNNING 可能无法恢复 —— 已修复（第一轮，设备待验）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A28",
+      "title": "[P1] 恢复/删除后旧聊天缓存可复活并重新落盘 —— 已修复（第二轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A29",
+      "title": "[P1] 确认/取消竞态能覆盖已执行状态 —— 已修复（第一轮，设备待验）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A30",
+      "title": "[P1] 部分 AI 撤回会覆盖后来的手工编辑 —— 已修复（第二轮补真实设置口径）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A31",
+      "title": "[P1] 普通文字轮的跨领域写入缺少执行层限制 —— 已修复（第二轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A32",
+      "title": "[P1] 聊天坏描述没有被完整备份规则拒绝 —— 已修复（第一轮，规则层）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A33",
+      "title": "[P2] 聊天撤回提醒没有调用真实设置桥接 —— 已修复（第一轮，设备待验）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A34",
+      "title": "[P2] 多轮 AI 仅保存最后一轮用量 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A35",
+      "title": "[P2] AI 隐私说明未覆盖工具查询后的自动回传 —— 已修复（第一轮，文案）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A36",
+      "title": "[P2] AI 反馈与正在编辑的内容版本绑定不足 —— 已修复（第二轮补落库版本保护）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A37",
+      "title": "[P2] 周建议与确认后的执行动作脱节 —— 已修复（第一轮，文案口径）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A38",
+      "title": "[P2] 长文字资料保存会静默截断 —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A39",
+      "title": "[P1] 全部文字/OCR 资料挤在一个 JSON 数据库行 —— 部分修复（第三轮补容量契约）",
+      "status": "发现新边界",
+      "note": "CE-H01/V06合法近上限组合验收30失败、阶段/归因未定；与500份最大资料超容量压力实验分开",
+      "evidence": "E212"
+    },
+    {
+      "id": "A40",
+      "title": "[P1] PDF 删除的文件操作不随数据库事务回滚 —— 已修复（第二轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A41",
+      "title": "[P2] 小测错题打印直接输出内部 JSON —— 已修复（第一轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "A42",
+      "title": "[P2] 长题干/长解析打印未按实际文本高度分页 —— 已修复（第二轮）",
+      "status": "本轮未覆盖",
+      "note": "历史issues标签保留；未逐项建立冻结源码/断言/本轮设备链，不写本轮通过",
+      "evidence": "E212"
+    },
+    {
+      "id": "V01",
+      "title": "真机与负担",
+      "status": "本轮未覆盖",
+      "note": "本轮未覆盖；真实设备/OEM/用户体验无新证据",
+      "evidence": "E213"
+    },
+    {
+      "id": "V02",
+      "title": "真实AI/OCR",
+      "status": "本轮未覆盖",
+      "note": "本轮未覆盖；假模型执行层不外推",
+      "evidence": "E213"
+    },
+    {
+      "id": "V03",
+      "title": "每任务5题覆盖",
+      "status": "发现新边界/持续缺口",
+      "note": "发现新边界/持续缺口；CE-D01；42任务36有卷6缺卷；历史投影分开",
+      "evidence": "E213"
+    },
+    {
+      "id": "V04",
+      "title": "学科与教材审定",
+      "status": "本轮未覆盖",
+      "note": "本轮未覆盖；新审题0、教材核验0",
+      "evidence": "E213"
+    },
+    {
+      "id": "V05",
+      "title": "TalkBack/适配",
+      "status": "本轮未覆盖",
+      "note": "本轮未覆盖；无完整TalkBack",
+      "evidence": "E213"
+    },
+    {
+      "id": "V06",
+      "title": "性能分位",
+      "status": "本轮复核通过（现存9系列计数）",
+      "note": "本轮复核通过（现存9系列计数）；发现新边界（30历史失败/数据覆盖/起止定义）",
+      "evidence": "E213"
+    },
+    {
+      "id": "V07",
+      "title": "设备外保护",
+      "status": "本轮未覆盖",
+      "note": "本轮未覆盖；产品改进P03，不当代码缺陷",
+      "evidence": "E213"
+    },
+    {
+      "id": "V08",
+      "title": "长期观察",
+      "status": "本轮未覆盖",
+      "note": "本轮未覆盖；模拟日期不是长期学习证据",
+      "evidence": "E213"
+    }
+  ],
+  "raw_recount": {
+    "performance": [
+      {
+        "read": 30,
+        "expected": 30,
+        "omitted": 0,
+        "success": 30,
+        "failure": 0,
+        "allRows": 33,
+        "warmup": 3,
+        "metric": "interactiveFrameObservedMs",
+        "p50Ms": 3890,
+        "p95Ms": 4755,
+        "path": "build/acceptance-20261102/v06-cold-start-small.json",
+        "scenario": "cold-start-force-stop-am-start",
+        "tier": "small",
+        "sdk": null,
+        "device": "127.0.0.1:5795",
+        "platformTotalTimeMs": {
+          "p50": 1867,
+          "p95": 2353
+        }
+      },
+      {
+        "read": 30,
+        "expected": 30,
+        "omitted": 0,
+        "success": 30,
+        "failure": 0,
+        "allRows": 33,
+        "warmup": 3,
+        "metric": "interactiveFrameObservedMs",
+        "p50Ms": 3796,
+        "p95Ms": 4249,
+        "path": "build/acceptance-20261102/v06-cold-start-medium.json",
+        "scenario": "cold-start-force-stop-am-start",
+        "tier": "medium",
+        "sdk": null,
+        "device": "127.0.0.1:5795",
+        "platformTotalTimeMs": {
+          "p50": 1854,
+          "p95": 2256
+        }
+      },
+      {
+        "read": 30,
+        "expected": 30,
+        "omitted": 0,
+        "success": 30,
+        "failure": 0,
+        "allRows": 33,
+        "warmup": 3,
+        "metric": "interactiveFrameObservedMs",
+        "p50Ms": 6625,
+        "p95Ms": 8523,
+        "path": "build/acceptance-20261102/v06-cold-start-nearLimit.json",
+        "scenario": "cold-start-force-stop-am-start",
+        "tier": "nearLimit",
+        "sdk": null,
+        "device": "127.0.0.1:5795",
+        "platformTotalTimeMs": {
+          "p50": 1776,
+          "p95": 2612
+        }
+      },
+      {
+        "read": 30,
+        "expected": 30,
+        "omitted": 0,
+        "success": 30,
+        "failure": 0,
+        "allRows": 33,
+        "warmup": 3,
+        "metric": "ms",
+        "p50Ms": 16,
+        "p95Ms": 28,
+        "path": "build/acceptance-20261102/v06-search-small.json",
+        "scenario": "repository-search",
+        "tier": "small",
+        "sdk": 33,
+        "device": null
+      },
+      {
+        "read": 30,
+        "expected": 30,
+        "omitted": 0,
+        "success": 30,
+        "failure": 0,
+        "allRows": 33,
+        "warmup": 3,
+        "metric": "ms",
+        "p50Ms": 200,
+        "p95Ms": 335,
+        "path": "build/acceptance-20261102/v06-search-medium.json",
+        "scenario": "repository-search",
+        "tier": "medium",
+        "sdk": 33,
+        "device": null
+      },
+      {
+        "read": 30,
+        "expected": 30,
+        "omitted": 0,
+        "success": 30,
+        "failure": 0,
+        "allRows": 33,
+        "warmup": 3,
+        "metric": "ms",
+        "p50Ms": 2393,
+        "p95Ms": 4013,
+        "path": "build/acceptance-20261102/v06-search-nearLimit.json",
+        "scenario": "repository-search",
+        "tier": "nearLimit",
+        "sdk": 33,
+        "device": null
+      },
+      {
+        "read": 30,
+        "expected": 30,
+        "omitted": 0,
+        "success": 30,
+        "failure": 0,
+        "allRows": 33,
+        "warmup": 3,
+        "metric": "ms",
+        "p50Ms": 5116,
+        "p95Ms": 6982,
+        "path": "build/acceptance-20261102/v06-save-refresh-nearLimit.json",
+        "scenario": "viewmodel-save-refresh",
+        "tier": "nearLimit",
+        "sdk": 33,
+        "device": null
+      },
+      {
+        "read": 30,
+        "expected": 30,
+        "omitted": 0,
+        "success": 30,
+        "failure": 0,
+        "allRows": 33,
+        "warmup": 3,
+        "metric": "totalMs",
+        "p50Ms": 8053,
+        "p95Ms": 8990,
+        "path": "build/acceptance-20261102/v06-backup-restore-nearLimit.json",
+        "scenario": "backup-export-preview-restore",
+        "tier": "nearLimit",
+        "sdk": 33,
+        "device": null,
+        "sampledMaxAllRows": {
+          "peakJavaBytes": 201311560,
+          "peakNativeBytes": 23547168,
+          "peakPssKb": 251589
+        }
+      },
+      {
+        "read": 30,
+        "expected": 30,
+        "omitted": 0,
+        "success": 30,
+        "failure": 0,
+        "allRows": 33,
+        "warmup": 3,
+        "metric": "totalMs",
+        "p50Ms": 6786,
+        "p95Ms": 7179,
+        "path": "build/acceptance-20261102/v06-backup-restore-nearLimit-api36.json",
+        "scenario": "backup-export-preview-restore",
+        "tier": "nearLimit",
+        "sdk": 36,
+        "device": null,
+        "sampledMaxAllRows": {
+          "peakJavaBytes": 184886160,
+          "peakNativeBytes": 26979008,
+          "peakPssKb": 249212
+        }
+      }
+    ],
+    "content": {
+      "papers": 514,
+      "questions": 2570,
+      "reviewStatus": {
+        "pending": 514
+      },
+      "historicalScopeRead": 42,
+      "currentAssetMissingUnits": [
+        "english-129#0#1",
+        "english-129#0#2",
+        "english-129#0#3",
+        "english-129#0#4",
+        "english-129#0#5",
+        "english-129#0#6"
+      ],
+      "runtimeAppliedQuizIncluded": false,
+      "runtimeVocabularyIncluded": false
+    },
+    "jvm": {
+      "filesRead": 114,
+      "classesExpected": 114,
+      "casesRead": 925,
+      "casesExpected": 925,
+      "caseExpectedBasis": "同份XML的tests表头；未独立枚举测试方法",
+      "methodCoverageVerified": false,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "omittedClasses": [],
+      "unexpectedClasses": []
+    },
+    "lint": {
+      "Warning": 44,
+      "Hint": 2
+    },
+    "instrumentation": [
+      {
+        "path": "build/acceptance-20261102/a17-duplicate-api33.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-prepare-api33-15.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-prepare-api33-1525.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-prepare-api33-16.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-prepare-api33.txt",
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-prepare-api36-16.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-readback-api33-1501.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-readback-api33-postclick.txt",
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-readback-api33-postclick2.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-readback-api36-1501.txt",
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a17-readback-api36-1508.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-api33-final1.txt",
+        "passed": 2,
+        "failed": 1,
+        "errors": 0,
+        "started": 3,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-api33-final2.txt",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "started": 3,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-api33-final3.txt",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "started": 3,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-api33-final4.txt",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "started": 3,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-api33-trial.txt",
+        "passed": 0,
+        "failed": 3,
+        "errors": 0,
+        "started": 3,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-api33-trial2.txt",
+        "passed": 0,
+        "failed": 3,
+        "errors": 0,
+        "started": 3,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-api36-final.txt",
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "started": 3,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-full-debug2.txt",
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-fullHorizonMultiDayKeepsExamAllowanceAndProtectedWork-debug.txt",
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/a18-liveReflowProtectsReviewWrongWorkAndReservedSlots-debug.txt",
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-backup-near-api36.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-backup-near-final.txt",
+        "passed": 0,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": false
+      },
+      {
+        "path": "build/acceptance-20261102/v06-backup-near.txt",
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-backup-near2.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-save-near.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-search-medium.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-search-near-final.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-search-near.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-search-small.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-seed-medium.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-seed-near-api36.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-seed-near-final.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-seed-near.txt",
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-seed-near2.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-seed-small.txt",
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      },
+      {
+        "path": "build/acceptance-20261102/v06-ui-search-near.txt",
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "started": 1,
+        "otherCodes": [],
+        "terminalMarker": true
+      }
+    ],
+    "historical": {
+      "devices": {
+        "5795": [
+          4,
+          9,
+          3,
+          1,
+          4,
+          1
+        ],
+        "5797": [
+          4,
+          9,
+          3,
+          1,
+          4,
+          1
+        ]
+      },
+      "loops": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "upgrade": [
+        {
+          "serial": "5795",
+          "externalSteps": 11,
+          "seed": 1,
+          "readback": 1
+        },
+        {
+          "serial": "5797",
+          "externalSteps": 11,
+          "seed": 1,
+          "readback": 1
+        }
+      ]
+    }
+  },
+  "subject_review": {
+    "planned": 0,
+    "reviewed": 0,
+    "correct": 0,
+    "wrong": 0,
+    "undetermined": 0,
+    "textbook_verified": 0,
+    "limit": "No independently recorded stratified subject review exists in this report round."
+  },
+  "performance_attempt_limit": "现存297行含270正式；另有30历史正式失败断言；所有历史尝试/预热总数未知，不相加伪造完整总量",
+  "historical_anomalies": [
+    {
+      "id": "CE-H01",
+      "title": "历史备份/预览/恢复/校验组合系列30失败，阶段与归因未定",
+      "severity": "P1",
+      "severity_reason": "影响该场景学习证据或数据/排程可靠性；不等同于所有用户无法使用",
+      "journey": "备份→预览→恢复",
+      "affected_scope": "acceptance历史模拟器API33场景；逐轮APK SHA缺失，非当前包重现",
+      "preconditions": "近上限13份×200000字符；元数据总15600974B，data.json现系列约19MB",
+      "minimal_steps": [
+        "按既有fixture生产保存入口建合法档案",
+        "执行backupRestoreSamples的3预热+30正式流程",
+        "核原失败instrument与现成功JSON分别存档"
+      ],
+      "expected": "合法档案应能导出/预览/恢复且数据保持",
+      "actual": "v06-backup-near.txt断言failure expected0 actual30；旧失败JSON未保全",
+      "reproduction": "1份instrument失败日志，记录30正式失败；失败逐次原始值不可复算",
+      "evidence": "E051;E032;E216",
+      "source": "BackupManager.kt:332；Acceptance20261102V06PerformanceDeviceTest.kt:293",
+      "confirmed_cause": "只能确认组合用例报告30个ok=false；包身份、失败阶段及App/夹具归因均未确定",
+      "unconfirmed_inference": "runCatching覆盖导出、ZIP/32MiB检查、预览、恢复和marker/search断言；不能认定30次都发生在恢复或皆为OOM",
+      "minimal_fix": "由验收归属线核实解析内存与完整恢复事务；不得本轮代提交他线修复",
+      "acceptance": "冻结包/源码差异/合法档案；30正式样本保留每阶段异常和耗时；两API分别报告；每次恢复全材料/任务/笔记/作答/附件/配置身份摘要一致；同长损坏负例失败",
+      "status": "待归因验收异常；不计已证App缺陷",
+      "historical_ids": [
+        "A39",
+        "V06"
+      ]
+    }
+  ]
+}
