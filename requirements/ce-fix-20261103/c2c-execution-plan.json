@@ -1,0 +1,164 @@
+{
+  "registeredAt": "2026-11-04T06:34:44.949202+08:00",
+  "candidate": "C2c",
+  "productionBase": "C1",
+  "productionSha256": "7b907e6fb2f1b9a1f9ac6f0104cba49063e534ac2aecd2a660b130928cc26381",
+  "testOnlyChanges": [
+    "merged vs unmerged title selector",
+    "4-question actual beforeBinding evidence",
+    "optional current date and task for six frozen scopes",
+    "restrict scrolling and lookups to active dialog; wait actual retry persistence before feedback lookup"
+  ],
+  "plannedInstrumentCases": 21,
+  "rows": [
+    {
+      "id": "C2c-33-ui-onboard-study",
+      "api": 33,
+      "group": "ui",
+      "phase": "onboard-study",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2c-33-ui-quiz-complete",
+      "api": 33,
+      "group": "ui",
+      "phase": "quiz-complete",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2c-33-ui-paper-seed",
+      "api": 33,
+      "group": "ui",
+      "phase": "paper-seed",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2c-33-ui-paper-read",
+      "api": 33,
+      "group": "ui",
+      "phase": "paper-read",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2c-33-ui-material",
+      "api": 33,
+      "group": "ui",
+      "phase": "material",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2c-33-ui-adaptation",
+      "api": 33,
+      "group": "ui",
+      "phase": "adaptation",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2c-36-continuation-recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "api": 36,
+      "group": "continuation",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2c-36-continuation-conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "api": 36,
+      "group": "continuation",
+      "method": "conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries"
+    },
+    {
+      "id": "C2c-36-schedule-horizonKeepsSavedSlotsAcrossAscendingDays",
+      "api": 36,
+      "group": "schedule",
+      "method": "horizonKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C2c-36-schedule-nearTermKeepsSavedSlotsAcrossAscendingDays",
+      "api": 36,
+      "group": "schedule",
+      "method": "nearTermKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C2c-36-schedule-liveReflowPreservesSavedTodayAndFutureSlots",
+      "api": 36,
+      "group": "schedule",
+      "method": "liveReflowPreservesSavedTodayAndFutureSlots"
+    },
+    {
+      "id": "C2c-36-quiz-checkerRejectsMissingWrongScopeAndMissingSource",
+      "api": 36,
+      "group": "quiz",
+      "method": "checkerRejectsMissingWrongScopeAndMissingSource"
+    },
+    {
+      "id": "C2c-36-quiz-freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "api": 36,
+      "group": "quiz",
+      "method": "freshFrozen42BindsEveryTaskThroughProductionAndReadsBack"
+    },
+    {
+      "id": "C2c-36-quiz-existingLegalDynamicAndRejectedBoundaryBindings",
+      "api": 36,
+      "group": "quiz",
+      "method": "existingLegalDynamicAndRejectedBoundaryBindings"
+    },
+    {
+      "id": "C2c-36-backup-completeIdentityRestoreSeries",
+      "api": 36,
+      "group": "backup",
+      "method": "completeIdentityRestoreSeries"
+    },
+    {
+      "id": "C2c-36-scope-1",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-01",
+      "taskId": "h6:english-129#0#1",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2c-36-scope-2",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-02",
+      "taskId": "h6:english-129#0#2",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2c-36-scope-3",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-03",
+      "taskId": "h6:english-129#0#3",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2c-36-scope-4",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-04",
+      "taskId": "h6:english-129#0#4",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2c-36-scope-5",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-05",
+      "taskId": "h6:english-129#0#5",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2c-36-scope-6",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-06",
+      "taskId": "h6:english-129#0#6",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    }
+  ],
+  "scopeDateProtocol": "each exact frozen task separately on its simulated date; unique run/database; same explicit synthetic word input is independent fixture, never claim one batch actually learned on multiple days; restore 11-03 clock before default boundaries/UI; no natural reminder evidence",
+  "reuseBoundary": "C1 API33 schedule and backup results retain original test APK/source identity, never relabel C2; production APK must match exact C1 bytes before/after test-only build",
+  "supersedesUnexecuted": "C2b remaining UI and API36; C2b completed core/six-scope remain original identities",
+  "uiSharedArchive": "C2c-JOURNEY-33",
+  "ordinaryProcessDeathSetup": "original 3-second cold launch remained splash and am kill did not terminate PID; retain invalid attempt; registered new start wait30s then HOME10s before safe am kill; never force-stop"
+}

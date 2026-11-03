@@ -84,23 +84,36 @@ class CeFix20261103JourneyDeviceTest {
         scenario = ActivityScenario.launch(intent)
     }
     private fun show(matcher: SemanticsMatcher, timeout: Long = 45000): SemanticsNodeInteraction {
+        fun visibleWindow(target: SemanticsMatcher): SemanticsMatcher =
+            if (rule.onAllNodes(isDialog()).fetchSemanticsNodes(false).isNotEmpty())
+                target and (isDialog() or hasAnyAncestor(isDialog())) else target
         rule.waitUntil(timeout) {
             val activePackage=instrumentation.uiAutomation.rootInActiveWindow?.packageName?.toString()
             if(activePackage in setOf("com.android.permissioncontroller","com.google.android.permissioncontroller")) {
                 capture("system-notification-permission")
                 systemTap("Allow", "ALLOW", "允许")
             }
-            val found = rule.onAllNodes(matcher).fetchSemanticsNodes(false).isNotEmpty()
+            val found = rule.onAllNodes(visibleWindow(matcher)).fetchSemanticsNodes(false).isNotEmpty()
             if (found) true else {
-                val lists = rule.onAllNodes(hasScrollToIndexAction())
+                val lists = rule.onAllNodes(visibleWindow(hasScrollToIndexAction()))
                 lists.fetchSemanticsNodes(false).indices.reversed().any { i -> runCatching { lists[i].performScrollToNode(matcher) }.isSuccess }
             }
         }
-        val node = rule.onAllNodes(matcher).onFirst()
+        val node = rule.onAllNodes(visibleWindow(matcher)).onFirst()
         runCatching { node.performScrollTo() }
         return node
     }
-    private fun tap(text: String, substring: Boolean = false) { show(hasText(text, substring = substring)).performClick(); rule.waitForIdle() }
+    private fun tap(text: String, substring: Boolean = false) {
+        val node = show(hasText(text, substring = substring))
+        var previous = node.fetchSemanticsNode().boundsInRoot
+        var stableAt = SystemClock.elapsedRealtime()
+        rule.waitUntil(10000) {
+            val current = node.fetchSemanticsNode().boundsInRoot
+            if (current != previous) { previous = current; stableAt = SystemClock.elapsedRealtime() }
+            SystemClock.elapsedRealtime() - stableAt >= 500
+        }
+        node.assertIsDisplayed().performClick(); rule.waitForIdle()
+    }
     private fun tag(value: String) { show(hasTestTag(value)).performClick(); rule.waitForIdle() }
     private fun field(label: String, value: String, index: Int = 0) {
         val matcher = hasSetTextAction() and (hasText(label) or hasAnyDescendant(hasText(label)))
@@ -235,6 +248,7 @@ class CeFix20261103JourneyDeviceTest {
         step("real-wrong-redo") {
             openQuiz(taskId); tap("重做这次错题（1 题）")
             choose(qs[0], qs[0].answers); tap("提交重做")
+            waitSaved { it.record<cn.yanxu.study.engine.QuizRetrySession>("quiz-retry:$taskId")?.outcomeOf(qs[0].id)?.correct == true }
             show(hasText("重做做对了。"))
             assertEquals("original attempt must remain identical", originalFirst, snapshot().attempts.single { it.id == originalFirst!!.id })
         }
@@ -254,7 +268,17 @@ class CeFix20261103JourneyDeviceTest {
             if (task.customSource.startsWith("书籍：") && snapshot().nodes.single { it.id == task.nodeId }.subjectId != "cpp") {
                 field("本次最后完成的题号（未做填0）", "0")
                 field("下次接着读的章节 / 页码 / 段句", "CE合成：本小步末段，下次从同节下一段继续")
+                fun imeState() = ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand("dumpsys input_method")).use { String(it.readBytes()) }
+                File(out, "completion-ime-before-done.txt").writeText(imeState())
+                show(hasSetTextAction() and (hasText("下次接着读的章节 / 页码 / 段句") or hasAnyDescendant(hasText("下次接着读的章节 / 页码 / 段句")))).performImeAction()
+                rule.waitUntil(10000) {
+                    val state = imeState()
+                    val shown = Regex("""\b(?:mInputShown|inputShown)=(true|false)""").find(state) ?: error("Native IME state missing")
+                    shown.groupValues[1] == "false"
+                }
+                File(out, "completion-ime-after-done.txt").writeText(imeState())
             }
+            capture("completion-before-single-confirm")
             tap("确认并完成")
             waitSaved { it.tasks.firstOrNull { t -> t.id == taskId }?.finished() == true }
             val s = snapshot()

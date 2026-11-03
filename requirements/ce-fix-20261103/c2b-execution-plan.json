@@ -1,0 +1,240 @@
+{
+  "registeredAt": "2026-11-04T00:37:05.202469+08:00",
+  "candidate": "C2b",
+  "productionBase": "C1",
+  "productionSha256": "7b907e6fb2f1b9a1f9ac6f0104cba49063e534ac2aecd2a660b130928cc26381",
+  "testOnlyChanges": [
+    "merged vs unmerged title selector",
+    "4-question actual beforeBinding evidence",
+    "optional current date and task for six frozen scopes"
+  ],
+  "plannedInstrumentCases": 32,
+  "rows": [
+    {
+      "id": "C2b-33-ui-onboard-study",
+      "api": 33,
+      "group": "ui",
+      "phase": "onboard-study",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2b-33-ui-quiz-complete",
+      "api": 33,
+      "group": "ui",
+      "phase": "quiz-complete",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2b-33-ui-paper-seed",
+      "api": 33,
+      "group": "ui",
+      "phase": "paper-seed",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2b-33-ui-paper-read",
+      "api": 33,
+      "group": "ui",
+      "phase": "paper-read",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2b-33-ui-material",
+      "api": 33,
+      "group": "ui",
+      "phase": "material",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2b-33-ui-adaptation",
+      "api": 33,
+      "group": "ui",
+      "phase": "adaptation",
+      "method": "realMainActivityJourneyPhases"
+    },
+    {
+      "id": "C2b-33-continuation-recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "api": 33,
+      "group": "continuation",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-33-continuation-conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "api": 33,
+      "group": "continuation",
+      "method": "conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries"
+    },
+    {
+      "id": "C2b-33-quiz-checkerRejectsMissingWrongScopeAndMissingSource",
+      "api": 33,
+      "group": "quiz",
+      "method": "checkerRejectsMissingWrongScopeAndMissingSource"
+    },
+    {
+      "id": "C2b-33-quiz-freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "api": 33,
+      "group": "quiz",
+      "method": "freshFrozen42BindsEveryTaskThroughProductionAndReadsBack"
+    },
+    {
+      "id": "C2b-33-quiz-existingLegalDynamicAndRejectedBoundaryBindings",
+      "api": 33,
+      "group": "quiz",
+      "method": "existingLegalDynamicAndRejectedBoundaryBindings"
+    },
+    {
+      "id": "C2b-36-continuation-recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "api": 36,
+      "group": "continuation",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-36-continuation-conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "api": 36,
+      "group": "continuation",
+      "method": "conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries"
+    },
+    {
+      "id": "C2b-36-schedule-horizonKeepsSavedSlotsAcrossAscendingDays",
+      "api": 36,
+      "group": "schedule",
+      "method": "horizonKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C2b-36-schedule-nearTermKeepsSavedSlotsAcrossAscendingDays",
+      "api": 36,
+      "group": "schedule",
+      "method": "nearTermKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C2b-36-schedule-liveReflowPreservesSavedTodayAndFutureSlots",
+      "api": 36,
+      "group": "schedule",
+      "method": "liveReflowPreservesSavedTodayAndFutureSlots"
+    },
+    {
+      "id": "C2b-36-quiz-checkerRejectsMissingWrongScopeAndMissingSource",
+      "api": 36,
+      "group": "quiz",
+      "method": "checkerRejectsMissingWrongScopeAndMissingSource"
+    },
+    {
+      "id": "C2b-36-quiz-freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "api": 36,
+      "group": "quiz",
+      "method": "freshFrozen42BindsEveryTaskThroughProductionAndReadsBack"
+    },
+    {
+      "id": "C2b-36-quiz-existingLegalDynamicAndRejectedBoundaryBindings",
+      "api": 36,
+      "group": "quiz",
+      "method": "existingLegalDynamicAndRejectedBoundaryBindings"
+    },
+    {
+      "id": "C2b-36-backup-completeIdentityRestoreSeries",
+      "api": 36,
+      "group": "backup",
+      "method": "completeIdentityRestoreSeries"
+    },
+    {
+      "id": "C2b-33-scope-1",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-01",
+      "taskId": "h6:english-129#0#1",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-33-scope-2",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-02",
+      "taskId": "h6:english-129#0#2",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-33-scope-3",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-03",
+      "taskId": "h6:english-129#0#3",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-33-scope-4",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-04",
+      "taskId": "h6:english-129#0#4",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-33-scope-5",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-05",
+      "taskId": "h6:english-129#0#5",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-33-scope-6",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-06",
+      "taskId": "h6:english-129#0#6",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-36-scope-1",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-01",
+      "taskId": "h6:english-129#0#1",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-36-scope-2",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-02",
+      "taskId": "h6:english-129#0#2",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-36-scope-3",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-03",
+      "taskId": "h6:english-129#0#3",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-36-scope-4",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-04",
+      "taskId": "h6:english-129#0#4",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-36-scope-5",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-05",
+      "taskId": "h6:english-129#0#5",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2b-36-scope-6",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-06",
+      "taskId": "h6:english-129#0#6",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    }
+  ],
+  "scopeDateProtocol": "each exact frozen task separately on its simulated date; unique run/database; same explicit synthetic word input is independent fixture, never claim one batch actually learned on multiple days; restore 11-03 clock before default boundaries/UI; no natural reminder evidence",
+  "reuseBoundary": "C1 API33 schedule and backup results retain original test APK/source identity, never relabel C2; production APK must match exact C1 bytes before/after test-only build",
+  "supersedesUnexecuted": "C2 compile failed in owned test diagnostic interpolation; C2 records retained",
+  "uiSharedArchive": "C2b-JOURNEY-33"
+}

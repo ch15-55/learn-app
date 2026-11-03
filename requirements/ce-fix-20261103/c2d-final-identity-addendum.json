@@ -1,0 +1,116 @@
+{
+  "registeredAt": "2026-11-04T06:53:58.098136+08:00",
+  "candidate": "C2d",
+  "reason": "same production AND test APK pair on both APIs; original C1 backup not relabeled final",
+  "additionalRows": [
+    {
+      "id": "C2d-33-continuation-recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "api": 33,
+      "group": "continuation",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2d-33-continuation-conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "api": 33,
+      "group": "continuation",
+      "method": "conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries"
+    },
+    {
+      "id": "C2d-33-quiz-checkerRejectsMissingWrongScopeAndMissingSource",
+      "api": 33,
+      "group": "quiz",
+      "method": "checkerRejectsMissingWrongScopeAndMissingSource"
+    },
+    {
+      "id": "C2d-33-quiz-freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "api": 33,
+      "group": "quiz",
+      "method": "freshFrozen42BindsEveryTaskThroughProductionAndReadsBack"
+    },
+    {
+      "id": "C2d-33-quiz-existingLegalDynamicAndRejectedBoundaryBindings",
+      "api": 33,
+      "group": "quiz",
+      "method": "existingLegalDynamicAndRejectedBoundaryBindings"
+    },
+    {
+      "id": "C2d-33-scope-1",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-01",
+      "taskId": "h6:english-129#0#1",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2d-33-scope-2",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-02",
+      "taskId": "h6:english-129#0#2",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2d-33-scope-3",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-03",
+      "taskId": "h6:english-129#0#3",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2d-33-scope-4",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-04",
+      "taskId": "h6:english-129#0#4",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2d-33-scope-5",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-05",
+      "taskId": "h6:english-129#0#5",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2d-33-scope-6",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-06",
+      "taskId": "h6:english-129#0#6",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C2d-33-schedule-horizonKeepsSavedSlotsAcrossAscendingDays",
+      "api": 33,
+      "group": "schedule",
+      "method": "horizonKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C2d-33-schedule-nearTermKeepsSavedSlotsAcrossAscendingDays",
+      "api": 33,
+      "group": "schedule",
+      "method": "nearTermKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C2d-33-schedule-liveReflowPreservesSavedTodayAndFutureSlots",
+      "api": 33,
+      "group": "schedule",
+      "method": "liveReflowPreservesSavedTodayAndFutureSlots"
+    },
+    {
+      "id": "C2d-33-backup-completeIdentityRestoreSeries",
+      "api": 33,
+      "group": "backup",
+      "method": "completeIdentityRestoreSeries"
+    }
+  ],
+  "coreInstrumentPlanned": 36,
+  "backupPerApi": {
+    "warmup": 3,
+    "formal": 30,
+    "negative": 3
+  },
+  "allEarlierAttemptsRetained": true
+}

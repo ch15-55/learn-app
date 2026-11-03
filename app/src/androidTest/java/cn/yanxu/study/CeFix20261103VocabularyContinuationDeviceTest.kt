@@ -104,7 +104,7 @@ class CeFix20261103VocabularyContinuationDeviceTest {
             "requestedEvaluationDate" to evaluationDate.toString(), "requestedCurrentTaskId" to currentTaskId,
             "dbName" to dbName, "syntheticLearnerRecord" to true, "passed" to false)
         try {
-            require(today == evaluationDate) { "实际日期$today不同于登记日期$evaluationDate；日期漂移属夹具条件错误，不可伪造已学" }
+            require(today == evaluationDate) { "实际日期${today}不同于登记日期${evaluationDate}；日期漂移属夹具条件错误，不可伪造已学" }
             body(dbName, Repository(app, db))
             outcome["passed"] = true
         } catch (t: Throwable) {
