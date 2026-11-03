@@ -1,0 +1,30 @@
+{
+  "registeredAt": "2026-11-04T00:21:36.485773+08:00",
+  "candidate": "C1",
+  "ceRun": "C1-JOURNEY-33",
+  "onboard-study": {
+    "screen": "physical1080x2340 density440",
+    "network": "existing online; no service calls"
+  },
+  "followingPhases": {
+    "phases": [
+      "quiz-complete",
+      "paper-seed",
+      "paper-read",
+      "material",
+      "adaptation"
+    ],
+    "wmSize": "720x1280",
+    "wmDensity": 320,
+    "logicalDp": "360x640",
+    "fontScale": 1.4,
+    "airplaneMode": 1,
+    "wifi": "disabled",
+    "mobileData": "disabled"
+  },
+  "ordinaryProcessDeath": [
+    "after onboard-study, before quiz-complete",
+    "after paper-seed, before paper-read"
+  ],
+  "proof": "runner environments plus raw PID/command logs; no force-stop; offline synthetic archive; test records persistent snapshots; natural dates not claimed"
+}

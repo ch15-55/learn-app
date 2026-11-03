@@ -1,0 +1,169 @@
+{
+  "registeredAt": "2026-11-03T23:58:55.601800+08:00",
+  "candidate": "C1",
+  "plannedInstrumentCases": 24,
+  "rows": [
+    {
+      "id": "C1-33-continuation-recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "api": 33,
+      "group": "continuation",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C1-33-continuation-conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "api": 33,
+      "group": "continuation",
+      "method": "conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries"
+    },
+    {
+      "id": "C1-33-schedule-horizonKeepsSavedSlotsAcrossAscendingDays",
+      "api": 33,
+      "group": "schedule",
+      "method": "horizonKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C1-33-schedule-nearTermKeepsSavedSlotsAcrossAscendingDays",
+      "api": 33,
+      "group": "schedule",
+      "method": "nearTermKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C1-33-schedule-liveReflowPreservesSavedTodayAndFutureSlots",
+      "api": 33,
+      "group": "schedule",
+      "method": "liveReflowPreservesSavedTodayAndFutureSlots"
+    },
+    {
+      "id": "C1-33-quiz-checkerRejectsMissingWrongScopeAndMissingSource",
+      "api": 33,
+      "group": "quiz",
+      "method": "checkerRejectsMissingWrongScopeAndMissingSource"
+    },
+    {
+      "id": "C1-33-quiz-freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "api": 33,
+      "group": "quiz",
+      "method": "freshFrozen42BindsEveryTaskThroughProductionAndReadsBack"
+    },
+    {
+      "id": "C1-33-quiz-existingLegalDynamicAndRejectedBoundaryBindings",
+      "api": 33,
+      "group": "quiz",
+      "method": "existingLegalDynamicAndRejectedBoundaryBindings"
+    },
+    {
+      "id": "C1-33-backup-completeIdentityRestoreSeries",
+      "api": 33,
+      "group": "backup",
+      "method": "completeIdentityRestoreSeries"
+    },
+    {
+      "id": "C1-36-continuation-recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "api": 36,
+      "group": "continuation",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack"
+    },
+    {
+      "id": "C1-36-continuation-conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "api": 36,
+      "group": "continuation",
+      "method": "conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries"
+    },
+    {
+      "id": "C1-36-schedule-horizonKeepsSavedSlotsAcrossAscendingDays",
+      "api": 36,
+      "group": "schedule",
+      "method": "horizonKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C1-36-schedule-nearTermKeepsSavedSlotsAcrossAscendingDays",
+      "api": 36,
+      "group": "schedule",
+      "method": "nearTermKeepsSavedSlotsAcrossAscendingDays"
+    },
+    {
+      "id": "C1-36-schedule-liveReflowPreservesSavedTodayAndFutureSlots",
+      "api": 36,
+      "group": "schedule",
+      "method": "liveReflowPreservesSavedTodayAndFutureSlots"
+    },
+    {
+      "id": "C1-36-quiz-checkerRejectsMissingWrongScopeAndMissingSource",
+      "api": 36,
+      "group": "quiz",
+      "method": "checkerRejectsMissingWrongScopeAndMissingSource"
+    },
+    {
+      "id": "C1-36-quiz-freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "api": 36,
+      "group": "quiz",
+      "method": "freshFrozen42BindsEveryTaskThroughProductionAndReadsBack"
+    },
+    {
+      "id": "C1-36-quiz-existingLegalDynamicAndRejectedBoundaryBindings",
+      "api": 36,
+      "group": "quiz",
+      "method": "existingLegalDynamicAndRejectedBoundaryBindings"
+    },
+    {
+      "id": "C1-36-backup-completeIdentityRestoreSeries",
+      "api": 36,
+      "group": "backup",
+      "method": "completeIdentityRestoreSeries"
+    },
+    {
+      "id": "C1-33-ui-onboard-study",
+      "api": 33,
+      "group": "ui",
+      "method": "realMainActivityJourneyPhases",
+      "phase": "onboard-study"
+    },
+    {
+      "id": "C1-33-ui-quiz-complete",
+      "api": 33,
+      "group": "ui",
+      "method": "realMainActivityJourneyPhases",
+      "phase": "quiz-complete"
+    },
+    {
+      "id": "C1-33-ui-paper-seed",
+      "api": 33,
+      "group": "ui",
+      "method": "realMainActivityJourneyPhases",
+      "phase": "paper-seed"
+    },
+    {
+      "id": "C1-33-ui-paper-read",
+      "api": 33,
+      "group": "ui",
+      "method": "realMainActivityJourneyPhases",
+      "phase": "paper-read"
+    },
+    {
+      "id": "C1-33-ui-material",
+      "api": 33,
+      "group": "ui",
+      "method": "realMainActivityJourneyPhases",
+      "phase": "material"
+    },
+    {
+      "id": "C1-33-ui-adaptation",
+      "api": 33,
+      "group": "ui",
+      "method": "realMainActivityJourneyPhases",
+      "phase": "adaptation"
+    }
+  ],
+  "backupSeries": {
+    "perApiWarmup": 3,
+    "perApiFormal": 30,
+    "apis": [
+      33,
+      36
+    ],
+    "negativesPerApi": 3,
+    "repeatFailuresNeverDropped": true
+  },
+  "uiSharedArchive": "C1-JOURNEY-33",
+  "limits": "原28组功能登记维持；此文件是C1设备执行前方法与API分母，不把历史结果并入"
+}

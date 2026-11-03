@@ -176,7 +176,7 @@ class CeFix20261103JourneyDeviceTest {
             show(hasTestTag("focus-task-primary"))
         }
         step("focus-start-pause-real-timer") {
-            val title = rule.onNodeWithTag("focus-task-title").fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("") { it.text }
+            val title = rule.onNodeWithTag("focus-task-title", useUnmergedTree = true).fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("") { it.text }
             check(!File(shared, "onboard-task.txt").exists()) { "Shared task already exists; preserve original archive" }
             tag("focus-task-primary")
             rule.waitUntil(15000) { StudyTimerService.task.value != null }
@@ -503,10 +503,10 @@ class CeFix20261103JourneyDeviceTest {
                     pauseVisibleTimer()
                     assertNull("Leave no foreground study timer before parent's ordinary process kill", StudyTimerService.task.value)
                     val timerPrefs = app.getSharedPreferences("study-timer", 0)
-                    json(File(out, "phase-timer-state.json"), mapOf("ceRun" to ceRun, "runId" to runId, "phase" to phase,
+                    File(out, "phase-timer-state.json").writeText(app.repository.gson.newBuilder().serializeNulls().create().toJson(mapOf("ceRun" to ceRun, "runId" to runId, "phase" to phase,
                         "taskValue" to StudyTimerService.task.value, "secondsValue" to StudyTimerService.seconds.value,
                         "prefsHasTask" to timerPrefs.contains("task"), "prefsTask" to timerPrefs.getString("task", null),
-                        "capturedAt" to java.time.ZonedDateTime.now().toString()))
+                        "capturedAt" to java.time.ZonedDateTime.now().toString())))
                 }
             }.exceptionOrNull()
             if (terminalError == null && pauseFailure != null) terminalError = pauseFailure.stackTraceToString()

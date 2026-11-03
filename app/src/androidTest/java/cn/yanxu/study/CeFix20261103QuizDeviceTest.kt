@@ -179,11 +179,12 @@ class CeFix20261103QuizDeviceTest {
             record("legal-existing-preserved", original == repo.snapshot().record<TaskQuizBinding>("task-quiz:${task.id}"),
                 mapOf("beforeBinding" to original, "after" to row(repo, repo.snapshot(), task)))
             repo.putRecord("task-quiz:${task.id}", original.copy(questions = original.questions.take(4)))
+            val incompleteBefore = repo.snapshot().record<TaskQuizBinding>("task-quiz:${task.id}")
             val truncated = taskQuiz(repo.snapshot(), task)
             repo.bindScheduledQuizzes(listOf(task))
             val repaired = row(repo, repo.snapshot(), task)
             record("incomplete-old-rejected-and-rebound", truncated.questions.isEmpty() && truncated.stale && repaired["valid"] == true,
-                mapOf("rejectedView" to truncated, "after" to repaired))
+                mapOf("beforeBinding" to incompleteBefore, "rejectedView" to truncated, "after" to repaired))
             val wrong = original.copy(unitId = "cs-081#0")
             repo.putRecord("task-quiz:${task.id}", wrong)
             repo.bindScheduledQuizzes(listOf(task))

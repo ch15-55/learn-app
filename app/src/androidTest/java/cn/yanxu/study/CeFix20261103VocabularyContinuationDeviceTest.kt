@@ -21,6 +21,10 @@ class CeFix20261103VocabularyContinuationDeviceTest {
     private val app = ApplicationProvider.getApplicationContext<YanXuApp>()
     private val arguments get() = InstrumentationRegistry.getArguments()
     private val today get() = LocalDate.now()
+    private val evaluationDate get() = LocalDate.parse(arguments.getString("evaluationDate") ?: "2026-11-03")
+    private val currentTaskId get() = (arguments.getString("currentTaskId") ?: "h6:english-129#0#3").also {
+        require(it.matches(Regex("h6:english-129#0#[1-6]"))) { "currentTaskId必须是冻结42中的词义回忆后续步#1..#6" }
+    }
     private val words = "abandon=放弃\nbenefit=益处\ncontext=语境\nderive=推导\nevidence=证据"
 
     private data class Fixture(val repo: Repository, val tasks: List<LearningTask>)
@@ -97,9 +101,10 @@ class CeFix20261103VocabularyContinuationDeviceTest {
         val db = open(dbName)
         val outcome = linkedMapOf<String, Any?>("caseId" to name, "runId" to id, "sdk" to Build.VERSION.SDK_INT,
             "model" to Build.MODEL, "ownedAvd" to arguments.getString("ownedAvd"), "evaluationDate" to today.toString(),
+            "requestedEvaluationDate" to evaluationDate.toString(), "requestedCurrentTaskId" to currentTaskId,
             "dbName" to dbName, "syntheticLearnerRecord" to true, "passed" to false)
         try {
-            require(today == LocalDate.of(2026, 11, 3)) { "此反例绑定11-03当天；日期漂移属夹具条件错误，不可伪改日期" }
+            require(today == evaluationDate) { "实际日期$today不同于登记日期$evaluationDate；日期漂移属夹具条件错误，不可伪造已学" }
             body(dbName, Repository(app, db))
             outcome["passed"] = true
         } catch (t: Throwable) {
@@ -116,8 +121,9 @@ class CeFix20261103VocabularyContinuationDeviceTest {
     @Test fun recordedTodayFoundationContinuationBindsFiveAndReadsBack() = runBlocking(Dispatchers.IO) {
         scenario("VC01") { dbName, repo ->
             val fixture = generate(repo)
-            val task = fixture.tasks.first { it.id == "h6:english-129#0#3" }
+            val task = fixture.tasks.first { it.id == currentTaskId }
             assertEquals("必须使用生产42计划中的当天任务", today.toString(), task.date)
+            assertEquals("登记日期必须同时等于生产任务与实际系统日期", evaluationDate.toString(), task.date)
             val before = row(repo, repo.snapshot(), task)
             saveKnownWords(repo)
             // No direct bindTaskQuiz, static paper injection or fake historical study is used.
@@ -129,6 +135,7 @@ class CeFix20261103VocabularyContinuationDeviceTest {
             val saved = try { row(readRepo, readRepo.snapshot(), task) } finally { readDb.close() }
             output("VC01-actual", linkedMapOf("expectedGenerated" to 42, "generatedRead" to fixture.tasks.size,
                 "generatedIds" to fixture.tasks.map { it.id }, "evaluationDate" to today.toString(),
+                "requestedEvaluationDate" to evaluationDate.toString(), "requestedCurrentTaskId" to currentTaskId,
                 "knowledgeInput" to mapOf("source" to "explicit-synthetic-learner-record", "words" to words,
                     "recordedBeforeBinding" to true, "fabricatedMastery" to false),
                 "before" to before, "after" to after, "roomReadback" to saved))
