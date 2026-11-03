@@ -1,35 +1,178 @@
 {
   "registeredDate": "2026-11-03 Asia/Shanghai",
   "kind": "当前候选动态补测事前登记；不是原78项复核数量",
-  "order": ["冻结输入/构建/签名/装机身份", "API33备份smoke1与配卷/排程", "确认缺陷并最小修复及受影响回归", "冻结最终候选", "API33与API36各30正式备份/反例/完整读回及排程/配卷", "同档案真实UI四旅程与普通进程死亡/适配", "外部复算/报告/Git"],
+  "order": [
+    "冻结输入/构建/签名/装机身份",
+    "API33备份smoke1与配卷/排程",
+    "确认缺陷并最小修复及受影响回归",
+    "冻结最终候选",
+    "API33与API36各30正式备份/反例/完整读回及排程/配卷",
+    "同档案真实UI四旅程与普通进程死亡/适配",
+    "外部复算/报告/Git"
+  ],
   "fixture": "仅本轮独占yanxu-ce-fix-20261103-api33/api36合成档案；旧5795/5797不使用；每种数据层测试命名库独立，UI四旅程共用同一档案",
   "clock": "数据层固定2026-10-12..26及2026-11-03；UI专用模拟器设Asia/Shanghai、2026-11-03早晨，仅模拟场景，不计自然提醒",
   "metadataPolicy": "备份逐表完整稳定字段及全附件SHA；仅对象键顺序/表行顺序、ZIP时间、导出时间、恢复重命名路径按内容SHA一一替换、未导出的安全副本/WorkManager内部元数据允许差异。严格规则在首次样本前由backup测试输出并保存",
   "checks": [
-    {"id":"ID-C0","scenario":"C0输入/构建/生产与测试包/签名/装机SHA","expected":"全输入摘要前后不变，实际装机摘要等于生产包"},
-    {"id":"B33-SMOKE","scenario":"API33备份完整性smoke","formal":1,"warmup":0,"expected":"阶段耗时/异常可分，所有对象和附件读回相同；夹具问题先处理再正式系列"},
-    {"id":"B33-30","scenario":"API33最终候选近合法上限备份","formal":30,"warmup":3,"expected":"全部尝试保留；每次完整身份及附件SHA一致，逐阶段计时/异常/内存"},
-    {"id":"B36-30","scenario":"API36最终候选近合法上限备份","formal":30,"warmup":3,"expected":"与API33分列计数/分位，全部尝试保留，每次完整身份一致"},
-    {"id":"B33-NEG","scenario":"API33坏ZIP/缺项/同长篡改未改校验","expected":"3项明确拒绝，拒绝前后完整数据与附件身份不变"},
-    {"id":"B36-NEG","scenario":"API36坏ZIP/缺项/同长篡改未改校验","expected":"3项明确拒绝，拒绝前后完整数据与附件身份不变"},
-    {"id":"S33-F","scenario":"API33生产全程多日/当天未来手动保留/保护任务/额度/幂等","expected":"Room身份关联不变、无重叠；620/217/372/496额度；升序日期"},
-    {"id":"S33-N","scenario":"API33生产近程多日同规则","expected":"固定时段不动、保护优先、重复刷新幂等、作答计时不丢"},
-    {"id":"S33-L","scenario":"API33生产实时顺延同规则","expected":"新学不能抢占保留/保护任务，不能二次补回考试周额度"},
-    {"id":"S36-F","scenario":"API36生产全程多日同规则","expected":"与API33相同要求独立运行和证据"},
-    {"id":"S36-N","scenario":"API36生产近程多日同规则","expected":"与API33相同要求独立运行和证据"},
-    {"id":"S36-L","scenario":"API36生产实时顺延同规则","expected":"与API33相同要求独立运行和证据"},
-    {"id":"Q33-42","scenario":"API33同42冻结任务生产配卷fresh","expected":"任务ID一致，bindScheduledQuizzes后逐项范围/来源合法且5题，关库重开一致；缺卷必失败先存现场"},
-    {"id":"Q36-42","scenario":"API36同42冻结任务生产配卷fresh","expected":"同42任务生产路径独立执行，不静态联接替代"},
-    {"id":"Q33-B","scenario":"API33合法旧卷/动态词汇及失效错绑缺知识缺卷边界","expected":"合法保留，错绑拒绝，动态只考真实已记录知识，不充数"},
-    {"id":"Q36-B","scenario":"API36同配卷边界","expected":"同生产约束独立执行"},
-    {"id":"UI-01","scenario":"首次进入→真实建档→计划→开始第一项学习","expected":"点击MainActivity真实控件；profile及任务/计时实际保存读回"},
-    {"id":"UI-02","scenario":"学习→计时→小测→反馈→错题订正→复测→报告","expected":"同档案真实UI作答，草稿/成绩/错题/订正/复测和报告真实数据一致"},
-    {"id":"UI-03","scenario":"整卷开始→中断→普通进程死亡→恢复→提交→成绩","expected":"真实UI操作；外部记录PID消失/重启且无force-stop，草稿/最终成绩一致"},
-    {"id":"UI-04","scenario":"资料文字导入→搜索→阅读→备份→恢复→核对","expected":"真实UI控件和系统选择器；合成正文/任务数据保存恢复读回一致"},
-    {"id":"UI-05","scenario":"返回/切页/重复点击/离线/普通进程死亡","expected":"不重复记录、不丢草稿，不以Repository调用替代UI"},
-    {"id":"UI-06","scenario":"小屏/大字号/键盘遮挡","expected":"当前候选至少完整输入/作答/返回控件可操作，截图及保存读回"},
-    {"id":"ENG","scenario":"窄回归、必要JVM/lint/构建/设备及复算","expected":"按实际输入和数量报告，不继承旧计数；失败全部保留"},
-    {"id":"HIST-H01","scenario":"历史备份30失败原因追溯","expected":"只在找到原始阶段异常时归因；旧逐次已丢失则不可进一步归因"},
-    {"id":"BOUNDARY","scenario":"真机/真实AI-OCR/教材学科审定/自然跨日/长期收益","expected":"条件不足列未验，不能计App代码缺陷或外推模拟器短期结果"}
-  ]
+    {
+      "id": "ID-C0",
+      "scenario": "C0输入/构建/生产与测试包/签名/装机SHA",
+      "expected": "全输入摘要前后不变，实际装机摘要等于生产包"
+    },
+    {
+      "id": "B33-SMOKE",
+      "scenario": "API33备份完整性smoke",
+      "formal": 1,
+      "warmup": 0,
+      "expected": "阶段耗时/异常可分，所有对象和附件读回相同；夹具问题先处理再正式系列"
+    },
+    {
+      "id": "B33-30",
+      "scenario": "API33最终候选近合法上限备份",
+      "formal": 30,
+      "warmup": 3,
+      "expected": "全部尝试保留；每次完整身份及附件SHA一致，逐阶段计时/异常/内存"
+    },
+    {
+      "id": "B36-30",
+      "scenario": "API36最终候选近合法上限备份",
+      "formal": 30,
+      "warmup": 3,
+      "expected": "与API33分列计数/分位，全部尝试保留，每次完整身份一致"
+    },
+    {
+      "id": "B33-NEG",
+      "scenario": "API33坏ZIP/缺项/同长篡改未改校验",
+      "expected": "3项明确拒绝，拒绝前后完整数据与附件身份不变"
+    },
+    {
+      "id": "B36-NEG",
+      "scenario": "API36坏ZIP/缺项/同长篡改未改校验",
+      "expected": "3项明确拒绝，拒绝前后完整数据与附件身份不变"
+    },
+    {
+      "id": "S33-F",
+      "scenario": "API33生产全程多日/当天未来手动保留/保护任务/额度/幂等",
+      "expected": "Room身份关联不变、无重叠；620/217/372/496额度；升序日期"
+    },
+    {
+      "id": "S33-N",
+      "scenario": "API33生产近程多日同规则",
+      "expected": "固定时段不动、保护优先、重复刷新幂等、作答计时不丢"
+    },
+    {
+      "id": "S33-L",
+      "scenario": "API33生产实时顺延同规则",
+      "expected": "新学不能抢占保留/保护任务，不能二次补回考试周额度"
+    },
+    {
+      "id": "S36-F",
+      "scenario": "API36生产全程多日同规则",
+      "expected": "与API33相同要求独立运行和证据"
+    },
+    {
+      "id": "S36-N",
+      "scenario": "API36生产近程多日同规则",
+      "expected": "与API33相同要求独立运行和证据"
+    },
+    {
+      "id": "S36-L",
+      "scenario": "API36生产实时顺延同规则",
+      "expected": "与API33相同要求独立运行和证据"
+    },
+    {
+      "id": "Q33-42",
+      "scenario": "API33同42冻结任务生产配卷fresh",
+      "expected": "任务ID一致，bindScheduledQuizzes后逐项范围/来源合法且5题，关库重开一致；缺卷必失败先存现场"
+    },
+    {
+      "id": "Q36-42",
+      "scenario": "API36同42冻结任务生产配卷fresh",
+      "expected": "同42任务生产路径独立执行，不静态联接替代"
+    },
+    {
+      "id": "Q33-B",
+      "scenario": "API33合法旧卷/动态词汇及失效错绑缺知识缺卷边界",
+      "expected": "合法保留，错绑拒绝，动态只考真实已记录知识，不充数"
+    },
+    {
+      "id": "Q36-B",
+      "scenario": "API36同配卷边界",
+      "expected": "同生产约束独立执行"
+    },
+    {
+      "id": "UI-01",
+      "scenario": "首次进入→真实建档→计划→开始第一项学习",
+      "expected": "点击MainActivity真实控件；profile及任务/计时实际保存读回"
+    },
+    {
+      "id": "UI-02",
+      "scenario": "学习→计时→小测→反馈→错题订正→复测→报告",
+      "expected": "同档案真实UI作答，草稿/成绩/错题/订正/复测和报告真实数据一致"
+    },
+    {
+      "id": "UI-03",
+      "scenario": "整卷开始→中断→普通进程死亡→恢复→提交→成绩",
+      "expected": "真实UI操作；外部记录PID消失/重启且无force-stop，草稿/最终成绩一致"
+    },
+    {
+      "id": "UI-04",
+      "scenario": "资料文字导入→搜索→阅读→备份→恢复→核对",
+      "expected": "真实UI控件和系统选择器；合成正文/任务数据保存恢复读回一致"
+    },
+    {
+      "id": "UI-05",
+      "scenario": "返回/切页/重复点击/离线/普通进程死亡",
+      "expected": "不重复记录、不丢草稿，不以Repository调用替代UI"
+    },
+    {
+      "id": "UI-06",
+      "scenario": "小屏/大字号/键盘遮挡",
+      "expected": "当前候选至少完整输入/作答/返回控件可操作，截图及保存读回"
+    },
+    {
+      "id": "ENG",
+      "scenario": "窄回归、必要JVM/lint/构建/设备及复算",
+      "expected": "按实际输入和数量报告，不继承旧计数；失败全部保留"
+    },
+    {
+      "id": "HIST-H01",
+      "scenario": "历史备份30失败原因追溯",
+      "expected": "只在找到原始阶段异常时归因；旧逐次已丢失则不可进一步归因"
+    },
+    {
+      "id": "BOUNDARY",
+      "scenario": "真机/真实AI-OCR/教材学科审定/自然跨日/长期收益",
+      "expected": "条件不足列未验，不能计App代码缺陷或外推模拟器短期结果"
+    },
+    {
+      "id": "Q33-CONT-BEFORE",
+      "scenario": "当前日后续词义回忆任务有5个合法已记录词的生产配卷（修改前）",
+      "expected": "只在实际反例失败后修机制；先保存输入/来源/期望/原始结果"
+    },
+    {
+      "id": "Q33-CONT-AFTER",
+      "scenario": "同反例修改后，首步/未来/空词/旧绑定边界不降标准",
+      "expected": "当前合法词义回忆5题，首步构词静态卷不换，未来/知识不足等待，旧合法绑定保持"
+    },
+    {
+      "id": "Q36-CONT-AFTER",
+      "scenario": "API36独立执行同一词义后续机制",
+      "expected": "同生产规则、完整读回及未学/未来反例"
+    }
+  ],
+  "uiPhaseProtocol": {
+    "sharedArchiveKey": "ceRun=CE-JOURNEY-33，所有phase相同",
+    "perExecutionKey": "runId每phase唯一",
+    "phases": [
+      "onboard-study",
+      "quiz-complete",
+      "paper-seed",
+      "paper-read",
+      "material"
+    ],
+    "ordinaryProcessDeath": "阶段间先保留数据/截图，HOME后am kill目标包，记录PID消失/stopped=false，再真实MainActivity恢复；不用force-stop冒充",
+    "restoreProof": "导出ZIP逐条校验；真实UI增加临时差异；恢复成功提示+临时差异消失+ZIP基线全稳定对象回归",
+    "screenConditions": "正常分辨率后加360x640逻辑小屏/font_scale1.4/键盘输入，按实际执行阶段单列"
+  }
 }
