@@ -85,10 +85,15 @@ class CeFix20261103JourneyDeviceTest {
     }
     private fun show(matcher: SemanticsMatcher, timeout: Long = 45000): SemanticsNodeInteraction {
         rule.waitUntil(timeout) {
-            val found = rule.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
+            val activePackage=instrumentation.uiAutomation.rootInActiveWindow?.packageName?.toString()
+            if(activePackage in setOf("com.android.permissioncontroller","com.google.android.permissioncontroller")) {
+                capture("system-notification-permission")
+                systemTap("Allow", "ALLOW", "允许")
+            }
+            val found = rule.onAllNodes(matcher).fetchSemanticsNodes(false).isNotEmpty()
             if (found) true else {
                 val lists = rule.onAllNodes(hasScrollToIndexAction())
-                lists.fetchSemanticsNodes().indices.reversed().any { i -> runCatching { lists[i].performScrollToNode(matcher) }.isSuccess }
+                lists.fetchSemanticsNodes(false).indices.reversed().any { i -> runCatching { lists[i].performScrollToNode(matcher) }.isSuccess }
             }
         }
         val node = rule.onAllNodes(matcher).onFirst()
@@ -172,10 +177,13 @@ class CeFix20261103JourneyDeviceTest {
         }
         step("focus-start-pause-real-timer") {
             val title = rule.onNodeWithTag("focus-task-title").fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("") { it.text }
-            val task = snapshot().tasks.single { it.title == title && it.date == LocalDate.now().toString() }
             check(!File(shared, "onboard-task.txt").exists()) { "Shared task already exists; preserve original archive" }
-            File(shared, "onboard-task.txt").writeText(task.id)
             tag("focus-task-primary")
+            rule.waitUntil(15000) { StudyTimerService.task.value != null }
+            val task = snapshot().tasks.single { it.id == StudyTimerService.task.value!! }
+            assertEquals(title, task.title)
+            assertEquals(LocalDate.now().toString(), task.date)
+            File(shared, "onboard-task.txt").writeText(task.id)
             show(hasTestTag("task-primary"))
             SystemClock.sleep(6500)
             // The focus button starts study through the production entry. Do not replace it with VM calls.
@@ -294,7 +302,8 @@ class CeFix20261103JourneyDeviceTest {
             assertEquals(listOf(8, 7, 9), snapshot().paperExam(id)?.groups?.map { it.score })
             launch(id); show(hasText("CE合成整卷-$ceRun", substring = true))
             field("失分原因/备注（可留空）", "CE合成：第二组计算核对不充分")
-            tap("全部独立完成"); tap("未严格限时"); tap("结束整卷并保存")
+            tap("全部独立完成"); tap("未严格限时")
+            show(hasText("结束整卷并保存")).performTouchInput { doubleClick() }
             waitSaved { it.paperExam(id)?.status == "done" && it.exams.any { e -> e.id == "paper:$id" } }
             val s = snapshot(); val exam = s.exams.single { it.id == "paper:$id" }
             assertEquals(24f, exam.score, 0.01f); assertEquals(30, exam.maximum)
@@ -441,6 +450,32 @@ class CeFix20261103JourneyDeviceTest {
         }
     }
 
+    private fun adaptation() {
+        launch()
+        step("small-large-font-keyboard-and-cancel") {
+            val before = snapshot().goal
+            bottom("我的"); tag("entry:me/profile")
+            show(hasSetTextAction() and (hasText("目标院校") or hasAnyDescendant(hasText("目标院校")))).performClick()
+            field("目标院校", "CE小屏键盘草稿-$runId")
+            SystemClock.sleep(800)
+            val ime = ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand("dumpsys input_method")).use { String(it.readBytes()) }
+            File(out, "keyboard-state.txt").writeText(ime)
+            assertTrue("software keyboard actually visible", ime.contains("mInputShown=true") || ime.contains("inputShown=true"))
+            show(hasText("保存并重排")).assertIsDisplayed()
+            capture("keyboard-save-control-visible")
+            pressBack(); tap("取消")
+            assertEquals(before, snapshot().goal)
+        }
+        step("repeat-navigation-preserves-learning-records") {
+            val before = snapshot()
+            bottom("复盘"); bottom("复盘")
+            val after = snapshot()
+            assertEquals(before.attempts, after.attempts)
+            assertEquals(before.exams, after.exams)
+            assertEquals(before.textMaterials(), after.textMaterials())
+        }
+    }
+
     @Test fun realMainActivityJourneyPhases() {
         DeviceGuard.requireOwnedEmulator()
         var terminalError: String? = null
@@ -451,6 +486,7 @@ class CeFix20261103JourneyDeviceTest {
                 "paper-seed" -> paperSeed()
                 "paper-read" -> paperRead()
                 "material" -> material()
+                "adaptation" -> adaptation()
                 else -> error("Unknown registered phase: $phase")
             }
             assertTrue("Optional steps also retain failure: $results", results.all { it["status"] == "passed" })
@@ -466,17 +502,25 @@ class CeFix20261103JourneyDeviceTest {
                     }
                     pauseVisibleTimer()
                     assertNull("Leave no foreground study timer before parent's ordinary process kill", StudyTimerService.task.value)
+                    val timerPrefs = app.getSharedPreferences("study-timer", 0)
+                    json(File(out, "phase-timer-state.json"), mapOf("ceRun" to ceRun, "runId" to runId, "phase" to phase,
+                        "taskValue" to StudyTimerService.task.value, "secondsValue" to StudyTimerService.seconds.value,
+                        "prefsHasTask" to timerPrefs.contains("task"), "prefsTask" to timerPrefs.getString("task", null),
+                        "capturedAt" to java.time.ZonedDateTime.now().toString()))
                 }
             }.exceptionOrNull()
             if (terminalError == null && pauseFailure != null) terminalError = pauseFailure.stackTraceToString()
             json(File(out, "phase-result.json"), mapOf("ceRun" to ceRun, "runId" to runId, "phase" to phase,
                 "status" to if (terminalError == null && results.isNotEmpty() && results.all { it["status"] == "passed" }) "passed" else "failed",
                 "terminalError" to terminalError,
+                "javaTimezone" to java.time.ZoneId.systemDefault().id,
+                "javaDateTime" to java.time.ZonedDateTime.now().toString(),
                 "expectedStepIds" to when (phase) {
                     "onboard-study" -> listOf("fresh-initialization", "ui-onboard", "focus-start-pause-real-timer", "two-real-answers-leave-draft", "phase-timer-paused")
                     "quiz-complete" -> listOf("resume-draft-submit-feedback", "wrong-correction-real-ui", "real-wrong-redo", "independent-retest-and-report", "complete-small-step-and-persist-learning-loop", "learning-report-visible", "phase-timer-paused")
                     "paper-seed" -> listOf("real-paper-start", "paper-scores-pause-leave", "phase-timer-paused")
                     "paper-read" -> listOf("paper-read-after-external-process-death", "paper-grade-visible", "phase-timer-paused")
+                    "adaptation" -> listOf("small-large-font-keyboard-and-cancel", "repeat-navigation-preserves-learning-records", "phase-timer-paused")
                     else -> listOf("ui-text-import-search-reading", "real-backup-export-SAF", "temporary-ui-material-before-restore", "real-backup-preview-restore-SAF", "phase-timer-paused")
                 }, "results" to results, "externalProcessDeath" to "must be proven by parent's HOME/am kill logs, not by this test"))
             scenario?.close()

@@ -67,6 +67,9 @@ class CeFix20261103BackupDeviceTest {
             .put("avd", DeviceGuard.avdName()).put("serial", DeviceGuard.serialNumber())
             .put("package", app.packageName).put("versionName", info.versionName.orEmpty())
             .put("versionCode", code)
+            .put("maxJavaHeapBytes", Runtime.getRuntime().maxMemory())
+            .put("javaTimezone", java.time.ZoneId.systemDefault().id)
+            .put("javaDateTime", java.time.ZonedDateTime.now().toString())
             .put("debuggable", app.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0)
     }
 

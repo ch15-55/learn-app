@@ -169,10 +169,12 @@
       "quiz-complete",
       "paper-seed",
       "paper-read",
-      "material"
+      "material",
+      "adaptation"
     ],
     "ordinaryProcessDeath": "阶段间先保留数据/截图，HOME后am kill目标包，记录PID消失/stopped=false，再真实MainActivity恢复；不用force-stop冒充",
     "restoreProof": "导出ZIP逐条校验；真实UI增加临时差异；恢复成功提示+临时差异消失+ZIP基线全稳定对象回归",
-    "screenConditions": "正常分辨率后加360x640逻辑小屏/font_scale1.4/键盘输入，按实际执行阶段单列"
+    "screenConditions": "正常分辨率后加360x640逻辑小屏/font_scale1.4/键盘输入，按实际执行阶段单列",
+    "adaptationEvidence": "API33同合成档案：720x1280/density320/font_scale1.4，输入法实际显示，保存按钮可见但取消不改目标，重复导航数据不重复；runner保留环境，测试保留keyboard-state.txt和前后snapshot"
   }
 }

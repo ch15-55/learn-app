@@ -388,8 +388,9 @@ fun quizMaterialMatches(task:LearningTask, node:SyllabusNode?):Boolean {
     return true
 }
 
-fun quizScopeFingerprint(task:LearningTask, progress:BookProgress):String {
-    val raw=listOf(task.nodeId,stableQuizScope(task.customSource),progress.book,progress.edition,progress.sectionIndex.toString(),progress.vocabulary,progress.passage).joinToString("\u0001")
+fun quizScopeFingerprint(task:LearningTask, progress:BookProgress, includeConceptVocabulary:Boolean=false):String {
+    val content=if(!includeConceptVocabulary && fixedRootVocabularyConcept(task))progress.copy(vocabulary="",passage="") else progress
+    val raw=listOf(task.nodeId,stableQuizScope(task.customSource),content.book,content.edition,content.sectionIndex.toString(),content.vocabulary,content.passage).joinToString("\u0001")
     val digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
     return digest.take(8).joinToString(""){"%02x".format(it)}
 }
@@ -400,8 +401,9 @@ fun quizScopeFingerprint(task:LearningTask, progress:BookProgress):String {
  * 指纹变了不一定换了内容——改了时长就会变。范围身份只在小节、目标、单元、
  * 书签定位这些**学习内容**上变化，所以“日期变了但学习内容没变”不会因此丢卷。
  */
-fun quizScopeIdentity(task:LearningTask, progress:BookProgress):String {
-    val raw=listOf(task.nodeId,stableQuizIdentityScope(task.customSource),progress.book,progress.edition,progress.sectionIndex.toString(),progress.vocabulary,progress.passage).joinToString("\u0001")
+fun quizScopeIdentity(task:LearningTask, progress:BookProgress, includeConceptVocabulary:Boolean=false):String {
+    val content=if(!includeConceptVocabulary && fixedRootVocabularyConcept(task))progress.copy(vocabulary="",passage="") else progress
+    val raw=listOf(task.nodeId,stableQuizIdentityScope(task.customSource),content.book,content.edition,content.sectionIndex.toString(),content.vocabulary,content.passage).joinToString("\u0001")
     val digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
     return digest.take(8).joinToString(""){"%02x".format(it)}
 }
@@ -504,8 +506,12 @@ fun taskQuiz(s:StudySnapshot, task:LearningTask):TaskQuizView {
  */
 fun sameScopeIdentity(binding:TaskQuizBinding,task:LearningTask,progress:BookProgress):Boolean {
     val stored=binding.identityOrEmpty()
-    if(stored.isBlank())return false
-    return stored==quizScopeIdentity(task,progress)
+    if(stored.isNotBlank() && stored==quizScopeIdentity(task,progress))return true
+    // 只兼容能用当前完整范围核实的旧概念卷；无法从旧哈希推断已丢失的词表/书目。
+    if(!fixedRootVocabularyConcept(task) || !binding.questions.legalPaper() || binding.unitId.isBlank() ||
+        binding.unitId!=cn.yanxu.study.engine.TaskScopes.declaredUnit(task))return false
+    return binding.fingerprint==quizScopeFingerprint(task,progress,includeConceptVocabulary=true) ||
+        stored.isNotBlank() && stored==quizScopeIdentity(task,progress,includeConceptVocabulary=true)
 }
 
 /** 缺卷文案说清真实原因和现有操作，不用“准备中”占位。 */
@@ -634,14 +640,32 @@ suspend fun Repository.migrateLegacyQuizBindings(tasks:List<LearningTask>) {
     }
 }
 
-/** 标准复习线，或旧格式里写明是这次选出的词。词根知识课即使挂在 english-129 上也不算词表复习。 */
+/** 只将明确的后续词义回忆步骤归入词表练习，首步词根定义仍用其固定概念卷。 */
+private fun vocabularyPracticeContinuation(task:LearningTask):Boolean {
+    if(task.nodeId!="english-129" || task.kind!="基础" ||
+        cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"学习线")!="english-vocabulary")return false
+    val unit=cn.yanxu.study.engine.TaskScopes.parseUnit(cn.yanxu.study.engine.TaskScopes.declaredUnit(task)) ?: return false
+    return unit.nodeId==task.nodeId && unit.sectionIndex>=0 && unit.stepIndex>0 &&
+        cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"今天只做").contains("遮住释义回忆刚选的词")
+}
+
+private fun fixedRootVocabularyConcept(task:LearningTask):Boolean {
+    val unit=cn.yanxu.study.engine.TaskScopes.parseUnit(cn.yanxu.study.engine.TaskScopes.declaredUnit(task)) ?: return false
+    return isRootVocabularyLesson(task) && unit.nodeId==task.nodeId && unit.sectionIndex>=0 && unit.stepIndex==0 &&
+        cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"今天只做").contains("这一步只核对讲解里的定义")
+}
+
+/** 标准复习、明确的词义后续步或旧词表任务；词根定义课不混入词表。 */
 fun holdsVocabularySlot(task:LearningTask):Boolean {
     val line=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"学习线")
     if(line=="english-vocabulary" && task.kind=="复习")return true
+    if(vocabularyPracticeContinuation(task))return true
     return isLegacyWordListTask(task)
 }
 
-fun isRecordedVocabularyTask(task:LearningTask):Boolean = holdsVocabularySlot(task) && task.date<=java.time.LocalDate.now().toString()
+fun isRecordedVocabularyTask(task:LearningTask):Boolean = holdsVocabularySlot(task) &&
+    if(vocabularyPracticeContinuation(task))task.date==java.time.LocalDate.now().toString()
+    else task.date<=java.time.LocalDate.now().toString()
 
 fun isLegacyWordListTask(task:LearningTask):Boolean {
     if(task.nodeId!="english-129")return false
@@ -656,6 +680,7 @@ fun isLegacyWordListTask(task:LearningTask):Boolean {
 
 fun isRootVocabularyLesson(task:LearningTask):Boolean {
     if(task.nodeId!="english-129" || task.kind!="基础")return false
+    if(vocabularyPracticeContinuation(task))return false
     val section=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"小节")
     val goal=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,"目标")
     return section.contains("词根") || goal.contains("词根") || goal=="主动回忆、词性和语境义"

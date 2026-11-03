@@ -121,7 +121,8 @@ class IntensiveAuditTableTest {
     }
 
     private fun evidenceDir(): File =
-        File(repoRoot(), "requirements/evidence/intensive-20261021").apply { mkdirs() }
+        File(System.getProperty("yanxu.evidenceRoot") ?: File(repoRoot(), "requirements/evidence").path,
+            "intensive-20261021").apply { mkdirs() }
 
     private fun curriculumNodes(): List<SyllabusNode> {
         val raw = JsonParser.parseString(asset("curriculum.json").readText())
