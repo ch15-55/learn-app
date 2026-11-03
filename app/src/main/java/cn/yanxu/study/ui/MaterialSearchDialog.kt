@@ -166,7 +166,7 @@ fun MaterialSearchDialog(
                 }
                 HorizontalDivider()
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    Text("文字资料（TXT/粘贴或 PDF 页 OCR）", style = MaterialTheme.typography.labelLarge)
+                    Text("文字资料（TXT/粘贴或 PDF 页 OCR）", Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
                     TextButton({ importOpen = !importOpen }) { Text(if (importOpen) "收起" else "导入") }
                 }
                 if (importOpen) {

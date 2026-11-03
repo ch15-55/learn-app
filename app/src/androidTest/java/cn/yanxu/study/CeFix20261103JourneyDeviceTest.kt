@@ -347,11 +347,19 @@ class CeFix20261103JourneyDeviceTest {
         var target: AccessibilityNodeInfo? = null
         val end = SystemClock.uptimeMillis() + 15000
         while (target == null && SystemClock.uptimeMillis() < end) {
-            target = systemNodes().firstOrNull { n -> labels.any { it.equals(n.text?.toString(), true) || it.equals(n.contentDescription?.toString(), true) } }
+            target = systemNodes().asSequence().filter { n ->
+                n.isVisibleToUser && labels.any { it.equals(n.text?.toString(), true) || it.equals(n.contentDescription?.toString(), true) }
+            }.mapNotNull { matched ->
+                var node = matched
+                while (!node.isClickable && node.parent != null) node = node.parent
+                node.takeIf { it.isClickable && it.isEnabled && it.isVisibleToUser }
+            }.firstOrNull()
             if (target == null) SystemClock.sleep(200)
         }
-        var node = target ?: error("System picker control absent: ${labels.toList()}")
-        while (!node.isClickable && node.parent != null) node = node.parent
+        val node = target ?: error("Clickable system picker control absent: ${labels.toList()}")
+        json(File(out, "system-click-${SystemClock.uptimeMillis()}.json"), mapOf("labels" to labels.toList(),
+            "viewId" to node.viewIdResourceName, "text" to node.text?.toString(), "description" to node.contentDescription?.toString(),
+            "clickable" to node.isClickable, "enabled" to node.isEnabled, "visible" to node.isVisibleToUser))
         check(node.performAction(AccessibilityNodeInfo.ACTION_CLICK)) { "System click failed: ${labels.toList()}" }
         SystemClock.sleep(400)
     }
