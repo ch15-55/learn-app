@@ -42,6 +42,10 @@ object TaskScopes {
 
     fun roundOf(task: LearningTask): String = when {
         task.kind == KEEP -> KEEP
+        // 2026-11-04（deepseek-fix）：默认计划把二轮巩固块标成 kind=二轮，
+        // 但内容单元仍是 `<节点>#<小节>#keep`；按声明单元统一轮次身份，
+        // 让两种计划器对同一内容单元领到同一份二轮巩固卷。
+        declaredUnit(task).endsWith(KEEP_SUFFIX) -> KEEP
         task.kind in round2Kinds || task.kind == ROUND2 -> ROUND2
         else -> BASE
     }

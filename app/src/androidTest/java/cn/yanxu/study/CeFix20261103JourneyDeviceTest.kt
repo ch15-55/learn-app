@@ -343,7 +343,7 @@ class CeFix20261103JourneyDeviceTest {
         fun walk(n: AccessibilityNodeInfo?) { if (n == null) return; out += n; for (i in 0 until n.childCount) walk(n.getChild(i)) }
         walk(instrumentation.uiAutomation.rootInActiveWindow); return out
     }
-    private fun systemTap(vararg labels: String, ancestorSuffix: String? = null) {
+    private fun systemTap(vararg labels: String, ancestorSuffix: String? = null, packageSuffix: String? = null) {
         var target: AccessibilityNodeInfo? = null
         val end = SystemClock.uptimeMillis() + 15000
         while (target == null && SystemClock.uptimeMillis() < end) {
@@ -354,7 +354,8 @@ class CeFix20261103JourneyDeviceTest {
                     inScope = parent.viewIdResourceName?.endsWith(ancestorSuffix!!) == true
                     parent = parent.parent
                 }
-                inScope && n.isVisibleToUser && labels.any { it.equals(n.text?.toString(), true) || it.equals(n.contentDescription?.toString(), true) }
+                val packageOk = packageSuffix == null || n.packageName?.toString()?.contains(packageSuffix) == true
+                inScope && packageOk && n.isVisibleToUser && labels.any { it.equals(n.text?.toString(), true) || it.equals(n.contentDescription?.toString(), true) }
             }.mapNotNull { matched ->
                 var node = matched
                 while (!node.isClickable && node.parent != null) node = node.parent
@@ -376,7 +377,13 @@ class CeFix20261103JourneyDeviceTest {
         if (systemNodes().none { it.viewIdResourceName?.endsWith("/roots_list") == true && it.isVisibleToUser }) {
             systemTap("Show roots", "显示根目录", "打开导航抽屉", "Open navigation drawer")
         }
-        systemTap("Downloads", "下载", ancestorSuffix = "/roots_list")
+        if (systemNodes().any { it.viewIdResourceName?.endsWith("/roots_list") == true && it.isVisibleToUser }) {
+            systemTap("Downloads", "下载", ancestorSuffix = "/roots_list")
+        } else {
+            // Android 13 DocumentsUI 的 "Save to" 抽屉把 Downloads 作为可点击行，
+            // 没有 roots_list 祖先；限定 documentsui 包，避免点中背后 App 的同名标题。
+            systemTap("Downloads", "下载", packageSuffix = "documentsui")
+        }
     }
     private fun stableState(s: StudySnapshot): Map<String, List<String>> {
         // Compare every persisted snapshot collection, not only convenient material markers.

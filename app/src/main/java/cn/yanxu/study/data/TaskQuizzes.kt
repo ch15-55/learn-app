@@ -442,6 +442,48 @@ fun quizPaperSeal(assessmentId:String, questions:List<QuizQuestion>):String {
 }
 
 /**
+ * 2026-11-04（deepseek-fix，EV-07）：静态目录卷在**绑定时**生成一次稳定选项排列。
+ *
+ * 只在新建/换绑 binding 时调用；已有 binding 不重排，历史 QuizResult 自带题面快照不重写。
+ * 排列由 taskId + assessmentId 决定，绑定后返回、切页、进程恢复都读同一份 binding，顺序不会乱变。
+ * 对依赖「以上/上述/前者/后者」或选项自带 A./B. 前缀的题保持原序，避免破坏指代。
+ */
+fun optionOrderSensitive(q: QuizQuestion): Boolean {
+    val text = q.prompt + "\u0001" + q.options.joinToString("\u0001")
+    if (listOf("以上", "上述", "前者", "后者", "选项顺序").any { text.contains(it) }) return true
+    if (q.options.any { it.trim().matches(Regex("^[A-Da-d][.、．].*")) }) return true
+    return false
+}
+
+fun stableOptionPermutation(seed: String, questionId: String): List<Int> {
+    val digest = java.security.MessageDigest.getInstance("SHA-256")
+        .digest("$seed\u0001$questionId".toByteArray(Charsets.UTF_8))
+    var value = 0L
+    digest.take(8).forEach { b -> value = (value shl 8) or (b.toLong() and 0xffL) }
+    val random = java.util.Random(value)
+    val order = MutableList(4) { it }
+    for (i in 3 downTo 1) {
+        val j = random.nextInt(i + 1)
+        val tmp = order[i]; order[i] = order[j]; order[j] = tmp
+    }
+    // 不保留恒等排列：每个可重排题都至少换一次位置，答案位置才真正分散。
+    if (order.indices.all { order[it] == it }) order.add(order.removeAt(0))
+    return order
+}
+
+fun shuffleOptionsForBinding(questions: List<QuizQuestion>, seed: String): List<QuizQuestion> =
+    questions.map { q ->
+        if (q.options.size != 4 || q.answers.isEmpty() || optionOrderSensitive(q)) q
+        else {
+            val order = stableOptionPermutation(seed, q.id)
+            val options = order.map { q.options[it] }
+            val answers = q.answers.map { old -> order.indexOf(old) }.distinct().sorted()
+            if (answers.size != q.answers.size || answers.any { it < 0 }) q
+            else q.copy(options = options, answers = answers)
+        }
+    }
+
+/**
  * 2026-11-02（A02）：采用客观成绩时同时带上**应用题子集**正确率。
  * 混合卷里应用题的表现才是应用证据；整卷总分不能代替它。
  */
@@ -611,7 +653,12 @@ suspend fun Repository.bindScheduledQuizzes(tasks:List<LearningTask>) {
             noteQuizMiss(s,task,QuizMiss.BIND_FAILED,scope,"范围变过，旧卷保留不换")
             return@forEach
         }
-        val marked=vocab ?: paper?.questions?.map{it.copy(coversCurrent=it.coversCurrent==true,applied=it.applied)} ?: return@forEach
+        val marked=when {
+            vocab!=null -> vocab
+            paper!=null -> shuffleOptionsForBinding(paper.questions,"${task.id}\u0001${paper.assessmentId}")
+                .map{it.copy(coversCurrent=it.coversCurrent==true,applied=it.applied)}
+            else -> return@forEach
+        }
         if(!marked.legalPaper()){noteQuizMiss(s,task,QuizMiss.INCOMPLETE,scope);return@forEach}
         val objective=if(vocab!=null)"只考查已经记录的词，不把未记录的词算成已学" else paper?.objective.orEmpty()
         val assessment=if(vocab!=null)"vocab:${task.id}" else paper?.assessmentId.orEmpty()

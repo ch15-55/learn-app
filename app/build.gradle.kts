@@ -10,6 +10,37 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
+// 2026-11-04（deepseek-fix）：签名材料只从本机环境变量读取，仓库不再保存口令或私人路径。
+// 缺任何一项时，发布构建在 validateSigningRelease 明确失败，不静默退回其他密钥。
+val releaseStorePath = System.getenv("YANXU_KEYSTORE").orEmpty()
+val releaseStorePassword = System.getenv("YANXU_KEYSTORE_PASSWORD").orEmpty()
+val releaseKeyAlias = System.getenv("YANXU_KEY_ALIAS").orEmpty()
+val releaseKeyPassword = System.getenv("YANXU_KEY_PASSWORD").orEmpty()
+
+fun missingReleaseSigning(): List<String> {
+    val missing = mutableListOf<String>()
+    if (releaseStorePath.isBlank()) missing += "YANXU_KEYSTORE"
+    if (releaseStorePassword.isBlank()) missing += "YANXU_KEYSTORE_PASSWORD"
+    if (releaseKeyAlias.isBlank()) missing += "YANXU_KEY_ALIAS"
+    if (releaseKeyPassword.isBlank()) missing += "YANXU_KEY_PASSWORD"
+    if (releaseStorePath.isNotBlank() && !file(releaseStorePath).isFile) missing += "YANXU_KEYSTORE（文件不存在）"
+    return missing
+}
+
+// 显式请求发布构建时，在配置阶段就给出缺项清单；AGP 在该配置不完整时不会注册
+// validateSigningRelease，不能只靠任务内检查。
+val requestedReleaseTask = gradle.startParameter.taskNames.any {
+    val leaf = it.substringAfterLast(':')
+    leaf == "assembleRelease" || leaf == "bundleRelease" || leaf == "packageRelease" ||
+        leaf == "installRelease" || leaf == "validateSigningRelease"
+}
+if (requestedReleaseTask) {
+    val missing = missingReleaseSigning()
+    check(missing.isEmpty()) {
+        "发布签名配置缺失：${missing.joinToString("、")}。请在本机环境变量中设置；仓库不保存签名口令或密钥文件。"
+    }
+}
+
 android {
     namespace = "cn.yanxu.study"
     compileSdk = 36
@@ -36,8 +67,10 @@ android {
     buildFeatures { compose = true }
     signingConfigs {
         create("personal") {
-            storeFile=file(System.getenv("YANXU_KEYSTORE") ?: "${System.getProperty("user.home")}/.codex/yanxu-signing/yanxu.keystore")
-            storePassword="android";keyAlias="androiddebugkey";keyPassword="android"
+            storeFile = if (releaseStorePath.isBlank()) null else file(releaseStorePath)
+            if (releaseStorePassword.isNotBlank()) storePassword = releaseStorePassword
+            if (releaseKeyAlias.isNotBlank()) keyAlias = releaseKeyAlias
+            if (releaseKeyPassword.isNotBlank()) keyPassword = releaseKeyPassword
             enableV1Signing=true;enableV2Signing=true;enableV3Signing=true
         }
     }
@@ -55,8 +88,27 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    testOptions { unitTests.isReturnDefaultValues = true; unitTests.all{it.systemProperty("yanxu.assets",file("src/main/assets").absolutePath)} }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+        val evidenceRoot = providers.systemProperty("yanxu.evidenceRoot")
+        unitTests.all {
+            it.systemProperty("yanxu.assets", file("src/main/assets").absolutePath)
+            // 2026-11-04（deepseek-fix）：只在显式传入时重定向证据输出，默认行为不变。
+            if (evidenceRoot.isPresent) it.systemProperty("yanxu.evidenceRoot", evidenceRoot.get())
+        }
+    }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+}
+// 2026-11-04（deepseek-fix）：发布签名缺项时在 validateSigningRelease 明确失败。
+tasks.configureEach {
+    if (name == "validateSigningRelease") {
+        doFirst {
+            val missing = missingReleaseSigning()
+            check(missing.isEmpty()) {
+                "发布签名配置缺失：${missing.joinToString("、")}。请在本机环境变量中设置；仓库不保存签名口令或密钥文件。"
+            }
+        }
+    }
 }
 // Gradle 8.11 把 worker 类路径写进 @argfile，编码是 JVM 默认字符集（本仓库为 UTF-8）。
 // Windows 启动器却按系统 ANSI 代码页读取 @argfile。路径里的中文会被读坏，测试类在 BuiltinClassLoader 里找不到。
