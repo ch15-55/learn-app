@@ -6,6 +6,10 @@
 
 本机可执行的修复、回归、设备证据和文档已完成。Git 分支/提交/远端 SHA 以最终 `git log`、`git ls-remote` 和本地 `build/deepseek-fix-20261104/root/git-final-receipt.json` 为准；本文件是**已测试候选与本地交付**的记录，不是正式发布。
 
+- 实现提交：`882c790`（10 文件，3124 insertions）。
+- 文档提交：`731ab48`（6 文件，1055 insertions）。
+- 首次推送远端 `task/deepseek-fix-20261104` 为 `731ab48fe4733e25a83c2aa8797b44da6b5f5432`；本 follow-up 文档提交后的最终分支头以本地回执为准。
+
 - 共享检出仍为 `task/ce-fix-20261103` / `3d0c3f6`；评测文档分支 `task/comprehensive-eval-20261104` / `912591e7` 是文档备份，不是 App 基线。
 - C1 生产候选：`cn.yanxu.study` 2.0.33/76，**20,852,618B**，SHA-256 `615aa0855b5c3ca3bd1926f9f13b05daf95fee20e57fc2cf0808bcecfeb59e92`；非 debuggable；证书 `aeed2376…`；v2/v3 有效。
 - 测试 APK：2,186,745B，SHA-256 `803c361ca062c0b960968820aae1abbf1198fc9a40c188f23c05f31f8c27ff1c`。
