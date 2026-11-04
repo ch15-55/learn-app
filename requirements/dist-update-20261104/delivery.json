@@ -1,0 +1,29 @@
+{
+  "operation": "local-dist-update",
+  "at": "2026-11-04T10:04:19.245121+08:00",
+  "candidate": "C4b",
+  "version": "2.0.33",
+  "versionCode": 76,
+  "package": "cn.yanxu.study",
+  "bytes": 20843524,
+  "sha256": "3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e",
+  "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+  "previousSha256": "bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3",
+  "sourceInputs": {
+    "frozenCandidate": {
+      "files": 478,
+      "expected": 478,
+      "omitted": 0,
+      "sha256": "fc7f37b52435eee49c89055d8d6bcaa394be09c6135f1c51b9af9a28352cf825",
+      "manifest": "build/ce-fix-20261103/root/C4b/inputs.json"
+    }
+  },
+  "rebuilt": false,
+  "productTestsRerun": false,
+  "mainPushed": false,
+  "tagOrReleaseCreated": false,
+  "apkUploadedToGit": false,
+  "rawVerification": "build/dist-update-20261104/final-verification.json",
+  "oldLocalDeliveryEvidence": "build/dist-update-20261104/previous-local-delivery.zip",
+  "report": "requirements/ce-fix-20261103/report.md"
+}

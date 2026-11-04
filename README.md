@@ -4,28 +4,27 @@
 
 ## 当前版本
 
-未发布源码：2.0.33 / versionCode 76（审计修复轮；仅 JVM 回归，未构建候选包，未跑设备回归，未发布）
+**2.0.33 / versionCode 76**，2026-11-04 将全面测评补修 C4b 已测候选同步至本地安装包。修复合法词汇配卷、无关词表导致概念卷失效、小屏大字号资料导入入口及 PDF 答案位置提示。原签名和包名保留，本次直接使用已测字节，不重新构建或再次升版；未推 main、未创建 Tag/Release。
 
-本轮依据 `build/audit-20261102/审计问题清单.txt` 逐项复核后闭环 42 组实现问题中的 26 组（含 11 个审计反例全部转绿），其余据实保留为未修复并写明理由：[逐项闭环](requirements/audit-fix-20261102/issues.md)、[交接](requirements/audit-fix-20261102/handoff.md)。JVM 全量 110 类 / 871 例，失败 0、跳过 0、遗漏 0。未运行 lint、未构建 APK、未做设备与真机/真实 AI 验收，因此本轮**没有候选包身份**。正式包仍为下方 2.0.31。
+候选的历史验证：50 项计划中通过 47、失败 2、执行错误 1，跳过/未执行/不适用/遗漏各 0；JVM 115 类 / 938 例，失败/错误/跳过/遗漏各 0；lint 0 错误 / 59 警告 / 2 提示。失败保留为两台 API 的无已学词时冻结任务配卷检查，执行错误为旧 AI 夹具授权范围不符。本次仅核验交付身份，没有重新跑产品套件；详见[补测修复报告](requirements/ce-fix-20261103/report.md)。API33 完整 UI 与 API36 数据层模拟器结果不扩大为真机、真实服务、TalkBack 或长期学习收益。
 
-上一候选验收（历史结果，构建路径会重建）：2.0.32 / versionCode 75。JVM 819/819（107/107 类），同一 Release 包 API33 27/27、API36 19/19，失败/跳过/遗漏 0，lint 0 错误/50 警告/2 提示；交接见 [requirements/parallel-core-20261031/handoff.md](requirements/parallel-core-20261031/handoff.md)。正式包身份仍如下，历史数字不代表本轮重跑。
+源代码是已冻结的复合工作树输入，含原验收线未提交差异，单独 checkout 任务 HEAD 不能重建完整 APK。本次再次核对 478/478 输入、遗漏 0、差异 0；未代提交其他线代码。
 
-**2.0.31 / versionCode 74**，2026-10-27 本地正式包：AI 助手图片发送与理解、OCR 与课表图片提取、错题图分析的可靠性修复，AI 修改学习数据的授权与撤回边界收紧。图片发送前明示会发给 DeepSeek 并可能计费。该正式版本当时使用 API33 合成模拟器，真机与真实模型调用未验。
-上一正式包 2.0.30，版本身份以[VERSIONING.md](VERSIONING.md)与[发行清单](dist/manifest.json)为准。
+上一正式包 2.0.31/74 与历次候选证据保留为历史身份，见[VERSIONING.md](VERSIONING.md)。当前本地交付身份见[清单](dist/manifest.json)与[交付记录](requirements/dist-update-20261104/delivery.json)。
 
 | 项目 | 当前交付 |
 |---|---|
-| 安装包 | [dist/YanXu.apk](dist/YanXu.apk)，Release，20,776,274 字节 |
-| 来源 | `c5f58a4c22a42a18dd47de403c54de8a4568b9f7`；release 输入 220/220 文件一致 |
+| 安装包 | [dist/YanXu.apk](dist/YanXu.apk)，Release，20,843,524 字节 |
+| 来源 | C4b 冻结工作树候选，478/478 输入一致；复合源码身份见交付记录 |
 | 基线 | 保留[2.0.25安装包](dist/YanXu-2.0.25.apk)，原 SHA 与历史来源不变 |
 | 最低系统 | API26；targetSdk36 |
-| 验证 | JVM 102/102 类、796/796 例；模拟器 2/2 套件、35/35 例；覆盖升级 7/7 项 |
-| 证据 | [发行交接](requirements/ai-apk-release-20261027/handoff.md)、[发行证据](dist/validation/2.0.31/)、[AI 图片轮交接](requirements/ai-image-reliability-20261027/handoff.md) |
+| 验证 | 历史 C4b：50 项中 47 通过 / 2 失败 / 1 执行错误；JVM 938/938；本次只核验交付身份 |
+| 证据 | [补测修复报告](requirements/ce-fix-20261103/report.md)、[本地更新交接](requirements/dist-update-20261104/handoff.md)；原始证据留本地 build |
 
 安装包 SHA-256：
 
 ```text
-bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3
+3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e
 ```
 
 APK 未上传 Git，上述安装包链接用于本地交付。`dist/YanXu-debug.apk` 为同字节 Release 兼容别名。

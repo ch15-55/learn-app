@@ -1,33 +1,32 @@
 {
   "name": "YanXu",
-  "version": "2.0.31",
-  "versionCode": 74,
-  "builtAt": "2026-10-27T17:44:08.424976+08:00",
+  "version": "2.0.33",
+  "versionCode": 76,
+  "builtAt": "2026-11-04T08:03:42.278629+08:00",
+  "localDeliveredAt": "2026-11-04T10:04:19.245121+08:00",
+  "deliveryStatus": "tested-candidate-local-dist-only",
   "apk": "YanXu.apk",
   "legacyAlias": "YanXu-debug.apk",
+  "package": "cn.yanxu.study",
   "buildType": "release",
   "debuggable": false,
-  "bytes": 20776274,
-  "sha256": "bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3",
+  "bytes": 20843524,
+  "sha256": "3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e",
   "minSdk": 26,
   "targetSdk": 36,
-  "sourceCommit": "c5f58a4c22a42a18dd47de403c54de8a4568b9f7",
+  "sourceCommit": "e6339b9df46ebf2e3f6d5bfa11aed5f6d4079fc7",
+  "sourceCommitRole": "C4b freeze base only; composite working-tree inputs, not a pure commit build",
   "sourceInputs": {
-    "release": {
-      "files": 220,
-      "sha256": "1160c05c7cdc9b1f66ef979b239dec3a755a30e4a475c8a359c0a3c451fdc8e4"
-    },
-    "unit": {
-      "files": 104,
-      "sha256": "225331890ef78930d0c6e374d8d6beb5fef62e15d4f1f434c9cd2f59d7ef9acb"
-    },
-    "device": {
-      "files": 117,
-      "sha256": "824b82e8a0ca75313a7ac4cabfc1c458343cb34c34c6d92fb60bdb1f20eb1ff2"
+    "frozenCandidate": {
+      "files": 478,
+      "expected": 478,
+      "omitted": 0,
+      "sha256": "fc7f37b52435eee49c89055d8d6bcaa394be09c6135f1c51b9af9a28352cf825",
+      "manifest": "build/ce-fix-20261103/root/C4b/inputs.json"
     }
   },
-  "previousReleaseSha256": "e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d",
-  "previousRelease": "2.0.30 / versionCode 73",
+  "previousReleaseSha256": "bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3",
+  "previousRelease": "2.0.31 / versionCode 74",
   "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
   "signing": {
     "alias": "androiddebugkey",
@@ -35,58 +34,55 @@
     "v2": true,
     "v3": true,
     "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
-    "note": "Same signing key as 2.0.17 and 2.0.16; certificate digest unchanged, so in-place upgrade keeps user data."
+    "note": "Original certificate retained; this task did not sign or rebuild."
   },
-  "tests": {
-    "unit": 796,
-    "unitFailed": 0,
-    "unitClasses": 102,
-    "unitSkipped": 0,
-    "unitNote": "JVM 单元回归：102 个测试类 / 796 个用例 / 失败 0 / 错误 0 / 跳过 0。",
-    "device": 35,
-    "deviceFailed": 0,
-    "deviceSuites": 2,
-    "deviceNote": "设备套件在 release 变体候选包上实跑：2 份全绿证据 / 35 个用例，逐份核对 APK SHA-256 与设备 base.apk 摘要。",
-    "deviceScope": "AI image, authorization and UI=34; in-place upgrade readback=1",
-    "triagedFailures": [],
-    "triagedFailuresNote": "登记的失败套件**没有**被当成通过：它在清单里单列，失败用例与对照证据都写明；对照证据证明该失败与本候选包无关。",
-    "realAiDevice": 0,
-    "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
-    "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
-    "evidence": "dist/validation/2.0.31/"
-  },
-  "lint": {
-    "lintDebug": "0 errors, 38 warnings, 2 hints"
-  },
-  "ai": {
-    "toolRegistry": 40,
-    "localDataTypes": 15,
-    "paidGenerationCalls": 0,
-    "realGenerationVerified": false,
-    "realGenerationScope": "本门禁没有调用真实模型，也没有生成请求。产品改了什么以 provenance 为准。",
-    "model": null,
-    "realGenerationRequests": 0,
-    "realGenerationRequestBudget": 0,
-    "usage": {
-      "note": "本轮没有真实生成请求，账单未读取，实际费用未知，不写 0 元"
-    },
-    "realGenerationVerifiedAt": null,
-    "historyNote": "历史上 2.0.16 已在同一正式包上完成真实 DeepSeek 复验（requirements/acceptance-real-ai-recheck-2.0.16.md）；本轮未调用模型，不代表项目从未联网。",
-    "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
-  },
-  "packageValidation": true,
-  "packageValidationNote": "本轮用改造后的 package_validation.py 门禁：包身份 + 装机核验凭据 + JVM 单测 + lint + 分套件设备证据 + 覆盖升级证据，全部齐备才更新 dist。",
   "provenance": {
-    "questionAssetsChanged": false,
-    "releaseInputVerification": {
-      "commit": "c5f58a4c22a42a18dd47de403c54de8a4568b9f7",
-      "filesRead": 220,
-      "expected": 220,
-      "mismatches": 0
-    },
-    "sourceNote": "正式候选包使用已提交的 2.0.31 源码；真实模型和真机未验证。"
+    "candidate": "C4b",
+    "productionBuildCandidate": "C4",
+    "implementationCommit": "20705ce2c034192a212d38d3b531df6a1e40366e",
+    "reportBackupCommit": "3669e54325e684baee47e1b993bbad02956836cc",
+    "compositeInputs": true,
+    "foreignUncommittedInputsIncluded": true,
+    "note": "Exact tested production APK reused. Foreign source differences remain uncommitted and outside this task ownership. Task HEAD alone cannot reconstruct this binary."
   },
-  "installedBaseApkSha256Matches": true,
+  "validation": {
+    "scope": "Historical C4b evidence for this exact SHA; no product tests rerun during local delivery",
+    "coverage": {
+      "planned": 50,
+      "passed": 47,
+      "failed": 2,
+      "executionError": 1,
+      "skipped": 0,
+      "unexecuted": 0,
+      "notApplicable": 0,
+      "omitted": 0
+    },
+    "unit": {
+      "classes": 115,
+      "tests": 938,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "omitted": 0
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 59,
+      "hints": 2
+    },
+    "limitations": [
+      "Six frozen future vocabulary tasks still waiting for genuinely learned words on each API; strict coverage failures retained",
+      "Legacy AI fixture scope mismatch is an execution error, not a passed App case",
+      "API33 full UI journey; API36 data-layer device tests only",
+      "Backup series restores same archive into unchanged target, not empty-target disaster recovery",
+      "No physical device, real service, full TalkBack or long-term learning benefit evidence"
+    ],
+    "report": "requirements/ce-fix-20261103/report.md",
+    "coverageFile": "requirements/ce-fix-20261103/coverage.csv"
+  },
+  "packageValidation": null,
+  "packageValidationNote": "No new formal-release gate claimed. This operation verifies exact candidate bytes, 478 frozen inputs, APK metadata and existing certificate; no main merge, Tag or Release.",
+  "questionAssetsChanged": false,
   "history": [
     {
       "version": "2.0.16",
@@ -281,15 +277,105 @@
       "notClaimed": [
         "该历史条目不声称是本包的构建输入"
       ]
+    },
+    {
+      "name": "YanXu",
+      "version": "2.0.31",
+      "versionCode": 74,
+      "builtAt": "2026-10-27T17:44:08.424976+08:00",
+      "apk": "YanXu.apk",
+      "legacyAlias": "YanXu-debug.apk",
+      "buildType": "release",
+      "debuggable": false,
+      "bytes": 20776274,
+      "sha256": "bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3",
+      "minSdk": 26,
+      "targetSdk": 36,
+      "sourceCommit": "c5f58a4c22a42a18dd47de403c54de8a4568b9f7",
+      "sourceInputs": {
+        "release": {
+          "files": 220,
+          "sha256": "1160c05c7cdc9b1f66ef979b239dec3a755a30e4a475c8a359c0a3c451fdc8e4"
+        },
+        "unit": {
+          "files": 104,
+          "sha256": "225331890ef78930d0c6e374d8d6beb5fef62e15d4f1f434c9cd2f59d7ef9acb"
+        },
+        "device": {
+          "files": 117,
+          "sha256": "824b82e8a0ca75313a7ac4cabfc1c458343cb34c34c6d92fb60bdb1f20eb1ff2"
+        }
+      },
+      "previousReleaseSha256": "e72eae3d696534edca37833d0f65cfae31862a078eb8aae2f5b7ffd01aa9e97d",
+      "previousRelease": "2.0.30 / versionCode 73",
+      "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+      "signing": {
+        "alias": "androiddebugkey",
+        "v1": false,
+        "v2": true,
+        "v3": true,
+        "certificateSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+        "note": "Same signing key as 2.0.17 and 2.0.16; certificate digest unchanged, so in-place upgrade keeps user data."
+      },
+      "tests": {
+        "unit": 796,
+        "unitFailed": 0,
+        "unitClasses": 102,
+        "unitSkipped": 0,
+        "unitNote": "JVM 单元回归：102 个测试类 / 796 个用例 / 失败 0 / 错误 0 / 跳过 0。",
+        "device": 35,
+        "deviceFailed": 0,
+        "deviceSuites": 2,
+        "deviceNote": "设备套件在 release 变体候选包上实跑：2 份全绿证据 / 35 个用例，逐份核对 APK SHA-256 与设备 base.apk 摘要。",
+        "deviceScope": "AI image, authorization and UI=34; in-place upgrade readback=1",
+        "triagedFailures": [],
+        "triagedFailuresNote": "登记的失败套件**没有**被当成通过：它在清单里单列，失败用例与对照证据都写明；对照证据证明该失败与本候选包无关。",
+        "realAiDevice": 0,
+        "realAiDeviceNote": "本轮未调用真实模型，没有生成请求，账单未读取（费用未知，不写 0 元）。",
+        "notInherited": "历史版本上的设备用例结果不继承为本包验证。",
+        "evidence": "dist/validation/2.0.31/"
+      },
+      "lint": {
+        "lintDebug": "0 errors, 38 warnings, 2 hints"
+      },
+      "ai": {
+        "toolRegistry": 40,
+        "localDataTypes": 15,
+        "paidGenerationCalls": 0,
+        "realGenerationVerified": false,
+        "realGenerationScope": "本门禁没有调用真实模型，也没有生成请求。产品改了什么以 provenance 为准。",
+        "model": null,
+        "realGenerationRequests": 0,
+        "realGenerationRequestBudget": 0,
+        "usage": {
+          "note": "本轮没有真实生成请求，账单未读取，实际费用未知，不写 0 元"
+        },
+        "realGenerationVerifiedAt": null,
+        "historyNote": "历史上 2.0.16 已在同一正式包上完成真实 DeepSeek 复验（requirements/acceptance-real-ai-recheck-2.0.16.md）；本轮未调用模型，不代表项目从未联网。",
+        "scope": "typed user-editable learning data only; no SQL, schema, code, credentials, endpoint or system permission writes"
+      },
+      "packageValidation": true,
+      "packageValidationNote": "本轮用改造后的 package_validation.py 门禁：包身份 + 装机核验凭据 + JVM 单测 + lint + 分套件设备证据 + 覆盖升级证据，全部齐备才更新 dist。",
+      "provenance": {
+        "questionAssetsChanged": false,
+        "releaseInputVerification": {
+          "commit": "c5f58a4c22a42a18dd47de403c54de8a4568b9f7",
+          "filesRead": 220,
+          "expected": 220,
+          "mismatches": 0
+        },
+        "sourceNote": "正式候选包使用已提交的 2.0.31 源码；真实模型和真机未验证。"
+      },
+      "installedBaseApkSha256Matches": true,
+      "questionAssetsChanged": false,
+      "notRunThisVersion": [
+        "physical device",
+        "TalkBack",
+        "Android 16 runtime",
+        "seven-day observation",
+        "real DeepSeek generation this version",
+        "performance p50/p95"
+      ]
     }
-  ],
-  "questionAssetsChanged": false,
-  "notRunThisVersion": [
-    "physical device",
-    "TalkBack",
-    "Android 16 runtime",
-    "seven-day observation",
-    "real DeepSeek generation this version",
-    "performance p50/p95"
   ]
 }
