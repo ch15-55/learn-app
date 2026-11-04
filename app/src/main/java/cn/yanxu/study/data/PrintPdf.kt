@@ -141,7 +141,7 @@ suspend fun Repository.buildWrongPrintPdf(
 
     // 题目页
     draw("研序 · 错题打印复习版", 16f, bold = true, gapAfter = 4f)
-    draw("共 ${sheet.questions.size} 题 · 答案与解析在最后一页 · 生成于 ${java.time.LocalDate.now()}", 9f, gapAfter = 12f)
+    draw("共 ${sheet.questions.size} 题 · 答案与解析另页附后 · 生成于 ${java.time.LocalDate.now()}", 9f, gapAfter = 12f)
     sheet.questions.forEach { q ->
         draw("第 ${q.number} 题 · ${q.title}", 12f, bold = true, gapAfter = 2f)
         if (q.source.isNotBlank()) draw(q.source, 8.5f, gapAfter = 4f)

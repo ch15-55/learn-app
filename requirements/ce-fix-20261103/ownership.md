@@ -21,6 +21,7 @@
 | app/src/androidTest/java/cn/yanxu/study/CeFix20261103VocabularyContinuationDeviceTest.kt | 子代理B（父协调新增） | 当前日后续词义任务有合法已学词表的生产配卷反例；只写新测试，不改生产 |
 | app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt | 主代理 | C0d已证VC01当前日合法词仍0题、VC02无关词表使概念卷stale；现授权两处最小规则修复及安全旧身份兼容 |
 | app/src/main/java/cn/yanxu/study/ui/MaterialSearchDialog.kt | 主代理 | C2d API33真实UI两次复现导入按钮0宽；CE-F03只给标题weight保留操作宽度，既有OCR/数据契约不改 |
+| app/src/main/java/cn/yanxu/study/data/PrintPdf.kt | 主代理 | C3b实际长题PDF答案跨4/5页，首页误指最后一页；CE-F04只修页范围提示，等在飞采集结束再改 |
 | app/src/test/java/cn/yanxu/study/engine/CeFix20261103VocabularyRuleTest.kt | 主代理 | 本轮新增纯规则回归；不修改旧测试断言 |
 | app/src/test/java/cn/yanxu/study/engine/IntensiveAuditTableTest.kt | 主代理 | 仅增加可选证据输出根路径，防全量JVM覆盖他人未提交audit-table；全部旧断言不变 |
 | 专用AVD yanxu-ce-fix-20261103-api33/api36 | 主代理 | 新建/本轮独占；不使用原线5795/5797设备 |

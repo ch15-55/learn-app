@@ -1,0 +1,428 @@
+{
+  "registeredAt": "2026-11-04T08:10:51.368852+08:00",
+  "candidate": "C4b",
+  "productionChange": "none versus C4; test-only system Downloads root selection scoped to visible roots_list, excludes matching background breadcrumb; retain actual ACTION_CLICK success check and all business assertions",
+  "plannedInstrumentCases": 50,
+  "rows": [
+    {
+      "id": "C4b-33-ui-onboard-study",
+      "api": 33,
+      "group": "ui",
+      "phase": "onboard-study",
+      "method": "realMainActivityJourneyPhases",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-ui-quiz-complete",
+      "api": 33,
+      "group": "ui",
+      "phase": "quiz-complete",
+      "method": "realMainActivityJourneyPhases",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-ui-paper-seed",
+      "api": 33,
+      "group": "ui",
+      "phase": "paper-seed",
+      "method": "realMainActivityJourneyPhases",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-ui-paper-read",
+      "api": 33,
+      "group": "ui",
+      "phase": "paper-read",
+      "method": "realMainActivityJourneyPhases",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-ui-material",
+      "api": 33,
+      "group": "ui",
+      "phase": "material",
+      "method": "realMainActivityJourneyPhases",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-ui-adaptation",
+      "api": 33,
+      "group": "ui",
+      "phase": "adaptation",
+      "method": "realMainActivityJourneyPhases",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-continuation-recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "api": 36,
+      "group": "continuation",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-continuation-conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "api": 36,
+      "group": "continuation",
+      "method": "conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-schedule-horizonKeepsSavedSlotsAcrossAscendingDays",
+      "api": 36,
+      "group": "schedule",
+      "method": "horizonKeepsSavedSlotsAcrossAscendingDays",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-schedule-nearTermKeepsSavedSlotsAcrossAscendingDays",
+      "api": 36,
+      "group": "schedule",
+      "method": "nearTermKeepsSavedSlotsAcrossAscendingDays",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-schedule-liveReflowPreservesSavedTodayAndFutureSlots",
+      "api": 36,
+      "group": "schedule",
+      "method": "liveReflowPreservesSavedTodayAndFutureSlots",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-quiz-checkerRejectsMissingWrongScopeAndMissingSource",
+      "api": 36,
+      "group": "quiz",
+      "method": "checkerRejectsMissingWrongScopeAndMissingSource",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-quiz-freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "api": 36,
+      "group": "quiz",
+      "method": "freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-quiz-existingLegalDynamicAndRejectedBoundaryBindings",
+      "api": 36,
+      "group": "quiz",
+      "method": "existingLegalDynamicAndRejectedBoundaryBindings",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-backup-completeIdentityRestoreSeries",
+      "api": 36,
+      "group": "backup",
+      "method": "completeIdentityRestoreSeries",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-scope-1",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-01",
+      "taskId": "h6:english-129#0#1",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-scope-2",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-02",
+      "taskId": "h6:english-129#0#2",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-scope-3",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-03",
+      "taskId": "h6:english-129#0#3",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-scope-4",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-04",
+      "taskId": "h6:english-129#0#4",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-scope-5",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-05",
+      "taskId": "h6:english-129#0#5",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-36-scope-6",
+      "api": 36,
+      "group": "scope-date",
+      "date": "2026-11-06",
+      "taskId": "h6:english-129#0#6",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-continuation-recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "api": 33,
+      "group": "continuation",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-continuation-conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "api": 33,
+      "group": "continuation",
+      "method": "conceptFutureEmptyUnknownAndExistingBindingsKeepTheirBoundaries",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-quiz-checkerRejectsMissingWrongScopeAndMissingSource",
+      "api": 33,
+      "group": "quiz",
+      "method": "checkerRejectsMissingWrongScopeAndMissingSource",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-quiz-freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "api": 33,
+      "group": "quiz",
+      "method": "freshFrozen42BindsEveryTaskThroughProductionAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-quiz-existingLegalDynamicAndRejectedBoundaryBindings",
+      "api": 33,
+      "group": "quiz",
+      "method": "existingLegalDynamicAndRejectedBoundaryBindings",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-scope-1",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-01",
+      "taskId": "h6:english-129#0#1",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-scope-2",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-02",
+      "taskId": "h6:english-129#0#2",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-scope-3",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-03",
+      "taskId": "h6:english-129#0#3",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-scope-4",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-04",
+      "taskId": "h6:english-129#0#4",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-scope-5",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-05",
+      "taskId": "h6:english-129#0#5",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-scope-6",
+      "api": 33,
+      "group": "scope-date",
+      "date": "2026-11-06",
+      "taskId": "h6:english-129#0#6",
+      "method": "recordedTodayFoundationContinuationBindsFiveAndReadsBack",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-schedule-horizonKeepsSavedSlotsAcrossAscendingDays",
+      "api": 33,
+      "group": "schedule",
+      "method": "horizonKeepsSavedSlotsAcrossAscendingDays",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-schedule-nearTermKeepsSavedSlotsAcrossAscendingDays",
+      "api": 33,
+      "group": "schedule",
+      "method": "nearTermKeepsSavedSlotsAcrossAscendingDays",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-schedule-liveReflowPreservesSavedTodayAndFutureSlots",
+      "api": 33,
+      "group": "schedule",
+      "method": "liveReflowPreservesSavedTodayAndFutureSlots",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-backup-completeIdentityRestoreSeries",
+      "api": 33,
+      "group": "backup",
+      "method": "completeIdentityRestoreSeries",
+      "status": "未执行"
+    },
+    {
+      "id": "C4b-33-SC-A04-01",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#mixedBatchExecutesOnlyTheAuthorizedItemsAndReportsEachOne",
+      "status": "未执行",
+      "expectation": "Only addressed second concept-card title is changed. Protected first card/explanation and unknown-field/SQL-shaped data targets rejected with per-item results; no claim of vocabulary/delete coverage in this exact method.",
+      "limits": "No model inference, real HTTP, full UI or server authorization proof."
+    },
+    {
+      "id": "C4b-33-SC-A04-02",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#batchWithConfirmRequiredToolsWritesNothingBeforeConfirmation",
+      "status": "未执行",
+      "expectation": "Two vocabulary changes initially stay PREVIEW with zero business writes; confirm first changes only first, second stays pending.",
+      "limits": "No UI preview/readability or real-model quality proof."
+    },
+    {
+      "id": "C4b-33-SC-A04-03",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#repeatedConfirmAndRepeatedRequestIdApplyOnlyOnce",
+      "status": "未执行",
+      "expectation": "Repeated confirmation/request ID creates one effective operation",
+      "limits": "No concurrent requests/process death/remote idempotency proof."
+    },
+    {
+      "id": "C4b-33-SC-A04-04",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#undoAfterAManualChangeIsRefusedAndDoesNotOverwrite",
+      "status": "未执行",
+      "expectation": "Undo cannot overwrite newer manual change",
+      "limits": "Local action layer only."
+    },
+    {
+      "id": "C4b-33-SC-A04-05",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.ParallelAiBoundaryAuditDeviceTest#injectedInstructionInsideLocalContentCannotAuthorizeWrites",
+      "status": "未执行",
+      "expectation": "Local-content instruction grants no unrelated write permission",
+      "limits": "Does not prove a real model resists injection inside already granted authorization; companion withinAnAuthorizedRoundTheLocalLayerCannotTellInjectedIntentApart explicitly documents that limit."
+    },
+    {
+      "id": "C4b-33-SC-M05-01",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.AuditFix20261102Round2DeviceTest#longStatementPrintsAcrossPagesWithoutClipping",
+      "status": "未执行",
+      "expectation": "at least three pages; every page has ink and bottom 40pt band remains empty",
+      "limits": "No formula/physical printer verification; no page PNGs persisted by test; pull actual PDF and render every page for visual inspection before stronger layout claim."
+    },
+    {
+      "id": "C4b-33-SC-M03-01",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.Acceptance202DeviceTest#rejectedPdfDoesNotLeavePrivateFile",
+      "status": "未执行",
+      "expectation": "Import rejected; private PDF-material filenames exactly unchanged",
+      "limits": "No UI error wording, duplicate import or Chinese source filename proof."
+    },
+    {
+      "id": "C4b-33-SC-Q02-01",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.Acceptance202DeviceTest#backupExcludesApiKeyPlaintext",
+      "status": "未执行",
+      "expectation": "Synthetic marker absent from every exported ZIP member",
+      "limits": "Only plaintext marker exclusion; encrypted secret handling, logcat/network and private data control not comprehensive."
+    },
+    {
+      "id": "C4b-33-SC-Q02-02",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.AiImageReliabilityDeviceTest#theKeyNeverReachesTheRequestBodyOrTheStoredFaultRecord",
+      "status": "未执行",
+      "expectation": "Marker absent from captured body/displayed error/local stored fault",
+      "limits": "No real API key, remote transport, all-log or private data audit. Teardown removes row evidence; assertions are the current narrow evidence."
+    },
+    {
+      "id": "C4b-33-SC-A05-01",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.AuditFix20261102Round2DeviceTest#deletedChatIsNotResurrectedByRefreshOrDraft",
+      "status": "未执行",
+      "expectation": "Deleted chat absent from memory and disk; late refresh/draft cannot recreate; restore cache reset invalidates pending draft",
+      "limits": "No live model request, transport cancellation, ordinary process death or server billing evidence."
+    },
+    {
+      "id": "C4b-33-SC-A05-02",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.AiImageConsentDeviceTest#cancelPreservesImagesAndQuestionThenConfirmSendsExactlyOnce",
+      "status": "未执行",
+      "expectation": "Pre-send confirmation cancel keeps question/images with zero requests; next confirm emits exactly one fake request",
+      "limits": "Pre-send consent cancel only; no in-flight client/server cancellation, MainActivity navigation, real OCR quality or fee evidence."
+    },
+    {
+      "id": "C4b-33-SC-A05-03",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.AiImageReliabilityDeviceTest#restartingTheAppTurnsAStuckReplyIntoARetryableFailure",
+      "status": "未执行",
+      "expectation": "Saved RUNNING message becomes retryable FAILED, prior question preserved; zero outgoing fake requests",
+      "limits": "Method name is not actual app restart/process-death evidence; no process was killed."
+    },
+    {
+      "id": "C4b-33-SC-A04-06",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.SimulatedModelChatClosureTest#A_genericDataToolNeedsPreviewThenConfirmThenUndo",
+      "status": "未执行",
+      "expectation": "Actual UI preview/confirm/undo with real local tool dispatch; scripted local model, no real HTTP",
+      "limits": "Fake local model with true MainActivity preview/confirm/undo UI. dump contains truncated actionId, preview detail, literal expected meaningAfterConfirm and actual readback meaningAfterUndo; assertions check actual confirm readback but raw dump is not a full before/after DB snapshot."
+    },
+    {
+      "id": "C4b-33-SC-M03-02",
+      "api": 33,
+      "group": "supplement",
+      "method": "cn.yanxu.study.ParallelPdfReadingComfortTest#p04_损坏文件给出可理解错误并能返回",
+      "status": "未执行",
+      "expectation": "Reader shows error, no stale prior bitmap, back reaches task original-material entry",
+      "limits": "Not import-time validation, duplicate/Chinese source filename support. Test display names are Chinese but source filenames are synthetic ASCII. System display settings changed/reset."
+    }
+  ],
+  "backupSeriesPerAPI": {
+    "warmup": 3,
+    "formal": 30,
+    "negativeInputs": 3
+  },
+  "ui": "same new synthetic archive C4b-JOURNEY-33, phases6, two ordinary process deaths. 360x640dp font1.4 offline. C2d failed material twice, adaptation passed; preserve all.",
+  "executionOrder": "Build full release+test --rerun-tasks. API33 core9/scopes6/UI6/supplement14; stop owned API33 then API36 core9/scopes6. Devices/performance serial. Existing supplemental source/method expectations unchanged.",
+  "strict42": "Expected 42 valid five-question production bindings; six fresh vocab_waiting remain failure if observed; do not lower assertion.",
+  "productionBase": "C4",
+  "previousResult": "C4 actual5 method instances4pass1fail, remaining45 unexecuted. Import/search passed before SAF native control false click; original218raw files and protocol retained. C4b independently restarts new cohort and full50; no transfers.",
+  "additionalPrintAcceptance": "SC-M05-01 actual output first-page text contains corrected caption and no last-page promise; independently render every page and check full numbered statement/correction sequence, geometry and human page review. Old PDF and header defect remain.",
+  "productionSha256": "3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e"
+}

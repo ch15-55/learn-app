@@ -343,12 +343,18 @@ class CeFix20261103JourneyDeviceTest {
         fun walk(n: AccessibilityNodeInfo?) { if (n == null) return; out += n; for (i in 0 until n.childCount) walk(n.getChild(i)) }
         walk(instrumentation.uiAutomation.rootInActiveWindow); return out
     }
-    private fun systemTap(vararg labels: String) {
+    private fun systemTap(vararg labels: String, ancestorSuffix: String? = null) {
         var target: AccessibilityNodeInfo? = null
         val end = SystemClock.uptimeMillis() + 15000
         while (target == null && SystemClock.uptimeMillis() < end) {
             target = systemNodes().asSequence().filter { n ->
-                n.isVisibleToUser && labels.any { it.equals(n.text?.toString(), true) || it.equals(n.contentDescription?.toString(), true) }
+                var parent: AccessibilityNodeInfo? = n
+                var inScope = ancestorSuffix == null
+                while (parent != null && !inScope) {
+                    inScope = parent.viewIdResourceName?.endsWith(ancestorSuffix!!) == true
+                    parent = parent.parent
+                }
+                inScope && n.isVisibleToUser && labels.any { it.equals(n.text?.toString(), true) || it.equals(n.contentDescription?.toString(), true) }
             }.mapNotNull { matched ->
                 var node = matched
                 while (!node.isClickable && node.parent != null) node = node.parent
@@ -357,18 +363,20 @@ class CeFix20261103JourneyDeviceTest {
             if (target == null) SystemClock.sleep(200)
         }
         val node = target ?: error("Clickable system picker control absent: ${labels.toList()}")
+        val bounds = android.graphics.Rect().also { node.getBoundsInScreen(it) }
         json(File(out, "system-click-${SystemClock.uptimeMillis()}.json"), mapOf("labels" to labels.toList(),
             "viewId" to node.viewIdResourceName, "text" to node.text?.toString(), "description" to node.contentDescription?.toString(),
-            "clickable" to node.isClickable, "enabled" to node.isEnabled, "visible" to node.isVisibleToUser))
+            "clickable" to node.isClickable, "enabled" to node.isEnabled, "visible" to node.isVisibleToUser,
+            "class" to node.className?.toString(), "bounds" to bounds.toShortString(), "ancestorSuffix" to ancestorSuffix))
         check(node.performAction(AccessibilityNodeInfo.ACTION_CLICK)) { "System click failed: ${labels.toList()}" }
         SystemClock.sleep(400)
     }
     private fun downloads() {
-        // Files UI may already be in Downloads. If root drawer is closed, open it through its UI.
-        if (systemNodes().none { it.text?.toString() in listOf("Downloads", "下载") }) {
+        // A matching title/breadcrumb can remain behind the drawer. Select only its root row.
+        if (systemNodes().none { it.viewIdResourceName?.endsWith("/roots_list") == true && it.isVisibleToUser }) {
             systemTap("Show roots", "显示根目录", "打开导航抽屉", "Open navigation drawer")
         }
-        systemTap("Downloads", "下载")
+        systemTap("Downloads", "下载", ancestorSuffix = "/roots_list")
     }
     private fun stableState(s: StudySnapshot): Map<String, List<String>> {
         // Compare every persisted snapshot collection, not only convenient material markers.
