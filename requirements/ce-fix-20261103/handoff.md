@@ -1,3 +1,32 @@
+# ce-fix-20261103 最终交接
+
+终审时点：2026-11-04T09:18:35.303817+08:00。以下最终状态优先；后面的“未交付/pending”是保留的阶段记录，不是当前结论。
+
+本机授权补测、四项最小修复、回归与正式四文件已完成；最终报告Git提交/远端核对和资源清理由收口回执逐项证明，不用占位SHA冒充完成。
+
+- 正式成果：report.md、findings.json、coverage.csv、evidence-index.json；主原始根build/ce-fix-20261103。索引当前1991/1991文件、0遗漏（含选定原始和派生；不把host派生文件当设备raw）。
+- C4b当前计划50，47通过、2失败、1执行错误、跳过0/未执行0/不适用0/遗漏0。两失败各API的fresh42仍36就绪6等待，严格断言保留；错误是SC-A04-03生词授权改notes夹具冲突，raw仍-2失败。
+- 已证App缺陷4（CE-F01–04）已最小修并通过受测验收；风险4（R01局部缓解、R02内存观察、R04备用库错科可达性未验、R05 PDF文字层影响未验）、未验9组、建议3、工具/夹具/方法边界18条分别登记。
+- 两API各30正式+3预热备份全235身份/实际附件字节一致，3负包各拒绝且原数据不变；这是目标未清空/未改动的同档往返。UI只新增资料形成真实差异，不声称空库/全字段冲突/灾后/升级中断恢复已验。
+- API33真实UI6phase/26step、两条普通am kill/PID消失再启动链、SAF导出/预览恢复和全快照读回已外部复核。原before无Compose的两次基础工具错误保留，扩展只核合法Launcher首帧，不放宽after。API36未做完整UI。
+- 4070题目位置/514定制卷结构全读，结构错/遗漏0；教材分层审题0。PDF5/5页人工查看，120/80行完整，新页码提示视觉正确；literal/NFKC匹配false原样保留，显示语义映射不证明复制/搜索正确。假模型执行层与真实AI/OCR分开，真实服务/计费没有调用授权及证据。
+- 当前JVM115类938/938、fail/error/skip0；lint0Error/59Warning/2Hint。输入478/478一致，2份他线audit-table摘要前后相同；原938和窄42/新fixture失败另冻ZIP，不套用历史数量。
+- 历史13候选119调用152原始终态=133pass/19fail；其中当前raw50=47pass/3fail，旧102=86pass/16fail。已有方法计划359行，218未执行保留；C0/C0b/C0c/C0d未登记方法分母不能证明零遗漏。历史CE-H01/R03的30子样本失败不可进一步归因，未计当前App缺陷。
+
+当前生产身份：cn.yanxu.study 2.0.33/76，20843524字节，SHA-256 3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e；测试APK2178297字节，SHA e15083fb19ed93af87c2a45c5454e7b0b66a0141bcd56941b1182fa6fb71c782；冻结源码输入digest fc7f37b52435eee49c89055d8d6bcaa394be09c6135f1c51b9af9a28352cf825。生产来自C4完整构建；C4b只改测试工具并保持生产精确字节，两包各组记录齐备。源码冻结HEAD e6339b9+当时自有差异+只读外部验收输入，现自有实现提交20705ce与冻结源字节一致。
+
+Git：task/ce-fix-20261103。实现备份20705ce2c034192a212d38d3b531df6a1e40366e已推并核SHA；最终报告提交见本地root/C4b/git-final-receipt.json。Git备份不是纯HEAD可重建候选，也不是正式发布；本轮保留本机dist2.0.31/74、SHA bf11e8fc8298565489c3787f62b3b15bb81ca807ce73258c2650820d3f89c8b3，不推main、不改dist、不建Tag/Release。
+
+未提交保护项：原线BackupManager.kt、LiveSchedule.kt、ScheduleAwareReminderWorker.kt、AuditFix20261102Round3Test.kt，及requirements/evidence/intensive-20261021/audit-table.json/.md这6份tracked差异；四份Acceptance20261102测试未跟踪，另有原线requirements/旧全面报告及其他未跟踪资料。均未代处理，精确清单在root/C4b/workspace-before-report.json及最终Git回执。Worker差异原归属表缺行，仍未接管。所有自有生产/测试修改均已在实现提交，后续仅本轮六份交付文档。
+
+在飞：本轮构建/设备/采集无；本轮AVD与privateADB已停。最后的防睡眠辅助清理见cleanup-final.json，不占原线设备。接手第一步：核最终Git回执和当前工作树归属，勿直接将任务分支作完整App基线或代提交验收线；先规划空库/冲突/中断恢复反例与真实教材/用户/设备条件，保留所有旧失败。
+
+复算：详report第10节及索引。后续输出用新文件名，不覆盖原raw/失败/复算原件。临时工具和原始数据未进Git，必须保留本地build证据；不能因为任务分支已备份就删它们。
+
+---
+
+## 阶段记录（历史保留）
+
 # ce-fix-20261103 进行中交接（未交付）
 
 本轮直接执行动态补测与必要修复，不以旧报告替代本轮结果。最终report/findings/coverage/evidence-index在完成本机可执行工作后生成；此文件仅记录进度。

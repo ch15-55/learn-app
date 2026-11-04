@@ -1,0 +1,1737 @@
+{
+  "schema": "ce-fix-formal-report-v1",
+  "generatedAt": "2026-11-04T09:16:38.386100+08:00",
+  "currentCandidate": "C4b",
+  "identity": {
+    "sourceFreezeHead": "e6339b9df46ebf2e3f6d5bfa11aed5f6d4079fc7",
+    "inputDigest": "fc7f37b52435eee49c89055d8d6bcaa394be09c6135f1c51b9af9a28352cf825",
+    "inputRead": 478,
+    "inputExpected": 478,
+    "inputOmitted": 0,
+    "implementationBackupCommit": "20705ce2c034192a212d38d3b531df6a1e40366e",
+    "apks": [
+      {
+        "path": "app/build/outputs/apk/release/app-release.apk",
+        "bytes": 20843524,
+        "sha256": "3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e"
+      },
+      {
+        "path": "app/build/outputs/apk/androidTest/release/app-release-androidTest.apk",
+        "bytes": 2178297,
+        "sha256": "e15083fb19ed93af87c2a45c5454e7b0b66a0141bcd56941b1182fa6fb71c782"
+      }
+    ],
+    "gitBoundary": "四份原验收修改和四份未跟踪验收测试仅只读纳入冻结构建输入，未代提交；远端任务分支不能独立还原完整候选。ScheduleAwareReminderWorker既有差异归属缺行，未接管。"
+  },
+  "coverage": {
+    "unit": "候选/API/phase或日期展开的设备方法场景；不是产品通过率",
+    "planned": 50,
+    "statuses": {
+      "通过": 47,
+      "失败": 2,
+      "执行错误": 1,
+      "跳过": 0,
+      "未执行": 0,
+      "不适用": 0
+    },
+    "omitted": 0,
+    "missingResultIds": []
+  },
+  "counts": {
+    "defects": 4,
+    "risks": 4,
+    "unverified": 9,
+    "suggestions": 3,
+    "tool_issues": 18
+  },
+  "defects": [
+    {
+      "classification": "已证实缺陷（历史修复前候选）",
+      "currentRegression": {
+        "candidate": "C4b",
+        "status": "受测验收通过",
+        "delivered": true,
+        "productionSha256": "3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e",
+        "testSha256": "e15083fb19ed93af87c2a45c5454e7b0b66a0141bcd56941b1182fa6fb71c782",
+        "scope": "各组只归本轮身份；词汇为合成已学输入，UI仅API33，PDF为显示语义/分页，不证明长期收益或PDF文字层正确",
+        "evidence": [
+          "build/ce-fix-20261103/quiz/verify-C4b-api33-continuation-recount.json",
+          "build/ce-fix-20261103/quiz/verify-C4b-api36-continuation-recount.json",
+          "build/ce-fix-20261103/quiz/C4b-api33-independent-summary.json",
+          "build/ce-fix-20261103/quiz/C4b-api36-independent-summary.json"
+        ]
+      },
+      "evidenceScope": "Actual owned API33 emulator/production repository or actual UI/PDF. Synthetic data, no real user or long-term learning-gain proof.",
+      "id": "CE-F01",
+      "title": "当天基础词义回忆任务录入合法词表后仍无五题小测",
+      "severity": "S2",
+      "severityReason": "阻断特定合法学习任务的客观练习闭环；其他36份静态卷及整个App并非均不可用。",
+      "userImpact": "当天完成已选词的词义回忆并保存五组词义后，仍无法开始相应小测或形成该任务的客观作答证据。未证实数据丢失或错误教学。",
+      "journeys": [
+        "任务学习→记录当次词表→配卷→小测"
+      ],
+      "affectedScope": "C0d；2026-11-03当天 h6:english-129#0#3 基础/english-vocabulary 后续词义回忆任务；不外推全部用户或所有词根课。",
+      "candidateIdentity": {
+        "candidate": "C0d",
+        "sourceHeadAtFreeze": "251d2951ee2aa1c2082c706676ae7d5b52a3c155",
+        "branchAtFreeze": "task/ce-fix-20261103",
+        "inputDigest": "fa1401f686eb0d92981671f0388b0472ca9e7ccd0357b2603245835e129584db",
+        "inputFilesRead": 477,
+        "inputFilesExpected": 477,
+        "inputFilesOmitted": 0,
+        "productionApk": {
+          "path": "app/build/outputs/apk/release/app-release.apk",
+          "bytes": 20843526,
+          "sha256": "41b080f613ca18413f55856e9926d5636c56f654b88ba7fb3daa48bd4bb63dfc"
+        },
+        "testApk": {
+          "path": "app/build/outputs/apk/androidTest/release/app-release-androidTest.apk",
+          "bytes": 2173845,
+          "sha256": "548be9679b1ea1b044c0d0d6bfcd320bc5e3ed26de5c3b619ce30c04754d0a2d"
+        },
+        "package": "cn.yanxu.study",
+        "versionCode": 76,
+        "versionName": "2.0.33",
+        "signerSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+        "debuggableDeclaredByAapt": false,
+        "device": {
+          "serial": "emulator-5870",
+          "avd": "yanxu-ce-fix-20261103-api33",
+          "model": "sdk_gphone64_x86_64",
+          "sdk": "33",
+          "qemu": "1",
+          "fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+        },
+        "runId": "C0d-api33-continuation-before-01",
+        "hostExecutionTime": "2026-11-03T23:19:24.723846+08:00",
+        "environmentBefore": {
+          "date": "2026-11-03T08:28:40+08:00",
+          "timezone": "Asia/Shanghai",
+          "airplaneMode": "0",
+          "fontScale": "null",
+          "size": "Physical size: 1080x2340",
+          "density": "Physical density: 440"
+        },
+        "environmentAfter": {
+          "date": "2026-11-03T08:28:44+08:00",
+          "timezone": "Asia/Shanghai",
+          "airplaneMode": "0",
+          "fontScale": "null",
+          "size": "Physical size: 1080x2340",
+          "density": "Physical density: 440",
+          "packagePermissions": "Activity Resolver Table:\r\n  Non-Data Actions:\r\n      android.intent.action.MAIN:\r\n        6d01263 cn.yanxu.study/.MainActivity filter 7c42e60\r\n          Action: \"android.intent.action.MAIN\"\r\n          Category: \"android.intent.category.LAUNCHER\"\r\n\r\nReceiver Resolver Table:\r\n  Non-Data Actions:\r\n      android.intent.action.BATTERY_OKAY:\r\n        ed4a3d5 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter 632d7ea\r\n          Action: \"android.intent.action.BATTERY_OKAY\"\r\n          Action: \"android.intent.action.BATTERY_LOW\"\r\n      android.intent.action.ACTION_POWER_DISCONNECTED:\r\n        ba771bf cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter 3add08c\r\n          Action: \"android.intent.action.ACTION_POWER_CONNECTED\"\r\n          Action: \"android.intent.action.ACTION_POWER_DISCONNECTED\"\r\n      androidx.profileinstaller.action.SAVE_PROFILE:\r\n        a871089 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter b8c74bc\r\n          Action: \"androidx.profileinstaller.action.SAVE_PROFILE\"\r\n      android.intent.action.DEVICE_STORAGE_LOW:\r\n        a6b6adb cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter aad6978\r\n          Action: \"android.intent.action.DEVICE_STORAGE_LOW\"\r\n          Action: \"android.intent.action.DEVICE_STORAGE_OK\"\r\n      android.net.conn.CONNECTIVITY_CHANGE:\r\n        cc8a851 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy filter 45e88b6\r\n          Action: \"android.net.conn.CONNECTIVITY_CHANGE\"\r\n      android.intent.action.DEVICE_STORAGE_OK:\r\n        a6b6adb cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter aad6978\r\n          Action: \"android.intent.action.DEVICE_STORAGE_LOW\"\r\n          Action: \"android.intent.action.DEVICE_STORAGE_OK\"\r\n      androidx.profileinstaller.action.INSTALL_PROFILE:\r\n        a871089 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter 581f88e\r\n          Action: \"androidx.profileinstaller.action.INSTALL_PROFILE\"\r\n      android.intent.action.BATTERY_LOW:\r\n        ed4a3d5 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter 632d7ea\r\n          Action: \"android.intent.action.BATTERY_OKAY\"\r\n          Action: \"android.intent.action.BATTERY_LOW\"\r\n      android.intent.action.TIMEZONE_CHANGED:\r\n        cabd9b7 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter c0ba524\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      android.intent.action.TIME_SET:\r\n        cabd9b7 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter c0ba524\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      androidx.profileinstaller.action.SKIP_FILE:\r\n        a871089 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter de648af\r\n          Action: \"androidx.profileinstaller.action.SKIP_FILE\"\r\n      androidx.profileinstaller.action.BENCHMARK_OPERATION:\r\n        a871089 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter bc72c45\r\n          Action: \"androidx.profileinstaller.action.BENCHMARK_OPERATION\"\r\n      android.intent.action.BOOT_COMPLETED:\r\n        cabd9b7 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter c0ba524\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      android.intent.action.ACTION_POWER_CONNECTED:\r\n        ba771bf cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter 3add08c\r\n          Action: \"android.intent.action.ACTION_POWER_CONNECTED\"\r\n          Action: \"android.intent.action.ACTION_POWER_DISCONNECTED\"\r\n      android.appwidget.action.APPWIDGET_UPDATE:\r\n        2e92f19 cn.yanxu.study/.ui.TodayWidgetProvider filter ff8dbde\r\n          Action: \"android.appwidget.action.APPWIDGET_UPDATE\"\r\n      androidx.work.diagnostics.REQUEST_DIAGNOSTICS:\r\n        b1a5a53 cn.yanxu.study/androidx.work.impl.diagnostics.DiagnosticsReceiver filter efef90\r\n          Action: \"androidx.work.diagnostics.REQUEST_DIAGNOSTICS\"\r\n      androidx.work.impl.background.systemalarm.UpdateProxies:\r\n        b1e788d cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver filter ec27a42\r\n          Action: \"androidx.work.impl.background.systemalarm.UpdateProxies\"\r\n\r\nService Resolver Table:\r\n  Non-Data Actions:\r\n      android.accessibilityservice.AccessibilityService:\r\n        5a90f9a cn.yanxu.study/.guard.FocusAccessibilityService filter 6d8c0cb permission android.permission.BIND_ACCESSIBILITY_SERVICE\r\n          Action: \"android.accessibilityservice.AccessibilityService\"\r\n\r\nDomain verification status:\r\n\r\nPermissions:\r\n  Permission [cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (993aa18):\r\n    sourcePackage=cn.yanxu.study\r\n    uid=10174 gids=[] type=0 prot=signature\r\n    perm=PermissionInfo{b6bcc07 cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}\r\n\r\nRegistered ContentProviders:\r\n  cn.yanxu.study/androidx.startup.InitializationProvider:\r\n    Provider{97a3134 cn.yanxu.study/androidx.startup.InitializationProvider}\r\n  cn.yanxu.study/androidx.core.content.FileProvider:\r\n    Provider{63cfb5d cn.yanxu.study/androidx.core.content.FileProvider}\r\n\r\nContentProvider Authorities:\r\n  [cn.yanxu.study.files]:\r\n    Provider{63cfb5d cn.yanxu.study/androidx.core.content.FileProvider}\r\n      applicationInfo=ApplicationInfo{842ec71 cn.yanxu.study}\r\n  [cn.yanxu.study.androidx-startup]:\r\n    Provider{97a3134 cn.yanxu.study/androidx.startup.InitializationProvider}\r\n      applicationInfo=ApplicationInfo{8ef4a56 cn.yanxu.study}\r\n\r\nKey Set Manager:\r\n  [cn.yanxu.study]\r\n      Signing KeySets: 53\r\n\r\nPackages:\r\n  Package [cn.yanxu.study] (5232ca0):\r\n    userId=10174\r\n    pkg=Package{b52f059 cn.yanxu.study}\r\n    codePath=/data/app/~~K8oi1qWLYxz9SqXjtdw48A==/cn.yanxu.study-v-MRJEa2mGSnQjgiMXwLkw==\r\n    resourcePath=/data/app/~~K8oi1qWLYxz9SqXjtdw48A==/cn.yanxu.study-v-MRJEa2mGSnQjgiMXwLkw==\r\n    legacyNativeLibraryDir=/data/app/~~K8oi1qWLYxz9SqXjtdw48A==/cn.yanxu.study-v-MRJEa2mGSnQjgiMXwLkw==/lib\r\n    extractNativeLibs=false\r\n    primaryCpuAbi=x86_64\r\n    secondaryCpuAbi=null\r\n    cpuAbiOverride=null\r\n    versionCode=76 minSdk=26 targetSdk=36\r\n    minExtensionVersions=[]\r\n    versionName=2.0.33\r\n    usesNonSdkApi=false\r\n    splits=[base]\r\n    apkSigningVersion=3\r\n    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]\r\n    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]\r\n    forceQueryable=false\r\n    queriesPackages=[com.tencent.mobileqq, com.tencent.mm]\r\n    queriesIntents=[Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }]\r\n    dataDir=/data/user/0/cn.yanxu.study\r\n    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]\r\n    timeStamp=2026-11-03 00:28:36\r\n    lastUpdateTime=2026-11-03 00:28:36\r\n    packageSource=0\r\n    signatures=PackageSignatures{1871629 version:3, signatures:[54553763], past signatures:[]}\r\n    installPermissionsFixed=true\r\n    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]\r\n    declared permissions:\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature, INSTALLED\r\n    requested permissions:\r\n      android.permission.POST_NOTIFICATIONS\r\n      android.permission.INTERNET\r\n      android.permission.ACCESS_NETWORK_STATE\r\n      android.permission.FOREGROUND_SERVICE\r\n      android.permission.FOREGROUND_SERVICE_SPECIAL_USE\r\n      android.permission.WAKE_LOCK\r\n      android.permission.RECEIVE_BOOT_COMPLETED\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\r\n    install permissions:\r\n      android.permission.FOREGROUND_SERVICE: granted=true\r\n      android.permission.RECEIVE_BOOT_COMPLETED: granted=true\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true\r\n      android.permission.INTERNET: granted=true\r\n      android.permission.ACCESS_NETWORK_STATE: granted=true\r\n      android.permission.WAKE_LOCK: granted=true\r\n    User 0: ceDataInode=131291 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false\r\n      installReason=0\r\n      firstInstallTime=2026-11-03 00:15:11\r\n      uninstallReason=0\r\n      overlay paths:\r\n        /product/overlay/EmulationPixel5/EmulationPixel5Overlay.apk\r\n        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk\r\n      legacy overlay paths:\r\n        /product/overlay/EmulationPixel5/EmulationPixel5Overlay.apk\r\n        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk\r\n      gids=[3003]\r\n      runtime permissions:\r\n        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]\r\n      enabledComponents:\r\n        androidx.work.impl.background.systemalarm.RescheduleReceiver\r\n        androidx.work.impl.background.systemjob.SystemJobService\r\n\r\nQueries:\r\n  system apps queryable: false\r\n  queries via forceQueryable:\r\n  queries via package name:\r\n    cn.yanxu.study:\r\n      cn.yanxu.study.test\r\n    cn.yanxu.study.test:\r\n      cn.yanxu.study\r\n  queries via component:\r\n    com.google.android.settings.intelligence:\r\n      cn.yanxu.study\r\n    cn.yanxu.study:\r\n      com.google.android.setupwizard\r\n      com.google.android.apps.restore\r\n      com.google.android.googlequicksearchbox\r\n      com.google.android.apps.nexuslauncher\r\n  queryable via interaction:\r\n    User 0:\r\n      [com.android.server.telecom,com.android.inputdevices,com.android.location.fused,com.android.dynsystem,com.android.wallpaperbackup,android,com.android.localtransport,com.android.providers.settings,com.android.settings,com.android.emulator.multidisplay,com.android.keychain]:\r\n        cn.yanxu.study\r\n  queryable via uses-library:\r\n\r\nDexopt state:\r\n  [cn.yanxu.study]\r\n    path: /data/app/~~K8oi1qWLYxz9SqXjtdw48A==/cn.yanxu.study-v-MRJEa2mGSnQjgiMXwLkw==/base.apk\r\n      x86_64: [status=verify] [reason=install]\r\n  BgDexopt state:\r\n    enabled:true\r\n    mDexOptThread:null\r\n    mDexOptCancellingThread:null\r\n    mFinishedPostBootUpdate:false\r\n    mLastExecutionStatus:0\r\n    mLastExecutionStartTimeMs:0\r\n    mLastExecutionDurationIncludingSleepMs:0\r\n    mLastExecutionStartUptimeMs:0\r\n    mLastExecutionDurationMs:0\r\n    now:1504740\r\n    mLastCancelledPackages:\r\n    mFailedPackageNamesPrimary:\r\n    mFailedPackageNamesSecondary:\r\n\r\nCompiler stats:\r\n  [cn.yanxu.study]\r\n     base.apk - 832"
+        },
+        "evidence": [
+          {
+            "path": "build\\ce-fix-20261103\\root\\C0d\\inputs.json",
+            "bytes": 98470,
+            "sha256": "32fd11047556de45ca8c1109af5b92684da81c41421c8b632408d40295037ea7"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C0d\\build-identity.json",
+            "bytes": 10854,
+            "sha256": "6f3d126ef98471b721a0e19b4b55058b05db327bb355a06e4460c7fe6f9e4c92"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C0d\\install-api33.json",
+            "bytes": 12881,
+            "sha256": "1bc209c37b51b5aa12a8f4aa6a81bb29a45b3f7156e0bcd907d68828f84bcb0e"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C0d\\api33\\continuation-before-01\\execution.json",
+            "bytes": 13289,
+            "sha256": "f02a9a787ad52c990aaa0303102bfdab703ca1a27875b42f8899387c6a99c032"
+          }
+        ],
+        "limits": [
+          "Worktree candidate includes protected, externally owned uncommitted inputs; not pure HEAD or a formal release.",
+          "Build/install/run recorded SHA chain independently compared here; frozen APK bytes not rehashed by this facts assembler."
+        ]
+      },
+      "preconditions": [
+        "独占API33合成档案，系统日与任务日均2026-11-03，生成冻结42任务。",
+        "该任务无已有合法绑定；实际练习为遮住释义回忆刚选的词。",
+        "已在BookProgress保存五对去重合成词义及原句，不伪造掌握度。"
+      ],
+      "minimalSteps": [
+        "在2026-11-03合成档案经生产planFoundation生成42任务，选择h6:english-129#0#3。",
+        "保存 abandon/benefit/context/derive/evidence 五对词义及含这些词的原句。",
+        "调用生产bindScheduledQuizzes(listOf(task))，读taskQuiz；另开Room连接读回同任务与词表。"
+      ],
+      "expectedBehavior": "当天合法已记录词表为这项词义回忆任务生成范围相符、五题互异且正确项来自记录的绑定，并可从Room一致读回。",
+      "expectedBasis": [
+        "AGENTS.md每任务一份5题定制小测及旧知识真实已学规则。",
+        "任务customSource的今天只做字段明确要求回忆已选词；现有动态词表生成器能用已记录词构造五题。"
+      ],
+      "actualBehavior": {
+        "generated": 42,
+        "taskId": "h6:english-129#0#3",
+        "recordedPairs": 5,
+        "questionsAfterBind": 0,
+        "reason": "no_paper",
+        "roomReadbackEqual": true,
+        "missingFiveAssertion": "java.lang.AssertionError: 当前任务录入真实合成词后必须五题，等待/缺卷不算通过 expected:<5> but was:<0>"
+      },
+      "reproduction": {
+        "confirmedRuns": 1,
+        "attemptedRuns": 1,
+        "unit": "C0d VC01 device repository case",
+        "notCounted": "后续其他日期/候选的执行不是这次失败重复次数。"
+      },
+      "rawEvidence": [
+        {
+          "path": "build\\ce-fix-20261103\\root\\C0d\\api33\\pull-01\\internal\\C0d-api33-continuation-before-01\\vocabulary-continuation\\VC01-actual.json",
+          "bytes": 9653,
+          "sha256": "db9e1445fa9abd6ab7ce1787d7fd296d6e60d8018b9ea98ba4eba04fb377afde",
+          "locator": "#after; #roomReadback"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C0d\\api33\\pull-01\\internal\\C0d-api33-continuation-before-01\\vocabulary-continuation\\VC01-outcome.json",
+          "bytes": 1726,
+          "sha256": "b0546f02ffbbd30d0a3b59a59589e12dd2a706a2e0cfe91ce97c8863639cd99b",
+          "locator": "#error; #stack"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C0d\\api33\\continuation-before-01\\instrument.txt",
+          "bytes": 9077,
+          "sha256": "abf50f7c83c7607b0b633c9be58f2fad53b1730da6ebc277cb73c79df2ccdf10",
+          "locator": "VC01 terminal/assertion"
+        }
+      ],
+      "sourceLocations": [
+        {
+          "path": "app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt",
+          "historicalCandidate": "C0d",
+          "frozenSha256": "4c9b2877bba1765854d2c1b6567cd624a6e80614ca475bff19be9b579ff7b99c",
+          "frozenBytes": 46126,
+          "sourceRecovery": "git-blob-LF-reencoded-as-CRLF",
+          "gitCommitUsed": "fc62a8510400fcc8c7b7b50c3f1a3879160c4286",
+          "gitBlobSha256": "bb52af7d0be849d08f5d5b351c6c2e1e6ad46f75684146a0761a993a87e56b74",
+          "exactFrozenByteMatch": true,
+          "excerpts": [
+            {
+              "firstLine": 391,
+              "lastLine": 406,
+              "lines": [
+                "fun quizScopeFingerprint(task:LearningTask, progress:BookProgress):String {",
+                "    val raw=listOf(task.nodeId,stableQuizScope(task.customSource),progress.book,progress.edition,progress.sectionIndex.toString(),progress.vocabulary,progress.passage).joinToString(\"\\u0001\")",
+                "    val digest=java.security.MessageDigest.getInstance(\"SHA-256\").digest(raw.toByteArray(Charsets.UTF_8))",
+                "    return digest.take(8).joinToString(\"\"){\"%02x\".format(it)}",
+                "}",
+                "",
+                "/**",
+                " * 2.0.9：范围身份指纹。和工作量数字无关。",
+                " *",
+                " * 指纹变了不一定换了内容——改了时长就会变。范围身份只在小节、目标、单元、",
+                " * 书签定位这些**学习内容**上变化，所以“日期变了但学习内容没变”不会因此丢卷。",
+                " */",
+                "fun quizScopeIdentity(task:LearningTask, progress:BookProgress):String {",
+                "    val raw=listOf(task.nodeId,stableQuizIdentityScope(task.customSource),progress.book,progress.edition,progress.sectionIndex.toString(),progress.vocabulary,progress.passage).joinToString(\"\\u0001\")",
+                "    val digest=java.security.MessageDigest.getInstance(\"SHA-256\").digest(raw.toByteArray(Charsets.UTF_8))",
+                "    return digest.take(8).joinToString(\"\"){\"%02x\".format(it)}"
+              ]
+            },
+            {
+              "firstLine": 597,
+              "lastLine": 610,
+              "lines": [
+                "        val vocab=if(isRecordedVocabularyTask(task))recordedVocabularyPaper(task,progress) else null",
+                "        // 以后的词汇批次和空词表保持明确状态，不用别的单元卷冒充。词根知识课不在这里。",
+                "        if(holdsVocabularySlot(task) && vocab==null){noteQuizMiss(s,task,QuizMiss.VOCAB_WAITING,scope);return@forEach}",
+                "        if(scope==null){noteQuizMiss(s,task,QuizMiss.NO_SCOPE,null);return@forEach}",
+                "        val node=s.nodes.firstOrNull{it.id==task.nodeId}",
+                "        val paper=if(vocab==null)catalog.match(scope,task)?.takeIf{quizMaterialMatches(task,node)} else null",
+                "        if(vocab==null && paper==null){noteQuizMiss(s,task,QuizMiss.NO_PAPER,scope);return@forEach}",
+                "        if(vocab==null && paper!=null && !mayRestampCatalog(existing,fingerprint,authoredStepMatches(task,paper))){",
+                "            noteQuizMiss(s,task,QuizMiss.BIND_FAILED,scope,\"范围变过，旧卷保留不换\")",
+                "            return@forEach",
+                "        }",
+                "        val marked=vocab ?: paper?.questions?.map{it.copy(coversCurrent=it.coversCurrent==true,applied=it.applied)} ?: return@forEach",
+                "        if(!marked.legalPaper()){noteQuizMiss(s,task,QuizMiss.INCOMPLETE,scope);return@forEach}",
+                "        val objective=if(vocab!=null)\"只考查已经记录的词，不把未记录的词算成已学\" else paper?.objective.orEmpty()"
+              ]
+            },
+            {
+              "firstLine": 638,
+              "lastLine": 661,
+              "lines": [
+                "fun holdsVocabularySlot(task:LearningTask):Boolean {",
+                "    val line=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"学习线\")",
+                "    if(line==\"english-vocabulary\" && task.kind==\"复习\")return true",
+                "    return isLegacyWordListTask(task)",
+                "}",
+                "",
+                "fun isRecordedVocabularyTask(task:LearningTask):Boolean = holdsVocabularySlot(task) && task.date<=java.time.LocalDate.now().toString()",
+                "",
+                "fun isLegacyWordListTask(task:LearningTask):Boolean {",
+                "    if(task.nodeId!=\"english-129\")return false",
+                "    val line=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"学习线\")",
+                "    if(line==\"english-vocabulary\")return false",
+                "    if(task.kind==\"二轮\" || task.kind==\"二轮巩固\")return false",
+                "    val goal=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"目标\")",
+                "    val section=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"小节\")",
+                "    if(goal.contains(\"词根\") || section.contains(\"词根\"))return false",
+                "    return goal.contains(\"词汇\") || goal.contains(\"词表\") || goal.contains(\"选出\") || section.contains(\"词汇练习\")",
+                "}",
+                "",
+                "fun isRootVocabularyLesson(task:LearningTask):Boolean {",
+                "    if(task.nodeId!=\"english-129\" || task.kind!=\"基础\")return false",
+                "    val section=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"小节\")",
+                "    val goal=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"目标\")",
+                "    return section.contains(\"词根\") || goal.contains(\"词根\") || goal==\"主动回忆、词性和语境义\""
+              ]
+            }
+          ],
+          "currentSource": {
+            "path": "app\\src\\main\\java\\cn\\yanxu\\study\\data\\TaskQuizzes.kt",
+            "bytes": 48352,
+            "sha256": "6be33a81d8e8278b5488cefc35f6782aae2c7312dbcc967a2701ba6bb6be3ddc"
+          },
+          "currentMatchesC4bFrozenInput": true,
+          "limit": "Recovered source bytes match the recorded input SHA. This does not replace frozen APK byte verification or reconstruct unrelated historic source files."
+        }
+      ],
+      "confirmedCause": "修复前holdsVocabularySlot仅接受english-vocabulary的复习任务；旧词表分支又排除该学习线，基础后续词义步未进入动态配卷。isRootVocabularyLesson只影响提示，不能把它称为直接拦截绑定的函数。",
+      "unconfirmedInferences": [
+        "没有证明所有六个日期同时都应已配卷。",
+        "没有证明保存的节点级词表代表历史每一天的原词批或长期记忆。"
+      ],
+      "minimalFix": "只接纳声明unit合法、english-129基础、english-vocabulary且今天只做确为词义回忆的后续步；保持当天/空词表/概念课/错unit/已有绑定和提交身份边界，不复制静态首步卷凑数。",
+      "acceptance": [
+        "API33/API36六个登记日期逐日以实际当日和对应taskId分别记录合法合成词，生产绑定五题、正确项均来自记录、Room读回一致。",
+        "首步概念课保持静态卷；空词表、未来、非词义步和未知scope不能配虚构题。",
+        "fresh42无词场景的严格失败照留，等待不能当五题通过。",
+        "原VC01断言保持，新候选两包身份与全部原始结果重新绑定。"
+      ]
+    },
+    {
+      "classification": "已证实缺陷（历史修复前候选）",
+      "currentRegression": {
+        "candidate": "C4b",
+        "status": "受测验收通过",
+        "delivered": true,
+        "productionSha256": "3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e",
+        "testSha256": "e15083fb19ed93af87c2a45c5454e7b0b66a0141bcd56941b1182fa6fb71c782",
+        "scope": "各组只归本轮身份；词汇为合成已学输入，UI仅API33，PDF为显示语义/分页，不证明长期收益或PDF文字层正确",
+        "evidence": [
+          "build/ce-fix-20261103/quiz/verify-C4b-api33-continuation-recount.json",
+          "build/ce-fix-20261103/quiz/verify-C4b-api36-continuation-recount.json"
+        ]
+      },
+      "evidenceScope": "Actual owned API33 emulator/production repository or actual UI/PDF. Synthetic data, no real user or long-term learning-gain proof.",
+      "id": "CE-F02",
+      "title": "只录入无关词表和原句使已有首步构词概念卷失效",
+      "severity": "S2",
+      "severityReason": "正常保存学习材料使已有合法测验视图变为零题，损害可继续作答与范围提示的可信度；未证实删除绑定或历史成绩。",
+      "userImpact": "用户为同节点后续词义练习记录词表时，先前首步定义/构词概念卷被误报材料已变，原本可用的小测不能继续。",
+      "journeys": [
+        "首步概念学习/已有测验→保存后续词表→返回原小测"
+      ],
+      "affectedScope": "C0d，english-129#0首步概念范围，原绑定由空词表/空原句生成；不是任意英语任务都应忽略词表。",
+      "candidateIdentity": {
+        "candidate": "C0d",
+        "sourceHeadAtFreeze": "251d2951ee2aa1c2082c706676ae7d5b52a3c155",
+        "branchAtFreeze": "task/ce-fix-20261103",
+        "inputDigest": "fa1401f686eb0d92981671f0388b0472ca9e7ccd0357b2603245835e129584db",
+        "inputFilesRead": 477,
+        "inputFilesExpected": 477,
+        "inputFilesOmitted": 0,
+        "productionApk": {
+          "path": "app/build/outputs/apk/release/app-release.apk",
+          "bytes": 20843526,
+          "sha256": "41b080f613ca18413f55856e9926d5636c56f654b88ba7fb3daa48bd4bb63dfc"
+        },
+        "testApk": {
+          "path": "app/build/outputs/apk/androidTest/release/app-release-androidTest.apk",
+          "bytes": 2173845,
+          "sha256": "548be9679b1ea1b044c0d0d6bfcd320bc5e3ed26de5c3b619ce30c04754d0a2d"
+        },
+        "package": "cn.yanxu.study",
+        "versionCode": 76,
+        "versionName": "2.0.33",
+        "signerSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+        "debuggableDeclaredByAapt": false,
+        "device": {
+          "serial": "emulator-5870",
+          "avd": "yanxu-ce-fix-20261103-api33",
+          "model": "sdk_gphone64_x86_64",
+          "sdk": "33",
+          "qemu": "1",
+          "fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+        },
+        "runId": "C0d-api33-continuation-before-01",
+        "hostExecutionTime": "2026-11-03T23:19:24.723846+08:00",
+        "environmentBefore": {
+          "date": "2026-11-03T08:28:40+08:00",
+          "timezone": "Asia/Shanghai",
+          "airplaneMode": "0",
+          "fontScale": "null",
+          "size": "Physical size: 1080x2340",
+          "density": "Physical density: 440"
+        },
+        "environmentAfter": {
+          "date": "2026-11-03T08:28:44+08:00",
+          "timezone": "Asia/Shanghai",
+          "airplaneMode": "0",
+          "fontScale": "null",
+          "size": "Physical size: 1080x2340",
+          "density": "Physical density: 440",
+          "packagePermissions": "Activity Resolver Table:\r\n  Non-Data Actions:\r\n      android.intent.action.MAIN:\r\n        6d01263 cn.yanxu.study/.MainActivity filter 7c42e60\r\n          Action: \"android.intent.action.MAIN\"\r\n          Category: \"android.intent.category.LAUNCHER\"\r\n\r\nReceiver Resolver Table:\r\n  Non-Data Actions:\r\n      android.intent.action.BATTERY_OKAY:\r\n        ed4a3d5 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter 632d7ea\r\n          Action: \"android.intent.action.BATTERY_OKAY\"\r\n          Action: \"android.intent.action.BATTERY_LOW\"\r\n      android.intent.action.ACTION_POWER_DISCONNECTED:\r\n        ba771bf cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter 3add08c\r\n          Action: \"android.intent.action.ACTION_POWER_CONNECTED\"\r\n          Action: \"android.intent.action.ACTION_POWER_DISCONNECTED\"\r\n      androidx.profileinstaller.action.SAVE_PROFILE:\r\n        a871089 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter b8c74bc\r\n          Action: \"androidx.profileinstaller.action.SAVE_PROFILE\"\r\n      android.intent.action.DEVICE_STORAGE_LOW:\r\n        a6b6adb cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter aad6978\r\n          Action: \"android.intent.action.DEVICE_STORAGE_LOW\"\r\n          Action: \"android.intent.action.DEVICE_STORAGE_OK\"\r\n      android.net.conn.CONNECTIVITY_CHANGE:\r\n        cc8a851 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy filter 45e88b6\r\n          Action: \"android.net.conn.CONNECTIVITY_CHANGE\"\r\n      android.intent.action.DEVICE_STORAGE_OK:\r\n        a6b6adb cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter aad6978\r\n          Action: \"android.intent.action.DEVICE_STORAGE_LOW\"\r\n          Action: \"android.intent.action.DEVICE_STORAGE_OK\"\r\n      androidx.profileinstaller.action.INSTALL_PROFILE:\r\n        a871089 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter 581f88e\r\n          Action: \"androidx.profileinstaller.action.INSTALL_PROFILE\"\r\n      android.intent.action.BATTERY_LOW:\r\n        ed4a3d5 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter 632d7ea\r\n          Action: \"android.intent.action.BATTERY_OKAY\"\r\n          Action: \"android.intent.action.BATTERY_LOW\"\r\n      android.intent.action.TIMEZONE_CHANGED:\r\n        cabd9b7 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter c0ba524\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      android.intent.action.TIME_SET:\r\n        cabd9b7 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter c0ba524\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      androidx.profileinstaller.action.SKIP_FILE:\r\n        a871089 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter de648af\r\n          Action: \"androidx.profileinstaller.action.SKIP_FILE\"\r\n      androidx.profileinstaller.action.BENCHMARK_OPERATION:\r\n        a871089 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter bc72c45\r\n          Action: \"androidx.profileinstaller.action.BENCHMARK_OPERATION\"\r\n      android.intent.action.BOOT_COMPLETED:\r\n        cabd9b7 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter c0ba524\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      android.intent.action.ACTION_POWER_CONNECTED:\r\n        ba771bf cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter 3add08c\r\n          Action: \"android.intent.action.ACTION_POWER_CONNECTED\"\r\n          Action: \"android.intent.action.ACTION_POWER_DISCONNECTED\"\r\n      android.appwidget.action.APPWIDGET_UPDATE:\r\n        2e92f19 cn.yanxu.study/.ui.TodayWidgetProvider filter ff8dbde\r\n          Action: \"android.appwidget.action.APPWIDGET_UPDATE\"\r\n      androidx.work.diagnostics.REQUEST_DIAGNOSTICS:\r\n        b1a5a53 cn.yanxu.study/androidx.work.impl.diagnostics.DiagnosticsReceiver filter efef90\r\n          Action: \"androidx.work.diagnostics.REQUEST_DIAGNOSTICS\"\r\n      androidx.work.impl.background.systemalarm.UpdateProxies:\r\n        b1e788d cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver filter ec27a42\r\n          Action: \"androidx.work.impl.background.systemalarm.UpdateProxies\"\r\n\r\nService Resolver Table:\r\n  Non-Data Actions:\r\n      android.accessibilityservice.AccessibilityService:\r\n        5a90f9a cn.yanxu.study/.guard.FocusAccessibilityService filter 6d8c0cb permission android.permission.BIND_ACCESSIBILITY_SERVICE\r\n          Action: \"android.accessibilityservice.AccessibilityService\"\r\n\r\nDomain verification status:\r\n\r\nPermissions:\r\n  Permission [cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (993aa18):\r\n    sourcePackage=cn.yanxu.study\r\n    uid=10174 gids=[] type=0 prot=signature\r\n    perm=PermissionInfo{b6bcc07 cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}\r\n\r\nRegistered ContentProviders:\r\n  cn.yanxu.study/androidx.startup.InitializationProvider:\r\n    Provider{97a3134 cn.yanxu.study/androidx.startup.InitializationProvider}\r\n  cn.yanxu.study/androidx.core.content.FileProvider:\r\n    Provider{63cfb5d cn.yanxu.study/androidx.core.content.FileProvider}\r\n\r\nContentProvider Authorities:\r\n  [cn.yanxu.study.files]:\r\n    Provider{63cfb5d cn.yanxu.study/androidx.core.content.FileProvider}\r\n      applicationInfo=ApplicationInfo{842ec71 cn.yanxu.study}\r\n  [cn.yanxu.study.androidx-startup]:\r\n    Provider{97a3134 cn.yanxu.study/androidx.startup.InitializationProvider}\r\n      applicationInfo=ApplicationInfo{8ef4a56 cn.yanxu.study}\r\n\r\nKey Set Manager:\r\n  [cn.yanxu.study]\r\n      Signing KeySets: 53\r\n\r\nPackages:\r\n  Package [cn.yanxu.study] (5232ca0):\r\n    userId=10174\r\n    pkg=Package{b52f059 cn.yanxu.study}\r\n    codePath=/data/app/~~K8oi1qWLYxz9SqXjtdw48A==/cn.yanxu.study-v-MRJEa2mGSnQjgiMXwLkw==\r\n    resourcePath=/data/app/~~K8oi1qWLYxz9SqXjtdw48A==/cn.yanxu.study-v-MRJEa2mGSnQjgiMXwLkw==\r\n    legacyNativeLibraryDir=/data/app/~~K8oi1qWLYxz9SqXjtdw48A==/cn.yanxu.study-v-MRJEa2mGSnQjgiMXwLkw==/lib\r\n    extractNativeLibs=false\r\n    primaryCpuAbi=x86_64\r\n    secondaryCpuAbi=null\r\n    cpuAbiOverride=null\r\n    versionCode=76 minSdk=26 targetSdk=36\r\n    minExtensionVersions=[]\r\n    versionName=2.0.33\r\n    usesNonSdkApi=false\r\n    splits=[base]\r\n    apkSigningVersion=3\r\n    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]\r\n    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]\r\n    forceQueryable=false\r\n    queriesPackages=[com.tencent.mobileqq, com.tencent.mm]\r\n    queriesIntents=[Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }]\r\n    dataDir=/data/user/0/cn.yanxu.study\r\n    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]\r\n    timeStamp=2026-11-03 00:28:36\r\n    lastUpdateTime=2026-11-03 00:28:36\r\n    packageSource=0\r\n    signatures=PackageSignatures{1871629 version:3, signatures:[54553763], past signatures:[]}\r\n    installPermissionsFixed=true\r\n    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]\r\n    declared permissions:\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature, INSTALLED\r\n    requested permissions:\r\n      android.permission.POST_NOTIFICATIONS\r\n      android.permission.INTERNET\r\n      android.permission.ACCESS_NETWORK_STATE\r\n      android.permission.FOREGROUND_SERVICE\r\n      android.permission.FOREGROUND_SERVICE_SPECIAL_USE\r\n      android.permission.WAKE_LOCK\r\n      android.permission.RECEIVE_BOOT_COMPLETED\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\r\n    install permissions:\r\n      android.permission.FOREGROUND_SERVICE: granted=true\r\n      android.permission.RECEIVE_BOOT_COMPLETED: granted=true\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true\r\n      android.permission.INTERNET: granted=true\r\n      android.permission.ACCESS_NETWORK_STATE: granted=true\r\n      android.permission.WAKE_LOCK: granted=true\r\n    User 0: ceDataInode=131291 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false\r\n      installReason=0\r\n      firstInstallTime=2026-11-03 00:15:11\r\n      uninstallReason=0\r\n      overlay paths:\r\n        /product/overlay/EmulationPixel5/EmulationPixel5Overlay.apk\r\n        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk\r\n      legacy overlay paths:\r\n        /product/overlay/EmulationPixel5/EmulationPixel5Overlay.apk\r\n        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk\r\n      gids=[3003]\r\n      runtime permissions:\r\n        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]\r\n      enabledComponents:\r\n        androidx.work.impl.background.systemalarm.RescheduleReceiver\r\n        androidx.work.impl.background.systemjob.SystemJobService\r\n\r\nQueries:\r\n  system apps queryable: false\r\n  queries via forceQueryable:\r\n  queries via package name:\r\n    cn.yanxu.study:\r\n      cn.yanxu.study.test\r\n    cn.yanxu.study.test:\r\n      cn.yanxu.study\r\n  queries via component:\r\n    com.google.android.settings.intelligence:\r\n      cn.yanxu.study\r\n    cn.yanxu.study:\r\n      com.google.android.setupwizard\r\n      com.google.android.apps.restore\r\n      com.google.android.googlequicksearchbox\r\n      com.google.android.apps.nexuslauncher\r\n  queryable via interaction:\r\n    User 0:\r\n      [com.android.server.telecom,com.android.inputdevices,com.android.location.fused,com.android.dynsystem,com.android.wallpaperbackup,android,com.android.localtransport,com.android.providers.settings,com.android.settings,com.android.emulator.multidisplay,com.android.keychain]:\r\n        cn.yanxu.study\r\n  queryable via uses-library:\r\n\r\nDexopt state:\r\n  [cn.yanxu.study]\r\n    path: /data/app/~~K8oi1qWLYxz9SqXjtdw48A==/cn.yanxu.study-v-MRJEa2mGSnQjgiMXwLkw==/base.apk\r\n      x86_64: [status=verify] [reason=install]\r\n  BgDexopt state:\r\n    enabled:true\r\n    mDexOptThread:null\r\n    mDexOptCancellingThread:null\r\n    mFinishedPostBootUpdate:false\r\n    mLastExecutionStatus:0\r\n    mLastExecutionStartTimeMs:0\r\n    mLastExecutionDurationIncludingSleepMs:0\r\n    mLastExecutionStartUptimeMs:0\r\n    mLastExecutionDurationMs:0\r\n    now:1504740\r\n    mLastCancelledPackages:\r\n    mFailedPackageNamesPrimary:\r\n    mFailedPackageNamesSecondary:\r\n\r\nCompiler stats:\r\n  [cn.yanxu.study]\r\n     base.apk - 832"
+        },
+        "evidence": [
+          {
+            "path": "build\\ce-fix-20261103\\root\\C0d\\inputs.json",
+            "bytes": 98470,
+            "sha256": "32fd11047556de45ca8c1109af5b92684da81c41421c8b632408d40295037ea7"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C0d\\build-identity.json",
+            "bytes": 10854,
+            "sha256": "6f3d126ef98471b721a0e19b4b55058b05db327bb355a06e4460c7fe6f9e4c92"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C0d\\install-api33.json",
+            "bytes": 12881,
+            "sha256": "1bc209c37b51b5aa12a8f4aa6a81bb29a45b3f7156e0bcd907d68828f84bcb0e"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C0d\\api33\\continuation-before-01\\execution.json",
+            "bytes": 13289,
+            "sha256": "f02a9a787ad52c990aaa0303102bfdab703ca1a27875b42f8899387c6a99c032"
+          }
+        ],
+        "limits": [
+          "Worktree candidate includes protected, externally owned uncommitted inputs; not pure HEAD or a formal release.",
+          "Build/install/run recorded SHA chain independently compared here; frozen APK bytes not rehashed by this facts assembler."
+        ]
+      },
+      "preconditions": [
+        "首步#0已有合法五题catalog绑定；book/edition/section及任务实质范围不改。",
+        "只保存与该首步构词定义无关的vocabulary/passage。"
+      ],
+      "minimalSteps": [
+        "在同合成计划给h6:english-129#0建立合法静态首步概念卷并记录完整binding。",
+        "仅录入后续词义练习的五对词义和原句。",
+        "读取同首步binding与taskQuiz视图，核对未换卷而视图状态。"
+      ],
+      "expectedBehavior": "首步构词定义范围未改变时，保留原绑定/题序/卷身份，仍显示五题；真实书版/小节/unit/目标改变继续拒绝旧卷。",
+      "expectedBasis": [
+        "TaskQuiz范围身份应对应当前任务实质学习范围，不能由无关节点级资料污染。",
+        "原首步任务明确只核对定义；首步catalog题为构词概念，并非这批新录词义题。"
+      ],
+      "actualBehavior": {
+        "bindingBeforeEqualsAfter": true,
+        "assessmentId": "assess-h6:english-129#0-v1",
+        "storedFingerprint": "596eb3d09a43d08b",
+        "storedScopeIdentity": "596eb3d09a43d08b",
+        "boundQuestionsRetained": 5,
+        "visibleQuestionCount": 0,
+        "view": {
+          "message": "材料或小节已变，需要重新配题",
+          "questions": [],
+          "reason": "no_paper",
+          "scopeLabel": "english-129 第1节",
+          "stale": true
+        },
+        "sixBoundaryChecksRead": 6,
+        "failedBoundaryIds": [
+          "first-concept-step-keeps-its-catalog-paper"
+        ]
+      },
+      "reproduction": {
+        "confirmedRuns": 1,
+        "attemptedRuns": 1,
+        "unit": "C0d VC02 concept subcase; not six independent defect reproductions"
+      },
+      "rawEvidence": [
+        {
+          "path": "build\\ce-fix-20261103\\root\\C0d\\api33\\pull-01\\internal\\C0d-api33-continuation-before-01\\vocabulary-continuation\\VC02-actual.json",
+          "bytes": 73401,
+          "sha256": "481121c409be424deeb0b0a7fdec4dbe263dee04236c6acb296f028eb6770069",
+          "locator": "#checks[id=first-concept-step-keeps-its-catalog-paper].detail"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C0d\\api33\\pull-01\\internal\\C0d-api33-continuation-before-01\\vocabulary-continuation\\VC02-outcome.json",
+          "bytes": 1552,
+          "sha256": "47b654ecd99bbfb562731ee914657734235cbe358fc7baf8479fa873ccc6d5a6",
+          "locator": "#error; #stack"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C0d\\api33\\continuation-before-01\\instrument.txt",
+          "bytes": 9077,
+          "sha256": "abf50f7c83c7607b0b633c9be58f2fad53b1730da6ebc277cb73c79df2ccdf10",
+          "locator": "VC02 terminal/assertion"
+        }
+      ],
+      "sourceLocations": [
+        {
+          "path": "app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt",
+          "historicalCandidate": "C0d",
+          "frozenSha256": "4c9b2877bba1765854d2c1b6567cd624a6e80614ca475bff19be9b579ff7b99c",
+          "frozenBytes": 46126,
+          "sourceRecovery": "git-blob-LF-reencoded-as-CRLF",
+          "gitCommitUsed": "fc62a8510400fcc8c7b7b50c3f1a3879160c4286",
+          "gitBlobSha256": "bb52af7d0be849d08f5d5b351c6c2e1e6ad46f75684146a0761a993a87e56b74",
+          "exactFrozenByteMatch": true,
+          "excerpts": [
+            {
+              "firstLine": 391,
+              "lastLine": 406,
+              "lines": [
+                "fun quizScopeFingerprint(task:LearningTask, progress:BookProgress):String {",
+                "    val raw=listOf(task.nodeId,stableQuizScope(task.customSource),progress.book,progress.edition,progress.sectionIndex.toString(),progress.vocabulary,progress.passage).joinToString(\"\\u0001\")",
+                "    val digest=java.security.MessageDigest.getInstance(\"SHA-256\").digest(raw.toByteArray(Charsets.UTF_8))",
+                "    return digest.take(8).joinToString(\"\"){\"%02x\".format(it)}",
+                "}",
+                "",
+                "/**",
+                " * 2.0.9：范围身份指纹。和工作量数字无关。",
+                " *",
+                " * 指纹变了不一定换了内容——改了时长就会变。范围身份只在小节、目标、单元、",
+                " * 书签定位这些**学习内容**上变化，所以“日期变了但学习内容没变”不会因此丢卷。",
+                " */",
+                "fun quizScopeIdentity(task:LearningTask, progress:BookProgress):String {",
+                "    val raw=listOf(task.nodeId,stableQuizIdentityScope(task.customSource),progress.book,progress.edition,progress.sectionIndex.toString(),progress.vocabulary,progress.passage).joinToString(\"\\u0001\")",
+                "    val digest=java.security.MessageDigest.getInstance(\"SHA-256\").digest(raw.toByteArray(Charsets.UTF_8))",
+                "    return digest.take(8).joinToString(\"\"){\"%02x\".format(it)}"
+              ]
+            },
+            {
+              "firstLine": 597,
+              "lastLine": 610,
+              "lines": [
+                "        val vocab=if(isRecordedVocabularyTask(task))recordedVocabularyPaper(task,progress) else null",
+                "        // 以后的词汇批次和空词表保持明确状态，不用别的单元卷冒充。词根知识课不在这里。",
+                "        if(holdsVocabularySlot(task) && vocab==null){noteQuizMiss(s,task,QuizMiss.VOCAB_WAITING,scope);return@forEach}",
+                "        if(scope==null){noteQuizMiss(s,task,QuizMiss.NO_SCOPE,null);return@forEach}",
+                "        val node=s.nodes.firstOrNull{it.id==task.nodeId}",
+                "        val paper=if(vocab==null)catalog.match(scope,task)?.takeIf{quizMaterialMatches(task,node)} else null",
+                "        if(vocab==null && paper==null){noteQuizMiss(s,task,QuizMiss.NO_PAPER,scope);return@forEach}",
+                "        if(vocab==null && paper!=null && !mayRestampCatalog(existing,fingerprint,authoredStepMatches(task,paper))){",
+                "            noteQuizMiss(s,task,QuizMiss.BIND_FAILED,scope,\"范围变过，旧卷保留不换\")",
+                "            return@forEach",
+                "        }",
+                "        val marked=vocab ?: paper?.questions?.map{it.copy(coversCurrent=it.coversCurrent==true,applied=it.applied)} ?: return@forEach",
+                "        if(!marked.legalPaper()){noteQuizMiss(s,task,QuizMiss.INCOMPLETE,scope);return@forEach}",
+                "        val objective=if(vocab!=null)\"只考查已经记录的词，不把未记录的词算成已学\" else paper?.objective.orEmpty()"
+              ]
+            },
+            {
+              "firstLine": 638,
+              "lastLine": 661,
+              "lines": [
+                "fun holdsVocabularySlot(task:LearningTask):Boolean {",
+                "    val line=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"学习线\")",
+                "    if(line==\"english-vocabulary\" && task.kind==\"复习\")return true",
+                "    return isLegacyWordListTask(task)",
+                "}",
+                "",
+                "fun isRecordedVocabularyTask(task:LearningTask):Boolean = holdsVocabularySlot(task) && task.date<=java.time.LocalDate.now().toString()",
+                "",
+                "fun isLegacyWordListTask(task:LearningTask):Boolean {",
+                "    if(task.nodeId!=\"english-129\")return false",
+                "    val line=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"学习线\")",
+                "    if(line==\"english-vocabulary\")return false",
+                "    if(task.kind==\"二轮\" || task.kind==\"二轮巩固\")return false",
+                "    val goal=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"目标\")",
+                "    val section=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"小节\")",
+                "    if(goal.contains(\"词根\") || section.contains(\"词根\"))return false",
+                "    return goal.contains(\"词汇\") || goal.contains(\"词表\") || goal.contains(\"选出\") || section.contains(\"词汇练习\")",
+                "}",
+                "",
+                "fun isRootVocabularyLesson(task:LearningTask):Boolean {",
+                "    if(task.nodeId!=\"english-129\" || task.kind!=\"基础\")return false",
+                "    val section=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"小节\")",
+                "    val goal=cn.yanxu.study.engine.FoundationHorizon.sourceField(task.customSource,\"目标\")",
+                "    return section.contains(\"词根\") || goal.contains(\"词根\") || goal==\"主动回忆、词性和语境义\""
+              ]
+            }
+          ],
+          "currentSource": {
+            "path": "app\\src\\main\\java\\cn\\yanxu\\study\\data\\TaskQuizzes.kt",
+            "bytes": 48352,
+            "sha256": "6be33a81d8e8278b5488cefc35f6782aae2c7312dbcc967a2701ba6bb6be3ddc"
+          },
+          "currentMatchesC4bFrozenInput": true,
+          "limit": "Recovered source bytes match the recorded input SHA. This does not replace frozen APK byte verification or reconstruct unrelated historic source files."
+        }
+      ],
+      "confirmedCause": "旧quizScopeFingerprint/quizScopeIdentity对所有任务均纳入progress.vocabulary与passage；同节点词表变化改变首步概念范围hash，taskQuiz保留binding却判stale。与F01动态分支分类根因不同。",
+      "unconfirmedInferences": [
+        "没有删除binding的证据。",
+        "旧非空词表绑定若当时进度上下文已遗失，不能仅靠catalog同题证明可安全自动迁移。"
+      ],
+      "minimalFix": "仅严格首步构词概念范围在计算hash时忽略无关词表/原句，不清数据库材料；保留书版/小节/unit/实质目标和提交印章校验。旧绑定仅在可证明当前完整范围一致时窄迁元数据，不能随意重盖章或换题。",
+      "acceptance": [
+        "原空词/空原句首步在记录词义后整个binding不变、视图仍五题，正常续答。",
+        "已证明的旧非空绑定只迁规范元数据，题面顺序/草稿/成绩不变，重复调用幂等；无法证明的旧范围仍明确stale。",
+        "错书版/小节/unit/真正材料变化、四题、无scope及非首步继续拒绝；保留原VC02断言。",
+        "最终C4b两API原始证据及独立读回必须完整并对应冻结身份。"
+      ]
+    },
+    {
+      "classification": "已证实缺陷（历史修复前候选）",
+      "currentRegression": {
+        "candidate": "C4b",
+        "status": "受测验收通过",
+        "delivered": true,
+        "productionSha256": "3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e",
+        "testSha256": "e15083fb19ed93af87c2a45c5454e7b0b66a0141bcd56941b1182fa6fb71c782",
+        "scope": "各组只归本轮身份；词汇为合成已学输入，UI仅API33，PDF为显示语义/分页，不证明长期收益或PDF文字层正确",
+        "evidence": [
+          "build/ce-fix-20261103/quiz/C4b-api33-ui-visual-review.json",
+          "build/ce-fix-20261103/quiz/verify-C4b-api33-journey-inactive-before.json"
+        ]
+      },
+      "evidenceScope": "Actual owned API33 emulator/production repository or actual UI/PDF. Synthetic data, no real user or long-term learning-gain proof.",
+      "id": "CE-F03",
+      "title": "小屏大字号下资料导入按钮宽度为零，入口不可见",
+      "severity": "S2",
+      "severityReason": "在登记的360×640dp/1.4字体条件阻断文字资料导入；不能外推所有屏幕或OCR引擎故障。",
+      "userImpact": "用户找到资料内查找后看不到导入按钮，不能展开文本录入；同面板相关资料流程受阻。没有资料数据丢失证据。",
+      "journeys": [
+        "我的→学习工具→资料内查找→导入文字→搜索/阅读"
+      ],
+      "affectedScope": "C2d API33，720×1280px/density320=360×640dp，fontScale1.4，离线合成C2d-JOURNEY-33；正常字体/API36不能从这两次失败外推。",
+      "candidateIdentity": {
+        "candidate": "C2d",
+        "sourceHeadAtFreeze": "1d4e4ed09e9a79d0a41da6fb0f1e611e4f3a9016",
+        "branchAtFreeze": "task/ce-fix-20261103",
+        "inputDigest": "85e7562ceaa0286fc22fa8728d24c2e7d16446340a478b6b6ea7456b93e867cb",
+        "inputFilesRead": 478,
+        "inputFilesExpected": 478,
+        "inputFilesOmitted": 0,
+        "productionApk": {
+          "path": "app/build/outputs/apk/release/app-release.apk",
+          "bytes": 20843525,
+          "sha256": "7b907e6fb2f1b9a1f9ac6f0104cba49063e534ac2aecd2a660b130928cc26381"
+        },
+        "testApk": {
+          "path": "app/build/outputs/apk/androidTest/release/app-release-androidTest.apk",
+          "bytes": 2177746,
+          "sha256": "dde0f3e91d97e7c33bb7ad795e32599e24f09381494548fc77f3b98d9fb304bb"
+        },
+        "package": "cn.yanxu.study",
+        "versionCode": 76,
+        "versionName": "2.0.33",
+        "signerSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+        "debuggableDeclaredByAapt": false,
+        "device": {
+          "serial": "emulator-5870",
+          "avd": "yanxu-ce-fix-20261103-api33",
+          "model": "sdk_gphone64_x86_64",
+          "sdk": "33",
+          "qemu": "1",
+          "fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+        },
+        "runId": "C2d-api33-ui-material-01",
+        "hostExecutionTime": "2026-11-04T07:23:05.929775+08:00",
+        "environmentBefore": {
+          "date": "2026-11-03T09:24:27+08:00",
+          "timezone": "Asia/Shanghai",
+          "airplaneMode": "1",
+          "fontScale": "1.4",
+          "size": "Physical size: 1080x2340\r\nOverride size: 720x1280",
+          "density": "Physical density: 440\r\nOverride density: 320"
+        },
+        "environmentAfter": {
+          "date": "2026-11-03T09:24:33+08:00",
+          "timezone": "Asia/Shanghai",
+          "airplaneMode": "1",
+          "fontScale": "1.4",
+          "size": "Physical size: 1080x2340\r\nOverride size: 720x1280",
+          "density": "Physical density: 440\r\nOverride density: 320",
+          "packagePermissions": "Activity Resolver Table:\r\n  Non-Data Actions:\r\n      android.intent.action.MAIN:\r\n        f1c4ad cn.yanxu.study/.MainActivity filter baba3e2\r\n          Action: \"android.intent.action.MAIN\"\r\n          Category: \"android.intent.category.LAUNCHER\"\r\n\r\nReceiver Resolver Table:\r\n  Non-Data Actions:\r\n      android.intent.action.BATTERY_OKAY:\r\n        2ca33cf cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter cfb515c\r\n          Action: \"android.intent.action.BATTERY_OKAY\"\r\n          Action: \"android.intent.action.BATTERY_LOW\"\r\n      android.intent.action.ACTION_POWER_DISCONNECTED:\r\n        912fea9 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter 6641c2e\r\n          Action: \"android.intent.action.ACTION_POWER_CONNECTED\"\r\n          Action: \"android.intent.action.ACTION_POWER_DISCONNECTED\"\r\n      androidx.profileinstaller.action.SAVE_PROFILE:\r\n        6547f63 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter 1a5ecde\r\n          Action: \"androidx.profileinstaller.action.SAVE_PROFILE\"\r\n      android.intent.action.DEVICE_STORAGE_LOW:\r\n        2f3dc65 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter a19cd3a\r\n          Action: \"android.intent.action.DEVICE_STORAGE_LOW\"\r\n          Action: \"android.intent.action.DEVICE_STORAGE_OK\"\r\n      android.net.conn.CONNECTIVITY_CHANGE:\r\n        e603deb cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy filter 9a2748\r\n          Action: \"android.net.conn.CONNECTIVITY_CHANGE\"\r\n      android.intent.action.DEVICE_STORAGE_OK:\r\n        2f3dc65 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter a19cd3a\r\n          Action: \"android.intent.action.DEVICE_STORAGE_LOW\"\r\n          Action: \"android.intent.action.DEVICE_STORAGE_OK\"\r\n      androidx.profileinstaller.action.INSTALL_PROFILE:\r\n        6547f63 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter a5c9760\r\n          Action: \"androidx.profileinstaller.action.INSTALL_PROFILE\"\r\n      android.intent.action.BATTERY_LOW:\r\n        2ca33cf cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter cfb515c\r\n          Action: \"android.intent.action.BATTERY_OKAY\"\r\n          Action: \"android.intent.action.BATTERY_LOW\"\r\n      android.intent.action.TIMEZONE_CHANGED:\r\n        34ad9e1 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter a478306\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      android.intent.action.TIME_SET:\r\n        34ad9e1 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter a478306\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      androidx.profileinstaller.action.SKIP_FILE:\r\n        6547f63 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter 3cbe419\r\n          Action: \"androidx.profileinstaller.action.SKIP_FILE\"\r\n      androidx.profileinstaller.action.BENCHMARK_OPERATION:\r\n        6547f63 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter 385aebf\r\n          Action: \"androidx.profileinstaller.action.BENCHMARK_OPERATION\"\r\n      android.intent.action.BOOT_COMPLETED:\r\n        34ad9e1 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter a478306\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      android.intent.action.ACTION_POWER_CONNECTED:\r\n        912fea9 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter 6641c2e\r\n          Action: \"android.intent.action.ACTION_POWER_CONNECTED\"\r\n          Action: \"android.intent.action.ACTION_POWER_DISCONNECTED\"\r\n      android.appwidget.action.APPWIDGET_UPDATE:\r\n        6cfd373 cn.yanxu.study/.ui.TodayWidgetProvider filter 6dc4230\r\n          Action: \"android.appwidget.action.APPWIDGET_UPDATE\"\r\n      androidx.work.diagnostics.REQUEST_DIAGNOSTICS:\r\n        9ba331d cn.yanxu.study/androidx.work.impl.diagnostics.DiagnosticsReceiver filter 548c992\r\n          Action: \"androidx.work.diagnostics.REQUEST_DIAGNOSTICS\"\r\n      androidx.work.impl.background.systemalarm.UpdateProxies:\r\n        702cdc7 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver filter 5ce6ff4\r\n          Action: \"androidx.work.impl.background.systemalarm.UpdateProxies\"\r\n\r\nService Resolver Table:\r\n  Non-Data Actions:\r\n      android.accessibilityservice.AccessibilityService:\r\n        1e3c98c cn.yanxu.study/.guard.FocusAccessibilityService filter 3ada8d5 permission android.permission.BIND_ACCESSIBILITY_SERVICE\r\n          Action: \"android.accessibilityservice.AccessibilityService\"\r\n\r\nDomain verification status:\r\n\r\nPermissions:\r\n  Permission [cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (9f33d0a):\r\n    sourcePackage=cn.yanxu.study\r\n    uid=10174 gids=[] type=0 prot=signature\r\n    perm=PermissionInfo{a427256 cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}\r\n\r\nRegistered ContentProviders:\r\n  cn.yanxu.study/androidx.startup.InitializationProvider:\r\n    Provider{1a512d7 cn.yanxu.study/androidx.startup.InitializationProvider}\r\n  cn.yanxu.study/androidx.core.content.FileProvider:\r\n    Provider{850b7c4 cn.yanxu.study/androidx.core.content.FileProvider}\r\n\r\nContentProvider Authorities:\r\n  [cn.yanxu.study.files]:\r\n    Provider{850b7c4 cn.yanxu.study/androidx.core.content.FileProvider}\r\n      applicationInfo=ApplicationInfo{8e6397b cn.yanxu.study}\r\n  [cn.yanxu.study.androidx-startup]:\r\n    Provider{1a512d7 cn.yanxu.study/androidx.startup.InitializationProvider}\r\n      applicationInfo=ApplicationInfo{fac2398 cn.yanxu.study}\r\n\r\nKey Set Manager:\r\n  [cn.yanxu.study]\r\n      Signing KeySets: 53\r\n\r\nPackages:\r\n  Package [cn.yanxu.study] (9be0573):\r\n    userId=10174\r\n    pkg=Package{5838c30 cn.yanxu.study}\r\n    codePath=/data/app/~~A9ao3Dy4ZJBb4LrPreAQrQ==/cn.yanxu.study-OJBx0Lobc-dG4G7kv1KBxg==\r\n    resourcePath=/data/app/~~A9ao3Dy4ZJBb4LrPreAQrQ==/cn.yanxu.study-OJBx0Lobc-dG4G7kv1KBxg==\r\n    legacyNativeLibraryDir=/data/app/~~A9ao3Dy4ZJBb4LrPreAQrQ==/cn.yanxu.study-OJBx0Lobc-dG4G7kv1KBxg==/lib\r\n    extractNativeLibs=false\r\n    primaryCpuAbi=x86_64\r\n    secondaryCpuAbi=null\r\n    cpuAbiOverride=null\r\n    versionCode=76 minSdk=26 targetSdk=36\r\n    minExtensionVersions=[]\r\n    versionName=2.0.33\r\n    usesNonSdkApi=false\r\n    splits=[base]\r\n    apkSigningVersion=3\r\n    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]\r\n    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]\r\n    forceQueryable=false\r\n    queriesPackages=[com.tencent.mobileqq, com.tencent.mm]\r\n    queriesIntents=[Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }]\r\n    dataDir=/data/user/0/cn.yanxu.study\r\n    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]\r\n    timeStamp=2026-11-03 09:05:02\r\n    lastUpdateTime=2026-11-03 09:05:02\r\n    packageSource=0\r\n    signatures=PackageSignatures{1871629 version:3, signatures:[54553763], past signatures:[]}\r\n    installPermissionsFixed=true\r\n    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]\r\n    declared permissions:\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature, INSTALLED\r\n    requested permissions:\r\n      android.permission.POST_NOTIFICATIONS\r\n      android.permission.INTERNET\r\n      android.permission.ACCESS_NETWORK_STATE\r\n      android.permission.FOREGROUND_SERVICE\r\n      android.permission.FOREGROUND_SERVICE_SPECIAL_USE\r\n      android.permission.WAKE_LOCK\r\n      android.permission.RECEIVE_BOOT_COMPLETED\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\r\n    install permissions:\r\n      android.permission.FOREGROUND_SERVICE: granted=true\r\n      android.permission.RECEIVE_BOOT_COMPLETED: granted=true\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true\r\n      android.permission.INTERNET: granted=true\r\n      android.permission.ACCESS_NETWORK_STATE: granted=true\r\n      android.permission.WAKE_LOCK: granted=true\r\n    User 0: ceDataInode=131291 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false\r\n      installReason=0\r\n      firstInstallTime=2026-11-03 08:15:11\r\n      uninstallReason=0\r\n      overlay paths:\r\n        /product/overlay/EmulationPixel5/EmulationPixel5Overlay.apk\r\n        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk\r\n      legacy overlay paths:\r\n        /product/overlay/EmulationPixel5/EmulationPixel5Overlay.apk\r\n        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk\r\n      gids=[3003]\r\n      runtime permissions:\r\n        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]\r\n      enabledComponents:\r\n        androidx.work.impl.background.systemalarm.RescheduleReceiver\r\n        androidx.work.impl.background.systemjob.SystemJobService\r\n\r\nQueries:\r\n  system apps queryable: false\r\n  queries via forceQueryable:\r\n  queries via package name:\r\n    cn.yanxu.study:\r\n      cn.yanxu.study.test\r\n    cn.yanxu.study.test:\r\n      cn.yanxu.study\r\n  queries via component:\r\n    com.google.android.settings.intelligence:\r\n      cn.yanxu.study\r\n    cn.yanxu.study:\r\n      com.google.android.setupwizard\r\n      com.google.android.apps.restore\r\n      com.google.android.googlequicksearchbox\r\n      com.google.android.apps.nexuslauncher\r\n  queryable via interaction:\r\n    User 0:\r\n      [com.android.server.telecom,com.android.inputdevices,com.android.location.fused,com.android.dynsystem,com.android.wallpaperbackup,android,com.android.localtransport,com.android.providers.settings,com.android.settings,com.android.emulator.multidisplay,com.android.keychain]:\r\n        cn.yanxu.study\r\n      com.google.android.as:\r\n        cn.yanxu.study\r\n      [com.google.android.gsf,com.google.android.gms]:\r\n        cn.yanxu.study\r\n      com.google.android.inputmethod.latin:\r\n        cn.yanxu.study\r\n      com.google.android.apps.nexuslauncher:\r\n        cn.yanxu.study\r\n      com.android.systemui:\r\n        cn.yanxu.study\r\n      cn.yanxu.study:\r\n        [com.android.server.telecom,com.android.inputdevices,com.android.location.fused,com.android.dynsystem,com.android.wallpaperbackup,android,com.android.localtransport,com.android.providers.settings,com.android.settings,com.android.emulator.multidisplay,com.android.keychain]\r\n  queryable via uses-library:\r\n\r\nDexopt state:\r\n  [cn.yanxu.study]\r\n    path: /data/app/~~A9ao3Dy4ZJBb4LrPreAQrQ==/cn.yanxu.study-OJBx0Lobc-dG4G7kv1KBxg==/base.apk\r\n      x86_64: [status=verify] [reason=install]\r\n  BgDexopt state:\r\n    enabled:true\r\n    mDexOptThread:null\r\n    mDexOptCancellingThread:null\r\n    mFinishedPostBootUpdate:false\r\n    mLastExecutionStatus:0\r\n    mLastExecutionStartTimeMs:0\r\n    mLastExecutionDurationIncludingSleepMs:0\r\n    mLastExecutionStartUptimeMs:0\r\n    mLastExecutionDurationMs:0\r\n    now:10108700\r\n    mLastCancelledPackages:\r\n    mFailedPackageNamesPrimary:\r\n    mFailedPackageNamesSecondary:\r\n\r\nCompiler stats:\r\n  [cn.yanxu.study]\r\n     base.apk - 3954"
+        },
+        "evidence": [
+          {
+            "path": "build\\ce-fix-20261103\\root\\C2d\\inputs.json",
+            "bytes": 98808,
+            "sha256": "7c85b420dddca56377f6c9dfda51765b2ab9dc45df3361f3f73e4293f7fe0b33"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C2d\\build-identity.json",
+            "bytes": 11294,
+            "sha256": "53f703cb629706ff338c57ddb5766fe862f8b54c694dbc68e8d68594eb174d6f"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C2d\\install-api33.json",
+            "bytes": 12889,
+            "sha256": "a1f80c6494f31b6384730a2f1453549d95205ea2c9ad708043766e60cf4047d7"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C2d\\api33\\ui-material-01\\execution.json",
+            "bytes": 14106,
+            "sha256": "cc034ecc65a6061a366dcf1bd2b7f7f9e1487e1f085537df9879e5cfe76f542a"
+          }
+        ],
+        "limits": [
+          "Worktree candidate includes protected, externally owned uncommitted inputs; not pure HEAD or a formal release.",
+          "Build/install/run recorded SHA chain independently compared here; frozen APK bytes not rehashed by this facts assembler."
+        ]
+      },
+      "preconditions": [
+        "上述小屏、大字号；实际MainActivity导航，非单独渲染Composable夹具。"
+      ],
+      "minimalSteps": [
+        "我的→学习工具→资料内查找。",
+        "在文字资料行寻找并点击“导入”，准备展开名称/正文表单。"
+      ],
+      "expectedBehavior": "导入入口在可视区域有非零点击面积，用户可展开并保存文本资料。",
+      "expectedBasis": [
+        "App真实导入功能承诺；标准大字号条件下核心操作需可达。",
+        "同一Row的按钮语义存在而布局宽度为零，与可见可点击入口直接矛盾。"
+      ],
+      "actualBehavior": {
+        "runs": [
+          {
+            "runId": "C2d-api33-ui-material-01",
+            "boundsPx": [
+              680,
+              770,
+              680,
+              920
+            ],
+            "widthPx": 0,
+            "semanticsLine": 114
+          },
+          {
+            "runId": "C2d-api33-ui-material-repro-02",
+            "boundsPx": [
+              680,
+              770,
+              680,
+              920
+            ],
+            "widthPx": 0,
+            "semanticsLine": 114
+          }
+        ],
+        "assertion": "Assert failed: The component is not displayed!",
+        "reachedImportForm": false
+      },
+      "reproduction": {
+        "confirmedRuns": 2,
+        "attemptedRuns": 2,
+        "unit": "distinct retained actual UI invocations; same candidate/profile"
+      },
+      "rawEvidence": [
+        {
+          "path": "build\\ce-fix-20261103\\root\\C2d\\api33\\ui-pulls\\full-ui-01\\journey\\material-C2d-api33-ui-material-01\\001-terminal-failure-semantics.txt",
+          "bytes": 7644,
+          "sha256": "a0eb8be46b2ce5925a9f938aec112b4b6ad4653e5e2c3526aa2040285673ea98",
+          "locator": "line114 import Button l=r=680; descendant label"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C2d\\api33\\ui-pulls\\full-ui-01\\journey\\material-C2d-api33-ui-material-01\\001-terminal-failure.png",
+          "bytes": 104947,
+          "sha256": "76cb808c8376e4d564f1a74d4aa852919e7c81ae3fde872f6cd71f5aad39c675"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C2d\\api33\\ui-material-01\\instrument.txt",
+          "bytes": 4551,
+          "sha256": "7ffdf585873f4a38a6399959f003acc01e40112b48d7685546b3c9159a4eb299"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C2d\\api33\\ui-pulls\\material-repro-02\\journey\\material-C2d-api33-ui-material-repro-02\\001-terminal-failure-semantics.txt",
+          "bytes": 7644,
+          "sha256": "a0eb8be46b2ce5925a9f938aec112b4b6ad4653e5e2c3526aa2040285673ea98",
+          "locator": "line114 import Button l=r=680; descendant label"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C2d\\api33\\ui-pulls\\material-repro-02\\journey\\material-C2d-api33-ui-material-repro-02\\001-terminal-failure.png",
+          "bytes": 105228,
+          "sha256": "6e0071efb95d05134e5115f86a8cd1e95cfd32262e316c5b769007c658965921"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C2d\\api33\\ui-material-repro-02\\instrument.txt",
+          "bytes": 4551,
+          "sha256": "ecdb340f25bc0278d0cca3dc7f40db18376cf90f6b8fba4617517b4e9288dd1b"
+        }
+      ],
+      "sourceLocations": [
+        {
+          "path": "app/src/main/java/cn/yanxu/study/ui/MaterialSearchDialog.kt",
+          "historicalCandidate": "C2d",
+          "frozenSha256": "54e3d998220390040a2462c802c8e5ed561ab319a3e92a4a25e253bd098a90a4",
+          "frozenBytes": 19231,
+          "sourceRecovery": "git-blob-LF-reencoded-as-CRLF",
+          "gitCommitUsed": "fc62a8510400fcc8c7b7b50c3f1a3879160c4286",
+          "gitBlobSha256": "e6c54ab163a0e4eb344d7c0832d7e713644c9430d7cc3d14721ada1d9f0c5af6",
+          "exactFrozenByteMatch": true,
+          "excerpts": [
+            {
+              "firstLine": 168,
+              "lastLine": 177,
+              "lines": [
+                "                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {",
+                "                    Text(\"文字资料（TXT/粘贴或 PDF 页 OCR）\", style = MaterialTheme.typography.labelLarge)",
+                "                    TextButton({ importOpen = !importOpen }) { Text(if (importOpen) \"收起\" else \"导入\") }",
+                "                }",
+                "                if (importOpen) {",
+                "                    Field(\"资料名称\", name, { name = it })",
+                "                    Field(\"粘贴文字/页码标记（如 [p12] 或 第12页）\", text, { text = it }, single = false)",
+                "                    Button({",
+                "                        if (name.isBlank() || text.isBlank()) return@Button",
+                "                        vm.saveTextMaterial(name, text, \"\", \"\") { name = \"\"; text = \"\"; importOpen = false }"
+              ]
+            }
+          ],
+          "currentSource": {
+            "path": "app\\src\\main\\java\\cn\\yanxu\\study\\ui\\MaterialSearchDialog.kt",
+            "bytes": 19252,
+            "sha256": "adc882baaf127242488657f9b4f413799363ceb716399b807515239d8bda0f2c"
+          },
+          "currentMatchesC4bFrozenInput": true,
+          "limit": "Recovered source bytes match the recorded input SHA. This does not replace frozen APK byte verification or reconstruct unrelated historic source files."
+        }
+      ],
+      "confirmedCause": "无weight的长标题Text先占满Row可用宽度，尾部TextButton测得0宽；SpaceBetween不为按钮预留固有宽度。源码结构与实际零宽语义一致。",
+      "unconfirmedInferences": [
+        "相邻OCR按钮的静态疑点未在此动态复现，不并入本缺陷。",
+        "未因入口失败断言OCR/PDF读取实现错误。"
+      ],
+      "minimalFix": "仅为文字资料标题分配weight(1f)让按钮保留固有宽度；不改导入/OCR/资料容量/数据契约。",
+      "acceptance": [
+        "同屏/字体/离线条件真实点击导入，填入合成资料，保存后搜索并阅读已保存内容。",
+        "完成登记的真实SAF导出→预览→恢复及完整读回；测试helper失误须独立列执行错误，不能覆盖为通过。",
+        "键盘取消与重复导航保留学习记录；最终C4b原始与外部复核必须完整并对应冻结身份。"
+      ]
+    },
+    {
+      "classification": "已证实缺陷（历史修复前候选）",
+      "currentRegression": {
+        "candidate": "C4b",
+        "status": "受测验收通过",
+        "delivered": true,
+        "productionSha256": "3f7811d3a9d5818d135f3f36a323fd11529e5e8f0aa40bee98482f7b092c8b3e",
+        "testSha256": "e15083fb19ed93af87c2a45c5454e7b0b66a0141bcd56941b1182fa6fb71c782",
+        "scope": "各组只归本轮身份；词汇为合成已学输入，UI仅API33，PDF为显示语义/分页，不证明长期收益或PDF文字层正确",
+        "evidence": [
+          "build/ce-fix-20261103/quiz/C4b-api33-print-long-render-01/visual-review.json",
+          "build/ce-fix-20261103/quiz/verify-C4b-api33-print-caption-display-semantics.json",
+          "build/ce-fix-20261103/root/C4b/api33/sc-m05-01-01/extra-files/print-long.pdf"
+        ]
+      },
+      "evidenceScope": "Actual owned API33 emulator/production repository or actual UI/PDF. Synthetic data, no real user or long-term learning-gain proof.",
+      "id": "CE-F04",
+      "title": "长解析占多页，打印首页仍误指答案只在最后一页",
+      "severity": "S3",
+      "severityReason": "误导查阅页码，可能漏读前一答案页；这份PDF内容实际存在，不据此判定裁切、错答或数据丢失。",
+      "userImpact": "按首页提示只翻末页的学习者会漏读答案/订正起始部分，增加查找成本。",
+      "journeys": [
+        "错题→打印复习单→查看题目→定位答案/订正"
+      ],
+      "affectedScope": "C3b API33实际生成的120行题干/80行订正、includeImages=false、answerSpaceLines=0长题PDF；固定提示会影响答案跨页的生成结果，不宣称所有打印均错。",
+      "candidateIdentity": {
+        "candidate": "C3b",
+        "sourceHeadAtFreeze": "859bbeeddf83805575da919d2e79bad6accab999",
+        "branchAtFreeze": "task/ce-fix-20261103",
+        "inputDigest": "e1dadc5e7e309a1854d43b5b0bd380de7697bf06b7e309165d9c90aa50397e91",
+        "inputFilesRead": 478,
+        "inputFilesExpected": 478,
+        "inputFilesOmitted": 0,
+        "productionApk": {
+          "path": "app/build/outputs/apk/release/app-release.apk",
+          "bytes": 20843527,
+          "sha256": "0c37b4aa7804b813e376d572e35a393c586b8eb11ee177ab0b723936fc6680be"
+        },
+        "testApk": {
+          "path": "app/build/outputs/apk/androidTest/release/app-release-androidTest.apk",
+          "bytes": 2178175,
+          "sha256": "bde688ab7c34f13b2fe7f098c41f5350853ae16cc30fd8da68974ce4cb3e7b5d"
+        },
+        "package": "cn.yanxu.study",
+        "versionCode": 76,
+        "versionName": "2.0.33",
+        "signerSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+        "debuggableDeclaredByAapt": false,
+        "device": {
+          "serial": "emulator-5870",
+          "avd": "yanxu-ce-fix-20261103-api33",
+          "model": "sdk_gphone64_x86_64",
+          "sdk": "33",
+          "qemu": "1",
+          "fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys"
+        },
+        "runId": "C3b-api33-sc-m05-01-01",
+        "hostExecutionTime": "2026-11-04T07:48:33.021343+08:00",
+        "environmentBefore": {
+          "date": "2026-11-03T09:18:41+08:00",
+          "timezone": "Asia/Shanghai",
+          "airplaneMode": "1",
+          "fontScale": "1.4",
+          "size": "Physical size: 1080x2340\r\nOverride size: 720x1280",
+          "density": "Physical density: 440\r\nOverride density: 320"
+        },
+        "environmentAfter": {
+          "date": "2026-11-03T09:18:43+08:00",
+          "timezone": "Asia/Shanghai",
+          "airplaneMode": "1",
+          "fontScale": "1.4",
+          "size": "Physical size: 1080x2340\r\nOverride size: 720x1280",
+          "density": "Physical density: 440\r\nOverride density: 320",
+          "packagePermissions": "Activity Resolver Table:\r\n  Non-Data Actions:\r\n      android.intent.action.MAIN:\r\n        d7729cd cn.yanxu.study/.MainActivity filter c077282\r\n          Action: \"android.intent.action.MAIN\"\r\n          Category: \"android.intent.category.LAUNCHER\"\r\n\r\nReceiver Resolver Table:\r\n  Non-Data Actions:\r\n      android.intent.action.BATTERY_OKAY:\r\n        d676fef cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter affaafc\r\n          Action: \"android.intent.action.BATTERY_OKAY\"\r\n          Action: \"android.intent.action.BATTERY_LOW\"\r\n      android.intent.action.ACTION_POWER_DISCONNECTED:\r\n        9d995c9 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter fbe34ce\r\n          Action: \"android.intent.action.ACTION_POWER_CONNECTED\"\r\n          Action: \"android.intent.action.ACTION_POWER_DISCONNECTED\"\r\n      androidx.profileinstaller.action.SAVE_PROFILE:\r\n        4130183 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter a876d7e\r\n          Action: \"androidx.profileinstaller.action.SAVE_PROFILE\"\r\n      android.intent.action.DEVICE_STORAGE_LOW:\r\n        fdcc585 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter f0ccfda\r\n          Action: \"android.intent.action.DEVICE_STORAGE_LOW\"\r\n          Action: \"android.intent.action.DEVICE_STORAGE_OK\"\r\n      android.net.conn.CONNECTIVITY_CHANGE:\r\n        c651c0b cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy filter 11a7ae8\r\n          Action: \"android.net.conn.CONNECTIVITY_CHANGE\"\r\n      android.intent.action.DEVICE_STORAGE_OK:\r\n        fdcc585 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy filter f0ccfda\r\n          Action: \"android.intent.action.DEVICE_STORAGE_LOW\"\r\n          Action: \"android.intent.action.DEVICE_STORAGE_OK\"\r\n      androidx.profileinstaller.action.INSTALL_PROFILE:\r\n        4130183 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter 4dfbf00\r\n          Action: \"androidx.profileinstaller.action.INSTALL_PROFILE\"\r\n      android.intent.action.BATTERY_LOW:\r\n        d676fef cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy filter affaafc\r\n          Action: \"android.intent.action.BATTERY_OKAY\"\r\n          Action: \"android.intent.action.BATTERY_LOW\"\r\n      android.intent.action.TIMEZONE_CHANGED:\r\n        1293501 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter c780fa6\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      android.intent.action.TIME_SET:\r\n        1293501 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter c780fa6\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      androidx.profileinstaller.action.SKIP_FILE:\r\n        4130183 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter 9768339\r\n          Action: \"androidx.profileinstaller.action.SKIP_FILE\"\r\n      androidx.profileinstaller.action.BENCHMARK_OPERATION:\r\n        4130183 cn.yanxu.study/androidx.profileinstaller.ProfileInstallReceiver filter c7a32df\r\n          Action: \"androidx.profileinstaller.action.BENCHMARK_OPERATION\"\r\n      android.intent.action.BOOT_COMPLETED:\r\n        1293501 cn.yanxu.study/androidx.work.impl.background.systemalarm.RescheduleReceiver filter c780fa6\r\n          Action: \"android.intent.action.BOOT_COMPLETED\"\r\n          Action: \"android.intent.action.TIME_SET\"\r\n          Action: \"android.intent.action.TIMEZONE_CHANGED\"\r\n      android.intent.action.ACTION_POWER_CONNECTED:\r\n        9d995c9 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy filter fbe34ce\r\n          Action: \"android.intent.action.ACTION_POWER_CONNECTED\"\r\n          Action: \"android.intent.action.ACTION_POWER_DISCONNECTED\"\r\n      android.appwidget.action.APPWIDGET_UPDATE:\r\n        69b8d93 cn.yanxu.study/.ui.TodayWidgetProvider filter 81041d0\r\n          Action: \"android.appwidget.action.APPWIDGET_UPDATE\"\r\n      androidx.work.diagnostics.REQUEST_DIAGNOSTICS:\r\n        773203d cn.yanxu.study/androidx.work.impl.diagnostics.DiagnosticsReceiver filter c058032\r\n          Action: \"androidx.work.diagnostics.REQUEST_DIAGNOSTICS\"\r\n      androidx.work.impl.background.systemalarm.UpdateProxies:\r\n        4476de7 cn.yanxu.study/androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver filter d905d94\r\n          Action: \"androidx.work.impl.background.systemalarm.UpdateProxies\"\r\n\r\nService Resolver Table:\r\n  Non-Data Actions:\r\n      android.accessibilityservice.AccessibilityService:\r\n        301cb2c cn.yanxu.study/.guard.FocusAccessibilityService filter 3b319f5 permission android.permission.BIND_ACCESSIBILITY_SERVICE\r\n          Action: \"android.accessibilityservice.AccessibilityService\"\r\n\r\nDomain verification status:\r\n\r\nPermissions:\r\n  Permission [cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (5120140):\r\n    sourcePackage=cn.yanxu.study\r\n    uid=10174 gids=[] type=0 prot=signature\r\n    perm=PermissionInfo{7b5974d cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}\r\n\r\nRegistered ContentProviders:\r\n  cn.yanxu.study/androidx.startup.InitializationProvider:\r\n    Provider{ef91202 cn.yanxu.study/androidx.startup.InitializationProvider}\r\n  cn.yanxu.study/androidx.core.content.FileProvider:\r\n    Provider{3157713 cn.yanxu.study/androidx.core.content.FileProvider}\r\n\r\nContentProvider Authorities:\r\n  [cn.yanxu.study.files]:\r\n    Provider{3157713 cn.yanxu.study/androidx.core.content.FileProvider}\r\n      applicationInfo=ApplicationInfo{c8c3879 cn.yanxu.study}\r\n  [cn.yanxu.study.androidx-startup]:\r\n    Provider{ef91202 cn.yanxu.study/androidx.startup.InitializationProvider}\r\n      applicationInfo=ApplicationInfo{77f19be cn.yanxu.study}\r\n\r\nKey Set Manager:\r\n  [cn.yanxu.study]\r\n      Signing KeySets: 53\r\n\r\nPackages:\r\n  Package [cn.yanxu.study] (cea4c4e):\r\n    userId=10174\r\n    pkg=Package{556716f cn.yanxu.study}\r\n    codePath=/data/app/~~01_wvevGzphCY5ozD0PoeA==/cn.yanxu.study-ZlXQo57heBeTj00ZaKjycg==\r\n    resourcePath=/data/app/~~01_wvevGzphCY5ozD0PoeA==/cn.yanxu.study-ZlXQo57heBeTj00ZaKjycg==\r\n    legacyNativeLibraryDir=/data/app/~~01_wvevGzphCY5ozD0PoeA==/cn.yanxu.study-ZlXQo57heBeTj00ZaKjycg==/lib\r\n    extractNativeLibs=false\r\n    primaryCpuAbi=x86_64\r\n    secondaryCpuAbi=null\r\n    cpuAbiOverride=null\r\n    versionCode=76 minSdk=26 targetSdk=36\r\n    minExtensionVersions=[]\r\n    versionName=2.0.33\r\n    usesNonSdkApi=false\r\n    splits=[base]\r\n    apkSigningVersion=3\r\n    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]\r\n    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]\r\n    forceQueryable=false\r\n    queriesPackages=[com.tencent.mobileqq, com.tencent.mm]\r\n    queriesIntents=[Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] }]\r\n    dataDir=/data/user/0/cn.yanxu.study\r\n    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]\r\n    timeStamp=2026-11-03 09:13:06\r\n    lastUpdateTime=2026-11-03 09:13:06\r\n    packageSource=0\r\n    signatures=PackageSignatures{1871629 version:3, signatures:[54553763], past signatures:[]}\r\n    installPermissionsFixed=true\r\n    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]\r\n    declared permissions:\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature, INSTALLED\r\n    requested permissions:\r\n      android.permission.POST_NOTIFICATIONS\r\n      android.permission.INTERNET\r\n      android.permission.ACCESS_NETWORK_STATE\r\n      android.permission.FOREGROUND_SERVICE\r\n      android.permission.FOREGROUND_SERVICE_SPECIAL_USE\r\n      android.permission.WAKE_LOCK\r\n      android.permission.RECEIVE_BOOT_COMPLETED\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\r\n    install permissions:\r\n      android.permission.FOREGROUND_SERVICE: granted=true\r\n      android.permission.RECEIVE_BOOT_COMPLETED: granted=true\r\n      cn.yanxu.study.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true\r\n      android.permission.INTERNET: granted=true\r\n      android.permission.ACCESS_NETWORK_STATE: granted=true\r\n      android.permission.WAKE_LOCK: granted=true\r\n    User 0: ceDataInode=131291 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false\r\n      installReason=0\r\n      firstInstallTime=2026-11-03 08:15:11\r\n      uninstallReason=0\r\n      overlay paths:\r\n        /product/overlay/EmulationPixel5/EmulationPixel5Overlay.apk\r\n        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk\r\n      legacy overlay paths:\r\n        /product/overlay/EmulationPixel5/EmulationPixel5Overlay.apk\r\n        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk\r\n      gids=[3003]\r\n      runtime permissions:\r\n        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]\r\n      enabledComponents:\r\n        androidx.work.impl.background.systemalarm.RescheduleReceiver\r\n        androidx.work.impl.background.systemjob.SystemJobService\r\n\r\nQueries:\r\n  system apps queryable: false\r\n  queries via forceQueryable:\r\n  queries via package name:\r\n    cn.yanxu.study:\r\n      cn.yanxu.study.test\r\n    cn.yanxu.study.test:\r\n      cn.yanxu.study\r\n  queries via component:\r\n    com.google.android.settings.intelligence:\r\n      cn.yanxu.study\r\n    cn.yanxu.study:\r\n      com.google.android.setupwizard\r\n      com.google.android.apps.restore\r\n      com.google.android.googlequicksearchbox\r\n      com.google.android.apps.nexuslauncher\r\n  queryable via interaction:\r\n    User 0:\r\n      [com.android.server.telecom,com.android.inputdevices,com.android.location.fused,com.android.dynsystem,com.android.wallpaperbackup,android,com.android.localtransport,com.android.providers.settings,com.android.settings,com.android.emulator.multidisplay,com.android.keychain]:\r\n        cn.yanxu.study\r\n      [com.android.providers.downloads.ui,com.android.providers.downloads,com.android.providers.media,com.android.soundpicker,com.android.mtp]:\r\n        cn.yanxu.study\r\n      com.google.android.documentsui:\r\n        cn.yanxu.study\r\n      com.google.android.as:\r\n        cn.yanxu.study\r\n      [com.google.android.gsf,com.google.android.gms]:\r\n        cn.yanxu.study\r\n      com.google.android.inputmethod.latin:\r\n        cn.yanxu.study\r\n      com.google.android.apps.nexuslauncher:\r\n        cn.yanxu.study\r\n      com.android.systemui:\r\n        cn.yanxu.study\r\n      cn.yanxu.study:\r\n        [com.android.providers.downloads.ui,com.android.providers.downloads,com.android.providers.media,com.android.soundpicker,com.android.mtp]\r\n  queryable via uses-library:\r\n\r\nDexopt state:\r\n  [cn.yanxu.study]\r\n    path: /data/app/~~01_wvevGzphCY5ozD0PoeA==/cn.yanxu.study-ZlXQo57heBeTj00ZaKjycg==/base.apk\r\n      x86_64: [status=verify] [reason=install]\r\n  BgDexopt state:\r\n    enabled:true\r\n    mDexOptThread:null\r\n    mDexOptCancellingThread:null\r\n    mFinishedPostBootUpdate:false\r\n    mLastExecutionStatus:0\r\n    mLastExecutionStartTimeMs:0\r\n    mLastExecutionDurationIncludingSleepMs:0\r\n    mLastExecutionStartUptimeMs:0\r\n    mLastExecutionDurationMs:0\r\n    now:11635905\r\n    mLastCancelledPackages:\r\n    mFailedPackageNamesPrimary:\r\n    mFailedPackageNamesSecondary:\r\n\r\nCompiler stats:\r\n  [cn.yanxu.study]\r\n     base.apk - 964"
+        },
+        "evidence": [
+          {
+            "path": "build\\ce-fix-20261103\\root\\C3b\\inputs.json",
+            "bytes": 98919,
+            "sha256": "7fcad4d378781dccba15c44677886bf271dbda4dff61f0146f90b595f49f151a"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C3b\\build-identity.json",
+            "bytes": 11118,
+            "sha256": "05c1252f028656393919d7eaba8ad2503eb78ff2550f156a52845698d6e6d043"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C3b\\install-api33.json",
+            "bytes": 12891,
+            "sha256": "919590712b390b6130a19a5001e1dea13b13d96ff8f5e3356eb105dfb71ff49e"
+          },
+          {
+            "path": "build\\ce-fix-20261103\\root\\C3b\\api33\\sc-m05-01-01\\execution.json",
+            "bytes": 14163,
+            "sha256": "d4b6b1c8cb4195740669fefa828fc950117099f27c0a09cbd706f9b59d192385"
+          }
+        ],
+        "limits": [
+          "Worktree candidate includes protected, externally owned uncommitted inputs; not pure HEAD or a formal release.",
+          "Build/install/run recorded SHA chain independently compared here; frozen APK bytes not rehashed by this facts assembler."
+        ]
+      },
+      "preconditions": [
+        "合法合成长错题及用户已记录的订正；专用API33、受控2026-11-03、离线。"
+      ],
+      "minimalSteps": [
+        "创建120行长题干及80行已记录订正的合成错题。",
+        "经生产buildWrongPrintPdf(ids, includeImages=false, answerSpaceLines=0)生成PDF。",
+        "打开首页与第4、5页，对照提示与实际答案起止。"
+      ],
+      "expectedBehavior": "首页答案定位提示覆盖答案独占一页和连续多页的情况。",
+      "expectedBasis": [
+        "提示文字应与同份生成文件的实际内容位置一致。",
+        "生产生成器支持答案续页，不应固定声称答案只在最后一页。"
+      ],
+      "actualBehavior": {
+        "pdfPages": 5,
+        "firstPageVisibleCaption": "答案与解析在最后一页",
+        "answerPages": [
+          {
+            "page": 4,
+            "firstCorrectionLine": 1,
+            "lastCorrectionLine": 55,
+            "linesRead": 55
+          },
+          {
+            "page": 5,
+            "firstCorrectionLine": 56,
+            "lastCorrectionLine": 80,
+            "linesRead": 25
+          }
+        ],
+        "legacyPrintTestInstrument": "1/1 passed; that assertion does not check heading accuracy"
+      },
+      "reproduction": {
+        "confirmedRuns": 1,
+        "attemptedRuns": 1,
+        "unit": "one retained actual generated PDF; repeated page opening is not additional generation"
+      },
+      "rawEvidence": [
+        {
+          "path": "build\\ce-fix-20261103\\root\\C3b\\api33\\sc-m05-01-01\\extra-files\\print-long.pdf",
+          "bytes": 335034,
+          "sha256": "9b1b3176ab963faa21428abc5dba8e4c0a1bd158e5ad34ca34dce426370a5e53"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\root\\C3b\\api33\\sc-m05-01-01\\instrument.txt",
+          "bytes": 845,
+          "sha256": "a82bf9b45e194688fb7b5570477dc6ed7b297b347c7d0e13c56922abbef5cd55"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\quiz\\C3b-api33-print-long-render-01\\page-1.png",
+          "bytes": 288482,
+          "sha256": "3f932eac03bbc04ecc846eec6b91f67e9a562bbbe5c858cb524ee278d37a4b5f",
+          "locator": "independently viewed original render: heading or correction continuation"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\quiz\\C3b-api33-print-long-render-01\\page-4.png",
+          "bytes": 281443,
+          "sha256": "7c8ba498683cbfbf236d7e647ddd198bc157ececf00d95c99ed7fe2d3fc461aa",
+          "locator": "independently viewed original render: heading or correction continuation"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\quiz\\C3b-api33-print-long-render-01\\page-5.png",
+          "bytes": 122093,
+          "sha256": "400072f90d4f1764d2897c7010f5f86cca72e509d61b095dc361f5756d2fa389",
+          "locator": "independently viewed original render: heading or correction continuation"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\quiz\\C3b-api33-print-long-render-01\\page-001.txt",
+          "bytes": 3916,
+          "sha256": "d96b0b2eb4c804d49f329ca9d68b1debb46c179cd045f6136eda040cc5e282f8",
+          "locator": "raw extracted compatibility glyphs; literal string search alone is insufficient"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\quiz\\C3b-api33-print-long-render-01\\page-004.txt",
+          "bytes": 4314,
+          "sha256": "75ddc5bcc35deb2bf8909152d8feeb8b3fe8fc0facf0b987e07ac18a2e05ef24",
+          "locator": "raw extracted compatibility glyphs; literal string search alone is insufficient"
+        },
+        {
+          "path": "build\\ce-fix-20261103\\quiz\\C3b-api33-print-long-render-01\\page-005.txt",
+          "bytes": 2009,
+          "sha256": "461674c4845153ec166fd8fedebcc878dd00cdbafaa4b44adbfbb2512ed9c738",
+          "locator": "raw extracted compatibility glyphs; literal string search alone is insufficient"
+        }
+      ],
+      "sourceLocations": [
+        {
+          "path": "app/src/main/java/cn/yanxu/study/data/PrintPdf.kt",
+          "historicalCandidate": "C3b",
+          "frozenSha256": "c243b685f199402443df5686c1a13b363da97e24cae5eabb18aa5fd01cc17558",
+          "frozenBytes": 7427,
+          "sourceRecovery": "git-blob-byte-identical",
+          "gitCommitUsed": "e6339b9",
+          "gitBlobSha256": "c243b685f199402443df5686c1a13b363da97e24cae5eabb18aa5fd01cc17558",
+          "exactFrozenByteMatch": true,
+          "excerpts": [
+            {
+              "firstLine": 142,
+              "lastLine": 158,
+              "lines": [
+                "    // 题目页",
+                "    draw(\"研序 · 错题打印复习版\", 16f, bold = true, gapAfter = 4f)",
+                "    draw(\"共 ${sheet.questions.size} 题 · 答案与解析在最后一页 · 生成于 ${java.time.LocalDate.now()}\", 9f, gapAfter = 12f)",
+                "    sheet.questions.forEach { q ->",
+                "        draw(\"第 ${q.number} 题 · ${q.title}\", 12f, bold = true, gapAfter = 2f)",
+                "        if (q.source.isNotBlank()) draw(q.source, 8.5f, gapAfter = 4f)",
+                "        draw(q.statement, 10.5f, gapAfter = 6f)",
+                "        if (sheet.includeImages) drawImage(q)",
+                "        repeat(sheet.answerSpaceLines) {",
+                "            if (y + 26f > pageHeight - margin) newPage()",
+                "            y += 22f",
+                "            canvas.drawLine(margin, y, pageWidth - margin, y, linePaint)",
+                "        }",
+                "        y += 10f",
+                "    }",
+                "    // 答案页",
+                "    newPage()"
+              ]
+            }
+          ],
+          "currentSource": {
+            "path": "app\\src\\main\\java\\cn\\yanxu\\study\\data\\PrintPdf.kt",
+            "bytes": 7424,
+            "sha256": "873d3f6110a51a3a1e2723a541f1476da7595a8595c0e495e88b8598f5288f50"
+          },
+          "currentMatchesC4bFrozenInput": true,
+          "limit": "Recovered source bytes match the recorded input SHA. This does not replace frozen APK byte verification or reconstruct unrelated historic source files."
+        }
+      ],
+      "confirmedCause": "PrintPdf.kt:144固定字面文案，没有根据答案占页范围调整；不是已确认的分页算法故障。",
+      "unconfirmedInferences": [
+        "未证明题面或答案裁切。",
+        "PDF提取有兼容偏旁字形（如页），精确字串未命中不能否定可视旧文案；已独立看原渲染1/4/5页。"
+      ],
+      "minimalFix": "仅把提示改为“答案与解析另页附后”，保留排版、分页、字号、题稿和原断言。",
+      "acceptance": [
+        "最终候选重新生成原长题，独立读取首页新提示且旧“最后一页”提示不存在。",
+        "逐页渲染核对题干1–120、订正1–80连续且页脚无裁切；不能只检查文件存在或页数。",
+        "旧错误PDF保留，候选身份重新绑定；C4b验证须读当前冻结原件且保留旧失败。"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "R01",
+      "classification": "historical evidence-gap risk, mitigated for fixed prior candidate fixture",
+      "countAsConfirmedAppDefect": false,
+      "fact": {
+        "33": {
+          "formal": 30,
+          "warmup": 3,
+          "stableIdentity": {
+            "attemptsRead": 33,
+            "attemptsExpected": 33,
+            "omitted": 0,
+            "rowsPerAttempt": 235,
+            "totalRepeatedRowComparisons": 7755,
+            "differentAttempts": 0,
+            "physicalAttachmentFilesPerZip": 3,
+            "attachmentIdentityReferences": 4,
+            "restoreTargetPrecondition": "No deliberate target deletion or conflicting business change between export and restore. Same-archive round trip preserving235 identities and attachment bytes, not empty-database reconstruction."
+          },
+          "target": "unchanged before restore; repeated same archive, not disaster rebuilding"
+        },
+        "36": {
+          "formal": 30,
+          "warmup": 3,
+          "stableIdentity": {
+            "attemptsRead": 33,
+            "attemptsExpected": 33,
+            "omitted": 0,
+            "rowsPerAttempt": 235,
+            "totalRepeatedRowComparisons": 7755,
+            "differentAttempts": 0,
+            "physicalAttachmentFilesPerZip": 3,
+            "attachmentIdentityReferences": 4,
+            "restoreTargetPrecondition": "No deliberate target deletion or conflicting business change between export and restore. Same-archive round trip preserving235 identities and attachment bytes, not empty-database reconstruction."
+          },
+          "target": "unchanged before restore; repeated same archive, not disaster rebuilding"
+        }
+      },
+      "boundary": "7755为同235身份的重复比较，不是7755条独立实体从空库重建。UI差异仅新增资料；空库灾后/全部字段冲突覆盖归U08未验。也不覆盖全部字段组合、升级、中断恢复、OEM或真实用户资料。",
+      "rawEvidence": [
+        {
+          "path": "build\\ce-fix-20261103\\backup\\C3b-api33-backup-receipt.json",
+          "bytes": 33630,
+          "sha256": "8dd2831d2f4e5a3df12125b775eecc6a32bdd0e9e86e8af9ecf69ddb7351427a"
+        }
+      ],
+      "currentRegression": {
+        "candidate": "C4b",
+        "status": "固定同档往返范围内已缓解，空库/冲突目标未验"
+      },
+      "historicalStatusAtDraft": "C3b固定档案已缓解；当时C4b尚未终审",
+      "status": "固定同档往返范围内已缓解，空库/冲突目标未验",
+      "historicalObservation": "C3b/API33正式30+预热3逐次全部235身份/实际附件字节及3坏输入已独立复算，不再只有marker或长度比较；恢复前目标未清空/未改动，是同档重复往返保持。另UI用新增资料制造差异后恢复，并核对整份ZIP基线。"
+    },
+    {
+      "id": "R02",
+      "classification": "resource measurement and generalization risk",
+      "countAsConfirmedAppDefect": false,
+      "fact": {
+        "33": {
+          "pointRead": 5977,
+          "timestampRead": 5977,
+          "firstPollStartElapsedMs": 13828821,
+          "lastPollStartElapsedMs": 14030050,
+          "observedPollSpanMs": 201229,
+          "observedMax": {
+            "javaUsedBytes": 200078304,
+            "nativeAllocatedBytes": 0,
+            "pssKb": 247083
+          },
+          "metricRead": {
+            "javaUsedBytes": 5977,
+            "nativeAllocatedBytes": 5977,
+            "pssKb": 5977
+          },
+          "metricMissing": {
+            "javaUsedBytes": 0,
+            "nativeAllocatedBytes": 0,
+            "pssKb": 0
+          },
+          "actualPollStartIntervalMs": {
+            "read": 5947,
+            "min": 31,
+            "p50": 33,
+            "p95": 37,
+            "max": 53
+          },
+          "pssReadErrors": 0,
+          "pssDistinctReportedValues": 5487,
+          "pssFreshMeasurementTimeKnown": false,
+          "allNativeReportsZero": true
+        },
+        "36": {
+          "pointRead": 5633,
+          "timestampRead": 5633,
+          "firstPollStartElapsedMs": 480033,
+          "lastPollStartElapsedMs": 693082,
+          "observedPollSpanMs": 213049,
+          "observedMax": {
+            "javaUsedBytes": 159319024,
+            "nativeAllocatedBytes": 27020432,
+            "pssKb": 206397
+          },
+          "metricRead": {
+            "javaUsedBytes": 5633,
+            "nativeAllocatedBytes": 5633,
+            "pssKb": 5633
+          },
+          "metricMissing": {
+            "javaUsedBytes": 0,
+            "nativeAllocatedBytes": 0,
+            "pssKb": 0
+          },
+          "actualPollStartIntervalMs": {
+            "read": 5603,
+            "min": 33,
+            "p50": 37,
+            "p95": 43,
+            "max": 54
+          },
+          "pssReadErrors": 0,
+          "pssDistinctReportedValues": 4034,
+          "pssFreshMeasurementTimeKnown": false,
+          "allNativeReportsZero": false
+        }
+      },
+      "boundary": "仪器与全对象/ZIP/gzip核对工具共进程；观察最大值不等于真实峰值或App独立占用。native正式全0、PSS更新时间未知；不能认定OOM或native无分配。",
+      "missingToConfirm": "在归属明确真机/不同内存等级上区分App与工具成本，保留失败/超时并取得低内存实际行为及归因。",
+      "rawEvidence": [
+        {
+          "path": "build\\ce-fix-20261103\\backup\\memory-C3b-api33.json",
+          "bytes": 523267,
+          "sha256": "3ae3bca3f9243e1a8230989c82acbf7a3a4b9d15569fadce8b44859a14a1fc69"
+        }
+      ],
+      "currentRegression": {
+        "candidate": "C4b",
+        "status": "观察依据已核，实际用户影响仍未验证"
+      },
+      "status": "观察依据已核，实际用户影响仍未验证",
+      "historicalObservation": {
+        "candidate": "C3b",
+        "api": 33,
+        "formalObservedMax": {
+          "javaUsedBytes": 198632128,
+          "nativeAllocatedBytes": 0,
+          "pssKb": 247528
+        },
+        "warmupObservedMax": {
+          "javaUsedBytes": 199971400,
+          "nativeAllocatedBytes": 3218336,
+          "pssKb": 248780
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "classification": "confirmed asset scope conflict; current learner reachability unproven",
+      "countAsConfirmedAppDefect": false,
+      "fact": {
+        "nodeId": "math-050",
+        "nodeTitle": "矩阵与逆矩阵",
+        "questionId": "math-050-c3",
+        "prompt": "页面访问序列为 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5，初始页框为空。采用 FIFO 算法时，分配 3 个页框与分配 4 个页框的缺页次数分别是？",
+        "coversCurrent": true,
+        "sameContentExceptIdAs": "cs-114-c3"
+      },
+      "boundary": "math-050矩阵/逆矩阵下出现FIFO页面置换题。未证明当前生产自然UI/binder可呈现通用备用库题；不评价此FIFO数值答案/解析是否正确，不算已复现错教。",
+      "missingToConfirm": "经实际生产任务/自然导航，不手工注入该题，保存实际binding/题面及APK资产身份；历史恢复绑定可达性另验。",
+      "rawEvidence": [
+        {
+          "path": "app\\src\\main\\assets\\task_quizzes.json",
+          "bytes": 2669315,
+          "sha256": "a5f1f5b5be7b15200ebb8312f23a9cb457518e53eaf21e48c469b2e0247623ec",
+          "locator": "/nodes/math-050/9; /nodes/cs-114/9"
+        },
+        {
+          "path": "app\\src\\main\\assets\\curriculum.json",
+          "bytes": 555730,
+          "sha256": "0c296d5ecd62d55dc3ecfc2631213826918957e9178b55d849cfad17f0bba381",
+          "locator": "/nodes[id=math-050]"
+        }
+      ],
+      "secondaryReadOnlyReachabilityReview": {
+        "path": "build\\ce-fix-20261103\\quiz\\generic-math050-scope-risk.json",
+        "bytes": 28699,
+        "sha256": "9e6365cdc183b79c75628b7bad536a63e0cd56e7d782af76356f9dfbc7b0cbba"
+      },
+      "currentRegression": {
+        "candidate": "C4b",
+        "status": "观察依据已核，实际用户影响仍未验证"
+      },
+      "status": "观察依据已核，实际用户影响仍未验证"
+    },
+    {
+      "schema": "ce-r05-potential-risk-evidence-v1",
+      "id": "R05",
+      "classification": "潜在风险",
+      "title": "PDF文字提取出现部首码点，复制/检索与无障碍影响待核",
+      "candidate": "C4b",
+      "api": 33,
+      "observed": "pypdf6.20.0对实际Android生成PDF抽取标题为“答案与解析另⻚附后”，页字为U+2EDA，预期汉字页为U+9875。其他抽取示例含Kangxi部首；原始TXT/PDF不改。",
+      "actualPdf": {
+        "path": "build\\ce-fix-20261103\\root\\C4b\\api33\\sc-m05-01-01\\extra-files\\print-long.pdf",
+        "bytes": 332756,
+        "sha256": "64519bb4d41eba70b021a0ae735ee21b967d609b30cb166390c164bddcb1af2d"
+      },
+      "rawTextPath": "build\\ce-fix-20261103\\quiz\\C4b-api33-print-long-render-01\\page-001.txt",
+      "rawHeader": "答案与解析另⻚附后",
+      "headerCodePoints": [
+        {
+          "character": "答",
+          "codePoint": "U+7B54",
+          "unicodeName": "CJK UNIFIED IDEOGRAPH-7B54"
+        },
+        {
+          "character": "案",
+          "codePoint": "U+6848",
+          "unicodeName": "CJK UNIFIED IDEOGRAPH-6848"
+        },
+        {
+          "character": "与",
+          "codePoint": "U+4E0E",
+          "unicodeName": "CJK UNIFIED IDEOGRAPH-4E0E"
+        },
+        {
+          "character": "解",
+          "codePoint": "U+89E3",
+          "unicodeName": "CJK UNIFIED IDEOGRAPH-89E3"
+        },
+        {
+          "character": "析",
+          "codePoint": "U+6790",
+          "unicodeName": "CJK UNIFIED IDEOGRAPH-6790"
+        },
+        {
+          "character": "另",
+          "codePoint": "U+53E6",
+          "unicodeName": "CJK UNIFIED IDEOGRAPH-53E6"
+        },
+        {
+          "character": "⻚",
+          "codePoint": "U+2EDA",
+          "unicodeName": "CJK RADICAL C-SIMPLIFIED LEAF"
+        },
+        {
+          "character": "附",
+          "codePoint": "U+9644",
+          "unicodeName": "CJK UNIFIED IDEOGRAPH-9644"
+        },
+        {
+          "character": "后",
+          "codePoint": "U+540E",
+          "unicodeName": "CJK UNIFIED IDEOGRAPH-540E"
+        }
+      ],
+      "expectedCodePoint": {
+        "character": "页",
+        "codePoint": "U+9875"
+      },
+      "observedCodePoint": {
+        "character": "⻚",
+        "codePoint": "U+2EDA"
+      },
+      "literalCaptionMatched": false,
+      "nfkcCaptionMatched": false,
+      "displaySemanticCaptionMatched": true,
+      "officialBasis": {
+        "schema": "ce-unicode-display-correspondence-basis-v2",
+        "source": "https://www.unicode.org/Public/UCD/latest/ucd/CJKRadicals.txt",
+        "sourceVersion": "CJKRadicals-18.0.0;2026-02-03",
+        "sourceLocator": "line227: radical181-prime",
+        "mapping": "181'; 2EDA; 9875",
+        "interpretation": "Official radical-to-unified-ideograph correspondence used only for this display-semantic comparison. It is not a Unicode canonical-equivalence/normalization rule. NFKC leaves U+2EDA intact.",
+        "preservedPriorBasis": "unicode-radical-2eda-basis.json remains; its loose phrase extraction equivalence must not be read as normative Unicode equivalence.",
+        "notEstablished": "Actual PDF copy, text search or accessibility correctness; only pypdf extraction observed."
+      },
+      "evidenceStrength": "Actual pypdf extraction and actual rendered header both observed. This is not yet a proven App PDF text-layer defect: an independent extractor, native viewer copy/find and actual accessibility readout have not been examined.",
+      "impactStatus": "未验证：复制、检索与无障碍影响",
+      "possibleImpact": "If a target viewer preserves the same code points, copying/searching canonical Chinese words or speech reading may differ. That user impact has not been reproduced.",
+      "missingEvidenceToConfirm": [
+        "Independent text extractor on identical PDF, keeping literal codepoints.",
+        "Actual PDF viewer copy and search for known unified-character words versus extracted radicals.",
+        "Accessibility reader behavior in the target PDF viewer and language settings, with actual observed readout."
+      ],
+      "exclusions": [
+        "Do not infer data loss from the first matching-tool failure.",
+        "Do not claim Unicode normative canonical equivalence.",
+        "Do not change production font/PDF engine in this round to make the checker green.",
+        "No new PDF generator/production code edit by child."
+      ],
+      "relatedFinding": "CE-F04 visual location wording is repaired in this actual PDF; R05 is a distinct still-unconfirmed text-use boundary.",
+      "guardCommands": [
+        {
+          "source": "build\\ce-fix-20261103\\root\\C4b\\api33\\sc-m05-01-01\\execution.json",
+          "sourceSha256": "cee42779ca8d50db64ca2359ab67a2ae3c7a5ad582625256827a9b803de923c9",
+          "command": [
+            "F:\\android-toolchain\\sdk\\platform-tools\\adb.exe",
+            "-P",
+            "5041",
+            "-s",
+            "emulator-5870",
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "ownedAvd",
+            "yanxu-ce-fix-20261103-api33",
+            "-e",
+            "ceRun",
+            "C4b-api33-sc-m05-01-01",
+            "-e",
+            "runId",
+            "C4b-api33-sc-m05-01-01",
+            "-e",
+            "class",
+            "cn.yanxu.study.AuditFix20261102Round2DeviceTest#longStatementPrintsAcrossPagesWithoutClipping",
+            "cn.yanxu.study.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "runId": "C4b-api33-sc-m05-01-01",
+          "interpretation": "Previously recorded parent instrumentation guard; host renders only."
+        }
+      ],
+      "currentRegression": {
+        "candidate": "C4b",
+        "status": "观察依据已核，实际用户影响仍未验证"
+      },
+      "status": "观察依据已核，实际用户影响仍未验证"
+    }
+  ],
+  "unverified": [
+    {
+      "id": "U02",
+      "title": "真实新用户理解与未覆盖组合流程",
+      "classification": "未验证项",
+      "missingConditions": "缺目标学习者观察；词汇录入完整UI、换科/撤回、容量不足全部界面组合未完成。当前仅脚本已知入口的合成旅程，报告可见不等于数字可懂。",
+      "countAsConfirmedAppDefect": false
+    },
+    {
+      "id": "U03",
+      "title": "教材依据与分层学科审定",
+      "classification": "未验证项",
+      "missingConditions": "尚无本轮预登记教材样本及逐题审定。结构4070条不等于答案/解析正确；真实已学旧知识轨迹未获得。",
+      "countAsConfirmedAppDefect": false
+    },
+    {
+      "id": "U04",
+      "title": "真机/OEM、重启、低电量、自然通知",
+      "classification": "未验证项",
+      "missingConditions": "缺归属明确真机及自然观察。普通进程死亡不替代force-stop、重启或自然到点；模拟日期不是连续使用。",
+      "countAsConfirmedAppDefect": false
+    },
+    {
+      "id": "U05",
+      "title": "完整无障碍与适配",
+      "classification": "未验证项",
+      "missingConditions": "无完整TalkBack朗读/焦点/作答轨迹；横屏、深色、更多屏幕与字体组合未完成。当前360×640dp/1.4字体和键盘仅受测入口。",
+      "countAsConfirmedAppDefect": false
+    },
+    {
+      "id": "U06",
+      "title": "真实AI/OCR与服务端取消计费",
+      "classification": "未验证项",
+      "missingConditions": "无明确真实调用预算与授权，不产生新费用。印刷/公式/手写/表格OCR准确率、模型质量与服务端取消/计费均未验。",
+      "countAsConfirmedAppDefect": false
+    },
+    {
+      "id": "U07",
+      "title": "真实负担与长期学习收益",
+      "classification": "未验证项",
+      "missingConditions": "缺真实连续多日学习、保留测验及长期对照。合成80→100→100不代表真人掌握或提分。",
+      "countAsConfirmedAppDefect": false
+    },
+    {
+      "id": "U08",
+      "title": "恢复目标变化、升级中断与全面性能",
+      "classification": "未验证项",
+      "missingConditions": "正式系列是同档重复恢复，未验证空库灾后重建或全部字段冲突覆盖；UI仅新增一资料作为差异。当前包旧版本升级、恢复中断、低熵以外资料、冷启动TTI/小中近上限三档及其他核心耗时30样本未完成。",
+      "countAsConfirmedAppDefect": false
+    },
+    {
+      "id": "U09",
+      "title": "全面隐私与数据控制",
+      "classification": "未验证项",
+      "missingConditions": "仅dummy密钥/本地假传输等窄范围。缺真实服务网络边界、全部敏感日志、删除及在飞取消承诺的端到端证据。",
+      "countAsConfirmedAppDefect": false
+    },
+    {
+      "id": "U10",
+      "title": "所有资料与打印边界",
+      "classification": "未验证项",
+      "missingConditions": "损坏PDF与长文字打印不是全格式、重复/中文文件名、删除重试、公式、真实打印机验证。R05文本复制/检索影响未验；搜索短上下文不代表长文/PDF完整阅读体验。",
+      "countAsConfirmedAppDefect": false
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "P01",
+      "title": "为大资料等待提供可理解的阶段和取消边界",
+      "target": "资料较多的自学者",
+      "benefit": "知道处理进度与是否安全重试",
+      "cost": "中；需先建立真实UI耗时预算",
+      "acceptance": "合法小/中/近上限资料各30次UI测量，并验证取消后原内容完整"
+    },
+    {
+      "id": "P02",
+      "title": "将报告数字连接到下一项具体学习任务",
+      "target": "首次使用、尚不熟悉掌握度含义的学习者",
+      "benefit": "理解为什么学、下一步做什么",
+      "cost": "中；依赖真实用户观察和教学内容审定",
+      "acceptance": "预登记用户任务，观察用户能否从报告独立找到订正/复习入口并解释含义"
+    },
+    {
+      "id": "P03",
+      "title": "评估用户可控的设备外加密备份",
+      "target": "希望跨设备保留学习记录的用户",
+      "benefit": "降低单设备损坏影响",
+      "cost": "中至高；依赖密钥恢复、冲突及权限设计",
+      "acceptance": "建立密钥丢失/错误密码/附件/升级场景，逐对象字节读回；不自动上传私人资料"
+    }
+  ],
+  "tool_issues": [
+    {
+      "id": "TCF01",
+      "title": "C0测试引用不存在BuildConfig",
+      "impact": "构建失败、无新APK；原build.log保留，不作App结论。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF02",
+      "title": "C0c自有测试引用未依赖Espresso",
+      "impact": "构建失败；改用已有原生Back，未加依赖。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF03",
+      "title": "C2诊断字符串插值被识别为Unicode变量名",
+      "impact": "仅工具编译失败；修正显式插值后另建候选，不回填旧32计划。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF04",
+      "title": "新JVM反例夹具遗漏coversCurrent",
+      "impact": "第一窄检42中1失败；原XML/log冻结，只修本轮fixture，后42/42及938/938分列。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF05",
+      "title": "通知权限弹窗未处理",
+      "impact": "C0d真实计划已保存但UI脚本被弹窗挡；不据此判建档App失败。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF06",
+      "title": "合并/未合并语义树定位不匹配",
+      "impact": "C1标题存在于未合并树；原失败保留，后测试仅修定位。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF07",
+      "title": "查找/滚动未限定活跃窗口",
+      "impact": "C2b已保存但反馈等待失败，旧根因未完全隔离；后限定窗口并等实际保存，不改App或断言。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF08",
+      "title": "键盘展开时确认事件到达未被证明",
+      "impact": "C2c未完成保存事实保留，根因未定；后IME Done单击路径成功不倒推旧根因，列U02边界。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF09",
+      "title": "系统SAF同名背景控件定位",
+      "impact": "C3/C4真实导入搜索通过后系统点击失败；后限定可见roots_list并仍检查实际点击，旧失败不改绿。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF10",
+      "title": "首个before在Activity未launch时要求Compose",
+      "impact": "基础复算24过2执行错误原件保留；只对指定Launcher/NoCompose/PID齐备before扩展，after和域断言不放宽。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF11",
+      "title": "旧PDF夹具留下合成计时/清理上下文",
+      "impact": "日期守卫拒绝推进，后台pause命令被系统拒绝；前台正常停止并确认pref无task后才继续，无直接删pref。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF12",
+      "title": "API36 exec-out缺文件诊断退出0被当XML",
+      "impact": "原ParseError/命令保留；小文本改shell通道，缺文件与权限错误仍区分，6/6自测后六日期新执行。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF13",
+      "title": "定向拉取命令多重shell引号",
+      "impact": "targeted-pull-01的NUL校验拦住；修直接find/绝对路径校验，20/20自测，新02完整，不掩盖旧错误。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF14",
+      "title": "结构工具将可选sourceFingerprint当必填",
+      "impact": "纸卷索引59的一项误报保留；依据生产可选契约修检查器，其他结构断言不降。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF15",
+      "title": "PDF显示语义与原始字码比较口径",
+      "impact": "原literal/NFKC失败保留；有限官方部首对应只核显示文案，R05复制/搜索影响仍未验。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF16",
+      "title": "host编排字典误写双花括号",
+      "impact": "TypeError保留；首次VC已复算不等于其余已执行，修编排后新输出逐项重读。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF17",
+      "title": "C1四题绑定缺实际before对象",
+      "impact": "外部检查按执行错误保留；后仅补真实before取证，未改旧四题拒绝断言。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    },
+    {
+      "id": "TCF18",
+      "title": "旧幂等测试复用生词授权执行笔记写入",
+      "impact": "SC-A04-03原始-2失败保留；279行第一notes.update用了生词域auth，前半重复确认已越过，后半请求幂等未执行；运行reason未落盘不编造。",
+      "classification": "工具/夹具或证据方法边界，非App缺陷"
+    }
+  ],
+  "historicalAnomalies": [
+    {
+      "id": "R03",
+      "historicalAnomalyId": "CE-H01",
+      "classification": "unattributed historical combined-series failure",
+      "countAsConfirmedAppDefect": false,
+      "fact": "旧原始instrument为1个方法失败，断言正式子样本失败数30；不是30个仪器方法。旧逐次异常/阶段记录缺失。",
+      "boundary": "另一个现存v06-backup-restore-nearLimit.json是成功30系列，不能借其内容补造旧失败的异常、OOM或源码/APK归因。当前C3b30+3成功也不消除该历史事实。",
+      "missingToConfirm": "若旧逐次原始已丢失，明确不可恢复；后续新身份验证单列，不能补造历史异常。",
+      "rawEvidence": [
+        {
+          "path": "build\\acceptance-20261102\\v06-backup-near.txt",
+          "bytes": 4268,
+          "sha256": "10944c19a966d1091bd5437f851c92ac8d9be92e214bc7761de1316274785b0c",
+          "locator": "one method terminal failure; expected0 actual30 formal sub-sample assertion"
+        },
+        {
+          "path": "build\\acceptance-20261102\\v06-backup-restore-nearLimit.json",
+          "bytes": 10667,
+          "sha256": "8152b3e7b3bbee1d9eeb2159732b9a2c24d443f7f8e7c0f9fa5004d66455e92a",
+          "locator": "separate surviving success30 JSON; not the missing failed-iteration record"
+        }
+      ],
+      "historicalIdentity": "not fully bound here; do not promote into current candidate",
+      "currentRegression": {
+        "candidate": "C4b",
+        "status": "历史异常不可进一步归因；逐次原始异常不全，本轮成功不倒推旧因"
+      }
+    }
+  ],
+  "historicalConditionalSplit": {
+    "historicalId": "CE-D01",
+    "otherHistoricalIds": [
+      "V03"
+    ],
+    "countAsAdditionalNewAppDefect": false,
+    "relatedNewMechanism": "CE-F01",
+    "staticFact": "六个english-129#0#1..#6没有静态catalog卷；静态差集并不等于所有用户实时缺卷率。",
+    "conditions": [
+      {
+        "condition": "首步#0定义课",
+        "expected": "使用匹配的静态概念卷，不能用后续词义动态卷替代。"
+      },
+      {
+        "condition": "后续词义回忆步，实际当天+合法已记录词表",
+        "expected": "产生该task/unit的动态五题；C0d不满足是F01已证缺陷。"
+      },
+      {
+        "condition": "fresh档案无词表、未来或非当天批次",
+        "expected": "明确等待，不伪造已学词/五题。严格42全有五题测试仍实际失败，等待不记通过。"
+      },
+      {
+        "condition": "已有合法静态/动态绑定",
+        "expected": "先遵守原绑定、草稿、作答及范围身份保护，不能无条件重配。"
+      },
+      {
+        "condition": "历史词表批次身份",
+        "expected": "节点级当前词表不足以证明历史每一天原批次或长期掌握。"
+      }
+    ],
+    "priorC3bFreshObservation": {
+      "expected": 42,
+      "read": 42,
+      "ready": 36,
+      "waiting": 6,
+      "waitingTaskIds": [
+        "h6:english-129#0#1",
+        "h6:english-129#0#2",
+        "h6:english-129#0#3",
+        "h6:english-129#0#4",
+        "h6:english-129#0#5",
+        "h6:english-129#0#6"
+      ]
+    },
+    "rawEvidence": [
+      {
+        "path": "build\\ce-fix-20261103\\root\\C3b\\api33\\targeted-pull-02\\external\\quiz\\C3b-api33-quiz-all-01\\fresh-42.json",
+        "bytes": 2011501,
+        "sha256": "7f22cad492a1bb36b4712f3e935b60956ee5d4f08c05a36aaf47fd3ddc53707a",
+        "locator": "#tasks; #readback"
+      },
+      {
+        "path": "build\\ce-fix-20261103\\root\\C3b\\api33\\quiz-all-01\\instrument.txt",
+        "bytes": 6309,
+        "sha256": "83d0515bddc78da8bd904d30ae31be89d61df9fad6452f5f85051c02377445e0"
+      }
+    ],
+    "currentRegression": {
+      "candidate": "C4b",
+      "status": "合法合成词条件下续步机制已修并逐范围通过；无词fresh42在两API均36有效/6等待，严格失败保留",
+      "evidence": [
+        "build/ce-fix-20261103/quiz/verify-C4b-api33-continuation-recount.json",
+        "build/ce-fix-20261103/quiz/verify-C4b-api36-continuation-recount.json",
+        "build/ce-fix-20261103/quiz/C4b-api33-independent-summary.json",
+        "build/ce-fix-20261103/quiz/C4b-api36-independent-summary.json"
+      ]
+    }
+  },
+  "existingFixRechecks": [
+    {
+      "id": "CE-D03",
+      "status": "当前候选受测范围验证通过，未重复修改",
+      "evidence": [
+        "build/ce-fix-20261103/quiz/verify-C4b-api33-schedule.json",
+        "build/ce-fix-20261103/quiz/verify-C4b-api36-schedule.json"
+      ],
+      "scope": "三生产入口/每API66阶段；整体全部排程UI与真实负担未覆盖"
+    },
+    {
+      "id": "CE-D04",
+      "status": "当前候选受测范围验证通过，未重复修改",
+      "evidence": [
+        "build/ce-fix-20261103/quiz/verify-C4b-api33-schedule.json",
+        "build/ce-fix-20261103/quiz/verify-C4b-api36-schedule.json"
+      ],
+      "scope": "三生产入口/每API66阶段；整体全部排程UI与真实负担未覆盖"
+    }
+  ],
+  "currentEngineering": {
+    "classesRead": 115,
+    "casesRead": 938,
+    "casesExpectedFromXml": 938,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "lint": {
+      "Warning": 59,
+      "Hint": 2
+    },
+    "protected": [
+      {
+        "path": "requirements\\evidence\\intensive-20261021\\audit-table.md",
+        "sha256": "3fc51adf7e724fd9be8700d45854bc8181fb1e03b884a92cade3396c42259d64",
+        "afterSha256": "3fc51adf7e724fd9be8700d45854bc8181fb1e03b884a92cade3396c42259d64",
+        "unchanged": true
+      },
+      {
+        "path": "requirements\\evidence\\intensive-20261021\\audit-table.json",
+        "sha256": "055d0cdc971f1a52171fc70bde9283313187df62fbd31b5ce25feb52883dc58a",
+        "afterSha256": "055d0cdc971f1a52171fc70bde9283313187df62fbd31b5ce25feb52883dc58a",
+        "unchanged": true
+      }
+    ],
+    "sourceInputsUnchanged": true,
+    "command": [
+      "gradlew.bat",
+      ":app:testDebugUnitTest",
+      ":app:lintDebug",
+      "--rerun-tasks",
+      "--no-daemon",
+      "--max-workers=2"
+    ]
+  },
+  "currentBackupReceipts": {
+    "33": "build/ce-fix-20261103/backup/C4b-api33-backup-receipt.json",
+    "36": "build/ce-fix-20261103/backup/C4b-api36-backup-receipt.json"
+  },
+  "identityScope": "本轮未触及的本机dist为2.0.31/74；本轮同批2.0.33/76测试候选，不发布、不推main、不改dist；不据本机dist推断外部商店最新状态。"
+}
