@@ -1,0 +1,64 @@
+{
+  "device": {
+    "type": "emulator",
+    "api": 33,
+    "android": "13",
+    "model": "sdk_gphone64_x86_64",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys",
+    "avd_ui": "yanxu-eval-20261104-api33",
+    "avd_backup": "yanxu-ce-fix-20261103-eval",
+    "serials": ["emulator-5800", "emulator-5802"],
+    "timezone": "Asia/Shanghai",
+    "clock": "2026-11-03 15:00 CST (test fixture date), auto_time=0",
+    "installed": {
+      "package": "cn.yanxu.study",
+      "versionName": "2.0.33",
+      "versionCode": 76,
+      "productionBytes": 20843529,
+      "productionSha256": "f4398f8bb3a0fbdbf2f5d31de5a443d1288aaab489b61d408cf20134a6fc3bfd",
+      "testBytes": 2178297,
+      "testSha256": "e15083fb19ed93af87c2a45c5454e7b0b66a0141bcd56941b1182fa6fb71c782"
+    }
+  },
+  "suites": [
+    {"id": "journey-p1", "class": "CeFix20261103JourneyDeviceTest", "phase": "onboard-study", "executed": 1, "passed": 1, "failed": 0, "setupError": 0, "seconds": 33.078, "status": "passed"},
+    {"id": "journey-p2", "class": "CeFix20261103JourneyDeviceTest", "phase": "quiz-complete", "executed": 1, "passed": 1, "failed": 0, "setupError": 0, "seconds": 46.335, "status": "passed"},
+    {"id": "journey-p3", "class": "CeFix20261103JourneyDeviceTest", "phase": "paper-seed", "executed": 1, "passed": 1, "failed": 0, "setupError": 0, "seconds": 16.284, "status": "passed"},
+    {"id": "journey-p4", "class": "CeFix20261103JourneyDeviceTest", "phase": "paper-read", "executed": 1, "passed": 1, "failed": 0, "setupError": 0, "seconds": 10.027, "status": "passed"},
+    {"id": "journey-p5", "class": "CeFix20261103JourneyDeviceTest", "phase": "material", "executed": 1, "passed": 0, "failed": 1, "setupError": 0, "seconds": 21.068, "status": "blocked-test-tool", "note": "DocumentsUI 的 Downloads 入口无 roots_list 祖先，系统点击失败；文本资料导入与搜索步骤已通过"},
+    {"id": "journey-p6", "class": "CeFix20261103JourneyDeviceTest", "phase": "adaptation", "executed": 1, "passed": 1, "failed": 0, "setupError": 0, "seconds": 7.813, "status": "passed"},
+    {"id": "backup-identity", "class": "CeFix20261103BackupDeviceTest", "executed": 1, "passed": 1, "failed": 0, "setupError": 0, "seconds": 306.639, "status": "passed", "formal": 30, "warmup": 3, "negatives": 3, "identityRows": 235, "attachments": 4},
+    {"id": "schedule", "class": "CeFix20261103ScheduleDeviceTest", "executed": 3, "passed": 3, "failed": 0, "setupError": 0, "seconds": 247.856, "status": "passed"},
+    {"id": "quiz", "class": "CeFix20261103QuizDeviceTest", "executed": 3, "passed": 2, "failed": 1, "setupError": 0, "seconds": 6.376, "status": "passed-with-known-content-failure", "note": "fresh 42 中 6 个 english-129 词义后续任务为 vocab_waiting；严格断言保留"},
+    {"id": "vocab", "class": "CeFix20261103VocabularyContinuationDeviceTest", "executed": 2, "passed": 2, "failed": 0, "setupError": 0, "seconds": 6.637, "status": "passed", "note": "需将模拟器日期调到夹具登记日 2026-11-03；初次未调日期的 2/2 失败保留为夹具错误"},
+    {"id": "ai-scope", "class": "AiScopeDeviceTest", "executed": 6, "passed": 6, "failed": 0, "setupError": 0, "seconds": 1.363, "status": "passed"},
+    {"id": "ai-image", "class": "AiImageReliabilityDeviceTest", "executed": 10, "passed": 10, "failed": 0, "setupError": 0, "seconds": 11.938, "status": "passed"},
+    {"id": "timer", "class": "DailyUseTimerServiceDeviceTest", "executed": 3, "passed": 3, "failed": 0, "setupError": 0, "seconds": 74.662, "status": "passed"},
+    {"id": "reminder-queue", "class": "AuditFix20261102Round4ReminderQueueDeviceTest", "executed": 1, "passed": 1, "failed": 0, "setupError": 0, "seconds": 2.16, "status": "passed"},
+    {"id": "print-pdf", "class": "PrintPdfDeviceTest", "executed": 1, "passed": 1, "failed": 0, "setupError": 0, "seconds": 0.564, "status": "passed"},
+    {"id": "pdf-reader", "class": "PdfReaderBoundaryDeviceTest", "executed": 3, "passed": 3, "failed": 0, "setupError": 0, "seconds": 3.008, "status": "passed"},
+    {"id": "large-font", "class": "TaskLargeFont206Test", "executed": 2, "passed": 1, "failed": 1, "setupError": 0, "seconds": 6.87, "status": "failed-layout", "note": "2× 字号通过；横屏断言“本步小测”失败；人工横屏截图显示小测在首屏下方"},
+    {"id": "widget", "class": "WidgetNavigationDeviceTest", "executed": 1, "passed": 1, "failed": 0, "setupError": 0, "seconds": 3.942, "status": "passed"},
+    {"id": "default-coverage", "class": "DefaultQuizCoverageScanTest", "executed": 2, "passed": 1, "failed": 1, "setupError": 0, "seconds": 1.886, "status": "test-expectation-conflict", "note": "续学任务继承父任务同一份五题卷是当前生产逻辑；旧断言要求空卷，保留失败不改断言"},
+    {"id": "ui-entry-navigation", "class": "UiEntryNavigationDeviceTest", "executed": 0, "passed": 0, "failed": 0, "setupError": 9, "seconds": null, "status": "not-executed", "note": "9/9 在 prepareOwnedFixture 因缺少 baseline fixture 早退；不计 App 失败"},
+    {"id": "schedule-noargs", "class": "CeFix20261103ScheduleDeviceTest", "executed": 0, "passed": 0, "failed": 0, "setupError": 3, "seconds": 0.051, "status": "not-executed", "note": "未传 runId，3/3 早退；随后带 runId 重跑 3/3 通过"},
+    {"id": "vocab-date-drift", "class": "CeFix20261103VocabularyContinuationDeviceTest", "executed": 0, "passed": 0, "failed": 0, "setupError": 2, "seconds": 0.052, "status": "not-executed", "note": "实际日期 2026-11-04 与夹具 2026-11-03 不同，2/2 早退；调日重跑 2/2 通过"},
+    {"id": "ui-nav-baseline", "class": "UiEntryNavigationDeviceTest", "executed": 0, "passed": 0, "failed": 0, "setupError": 9, "seconds": null, "status": "not-executed"}
+  ],
+  "counts": {
+    "executedTests": 45,
+    "passed": 41,
+    "failed": 3,
+    "blockedTestTool": 1,
+    "setupErrors": 14,
+    "setupErrorNote": "3 次 schedule 无 runId + 2 次 vocab 日期漂移 + 9 次 UI entry 缺 baseline；均未进入被测断言，不计 App 缺陷"
+  },
+  "performance": {
+    "coldStartSmall": {"n": 10, "p50Ms": 538, "p95Ms": 582, "samplesMs": [527, 509, 508, 564, 578, 561, 582, 579, 538, 525], "method": "force-stop + am start -W TotalTime"},
+    "coldStartNearLimit": {"n": 10, "p50Ms": 524, "p95Ms": 709, "samplesMs": [709, 580, 531, 495, 523, 500, 524, 506, 526, 525]},
+    "searchNearLimit": {"formal": 30, "warmup": 3, "success": 30, "failure": 0, "p50Ms": 356, "p95Ms": 374},
+    "saveRefreshNearLimit": {"formal": 30, "warmup": 3, "success": 30, "failure": 0, "p50Ms": 1873, "p95Ms": 2143},
+    "backupNearLimit": {"formal": 30, "warmup": 3, "success": 30, "failure": 0, "p50Ms": 3402, "p95Ms": 3729, "exportP50P95": [730, 868], "previewP50P95": [192, 248], "restoreP50P95": [1477, 1682], "dataJsonBytes": 18354327, "peakJavaBytes": 196411568, "peakPssKb": 243703},
+    "backupIdentitySmall": {"formal": 30, "warmup": 3, "success": 30, "failure": 0, "p50Ms": 8046, "p95Ms": 8524, "peakJavaBytes": 196617920, "peakPssKb": 248044}
+  }
+}

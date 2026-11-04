@@ -1,0 +1,182 @@
+{
+  "batch": "comprehensive-eval-20261104",
+  "date": "2026-11-04",
+  "subject": "cn.yanxu.study 2.0.33 / versionCode 76",
+  "summary": {
+    "confirmedIssues": 4,
+    "risks": 3,
+    "toolingOrEvidenceIssues": 7,
+    "unverifiedGroups": 9,
+    "deviceTests": {"executed": 45, "passed": 41, "failed": 3, "blockedTestTool": 1, "setupErrors": 14},
+    "jvm": {"classes": 115, "tests": 938, "failures": 0, "errors": 0, "skipped": 0},
+    "lint": {"errors": 0, "warnings": 59, "hints": 2}
+  },
+  "confirmedIssues": [
+    {
+      "id": "EV-01",
+      "severity": "P1",
+      "dimension": "content",
+      "title": "计划内大量学习单元仍没有定制五题卷",
+      "status": "confirmed-static-and-device",
+      "measurement": {
+        "plannedFoundationUnits": 293,
+        "plannedFoundationCovered": 197,
+        "plannedFoundationMissing": 96,
+        "allFoundationUnits": 306,
+        "allFoundationMissing": 102,
+        "roundTwoUnits": 167,
+        "roundTwoMissing": 66,
+        "currentDefaultPlanTasks": 132,
+        "currentDefaultPlanBound": 114,
+        "currentDefaultPlanNoPaper": 5,
+        "currentDefaultPlanVocabularyWaiting": 13,
+        "currentDefaultPlanRangeErrors": 0,
+        "frozenSevenDayTasks": 42,
+        "frozenSevenDayValid": 36,
+        "frozenSevenDayMissing": 6
+      },
+      "evidence": [
+        "build/quiz-volume-coverage-20261024/gap.json",
+        "build/comprehensive-eval-20261104/device/quiz-coverage-207.txt",
+        "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.QuizVolumeCoverageTest.xml",
+        "app/build/test-results/testDebugUnitTest/TEST-cn.yanxu.study.engine.RecentWeekQuizCoverageTest.xml",
+        "app/src/main/assets/horizon_task_quizzes.json"
+      ],
+      "impact": "当前默认计划 132 项中 18 项没有可作答的五题卷（13 项在等真实已学词表，5 项无题稿）；按 2026-10-22 投影，293 个已排基础单元中 96 个缺卷。界面按缺卷如实提示，不以通用题冒充，但客观小测闭环在这些任务上不可用。",
+      "limits": "这是静态投影与一次设备扫描；不证明所有用户都会遇到同样比例，也不评价已有卷的学科正确性。",
+      "minimumFix": "按真实学习范围补题稿或合法动态配卷；补齐一批下调 QuizVolumeCoverageTest 的缺口上限，不用通用题凑数。",
+      "acceptance": "逐单元 id 重算 missing 下降；新卷仍绑定当前范围、五题合法；缺卷/错绑负例保留。"
+    },
+    {
+      "id": "EV-02",
+      "severity": "P2",
+      "dimension": "content",
+      "title": "25 份定制卷无法被当前运行时匹配器命中",
+      "status": "confirmed-static",
+      "detail": "514 份卷中有 25 份的 taskId 以 r6: 开头，unitId 也不是 h6: 形式；HorizonQuizCatalog.match 要求 paper.taskId == \"h6:\"+unitId，因此这些卷永远不会被任务匹配。可用卷实际为 489/514。",
+      "evidence": [
+        "build/comprehensive-eval-20261104/content-audit.json",
+        "app/src/main/java/cn/yanxu/study/engine/HorizonQuizzes.kt:46-52",
+        "app/src/main/assets/horizon_task_quizzes.json"
+      ],
+      "impact": "资产数量被高估约 4.9%；若这些卷对应的旧任务仍存在，会表现为缺卷而不是使用该卷。没有证据表明当前用户实际命中这 25 份卷。",
+      "minimumFix": "删除或迁移这 25 份历史卷；若仍有教学价值，改成当前 h6 单元身份并补范围校验，不直接改前缀绕过匹配。",
+      "acceptance": "全库卷数与可匹配卷数一致；保留一份故意错前缀的负例。"
+    },
+    {
+      "id": "EV-03",
+      "severity": "P2",
+      "dimension": "content",
+      "title": "通用题库存在跨学科同题：数学节点里放了操作系统页面置换题",
+      "status": "confirmed-asset",
+      "detail": "task_quizzes.json 中 math-050-c3 与 cs-114-c3 题干逐字相同，都是 FIFO 三页框/四页框缺页次数题。math-050 是矩阵与逆矩阵节点，属于明显的跨学科错放。",
+      "evidence": [
+        "build/comprehensive-eval-20261104/content-audit.json",
+        "app/src/main/assets/task_quizzes.json",
+        "requirements/comprehensive-evaluation-20261103/report.md"
+      ],
+      "impact": "若该通用备用库被绑定到数学任务，会考错学科；当前生产是否可达该通用卷未在本轮证明，因此按内容资产缺陷而不是已发生教学缺陷登记。",
+      "minimumFix": "从 math-050 删除或重写该题；若作为 cs-114 的重复备份，保留 cs 侧一份并在结构审计中禁止跨节点重复题干。",
+      "acceptance": "全库题干重复为 0；math-050 五题均为矩阵/逆矩阵范围；保留跨学科错题负例。"
+    },
+    {
+      "id": "EV-04",
+      "severity": "P2",
+      "dimension": "security-release",
+      "title": "Release 签名使用 Android Debug 证书，且签名口令硬编码在仓库",
+      "status": "confirmed",
+      "detail": "app/build.gradle.kts 中 storePassword/keyPassword 固定为 android，keyAlias 为 androiddebugkey；apksigner 实测证书 DN 为 C=US, O=Android, CN=Android Debug。dist/manifest.json 也自述 alias=androiddebugkey。",
+      "evidence": [
+        "app/build.gradle.kts:37-42",
+        "build/comprehensive-eval-20261104/root/apk-identity.txt",
+        "dist/manifest.json"
+      ],
+      "impact": "这不是生产级发布密钥；任何取得 keystore 文件的人都能用公开默认口令签名更新。对自用侧载包不等于远程可利用，但削弱了更新链信任与发布卫生。",
+      "minimumFix": "生成独立 release keystore，口令走环境变量/本机安全存储，删除硬编码；保留旧证书只用于历史覆盖升级验证，不用新证书冒充旧包。",
+      "acceptance": "新包 apksigner 证书 DN 非 Android Debug；仓库无明文口令；覆盖升级仍保持学习数据。"
+    }
+  ],
+  "risks": [
+    {
+      "id": "EV-05",
+      "severity": "P2",
+      "dimension": "performance-memory",
+      "title": "近上限档案恢复的 Java 堆峰值接近上限",
+      "status": "measured-risk",
+      "measurement": {
+        "peakJavaBytes": 196411568,
+        "maxJavaHeapBytes": 201326592,
+        "heapUtilizationPercent": 97.56,
+        "peakPssKb": 243703,
+        "dataJsonBytes": 18354327,
+        "formalSamples": 30,
+        "failures": 0
+      },
+      "evidence": [
+        "build/comprehensive-eval-20261104/device/v06-backup-nearLimit.json",
+        "build/comprehensive-eval-20261104/device/backup-b2/memory-14.json",
+        "app/src/main/java/cn/yanxu/study/data/BackupManager.kt:332-337"
+      ],
+      "impact": "在 201MB 堆的 API33 模拟器上 30/30 成功，但峰值只剩约 4.9MB 余量；更低内存设备、更大合法档案或并发恢复可能 OOM。历史 CE-H01 的 30 次组合失败仍缺少逐样本异常，不能据此认定已解决。",
+      "limit": "采样是 25ms 间隔的已用堆最大值，不是系统精确峰值；本轮未复现 OOM。"
+    },
+    {
+      "id": "EV-06",
+      "severity": "P3",
+      "dimension": "ui-adaptation",
+      "title": "横屏/大字/小屏首屏存在被底部固定栏遮挡的内容",
+      "status": "observed",
+      "detail": "TaskLargeFont206Test 的 2× 字号用例通过；横屏用例在断言“本步小测”时失败。人工把应用置于前台后旋转到横屏，任务页首屏只显示任务、本步动作和计时卡，本步小测在下方；2× 字号截图里“本步小测”标题被底部栏遮住一半；360×640dp 小屏首页的筛选行被底部导航遮住一部分。",
+      "evidence": [
+        "app/src/androidTest/java/cn/yanxu/study/TaskLargeFont206Test.kt:77-104",
+        "build/comprehensive-eval-20261104/device/layout206-task-font20.png",
+        "build/comprehensive-eval-20261104/device/landscape-while-top.png",
+        "build/comprehensive-eval-20261104/device/small-screen-home.png",
+        "build/comprehensive-eval-20261104/device/large-font.txt"
+      ],
+      "impact": "主操作（暂停计时/填结果/底栏）仍可达，未发现崩溃或按钮完全不可点；但用户需要额外滚动才能看到小测/筛选，首屏信息优先级与固定底栏避让不一致。",
+      "note": "横屏测试的 rotation 设置在启动时被 launcher 重置为 0，测试本身也可能存在环境竞态；人工前台旋转截图支持“需滚动”的结论，不支持“完全不可用”。"
+    },
+    {
+      "id": "EV-07",
+      "severity": "P3",
+      "dimension": "content-validity",
+      "title": "静态定制卷正确答案位置偏向前两项，且不运行时打乱",
+      "status": "measured-asset-pattern",
+      "measurement": {
+        "singleAnswerQuestions": 1803,
+        "correctIndex0": 678,
+        "correctIndex1": 452,
+        "correctIndex2": 390,
+        "correctIndex3": 283,
+        "index0SharePercent": 37.6
+      },
+      "evidence": [
+        "build/comprehensive-eval-20261104/content-audit.json",
+        "app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt:614"
+      ],
+      "impact": "定制卷按原选项顺序绑定；只有词汇动态题会 withShuffledOptions。固定卷的答案位置可作为猜测线索，削弱客观小测的测量效度。",
+      "limit": "这是资产分布统计，不证明学生已利用；也没有证明所有卷都由同一作者按同一顺序编写。"
+    }
+  ],
+  "toolingAndEvidenceIssues": [
+    {"id": "T-01", "severity": "P3", "title": "JAVA_HOME 默认 JDK 25 导致 Gradle 启动失败", "detail": "首次 assembleRelease 报 IllegalArgumentException: 25.0.1；改用 JDK 17 后成功。项目 README 已要求 JDK 17，属环境配置问题。"},
+    {"id": "T-02", "severity": "P3", "title": "Kotlin 守护进程在沙箱 ACL 下无法写临时文件", "detail": "AccessDeniedException: AppData/Local/kotlin/daemon；改用 --no-daemon + kotlin.compiler.execution.strategy=in-process 后成功。构建脚本未因此改动。"},
+    {"id": "T-03", "severity": "P3", "title": "ASCII 类路径转运文件被锁导致 testDebugUnitTest 首次失败", "detail": "app/build.gradle.kts 的 asciiTransportJar 目标文件已存在且不能删除；改用独立 LOCALAPPDATA 目录后全量测试成功。属测试工具脆弱性，不是测试用例失败。"},
+    {"id": "T-04", "severity": "P3", "title": "UI 旅程 SAF 导出在 DocumentsUI 上失败", "detail": "CeFix20261103JourneyDeviceTest.material 在 systemTap(Downloads) 失败；截图显示系统 Save to 抽屉已打开且 Downloads 可见，但测试要求的 roots_list 祖先不存在。材料导入/搜索步骤已通过，备份数据层套件另行 30/30 通过。"},
+    {"id": "T-05", "severity": "P3", "title": "设备测试耦合特定 AVD 名与固定日期", "detail": "CeFix20261103BackupDeviceTest 要求 ownedAvd 以 yanxu-ce-fix-20261103- 开头；VocabularyContinuationDeviceTest 固定要求 2026-11-03。为运行套件新建本轮专用 AVD 并把模拟器调到该日期；两处失败均保留为夹具条件错误。"},
+    {"id": "T-06", "severity": "P3", "title": "UiEntryNavigationDeviceTest 需要预置 baseline fixture", "detail": "9/9 在 prepareOwnedFixture 以 capture baseline fixture first 早退；未执行任何被测 UI 断言，不计 App 失败。"},
+    {"id": "T-07", "severity": "P3", "title": "单元测试写入受版本控制的 requirements 证据文件", "detail": "IntensiveAuditTableTest.kt:516-517 直接写 requirements/evidence/intensive-20261021/audit-table.json/.md。运行全量 JVM 会改写 tracked 工作区文件；本轮 preserved JSON 前后 SHA 相同、MD 运行前已是 M，未提交该文件。"}
+  ],
+  "unverifiedGroups": [
+    {"id": "U-01", "topic": "真实设备与 OEM", "reason": "本轮仅有 API33 模拟器；未验厂商后台策略、权限弹窗、真实传感器/打印。"},
+    {"id": "U-02", "topic": "Android 16 / API36", "reason": "两台设备均为 API33；本轮没有 API36 运行证据。"},
+    {"id": "U-03", "topic": "真实 DeepSeek/OCR", "reason": "无付费授权，未发真实请求；只验证假传输、授权边界、错误路径与密钥不泄漏。"},
+    {"id": "U-04", "topic": "自然通知/跨日/重启/低电量/时区", "reason": "只验证队列重建与并发；模拟器拨时钟/force-stop 不作为自然到点证据。"},
+    {"id": "U-05", "topic": "TalkBack 完整旅程", "reason": "无 TalkBack 轨迹；只有可读语义树与截图。"},
+    {"id": "U-06", "topic": "长期学习收益", "reason": "无真实目标用户、延迟复测或纵向对照。"},
+    {"id": "U-07", "topic": "旧版覆盖升级", "reason": "本轮为全新安装；未复验 2.0.25/2.0.31→2.0.33 数据读回。"},
+    {"id": "U-08", "topic": "完整 UI 入口库存", "reason": "UiEntryNavigationDeviceTest 因缺 baseline 未执行；静态入口存在不等于逐入口真实导航。"},
+    {"id": "U-09", "topic": "全库学科/教材审定", "reason": "只做结构审计与 6 题跨学科抽检；没有教材逐题定位或独立审题。"}
+  ]
+}
