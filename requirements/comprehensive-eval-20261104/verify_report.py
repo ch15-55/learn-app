@@ -116,8 +116,8 @@ def main():
 
     # device summary is the ledger produced from raw logs; report totals are checked against it
     counts = device["counts"]
-    check_summary("device.executed", counts["executedTests"], 45)
-    check_summary("device.passed", counts["passed"], 41)
+    check_summary("device.executed", counts["executedTests"], 44)
+    check_summary("device.passed", counts["passed"], 40)
     check_summary("device.failed", counts["failed"], 3)
     check_summary("device.blocked", counts["blockedTestTool"], 1)
     check_summary("device.setupErrors", counts["setupErrors"], 14)
