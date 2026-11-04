@@ -1,0 +1,123 @@
+{
+  "batch": "deepseek-fix-20261104",
+  "date": "2026-11-04",
+  "subject": "cn.yanxu.study 2.0.33 / versionCode 76 (candidate C1)",
+  "summary": {
+    "changedEv": ["EV-01-partial", "EV-02", "EV-03", "EV-04-partial", "EV-07"],
+    "observedEv": ["EV-05", "EV-06-partial"],
+    "jvm": {"classes": 116, "tests": 949, "failures": 0, "errors": 0, "skipped": 0, "omitted": 0},
+    "content": {"runtimePapers": 492, "runtimeQuestions": 2460, "archivePapers": 25, "genericNodes": 150, "genericQuestions": 1500, "duplicatePrompts": 0},
+    "device": {"api33Passed": 4, "api33FailedTool": 3, "api33NotRun": 1, "api36": "not-run"},
+    "performance": {"search": "30/30 592/624ms", "save": "30/30 3651/3753ms", "backup": "30/30 5534/6188ms", "peakJavaBytes": 196146616, "peakPssKb": 252383}
+  },
+  "confirmedFixes": [
+    {
+      "id": "EV-01",
+      "severity": "P1",
+      "status": "fixed-for-current-plan",
+      "title": "当前计划 5 个 #keep 任务无五题卷；基础/二轮大盘缺口保留",
+      "change": "新增 h6:math-049#0#keep、h6:cs-108#0#keep、h6:math-057#0#keep 三份五题卷，覆盖当前计划 5 个任务；TaskScopes 将声明 #keep 单元统一归为二轮巩固轮次。",
+      "measurement": {
+        "historical20261103": {"tasks": 132, "bound": 114, "noPaper": 5, "vocabWaiting": 13, "rangeErrors": 0},
+        "natural20261104Scan": {"tasks": 131, "bound": 118, "noPaper": 0, "vocabWaiting": 13, "rangeErrors": 0},
+        "natural20261104DeviceTest": {"tasks": 130, "bound": 117, "noPaper": 0, "vocabWaiting": 13, "rangeErrors": 0, "stale": 0, "noScope": 0},
+        "residualProjection": {"plannedFoundationMissing": 96, "allFoundationMissing": 102, "roundTwoMissing": 66}
+      },
+      "evidence": [
+        "build/deepseek-fix-20261104/content-verification.json",
+        "build/deepseek-fix-20261104/device/quiz-coverage-1104.txt",
+        "build/deepseek-fix-20261104/device/deepfix-quiz-binding-2.json",
+        "build/deepseek-fix-20261104/device/quiz-binding-2.txt"
+      ],
+      "acceptance": "5 个 keep 任务逐 ID 五题、binding 单元一致、重开 DB 稳定；错节点/错轮次负例拿不到卷。",
+      "residual": "基础 96/102、二轮 66 未补；13 个词汇待记录任务没有算通过。"
+    },
+    {
+      "id": "EV-02",
+      "severity": "P2",
+      "status": "fixed",
+      "title": "25 份 r6: 历史卷不可达",
+      "change": "25 卷原样迁入 assets/archive/horizon_task_quizzes_r6_archive.json，运行时目录只保留 h6 卷；未批量改前缀。",
+      "measurement": {"runtimePapers": 492, "archivePapers": 25, "runtimeRemovedR6": 25},
+      "evidence": ["build/deepseek-fix-20261104/content-verification.json", "build/deepseek-fix-20261104/content-diff.json", "app/src/main/assets/archive/horizon_task_quizzes_r6_archive.json"],
+      "acceptance": "运行时无 r6 前缀卷；归档保留原 taskId/unitId/题面身份；归档 25 卷各 5 题。"
+    },
+    {
+      "id": "EV-03",
+      "severity": "P2",
+      "status": "fixed-asset",
+      "title": "math-050-c3 跨学科 FIFO 题",
+      "change": "只将 math-050-c3 换为矩阵与逆矩阵题；cs-114-c3 保留。",
+      "measurement": {"math050c3Fifo": false, "cs114c3Fifo": true, "runtimeDuplicatePrompts": 0},
+      "evidence": ["build/deepseek-fix-20261104/content-verification.json", "app/src/main/assets/task_quizzes.json"],
+      "acceptance": "math-050-c3 题干为“设 A、B 均为 2 阶可逆矩阵…”且含可复算反例；cs-114-c3 仍为 FIFO 缺页题。",
+      "residual": "只做结构审计与人工抽检，未做教材逐题审定；reviewStatus 仍 pending。"
+    },
+    {
+      "id": "EV-04",
+      "severity": "P2",
+      "status": "fixed-config-partial",
+      "title": "Release 签名口令硬编码",
+      "change": "删除仓库内明文口令/别名/私人路径；改读四个本机环境变量；缺项时发布配置阶段明确失败；原证书保持不变。",
+      "measurement": {
+        "certSha256": "aeed2376d4acb45ef781eeeb96b75f3ca6074626935b85504fbe1ff6f3c61ec9",
+        "newApkSha256": "615aa0855b5c3ca3bd1926f9f13b05daf95fee20e57fc2cf0808bcecfeb59e92",
+        "coveringInstall": {"from": "dist 2.0.33/76", "to": "C1 2.0.33/76", "firstInstallTime": "19:54:03 unchanged", "installedBaseApkMatches": true, "readback": "passed"}
+      },
+      "evidence": ["build/deepseek-fix-20261104/root/apk-identity-round.txt", "build/deepseek-fix-20261104/device/upgrade-seed-3.txt", "build/deepseek-fix-20261104/device/upgrade-read-2.txt"],
+      "acceptance": "仓库无明文签名口令；缺环境变量时 validateSigningRelease 明确失败；原证书；install -r 后学习数据读回。",
+      "residual": "正式签名轮换/更新迁移未执行；2.0.25→2.0.33 旧版升级被测试 APK 的 getVersionIndex 依赖阻塞，未伪造。"
+    },
+    {
+      "id": "EV-07",
+      "severity": "P3",
+      "status": "fixed",
+      "title": "静态卷答案位置固定",
+      "change": "新建/换绑 binding 时按 taskId+assessmentId 生成稳定选项排列；55 道顺序敏感题保持原序；已有 binding 与历史快照不重写。",
+      "measurement": {"runtimeQuestions": 3960, "orderSensitiveKept": 55, "newKeepPapersShuffled": 3, "stableKeyPreserved": true, "multiSelectMapping": "JVM tested"},
+      "evidence": ["app/src/main/java/cn/yanxu/study/data/TaskQuizzes.kt", "app/src/test/java/cn/yanxu/study/engine/DeepFix20261104RuleTest.kt", "build/deepseek-fix-20261104/device/quiz-binding-2.txt"],
+      "acceptance": "同一次尝试返回/切页/进程恢复顺序不变；正确选项文本随排列移动；多选评分仍按集合；历史成绩/题面快照不重写。",
+      "residual": "资产中的答案位置分布仍是 37.6% A（1983? 原统计 1803 单选），只在运行时新建 binding 后分散；未做全库资产重排。"
+    }
+  ],
+  "risks": [
+    {
+      "id": "EV-05",
+      "severity": "P2",
+      "status": "observed-unchanged",
+      "title": "近上限备份恢复峰值接近堆上限",
+      "measurement": {"peakJavaBytes": 196146616, "peakPssKb": 252383, "dataJsonBytes": 18344092, "formalSamples": 30, "failures": 0, "heapLimitBytes": 201326592, "utilizationPercent": 97.4},
+      "evidence": ["build/deepseek-fix-20261104/device/acceptance-20261102/v06-backup-restore-nearLimit.json", "build/deepseek-fix-20261104/performance-summary.json"],
+      "note": "采样最大值，不是系统精确峰值；没有复现 OOM。BackupManager 归属未接管，未改实现；完整 235 身份/坏包套件未在 C1 重跑。"
+    },
+    {
+      "id": "EV-06",
+      "severity": "P3",
+      "status": "partial-observed",
+      "title": "横屏/大字/小屏首屏密度",
+      "measurement": {"twoTimesFont": "passed", "landscape": "test-tool-failed-rotation-not-applied", "smallScreen": "test-tool-failed-no-compose-hierarchy"},
+      "evidence": ["build/deepseek-fix-20261104/device/adaptation-1.txt"],
+      "note": "没有发现持续遮挡或不可达；未改生产 UI。2× 字号滚动后小测完整可见且填结果可点。横屏/小屏残留测试工具问题。"
+    }
+  ],
+  "toolingIssues": [
+    {"id": "T-01", "status": "environment-handled", "detail": "默认 JAVA_HOME=JDK25，本轮显式使用 JDK17；未改系统。"},
+    {"id": "T-02", "status": "environment-handled", "detail": "Kotlin 守护进程 ACL；使用 --no-daemon + in-process。"},
+    {"id": "T-03", "status": "environment-handled", "detail": "类路径转运文件锁；使用独立 LOCALAPPDATA。"},
+    {"id": "T-04", "status": "passed-on-retry", "detail": "SAF material 第一次 transient no-Compose；第二次 mat-2 5/5 通过；DocumentsUI 无 roots_list 时按 documentsui 包定位 Downloads。"},
+    {"id": "T-05", "status": "partial", "detail": "配卷测试使用显式 fixtureDate 参数；备份身份套件因 AVD 前缀/未重跑未执行；未删除设备归属保护。"},
+    {"id": "T-06", "status": "blocked", "detail": "截图夹具 before 分支仍点旧标签「编辑目标与规划规则」（当前「目标与学习规则」），未生成 full baseline；9 个入口测试未执行，不计 App 失败。"},
+    {"id": "T-07", "status": "fixed-verified", "detail": "已有 yanxu.evidenceRoot 配置已接入测试 JVM 转发；tracked audit-table 字节未变。"}
+  ],
+  "unverifiedGroups": [
+    {"id": "U-01", "topic": "真实设备与 OEM", "reason": "仅 API33 模拟器"},
+    {"id": "U-02", "topic": "Android 16 / API36", "reason": "本轮未启动 API36；不能继承上一轮"},
+    {"id": "U-03", "topic": "真实 DeepSeek/OCR", "reason": "未发真实付费请求"},
+    {"id": "U-04", "topic": "自然通知/跨日/重启/低电量/时区", "reason": "未做自然投递观察"},
+    {"id": "U-05", "topic": "TalkBack 完整旅程", "reason": "无轨迹"},
+    {"id": "U-06", "topic": "长期学习收益", "reason": "无纵向真实用户"},
+    {"id": "U-07", "topic": "旧版覆盖升级 2.0.25→2.0.33", "reason": "测试 APK 在 2.0.25 上 getVersionIndex NoSuchMethodError；未用假结果"},
+    {"id": "U-08", "topic": "完整 UI 入口库存", "reason": "T-06 baseline 未生成，9 入口未执行"},
+    {"id": "U-09", "topic": "全库学科/教材审定", "reason": "只做结构审计、抽检与本轮新题核验"}
+  ]
+}

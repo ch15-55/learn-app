@@ -1,0 +1,616 @@
+{
+  "batch": "deepseek-fix-20261104",
+  "root": "F:\\学习app",
+  "entries": [
+    {
+      "path": "build/deepseek-fix-20261104/apk-compare-round.json",
+      "bytes": 12189,
+      "sha256": "22b328ae448d49b8510fd147006f3118d9a774dfa506389f94a9cf6575d94bd3"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/content-diff.json",
+      "bytes": 1171,
+      "sha256": "e9f7306d17c52bd302b7a9e679cae54262af859ff80d6907da1ad7297a05cf44"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/content-verification.json",
+      "bytes": 250,
+      "sha256": "42581e26529a43cf7d74d77d8fc08269f78f2d43e40031ebf2454408e52f6108"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/acceptance-20261102/backup-nearLimit.zip",
+      "bytes": 55497,
+      "sha256": "e5dd6c7be804ad1131505d37845a98d3aefe4007f94aeec9b905fff85c7d5f6c"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/acceptance-20261102/fixture-nearLimit.json",
+      "bytes": 589,
+      "sha256": "75ec8b0570ecaf1269af9ec591088236157c2210ca3583f72ef9b8db5aabd2f2"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/acceptance-20261102/v06-backup-restore-nearLimit.json",
+      "bytes": 10637,
+      "sha256": "2b0d3af15814813276983202d48e6e8e86ce09b68b3f4059e7341b6ccaf4e5cd"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/acceptance-20261102/v06-save-refresh-nearLimit.json",
+      "bytes": 4633,
+      "sha256": "631054bf2014656f54ef9c02dcb740c56928e02dc0ef6140b10fd9a1016c16b2"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/acceptance-20261102/v06-search-nearLimit.json",
+      "bytes": 5781,
+      "sha256": "8e7be8ec7b3559a3df515780be6b3b777975f208211a5ea9a5107287c682f511"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/adaptation-1.txt",
+      "bytes": 8372,
+      "sha256": "e9e3059c863f9d36d843fafe8e452cdd1a8f24c7979abe6c4693c0f167a27b06"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/deepfix-quiz-binding-2.json",
+      "bytes": 2849,
+      "sha256": "529b613588b608c90b30b27c98a1ceb93b96d7ecdd681c2407d433e7b52855fc"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/deepfix-quiz-binding.json",
+      "bytes": 3927,
+      "sha256": "2381c631f5c74ae1fe20500ccad8e4fe8d2dfe686388024f02b803c77c858036"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/default-quiz-scan-1104.txt",
+      "bytes": 787,
+      "sha256": "51546587e37887ae56f0a84b77eb2c4e386e492f91891f4683e3e45d7def4083"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-1.txt",
+      "bytes": 6021,
+      "sha256": "6a0bf4832732a345b37d37aef2133fd5a6e3cfbe906c246defe64a131b0ddca1"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-2.txt",
+      "bytes": 941,
+      "sha256": "6cf683c3fdd059e4aca8a3dfb63c029b0138859c1fbef60b0abb2d1faba62eab"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/001-ui-text-import-search-reading-after-accessibility.txt",
+      "bytes": 1711,
+      "sha256": "1f60fc73a82b404949dc99eddc52d210116ffb1e40f9356cf3ed2a3d7342d70b"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/001-ui-text-import-search-reading-after-semantics.txt",
+      "bytes": 3765,
+      "sha256": "cef8ee460fad3f92a23c4ebc925274960d44c4bdcd534d2a6b4aeb7379b9790d"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/001-ui-text-import-search-reading-after-snapshot.json",
+      "bytes": 6089651,
+      "sha256": "1b8f9af2b9f10a86e00af18c3b4cd628e6ee281d35428d8e956a5e756e95adbf"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/001-ui-text-import-search-reading-after.png",
+      "bytes": 102067,
+      "sha256": "8838ffbca3a50376cab78018a8a3ea1a297d66c5aadbc2ca3671558ef0d34b7e"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/001-ui-text-import-search-reading-before-accessibility.txt",
+      "bytes": 378,
+      "sha256": "ee4694b9e8dc71495ba49f8014432364310864585afc9b76e73dbd306ab7d719"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/001-ui-text-import-search-reading-before-semantics.txt",
+      "bytes": 699,
+      "sha256": "8d2641fe4df36313cd8840d14c9cf5dad9977f0f9e0d4eb600252a3f1e42b247"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/001-ui-text-import-search-reading-before-snapshot.json",
+      "bytes": 6088757,
+      "sha256": "fbb6eb3e2303a967bb189c68d1ee229f401eb62da248d6f5fa854bb3d63506f9"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/001-ui-text-import-search-reading-before.png",
+      "bytes": 55198,
+      "sha256": "eb51c5c5e5087bfcdd81ba6be39dde079941b36e45af4d5e4da78def11c361aa"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-SAF-export-before-save-accessibility.txt",
+      "bytes": 3082,
+      "sha256": "ab1a2f57715d39a5e74318a59a6cb451694be00265afefed6fb55c81212d9c6e"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-SAF-export-before-save-semantics-error.txt",
+      "bytes": 6096,
+      "sha256": "9c10e608f0bf3375fc626816064721f2c6c394e80b4bf232c7b5225d9949a71f"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-SAF-export-before-save-snapshot.json",
+      "bytes": 6089058,
+      "sha256": "c1a486ef3b897814e4ffe0945c365155a07c35193a3710423d8905097e5e8297"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-SAF-export-before-save.png",
+      "bytes": 57042,
+      "sha256": "7b9e41827952acc120f13f426111d30cb92d4fdcb952bbcf6900372465d7c87e"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-real-backup-export-SAF-after-accessibility.txt",
+      "bytes": 999,
+      "sha256": "23aa1524e06e9be2c50585af36136ef75d2e0d6f6b59cfabab85f7407a659543"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-real-backup-export-SAF-after-semantics.txt",
+      "bytes": 3169,
+      "sha256": "c8019e24ed7f79bc1b25aa2fbc921ca7579b852e6a327cdc3deefd999852f351"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-real-backup-export-SAF-after-snapshot.json",
+      "bytes": 6089224,
+      "sha256": "1660720e9da3d9fb0a9a88eabd50c42c734787cab54eb51e186758347814d5ee"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-real-backup-export-SAF-after.png",
+      "bytes": 81876,
+      "sha256": "5f73941af29d86d44fd0031a9ab6aa9aab148ce395dd38dc454176412f98d110"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-real-backup-export-SAF-before-accessibility.txt",
+      "bytes": 1205,
+      "sha256": "38dc8055d22039fa45632a57bfa6e835f323cbfa5f7b0ae942581c87619d458a"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-real-backup-export-SAF-before-semantics.txt",
+      "bytes": 3765,
+      "sha256": "cef8ee460fad3f92a23c4ebc925274960d44c4bdcd534d2a6b4aeb7379b9790d"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-real-backup-export-SAF-before-snapshot.json",
+      "bytes": 6089651,
+      "sha256": "1b8f9af2b9f10a86e00af18c3b4cd628e6ee281d35428d8e956a5e756e95adbf"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/002-real-backup-export-SAF-before.png",
+      "bytes": 102067,
+      "sha256": "8838ffbca3a50376cab78018a8a3ea1a297d66c5aadbc2ca3671558ef0d34b7e"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/003-temporary-ui-material-before-restore-after-accessibility.txt",
+      "bytes": 1499,
+      "sha256": "a68c2c216d37c924eb6d47c0c04071de31da0fcae025b33a24be1b18a2eede93"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/003-temporary-ui-material-before-restore-after-semantics.txt",
+      "bytes": 2984,
+      "sha256": "c0b8538aa197a4386fc970f6c9c3361bdec1c8e27dab8158ab445252be4ecbe4"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/003-temporary-ui-material-before-restore-after-snapshot.json",
+      "bytes": 6089997,
+      "sha256": "0c29ab56215e448a3ac1d05776785b3dc30b66fac8bf8e4305d152ec0bc2f027"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/003-temporary-ui-material-before-restore-after.png",
+      "bytes": 73717,
+      "sha256": "97ce79ba58b79011ea6926b2513a27ebc1eb584a06a149fc7f7f7fb45daa5319"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/003-temporary-ui-material-before-restore-before-accessibility.txt",
+      "bytes": 1112,
+      "sha256": "a73730b3b8a37cea5494ac471d6edafb430719c94075b2c432aef480c0fb5d4e"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/003-temporary-ui-material-before-restore-before-semantics.txt",
+      "bytes": 3169,
+      "sha256": "c8019e24ed7f79bc1b25aa2fbc921ca7579b852e6a327cdc3deefd999852f351"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/003-temporary-ui-material-before-restore-before-snapshot.json",
+      "bytes": 6089224,
+      "sha256": "1660720e9da3d9fb0a9a88eabd50c42c734787cab54eb51e186758347814d5ee"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/003-temporary-ui-material-before-restore-before.png",
+      "bytes": 81876,
+      "sha256": "5f73941af29d86d44fd0031a9ab6aa9aab148ce395dd38dc454176412f98d110"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-real-backup-preview-restore-SAF-after-accessibility.txt",
+      "bytes": 1253,
+      "sha256": "ce0a4a8cc2e59e20cc22bee9bf44731647ca22d428f07619972f5106665d3aca"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-real-backup-preview-restore-SAF-after-semantics.txt",
+      "bytes": 3864,
+      "sha256": "6f1cf523ce01d59f592d8b9c7c887783a0598dd83ef10667a09369e84706f0a8"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-real-backup-preview-restore-SAF-after-snapshot.json",
+      "bytes": 6089058,
+      "sha256": "c1a486ef3b897814e4ffe0945c365155a07c35193a3710423d8905097e5e8297"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-real-backup-preview-restore-SAF-after.png",
+      "bytes": 110667,
+      "sha256": "f8afd3399da1b721e8f0f009923de86a1cc5be12acdcecf7722040f32218d7ac"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-real-backup-preview-restore-SAF-before-accessibility.txt",
+      "bytes": 918,
+      "sha256": "b23bbcfa42e75faef93e3b31f88461905b89b29851c1791e6789c8951987062c"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-real-backup-preview-restore-SAF-before-semantics.txt",
+      "bytes": 2984,
+      "sha256": "c0b8538aa197a4386fc970f6c9c3361bdec1c8e27dab8158ab445252be4ecbe4"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-real-backup-preview-restore-SAF-before-snapshot.json",
+      "bytes": 6089997,
+      "sha256": "0c29ab56215e448a3ac1d05776785b3dc30b66fac8bf8e4305d152ec0bc2f027"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-real-backup-preview-restore-SAF-before.png",
+      "bytes": 73717,
+      "sha256": "97ce79ba58b79011ea6926b2513a27ebc1eb584a06a149fc7f7f7fb45daa5319"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-restore-preview-accessibility.txt",
+      "bytes": 739,
+      "sha256": "48e5c4b77ce8a48ee4d5f68a36b54ee8d5f6e7c0c36d30f49188059a4c32ac92"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-restore-preview-semantics.txt",
+      "bytes": 5113,
+      "sha256": "33bc4100ac5bab7a66034d34ba5aa4ae67264715ddb44d0afaf6d163e4eecd61"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-restore-preview-snapshot.json",
+      "bytes": 6089997,
+      "sha256": "0c29ab56215e448a3ac1d05776785b3dc30b66fac8bf8e4305d152ec0bc2f027"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/004-restore-preview.png",
+      "bytes": 144275,
+      "sha256": "24191a144a21b2cba6c2b43f7ddc38b5b0b9a36b92405ed51155041ca7ecb8dd"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/005-phase-timer-paused-after-accessibility.txt",
+      "bytes": 1253,
+      "sha256": "ce0a4a8cc2e59e20cc22bee9bf44731647ca22d428f07619972f5106665d3aca"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/005-phase-timer-paused-after-semantics.txt",
+      "bytes": 3864,
+      "sha256": "6f1cf523ce01d59f592d8b9c7c887783a0598dd83ef10667a09369e84706f0a8"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/005-phase-timer-paused-after-snapshot.json",
+      "bytes": 6089058,
+      "sha256": "c1a486ef3b897814e4ffe0945c365155a07c35193a3710423d8905097e5e8297"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/005-phase-timer-paused-after.png",
+      "bytes": 110667,
+      "sha256": "f8afd3399da1b721e8f0f009923de86a1cc5be12acdcecf7722040f32218d7ac"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/005-phase-timer-paused-before-accessibility.txt",
+      "bytes": 1253,
+      "sha256": "ce0a4a8cc2e59e20cc22bee9bf44731647ca22d428f07619972f5106665d3aca"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/005-phase-timer-paused-before-semantics.txt",
+      "bytes": 3864,
+      "sha256": "6f1cf523ce01d59f592d8b9c7c887783a0598dd83ef10667a09369e84706f0a8"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/005-phase-timer-paused-before-snapshot.json",
+      "bytes": 6089058,
+      "sha256": "c1a486ef3b897814e4ffe0945c365155a07c35193a3710423d8905097e5e8297"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/005-phase-timer-paused-before.png",
+      "bytes": 110667,
+      "sha256": "f8afd3399da1b721e8f0f009923de86a1cc5be12acdcecf7722040f32218d7ac"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/archive-after-restore.json",
+      "bytes": 6089058,
+      "sha256": "c1a486ef3b897814e4ffe0945c365155a07c35193a3710423d8905097e5e8297"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/archive-export-baseline.json",
+      "bytes": 6089058,
+      "sha256": "c1a486ef3b897814e4ffe0945c365155a07c35193a3710423d8905097e5e8297"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/archive-with-pre-restore-difference.json",
+      "bytes": 6089997,
+      "sha256": "0c29ab56215e448a3ac1d05776785b3dc30b66fac8bf8e4305d152ec0bc2f027"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/exported-downloads-readback.zip",
+      "bytes": 1228370,
+      "sha256": "906971a9d6712060b164fc21e102f7d60ddc2e387d9c6b12464e3c36e3e491a2"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/exported-zip-verification.json",
+      "bytes": 443,
+      "sha256": "67d04ceade72ef1bb126ea2d34af68c4b1f5b7f2d9e857df2b8df460659e0da4"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/phase-result.json",
+      "bytes": 1048,
+      "sha256": "1f42f348e9ba3008f9a12f1058f8296f0464b9430eb9b5cfeff7f000f83f7f78"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/phase-timer-state.json",
+      "bytes": 226,
+      "sha256": "e14f329c1a75abf0d7ecfa0c662aa05159e5d5ceb9e790f0d026b968e710ce9f"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/results.json",
+      "bytes": 484,
+      "sha256": "5b9ef7306cbb9dd4c6dfde91190077fd54e1b7375a10b95037587c3f96df4bd0"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/system-click-462542.json",
+      "bytes": 280,
+      "sha256": "fe28a17ed70631dfdbe2de047dfb721bb9fa609eb525ace155539ddeec21c8db"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/system-click-463160.json",
+      "bytes": 219,
+      "sha256": "f57da98065d8e977398a251879b45591e15a7e2aecc117731b37c83c20f28122"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/system-click-466089.json",
+      "bytes": 242,
+      "sha256": "f571b3af303b84a2189977e0bd1cc7f97f09a6952c46b4345f10b7839ca12fec"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/system-click-484834.json",
+      "bytes": 280,
+      "sha256": "fe28a17ed70631dfdbe2de047dfb721bb9fa609eb525ace155539ddeec21c8db"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/system-click-485719.json",
+      "bytes": 219,
+      "sha256": "5023fb0970b447e86dbea397756bde19f45d66f9957fd1cae67bfd9af002161b"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-material-mat-2/system-click-486270.json",
+      "bytes": 254,
+      "sha256": "6333b11de88ad40950eada858ef652b308058eff778eddf6323f06ecf607edb6"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/journey-onboard-1.txt",
+      "bytes": 941,
+      "sha256": "945be48c7528844055f00c48830695be4cc51723999709b439154f2b0d494815"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/quiz-binding-1.txt",
+      "bytes": 4617,
+      "sha256": "ab0d9afb0a0f6a71c8bb1c76d8e71a7253fb29e2f402b4d4ce56f578c758d8a1"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/quiz-binding-2.txt",
+      "bytes": 834,
+      "sha256": "117734d994c82c592b009b470c837d4d2e00ce22ab867cb0b71d4da2f2fa8f37"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/quiz-coverage-1104.txt",
+      "bytes": 10532,
+      "sha256": "da1d6646709c239dff4b369ae502b97357d7593de274328154a9de27892d2a51"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/ui-entry-baseline.txt",
+      "bytes": 4310,
+      "sha256": "aa50b26a91af49bdcd85651f4aa3fc4ad56e4f5320a7a07322b7b6e14823ed92"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/ui-entry-before-phase.txt",
+      "bytes": 3133,
+      "sha256": "72acaa80402315bb3a52c5939b03f7ff4effa5915281504f0c8caa1991cd1a9e"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/upgrade-read-1.txt",
+      "bytes": 4406,
+      "sha256": "7fe58f04f9af81e8a45c25c8f79720dffedf4ed956999b0ccbc8d05a1e911307"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/upgrade-read-2.txt",
+      "bytes": 829,
+      "sha256": "a3fa394a06f0b88acf8facd0ccf0d2e80a29c2558dc274e04eaa65102245b309"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/upgrade-seed-1.txt",
+      "bytes": 4007,
+      "sha256": "2faf6cc6dd47e50c821ab8e62f958511dc9ee8ad53b10bb066a47785ce805dbb"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/upgrade-seed-2.txt",
+      "bytes": 4547,
+      "sha256": "0c54a12741354b82c8d335d600c6b80df50ad681445a5d935b0d71f90214a88d"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/upgrade-seed-3.txt",
+      "bytes": 815,
+      "sha256": "387a9cea53d576565df79f78c73b1cd3ae6fdf7447a81798f4e072d94703e28a"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/v06-fixture-1.txt",
+      "bytes": 774,
+      "sha256": "edca98a64a781947d1372ce8b07fa46bc40afb09e7094e010878083c9161d353"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/device/v06-performance-1.txt",
+      "bytes": 2079,
+      "sha256": "5cd34900329b669deb5ffede7c31e481e77adcfe80f4e81a270b448e0340ccfe"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/junit-summary.json",
+      "bytes": 28901,
+      "sha256": "df45da872d3f9c0cb8dda45ec318a4651b1b557cf1f8386c8a872e3062be2a52"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/build-release-1.log",
+      "bytes": 13168,
+      "sha256": "7c46354461d30cc5971dcef99ca99b7d5cc89c4630e6403006c1ed5e21446002"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/build-testapk-1.log",
+      "bytes": 4000,
+      "sha256": "0630bbf326a59549102d3f81ab7bd4d57a860aa00dd1e4c7641bba93ef935bb9"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/build-testapk-2.log",
+      "bytes": 4099,
+      "sha256": "feae7602c451922646393e06e9929857b845a9b0ffa14c2c0f0b0c5f1ca8898b"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/build-testapk-3.log",
+      "bytes": 4098,
+      "sha256": "c9b579768a73b919eb69c4bc9eecb991b31bcac44b015f131d3e20302475e508"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/build-testapk-4.log",
+      "bytes": 4098,
+      "sha256": "f60847f27b60cef728fff7714c9c16becd6bed74af654d71ca462748ceee21e7"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/git-backup-check-staged.json",
+      "bytes": 48,
+      "sha256": "f79d90689434c5ba19881c04670169dab58e61f2d6a0ae7ea8b3265c4787f0be"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/git-backup-check.json",
+      "bytes": 41,
+      "sha256": "aaadcdd5dd36a9a7b424191a7d093f922d6ef8ee56bde149c29ae2dd487f11f6"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/hygiene-staged.json",
+      "bytes": 110,
+      "sha256": "be4b56b4fe88fc287eb6a6428458807db989444a01d25b015fbdf02c455f6563"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/hygiene.json",
+      "bytes": 110,
+      "sha256": "be4b56b4fe88fc287eb6a6428458807db989444a01d25b015fbdf02c455f6563"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/jvm-full-1.log",
+      "bytes": 2495,
+      "sha256": "3286a3548e072f0bdd57b7e162df0984febc617ae8cfb53fe4ecaac5e191dff6"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/jvm-narrow-1.log",
+      "bytes": 2496,
+      "sha256": "261d6837f11fe2856ea413c923526d72dcfb35b8ca8a858999f32144f72fe188"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/jvm-narrow-2.log",
+      "bytes": 2496,
+      "sha256": "bacabfacfb140a7d9e899ce7baf9dc1c529e949c6d3f4637069e920a774c3fdd"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/logs/signing-missing.log",
+      "bytes": 1060,
+      "sha256": "adda0fa155ee843e648617a30fbe56744fb83144d85e28c1bc3636f56df1aa78"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/performance-summary.json",
+      "bytes": 801,
+      "sha256": "2cea44850b2cd3a80fc29e90640d5c38eb679ee29adb13cd164f5e4ba2ef9a4f"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/root/apk-identity-round.txt",
+      "bytes": 1500,
+      "sha256": "cd258aef51e95bc572d164a67e0352817760e585ce507c9f3bb5013ce1374c3d"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/root/candidate-C1.apk",
+      "bytes": 20852618,
+      "sha256": "615aa0855b5c3ca3bd1926f9f13b05daf95fee20e57fc2cf0808bcecfeb59e92"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/root/content-before.txt",
+      "bytes": 232,
+      "sha256": "cfd81266d3778af9102ee53f17505da0b0d8a071d3bb5ea35f8b05ed350c14f7"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/root/evidence/intensive-20261021/audit-table.json",
+      "bytes": 274772,
+      "sha256": "055d0cdc971f1a52171fc70bde9283313187df62fbd31b5ce25feb52883dc58a"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/root/evidence/intensive-20261021/audit-table.md",
+      "bytes": 35823,
+      "sha256": "3fc51adf7e724fd9be8700d45854bc8181fb1e03b884a92cade3396c42259d64"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/root/previous-mutable-evidence-index.json",
+      "bytes": 28023,
+      "sha256": "54d45c604f04e265378a4cefa9efefdb65547820fb37a67c8845f407dc87607d"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/root/previous-mutable-evidence.zip",
+      "bytes": 22323361,
+      "sha256": "7e48f331f3bb5b37549acea8120af98842eebeebfa97a9af935d004c3192b052"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/tools/apply_content_fixes.py",
+      "bytes": 40807,
+      "sha256": "dabfa8f90e9e0af1f0512d40cdd35c48ca078a859143bab9e258baa00a9ba83d"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/tools/compare_apk.py",
+      "bytes": 4462,
+      "sha256": "3f7894e2b3352659a48a6ba79b27e5f42041f6e33f22ea0fef552eeb7391eeed"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/tools/make_evidence_index.py",
+      "bytes": 4032,
+      "sha256": "eb4f61d4cb4700fba7e3c46ef2dc4406152a3570a5b75c9740338402fb48c3f4"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/tools/recount_junit.py",
+      "bytes": 4873,
+      "sha256": "d4f0d29f1e4a0ec0b081a820957f6ef995b6e9a6a8d5b8bcd255802b95a103eb"
+    },
+    {
+      "path": "build/deepseek-fix-20261104/tools/verify_content_round.py",
+      "bytes": 10364,
+      "sha256": "efbe92056b0c1bde50f3515ea90dadeca4a99862881c05ede69326b0bc46efa9"
+    },
+    {
+      "path": "requirements/deepseek-fix-20261104/coverage.csv",
+      "bytes": 8326,
+      "sha256": "0e13ec4284738ce71ccdc27eb10ebbfdf64bddc540accd2e6bbb7687f7cb313a"
+    },
+    {
+      "path": "requirements/deepseek-fix-20261104/findings.json",
+      "bytes": 9326,
+      "sha256": "bb6ff1e7e226dfd05175e7facea1c8a6ec0b7ed5bd9b68378a30c41f66fa8d4d"
+    },
+    {
+      "path": "requirements/deepseek-fix-20261104/handoff.md",
+      "bytes": 5116,
+      "sha256": "07d82ca4fd75bdad3b2af62a5300bc3c6945728e04b9c81ab02174653af0cbaf"
+    },
+    {
+      "path": "requirements/deepseek-fix-20261104/ownership.md",
+      "bytes": 6412,
+      "sha256": "4cd3d6ba5660f13129be862b170b5266a31f47516905a3d82789a861fefc9217"
+    },
+    {
+      "path": "requirements/deepseek-fix-20261104/report.md",
+      "bytes": 15633,
+      "sha256": "cb28c46959a2e5fe66a06dabfdc36d409fd47f0beb0530cc5f7107cc2a7d493d"
+    }
+  ],
+  "read": 121,
+  "expected": 121,
+  "missing": [],
+  "missingCount": 0,
+  "note": "存在性与 SHA-256 均可由本脚本重新计算；build/ 原始证据不提交 Git。"
+}

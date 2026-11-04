@@ -1,0 +1,49 @@
+id,dimension,check,method,expected,result,status,evidence,note
+C01,content,runtime catalog structure,independent script,all h6 and legal,492 papers / 2460 questions / 0 non-h6 / 0 duplicate prompts,pass,build/deepseek-fix-20261104/content-verification.json,25 r6 archived; 3 keep papers added
+C02,content,current plan natural 2026-11-04 coverage,device DefaultQuizCoverageScanTest,all non-vocab bound,131 tasks / 118 bound / 13 vocab / 0 noPaper / 0 range errors,pass,build/deepseek-fix-20261104/device/quiz-coverage-1104.txt,historical 2026-11-03 remains 132/114/5/13/0
+C03,content,5 keep tasks production binding,device DeepFix20261104QuizBindingDeviceTest,5/5 five questions and stable,130 tasks / 117 bound / 13 vocab / 0 noPaper / 5 keep rows all 5 questions,pass,build/deepseek-fix-20261104/device/deepfix-quiz-binding-2.json,DB reopen stable
+C04,content,wrong node/round negatives,device test,no binding,wrong node NO_SCOPE; wrong round NO_PAPER,pass,build/deepseek-fix-20261104/device/deepfix-quiz-binding-2.json,
+C05,content,math-050-c3 replacement,independent script,FIFO gone; cs-114-c3 kept,math-050-c3 matrix question; cs-114-c3 FIFO kept,pass,build/deepseek-fix-20261104/content-verification.json,
+C06,content,content diff vs HEAD,independent script,only 25 removed + 3 added + math-050-c3,exactly that,pass,build/deepseek-fix-20261104/content-diff.json,
+C07,content,answer shuffle mapping,JVM + device,stableKey preserved; multi-select remap,9 JVM tests + device stable binding,pass,app/src/test/java/cn/yanxu/study/engine/DeepFix20261104RuleTest.kt,
+C08,content,order-sensitive questions,independent count,keep original order,55/3960 skipped,pass,build/deepseek-fix-20261104/content-verification.json,conservative predicate
+B01,build,release build,gradlew --rerun-tasks,success,assembleRelease success; test APK success after import fix,pass,build/deepseek-fix-20261104/logs/build-release-1.log; build-testapk-4.log,
+B02,build,production APK identity,sha256+aapt2+apksigner,2.0.33/76 non-debuggable same cert,20852618B 615aa085... aeed2376...,pass,build/deepseek-fix-20261104/root/apk-identity-round.txt,
+B03,build,test APK identity,sha256+aapt2+apksigner,separate target,cn.yanxu.study.test 2186745B 803c361c...,pass,build/deepseek-fix-20261104/root/apk-identity-round.txt,
+B04,build,C1 vs dist entries,zip entry compare,explain differences,197 same payload; 9 different + 1 archive,pass,build/deepseek-fix-20261104/apk-compare-round.json,expected content/code/signing diffs
+J01,test,JVM full,gradlew testDebugUnitTest,all pass,116 classes / 949 tests / 0 failures / 0 errors / 0 skipped,pass,build/deepseek-fix-20261104/junit-summary.json,
+J02,test,JVM class completeness,independent recount,116/116,116 XML / 116 compiled top-level / 0 missing,pass,build/deepseek-fix-20261104/junit-summary.json,
+L01,test,lint,not rerun this candidate,0 errors,previous eval 0 Error/59 Warning/2 Hint; not inherited as C1 lint,not-run,requirements/comprehensive-eval-20261104/lint-summary.json,
+S01,signing,positive signing config,gradlew validateSigningRelease with env,BUILD SUCCESSFUL,success,pass,build/deepseek-fix-20261104/logs/build-release-1.log,
+S02,signing,missing signing config,gradlew validateSigningRelease without env,explicit failure,configuration failed at line 39 with missing list,pass,build/deepseek-fix-20261104/logs/signing-missing.log,GBK console encoding; message present
+S03,signing,covering install data readback,dist 2.0.33 -> C1 install -r,firstInstallTime unchanged; 8 classes readback,firstInstallTime 19:54:03 unchanged; base SHA 615aa085; readback OK,pass,build/deepseek-fix-20261104/device/upgrade-seed-3.txt; upgrade-read-2.txt,
+S04,signing,old 2.0.25 upgrade,test APK on 2.0.25,data readback,NoSuchMethodError getVersionIndex; not faked,blocked,build/deepseek-fix-20261104/device/upgrade-seed-2.txt,U-07
+D01,device,quiz binding,DeepFix20261104QuizBindingDeviceTest,1/1,1/1; 5 keep rows,pass,build/deepseek-fix-20261104/device/quiz-binding-2.txt,
+D02,device,2x font adaptation,DeepFix20261104AdaptationDeviceTest,quiz reachable and fill clickable,1/1 method passed,pass,build/deepseek-fix-20261104/device/adaptation-1.txt,
+D03,device,landscape adaptation,same test,rotation applies,1080x2138 still portrait; tool failure,blocked,build/deepseek-fix-20261104/device/adaptation-1.txt,not counted App defect
+D04,device,small screen adaptation,same test,filter clickable,No compose hierarchies after wm size; tool failure,blocked,build/deepseek-fix-20261104/device/adaptation-1.txt,not counted App defect
+D05,device,SAF material journey,Journey material phase,5/5,mat-1 transient no-Compose; mat-2 5/5 passed,pass,build/deepseek-fix-20261104/device/journey-material-2.txt; journey-material-mat-2/,
+D06,device,T-06 baseline,UiEntryScreenshotDeviceTest before,full fixture,stale label tap; no fixture,blocked,build/deepseek-fix-20261104/device/ui-entry-before-phase.txt,U-08
+D07,device,T-06 entry inventory,UiEntryNavigationDeviceTest,9/9,0 executed,blocked,build/comprehensive-eval-20261104/device/ui-entry-navigation.txt,historical eval file; not counted App failure
+P01,performance,search 30 samples,V06 searchSamples,30/30,p50 592 / p95 624 ms,pass,build/deepseek-fix-20261104/device/acceptance-20261102/v06-search-nearLimit.json,
+P02,performance,save refresh 30 samples,V06 saveRefreshSamples,30/30,p50 3651 / p95 3753 ms,pass,build/deepseek-fix-20261104/device/acceptance-20261102/v06-save-refresh-nearLimit.json,
+P03,performance,backup 30 samples,V06 backupRestoreSamples,30/30,p50 5534 / p95 6188 ms,pass,build/deepseek-fix-20261104/device/acceptance-20261102/v06-backup-restore-nearLimit.json,
+P04,performance,backup memory,V06 samples,record peak,peak Java 196146616B; PSS 252383KB; no OOM,risk,build/deepseek-fix-20261104/performance-summary.json,EV-05
+E01,engineering,repository hygiene,python tools/check_repository_hygiene.py,0 problems,run before commit,pass,build/deepseek-fix-20261104/logs/hygiene.json,
+E02,engineering,git backup check,python tools/git_backup_check.py,0 problems,run before commit,pass,build/deepseek-fix-20261104/logs/hygiene.json,
+T01,tooling,JDK25 default,environment,use JDK17,handled,pass,build/deepseek-fix-20261104/logs/build-release-1.log,
+T02,tooling,Kotlin daemon ACL,environment,no-daemon+in-process,handled,pass,build/deepseek-fix-20261104/logs/build-release-1.log,
+T03,tooling,classpath transport lock,environment,independent LOCALAPPDATA,handled,pass,build/deepseek-fix-20261104/logs/jvm-full-1.log,
+T04,tooling,SAF DocumentsUI,device journey,real export/restore,passed on retry,pass,build/deepseek-fix-20261104/device/journey-material-2.txt,
+T05,tooling,AVD/date coupling,explicit fixtureDate,no clock change,used 2026-11-03 fixtureDate for hybrid; natural plan uses device date,partial,build/deepseek-fix-20261104/device/deepfix-quiz-binding-2.json,
+T06,tooling,entry baseline,device,generate fixture,stale label; blocked,blocked,build/deepseek-fix-20261104/device/ui-entry-before-phase.txt,
+T07,tooling,audit-table write,evidenceRoot forwarding,no tracked rewrite,HEAD blob equals worktree,pass,build/deepseek-fix-20261104/root/evidence/intensive-20261021/audit-table.json,
+U01,unverified,real device/OEM,not run,not applicable,none,unverified,requirements/deepseek-fix-20261104/findings.json,
+U02,unverified,API36,not run,not applicable,none,unverified,requirements/deepseek-fix-20261104/findings.json,
+U03,unverified,real DeepSeek/OCR,not run,not applicable,none,unverified,requirements/deepseek-fix-20261104/findings.json,
+U04,unverified,natural notifications/restart/timezone,not run,not applicable,none,unverified,requirements/deepseek-fix-20261104/findings.json,
+U05,unverified,TalkBack,not run,not applicable,none,unverified,requirements/deepseek-fix-20261104/findings.json,
+U06,unverified,long-term learning benefit,not run,not applicable,none,unverified,requirements/deepseek-fix-20261104/findings.json,
+U07,unverified,old version upgrade,attempted 2.0.25,not applicable,blocked by getVersionIndex,unverified,requirements/deepseek-fix-20261104/findings.json,
+U08,unverified,full UI entry inventory,blocked by T-06,not applicable,0/9 executed,unverified,requirements/deepseek-fix-20261104/findings.json,
+U09,unverified,full subject/textbook audit,not run,not applicable,none,unverified,requirements/deepseek-fix-20261104/findings.json,
